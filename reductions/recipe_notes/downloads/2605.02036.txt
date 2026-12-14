@@ -1,0 +1,2209 @@
+ 
+ JWST unveils a high mean molecular weight atmosphere for mini-Neptune TOI-1130b: Evidence for formation beyond the water ice line 
+ Skip to main content 
+ Report GitHub Issue
+ × 
+ Title: 
+ Content selection saved. Describe the issue below:
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract 
+ I Introduction 
+ II Observations 
+ II.1 TESS and CHEOPS 
+ II.2 Refining the transit timing solution 
+ II.3 JWST Observations 
+ III Data analysis 
+ III.1 JWST data reduction 
+ III.2 JWST light curve analysis 
+ III.3 TESS and CHEOPS light curve analysis 
+ IV Results 
+ IV.1 Transmission spectrum of TOI-1130b 
+ IV.2 Free retrieval on TOI-1130b transmission spectrum 
+ IV.3 Equilibrium chemistry retrievals 
+ IV.4 Grid retrievals 
+ IV.5 Comparison between model fits to TOI-1130b transmission spectrum 
+ IV.6 Potential He escape from TOI-1130b 
+ V Discussion 
+ V.1 Origin of volatiles in TOI-1130b: accretion beyond water ice line 
+ V.2 Alternative source of volatiles in TOI-1130b 
+ V.3 Comparing TOI-1130b with mini-Neptunes/super-Neptunes 
+ V.3.1 Mean molecular weight 
+ V.3.2 SO2 detection in mini-Neptunes 
+ V.3.3 Atmospheric feature size as a function of temperature 
+ VI Summary and Conclusions 
+ References 
+ A JWST data reduction 
+ A.1 NIRSpec data reduction 
+ A.2 NIRISS SOSS data reduction 
+ B Fitting JWST light curves 
+ B.1 NIRSpec light curve analysis 
+ B.2 NIRISS light curve analysis 
+ B.3 Transmission spectrum binning 
+ C Atmospheric retrievals of TOI-1130b 
+ C.1 PetitRadtrans free retrieval 
+ C.2 PetitRadtrans equilibrium chemistry retrieval 
+ D Additional tables 
+ E Log of additional observations of TOI-1130b 
+ License: CC BY 4.0
+arXiv:2605.02036v1 [astro-ph.EP] 03 May 2026
+ JWST unveils a high mean molecular weight atmosphere for mini-Neptune TOI-1130b: Evidence for formation beyond the water ice line
+ Journal:  ApJL 
+ Saugata Barat
+ Affiliation:  Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+ Affiliation:  University of Southern Queensland, West St, Darling Heights, Toowoomba,
+Queensland, 4350, Australia
+ Corresponding author:  Saugata Barat
+ Tyler Fairnington
+ Affiliation:  University of Southern Queensland, West St, Darling Heights, Toowoomba,
+Queensland, 4350, Australia
+ Affiliation:  Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL 60637, USA
+ Shelby Courreges
+ Affiliation:  Department of Astronomy, University of Texas, Austin, TX 78712, USA
+ Chelsea Huang
+ Affiliation:  University of Southern Queensland, West St, Darling Heights, Toowoomba,
+Queensland, 4350, Australia
+ Andrew Vanderburg
+ Affiliation:  Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+ Affiliation:  Center for Astrophysics — Harvard and Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+ Affiliation:  Sloan Research Fellow
+ Caroline V. Morley
+ Affiliation:  Department of Astronomy, University of Texas, Austin, TX 78712, USA
+ Judith Korth
+ Affiliation:  Observatoire astronomique de l’Université de Genève, Chemin Pegasi 51, 1290 Versoix, Switzerland
+ Affiliation:  Lund Observatory, Division of Astrophysics, Department of Physics, Lund University, Box 118, 22100 Lund, Sweden
+ Hannu Parviainen
+ Affiliation:  Departamento de Astrofísica, Universidad de La Laguna (ULL), E-38206 La Laguna, Tenerife, Spain
+ Affiliation:  Instituto de Astrof´ısica de Canarias (IAC), E-38200 La Laguna, Tenerife, Spain
+ Alexis Brandeker
+ Affiliation:  Department of Astronomy, Stockholm University, AlbaNova University Center, 10691 Stockholm, Sweden
+ George Zhou
+ Affiliation:  University of Southern Queensland, West St, Darling Heights, Toowoomba,
+Queensland, 4350, Australia
+ Thomas M. Evans-Soma
+ Affiliation:  School of Science, University of Newcastle, Callaghan, NSW, Australia
+ Lizhou Sha
+ Affiliation:  Department of Astrophysical Sciences, Princeton University, 4 Ivy Ln, Princeton, NJ 08540 USA
+ Douglas N. C. Lin
+ Affiliation:  Department of Astronomy and Astrophysics, University of California, Santa Cruz, CA 95064, USA
+ Affiliation:  Institute for Advanced Studies, Tsinghua University, Beijing, 100086, China
+ Duncan Wright
+ Affiliation:  University of Southern Queensland, West St, Darling Heights, Toowoomba,
+Queensland, 4350, Australia
+ Ava Morrissey
+ Affiliation:  Carnegie Science Observatories, 813 Santa Barbara Street,
+Pasadena, CA91101, USA
+ Emma Nabbie
+ Affiliation:  University of Southern Queensland, West St, Darling Heights, Toowoomba,
+Queensland, 4350, Australia
+ Karen A. Collins
+ Affiliation:  Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+ Phil Evans
+ Affiliation:  Phil Evans, El Sauce Observatory, Coquimbo Province, Chile
+ Tristan Guillot
+ Affiliation:  Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, Bd de l’Observatoire, CS 34229, 06304 Nice cedex 4, France
+ Keith Horne
+ Affiliation:  SUPA School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews KY16 9SS Scotland, UK
+ Don J. Radford
+ Affiliation:  Brierfield Observatory, Bowral, NSW, Australia
+ Richard P. Schwarz
+ Affiliation:  Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+ Avi Shporer
+ Affiliation:  Department of Physics and Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+ Gregorg Srdoc
+ Affiliation:  Kotizarovci Observatory, Sarsoni 90, 51216 Viskovo, Croatia
+ Olga Suarez
+ Affiliation:  Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, Bd de l’Observatoire, CS 34229, 06304 Nice cedex 4, France
+ Abstract
+ We present the combined JWST/NIRSpec G395H and NIRISS SOSS transmission spectrum of a warm mini-Neptune, TOI-1130b (3.66 R ⊕ , 19.8 M ⊕ , T eq ∼ 825 T_{\mathrm{eq}}\sim 825  K). It is part of a rare and unique multi-planet system TOI-1130, which hosts an inner mini-Neptune and an outer hot Jupiter locked in a 2:1 mean motion resonance. From the transmission spectrum of TOI-1130b we detect multiple molecules — H 2 O (7.5 σ \sigma ), CO 2 (3.3 σ \sigma ), and SO 2 (3.6 σ \sigma ), as well as a tentative detection of CH 4 ( ∼ \sim 2 σ \sigma ). We find a strong optical slope in the NIRISS/SOSS spectrum, which is consistent with TESS and CHEOPS transit depth measurements. From equilibrium chemistry retrievals we measure the atmospheric metallicity ( log ⁡ Z / Z ⊙ = 1.8 − 0.3 + 0.4 \log{Z/Z_{\odot}}=1.8^{+0.4}_{-0.3} ) and C/O ratio ( < < 0.75 at 3 σ \sigma level confidence) and constrain the atmospheric mean molecular weight, μ \mu = 5.5 − 0.8 + 1.3 {}^{+1.3}_{-0.8} amu. These constraints are consistent with self-consistent forward model grids. We detect no significant He I 1.083  μ \mu m absorption signal and put a mass-loss rate upper limit of 10 11 10^{11} g s -1 .
+The volatile-rich high mean molecular weight atmosphere of TOI-1130b along with the ‘pebble-filtering’ effect of the outer hot Jupiter supports the ex-situ formation scenario beyond the water ice line and subsequent migration, coherent with its present orbital architecture. A volatile-rich formation scenario could also potentially explain the location of TOI-1130b at the edge of the ‘radius cliff’. This result hints that the mini-Neptune population may not a homogeneous formation history; rather, volatile-rich ex-situ formation also contributes to its population.
+ Keywords: 
+Exoplanet atmospheres, Exoplanet formation, Mini-Neptunes
+ 0 0 footnotetext: This study uses CHEOPS data observed as part of the Guaranteed Time Observation (GTO) programme CH_PR149003. 
+ abstract in the “abstract” environment.
+ I Introduction
+ The first detection of a hot Jupiter, 51 Pegasi b [ 107 ] occurred more than three decades ago, yet we do not understand their formation history [ 40 , 51 ] . Several theories have been suggested: formation beyond the ice line and inward migration due to high eccentricity migration [ 169 , 33 , 122 ] or disk-driven migration [ 98 , 77 ] as well as in-situ formation [ 12 ] . However, assembling a large core to facilitate core accretion [ 135 ] close to the host star is challenging due to lack of available solids [ 143 , 95 , 79 ] .
+ It has been proposed that atmospheric chemical composition can be used to infer formation location within the protoplanetary disk [ 126 , 84 , 134 ] , and thus test planet formation theories. However, several degeneracies exist, such as uncertainty about disk chemical composition and planet formation processes ( Mollière et al. 113 , Feinstein et al. 48 and references therein). Therefore, it is necessary to calibrate the correlation between planet formation location and atmospheric chemical composition.
+ We know of certain systems for which formation history is well constrained. For example, a handful of hot Jupiters ( < < 10 day period) have been discovered which have inner companions [ 15 , 74 , 145 ] . Typically, hot Jupiters are not found with inner companions [ 73 ] , and this has been interpreted as evidence for high eccentricity migration where inner planets are scattered out of the system [ 121 , 40 ] . Therefore, multiplanet systems with an inner planet and an outer hot Jupiter are rare: only ∼ \sim 7% of systems with hot Jupiters have inner companions [ 146 ] , highlighting their rarity. These systems are most likely to be a product of formation through disk-driven migration. These systems with their well constrained formation history, are ideally suited to test the correlation between planet formation location and atmospheric composition.
+ In this paper we present the first results from the JWST program GO3385 which aims to address the questions outlined in the last paragraph by characterizing and comparing the atmospheres of two planets in the TOI-1130 system [ 74 ] . TOI-1130 is a multi-transiting system with an inner mini-Neptune sized planet, TOI-1130b (3.66 ± \pm 0.04 R ⊕ , 19.8 ± \pm 0.03 M ⊕ , 4.07 day period), and an outer hot Jupiter TOI-1130c (13 ± \pm 0.4 R ⊕ , 336 ± \pm 5 M ⊕ , 8.35 day period). The parameters of the system have been determined using photodynamical models [ 23 , 89 ] . The TOI-1130 system is in a 2:1 mean motion resonance and exhibits transit timing variations (TTVs) of the order of 2 hours [ 89 ] . This indicates that the system likely formed through migration from beyond the ice line [ 14 ] which results in the capture of the two planets in the 2:1 resonance configuration. Therefore, the orbital configuration and resonance strongly favors formation beyond the ice line and inward migration driven by the disk for both planets.
+ This paper particularly focuses on the inner mini-Neptune, TOI-1130b. It is a warm mini-Neptune (825 K equilibrium temperature assuming albedo of 0.1) lying at the edge of the radius cliff. The radius cliff is a feature in the radius-period diagram where the occurrence rate drops off sharply for planets larger than 3 R ⊕ [ 54 , 72 , 37 ] with orbital period smaller than 100 days. The existence of the radius cliff is predicted by several early evolution models including photoevaporation [ 129 , 131 , 133 ] , core-powered mass loss [ 58 , 64 , 130 ] and/or boil-off [ 132 ] . However, recent studies have shown that atmospheric escape processes alone cannot adequately explain the observed shape of the cliff [ 38 ] and additional factors such as different formation pathways [ 29 , 32 ] or core-mass distributions [ 96 ] may play a role. TOI-1130b lies at a relatively rare part of the period-radius parameter space, which makes the TOI-1130 with its already unique architecture, a one-of-a-kind system. The presence of the outer hot Jupiter beyond the orbit of TOI-1130b ensures that inflowing volatile-rich material from beyond its orbit is blocked due to ‘pebble-filtering’ by the hot Jupiter [ 20 , 144 ] . Although the efficiency of pebble filtering depends on the mass of the giant planet and diffusion strength [ 175 , 19 ] , for solar system models with proto-Jupiter it has been shown to be efficient [ 65 ] and observations of transitional disks have shown that grain growth in the inner disk becomes inefficient once pebbles have been blocked [ 124 ] . Therefore, we can assume that the chemical composition of the gas/solids which TOI-1130b would accrete is only dependent on the location of accretion within the disk.
+ The paper is organized as follows: Section  II presents the observations, Section III the data analysis, Section  IV the key results and Section  V the discussion. We summarize and conclude our interpretations in Section  VI .
+ II Observations
+ II.1 TESS and CHEOPS
+ We used 12 CHEOPS transit observations of TOI-1130b in total. These transits are from the Guaranteed Time Observation of the CHaracterising ExOPplanet Satellite [ 18 , CHEOPS;] light curves published by [ 23 ] 1 1 
+ 1 
+ One of the additional CHEOPS transit from Borsato et al. [23] overlaps with TOI-1130 c, which is excluded from our analysis. . In addition, CHEOPS observed one transit of TOI-1130 b simultaneously with JWST NIRISS/SOSS transit as part of the Simultaneous exoplanet observations with JWST program with Programme ID: CH_PR149003 led by Alexis Brandeker. Because TOI-1130 is relatively faint for CHEOPS, we processed the data using the PSF Imagette Photometric Extraction (PIPE) pipeline developed for CHEOPS [ 27 ] as used in [ 26 ] instead of the Data Reduction Pipeline [ 71 , DRP;] . PIPE employs a principal component analysis (PCA) approach to construct a PSF template library from the image series. The individual PSFs in each frame are then fitted with the derived principal components and a constant background term to measure the target flux.
+ We made use of 20 TESS transits from sectors 13, 27, 67 and 94. We use the highest cadence TESS Presearch Data Conditioning (PDC) light curves [ 149 , 154 , 153 ] when available, otherwise we use the QLP FFI light curves [ 75 , 76 ] . Two of the additional TESS transits overlaps with TOI-1130 c. They are also excluded from our analysis.
+ II.2 Refining the transit timing solution
+ TOI-1130 b is the only planet observed by JWST with a transit-timing variation amplitude greater than two hours, reaching about five hours from peak to peak.
+This required careful planning of the observations. We revised the photodynamical model published by [ 89 ] by adding TESS Sector 67 data and
+new ground-based transit observations from LCO and ASTEP [ 63 ] . The updated model was then used to identify JWST observable transit windows while avoiding overlapping events,
+and the model’s accuracy was validated using ground-based observations obtained before the JWST visit. We also compared our transit predictions with those from Borsato et al. [23] , which include CHEOPS, LCO, ASTEP, and TESS data up to Sector 67, and found the two predictions to agree.
+ II.3 JWST Observations
+ Two consecutive transits of TOI-1130b were obtained using JWST NIRSpec/G395H (20th August 2024) and JWST/NIRISS SOSS (24th August 2024). The NIRSpec observations were obtained using the default S1600A1 slit, G395H grating/F290LP filter and the SUB2048 subarray. The NRSRAPID readout mode was used and the observations were taken with 8 groups per integrations and a total of 2673 integrations obtained through the 6 hour long visit. For NIRISS SOSS, we used SUBSTRIP256 which covers all spectroscopic orders and we choose the NISRAPID readout mode. We used 2 groups per integration and obtained 1320 integrations. The NIRISS visit was also for 6 hours. The number of groups per integration were chosen to ensure that the detector operated in the linear regime. All integrations recorded a flux lower than 60% of the saturation limit of the detector. The JWST data presented in this article were obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute. The specific observations analyzed can be accessed via doi: 10.17909/nzdt-ce06.
+ III Data analysis
+ III.1 JWST data reduction
+ We begin our analysis from the uncalibrated files (“.uncal”) for the NIRSpec and NIRISS/SOSS observations. The NIRSpec/G395H images are analyzed using the Eureka! data reduction pipeline [ 16 ] . Eureka! is a widely used and calibrated pipeline which has been applied to multiple NIRSpec/G395H analysis and benchmarked with other standard data reduction pipelines [ 105 , 4 , 7 , e.g. see] . We run the first two data reduction stages from Eureka! that wraps the standard JWST pipeline functions. We analyze the calibrated Stage 2 outputs from Eureka! using Eureka! Stage 3 extraction routines. For detailed discussion of the NIRSpec/G395H data reduction see Appendix  A.1 . We also independently reduced NIRSpec/G395H data using the exoTEDRF data reduction pipeline [ 138 ] . The two reductions yield consistent results (Figure  B1 ).
+ We reduce the NIRISS SOSS images using the exoTEDRF data reduction pipeline. exoTEDRF is a standard pipeline that has been used for reduction of multiple NIRISS SOSS time series observations [ 137 , 39 , e.g. see] . We follow the standard data reduction steps that are outlined in Appendix  A.2 . We note that our observations did not include a F277W image, therefore we did not include the order 0 background contamination flagging step. The 1D spectra are extracted using a box extraction.
+ III.2 JWST light curve analysis
+ We extract and analyze the transit light curves of TOI-1130b using custom tools. We used the 1D spectra reduced using Eureka! and exoTEDRF as discussed in Section  III.1 . First, white light curves are extracted by summing over the full wavelength range of the detectors. The white light curves from NIRSpec/G395H NRS1, NRS2 and NIRISS/SOSS order 1 and order 2 are shown in Figure  1 . NRS1 shows a linear slope that has been reported for other similar observations [ 47 , 5 , e.g.] . NRS2 does not show such a slope. The NIRISS/SOSS light curves do not show any apparent slope, but show a ‘kink’ in the pre-transit baseline. Such features have been seen in JWST light curves [ 5 , e.g.] and could be due to mirror tilt/high-gain antenna moves.
+ We fit the white transit light curves using a linear baseline and a transit model simulated using batman [ 92 ] . We keep the quadratic limb darkening coefficients, semi-major axis and mid-transit times free for all four white light curves. Other orbital parameters are fixed from Borsato et al. [23] . Further details of the white light curve fitting is described in Appendix  B .
+The residual RMS for the white light curve relative to the expected white noise models from Pandexo [ 9 ] are 2.1, 1.9, 1.1 and 1.04 for NIRISS order 1, order 2, NRS1 and NRS2 respectively. For NIRISS SOSS we have a likely mirror tilt/HGA move which is increasing the RMS. Deviation from expected white noise has been reported for white light curves of multiple other JWST datasets [ 164 , e.g.] , and are consistent with the white noise RMS for the NIRSpec observation.
+ The spectroscopic light curves are fit at the native resolution of the instruments. We fit the spectroscopic light curves using two approaches: same model as white light curve with no additional red noise model and a common-mode correction approach. The details of these methods are outlined in Appendix  B . In both cases, semi-major axis and mid-transit time are fixed from the respective white light curve fits. We note that the semi-major axis from all the white light curve fits are consistent within 1 σ \sigma . The quadratic limb darkening coefficients are fixed from Exotic-LD [ 61 ] . We note that in the first light curve fitting approach for NIRISS/SOSS light curves, we trim integrations prior to the ‘kink’ in the light curve. From this fit we find that the linear baseline slope is wavelength independent for NRS2, NIRISS order 1 and 2. However, for NRS1 a wavelength dependence is seen that has been reported for previous datasets [ 148 , e.g.] .
+ In the common-mode approach we use a systematics model derived from the white light curve to detrend the spectroscopic light curves [ 57 , 152 , 90 ] . The systematics model is derived by dividing the observed white light curve with the best-fit transit model. This model assumes that the systematics are wavelength independent and has been applied on many time series observations, especially with HST [ 90 , 8 , e.g. see] . This approach corrects for the kink in the NIRISS spectroscopic light curves. We include a linear slope as a free parameter in the fitting routine for the detrended spectroscopic light curves. For all the detectors the fitted slope in this approach is consistent with 0, but for NRS1 it shows the expected wavelength dependence. We find that the residuals from the spectroscopic light curve fits (both approaches) bin down similar to expectations from a white noise and the reduced χ 2 \chi^{2} is consistent with 1 for all the spectroscopic light curve fits. The transmission spectra derived using both these light curve fitting techniques are consistent within 1 σ \sigma for all spectroscopic light curves (Figure  B3 ). The final transmission spectra are obtained by binning the native resolution transmission spectra. We use 50 pixel bins for NIRISS order 1, NRS1 and NRS2. For NIRISS order 2 we use two spectroscopic channels. The choice of binning is discussed in detail in Appendix  B . The combined JWST transmission spectrum derived from the common-mode correction method for TOI-1130b is shown in Figure  2 . We use this spectrum for the rest of the analysis.
+ III.3 TESS and CHEOPS light curve analysis
+ We jointly fit all CHEOPS, TESS data with JWST white light curves from NIRISS/SOSS order 1, NIRSpec NRS1 and NRS2 to provide additional transit depth constraints in the optical.
+We allow different planet radii for different bands, and share the other planet parameters (inclination, semi-major axis of the planet) between the bands. For the CHEOPS and TESS transits, we fix LD values using Exotic-LD similar to the JWST spectra light curve analysis, and fix t 0 t_{0} values for individual transits based on the updated TTV solutions. The JWST white light curves have free LD values, and free t 0 t_{0} values instead. We simultaneously fit the detrending parameters for all data sets. For CHEOPS data, we use detrending sets following the pycheops package [ 104 ] with a second order polynomial, for TESS and JWST data, only a linear fit with time is used for detrending. For 30 min and 10 min cadence TESS FFI data, we super sample the transit models before comparing to the observation data.
+ We also attempted different combinations of detrending, prior and LD choices for the CHEOPS and TESS data fit. We note the overall TESS transit depth does not change depending on these choices. We find that the CHEOPS transit depths show a maximum variation of ∼ \sim 80 ppm between visits (typical uncertainties are ∼ \sim 40 ppm). Therefore, the different CHEOPS visits are consistent within 2 σ \sigma level of significance.
+ Figure 1: JWST white light curves, phase folded TESS and CHEOPS light curves of TOI-1130b. Upper panel shows NIRISS SOSS (order 1 on the left and order 2 on the right) and lower panel shows NIRSpec G395H light curves (NRS1 on the left and NRS2 on the right). The NIRISS data are reduced using exoTEDRF [ 137 ] and the NIRSpec light curves are reduced using Eureka! [ 16 ] . The details of the data reduction are outlined in Section  III.1 . The red solid lines show best-fit models to the white light curves. The white light curve is fit using a batman model with a linear slope and quadratic limb darkening coefficients fixed from Exotic-LD [ 61 ] . We also show 10 minute-bin light curves (blue circles). In the NIRISS SOSS light curves we see a ‘kink’ before the transit. In NRS1 we see a visit-long slope that has been seen in other observations [ 47 ] . NRS2 does not show such a slope. We discuss the light curve fitting methodology in detail in Section  III.2 The right upper panel shows the phase folded TESS and lower right panel shows phase folded CHEOPS light curves. See Section III.3 for details of analysis. 
+ .
+ IV Results
+ IV.1 Transmission spectrum of TOI-1130b
+ In Figure  2 we show the combined transmission spectrum of TOI-1130b. We have combined the JWST NIRSpec G395H and NIRISS SOSS transmission spectra (Section  III.2 ). We also add the TESS and CHEOPS transit depths (Section  III.3 ) for the complete optical/near-IR spectrum. The spectrum shows several features: we see absorption bumps around 1.4, 1.8 and 3  μ \mu m that coincide with water absorption bands (marked with vertical shaded regions in Figure  2 ). Along with this, we find absorption bumps around 4  μ \mu m and 4.3  μ \mu m that are co-incident with SO 2 and CO 2 absorption features respectively. In the optical we find a large slope with NIRISS SOSS. The transit depths retrieved in SOSS are consistent with photometric TESS and CHEOPS transit depths.
+ IV.2 Free retrieval on TOI-1130b transmission spectrum
+ We run a free chemistry atmospheric retrieval with the publicly available code PetitRadtrans [ 111 ] on the combined TESS+CHEOPS+JWST spectrum. We include H 2 O, CH 4 , CO 2 , CO, SO 2 , NH 3 , HCN, H 2 S and CS 2 mass fractions as free parameters in our forward model. These molecules were chosen as they have dominant absorption features in the wavelength range we probe and have been commonly included in atmospheric free retrievals of mini-Neptunes observed with JWST [ 102 , 17 , 13 , 140 , e.g. see] . The mean molecular weight of the atmosphere is calculated from the mass fractions of the included species. We assume that the sum of molecular mass fraction equals 1. We assume that the remaining mass fraction is due to H and He and assume a solar H/He ratio. We assume an isothermal atmosphere and include temperature as a free parameter. We fix the mass of the planet to 19.8 M ⊕ [ 23 ] . Since we see a strong slope in the optical part of the transmission spectrum, we add an aerosol opacity, which is modeled by a power-law:
+ κ cloud = κ 0 ​ λ α \kappa_{\mathrm{cloud}}=\kappa_{0}\,\lambda^{\alpha} 
+ (1) 
+ where the coefficient of the opacity function ( κ 0 \kappa_{0} ) and the power-law coefficient ( α \alpha ) are included as fit parameters. We include an offset between the NIRISS and NIRSpec spectra [ 102 , e.g. see] . Further details about the forward model are provided in Appendix  C .
+ Model 
+ δ ​ χ 2 \delta\chi^{2} (no jitter) 
+ δ ​ χ 2 \delta\chi^{2} (with jitter) 
+ σ \sigma (no jitter) 
+ σ \sigma (with jitter) 
+ lnB (Savage-Dickey) 
+ σ \sigma (Savage-Dickey) 
+ No H 2 ​ O \mathrm{H_{2}O} 
+ 91 
+ 56 
+ 9.5 
+ 7.5 
+ 22.1 
+ 6.9 
+ No CH 4 \mathrm{CH_{4}} 
+ 14 
+ 7.2 
+ 3.7 
+ 2.6 
+ 2.2 
+ 2.6 
+ No CO 2 \mathrm{CO_{2}} 
+ 17 
+ 10.7 
+ 4.2 
+ 3.3 
+ 3.8 
+ 3.2 
+ No SO 2 \mathrm{SO_{2}} 
+ 15 
+ 14 
+ 3.9 
+ 3.6 
+ 5.3 
+ 3.6 
+ Table 1: Table showing the δ ​ χ 2 \delta\chi^{2} and detection significance ( σ \sigma ) from our free retrieval with and without an added jitter term to account for residual red noise in our transmission spectrum. The δ ​ χ 2 \delta\chi^{2} are calculated with respect to the best-fit model from the free retrieval and subsequently fixing the abundance of a particular molecule from the model to the lower limit of the uniform priors (10 -10 ). The approximate the Bayes factors are calculated using the Savage-Dickey approximation on the posterior distributions. The approximate Bayes factors are converted to a detection significance using the formalism outlined in Trotta [159] . 
+ From the free retrievals we detect H 2 O (9.5 σ \sigma ), CH 4 (3.7 σ \sigma ), CO 2 (4.2 σ \sigma ), SO 2 (3.9 σ \sigma ). We describe the calculation of detection significances in Appendix  C.1 . The posterior distribution for CO, HCN, H 2 S and CS 2 does not yield any constraints for these molecules. Although, other molecules, particularly organic molecules have been included in the retrieval of mini-Neptune JWST spectra [ 140 , 34 ] , we note that the precision of the transmission spectrum in this paper does not motivate inclusion of further molecular species with weaker features in the forward model. The posterior distribution from the free retrieval is shown in Figure  C5 . This retrieval does not constrain the isothermal temperature and provides a 3 σ \sigma upper limit at 600 K. It has often been found that retrieved isothermal temperatures are lower than expected equilibrium temperature [ 106 , 7 , e.g. see] , which could be due to averaging of morning and evening terminators [ 100 ] . Furthermore, in a free retrieval the only effect temperature has is to set the size of molecular features through the scale height [ 41 ] . In our models, both the radius at the reference pressure and isothermal temperature are free parameters. However, both can affect the size of molecular features and are therefore correlated, which can be seen in posterior distributions from this retrieval. This could be the reason why we do not constrain the isothermal temperature in the free retrieval, rather we find an upper limit. The free retrieval also finds a strong scattering slope with a 3 σ \sigma upper limit for the opacity power-law at -4. The offset between NIRSpec and NIRISS is consistent with 0. From this fit we calculate a mean molecular weight of 3.5. It is important to note that in the free retrieval the H 2 O and CO 2 abundance pushed towards their upper bounds. Therefore, the mean molecular weight we calculate from this free retrieval can be interpreted as a lower limit. The retrieved parameters from this fit are provided in Table  2 . We find a reduced χ 2 \chi^{2} of 1.81.
+ Since the reduced χ 2 \chi^{2} is higher than 1, we redo the free retrieval by including an error inflation (‘jitter’) term in the likelihood function of our MCMC. Including this term relatively increases the width of the retrieved abundances. We detect H 2 O (7.5 σ \sigma ), CO 2 (3.3 σ \sigma ), SO 2 (3.6 σ \sigma ) at comparatively lower significance compared to the fit without error inflation. The reduced χ 2 \chi^{2} from this fit is 1.01. We also have a tentative detection of methane (2.6 σ \sigma ). However, upon further investigation we found that the detection significance of CH 4 was being increased due to one outlier point at 3.8  μ \mu m. When we remove that point from the retrieval the detection significance of CH 4 is reduced to 2 σ \sigma , while the other molecular abundances and detection significances do not change significantly. Therefore, we adopt the molecular detection significances from this fit: H 2 O (7.5 σ \sigma ), CO 2 (3.3 σ \sigma ), SO 2 (3.6 σ \sigma ) and a tentative detection of CH 4 (2 σ \sigma ). We verify the detection significances by estimating the Bayes factor by post-processing the posterior distribution using the Savage-Dickey approximation [ 42 ] , and using them to calculate detection significances using the formalism outlined in Trotta [159] . We find that the detection significances are consistent with the calculation based on the difference in χ 2 \chi^{2} .
+ We find that the red end of the NIRISS detector shows a large scatter and these data points appear as outliers. We test their impact on the retrieval results. We remove data points from 2.3–2.7  μ \mu m and re-run the free retrieval using the same setup. We do not include a jitter term for these ‘test retrievals’. The posterior distribution for this is shown in Figure  C6 and the best-fit values are shown in Table  2 . We find that all the parameters are consistent within 1 σ \sigma compared to the retrieval on the full dataset. We find a reduced χ 2 \chi^{2} of 1.5, which is improved compared to the full dataset fit (without jitter). However, we find that the outliers at the red end of the NIRISS SOSS detector do not significantly affect the inferred abundances from the observed spectra.
+ We note that the free retrieval does not constrain the isothermal temperature of the planet, as it pushes down to very low values ( ∼ \sim 300 K). To test the effect of this, we fix the isothermal temperature to the expected equilibrium temperature (825 K) assuming 0 bond albedo and full recirculation and run the free retrieval. The posterior distribution and retrieved parameters are shown in Figure  C7 and Table  2 respectively. We detect all the molecules that were detected using the full retrieval, however, we find slightly higher abundance for CH 4 and SO 2 ( ∼ \sim 2 σ \sigma level of significance). We find a higher offset (25 ppm) between NIRISS and NIRSpec compared to previous free retrievals. The water and CO 2 are consistent within 1 σ \sigma confidence level. We note that the reduced χ 2 \chi^{2} is 2.36, significantly higher than the full free retrieval. We conclude that the overall conclusion of a metal-rich atmosphere with detections of H 2 O, SO 2 and CO 2 remains consistent even if we fix the isothermal temperature.
+ We perform an independent atmospheric retrieval with free chemistry using the PLATON package [ 174 ] on the combined JWST data only (without the TESS and CHEOPS data points), including the same combinations of molecular species as our PetitRadtrans analysis. We generate the opacity sources at a forward model resolution of R = 20000 =20000 . We include an opaque gray cloud deck and power-law haze as our aerosol treatment. The retrieved H 2 O, SO 2 and CO 2 abundances are consistent with previous retrievals, while CO, CH 4 and NH 3 are unconstrained. The retrieved opaque gray cloud deck is significantly deeper than 10 3 bar, showing our previous runs with only a power-law opacity source is justified.
+ From the free retrievals we can conclude that we detect three molecules (H 2 O, CO 2 , SO 2 ) at detection significance higher than 3 σ \sigma confidence level for all the free retrieval setups and a tentative detection of CH 4 (2 σ \sigma ). We find a strong slope in the optical, which can be explained by a power-law model. Our models find an upper limit to the isothermal temperature ( < < 600 K at 3 σ \sigma ), which is lower than the expected equilibrium temperature (825 K) assuming 0.1 albedo and full redistribution. The retrieved offset between NIRISS and NIRSpec observations is consistent with 0 at a 1 σ \sigma level of confidence. We post-process the posterior distributions and calculate mean molecular weight ( μ \mu ). Assuming the median values of the molecular abundances we calculate a μ \mu of ∼ \sim 3. However, we note that the posterior distributions for water and CO 2 asymptotically increase towards higher values of μ \mu , and we do not constrain the CO abundance. Therefore, we interpret the measured μ \mu as a lower limit.
+ Parameter name 
+ All data 
+ 2.3-2.7 removed 
+ Platon 
+ T eq = 825 T_{\mathrm{eq}}=825  K 
+ with jitter 
+ χ ν 2 \chi^{2}_{\nu} 
+ 1.8 
+ 1.6 
+ 1.6 
+ 2.36 
+ 1.01 
+ [ H 2 ​ O ] [\mathrm{H_{2}O}] 
+ -0.6 − 0.5 + 0.3 {}^{+0.3}_{-0.5} 
+ -0.6 − 0.5 + 0.2 {}^{+0.2}_{-0.5} 
+ -0.3 − 0.5 + 0.2 {}^{+0.2}_{-0.5} 
+ -0.4 − 0.2 + 0.1 {}^{+0.1}_{-0.2} 
+ -0.7 − 1.1 + 0.3 {}^{+0.3}_{-1.1} 
+ [ CH 4 ] [\mathrm{CH_{4}}] 
+ -3.5 + 0.5 − 0.7 {}_{-0.7}^{+0.5} 
+ -3.6 + 0.6 − 1.1 {}_{-1.1}^{+0.6} 
+ < − 3.5 <-3.5 
+ -2.5 + 0.4 − 0.5 {}_{-0.5}^{+0.4} 
+ -4 + 1 − 2 {}_{-2}^{+1} 
+ [ CO ] [\mathrm{CO}] 
+ < − 2 <-2 
+ < 2 <2 
+ < − 0.6 <-0.6 
+ < − 0.6 <-0.6 
+ < − 2 <-2 
+ [ CO 2 ] [\mathrm{CO_{2}}] 
+ − 1.2 − 0.9 + 0.6 -1.2^{+0.6}_{-0.9} 
+ − 1.1 − 0.8 + 0.5 -1.1^{+0.5}_{-0.8} 
+ − 1.8 − 0.8 + 0.7 -1.8^{+0.7}_{-0.8} 
+ − 0.7 − 0.5 + 0.2 -0.7^{+0.2}_{-0.5} 
+ − 1.2 − 1.9 + 0.6 -1.2^{+0.6}_{-1.9} 
+ [ SO 2 ] [\mathrm{SO_{2}}] 
+ − 3.0 − 0.7 + 0.6 -3.0^{+0.6}_{-0.7} 
+ − 3.0 − 0.8 + 0.6 -3.0^{+0.6}_{-0.8} 
+ -4.0 − 1.5 + 1.3 {}^{+1.3}_{-1.5} 
+ − 1.8 − 0.7 + 0.5 -1.8^{+0.5}_{-0.7} 
+ − 3.0 − 1.1 + 2.0 -3.0^{+2.0}_{-1.1} 
+ [ NH 3 ] [\mathrm{NH_{3}}] 
+ < − 2 <-2 
+ < − 2 <-2 
+ < − 2 <-2 
+ < − 2 <-2 
+ < − 2 <-2 
+ R R [R ⊕ ] 
+ 3.65 − 0.01 + 0.01 {}^{+0.01}_{-0.01} 
+ 3.64 − 0.01 + 0.01 {}^{+0.01}_{-0.01} 
+ 3.57 − 0.01 + 0.01 3.57^{+0.01}_{-0.01} 
+ 3.64 − 0.01 + 0.01 {}^{+0.01}_{-0.01} 
+ 3.65 − 0.02 + 0.02 {}^{+0.02}_{-0.02} 
+ T iso T_{\mathrm{iso}} [K] 
+ < < 600 
+ < < 600 
+ < < 600 
+ 825 (fixed) 
+ < < 600 
+ log ⁡ κ cld \log{\kappa_{\mathrm{cld}}} 
+ 2.3 − 0.9 + 0.7 {}^{+0.7}_{-0.9} 
+ 2.5 − 1.1 + 0.8 {}^{+0.8}_{-1.1} 
+ 3.0 − 0.6 + 0.6 {}^{+0.6}_{-0.6} 
+ 3.3 − 0.8 + 0.5 {}^{+0.5}_{-0.8} 
+ 1.4 − 1.5 + 1.0 {}^{+1.0}_{-1.5} 
+ α \alpha 
+ < < -4 
+ < < -4 
+ < < -4 
+ -9 + 2.4 − 1.3 {}_{-1.3}^{+2.4} 
+ < < 3 
+ P cloud P_{\mathrm{cloud}} 
+ - 
+ - 
+ 5.4 + 1.3 − 1.4 {}_{-1.4}^{+1.3} 
+ - 
+ - 
+ Offset [ppm] 
+ -8 + 7 − 7 {}_{-7}^{+7} 
+ -2 + 11 − 9 {}_{-9}^{+11} 
+ − 14 − 8 + 7 -14^{+7}_{-8} 
+ -25 + 8 − 9 {}_{-9}^{+8} 
+ -5 + 12 − 12 {}_{-12}^{+12} 
+ μ \mu [amu] 
+ > > 3.5 
+ > > 3.5 
+ > > 4.4 
+ > > 3.9 
+ > > 3 
+ Table 2: best-fit parameters from the free chemistry retrieval of TOI-1130b (See Section  IV.2 ). The upper limits correspond to 3 σ \sigma upper limits. The abundances provided in this table are in mass fraction. μ \mu has been calculated from median values of detected molecular abundances and is interpreted as a lower limit. 
+ Figure 2: JWST/NIRSpec (orange) and NIRISS SOSS (red) transmission spectrum of TOI-1130b. The blue points show the transit depths derived from TESS and CHEOPS discussed in Section  III.3 . The derivation of JWST transmission spectra is discussed in Section  III.2 . The error bars shown have been scaled up by the fitted jitter factor. The black solid model shows the best-fit model from a free chemistry retrieval (including errorbar scaling) implemented using PetitRadtrans [ 112 ] . The best-fit model has a χ ν 2 {\chi}^{2}_{\nu} =1.01. The details of the forward model are outlined in Section  IV.2 . The different color lines show models where one molecule has been removed from the best-fit model. The vertical dashed regions show the absorption regions corresponding to those molecules. We detect H 2 O (7.5 σ \sigma ), CO 2 (3.3 σ \sigma ) and SO 2 (3.6 σ \sigma ) and a tentative detection of CH 4 (2 σ \sigma ). We calculate the detection significances by calculating the difference in χ 2 \chi^{2} from the best-fit model and a model where a particular molecule is removed. In Table  1 we show the χ 2 \chi^{2} values. The lower panel shows the residuals with respect to the best-fit model. Scaled up error bars have been used to calculate the residuals. The solid and dashed lines show 1 and 2 σ \sigma confidence level. 
+ IV.3 Equilibrium chemistry retrievals
+ We run an equilibrium chemistry retrieval using PetitRadtrans . All the molecules in the free retrieval were included. We note that the SO 2 , which we detect with our free retrieval is produced due to photochemistry [ 160 ] , and our equilibrium models do not produce significant amount of SO 2 . However, self-consistent forward model grids have shown that H 2 O and CO 2 are not expected to be strongly affected by photochemistry and vertical mixing for high metallicity atmospheres at the expected temperature of TOI-1130b [ 116 ] . Furthermore, including disequilibrium chemistry in forward models can make them computationally expensive, which is not ideal for a retrieval. Therefore, taking these considerations into account we model the spectrum of TOI-1130b assuming equilibrium chemistry retrieval. In later sections we will discuss sparse grid models including self-consistent treatment of chemistry to validate the results we report in this section.
+ We assumed an isothermal atmosphere and include the temperature as a free parameter. We fixed the mass to 19.8 M ⊕ [ 23 ] . The radius at the reference pressure (0.01 bar) is kept as a free parameter. The chemistry is parameterized through the atmospheric metallicity and C/O ratio. Temperature, cloud deck opacity (power law model) and offset between NIRISS and NIRSpec are included as free parameters.
+ From this retrieval we constrain the atmospheric metallicity to log ⁡ Z = 1.92 − 0.4 + 0.5 \log{Z}=1.92^{+0.5}_{-0.4} solar and the isothermal temperature to 645 − 50 + 146 {}^{+146}_{-50}  K. The retrieved isothermal temperature is lower than the expected equilibrium temperature assuming a 0 Bond albedo (825 K) and full recirculation. The C/O ratio is constrained to a 3 σ \sigma upper limit of 0.75. The retrieved parameters are shown in Table  3 . We find a reduced χ 2 \chi^{2} of 1.9. Since the reduced χ 2 \chi^{2} is higher than 1, we re-run our equilibrium chemistry retrieval by including an error inflation term in our likelihood function, similar to the free retrieval case.
+ In Figure  3 we show the best-fit model from the equilibrium chemistry retrieval with the error inflation term. The retrieved metallicity ( log ⁡ Z / Z ⊙ = 1.8 − 0.3 + 0.4 \log{Z/Z_{\mathrm{\odot}}}=1.8_{-0.3}^{+0.4} ) and C/O ratio ( 0.2 − 0.1 + 0.4 0.2^{+0.4}_{-0.1} ) are consistent with the retrieval without error inflation and the values are shown in Table  3 . We adopt these values for the rest of the analysis. We show the retrieved posterior distribution for atmospheric composition and temperature in the same figure. We also show models with solar metallicity, super-solar C/O ratio (1.0) and lower isothermal temperature ( ∼ \sim 500 K). For temperatures as low as 500 K, equilibrium models underpredicts the CO 2 absorption feature at 4.3  μ \mu m and can be ruled out at 4 σ \sigma level of significance. Similarly, low metallicity ( ∼ \sim 10 × \times solar) atmospheres and super-solar C/O ratio models overpredicts CH 4 and underpredicts CO 2 absorption features and can be ruled out at > > 5 σ \sigma level of significance.
+ To test the effect of temperature we run two retrievals by fixing the isothermal temperature to 825 K (0 bond albedo) and 625 K (bond albedo 0.3). We find that for 825 K, our retrievals converge to a higher atmospheric metallicity (300 + 200 − 100 × {}^{+200}_{-100}\times solar) compared to a free temperature fit. The C/O ratio converges 0.6 ± \pm 0.02 ( ∼ \sim solar). At higher temperatures, sub-solar C/O ratios ( ∼ \sim 0.2) do not produce methane. Therefore, to account for CH 4 the retrieval converges to a solar value. However, the reduced χ 2 \chi^{2} is 2.3 (higher than free isothermal temperature). For the 625 K retrieval, we find that the retrieved metallicity, C/O ratio and mean molecular weight are consistent with the free isothermal temperature fit. The reduced χ 2 \chi^{2} is 2 (slightly higher than the free temperature case).
+ From the equilibrium chemistry retrievals we conclude that TOI-1130b has a metal-rich atmosphere ( log ⁡ Z / Z ⊙ = 1.8 − 0.3 + 0.4 \log{Z/Z_{\odot}}=1.8_{-0.3}^{+0.4} ). We note that the posterior distribution for C/O ratio falls asymptotically, and we derive a 3 σ \sigma upper limit of 0.75. We post-process the retrieved posterior distribution for the equilibrium retrieval with the error inflation term and derived a mean molecular weight of 5.5 − 0.8 + 1.3 {}^{+1.3}_{-0.8} amu. We adopt the retrieved parameters from the equilibrium chemistry with the error inflation term for the rest of the analysis.
+ Figure 3: JWST/NIRSpec (orange) and NIRISS SOSS (red) transmission spectrum of TOI-1130b. The blue points show the transit depths derived from TESS and CHEOPS discussed in Section  III.3 . The derivation of JWST transmission spectra is discussed in Section  III.2 . The error bars shown for the observed spectra have been scaled up by the fitted jitter term from the equilibrium chemistry retrieval. The best-fit model has a χ ν 2 {\chi}^{2}_{\nu} =1.1. The black solid model shows the best-fit model from an equilibrium chemistry retrieval implemented using PetitRadtrans [ 112 ] including an error inflation term. The details of the forward model are outlined in Section  IV.3 . The different color models show the effect of varying independent parameters in our forward. We can rule out low atmospheric metallicity ( ∼ \sim 10), super-solar C/O ratio ( ∼ \sim 1), and very low isothermal temperature ( ∼ \sim 500 K) as they cannot match the CH 4 and CO 2 absorption features. The histograms in lower panels show the posterior distributions of key retrieved parameters. The mean molecular weight is derived by post-processing the metallicity and C/O posterior distributions. The best-fit parameters are shown in Table  3 . 
+ Parameter name 
+ Free T eq T_{\mathrm{eq}} 
+ T eq = 825 T_{\mathrm{eq}}=825  K 
+ T eq = 625 T_{\mathrm{eq}}=625  K 
+ Free T eq T_{\mathrm{eq}} with jitter 
+ χ ν 2 \chi^{2}_{\nu} 
+ 1.9 
+ 2.3 
+ 2.0 
+ 1.1 
+ log ⁡ Z / Z ⊙ \log{Z/Z_{\odot}} 
+ 1.9 − 0.3 + 0.5 {}^{+0.5}_{-0.3} 
+ 2.5 − 0.2 + 0.2 {}^{+0.2}_{-0.2} 
+ 1.8 − 0.3 + 0.3 {}^{+0.3}_{-0.3} 
+ 1.8 − 0.3 + 0.4 {}^{+0.4}_{-0.3} 
+ C/O ratio 
+ 0.2 − 0.1 + 0.3 {}^{+0.3}_{-0.1} 
+ 0.6 − 0.02 + 0.02 {}^{+0.02}_{-0.02} 
+ 0.2 − 0.1 + 0.2 {}^{+0.2}_{-0.1} 
+ 0.2 − 0.1 + 0.4 {}^{+0.4}_{-0.1} 
+ R R [R ⊕ ] 
+ 3.62 − 0.01 + 0.01 {}^{+0.01}_{-0.01} 
+ 3.63 − 0.007 + 0.007 {}^{+0.007}_{-0.007} 
+ 3.61 − 0.007 + 0.007 {}^{+0.007}_{-0.007} 
+ 3.62 − 0.007 + 0.007 {}^{+0.007}_{-0.007} 
+ T eq [K] 
+ 645 − 50 + 146 645^{+146}_{-50} 
+ 825 
+ 625 
+ 608 − 30 + 60 608^{+60}_{-30} 
+ log ⁡ κ cld \log{\kappa_{\mathrm{cld}}} 
+ 3.1 − 0.9 + 0.6 {}^{+0.6}_{-0.9} 
+ 2.5 − 1.1 + 0.8 {}^{+0.8}_{-1.1} 
+ 3.0 − 0.8 + 0.6 {}^{+0.6}_{-0.8} 
+ 2.9 − 1.0 + 0.7 {}^{+0.7}_{-1.0} 
+ α \alpha 
+ -9.5 + 2.0 − 1.4 {}_{-1.4}^{+2.0} 
+ -9.5 + 2.6 − 1.8 {}_{-1.8}^{+2.6} 
+ -9.5 + 2.0 − 1.5 {}_{-1.5}^{+2.0} 
+ -9.0 + 2.2 − 1.7 {}_{-1.7}^{+2.2} 
+ Offset [ppm] 
+ -10 + 7 − 7 {}_{-7}^{+7} 
+ -17 + 7 − 7 {}_{-7}^{+7} 
+ -13 + 7 − 7 {}_{-7}^{+7} 
+ -13 + 8 − 7 {}_{-7}^{+8} 
+ μ \mu [amu] 
+ 5.8 + 1.9 − 1.1 {}_{-1.1}^{+1.9} 
+ 9.3 2 + .7 − 2.6 {}_{-2.6}^{2+.7} 
+ 5.4 + 0.9 − 1.1 {}_{-1.1}^{+0.9} 
+ 5.5 + 1.3 − 0.8 {}_{-0.8}^{+1.3} 
+ Table 3: best-fit parameters from the equilibrium chemistry retrieval of TOI-1130b (See Section  IV.3 ). 
+ IV.4 Grid retrievals
+ We model the transmission spectrum of TOI-1130b using a self-consistent forward model grid generated with the 1D radiative–convective model PICASO [ 10 , 103 , 115 ] and the chemical kinetics model Photochem [ 168 , 167 ] including photochemistry. We generate temperature–pressure profiles and transmission spectra for TOI-1130 b using this setup.
+ We ran a grid of 27 models testing metallicities of 1 × 1\times , 10 × 10\times , and 100 × 100\times solar, C/O ratios of 0.3, 1.0, and 2.0, and K z ​ z K_{zz} values of 10 6 10^{6} , 10 10 10^{10} , and 10 13 ​ cm 2 ​ s − 1 10^{13}\,\mathrm{cm^{2}\,s^{-1}} . Within each model, PICASO calculated the temperature structure and radiative transfer, and Photochem provided disequilibrium abundances. We first compute a PT structure with PICASO for each grid model using the system’s stellar and planet parameters. Stellar and planetary parameters were taken from Borsato et al. [23] - T s = 4360 ​ K T_{\mathrm{s}}=4360~\mathrm{K} , log ⁡ g = 4.55 \log{g}=4.55 , [ Fe / H ] = + 0.11 [\mathrm{Fe/H}]=+0.11 , R s = 0.697 ​ R ⊙ R_{\mathrm{s}}=0.697~R_{\odot} , and M p = 19.8 ​ M ⊕ M_{\mathrm{p}}=19.8~M_{\oplus} . We set T eq = 825 ​ K T_{\mathrm{eq}}=825~\mathrm{K} and T int = 50 ​ K T_{\mathrm{int}}=50~\mathrm{K} . To match the infrared transit depth, we adopt R p = 3.55 ​ R ⊕ R_{\mathrm{p}}=3.55~R_{\oplus} .
+ Each atmosphere used 91 plane-parallel layers, logarithmically spaced in pressure between 10 5 ​ bar 10^{5}~\mathrm{bar} and 10 − 6 ​ bar 10^{-6}~\mathrm{bar} . We then ran Photochem on the same vertical grid with K z ​ z K_{zz} to include kinetics and photochemistry. We used a MUSCLES UV and optical spectrum for the nearby K-dwarf HD 85512. This is not the exact TOI-1130 SED, but it provides realistic UV for photochemistry and haze precursors. We rescaled the MUSCLES spectrum so that the flux at the planet corresponds to T eq = 825 ​ K T_{\mathrm{eq}}=825~\mathrm{K} , assuming zero albedo and full redistribution. This way we can model the UV and optical input to the atmosphere consistently. The resulting disequilibrium mixing ratios were passed back to PICASO for the transmission spectrum calculation.
+ We compare the 27 self-consistent forward model models with the observed transmission spectrum and find that the best-fit model has 100 × \times solar metallicity, C/O ratio of 0.3 and K zz =10 10 cm 2 /s. The metallicity and C/O ratio values are consistent with the equilibrium chemistry retrievals from PetitRadtrans (Section  IV.3 ). We find a reduced χ 2 \chi^{2} =3.68. However, the baseline models did not reproduce the very steep short-wavelength slope. To address this, we tested some modifications, that were applied individually and in combinations, while keeping the PT structure and baseline composition fixed.
+ First, within the coupled PICASO and Photochem model, we examined the abundances of the sulfur species, including SO 2 \mathrm{SO_{2}} observed at 4 ​ μ ​ m 4\,\mu\mathrm{m} .
+Photochemical reactions create layers dominated by SO 2 \mathrm{SO_{2}} at 10 − 6 10^{-6} to 10 − 4 ​ bar 10^{-4}~\mathrm{bar} , S 2 \mathrm{S_{2}} at 10 − 4 10^{-4} to 10 − 2 ​ bar 10^{-2}~\mathrm{bar} , with H 2 ​ S \mathrm{H_{2}S} dominating at deeper layers.
+The layer we are probing in the transmission spectrum near 4 ​ μ ​ m 4\,\mu\mathrm{m} is about 0.06 0.06 to 0.10 ​ mbar 0.10~\mathrm{mbar} .
+At that layer, H 2 ​ S \mathrm{H_{2}S} is the dominant sulfur carrier.
+To fit the observed SO 2 \mathrm{SO_{2}} abundance, we increase the sulfur inventory by ∼ 10 × \sim 10\times by multiplying all S-bearing species by 10 and renormalizing each layer so the mixing ratios sum to one. The boost raises SO 2 \mathrm{SO_{2}} and improves the fit near 4 ​ μ ​ m 4\,\mu\mathrm{m} , and we use the boosted spectrum in the model comparison. In the best-fit model, SO 2 \mathrm{SO_{2}} reaches a volume mixing ratio of 5.17 × 10 − 5 5.17\times 10^{-5} at the pressures probed by the 4 ​ μ ​ m 4\,\mu\mathrm{m} feature.
+ SO 2 abundance depends strongly on atmospheric metallicity [ 116 ] . At temperatures around 800 K SO 2 production is inefficient at solar metallicity [ 35 ] . Therefore, the detection of SO 2 in the atmosphere of TOI-1130b independently shows that it has a high metallicity atmosphere.
+ We also added a Rayleigh-like power law in the upper atmosphere to match the short-wavelength optical slope,
+ τ Rayleigh ​ ( λ ) = τ 0 ​ ( λ λ 0 ) − α , \tau_{\mathrm{Rayleigh}}(\lambda)=\tau_{0}\left(\frac{\lambda}{\lambda_{0}}\right)^{-\alpha}, 
+ with τ 0 = 0.04 \tau_{0}=0.04 at λ 0 = 0.5 ​ μ ​ m \lambda_{0}=0.5\,\mu\mathrm{m} and α = 4.5 \alpha=4.5 . We applied this to the top 20 layers setting the single scattering albedo to ω 0 ≈ 0.999 \omega_{0}\approx 0.999 and the asymmetry parameter to g 0 ≈ 0 g_{0}\approx 0 to add a steep, mostly isotropic scattering slope that matches the observed short wavelength rise in transit depth. PICASO adds this as an extra scattering opacity in the transmission calculation. With these modifications we could model the optical slope and fit the SO 2 feature better compared to the baseline model. We improve the residual χ 2 \chi^{2} to 2.53. This residual χ 2 \chi^{2} is comparable to the free chemistry and equilibrium chemistry fits with a fixed (825 K) isothermal temperature. The best-fit model from our grid with scattering and boosted Sulphur abundance is shown in Figure  4 . We note that the power-law index used for these models is consistent with the upper limit found from the atmospheric retrievals. We also tested models with α \alpha =-4.25 and -4 and we found that the χ ν 2 \chi^{2}_{\nu} did not change significantly.
+ We also tested different haze slabs with Virga [ 11 ] . We used a lab size distribution with median radius ∼ 26 ​ nm \sim 26\,\mathrm{nm} and a 15 to 60 nm span [ 67 ] . For each haze sample, Virga used the haze specific refractive indices and used PyMieScatt [ 155 ] to compute wavelength-dependent Mie efficiencies and the asymmetry parameter. PICASO mapped these inputs to per-layer τ ext \tau_{\mathrm{ext}} , ω 0 \omega_{0} , and g 0 g_{0} on its cloud grid and computed limb-viewing transmission spectra. We have tested different haze compositions, such as Titan-like reflective tholin hazes [ 82 ] , which produce a strong feature around 3.3  μ \mu m and soots [ 93 ] , which do not reproduce molecular absorption features, Saturn-like Phosphorus hazes [ 125 ] and ice-tholins, found on icy bodies of our solar system [ 83 ] . In Table  4 and Figure  4 we compare these different haze models. We find that we can rule out tholin, soot and Phosphorus hazes with high statistical significance( > > 5 σ \sigma level of confidence). We also find that a ice-tholins model is worse than base-line power-law model at 3 σ \sigma .
+ Model 
+ χ 2 \chi^{2} 
+ Rejection σ \sigma = Δ ​ χ 2 \sqrt{\Delta\chi^{2}} 
+ Baseline+Rayleigh 
+ 253 
+ - 
+ Ice-Tholin 
+ 261 
+ 3.09 
+ Tholin 
+ 325 
+ 8.55 
+ Soot 
+ 1199 
+ 30.90 
+ Phosphorus 
+ 435 
+ 13.53 
+ Table 4: Comparing the different haze models with the observed spectrum of TOI-1130b. The Δ ​ χ 2 \Delta\chi^{2} values are computed with respect to the baseline model, which is used to calculate the rejection significance of the different models. The number of degrees of freedom for each model are same. 
+ Figure 4: The transmission spectrum of TOI-1130b observed with JWST NIRISS and NIRSpec with best-fit models (100 × \times solar, 0.3 C/O ratio and K zz =10 10 cm 2 /gm) from the PICASO grid (Section  IV.4 )
+. A Rayleigh slope and Sulfur boost has been added to fit the observations. The best model reduced χ 2 \chi^{2} is 2.53. We also different haze models: Titan-like tholins [ 82 ] , comet-like ice-tholins [ 83 ] , soots [ 93 ] and Saturn-like Phosphorus haze [ 125 ] . A comparison between these models is shown in Table  4 
+ IV.5 Comparison between model fits to TOI-1130b transmission spectrum
+ We have modeled the combined TESS CHEOPS and JWST transmission spectrum TOI-1130b using a free chemistry, equilibrium chemistry retrieval and a self-consistent forward model grid. We compare the three models in Figure  5 . We find that the retrieved free chemistry abundances are consistent with both the equilibrium chemistry and self consistent forward model grid abundance profiles. We find H 2 O (7.5 σ \sigma ), CO 2 (3.3 σ \sigma ), SO 2 (3.6 σ \sigma ) and a tentative detection of CH 4 (2 σ \sigma ). The free retrieval model and the grid model (including photochemistry) show the SO 2 feature at 4  μ \mu m. Since SO 2 is mainly produced due to disequilibrium photochemistry, our equilibrium chemistry model does not produce observable amount of SO 2 . The retrieval models have been fitted using an error inflation term. The metallicity and C/O ratio we derive from the equilibrium chemistry model and grid model are consistent with each other ( ∼ \sim 100 × \times solar, C/O ∼ \sim 3 σ \sigma upper limit of 0.75). This results in a μ \mu of 5.5 − 0.8 + 1.3 {}^{+1.3}_{-0.8} amu. This is also consistent with the free retrieval that finds a lower limit of 3 amu. For the free retrieval, the isothermal temperature is low ( ∼ \sim 400 K) compared to the equilibrium chemistry retrieval and grid model. Therefore, we find that the width of the 4.3  μ \mu m CO 2 feature is smaller in the free retrieval best-fit model. We conclude that considering the differences in all three fitting approaches, all three agree to a metal-rich high mean molecular weight atmosphere.
+ Figure 5: Transmission spectrum of TOI-1130b with the best-fit free chemistry, equilibrium chemistry and grid model overplotted (left) and comparison between retrieved abundances from the three model fits for TOI-1130b (right). The points shown on the right panel are the best fit mass fractions from the free retrieval. The H 2 O and CO 2 posterior distributions shows a lower limit, where as the other molecules show gaussian distributions. Therefore H 2 O and CO 2 data points are shown with upper arrows. The solid lines show chemical abundance profiles from equilibrium chemistry and the dashed lines show the chemical profiles from the self-consistent forward model grid. 
+ IV.6 Potential He escape from TOI-1130b
+ In Figure  6 we show the transmission spectrum of TOI-1130b, zoomed in on the 1.083  μ \mu m He triplet feature, which has been used as a tracer of atmospheric escape [ 127 , 150 ] . We do not find a significant planetary He absorption feature. We use the formalism outlined in [ 128 ] to derive the transmission spectrum. We take a 20 pixel half-width region centered on the He line and normalize the stellar 1D spectrum by fitting a straight line. From the continuum normalized spectrum, we calculate the mean in-transit spectrum and mean out of transit spectrum.
+ We compare this spectrum with models calculated using the publicly available p-winds code [ 44 ] . We adopt the stellar SED for HD 85512 from the MUSCLES survey [ 53 ] . We calculate a grid of models assuming two different temperatures of the upper atmosphere (8000 K and 10000 K) and three mass loss rates (10 9 , 10 10 , 10 11 g/s). We find that for both temperatures high mass loss rates (10 11 g/s) produce a deep He absorption feature and can be ruled out by the observed spectrum.
+ Figure 6: We show the transmission spectrum of TOI-1130b, zoomed in on the He triplet feature. We derive this spectrum using a formalism described in Section  IV.6 . The overplotted models have been calculated using the publicly available p-winds [ 44 ] code. Red lines correspond to upper atmosphere temperature of 8000 K and blue lines correspond to 10000 K models. The different line styles correspond to different mass loss rates. 
+ .
+ V Discussion
+ V.1 Origin of volatiles in TOI-1130b: accretion beyond water ice line
+ The orbital architecture (inner mini-Neptune and outer hot Jupiter) and the 2:1 mean motion resonance of the TOI-1130 system provides strong hints that this system assembled beyond the water ice line and migrated inwards due to disk migration. It has been hypothesized that mini-Neptunes could have originated beyond the ice line and later migrate [ 139 , 162 , 172 ] . In this case, the planet would have access to volatile-rich solids that can be accreted to increase the volatile budget of the planet [ 21 , 20 ] . This would lead to volatile-rich interiors [ 2 ] and atmospheres [ 1 ] .
+ The high mean molecular weight atmosphere (5.5 − 0.8 + 1.3 {}^{+1.3}_{-0.8} amu) our transmission spectrum has revealed for TOI-1130b indicates that it is volatile-rich: 72% H 2 /He and 20% H 2 O by mass. This is consistent with formation beyond the ice line and significant accretion of volatile-rich solids and disk gas rich in H 2 /He to form a high mean molecular weight envelope. The disk within the water ice line can be enriched with volatiles due to pebble drift and evaporation [ 22 , 144 ] , however due to the presence of the hot Jupiter in the TOI-1130 system, the migrating pebbles would be blocked [ 20 ] , leaving it volatile-poor. Therefore, if TOI-1130b accreted within the water ice line, it would be difficult to explain its observed atmospheric metal enrichment. Furthermore, it has been shown that in-situ formation results in low C/O ratio [ 151 ] , and the detection of both H 2 O and CO 2 in TOI-1130b is consistent with formation beyond the ice line.
+ TOI-1130b occupies a rare location in the radius-period diagram: with a radius of 3.66 R ⊕ and orbital period of ∼ \sim 4 days, it lies at the edge of the radius cliff with an occurrence rate of < < 1% [ 37 ] . One of the leading theories for the formation of mini-Neptunes is the ‘gas-dwarf scenario’ [ 131 , 133 ] : in-situ formation [ 94 , 95 ] and subsequent evolution due to mass loss mechanisms [ 129 , 58 ] . These mechanisms naturally remove significant amount of H/He from close-in small planets and sculpt them to smaller radii, leading to the dearth of planets larger than 3 R ⊕ and forming the radius cliff. However, recent studies have pointed out that mass loss processes alone cannot explain the radius cliff [ 38 , 96 ] and may require different formation mechanisms, such as formation beyond the ice line and migration [ 32 , 29 ] . If, TOI-1130b was born with a high mean molecular weight, it would not undergo significant atmospheric mass loss [ 170 ] and would retain its size through its evolutionary phase [ 142 ] . This could explain its position on the radius-period diagram. The non-detection of planetary He absorption (Figure  6 ) is consistent with this. Assuming a mass loss rate upper limit of 10 11 g/s, we calculate that the planet would lose ∼ \sim 0.5M ⊕ over 1 Gyr, and therefore not undergo significant evolution.
+ V.2 Alternative source of volatiles in TOI-1130b
+ Recent studies have shown that interior-atmosphere interactions could have a significant impact on the atmospheric composition of low mass planets [ 97 , 147 , 141 ] , like mini-Neptunes, as their interior and envelope mass fractions are comparable. For these mini-Neptunes, it has been suggested that global magma oceans can exist at the interior atmosphere boundary [ 43 ] , and interactions between the magma and atmosphere can outgas significant amount of volatiles, like water [ 86 ] . These interactions can affect metal mass fraction [ 165 ] and elemental abundance ratios [ 166 , 151 ] , which have been traditionally linked to planet formation [ 126 ] . For instance, Nixon et al. [123] have shown that the volatiles detected in the mini-Neptune TOI-270d [ 17 ] can be explained by magma-atmosphere interactions.
+ However, these models are well suited for low mass mini-Neptunes. TOI-1130b, with an estimated envelope mass fraction of 25%, assuming 15 M ⊕ core, and a high mean molecular weight atmosphere ( ∼ \sim 5.5) lies at a transition between low mass mini-Neptunes and more massive Neptune-like planets. It has been suggested that for planets with high pressure at the interior-envelope boundary, magma is likely to solidify [ 28 , 30 ] , and cut-off interior atmosphere interactions. Comparing TOI-1130b with grids presented in Breza et al. [28] , we find that it lies in a region where it is difficult to predict whether it will have a liquid magma ocean. Furthermore, strong vertical mixing is necessary to affect the atmospheric composition of the observable atmosphere, even if magma-atmosphere interactions are happening [ 166 ] . Therefore, for planets with high envelope mass fraction, such as TOI-1130b, current models do not predict how strongly their observable atmospheres can be affected due to these interactions.
+ V.3 Comparing TOI-1130b with mini-Neptunes/super-Neptunes
+ TOI-1130b lies at the edge of the radius cliff; a transition between the smaller mini-Neptunes and the larger and rarer super-Neptunes. In this section, we compare the inferred atmospheric properties of TOI-1130b with both mini-Neptunes and super-Neptunes.
+ V.3.1 Mean molecular weight
+ TOI-1130b has a mean molecular weight of 5.5 − 0.8 1.3 {}^{1.3}_{-0.8} derived from the best-fit retrieval models. In Figure  7 we compare its mean molecular weight with mini-Neptunes and super-Neptunes with constrained μ \mu from HST/JWST observations. The sample of planets used for this comparison is shown in Table  D1 . TOI-1130b has similar μ \mu to mini-Neptunes like TOI-270d ( ∼ \sim 5.5, Benneke et al. 17 ) and GJ3470b ( ∼ \sim 6, Beatty et al. 13 ). It has been hypothesized that the atmospheric mean molecular weight is dependent on the temperature Benneke et al. [17] , Madhusudhan et al. [101] . Above a critical temperature ( ∼ \sim 350 K), water is vapourized and mixes into the atmosphere with lighter gases like H 2 and He. These warm mini-Neptunes have been classified as ‘miscible envelope mini-Neptunes’ [ 17 ] . Although TOI-1130b is more massive than typical mini-Neptunes like TOI-270d, its atmospheric μ \mu makes it consistent with the miscible envelope scenario. Compared to the mini-Neptunes, super-Neptunes like HAT-P-11b [ 31 ] and HAT-P-26b seem to have low μ \mu atmospheres, comparable to H/He dominated atmospheres of gas giants. Therefore, although TOI-1130b is comparable to HAT-P-11b (25 M ⊕ ) and HAT-P-26b (19 M ⊕ ) in terms of mass, their atmospheres appear very different (volatile-rich versus H/He dominated). With more planets being observed near the radius cliff in future we will be able to test whether truly a transition in atmospheric composition occurs in this region.
+ Figure 7: Mean molecular weight ( μ \mu ) of mini/super-Neptunes as a function of equilibrium temperature. The μ \mu are taken from literature and shown in Table D1 . We show TOI-1130b on this figure. We calculate the mean molecular weight from the posterior distribution of the equilibrium chemistry retrieval (Section  IV.3 ). The blue vertical line marks the critical temperature for condensation of water (350 K) as proposed in Madhusudhan et al. [101] . The schematic on the right demonstrates this idea. Above the critical temperature, the water in the planet is vapourized and mixed with the H/He envelope to form either H 2 -H 2 O mixed envelopes (miscible envelope mini-Neptune) or steam dominated envelopes (steam worlds). The intermediate μ \mu of TOI-1130b likely aligns it with the miscible envelope mini-Neptunes. 
+ V.3.2 SO2 detection in mini-Neptunes
+ Figure 8: SO 2 abundance as a function of irradiation temperature and atmospheric metallicity (left) adapted from Crossfield et al. [35] . TOI-1130b joins GJ3470b as the second mini-Neptune with a SO 2 detection, and is consistent with a high metallicity atmosphere. 
+ From the free retrievals we constrain the SO 2 abundance to a mass fraction of 10 -3 and a volume mixing ratio (VMR) of 10 -4 . In Figure  8 we show TOI-1130b in the atmospheric metallicity-irradiation temperature plane with SO 2 abundance contours from self-consistent forward model grids that include sulphur photochemistry [ 36 , 35 ] . TOI-1130b joins GJ3470b [ 13 ] as a second mature mini-Neptune with a detected SO 2 feature.
+ SO 2 production is strongly dependent on equilibrium temperature and atmospheric metallicity [ 116 ] . For TOI-1130b, the predicted SO 2 abundance is very low for metallicities below 30 × \times solar. Therefore, the SO 2 detection independently rules out such low metallicity atmospheres, consistent with our finding from equilibrium chemistry retrievals. We also find that for temperatures below 600 K SO 2 production requires extremely high metallicity ( > > 500 | t i m e s |times solar). This is consistent with non detections reported for cooler mini-Neptunes, such as TOI-270d [ 17 ] or K2-18b [ 102 ] , and detections for warmer min-Neptunes like GJ3470b and TOI-1130b.
+ V.3.3 Atmospheric feature size as a function of temperature
+ A quadratic temperature dependent trend has been reported for molecular absorption feature size for mini-Neptunes/super-Neptunes [ 24 ] . This trend has been reported based on the 1.4  μ \mu m water absorption feature accessible to HST/WFC3. The fitted trend shows that the water feature amplitude size is attenuated between 500–700 K.
+ We re-examine this trend using a sample of mini-Neptunes and super-Neptunes shown in Table  D2 . We calculate their expected equilibrium temperature assuming an albedo of 0.3 (as assumed in Brande et al. [24] ). For planets with published JWST transmission spectra, we assume the best-fit value or lower limit on μ \mu from literature for the calculation. For those planets without a published mean molecular weight we assume 100 × \times solar metallicity and solar C/O ratio, which approximately translates to a μ \mu of 4. We define the scale height metric in Eqn  V.3.3 [ 24 ] ,
+ A H ≡ ( δ λ 0 − δ λ 1 ) ​ ( R ∗ 2 / 2 ​ H ​ R p ) . A_{H}\equiv(\delta_{\lambda_{0}}-\delta_{\lambda_{1}})(R^{2}_{*}/2\,H\,R_{p})\ . 
+ We calculate A H A_{H} for the 1.4  μ \mu m water band ( λ 0 = 1.4 ​ μ \lambda_{0}=1.4\,\mu m, λ 1 = 1.25 ​ μ \lambda_{1}=1.25\,\mu m), and for the CO 2 band ( λ 0 \lambda_{0} =4.3, λ 1 \lambda_{1} =4.15). δ λ \delta_{\lambda} corresponds to the transit depth at a particular wavelength. The wavelengths in our calculation are chosen such that we compare the center and wings of a molecular feature.
+For TOI-1130b we calculate an equilibrium temperature of 780 K (assuming 0.3 albedo and full recirculation) and a μ \mu of 5.5 for this calculation. We find A H H 2 ​ O A_{H}^{\mathrm{H_{2}O}} =2.3 ± \pm 1.3 and A H CO 2 A_{H}^{\mathrm{CO_{2}}} =6.4 ± \pm 2.1 for TOI-1130b. The values and data used for calculation of A H A_{H} for the other planets in the sample is shown in Table  D2 .
+ We re-derive the quadratic trend by including new JWST observations that had not been used in Brande et al. [24] . We find that if we include data points below 1000 K, the new fit parameters are consistent with Brande et al. [24] fit within 2 σ \sigma , however, if we include planets hotter than 1000 K, we find a much weaker quadratic trend. The quadratic term is consistent with 0. TOI-1130b is consistent with the quadratic A H H 2 ​ O A_{H}^{\mathrm{H_{2}O}} trend presented in Brande et al. [24] as well as the new fit we derive. We do not find a significant trend for A H CO 2 A_{H}^{\mathrm{CO_{2}}} . We find that a flat line fit for A H CO 2 A_{H}^{\mathrm{CO_{2}}} gives χ ν 2 \chi^{2}_{\nu} =1.07 whereas a quadratic fit gives 1.4. The A H H 2 ​ O A{{}_{H}}^{\mathrm{H_{2}O}} trend seems consistent with both mini-Neptunes and super-Neptunes cooler than 1000 K.
+ One of the potential explanations for the quadratic A H H 2 ​ O A_{H}^{\mathrm{H_{2}O}} trend is the presence of photochemical hazes [ 55 ] . Haze production becomes efficient at temperatures around 600 K due to increasing methane abundance [ 56 , 52 ] and decreases with increasing temperature [ 66 ] . At low temperatures ( < 400 <400  K) lab experiments have shown that haze production could decrease [ 171 ] . Haze opacity decreases at longer IR wavelengths [ 80 ] . Therefore, the 4.3 ​ μ 4.3\,\mu m CO 2 feature could be less attenuated compared to the 1.4 ​ μ 1.4\,\mu m water feature, which is consistent with the non-detection of a trend for A H CO 2 A_{H}^{\mathrm{CO_{2}}} . It has been predicted that for equilibrium temperatures higher than 950 K the aerosol opacity is dominated by silicate (SiO 2 ) condensation [ 55 ] . Silicate clouds have been detected for hot Jupiters [ 60 , 78 ] and directly imaged planets [ 109 , 68 ] in the temperature range of 1000-1500 K. We find that including planets with temperature higher than 1000 K weakens the quadratic trend in the water band. Interestingly, the only data point in our sample that is  1000 K and has a CO 2 feature also lies below the best-fit trend. This could potentially be due to the formation of silicate clouds at temperatures around 1000 K, which would have an effect on both bands discussed here. Therefore, at temperatures around 1000 K we could see a transition between the dominant aerosol composition from hazes to clouds, and clouds would attenuate the molecular features across all wavelengths, unlike hazes that affect blue wavelengths more. However, we note that the sample size of planets are small and we need future JWST observations in this parameter space to confirm this potential trend.
+ Figure 9: Scale height metric (Eqn  V.3.3 ) for mini/super-Neptunes as a function of temperature. Upper panel is water band 1.4 ​ μ 1.4\,\mu m and lower panel CO 2 band 4.3 ​ μ 4.3\,\mu m. We show TOI-1130b on this diagram with
+ A H H 2 ​ O = 2.3 ± 1.3 A_{H}^{\mathrm{H_{2}O}}=2.3\pm 1.3 and A H CO 2 = 6.4 ± 2.1 A_{H}^{\mathrm{CO_{2}}}=6.4\pm 2.1 assuming a μ \mu of 5.5. We overplot a tentative quadratic trend reported in Brande et al. [24] for A H H 2 ​ O A_{H}^{\mathrm{H_{2}O}} using only HST data (red solid line). We refit a quadratic function with the JWST data points included and it gives a trend consistent with Brande et al. [24] if we do not include data points beyond 1000 K (red solid line). Including the two points after 1000 K finds a weaker quadratic fit (blue dashed line). The flat dashed line in the lower panel shows the best-fit flat line to the sample. The temperatures used in this plot have been calculated assuming an albedo of 0.3 and full recirculation.
+The data used to generate this Figure is shown in Table  D2 . 
+ VI Summary and Conclusions
+ In this paper we present the transmission spectrum of TOI-1130b (3.66 R ⊕ , 19.8 M ⊕ , 825 K) observed using JWST NIRISS/SOSS and NIRSpec/G395H (one transit per instrument). We also combine the JWST observations with the TESS and CHEOPS transit depths (Section  III.3 ) It is a part of a rare multi-transiting system, with an inner mini-Neptune (TOI-1130b) and an outer hot Jupiter (TOI-1130c). Such systems have a low occurrence rate of ∼ \sim 7–8% among the hot Jupiter population [ 146 ] , and cannot be formed through high-eccentricity migration [ 40 ] . The two planets are in a 2:1 MMR [ 23 , 89 ] , which indicates formation beyond the ice line and migration driven by disk interactions [ 59 ] . Interestingly, we note that the inner mini-Neptune lies at the edge of the so called ‘radius cliff’, which is a sparsely populated part of the exoplanet radius-period space [ 37 ] . The unique architecture of this system constrains its formation history, and allows us to test whether formation location and atmospheric composition are correlated.
+ We detect H 2 O (7.5 σ \sigma ), CO 2 (3.3 σ \sigma ) and SO 2 (3.6 σ \sigma ) and a tentative detection of CH 4 (2 σ \sigma ) from the combined transmission spectrum (Figure  2 ). We used PetitRadtrans [ 112 ] and PLATON [ 173 ] to run free chemistry retrievals (Section  IV.2 ). We find that the molecular detections and detected abundances are consistent within 1 σ \sigma between the two independent retrieval frameworks (Table  2 ). We ran equilibrium chemistry retrieval (Section  IV.3 ) using PetitRadtrans . We constrained the atmospheric metallicity ( log ⁡ Z / Z ⊙ = 1.8 − 0.3 + 0.4 \log{Z/Z_{\odot}}=1.8_{-0.3}^{+0.4} ) and a 3 σ \sigma upper limit to the C/O ratio ( < < 0.75). We post process our samples to calculate the atmospheric μ \mu ( 5.5 − 0.8 + 1.3 5.5^{+1.3}_{-0.8}  amu), confirming the volatile-rich nature of the atmosphere of this mini-Neptune. We run a grid of self-consistent forward models with PICASO [ 115 ] , and compare with the observed transmission spectra of TOI-1130b. We find a best-fit metallicity of 100 × \times solar and a C/O ratio of 0.3, consistent with the results from the equilibrium chemistry retrieval. The detection of SO 2 , which is a photochemical product [ 160 ] , also confirms the high metallicity of the atmosphere of this planet. SO 2 has been shown to be strongly dependent on atmospheric metallicity [ 36 ] , and its detection rules out solar metallicity atmospheres [ 35 , 116 ] . We detect a slope in the optical part of the NIRISS/SOSS spectrum, which is consistent with the TESS and CHEOPS transit depths. The slope can be modeled using a Rayleigh/super-Rayleigh power-law model. However, haze models like Titan-like tholin, soot and phosphorus hazes can be ruled out for this atmosphere at > > 5 σ \sigma level of confidence (Figure  4 ). We did not detect a significant He absorption signal in NIRISS/SOSS transmission spectrum, and using p-winds models [ 44 ] we can put an upper limit on the atmospheric escape rate ( < < 10 11 g/s).
+ TOI-1130b joins two other mini-Neptunes, TOI-270d [ 17 ] and GJ3470b [ 13 ] , with volatile-rich high μ \mu (5-6 amu) atmospheres. The μ \mu for TOI-1130b falls in between a pure H/H e envelope and a pure steam envelope, and is consistent with an atmosphere where H/He and volatiles like H 2 O are well mixed (miscible envelope mini-Neptune, Benneke et al. [17] ). If we assume that this planet was born in-situ, it would be difficult to explain its high volatile enrichment. At such close proximity to the star, the available solids are dominated by refractories. Although the gas phase can be enriched by migrating and evaporating pebbles, the presence of the hot Jupiter outside its orbit would cut-off this supply, the so-called ‘pebble-filtering’ effect [ 20 ] . Alternatively, if the planet was born beyond the ice line, it would have access to volatile-rich solids. It has been hypothesized that mini-Neptunes could have originated beyond the water ice line and been born with volatile-rich atmospheres and interiors [ 21 , 2 ] . Therefore, the high μ \mu we find for TOI-1130b is consistent with formation beyond the ice line and agrees with the inferred formation scenario from its orbital architecture. If we assume that TOI-1130b was born with a volatile-rich atmosphere, it is unlikely to have significant mass/radius evolution [ 1 , 142 ] . It has been shown that high μ \mu atmospheres could have low atmospheric escape [ 170 ] , which is consistent with the non-detection of helium escape signal. Therefore, if we assume that this planet was born with a high μ \mu atmosphere, it could have maintained its original position on the period-radius space at the end of its migration phase. This could potentially explain its location at the edge of the ‘radius cliff’. Furthermore, the detection of Carbon bearing molecules along with water is also consistent with a formation beyond the ice line, as in-situ formation models predict very low C/O ratios [ 151 ] .
+ The discovery of H/He rich low mean molecular weight atmospheres of young sub-Neptunes [ 6 , 157 , 7 ] , demographics of small planet population [ 54 ] and young transiting planets [ 161 ] , evidence of atmospheric escape in mature mini-Neptunes [ 128 ] provide evidence for the ‘gas-dwarf’ in-situ formation scenario for mini-Neptunes [ 142 ] . However, the volatile-rich atmosphere of TOI-1130b, along with its unique orbital architecture and position in the radius-period diagram provide evidence that the mini-Neptunes do not have a homogeneous formation history, and ex-situ volatile-rich formation mechanisms contribute to some fraction of their population [ 29 , 32 ] .
+ Alternatively, it has been suggested that the source of volatiles in the atmospheres of mini-Neptunes could come from interior-atmosphere interactions [ 97 , 43 ] . Although it has been shown to explain the volatile budget of low mass mini-Neptunes like TOI-270d [ 123 ] , it is unclear whether such large scale magma oceans can exist for the more massive mini-Neptunes, like TOI-1130b [ 28 , 30 ] . Further theoretical investigation of interior structure models of mini-Neptunes is necessary to understand the extent to which interior atmosphere interactions can alter primordial composition of high mass mini-Neptunes.
+ These observations are associated with program GO 3385. SB acknowledges the support for this program provided by NASA through a grant from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-03127. C.X.H acknowledges that her research is sponsored by the Australian Research Council Future Fellowship FT240100016. G.Z. acknowledges that his research is sponsored by the Australian Research Council.
+CHEOPS is an ESA mission in partnership with Switzerland with important contributions to the payload and the ground segment from
+Austria, Belgium, France, Germany, Hungary, Italy, Portugal, Spain, Sweden,
+and the United Kingdom. The CHEOPS Consortium would like to gratefully
+acknowledge the support received by all the agencies, offices, universities, and
+industries involved. Their flexibility and willingness to explore new approaches
+were essential to the success of this mission. CHEOPS data analysed in this article will be made available in the CHEOPS mission archive. The authors acknowledge support from the Swiss NCCR PlanetS and the Swiss National Science Foundation. This work has been carried out within the framework of the NCCR PlanetS supported by the Swiss National Science Foundation under grants 51NF40182901 and 51NF40205606. J.K. acknowledges support from the Swedish Research Council (Project Grant 2017-04945 and 2022-04043) and of the Swiss National Science Foundation under grant number TMSGI2_211697. H.P. acknowledges support by the Spanish Ministry of Science and Innovation with the Ramón y Cajal fellowship number RYC2021-031798-I. A.B. was supported by the Swedish National Space Agency.
+Funding from the University of La Laguna and the Spanish Ministry of Universities is acknowledged. ASTEP benefited from the support of the French and Italian polar agencies IPEV and PNRA in the framework of the Concordia station program.
+ References
+ [1] 
+ A. Aguichine, N. Batalha, J. J. Fortney, N. Nettelmann, J. E. Owen, and E. M.-R. Kempton (2025) 
+ Evolution of Steam Worlds: Energetic Aspects .
+ ApJ 988 ( 2 ), pp. 186 .
+ External Links: Document ,
+ 2412.17945 
+ Cited by: §V.1 ,
+ §VI .
+ [2] 
+ A. Aguichine, O. Mousis, M. Deleuil, and E. Marcq (2021) 
+ Mass-Radius Relationships for Irradiated Ocean Planets .
+ ApJ 914 ( 2 ), pp. 84 .
+ External Links: Document ,
+ 2105.01102 
+ Cited by: §V.1 ,
+ §VI .
+ [3] 
+ E. Ahrer, M. Radica, C. Piaulet-Ghorayeb, E. Raul, L. Wiser, L. Welbanks, L. Acuña, R. Allart, L. Coulombe, A. Louca, R. MacDonald, M. Saidel, T. M. Evans-Soma, B. Benneke, D. Christie, T. G. Beatty, C. Cadieux, R. Cloutier, R. Doyon, J. J. Fortney, A. Gagnebin, C. Gapp, H. Innes, H. A. Knutson, T. Komacek, J. Krissansen-Totton, Y. Miguel, R. Pierrehumbert, P. Roy, and H. E. Schlichting (2025) 
+ Escaping Helium and a Highly Muted Spectrum Suggest a Metal-enriched Atmosphere on Sub-Neptune GJ 3090 b from JWST Transit Spectroscopy .
+ ApJ 985 ( 1 ), pp. L10 .
+ External Links: Document ,
+ 2504.20428 
+ Cited by: Table D1 ,
+ Table D2 .
+ [4] 
+ L. Alderson, S. E. Moran, N. L. Wallack, N. E. Batalha, N. F. Wogan, A. Dattilo, H. R. Wakeford, J. A. Redai, M. K. Alam, A. Aguichine, N. M. Batalha, A. Gagnebin, P. Gao, J. Kirk, M. López-Morales, A. Meech, J. Teske, and A. Wolfgang (2025) 
+ JWST COMPASS: NIRSpec/G395H Transmission Observations of the Super-Earth TOI-776 b .
+ AJ 169 ( 3 ), pp. 142 .
+ External Links: Document ,
+ 2501.14596 
+ Cited by: §III.1 .
+ [5] 
+ L. Alderson, H. R. Wakeford, M. K. Alam, N. E. Batalha, J. D. Lothringer, J. Adams Redai, S. Barat, J. Brande, M. Damiano, T. Daylan, N. Espinoza, L. Flagg, J. M. Goyal, D. Grant, R. Hu, J. Inglis, E. K. H. Lee, T. Mikal-Evans, L. Ramos-Rosado, P. Roy, N. L. Wallack, N. M. Batalha, J. L. Bean, B. Benneke, Z. K. Berta-Thompson, A. L. Carter, Q. Changeat, K. D. Colón, I. J. M. Crossfield, J. Désert, D. Foreman-Mackey, N. P. Gibson, L. Kreidberg, M. R. Line, M. López-Morales, K. Molaverdikhani, S. E. Moran, G. Morello, J. I. Moses, S. Mukherjee, E. Schlawin, D. K. Sing, K. B. Stevenson, J. Taylor, K. Aggarwal, E. Ahrer, N. H. Allen, J. K. Barstow, T. J. Bell, J. Blecic, S. L. Casewell, K. L. Chubb, N. Crouzet, P. E. Cubillos, L. Decin, A. D. Feinstein, J. J. Fortney, J. Harrington, K. Heng, N. Iro, E. M. -R. Kempton, J. Kirk, H. A. Knutson, J. Krick, J. Leconte, M. Lendl, R. J. MacDonald, L. Mancini, M. Mansfield, E. M. May, N. J. Mayne, Y. Miguel, N. K. Nikolov, K. Ohno, E. Palle, V. Parmentier, D. J. M. Petit dit de la Roche, C. Piaulet, D. Powell, B. V. Rackham, S. Redfield, L. K. Rogers, Z. Rustamkulov, X. Tan, P. Tremblin, S. Tsai, J. D. Turner, M. de Val-Borro, O. Venot, L. Welbanks, P. J. Wheatley, and X. Zhang (2023) 
+ Early Release Science of the exoplanet WASP-39b with JWST NIRSpec G395H .
+ Nature 614 ( 7949 ), pp. 664–669 .
+ External Links: Document ,
+ 2211.10488 
+ Cited by: §A.1 ,
+ §III.2 .
+ [6] 
+ S. Barat, J. Désert, J. M. Goyal, A. Vazan, Y. Kawashima, J. J. Fortney, J. L. Bean, M. R. Line, V. Panwar, B. Jacobs, H. Shivkumar, J. Sikora, R. Baeyens, A. Oklopčić, T. J. David, and J. H. Livingston (2024) 
+ First comparative exoplanetology within a transiting multi-planet system: Comparing the atmospheres of V1298 Tau b and c .
+ A&A 692 , pp. A198 .
+ External Links: Document ,
+ 2407.14995 
+ Cited by: §VI .
+ [7] 
+ S. Barat, J. Désert, S. Mukherjee, J. M. Goyal, Q. Xue, Y. Kawashima, A. Vazan, W. Misener, H. E. Schlichting, J. J. Fortney, J. L. Bean, S. Avarsekar, G. W. Henry, R. Baeyens, M. R. Line, J. H. Livingston, T. David, E. A. Petigura, J. T. Sikora, H. Shivkumar, A. D. Feinstein, and A. Oklopčić (2025) 
+ A Metal-poor Atmosphere with a Hot Interior for a Young Sub-Neptune Progenitor: JWST/NIRSpec Transmission Spectrum of V1298 Tau b .
+ AJ 170 ( 3 ), pp. 165 .
+ External Links: Document ,
+ 2507.08837 
+ Cited by: §III.1 ,
+ §IV.2 ,
+ §VI .
+ [8] 
+ S. Barat, J. Désert, A. Vazan, R. Baeyens, M. R. Line, J. J. Fortney, T. J. David, J. H. Livingston, B. Jacobs, V. Panwar, H. Shivkumar, K. O. Todorov, L. Pino, G. Mraz, and E. A. Petigura (2024) 
+ The metal-poor atmosphere of a potential sub-Neptune progenitor .
+ Nature Astronomy 8 , pp. 899–908 .
+ External Links: Document ,
+ 2312.16924 
+ Cited by: §III.2 .
+ [9] 
+ N. E. Batalha, A. Mandell, K. Pontoppidan, K. B. Stevenson, N. K. Lewis, J. Kalirai, N. Earl, T. Greene, L. Albert, and L. D. Nielsen (2017) 
+ PandExo: A Community Tool for Transiting Exoplanet Science with JWST & HST .
+ PASP 129 ( 976 ), pp. 064501 .
+ External Links: Document ,
+ 1702.01820 
+ Cited by: §III.2 .
+ [10] 
+ N. E. Batalha, M. S. Marley, N. K. Lewis, and J. J. Fortney (2019) 
+ Exoplanet Reflected-light Spectroscopy with PICASO .
+ ApJ 878 ( 1 ), pp. 70 .
+ External Links: Document ,
+ 1904.09355 
+ Cited by: §IV.4 .
+ [11] 
+ N. E. Batalha, C. M. Rooney, C. Visscher, S. E. Moran, M. S. Marley, A. R. Sengupta, S. Kiefer, M. G. Lodge, J. Mang, C. V. Morley, S. Mukherjee, J. J. Fortney, P. Gao, N. K. Lewis, L. C. Mayorga, L. A. Pearce, and H. R. Wakeford (2025) 
+ Condensation Clouds in Substellar Atmospheres with Virga .
+ arXiv e-prints , pp. arXiv:2508.15102 .
+ External Links: Document ,
+ 2508.15102 
+ Cited by: §IV.4 .
+ [12] 
+ K. Batygin, P. H. Bodenheimer, and G. P. Laughlin (2016) 
+ In Situ Formation and Dynamical Evolution of Hot Jupiter Systems .
+ ApJ 829 ( 2 ), pp. 114 .
+ External Links: Document ,
+ 1511.09157 
+ Cited by: §I .
+ [13] 
+ T. G. Beatty, L. Welbanks, E. Schlawin, T. J. Bell, M. R. Line, M. Murphy, I. Edelman, T. P. Greene, J. J. Fortney, G. W. Henry, S. Mukherjee, K. Ohno, V. Parmentier, E. Rauscher, L. S. Wiser, and K. E. Arnold (2024) 
+ Sulfur Dioxide and Other Molecular Species in the Atmosphere of the Sub-Neptune GJ 3470 b .
+ arXiv e-prints , pp. arXiv:2406.04450 .
+ External Links: Document ,
+ 2406.04450 
+ Cited by: Table D1 ,
+ Table D2 ,
+ §IV.2 ,
+ §V.3.1 ,
+ §V.3.2 ,
+ §VI .
+ [14] 
+ C. Beaugé, T. A. Michtchenko, and S. Ferraz-Mello (2006) 
+ Planetary migration and extrasolar planets in the 2/1 mean-motion resonance .
+ MNRAS 365 ( 4 ), pp. 1160–1170 .
+ External Links: Document ,
+ astro-ph/0404166 
+ Cited by: §I .
+ [15] 
+ J. C. Becker, A. Vanderburg, F. C. Adams, S. A. Rappaport, and H. M. Schwengeler (2015) 
+ WASP-47: A Hot Jupiter System with Two Additional Planets Discovered by K2 .
+ ApJ 812 ( 2 ), pp. L18 .
+ External Links: Document ,
+ 1508.02411 
+ Cited by: §I .
+ [16] 
+ T. Bell, E. Ahrer, J. Brande, A. Carter, A. Feinstein, G. Caloca, M. Mansfield, S. Zieba, C. Piaulet, B. Benneke, J. Filippazzo, E. May, P. Roy, L. Kreidberg, and K. Stevenson (2022) 
+ Eureka!: An End-to-End Pipeline for JWST Time-Series Observations .
+ The Journal of Open Source Software 7 ( 79 ), pp. 4503 .
+ External Links: Document ,
+ 2207.03585 
+ Cited by: §A.1 ,
+ Figure 1 ,
+ §III.1 .
+ [17] 
+ B. Benneke, P. Roy, L. Coulombe, M. Radica, C. Piaulet, E. Ahrer, R. Pierrehumbert, J. Krissansen-Totton, H. E. Schlichting, R. Hu, J. Yang, D. Christie, D. Thorngren, E. D. Young, S. Pelletier, H. A. Knutson, Y. Miguel, T. M. Evans-Soma, C. Dorn, A. Gagnebin, J. J. Fortney, T. Komacek, R. MacDonald, E. Raul, R. Cloutier, L. Acuna, D. Lafrenière, C. Cadieux, R. Doyon, L. Welbanks, and R. Allart (2024) 
+ JWST Reveals CH 4 {}_{4} , CO 2 {}_{2} , and H 2 {}_{2} O in a Metal-rich Miscible Atmosphere on a Two-Earth-Radius Exoplanet .
+ arXiv e-prints , pp. arXiv:2403.03325 .
+ External Links: Document ,
+ 2403.03325 
+ Cited by: Table D1 ,
+ Table D2 ,
+ §IV.2 ,
+ §V.2 ,
+ §V.3.1 ,
+ §V.3.2 ,
+ §VI .
+ [18] 
+ W. Benz, C. Broeg, A. Fortier, N. Rando, T. Beck, M. Beck, D. Queloz, D. Ehrenreich, P. F. L. Maxted, K. G. Isaak, N. Billot, Y. Alibert, R. Alonso, C. António, J. Asquier, T. Bandy, T. Bárczy, D. Barrado, S. C. C. Barros, W. Baumjohann, A. Bekkelien, M. Bergomi, F. Biondi, X. Bonfils, L. Borsato, A. Brandeker, M.-D. Busch, J. Cabrera, V. Cessa, S. Charnoz, B. Chazelas, A. Collier Cameron, C. Corral Van Damme, D. Cortes, M. B. Davies, M. Deleuil, A. Deline, L. Delrez, O. Demangeon, B. O. Demory, A. Erikson, J. Farinato, L. Fossati, M. Fridlund, D. Futyan, D. Gandolfi, A. Garcia Munoz, M. Gillon, P. Guterman, A. Gutierrez, J. Hasiba, K. Heng, E. Hernandez, S. Hoyer, L. L. Kiss, Z. Kovacs, T. Kuntzer, J. Laskar, A. Lecavelier des Etangs, M. Lendl, A. López, I. Lora, C. Lovis, T. Lüftinger, D. Magrin, L. Malvasio, L. Marafatto, H. Michaelis, D. de Miguel, D. Modrego, M. Munari, V. Nascimbeni, G. Olofsson, H. Ottacher, R. Ottensamer, I. Pagano, R. Palacios, E. Pallé, G. Peter, D. Piazza, G. Piotto, A. Pizarro, D. Pollaco, R. Ragazzoni, F. Ratti, H. Rauer, I. Ribas, M. Rieder, R. Rohlfs, F. Safa, M. Salatti, N. C. Santos, G. Scandariato, D. Ségransan, A. E. Simon, A. M. S. Smith, M. Sordet, S. G. Sousa, M. Steller, G. M. Szabó, J. Szoke, N. Thomas, M. Tschentscher, S. Udry, V. Van Grootel, V. Viotto, I. Walter, N. A. Walton, F. Wildi, and D. Wolter (2021) 
+ The CHEOPS mission .
+ Experimental Astronomy 51 ( 1 ), pp. 109–151 .
+ External Links: Document ,
+ 2009.11633 
+ Cited by: §II.1 .
+ [19] 
+ B. Bitsch, A. Morbidelli, A. Johansen, E. Lega, M. Lambrechts, and A. Crida (2018) 
+ Pebble-isolation mass: Scaling law and implications for the formation of super-Earths and gas giants .
+ A&A 612 , pp. A30 .
+ External Links: Document ,
+ 1801.02341 
+ Cited by: §I .
+ [20] 
+ B. Bitsch, S. N. Raymond, L. A. Buchhave, A. Bello-Arufe, A. D. Rathcke, and A. D. Schneider (2021) 
+ Dry or water world? How the water contents of inner sub-Neptunes constrain giant planet formation and the location of the water ice line .
+ A&A 649 , pp. L5 .
+ External Links: Document ,
+ 2104.11631 
+ Cited by: §I ,
+ §V.1 ,
+ §V.1 ,
+ §VI .
+ [21] 
+ B. Bitsch, S. N. Raymond, and A. Izidoro (2019) 
+ Rocky super-Earths or waterworlds: the interplay of planet migration, pebble accretion, and disc evolution .
+ A&A 624 , pp. A109 .
+ External Links: Document ,
+ 1903.02488 
+ Cited by: §V.1 ,
+ §VI .
+ [22] 
+ R. A. Booth, C. J. Clarke, N. Madhusudhan, and J. D. Ilee (2017) 
+ Chemical enrichment of giant planets and discs due to pebble drift .
+ MNRAS 469 ( 4 ), pp. 3994–4011 .
+ External Links: Document ,
+ 1705.03305 
+ Cited by: §V.1 .
+ [23] 
+ L. Borsato, D. Degen, A. Leleu, M. J. Hooton, J. A. Egger, A. Bekkelien, A. Brandeker, A. Collier Cameron, M. N. Günther, V. Nascimbeni, C. M. Persson, A. Bonfanti, T. G. Wilson, A. C. M. Correia, T. Zingales, T. Guillot, A. H. M. J. Triaud, G. Piotto, D. Gandolfi, L. Abe, Y. Alibert, R. Alonso, T. Bárczy, D. B. Navascues, S. C. C. Barros, W. Baumjohann, T. Beck, P. Bendjoya, W. Benz, N. Billot, C. Broeg, M. -D. Busch, Sz. Csizmadia, P. E. Cubillos, M. B. Davies, M. Deleuil, A. Deline, L. Delrez, O. D. S. Demangeon, B. -O. Demory, A. Derekas, B. Edwards, D. Ehrenreich, A. Erikson, A. Fortier, L. Fossati, M. Fridlund, K. Gazeas, M. Gillon, M. Güdel, A. Heitzmann, Ch. Helling, S. Hoyer, K. G. Isaak, L. L. Kiss, J. Korth, K. W. F. Lam, J. Laskar, A. Lecavelier des Etangs, M. Lendl, D. Magrin, L. Marafatto, P. F. L. Maxted, M. Mecina, D. Mékarnia, C. Mordasini, D. Mura, G. Olofsson, R. Ottensamer, I. Pagano, E. Pallé, G. Peter, D. Pollacco, D. Queloz, R. Ragazzoni, N. Rando, F. Ratti, H. Rauer, I. Ribas, S. Salmon, N. C. Santos, G. Scandariato, D. Ségransan, A. E. Simon, A. M. S. Smith, S. G. Sousa, M. Stalport, O. Suarez, S. Sulis, Gy. M. Szabó, S. Udry, V. Van Grootel, J. Venturini, E. Villaver, N. A. Walton, and D. Wolter (2024) 
+ Characterisation of the warm-Jupiter TOI-1130 system with CHEOPS and a photo-dynamical approach .
+ A&A 689 , pp. A52 .
+ External Links: Document ,
+ 2407.06097 
+ Cited by: §B.1 ,
+ §B.2 ,
+ Figure C7 ,
+ §C.1 ,
+ Appendix E ,
+ §I ,
+ §II.1 ,
+ §II.2 ,
+ §III.2 ,
+ §IV.2 ,
+ §IV.3 ,
+ §IV.4 ,
+ §VI ,
+ footnote 1 .
+ [24] 
+ J. Brande, I. J. M. Crossfield, L. Kreidberg, C. V. Morley, T. Barman, B. Benneke, J. L. Christiansen, D. Dragomir, J. J. Fortney, T. P. Greene, K. K. Hardegree-Ullman, A. W. Howard, H. A. Knutson, J. D. Lothringer, and T. Mikal-Evans (2024) 
+ Clouds and clarity: revisiting atmospheric feature trends in neptune-size exoplanets .
+ The Astrophysical Journal Letters 961 ( 1 ), pp. L23 .
+ External Links: Document ,
+ Link 
+ Cited by: Table D2 ,
+ Figure 9 ,
+ §V.3.3 ,
+ §V.3.3 ,
+ §V.3.3 .
+ [25] 
+ J. Brande, I. J. M. Crossfield, L. Kreidberg, A. Oklopčić, A. S. Polanski, T. Barman, B. Benneke, J. L. Christiansen, D. Dragomir, D. Foreman-Mackey, J. J. Fortney, T. P. Greene, A. W. Howard, H. A. Knutson, J. D. Lothringer, T. Mikal-Evans, and C. V. Morley (2022) 
+ A Mirage or an Oasis? Water Vapor in the Atmosphere of the Warm Neptune TOI-674 b .
+ AJ 164 ( 5 ), pp. 197 .
+ External Links: Document ,
+ 2201.04197 
+ Cited by: Table D2 .
+ [26] 
+ A. Brandeker, K. Heng, M. Lendl, J. A. Patel, B. M. Morris, C. Broeg, P. Guterman, M. Beck, P. F. L. Maxted, O. Demangeon, L. Delrez, B.-O. Demory, D. Kitzmann, N. C. Santos, V. Singh, Y. Alibert, R. Alonso, G. Anglada, T. Bárczy, D. Barrado y Navascues, S. C. C. Barros, W. Baumjohann, T. Beck, W. Benz, N. Billot, X. Bonfils, G. Bruno, J. Cabrera, S. Charnoz, A. Collier Cameron, C. Corral van Damme, Sz. Csizmadia, M. B. Davies, M. Deleuil, A. Deline, D. Ehrenreich, A. Erikson, J. Farinato, A. Fortier, L. Fossati, M. Fridlund, D. Gandolfi, M. Gillon, M. Güdel, S. Hoyer, K. G. Isaak, L. Kiss, J. Laskar, A. Lecavelier des Etangs, C. Lovis, A. Luntzer, D. Magrin, V. Nascimbeni, G. Olofsson, R. Ottensamer, I. Pagano, E. Pallé, G. Peter, G. Piotto, D. Pollacco, D. Queloz, R. Ragazzoni, N. Rando, H. Rauer, I. Ribas, G. Scandariato, D. Ségransan, A. E. Simon, A. M. S. Smith, S. G. Sousa, M. Steller, G. M. Szabó, N. Thomas, S. Udry, V. Van Grootel, N. Walton, and D. Wolter (2022) 
+ CHEOPS geometric albedo of the hot Jupiter HD 209458 b .
+ A&A 659 , pp. L4 .
+ External Links: Document ,
+ 2202.11516 
+ Cited by: §II.1 .
+ [27] 
+ PIPE: Extracting PSF photometry from CHEOPS data 
+ Note: Astrophysics Source Code Library, record ascl:2404.002 
+ External Links: 2404.002 
+ Cited by: §II.1 .
+ [28] 
+ B. Breza, M. C. Nixon, and E. M.-R. Kempton (2025) 
+ Not All Sub-Neptune Exoplanets Have Magma Oceans .
+ ApJ 993 ( 2 ), pp. L46 .
+ External Links: Document ,
+ 2509.20429 
+ Cited by: §V.2 ,
+ §VI .
+ [29] 
+ R. Burn, C. Mordasini, L. Mishra, J. Haldemann, J. Venturini, A. Emsenhuber, and T. Henning (2024) 
+ A radius valley between migrated steam worlds and evaporated rocky cores .
+ Nature Astronomy 8 , pp. 463–471 .
+ External Links: Document ,
+ 2401.04380 
+ Cited by: §I ,
+ §V.1 ,
+ §VI .
+ [30] 
+ R. Calder, O. Shorttle, H. Nicholls, T. Lichtenberg, and C. Guimond (2025) 
+ Most Rocky Sub-Neptunes are Molten: Mapping the Solidification Shoreline for Gas Dwarf Exoplanets .
+ arXiv e-prints , pp. arXiv:2512.05816 .
+ External Links: Document ,
+ 2512.05816 
+ Cited by: §V.2 ,
+ §VI .
+ [31] 
+ Y. Chachan, H. A. Knutson, P. Gao, T. Kataria, I. Wong, G. W. Henry, B. Benneke, M. Zhang, J. Barstow, J. L. Bean, T. Mikal-Evans, N. K. Lewis, M. Mansfield, M. López-Morales, N. Nikolov, D. K. Sing, and H. Wakeford (2019) 
+ A Hubble PanCET Study of HAT-P-11b: A Cloudy Neptune with a Low Atmospheric Metallicity .
+ AJ 158 ( 6 ), pp. 244 .
+ External Links: Document ,
+ 1910.07523 
+ Cited by: Table D1 ,
+ Table D2 ,
+ §V.3.1 .
+ [32] 
+ A. Chakrabarty, G. D. Mulders, A. Aguichine, and N. Batalha (2026) 
+ The Radius Cliff is a Waterfall: Explaining Sub-Neptune Exoplanets with Steam Worlds .
+ ApJ 999 ( 2 ), pp. 188 .
+ External Links: Document ,
+ 2602.11923 
+ Cited by: §I ,
+ §V.1 ,
+ §VI .
+ [33] 
+ S. Chatterjee, E. B. Ford, S. Matsumura, and F. A. Rasio (2008) 
+ Dynamical Outcomes of Planet-Planet Scattering .
+ ApJ 686 ( 1 ), pp. 580–602 .
+ External Links: Document ,
+ astro-ph/0703166 
+ Cited by: §I .
+ [34] 
+ S. Constantinou, N. Madhusudhan, and M. Holmberg (2026) 
+ The atmospheric composition of TOI-270 d .
+ A&A 705 , pp. A25 .
+ External Links: Document ,
+ 2511.13830 
+ Cited by: §C.1 ,
+ §IV.2 .
+ [35] 
+ I. J. M. Crossfield, E. Ahrer, J. Brande, L. Kreidberg, J. Lothringer, C. Piaulet-Ghorayeb, J. Polman, L. Welbanks, J. Kirk, D. Powell, and N. Khorshid (2025) 
+ Mapping the SO2 Shoreline in Gas Giant Exoplanets .
+ arXiv e-prints , pp. arXiv:2509.14318 .
+ External Links: Document ,
+ 2509.14318 
+ Cited by: §IV.4 ,
+ Figure 8 ,
+ §V.3.2 ,
+ §VI .
+ [36] 
+ I. J. M. Crossfield (2023) 
+ Volatile-to-sulfur Ratios Can Recover a Gas Giant’s Accretion History .
+ ApJ 952 ( 1 ), pp. L18 .
+ External Links: Document ,
+ 2303.17622 
+ Cited by: §V.3.2 ,
+ §VI .
+ [37] 
+ A. Dattilo, N. M. Batalha, and S. Bryson (2023) 
+ A Unified Treatment of Kepler Occurrence to Trace Planet Evolution. I. Methodology .
+ AJ 166 ( 3 ), pp. 122 .
+ External Links: Document ,
+ 2308.00103 
+ Cited by: §I ,
+ §V.1 ,
+ §VI .
+ [38] 
+ A. Dattilo and N. M. Batalha (2024) 
+ A Unified Treatment of Kepler Occurrence to Trace Planet Evolution. II. The Radius Cliff Formed by Atmospheric Escape .
+ AJ 167 ( 6 ), pp. 288 .
+ External Links: Document ,
+ 2404.15172 
+ Cited by: §I ,
+ §V.1 .
+ [39] 
+ B. Davenport, E. M. -R. Kempton, M. C. Nixon, J. Ih, D. Deming, G. Fu, E. M. May, J. L. Bean, P. Gao, L. Rogers, and M. Malik (2025) 
+ TOI-421 b: A Hot Sub-Neptune with a Haze-free, Low Mean Molecular Weight Atmosphere .
+ ApJ 984 ( 2 ), pp. L44 .
+ External Links: Document ,
+ 2501.01498 
+ Cited by: Table D1 ,
+ Table D2 ,
+ §III.1 .
+ [40] 
+ R. I. Dawson and J. A. Johnson (2018) 
+ Origins of Hot Jupiters .
+ ARA&A 56 , pp. 175–221 .
+ External Links: Document ,
+ 1801.06117 
+ Cited by: §I ,
+ §I ,
+ §VI .
+ [41] 
+ J. de Wit and S. Seager (2013) 
+ Constraining Exoplanet Mass from Transmission Spectroscopy .
+ Science 342 ( 6165 ), pp. 1473–1477 .
+ External Links: Document ,
+ 1401.6181 
+ Cited by: §IV.2 .
+ [42] 
+ J. M. Dickey (1971) 
+ The weighted likelihood ratio, linear hypotheses on normal location parameters .
+ The Annals of Mathematical Statistics 42 ( 1 ), pp. 204–223 .
+ External Links: ISSN 00034851, 21688990 ,
+ Link 
+ Cited by: §C.1 ,
+ §IV.2 .
+ [43] 
+ C. Dorn and T. Lichtenberg (2021) 
+ Hidden Water in Magma Ocean Exoplanets .
+ ApJ 922 ( 1 ), pp. L4 .
+ External Links: Document ,
+ 2110.15069 
+ Cited by: §V.2 ,
+ §VI .
+ [44] 
+ L. A. Dos Santos, A. A. Vidotto, S. Vissapragada, M. K. Alam, R. Allart, V. Bourrier, J. Kirk, J. V. Seidel, and D. Ehrenreich (2022) 
+ p-winds: An open-source Python code to model planetary outflows and upper atmospheres .
+ A&A 659 , pp. A62 .
+ External Links: Document ,
+ 2111.11370 
+ Cited by: Figure 6 ,
+ §IV.6 ,
+ §VI .
+ [45] 
+ B. Edwards, Q. Changeat, A. Tsiaras, K. H. Yip, A. F. Al-Refaie, L. Anisman, M. F. Bieger, A. Gressier, S. Shibata, N. Skaf, J. Bouwman, J. Y-K. Cho, M. Ikoma, O. Venot, I. Waldmann, P. Lagage, and G. Tinetti (2022) 
+ Exploring the ability of hst wfc3 g141 to uncover trends in populations of exoplanet atmospheres through a homogeneous transmission survey of 70 gaseous planets .
+ arXiv .
+ External Links: Document ,
+ Link 
+ Cited by: Table D2 .
+ [46] 
+ N. Espinoza and A. Jordán (2015) 
+ Limb darkening and exoplanets: testing stellar model atmospheres and identifying biases in transit parameters .
+ MNRAS 450 ( 2 ), pp. 1879–1899 .
+ External Links: Document ,
+ 1503.07020 
+ Cited by: §B.1 .
+ [47] 
+ N. Espinoza, L. Úbeda, S. M. Birkmann, P. Ferruit, J. A. Valenti, D. K. Sing, Z. Rustamkulov, M. Regan, S. Kendrew, E. Sabbi, E. Schlawin, T. Beatty, L. Albert, T. P. Greene, N. Nikolov, D. Karakla, C. Keyes, C. Alves de Oliveira, T. Böker, M. Pena-Guerrero, G. Giardino, N. Kumari, E. Manjavacas, C. Proffitt, and T. Rawle (2023) 
+ Spectroscopic Time-series Performance of JWST/NIRSpec from Commissioning Observations .
+ PASP 135 ( 1043 ), pp. 018002 .
+ External Links: Document ,
+ 2211.01459 
+ Cited by: §A.1 ,
+ Figure 1 ,
+ §III.2 .
+ [48] 
+ A. D. Feinstein, R. A. Booth, J. B. Bergner, J. D. Lothringer, E. C. Matthews, L. Welbanks, Y. Miguel, B. Bitsch, L. E. J. Eriksson, J. Kirk, S. Pelletier, A. B. T. Penzlin, A. A. A. Piette, C. Piaulet-Ghorayeb, K. Schwarz, D. Turrini, L. Acuña-Aguirre, E. Ahrer, M. G. Barber, J. Brande, A. Chakrabarty, I. J. M. Crossfield, G. Marleau, H. Huang, A. Johansen, L. Kreidberg, J. H. Livingston, R. Luque, M. Oreshenko, E. Pacetti, G. Perotti, J. Polman, B. Prinoth, D. A. Semenov, J. B. Simon, J. Teske, and N. Whiteford (2025) 
+ On Linking Planet Formation Models, Protoplanetary Disk Properties, and Mature Gas Giant Exoplanet Atmospheres .
+ arXiv e-prints , pp. arXiv:2506.00669 .
+ External Links: Document ,
+ 2506.00669 
+ Cited by: §I .
+ [49] 
+ A. D. Feinstein, M. Radica, L. Welbanks, C. A. Murray, K. Ohno, L. Coulombe, N. Espinoza, J. L. Bean, J. K. Teske, B. Benneke, M. R. Line, Z. Rustamkulov, A. Saba, A. Tsiaras, J. K. Barstow, J. J. Fortney, P. Gao, H. A. Knutson, R. J. MacDonald, T. Mikal-Evans, B. V. Rackham, J. Taylor, V. Parmentier, N. M. Batalha, Z. K. Berta-Thompson, A. L. Carter, Q. Changeat, L. A. dos Santos, N. P. Gibson, J. M. Goyal, L. Kreidberg, M. López-Morales, J. D. Lothringer, Y. Miguel, K. Molaverdikhani, S. E. Moran, G. Morello, S. Mukherjee, D. K. Sing, K. B. Stevenson, H. R. Wakeford, E. Ahrer, M. K. Alam, L. Alderson, N. H. Allen, N. E. Batalha, T. J. Bell, J. Blecic, J. Brande, C. Caceres, S. L. Casewell, K. L. Chubb, I. J. M. Crossfield, N. Crouzet, P. E. Cubillos, L. Decin, J. Désert, J. Harrington, K. Heng, T. Henning, N. Iro, E. M. -R. Kempton, S. Kendrew, J. Kirk, J. Krick, P. Lagage, M. Lendl, L. Mancini, M. Mansfield, E. M. May, N. J. Mayne, N. K. Nikolov, E. Palle, D. J. M. Petit dit de la Roche, C. Piaulet, D. Powell, S. Redfield, L. K. Rogers, M. T. Roman, P. Roy, M. C. Nixon, E. Schlawin, X. Tan, P. Tremblin, J. D. Turner, O. Venot, W. C. Waalkes, P. J. Wheatley, and X. Zhang (2023) 
+ Early Release Science of the exoplanet WASP-39b with JWST NIRISS .
+ Nature 614 ( 7949 ), pp. 670–675 .
+ External Links: Document ,
+ 2211.10493 
+ Cited by: §A.2 .
+ [50] 
+ D. Foreman-Mackey, D. W. Hogg, D. Lang, and J. Goodman (2013) 
+ emcee: The MCMC Hammer .
+ PASP 125 ( 925 ), pp. 306 .
+ External Links: Document ,
+ 1202.3665 
+ Cited by: §B.1 ,
+ §B.2 .
+ [51] 
+ J. J. Fortney, R. I. Dawson, and T. D. Komacek (2021) 
+ Hot Jupiters: Origins, Structure, Atmospheres .
+ Journal of Geophysical Research (Planets) 126 ( 3 ), pp. e06629 .
+ External Links: Document ,
+ 2102.05064 
+ Cited by: §I .
+ [52] 
+ J. J. Fortney, C. Visscher, M. S. Marley, C. E. Hood, M. R. Line, D. P. Thorngren, R. S. Freedman, and R. Lupu (2020) 
+ Beyond Equilibrium Temperature: How the Atmosphere/Interior Connection Affects the Onset of Methane, Ammonia, and Clouds in Warm Transiting Giant Planets .
+ AJ 160 ( 6 ), pp. 288 .
+ External Links: Document ,
+ 2010.00146 
+ Cited by: §V.3.3 .
+ [53] 
+ K. France, R. O. P. Loyd, A. Youngblood, A. Brown, P. C. Schneider, S. L. Hawley, C. S. Froning, J. L. Linsky, A. Roberge, A. P. Buccino, J. R. A. Davenport, J. M. Fontenla, L. Kaltenegger, A. F. Kowalski, P. J. D. Mauas, Y. Miguel, S. Redfield, S. Rugheimer, F. Tian, M. C. Vieytes, L. M. Walkowicz, and K. L. Weisenburger (2016) 
+ The MUSCLES Treasury Survey. I. Motivation and Overview .
+ ApJ 820 ( 2 ), pp. 89 .
+ External Links: Document ,
+ 1602.09142 
+ Cited by: §IV.6 .
+ [54] 
+ B. J. Fulton, E. A. Petigura, A. W. Howard, H. Isaacson, G. W. Marcy, P. A. Cargile, L. Hebb, L. M. Weiss, J. A. Johnson, T. D. Morton, E. Sinukoff, I. J. M. Crossfield, and L. A. Hirsch (2017) 
+ The california-KeplerSurvey. III. a gap in the radius distribution of small planets .
+ The Astronomical Journal 154 ( 3 ), pp. 109 .
+ External Links: Document ,
+ Link 
+ Cited by: §I ,
+ §VI .
+ [55] 
+ P. Gao, D. P. Thorngren, E. K. H. Lee, J. J. Fortney, C. V. Morley, H. R. Wakeford, D. K. Powell, K. B. Stevenson, and X. Zhang (2020) 
+ Aerosol composition of hot giant exoplanets dominated by silicates and hydrocarbon hazes .
+ Nature Astronomy 4 , pp. 951–956 .
+ External Links: Document ,
+ 2005.11939 
+ Cited by: §V.3.3 .
+ [56] 
+ P. Gao and X. Zhang (2020) 
+ Deflating Super-puffs: Impact of Photochemical Hazes on the Observed Mass-Radius Relationship of Low-mass Planets .
+ ApJ 890 ( 2 ), pp. 93 .
+ External Links: Document ,
+ 2001.00055 
+ Cited by: §V.3.3 .
+ [57] 
+ N. P. Gibson, S. Aigrain, J. K. Barstow, T. M. Evans, L. N. Fletcher, and P. G. J. Irwin (2013) 
+ A Gemini ground-based transmission spectrum of WASP-29b: a featureless spectrum from 515 to 720 nm .
+ MNRAS 428 ( 4 ), pp. 3680–3692 .
+ External Links: Document ,
+ 1210.7798 
+ Cited by: §III.2 .
+ [58] 
+ S. Ginzburg, H. E. Schlichting, and R. Sari (2018) 
+ Core-powered mass-loss and the radius distribution of small exoplanets .
+ MNRAS 476 ( 1 ), pp. 759–765 .
+ External Links: Document ,
+ 1708.01621 
+ Cited by: §I ,
+ §V.1 .
+ [59] 
+ P. Goldreich and S. Tremaine (1980) 
+ Disk-satellite interactions. .
+ ApJ 241 , pp. 425–441 .
+ External Links: Document 
+ Cited by: §VI .
+ [60] 
+ D. Grant, N. K. Lewis, H. R. Wakeford, N. E. Batalha, A. Glidden, J. Goyal, E. Mullens, R. J. MacDonald, E. M. May, S. Seager, K. B. Stevenson, J. A. Valenti, C. Visscher, L. Alderson, N. H. Allen, C. I. Cañas, K. Colón, M. Clampin, N. Espinoza, A. Gressier, J. Huang, Z. Lin, D. Long, D. R. Louie, M. Peña-Guerrero, S. Ranjan, K. S. Sotzen, D. Valentine, J. Anderson, W. O. Balmer, A. Bellini, K. K. W. Hoch, J. Kammerer, M. Libralato, C. M. Mountain, M. D. Perrin, L. Pueyo, E. Rickman, I. Rebollido, S. T. Sohn, R. P. van der Marel, and L. L. Watkins (2023) 
+ JWST-TST DREAMS: Quartz Clouds in the Atmosphere of WASP-17b .
+ ApJ 956 ( 2 ), pp. L32 .
+ External Links: Document ,
+ 2310.08637 
+ Cited by: §V.3.3 .
+ [61] 
+ D. Grant and H. Wakeford (2024) 
+ ExoTiC-LD: thirty seconds to stellar limb-darkening coefficients .
+ The Journal of Open Source Software 9 ( 100 ), pp. 6816 .
+ External Links: Document ,
+ 2408.10341 
+ Cited by: §B.1 ,
+ Figure 1 ,
+ §III.2 .
+ [62] 
+ A. Gressier, N. E. Batalha, N. Wogan, L. Alderson, D. Doud, N. Espinoza, R. J. MacDonald, H. R. Wakeford, J. A. Valenti, N. K. Lewis, S. Seager, K. B. Stevenson, N. H. Allen, C. I. Cañas, R. C. Challener, A. Glidden, J. Huang, Z. Lin, D. R. Louie, C. Maguire, E. Mullens, K. Sotzen, D. Valentine, M. Clampin, L. Pueyo, R. P. van der Marel, and C. M. Mountain (2025) 
+ JWST-TST DREAMS: Sulfur dioxide in the atmosphere of the Neptune-mass planet HAT-P-26 b from NIRSpec G395H transmission spectroscopy .
+ arXiv e-prints , pp. arXiv:2509.16082 .
+ External Links: Document ,
+ 2509.16082 
+ Cited by: Table D1 ,
+ Table D2 .
+ [63] 
+ T. Guillot, L. Abe, A. Agabi, J.-P. Rivet, J.-B. Daban, D. Mékarnia, E. Aristidi, F.-X. Schmider, N. Crouzet, I. Gonçalves, C. Gouvret, S. Ottogalli, H. Faradji, P.-E. Blanc, E. Bondoux, and F. Valbousquet (2015) 
+ Thermalizing a telescope in Antarctica - analysis of ASTEP observations .
+ Astronomische Nachrichten 336 ( 7 ), pp. 638 .
+ External Links: Document ,
+ 1506.06009 
+ Cited by: §II.2 .
+ [64] 
+ A. Gupta and H. E. Schlichting (2019) 
+ Sculpting the valley in the radius distribution of small exoplanets as a by-product of planet formation: the core-powered mass-loss mechanism .
+ Monthly Notices of the Royal Astronomical Society 487 ( 1 ), pp. 24–33 .
+ External Links: ISSN 0035-8711 ,
+ Document ,
+ Link ,
+ https://academic.oup.com/mnras/article-pdf/487/1/24/28693821/stz1230.pdf 
+ Cited by: §I .
+ [65] 
+ T. Haugbølle, P. Weber, D. P. Wielandt, P. Benítez-Llambay, M. Bizzarro, O. Gressel, and M. E. Pessah (2019) 
+ Probing the Protosolar Disk Using Dust Filtering at Gaps in the Early Solar System .
+ AJ 158 ( 2 ), pp. 55 .
+ External Links: Document ,
+ 1903.12274 
+ Cited by: §I .
+ [66] 
+ C. He, S. M. Hörst, N. K. Lewis, X. Yu, J. I. Moses, E. M.-R. Kempton, M. S. Marley, P. McGuiggan, C. V. Morley, J. A. Valenti, and V. Vuitton (2018) 
+ Photochemical haze formation in the atmospheres of super-earths and mini-neptunes .
+ The Astronomical Journal 156 ( 1 ), pp. 38 .
+ External Links: Document ,
+ Link 
+ Cited by: §V.3.3 .
+ [67] 
+ C. He, S. M. Hörst, N. K. Lewis, X. Yu, J. I. Moses, E. M.-R. Kempton, P. McGuiggan, C. V. Morley, J. A. Valenti, and V. Vuitton (2018) 
+ Laboratory Simulations of Haze Formation in the Atmospheres of Super-Earths and Mini-Neptunes: Particle Color and Size Distribution .
+ ApJ 856 ( 1 ), pp. L3 .
+ External Links: Document ,
+ 1803.01706 
+ Cited by: §IV.4 .
+ [68] 
+ K. K. W. Hoch, M. Rowland, S. Petrus, E. Nasedkin, C. Ingebretsen, J. Kammerer, M. Perrin, V. D’Orazi, W. O. Balmer, T. Barman, M. Bonnefoy, G. Chauvin, C. Chen, R. J. De Rosa, J. Girard, E. Gonzales, M. Kenworthy, Q. M. Konopacky, B. Macintosh, S. E. Moran, C. V. Morley, P. Palma-Bifani, L. Pueyo, B. Ren, E. Rickman, J. -B. Ruffio, C. A. Theissen, K. Ward-Duong, and Y. Zhang (2025) 
+ Silicate clouds and a circumplanetary disk in the YSES-1 exoplanet system .
+ Nature 643 ( 8073 ), pp. 938–942 .
+ External Links: Document ,
+ 2507.18861 
+ Cited by: §V.3.3 .
+ [69] 
+ M. Holmberg and N. Madhusudhan (2023) 
+ Exoplanet spectroscopy with JWST NIRISS: diagnostics and case studies .
+ MNRAS 524 ( 1 ), pp. 377–402 .
+ External Links: Document ,
+ 2306.04676 
+ Cited by: §C.1 .
+ [70] 
+ K. Horne (1986) 
+ An optimal extraction algorithm for CCD spectroscopy. .
+ PASP 98 , pp. 609–617 .
+ External Links: Document 
+ Cited by: §A.1 .
+ [71] 
+ S. Hoyer, P. Guterman, O. Demangeon, S. G. Sousa, M. Deleuil, J. C. Meunier, and W. Benz (2020) 
+ Expected performances of the Characterising Exoplanet Satellite (CHEOPS). III. Data reduction pipeline: architecture and simulated performances .
+ A&A 635 , pp. A24 .
+ External Links: Document ,
+ 1909.08363 
+ Cited by: §II.1 .
+ [72] 
+ D. C. Hsu, E. B. Ford, D. Ragozzine, and K. Ashby (2019) 
+ Occurrence Rates of Planets Orbiting FGK Stars: Combining Kepler DR25, Gaia DR2, and Bayesian Inference .
+ AJ 158 ( 3 ), pp. 109 .
+ External Links: Document ,
+ 1902.01417 
+ Cited by: §I .
+ [73] 
+ C. Huang, Y. Wu, and A. H. M. J. Triaud (2016) 
+ Warm Jupiters Are Less Lonely than Hot Jupiters: Close Neighbors .
+ ApJ 825 ( 2 ), pp. 98 .
+ External Links: Document ,
+ 1601.05095 
+ Cited by: §I .
+ [74] 
+ C. X. Huang, S. N. Quinn, A. Vanderburg, J. Becker, J. E. Rodriguez, F. J. Pozuelos, D. Gandolfi, G. Zhou, A. W. Mann, K. A. Collins, I. Crossfield, K. Barkaoui, K. I. Collins, M. Fridlund, M. Gillon, E. J. Gonzales, M. N. Günther, T. J. Henry, S. B. Howell, H. James, W. Jao, E. Jehin, E. L. N. Jensen, S. R. Kane, J. J. Lissauer, E. Matthews, R. A. Matson, L. A. Paredes, J. E. Schlieder, K. G. Stassun, A. Shporer, L. Sha, T. Tan, I. Georgieva, S. Mathur, E. Palle, C. M. Persson, V. Van Eylen, G. R. Ricker, R. K. Vanderspek, D. W. Latham, J. N. Winn, S. Seager, J. M. Jenkins, C. J. Burke, R. F. Goeke, S. Rinehart, M. E. Rose, E. B. Ting, G. Torres, and I. Wong (2020) 
+ TESS Spots a Hot Jupiter with an Inner Transiting Neptune .
+ ApJ 892 ( 1 ), pp. L7 .
+ External Links: Document ,
+ 2003.10852 
+ Cited by: §I ,
+ §I .
+ [75] 
+ C. X. Huang, A. Vanderburg, A. Pál, L. Sha, L. Yu, W. Fong, M. Fausnaugh, A. Shporer, N. Guerrero, R. Vanderspek, and G. Ricker (2020) 
+ Photometry of 10 Million Stars from the First Two Years of TESS Full Frame Images: Part I .
+ Research Notes of the American Astronomical Society 4 ( 11 ), pp. 204 .
+ External Links: Document ,
+ 2011.06459 
+ Cited by: §II.1 .
+ [76] 
+ C. X. Huang, A. Vanderburg, A. Pál, L. Sha, L. Yu, W. Fong, M. Fausnaugh, A. Shporer, N. Guerrero, R. Vanderspek, and G. Ricker (2020) 
+ Photometry of 10 Million Stars from the First Two Years of TESS Full Frame Images: Part II .
+ Research Notes of the American Astronomical Society 4 ( 11 ), pp. 206 .
+ External Links: Document 
+ Cited by: §II.1 .
+ [77] 
+ S. Ida and D. N. C. Lin (2008) 
+ Toward a Deterministic Model of Planetary Formation. IV. Effects of Type I Migration .
+ ApJ 673 ( 1 ), pp. 487–501 .
+ External Links: Document ,
+ 0802.1114 
+ Cited by: §I .
+ [78] 
+ J. Inglis, N. E. Batalha, N. K. Lewis, T. Kataria, H. A. Knutson, B. M. Kilpatrick, A. Gagnebin, S. Mukherjee, M. M. Pettyjohn, I. J. M. Crossfield, T. O. Foote, D. Grant, G. W. Henry, M. Lally, L. K. McKemmish, D. K. Sing, H. R. Wakeford, J. C. Zapata Trujillo, and R. T. Zellem (2024) 
+ Quartz Clouds in the Dayside Atmosphere of the Quintessential Hot Jupiter HD 189733 b .
+ ApJ 973 ( 2 ), pp. L41 .
+ External Links: Document ,
+ 2409.11395 
+ Cited by: §V.3.3 .
+ [79] 
+ A. Johansen and M. Lambrechts (2017) 
+ Forming Planets via Pebble Accretion .
+ Annual Review of Earth and Planetary Sciences 45 ( 1 ), pp. 359–387 .
+ External Links: Document 
+ Cited by: §I .
+ [80] 
+ Y. Kawashima and M. Ikoma (2018) 
+ Theoretical transmission spectra of exoplanet atmospheres with hydrocarbon haze: effect of creation, growth, and settling of haze particles. i. model description and first results .
+ The Astrophysical Journal 853 ( 1 ), pp. 7 .
+ External Links: Document ,
+ Link 
+ Cited by: §V.3.3 .
+ [81] 
+ E. M. -R. Kempton, M. Zhang, J. L. Bean, M. E. Steinrueck, A. A. A. Piette, V. Parmentier, I. Malsky, M. T. Roman, E. Rauscher, P. Gao, T. J. Bell, Q. Xue, J. Taylor, A. B. Savel, K. E. Arnold, M. C. Nixon, K. B. Stevenson, M. Mansfield, S. Kendrew, S. Zieba, E. Ducrot, A. Dyrek, P. Lagage, K. G. Stassun, G. W. Henry, T. Barman, R. Lupu, M. Malik, T. Kataria, J. Ih, G. Fu, L. Welbanks, and P. McGill (2023) 
+ A reflective, metal-rich atmosphere for GJ 1214b from its JWST phase curve .
+ Nature 620 ( 7972 ), pp. 67–71 .
+ External Links: Document ,
+ 2305.06240 
+ Cited by: Table D1 ,
+ Table D2 .
+ [82] 
+ B. N. Khare, C. Sagan, E. T. Arakawa, F. Suits, T. A. Callcott, and M. W. Williams (1984) 
+ Optical constants of organic tholins produced in a simulated Titanian atmosphere: From soft x-ray to microwave frequencies .
+ Icarus 60 ( 1 ), pp. 127–137 .
+ External Links: Document 
+ Cited by: Figure 4 ,
+ §IV.4 .
+ [83] 
+ B. N. Khare, W. R. Thompson, L. Cheng, C. Chyba, C. Sagan, E. T. Arakawa, C. Meisse, and P. S. Tuminello (1993) 
+ Production and Optical Constants of Ice Tholin from Charged Particle Irradiation of (1:6) C 2 {}_{2} H 6 {}_{6} /H 2 {}_{2} O at 77 K .
+ Icarus 103 ( 2 ), pp. 290–300 .
+ External Links: Document 
+ Cited by: Figure 4 ,
+ §IV.4 .
+ [84] 
+ N. Khorshid, M. Min, J. M. Désert, P. Woitke, and C. Dominik (2022) 
+ SimAb: A simple, fast, and flexible model to assess the effects of planet formation on the atmospheric composition of gas giants .
+ A&A 667 , pp. A147 .
+ External Links: Document ,
+ 2111.00279 
+ Cited by: §I .
+ [85] 
+ D. Kipping, A. Teachey, D. A. Yahalomi, B. Cassese, B. Quarles, S. Bryson, B. Hansen, J. Szulágyi, C. Burke, and K. Hardegree-Ullman (2024) 
+ A Reply to: Large Exomoons unlikely around Kepler-1625 b and Kepler-1708 b .
+ arXiv e-prints , pp. arXiv:2401.10333 .
+ External Links: Document ,
+ 2401.10333 
+ Cited by: §C.1 .
+ [86] 
+ E. S. Kite, B. Fegley, L. Schaefer, and E. B. Ford (2020) 
+ Atmosphere Origins for Exoplanet Sub-Neptunes .
+ ApJ 891 ( 2 ), pp. 111 .
+ External Links: Document ,
+ 2001.09269 
+ Cited by: §V.2 .
+ [87] 
+ H. A. Knutson, B. Benneke, D. Deming, and D. Homeier (2014) 
+ A featureless transmission spectrum for the Neptune-mass exoplanet GJ436b .
+ Nature 505 ( 7481 ), pp. 66–68 .
+ External Links: Document ,
+ 1401.3350 
+ Cited by: Table D1 ,
+ Table D2 .
+ [88] 
+ H. A. Knutson, D. Dragomir, L. Kreidberg, E. M.-R. Kempton, P. R. McCullough, J. J. Fortney, J. L. Bean, M. Gillon, D. Homeier, and A. W. Howard (2014) 
+ Hubble Space Telescope Near-IR Transmission Spectroscopy of the Super-Earth HD 97658b .
+ ApJ 794 ( 2 ), pp. 155 .
+ External Links: Document ,
+ 1403.4602 
+ Cited by: Table D2 .
+ [89] 
+ J. Korth, D. Gandolfi, J. Šubjak, S. Howard, S. Ataiee, K. A. Collins, S. N. Quinn, A. J. Mustill, T. Guillot, N. Lodieu, A. M. S. Smith, M. Esposito, F. Rodler, A. Muresan, L. Abe, S. H. Albrecht, A. Alqasim, K. Barkaoui, P. G. Beck, C. J. Burke, R. P. Butler, D. M. Conti, K. I. Collins, J. D. Crane, F. Dai, H. J. Deeg, P. Evans, S. Grziwa, A. P. Hatzes, T. Hirano, K. Horne, C. X. Huang, J. M. Jenkins, P. Kabáth, J. F. Kielkopf, E. Knudstrup, D. W. Latham, J. Livingston, R. Luque, S. Mathur, F. Murgas, H. L. M. Osborne, E. Palle, C. M. Persson, J. E. Rodriguez, M. Rose, P. Rowden, R. P. Schwarz, S. Seager, L. M. Serrano, L. Sha, S. A. Shectman, A. Shporer, G. Srdoc, C. Stockdale, T. -G. Tan, J. K. Teske, V. Van Eylen, A. Vanderburg, R. Vanderspek, S. X. Wang, and J. N. Winn (2023) 
+ TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet .
+ A&A 675 , pp. A115 .
+ External Links: Document ,
+ 2305.15565 
+ Cited by: §B.1 ,
+ §I ,
+ §II.2 ,
+ §VI .
+ [90] 
+ L. Kreidberg, J. L. Bean, J. Désert, B. Benneke, D. Deming, K. B. Stevenson, S. Seager, Z. Berta-Thompson, A. Seifahrt, and D. Homeier (2014) 
+ Clouds in the atmosphere of the super-Earth exoplanet GJ1214b .
+ Nature 505 ( 7481 ), pp. 69–72 .
+ External Links: Document ,
+ 1401.0022 
+ Cited by: §B.1 ,
+ §III.2 .
+ [91] 
+ L. Kreidberg, P. Mollière, I. J. M. Crossfield, D. P. Thorngren, Y. Kawashima, C. V. Morley, B. Benneke, T. Mikal-Evans, D. Berardo, M. R. Kosiarek, V. Gorjian, D. R. Ciardi, J. L. Christiansen, D. Dragomir, C. D. Dressing, J. J. Fortney, B. J. Fulton, T. P. Greene, K. K. Hardegree-Ullman, A. W. Howard, S. B. Howell, H. Isaacson, J. E. Krick, J. H. Livingston, J. D. Lothringer, F. Y. Morales, E. A. Petigura, J. E. Rodriguez, J. E. Schlieder, and L. M. Weiss (2022) 
+ Tentative Evidence for Water Vapor in the Atmosphere of the Neptune-sized Exoplanet HD 106315c .
+ AJ 164 ( 4 ), pp. 124 .
+ External Links: Document ,
+ 2006.07444 
+ Cited by: Table D2 .
+ [92] 
+ L. Kreidberg (2015) 
+ batman: BAsic Transit Model cAlculatioN in Python .
+ PASP 127 ( 957 ), pp. 1161 .
+ External Links: Document ,
+ 1507.08285 
+ Cited by: §B.1 ,
+ §III.2 .
+ [93] 
+ P. Lavvas and T. Koskinen (2017) 
+ Aerosol properties of the atmospheres of extrasolar giant planets .
+ The Astrophysical Journal 847 ( 1 ), pp. 32 .
+ External Links: Document ,
+ Link 
+ Cited by: Figure 4 ,
+ §IV.4 .
+ [94] 
+ E. J. Lee, E. Chiang, and C. W. Ormel (2014) 
+ Make Super-Earths, Not Jupiters: Accreting Nebular Gas onto Solid Cores at 0.1 AU and Beyond .
+ ApJ 797 ( 2 ), pp. 95 .
+ External Links: Document ,
+ 1409.3578 
+ Cited by: §V.1 .
+ [95] 
+ E. J. Lee and E. Chiang (2016) 
+ Breeding Super-Earths and Birthing Super-puffs in Transitional Disks .
+ ApJ 817 ( 2 ), pp. 90 .
+ External Links: Document ,
+ 1510.08855 
+ Cited by: §I ,
+ §V.1 .
+ [96] 
+ E. J. Lee and J. E. Owen (2025) 
+ Carving the Edges of the Rocky Planet Population .
+ ApJ 980 ( 2 ), pp. L40 .
+ External Links: Document ,
+ 2501.17241 
+ Cited by: §I ,
+ §V.1 .
+ [97] 
+ T. Lichtenberg, O. Shorttle, J. Teske, and E. M.-R. Kempton (2025) 
+ Constraining exoplanet interiors using observations of their atmospheres .
+ Science 390 ( 6769 ), pp. eads3660 .
+ External Links: Document ,
+ 2510.08844 
+ Cited by: §V.2 ,
+ §VI .
+ [98] 
+ D. N. C. Lin, P. Bodenheimer, and D. C. Richardson (1996) 
+ Orbital migration of the planetary companion of 51 Pegasi to its present location .
+ Nature 380 ( 6575 ), pp. 606–607 .
+ External Links: Document 
+ Cited by: §I .
+ [99] 
+ R. Liu, P. Lavvas, G. Tinetti, J. Maldonado, S. Ma, and A. Saba (2025) 
+ Hydrocarbon Hazes on Temperate sub-Neptune K2-18b supported by data from the James Webb Space Telescope .
+ arXiv e-prints , pp. arXiv:2509.10947 .
+ External Links: Document ,
+ 2509.10947 
+ Cited by: Table D1 .
+ [100] 
+ R. J. MacDonald, J. M. Goyal, and N. K. Lewis (2020) 
+ Why is it so cold in here? explaining the cold temperatures retrieved from transmission spectra of exoplanet atmospheres .
+ The Astrophysical Journal Letters 893 ( 2 ), pp. L43 .
+ External Links: Document ,
+ Link 
+ Cited by: §IV.2 .
+ [101] 
+ N. Madhusudhan, M. Holmberg, S. Constantinou, and G. J. Cooke (2025) 
+ Exploring the Sub-Neptune Frontier with JWST .
+ arXiv e-prints , pp. arXiv:2509.19247 .
+ External Links: 2509.19247 
+ Cited by: Figure 7 ,
+ §V.3.1 .
+ [102] 
+ N. Madhusudhan, S. Sarkar, S. Constantinou, M. Holmberg, A. Piette, and J. I. Moses (2023) 
+ Carbon-bearing Molecules in a Possible Hycean Atmosphere .
+ arXiv e-prints , pp. arXiv:2309.05566 .
+ External Links: Document ,
+ 2309.05566 
+ Cited by: Table D1 ,
+ Table D2 ,
+ §IV.2 ,
+ §IV.2 ,
+ §V.3.2 .
+ [103] 
+ M. S. Marley, D. Saumon, C. Visscher, R. Lupu, R. Freedman, C. Morley, J. J. Fortney, C. Seay, A. J. R. W. Smith, D. J. Teal, and R. Wang (2021) 
+ The Sonora Brown Dwarf Atmosphere and Evolution Models. I. Model Description and Application to Cloudless Atmospheres in Rainout Chemical Equilibrium .
+ ApJ 920 ( 2 ), pp. 85 .
+ External Links: Document ,
+ 2107.07434 
+ Cited by: §IV.4 .
+ [104] 
+ P. F. L. Maxted, D. Ehrenreich, T. G. Wilson, Y. Alibert, A. C. Cameron, S. Hoyer, S. G. Sousa, G. Olofsson, A. Bekkelien, A. Deline, L. Delrez, A. Bonfanti, L. Borsato, R. Alonso, G. Anglada Escudé, D. Barrado, S. C. C. Barros, W. Baumjohann, M. Beck, T. Beck, W. Benz, N. Billot, F. Biondi, X. Bonfils, A. Brandeker, C. Broeg, T. Bárczy, J. Cabrera, S. Charnoz, C. Corral Van Damme, S. Csizmadia, M. B. Davies, M. Deleuil, O. D. S. Demangeon, B.-O. Demory, A. Erikson, H. G. Florén, A. Fortier, L. Fossati, M. Fridlund, D. Futyan, D. Gandolfi, M. Gillon, M. Guedel, P. Guterman, K. Heng, K. G. Isaak, L. Kiss, J. Laskar, A. Lecavelier des Etangs, M. Lendl, C. Lovis, D. Magrin, V. Nascimbeni, R. Ottensamer, I. Pagano, E. Pallé, G. Peter, G. Piotto, D. Pollacco, F. J. Pozuelos, D. Queloz, R. Ragazzoni, N. Rando, H. Rauer, C. Reimers, I. Ribas, S. Salmon, N. C. Santos, G. Scandariato, A. E. Simon, A. M. S. Smith, M. Steller, M. I. Swayne, G. M. Szabó, D. Ségransan, N. Thomas, S. Udry, V. Van Grootel, and N. A. Walton (2022) 
+ Analysis of Early Science observations with the CHaracterising ExOPlanets Satellite (CHEOPS) using PYCHEOPS .
+ MNRAS 514 ( 1 ), pp. 77–104 .
+ External Links: Document ,
+ 2111.08828 
+ Cited by: §III.3 .
+ [105] 
+ E. M. May, R. J. MacDonald, K. A. Bennett, S. E. Moran, H. R. Wakeford, S. Peacock, J. Lustig-Yaeger, A. N. Highland, K. B. Stevenson, D. K. Sing, L. C. Mayorga, N. E. Batalha, J. Kirk, M. López-Morales, J. A. Valenti, M. K. Alam, L. Alderson, G. Fu, J. Gonzalez-Quiles, J. D. Lothringer, Z. Rustamkulov, and K. S. Sotzen (2023) 
+ Double trouble: two transits of the super-earth gj 1132 b observed with jwst nirspec g395h .
+ The Astrophysical Journal Letters 959 ( 1 ), pp. L9 .
+ External Links: Document ,
+ Link 
+ Cited by: §A.1 ,
+ §III.1 .
+ [106] 
+ A. W. Mayo, C. D. Fortenbach, D. R. Louie, C. D. Dressing, E. V. Turtelboom, S. Giacalone, and C. K. Harada (2025) 
+ Detection of H 2 {}_{2} O and CO 2 {}_{2} in the Atmosphere of the Hot Super-Neptune WASP-166b with JWST .
+ AJ 170 ( 1 ), pp. 50 .
+ External Links: Document ,
+ 2501.00609 
+ Cited by: §IV.2 .
+ [107] 
+ M. Mayor and D. Queloz (1995) 
+ A Jupiter-mass companion to a solar-type star .
+ Nature 378 ( 6555 ), pp. 355–359 .
+ External Links: Document 
+ Cited by: §I .
+ [108] 
+ T. Mikal-Evans, I. J. M. Crossfield, B. Benneke, L. Kreidberg, J. Moses, C. V. Morley, D. Thorngren, P. Mollière, K. K. Hardegree-Ullman, J. Brewer, J. L. Christiansen, D. R. Ciardi, D. Dragomir, C. Dressing, J. J. Fortney, V. Gorjian, T. P. Greene, L. A. Hirsch, A. W. Howard, S. B. Howell, H. Isaacson, M. R. Kosiarek, J. Krick, J. H. Livingston, J. D. Lothringer, F. Y. Morales, E. A. Petigura, J. E. Schlieder, and M. Werner (2021) 
+ Transmission Spectroscopy for the Warm Sub-Neptune HD 3167c: Evidence for Molecular Absorption and a Possible High-metallicity Atmosphere .
+ AJ 161 ( 1 ), pp. 18 .
+ External Links: Document ,
+ 2011.03470 
+ Cited by: Table D2 .
+ [109] 
+ B. E. Miles, B. A. Biller, P. Patapis, K. Worthen, E. Rickman, K. K. W. Hoch, A. Skemer, M. D. Perrin, N. Whiteford, C. H. Chen, B. Sargent, S. Mukherjee, C. V. Morley, S. E. Moran, M. Bonnefoy, S. Petrus, A. L. Carter, E. Choquet, S. Hinkley, K. Ward-Duong, J. M. Leisenring, M. A. Millar-Blanchaer, L. Pueyo, S. Ray, S. Sallum, K. R. Stapelfeldt, J. M. Stone, J. J. Wang, O. Absil, W. O. Balmer, A. Boccaletti, M. Bonavita, M. Booth, B. P. Bowler, G. Chauvin, V. Christiaens, T. Currie, C. Danielski, J. J. Fortney, J. H. Girard, C. A. Grady, A. Z. Greenbaum, T. Henning, D. C. Hines, M. Janson, P. Kalas, J. Kammerer, G. M. Kennedy, M. A. Kenworthy, P. Kervella, P. Lagage, B. W. P. Lew, M. C. Liu, B. Macintosh, S. Marino, M. S. Marley, C. Marois, E. C. Matthews, B. C. Matthews, D. Mawet, M. W. McElwain, S. Metchev, M. R. Meyer, P. Molliere, E. Pantin, A. Quirrenbach, I. Rebollido, B. B. Ren, G. Schneider, M. Vasist, M. C. Wyatt, Y. Zhou, Z. W. Briesemeister, M. L. Bryan, P. Calissendorff, F. Cantalloube, G. Cugno, M. De Furio, T. J. Dupuy, S. M. Factor, J. K. Faherty, M. P. Fitzgerald, K. Franson, E. C. Gonzales, C. E. Hood, A. R. Howe, A. L. Kraus, M. Kuzuhara, A. Lagrange, K. Lawson, C. Lazzoni, P. Liu, J. Llop-Sayson, J. P. Lloyd, R. A. Martinez, J. Mazoyer, S. P. Quanz, J. A. Redai, M. Samland, J. E. Schlieder, M. Tamura, X. Tan, T. Uyama, A. Vigan, J. M. Vos, K. Wagner, S. G. Wolff, M. Ygouf, X. Zhang, K. Zhang, and Z. Zhang (2023) 
+ The JWST Early-release Science Program for Direct Observations of Exoplanetary Systems II: A 1 to 20 μ \mu m Spectrum of the Planetary-mass Companion VHS 1256-1257 b .
+ ApJ 946 ( 1 ), pp. L6 .
+ External Links: Document ,
+ 2209.00620 
+ Cited by: §V.3.3 .
+ [110] 
+ P. Mollière, R. van Boekel, J. Bouwman, Th. Henning, P.-O. Lagage, and M. Min (2017) 
+ Observing transiting planets with JWST. Prime targets and their synthetic spectral observations .
+ A&A 600 , pp. A10 .
+ External Links: Document ,
+ 1611.08608 
+ Cited by: §C.2 .
+ [111] 
+ P. Mollière, J. P. Wardenier, R. van Boekel, Th. Henning, K. Molaverdikhani, and I. A. G. Snellen (2019) 
+ petitRADTRANS. A Python radiative transfer package for exoplanet characterization and retrieval .
+ A&A 627 , pp. A67 .
+ External Links: Document ,
+ 1904.11504 
+ Cited by: §IV.2 .
+ [112] 
+ P. Mollière, J. P. Wardenier, R. van Boekel, Th. Henning, K. Molaverdikhani, and I. A. G. Snellen (2019) 
+ petitRADTRANS. A Python radiative transfer package for exoplanet characterization and retrieval .
+ A&A 627 , pp. A67 .
+ External Links: Document ,
+ 1904.11504 
+ Cited by: Figure 2 ,
+ Figure 3 ,
+ §VI .
+ [113] 
+ P. Mollière, T. Molyarova, B. Bitsch, T. Henning, A. Schneider, L. Kreidberg, C. Eistrup, R. Burn, E. Nasedkin, D. Semenov, C. Mordasini, M. Schlecker, K. R. Schwarz, S. Lacour, M. Nowak, and M. Schulik (2022) 
+ Interpreting the Atmospheric Composition of Exoplanets: Sensitivity to Planet Formation Assumptions .
+ ApJ 934 ( 1 ), pp. 74 .
+ External Links: Document ,
+ 2204.13714 
+ Cited by: §I .
+ [114] 
+ A. Mootoovaloo, B. A. Bassett, and M. Kunz (2016) 
+ Bayes Factors via Savage-Dickey Supermodels .
+ arXiv e-prints , pp. arXiv:1609.02186 .
+ External Links: Document ,
+ 1609.02186 
+ Cited by: §C.1 .
+ [115] 
+ S. Mukherjee, N. E. Batalha, J. J. Fortney, and M. S. Marley (2023) 
+ PICASO 3.0: A One-dimensional Climate Model for Giant Planets and Brown Dwarfs .
+ ApJ 942 ( 2 ), pp. 71 .
+ External Links: Document ,
+ 2208.07836 
+ Cited by: §IV.4 ,
+ §VI .
+ [116] 
+ S. Mukherjee, J. J. Fortney, N. F. Wogan, D. K. Sing, and K. Ohno (2024) 
+ Effects of Planetary Parameters on Disequilibrium Chemistry in Irradiated Planetary Atmospheres: From Gas Giants to Sub-Neptunes .
+ arXiv e-prints , pp. arXiv:2410.17169 .
+ External Links: Document ,
+ 2410.17169 
+ Cited by: §IV.3 ,
+ §IV.4 ,
+ §V.3.2 ,
+ §VI .
+ [117] 
+ S. Mukherjee, D. K. Sing, G. Fu, K. B. Stevenson, S. P. Schmidt, H. Baskett, P. McCreery, N. H. Allen, K. A. Bennett, D. A. Christie, C. Gascón, J. Goyal, É. Hébrard, J. D. Lothringer, M. López-Morales, J. Lustig-Yaeger, E. M. May, L. C. Mayorga, N. Mayne, L. M. Ramos Rosado, H. Reggiani, Z. Rustamkulov, K. C. Schlaufman, K. S. Sotzen, D. Thorngren, L. Wang, and M. Zamyatina (2025) 
+ Cloudy mornings and clear evenings on a giant extrasolar world .
+ arXiv e-prints , pp. arXiv:2505.10910 .
+ External Links: Document ,
+ 2505.10910 
+ Cited by: §B.1 .
+ [118] 
+ J. Mulder, E. -J. Wagenmakers, and M. Marsman (2020) 
+ A Generalization of the Savage-Dickey Density Ratio for Testing Equality and Order Constrained Hypotheses .
+ arXiv e-prints , pp. arXiv:2004.09899 .
+ External Links: Document ,
+ 2004.09899 
+ Cited by: §C.1 .
+ [119] 
+ M. M. Murphy, T. G. Beatty, E. Schlawin, T. J. Bell, M. R. Line, T. P. Greene, V. Parmentier, E. Rauscher, L. Welbanks, J. J. Fortney, and M. Rieke (2024) 
+ Evidence for morning-to-evening limb asymmetry on the cool low-density exoplanet WASP-107 b .
+ Nature Astronomy 8 , pp. 1562–1574 .
+ External Links: Document ,
+ 2406.09863 
+ Cited by: §B.1 .
+ [120] 
+ M. M. Murphy, T. G. Beatty, L. Welbanks, and G. Fu (2025) 
+ HST Transmission Spectra of the Hot Neptune HD 219666 b: Detection of Water and the Challenge of Constraining Both Water and Methane .
+ AJ 169 ( 6 ), pp. 286 .
+ External Links: Document ,
+ 2503.03895 
+ Cited by: Table D2 .
+ [121] 
+ A. J. Mustill, M. B. Davies, and A. Johansen (2015) 
+ The Destruction of Inner Planetary Systems during High-eccentricity Migration of Gas Giants .
+ ApJ 808 ( 1 ), pp. 14 .
+ External Links: Document ,
+ 1502.06971 
+ Cited by: §I .
+ [122] 
+ S. Naoz (2016) 
+ The Eccentric Kozai-Lidov Effect and Its Applications .
+ ARA&A 54 , pp. 441–489 .
+ External Links: Document ,
+ 1601.07175 
+ Cited by: §I .
+ [123] 
+ M. C. Nixon, R. S. Somers, A. B. Savel, J. Ih, E. M.-R. Kempton, E. D. Young, H. E. Schlichting, T. Lichtenberg, L. Welbanks, W. Misener, A. A. A. Piette, and N. F. Wogan (2025) 
+ Magma Ocean Interactions Can Explain JWST Observations of the Sub-Neptune TOI-270 d .
+ ApJ 995 ( 1 ), pp. 95 .
+ External Links: Document ,
+ 2510.07367 
+ Cited by: §V.2 ,
+ §VI .
+ [124] 
+ B. J. Norfolk, S. T. Maddison, C. Pinte, N. van der Marel, R. A. Booth, L. Francis, J. Gonzalez, F. Ménard, C. M. Wright, G. van der Plas, and H. Garg (2021) 
+ Dust traps and the formation of cavities in transition discs: a millimetre to sub-millimetre comparison survey .
+ MNRAS 502 ( 4 ), pp. 5779–5796 .
+ External Links: Document ,
+ 2102.02316 
+ Cited by: §I .
+ [125] 
+ N. Noy, M. Podolak, and A. Bar-Nun (1981) 
+ Photochemistry of phosphine and Jupiter’s Great Red Spot. .
+ J. Geophys. Res. 86 , pp. 11985–11988 .
+ External Links: Document 
+ Cited by: Figure 4 ,
+ §IV.4 .
+ [126] 
+ K. I. Öberg, R. Murray-Clay, and E. A. Bergin (2011) 
+ The Effects of Snowlines on C/O in Planetary Atmospheres .
+ ApJ 743 ( 1 ), pp. L16 .
+ External Links: Document ,
+ 1110.5567 
+ Cited by: §I ,
+ §V.2 .
+ [127] 
+ A. Oklopčić and C. M. Hirata (2018) 
+ A New Window into Escaping Exoplanet Atmospheres: 10830 Å Line of Helium .
+ ApJ 855 ( 1 ), pp. L11 .
+ External Links: Document ,
+ 1711.05269 
+ Cited by: §IV.6 .
+ [128] 
+ J. Orell-Miquel, F. Murgas, E. Pallé, M. Mallorquín, M. López-Puertas, M. Lampón, J. Sanz-Forcada, L. Nortmann, S. Czesla, E. Nagel, I. Ribas, M. Stangret, J. Livingston, E. Knudstrup, S. H. Albrecht, I. Carleo, J. A. Caballero, F. Dai, E. Esparza-Borges, A. Fukui, K. Heng, Th. Henning, T. Kagetani, F. Lesjak, J. P. de Leon, D. Montes, G. Morello, N. Narita, A. Quirrenbach, P. J. Amado, A. Reiners, A. Schweitzer, and J. I. Vico Linares (2024) 
+ The MOPYS project: A survey of 70 planets in search of extended He I and H atmospheres: No evidence of enhanced evaporation in young planets .
+ A&A 689 , pp. A179 .
+ External Links: Document ,
+ 2404.16732 
+ Cited by: §IV.6 ,
+ §VI .
+ [129] 
+ J. E. Owen and A. P. Jackson (2012) 
+ Planetary evaporation by uv and x-ray radiation: basic hydrodynamics .
+ Monthly Notices of the Royal Astronomical Society 425 ( 4 ), pp. 2931–2947 .
+ External Links: ISSN 0035-8711 ,
+ Link ,
+ Document 
+ Cited by: §I ,
+ §V.1 .
+ [130] 
+ J. E. Owen and H. E. Schlichting (2024) 
+ Mapping out the parameter space for photoevaporation and core-powered mass-loss .
+ MNRAS 528 ( 2 ), pp. 1615–1629 .
+ External Links: Document ,
+ 2308.00020 
+ Cited by: §I .
+ [131] 
+ J. E. Owen and Y. Wu (2013) 
+ Kepler Planets: A Tale of Evaporation .
+ ApJ 775 ( 2 ), pp. 105 .
+ External Links: Document ,
+ 1303.3899 
+ Cited by: §I ,
+ §V.1 .
+ [132] 
+ J. E. Owen and Y. Wu (2016) 
+ ATMOSPHERES of low-mass planets: the “boil-off” .
+ The Astrophysical Journal 817 ( 2 ), pp. 107 .
+ External Links: Document ,
+ Link 
+ Cited by: §I .
+ [133] 
+ J. E. Owen and Y. Wu (2017) 
+ The evaporation valley in the kepler planets .
+ The Astrophysical Journal 847 ( 1 ), pp. 29 .
+ External Links: Document ,
+ Link 
+ Cited by: §I ,
+ §V.1 .
+ [134] 
+ A. B. T. Penzlin, R. A. Booth, J. Kirk, J. E. Owen, E. Ahrer, D. A. Christie, A. B. Claringbold, E. Esparza-Borges, M. López-Morales, N. J. Mayne, M. McCormack, A. Meech, V. Panwar, D. Powell, D. E. Sergeev, J. Taylor, P. J. Wheatley, and M. Zamyatina (2024) 
+ BOWIE-ALIGN: how formation and migration histories of giant planets impact atmospheric compositions .
+ MNRAS 535 ( 1 ), pp. 171–186 .
+ External Links: Document ,
+ 2407.03199 
+ Cited by: §I .
+ [135] 
+ J. B. Pollack, O. Hubickyj, P. Bodenheimer, J. J. Lissauer, M. Podolak, and Y. Greenzweig (1996) 
+ Formation of the Giant Planets by Concurrent Accretion of Solids and Gas .
+ Icarus 124 ( 1 ), pp. 62–85 .
+ External Links: Document 
+ Cited by: §I .
+ [136] 
+ M. Radica, L. Albert, J. Taylor, D. Lafrenière, L. Coulombe, A. Darveau-Bernier, R. Doyon, N. Cook, N. Cowan, N. Espinoza, D. Johnstone, L. Kaltenegger, C. Piaulet, A. Roy, and G. J. Talens (2022) 
+ APPLESOSS: A Producer of ProfiLEs for SOSS. Application to the NIRISS SOSS Mode .
+ PASP 134 ( 1040 ), pp. 104502 .
+ External Links: Document ,
+ 2207.05136 
+ Cited by: §A.2 .
+ [137] 
+ M. Radica, C. Piaulet-Ghorayeb, J. Taylor, L. Coulombe, B. Benneke, L. Albert, É. Artigau, N. B. Cowan, R. Doyon, D. Lafrenière, A. L’Heureux, and O. Lim (2025) 
+ Promise and Peril: Stellar Contamination and Strict Limits on the Atmosphere Composition of TRAPPIST-1 c from JWST NIRISS Transmission Spectra .
+ ApJ 979 ( 1 ), pp. L5 .
+ External Links: Document ,
+ 2409.19333 
+ Cited by: Figure 1 ,
+ §III.1 .
+ [138] 
+ M. Radica (2024) 
+ exoTEDRF: An EXOplanet Transit and Eclipse Data Reduction Framework .
+ The Journal of Open Source Software 9 ( 100 ), pp. 6898 .
+ External Links: Document ,
+ 2407.17541 
+ Cited by: §A.2 ,
+ §III.1 .
+ [139] 
+ S. N. Raymond, T. Boulet, A. Izidoro, L. Esteves, and B. Bitsch (2018) 
+ Migration-driven diversity of super-Earth compositions .
+ MNRAS 479 ( 1 ), pp. L81–L85 .
+ External Links: Document ,
+ 1805.10345 
+ Cited by: §V.1 .
+ [140] 
+ F. E. Rigby, N. Madhusudhan, S. Sarkar, L. Pica-Ciamarra, M. Holmberg, and J. I. Moses (2025) 
+ A JWST Transmission Spectrum of the Temperate Sub-Neptune TOI-732 c .
+ ApJ 995 ( 2 ), pp. L70 .
+ External Links: Document ,
+ 2512.15844 
+ Cited by: §IV.2 ,
+ §IV.2 .
+ [141] 
+ F. E. Rigby, L. Pica-Ciamarra, M. Holmberg, N. Madhusudhan, S. Constantinou, L. Schaefer, J. Deng, K. K. M. Lee, and J. I. Moses (2024) 
+ Toward a Self-consistent Evaluation of Gas Dwarf Scenarios for Temperate Sub-Neptunes .
+ ApJ 975 ( 1 ), pp. 101 .
+ External Links: Document ,
+ 2409.03683 
+ Cited by: §V.2 .
+ [142] 
+ J. G. Rogers (2025) 
+ On the road to the radius valley: distinguishing between gas dwarfs and water worlds with young transiting exoplanets .
+ MNRAS 539 ( 3 ), pp. 2230–2241 .
+ External Links: Document ,
+ 2503.17364 
+ Cited by: §V.1 ,
+ §VI ,
+ §VI .
+ [143] 
+ H. E. Schlichting (2014) 
+ Formation of Close in Super-Earths and Mini-Neptunes: Required Disk Masses and their Implications .
+ ApJ 795 ( 1 ), pp. L15 .
+ External Links: Document ,
+ 1410.1060 
+ Cited by: §I .
+ [144] 
+ A. D. Schneider and B. Bitsch (2021) 
+ How drifting and evaporating pebbles shape giant planets. I. Heavy element content and atmospheric C/O .
+ A&A 654 , pp. A71 .
+ External Links: Document ,
+ 2105.13267 
+ Cited by: §I ,
+ §V.1 .
+ [145] 
+ L. Sha, A. M. Vanderburg, C. X. Huang, D. J. Armstrong, R. Brahm, S. Giacalone, M. L. Wood, K. A. Collins, L. D. Nielsen, M. J. Hobson, C. Ziegler, S. B. Howell, P. Torres-Miranda, A. W. Mann, G. Zhou, E. Delgado-Mena, F. I. Rojas, L. Abe, T. Trifonov, V. Adibekyan, S. G. Sousa, S. B. Fajardo-Acosta, T. Guillot, S. Howard, C. Littlefield, F. Hawthorn, F. Schmider, J. Eberhardt, T. Tan, A. Osborn, R. P. Schwarz, P. Strøm, A. Jordán, G. Wang, T. Henning, B. Massey, N. Law, C. Stockdale, E. Furlan, G. Srdoc, P. J. Wheatley, D. Barrado Navascués, J. J. Lissauer, K. G. Stassun, G. R. Ricker, R. K. Vanderspek, D. W. Latham, J. N. Winn, S. Seager, J. M. Jenkins, T. Barclay, L. G. Bouma, J. L. Christiansen, N. Guerrero, and M. E. Rose (2023) 
+ TESS spots a mini-neptune interior to a hot saturn in the TOI-2000 system .
+ MNRAS 524 ( 1 ), pp. 1113–1138 .
+ External Links: Document ,
+ 2209.14396 
+ Cited by: §I .
+ [146] 
+ L. Sha, A. M. Vanderburg, C. X. Huang, S. Christian, N. Saunders, K. Barkaoui, A. Belinski, S. Bergeron, A. Bieryla, K. A. Collins, G. Conzo, A. Fukui, T. Guillot, K. Ikuta, D. W. Latham, J. P. de Leon, B. Massey, G. Murawski, F. Murgas, N. Narita, M. Odeh, E. Palle, R. P. Schwarz, G. Srdoc, C. Stockdale, I. A. Waite, and F. P. Wilkin (2026) 
+ The Occurrence Rate of Nearby Planetary Companions to Hot Jupiters .
+ arXiv e-prints , pp. arXiv:2601.13302 .
+ External Links: 2601.13302 
+ Cited by: §I ,
+ §VI .
+ [147] 
+ O. Shorttle, S. Jordan, H. Nicholls, T. Lichtenberg, and D. J. Bower (2024) 
+ Distinguishing Oceans of Water from Magma on Mini-Neptune K2-18b .
+ ApJ 962 ( 1 ), pp. L8 .
+ External Links: Document ,
+ 2401.05864 
+ Cited by: §V.2 .
+ [148] 
+ J. T. Sikora, J. F. Rowe, J. Splinter, S. Barat, L. Dang, N. B. Cowan, T. Barclay, K. D. Colón, J. Désert, S. R. Kane, J. Llama, H. Shivkumar, K. G. Stassun, and E. V. Quintana (2024) 
+ Seasonal Changes in the Atmosphere of HD 80606b Observed with JWST’s NIRSpec/G395H .
+ arXiv e-prints , pp. arXiv:2407.12456 .
+ External Links: Document ,
+ 2407.12456 
+ Cited by: §B.1 ,
+ §III.2 .
+ [149] 
+ J. C. Smith, M. C. Stumpe, J. E. Van Cleve, J. M. Jenkins, T. S. Barclay, M. N. Fanelli, F. R. Girouard, J. J. Kolodziejczak, S. D. McCauliff, R. L. Morris, and J. D. Twicken (2012) 
+ Kepler Presearch Data Conditioning II - A Bayesian Approach to Systematic Error Correction .
+ PASP 124 ( 919 ), pp. 1000 .
+ External Links: Document ,
+ 1203.1383 
+ Cited by: §II.1 .
+ [150] 
+ J. J. Spake, D. K. Sing, T. M. Evans, Oklopčić, A. , V. Bourrier, L. Kreidberg, B. V. Rackham, J. Irwin, D. Ehrenreich, A. Wyttenbach, H. R. Wakeford, Y. Zhou, K. L. Chubb, N. Nikolov, J. M. Goyal, G. W. Henry, M. H. Williamson, S. Blumenthal, D. R. Anderson, C. Hellier, D. Charbonneau, S. Udry, and N. Madhusudhan (2018) 
+ Helium in the eroding atmosphere of an exoplanet .
+ Nature 557 ( 7703 ), pp. 68–70 .
+ External Links: Document ,
+ 1805.01298 
+ Cited by: §IV.6 .
+ [151] 
+ M. Steinmeyer, C. Dorn, A. Werlen, and S. L. Grimm (2026) 
+ Coupled thermal-chemical evolution models of sub-Neptunes reveal atmospheric signatures of their formation location .
+ arXiv e-prints , pp. arXiv:2601.21377 .
+ External Links: Document ,
+ 2601.21377 
+ Cited by: §V.1 ,
+ §V.2 ,
+ §VI .
+ [152] 
+ K. B. Stevenson, J. L. Bean, A. Seifahrt, J. Désert, N. Madhusudhan, M. Bergmann, L. Kreidberg, and D. Homeier (2014) 
+ Transmission Spectroscopy of the Hot Jupiter WASP-12b from 0.7 to 5 μ \mu m .
+ AJ 147 ( 6 ), pp. 161 .
+ External Links: Document ,
+ 1305.1670 
+ Cited by: §III.2 .
+ [153] 
+ M. C. Stumpe, J. C. Smith, J. H. Catanzarite, J. E. Van Cleve, J. M. Jenkins, J. D. Twicken, and F. R. Girouard (2014) 
+ Multiscale Systematic Error Correction via Wavelet-Based Bandsplitting in Kepler Data .
+ PASP 126 ( 935 ), pp. 100 .
+ External Links: Document 
+ Cited by: §II.1 .
+ [154] 
+ M. C. Stumpe, J. C. Smith, J. E. Van Cleve, J. D. Twicken, T. S. Barclay, M. N. Fanelli, F. R. Girouard, J. M. Jenkins, J. J. Kolodziejczak, S. D. McCauliff, and R. L. Morris (2012) 
+ Kepler Presearch Data Conditioning I—Architecture and Algorithms for Error Correction in Kepler Light Curves .
+ PASP 124 ( 919 ), pp. 985 .
+ External Links: Document ,
+ 1203.1382 
+ Cited by: §II.1 .
+ [155] 
+ B. J. Sumlin, W. R. Heinson, and R. K. Chakrabarty (2018) 
+ Retrieving the aerosol complex refractive index using PyMieScatt: A Mie computational package with visualization capabilities .
+ J. Quant. Spec. Radiat. Transf. 205 , pp. 127–134 .
+ External Links: Document ,
+ 1710.05288 
+ Cited by: §IV.4 .
+ [156] 
+ J. Teske, N. E. Batalha, N. L. Wallack, J. Kirk, N. F. Wogan, T. A. Gordon, M. K. Alam, A. Aguichine, A. Wolfgang, H. R. Wakeford, N. Scarsdale, J. Adams Redai, S. E. Moran, M. López-Morales, A. Meech, P. Gao, N. M. Batalha, L. Alderson, and A. Gagnebin (2025) 
+ JWST COMPASS: NIRSpec/G395H Transmission Observations of TOI-776 c, a 2 R ⊕ {}_{{\oplus}} M Dwarf Planet .
+ AJ 169 ( 5 ), pp. 249 .
+ External Links: Document ,
+ 2502.20501 
+ Cited by: Table D1 ,
+ Table D2 .
+ [157] 
+ P. C. Thao, A. W. Mann, A. D. Feinstein, P. Gao, D. Thorngren, Y. Rotman, L. Welbanks, A. Brown, G. M. Duvvuri, K. France, I. Longo, A. Sandoval, P. C. Schneider, D. J. Wilson, A. Youngblood, A. Vanderburg, M. G. Barber, M. L. Wood, N. E. Batalha, A. L. Kraus, C. A. Murray, E. R. Newton, A. Rizzuto, B. M. Tofflemire, S. Tsai, J. L. Bean, Z. K. Berta-Thompson, T. M. Evans-Soma, C. S. Froning, E. M. -R. Kempton, Y. Miguel, and J. S. Pineda (2024) 
+ The Featherweight Giant: Unraveling the Atmosphere of a 17 Myr Planet with JWST .
+ arXiv e-prints , pp. arXiv:2409.16355 .
+ External Links: Document ,
+ 2409.16355 
+ Cited by: §VI .
+ [158] 
+ D. P. Thorngren, D. K. Sing, and S. Mukherjee (2026) 
+ Bayesian Model Comparison and Significance: Widespread Errors and How to Correct Them .
+ ApJS 283 ( 1 ), pp. 10 .
+ External Links: Document ,
+ 2510.00169 
+ Cited by: §C.1 .
+ [159] 
+ R. Trotta (2008) 
+ Bayes in the sky: Bayesian inference and model selection in cosmology .
+ Contemporary Physics 49 ( 2 ), pp. 71–104 .
+ External Links: Document ,
+ 0803.4089 
+ Cited by: §IV.2 ,
+ Table 1 .
+ [160] 
+ S. Tsai, E. K. H. Lee, D. Powell, P. Gao, X. Zhang, J. Moses, E. Hébrard, O. Venot, V. Parmentier, S. Jordan, R. Hu, M. K. Alam, L. Alderson, N. M. Batalha, J. L. Bean, B. Benneke, C. J. Bierson, R. P. Brady, L. Carone, A. L. Carter, K. L. Chubb, J. Inglis, J. Leconte, M. Line, M. López-Morales, Y. Miguel, K. Molaverdikhani, Z. Rustamkulov, D. K. Sing, K. B. Stevenson, H. R. Wakeford, J. Yang, K. Aggarwal, R. Baeyens, S. Barat, M. de Val-Borro, T. Daylan, J. J. Fortney, K. France, J. M. Goyal, D. Grant, J. Kirk, L. Kreidberg, A. Louca, S. E. Moran, S. Mukherjee, E. Nasedkin, K. Ohno, B. V. Rackham, S. Redfield, J. Taylor, P. Tremblin, C. Visscher, N. L. Wallack, L. Welbanks, A. Youngblood, E. Ahrer, N. E. Batalha, P. Behr, Z. K. Berta-Thompson, J. Blecic, S. L. Casewell, I. J. M. Crossfield, N. Crouzet, P. E. Cubillos, L. Decin, J. Désert, A. D. Feinstein, N. P. Gibson, J. Harrington, K. Heng, T. Henning, E. M. -R. Kempton, J. Krick, P. Lagage, M. Lendl, J. D. Lothringer, M. Mansfield, N. J. Mayne, T. Mikal-Evans, E. Palle, E. Schlawin, O. Shorttle, P. J. Wheatley, and S. N. Yurchenko (2023) 
+ Photochemically produced SO 2 {}_{2} in the atmosphere of WASP-39b .
+ Nature 617 ( 7961 ), pp. 483–487 .
+ External Links: Document ,
+ 2211.10490 
+ Cited by: §IV.3 ,
+ §VI .
+ [161] 
+ S. Vach, G. Zhou, C. X. Huang, J. G. Rogers, L. G. Bouma, S. T. Douglas, M. Kunimoto, A. W. Mann, M. G. Barber, S. N. Quinn, D. W. Latham, A. Bieryla, and K. Collins (2024) 
+ The Occurrence of Small, Short-period Planets Younger than 200 Myr with TESS .
+ AJ 167 ( 5 ), pp. 210 .
+ External Links: Document ,
+ 2403.03261 
+ Cited by: §VI .
+ [162] 
+ J. Venturini, O. M. Guilera, J. Haldemann, M. P. Ronco, and C. Mordasini (2020) 
+ The nature of the radius valley. Hints from formation and evolution models .
+ A&A 643 , pp. L1 .
+ External Links: Document ,
+ 2008.05513 
+ Cited by: §V.1 .
+ [163] 
+ I. P. Waldmann, G. Tinetti, M. Rocchetto, E. J. Barton, S. N. Yurchenko, and J. Tennyson (2015) 
+ Tau-REx I: A Next Generation Retrieval Code for Exoplanetary Atmospheres .
+ ApJ 802 ( 2 ), pp. 107 .
+ External Links: Document ,
+ 1409.2312 
+ Cited by: §C.1 .
+ [164] 
+ N. L. Wallack, N. E. Batalha, L. Alderson, N. Scarsdale, J. I. Adams Redai, A. Aguichine, M. K. Alam, P. Gao, A. Wolfgang, N. M. Batalha, J. Kirk, M. López-Morales, S. E. Moran, J. Teske, H. R. Wakeford, and N. F. Wogan (2024) 
+ JWST COMPASS: A NIRSpec/G395H Transmission Spectrum of the Sub-Neptune TOI-836c .
+ AJ 168 ( 2 ), pp. 77 .
+ External Links: Document ,
+ 2404.01264 
+ Cited by: Table D1 ,
+ Table D2 ,
+ §III.2 .
+ [165] 
+ A. Werlen, C. Dorn, R. Burn, H. E. Schlichting, S. L. Grimm, and E. D. Young (2025) 
+ Sub-Neptunes Are Drier than They Seem: Rethinking the Origins of Water-rich Worlds .
+ ApJ 991 ( 1 ), pp. L16 .
+ External Links: Document ,
+ 2507.00765 
+ Cited by: §V.2 .
+ [166] 
+ A. Werlen, C. Dorn, H. E. Schlichting, S. L. Grimm, and E. D. Young (2025) 
+ Atmospheric C/O Ratios of Sub-Neptunes with Magma Oceans: Homemade rather than Inherited .
+ ApJ 988 ( 2 ), pp. L55 .
+ External Links: Document ,
+ 2504.20450 
+ Cited by: §V.2 ,
+ §V.2 .
+ [167] 
+ N. F. Wogan, N. E. Batalha, K. Zahnle, J. Krissansen-Totton, S. Tsai, and R. Hu (2024) 
+ JWST observations of k2-18b can be explained by a gas-rich mini-neptune with no habitable surface .
+ External Links: 2401.11082 ,
+ Link 
+ Cited by: §IV.4 .
+ [168] 
+ N. F. Wogan, D. C. Catling, K. J. Zahnle, and R. Lupu (2023) 
+ Origin-of-life Molecules in the Atmosphere after Big Impacts on the Early Earth .
+ PSJ 4 ( 9 ), pp. 169 .
+ External Links: Document ,
+ 2307.09761 
+ Cited by: §IV.4 .
+ [169] 
+ Y. Wu and N. Murray (2003) 
+ Planet Migration and Binary Companions: The Case of HD 80606b .
+ ApJ 589 ( 1 ), pp. 605–614 .
+ External Links: Document ,
+ astro-ph/0303010 
+ Cited by: §I .
+ [170] 
+ T. Yoshida and E. Gaidos (2025) 
+ Water-cooled (sub)-Neptunes get better gas mileage .
+ A&A 696 , pp. L13 .
+ External Links: Document ,
+ 2503.23020 
+ Cited by: §V.1 ,
+ §VI .
+ [171] 
+ X. Yu, C. He, X. Zhang, S. M. Hörst, A. H. Dymont, P. McGuiggan, J. I. Moses, N. K. Lewis, J. J. Fortney, P. Gao, E. M. -R. Kempton, S. E. Moran, C. V. Morley, D. Powell, J. A. Valenti, and V. Vuitton (2021) 
+ Haze evolution in temperate exoplanet atmospheres through surface energy measurements .
+ Nature Astronomy 5 , pp. 822–831 .
+ External Links: Document ,
+ 2107.07069 
+ Cited by: §V.3.3 .
+ [172] 
+ L. Zeng, S. B. Jacobsen, E. Hyung, A. Levi, C. Nava, J. Kirk, C. Piaulet, G. Lacedelli, D. D. Sasselov, M. I. Petaev, S. T. Stewart, M. K. Alam, M. López-Morales, M. Damasso, and D. W. Latham (2021) 
+ New Perspectives on the Exoplanet Radius Gap from a Mathematica Tool and Visualized Water Equation of State .
+ ApJ 923 ( 2 ), pp. 247 .
+ External Links: Document ,
+ 2201.02125 
+ Cited by: §V.1 .
+ [173] 
+ M. Zhang, Y. Chachan, E. M. -R. Kempton, H. A. Knutson, and W. (. Chang (2020) 
+ PLATON II: New Capabilities and a Comprehensive Retrieval on HD 189733b Transit and Eclipse Data .
+ ApJ 899 ( 1 ), pp. 27 .
+ External Links: Document ,
+ 2004.09513 
+ Cited by: §VI .
+ [174] 
+ M. Zhang, K. Paragas, J. L. Bean, J. Yeung, Y. Chachan, T. P. Greene, J. Lunine, and D. Deming (2025) 
+ Retrievals on NIRCam Transmission and Emission Spectra of HD 189733b with PLATON 6, a GPU Code for the JWST Era .
+ AJ 169 ( 1 ), pp. 38 .
+ External Links: Document ,
+ 2410.22398 
+ Cited by: §IV.2 .
+ [175] 
+ Z. Zhu, R. P. Nelson, R. Dong, C. Espaillat, and L. Hartmann (2012) 
+ Dust Filtration by Planet-induced Gap Edges: Implications for Transitional Disks .
+ ApJ 755 ( 1 ), pp. 6 .
+ External Links: Document ,
+ 1205.5042 
+ Cited by: §I .
+ Appendix A JWST data reduction
+ A.1 NIRSpec data reduction
+ We start our data analysis from the uncalibrated 4D images downloaded from MAST archive portal. We use the open source JWST data analysis pipeline Eureka! [ 16 ] to analyze the images. In stage 1 standard data reduction steps such as superbias correction, dark current subtraction, jump detection during up-the-ramp sampling are applied using the standard JWST data reduction pipeline. We use a jump rejection threshold of 4 σ \sigma . We test different values of jump rejection threshold (3-6 σ \sigma ) and we found that the ultimate white light curve showed the minimum Median Absolute Deviation (MAD) for 4 σ \sigma . This step is effective in detecting cosmic rays. We also perform a crucial column-by-column median subtraction to account for the 1/f noise in the detector [ 47 ] . It has been noted by multiple JWST/NIRSpec G395H datasets where 1/f subtraction at the group level improves the final scatter in the white light curves by a factor of ∼ \sim 2 [ 5 , 105 ] . We mask the trace while estimating the background in this step.
+ We extract 1D stellar spectra from the Stage 2 outputs from Eureka! . We first use the Stage 3 extraction routine from Eureka! itself. It first locates the trace on each column and fits a Gaussian profile to it. It corrects for the curvature of the trace on the detector and aligns all the columns. Then it applies an optimal extraction [ 70 ] . A column-by-column median background subtraction is applied in this stage as well. To estimate the weights for the optimal extraction it constructs a median image which is smoothed spatially. Outlier rejection is applied both temporally and spatially to identify remnant cosmic rays, dead/hot pixels. The y and x position on the detector for both NRS1 and NRS2 is recorded during this stage. We do not find any signatures of mirror tilts/HGA moves during the visit from the y-position time series. All the integrations are centered on the same pixel with a MAD of 0.01 in both x and y direction. We use an aperture width of 8 pixels ensuring that the entire trace falls with the aperture window. Before the final light curve extraction we visually inspect the stacked stellar spectra to look for any additional ‘bad columns’. Such bad columns often appear as a vertical dark/bright line on the stacked stellar spectra. For the final light curve extraction these columns are masked.
+ A.2 NIRISS SOSS data reduction
+ The NIRISS SOSS data analysis was carried out from the uncalibrated files. We use the exoTEDRF pipeline [ 138 ] for the data reduction. We first proceed through the standard JWST data reduction steps such as superbias correction and reference pixel correction. We did not include the dark current subtraction step. The dark current is small and its reference file still contains residual 1/f noise [ 138 ] which is why it introduces more noise in the images. We tested this by running reductions with and without dark current subtraction step and found that including this step increases the scatter in the bluest part of the detector. For subsequent analysis we turn off the dark current subtraction step. In NIRISS/SOSS the background is wavelength dependent [ 49 ] and must be subtracted before the group level 1/f correction. The 1/f correction is applied using a column-by-column median subtraction and the subtracted background is re-added. Following this in Stage 1 ramp fitting is done. In this step abrupt jumps at the group level can be identified.
+ In Stage 2, flat field subtraction is done, the background is removed and bad pixels are marked. We apply a PCA to the timeseries at this stage. We remove the first three components of the PCA to remove detector level effects. We find that removing more components did not decrease the MAD in the final white light curves. We note that a F227W image was not taken during these observations, so we skip the step where order 0 background contaminants are flagged.
+ We use the Stage 2 outputs to extract the 1D stellar spectra. We use a box half-width of 17 pixels centered on the trace of order 1 and order 2 on the detector. The box width is chosen such that all of the trace falls within the aperture. We do not see any significant overlap between order 1 and 2 and therefore apply simple box extraction. Using the ATOCA algorithm [ 136 ] to extract the 1D spectra did not significantly affect the extracted spectra and scatter in the white light curves.
+ Appendix B Fitting JWST light curves
+ B.1 NIRSpec light curve analysis
+ We model the transit light curves using a linear baseline and the transit is modeled using a batman model [ 92 ] . We fix the inclination, eccentricity and orbital period from Borsato et al. [23] . We fit for the mid transit time, semi-major axis, quadratic limb darkening coefficients, transit depth and a linear baseline. We used an MCMC sampler emcee [ 50 ] to sample the parameter space with 50 walkers each taking 5000 steps. The first 1000 steps are discarded as burn-in. We find that the residuals in the white light curve shows some remaining red noise.
+ The spectroscopic light curves are fit using two methods: same model as the white light curve, but we fix the mid transit time and semi-major axis from the respective white light curves. We also apply a common-mode (divide-white) method to detrend the spectroscopic light curves from wavelength independent systematics. The common-mode method is useful whenever systematics can be considered wavelength independent [ 90 ] . We let the linear slope free even for the common-mode corrected light curves. This is done because the NRS1 slope is known to be wavelength dependent [ 148 , e.g. see] . The quadratic limb darkening coefficients are fixed from Exotic-LD [ 61 ] . The stellar parameters are taken from Korth et al. [89] . The temperature of TOI-1130 (4350 K) is in the sweet spot such that fixing the limb darkening does not introduce significant bias in the retrieved transit depths [ 46 ] . We note that the residuals from the spectroscopic light curve fits do not show any signs of red noise and bin down as expected for white noise. We also note that the transmission spectra derived from both light curve fitting approaches yield consistent results (Figure  A.1 ).
+ We also test the light curve fits by leaving mid transit time free. The spectrum is consistent with the fixed mid transit time case and the fitted mid transit times do not exhibit wavelength dependence. Recent observations of gas giants have shown that limb asymmetries can be quite common for these planets [ 119 , 117 ] . One way to check for limb asymmetry is to fit the light curve using a symmetrical transit model like batman , but leave the mid transit time free. In case limb asymmetries are present they show wavelength dependent features in the mid transit time spectrum [ 117 ] . However, given the SNR for a Neptune size planet is lower than a gas giant transit, we do not detect any limb asymmetry effect for this planet.
+ Figure B1: Comparison between NIRSpec G395H transmission spectra of TOI-1130b derived from independent data reductions from Eureka! and exoTEDRF . Light curve fits done using the common-mode method. 
+ Figure B2: Comparison between NIRSpec G395H transmission spectra of TOI-1130b derived from independent light curve analysis approaches: common-mode technique and no additional systematics model. Light analysis done on Eureka! reduction. 
+ B.2 NIRISS light curve analysis
+ The NIRISS/SOSSS white light curves (Fig.  1 ) were analyzed similarly compared to the NIRSpec G395H white light curves. The orbital parameters (inclination, eccentricity, orbital period) were fixed from literature values Borsato et al. [23] . The mid transit time, semi-major axis, quadratic limb darkening coefficients, transit depth and a linear baseline were free parameters in the white light curve fit. We used MCMC implemented through emcee [ 50 ] to estimate the posterior distributions were these parameters. In the white light curve residuals we can see a ‘kink’ around 60546.56 MJD, which is likely due to a mirror tilt/high gain antenna move.
+ To account for this ‘kink’ in the spectroscopic light curves, we take two approaches: first we remove all integrations before the ‘kink’ to fit the spectroscopic light curves. Secondly, we apply a common-mode method where we derive a systematics model from the white light curve and by dividing the observed white light curve with the best-fit transit model. From the first fit we found that the linear slope of the baseline for both order 1 and order 2 do not show wavelength dependence. On visual inspection the detrended light curves from the common-mode correction do not show any residual features due to the ‘kink’. We also check that the spectroscopic light curves bin down consistently with white noise. Similar to the NIRSpec light curves, the quadratic limb darkening coefficients are fixed. The semi-major axis and mid transit times are fixed from the white light curve fits. We also run a fit where we let the mid transit time free for the spectroscopic light curves. We do not find significant wavelength dependence for the mid transit times, indicating that limb asymmetry effects are not significant in the NIRISS/SOSS bandpass.
+ A comparison between the spectrum derived from the brute force integration trimming approach and the common-mode correction method is shown in Figure  B3 . The extracted spectra and 1 σ \sigma uncertainties are consistent between the two light curve fitting approaches.
+ Figure B3: Comparison between NIRISS/SOSS transmission spectra of TOI-1130b derived from independent light curve analysis approaches: common-mode technique and pre-kink exposures trimmed. Light analysis done on exoTEDRF reduction. 
+ B.3 Transmission spectrum binning
+ The transmission spectra are derived by fitting the light curves at the native resolution. We derive the final transmission spectrum by binning the native resolution transmission spectra. To decide the binning, we calculate the autocorrelation function (ACF) on the native resolution transmission spectrum. For NIRISS order 1, order 2 and NRS2 the ACF is sharply peaked at 0, but for NRS1 the ACF has non 0 values till 0.015  μ \mu m. We also calculate the Fourier transform of the native resolution transmission spectrum of NRS1 which shows a sharp peak corresponding to the 0.015  μ \mu m. We choose a bin width of 0.03  μ \mu m (50 pixels). This ensures that the Fourier transform of the bin has a 0 at the peak of native resolution spectrum Fourier transform. The other detectors do not show such features in the ACF or Fourier space. However, we still choose 50 pixel bins. Only for NIRISS SOSS order 2 we choose only 2 bins since the SNR is low for this order.
+ Figure B4: Autocorrelation function (left) and Fourier transform (right) of native resolution spectrum derived from common-mode correction of the NRS1 lightcurves. The ACF shows a non-zero values upto 0.015 microns (marked by dotted vertical line). The corresponding Fourier frequency also shows a peak (dotted line). We choose a bin width of 50 pixels which correspinds to twice the frequency of the peak. This ensures that Fourier transform of the binning function has a 0 at the peak. 
+ Appendix C Atmospheric retrievals of TOI-1130b
+ C.1 PetitRadtrans free retrieval
+ We run a free chemistry retrieval on the transmission spectrum of TOI-1130b (Figure  2 ). The retrieval is run on combined TESS/CHEOPS/NIRISS SOSS/NIRSpec G395H spectrum. The NIRISS and NIRSpec spectra are binned at the 50 pixel level. A plane parallel isothermal atmosphere is assumed. We choose a reference pressure of 0.01 bar. The radius at the reference pressure is a fitting parameter. The mass fraction of the included species is a free parameter. The mass of the planet is fixed to 19.8 M ⊕ [ 23 ] . A power-law model is assumed for the aerosol opacity. We put uniform priors on all the fitting parameters. For the molecule mass fractions we use bounds from -10 to -0.2 in log-space. We fit the transmission spectrum using an MCMC implemented through emcee . We use 50 walkers for 15000 steps, with the first 3000 treated as a burn-in. The retrieved posterior distribution from the free retrievals is shown in Figure  C5 .
+ We calculate the detection significances using a simple χ 2 \chi^{2} difference. The χ 2 \chi^{2} values are calculated for the best-fit model and a model where a particular molecule has been removed. Using χ 2 \chi^{2} tables we convert the difference in χ 2 \chi^{2} between the two models into a detection significance. In Table 1 we show the χ 2 \chi^{2} values which were calculated for the different models.
+ We also calculate the Bayes factor to test the validity of estimated detection significances. Bayes factors have been considered a benchmark for detection significances recently in the community [ 158 , 34 , 69 ] . We approximate the Bayes factor from the posterior distribution samples using the Savage-Dickey approximation [ 42 ] . This approximation applies only if the null model is nested within the full model and priors on nuisance parameters remains unchanged for the null model [ 114 , 118 ] . This approximation has been previously used for model comparisons in the context exoplanets and retrievals [ 163 , 85 ] .
+ Figure C5: Posterior distribution from free chemistry retrieval (Section  IV.2 ) on the combined TESS, CHEOPS and JWST transmission spectrum. The best-fit parameters are shown in Table  2 . 
+ Figure C6: Posterior distribution from free chemistry retrieval (Section  IV.2 ) on the combined TESS, CHEOPS and JWST transmission spectrum. We have removed the outliers between 2.3–2.7  μ \mu m for this retrieval. The best-fit parameters are shown in Table  2 . 
+ Figure C7: Posterior distribution from free chemistry retrieval (Section  IV.2 ) on the combined TESS, CHEOPS and JWST transmission spectrum. We have fixed the isothermal temperature to 825 K [ 23 ] . The best-fit parameters are shown in Table  2 . 
+ C.2 PetitRadtrans equilibrium chemistry retrieval
+ We use the equilibrium chemistry module within Petitradtrans to calculate molecular abundances assuming equilibrium chemistry. It uses an equilibrium chemistry grid calculated using EasyChem [ 110 ] . It takes atmospheric metallicity, C/O ratio, temperature and pressure as input parameters and computes the abundances over the entire pressure range. For this retrieval we have assumed isothermal atmosphere and included temperature as a free parameter. We also include metallicity and C/O ratio as free parameters. The results from the equilibrium chemistry retrievals are summarized in Table  3 .
+ Figure C8: Posterior distribution from equilibrium chemistry retrieval (Section  IV.3 ) on the combined TESS, CHEOPS and JWST transmission spectrum. 
+ Figure C9: Posterior distribution from equilibrium chemistry retrieval (Section  IV.3 ) on the combined TESS, CHEOPS and JWST transmission spectrum. Isothermal temperature fixed to 825 K. 
+ Figure C10: Posterior distribution from equilibrium chemistry retrieval (Section  IV.3 ) on the combined TESS, CHEOPS and JWST transmission spectrum. Isothermal temperature fixed to 625 K. 
+ Figure C11: Posterior distribution from equilibrium chemistry retrieval (Section  IV.3 ) on the combined TESS, CHEOPS and JWST transmission spectrum. We include a jitter term to account for residual red noise in the transmission spectrum. 
+ Appendix D Additional tables
+ Planet 
+ Temperature [K] 
+ Radius [R ⊕ ] 
+ μ \mu [amu] 
+ Reference 
+ K2-18b 
+ 260 
+ 2.61 
+ 2.4 − 1 + 1 {}^{+1}_{-1} 
+ Madhusudhan et al. [102] , Liu et al. [99] 
+ TOI-270d 
+ 373 
+ 2.13 
+ 5.5 − 1.1 + 1.2 {}^{+1.2}_{-1.1} 
+ [ 17 ] 
+ TOI-776c 
+ 392 
+ 2.04 
+ > > 7 
+ [ 156 ] 
+ GJ1214b 
+ 538 
+ 2.74 
+ > > 10 
+ [ 81 ] 
+ GJ3470b 
+ 650 
+ 3.88 
+ 5.7 − 1.5 + 2 {}^{+2}_{-1.5} 
+ [ 13 ] 
+ GJ436b 
+ 666 
+ 3.96 
+ > > 6 
+ [ 87 ] 
+ TOI-836c 
+ 626 
+ 2.58 
+ > > 6 
+ [ 164 ] 
+ GJ3090 
+ 674 
+ 2.13 
+ > > 6 
+ [ 3 ] 
+ HAT-P-11b 
+ 848 
+ 4.7 
+ 2.3 − 0.1 + 0.3 {}^{+0.3}_{-0.1} 
+ [ 31 ] 
+ TOI-421b 
+ 973 
+ 2.68 
+ 2.3 − 0.1 + 1 {}^{+1}_{-0.1} 
+ [ 39 ] 
+ HAT-P-26b 
+ 970 
+ 6.3 
+ 2.5 ± \pm 0.3 
+ [ 62 ] 
+ Table D1: Table showing the radii, temperature and μ \mu of the sample of planets used to generate Figure  7 . 
+ Table D2: Summary of data used to generate Figure  9 . For planets where JWST observations are available we have used those. For others we have used HST observations. For planets where μ \mu is not constrained we have assumed μ \mu =4 amu following Brande et al. [24] . 
+ Planet 
+ T eq T_{\rm eq} [K] 
+ R p R_{p} [ R ⊕ R_{\oplus} ] 
+ R ⋆ R_{\star} [ R ⊙ R_{\odot} ] 
+ M p M_{p} [ M ⊕ M_{\oplus} ] 
+ μ \mu [amu] 
+ Δ 1.4 \Delta_{1.4} [ppm] 
+ Δ 1.2 \Delta_{1.2} [ppm] 
+ err 1.4 [ppm] 
+ Δ 4.3 \Delta_{4.3} [ppm] 
+ Δ 4.1 \Delta_{4.1} [ppm] 
+ err 4.1 [ppm] 
+ Reference 
+ K2-18b 
+ 260 
+ 2.61 
+ 0.44 
+ 8.80 
+ 2.4 
+ 2945 
+ 2878 
+ 21 
+ 2960 
+ 2886 
+ 35 
+ Madhusudhan et al. [102] 
+ TOI-270d 
+ 373 
+ 2.13 
+ 0.38 
+ 4.78 
+ 5.5 
+ 2935 
+ 2825 
+ 13 
+ 3002 
+ 2870 
+ 45 
+ Benneke et al. [17] 
+ TOI-776c 
+ 392 
+ 2.05 
+ 0.54 
+ 7.00 
+ 7.0 
+ - 
+ - 
+ - 
+ 1180 
+ 1140 
+ 30 
+ Teske et al. [156] 
+ GJ 1214b 
+ 538 
+ 2.74 
+ 0.21 
+ 8.40 
+ 10.0 
+ 13522 
+ 13495 
+ 27 
+ 135056 
+ 135121 
+ 60 
+ Kempton et al. [81] 
+ HD 3167c 
+ 546 
+ 3.01 
+ 0.86 
+ 9.80 
+ 4.0 
+ 955 
+ 909 
+ 11 
+ - 
+ - 
+ - 
+ Mikal-Evans et al. [108] 
+ GJ 3470b 
+ 650 
+ 3.88 
+ 0.48 
+ 11.2 
+ 5.7 
+ 6122 
+ 5953 
+ 43 
+ 6109 
+ 5764 
+ 70 
+ Beatty et al. [13] 
+ GJ 436b 
+ 666 
+ 3.96 
+ 0.46 
+ 22.0 
+ 6.0 
+ 7036 
+ 7020 
+ 77 
+ 0 
+ 0 
+ 0 
+ Knutson et al. [87] 
+ TOI-674b 
+ 676 
+ 5.25 
+ 0.42 
+ 23.00 
+ 4.0 
+ 13195 
+ 13110 
+ 72 
+ - 
+ - 
+ - 
+ Brande et al. [25] 
+ TOI-836c 
+ 626 
+ 2.58 
+ 0.67 
+ 9.60 
+ 6.0 
+ - 
+ - 
+ - 
+ 1220 
+ 1180 
+ 50 
+ Wallack et al. [164] 
+ HD 97658b 
+ 729 
+ 2.12 
+ 0.73 
+ 8.30 
+ 4.0 
+ 923 
+ 906 
+ 18 
+ - 
+ - 
+ - 
+ Knutson et al. [88] 
+ GJ 3090b 
+ 674 
+ 2.13 
+ 0.51 
+ 3.34 
+ 5.9 
+ - 
+ - 
+ - 
+ 1540 
+ 1490 
+ 40 
+ Ahrer et al. [3] 
+ HAT-P-11b 
+ 848 
+ 4.70 
+ 0.75 
+ 25.00 
+ 2.4 
+ 3498 
+ 3377 
+ 40 
+ - 
+ - 
+ - 
+ Chachan et al. [31] 
+ HD 106315c 
+ 1129 
+ 4.35 
+ 1.30 
+ 15.00 
+ 4.0 
+ 1099 
+ 1029 
+ 17 
+ - 
+ - 
+ - 
+ Kreidberg et al. [91] 
+ HIP 41378b 
+ 985 
+ 2.90 
+ 1.40 
+ 8.30 
+ 4.0 
+ 395 
+ 373 
+ 17 
+ - 
+ - 
+ - 
+ Edwards et al. [45] 
+ TOI-421b 
+ 973 
+ 2.68 
+ 0.87 
+ 7.00 
+ 2.33 
+ - 
+ - 
+ - 
+ 820 
+ 640 
+ 40 
+ Davenport et al. [39] 
+ HAT-P-26b 
+ 970 
+ 6.30 
+ 0.79 
+ 19.00 
+ 2.5 
+ 5318 
+ 4912 
+ 45 
+ 5790 
+ 5250 
+ 50 
+ Gressier et al. [62] 
+ HD 219666b 
+ 1048 
+ 4.89 
+ 0.40 
+ 17.60 
+ 4.0 
+ 1833 
+ 1672 
+ 33 
+ - 
+ - 
+ - 
+ Murphy et al. [120] 
+ Appendix E Log of additional observations of TOI-1130b
+ We listed all TOI-1130b observations used in addition to Borsato et al. [23] and the JWST observations in the Table below.
+ # \# 
+ DATA ID 
+ Start date 
+ Duration 
+ Frames 
+ exp. time 
+ (UTC) 
+ (h) 
+ (s) 
+ 1 
+ CHEOPS 
+ CH_PR149003_TG000401_V0300 
+ 2024/08/24 
+ 10.86 
+ 421 
+ 60 
+ 2 
+ TESS 
+ tess2025180145000-s0094 
+ 2025/06/29 
+ 605.76 
+ 109036 
+ 20 
+ 3 
+ MINERVA 
+ TOI-1130 b 
+ 2023/05/12 
+ 4.98 
+ 265 
+ 66 
+ 5 
+ LCOGT 
+ TIC254113311-02_20230517_LCO-SSO-1m0_ip 
+ 2023/05/17 
+ 6.9 
+ 543 
+ 15 
+ 6 
+ LCOGT 
+ TIC254113311-02_20230606_LCO-SAAO-1m0_ip 
+ 2023/06/06 
+ 6.65 
+ 529 
+ 15 
+ 7 
+ LCOGT 
+ TIC254113311-02_20230610_LCO-SAAO-1m0_ip 
+ 2023/06/10 
+ 5.58 
+ 448 
+ 45 
+ Table E3: Additional TOI-1130b transits used to constraint the transit timing model of TOI-1130 system. The CHEOPS and TESS data are also included in the global fit to provide the optical transit depth for the TOI-1130b spectra. 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+ Click the "Report Issue" ( 
+ ) button, located in the page header.
+ Tip: You can select the relevant text first, to include it in your report.
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions .
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
