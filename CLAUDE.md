@@ -28,6 +28,7 @@ was made (a script beside the table or log it wrote).
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
 | `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
+| `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here, after its numbers are in vulcan-retrieval notes "Runs" |
 | `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
 | `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the saved papers |
 | `records/reduction_recipe_notes/` | Sources behind the recipe: paper notes, outside reviews, public control files, the driver check |
@@ -69,5 +70,6 @@ Logs, saved control files and JSON results written before this layout name the o
   come from that visit's paper and be listed with its source.
 - A step for a mirror tilt event is fitted only where a paper identified the event; it is listed in
   `targets.toml` with that paper.
-- The retrieval inputs (specs, spectra, chemistry configurations, UV files) live in vulcan-retrieval. Never
-  point a spec at this folder.
+- The retrieval inputs (specs, spectra, chemistry configurations, UV files) live in vulcan-retrieval, under
+  `runs/survey/` and `data/survey/`. Never point a spec at this folder.
+- No file over 50 MB is committed.
