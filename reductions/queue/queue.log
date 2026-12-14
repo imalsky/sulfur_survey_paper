@@ -1,0 +1,332 @@
+2026-12-13 16:45:40 queue start (pid 650768), targets: WASP-39b HAT-P-26b TOI-1130b WASP-127b WASP-96b HAT-P-12b WASP-166b
+2026-12-13 16:45:40 WASP-39b home quota free: 80 GiB
+2026-12-13 16:45:40 WASP-39b download_attempt1 start
+2026-12-13 16:53:04 WASP-39b download_attempt1 FAILED rc=1 after 7 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/WASP-39b/logs/download_attempt1.log:
+        for block in response.iter_content(blocksize):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+        raise ChunkedEncodingError(e)
+    requests.exceptions.ChunkedEncodingError: ('Connection broken: IncompleteRead(257485304 bytes read, 1164719176 more expected)', IncompleteRead(257485304 bytes read, 1164719176 more expected))
+2026-12-13 16:53:04 WASP-39b download retry in 120 s
+2026-12-13 16:55:04 WASP-39b download_attempt2 start
+2026-12-13 17:59:49 queue stopped by hand to switch to two lanes and parallel downloads
+2026-12-13 18:01:28 queue start (pid 2036323), lanes 8-37 38-67, targets: WASP-39b HAT-P-26b TOI-1130b WASP-127b WASP-96b HAT-P-12b WASP-166b
+2026-12-13 18:01:28 WASP-39b download: home quota free 90 GiB
+2026-12-13 18:01:28 WASP-39b download_attempt1 start (CPUs 8-67)
+2026-12-13 18:37:03 WASP-39b download_attempt1 ok (35 min)
+2026-12-13 18:37:03 HAT-P-26b download: home quota free 85 GiB
+2026-12-13 18:37:03 HAT-P-26b download_attempt1 start (CPUs 8-67)
+2026-12-13 18:37:28 WASP-39b taken by lane 8-37 (home quota free 85 GiB)
+2026-12-13 18:37:29 WASP-39b nrs1_stage1 start (CPUs 8-37)
+2026-12-13 18:53:37 WASP-39b nrs1_stage1 ok (16 min)
+2026-12-13 18:53:37 WASP-39b nrs1_stage2 start (CPUs 8-37)
+2026-12-13 18:54:11 WASP-39b nrs1_stage2 ok (0 min)
+2026-12-13 18:54:11 WASP-39b nrs1_stage3 start (CPUs 8-37)
+2026-12-13 18:54:44 WASP-39b nrs1_stage3 ok (0 min)
+2026-12-13 18:54:44 WASP-39b nrs2_stage1 start (CPUs 8-37)
+2026-12-13 18:56:56 HAT-P-26b download_attempt1 FAILED rc=1 after 19 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/HAT-P-26b/logs/download_attempt1.log:
+        for block in response.iter_content(blocksize):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+        raise ChunkedEncodingError(e)
+    requests.exceptions.ChunkedEncodingError: ('Connection broken: IncompleteRead(197121096 bytes read, 784414584 more expected)', IncompleteRead(197121096 bytes read, 784414584 more expected))
+2026-12-13 18:56:56 HAT-P-26b download retry in 120 s
+2026-12-13 18:58:56 HAT-P-26b download_attempt2 start (CPUs 8-67)
+2026-12-13 19:02:18 HAT-P-26b download_attempt2 ok (3 min)
+2026-12-13 19:02:29 HAT-P-26b taken by lane 38-67 (home quota free 78 GiB)
+2026-12-13 19:02:29 HAT-P-26b nrs1_stage1 start (CPUs 38-67)
+2026-12-13 19:11:16 WASP-39b nrs2_stage1 ok (16 min)
+2026-12-13 19:11:16 WASP-39b nrs2_stage2 start (CPUs 8-37)
+2026-12-13 19:11:37 WASP-39b nrs2_stage2 ok (0 min)
+2026-12-13 19:11:37 WASP-39b nrs2_stage3 start (CPUs 8-37)
+2026-12-13 19:12:08 WASP-39b nrs2_stage3 ok (0 min)
+2026-12-13 19:12:08 WASP-39b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1+nrs2)
+2026-12-13 19:12:10 WASP-39b nrs1_stage4_sci start (CPUs 8-37)
+2026-12-13 19:12:19 TOI-1130b download: home quota free 87 GiB
+2026-12-13 19:12:19 TOI-1130b download_attempt1 start (CPUs 8-67)
+2026-12-13 19:12:53 WASP-39b nrs1_stage4_sci ok (0 min)
+2026-12-13 19:12:53 WASP-39b nrs1_stage4_pub start (CPUs 8-37)
+2026-12-13 19:13:01 HAT-P-26b nrs1_stage1 ok (10 min)
+2026-12-13 19:13:01 HAT-P-26b nrs1_stage2 start (CPUs 38-67)
+2026-12-13 19:13:22 WASP-39b nrs1_stage4_pub ok (0 min)
+2026-12-13 19:13:22 WASP-39b nrs2_stage4_sci start (CPUs 8-37)
+2026-12-13 19:13:23 HAT-P-26b nrs1_stage2 ok (0 min)
+2026-12-13 19:13:23 HAT-P-26b nrs1_stage3 start (CPUs 38-67)
+2026-12-13 19:13:53 WASP-39b nrs2_stage4_sci ok (0 min)
+2026-12-13 19:13:53 WASP-39b nrs2_stage4_pub start (CPUs 8-37)
+2026-12-13 19:13:54 HAT-P-26b nrs1_stage3 ok (0 min)
+2026-12-13 19:13:54 HAT-P-26b nrs2_stage1 start (CPUs 38-67)
+2026-12-13 19:14:25 WASP-39b nrs2_stage4_pub ok (0 min)
+2026-12-13 19:14:25 WASP-39b white_fit start (CPUs 8-37)
+2026-12-13 19:14:40 WASP-39b white_fit ok (0 min)
+2026-12-13 19:14:40 WASP-39b stage5_sci start (CPUs 8-37)
+2026-12-13 19:20:24 WASP-39b stage5_sci ok (5 min)
+2026-12-13 19:20:24 WASP-39b stage5_pub start (CPUs 8-37)
+2026-12-13 19:22:19 TOI-1130b download_attempt1 ok (10 min)
+2026-12-13 19:23:59 HAT-P-26b nrs2_stage1 ok (10 min)
+2026-12-13 19:23:59 HAT-P-26b nrs2_stage2 start (CPUs 38-67)
+2026-12-13 19:24:20 HAT-P-26b nrs2_stage2 ok (0 min)
+2026-12-13 19:24:20 HAT-P-26b nrs2_stage3 start (CPUs 38-67)
+2026-12-13 19:24:51 HAT-P-26b nrs2_stage3 ok (0 min)
+2026-12-13 19:24:51 HAT-P-26b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1+nrs2)
+2026-12-13 19:24:52 HAT-P-26b nrs1_stage4_sci start (CPUs 38-67)
+2026-12-13 19:25:19 WASP-127b download: home quota free 87 GiB
+2026-12-13 19:25:19 WASP-127b download_attempt1 start (CPUs 8-67)
+2026-12-13 19:25:33 HAT-P-26b nrs1_stage4_sci ok (0 min)
+2026-12-13 19:25:33 HAT-P-26b nrs1_stage4_pub start (CPUs 38-67)
+2026-12-13 19:26:10 WASP-39b stage5_pub ok (5 min)
+2026-12-13 19:26:10 WASP-39b compare start (CPUs 8-37)
+2026-12-13 19:26:15 WASP-39b compare ok (0 min)
+    WASP-39b nrs1 {'n_bins': 29, 'offset_ppm': -399.1321898491501, 'median_abs_resid_sigma': 0.40239818584956816, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.4247673945600952, 'slope_ppm_per_um': -59.94673404347376, 'pass': False}
+    WASP-39b nrs2 {'n_bins': 29, 'offset_ppm': -364.5614769445111, 'median_abs_resid_sigma': 0.16096216485771153, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.217845789296033, 'slope_ppm_per_um': 10.627223533827785, 'pass': True}
+    WASP-39b FAIL
+2026-12-13 19:26:15 WASP-39b DONE
+2026-12-13 19:26:15 TOI-1130b taken by lane 8-37 (home quota free 86 GiB)
+2026-12-13 19:26:15 TOI-1130b nrs1_stage1 start (CPUs 8-37)
+2026-12-13 19:26:46 HAT-P-26b nrs1_stage4_pub ok (1 min)
+2026-12-13 19:26:46 HAT-P-26b nrs2_stage4_sci start (CPUs 38-67)
+2026-12-13 19:27:17 HAT-P-26b nrs2_stage4_sci ok (0 min)
+2026-12-13 19:27:17 HAT-P-26b nrs2_stage4_pub start (CPUs 38-67)
+2026-12-13 19:28:31 HAT-P-26b nrs2_stage4_pub ok (1 min)
+2026-12-13 19:28:31 HAT-P-26b white_fit start (CPUs 38-67)
+2026-12-13 19:28:46 HAT-P-26b white_fit ok (0 min)
+2026-12-13 19:28:46 HAT-P-26b stage5_sci start (CPUs 38-67)
+2026-12-13 19:34:27 HAT-P-26b stage5_sci ok (5 min)
+2026-12-13 19:34:27 HAT-P-26b stage5_pub start (CPUs 38-67)
+2026-12-13 19:36:41 TOI-1130b nrs1_stage1 ok (10 min)
+2026-12-13 19:36:41 TOI-1130b nrs1_stage2 start (CPUs 8-37)
+2026-12-13 19:37:08 TOI-1130b nrs1_stage2 ok (0 min)
+2026-12-13 19:37:08 TOI-1130b nrs1_stage3 start (CPUs 8-37)
+2026-12-13 19:38:35 TOI-1130b nrs1_stage3 ok (1 min)
+2026-12-13 19:38:35 TOI-1130b nrs2_stage1 start (CPUs 8-37)
+2026-12-13 19:46:27 TOI-1130b nrs2_stage1 ok (7 min)
+2026-12-13 19:46:27 TOI-1130b nrs2_stage2 start (CPUs 8-37)
+2026-12-13 19:46:55 TOI-1130b nrs2_stage2 ok (0 min)
+2026-12-13 19:46:55 TOI-1130b nrs2_stage3 start (CPUs 8-37)
+2026-12-13 19:48:35 TOI-1130b nrs2_stage3 ok (1 min)
+2026-12-13 19:48:35 TOI-1130b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1+nrs2)
+2026-12-13 19:48:37 TOI-1130b nrs1_stage4_sci start (CPUs 8-37)
+2026-12-13 19:49:36 TOI-1130b nrs1_stage4_sci ok (0 min)
+2026-12-13 19:49:36 TOI-1130b nrs1_stage4_pub start (CPUs 8-37)
+2026-12-13 19:50:18 TOI-1130b nrs1_stage4_pub ok (0 min)
+2026-12-13 19:50:18 TOI-1130b nrs2_stage4_sci start (CPUs 8-37)
+2026-12-13 19:51:03 TOI-1130b nrs2_stage4_sci ok (0 min)
+2026-12-13 19:51:03 TOI-1130b nrs2_stage4_pub start (CPUs 8-37)
+2026-12-13 19:52:00 TOI-1130b nrs2_stage4_pub ok (0 min)
+2026-12-13 19:52:00 TOI-1130b white_fit start (CPUs 8-37)
+2026-12-13 19:52:48 TOI-1130b white_fit ok (0 min)
+2026-12-13 19:52:48 TOI-1130b stage5_sci start (CPUs 8-37)
+2026-12-13 20:00:49 TOI-1130b stage5_sci ok (8 min)
+2026-12-13 20:00:49 TOI-1130b stage5_pub start (CPUs 8-37)
+2026-12-13 20:01:42 WASP-127b download_attempt1 FAILED rc=1 after 36 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/WASP-127b/logs/download_attempt1.log:
+        for block in response.iter_content(blocksize):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+        raise ChunkedEncodingError(e)
+    requests.exceptions.ChunkedEncodingError: ('Connection broken: IncompleteRead(755248840 bytes read, 516510200 more expected)', IncompleteRead(755248840 bytes read, 516510200 more expected))
+2026-12-13 20:01:42 WASP-127b download retry in 120 s
+2026-12-13 20:03:42 WASP-127b download_attempt2 start (CPUs 8-67)
+2026-12-13 20:10:02 WASP-127b download_attempt2 ok (6 min)
+2026-12-13 20:10:02 WASP-96b download: home quota free 79 GiB
+2026-12-13 20:10:02 WASP-96b download_attempt1 start (CPUs 8-67)
+2026-12-13 20:14:00 TOI-1130b stage5_pub ok (13 min)
+2026-12-13 20:14:00 TOI-1130b compare start (CPUs 8-37)
+2026-12-13 20:14:03 TOI-1130b compare ok (0 min)
+    TOI-1130b nrs1 {'n_bins': 28, 'offset_ppm': 20.7024069660802, 'median_abs_resid_sigma': 0.5259304746921034, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.398696034606926, 'slope_ppm_per_um': -37.70000729973335, 'pass': False}
+    TOI-1130b nrs2 {'n_bins': 39, 'offset_ppm': 9.865000418063959, 'median_abs_resid_sigma': 0.5026494368570658, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.488647447002729, 'slope_ppm_per_um': 42.21167611259407, 'pass': False}
+    TOI-1130b FAIL
+2026-12-13 20:14:03 TOI-1130b DONE
+2026-12-13 20:14:03 WASP-127b taken by lane 8-37 (home quota free 77 GiB)
+2026-12-13 20:14:04 WASP-127b nrs1_stage1 start (CPUs 8-37)
+2026-12-13 20:22:27 WASP-96b download_attempt1 ok (12 min)
+2026-12-13 20:24:33 HAT-P-26b stage5_pub ok (50 min)
+2026-12-13 20:24:33 HAT-P-26b compare start (CPUs 38-67)
+2026-12-13 20:24:37 HAT-P-26b compare ok (0 min)
+    HAT-P-26b nrs1 {'n_bins': 112, 'offset_ppm': 7.701948510176558, 'median_abs_resid_sigma': 0.3487395722818363, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 0.8823689487018518, 'slope_ppm_per_um': -48.1551678088935, 'pass': True}
+    HAT-P-26b nrs2 {'n_bins': 115, 'offset_ppm': 24.926850345169704, 'median_abs_resid_sigma': 0.3590002343907404, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 0.897473858243283, 'slope_ppm_per_um': -10.284619974767152, 'pass': True}
+    HAT-P-26b PASS
+2026-12-13 20:24:37 HAT-P-26b DONE
+2026-12-13 20:24:37 WASP-96b taken by lane 38-67 (home quota free 71 GiB)
+2026-12-13 20:24:37 WASP-96b nrs1_stage1 start (CPUs 38-67)
+2026-12-13 20:25:53 WASP-127b nrs1_stage1 ok (11 min)
+2026-12-13 20:25:53 WASP-127b nrs1_stage2 start (CPUs 8-37)
+2026-12-13 20:26:25 WASP-127b nrs1_stage2 ok (0 min)
+2026-12-13 20:26:25 WASP-127b nrs1_stage3 start (CPUs 8-37)
+2026-12-13 20:27:51 WASP-127b nrs1_stage3 ok (1 min)
+2026-12-13 20:27:51 WASP-127b nrs2_stage1 start (CPUs 8-37)
+2026-12-13 20:31:15 queue stopped by hand to swap in the step rule
+2026-12-13 20:31:20 queue start (pid 285104), lanes 8-37 38-67, targets: WASP-39b HAT-P-26b TOI-1130b WASP-127b WASP-96b HAT-P-12b WASP-166b
+2026-12-13 20:31:21 WASP-39b Stage 3 kept on disk: no download, resume at Stage 4
+2026-12-13 20:31:21 WASP-127b download: home quota free 66 GiB
+2026-12-13 20:31:21 WASP-127b download_attempt1 start (CPUs 8-67)
+2026-12-13 20:32:03 WASP-127b download_attempt1 ok (0 min)
+2026-12-13 20:32:03 WASP-96b download: home quota free 66 GiB
+2026-12-13 20:32:03 WASP-96b download_attempt1 start (CPUs 8-67)
+2026-12-13 20:32:20 WASP-39b taken by lane 8-37 (home quota free 66 GiB)
+2026-12-13 20:32:20 WASP-127b taken by lane 38-67 (home quota free 66 GiB)
+2026-12-13 20:32:21 WASP-39b resuming at Stage 4; earlier Stage 4-5 products moved to /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/WASP-39b/superseded_20261213_203221
+2026-12-13 20:32:21 WASP-39b nrs1_stage4_sci start (CPUs 8-37)
+2026-12-13 20:32:21 WASP-127b nrs1_stage1 start (CPUs 38-67)
+2026-12-13 20:32:49 WASP-96b download_attempt1 ok (0 min)
+2026-12-13 20:32:56 WASP-39b nrs1_stage4_sci ok (0 min)
+2026-12-13 20:32:56 WASP-39b nrs1_stage4_pub start (CPUs 8-37)
+2026-12-13 20:33:24 WASP-39b nrs1_stage4_pub ok (0 min)
+2026-12-13 20:33:24 WASP-39b nrs2_stage4_sci start (CPUs 8-37)
+2026-12-13 20:33:52 WASP-39b nrs2_stage4_sci ok (0 min)
+2026-12-13 20:33:52 WASP-39b nrs2_stage4_pub start (CPUs 8-37)
+2026-12-13 20:34:20 WASP-39b nrs2_stage4_pub ok (0 min)
+2026-12-13 20:34:20 WASP-39b white_fit start (CPUs 8-37)
+2026-12-13 20:34:50 WASP-39b white_fit ok (0 min)
+2026-12-13 20:34:50 WASP-39b stage5_sci start (CPUs 8-37)
+2026-12-13 20:41:21 WASP-39b stage5_sci ok (6 min)
+2026-12-13 20:41:21 WASP-39b stage5_pub start (CPUs 8-37)
+2026-12-13 20:44:42 WASP-127b nrs1_stage1 ok (12 min)
+2026-12-13 20:44:42 WASP-127b nrs1_stage2 start (CPUs 38-67)
+2026-12-13 20:45:13 WASP-127b nrs1_stage2 ok (0 min)
+2026-12-13 20:45:13 WASP-127b nrs1_stage3 start (CPUs 38-67)
+2026-12-13 20:46:38 WASP-127b nrs1_stage3 ok (1 min)
+2026-12-13 20:46:38 WASP-127b nrs2_stage1 start (CPUs 38-67)
+2026-12-13 20:47:52 WASP-39b stage5_pub ok (6 min)
+2026-12-13 20:47:52 WASP-39b compare start (CPUs 8-37)
+2026-12-13 20:47:56 WASP-39b compare ok (0 min)
+    WASP-39b nrs1 {'n_bins': 29, 'offset_ppm': -399.1321898491501, 'median_abs_resid_sigma': 0.40239818584956816, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.4247673945600952, 'slope_ppm_per_um': -59.94673404347376, 'pass': False}
+    WASP-39b nrs2 {'n_bins': 29, 'offset_ppm': -364.5614769445111, 'median_abs_resid_sigma': 0.16096216485771153, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.217845789296033, 'slope_ppm_per_um': 10.627223533827785, 'pass': True}
+    WASP-39b FAIL
+    WASP-39b nrs1 {'n_bins': 29, 'offset_ppm': -19.383645280508006, 'median_abs_resid_sigma': 0.2374395065757308, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 0.963111429080058, 'slope_ppm_per_um': -8.04759548620723, 'pass': True}
+    WASP-39b nrs2 {'n_bins': 29, 'offset_ppm': -14.712333929184854, 'median_abs_resid_sigma': 0.20198068164430122, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.0000432795793446, 'slope_ppm_per_um': -13.462041642768312, 'pass': True}
+    WASP-39b PASS
+2026-12-13 20:47:56 WASP-39b DONE
+2026-12-13 20:47:56 WASP-96b taken by lane 8-37 (home quota free 58 GiB)
+2026-12-13 20:47:57 WASP-96b nrs1_stage1 start (CPUs 8-37)
+2026-12-13 20:59:19 WASP-127b nrs2_stage1 ok (12 min)
+2026-12-13 20:59:19 WASP-127b nrs2_stage2 start (CPUs 38-67)
+2026-12-13 20:59:51 WASP-96b nrs1_stage1 ok (11 min)
+2026-12-13 20:59:51 WASP-96b nrs1_stage2 start (CPUs 8-37)
+2026-12-13 20:59:53 WASP-127b nrs2_stage2 ok (0 min)
+2026-12-13 20:59:53 WASP-127b nrs2_stage3 start (CPUs 38-67)
+2026-12-13 21:00:10 WASP-96b nrs1_stage2 ok (0 min)
+2026-12-13 21:00:10 WASP-96b nrs1_stage3 start (CPUs 8-37)
+2026-12-13 21:00:28 WASP-96b nrs1_stage3 ok (0 min)
+2026-12-13 21:00:28 WASP-96b nrs2_stage1 start (CPUs 8-37)
+2026-12-13 21:01:35 WASP-127b nrs2_stage3 ok (1 min)
+2026-12-13 21:01:35 WASP-127b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1+nrs2)
+2026-12-13 21:01:40 WASP-127b nrs1_stage4_sci start (CPUs 38-67)
+2026-12-13 21:01:50 HAT-P-12b download: home quota free 81 GiB
+2026-12-13 21:01:50 HAT-P-12b download_attempt1 start (CPUs 8-67)
+2026-12-13 21:02:41 WASP-127b nrs1_stage4_sci ok (1 min)
+2026-12-13 21:02:41 WASP-127b nrs1_stage4_pub start (CPUs 38-67)
+2026-12-13 21:03:21 WASP-127b nrs1_stage4_pub ok (0 min)
+2026-12-13 21:03:21 WASP-127b nrs2_stage4_sci start (CPUs 38-67)
+2026-12-13 21:04:09 WASP-127b nrs2_stage4_sci ok (0 min)
+2026-12-13 21:04:09 WASP-127b nrs2_stage4_pub start (CPUs 38-67)
+2026-12-13 21:04:59 WASP-127b nrs2_stage4_pub ok (0 min)
+2026-12-13 21:04:59 WASP-127b white_fit start (CPUs 38-67)
+2026-12-13 21:05:50 WASP-127b white_fit ok (0 min)
+2026-12-13 21:05:50 WASP-127b stage5_sci start (CPUs 38-67)
+2026-12-13 21:07:52 HAT-P-12b download_attempt1 FAILED rc=1 after 6 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/HAT-P-12b/logs/download_attempt1.log:
+        return self._portal_api_connection._parse_result(responses, verbose)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/astroquery/mast/discovery_portal.py", line 292, in _parse_result
+        raise RemoteServiceError(result.get('msg', "There was an error with your request."))
+    astroquery.exceptions.RemoteServiceError: Request failed.  If this problem persists, please notify archive[at]stsci.edu.'
+2026-12-13 21:07:52 HAT-P-12b download retry in 120 s
+2026-12-13 21:09:52 HAT-P-12b download_attempt2 start (CPUs 8-67)
+2026-12-13 21:12:48 WASP-96b nrs2_stage1 ok (12 min)
+2026-12-13 21:12:48 WASP-96b nrs2_stage2 start (CPUs 8-37)
+2026-12-13 21:13:03 WASP-96b nrs2_stage2 ok (0 min)
+2026-12-13 21:13:03 WASP-96b nrs2_stage3 start (CPUs 8-37)
+2026-12-13 21:13:22 WASP-96b nrs2_stage3 ok (0 min)
+2026-12-13 21:13:22 WASP-96b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1+nrs2)
+2026-12-13 21:13:23 WASP-96b nrs1_stage4_sci start (CPUs 8-37)
+2026-12-13 21:13:50 WASP-96b nrs1_stage4_sci ok (0 min)
+2026-12-13 21:13:50 WASP-96b nrs1_stage4_pub start (CPUs 8-37)
+2026-12-13 21:14:04 WASP-127b stage5_sci ok (8 min)
+2026-12-13 21:14:04 WASP-127b stage5_pub start (CPUs 38-67)
+2026-12-13 21:14:46 WASP-96b nrs1_stage4_pub ok (0 min)
+2026-12-13 21:14:46 WASP-96b nrs2_stage4_sci start (CPUs 8-37)
+2026-12-13 21:15:13 WASP-96b nrs2_stage4_sci ok (0 min)
+2026-12-13 21:15:13 WASP-96b nrs2_stage4_pub start (CPUs 8-37)
+2026-12-13 21:16:14 WASP-96b nrs2_stage4_pub ok (1 min)
+2026-12-13 21:16:14 WASP-96b white_fit start (CPUs 8-37)
+2026-12-13 21:16:25 WASP-96b white_fit ok (0 min)
+2026-12-13 21:16:25 WASP-96b stage5_sci start (CPUs 8-37)
+2026-12-13 21:21:59 WASP-96b stage5_sci ok (5 min)
+2026-12-13 21:21:59 WASP-96b stage5_pub start (CPUs 8-37)
+2026-12-13 21:22:25 WASP-127b stage5_pub ok (8 min)
+2026-12-13 21:22:25 WASP-127b compare start (CPUs 38-67)
+2026-12-13 21:22:31 WASP-127b compare FAILED rc=1 after 0 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/WASP-127b/logs/compare.log:
+    nrs1 {'n_bins': 23, 'offset_ppm': 141.63028682158426, 'median_abs_resid_sigma': 0.4873537708417037, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 0.9991079526812051, 'slope_ppm_per_um': -142.55330117814796, 'pass': True}
+    nrs2 {'n_bins': 33, 'offset_ppm': 146.44174207352964, 'median_abs_resid_sigma': 0.7277707213285263, 'fraction_beyond_2sigma': 0.06060606060606061, 'median_error_ratio_ours_over_published': 0.9976108818538746, 'slope_ppm_per_um': 201.7241570454698, 'pass': False}
+    FAIL
+    WASP-127b: pass bar failed for ['nrs2']
+2026-12-13 21:22:31 WASP-127b FAILED, lane moves on
+2026-12-13 21:28:17 HAT-P-12b download_attempt2 FAILED rc=1 after 18 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/HAT-P-12b/logs/download_attempt2.log:
+        for block in response.iter_content(blocksize):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+        raise ChunkedEncodingError(e)
+    requests.exceptions.ChunkedEncodingError: ('Connection broken: IncompleteRead(315827816 bytes read, 753792664 more expected)', IncompleteRead(315827816 bytes read, 753792664 more expected))
+2026-12-13 21:28:17 HAT-P-12b download retry in 120 s
+2026-12-13 21:30:17 HAT-P-12b download_attempt3 start (CPUs 8-67)
+2026-12-13 21:32:23 HAT-P-12b download_attempt3 ok (2 min)
+2026-12-13 21:32:23 WASP-166b download: home quota free 81 GiB
+2026-12-13 21:32:23 WASP-166b download_attempt1 start (CPUs 8-67)
+2026-12-13 21:32:31 HAT-P-12b taken by lane 38-67 (home quota free 81 GiB)
+2026-12-13 21:32:31 HAT-P-12b nrs1_stage1 start (CPUs 38-67)
+2026-12-13 21:40:58 WASP-96b stage5_pub ok (18 min)
+2026-12-13 21:40:58 WASP-96b compare start (CPUs 8-37)
+2026-12-13 21:41:02 WASP-96b compare FAILED rc=1 after 0 min; last lines of /home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/WASP-96b/logs/compare.log:
+    nrs1 {'n_bins': 86, 'offset_ppm': 47.88262578010174, 'median_abs_resid_sigma': 0.3332415566110993, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.4791265174490096, 'slope_ppm_per_um': -25.248457171129544, 'pass': False}
+    nrs2 {'n_bins': 91, 'offset_ppm': 124.0219915205667, 'median_abs_resid_sigma': 0.5183309654814823, 'fraction_beyond_2sigma': 0.0, 'median_error_ratio_ours_over_published': 1.5882316819474376, 'slope_ppm_per_um': 28.79507002188829, 'pass': False}
+    FAIL
+    WASP-96b: pass bar failed for ['nrs1', 'nrs2']
+2026-12-13 21:41:02 WASP-96b FAILED, lane moves on
+2026-12-13 21:41:36 HAT-P-12b nrs1_stage1 ok (9 min)
+2026-12-13 21:41:36 HAT-P-12b nrs1_stage2 start (CPUs 38-67)
+2026-12-13 21:41:59 HAT-P-12b nrs1_stage2 ok (0 min)
+2026-12-13 21:41:59 HAT-P-12b nrs1_stage3 start (CPUs 38-67)
+2026-12-13 21:42:25 WASP-166b download_attempt1 ok (10 min)
+2026-12-13 21:42:25 download loop end
+2026-12-13 21:42:40 HAT-P-12b nrs1_stage3 ok (0 min)
+2026-12-13 21:42:40 HAT-P-12b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1)
+2026-12-13 21:42:41 HAT-P-12b nrs1_stage4_sci start (CPUs 38-67)
+2026-12-13 21:43:02 WASP-166b taken by lane 8-37 (home quota free 80 GiB)
+2026-12-13 21:43:02 WASP-166b nrs1_stage1 start (CPUs 8-37)
+2026-12-13 21:43:33 HAT-P-12b nrs1_stage4_sci ok (0 min)
+2026-12-13 21:43:33 HAT-P-12b nrs1_stage4_pub start (CPUs 38-67)
+2026-12-13 21:44:56 HAT-P-12b nrs1_stage4_pub ok (1 min)
+2026-12-13 21:44:56 HAT-P-12b white_fit start (CPUs 38-67)
+2026-12-13 21:45:10 HAT-P-12b white_fit ok (0 min)
+2026-12-13 21:45:10 HAT-P-12b stage5_sci start (CPUs 38-67)
+2026-12-13 21:51:11 HAT-P-12b stage5_sci ok (6 min)
+2026-12-13 21:51:11 HAT-P-12b stage5_pub start (CPUs 38-67)
+2026-12-13 21:52:06 WASP-166b nrs1_stage1 ok (9 min)
+2026-12-13 21:52:06 WASP-166b nrs1_stage2 start (CPUs 8-37)
+2026-12-13 21:53:04 WASP-166b nrs1_stage2 ok (0 min)
+2026-12-13 21:53:04 WASP-166b nrs1_stage3 start (CPUs 8-37)
+2026-12-13 21:56:33 WASP-166b nrs1_stage3 ok (3 min)
+2026-12-13 21:56:33 WASP-166b deleting uncal and Stage 1-2 output (Stage 3 done for nrs1)
+2026-12-13 21:56:37 WASP-166b nrs1_stage4_sci start (CPUs 8-37)
+2026-12-13 21:58:40 WASP-166b nrs1_stage4_sci ok (2 min)
+2026-12-13 21:58:40 WASP-166b nrs1_stage4_pub start (CPUs 8-37)
+2026-12-13 22:02:10 WASP-166b nrs1_stage4_pub ok (3 min)
+2026-12-13 22:02:10 WASP-166b white_fit start (CPUs 8-37)
+2026-12-13 22:03:34 WASP-166b white_fit ok (1 min)
+2026-12-13 22:03:34 WASP-166b stage5_sci start (CPUs 8-37)
+2026-12-13 22:05:07 HAT-P-12b stage5_pub ok (13 min)
+2026-12-13 22:05:07 HAT-P-12b compare start (CPUs 38-67)
+2026-12-13 22:05:09 HAT-P-12b compare ok (0 min)
+    HAT-P-12b nrs1 {'n_bins': 115, 'offset_ppm': 12.130135019896816, 'median_abs_resid_sigma': 0.45315275877899397, 'fraction_beyond_2sigma': 0.008695652173913044, 'median_error_ratio_ours_over_published': 0.8410168869220344, 'slope_ppm_per_um': -15.808775373973901, 'pass': True}
+    HAT-P-12b PASS
+2026-12-13 22:05:09 HAT-P-12b DONE
+2026-12-13 22:05:09 lane 38-67: nothing left, lane end
+2026-12-13 22:18:37 WASP-166b stage5_sci ok (15 min)
+2026-12-13 22:18:37 WASP-166b stage5_pub start (CPUs 8-37)
+2026-12-13 22:58:56 WASP-166b stage5_pub ok (40 min)
+2026-12-13 22:58:56 WASP-166b compare start (CPUs 8-37)
+2026-12-13 22:58:58 WASP-166b compare ok (0 min)
+    WASP-166b nrs1 {'n_bins': 128, 'offset_ppm': 42.65676583815456, 'median_abs_resid_sigma': 0.21986095924069765, 'fraction_beyond_2sigma': 0.0078125, 'median_error_ratio_ours_over_published': 0.9310033270360287, 'slope_ppm_per_um': 15.460856518334516, 'pass': True}
+    WASP-166b PASS
+2026-12-13 22:58:58 WASP-166b DONE
+2026-12-13 22:58:58 lane 8-37: nothing left, lane end
+2026-12-13 22:58:58 queue end

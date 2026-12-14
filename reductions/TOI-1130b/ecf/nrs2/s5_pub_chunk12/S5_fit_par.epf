@@ -1,0 +1,26 @@
+# Stage 5 Fit Parameters Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-5-fit-parameters
+
+
+# Orbit: a/R*, inclination and mid-transit time fixed to the joint white-light fit of all detectors
+# (white_fit.py, orbit.json). Free per bin: rp, c0, c1, scatter_mult.
+time_offset  60542.0   'independent'   # BMJD_TDB subtracted from the time axis
+
+rp           0.04836010322950631      'free'          0            0.5          U
+per          4.074554        'fixed'         4.074554      1e-5         N
+t0           0.5628303505654912        'fixed'         0            10           U
+inc          87.67246664402865     'fixed'         0            90           U
+a            14.02960995857868       'fixed'         1            100          U
+ecc          0.0            'fixed'         0            1            U
+w            90.            'fixed'         0            180          U
+
+# Quadratic limb darkening, both coefficients held at the ExoTiC-LD values made in Stage 4.
+limb_dark   'quadratic'     'independent'
+u1          0.2             'fixed'         0           1           U
+u2          0.2             'fixed'         0           1           U
+
+# Baseline offset and linear slope in time.
+c0          1.0             'free'          0.9         1.1         U
+c1          0               'free'          -0.1        0.1         U
+
+# Error multiplier per light curve, as in HAT-P-30b_checks/test1_error_multiplier.
+scatter_mult 1.0            'free'          0.01        10          U

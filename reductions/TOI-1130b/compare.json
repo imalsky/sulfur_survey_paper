@@ -1,0 +1,59 @@
+{
+ "target": "TOI-1130b",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "orbit": {
+  "t0_bjd_tdb": 2460543.0628303504,
+  "a_rs": 14.02960995857868,
+  "inc": 87.67246664402865
+ },
+ "groups": {
+  "nrs1": {
+   "n_bins": 28,
+   "published_bins_not_compared_um": [
+    [
+     2.703285,
+     2.737235
+    ]
+   ],
+   "offset_ppm": 20.7024069660802,
+   "median_abs_resid_sigma": 0.5259304746921034,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 1.398696034606926,
+   "slope_ppm_per_um": -37.70000729973335,
+   "slope_err_ppm_per_um": 29.471077964409677,
+   "median_scatter_mult": 1.381126647463504,
+   "checks": {
+    "median_abs_resid_below_0.5": false,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true
+   },
+   "pass": false,
+   "published": "Barat et al. 2026, G395H",
+   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/G395H_NRS1.csv"
+  },
+  "nrs2": {
+   "n_bins": 39,
+   "published_bins_not_compared_um": [],
+   "offset_ppm": 9.865000418063959,
+   "median_abs_resid_sigma": 0.5026494368570658,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 1.488647447002729,
+   "slope_ppm_per_um": 42.21167611259407,
+   "slope_err_ppm_per_um": 28.947979727707498,
+   "median_scatter_mult": 1.452335173694924,
+   "checks": {
+    "median_abs_resid_below_0.5": false,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": false
+   },
+   "pass": false,
+   "published": "Barat et al. 2026, G395H",
+   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/G395H_NRS2.csv"
+  }
+ },
+ "science_files": [
+  "G395H_NRS1_R100.csv",
+  "G395H_NRS2_R100.csv"
+ ],
+ "pass_all": false
+}
