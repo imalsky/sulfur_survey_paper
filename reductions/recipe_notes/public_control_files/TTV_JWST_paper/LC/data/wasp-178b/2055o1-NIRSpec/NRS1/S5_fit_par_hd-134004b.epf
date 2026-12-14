@@ -1,0 +1,42 @@
+# Stage 5 Fit Parameters Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-5-fit-parameters
+
+
+# Name       Value         Free?          PriorPar1    PriorPar2    PriorType
+# "Free?" can be free, fixed, white_free, white_fixed, shared, or independent
+# PriorType can be U (Uniform), LU (Log Uniform), or N (Normal).
+# If U/LU, PriorPar1 and PriorPar2 represent upper and lower limits of the parameter/log(the parameter).
+# If N, PriorPar1 is the mean and PriorPar2 is the standard deviation of a Gaussian prior.
+#-------------------------------------------------------------------------------------------------------
+
+rp           0.11066          'free'          0.0         0.2         U
+per            3.3448412	     'fixed'
+t0            60010.5092        'free'      60010.5092        0.01         N
+time_offset	0					'independent'
+inc          84.45          'free'       84.45        1.0          N
+a          6.49       'free'      6.49        1.0          N
+ecc          0.            'fixed'
+w            90.            'fixed'
+
+# -------------------------
+# ** Limb darkening parameters **
+# Choose limb_dark from ['uniform', 'linear', 'quadratic', 'kipping2013', 'squareroot', 'logarithmic', 'exponential','3-parameter', '4-parameter']
+# When using generated limb-darkening coefficients from exotic-ld choose from ['linear', 'quadratic', '3-parameter', '4-parameter']
+# -------------------------
+limb_dark	'kipping2013'		'independent'
+u1			0.03				'free'			0				1			U
+u2			0.2					'free'			0				1			U
+# --------------------
+# Systematic variables
+# --------------------
+c0          1.001           'free'          1           0.01        N
+c1          0.0               'free'          0           0.01        N
+# Ramp model parameters
+#r0			0.0					'free'			0.0				0.01			N
+#r1			14					'free'			1				50			U
+# Centroid decorrelation parameters
+ypos		0.02				'free'			0.				0.1			N
+ywidth		-0.1				'free'			0.				10			N
+# -----------
+# White noise
+# -----------
+scatter_mult 1.1				'free'			0.8				10			U
