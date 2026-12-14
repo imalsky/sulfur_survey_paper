@@ -39,3 +39,7 @@ Fairman et al. 2026) and 17092001 (KELT-7b, Ahrer et al. 2025).
   column 2040 (survey: 2044), `lsq_tol` 1e-6 (survey: 1e-7) and Normal priors on rp, c0 and c1 (survey: uniform).
   `bg_y1` and `bg_y2` also differ, but Eureka! overrides both when `masktrace` is on.
 - Every published fit-parameter file has `scatter_mult` free, as the survey does.
+
+`wavecorr_size.py` measures what the Stage 2 wavelength correction does, on the published WASP-15b Stage 1
+images (`wavecorr_size.log`): it moves the wavelengths by 0.012 nm at most, which is 0.02 pixel; an R = 100 bin
+is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that can be measured.
