@@ -12,13 +12,16 @@
 
 ### Cuts
 
+- No planet has strong starspot contamination. One is left out when its own JWST paper prefers unocculted spots
+  at about 3 sigma or more (WASP-107b, WASP-52b, HAT-P-18b).
+- No planet needs H- opacity, which the model does not have. WASP-17b is left out because its paper detects H-,
+  and the 2000 K ceiling removes the planets where thermal dissociation matters.
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
 - The 0.05 MJ floor has no recorded derivation. It sits just below HAT-P-26b (0.059 MJ) and Neptune (0.054 MJ).
 - Teq is Teff / sqrt(2 a/R*), for zero albedo and full redistribution.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
 - Only transits of the named planet count.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
-- A planet is left out when its own paper prefers unocculted starspots at about 3 sigma or more.
 - The planets that pass were ranked by expected sulfur information, mass precision and wavelength coverage.
 - The sample was fixed before any sulfur result was seen. A planet with only an S/O limit stays in.
 
@@ -97,6 +100,7 @@ Five reserves pass every cut and rank below the sample. None is added for now.
 - The fits use emcee with 50 walkers and 3000 steps, as in the HAT-P-30b paper.
 - Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.
+- The outlier threshold in the extraction (`p7thresh`) is 60, as in the HAT-P-30b control files.
 - An outlier bin is listed but never dropped.
 - A saturated PRISM range is dropped, not recovered.
 - A spot crossing is masked in time: HD 189733b F322W2 and WASP-80b F444W.
@@ -111,8 +115,7 @@ No paper is behind these:
 2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 10);
 3. a floor of 20 autocorrelation times on a chain, under which a visit stops;
 4. masking the WASP-80b crossing in the spectral fits, where the paper fits a spot;
-5. the extraction outlier threshold of 60, where the published files have 60, 60 and 5;
-6. four settings where the BOWIE-ALIGN files agree and we differ: the Stage 2 wavelength correction, the Stage 3
+5. four settings where the BOWIE-ALIGN files agree and we differ: the Stage 2 wavelength correction, the Stage 3
    window, the least-squares tolerance and the prior shape.
 
 ### Accepting a spectrum
@@ -144,21 +147,23 @@ No paper is behind these:
 
 ## Atmospheric model and retrieval
 
-Every planet is fitted with the same model. Its parameters and priors are:
+- Every planet is fitted with the same model and priors.
 
-1. metallicity, 0.1-300 x solar, log-uniform;
-2. C/O, 0.025-0.70, uniform;
-3. S/O, 0.01-100 x solar, log-uniform;
-4. Kzz, constant with height, 1e7-1e12 cm^2/s, log-uniform;
-5. Guillot Tirr, 0.4-1.4 x sqrt(2) Teq;
-6. Guillot log10 kappa_IR, -4 to 1 (cm^2/g);
-7. Guillot log10 gamma, -3 to log10 2;
-8. Guillot Tint, 200-700 K;
-9. radius at 1 mbar, +-20 %;
-10. a power-law cloud, log10 kappa -7 to 1 at 3.5 um, slope 0-6;
-11. with MIRI, a Mie cloud, log10 mass fraction -11 to 0, log10 radius -3 to 1 (um);
-12. offsets of +-600 ppm per group;
-13. mass, fixed.
+| Parameter | Prior | Basis |
+| --- | --- | --- |
+| Metallicity | 0.1-300 x solar, log-uniform | Room for Neptune-mass planets |
+| C/O | 0.025-0.70, uniform | Prior shape of Ahrer et al. 2026; the edges are ours |
+| S/O | 0.01-100 x solar, log-uniform | The science target |
+| Kzz, constant with height | 1e7-1e12 cm^2/s, log-uniform | |
+| Guillot Tirr | 0.4-1.4 x sqrt(2) Teq | 1D limb fits run cooler than Teq |
+| Guillot log10 kappa_IR (cm^2/g) | -4 to 1 | The -4 floor of Line et al. 2013 |
+| Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
+| Guillot Tint | 200-700 K | Floor of the grid of Welbanks et al. 2024; top from Thorngren et al. 2019 |
+| Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
+| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet |
+| Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
+| Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
+| Mass | Fixed | |
 
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
