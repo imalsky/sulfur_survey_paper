@@ -6,8 +6,8 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 
 ## This folder
 
-- `methods.md` (this file) and `todo.md` (open work, not in git) are the only Markdown files. New text goes into this
-  file by topic. The earlier drafts and the outside reviews (decisions log, referee review, methodology and summary
+- `methods.md` (this file), `todo.md` (open work, not in git) and `CLAUDE.md` (how to work in this folder) are the
+  only top-level Markdown files. New text goes into this file by topic. The earlier drafts and the outside reviews (decisions log, referee review, methodology and summary
   versions, handoff, planet table, Codex and Gemini reviews with their briefs) are in git history: commit 3d73562,
   folder `methods/drafts/` (`git show 3d73562:methods/drafts/<file>`). This file records what became of each.
 - `planets/`: everything about choosing the planets and their numbers: `search/` (the candidate search and cuts),
@@ -35,8 +35,10 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
   WASP-15b, HAT-P-30b, WASP-166b, WASP-96b, Kepler-12b, TOI-1130b, NGTS-2b. Added: WASP-69b, HAT-P-1b, WASP-80b,
   WASP-131b, WASP-63b, HATS-72b, WASP-6b. Reserves, in order: WASP-127b (moved out: about 10 % of the star's flux in
   the slit), HAT-P-11b, TOI-4010c, HAT-P-65b, TOI-2031 Ab.
-- Data: ten specs are INTERIM, on published spectra, until the in-house reductions pass (todo). HAT-P-30b, NGTS-2b,
-  WASP-15b and WASP-94Ab use the BOWIE-ALIGN Eureka! files.
+- Data: every planet's NIRSpec and NIRCam spectra come from the in-house reduction (the maintainer decided), the
+  four BOWIE-ALIGN planets included. A spec stays INTERIM, on published spectra, until its planet's reductions pass
+  (todo). Reduced so far [M, `reductions/<Planet>/compare.json`]: HAT-P-26b, WASP-39b (G395H), HAT-P-12b and
+  WASP-166b (G395M) pass the bar; TOI-1130b and WASP-96b (G395H) fail it and are under investigation.
 - Runs: `hd189733b_all` finished on the interim data (vulcan-retrieval notes "Runs"); `wasp39b_all` runs on the NAS.
   Every planet is run once more, on the final data and sample: the big run. It is not launched.
 
@@ -73,8 +75,9 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 The maintainer decided:
 
 - In-house reductions with Eureka! at R100, the BOWIE-ALIGN recipe (Ahrer et al. 2026), of every public NIRSpec
-  (G395H, G395M, PRISM) and NIRCam grism transit. NIRISS SOSS and MIRI LRS keep their published spectra. The four
-  BOWIE-ALIGN Eureka! files (HAT-P-30b, NGTS-2b, WASP-15b, WASP-94Ab G395H) are used as they are.
+  (G395H, G395M, PRISM) and NIRCam grism transit, for all 20 planets. NIRISS SOSS and MIRI LRS keep their published
+  spectra. The four BOWIE-ALIGN planets (HAT-P-30b, NGTS-2b, WASP-15b, WASP-94Ab G395H) are reduced in-house like the
+  rest; their published Eureka! files are the known-answer reference for the pipeline, not an input to a fit.
 - Each visit and detector is its own offset group (+-600 ppm, integrated out); the bluest group is the reference.
 - Orbit: a/R* and inclination fitted from our own white-light curves, one orbit shared by all visits of a planet;
   mid-transit time per visit.
@@ -87,7 +90,9 @@ The maintainer decided:
   dropped; a single bin more than 5 sigma from its six neighbours' median is dropped and listed.
 - Pass bar before an in-house spectrum replaces the published one, after one constant offset per group: median
   |difference| under 0.5 sigma, under 5 % of bins beyond 2 sigma, error ratio 0.7-1.4. HD 189733b is compared with
-  Zhang et al. 2025's uncorrected spectrum. A failure stops that planet with a loud error.
+  Zhang et al. 2025's uncorrected spectrum. A failure stops that planet with a loud error. Its cause is then traced
+  with the maintainer, by a test that reproduces the difference or shows which reduction is wrong, and the maintainer
+  decides what the planet uses. Until then the planet keeps its INTERIM spec.
 - A replaced published file moves to `superseded_published/` in its data folder; no spec names one.
 - Where two modes overlap, the one with smaller errors over the overlap is kept and the other cut at the handoff
   (keeping both was rejected: mode-to-mode offsets can depend on wavelength). Every fit starts at 1.02 um (a 1.6 um
