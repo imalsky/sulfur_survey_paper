@@ -41,7 +41,7 @@ ended.
 | WASP-39b | PASS | 0.24 / 0.20 sigma, 0.96 / 1.00 | after the step rule; tilt event of -2900 ppm mid-transit fitted |
 | TOI-1130b | FAIL | 0.53 / 0.50 sigma, 1.40 / 1.49 | no step; the light curve scatters 1.9x pipeline error. The maintainer asked to find out why (todo 1) |
 | WASP-127b | FAIL (NRS2) | 0.49 / 0.73 sigma, 1.00 / 1.00; 0 / 6 % beyond 2 sigma | a reserve, not a blocker; offsets 142 / 146 ppm; the published edges overlap or gap, so the match is approximate |
-| WASP-96b | FAIL (error ratio) | 0.33 / 0.52 sigma, 1.48 / 1.59; 0 % beyond 2 sigma | spectrum agrees (offsets 48 / 124 ppm) but our errors are 1.5x; the reference is the survey's own G395H R300 file, with no source row in `published_data/manifest.csv`, so its errors are of unknown origin; only about 10 min of post-egress baseline. Find the reference's source before judging |
+| WASP-96b | FAIL (error ratio) | 0.33 / 0.52 sigma, 1.48 / 1.59; 0 % beyond 2 sigma | spectrum agrees (offsets 48 / 124 ppm) but our errors are 1.5x; the reference is the survey's own G395H R300 file, with no source row in `spectra/published/manifest.csv`, so its errors are of unknown origin; only about 10 min of post-egress baseline. Find the reference's source before judging |
 | HAT-P-12b | PASS | 0.45 sigma, error ratio 0.84 (NRS1 only) | offset 12 ppm |
 | WASP-166b | PASS | 0.22 sigma, error ratio 0.93 (NRS1 only) | offset 43 ppm |
 
@@ -96,7 +96,7 @@ uncommitted; the committed copy matches the running code.
 ## Other open items (todo.md has the detail)
 
 - Phase 2 and 3 drivers are not written: NIRCam, PRISM, and the HD 189733b spot-crossing window.
-- The builder (`planets/build/build_survey.py`) expects `reductions/<planet>/spectra/<group>.txt`, while the
+- The builder (`specs/build_survey.py`) expects `reductions/<planet>/spectra/<group>.txt`, while the
   reductions write `spectrum/*.csv`. Reconcile before building specs from in-house spectra.
 - This folder is a local git repo with no GitHub remote yet. The root CLAUDE.md still says paper folders are not
   git repos.
