@@ -10,7 +10,7 @@ from the tables in scratch/survey_decisions/hosts_params, by the rules in the su
 """
 from pathlib import Path
 
-RAW = Path(__file__).resolve().parents[1] / "survey_data/raw"
+RAW = Path(__file__).resolve().parents[2] / "published_data/raw"
 Z = "zenodo_23244472/transmission_spectra/"
 GAP = 3.78  # um: between NRS1 and NRS2, to split a published G395H file by detector
 

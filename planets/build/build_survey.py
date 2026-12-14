@@ -15,10 +15,11 @@ import nominal
 import uv
 from planets import PLANETS, RAW
 
-REPO = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-TABLES = REPO / "scratch/survey_decisions/hosts_params"
-REDUCED = REPO / "scratch/reductions"
+PAPER = HERE.parents[1]
+REPO = PAPER.parent / "vulcan-retrieval"  # specs, spectra and configs are written into the retrieval repo
+TABLES = PAPER / "planets/hosts"
+REDUCED = PAPER / "reductions"
 RSUN, MJUP, AU = 6.957e10, 1.89813e30, 1.495978707e13
 HEADER = ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih\n"
 

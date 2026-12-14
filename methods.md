@@ -6,13 +6,20 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 
 ## This folder
 
-- `methods.md` (this file) and `todo.md` (open work, not in git) are the only live Markdown files. New text goes into
-  this file by topic. `methods/drafts/` keeps the earlier drafts frozen as they were; never edit them.
-- `methods/`: the sample search, literature notes, host parameters and UV sources, the reduction recipe notes, reviews.
-- `reductions/`: the in-house Eureka! reductions (driver, recipe, per-planet outputs and their checks). They run on
+- `methods.md` (this file) and `todo.md` (open work, not in git) are the only Markdown files. New text goes into this
+  file by topic. The earlier drafts and the outside reviews (decisions log, referee review, methodology and summary
+  versions, handoff, planet table, Codex and Gemini reviews with their briefs) are in git history: commit 3d73562,
+  folder `methods/drafts/` (`git show 3d73562:methods/drafts/<file>`). This file records what became of each.
+- `planets/`: everything about choosing the planets and their numbers: `search/` (the candidate search and cuts),
+  `mast/` (the JWST data inventory), `literature/` (paper notes per planet), `hosts/` (host and planet parameters, UV
+  sources), `obliquity/`, `build/` (the spec builder, which writes into vulcan-retrieval).
+- `reductions/`: the in-house Eureka! reductions (driver, recipe and its notes in `recipe_notes/`, per-planet outputs
+  and their checks). They run on
   daw; the NAS is for production runs and jobs that need a GH200.
 - `published_data/`: the published spectra as downloaded (`raw/` is not in git).
-- `checks/`: one folder per check the paper cites, with its script, log and result, and a line under "Checks" here.
+- `checks/`: each check the paper cites, with its script, log and result, grouped by topic: `grid/` (model top and
+  bottom, C/O bound), `starts/` (start dependence), `spots/`, `opacity/` (absorber screen, H-, Mie), `sampler/`
+  (resolution ladders, error pass, priors review, the HD 189733b run). Each has a line under "Checks" here.
 - `results/<planet>/`: each finished run's certificate, posterior and figures, copied after its numbers are in
   vulcan-retrieval notes "Runs".
 - Run inputs (specs, spectra, chemistry configs, UV files) stay in vulcan-retrieval (`runs/survey/`, `data/survey/`),
@@ -22,7 +29,7 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 
 ## Current state
 
-- Sample (the maintainer decided, from Codex's ranked table, `methods/drafts/sample_ranking_codex_2026-12-13.md`):
+- Sample (the maintainer decided, from Codex's ranked table of 13 Dec):
   20 planets. Kept from the 14 with specs: WASP-39b, WASP-94Ab, HD 209458b, HAT-P-26b, HD 189733b, HAT-P-12b,
   WASP-15b, HAT-P-30b, WASP-166b, WASP-96b, Kepler-12b, TOI-1130b, NGTS-2b. Added: WASP-69b, HAT-P-1b, WASP-80b,
   WASP-131b, WASP-63b, HATS-72b, WASP-6b. Reserves, in order: WASP-127b (moved out: about 10 % of the star's flux in
@@ -50,14 +57,14 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
   sample is frozen before any sulfur result is looked at.
 - Only a transit of the named planet counts. Eclipses and other planets' transits never do [M: WASP-39b 5634/1,
   HAT-P-26b 1312/104, HD 189733b 1185/1 and 1274/1 are eclipses; TOI-1130 3385/1 observes planet c;
-  `methods/sample_check/candidates.csv`, phase per observation].
+  `planets/search/candidates.csv`, phase per observation].
 - Starspot rule: see "Starspots".
 - Out on their own grounds: WASP-107b and WASP-52b (spots), TrES-4b (published masses differ by a factor 1.85, and the
   mass is fixed), WASP-17b (it needs H-, which the model no longer has), DS Tuc Ab (below the mass cut), KELT-7b
   (above the temperature cut), HAT-P-14b (above the mass cut).
 - TOI-1130b stays in: 19.8 Earth masses (0.062 MJ) passes the 0.05 MJ floor, as HAT-P-26b (18.6) does.
 - HAT-P-18b is out by the spot rule (unocculted spots at 5.8 sigma on NIRISS); WASP-52b at 3.8 sigma on G395H.
-- Archive search: 804 transiting planets against the cuts (`methods/sample_check/`), with the near misses and the
+- Archive search: 804 transiting planets against the cuts (`planets/search/`), with the near misses and the
   planets that passed but were not added.
 
 ## Data
@@ -155,7 +162,7 @@ Same for every planet.
   unocculted-spot signal. No JWST population study fits one (Dubey et al. 2026; Ahrer et al. 2026) [M, the papers].
 - A planet is dropped if its own JWST paper prefers an unocculted-spot solution at about 3 sigma or more on the data
   we fit: WASP-107b (5.2 sigma, unverified) and WASP-52b (ln B 5.7) are out.
-- The recheck of the 14 [M, `checks/starspots/results.csv`; each paper's own passage on stellar contamination read
+- The recheck of the 14 [M, `checks/spots/starspots/results.csv`; each paper's own passage on stellar contamination read
   in full text, or two term sweeps of the full text finding none]: no paper prefers unocculted spots at 3 sigma or more
   on the data we fit, so none is dropped. WASP-107b's 5.2 sigma is confirmed (delta ln Z 11.62, NIRISS only,
   arXiv:2505.20588). Tested and passing: HAT-P-26b (ln B 0.28), HAT-P-30b (Bayes factor 1.65), WASP-94Ab (TESS bound,
@@ -166,7 +173,7 @@ Same for every planet.
   only). The maintainer keeps HAT-P-12b and TOI-1130b with no extra analysis.
 - The residual a spot leaves after one free constant per group [E, PHOENIX, spots only, Rackham et al. 2019 mean
   coverage for the spectral type, then twice it; an upper bound, since the free cloud slope can absorb a smooth
-  signal; `checks/starspots/tls_residual.py`]: chi-square at most 7.4 over 180 bins (WASP-39b) at the mean coverage on
+  signal; `checks/spots/starspots/tls_residual.py`]: chi-square at most 7.4 over 180 bins (WASP-39b) at the mean coverage on
   every planet but HD 189733b, and the SO2 band moves under half its band error everywhere (at most -17 ppm against
   57 ppm, HAT-P-12b). At twice the coverage WASP-39b and HAT-P-12b reach chi-square 30 and 16, nearly all on NIRISS
   as a slope.
@@ -223,7 +230,7 @@ Same for every planet.
 
 ## The decisions log (10 Dec) and what became of it
 
-The log (`methods/drafts/decisions_log_2026-12-10.md`) planned 18 planets with a fitted spot term, metallicity to
+The log planned 18 planets with a fitted spot term, metallicity to
 1000x, Tint 100-550 K, a 10 bar to 1e-9 bar chemistry grid and Mie on five MIRI planets. This file replaces it. Its
 rules that still hold are under "Data" and "Model" (reductions, R100, overlaps, blue edge, system numbers, offsets,
 UV, occulted crossings). What changed, and its nine open questions:
@@ -240,15 +247,15 @@ UV, occulted crossings). What changed, and its nine open questions:
   published NIRISS and MIRI geometry: they keep their authors' reductions; each visit and detector has its own offset.
   Q5 H-: removed from the model. Q6 C/O range: 0.025-0.70, uniform, with failed starts counted. Q7 Guillot priors:
   the table under "Model". Q8 offset reference: the bluest group. Q9 GJ 3470b: out (0.044 MJ, below the 0.05 MJ cut,
-  and an M-dwarf host under 4000 K [M, `methods/sample_check/near_miss.txt`]).
+  and an M-dwarf host under 4000 K [M, `planets/search/near_miss.txt`]).
 
 ## The referee review (10 Dec) and what became of it
 
-The review (`methods/drafts/referee_review_2026-12-10.txt`) made 17 points on the methodology of that day.
+The review made 17 points on the methodology of that day.
 
 1. C/O-edge start failures bias C/O and Kzz: fixed. The corrected start cuts failures on 100 bar columns to 1.7-5 %
    [M]; a fallback restart from equilibrium was tried and dropped (it rescued 2 of 11 and made the likelihood depend
-   on the route). The note in `methods/drafts/photochemistry_initialization_note.md` proposed that fallback.
+   on the route). A note of 10 Dec proposed that fallback.
 2. HD 189733b's spot-corrected spectrum: the in-house reduction applies no correction, masks the spot crossing, and is
    checked against Zhang et al. 2025's uncorrected spectrum; after the offsets a spot leaves chi-square 28 over 139
    bins [E].
@@ -277,24 +284,18 @@ The review (`methods/drafts/referee_review_2026-12-10.txt`) made 17 points on th
 
 ## The other reviews and what became of them
 
-- Gemini review of four decisions (10 Dec, `methods/drafts/methodology_review_gemini_2026-12-10.md`): starspots
+- Gemini review of four decisions (10 Dec): starspots
   (it rejected keeping WASP-107b on a single-bin residual: WASP-107b is now out by the spot rule); H- (it agreed with
   a temperature gate: H- has since left the model); C/O uniform from 0.025 (agreed; its caveat on the sub-unity upper
   edge is the stated 0.70 edge); the Guillot infrared-opacity range (agreed; rejected profiles are reported as the
   surviving prior fraction).
-- Codex methodology review (13 Dec, `methods/drafts/methodology_review_codex_2026-12-13.md`) and sample ranking
-  (13 Dec, `methods/drafts/sample_ranking_codex_2026-12-13.md`): adopted as recorded under "Sample" and "Checks".
-- Codex answers to the decisions log's open questions (10 Dec, `methods/drafts/decisions_codex_2026-12-10.md`): its
+- Codex methodology review and sample ranking (13 Dec): adopted as recorded under "Sample" and "Checks".
+- Codex answers to the decisions log's open questions (10 Dec): its
   answers fed the settled items listed under the decisions log above.
-- Codex on the end-of-run cold re-check (13 Dec, `methods/drafts/recheck_gate_codex_2026-12-13.md`): keep it on every
+- Codex on the end-of-run cold re-check (13 Dec): keep it on every
   planet, warn and report, no campaign-wide gate (see "Sampler and warm starts").
-- Each review's brief is kept beside its answer (`*_brief.md`). A Codex review of the reduction driver (10 Dec) returned
-  no answer.
-- Earlier versions of the methodology and summary (11 Dec) are kept beside the 13 Dec versions, and the working
-  versions in between in `methods/drafts/working_versions/`.
-- The literature notes, host parameters, sample search, MAST inventory, obliquities, Eureka! recipe notes, prior
-  review and the spec builder are in `methods/`; the checks behind "Checks" in `checks/`. Their old vulcan-retrieval
-  scratch paths are links to these.
+- A Codex review of the reduction driver (10 Dec) returned no answer.
+- Old vulcan-retrieval scratch paths to this material are links here, until its notes are repointed (todo).
 
 ## Decided, not reopened
 
