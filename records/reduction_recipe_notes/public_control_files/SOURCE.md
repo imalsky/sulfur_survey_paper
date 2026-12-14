@@ -22,22 +22,41 @@ Zenodo refuses this machine, so these were downloaded by hand and are kept, untr
 | 8264964 | Bell et al. 2023, WASP-80b NIRCam F322W2 | the 14 control files | Eureka! Stage 1-6 files for the transit and the eclipse |
 | 10161743 | Carter, May et al. 2024, WASP-39b (ERS data synthesis) | the archive; control files unpacked to `control_files/` | Eureka! Stage 4 files per mode and binning, the joint white-light fit (juliet), the time-series spectra and the transmission spectra |
 
-Records named by the BOWIE-ALIGN summary paper (arXiv:2612.07154, data availability) and not in hand:
+Four more records named by the BOWIE-ALIGN summary paper (arXiv:2612.07154, data availability) are in hand:
 18682265 (HAT-P-30b, Claringbold et al. 2026), 15430203 (WASP-94Ab, Ahrer et al. 2025), 18864528 (NGTS-2b,
-Fairman et al. 2026) and 17092001 (KELT-7b, Ahrer et al. 2025).
+Fairman et al. 2026) and 17092001 (KELT-7b, Ahrer et al. 2025). Only the HAT-P-30b record holds Eureka! control
+files (Stages 1-5 per detector, unpacked to `zenodo_18682265/unpacked/eureka/Eureka_extraction_files/`); the
+archives of the other three hold no `.ecf` or `.epf` file [M, member lists].
 
-`bowie_align_settings.py` prints the WASP-15b and TrES-4b settings beside this survey's templates
+`bowie_align_settings.py` prints the HAT-P-30b, WASP-15b and TrES-4b settings beside this survey's templates
 (`bowie_align_settings.log`). What it shows:
 
-- The published files are not one recipe. The three reductions disagree on the Stage 3 outlier thresholds
-  (`p7thresh` 60, 60 and 5; `p5thresh` 10 and 5; `bg_thresh` 5, 10 and 7), the background half-width (8, 5 to 10,
-  6), the Stage 4 clipping box, the limb-darkening treatment (u2 free; both free), `lsq_first`, and the chains
-  (50 walkers and 1000 steps; 40 and 2500; 450 and 20000).
-- The survey's Stage 3 values are all inside that range, and `p7thresh` 60 is the WASP-15b value.
-- All published files agree, and the survey differs, on: `skip_wavecorr` False (survey: True, the Eureka! 1.4
-  template value), `expand_mask` 8 (survey: 10, from the HAT-P-30b paper's text), the Stage 3 window end at
-  column 2040 (survey: 2044), `lsq_tol` 1e-6 (survey: 1e-7) and Normal priors on rp, c0 and c1 (survey: uniform).
-  `bg_y1` and `bg_y2` also differ, but Eureka! overrides both when `masktrace` is on.
+- The published files are not one recipe. The four reductions disagree on the Stage 3 outlier thresholds
+  (`p7thresh` 60, 60, 60 and 5; `p5thresh` 10 and 5; `bg_thresh` 5, 10 and 7), the background half-width (5 to
+  10), the Stage 4 clipping (`clip_unbinned` on in four files and off in four; box 5 to 25), the limb-darkening
+  treatment (fixed; u2 free; both free), `lsq_first` (off in six files, on in two) and the chains (50 to 4500
+  walkers, 1000 to 20000 steps).
+- The two detector files of one reduction also differ. HAT-P-30b NRS1 and NRS2: `expand_mask` 10 and 8, Stage 1
+  `p3thresh` 3 and 4, `skip_saturation` False and True, `bg_hw` 8 and 10, `bg_method` median and std,
+  `median_thresh` 3 and 5, `run_nwalkers` 100 and 50. The paper's text gives the `bg_hw` pair and no other.
+  So a control file is the last saved state of one detector's run, not a recipe for both.
+- Where the files of a reduction disagree, the survey has the NRS1 value or the Eureka! default: `expand_mask`
+  10, `skip_saturation` False, `bg_method` median, `median_thresh` 5, `clip_unbinned` False.
+- Chains: the HAT-P-30b files have 5000 steps with 2000 burn-in, and 100 (NRS1) or 50 (NRS2) walkers. The
+  paper's text gives 50 walkers and 3000 steps with 1000 burn-in. The text outranks the file, so the survey
+  keeps 50 x 3000.
+- All published files agree, and the survey differs, on four things:
+  1. `skip_wavecorr` False (survey: True, the Eureka! 1.4 default);
+  2. the Stage 3 window ends at column 2040 (one file: 2042; survey: 2044);
+  3. `lsq_tol` 1e-6 (survey: 1e-7, the Eureka! default);
+  4. Normal priors in the channel fits: rp N(a rounded catalogue value, 0.01), c0 N(1, 0.05), c1 N(0, 0.01),
+     `scatter_mult` N(1.1, 1) (survey: uniform). The TrES-4b files centre rp on 0.09, the WASP-15b value, for a
+     planet with rp 0.105, so the published centre is not a careful choice.
+- All six published Stage 1 files have `ignore_low` 600, on NRS2 too. The survey has none on NRS2, where the
+  trace starts at column 0. With 600 there, Eureka! holds the trace mask at its column-600 position for the
+  first 600 columns [I, from `group_level.py`; not measured].
+- `exotic_ld_grid` is `3D` in every file and `stagger` in the survey: the same grid under its newer name. `bg_y1`
+  and `bg_y2` also differ, but Eureka! overrides both when `masktrace` is on.
 - Every published fit-parameter file has `scatter_mult` free, as the survey does.
 
 `wavecorr_size.py` measures what the Stage 2 wavelength correction does, on the published WASP-15b Stage 1
@@ -45,19 +64,3 @@ images (`wavecorr_size.log`): it moves the wavelengths by 0.012 nm at most, whic
 is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that can be measured.
 
 The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.
-
-## HAT-P-30b control files (record 18682265)
-
-In hand since 14 Dec, with records 15430203 (WASP-94Ab), 18864528 (NGTS-2b) and 17092001 (KELT-7b); only the
-HAT-P-30b Eureka! files have been read so far (`extraction_input_files.zip`, Stages 1-5 per detector). Read by hand
-against `code/reduction_pipeline/templates/`:
-
-- The same as the survey: Stage 1 `expand_mask` 10, `jump_rejection_threshold` 10, group-level background with
-  the trace masked; Stage 3 `spec_hw` 4, `bg_hw` 8, `bg_thresh` [5,5], `p3thresh` 5, `p5thresh` 10, `p7thresh` 60,
-  `window_len` 13; Stage 4 `sigma` 5, `box_width` 25, `maxiters` 5.
-- Different from the survey: `skip_wavecorr` False (survey: True); Stage 3 `median_thresh` 3 (survey: 5) and
-  `xwindow` [600,2040] on NRS1 (survey: ending at 2044); Stage 4 `clip_unbinned` True (survey: False); Stage 5
-  `lsq_tol` 1e-6 (survey: 1e-7), Normal priors on rp, c0 and c1 (survey: uniform).
-- The Stage 5 files are the spectroscopic fits (`white_fixed` on t0, inc and a): 100 walkers, 5000 steps, 2000
-  burn-in. The paper's text gives 50 walkers and 3000 steps (1000 burn-in) for the white-light fit and is silent
-  on the spectroscopic fits. The survey uses 50 x 3000 for both.
