@@ -13,7 +13,7 @@ ended.
 
 ## Running now
 
-- **Reductions queue**: user unit `reductions` (`systemctl --user is-active reductions`). Log:
+- **Reductions queue** (phase 1 finished; the unit is stopped): user unit `reductions` (`systemctl --user is-active reductions`). Log:
   `reductions/queue/queue.log`. Markers: `reductions/queue/markers/` (`.done`, `.failed`, `.claimed`, `.staged`,
   `.downloaded`). Two lanes, CPUs 8-37 and 38-67, with downloads ahead of them. Code: `reductions/driver/`
   (`queue.sh`, `reduce.py`, `white_fit.py`, `compare.py`, `query_mast.py`).
