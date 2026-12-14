@@ -284,7 +284,17 @@ The review (`methods/drafts/referee_review_2026-12-10.txt`) made 17 points on th
   surviving prior fraction).
 - Codex methodology review (13 Dec, `methods/drafts/methodology_review_codex_2026-12-13.md`) and sample ranking
   (13 Dec, `methods/drafts/sample_ranking_codex_2026-12-13.md`): adopted as recorded under "Sample" and "Checks".
-- Earlier versions of the methodology and summary (11 Dec) are kept beside the 13 Dec versions.
+- Codex answers to the decisions log's open questions (10 Dec, `methods/drafts/decisions_codex_2026-12-10.md`): its
+  answers fed the settled items listed under the decisions log above.
+- Codex on the end-of-run cold re-check (13 Dec, `methods/drafts/recheck_gate_codex_2026-12-13.md`): keep it on every
+  planet, warn and report, no campaign-wide gate (see "Sampler and warm starts").
+- Each review's brief is kept beside its answer (`*_brief.md`). A Codex review of the reduction driver (10 Dec) returned
+  no answer.
+- Earlier versions of the methodology and summary (11 Dec) are kept beside the 13 Dec versions, and the working
+  versions in between in `methods/drafts/working_versions/`.
+- The literature notes, host parameters, sample search, MAST inventory, obliquities, Eureka! recipe notes, prior
+  review and the spec builder are in `methods/`; the checks behind "Checks" in `checks/`. Their old vulcan-retrieval
+  scratch paths are links to these.
 
 ## Decided, not reopened
 
