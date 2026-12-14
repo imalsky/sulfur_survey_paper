@@ -72,6 +72,15 @@ Five reserves pass every cut and rank below the sample. None is added for now.
 4. HAT-P-65b (PRISM): it is near the hot edge.
 5. TOI-2031 Ab (G395H): its mass is known to only 28.8 %.
 
+### Public data that are not used
+
+Data with no paper by their own team are not used, and no author is emailed. They are all public on MAST and can
+be added later:
+
+1. the 4 um visits of the five planets above;
+2. the ten NIRISS SOSS and MIRI LRS data sets in bold in the table;
+3. WASP-39b G140H 8017/1 and G235H 8017/2.
+
 ### Planets left out
 
 - WASP-107b, WASP-52b and HAT-P-18b fail the spot rule (5.2, 3.8 and 5.8 sigma).
