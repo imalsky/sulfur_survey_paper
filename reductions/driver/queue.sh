@@ -1,27 +1,34 @@
 #!/bin/bash
-# Reduce the phase-1 targets one at a time (run as the systemd user unit "reductions").
-# Per target: download uncal (retries), Stages 1-3 per detector, delete uncal and Stage 1-2 output, Stage 4 on
-# the science and published grids, joint white-light fit, Stage 5 on both grids, pass-bar comparison.
-# Status lines: reductions/queue/queue.log. Markers: reductions/queue/markers/TARGET.{done,failed}.
-# A failed step stops that target only. The queue stops when home has under MIN_FREE_GB free.
+# Reduce the phase-1 targets in two lanes (run as the systemd user unit "reductions").
+# A download loop fetches the targets in order, at most DL_AHEAD targets ahead of the lanes, and only while home has
+# MIN_DL_FREE_GB free. Each lane takes the next downloaded target and runs Stages 1-3 per detector, deletes the uncal
+# and Stage 1-2 output, then Stage 4 on the science and published grids, the joint white-light fit, Stage 5 on both
+# grids and the pass-bar comparison.
+# Status lines: reductions/queue/queue.log. Markers in reductions/queue/markers/: TARGET.downloaded, TARGET.claimed
+# (a lane took it), TARGET.staged (uncal deleted), TARGET.done, TARGET.failed. A failed step stops that target only.
 set -u
 R=/home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions
 D=$R/driver
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
 TARGETS=(WASP-39b HAT-P-26b TOI-1130b WASP-127b WASP-96b HAT-P-12b WASP-166b)
-CPUS=24-55
-MIN_FREE_GB=25               # stop the queue below this much free home quota (GiB)
+LANES=(8-37 38-67)           # one CPU set per lane: 60 CPUs, the cap on daw
+DL_CPUS=8-67
+DL_AHEAD=2                   # downloaded targets whose uncal is still on disk, at most
+MIN_FREE_GB=25               # a lane takes no new target below this much free home quota (GiB)
+MIN_DL_FREE_GB=40            # the download loop waits below this much free home quota (GiB); uncal is 3-9 GB a target
 UV_UNIT=uv-hd189-200         # CPU-heavy steps wait until this unit is no longer active
+POLL_S=60
 UV_POLL_S=300
 DL_ATTEMPTS=4
 DL_TIMEOUT=3h                # per download attempt
 DL_RETRY_WAIT_S=120
 export CRDS_PATH=/scratch/imalsky/crds_cache CRDS_SERVER_URL=https://jwst-crds.stsci.edu CRDS_CONTEXT=jwst_1535.pmap
-export OMP_NUM_THREADS=32 MKL_NUM_THREADS=32 OPENBLAS_NUM_THREADS=32 NUMEXPR_NUM_THREADS=32
+export OMP_NUM_THREADS=30 MKL_NUM_THREADS=30 OPENBLAS_NUM_THREADS=30 NUMEXPR_NUM_THREADS=30
 export MPLBACKEND=Agg TMPDIR=/home/imalsky/tmp
 Q=$R/queue
+M=$Q/markers
 LOG=$Q/queue.log
-mkdir -p "$Q/markers" "$TMPDIR"
+mkdir -p "$M" "$TMPDIR"
 
 say() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 
@@ -32,17 +39,17 @@ free_gb() {
     timeout 60 quota -w | awk -v d="$dev" '$1 == d {printf "%d", ($3 - $2) / 1048576}'
 }
 
-wait_for_uv() {
+uv_running() {
     local state
     state=$(timeout 30 systemctl --user is-active "$UV_UNIT")
-    if [ "$state" = active ] || [ "$state" = activating ] || [ "$state" = reloading ]; then
-        say "$1 waiting: $UV_UNIT is $state (CPU steps start once it is not active)"
-        while true; do
-            sleep "$UV_POLL_S"
-            state=$(timeout 30 systemctl --user is-active "$UV_UNIT")
-            [ "$state" = active ] || [ "$state" = activating ] || [ "$state" = reloading ] || break
-        done
-        say "$1 $UV_UNIT is now $state: starting CPU steps"
+    [ "$state" = active ] || [ "$state" = activating ] || [ "$state" = reloading ]
+}
+
+wait_for_uv() {
+    if uv_running; then
+        say "$1 waiting: $UV_UNIT is active (CPU steps start once it is not)"
+        while uv_running; do sleep "$UV_POLL_S"; done
+        say "$1 $UV_UNIT has ended: starting CPU steps"
     fi
 }
 
@@ -51,7 +58,7 @@ step() {
     local t=$1 name=$2 lim=$3
     shift 3
     local slog=$R/$t/logs/$name.log
-    say "$t $name start"
+    say "$t $name start (CPUs $CPUS)"
     local t0=$SECONDS
     timeout "$lim" taskset -c "$CPUS" "$@" >> "$slog" 2>&1
     local rc=$?
@@ -60,38 +67,72 @@ step() {
     else
         say "$t $name FAILED rc=$rc after $(( (SECONDS - t0) / 60 )) min; last lines of $slog:"
         tail -5 "$slog" | sed 's/^/    /' >> "$LOG"
-        echo "$name rc=$rc $(tail -1 "$slog")" > "$Q/markers/$t.failed"
+        echo "$name rc=$rc $(tail -1 "$slog")" > "$M/$t.failed"
     fi
     return $rc
 }
 
-download() {
-    local t=$1 prog=$2 obs=$3 dets=$4 n
-    for n in $(seq 1 $DL_ATTEMPTS); do
-        if step "$t" "download_attempt$n" "$DL_TIMEOUT" \
-            "$PY" -I "$D/query_mast.py" "$prog" "$obs" "$R/$t/uncal" download "$dets"; then
-            rm -f "$Q/markers/$t.failed"
-            return 0
-        fi
-        [ "$n" -lt $DL_ATTEMPTS ] && { say "$t download retry in $DL_RETRY_WAIT_S s"; sleep $DL_RETRY_WAIT_S; }
-    done
-    return 1
-}
-
-run_target() {
-    local t=$1 prog obs dets det
-    read -r prog obs dets < <("$PY" -E -s -c "
+# info TARGET: print "program obs det1+det2"
+info() {
+    "$PY" -E -s -c "
 import sys; sys.path.insert(0, '$D')
 from reduce import load_targets, detectors
-x = load_targets()['$t']; print(x['program'], x['obs'], '+'.join(detectors('$t')))")
-    mkdir -p "$R/$t/logs"
+x = load_targets()['$1']; print(x['program'], x['obs'], '+'.join(detectors('$1')))"
+}
+
+in_manifest() {
     "$PY" -E -s -c "
 import csv, sys
 ok = [r for r in csv.DictReader(open('$R/manifest.csv')) if (r['planet'], r['program'], r['obs'], r['reduce'], r['event'])
-      == ('$t', '$prog', '$obs', 'yes', 'transit')]
-sys.exit(0 if len(ok) == 1 else 1)" \
-        || { say "$t REFUSED: no accepted transit row for $prog obs $obs in manifest.csv"; echo "not in manifest" > "$Q/markers/$t.failed"; return 1; }
-    download "$t" "$prog" "$obs" "$dets" || return 1
+      == ('$1', '$2', '$3', 'yes', 'transit')]
+sys.exit(0 if len(ok) == 1 else 1)"
+}
+
+finished() { [ -e "$M/$1.done" ] || [ -e "$M/$1.failed" ]; }
+
+on_disk() {  # targets downloaded whose uncal is not yet deleted
+    local t n=0
+    for t in "${TARGETS[@]}"; do
+        [ -e "$M/$t.downloaded" ] && [ ! -e "$M/$t.staged" ] && ! finished "$t" && n=$((n + 1))
+    done
+    echo $n
+}
+
+download_loop() {
+    local CPUS=$DL_CPUS t prog obs dets n gb
+    for t in "${TARGETS[@]}"; do
+        finished "$t" && continue
+        mkdir -p "$R/$t/logs"
+        read -r prog obs dets < <(info "$t")
+        if ! in_manifest "$t" "$prog" "$obs"; then
+            say "$t REFUSED: no accepted transit row for $prog obs $obs in manifest.csv"
+            echo "not in manifest" > "$M/$t.failed"
+            continue
+        fi
+        while true; do
+            gb=$(free_gb)
+            [ -n "$gb" ] && [ "$gb" -ge $MIN_DL_FREE_GB ] && [ "$(on_disk)" -lt $DL_AHEAD ] && break
+            sleep "$POLL_S"
+        done
+        say "$t download: home quota free $gb GiB"
+        for n in $(seq 1 $DL_ATTEMPTS); do
+            if step "$t" "download_attempt$n" "$DL_TIMEOUT" \
+                "$PY" -I "$D/query_mast.py" "$prog" "$obs" "$R/$t/uncal" download "$dets"; then
+                rm -f "$M/$t.failed"
+                touch "$M/$t.downloaded"
+                break
+            fi
+            [ "$n" -lt $DL_ATTEMPTS ] && { say "$t download retry in $DL_RETRY_WAIT_S s"; sleep $DL_RETRY_WAIT_S; }
+        done
+        [ -e "$M/$t.downloaded" ] || say "$t FAILED: download gave up after $DL_ATTEMPTS attempts"
+    done
+    touch "$M/_downloads_finished"
+    say "download loop end"
+}
+
+process() {
+    local t=$1 prog obs dets det v st
+    read -r prog obs dets < <(info "$t")
     wait_for_uv "$t"
     for det in ${dets//+/ }; do
         for st in 1 2 3; do
@@ -101,6 +142,7 @@ sys.exit(0 if len(ok) == 1 else 1)" \
     say "$t deleting uncal and Stage 1-2 output (Stage 3 done for $dets)"
     rm -rf "$R/$t/uncal"
     for det in ${dets//+/ }; do rm -rf "$R/$t/$det/Stage1" "$R/$t/$det/Stage2"; done
+    touch "$M/$t.staged"
     for det in ${dets//+/ }; do
         for v in sci pub; do
             step "$t" "${det}_stage4_$v" 1h "$PY" -E -s "$D/reduce.py" "$t" "$det" s4 "$v" || return 1
@@ -112,17 +154,41 @@ sys.exit(0 if len(ok) == 1 else 1)" \
     done
     step "$t" compare 30m "$PY" -E -s "$D/compare.py" "$t" || return 1
     grep -E '^(nrs|PASS|FAIL)' "$R/$t/logs/compare.log" | sed "s/^/    $t /" >> "$LOG"
-    date '+%F %T' > "$Q/markers/$t.done"
+    date '+%F %T' > "$M/$t.done"
 }
 
-say "queue start (pid $$), targets: ${TARGETS[*]}"
+lane() {
+    local CPUS=$1 t picked gb
+    while true; do
+        picked=""
+        for t in "${TARGETS[@]}"; do
+            finished "$t" && continue
+            [ -e "$M/$t.downloaded" ] || continue
+            if mkdir "$M/$t.claimed" 2>/dev/null; then picked=$t; break; fi
+        done
+        if [ -z "$picked" ]; then
+            [ -e "$M/_downloads_finished" ] && { say "lane $CPUS: nothing left, lane end"; return 0; }
+            sleep "$POLL_S"
+            continue
+        fi
+        gb=$(free_gb)
+        if [ -z "$gb" ] || [ "$gb" -lt $MIN_FREE_GB ]; then
+            say "lane $CPUS STOP: home quota free '${gb}' GiB is below $MIN_FREE_GB GiB; $picked left claimed, not started"
+            return 1
+        fi
+        say "$picked taken by lane $CPUS (home quota free $gb GiB)"
+        if process "$picked"; then say "$picked DONE"; else say "$picked FAILED, lane moves on"; fi
+    done
+}
+
+# Markers from an earlier queue run: keep .done, clear the rest (a download resumes from the files on disk).
 for t in "${TARGETS[@]}"; do
-    if [ -e "$Q/markers/$t.done" ]; then say "$t already done, skipped"; continue; fi
-    rm -f "$Q/markers/$t.failed"
-    gb=$(free_gb)
-    if [ -z "$gb" ]; then say "STOP: could not read the home quota"; exit 1; fi
-    say "$t home quota free: $gb GiB"
-    if [ "$gb" -lt $MIN_FREE_GB ]; then say "STOP: $gb GiB free is below $MIN_FREE_GB GiB; queue stopped before $t"; exit 1; fi
-    if run_target "$t"; then say "$t DONE"; else say "$t FAILED, moving on"; fi
+    [ -e "$M/$t.done" ] && continue
+    rm -rf "$M/$t.failed" "$M/$t.downloaded" "$M/$t.claimed" "$M/$t.staged"
 done
+rm -f "$M/_downloads_finished"
+say "queue start (pid $$), lanes ${LANES[*]}, targets: ${TARGETS[*]}"
+download_loop &
+for c in "${LANES[@]}"; do lane "$c" & done
+wait
 say "queue end"

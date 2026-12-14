@@ -5,12 +5,14 @@ A downloaded file whose size differs from the MAST product size is an error (a r
 """
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
-from astroquery.mast import Observations
+from astroquery.mast import Observations, ObservationsClass
 
 Observations.TIMEOUT = 120  # s, per MAST request
 MIN_SCIENCE_BYTES = 10**8  # science uncal files are about 1 GB, TA files under 1 MB
+N_PARALLEL = 4  # files fetched at once: one MAST connection delivers about 0.7 MB/s
 prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
 tag = f"jw0{prog}{obs:03d}"
 t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog,
@@ -30,7 +32,13 @@ for r in sel:
 print("total bytes", sum(int(s) for s in sel["size"]), flush=True)
 if action == "download":
     os.makedirs(outdir, exist_ok=True)
-    Observations.download_products(sel, download_dir=outdir, flat=True, cache=True)
+    def fetch(i: int) -> None:
+        client = ObservationsClass()  # one client, and so one HTTP session, per thread
+        client.TIMEOUT = Observations.TIMEOUT
+        client.download_products(sel[i:i + 1], download_dir=outdir, flat=True, cache=True)
+
+    with ThreadPoolExecutor(N_PARALLEL) as pool:
+        list(pool.map(fetch, range(len(sel))))  # list() re-raises the first download error
     wrong = []
     for r in sel:
         path = os.path.join(outdir, str(r["productFilename"]))

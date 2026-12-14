@@ -3,7 +3,7 @@
 usage:
   reduce.py TARGET DETECTOR stage {1,2,3}      Stages 1-3 of one detector
   reduce.py TARGET DETECTOR s4 {sci,pub}       Stage 4 on the science grid or the published grid
-  reduce.py TARGET s5 {sci,pub}                Stage 5 of every detector, channels split over CPUs 24-55
+  reduce.py TARGET s5 {sci,pub}                Stage 5 of every detector, channels split over this process's CPUs
   reduce.py s5chunk ECF_DIR LABEL SEED         one Stage 5 process (called by the s5 step)
 
 Each step reads the newest output folder of the step before it. Every setting comes from targets.toml; a
@@ -29,7 +29,7 @@ TEMPLATES = DRIVER / "templates"
 LD_PREFETCH_TIMEOUT_S = 900
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
-S5_CPUS = list(range(24, 56))  # the CPUs this reduction may use
+S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
 STAGE_FUNCS = {
     1: ("eureka.S1_detector_processing.s1_process", "rampfitJWST"),
@@ -216,7 +216,8 @@ def run_s5(target: str, variant: str) -> None:
         nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
         s = load_settings(target, det)
         jobs += [(s, ch, nch) for ch in range(nch)]
-    nproc = min(len(S5_CPUS), len(jobs))
+    cpus = sorted(os.sched_getaffinity(0))  # the queue pins each target to its lane's CPUs
+    nproc = min(S5_NCHUNK, len(jobs))
     procs = []
     t0 = time.time()
     for k in range(nproc):
@@ -234,7 +235,7 @@ def run_s5(target: str, variant: str) -> None:
         log = open(topdir / "logs" / f"s5_{variant}_chunk{k:02d}.log", "w")
         env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                    NUMEXPR_NUM_THREADS="1")
-        procs.append((k, subprocess.Popen(["taskset", "-c", str(S5_CPUS[k]), "/bin/bash", "-c", " && ".join(cmds)],
+        procs.append((k, subprocess.Popen(["taskset", "-c", str(cpus[k % len(cpus)]), "/bin/bash", "-c", " && ".join(cmds)],
                                           stdout=log, stderr=subprocess.STDOUT, env=env)))
     failed = [k for k, p in procs if p.wait() != 0]
     if failed:
