@@ -5,7 +5,7 @@
 
 ## Sample
 
-- The sample is 20 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
+- The sample is 15 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
   700 to 2000 K, around stars hotter than 4000 K.
 - It is centred on public JWST NIRSpec and NIRCam transit spectra that cover 3.9-4.6 um, where SO2 and CO2 absorb.
 - Published NIRISS SOSS and MIRI LRS spectra are included where they exist.
@@ -16,44 +16,49 @@
 - The 0.05 MJ floor has no recorded derivation. It sits just below HAT-P-26b (0.059 MJ) and Neptune (0.054 MJ).
 - Teq is Teff / sqrt(2 a/R*), for zero albedo and full redistribution.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
-- Only transits of the named planet count. A published spectrum is not needed.
+- Only transits of the named planet count.
+- The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
 - A planet is left out when its own paper prefers unocculted starspots at about 3 sigma or more.
 - The planets that pass were ranked by expected sulfur information, mass precision and wavelength coverage.
 - The sample was fixed before any sulfur result was seen. A planet with only an S/O limit stays in.
 
-### The 20 planets
+### The 15 planets
 
-- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 26 in all.
+- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 21 in all.
 - **Published data used** is the NIRISS SOSS and MIRI LRS spectra that go into the fit as published.
-- **Non-public data** has no public spectrum, so it is not in the fit. Bold means the raw data are public and
-  the named person could send the spectrum.
+- **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
+  named person has not published the spectrum.
 
-| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house | Published data used | Non-public data |
+| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house | Published data used | Non-public data (bold: possible by email) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2; G395H 1366/3; PRISM 1366/4 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
 | WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | G395H 3154/1 | SOSS 5924/4 (Mukherjee et al. 2026) |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (ask Sing)** |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 |  | **SOSS 1312/1 (ask MacDonald or Lewis)**; **MIRI 1177/6 (ask Alderson or Greene)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (ask Min)** |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
 | HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
 | WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 |  |  |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 |  | **SOSS 5924/6 (ask Sing)** |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
 | WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 | SOSS 2062/4 (Mayo et al. 2025) |  |
 | WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
 | Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | PRISM 3969/1 and 3969/5 |  | MIRI 7849/4, 7849/7 (proprietary until 2027) |
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 | SOSS 3385/4 (Barat et al. 2026) |  |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 |  | **SOSS 5924/5 (ask Sing)** |
-| WASP-69b | 0.260 | 1.00 | 971 | 4792 | G395H 3712/1 |  | **SOSS 5924/2, figure only (ask Wang)**; **MIRI 3712/2 (ask Cubillos)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 |  | **SOSS 1201/3 (ask Schmidt or Lafreniere)**; **MIRI 2950/1 (ask Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2; F444W 1185/103 |  | **SOSS 5924/3, limb spectra only (ask Gascon or Sing)**; **MIRI 1177/1, figure only (ask Triantafillides)** |
-| WASP-131b | 0.273 | 1.23 | 1464 | 5990 | G395H 9709/10 |  |  |
-| WASP-63b | 0.370 | 1.41 | 1529 | 5550 | G395H 5924/9 |  | **SOSS 2113/5 (ask Espinoza)** |
-| HATS-72b | 0.125 | 0.72 | 740 | 4656 | PRISM 5924/10 |  | MIRI 7849/1 (proprietary until 2027) |
-| WASP-6b | 0.467 | 1.12 | 1148 | 5438 | PRISM 5924/16 |  |  |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2; F444W 1185/103 |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)**; **MIRI 1177/1, figure only (email Triantafillides)** |
 
 ### Planets that could still be added
 
-Five reserves pass every cut and rank below the 20. None is added for now.
+Five planets pass every cut, but their 4 um visit has no paper yet. They join the sample when it is published,
+or sooner if the PI is emailed and agrees.
+
+1. WASP-69b (0.260 MJ, 971 K): G395H 3712/1, PI Cubillos. SOSS 5924/2 and MIRI 3712/2 are also unpublished.
+2. WASP-131b (0.273 MJ, 1464 K): G395H 9709/10, PI Sing.
+3. WASP-63b (0.370 MJ, 1529 K): G395H 5924/9, PI Sing. SOSS 2113/5 is also unpublished.
+4. HATS-72b (0.125 MJ, 740 K): PRISM 5924/10, PI Sing.
+5. WASP-6b (0.467 MJ, 1148 K): PRISM 5924/16, PI Sing. Fu et al. have a paper in preparation.
+
+Five reserves pass every cut and rank below the sample. None is added for now.
 
 1. WASP-127b (G395H): about 10 % of the star's flux is in the slit.
 2. HAT-P-11b (G395H): the star is active.
@@ -70,13 +75,14 @@ Five reserves pass every cut and rank below the 20. None is added for now.
 
 ## Data
 
-- We reduce every public NIRSpec and NIRCam grism transit of the 20 planets with Eureka!, at R = 100, following
+- We reduce every published NIRSpec and NIRCam grism transit of the 15 planets with Eureka!, at R = 100, following
   the BOWIE-ALIGN recipe (Ahrer et al. 2026).
-- NIRISS SOSS and MIRI LRS keep their published spectra.
+- NIRISS SOSS and MIRI LRS use their published spectra for now. We will reduce the published MIRI visits in
+  house after NIRSpec and NIRCam, and then test SOSS on one visit (WASP-39b).
 - Each setting comes from the paper on that visit, then that paper's control file, then the HAT-P-30b paper,
   then the Eureka! template. They are listed in `code/reduction_pipeline/RECIPE_USED.md`.
-- Four public visits are left out: WASP-39b 8017/1 and 8017/2 (modes no other planet has), HAT-P-12b 6219/1 (a
-  band already covered) and HATS-72b 2594/1 (it ends before the transit).
+- Three public visits of these planets are left out: WASP-39b 8017/1 and 8017/2 (unpublished, and modes no
+  other planet has) and HAT-P-12b 6219/1 (a band already covered).
 
 ### Light curves
 
@@ -165,7 +171,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
 - The model has no spot term. The free offsets absorb the grey part of a spot signal.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
-- No paper on the 20 planets shows such a preference, but 12 of them never tested for it.
+- No paper on the 15 planets shows such a preference, but 8 of them never tested for it.
 - HD 189733b is the most exposed: at typical spot coverage its H2S band shifts by -20 ppm, against a band error
   of 6 ppm [E].
 
@@ -181,7 +187,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - HSO has no line list. The CS2 table is a lower bound at 800-2000 K.
 - The elemental ratios are solar, not the host's.
 - The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
-- S/O may be only a limit for the five planets above 1500 K.
+- S/O may be only a limit for the four planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Only the NIRSpec and NIRCam spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.

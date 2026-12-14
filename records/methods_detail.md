@@ -3,6 +3,9 @@
 - This is the long form of `methods.md` as it stood at commit `a686d85`: the measured numbers, the sources and
   the notes on single visits behind each rule.
 - `methods.md` holds the rules. Where the two differ, `methods.md` wins.
+- Since it was written the sample went from 20 planets to 15: data with no paper by its own team are not
+  used. WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b moved to "Planets that could still be added". The
+  text below still describes the 20.
 - A new measurement or note goes here, under the heading of its rule, or in the records file that heading names.
 
 - Numbers are tagged [M] measured, [E] estimated or [I] inferred.
