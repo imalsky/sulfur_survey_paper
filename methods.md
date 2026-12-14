@@ -67,8 +67,57 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
   (above the temperature cut), HAT-P-14b (above the mass cut).
 - TOI-1130b stays in: 19.8 Earth masses (0.062 MJ) passes the 0.05 MJ floor, as HAT-P-26b (18.6) does.
 - HAT-P-18b is out by the spot rule (unocculted spots at 5.8 sigma on NIRISS); WASP-52b at 3.8 sigma on G395H.
-- Archive search: 804 transiting planets against the cuts (`planets/search/`), with the near misses and the
-  planets that passed but were not added.
+- The search, stage by stage [M, `planets/search/`; Exoplanet Archive composite table and MAST queried 10 Dec 2026]:
+  4831 transiting planets were screened; 804 pass the mass, Teq and host cuts (`cuts_1to4.csv`); 30 of them have a
+  public JWST transit of the planet over 3.9-4.6 um and 4 more have public data whose phase fits neither a transit
+  nor an eclipse (`candidates.csv`, `build_out.txt`). The 34 are: the 20 of the sample, the 5 reserves, 6 out on
+  their own grounds (WASP-107b, WASP-52b, HAT-P-18b, TrES-4b, WASP-17b, DS Tuc Ab; below) and 3 never confirmed as
+  transits (HIP 67522c, TOI-849b, WASP-47b).
+- Teq in the cut is Teff / sqrt(2 a/R*) (zero albedo, full redistribution), from the Archive composite a/R*, or
+  a / R* where that is missing. The mass in the cut is the Archive composite value; 116 of the 804 carry a mass
+  from a mass-radius relation and 19 have none, and none of those is in the sample. A visit counts as a transit when
+  the catalogue phase at its middle is within 0.1 of mid-transit; each reduced visit is then proved from its own
+  light curve (`reductions/manifest.csv`).
+
+The sample [M, `planets/search/candidates.csv` for the numbers, the Archive composite values the cuts used; visits
+from MAST, all public on 14 Dec 2026]. 26 visits are reduced in-house. "Not built" marks a planet whose published
+NIRISS and MIRI spectra, system numbers and spec are still to make (todo).
+
+| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In-house visits (program/observation) | Published modes |
+| --- | --- | --- | --- | --- | --- | --- |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | G395H 1366/3; PRISM 1366/4; F322W2 1366/2 | NIRISS SOSS; MIRI LRS |
+| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | G395H 3154/1 | NIRISS SOSS |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2; F444W 1274/3 | MIRI LRS |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 | none |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4; F444W 1633/5 | none |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 | NIRISS SOSS; MIRI LRS |
+| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 | none |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 | none |
+| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 | NIRISS SOSS |
+| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 | NIRISS SOSS |
+| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | PRISM 3969/1, 3969/5 | none |
+| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 | NIRISS SOSS |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 | none |
+| WASP-69b | 0.260 | 1.00 | 971 | 4792 | G395H 3712/1 | not built |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 | not built |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2; F444W 1185/103 | not built |
+| WASP-131b | 0.273 | 1.23 | 1464 | 5990 | G395H 9709/10 | not built |
+| WASP-63b | 0.370 | 1.41 | 1529 | 5550 | G395H 5924/9 | not built |
+| HATS-72b | 0.125 | 0.72 | 740 | 4656 | PRISM 5924/10 | not built |
+| WASP-6b | 0.467 | 1.12 | 1148 | 5438 | PRISM 5924/16 | not built |
+
+The mass a fit uses is the single most precise published one (`planets/hosts/mass_most_precise.csv`), which can
+differ from the composite value above (WASP-94Ab 0.452, HAT-P-30b 0.746, HAT-P-26b 0.059 MJ).
+
+Reserves, which pass every cut and were ranked below the 20 [M, the same table]:
+
+| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public transit mode |
+| --- | --- | --- | --- | --- |
+| WASP-127b | 0.165 | 1422 | 5620 | G395H (moved out: about 10 % of the star's flux in the slit) |
+| HAT-P-11b | 0.079 | 805 | 4653 | G395H, two visits |
+| TOI-4010c | 0.064 | 905 | 4960 | PRISM, two visits |
+| HAT-P-65b | 0.554 | 1824 | 5872 | PRISM, two visits |
+| TOI-2031 Ab | 0.800 | 1357 | 6490 | G395H |
 
 ## Data
 
@@ -222,14 +271,14 @@ Same for every planet.
 
 - One 1D 83 deg limb: dayside geometry moves the SO2 band by -122 ppm (3.8 sigma), two limbs at +-150 K by -98 ppm
   (3.7 sigma) on WASP-39b [M, fixed-parameter checks].
-- Teq-matched UV proxies ignore activity: HD 189733's (HAT-P-26) is 0.15-0.26x the published flux below 200 nm;
+- Teff-matched UV proxies ignore activity: HD 189733's (HAT-P-26) is 0.15-0.26x the published flux below 200 nm;
   WASP-39's (TOI-193) 2.4x at 10-121 nm and about 0.65x at Lyman alpha and 122-200 nm [M].
 - HSO has no line list anywhere (it reached 2.4e-4 on WASP-39b in a withdrawn fit).
 - CS2's table is built from 296 K HITRAN lines, a lower bound at 800-2000 K; the report's 1e-4 unmodelled-VMR check is
   too loose for CS2 (1e-5 adds about 420 ppm at 4.5-4.7 um [M, vulcan-forward]).
 - Room-temperature UV cross sections; solar, not host, element ratios; a diagonal likelihood; the fixed mass (+1 sigma
   moved CO2 by 3.9 sigma on WASP-39b).
-- The four planets above 1500 K (HAT-P-30b, NGTS-2b, WASP-15b, WASP-94Ab): S/O may be a limit only.
+- The five planets above 1500 K (HAT-P-30b, NGTS-2b, WASP-15b, WASP-94Ab, WASP-63b): S/O may be a limit only.
 - HD 189733b's spot leak: up to -20 ppm on the H2S band at a typical spot coverage [E].
 - Planets whose papers never tested for spots (WASP-39b, TOI-1130b, NGTS-2b, WASP-15b, WASP-127b, HD 209458b,
   HAT-P-12b), bounded by the residual above.
@@ -243,14 +292,14 @@ rules that still hold are under "Data" and "Model" (reductions, R100, overlaps, 
 UV, occulted crossings). What changed, and its nine open questions:
 
 - Sample: 18 planets became 16, then 14 (HAT-P-1b and WASP-80b not built; WASP-107b and WASP-52b out by the spot
-  rule; TrES-4b out on mass; WASP-17b out with H-), and now heads for about 20 (todo).
+  rule; TrES-4b out on mass; WASP-17b out with H-), and is now 20 (see "Sample").
 - A fitted unocculted-spot term on every planet: replaced by no spot term and the spot rule (the maintainer).
 - Metallicity to 1000x: now 300x. Tint 100-550 K: now 200-700 K. 10 bar bottom: now 100 bar.
 - Mie on five MIRI planets: three remain (WASP-107b and WASP-17b left the sample).
 - Population trend by reweighting each posterior over its sampling prior: kept (see "Reporting").
 - Injection tests on WASP-39b and one G395H-only planet: now three truths on WASP-39b (todo).
 - Q1 Mie material: the MIRI paper's, else MgSiO3. Q2 CH2S chemistry: in the 2025 network (see "Model"); WASP-80b's
-  CS2 now has a table and it is back among the candidates. Q3 spot fraction across visits: moot, no spot term. Q4
+  CS2 now has a table and it is in the sample. Q3 spot fraction across visits: moot, no spot term. Q4
   published NIRISS and MIRI geometry: they keep their authors' reductions; each visit and detector has its own offset.
   Q5 H-: removed from the model. Q6 C/O range: 0.025-0.70, uniform, with failed starts counted. Q7 Guillot priors:
   the table under "Model". Q8 offset reference: the bluest group. Q9 GJ 3470b: out (0.044 MJ, below the 0.05 MJ cut,
