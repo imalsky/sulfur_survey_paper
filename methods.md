@@ -75,7 +75,7 @@ Pass every cut, out by a rule of "Sample" that would have to change:
 | HAT-P-18b | 0.175 | 847 | 4870 | G395M 5844/1 | spot rule (5.8 sigma on NIRISS) |
 | TrES-4b | 0.780 | 1784 | 6200 | G395H 3838/1 | published masses differ by a factor 1.85 |
 | WASP-17b | 0.780 | 1546 | 6550 | G395H 1353/3 | needs H-, which the model does not have |
-| DS Tuc Ab | 1.300 | 851 | 5428 | G395H 6670/1 | its mass is an upper limit |
+| DS Tuc Ab | 1.300 | 851 | 5428 | G395H 6670/1 | "Sample" says below the mass cut, but the table's 1.30 MJ passes it: the reason is to be stated (todo) |
 
 Miss one cut narrowly, with public data in the band [M, `planets/search/near_miss.txt`; whether each visit is a
 transit is not checked]: host below 4000 K: TOI-3757b (3913 K), HATS-75b (3790 K), HATS-6b (3724 K), TOI-3714b
