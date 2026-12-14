@@ -42,7 +42,8 @@ ended.
 | TOI-1130b | FAIL | 0.53 / 0.50 sigma, 1.40 / 1.49 | no step; the light curve scatters 1.9x pipeline error. The maintainer asked to find out why (todo 1) |
 | WASP-127b | FAIL (NRS2) | 0.49 / 0.73 sigma, 1.00 / 1.00; 0 / 6 % beyond 2 sigma | a reserve, not a blocker; offsets 142 / 146 ppm; the published edges overlap or gap, so the match is approximate |
 | WASP-96b | FAIL (error ratio) | 0.33 / 0.52 sigma, 1.48 / 1.59; 0 % beyond 2 sigma | spectrum agrees (offsets 48 / 124 ppm) but our errors are 1.5x; the reference is the survey's own G395H R300 file, with no source row in `published_data/manifest.csv`, so its errors are of unknown origin; only about 10 min of post-egress baseline. Find the reference's source before judging |
-| HAT-P-12b, WASP-166b | downloading | | |
+| HAT-P-12b | PASS | 0.45 sigma, error ratio 0.84 (NRS1 only) | offset 12 ppm |
+| WASP-166b | running | white fit: scatter_mult 1.72, no step (5.1 sigma) | NRS1 only |
 
 `TOI-1130b.done` was written by the old `compare.py`, which marked a FAIL as done. The new `compare.py` exits
 nonzero, so a fail now leaves `.failed`.
