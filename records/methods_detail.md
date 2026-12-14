@@ -509,6 +509,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
 ### Sampler and warm starts
 
+- The final runs stop at 3000 effective samples (the maintainer decided). It is the lowest value inside the
+  range of published retrievals: 142 published MultiNest posteriors hold 2671-17157 equal-weight samples,
+  median 3526 for equilibrium chemistry and 7364 for free chemistry [M, vulcan-retrieval notes "Sampler"]. The
+  sampling error on a 1 sigma bound is then about 0.03 sigma and on a 2 sigma bound about 0.05 sigma [E]. The
+  interim specs, built on published spectra, state 5000.
 - The sampler is nautilus with 1000 live points (its default is 2000). There are no repeat seeds.
   - In 40 known-answer runs, a separate peak narrower than about 1 % of a prior's width was missed at 1000,
     2000 and 3000 live points alike [M]. The paper states this limit.

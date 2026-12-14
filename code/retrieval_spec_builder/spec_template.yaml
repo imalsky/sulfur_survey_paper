@@ -14,7 +14,8 @@ runtime:
 
 sampler:
   n_live: 1000                         # the most accurate setting tested on this posterior (notes "Sampler")
-  n_eff: 5000                          # the maintainer's choice; nautilus's default is 10000. A run the 46 h wall stops
+  n_eff: 3000                          # the maintainer's choice: the low edge of what published retrievals hold
+                                       # (notes "Sampler"); nautilus's default is 10000. A run the 46 h wall stops
                                        # short of it writes the posterior it has (notes "Warm starts")
   n_batch: 1584  # points per batch: 3 for each of the 528 lanes
   warm_starts: true                    # a cold run costs 4-5 times the wall time (notes "Warm starts")
