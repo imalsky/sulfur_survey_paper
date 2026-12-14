@@ -184,6 +184,25 @@ pub_label = "Mayo et al. 2025, G395M 0.018 um bins"
 [WASP-166b.nrs1]
 pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w166b/G395M_0p018um.csv"
 
+[HAT-P-30b]
+program = "3838"
+obs = 5
+grating = "G395H"
+period = 2.8106
+t0_bjd = 2457775.212778
+t14_h = 2.2499
+a_rs = 7.43
+inc = 83.6
+rp_rs = 0.1109
+teff = 6304
+logg = 4.36
+feh = 0.13
+pub_label = "Claringbold et al. 2026 (arXiv:2601.13104), Eureka! R100"
+[HAT-P-30b.nrs1]
+pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp30b/G395H_NRS1_R100.csv"
+[HAT-P-30b.nrs2]
+pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp30b/G395H_NRS2_R100.csv"
+
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 [[excluded]]
 planet = "WASP-39b"
@@ -204,9 +223,9 @@ reason = "transit of TOI-1130 c, not b"
 planet = "WASP-39b"
 program = "1366"
 obs = 4
-reason = "NIRSpec PRISM transit; not yet decided by the maintainer"
+reason = "NIRSpec PRISM transit; waits for that mode's recipe in the driver"
 [[excluded]]
 planet = "WASP-39b"
 program = "1366"
 obs = 2
-reason = "NIRCam F322W2 transit; not yet decided by the maintainer"
+reason = "NIRCam F322W2 transit; waits for that mode's recipe in the driver"
