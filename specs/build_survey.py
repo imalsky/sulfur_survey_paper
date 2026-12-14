@@ -16,9 +16,9 @@ import uv
 from planets import PLANETS, RAW
 
 HERE = Path(__file__).resolve().parent
-PAPER = HERE.parents[1]
+PAPER = HERE.parent
 REPO = PAPER.parent / "vulcan-retrieval"  # specs, spectra and configs are written into the retrieval repo
-TABLES = PAPER / "planets/hosts"
+TABLES = PAPER / "planets/parameters"
 REDUCED = PAPER / "reductions"
 RSUN, MJUP, AU = 6.957e10, 1.89813e30, 1.495978707e13
 HEADER = ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih\n"
