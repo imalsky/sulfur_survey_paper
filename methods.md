@@ -1,0 +1,302 @@
+# The JWST sulfur survey: methods
+
+The one document for the survey: what is done, the rules and why, the checks, the limitations, and what became of
+every earlier draft and review. Numbers are tagged [M] measured, [E] estimated or [I] inferred. Run results are
+recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work is in `todo.md`.
+
+## This folder
+
+- `methods.md` (this file) and `todo.md` (open work, not in git) are the only live Markdown files. New text goes into
+  this file by topic. `methods/drafts/` keeps the earlier drafts frozen as they were; never edit them.
+- `methods/`: the sample search, literature notes, host parameters and UV sources, the reduction recipe notes, reviews.
+- `reductions/`: the in-house Eureka! reductions (driver, recipe, per-planet outputs and their checks). They run on
+  daw; the NAS is for production runs and jobs that need a GH200.
+- `published_data/`: the published spectra as downloaded (`raw/` is not in git).
+- `checks/`: one folder per check the paper cites, with its script, log and result, and a line under "Checks" here.
+- `results/<planet>/`: each finished run's certificate, posterior and figures, copied after its numbers are in
+  vulcan-retrieval notes "Runs".
+- Run inputs (specs, spectra, chemistry configs, UV files) stay in vulcan-retrieval (`runs/survey/`, `data/survey/`),
+  where the code and the NAS read them; never point a spec at this folder.
+- Private git repo: commit to main, stage explicit paths; large products stay out (`.gitignore`), and no file over
+  50 MB is committed.
+
+## Current state
+
+- Sample (the maintainer decided, from Codex's ranked table, `methods/drafts/sample_ranking_codex_2026-12-13.md`):
+  20 planets. Kept from the 14 with specs: WASP-39b, WASP-94Ab, HD 209458b, HAT-P-26b, HD 189733b, HAT-P-12b,
+  WASP-15b, HAT-P-30b, WASP-166b, WASP-96b, Kepler-12b, TOI-1130b, NGTS-2b. Added: WASP-69b, HAT-P-1b, WASP-80b,
+  WASP-131b, WASP-63b, HATS-72b, WASP-6b. Reserves, in order: WASP-127b (moved out: about 10 % of the star's flux in
+  the slit), HAT-P-11b, TOI-4010c, HAT-P-65b, TOI-2031 Ab.
+- Data: ten specs are INTERIM, on published spectra, until the in-house reductions pass (todo). HAT-P-30b, NGTS-2b,
+  WASP-15b and WASP-94Ab use the BOWIE-ALIGN Eureka! files.
+- Runs: `hd189733b_all` finished on the interim data (vulcan-retrieval notes "Runs"); `wasp39b_all` runs on the NAS.
+  Every planet is run once more, on the final data and sample: the big run. It is not launched.
+
+## Guiding principle
+
+- One rule for all planets, never a per-planet special case.
+- Extra freedom only where the data can constrain it, always nested so it collapses to the base model.
+- Copy published precedent where it exists; otherwise use an objective, stated rule.
+
+## Sample
+
+- Cuts, one rule for every planet: mass 0.05-2 Jupiter masses, the most precise published value, with no precision
+  cut (the maintainer; a 15 % cut, which would drop NGTS-2b, was not adopted); Teq 700-2000 K; host at least 4000 K
+  (which keeps TOI-3757b, TOI-3714b, HATS-75b, HATS-6b and TOI-5205b out); public JWST NIRSpec or NIRCam transit data
+  over 3.9-4.6 um (the SO2 and CO2 bands). A published spectrum is no longer required: every NIRSpec and NIRCam transit
+  is reduced in-house. NIRISS and MIRI only as published spectra.
+- Ranked by expected sulfur information (one scale height against the bin error near 4 um), mass precision, wavelength
+  coverage and population coverage, never by sulfur detection; upper limits and unconstrained results are kept. The
+  sample is frozen before any sulfur result is looked at.
+- Only a transit of the named planet counts. Eclipses and other planets' transits never do [M: WASP-39b 5634/1,
+  HAT-P-26b 1312/104, HD 189733b 1185/1 and 1274/1 are eclipses; TOI-1130 3385/1 observes planet c;
+  `methods/sample_check/candidates.csv`, phase per observation].
+- Starspot rule: see "Starspots".
+- Out on their own grounds: WASP-107b and WASP-52b (spots), TrES-4b (published masses differ by a factor 1.85, and the
+  mass is fixed), WASP-17b (it needs H-, which the model no longer has), DS Tuc Ab (below the mass cut), KELT-7b
+  (above the temperature cut), HAT-P-14b (above the mass cut).
+- TOI-1130b stays in: 19.8 Earth masses (0.062 MJ) passes the 0.05 MJ floor, as HAT-P-26b (18.6) does.
+- HAT-P-18b is out by the spot rule (unocculted spots at 5.8 sigma on NIRISS); WASP-52b at 3.8 sigma on G395H.
+- Archive search: 804 transiting planets against the cuts (`methods/sample_check/`), with the near misses and the
+  planets that passed but were not added.
+
+## Data
+
+The maintainer decided:
+
+- In-house reductions with Eureka! at R100, the BOWIE-ALIGN recipe (Ahrer et al. 2026), of every public NIRSpec
+  (G395H, G395M, PRISM) and NIRCam grism transit. NIRISS SOSS and MIRI LRS keep their published spectra. The four
+  BOWIE-ALIGN Eureka! files (HAT-P-30b, NGTS-2b, WASP-15b, WASP-94Ab G395H) are used as they are.
+- Each visit and detector is its own offset group (+-600 ppm, integrated out); the bluest group is the reference.
+- Orbit: a/R* and inclination fitted from our own white-light curves, one orbit shared by all visits of a planet;
+  mid-transit time per visit.
+- Errors: each spectroscopic light curve's own fitted error multiplier (the pipeline's errors count photon noise only;
+  real light curves are about 1.3x noisier). No inflation in the retrieval.
+- No starspot correction of any kind. HD 189733b's F322W2 starspot crossing is masked in time, as Fu et al. 2024 and
+  Zhang et al. 2025 did: a light-curve cleaning step, not a spot model.
+- Bins: G395H on the published R100 edges of the HAT-P-30b files; G395M, PRISM and NIRCam at constant R 100, native
+  bins where the resolution is below 100. Limb darkening fixed from 3D stellar models. A bin less than half covered is
+  dropped; a single bin more than 5 sigma from its six neighbours' median is dropped and listed.
+- Pass bar before an in-house spectrum replaces the published one, after one constant offset per group: median
+  |difference| under 0.5 sigma, under 5 % of bins beyond 2 sigma, error ratio 0.7-1.4. HD 189733b is compared with
+  Zhang et al. 2025's uncorrected spectrum. A failure stops that planet with a loud error.
+- A replaced published file moves to `superseded_published/` in its data folder; no spec names one.
+- Where two modes overlap, the one with smaller errors over the overlap is kept and the other cut at the handoff
+  (keeping both was rejected: mode-to-mode offsets can depend on wavelength). Every fit starts at 1.02 um (a 1.6 um
+  edge would lose the 1.15 and 1.4 um water bands and the haze slope).
+- Resolution: in-house modes at R100, published modes as published, as Dubey et al. 2026. Rebinning published spectra
+  to R100 was rejected (BOWIE-ALIGN reach R100 from raw data; Davey et al. 2025 find cloudy spectra lose information
+  when binned). A common grid is for plots only.
+- System numbers: host from the Exoplanet Archive composite table; planet mass and a/R* from the single most precise
+  Archive measurement.
+- The HAT-P-30b check [M, `reductions/HAT-P-30b_checks/`]: with the fitted error multiplier (1.29 / 1.33 on NRS1 /
+  NRS2) the bins agree with the published ones to 0.25 / 0.32 sigma; an injection is recovered unbiased. A common +12
+  ppm comes from the white-light orbit (1 sigma of its errors) and goes into the free radius. Two bins that moved under
+  a newer pipeline were one hot pixel per detector, flagged by the current reference files (CRDS pmap 1535).
+
+## Model
+
+Same for every planet.
+
+| Parameter | Prior | Basis |
+| --- | --- | --- |
+| Metallicity | 0.1-300x solar, log-uniform about 10x | maintainer; room for the Neptune-mass planets |
+| C/O | 0.025-0.70, uniform in C/O | maintainer; the shape of Ahrer et al. 2026 |
+| S/O | x0.01-100 solar, log-uniform | the science target |
+| Kzz, constant | 1e7-1e12 cm^2/s, log-uniform | maintainer |
+| Guillot Tirr | 0.4-1.4 x sqrt(2) Teq | kept wide: 1D limb fits run cooler than Teq; no reweight |
+| Guillot log10 kappa_IR | -4 to 1 cm^2/g | maintainer; -4 is Line et al. 2013's floor |
+| Guillot log10 gamma | -3 to log10 2 | mild inversions allowed |
+| Guillot Tint | 200-700 K | floor of Welbanks et al. 2024's grid; top Thorngren et al. 2019 |
+| Radius at 1 mbar | +-20 % | as Ahrer et al. 2026 |
+| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | every planet |
+| Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 um, width 0.5 | planets with MIRI only |
+| Offsets | +-600 ppm per group, integrated out | measured JWST offsets reach 282-482 ppm |
+| Mass | fixed | maintainer |
+
+- Chemistry: VULCAN 3 with the 2025 SNCHO network, 100 bar to 1e-8 bar, rtol 0.2, 10000-step cap; RT over 100
+  layers from 10 bar to 1e-8 bar, correlated-k on ExoMolOP tables plus a HITRAN-built CS2 table.
+- Host UV (the maintainer decided): the host's own MUSCLES spectrum, else the MUSCLES star nearest in Teff, scaled to
+  sigma Teff^4 with a blackbody tail. The papers' composites (Tsai et al. 2023 for WASP-39, Moses et al. 2011 for
+  HD 189733) are not used: they are proxies too (Moses et al. 2011 is eps Eri's UV with solar/10 above).
+- Clouds (the maintainer decided): the power law on every planet; a planet with MIRI in its fit also gets one Mie
+  condensate (`powerlaw_mie`), the material its MIRI paper reports, else MgSiO3 (WASP-39b and HAT-P-12b MgSiO3,
+  HD 209458b Mg2SiO4). Reason: cloud freedom moves S/O; on WASP-39b the cloud law alone (a deck against the power
+  law) moved S/O from x0.17 to x2.70 [M, vulcan-retrieval notes "Runs"]; this matches Dubey et al. 2026's practice.
+- Geometry: one 83 deg terminator column (f_diurnal 1.0) for every planet, a stated limitation (see "Limitations").
+- No H-: removed from the model; below about 1800 K it is far too rare to matter [E, Saha].
+- T-P: Guillot, because Kzz is read where the chemistry freezes out. A profile outside the opacity tables is
+  rejected, never clipped; 47-73 % of prior draws survive [M], and each report gives the fraction.
+- Chemistry bottom 100 bar with Tint at least 200 K: a 10 bar bottom moved the spectrum by up to 583 ppm (WASP-39b);
+  at Tint 300 K and above a 1000-bar bottom changes it by at most 10 ppm, at 100 K by up to 388 ppm [M]. The cold
+  corner (Tint 200 K, lowest kappa, strong mixing) is accepted as somewhat wrong (the maintainer: the upper atmosphere
+  matters more).
+- Sulfur chemistry: the 2025 SNCHO network includes the H2CS (CH2S) mechanism that makes CS2 [M, the network file's
+  header and rows], which answers the decisions log's question on cool methane-bearing planets.
+- High C/O: an unphysical chemistry start is rejected and counted, never silently wrong; the corrected start cuts these
+  failures to 1.7-5 % [M].
+
+## Sampler and warm starts
+
+- nautilus, 1000 live points (nautilus's default is 2000): on a known-answer test a separate peak narrower than about
+  1 % of a prior's width is missed at 1000, 2000 and 3000 live points alike, so more live points buy nothing [M, 40
+  runs]. Stated as a limitation. No repeat seeds.
+- Warm starts: each solve continues from the nearest certified column, so the likelihood can depend on the order.
+  Two certified steady states, 39-69 ppm apart, appeared in 4 of 41 WASP-39b exploration draws [M].
+- The end-of-run cold re-check (about 200 weighted rows re-solved cold; warns above 0.1 sigma) stays on every run: it
+  is the only per-planet evidence against a start bias, and it cost 2.2 % of HD 189733b's wall time [M, 1187 s of
+  14.4 h]. It warns loudly rather than aborts, because the check itself scatters by about 0.07 sigma (WASP-107b
+  rechecks); there is no campaign-wide launch gate (Codex's review; the maintainer had asked whether it could go).
+  HD 189733b: 197 of 200 certified cold, worst shift 0.009 sigma [M].
+
+## Starspots
+
+- No starspot term and no cloud fraction in any fit (the maintainer): the free offsets absorb the grey part of any
+  unocculted-spot signal. No JWST population study fits one (Dubey et al. 2026; Ahrer et al. 2026) [M, the papers].
+- A planet is dropped if its own JWST paper prefers an unocculted-spot solution at about 3 sigma or more on the data
+  we fit: WASP-107b (5.2 sigma, unverified) and WASP-52b (ln B 5.7) are out.
+- The recheck of the 14 [M, `checks/starspots/results.csv`; each paper's own passage on stellar contamination read
+  in full text, or two term sweeps of the full text finding none]: no paper prefers unocculted spots at 3 sigma or more
+  on the data we fit, so none is dropped. WASP-107b's 5.2 sigma is confirmed (delta ln Z 11.62, NIRISS only,
+  arXiv:2505.20588). Tested and passing: HAT-P-26b (ln B 0.28), HAT-P-30b (Bayes factor 1.65), WASP-94Ab (TESS bound,
+  6 ppm or less), Kepler-12b (ln B -1.6 on the two-visit mean; spots varying between visits ln B 2.2-3.3, about
+  2.6-3.1 sigma, against varying clouds at 5.7-6.5), WASP-96b (no number; 5 % spots at 3900 K "cannot be ruled
+  out"). Not tested by their papers: WASP-39b, TOI-1130b, NGTS-2b, WASP-15b, WASP-127b, HD 209458b, HAT-P-12b
+  (unocculted untested; an occulted spot in the NIRISS light curve is preferred at delta ln Z 8.85), WASP-166b (argued
+  only). The maintainer keeps HAT-P-12b and TOI-1130b with no extra analysis.
+- The residual a spot leaves after one free constant per group [E, PHOENIX, spots only, Rackham et al. 2019 mean
+  coverage for the spectral type, then twice it; an upper bound, since the free cloud slope can absorb a smooth
+  signal; `checks/starspots/tls_residual.py`]: chi-square at most 7.4 over 180 bins (WASP-39b) at the mean coverage on
+  every planet but HD 189733b, and the SO2 band moves under half its band error everywhere (at most -17 ppm against
+  57 ppm, HAT-P-12b). At twice the coverage WASP-39b and HAT-P-12b reach chi-square 30 and 16, nearly all on NIRISS
+  as a slope.
+- HD 189733b is the exception: at the mean coverage chi-square 42 over 139 bins, and the H2S band moves -20 ppm
+  against a 6 ppm band error, a slope across F322W2. Its paper applied a fixed spot correction (Fu et al. 2024: 1 %
+  and 2.7 % dimming, 4250 K spots) rather than fitting one, which the rule's wording does not cover. The maintainer keeps
+  it: the crossing masked, the -20 ppm H2S leak stated, and its S/O flagged as the most spot-exposed in the sample.
+- Methods wording (proposed): "We fit no stellar-contamination term; a planet is excluded when its own JWST analysis
+  prefers unocculted spots or faculae at 3 sigma or more on the data we fit (WASP-107b, WASP-52b). For the remaining
+  hosts, a spot signal at the Rackham et al. (2019) coverage for the spectral type, computed with PHOENIX spectra and
+  one free constant per instrument group, shifts the 4.0-4.1 um SO2 band by under half its band-mean error."
+
+## Checks
+
+- HD 189733b, interim data [M, vulcan-retrieval notes "Runs"]: S/H 35.2 [23.4, 55.4] x solar; S/O tracks Tirr
+  (correlation 0.80; S/O 5.4x in the coolest Tirr quarter, 13x in the hottest); the sulfur signal is H2S (175 ppm,
+  5.7 sigma at 3.78 um, when left out), then SO2 (52 ppm, 2.0 sigma).
+- Host UV on HD 189733b [M, `checks/uv_sensitivity/`]: 48 weighted rows re-solved with the Moses et al. 2011 file;
+  reweighted, s_o moves -0.03 sigma, lnKzz +0.14, Tirr -0.07; the binned depth by at most 0.36 sigma. Extended to 200
+  rows (running; same seed-0 draw, the first 48 identical).
+- S/O contrast at one state per planet (three cold solves at S/O 0.1x, 1x, 10x) [M, `checks/so_recovery/`]: tried
+  and not adopted. The chi-square between them depends strongly on the state (WASP-39b 0.1x against 1x: 16.4 at one
+  state, 2.6 at another), and HAT-P-26b, Kepler-12b and WASP-127b did not certify at the prior midpoint. The
+  maintainer dropped it as a gate; S/O is classed after the runs.
+- Opacity: CS2 is on daw and the NAS [M, md5 equal]. The leave-one-out absorber screen, the RT test to 12 um and the
+  injection tests are open (todo).
+
+## Reporting
+
+- Per planet: metallicity, C/O, S/O, Kzz, S/H beside S/O, the S/O-Tirr correlation, the cold re-check numbers, chi-
+  square per instrument. On the MIRI planets, s_o against log10X_mie from the posterior.
+- S/O is classed measured, limit or unconstrained by how far its posterior narrows from the prior, defined in the
+  paper (the maintainer: not fixed ahead).
+- The numbers describe the photospheric gas; oxygen locked in deeper clouds is not counted. Population claims apply
+  to this selected sample. No spin-orbit comparison (the maintainer dropped it: among the hot hosts it is confounded
+  with the UV proxy).
+
+## Limitations (state in the paper)
+
+- One 1D 83 deg limb: dayside geometry moves the SO2 band by -122 ppm (3.8 sigma), two limbs at +-150 K by -98 ppm
+  (3.7 sigma) on WASP-39b [M, fixed-parameter checks].
+- Teq-matched UV proxies ignore activity: HD 189733's (HAT-P-26) is 0.15-0.26x the published flux below 200 nm;
+  WASP-39's (TOI-193) 2.4x at 10-121 nm and about 0.65x at Lyman alpha and 122-200 nm [M].
+- HSO has no line list anywhere (it reached 2.4e-4 on WASP-39b in a withdrawn fit).
+- CS2's table is built from 296 K HITRAN lines, a lower bound at 800-2000 K; the report's 1e-4 unmodelled-VMR check is
+  too loose for CS2 (1e-5 adds about 420 ppm at 4.5-4.7 um [M, vulcan-forward]).
+- Room-temperature UV cross sections; solar, not host, element ratios; a diagonal likelihood; the fixed mass (+1 sigma
+  moved CO2 by 3.9 sigma on WASP-39b).
+- The four planets above 1500 K (HAT-P-30b, NGTS-2b, WASP-15b, WASP-94Ab): S/O may be a limit only.
+- HD 189733b's spot leak: up to -20 ppm on the H2S band at a typical spot coverage [E].
+- Planets whose papers never tested for spots (WASP-39b, TOI-1130b, NGTS-2b, WASP-15b, WASP-127b, HD 209458b,
+  HAT-P-12b), bounded by the residual above.
+- A separate posterior peak narrower than about 1 % of a prior's width can be missed.
+
+## The decisions log (10 Dec) and what became of it
+
+The log (`methods/drafts/decisions_log_2026-12-10.md`) planned 18 planets with a fitted spot term, metallicity to
+1000x, Tint 100-550 K, a 10 bar to 1e-9 bar chemistry grid and Mie on five MIRI planets. This file replaces it. Its
+rules that still hold are under "Data" and "Model" (reductions, R100, overlaps, blue edge, system numbers, offsets,
+UV, occulted crossings). What changed, and its nine open questions:
+
+- Sample: 18 planets became 16, then 14 (HAT-P-1b and WASP-80b not built; WASP-107b and WASP-52b out by the spot
+  rule; TrES-4b out on mass; WASP-17b out with H-), and now heads for about 20 (todo).
+- A fitted unocculted-spot term on every planet: replaced by no spot term and the spot rule (the maintainer).
+- Metallicity to 1000x: now 300x. Tint 100-550 K: now 200-700 K. 10 bar bottom: now 100 bar.
+- Mie on five MIRI planets: three remain (WASP-107b and WASP-17b left the sample).
+- Population trend by reweighting each posterior over its sampling prior: kept (see "Reporting").
+- Injection tests on WASP-39b and one G395H-only planet: now three truths on WASP-39b (todo).
+- Q1 Mie material: the MIRI paper's, else MgSiO3. Q2 CH2S chemistry: in the 2025 network (see "Model"); WASP-80b's
+  CS2 now has a table and it is back among the candidates. Q3 spot fraction across visits: moot, no spot term. Q4
+  published NIRISS and MIRI geometry: they keep their authors' reductions; each visit and detector has its own offset.
+  Q5 H-: removed from the model. Q6 C/O range: 0.025-0.70, uniform, with failed starts counted. Q7 Guillot priors:
+  the table under "Model". Q8 offset reference: the bluest group. Q9 GJ 3470b: out (0.044 MJ, below the 0.05 MJ cut,
+  and an M-dwarf host under 4000 K [M, `methods/sample_check/near_miss.txt`]).
+
+## The referee review (10 Dec) and what became of it
+
+The review (`methods/drafts/referee_review_2026-12-10.txt`) made 17 points on the methodology of that day.
+
+1. C/O-edge start failures bias C/O and Kzz: fixed. The corrected start cuts failures on 100 bar columns to 1.7-5 %
+   [M]; a fallback restart from equilibrium was tried and dropped (it rescued 2 of 11 and made the likelihood depend
+   on the route). The note in `methods/drafts/photochemistry_initialization_note.md` proposed that fallback.
+2. HD 189733b's spot-corrected spectrum: the in-house reduction applies no correction, masks the spot crossing, and is
+   checked against Zhang et al. 2025's uncorrected spectrum; after the offsets a spot leaves chi-square 28 over 139
+   bins [E].
+3. Activity-blind UV proxies: the rule stays (nearest Teff); the size is a stated limitation, and the HD 189733b
+   re-solve moved s_o by -0.03 sigma (48 rows; 200 running).
+4. Dropping WASP-17b for sampling: it was dropped instead because H- left the model.
+5. 1000 live points provisional: the known-answer test (40 runs) shows more live points do not find narrower peaks;
+   the limit is stated; no repeat seeds (the maintainer).
+6. Selection on coverage and activity: claims apply to this sample only; the planets whose papers never tested for
+   spots are named.
+7. No numerical-accuracy threshold: every likelihood entry is VULCAN-certified at the stated rtol and cap, and every
+   run re-solves about 200 posterior rows cold at its end.
+8. Profiles outside the opacity tables: rejected, never clipped; each report gives the surviving prior fraction
+   (47-73 % [M]).
+9. The 10 bar boundary: the bottom moved to 100 bar; the cold corner is accepted.
+10. No two-limb injection: not adopted; one 1D limb is a stated limitation (two limbs at +-150 K move SO2 by -98 ppm).
+11. CS2 completeness and broadening: a stated limitation (296 K lines, a lower bound at 800-2000 K; air broadening).
+12. Condensate oxygen: the numbers describe the photospheric gas; stated.
+13. Single-bin clipping: kept as a rule (a bin more than 5 sigma from its six neighbours' median is dropped and
+    listed); it removed two bins, both WASP-17b's, now out of the sample.
+14. Variance contraction: named so, and read with the weight near each prior edge.
+15. Chi-square calibration: reported as descriptive only, with the offsets counted as fitted freedom.
+16. Citations: Ahrer et al. 2026 support the uniform C/O shape, not our edges (stated); WASP-69b's NIRCam visits are
+    eclipses (stated); the HITRAN version in Triantafillides et al. 2026 is unverified.
+17. Counts and coordinates: the sample counts are stated per stage.
+
+## The other reviews and what became of them
+
+- Gemini review of four decisions (10 Dec, `methods/drafts/methodology_review_gemini_2026-12-10.md`): starspots
+  (it rejected keeping WASP-107b on a single-bin residual: WASP-107b is now out by the spot rule); H- (it agreed with
+  a temperature gate: H- has since left the model); C/O uniform from 0.025 (agreed; its caveat on the sub-unity upper
+  edge is the stated 0.70 edge); the Guillot infrared-opacity range (agreed; rejected profiles are reported as the
+  surviving prior fraction).
+- Codex methodology review (13 Dec, `methods/drafts/methodology_review_codex_2026-12-13.md`) and sample ranking
+  (13 Dec, `methods/drafts/sample_ranking_codex_2026-12-13.md`): adopted as recorded under "Sample" and "Checks".
+- Earlier versions of the methodology and summary (11 Dec) are kept beside the 13 Dec versions.
+
+## Decided, not reopened
+
+Fixed mass; no error inflation in the retrieval; no spot term or cloud fraction; Guillot profile; the 2025 SNCHO
+network; 100 RT layers, 10 bar to 1e-8 bar; count_max 10000, rtol 0.2; warm starts; Kepler-12b on diagonal errors;
+offsets +-600 ppm; the wide Tirr prior; the host-UV and cloud rules above; one 83 deg column.
+
+## Not adopted
+
+- A per-planet S/O contrast gate before the runs (state-dependent; see "Checks").
+- A reweight to a narrower Tirr prior.
+- A spin-orbit comparison.
+- RT-ladder reruns per planet (the existing ladders pass their criterion), repeat seeds, a second HD 189733b fit on
+  Zhang et al. 2025's spectrum, Mie on/off runs, wider absorber-screen states and a cold-corner test (the maintainer).
+- The papers' composite UV spectra; Mie in place of the power law.
