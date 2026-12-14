@@ -1,0 +1,147 @@
+# Settings of the in-house reductions (Eureka! 1.4, jwst 2.0.1, CRDS pmap 1535)
+
+The tables below are the HAT-P-30b known-answer reduction; the survey targets (`queue.sh`) use the same
+settings for G395H with the changes in "Survey reductions" at the end, which also holds the G395M table.
+
+Paths in this file: a bare file name is in this folder; other paths start at the paper folder's root.
+
+Source key: R = `records/reduction_recipe_notes/recipe.md` (BOWIE-ALIGN HAT-P-30b paper, section 3.1),
+D = Eureka! demo template default
+(the template in `templates/` is the Eureka! demo file with only the listed keys changed),
+C = my choice where recipe.md and the demo give no value, P = per-target table (`targets.toml`).
+
+## Stage 1 (per detector, start from uncal)
+
+| Setting | Value | Source |
+|---|---|---|
+| jump_rejection_threshold | 10.0 | R "increase the jump_rejection_threshold to 10.0 sigma" |
+| bias_correction / bias_group / bias_smooth_length | smooth / 1 / 30 | R "group 1, smooth, window length of 30 pixels" (Eureka! applies it across integrations) |
+| grouplevel_bg, bg_deg | True, 0 | R "group-level column-by-column background subtraction"; zero-order from sibling BOWIE-ALIGN papers |
+| p3thresh, bg_method | 3, median | R "outlier rejection threshold of 3x median" |
+| masktrace, expand_mask | True, 10 | R "mask the trace using 10 pixels around the central trace" |
+| window_len | 11 | D |
+| ignore_low | 600 (NRS1), none (NRS2) | D for NRS1; C for NRS2 (trace starts at column 0) |
+| maximum_cores | 32 | machine limit |
+| everything else (saturation, refpix, linearity, dark, ramp fit OLS_C, gain scale) | | D |
+| jwst and CRDS | jwst 2.0.1, context pmap 1535 (current at run time) | installed environment; the paper used jwst 1.12.2, pmap 1253 |
+
+## Stage 2
+
+| Setting | Value | Source |
+|---|---|---|
+| skip_photom | True | R "we skip the photom_step" |
+| skip_flat_field, skip_wavecorr, skip_extract_1d | True | D (recipe.md: flat field unstated) |
+
+## Stage 3
+
+| Setting | Value | Source |
+|---|---|---|
+| Extraction | optimal (Horne), curvature correct | R, D |
+| spec_hw | 4 | R "aperture half-width of 4 pixels" |
+| bg_hw | 8 (NRS1), 10 (NRS2) | R "excluding the 8/10 pixel area ... NRS1/NRS2" |
+| bg_deg | 0 | R "constant column-by-column" |
+| bg_thresh, p3thresh | [5,5], 5 | R "5-sigma threshold ... along both the time and spatial axes" |
+| bg_method | median | C (R says "5-sigma"; demo is mean; sibling papers say "x median") |
+| xwindow | [600, 2044] NRS1, [5, 2044] NRS2 | C (TrES-4b paper: [600,2040], [5,2040]; 2044 skips the last 4 reference columns) |
+| ywindow | [0, 32] both | C (full subarray; the trace crosses 10 rows on NRS1 and 17 on NRS2, so a narrower window leaves no background after straightening) |
+| src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 13, 10, 60, False | D |
+
+## Stage 4
+
+| Setting | Value | Source |
+|---|---|---|
+| Bins | the 30 (NRS1) and 31 (NRS2) published R=100 bin edges, via `wave_input` | task; recipe.md gap 3 |
+| White-light band | 2.763-3.724 um (NRS1), 3.824-5.205 um (NRS2) = extreme published bin edges | C (recipe.md gap 9) |
+| clip_binned, sigma, box_width | True, 5, 25 | R "outliers >5 sigma on the rolling median (25 pixels)" |
+| maxiters, boundary, fill_value | 5, fill, mask | D |
+| mad_sigma, mad_box_width | 15, 20 | R "mask columns where the count is >15 sigma from a rolling mean of 20 pixels"; Eureka! 1.4 does this with a MAD test on a rolling median (nearest setting, not identical) |
+| Limb darkening | ExoTiC-LD, Stagger 3D grid, quadratic | R |
+| Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
+| minmu | 0.2 | D (template value; Eureka! code default is 0.1) |
+| ExoTiC-LD grid point | nearest grid point (Teff 6500, logg 4.5, [M/H] 0.0) | ExoTiC-LD default `nearest` |
+
+## Stage 5
+
+| Setting | Value | Source |
+|---|---|---|
+| Fit | emcee, `lsq_first True`, batman_tr + polynomial | R |
+| Systematics | c0 (offset) + c1 (slope in time), uniform priors [0.9,1.1] and [-0.1,0.1] | R for form; C for prior bounds |
+| White-light free | rp, t0, a/R*, inc, c0, c1 | R |
+| Fixed | period 2.8106 d, e = 0, omega = 90 deg | R |
+| Spectroscopic | a/R*, inc, t0 fixed to that detector's white-light median (`white_fixed`); rp, c0, c1 free | R |
+| Limb darkening | both u1, u2 fixed to the Stage 4 values per bin | R |
+| Error term | none (no scatter_mult) in the HAT-P-30b run | R "three free parameters"; the survey adds one (see "Survey reductions") |
+| Priors on white-fit parameters | uniform: rp [0,0.5], a/R* [3,12], inc [70,90], t0 +-0.05 d around the predicted transit | C |
+| Starting values | pscomppars: P, T0, a/R*, inc, Rp/Rs | P |
+| Walkers, steps, burn-in | 50, 3000, 1000, for white and spectroscopic fits | R for white; C for spectroscopic (recipe.md gap 7) |
+| ncpu (emcee) | 1 | C (a 32-process pool ran at the same speed, about 30 steps/s) |
+
+## Wall time and disk
+
+Two detectors, CPUs 24-55. Stage 1 and 2 are the jwst pipeline with 32 worker processes. Stage 5 of the two
+detectors ran at the same time (one process each). Disk is the size of the target folder, sampled every 20 s
+(the stage-end value is in `HAT-P-30b/stage_log.jsonl`); it includes the 5.9 GB of uncal files. Not in it: CRDS cache
+168 MB (/scratch), ExoTiC-LD data 17 MB.
+
+| Stage | NRS1 wall | NRS2 wall | Peak disk (target folder) |
+|---|---|---|---|
+| Download (6.3 GB, MAST) | about 12 min (13:58-14:06) | | 6.3 GB |
+| 1 | 9.7 min | 8.7 min | 10.0 GB (NRS2) |
+| 2 | 0.3 min | 0.3 min | 11.2 GB |
+| 3 | 0.7 min | 0.9 min | 11.3 GB |
+| 4 | 0.6 min | 0.5 min | 11.5 GB |
+| 5 (white + 30 or 31 bins) | 66 min | 67 min | 11.8 GB (overall peak) |
+
+One NRS1 Stage 5 start with a 32-process pool was stopped after 6 channels (about 17 min) and restarted with one
+process. Its log is `HAT-P-30b/run_nrs1_s5_pool32_aborted.log`.
+
+## Survey reductions (queue.sh, phase 1)
+
+Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, for G395H and G395M alike:
+
+| Setting | Value | Source |
+|---|---|---|
+| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-127b 2437/1, WASP-96b 4082/1 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only) | M; `manifest.csv` holds the phase check and the visits refused |
+| System and stellar parameters | pscomppars (P, T0, a/R*, i, Rp/R*, Teff, log g, [Fe/H]); T14 from the archive pl_trandur | P |
+| CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
+| Error term | `scatter_mult` free per light curve, uniform [0.01, 10], start 1.0, in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |
+| Orbit | each detector fitted alone, as BOWIE-ALIGN: Eureka!'s own white-light fit (`white_fixed` on t0, a/R*, i) on the Stage 4 science light curve, run by `white_fit.py` with every channel skipped; Rp/R*, c0, c1, scatter_mult free; LD fixed to the Stage 4 white values; `lsq_first`, then emcee 50 walkers, 3000 steps, 1000 burn-in | M (per detector, per visit); R (fit and chain) |
+| Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 12.1; largest on the seven visits with no reported event: 6.2). The width does not see every event: the listed WASP-39b event scores 3.3 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 10 stops the target (WASP-39b with its step fitted: 3.4 and 3.9; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`records/reduction_recipe_notes/reviews/driver_review.md`). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
+| Tilt events in spectroscopic fits | `run_myfuncs [batman_tr,polynomial,step]`, `steptimeN` fixed at the first listed integration, `stepN` free per channel, uniform +-0.1, the same integrations removed | M |
+| Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
+| Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
+| t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
+| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chain at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: about 30 for white-light fits, 37-45 for channels). `compare.py` applies the chain floor to every channel | C |
+| Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet | M |
+| Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
+| Pass-bar grid | Stage 4-5 run a second time on the published spectrum's own bin edges; bins less than half covered are dropped | C (exact bin match) |
+| Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the residual's slope against wavelength is reported. A failed group makes compare.py exit non-zero, so the target is marked failed, not done | M |
+| Stage 5 parallel | channels dealt round-robin to 32 single-CPU processes (CPUs 24-55), each a Eureka! run with `skip_channels`, numpy seed 1000 + process | C |
+| Clean-up | uncal, Stage 1 and Stage 2 output deleted once Stage 3 of every detector succeeded | M |
+| Resume at Stage 4 | only when the newest Stage 3 run of every detector holds the `STAGE3_COMPLETE` file reduce.py writes when Stage 3 finishes; Stage 4 also refuses a newest Stage 3 run without it. Earlier Stage 4-5, orbit and compare products move to `superseded_<time>/`; a failed move fails the target. Stage 5 refuses to run over an existing Stage 5 folder, and compare.py refuses Stage 5 files older than orbit.json | C |
+
+### G395M (NRS1 only)
+
+Detector columns from the jwst 2.0.1 WCS of 1281 obs 2: the S1600A1 box starts at column 750 (2.85 um);
+2.88 um falls on column 766 and 5.17 um on column 2040.
+
+| Setting | Value | Source |
+|---|---|---|
+| Stage 1: jump threshold, bias (smooth, group 1, 30), group-level background (deg 0, median, 3 sigma), trace mask 10 px | as G395H | R |
+| Stage 1: ignore_low | 766 (first column with light) | C |
+| Stage 1: window_len, ramp fit and other steps | as G395H | D |
+| Stage 2: skip_photom | True | R |
+| Stage 2: skip_flat_field, skip_wavecorr | True | D |
+| Stage 3: optimal extraction, curvature correct, spec_hw 4, bg_deg 0, bg_thresh [5,5], p3thresh 5 | as G395H | R |
+| Stage 3: bg_hw | 8 (the G395H NRS1 value) | C |
+| Stage 3: xwindow | [766, 2044] | C |
+| Stage 3: ywindow | [0, 32] | C (as G395H) |
+| Stage 3: bg_method median; src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh | as G395H | C; D |
+| Stage 4: bins | constant R = 100, 2.88-5.144 um, 58 bins | M, C (range) |
+| Stage 4: white-light band | 2.88-5.144 um (the grid's outer edges) | C |
+| Stage 4: clip_binned 5 sigma, box 25; mad_sigma 15, box 20 | as G395H | R |
+| Stage 4: LD | ExoTiC-LD Stagger quadratic, minmu 0.2, mode JWST_NIRSpec_G395M | R; D (minmu) |
+| Stage 5 | as G395H (above) | R, M, C |
+
+C choices for G395M: ignore_low 766, bg_hw 8, xwindow [766, 2044], ywindow [0, 32], bg_method median, the
+2.88-5.144 um range of the R = 100 grid, the white-light band.

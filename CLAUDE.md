@@ -10,45 +10,53 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 - `methods.md`: the record of every decision and its reason, and the state of the work. Read "Current state"
   first, then only the section a task needs. A changed decision or a new result goes there in the same commit.
 - `todo.md`: open work and the decisions waiting for the maintainer. Local, not in git.
-- `reductions/RECIPE_USED.md`: every reduction setting with its source. It must match `reductions/driver/`.
+- `code/reduction_pipeline/RECIPE_USED.md`: every reduction setting with its source. It must match the code beside
+  it.
 
 A result or decision is written for public reading: no personal names except cited authors, no machine paths
 outside this workspace, no chat quotes.
 
 ## Where things are
 
+Three top folders: `code/` is what runs, `data/` is spectra and reduction products, `records/` is how each choice
+was made (a script beside the table or log it wrote).
+
 | Path | What it is |
 | --- | --- |
-| `reductions/driver/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files) |
-| `reductions/tests/` | pytest tests of the driver |
-| `reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
-| `reductions/queue/` | The run's log and markers |
-| `reductions/recipe_notes/` | Sources behind the recipe: paper notes, outside reviews, public control files, the driver check |
-| `reductions/<Planet>_checks/`, `reductions/audit/`, `reductions/ephem_check/` | Checks of single reductions |
-| `specs/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval) |
-| `spectra/published/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
-| `planets/selection/`, `planets/parameters/`, `planets/papers/` | The sample search, the system and stellar numbers, the saved papers |
-| `checks/` | Checks of the retrieval method (grid, model, opacity, sampler, spots, starts) |
+| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `RECIPE_USED.md`, `tests/` (pytest) |
+| `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval) |
+| `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
+| `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
+| `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
+| `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
+| `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the saved papers |
+| `records/reduction_recipe_notes/` | Sources behind the recipe: paper notes, outside reviews, public control files, the driver check |
+| `records/reduction_checks/` | Checks of single reductions (`<Planet>_checks/`, `audit/`, `ephem_check/`) |
+| `records/retrieval_method_checks/` | Checks of the retrieval method (grid, model, opacity, sampler, spots, starts) |
 | `scratch/` | Throwaway work, not in git. Nothing tracked imports from it |
+
+Logs, saved control files and JSON results written before this layout name the old one (`reductions/`,
+`spectra/published/`, `planets/`, `specs/`, `checks/`). They are records and are left as written. vulcan-retrieval's
+`scratch/` holds links into this folder under the old short names.
 
 ## Reductions
 
 - Python: `/home/imalsky/VULCAN_Project/.eureka-env/bin/python` (Eureka! 1.4, jwst 2.0.1). Run it with `-E -s`.
-- Tests: from `reductions/`, `MPLBACKEND=Agg taskset -c 8-11 <python> -m pytest -q -p no:cacheprovider`.
+- Tests: from `code/reduction_pipeline/`, `MPLBACKEND=Agg taskset -c 8-11 <python> -m pytest -q -p no:cacheprovider`.
 - The run is the user unit `reductions`:
-  `systemd-run --user --collect --unit=reductions --working-directory=<paper>/reductions/driver
-  -E TMPDIR=/home/imalsky/tmp -p StandardOutput=append:<paper>/reductions/queue/unit.log
-  -p StandardError=append:<paper>/reductions/queue/unit.log /bin/bash <paper>/reductions/driver/queue.sh`,
+  `systemd-run --user --collect --unit=reductions --working-directory=<paper>/code/reduction_pipeline
+  -E TMPDIR=/home/imalsky/tmp -p StandardOutput=append:<paper>/data/inhouse_reductions/queue/unit.log
+  -p StandardError=append:<paper>/data/inhouse_reductions/queue/unit.log /bin/bash <paper>/code/reduction_pipeline/queue.sh`,
   with `<paper>` this folder's absolute path. Check it with `systemctl --user is-active reductions`; status
-  lines are in `reductions/queue/queue.log`.
-- Markers in `reductions/queue/markers/`: `.downloaded`, `.claimed` (a lane took it), `.staged` (raw files
+  lines are in `data/inhouse_reductions/queue/queue.log`.
+- Markers in `data/inhouse_reductions/queue/markers/`: `.downloaded`, `.claimed` (a lane took it), `.staged` (raw files
   deleted), `.done`, `.failed`. The queue clears every marker except `.done` at startup. To redo a target, delete
   its markers. A target whose Stage 3 output is kept and marked `STAGE3_COMPLETE` resumes at Stage 4.
-- Never edit a file in `reductions/driver/` while the unit runs: stop the unit first.
+- Never edit a file in `code/reduction_pipeline/` while the unit runs: stop the unit first.
 - The queue uses two lanes, CPUs 8-37 and 38-67, which is the whole CPU allowance on daw. Nothing else heavy runs
   beside it.
 - MAST downloads fail now and then; the queue retries four times. Zenodo refuses this machine: the maintainer
-  downloads a record by hand into `spectra/published/raw/zenodo_<record>/`.
+  downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Diagnose it and bring the evidence to the
   maintainer; never loosen the bar or swap the reference unasked.
 - A change to a reduction setting is a numerics change: its source goes in `RECIPE_USED.md`, it gets one

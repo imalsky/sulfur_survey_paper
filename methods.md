@@ -73,7 +73,7 @@ it can reduce to the base model. Follow published precedent where available. Oth
 - Apply the stellar contamination rule in “Starspots.”
 
 Two mass values are in use. The search applied the cut to the Exoplanet Archive composite value. The fit fixes
-the mass at the single most precise published value in `planets/parameters/mass_most_precise.csv`. For WASP-94Ab,
+the mass at the single most precise published value in `records/planet_parameters/mass_most_precise.csv`. For WASP-94Ab,
 HAT-P-30b, and HAT-P-26b, those values are 0.452, 0.746, and 0.059 MJ, respectively. Their composite values appear
 in the sample table. The 15 planets with a row in that file are inside the cut on both values (0.059-1.15 MJ
 against 0.062-1.13 MJ) [M]. WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b have no row yet.
@@ -99,7 +99,7 @@ The draft record gives the following reasons for the cuts [I, drafts in git hist
 ### Search funnel
 
 The search used the Exoplanet Archive composite table and MAST, the archive that holds JWST data, queried on 10 Dec 2026
-[M, `planets/selection/`].
+[M, `records/planet_selection/`].
 
 | Stage | Count | Record |
 | --- | --- | --- |
@@ -114,13 +114,13 @@ planets. The search scripts do not read the Archive mass-limit flag. The 20 samp
 flag 0 [M, Archive query of 14 Dec 2026].
 
 The catalogue screen counts a visit as a transit when its midpoint is within 0.1 in phase of mid-transit.
-The reduction then verifies the transit from the visit's own light curve (`reductions/manifest.csv`).
+The reduction then verifies the transit from the visit's own light curve (`data/inhouse_reductions/manifest.csv`).
 
 ### The 20 planets
 
 The maintainer made the selection from Codex's ranked table dated 13 Dec. The first 13 planets below were kept from
 the 14 that already had specs. The last seven were added. The values are the Archive composite values used by the
-search [M, `planets/selection/candidates.csv`].
+search [M, `records/planet_selection/candidates.csv`].
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) |
 | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ search [M, `planets/selection/candidates.csv`].
 ### Planets that could still be added
 
 The values below are Archive composites. Public visits and catalogue phases are from
-`planets/selection/candidates.csv` [M]. Each candidate would add one or two visits to reduce.
+`records/planet_selection/candidates.csv` [M]. Each candidate would add one or two visits to reduce.
 
 The five reserves pass every cut and rank below the 20. Their order is shown below. The maintainer decided to add
 none for now. The reasons come from the ranked table and have not been checked again
@@ -201,7 +201,7 @@ this to the recommendation.
 
 The following planets miss one cut narrowly and have public data in the required band. Transit status was not
 checked
-[M, `planets/selection/near_miss.txt`].
+[M, `records/planet_selection/near_miss.txt`].
 
 | Cut missed | Planet and value | Mode |
 | --- | --- | --- |
@@ -215,13 +215,13 @@ checked
 | Planet above 2 MJ | NGTS-10b, 2.16 MJ | PRISM |
 
 HAT-P-14b is above the mass cut. GJ 3470b is below the 0.05 MJ floor at 0.044 MJ and has an M-dwarf host below
-4000 K [M, `planets/selection/near_miss.txt`].
+4000 K [M, `records/planet_selection/near_miss.txt`].
 
 ## Data by planet
 
 Every JWST time-series visit of the 20 planets is listed below, with what the survey does with it. Dates and
-identifiers are from MAST [M, `planets/selection/all_jwst_visits.csv`]. The publication status of each visit is
-from the literature check of 14 Dec 2026 [I, `planets/selection/literature_status.md`, which gives the passage
+identifiers are from MAST [M, `records/planet_selection/all_jwst_visits.csv`]. The publication status of each visit is
+from the literature check of 14 Dec 2026 [I, `records/planet_selection/literature_status.md`, which gives the passage
 behind each row]. The survey reduces 26 visits itself; all were public on 14 Dec 2026.
 
 How to read the table:
@@ -321,9 +321,9 @@ Who to write to, most useful first [I, the literature check]:
   covers the ingress and 19 % of the transit, so the visit file flags it `neither`.
 - TOI-1130b. The Archive ephemeris is stale for this system, which has transit timing variations: it puts the
   transit in 3385/2 at phase 0.45. The visit file therefore uses the mid-transit time measured from the 3385/2
-  light curve [M, `reductions/driver/targets.toml`]. Barat et al. 2026 date their two transits of planet b to
+  light curve [M, `code/reduction_pipeline/targets.toml`]. Barat et al. 2026 date their two transits of planet b to
   20 Aug 2024 (G395H) and 24 Aug 2024 (SOSS), which are 3385/2 and 3385/4, one period apart. Visit 3385/1 is a
-  transit of planet c [M, `planets/selection/candidates.csv`, phase per observation]. Visit 3385/3 falls 3.54
+  transit of planet c [M, `records/planet_selection/candidates.csv`, phase per observation]. Visit 3385/3 falls 3.54
   periods of planet b after 3385/4 and 25.00 periods of planet c before 3385/1, so it is taken to be a planet c
   visit [I]. Nobody has published it.
 - HATS-72b 2594/1 has catalogue phase -0.05, which passes the 0.1 screen only because the period is 7.3 d. The
@@ -363,7 +363,7 @@ transmission spectrum of them is in hand (not searched).
 | Catalogue flag `neither` | Kepler-12b | 7849/2 MIRI LRS |
 
 The candidate phase record also identifies WASP-39b 5634/1, HAT-P-26b 1312/104, and HD 189733b 1185/1 and 1274/1
-as eclipses [M, `planets/selection/candidates.csv`, phase per observation].
+as eclipses [M, `records/planet_selection/candidates.csv`, phase per observation].
 
 ## Reduction method
 
@@ -386,7 +386,7 @@ TrES-4b, WASP-94Ab, KELT-7b, and HAT-P-30b. Analyses that combine data sets use 
 Carter, May et al. 2024 for WASP-39b, the GJ 1132b papers, and the WASP-96b paper. The outside recipe review
 recommended a shared orbit. The HAT-P-30b paper tested a simultaneous fit. The spectra shifted by 32 ppm on
 NRS1 and 26 ppm on NRS2, with no shape change. The free offset for each group absorbs those shifts
-[I, `reductions/recipe_notes/recipe.md` and `reductions/recipe_notes/reviews/field_audit_g395.md`,
+[I, `records/reduction_recipe_notes/recipe.md` and `records/reduction_recipe_notes/reviews/field_audit_g395.md`,
 “What the field does with NRS1 and NRS2”].
 
 Fit each visit separately for WASP-39b, Kepler-12b, HD 189733b, HD 209458b, and WASP-80b. The maintainer left
@@ -408,7 +408,7 @@ BOWIE-ALIGN recipe the survey copies; a value on which every BOWIE-ALIGN control
 Eureka! template. A control file is the reducer's last saved state, so the paper's text comes first where the two
 differ. The white-light set of 37 systems is a transit-timing study with no spectroscopic fits, so it is used
 for information only. The files in hand are recorded in
-`reductions/recipe_notes/public_control_files/SOURCE.md`, with the tables `compare_settings.log` and
+`records/reduction_recipe_notes/public_control_files/SOURCE.md`, with the tables `compare_settings.log` and
 `bowie_align_settings.log` [M].
 
 The published BOWIE-ALIGN files are not one recipe [M, `bowie_align_settings.log`]. The two WASP-15b reductions
@@ -421,7 +421,7 @@ least-squares tolerance is 1e-6 (survey: 1e-7), and the priors on Rp/R* and the 
 uniform). The trace mask of Stage 1 is 8 pixels in the files and 10 in the HAT-P-30b paper's text, which the
 survey follows. The wavelength correction was measured on the published WASP-15b Stage 1 images: it moves the
 wavelengths by 0.012 nm at most, 0.02 pixel, against bins 28 to 52 nm wide
-[M, `reductions/recipe_notes/public_control_files/wavecorr_size.log`]. So the survey keeps skipping it. The
+[M, `records/reduction_recipe_notes/public_control_files/wavecorr_size.log`]. So the survey keeps skipping it. The
 other three are kept as they are until the HAT-P-30b paper's own control files (Zenodo 18682265) are in hand.
 
 | Public control files | Status |
@@ -446,7 +446,7 @@ The white-light set includes 16 of the survey's 26 visits.
   in flux. The WASP-39b G395H paper (Alderson et al. 2023) includes a pipeline that locates the event with a
   running median of trace width, fits a constant flux offset after it and removes the first affected integration.
   The survey does the same, as the maintainer asked. The known events are listed in
-  `reductions/driver/targets.toml` with their source: so far WASP-39b 1366/3. That paper says the event affects
+  `code/reduction_pipeline/targets.toml` with their source: so far WASP-39b 1366/3. That paper says the event affects
   about 3 integrations, and its Eureka! fit removes “the three integrations during the tilt event”; it gives no
   integration number. In this reduction the white light curve drops at integration 270, so integrations 270-272
   are removed (271 and 272 are within the noise; the first six reductions removed only 270). The step time is
@@ -454,14 +454,14 @@ The white-light set includes 16 of the survey's 26 visits.
   model. The KELT-7b paper, a BOWIE-ALIGN Eureka! reduction, fits the step time and removes nothing. No
   guide-star tool is used.
   Two screens stop a visit on a step that is not listed, and neither fits anything
-  [M, `reductions/driver/white_fit.py`]. The trace-width screen scores the WASP-39b event 12.1 on NRS1 but only
+  [M, `code/reduction_pipeline/white_fit.py`]. The trace-width screen scores the WASP-39b event 12.1 on NRS1 but only
   3.3 on NRS2, and the largest score on the seven visits with no reported event is 6.2 (TOI-1130b NRS2); its
   limit is 8. So the width alone does not show that a visit has no event. The white-light residual screen
   scored the WASP-39b event 36.8 and 22.7 with the step left out of the model (measured with one integration
   removed). With the step fitted, the largest score left in the visit is 3.5 and
   3.9; its limit is 10. The screens only stop a visit. They do not see the first and last 30 integrations,
   a step under about 800 ppm, or a listed integration that is a few integrations off
-  [M, `reductions/recipe_notes/reviews/driver_review.md`]. No paper uses an automatic rule; Eureka!'s
+  [M, `records/reduction_recipe_notes/reviews/driver_review.md`]. No paper uses an automatic rule; Eureka!'s
   white-light figures of every visit are looked at as well.
 - **Outlier rejection in the extraction.** The maintainer asked that the threshold of the optimal extraction
   (`p7thresh`) be what the papers use. The published files do not agree: both WASP-15b reductions use 60, the
@@ -476,7 +476,7 @@ The white-light set includes 16 of the survey's 26 visits.
   white-light median carries sampling noise of about 0.05 sigma [E]. The paper states the length for the
   white-light fit; using it for the channel fits is this survey's choice. The driver records the ratio for every
   fit and refuses one below 20. emcee's estimate saturates on a short chain: a chain only one autocorrelation
-  time long still scores about 11 [M, `reductions/tests/test_driver.py`]. A white-light fit under 20 stops its
+  time long still scores about 11 [M, `code/reduction_pipeline/tests/test_driver.py`]. A white-light fit under 20 stops its
   visit, and the case goes to the maintainer. The published BOWIE-ALIGN files use 50 walkers and 1000 steps (WASP-15b), 40 and
   2500 (the second WASP-15b reduction) and 450 and 20000 (TrES-4b), so the survey's length is inside the range in
   use.
@@ -496,7 +496,7 @@ The white-light set includes 16 of the survey's 26 visits.
   residuals and state it. Masking in the spectroscopic fits is therefore the survey's choice, taken from that
   paper's broadband fit and from the HD 189733b papers. Bell et al. 2023 report no crossing in the F322W2 visit.
   A crossing is an occulted spot, so it does not trigger the drop rule in “Starspots,” and WASP-80b stays (the
-  maintainer asked; this is the recommendation) [M, `checks/spots/starspots/added_planets_literature.csv`].
+  maintainer asked; this is the recommendation) [M, `records/retrieval_method_checks/spots/starspots/added_planets_literature.csv`].
 - **Wavelength bins.** Use the published R100 edges from the HAT-P-30b files for G395H. Use constant R = 100
   for G395M, PRISM, and NIRCam. Use native bins where the resolution is below 100.
 - **Limb darkening and coverage.** Fix limb darkening from 3D stellar models. Drop any bin that is less than half
@@ -544,8 +544,8 @@ The first six reductions used one orbit shared by the two detectors. The maintai
 the detectors separately. Rerun all six before any is final (`todo.md`).
 
 The driver now does this. It was checked on the kept Stage 4 products of two visits, at the shipped settings,
-and reviewed independently [M, `reductions/recipe_notes/driver_check/result.json`,
-`reductions/recipe_notes/reviews/driver_review.md`].
+and reviewed independently [M, `records/reduction_recipe_notes/driver_check/result.json`,
+`records/reduction_recipe_notes/reviews/driver_review.md`].
 
 - HAT-P-12b (one detector): Eureka!'s white-light fit returns the earlier fit. Mid-transit time, a/R*,
   inclination and Rp/R* agree to 0.04 sigma or better. No bin of the spectrum moves by more than
@@ -564,7 +564,7 @@ and reviewed independently [M, `reductions/recipe_notes/driver_check/result.json
   sigma; error ratios 0.98 and
   1.01).
 
-| Planet | Mode where specified | Initial comparison [M, `reductions/<Planet>/compare.json`] |
+| Planet | Mode where specified | Initial comparison [M, `data/inhouse_reductions/<Planet>/compare.json`] |
 | --- | --- | --- |
 | HAT-P-26b | G395H | Passed. |
 | WASP-39b | G395H | Passed. |
@@ -573,7 +573,7 @@ and reviewed independently [M, `reductions/recipe_notes/driver_check/result.json
 | TOI-1130b | G395H | Failed against the first reference; the cause was found. The maintainer chose the in-house spectrum. |
 | WASP-96b | G395H | Failed against the first reference; the cause was found. The maintainer chose the in-house spectrum. |
 
-**TOI-1130b** [M, `reductions/TOI-1130b_checks/`]. The maintainer chose to compare with the published errors
+**TOI-1130b** [M, `records/reduction_checks/TOI-1130b_checks/`]. The maintainer chose to compare with the published errors
 multiplied by the paper's own inflation. The tabulated errors of Barat et al. 2026 (arXiv:2605.02036) carry no
 inflation. Without our fitted multiplier, our errors are 1.02 times theirs on both detectors. Their retrieval
 has reduced chi-square 1.9 with the tabulated errors and 1.01 with fitted inflation. The corresponding multiplier
@@ -583,7 +583,7 @@ by 1.38, the differences are 0.46 and 0.44 sigma, and the error ratios are 1.01 
 Tests ruled out their common-mode method as the cause (error ratios 1.04 and 1.01) and fitting at native
 resolution before binning (1.04 and 1.02). Their 4 sigma jump threshold and 8-pixel aperture remain untested.
 
-**WASP-96b** [M, `reductions/WASP-96b_checks/`]. The maintainer chose to compare with the paper's own Eureka!
+**WASP-96b** [M, `records/reduction_checks/WASP-96b_checks/`]. The maintainer chose to compare with the paper's own Eureka!
 reduction. The paper (arXiv:2604.05049) used exoTEDRF and Eureka!. The first reference was the exoTEDRF table
 (Zenodo 17065171). The paper's Eureka! spectrum is public only as a vector figure. The survey read the spectrum
 from that figure. The same readback reproduces the exoTEDRF table to 0.0 ppm.
@@ -596,7 +596,7 @@ of a bin apart. The paper's own two reductions also fail the bar against each ot
 Open: our NRS1 and NRS2 depths are 48 and 124 ppm above the exoTEDRF table, respectively. The orbits account for
 -27 ppm. Limb darkening accounts for +14 ppm. The rest is unexplained. The free offset per group absorbs it.
 
-**HAT-P-30b** [M, `reductions/HAT-P-30b_checks/`]. The fitted error multipliers are 1.29 on NRS1 and 1.33 on
+**HAT-P-30b** [M, `records/reduction_checks/HAT-P-30b_checks/`]. The fitted error multipliers are 1.29 on NRS1 and 1.33 on
 NRS2. The bins agree with the published bins to 0.25 and 0.32 sigma, respectively. An injection was recovered
 without bias. A common +12 ppm shift comes from the white-light orbit, at 1 sigma of its errors. The free
 planet radius absorbs it. Two bins shifted under a newer pipeline. Each detector had one hot pixel responsible
@@ -615,7 +615,7 @@ for a shift. The current reference files flag them (CRDS pmap 1535).
 - The driver handles G395H and G395M. PRISM and NIRCam recipes are not written yet.
 - Published reductions exist for Kepler-12b, WASP-80b, HD 189733b, HD 209458b, and WASP-39b. The search found
   none for the HATS-72b and WASP-6b PRISM visits
-  [I, `reductions/recipe_notes/reviews/field_audit_prism_nircam.md`], nor for the G395H visits of WASP-69b,
+  [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], nor for the G395H visits of WASP-69b,
   WASP-131b and WASP-63b; HAT-P-1b's is a figure only [I, the literature check].
 
 ## Atmospheric model and retrieval
@@ -709,7 +709,7 @@ NIRISS alone (arXiv:2505.20588).
 
 The recheck of the earlier 14 read each paper's full-text passage on stellar contamination or ran two full-text
 term searches that found none. It found no preference of 3 sigma or more for unocculted spots on the data fitted
-for those 14. None was dropped at that step [M, `checks/spots/starspots/results.csv`].
+for those 14. None was dropped at that step [M, `records/retrieval_method_checks/spots/starspots/results.csv`].
 
 | Tested and passed | Result |
 | --- | --- |
@@ -725,7 +725,7 @@ or HAT-P-12b. The HAT-P-12b paper prefers a spot crossed by the planet in the NI
 8.85. The WASP-166b paper discusses spots without testing them. The maintainer kept HAT-P-12b and TOI-1130b
 without further analysis.
 
-Estimate the residual from spots after one free constant per group [E, `checks/spots/starspots/tls_residual.py`].
+Estimate the residual from spots after one free constant per group [E, `records/retrieval_method_checks/spots/starspots/tls_residual.py`].
 Use PHOENIX spectra for spots only and the mean spot coverage for the spectral type from Rackham et al. 2019.
 Repeat at twice the coverage. The results bound the residual from above because the free cloud slope can absorb
 a smooth signal.
@@ -743,7 +743,7 @@ a smooth signal.
   masked and the -20 ppm H2S shift stated. Flag its S/O as the most exposed to spots in the sample.
 - The referee response gives chi-square 28 over 139 bins [E] for the residual after offsets on HD 189733b. The
   result file gives 42.0 at the mean coverage and 31.7 for the Fu et al. 2024 correction case
-  [M, `checks/spots/starspots/tls_residual.csv`]. The value 28 is in neither row, so it is from an earlier
+  [M, `records/retrieval_method_checks/spots/starspots/tls_residual.csv`]. The value 28 is in neither row, so it is from an earlier
   calculation; use the file's values.
 
 Methods wording (proposed): “We fit no stellar-contamination term; a planet is excluded when its own JWST analysis
@@ -752,7 +752,7 @@ hosts, a spot signal at the Rackham et al. (2019) coverage for the spectral type
 one free constant per instrument group, shifts the 4.0-4.1 um SO2 band by under half its band-mean error.”
 
 The same paper check was run on the seven added planets, and none is dropped
-[M, `checks/spots/starspots/added_planets_literature.csv`].
+[M, `records/retrieval_method_checks/spots/starspots/added_planets_literature.csv`].
 
 | Added planet | Result of the paper check |
 | --- | --- |
@@ -779,12 +779,12 @@ The SO2 contribution is 52 ppm, or 2.0 sigma.
 The HD 189733b test re-solved 200 weighted posterior rows cold with the Moses et al. 2011 UV file. Of those,
 197 certified. Reweighting gave n_eff 112. The changes were -0.01 sigma in `s_o`, -0.06 in lnZ, +0.12 in lnKzz,
 +0.03 in Tirr, and -0.07 in the cloud parameters. The binned depth changed by at most 0.36 sigma
-[M, `checks/model/uv_sensitivity/`]. The adopted UV rule stands. These changes are the stated sensitivity bound.
+[M, `records/retrieval_method_checks/model/uv_sensitivity/`]. The adopted UV rule stands. These changes are the stated sensitivity bound.
 
 ### S/O contrast
 
 The test used one atmospheric state per planet and three cold solves with S/O of 0.1x, 1x, and 10x
-[M, `checks/model/so_recovery/`]. The chi-square difference depends strongly on the state. For WASP-39b,
+[M, `records/retrieval_method_checks/model/so_recovery/`]. The chi-square difference depends strongly on the state. For WASP-39b,
 the 0.1x versus 1x comparison gave 16.4 at one state and 2.6 at another. HAT-P-26b, Kepler-12b, and
 WASP-127b did not certify at the prior midpoint. The maintainer dropped this test as a condition for running
 individual planets. S/O is classified after the runs.
@@ -800,7 +800,7 @@ individual planets. S/O is classified after the runs.
 
 The check files hold the script, log, and result for each check cited by the paper. Each has a line under “Checks” here.
 
-| Directory under `checks/` | Contents |
+| Directory under `records/retrieval_method_checks/` | Contents |
 | --- | --- |
 | `grid/` | Model top and bottom, and C/O bound |
 | `starts/` | Dependence on the starting state |
@@ -942,20 +942,26 @@ RT ladders pass their criterion.
 
 The only top-level Markdown files are `methods.md` for this record, `oracle.md` for the goal and the criteria
 for success and failure, `todo.md` for open work, and `CLAUDE.md` for working instructions. `todo.md` is outside git.
-`CLAUDE.md` has yet to be written. Add new methods text to this file by topic.
+Add new methods text to this file by topic.
+
+Three top folders: `code/` is what runs, `data/` is spectra and reduction products, `records/` is how each choice
+was made. Logs and saved results written before this layout name the old paths and are left as written.
 
 | Location | Contents or use |
 | --- | --- |
-| `planets/selection/` | Candidate search, cuts, and JWST data inventory |
-| `planets/parameters/` | Host and planet parameters, UV sources, and `obliquity/` |
-| `planets/papers/` | Notes and saved papers by planet |
-| `specs/` | Spec builder, which writes into vulcan-retrieval |
-| `reductions/driver/`, `reductions/tests/` | The reduction code: the Eureka! driver and its tests |
-| `reductions/` | Recipe and `recipe_notes/`, per-planet outputs, and checks |
-| `reductions/<Planet>/spectrum/` | In-house spectra |
-| `spectra/published/` | Published spectra as downloaded. `raw/` is outside git. |
-| `checks/` | Check scripts, logs, and results by topic |
-| `results/<planet>/` | Certificate, posterior, and figures for a finished run |
+| `records/planet_selection/` | Candidate search, cuts, and JWST data inventory |
+| `records/planet_parameters/` | Host and planet parameters, UV sources, and `obliquity/` |
+| `records/planet_papers/` | Notes and saved papers by planet |
+| `code/retrieval_spec_builder/` | Spec builder, which writes into vulcan-retrieval |
+| `code/reduction_pipeline/` | The reduction code: the Eureka! driver, its tests and `RECIPE_USED.md` |
+| `data/inhouse_reductions/` | Per-planet outputs, the visit manifest and the run's queue |
+| `data/reduction_reference_files/` | Limb-darkening grids and other reference inputs. Outside git. |
+| `records/reduction_recipe_notes/` | Sources behind the recipe: paper notes, reviews, public control files, the driver check |
+| `records/reduction_checks/` | Checks of single reductions |
+| `data/inhouse_reductions/<Planet>/spectrum/` | In-house spectra |
+| `data/published_spectra/` | Published spectra as downloaded. `raw/` is outside git. |
+| `records/retrieval_method_checks/` | Check scripts, logs, and results by topic |
+| `data/retrieval_results/<planet>/` | Certificate, posterior, and figures for a finished run (made when the first run is copied) |
 
 Reductions run on daw. The NAS is for production runs and jobs that need a GH200. Copy a finished run's certificate,
 posterior, and figures after recording its numbers in the vulcan-retrieval notes under “Runs.”
