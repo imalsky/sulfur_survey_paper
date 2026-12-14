@@ -24,28 +24,31 @@
 
 ### The 15 planets
 
+- **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
+  and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
+  between its detectors near 3.7-3.8 um.
 - **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 21 in all.
 - **Published data used** is the NIRISS SOSS and MIRI LRS spectra that go into the fit as published.
 - **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
   named person has not published the spectrum.
 
-| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house | Published data used | Non-public data (bold: possible by email) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2; G395H 1366/3; PRISM 1366/4 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
-| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | G395H 3154/1 | SOSS 5924/4 (Mukherjee et al. 2026) |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
-| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
-| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 |  |  |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
-| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 | SOSS 2062/4 (Mayo et al. 2025) |  |
-| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
-| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | PRISM 3969/1 and 3969/5 |  | MIRI 7849/4, 7849/7 (proprietary until 2027) |
-| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 | SOSS 3385/4 (Barat et al. 2026) |  |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2; F444W 1185/103 |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)**; **MIRI 1177/1, figure only (email Triantafillides)** |
+| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | Wavelengths (um) | In house | Published data used | Non-public data (bold: possible by email) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-11.88 | F322W2 1366/2; G395H 1366/3; PRISM 1366/4 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
+| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | 1.03-5.18 | G395H 3154/1 | SOSS 5924/4 (Mukherjee et al. 2026) |  |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.38-11.87 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | 2.78-5.15 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | 2.40-4.97 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | 1.02-11.90 | G395M 1281/2 | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
+| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | 2.78-5.18 | G395H 3838/4 |  |  |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | 2.78-5.18 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
+| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | 1.04-5.16 | G395M 2062/3 | SOSS 2062/4 (Mayo et al. 2025) |  |
+| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | 1.02-5.17 | G395H 4082/1 | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
+| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | 1.03-5.24 | PRISM 3969/1 and 3969/5 |  | MIRI 7849/4, 7849/7 (proprietary until 2027) |
+| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | 1.05-5.13 | G395H 3385/2 | SOSS 3385/4 (Barat et al. 2026) |  |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.18 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | about 2.8-5.2 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | about 2.4-5.0 | F322W2 1185/2; F444W 1185/103 |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)**; **MIRI 1177/1, figure only (email Triantafillides)** |
 
 ### Planets that could still be added
 
