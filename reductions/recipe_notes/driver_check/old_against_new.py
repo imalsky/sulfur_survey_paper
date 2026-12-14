@@ -29,6 +29,7 @@ for target in ("HAT-P-12b", "WASP-39b"):
         shift = (new_s["rp/rs"] - old_s["rp/rs"]) / err_old
         rec["detectors"][det] = {
             "white_fit_minus_old_joint_fit_sigma": {k: (est[k]["median"] - old[k]) / sig[k] for k in sig},
+            "t0_bjd_tdb": o["t0_bjd_tdb"], "t0_err_s": sig["t0"] * 86400.0,
             "chain_over_tau_white": o["chain_over_tau"], "residual_step": o["residual_step"], "steps": o["steps"],
             "spectrum_bins": len(new_s),
             "spectrum_shift_sigma_median": float(shift.median()), "spectrum_shift_sigma_scatter": float(shift.std()),

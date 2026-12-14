@@ -1,5 +1,6 @@
 """Tests of the reduction driver's own arithmetic: the tilt screen, the control files, the chain check, the bar."""
 import json
+import os
 
 import h5py
 import numpy as np
@@ -13,6 +14,8 @@ import white_fit
 
 N_INT = 465
 EVENT = 270
+N_REMOVED = 3
+LISTED = [{"first_integration": EVENT, "n_removed": N_REMOVED, "source": "test"}]
 
 
 def stage3(topdir, det: str, width: np.ndarray) -> None:
@@ -40,15 +43,16 @@ def settings(events: list) -> dict:
 def test_step_sigma_scores_a_jump_and_not_a_trend():
     rng = np.random.default_rng(1)
     noise = rng.standard_normal(N_INT)
-    trend = 0.05 * np.arange(N_INT)  # 20 sigma_pt over the series
+    # 0.5 sigma_pt per integration: a plain difference of two block medians would score it 13
+    trend = 0.5 * np.arange(N_INT)
     sigma = white_fit.step_sigma(trend + noise)
     assert np.isnan(sigma[:2 * white_fit.SCREEN_WINDOW]).all()
     assert np.nanmax(sigma) < 6.0
     jump = 8.0
     sigma = white_fit.step_sigma(trend + noise + jump * (np.arange(N_INT) >= EVENT))
     assert abs(int(np.nanargmax(sigma)) - EVENT) <= 2
-    # A jump of J sigma_pt scores J / sqrt(5 / W), within the noise of the medians.
-    assert np.nanmax(sigma) == pytest.approx(jump / np.sqrt(5.0 / white_fit.SCREEN_WINDOW), rel=0.2)
+    # At the jump itself a jump of J sigma_pt scores J / sqrt(5 / W), within the noise of the medians.
+    assert sigma[EVENT] == pytest.approx(jump / np.sqrt(5.0 / white_fit.SCREEN_WINDOW), rel=0.2)
 
 
 def test_tilt_screen_stops_on_an_unlisted_step_only(tmp_path):
@@ -56,7 +60,7 @@ def test_tilt_screen_stops_on_an_unlisted_step_only(tmp_path):
     stage3(tmp_path, "nrs1", rng.standard_normal(N_INT) + 10.0 * (np.arange(N_INT) >= EVENT))
     with pytest.raises(ValueError, match="lists no tilt event"):
         white_fit.tilt_screen(tmp_path, "nrs1", [])
-    found = white_fit.tilt_screen(tmp_path, "nrs1", [{"integration": EVENT, "source": "test"}])
+    found = white_fit.tilt_screen(tmp_path, "nrs1", LISTED)
     assert found["listed_event_sigma"][0] > white_fit.WIDTH_SIGMA
     assert found["largest_unlisted_sigma"] < white_fit.WIDTH_SIGMA
 
@@ -69,16 +73,18 @@ def test_residual_screen_stops_on_a_step_the_model_lacks(tmp_path):
         (tmp_path / name).mkdir()
         Table({"time": time, "lcdata": flux + step * (np.arange(N_INT) >= EVENT), "model": np.ones(N_INT)}).write(
             tmp_path / name / "S5_test_ap4_bg8_Table_Save_white.txt", format="ascii.ecsv")
-    assert white_fit.residual_screen(str(tmp_path / "clean"), "nrs1")["largest_sigma"] < 6.0
+    clean = white_fit.residual_screen(str(tmp_path / "clean"), "nrs1", 0.0)
+    assert clean["largest_sigma"] < 6.0 and time[0] <= clean["t_bmjd"] <= time[-1]
     with pytest.raises(ValueError, match="white-light residuals step"):
-        white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1")
+        white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0)
 
 
 def test_control_files_of_the_white_and_channel_fits(tmp_path):
     time = 60000.0 + np.arange(N_INT) * 0.00074
     step = -0.003
     stage4(tmp_path, "nrs1", "sci", time, 1e6 * (1.0 + step * (np.arange(N_INT) >= EVENT)))
-    s = settings([{"integration": EVENT, "source": "test"}])
+    s = settings(LISTED)
+    assert reduce.load_settings("WASP-39b", "nrs1")["tilt_events"][0].keys() == LISTED[0].keys()
     fit, sizes = white_fit.white_start(s, tmp_path)
     assert sizes == pytest.approx([step], rel=1e-6)
     assert fit["t0_lo"] < fit["t0_rel"] < fit["t0_hi"]
@@ -87,20 +93,26 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
     assert ptypes(epf) == {"t0": "'white_fixed'", "inc": "'white_fixed'", "a": "'white_fixed'", "rp": "'free'"}
     assert "$" not in epf and "$" not in ecf
-    assert f"steptime0    {time[EVENT] - time[0]:.8f}   'fixed'" in epf
-    assert f"manual_clip     [[{EVENT}, {EVENT + 1}]]" in ecf and "skip_channels [0, 1]" in ecf
+    # Eureka!'s StepModel applies the step where time - time[0] >= steptime: that must start at the event.
+    steptime = float(next(line.split()[1] for line in epf.splitlines() if line.startswith("steptime0")))
+    assert int(np.argmax(time - time[0] >= steptime)) == EVENT
+    assert f"manual_clip     [[{EVENT}, {EVENT + N_REMOVED}]]" in ecf and "skip_channels [0, 1]" in ecf
     assert "run_nsteps          3000" in ecf and "[batman_tr,polynomial,step]" in ecf
 
     orbit = {"detectors": {"nrs1": {"time_offset": 60000.0, "t0_bmjd": 60000.17, "a_rs": 11.4, "inc": 87.8,
                                     "rp": 0.146, "steps": [step]}}}
-    ecf_dir = reduce.render_s5(dict(s, tilt_events=[]), tmp_path, "sci", "sci/chunk00", [1],
-                               reduce.channel_fit(s, orbit), [])
+    ecf_dir = reduce.render_s5(s, tmp_path, "sci", "sci/chunk00", [1], reduce.channel_fit(s, orbit), [step])
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
     assert ptypes(epf) == {"t0": "'fixed'", "inc": "'fixed'", "a": "'fixed'", "rp": "'free'"}
-    assert "step0" not in epf
+    assert f"steptime0    {steptime:.8f}   'fixed'" in epf and "step0        -3.000000e-03   'free'" in epf
     assert "a            11.4" in epf and "inc          87.8" in epf and "run_nburn           1000" in ecf
-    assert "manual_clip     None" in ecf and "nrs1/Stage5_sci/chunk00/" in ecf
+    assert f"manual_clip     [[{EVENT}, {EVENT + N_REMOVED}]]" in ecf and "nrs1/Stage5_sci/chunk00/" in ecf
+
+    ecf_dir = reduce.render_s5(dict(s, tilt_events=[]), tmp_path, "sci", "sci/chunk01", [1],
+                               reduce.channel_fit(s, orbit), [])
+    assert "step0" not in (ecf_dir / "S5_fit_par.epf").read_text()
+    assert "manual_clip     None" in (ecf_dir / "S5_test_nrs1.ecf").read_text()
 
 
 def ptypes(epf: str) -> dict:
@@ -123,9 +135,9 @@ def test_chain_over_tau_of_a_known_chain(tmp_path):
         x[i] = phi * x[i - 1] + rng.standard_normal((nwalkers, 2))
     x[:, :, 1] = rng.standard_normal((nsteps, nwalkers))  # the slower parameter sets the result
     write_chain(tmp_path / "c.h5", x.reshape(-1, 2), ["slow", "fast"])
-    assert reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers) == pytest.approx(nsteps / 19.0, rel=0.15)
-    with pytest.raises(ValueError, match="not a multiple"):
-        reduce.chain_over_tau(str(tmp_path / "c.h5"), 7)
+    assert reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers, nsteps) == pytest.approx(nsteps / 19.0, rel=0.15)
+    with pytest.raises(ValueError, match="kept steps"):  # the file holds 50 walkers x 4000 steps
+        reduce.chain_over_tau(str(tmp_path / "c.h5"), 40, nsteps)
 
 
 def test_constant_r_bins():
@@ -133,6 +145,9 @@ def test_constant_r_bins():
     assert np.allclose(0.5 * (lo + hi) / (hi - lo), 100.0)
     assert lo[0] == 2.88 and hi[-1] <= 5.17 < hi[-1] * reduce.CONSTANT_R_RATIO
     assert np.allclose(lo[1:], hi[:-1])
+
+
+KEPT = 200  # kept steps per walker of the fake channel chains
 
 
 def fake_stage5(topdir, variant: str, rp: np.ndarray, err: np.ndarray, lo: np.ndarray, hi: np.ndarray, rng) -> None:
@@ -143,7 +158,7 @@ def fake_stage5(topdir, variant: str, rp: np.ndarray, err: np.ndarray, lo: np.nd
         pd.DataFrame({"Parameter": ["rp", "scatter_mult"], "16th": [rp[ch] - err[ch], 0.9],
                       "50th": [rp[ch], 1.0], "84th": [rp[ch] + err[ch], 1.1]}
                      ).to_csv(run / f"S5_emcee_fitparams_ch{ch:02d}.csv", index=False)
-        write_chain(run / f"S5_emcee_samples_ch{ch:02d}.h5", rng.standard_normal((200 * 50, 1)), ["rp"])
+        write_chain(run / f"S5_emcee_samples_ch{ch:02d}.h5", rng.standard_normal((KEPT * 50, 1)), ["rp"])
 
 
 @pytest.mark.parametrize(("offset_ppm", "scatter_sigma", "error_scale", "passes"),
@@ -162,7 +177,27 @@ def test_pass_bar(tmp_path, offset_ppm, scatter_sigma, error_scale, passes):
     (tmp_path / "nrs1").mkdir()
     (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
     fake_stage5(tmp_path, "pub", np.sqrt(depth), error_scale * err_pub, lo, hi, rng)
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50)
+    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT)
     assert g["pass"] is passes
     assert g["offset_ppm"] == pytest.approx(offset_ppm, abs=10.0)
     assert g["median_error_ratio_ours_over_published"] == pytest.approx(error_scale, rel=0.03)  # our Rp/R* holds the offset
+
+
+def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
+    rng = np.random.default_rng(6)
+    lo = np.array([3.0, 3.02])
+    (tmp_path / "nrs1").mkdir()
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fake_stage5(tmp_path, "pub", np.full(2, 0.1), np.full(2, 2e-4), lo, lo + 0.02, rng)
+    files = sorted((tmp_path / "nrs1" / "Stage5_pub").rglob("S5_emcee_samples_ch01.h5"))
+    # AR(1) with an autocorrelation time of 199 steps: the chain is one of them long, and emcee's estimate is 11
+    slow = np.zeros((KEPT, 50, 1))
+    for i in range(1, KEPT):
+        slow[i] = 0.99 * slow[i - 1] + rng.standard_normal((50, 1))
+    write_chain(files[0], slow.reshape(-1, 1), ["rp"])
+    with pytest.raises(ValueError, match=r"channels \[1\] are under"):
+        compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
+    newer = (tmp_path / "orbit.json").stat().st_mtime + 100.0
+    os.utime(tmp_path / "orbit.json", (newer, newer))
+    with pytest.raises(ValueError, match="older than orbit.json"):
+        compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)

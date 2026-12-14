@@ -3,8 +3,9 @@
 # (vulcan-retrieval/scratch/survey_decisions/hosts_params). t14_h: pl_trandur of the same archive table.
 # Orbit priors (C): a/R* uniform over 0.6-1.4 x the catalogue value, inclination uniform 75-90 deg,
 # mid-transit time uniform over the span of the data less a quarter transit duration at each end.
-# tilt_events: mirror tilt events of a visit, each the first integration it affects (0-based) and the paper
-# that identified it. white_fit.py stops on a trace-width step that is not listed here.
+# tilt_events: mirror tilt events of a visit. Each is the first integration it affects (0-based), the number of
+# integrations removed from there on, and its source. The flux steps at the first one. white_fit.py stops on a
+# step in the trace width or in the white-light residuals that is not listed here.
 # sci_bins: the science grid. pub_file: the published spectrum the pass bar compares with; Stage 4-5 are
 # run a second time on its bin edges.
 
@@ -58,7 +59,8 @@ rp_rs = 0.1457
 teff = 5485
 logg = 4.453
 feh = 0.01
-tilt_events = [{integration = 270, source = "Alderson et al. 2023 (arXiv:2211.10488): tilt event mid-transit"}]
+# Alderson et al. give no integration number: 270 is where this reduction's white light curve drops.
+tilt_events = [{first_integration = 270, n_removed = 3, source = "Alderson et al. 2023 (arXiv:2211.10488): a tilt event mid-transit over about 3 integrations; their Eureka! fit removes the three"}]
 pub_label = "Carter et al. 2024 (CM24), G395H R100"
 [WASP-39b.nrs1]
 pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/cm24_wasp39b/G395H_NRS1_R100.csv"

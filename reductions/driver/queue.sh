@@ -166,7 +166,7 @@ process() {
                 mv "$p" "$old/$det/" || { aside_failed "$t" "mv $p"; return 1; }
             done
         done
-        for p in "$R/$t/orbit.json" "$R/$t/orbit_failed.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum"; do
+        for p in "$R/$t/orbit.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum"; do
             [ -e "$p" ] || continue
             mv "$p" "$old/" || { aside_failed "$t" "mv $p"; return 1; }
         done

@@ -32,7 +32,7 @@ ERROR_RATIO_RANGE = (0.7, 1.4)
 EDGE_TOL_UM = 1e-5
 
 
-def fitted_rp(topdir, det: str, variant: str, nwalkers: int) -> pd.DataFrame:
+def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.DataFrame:
     """Per channel: Rp/R* median and the 16th/84th percentile distances, in channel order."""
     files = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
     stale = [f for f in files if os.path.getmtime(f) < os.path.getmtime(topdir / "orbit.json")]
@@ -47,7 +47,7 @@ def fitted_rp(topdir, det: str, variant: str, nwalkers: int) -> pd.DataFrame:
                      "err_hi": t.loc["rp", "84th"] - t.loc["rp", "50th"],
                      "scatter_mult": t.loc["scatter_mult", "50th"],
                      "chain_over_tau": chain_over_tau(f.replace("fitparams", "samples").replace(".csv", ".h5"),
-                                                      nwalkers)})
+                                                      nwalkers, nkept)})
     out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     edges = np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt"))
     if len(out) != len(edges) or not np.array_equal(out["ch"].to_numpy(), np.arange(len(edges))):
@@ -61,8 +61,8 @@ def fitted_rp(topdir, det: str, variant: str, nwalkers: int) -> pd.DataFrame:
     return out
 
 
-def write_science(target: str, topdir, det: str, grating: str, nwalkers: int) -> str:
-    f = fitted_rp(topdir, det, "sci", nwalkers)
+def write_science(target: str, topdir, det: str, grating: str, nwalkers: int, nkept: int) -> str:
+    f = fitted_rp(topdir, det, "sci", nwalkers, nkept)
     t = pd.DataFrame({"wave": 0.5 * (f["wave_low"] + f["wave_hig"]), "wave_low": f["wave_low"],
                       "wave_hig": f["wave_hig"], "rp/rs": f["rp"], "rp/rs_err_low": f["err_lo"],
                       "rp/rs_err_hih": f["err_hi"]})
@@ -72,8 +72,8 @@ def write_science(target: str, topdir, det: str, grating: str, nwalkers: int) ->
     return name
 
 
-def group_bar(topdir, det: str, pub_file: str, nwalkers: int) -> dict:
-    ours = fitted_rp(topdir, det, "pub", nwalkers)
+def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dict:
+    ours = fitted_rp(topdir, det, "pub", nwalkers, nkept)
     pub = pd.read_csv(pub_file)
     idx = []
     for lo, hi in zip(ours["wave_low"], ours["wave_hig"]):
@@ -126,8 +126,9 @@ def main() -> None:
     axes = np.asarray(axes).reshape(2, len(dets))
     for col, det in enumerate(dets):
         s = load_settings(target, det)
-        out["science_files"].append(write_science(target, topdir, det, s["grating"], s["nwalkers"]))
-        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"])
+        nkept = s["nsteps"] - s["nburn"]
+        out["science_files"].append(write_science(target, topdir, det, s["grating"], s["nwalkers"], nkept))
+        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], nkept)
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
         out["groups"][det] = dict(g, published=s["pub_label"], published_file=s["pub_file"])
         ax = axes[0, col]

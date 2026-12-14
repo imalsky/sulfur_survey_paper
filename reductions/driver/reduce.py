@@ -29,11 +29,14 @@ TEMPLATES = DRIVER / "templates"
 LD_PREFETCH_TIMEOUT_S = 900
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
-# Kept steps per autocorrelation time below which a fit is refused as not sampled. The published chain length
-# (targets.toml) gives 16-33 for the white-light fits and 38-46 for the channel fits of the first visits.
-MIN_CHAIN_OVER_TAU = 10.0
+# Kept steps per autocorrelation time below which a fit is refused as not sampled. emcee's estimate saturates:
+# a chain that does not mix at all (a random walk of 200 steps) still scores 9.5, so the floor is twice that.
+# The published chain length (targets.toml) gives 26-31 for the white-light fits and at least 36 for the channel
+# fits of the driver check.
+MIN_CHAIN_OVER_TAU = 20.0
 S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
 STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
+TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
@@ -71,6 +74,10 @@ def load_settings(target: str, detector: str) -> dict:
     s.update(dets[detector])
     s["target"], s["detector"] = target, detector
     s["label"] = f"{target.lower().replace('-', '')}_{detector}"
+    for e in s["tilt_events"]:
+        if set(e) != TILT_EVENT_KEYS or min(e["first_integration"], e["n_removed"]) < 1 or not e["source"].strip():
+            raise ValueError(f"{target}: tilt event {e} needs first_integration and n_removed (both 1 or more) "
+                             f"and a source, and nothing else")
     return s
 
 
@@ -221,7 +228,7 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
 
     fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
     time_offset, rp_start and the chain length. step_sizes are the start values of the flux step of each tilt
-    event in targets.toml: each event is one step at its integration, and that integration is removed.
+    event in targets.toml: each event is one step at its first integration, and its integrations are removed.
     """
     import h5py
 
@@ -234,18 +241,20 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     values = dict(s, **fit, topdir=str(topdir) + "/", ncpu_fit=1, fit_par="./S5_fit_par.epf",
                   inputdir=newest_dir(topdir, det, f"Stage4_{variant}"), outputdir=f"{det}/Stage5_{tag}/",
                   run_myfuncs="[batman_tr,polynomial,step]" if events else "[batman_tr,polynomial]",
-                  manual_clip=str([[e["integration"], e["integration"] + 1] for e in events]) if events else "None")
+                  manual_clip=str([[e["first_integration"], e["first_integration"] + e["n_removed"]]
+                                   for e in events]) if events else "None")
     text = string.Template((TEMPLATES / "S5.ecf").read_text()).substitute(values) + f"\nskip_channels {skip}\n"
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
     epf = string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values)
     if events:
         with h5py.File(lc_file(topdir, det, variant), "r") as f:
             t = np.asarray(f["time"][:], dtype=np.float64)
-        epf += "\n# Tilt events (targets.toml): a flux step from the listed integration on, its size free.\n"
+        epf += "\n# Tilt events (targets.toml): a flux step from the first listed integration on, its size free.\n"
         for i, (e, size) in enumerate(zip(events, step_sizes)):
-            # Eureka!'s step time counts from the light curve's first integration.
+            # Eureka!'s step time counts from the light curve's first integration. The event's integrations are
+            # removed, so any step time inside them gives the same model: fitting it would change nothing.
             epf += (f"step{i}        {size:.6e}   'free'   {-STEP_PRIOR}   {STEP_PRIOR}   U\n"
-                    f"steptime{i}    {t[e['integration']] - t[0]:.8f}   'fixed'   0   10   U\n")
+                    f"steptime{i}    {t[e['first_integration']] - t[0]:.8f}   'fixed'   0   10   U\n")
     (ecf_dir / "S5_fit_par.epf").write_text(epf)
     return ecf_dir
 
@@ -258,15 +267,19 @@ def channel_fit(s: dict, orbit: dict) -> dict:
             "a_lo": 1, "a_hi": 100, "rp_start": o["rp"]}
 
 
-def chain_over_tau(samples_file: str, nwalkers: int) -> float:
-    """Kept steps per walker of a saved Eureka! emcee chain over its longest integrated autocorrelation time."""
+def chain_over_tau(samples_file: str, nwalkers: int, nkept: int) -> float:
+    """Kept steps per walker of a saved Eureka! emcee chain over its longest integrated autocorrelation time.
+
+    nkept is the number of steps kept per walker (steps less burn-in); the file must hold nwalkers * nkept samples.
+    """
     import emcee
     import h5py
 
     with h5py.File(samples_file, "r") as f:
         flat = np.stack([np.asarray(f[k][:], dtype=np.float64) for k in f if k != "sample"], axis=1)
-    if flat.shape[0] % nwalkers:
-        raise ValueError(f"{samples_file}: {flat.shape[0]} samples is not a multiple of {nwalkers} walkers")
+    if flat.shape[0] != nwalkers * nkept:
+        raise ValueError(f"{samples_file}: {flat.shape[0]} samples, not {nwalkers} walkers x {nkept} kept steps; "
+                         f"Eureka! dropped walkers or the chain settings changed after the fit")
     chain = flat.reshape(-1, nwalkers, flat.shape[1])  # emcee's flat chain: step by step, walkers within a step
     return chain.shape[0] / float(np.max(emcee.autocorr.integrated_time(chain, tol=0)))
 

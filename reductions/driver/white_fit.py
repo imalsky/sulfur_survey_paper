@@ -68,10 +68,11 @@ def tilt_screen(topdir, det: str, events: list) -> dict:
         raise FileNotFoundError(f"expected one Stage 3 SpecData file for {det}, found {spec}")
     with h5py.File(spec[0], "r") as f:
         sigma = step_sigma(np.asarray(f["centroid_sy"][:], dtype=np.float64))
-    listed = [float(np.nanmax(sigma[max(e["integration"] - SCREEN_WINDOW, 0):e["integration"] + SCREEN_WINDOW]))
-              for e in events]
+    listed = [float(np.nanmax(sigma[max(e["first_integration"] - SCREEN_WINDOW, 0):
+                                    e["first_integration"] + e["n_removed"] + SCREEN_WINDOW])) for e in events]
     for e in events:  # a listed event raises the statistic wherever a block of the window holds it
-        sigma[max(e["integration"] - 2 * SCREEN_WINDOW, 0):e["integration"] + 2 * SCREEN_WINDOW + 1] = np.nan
+        sigma[max(e["first_integration"] - 2 * SCREEN_WINDOW, 0):
+              e["first_integration"] + e["n_removed"] + 2 * SCREEN_WINDOW] = np.nan
     i = int(np.nanargmax(sigma))
     if sigma[i] > WIDTH_SIGMA:
         raise ValueError(f"{det}: the trace width steps by {sigma[i]:.1f} sigma at integration {i} (limit "
@@ -80,20 +81,25 @@ def tilt_screen(topdir, det: str, events: list) -> dict:
     return {"largest_unlisted_sigma": float(sigma[i]), "integration": i, "listed_event_sigma": listed}
 
 
-def residual_screen(run_dir: str, det: str) -> dict:
-    """Largest step left in one detector's white-light residuals; raise if the fitted model does not explain it."""
+def residual_screen(run_dir: str, det: str, time_offset: float) -> dict:
+    """Largest step left in one detector's white-light residuals; raise if the fitted model does not explain it.
+
+    time_offset is the BMJD that Eureka! subtracted from the table's time axis. Masked points are left out.
+    """
     found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
     if len(found) != 1:
         raise FileNotFoundError(f"expected one white-light table for {det}, found {found}")
     table = Table.read(found[0], format="ascii.ecsv")
-    sigma = step_sigma(np.asarray(table["lcdata"] - table["model"], dtype=np.float64))
+    resid = np.ma.filled(np.ma.asarray(table["lcdata"] - table["model"], dtype=np.float64), np.nan)
+    kept = np.flatnonzero(np.isfinite(resid))
+    sigma = step_sigma(resid[kept])
     i = int(np.nanargmax(sigma))
-    t_bmjd = float(table["time"][i])
+    t_bmjd = float(table["time"][kept[i]]) + time_offset
     if sigma[i] > RESIDUAL_SIGMA:
         raise ValueError(f"{det}: the white-light residuals step by {sigma[i]:.1f} sigma at BMJD {t_bmjd:.5f} "
                          f"(limit {RESIDUAL_SIGMA}). Look at the light curve there; if it is a tilt event, add it "
                          f"to tilt_events in targets.toml with its source")
-    return {"largest_sigma": float(sigma[i]), "t_bmjd": t_bmjd}
+    return {"largest_sigma": float(sigma[i]), "t_bmjd": t_bmjd, "masked_points": int(resid.size - kept.size)}
 
 
 def white_start(s: dict, topdir) -> tuple[dict, list]:
@@ -104,7 +110,7 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
     tmin, tmax = float(t.min()), float(t.max())
     time_offset = float(np.floor(tmin))
     t14 = s["t14_h"] * DAY_PER_HOUR
-    if s.get("t0_start_bjd", 0.0) > 0:
+    if "t0_start_bjd" in s:  # a measured mid-transit time, for a planet with large timing variations
         t0_start = s["t0_start_bjd"] - BJD_MINUS_BMJD
     else:
         t0_cat = s["t0_bjd"] - BJD_MINUS_BMJD
@@ -113,8 +119,10 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
         raise ValueError(f"{s['target']}: start mid-transit {t0_start:.4f} BMJD is not inside the data span "
                          f"{tmin:.4f}-{tmax:.4f} with half a transit duration to spare; check the ephemeris")
     w = SCREEN_WINDOW
-    sizes = [float(np.nanmedian(flux[e["integration"] + 1:e["integration"] + 1 + w])
-                   / np.nanmedian(flux[e["integration"] - w:e["integration"]]) - 1.0) for e in s["tilt_events"]]
+    sizes = [float(np.nanmedian(flux[e["first_integration"] + e["n_removed"]:
+                                     e["first_integration"] + e["n_removed"] + w])
+                   / np.nanmedian(flux[e["first_integration"] - w:e["first_integration"]]) - 1.0)
+             for e in s["tilt_events"]]
     fit = {"orbit_ptype": "'white_fixed'", "time_offset": time_offset, "t0_rel": t0_start - time_offset,
            # Mid-transit prior: the data span less a quarter transit duration at each end.
            "t0_lo": tmin - time_offset + 0.25 * t14, "t0_hi": tmax - time_offset - 0.25 * t14,
@@ -141,11 +149,12 @@ def read_white(s: dict, topdir, fit: dict) -> dict:
                                 ("mid-transit time", t0, fit["t0_lo"], fit["t0_hi"])):
         if min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
             raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
-    ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"])
+    ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"],
+                           s["nsteps"] - s["nburn"])
     if ratio < MIN_CHAIN_OVER_TAU:
         raise ValueError(f"{s['target']} {det}: the white-light chain is {ratio:.0f} autocorrelation times long, "
                          f"below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
-    residual = residual_screen(os.path.dirname(run[0]), det)
+    residual = residual_screen(os.path.dirname(run[0]), det, fit["time_offset"])
     return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
             "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": est["inc"]["median"], "rp": rp,
             "scatter_mult": est["scatter_mult"]["median"],
