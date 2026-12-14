@@ -43,6 +43,45 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 - Runs: `hd189733b_all` finished on the interim data (vulcan-retrieval notes "Runs"); `wasp39b_all` runs on the NAS.
   Every planet is run once more, on the final data and sample: the big run. It is not launched.
 
+## Planets that could still be added
+
+All numbers [M, `planets/search/candidates.csv`: the Archive composite values the cuts used, and each public visit
+with its catalogue phase]. Each would be one or two more visits to reduce.
+
+Pass every cut, ranked below the 20 (the reserves, in order):
+
+| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public transits | Note |
+| --- | --- | --- | --- | --- | --- |
+| WASP-127b | 0.165 | 1422 | 5620 | G395H 2437/1 | was in the sample; about 10 % of the star's flux in the slit; reduced, fails the bar on NRS2 |
+| HAT-P-11b | 0.079 | 805 | 4653 | G395H 4105/1, 4105/2 | |
+| TOI-4010c | 0.064 | 905 | 4960 | PRISM 5894/1, 5894/2 | |
+| HAT-P-65b | 0.554 | 1824 | 5872 | PRISM 3969/4, 3969/6 | |
+| TOI-2031 Ab | 0.800 | 1357 | 6490 | G395H 9025/4 | |
+
+Pass every cut, but no public visit is confirmed as a transit of the planet (each needs its light curve checked):
+
+| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public visits | Catalogue phase |
+| --- | --- | --- | --- | --- | --- |
+| HIP 67522c | 0.069 | 917 | 5675 | G395H 2498/1 | -0.32 |
+| TOI-849b | 0.132 | 1932 | 5257 | G395M 5967/2, 5967/3, 5967/11 | +0.35 |
+| WASP-47b | 1.177 | 1264 | 5565 | G395H 3615/1, 3615/2 | -0.24, -0.19 |
+
+Pass every cut, out by a rule of "Sample" that would have to change:
+
+| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public transits | Out because |
+| --- | --- | --- | --- | --- | --- |
+| WASP-107b | 0.104 | 734 | 4425 | G395H 1224/3, F444W 1185/9 | spot rule (5.2 sigma) |
+| WASP-52b | 0.460 | 1301 | 5000 | G395H 3969/3 | spot rule (3.8 sigma on G395H) |
+| HAT-P-18b | 0.175 | 847 | 4870 | G395M 5844/1 | spot rule (5.8 sigma on NIRISS) |
+| TrES-4b | 0.780 | 1784 | 6200 | G395H 3838/1 | published masses differ by a factor 1.85 |
+| WASP-17b | 0.780 | 1546 | 6550 | G395H 1353/3 | needs H-, which the model does not have |
+| DS Tuc Ab | 1.300 | 851 | 5428 | G395H 6670/1 | its mass is an upper limit |
+
+Miss one cut narrowly, with public data in the band [M, `planets/search/near_miss.txt`; whether each visit is a
+transit is not checked]: host below 4000 K: TOI-3757b (3913 K), HATS-75b (3790 K), HATS-6b (3724 K), TOI-3714b
+(3660 K), TOI-5205b (3430 K), all PRISM; above 2000 K: KELT-7b (2041 K, G395H), WASP-19b (2113 K, PRISM); above
+2 MJ: NGTS-10b (2.16 MJ, PRISM).
+
 ## Guiding principle
 
 - One rule for all planets, never a per-planet special case.
@@ -110,15 +149,7 @@ NIRISS and MIRI spectra, system numbers and spec are still to make (todo).
 The mass a fit uses is the single most precise published one (`planets/hosts/mass_most_precise.csv`), which can
 differ from the composite value above (WASP-94Ab 0.452, HAT-P-30b 0.746, HAT-P-26b 0.059 MJ).
 
-Reserves, which pass every cut and were ranked below the 20 [M, the same table]:
-
-| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public transit mode |
-| --- | --- | --- | --- | --- |
-| WASP-127b | 0.165 | 1422 | 5620 | G395H (moved out: about 10 % of the star's flux in the slit) |
-| HAT-P-11b | 0.079 | 805 | 4653 | G395H, two visits |
-| TOI-4010c | 0.064 | 905 | 4960 | PRISM, two visits |
-| HAT-P-65b | 0.554 | 1824 | 5872 | PRISM, two visits |
-| TOI-2031 Ab | 0.800 | 1357 | 6490 | G395H |
+The planets that pass the cuts and are not in the sample are listed under "Planets that could still be added".
 
 ## Data
 
