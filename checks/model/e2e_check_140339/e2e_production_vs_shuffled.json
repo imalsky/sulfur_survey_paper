@@ -1,0 +1,749 @@
+{
+  "artifact": "e2e_production_vs_shuffled",
+  "title": "End-to-end forward map, production vs shuffled",
+  "verdict": {
+    "status": "PASS",
+    "summary": "production vs shuffled: 940 draws certified on both, 8 certificate mismatches (0 within 50 nats of the best); worst bin 0.062 sigma, D max 0.254; dex p95 1.51e-05 max 0.0074; |dlogL| good-fit max 0.000204"
+  },
+  "measurements": [
+    {
+      "rows_compared": 1584,
+      "certified_a": 946,
+      "certified_b": 942,
+      "certificate_mismatch_rows": [
+        113,
+        440,
+        471,
+        744,
+        957,
+        1123,
+        1153,
+        1369
+      ],
+      "certificate_mismatch_good_fit_rows": [],
+      "max_bin_sigma": 0.06197975401702353,
+      "D_sigma_max": 0.25367278420096895,
+      "D_sigma_median": 1.4234799611315339e-05,
+      "dex_p95": 1.5097531571628408e-05,
+      "dex_max": 0.007402783832358928,
+      "floor_crossings": 0,
+      "dlogL_good_fit_max": 0.00020380284422572004,
+      "good_fit_rows": 3,
+      "dlogL_all_median": 0.0001864376285993785,
+      "worst": []
+    },
+    {
+      "gates": {
+        "max_bin_sigma": 0.1,
+        "D_sigma": 0.5,
+        "dex_p95": 0.03,
+        "dex_max": 0.1,
+        "dlogL": 0.5
+      },
+      "meta_a": {
+        "rung": "production",
+        "spec": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/runs/w39b_smc_retrieval/wasp39_test1.yaml",
+        "network": "thermo/SNCHO_photo_network_2025.txt",
+        "seed": 0,
+        "draws": 1584,
+        "posterior": "",
+        "rows": ":",
+        "lanes": 528,
+        "count_max": 5000,
+        "runtime": {
+          "VULCAN3_SOLVER": "ffi",
+          "VULCAN3_CHEM_RHS": "grouped",
+          "VULCAN3_BT_BUFFERS": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.9",
+          "XLA_FLAGS": "--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE"
+        },
+        "n_corners": 17,
+        "device": "cuda:0",
+        "provenance": {
+          "generated_utc": "2026-12-12T19:01:12Z",
+          "command": "e2e_check.py solve /nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/runs/w39b_smc_retrieval/wasp39_test1.yaml --rung production",
+          "cwd": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval",
+          "repos": {
+            "VULCAN3": {
+              "commit": "a146609fa2a6a9ad70f6b6b17c398de4dfb2684c",
+              "src_tree": "36913d10f67e66d536ab5b32e23b1efec5cd3a4f",
+              "dirty": false,
+              "dirty_files": [],
+              "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "checkout": "VULCAN-JAX"
+            },
+            "vulcan-forward": {
+              "commit": "0d401b08b8f880a5172344f6ba8c44832d434621",
+              "src_tree": "d31f2733415a15e5cf465925979354eea4fc5c37",
+              "dirty": false,
+              "dirty_files": [],
+              "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "checkout": "vulcan-forward"
+            },
+            "vulcan-retrieval": {
+              "commit": "eee64ab16601433095460e86b024d7c7af5d39e9",
+              "src_tree": "bfd13673cc7a211fa8131850d50594316b4f356a",
+              "dirty": false,
+              "dirty_files": [],
+              "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "checkout": "vulcan-retrieval"
+            }
+          },
+          "versions": {
+            "python": "3.10.18",
+            "platform": "Linux-5.14.0-687.58.1.1toss.t5.aarch64-aarch64-with-glibc2.34",
+            "jax": "0.6.2",
+            "jaxlib": "0.6.2",
+            "numpy": "1.26.4",
+            "scipy": "1.15.2",
+            "exojax": "2.6.0",
+            "vulcan3": "0.21.0",
+            "vulcan-forward": "0.39.0",
+            "vulcan-retrieval": "0.28.0"
+          },
+          "jax_devices": [
+            "gpu:NVIDIA GH200 480GB"
+          ],
+          "hardware": {
+            "platform": "Linux-5.14.0-687.58.1.1toss.t5.aarch64-aarch64-with-glibc2.34",
+            "processor": "aarch64",
+            "cpu_count": 72,
+            "hostname": "cgh20n09"
+          },
+          "data": {
+            "observations": {
+              "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/output/w39b_smc_retrieval/wasp39_test1_nautilus/observations.npz",
+              "sha256": "7120085adbb99425bd899f41240c1e820697948390c35063945b404c191c276a",
+              "bytes": 17322
+            },
+            "VULCAN_FORWARD_DATA": null,
+            "data_root_resolved": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/data",
+            "vulcan_cfg_name": "data/w39b_smc_retrieval/W39b_test1.yaml",
+            "case_inputs": {
+              "config": {
+                "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/data/w39b_smc_retrieval/W39b_test1.yaml",
+                "sha256": "c098f80681520b7f1dc13f9d4a9c779c3cfbedaf907f4a41d8d7007bc161c429"
+              },
+              "atm_file": {
+                "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/VULCAN-JAX/src/vulcan3/atm/atm_W39b_evening_TP_Kzz.txt",
+                "sha256": "73678f0f8bec0e762544b8fd5ccf4a94e88698f025e7082a18c80c2a446b43c8"
+              },
+              "sflux_file": {
+                "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/VULCAN-JAX/src/vulcan3/atm/stellar_flux/sflux-W39b_Tsai2023.txt",
+                "sha256": "7746f9c874101975f4bd33717f8b1fabd47498cf0e19f20f87a7175e8f6c6de0"
+              }
+            },
+            "network_file": {
+              "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/VULCAN-JAX/src/vulcan3/thermo/SNCHO_photo_network_2025.txt",
+              "sha256": "4e8d537ac746c0ec364a02f59deb4a9875990124de664be7938d11ecf62c7b63"
+            }
+          },
+          "env_overrides": {
+            "JAX_COMPILATION_CACHE_DIR": "/nobackup/imalsky/.vulcan/cache/jax",
+            "JAX_ENABLE_X64": "1",
+            "JAX_PLATFORM_NAME": "gpu",
+            "VULCAN3_ATOM_LIST": "H,O,C,N,S",
+            "VULCAN3_CHEM_RHS": "grouped",
+            "VULCAN3_NETWORK": "thermo/SNCHO_photo_network_2025.txt",
+            "VULCAN3_SOLVER": "ffi",
+            "VULCAN_PROJECT_ROOT": "/nobackupp17/imalsky/VULCAN_W39b_HPC",
+            "XLA_FLAGS": "--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE",
+            "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.9",
+            "XLA_PYTHON_CLIENT_PREALLOCATE": "true"
+          },
+          "user": "imalsky",
+          "resolved_config": {
+            "out_dir": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/output/w39b_smc_retrieval/wasp39_test1_nautilus",
+            "run_label": "WASP-39b",
+            "seed": 20260704,
+            "molecules": [
+              "H2O",
+              "CO2",
+              "CO",
+              "CH4",
+              "SO2",
+              "HCN",
+              "C2H2",
+              "H2S",
+              "NH3",
+              "OCS",
+              "SH",
+              "SO"
+            ],
+            "nu_min": 1900.0,
+            "nu_max": 9900.0,
+            "art_nlayer": 67,
+            "art_pbtm_bar": 7.0,
+            "rt_integration": "simpson",
+            "vulcan_cfg_name": "data/w39b_smc_retrieval/W39b_test1.yaml",
+            "rp_cm": 9143826800.0,
+            "rstar_cm": 64839240000.0,
+            "p_ref_bar": 0.001,
+            "obs_dir": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/data/cm24_wasp39b",
+            "obs_products": {
+              "PRISM": [
+                "PRISM_native.csv"
+              ],
+              "NIRISS": [
+                "NIRISS_O1_R100.csv",
+                "NIRISS_O2_R100.csv"
+              ],
+              "G395H": [
+                "G395H_NRS1_R100.csv",
+                "G395H_NRS2_R100.csv"
+              ],
+              "G395H_NRS1": [
+                "G395H_NRS1_R100.csv"
+              ],
+              "G395H_NRS2": [
+                "G395H_NRS2_R100.csv"
+              ],
+              "NIRCam": [
+                "NIRCam_R100.csv"
+              ]
+            },
+            "combo": [
+              "NIRISS",
+              "G395H_NRS1",
+              "G395H_NRS2"
+            ],
+            "offset_reference": "NIRISS",
+            "obs_wl_lo": 1.02,
+            "obs_wl_hi": 5.24,
+            "obs_max_bin_R": 200.0,
+            "tp_gravity_cgs": 422.0,
+            "tp_Tint_K": null,
+            "tp_infer_gamma": true,
+            "tp_gamma_fixed": null,
+            "tp_infer_Tint": true,
+            "tp_deep_param": "T1bar",
+            "tp_deep_p_bar": 1.0,
+            "cloud_model": "powerlaw",
+            "prior_log10kappa_cloud": [
+              -7.0,
+              1.0
+            ],
+            "truth_log10kappa_cloud": null,
+            "prior_cloud_alpha": [
+              0.0,
+              6.0
+            ],
+            "truth_cloud_alpha": null,
+            "prior_log10P_deck": null,
+            "truth_log10P_deck": null,
+            "mie_species": null,
+            "mie_ln_sigma": null,
+            "prior_log10X_mie": null,
+            "truth_log10X_mie": null,
+            "prior_log10r_mie": null,
+            "truth_log10r_mie": null,
+            "infer_cloud_fraction": false,
+            "prior_cloud_fraction": null,
+            "truth_cloud_fraction": null,
+            "stellar_contamination": false,
+            "star_teff_k": null,
+            "star_logg_cgs": null,
+            "het_visits": null,
+            "prior_f_het": null,
+            "truth_f_het": null,
+            "prior_T_het": null,
+            "truth_T_het": null,
+            "prior_delta_T_phot": null,
+            "truth_delta_T_phot": null,
+            "infer_offsets": true,
+            "prior_lnZ": [
+              -2.302585092994046,
+              2.302585092994046
+            ],
+            "truth_lnZ": null,
+            "prior_c_o": [
+              -1.7,
+              0.24
+            ],
+            "truth_c_o": null,
+            "c_o_prior_shape": "log",
+            "prior_lnKzz": [
+              -2.302585092994046,
+              3.4011973816621555
+            ],
+            "truth_lnKzz": null,
+            "infer_s_o": true,
+            "prior_s_o": [
+              -2.302585092994046,
+              2.302585092994046
+            ],
+            "truth_s_o": null,
+            "baseline_metallicity_solar": 10.0,
+            "prior_Tirr": [
+              700.0,
+              2200.0
+            ],
+            "truth_Tirr": null,
+            "prior_log10kappa": [
+              -3.5,
+              0.5
+            ],
+            "truth_log10kappa": null,
+            "prior_log10gamma": [
+              -3.0,
+              0.3010299956639812
+            ],
+            "truth_log10gamma": null,
+            "prior_Tint": null,
+            "truth_Tint": null,
+            "prior_T1bar": [
+              320.0,
+              2980.0
+            ],
+            "truth_T1bar": null,
+            "prior_lnR0": [
+              -0.05,
+              0.15
+            ],
+            "truth_lnR0": null,
+            "infer_lnM": true,
+            "prior_lnM_sigma": 0.11,
+            "truth_lnM": null,
+            "prior_offset_ppm": [
+              -800.0,
+              800.0
+            ],
+            "truth_offset_ppm": null,
+            "infer_noise_inflation": true,
+            "prior_noise_inflation": [
+              1.0,
+              3.0
+            ],
+            "truth_noise_inflation": null,
+            "noise_inflation_per_group": true,
+            "integrate_nuisance": true,
+            "generate_synthetic_data": false,
+            "allow_condense_inference": false,
+            "smc_rt_chunk": 16,
+            "cold_lanes": 528,
+            "cold_refill_chunk": 8,
+            "report_kzz_ceiling_x": 10.0,
+            "walltime_seconds": 165600
+          },
+          "resolved_config_sha256": "ab82b4bde8aaad8397a19300cd096b5457da6407a9776315c91b1578f90b7968",
+          "science_data": {
+            "opacity_sha256": {
+              "H2O": "adf7aef2769ce4c652130d682e36d302e789df78da6ac96c2f55a5c204e47757",
+              "CO2": "c96dd25c8a90cc782d1b47caf6eeca4efa75909dc6469df49445e89b456ac922",
+              "CO": "1334f9d3cc4c2f8d0cde2950aafc7a7ac3e03e942d4f2ce65dad2eeff0c60b8b",
+              "CH4": "fa7ba762a61a49e88f52f415549e5d3d80f3b5e2ab558a042243ee453cf903fd",
+              "SO2": "9ee120820160062d66039de44b37d814349164d56987434663b048cdb5312862",
+              "HCN": "bf94567c6663e8cebe6707703560e07db0f3bb586558f888a6cbc05e4f218771",
+              "C2H2": "6bf79acc195c0f76c9b40497bc168ea069b0313415d3ee89f27f16bc3fd9a5aa",
+              "H2S": "8972e44c966170d0a34aa3f65d27d7f3ee0b74511deae3cf877ffd1b819d479b",
+              "NH3": "cdaeab48044591694077f38e968660e2f3dadb138b0b0f793943fb10864fe418",
+              "OCS": "18a9deee85b38ff93bbc4ee984e38a2705e67424b11c6e1a11c2fc5ec92446a9",
+              "SH": "c36a8706373c0fa38733fe6aee7005dd346dfe4dd5326ff32d56aa33fbc03a09",
+              "SO": "bfac4f7f70f701ce0621e2943387a47f962621db728851d8bd6eb790877a0191"
+            },
+            "cia_sha256": {
+              "H2-H2_2011.cia": "14f56ff889a474402136be721fcc286921a1b47ce5f7c3dff90af2d4c74b20e5",
+              "H2-He_2011.cia": "4f0eb9cd69a1c383f53a1431495bae0c01a30a41cc1b8433c2d726763ff45431"
+            }
+          },
+          "observation_products": {
+            "G395H_NRS1_R100.csv": "18c1200e196960c3b8be7b5f105b754160b66cee0f43e1df9dc8719b1f51dd60",
+            "G395H_NRS2_R100.csv": "94c2ff736b759903032ba7219c558e3a892a063bbf74f53c0ddb9166446feb75",
+            "NIRCam_R100.csv": "ca508dbaf49f7c583fd2b228f2fd19d4443322f1eafcfc43d5db6f50aa33944f",
+            "NIRISS_O1_R100.csv": "1a85f589402e20a2dcb9706b1f2042cb13f96a69376d8c7111cb72c0d5c83c03",
+            "NIRISS_O2_R100.csv": "e101ad7535ce9aecb14c5fb4d6302aec78cc865124603c6d487985183e416870",
+            "PRISM_native.csv": "dd6d808a931fbb55ea4377f76a9bac8765d5b2af55d63914c68a5c23a154e422"
+          }
+        }
+      },
+      "meta_b": {
+        "rung": "shuffled",
+        "spec": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/runs/w39b_smc_retrieval/wasp39_test1.yaml",
+        "network": "thermo/SNCHO_photo_network_2025.txt",
+        "seed": 0,
+        "draws": 1584,
+        "posterior": "",
+        "rows": ":",
+        "lanes": 528,
+        "count_max": 5000,
+        "runtime": {
+          "VULCAN3_SOLVER": "ffi",
+          "VULCAN3_CHEM_RHS": "grouped",
+          "VULCAN3_BT_BUFFERS": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.9",
+          "XLA_FLAGS": "--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE"
+        },
+        "n_corners": 17,
+        "device": "cuda:0",
+        "provenance": {
+          "generated_utc": "2026-12-12T19:36:01Z",
+          "command": "e2e_check.py solve /nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/runs/w39b_smc_retrieval/wasp39_test1.yaml --rung shuffled",
+          "cwd": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval",
+          "repos": {
+            "VULCAN3": {
+              "commit": "a146609fa2a6a9ad70f6b6b17c398de4dfb2684c",
+              "src_tree": "36913d10f67e66d536ab5b32e23b1efec5cd3a4f",
+              "dirty": false,
+              "dirty_files": [],
+              "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "checkout": "VULCAN-JAX"
+            },
+            "vulcan-forward": {
+              "commit": "0d401b08b8f880a5172344f6ba8c44832d434621",
+              "src_tree": "d31f2733415a15e5cf465925979354eea4fc5c37",
+              "dirty": false,
+              "dirty_files": [],
+              "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "checkout": "vulcan-forward"
+            },
+            "vulcan-retrieval": {
+              "commit": "eee64ab16601433095460e86b024d7c7af5d39e9",
+              "src_tree": "bfd13673cc7a211fa8131850d50594316b4f356a",
+              "dirty": false,
+              "dirty_files": [],
+              "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "checkout": "vulcan-retrieval"
+            }
+          },
+          "versions": {
+            "python": "3.10.18",
+            "platform": "Linux-5.14.0-687.58.1.1toss.t5.aarch64-aarch64-with-glibc2.34",
+            "jax": "0.6.2",
+            "jaxlib": "0.6.2",
+            "numpy": "1.26.4",
+            "scipy": "1.15.2",
+            "exojax": "2.6.0",
+            "vulcan3": "0.21.0",
+            "vulcan-forward": "0.39.0",
+            "vulcan-retrieval": "0.28.0"
+          },
+          "jax_devices": [
+            "gpu:NVIDIA GH200 480GB"
+          ],
+          "hardware": {
+            "platform": "Linux-5.14.0-687.58.1.1toss.t5.aarch64-aarch64-with-glibc2.34",
+            "processor": "aarch64",
+            "cpu_count": 72,
+            "hostname": "cgh20n09"
+          },
+          "data": {
+            "observations": {
+              "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/output/w39b_smc_retrieval/wasp39_test1_nautilus/observations.npz",
+              "sha256": "7120085adbb99425bd899f41240c1e820697948390c35063945b404c191c276a",
+              "bytes": 17322
+            },
+            "VULCAN_FORWARD_DATA": null,
+            "data_root_resolved": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/data",
+            "vulcan_cfg_name": "data/w39b_smc_retrieval/W39b_test1.yaml",
+            "case_inputs": {
+              "config": {
+                "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/data/w39b_smc_retrieval/W39b_test1.yaml",
+                "sha256": "c098f80681520b7f1dc13f9d4a9c779c3cfbedaf907f4a41d8d7007bc161c429"
+              },
+              "atm_file": {
+                "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/VULCAN-JAX/src/vulcan3/atm/atm_W39b_evening_TP_Kzz.txt",
+                "sha256": "73678f0f8bec0e762544b8fd5ccf4a94e88698f025e7082a18c80c2a446b43c8"
+              },
+              "sflux_file": {
+                "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/VULCAN-JAX/src/vulcan3/atm/stellar_flux/sflux-W39b_Tsai2023.txt",
+                "sha256": "7746f9c874101975f4bd33717f8b1fabd47498cf0e19f20f87a7175e8f6c6de0"
+              }
+            },
+            "network_file": {
+              "path": "/nobackupp17/imalsky/VULCAN_W39b_HPC/VULCAN-JAX/src/vulcan3/thermo/SNCHO_photo_network_2025.txt",
+              "sha256": "4e8d537ac746c0ec364a02f59deb4a9875990124de664be7938d11ecf62c7b63"
+            }
+          },
+          "env_overrides": {
+            "JAX_COMPILATION_CACHE_DIR": "/nobackup/imalsky/.vulcan/cache/jax",
+            "JAX_ENABLE_X64": "1",
+            "JAX_PLATFORM_NAME": "gpu",
+            "VULCAN3_ATOM_LIST": "H,O,C,N,S",
+            "VULCAN3_CHEM_RHS": "grouped",
+            "VULCAN3_NETWORK": "thermo/SNCHO_photo_network_2025.txt",
+            "VULCAN3_SOLVER": "ffi",
+            "VULCAN_PROJECT_ROOT": "/nobackupp17/imalsky/VULCAN_W39b_HPC",
+            "XLA_FLAGS": "--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE",
+            "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.9",
+            "XLA_PYTHON_CLIENT_PREALLOCATE": "true"
+          },
+          "user": "imalsky",
+          "resolved_config": {
+            "out_dir": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/output/w39b_smc_retrieval/wasp39_test1_nautilus",
+            "run_label": "WASP-39b",
+            "seed": 20260704,
+            "molecules": [
+              "H2O",
+              "CO2",
+              "CO",
+              "CH4",
+              "SO2",
+              "HCN",
+              "C2H2",
+              "H2S",
+              "NH3",
+              "OCS",
+              "SH",
+              "SO"
+            ],
+            "nu_min": 1900.0,
+            "nu_max": 9900.0,
+            "art_nlayer": 67,
+            "art_pbtm_bar": 7.0,
+            "rt_integration": "simpson",
+            "vulcan_cfg_name": "data/w39b_smc_retrieval/W39b_test1.yaml",
+            "rp_cm": 9143826800.0,
+            "rstar_cm": 64839240000.0,
+            "p_ref_bar": 0.001,
+            "obs_dir": "/nobackupp17/imalsky/VULCAN_W39b_HPC/vulcan-retrieval/data/cm24_wasp39b",
+            "obs_products": {
+              "PRISM": [
+                "PRISM_native.csv"
+              ],
+              "NIRISS": [
+                "NIRISS_O1_R100.csv",
+                "NIRISS_O2_R100.csv"
+              ],
+              "G395H": [
+                "G395H_NRS1_R100.csv",
+                "G395H_NRS2_R100.csv"
+              ],
+              "G395H_NRS1": [
+                "G395H_NRS1_R100.csv"
+              ],
+              "G395H_NRS2": [
+                "G395H_NRS2_R100.csv"
+              ],
+              "NIRCam": [
+                "NIRCam_R100.csv"
+              ]
+            },
+            "combo": [
+              "NIRISS",
+              "G395H_NRS1",
+              "G395H_NRS2"
+            ],
+            "offset_reference": "NIRISS",
+            "obs_wl_lo": 1.02,
+            "obs_wl_hi": 5.24,
+            "obs_max_bin_R": 200.0,
+            "tp_gravity_cgs": 422.0,
+            "tp_Tint_K": null,
+            "tp_infer_gamma": true,
+            "tp_gamma_fixed": null,
+            "tp_infer_Tint": true,
+            "tp_deep_param": "T1bar",
+            "tp_deep_p_bar": 1.0,
+            "cloud_model": "powerlaw",
+            "prior_log10kappa_cloud": [
+              -7.0,
+              1.0
+            ],
+            "truth_log10kappa_cloud": null,
+            "prior_cloud_alpha": [
+              0.0,
+              6.0
+            ],
+            "truth_cloud_alpha": null,
+            "prior_log10P_deck": null,
+            "truth_log10P_deck": null,
+            "mie_species": null,
+            "mie_ln_sigma": null,
+            "prior_log10X_mie": null,
+            "truth_log10X_mie": null,
+            "prior_log10r_mie": null,
+            "truth_log10r_mie": null,
+            "infer_cloud_fraction": false,
+            "prior_cloud_fraction": null,
+            "truth_cloud_fraction": null,
+            "stellar_contamination": false,
+            "star_teff_k": null,
+            "star_logg_cgs": null,
+            "het_visits": null,
+            "prior_f_het": null,
+            "truth_f_het": null,
+            "prior_T_het": null,
+            "truth_T_het": null,
+            "prior_delta_T_phot": null,
+            "truth_delta_T_phot": null,
+            "infer_offsets": true,
+            "prior_lnZ": [
+              -2.302585092994046,
+              2.302585092994046
+            ],
+            "truth_lnZ": null,
+            "prior_c_o": [
+              -1.7,
+              0.24
+            ],
+            "truth_c_o": null,
+            "c_o_prior_shape": "log",
+            "prior_lnKzz": [
+              -2.302585092994046,
+              3.4011973816621555
+            ],
+            "truth_lnKzz": null,
+            "infer_s_o": true,
+            "prior_s_o": [
+              -2.302585092994046,
+              2.302585092994046
+            ],
+            "truth_s_o": null,
+            "baseline_metallicity_solar": 10.0,
+            "prior_Tirr": [
+              700.0,
+              2200.0
+            ],
+            "truth_Tirr": null,
+            "prior_log10kappa": [
+              -3.5,
+              0.5
+            ],
+            "truth_log10kappa": null,
+            "prior_log10gamma": [
+              -3.0,
+              0.3010299956639812
+            ],
+            "truth_log10gamma": null,
+            "prior_Tint": null,
+            "truth_Tint": null,
+            "prior_T1bar": [
+              320.0,
+              2980.0
+            ],
+            "truth_T1bar": null,
+            "prior_lnR0": [
+              -0.05,
+              0.15
+            ],
+            "truth_lnR0": null,
+            "infer_lnM": true,
+            "prior_lnM_sigma": 0.11,
+            "truth_lnM": null,
+            "prior_offset_ppm": [
+              -800.0,
+              800.0
+            ],
+            "truth_offset_ppm": null,
+            "infer_noise_inflation": true,
+            "prior_noise_inflation": [
+              1.0,
+              3.0
+            ],
+            "truth_noise_inflation": null,
+            "noise_inflation_per_group": true,
+            "integrate_nuisance": true,
+            "generate_synthetic_data": false,
+            "allow_condense_inference": false,
+            "smc_rt_chunk": 16,
+            "cold_lanes": 528,
+            "cold_refill_chunk": 8,
+            "report_kzz_ceiling_x": 10.0,
+            "walltime_seconds": 165600
+          },
+          "resolved_config_sha256": "ab82b4bde8aaad8397a19300cd096b5457da6407a9776315c91b1578f90b7968",
+          "science_data": {
+            "opacity_sha256": {
+              "H2O": "adf7aef2769ce4c652130d682e36d302e789df78da6ac96c2f55a5c204e47757",
+              "CO2": "c96dd25c8a90cc782d1b47caf6eeca4efa75909dc6469df49445e89b456ac922",
+              "CO": "1334f9d3cc4c2f8d0cde2950aafc7a7ac3e03e942d4f2ce65dad2eeff0c60b8b",
+              "CH4": "fa7ba762a61a49e88f52f415549e5d3d80f3b5e2ab558a042243ee453cf903fd",
+              "SO2": "9ee120820160062d66039de44b37d814349164d56987434663b048cdb5312862",
+              "HCN": "bf94567c6663e8cebe6707703560e07db0f3bb586558f888a6cbc05e4f218771",
+              "C2H2": "6bf79acc195c0f76c9b40497bc168ea069b0313415d3ee89f27f16bc3fd9a5aa",
+              "H2S": "8972e44c966170d0a34aa3f65d27d7f3ee0b74511deae3cf877ffd1b819d479b",
+              "NH3": "cdaeab48044591694077f38e968660e2f3dadb138b0b0f793943fb10864fe418",
+              "OCS": "18a9deee85b38ff93bbc4ee984e38a2705e67424b11c6e1a11c2fc5ec92446a9",
+              "SH": "c36a8706373c0fa38733fe6aee7005dd346dfe4dd5326ff32d56aa33fbc03a09",
+              "SO": "bfac4f7f70f701ce0621e2943387a47f962621db728851d8bd6eb790877a0191"
+            },
+            "cia_sha256": {
+              "H2-H2_2011.cia": "14f56ff889a474402136be721fcc286921a1b47ce5f7c3dff90af2d4c74b20e5",
+              "H2-He_2011.cia": "4f0eb9cd69a1c383f53a1431495bae0c01a30a41cc1b8433c2d726763ff45431"
+            }
+          },
+          "observation_products": {
+            "G395H_NRS1_R100.csv": "18c1200e196960c3b8be7b5f105b754160b66cee0f43e1df9dc8719b1f51dd60",
+            "G395H_NRS2_R100.csv": "94c2ff736b759903032ba7219c558e3a892a063bbf74f53c0ddb9166446feb75",
+            "NIRCam_R100.csv": "ca508dbaf49f7c583fd2b228f2fd19d4443322f1eafcfc43d5db6f50aa33944f",
+            "NIRISS_O1_R100.csv": "1a85f589402e20a2dcb9706b1f2042cb13f96a69376d8c7111cb72c0d5c83c03",
+            "NIRISS_O2_R100.csv": "e101ad7535ce9aecb14c5fb4d6302aec78cc865124603c6d487985183e416870",
+            "PRISM_native.csv": "dd6d808a931fbb55ea4377f76a9bac8765d5b2af55d63914c68a5c23a154e422"
+          }
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "generated_utc": "2026-12-13T00:37:11Z",
+    "command": "e2e_check.py compare /home/imalsky/VULCAN_Project/VULCAN-JAX/scratch/e2e_140339/nas/e2e_production.npz /home/imalsky/VULCAN_Project/VULCAN-JAX/scratch/e2e_140339/nas/e2e_shuffled.npz --results /home/imalsky/VULCAN_Project/VULCAN-JAX/scratch/e2e_140339 --worst 0",
+    "cwd": "/home/imalsky/VULCAN_Project/vulcan-retrieval",
+    "repos": {
+      "VULCAN3": {
+        "commit": "3c8cf6e5da5c6c2f4b615731144c15fa3ad592d3",
+        "src_tree": "001d5bf2d2d4c4029c5ca1586ede410245322dbb",
+        "dirty": true,
+        "dirty_files": [
+          "?? c_no.yaml"
+        ],
+        "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkout": "VULCAN-JAX"
+      },
+      "vulcan-forward": {
+        "commit": "49ea836e1ac5a0b6b8e7c0bdf4c81bde308321c1",
+        "src_tree": "7d923c2dac698d2803d426611ee01ad0edb5fff4",
+        "dirty": false,
+        "dirty_files": [],
+        "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkout": "vulcan-forward"
+      },
+      "vulcan-retrieval": {
+        "commit": "f92a1c9f35752050516527bb34215e9cf8e18ec4",
+        "src_tree": "7f70de3ff03db1a28df1fc59815d0663e2a8cd83",
+        "dirty": true,
+        "dirty_files": [
+          "M tests/test_validation_gates.py",
+          " M validation/e2e_check.py",
+          "?? run_c.sh"
+        ],
+        "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkout": "vulcan-retrieval"
+      }
+    },
+    "versions": {
+      "python": "3.12.14",
+      "platform": "Linux-6.8.0-107-generic-x86_64-with-glibc2.35",
+      "jax": "0.6.2",
+      "jaxlib": "0.6.2",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "exojax": "2.6.0",
+      "vulcan3": "0.21.0",
+      "vulcan-forward": "0.39.0",
+      "vulcan-retrieval": "0.28.0",
+      "exogibbs": "0.6.0"
+    },
+    "jax_devices": [
+      "cpu:cpu"
+    ],
+    "hardware": {
+      "platform": "Linux-6.8.0-107-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "cpu_count": 128,
+      "hostname": "daw.csc.seti.org"
+    },
+    "data": {
+      "observations": null,
+      "VULCAN_FORWARD_DATA": null,
+      "data_root_resolved": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data",
+      "vulcan_cfg_name": null,
+      "case_inputs": null,
+      "network_file_error": "ValueError: vulcan_cfg_name is unset: run_setup.load_spec and validate_config refuse such a Config; validate it first"
+    },
+    "env_overrides": {
+      "JAX_PLATFORMS": "cpu",
+      "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+    },
+    "user": "imalsky"
+  }
+}

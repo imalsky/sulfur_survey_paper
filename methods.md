@@ -19,7 +19,8 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 - `published_data/`: the published spectra as downloaded (`raw/` is not in git).
 - `checks/`: each check the paper cites, with its script, log and result, grouped by topic: `grid/` (model top and
   bottom, C/O bound), `starts/` (start dependence), `spots/`, `opacity/` (absorber screen, H-, Mie), `sampler/`
-  (resolution ladders, error pass, priors review, the HD 189733b run). Each has a line under "Checks" here.
+  (resolution ladders, error pass, priors review, the HD 189733b run), `model/` (host UV, S/O contrast, the GPU
+  end-to-end check). Each has a line under "Checks" here.
 - `results/<planet>/`: each finished run's certificate, posterior and figures, copied after its numbers are in
   vulcan-retrieval notes "Runs".
 - Run inputs (specs, spectra, chemistry configs, UV files) stay in vulcan-retrieval (`runs/survey/`, `data/survey/`),
@@ -191,10 +192,11 @@ Same for every planet.
 - HD 189733b, interim data [M, vulcan-retrieval notes "Runs"]: S/H 35.2 [23.4, 55.4] x solar; S/O tracks Tirr
   (correlation 0.80; S/O 5.4x in the coolest Tirr quarter, 13x in the hottest); the sulfur signal is H2S (175 ppm,
   5.7 sigma at 3.78 um, when left out), then SO2 (52 ppm, 2.0 sigma).
-- Host UV on HD 189733b [M, `checks/uv_sensitivity/`]: 48 weighted rows re-solved with the Moses et al. 2011 file;
-  reweighted, s_o moves -0.03 sigma, lnKzz +0.14, Tirr -0.07; the binned depth by at most 0.36 sigma. Extended to 200
-  rows (running; same seed-0 draw, the first 48 identical).
-- S/O contrast at one state per planet (three cold solves at S/O 0.1x, 1x, 10x) [M, `checks/so_recovery/`]: tried
+- Host UV on HD 189733b [M, `checks/model/uv_sensitivity/`]: 200 weighted posterior rows re-solved cold with the
+  Moses et al. 2011 file, 197 certify; reweighted (n_eff 112), s_o moves -0.01 sigma, lnZ -0.06, lnKzz +0.12, Tirr
+  +0.03, the cloud parameters -0.07; the binned depth by at most 0.36 sigma. The UV rule stands; this is the stated
+  bound.
+- S/O contrast at one state per planet (three cold solves at S/O 0.1x, 1x, 10x) [M, `checks/model/so_recovery/`]: tried
   and not adopted. The chi-square between them depends strongly on the state (WASP-39b 0.1x against 1x: 16.4 at one
   state, 2.6 at another), and HAT-P-26b, Kepler-12b and WASP-127b did not certify at the prior midpoint. The
   maintainer dropped it as a gate; S/O is classed after the runs.
@@ -260,7 +262,7 @@ The review made 17 points on the methodology of that day.
    checked against Zhang et al. 2025's uncorrected spectrum; after the offsets a spot leaves chi-square 28 over 139
    bins [E].
 3. Activity-blind UV proxies: the rule stays (nearest Teff); the size is a stated limitation, and the HD 189733b
-   re-solve moved s_o by -0.03 sigma (48 rows; 200 running).
+   re-solve moved s_o by -0.01 sigma (200 rows).
 4. Dropping WASP-17b for sampling: it was dropped instead because H- left the model.
 5. 1000 live points provisional: the known-answer test (40 runs) shows more live points do not find narrower peaks;
    the limit is stated; no repeat seeds (the maintainer).
