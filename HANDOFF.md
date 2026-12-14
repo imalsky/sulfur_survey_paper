@@ -40,7 +40,7 @@ ended.
 | HAT-P-26b | PASS | 0.35 / 0.36 sigma, 0.88 / 0.90 | offsets 8 / 25 ppm |
 | WASP-39b | PASS | 0.24 / 0.20 sigma, 0.96 / 1.00 | after the step rule; tilt event of -2900 ppm mid-transit fitted |
 | TOI-1130b | FAIL | 0.53 / 0.50 sigma, 1.40 / 1.49 | no step; the light curve scatters 1.9x pipeline error. The maintainer asked to find out why (todo 1) |
-| WASP-127b | running | white fit: scatter_mult 3.1 / 5.1 | a reserve; poor slit throughput, so expect a fail. Not a blocker |
+| WASP-127b | FAIL (NRS2) | 0.49 / 0.73 sigma, 1.00 / 1.00; 0 / 6 % beyond 2 sigma | a reserve, not a blocker; offsets 142 / 146 ppm; the published edges overlap or gap, so the match is approximate |
 | WASP-96b | running | | thin post-egress baseline; its reference file has no row in `published_data/manifest.csv` |
 | HAT-P-12b, WASP-166b | downloading | | |
 
