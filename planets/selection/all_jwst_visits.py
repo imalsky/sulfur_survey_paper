@@ -24,6 +24,11 @@ CONE_DEG = 0.01  # 36 arcsec: wide enough for proper motion and pointing offsets
 MIN_EXPOSURE_S = 1800.0  # shorter exposures are acquisition or calibration frames, not a time series
 MAST_TIMEOUT_S = 120
 
+# The Archive ephemeris of TOI-1130 b is stale (the system has transit timing variations): it puts the transit
+# that visit 3385/2 holds at phase 0.45. This mid-transit time is measured from that visit's light curve
+# (reductions/driver/targets.toml, t0_start_bjd), and Barat et al. 2026 date the same transit to 20 Aug 2024.
+MEASURED_T0_BJD = {"TOI-1130 b": 2460543.0656}
+
 
 def event(t_min: float, t_max: float, period: float, t0: float) -> str:
     """Classify a visit (JD start and end) by the predicted mid-transit and mid-eclipse times it contains."""
@@ -46,7 +51,8 @@ def main() -> None:
         ra, dec = coords[planet]
         table = Observations.query_criteria(obs_collection="JWST", coordinates=SkyCoord(ra * u.deg, dec * u.deg),
                                             radius=CONE_DEG * u.deg, intentType="science")
-        period, t0 = float(params[planet]["pl_orbper"]), float(params[planet]["pl_tranmid"])
+        period = float(params[planet]["pl_orbper"])
+        t0 = MEASURED_T0_BJD.get(planet, float(params[planet]["pl_tranmid"]))
         seen = {}
         for r in table:
             m = re.match(r"jw(\d{5})-?o?(\d{3})", str(r["obs_id"]))
