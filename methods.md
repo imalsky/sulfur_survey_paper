@@ -117,7 +117,8 @@ transit is not checked]: host below 4000 K: TOI-3757b (3913 K), HATS-75b (3790 K
 - Why these cut values, as far as the record goes [I, the drafts in git history]: the host cut keeps M dwarfs out
   because their UV field differs and their spots are stronger (the reason given when GJ 3470b was left out; the
   13 Dec ranking reopened the cut and the maintainer kept it). No derivation of the 0.05 MJ floor is on record: it
-  lies under the two lightest planets kept (HAT-P-26b 0.059, TOI-1130b 0.062 MJ) and above GJ 3470b (0.044 MJ).
+  lies under the two lightest planets kept (HAT-P-26b 0.059, TOI-1130b 0.062 MJ), just under Neptune's mass
+  (0.054 MJ), and above GJ 3470b (0.044 MJ).
 - HATS-72b's G395M visit 2594/1 is not reduced (the maintainer left it to the recommendation): its MAST time span
   (JD 2460263.526-2460263.795) ends 4.5 h before the predicted ingress (mid-transit 2460264.048 from the Archive
   ephemeris, which puts PRISM visit 5924/10 at mid-visit). Its catalogue phase, -0.05, passes the 0.1 rule only
@@ -185,15 +186,37 @@ The maintainer decided:
   combine several data sets (Carter, May et al. 2024 for WASP-39b; the GJ 1132b papers; the WASP-96b paper). The
   HAT-P-30b paper tested a simultaneous fit: the spectra moved by 32 ppm (NRS1) and 26 ppm (NRS2) with no change of
   shape, which the free offset per group absorbs. The outside review of the recipe recommended the shared orbit;
-  the BOWIE-ALIGN practice was chosen. Open: whether the visits of a planet with several (WASP-39b, Kepler-12b,
-  HD 189733b, HD 209458b, WASP-80b) share an orbit (todo).
+  the BOWIE-ALIGN practice was chosen. A planet with several visits (WASP-39b, Kepler-12b, HD 189733b,
+  HD 209458b, WASP-80b) has every visit fitted alone as well, the simplest rule and the one the public set of
+  control files below follows. Papers differ here: the review reports a joint fit of the two visits in the
+  Kepler-12b paper and of seven light curves in Carter, May et al. 2024; what the HD 189733b, HD 209458b and
+  WASP-80b papers did is not checked.
+- Standard settings. Where a published Eureka! control file of the same visit or mode exists, its values are
+  used. In hand [M, `reductions/recipe_notes/public_control_files/`, with `compare_settings.log`]: the Stage 1-6
+  files of the WASP-39b NIRCam F322W2 reduction of Ahrer et al. 2023, and one public set of Stage 1-5 files for
+  the white light curves of 37 systems (a transit-timing study with no spectroscopic fits; 16 of the 26 visits
+  here are in it). Not in hand, because Zenodo refuses this machine: the BOWIE-ALIGN files for WASP-15b and
+  TrES-4b (records 14779026, 15097695), the WASP-80b F322W2 files of Bell et al. 2023 (8264964), and the Stage 4
+  files of Carter, May et al. 2024 for PRISM and F322W2 (10161743). No public control file was found for a
+  spectroscopic reduction of G395M, of NIRCam F444W, or of PRISM Stages 1-3.
+- Baseline: a line in time, with an exponential ramp added where the white light curve prefers it by a BIC
+  difference above 10: one rule for every visit, nested in the base model. The papers on Kepler-12b and
+  HD 189733b fit such a ramp, and the public set does on 24 of its 84 fits. The threshold is this survey's.
+- Tilt events are found from the trace width and position, as one of the fitting pipelines of the WASP-39b
+  G395H paper did (Alderson et al. 2023: a running median of the trace width locates the event, a constant
+  offset is fitted after it, and the first affected integration is removed). No guide-star tool is used.
+- PRISM saturation: WASP-39b's bins that overlap the partly saturated range, 0.63-2.06 um (Carter, May et al.
+  2024), are dropped; no saturated ramp is recovered. For HATS-72b and WASP-6b the range is measured from each
+  visit's own saturation flags, and the affected columns are dropped.
 - Errors: each spectroscopic light curve's own fitted error multiplier (the pipeline's errors count photon noise only;
   real light curves are about 1.3x noisier). No inflation in the retrieval.
 - No starspot correction of any kind. HD 189733b's F322W2 starspot crossing is masked in time, as Fu et al. 2024 and
-  Zhang et al. 2025 did: a light-curve cleaning step, not a spot model.
+  Zhang et al. 2025 did: a light-curve cleaning step, not a spot model. WASP-80b's F444W crossing is masked the
+  same way; no paper gives its times, so the window is set from the white-light residuals and stated.
 - Bins: G395H on the published R100 edges of the HAT-P-30b files; G395M, PRISM and NIRCam at constant R 100, native
   bins where the resolution is below 100. Limb darkening fixed from 3D stellar models. A bin less than half covered is
-  dropped; a single bin more than 5 sigma from its six neighbours' median is dropped and listed.
+  dropped; a single bin more than 5 sigma from its six neighbours' median is listed, never dropped (no published
+  reduction drops a bin this way).
 - Pass bar before an in-house spectrum replaces the published one, after one constant offset per group: median
   |difference| under 0.5 sigma, under 5 % of bins beyond 2 sigma, error ratio 0.7-1.4. HD 189733b is compared with
   Zhang et al. 2025's uncorrected spectrum. A failure stops that planet with a loud error. Its cause is then traced
