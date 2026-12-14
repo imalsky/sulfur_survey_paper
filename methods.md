@@ -94,6 +94,11 @@ be added later:
   the BOWIE-ALIGN recipe (Ahrer et al. 2026).
 - NIRISS SOSS and MIRI LRS use their published spectra for now. We will reduce the published MIRI visits in
   house after NIRSpec and NIRCam, and then test SOSS on one visit (WASP-39b).
+- **Warning: MIRI LRS past 10 um needs great care.** The published WASP-39b spectrum drops abruptly at 10 um.
+  Powell et al. 2024 call the drop unexplained, and no model fits it, ours included.
+  - An in-house MIRI spectrum is not accepted past 10 um until the checks in `records/methods_detail.md`
+    "MIRI LRS past 10 um" are done.
+  - The bins past 10 um are never cut for one planet only.
 - Each setting comes from the paper on that visit, then that paper's control file, then the HAT-P-30b paper,
   then the Eureka! template. They are listed in `code/reduction_pipeline/RECIPE_USED.md`.
 - Three public visits of these planets are left out: WASP-39b 8017/1 and 8017/2 (unpublished, and modes no

@@ -245,6 +245,37 @@ Each setting comes from the first of these sources that states it:
     so far).
 - The first three only stop a visit. None of the four shapes a spectrum.
 
+### MIRI LRS past 10 um
+
+- **The problem.** The published WASP-39b MIRI LRS spectrum (Powell et al. 2024, arXiv:2407.07965, program 2783)
+  has "an abrupt decrease in the transit depth" at 10 um, which the paper calls unexplained.
+- **What the paper says about the cause** (its text, read for this note):
+  - The known shadowed-region systematic of MIRI LRS covers 10.6-11.8 um. The drop starts at shorter wavelengths, so
+    if it is instrumental it is "a different source of detector noise or an artifact that is not currently well
+    understood".
+  - The background images of its three reductions (Eureka!, Tiberius, SPARTA) show no sharp change below the 10 um
+    row of the detector.
+  - If it is real, a cloud that turns thin past 10 um or a gas such as SiH or BeH could do it, but the abundances
+    needed (about 1000 ppm) are far too high.
+  - The paper's best model fits its Tiberius spectrum at chi-square 14.7 and its Eureka! spectrum at 45.4, for 28
+    bins. The Eureka! one "reports much smaller measurement uncertainties". Tiberius did not extract as far red.
+  - The retrieved abundances are "highly sensitive to the wavelengths considered". The paper keeps 5-12 um, because
+    it finds no data-driven reason to cut the long end.
+- **In our fit** (`wasp39b_all`, on the published Eureka! spectrum; numbers in vulcan-retrieval notes "Runs"):
+  MIRI gives chi-square 47.1 for 28 bins, the model is above the data in all 8 bins past 10 um, and part of the
+  free MIRI offset (-261 ppm) absorbs the tilt.
+- **Checks before an in-house MIRI spectrum is accepted past 10 um.** They apply to every MIRI visit, not only
+  WASP-39b:
+  1. Compare our spectrum with each published reduction bin by bin, and report the pass bar below and above 10 um
+     apart.
+  2. Vary the background region and method, the extraction aperture and the number of trimmed first integrations,
+     and show how much each moves the bins past 10 um.
+  3. Show the detector images and the light curves past 10 um, with the shadowed region (10.6-11.8 um) marked.
+  4. Run an injection-recovery test in the bins past 10 um.
+  5. Look for the same drop in HD 209458b and HAT-P-12b. A drop in all three points to the instrument.
+- **Rule.** The bins past 10 um are never cut for one planet only. A cut, if the checks call for one, is one
+  wavelength limit for every planet, and the maintainer decides it.
+
 ### Published control files
 
 - Published control files are in hand for WASP-39b F322W2, WASP-80b F322W2, WASP-39b Stage 4 (PRISM, F322W2,

@@ -76,3 +76,5 @@ Logs, saved control files and JSON results written before this layout name the o
 - The retrieval inputs (specs, spectra, chemistry configurations, UV files) live in vulcan-retrieval, under
   `runs/survey/` and `data/survey/`. Never point a spec at this folder.
 - No file over 50 MB is committed.
+- MIRI LRS past 10 um: the published WASP-39b spectrum drops there and nobody can explain it. Before any MIRI
+  reduction work, read `methods.md` "Data" and `records/methods_detail.md` "MIRI LRS past 10 um".
