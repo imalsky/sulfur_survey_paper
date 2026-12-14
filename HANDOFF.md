@@ -7,8 +7,8 @@ Where the sulfur survey stands, for the next session. Read this, then `todo.md` 
 
 The sample is frozen at 20 planets (methods.md "Current state"). The blocker is todo item 1: our own reductions
 of every NIRSpec and NIRCam transit, each passing a bar against the published spectrum. Phase 1 (NIRSpec G395H/M)
-is running as a daw user unit. Two planets pass, one fails and is under investigation, and the rest are in the
-queue. A step rule for tilt events was added today; a second round of fixes to it was being made when this session
+finished at 22:59 on Dec 13: four pass (HAT-P-26b, WASP-39b, HAT-P-12b, WASP-166b), two fail (TOI-1130b,
+WASP-96b) and the reserve WASP-127b fails. A step rule for tilt events was added today; a second round of fixes to it was being made when this session
 ended.
 
 ## Running now
@@ -43,7 +43,7 @@ ended.
 | WASP-127b | FAIL (NRS2) | 0.49 / 0.73 sigma, 1.00 / 1.00; 0 / 6 % beyond 2 sigma | a reserve, not a blocker; offsets 142 / 146 ppm; the published edges overlap or gap, so the match is approximate |
 | WASP-96b | FAIL (error ratio) | 0.33 / 0.52 sigma, 1.48 / 1.59; 0 % beyond 2 sigma | spectrum agrees (offsets 48 / 124 ppm) but our errors are 1.5x; the reference is the survey's own G395H R300 file, with no source row in `published_data/manifest.csv`, so its errors are of unknown origin; only about 10 min of post-egress baseline. Find the reference's source before judging |
 | HAT-P-12b | PASS | 0.45 sigma, error ratio 0.84 (NRS1 only) | offset 12 ppm |
-| WASP-166b | running | white fit: scatter_mult 1.72, no step (5.1 sigma) | NRS1 only |
+| WASP-166b | PASS | 0.22 sigma, error ratio 0.93 (NRS1 only) | offset 43 ppm |
 
 `TOI-1130b.done` was written by the old `compare.py`, which marked a FAIL as done. The new `compare.py` exits
 nonzero, so a fail now leaves `.failed`.
