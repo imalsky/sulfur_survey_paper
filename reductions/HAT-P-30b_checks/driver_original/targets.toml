@@ -1,0 +1,44 @@
+# One table per target; detector sub-tables hold the per-detector settings.
+# System parameters: NASA Exoplanet Archive pscomppars.csv (scratch/survey_decisions/hosts_params).
+# Stellar parameters for ExoTiC-LD: same file (they equal Table 1 of the HAT-P-30b paper).
+
+[HAT-P-30b]
+program = "3838"
+obs = 5
+grating = "G395H"
+uncal_dir = "uncal"
+ncpu = 32
+ncpu_fit = 1               # emcee pool: one model call is 0.03 ms, so a pool is slower than serial
+exotic_ld_direc = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/exotic_ld_data"
+period = 2.8106            # d, held fixed
+t0_bjd = 2457775.212778    # BJD_TDB, any epoch; the driver moves it to the observed transit
+a_rs = 7.43
+inc = 83.6                 # deg
+rp_rs = 0.1109
+a_lo = 3.0
+a_hi = 12.0
+inc_lo = 70.0
+inc_hi = 90.0
+t0_halfwidth_d = 0.05      # uniform prior half-width on mid-transit time
+teff = 6304
+logg = 4.36
+feh = 0.13
+nwalkers = 50              # white-light fit of the paper; spectroscopic fits use the same
+nsteps = 3000
+nburn = 1000
+
+[HAT-P-30b.nrs1]
+xwindow = [600, 2044]
+ywindow = [0, 32]
+bg_hw = 8
+ignore_low = 600           # trace-mask columns below this reuse the value at this column; -1 = none
+bins_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs1.txt"
+paper_white = {t0_bjd = 2460380.639378, rp_rs = 0.110156, a_rs = 6.819, inc = 82.746}  # Claringbold et al. Table 2, Eureka! NRS1
+
+[HAT-P-30b.nrs2]
+xwindow = [5, 2044]
+ywindow = [0, 32]
+bg_hw = 10
+ignore_low = -1
+bins_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs2.txt"
+paper_white = {t0_bjd = 2460380.639344, rp_rs = 0.10991, a_rs = 6.799, inc = 82.717}  # Claringbold et al. Table 2, Eureka! NRS2

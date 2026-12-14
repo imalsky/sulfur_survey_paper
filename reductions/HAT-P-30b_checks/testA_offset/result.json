@@ -1,0 +1,184 @@
+{
+ "question": "constant +12 ppm offset (ours - published) per detector",
+ "method": "Eureka! 1.4 Stage 5 lsq on the original Stage 4 light curves, one setting changed per variant; lsq reproduces the emcee offset (12.0/12.0 vs 12.08/12.02 ppm)",
+ "variants": {
+  "V0_base": "as the original run: t0, a/R*, i fixed to our white-light fit; ExoTiC-LD Stagger quadratic, minmu 0.2",
+  "V1_paper_orbit": "t0, a/R*, i fixed to Claringbold et al. Table 2 (Eureka!, per detector)",
+  "V2_ld010": "LD at mu_min 0.10 (ExoTiC-LD default; Eureka! <=1.0 passes no minmu), our orbit",
+  "V3_ld010_own_white": "LD mu_min 0.10 and a white-light emcee refit with it (50 walkers, 3000 steps)",
+  "V4_ld010_paper_orbit": "LD mu_min 0.10 and the paper's orbit",
+  "V5_quadtrend": "quadratic time trend (c2 free) instead of linear"
+ },
+ "white_fits": {
+  "ours_minmu0.2": {
+   "nrs1": {
+    "a": 6.8003,
+    "inc": 82.7133,
+    "rp": 0.110202
+   },
+   "nrs2": {
+    "a": 6.7886,
+    "inc": 82.697,
+    "rp": 0.109893
+   }
+  },
+  "ours_minmu0.10": {
+   "nrs1": {
+    "a": 6.8044,
+    "inc": 82.7231,
+    "rp": 0.110219
+   },
+   "nrs2": {
+    "a": 6.7919,
+    "inc": 82.7049,
+    "rp": 0.109911
+   }
+  },
+  "paper_table2": {
+   "nrs1": {
+    "a": "6.819+-0.021",
+    "inc": "82.746+-0.031",
+    "rp": "0.110156+-0.000090"
+   },
+   "nrs2": {
+    "a": "6.799+-0.018",
+    "inc": "82.717+-0.026",
+    "rp": "0.10991+-0.00011"
+   }
+  }
+ },
+ "results_ppm": {
+  "V0_base": {
+   "nrs1": {
+    "offset_weighted_ppm": 11.97,
+    "offset_mean_ppm": 11.12,
+    "slope_ppm_per_um": 5.71,
+    "resid_rms_sigma": 0.25,
+    "change_vs_ref_mean_ppm": 0.0,
+    "change_vs_ref_rms_ppm": 0.0
+   },
+   "nrs2": {
+    "offset_weighted_ppm": 11.99,
+    "offset_mean_ppm": 12.61,
+    "slope_ppm_per_um": -17.92,
+    "resid_rms_sigma": 0.3,
+    "change_vs_ref_mean_ppm": 0.0,
+    "change_vs_ref_rms_ppm": 0.0
+   }
+  },
+  "V1_paper_orbit": {
+   "nrs1": {
+    "offset_weighted_ppm": -17.0,
+    "offset_mean_ppm": -17.94,
+    "slope_ppm_per_um": 8.01,
+    "resid_rms_sigma": 0.25,
+    "change_vs_ref_mean_ppm": -29.06,
+    "change_vs_ref_rms_ppm": 0.82
+   },
+   "nrs2": {
+    "offset_weighted_ppm": -9.56,
+    "offset_mean_ppm": -8.95,
+    "slope_ppm_per_um": -17.94,
+    "resid_rms_sigma": 0.3,
+    "change_vs_ref_mean_ppm": -21.56,
+    "change_vs_ref_rms_ppm": 0.47
+   }
+  },
+  "V2_ld010": {
+   "nrs1": {
+    "offset_weighted_ppm": 30.88,
+    "offset_mean_ppm": 30.28,
+    "slope_ppm_per_um": -0.4,
+    "resid_rms_sigma": 0.25,
+    "change_vs_ref_mean_ppm": 19.16,
+    "change_vs_ref_rms_ppm": 1.76
+   },
+   "nrs2": {
+    "offset_weighted_ppm": 28.17,
+    "offset_mean_ppm": 28.96,
+    "slope_ppm_per_um": -16.45,
+    "resid_rms_sigma": 0.3,
+    "change_vs_ref_mean_ppm": 16.35,
+    "change_vs_ref_rms_ppm": 1.11
+   }
+  },
+  "V4_ld010_paper_orbit": {
+   "nrs1": {
+    "offset_weighted_ppm": 1.31,
+    "offset_mean_ppm": 0.6,
+    "slope_ppm_per_um": 2.11,
+    "resid_rms_sigma": 0.25,
+    "change_vs_ref_mean_ppm": -10.52,
+    "change_vs_ref_rms_ppm": 1.11
+   },
+   "nrs2": {
+    "offset_weighted_ppm": 6.27,
+    "offset_mean_ppm": 7.05,
+    "slope_ppm_per_um": -16.5,
+    "resid_rms_sigma": 0.3,
+    "change_vs_ref_mean_ppm": -5.56,
+    "change_vs_ref_rms_ppm": 1.15
+   }
+  },
+  "V5_quadtrend": {
+   "nrs1": {
+    "offset_weighted_ppm": 50.05,
+    "offset_mean_ppm": 48.57,
+    "slope_ppm_per_um": -9.5,
+    "resid_rms_sigma": 1.14,
+    "change_vs_ref_mean_ppm": 37.45,
+    "change_vs_ref_rms_ppm": 54.39
+   },
+   "nrs2": {
+    "offset_weighted_ppm": 9.6,
+    "offset_mean_ppm": 7.71,
+    "slope_ppm_per_um": -23.12,
+    "resid_rms_sigma": 0.93,
+    "change_vs_ref_mean_ppm": -4.9,
+    "change_vs_ref_rms_ppm": 73.81
+   }
+  },
+  "V3_ld010_own_white": {
+   "nrs1": {
+    "offset_weighted_ppm": 15.89,
+    "offset_mean_ppm": 15.24,
+    "slope_ppm_per_um": 0.79,
+    "resid_rms_sigma": 0.25,
+    "change_vs_ref_mean_ppm": 4.12,
+    "change_vs_ref_rms_ppm": 1.44
+   },
+   "nrs2": {
+    "offset_weighted_ppm": 16.2,
+    "offset_mean_ppm": 16.99,
+    "slope_ppm_per_um": -16.41,
+    "resid_rms_sigma": 0.3,
+    "change_vs_ref_mean_ppm": 4.38,
+    "change_vs_ref_rms_ppm": 1.11
+   }
+  }
+ },
+ "relative_offset_nrs2_minus_nrs1_ours_vs_published_ppm": 0.02,
+ "verdict": "No single setting reproduces the +12 ppm. The depth level is set mainly by the white-light geometry: fixing a/R* and i to the paper's Table 2 values moves every bin by -29/-22 ppm (a shift of about 1 paper sigma in a/R* and i). With the paper's geometry and ExoTiC-LD mu_min 0.10 the offset is +1.3/+6.3 ppm. mu_min 0.10 (inferred for the paper: Eureka! <=1.0 passes no minmu; ExoTiC-LD default 0.10) reproduces the paper's white Rp/R* at its geometry (0.110152 vs 0.110156; 0.109867 vs 0.10991), minmu 0.2 does not (-1.0 sigma both). Why our white fit gives a/R* 6.800-6.804 against the paper's 6.819 is not found. The relative NRS2-NRS1 offset is -0.06 ppm, a common shift is absorbed by prior_lnR0, and the survey reads the published spectrum, so nothing needs to change.",
+ "white_rp_at_paper_geometry_lsq": {
+  "paper": {
+   "nrs1": "0.110156+-0.000090",
+   "nrs2": "0.10991+-0.00011"
+  },
+  "minmu0.2": {
+   "nrs1": 0.110069,
+   "nrs2": 0.109795
+  },
+  "minmu0.10": {
+   "nrs1": 0.110152,
+   "nrs2": 0.109867
+  }
+ },
+ "other_evidence": {
+  "v10_column_masked_offset_ppm": [
+   12.3,
+   12.3
+  ],
+  "note": "jwst 1.12.2 / pmap 1253 / Eureka! v1.0 Stage 1-2 give the same offset, so Stage 1-2 version and reference files are not the cause",
+  "survey_input": "data/survey/hatp30b/G395H_NRS{1,2}_R100.csv equal the published Zenodo spectrum (max |rp^2 - published| 1e-5 ppm): the retrieval never reads this reduction"
+ }
+}

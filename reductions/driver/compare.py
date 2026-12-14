@@ -1,0 +1,143 @@
+"""Write the science spectra of one target and compute the pass bar against its published spectrum.
+
+usage: compare.py TARGET
+
+Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<grating>_<DET>_R100.csv in the
+vulcan-retrieval survey format. The pass bar uses the second Stage 4-5 pass on the published bin edges, so
+every compared bin is the same wavelength range in both spectra. Per group (detector of the visit), after
+removing one constant depth offset (weighted mean of ours - published, weights 1/sigma^2):
+  sigma = sqrt(our error^2 + published error^2), resid = (ours - offset - published) / sigma,
+  pass = median |resid| < 0.5 and fraction |resid| > 2 below 5 % and median(our error / published error)
+  inside [0.7, 1.4].
+Also reported: the weighted straight line of (ours - offset - published) against wavelength (ppm/um).
+Writes TARGET/compare.json and TARGET/compare.png.
+"""
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
+from sciplot import INK, MS, RED, legend, panels  # noqa: E402
+
+from reduce import detectors, load_settings, topdir_of  # noqa: E402
+
+PPM = 1e6
+MEDIAN_ABS_LIMIT = 0.5
+FRACTION_2SIGMA_LIMIT = 0.05
+ERROR_RATIO_RANGE = (0.7, 1.4)
+EDGE_TOL_UM = 1e-5
+
+
+def fitted_rp(topdir, det: str, variant: str) -> pd.DataFrame:
+    """Per channel: Rp/R* median and the 16th/84th percentile distances, in channel order."""
+    files = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
+    rows = []
+    for f in files:
+        t = pd.read_csv(f).set_index("Parameter")
+        ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
+        rows.append({"ch": ch, "rp": t.loc["rp", "50th"], "err_lo": t.loc["rp", "50th"] - t.loc["rp", "16th"],
+                     "err_hi": t.loc["rp", "84th"] - t.loc["rp", "50th"],
+                     "scatter_mult": t.loc["scatter_mult", "50th"]})
+    out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
+    edges = np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt"))
+    if len(out) != len(edges) or not np.array_equal(out["ch"].to_numpy(), np.arange(len(edges))):
+        raise ValueError(f"{det} {variant}: fitted channels {out['ch'].tolist()} do not match {len(edges)} bins")
+    out["wave_low"], out["wave_hig"] = edges[:, 0], edges[:, 1]
+    return out
+
+
+def write_science(target: str, topdir, det: str, grating: str) -> str:
+    f = fitted_rp(topdir, det, "sci")
+    t = pd.DataFrame({"wave": 0.5 * (f["wave_low"] + f["wave_hig"]), "wave_low": f["wave_low"],
+                      "wave_hig": f["wave_hig"], "rp/rs": f["rp"], "rp/rs_err_low": f["err_lo"],
+                      "rp/rs_err_hih": f["err_hi"]})
+    (topdir / "spectrum").mkdir(exist_ok=True)
+    name = f"{grating}_{det.upper()}_R100.csv"
+    t.to_csv(topdir / "spectrum" / name)
+    return name
+
+
+def group_bar(topdir, det: str, pub_file: str) -> dict:
+    ours = fitted_rp(topdir, det, "pub")
+    pub = pd.read_csv(pub_file)
+    idx = []
+    for lo, hi in zip(ours["wave_low"], ours["wave_hig"]):
+        m = np.flatnonzero((np.abs(pub["wave_low"] - lo) < EDGE_TOL_UM) & (np.abs(pub["wave_hig"] - hi) < EDGE_TOL_UM))
+        if len(m) != 1:
+            raise ValueError(f"{det}: our bin {lo}-{hi} um matches {len(m)} published bins")
+        idx.append(m[0])
+    dropped = pub.drop(index=idx)
+    pub = pub.loc[idx].reset_index(drop=True)
+    rp_pub = pub["rp/rs"].to_numpy()
+    d_pub = rp_pub**2
+    e_pub = 2 * rp_pub * 0.5 * (pub["rp/rs_err_low"].to_numpy() + pub["rp/rs_err_hih"].to_numpy())
+    rp = ours["rp"].to_numpy()
+    d_ours = rp**2
+    e_ours = 2 * rp * 0.5 * (ours["err_lo"].to_numpy() + ours["err_hi"].to_numpy())
+    sigma = np.hypot(e_ours, e_pub)
+    w = 1.0 / sigma**2
+    offset = float(np.sum(w * (d_ours - d_pub)) / np.sum(w))
+    diff = d_ours - offset - d_pub
+    resid = diff / sigma
+    wave = 0.5 * (ours["wave_low"] + ours["wave_hig"]).to_numpy()
+    coef, cov = np.polyfit(wave - wave.mean(), diff, 1, w=1.0 / sigma, cov="unscaled")
+    med_abs = float(np.median(np.abs(resid)))
+    frac2 = float(np.mean(np.abs(resid) > 2))
+    ratio = float(np.median(e_ours / e_pub))
+    checks = {"median_abs_resid_below_0.5": med_abs < MEDIAN_ABS_LIMIT,
+              "fraction_beyond_2sigma_below_0.05": frac2 < FRACTION_2SIGMA_LIMIT,
+              "error_ratio_in_0.7_1.4": ERROR_RATIO_RANGE[0] <= ratio <= ERROR_RATIO_RANGE[1]}
+    return {"n_bins": len(wave), "published_bins_not_compared_um": [[float(a), float(b)] for a, b in
+                                                                    zip(dropped["wave_low"], dropped["wave_hig"])],
+            "offset_ppm": offset * PPM, "median_abs_resid_sigma": med_abs, "fraction_beyond_2sigma": frac2,
+            "median_error_ratio_ours_over_published": ratio,
+            "slope_ppm_per_um": float(coef[0] * PPM), "slope_err_ppm_per_um": float(np.sqrt(cov[0, 0]) * PPM),
+            "median_scatter_mult": float(np.median(ours["scatter_mult"])), "checks": checks,
+            "pass": bool(all(checks.values())),
+            "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid)}
+
+
+def main() -> None:
+    target = sys.argv[1]
+    topdir = topdir_of(target)
+    dets = detectors(target)
+    out = {"target": target, "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
+           "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+           "orbit": {k: v for k, v in json.loads((topdir / "orbit.json").read_text()).items()
+                     if k in ("t0_bjd_tdb", "a_rs", "inc")}, "groups": {}, "science_files": []}
+    fig, axes = panels(2, len(dets))
+    axes = np.asarray(axes).reshape(2, len(dets))
+    for col, det in enumerate(dets):
+        s = load_settings(target, det)
+        out["science_files"].append(write_science(target, topdir, det, s["grating"]))
+        g = group_bar(topdir, det, s["pub_file"])
+        wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
+        out["groups"][det] = dict(g, published=s["pub_label"], published_file=s["pub_file"])
+        ax = axes[0, col]
+        ax.errorbar(wave, d_pub * PPM, e_pub * PPM, fmt="o", color=INK, ms=MS, elinewidth=0.8, capsize=0,
+                    label=f"{s['pub_label']} ({det.upper()})")
+        ax.errorbar(wave, d_ours * PPM, e_ours * PPM, fmt="s", color=RED, ms=MS, elinewidth=0.8, capsize=0,
+                    label=f"this work, offset {g['offset_ppm']:+.0f} ppm removed")
+        ax.set_xlabel(r"wavelength ($\mu$m)")
+        ax.set_ylabel("transit depth (ppm)")
+        legend(ax)
+        ax = axes[1, col]
+        ax.plot(wave, resid, "o", color=RED, ms=MS)
+        ax.axhline(0, color=INK, lw=0.8)
+        ax.set_xlabel(r"wavelength ($\mu$m)")
+        ax.set_ylabel(r"difference / combined error ($\sigma$)")
+    out["pass_all"] = bool(all(g["pass"] for g in out["groups"].values()))
+    (topdir / "compare.json").write_text(json.dumps(out, indent=1))
+    fig.savefig(topdir / "compare.png", dpi=300)
+    for det, g in out["groups"].items():
+        print(det, {k: g[k] for k in ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
+                                      "median_error_ratio_ours_over_published", "slope_ppm_per_um", "pass")})
+    print("PASS" if out["pass_all"] else "FAIL")
+
+
+if __name__ == "__main__":
+    main()

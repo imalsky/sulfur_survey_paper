@@ -1,0 +1,21 @@
+# Eureka! Control File for Stage 2: Data Reduction
+
+# Stage 2 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-2
+
+suffix              nrs1_rateints    # Data file suffix
+
+# Note: different instruments and modes will use different steps by default
+skip_wavecorr           True    # By default is skipped for TSO data
+skip_flat_field         True    # Set this to False if you want to compute calibrated stellar spectra.
+skip_photom             True	# Recommended to skip to get better uncertainties out of Stage 3. Set this to False if you want to compute calibrated stellar spectra.
+skip_extract_1d         True
+
+# Diagnostics
+hide_plots              True    # If True, plots will automatically be closed rather than popping up
+
+# Project directory
+topdir              /home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/HAT-P-30b/
+
+# Directories relative to topdir
+inputdir            nrs1/Stage1/S1_2026-12-10_hatp30b_nrs1_run1/
+outputdir           nrs1/Stage2/

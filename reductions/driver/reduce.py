@@ -1,0 +1,274 @@
+"""Render Eureka! control files for one target from targets.toml and run one step of its reduction.
+
+usage:
+  reduce.py TARGET DETECTOR stage {1,2,3}      Stages 1-3 of one detector
+  reduce.py TARGET DETECTOR s4 {sci,pub}       Stage 4 on the science grid or the published grid
+  reduce.py TARGET s5 {sci,pub}                Stage 5 of every detector, channels split over CPUs 24-55
+  reduce.py s5chunk ECF_DIR LABEL SEED         one Stage 5 process (called by the s5 step)
+
+Each step reads the newest output folder of the step before it. Every setting comes from targets.toml; a
+missing key is an error. The orbit (a/R*, inclination, mid-transit time) of Stage 5 comes from orbit.json,
+written by white_fit.py.
+"""
+import glob
+import importlib
+import json
+import os
+import string
+import subprocess
+import sys
+import threading
+import time
+import tomllib
+from pathlib import Path
+
+import numpy as np
+
+DRIVER = Path(__file__).resolve().parent
+TEMPLATES = DRIVER / "templates"
+LD_PREFETCH_TIMEOUT_S = 900
+DISK_POLL_S = 20
+MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
+S5_CPUS = list(range(24, 56))  # the CPUs this reduction may use
+CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
+STAGE_FUNCS = {
+    1: ("eureka.S1_detector_processing.s1_process", "rampfitJWST"),
+    2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
+    3: ("eureka.S3_data_reduction.s3_reduce", "reduce"),
+    4: ("eureka.S4_generate_lightcurves.s4_genLC", "genlc"),
+}
+
+
+def load_targets() -> dict:
+    with open(DRIVER / "targets.toml", "rb") as f:
+        return tomllib.load(f)
+
+
+def detectors(target: str) -> list[str]:
+    t = load_targets()[target]
+    return sorted(k for k, v in t.items() if isinstance(v, dict))
+
+
+def load_settings(target: str, detector: str) -> dict:
+    """Merge defaults, the grating's detector defaults, the target table and its detector sub-table."""
+    table = load_targets()
+    if target not in table or target in ("defaults", "excluded"):
+        raise KeyError(f"target {target!r} not in targets.toml")
+    t = dict(table[target])
+    dets = {k: t.pop(k) for k in list(t) if isinstance(t[k], dict)}
+    if detector not in dets:
+        raise KeyError(f"detector {detector!r} not in targets.toml for {target}; known: {sorted(dets)}")
+    d = table["defaults"]
+    s = {k: v for k, v in d.items() if not isinstance(v, dict)}
+    s.update(d[t["grating"]][detector])
+    s.update(t)
+    s.update(dets[detector])
+    s["target"], s["detector"] = target, detector
+    s["label"] = f"{target.lower().replace('-', '')}_{detector}"
+    return s
+
+
+def topdir_of(target: str) -> Path:
+    return DRIVER.parent / target
+
+
+def dir_bytes(path: Path) -> int:
+    total = 0
+    for root, _, files in os.walk(path):
+        for name in files:
+            try:
+                total += os.path.getsize(os.path.join(root, name))
+            except OSError:
+                pass
+    return total
+
+
+def newest_dir(topdir: Path, detector: str, folder: str) -> str:
+    runs = sorted(glob.glob(str(topdir / detector / folder / "S*_*")), key=os.path.getmtime)
+    if not runs:
+        raise FileNotFoundError(f"no output under {topdir / detector / folder}; run that step first")
+    return os.path.relpath(runs[-1], topdir) + "/"
+
+
+def bin_edges(spec: str) -> tuple[np.ndarray, np.ndarray]:
+    """Lower and upper bin edges (um) from a (mid, full width) text file, a published csv or 'R100:lo:hi'."""
+    if spec.startswith("R100:"):
+        lo_um, hi_um = (float(x) for x in spec.split(":")[1:])
+        n = int(np.floor(np.log(hi_um / lo_um) / np.log(CONSTANT_R_RATIO)))
+        edges = lo_um * CONSTANT_R_RATIO ** np.arange(n + 1)
+        return edges[:-1], edges[1:]
+    if spec.endswith(".csv"):
+        import pandas as pd
+
+        t = pd.read_csv(spec)
+        return t["wave_low"].to_numpy(float), t["wave_hig"].to_numpy(float)
+    mid, width = np.loadtxt(spec, usecols=(0, 1), unpack=True)
+    return mid - 0.5 * width, mid + 0.5 * width
+
+
+def write_bins(s: dict, topdir: Path, variant: str) -> tuple[str, float, float]:
+    """Write the Eureka! `wave_input` file for one grid; drop bins the extracted spectrum barely covers.
+
+    A bin covered for less than MIN_BIN_COVERAGE of its width is dropped (printed): its depth would be labelled
+    at a wavelength it does not sample. Overlapping bins are allowed only on the published grid, whose edges
+    for some papers come from rounded archive bandwidths.
+    """
+    import h5py
+
+    lo, hi = bin_edges(s["sci_bins"] if variant == "sci" else s["pub_file"])
+    if variant == "sci" and np.any(lo[1:] < hi[:-1] - 1e-6):
+        raise ValueError(f"science bins {s['sci_bins']} overlap")
+    spec = glob.glob(str(topdir / newest_dir(topdir, s["detector"], "Stage3") / "*" / "S3_*_SpecData.h5"))
+    if len(spec) != 1:
+        raise FileNotFoundError(f"expected one Stage 3 SpecData file for {s['detector']}, found {spec}")
+    with h5py.File(spec[0], "r") as f:
+        wave = np.sort(np.asarray(f["wave_1d"][:], dtype=np.float64))
+    half_pix = 0.5 * np.median(np.diff(wave))
+    covered = np.clip(np.minimum(hi, wave[-1] + half_pix) - np.maximum(lo, wave[0] - half_pix), 0.0, None) / (hi - lo)
+    keep = covered >= MIN_BIN_COVERAGE
+    for a, b, c in zip(lo[~keep], hi[~keep], covered[~keep]):
+        print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, {c:.0%} covered by data")
+    if not keep.any():
+        raise ValueError(f"{s['detector']} {variant}: no bin is covered by the extracted spectrum")
+    lo, hi = lo[keep], hi[keep]
+    path = topdir / s["detector"] / f"bins_{variant}.txt"
+    np.savetxt(path, np.column_stack([lo, hi]), fmt="%.6f")
+    return str(path), float(lo.min()), float(hi.max())
+
+
+def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") -> None:
+    det = s["detector"]
+    values = dict(s, topdir=str(topdir) + "/", xwindow=str(s["xwindow"]), ywindow=str(s["ywindow"]),
+                  ignore_low="None" if s["ignore_low"] < 0 else str(s["ignore_low"]))
+    if stage == 1:
+        values.update(inputdir=s["uncal_dir"] + "/", outputdir=f"{det}/Stage1/")
+    elif stage in (2, 3):
+        values.update(inputdir=newest_dir(topdir, det, f"Stage{stage - 1}"), outputdir=f"{det}/Stage{stage}/")
+    else:
+        values.update(inputdir=newest_dir(topdir, det, "Stage3"), outputdir=f"{det}/Stage4_{variant}/")
+        values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant)
+    ecf_dir.mkdir(parents=True, exist_ok=True)
+    text = string.Template((TEMPLATES / f"S{stage}.ecf").read_text()).substitute(values)
+    (ecf_dir / f"S{stage}_{s['label']}.ecf").write_text(text)
+
+
+def log_stage(topdir: Path, rec: dict, t_start: float, peak: int) -> None:
+    rec.update(wall_s=round(time.time() - t_start, 1), peak_topdir_bytes=peak, end_topdir_bytes=dir_bytes(topdir))
+    with open(topdir / "stage_log.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    print("STAGE_DONE", rec, flush=True)
+
+
+def run_with_disk_poll(topdir: Path, func, rec: dict) -> None:
+    peak = [dir_bytes(topdir)]
+    stop = threading.Event()
+
+    def poll():
+        while not stop.wait(DISK_POLL_S):
+            peak[0] = max(peak[0], dir_bytes(topdir))
+
+    thread = threading.Thread(target=poll, daemon=True)
+    thread.start()
+    t0 = time.time()
+    try:
+        func()
+    finally:
+        stop.set()
+        thread.join()
+    log_stage(topdir, rec, t0, max(peak[0], dir_bytes(topdir)))
+
+
+def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
+    s = load_settings(target, det)
+    topdir = topdir_of(target)
+    ecf_dir = topdir / "ecf" / det / (f"s{stage}_{variant}" if variant else f"s{stage}")
+    if stage == 4:
+        subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], "stagger",
+                        str(s["feh"]), str(s["teff"]), str(s["logg"]), f"JWST_NIRSpec_{s['grating']}"],
+                       check=True, timeout=LD_PREFETCH_TIMEOUT_S)
+    render(s, stage, topdir, ecf_dir, variant)
+    modname, func = STAGE_FUNCS[stage]
+    fn = getattr(importlib.import_module(modname), func)
+    rec = {"target": target, "detector": det, "stage": stage, "variant": variant}
+    run_with_disk_poll(topdir, lambda: fn(s["label"], ecf_path=str(ecf_dir) + "/"), rec)
+
+
+def render_s5_chunk(s: dict, topdir: Path, variant: str, orbit: dict, chunk: int, skip: list[int]) -> Path:
+    det = s["detector"]
+    ecf_dir = topdir / "ecf" / det / f"s5_{variant}_chunk{chunk:02d}"
+    ecf_dir.mkdir(parents=True, exist_ok=True)
+    values = dict(s, topdir=str(topdir) + "/", ncpu_fit=1, inputdir=newest_dir(topdir, det, f"Stage4_{variant}"),
+                  outputdir=f"{det}/Stage5_{variant}/chunk{chunk:02d}/", fit_par="./S5_fit_par.epf",
+                  time_offset=orbit["time_offset"], t0_rel=orbit["t0_bmjd"] - orbit["time_offset"],
+                  a_fixed=orbit["a_rs"], inc_fixed=orbit["inc"], rp_start=orbit["detectors"][det]["rp"])
+    text = string.Template((TEMPLATES / "S5.ecf").read_text()).substitute(values) + f"\nskip_channels {skip}\n"
+    (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
+    (ecf_dir / "S5_fit_par.epf").write_text(string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values))
+    return ecf_dir
+
+
+def run_s5(target: str, variant: str) -> None:
+    """Fit every spectroscopic channel of every detector, one process per CPU, channels dealt round-robin."""
+    topdir = topdir_of(target)
+    orbit = json.loads((topdir / "orbit.json").read_text())
+    jobs = []  # (settings, channel)
+    for det in detectors(target):
+        nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
+        s = load_settings(target, det)
+        jobs += [(s, ch, nch) for ch in range(nch)]
+    nproc = min(len(S5_CPUS), len(jobs))
+    procs = []
+    t0 = time.time()
+    for k in range(nproc):
+        mine = jobs[k::nproc]
+        by_det: dict[str, list[int]] = {}
+        for s, ch, nch in mine:
+            by_det.setdefault(s["detector"], []).append(ch)
+        cmds = []
+        for det, chans in by_det.items():
+            s = load_settings(target, det)
+            nch = next(n for ss, _, n in jobs if ss["detector"] == det)
+            skip = [c for c in range(nch) if c not in chans]
+            ecf_dir = render_s5_chunk(s, topdir, variant, orbit, k, skip)
+            cmds.append(f"{sys.executable} -I {DRIVER / 'reduce.py'} s5chunk {ecf_dir} {s['label']} {1000 + k}")
+        log = open(topdir / "logs" / f"s5_{variant}_chunk{k:02d}.log", "w")
+        env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
+                   NUMEXPR_NUM_THREADS="1")
+        procs.append((k, subprocess.Popen(["taskset", "-c", str(S5_CPUS[k]), "/bin/bash", "-c", " && ".join(cmds)],
+                                          stdout=log, stderr=subprocess.STDOUT, env=env)))
+    failed = [k for k, p in procs if p.wait() != 0]
+    if failed:
+        raise RuntimeError(f"Stage 5 {variant}: chunks {failed} failed; see {topdir / 'logs'}")
+    for det in detectors(target):
+        nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
+        found = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
+        if len(found) != nch:
+            raise RuntimeError(f"Stage 5 {variant} {det}: {len(found)} fitted channels, expected {nch}")
+    log_stage(topdir, {"target": target, "detector": "all", "stage": 5, "variant": variant, "nproc": nproc},
+              t0, dir_bytes(topdir))
+
+
+def run_s5_chunk(ecf_dir: str, label: str, seed: str) -> None:
+    np.random.seed(int(seed))  # Eureka! draws its walker start positions from numpy's global generator
+    from eureka.S5_lightcurve_fitting.s5_fit import fitlc
+
+    fitlc(label, ecf_path=ecf_dir + "/")
+
+
+def main() -> None:
+    a = sys.argv[1:]
+    if a[0] == "s5chunk":
+        run_s5_chunk(*a[1:4])
+    elif a[1] == "s5":
+        (topdir_of(a[0]) / "logs").mkdir(parents=True, exist_ok=True)
+        run_s5(a[0], a[2])
+    elif a[2] == "stage" and a[3] in ("1", "2", "3"):
+        run_stage(a[0], a[1], int(a[3]))
+    elif a[2] == "s4" and a[3] in ("sci", "pub"):
+        run_stage(a[0], a[1], 4, a[3])
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

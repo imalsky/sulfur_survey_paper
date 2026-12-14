@@ -1,0 +1,23 @@
+# Stage 5 Fit Parameters Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-5-fit-parameters
+
+
+# Free? column: free, fixed, white_fixed (fitted on the white-light curve, then held fixed in the
+# spectroscopic fits). Priors are uniform, with bounds wide around the table's starting values.
+time_offset  $time_offset   'independent'   # BMJD_TDB subtracted from the time axis
+
+rp           $rp_rs         'free'          0            0.5          U
+per          $period        'fixed'         $period      1e-5         N
+t0           $t0_offset     'white_fixed'   $t0_lo       $t0_hi       U
+inc          $inc           'white_fixed'   $inc_lo      $inc_hi      U
+a            $a_rs          'white_fixed'   $a_lo        $a_hi        U
+ecc          0.0            'fixed'         0            1            U
+w            90.            'fixed'         0            180          U
+
+# Quadratic limb darkening, both coefficients held at the ExoTiC-LD values made in Stage 4.
+limb_dark   'quadratic'     'independent'
+u1          0.2             'fixed'         0           1           U
+u2          0.2             'fixed'         0           1           U
+
+# Baseline offset and linear slope in time. No error-inflation term.
+c0          1.0             'free'          0.9         1.1         U
+c1          0               'free'          -0.1        0.1         U

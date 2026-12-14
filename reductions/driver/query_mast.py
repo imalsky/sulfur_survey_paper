@@ -1,0 +1,44 @@
+"""List or download the science uncal files of one JWST NIRSpec observation from MAST, then verify sizes.
+
+usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2)
+A downloaded file whose size differs from the MAST product size is an error (a retry fetches it again).
+"""
+import os
+import sys
+
+import numpy as np
+from astroquery.mast import Observations
+
+Observations.TIMEOUT = 120  # s, per MAST request
+MIN_SCIENCE_BYTES = 10**8  # science uncal files are about 1 GB, TA files under 1 MB
+prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
+tag = f"jw0{prog}{obs:03d}"
+t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog,
+                                instrument_name="NIRSPEC/SLIT", dataRights="PUBLIC")
+t = t[[str(i).startswith(f"jw0{prog}-o{obs:03d}") for i in t["obs_id"]]]
+prods = Observations.get_product_list(t)
+keep = [str(f).startswith(tag) and any(str(f).endswith(f"_{d}_uncal.fits") for d in dets)
+        for f in prods["productFilename"]]
+sel = prods[keep]
+sel = sel[[int(s) > MIN_SCIENCE_BYTES for s in sel["size"]]]  # drops the small target-acquisition files
+_, first = np.unique(sel["productFilename"], return_index=True)
+sel = sel[sorted(first)]
+if len(sel) == 0:
+    raise SystemExit(f"no science uncal files for program {prog} obs {obs} detectors {dets}")
+for r in sel:
+    print(r["productFilename"], r["size"])
+print("total bytes", sum(int(s) for s in sel["size"]), flush=True)
+if action == "download":
+    os.makedirs(outdir, exist_ok=True)
+    Observations.download_products(sel, download_dir=outdir, flat=True, cache=True)
+    wrong = []
+    for r in sel:
+        path = os.path.join(outdir, str(r["productFilename"]))
+        size = os.path.getsize(path) if os.path.exists(path) else -1
+        if size != int(r["size"]):
+            wrong.append(f"{r['productFilename']}: {size} bytes on disk, MAST says {int(r['size'])}")
+            if size >= 0:
+                os.remove(path)
+    if wrong:
+        raise SystemExit("incomplete download: " + "; ".join(wrong))
+    print("DOWNLOAD_VERIFIED", len(sel), "files", flush=True)

@@ -1,0 +1,1509 @@
+                                              MNRAS 000, 1–16 (2025)                                             Preprint 13 September 2025                   Compiled using MNRAS LATEX style file v3.0
+
+
+
+
+                                              Tracing the formation and migration history: molecular signatures in the
+                                              atmosphere of misaligned hot Jupiter WASP-94Ab using JWST
+                                              NIRSpec/G395H
+
+                                              Eva-Maria Ahrer ,1★, Siddharth Gandhi ,2,3 , Lili Alderson ,4 , James Kirk ,5 , Johanna Teske ,6,7 ,
+                                              Richard A. Booth ,8 , Catriona H. McDonald ,9 , Duncan A. Christie ,1 , Alastair B. Claringbold ,2,3 ,
+                                              Rebecca Nealon ,2,3 , Vatsal Panwar ,2,3 Dimitri Veras ,2,3,10 , Hannah R. Wakeford ,11 Peter J. Wheatley ,2,3 ,
+arXiv:2505.11224v2 [astro-ph.EP] 4 Jun 2025
+
+
+
+
+                                              Maria Zamyatina ,12
+                                              1 Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany
+                                              2 Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+                                              3 Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+                                              4 Department of Astronomy, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+                                              5 Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+                                              6 Earth and Planets Laboratory, Carnegie Institution for Science, 5241 Broad Branch Road, NW, Washington, DC 20015, USA
+                                              7 The Observatories of the Carnegie Institution for Science, 813 Santa Barbara St., Pasadena, CA 91101, USA
+                                              8 School of Physics and Astronomy, University of Leeds, Leeds LS2 9JT, UK
+                                              9 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge, CB3 0HA, UK
+                                              10 Centre for Space Domain Awareness, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+                                              11 School of Physics, University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol BS8 1TL, UK
+                                              12 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+
+
+
+
+                                              Accepted XXX. Received YYY; in original form ZZZ
+
+
+
+                                              ABSTRACT
+                                              The discovery of hot Jupiters that orbit very close to their host stars has long challenged traditional models of planetary formation
+                                              and migration. Characterising their atmospheric composition — mainly in the form of the carbon-to-oxygen (C/O) ratio and
+                                              metallicity — can provide insights into their formation locations and evolution pathways. With JWST we can characterise the
+                                              atmospheres of these types of planets more precisely than previously possible, primarily because it allows us to determine both
+                                              their atmospheric oxygen and carbon composition. Here, we present a JWST NIRSpec/G395H transmission spectrum from 2.8 –
+                                              5.1 µm of WASP-94Ab, an inflated hot Jupiter with a retrograde misaligned orbit around its F-type host star. We find a relatively
+                                              cloud-free atmosphere, with absorption features of H2 O and CO2 at detection significances of ∼ 4𝜎 and ∼ 11𝜎, respectively. In
+                                              addition, we detect tentative evidence of CO absorption at ∼ 3𝜎, as well as hints of sulphur with the detection of H2 S at a ∼ 2.5𝜎
+                                              confidence level. Our favoured equilibrium chemistry model determines a C/O ratio of 0.49+0.08   −0.13 for WASP-94Ab’s atmosphere,
+                                              which is substellar compared to the star’s C/O ratio of 0.68 ± 0.10. The retrieved atmospheric metallicity is similar to the star’s
+                                              metallicity as both are ∼ 2× solar. We find that this sub-stellar C/O ratio and stellar metallicity can be best explained by pebble
+                                              accretion or planetesimal accretion in combination with large-distance migration of the planet.
+                                              Key words: exoplanets – planets and satellites: atmospheres – planets and satellites: gaseous planets – planets and satellites:
+                                              individual: WASP-94Ab
+
+
+
+                                              1 INTRODUCTION                                                                   measurements of the exoplanet transit depth as a function of wave-
+                                                                                                                               length are used to reveal the opacity sources acting in the planetary
+                                              JWST has already started to revolutionise our understanding of exo-
+                                                                                                                               atmosphere (e.g., Charbonneau et al. 2002). Extending transmission
+                                              planet atmospheres, allowing us to study their composition in the in-
+                                                                                                                               spectra further into the infrared provides access to many additional
+                                              frared at high precision and explore new chemical processes, e.g., the
+                                                                                                                               molecules, in particular enabling observations of carbon species in
+                                              detection of photochemically produced sulphur dioxide in the atmo-
+                                                                                                                               exoplanet atmospheres. Hot Jupiters are ideal targets for atmospheric
+                                              sphere of exoplanet WASP-39b (Alderson et al. 2023; Rustamkulov
+                                                                                                                               observations as they tend to have large atmospheric scale heights,
+                                              et al. 2023; Tsai et al. 2023). In transmission spectroscopy, precise
+                                                                                                                               due to high temperatures and large radii, resulting in strong features
+                                                                                                                               in transmission spectra.
+                                              ★   E-mail: ahrer@mpia.de                                                          JWST transmission spectra have revealed a range of molecular
+
+                                              © 2025 The Authors
+2      E. Ahrer et al.
+species in the sample of hot Jupiters (here defined as exoplanets           et al. 2020; Schneider & Bitsch 2021; Penzlin et al. 2024). This ap-
+with temperatures 1, 000 K – 2, 000 K, radii Rp > 0.5 RJup , masses         proach is rooted in the fact that the composition of gas and solids in a
+Mp > 0.2 MJup ) published thus far, demonstrating the diversity of hot      protoplanetary disc varies radially as different volatiles occur in dif-
+Jupiter atmospheres. The detections range from carbon- and oxygen-          ferent states of matter due to temperature variations within the disc.
+bearing species, such as water vapour (e.g., Ahrer et al. 2023; Bell        Most recently, Penzlin et al. (2024) simulated the disc chemistry and
+et al. 2023a; Feinstein et al. 2023; Fu et al. 2024; Radica et al. 2023;    migration of hot Jupiters and one of their main conclusions is that
+Taylor et al. 2023; Louie et al. 2024; Kirk et al. 2025), carbon diox-      hot Jupiters with solar to super-solar metallicity have accreted sub-
+ide (e.g., Alderson et al. 2023; Rustamkulov et al. 2023; The JWST          stantial amounts of rocky material. In addition, their C/O ratios are
+Transiting Exoplanet Community Early Release Science Team et al.            dependent on the method of migration: hot gas giants that migrated
+2023; Xue et al. 2024), carbon monoxide (e.g., Esparza-Borges et al.        within the disc are expected to have a lower C/O (accretion of inner
+2023; Grant et al. 2023a), to sulphur species like sulphur dioxide          disc material) compared to those that underwent high-eccentricity
+(e.g., Alderson et al. 2023; Rustamkulov et al. 2023; Fu et al. 2024;       migration after disc dispersal (see also Kirk et al. 2024a). Interest-
+Kirk et al. 2025) and hydrogen sulphide (Fu et al. 2024). Further           ingly, the relative C/O trend between misaligned and aligned planets
+discoveries in hot Jupiter atmospheres include the detection of indi-       may be reversed if silicate evaporation is taking place. Probing these
+vidual cloud species, silicate clouds, using the mid-infrared detector      predictions by characterising a sample of hot Jupiter atmospheres
+MIRI (e.g., Grant et al. 2023b; Inglis et al. 2024).                        orbiting stars above the Kraft break is the primary goal of a larger,
+    Hot Jupiters are prime targets for atmospheric studies, while they      future study.
+are also important for research into planet formation and migration            Here we contribute an additional planet to this study, WASP-94A b,
+as both of these aspects are not fully understood. Leading planet           a hot Jupiter orbiting a star above the Kraft break in a misaligned,
+formation theories such as core accretion (e.g., Pollack et al. 1996)       retrograde orbit. We present JWST NIRSpec/G395H observations of
+and gravitational instability (e.g., Boss 1997) struggle to explain the     this planet, targeted by the JWST programme GO 3154 (PI: Ahrer).
+formation of gas giants this close to their host stars where hot Jupiters   First, we introduce the system in Section 2, followed by a description
+are currently situated now (e.g., Rafikov 2005, 2006): core accretion       of the observations and the data analysis in Section 3. The atmo-
+theory struggles as it cannot form a large enough core for run away         spheric retrieval analysis is described in Section 4 and we discuss
+gas accretion, and gravitationally unstable discs can only cool fast        our results in Section 5. We conclude this manuscript with our find-
+enough to fragment beyond several 10s of AU (e.g., see review in            ings in Section 6. Additional figures can be found in the Appendix
+Dawson & Johnson 2018). Instead, they likely formed further out in          Sections A, B, C and D.
+the protoplanetary disc (via either formation pathway) and migrated
+inwards, either via disc-driven migration or high-eccentricity migra-
+tion (e.g., Goldreich & Tremaine 1980; Lin et al. 1996; Rasio et al.
+1996; Weidenschilling et al. 1996).
+                                                                            2 THE WASP-94 SYSTEM
+    To understand the dynamical history of hot Jupiters, we can in-
+vestigate the distribution of alignments between the orbital planes of      The WASP-94 system consists of two F-type stars, WASP-94A (F8)
+planets and the stellar spin axis of their host stars. For example, it      and WASP-94 B (F9) with V magnitudes of 10.1 and 10.5, respec-
+has been suggested that low obliquities (near alignment of these two        tively. Their angular separation is 15.03 ± 0.01 arcseconds with an
+planes) point to disc-driven migration, while high obliquities point to     orbital separation estimated to be > 2700 AU (Neveu-Vanmalle et al.
+high-eccentricity migration (e.g., Fabrycky & Winn 2009). However,          2014). One confirmed planet around each star (Neveu-Vanmalle et al.
+there is evidence for tides damping obliquities after the initial stages    2014) was discovered as part of the Wide Angle Search for Planets
+of planet formation/migration, so low obliquity measurements do not         survey (WASP, Pollacco et al. 2006). Both planets orbiting the two
+necessarily mean disc-driven migration (e.g., Albrecht et al. 2022),        stars in the WASP-94 system are hot Jupiters. WASP-94A b is a tran-
+in particular for older systems. Recent evidence also suggests that         siting exoplanet studied in this work, while WASP-94 B b does not
+resonance locking could also drive damping of obliquities (as well as       transit and has been detected by radial velocity measurements only.
+orbital eccentricity and semi-major axis, Zanazzi et al. 2024). Hence       Therefore we cannot determine whether WASP-94 B b is in a similar
+it is generally not possible to trace a planet’s migration history simply   or different orbit to WASP-94A b or follow up with atmospheric stud-
+from its measured obliquity unless the host star is located above the       ies. The stellar parameters for WASP-94A are summarised in Table 1
+Kraft break (Kraft 1967). The Kraft break denotes the separation in         and the system’s architecture is sketched in Fig. 1.
+rotational velocity between hotter stars (quickly rotating) and cooler         WASP-94A b’s radius was reported as 1.72+0.06        R
+                                                                                                                               −0.05 Jup
+                                                                                                                                         (Neveu-
+stars with a thick convective envelope (e.g., Dawson 2014; Albrecht         Vanmalle et al. 2014) and later refined as 1.58 ± 0.13 RJup with
+et al. 2022). Tidal realignment is significantly more effective for         the first Gaia parallaxes (Stassun et al. 2017). As the star’s radius
+cooler stars due to either the convective envelopes below the Kraft         has been further refined with Gaia DR3 (see Table 2; Gaia Collabo-
+break (e.g., Albrecht et al. 2012) or stellar gravity modes (Zanazzi        ration et al. 2023; Andrae et al. 2023) we adopt the planetary radius
+et al. 2024). Vice versa is also true: the host stars with radiative        calculated by the weighted mean of our transit depth measurements
+envelopes above the Kraft break are less likely to have realigned           multiplied by the DR3 stellar radius in our atmospheric retrieval
+their hot Jupiter companions and as such they retain their primordial       studies. The mass of WASP-94A b was found as 0.452+0.035  −0.032 MJup
+obliquities. Therefore, measured obliquities of hot Jupiters around         (Neveu-Vanmalle et al. 2014) and the orbit is consistent with zero
+hotter stars (𝑇eff ≥ 6 000K) may allow a distinction between the two        eccentricity (Bonomo et al. 2017). An equilibrium temperature of
+migration mechanisms to be made: misaligned orbits are caused by            1508 ± 75 K was derived using Spitzer eclipses (Garhart et al. 2020),
+high-eccentricity migration and aligned orbits point to disc-driven         which were also consistent with the previously derived circular orbit.
+migration (e.g., Penzlin et al. 2024; Kirk et al. 2024a).                   Most interestingly, WASP-94A b is in a retrograde, misaligned orbit
+    It has also been suggested that the atmospheric compositions of         around its host star, tightly constrained with recent HARPS mea-
+hot Jupiters can give clues about where and how they formed (e.g.,          surements of its projected obliquity 𝜆 = −123.0 ± 3.0 (Ahrer et al.
+Öberg et al. 2011; Madhusudhan et al. 2014; Booth et al. 2017; Notsu        2024). We discuss the observed orbit of WASP-94A b and its impli-
+
+MNRAS 000, 1–16 (2025)
+                                                                  JWST NIRSpec transmission spectroscopy of WASP-94Ab                                 3
+                                                                                parable Na signatures using the high spectral resolution of HARPS
+                                                                                by resolving the Na doublet in the in-transit observations of WASP-
+                                                                                94A b.
+                                                            B        0.033 au
+                                                        6040 K
+                                                        1.35R☉
+                                   0 au
+                               >270                                             3 DATA REDUCTION AND ANALYSIS
+       6194 K                                                    Bb >0.618MJ
+       1.48R☉
+      Ab   A                                                                    We analyse our new JWST NIRSpec/G395H observations using three
+ 1.58RJ                                                                         independent reductions (Eureka!, Tiberius, ExoTiC-JEDI) to en-
+ 0.50MJ
+                                                                                sure our results are robust against reduction choices. We outline these
+                0.0
+
+
+
+
+                                                                                in this section after a description of our observational setup.
+                   55
+                   au
+
+
+
+
+                                                                                3.1 Observations
+Figure 1. Sketch of the WASP-94 system. On the left, WASP-94A b is shown        Our JWST observations of WASP-94A b (GO 3154, PI:Ahrer) took
+orbiting its host star at 0.056 AU in a misaligned, retrograde orbit. On the    place on 7 June 2024 using NIRSpec’s highest resolution grism
+right the non-transiting WASP-94B b orbiting its host star at 0.033 AU. Both
+                                                                                G395H/F290LP. We used 21 groups per integration, NRSRAPID
+stars are F type stars and are at least > 2700 AU apart. Only WASP-94A and
+WASP-94A b’s radii (𝑅p /𝑅∗ ) are to scale.
+                                                                                readout mode, with 1451 total integrations and an overall exposure
+                                                                                time of 8 hours. The visit covered a total time of 2.25 hours of pre-
+                                                                                transit time, a transit time of 4.5 hours (including ingress and egress)
+                                                                                and a post-transit time of 1.25 hours. Target acquisition was done
+Table 1. Stellar and planetary parameters for the WASP-94A planetary sys-
+                                                                                using a fainter star (2MASS J20550897-3408314) within the splitting
+tem. References are as follows [1] Høg et al. (2000), [2] Skrutskie et al.
+                                                                                distance, using SUB32 subarray, 3 groups/integration, F140X filter
+(2MASS, 2006), [3] Neveu-Vanmalle et al. (2014), [4] Teske et al. (2016)
+from a differential analysis with WASP-94B, [5] Bonomo et al. (2017), [6]       and NRSRAPID readout.
+Gaia Collaboration et al. (Gaia DR3, 2023), [7] Andrae et al. (Gaia DR3
+GSP-Phot, 2023).
+                                                                                3.2 Eureka!
+                     Stellar parameters of WASP-94A
+   Parameter                                   Value            Reference
+                                                                                We reduced the WASP-94A b’s observations using the open-source
+   Brightness, 𝑉mag                        10.05 ± 0.04            [1]          Python package Eureka! (Bell et al. 2022) which has been success-
+   Brightness, 𝐽mag                        9.159 ± 0.027           [2]          fully applied to a multitude of observations (e.g., Ahrer et al. 2023;
+   Brightness, 𝐾s,mag                      8.874 ± 0.024           [2]          Bell et al. 2023b; Fu et al. 2024).
+   Spectral type                                 F8                [3]
+   Effective Temperature, 𝑇eff (K)            6194 ± 5             [4]
+   Age (Gyr)                                2.55 ± 0.25            [4]          3.2.1 Light curve extraction
+   Surface gravity, log 𝑔 (log10 (cm/s2 )) 4.210 ± 0.011           [4]
+                                                                                To extract the time-series stellar spectra, we started with the un-
+   Metallicity [Fe/H] (dex)                0.320 ± 0.004           [4]
+                                                                                calibrated uncal.fits files and ran Eureka!’s Stage 1&2 which
+   Mass, M* (M⊙ )                          1.450 ± 0.090         [5], [2]
+   Radius, R* (R ⊙ )                       1.5784+0.0095          [6,7]
+                                                                                are wrapped around the default jwst pipeline. We followed the de-
+                                                  −0.0110
+                                                                                fault jwst steps in both stages, with the exception of the jump step
+                                                                                where we used a threshold of 10𝜎 (instead of the default 4𝜎) and
+cations for planet formation and migration within a stellar binary in           we skipped the photom_step. In addition, we applied Eureka!’s
+Section 5.2.                                                                    group-level background subtraction to reduce the 1/f noise by sub-
+   In Teske et al. (2016), the authors took advantage of the “twin”             tracting a zero-order polynomial after masking the trace and outliers
+nature of WASP-94A and B to conduct a stellar abundance analysis                > 5 times the median. A custom bias scale factor was also used by
+looking for compositional anomalies that might indicate differences             computing a smoothing filter (see also Moran & Stevenson et al.
+in how planet formation proceeded around each star, which is sug-               2024).
+gested by the retrograde and misaligned orbit of WASP-94A b. Based                 We extracted the stellar time-series spectra in Eureka!’s Stage 3.
+on their high-precision, strictly differential abundance analysis, Teske        First, we performed a trace curvature correction, followed by a
+et al. (2016) found a slight depletion of volatile elements (∼-0.02 dex         column-by-column background subtraction. For the background sub-
+on average) but enhancement of refractory elements (∼0.01 dex) in               traction we used a zero-order polynomial fitted to each column,
+WASP-94 A versus B. Whether or not these anomalies between the                  excluding the area within 10 pixels of the centre of the trace and
+twin stars are actually related to planet formation is unclear. We              masking outliers with thresholds of 5𝜎 along the time and the spatial
+revisit the abundance measurements of WASP-94 A in Section 5.                   axis. Finally, we extracted the time-series spectra using an aperture
+   WASP-94A b’s atmosphere has been previously studied at low                   size of 9 pixels.
+spectral resolution with the EFOSC2 spectrograph on the New Tech-                  We used Stage 4 of Eureka! to generate binned spectroscopic light
+nology Telescope (NTT) as part of the Low Resolution Ground-                    curves of our observations, as well as broad white-light light curves
+Based Exoplanet Atmosphere Survey using Transmission Spec-                      of the full NRS1 (2.8 – 3.7 micron) and NRS2 (3.8 – 5.2 micron)
+troscopy (LRG-BEASTS), as well as at high spectral resolution with              wavelength ranges. Prior to Stage 4, we manually masked one bad
+the HARPS spectrograph (High Accuracy Radial Velocity Planet                    wavelength column in NRS2 and one for NRS1 which we found
+Searcher, Mayor et al. 2003), both located at La Silla, Chile. Ahrer            were not masked during Stage 3 and introduced outliers in the light
+et al. (2022) presented a low resolution transmission spectrum of               curves and subsequently in the transmission spectrum. In Eureka!’s
+WASP-94A b from 4020 – 7140 Å, showing evidence for a scattering                Stage 4 we utilised a 5𝜎-clipping with a 20-pixel-rolling-median to
+slope and detecting Na absorption. Ahrer et al. (2024) found com-               mask outliers in the light curves.
+
+                                                                                                                              MNRAS 000, 1–16 (2025)
+ 4                 E. Ahrer et al.
+
+                  1.010                                                                                                        Normalised flux
+                          NRS1                                                                          0.986 0.988 0.990 0.992 0.994 0.996 0.998 1.000 1.002
+Normalised flux
+
+
+                  1.005
+   (+ offset)
+
+
+                          NRS2
+                                                                                                  5.0
+                  1.000
+
+
+
+
+                                                                                Wavelength ( m)
+                                                                                                  4.5
+                  0.995
+                                                                                                  4.0
+ Residuals (ppm)
+
+
+
+
+                   2000
+     (+ offset)
+
+
+
+
+                                                                                                  3.5
+                     0
+                                                                                                  3.0
+                             4   3     2     1      0       1    2     3
+                                     Time from mid-transit (h)                                    5.0
+
+
+
+
+                                                                                Wavelength ( m)
+                                                                                                  4.5
+ Figure 2. Top: Broad-band light curves of the transit of WASP-94A b for
+ the two NIRSpec detectors, NRS1 and NRS2, using the Eureka! reduction.                           4.0
+ The black line denotes the fit to the data, while the light and darker green
+ colours represent the unbinned and binned data (10-pixel binning). Bottom:                       3.5
+ Respective residuals of the fit to the light curves from the top panel.
+                                                                                                  3.0
+                                                                                                          4      3         2         1       0         1         2      3
+    For all our reductions, we use two different binning schemes when                                                 Time from mid-transit (h)
+ generating our light curves, at a resolution of R=100 and R=400. This
+ allows us to test our atmospheric inferences at different resolutions
+ and determine whether there are outlier spectral channels that are                                 1000 750         500       250       0       250       500       750 1000
+ binned over in the lower resolution data, while also resolving features                                                       Residuals in ppm
+ in the planet’s atmosphere. This follows the recommended strategy
+ by the in-depth study of WASP-39b using JWST’s NIRSpec/G395H,
+                                                                                 Figure 3. Light curves of WASP-94A b’s transit and corresponding residuals
+ NIRSpec/PRISM, NIRCam/F322W2 and NIRISS/SOSS (Carter &
+                                                                                 using Eureka!, at 𝑅 = 400 for both NRS1 and NRS2 detectors.
+ May et al. 2024) and is commonly used in other JWST observations
+ of hot Jupiters (e.g., Kirk et al. 2025; Meech et al. 2025).
+                                                                                 Science Team et al. 2023; Rustamkulov et al. 2023; Kirk et al. 2024b;
+                                                                                 Meech et al. 2025).
+ 3.2.2 Light curve fitting
+ Eureka!’s Stage 5 performs the light curve fitting. First, we fit the
+ white light curve for both NRS1 and NRS2 separately, freely fitting             3.3.1 Light curve extraction
+ for the orbital parameters time of mid-transit (T0 ), scaled semi-major         Our light curve extraction proceeded in an identical way to that
+ axis (𝑎/𝑅∗ ), inclination (𝑖), transit depth (𝑅p /𝑅∗ ) as well as two           presented in Kirk et al. (2025). In brief, we process the uncal.fits
+ parameters to fit a linear trend and one limb-darkening parameter               files through stage 1 of the jwst pipeline and then feed the resulting
+ (𝑢2). We used the quadratic limb-darkening law and fixed the second             gainscalestep.fits files into Tiberius. The only difference
+ parameter, 𝑢1, to the value calculated using the ExoTIC-LD tool                 between Kirk et al. (2025) and our application of Tiberius here is
+ (Grant & Wakeford 2024) and a 3D stellar atmosphere grid (Magic                 that we made a fresh bad pixel mask. This was motivated by potential
+ et al. 2015) based on the stellar parameters in Table 1. We fix the             changes in pixel behaviour between the different observation epochs.
+ orbital period of WASP-94A b to 3.9502001 days (Kokori et al. 2023).            While we use the same reference files as Kirk et al. (2025), our custom
+    For all light curve fitting, we utilise the batman package for our           step to flag outliers has the ability to identify pixels that would be
+ transit model and the Markov Chain Monte Carlo (MCMC) package                   outliers in one observation and not another.
+ emcee (Foreman-Mackey et al. 2013) to retrieve our fitted parame-
+ ters. The fitted values from the white light curve for NRS1 and NRS2
+ are summarised in Table 2.                                                      3.3.2 Light curve fitting
+    For the spectroscopic light curve fits we fixed the parameters 𝑖,
+ 𝑎/𝑅∗ and T0 to the retrieved values from the white light curve fits.            For our light curve fitting, we adopted the same procedure as for
+ Therefore only 𝑅p /𝑅∗ , 𝑢2 and the two linear trend parameters are              the analysis of WASP-15b (Kirk et al. 2025). Specifically, our light
+ freely fitted for each spectroscopic light curve. The spectroscopic             curve model consisted of an analytic batman (Kreidberg 2015) transit
+ light curves at a spectral resolution of R=400 are shown in Fig. 3.             light curve multiplied by a linear-in-time polynomial. The parameter
+                                                                                 space was explored with a Levenberg-Marquadt algorithm within
+                                                                                 the scipy library (Virtanen et al. 2020). Our fits were performed in
+                                                                                 two iterations, with the first iteration used to rescale the photometric
+ 3.3 Tiberius
+                                                                                 uncertainties by a factor of 1.4 to give 𝜒𝜈2 = 1. The second iteration
+ For our second independent reduction of the data, we used Tiberius              was used to infer the best-fit parameters and uncertainties.
+ (Kirk et al. 2017, 2021) that has been used in several JWST analyses to            We began by fitting the white light curves to derive a common set
+ date (e.g., The JWST Transiting Exoplanet Community Early Release               of system parameters. Similarly to the Eureka! reduction, the free
+
+ MNRAS 000, 1–16 (2025)
+                                                                JWST NIRSpec transmission spectroscopy of WASP-94Ab                                        5
+
+Table 2. The retrieved system parameters for the transit of WASP-94A b from the JWST NIRSpec/G395H white light curves as fitted by the individual reductions.
+
+                Pipeline         Detector                  𝑇0 (BJD)                       𝑅p /𝑅∗                  𝑎/𝑅∗               𝑖 (◦ )
+               Eureka!             NRS1           24560469.308647 ± 0.000019         0.10608 ± 0.00011        7.235 ± 0.018      88.42 ± 0.11
+               Eureka!             NRS2           24560469.308671 ± 0.000033         0.10560 ± 0.00060        7.279 ± 0.031      88.70 ± 0.24
+               Eureka!         Weighted mean      24560469.308656 ± 0.000017         0.10606 ± 0.00011        7.246 ± 0.016      88.47 ± 0.10
+               Tiberius            NRS1           24560469.308645 ± 0.000019        0.106022 ± 0.000039       7.252 ± 0.016      88.54 ± 0.09
+               Tiberius            NRS2           24560469.308666 ± 0.000028        0.105583 ± 0.000058       7.284 ± 0.024      88.71 ± 0.16
+               Tiberius        Weighted mean      24560469.308652 ± 0.000016        0.105885 ± 0.000032       7.262 ± 0.013      88.58 ± 0.08
+             ExoTiC-JEDI           NRS1            2460469.308631 ± 0.000019        0.105798 ± 0.000039       7.255 ± 0.016      88.57 ± 0.10
+             ExoTiC-JEDI           NRS2            2460469.308651 ± 0.000027        0.105502 ± 0.000055       7.276 ± 0.022      88.67 ± 0.15
+             ExoTiC-JEDI       Weighted mean       2460469.308638 ± 0.000016        0.105699 ± 0.000032       7.262 ± 0.013     88.601 ± 0.084
+
+
+parameters here were the time of mid-transit (𝑇0 ), the scaled semi-             fits. For the white light curves, we fitted for 𝑅p /𝑅∗ , 𝑖, 𝑎/𝑅∗ and 𝑇0 ,
+major axis (𝑎/𝑅∗ ), the planet’s orbital inclination (𝑖), the scaled planet      holding the period fixed to the value presented in Neveu-Vanmalle
+radius (𝑅p /𝑅∗ ) and the two coefficients of the linear polynomial. We           et al. (2014). We calculated and held fixed stellar limb-darkening
+fixed the period to 3.9502001 d (Kokori et al. 2023). Similar to the             coefficients using ExoTiC-LD (Grant & Wakeford 2024), with the
+Eureka! reduction, we parameterised the limb darkening with a                    non-linear limb-darkening law (Claret 2000) using the Magic et al.
+quadratic law though with both limb darkening coefficients fixed                 (2015) 3D stellar models and stellar parameters from Stassun et al.
+to values computed using ExoTIC-LD (Grant & Wakeford 2024),                      (2017). We used a least-squares optimiser to fit for a Kreidberg
+3D stellar atmosphere models (Magic et al. 2015) and the stellar                 (2015) transit model simultaneously with a systematic model 𝑆(𝜆)
+parameters of (Bonomo et al. 2017).                                              of the form
+   The best-fit system parameters are given in Table 2 and we find
+these are consistent between the detectors. We then fitted the spec-                               𝑆(𝜆) = 𝑠0 + (𝑠1 × 𝑡) + (𝑠2 × 𝑥 𝑠 |𝑦 𝑠 |),
+troscopic light curves with 𝑎/𝑅∗ , 𝑖 and 𝑇0 fixed to the mean-weighted           where 𝑥 𝑠 is the 𝑥-positional shift of the spectral trace, |𝑦 𝑠 | is the
+values from our white light fits. This meant that only 𝑅p /𝑅∗ and the            absolute magnitude of the 𝑦-positional shift of the spectral trace, 𝑡 is
+two coefficients of the linear polynomial were fit parameters.                   the time and 𝑠0 , 𝑠1 , 𝑠2 are coefficient terms. During the fitting process,
+   We find minimal red noise in both the fits to the white and spec-             we removed any data points that were greater than 4𝜎 outliers in the
+troscopic light curves which allows us to obtain a precise transmis-             residuals and refitted the light curves until no such points remained.
+sion spectrum, with a median uncertainty of 37 ppm and 71 ppm at                 We additionally rescaled the light curve errors using the beta value
+𝑅 = 100 and 𝑅 = 400, respectively.                                               (Pont et al. 2006) to account for any remaining red noise in the data.
+                                                                                    The spectroscopic light curves were fitted in the same manner as
+                                                                                 the white light curves, however, we held 𝑎/𝑅∗ , 𝑖 and 𝑇0 fixed to the
+3.4 ExoTiC-JEDI
+                                                                                 corresponding white light curve value for each detector as appropri-
+Our third independent reduction uses ExoTiC-JEDI (Alderson                       ate (see Table 2). We used the same 𝑅 = 100 and 𝑅 = 400 binning
+et al. 2022). Our reduction followed the same process as previ-                  schemes as the Eureka! and Tiberius reductions, as shown in Fig-
+ous ExoTiC-JEDI reductions of other datasets (e.g., Alderson et al.              ure 4. Note that the ExoTiC-JEDI reduction does not include bluest
+2023; May et al. 2023; Alderson et al. 2024, 2025), treating NRS1                wavelength bins in NRS1 (see Fig. 4) as the throughput curve used
+and NRS2 separately.                                                             in the computation of the limb-darkening values with ExoTiC-LD do
+                                                                                 not cover wavelengths < 2.814 µm, while Eureka! and Tiberius
+                                                                                 reductions use an extrapolated throughput towards the bluer wave-
+3.4.1 Light curve extraction                                                     length ranges. The official throughput files for G395H as provided by
+We begin with the uncal files in Stage 1, a modified version of                  STScI G395H do not cover those bluer wavelengths and any infor-
+the jwst pipeline (v1.14.0, Bushouse et al. 2024), performing lin-               mation outside of the computed throughput of the instrument cannot
+earity, dark current, saturation and ramp jump corrections (with a               be accurately assigned to any single wavelength and is potentially a
+threshold of 15𝜎, as opposed to the default 4𝜎), the ExoTiC-JEDI                 combination of spectral wavelengths exposed on those pixels of the
+custom destriping routine to remove 1/ 𝑓 noise at the group level, the           detector. So not using wavelength < 2.814 µm is a more conservative
+ExoTiC-JEDI custom bias subtraction, and finally ramp fitting. In                approach.
+Stage 2, we performed the standard temporal and spatial pixel outlier
+cleaning and further 1/ 𝑓 and background removal. To extract the 1D
+stellar spectra we used an aperture region five times the Full Width             3.5 Transmission spectra and limb asymmetries
+Half Maximum (FWHM) of Gaussians fitted to each column of the                    The resulting transmission spectra using NIRSpec/G395H for
+spectral trace, equivalent to approximately 7 pixels from edge to                WASP-94A b from all three reductions, Eureka!, Tiberius and
+edge. We additionally cross-correlated the resulting spectra to obtain           ExoTiC-JEDI, are shown in Fig. 4, at two spectral resolutions with
+𝑥- and 𝑦-pixel positional shifts to be used as systematic detrending             𝑅 = 100 and 𝑅 = 400 on the left and right panel, respectively, as
+parameters in our light curve fits.                                              well as their differences in the bottom panel. The data show visible
+                                                                                 absorption features of H2 O with the slope in the bluer end of the
+                                                                                 spectrum and CO2 at ∼ 4.4µm.
+3.4.2 Light curve fitting
+                                                                                   We additionally explore the possibility of limb asymmetries in
+We fitted white light curves for NRS1 and NRS2 across the                        our light curves using the Eureka! R=100 light curves with the
+G395H wavelength range (2.814–3.717𝜇m and 3.824–5.111𝜇m re-                      open-source python package catwoman (Jones & Espinoza 2021;
+spectively), which were used to inform the spectroscopic light curve             Espinoza & Jones 2021) and the nested sampling algorithm dynesty
+
+                                                                                                                                  MNRAS 000, 1–16 (2025)
+   6                            E. Ahrer et al.
+                         1.18                                                                                                        1.18
+                         1.16                                                                                                        1.16
+    Transit depth in %
+
+
+
+
+                                                                                                                Transit depth in %
+                         1.14                                                                                                        1.14
+                         1.12                                                                                                        1.12
+                         1.10                                                                                                        1.10
+                                    Eureka! R=100                                                                                           Eureka! R=400
+                         1.08       Tiberius R=100                                                                                   1.08   Tiberius R=400
+                                    ExoTiC-JEDI R=100                                                                                       ExoTiC-JEDI R=400
+                         1.06                                                                                                        1.06
+Differences in ppm
+
+
+
+
+                                                                                                            Differences in ppm
+                         100                       Tiberius - Eureka!   ExoTiC-JEDI - Eureka!                                        250                   Tiberius - Eureka!   ExoTiC-JEDI - Eureka!
+                           0                                                                                                           0
+                         100                                                                                                         250
+                                    3.0            3.5             4.0                4.5             5.0                                   3.0            3.5             4.0                4.5       5.0
+                                                             Wavelength ( m)                                                                                         Wavelength ( m)
+   Figure 4. Top panels: Transmission spectrum of WASP-94A b using JWST’s NIRSpec/G395H, using three independent reduction pipelines, Tiberius (green),
+   Eureka! (dark blue) and ExoTiC-JEDI (orange). The two panels show the spectra at two different binning schemes with 𝑅 = 100 on the left and 𝑅 = 400 on
+   the right. Bottom panels: Differences between the reductions compared to Eureka!. Note that the y axis on the left panel is a different scale (-150,+150) ppm
+   compared to the right panel (-400,+400) ppm for visual clarity. ExoTiC-JEDI displays a slight offset compared to Tiberius and Eureka! in the NRS1 spectrum.
+
+
+                     0.110                                                                                                       morning-evening model and the conventional symmetric terminator
+                                                                                                                                 model, the latter, less complex model is sufficient to fit the data (e.g.,
+                     0.108                                                                                                       Jeffreys 1983; Trotta 2008). In fact, the Bayesian evidence favours the
+                                                                                                                                 symmetric transit model in all spectroscopic bins, with differences
+                     0.106
+Rp/Rs
+
+
+
+
+                                                                                                                                 Δ ln Z ranging from 0.5−1.5. The shape of the morning and evening
+                                                                                                                                 spectra are consistent across reductions (see Appendix A). In a sim-
+                     0.104
+                                     Morning                                                                                     ilar manner, the small differences in Bayesian evidence ln Z hold
+                     0.102           Evening                                                                                     true for Tiberius and ExoTiC-JEDI as well, favouring the simpler
+                                      3.0          3.5           4.0              4.5           5.0                              model. Future work may compare and contrast these potential limb
+                                                           Wavelength ( m)                                                       asymmetries, but this is beyond the scope of this presented work.
+
+
+   Figure 5. Morning (blue) and evening (orange) transmission spectrum of
+   WASP-94A b applying catwoman (Jones & Espinoza 2021; Espinoza & Jones                                                         4 ATMOSPHERIC RETRIEVAL ANALYSIS
+   2021) to the Eureka! R=100 light curves.
+                                                                                                                                 We perform atmospheric retrievals using two independent retrieval
+                                                                                                                                 codes – pRT and HyDRA– on our JWST transmission spectra of WASP-
+   (Speagle 2020). Asymmetries at the terminator region can arise from                                                           94A b. We use pRT to run equilibrium chemistry retrievals as well as
+   temperature differences and variations of chemical compositions on                                                            free chemistry retrievals with an isothermal temperature profile. We
+   the morning and evening terminators of exoplanets, the presence of                                                            then employ the HyDRA retrieval setup to investigate a non-isothermal
+   which has recently been demonstrated for hot gas giants using JWST                                                            profile and a more complex haze and cloud parameterisation. We
+   (Espinoza et al. 2024; Murphy et al. 2024).                                                                                   further test for an offset between the two detectors, NRS1 and NRS2.
+       With catwoman we modelled the transiting planet as two semicir-
+   cles with different radii. We fixed the orbital parameters for NRS1
+                                                                                                                                 4.1 pRT: free chemistry and equilibrium chemistry
+   and NRS2 as described in Table 2 and fixed the quadratic limb-
+   darkening coefficients to the values from ExoTIC-LD (Wakeford &                                                               We performed free chemistry and equilibrium chemistry retrievals
+   Grant 2022; Grant & Wakeford 2024) as described before. We fit the                                                            with petitRADTRANS (pRT) version 3 (Mollière et al. 2019; Nasedkin
+   transit mid-time for each bin (Gaussian prior, from Table 2) as well                                                          et al. 2024) on WASP-94A b’s transmission spectra, both for R=100
+   as the transit depths components as 𝑅p /𝑅s for morning and evening                                                            and R=400 of the JWST spectra for all three reductions. pRT explores
+   side (Uniform prior, 0.10 − 0.11) and an error inflation term. Before                                                         the parameter space using the Python version of the nested-sampling
+   fitting with catwoman we remove the polynomial trend term found                                                               algorithm MultiNest (Feroz et al. 2009).
+   with the traditional light curve fitting. Therefore each spectroscopic                                                           We included the following species using correlated-𝑘 radiative
+   bin is fitted using 4 free parameters: the morning and evening radius                                                         transfer with opacity tables at R=1,000: H2O, CO, CO2, CH4, H2S,
+   of the planet, mid-transit time and the noise term. We run the nested                                                         HCN, NH3 and C2 H2 . The individual references for each species
+   sampling algorithm with a total of 400 live points (100× number of                                                            can be found in Appendix, Table B1. We assume an H2- and He-
+   dimensions). We further fit the same model without asymmetries,                                                               dominated atmosphere and include opacity from H2 H2 and H2 He
+   i.e., assuming the morning and evening radius to be equal (so 3 free                                                          collision-induced absorption (Richard et al. 2012). The atmospheric
+   parameters), to allow for Bayesian evidence comparison.                                                                       pressures we consider range from 10−8 bar to 102 bar.
+       The resulting morning and evening transmission spectra applying                                                              For the cloud parameterisation, we include a grey cloud deck
+   catwoman to the Eureka! R=100 light curves are shown in Fig. 5. We                                                            with the cloud-top pressure as a free parameter. We fit for reference
+   find different spectra between the two limbs, however, when com-                                                              pressure and planet mass using a Gaussian prior centred on the
+   paring the Bayesian evidence difference between the asymmetric                                                                planet’s mass (0.456 MJup ) with a standard deviation of 0.05 MJup ,
+
+   MNRAS 000, 1–16 (2025)
+                                                             JWST NIRSpec transmission spectroscopy of WASP-94Ab                                   7
+while we fix the planet radius to 0.106 × the stellar radius (based on     ≈ 100 − 200 K), which is lower than the equilibrium temperature.
+the white-light curve fit). We use a wide, uniform prior for the limb      This is a common occurrence in 1D isothermal retrievals due to the
+temperature. The stellar radius was fixed to 1.5784 𝑅 ⊙ (see Table 1).     unresolved limb asymmetries (MacDonald et al. 2020) and/or from
+In the case of our free chemistry retrievals, we used priors for the       the PT profile parametrisation (Welbanks & Madhusudhan 2022).
+individual log mass fractions of each species from -10 to 0. In the
+equilibrium chemistry case, we used a uniform prior for the C/O ratio
+                                                                           5.1.1 Evidence for an offset between NRS1 and NRS2
+of 0.1 − 1.5 (varying the oxygen content) and a log-uniform prior of
+-2 to 3 for the metallicity (Fe/H × solar). For the runs where an offset   While NRS1 and NRS2 are the same type of detectors, they do exhibit
+between NRS1 and NRS2 was fit, we employed a uniform prior from            performance differences. In addition, NRS1 is more often illuminated
+-200 ppm to +200 ppm. The priors of all parameters are summarised          compared to NRS2 as NRS2 is not used for every observing mode
+in the Appendix, Table B1. In total, including the offset we fit 13 free   while NRS1 is. This results in differences in the systematics proper-
+parameters in the free chemistry and 7 parameters in the equilibrium       ties, e.g., as seen in time-series observations where the NRS1 light
+chemistry case.                                                            curves show a stronger linear trend compared to the NRS2 equiva-
+                                                                           lent. This is also the case for our data set, though with the deep transit
+                                                                           of WASP-94A b it is hardly visible in Fig. 2. Due to this effect, it has
+4.2 HyDRA: free chemistry                                                  become common practice to test for detector offsets in the transmis-
+We perform free-chemistry atmospheric retrievals with HyDRA                sion spectrum by investigating the inclusion of an offset parameter in
+(Gandhi et al. 2019, 2022). This assumes the volume mixing ratio           the atmospheric retrievals (e.g., May et al. 2023; Ohno et al. 2024;
+(VMR) of each species is a free parameter. Our molecular opacities         Alderson et al. 2025; Bello-Arufe et al. 2025; Schmidt et al. 2025).
+are calculated from pre-computed grids over a range of pressures and          With both pRT and HyDRA we run retrievals for equilibrium and
+temperatures spanning the photosphere of WASP-94A b. We include            free chemistry including and excluding an offset between NRS1 and
+the same species as that for the pRT retrievals (H2O, CO, CO2, CH4,        NRS2 for all reductions at all resolutions. We find that in all cases
+H2S, HCN, NH3 and C2 H2 ). The individual line lists we used are           the Bayesian evidence comparison favours the model with the offset
+summarised along the priors in Appendix, Table B1. In addition to          over one without an offset, see Table 3. The values of the offset fitted
+sources of line opacity, we also include absorption from H2 -H2 and        by all retrievals agree well for all reductions and are of the order of
+H2 -He interactions (Richard et al. 2012).                                 38 − 93 ppm, see Table 4.
+   The HyDRA retrieval includes six free parameters which deter-              The statistical significances of preference for an offset vary slightly
+mine the vertical thermal profile of the atmosphere, following the         across reductions and retrieval set-ups. The Bayesian evidence differ-
+procedure by Madhusudhan & Seager (2009). We divide the atmo-              ence Δ ln Z range from 2.3 − 7.2 (2.95𝜎 – 4.21𝜎) for the Eureka!
+sphere into 50 equal layers in log-space with pressures from 10−7          and Tiberius reductions, clearly favouring the retrievals with the
+bar to 102 bar. This allows for a range of non-inverted, inverted and      offsets. The fitted offsets using the Eureka! and Tiberius reduc-
+isothermal profiles driven by the observational constraints. We also       tions also agree within their 1𝜎 uncertainties. On the other hand, the
+include an additional parameter for the reference pressure at which        retrievals on the ExoTiC-JEDI reductions do not show a clear pref-
+the radius of WASP-94A b is set. For cloud and haze contributions          erence, with model evidence differences of 0.3 − 1.5 (< 1𝜎), though
+to the opacity we include four additional parameters, including the        still in favour of including offsets. In addition, all fitted offsets are
+cloud fraction, as discussed in Welbanks & Madhusudhan (2021)              inconsistent with a zero offset at a 2.1 − 3.5𝜎 level.
+and Gandhi et al. (2022). Finally, we retrieve an offset between the          We note that the C/O ratio and abundances in the chemical equi-
+two NIRSpec detectors, resulting in a total of 20 free parameters in       librium and free chemistry, respectively, are affected by the choice
+the retrieval. Appendix Table B1 shows the prior ranges for each of        of whether an offset is included or not. For example, the C/O ratio
+the parameters. Our retrievals are performed using the MultiNest           for our fiducial spectrum (Eureka!, R=400) without an offset is C/O
+Nested Sampling algorithm (Feroz & Hobson 2008, 2013; Buchner              = 0.194 ± 0.079, whereas if we include an offset in the retrieval the
+et al. 2014), with the spectral model generated at R=100,000 and           C/O = 0.49+0.08
+                                                                                         −0.13 . We also find evidence for CH4 at a 4𝜎 level which
+then convolved and binned to the data resolution.                          seems unlikely for a planet at this temperature. Therefore we urge
+                                                                           the community to test detector offsets when running atmospheric
+                                                                           retrievals on JWST NIRSpec/G395H observations.
+                                                                              In summary, we see a slight offset between the data reductions by
+5 RESULTS AND DISCUSSION                                                   eye in Fig. 4, the Bayesian evidence prefers the inclusion of an offset
+                                                                           for all reductions at both resolutions and for all retrieval setups, and
+5.1 Atmospheric characterisation of WASP-94A b
+                                                                           the fitted offsets are inconsistent with a zero at a 2.1 − 3.5𝜎 level. We
+For WASP-94A b’s atmosphere, we retrieve consistent parameters             conclude that the inclusion of an offset between NRS1 and NRS2
+for mass and reference pressure across both chemical equilibrium           is necessary and therefore all our fiducial models include an offset
+and free chemistry retrievals and between the two retrieval codes.         between NRS1 and NRS2.
+   Temperatures and cloud-top pressures varied between the chem-
+ical setups in pRT and HyDRA. In both the free chemistry retrievals
+                                                                           5.1.2 C/O and metallicity
+the temperatures are lower (≈ 200 𝐾 lower) and the cloud deck is at
+a higher pressure (Δ log 𝑃cloud ∼ 2 bar, i.e., higher up in the atmo-      With our equilibrium chemistry retrieval analysis using pRT, we find
+sphere) compared to the equilibrium setup. These two parameters are        the ratio between carbon and oxygen molecules in the atmosphere
+degenerate, as to first order the scale height (and thus the features)     of WASP-94A b to be subsolar to solar (ranging from 0.40 − 0.53,
+increase with temperature while the cloud-top pressure mutes the           see Table 5) and consistent across reductions within their 1𝜎 uncer-
+features when it decreases.                                                tainties, see Fig. 7. For the atmospheric metallicity of WASP-94A b
+   In all the equilibrium chemistry retrievals we find a limb temper-      we find slightly supersolar metallicities for all reductions and reso-
+ature of 900 − 1000 K across all reductions (with uncertainties of         lutions, ranging between 1.5 and 2.4 × solar.
+
+                                                                                                                          MNRAS 000, 1–16 (2025)
+ 8                        E. Ahrer et al.
+                                                                                                                                                                                                  10 7
+                                                                                                                                                                          Eureka! R=100
+Probability Density
+
+                                                                                                                                                                          Eureka! R=400
+                                                                                                                                                                          Tiberius R=100
+                                                                                                                                                                          Tiberius R=400
+                                                                                                                                                                          ExoTiC-JEDI R=100 10
+                                                                                                                                                                                               5
+
+                                                                                                                                                                          ExoTiC-JEDI R=400
+
+
+
+
+                                                                                                                                                                                                     P(bar)
+                      6       5        4   3        2       1         9 8 7 6 5 4 3 2 1          7    6        5       4      3
+                                  log(H2O)                                log(CO2)                         log(H2S)                                                                               10 3
+Probability Density
+
+
+
+
+                                                                                                                                                                                                  10 1
+
+
+
+                          8           6    4            2              14 12 10      8    6          100           0           100         600        800         1000       1200        1400     101
+                                      log(CO)                             log(CH4)                    offset (ppm)                                               T(K)
+
+ Figure 6. Constrained retrieval parameters for WASP-94A b from HyDRA for each of the reductions at both binned spectral resolutions. In the left panels we show
+ the volume mixing ratios for the chemical species and the offset (in ppm) between the two detectors and in the right panel we show the constrained temperature
+ profile, with the median and the ±1𝜎 range.
+
+
+ Table 3. Bayesian evidences differences Δ ln Z for equlibrium and free chemistry retrieval setups with and without an offset between the two NIRSpec NRS1
+ and NRS2 detectors. The pRT values (both equilibrium and free chemistry) are relative to the favoured retrieval, which is the equilibrium chemistry setup
+ including the offset (indicated by ’–’, first column). Therefore this also demonstrates that the equilibrium chemistry setup with offset is preferred over the free
+ chemistry. The two rightmost columns correspond to the Δ ln Z values for the HyDRA free chemistry setup, relative to the setup with an offset (’–’), also showing
+ a preference for including an offset.
+
+                                                                                  pRT: Equilibrium Chemistry                 pRT: Free Chemistry            HyDRA: Free Chemistry
+                                                    Reduction                     w/ offset      w/o offset                 w/ offset    w/o offset         w/ offset   w/o offset
+                                                    Eureka! R=100                    –           −5.2 ± 0.2                −2.7 ± 0.2   −7.3 ± 0.2             –       −3.2 ± 0.2
+                                                    Eureka! R=400                    –           −7.2 ± 0.2                −3.7 ± 0.2   −7.9 ± 0.2             –       −3.7 ± 0.2
+                                                    Tiberius R=100                   –           −2.3 ± 0.2                −1.6 ± 0.2   −5.1 ± 0.2             –       −3.4 ± 0.2
+                                                    Tiberius R=400                   –           −2.9 ± 0.2                −2.8 ± 0.2   −5.8 ± 0.2             –       −2.9 ± 0.2
+                                                    ExoTiC-JEDI R=100                –           −1.5 ± 0.2                −3.0 ± 0.2   −5.2 ± 0.2             –       −2.6 ± 0.2
+                                                    ExoTiC-JEDI R=400                –           −0.4 ± 0.2                −4.4 ± 0.2   −4.7 ± 0.2             –       −0.6 ± 0.2
+
+
+
+                                      E R=100               Stellar                                  pRT
+                                                                                                                             Table 4. Retrieved offsets between the two NIRSpec/G395H detectors, NRS1
+                                      E R=400                                                                                and NRS2. In pRT it is applied as a subtraction to the transit depths in NRS2
+Probability Density
+
+
+
+
+                                      T R=100                                            Solar       Stellar                 so the negative value indicates that NRS2 is shifted up in regards to NRS1.
+                                      T R=400                                                                                The full retrieval results for these runs are shown in Table C1.
+                                      EJ R=100
+                                      EJ R=400                                                                                           Retrieved offset between NRS1 and NRS2 in ppm
+                                                                                                                               Reduction                pRT eq. chem.   pRT free chem.  HyDRA
+                                                                                                                               Eureka! R=100               −69 ± 15       −76 ± 18     −60 ± 17
+                                                                                                                               Eureka! R=400               −87 ± 17       −93 ± 21     −74 ± 20
+                                                                                                                               Tiberius R=100              −60 ± 17       −80 ± 19     −64 ± 17
+                                                                                                                               Tiberius R=400              −57 ± 16       −76 ± 20     −57 ± 18
+                                  1             0                1        0.0 0.2 0.4 0.6 0.8 1.0                              ExoTiC-JEDI R=100           −52 ± 16       −69 ± 20     −57 ± 17
+                              log10 M/H x solar                                            C/O                                 ExoTiC-JEDI R=400           −47 ± 16       −52 ± 22     −37 ± 18
+
+
+                                                                                                                             The best-fit using HyDRA is shown in Fig. 9, and the two best-fit free
+ Figure 7. Retrieved metallicity and C/O constraints for WASP-94A b from                                                     chemistry and equilibrium chemistry models using pRT are shown
+ the equilibrium chemistry retrievals using pRT for each of the reductions at
+                                                                                                                             in Fig. 10. The numbers computed by HyDRA and pRT are consistent
+ both binned spectral resolutions. The round circles and triangle shapes as
+ markers correspond to the median value that was found for the R=100 and
+                                                                                                                             within < 1𝜎 for both the C/O ratios and metallicity (as (C+O)/H ×
+ R=400 resolutions, respectively.                                                                                            solar).
+                                                                                                                                Across the board, we find that the C/O values in the HyDRA and
+                                                                                                                             pRT free chemistry retrievals are lower than the ones retrieved by the
+   For comparison, we computed the C/O ratio and metallicities for                                                           pRT chemical equilibrium retrievals, ranging from 0.10 − 0.32 versus
+ our best-fit free chemistry models for all reductions and resolutions                                                       0.40 − 0.53, although the uncertainties on those computed values are
+ using HyDRA and pRT, summarised in Table 5 and shown in Fig. 8.                                                             relatively high and therefore consistent with the equilibrium chem-
+
+ MNRAS 000, 1–16 (2025)
+                                                                                          JWST NIRSpec transmission spectroscopy of WASP-94Ab                                    9
+
+  Table 5. Retrieved C/O ratios and metallicities of WASP-94A b’s atmosphere in the chemical equilibrium case (left) and the inferred values from the free
+  chemistry retrievals (right), demonstrating that the equilibrium chemistry prefers higher C/O and lower metallicity. Solar refers to Asplund et al. (2009). The
+  (C+O)/H (×solar) for all pRT equilibrium runs were computed using the in-built conversion to O/H and C/H, where the value stated here is using the median C/O
+  and median metallicity for each reduction and the uncertainties stated here use both 1𝜎 C/O and metallicity uncertainties to determine a conservative boundary
+  (i.e., the upper error is derived using the highest (C+O)/H, with the +1𝜎 of metallicity (varying C) and the −1𝜎 of C/O (varying O) and vice versa for the lower
+  error). Note that Bayesian evidence favours the equilibrium chemistry models for all reductions.
+
+                                                                 Equilibrium chemistry: pRT                       Free chemistry: pRT             Free chemistry: HyDRA
+                           Reduction                       C/O        Z (×solar)         (C+O)/H (×solar)       C/O       (C+O)/H (×solar)       C/O       (C+O)/H (×solar)
+                           Eureka! R=100              0.49+0.07
+                                                          −0.10
+                                                                       2.41+0.96
+                                                                           −0.65
+                                                                                             4.2+2.6
+                                                                                                −1.4
+                                                                                                              0.13+0.16
+                                                                                                                  −0.09
+                                                                                                                                24+36
+                                                                                                                                  −21
+                                                                                                                                              0.14+0.14
+                                                                                                                                                  −0.07
+                                                                                                                                                                 6+13
+                                                                                                                                                                  −5
+                           Eureka! R=400              0.49+0.08
+                                                          −0.13
+                                                                       2.17+0.96
+                                                                           −0.68
+                                                                                             3.8+2.8
+                                                                                                −1.4
+                                                                                                              0.19+0.24
+                                                                                                                  −0.13
+                                                                                                                                46+48
+                                                                                                                                  −36
+                                                                                                                                              0.09+0.22
+                                                                                                                                                  −0.09
+                                                                                                                                                                41+50
+                                                                                                                                                                   −25
+                           Tiberius R=100             0.40+0.10
+                                                          −0.12
+                                                                       1.52+0.54
+                                                                           −0.44
+                                                                                             3.0+2.2
+                                                                                                −1.2          0.10+0.13
+                                                                                                                  −0.06
+                                                                                                                                20+31
+                                                                                                                                  −16
+                                                                                                                                              0.13+0.12
+                                                                                                                                                  −0.07
+                                                                                                                                                                11+14
+                                                                                                                                                                   −8
+                           Tiberius R=400             0.44+0.08
+                                                          −0.11
+                                                                       1.50+0.48
+                                                                           −0.41
+                                                                                            2.79+1.7
+                                                                                                −0.95
+                                                                                                              0.14+0.15
+                                                                                                                  −0.08
+                                                                                                                                22+31
+                                                                                                                                  −18
+                                                                                                                                              0.17+0.16
+                                                                                                                                                  −0.10
+                                                                                                                                                                16+18
+                                                                                                                                                                   −11
+                           ExoTiC-JEDI R=100         0.526+0.054
+                                                          −0.083
+                                                                       2.04+0.65
+                                                                           −0.50
+                                                                                            3.38+1.6
+                                                                                                −0.96
+                                                                                                              0.25+0.24
+                                                                                                                  −0.14
+                                                                                                                                25+56
+                                                                                                                                  −24
+                                                                                                                                              0.21+0.17
+                                                                                                                                                  −0.10
+                                                                                                                                                                 5+15
+                                                                                                                                                                  −5
+                           ExoTiC-JEDI R=400         0.527+0.056
+                                                          −0.084
+                                                                       1.97+0.59
+                                                                           −0.49
+                                                                                            3.28+1.4
+                                                                                                −0.96
+                                                                                                              0.32+0.23
+                                                                                                                  −0.17
+                                                                                                                                28+38
+                                                                                                                                  −25
+                                                                                                                                              0.33+0.22
+                                                                                                                                                  −0.17
+                                                                                                                                                                20+30
+                                                                                                                                                                   −16
+
+
+
+                             E R=100                                                       HyDRA            cloud deck to be higher up in the atmosphere and therefore muting
+                             E R=400                                                                        the features.
+Probability Density
+
+
+
+
+                             T R=100                                       Solar             Stellar
+                             T R=400                                                                           Using the Bayesian evidence values for all atmospheric retrieval
+                             EJ R=100                                                                       runs, we find that the equilibrium chemistry models are preferred
+                             EJ R=400
+                                                                                                            across all reductions and all resolutions. This is visible in Table 3,
+                                                                                                            where the pRT equilibrium chemistry runs are preferred over the
+                                                                                                            more complex free chemistry runs with Δ ln Z1.6 − 4.4. Thus, we do
+                                                                                                            not detect evidence that points to disequilibrium processes in WASP-
+                                                                                                            94A b’s atmosphere. This is not surprising as there are only minimal
+                      3      2      1    0   1   2     3     0.0     0.2   0.4     0.6     0.8     1.0      differences visible when inspecting the best-fit equilibrium and free
+                          log10 (C + O)/H x solar                             C/O                           chemistry models in Fig. 10, and equilibrium chemistry requires a
+                                 E R=100                                                                    smaller number of free parameters.
+                                 E R=400
+                                                                                             pRT
+                                                                                                               In summary, for WASP-94A b’s atmosphere we find subsolar to
+Probability Density
+
+
+
+
+                                 T R=100                                   Solar            Stellar
+                                 T R=400                                                                    solar C/O ratios, with the chemical equilibrium values being higher.
+                                 EJ R=100                                                                   The inferred atmospheric metallicities are consistent with solar at 1−
+                                 EJ R=400                                                                   2𝜎 levels though preferred to be higher, with a range of 1.5−2.4±1.0×
+                                 Eq. chem.                                                                  solar when using the equilibrium chemistry results of all reductions
+                                                                                                            at both resolutions. The retrieved C/O ratio and metallicity of our
+                                                                                                            fiducial spectrum (Eureka!, R=400) using our preferred chemical
+                                                                                                            equilibrium model is C/O = 0.49+0.08
+                                                                                                                                               −0.13 and Z = 2.17 ± 0.65 × solar.
+
+                      3      2      1 0      1   2    3      0.0 0.2 0.4 0.6 0.8 1.0                           As has been discussed in other works (Welbanks et al. 2019;
+                          log10 (C + O)/H x solar                            C/O                            Reggiani et al. 2022), it is advisable to compare planetary abun-
+                                                                                                            dances/abundance ratios to those of their specific host star. Teske
+  Figure 8. Derived metallicity as (C+O)/H compared to the solar (C+O)/H,                                   et al. (2016) focused on the abundances of WASP-94 A relative to
+  and C/O constraints for WASP-94A b from the two free chemistry retrievals;                                WASP-94 B, but here we are interested in just the C/O ratio of WASP-
+  HyDRA (top) and pRT (bottom) for each of the reductions at both binned                                    94 A. To derive this value, we use (1) the absolute abundance ranges
+  spectral resolutions. On the bottom panels we also include the respective                                 for oxygen and carbon quoted in Teske et al. (2016) for WASP-94 A
+  equilibrium chemistry values derived by pRT for Eureka! R=400.                                            from synthesis fitting blended lines (see their Section 3.2) as well as
+                                                                                                            (2) previously unreported absolute abundance ranges measured from
+                                                                                                            equivalent width fitting to unblended O I, C I, and CH lines (see
+  istry model. In addition, using free chemistry abundances to compute                                      Appendix E for more details). Both of these approaches yield con-
+  C/O ratios may be biased towards lower C/O as features by carbon                                          sistent results of a (𝐶/𝑂)∗ ratio of ∼0.68, using the solar values of
+  species such as CH4 as well as HCN (and CO) are blended with the                                          carbon and oxygen abundances from Asplund et al. (2021). Encom-
+  strong H2 O bands and are not fully spectrally resolved. Therefore                                        passing the different carbon and oxygen indicators as well as errors
+  their abundances may be underestimated in free chemistry retrievals                                       on the stellar parameters, we use a conservative error and proceed
+  and contributing to a lower C/O ratio.                                                                    with (𝐶/𝑂)∗ =0.68±0.10 for WASP-94 A. This value is in line with
+     In contrast, the inferred metallicities are higher compared to the                                     what is predicted for a high metallicity star like WASP-94 A (e.g.,
+  retrieved values by the equilibrium chemistry run. When compar-                                           Nissen et al. 2014).
+  ing the volume mixing ratios (see Fig. 11), it is clear that the free                                        Together these show that the planet’s C/O ratio is substellar, at
+  chemistry retrievals show consistently higher abundances for all                                          0.72 ± 0.17 × (𝐶/𝑂)∗ . Teske et al. (2016) also measured a precise
+  molecules compared to the equilibrium chemistry model. Therefore                                          metallicity for WASP-94A of 2.09 ± 0.02 × solar (0.32 dex) which is
+  the (C+O)/H will be higher for the free chemistry. The difference in                                      in excellent agreement with our value for WASP-94A b’s atmospheric
+  abundances can be explained by the difference in cloud deck (see                                          metallicity of 2.17 ± 0.67 × solar. Thus WASP-94A b’s atmospheric
+  Table C1), where the equilibrium chemistry retrieval prefers the grey                                     metallicity is 1.04 ± 0.33 × (𝑀/𝐻)∗ .
+
+                                                                                                                                                          MNRAS 000, 1–16 (2025)
+10       E. Ahrer et al.
+
+
+
+
+Figure 9. Transmission spectrum of WASP-94A b using JWST’s NIRSpec/G395H with the Eureka! R=400 dataset in black and the best HyDRA fitting retrieval
+model with each species modelled individually. We show the contribution to the spectrum for the four species that showed a positive detection significance,
+namely H2 O, CO, CO2 and H2 S.
+
+
+Table 6. Constrained volume mixing ratios for each molecular species from the best fit, where the uncertainties refer to the 1𝜎 confidence intervals, while the
+upper limits refer to a 2𝜎 interval. The detection significances for each detected species are shown as computed from the Bayesian evidence values based on the
+Eureka! R=400 dataset retrievals with HyDRA and pRT.
+
+          Eureka! R=400                              HyDRA                                                         pRT
+          Species             log(Volume Mixing Ratio)   Detection significance (𝜎)        log(Volume Mixing Ratio)   Detection significance (𝜎)
+          H2 O                        −1.60+0.43
+                                           −0.40
+                                                                         4.0                       −1.59+0.35
+                                                                                                        −0.64
+                                                                                                                                      4.1
+          CO                          −2.85+0.79
+                                           −5.63
+                                                                         2.8                       −2.30+0.55
+                                                                                                        −0.84
+                                                                                                                                      3.3
+          CO2                         −4.25+0.74
+                                           −0.54
+                                                                        10.7                       −4.35+0.52
+                                                                                                        −0.69
+                                                                                                                                     11.2
+          CH4                          < −6.29                            -                         < −5.83                            -
+          NH3                          < −5.10                            -                         < −5.07                            -
+          HCN                          < −5.67                            -                         < −5.65                            -
+          C2 H2                        < −6.56                            -                         < −6.23                            -
+          H2 S                        −3.59+0.29
+                                           −0.62
+                                                                        2.9                        −3.31+0.33
+                                                                                                        −0.80
+                                                                                                                                     2.1
+
+
+5.1.3 Molecular detections                                                        value found by the base retrieval (93 ppm, Table 4) and redo our
+                                                                                  retrieval run with and without H2 O the detection significance in-
+Using our free chemistry retrievals HyDRA and pRT, we investigate the             creases to 11𝜎 (Δ ln Z = 59). Therefore, our quoted 4.1𝜎 can be
+absorbing molecules present in WASP-94A b’s atmosphere. We ran                    seen as a lower, conservative detection significance for H2 O driven by
+retrievals excluding the individual species for our fiducial spectrum             the uncertainty in the detector offset. The observations using JWST
+(Eureka!, R=400) and computed the statistical significance via the                NIRISS/SOSS (GO 5924, PI: Sing) taken in October 2024 will be
+Bayesian evidence model comparison. The detection significances                   able to provide additional constraints on the water in the atmosphere
+are summarised in Table 6. The two retrieval setups are consistent in             of WASP-94A b and a combined study will be able to place further
+their abundance constraints within less than 1𝜎 and we find strong                constraints on the C/O ratio and atmospheric metallicity. Combining
+detection significance using HyDRA and pRT, respectively, for CO2                 the presented NIRSpec/G395H spectrum with the observations using
+(10.7𝜎,11.2𝜎), good detection of H2 O (4.0𝜎,4.1𝜎) and tentative                   NIRISS/SOSS may also help to constrain the offset as we get a better
+evidence for CO (2.8𝜎,3.3𝜎) and H2 S (2.9𝜎,2.1𝜎).                                 picture of the water abundance and clouds in the atmosphere.
+   While we find very strong significance for CO2 for both retrievals,
+we only find ∼ 4𝜎 significance for H2 O for HyDRA. This is in contrast               We find tentative evidence for H2 S in the atmosphere of WASP-
+with the high water abundance and therefore significant absorption                94A b. When we retrieve an atmosphere without H2 S with pRT, it
+detected, e.g., see Fig. 9 and Table 6. In the case of the HyDRA re-              compensates for the absence of the molecule by pushing the cloud
+trieval, the low detection significance is explained by the fact that the         layer to lower pressures by ∼ two magnitudes and decreasing the
+model without H2 O is compensated by very high CO and CO2 vol-                    water abundances, as well as increasing the offset between NRS1
+ume mixing ratios (log(VMRCO ) ≳ −2.0 and log(VMRCO2 ) ≳ −3                       and NRS2. Nevertheless, we find that the model with H2 S in the
+respectively), and an offset of ∼ 200 ppm. Similarly, pRT finds high              atmosphere is preferred by a 2.1𝜎 and 2.9𝜎 significance by pRT and
+mass fractions for CO2 , NH3 and H2 S, unlikely to be physical and                HyDRA, respectively. The HyDRA retrievals without H2 S prefer very
+an offset of ∼ 200 ppm as well. If we fix the offset value to the                 high CO and CO2 volume mixing ratios of log(𝑉 𝑀 𝑅CO ) ≳ −1.5 and
+
+MNRAS 000, 1–16 (2025)
+                                                                               JWST NIRSpec transmission spectroscopy of WASP-94Ab                                     11
+
+                     1.20    pRT free chemistry retrieval: spectral contributions                                  10 6
+                     1.18
+                               CO2
+                               H2 O
+                                         CO
+                                         H2 S
+                                                     pRT free chem
+                                                     pRT eq chem
+                                                                          Eureka! R=400                                       HCN           CO2              CO
+                                                                                                                              CH4           H2 S             H2 O
+                                                                                                                   10 5
+Transit depth in %
+
+
+
+                     1.16
+                     1.14
+                     1.12                                                                                          10 4
+                     1.10
+                     1.08                                                                                          10 3
+
+
+
+
+                                                                                                  Pressure (bar)
+                               3.0         3.5           4.0            4.5          5.0
+                                                 Wavelength ( m)
+                                                                                                                   10 2
+                     1.20 pRT equilibrium chemistry retrieval: spectral contributions
+                               CO2       CO         opaque cloud-deck         pRT eq chem
+                     1.18      H2 O      H2 S       pRT free chem             Eureka! R=400
+                                                                                                                   10 1
+Transit depth in %
+
+
+
+
+                     1.16
+                     1.14
+                                                                                                                    100
+                     1.12
+                     1.10                                                                                           101
+                     1.08
+                               3.0         3.5           4.0            4.5          5.0
+                                                 Wavelength ( m)                                                    102 14
+                                                                                                                      10     10 11   10 8      10 5       10 2
+                                                                                                                               Volume Mixing Ratios
+   Figure 10. Eureka! transmission spectrum of WASP-94A b with the best-fit
+   pRT models using free chemistry and equilibrium chemistry and the fitted cor-              Figure 11. Abundances of the molecules versus pressure in WASP-94A b’s
+   responding spectral contributions on the top and bottom panels, respectively.              atmosphere as computed by the best-fit equilibrium chemistry (coloured lines)
+   The best-fit offset from the latter retrieval is applied to the NRS2 spectrum              overlayed with the best-fit abundances (circles/triangles, 2𝜎 ranges as upper
+   (87ppm, consistent within 0.3𝜎 with the 92ppm from the free chemistry                      limits for CH4 and HCN) as determined by the free chemistry model (at
+   run). By eye the two models (equilibrium chemistry vs free chemistry) show                 arbitrary pressures), both computed with pRT, see also Fig. 10. The reference
+   remarkable agreement with the exception of the cloud-deck which is at much                 pressures of the two models are also indicated by the gray (equilibrium
+   higher altitudes for the equilibrium chemistry (see bottom panel), while the               chemistry) and blue (free chemistry) shaded box.
+   free chemistry retrieval prefers a cloud deck at lower altitudes not shown in
+   the top panel as it is off the y axis (equivalent of ∼ 1.05% transit depth).
+   However, the equilibrium chemistry retrieval runs were preferred across the
+   board when comparing their Bayesian evidence values for all reductions and                 observed trend of hot stars hosting hot Jupiters with higher obliquities
+   resolutions, see Table 3. Therefore, our favoured model is the equilibrium                 than cooler stars.
+   model, with Δ ln Z = 3.7 (3.2𝜎) in the case of Eureka! R=400 using pRT.                       Secondly, the combination of the high obliquity and retrograde
+                                                                                              nature of WASP-94A b’s orbit can allow us to rule out certain migra-
+                                                                                              tion pathways. A planet cannot achieve the obliquity of WASP-94A b
+                                                                                              by migration through the protoplanetary disc (e.g., Lin & Papaloizou
+   log(𝑉 𝑀 𝑅CO2 ) ≳ −3, with an offset of ∼ 200 ppm. Hence, the model
+                                                                                              1986) and so it likely migrated to its close location after disc dis-
+   without H2 s is significantly less physically plausible than the model
+                                                                                              persal. Planet-planet interactions (through scattering or von Zeipel-
+   including H2 S which gives a metallicity of ∼ 41× metallicity for
+                                                                                              Kozai-Lidov cycles) would similarly struggle to reach the observed
+   the Eureka! R=400 dataset (see Table 5). We find no evidence for
+                                                                                              obliquity (Beaugé & Nesvorný 2012; Petrovich & Tremaine 2016).
+   the photochemical product SO2 , which is not expected given WASP-
+                                                                                              However, von Zeipel-Kozai-Lidov cycles driven by the binary stellar
+   94A b’s equilibrium chemistry and the relatively low metallicity we
+                                                                                              companion could produce the misaligned, and retrograde, orbit of
+   infer for its atmosphere.
+                                                                                              WASP-94A b (Anderson et al. 2016).1
+                                                                                                 The von Zeipel-Kozai-Lidov mechanism (hereafter vZKL, von
+                                                                                              Zeipel 1910; Kozai 1962; Lidov 1962) suggests that a distant com-
+   5.2 Implications for planet formation and migration                                        panion can drive alternating cycles of high inclination and eccentric-
+                                                                                              ity on the orbit of an inner object and has been widely invoked to
+   5.2.1 Inferences from WASP-94’s orbital dynamics
+                                                                                              explain the close-in orbits of hot Jupiters after subsequent capture
+   The exact formation conditions of WASP-94A b are hard to deduce,                           by stellar tides (e.g., Holman et al. 1997; Wu & Murray 2003; Naoz
+   although its highly oblique, retrograde orbit can provide some key                         et al. 2011). In particular, Li et al. (2014) describes the eccentric
+   clues about its dynamic history. Firstly, the effective temperature of                     von Zeipel-Kozai-Lidov mechanism (EvZKL), where a distant stel-
+   WASP-94A (6194 ± 5 K, Teske et al. 2016) places the star above the                         lar companion on an eccentric, coplanar orbit is capable of flipping
+   Kraft break (around ∼ 6000 K, dependent on stellar metallicity, Kraft
+   1967), which delineates the separation between hot, quickly rotating
+   stars and cooler stars with thicker convective envelopes (e.g., Dawson                     1 See Figure 24 of Albrecht et al. (2022) for a comparison of obliquity
+   2014; Albrecht et al. 2022). WASP-94A b is consistent with the wider                       distributions produced by various dynamic processes.
+
+                                                                                                                                               MNRAS 000, 1–16 (2025)
+12      E. Ahrer et al.
+an inner orbit into a retrograde sense. Their equation 14 presents         model coupled with a parametrized comet impact model to investi-
+a compact expression describing the condition for an orbit flip to         gate the response of hot Jupiter atmospheres to cometary impacts with
+occur through EvZKL as a function of orbital eccentricities, through       approximately the same chemical composition as 67P/Churyumov-
+which we hope to place some constraints on the migration history of        Gerasimenko (Le Roy et al. 2015). For an HD209458 b-like at-
+WASP-94A b.                                                                mosphere with a fiducial C/O ratio of 0.58, Sainsbury-Martinez &
+   We note that this condition is not applicable before disc dispersal;    Walsh (2024) find that continuous bombardment of the atmosphere
+the vZKL mechanism applied to a disc (Martin et al. 2014) leads to         by comets could drive the atmospheric C/O down to 0.42 − 0.48
+a damping of the inclination down to the critical angle of 39 degrees      depending on the mass delivered. However, such a decrease in C/O
+and so would not be capable of flipping the disc. Despite the torque       ratio would also be expected to coincide with an increase in atmo-
+applied by WASP-94B, disc warping or breaking (e.g. HD100453,              spheric metallicity above stellar values, a feature which is not seen
+Gonzalez et al. 2020; Nealon et al. 2020) is unlikely due to the typ-      in the atmosphere of WASP-94A b.
+ically rapid disc communication timescales in protoplanetary discs
+(Papaloizou et al. 1995).
+   The orbit flip condition is highly dependent on the (unknown)           5.2.2 Inferences from comparing planetary and stellar C/O and
+eccentricity of the stellar binary orbit and the initial semi-major              metallicity
+axis of the planet. Assuming that the currently observed separation
+between WASP-94A and WASP-94B is the semi-major axis of the                WASP-94A b’s sub-stellar atmospheric C/O of 0.49 ± 0.11 = 0.7 ±
+orbit, the binary orbit would require an eccentricity > 0.9 in order to    0.17(𝐶/𝑂)∗ (based on our fiducial, pRT equilibrium chemistry model
+flip a planet orbiting at 𝑎 = 10 au. At a lower eccentricity (𝑒 ∼ 0.6),    using Eureka! R=400) may provide some clues into its formation
+a planet with 𝑎 = 50 au could plausibly be flipped. For a much more        history, given its overall metallicity is close to that of the host star.
+moderate binary eccentricity value of 0.3, the inner planet would          In particular, if one makes the simplest assumption possible for the
+need to have formed at hundreds of au from the central star.               composition of the solids and gas from which WASP-94A b formed,
+   The orbits of wide stellar binaries, such as WASP-94, undergo           i.e., that the total abundances of the species in the disc add up to
+continual evolution under the influence of Galactic tides and stellar      the star’s composition with some species condensed into dust and
+flybys (Heggie & Rasio 1996; Jiang & Tremaine 2010; Kaib et al.            others left in the gas phase, then it is not possible to reproduce
+2013) and could achieve the binary eccentricities required in order to     the planet’s metallicity and C/O ratio. Instead, a planet formed out
+flip the orbit of WASP-94A b. However, without further understand-         of such a reservoir would necessarily have a stellar C/O ratio if it
+ing of the binary orbit’s eccentricity and modelling of its evolution,     had a stellar metallicity. As a result, the planet must either have
+it is hard to place constraints on the formation location of WASP-         accreted solids and gas from different parts of the disc (where the
+94A b other than it likely formed at a large distance from WASP-94A.       frozen-out species differ), or the disc’s composition must have been
+With the above conclusions that WASP-94A b must have undergone             modified. Accounting for the loss of some species from the WASP-
+high-eccentricity migration driven by the vZKL mechanism after             94A b’s atmosphere due to silicate cloud formation would imply that
+disc dispersal, we would expect to observe a relatively high C/O           the planet’s bulk C/O ratio is lower than the observed atmospheric
+ratio compared to planets that had migrated through the disc and           composition, only worsening the problem (e.g., Calamari et al. 2024).
+accreted inner disc material (e.g., Madhusudhan et al. 2014; Booth            The difference in C/O ratio between the planet and the star could
+et al. 2017).                                                              be explained if the planet accreted its gas far from the host star,
+   The WASP-94 system architecture may have led to frequent                where the gas phase abundances are low (see, e.g. Zhang et al.
+cometary bombardment. Observations of close-in planets coexistent          2021; Bergin et al. 2024). The C/O ratio of the planet would then
+with debris belts reminiscent of the Solar System’s Kuiper belt (e.g.,     reflect the composition of the solids accreted, which generally have
+Plavchan et al. 2020) suggest that ready reservoirs of pollutant plan-     a sub-stellar C/O between the water snow line (∼ 1 au) and the
+etesimals may be common in short period exoplanet systems, even            location where the last significant carbon carrier disappears from
+if they are not always observable. Further, observations of near-Sun       the gas (20 − 30 au; see, e.g., Öberg & Wordsworth 2019). In this
+comets in the Solar system (Jones et al. 2017), and exo-comet systems      scenario, the solids could either be accreted when the planet is still
+with similar orbital periods to WASP-94A b (Boyajian et al. 2016;          forming if it migrated through the disc2 , during the phase of high-
+Rappaport et al. 2018; Zieba et al. 2019; Kiefer et al. 2023), show that   eccentricity migration responsible for the planet’s high obliquity, or
+cometary bodies are capable of reaching hot Jupiter distances. Young       even potentially afterwards due to cometary bombardment.
+& Wyatt (2024) find that the vZKL mechanism can cause an entire               Formation by pebble accretion could also explain WASP-94A b’s
+planetesimal belt to achieve the extreme eccentricities which would        C/O and C/H ratios if the enrichment of the inner disc by ices evapo-
+be required to reach the orbital location of WASP-94A b. Thus, the         rating from the sublimating pebbles is accounted for (e.g., Booth et al.
+dynamic processes which caused the peculiar orbit of WASP-94A b,           2017; Booth & Ilee 2019; Schneider & Bitsch 2021). In this scenario,
+could have also disrupted planetesimal reservoirs and encouraged           WASP-94A b would need to have accreted its gaseous envelope in
+extremely close forays into the planet’s orbital region which may          the region where CO2 or water are released by evaporation from the
+have ended with atmospheric enrichment.                                    pebbles (inside ∼ 5 au), raising the gas phase C/H abundance back
+   The accretion of cometary material could change the atmospheric         to the stellar value while reducing the C/O ratio. The need for the
+C/O ratio and metallicity after the planet has migrated to a close-
+in location (e.g. AF Lep b, Zhang et al. 2023). Although single
+cometary impact events, such as the 1994 Shoemaker-Levy 9 Jupiter          2  However, existing planetesimal accretion models do not readily produce
+event, may only impart short-term changes such as brightening events       such a population (e.g., Madhusudhan et al. 2014, 2017; Penzlin et al. 2024),
+(Nicholson et al. 1995) and atmospheric dispersion of deposited ma-        because gas accretion is typically assumed to continue throughout the disc’s
+terial (Sanchez-Lavega et al. 1998), more sustained bombardment            lifetime. These studies assumed stars and discs with a solar composition, but
+of cometary material may be able to drive larger scale atmospheric         conclusions for abundances normalised to the stellar abundances are relatively
+changes. Sainsbury-Martinez & Walsh (2024) use a 1D atmospheric            insensitive to the assumed composition (e.g., Turrini et al. 2021).
+
+MNRAS 000, 1–16 (2025)
+                                                                                     JWST NIRSpec transmission spectroscopy of WASP-94Ab                            13
+                           WASP-39b NIRSpec/Prism (Carter & May et al. 2024)                    5.3 JWST transmission spectra of hot Jupiters
+                     5     HD 189733b NIRCam/F322W2+F444W (Fu et al. 2024)
+                           HD 209458b NIRCam/F322W2+F444W (Xue et al. 2024)
+                           WASP-94Ab NIRSpec/G395H (this work, Ahrer et al.)                    Only a small sample of hot Jupiters (temperatures 1, 000 K – 2, 000 K,
+                           WASP-15b NIRSpec/G395H (Kirk et al. 2025)
+Relative scale heights
+
+
+                     4                                                                          radii Rp > 0.5 RJup , masses Mp > 0.2 MJup ) have published JWST
+                                                                                                transmission spectra thus far. In Fig. 12, we compare WASP-94A b’s
+                     3                                                                          transmission spectrum with the four other hot Jupiters for which
+                                                                                                spectra in the wavelength range of 2.5 − 5.2µm were available. The
+                     2
+                                                                                                coolest planet of the sample, WASP-39b (Carter & May et al. 2024),
+                     1                                                                          shows the largest CO2 absorption feature in atmospheric scale heights
+                                                                                                in addition to a strong H2 O and the SO2 feature (∼ 4µm). The second
+                     0                                                                          coolest planet, HD 189733b shows similarly large features though
+                     2.5             3.0                3.5       4.0          4.5     5.0      excluding the SO2 absorption (Fu et al. 2024). The hottest out of
+                                                          Wavelength ( m)                       the sample, WASP-15b (Kirk et al. 2025), also shows a large CO2
+                                                                                                bump and a tentative SO2 detection. This trend also follows the
+                                                                                                description that higher atmospheric metallicity is needed to produce
+     Figure 12. WASP-94A b in context with JWST transmission spectra published                  the photochemical product SO2 . By eye, WASP-94A b is most similar
+     for hot Jupiters (here assumed as exoplanets with temperatures 1, 000 K –
+                                                                                                to HD 209458b (Xue et al. 2024), in terms of CO2 , lack of detection
+     2, 000 K, radii Rp > 0.5 RJup , masses Mp > 0.2 MJup ) in the 2.5 – 5.2 µm
+                                                                                                of SO2 and in temperature, though WASP-94A b’s H2 O slope is
+     wavelength range: WASP-39b (Carter & May et al. 2024), HD 189733b (Fu
+     et al. 2024), HD 209458b (Xue et al. 2024), and WASP-15b (Kirk et al. 2025).               potentially less steep.
+     The colours represent the order of temperatures, from light to dark: WASP-39b
+     (∼ 1170 K), HD 189733b (∼ 1200 K), HD 209458b (∼ 1460 K), WASP-94Ab
+     (∼ 1500 K; best-fitting offset applied), and WASP-15b (∼ 1680 K). The scale
+     heights are computed using a mean molecular mass of 𝜇 = 2.3 amu and                        6 CONCLUSIONS
+     normalised using the minimum of the transit depth.
+                                                                                                We presented JWST NIRSpec/G395H transit spectroscopy observa-
+                                                                                                tions of WASP-94A b, a hot Jupiter in a retrograde and misaligned
+                                                                                                orbit around its F-type host star. We used three independent pipelines
+     planet to accrete gas close to its star is however difficult to reconcile                  to determine the planet’s transmission spectrum. We also probed for
+     with the constraints from its orbital obliquity.                                           limb asymmetries, but while the morning and evening spectra do ap-
+        Less volatile elements, such as Na or S, can help determine whether                     pear to show evidence for differences, it is not statistically favoured
+     pebble accretion or planetesimal/cometary enrichment scenarios are                         over a uniform limb approach.
+     more likely. In particular, the abundances of these species would                             WASP-94A b’s transmission spectrum shows strong H2 O and CO2
+     likely be lower in the pebble accretion scenario because the atmo-                         absorption bands with detection significances of 4𝜎 and 11𝜎 from
+     spheric metals would have been accreted predominantly in gaseous                           both our retrievals, pRT and HyDRA. The former relatively low detec-
+     form (e.g., Chachan et al. 2023; Crossfield 2023).                                         tion significance is likely due to the fact that the full water feature
+        We assess the possibility of using volatile elements to constrain                       is not covered within G395H’s wavelength range (see e.g. the com-
+     pebble accretion vs planetesimal/cometary accretion by comparing                           parison to HD 209458b’s spectrum in Fig.12). When excluding H2 O
+     the measured sodium abundances between the star and the planet.                            both our retrieval setups retrieved high offsets between the NRS1 and
+     WASP-94A’s sodium abundance is Na/H = 2.63±0.25× solar (Teske                              NRS2 detectors (190 ppm) and very high CO2 abundance to account
+     et al. 2016), assuming a sodium solar abundance from Asplund et al.                        for the non-presence of H2 O in the model but still managed to get
+     (2009) of log10 Na = 6.24 ± 0.04 sodium atoms for 1012 hydrogen                            comparatively statistically valid fit. When fixing the detector offset
+     atoms. We compute WASP-94A b’s abundance of sodium relative to                             to the value found by the base retrieval, we find higher detection sig-
+     hydrogen, Na/H, using the measured VMR of Na in WASP-94A b’s                               nificance for H2 O at ∼ 11𝜎, concluding that the driving factor is the
+     atmosphere from Ahrer et al. (2024) and the hydrogen in the atmo-                          uncertainty in the detector offset. We further find tentative evidence
+     sphere calculated by our best-fitting equilibrium chemistry model.                         for CO (HyDRA: 2.8𝜎, pRT: 3.3𝜎) and H2 S (HyDRA: 2.9𝜎, pRT: 2.1𝜎)
+     Following Welbanks et al. (2019) we find Na/H = 0.079+3.1   −0.072 × solar                 using our independent retrieval setups.
+     for WASP-94A b. Note that this is a lower limit as the VMR of Na is                           We include an offset between the two NIRSpec/G395H detectors
+     relatively unconstrained and the sodium has been retrieved separately                      NRS1 and NRS2 in our retrieval analysis (Table 4) as our reductions
+     from the abundance of hydrogen. So WASP-94A b’s Na abundance                               show slight offsets in the NRS1 detector and are also preferred based
+     can be estimated as substellar to stellar at 0.030+1.2
+                                                          −0.028 times the Na                   on the larger Bayesian evidence values. We caution the community
+     abundance of its host star (likely a lower limit). This suggests a (very)                  for future NIRSpec/G395H studies as we find that the inclusion of
+     slight preference for the pure pebble accretion scenario which would                       an offset may significantly change the detection significances for
+     cause a very low Na/H compared to the star, however, a planetesimal                        some of the molecules as well as influence the C/O ratio inferred
+     scenario is equally likely as this would allow a stellar to super-stellar                  by equilibrium chemistry. A larger sample size (with a range of
+     Na/H. Further constraints on the Na abundance are needed e.g. by                           number of groups/integration) of hot Jupiter observations with NIR-
+     gathering more high resolution observations and modelling them to-                         Spec/G395H and further investigation by the community is needed
+     gether with the low resolution spectrum to get a tighter constraint on                     to achieve an accurate picture of whether an offset is necessary to
+     the Na abundance.                                                                          be included between NRS1 and NRS2 for all observations and how
+        Altogether, the orbital obliquity, C/O ratio, metallicity, and Na/H                     large it can realistically be.
+     abundance hint at a planet that formed far from its star before reach-                        Using our best-fit equilibrium chemistry to our fiducial data set
+     ing its current location by high-eccentricity migration, with WASP-                        (Eureka!, R=400), we derive a C/O ratio for WASP-94A b’s at-
+     94A b acquiring its volatiles from planetesimals accreted along the                        mosphere of 0.49+0.08
+                                                                                                                    −0.13 , which is consistent within the uncertainties
+     way or subsequent bombardment from outer disc material.                                    with the derived C/O for the two other independent data reductions
+
+                                                                                                                                              MNRAS 000, 1–16 (2025)
+14      E. Ahrer et al.
+and at both resolutions we computed for this analysis (R=100 and           erhulme Trust through a research project grant [RPG-2020-82].
+R=400). Similarly consistent is our retrieved atmospheric metallicity      VP acknowledges support from the UKRI Future Leaders Fellow-
+of 2.17 ± 0.65 × solar. While WASP-94A b’s metallicity is in line          ship grant (MR/S035214/1, MR/Y011759/1) and UKRI Science and
+with the stellar metallicity (2.09±0.02× solar), the planet’s C/O ratio    Technology Facilities Council (STFC) through the consolidated grant
+is 0.70 ± 0.17× the star’s C/O ratio.                                      ST/X001121/1. We thank the anonymous referee for their time and
+   Formation by pebble accretion is one mechanism that would natu-         valuable feedback which improved the paper.
+rally explain WASP-94A b’s composition assuming evaporation from
+pebbles in the inner disc, i.e., CO2 or water is released to the gas and
+therefore reducing its C/O ratio. Other possibilities include plan-        DATA AVAILABILITY
+etesimal accretion in combination with large-distance migration or
+accretion of solids and gas from different parts of the disc. We find      The data products (light curves, transmission spectra, retrieval
+that this lower C/O ratio is unlikely to be caused by the accretion        products) associated with this manuscript are available via Zen-
+of cometary impact events. While this can decrease the atmospheric         odo at https://doi.org/10.5281/zenodo.15430203. The data
+C/O, it would also increase the atmospheric metallicity, which is          can be downloaded from the Mikulski Archive for Space Tele-
+not the case for WASP-94A b. Note that there is the caveat that sili-      scopes (MAST) using the JWST GO programme ID #3154 or via
+cate clouds likely form in WASP-94A b’s atmosphere which we are            http://dx.doi.org/10.17909/gsq8-zc73.
+not sensitive to using NIRSpec/G395H. This could further affect the
+measured C/O ratio.
+   Further observations of WASP-94A b are necessary to achieve             REFERENCES
+tighter constraints on the molecular abundances and clouds within          Ahrer E., Wheatley P. J., Kirk J., Gandhi S., King G. W., Louden T., 2022,
+its atmosphere, which in turn allows better-constrained C/O ratio and          Monthly Notices of the Royal Astronomical Society, 510, 4857
+metallicity measurements. In addition, in order to rule out possible       Ahrer E. M., et al., 2023, Nature, 614, 653
+formation scenarios for WASP-94A b we require additional elemental         Ahrer E., et al., 2024, Monthly Notices of the Royal Astronomical Society,
+abundances, e.g., those of refractory species. Using the Na abundance          530, 2749
+reported for WASP-94A b in the literature, we find a sub-stellar to        Albrecht S., et al., 2012, Astrophysical Journal, 757, 18
+stellar Na/H which can be both explained by pebble and planetesimal        Albrecht S. H., Dawson R. I., Winn J. N., 2022, Publications of the Astro-
+accretion.                                                                     nomical Society of the Pacific, 134, 082001
+                                                                           Alderson L., Grant D., Wakeford H., Alderson L., Grant D., Wakeford H.,
+   Our observations showed that WASP-94A b is one of the most
+                                                                               2022, Zenodo
+favourable targets for transmission spectroscopy as its large scale
+                                                                           Alderson L., et al., 2023, Nature, 614, 664
+height and the brightness of the star results in uncertainties per scale   Alderson L., et al., 2024, The Astronomical Journal, 167, 216
+height comparable to HD 209458b (see Fig. 12). With our observa-           Alderson L., et al., 2025, AJ, 169, 142
+tions we placed meaningful constraints on the C/O ratio and metallic-      Anderson K. R., Storch N. I., Lai D., 2016, MNRAS, 456, 3671
+ity of WASP-94A b based on the molecular detections using JWST             Andrae R., et al., 2023, Astronomy and Astrophysics, 674
+NIRSpec/G395H, This points the way to an even more complete                Asplund M., Grevesse N., Sauval A. J., Scott P., 2009, Annual Review of
+characterisation and stronger constraints on formation and evolution           Astronomy and Astrophysics, 47, 481
+with complementary data sets.                                              Asplund M., Amarsi A. M., Grevesse N., 2021, A&A, 653, A141
+                                                                           Azzam A. A., Tennyson J., Yurchenko S. N., Naumenko O. V., 2016, Monthly
+                                                                               Notices of the Royal Astronomical Society, 460, 4063
+                                                                           Barber R. J., Strange J. K., Hill C., Polyansky O. L., Mellau G. C., Yurchenko
+ACKNOWLEDGEMENTS                                                               S. N., Tennyson J., 2014, Monthly Notices of the Royal Astronomical
+                                                                               Society, 437, 1828
+This work is based on observations made with the NASA/ESA/CSA              Beaugé C., Nesvorný D., 2012, ApJ, 751, 119
+JWST. The data were obtained from the Mikulski Archive for Space           Bell T. J., et al., 2022, JOSS, 7, 4503
+Telescopes at the Space Telescope Science Institute, which is oper-        Bell T. J., et al., 2023a, arXiv, p. arXiv:2301.06350
+ated by the Association of Universities for Research in Astronomy,         Bell T. J., et al., 2023b, Nature, 623, 709
+Inc., under NASA contract NAS 5-03127 for JWST. These observa-             Bello-Arufe A., et al., 2025, ApJL, 980, L26
+tions are associated with program #3154. EA is grateful to L. Wel-         Bergin E. A., Booth R. A., Colmenares M. J., Ilee J. D., 2024, ApJ, 969, L21
+                                                                           Bonomo A. S., et al., 2017, Astronomy and Astrophysics, 602, 107
+banks for providing details about the Na/H calculations following
+                                                                           Booth R. A., Ilee J. D., 2019, MNRAS, 487, 3998
+(Welbanks et al. 2019) and P. Mollière for pRT support. JK acknowl-        Booth R. A., Clarke C. J., Madhusudhan N., Ilee J. D., 2017, Monthly Notices
+edges financial support from Imperial College London through an                of the Royal Astronomical Society, 469, 3994
+Imperial College Research Fellowship grant. Support for program            Boss A. P., 1997, Science, 276
+#3154 was provided to JT by NASA through a grant from the Space            Boyajian T. S., et al., 2016, MNRAS, 457, 3988
+Telescope Science Institute, which is operated by the Association          Buchner J., et al., 2014, Astronomy and Astrophysics, 564
+of Universities for Research in Astronomy, Inc., under NASA con-           Bushouse H., et al., 2024, Zenodo
+tract NAS5-03127. CHM gratefully acknowledges the Leverhulme               Calamari E., Faherty J. K., Visscher C., Gemma M. E., Burningham B.,
+Centre for Life in the Universe at the University of Cambridge                 Rothermich A., 2024, ApJ, 963, 67
+for support through Joint Collaborations Research Project Grant            Carter A. L., et al., 2024, Nature Astronomy, 8, 1008
+                                                                           Chachan Y., Knutson H. A., Lothringer J., Blake G. A., 2023, The Astrophys-
+GAG/382. RN acknowledges funding from UKRI/EPSRC through
+                                                                               ical Journal, 943
+a Stephen Hawking Fellowship (EP/T017287/1). PJW acknowledges              Charbonneau D., Brown T. M., Noyes R. W., Gilliland R. L., 2002, The
+support from STFC through consolidated grant ST/X001121/1. MZ                  Astrophysical Journal, 568, 377
+acknowledges support from a UKRI Future Leaders Fellowship                 Chubb K. L., et al., 2018, J. Quant. Spectrosc. Radiative Transfer, 218, 178
+[Grant MR/T040866/1], a Science and Technology Facilities Fund-            Chubb K. L., Tennyson J., Yurchenko S. N., 2020, Monthly Notices of the
+ing Council Nucleus Award [Grant ST/T000082/1], and the Lev-                   Royal Astronomical Society, 493, 1531
+
+MNRAS 000, 1–16 (2025)
+                                                                 JWST NIRSpec transmission spectroscopy of WASP-94Ab                                        15
+Claret A., 2000, Astronomy and Astrophysics, v.363, p.1081-1190 (2000),           MacDonald R. J., Goyal J. M., Lewis N. K., 2020, The Astrophysical Journal,
+     363, 1081                                                                        893, L43
+Coles P. A., Yurchenko S. N., Tennyson J., 2019, MNRAS, 490, 4638                 Madhusudhan N., Seager S., 2009, Astrophysical Journal, 707
+Crossfield I. J. M., 2023, ApJ, 952, L18                                          Madhusudhan N., Amin M. A., Kennedy G. M., 2014, Astrophysical Journal
+Dawson R. I., 2014, ApJ, 790, L31                                                     Letters, 794, 12
+Dawson R. I., Johnson J. A., 2018, Origins of Hot Jupiters,                       Madhusudhan N., Bitsch B., Johansen A., Eriksson L., 2017, Monthly Notices
+     doi:10.1146/annurev-astro-081817-051853                                          of the Royal Astronomical Society, 469
+Esparza-Borges E., et al., 2023, The Astrophysical Journal Letters, 955, L19      Magic Z., Chiavassa A., Collet R., Asplund M., 2015, Astronomy & Astro-
+Espinoza N., Jones K., 2021, The Astronomical Journal, 162, 165                       physics, 573, A90
+Espinoza N., et al., 2024, Nature, 632, 1017                                      Martin R. G., Nixon C., Lubow S. H., Armitage P. J., Price D. J., Doğan S.,
+Fabrycky D. C., Winn J. N., 2009, Astrophysical Journal, 696, 1230                    King A., 2014, ApJ, 792, L33
+Feinstein A. D., et al., 2023, Nature, 614, 670                                   May E. M., et al., 2023, The Astrophysical Journal Letters, 959, L9
+Feroz F., Hobson M. P., 2008, Monthly Notices of the Royal Astronomical           Mayor M., et al., 2003, The Messenger, 114, 20
+     Society, 384, 449                                                            Meech A., et al., 2025, Monthly Notices of the Royal Astronomical Society,
+Feroz F., Hobson M. P., 2013, Monthly Notices of the Royal Astronomical               539, 1381
+     Society, 437, 3540                                                           Mollière P., Wardenier J. P., Van Boekel R., Henning T., Molaverdikhani K.,
+Feroz F., Hobson M. P., Bridges M., 2009, Monthly Notices of the Royal                Snellen I. A., 2019, Astronomy and Astrophysics, 627, A67
+     Astronomical Society, 398, 1601                                              Moran S. E., et al., 2023, The Astrophysical Journal Letters, 948, L11
+Foreman-Mackey D., Hogg D. W., Lang D., Goodman J., 2013, Publications            Murphy M. M., et al., 2024, Nature Astronomy, 8, 1562
+     of the Astronomical Society of the Pacific, 125, 306                         Naoz S., Farr W. M., Lithwick Y., Rasio F. A., Teyssandier J., 2011, Nature,
+Fu G., et al., 2024, Nature, 632, 752                                                 473, 187
+Gaia Collaboration et al., 2023, A&A, 674, A1                                     Nasedkin E., Mollière P., Blain D., 2024, Journal of Open Source Software,
+Gandhi S., Madhusudhan N., Hawker G., Piette A., 2019, The Astronomical               9, 5875
+     Journal, 158                                                                 Nealon R., Cuello N., Gonzalez J.-F., van der Plas G., Pinte C., Alexander R.,
+Gandhi S., Kesseli A., Snellen I., Brogi M., Wardenier J. P., Parmentier V.,          Ménard F., Price D. J., 2020, MNRAS, 499, 3857
+     Welbanks L., Savel A. B., 2022, Monthly Notices of the Royal Astro-          Neveu-Vanmalle M., et al., 2014, Astronomy and Astrophysics, 572, A49
+     nomical Society, 515, 749                                                    Nicholson P. D., et al., 1995, Geophysical Research Letters, 22, 1613
+Garhart E., et al., 2020, The Astronomical Journal, 159, 137                      Nissen P. E., Chen Y. Q., Carigi L., Schuster W. J., Zhao G., 2014, A&A,
+Goldreich P., Tremaine S., 1980, The Astrophysical Journal, 241, 425                  568, A25
+Gonzalez J.-F., et al., 2020, MNRAS, 499, 3837                                    Notsu S., Eistrup C., Walsh C., Nomura H., 2020, Monthly Notices of the
+Grant D., Wakeford H. R., 2024, JOSS, 9, 6816                                         Royal Astronomical Society, 499
+Grant D., et al., 2023a, The Astrophysical Journal Letters, 949, L15              Öberg K. I., Wordsworth R., 2019, AJ, 158, 194
+Grant D., et al., 2023b, The Astrophysical Journal Letters, 956, L32              Öberg K. I., Murray-Clay R., Bergin E. A., 2011, Astrophysical Journal
+Harris G. J., Tennyson J., Kaminsky B. M., Pavlenko Y. V., Jones H. R. A.,            Letters, 743, 16
+     2006, MNRAS, 367, 400                                                        Ohno K., et al., 2024, arXiv, p. arXiv:2410.10186
+Heggie D. C., Rasio F. A., 1996, MNRAS, 282, 1064                                 Papaloizou J. C. B., Lin D. N. C., Papaloizou J. C. B., Lin D. N. C., 1995,
+Høg E., et al., 2000, Astronomy and Astrophysics, 363                                 ApJ, 438, 841
+Holman M., Touma J., Tremaine S., 1997, Nature, 386, 254                          Penzlin A. B. T., et al., 2024, MNRAS, 535, 171
+Inglis J., et al., 2024, ApJL, 973, L41                                           Petrovich C., Tremaine S., 2016, ApJ, 829, 132
+Jeffreys H., 1983, Theory of Probability. International series of monographs      Plavchan P., et al., 2020, Nature, 582, 497
+     on physics, Clarendon Press, Oxford, https://books.google.co.uk/             Pollacco D., et al., 2006, Publications of the Astronomical Society of the
+     books?id=EbodAQAAMAAJ                                                            Pacific, 118, 1407
+Jiang Y.-F., Tremaine S., 2010, MNRAS, 401, 977                                   Pollack J. B., et al., 1996, Icarus, 124, 62
+Jones K., Espinoza N., 2021, JOSS, 5, 2382                                        Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Jones G. H., et al., 2017, Space Science Reviews, 214, 20                             Lodi L., 2018, Monthly Notices of the Royal Astronomical Society, 480
+Kaib N. A., Raymond S. N., Duncan M., 2013, Nature, 493, 381                      Pont F., Zucker S., Queloz D., 2006, Monthly Notices of the Royal Astro-
+Kiefer F., et al., 2023, Astronomy & Astrophysics, 671, A25                           nomical Society, 373, 231
+Kirk J., Wheatley P. J., Louden T., Doyle A. P., Skillen I., McCormac J., Irwin   Radica M., et al., 2023, Monthly Notices of the Royal Astronomical Society,
+     P. G. J., Karjalainen R., 2017, Monthly Notices of the Royal Astronomical        524
+     Society, 468, 3907                                                           Rafikov R. R., 2005, The Astrophysical Journal, 621, L69
+Kirk J., et al., 2021, The Astronomical Journal, 162, 34                          Rafikov R. R., 2006, The Astrophysical Journal, 648
+Kirk J., et al., 2024a, RASTI, 3, 691                                             Ramírez I., Allende Prieto C., Lambert D. L., 2007, A&A, 465, 271
+Kirk J., et al., 2024b, The Astronomical Journal, 167, 90                         Ramírez I., Meléndez J., Asplund M., 2014, A&A, 561, A7
+Kirk J., et al., 2025, MNRAS, 537, 3027                                           Rappaport S., et al., 2018, MNRAS, 474, 1453
+Kokori A., et al., 2023, The Astrophysical Journal Supplement Series, 265, 4      Rasio F. A., Ford E. B., Rasio F. A., Ford E. B., 1996, Sci, 274, 954
+Kozai Y., 1962, The Astronomical Journal, 67                                      Reggiani H., Schlaufman K. C., Healy B. F., Lothringer J. D., Sing D. K.,
+Kraft R. P., 1967, ApJ, 150, 551                                                      2022, AJ, 163, 159
+Kreidberg L., 2015, Publications of the Astronomical Society of the Pacific,      Richard C., et al., 2012, Journal of Quantitative Spectroscopy and Radiative
+     127, 1161                                                                        Transfer, 113
+Le Roy L., et al., 2015, Astronomy & Astrophysics, 583, A1                        Rothman L. S., et al., 2010, JQSRT, 111, 2139
+Li G., Naoz S., Kocsis B., Loeb A., 2014, Astrophysical Journal, 785              Rustamkulov Z., et al., 2023, Nature, 614, 659
+Lidov M. L., 1962, Planetary and Space Science, 9                                 Sainsbury-Martinez F., Walsh C., 2024, The Astrophysical Journal, 966, 39
+Lin D. N. C., Papaloizou J., 1986, Astrophysical Journal v.309, p.846, 309,       Sanchez-Lavega A., Gómez J. M., Rojas J. F., Acarreta J. R., Lecacheux J.,
+     846                                                                              Colas F., Hueso R., Arregui J., 1998, Icarus, 131, 341
+Lin D. N., Bodenheimer P., Richardson D. C., 1996, Nature, Volume 380,            Schmidt S. P., et al., 2025, arXiv, p. arXiv:2501.18477
+     Issue 6575, pp. 606-607 (1996)., 380, 606                                    Schneider A. D., Bitsch B., 2021, Astronomy and Astrophysics, 654
+Louie D. R., et al., 2024, arXiv, p. arXiv:2412.03675                             Skrutskie M. F., et al., 2006, The Astronomical Journal, 131, 1163
+
+                                                                                                                                    MNRAS 000, 1–16 (2025)
+16       E. Ahrer et al.
+Speagle J. S., 2020, Monthly Notices of the Royal Astronomical Society, 493,           0.110
+                                                                                                            ExoTiC-JEDI     Tiberius     Eureka!
+    3132                                                                               0.108
+Stassun K. G., Collins K. A., Gaudi B. S., 2017, The Astronomical Journal,
+    153, 136                                                                           0.106
+Taylor J., et al., 2023, Monthly Notices of the Royal Astronomical Society,            0.104
+    524, 817
+                                                                                       0.102 Morning side
+Teske J. K., Khanal S., Ramírez I., 2016, The Astrophysical Journal, 819, 19           0.110
+
+
+
+
+                                                                               Rp/Rs
+The JWST Transiting Exoplanet Community Early Release Science Team
+    et al., 2023, Nature, 614, 649                                                     0.108
+Trotta R., 2008, Contemporary Physics, 49, 71                                          0.106
+Tsai S. M., et al., 2023, Nature, 617, 483
+Turrini D., et al., 2021, ApJ, 909, 40
+                                                                                       0.104
+Virtanen P., et al., 2020, Nature Methods, 17, 261                                     0.102 Evening side
+                                                                                                   3.0       3.5          4.0          4.5         5.0
+Wakeford H., Grant D., 2022, Exo-TiC/ExoTiC-LD: ExoTiC-LD v2.1 Zen-                                                 Wavelength ( m)
+    odo Release, doi:10.5281/ZENODO.6809899, https://zenodo.org/
+    record/6809899
+Weidenschilling S. J., Marzari F., Weidenschilling S. J., Marzari F., 1996,    Figure A1. Morning (top) and evening (bottom) transmission spectra of
+    Nature, 384, 619                                                           WASP-94A b using the R=100 light curves for the three independent re-
+Welbanks L., Madhusudhan N., 2021, The Astrophysical Journal, 913              ductions, Eureka! (dark blue), Tiberius (turquoise) and ExoTiC-JEDI
+Welbanks L., Madhusudhan N., 2022, The Astrophysical Journal, 933, 79          (orange).
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,
+    Leininger T., 2019b, The Astrophysical Journal Letters, 887, L20
+Wu Y., Murray N., 2003, ApJ, 589, 605                                          APPENDIX D: CORNER PLOTS
+Xue Q., Bean J. L., Zhang M., Welbanks L., Lunine J., August P., 2024, The
+    Astrophysical Journal Letters, 963, L5                                     Here we include the posterior plots for the pRT equilibrium chemistry
+Young S. D., Wyatt M. C., 2024, MNRAS, 527, 5244                               retrieval runs for all reductions in Fig. D1 at R=400, as well as the
+Yurchenko S. N., Mellor T. M., Freedman R. S., Tennyson J., 2020, Monthly      posterior of the free chemistry HyDRA retrieval of WASP-94A b using
+    Notices of the Royal Astronomical Society, 496, 5282                       the Eureka! R=400 dataset in Fig. D2.
+Zanazzi J. J., Dewberry J., Chiang E., 2024, ApJ, 967, L29
+Zhang K., et al., 2021, ApJS, 257, 5
+Zhang Z., et al., 2023, The Astronomical Journal, 166, 198
+Zieba S., Zwintz K., Kenworthy M. A., Kennedy G. M., 2019, Astronomy &
+                                                                               APPENDIX E: EQUIVALENT WIDTH FITTING TO
+    Astrophysics, 625, L13                                                     UNBLENDED O I, C I, AND CH LINES
+von Zeipel H., 1910, Astronomische Nachrichten, 183, 345                       Teske et al. (2016) reported the equivalent widths (EWs) of unblended
+                                                                               carbon and oxygen lines measured from Magellan II/MIKE spectra
+                                                                               of WASP-94 A and B (see their extended Table 1), but did not re-
+                                                                               port the absolute abundances derived from these measurements for
+                                                                               the individual stars. To translate the WASP-94 A EWs (specifically
+APPENDIX A: ASYMMETRIC LIMB STUDY FOR ALL                                      the EWA-IR EWs) into abundances, we used the same methodology
+REDUCTIONS WITH CATWOMAN                                                       as described in that paper, via the curve-of-growth analysis within
+Following the result from applying an asymmetric transit model us-             MOOG and the python wrapper Qoyllur-quipu (𝑞 2 ; first described
+ing catwoman (Jones & Espinoza 2021; Espinoza & Jones 2021) to                 in Ramírez et al. 2014). We included seven C I lines, three CH lines,
+the Eureka! R=100 light curves in Section 3.4.2, we demonstrate                and the O triplet lines (with NLTE corrections from Ramírez et al.
+here that with the same setup applied to the R=100 light curves from           2007 that are built into 𝑞 2 ). We used a MARCS 1D-LTE stellar model
+the ExoTiC-JEDI and Tiberius reductions we obtain consistent                   with the stellar parameters and associated errors listed in Table 1 of
+results, see Fig. A1. For all reductions and light curves, the differ-         this paper (from the Teske et al. WASP-94B reference, isochrone log
+ence in Bayesian evidence between the simple transit model and the             𝑔 analysis). To then calculate [C/H] and [O/H] values for WASP-
+asymmetric model is not statistically significant with differences in          94A, we assumed the absolute C and O solar abundances from As-
+Bayesian evidences Δ ln Z < 1.5.                                               plund et al. (2021) and take the logarithm of the difference, that is,
+                                                                               10 (WASP94A−solar) . Different combinations of C and O abundance in-
+                                                                               dicators from both these EW measurements and the synthesis fitting
+                                                                               are averaged together to get an estimate of 0.68±0.10 for the C/O
+                                                                               ratio of WASP-94 A. This analysis can be reproduced using the EWs
+APPENDIX B: RETRIEVAL PRIOR RANGES                                             and stellar parameters given in Teske et al. (2016) using 𝑞 2 .
+Here we provide tables with the prior ranges of our retrieval setups,
+HyDRA and pRT (Table B1) and the references for the line lists used            This paper has been typeset from a TEX/LATEX file prepared by the author.
+in our retrievals.
+
+
+
+
+APPENDIX C: COMPREHENSIVE RETRIEVAL RESULTS
+Table C1 shows the retrieval results of all pRT and HyDRA runs of all
+three reductions at both computed resolutions (R=100, R=400).
+
+MNRAS 000, 1–16 (2025)
+                                                                     JWST NIRSpec transmission spectroscopy of WASP-94Ab                            17
+
+
+
+
+                  0.6
+     Mass(Mjup)
+
+
+
+
+                  0.5
+                  0.4
+                  0.3
+              1200
+T(K)
+
+
+
+
+              1000
+
+               800
+                     2
+       Pcloud(bar)
+
+
+
+
+                     0                                                                                                                  Reduction
+                                                                                                                                          Eureka!
+                     2                                                                                                                    Tiberius
+                                                                                                                                          ExoTiC-JEDI
+                  1.0
+ M/Hxsolar
+
+
+
+
+                  0.5
+                  0.0
+                  0.5
+
+                  0.6
+                  0.4
+     C/O
+
+
+
+
+                  0.2
+
+
+
+                     0
+offset(ppm)
+
+
+
+
+               100
+
+                          3.5    3.0   0.4     0.6   800   1000   1200   2.5   0.0      0          1   0.25 0.50        100     0
+                         Pref(bar)     Mass(Mjup)          T(K)          Pcloud(bar)   M/Hxsolar         C/O           offset(ppm)
+
+
+Figure D1. Posterior plots of the pRT equilibrium chemistry runs for Eureka! (purple), Tiberius (turquoise) and ExoTiC-JEDI (orange) at R=400. The two
+shadings correspond to the 1𝜎 (darker) and 2𝜎 (lighter) confidence intervals.
+
+
+
+
+                                                                                                                              MNRAS 000, 1–16 (2025)
+18      E. Ahrer et al.
+
+
+
+
+Figure D2. Posterior of the retrieval of WASP-94A b using the Eureka! R=400 dataset using HyDRA. We have left out the constraints on the P-T profile
+parameters for clarity. The constrained temperature profile is given in Figure 6.
+
+
+
+
+MNRAS 000, 1–16 (2025)
+                                                                   JWST NIRSpec transmission spectroscopy of WASP-94Ab       19
+
+Table B1. Parameters and uniform prior ranges for our retrieval of WASP-
+94A b with HyDRA (top) and pRT equilibrium and free chemistry retrievals
+(bottom; chemical setup is highlighted in bold). Note that they are all uniform
+except the planetary mass parameter. The rightmost column refers to the
+literature references of the species as follows: [1] Polyansky et al. (2018), [2]
+Rothman et al. (2010), [3] Coles et al. (2019),[4] Harris et al. (2006); Barber
+et al. (2014), [5] Chubb et al. (2020), [6] Azzam et al. (2016); Chubb et al.
+(2018), [7] Yurchenko et al. (2020).
+                                      HyDRA
+                            Parameter          Prior Range        Reference
+   Free                      log(H2 O)           -15 → -0            [1]
+   chemistry                  log(CO)            -15 → -1            [2]
+   (VMR)                     log(CO2 )           -15 → -1            [2]
+                             log(CH4 )           -15 → -1            [2]
+                             log(NH3 )           -15 → -1            [3]
+                            log(HCN)             -15 → -1            [4]
+                            log(C2 H2 )          -15 → -1            [5]
+                             log(H2 S)           -15 → -1            [6]
+   Temp. Profile             𝑇1mbar (K)        300 → 2500
+                               𝛼1 (K)              0→1
+                               𝛼2 (K)              0→1
+                          log( 𝑃1 ) (bar)         -6 → 2
+                          log( 𝑃2 ) (bar)         -6 → 2
+                          log( 𝑃3 ) (bar)         -2 → 2
+   Ref. Pressure          log( 𝑃ref /bar)         -6 → 2
+   Clouds/hazes             log( 𝛼haze )          -4 → 6
+                                𝛾haze            -20 → -1
+                          log( 𝑃cl ) (bar)        -6 → 2
+                                 𝜙cl               0→1
+   Offset                   Δ1−2 (ppm          -200 → 200
+
+                                 petitRADTRANS
+                           Parameter         Prior Range          Reference
+   Equilibrium                  C/O           0.1 → 1.5
+   chemistry                log(Fe/H)           -3 → 2
+   Free                      log(H2 O)       -10 → -1e-6              [2]
+   chemistry                 log(CO2 )       -10 → -1e-6              [7]
+   (mass fractions)           log(CO)        -10 → -1e-6              [2]
+                             log(CH4 )       -10 → -1e-6              [2]
+                             log(NH3 )       -10 → -1e-6              [3]
+                            log(HCN)         -10 → -1e-6              [4]
+                           log(C2 H2 )       -10 → -1e-6              [5]
+                             log(H2 S)       -10 → -1e-6              [6]
+   Temp. Profile                𝑇 (K)        500 → 2500
+   Ref. Pressure         log( 𝑃ref ) (bar)     -6 → -2
+   Planet mass              𝑀p ( 𝑀Jup )     N ( 𝜇 = 0.456,
+                                              𝜎 = 0.05)
+   Clouds               log( 𝑃cloud ) (bar)     -8 → 2
+   Offset                  offset(ppm)       -200 → 200
+
+
+
+
+                                                                                                           MNRAS 000, 1–16 (2025)
+20      E. Ahrer et al.
+
+Table C1. Atmospheric retrieval results, with 1𝜎 uncertainties, except in the case of unconstrained parameters.
+∗ 𝑇
+   ref corresponds to the temperature of the isothermal temperature profile in the case of pRT and to the temperature at 1mbar in the case of HyDRA. The
+corresponding detector offsets for these retrievals can be found in Table 4.
+
+  Input spectrum                   ln Z             Mass         𝑇ref (K)∗     𝑃ref (bar)      log 𝛼haze      𝛾haze     log 𝑃cloud (bar)       𝜙cl
+  Eureka!, 𝑅 = 400
+  pRT: equilibrium chemistry    1875.1 ± 0.1    0.472 ± 0.049    955 ± 44    −3.15 ± 0.31          –           –         −2.60 ± 0.23           –
+  pRT: free chemistry           1871.4 ± 0.1    0.474 ± 0.048    702 ± 82    −3.34 ± 0.43          –           –          −0.5 ± 1.6            –
+  HyDRA: free chemistry         1872.4 ± 0.1          –          814 ± 76    −3.58 ± 0.35     0.94 ± 3.00    −11 ± 6      −0.8 ± 1.8       0.44 ± 0.32
+
+  Tiberius, 𝑅 = 400
+  pRT: equilibrium chemistry    1928.1 ± 0.1    0.464 ± 0.039    948 ± 29    −3.05 ± 0.16          –           –         −2.33 ± 0.13           –
+  pRT: free chemistry           1925.3 ± 0.1    0.469 ± 0.043    648 ± 61    −3.01 ± 0.38          –           –          0.1 ± 1.4             –
+  HyDRA: free chemistry         1924.5 ± 0.1          –          772 ± 59    −3.20 ± 0.28     0.75 ± 3.09    −11 ± 6      −0.6 ± 1.6       0.43 ± 0.32
+
+  ExoTiC-JEDI, 𝑅 = 400
+  pRT: equilibrium chemistry    1792.8 ± 0.1    0.467 ± 0.038    973 ± 27    −3.11 ± 0.15          –           –         −2.31 ± 0.13           –
+  pRT: free chemistry           1788.4 ± 0.1    0.482 ± 0.045    753 ± 84    −3.49 ± 0.52          –           –          0.1 ± 1.3             –
+  HyDRA: free chemistry         1790.5 ± 0.1          –          828 ± 66    −3.41 ± 0.37     0.72 ± 3.03    −11 ± 6      −0.5 ± 1.6       0.44 ± 0.31
+
+  Eureka!, 𝑅 = 100
+  pRT: equilibrium chemistry    514.5 ± 0.1     0.476 ± 0.049    984 ± 44    −3.25 ± 0.33          –           –         −2.61 ± 0.24           –
+  pRT: free chemistry           511.8 ± 0.1     0.476 ± 0.046    686 ± 58    −3.18 ± 0.47          –           –          0.0 ± 1.4             –
+  HyDRA: free chemistry         516.1 ± 0.1           –          779 ± 51    −2.98 ± 0.41     0.56 ± 3.12    −11 ± 6      −0.4 ± 1.5       0.45 ± 0.33
+
+  Tiberius, 𝑅 = 100
+  pRT: equilibrium chemistry    518.0 ± 0.1     0.462 ± 0.045    939 ± 33    −3.09 ± 0.21          –           –         −2.36 ± 0.20           –
+  pRT: free chemistry           516.4 ± 0.1     0.461 ± 0.043    635 ± 60    −2.94 ± 0.39          –           –          −0.3 ± 1.5            –
+  HyDRA: free chemistry         518.1 ± 0.1           –          745 ± 52    −3.05 ± 0.33     0.77 ± 3.08    −11 ± 6      −0.5 ± 1.5       0.45 ± 0.32
+
+  ExoTiC-JEDI, 𝑅 = 100
+  pRT: equilibrium chemistry    480.5 ± 0.1     0.462 ± 0.045    973 ± 30    −3.14 ± 0.21          –           –         −2.35 ± 0.19           –
+  pRT: free chemistry           477.5 ± 0.1     0.472 ± 0.041    675 ± 63    −3.09 ± 0.48          –           –          0.2 ± 1.3             –
+  HyDRA: free chemistry         480.7 ± 0.1           –          753 ± 55    −2.75 ± 0.45     0.75 ± 3.11    −11 ± 6      −0.3 ± 1.5       0.44 ± 0.32
+
+
+
+
+MNRAS 000, 1–16 (2025)
+

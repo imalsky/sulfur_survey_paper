@@ -1,0 +1,46 @@
+{
+ "question": "bins 3.596 um (NRS1) and 4.736 um (NRS2) move in the jwst 1.12.2 / pmap 1253 rerun (test4/v10)",
+ "per_column_diagnostic": "diag_columns.py: only detector column 1861 (NRS1) and 1353 (NRS2) differ; in v10 they carry a constant extra flux (median 142583 vs 95067 e; 36033 vs 27247 e) and a diluted depth proxy (6454 vs 10151 ppm; 7363 vs 9912 ppm); every other column of the two bins agrees within about 30 ppm",
+ "reference_files": "Only the MASK reference file differs among the Stage 1 references: pmap 1253 jwst_nirspec_mask_0074 (NRS1) / _0073 (NRS2) vs pmap 1535 _0077 / _0079. In columns 1861 and 1353 the only DQ difference is one pixel (full-frame rows 973 and 981): 0 in the old masks, DO_NOT_USE+HOT (2049) in the new masks; SUB2048 SUBSTRT2 is 965 (NRS1) and 969 (NRS2) from the cached SUB2048 dark/superbias headers, so the pixels are subarray rows 9 and 13. Median frame (Stage 3 medflux) v10 minus original at those columns: one row only, +47521 e (NRS1) and +8808 e (NRS2), 2 rows from the trace peak after straightening. Inside the subarray rows and the bin columns, old vs new masks differ at that pixel only for NRS1; NRS2 has two more (col 1394 row 7, col 1373 row 30), whose columns move by 5 and 27 ppm in the proxy",
+ "causal_test": "Stage 4 of v10 rerun with that one column masked, Stage 5 lsq with the v10 white values",
+ "bin_change_vs_original_ppm": {
+  "nrs1_3.596": {
+   "v10": -129.5,
+   "v10_column_masked": -1.1
+  },
+  "nrs2_4.736": {
+   "v10": -63.7,
+   "v10_column_masked": 2.3
+  }
+ },
+ "whole_spectrum_rms_vs_original_ppm": {
+  "v10": {
+   "nrs1": 23.4,
+   "nrs2": 11.5
+  },
+  "v10_column_masked": {
+   "nrs1": 1.3,
+   "nrs2": 2.1
+  }
+ },
+ "offset_vs_published_ppm": {
+  "original": [
+   12.0,
+   12.0
+  ],
+  "v10": [
+   8.0,
+   10.8
+  ],
+  "v10_column_masked": [
+   12.3,
+   12.3
+  ]
+ },
+ "residual_vs_published_sigma_original": {
+  "nrs1_3.596": 0.12,
+  "nrs2_4.736": 0.17
+ },
+ "verdict": "The step is the bad-pixel mask reference file (dq_init), not a jwst code change: one hot pixel per detector is unflagged in pmap 1253. The current reduction (jwst 2.0.1, pmap 1535) is right and agrees with the published bins; no mask or error inflation is needed.",
+ "note": "The paper used jwst 1.12.2 and pmap 1253 like v10, yet its bins match the original run, not v10; its count-based column mask probably removed these columns (inferred)."
+}
