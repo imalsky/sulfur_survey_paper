@@ -133,3 +133,16 @@ Comparison only (part B, the survey reduces these itself): WASP-6b PRISM 5924/16
 G395H 5924/9, HATS-72b PRISM 5924/10, WASP-131b G395H 9709/10 (MAST PI Sing); WASP-39b G140H/G235H 8017/1-2
 (MAST PI Welbanks). Not worth a letter yet: HD 209458b SOSS 9709/13 (observed Oct 2026), and the proprietary
 7849 visits (Kepler-12b, HATS-72b).
+
+## Archive rows not used
+
+- Eclipses are outside the sample.
+  - They are: WASP-39b 5634/1 G395H; HAT-P-26b 1312/6 MIRI LRS and 1312/104 G395H; HD 189733b 1185/1 F444W,
+    1274/1 F322W2, and 2021/1, 2021/2, 2021/11 MIRI LRS; WASP-69b 1177/3 MIRI LRS, 1185/6 F322W2, 1185/7 F444W;
+    HAT-P-1b 1201/4 SOSS; WASP-80b 1177/2 MIRI LRS, 1185/4 F322W2, 1185/5 F444W, 1201/7 SOSS.
+  - The phase record confirms WASP-39b 5634/1, HAT-P-26b 1312/104 and HD 189733b 1185/1 and 1274/1 as eclipses
+    [M, `candidates.csv`].
+- Short-wave images taken beside a NIRCam grism exposure (F210M, WLP4, WLP8) are not downloaded.
+- The MIRI IFU visits of HD 189733b, 1633/1, 1633/2 and 1633/3 (CH12 and CH34; SHORT, MEDIUM, LONG), are not LRS
+  spectra. No published transmission spectrum is in hand (not searched).
+- Kepler-12b 7849/2 MIRI LRS is flagged `neither` by the catalogue.

@@ -43,3 +43,5 @@ Fairman et al. 2026) and 17092001 (KELT-7b, Ahrer et al. 2025).
 `wavecorr_size.py` measures what the Stage 2 wavelength correction does, on the published WASP-15b Stage 1
 images (`wavecorr_size.log`): it moves the wavelengths by 0.012 nm at most, which is 0.02 pixel; an R = 100 bin
 is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that can be measured.
+
+The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.

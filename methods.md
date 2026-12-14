@@ -45,15 +45,12 @@
 
 - The search used the Exoplanet Archive composite table and MAST, queried on 10 Dec 2026
   [M, `records/planet_selection/`].
-
-| Stage | Count | Record |
-| --- | --- | --- |
-| Transiting planets screened | 4831 | Archive composite table |
-| Pass the mass, Teq and host cuts | 804 | `cuts_1to4.csv` |
-| Have a public JWST transit of the planet over 3.9-4.6 um | 30 | `candidates.csv`, `build_out.txt` |
-| Have public data at a phase that is neither transit nor eclipse | 4 | `candidates.csv`, `build_out.txt` |
-| Candidates | 34 | 20 in the sample, 5 reserves, 6 left out, 3 not confirmed as transits |
-
+- It went through these stages:
+  1. 4831 transiting planets were screened (Archive composite table).
+  2. 804 pass the mass, Teq and host cuts (`cuts_1to4.csv`).
+  3. 30 of them have a public JWST transit of the planet over 3.9-4.6 um (`candidates.csv`, `build_out.txt`).
+  4. 4 more have public data at a phase that is neither transit nor eclipse (the same files).
+  5. These 34 candidates are the 20 in the sample, 5 reserves, 6 left out and 3 not confirmed as transits.
 - Of the 804 planets, 116 have a mass from a mass-radius relation and 19 have none. None of these is in the
   sample.
 - The scripts do not read the Archive mass-limit flag, but the 20 planets and 5 reserves all have flag 0
@@ -63,71 +60,74 @@
 
 ### The 20 planets
 
-- The 20 were chosen from the ranked table of 13 Dec.
-- The first 13 already had retrieval specs. The last seven were added.
-- Values are from the Archive composite table [M, `records/planet_selection/candidates.csv`].
+- The 20 were chosen from the ranked table of 13 Dec. The first 13 already had retrieval specs, and the last
+  seven were added.
+- Mass, radius, Teq and host Teff are from the Archive composite table
+  [M, `records/planet_selection/candidates.csv`].
+- "We reduce" lists the visits we reduce from raw data (26 in all), each with the published spectrum it is
+  compared with.
+- "Published" lists the published spectra that go into the fit.
+- **"Missing" lists public data with no spectrum we can download, and who to ask for it.**
+- Every visit, with its date and status, is in `records/planet_selection/all_jwst_visits.csv` [M, MAST]. The
+  literature behind each entry is in `records/planet_selection/literature_status.md` [I, checked 14 Dec 2026].
 
-| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) |
-| --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 |
-| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 |
-| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 |
-| WASP-15b | 0.540 | 1.41 | 1650 | 6300 |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 |
-| WASP-166b | 0.101 | 0.63 | 1273 | 6050 |
-| WASP-96b | 0.480 | 1.20 | 1288 | 5540 |
-| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 |
-| TOI-1130b | 0.062 | 0.33 | 831 | 4360 |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 |
-| WASP-69b | 0.260 | 1.00 | 971 | 4792 |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 |
-| WASP-131b | 0.273 | 1.23 | 1464 | 5990 |
-| WASP-63b | 0.370 | 1.41 | 1529 | 5550 |
-| HATS-72b | 0.125 | 0.72 | 740 | 4656 |
-| WASP-6b | 0.467 | 1.12 | 1148 | 5438 |
+| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | We reduce (compared with) | Published | Missing (who to ask) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); PRISM 1366/4 (Rustamkulov et al. 2023; Carter et al. 2024) | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) | |
+| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | G395H 3154/1 (Ahrer et al. 2025) | SOSS 5924/4 (Mukherjee et al. 2026) | |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024) | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (Sing)** |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) | | **MIRI 1177/6 (Alderson, Greene); SOSS 1312/1 (MacDonald, Lewis)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Fu et al. 2024; Zhang et al. 2025) | | **MIRI 2001/1 (Min)** |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025) | MIRI 1281/1 and SOSS 1281/3 (Heinke et al. 2026) | |
+| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) | | |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) | | **SOSS 5924/6 (Sing)** |
+| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025) | SOSS 2062/4 (Mayo et al. 2025) | |
+| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049) | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) | |
+| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | PRISM 3969/1 and 3969/5 (Holmberg et al. 2026) | | |
+| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) | |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) | | **SOSS 5924/5 (Sing)** |
+| WASP-69b | 0.260 | 1.00 | 971 | 4792 | G395H 3712/1 (none) | | **MIRI 3712/2 (Cubillos); SOSS 5924/2 (Wang)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (a figure only, Ashtari et al. 2026) | | **SOSS 1201/3 (Schmidt, Lafreniere); MIRI 2950/1 (Waters)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | | **MIRI 1177/1 (Triantafillides); SOSS 5924/3 (Gascon, Sing)** |
+| WASP-131b | 0.273 | 1.23 | 1464 | 5990 | G395H 9709/10 (none) | | |
+| WASP-63b | 0.370 | 1.41 | 1529 | 5550 | G395H 5924/9 (none) | | **SOSS 2113/5 (Espinoza)** |
+| HATS-72b | 0.125 | 0.72 | 740 | 4656 | PRISM 5924/10 (none) | | |
+| WASP-6b | 0.467 | 1.12 | 1148 | 5438 | PRISM 5924/16 (none) | | |
 
 ### Planets that could still be added
 
-- Five reserves pass every cut and rank below the 20, in the order shown.
-- None is added for now. Each would add one or two visits to reduce.
+- Five reserves pass every cut and rank below the 20. None is added for now. Each would add one or two visits
+  to reduce.
 - The notes come from the ranked table and were not rechecked
   [I, `git show 3d73562:methods/drafts/sample_ranking_codex_2026-12-13.md`].
-
-| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public transits | Note |
-| --- | --- | --- | --- | --- | --- |
-| WASP-127b | 0.165 | 1422 | 5620 | G395H 2437/1 | It was in the sample. About 10 % of the star's flux is in the slit, and its reduction fails the bar on NRS2. |
-| HAT-P-11b | 0.079 | 805 | 4653 | G395H 4105/1, 4105/2 | It has two bright visits and an active star. |
-| TOI-4010c | 0.064 | 905 | 4960 | PRISM 5894/1, 5894/2 | The proposal predicts saturation in the blue. The ranked table gives 5894/1 to planet b and the search table to planet c; this is unverified. |
-| HAT-P-65b | 0.554 | 1824 | 5872 | PRISM 3969/4, 3969/6 | It is near the hot edge, and its mass is known to 16.5 %. |
-| TOI-2031 Ab | 0.800 | 1357 | 6490 | G395H 9025/4 | Its mass is known to 28.8 %, and the fit fixes the mass. |
-
+- In rank order:
+  1. **WASP-127b** (0.165 MJ, Teq 1422 K, host 5620 K; G395H 2437/1). It was in the sample. About 10 % of the
+     star's flux is in the slit, and its reduction fails the bar on NRS2.
+  2. **HAT-P-11b** (0.079 MJ, 805 K, host 4653 K; G395H 4105/1 and 4105/2). It has two bright visits and an
+     active star.
+  3. **TOI-4010c** (0.064 MJ, 905 K, host 4960 K; PRISM 5894/1 and 5894/2). The proposal predicts saturation in
+     the blue. The ranked table gives 5894/1 to planet b and the search table to planet c; this is unverified.
+  4. **HAT-P-65b** (0.554 MJ, 1824 K, host 5872 K; PRISM 3969/4 and 3969/6). It is near the hot edge, and its
+     mass is known to 16.5 %.
+  5. **TOI-2031 Ab** (0.800 MJ, 1357 K, host 6490 K; G395H 9025/4). Its mass is known to 28.8 %, and the fit
+     fixes the mass.
 - Three more planets pass the Teq and host cuts, but none of their public visits is confirmed as a transit of
   the planet. Their light curves would settle it.
-- HIP 67522c also has only a mass upper limit.
-
-| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public visits | Catalogue phase |
-| --- | --- | --- | --- | --- | --- |
-| HIP 67522c | 0.069, upper limit | 917 | 5675 | G395H 2498/1 | -0.32 |
-| TOI-849b | 0.132 | 1932 | 5257 | G395M 5967/2, 5967/3, 5967/11 | +0.35 |
-| WASP-47b | 1.177 | 1264 | 5565 | G395H 3615/1, 3615/2 | -0.24, -0.19 |
+  - HIP 67522c (0.069 MJ, an upper limit; 917 K, host 5675 K): G395H 2498/1 at catalogue phase -0.32.
+  - TOI-849b (0.132 MJ, 1932 K, host 5257 K): G395M 5967/2, 5967/3 and 5967/11 at phase +0.35.
+  - WASP-47b (1.177 MJ, 1264 K, host 5565 K): G395H 3615/1 and 3615/2 at phases -0.24 and -0.19.
 
 ### Planets left out
 
-- The first five pass every cut, so adding one of them would change a sample rule.
-
-| Planet | Mass (MJ) | Teq (K) | Host Teff (K) | Public transits | Reason |
-| --- | --- | --- | --- | --- | --- |
-| WASP-107b | 0.104 | 734 | 4425 | G395H 1224/3, F444W 1185/9 | Its paper prefers spots at 5.2 sigma. |
-| WASP-52b | 0.460 | 1301 | 5000 | G395H 3969/3 | Its paper prefers spots at 3.8 sigma on G395H. |
-| HAT-P-18b | 0.175 | 847 | 4870 | G395M 5844/1 | Its paper prefers spots at 5.8 sigma on NIRISS. |
-| TrES-4b | 0.780 | 1784 | 6200 | G395H 3838/1 | Its published masses differ by a factor of 1.85, and the fit fixes the mass. |
-| WASP-17b | 0.780 | 1546 | 6550 | G395H 1353/3 | It needs H-, which the model does not have. |
-| DS Tuc Ab | under 1.30 | 851 | 5428 | G395H 6670/1 | Its Archive mass is an upper limit (flag 1) [M, 14 Dec 2026]. |
-
+- Five planets pass every cut and are left out, so adding one of them would change a sample rule.
+  - WASP-107b (0.104 MJ, 734 K, host 4425 K; G395H 1224/3, F444W 1185/9): its paper prefers spots at 5.2 sigma.
+  - WASP-52b (0.460 MJ, 1301 K, host 5000 K; G395H 3969/3): its paper prefers spots at 3.8 sigma on G395H.
+  - HAT-P-18b (0.175 MJ, 847 K, host 4870 K; G395M 5844/1): its paper prefers spots at 5.8 sigma on NIRISS.
+  - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85, and
+    the fit fixes the mass.
+  - WASP-17b (0.780 MJ, 1546 K, host 6550 K; G395H 1353/3): it needs H-, which the model does not have.
+- DS Tuc Ab (under 1.30 MJ, 851 K, host 5428 K; G395H 6670/1) fails the mass cut: its Archive mass is an upper
+  limit (flag 1) [M, 14 Dec 2026].
 - Some planets with public data in the band miss one cut. Their transit status was not checked
   [M, `records/planet_selection/near_miss.txt`].
   - Five PRISM targets have hosts below 4000 K: TOI-3757b (3913 K), HATS-75b (3790 K), HATS-6b (3724 K),
@@ -137,95 +137,35 @@
 
 ## Data
 
-- The table lists every JWST time-series visit of the 20 planets and what we do with it.
-- We reduce 26 visits ourselves.
-- Dates and identifiers are from MAST [M, `records/planet_selection/all_jwst_visits.csv`].
-- Publication status is from the literature check of 14 Dec 2026
-  [I, `records/planet_selection/literature_status.md`, with the passage behind each row].
-- "Reduce" means our own reduction from raw data. The next column names the published spectrum it is compared
-  with.
-- "Published" means we fit the published spectrum.
-- **Bold rows are public data with no spectrum we can download.** Writing to the person in the last column could
-  add data.
-- "(comparison)" means we reduce the visit anyway and want their spectrum only to compare.
-
-| Planet | Mode | Visit | Date | Use | Published spectrum | Ask |
-| --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | NIRISS SOSS | 1366/1 | 2022-07-26 | Published | Feinstein et al. 2023; Carter et al. 2024 | |
-| WASP-39b | NIRCam F322W2 | 1366/2 | 2022-07-22 | Reduce | Ahrer et al. 2023 | |
-| WASP-39b | NIRSpec G395H | 1366/3 | 2022-07-30 | Reduce | Alderson et al. 2023; Carter et al. 2024 | |
-| WASP-39b | NIRSpec PRISM | 1366/4 | 2022-07-10 | Reduce | Rustamkulov et al. 2023; Carter et al. 2024 | |
-| WASP-39b | MIRI LRS | 2783/1 | 2023-02-14 | Published | Powell et al. 2024 | |
-| WASP-39b | NIRSpec G140H | 8017/1 | 2025-08-02 | Not used | None | Luis Welbanks |
-| WASP-39b | NIRSpec G235H | 8017/2 | 2026-06-15 | Not used | None | Luis Welbanks |
-| WASP-94Ab | NIRSpec G395H | 3154/1 | 2024-06-07 | Reduce | Ahrer et al. 2025 | |
-| WASP-94Ab | NIRISS SOSS | 5924/4 | 2024-10-11 | Published | Mukherjee et al. 2026 | |
-| HD 209458b | NIRCam F322W2 | 1274/2 | 2022-11-10 | Reduce | Xue et al. 2024 | |
-| HD 209458b | NIRCam F444W | 1274/3 | 2022-11-06 | Reduce | Xue et al. 2024 | |
-| HD 209458b | MIRI LRS | 2667/51 | 2023-07-14 | Published | Chubb et al. 2026 (ingress and 19 % of the transit) | |
-| **HD 209458b** | **NIRISS SOSS** | **9709/13** | 2026-10-25 | **No spectrum.** Too recent to ask. | None | David K. Sing |
-| **HAT-P-26b** | **MIRI LRS** | **1177/6** | 2023-06-10 | **No spectrum.** | None (Alderson et al. in prep.) | Alderson; PI Thomas P. Greene |
-| **HAT-P-26b** | **NIRISS SOSS** | **1312/1** | 2023-07-02 | **No spectrum.** | None (MacDonald et al. in prep.) | MacDonald; PI Nikole Lewis |
-| HAT-P-26b | NIRSpec G395H | 1312/3 | 2023-06-15 | Reduce | Gressier et al. 2025 | |
-| HD 189733b | NIRCam F322W2 | 1633/4 | 2022-08-29 | Reduce | Fu et al. 2024; Zhang et al. 2025 | |
-| HD 189733b | NIRCam F444W | 1633/5 | 2022-08-25 | Reduce | Fu et al. 2024; Zhang et al. 2025 | |
-| **HD 189733b** | **MIRI LRS** | **2001/1** | 2022-09-16 | **No spectrum.** | None | Michiel Min |
-| HAT-P-12b | MIRI LRS | 1281/1 | 2023-06-07 | Published | Heinke et al. 2026 (MIRI reduction credited to Bouwman et al. in prep.) | |
-| HAT-P-12b | NIRSpec G395M | 1281/2 | 2023-02-11 | Reduce | Crouzet et al. 2025 | |
-| HAT-P-12b | NIRISS SOSS | 1281/3 | 2023-06-20 | Published | Heinke et al. 2026 | |
-| HAT-P-12b | MIRI LRS slit | 6219/1 | 2025-03-26 | Not in the plan: 1281/1 covers the band. Not decided. | Figure only (Dyrek et al. 2026, arXiv:2608.04110) | Achrene Dyrek |
-| WASP-15b | NIRSpec G395H | 3838/4 | 2024-01-26 | Reduce | Kirk et al. 2025 | |
-| HAT-P-30b | NIRSpec G395H | 3838/5 | 2024-03-10 | Reduce | Claringbold et al. 2026 | |
-| **HAT-P-30b** | **NIRISS SOSS** | **5924/6** | 2025-03-31 | **No spectrum.** | None | David K. Sing |
-| WASP-166b | NIRSpec G395M | 2062/3 | 2024-01-16 | Reduce | Mayo et al. 2025 | |
-| WASP-166b | NIRISS SOSS | 2062/4 | 2023-12-31 | Published | Mayo et al. 2025 | |
-| WASP-96b | NIRISS SOSS | 2734/2 | 2022-06-21 | Published | Radica et al. 2023; Wang et al. 2026 | |
-| WASP-96b | NIRSpec G395H | 4082/1 | 2024-08-10 | Reduce | arXiv:2604.05049 | |
-| Kepler-12b | NIRSpec PRISM | 3969/1 | 2024-07-01 | Reduce | Holmberg et al. 2026 | |
-| Kepler-12b | NIRSpec PRISM | 3969/5 | 2024-04-21 | Reduce | Holmberg et al. 2026 | |
-| Kepler-12b | MIRI LRS | 7849/4 | 2026-06-12 | Not public until 2027-06-13 | None | |
-| Kepler-12b | MIRI LRS | 7849/7 | 2026-07-26 | Not public until 2027-07-29 | None | |
-| TOI-1130b | NIRSpec G395H | 3385/1 | 2025-04-04 | Not used: a transit of planet c | None | |
-| TOI-1130b | NIRSpec G395H | 3385/2 | 2024-08-20 | Reduce | Barat et al. 2026 | |
-| TOI-1130b | NIRISS SOSS | 3385/3 | 2024-09-07 | Not used: no transit of planet b | None | |
-| TOI-1130b | NIRISS SOSS | 3385/4 | 2024-08-24 | Published | Barat et al. 2026 | |
-| NGTS-2b | NIRSpec G395H | 3838/3 | 2024-07-10 | Reduce | Fairman et al. 2026 | |
-| **NGTS-2b** | **NIRISS SOSS** | **5924/5** | 2025-06-27 | **No spectrum.** | None | David K. Sing |
-| WASP-69b | NIRSpec G395H | 3712/1 | 2024-09-30 | Reduce | None | Patricio E. Cubillos (comparison) |
-| **WASP-69b** | **MIRI LRS** | **3712/2** | 2024-10-04 | **No spectrum.** | None | Patricio E. Cubillos |
-| **WASP-69b** | **NIRISS SOSS** | **5924/2** | 2025-05-04 | **Figure only.** | Wang et al. 2026, arXiv:2608.19756, submitted | Le-Chris Wang |
-| **HAT-P-1b** | **NIRISS SOSS** | **1201/3** | 2023-07-20 | **No spectrum.** | None (Schmidt et al. in prep.) | Schmidt; PI David Lafreniere |
-| **HAT-P-1b** | **MIRI LRS** | **2950/1** | 2024-10-27 | **No spectrum.** | None | Rens Waters |
-| HAT-P-1b | NIRSpec G395H | 5924/8 | 2024-11-18 | Reduce | Figure only (Ashtari et al. 2026) | Ashtari (comparison) |
-| **WASP-80b** | **MIRI LRS** | **1177/1** | 2022-09-24 | **Figure only.** | Triantafillides et al. 2026, arXiv:2604.13168; data promised at final submission | Triantafillides |
-| WASP-80b | NIRCam F322W2 | 1185/2 | 2022-10-30 | Reduce | Bell et al. 2023 | |
-| WASP-80b | NIRCam F444W | 1185/103 | 2023-10-06 | Reduce | Figure only (Triantafillides et al. 2026) | Triantafillides (comparison) |
-| **WASP-80b** | **NIRISS SOSS** | **5924/3** | 2024-10-20 | **Only the morning and evening limb spectra are public.** | Fu et al. 2025 (limbs); full spectrum: Gascon et al. in prep. | Gascon; PI David K. Sing |
-| WASP-131b | NIRSpec G395H | 9709/10 | 2026-07-03 | Reduce | None | David K. Sing (comparison) |
-| **WASP-63b** | **NIRISS SOSS** | **2113/5** | 2023-09-28 | **No spectrum.** | None | Nestor Espinoza |
-| WASP-63b | NIRSpec G395H | 5924/9 | 2025-01-31 | Reduce | None | David K. Sing (comparison) |
-| HATS-72b | NIRSpec G395M | 2594/1 | 2023-11-15 | Not used: ends before the transit | None | |
-| HATS-72b | NIRSpec PRISM | 5924/10 | 2025-06-16 | Reduce | None | David K. Sing (comparison) |
-| HATS-72b | MIRI LRS | 7849/1 | 2026-06-02 | Not public until 2027-06-03 | None | |
-| WASP-6b | NIRSpec PRISM | 5924/16 | 2025-10-16 | Reduce | None (Fu et al. in prep.) | David K. Sing (comparison) |
-
-### Who to write to
-
-Most useful first [I]:
-
-1. WASP-80b MIRI 1177/1 (and F444W 1185/103): Triantafillides.
-2. WASP-69b MIRI 3712/2 (and G395H 3712/1): Cubillos.
-3. WASP-69b SOSS 5924/2: Wang.
-4. HAT-P-26b MIRI 1177/6 and SOSS 1312/1: Alderson and MacDonald, or the PIs Greene and Lewis.
-5. HAT-P-1b MIRI 2950/1: Waters. HAT-P-1b SOSS 1201/3: Schmidt or Lafreniere.
-6. HD 189733b MIRI 2001/1: Min.
-7. WASP-80b SOSS 5924/3: Gascon or Sing.
-8. HAT-P-30b SOSS 5924/6 and NGTS-2b SOSS 5924/5: Sing.
-9. WASP-63b SOSS 2113/5: Espinoza.
-
+- The table in "The 20 planets" gives the data of each planet: the 26 visits we reduce, the published spectra in
+  the fit, and the public data with no spectrum.
 - Six planets have no published NIRISS or MIRI spectrum in the fit: HAT-P-26b, HD 189733b, WASP-15b, HAT-P-30b,
   Kepler-12b and NGTS-2b.
 - The seven added planets do not yet have their published inputs, system numbers or specs.
+
+### Who to write to
+
+Public data with no spectrum we can download, most useful first [I]:
+
+1. WASP-80b MIRI 1177/1: Triantafillides. The spectrum is a figure only (arXiv:2604.13168), with the data
+   promised at final submission. The same paper has the F444W 1185/103 spectrum, which we want to compare with.
+2. WASP-69b MIRI 3712/2: Cubillos. The same program has G395H 3712/1, which we want to compare with.
+3. WASP-69b SOSS 5924/2: Wang. The spectrum is a figure only (Wang et al. 2026, arXiv:2608.19756, submitted).
+4. HAT-P-26b MIRI 1177/6 and SOSS 1312/1: Alderson and MacDonald (both in prep.), or the PIs Thomas P. Greene
+   and Nikole Lewis.
+5. HAT-P-1b MIRI 2950/1: Rens Waters. HAT-P-1b SOSS 1201/3: Schmidt (in prep.) or the PI David Lafreniere.
+6. HD 189733b MIRI 2001/1: Michiel Min.
+7. WASP-80b SOSS 5924/3: Gascon (in prep.) or the PI David K. Sing. Only the morning and evening limb spectra
+   are public (Fu et al. 2025).
+8. HAT-P-30b SOSS 5924/6 and NGTS-2b SOSS 5924/5: David K. Sing.
+9. WASP-63b SOSS 2113/5: Nestor Espinoza.
+10. HD 209458b SOSS 9709/13: David K. Sing. It was observed on 2026-10-25, which is too recent to ask.
+
+For comparison only, on visits we reduce ourselves:
+
+- HAT-P-1b G395H 5924/8: Ashtari (a figure only, Ashtari et al. 2026).
+- WASP-131b G395H 9709/10, WASP-63b G395H 5924/9, HATS-72b PRISM 5924/10 and WASP-6b PRISM 5924/16: David K.
+  Sing. Fu et al. have a WASP-6b paper in preparation.
 
 ### Notes on single visits
 
@@ -251,26 +191,22 @@ Most useful first [I]:
     PRISM visit 5924/10.
   - The 2594/1 light curve was not inspected [M, MAST and Archive, 14 Dec 2026].
 - **WASP-39b 8017/1 and 8017/2** (G140H and G235H) are public NIRSpec transits that we do not reduce.
+  - They have no published spectrum. The person to ask is Luis Welbanks.
   - No other planet has these modes, and NIRISS SOSS covers the band.
   - They are the one exception to reducing every public NIRSpec transit.
+- **HAT-P-12b 6219/1** (MIRI LRS slit, 2025-03-26) is public and left out, because 1281/1 covers the band.
+  - Its spectrum is a figure only (Dyrek et al. 2026, arXiv:2608.04110).
+  - The MIRI reduction of 1281/1 in Heinke et al. 2026 is credited to Bouwman et al. in prep.
+- **Three MIRI LRS visits are not public yet**: Kepler-12b 7849/4 (until 2027-06-13) and 7849/7 (until
+  2027-07-29), and HATS-72b 7849/1 (until 2027-06-03).
+- **Other archive rows** are not used: 16 eclipse visits, the short-wave images taken beside a NIRCam grism
+  exposure, three MIRI IFU visits of HD 189733b, and Kepler-12b 7849/2 (flagged `neither`). They are listed in
+  `records/planet_selection/literature_status.md` under "Archive rows not used".
 - **Three papers carry date or program errors** [I].
   - Triantafillides et al. give the MIRI date as 2023 in one place (MAST: 2022).
   - Dyrek et al. write program 6215 once (MAST: 6219).
   - Maguire et al. 2026 date the HD 209458b NIRCam visits of program 1274 to 10 and 16 Nov 2022 (MAST: 10 and
     6 Nov).
-
-### Archive rows not in the table
-
-- Eclipses are outside the sample.
-  - They are: WASP-39b 5634/1 G395H; HAT-P-26b 1312/6 MIRI LRS and 1312/104 G395H; HD 189733b 1185/1 F444W,
-    1274/1 F322W2, and 2021/1, 2021/2, 2021/11 MIRI LRS; WASP-69b 1177/3 MIRI LRS, 1185/6 F322W2, 1185/7 F444W;
-    HAT-P-1b 1201/4 SOSS; WASP-80b 1177/2 MIRI LRS, 1185/4 F322W2, 1185/5 F444W, 1201/7 SOSS.
-  - The phase record confirms WASP-39b 5634/1, HAT-P-26b 1312/104 and HD 189733b 1185/1 and 1274/1 as eclipses
-    [M, `candidates.csv`].
-- Short-wave images taken beside a NIRCam grism exposure (F210M, WLP4, WLP8) are not downloaded.
-- The MIRI IFU visits of HD 189733b, 1633/1, 1633/2 and 1633/3 (CH12 and CH34; SHORT, MEDIUM, LONG), are not LRS
-  spectra. No published transmission spectrum is in hand (not searched).
-- Kepler-12b 7849/2 MIRI LRS is flagged `neither` by the catalogue.
 
 ## Reduction
 
@@ -301,34 +237,18 @@ Each setting comes from the first of these sources that states it:
 
 ### Published control files
 
-- Published control files exist for only some modes
-  [M, `records/reduction_recipe_notes/public_control_files/SOURCE.md`, with the tables `compare_settings.log` and
-  `bowie_align_settings.log`].
-
-| Control files | Status |
-| --- | --- |
-| WASP-39b NIRCam F322W2, Stages 1-6, Ahrer et al. 2023 | In hand |
-| White light curves of 37 systems, Stages 1-5 | In hand. It is a transit-timing study with no spectral fits, so it is for information only. It covers 16 of our 26 visits. |
-| BOWIE-ALIGN WASP-15b (two reductions) and TrES-4b, Stages 1-6, Zenodo 14779026 and 15097695 | In hand, with their Stage 1 images and light curves |
-| BOWIE-ALIGN HAT-P-30b, WASP-94Ab, NGTS-2b, KELT-7b, Zenodo 18682265, 15430203, 18864528, 17092001 | Not in hand. Zenodo refuses this machine, so they are downloaded by hand. |
-| WASP-80b F322W2, Stages 1-6, Bell et al. 2023, Zenodo 8264964 | In hand |
-| WASP-39b PRISM, F322W2 and G395H, Stage 4, Carter, May et al. 2024, Zenodo 10161743 | In hand |
-| G395M, NIRCam F444W spectral fits, PRISM Stages 1-3 | None found |
-
-- The BOWIE-ALIGN files are not one recipe [M, `bowie_align_settings.log`].
-  - The two WASP-15b reductions and the TrES-4b reduction disagree on the Stage 3 outlier thresholds, the
-    background half-width, the Stage 4 clipping box, limb darkening and the chains.
-  - Every Stage 3 value of ours lies inside their range.
-- On four settings all three agree with each other and differ from us:
-
-| Setting | Theirs | Ours | What we do |
-| --- | --- | --- | --- |
-| Stage 2 wavelength correction (`skip_wavecorr`) | on | off (the Eureka! 1.4 template) | We keep it off. On the published WASP-15b Stage 1 images it moves wavelengths by 0.012 nm at most (0.02 pixel), against bins 28-52 nm wide [M, `wavecorr_size.log`]. |
-| Last column of the Stage 3 window | 2040 | 2044 | We keep ours until the HAT-P-30b control files are in hand. |
-| Least-squares tolerance | 1e-6 | 1e-7 | The same. |
-| Priors on Rp/R* and the baseline | Normal | uniform | The same. |
-
+- Published control files are in hand for WASP-39b F322W2, WASP-80b F322W2, WASP-39b Stage 4 (PRISM, F322W2,
+  G395H), and the BOWIE-ALIGN reductions of WASP-15b and TrES-4b.
+- None was found for G395M, for NIRCam F444W spectral fits, or for PRISM Stages 1-3.
+- The BOWIE-ALIGN records of HAT-P-30b, WASP-94Ab, NGTS-2b and KELT-7b are not in hand yet.
+- The BOWIE-ALIGN files are not one recipe, and every Stage 3 value of ours lies inside their range.
+- On four settings they all agree with each other and differ from us: the Stage 2 wavelength correction, the
+  last column of the Stage 3 window, the least-squares tolerance, and the prior shape on Rp/R* and the baseline.
+  - The wavelength correction moves wavelengths by 0.012 nm at most, against bins 28-52 nm wide [M], so we keep
+    it off.
+  - We keep our other three values until the HAT-P-30b control files are in hand.
 - The Stage 1 trace mask is 8 pixels in the files and 10 in the text of the HAT-P-30b paper. We follow the text.
+- The full list, with each value, is in `records/reduction_recipe_notes/public_control_files/SOURCE.md`.
 
 ### Orbit
 
@@ -396,10 +316,14 @@ Each setting comes from the first of these sources that states it:
 - Where the planet crosses a spot, the affected times are masked.
   - This cleans the light curve. It is not a spot model, and no starspot correction is applied anywhere.
   - HD 189733b F322W2 is masked as in Fu et al. 2024 and Zhang et al. 2025.
-  - For WASP-80b F444W, the paper (arXiv:2604.13168, Sec. 3.5) reports occulted spots just before egress. It
-    masks them in its broadband fit and fits a Gaussian spot in its spectral fits. It gives no times.
-  - We mask WASP-80b F444W in both fits, with the window set from the white-light residuals and stated. Masking
-    in the spectral fits is our choice.
+  - WASP-80b F444W is masked in the white-light and the spectral fits, with the window set from the white-light
+    residuals and stated.
+  - The paper (arXiv:2604.13168, Sec. 3.5) reports occulted spots just before egress. It masks them in its
+    broadband fit. In its spectral fits it fits a Gaussian spot, or three spots with the fleck model in its
+    Eureka! fits. It gives no times.
+  - The paper says the spot's effect on the NIRCam spectrum is "a wavelength-independent offset". Our free
+    offset per group absorbs such an offset, so masking loses nothing the fit uses.
+  - The paper finds the spot times from the F210M short-wave photometry, which we do not download.
   - Bell et al. 2023 report no crossing in the WASP-80b F322W2 visit.
   - A crossing is an occulted spot, so it does not make a planet fail the spot rule in "Starspots".
 
@@ -410,10 +334,10 @@ Each setting comes from the first of these sources that states it:
   after the event, and the affected integrations are removed.
 - Events are listed by hand in `code/reduction_pipeline/targets.toml`, each with its source. No guide-star tool
   is used.
-- WASP-39b 1366/3 has the one event so far.
-  - The paper says it affects about 3 integrations, and its Eureka! fit removes "the three integrations during
-    the tilt event". It gives no integration number.
-  - Our white light curve drops at integration 270, so we remove 270-272.
+- WASP-39b 1366/3 has the one event so far. We remove three integrations, 270-272.
+  - The paper says the event affects about 3 integrations. Two of its fits, one of them with Eureka!, remove
+    "the three integrations during the tilt event". Another of its Eureka! fits removes only the first.
+  - The paper gives no integration number. Our white light curve drops at integration 270.
   - Integrations 271 and 272 are within the noise. The first six reductions removed only 270.
 - The step time is fixed at the first removed integration.
   - With those integrations gone, any step time inside them gives the same model.
@@ -475,84 +399,39 @@ Each setting comes from the first of these sources that states it:
 
 - Six visits were reduced with one orbit shared by the two detectors. All six are rerun with the detectors
   fitted alone before any is final.
-
-| Planet | Mode | Comparison [M, `data/inhouse_reductions/<Planet>/compare.json`] |
-| --- | --- | --- |
-| HAT-P-26b | G395H | Pass |
-| WASP-39b | G395H | Pass |
-| HAT-P-12b | G395M | Pass |
-| WASP-166b | G395M | Pass |
-| TOI-1130b | G395H | It failed against the first reference. The cause was found, and the planet uses our spectrum. |
-| WASP-96b | G395H | The same. |
-
-- The driver with separate detector fits was checked on two visits and reviewed independently
-  [M, `records/reduction_recipe_notes/driver_check/result.json`, `reviews/driver_review.md`].
-- **HAT-P-12b** has one detector, and the new white-light fit returns the earlier one.
-  - The mid-transit time, a/R*, inclination and Rp/R* agree to 0.04 sigma.
-  - No bin moves by more than 0.08 sigma.
-  - It passes as before (0.45 sigma, error ratio 0.85).
-- **WASP-39b** has two detectors and one tilt event.
-  - The detectors give mid-transit times 8 s apart, which is 3.0 sigma.
-  - The tilt step is -2954 ppm on NRS1 and -2610 ppm on NRS2.
-  - Both detectors pass (0.27 and 0.16 sigma, error ratios 0.98 and 1.01).
-  - Against the shared-orbit reduction the spectrum moves by a median of 0.36 sigma on NRS1 and 0.08 on NRS2,
-    with 0.19 and 0.20 sigma of scatter between bins and 0.72 sigma at most.
-  - With one integration removed the scatter was 0.10 and 0.11 [M, the same file at commit `fa7ffcc`], so the
-    two further integrations add about 0.15 sigma in quadrature [I].
-- **TOI-1130b** is compared with the published errors times the paper's own inflation
-  [M, `records/reduction_checks/TOI-1130b_checks/`].
-  - The tabulated errors of Barat et al. 2026 (arXiv:2605.02036) carry no inflation. Without our multiplier, our
-    errors are 1.02 times theirs on both detectors.
-  - Their retrieval has a reduced chi-square of 1.9 on the tabulated errors and 1.01 with fitted inflation, so
-    their multiplier is near sqrt(1.9) = 1.38. Ours are 1.38 (NRS1) and 1.45 (NRS2).
-  - With their errors times 1.38 the differences are 0.46 and 0.44 sigma, and the error ratios 1.01 and 1.08.
-  - Two of their choices are ruled out as the cause: the common-mode method (error ratios 1.04 and 1.01) and
-    fitting at native resolution before binning (1.04 and 1.02).
-  - Their 4 sigma jump threshold and 8-pixel aperture were not tested.
-- **WASP-96b** is compared with the paper's own Eureka! reduction
-  [M, `records/reduction_checks/WASP-96b_checks/`].
-  - The paper (arXiv:2604.05049) used exoTEDRF and Eureka!. The first reference was the exoTEDRF table (Zenodo
-    17065171).
-  - The Eureka! spectrum is public only as a vector figure, which we read. The same reading reproduces the
-    exoTEDRF table to 0.0 ppm.
-  - Against their Eureka! spectrum the differences are 0.08 and 0.39 sigma, and the error ratios 1.03 and 1.01.
-    The NRS2 figure is approximate, because the bins sit a quarter of a bin apart.
-  - Their own two reductions fail our comparison against each other (error ratios 1.45 and 1.60, and 0.55 sigma
-    on NRS2).
+- Four pass the comparison: HAT-P-26b and WASP-39b (G395H), HAT-P-12b and WASP-166b (G395M).
+- TOI-1130b failed against the published errors, which carry no inflation. With the paper's own inflation of
+  1.38 it passes (0.46 and 0.44 sigma). It uses our spectrum.
+- WASP-96b failed against the paper's exoTEDRF table and passes against the paper's own Eureka! reduction (0.08
+  and 0.39 sigma). It uses our spectrum.
   - One difference is unexplained: our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the exoTEDRF table. The
-    orbit accounts for -27 ppm and limb darkening for +14 ppm. The free offset per group absorbs the rest.
-- **HAT-P-30b** is the earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
-  - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
-  - An injected spectrum was recovered without bias.
-  - The error multipliers are 1.29 and 1.33.
-  - A common shift of +12 ppm comes from the white-light orbit, at 1 sigma of its errors. The free radius
-    absorbs it.
-  - Two bins shifted under a newer pipeline, from one hot pixel per detector. The current reference files flag
-    those pixels (CRDS pmap 1535).
+    free offset per group absorbs it.
+- HAT-P-30b, the earlier known-answer reduction, agrees with the published bins to 0.25 and 0.32 sigma.
+- The driver with separate detector fits was checked on HAT-P-12b and WASP-39b, and both pass.
+  - On WASP-39b the two detectors give mid-transit times 8 s apart, which is 3.0 sigma.
 - The driver handles G395H and G395M so far.
-- No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
-  [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,
-  WASP-131b and WASP-63b. HAT-P-1b's exists only as a figure [I].
+- No published reduction was found for the PRISM visits of HATS-72b and WASP-6b, or for the G395H visits of
+  WASP-69b, WASP-131b and WASP-63b. HAT-P-1b's exists only as a figure [I].
+- The numbers behind each line are in `records/reduction_checks/results.md`.
 
 ## Atmospheric model and retrieval
 
-- Every planet is fitted with the same model.
+Every planet is fitted with the same model. Its parameters and priors are:
 
-| Parameter | Prior or setting | Basis |
-| --- | --- | --- |
-| Metallicity | 0.1-300 x solar, log-uniform | Room for Neptune-mass planets |
-| C/O | 0.025-0.70, uniform | Prior shape of Ahrer et al. 2026; the edges are ours |
-| S/O | 0.01-100 x solar, log-uniform | The science target |
-| Kzz, constant | 1e7-1e12 cm^2/s, log-uniform | |
-| Guillot Tirr | 0.4-1.4 x sqrt(2) Teq | 1D limb fits run cooler than Teq. No reweighting. |
-| Guillot log10 kappa_IR (cm^2/g) | -4 to 1 | The -4 floor of Line et al. 2013 |
-| Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
-| Guillot Tint | 200-700 K | Floor of the grid of Welbanks et al. 2024; top from Thorngren et al. 2019 |
-| Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet |
-| Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
-| Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
-| Mass | Fixed | |
+1. **Metallicity:** 0.1-300 x solar, log-uniform. This leaves room for Neptune-mass planets.
+2. **C/O:** 0.025-0.70, uniform. The prior shape is from Ahrer et al. 2026, and the edges are ours.
+3. **S/O:** 0.01-100 x solar, log-uniform. It is the science target.
+4. **Kzz:** constant with height, 1e7-1e12 cm^2/s, log-uniform.
+5. **Guillot Tirr:** 0.4-1.4 x sqrt(2) Teq, because 1D limb fits run cooler than Teq. There is no reweighting.
+6. **Guillot log10 kappa_IR (cm^2/g):** -4 to 1. The -4 floor is from Line et al. 2013.
+7. **Guillot log10 gamma:** -3 to log10 2, which allows mild inversions.
+8. **Guillot Tint:** 200-700 K. The floor is that of the grid of Welbanks et al. 2024, and the top is from
+   Thorngren et al. 2019.
+9. **Radius at 1 mbar:** +-20 %, as in Ahrer et al. 2026.
+10. **Power-law cloud** (every planet): log10 kappa from -7 to 1 at 3.5 um, slope 0-6.
+11. **Mie cloud** (fits with MIRI): log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5.
+12. **Offsets:** +-600 ppm per group, integrated out. Measured JWST offsets reach 282-482 ppm.
+13. **Mass:** fixed.
 
 ### Chemistry, radiative transfer, temperature
 
@@ -626,24 +505,28 @@ Each setting comes from the first of these sources that states it:
 - For the earlier 14 planets, each paper's passage on stellar contamination was read, or two full-text searches
   found none. None shows a preference at 3 sigma or more, and none was dropped
   [M, `records/retrieval_method_checks/spots/starspots/results.csv`].
-- The last five rows of the table are the seven added planets
-  [M, `records/retrieval_method_checks/spots/starspots/added_planets_literature.csv`].
+- What each paper found:
 
-| Planet | Paper's result |
-| --- | --- |
-| HAT-P-26b | ln B 0.28. Passed. |
-| HAT-P-30b | Bayes factor 1.65. Passed. |
-| WASP-94Ab | TESS bound of 6 ppm or less. Passed. |
-| Kepler-12b | ln B -1.6 on the two-visit mean. Spots that vary between visits have ln B 2.2-3.3 (about 2.6-3.1 sigma); varying clouds give 5.7-6.5. Passed. |
-| WASP-96b | No statistic. The paper says 5 % spots at 3900 K "cannot be ruled out". |
-| WASP-39b, TOI-1130b, NGTS-2b, WASP-15b, WASP-127b, HD 209458b | The paper did not test for spots. |
-| HAT-P-12b | Unocculted spots were not tested. The paper prefers a spot crossed by the planet in the NIRISS light curve (log-evidence difference 8.85). Kept. |
-| WASP-166b | Discussed, not tested. |
-| WASP-80b | Tested on the NIRCam visits we fit (arXiv:2604.13168): "virtually no impact", spot fraction 0.01 +-0.01. No statistic. Kept. |
-| WASP-69b | No paper on the G395H visit. On NIRISS SOSS, Wang et al. 2026 favour no contamination by delta BIC 10.3 and 8.2 for the two limbs. Kept. |
-| HAT-P-1b | Ashtari et al. 2026 fit no stellar term. Not tested. |
-| WASP-131b, WASP-63b, HATS-72b | No JWST paper. Not tested. |
-| WASP-6b | No paper on the spectrum. The host is active (log R'HK = -4.741, arXiv:2609.00263). Not tested; flagged. |
+  - HAT-P-26b: ln B 0.28. Passed.
+  - HAT-P-30b: Bayes factor 1.65. Passed.
+  - WASP-94Ab: a TESS bound of 6 ppm or less. Passed.
+  - Kepler-12b: ln B -1.6 on the two-visit mean. Spots that vary between visits have ln B 2.2-3.3 (about
+    2.6-3.1 sigma), and varying clouds give 5.7-6.5. Passed.
+  - WASP-96b: no statistic. The paper says 5 % spots at 3900 K "cannot be ruled out".
+  - WASP-39b, TOI-1130b, NGTS-2b, WASP-15b, WASP-127b and HD 209458b: the paper did not test for spots.
+  - HAT-P-12b: unocculted spots were not tested. The paper prefers a spot crossed by the planet in the NIRISS
+    light curve (log-evidence difference 8.85). Kept.
+  - WASP-166b: discussed, not tested.
+- What the papers on the seven added planets found
+  [M, `records/retrieval_method_checks/spots/starspots/added_planets_literature.csv`]:
+  - WASP-80b: tested on the NIRCam visits we fit (arXiv:2604.13168), with "virtually no impact" and a spot
+    fraction of 0.01 +-0.01. No statistic. Kept.
+  - WASP-69b: no paper on the G395H visit. On NIRISS SOSS, Wang et al. 2026 favour no contamination by delta
+    BIC 10.3 and 8.2 for the two limbs. Kept.
+  - HAT-P-1b: Ashtari et al. 2026 fit no stellar term. Not tested.
+  - WASP-131b, WASP-63b and HATS-72b: no JWST paper. Not tested.
+  - WASP-6b: no paper on the spectrum. The host is active (log R'HK = -4.741, arXiv:2609.00263). Not tested;
+    flagged.
 
 ### Residual estimate
 
@@ -757,18 +640,7 @@ Each setting comes from the first of these sources that states it:
   - the wide Tirr prior;
   - the host UV and cloud rules;
   - one 83 deg column.
-- Five proposals were not adopted:
-  - an S/O contrast requirement per planet before the runs;
-  - reweighting to a narrower Tirr prior;
-  - the papers' composite UV spectra;
-  - Mie in place of the power law;
-  - a two-limb injection test.
-- Six runs were decided against:
-  - new RT ladders per planet;
-  - repeat seeds;
-  - a second HD 189733b fit on the spectrum of Zhang et al. 2025;
-  - Mie on/off runs;
-  - wider absorber-screen states;
-  - a cold-corner test.
+- The proposals that were not adopted and the runs that were decided against are listed in
+  `records/retrieval_method_checks/not_adopted.md`.
 - The earlier drafts, the decisions log, the referee review (17 points) and the outside reviews are in git
   history (`git show 3d73562:methods/drafts/<file>`). The long version of this file is at commit `67deb8c`.
