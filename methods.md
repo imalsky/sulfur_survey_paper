@@ -64,35 +64,38 @@
   seven were added.
 - Mass, radius, Teq and host Teff are from the Archive composite table
   [M, `records/planet_selection/candidates.csv`].
-- "We reduce" lists the visits we reduce from raw data (26 in all), each with the published spectrum it is
-  compared with.
-- "Published" lists the published spectra that go into the fit.
-- **"Missing" lists public data with no spectrum we can download, and who to ask for it.**
+- The last three columns are the three kinds of JWST transit data, one column per instrument.
+  - **NIRSpec and NIRCam** hold the 4 um sulfur band. We reduce these 26 visits ourselves. The paper in brackets
+    has the published spectrum that ours is compared with.
+  - **NIRISS SOSS** and **MIRI LRS** are not reduced by us. A cell says what exists for that planet.
+  - "Published" means a spectrum is public, and it goes into the fit.
+  - **Bold means the data are public but no spectrum is: it is not in the fit unless the named person sends one.**
+  - "Not observed" means there is no transit of the planet in that mode.
 - Every visit, with its date and status, is in `records/planet_selection/all_jwst_visits.csv` [M, MAST]. The
   literature behind each entry is in `records/planet_selection/literature_status.md` [I, checked 14 Dec 2026].
 
-| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | We reduce (compared with) | Published | Missing (who to ask) |
+| Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | NIRSpec and NIRCam: we reduce (compared with) | NIRISS SOSS | MIRI LRS |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); PRISM 1366/4 (Rustamkulov et al. 2023; Carter et al. 2024) | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) | |
-| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | G395H 3154/1 (Ahrer et al. 2025) | SOSS 5924/4 (Mukherjee et al. 2026) | |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024) | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (Sing)** |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) | | **MIRI 1177/6 (Alderson, Greene); SOSS 1312/1 (MacDonald, Lewis)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Fu et al. 2024; Zhang et al. 2025) | | **MIRI 2001/1 (Min)** |
-| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025) | MIRI 1281/1 and SOSS 1281/3 (Heinke et al. 2026) | |
-| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) | | |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) | | **SOSS 5924/6 (Sing)** |
-| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025) | SOSS 2062/4 (Mayo et al. 2025) | |
-| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049) | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) | |
-| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | PRISM 3969/1 and 3969/5 (Holmberg et al. 2026) | | |
-| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) | |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) | | **SOSS 5924/5 (Sing)** |
-| WASP-69b | 0.260 | 1.00 | 971 | 4792 | G395H 3712/1 (none) | | **MIRI 3712/2 (Cubillos); SOSS 5924/2 (Wang)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (a figure only, Ashtari et al. 2026) | | **SOSS 1201/3 (Schmidt, Lafreniere); MIRI 2950/1 (Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | | **MIRI 1177/1 (Triantafillides); SOSS 5924/3 (Gascon, Sing)** |
-| WASP-131b | 0.273 | 1.23 | 1464 | 5990 | G395H 9709/10 (none) | | |
-| WASP-63b | 0.370 | 1.41 | 1529 | 5550 | G395H 5924/9 (none) | | **SOSS 2113/5 (Espinoza)** |
-| HATS-72b | 0.125 | 0.72 | 740 | 4656 | PRISM 5924/10 (none) | | |
-| WASP-6b | 0.467 | 1.12 | 1148 | 5438 | PRISM 5924/16 (none) | | |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); PRISM 1366/4 (Rustamkulov et al. 2023; Carter et al. 2024) | Published: 1366/1 (Feinstein et al. 2023; Carter et al. 2024) | Published: 2783/1 (Powell et al. 2024) |
+| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | G395H 3154/1 (Ahrer et al. 2025) | Published: 5924/4 (Mukherjee et al. 2026) | Not observed |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024) | **No spectrum: 9709/13. Ask Sing.** | Published: 2667/51 (Chubb et al. 2026) |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) | **No spectrum: 1312/1. Ask MacDonald or Lewis.** | **No spectrum: 1177/6. Ask Alderson or Greene.** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Fu et al. 2024; Zhang et al. 2025) | Not observed | **No spectrum: 2001/1. Ask Min.** |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025) | Published: 1281/3 (Heinke et al. 2026) | Published: 1281/1 (Heinke et al. 2026) |
+| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) | Not observed | Not observed |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) | **No spectrum: 5924/6. Ask Sing.** | Not observed |
+| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025) | Published: 2062/4 (Mayo et al. 2025) | Not observed |
+| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049) | Published: 2734/2 (Radica et al. 2023; Wang et al. 2026) | Not observed |
+| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | PRISM 3969/1 and 3969/5 (Holmberg et al. 2026) | Not observed | Not public until 2027: 7849/4, 7849/7 |
+| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | Published: 3385/4 (Barat et al. 2026) | Not observed |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) | **No spectrum: 5924/5. Ask Sing.** | Not observed |
+| WASP-69b | 0.260 | 1.00 | 971 | 4792 | G395H 3712/1 (none) | **Figure only: 5924/2. Ask Wang.** | **No spectrum: 3712/2. Ask Cubillos.** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (a figure only, Ashtari et al. 2026) | **No spectrum: 1201/3. Ask Schmidt or Lafreniere.** | **No spectrum: 2950/1. Ask Waters.** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | **Limb spectra only: 5924/3. Ask Gascon or Sing.** | **Figure only: 1177/1. Ask Triantafillides.** |
+| WASP-131b | 0.273 | 1.23 | 1464 | 5990 | G395H 9709/10 (none) | Not observed | Not observed |
+| WASP-63b | 0.370 | 1.41 | 1529 | 5550 | G395H 5924/9 (none) | **No spectrum: 2113/5. Ask Espinoza.** | Not observed |
+| HATS-72b | 0.125 | 0.72 | 740 | 4656 | PRISM 5924/10 (none) | Not observed | Not public until 2027: 7849/1 |
+| WASP-6b | 0.467 | 1.12 | 1148 | 5438 | PRISM 5924/16 (none) | Not observed | Not observed |
 
 ### Planets that could still be added
 
@@ -137,8 +140,7 @@
 
 ## Data
 
-- The table in "The 20 planets" gives the data of each planet: the 26 visits we reduce, the published spectra in
-  the fit, and the public data with no spectrum.
+- The table in "The 20 planets" gives the data of each planet, by instrument.
 - Six planets have no published NIRISS or MIRI spectrum in the fit: HAT-P-26b, HD 189733b, WASP-15b, HAT-P-30b,
   Kepler-12b and NGTS-2b.
 - The seven added planets do not yet have their published inputs, system numbers or specs.
