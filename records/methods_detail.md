@@ -250,14 +250,37 @@ Each setting comes from the first of these sources that states it:
 - Published control files are in hand for WASP-39b F322W2, WASP-80b F322W2, WASP-39b Stage 4 (PRISM, F322W2,
   G395H), and the BOWIE-ALIGN reductions of WASP-15b and TrES-4b.
 - None was found for G395M, for NIRCam F444W spectral fits, or for PRISM Stages 1-3.
-- The BOWIE-ALIGN records of HAT-P-30b, WASP-94Ab, NGTS-2b and KELT-7b are not in hand yet.
+- The BOWIE-ALIGN records of HAT-P-30b, WASP-94Ab, NGTS-2b and KELT-7b are in hand. Only the HAT-P-30b record
+  holds Eureka! control files.
 - The BOWIE-ALIGN files are not one recipe, and every Stage 3 value of ours lies inside their range.
-- On four settings they all agree with each other and differ from us: the Stage 2 wavelength correction, the
-  last column of the Stage 3 window, the least-squares tolerance, and the prior shape on Rp/R* and the baseline.
-  - The wavelength correction moves wavelengths by 0.012 nm at most, against bins 28-52 nm wide [M], so we keep
-    it off.
-  - We keep our other three values until the HAT-P-30b control files are in hand.
-- The Stage 1 trace mask is 8 pixels in the files and 10 in the text of the HAT-P-30b paper. We follow the text.
+- The two detector files of one reduction also differ: the HAT-P-30b NRS1 and NRS2 files disagree on seven
+  settings. A control file is the last saved state of one detector's run.
+
+Decisions on the G395H recipe (the maintainer accepted the recommendations):
+
+1. The four settings on which every published file agrees are adopted, so none of them is a choice of ours:
+   - the Stage 2 wavelength correction is on. It moves wavelengths by 0.012 nm at most, against bins 28-52 nm
+     wide [M], so this changes no result; it is adopted to match the files;
+   - the Stage 3 window ends at column 2040;
+   - the least-squares tolerance is 1e-6;
+   - the priors are Normal: Rp/R* N(catalogue value, 0.01), baseline offset N(1, 0.05), slope N(0, 0.01), error
+     multiplier N(1.1, 1).
+2. The centre of the Rp/R* prior is the catalogue value. The files use a rounded catalogue value, and the
+   TrES-4b files carry the WASP-15b value (0.09 for a planet at 0.105). The pull of this prior on a channel
+   depth is a few ppm [E: channel error on Rp/R* about 0.0005, prior width 0.01].
+3. The chains stay at 50 walkers and 3000 steps with 1000 burn-in, for the white-light and channel fits. The
+   HAT-P-30b paper's text gives these; its files have 5000 steps and 100 or 50 walkers. Text outranks a file.
+4. Where the detector files of a reduction disagree, we keep the NRS1 value or the Eureka! default: trace mask
+   10 pixels (also the paper's text), saturation step on, median background, `median_thresh` 5, no clipping of
+   the unbinned light curves (the paper's text names the binned ones only), least-squares start on.
+5. `ignore_low` stays unset on NRS2. All six published Stage 1 files have 600 there, which holds the trace mask
+   at its column-600 position over the first 600 columns, where NRS2 has light [I, from Eureka!'s
+   `group_level.py`; not measured].
+6. Each adopted setting is measured on HAT-P-30b 3838/5 before the templates change: the base run on the
+   current templates, then one change at a time, each compared with the base and with the published Eureka!
+   spectrum. The numbers go to `records/reduction_checks/results.md`.
+7. The six visits reduced before this are reduced again from raw data on the new templates.
+
 - The full list, with each value, is in `records/reduction_recipe_notes/public_control_files/SOURCE.md`.
 
 ### Orbit
