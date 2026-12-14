@@ -200,10 +200,26 @@ def render_s5_chunk(s: dict, topdir: Path, variant: str, orbit: dict, chunk: int
     values = dict(s, topdir=str(topdir) + "/", ncpu_fit=1, inputdir=newest_dir(topdir, det, f"Stage4_{variant}"),
                   outputdir=f"{det}/Stage5_{variant}/chunk{chunk:02d}/", fit_par="./S5_fit_par.epf",
                   time_offset=orbit["time_offset"], t0_rel=orbit["t0_bmjd"] - orbit["time_offset"],
-                  a_fixed=orbit["a_rs"], inc_fixed=orbit["inc"], rp_start=orbit["detectors"][det]["rp"])
+                  a_fixed=orbit["a_rs"], inc_fixed=orbit["inc"], rp_start=orbit["detectors"][det]["rp"],
+                  run_myfuncs="[batman_tr,polynomial,step]" if orbit["steps"] else "[batman_tr,polynomial]")
     text = string.Template((TEMPLATES / "S5.ecf").read_text()).substitute(values) + f"\nskip_channels {skip}\n"
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
-    (ecf_dir / "S5_fit_par.epf").write_text(string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values))
+    epf = string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values)
+    if orbit["steps"]:
+        # Steps found by white_fit.py (tilt events, exposure jumps): each at its white-light time, its size free
+        # per channel. Eureka!'s step time counts from the light curve's first integration.
+        import h5py
+
+        lc = glob.glob(str(topdir / values["inputdir"] / "*" / "S4_*_LCData.h5"))
+        if len(lc) != 1:
+            raise FileNotFoundError(f"expected one Stage 4 {variant} LCData file for {det}, found {lc}")
+        with h5py.File(lc[0], "r") as f:
+            time0 = float(np.asarray(f["time"][0], dtype=np.float64))
+        epf += "\n# Steps (white-light fit)\n"
+        for i, (st, size) in enumerate(zip(orbit["steps"], orbit["detectors"][det]["steps"])):
+            epf += (f"step{i}        {size:.6e}   'free'   -0.1   0.1   U\n"
+                    f"steptime{i}    {st['t_bmjd'] - time0:.8f}   'fixed'   0   10   U\n")
+    (ecf_dir / "S5_fit_par.epf").write_text(epf)
     return ecf_dir
 
 

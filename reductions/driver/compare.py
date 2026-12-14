@@ -10,7 +10,7 @@ removing one constant depth offset (weighted mean of ours - published, weights 1
   pass = median |resid| < 0.5 and fraction |resid| > 2 below 5 % and median(our error / published error)
   inside [0.7, 1.4].
 Also reported: the weighted straight line of (ours - offset - published) against wavelength (ppm/um).
-Writes TARGET/compare.json and TARGET/compare.png.
+Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails.
 """
 import glob
 import json
@@ -137,6 +137,8 @@ def main() -> None:
         print(det, {k: g[k] for k in ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
                                       "median_error_ratio_ours_over_published", "slope_ppm_per_um", "pass")})
     print("PASS" if out["pass_all"] else "FAIL")
+    if not out["pass_all"]:
+        raise SystemExit(f"{target}: pass bar failed for {[d for d, g in out['groups'].items() if not g['pass']]}")
 
 
 if __name__ == "__main__":

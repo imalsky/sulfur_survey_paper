@@ -88,6 +88,13 @@ ok = [r for r in csv.DictReader(open('$R/manifest.csv')) if (r['planet'], r['pro
 sys.exit(0 if len(ok) == 1 else 1)"
 }
 
+# kept_stage3 TARGET DETS: true when every detector still has its Stage 3 output (uncal already deleted)
+kept_stage3() {
+    local det
+    for det in ${2//+/ }; do compgen -G "$R/$1/$det/Stage3/S3_*" > /dev/null || return 1; done
+    [ ! -d "$R/$1/uncal" ]
+}
+
 finished() { [ -e "$M/$1.done" ] || [ -e "$M/$1.failed" ]; }
 
 on_disk() {  # targets downloaded whose uncal is not yet deleted
@@ -107,6 +114,11 @@ download_loop() {
         if ! in_manifest "$t" "$prog" "$obs"; then
             say "$t REFUSED: no accepted transit row for $prog obs $obs in manifest.csv"
             echo "not in manifest" > "$M/$t.failed"
+            continue
+        fi
+        if kept_stage3 "$t" "$dets"; then
+            say "$t Stage 3 kept on disk: no download, resume at Stage 4"
+            touch "$M/$t.downloaded" "$M/$t.staged"
             continue
         fi
         while true; do
@@ -134,15 +146,27 @@ process() {
     local t=$1 prog obs dets det v st
     read -r prog obs dets < <(info "$t")
     wait_for_uv "$t"
-    for det in ${dets//+/ }; do
-        for st in 1 2 3; do
-            step "$t" "${det}_stage$st" 4h "$PY" -E -s "$D/reduce.py" "$t" "$det" stage "$st" || return 1
+    if [ -e "$M/$t.staged" ]; then
+        # Resume at Stage 4: earlier Stage 4-5 and white-fit products move aside, so no step reads them.
+        local old=$R/$t/superseded_$(date +%Y%m%d_%H%M%S)
+        say "$t resuming at Stage 4; earlier Stage 4-5 products moved to $old"
+        mkdir -p "$old"
+        for det in ${dets//+/ }; do
+            mkdir -p "$old/$det"
+            mv "$R/$t/$det"/Stage4_* "$R/$t/$det"/Stage5_* "$R/$t/$det"/bins_*.txt "$old/$det/" 2>/dev/null
         done
-    done
-    say "$t deleting uncal and Stage 1-2 output (Stage 3 done for $dets)"
-    rm -rf "$R/$t/uncal"
-    for det in ${dets//+/ }; do rm -rf "$R/$t/$det/Stage1" "$R/$t/$det/Stage2"; done
-    touch "$M/$t.staged"
+        mv "$R/$t/orbit.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum" "$old/" 2>/dev/null
+    else
+        for det in ${dets//+/ }; do
+            for st in 1 2 3; do
+                step "$t" "${det}_stage$st" 4h "$PY" -E -s "$D/reduce.py" "$t" "$det" stage "$st" || return 1
+            done
+        done
+        say "$t deleting uncal and Stage 1-2 output (Stage 3 done for $dets)"
+        rm -rf "$R/$t/uncal"
+        for det in ${dets//+/ }; do rm -rf "$R/$t/$det/Stage1" "$R/$t/$det/Stage2"; done
+        touch "$M/$t.staged"
+    fi
     for det in ${dets//+/ }; do
         for v in sci pub; do
             step "$t" "${det}_stage4_$v" 1h "$PY" -E -s "$D/reduce.py" "$t" "$det" s4 "$v" || return 1
@@ -181,7 +205,8 @@ lane() {
     done
 }
 
-# Markers from an earlier queue run: keep .done, clear the rest (a download resumes from the files on disk).
+# Markers from an earlier queue run: keep .done, clear the rest (a download resumes from the files on disk; a
+# target whose Stage 3 is kept and uncal deleted resumes at Stage 4).
 for t in "${TARGETS[@]}"; do
     [ -e "$M/$t.done" ] && continue
     rm -rf "$M/$t.failed" "$M/$t.downloaded" "$M/$t.claimed" "$M/$t.staged"
