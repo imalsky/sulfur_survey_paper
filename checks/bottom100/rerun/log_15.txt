@@ -1,0 +1,24 @@
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+obs_max_bin_R=500 drops 1 truncation-remnant bin(s) at wl [3.7181] um
+count_max 10000
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/speed/cold_stages.py", line 60, in <module>
+    f2, _ = chem.run_diag(C, warm_y=y1, lnZ_ref=0.0, c_o_ref=0.0, s_o_ref=0.0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 470, in run_diag
+    init, atm_T = self.setup.seeded_prep(theta, warm_y, lnZ_ref, c_o_ref, s_o_ref)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 213, in seeded_prep
+    init, atm_T = self._prep(theta, warm_y=warm_y, lnZ_ref=lnZ_ref, c_o_ref=c_o_ref, s_o_ref=s_o_ref)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 145, in _prep
+    y0p = _physical_start(*self.elem.project(y0p, M, lnZ, c_o, s_o))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 415, in _physical_start
+    raise ValueError(
+ValueError: the chemistry start column is not physical: every elemental repair factor must be > 0 and every number density finite and >= 0 (smallest elemental repair factor nan, smallest number density nan cm^-3). Either the warm start holds a negative or non-finite density (pass a certified column), or the composition is outside what the repair species can absorb (move lnZ, c_o or s_o, or the warm reference).

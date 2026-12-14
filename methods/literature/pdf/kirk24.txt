@@ -1,0 +1,1987 @@
+RASTI 000, 1–12 (2024)
+
+Preprint 22 October 2024
+
+Compiled using rasti LATEX style file v3.0
+
+arXiv:2407.03198v2 [astro-ph.EP] 21 Oct 2024
+
+BOWIE-ALIGN: A JWST comparative survey of aligned vs misaligned hot
+Jupiters to test the dependence of atmospheric composition on migration
+history
+James Kirk ,1★ , Eva-Maria Ahrer ,2 , Anna B.T. Penzlin ,1 , James E. Owen ,1 , Richard A. Booth ,3 ,
+Lili Alderson ,4 , Duncan A. Christie ,2 , Alastair B. Claringbold ,5,6 , Emma Esparza-Borges ,7,8 ,
+Chloe E. Fisher ,9 , Mercedes López-Morales ,10 , N. J. Mayne ,11 , Mason McCormack ,12 ,
+Annabella Meech ,10,9 , Vatsal Panwar ,5,6 , Diana Powell ,12 , Denis E. Sergeev ,11 , Jake Taylor ,9 ,
+Shang-Min Tsai ,13 , Daniel Valentine ,4 , Hannah R. Wakeford ,4 , Peter J. Wheatley ,5,6 ,
+and Maria Zamyatina ,11
+1 Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+2 Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+3 School of Physics and Astronomy, University of Leeds, Leeds LS2 9JT, UK
+4 School of Physics, University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol BS8 1TL, UK
+5 Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+6 Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+7 Instituto de Astrofísica de Canarias, San Cristóbal de La Laguna, Tenerife E-38200, Spain
+8 Departamento de Astrofísica, Universidad de La Laguna, San Cristóbal de La Laguna, Tenerife E-38200, Spain
+9 Department of Physics, University of Oxford, Keble Road, Oxford, OX1 3RH, UK
+10 Center for Astrophysics | Harvard & Smithsonian, 60 Garden St, Cambridge, MA 02138, USA
+11 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+12 Department of Astronomy and Astrophysics, University of Chicago, IL, 60657, USA
+13 Department of Earth and Planetary Sciences, University of California, Riverside, CA, USA
+
+Accepted 08/10/2024. Received 04/10/2024; in original form 04/07/2024
+
+ABSTRACT
+
+A primary objective of exoplanet atmosphere characterisation is to learn about planet formation and evolution, however, this is
+challenged by degeneracies. To determine whether differences in atmospheric composition can be reliably traced to differences
+in evolution, we are undertaking a transmission spectroscopy survey with JWST to compare the compositions of a sample of hot
+Jupiters that have different orbital alignments around F stars above the Kraft break. Under the assumption that aligned planets
+migrate through the inner disc, while misaligned planets migrate after disc dispersal, the act of migrating through the inner disc
+should cause a measurable difference in the C/O between aligned and misaligned planets. We expect the amplitude and sign of
+this difference to depend on the amount of planetesimal accretion and whether silicates accreted from the inner disc release their
+oxygen. Here, we identify all known exoplanets that are suitable for testing this hypothesis, describe our JWST survey, and use
+noise simulations and atmospheric retrievals to estimate our survey’s sensitivity. With the selected sample of four aligned and
+four misaligned hot Jupiters, we will be sensitive to the predicted differences in C/O between aligned and misaligned hot Jupiters
+for a wide range of model scenarios.
+Key words: Instrumentation – Data methods – JWST – Exoplanets – Planet formation – Planet migration
+
+1 INTRODUCTION
+It has long been proposed that measuring an exoplanet’s atmospheric
+composition (specifically its carbon-to-oxygen ratio, C/O) can reveal
+
+★ E-mail: j.kirk22@imperial.ac.uk (JK)
+
+© 2024 The Authors
+
+information regarding where a planet formed with respect to different
+ice lines (e.g., Öberg et al. 2011; Madhusudhan et al. 2014; Booth
+et al. 2017; Schneider & Bitsch 2021). The basic principle that the
+C/O of a planet’s atmosphere is dependent on where it accreted its
+atmosphere relative to different C- and O-bearing molecular ice lines
+is robust, and there is little doubt atmospheric composition will lead
+to insights into planet formation and evolution. However, there are
+
+2
+
+J. Kirk et al.
+
+many uncertainties when relating an individual planet’s composition
+to its formation location, which, combined with our lack of sensitivity
+to carbon-bearing molecules in the pre-JWST era, have prevented a
+detailed investigation of how atmospheric composition depends on
+planet formation and evolution.
+The challenges to our understanding of the link between formation
+and composition include the uncertain and evolving locations of
+ice lines within discs (e.g., Morbidelli et al. 2016; Panić & Min
+2017; Owen 2020), the observed diversity of protoplanetary discs
+(e.g., Law et al. 2021), how much solid versus gaseous material is
+accreted during planet formation (e.g., Espinoza et al. 2017), and
+the drift of solids relative to the gas in the disc (e.g., Booth et al.
+2017). Furthermore, transit spectroscopy observations of exoplanets’
+atmospheres probe the atmospheric composition at the planetary limb
+which might hold inhomogeneities caused by, e.g., local atmospheric
+mixing (e.g., Zamyatina et al. 2024) or cloud formation (e.g., Helling
+et al. 2016), therefore not necessarily reflecting the bulk planet’s
+atmospheric composition (Müller & Helled 2024).
+Penzlin & Booth et al. 2024 used simulations to demonstrate that
+the unconstrained values of key disc and planet formation parameters
+such as dust-to-gas mass, disc temperature, and the relative drift of
+dust to gas (Stokes-to-alpha number), create a degeneracy between
+C/O and [O/H] (which we refer to as metallicity, Z, throughout this
+paper) over a wide dynamic range. These uncertainties are hard to
+constrain robustly through independent observations. Therefore, we
+propose the best way to determine whether differences in formation history lead to a measurable difference in atmospheric C/O and
+metallicity is by comparing populations of planets for which we
+have independent evidence that they underwent different evolutionary pathways. Specifically, as Penzlin & Booth et al. 2024 show,
+planets that have undergone disc-free (high eccentricity) migration
+should have different C/O and metallicity to planets that have undergone disc migration. The idea behind this is that disc-migrated
+planets will accrete solids from the inner disc during their migration
+while disc-free, high-eccentricity migrated planets will not since they
+complete their migration after disc dispersal (Figure 1).
+With the advent of JWST’s revolutionary precision and wavelength
+coverage of carbon-bearing molecules (e.g., JWST Transiting Exoplanet Community Early Release Science Team et al. 2023; Alderson
+et al. 2023; Rustamkulov et al. 2023), we are able to test these predictions for the first time against a well-designed target sample. To this
+end, we are undertaking a survey with JWST to compare the C/O and
+metallicity of four disc migrated hot Jupiters with four high eccentricity migrated hot Jupiters. We focus specifically on hot Jupiters, and
+not smaller planets, since their giant masses likely necessitate formation beyond ice lines and hence subsequent migration (e.g., Lin et al.
+1996; Rafikov 2006; Dawson & Johnson 2018). Furthermore, their
+massive H/He envelopes retain the primordial composition, without
+being changed by atmospheric loss (e.g., Owen & Lai 2018). We
+will combine the transmission spectra of five planets from our new
+observational programme (GO 3838, 49.2 hours, PIs: Kirk & Ahrer)
+with spectra of three planets from other programmes (GTO 1274, PI:
+Lunine; GTO 1353, PI: Lewis; GO 3154, PI: Ahrer). Our programme
+is called BOWIE-ALIGN, with BOWIE corresponding to the core
+institutions of our collaboration (Bristol, Oxford, Warwick, Imperial,
+Exeter) and ALIGN standing for A spectral Light Investigation into
+hot gas Giant origiNs.
+We distinguish disc migrated from high eccentricity migrated
+hot Jupiters via their sky-projected orbital alignments (‘obliquities’)
+around F stars where tidal realignment is thought to be inefficient
+(Albrecht et al. 2012). Disc migration is expected to lead to a slowly
+shrinking planetary orbit and the accretion of gas, dust and planetesRASTI 000, 1–12 (2024)
+
+imals in the migrating planet’s path (e.g., Dawson & Johnson 2018).
+This results in little change in the eccentricity and inclination of a
+planet’s orbital plane, which remains aligned with the stellar spin
+axis (Figure 1). High eccentricity migration likely occurs after disc
+dispersal. Under this mechanism, it is thought that an initially cold
+Jupiter is perturbed into an eccentric orbit via interactions with a
+third body (e.g., Rasio & Ford 1996; Wu & Murray 2003), which
+drive up the eccentricity and inclination of the planet (e.g., Kozai
+1962; Lidov 1962; Muñoz et al. 2016). This method of migration is
+believed to result in misalignments between a planet’s orbital plane
+and the stellar spin axis. Therefore, by comparing aligned and misaligned hot Jupiters we can test the predicted impacts of migration
+method on atmospheric C/O and metallicity.
+The key with our survey is that since formation models are unable to a priori predict the specific values of C/O and metallicity
+for individual scenarios, they robustly predict a difference. As described by Penzlin & Booth et al. 2024, the sign of this difference
+is even uncertain owing to uncertainties in formation models. Thus,
+by comparing one sample to another we can test this difference,
+along with narrowing down the range of uncertain disc parameters
+currently rendering the models unpredictive. Hence, rather than is
+the common expectation of measuring an atmospheric composition
+and comparing it to formation models to determine how the planet
+formed, we are proposing an opposite approach. Namely, testing the
+idea that different formation scenarios predict different atmospheric
+compositions, then using our measured compositions to constrain the
+formation and evolution models.
+Our paper is set out as follows: in Section 2 we describe our target
+selection, in Section 3 we describe the strategy behind our JWST
+observations, in Section 4 we explain our simulated transmission
+spectra and retrievals that are informed by coupled disc chemistry and
+planet formation models, in Section 5 we discuss our data reduction
+and analysis plans, in Section 6 we discuss existing literature results
+for two planets in the sample, and in Section 7 we describe additional
+science that will be enabled by our homogeneously observed sample.
+We summarise in Section 8.
+
+2 TARGET SELECTION
+To test whether atmospheric composition depends on migration history, we needed to construct a sample of planets with large predicted atmospheric signals and precisely measured obliquities. To
+do this, we drew from the TEPCAT catalogue1 (Southworth 2011)
+of 180 exoplanets with measured sky-projected obliquities, 𝜆, primarily measured via the Rossiter-McLaughlin effect (Rossiter 1924;
+McLaughlin 1924). We define misaligned exoplanets as those with
+sky-projected obliquities |𝜆| > 45 ◦ and aligned planets as those with
+|𝜆| < 30 ◦ and only considered those planets with precisely measured
+obliquities (𝜎(|𝜆|) < 15 ◦ ). While we based our sample selection on
+sky-projected obliquities, it is possible that planets with low skyprojected obliquities could, in fact, be misaligned in 3D space once
+the stellar inclination is resolved. However, of the 20 planets with
+measured sky-projected and 3D obliquities from the TEPCAT catalogue (Southworth 2011), only one (5 % of the total) is aligned in
+2D, sky-projected space and is misaligned in 3D space. This is encouraging for our target selection, which is based on sky-projected
+obliquities. Nevertheless, our sky-projected aligned sample could
+include planets that are misaligned in 3D space.
+1
+
+https://www.astro.keele.ac.uk/jkt/tepcat/obliquity.html, accessed 23rd May
+2024
+
+BOWIE-ALIGN: the survey
+i) Disc migration
+Planet completes migration through disc. Orbit remains aligned.
+
+Planet forms in outer disc,
+undergoes partial migration.
+
+H2O CO2
+
+3
+
+CO
+
+ii) Disc-free (high-eccentricity) migration
+Planet completes migration after disc dispersal via
+perturbation onto eccentric orbit. Orbit is misaligned.
+Figure 1. Schematic demonstrating the hypothesis test. The left hand diagram shows a planet that is born far out in the disc before undergoing partial migration
+through ice lines (CO and CO2 in this example). Subsequently, there are two possible pathways this planet might follow to become a hot Jupiter: i) migration
+through the inner disc whereby the planet’s orbit remains aligned (top right). In this case, the planet migrates through the H2 O ice line (light blue dashed circle)
+and accretes O-rich solids from the inner disc. ii) disc-free (high-eccentricity) migration, whereby the planet is perturbed onto an eccentric and misaligned orbit
+before undergoing tidal circularisation. This migration occurs after disc dispersal and so the planet does not accrete the O-rich solids from the inner disc.
+
+Importantly, we only considered planets that orbit stars above the
+Kraft break, defined as a sharp decrease in rotational velocity of stars
+due to tidal dissipation in their convective envelopes (Kraft 1967).
+Stars below the Kraft break have deeper convective envelopes, so
+tidal-realignment is more efficient (e.g., Albrecht et al. 2012; Spalding & Winn 2022). In other words, planets with low obliquities
+orbiting stars below the Kraft break may have tidally realigned after
+high-eccentricity migration, and therefore, it is believed that their
+obliquities are independent of their migration method. By choosing hot stars with radiative envelopes, we can be confident that hot
+Jupiters have retained their primordial obliquities. In practice, this
+restricts us to only F and A stars. We chose to consider only F stars
+(stellar effective temperature, Teff ≤ 7400 K) to limit potential atmospheric differences arising from differing stellar XUV histories and
+photodissociation rates.
+As explained in the introduction, we chose to focus only on hot
+Jupiters (planet mass, MP > 0.3 MJ , planet radius, RP > 0.5 RJ , 1000
+< Teq < 2050 K, where Teq is planet equilibrium temperature) since
+they are likely to have formed beyond ice lines before migrating to
+their current locations (e.g., Lin et al. 1996; Rafikov 2006). The upper
+bound on the equilibrium temperature was chosen to make sure that
+H2 O would not be thermally dissociated, which could complicate
+our inferences of the O abundance and hence the determination of
+C/O (e.g., Kreidberg et al. 2018; Lothringer et al. 2018). The value of
+2050 K was chosen because HST/WFC3 observations of WASP-19b
+(Teq = 2077 ± 34 K, Bernabò et al. 2024) revealed significant water
+absorption without dissociation (Huitson et al. 2013). The lower
+temperature bound was to avoid including warm Jupiters that may
+undergo a different migration pathway to hot Jupiters (e.g., Petrovich
+& Tremaine 2016; Jackson et al. 2021).
+While hot Jupiters have large amplitude atmospheric signals, the
+signal to noise will also depend on the brightness of the host star.
+For this reason, we made a final cut based on the Transmission
+Spectroscopy Metric (TSM, Kempton et al. 2018), which accounts
+for the stellar magnitude. We chose to only consider planets with a
+K band TSM > 100.
+After these cuts, we were left with a potential 16 hot Jupiters,
+
+comprising seven aligned and nine misaligned planets. As we show
+in Section 4, adding more low noise planets does not significantly
+improve programme sensitivity. The list of potential targets is given
+in Table 1. From this list, we sub-selected the targets with the highest
+TSM signals. We did not select WASP-79b due to previous observations of stellar contamination in its transmission spectrum (Rathcke
+et al. 2021) and did not include HAT-P-41b among our aligned
+sample owing to its relatively higher (more misaligned) obliquity
+◦ , Johnson et al. 2017).
+(𝜆 = −22.1+0.8
+−6.0
+Our final list of targets is: TrES-4b, KELT-7b, HD 149026b,
+NGTS-2b (all aligned), WASP-94Ab, WASP-17b, HAT-P-30b and
+WASP-15b (all misaligned). The first panel of Figure 2 shows the
+planetary equilibrium temperatures and sky-projected obliquities of
+our sample, while the second panel shows the stellar effective temperatures and metallicities ([Fe/H]) along with the metallicity-dependent
+Kraft break from Spalding & Winn (2022). These planets span equilibrium temperatures of 1604–2028 K, masses of 0.368–1.280 MJ
+and radii of 0.813–1.932 RJ . While we are primarily interested in
+how their atmospheric composition depends on obliquity and hence
+migration, this uniform sample of hot Jupiters orbiting F stars will
+allow for new insights into hot Jupiter atmospheres in general and
+enable several ancillary science cases, some of which we address in
+Section 7.
+Of these planets, we are acquiring new JWST observations of
+TrES-4b, KELT-7b, NGTS-2b, HAT-P-30b and WASP-15b through
+Programme GO 3838 (PIs: Kirk & Ahrer) with the other targets already observed or due to be observed by other approved programmes
+(WASP-17b, GTO 1353, PI: Lewis; HD 149026b, GTO 1274, PI:
+Lunine, Bean et al. 2023; WASP-94Ab, GO 3154, PI: Ahrer). All
+of these planets have eccentricities consistent with zero. With this
+combination of archival and new data, we will obtain (i) a four planet
+sample of aligned planets that likely migrated through the disc and
+(ii) a four planet sample of misaligned planets that ended their formation at orbits near and beyond the water ice line, and reach their
+final orbits after disc dispersal.
+We note that our choice to divide aligned and misaligned planets
+at |𝜆| = 30 ◦ was motivated by Spalding & Winn (2022)’s definiRASTI 000, 1–12 (2024)
+
+J. Kirk et al.
+
+3 OBSERVING STRATEGY
+We will observe our targets in transmission using the JWST NIRSpec
+G395H instrument mode, which covers several absorption bands
+from the primary O and C bearing species in hot Jupiters (H2 O,
+CO2 and CO, Figure 3 and e.g., Alderson et al. 2023). This approach
+will allow us to measure C/O and O/H and thus address whether
+these quantities differ between aligned and misaligned hot Jupiters.
+While NIRSpec/PRISM would cover the same molecular features
+in addition to covering bluer wavelengths (albeit at lower spectral
+resolution), it saturates more quickly than NIRSpec/G395H. The
+JWST Early Release Science observations of WASP-39b (K mag =
+10.2) with NIRSpec/PRISM saturated at near-IR wavelengths (Rustamkulov et al. 2023), with the data synthesis analysis recommending
+the avoidance of partial saturation with PRISM (Carter et al. 2024).
+Since four of our five GO 3838 targets are brighter than WASP39 (Table 1), we selected G395H to avoid saturation and to ensure
+a homogeneous data set across the sample. Similarly, the observations of WASP-17b and WASP-94Ab also make use of the G395H
+instrument. However, HD 149026b was observed with NIRCam in
+emission (Bean et al. 2023), and therefore, we will need to take this
+into account when we combine the full sample. We discuss the results
+of Bean et al. (2023) in Section 6.
+We will observe single transits of our planets in Bright Object Time
+Series mode with the 2048 subarray and F290LP filter, with each
+observation consisting of 102 –103 integrations covering a continuous
+baseline of several hours. This setup will provide high-precision
+spectrophotometry covering the wavelength range 3–5 𝜇m at 𝑅 =
+2700, allowing us to measure the planet’s wavelength-dependent
+transit depth (its ‘transmission spectrum’). For all of our targets,
+we set the number of groups per integration to fill 80 % of the full
+well. Our observation duration per target was set to be equal to each
+planet’s transit duration plus an additional four hours. These four
+hours comprise a minimum pre- and post-transit baseline of 1.5 hours
+RASTI 000, 1–12 (2024)
+
+200
+175
+
+Obliquity (| |, degrees)
+
+tion. If we instead chose a more conservative definition of aligned
+planets, those with |𝜆| < 20 ◦ , then HAT-P-41b (|𝜆| = 22.10 ◦ ), XO6b (|𝜆| = 20.70 ◦ ) and WASP-3b (|𝜆| = 20.0 ◦ ) would be classified
+as misaligned planets. Since these are not included in our observational sample, our observations are not sensitive to this definition of
+alignment.
+A caveat to our experiment is the assumption that aligned planets are the result of disc migration and misaligned planets are the
+result of disc-free migration. However, there are other migration scenarios that could result in these obliquities. For example, coplanar
+high-eccentricity migration (Petrovich 2015) can occur in planetary
+systems with two or more gas giants. In this case, both planets share a
+low mutual inclination that remains aligned with the stellar spin axis.
+The inner planet can become an aligned, circularised hot Jupiter while
+the outer planet is typically 1–3 times more massive and remains on
+a moderately eccentric orbit (𝑒 ∼ 0.2 − 0.5). Zink & Howard (2023)
+used the California Legacy Survey to show that massive companions
+to hot Jupiters are ubiquitous at a population level. Furthermore, the
+eccentricity and mass distributions of these outer companions are
+compatible with the coplanar high-eccentricity migration scenario.
+While none of our aligned planets have a detected outer companion,
+outer companions could exist below the detection threshold. Separately, an inclined protoplanetary disc could result in misaligned hot
+Jupiters that underwent disc migration (e.g., Batygin 2012; Spalding & Batygin 2015). We discuss the possible implications of these
+alternative scenarios in Section 8.
+
+GO 3838 target
+Other JWST target
+
+misaligned (high e migration)
+WASP-17b
+
+150
+125
+100
+
+WASP-15b
+WASP-94Ab
+HAT-P-30b
+
+75
+50
+25
+
+NGTS-2b
+
+0
+
+KELT-7b
+
+HD 149026b
+
+TrES-4b aligned (disc migration)
+1400 1500 1600 1700 1800 1900 2000 2100 2200
+
+Equilibrium temperature (K)
+
+6600
+
+WASP-15
+WASP-17
+
+6400
+
+Teff (K)
+
+4
+
+6200
+
+high obli
+quities
+obliquitie persist
+s dampe
+d
+
+KELT-7
+
+NGTS-2
+HAT-P-30
+
+Kraft
+
+break
+
+TrES-4
+
+WASP-94A
+
+HD 149026
+
+6000
+5800
+
+GO 3838 target
+Other JWST target
+
+0.4
+
+0.2
+
+0.0
+
+0.2
+
+Metallicity ([Fe/H])
+
+0.4
+
+Figure 2. Top-panel: the obliquities and equilibrium temperatures of our
+sample. The aligned targets are shown in orange and misaligned targets are
+in blue. Open circles correspond to targets in JWST programme GO 3838,
+crosses to targets from other JWST programmes. Bottom-panel: the effective
+temperatures and metallicities of the host stars, plotted with respect to the
+metallicity-dependent Kraft break which is taken from Spalding & Winn
+(2022).
+
+to enable accurate and precise relative transit depth measurements,
+along with a one hour window for scheduling flexibility. For the nonGO 3838 targets, the out-of-transit/eclipse baselines were 3.5 hours
+for WASP-94Ab (GO 3154), 5.5 hours for WASP-17b (GTO 1353)
+and 5 hours for HD 149026b (GTO 1274).
+As all our GO 3838 science targets are too bright to use them
+for target acquisition (TA), we will utilise nearby (within splitting
+distance), fainter stars to conduct our target acquisition via the Wide
+Aperture Target Acquisition (WATA) mode. We have selected them
+using both the 2MASS (Skrutskie et al. 2006) and GAIA DR3 (Gaia
+Collaboration et al. 2016, 2023) catalogues. The first one ensures that
+we have the necessary brightness for each star to achieve successful
+TA (SNR > 20 as verified with the JWST Exposure Time Calculator,
+ETC), while the latter ensures that the positions and proper motions
+of each star are accurate.
+
+4 PREDICTIONS FROM DISC MODELS AND 1D
+ATMOSPHERE MODELS
+In order to determine to what significance we could infer the predicted
+difference between C/O and metallicity for aligned and misaligned
+
+BOWIE-ALIGN: the survey
+
+5
+
+Table 1. The list of 16 hot Jupiters that passed our selection criteria and are therefore suitable to address our science question. The eight planets in bold are
+those in our JWST survey. Each list is ordered by the K-band TSM (Kempton et al. 2018). See the text for a description of these parameters. The parameter
+values are taken from TEPCAT (Southworth 2011). The following references for each planet are in the order discovery paper, most recent detailed study (as
+determined by TEPCAT), and obliquity: TrES-4b (Mandushev et al. 2007; Sozzetti et al. 2015; Narita et al. 2010); KELT-7b (Bieryla et al. 2015; Tabernero et al.
+2022); HAT-P-41b (Hartman et al. 2012; Johnson et al. 2017); HD 149026b (Sato et al. 2005; Carter et al. 2009; Albrecht et al. 2012); NGTS-2b (Raynard et al.
+2018; Anderson et al. 2018); XO-6b (Crouzet et al. 2017; Ridden-Harper et al. 2020); WASP-3b (Pollacco et al. 2008; Maciejewski et al. 2013; Oshagh et al.
+2013); WASP-94Ab (Neveu-VanMalle et al. 2014; Ahrer et al. 2024); WASP-17b (Anderson et al. 2010; Triaud et al. 2010; Southworth et al. 2012); HAT-P-30b
+(Johnson et al. 2011; Blažek et al. 2022; Cegla et al. 2023), WASP-79b (Smalley et al. 2012; Brown et al. 2017); WASP-15b (West et al. 2009; Southworth
+et al. 2013; Triaud et al. 2010); WASP-7b (Hellier et al. 2009; Southworth 2012; Albrecht et al. 2012); WASP-109b (Anderson et al. 2014; Addison et al. 2018);
+HAT-P-6b (Noyes et al. 2008; Southworth 2012; Albrecht et al. 2012); WASP-180b (Temple et al. 2019). Note: HAT-P-41b, XO-6b and WASP-3b would be
+classified as misaligned planets if the criteria for misalignment was defined as |𝜆| > 20 ◦ . They are not included in our observational sample.
+Teff (K)
+
+[Fe/H]
+
+𝜆 (◦ )
+
+MP (MJup )
+
+RP (RJup )
+
+Teq (K)
+
+K magnitude
+
+TSM𝐾
+
+6295 ± 65
+6699 ± 24
+6390 ± 100
+6147 ± 50
+6450 ± 50
+6720 ± 100
+6340 ± 90
+
+0.280 ± 0.090
+0.240 ± 0.020
+0.210 ± 0.100
+0.360 ± 0.050
+−0.090 ± 0.090
+−0.070 ± 0.100
+0.161 ± 0.063
+
+6.30 ± 4.70
+−10.55 ± 0.27
+−22.10+0.80
+−6.00
+12.00 ± 7.00
+−11.30 ± 4.80
+−20.70 ± 2.30
+20.0 ± 3.3
+
+0.494 ± 0.035
+1.280 ± 0.170
+0.800 ± 0.1020
+0.368 ± 0.014
+0.670 ± 0.089
+2.010 ± 0.710
+1.770 ± 0.100
+
+1.838 ± 0.086
+1.496 ± 0.035
+1.685 ± 0.064
+0.813 ± 0.026
+1.536 ± 0.062
+2.080 ± 0.180
+1.346 ± 0.063
+
+1795 ± 37
+2028 ± 17
+1941 ± 38
+1634 ± 57
+1638 ± 29
+1641 ± 24
+2020 ± 35
+
+10.3
+7.5
+9.7
+6.8
+9.8
+9.3
+9.4
+
+302
+287
+237
+221
+189
+142
+113
+
+Misaligned sample
+WASP-94Ab𝑐
+6170 ± 80
+WASP-17b𝑑
+6550 ± 100
+HAT-P-30b𝑎
+6338 ± 42
+WASP-79b
+6600 ± 100
+WASP-15b𝑎
+6573 ± 70
+WASP-7b
+6520 ± 70
+WASP-109b
+6520 ± 140
+HAT-P-6b
+6570 ± 80
+WASP-180b
+6500 ± 150
+
+0.26 ± 0.15
+−0.25 ± 0.09
+0.12 ± 0.03
+0.03 ± 0.10
+0.09 ± 0.04
+0.00 ± 0.10
+−0.22 ± 0.08
+−0.13 ± 0.08
+0.10 ± 0.20
+
+123 ± 3
+−148.5+4.2
+−5.4
+70.5+2.9
+−2.8
++0.9
+−95.2 −1.0
+−139.6+4.3
+−5.2
+86.0 ± 6.0
+99.0+10.0
+−9.0
+165.0 ± 6.0
+−162.0 ± 5.0
+
+0.452 ± 0.034
+0.477 ± 0.033
+0.711 ± 0.028
+0.860 ± 0.080
+0.592 ± 0.019
+0.980 ± 0.130
+0.910 ± 0.130
+1.063 ± 0.057
+0.900 ± 0.100
+
+1.720 ± 0.055
+1.932 ± 0.053
+1.417 ± 0.033
+1.530 ± 0.040
+1.408 ± 0.046
+1.374 ± 0.094
+1.443 ± 0.053
+1.395 ± 0.081
+1.240 ± 0.040
+
+1604 ± 24
+1755 ± 28
+1630 ± 42
+1716 ± 25
+1676 ± 29
+1530 ± 45
+1685 ± 40
+1704 ± 40
+1540 ± 40
+
+8.9
+10.2
+9.2
+9.1
+9.7
+8.4
+10.2
+9.3
+9.8
+
+590
+488
+333
+246
+201
+198
+143
+132
+128
+
+Planet
+Aligned sample
+TrES-4b𝑎
+KELT-7b𝑎
+HAT-P-41b
+HD 149026b𝑏
+NGTS-2b𝑎
+XO-6b
+WASP-3b
+
+𝑎 Observed by our new JWST programme, GO 3838 (PIs: Kirk & Ahrer)
+𝑏 Observed in emission as part of JWST GTO 1274 (Lunine) and published in Bean et al. (2023)
+𝑐 Observed as part of JWST GO 3154 (PI: Ahrer)
+𝑑 Observed as part of JWST GTO 1353 (PI: Lewis)
+
+planets, we generated a grid of 1D isothermal chemical equilibrium
+atmosphere models using the exoplanet atmosphere radiative transfer forward and retrieval modelling code PLATON (Zhang et al. 2019,
+2020). We used the 𝑅 = 10000 line lists and PLATON’s default species
+which, at the wavelengths and temperatures we are considering (Figure 3), are dominated by H2 O (Polyansky et al. 2018), CO2 (Tashkun
+& Perevalov 2011), and CO (Faure et al. 2013; Gordon et al. 2017)2 .
+Along with planetary parameters such as radius and temperature,
+the PLATON forward models are parameterised by metallicity (Z) and
+C/O. In its default configuration, PLATON assumes solar elemental
+abundances from Asplund et al. (2009) and a C/O ratio of 0.53. For
+our purposes, we set Z and C/O according to the findings of Penzlin
+& Booth et al. 2024. Typically, planet formation and disc models
+have focused on Sun-like stars; however, the Penzlin & Booth et al.
+2024 calculations were specifically designed for F stars like those in
+our survey, which have hotter discs. We considered the results of two
+end scenarios that are distinctly opposing, but representative:
+1) the fiducial model whereby aligned planets trend towards lower
+C/O than misaligned planets, owing to their accretion of O-rich ices
+from the inner disc and the fact that accreted silicates from the inner
+disc evaporate their O into the atmosphere (‘disc scenario 1’, Figure
+4, left panel) and
+2
+
+See Table 4 of Zhang et al. (2020) for the full list of species included in
+PLATON.
+
+2) the silicate rainout model whereby accreted silicates do not
+evaporate their oxygen into the atmospheres of planets. In this case,
+the atmospheric composition is dominated by gas, volatiles and
+carbon-rich refractories. This increases the C/O of disc migrated
+planets and thus causes aligned planets to have higher C/O than
+misaligned planets (‘disc scenario 2’, Figure 4, right panel).
+With these two scenarios, we then selected two different metallicities (3× and 30× solar, vertical lines in Figure 4) and the corresponding C/O ratios for both the aligned and misaligned planets (horizontal
+lines, Figure 4). We selected super-solar metallicities given the existing evidence from JWST for the prevalence of hot Jupiters with
+super-solar metallicity atmospheres (e.g., Alderson et al. 2023; Ahrer
+et al. 2023; Bean et al. 2023; Feinstein et al. 2023; Rustamkulov et al.
+2023; Xue et al. 2024). In total, we considered eight combinations of
+Z and C/O: 2 disc scenarios (fiducial, silicate rainout) × 2 metallicities (3×, 30× solar) × 2 C/O (aligned, misaligned). We also made
+a second set of eight atmosphere models where we included a grey
+cloud deck at a pressure of 1 mbar, which acts to obscure molecular
+absorption from pressures higher than 1 mbar. We did this to consider
+the impact of muted molecular absorption on our ability to constrain
+Z and C/O.
+With the grid of 16 atmospheric forward models defined, we proceeded to generate simulated transmission spectra for all 16 planets
+in Table 1 (for a total of 256 simulated transmission spectra). Figure
+3 shows two example transmission spectra for TrES-4b, an aligned
+RASTI 000, 1–12 (2024)
+
+6
+
+J. Kirk et al.
+
+Transit depth [ppm]
+
+15000
+
+Z = 3X solar, C/O = 0.28
+(Disc scenario 1)
+
+H2 O
+
+CO2
+
+CO
+
+14000
+13000
+3.0
+15000
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+4.0
+
+4.5
+
+5.0
+
+Z = 30X solar, C/O = 0.80
+(Disc scenario 2)
+
+14000
+13000
+3.0
+
+3.5
+
+Wavelength [ m]
+
+Figure 3. Two example forward models used in this analysis, both created for
+TrES-4b (an aligned target). Top panel: a 3× solar metallicity, C/O = 0.28
+forward model (black dashed line), corresponding to the fiducial disc model
+(disc scenario 1, Section 4 and Figure 4, left panel). The grey uncertainties
+correspond to the estimated JWST precision at a spectral resolution of 𝑅 =
+100. The colour lines show the contribution of different species to the overall
+opacity, using line lists for H2 O from Polyansky et al. (2018), CO2 from
+Tashkun & Perevalov (2011), and CO from Faure et al. (2013); Gordon et al.
+(2017). Bottom panel: a 30× solar metallicity, C/O = 0.80 forward model
+(black line), corresponding to the silicate rainout disc model (disc scenario
+2, Section 4 and Figure 4, right panel).
+
+target. We added simulated error bars to our model spectra using the
+JWST noise software package PandExo (Batalha et al. 2017). For the
+seven planets in our sample that are scheduled for NIRSpec/G395H
+observations, we set the number of groups and integrations equal
+to the actual numbers used in the observations. For the five targets
+observed through GO 3838, and those targets not observed to date,
+the number of groups is set to get as close to, but not exceed, 80 %
+of the full well calculated from the JWST ETC, with the number
+of integrations set to cover the transit duration plus 4 hours, for the
+reasons given in Section 3. The example spectra in Figure 3 include
+measurement uncertainties generated by this method.
+With the model spectra from PLATON and uncertainties from
+PandExo, we proceeded to use PLATON’s retrieval capabilities to
+determine the precision to which we expect to infer Z and C/O from
+our synthetic spectra. The free parameters in our retrievals were the
+planet’s atmospheric metallicity (log 𝑍), atmospheric C/O, planet radius (RP ) and the temperature of the isothermal atmosphere (Tiso ),
+plus a cloud-top pressure for the cloudy spectra. We placed flat,
+wide priors on all the retrieved parameters. Specifically, log 𝑍 was
+bounded between -1 and 3, C/O between 0.05 and 2.0, RP between
+0.9× and 1.1× the input value, and Tiso between 300 and 2500 K.
+For models with clouds, the cloud-top pressure was bounded between
+10 −6 − 1 bar.
+We sampled the parameter space using nested sampling, implemented via dynesty (Speagle 2020), with 100 live points. To determine the benefit of increasing the sample size, we sequentially
+combined the posteriors of the best 4 (2 aligned, 2 misaligned), 8
+(4 aligned, 4 misaligned) and 16 (7 aligned, 9 misaligned) planets,
+where the best is determined by the TSM ranking in Table 1. The
+posteriors for the fiducial model setup (disc scenario 1) are shown
+in Figure 5 with the silicate rainout model (disc scenario 2) shown
+in Figure 6. The posteriors resulting from the fits to the models with
+the grey cloud deck at 1 mbar are shown in Appendix A.
+RASTI 000, 1–12 (2024)
+
+As Figures 5 and 6 show, there are diminishing returns as the
+sample size is increased. This is because to increase the total sample
+size, we are adding planets with lower signal-to-noise (as shown
+by their TSMs in Table 1). Also, we see that increasing the sample
+size leads to a more significant improvement in the log 𝑍 and C/O
+precisions for the aligned planets (orange histograms) as compared
+to the misaligned planets (blue histograms). This is due to the fact
+that the TSMs of the two best misaligned planets (WASP-94Ab and
+WASP-17b) are significantly higher than the remaining misaligned
+planets, while the two best aligned planets (TrES-4b and KELT-7b)
+are more similar to the rest of the aligned planets in terms of TSM
+(Table 1).
+For our actual sample size of eight planets, we estimate a precision
+on C/O of ±0.055 (aligned planets) and ±0.030 (misaligned planets)
+for the 3× solar metallicity, fiducial case (disc scenario 1). This would
+make the predicted difference between the aligned and misaligned
+planets of Δ(C/O) = 0.07 particularly challenging to measure (<
+1𝜎). However, if the planets are more metal-rich, similar to other
+planets in the literature, then we would be sensitive to the difference
+between the C/O of aligned and misaligned planets in the 30× solar
+metallicity fiducial setup. Specifically, we estimate a precision on
+C/O of ±0.028 (aligned planets) and ±0.016 (misaligned planets) in
+this case, which would allow us to measure the predicted difference
+between the C/O of the two populations of Δ(C/O) = 0.09 at 2.0𝜎.
+For disc scenario 2, where silicates do not release their oxygen
+upon accretion, this leads to a larger predicted difference in C/O
+between the two populations that we’d have greater sensitivity to,
+with the aligned planets having higher C/O. In this scenario, we estimate a precision on C/O of ±0.021 (aligned planets) and ±0.017
+(misaligned planets) for the 3× solar metallicity atmospheres. These
+precisions would allow us to measure the predicted difference between the aligned and misaligned planets that do not undergo silicate
+evaporation of Δ(C/O) = 0.13 at 3.4𝜎. For the 30× solar metallicity atmospheres, we estimate a precision on C/O of ±0.048 (aligned
+planets) and ±0.029 (misaligned planets), allowing us to measure
+the predicted difference between the C/O of the two populations,
+Δ(C/O) = 0.18, at 2.3𝜎.
+As Figures A1 and A2 show, the inclusion of a grey cloud deck
+widens the C/O posteriors by up to 0.037. Despite this, we would still
+be sensitive to the predicted difference in the C/O for 30× metallicity
+atmospheres for both disc scenarios and the difference in C/O for the
+3× solar metallicity atmosphere for disc scenario 2.
+Five of our targets will be observed with additional instruments
+in other approved JWST programmes. Specifically, WASP-17b will
+be observed with JWST/NIRISS, NIRSpec/G395H and MIRI/LRS
+covering wavelengths from ∼ 0.6 − 12 𝜇m in both transmission and
+emission (GTO 1353, PI: Lewis). HAT-P-30b, NGTS-2b, KELT7b and WASP-94Ab will be observed with JWST/NIRISS in Cycle
+3 (GO 5924, PI: Sing), providing transmission spectra from 0.6–
+2.8 𝜇m. Combining these future data with our G395H observations
+will allow for tighter constraints than we predict here, although this
+will require careful analysis to avoid instrument-specific biases arising in atmospheric inferences (e.g., Lueber et al. 2024).
+
+5 DATA REDUCTION AND ANALYSIS STRATEGY
+To reduce and analyse our data, we will follow and learn from the approaches used in the JWST Early Release Science (ERS) Transiting
+Exoplanet Program (JWST Transiting Exoplanet Community Early
+Release Science Team et al. 2023; Alderson et al. 2023; Ahrer et al.
+2023; Feinstein et al. 2023; Rustamkulov et al. 2023). Specifically,
+
+BOWIE-ALIGN: the survey
+
+Fiducial model (Disc scenario 1)
+Disc migrated
+C/O=0.2
+C/O=0.28
+
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+
+High-e migrated
+C/O=0.29
+C/O=0.35
+
+0.3
+
+Silicate rainout model (Disc scenario 2)
+Disc migrated
+C/O=0.8
+C/O=0.79
+
+1.00
+
+C/O
+
+C/O
+
+1.00
+
+1.3
+1.2
+1.1
+
+7
+
+High-e migrated
+C/O=0.62
+C/O=0.66
+
+0.9
+0.8
+0.7
+
+0.2
+
+0.6
+
+1.0
+
+[O/H]
+
+10.0
+
+100.0
+
+1.0
+
+[O/H]
+
+10.0
+
+100.0
+
+Figure 4. The C/O and [O/H] (= Z) results of two models from the suite of models run in Penzlin & Booth et al. 2024. Left panel: The C/O and [O/H] from
+the fiducial model (disc scenario 1), showing that aligned, disc-migrated planets (orange crosses) tend towards lower C/O than misaligned, high-eccentricity
+migrated planets (blue plusses) due to the accretion of O-rich ices in the inner disc. The dashed and dotted lines indicate the two values of metallicity and four
+values of C/O that were adopted in our simulation setup here. The white circles with uncertainties show the precision with which we’ll be able to measure these
+values from an eight-planet sample. Specifically, the uncertainties are the result of co-adding four aligned planets (red error bars) and four misaligned planets
+(black error bars), assuming each planet has the same mean C/O and [O/H], as set by the dashed/dotted lines. Right panel: The C/O and [O/H] from the silicate
+rainout model (disc scenario 2), whereby silicates do not release their O into the atmospheres of exoplanets upon accretion. In this case, aligned, disc-migrated
+planets (orange points) tend towards higher C/O than misaligned, high-eccentricity migrated planets (blue points). Again, the dashed and dotted lines indicate
+the two values of metallicity and four values of C/O that were adopted in our simulation setup here.
+
+we will reduce each of our data sets with more than one independent open-source pipeline, namely Tiberius3 (Kirk et al. 2017,
+2021), Eureka!4 (Bell et al. 2022) and ExoTiC-JEDI5 (Alderson
+et al. 2022a). Each of these reduction pipelines has been used in
+the ERS programme and multiple subsequent JWST analysis papers.
+While they largely produce results consistent within uncertainties
+(e.g., Alderson et al. 2023; Ahrer et al. 2023; Rustamkulov et al.
+2023), small differences between the resulting spectra can lead to
+differences in inferences regarding planetary atmospheres (e.g., Constantinou et al. 2023; Kirk et al. 2024). By comparing multiple reductions for every observation in the programme, we will determine
+how our conclusions depend on the choice of reduction pipeline and
+explore the origins of any differences.
+Data reduction (raw images to planet spectra) is only one half
+of the analysis needed to infer atmospheric C/O and Z. The second half involves going from planet spectra to atmospheric constraints. To perform this step, we will use at least two independent open-source forward modelling and retrieval codes to interpret each planet’s spectrum, including PLATON6 (Zhang et al. 2019,
+2020), petitRADTRANS7 (Mollière et al. 2019; Nasedkin et al. 2024),
+CHIMERA8 (Line et al. 2012, 2013) and VULCAN9 (Tsai et al. 2017,
+2021). Each of these codes makes different modelling assumptions,
+including equilibrium vs. disequilibrium chemistry, isothermal vs.
+non-isothermal temperature profiles, and grey vs. non-grey clouds.
+As has been shown by the ERS programme (Welbanks et al., in prep.),
+different modelling assumptions can also influence the measured C/O
+and Z from a planet’s spectrum which motivates our decision to use
+at least two codes per spectrum.
+
+3
+
+https://github.com/JamesKirk11/Tiberius
+https://github.com/kevin218/Eureka
+5 https://github.com/Exo-TiC/ExoTiC-JEDI
+6 https://github.com/ideasrule/platon
+7 https://gitlab.com/mauricemolli/petitRADTRANS
+8 https://github.com/mrline/CHIMERA
+9 https://github.com/exoclime/VULCAN
+4
+
+Given the differences that can arise from both the data reduction
+and data interpretation steps, we will have at least one constant approach running through all of our planetary analyses. Specifically, a
+Tiberius reduction with the same extraction parameters and wavelength bins and a petitRADTRANS retrieval with the same gases
+and temperature–pressure profile parameterisation. This will avoid
+reduction-dependent biases, allowing us to fairly assess how the C/O
+differs between the aligned and misaligned planets in an unbiased
+way.
+Upon the conclusion of each planet’s analysis, we will make multiple data products openly available on Zenodo. These data sets will
+include extraction input files, calibrated image files, extracted 2D
+stellar spectra, white and spectroscopic light curves, light curve models, transmission spectra, forward atmosphere models and retrieved
+atmosphere models.
+
+6 EXISTING RESULTS FOR WASP-17B AND HD 149026B
+Of the planets in our sample, two have published JWST observations
+to date. Grant et al. (2023) presented a MIRI/LRS spectrum of WASP17b from 5–12 𝜇m, combined with previously published HST and
+Spitzer observations of the planet (Alderson et al. 2022b). While the
+different atmosphere modelling procedures they used resulted in a
+range of metallicities and C/O ratios, their result pointed towards a
+depleted H2 O abundance and a super-solar C/O. Grant et al. (2023)
+interpreted this as due to the formation of high temperature aerosols
+depleting the O from the observable atmosphere. Since WASP-17b
+is a misaligned planet, its super-solar C/O and sub-solar O/H could
+also be a natural outcome of it not accreting O-rich material from
+the inner disc (Penzlin & Booth et al. 2024) as it likely underwent
+high-eccentricity migration due to its high obliquity (Table 1).
+Bean et al. (2023) observed an emission spectrum with
+JWST/NIRCam of the aligned hot Jupiter HD 149026b, which revealed a metal-rich atmosphere (59 − 276× solar) and a supersolar C/O (0.84 ± 0.03). However, in a re-analysis, Gagnebin et al.
+(2024) showed that the planet’s emission spectrum could also be
+RASTI 000, 1–12 (2024)
+
+8
+
+J. Kirk et al.
+
+3X solar
+
+30X solar
+4: ±0.172
+8: ±0.136
+16: ±0.113
+
+0.4
+0.3
+
+0.2
+
+0.2
+0.1
+
+0.1
+
+0.0
+
+0.0
+
+0.25 0.00 0.25 0.50 0.75 1.00 1.25
+
+Probability density
+
+log(Z)
+
+0.15
+
+0.25
+4: ±0.055
+8: ±0.052 0.20
+16: ±0.048
+0.15
+
+0.10
+
+0.10
+
+0.05
+
+0.05
+
+0.25
+0.20
+
+0.00
+
+0.25 0.00 0.25 0.50 0.75 1.00 1.25
+
+log(Z)
+
+0.5
+0.4
+0.3
+0.2
+0.1
+0.0
+
+4: ±0.068
+8: ±0.063
+16: ±0.053
+
+0.3
+
+±0.067
+±0.055
+±0.046
+±0.032
+±0.030
+±0.027
+
+0.00
+0.5
+0.4
+0.3
+0.2
+
+1.2
+
+1.3
+
+1.4
+
+1.5
+
+log(Z)
+
+1.6
+
+1.7
+
+1.8
+
+4: ±0.034
+8: ±0.032
+16: ±0.031
+
+1.2
+
+1.3
+
+1.4
+
+1.5
+
+log(Z)
+
+1.6
+
+1.7
+
+1.8
+
+±0.032
+±0.028
+±0.025
+±0.016
+±0.016
+±0.015
+
+0.1
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+C/O
+
+0.4
+
+0.5
+
+0.6
+
+0.0
+
+0.05 0.10 0.15 0.20 0.25 0.30 0.35
+
+C/O
+
+Figure 5. The retrieved log 𝑍 and C/O posteriors from the model atmospheres with log 𝑍 and C/O set by the fiducial disc model (scenario 1). The left column
+corresponds to the 3× solar metallicity cases, and the right column to 30× solar. Top row: the combined log 𝑍 posteriors from the aligned planets for a total
+sample size of 4 (2 aligned, 2 misaligned), 8 (4 aligned, 4 misaligned) and 16 (7 aligned, 9 misaligned) planets. The legend gives the standard deviations of
+these distributions, which are equivalent to co-adding the uncertainties in log 𝑍 and C/O for 2 planets (thick, pale lines), 4 planets (thinner, dark lines) and 7
+aligned / 9 misaligned planets (thinnest lines). The darkest line corresponds to our actual sample size of 8 planets. The vertical dashed and dotted orange lines
+indicate the mean and standard deviation of the 8 planet posterior. The vertical dotted black line indicates the input value. Second row: log 𝑍 posteriors for the
+misaligned planets. Bottom row: the C/O posteriors for both the aligned (orange) and misaligned planets (blue).
+
+fit with a lower, yet still super-solar, metallicity of 20+11
+× so−8
+lar and super-solar C/O of 0.67+0.06
+by
+using
+self-consistent
+1D
+−0.27
+radiative-convective-thermochemical equilibrium models. Both conclusions are qualitatively consistent with the silicate rainout disc
+model (Figure 4 and Penzlin & Booth et al. 2024). HD 149026b
+is the only planet in our sample that will not be observed with
+NIRSpec/G395H in transmission, with the published data coming
+from NIRCam/F322W2+F444W emission observations (Bean et al.
+2023), which cover a similar wavelength range to NIRSpec/G395H
+(2.3–5.0 𝜇m). We will perform a reanalysis of these data using our
+own reduction tools (Section 5) to ensure uniformity and investigate
+
+RASTI 000, 1–12 (2024)
+
+the implications on the measured C/O distribution for the aligned
+planets when including and excluding this data set.
+
+While it is tempting to begin to draw conclusions from the published observations of WASP-17b and HD 149026b, we stress the
+importance of waiting for the combined, homogeneously observed
+and analysed sample when trying to understand planet formation.
+
+BOWIE-ALIGN: the survey
+
+3X solar
+4: ±0.069
+8: ±0.058
+16: ±0.053
+
+0.3
+
+Probability density
+
+0.2
+
+0.0
+
+0.0
+
+0.3
+
+0.4
+
+0.5
+
+log(Z)
+
+0.6
+
+0.7
+
+0.8
+
+4: ±0.030
+8: ±0.028
+16: ±0.027
+
+0.3
+0.2
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+log(Z)
+
+0.6
+
+0.7
+
+0.8
+
+±0.025
+±0.021
+±0.020
+±0.018
+±0.017
+±0.016
+
+0.3
+0.2
+0.1
+0.0
+
+1.3
+
+1.4
+
+0.6
+
+1.5
+
+1.6
+
+log(Z)
+
+1.7
+
+4: ±0.033
+8: ±0.031
+16: ±0.028
+
+0.4
+0.2
+
+0.1
+0.0
+
+4: ±0.047
+8: ±0.042
+16: ±0.034
+
+0.2
+0.1
+
+0.2
+
+30X solar
+
+0.3
+
+0.1
+
+9
+
+0.60 0.65 0.70 0.75 0.80 0.85 0.90
+
+C/O
+
+0.0
+
+1.3
+
+1.4
+
+1.5
+
+1.6
+
+log(Z)
+
+±0.062
+±0.048
+±0.041
+±0.031
+±0.029
+±0.026
+
+0.4
+0.3
+0.2
+0.1
+0.0
+
+1.7
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+C/O
+
+0.9
+
+1.0
+
+1.1
+
+Figure 6. The retrieved log 𝑍 and C/O posteriors from the model atmospheres with log 𝑍 and C/O set by the silicate rainout disc model (scenario 2). See Figure
+5 for a description of the axes.
+
+7 ADDITIONAL SCIENCE ENABLED BY OUR
+HOMOGENEOUS SAMPLE
+Given that our observing programme will produce eight homogeneously generated and analysed, high signal-to-noise JWST spectra
+of hot Jupiters, there are multiple additional science questions that
+can be explored, beyond our primary goal of determining whether
+C/O and Z depend on migration in a measurable way. For example,
+we will also investigate whether Z depends on planetary mass. In
+the solar system there is an inverse relationship between mass and
+metallicity among the gas giants (e.g., Kreidberg et al. 2014). Determining whether such a trend exists among exoplanets has long been
+a goal of observations (e.g., Kreidberg et al. 2014; Wakeford et al.
+2018; Welbanks et al. 2019). Our sample of eight planets span Saturn
+to super Jupiter masses (∼ 0.4 − 1.3 MJ ), allowing for informative
+comparisons with the solar system trend.
+In addition to the 1D forward and retrieval modelling we will
+
+perform for our sample, we will investigate the atmospheres of our
+exoplanets in 3D. Since all of our targets are on short orbital periods
+they are expected to be tidally locked. This leads to a large day-tonight temperature gradient between their permanent daysides and
+permanent nightsides which, in turn, drives a super-rotating equatorial jet that carries hot dayside gas to the nightside and cool nightside
+gas to the dayside (e.g., Showman & Polvani 2010). The result is
+hotter evening limbs and cooler morning limbs, and hence different gas phase chemistry and cloud coverage at each limb. Using a
+combination of ingress/egress light curve fits and light curve fits
+with two planetary radii for the morning and evening limb, Espinoza
+et al. (2024) have measured limb differences in a planet’s transmission spectrum with JWST. We will apply the same techniques, using
+
+RASTI 000, 1–12 (2024)
+
+10
+
+J. Kirk et al.
+
+Tiberius and catwoman10 (Jones & Espinoza 2020) to search for
+limb asymmetries in our data.
+Furthermore, we will investigate how the F star hosts of our sample
+drive photochemistry in their planets’ atmospheres. Given the detection of the photochemical product SO2 in the transmission spectrum
+of WASP-39b (Alderson et al. 2023; Rustamkulov et al. 2023; Tsai
+et al. 2023), a Saturn-mass giant around a mid-G star, it is plausible
+that we will also see SO2 in our planets. If we see evidence for SO2
+in a planet’s spectrum, this will necessitate photochemical modelling
+for that planet within the primary science programme. Our inferences
+of sulphur abundances will allow for additional precise constraints on
+atmospheric metallicity (e.g., Tsai et al. 2023) and will motivate parallel investigations into if and how a planet’s history can be inferred
+from its sulphur abundance.
+Our investigations of 3D effects and photochemistry will be backed
+up by a comparison of each planet’s observed spectrum to the spectrum predicted by a 3D climate model (also known as a general circulation model, or GCM) of a hot Jupiter atmosphere. This comparison
+will reveal how the interactions between atmospheric circulation,
+radiative transfer, disequilibrium thermochemistry (e.g., Zamyatina
+et al. 2024) and photochemistry, in 3D, impact the exoplanets’ morning and evening limb spectra. Furthermore, this will allow us to determine to what extent the limb-averaged C/O and Z we measure from
+our transit spectra are representative of the overall atmosphere composition. Among the GCM outputs will be longitude-latitude maps
+of molecular abundances as a function of pressure and temperature,
+which we will use to inform our 1D models. The BOWIE-ALIGN
+programme sample could also serve as a high-quality observational
+reference for model intercomparison projects, such as those within
+the CUISINES framework (Fauchez et al. 2021; Sohl et al. 2024).
+The homogeneity of data would allow to benchmark single-column
+models and 3D GCMs in terms of e.g. their simulated transmission
+spectra, for aligned and misaligned hot Jupiters. This will help to
+validate our theoretical predictions and make the conclusions of the
+programme more robust.
+Separately, we will perform cross-correlation analyses for all of the
+planets in our sample to search for isotopologues in the planets’ atmospheres. As Esparza-Borges et al. (2023) showed, one-pixel resolution spectra from NIRSpec/G395H can be used to detect molecules
+via cross-correlation spectroscopy, in a similar way to that done using high-resolution ground-based instrumentation (e.g., Snellen et al.
+2010; Rodler et al. 2012; Brogi et al. 2016). In the case of WASP-39b,
+Esparza-Borges et al. (2023) showed that the signal-to-noise in the
+cross-correlation function was maximised by the inclusion of CO isotopologues, demonstrating the sensitivity of JWST to isotopologues.
+This will provide additional information regarding our samples’ formation since elemental isotopes and molecular isotopologues may
+be related to formation history (e.g., Clayton & Nittler 2004).
+Finally, our JWST observations will allow us to measure extremely
+precise flux-calibrated 2.8–5.2 𝜇m spectra of F stars from around
+6300 to 6700 K. These spectra will enable robust tests of 3D stellar magnetohydrodynamics (MHD) atmospheric models, specifically
+those from the MuRAM code (Vögler 2003; Vögler et al. 2005).
+We will make our data products publicly available after each planets’ analysis, which will enable the community to pursue additional
+ancillary science programmes.
+
+10
+
+https://github.com/KathrynJones1/catwoman
+
+RASTI 000, 1–12 (2024)
+
+8 SUMMARY
+We are undertaking a survey with JWST to test whether an exoplanet’s atmospheric C/O and metallicity can be observationally
+linked to its migration history. Specifically, we will observe the nearinfrared spectra of a sample of eight hot Jupiters, four of which are
+aligned with the stellar spin axis and four of which are misaligned.
+Crucially for our test, all of our targeted exoplanets orbit F stars
+above the Kraft break, where tidal realignment is expected to be inefficient, meaning that their obliquities retain information about their
+migration histories.
+Penzlin & Booth et al. 2024 explored the range of C/O and metallicity that can result from a consideration of multiple different protoplanetary disc and accretion parameters specifically for planets
+formed around F stars. The principal observationally-testable results
+from their modelling effort are:
+(i) C/Oaligned < C/Omisaligned : this can be explained by the late
+accretion of solid material (planetesimals) by aligned planets during
+their migration. This would be direct evidence that accretion from
+the inner disc is important in setting a planet’s C/O and that the
+aligned planets and misaligned planets did indeed undergo different
+migration pathways.
+(ii) C/Oaligned > C/Omisaligned : this scenario is possible if,
+during the late accretion of O-bearing silicates in the inner disc, the
+silicates do not evaporate their oxygen upon accretion. In this case,
+the atmospheric composition will have been dominated by accreted
+gas, volatiles and carbon-rich refractories. Like result (i), this would
+be direct evidence for the influence of migration on atmospheric
+composition.
+(iii) C/Oaligned ≈ C/Omisaligned : this result would indicate either
+that the majority of hot Jupiter assembly is completed before migration or that obliquity is not a sensitive tracer of migration for planets
+around F-type stars.
+In this paper, we have described our observational test of these
+predictions, including the target selection and sample size, which
+we investigated using a combination of 256 1D atmospheric forward
+models, JWST noise simulations and atmospheric retrievals.
+Our simulated transmission spectra show we will measure the
+predicted difference in C/O of aligned versus misaligned planets
+with confidences between 0 and > 3𝜎, depending on where our
+targeted exoplanets sit in C/O–[O/H] parameter space (Figure 4). We
+will be sensitive to result (i) if the atmospheric metallicities approach
+∼ 30× solar, while the greater differences in C/O between the two
+populations for result (ii) means we will be sensitive to these over a
+wide range of metallicities. If we measure either result (i) or (ii), this
+would represent the first observational confirmation that atmospheric
+composition traces formation environment. If we observe super-solar
+metallicities, this would indicate the accretion of solid material, like
+the solar system, while sub-solar metallicities would suggest that hot
+Jupiter assembly differs from the giant planets in the solar system.
+A caveat to our experiment is the assumption that disc-migration
+results in aligned systems while disc-free migration results in misaligned systems. Other scenarios, like coplanar high-eccentricity migration (Petrovich 2015), could contaminate this distinction. If we
+measure a negligible difference between the compositions of aligned
+and misaligned planets, result (iii), this could be evidence for a common migration history and thus that obliquities are not a sensitive
+tracer of migration, even around F stars.
+Ultimately, our comparative survey of a population of carefully-
+
+BOWIE-ALIGN: the survey
+selected hot Jupiters will provide a rich dataset with which to test the
+dependence of atmospheric composition on formation and migration.
+
+ACKNOWLEDGEMENTS
+J.K. acknowledges financial support from Imperial College London
+through an Imperial College Research Fellowship grant. J.E.O. and
+R.A.B are supported by Royal Society University Research Fellowships and A.B.T.P. received support from their Enhancement Awards.
+This project has received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 Framework
+Programme (grant agreement no. 853022, PEVAP). N.J.M., D.E.S.
+and M.Z. acknowledge support from a UKRI Future Leaders Fellowship [Grant MR/T040866/1], a Science and Technology Facilities
+Council Nucleus Award [Grant 954 ST/T000082/1], and the Leverhulme Trust through a research project grant [RPG-2020-82]. P.J.W.
+acknowledges support from the UK Science and Technology Facilities Council (STFC) through consolidated grants ST/T000406/1
+and ST/X001121/1. V.P. acknowledges support from the UKRI Future Leaders Fellowship grant MR/S035214/1 and UKRI Science
+and Technology Facilities Council (STFC) through the consolidated
+grant ST/X001121/1. C.E.F. acknowledges support from the Swiss
+National Science Foundation (SNSF) Mobility Fellowship [grant no.
+P500PT_203110] and the ERC under the European Union’s Horizon
+2020 research and innovation program [grant agreement no 805445].
+E.A. would like to thank C. McDonald and D. Veras for insightful
+discussions.
+
+DATA AVAILABILITY
+The PLATON atmosphere models, retrieval results and PandExo
+spectral uncertainties are available on Zenodo at this link: https:
+//zenodo.org/records/13902706.
+
+REFERENCES
+Addison B. C., Wang S., Johnson M. C., Tinney C. G., Wright D. J., Bayliss
+D., 2018, AJ, 156, 197
+Ahrer E.-M., et al., 2023, Nature, 614, 653
+Ahrer E., et al., 2024, MNRAS, 530, 2749
+Albrecht S., et al., 2012, ApJ, 757, 18
+Alderson L., Grant D., Wakeford H., 2022a, Exo-TiC/ExoTiC-JEDI: v0.1beta-release, doi:10.5281/zenodo.7185855
+Alderson L., et al., 2022b, MNRAS, 512, 4185
+Alderson L., et al., 2023, Nature, 614, 664
+Anderson D. R., et al., 2010, ApJ, 709, 159
+Anderson D. R., et al., 2014, arXiv e-prints, p. arXiv:1410.3449
+Anderson D. R., et al., 2018, arXiv e-prints, p. arXiv:1809.07709
+Asplund M., Grevesse N., Sauval A. J., Scott P., 2009, ARA&A, 47, 481
+Batalha N. E., et al., 2017, PASP, 129, 064501
+Batygin K., 2012, Nature, 491, 418
+Bean J. L., et al., 2023, Nature, 618, 43
+Bell T., et al., 2022, The Journal of Open Source Software, 7, 4503
+Bernabò L. M., Csizmadia S., Smith A. M. S., Rauer H., Hatzes A., Esposito
+M., Gandolfi D., Cabrera J., 2024, A&A, 684, A78
+Bieryla A., et al., 2015, AJ, 150, 12
+Blažek M., et al., 2022, MNRAS, 513, 3444
+Booth R. A., Clarke C. J., Madhusudhan N., Ilee J. D., 2017, MNRAS, 469,
+3994
+Brogi M., de Kok R. J., Albrecht S., Snellen I. A. G., Birkby J. L., Schwarz
+H., 2016, ApJ, 817, 106
+Brown D. J. A., et al., 2017, MNRAS, 464, 810
+
+11
+
+Carter J. A., Winn J. N., Gilliland R., Holman M. J., 2009, ApJ, 696, 241
+Carter A. L., et al., 2024, Nature Astronomy, 8, 1008
+Cegla H. M., et al., 2023, A&A, 674, A174
+Clayton D. D., Nittler L. R., 2004, ARA&A, 42, 39
+Constantinou S., Madhusudhan N., Gandhi S., 2023, ApJ, 943, L10
+Crouzet N., et al., 2017, AJ, 153, 94
+Dawson R. I., Johnson J. A., 2018, ARA&A, 56, 175
+Esparza-Borges E., et al., 2023, ApJ, 955, L19
+Espinoza N., Fortney J. J., Miguel Y., Thorngren D., Murray-Clay R., 2017,
+ApJ, 838, L9
+Espinoza N., et al., 2024, Nature, 632, 1017
+Fauchez T. J., et al., 2021, The Planetary Science Journal, 2, 106
+Faure A., Wiesenfeld L., Drouin B. J., Tennyson J., 2013, J. Quant. Spectrosc.
+Radiative Transfer, 116, 79
+Feinstein A. D., et al., 2023, Nature, 614, 670
+Gagnebin A., Mukherjee S., Fortney J. J., Batalha N. E., 2024, ApJ, 969, 86
+Gaia Collaboration et al., 2016, A&A, 595, A1
+Gaia Collaboration et al., 2023, A&A, 674, A1
+Gordon I. E., et al., 2017, J. Quant. Spectrosc. Radiative Transfer, 203, 3
+Grant D., et al., 2023, ApJ, 956, L32
+Hartman J. D., et al., 2012, AJ, 144, 139
+Hellier C., et al., 2009, ApJ, 690, L89
+Helling C., et al., 2016, MNRAS, 460, 855
+Huitson C. M., et al., 2013, MNRAS, 434, 3252
+JWST Transiting Exoplanet Community Early Release Science Team et al.,
+2023, Nature, 614, 649
+Jackson J. M., Dawson R. I., Shannon A., Petrovich C., 2021, AJ, 161, 200
+Johnson J. A., et al., 2011, ApJ, 735, 24
+Johnson M. C., Cochran W. D., Addison B. C., Tinney C. G., Wright D. J.,
+2017, AJ, 154, 137
+Jones K., Espinoza N., 2020, The Journal of Open Source Software, 5, 2382
+Kempton E. M. R., et al., 2018, PASP, 130, 114401
+Kirk J., Wheatley P. J., Louden T., Doyle A. P., Skillen I., McCormac J., Irwin
+P. G. J., Karjalainen R., 2017, MNRAS, 468, 3907
+Kirk J., et al., 2021, AJ, 162, 34
+Kirk J., et al., 2024, AJ, 167, 90
+Kozai Y., 1962, AJ, 67, 591
+Kraft R. P., 1967, ApJ, 150, 551
+Kreidberg L., et al., 2014, ApJ, 793, L27
+Kreidberg L., et al., 2018, AJ, 156, 17
+Law C. J., et al., 2021, ApJS, 257, 3
+Lidov M. L., 1962, Planet. Space Sci., 9, 719
+Lin D. N. C., Bodenheimer P., Richardson D. C., 1996, Nature, 380, 606
+Line M. R., Zhang X., Vasisht G., Natraj V., Chen P., Yung Y. L., 2012, ApJ,
+749, 93
+Line M. R., et al., 2013, ApJ, 775, 137
+Lothringer J. D., Barman T., Koskinen T., 2018, ApJ, 866, 27
+Lueber A., Novais A., Fisher C., Heng K., 2024, arXiv e-prints, p.
+arXiv:2405.02656
+Maciejewski G., et al., 2013, AJ, 146, 147
+Madhusudhan N., Amin M. A., Kennedy G. M., 2014, ApJ, 794, L12
+Mandushev G., et al., 2007, ApJ, 667, L195
+McLaughlin D. B., 1924, ApJ, 60, 22
+Mollière P., Wardenier J. P., van Boekel R., Henning T., Molaverdikhani K.,
+Snellen I. A. G., 2019, A&A, 627, A67
+Morbidelli A., et al., 2016, Icarus, 267, 368
+Muñoz D. J., Lai D., Liu B., 2016, MNRAS, 460, 1086
+Müller S., Helled R., 2024, The Astrophysical Journal, 967, 7
+Narita N., Sato B., Hirano T., Winn J. N., Aoki W., Tamura M., 2010, PASJ,
+62, 653
+Nasedkin E., Mollière P., Blain D., 2024, The Journal of Open Source Software, 9, 5875
+Neveu-VanMalle M., et al., 2014, A&A, 572, A49
+Noyes R. W., et al., 2008, ApJ, 673, L79
+Öberg K. I., Murray-Clay R., Bergin E. A., 2011, ApJ, 743, L16
+Oshagh M., Boisse I., Boué G., Montalto M., Santos N. C., Bonfils X.,
+Haghighipour N., 2013, A&A, 549, A35
+Owen J. E., 2020, MNRAS, 495, 3160
+RASTI 000, 1–12 (2024)
+
+12
+
+J. Kirk et al.
+
+Owen J. E., Lai D., 2018, MNRAS, 479, 5012
+Panić O., Min M., 2017, MNRAS, 467, 1175
+Penzlin A. B. T., et al., 2024, MNRAS, p. stae2362
+Petrovich C., 2015, ApJ, 805, 75
+Petrovich C., Tremaine S., 2016, ApJ, 829, 132
+Pollacco D., et al., 2008, MNRAS, 385, 1576
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Lodi L., 2018, MNRAS, 480, 2597
+Rafikov R. R., 2006, ApJ, 648, 666
+Rasio F. A., Ford E. B., 1996, Science, 274, 954
+Rathcke A. D., et al., 2021, AJ, 162, 138
+Raynard L., et al., 2018, MNRAS, 481, 4960
+Ridden-Harper A., Turner J. D., Jayawardhana R., 2020, AJ, 160, 249
+Rodler F., Lopez-Morales M., Ribas I., 2012, ApJ, 753, L25
+Rossiter R. A., 1924, ApJ, 60, 15
+Rustamkulov Z., et al., 2023, Nature, 614, 659
+Sato B., et al., 2005, ApJ, 633, 465
+Schneider A. D., Bitsch B., 2021, A&A, 654, A71
+Showman A. P., Polvani L. M., 2010, Geophys. Res. Lett., 37, L18811
+Skrutskie M. F., et al., 2006, AJ, 131, 1163
+Smalley B., et al., 2012, A&A, 547, A61
+Snellen I. A. G., de Kok R. J., de Mooĳ E. J. W., Albrecht S., 2010, Nature,
+465, 1049
+Sohl L. E., et al., 2024, PSJ, 5, 175
+Southworth J., 2011, MNRAS, 417, 2166
+Southworth J., 2012, MNRAS, 426, 1291
+Southworth J., et al., 2012, MNRAS, 426, 1338
+Southworth J., et al., 2013, MNRAS, 434, 1300
+Sozzetti A., et al., 2015, A&A, 575, L15
+Spalding C., Batygin K., 2015, ApJ, 811, 82
+Spalding C., Winn J. N., 2022, ApJ, 927, 22
+Speagle J. S., 2020, MNRAS, 493, 3132
+Tabernero H. M., et al., 2022, MNRAS, 515, 1247
+Tashkun S. A., Perevalov V. I., 2011, J. Quant. Spectrosc. Radiative Transfer,
+112, 1403
+Temple L. Y., et al., 2019, MNRAS, 490, 2467
+Triaud A. H. M. J., et al., 2010, A&A, 524, A25
+Tsai S.-M., Lyons J. R., Grosheintz L., Rimmer P. B., Kitzmann D., Heng K.,
+2017, ApJS, 228, 20
+Tsai S.-M., Malik M., Kitzmann D., Lyons J. R., Fateev A., Lee E., Heng K.,
+2021, ApJ, 923, 264
+Tsai S.-M., et al., 2023, Nature, 617, 483
+Vögler A., 2003, PhD thesis, Georg August University of Gottingen, Germany
+Vögler A., Shelyag S., Schüssler M., Cattaneo F., Emonet T., Linde T., 2005,
+A&A, 429, 335
+Wakeford H. R., et al., 2018, AJ, 155, 29
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,
+Leininger T., 2019, ApJ, 887, L20
+West R. G., et al., 2009, AJ, 137, 4834
+Wu Y., Murray N., 2003, ApJ, 589, 605
+Xue Q., Bean J. L., Zhang M., Welbanks L., Lunine J., August P., 2024, ApJ,
+963, L5
+Zamyatina M., et al., 2024, Monthly Notices of the Royal Astronomical
+Society, 529, 1776
+Zhang M., Chachan Y., Kempton E. M. R., Knutson H. A., 2019, PASP, 131,
+034501
+Zhang M., Chachan Y., Kempton E. M. R., Knutson H. A., Chang W. H.,
+2020, ApJ, 899, 27
+Zink J. K., Howard A. W., 2023, ApJ, 956, L29
+
+APPENDIX A: POSTERIORS FOR CLOUDY MODELS
+This appendix includes the retrieved log 𝑍 and C/O posteriors when
+including a grey cloud deck at 1 mbar.
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+RASTI 000, 1–12 (2024)
+
+13
+
+BOWIE-ALIGN: the survey
+
+3X solar
+4: ±0.208
+8: ±0.170
+16: ±0.143
+
+Probability density
+
+0.3
+
+0.2
+
+0.1
+
+0.1
+
+0.0
+
+0.0
+
+0.0
+
+0.5
+
+1.0
+
+log(Z)
+
+1.5
+
+4: ±0.102
+8: ±0.094
+16: ±0.085
+
+0.3
+0.2
+
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+
+1.2
+
+1.3
+
+1.4
+
+1.5
+
+log(Z)
+
+1.6
+
+1.7
+
+1.8
+
+4: ±0.032
+8: ±0.031
+16: ±0.030
+
+0.3
+0.2
+0.1
+
+0.1
+0.0
+
+4: ±0.066
+8: ±0.061
+16: ±0.053
+
+0.3
+
+0.2
+
+0.5
+
+30X solar
+
+0.4
+
+0.5
+
+0.0
+
+0.5
+
+1.0
+
+log(Z)
+
+1.5
+
+0.0
+0.5
+
+±0.069
+±0.057
+±0.048
+±0.041
+±0.037
+±0.034
+
+0.4
+0.3
+0.2
+
+1.2
+
+1.3
+
+1.4
+
+1.5
+
+log(Z)
+
+1.6
+
+1.7
+
+1.8
+
+±0.032
+±0.029
+±0.026
+±0.017
+±0.016
+±0.016
+
+0.1
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+C/O
+
+0.4
+
+0.5
+
+0.6
+
+0.0
+
+0.05 0.10 0.15 0.20 0.25 0.30 0.35
+
+C/O
+
+Figure A1. The retrieved log 𝑍 and C/O posteriors from the model atmospheres with log 𝑍 and C/O set by the fiducial disc model (scenario 1), with the addition
+of a grey cloud deck at 1 mbar. See Figure 5 for a description of the axes.
+
+RASTI 000, 1–12 (2024)
+
+14
+
+J. Kirk et al.
+
+3X solar
+
+30X solar
+
+4: ±0.146
+8: ±0.133
+16: ±0.113
+
+0.3
+
+0.4
+0.3
+
+Probability density
+
+0.2
+
+0.2
+
+0.1
+
+0.1
+
+0.0
+
+0.0
+
+0.2 0.0
+
+0.2
+
+0.4
+
+0.6
+
+log(Z)
+
+0.8
+
+0.3
+
+1.0
+
+1.2
+
+4: ±0.081
+8: ±0.076
+16: ±0.071
+
+0.2
+
+0.3
+
+1.4
+
+1.5
+
+1.6
+
+1.7
+
+1.5
+
+1.6
+
+1.7
+
+log(Z)
+
+4: ±0.033
+8: ±0.031
+16: ±0.029
+
+0.1
+0.2 0.0
+
+0.2
+
+0.4
+
+0.6
+
+log(Z)
+
+0.8
+
+0.6
+
+1.0
+
+1.2
+
+±0.065
+±0.057
+±0.049
+±0.038
+±0.035
+±0.032
+
+0.4
+0.2
+0.0
+
+0.4
+
+1.3
+
+0.2
+
+0.1
+0.0
+
+4: ±0.045
+8: ±0.042
+16: ±0.034
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+C/O
+
+0.9
+
+1.0
+
+1.1
+
+0.0
+
+1.3
+
+1.4
+
+log(Z)
+
+±0.059
+±0.046
+±0.039
+±0.036
+±0.033
+±0.030
+
+0.4
+0.3
+0.2
+0.1
+0.0
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+C/O
+
+0.9
+
+1.0
+
+1.1
+
+Figure A2. The retrieved log 𝑍 and C/O posteriors from the model atmospheres with log 𝑍 and C/O set by the silicate rainout disc model (scenario 2), with the
+addition of a grey cloud deck at 1 mbar. See Figure 5 for a description of the axes.
+
+RASTI 000, 1–12 (2024)
+
+

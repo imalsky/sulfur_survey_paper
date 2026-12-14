@@ -1,0 +1,3423 @@
+MNRAS 000, 1–20 (2023)
+
+Preprint 19 December 2023
+
+Compiled using MNRAS LATEX style file v3.0
+
+arXiv:2310.14950v2 [astro-ph.EP] 18 Dec 2023
+
+Near-Infrared Transmission Spectroscopy of HAT-P-18 b with NIRISS:
+Disentangling Planetary and Stellar Features in the Era of JWST
+Marylou Fournier-Tondreau 1★ , Ryan J. MacDonald 2 †, Michael Radica 1 , David Lafrenière 1 , Luis
+Welbanks 3 ‡, Caroline Piaulet 1 , Louis-Philippe Coulombe 1 , Romain Allart 1 §, Kim Morel 1 ,
+Étienne Artigau 1,4 , Loïc Albert 1 , Olivia Lim 1 , René Doyon 1 , Björn Benneke 1 , Jason F. Rowe 5 ,
+Antoine Darveau-Bernier 1 , Nicolas B. Cowan 6,7 , Nikole K. Lewis 8 , Neil James Cook 1 , Laura
+Flagg 8 , Frédéric Genest 1 , Stefan Pelletier 1 , Doug Johnstone 9,10 , Lisa Dang 1 ¶, Lisa Kaltenegger 8 ,
+Jake Taylor 1,11 , Jake D. Turner 8 ∥
+1 Institut Trottier de recherche sur les exoplanètes and Département de Physique, Université de Montréal, 1375 Avenue Thérèse-Lavoie-Roux,
+
+Montréal, QC, H2V 0B3, Canada
+2 Department of Astronomy, University of Michigan, 1085 S. University Ave., Ann Arbor, MI, 48109, USA
+3 School of Earth and Space Exploration, Arizona State University, 781 Terrace Mall, Tempe, AZ, 85287, USA
+4 Observatoire du Mont-Mégantic, Université de Montréal, Montréal, QC, H3C 3J7, Canada
+5 Department of Physics & Astronomy, Bishop’s University, Sherbrooke, QC, J1M 1Z7, Canada
+6 Department of Physics, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+7 Department of Earth and Planetary Sciences, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+8 Carl Sagan Institute and Department of Astronomy, Cornell University, Ithaca, NY, 14853, USA
+9 Department of Physics and Astronomy, University of Victoria, Victoria, BC, V8P 5C2, Canada
+10 NRC Herzberg Astronomy and Astrophysics, 5071 West Saanich Rd, Victoria, BC, V9E 2E7, Canada
+11 Department of Physics, University of Oxford, Parks Rd, Oxford, OX1 3PU, UK
+
+Accepted 2023 November 26. Received 2023 November 01; in original form 2023 July 26
+
+ABSTRACT
+
+The JWST Early Release Observations (ERO) included a NIRISS/SOSS (0.6–2.8 𝜇m) transit of the ∼ 850 K Saturn-mass
+exoplanet HAT-P-18 b. Initial analysis of these data reported detections of water, escaping helium, and haze. However, active
+K dwarfs like HAT-P-18 possess surface heterogeneities — starspots and faculae — that can complicate the interpretation of
+transmission spectra, and indeed, a spot-crossing event is present in HAT-P-18 b’s NIRISS/SOSS light curves. Here, we present
+an extensive reanalysis and interpretation of the JWST ERO transmission spectrum of HAT-P-18 b, as well as HST/WFC3
+and Spitzer/IRAC transit observations. We detect H2 O (12.5 𝜎), CO2 (7.3 𝜎), a cloud deck (7.4 𝜎), and unocculted starspots
+(5.8 𝜎), alongside hints of Na (2.7 𝜎). We do not detect the previously reported CH4 (log CH4 < -6 to 2 𝜎). We obtain excellent
+agreement between three independent retrieval codes, which find a sub-solar H2 O abundance (log H2 O ≈ −4.4 ± 0.3). However,
+the inferred CO2 abundance (log CO2 ≈ −4.8 ± 0.4) is significantly super-solar and requires further investigation into its origin.
+We also introduce new stellar heterogeneity considerations by fitting for the active regions’ surface gravities — a proxy for the
+effects of magnetic pressure. Finally, we compare our JWST inferences to those from HST/WFC3 and Spitzer/IRAC. Our results
+highlight the exceptional promise of simultaneous planetary atmosphere and stellar heterogeneity constraints in the era of JWST
+and demonstrate that JWST transmission spectra may warrant more complex treatments of the transit light source effect.
+Key words: planets and satellites: atmospheres – planets and satellites: gaseous planets – planets and satellites: individual:
+HAT-P-18 b – stars: starspots – methods: data analysis – techniques: spectroscopic
+
+1 INTRODUCTION
+
+★ E-mail: marylou.fournier.tondreau@umontreal.ca
+
+† NHFP Sagan Fellow
+‡ NHFP Sagan Fellow
+§ Trottier Postdoctoral Fellow
+¶ Banting Postdoctoral Fellow
+∥ NHFP Sagan Fellow
+© 2023 The Authors
+
+In the works for over two decades, the James Webb Space Telescope (JWST) is finally operational. Astronomers can now count on
+space instruments with modes designed to study exoplanetary atmospheres. Transmission spectroscopy is a commonly used method to
+reveal the composition and structure of an atmosphere and, therefore, to enable inferences about a planet’s formation and evolution
+history. During a transit, part of the starlight is blocked by the planet,
+
+2
+
+Marylou Fournier-Tondreau et al.
+
+whereas some light passes through the planetary atmosphere and can
+introduce measurable absorption features (Seager & Sasselov 2000;
+Brown 2001). The resulting transmission spectrum can reveal key information regarding the abundance of molecular and atomic species
+and the presence of clouds and hazes (e.g., Charbonneau et al. 2002;
+Tinetti et al. 2007; Wakeford & Sing 2015; Sing et al. 2016).
+Astronomers have faced many challenges when conducting atmospheric studies with the Hubble (HST) and Spitzer Space Telescopes
+since neither observatory was designed for exoplanet observations.
+Numerous technical difficulties, instrument systematics, as well as
+narrow wavelength range and spectral resolution, have limited atmospheric inferences. For example, observations with the Wide Field
+Camera 3 (WFC3) instrument aboard HST are complicated by systematic trends, such as “HST breathing” effects, visit-long slopes,
+and the “ramp” effect (Wakeford et al. 2016). Nevertheless, the efforts and ingenuity of scientists have led to astonishing discoveries,
+such as the detection of several chemical species, including water
+vapour on hot Jupiters (e.g., Tinetti et al. 2007; Tsiaras et al. 2018)
+and even on a sub-Neptune (e.g., Benneke et al. 2019b), the inference of clouds and hazes in several gas giants (e.g., Wakeford & Sing
+2015; Sing et al. 2016), and the observation of atmospheric escape
+on hot Neptune-like exoplanets (e.g., Ehrenreich et al. 2015; Spake
+et al. 2018).
+HAT-P-18 b was discovered in 2010 by Hartman et al. (2011)
+using the Hungarian-made Automated Telescope Network. It is of
+approximately Saturn mass (𝑀 = 0.197 𝑀 J ), but with an inflated
+radius (𝑅 = 0.995 𝑅 J ), due to its higher temperature (𝑇 eq = 852 K)
+relative to the Solar System giants, which is a consequence of the
+planet’s comparatively short orbital period (𝑃 = 5.5 days). Groundand space-based transmission spectroscopy has been performed on
+this target. Kirk et al. (2017) suggested a high-altitude haze consistent with the detection of Rayleigh scattering and the absence
+of the sodium absorption feature using the Auxiliary-port CAMera (ACAM) instrument on the William Herschel Telescope (WHT).
+Tsiaras et al. (2018) detected the presence of water vapour and a grey,
+opaque cloud deck in HAT-P-18 b’s atmosphere using HST/WFC3,
+reporting a water abundance of log H2 O = −2.63 ± 1.18 and a cloudtop pressure of log 𝑃cloud [Pa] = 2.82 ± 0.91. Fu et al. (2022) presented an analysis of the transit observed in the Single Object Slitless
+Spectroscopy (SOSS) mode (Albert et al. 2023) of the Near Infrared
+Imager and Slitless Spectrometer (NIRISS) instrument (Doyon et al.
+2023) on board the JWST and detected water (with an abundance
+of log H2 O = −3.03+0.31
+), hints of methane (Δ log 𝑍 = 3.79, or a
+−0.25
+3.2 𝜎 confidence), as well as excess helium absorption and tail in an
+otherwise very hazy atmosphere.
+HAT-P-18 is an active K dwarf with an effective temperature of
+4803 K and a slightly super-solar metallicity ([Fe/H] = 0.10 ± 0.08;
+Hartman et al. 2011). Stellar active regions, such as starspots and
+faculae, can introduce spectral features in transmission spectra that
+overlap those of exoplanetary atmospheres. Occulted active regions
+were often masked when fitting transit models to spectroscopic light
+curves; however, the impact of the occulted spot on the transmission
+spectrum is still present despite that (e.g., Oshagh et al. 2014; Bixel
+et al. 2019). This can also lead to a biased transmission spectrum
+by impacting not only the transit depth but possibly the mid-transit
+time, the scaled semi-major axis, and the impact parameter (e.g.,
+Barros et al. 2013; Alexoudi et al. 2020). Recent studies have moved
+towards joint inferences of transit and active region properties (e.g.,
+Bixel et al. 2019; Espinoza et al. 2019a). The NASA Study Analysis
+Group on the effect of stellar contamination on space-based transmission spectroscopy (SAG 21) of the Exoplanet Exploration Program
+Analysis Group (ExoPAG) recommends performing these joint inMNRAS 000, 1–20 (2023)
+
+ferences with future observations instead of masking active region
+occultations (Rackham et al. 2023).
+Unocculted stellar active regions have long been recognized as
+a significant obstacle to exoplanet transmission spectroscopy. Early
+HST studies recognized that unocculted cool starspots can cause
+strong transit depth slopes towards short visible wavelengths (e.g.,
+Pont et al. 2007, 2013; McCullough et al. 2014). Similarly, unocculted hot faculae can imprint a negative slope in transmission spectra
+(e.g., Rackham et al. 2018; Kirk et al. 2021). The physical origin of
+this ‘stellar contamination’ is a mismatch between the intensity of the
+stellar surface sampled by the planet during transit and the average
+spectrum of the star (including the photosphere, starspots, and faculae). Since the contrast ratio between the spectra of stellar regions at
+different temperatures increases as shorter wavelengths, this ‘transit
+light source effect’ (TLSE; Rackham et al. 2018; Barclay et al. 2021)
+is wavelength-dependent and more significant at visible wavelengths.
+The most common approach to deal with the TLSE in early studies
+was to correct the transmission spectrum based on activity monitoring or occulted starspot properties (e.g., Pont et al. 2008; Berta
+et al. 2011; Sing et al. 2011). Barstow et al. (2015) demonstrated that
+not accounting for starspots when modelling transmission spectra of
+giant planets can bias retrieved molecular abundances, while (Rackham et al. 2018) further showed that the TLSE can dominate over
+absorption features for terrestrial planets. Moran & Stevenson et al.
+2023 provide a recent example of this prediction, finding degenerate
+interpretations between unocculted starspots and atmospheric H2 O
+for JWST observation of a terrestrial exoplanet.
+Recent years have seen a renewed focus on incorporating unocculted stellar regions into atmospheric retrieval codes, allowing simultaneous inferences of stellar and atmospheric properties. Pinhas
+et al. (2018) developed a transmission spectrum retrieval framework
+to jointly fit a single population of unocculted stellar heterogeneities
+and a planetary atmosphere. Subsequent retrieval studies have explored the fidelity of TLSE retrieval assumptions (e.g., Iyer & Line
+2020; Thompson et al. 2023; Rackham & de Wit 2023) and applied
+these joint retrievals to interpret observations from HST and Spitzer
+(e.g., Bruno et al. 2020; Rathcke et al. 2021), ground-based telescopes (e.g., Bixel et al. 2019; Jiang et al. 2021; Kirk et al. 2021),
+and JWST (Moran & Stevenson et al. 2023). However, the SAG 21
+report (Rackham et al. 2023) notes that there is considerable scope
+to improve the realism and complexity of retrieval prescriptions for
+unocculted stellar active regions.
+In this work, we aim to disentangle stellar and planetary atmosphere signals by including stellar heterogeneities in transit fits and
+atmospheric retrievals. We present and compare two independent atmospheric reanalyses of HAT-P-18 b, one using JWST NIRISS/SOSS
+Early Release Observations (ERO) transit observation and another
+combining transit observations from HST/WFC3 and the Infrared Array Camera (IRAC) of Spitzer. We describe the observations and data
+reduction approach in Section 2 and detail our JWST NIRISS/SOSS
+light curve fitting and occulted starspot analysis in Section 3. Section 4 describes our joint stellar heterogeneity and atmospheric retrieval method and presents results from three independent retrieval
+codes. We summarize and discuss our results in Section 5 and conclude in Section 6.
+
+2 OBSERVATIONS & DATA REDUCTION
+The scientific legacy of HST and Spitzer is considerable, particularly
+for exoplanet studies; JWST will, in many ways, build on this legacy.
+In this work, we present transit observations with JWST and its pre-
+
+HAT-P-18 b with JWST NIRISS/SOSS
+Table 1. Parameters of the HAT-P-18 planetary system used in this analysis
+Parameters
+
+HAT-P-18
+
+Units
+
+K2V
+0.749 ± 0.037
+0.770 ± 0.031
+0.10 ± 0.08
+4.57 ± 0.04
+4803 ± 80
+
+R⊙
+M⊙
+[Fe/H]
+log10 cm/s2
+K
+
+Stellar parameters
+Spectral type
+Stellar radius
+Stellar mass
+Metallicity
+Stellar surface gravity
+Effective temperature
+
+Planetary and transit parameters
+Planet radius
+Planet mass
+Orbital period
+Eccentricity
+Argument of periastron
+Impact parameter
+Scaled semi-major axis
+Transit duration
+Scaled planet radius
+Equilibrium temperature
+
+0.995 ± 0.052
+0.197 ± 0.013
+5.508023 ± 0.000006
+0.084 ± 0.048
+120.0 ± 56.0
+0.324+0.055
+−0.078
+16.04 ± 0.75
+0.1131 ± 0.0009
+0.1365 ± 0.0015
+852 ± 28
+
+3
+
+and discard from our analysis the first orbit as well as the first two
+measurements in each subsequent orbit. This leaves one orbit on
+either side of the transit and two orbits corresponding to the transit
+itself, including significant portions of the ingress and egress. These
+HST transits were previously published by Tsiaras et al. (2018).
+Transit observations with Spitzer come from two visits in 2013
+using the IRAC instrument in the 3.6 and 4.5 𝜇m channels (PI: JeanMichel Désert; Desert et al. 2012). The data were obtained from the
+Spitzer Heritage Archive.
+2.2 Data Reduction
+
+RJ
+MJ
+day
+deg
+
+day
+K
+
+Note: Parameters from Hartman et al. 2011
+
+decessors, HST and Spitzer, to show the potential of NIRISS/SOSS to
+characterize exoplanetary atmospheres and to cope with challenges
+such as stellar contamination.
+2.1 Observations
+2.1.1 JWST NIRISS/SOSS
+HAT-P-18 b was observed in transit using the SOSS mode of the
+NIRISS instrument (Albert et al. 2023; Doyon et al. 2023) on board
+JWST as part of the ERO program (PI: Klaus M. Pontoppidan; Pontoppidan et al. 2022). The time series observation (TSO) started on
+June 13th , 2022, at 04:36:50.861 UTC and lasted 7.15 hours, which
+covered the 2.7 hours transit as well as some baseline before and after
+the transit. The GR700XD grism and the CLEAR filter were used,
+along with the SUBSTRIP256 subarray, which captures both diffraction orders 1 and 2. There are 469 integrations, each consisting of
+9 groups and lasting 54.94 seconds. In addition, a second exposure
+with the GR700XD grism and F277W filter was taken directly after
+the end of the main CLEAR filter TSO. This exposure had the exact
+same readout parameters as the CLEAR exposure, except it consisted
+of only 11 integrations lasting 10.07 minutes. The TSO was previously published by Fu et al. (2022), the major findings of which are
+summarized in Section 1.
+
+2.1.2 HST/WFC3 + Spitzer/IRAC
+Transit observations of HAT-P-18 b were obtained using HST/WFC3
+with the G141 grism in the spatial scan mode. These come from two
+visits, consisting of five orbits each, made as part of the Cycle 23 HST
+General Observer campaign (PI: Drake Deming; Deming et al. 2015)
+in February 2016 and January 2017. These observations spanned the
+wavelength range from 1.1 to 1.7 𝜇m and were downloaded from
+the Mikulski Archive for Space Telescopes (MAST). The raw light
+curves show characteristic, non-linear systematics because of thermal
+effects induced by the telescope’s 96-minute orbit (Foster et al. 1995).
+This leads us to follow standard practice (e.g., Benneke et al. 2019b)
+
+2.2.1 JWST NIRISS/SOSS Data Reduction
+We reduced the NIRISS/SOSS TSO using the supreme-SPOON
+pipeline (Feinstein et al. 2023; Coulombe et al. 2023; Radica et al.
+2023; Lim et al. 2023), starting from the raw, uncalibrated files downloaded from the MAST archives. Some steps in the supreme-SPOON
+pipeline are handled by the official JWST pipeline. We follow a
+nearly identical procedure for the reduction as was presented in Feinstein et al. (2023) and Radica et al. (2023): we first process the
+TSO through supreme-SPOON Stage 1, which performs the detector
+level calibrations. This includes, in particular, the subtraction of the
+column-correlated 1/ 𝑓 noise, during which we ensure to properly
+mask several undispersed (zeroth order) as well as the sole dispersed
+(likely a second order, slightly above the target third order) contaminants of background field stars, and the ramp fitting to convert from
+3D “ramp” to 2D “slope” images.
+Stage 2 of supreme-SPOON performs further reductions on the
+slope-level products, including the background subtraction, for which
+we use the SOSS SUBSTRIP256 background model provided by the
+Space Telescope Science Institute (STScI)1 , and tracing of the target
+orders to define the extraction boxes as well as the stability of the
+target trace (changes in 𝑥 and/or 𝑦 position, changes in morphology,
+etc.) over the course of the TSO. For further details on these steps,
+please see Radica et al. (2023). We note, though, that using a constant
+scaling of the STScI background model, such as in Radica et al.
+(2023), did not perfectly remove the background step. We, therefore,
+separately scaled the STScI model blueward and redward of the step
+(e.g., Lim et al. 2023). We find values for the best-fitting background
+scaling to be 0.4384 and 0.4080 for pre- and post-jump, respectively.
+We extract the stellar spectra using the ATOCA algorithm (DarveauBernier et al. 2022) using a specprofile reference file created
+specifically for this observation using the APPLESOSS code (Radica
+et al. 2022). ATOCA explicitly takes into account the overlap between
+the first and second orders of the target spectrum on the detector during the extraction, though the expected dilution introduced from this
+overlap is predicted to be near-negligible for relative measurements
+such as exoplanet transmission spectroscopy (Darveau-Bernier et al.
+2022; Radica et al. 2022).
+We use the updated APPLESOSS v2.0.0 in this work. The initial version of APPLESOSS presented in Radica et al. (2022) used
+the WebbPSF package (Perrin et al. 2014) to simulate the extended
+wings of the SOSS PSF (Point Spread Function). However, due to
+concerns that the simulated PSFs underpredict the SOSS wings2 , we
+update the APPLESOSS framework to use the wings of order 1 profiles
+1
+
+https://jwst-docs.stsci.edu/jwst-calibration-pipeline-c
+aveats/jwst-time-series-observations-pipeline-caveats/nir
+iss-time-series-observations-pipeline-caveats#NIRISSTimeS
+eriesObservationsPipelineCaveats-SOSSskybackground
+2 JWST Technical Report JWST-STScI-008270
+MNRAS 000, 1–20 (2023)
+
+4
+
+Marylou Fournier-Tondreau et al.
+250
+
+25000
+22500
+20000
+17500
+15000
+12500
+10000
+7500
+
+(A)
+
+Counts (DN)
+
+200
+150
+100
+50
+0
+250
+
+(B)
+
+600
+
+Counts (DN)
+
+200
+
+700
+
+500
+
+150
+
+400
+
+100
+
+300
+200
+
+50
+
+100
+0
+
+(C)
+
+200
+
+40
+20
+
+150
+
+0
+
+100
+
+Counts (DN)
+
+Spatial Pixel
+
+0
+250
+
+20
+
+50
+
+40
+
+0
+250
+
+5
+
+(D)
+
+200
+
+4
+
+150
+100
+
+Counts (DN/s)
+
+50
+
+3
+
+0
+250
+
+(E)
+
+200
+
+2
+
+150
+1
+
+100
+50
+0
+
+0
+
+250
+
+500
+
+750
+
+1000
+
+Spectral Pixel
+
+1250
+
+1500
+
+1750
+
+2000
+
+0
+
+Figure 1. Data products at different stages of the reduction process. (A): A raw, uncalibrated data frame in data numbers (DN). (B): Data frame after superbias
+subtraction and reference pixel correction. (C): 1/ 𝑓 noise. (D): After ramp fitting and flat field correction. (E): Final calibrated data product after background
+subtraction and bad pixel correction.
+
+MNRAS 000, 1–20 (2023)
+
+HAT-P-18 b with JWST NIRISS/SOSS
+bluewards of ∼ 1.1 µm where there is no contribution from order 2
+on the detector. We note, however, that the transmission spectrum
+is unchanged whether simulated or empirical wings are used, as the
+strength of the self-dilution is significantly smaller than the transit
+depth precision. Finally, after the extraction, we clip any data points
+which deviate by more than 5 𝜎 from their neighbours in the time
+direction; < 2% of points are rejected in this way. We find no significant deviation in the target trace position with the positions included
+in the spectrace reference file3 , and we, therefore, use the default
+SOSS wavelength solution. A summary of the major reduction steps
+is shown in Figure 1.
+HAT-P-18 has a co-moving white dwarf companion separated by
+only ∼ 2.66′′ at a position angle of ∼ 186◦ , as revealed by GAIA
+astrometry (Mugrauer & Michel 2021)4 . Given the aperture position
+angle of the SOSS observation (252.09◦ ), the spectral trace of this
+companion is offset by (−9, +40) pixels relative to the trace of HATP-18, i.e., mostly out of the extraction aperture throughout order 1
+and for all wavelengths < 0.85 𝜇m at order 2. Combined with its
+measured contrast of 8 mag at 1.4 𝜇m (Mugrauer & Michel 2021),
+it has a negligible effect on the flux extracted for HAT-P-18. No
+particular action was thus taken to deal with it.
+
+2.2.2 HST/WFC3 + Spitzer/IRAC Data Reduction & Light Curve
+Fitting
+Following standard procedure for HST/WFC3 observations (e.g.,
+Deming et al. 2013; Benneke et al. 2019b), we perform the necessary data reduction and light curve fitting by using the modular
+Exoplanet Transit Eclipses and Phase curves (ExoTEP) framework
+(Benneke et al. 2017, 2019a), which employs the batman transit
+light curve model (Kreidberg 2015). Using a Markov chain Monte
+Carlo (MCMC) method with the emcee package (Foreman-Mackey
+et al. 2013), ExoTEP jointly fits the transit and systematics models for the two visits along with photometric noise parameters. We
+construct spectrophotometric light curves by spectrally binning at
+30 nm intervals (Kreidberg et al. 2014) the extracted flux for each
+visit. This binning was chosen because it offered the best trade-off
+between the number of data versus error bar size, as compared to
+10 and 60 nm bin widths. We follow Benneke et al. (2019b) for the
+procedure of the white and spectrophotometric light curve fits. The
+latter for both visits are shown in Figure B1, whereas the best-fitting
+values from the white light curve fit are quoted in Table A1. The
+resulting HST/WFC3 transmission spectrum is displayed in Figure
+3.
+We follow standard procedure for Spitzer/IRAC image processing
+(e.g., Benneke et al. 2019b). As was done for the HST data, we employ ExoTEP to reduce the data further and fit the Spitzer light curves.
+After correcting for the Spitzer-specific systematics, we obtain a final light curve for each of the two channels as displayed in Figure
+B2. We used 80-second bins for the time axis due to the relatively
+high cadence of the Spitzer data. Compared to the HST spectrophotometric light curves, we find that the scatter is higher, resulting in
+larger errors for the Spitzer data points in the combined transmission
+spectrum. We kept the transit depths from Spitzer/IRAC in the HST
+transmission spectrum in order to better constrain the atmospheric
+retrievals.
+
+5
+
+3 JWST NIRISS/SOSS LIGHT CURVE FITTING &
+OCCULTED STARSPOT ANALYSIS
+3.1 Light Curve Fitting with Spot-Crossing Masked
+For the SOSS data, we construct separate white light curves for
+orders 1 and 2 by summing the flux from all wavelengths in order
+1 (0.85–2.8 µm) and from 0.6–0.85 µm in order 2. We then fit a
+transit model to each white light curve using the juliet package
+(Espinoza et al. 2019b). We fix the orbital period to 5.508023 d,
+the eccentricity to 0.084, and the argument of periastron to 120◦
+(Hartman et al. 2011; all their values used in this paper are listed in
+Table 1), and put wide, uninformative priors on the time from midtransit, 𝑡0 , the impact parameter, 𝑏, the scaled orbital semi-major axis,
+𝑎/𝑅∗ , and the scaled planet radius, 𝑅 𝑝 /𝑅∗ . We fit two parameters
+of the quadratic limb darkening law following the parameterization
+of Kipping (2013), a scalar jitter term, 𝜎, which replaces the flux
+errors reported by the reduction pipeline, and finally, a term to fix
+the zero point of the transit baseline. Unlike previous SOSS TSOs
+(Feinstein et al. 2023; Radica et al. 2023), we find that no detrending
+is necessary, as the white light curves for both orders are best fit by a
+transit model with no additional systematics models: Δ log 𝑍 = 26.1,
+or a >5 𝜎 preference by the Benneke & Seager (2013) scale.
+There is a spot-crossing event clearly visible just after the time
+from mid-transit. Here we do not include a model of this occulted
+starspot and instead mask the integrations associated with the spotcrossing (integrations 240 – 270). Therefore, we fit eight parameters
+for each order. The reduced Chi-squared statistic for the fits is 𝜒𝜈2 =
+1.08 for order 1 and 1.06 for order 2. The best-fitting transit models
+for orders 1 and 2 are overplotted in Figure 2.
+We then proceed to fit the spectrophotometric light curves at the
+pixel level — that is, we fit one light curve per pixel column on the
+detector. This results in 2038 light curves for order 1 and 567 for order
+2. For these fits, we fix the orbital parameters and the transit baseline’s
+zero point to their best-fitting values from the order 1 white light curve
+fit because of the better signal-to-noise (S/N). We leave only the
+scaled planet radius, limb-darkening parameters, and jitter term free.
+We put Gaussian priors on the limb-darkening parameters based on
+calculations from the ExoTiC-LD package (Wakeford & Grant 2022)
+using the 3D stagger grid (Magic et al. 2015). The widths of the
+Gaussian priors are set to 0.1 (e.g., Pontoppidan et al. 2022; Espinoza
+et al. 2022). We tested larger widths of 0.2 following Patel & Espinoza
+(2022) and the retrieved transmission spectrum is consistent within
+less than 1 𝜎 5 . We also experimented with freely fitting the limb
+darkening coefficients and found that this results in a slight (∼20 ppm)
+offset to the spectrum while preserving the relative amplitudes of the
+spectral features. We again mask the integrations associated with
+the spot-crossing in each fit. The resulting transmission spectrum is
+displayed in Figure 3.
+Although we do not directly use the F277W exposure for science
+purposes in this study, as in Radica et al. (2023), it is useful to
+pinpoint undispersed (order 0) contaminants of field stars. Several
+bright contaminants are clearly visible in the F277W data frame,
+many of which are also readily visible in the CLEAR frame. However,
+unlike in Radica et al. (2023), we are unable to post-process our
+transmission spectrum to correct for the diluting effects of field star
+contamination. The contaminants are too bright preventing good
+reconstruction of the target trace. Moreover, as pointed out by Fu
+
+3
+
+spectrace reference file jwst_niriss_spectrace_0023.fits was
+used in this work.
+4 This companion was also previously reported as a candidate by Ginski et al.
+(2016) based on lucky imaging.
+
+5
+
+We also tested a retrieval on that transmission spectrum, and all retrieved
+parameters are consistent within 1 𝜎 to those retrieved with the main transmission spectrum (see Section 4).
+MNRAS 000, 1–20 (2023)
+
+6
+
+Marylou Fournier-Tondreau et al.
+
+et al. (2022), one contaminant is time-varying. We, therefore, mask
+the affected regions of the transmission spectrum as was done in
+Feinstein et al. (2023) and Fu et al. (2022). The wavelength regions
+masked in this way are as follows: 0.714 – 0.724 µm and 0.841 –
+0.85 µm in order 2, and 0.853 – 0.870 µm, 1.048 – 1.061 µm, 1.366
+– 1.384 µm, and 1.972 – 2.011 µm in order 1. A frame of the F277W
+exposure, highlighting the masked regions is shown in Figure B3.
+We also produce a transmission spectrum using an independent
+reduction pipeline, NAMELESS (Feinstein et al. 2023; Coulombe et al.
+2023; Radica et al. 2023), as shown in Figure A1, to verify the selfconsistency of our results (see Appendix A). The best-fitting transit
+parameters from NIRISS/SOSS white light curve fits are shown in
+Table A1.
+3.2 Occulted Starspot Method
+We also perform a second light curve fit, enabling a joint inference
+of the starspot and planet properties to model the spot and study its
+impact on the transmission spectrum. To this end, we first compute a
+single broadband light curve by summing the flux from wavelengths
+0.65–0.85 𝜇m of order 2 together with wavelengths 0.85–1.5 𝜇m of
+order 1. We exclude wavelengths bluewards of 0.65 𝜇m to maximize
+the S/N and wavelengths redwards of 1.5 𝜇m because the effect of
+spot crossings is stronger at shorter wavelengths where the spot contrast with respect to the stellar photosphere is larger. We fit a transit
+model with a spot-crossing event using spotrod (Béky et al. 2014),
+which we have implemented into the juliet package (Espinoza
+et al. 2019b). We fix the period, the eccentricity and the argument of
+periastron to the Hartman et al. (2011) values and fit the mid-transit
+time, the impact parameter, the scaled semi-major axis, the scaled
+planet radius, the two parameters of the quadratic limb darkening
+law, and the jitter term with wide, uninformative priors. We also fit
+the zero point of the transit baseline, though the best-fitting value is
+again very close to zero. We fit four additional parameters to model
+the starspot: the 𝑥- and 𝑦-positions of the spot, its radius, and its spotto-stellar flux contrast. The positions and the radius of the spot are in
+stellar radii units. The centre of the star is at (0, 0). We use uniform
+priors ranging from 0 to 1. We employ dynesty (Speagle 2020)
+to sample the parameter space with 5000 live points. The reduced
+Chi-squared statistic for the fit with the highest likelihood is 𝜒𝜈 =
+1.08. There is strong evidence (Δ log 𝑍 = 95.7, or a > 5 𝜎 preference)
+for a transit model with an occulted spot. The best-fitting parameters
+for the broadband light curve fit with the spot-crossing modelled are
+displayed in Table A1. The choice of wavelength range (0.65-1.5
+𝜇m) results in best-fitting values that are more precise and overall
+consistent at 1 𝜎 to the best-fitting values with the entire wavelength
+ranges of order 1 and 2. We note that the 𝑦-position of the spot is
+not well constrained, as shown in the corner plot in Figure B4, so
+we use the set of parameters with the highest likelihood instead of
+the medians of the posteriors from the broadband light curve fit, to
+ensure that the parameters are self-consistent. This best-fitting transit
+model is overplotted in the top panel of Figure 4, and a cartoon of
+the spot-crossing event is shown in the bottom panel.
+We then fit the spectrophotometric light curves at a resolving power
+of 𝑅 = 100, fixing the orbital parameters (𝑇0 , 𝑏, 𝑎/𝑅* ), as well as the
+spot positions and radius from the above broadband light curve fit.
+We fit the scaled planet radius, the limb-darkening parameters, the
+spot contrast and the jitter coefficient with the priors described above.
+The spectrophotometric light curves for 14 bins with their best-fitting
+transit models are shown in Figure 5 for the highest likelihood model.
+The spot contrast is correlated with the 𝑦-position (see Figure B4)
+because there is a degeneracy between the radius and the contrast of
+MNRAS 000, 1–20 (2023)
+
+the spot given the strong correlation between the spot temperature and
+filling factor6 (Bruno et al. 2022). To capture the uncertainties coming
+from the degeneracies in the spot 𝑦-position, size and contrast, we
+repeat the fit of the spectrophotometric light curves 50 times by fixing
+the same parameters (𝑇0 , 𝑏, 𝑎/𝑅* , spot positions and radius) to 50
+random sets taken from the posterior samples of the broadband light
+curve fit. We draw the 50 sets from the 68 % of the weighted samples
+with the highest likelihoods.
+We next constrain the temperature of the occulted spot by fitting
+PHOENIX stellar atmosphere model spectra (Husser et al. 2013)
+to the spot contrast spectrum resulting from the spectrophotometric
+light curves fits. Starspots’ spectra are thought to be represented by
+stellar models with lower temperatures and 0.5–1 dex lower log 𝑔
+than the host star. The increased magnetic pressure in active features
+decreases the gas pressure (Solanki 2003; Bruno et al. 2022), which
+is akin to a stellar model with a lower surface gravity. In fitting for
+the spot temperature, we thus also left the spot surface gravity to
+vary as a free parameter. For the spot, we use stellar model spectra
+with temperatures from 4000 to 5000 K, logarithmic surface gravities
+from 1 to 5 dex and a fixed metallicity of 0.1 from Hartman et al.
+(2011). We interpolated these spectra in temperature and log 𝑔 as
+needed during the fitting process. For the star, we use a stellar model
+spectrum with the temperature, log 𝑔 and metallicity fixed to the
+corresponding values from Hartman et al. (2011). The model spot
+contrast spectrum is then simply the ratio of the model spot spectrum
+to the model star spectrum. We fit the temperature of the spot and
+the log 𝑔 with wide, uninformative priors using the emcee MCMC
+package (Foreman-Mackey et al. 2013).
+3.3 Inferred Occulted Starspot Properties on HAT-P-18
+From the aforementioned process, we obtained 51 starspot contrast
+spectra from the 51 spectrophotometric fits performed: one from
+the highest likelihood values and 50 with random draws from the
+broadband light curve fit. Each model has its own set of parameters
+(i.e., 𝑇0 , 𝑏, 𝑎/𝑅* , spot positions and radius). The resulting density of
+spot contrast spectra is shown in Fig. 6. By inspecting the individual
+contrast spectra, we see that 28 of the 50 random fitting models
+(56 %) have a retrieved contrast spectrum within 1 𝜎 of the one
+retrieved with the highest likelihood set of parameters. We lump
+these solutions together as the “most likely” one (blue model in
+Figure 6). The mean and standard deviation of the spot 𝑥- and 𝑦position, radius, temperature, and the model log 𝑔 are given in Table
+2 for this group of solutions. This corresponds to a spot radius of
+0.116 ± 0.014 stellar radii, a temperature Δ𝑇 = -93 ± 15 K colder
+than the star (or T spot = 4710 ± 15 K) and a lower log 𝑔 by 1.16 ±
+0.19 dex. The retrieved log 𝑔 for the starspot model is consistent with
+Bruno et al. (2022) expectation.
+Among the remaining contrast spectra, those not within 1 𝜎 of the
+one with the highest likelihood, we can identify three other broad
+families of solutions corresponding to a colder spot because of a
+smaller filling factor; see Table 2. The transmission spectra for these
+four families of solutions do not significantly change (they are consistent at the 1 𝜎 level) from the transmission spectrum obtained with
+the spot occultation features masked (as done in Section 3.1). This is
+expected for a spot of that size and temperature, as the TLSE from
+occulting such a spot results only in a small slope toward bluer wavelengths in the transmission spectrum, as shown in Figure B5. This
+
+6
+
+The filling factor corresponds to the fraction of the planetary disc occulting
+the active region.
+
+HAT-P-18 b with JWST NIRISS/SOSS
+
+7
+
+0.995
+0.990
+0.985
+
+2 = 1.08
+
+2 = 1.06
+
+0.980 = 140 ppm
+e = 1.03
+
+= 210 ppm
+e = 1.01
+
+Order 1
+
+500 RMS=144 ppm
+0
+500
+3
+2
+
+Order 2
+
+RMS=213 ppm
+1
+
+0
+
+1
+
+2
+
+3
+
+Time from Mid-Transit [hours]
+
+Counts
+
+Residuals
+[ppm]
+
+Relative Flux
+
+1.000
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+Time from Mid-Transit [hours]
+
+50
+0
+
+4
+
+2
+
+0
+
+2
+
+4
+
+Residuals/Scatter
+
+4
+
+2
+
+0
+
+2
+
+4
+
+Residuals/Scatter
+
+Figure 2. Top: NIRISS/SOSS white light curves for order 1 (left) and order 2 (right) with the best-fitting transit model overplotted in black. The integrations
+associated with the spot-crossing are shown in beige. The fit statistics are indicated for each order: 𝜒𝜈2 ; the reduced Chi-squared, 𝜎; the average error bar, and
+e; the error multiple to obtain a 𝜒𝜈2 equal to unity. Middle: Residuals to the transit fits. The RMS scatter in the residuals is indicated for each order. Bottom:
+Histogram of residuals.
+
+20000
+
+NIRISS/SOSS pixel
+NIRISS/SOSS R = 100
+
+19800
+
+HST/WFC3
+
+(Rp/R * )2 [ppm]
+
+19600
+19400
+19200
+19000
+18800
+18600
+18400
+0.6
+
+0.8
+
+1
+
+1.5
+
+Wavelength [ m]
+
+2
+
+2.5
+
+Figure 3. Transmission spectra of HAT-P-18 b; one with JWST NIRISS/SOSS at pixel resolution (faded grey) and binned to a resolving power of 𝑅 = 100 (blue)
+and another with HST/WFC3 (red). Note that no offset was applied to the HST spectrum.
+
+effect, estimated to be of the order of 10 to 20 ppm from Equation 4
+in Section 4, is smaller than our transit depth uncertainties.
+
+4 RETRIEVAL ANALYSIS
+
+We now present the inferences from our retrieval analysis of HAT-P18 b’s transmission spectrum with NIRISS/SOSS (from Section 3.1).
+Our retrievals jointly model the influence of the planetary atmosphere
+and unocculted stellar heterogeneities on the transmission spectrum
+MNRAS 000, 1–20 (2023)
+
+8
+
+Marylou Fournier-Tondreau et al.
+
+Table 2. Families of solutions for the occulted starspot
+Solutions
+
+Fraction
+of models
+
+x-position
+[R∗ ]
+
+y-position
+[R∗ ]
+
+size
+[R∗ ]
+
+ΔT
+[K]
+
+Δlog g
+[log10 cm/s2 ]
+
+Most likely
+
+0.56
+
+0.090 ± 0.005
+
+0.42 ± 0.05
+
+0.116 ± 0.014
+
+93 ± 15
+
+1.16 ± 0.19
+
+Colder spot
+Similar position
+
+0.18
+
+0.092 ± 0.003
+
+0.41 ± 0.07
+
+0.090 ± 0.004
+
+140 ± 20
+
+1.8 ± 0.2
+
+Higher position
+
+0.14
+
+0.088 ± 0.004
+
+0.53 ± 0.03
+
+0.125 ± 0.018
+
+180 ± 50
+
+2.1 ± 0.4
+
+Lower position
+
+0.12
+
+0.091 ± 0.005
+
+0.24 ± 0.05
+
+0.14 ± 0.03
+
+190 ± 80
+
+2.2 ± 0.6
+
+1556ppm
+
+2.360-2.384µm
+
+1255ppm
+
+2.114-2.135µm
+
+1025ppm
+
+1.856-1.875µm
+
+823ppm
+
+1.10 1.663-1.680µm
+
+685ppm
+
+1.490-1.505µm
+
+648ppm
+
+1.335-1.348µm
+
+590ppm
+
+1.15
+
+Relative Flux + Offset
+
+1.05
+
+Residuals + Offset
+
+2.634-2.661µm
+
+1.196-1.208µm
+1.071-1.082µm
+
+1.00
+
+0.959-0.969µm
+
+594ppm
+641ppm
+703ppm
+
+Order 1
+
+0.95
+
+0.90
+
+0.843-0.850µm
+
+1295ppm
+
+0.755-0.763µm
+
+862ppm
+
+0.670-0.677µm
+
+877ppm
+
+0.600-0.606µm
+
+2455ppm
+
+5.0
+
+2.5
+
+0.0
+
+Order 2
+2.5
+
+4
+
+2
+
+0
+
+2
+
+Time from Mid-Transit (hour) Time from Mid-Transit (hour)
+Figure 4. Modelling of the spot-crossing event. Top: NIRISS/SOSS broadband light curve (blue), along with the best-fitting model overplotted (black)
+and the fit statistics listed in the bottom left corner (𝜒𝜈2 ; the reduced Chisquared, 𝜎; the average error bar, and e; the error multiple needed to obtain a
+𝜒𝜈2 equal to unity). Middle: Residuals to the transit fit with the RMS scatter.
+Bottom: Physical representation of the maximum likelihood solution for the
+occulted starspot (black circle) on the star (yellow circle), along with the
+transit motion in black (dashed lines representing the transit chord) of the
+planet (orange circle).
+
+MNRAS 000, 1–20 (2023)
+
+Figure 5. JWST NIRISS/SOSS binned spectrophotometric light curves, along
+with the best-fitting transit models using spotrod (black). Left: Normalized
+spectrophotometric light curves at a resolving power of 𝑅 = 100. Right:
+Associated residuals from the light curve fit in each bin with the RMS scatter
+indicated.
+
+HAT-P-18 b with JWST NIRISS/SOSS
+2022)
+
+0.95
+
+Δ𝜆 = 𝛿𝜆, atm 𝜖 𝜆, het 𝜓𝜆, night
+
+Starspot Contrast
+
+1.00
+
+0.90
+0.85
+0.80
+Tspot = 93 K, log g = 1.16
+Tspot = 125 K, log g *
+Tspot = 140 K, log g = 1.8
+
+0.75
+0.6
+
+0.8
+
+1.0
+
+1.5
+
+2.0
+
+Wavelength [ m]
+
+2.5
+
+Figure 6. Density of contrast spectra from the 50 models fit, along with the
+most likely model in blue and a colder solution model in green (the one with
+a similar spot position). The model in red represents the best-fitting model to
+the highest likelihood contrast spectrum if we only fit the spot temperature,
+fixing the surface gravity to the stellar value. The Chi-squared statistic for this
+fit is 𝜒 2 = 193 instead of 𝜒 2 = 156 when the spot model’s surface gravity is
+also fit.
+
+4.1 A Joint Planetary Atmosphere and Stellar Contamination
+Retrieval Method
+The influence of active stellar regions on exoplanet transmission
+spectra — the transit light source effect (e.g., Rackham et al. 2018)
+— can be modelled simultaneously with the planetary atmosphere in
+retrievals. This has the advantage of yielding joint constraints on the
+planetary atmosphere and unocculted stellar heterogeneities while
+also propagating uncertainties from the star into the derived atmospheric constraints (see Rackham et al. 2023, for a review). Several
+retrieval studies have included prescriptions for unocculted starspots
+and/or faculae (e.g., Pinhas et al. 2018; Bixel et al. 2019; Iyer &
+Line 2020; Rathcke et al. 2021; Jiang et al. 2021; Rackham & de Wit
+2023; Thompson et al. 2023), with the most common being a threeparameter model that fits for the temperature and covering fraction
+of a single heterogeneity (Pinhas et al. 2018). While these treatments
+have generally sufficed for Hubble and ground-based data, the exceptional data quality and wavelength coverage of JWST motivates the
+consideration of more complex stellar contamination models.
+We investigate a range of unocculted stellar heterogeneity prescriptions during our HAT-P-18 b retrievals. Our goal is to determine
+the appropriate level of starspot and/or faculae model complexity
+required to interpret the JWST/NIRISS transmission spectrum of
+HAT-P-18 b while also informing future JWST retrieval studies of
+hot Jupiters. We begin by summarizing the equations underlying the
+transit light source effect.
+4.1.1 The Transit Light Source Effect
+The transmission spectrum of an exoplanet transiting a star with a
+heterogeneous stellar surface can be written as (MacDonald & Lewis
+
+(1)
+
+where Δ𝜆 is the observed transmission spectrum, 𝛿𝜆, atm is the
+transmission spectrum from the planetary atmosphere, 𝜖 𝜆, het is the
+wavelength-dependent “stellar contamination factor” from a heterogeneous stellar surface, and 𝜓𝜆, night accounts for thermal emission
+from the planetary nightside (we assume this final term negligibly deviates from unity for HAT-P-18 b). For a planetary atmosphere with
+properties varying only with altitude (the 1D assumption), 𝛿𝜆, atm is
+given by
+∫ 𝑅p, top
+2
+𝑅p,
+−
+2
+𝑏 𝑒 − 𝜏𝜆, slant (𝑏) 𝑑𝑏
+top
+0
+𝛿𝜆, atm =
+(2)
+𝑅∗2
+where 𝑅p, top is the planetary radius at the top of the modelled atmosphere, 𝑏 is the ray impact parameter, 𝑅∗ is the stellar radius,
+and 𝜏𝜆, slant is the slant optical depth. For a stellar surface with 𝑁het
+unocculted heterogeneous active regions (e.g., spots or faculae), the
+stellar contamination factor, 𝜖 𝜆, het , can be expressed as
+𝜖 𝜆, het =
+
+and thus yield simultaneous constraints. We conducted this analysis
+with three independent retrieval codes to ensure robust results.
+In what follows, we first describe our approach for joint retrievals of
+a planetary atmosphere and stellar contamination. We then describe
+the setup of our three retrieval codes before presenting our resulting
+constraints on HAT-P-18 b’s atmosphere and unocculted stellar active
+regions. Finally, we compare retrieval results from our HST + Spitzer
+transmission spectrum to those yielded from NIRISS/SOSS.
+
+9
+
+1−
+
+𝑁
+het
+∑︁
+𝑖=1
+
+1
+
+
+𝐼𝜆, het, 𝑖
+𝑓het, 𝑖 1 −
+𝐼𝜆, phot
+
+(3)
+
+
+where 𝑓het, 𝑖 is the fractional stellar disc coverage of the 𝑖 th heterogeneous region, with corresponding specific intensity 𝐼𝜆, het, 𝑖 ,
+while 𝐼𝜆, phot is the specific intensity of the stellar photosphere.
+Equation 3 demonstrates that the stellar contamination factor deviates from unity when a heterogeneity possesses a different intensity from the photosphere. In general, 𝐼𝜆, het, 𝑖 is shorthand for
+𝐼𝜆, het, 𝑖 ([Fe/H] 𝑖 , log 𝑔𝑖 , 𝑇𝑖 ), where [Fe/H] 𝑖 is the local metallicity
+of the heterogeneity, log 𝑔𝑖 is the local log surface gravity, and 𝑇𝑖 is
+the heterogeneity temperature.
+Most retrieval studies consider a single population of unocculted
+heterogeneities with a temperature different from that of the photosphere (but with the same metallicity and surface gravity). Given
+these assumptions, the stellar contamination factor is given by (e.g.,
+Rackham et al. 2018; Pinhas et al. 2018)
+𝜖𝜆, het =
+
+1
+
+𝐼𝜆, het (𝑇het )
+1 − 𝑓het 1 −
+𝐼𝜆, phot (𝑇phot )
+
+
+(4)
+
+where the three free parameters are the heterogeneity coverage fraction, 𝑓het , the heterogeneity temperature, 𝑇het , and the photosphere
+temperature, 𝑇phot .
+We also consider here a more general treatment of stellar contamination. Motivated by several strategic gaps identified in the NASA
+ExoPAG SAG 21 community report (Rackham et al. 2023), we also
+consider a two-heterogeneity model with the assumption of a common surface gravity relaxed. By defining these heterogeneities as
+starspots and faculae (𝑇spot < 𝑇phot < 𝑇fac ), we can write the stellar
+contamination factor as
+1
+𝜖𝜆, het =
+
+
+
+𝐼𝜆, spot (log 𝑔spot , 𝑇spot )
+1 − 𝑓spot 1 −
++
+𝐼𝜆, phot (log 𝑔phot , 𝑇phot )
+(5)
+
+
+𝐼𝜆, fac (log 𝑔fac , 𝑇fac )
+𝑓fac 1 −
+𝐼𝜆, phot (log 𝑔phot , 𝑇phot )
+The addition of a second heterogeneity population and separate surface gravities increases the number of free parameters for this stellar
+contamination model to eight.
+MNRAS 000, 1–20 (2023)
+
+10
+
+Marylou Fournier-Tondreau et al.
+
+4.1.2 Unocculted Stellar Heterogeneity Models for HAT-P-18 b
+We consider five treatments for unocculted stellar heterogeneities
+when retrieving HAT-P-18 b’s transmission spectrum:
+(i) No stellar contamination.
+(ii) One heterogeneity, defined by three free parameters: 𝑓het ,
+𝑇het , and 𝑇phot .
+(iii) Two heterogeneities (spots + faculae), defined by five free
+parameters: 𝑓spot , 𝑇spot , 𝑓fac , 𝑇fac , and 𝑇phot .
+(iv) One heterogeneity with free surface gravity, defined by
+five free parameters: 𝑓het , 𝑇het , log 𝑔het , 𝑇phot , and log 𝑔phot .
+(v) Two heterogeneities with free surface gravity, defined by
+eight free parameters: 𝑓spot , 𝑇spot , log 𝑔spot , 𝑓fac , 𝑇fac , log 𝑔fac , 𝑇phot ,
+and log 𝑔phot .
+4.2 Retrieval Configuration
+We applied three exoplanet retrieval codes to HAT-P-18 b’s transmission spectrum: Poseidon (MacDonald & Madhusudhan 2017;
+MacDonald 2023), Aurora (Welbanks & Madhusudhan 2021), and
+SCARLET (Benneke & Seager 2012; Benneke 2015). We initially conducted independent analyses to establish which atmospheric and stellar properties provide the necessary complexity to describe HAT-P18 b’s transmission spectrum. After comparing our results, we chose
+a common set of model assumptions for the three codes: chemical
+opacity from Na, K, H2 O, CO, CO2 , CH4 , HCN, and NH3 (the
+most prominent opacity sources expected at HAT-P-18 b’s equilibrium temperature under equilibrium chemistry and/or with chemical
+quenching, see e.g., Madhusudhan et al. 2016); an inhomogeneous
+grey cloud-deck combined with a power-law haze; and one unocculted stellar heterogeneity (i.e., the one heterogeneity model). Our
+retrievals were conducted on the 𝑅 = 100 binned variant of HATP-18 b’s transmission spectrum with the spot-crossing masked (see
+Figure 3), but we found consistent results when retrieving the fullresolution NIRISS data. We describe the specific configuration used
+by each retrieval code below and list the priors used in Table 3.
+
+4.2.1 Poseidon
+We conducted a series of Poseidon retrievals to assess the model
+complexity required to fit HAT-P-18 b’s JWST/NIRISS transmission
+spectrum. This includes the five stellar contamination models listed
+in Section 4.1.2, nested models to compute detection significances
+for each chemical species, and additional robustness tests (e.g., a
+retrieval of the unbinned pixel-resolution spectrum).
+Our Poseidon retrievals model HAT-P-18 b has a H2 +Hedominated atmosphere with a standard configuration used for hot
+Jupiter retrieval studies (e.g., MacDonald & Madhusudhan 2017;
+Kirk et al. 2021; Taylor et al. 2023). We prescribe 100 layers, spaced
+uniformly in log-pressure from 10 −8 –100 bar, where the layers follow a variant of the pressure-temperature (P-T) profile parameterization from Madhusudhan & Seager (2009) but with the reference
+temperature located at 10 mbar. The inhomogeneous cloud and haze
+aerosol model follows MacDonald & Madhusudhan (2017). We fit
+for the log10 volume mixing ratios of the 8 gases in the reference
+model, using absorption cross-sections (see MacDonald & Lewis
+2022) computed from the following line lists: Na and K (Ryabchikova
+et al. 2015); H2 O (Polyansky et al. 2018); CO (Li et al. 2015); CO2
+(Tashkun & Perevalov 2011); CH4 (Yurchenko et al. 2017); HCN
+(Barber et al. 2014); and NH3 (Coles et al. 2019). We include H2 -H2
+collision-induced absorption from HITRAN (Karman et al. 2019).
+MNRAS 000, 1–20 (2023)
+
+Table 3. Retrieval parameters and priors.
+SCARLET
+
+Aurora
+
+Composition
+log 𝑋𝑖
+U [-12, -1]
+
+U [-12, -0.3]
+
+U [-12, -1]
+
+P-T profile
+𝛼1,2
+U [0.02, 2.0]
+log 𝑃1,2
+U [-8, 2]
+log 𝑃3
+U [-2, 2]
+
+—
+—
+—
+
+U [0.02, 2.0]
+U [-8, 2]
+U [-2, 2]
+
+U [300, 2000]
+
+U [300, 1700]
+
+U [300, 1000]
+
+Aerosols
+log 𝑐haze
+log 𝑎
+𝛾
+log 𝑃cloud
+
+—
+U [-4, 8]
+U [-20, 2]
+U [-8, 2]
+
+U [-10, 5]
+—
+—
+U [-8, 2]
+
+—
+U [-4, 8]
+U [-20, 2]
+U [-8, 2]
+
+𝑓cloud
+
+U [0, 1]
+
+U [0, 1]
+
+U [0, 1]
+
+U [0.0, 0.5]
+U [3500, 1.2 𝑇∗ ]
+—
+
+U [0.0, 1.0]
+—
+U [-800, -50]
+
+U [0.0, 0.5]
+U [3500, 1.2 𝑇∗ ]
+—
+
+Parameter
+
+𝑇ref
+
+Stellar
+One het.
+𝑓het
+𝑇het
+Δ𝑇het
+
+Poseidon
+
+𝑇phot
+log 𝑔het
+log 𝑔phot
+Two het.
+𝑓fac
+𝑓spot
+𝑇fac
+
+N [𝑇∗ , 𝜎𝑇∗ ]
+U [3.0, 5.0]
+N [log 𝑔∗ , 𝜎log 𝑔∗ ]
+
+N [𝑇∗ , 𝜎𝑇∗ ]
+—
+—
+
+N [𝑇∗ , 𝜎𝑇∗ ]
+—
+—
+
+U [0.0, 0.5]
+U [0.0, 0.5]
+U [𝑇∗ − 3 𝜎𝑇∗ , 1.2 𝑇∗ ]
+
+—
+—
+—
+
+—
+—
+—
+
+𝑇spot
+𝑇phot
+log 𝑔fac
+log 𝑔spot
+log 𝑔phot
+
+U [3500, 𝑇∗ + 3 𝜎𝑇∗ ]
+N [𝑇∗ , 𝜎𝑇∗ ]
+U [3.0, 5.0]
+U [3.0, 5.0]
+N [log 𝑔∗ , 𝜎log 𝑔∗ ]
+
+—
+—
+—
+—
+—
+
+—
+—
+—
+—
+—
+
+U [0.85 𝑅p , 1.15 𝑅p ]
+
+—
+
+—
+
+—
+
+—
+
+U [-8, 2]
+
+Other
+𝑅p, ref
+log 𝑃ref
+
+Note: All three retrieval codes adopt the one heterogeneity stellar contamination model for this comparison. 𝑇ref is defined at 10 mbar for Poseidon,
+10 −8 bar for Aurora, and is the isothermal temperature for SCARLET. All
+pressure parameters are expressed in units of bar and temperatures in K. For
+the priors, we adopt 𝑅p = 0.995 𝑅 𝐽 , 𝑇∗ = 4803 K, log 𝑔∗ = 4.57 (cgs),
+𝜎𝑇∗ = 80 K, and 𝜎log 𝑔∗ = 0.04 (cgs). All retrievals have a fixed stellar
+metallicity of [Fe/H] = 0.1, while those without free surface gravity assume
+log 𝑔 = log 𝑔∗ = 4.57 in all regions. ‘—’ indicates that the parameter did not
+feature in the retrieval. All log parameters are base 10.
+
+We also fit for the planetary radius at a reference pressure of 10 bar.
+We calculate model transmission spectra from 0.55–2.9 𝜇m at 𝑅 =
+20,000. We calculate the stellar contamination factor (Equation 3)
+by interpolating PHOENIX models (Husser et al. 2013) using the
+PyMSG package (Townsend & Lopez 2023). Our Poseidon retrievals
+have up to 27 free parameters (depending on the chosen stellar contamination model from Section 4.1.2), with 1,000 nested sampling
+live points used by the PyMultiNest (Feroz et al. 2009; Buchner
+et al. 2014) package to chart the parameter space.
+
+11
+
+HAT-P-18 b with JWST NIRISS/SOSS
+
+We performed retrievals using the SCARLET retrieval framework
+(Benneke 2015; Benneke et al. 2019a). We improved the SCARLET
+framework from previous work on low-resolution observations (Benneke et al. 2019a,b; Piaulet et al. 2023) with the addition of nonuniform cloud coverage and of the contribution of stellar contamination to the transmission spectrum.
+In the SCARLET retrieval, the atmosphere is parameterized by the
+abundances of the spectrally-active chemical species of interest (Na,
+K, H2 O, CO, CO2 , CH4 , HCN, NH3 ) which are assumed to be wellmixed and constant with pressure, and an isothermal temperature
+structure. The ratio of He and H2 , which make up the remainder of
+the gas, is set to Jupiter’s He/H2 of 0.157.
+The retrieval includes three parameters describing aerosols
+(log 𝑝 cloud , 𝑓cloud , log 𝑐 haze ). The cloud parameterization consists
+of a grey cloud, opaque across all wavelengths, with a cloud top
+pressure 𝑝 cloud . Potential fractional cloud coverage is captured by
+the 𝑓cloud parameter and corresponds to a weighted average of a
+cloud-free and a cloudy model. The contribution of haze to the
+transmission spectrum via a slope towards shorter wavelengths is
+parameterized using the 𝑐 haze parameter, which is a factor that multiplies the Rayleigh contribution to the scattering coefficient (unity
+corresponds to standard Rayleigh scattering).
+Finally, two parameters describe the stellar heterogeneity: Δ𝑇spot
+and 𝑓spot . Stellar heterogeneity is implemented following the standard
+approach (see Section 4.1.1) assuming that the contribution of stellar
+contamination to the spectrum can be represented by that of spots
+with a temperature of 𝑇spot = 𝑇phot + Δ𝑇spot (where 𝑇phot is the
+photosphere temperature) covering a fraction 𝑓spot of the star. Stellar
+models are queried from the PHOENIX grid of stellar atmosphere
+models (Husser et al. 2013).
+The forward models calculated by the retrieval have a resolving
+power of 15,625. We use opacity sampling from cross-section tables
+at a resolving power of 250,000 to build the opacity tables used,
+and the opacities are taken from the ExoClimes Simulation Platform
+database. We choose HITEMP opacities for H2 O, CO2 , CH4 , NH3
+(Rothman et al. 2010), and ExoMol opacities for all other species
+(Tennyson et al. 2016). We use Nested Sampling to sample the parameter space and its Python implementation in the nestle module
+(Skilling 2004; Mukherjee et al. 2006; Shaw et al. 2007).
+
+4.2.3 Aurora
+We also perform atmospheric retrievals with Aurora (Welbanks
+& Madhusudhan 2021) to interpret the transmission spectrum of
+HAT-P-18 b. The application of Aurora to transmission spectra of
+exoplanets is described in Welbanks & Madhusudhan (2022) following the general setup presented Welbanks & Madhusudhan (2019);
+Welbanks et al. (2019). We follow the methods of Pinhas et al. (2018)
+to consider the impact of stellar heterogeneities as implemented in
+previous works (see e.g., Ahrer et al. 2023).
+Aurora computes line-by-line radiative transfer in transmission geometry for a parallel-plane atmosphere assuming hydrostatic equilibrium. Our atmospheric model is computed using a 100 layer pressure
+grid uniformly spaced in log-pressure between 10 −8 and 100 bar, and
+a wavelength grid from 0.55 𝜇m to 2.9 𝜇m, covering this NIRISS observation, at a constant resolution of 𝑅 = 20,000. We parameterize the
+P-T profile of the atmosphere using the prescription from Madhusudhan & Seager (2009) and the presence of inhomogeneous clouds (e.g.,
+Line & Parmentier 2016) and hazes (e.g., Lecavelier Des Etangs et al.
+2008), using a single sector for their combined spectroscopic imprint
+
+2.06 ×10
+2.04 HAT-P-18b
+Spectral Decomposition
+2.02
+2.00
+1.98
+1.96
+1.94
+1.92
+1.90
+1.88
+1.86
+1.84
+1.82
+0.6
+0.8
+1
+2
+
+No Cloud
+No Spot
+Na + Spot + Cloud
+H2 O + Spot + Cloud
+
+CO2 + Spot + Cloud
+Spot + Cloud
+Best-fit
+NIRISS SOSS
+
+Transit Depth (Rp /R ∗ )2
+
+4.2.2 SCARLET
+
+1.5
+
+Wavelength ( m)
+
+2
+
+2.5
+
+Figure 7. Contributions of planetary atmosphere and stellar features to HATP-18 b’s transmission spectrum. The best-fitting model spectrum from the
+Poseidon one heterogeneity retrieval (dashed line) — see Section 4.4 — is
+compared to the NIRISS/SOSS data (error bars) for reference. The coloured
+lines show the effect of removing the cloud (purple) and starspot (red) from
+the best-fitting model, while the other lines show models with combinations
+of a cloud, starspot, H2 continuum opacity, and a single atmospheric chemical
+species (Na: magenta; H2 O: blue; CO2 : orange) or no additional absorbers
+(grey). HAT-P-18 b’s transmission spectrum is therefore well-explained by
+unocculted starspots, a cloud deck, Na, H2 O, and CO2 .
+
+following the description in Welbanks & Madhusudhan (2021). The
+volume mixing ratios for the eight chemical species considered in
+our fiducial model are assumed to be constant with height and use
+cross-sections for H2 —H2 and H2 —He collision induced absorption
+(CIA; Richard et al. 2012), CH4 (Yurchenko & Tennyson 2014), CO
+(Rothman et al. 2010), CO2 (Rothman et al. 2010), H2 O (Rothman
+et al. 2010), HCN (Barber et al. 2014), K (Allard et al. 2016), Na
+(Allard et al. 2019), and NH3 (Yurchenko et al. 2011), computed as
+described in Gandhi & Madhusudhan (2017, 2018) and Welbanks
+et al. (2019). Following Pinhas et al. (2018), we model the heterogeneous stellar photosphere by interpolating stellar models from the
+PHOENIX database (Husser et al. 2013). The parameter estimation
+is performed using the nested sampling algorithm (Skilling 2004)
+with MultiNest (Feroz et al. 2009) and its python implementation
+PyMultiNest (Buchner et al. 2014).
+4.3 An Explanation for HAT-P-18 b’s Transmission Spectrum
+We first provide an intuitive explanation for HAT-P-18 b’s transmission spectrum. Figure 7 shows a spectral decomposition of the maximum likelihood (best-fitting) model transmission spectrum from the
+Poseidon one heterogeneity retrieval (model (ii) in Section 4.1.2).
+We detect multiple H2 O absorption features near 0.95 𝜇m, 1.15 𝜇m,
+1.4 𝜇m, 1.9 𝜇m, and 2.6 𝜇m (with a combined significance of 12.5 𝜎).
+We further detect a CO2 absorption feature near 2.7 𝜇m (7.3 𝜎) and
+infer evidence of Na at lower significance (2.7 𝜎). The small amplitude of the absorption features is due to an optically thick cloud
+deck which is uniform around the terminator (7.4 𝜎). The inference
+of non-patchy clouds is driven by the wing shape of molecular bands
+(MacDonald & Madhusudhan 2017) — especially the H2 O band centred near 1.4 𝜇m — and the flat continuum from 1.6–1.8 𝜇m. Finally,
+the spectral slope shortwards of 1.65 𝜇m is caused by the combination of unocculted starspots (5.8 𝜎) and the uniform cloud deck.
+MNRAS 000, 1–20 (2023)
+
+12
+
+Marylou Fournier-Tondreau et al.
+
+19750
+
+was derived by fitting a Gaussian with a fixed width of 1 Å (the
+typical width of the helium triplet; e.g., Allart et al. 2018, 2019;
+Nortmann et al. 2018; Salz et al. 2018) and a free intrinsic amplitude,
+which was then convolved to the pixel-resolution NIRISS/SOSS data.
+Such a strong helium signature would be readily detectable with
+ground-based high-resolution spectrographs, which would provide
+complementary observations to study the unique processes shaping
+HAT-P-18 b’s upper atmosphere.
+
+19500
+
+4.4 The Atmosphere of HAT-P-18 b
+
+20500
+20250
+
+Transit depth [ppm]
+
+20000
+
+19250
+19000
+18750
+18500
+10725 10750 10775 10800 10825 10850 10875 10900 10925
+
+Wavelength [Å]
+
+Figure 8. Pixel-resolution transmission spectrum of HAT-P-18 b around the
+1.083 𝜇m helium triplet. We model the helium triplet as a Gaussian convolved
+to the resolution of NIRISS/SOSS and fitted to the data. The best-fit is shown
+in blue, and the unconvolved Gaussian in green. The central wavelength of
+the metastable helium triplet is indicated as the vertical dashed line.
+
+The quoted detection significances are from Bayesian model comparisons between the reference Poseidon one heterogeneity model and
+another retrieval with one model component removed (e.g., Benneke
+& Seager 2013). We do not identify statistically significant evidence
+for K, CO, CH4 , HCN, NH3 , nor a scattering haze. We note that
+these conclusions are independently retrieved by the SCARLET and
+Aurora retrievals, which produce similar best-fitting spectra (see
+Section 4.4). Finally, we determine below that a single high data
+point near 1.1 𝜇m, not fit by our retrieval models, is attributable to
+metastable helium. We verified that removing this data point does
+not alter the retrieval results.
+
+4.3.1 Evidence of Helium Absorption
+We assessed evidence of helium absorption in HAT-P-18 b’s atmosphere via an independent fit to the pixel-resolution transmission
+spectrum near 1.083 𝜇m. Figure 8 shows that a Gaussian fit, with free
+amplitude and width, favours an excess absorption of 0.13 ± 0.03 %
+(4.3 𝜎) centred around the near-infrared helium triplet at 1.083 𝜇m.
+Our result is consistent within 1 𝜎 to Fu et al. (2022), Vissapragada
+et al. (2022), and Paragas et al. (2021). Since the helium line profile
+is unresolved with NIRISS/SOSS, even at pixel resolution, we do not
+conduct more complex modelling of the helium line. Consequently,
+we cannot unambiguously attribute this signature to the planetary
+atmosphere nor disentangle the layers probed by the helium triplet.
+Nonetheless, we confirm that HAT-P-18 b exhibits a longer transit
+duration with more absorption post transit — as also observed by Fu
+et al. (2022) — which could indicate an extended atmosphere with
+the presence of a cometary-like tail as exhibited by WASP-107 b
+(Allart et al. 2019).
+Future observations of HAT-P-18 b at higher spectral resolution
+can confirm the helium absorption. A confirmation would indicate
+that HAT-P-18 b is losing its atmosphere and is undergoing significant
+mass loss. We estimated the intrinsic excess absorption arising from
+the resolved helium triplet to be 3.17 ± 0.67 % (Figure 8). This value
+MNRAS 000, 1–20 (2023)
+
+Our retrieved atmospheric properties for HAT-P-18 b are summarized
+in Figure 9. All three retrieval codes obtain retrieved transmission
+spectra consistent with the picture presented previously: HAT-P18 b’s observed spectrum is shaped by absorption from H2 O and
+CO2 (and likely Na), unocculted starspots, and a cloud deck. The
+posterior distributions in Figure 9, and corresponding confidence
+regions in Table 4, provide our quantitative constraints on HAT-P18 b’s atmospheric properties.
+We obtain precise constraints on several atmospheric properties, including the H2 O and CO2 abundances, cloud deck pressure, and atmospheric temperature. The retrieved H2 O abundance (log 𝑋H2 O = −4.47+0.30
+(Poseidon); −4.11+0.27
+(SCARLET);
+−0.28
+−0.22
++0.24
+−4.65 −0.22 (Aurora)) is ∼ 10× lower than the expected abundance for a solar-composition atmosphere under chemical equilibrium at HAT-P-18 b’s equilibrium temperature (Hartman et al. 2011).
+Conversely, the retrieved CO2 abundance (log 𝑋CO2 = −4.86+0.45
+−0.45
++0.40 (Aurora)) is >
+(Poseidon); −4.39+0.38
+(SCARLET);
+−5.16
+−0.26
+−0.36
+100× higher than expected for a similar solar-composition atmosphere (cf. Woitke et al. 2018). The retrieved Na abun(Poseidon); −5.45+0.69
+(SCARLET);
+dance (log 𝑋Na = −6.99+0.59
+−2.09
+−1.59
++0.42
+−6.65 −1.68 (Aurora)) is more weakly constrained, being broadly
+consistent with a range of sub-solar to solar (Poseidon and Aurora)
+or even a super-solar composition (SCARLET). An opaque cloud
+deck, consistent with uniform terminator coverage ( 𝑓cloud > 0.83,
+see Table 4), is localized with a cloud top pressure of ≈ 30 mbar
+(log 𝑃cloud = −1.52+0.10
+(Poseidon); −1.53+0.10
+(SCARLET);
+−0.13
+−0.13
++0.07
+−1.40 −0.10 (Aurora)). Finally, the retrieved P-T profile, over the
+pressure range probed by our NIRISS/SOSS observation, is isothermal at ≈ 600 K (𝑇ref = 616+99
+K (Poseidon); 523+81
+K (SCARLET);
+−78
+−65
++90
+673 −85 K (Aurora)). We discuss the sensitivity of these inferences
+to the assumed stellar contamination model in Section 4.5.3. We note
+that, while SCARLET favours slightly higher abundances and lower
+temperatures than Poseidon and Aurora, all three codes produce
+consistent retrieval results to within 1 𝜎. The small differences between our retrieval results may be due to the slightly different model
+configuration and priors used by SCARLET (see Table 3).
+We also obtain robust upper limits on the abundances of several
+important chemical species. Our retrievals strongly disfavour the
+presence of K (log 𝑋K ≲ −10 to 2 𝜎), which could be due to condensation out of the gas phase. Similarly, we establish that CH4 is at
+least 100× less abundant than the expectation for a solar-composition
+atmosphere in chemical equilibrium (log 𝑋CH4 ≲ −6 to 2 𝜎 vs. the
+expected log 𝑋CH4 ∼ −4; Woitke et al. 2018), which could indicate
+photochemical dissociation (e.g., Moses et al. 2011; Venot et al.
+2012). Although we see a tentative hint of CO in our posteriors (see
+Figure 9), additional observations at longer wavelengths, covering
+the 4.6 𝜇m CO band, would be required to robustly constrain the
+CO abundance (and hence the atmospheric C/O ratio). We also find
+upper limits on HCN and NH3 (log 𝑋HCN ≲ −5; log 𝑋NH3 ≲ −6),
+which are consistent with both equilibrium and disequilibrium ex-
+
+13
+
+HAT-P-18 b with JWST NIRISS/SOSS
+2.08 ×10
+2.06 HAT-P-18b
+2.04 Retrieval Comparison
+2.02
+2.00 Na
+1.98
+1.96
+Spots
+1.94
+1.92
+1.90
+1.88
+1.86
+1.84
+0.6
+0.8
+
+Transit Depth (Rp /R ∗ )2
+
+2
+
+Atmosphere
+
+.30
+log H 2 O = −4.47 +0
+−0.28
+
+POSEIDON
+SCARLET
+Aurora
+NIRISS SOSS
+
+CO2
+
+H2 O
+H2 O
+
+H2 O
+
+H2 O
+
+1
+
+H2 O
+Cloud
+1.5
+
+2
+
+Wavelength ( m)
+
+.59
+log Na = −6.99 +0
+−2.09
+
+.45
+log CO 2 = −4.86 +0
+−0.45
+
+2.5
+
+.10
+log P cloud = −1.52 +0
+−0.13
+
+T ref = 616 +99
+−78
+
+(constrained)
+
+6
+
+Atmosphere
+
+5
+
+4
+
+log K < −10.26
+
+3
+
+12
+
+8
+
+12
+
+10
+
+8
+
+6
+
+4
+
+7
+
+10
+
+8
+
+6
+
+4
+
+12 10 8 6 4 2
+
+12 10
+
+4000
+
+4600 4800 5000
+
+log CH 4 < −6.29
+
+6
+
+5
+
+4
+
+log CO < −2.58
+
+3
+
+2
+
+log HCN < −5.51
+
+1
+
+400 600 800 1000
+
+log NH 3 < −6.01
+
+(upper limits)
+12
+
+10
+
+Stellar
+
+.03
+f het = 0.10 +0
+−0.02
+
+0.0
+
+0.2
+
+T het = 4487 +79
+−84
+
+4400
+
+4800
+
+8
+
+6
+
+T phot = 4817 +64
+−61
+
+4
+
+12
+
+10
+
+8
+
+6
+
+4
+
+Figure 9. Atmospheric and stellar retrieval results for HAT-P-18 b. Top: Retrieved model transmission spectra from our JWST/NIRISS spectra (black errors).
+For each of the three retrieval codes (Poseidon; purple, SCARLET; orange, and Aurora; blue), the median retrieved spectrum (solid lines) and 1 𝜎 confidence
+intervals (shaded contours) are shown. The most important model features required to explain HAT-P-18 b’s NIRISS transmission spectrum are annotated. All
+three codes adopt the one heterogeneity model for this comparison. Bottom: Posterior probability distributions corresponding to the retrieval model in the top
+panel. The top row shows retrieved atmospheric properties with constrained values, the middle row shows non-detected chemical species with abundance upper
+limits, and the bottom row shows the retrieved unocculted starspot properties. Each histogram is annotated with the retrieved median and ± 1 𝜎 confidence
+intervals from the Poseidon retrieval for reference (see Table 4 for the results from all three codes).
+
+pectations for hot giant planets (e.g., Moses et al. 2011; Venot et al.
+2012). These upper limits underline that SOSS data is of sufficiently
+high quality to provide scientifically meaningful constraints even on
+the abundances of non-detected chemical species.
+4.5 Unocculted Stellar Heterogeneities
+We next turn to constraints on unocculted stellar heterogeneities.
+We first present results under the assumption of a single unocculted
+heterogeneity population with fixed log 𝑔 — a common approach in
+the literature — before relaxing this assumption by considering more
+complex treatments of the TLSE. Finally, we examine the impact of
+different unocculted stellar heterogeneity models on the retrieved
+atmospheric properties of HAT-P-18 b.
+4.5.1 One Heterogeneity Stellar Contamination Model
+Assuming a single population of unocculted stellar active regions,
+our retrievals require unocculted starspots to explain HAT-P-18 b’s
+transmission spectrum (see Figure 9 and Table 4). The spots are ≈
+300 K cooler than the photosphere (𝑇het = 4487+79
+K (Poseidon);
+−84
+
+4408+16
+K (SCARLET); 4513+85
+K (Aurora), compared to 𝑇phot ≈
+−12
+−92
+4800 K) and cover ≈ 10 % of the stellar surface ( 𝑓het = 0.10+0.03
+−0.02
+(Poseidon); 0.10+0.01
+(SCARLET); 0.12+0.04
+(Aurora)). We note
+−0.01
+−0.03
+that SCARLET has smaller uncertainties on the retrieved stellar parameters, which we attribute to the different parameterization of the
+stellar heterogeneity and hazes in the prior.
+
+4.5.2 More Complex Stellar Contamination Models
+We find that the best-fitting stellar contamination model for HATP-18 b is two distinct populations of unocculted heterogeneities —
+spots and faculae — with different surface gravities. We established
+this via a series of Bayesian model comparisons between the five
+stellar contamination models listed in Section 4.1.2. Our results,
+summarized in Table 5, demonstrate a significant improvement in
+the Bayesian evidence for the two heterogeneities with free surface
+gravity model compared to the fiducial one heterogeneity model we
+have focused on thus far (a Bayes factor of 77.5, equivalent to 3.4 𝜎).
+We also find that the preference for unocculted heterogeneities vs.
+no stellar contamination is greater for the two heterogeneities with
+MNRAS 000, 1–20 (2023)
+
+14
+
+Marylou Fournier-Tondreau et al.
+.03
+f het = 0.10 +0
+−0.02
+
+Spots
+Spots
+Faculae
+
+f fac = 0.10 −+00..14
+05
+0.0
+
+0.2
+
+0.4
+
+Spots
+
+0.0
+
+0.0
+
+0.0
+
+(free log g)
+f fac = 0.38 −+00..08
+15
+
+Spots 0.0
+Faculae
+
+(free log g)
+
+0.2
+
+0.4
+
+T het = 4487 +79
+−84
+
+T phot = 4817 +64
+−61
+4600 4800 5000
+
+0.2
+
+0.4
+
+3600 4000 4400 4800
+
+0.2
+
+0.4
+
+3600 4000 4400 4800 4600 4800 5000
+
+T het = 3952 +168
+−122
+
+T phot = 4840 +70
+−67
+
+0.2
+
+0.4
+
+3600 4000 4400 4800
+
+4600 4800 5000
+
+.10
+f spot = 0.31 +0
+−0.09
+
+.01
+f het = 0.05 +0
+−0.00
+
+T spot = 4509 +59
+−59
+
+log g het =
+
+.39
+3.36 +0
+−0.25
+
+3.2 3.6 4.0 4.4 4.8
+
+.05
+f spot = 0.12 +0
+−0.03
+
+T spot = 4045 +162
+−116
+
+T phot = 4805 +54
+−53
+
+4800
+
+5200
+
+5600
+
+.04
+log g phot = 4.57 +0
+−0.04
+
+4.4
+
+4.5
+
+4.6
+
+T phot = 4840 +50
+−51
+
+0.0
+
+0.2
+
+0.4
+
+3600 4000 4400 4800 4600 4800 5000
+
+4.0
+
+4.4
+
+4.8
+
+3.2 3.6 4.0 4.4 4.8
+
+.05 log g
++0.39
+log g fac = 4.93 +0
+spot = 3.41 −0.25
+−0.08
+
+T fac = 5247 +226
+−229
+
+4.7
+
+.03
+log g phot = 4.56 +0
+−0.03
+
+4.4
+
+4.5
+
+4.6
+
+T fac = 4952 +62
+−64
+4800
+
+5200
+
+5600
+
+4.7
+
+Figure 10. Unocculted stellar heterogeneity properties from the Poseidon retrieval analysis. Posterior distributions from four retrieval models are shown, from
+top to bottom: (i) a single population of stellar heterogeneities (spots) with log 𝑔spot = log 𝑔phot = 4.57, as in Figure 9 (red); (ii) two distinct populations of spots
+and faculae, all with log 𝑔 = 4.57 (orange); (iii) same as the spot model, but with the log 𝑔 of the spots and photosphere as free parameters (gold); and (iv) same
+as the spot + faculae model, but with free log 𝑔 for all three stellar components (green). The histograms are ordered such that the columns (within each row)
+have the same physical interpretation between the different retrievals (e.g., 𝑓het from the one heterogeneity models corresponds to 𝑓spot in the two heterogeneities
+models). The retrieved atmospheric properties for HAT-P-18 b are consistent across all four unocculted stellar heterogeneity models.
+
+free surface gravity model compared to the one heterogeneity model
+(6.5 𝜎 vs. 5.8 𝜎). Nevertheless, we show below that adopting the
+preferred stellar contamination model does not significantly alter the
+atmospheric constraints for HAT-P-18 b presented in Figure 9.
+We show in Figure 10 that the choice of stellar contamination
+model can significantly alter inferences about unocculted stellar active regions. The most significant change is that retrievals with free
+log 𝑔 favour much cooler spots (Δ𝑇 ≈ −800 K vs. ≈ −300 K) than
+those with log 𝑔spot = log 𝑔phot . Indeed, the retrieved spot surface
+gravity is lower than the photosphere by > 2 𝜎. We similarly find
+that fitting for log 𝑔fac allows a more accurate determination of
+the faculae temperature compared to fixing the surface gravities.
+Overall, our preferred solution for HAT-P-18’s unocculted active regions is as follows: spots and faculae cover 𝑓spot = 12+5
+% and
+−3
+𝑓fac > 4 % (2 𝜎 lower limit) of HAT-P-18’s surface, with temperatures of 𝑇spot = 4045+162
+K and 𝑇fac = 4952+62
+K and surface
+−116
+−64
+gravities of log 𝑔spot < 4.17 (2 𝜎 upper limit) and log 𝑔fac > 4.45
+(2 𝜎 lower limit). These compare to a background photosphere with
+𝑇phot = 4840+50
+K and log 𝑔phot = 4.56+0.03
+. These results demon−0.03
+−51
+MNRAS 000, 1–20 (2023)
+
+strate that more complete stellar contamination models can provide
+deeper insights into the nature of unocculted stellar active regions.
+
+4.5.3 Sensitivity of Atmospheric Properties to Stellar
+Contamination Models
+Finally, we find that, provided the spectroscopic imprint of unocculted heterogeneities is considered in the atmospheric model, the
+adopted stellar contamination model only minimally impacts the retrieved atmospheric properties for this data. Figure 11 shows that our
+preferred stellar contamination model (two heterogeneities with free
+surface gravity) produces retrieved temperatures, cloud pressures,
+and H2 O and CO2 abundances consistent with the simpler spotonly model with fixed surface gravity (one heterogeneity). However,
+a retrieval not including stellar contamination would attribute the
+spectral slope (caused by spots and a cloud deck) to an atmospheric
+haze and erroneously retrieve a H2 O abundance 1–2 𝜎 higher than
+when spots are included. Given that we do not see evidence of a haze
+when including a stellar heterogeneity model, we conclude that our
+NIRISS/SOSS data have sufficient wavelength coverage and preci-
+
+HAT-P-18 b with JWST NIRISS/SOSS
+
+log H 2 O
+
+Table 4. Retrieval results for the one heterogeneity model.
+Parameter
+
+Poseidon
+
+SCARLET
+
+Aurora
+
+Composition
+log 𝑋H2 O
+log 𝑋Na
+log 𝑋CO2
+log 𝑋K
+
+−4.47+0.30
+−0.28
+−6.99+0.59
+−2.09
+−4.86+0.45
+−0.45
+< −10.26
+
+−4.11+0.27
+−0.22
+−5.45+0.69
+−1.59
+−4.39+0.38
+−0.26
+< −9.87
+
+−4.65+0.24
+−0.22
+−6.65+0.42
+−1.68
+−5.16+0.40
+−0.36
+< −10.11
+
+log 𝑋CH4
+log 𝑋CO
+log 𝑋HCN
+log 𝑋NH3
+
+< −6.29
+< −2.58
+< −5.51
+< −6.01
+
+< −6.12
+< −2.26
+< −5.01
+< −6.13
+
+< −6.30
+< −2.85
+< −5.56
+< −6.21
+
+P-T profile
+𝑇ref
+
+616+99
+−78
+
+523+81
+−65
+
+673+90
+−85
+
+Aerosols
+log 𝑃cloud
+𝑓cloud
+
+−1.52+0.10
+−0.13
+> 0.87
+
+−1.53+0.10
+−0.13
+> 0.83
+
+−1.40+0.07
+−0.10
+> 0.90
+
+0.10+0.03
+−0.02
+4487+79
+−84
+4817+64
+−61
+
+0.10+0.01
+−0.01
+4408+16
+−12
+4740+22
+−19
+
+0.12+0.04
+−0.03
+4513+85
+−92
+4821+62
+−60
+
+Stellar
+𝑓het
+𝑇het
+𝑇phot
+
+Note: We do not list results for unconstrained parameters (e.g., the other P-T
+profile parameters, since the retrieved profiles are essentially isothermal). ‘<’
+and ‘>’ represent 2 𝜎 upper and lower limits, respectively.
+
+log CO 2
+.34
+−3.83 +0
+−0.31
+.30
+−4.47 +0
+−0.28
+.27
+−4.66 +0
+−0.27
+
+6
+
+5
+
+4
+
+3
+
+.41
+−4.45 +0
+−0.40
+.45
+−4.86 +0
+−0.45
+.41
+−4.89 +0
+−0.40
+
+2 7
+
+.96
+0.48 +0
+−1.00
++0
+−1.52 −0..10
+13
+.10
+−1.41 +0
+−0.12
+
+2
+
+1 0
+
+6
+
+5
+
+4
+
+3
+
+2
+
+T ref
+
+log P cloud
+
+3
+
+15
+
+1
+
+526 +67
+−57
+616 +99
+−78
+583 +82
+−70
+
+2
+
+400 600 800 1000
+
+No Stellar Contam.
+Spots (fixed log g)
+Spots + Faculae (free log g)
+
+Figure 11. Impact of unocculted stellar contamination model on retrieved
+atmospheric properties. Posterior distributions are shown from three Poseidon retrieval models: no stellar contamination (black), one heterogeneity
+(red), and two heterogeneities with free surface gravity (green). The one
+heterogeneity (“spots”) model corresponds to the results in Figure 9. Without considering stellar contamination, one would retrieve a H2 O abundance
+biased 1–2 𝜎 higher and find no cloud deck. The CO2 abundance and atmospheric temperature are less sensitive to the stellar contamination model.
+
+Table 5. Unocculted stellar heterogeneity Bayesian model comparison.
+Model
+
+ln Zi
+
+Two het. (free log g) 984.74
+No stellar contam. 965.54
+One het.
+980.39
+One het. (free log g) 981.53
+Two het.
+983.57
+
+Bref,i
+
+ln Bref,i
+
+Det. Sig.
+
+Ref.
+2.19 ×108
+77.5
+25.0
+3.24
+
+Ref
+19.2
+4.35
+3.22
+1.18
+
+Ref.
+6.5 𝜎
+3.4 𝜎
+3.0 𝜎
+2.1 𝜎
+
+Note: ln Zi is the Bayesian evidence of the ith model. Bref,i is the Bayes factor
+of the reference model with respect to the ith model. “Det. Sig.” indicates the
+detection significance, expressed in equivalent “𝜎” (e.g., Benneke & Seager
+2013), for the reference model, highlighted in bold, vs. the ith model.
+
+sion to lift the degeneracy between an atmospheric haze power law
+and unocculted starspots. This mirrors a conclusion from Rackham
+et al. (2023), where they demonstrated that haze-spot degeneracies
+can be lifted with sufficiently high-quality transmission spectra (see
+their Figure 22). Therefore, while the finer details of the stellar contamination model are less crucial if one only wishes to constrain the
+planetary atmosphere, a simple stellar contamination model (e.g., one
+heterogeneity, as considered in studies such as Pinhas et al. 2018 and
+Rathcke et al. 2021) is vital to obtain reliable atmospheric inferences
+for exoplanets transiting active stars.
+4.6 A Comparison between HST + Spitzer and JWST
+We additionally ran retrievals on our newly reduced HST and Spitzer
+observations to contextualize our JWST results. We consider two
+Poseidon retrievals, a model without stellar contamination and with
+a single unocculted stellar heterogeneity, adopting the same retrieval
+
+configuration and priors as used in the JWST analysis (see section 4.2
+and Table 3). The only difference compared to our previous approach
+is an altered model wavelength grid (0.9–5.3 𝜇m at 𝑅 = 20,000) to
+cover the Spitzer data at longer infrared wavelengths.
+Figure 12 compares our retrieved spectrum and atmospheric constraints from HST and Spitzer to our previously presented JWST
+results. We focus on the abundances of H2 O, CO2 , and the cloud pressure for this comparison since these are the most well-constrained
+model parameters from our JWST/NIRISS data (see section 4.4).
+Both retrieval models infer an attenuated absorption feature in the
+HST/WFC3 data, suggesting a degree of cloud opacity (log 𝑃cloud ≲
+−2 to 1𝜎). The model without stellar contamination attributes the
+absorption near 1.1 and 1.4 𝜇m to H2 O, with an abundance constraint at the order-of-magnitude level (log 𝑋H2 O = −2.43+0.87
+).
+−1.05
+However, the unocculted starspot model, which obtains an improved
+fit to the Spitzer data, finds the HST/WFC3 data can be explained
+by either H2 O absorption or CH4 in combination with starspots.
+This three-way degeneracy between 𝑓het , log 𝑋H2 O , and log 𝑋CH4 —
+caused by the lack of data shortwards of 1.0 𝜇m — removes the H2 O
+detection one could claim under the assumption of no stellar contamination. Therefore, HAT-P-18 b’s H2 O abundance is essentially
+unconstrained from the HST and Spitzer observations. In contrast,
+our JWST/NIRISS observation has the wavelength coverage to break
+the degeneracies between unocculted starspots and the atmospheric
+composition, affording detailed characterization of HAT-P-18 b’s atmosphere.
+MNRAS 000, 1–20 (2023)
+
+16
+
+Marylou Fournier-Tondreau et al.
+2.04 ×10
+No Stellar Contam.
+2.02 HAT-P-18b
+Spots
+2.00 Hubble + Spitzer
+HST WFC3 G141
+Spitzer IRAC 3.6 m
+1.98
+Spitzer IRAC 4.5 m
+1.96
+1.94
+1.92
+1.90
+1.88
+1.86
+1.84
+1.82
+1.80
+1.78 HST + Spitzer Retrieval (No Stellar Contam.)
++ Spitzer Retrieval (Spot Model)
+1.76 HST
+JWST Retrieval (Spot Model)
+1.74
+1.1
+1.5
+2
+2.5
+3
+4
+5
+
+Transit Depth (Rp /R ∗ )2
+
+2
+
+Wavelength ( m)
+
+.30
+log H 2 O = −4.47 +0
+−0.28
+
+12 10 8 6 4 2
+.45
+log CO 2 = −4.86 +0
+−0.45
+
+12 10 8 6 4 2
+.10
+log P cloud = −1.52 +0
+−0.13
+
+7 6 5 4 3 2 10
+
+Figure 12. Atmospheric retrieval of Hubble and Spitzer transmission spectra
+of HAT-P-18 b. Left: Retrieved spectrum assuming no stellar contamination (black) and with a single heterogeneity (red), shown via their median
+(solid lines) and 1 𝜎 confidence intervals. Right: Corresponding posterior
+probability distributions. The JWST NIRISS/SOSS retrieval results from the
+single heterogeneity Poseidon retrieval (see Figure 9) are overlaid, and the
+retrieved median and ± 1 𝜎 parameter constraints annotated, demonstrating
+that NIRISS/SOSS data provides significantly improved constraints on the atmospheric composition and cloud pressure compared to Hubble and Spitzer
+data.
+
+5 SUMMARY & DISCUSSION
+This work has led to important inferences on both the stellar activity
+of HAT-P-18 and the atmosphere of its hot Saturn. Our main results
+are as follows:
+• The transit light curves show evidence of a spot-crossing event
+(> 5 𝜎); we inferred that the most likely parameters for that occulted
+spot are a position on the projected stellar surface of (x, y) = (0.090
+± 0.005, 0.42 ± 0.05) R* , with a radius of 0.116 ± 0.014 R* , and a
+temperature colder than the star of Δ𝑇 = -93 ± 15 K.
+• The main features in the transmission spectrum retrieved from
+NIRISS/SOSS observation are multiple absorption features produced
+by water vapour (12.5 𝜎) with a retrieved abundance of log H2 O
+≈ −4.4 ± 0.3, a rise at redder wavelengths due to a CO2 absorption
+feature (7.3 𝜎) and evidence of Na (2.7 𝜎). Also, there is a slope
+towards bluer wavelengths caused by unocculted starspots (5.8 𝜎)
+and a uniform, grey cloud deck (7.4 𝜎) that mutes some absorption
+features.
+• Modelling stellar heterogeneities led to four slightly different
+solutions for the occulted spot, and we showed that different treatments of the unocculted active regions could be used. Fortunately, we
+found that the different solutions for the active regions had no significant impact on the retrieved transmission spectrum and atmospheric
+properties of HAT-P-18 b.
+• Modelling spot spectra is best achieved with stellar models with
+lower surface gravities than the stellar photosphere. For the most
+likely solution of the occulted spot, that is a Δ log 𝑔 = 1.16 ± 0.19 dex,
+which is in perfect agreement with our solutions for the unocculted
+spots with free log 𝑔.
+
+5.1 The Atmosphere of HAT-P-18 b in Context
+The best-fitting atmosphere model confirms the presence of H2 O and
+clouds in the terminator region of HAT-P-18 b, which is in agreement
+with previous work (Tsiaras et al. 2018). As in Fu et al. (2022), our
+transmission spectrum shows a slope towards bluer wavelengths;
+however, to explain it, instead of unocculted stellar heterogeneities,
+these authors inferred Rayleigh haze scattering, as also suggested by
+Kirk et al. (2017) from a ground-based observation. The TLSE, which
+was not taken into consideration in those studies, is likely responsible
+for that difference, as well as the 10× higher water abundance in Fu
+et al. (2022). We also find 10× less CO2 than was reported by Fu et al.
+(2022), and we furthermore cannot confirm their detection of CH4 ;
+both differences could come from the data reduction and modelling
+differences.
+We show in Figure 13 our retrieved chemical abundances in comparison to an equilibrium chemistry model from FastChem 2 (Stock
+et al. 2022) at 600 K with a metallicity of 0.1 dex and a solar C/O ratio.
+We selected 10× sub-solar metallicity for this reference equilibrium
+model based on our retrieved sub-solar H2 O abundance (which is
+our most precisely constrained abundance), allowing us to compare
+the other retrieved molecular abundances to equilibrium expectations. The retrieved Na abundance is consistent with this equilibrium
+model, as are the non-detections of CO, HCN and NH3 . On the other
+hand, our retrieved abundance of CO2 is significantly more abundant,
+whereas CH4 and K are depleted by at least two orders of magnitude. We also computed equilibrium chemistry models with different
+C/O ratios, but the abundances did not change significantly. The differences between our free-retrieval results and the expectations from
+equilibrium chemistry may be indicative of either 1) non-equilibrium
+effects, like photochemistry for CH4 and clouds for K or 2) a demonstration of the sensitivity of free-retrievals to individual points which
+could be driving an anomalously high CO2 abundance. Methane,
+which would be expected at the temperature of HAT-P-18 b, was also
+not detected in the atmosphere of the slightly warmer hot-Saturn
+WASP-39 b (Feinstein et al. 2023). The C/O ratio is still uncertain
+for HAT-P-18 b’s atmosphere and the need for longer wavelength
+observations with other instruments, such as NIRSpec G395H, are
+required to measure all the main carbon-bearing species and further
+investigate possible CH4 signatures in the infrared.
+Our detection of CO2 may be spurious, and the abundance estimate
+unreliable. An edge effect in the NIRISS observation may be the
+culprit, as the CO2 band is right at the red end of the SOSS spectrum,
+even exceeding it slightly. Longer wavelength data with the Near
+Infrared Spectrograph (NIRSpec) G395H grating would allow the
+detection of CO2 to be confirmed and its abundance refined.
+Our atmospheric analyses consistently find a uniform cloud deck
+as the only aerosol required to explain HAT-P-18 b’s NIRISS/SOSS
+transmission spectrum. Atmospheric studies of hot Jupiters often
+predict a degree of patchy clouds in hot Jupiter atmospheres (e.g.,
+Parmentier et al. 2016; Komacek et al. 2022). However, despite allowing for patchy clouds, our retrievals all favor terminator cloud
+fractions > 83% (to 2𝜎). Future general circulation model studies focused on HAT-P-18 b can further investigate whether uniform
+cloud coverage is more favoured for this Saturn-mass planet with a
+colder equilibrium temperature (∼ 850 K) than many hot Jupiters.
+Additional observations in the infrared will also be informative.
+
+5.2 Legacy of Hubble & Spitzer in Light of JWST Results
+We proceed to discuss the implications of our results and their
+potential impact on exoplanetary atmosphere studies in transmission
+spectroscopy.
+MNRAS 000, 1–20 (2023)
+
+For our HST and Spitzer transmission spectrum, the model without stellar contamination finds an abundance of H2 O (log H2 O =
+
+HAT-P-18 b with JWST NIRISS/SOSS
+
+5.3 Challenges of Occulted Spot Analysis in the Era of JWST
+
+log Met = -1.0, C/O = 0.55, T = 600 K
+
+10-6
+10-5
+
+Pressure (bar)
+
+10-4
+10-3
+10-2
+10-1
+
+H2 O
+CO 2
+Na
+K
+CO
+CH 4
+NH 3
+HCN
+
+100
+101
+14
+
+12
+
+10
+
+8
+
+6
+
+Mixing Ratios (log Xi )
+
+4
+
+17
+
+2
+
+0
+
+Figure 13. Comparison between an equilibrium chemistry model (coloured
+curves) and the retrieved mixing ratios from the Poseidon one heterogeneity
+model (error bars and arrows). The error bars correspond to 1𝜎 constraints
+for the inferred chemical species (H2 O, CO2 , and Na), whilst the arrows correspond to 2𝜎 upper limits for the non-detected species. The FastChem 2
+equilibrium model shown assumes a solar C/O ratio and 10× sub-solar metallicity (chosen based on the retrieved H2 O mixing ratio) and a temperature
+consistent with the retrieved terminator temperature (600 K).
+
+−2.43+0.87
+) and a cloud pressure (log 𝑃cloud ≲ −2 ≈ 10 mbar) in
+−1.05
+good agreement with the findings of Tsiaras et al. (2018) (log H2 O =
+-2.63 ± 1.18 and log 𝑃cloud = -2.18 ± 0.91 ≈ 6.6 mbar). However, we
+showed that a model considering the stellar contamination with a single heterogeneity removes the H2 O detection because of a three-way
+degeneracy between the coverage fraction of heterogeneities and the
+abundances of H2 O and CH4 due to the lack of the visible spectrum
+with HST/WFC3.
+The impact of spots on optical transmission spectra has been
+known for some time to mimic a Rayleigh scattering slope (e.g.,
+McCullough et al. 2014; Rackham et al. 2018). Also, for exoplanets
+orbiting red dwarf stars, the 1.4 𝜇m water absorption feature observed
+with HST/WFC3 was sometimes debated to come from potential water molecules in their cold starspots (e.g., Barclay et al. 2021). Now,
+with NIRISS/SOSS, we can break the degeneracy between a hazy
+atmosphere and starspots, and potentially for colder stars, we could
+confirm if water absorption features come from starspots or the exoplanetary atmosphere.
+HST and Spitzer inference studies have shown that water vapour,
+alkali metals, as well as clouds are common in hot giant planets
+(e.g., Madhusudhan 2019). Still, there often remained a degeneracy
+between water and clouds, preventing robustly retrieving the abundance of H2 O and the location of the cloud deck (e.g., Benneke &
+Seager 2012, 2013). In this work, we confirmed these detections of
+water vapour, clouds and potentially sodium in a hot giant atmosphere, and we demonstrate that the improved wavelength coverage
+provided by NIRISS/SOSS is sufficient to break the cloud-metallicity
+degeneracy.
+
+Our work adds to the growing body of literature demonstrating that
+the inference of the transit and occulted spots properties with JWST
+observations can and should be done to avoid possible biases in
+atmospheric estimates (e.g., Bixel et al. 2019; Rackham et al. 2023).
+A semi-analytic tool like spotrod (Béky et al. 2014), used here, is
+less computationally expensive compared to other tools that use a
+pixelation approach to model the stellar disc. Parallelization of those
+tools could be a simple solution to further improve the computation
+time.
+Moreover, we found that modelling active features from light
+curves, with the current tools and knowledge, is a degenerate problem. The standard practice of fixing the orbital parameters using
+a white light curve fit, which also fixes the occulted spot size and
+position, may prevent ruling out some families of solutions. Therefore, we are currently developing a package to simultaneously fit all
+spectral channels using both wavelength-dependent and wavelengthindependent parameters. Still, theoretical advances are needed to
+understand the limits of inferences from occultations and break the
+degeneracy between starspot size and temperature. Fortunately, those
+degeneracies do not impact the retrieved transmission spectrum significantly. Furthermore, spotrod assumes that active features have
+a circular shape and the same limb-darkening law as the star. This
+can also impact the retrieved properties and make it more difficult
+to lift some degeneracies. The occulted feature may, moreover, have
+a more complex structure consisting of a cool spot and a hot facula,
+which could explain the smaller temperature difference retrieved for
+the occulted spot compared to the unocculted spots. Nonetheless, the
+retrieved stellar fraction of the occulted spot 𝑓oc. spot = 1.35 ± 0.02 %
+is coherent with our preferred solution for the coverage fraction of
+%.
+unocculted spots 𝑓unoc. spot = 12+5
+−3
+
+5.4 Accounting for Unocculted Heterogeneities in JWST
+Transmission Spectra
+Our best-fitting model suggests that the slope towards bluer wavelengths in this NIRISS/SOSS observation comes mainly from unocculted stellar heterogeneities. Our work shows that we should constrain planetary atmosphere and stellar contamination properties simultaneously with JWST NIRISS/SOSS data; otherwise, there is a
+risk of biasing atmospheric inferences. However, we could not distinguish clearly which of the four stellar contamination treatments investigated (one and two heterogeneities, one and two heterogeneities
+with free surface gravity) is the most plausible, but we were able
+to show that a particular choice of treatment does not significantly
+impact the atmospheric inferences.
+Furthermore, the spectra of active regions are currently modelled
+with 1D stellar models, which is another limitation, particularly for
+faculae (Norris et al. 2017; Johnson et al. 2021), because they fail to
+capture aspects of facular contrasts, such as the center-to-limb variation (e.g., Yeo et al. 2013) and the dependence on stellar metallicity
+(Witzke et al. 2018). More theoretical work, such as magnetohydrodynamic simulations of magnetic features, is needed to understand
+better and, thus, model the contrast of active regions more accurately
+as a function of stellar fundamental parameters and activity. In the
+meantime, we suggest that spots’ flux spectra be modelled with stellar
+models with lower surface gravities than the star.
+MNRAS 000, 1–20 (2023)
+
+18
+
+Marylou Fournier-Tondreau et al.
+
+6 CONCLUSION
+
+DATA AVAILABILITY
+
+We presented atmospheric retrieval analyses of two transmission
+spectra of HAT-P-18 b obtained with JWST NIRISS/SOSS, and
+HST/WFC3 with Spitzer/IRAC. We also modelled a spot-crossing
+event in the transit observed with NIRISS/SOSS. We confirmed that
+the wavelength coverage and spectral resolution of NIRISS/SOSS
+considerably improve the detection significance and the abundance
+constraints on chemical species compared to observations from HST
+and Spitzer combined. In including stellar heterogeneities in transit
+fits and atmospheric retrievals, we implemented new model considerations designed to fit the local surface gravity of stellar heterogeneities. This work is instructive for the upcoming JWST transit
+observations, particularly by informing the community on disentangling stellar and planetary atmosphere signals.
+
+All data used in this study are publicly available from the Barbara
+A. Mikulski Archive for Space Telescopes7 and the Spitzer Heritage
+Archive8 .
+
+ACKNOWLEDGEMENTS
+We thank Steven Rogowski for his initial work on HST and Spitzer
+data. This work is based on observations made with JWST, as well
+as the Hubble and Spitzer Space Telescopes. This project is undertaken with the financial support of the Canadian Space Agency.
+M.F.T. acknowledges financial support from the Fonds de Recherche
+du Québec — Nature et technologies (FRQNT) and funding from
+the Trottier Family Foundation in their support of iREx. R.J.M. acknowledges support for this work provided by NASA through the
+NASA Hubble Fellowship grant HST-HF2-51513.001, awarded by
+the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., for NASA,
+under contract NAS5-26555. M.R. acknowledges financial support
+from the Natural Sciences and Engineering Research Council of
+Canada (NSERC) as well as from FRQNT and iREx. C.P. acknowledges support from FRQNT and TEPS Ph.D. scholarships and the
+NSERC Vanier scholarship. K.M. acknowledges financial support
+from the FRQNT. O.L. acknowledges financial support from FRQNT
+and iREx. D.J. is supported by NRC Canada and by an NSERC Discovery Grant. J.D.T was supported for this work by NASA through
+the NASA Hubble Fellowship grant HST-HF2-51495.001-A awarded
+by the Space Telescope Science Institute, which is operated by the
+Association of Universities for Research in Astronomy, Incorporated,
+under NASA contract NAS5-26555.
+
+SOFTWARE
+– astropy; Astropy Collaboration et al. (2013, 2018)
+– batman; Kreidberg (2015)
+– dynesty; Speagle (2020)
+– emcee; Foreman-Mackey et al. (2013)
+– ExoTiC-LD; Wakeford & Grant (2022)
+– ipython; Pérez & Granger (2007)
+– juliet; Espinoza et al. (2019b)
+– matplotlib; Hunter (2007)
+– nestle; Skilling (2004)
+– numpy; Harris et al. (2020)
+– Poseidon; MacDonald (2023)
+– scipy; Virtanen et al. (2020)
+– spotrod; Béky et al. (2014)
+– supreme-SPOON; Radica et al. (2023)
+MNRAS 000, 1–20 (2023)
+
+REFERENCES
+Ahrer E., Wheatley P. J., Gandhi S., Kirk J., King G. W., Louden T., Welbanks
+L., 2023, MNRAS, 521, 5636
+Albert L., et al., 2023, PASP, 135, 075001
+Alexoudi X., Mallonn M., Keles E., Poppenhäger K., von Essen C., Strassmeier K. G., 2020, A&A, 640, A134
+Allard N. F., Spiegelman F., Kielkopf J. F., 2016, A&A, 589, A21
+Allard N. F., Spiegelman F., Leininger T., Molliere P., 2019, A&A, 628, A120
+Allart R., et al., 2018, Science, 362, 1384
+Allart R., et al., 2019, Astronomy and Astrophysics, 623, A58
+Astropy Collaboration et al., 2013, A&A, 558, A33
+Astropy Collaboration et al., 2018, AJ, 156, 123
+Barber R. J., Strange J. K., Hill C., Polyansky O. L., Mellau G. C., Yurchenko
+S. N., Tennyson J., 2014, MNRAS, 437, 1828
+Barclay T., Kostov V. B., Colón K. D., Quintana E. V., Schlieder J. E., Louie
+D. R., Gilbert E. A., Mullally S. E., 2021, AJ, 162, 300
+Barros S. C. C., Boué G., Gibson N. P., Pollacco D. L., Santerne A., Keenan
+F. P., Skillen I., Street R. A., 2013, MNRAS, 430, 3032
+Barstow J. K., Aigrain S., Irwin P. G. J., Kendrew S., Fletcher L. N., 2015,
+MNRAS, 448, 2546
+Béky B., Kipping D. M., Holman M. J., 2014, MNRAS, 442, 3686
+Benneke B., 2015, arXiv e-prints, p. arXiv:1504.07655
+Benneke B., Seager S., 2012, ApJ, 753, 100
+Benneke B., Seager S., 2013, ApJ, 778, 153
+Benneke B., et al., 2017, ApJ, 834, 187
+Benneke B., et al., 2019a, Nature Astronomy, 3, 813
+Benneke B., et al., 2019b, ApJ, 887, L14
+Berta Z. K., Charbonneau D., Bean J., Irwin J., Burke C. J., Désert J.-M.,
+Nutzman P., Falco E. E., 2011, ApJ, 736, 12
+Bixel A., et al., 2019, AJ, 157, 68
+Brown T. M., 2001, ApJ, 553, 1006
+Bruno G., et al., 2020, MNRAS, 491, 5361
+Bruno G., et al., 2022, MNRAS, 509, 5030
+Buchner J., et al., 2014, Astronomy and Astrophysics, 564, A125
+Charbonneau D., Brown T. M., Noyes R. W., Gilliland R. L., 2002, ApJ, 568,
+377
+Coles P. A., Yurchenko S. N., Tennyson J., 2019, MNRAS, 490, 4638
+Coulombe L.-P., et al., 2023, Nature, 620, 292
+Darveau-Bernier A., et al., 2022, Publications of the Astronomical Society
+of the Pacific, 134, 094502
+Deming D., et al., 2013, ApJ, 774, 95
+Deming D., et al., 2015, A Metallicity and Cloud Survey of Exoplanetary
+Atmospheres Prior to JWST, HST Proposal. Cycle 23, ID. #14260
+Desert J.-M., Deming D., Knutson H., Bean J., Fortney J., Burrows A.,
+Showman A., 2012, New Frontiers for Comparative Exoplanetology In
+the Era of Kepler, Spitzer Proposal ID 90092
+Doyon R., et al., 2023, PASP, 135, 098001
+Ehrenreich D., et al., 2015, Nature, 522, 459
+Espinoza N., et al., 2019a, MNRAS, 482, 2065
+Espinoza N., Kossakowski D., Brahm R., 2019b, MNRAS, 490, 2262
+Espinoza N., et al., 2022, arXiv e-prints, p. arXiv:2211.01459
+Feinstein A. D., et al., 2023, Nature, 614, 670
+Feroz F., Hobson M. P., Bridges M., 2009, MNRAS, 398, 1601
+Foreman-Mackey D., Hogg D. W., Lang D., Goodman J., 2013, Publications
+of the Astronomical Society of the Pacific, 125, 306
+
+7
+
+https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal
+.html
+8 https://sha.ipac.caltech.edu/applications/Spitzer/SHA/
+
+HAT-P-18 b with JWST NIRISS/SOSS
+Foster C. L., Tinker M. L., Nurre G. S., Till W. A., 1995, Journal of Spacecraft
+and Rockets, 32, 634
+Fu G., et al., 2022, ApJ, 940, L35
+Gandhi S., Madhusudhan N., 2017, MNRAS, 472, 2334
+Gandhi S., Madhusudhan N., 2018, MNRAS, 474, 271
+Ginski C., et al., 2016, MNRAS, 457, 2173
+Harris C. R., et al., 2020, Nature, 585, 357
+Hartman J. D., et al., 2011, ApJ, 726, 52
+Hunter J. D., 2007, Computing in Science & Engineering, 9, 90
+Husser T. O., Wende-von Berg S., Dreizler S., Homeier D., Reiners A.,
+Barman T., Hauschildt P. H., 2013, A&A, 553, A6
+Iyer A. R., Line M. R., 2020, ApJ, 889, 78
+Jiang C., Chen G., Pallé E., Murgas F., Parviainen H., Yan F., Ma Y., 2021,
+A&A, 656, A114
+Johnson L. J., Norris C. M., Unruh Y. C., Solanki S. K., Krivova N., Witzke
+V., Shapiro A. I., 2021, MNRAS, 504, 4751
+Karman T., et al., 2019, Icarus, 328, 160
+Kipping D. M., 2013, MNRAS, 435, 2152
+Kirk J., Wheatley P. J., Louden T., Doyle A. P., Skillen I., McCormac J., Irwin
+P. G. J., Karjalainen R., 2017, MNRAS, 468, 3907
+Kirk J., et al., 2021, AJ, 162, 34
+Komacek T. D., Tan X., Gao P., Lee E. K. H., 2022, ApJ, 934, 79
+Kreidberg L., 2015, Publications of the Astronomical Society of the Pacific,
+127, 1161
+Kreidberg L., et al., 2014, Nature, 505, 69
+Lecavelier Des Etangs A., Pont F., Vidal-Madjar A., Sing D., 2008, A&A,
+481, L83
+Li G., Gordon I. E., Rothman L. S., Tan Y., Hu S.-M., Kassi S., Campargue
+A., Medvedev E. S., 2015, The Astrophysical Journal Supplement Series,
+216, 15
+Lim O., et al., 2023, arXiv e-prints, p. arXiv:2309.07047
+Line M. R., Parmentier V., 2016, ApJ, 820, 78
+MacDonald R. J., 2023, The Journal of Open Source Software, 8, 4873
+MacDonald R. J., Lewis N. K., 2022, ApJ, 929, 20
+MacDonald R. J., Madhusudhan N., 2017, MNRAS, 469, 1979
+Madhusudhan N., 2019, ARA&A, 57, 617
+Madhusudhan N., Seager S., 2009, ApJ, 707, 24
+Madhusudhan N., Agúndez M., Moses J. I., Hu Y., 2016, Space Sci. Rev.,
+205, 285
+Magic Z., Chiavassa A., Collet R., Asplund M., 2015, A&A, 573, A90
+McCullough P. R., Crouzet N., Deming D., Madhusudhan N., 2014, ApJ,
+791, 55
+Moran S. E., et al., 2023, ApJ, 948, L11
+Moses J. I., et al., 2011, ApJ, 737, 15
+Mugrauer M., Michel K.-U., 2021, Astronomische Nachrichten, 342, 840
+Mukherjee P., Parkinson D., Liddle A. R., 2006, The Astrophysical Journal,
+638, L51
+Norris C. M., Beeck B., Unruh Y. C., Solanki S. K., Krivova N. A., Yeo K. L.,
+2017, A&A, 605, A45
+Nortmann L., et al., 2018, Science, 362, 1388
+Oshagh M., Santos N. C., Ehrenreich D., Haghighipour N., Figueira P., Santerne A., Montalto M., 2014, A&A, 568, A99
+Paragas K., et al., 2021, The Astrophysical Journal, 909, L10
+Parmentier V., Fortney J. J., Showman A. P., Morley C., Marley M. S., 2016,
+ApJ, 828, 22
+Patel J. A., Espinoza N., 2022, AJ, 163, 228
+Pérez F., Granger B. E., 2007, Computing in Science and Engineering, 9, 21
+Perrin M. D., Sivaramakrishnan A., Lajoie C.-P., Elliott E., Pueyo L., Ravindranath S., Albert L., 2014, in Oschmann Jacobus M. J., Clampin M.,
+Fazio G. G., MacEwen H. A., eds, Society of Photo-Optical Instrumentation Engineers (SPIE) Conference Series Vol. 9143, Space Telescopes
+and Instrumentation 2014: Optical, Infrared, and Millimeter Wave. p.
+91433X, doi:10.1117/12.2056689
+Piaulet C., et al., 2023, Nature Astronomy, 7, 206
+Pinhas A., Rackham B. V., Madhusudhan N., Apai D., 2018, MNRAS, 480,
+5314
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Lodi L., 2018, MNRAS, 480, 2597
+
+19
+
+Pont F., et al., 2007, A&A, 476, 1347
+Pont F., Knutson H., Gilliland R. L., Moutou C., Charbonneau D., 2008,
+MNRAS, 385, 109
+Pont F., Sing D. K., Gibson N. P., Aigrain S., Henry G., Husnoo N., 2013,
+MNRAS, 432, 2917
+Pontoppidan K. M., et al., 2022, ApJ, 936, L14
+Rackham B. V., de Wit J., 2023, arXiv e-prints, p. arXiv:2303.15418
+Rackham B. V., Apai D., Giampapa M. S., 2018, ApJ, 853, 122
+Rackham B. V., et al., 2023, RAS Techniques and Instruments, 2, 148
+Radica M., et al., 2022, PASP, 134, 104502
+Radica M., et al., 2023, MNRAS, 524, 835
+Rathcke A. D., et al., 2021, AJ, 162, 138
+Richard C., et al., 2012, J. Quant. Spectrosc. Radiative Transfer, 113, 1276
+Rothman L. S., et al., 2010, J. Quant. Spectrosc. Radiative Transfer, 111,
+2139
+Ryabchikova T., Piskunov N., Kurucz R. L., Stempels H. C., Heiter U., Pakhomov Y., Barklem P. S., 2015, Physica Scripta, 90, 054005
+Salz M., et al., 2018, A&A, 620, A97
+Seager S., Sasselov D. D., 2000, ApJ, 537, 916
+Shaw J. R., Bridges M., Hobson M. P., 2007, Monthly Notices of the Royal
+Astronomical Society, 378, 1365
+Sing D. K., et al., 2011, MNRAS, 416, 1443
+Sing D. K., et al., 2016, Nature, 529, 59
+Skilling J., 2004, in Fischer R., Preuss R., Toussaint U. V., eds, American
+Institute of Physics Conference Series Vol. 735, Bayesian Inference and
+Maximum Entropy Methods in Science and Engineering: 24th International Workshop on Bayesian Inference and Maximum Entropy Methods
+in Science and Engineering. pp 395–405, doi:10.1063/1.1835238
+Solanki S. K., 2003, A&ARv, 11, 153
+Spake J. J., et al., 2018, Nature, 557, 68
+Speagle J. S., 2020, Monthly Notices of the Royal Astronomical Society, 493,
+3132
+Stock J. W., Kitzmann D., Patzer A. B. C., 2022, MNRAS, 517, 4070
+Tashkun S. A., Perevalov V. I., 2011, Journal of Quantitative Spectroscopy
+and Radiative Transfer, 112, 1403
+Taylor J., et al., 2023, MNRAS, 524, 817
+Tennyson J., et al., 2016, Journal of Molecular Spectroscopy, 327, 73
+Thompson A., et al., 2023, arXiv e-prints, p. arXiv:2302.04574
+Tinetti G., et al., 2007, Nature, 448, 169
+Townsend R., Lopez A., 2023, The Journal of Open Source Software, 8, 4602
+Tsiaras A., et al., 2018, AJ, 155, 156
+Venot O., Hébrard E., Agúndez M., Dobrĳevic M., Selsis F., Hersant F., Iro
+N., Bounaceur R., 2012, A&A, 546, A43
+Virtanen P., et al., 2020, Nature Methods, 17, 261
+Vissapragada S., et al., 2022, The Astronomical Journal, 164, 234
+Wakeford H., Grant D., 2022, Exo-TiC/ExoTiC-LD: ExoTiC-LD v2.1 Zenodo
+Release, Zenodo, doi:10.5281/zenodo.6809899
+Wakeford H. R., Sing D. K., 2015, A&A, 573, A122
+Wakeford H. R., Sing D. K., Evans T., Deming D., Mandell A., 2016, ApJ,
+819, 10
+Welbanks L., Madhusudhan N., 2019, AJ, 157, 206
+Welbanks L., Madhusudhan N., 2021, ApJ, 913, 114
+Welbanks L., Madhusudhan N., 2022, ApJ, 933, 79
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,
+Leininger T., 2019, ApJ, 887, L20
+Witzke V., Shapiro A. I., Solanki S. K., Krivova N. A., Schmutz W., 2018,
+A&A, 619, A146
+Woitke P., Helling C., Hunter G. H., Millard J. D., Turner G. E., Worters M.,
+Blecic J., Stock J. W., 2018, A&A, 614, A1
+Yeo K. L., Solanki S. K., Krivova N. A., 2013, A&A, 550, A95
+Yurchenko S. N., Tennyson J., 2014, MNRAS, 440, 1649
+Yurchenko S. N., Barber R. J., Tennyson J., 2011, MNRAS, 413, 1828
+Yurchenko S. N., Amundsen D. S., Tennyson J., Waldmann I. P., 2017, Astronomy and Astrophysics, 605, A95
+
+MNRAS 000, 1–20 (2023)
+
+20
+
+Marylou Fournier-Tondreau et al.
+
+APPENDIX A: ADDITIONAL REDUCTION
+We carried out an independent reduction on the HAT-P-18 b SOSS
+TSO using NAMELESS (described in depth in Coulombe et al. 2023).
+We applied all stage 1 steps of the jwst pipeline except for the dark
+current subtraction. We subsequently applied the world coordinate
+system, source type, and flat field steps of stage 2. We proceeded with
+the background subtraction, scaling independently the two regions
+separated by the jump of the model background provided by STScI,
+as described in detail in Lim et al. (2023). Treatment of the 1/ 𝑓
+noise was performed by scaling each individual column of the trace
+independently and finding the value that results in the lowest Chisquare for a given column and integration (Coulombe et al. 2023).
+Finally, we extracted the 2D spectra using the getSimpleSpectrum
+function of the transitspectroscopy pipeline9 with an aperture
+width of 30 pixels.
+We perform the light curve fitting on the extracted spectrophotometric observation in an identical manner to the one described
+in Section 3. We fix the orbital parameters (𝑇0 , 𝑏, 𝑎/𝑅* ) to the
+best-fitting values from the order 1 white light curve fit of the
+supreme-SPOON pipeline to ensure consistency. A comparison of
+the best-fitting white light curve parameters for NIRISS/SOSS with
+the two different pipelines is available in Table A1. We note that the
+parameter values of 𝑅p /𝑅* , b and 𝑎/𝑅* differ by 1.2-1.3 𝜎. These
+parameters are correlated (e.g., see the corner plot for one of the
+broadband light curve fits; Figure B4), and each reduction may simply prefer a slightly different place in the same family of solutions
+with a comparable agreement. The retrieved transmission spectrum,
+along with the one from the reference supreme-SPOON reduction,
+are shown in Figure A1. These transmission spectra obtained through
+two different pipelines are in overall good agreement; showing consistent transit depths and features. However, the amplitude of the CO2
+and Na features are different between the two reductions (similarly
+to, e.g., Radica et al. 2023) and would lead to some differences in the
+retrieved abundances.
+
+APPENDIX B: ADDITIONAL MATERIALS
+
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+9
+
+https://github.com/nespinoza/transitspectroscopy
+
+MNRAS 000, 1–20 (2023)
+
+HAT-P-18 b with JWST NIRISS/SOSS
+
+21
+
+Table A1. Comparison of best-fitting “white” light curve parameters
+Pipeline
+
+Spot-crossing
+
+t0 [BJD - 2400000]
+
+Rp /R∗
+
+b
+
+a/R∗
+
+q1
+
+q2
+
+NIRISS
+supremeSPOON
+
+Masked
+Modelled
+
+59743.353393+0.000018
+−0.000017
+59743.353403+0.000019
+−0.000017
+
+0.1377+0.0003
+−0.0003
+0.1379+0.0003
+−0.0004
+
+0.398+0.009
+−0.009
+0.429+0.010
+−0.010
+
+15.31+0.05
+−0.05
+15.32+0.05
+−0.05
+
+0.20+0.02
+−0.02
+0.25+0.03
+−0.02
+
+0.31+0.05
+−0.05
+0.40+0.05
+−0.05
+
+NAMELESS
+
+Masked
+
+59743.35340+0.00002
+−0.00002
+
+0.1371+0.0004
+−0.0004
+
+0.380+0.013
+−0.015
+
+15.42+0.07
+−0.07
+
+0.19+0.02
+−0.02
+
+0.33+0.06
+−0.05
+
+WFC3
+
+—
+
+57430
+
+0.1373+0.0004
+−0.0004
+
+0.373+0.019
+−0.019
+
+16.69+0.15
+−0.15
+
+0.179179
+
+0.296171
+
+Note: For the HST/WFC3 white light curve fit, the mid-transit time and the two parameters of the quadratic limb darkening law were
+fixed to those values. Note that the impact parameter value for the fit with the spot-crossing modelled is slightly higher due to a different model being used (spotrod instead of batman). There are value differences for the limb darkening coefficients because of the
+different bandpasses (see text for exact wavelength ranges).
+
+20000
+
+supreme-SPOON pixel
+NAMELESS pixel
+
+19750
+
+supreme-SPOON R = 100
+NAMELESS R = 100
+
+(Rp/R * )2 [ppm]
+
+19500
+19250
+19000
+18750
+18500
+
+Diff [ppm]
+
+18250
+500
+0
+-500
+-1000
+
+0.6
+
+0.8
+
+1
+
+1.5
+
+Wavelength [ m]
+
+2
+
+2.5
+
+Figure A1. Comparison of transmission spectra for HAT-P-18 b obtained with two different pipelines: supreme-SPOON (blue) and NAMELESS (black). Top:
+Transmission spectra are shown binned to a constant resolving power of 𝑅 = 100 (darker points) and at the pixel resolution (faded points). Bottom: Difference
+between the NAMELESS’ and supreme-SPOON’s pipeline.
+
+MNRAS 000, 1–20 (2023)
+
+22
+
+Marylou Fournier-Tondreau et al.
+
+Figure B1. HST/WFC3 binned spectrophotometric light curves, along with the best-fitting transit models overplotted (black) for both visits. Light curves are
+arbitrarily offset for clarity. Right: Residuals from the different light curve fits with the associated root-mean-square (RMS) scatter.
+
+Figure B2. Spitzer/IRAC light curves. Top: Best-fitting transit models (black), overlaid with the systematics-corrected data (red circles), showing channel 1
+(3.6 𝜇m) and channel 2 (4.5 𝜇m) in the left and right panel, respectively. Bottom: Residuals from the light curve fits.
+
+MNRAS 000, 1–20 (2023)
+
+HAT-P-18 b with JWST NIRISS/SOSS
+
+23
+
+250
+
+Spatial Pixel
+
+200
+150
+100
+50
+0
+
+0
+
+250
+
+500
+
+750
+
+1000
+
+1250
+
+Spectral Pixel
+
+1500
+
+1750
+
+2000
+
+Figure B3. Exposure in the NIRISS/SOSS F277W filter (2.5 ≤ 𝜆 ≤ 2.85), highlighting the positions of undispersed contaminants. The extraction apertures for
+orders 1 and 2 are denoted in red and blue respectively. Regions of each order that are masked due to the presence of a contaminant are denoted by the black
+dashed lines (see text for exact wavelength ranges that are masked).
+
+MNRAS 000, 1–20 (2023)
+
+13 14 15 16 17
+0 0 0 0 0
+0.0
+0
+0.0 032
+00
+0.0 36
+0
+0.0 040
+0
+0.0 044
+00
+4
+0.1 8
+35
+0.1 0
+36
+0.1 5
+38
+0
+0.3
+75
+0.4
+0
+0.4 0
+2
+0.4 5
+50
+
+t0
++3.353
+
+Rp /R *
+
+MNRAS 000, 1–20 (2023)
+15
+
+.15
+
+b
+15
+.30
+
+a/R *
+0.2
+0
+0.2
+5
+0.3
+0
+0.3
+5
+
+.45
+
+15
+
+q1
+0.3
+0.4
+0.5
+0
+0.0 .6
+6
+0.0 0
+7
+0.0 5
+9
+0.1 0
+05
+
+q2
+xspot
+0.2
+0.4
+0.6
+0.8
+0.0
+8
+0.1
+6
+0.2
+4
+0.3
+2
+
+yspot
+Rspot
+0.4
+
+Fspot /F *
+1
+2
+3
+4
+
+0.8
+
+0.6
+
+zpt
+1e 5
+
+13
+0
+14
+0
+15
+0
+16
+0
+17
+0
+
+1
+
+2
+
+zpt
+3
+
+4
+
+Fspot /F *
+
+0.4 0.6 0.8
+
+Rspot
+
+0.0 0.1 0.2 0.3
+8 6 4 2
+
+y
+
+x
+
+spot
+0 0 0 spot
+0
+0.2 0.4 0.6 0..8060 .075 .090 .105
+
+q2
+
+q1
+
+0.3 0.4 0.5 0.6 0.20 0.25 0.30 0.35
+
+15 1a/R
+1*
+0 0 0 b0
+.15 5.30 5.45 .375 .400 .425 .450
+
+0.1 0R.1 p /R
+0*
+35 36 .138
+0 5 0
+
+24
+Marylou Fournier-Tondreau et al.
+
+1e 5
+
+Figure B4. Posterior probability distributions from the NIRISS/SOSS broadband light curve fit with spotrod. This corresponds to the joint fit of the orbital
+and starspot parameters.
+
+HAT-P-18 b with JWST NIRISS/SOSS
+1.006
+
+Theory (from Eq. 4)
+
+25
+
+Data (Rp/Rp, 0)2
+
+Stellar Contamination Factor
+
+1.004
+1.002
+1.000
+0.998
+0.996
+0.994
+
+0.6
+
+0.8
+
+1
+
+1.5
+
+Wavelength [ m]
+
+2
+
+2.5
+
+Figure B5. Stellar contamination on the transmission spectrum due to the occulted spot. The contamination factor (blue) represents the squared ratio of the
+planet’s apparent radius Rp over the planet’s true radius Rp,0 . The former corresponds to a transit depth computed with a spot-crossing masked and the latter
+with a spot-crossing modelled. The theoretical factor (red) was derived from Eq. 4.
+
+MNRAS 000, 1–20 (2023)
+
+

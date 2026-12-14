@@ -1,0 +1,1440 @@
+                                               MNRAS 000, 1–15 (2022)                             Preprint 30 June 2023              Compiled using MNRAS LATEX style file v3.0
+
+
+
+
+                                               nautilus: boosting Bayesian importance nested sampling
+                                               with deep learning
+                                               Johannes U. Lange1,2,3,4⋆
+                                               1 Kavli Institute for Particle Astrophysics and Cosmology and Department of Physics, Stanford University, CA 94305, USA
+                                               2 Department of Astronomy and Astrophysics, University of California, Santa Cruz, CA 95064, USA
+                                               3 Department of Physics, University of Michigan, Ann Arbor, MI 48109, USA
+                                               4 Leinweber Center for Theoretical Physics, University of Michigan, Ann Arbor, MI 48109, USA
+arXiv:2306.16923v1 [astro-ph.IM] 29 Jun 2023
+
+
+
+
+                                               Accepted xxx. Received xxx
+
+
+
+                                               ABSTRACT
+                                               We introduce a novel approach to boost the efficiency of the importance nested sampling (INS) technique for Bayesian
+                                               posterior and evidence estimation using deep learning. Unlike rejection-based sampling methods such as vanilla
+                                               nested sampling (NS) or Markov chain Monte Carlo (MCMC) algorithms, importance sampling techniques can use
+                                               all likelihood evaluations for posterior and evidence estimation. However, for efficient importance sampling, one
+                                               needs proposal distributions that closely mimic the posterior distributions. We show how to combine INS with deep
+                                               learning via neural network regression to accomplish this task. We also introduce nautilus, a reference open-source
+                                               Python implementation of this technique for Bayesian posterior and evidence estimation. We compare nautilus
+                                               against popular NS and MCMC packages, including emcee, dynesty, UltraNest and pocoMC, on a variety of
+                                               challenging synthetic problems and real-world applications in exoplanet detection, galaxy SED fitting and cosmology.
+                                               In all applications, the sampling efficiency of nautilus is substantially higher than that of all other samplers, often by
+                                               more than an order of magnitude. Simultaneously, nautilus delivers highly accurate results and needs fewer likelihood
+                                               evaluations than all other samplers tested. We also show that nautilus has good scaling with the dimensionality of
+                                               the likelihood and is easily parallelizable to many CPUs.
+                                               Key words: methods: statistical – methods: data analysis – software: data analysis
+
+
+
+                                               1 INTRODUCTION                                                    In the context of Bayesian inference, one may estimate pa-
+                                                                                                                 rameter expectation values such as the means and uncertain-
+                                               Modern astronomy and cosmology rely heavily on Bayesian
+                                                                                                                 ties of individual model parameters θi . Similarly, Bayesian
+                                               inference. This allows us to estimate or update our belief
+                                                                                                                 model comparison involves estimating the normalizing con-
+                                               in the probability distribution of model parameters in the
+                                                                                                                 stant, the Bayesian evidence Z(D). In both cases, this in-
+                                               presence of experimental data. Using Bayes’ theorem, we can
+                                                                                                                 volves multi-dimensional integrals over the posterior P (Θ|D)
+                                               calculate the probability density of the model parameters Θ
+                                                                                                                 and is often practically impossible with standard integration
+                                               given observational data D via
+                                                                                                                 methods. For traditional numerical methods such as Gaus-
+                                                             L(D|Θ)π(Θ)                                          sian quadrature, the number of likelihood evaluations scales
+                                               P (Θ|D) =                .                                (1)
+                                                                Z(D)                                             as O(exp(Ndim )), where Ndim is the number of model pa-
+                                               In the above equation, P (Θ|D) is the so-called posterior dis-    rameters or dimensions, and can quickly become unfeasi-
+                                               tribution of model parameters. Similarly, L(D|Θ) is the like-     ble. Instead, Bayesian analysis methods often rely on Monte-
+                                               lihood, the probability density of observing D given model        Carlo methods such as Markov chain Monte Carlo (MCMC),
+                                               parameters Θ. π(Θ) is the prior probability and represents        with emcee (Foreman-Mackey et al. 2013) being one of the
+                                               our prior knowledge or expectation of model parameters. Fi-       most widely-used implementations in astronomy. In MCMC,
+                                               nally, Z(D) is the Bayesian model evidence and represents         one generates a sequence, a Markov chain, of samples of Θ
+                                               the probability of obtaining D, averaged over all model pa-       that, on average, are distributed proportionally to P (Θ|D).
+                                               rameters. Given the normalisation of the posterior probabil-      One can then estimate posterior quantities, such as one-
+                                                   R
+                                               ity, P (Θ|D)dΘ = 1, the Bayesian evidence is computed via         dimensional parameter uncertainties, using samples from the
+                                                                                                                 Markov chain. While MCMC breaks the steep dimensional-
+                                                         Z                                                       ity scaling of standard integration methods, it is still compu-
+                                               Z(D) =        L(D|Θ)π(Θ)dΘ .                              (2)     tationally expensive, often requiring millions of evaluations
+                                                                                                                 of L(D|Θ). Furthermore, MCMC may require hand-tuning
+                                                                                                                 algorithm hyper-parameters, and results must be carefully
+                                               ⋆   email: julange.astro@pm.me
+
+                                               © 2022 The Authors
+2     J. U. Lange
+checked for convergence. Finally, MCMC by itself cannot be          mation about the live set to make proposals from a much
+used to estimate the Bayesian evidence, and it struggles with       smaller bounding sub-volume around the live points, keep-
+multi-modal distributions with widely separated peaks.              ing sampling efficiency high as the live set volume decreases.
+   Especially in astronomy and cosmology, nested sampling           However, the expectation that the volume of the live set de-
+(NS; Skilling 2004) has emerged as one of the most widely-          creases exponentially is only valid if new points are proposed
+used alternatives to MCMC. In NS, we start by randomly              uniformly from the entire live set volume. In other words, the
+drawing a large number Nlive of “points” from the entire prior      results of the NS algorithm would be biased if the proposal
+set and evaluate their likelihood. These points form the so-        volume does not fully encompass the so-called iso-likelihood
+called live set. Afterwards, we iteratively update the live set     surface, the set of points for which L = Lmin . Given the diffi-
+by drawing new samples from the prior. Whenever we draw             culty of estimating such volumes in high-dimensional spaces,
+a new point with a likelihood higher than the lowest value          NS implementations typically weigh accuracy against sam-
+in the live set, Lmin , we replace the lowest-likelihood point      pling efficiency. If the proposal volume for new points is larger
+with the newly drawn one. Points that left the live set consti-     (smaller), one misses less (more) of the iso-likelihood surface
+tute the inactive set. By construction, the live set will contain   while having a smaller (larger) fraction of points accepted.
+points of ever-increasing likelihood. The NS algorithm stops        We refer the reader to Ashton et al. (2022) for a detailed
+once the likelihood does not improve substantially anymore.         review of the NS algorithm and its implementations.
+One can show that the volume that the live set represents              More recently, Feroz et al. (2019) introduced a variation of
+shrinks, on average, exponentially each time a point in the         the NS algorithm called INS. In essence, instead of relying
+live set is replaced. Using this property, one can combine live     on the expectation that the live set volume shrinks exponen-
+and inactivate sets to produce samples from the posterior           tially, we use the fact that with certain sampling strategies,
+and estimate the Bayesian evidence (Skilling 2004). Popu-           so-called region samplers, we can very accurately estimate
+lar implementations of NS include MultiNest (Feroz et al.           the distribution from which new points are proposed. Using
+2009), PolyChord (Handley et al. 2015) and and dynesty              this distribution as a pseudo-importance function, one then
+(Speagle 2020).                                                     assigns a weight to all the points drawn, whether they ever
+   In recent years, there has been increased interest in using      make it into the live set or not. Using this insight, compared
+deep learning based on neural networks to improve Bayesian          to the original NS algorithm, the INS algorithm can use all
+Monte-Carlo methods (see, e.g. Jia & Seljak 2019; Moss 2020;        points for which the likelihood was evaluated to estimate the
+Karamanis et al. 2022b; To et al. 2023). Following this idea,       posterior and evidence, not just the small fraction that made
+in this work, we present a new Bayesian inference algorithm         it into the live set. Another advantage of INS is that it is not
+based on combining importance nested sampling (INS; Feroz           necessary for the proposal volume to fully encompass the iso-
+et al. 2019), an extension of traditional NS, with neural net-      likelihood surface for the results to be accurate. Thus, the
+works for efficient proposals. We show that this new algo-          INS algorithm has the potential to produce more accurate
+rithm has several significant benefits over popular Bayesian        results than practical implementations of the NS algorithm.
+inference codes.                                                    The following gives an overview of the INS algorithm imple-
+   The outline of the paper is as follows. In section 2, we de-     mented in this work. Although similar, we note a few essential
+scribe the INS algorithm and also introduce improvements            differences between the INS algorithm described here and the
+over the original algorithm described in Feroz et al. (2019).       one outlined in Feroz et al. (2019). This includes the ability
+In section 3, we explain how we can use neural networks to          to draw additional samples after the initial algorithm ter-
+boost the sampling efficiency of the algorithm further. After-      minated, making our version a “dynamic” INS algorithm in
+wards, in section 4, we test our algorithm as implemented           analogy to dynamic NS algorithms (Higson et al. 2019). As
+in the nautilus Python package against various established          a result, this new algorithm has two phases: an exploration
+Bayesian codes. Finally, we discuss our findings in section         phase and an optional sampling phase. In this section, we
+5 and conclude in 6. Throughout this work, we use log to            start by reviewing the aspect of importance sampling in the
+denote the natural logarithm.                                       proposed INS algorithm before describing the two phases.
+
+
+
+2 IMPORTANCE NESTED SAMPLING                                        2.1 Importance sampling
+
+Within Bayesian posterior and evidence estimation, we typi-         During the exploration phase, we sample points from expo-
+cally want to achieve several goals. First, we want to estimate     nentially shrinking bounding volumes Bi . A schematic view
+the region of parameter space Θ that exhibits the highest           of this approach is shown in Fig. 1. Let us define the i-th
+likelihood L(D|Θ). Second, we want to draw random sam-              shell as the difference of Bi and all subsequent bounds Bk ,
+ples proportional to the posterior P (Θ|D) ∝ L(D|Θ)π(Θ).                       
+                                                                                  Nshells
+                                                                                            
+And third, we may want to calculate the Bayesian evidence           Si = Bi \ ∪k=i+1      Bk .                               (3)
+Z(D) for Bayesian model comparison.
+   Naive implementations of the NS algorithm would suffer           When defined this way, no shells overlap, and the union of all
+from an extremely low sampling efficiency: as the volume of         shells represents the entire prior space. Thus, each point in
+the live set shrinks exponentially, so does the fractional vol-     the prior can be uniquely associated with a shell. If each shell
+ume compared to the prior. Always drawing new points from           is uniformly sampled, we can define a pseudo-importance
+the entire prior would quickly result in virtually no new live      sampling density g via
+points. Practical implementations of the NS algorithm such                   Ni
+as MultiNest (Feroz et al. 2009) thus typically use infor-          g(Θ) =                                                       (4)
+                                                                             Vi
+
+MNRAS 000, 1–15 (2022)
+                                                                 nautilus: boosting importance nested sampling                            3
+
+                 Iteration 1                                   Iteration 2                                   Iteration 3
+
+
+
+
+Figure 1. Schematic view of the exploration phase of the INS algorithm. We start by sampling the entire prior uniformly with random
+points. Then, the points with the highest likelihood are identified, and the volume they represent is sampled further. This step is repeated
+until a convergence criterion is met.
+
+
+where Vi corresponds to the volume of the i-th shell and Ni             into the value of the cumulative distribution function (CDF)
+is the corresponding number of points sampled. While the                at θi ,
+points evaluated by the INS algorithm sample g, we can make
+                                                                               Zθi
+them sample the posterior through an importance weighting
+of each point,                                                          θi =         π(θ̃i )dθ̃i .                                      (7)
+                                                                               −∞
+     L(D|Θ)π(Θ)
+w=              .                                              (5)      By definition, the transformed parameter values are in the
+        g(Θ)
+                                                                        unit range and have a flat prior. We note that not all priors
+Finally, the estimate for the evidence Z has a similarly simple         may be separable. We refer the reader to Alsing & Handley
+estimator,                                                              (2021) for a detailed discussion of the prior transform for the
+          X                                                             NS algorithm and how to implement arbitrary prior distribu-
+Z(D) =        wk .                                          (6)         tions using parametric bijectors. Additionally, in appendix B,
+          k
+                                                                        we describe a simple alternative approach of implementing
+Fig. 2 gives a schematic view of how the results from differ-           non-separable priors by absorbing the prior into the likeli-
+ent shells are combined to estimate the posterior. During the           hood (Feroz et al. 2009).
+sampling phase, we can sample each shell further, i.e., add
+more points, to enhance our estimates of the posterior and              Algorithm 1 Exploration Phase
+the evidence. Even more, we can do so dynamically, adding                1: B ← Hypercube
+points to those shells that add the largest uncertainties to             2: Lmin ← 0
+our posterior and evidence estimates.                                    3: live set ← Nlive points from B
+   We note that the original INS algorithm presented in                  4: while flive > flive,max do
+Feroz et al. (2019) and implemented in MultiNest assumed                 5:     N ←0
+strictly shrinking bounding volumes, i.e., Bi ⊂ Bk for all               6:     while N < Nupdate do
+i > k. This allowed the algorithm not to store information               7:         draw point Θ from B
+about all bounding volumes, only the most recent one. How-               8:         if L(Θ) > Lmin then
+ever, the above assumption is unlikely to be correct in non-             9:             N ←N +1
+trivial INS applications. The boundaries that MultiNest                 10:         end if
+draws are based on multi-ellipsoidal decomposition and may              11:     end while
+partially reach outside of previous bounds. We speculate that           12:     live set ← Nlive points with highest L(Θ)
+this may be partially responsible for some of the apparent bi-          13:     B ← new bound around live set
+ases in the INS results of MultiNest reported in the litera-            14:     Lmin ← lowest L(Θ) of live set
+ture (Lemos et al. 2023) and in seen in other tests conducted           15: end while
+by the author.
+                                                                           Algorithm 1 gives a schematic view of the exploration phase
+                                                                        of the INS algorithm. The two important parameters during
+2.2 Exploration phase
+                                                                        that phase are Nlive , the number of live points, and Nupdate ,
+In line with NS algorithms, we first assume that the prior              the number of “updates” before a new bound is drawn. Here,
+space Θ = (θ1 , θ2 , ..., θn ) is an n-dimensional hypercube, i.e.,     we define an update as drawing a point with a likelihood
+0 ⩽ θi < 1 for all 1 ⩽ i ⩽ n, and that the prior on Θ is flat,          higher than the lowest likelihood of the live set used to draw
+i.e., π(Θ) ≡ 1. While this is not true for general priors, in           the current bound. At the beginning of the INS algorithm,
+many applications, i.e., those where the prior is separable, one        the bound we draw from is the entire prior volume, the n-
+can achieve this via a prior transform where θi is transformed          dimensional hypercube. Without prior knowledge about the
+
+                                                                                                                 MNRAS 000, 1–15 (2022)
+4     J. U. Lange
+
+             Posterior Shell 1                            Posterior Shell 2                            Posterior Shell 3
+
+
+
+
+Figure 2. Schematic view of how the INS algorithm estimates the posterior. For each shell, the volume is sampled uniformly so we can
+assign a corresponding sampling density g. We then assign an importance weight to each point proportional to the ratio of its likelihood
+L to the sampling density g. The total posterior is then estimated by summing the contributions from all shells. Although we receive a
+weighted posterior sample, for visualization purposes, we downsampled points in the above figure according to the importance weight to
+receive an equal-weighted posterior sample.
+
+
+likelihood, the corresponding minimum likelihood we seek to           Algorithm 2 Sampling Phase
+achieve is Lmin = 0. Thus, at the beginning of the INS al-             1: while Neff ⩽ Neff,min do
+gorithm, we draw Nlive + Nupdate points sampled uniformly              2:    i ← arg maxi Zi /(Neff,i Ni )1/2
+from the unit hypercube. The first Nlive points initiate the           3:    draw point Θ from Si
+live set, and drawing Nupdate points leads to Nupdate updates          4:    Ni ← Ni + 1
+since any likelihood should be positive. Thus, we have suc-            5:    update Neff , Neff,i and Zi
+cessfully filled the first bound, the unit hypercube. We now           6: end while
+define the new live set as the Nlive points with the highest
+likelihood out of the Nlive + Nupdate points we already drew.
+                                                                      of our posterior and evidence estimates. We aim to increase
+We then define a new sub-volume of the entire prior space
+                                                                      the effective sample size, Neff . This quantity is defined via
+that encompasses all or most points of the live set and, ide-
+                                                                              [ w k ]2
+                                                                               P
+ally, only a few points that did not make it into the current
+                                                                      Neff = P 2 ,                                                 (9)
+live set. The lowest likelihood value we seek to achieve is                       wk
+the lowest likelihood of the Nlive points, Lmin . With the new
+                                                                      where the sum goes over all points and the weight assigned to
+bound defined, we draw points from this new bound until
+                                                                      each point is defined in eq. (5). We can estimate the evidence
+Nupdate points have been drawn whose likelihood is larger
+                                                                      associated with each shell,
+than Lmin at which point we build another bound centred on                              P Ni
+the Nlive points with the highest likelihood. We then repeat                                   Lk
+                                                                      Zi = Vi ⟨L⟩i = Vi k=1        .                            (10)
+this procedure of drawing and filling new bounds until the                                 Ni
+convergence criterion is met. We follow other NS algorithms           as well as a corresponding effective sample size Neff,i . Let us
+and base the stopping criterion on the evidence Zlive in the          denote the sampling efficiency as
+live set, which can be estimated by summing the weights of
+all live points, in analogy to eq. (6). By default, we will stop      ηi = Neff,i /Ni ,                                            (11)
+the algorithm once flive , defined via                                which can be defined for individual shells, as above, and anal-
+flive = Zlive /Z                                              (8)     ogously for the combination of all shells. An optimal sampling
+                                                                      strategy, one that maximises η, is to sample each shell propor-
+                                                                                       −1/2
+drops below 0.01, i.e., less than 1% of the evidence remaining        tionally to Zi ηi      . This implies that we add new points to
+in the live set.                                                                                −1/2 −1
+                                                                      the shell for which Zi ηi      Ni is maximal, as outlined in Al-
+   Note that our estimates of the posterior and the evidence          gorithm 2. Under this strategy, the total sampling efficiency
+                                                                                                          i−2
+implicitly assume that each shell is uniformly sampled by
+                                                                                      hP
+                                                                                             −1/2
+                                                                      becomes η =          ηi     (Zi /Z)     . By default, we choose a
+the points drawn in the INS algorithm. We note that at
+each iteration i, newly drawn points are sampled uniformly            target of Neff > 10, 000. One can show that the relative un-
+                                                                                                                            −1/2
+from bound Bi . However, it is not guaranteed that previously         certainty in the evidence, ∆ log Z, is roughly Neff , i.e., by
+drawn points falling into Bi sample it uniformly. In appendix         default, we aim for ∆ log Z ≈ 0.01. As we will explore later,
+A, we describe this problem and how to solve it.                      sampling from the posterior at the sampling stage can be
+                                                                      very efficient, i.e., the effective sample size increases roughly
+                                                                      at the same speed as the number of likelihood evaluations,
+                                                                      η ∼ 0.1 − 1.
+2.3 Sampling phase
+                                                                         Finally, note that we call g, as defined in eq. (4), a pseudo-
+Once the exploration phase is completed, we can add more              importance sampling density. This is because g is defined
+points to individual shells, thereby increasing the precision         a posteriori when constructing each new bound during the
+
+MNRAS 000, 1–15 (2022)
+                                                               nautilus: boosting importance nested sampling                        5
+exploration phase, subtly violating the implicit assumption         points that fall within that ellipsoid, whether in the live set
+that points are sampled randomly from each shell. This fact         or not. The ellipsoid is constructed by first drawing an ap-
+can lead to small biases in the posterior and evidence esti-        proximate minimum-volume enclosing ellipsoid1 around the
+mates, which we will explore later. However, this issue can         live set and then expanding it by an enlargement factor ε in
+be overcome by discarding points drawn in the exploration           each dimension.
+phase and drawing new ones during the sampling phase. This             (iii) Use Cholesky decomposition to transform the initial
+is somewhat akin to discarding the so-called burn-in phase in       coordinates Θ of all points into the coordinate system of the
+MCMC, though we will see that the pseudo importance bias            ellipsoid. By construction, the transformed coordinates Θ̃ of
+is often negligible in practice.                                    all points in the ellipsoid obey |Θ̃| ⩽ 1. Similarly, normalise
+                                                                    the likelihood values by assigning a likelihood score. For all
+                                                                    points not in the live set, the score is sL = 0.5pL , where pL is
+                                                                    the percentile of each point’s likelihood among the points not
+3 NEURAL NETWORK BOUNDS
+                                                                    in the live set. Similarly, for the live set, the score is defined
+The total sampling efficiency is maximal if, within each shell,     as sL = 0.5(1 + pL ), with the percentile being defined with
+the variance of likelihood values is minimal. Thus, the effi-       respect to points in the live set.
+ciency of the INS algorithms is maximal if the surfaces of             (iv) Train an ensemble of nnetwork independent fully con-
+the shells trace the iso-likelihood surfaces. In other words, we    nected neural network regressors on the dependence of sL on
+would like the new bounds to be very close to the volume of         Θ̃. By taking the average of the prediction of the nnetwork
+the prior space where L > Lmin .                                    networks, we can predict likelihood scores ŝL for arbitrary
+   Several approaches to estimating the iso-likelihood surface      points in parameter space.
+have been proposed in the literature and fall into two broad           (v) Analyse the distribution of true versus mean estimated
+categories: region and step sampling. In region sampling, we        likelihood scores and determine the average estimated likeli-
+directly sample uniformly from an analytically tractable vol-       hood score ŝL,min of points at the edge of the live set, i.e.,
+ume. One popular approach is to draw multiple, possibly             those with sL = 0.5.
+overlapping ellipsoids around the live set, which is the ba-           (vi) Sample new points by sampling uniformly from the
+sis for MultiNest (Feroz et al. 2009) and dynesty (Spea-            bounding ellipsoid and then only allowing points for which
+gle 2020) with uniform sampling. Another approach imple-            the predicted likelihood score ŝL is equal or larger than
+mented as the default in UltraNest is to sample from el-            ŝL,min .
+lipsoids centred on each live point (Buchner 2016). In step
+                                                                       When sampling new points in step (vi), the neural network
+sampling, we sample points by starting from and perturbing
+                                                                    will accept only a fraction fnetwork of points drawn from the
+an existing random live point. As implemented in dynesty,
+                                                                    bounding ellipsoid. An estimate for the volume of the bound
+we may use a random walk with a fixed number of steps to
+                                                                    is thus fnetwork Vell , where Vell is the volume of the ellipsoid
+perform the perturbation. Another approach, slice sampling,
+                                                                    from which points are drawn, which can be calculated ana-
+is the basis for PolyChord (Handley et al. 2015) and is also
+                                                                    lytically.
+available in dynesty and UltraNest. Recall that for the
+NS algorithm to be unbiased, new points must be drawn uni-
+formly from a volume fully encompassing the iso-likelihood
+                                                                    3.2 Multi-ellipsoid decomposition
+surface. In practice, region samplers tend to violate this re-
+quirement by missing part of the space. Similarly, step sam-        The straightforward algorithm above can slow down substan-
+plers may violate this assumption by creating samples with          tially in high dimensions and for complex likelihoods when
+non-negligile correlations with the live set.                       a single bounding ellipsoid would be much larger than the
+                                                                    volume probed by live set. If that is the case, the neural net-
+                                                                    work may accept only a negligible fraction of points in the
+3.1 Neural networks                                                 ellipsoid. Additionally, the predictive performance of the net-
+Fortunately, sampling from a volume not fully encompass-            works might decrease since the likelihood scores would change
+ing the equi-likelihood surface will not necessarily bias the       on scales much smaller than order unity in Θ̃. Thus, we also
+INS algorithm, only reduce its efficiency. However, we re-          employ an ellipsoidal decomposition to pre-select interesting
+quire estimates of the size of the proposal volumes. Thus,          target volumes before refining that selection with neural net-
+we choose a sampling strategy falling into the class of region      work regression. Fortunately, we can be very conservative in
+samplers. However, a problem with existing region sampling          constructing the multi-ellipsoidal decomposition since draw-
+strategies is that they only consider a small subset of the         ing points from ellipsoids and evaluating their likelihood score
+available information: the coordinates of points in the live        is extremely fast, i.e., of order O(µs) on average on a modern
+set. Existing methods ignore information about the positions        computer.
+and likelihood values of points not in the live set as well as         First, at step (ii), we draw multiple ellipsoids around the
+the likelihood values of points in the live set. Here, we present   live set if those ellipsoids do not overlap. This may be ex-
+a new algorithm that uses all the available information ob-         pected if the posterior shows multiple distinct modes. We
+tained during the exploration phase. The basic steps of this        then perform subsequent steps for each volume or mode sep-
+algorithm are illustrated in Fig. 3.                                arately, e.g., train multiple neural networks for each mode
+
+  (i) When constructing a new bound, first identify the live
+set among all points evaluated thus far.                            1 http://www.mathworks.com/matlabcentral/fileexchange/
+  (ii) Draw an ellipsoid around the live set and identify all       9542
+
+                                                                                                           MNRAS 000, 1–15 (2022)
+6     J. U. Lange
+
+                                         0                                              0            1.0                                    1
+      4 1                                                  4 2                                             3
+                                                                                                     0.5
+      2                                                    2
+
+
+
+
+                                             log L
+
+
+
+
+                                                                                            log L
+
+
+
+
+                                                                                                                                            sL
+θ2
+
+
+
+
+                                                     θ2
+
+
+
+
+                                                                                              θ̃2
+      0                                                    0                                         0.0
+
+     −2                                                   −2
+                                                                                                    −0.5
+     −4                                                   −4
+                                         -105                                           -102        −1.0                                    0
+       −5             0              5                      −5       0              5                  −1             0             1
+                      θ1                                             θ1                                              θ̃1
+                                                          1.0
+            4                                                   5                                      4 6
+                                                          0.8
+                                                                                                       2
+      θ̃1                                                 0.6
+                                                     ŝL
+
+
+                                         sL
+
+
+
+
+                                                                                                θ2
+                                                                                                       0
+      θ̃2                                                 0.4
+                                                                                                     −2
+                                                          0.2
+                                                                                                     −4
+                                                          0.0
+                                                            0.0      0.5             1.0               −5             0                 5
+                                                                     sL                                               θ1
+
+
+Figure 3. Diagram depicting how new proposal volumes during the exploration phase are constructed. For this example, we chose the
+two-dimensional Rosenbrock likelihood. The steps are as follows. (1) The set of Nlive points with the highest likelihood, the so-called
+live set, is identified. (2) One or multiple non-overlapping bounding ellipsoids are drawn around the live set. (3) The coordinates Θ of
+points in the ellipsoid are transformed into the ellipsoid coordinates Θ̃ using a Cholesky decomposition. Similarly, likelihood values are
+converted into likelihood scores 0 ⩽ sL ⩽ 1. (4) The transformed coordinates and likelihood scores are used to train a neural network. (5)
+A cut ŝL,min in the predicted likelihood score is determined that corresponds to the likelihood score of the live set. (6) The new proposal
+volume is defined as that part of the bounding ellipsoid where the predicted likelihood score is above ŝL,min .
+
+
+
+separately. Thus, every ensemble of networks only needs to                4 APPLICATION
+characterize a single mode of the likelihood surface.
+                                                                          In this section, we test the neural network-boosted INS algo-
+                                                                          rithm on various challenging problems, both synthetic likeli-
+                                                                          hoods and real-world applications.
+   Similarly, at step (vi), we do not propose new points from
+the bounding ellipsoids used at step (ii). Instead, we repeat-
+                                                                          4.1 Bayesian sampling codes
+edly split the largest ellipsoid into two smaller ellipsoids if
+the volume of the union of all ellipsoids is larger than β εNdim          We have implemented the proposed algorithm in an MIT-
+times the volume of the live set and the two resulting ellip-             licensed, open-source code called nautilus. In this work,
+soids have a volume smaller than the original one. Here, β                we use nautilus version 0.7. By default, nautilus uses
+is a free parameter determining how aggressively ellipsoids               Nlive = 2000, Nupdate = Nlive , ε = 1.1 and β = 100. Fur-
+are split and ε is the ellipsoid enlargement factor mentioned             thermore, for the exploration phase, we require flive < 0.01
+earlier. By breaking the boundary into smaller and smaller el-            and for the sampling phase we require Neff > 10, 000. Fi-
+lipsoids, we ensure that the network accepts roughly one out              nally, we use the neural network regressor as implemented
+of every β εNdim points drawn randomly from the ellipsoid                 in the MLPRegressor class in scikit-learn version 1.1.1. For
+union. To perform the splitting, we need to know the volume               the network, we use three hidden layers with 100, 50, and
+of the live set, which one can estimate from the fraction of the          20 neurons, each with ReLU activation functions and the
+live set in each bound. To draw new points uniformly from the             Adam optimiser for training (Kingma & Ba 2014). We test
+ellipsoid union, we randomly select an ellipsoid with a prob-             nautilus with (nautilus-r) and without (nautilus) discarding
+ability proportional to its volume. If a newly drawn point is             points drawn in the exploration phase, as described in section
+part of n > 1 ellipsoids, we reject the points with probability           2.3.
+1 − 1/n. Finally, we can use the fraction of rejected points                 We compare nautilus against other widely-used codes, in-
+due to ellipsoid overlap together with the individual ellipsoid           cluding the NS codes dynesty (Speagle 2020) version 2.0.3
+volumes to estimate the volume of the ellipsoid union Vell                and UltraNest (Buchner 2016) version 3.5.7 as well as
+and, ultimately, the volume of the bound.                                 the Preconditioned Monte-Carlo (Karamanis et al. 2022b)
+
+MNRAS 000, 1–15 (2022)
+                                                             nautilus: boosting importance nested sampling                      7
+code pocoMC (Karamanis et al. 2022a) version 0.2.4. For           pocoMC are likely too high. In addition to the total number
+dynesty, we run the dynamic sampler separately with uni-          of likelihood evaluations and sampling efficiency, Table 1 com-
+form sampling (dynesty-u), random walk sampling (dynesty-         pares the different Bayesian evidence estimates for different
+r) and slice sampling along preferred orientations (dynesty-      problems regarding their means and scatters over repeated
+s). With dynesty and UltraNest being NS codes, the                runs. Additionally, we compare the estimated Bayesian Model
+hyper-parameters Nlive , flive and Neff can be defined in the     Dimensionality (BMD, Handley & Lemos 2019) d in Table
+same manner as for nautilus. dynesty, by default, uses            2, which can be defined as
+Nlive = 500 and requires flive < 0.01 and Neff > 10, 000,         d
+the same as nautilus. For UltraNest, we use the dynamic             = ⟨log L2 ⟩ − ⟨log L⟩2 ,                                 (12)
+                                                                  2
+sampler with the MLFriends region sampler (UltraNest-m).
+We note that UltraNest also supports step samplers, in-           where ⟨⟩ denotes the average over the posterior. This statistic
+cluding several slice sampling modes, but we do not test this     can be straightforwardly estimated from the posterior distri-
+here. In principle, we would expect results UltraNest with        bution and is independent of estimates of the evidence. Typ-
+slice sampling to be qualitatively similar to those of dynesty    ically, a too-low BMD estimate signals underestimated pos-
+with slice sampling. By default, UltraNest uses Nlive = 400       terior uncertainties. Finally, we visually inspect the average
+and requires flive < 0.01, Neff > 400 and an evidence uncer-      one-dimensional posteriors. Unless stated otherwise, the re-
+tainty of 0.5 or less in log Z.                                   ported results come from averaging 200 repeated applications
+   pocoMC’s underlying algorithm, Preconditioned Monte-           of the samplers to a given problem.
+Carlo (Karamanis et al. 2022b), is based on combining Se-
+quential Monte Carlo (SMC) with normalising flows. In             4.3 LogGamma likelihood
+essence, pocoMC evolves a sample of Np particles from
+an initial distribution, typically the prior, to the posterior    The so-called LogGamma likelihood has been identified as
+distribution via a series of intermediate distributions. In-      a challenging likelihood to sample from with NS algorithms
+terestingly, this SMC approach shares strong similarities to      (Feroz et al. 2019). This likelihood, for which we use the def-
+NS (Salomone et al. 2018; Ashton et al. 2022). When run-          inition given in Buchner (2016), can be defined for arbitrary
+ning pocoMC, we use Np = 1000. We refer the reader to             dimensionality Ndim ⩾ 2. Along the first dimension, the like-
+(Karamanis et al. 2022b) for a discussion of the other hyper-     lihood is given by
+parameters of the algorithm. After the initial sampling, we                                                          
+                                                                             1               1 1                   2 1
+add 9000 particles for a total of 10, 000 particles and use       L1 (θ1 ) =     flog Γ θ1 1, ,      + flog Γ θ1 1, ,
+the Gaussianised Bridge Sampling (Jia & Seljak 2019) sam-                    2               3 30                  3 30
+pling technique implemented in pocoMC to estimate the                                                                        (13)
+evidence. The posterior samples returned by pocoMC are            where flog Γ (x|α, µ, σ) denotes the value of the probability
+equal-weighted and, ignoring correlations between samples,        density function (PDF) of a log-gamma distribution with
+we approximate Neff = 10, 000.                                    skew α, location µ and scatter σ. Along the second dimension,
+   Unless otherwise noted, we run all samplers in their default   the likelihood is
+configurations since tuning each sampler to each individual                                                 
+problem is beyond the scope of this work. In most cases, tun-                1           1 1              2 1
+                                                                  L2 (θ2 ) =    f N θ2 ,        + fN θ2 ,          ,       (14)
+ing the hyper-parameters of the samplers results in trade-offs               2           3 30             3 30
+between accuracy, sampling efficiency, and the total number       with fN (x|µ, σ) being the value of the PDF of a normal dis-
+of likelihood evaluations. For example, for NS algorithms with    tribution with mean µ and scatter σ. For all other parameter
+step sampling, i.e., dynesty with random walk or slice sam-       dimensions i from 3 to less or equal 0.5Ndim +1, the likelihood
+pling and PolyChord, we may increase the number of steps          is
+(also called walks or repeats) before a new point is accepted                                
+                                                                                         2 1
+into the live set. This is expected to increase accuracy at the   Li (θi ) = flog Γ θi 1, ,                                   (15)
+                                                                                         3 30
+cost of requiring more likelihood evaluations (see Lemos et al.
+2023, for an example in cosmology). Given all these considera-    and for all other dimensions it is
+tions, in the following, one should simultaneously consider all                
+                                                                                    2 1
+                                                                                         
+aspects of the samplers, i.e., speed, accuracy, and efficiency,   Li (θi ) = fN θi ,       .                                 (16)
+                                                                                    3 30
+instead of focusing on single characteristics in isolation.
+                                                                  With the final likelihood defined via
+                                                                                     Ndim
+4.2 Comparison metrics
+                                                                                      Y
+                                                                  L(Θ) = 10Ndim ×           Li (θi ) ,                       (17)
+                                                                                       1
+In the following, we will discuss the different test problems
+and results from the samplers. Two metrics we study are           the Bayesian evidence Z can be calculated to be log Z = 0 if
+the total number of likelihood evaluations Nlike and the total    we assume a flat prior over [−5, +5] in all dimensions. The dif-
+sampling efficiency η, defined as Neff /Nlike . Average numbers   ficulty of this likelihood stems from the use of multiple heavy-
+for these two metrics for all samplers and problems tested are    tailed log-gamma distributions. As indicated previously, ellip-
+shown in Fig. 4. However, we note that our estimates for the      soidal region samplers, such as the one employed by Multi-
+effective sample size are approximate as eq. (9) is only valid    Nest, tend to incorrectly exclude parts of the iso-likelihood
+for independent samples. As we will see later, the effective      surface at each iteration, leading to a too fast “shrinking”
+sample size reported by nautilus is fairly accurate, whereas      of the live set and an overall overestimated evidence (Buch-
+the estimates for dynesty with random walk sampling and           ner 2016) while simultaneously under-estimating posterior
+
+                                                                                                         MNRAS 000, 1–15 (2022)
+8                            J. U. Lange
+
+                                   nautilus          nautilus-r             UltraNest-m                dynesty-u           dynesty-r            dynesty-s          pocoMC
+    Likelihood Evaluations
+
+
+
+                                                                                                                                                                          10−1
+
+
+
+
+                                                                                                                                                                                 Sampling Efficiency
+                             107
+
+                                                                                                                                                                          10−2
+
+                             106
+                                                                                                                                                                          10−3
+
+                             105                                           y                                                                                              10−4
+
+                                                                                    y
+
+
+
+
+                                                                                                                                                   y
+
+
+                                                                                                                                                            y
+                                                                                                   t
+
+
+
+
+                                                                                                                                                                          t
+                                          0
+
+
+                                                  20
+
+
+
+
+                                                                 0
+
+
+
+
+                                                                                                                   0
+
+
+                                                                                                                           20
+
+
+
+
+                                                                                                                                          0
+                                                                                                ne
+
+
+
+
+                                                                                                                                                                       ne
+                                                                          og
+
+
+                                                                                   ax
+
+
+
+
+                                                                                                                                                  og
+
+
+                                                                                                                                                           ax
+                                        a3
+
+
+
+
+                                                                k1
+
+
+
+
+                                                                                                                 a3
+
+
+
+
+                                                                                                                                         k1
+                                                 l
+
+
+
+
+                                                                                                                           l
+                                              ne
+
+
+
+
+                                                                                                                        ne
+                                     m
+
+
+
+
+                                                                                                              m
+                                                              oc
+
+
+
+
+                                                                                                                                       oc
+                                                                                               a
+
+
+
+
+                                                                                                                                                                      a
+                                                                       ol
+
+
+
+
+                                                                                                                                                ol
+                                                                                 al
+
+
+
+
+                                                                                                                                                        al
+                                                                                            pl
+
+
+
+
+                                                                                                                                                                   pl
+                                              n
+
+
+
+
+                                                                                                                       n
+                                   am
+
+
+
+
+                                                                                                            am
+                                                            r
+
+
+
+
+                                                                                                                                      r
+                                                                      m
+
+
+
+
+                                                                                                                                              m
+                                                                               G
+
+
+
+
+                                                                                                                                                       G
+                                           Fu
+
+
+
+
+                                                                                                                    Fu
+                                                         nb
+
+
+
+
+                                                                                                                                   nb
+                                                                                           o
+
+
+
+
+                                                                                                                                                                   o
+                                                                 os
+
+
+
+
+                                                                                                                                           os
+                                                                                        Ex
+
+
+
+
+                                                                                                                                                                Ex
+                              gG
+
+
+
+
+                                                                                                         gG
+                                                          e
+
+
+
+
+                                                                                                                                   e
+                                                                C
+
+
+
+
+                                                                                                                                          C
+                                                       os
+
+
+
+
+                                                                                                                                os
+                             Lo
+
+
+
+
+                                                                                                       Lo
+                                                     R
+
+
+
+
+                                                                                                                               R
+Figure 4. Number of likelihood evaluations (left) and sampling efficiency (right) for each sampler on a given problem. The sampling
+efficiency is defined as the effective sample size Neff divided by the number of likelihood evaluations. All samplers were run in their default
+configurations.
+
+
+                    Sampler                   LogGamma30               Funnel20          Rosenbrock10              Cosmology                  Galaxy            Exoplanet
+
+                    analytic                        0                      0                  –                        –                      –                    –
+                    nautilus                  −0.035 ± 0.029         −0.100 ± 0.003     −43.145 ± 0.023          −24.663 ± 0.007       +395.783 ± 0.007      −98.899 ± 0.006
+                    nautilus-r                −0.003 ± 0.009         −0.002 ± 0.007     −43.176 ± 0.024          −24.689 ± 0.008       +395.789 ± 0.010      −98.902 ± 0.008
+                    dynesty-u                       –                +0.046 ± 0.298           –                  −24.680 ± 0.165              –                    –
+                    dynesty-r                 +2.832 ± 0.420         +0.322 ± 0.398     −43.175 ± 0.747          −24.587 ± 0.304       +395.883 ± 0.357      −98.771 ± 0.229
+                    dynesty-s                 −0.021 ± 0.333         +0.049 ± 0.331     −43.108 ± 0.551          −24.647 ± 0.198       +395.857 ± 0.263      −98.902 ± 0.163
+                    pocoMC                    −1.001 ± 0.210         −1.179 ± 1.015     −43.745 ± 0.222          −24.739 ± 0.017       +395.707 ± 0.021      −99.029 ± 0.040
+                    UltraNest-m                     –                +0.032 ± 0.415     −43.290 ± 0.317          −24.691 ± 0.190       +395.771 ± 0.197            –
+
+
+Table 1. Logarithm of the Bayesian evidence reported by different samplers for the problem discussed in this work. We report the mean
+and spread from repeated runs of each sampler on a given problem. We also state the analytically calculated evidence, if known.
+
+
+                                        Sampler          LogGamma30              Funnel20          Rosenbrock10        Cosmology          Galaxy       Exoplanet
+
+                                        nautilus          33.49 ± 1.08          199.19 ± 1.41      18.01 ± 0.21        7.15 ± 0.05      5.76 ± 0.04    18.03 ± 0.10
+                                        nautilus-r        34.20 ± 0.37          198.09 ± 2.58      17.96 ± 0.28        7.14 ± 0.08      5.72 ± 0.09    17.88 ± 0.18
+                                        dynesty-u               –              198.96 ± 10.57            –             7.11 ± 0.18           –              –
+                                        dynesty-r         32.87 ± 1.16         198.89 ± 14.42      17.08 ± 2.43        6.84 ± 0.32      5.50 ± 0.39    17.21 ± 0.95
+                                        dynesty-s         34.23 ± 1.22         199.67 ± 10.60      17.50 ± 2.30        6.96 ± 0.22      5.65 ± 0.27    17.92 ± 0.53
+                                        pocoMC            26.59 ± 1.05         137.12 ± 24.23      16.31 ± 0.83        6.68 ± 0.23      5.17 ± 0.21    16.56 ± 0.54
+                                        UltraNest-m             –              198.20 ± 12.18      18.43 ± 0.91        7.12 ± 0.25      5.79 ± 0.23         –
+
+
+Table 2. Same as Table 1 but for the BMD.
+
+
+uncertainties. More recent NS codes with region sampling,                                                 mensions. When averaging the results over repeated runs, all
+e.g., UltraNest with MLFriends and dynesty with uni-                                                      samplers are able to recover one-dimensional posterior esti-
+form sampling, have implemented leave-out cross-validation                                                mates that are close to the true posterior, which can be calcu-
+of the bounds to minimise this issue (Buchner 2016; Speagle                                               lated analytically. In Fig. 5 we show the posterior estimates
+2020). While this noticeably increases accuracy, it also results                                          of the tenth parameter, which is representative of the overall
+in substantially larger numbers of likelihood evaluations, es-                                            performance of the different samplers. We see that nautilus
+pecially in higher dimensions (Buchner 2016). In fact, we were                                            after re-sampling as well as dynesty with slice sampling are
+unable to test dynesty with uniform sampling and Ultra-                                                   able to recover very accurate posterior estimates, even in the
+Nest with MLFriends for Ndim = 30 due to their excessively                                                tails of the distribution. Without re-sampling, the posterior
+long runtimes (also see Buchner 2016).                                                                    estimated with nautilus is very slightly biased due to us-
+   First, we test the LogGamma problem in Ndim = 30 di-                                                   ing a pseudo-importance function. The results from pocoMC
+
+MNRAS 000, 1–15 (2022)
+                                                                nautilus: boosting importance nested sampling                                      9
+                                                                                              109
+                  nautilus                                                                              nautilus            dynesty-r
+          10                                                                                            nautilus-r          dynesty-s
+                  nautilus-r
+
+
+
+
+                                                                     Likelihood Evaluations
+                                                                                              108       UltraNest-m         pocoMC
+                  dynesty-r
+p(θ10 )
+
+
+
+
+                  dynesty-s                                                                             dynesty-u
+           5
+                  pocoMC                                                                      107
+                  analytic
+
+           0                                                                                  106
+           1
+   Ratio
+
+
+
+
+                                                                                              105
+           0
+           0.4        0.5                0.6           0.7                                          5   10   15    20 25 30           40      50
+                                   θ10                                                                            Dimensionality Ndim
+                                                                     Figure 6. The dependence of the total number of likelihood eval-
+Figure 5. Estimated marginalised posterior distribution of the       uations on the dimensionality of the LogGamma problem.
+tenth parameter of the 30-dimensional LogGamma distribution.
+In all cases, the results of individual samplers are averaged over
+repeated runs. We also overplot the analytic result. The bottom      that the effective sample sizes are indeed overestimates by
+panel shows the ratio of the estimated marginal posterior distri-    looking at the scatter of the posterior estimates between dif-
+butions to the analytic result.                                      ferent runs. We do not find this to be the case for dynesty
+                                                                     with slice sampling or for nautilus.
+                                                                        Finally, we investigate the scaling of the different codes
+                                                                     with the dimensionality of the problem up to Ndim = 50 in
+and dynesty with random walk sampling show much more                 Fig. 6. We see that UltraNest and dynesty with uniform
+significant biases. On average, for this likelihood problem,         sampling, the two nested sampling implementations with re-
+pocoMC and dynesty with random walk sampling under-                  gion sampling, have a steep scaling with Ndim . Codes based
+estimate one-dimensional posterior uncertainties by around           on step sampling, such as dynesty with random walk and
+6% and 4%, respectively. Similarly, pocoMC produces sub-             slice sampling, as well as pocoMC, have a more mild scal-
+stantially lower estimates of the BMD than other samplers,           ing. Interestingly, nautilus has a scaling very similar to that
+as shown in Table 2. Looking at the evidence estimates in            of codes with step sampling despite being based on region
+Table 1, we see that nautilus can recover the expected evi-          sampling. While nautilus scales slightly stronger with Ndim
+dence to very high accuracy, especially after re-sampling the        than dynesty with random walk sampling and pocoMC, the
+points in the initial exploration phase. In the latter case,         latter two start producing significantly inaccurate evidence
+the results are accurate to within at least sub-percent ac-          estimates around Ndim = 10. For example, for Ndim = 50,
+curacy. dynesty with slice sampling can also recover accu-           dynesty with random walk sampling and pocoMCreport
+rate evidence estimates albeit with 30 times larger uncer-           log Z = +11 and −5, respectively, whereas nautilus af-
+tainties. Contrary, dynesty with random walk sampling and            ter re-sampling still reports log Z ≈ 0. We find that be-
+pocoMC are both unable to recover the proper evidence,               yond Ndim = 50, nautilus starts slowing down consider-
+clustering around log Z ∼ +3 and −1, respectively.                   ably, both in terms of computational overhead as well as sam-
+   Looking at the runtime and efficiency numbers in Fig. 4,          pling efficiency. Some of this may be overcome by adjusting
+we see that nautilus needs the lowest number of likelihood           hyper-parameters. However, we expect other samplers such as
+evaluations of all the samplers tested and also provides the         nested sampling with slice sampling or Hamiltonian Monte-
+highest sampling efficiency. The sampling efficiency of nau-         Carlo to be more suitable for problems with a large number
+tilus run with re-sampling is nominally much lower than              of parameters, i.e. Ndim ∼ O(100).
+the default run. That is because we consider all likelihood
+estimates in the exploration and sampling phase when calcu-
+lating the efficiency, even though points from the exploration       4.4 Correlated funnel likelihood
+phase are discarded. If we calculated the sampling efficiency
+                                                                     The correlated funnel likelihood, a variant of Neal’s funnel
+taking only into account new likelihood evaluations during
+                                                                     (Neal 2003), is given in Karamanis & Beutler (2020) and can
+the sampling phase, the efficiency would be even higher. On
+                                                                     also be defined for arbitrary dimensions. In the first dimen-
+average, after the initial exploration phase, nautilus needs
+                                                                     sion, the likelihood follows a normal distribution with 0 mean
+only roughly 40, 000 likelihood evaluations to increase the
+                                                                     and unit variance,
+effective posterior sample size by 10, 000. Similar results re-
+garding sampling efficiency after the exploration phase hold         L1 (θ1 ) = fN (θ1 |0, 1) .                                                (18)
+for the other problems in this section. As noted previously,
+                                                                     The likelihood along all other dimensions is given by a multi-
+our effective sample size estimates using eq. (9) are not al-
+                                                                     variate normal distribution with 0 mean and covariance Σ(θ1 )
+ways fully accurate since the posterior samples are correlated.
+This is especially true for dynesty with random walk sam-
+pling and pocoMC since they use step samplers. We verified           L>1 (θ2 , . . . , θN |θ1 ) = fN (θ2 , . . . , θN |0, Σ(θ1 )) ,            (19)
+
+                                                                                                                             MNRAS 000, 1–15 (2022)
+10         J. U. Lange
+
+         0.4
+                    analytic                                                                                              nautilus
+                    nautilus                                                    2.0                                       UltraNest-m
+         0.3        dynesty-r                                                                                             dynesty-r
+                    pocoMC                                                                                                dynesty-s
+                                                                                1.5
+p(θ1 )
+
+
+
+
+                                                                       p(θ8 )
+                                                                                                                          pocoMC
+         0.2                                                                                                              emcee
+                                                                                1.0
+
+         0.1
+                                                                                0.5
+
+         0.0                                                                    0.0
+           −4         −2              0              2            4              −0.5           0.0        0.5         1.0                1.5
+                                      θ1                                                                         θ8
+
+
+Figure 7. Average marginalised posterior estimates the first pa-       Figure 8. Average marginalised posterior estimates for the eighth
+rameter of the 20-dimensional correlated funnel distribution.          parameter of the 10-dimensional Rosenbrock likelihood.
+
+
+                                                                       4.5 Rosenbrock likelihood
+where
+                                                                       The Rosenbrock function is a popular test function for op-
+                      
+                       1       0.95    ...    0.95   0.95
+                                                                      timisation algorithms. We can define a corresponding likeli-
+                    0.95        1     ...    0.95   0.95             hood function for arbitrary dimensions via
+                                                         
+Σ(θ1 ) = exp(θ1 ) ×  ...        ..    ..       ..     ..  .   (20)                    Ndim −1 h
+                    
+                                  .       .      .      .                               X                                     2 i
+                    
+                    0.95
+                                                                      log L(Θ) =                (1 − θi )2 + 100 θi+1 − θi2          .         (22)
+                               0.95    ...      1    0.95
+                                                                                          i=1
+                      0.95     0.95    ...    0.95     1
+                                                                       The difficulty of this likelihood problem lies in the strongly
+With the likelihood defined as                                         curved degeneracies between all parameters. Note that defi-
+                                                                       nition of the Rosenbrock likelihood in higher dimensions used
+L(Θ) = 20Ndim × L1 (θ1 ) × L>1 (θ2 , . . . , θN |θ1 ) ,         (21)   here is more challenging compared to the one used in Kara-
+                                                                       manis & Beutler (2020) and Jia & Seljak (2019), which rep-
+the Bayesian evidence Z can be calculated to be log Z = 0              resents Ndim /2 uncoupled two-dimensional Rosenbrock like-
+if we assume a flat prior over the range [−10, +10] for all di-        lihoods. In this work, we test the 10-dimensional Rosenbrock
+mensions. This likelihood problem is challenging because at            likelihood and employ a prior range of [−5, +5]. We chose
+θ1 < 0 the posterior covers a small volume with high like-             not to run dynesty with uniform sampling due to exces-
+lihood and whereas it covers a large volume with low likeli-           sively long runtimes. Note that the likelihood definition and
+hood for θ1 > 0. This leads to large auto-correlation times            prior is the same as used in Moss (2020) where MultiNest
+for MCMC samplers (Karamanis & Beutler 2020). Similarly,               and PolyChord were tested along NNest, an NS algorithm
+this problem presents a challenge for NS algorithms with re-           using normalising flows for proposals.
+gion sampling since the proposal volume likely misses parts               In Fig. 8, we show the one-dimensional posterior of the
+of the low-θ1 iso-likelihood surface due to the large volume           eighth parameter, as estimated by the different samplers, as
+differences along the first dimension. Here, we test the 20-           an example. We find that all five samplers tested produce
+dimensional version of the correlated funnel distribution.             different results. We compare the results against the ones of
+   We find that all samplers except pocoMC can recover very            the MCMC code emcee (Foreman-Mackey et al. 2013), using
+accurate posterior estimates. As an example, we show the               1000 walkers and 108 iterations, i.e., 1011 likelihood evalua-
+mean marginalised posterior estimate for the first parameter           tions in total. This is necessary for a converged and accurate
+in Fig. 7. Similarly, as shown in Table 1, all samplers except         result since the auto-correlation time is of order 106 steps.
+pocoMC produce very accurate Bayesian evidence estimates.              nautilus produces results that come very close to the true
+As for the LogGamma likelihood, the evidence estimate pro-             posterior, whereas dynesty with random walk sampling and
+duced by nautilus is significantly more precise than that of           pocoMC show more substantial biases. While the results of
+other samplers by a factor of at least 30. While not shown             nautilus are biased in the default configuration, the pos-
+in Fig. 7, the results from pocoMC can be made much more               teriors converge quickly when the number of live points is
+accurate by increasing the number of MCMC steps in each                increased. In Fig. 9, we show the one and two-dimensional
+iteration at the cost of increasing the overall runtime. When          posteriors of all even parameters. We compare the results
+comparing all samplers, nautilus again needs the fewest like-          of emcee with the estimates of nautilus run with 10, 000
+lihood evaluations by a factor of several and also has by far          live points in Fig. 9 and find that they are fully consistent,
+the highest sampling efficiency, similar to what was found for         providing further evidence that both are producing accurate
+the LogGamma problem.                                                  results. In this case, nautilus needs around 8×105 likelihood
+
+MNRAS 000, 1–15 (2022)
+                                                              nautilus: boosting importance nested sampling                          11
+
+
+
+
+                                                                                                              emcee
+                                                                                                              nautilus
+     9
+  0.
+     6
+ 0.
+θ4
+     3
+  0.
+     0
+  0.
+     2
+  1.
+     8
+  0.
+θ6
+     4
+  0.
+     0
+  0.
+     2
+  1.
+    8
+θ8
+ 0.
+     4
+  0.
+     0
+  0.
+     5
+  4.
+     0
+  3.
+θ10
+     5
+  1.
+     0
+  0.
+
+
+           0
+
+                3
+
+                         6
+
+                             9
+
+
+                                     0
+                                          3
+                                                   6
+                                                       9
+
+
+                                                              0
+
+                                                                     4
+
+                                                                            8
+
+                                                                                   2
+                                                                                       0
+
+                                                                                             4
+
+                                                                                                  8
+
+                                                                                                        2
+
+                                                                                                              0
+
+                                                                                                                      5
+
+                                                                                                                                0
+
+                                                                                                                                    5
+         0.
+
+               0.
+
+                    0.
+
+                             0.
+
+
+                                   0.
+                                         0.
+                                              0.
+                                                       0.
+
+
+                                                             0.
+
+                                                                    0.
+
+                                                                           0.
+
+                                                                                 1.
+                                                                                       0.
+
+                                                                                            0.
+
+                                                                                                 0.
+
+                                                                                                      1.
+
+                                                                                                             0.
+
+                                                                                                                    1.
+
+                                                                                                                           3.
+
+                                                                                                                                    4.
+
+                    θ2                        θ4                      θ6                         θ8                       θ10
+
+Figure 9. One and two-dimensional posteriors of the even-numbered parameters of the 10-dimensional Rosenbrock likelihood. The results
+of the odd-numbered parameters are omitted for clarity and are qualitatively similar. The results of emcee are shown by the grey contours
+and the estimates of nautilus by the filling. We show the 68%, 95% and 99.7% containment ranges for the two-dimensional projections.
+
+
+evaluations, several orders of magnitude fewer than emcee.             not verify here whether any of the results obtained in Moss
+While pocoMC and dynesty with random walk sampling                     (2020) were unbiased. Given that MultiNest estimates
+need similar numbers of likelihood evaluations, their results          log Z ≈ −42.1 whereas PolyChord, UltraNest with ML-
+are almost certainly very inaccurate.                                  Friends, dynesty with slice sampling, NNest and nautilus
+                                                                       all favour ∼ −43.2, it seems unlikely that the MultiNest
+   Finally, Moss (2020) find that MultiNest, PolyChord                 posterior and evidence estimate reported in Moss (2020) is
+and NNest need roughly 3.9 × 105 , 9.7 × 106 and 1.5 × 106             accurate.
+likelihood evaluations for the same problem, respectively.
+In particular, MultiNest needs very few likelihood evalu-
+ations, of the same order as nautilus. However, we can-
+
+                                                                                                              MNRAS 000, 1–15 (2022)
+12     J. U. Lange
+4.6 Cosmology application                                          4.8 Exoplanet application
+As an example of a real-world application to cosmology, we         A star’s observed radial velocity (RV) can be used to detect
+re-perform the analysis reported in Zentner et al. (2019) by       the presence of one or several exoplanets orbiting it. In ad-
+fitting parameters of the so-called galaxy–halo connection         dition to computing the posterior distribution of exoplanet
+(Hearin et al. 2017) to galaxy clustering data. Specifically,      parameters such as mass, we might be particularly interested
+we are fitting the Mr < −20 sample using updated clustering        in estimating the Bayesian evidence. For example, by com-
+measurements from Guo et al. (2015) with an assembly bias          paring the evidence ratio of a model with n to a model with
+model. This likelihood problem has seven dimensions. We re-        n + 1 exoplanets, one can quantify the detection significance
+fer the reader to Zentner et al. (2019), particularly Fig. 6,      of an additional exoplanet (Nelson et al. 2020). Here, we test
+for a presentation of the posterior. To speed up the calcula-      the ability of different algorithms to estimate posteriors and
+tion, we use TabCorr (Lange et al. 2019) version 1.0.0 to          Bayesian evidences when analysing the RV curve of K2-24
+make fast and accurate galaxy clustering model predictions         with a model for two planets, K2-24b and K2-24c (Petigura
+(Zheng & Guo 2016). In their original analysis, Zentner et al.     et al. 2016). This problem, which has 14 free parameters, is
+(2019) used the emcee package for posterior analysis and re-       also described in the documentation of the exoplanet pack-
+ported needing around 3 − 10 × 106 likelihood evaluations for      age version 0.5.4 (Foreman-Mackey et al. 2021). We did not
+converged results. This problem represents a less challenging      run dynesty with uniform sampling and UltraNest on this
+example than the synthetic likelihood discussed above. Con-        problem due to the long runtime.
+sequently, all samplers provide very similar and likely highly        We find that all samplers produce very similar posterior
+accurate posterior and evidence estimates. Among all sam-          distributions. As in the previous examples, pocoMC and
+plers, nautilus needs the fewest likelihood evaluations by         dynesty with random walk sampling tend to report lower
+a factor of several, requiring only ∼ 80, 000 likelihood es-       parameter uncertainties by 1 to 2%, which can also be seen
+timations, two orders of magnitude fewer than in Zentner           in the lower estimates of the BMD in Table 2. All samplers
+et al. (2019). Similarly, nautilus has the highest sampling        report very similar Bayesian evidence estimates, agreeing to
+efficiency by an order of magnitude and produces the most          within ∆ log Z = 0.2 when comparing averages over repeated
+precise evidence estimate together with pocoMC.                    runs. Finally, nautilus needs the fewest likelihood evalua-
+                                                                   tions, fewer than 100, 000 on average, to arrive at a result,
+                                                                   and also has the highest sampling efficiency.
+
+
+4.7 Galaxy application
+                                                                   5 DISCUSSION
+The observed broad-band photometry or spectral energy dis-
+                                                                   The results in the previous section demonstrate the excellent
+tribution (SED) of a galaxy can be used to estimate its physi-
+                                                                   performance of the neural network-boosted INS algorithm as
+cal properties, such as redshift, stellar mass or star formation
+                                                                   implemented in nautilus. For all problems considered, by
+rate. At the same time, the observed galaxy SED often al-
+                                                                   default, nautilus always needs fewer likelihood evaluations
+lows for strong, sometimes multi-modal degeneracies between
+                                                                   and has a substantially higher sampling efficiency than all
+different model parameters and can exhibit strong dependen-
+                                                                   other samplers tested, including dynesty, UltraNest and
+cies on assumed priors and model assumptions (Pacifici et al.
+                                                                   pocoMC. In fact, after the initial exploration phase, nau-
+2023). Therefore, rigorously quantifying posterior uncertain-
+                                                                   tilus has often constructed an importance function so close
+ties is critical when studying the properties of large popula-
+                                                                   to the posterior that the latter can be sampled with 25% to
+tions of observed galaxies. Unfortunately, the computational
+                                                                   near 100% efficiency. At the same time, the posterior and ev-
+cost of fully Bayesian error quantification can be quite high,
+                                                                   idence estimates are highly accurate and/or agree well with
+given the number of galaxies observed in modern galaxy sur-
+                                                                   that of other robust samplers such us dynesty with slice
+veys. For example, Leja et al. (2019) used 1.5 million CPU
+                                                                   sampling. In particular, we do not observe any apparent bias
+hours to quantify the properties of just ∼ 60, 000 galaxies.
+                                                                   in the evidence estimates, unlike for the INS implementation
+While advanced machine learning-based approaches exist to
+                                                                   in MultiNest (see, e.g. Lemos et al. 2023). Furthermore, we
+overcome this problem (Alsing et al. 2020; Hahn & Melchior
+                                                                   do not observe any strong biases of the results due to us-
+2022), those require domain knowledge and often a large com-
+                                                                   ing a pseudo-importance function. In any case, we also show
+putational upfront cost, making them primarily suitable for
+                                                                   how to remove that residual bias by re-sampling points ob-
+analysing extremely large galaxy populations. Thus, more ef-
+                                                                   tained during the exploration phase in case of percent accu-
+ficient Bayesian sampling would make fully Bayesian SED
+                                                                   racy on the posterior or evidence being required. Besides the
+analyses more widely applicable. In this work, we test fitting
+                                                                   good sampling performance in the problems tested here, the
+the SED of a random galaxy in the CANDELS GOODS-
+                                                                   boosted INS algorithm is also embarrassingly parallelisable
+South catalog (Guo et al. 2013) with the spectral and SED
+                                                                   by distributing likelihood evaluations over multiple CPUs. It
+fitting code bagpipes (Carnall et al. 2018) version 1.0.0. In
+                                                                   should scale well up to ∼ Nupdate , i.e., thousands of CPUs.
+this example, the model has seven free parameters. Due to the
+long runtimes, we did not run dynesty with uniform sam-
+pling, and only 40 runs with UltraNest. All the samplers
+                                                                   5.1 Sampling performance
+tested produce very similar results regarding the posterior
+and evidence. Among all samplers tested, nautilus has the          Many popular Bayesian sampling codes based on MCMC,
+shortest runtime, needing around 100, 000 likelihood evalua-       NS and PMC have two drawbacks. First, only a fraction
+tions, and the highest sampling efficiency.                        of calculated likelihood values is used to directly estimate
+
+MNRAS 000, 1–15 (2022)
+                                                            nautilus: boosting importance nested sampling                      13
+posterior and evidence, while most proposals are commonly         5.3 Dimensionality scaling
+rejected. Second, only a fraction of the likelihood computa-
+                                                                  In Fig. 6, we explored how nautilus scales with dimension-
+tions is used to inform new proposals. For example, MCMC
+                                                                  ality, finding that it behaves similarly to region slice sam-
+algorithms typically base new proposals only on the current
+                                                                  plers. However, we note that the actual scaling will also de-
+state of the chain, not past iterations. Similarly, NS imple-
+                                                                  pend on the difficulty of the likelihood surface, i.e., how ac-
+mentations typically only use the positions of points in the
+                                                                  curately the neural networks can approximate it. Thus, for
+live set to construct new samples but ignore rejected and
+                                                                  certain low-dimensional problems, nautilus may have com-
+inactive points and any detailed information on the likeli-
+                                                                  paratively large runtime. In any case, parts of the algorithm
+hood of individual points. The INS algorithm presented in
+                                                                  presented here will not perform well for a large Ndim . As
+Feroz et al. (2019) naturally overcomes the first issue, allow-
+                                                                  described in section 3, to propose new points, we first draw
+ing us to use all likelihood evaluations to inform posterior
+                                                                  points from a union of ellipsoids and then only consider those
+and Bayesian evidences directly. In this work, in addition to
+                                                                  that the neural network estimates to have a high likelihood.
+presenting an improved INS algorithm, we show in section
+                                                                  For large Ndim , the ratio between the volume of the ellipsoids
+3 how we can further boost the INS algorithm’s efficiency
+                                                                  and the volume of the parameter space where the network
+with deep learning. In particular, this allows us to address
+                                                                  predicts a high likelihood may become negligibly small. In
+the second issue: new proposals are informed by all previous
+                                                                  this case, a large fraction of the wall time would be spent on
+likelihood evaluations. We believe these two key differences
+                                                                  sampling and rejecting points from the ellipsoid union with-
+qualitatively explain the excellent properties of the neural
+                                                                  out evaluating likelihoods. For this reason, we do not expect
+network-boosted INS algorithm. We note that during the
+                                                                  the current version of nautilus to work well for Ndim ≳ 50.
+preparation of this manuscript, Williams et al. (2023) intro-
+                                                                  In the future, one may use normalising flows instead of multi-
+duced a different INS implementation based on deep learning
+                                                                  dimensional ellipsoids to generate new proposals for the neu-
+with normalising flows, i-nessai. While i-nessai can also use
+                                                                  ral network regressor, potentially eliminating this bottleneck.
+all proposals for posterior and evidence estimation, it only
+                                                                  We leave such studies to future work.
+uses the positions of points in the live set to make new pro-
+posals. There are also other differences between i-nessai and
+nautilus such as the construction of the importance func-
+tion. We leave a detailed comparison to future work.              5.4 Convergence and accuracy
+                                                                  Finally, we want to stress the need for convergence studies
+                                                                  like for any other Bayesian sampler. As shown in the Rosen-
+                                                                  brock example, the algorithm can produce inaccurate results
+                                                                  under certain circumstances. In the case of the Rosenbrock
+                                                                  function, part of the high-likelihood region was missed during
+5.2 Computational overhead                                        the exploration phase. In theory, all parts of the parameter
+                                                                  space have a non-zero sampling probability such that impor-
+The algorithm proposed here and implemented in nautilus           tance weighting is expected to give an accurate result. In
+requires training several neural networks on the fly. However,    practice, part of the high-likelihood region may be assigned
+the computational overhead introduced by this is limited. For     such a low sampling probability that they are effectively never
+example, for the real-world applications in this work, the time   sampled. We suggest that scientific studies using nautilus
+spent on training the networks is of the order of a few minutes   should ensure that results are robust with respect to chang-
+on a Ryzen 27000U laptop CPU from 2018. In fact, even for         ing hyper-parameters, particularly the number of live points.
+likelihoods with virtually no computational costs, such as the    Additionally, we recommend discarding points drawn during
+synthetic likelihoods in section 4, nautilus typically needed     the exploration phase if using the results for scientific pub-
+roughly the same wall time as, for example, dynesty or Ul-        lications. As shown in section 4, not doing so may result in
+traNest. The overhead may be further reduced by, for exam-        percent-level biases on the posterior and evidence estimates.
+ple, implementing neural networks on GPUs or more efficient
+neural network implementations than the one used in scikit-
+learn. Similarly, Moore’s law will increase the computational
+power available to Bayesian studies over time. While this al-
+                                                                  6 CONCLUSION
+lows for the evaluation of computationally more expensive
+likelihoods, the overhead of the boosted INS algorithm re-        Given the prevalence of Bayesian inference in astronomy and
+mains approximately constant and, over time, will constitute      cosmology and its computational cost, there is great demand
+a smaller and smaller fraction of the total runtime. Overall,     for efficient and accurate Bayesian sampling algorithms. In
+we do not expect neural network training to represent a sig-      this work, we have presented an updated version of the im-
+nificant bottleneck when running the boosted INS algorithm.       portance nested sampling (INS, Feroz et al. 2019) algo-
+Nonetheless, we see nautilus as particularly well suited for      rithm. Compared to the initial INS algorithm implemented
+expensive likelihood and if high accuracy or precision, i.e.,     in MultiNest, our new algorithm allows for additional high-
+large Neff , is required. For computationally inexpensive like-   efficiency sampling after the initial algorithm is finished, akin
+lihoods where one only needs an approximate answer, other         to dynamic nested sampling (Higson et al. 2019) as imple-
+low-overhead, potentially more approximate algorithms such        mented in, e.g., dynesty. Furthermore, we introduced a new
+as MultiNest with a small number of live points and high          method to utilise deep learning to boost the sampling effi-
+target efficiency may get results with lower computational        ciency further. This allows the boosted INS algorithm to use
+costs (see, e.g., Feroz et al. 2009, section 7.3).                the information about all previously sampled points to decide
+
+                                                                                                        MNRAS 000, 1–15 (2022)
+14     J. U. Lange
+where new points are proposed. Another strength of this al-       Carnall A. C., McLure R. J., Dunlop J. S., Davé R., 2018, MNRAS,
+gorithm is that it is embarrassingly parallel and should scale        480, 4379
+well up to hundreds of CPUs. We also introduce an open-           Cubillos P. E., 2020, bibmanager: A BibTeX manager for LaTeX
+source, MIT-licensed implementation of the algorithm called           projects, Zenodo, doi:10.5281/zenodo.2547042
+nautilus.                                                         Feroz F., Hobson M. P., Bridges M., 2009, MNRAS, 398, 1601
+                                                                  Feroz F., Hobson M. P., Cameron E., Pettitt A. N., 2019, The
+   We tested nautilus against a variety of established sam-
+                                                                      Open Journal of Astrophysics, 2, 10
+plers, including dynesty, UltraNest, and pocoMC, in syn-          Foreman-Mackey D., Hogg D. W., Lang D., Goodman J., 2013,
+thetic problems and real-world applications. We find that in          PASP, 125, 306
+all example applications, nautilus needs by far the fewest        Foreman-Mackey D., et al., 2021, The Journal of Open Source
+likelihood evaluations among all samplers tested. Similarly,          Software, 6, 3285
+it always has the highest sampling efficiency, returning the      Guo Y., et al., 2013, ApJS, 207, 24
+largest effective posterior sample size for a given number of     Guo H., et al., 2015, MNRAS, 453, 4368
+likelihood evaluations. Likewise, nautilus delivers by far the    Hahn C., Melchior P., 2022, ApJ, 938, 11
+most precise evidence estimates with a relative scatter of only   Handley W., Lemos P., 2019, Phys. Rev. D, 100, 023512
+∼ 1%. Most importantly, it achieves all this while returning      Handley W. J., Hobson M. P., Lasenby A. N., 2015, MNRAS, 453,
+                                                                      4384
+highly accurate results for the benchmark problems. Compar-
+                                                                  Hearin A. P., et al., 2017, AJ, 154, 190
+ing nautilus only against samplers of similar accuracy, such      Higson E., Handley W., Hobson M., Lasenby A., 2019, Statistics
+as dynesty with slice sampling, the reduction in the total            and Computing, 29, 891
+number of likelihood evaluations is even greater. Given the       Hunter J. D., 2007, Computing in Science and Engineering, 9, 90
+results in our example applications, we believe the boosted       Jia H., Seljak U., 2019, arXiv e-prints, p. arXiv:1912.06073
+INS algorithm as implemented in nautilus and available at         Karamanis M., Beutler F., 2020, arXiv e-prints, p.
+https://github.com/johannesulf/nautilus can be a valu-                arXiv:2002.06212
+able resource for researchers performing Bayesian inference       Karamanis M., Nabergoj D., Beutler F., Peacock J., Seljak U.,
+studies.                                                              2022a, The Journal of Open Source Software, 7, 4634
+                                                                  Karamanis M., Beutler F., Peacock J. A., Nabergoj D., Seljak U.,
+                                                                      2022b, MNRAS, 516, 1644
+                                                                  Kingma D. P., Ba J., 2014, arXiv e-prints, p. arXiv:1412.6980
+ACKNOWLEDGEMENTS                                                  Lange J. U., van den Bosch F. C., Zentner A. R., Wang K., Hearin
+                                                                      A. P., Guo H., 2019, MNRAS, 490, 1870
+We thank Noah Weaverdyck, Josh Speagle, Johannes Buch-            Leja J., et al., 2019, ApJ, 877, 140
+ner, and Minas Karamanis for helpful discussions. We are          Lemos P., et al., 2023, MNRAS, 521, 1184
+grateful to Lisalotte Crampton for designing the logo for nau-    Moss A., 2020, MNRAS, 496, 328
+tilus. We acknowledge use of the the lux supercomputer at         Neal R. M., 2003, The Annals of Statistics, 31, 705
+UC Santa Cruz, funded by NSF MRI grant AST 1828315. We            Nelson B. E., et al., 2020, AJ, 159, 73
+acknowledge support from the Leinweber Center for Theoret-        Pacifici C., et al., 2023, ApJ, 944, 141
+ical Physics, NASA grant under contract 19-ATP19-0058 and         Pedregosa F., et al., 2011, Journal of Machine Learning Research,
+DOE under contract DE-FG02-95ER40899.                                 12, 2825
+   This work made use of the following software packages: As-     Petigura E. A., et al., 2016, ApJ, 818, 36
+                                                                  Salomone R., South L. F., Drovandi C. C., Kroese D. P., 2018,
+tropy (Astropy Collaboration et al. 2013), bagpipes (Car-
+                                                                      arXiv e-prints, p. arXiv:1805.03924
+nall et al. 2018), bibmanager (Cubillos 2020), dynesty            Skilling J., 2004, in Fischer R., Preuss R., Toussaint U. V., eds,
+(Speagle 2020), emcee (Foreman-Mackey et al. 2013), halo-             American Institute of Physics Conference Series Vol. 735,
+tools (Hearin et al. 2017), NumPy (van der Walt et al.                Bayesian Inference and Maximum Entropy Methods in Science
+2011), matplotlib (Hunter 2007), pocoMC (Karamanis                    and Engineering: 24th International Workshop on Bayesian In-
+et al. 2022a) scikit-learn (Pedregosa et al. 2011), SciPy,            ference and Maximum Entropy Methods in Science and Engi-
+Spyder, Setzer, TabCorr (Lange et al. 2019), and Ultra-               neering. pp 395–405, doi:10.1063/1.1835238
+Nest (Buchner 2016).                                              Speagle J. S., 2020, MNRAS, 493, 3132
+                                                                  To C.-H., Rozo E., Krause E., Wu H.-Y., Wechsler R. H., Salcedo
+                                                                      A. N., 2023, J. Cosmology Astropart. Phys., 2023, 016
+                                                                  Williams M. J., Veitch J., Messenger C., 2023, arXiv e-prints, p.
+DATA AVAILABILITY                                                     arXiv:2302.08526
+                                                                  Zentner A. R., Hearin A., van den Bosch F. C., Lange J. U., Vil-
+All the code used to produce the results in this paper
+                                                                      larreal A. S., 2019, MNRAS, 485, 1196
+is available in the paper branch of the nautilus reposi-          Zheng Z., Guo H., 2016, MNRAS, 458, 4015
+tory at https://github.com/johannesulf/nautilus/tree/             van der Walt S., Colbert S. C., Varoquaux G., 2011, Computing
+paper. The results of all computations is available upon rea-         in Science and Engineering, 13, 22
+sonable request to the author.
+
+
+                                                                  APPENDIX A: UNIFORM SAMPLING
+REFERENCES
+Alsing J., Handley W., 2021, MNRAS, 505, L95                      At each iteration i the bound Bi is sampled uniformly with
+Alsing J., et al., 2020, ApJS, 249, 5                             new points. However, points sampled in previous iterations
+Ashton G., et al., 2022, Nature Reviews Methods Primers, 2, 39    that fall in Bi will not necessarily sample it uniformly. That
+Astropy Collaboration et al., 2013, A&A, 558, A33                 would be the case if the bounds are strictly nested, i.e., Bi+1
+Buchner J., 2016, Statistics and Computing, 26, 383               is a subset of Bi for all i. However, this is not generally the
+
+MNRAS 000, 1–15 (2022)
+                                                                nautilus: boosting importance nested sampling      15
+
+
+                 B1                              B2
+
+
+                                        B3
+
+                                 B4
+        θ2
+
+
+
+
+                                 θ1
+
+Figure A1. Cartoon depicting potential problems when trying
+to sample bound uniformly. Even if B1 , B2 and B3 were sampled
+uniformly, points from B1 , B2 and B3 falling into B4 do not sample
+B4 uniformly. See the text for details.
+
+
+case, as illustrated in the cartoon in Fig. A1. In this example,
+the INS algorithm has constructed four bounds and sampled
+the first three of them. However, B4 is not a subset of B3 and
+instead also overlaps, for example, with B1 \ B2 . As a result,
+the volumes B4 ∩ B3 and B4 ∩ (B1 \ B2 ) will be sampled at
+different densities. As described in the following, this kind
+of issue can be resolved straightforwardly. Let us assume we
+populate bound Bl . We can define the l − 1 volumes Si|l−1 as
+the parts of the prior space that were shells if only considering
+the first l − 1 bounds, i.e.
+                           
+Si|l−1 = Bi \ ∪l−1 k=i+1 Bk   .                             (A1)
+We initially remove all points that fall into Bl and put them
+into a “replacement set”. For points in the replacement set,
+we can determine which previous shell Si|l−1 it belongs to.
+We then start to sample from Bl uniformly. If a newly sam-
+pled point belongs to the same shell Si|l−1 as a point in the
+replacement set, we disregard it and replace it with the one
+from the replacement set. The likelihood of this point from
+the replacement set is already known and does not need to be
+re-evaluated. If, on the other hand, no point in the replace-
+ment set belongs to the same shell Si|l−1 as the newly drawn
+point, we evaluate the newly drawn point.
+
+
+APPENDIX B: ARBITRARY PRIORS
+In certain situations, the prior π(Θ) may not be easily separa-
+ble and the approach introduced by Alsing & Handley (2021)
+not be desirable or feasible. In this case, one can work with an
+alternative flat, normalized and separable prior π̃ over some
+volume that fully covers the original prior. One can now de-
+fine an alternative likelihood that incorporates the original
+prior, i.e. L̃(Θ) = L(Θ)π(Θ). The evidence of this alterna-
+tive prior and likelihood is Z̃ = ZV −1 , where V is the volume
+covered by π̃. Similarly, samples drawn from this alternative
+prior and likelihood combination are statistically the same as
+those drawn from the original combination. However, as dis-
+cussed in (Feroz et al. 2009) may increase the overall runtime
+since a larger part of parameter space has to be explored.
+
+                                                                                                MNRAS 000, 1–15 (2022)
+

@@ -1,0 +1,101 @@
+[git] vulcan-forward e7f4fad62df7016da698f426384408dc7a06cf07, modified tracked files: ['src/vulcan_forward/_chem_model.py', 'src/vulcan_forward/_rt_opacity.py', 'src/vulcan_forward/_version.py', 'src/vulcan_forward/constants.py', 'src/vulcan_forward/exojax_rt.py', 'src/vulcan_forward/exomolop.py', 'src/vulcan_forward/interp_map.py', 'src/vulcan_forward/vulcan_chem.py', 'tests/test_cloud_deck.py', 'tests/test_contract.py', 'tests/test_converged_y_batch.py', 'tests/test_converged_y_jvp.py', 'tests/test_converged_y_queue.py', 'tests/test_e2e_rt_reference.py', 'tests/test_exomolop.py', 'tests/test_rt_geometry.py', 'tests/test_rt_miniature.py']
+[git] vulcan-retrieval acd44a6ca3f614b400b0c92965bef288dac2a711, modified tracked files: none
+[env] [('JAX_PLATFORMS', 'cpu'), ('XLA_FLAGS', '--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1'), ('XLA_PYTHON_CLIENT_PREALLOCATE', 'false')]
+[jax] 0.6.2 devices [CpuDevice(id=0)]
+[chem] built 5.9s; nz 100, ni 93; p 1.000e-09-10.0 bar
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+[grid] deepest admissible art_pbtm_bar = 10.0 bar (chemistry bottom 10.0)
+[bins] 53 centres in 2.87-5.1 um (52 wholly inside); dropped 0 finer than R 200 at []; kept 53
+[bins] kept bins not wholly inside the window: [2.8815]
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+[rt] art_pbtm_bar=7.0: 1650 bands, ART P 1.000e-09-6.999999999999999 bar (<= chem bottom: True), d log10 P 0.14917, built 7.4s
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+[rt] art_pbtm_bar=10.0: 1650 bands, ART P 1.000e-09-10.0 bar (<= chem bottom: True), d log10 P 0.15152, built 6.9s
+[chem] solve 112.6s
+[conv] accept_count = 1680
+[conv] longdy = 0.08599119221010902
+[conv] longdydt = 6.784916341038397e-11
+[conv] conv_normal = True
+[conv] aflux_change = 0.031221420613176676
+[conv] conv_branch = 2
+[conv] cell_species = 28
+[conv] cell_layer = 64
+[conv] cell_vmr = 2.595825888156219e-12
+[conv] t = 2530807905.3189764
+[conv] dt = 21870960.70705032
+[conv] tangent_longdy = nan
+[conv] termination_reason = 1
+[conv] last_delta = 0.16183794543943825
+[gas] condensed columns dropped: ['H2O_l_s', 'S8_l_s']
+[rt] art_pbtm_bar=7.0: T_art 1057.0-1416.3 K, mean binned depth 22084.1 ppm (data 21446.7)
+[rt] art_pbtm_bar=10.0: T_art 1057.0-1455.2 K, mean binned depth 22085.4 ppm (data 21446.7)
+[result] 53 bins; deep bottom minus 7 bar
+[result] max |diff| = 22.762 ppm (signed +22.762) at 4.3461 um
+[result] max |diff|/sigma = 0.2633 (signed +0.2633) at 4.3025 um, sigma there 81.1 ppm
+[result] median |diff| = 1.595 ppm; mean diff +1.259 ppm
+[result] native bands in window: 575, max |diff| 24.884 ppm, min -6.189, max +24.884
+[bin] 2.8815 um  7bar 22670.08  deep 22666.04  diff -4.038 ppm  -0.0431 sigma
+[bin] 2.9110 um  7bar 22722.55  deep 22717.60  diff -4.952 ppm  -0.0723 sigma
+[bin] 2.9409 um  7bar 22606.60  deep 22602.17  diff -4.424 ppm  -0.0630 sigma
+[bin] 2.9711 um  7bar 22546.48  deep 22542.12  diff -4.362 ppm  -0.0713 sigma
+[bin] 3.0016 um  7bar 22532.75  deep 22528.55  diff -4.196 ppm  -0.0545 sigma
+[bin] 3.0321 um  7bar 22430.65  deep 22426.94  diff -3.712 ppm  -0.0609 sigma
+[bin] 3.0630 um  7bar 22353.89  deep 22350.20  diff -3.683 ppm  -0.0353 sigma
+[bin] 3.0941 um  7bar 22247.70  deep 22244.58  diff -3.126 ppm  -0.0487 sigma
+[bin] 3.1257 um  7bar 22163.07  deep 22160.58  diff -2.497 ppm  -0.0433 sigma
+[bin] 3.1575 um  7bar 22089.55  deep 22087.38  diff -2.176 ppm  -0.0254 sigma
+[bin] 3.1896 um  7bar 22059.72  deep 22057.57  diff -2.156 ppm  -0.0287 sigma
+[bin] 3.2221 um  7bar 21912.10  deep 21910.19  diff -1.915 ppm  -0.0266 sigma
+[bin] 3.2550 um  7bar 21811.61  deep 21810.08  diff -1.535 ppm  -0.0278 sigma
+[bin] 3.2881 um  7bar 21784.86  deep 21783.15  diff -1.705 ppm  -0.0256 sigma
+[bin] 3.3216 um  7bar 21698.47  deep 21697.14  diff -1.332 ppm  -0.0148 sigma
+[bin] 3.3554 um  7bar 21684.09  deep 21682.47  diff -1.621 ppm  -0.0278 sigma
+[bin] 3.3895 um  7bar 21661.85  deep 21660.25  diff -1.595 ppm  -0.0271 sigma
+[bin] 3.4239 um  7bar 21614.08  deep 21612.75  diff -1.328 ppm  -0.0211 sigma
+[bin] 3.4587 um  7bar 21565.83  deep 21564.54  diff -1.290 ppm  -0.0218 sigma
+[bin] 3.4941 um  7bar 21564.34  deep 21563.45  diff -0.891 ppm  -0.0151 sigma
+[bin] 3.5299 um  7bar 21543.07  deep 21542.52  diff -0.553 ppm  -0.0097 sigma
+[bin] 3.5659 um  7bar 21458.94  deep 21458.27  diff -0.672 ppm  -0.0111 sigma
+[bin] 3.6024 um  7bar 21411.17  deep 21410.99  diff -0.180 ppm  -0.0029 sigma
+[bin] 3.6391 um  7bar 21359.69  deep 21359.41  diff -0.272 ppm  -0.0044 sigma
+[bin] 3.6865 um  7bar 21316.70  deep 21316.50  diff -0.195 ppm  -0.0037 sigma
+[bin] 3.8486 um  7bar 21137.04  deep 21137.29  diff +0.241 ppm  +0.0033 sigma
+[bin] 3.8879 um  7bar 21104.64  deep 21104.79  diff +0.150 ppm  +0.0022 sigma
+[bin] 3.9275 um  7bar 21093.55  deep 21093.58  diff +0.028 ppm  +0.0004 sigma
+[bin] 3.9673 um  7bar 21161.57  deep 21162.03  diff +0.460 ppm  +0.0068 sigma
+[bin] 4.0079 um  7bar 21221.19  deep 21222.53  diff +1.342 ppm  +0.0194 sigma
+[bin] 4.0487 um  7bar 21278.28  deep 21279.28  diff +0.993 ppm  +0.0136 sigma
+[bin] 4.0899 um  7bar 21389.51  deep 21389.91  diff +0.395 ppm  +0.0055 sigma
+[bin] 4.1316 um  7bar 21424.05  deep 21424.04  diff -0.015 ppm  -0.0002 sigma
+[bin] 4.1737 um  7bar 21679.45  deep 21680.28  diff +0.832 ppm  +0.0108 sigma
+[bin] 4.2161 um  7bar 22337.50  deep 22343.16  diff +5.666 ppm  +0.0736 sigma
+[bin] 4.2591 um  7bar 23072.81  deep 23086.80  diff +13.983 ppm  +0.1841 sigma
+[bin] 4.3025 um  7bar 23397.43  deep 23418.78  diff +21.346 ppm  +0.2633 sigma
+[bin] 4.3461 um  7bar 23485.73  deep 23508.50  diff +22.762 ppm  +0.2509 sigma
+[bin] 4.3904 um  7bar 23454.10  deep 23474.46  diff +20.361 ppm  +0.2377 sigma
+[bin] 4.4353 um  7bar 23375.62  deep 23394.89  diff +19.266 ppm  +0.2255 sigma
+[bin] 4.4804 um  7bar 23192.73  deep 23207.38  diff +14.654 ppm  +0.1663 sigma
+[bin] 4.5259 um  7bar 22960.48  deep 22968.05  diff +7.569 ppm  +0.0796 sigma
+[bin] 4.5720 um  7bar 22668.65  deep 22671.56  diff +2.907 ppm  +0.0295 sigma
+[bin] 4.6187 um  7bar 22470.38  deep 22470.98  diff +0.602 ppm  +0.0058 sigma
+[bin] 4.6657 um  7bar 22303.97  deep 22303.21  diff -0.755 ppm  -0.0067 sigma
+[bin] 4.7129 um  7bar 22220.21  deep 22219.23  diff -0.974 ppm  -0.0094 sigma
+[bin] 4.7608 um  7bar 22203.22  deep 22201.70  diff -1.518 ppm  -0.0140 sigma
+[bin] 4.8093 um  7bar 22169.96  deep 22168.61  diff -1.352 ppm  -0.0135 sigma
+[bin] 4.8584 um  7bar 22172.41  deep 22170.77  diff -1.635 ppm  -0.0142 sigma
+[bin] 4.9078 um  7bar 22152.23  deep 22150.88  diff -1.355 ppm  -0.0125 sigma
+[bin] 4.9574 um  7bar 22239.34  deep 22237.86  diff -1.481 ppm  -0.0144 sigma
+[bin] 5.0076 um  7bar 22183.85  deep 22182.14  diff -1.712 ppm  -0.0142 sigma
+[bin] 5.0585 um  7bar 22097.50  deep 22095.88  diff -1.621 ppm  -0.0132 sigma
+[done] wall 191.7s

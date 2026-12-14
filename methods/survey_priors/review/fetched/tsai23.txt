@@ -1,0 +1,1949 @@
+     Photochemically-produced SO2 in the
+          atmosphere of WASP-39b
+Shang-Min Tsai1,2*, Elspeth K. H. Lee3 , Diana Powell4 , Peter Gao5 , Xi
+    Zhang6 , Julianne Moses7 , Eric Hébrard8 , Olivia Venot9 , Vivien
+ Parmentier10 , Sean Jordan11 , Renyu Hu12,13 , Munazza K. Alam5 , Lili
+       Alderson14 , Natalie M. Batalha15 , Jacob L. Bean16 , Björn
+      Benneke17 , Carver J. Bierson18 , Ryan P. Brady19 , Ludmila
+         Carone20 , Aarynn L. Carter15 , Katy L. Chubb21 , Julie
+        Inglis13,22 , Jérémy Leconte23 , Michael Line18 , Mercedes
+López-Morales4 , Yamila Miguel24,25 , Karan Molaverdikhani26,27 , Zafar
+ Rustamkulov28 , David K. Sing28,22 , Kevin B. Stevenson29 , Hannah R
+       Wakeford14 , Jeehyun Yang12 , Keshav Aggarwal30 , Robin
+      Baeyens31 , Saugata Barat31 , Miguel de Val Borro32 , Tansu
+    Daylan33,34 , Jonathan J. Fortney15 , Kevin France35 , Jayesh M
+  Goyal36 , David Grant14 , James Kirk4,37,38 , Laura Kreidberg39 , Amy
+        Louca24 , Sarah E. Moran40 , Sagnick Mukherjee15 , Evert
+  Nasedkin39 , Kazumasa Ohno15 , Benjamin V. Rackham41,42,43 , Seth
+        Redfield44 , Jake Taylor1,17 , Pascal Tremblin45 , Channon
+    Visscher7,46 , Nicole L. Wallack5,13 , Luis Welbanks18,47 , Allison
+  Youngblood48 , Eva-Maria Ahrer49,50 , Natasha E. Batalha51 , Patrick
+   Behr35 , Zachory K. Berta-Thompson52 , Jasmina Blecic53,54 , S.L.
+   Casewell55 , Ian J.M. Crossfield56 , Nicolas Crouzet24 , Patricio E.
+      Cubillos57,20 , Leen Decin58 , Jean-Michel Désert31 , Adina D.
+     Feinstein16,59 , Neale P. Gibson60 , Joseph Harrington61 , Kevin
+    Heng26,50 , Thomas Henning39 , Eliza M.-R. Kempton62 , Jessica
+     Krick63 , Pierre-Olivier Lagage45 , Monika Lendl64 , Joshua D.
+      Lothringer65 , Megan Mansfield47,66 , N. J. Mayne67 , Thomas
+        Mikal-Evans39 , Enric Palle68 , Everett Schlawin66 , Oliver
+     Shorttle11 , Peter J. Wheatley49,50 and Sergei N. Yurchenko19
+
+
+*Corresponding author(s). E-mail(s): shang-min.tsai@physics.ox.ac.uk
+       All author affiliations are listed at the end of the paper.
+
+
+
+
+                                   1
+2     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+                                    Abstract
+     Photochemistry is a fundamental process of planetary atmo-
+     spheres that regulates the atmospheric composition and stabil-
+     ity [1]. However, no unambiguous photochemical products have
+     been detected in exoplanet atmospheres to date. Recent obser-
+     vations from the JWST Transiting Exoplanet Early Release Sci-
+     ence Program [2, 3] found a spectral absorption feature at 4.05
+     µm arising from SO2 in the atmosphere of WASP-39b. WASP-
+     39b is a 1.27-Jupiter-radii, Saturn-mass (0.28 MJ ) gas giant
+     exoplanet orbiting a Sun-like star with an equilibrium temper-
+     ature of ∼1100 K [4]. The most plausible way of generating SO2
+     in such an atmosphere is through photochemical processes [e.g.,
+     5, 6]. Here we show that the SO2 distribution computed by a
+     suite of photochemical models robustly explains the 4.05 µm
+     spectral feature identified by JWST transmission observations
+     [7] with NIRSpec PRISM (2.7σ) [8] and G395H (4.5σ) [9]. SO2
+     is produced by successive oxidation of sulphur radicals freed
+     when hydrogen sulphide (H2 S) is destroyed. The sensitivity of
+     the SO2 feature to the enrichment of the atmosphere by heavy
+     elements (metallicity) suggests that it can be used as a tracer of
+     atmospheric properties, with WASP-39b exhibiting an inferred
+     metallicity of ∼10× solar. We further point out that SO2 also
+     shows observable features at ultraviolet and thermal infrared
+     wavelengths not available from the existing observations.
+
+
+
+
+JWST observed WASP-39b as part of its Transiting Exoplanet Early Release
+Science Program (ERS Program 1366), with the goal of elucidating its atmo-
+spheric composition [2, 3]. Data from the NIRSpec PRISM and NIRSpec
+G395H instrument modes revealed a distinct absorption feature between 4.0
+and 4.2 µm, peaking at around 4.05 µm that atmospheric radiative-convective-
+thermochemical equilibrium models could not explain with metallicity and
+C/O values typically assumed of gas giant planets (1–100× Solar and 0.3–
+0.9, respectively; [8, 9]). After excluding instrument systematics and stellar
+variability, a thorough search for gases has revealed sulphur dioxide (SO2 )
+as a promising candidate with the best-fit absorption feature (see Methods),
+although ad-hoc spectra with injected SO2 were used in the analysis.
+    Sulphur shares some chemical similarities to oxygen but uniquely forms
+various compounds with a wide range of oxidation states (-2 to +6; [10]).
+While SO2 is ubiquitously outgassed and associated with volcanism on terres-
+trial worlds (e.g., Earth, Venus, and Jupiter’s satellite Io), the source of SO2 is
+fundamentally different on gas giants. Under thermochemical equilibrium, sul-
+phur chiefly exists in the reduced form, such that hydrogen sulphide (H2 S) is
+the primary sulphur reservoir in a hydrogen/helium-dominated gas giant [11–
+14]. At the temperature of WASP-39b, the equilibrium mixing ratio of SO2
+in the observable part of the atmosphere is less than ∼ 10−12 for 10× solar
+        Photochemically-produced SO2 in the atmosphere of WASP-39b          3
+
+metallicity and less than ∼ 10−9 for even 100× solar metallicity (see Extended
+Data Fig. 1). This equilibrium abundance of SO2 is several orders of magni-
+tude smaller than the values needed to produce the spectral feature observed
+by JWST (volume mixing ratios of 10−6 –10−5 ) [8, 9]. In contrast, under UV
+irradiation, SO2 can be oxidised from H2 S as a photochemical product. H
+and OH radicals, generated by photolysis processes, are key to liberating SH
+radicals and atomic S from H2 S and subsequently oxidising them to SO and
+SO2 . While previous photochemical modelling studies have shown that sub-
+stantial SO2 can be produced in hydrogen-rich exoplanet atmospheres in this
+way [5, 6, 13, 15, 16], the extent to which such a model could reproduce the
+current WASP-39b observations remained unverified.
+     We have performed several independent, cloud-free 1D photochemical
+model calculations of WASP-39b using the ATMO, ARGO, KINETICS, and
+VULCAN codes (see Methods for model details). All models included sulphur
+kinetic chemical networks and were run using the same vertical temperature-
+pressure profiles of the morning and evening terminators adopted from a
+3D WASP-39b atmospheric simulation with the Exo-FMS general circulation
+model (GCM; see Extended Fig 2) [17]. The nominal models assumed a metal-
+licity of 10× solar [18] with a solar C/O ratio (C/O = 0.55) while we explored
+the sensitivity to atmospheric properties.
+     The peak mixing ratios of the major sulphur species produced by the dif-
+ferent photochemical models are largely consistent with each other to within
+an order of magnitude, as shown in Figure 1. The SO2 mixing ratio profiles are
+highly variable with altitude and strongly peaked at 0.01–1 mbar with a value
+of 10–100 ppm. SO2 (along with CO2 ) is more favoured at the cooler morning
+terminator where H2 S is less stable against reaction with atomic H at depth
+(with SO2 abundance peak of 50–90 ppm at the morning terminator and 15–30
+ppm at the evening terminator). While the peak SO2 abundance from the pho-
+tochemical models is greater than that estimated from fitting to the PRISM
+and G395H data, which assumed vertically constant mixing ratios of ≈1–10
+ppm and ≈2.5–4.6 ppm, respectively, the column integrated number densities
+above 10 mbar are highly consistent (see Methods). Our models indicate that
+S, S2 , and SO, which are precursors of SO2 , also reach high abundances in
+the upper atmosphere above the pressure level where H2 S is destroyed. Never-
+theless, they are not expected to manifest observable spectral features in the
+PRISM/G395H wavelength range.
+     The important pathways of sulphur kinetics in WASP-39b’s atmosphere
+from our models are summarised in Figure 2. The photochemical production
+4                        Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+                                         morning                                                                evening
+                  10 3                                                                      10 3
+                  10 2                                                                      10 2
+pressure (mbar)
+
+
+
+
+                                                                          pressure (mbar)
+                  10 1                                                                      10 1
+                  100                                                                       100
+                                                                 CO2                                                                    CO2
+                  101                                            H2 S                       101                                         H2 S
+                                                                 S                                                                      S
+                  102                                            S2                         102                                         S2
+                  103                                            SO                         103                                         SO
+                                                                 SO2                                                                    SO2
+                  104 8                                                                     104 8
+                    10       10 7     10 6    10 5        10 4     10 3                       10    10 7     10 6    10 5        10 4     10 3
+                                    volume mixing ratio                                                    volume mixing ratio
+                                       (a)                                                                    (b)
+
+Fig. 1: Simulated vertical distribution of sulphur species and CO2
+The colour-shaded areas indicate the span (enclosed by the maximum and
+minimum values) of volume mixing ratios (VMR) of CO2 (blue), SO2 (pink
+with black borders), and other key sulphur species (H2 S: orange; S: yellow; S2 :
+grey; and SO: light blue) computed by an ensemble of photochemical models
+(ARGO, ATMO, KINETICS, and VULCAN) for the morning (a) and evening
+(b) terminators. The thermochemical equilibrium VMRs are indicated by the
+dotted lines, with SO2 not within the x-axis range due to its very low abun-
+dance in thermochemical equilibrium. The range bar on the right represents
+the main pressure ranges of the atmosphere probed by JWST NIRSpec spec-
+troscopy. Photochemistry produces SO2 and other sulphur species above the
+1 mbar level with abundances several orders of magnitude greater than those
+predicted by thermochemical equilibrium.
+
+
+paths of SO2 from H2 S around the SO2 peak are as follows:
+
+                                                                             hν
+                                                                 H2 O −−→ OH + H
+                                                           H2 O + H −−→ OH + H2
+                                                            H2 S + H −−→ SH + H2
+                                                             SH + H −−→ S + H2                                                            (1)
+                                                             S + OH −−→ SO + H
+                                                          SO + OH −−→ SO2 + H
+                                             net : H2 S + 2 H2 O −−→ SO2 + 3 H2
+
+Water photolysis in (1) is an important source of atomic H that initiates the
+pathway. The last step of oxidising SO into SO2 is generally the rate-limiting
+step. The oxidisation of SO and photolysis of SO2 account for the main sources
+and sinks of SO2 , which lead to altitude-varying distribution that peaks around
+0.1 mbar (see Extended Data Fig. 4). At high pressures with less available
+OH, reactions involving S2 become important in oxidising S (see Methods).
+           Photochemically-produced SO2 in the atmosphere of WASP-39b                                                     5
+
+             oxidisation                                                  OH
+                                                                                            chain-formation
+                                                  SH
+                        OH, SO                OH                              SH                     S2         S4
+              SO2                    SO                           S                    S2                 S4         S8
+                         UV, H                    UV, H                       UV                 UV             M
+        O
+
+                                              C
+                    H                                                 NH
+                    2S
+
+
+
+
+                            H
+                                H
+
+
+
+
+                                                             H2
+                                                                          2                          H
+
+
+
+
+                                     SO
+
+                                          O
+
+
+
+
+                                                                  H, UV
+                                2O
+     SO3
+                        M
+                                                    CS                                     H2
+                                                                               S
+                                                                                                          HS2
+
+
+
+
+                                                                              UV
+              HSO                    S2O                                           N
+
+
+
+
+                                                       SO
+                                                              SH                                NS
+                                                                                       H
+
+
+
+
+                                                        CO
+                                                             H2
+                                                                                   H
+         lower
+
+
+
+
+                                                                  H
+                                                   H
+      atmosphere                                                                           -2 -1 0 +1 +2 +3 +4
+                                           OCS               H2S
+                                                                                            oxidation state of S
+
+
+Fig. 2: A simplified schematic of the chemical pathways of sulphur
+species. H2 S, which is the stable sulphur-bearing molecule at thermochemi-
+cal equilibrium in an H2 atmosphere, readily reacts with atomic H to form SH
+radicals and subsequently atomic S in the photochemical region (above ∼ 0.1
+mbar). Reaction of S with photochemically-generated OH then produces SO,
+which is further oxidized to SO2 . The thick arrows denote efficient reactions
+and M denotes any third body. Inefficient reactions and inactive paths in the
+temperature regime of WASP-39b are greyed out. The dark cyan arrows mark
+the main path from H2 S to SO2 whereas the orange arrows mark the path
+important at higher pressures. Sulphur species are colour-coded by the oxida-
+tion states of S. Rectangles indicate stable molecules while ovals indicate free
+radicals.
+
+
+The growth of elemental sulphur allotropes beyond S2 effectively stops for
+temperatures higher than ∼ 750 K [5, 6].
+    Figure 3 shows the morning/evening averaged transmission spectra result-
+ing from the different photochemical models. All models are able to reproduce
+the strength and shape of the 4.05 µm SO2 feature seen in the NIRSpec
+PRISM and G395H modes. The scatter in the model spectra is on par with
+the uncertainties of the data, and is attributed to the spread in the vertical
+VMR structure of SO2 and CO2 produced by each model (Fig. 1). Also shown
+in Fig. 3 are the predicted spectra in the MIRI LRS wavelength range (5–12
+µm), which exhibit prominent SO2 features around 7.5 µm and 8.8 µm as well
+as an upward slope redward of 12 µm due to CO2 . In addition, our models
+predict a strong UV (0.2–0.38 µm) transmission signal from the presence of
+S species: H2 S, S2 , SO2 , and SH produce a sharp opacity gradient shortward
+of 0.38 µm (Extended data Fig. 7), where the room-temperature UV cross
+sections are used except those at 800 K for SH. The discrepancy between the
+models and previous HST STIS and VLT FORS2 observations [20] (see Fig. 3)
+within 0.38–0.5 µm could be potentially due to enhanced UV opacities at high
+6                          Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+                    2.35            VULCAN                                                                                2.35            VULCAN                         CO2
+                                    KINETICS
+                                                                               CO2
+                                                                                                                                          KINETICS
+                    2.30            ARGO                                                                                  2.30            ARGO
+                                    ATMO H2O                                                                                              ATMO
+
+
+
+
+                                                                                                      transit depth (%)
+transit depth (%)
+
+
+
+                    2.25                                                                                                  2.25
+                    2.20       H2 O                                     SO2                                               2.20                                     SO2
+                    2.15                                                                                                  2.15
+                    2.10                                                                                                  2.10
+                    2.05                                               NIRSpec PRISM (FIREFly)                            2.05          NIRSpec G395H (mean reduction)
+                        1.5         2                  3         3.5     4        4.5        5                                         3             3.5           4       4.5          5
+                                                  wavelength ( m)                                                                                          wavelength ( m)
+                                                       (a)                                                                                                   (b)
+
+                    2.35                            VULCAN no S              ARGO                                         2.35                                                 VULCAN
+                                                    VULCAN                   ATMO                                                                                              KINETICS
+                                                    KINETICS                 Wakeford et al. (2018)
+                    2.30                                                                                                  2.30                   SO2                           ARGO
+                              SO                                                                                                                                               ATMO
+                              SO2                                                                                                                                              VULCAN no SO2
+transit depth (%)
+
+
+
+
+                                                                                                      transit depth (%)
+                    2.25                S2, SO2                                                                           2.25
+                                H2 S                                                                                                 H2 O                   SO2
+                    2.20                                                                                                  2.20
+                                                                          Na             K                                                                                              CO2
+                    2.15                          SH                                                                      2.15
+                    2.10                                                                                                  2.10
+                    2.05                                                                                                  2.05
+                        0.2                 0.3            0.4     0.5 0.6 0.7 0.8 0.9 1                                         5    6      7         8     9     10 11 12 13 14 15
+                                                  wavelength ( m)                                                                                          wavelength ( m)
+                                                       (c)                                                                                                   (d)
+
+Fig. 3: Terminator averaged theoretical transmission spectra. We
+show the transmission spectra averaged over the morning and evening termi-
+nators generated from 1D photochemical model results. (a): Comparison to
+the NIRSpec PRISM FIREFly reduction [8]). (b): Comparison to the NIRSpec
+G395H weighted-mean reduction [9]). (c): Comparison to the current HST and
+VLT/FORS2 optical wavelength data [19, 20], the models show pronounced
+features at UV wavelengths due to sulphur species compared to the model
+without S bearing species (dashed blue line). (d): Predicted spectra across the
+MIRI LRS wavelength range, with SO2 removed from the VULCAN output
+shown in grey to indicate its contribution. All of the spectral data show 1-σ
+error bars and the standard deviations averaged (unweighted) over all reduc-
+tions are shown for the NIRSpec G395H data.
+
+
+temperatures and/or aerosol particles. Further characterization of the sulphur
+species spectral features in the UV is promising with the scheduled HST/UVIS
+observation (Program 17162, PIs Rustamkulov & Sing).
+   SO2 has recently been suggested as a promising tracer of metallicity in
+giant exoplanet atmospheres [16]. To test this and reveal trends in atmospheric
+properties, we have conducted sensitivity analysis on metallicity as well as
+temperature and vertical mixing using VULCAN (see Methods for details and
+                                                   Photochemically-produced SO2 in the atmosphere of WASP-39b                                               7
+
+                                                                                                            2.35
+average vmr between 10 and 0.01 mbar
+
+                                       10 2                                 H2 O                                   VULCAN 5× solar              CO2
+                                                                                                                   VULCAN 10× solar
+                                                                                                            2.30   VULCAN 20× solar
+                                                                            CO2
+                                       10 4
+
+
+
+
+                                                                                        transit depth (%)
+                                                                                                            2.25
+                                                                            SO2
+                                                                                                                       H2 O               SO2
+                                       10 6                                                                 2.20
+                                                                                                            2.15
+                                       10 8
+                                                                                                            2.10
+                                                                                                                   NIRSpec PRISM (FIREFly)
+                                       10 10                                                                2.05
+                                               5         10                        20                              3          3.5         4       4.5   5
+                                                         metallicity (× solar)                                                  wavelength ( m)
+                                                            (a)                                                                     (b)
+
+       Fig. 4: The metallicity trends and synthetic spectra with varying
+       metallicity. Panel (a) shows the averaged VMR of H2 O, CO2 , and SO2 in the
+       atmosphere between 10 and 0.01 mbar probed by transmission spectroscopy
+       as a function of atmospheric metallicity. The nominal model is shown in solid
+       lines, whereas the eddy diffusion coefficient (Kzz ) scaled by 0.1 and 10 are
+       shown in dashed and dashed-dotted lines, respectively. The models with the
+       whole temperature increased and decreased by 50 K are indicated by the
+       upward and downward facing triangles connected by dotted lines respectively.
+       Panel (b) displays the morning and evening terminator-averaged theoretical
+       transmission spectra with different metallicities (relative to solar value) com-
+       pared with the NIRSpec observation.
+
+
+       further tests on C/O and stellar UV flux). Figure 4 (a) summarises these results
+       for SO2 , along with H2 O and CO2 , which are more commonly used as proxies
+       for atmospheric metallicity [13, 21–23]. Overall, the average abundance of SO2
+       in the pressure region relevant for such observation is not strongly sensitive to
+       temperature or vertical mixing once SO2 has reached observable ppm levels
+       and is mildly sensitive to C/O (see Extended Fig. 5). In contrast, SO2 shows
+       an either similar or stronger dependence on metallicity, compared to H2 O and
+       CO2 . This sensitivity to metallicity can be understood from the net reaction
+       (1), where it takes one molecule of H2 S and two molecules of H2 O to make one
+       SO2 . While SO2 can be further oxidised into SO3 , which requires additional
+       oxygen, SO3 is rarely produced to an observable level in an H2 -dominated
+       atmosphere. Therefore, SO2 can be an ideal tracer of heavy element enrichment
+       for giant planets, with given constraints on the temperature and stellar FUV
+       flux. The applicability of SO2 as a tracer of metallicity is further shown in
+       Figure 4 (b), where the increase in the SO2 feature amplitude between 5× and
+       20× solar metallicity is much greater than that of CO2 and H2 O. As such,
+       retrieval analyses seeking to evaluate the atmospheric metallicity of warm giant
+       exoplanets can substantially benefit from both CO2 and SO2 measurements.
+           Our results demonstrate the importance of considering photochemistry—
+       and sulphur chemistry in particular—in warm exoplanet atmospheres when
+8     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+interpreting exoplanet atmospheric observations. Exoplanet photochemistry
+has been investigated using numerical models since the detection of an atmo-
+sphere on a transiting exoplanet [24, 25], followed by a diverse set of subsequent
+studies elucidated the interplay of carbon, oxygen, nitrogen, hydrogen, and sul-
+phur (e.g., see [26] for a review). It has been further pointed out that sulphur
+can impact other nonsulphur species, such as atomic H, CH4 , and NH3 ([6, 15];
+also see Extended Fig. 6). Temperature trends in the photochemical production
+of sulphur species (Extended Fig. 10) in exoplanet atmospheres are poten-
+tially observable with features in the UV and infrared (Fig. 3 and Extended
+Fig. 7). At temperatures higher than that of WASP-39b, SH and SO may
+become relatively more abundant than SO2 [6, 13, 15]. Observing these compo-
+sitional variations with temperature in H2 -dominated atmospheres, modulated
+by the atmospheric metallicity, could substantially improve our understand-
+ing of high-temperature chemical networks and atmospheric properties. The
+observational effort should also be complemented by a more accurate deter-
+mination of key chemical reaction rate constants and UV cross sections at
+the relevant temperatures [e.g., 27, 28] as well as photochemical modelling
+developed beyond 1D that includes horizontal transport [e.g., 29–31].
+    The accessibility of sulphur species in exoplanet atmospheres through the
+aid of photochemistry allows for a new window into planet formation processes,
+whereas in the Solar System gas giants, the temperature is sufficiently low
+that sulphur is condensed out as either H2 S clouds or together with NH3 as
+ammonium hydrosulphide (NH4 SH) clouds [32] making it more difficult to
+observe. Sulphur has been detected in protoplanetary discs [33] where it may
+be primarily in refractory form [34], making it a reference element revealing
+the metallicity contributions of accreted solid and gas [35–37]. Such efforts
+for warm giant exoplanets are now a possibility thanks to the observability
+of photochemically produced SO2 . Thus, the detection of SO2 offers valuable
+insights into further atmospheric characterisation and planet formation.
+Data Availability. The data used in this paper are associated with JWST
+program ERS #1366 and are available from the Mikulski Archive for Space
+Telescopes (https://mast.stsci.edu), which is operated by the Association of
+Universities for Research in Astronomy, Inc., under NASA contract NAS
+5-03127 for JWST. The chemical networks and abundance output of the pho-
+tochemical models (ARGO, ATMO, KINETICS, and VULCAN) presented in
+this study are available at https://doi.org/10.5281/zenodo.7542781.
+Code Availability.
+The codes VULCAN and gCMCRT used in this work to simulate
+composition and produce synthetic spectra are publicly available:
+VULCAN[6, 38] (https://github.com/exoclime/VULCAN)
+gCMCRT[39] (https://github.com/ELeeAstro/gCMCRT)
+
+
+Acknowledgments. This work is based on observations made with the
+NASA/ESA/CSA JWST. The working groups are associated with program
+        Photochemically-produced SO2 in the atmosphere of WASP-39b          9
+
+JWST-ERS-01366. The initial manuscript was improved by the construc-
+tive comments from Luigi Mancini, João Mendonça, Arianna Saba, and
+Xianyu Tan. S.-M.T. is supported by the European community through the
+ERC advanced grant EXOCONDENSE (#740963; PI: R.T. Pierrehumbert).
+E.K.H.L. is supported by the SNSF Ambizione Fellowship grant (#193448).
+X.Z. is supported by NASA Exoplanet Research grant 80NSSC22K0236. O.V.
+acknowledges funding from the ANR project ‘EXACT’ (ANR-21-CE49-0008-
+01), from the Centre National d’Études Spatiales (CNES), and from the
+CNRS/INSU Programme National de Planétologie (PNP). LD acknowledges
+support from the European Union H2020-MSCA-ITN-2109 under Grant no.
+860470 (CHAMELEON) and the KU Leuven IDN/19/028 grant Escher. This
+work benefited from the 2022 Exoplanet Summer Program in the Other Worlds
+Laboratory (OWL) at the University of California, Santa Cruz, a program
+funded by the Heising-Simons Foundation.
+Author Contribution. All authors played a significant role in the JWST
+Transiting Exoplanet Community Early Release Science Program, including
+the original proposal, preparatory work, tool development, and coordinating
+meetings, etc. Some specific contributions are listed as follows. SMT, PG, DP,
+XZ, EL, and VP designed the project and drafted the article. EL and LC per-
+formed 3D GCMs. SMT, JM, EH, OV, SJ, RH, JY, KM, RB, CJB, and AL
+development and/or performed photochemical models. SMT, JM, EH, OV, SJ,
+RH, KO, and PT contributed significantly to model comparisons and chemical
+analysis. KC and SMT compiled the sulphur opacities and EL computed the
+synthetic spectra. ZR, DS, JK, EvSc, EM, AC reduced and analysed the NIR-
+Spec PRISM data. LA, HRW, MKA, SB, DG, JI, TME, and NW reduced and
+analysed the NIRSpec G395 data, with additional contributions from JB and
+TD. BR, JF, SEM, SR, YM, KC, and LD provided significant feedback, with
+EH coordinated comments from all other authors, to improve the manuscript.
+Competing interests.      The authors declare no conflict of interests.
+
+References
+ [1] Yung, Y. L. & DeMore, W. B. Photochemistry of planetary atmospheres
+     (Oxford University Press, New York, 1999).
+
+ [2] Stevenson, K. B. et al. Transiting Exoplanet Studies and Community
+     Targets for JWST’s Early Release Science Program. PASP 128 (967),
+     094401–094411 (2016) .
+
+ [3] Bean, J. L. et al. The Transiting Exoplanet Community Early Release
+     Science Program for JWST. PASP 130 (993), 114402–114421 (2018) .
+
+ [4] Faedi, F. et al. WASP-39b: a highly inflated Saturn-mass planet orbiting
+     a late G-type star. Astron. Astrophys. 531, A40–A47 (2011) .
+10    Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+ [5] Zahnle, K., Marley, M. S., Morley, C. V. & Moses, J. I. Photolytic Hazes
+     in the Atmosphere Of 51 Eri b. Astrophys. J. 824 (2), 137–153 (2016) .
+
+ [6] Tsai, S.-M. et al. A comparative study of atmospheric chemistry with
+     VULCAN. Astrophys. J. 923 (2), 264–305 (2021) .
+
+ [7] The JWST Transiting Exoplanet Community Early Release Science Team
+     et al. Identification of carbon dioxide in an exoplanet atmosphere. Nature
+     arXiv:2208.11692 (2022) .
+
+ [8] Rustamkulov, Z. et al. Early release science of the exoplanet wasp-39b
+     with jwst nirspec prism. Nature (2023) .
+
+ [9] Alderson, L. et al. Early release science of the exoplanet wasp-39b with
+     jwst nirspec g395h. Nature (2023) .
+
+[10] Seinfeld, J. H. & Pandis, S. N. Atmospheric chemistry and physics: from
+     air pollution to climate change (John Wiley &amp; Sons, Inc., Hoboken,
+     NJ, 2016).
+
+[11] Atreya, S. et al. A comparison of the atmospheres of jupiter and sat-
+     urn: deep atmospheric composition, cloud structure, vertical mixing, and
+     origin. Planet. Space Sci. 47 (10), 1243–1262 (1999) .
+
+[12] Visscher, C., Lodders, K. & Fegley, J., Bruce. Atmospheric Chemistry in
+     Giant Planets, Brown Dwarfs, and Low-Mass Dwarf Stars. II. Sulfur and
+     Phosphorus. Astrophys. J. 648 (2), 1181–1195 (2006) .
+
+[13] Zahnle, K., Marley, M. S., Freedman, R. S., Lodders, K. & Fortney,
+     J. J. Atmospheric Sulfur Photochemistry on Hot Jupiters. Astrophys. J.
+     701 (1), L20–L24 (2009) .
+
+[14] Wang, D., Miguel, Y. & Lunine, J. Modeling Synthetic Spectra for Tran-
+     siting Extrasolar Giant Planets: Detectability of H2 S and PH3 with the
+     James Webb Space Telescope. Astrophys. J. 850 (2), 199–213 (2017) .
+
+[15] Hobbs, R., Rimmer, P. B., Shorttle, O. & Madhusudhan, N. Sulfur chem-
+     istry in the atmospheres of warm and hot Jupiters. Mon. Not. R. Astron.
+     Soc. 506 (3), 3186–3204 (2021) .
+
+[16] Polman, J., Waters, L. B. F. M., Min, M., Miguel, Y. & Khorshid, N.
+     H2S and SO2 detectability in Hot Jupiters: Sulfur species as indicator of
+     metallicity and C/O ratio. arXiv e-prints arXiv:2208.00469 (2022) .
+
+[17] Lee, E. K. H. et al. Simulating gas giant exoplanet atmospheres with
+     Exo-FMS: Comparing semi-grey, picket fence and correlated-k radiative-
+     transfer schemes. Mon. Not. R. Astron. Soc. 506, 2695–2711 (2021) .
+       Photochemically-produced SO2 in the atmosphere of WASP-39b           11
+
+[18] Lodders, K. Solar elemental abundances (2020).
+
+[19] Nikolov, N. et al. VLT FORS2 Comparative Transmission Spectroscopy:
+     Detection of Na in the Atmosphere of WASP-39b from the Ground.
+     Astrophys. J. 832 (2), 191–199 (2016) .
+
+[20] Wakeford, H. R. et al. The Complete Transmission Spectrum of WASP-
+     39b with a Precise Water Constraint. Astron. J. 155 (1), 29–42 (2018)
+     .
+
+[21] Lodders, K. & Fegley, B. Atmospheric Chemistry in Giant Planets, Brown
+     Dwarfs, and Low-Mass Dwarf Stars. I. Carbon, Nitrogen, and Oxygen.
+     Icarus 155 (2), 393–424 (2002) .
+
+[22] Madhusudhan, N. & Seager, S. High Metallicity and Non-equilibrium
+     Chemistry in the Dayside Atmosphere of hot-Neptune GJ 436b. Astro-
+     phys. J. 729 (1), 41–53 (2011) .
+
+[23] Moses, J. I. et al. Compositional diversity in the atmospheres of hot
+     neptunes, with application to gj 436b. Astrophys. J. 777 (1), 34–56 (2013)
+     .
+
+[24] Charbonneau, D., Brown, T. M., Noyes, R. W. & Gilliland, R. L. Detec-
+     tion of an Extrasolar Planet Atmosphere. Astrophys. J. 568 (1), 377–384
+     (2002) .
+
+[25] Liang, M.-C., Parkinson, C. D., Lee, A. Y.-T., Yung, Y. L. & Seager, S.
+     Source of atomic hydrogen in the atmosphere of HD 209458b. Astrophys.
+     J. 596 (2), L247–L250 (2003) .
+
+[26] Moses, J. I. Chemical kinetics on extrasolar planets. Philos. Trans. Royal
+     Soc. A. 372 (2014), 20130073–20130073 (2014) .
+
+[27] Venot, O. et al. VUV-absorption cross section of carbon dioxide from 150
+     to 800 K and applications to warm exoplanetary atmospheres. Astron.
+     Astrophys. 609, A34–A46 (2018) .
+
+[28] Fortney, J. et al. The Need for Laboratory Measurements and Ab Initio
+     Studies to Aid Understanding of Exoplanetary Atmospheres. Astro2020:
+     Decadal Survey on Astronomy and Astrophysics 2020, 146 (2019) .
+
+[29] Tsai, S.-M. et al. Inferring shallow surfaces on sub-neptune exoplanets
+     with JWST. Astrophys. J. Lett. 922 (2), L27–L37 (2021b) .
+
+[30] Moses, J. I., Tremblin, P., Venot, O. & Miguel, Y. Chemical variation with
+     altitude and longitude on exo-Neptunes: Predictions for Ariel phase-curve
+     observations. Exp. Astron. (2021) .
+12     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+[31] Baeyens, R., Konings, T., Venot, O., Carone, L. & Decin, L. Grid of
+     pseudo-2D chemistry models for tidally locked exoplanets - II. The role of
+     photochemistry. Mon. Not. R. Astron. Soc. 512 (4), 4877–4892 (2022) .
+
+[32] Atreya, S. K. et al. Deep Atmosphere Composition, Structure, Origin,
+     and Exploration, with Particular Focus on Critical in situ Science at the
+     Icy Giants. SSRv 216 (1), 18 (2020) .
+
+[33] Semenov, D. et al. Chemistry in disks. XI. Sulfur-bearing species as tracers
+     of protoplanetary disk physics and chemistry: the DM Tau case. Astron.
+     Astrophys. 617, A28–A42 (2018) .
+
+[34] Kama, M. et al. Abundant Refractory Sulfur in Protoplanetary Disks.
+     Astrophys. J. 885 (2), 114–121 (2019) .
+
+[35] Öberg, K. I. & Wordsworth, R. Jupiter’s Composition Suggests its Core
+     Assembled Exterior to the N2 Snowline. Astron. J. 158 (5), 194–203
+     (2019) .
+
+[36] Turrini, D. et al. Tracing the Formation History of Giant Planets in Pro-
+     toplanetary Disks with Carbon, Oxygen, Nitrogen, and Sulfur. Astrophys.
+     J. 909 (1), 40–60 (2021) .
+
+[37] Pacetti, E. et al. Chemical Diversity in Protoplanetary Disks and Its
+     Impact on the Formation History of Giant Planets. Astrophys. J. 937 (1),
+     36–57 (2022) .
+
+[38] Tsai, S.-M. et al. VULCAN: an Open-Source, Validated Chemical Kinetics
+     Python Code for Exoplanetary Atmospheres. Astrophys. J. Suppl. Ser.
+     228 (2), 1–26 (2017) .
+
+[39] Lee, E. K. H. et al. 3D Radiative Transfer for Exoplanet Atmospheres.
+     gCMCRT: A GPU-accelerated MCRT Code. Astrophys. J. 929 (2), 180–
+     194 (2022) .
+        Photochemically-produced SO2 in the atmosphere of WASP-39b            1
+
+Methods
+4.05 µm Feature
+A list of gas species that have been compared to the 4.05 µm absorption
+feature in the transit observation of WASP-39b can be found in [8]. In partic-
+ular, species with absorption features at similar wavelengths but are ruled out
+include H2 S, HCN, HBr, PH3, SiO, and SiO2 . H2 S and HCN absorb short-
+ward of the feature at 4.05 µm while SiO2 absorb longward of that, whereas
+HBr, SiO, and PH3 have wider absorption bands than the observed feature.
+Chemically, SiO and SiO2 are also expected to rain out at the temperature of
+WASP-39b and the solar elemental abundances have little bromine (Br/H ∼
+4×10−10 ). Ultimately, the injection tests of SO2 provide 2.7σ detection with
+NIRSpec PRISM [8] and 4.8σ with G395H [9].
+
+The Temperature-Pressure and Eddy Diffusion
+Coefficient Profiles Derived from the Exo-FMS GCM
+To provide inputs to the 1D photochemical models, a cloud-free WASP-39b
+General Circulation Model (GCM) was run using the Exo-FMS GCM model
+[17]. We computed the transmission spectra derived from our photochemical
+model results using gCMCRT [39] and the ExoAmes high-temperature SO2
+line list [40]. System parameters were taken from [7]. We assume a 10× solar
+metallicity atmosphere in thermochemical equilibrium and use two-stream,
+correlated-k radiative-transfer without optical and UV wavelength absorbers
+such as TiO, VO and Fe, which are assumed to have rained out from the
+atmosphere given the atmospheric temperatures of WASP-39b. The assump-
+tion about thermochemical equilibrium in radiative transfer calculations will
+be discussed in the next section.
+    Although the temperatures of WASP-39b cross several condensation curves
+of sulfide clouds, such as Na2 S and ZnS, the gas composition is not expected
+to be significantly affected. The elemental abundances of Na and Zn are less
+abundant than S (Na/S ≈ 0.13, Zn/S ≈ 0.0029), which would at most reduce
+≈ 20% of the total sulphur, similar to how oxygen being sequestered in silicates
+and metals [41]. Furthermore, this full condensation is unlikely since sulfide
+condensates generally have high surface energies [42, 43] that inhibit efficient
+nucleation, consistent with the detection of gaseous sodium on WASP-39b [8].
+    WASP-39b’s radius is inflated significantly and we assume an internal
+temperature of 358 K, taken from the relationship between irradiated flux
+and internal temperature found in [44]. Extended Data Fig. 2 (a) shows the
+latitude-longitude map of the temperature at a pressure level of 10 mbar. The
+input to the photochemical models are the temperature-pressure profiles at the
+morning and evening limbs (Extended Data Fig. 2), which we compute by tak-
+ing the average of the profiles over all latitudes and ± 10◦ (as estimated from
+the opening angle calculations from [45]) of the morning (western) and evening
+(eastern) terminators (i.e., the region between the grey curves in Extended
+2     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+Data Fig 2 (a). The cooler morning terminator as a result of the horizontal
+heat transport facilitated by the global circulation can be seen in the figure.
+    Vertical mixing in 1D chemical models is commonly parameterised by eddy
+diffusion. For exoplanets, the eddy diffusion coefficient (Kzz ) is in general a
+useful but loosely constrained parameter. For the 1D photochemical models
+used in this work, we assume Kzz follows an inverse square-root dependence
+with pressure in the stratosphere [e.g., 30] as
+                                                                  0.5
+                              2   −1                7       5bar
+                      Kzz (cm s        ) = 5 × 10                              (2)
+                                                             P
+
+and held constant below the 5-bar level in the convective zone. The eddy dif-
+fusion profile generally fits the root-mean-squared vertical wind multiplied by
+0.1 scale height as the characteristic length scale from the GCM. The resulting
+Kzz profile is presented in Extended Data Fig. 2.
+
+Radiative Feedback of Disequilibrium Composition
+The temperature profiles adopted from the GCM assume chemical equilibrium
+abundances. To evaluate the radiative feedback from disequilibrium chemical
+abundances, we first performed self-consistent 1D calculations, coupling the
+radiative-transfer and photochemical kinetics models using HELIOS[47] and
+VULCAN[6], where the opacity sources in HELIOS include H2 O, CH4 , CO,
+CO2 , NH3 , HCN, C2 H2 , SH, H2 S, SO2 , Na, K, H− , CIA H2 –H2 and H2 –He (see
+references in [47]). Yet we found negligible differences between the temperature
+profile computed from equilibrium abundances and that from disequilibrium
+abundances. This is likely because water, as the predominant infrared opac-
+ity source, remains unaffected by disequilibrium processes. Meanwhile, a few
+opacities are missing in our radiative-transfer calculation. In particular, the
+opacity of SO2 [49] does not extend into the visible and UV wavelength range.
+Previous works [13] and [50] indicated that SH and S2 have strong absorption
+in the UV–visible and can potentially impact the thermal structure. To quan-
+tify the radiative effect of these sulphur species, we calculated the shortwave
+heating rate with
+                                   dT    F κi ∆mi
+                                cP     =                                        (3)
+                                   dt      ∆mair
+where cP is the specific heat capacity of the air, F is the stellar flux associated
+with the direct beam, and ∆mi , ∆mair are the column mass of species i and
+air of an atmospheric layer, respectively. Extended Data Fig. 3 illustrates the
+shortwave heating due to SH and S2 , and SO2 . Our estimate shows that SO2
+contributed the most in our WASP-39b model, rather than SH and S2 being the
+main shortwave absorbers for atmospheres with solar-like metallicity [13][50].
+The peak of heating due to SO2 is comparable to a grey opacity of 0.05 cm2 /g
+over 220–800 nm and could potentially raise the temperatures around 0.1 mbar
+(the visible grey opacity for WASP-39b’s irradiation is about 0.005 cm2 /g [51]).
+Nevertheless, this heating effect does not change our main conclusions about
+        Photochemically-produced SO2 in the atmosphere of WASP-39b           3
+
+photochemically forming SO2 on WASP-39b. As long as temperatures do not
+fall below ∼750 K where sulphur allotrope formation starts to take over, SO2
+is not too sensitive to temperature increases up to 100 K.
+
+The Stellar Spectrum of WASP-39
+We require the high-energy spectral energy distribution (SED) of the WASP-
+39 host star as input to drive our set of photochemical models. However, as
+an inactive mid G-type star (Teff = 5485 ± 50 K; [52]) at a distance of 215 pc
+(Gaia DR3), WASP-39 is too faint for high-S/N ultraviolet spectroscopy with
+HST. In order to approximate the stellar radiation incident on WASP-39b, we
+created a custom stellar SED that combines direct spectroscopy of WASP-39
+in the optical (with HST/STIS G430L and G750L modes; GO 12473, PI – D.
+Sing) with representative spectra from analogous stars at shorter wavelengths.
+    Our approach to estimating the ultraviolet stellar SED was based on two
+factors: 1) in the NUV (2300 – 2950 Å), where the flux is dominated by the
+photosphere, we chose a proxy with a similar spectral type to WASP-39, and
+2) in the XUV and FUV (1 – 2300 Å), where the stellar flux is dominated by
+chromospheric, transition region, and coronal emission lines, we chose a proxy
+star with similar chromospheric activity indicators and used spectral type as
+a secondary consideration. In the NUV, we used HST/STIS E230M spectra
+                                                  ′
+of HD 203244, a relatively active (Ca II log(RHK ) = -4.4 [53]), nearby (i.e.,
+unreddened, d = 20.8 pc; Gaia DR2), G5 V star (Teff =5480 K; [54]) from the
+STARCat archive [55]. While HD 203244 is a suitable proxy at photospheric
+wavelengths, WASP-39 is a relatively old (∼7 Gyr) star with low chromo-
+                       ′
+spheric activity (log RHK = -4.97 ± 0.06) and a long rotation period (Prot =
+42.1 ± 2.6 days; [52]), suggesting significantly lower high-energy flux than HD
+203244. Therefore, we elected to use a lower-activity G-type star, the Sun, at
+wavelengths shorter than 2300 Å. The Sun has high-quality archival data avail-
+able across the UV and X-rays and similar chromospheric activity to WASP-39
+                                ′
+(the average solar Ca II log(RHK ) value is -4.902 ± 0.063, and ranges from
+approximately -4.8 to -5.0 from solar maximum to solar minimum [56, 57]).
+With the components in hand, we first corrected the observed STIS spectra
+of WASP-39 for interstellar dust extinction of E(B – V ) = 0.079 [58] using
+a standard RV = 3.1 interstellar reddening curve [59], then interpolated all
+spectra onto a 0.5 Å pixel−1 grid. The NUV spectrum of HD 203244 was
+scaled to the reddening-corrected WASP-39 observations in the overlap region
+between 2900 and 3000 Å, and the XUV+FUV spectrum of the quiet Sun [60]
+was scaled to the blue end of the combined SED. The flux scaling between
+two spectral components is defined as ( (Fref - α × Fproxy ) / σref )2 in the
+overlap region, where “proxy” is the spectrum being scaled, “ref” is the spec-
+trum to which we are scaling, and α is the scale factor applied to the proxy
+spectrum. α is varied until the above quantity is minimized (α = 2.04×10−16
+and 7.58×10−3 for the FUV and NUV component, respectively.). The final
+combined spectrum was convolved with a 2 Å FWHM Gaussian kernel, and
+wavelengths longer than 7000 Å were removed to avoid the near-IR fringing
+4    Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+in the STIS G750L mode. We show the stellar spectrum at the surface of the
+star used for our photochemical models in Extended Data Fig. 2.
+    We compared our estimated SED for WASP-39 against archival GALEX
+observations from [61], who find the NUV (1771–2831 Å) flux density to be
+168.89 µJy, or an average NUV spectral flux of Fλ = 9.8 × 10−16 erg cm−2 s−1
+Å−1 at 2271 Å. Correcting this value by the average extinction correction in
+the GALEX NUV bandpass, a factor of 1.79, and comparing it to the average
+flux of our estimated SED over the same spectral range (1.66 × 10−15 erg
+cm−2 s−1 Å−1 ), we find the agreement between the GALEX measurement of
+WASP-39 and our stellar proxy to be better than 6%.
+
+Simulated Transmission Spectra from gCMCRT
+To post-process the 1D photochemical model output and produce transmission
+spectra, we use the 3D Monte Carlo radiative-transfer code gCMCRT [39].
+    For processing 1D columns, gCMCRT uses 3D spherical geometry but with
+a constant vertical profile across the globe in latitude and longitude. In this
+way, spectra from 1D outputs can be computed. We process each photochem-
+ical model’s morning and evening terminator vertical 1D chemical profiles
+separately, taking the average result of the two transmission spectra to produce
+the final spectra that are compared to the observational data.
+    In the transmission spectra model, we use opacities generated from the
+following line lists: H2 O [63], OH [64] CO [65], CO2 [66], CH4 [67], CH3 [68],
+HCN [69], C2 H2 [70], C2 H4 [71], C2 H6 [72], C4 H2 [72], C2 [73], CN [74], CH
+[75], SO2 [40], SH [49], SO [76], H2 S [77], NO [78], N2 O [78], NO2 [78], HCl
+[72], Na [79], K [79].
+
+Description of Photochemical Models
+We use the following 1D thermo-photochemical models to produce the steady-
+state chemical abundance profiles for the terminators of WASP-39b. All models
+assume cloud-free conditions and adopt the same temperature profiles, stellar
+UV flux, eddy diffusion coefficient profile (Extended Data Fig. 2), and zero-
+flux (closed) boundary conditions. A zenith angle of 83 degrees (an effective
+zenith angle that matches the terminator-region-mean actinic flux for near-
+unity optical depth) is assumed for the terminator photochemical modelling.
+
+VULCAN
+The 1D kinetics model VULCAN treats thermochemical [38] and photochem-
+ical [6] reactions. VULCAN solves the Eulerian continuity equations including
+chemical sources/sinks, diffusion and advection transport, and condensa-
+tion. We applied the C–H–N–O–S network (https://github.com/exoclime/
+VULCAN/blob/master/thermo/SNCHO photo network.txt) for reduced
+atmospheres containing 89 neutral C-, H-, O-, N-, and S-bearing species and
+1028 total thermochemical reactions (i.e., 514 forward-backward pairs) and
+60 photolysis reactions. The sulphur allotropes are simplified into a system
+        Photochemically-produced SO2 in the atmosphere of WASP-39b            5
+
+of S, S2 , S3 , S4 , and S8 . The sulphur kinetics data is drawn from the NIST
+and KIDA databases, as well as modelling [80][5] and ab-initio calculations
+published in the literature [e.g., 81]. For simplicity and cleaner model com-
+parison, the temperature-dependent UV cross sections [6] are not used in this
+work. The pathfinding algorithm described in [82] is utilised to identify the
+important chemical pathways. We note that the paths presented in this study
+are mainly based on VULCAN output (see Extended Data Table 1). While
+detailed reactions might differ between different photochemical models, the
+major paths remain robust.
+
+KINETICS
+The “KINETICS” 1D thermo-photochemical transport model [41] uses the
+Caltech/JPL KINETICS model [83, 84] to solve the coupled 1D continuity
+equations describing the chemical production, loss, and vertical transport of
+atmospheric constituents of WASP-39 b. The model contains 150 neutral C-,
+H-, O-, N-, S-, and Cl-bearing species that interact with each other through
+2350 total reactions (i.e., 1175 forward-reverse reaction pairs). These reac-
+tions have all been fully reversed through the thermodynamic principle of
+microscopic reversibility [85], such that the model would reproduce thermo-
+chemical equilibrium in the absence of transport and external energy sources,
+given sufficient integration time. The chemical reaction list involving C-, H-
+, O-, and N-bearing species is taken directly from [23]. Included for the first
+time here are 41 sulphur and chlorine species: S, S(1D), S2 , S3 , S4 , S8 , SH,
+H2 S, HS2 , H2 S2 , CS, CS2 , HCS, H2 CS, CH3 S, CH3 SH, SO, SO2 , SO3 , S2 O,
+HOSO2 , H2 SO4 (gas and condensed), OCS, NS, NCS, HNCS, Cl, Cl2 , HCl,
+ClO, HOCl, ClCO, ClCO3 , ClS, ClS2 , Cl2 S, ClSH, OSCl, ClSO2 , and SO2 Cl2 .
+The thermodynamic data of several chlorine- and sulphur-bearing species are
+not available in previous literature, and we performed ab initio calculations
+for these species. We first carried out electronic structure calculations at the
+CBS-QB3 level of theory using Gaussian 09 ([86]) to determine geometric con-
+formations, energies, and vibrational frequencies of the target molecules. Then
+the thermodynamic properties of these molecules were calculated by Arkane
+([87]), a package included in the open-source software RMG v3.1.0 ([88, 89]),
+with atomic energy corrections, bond corrections, and spin-orbit corrections,
+based on the CBS-QB3 level of theory as the model chemistry. The reac-
+tion rate coefficients and photolysis cross sections for these S and Cl species
+are derived from Venus studies [90–95], interstellar medium studies [96], Io
+photochemical models [97, 98], Jupiter cometary-impact models [99, 100], the
+combustion-chemistry literature [101–104], terrestrial stratospheric compila-
+tions [105, 106], and numerous individual laboratory or computational kinetics
+studies [e.g., 107–111].
+6    Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+ARGO
+The 1D thermochemical and photochemical kinetics code, ARGO, originally
+[112, 113] utilised the Stand2019 network for neutral hydrogen, carbon, nitro-
+gen and oxygen chemistry. ARGO solves the coupled 1D continuity equation
+including thermochemical-photochemical reactions and vertical transport. The
+Stand2019 network was expanded by Ref [114] by updating several reactions,
+incorporating the sulphur network developed by Ref [15], and supplement-
+ing it with reactions from Ref [116] and Ref [94], to produce the Stand2020
+network. The Stand2020 network includes 2901 reversible reactions and 537
+irreversible reactions, involving 480 species composed of H, C, N, O, S, Cl and
+other elements.
+
+ATMO
+The C–H–N–O chemical kinetics scheme from Ref [117] is implemented by
+Ref [118] in the standard 1D atmosphere model ATMO, which solves for the
+chemical disequilibrium steady state. As of the time of writing of this article,
+the sulphur kinetic scheme of ATMO, derived from applied combustion mod-
+els, is still at the development and validation stage. Hence, for WASP-39b, we
+performed ATMO with the C–H–N–O–S thermochemical network from VUL-
+CAN [6] along with the photochemical scheme from Ref [119] (an update of the
+native photochemical scheme from Ref [117]), with the additional 71 photolysis
+reactions of H2 S, S2 , S2 O, SO, SO2 , CH3 SH, SH, H2 SO, and COS.
+
+Sensitivity Tests
+We examine the sensitivity of our chemical outcomes to essential atmospheric
+properties using VULCAN. For models with various metallicity and C/O
+ratios, we explore the sensitivity to temperature and vertical mixing by sys-
+tematically varying the temperature-pressure and eddy diffusion coefficient
+profiles. Specifically, the temperature throughout the atmosphere is shifted by
+50 K and the eddy diffusion coefficients are multiplied/divided by 10. These
+variations span a range comparable to the temperature differences among
+radiative transfer models [47] and the uncertainties in parameterising verti-
+cal mixing with eddy diffusion coefficients [120, 121]. Regarding our choice of
+internal heat, we have further conducted tests with different internal temper-
+atures and found the compositions above 1 bar are not sensitive to internal
+temperature, because the quench levels of the main species are at higher lev-
+els given the adopted eddy diffusion coefficient. We have also verified that the
+temperature above the top boundary of the GCM (∼ 5 × 10−5 bar; Extended
+Data Fig. 2) does not impact the composition below.
+    Sensitivity to C/O is summarised in Extended Data Fig. 5 where the nomi-
+nal model has a C/O ratio of 0.55 as in the main text. The averaged abundance
+of both SO2 and H2 O in the pressure region relevant for transmission spectrum
+observations show similar dependencies on C/O, decreasing by a few factors
+as the C/O increased from sub-solar (0.25) to super-solar (0.75) values. The
+        Photochemically-produced SO2 in the atmosphere of WASP-39b            7
+
+averaged abundance of SO2 is not too sensitive to temperature and vertical
+mixing either, except for C/O = 0.75 where the SO2 concentration is ∼ ppm
+level, similar to what is found in Figure 4.
+    Finally, we performed sensitivity tests to the UV irradiation – the ultimate
+energy source of photochemistry. We first tested the sensitivity to the assumed
+stellar spectra by performing the same models with the solar spectrum (close
+to WASP-39) and found negligible differences in the photochemical results.
+Since the UV spectrum shortward of 295 nm is constructed from stellar proxies
+rather than directly measured, we then focused on varying the stellar flux in
+the FUV (1–230 nm) and NUV (230-295) separately. Extended Fig. 8 shows
+that the resulting sulphur species abundances are almost identical when the
+UV flux is reduced by a factor of 10, broadly consistent with what [5] suggested
+that the photochemical destruction of H2 S only becomes photon limited when
+the stellar UV flux is reduced by about two orders of magnitude (for a directly
+imaged gas giant). On the other hand, while SO and SO2 are not sensitive
+to increased NUV, they are significantly depleted with increased FUV. This
+is owing to that the photodissociation of SO and SO2 mainly operates in the
+FUV, and the enhanced FUV can destroy SO and SO2 , even with the same
+amount of available OH radicals.
+
+Spectral Effects of Assuming a Vertically Uniform SO2
+Distribution
+Minor species commonly have VMR varying with altitude in the observable
+region of the atmosphere, especially those produced or destroyed by photo-
+chemistry. Extended Fig. 9 demonstrates that assuming a vertically-constant
+VMR of SO2 can lead to underestimating its abundances by about an order
+of magnitude. This is verified by comparing the column-integrated number
+density from the pressure level relevant for transmission spectroscopy. For
+example, the terminator-averaged column-integrated number density of SO2
+above 10 mbar by VULCAN is about 1.4 × 1019 molecules/cm2 , which is
+equal to a vertically uniform SO2 with a concentration around 4 ppm. Hence
+modelling frameworks that assume vertically uniform composition should be
+treated with caution and would benefit from comparisons with photochemi-
+cal models, especially for photochemical active species that can exhibit large
+vertical gradients.
+
+Opacities of Sulphur Species
+The opacities of sulphur species illustrated in extended data Fig. 7 are com-
+piled from UV cross sections and IR line lists. The room-temperature UV
+cross sections are taken from the Leiden Observatory database [122](http:
+//home.strw.leidenuniv.nl/∼ewine/photo). The IR opacities include SO2 [123],
+H2 S[124], [125], CS[126], and a newly computed high-temperature line list for
+SO[127]. The opacity from OCS[128] is currently only available up to room
+temperature, hence its coverage is likely incomplete in our region of interest.
+8    Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+Alternative SO2 production pathways
+S2 formation can compete with SO2 production, as we will explore in detail
+in the next section. On WASP-39b, reactions involving S2 are found to be
+important in oxidising S at high pressures where less OH is available. S and
+SH would first react to form S2 by SH + S −−→ H + S2 before getting oxidised
+through S2 + OH −−→ SO + SH. The scheme is similar to (1) except SH and
+S2 play the role of catalyst to oxidise S into SO while SO can also self-react
+to form SO2 in this regime (references of important reactions are listed in
+Extended Data Table 1).
+
+Implications of Observing Sulphur Photochemistry
+The temperature of WASP-39b resides within the sweet spot of producing
+SO2 [16]. Previous photochemical modelling works suggested that at lower tem-
+peratures, sulphur allotropes would be favoured over SO2 while SH can prevail
+at higher temperatures[5, 6]. Here, we briefly elucidate the general temperature
+trends of sulphur photochemical products.
+    After S is liberated from H2 S, sulphur can either follow the oxidisation
+or chain polymerisation paths, as illustrated in Fig. 2. The competing of the
+two paths is essentially controlled by the abundance of the oxidising radical
+OH relative to atomic H. We can estimate the OH to H ratio by assuming
+OH is in quasi-equilibrium with H2 O, i.e. kH2 O [H2O][H] = k’H2 O [OH][H2 ],
+where kH2 O and k’H2 O are the forward and backward rate constants of H2 O +
+                                                        k
+H −−→ OH + H2 , respectively. Then [OH]/[H] ∼ 2 kH′ 2 O × O/H, since most
+                                                        H2 O
+of the O is in H2 O. Extended Data Fig. 10 (a) shows that the [OH]/[H] ratio
+strongly depends on temperature. When the temperature drops below ∼750
+K, the scarcity of OH makes S preferably react with SH to form S2 . SO and
+SO2 could only be produced at higher altitudes where more OH is available
+from water photolysis [e.g., 5, 6].
+     We further perform photochemical calculations using VULCAN with a grid
+of temperature profiles across planetary equilibrium temperatures 600–2000
+K, adopted from the 1D radiative-convective equilibrium models applied in
+[130], where an internal temperature of 100 K with perfect heat redistribution
+and gravity g = 1000 cm/s2 are assumed. Apart from the thermal profiles, we
+keep the rest of the planetary parameters the same as the WASP-39b model in
+this work, including stellar UV irradiation. Extended Data Fig. 10 (b) sheds
+light on observing sulphur photochemistry on other irradiated exoplanets, sum-
+marising the averaged abundances of the key sulphur molecules produced by
+photochemistry as a function of equilibrium temperature. For 10 ×solar metal-
+licity, the sweet spot temperature for producing observable SO2 is 1000 K ≲
+Teq ≲ 1600 K. For Teq ≲ 1000 K, SO2 production below the 0.01 mbar level
+ceased and Sx (sulphur allotropes; mainly S2 and S8 here) is more favoured. For
+Teq ≳ 1600 K, SH becomes the predominant sulphur-bearing molecular (apart
+from atomic S) around mbar levels. While observing SH is challenging in the
+infrared, it can potentially be identified in the Near-UV (300–400 nm)[131].
+                   Photochemically-produced SO2 in the atmosphere of WASP-39b   9
+
+Extended Data
+
+
+                  10 5
+                  10 4
+                  10 3
+ pressure (bar)
+
+
+
+
+                  10 2
+                  10 1
+                  100         H2 O
+                              CO2
+                              H2 S
+                  101         SO2
+                    10 15 10 13 10 11 10 9 10 7 10 5 10 3 10 1
+                                     equilibrium mixing Ratio
+Extended Data Fig. 1: Chemical equilibrium abundances in the
+atmosphere of WASP-39b. The volume mixing ratio profiles of H2 O (blue),
+CO2 (orange), H2 S (green), and SO2 (red), as computed by FastChem [132]
+based on the morning terminator temperature profile, are given for 10 × (solid)
+and 100 × (dashed) solar metallicity.
+     10                   Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+                                                                              10 mbar
+                                                                90°W            0°                                     90°E
+                                    60°N
+                                                                                                                                         60°N
+
+                           30°N                                                                                                                   30°N
+
+                           0°                                                    +                                                                    0°
+
+                           30°S                                                                                                                   30°S
+
+                                                                                                                                         60°S
+                                     60°S
+                                                                90°W            0°                                     90°E
+
+
+                                  697 762 826 891 955 1020 1084 1148 1213 1277
+                                                                     temperature (K)
+                                                                               (a)
+
+                           Eddy8 Diffusion9 Coefficient (cm2 s111)                                           108
+                    107      10        10         1010     10          1012
+                 10 6
+                                                                                                             107
+                                                                                  flux (erg s 1 cm 2 nm 1)
+
+
+
+
+                 10 5
+                 10 4                                                                                        106
+                                                                                                             105
+pressure (bar)
+
+
+
+
+                 10 3
+                 10 2                                                                                        104
+                 10 1
+                                                                                                             103
+                  100
+                  101                                                                                        102
+                  102                                                                                        101
+                    600   800 1000 1200 1400 1600 1800 2000                                                        1          10                100        1000
+                                     temperature (K)                                                                          wavelength (nm)
+                                            (b)                                                                                    (c)
+
+     Extended Data Fig. 2: The temperature-wind map of the WASP-
+     39b Exo-FMS GCM and input for 1D photochemical models. (a):
+     The colour scale represents temperature across the planet and arrows denote
+     the wind direction and magnitude at 10 mbar. The ± 10◦ longitudinal regions
+     with respect to the morning and evening terminators are indicated with solid
+     grey lines. The ‘+’ symbol denotes the sub-stellar point. (b): 1D Temperature-
+     Pressure profiles adopted from the morning and evening terminators averaging
+     all latitudes and ± 10◦ longitudes (grey-line enclosed regions in panel (a))
+     and the Kzz profile (Equation (2) and held constant below the 5-bar level)
+     overlaying the root-mean-squared vertical wind multiplied by 0.1 scale height
+     from the GCM (grey). The temperatures are kept isothermal from those at
+     the top boundary of the GCM around 5 × 10−5 bar when extending to lower
+     pressures (∼ 10−8 bar) for photochemical models. (c): Input WASP-39 stellar
+     flux at the surface of the star. The pink shaded region indicates the optical
+     wavelength range where the stellar spectrum is directly measured, whereas the
+     blue and green shaded regions are those constructed from the Sun and HD
+     20324, respectively.
+               Photochemically-produced SO2 in the atmosphere of WASP-39b     11
+
+
+
+
+                    10 6
+                    10 5
+                    10 4
+   pressure (bar)
+
+
+
+
+                    10 3
+                    10 2
+                    10 1
+                                                           S2
+                    100                                    SH
+                                                           SO2
+                    101                                     =0.05 cm2/g
+                       100      102          104         106            108
+                                  heating rate (erg s g )
+                                                     1  1
+Extended Data Fig. 3: Shortwave radiative heating of sulphur
+species. Radiative heating rates (erg s−1 g−1 ) of SO2 , SH, and H2 S to demon-
+strate their potential impact on the temperature structure. Heating due to a
+vertically constant grey opacity of 0.05 cm2 g−1 is shown for comparison. All
+heating rates are integrated over 220–800 nm.
+12            Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+
+
+
+                      10 8
+                                                     SO + OH SO2 + H
+                                                     SO2 + hv SO + O
+                      10 6                           SO + SO SO2 + S
+     pressure (bar)
+
+
+
+
+                      10 4
+
+                      10 2
+
+                      100
+
+                        10 1      101       103       105         107
+                               production and loss rates (cm 3s 1)
+Extended Data Fig. 4: The main source and sink profiles of SO2 in
+our WASP-39b model. The reaction rates of the main sources and sinks of
+SO2 in the VULCAN morning-terminator model for WASP-39b. The dashed
+lines of the same colour are the corresponding reverse reactions and the black
+dotted line indicates the distribution profile (arbitrarily scaled) of SO2 .
+                                                Photochemically-produced SO2 in the atmosphere of WASP-39b                                                         13
+
+
+                                                                                                              2.35
+average vmr between 10 and 0.01 mbar
+                                                                                                                       VULCAN C/O = 0.25
+                                       10 2                                H2 O                                        VULCAN C/O = 0.55 (solar) CO2
+                                                                                                              2.30     VULCAN C/O = 0.75
+                                       10 3
+
+
+
+
+                                                                                          transit depth (%)
+                                                                           CO2                                2.25
+                                       10 4
+                                                                                                              2.20         H2 O               SO2
+                                       10 5
+                                                                           SO2
+                                       10 6                                                                   2.15
+
+                                       10 7                                                                   2.10
+                                                                                                                       NIRSpec PRISM (FIREFly)
+                                       10 8                                                                   2.05
+                                              0.25              0.5                0.75                                3          3.5         4     4.5      5
+                                                              C/O ratio                                                             wavelength ( m)
+                                                             (a)                                                                        (b)
+
+Extended Data Fig. 5: The C/O trends and synthetic spectra. Same
+as Fig. 4 but as a function of a function of C/O ratio at 10× solar metal-
+licity. Panel (a) shows the averaged VMR of H2 O, CO2 , and SO2 between
+10 and 0.01 mbar as a function of C/O ratio, where the solar C/O is 0.55.
+The nominal model is shown in solid lines, whereas the eddy diffusion coef-
+ficient (Kzz ) scaled by 0.1 and 10 are shown in dashed and dashed-dotted
+lines, respectively. The model for which the whole temperature increased and
+decreased by 50 K are indicated by the upward and downward facing trian-
+gles connected by dotted lines respectively. Panel (b) displays the morning
+and evening terminator-averaged theoretical transmission spectra with differ-
+ent C/O ratios compared with the NIRSpec PRISM observation. The error
+bars show 1-σ standard deviations.
+
+
+
+                                        10 7                   morning                            10 7                                  evening
+
+                                        10 5                                                      10 5
+    pressure (bar)
+
+
+
+
+                                                                                  H                                                                        H
+                                                                                  CH4                                                                      CH4
+                                        10 3                                      CO2             10 3                                                     CO2
+                                                                                  NH3                                                                      NH3
+                                                                                  C2 H2                                                                    C2 H2
+                                        10 1                                                      10 1
+
+                                          101                                                           101
+                                              10 12   10 9         10 6   10 3        100                      10 12         10 9        10 6       10 3         100
+                                                      volume mixing ratio                                                     volume mixing ratio
+Extended Data Fig. 6: The impact of sulphur on other nonsulphur
+species. Volume mixing ratio profiles of some species in our WASP-39b model
+that exhibit differences from VULCAN including sulphur kinetics (solid) and
+without sulphur kinetics (dashed).
+14                               Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+
+
+
+                               10 16
+                                           SO2          H2 S         OCS           S2
+                               10 17       SO           SH           CS            S4
+cross section (cm2/molecule)
+
+
+
+
+                               10 18
+                               10 19
+                               10 20
+                               10 21
+                               10 22
+                               10 23
+                               10 24
+                                                      100                          101
+                                                       wavelength ( m)
+Extended Data Fig. 7: The opacities of several sulphur species. Opac-
+ities of several sulphur species at 1000 K and 1mbar, except that those in the
+UV and of OCS are at room temperature. The opacities in the infrared are
+binned down to R ∼ 1000 for clarity.
+                        Photochemically-produced SO2 in the atmosphere of WASP-39b                                                   15
+
+                                        0.1 × UV                                                             10 × UV
+                 10 8                                                                10 8
+                                                             H2 S                                                               H2 S
+                                                             S2                                                                 S2
+                 10 6                                        SO                      10 6                                       SO
+                                                             SO2                                                                SO2
+pressure (bar)
+
+
+
+
+                                                                    pressure (bar)
+                 10 4                                                                10 4
+
+                 10 2                                                                10 2
+
+                 100                                                                 100
+
+                   10 12   10 10        10 8        10 6   10 4                        10 12   10 10         10 8      10 6   10 4
+                                   volume mixing ratio                                                 volume mixing ratio
+                                      (a)                                                                 (b)
+
+Extended Data Fig. 8: The main sulphur species abundances with
+reduced and enhanced UV irradiation. Volume mixing ratio profiles of
+the main sulphur species in the VULCAN morning-terminator model with
+0.1× (Panel (a)) and 10× (Panel (b)) UV. Our nominal model is shown in
+solid lines for comparison, while the model with varying FUV (1–230 nm) is
+shown in dashed line and that with varying NUV (230–295 nm) is shown in
+dashed-dotted line.
+
+
+
+
+Extended Data Table 1: Important reactions for SO2 Production.
+Selected list of reactions relevant for SO2 Production in the VULCAN model
+of WASP-39b.
+                                                          Rate Coefficient                             Valid Temperature
+       Reaction                                                                                                                Ref.
+                                                       (cm3 molecules−1 s−1 )                                 (K)
+       H2 S + H −−→ SH + H2                        5.8 ×10−17 T 1.94 exp(−455/T )                      190–2237                [109]
+       SH + H −−→ S + H2                           2.16 ×10−11                                         295                     [133]
+       S + OH −−→ SO + H                           6.59 ×10−11                                         298                     [107]
+       SO + OH −−→ SO2 + H                         1.79 ×10−7 T −1.35                                  295–703                 [134]
+       S + SH −−→ S2 + H                           4 ×10−11                                            295                     [135]
+       SO + SH −−→ S2 + OH                         1 ×10−13 exp(−2300/T )                                                      Est.[102]
+       SO + SO −−→ SO2 + S                         3.5 ×10−15                                          298                     [136]
+
+
+
+
+Methods References
+[40] Underwood, D. S. et al. ExoMol molecular line lists - XIV. The rotation-
+     vibration spectrum of hot SO2 . Mon. Not. R. Astron. Soc. 459 (4),
+     3890–3899 (2016) .
+
+[41] Moses, J. I. et al. Disequilibrium carbon, oxygen, and nitrogen chemistry
+     in the atmospheres of HD189733b and HD209458b. Astrophys. J. 737 (1)
+     (2011) .
+ 16                  Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+                    2.250
+                                 nominal
+                    2.225        1ppm constant SO2
+                                 5ppm constant SO2
+                    2.200        10ppm constant SO2
+transit depth (%)
+
+
+
+                    2.175
+                    2.150
+                    2.125
+                    2.100
+                    2.075
+                                 NIRSpec PRISM (FIREFly)
+                    2.050
+                              3.8                     4                     4.2
+                                            wavelength ( m)
+ Extended Data Fig. 9: The effects of assuming a vertically uniform
+ distribution of SO2 . Terminator-averaged theoretical transmission spectra
+ generated from abundance distribution computed by photochemical model
+ VULCAN compared to assuming constant 1, 5, 10 ppm of SO2 . As before, the
+ NIRSpec PRISM observation is displayed with 1-σ error bars.
+
+
+ [42] Gao, P. et al. Aerosol composition of hot giant exoplanets dominated by
+      silicates and hydrocarbon hazes. Nature Astronomy 4, 951–956 (2020) .
+
+ [43] Yu, X. et al. Haze evolution in temperate exoplanet atmospheres through
+      surface energy measurements. Nature Astronomy 5, 822–831 (2021) .
+
+ [44] Thorngren, D., Gao, P. & Fortney, J. J. The Intrinsic Temperature
+      and Radiative-Convective Boundary Depth in the Atmospheres of Hot
+      Jupiters. ApJL 884 (1), L6 (2019) .
+
+ [45] Wardenier, J. P., Parmentier, V. & Lee, E. K. H. All along the line of sight:
+      a closer look at opening angles and absorption regions in the atmospheres
+      of transiting exoplanets. Mon. Not. R. Astron. Soc. 510 (1), 620–629
+      (2022) .
+
+ [46] Moses, J. I., Tremblin, P., Venot, O. & Miguel, Y. Chemical variation with
+      altitude and longitude on exo-Neptunes: Predictions for Ariel phase-curve
+      observations. Experimental Astronomy (2021) .
+                        Photochemically-produced SO2 in the atmosphere of WASP-39b                                                                                      17
+
+                                                                                                                    10 4
+
+
+
+
+                                                                             average vmr between 10 and 0.01 mbar
+                 10 2
+                                                 [OH] in quasi-equilibrium
+                                                  [H]                                                               10 5
+                 10 3
+                        Sx dominates SOx
+                 10 4                                                                                               10 6         SO2 detectable level with MIRI
+[OH]/[H] ratio
+
+
+
+
+                 10 5                                                                                               10 7
+                 10 6                                                                                                                                             SO
+                                                                                                                    10 8                                          SO2
+                 10 7                                                                                                                                             SH
+                                                                                                                                                                  Sx
+                 10 8                                                                                               10 9
+                        500    750 1000 1250 1500 1750 2000                                                                600      800 1000 1200 1400 1600 1800 2000
+                                   temperature (K)                                                                                             Teq (K)
+
+                                           (a)                                                                                                     (b)
+
+ Extended Data Fig. 10: The OH to H ratio and the temperature
+ trends for sulphur molecules produced by photochemistry. Panel (a)
+ shows kH2 O /k’H2 O × O/H as a proxy of OH to H ratio at 10× solar metallicity,
+ where kH2 O and k’H2 O are the forward and backward rate constants of H2 O +
+ H −−→ OH + H2 , respectively. When OH becomes scarce relative to H as
+ temperature decreases, the chain-forming path (not required OH) is favoured
+ over the oxidisation path (required OH). Panel (b) presents the average VMR
+ between 10 and 0.01 mbar as a function of planetary equilibrium temperature
+ with temperature profiles adopted from [130] (see text for the setup). The
+ grey dotted line marks approximately the required SO2 concentration to be
+ detectable with WASP-39b parameters. Sx denotes the allotropes S2 and S8
+ and SOx denotes the oxidised species SO and SO2 .
+
+
+ [47] Malik, M. et al. Self-luminous and irradiated exoplanetary atmospheres
+      explored withHELIOS. The Astronomical Journal 157 (5), 170 (2019a) .
+
+ [48] Tsai, S.-M. et al. A comparative study of atmospheric chemistry with
+      VULCAN. The Astrophysical Journal 923 (2), 264 (2021) .
+
+ [49] Gorman, M. N., Yurchenko, S. N. & Tennyson, J. ExoMol molecular line
+      lists XXXVI: X 2 Π - X 2 Π and A 2 Σ+ - X 2 Π transitions of SH. Mon.
+      Not. R. Astron. Soc. 490 (2), 1652–1665 (2019) .
+
+ [50] Lavvas, P. & Arfaux, A. Impact of photochemical hazes and gases on
+      exoplanet atmospheric thermal structure. Mon. Not. R. Astron. Soc.
+      502 (4), 5643–5657 (2021) .
+
+ [51] Guillot, T. On the radiative equilibrium of irradiated planetary atmo-
+      spheres. Astron. Astrophys. 520, A27–A39 (2010) .
+
+ [52] Mancini, L. et al. The GAPS programme with HARPS-N at TNG.
+      XVI. Measurement of the Rossiter-McLaughlin effect of transiting plane-
+      tary systems HAT-P-3, HAT-P-12, HAT-P-22, WASP-39, and WASP-60.
+18     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+     Astron. Astrophys. 613, A41 (2018) .
+
+[53] Boro Saikia, S. et al. Chromospheric activity catalogue of 4454 cool stars.
+     Questioning the active branch of stellar activity cycles. Astron. Astrophys.
+     616, A108 (2018) .
+
+[54] Casagrande, L. et al. New constraints on the chemical evolution of the
+     solar neighbourhood and Galactic disc(s). Improved astrophysical param-
+     eters for the Geneva-Copenhagen Survey. Astron. Astrophys. 530, A138
+     (2011) .
+
+[55] Ayres, T. R. StarCAT: A Catalog of Space Telescope Imaging Spectro-
+     graph Ultraviolet Echelle Spectra of Stars. ApJS 187 (1), 149–171 (2010)
+     .
+
+[56] Mamajek, E. E. & Hillenbrand, L. A. Improved Age Estimation for Solar-
+     Type Dwarfs Using Activity-Rotation Diagnostics. Astrophys. J. 687 (2),
+     1264–1293 (2008) .
+
+[57] Fossati, L. et al. Suppressed Far-UV Stellar Activity and Low Planetary
+     Mass Loss in the WASP-18 System. Astron. J. 155 (3), 113 (2018) .
+
+[58] Schlegel, D. J., Finkbeiner, D. P. & Davis, M. Maps of Dust Infrared
+     Emission for Use in Estimation of Reddening and Cosmic Microwave
+     Background Radiation Foregrounds. Astrophys. J. 500 (2), 525–553
+     (1998) .
+
+[59] Cardelli, J. A., Clayton, G. C. & Mathis, J. S. The Relationship between
+     Infrared, Optical, and Ultraviolet Extinction. Astrophys. J. 345, 245
+     (1989) .
+
+[60] Woods, T. N. et al. Solar Irradiance Reference Spectra (SIRS) for the 2008
+     Whole Heliosphere Interval (WHI). Geophys. Res. Lett. 36 (1), L01101
+     (2009) .
+
+[61] Shkolnik, E. L. An Ultraviolet Investigation of Activity on Exoplanet
+     Host Stars. Astrophys. J. 766 (1), 9 (2013) .
+
+[62] Lee, E. K. H. et al. 3D Radiative Transfer for Exoplanet Atmospheres.
+     gCMCRT: A GPU-accelerated MCRT Code. Astrophys. J. 929 (2), 180
+     (2022) .
+
+[63] Polyansky, O. L. et al. ExoMol molecular line lists XXX: a complete high-
+     accuracy line list for water. Mon. Not. R. Astron. Soc. 480 (2), 2597–2608
+     (2018) .
+       Photochemically-produced SO2 in the atmosphere of WASP-39b           19
+
+[64] Hargreaves, R., Gordon, I., Kochanov, R. & Rothman, L. HITEMP:
+     Extensive molecular line lists for high-temperature exoplanet atmospheres,
+     Vol. 2019, EPSC–DPS2019–919 (2019).
+
+[65] Li, G. et al. Rovibrational Line Lists for Nine Isotopologues of the
+     CO Molecule in the X 1 Σ+ Ground Electronic State. The Astrophysical
+     Journal Supplement Series 216, 15 (2015) .
+
+[66] Yurchenko, S. N., Mellor, T. M., Freedman, R. S. & Tennyson, J. ExoMol
+     line lists - XXXIX. Ro-vibrational molecular line list for CO2 . Mon. Not.
+     R. Astron. Soc. 496 (4), 5282–5291 (2020) .
+
+[67] Hargreaves, R. J. et al. An Accurate, Extensive, and Practical Line List
+     of Methane for the HITEMP Database. ApJS 247 (2), 55 (2020) .
+
+[68] Adam, A. Y., Yachmenev, A., Yurchenko, S. N. & Jensen, P. Variationally
+     Computed IR Line List for the Methyl Radical CH3. Journal of Physical
+     Chemistry A 123 (22), 4755–4763 (2019) .
+
+[69] Barber, R. J. et al. ExoMol line lists - III. An improved hot rotation-
+     vibration line list for HCN and HNC. Mon. Not. R. Astron. Soc. 437 (2),
+     1828–1835 (2014) .
+
+[70] Chubb, K. L., Tennyson, J. & Yurchenko, S. N. ExoMol molecular line
+     lists - XXXVII. Spectra of acetylene. Mon. Not. R. Astron. Soc. 493 (2),
+     1531–1545 (2020) .
+
+[71] Mant, B. P., Yachmenev, A., Tennyson, J. & Yurchenko, S. N. ExoMol
+     molecular line lists - XXVII. Spectra of C2 H4 . Mon. Not. R. Astron. Soc.
+     478 (3), 3220–3232 (2018) .
+
+[72] Gordon, I. E. et al. The HITRAN2020 molecular spectroscopic database.
+     JQSRT 277, 107949 (2022) .
+
+[73] Yurchenko, S. N., Szabó, I., Pyatenko, E. & Tennyson, J. ExoMol line
+     lists XXXI: spectroscopy of lowest eights electronic states of C2 . Mon.
+     Not. R. Astron. Soc. 480 (3), 3397–3411 (2018) .
+
+[74] Syme, A.-M. & McKemmish, L. K. Full spectroscopic model and trihy-
+     brid experimental-perturbative-variational line list for CN. Mon. Not. R.
+     Astron. Soc. 505 (3), 4383–4395 (2021) .
+
+[75] Masseron, T. et al. CH in stellar atmospheres: an extensive linelist.
+     Astron. Astrophys. 571, A47 (2014) .
+
+[76] Brady, R. P., Yurchenko, S. N., Kim, G. S., Somogyi, W. & Tennyson,
+     J. An ab initio study of the rovibronic spectrum of sulphur monoxide
+20     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+     (SO): diabatic vs. adiabatic representation. Physical Chemistry Chemi-
+     cal Physics (Incorporating Faraday Transactions) 24 (39), 24076–24088
+     (2022) .
+
+[77] Azzam, A. A. A., Tennyson, J., Yurchenko, S. N. & Naumenko, O. V.
+     ExoMol molecular line lists - XVI. The rotation-vibration spectrum of hot
+     H2 S. Mon. Not. R. Astron. Soc. 460 (4), 4063–4074 (2016) .
+
+[78] Hargreaves, R. J. et al. Spectroscopic line parameters of NO, NO2 , and
+     N2 O for the HITEMP database. JQSRT 232, 35–53 (2019) .
+
+[79] Kurucz, R. & Bell, B. Atomic Line Data. Atomic Line Data (R.L. Kurucz
+     and B. Bell) Kurucz CD-ROM No. 23. Cambridge 23 (1995) .
+
+[80] Moses, J. I. Sl9 impact chemistry: Long-term photochemical evolution.
+     International Astronomical Union Colloquium 156, 243–268 (1996) .
+
+[81] Du, S., Francisco, J. S., Shepler, B. C. & Peterson, K. A. Determination
+     of the rate constant for sulfur recombination by quasiclassical trajectory
+     calculations. JChPh 128 (20), 204306–204306 (2008) .
+
+[82] Tsai, S.-M. et al. Towards Consistent Modeling of Atmospheric Chemistry
+     and Dynamics in Exoplanets: Validation and Generalization of Chemical
+     Relaxation Method. ApJ 862 (1), 31 (2018) .
+
+[83] Allen, M., Yung, Y. L. & Waters, J. W. Vertical transport and photo-
+     chemistry in the terrestrial mesosphere and lower thermosphere (50-120
+     km). J. Geophys. Res. 86, 3617–3627 (1981) .
+
+[84] Yung, Y. L., Allen, M. & Pinto, J. P. Photochemistry of the atmosphere of
+     Titan: Comparison between model and observations. Astrophys. J. Suppl.
+     Ser. 55, 465–506 (1984) .
+
+[85] Visscher, C. & Moses, J. I. Quenching of carbon monoxide and methane
+     in the atmospheres of cool brown dwarfs and hot Jupiters. Astrophys. J.
+     738, 72 (2011) .
+
+[86] Frisch, M. J. et al. Gaussian 09 revision e.01 (2009). Gaussian Inc.
+     Wallingford CT 2009.
+
+[87] Allen, J. W., Goldsmith, C. F., Green, W. H. & West, R. H. Automatic
+     estimation of pressure-dependent rate coefficients. Phys. Chem. Chem.
+     Phys. 14, 1131–1155 (2012) .
+
+[88] Gao, C. W., Allen, J. W., Green, W. H. & West, R. H. Reaction Mecha-
+     nism Generator: Automatic construction of chemical kinetic mechanisms.
+     Comput. Phys. Commun. 203, 212–225 (2016) .
+       Photochemically-produced SO2 in the atmosphere of WASP-39b            21
+
+[89] Liu, M. et al. Reaction Mechanism Generator v3.0: Advances in Auto-
+     matic Mechanism Generation. J. Chem. Inf. Model 61 (6), 2686–2696
+     (2021) .
+
+[90] Yung, Y. L. & Demore, W. B. Photochemistry of the stratosphere of
+     Venus: Implications for atmospheric evolution. Icarus 51, 199–247 (1982)
+     .
+
+[91] Mills, F. P. I. Observations and photochemical modeling of the Venus mid-
+     dle atmosphere. II. Thermal infrared spectroscopy of Europa and Callisto
+     (California Institute of Technology, 1998).
+
+[92] Mills, F. P. & Allen, M. A review of selected issues concerning the chem-
+     istry in Venus’ middle atmosphere. Planet. Space Sci. 55, 1729–1740
+     (2007) .
+
+[93] Krasnopolsky, V. A. Chemical kinetic model for the lower atmosphere of
+     Venus. Icarus 191, 25–37 (2007) .
+
+[94] Zhang, X., Liang, M. C., Mills, F. P., Belyaev, D. A. & Yung, Y. L. Sulfur
+     chemistry in the middle atmosphere of Venus. Icarus 217 (2), 714–739
+     (2012) .
+
+[95] Bierson, C. J. & Zhang, X. Chemical Cycling in the Venusian Atmosphere:
+     A Full Photochemical Model From the Surface to 110 km. J. Geophys.
+     Res. 125, e06159 (2020) .
+
+[96] Vidal, T. H. G. et al. On the reservoir of sulphur in dark clouds: chem-
+     istry and elemental abundance reconciled. Monthly Notices of the Royal
+     Astronomical Society 469, 435–447 (2017) .
+
+[97] Moses, J. I., Zolotov, M. Y. & Fegley, B., Jr. Alkali and chlorine photo-
+     chemistry in a volcanically driven atmosphere on Io. Icarus 156, 107–135
+     (2002) .
+
+[98] Moses, J. I., Zolotov, M. Y. & Fegley, B., Jr. Photochemistry of a volcani-
+     cally driven atmosphere on Io: Sulfur and oxygen species from a Pele-type
+     eruption. Icarus 156, 76–106 (2002) .
+
+[99] Moses, J. I., Allen, M. & Gladstone, G. R. Nitrogen and oxygen pho-
+     tochemistry following SL9. Geophys. Res. Lett. 22, 1601–1604 (1995)
+     .
+
+[100] Moses, J. I., Allen, M. & Gladstone, G. R. Post-SL9 sulfur pho-
+     tochemistry on Jupiter. Geophys. Res. Lett. 22, 1597–1600 (1995)
+     .
+22    Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+[101] Sendt, K., Jazbec, M. & Haynes, B. S. Chemical kinetic modeling of
+     the H/S system: H2 S thermolysis and H2 sulfidation. Proceedings of the
+     Combustion Institute 29, 2439–2446 (2002) .
+
+[102] Zhou, C., Sendt, K. & Haynes, B. S. Experimental and kinetic modelling
+     study of H2 S oxidation. Proceedings of the Combustion Institute 34, 625–
+     632 (2013) .
+
+[103] Zeng, Z., Altarawneh, M., Oluwoye, I., Glarborg, P. & Dlugogorski, B. Z.
+     Inhibition and Promotion of Pyrolysis by Hydrogen Sulfide (H2 S) and
+     Sulfanyl Radical (SH). J. Phys. Chem. A 120, 8941–8948 (2016) .
+
+[104] Alzueta, M. U., Pernı́a, R., Abián, M., Millera, A. & Bilbao, R. CH3 SH
+     conversion in a tubular flow reactor. Experiments and kinetic modelling.
+     Combustion and Flame 203, 23–30 (2019) .
+
+[105] Sander, S. P. et al. Chemical kinetics and photochemical data for use in
+     atmospheric studies. JPL Publication 10-6 (2011) .
+
+[106] Burkholder, J. B. et al. Chemical Kinetics and Photochemical Data for
+     Use in Atmospheric Studies, Evaluation Number 19. JPL Publication
+     19-5 (2020) .
+
+[107] Jourdain, J. L., Le Bras, G. & Combourieu, J. Kinetic study of some
+     elementary reactions of sulfur compounds including reactions of S and SO
+     with OH radicals. Int. J. Chem. Kinetics 11, 569–577 (1979) .
+
+[108] Shiina, H., Miyoshi, A. & Matsui, H. Investigation on the Insertion
+     Channel in the S(3 P) + H2 Reaction. J. Phys. Chem. A 102, 556–3559
+     (1998) .
+
+[109] Peng, J., Hu, X. & Marshall, P. Experimental and ab Initio Investigations
+     of the Kinetics of the Reaction of H Atoms with H2 S. J. Phys. Chem. A
+     103, 5307–5311 (1999) .
+
+[110] Du, S., Francisco, J. S., Shepler, B. C. & Peterson, K. A. Determination
+     of the rate constant for sulfur recombination by quasiclassical trajectory
+     calculations. J. Chem. Phys. 128, 204306 (2008) .
+
+[111] Woon, D. E., Maffucci, D. M. & Herbst, E. Theoretical kinetic studies
+     of Venus chemistry. Formation and destruction of SCl, SCl2 , and HSCl.
+     Icarus 354, 114051 (2021) .
+
+[112] Rimmer, P. B. & Helling, C. A Chemical Kinetics Network for Lightning
+     and Life in Planetary Atmospheres. ApJS 224 (1), 9 (2016) .
+       Photochemically-produced SO2 in the atmosphere of WASP-39b           23
+
+[113] Rimmer, P. B. & Rugheimer, S. Hydrogen cyanide in nitrogen-rich
+     atmospheres of rocky exoplanets. Icarus 329, 124–131 (2019) .
+
+[114] Rimmer, P. B. et al. Hydroxide Salts in the Clouds of Venus: Their Effect
+     on the Sulfur Cycle and Cloud Droplet pH. PSJ 2 (4), 133 (2021) .
+
+[115] Hobbs, R., Rimmer, P. B., Shorttle, O. & Madhusudhan, N. Sulfur
+     chemistry in the atmospheres of warm and hot Jupiters. Mon. Not. R.
+     Astron. Soc. 506 (3), 3186–3204 (2021) .
+
+[116] Krasnopolsky, V. A. Chemical kinetic model for the lower atmosphere
+     of Venus. Icarus 191 (1), 25–37 (2007) .
+
+[117] Venot, O. et al. A chemical model for the atmosphere of hot Jupiters.
+     A& A 546, A43 (2012) .
+
+[118] Drummond, B. et al. The effects of consistent chemical kinetics calcu-
+     lations on the pressure-temperature profiles and emission spectra of hot
+     Jupiters. Astron. Astrophys. 594, A69 (2016) .
+
+[119] Venot, O. et al. New chemical scheme for giant planet thermochemistry.
+     Update of the methanol chemistry and new reduced chemical scheme.
+     Astron. Astrophys. 634, A78 (2020) .
+
+[120] Parmentier, V., Fortney, J. J., Showman, A. P., Morley, C. & Mar-
+     ley, M. S. TRANSITIONS IN THE CLOUD COMPOSITION OF HOT
+     JUPITERS. The Astrophysical Journal 828 (1), 22 (2016) .
+
+[121] Komacek, T. D., Showman, A. P. & Parmentier, V. Vertical Tracer
+     Mixing in Hot Jupiter Atmospheres. Astrophys. J. 881 (2), 152 (2019) .
+
+[122] Heays, A. N., Bosman, A. D. & van Dishoeck, E. F. Photodissocia-
+     tion and photoionisation of atoms and molecules of astrophysical interest.
+     Astron. Astrophys. 602, A105 (2017) .
+
+[123] Underwood, D. S. et al. ExoMol line lists XIV: A line list for hot SO2 .
+     Mon. Not. R. Astron. Soc. 459, 3890–3899 (2016) .
+
+[124] Azzam, A. A. A., Yurchenko, S. N., Tennyson, J. & Naumenko, O. V.
+     ExoMol line lists XVI: A Hot Line List for H2 S. Mon. Not. R. Astron.
+     Soc. 460, 4063–4074 (2016) .
+
+[125] Gorman, M., Yurchenko, S. N. & Tennyson, J. ExoMol Molecular linelists
+     – XXXVI. X 2 Π – X 2 Π and A 2 Σ+ – X 2 Π transitions of SH. Mon. Not.
+     R. Astron. Soc. 490, 1652–1665 (2019) .
+
+[126] Paulose, G., Barton, E. J., Yurchenko, S. N. & Tennyson, J. ExoMol
+     Molecular linelists – XII. Line lists for eight isotopologues of CS. Mon.
+24     Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+     Not. R. Astron. Soc. 454, 1931–1939 (2015) .
+
+[127] Brady, R. P., Yurchenko, S. N., Kim, G.-S., Somogyi, W. & Tennyson,
+     J. An ab initio study of the rovibronic spectrum of sulphur monoxide
+     (SO): diabatic vs. adiabatic representation. Phys. Chem. Chem. Phys.
+     24, 24076–24088 (2022). https://doi.org/10.1039/D2CP03051A .
+
+[128] Gordon, I., Rothman, L. et al. The HITRAN2020 molecular spectro-
+     scopic database. JQSRT 107949 (2021) .
+
+[129] Polman, J., Waters, L. B. F. M., Min, M., Miguel, Y. & Khorshid, N.
+     H2S and SO2 detectability in Hot Jupiters: Sulfur species as indicator of
+     metallicity and C/O ratio. arXiv e-prints arXiv:2208.00469 (2022) .
+
+[130] Ohno, K. & Fortney, J. J. Nitrogen as a Tracer of Giant Planet For-
+     mation. I.: A Universal Deep Adiabatic Profile and Semi-analytical Pre-
+     dictions of Disequilibrium Ammonia Abundances in Warm Exoplanetary
+     Atmospheres. arXiv e-prints arXiv:2211.16876 (2022) .
+
+[131] Evans, T. M. et al. An optical transmission spectrum for the ultra-hot
+     jupiter WASP-121b measured with the hubble space telescope 156 (6),
+     283 (2018) .
+
+[132] Stock, J. W., Kitzmann, D. & Patzer, A. B. C. FastChem 2: An improved
+     computer program to determine the gas-phase chemical equilibrium com-
+     position for arbitrary element distributions. Mon. Not. R. Astron. Soc.
+     (2022) .
+
+[133] Nicholas, J. E., Amodio, C. A. & Baker, M. J. Kinetics and mechanism
+     of the decomposition of h2s, ch3sh and (ch3)2s in a radio-frequency pulse
+     discharge. J. Chem. Soc., Faraday Trans. 1 75, 1868–1875 (1979) .
+
+[134] Blitz, M. A., McKee, K. W. & Pilling, M. J. Temperature dependence
+     of the reaction of oh with so. Proceedings of the Combustion Institute
+     28 (2), 2491–2497 (2000) .
+
+[135] Schofield, K. Evaluated chemical kinetic rate constants for various gas
+     phase reactions. Journal of Physical and Chemical Reference Data 2 (1),
+     25–84 (1973) .
+
+[136] Martinez, R. I. & Herron, J. T. Methyl thiirane: Kinetic gas-phase titra-
+     tion of sulfur atoms in sx oy systems. International Journal of Chemical
+     Kinetics 15 (11), 1127–1132 (1983) .
+
+Author Affiliations
+       Photochemically-produced SO2 in the atmosphere of WASP-39b            25
+
+   1
+      Atmospheric, Oceanic and Planetary Physics, Department of Physics,
+University of Oxford, Oxford, UK.
+    2
+      Department of Earth Sciences, University of California, Riverside, Cali-
+fornia, USA.
+    3
+      Center for Space and Habitability, University of Bern, Bern, Switzerland.
+    4
+      Center for Astrophysics | Harvard & Smithsonian, Cambridge, USA.
+    5
+      Earth and Planets Laboratory, Carnegie Institution for Science, Washing-
+ton, DC, USA.
+    6
+      Department of Earth and Planetary Sciences, University of California
+Santa Cruz, Santa Cruz, CA, USA.
+    7
+      Space Science Institute, Boulder, CO, USA.
+    8
+      University of Exeter, Exeter, UK.
+    9
+      Université de Paris Cité and Univ Paris Est Creteil, CNRS, LISA, F-75013
+Paris, France.
+    10
+       Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Labora-
+toire Lagrange, Nice, France.
+    11
+       Institute of Astronomy, University of Cambridge, Cambridge, UK.
+    12
+       Jet Propulsion Laboratory, California Institute of Technology, Pasadena,
+CA, USA.
+    13
+       Division of Geological and Planetary Sciences, California Institute of
+Technology, Pasadena, CA, USA.
+    14
+       School of Physics, University of Bristol, Bristol, UK.
+    15
+       Department of Astronomy & Astrophysics, University of California,
+Santa Cruz, Santa Cruz, CA, USA.
+    16
+       Department of Astronomy & Astrophysics, University of Chicago,
+Chicago, IL, USA.
+    17
+       Department of Physics and Institute for Research on Exoplanets, Uni-
+versité de Montréal, Montreal, QC, Canada.
+    18
+       School of Earth and Space Exploration, Arizona State University, Tempe,
+AZ, USA.
+    19
+       Department of Physics and Astronomy, University College London,
+United Kingdom.
+    20
+       Space Research Institute, Austrian Academy of Sciences, Graz, Austria.
+    21
+       Centre for Exoplanet Science, University of St Andrews, St Andrews, UK.
+    22
+       Department of Physics & Astronomy, Johns Hopkins University, Balti-
+more, MD, USA.
+    23
+       Laboratoire d’Astrophysique de Bordeaux, Université de Bordeaux,
+Pessac, France.
+    24
+       Leiden Observatory, University of Leiden, Leiden, The Netherlands.
+    25
+       SRON Netherlands Institute for Space Research, Leiden, the Nether-
+lands.
+    26
+       Universitäts-Sternwarte, Ludwig-Maximilians-Universität München,
+München, Germany.
+    27
+       Exzellenzcluster Origins, München, Germany.
+26        Photochemically-produced SO2 in the atmosphere of WASP-39b
+
+     28
+        Department of Earth and Planetary Sciences, Johns Hopkins University,
+Baltimore, MD, USA.
+     29
+        Johns Hopkins APL, Laurel, MD, USA.
+     30
+        Indian Institute of Technology, Indore, India.
+     31
+        Anton Pannekoek Institute for Astronomy, University of Amsterdam,
+Amsterdam, The Netherlands.
+     32
+        Planetary Science Institute, Tucson, AZ, USA.
+     33
+        Department of Astrophysical Sciences, Princeton University, Princeton,
+NJ, USA.
+     34
+        LSSTC Catalyst Fellow.
+     35
+        Laboratory for Atmospheric and Space Physics, University of Colorado
+Boulder, Boulder, CO, USA.
+     36
+        School of Earth and Planetary Sciences (SEPS), National Institute of
+Science Education and Research (NISER), HBNI, Odisha, India.
+     37
+        Department of Physics, Imperial College London, London, UK.
+     38
+        Imperial College Research Fellow.
+     39
+        Max Planck Institute for Astronomy, Heidelberg, Germany.
+     40
+        Lunar and Planetary Laboratory, University of Arizona, Tucson, AZ,
+USA..
+     41
+        Department of Earth, Atmospheric and Planetary Sciences, Mas-
+sachusetts Institute of Technology, Cambridge, MA, USA.
+     42
+        Kavli Institute for Astrophysics and Space Research, Massachusetts
+Institute of Technology, Cambridge, MA, USA.
+     43
+        51 Pegasi b Fellow.
+     44
+        Astronomy Department and Van Vleck Observatory, Wesleyan Univer-
+sity, Middletown, CT, USA.
+     45
+        Maison de la Simulation, CEA, CNRS, Univ. Paris-Sud, UVSQ, Univer-
+sité Paris-Saclay, Gif-sur-Yvette, France.
+     45
+        Université Paris-Saclay, Université Paris-Cité, CEA, CNRS, AIM, Gif-
+sur-Yvette, France.
+     46
+        Chemistry and Planetary Sciences, Dordt University, Sioux Center, Iowa,
+USA.
+     47
+        NHFP Sagan Fellow.
+     48
+        NASA Goddard Space Flight Center, Greenbelt, MD, USA.
+     49
+        Centre for Exoplanets and Habitability, University of Warwick, Coventry,
+UK.
+     50
+        Department of Physics, University of Warwick, Coventry, UK.
+     51
+        NASA Ames Research Center, Moffett Field, CA, USA.
+     52
+        Department of Astrophysical and Planetary Sciences, University of
+Colorado, Boulder, CO, USA.
+     53
+        Department of Physics, New York University Abu Dhabi, Abu Dhabi,
+UAE.
+     54
+        Center for Astro, Particle and Planetary Physics (CAP3), New York
+University Abu Dhabi, Abu Dhabi, UAE.
+     55
+        School of Physics and Astronomy, University of Leicester, Leicester.
+        Photochemically-produced SO2 in the atmosphere of WASP-39b      27
+
+   56
+      Department of Physics and Astronomy, University of Kansas, Lawrence,
+KS, USA.
+   57
+      INAF - Turin Astrophysical Observatory, Pino Torinese, Italy.
+   58
+      Institute of Astronomy, Department of Physics and Astronomy, KU
+Leuven, Leuven, Belgium.
+   59
+      NSF Graduate Research Fellow.
+   60
+      School of Physics, Trinity College Dublin, Dublin, Ireland.
+   61
+      Planetary Sciences Group, Department of Physics and Florida Space
+Institute, University of Central Florida, Orlando, Florida, USA.
+   62
+      Department of Astronomy, University of Maryland, College Park, MD,
+USA.
+   63
+      California Institute of Technology, IPAC, Pasadena, CA, USA.
+   64
+      Département d’Astronomie, Université de Genève, Sauverny, Switzer-
+land.
+   65
+      Department of Physics, Utah Valley University, Orem, UT, USA.
+   66
+      Steward Observatory, University of Arizona, Tucson, AZ, USA.
+   67
+      Department of Physics and Astronomy, Faculty of Environment Science
+and Economy, University of Exeter, UK.
+   68
+      Instituto de Astrofı́sica de Canarias (IAC), Tenerife, Spain.
+

@@ -1,0 +1,3560 @@
+MNRAS 000, 1–24 (2026)
+
+Preprint 30 September 2026
+
+Compiled using MNRAS LATEX style file v3.3
+
+Detecting atmospheres in the presence of stellar contamination: an
+empirically calibrated framework applied to four JWST/NIRSpec PRISM
+transits of TRAPPIST-1 c
+Alexander D. Rathcke,1★ Lars A. Buchhave1
+
+arXiv:2609.37722v1 [astro-ph.EP] 29 Sep 2026
+
+1 DTU Space, Technical University of Denmark, Elektrovej 328, DK-2800 Kgs. Lyngby, Denmark
+
+Accepted XXX. Received YYY; in original form ZZZ
+
+ABSTRACT
+
+Transmission spectroscopy of rocky exoplanets orbiting late M dwarfs is limited by stellar contamination rather than photon
+noise. We present a framework built for this contamination-dominated regime. It fits all transit epochs jointly, with a Gaussian
+process per epoch modelling the time-varying stellar contamination and a single atmospheric model shared across epochs.
+We use atmospheric models of a single molecule (CO2 , H2 O, or CH4 ) reduced to its shape and scaled by one number: its
+peak-to-trough amplitude, the difference in transit depth between the highest and the lowest point of the model spectrum across
+the band, in ppm. The advantage of this approach is that it assumes nothing about which atmosphere produces a signal of
+that size, but instead directly measures how large a signal must be to be recovered. We calibrate this framework by injecting
+synthetic signals and by analysing 100 four-transit subsets of 17 archival JWST transits of the airless sibling TRAPPIST-1 b,
+which quantify the spurious signals that stellar contamination alone produces. Applied to four JWST/NIRSpec PRISM transits
+of TRAPPIST-1 c, our framework recovers injected CO2 signals without bias and reaches detection thresholds of 146 ppm for
+moderate and 171 ppm for strong evidence, compared with 96 ppm for the same data if there was no stellar contamination. CO2
+and CH4 produce no spurious signals on the airless control planet, whereas H2 O shows a persistent stellar floor of +55 ± 34 ppm
+that no epoch-differential method removes. Our observations of TRAPPIST-1 c are consistent with a featureless, airless baseline
+for all three molecules. Our 95 per cent confidence upper limit of 90 ppm for CO2 -shaped signals effectively rules out clear,
+isothermal pure-CO2 atmospheres (≥0.1 bar) and N2 -dominated atmospheres with 1 per cent CO2 (≥1 bar) at the equilibrium
+temperature. An empirical scaling study using 2 to 10 transits of TRAPPIST-1 b shows the CO2 detection threshold decreasing
+with the number of transits 𝑘 as 𝑘 −0.6 , reaching 80 ppm at ten transits. We also find that water searches become limited by
+the stellar floor beyond about six transits. Planetary water is therefore difficult to detect around stars like TRAPPIST-1, and
+any claimed detection should be treated with care because the planetary signal overlaps with water absorption in the star. CO2
+atmospheres, by contrast, are detectable when we utilize our framework to account for stellar activity at the cost of roughly 1.5
+to 2 times as many transits.
+Key words: planets and satellites: atmospheres – planets and satellites: individual: TRAPPIST-1c – planets and satellites:
+terrestrial planets – stars: activity – starspots – techniques: spectroscopic
+
+1 INTRODUCTION
+The James Webb Space Telescope (JWST) has, for the first time,
+brought the atmospheres of small rocky exoplanets within reach of
+observational characterization. The most favourable such targets are
+the terrestrial planets orbiting nearby M dwarfs, where atmospheric
+features are amplified by an order of magnitude or more compared to
+similar planets around solar-type stars. Several such systems, perhaps
+most prominently TRAPPIST-1 (Gillon et al. 2016, 2017), have become prime targets for both transmission and emission spectroscopy.
+Whether these planets retain atmospheres despite prolonged exposure to enhanced XUV fluxes and stellar winds is a central question
+
+★
+
+E-mail: rathcke@space.dtu.dk
+
+© 2026 The Authors
+
+for comparative planetology, for the cosmic shoreline hypothesis
+(Zahnle & Catling 2017), and ultimately for assessing the habitability of worlds around late-type hosts (e.g., Shields et al. 2016).
+Initial JWST observations of terrestrial M-dwarf planets have been
+broadly consistent with the absence of thick atmospheres (for a review, see Kreidberg & Stevenson 2025). The workhorse of these efforts has been thermal emission measured at secondary eclipse, most
+often with MIRI photometry in the 15 𝜇m band, where the planet-tostar contrast is favourable and CO2 absorbs strongly. The strength of
+this technique lies in diagnosing the presence of an atmosphere. Both
+of its principal observable consequences, redistribution of heat to the
+nightside and absorption in the CO2 band, act to depress the dayside
+flux below that of a dark, airless surface that instantly re-radiates the
+absorbed starlight (Koll et al. 2019; Mansfield et al. 2019; Ih et al.
+
+2
+
+A. D. Rathcke et al.
+
+2023). Such measurements, including 15 𝜇m phase curves of both
+planets, have now been published for TRAPPIST-1 b and c (Greene
+et al. 2023; Ducrot et al. 2025; Zieba et al. 2023; Gillon et al. 2026)
+and for a growing number of other rocky planets around M dwarfs
+(Xue et al. 2024; Weiner Mansfield et al. 2024; Zhang et al. 2024;
+Luque et al. 2025; Wachiraphan et al. 2025; Allen et al. 2025; Fortune et al. 2025; Meier Valdés et al. 2025; Holmberg et al. 2026; Xue
+et al. 2025; Zieba et al. 2026), and have overwhelmingly returned
+dayside brightness temperatures consistent with dark, bare rock. The
+most intriguing exception is LHS 1478 b, whose anomalously shallow 15 𝜇m eclipse is potentially suggestive of an atmosphere (August
+et al. 2025). Tentative indications of a volcanically replenished, SO2 rich atmosphere have also been reported for the sub-Earth L 98-59 b
+(Bello-Arufe et al. 2025). What eclipse photometry does less well
+is characterize. A single broadband eclipse depth is degenerate between surface albedo, heat redistribution, and molecular absorption
+(Mansfield et al. 2019; Ducrot et al. 2025; Hammond et al. 2025;
+Holmberg et al. 2026), and so carries little information about which
+gases are present. Transmission spectroscopy is complementary. It
+probes the terminator rather than the dayside, it does not rely on
+the planet’s energy balance, and it measures absorption as a function of wavelength, so that a feature can be attributed to a specific
+molecule. Its price is a small signal. On a rocky planet the feature
+amplitude scales with the atmospheric scale height, which is small
+for the high-mean-molecular-weight atmospheres expected here, and
+it grows only slowly with surface pressure once the band cores are
+opaque, so transmission constrains the presence of a thick atmosphere far better than it constrains how thick it is. It has also so far
+delivered fewer definitive results for these planets. The published
+JWST spectra are mostly featureless, and where they do show structure it is attributed to stellar contamination or is degenerate with it
+(Lustig-Yaeger et al. 2023; Moran et al. 2023; May et al. 2023; Lim
+et al. 2023).
+A central obstacle is stellar contamination. The transit light source
+(TLS) effect (Rackham et al. 2017, 2018, 2019) arises because the
+transit depth is measured relative to the full stellar disc, while the
+transit chord samples only the region behind the planet. If unocculted
+spots, faculae, or flares have spectra that differ from that of the chord,
+the transmission spectrum acquires wavelength-dependent features
+that can mimic or mask atmospheric absorption. For cool, active M
+dwarfs such as TRAPPIST-1, contamination amplitudes reach several hundred to about a thousand ppm (Rackham et al. 2018; Lim
+et al. 2023; Radica et al. 2025), comparable to or larger than the
+signals expected from secondary atmospheres. Disentangling stellar
+from planetary signals is therefore essential, and a range of correction strategies has emerged: parametric models informed by stellar
+photosphere libraries (Rackham et al. 2018; Wakeford et al. 2019;
+Garcia et al. 2022; Lim et al. 2023; Radica et al. 2025), empirical
+and data-driven approaches that sidestep model spectra altogether,
+including out-of-transit spectral monitoring (Berardo et al. 2024;
+Rackham & de Wit 2024) and the use of airless companion planets
+as contamination proxies (TRAPPIST-1 JWST Community Initiative
+et al. 2024; Rathcke et al. 2025; Allen et al. 2026), and flexible statistical models, such as Gaussian processes (GPs), that marginalize
+over residual wavelength-correlated features without requiring explicit component identification (Espinoza et al. 2025). A persistent
+difficulty for the parametric approaches is that current model spectra
+of ultracool photospheres lack the fidelity required at JWST precision (Iyer & Line 2020; Wakeford et al. 2019; Garcia et al. 2022; Iyer
+et al. 2023; Rackham & de Wit 2024), motivating the empirical and
+statistical routes pursued here.
+TRAPPIST-1 hosts seven terrestrial planets (Gillon et al. 2017;
+MNRAS 000, 1–24 (2026)
+
+Grimm et al. 2018; Agol et al. 2021), three within the habitable
+zone, making it the most important nearby laboratory for terrestrial exoplanet atmospheric studies. The host is a cool M8V dwarf
+(M8.0 ± 0.5, 𝑇eff = 2566 ± 26 K; Gillon et al. 2016; Agol et al.
+2021) with substantial photospheric heterogeneity and frequent flaring (Vida et al. 2017; Morris et al. 2018; Ducrot et al. 2018; Howard
+et al. 2023). JWST transmission spectroscopy of the inner planet
+TRAPPIST-1 b revealed spectra dominated by stellar contamination (Lim et al. 2023), and for TRAPPIST-1 c, two NIRISS/SOSS
+transits covering 0.6–2.85 𝜇m showed 100–500 ppm contamination
+signatures. Marginalizing over these, Radica et al. (2025) ruled
+out H2 -dominated atmospheres and disfavoured ≳1 bar high-meanmolecular-weight atmospheres rich in H2 O, NH3 , or CO, leaving
+CO2 - or CH4 -rich compositions as the scenarios their wavelength
+coverage could not constrain. For TRAPPIST-1 e, Espinoza et al.
+(2025) demonstrated with four NIRSpec PRISM transits that current
+stellar modelling frameworks cannot reproduce the observed contamination features, but that marginalizing over them with GPs enables
+atmospheric inference, excluding cloudy, H2 -dominated primary atmospheres at high confidence. Secondary-atmosphere constraints are
+presented in the companion paper by Glidden et al. (2025). On the
+emission side, the MIRI secondary eclipse of TRAPPIST-1 c (Zieba
+et al. 2023) and the 15 𝜇m phase curves of the two inner planets
+(Gillon et al. 2026) are consistent with a bare rock or a thin atmosphere and disfavour thick CO2 -dominated envelopes, but leave
+composition-level constraints at the terminator to transmission spectroscopy. The 3–5 𝜇m region of TRAPPIST-1 c’s transmission spectrum, which contains the strong 4.3 𝜇m CO2 band and is exactly the
+regime unconstrained by the NIRISS data, has so far been observed
+in only a single epoch (Rathcke et al. 2025). No multi-epoch analysis,
+and no atmospheric constraint from this wavelength region, has been
+presented prior to this work.
+In this paper we present a framework for detecting atmospheric features in transmission spectra dominated by stellar contamination, together with an empirical calibration of what it can and cannot do, and
+we apply it to four JWST/NIRSpec PRISM transits of TRAPPIST1 c from GO programme 2420 (PI: Rathcke), spanning 2022 July to
+2024 July and analysed over 0.8–5.0 𝜇m. Two epochs are quiet and
+two are affected by stellar flares occurring near or during transit. The
+final epoch is the quasi-simultaneous double transit of TRAPPIST1 b and TRAPPIST-1 c of Rathcke et al. (2025), who used the airless
+planet b as a contamination proxy for c in that single epoch. Here we
+analyse the epoch independently, without using the b transit, so that
+all four epochs are treated alike. The questions we ask are methodological first and planetary second. Are atmospheric features, in
+particular CO2 , the dominant opacity source of plausible secondary
+atmospheres in this temperature regime, recoverable in the presence
+of TRAPPIST-1’s stellar contamination? At what amplitude could a
+real feature be distinguished from contamination? And what do the
+four transits then say about TRAPPIST-1 c?
+We build on the approach that Espinoza et al. (2025) introduced
+for TRAPPIST-1 e, in which all epochs are fitted jointly with a
+wavelength-dependent GP per epoch to capture the contamination
+that changes from visit to visit and an atmospheric signal that is shared
+between all epochs. We extend it in two ways, with a null test carried
+out on archival PRISM transits of the airless planet TRAPPIST-1 b
+and with an injection-recovery calibration on the real TRAPPIST-1 c
+data, and we call the resulting approach GPTLS, a Gaussian-process
+treatment of the transit light source effect. The null test uses a null
+distribution built from repeated random four-transit subsets of 17
+archival PRISM transits of TRAPPIST-1 b (mainly obtained by the
+TRAPPIST-1 e/b proxy programmes GO 6456 and GO 9256; Allen
+
+A calibrated contamination framework for TRAPPIST-1 c
+et al. 2026). Every observation of TRAPPIST-1 b to date, its 15 and
+12.8 𝜇m eclipses and its 15 𝜇m phase curve (Greene et al. 2023;
+Ducrot et al. 2025; Gillon et al. 2026) as well as its transmission
+spectra (Lim et al. 2023), is consistent with a bare rock. Its thermal
+emission rules out a thick atmosphere, although a tenuous atmosphere is not excluded by the current data (Gillon et al. 2026). We
+adopt the working assumption that TRAPPIST-1 b is airless and refer to it as such throughout the paper. Because TRAPPIST-1 b orbits
+the same star, this control sample directly measures the distribution
+of spurious atmospheric signals produced by stellar contamination
+alone, including any component that persists across epochs, which
+no epoch-differential method can remove and which is otherwise
+degenerate with a planetary signal (cf. Espinoza et al. 2025). The
+injection-recovery calibration then uses physically motivated atmospheric templates (pure CO2 , pure H2 O, and pure CH4 ) to measure, on the TRAPPIST-1 c data themselves, how faithfully signals
+of known size are recovered, how honest the quoted uncertainties are,
+and how large a signal must be to count as a detection. A parametric
+correction based on stellar model spectra, following Rackham et al.
+(2018) with SPHINX spectra (Iyer et al. 2023) and referred to below
+as the stellar-model approach, provides an independent cross-check.
+This allows us not only to constrain the atmosphere of TRAPPIST1 c, but to quantify, for the first time in the TRAPPIST-1 system,
+the amplitude at which a real CO2 feature could be distinguished
+from contamination. Along the way we identify a persistent bias in
+H2 O recovery that affects any water-based atmospheric inference in
+this system. Finally, we extend the control-sample machinery into a
+transit-scaling study (𝑘 = 2–10 stacked transits) that provides empirical guidance for the design of future transmission programmes.
+The paper is organized as follows. Section 2 describes the observations and data reduction. Section 3 characterizes the epoch-to-epoch
+variability of the transmission spectra with model-independent metrics. Section 4 presents GPTLS and the two comparison models. Section 5 presents the TRAPPIST-1 b null test, which establishes what
+the framework returns when no planetary signal is present. Section 6
+checks, by injecting synthetic atmospheric signals of known size into
+the TRAPPIST-1 c data, how faithfully the framework recovers them
+and how large a signal it could detect on these four epochs. Section 7
+applies the calibrated framework to the TRAPPIST-1 c data and derives atmospheric upper limits. Section 8 presents the transit-scaling
+study. Section 9 discusses the results in the context of the broader
+TRAPPIST-1 atmospheric search and the implications for stellar contamination modelling in M-dwarf transmission spectroscopy, and we
+conclude in Section 10.
+
+2 OBSERVATIONS AND DATA REDUCTION
+2.1 JWST/NIRSpec PRISM observations of TRAPPIST-1 c
+We observed four transits of TRAPPIST-1 c with JWST as part of
+GO programme 2420 (PI: Rathcke), between 2022 July 11 and 2024
+July 9. All observations used the NIRSpec instrument (Jakobsen
+et al. 2022) in Bright Object Time Series (BOTS) mode (Birkmann
+et al. 2022) with the PRISM/CLEAR disperser–filter combination,
+the S1600A1 slit, and the NRSRAPID readout pattern, providing continuous spectroscopy over the nominal 0.6–5.3 𝜇m PRISM bandpass
+at resolving power 𝑅 ∼ 30–300. Target acquisition was performed
+on TRAPPIST-1 itself using the wide-aperture method (WATA) with
+the F110W filter. The first visit used 3 groups per integration. Subsequent visits used 6 groups per integration to increase the duty cycle
+and the signal-to-noise ratio at the red end of the spectrum, at the
+
+3
+
+cost of partial saturation of a small number of pixels near the peak
+of the stellar spectral energy distribution, which we handle at the
+reduction stage (Section 2.3). Each visit spanned ≈4.5 h of science
+time, covering the 42-min transit with ≳1 h of baseline on either side
+plus detector settling time. Table 1 summarizes the four visits.
+The final visit (2024 July 9) was deliberately scheduled to capture a quasi-simultaneous (“back-to-back”) transit of TRAPPIST-1 b
+and TRAPPIST-1 c, and was analysed in Rathcke et al. (2025) as a
+demonstration of using the airless planet b as a contamination proxy
+for c in a single epoch. In the present work we analyse the TRAPPIST1 c transit of that epoch independently, without using the b transit,
+so that all four epochs are treated homogeneously within the joint
+framework of Section 4.
+
+2.2 The TRAPPIST-1 b control sample
+Our calibration strategy (Sections 6 and 5) relies on an ensemble of
+PRISM transits of TRAPPIST-1 b, whose lack of a thick atmosphere
+is established by its thermal emission (Greene et al. 2023; Ducrot et al.
+2025; Gillon et al. 2026) and which we treat as airless (Section 1) and
+whose transmission spectra are dominated by stellar contamination
+(Lim et al. 2023; Rathcke et al. 2025). We use 17 archival NIRSpec
+PRISM transits of TRAPPIST-1 b, listed in Table E1 (Appendix E).
+Fifteen were obtained by the TRAPPIST-1 e/b proxy programme of
+Allen & Espinoza (GO 6456 in Cycle 3 and GO 9256 in Cycle 4,
+a dual-cycle proposal, with one visit observed under DD 12492),
+which observes close transit pairs of planets b and e in order to use
+b as an epoch-specific contamination proxy for e (Allen et al. 2026).
+These observations use an instrument configuration very similar to
+ours (PRISM/CLEAR, SUB512 subarray, NRSRAPID, 5 groups per
+integration). One further transit was captured during a PRISM observation of a TRAPPIST-1 h transit by GO 1981 (SUB512, 5 groups
+per integration), and the final one is the b transit of our own 2024
+July 9 double-transit epoch (Section 2.1; Rathcke et al. 2025). All
+TRAPPIST-1 b data were reduced and fitted with the Frida pipeline
+and light-curve modelling described below, ensuring that the control
+sample and the science data share systematics end-to-end.
+
+2.3 Data reduction with Frida
+All data were reduced with our custom-built pipeline, Frida (Rathcke
+et al. 2025; August et al. 2025). Stage 1 uses the detector-level steps
+of the official STScI jwst pipeline (Bushouse et al. 2024) (group
+scaling, data-quality initialization, saturation flagging, superbias subtraction, linearity correction, and dark-current subtraction), supplemented by custom group-level routines. Saturation handling is made
+more conservative. Any pixel exceeding 80 per cent of the digital
+saturation level at a given group flags its entire detector column at
+that and all subsequent groups, and any pixel–group combination
+flagged in more than 20 per cent of integrations is masked in all
+integrations, keeping the effective ramp length of each pixel constant
+in time. Frida then removes pre-amplifier reset offsets at the group
+level, subtracting the median of the non-illuminated detector regions
+flanking the spectrum, and column-wise 1/ 𝑓 noise, estimated per
+group from the unilluminated top and bottom detector rows of a
+median-image-subtracted frame. No up-the-ramp jump detection is
+performed. Count rates are obtained with the standard jwst rampfitting and gain-scale steps and converted to accumulated electrons
+per integration.
+From this point Frida uses the jwst pipeline only to assign the
+wavelength solution (including the in-slit wavelength correction) and
+MNRAS 000, 1–24 (2026)
+
+4
+
+A. D. Rathcke et al.
+
+Table 1. JWST/NIRSpec PRISM observations of TRAPPIST-1 c from GO 2420. All visits used the PRISM/CLEAR disperser, the S1600A1 slit, and the
+NRSRAPID readout pattern. Observation 5 is the double transit with TRAPPIST-1 b (Section 2.1).
+Epoch
+
+Date (UT)
+
+APT Obs.
+
+Groups/int.
+
+𝑁int
+
+Subarray
+
+1
+2
+3
+4
+
+2022 Jul 11
+2023 Oct 29
+2023 Nov 8
+2024 Jul 9
+
+1
+3
+4
+5
+
+3
+6
+6
+6
+
+27 459
+15 925
+15 925
+10 208
+
+SUB512S
+SUB512S
+SUB512S
+SUB512
+
+to apply the pixel-level flat field, with the fore-optics throughput
+component disabled so that the instrument response is retained. No
+photometric calibration is applied and the spectra remain in detector
+units. Bad pixels are identified with a custom pixel mask, supplementing the Stage 1 data-quality flags, and interpolated over together
+with NaN- and zero-valued pixels. Cosmic rays are removed in the
+time domain. Each pixel’s light curve is compared with a Gaussiansmoothed version of itself (10-integration kernel) and 5𝜎 outliers
+are iteratively replaced with the smoothed values. One-dimensional
+spectra are then obtained by optimal extraction (Horne 1986), using
+a spatial profile built from the median of the out-of-transit integrations, normalized column by column, smoothed along the dispersion
+direction, and with low-signal pixels nulled. The pipeline uncertainty
+arrays provide the pixel variances in the extraction weights.
+
+2.4 Light-curve fitting and transmission spectra
+For each visit we first fitted the white light curve, obtained by summing the extracted spectra over detector columns 125–338 (≈1.58–
+4.37 𝜇m), with uncertainties propagated in quadrature. This range,
+narrower than the wavelength range retained for the spectroscopy,
+was chosen because we found it to minimize the out-of-transit scatter of the white light curve. Each spectral channel’s time series was
+first cleaned with an iterative 5𝜎 running-mean outlier rejection.
+Because the detector configuration, and hence the integration time,
+differs between visits, the light curves were binned in time using
+inverse-variance-weighted means of 90, 50, 50, and 30 integrations
+for the four epochs, respectively, yielding comparable binned cadences, and normalized to the median of the out-of-transit data. All
+fits were performed on these binned light curves, which also keeps
+the exact-GP computation tractable. The transit model was computed
+with batman (Kreidberg 2015), assuming circular orbits and parameterized by the time of mid-transit 𝑡 0 , orbital period 𝑃, planet-to-star
+radius ratio 𝑅p /𝑅★, scaled semi-major axis 𝑎/𝑅★, and inclination 𝑖,
+with quadratic limb darkening sampled directly in the coefficients
+(𝑢 1 , 𝑢 2 ) under wide uniform priors on [−3, 3], following the recommendation of Coulombe et al. (2024) to avoid the transit-depth biases
+introduced by physically bounded limb-darkening parametrizations.
+We placed Gaussian priors on 𝑃, 𝑎/𝑅★, and 𝑖 from Agol et al. (2021)
+(with symmetrized uncertainties), a Gaussian prior of width 0.01 d
+on 𝑡 0 centred on the predicted transit time, and a uniform prior on
+𝑅p /𝑅★. For the two epochs in which a TRAPPIST-1 b transit also
+falls within the observing window (a partial transit at the start of the
+2023 November 8 visit, caught by chance, and the deliberately scheduled quasi-simultaneous transit of 2024 July 9, Rathcke et al. 2025),
+we fitted a two-planet model, the product of the two batman light
+curves, with independent orbital parameters per planet and shared
+limb darkening. The systematics model comprised a linear trend in
+time multiplying the transit model, with residual correlated noise
+captured by a Gaussian process (george; Ambikasaran et al. 2015)
+with a squared-exponential kernel, taking the product of transit model
+and trend as its mean function. The log-amplitude, log-timescale, and
+MNRAS 000, 1–24 (2026)
+
+an additional white-noise term added in quadrature to the formal uncertainties were free hyperparameters. Posteriors were sampled with
+the dynesty dynamic nested sampler (Speagle 2020), using multiellipsoid bounds and random-slice sampling with 500 initial and
+batch live points, and parameters were summarized by weighted posterior medians with 16th–84th-percentile uncertainties. The priors
+are summarized in Table 2.
+Spectroscopic light curves were then fitted at the native pixel resolution of the PRISM (512 spectral columns), in preference to binning
+in wavelength before fitting, and prepared identically to the white
+light curve (outlier rejection, time binning, and out-of-transit normalization). The wavelength-independent parameters 𝑡 0 , 𝑃, 𝑎/𝑅★,
+and 𝑖, and the GP amplitude and timescale, were fixed to the whitelight posterior medians, while the transit depth(s), limb-darkening
+coefficients, linear-trend coefficients, and a per-channel white-noise
+term were fitted in each channel with the same sampler configuration.
+This yields, for each visit 𝑣, a native-resolution transmission spectrum 𝐷 𝑣 (𝜆) with formal uncertainties. For the analyses in this paper,
+we bin the native spectra by groups of 4 pixels, giving 84 spectral
+bins over the 0.8–5.0 𝜇m analysis range with per-visit uncertainties of
+≈70–95 ppm bluewards and ≈115–195 ppm redwards of 2 𝜇m (where
+the per-pixel flux is lowest), or ≈60 ppm for the four visits combined.
+The four native channels are combined by inverse-variance-weighted
+means, with the corresponding inverse-variance uncertainty adopted
+for each bin. We restrict all subsequent analysis to 0.8–5.0 𝜇m. The
+nominal PRISM bandpass extends further on both sides, but the
+extreme edges are too noisy to be useful.
+
+2.5 Stellar activity during the observations
+TRAPPIST-1 flares frequently, and flares are visible in a large fraction
+of JWST time-series observations of the system (Howard et al. 2023;
+Lim et al. 2023; Radica et al. 2025; Allen et al. 2026). We inspected
+the white light curves and, most sensitively, the native-resolution
+spectroscopic channels covering H𝛼, in which flares stand out as
+sharp emission spikes. Among our four epochs, the 2023 November 8
+visit shows a flare in H𝛼 during transit, and the 2024 July 9 visit shows
+activity signatures in the out-of-transit baseline (see also Rathcke
+et al. 2025). At the light curve stage, we do not mask or try to fit
+these flares. Instead, our joint contamination model of Section 4.1
+is left to absorb any flare-driven contamination in the transmission
+spectra, without epoch-specific treatment. For the 2023 November
+8 epoch, Appendix D shows the H𝛼 light curve and compares the
+transmission spectrum used here with one from a similar reduction
+in which the flare interval was masked.
+
+3 EPOCH-TO-EPOCH VARIABILITY OF THE
+TRANSMISSION SPECTRA
+Figure 1 presents the four transmission spectra of TRAPPIST-1 c.
+Before introducing the joint modelling framework, we characterize
+
+A calibrated contamination framework for TRAPPIST-1 c
+
+5
+
+Table 2. Priors adopted in the white light-curve fits of the TRAPPIST-1 c visits and the archival TRAPPIST-1 b visits, together with the marginal posterior
+medians and 16th–84th-percentile uncertainties for the four TRAPPIST-1 c epochs. N ( 𝜇, 𝜎) denotes a Gaussian prior and U (𝑎, 𝑏) a uniform prior. Gaussian
+priors on 𝑃, 𝑎/𝑅★ , and 𝑖 are from Agol et al. (2021) with symmetrized uncertainties. GP and noise posteriors are quoted as the derived amplitudes and timescales
+(the parameters are sampled in the log). For 𝑡0 and 𝑃, parentheses give the uncertainty in the last quoted digits. Epochs 3 and 4 were fitted jointly with the
+accompanying TRAPPIST-1 b transit (Section 2.4). Only the TRAPPIST-1 c parameters are listed here.
+Parameter
+
+Prior (TRAPPIST-1 c)
+
+Prior (TRAPPIST-1 b)
+
+Epoch 1
+
+Epoch 2
+
+Epoch 3
+
+Epoch 4
+
+𝑡0 (BJDTDB − 2450000)
+N (𝑡pred , 0.01)
+N (𝑡pred , 0.01)
+9772.420395(17) 10247.093950(18) 10256.781038(22) 10501.385327(14)
+𝑃 (d)
+N (2.421937, 0.000018) N (1.510826, 0.000006)
+2.421937(18)
+2.421937(18)
+2.421937(18)
+2.421937(18)
+𝑅p /𝑅★
+U (0.0344, 0.1344)
+U (0.0359, 0.1359)
+0.08581+0.00028
+0.08576+0.00035
+0.08521+0.00061
+0.08423+0.00036
+−0.00027
+−0.00070
+−0.00036
+−0.00036
+𝑎/𝑅★
+N (28.549, 0.171)
+N (20.843, 0.125)
+28.43+0.09
+28.41+0.09
+28.55+0.10
+28.42+0.07
+−0.10
+−0.11
+−0.12
+−0.10
+𝑖 (◦ )
+N (89.778, 0.118)
+N (89.728, 0.165)
+89.84+0.09
+89.84+0.09
+89.80+0.10
+89.84+0.09
+−0.08
+−0.08
+−0.08
+−0.08
+𝑒
+0 (fixed)
+0 (fixed)
+–
+–
+–
+–
+𝜔 (◦ )
+90 (fixed)
+90 (fixed)
+–
+–
+–
+–
+Shared within each visit
+
+𝑢1
+𝑢2
+𝑐0
+𝑐1 (d −1 )
+𝜎GP (ppm)
+𝜏GP (min)
+𝜎𝑤 (ppm)
+
+U (−3, 3)
+U (−3, 3)
+U (0.9, 1.1)
+U (−0.1, 0.1)
+ln 𝜎GP : U (−16, −5) [≈0.1–6700 ppm]
+ln ℓ (ln d): U (−7.5, −0.5) [≈48 s–14.6 h]
+ln 𝜎𝑤 : U (−15, −5) [≈0.3–6700 ppm]
+
+0.30 ± 0.05
+0.08 ± 0.08
+1.00039+0.00017
+−0.00035
+−0.0045+0.0024
+−0.0015
++323
+211 −98
++22
+51 −18
+10395+7
+−6
+
+0.17+0.05
+0.38 ± 0.08
+0.15 ± 0.03
+−0.06
+0.31+0.05
+0.30+0.09
+−0.03+0.11
+−0.09
+−0.11
+−0.05
++0.000094 1.000091+0.000099
+1.000359+0.000054
+1.000736
+−0.000081
+−0.000055
+−0.000095
++0.0009
++0.0007
+−0.00383+0.00052
+−0.0082
+−0.0005
+−0.0009
+−0.0008
+−0.00051
++31
++24
+92 −16
+159 −22
+128+48
+−30
++3.7
++4.0
++2.2
+10.9 −3.4
+6.1 −1.8
+22.7 −3.7
+9625+6
+10144+7
+8106+5
+−7
+−6
+−5
+
+Note. The archival TRAPPIST-1 b transits occur in visits that also contain a TRAPPIST-1 e transit. Those visits are fitted jointly for both planets with the same prior structure, with the TRAPPIST-1 b parameters
+used in this work.
+
+how the spectra differ from epoch to epoch, since it is this variability,
+and any component that does not vary, that determines what our
+contamination-correction strategy can achieve.
+3.1 Broadband variability
+The white-light transit depths, (𝑅p /𝑅★) 2 , are 7363 ± 47, 7355 ± 61,
+7260±111, and 7095±61 ppm for the four epochs (Table 3), against a
+weighted mean of 7287 ± 30 ppm, a peak-to-peak spread of 268 ppm
+with 𝜒𝜈2 = 4.6 for 𝜈 = 3 and an excess scatter of 110 ppm beyond
+the formal uncertainties. The depths are clearly not constant from
+epoch to epoch. What drives the variation is less clear. An evolving
+heterogeneous photosphere (Morris et al. 2018; Ducrot et al. 2018)
+is the natural candidate, but degeneracies between the depth and the
+freely fitted limb-darkening coefficients, the overlapping TRAPPIST1 b transit on 2024 July 9, residual systematics, or any combination
+of these could contribute. The broadband variation is therefore consistent with stellar contamination without being attributable to it with
+certainty. However, for the analysis that follows, this ambiguity does
+not matter, as the joint model of Section 4 fits a free depth offset Δ𝐶𝑣
+for each visit, so the atmospheric inference uses only the shape of
+each spectrum and not the absolute depth.
+3.2 Chromatic variability
+The chromatic differences are what matter, and they are evident by
+eye in Fig. 1. To quantify them we proceed in two steps. First, at each
+wavelength bin we take the inverse-variance-weighted mean of the
+four epochs’ depths, yielding a mean spectrum that contains everything common to all epochs (the planetary transit depth, persistent
+stellar features, and the instrument response). Subtracting it from
+each epoch, bin by bin, leaves only what differs between epochs.
+Second, for each epoch we average the resulting residual across the
+bins of a given wavelength range and subtract that single constant,
+so that the broadband depth offset of Section 3.1 is discarded. This is
+done within the blue (0.8–2 𝜇m) and red (2–5 𝜇m) ranges separately,
+so that each range is tested for a common shape on its own terms.
+The zero-mean residuals are compared with the formal uncertainties
+
+(Fig. 2; Table 3), both at the native 4-pixel binning (“fine”) and after
+re-binning to 0.2 𝜇m to isolate smooth structure (“coarse”). Bluewards of 2 𝜇m the four spectra are inconsistent with a common shape
+at the 𝜒𝜈2 = 6.2 (fine) and 18 (coarse) level, with smooth epochdependent structure of 140–630 ppm peak-to-peak against a noise
+expectation of ≈150 ppm. The two flare-affected epochs are the most
+discrepant, but even the nominally quiet 2022 July 11 visit carries
+360 ppm of structure. Redwards of 2 𝜇m the spectra are mutually
+consistent bin to bin (𝜒𝜈2 = 1.00, which incidentally demonstrates
+that the pipeline uncertainties are well calibrated), with only mild
+smooth structure (𝜒𝜈2 = 1.8 at 0.2 𝜇m resolution, with a peak-topeak close to the ≈250 ppm noise expectation). The red range is only
+weakly contaminated, though not negligibly. Our main analysis uses
+the full 0.8–5 𝜇m range, which keeps all of the band information,
+but as a check we also repeat it on the 2–5 𝜇m range alone, whose
+results agree with those from the full range and are summarized in
+Appendix G. We refer to that analysis where it is relevant, chiefly for
+the methane offset of Section 6.3.
+The blue-end structure is dominated by epoch-dependent slopes.
+Weighted linear fits over 0.8–2 𝜇m give +287 ± 73, −95 ± 57,
++364±62, and −699±58 ppm 𝜇m−1 , a range of 1060 ppm 𝜇m−1 with
+the two flare-affected epochs at its extremes (the values are windowdependent because the structures are curved, and over 0.8–1.5 𝜇m
+the range is 2360 ppm 𝜇m−1 ). As an order-of-magnitude scale, 10
+per cent of 2360 K spots on a 2560 K photosphere, treated as blackbodies, produce a slope of −139 ppm 𝜇m−1 over this window and 1
+per cent of 5000 K hot regions +931 ppm 𝜇m−1 . The observed range
+thus corresponds to per-cent-level changes in hot-region coverage or
+to unphysically large (≈80 per cent) changes in cool-spot coverage,
+and no single-component heterogeneity reproduces both the chromatic and the broadband variability at once. We draw no physical
+conclusion from this beyond the one that matters, which is that the
+contamination is large, epoch-dependent, and not reliably predictable
+from first principles.
+This is what shapes the rest of the paper. The contamination must
+be modelled, not ignored. Because it is smooth and structured in
+wavelength yet not predictable, it must be modelled flexibly and
+marginalized, which is what the framework of Section 4 does.
+MNRAS 000, 1–24 (2026)
+
+6
+
+A. D. Rathcke et al.
+
+H2 O
+
+H2 O
+
+Transit depth [ppm] (offset per epoch)
+
+11000
+
+2024-07-09
+10000
+
+2023-11-08
+
+9000
+
+2023-10-29
+8000
+
+2022-07-11
+weighted mean
+
+7000
+1
+
+2
+
+3
+
+4
+
+5
+
+Wavelength [ m]
+
+Figure 1. Transmission spectra of TRAPPIST-1 c from the four JWST/NIRSpec PRISM epochs (4-pixel bins, 0.8–5.0 𝜇m), offset vertically by 200 ppm per
+epoch for clarity and colour-coded by date, with the inverse-variance-weighted mean spectrum (black, plotted at its true depth). Grey bands mark the stellar H2 O
+features near 1.4 and 1.85 𝜇m. The dotted line marks 2.0 𝜇m, the boundary of the region where the contamination is strongest (Section 3). The 2023 November
+8 visit contains a flare during transit and the 2024 July 9 visit shows activity outside transit (Section 2.5).
+
+Table 3. Epoch-to-epoch variability metrics for the four TRAPPIST-1 c transmission spectra (4-pixel binning, 0.8–5.0 𝜇m). Depth: white-light transit depth.
+𝜒𝜈2 : residual of each epoch from the weighted-mean spectrum, per-visit offset removed within each range, relative to the formal uncertainties, at native binning
+(fine) and after re-binning to 0.2 𝜇m (coarse). p2p: peak-to-peak of the coarse residual. Slope: weighted linear fit over 0.8–2 𝜇m with the stellar water bands
+(1.33–1.50 and 1.80–1.95 𝜇m) masked. The joint row tests all four epochs against a common shape.
+Blue, 0.8–2 𝜇m
+
+Red, 2–5 𝜇m
+
+Slope 0.8–2 𝜇m
+
+p2p (ppm)
+
+𝜒𝜈2 fine / coarse
+
+p2p (ppm)
+
+(ppm 𝜇m−1 )
+
+Epoch
+
+Depth (ppm)
+
+𝜒𝜈2 fine / coarse
+
+2022-07-11
+2023-10-29
+2023-11-08
+2024-07-09
+
+7363 ± 47
+7355 ± 61
+7260 ± 111
+7095 ± 61
+
+3.4 / 9.1
+1.7 / 1.9
+8.5 / 26.3
+11.2 / 34.9
+
+360
+143
+626
+562
+
+0.96 / 1.31
+1.01 / 2.31
+1.28 / 2.17
+0.74 / 1.48
+
+261
+239
+308
+247
+
++287 ± 73
+−95 ± 57
++364 ± 62
+−699 ± 58
+
+Joint / mean
+
+7287 ± 30
+
+6.2 / 18.0
+
+–
+
+1.00 / 1.82
+
+–
+
+–
+
+MNRAS 000, 1–24 (2026)
+
+Residual [ppm]
+
+Residual [ppm]
+
+A calibrated contamination framework for TRAPPIST-1 c
+
+2022-07-11
+750 (a)
+
+2023-10-29
+(b)
+
+2023-11-08
+750 (c)
+
+2024-07-09
+(d)
+
+500
+250
+0
+250
+500
+750
+
+500
+250
+0
+250
+500
+750
+
+1
+
+2
+
+3
+
+4
+
+Wavelength [ m]
+
+5
+
+1
+
+2
+
+3
+
+4
+
+Wavelength [ m]
+
+7
+
+5
+
+Figure 2. Residuals√︁of each epoch from the weighted-mean spectrum, with one per-visit constant removed over the full 0.8–5.0 𝜇m range. Points are 4-pixel
+bins with error bars 𝜎 2 − 1/Σ𝑤. The thick line is the residual re-binned to 0.2 𝜇m. Shortward of 2 𝜇m the residuals show smooth, epoch-dependent structure
+of hundreds of ppm, while longward of 2 𝜇m they are close to the noise expectation. Table 3 removes the constant separately within the blue and red ranges, so
+its 𝜒𝜈2 values are not read directly off this figure.
+
+4 ATMOSPHERE DETECTION FRAMEWORKS
+Our goal is to determine whether a planetary atmospheric signal
+common to all epochs is present in the transmission spectra, in the
+presence of stellar contamination that varies from epoch to epoch
+and is correlated in wavelength. We cast this as a joint fit to all
+four transmission spectra. The planetary signal is represented by a
+template, a model transmission spectrum of an atmosphere made
+of a single molecule (CO2 , H2 O, or CH4 ), reduced to its shape by
+normalizing it to unit peak-to-trough amplitude (Section 4.2). The
+template is then scaled by a single amplitude, in ppm, that is shared
+by all epochs and fitted freely. This keeps the approach agnostic about
+how large a real feature would be, which depends on the temperature,
+surface pressure, mean molecular weight, and aerosol content of the
+atmosphere. We ask only whether a feature of that shape is present,
+at whatever amplitude, and translate amplitudes into atmospheric
+properties afterwards (Section 7.3). The contamination of each epoch
+
+is described, without any assumption about the stellar spectrum, by an
+independent GP in wavelength (Section 4.1). We call this approach
+GPTLS, for Gaussian-process treatment of the transit light source
+effect. For comparison, we fit the same data with two other models.
+The first, which we call the offset-only model (no GP), has no GP term
+at all, so the contamination is absorbed only by a per-visit depth offset
+and a per-visit noise term (Section 4.3), and the comparison isolates
+what the GP adds. The second is the more conventional approach of
+modelling the TLS effect explicitly with stellar model spectra for the
+photosphere and for cooler and hotter heterogeneities, with per-epoch
+covering fractions as free parameters, which we call the stellar-model
+approach (Section 4.4). Several earlier studies have found that the
+model spectra do not reproduce hosts as cool as TRAPPIST-1 at the
+required precision (Wakeford et al. 2019; Garcia et al. 2022; Lim
+et al. 2023; Rackham & de Wit 2024; Espinoza et al. 2025), and our
+results confirm that.
+MNRAS 000, 1–24 (2026)
+
+8
+
+A. D. Rathcke et al.
+
+Table 4. Per-visit GP hyperparameters from the GPTLS fit to the four
+TRAPPIST-1 c spectra over the full wavelength range, with no atmospheric
+signal component, given as posterior medians with 16th–84th-percentile
+ranges. Amplitudes and jitters are converted from the fitted log-depth units
+using 𝐷 ≈ 7300 ppm.
+Epoch
+2022-07-11
+2023-10-29
+2023-11-08
+2024-07-09
+
+𝑎𝑣 (ppm)
+
+ℓ𝑣 (𝜇m)
+
+𝑠𝑣 (ppm)
+
+172 (117–276)
+97 (65–167)
+273 (176–504)
+475 (333–671)
+
+1.1 (0.6–2.1)
+0.6 (0.4–1.3)
+0.9 (0.5–1.6)
+2.2 (1.5–2.7)
+
+17
+16
+24
+14
+
+Table 5. Model parameters and priors for the GPTLS fit (𝑁𝑣 visits, 17
+parameters for 𝑁𝑣 = 4 with per-visit length scales). U denotes a uniform
+prior. A single prior set is shared by all visits (including the flare-affected
+epochs), template species, and wavelength ranges.
+Parameter
+
+Description
+
+Prior
+
+𝐴sig (ppm)
+𝐶0 (ppm)
+Δ𝐶𝑣 (ppm)
+ln 𝑠𝑣
+ln 𝑎𝑣
+ln ℓ𝑣
+
+Signal amplitude (peak-to-trough)
+Baseline transit depth
+Per-visit depth offset
+Per-visit jitter (log)
+Per-visit GP amplitude (log)
+GP length scale (log; ℓ𝑣 in 𝜇m)
+
+U (−250, 600)
+U (6500, 8500)
+U (−500, 500)
+U (−7, −1)
+U (−8, −1.5)
+U (−1.2, 1.1)
+
+4.1 The Gaussian process contamination model
+For each visit 𝑣 we model the logarithm of the observed transit depth
+spectrum as
+true
+ln 𝐷 obs
+𝑣 (𝜆) = ln 𝐷 𝑣 (𝜆) + GP𝑣 (𝜆) + 𝜖 𝑣 (𝜆),
+
+(1)
+
+where the noiseless planetary spectrum is
+ˆ
+𝐷 true
+𝑣 (𝜆) = 𝐶0 + Δ𝐶𝑣 + 𝐴sig 𝑇 (𝜆).
+
+(2)
+
+Here 𝐶0 is a shared baseline transit depth, Δ𝐶𝑣 is a wavelengthindependent per-visit depth offset (with Δ𝐶0 ≡ 0 for the reference
+visit), absorbing the broadband variability of Section 3.1, 𝑇ˆ (𝜆) is
+a normalized atmospheric template (Section 4.2), and 𝐴sig is the
+atmospheric signal amplitude, the single parameter of interest, shared
+across all visits. The term GP𝑣 (𝜆) is an independent Gaussian process
+in wavelength for each visit, with a Matérn-3/2 covariance kernel,
+!
+!
+√
+√
+3 |𝜆𝑖 − 𝜆 𝑗 |
+3 |𝜆𝑖 − 𝜆 𝑗 |
+2
+exp −
+,
+(3)
+𝑘 𝑣 (𝜆𝑖 , 𝜆 𝑗 ) = 𝑎 𝑣 1 +
+ℓ𝑣
+ℓ𝑣
+parameterized by a per-visit amplitude 𝑎 𝑣 (= 𝑒 ln 𝑎𝑣 ) and length scale
+ℓ𝑣 , both sampled in the log. The Matérn-3/2 kernel is flexible enough
+to describe both the smooth chromatic slopes and the broad molecular features characteristic of TLS contamination, while remaining
+smooth on the scale of individual spectral bins. Finally, 𝜖 𝑣 denotes the
+observational noise, a diagonal Gaussian term combining the propagated formal per-bin uncertainties with a per-visit jitter, 𝑠 𝑣 = 𝑒 ln 𝑠𝑣 ,
+added in quadrature.
+The physical logic of this decomposition is that anything that
+varies between epochs and is correlated in wavelength is attributed
+to the star, while a signal that is static across epochs and matches
+the template shape is attributed to the planet (cf. Espinoza et al.
+2025). The critical caveat is that stellar contamination which persists
+across all epochs is indistinguishable from a planetary signal within
+any single system of this kind. We address it empirically with the
+TRAPPIST-1 b control sample in Section 5.
+Applied to the four TRAPPIST-1 c spectra, this model yields for
+each visit a GP amplitude, a length scale, and a jitter (Table 4). The
+fitted amplitudes of 97–475 ppm rank the epochs in the same order
+as the model-independent metrics of Section 3, with 2024 July 9 and
+2023 November 8 the most contaminated and 2023 October 29 the
+least. The length scales of 0.6–2.2 𝜇m match the smooth structures
+seen in Fig. 2, and the jitters of 14–24 ppm show that, once the
+correlated component is modelled, the formal per-bin uncertainties
+underestimate the remaining uncorrelated noise by only a few per
+cent.
+For four visits, the model of equation (1) has 17 free parameters:
+𝐴sig , 𝐶0 , three visit offsets Δ𝐶𝑣 , and per-visit jitters, GP amplitudes,
+and GP length scales (4 each). We also implement a reduced variant in
+which a single length scale ℓ is shared among visits (14 parameters for
+four visits), which we employ in the transit-scaling study of Section 8
+MNRAS 000, 1–24 (2026)
+
+where the parameter count would otherwise grow impractically with
+the number of visits. Priors on all parameters are listed in Table 5.
+4.2 Atmospheric templates and their normalization
+The template 𝑇ˆ (𝜆) is generated with the open-source radiative transfer code platon (Zhang et al. 2019, 2020) for a specified atmospheric composition, assuming an isothermal temperature profile at
+𝑇 = 500 K and a reference surface pressure of 1 bar, using the stellar parameters of Agol et al. (2021) and, since only the normalized
+shape enters, the mass and radius of TRAPPIST-1 b for both planets.
+The model spectrum is computed on a fine wavelength grid, interpolated to the data bins, median-subtracted, and normalized by its
+peak-to-trough amplitude,
+𝑇 (𝜆) − med [𝑇]
+𝑇ˆ (𝜆) =
+,
+max[𝑇] − min[𝑇]
+
+(4)
+
+so that 𝐴sig measures the peak-to-trough spectral contrast of the
+planetary signal in ppm. This convention is used for every amplitude
+in the paper, so it is worth being explicit about what it means. A signal
+of amplitude 𝐴sig is the template shape scaled so that the difference
+in transit depth between the highest and the lowest point of the
+model spectrum, across the whole 0.8–5 𝜇m range at the resolution
+of the data, equals 𝐴sig . It is not the depth of one band relative to
+a continuum, and not the amplitude of a sinusoid. Fig. 3 shows the
+CO2 template at 50, 100, and 200 ppm on the wavelength grid of the
+data, so that the reader can see what a signal of each size looks like
+against the spectra of Fig. 1. We consider three template compositions
+spanning the plausible secondary-atmosphere phenomenology. Pure
+CO2 (𝜇 = 44) has its strongest features (2.7, 4.3 𝜇m) in the red
+part of the bandpass, where stellar contamination is weakest. Pure
+H2 O (𝜇 = 18) has bands that overlap with the water absorption
+present in TRAPPIST-1’s own photosphere. Pure CH4 (𝜇 = 16),
+with bands at 1.7, 2.3, and 3.3 𝜇m, together with CO2 directly targets
+the compositions left unconstrained by the NIRISS data (Radica et al.
+2025), and its bands shortward of 2 𝜇m (0.9–1.7 𝜇m) fall in the region
+where stellar contamination is strongest. Like CO2 , methane has no
+significant absorption in the photosphere of an M8V star, whose
+carbon resides in CO at these temperatures, so the star is not expected
+to produce a persistent methane-like signal. Whether this expectation
+holds, both on the airless control planet and on TRAPPIST-1 c itself,
+is tested in Sections 6 and 5.
+4.3 Bayesian inference and model comparison
+For each dataset we fit four models. The first two are the GPTLS
+model of equation (1) with the atmospheric model included (“atmosphere+GP”) and with 𝐴sig = 0 (“flat+GP”). The other two are the
+corresponding pair without the GP term (“atmosphere” and “flat”),
+
+A calibrated contamination framework for TRAPPIST-1 c
+
+transit depth [ppm]
+
+150
+
+CO2 template (at data resolution)
+
+4.4 The stellar-model comparison approach
+
+200 ppm
+
+200 ppm
+100 ppm
+50 ppm
+
+As a physically motivated alternative to GPTLS, we implemented a
+joint-fit contamination model based on the TLS formalism of Rackham et al. (2018), in which the contamination is built from stellar
+model spectra, and we refer to it as the stellar-model approach. The
+observed spectrum of each visit is modelled as the true planetary
+spectrum multiplied by a per-visit contamination factor,
+"
+
+ # −1
+∑︁
+𝐹ℎ (𝜆)
+obs
+true
+𝐷 𝑣 (𝜆) = 𝐷 𝑣 (𝜆) 1 −
+𝑓 ℎ,𝑣 1 −
+,
+(6)
+𝐹phot (𝜆)
+ℎ
+
+100
+100 ppm
+
+50
+
+50 ppm
+
+0
+50
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength [ m]
+
+4.0
+
+4.5
+
+5.0
+
+Figure 3. What a peak-to-trough amplitude means. The pure-CO2 template
+of Section 4.2, on the wavelength grid of the data, scaled to 𝐴sig = 50, 100,
+and 200 ppm. In each case the amplitude is the difference in transit depth
+between the highest and the lowest point of the model spectrum over 0.8–
+5 𝜇m, marked by the vertical bars.
+
+in which the contamination is absorbed only by the visit offsets and
+jitters, which is the offset-only model. The offset-only pair quantifies the value added by the GP marginalization. We sample all
+posteriors and compute Bayesian evidences with the dynamic nested
+sampler dynesty (Speagle 2020), using 500 live points and a stopping criterion of Δ ln Zstop = 0.3 for the primary TRAPPIST-1 c fits
+(per-visit length scales), and 400 live points with Δ ln Zstop = 0.5
+for the control-sample and transit-scaling runs (shared length scale).
+The GP likelihood is evaluated with celerite2 (Foreman-Mackey
+et al. 2017; Foreman-Mackey 2018), whose O (𝑁) scaling for onedimensional inputs makes the ∼105 –106 likelihood evaluations per
+fit tractable.
+Our detection statistic is the Bayes factor between the atmosphere
+and flat variants of the same noise model,
+Δ ln Z = ln Zatm − ln Zflat ,
+
+9
+
+(5)
+
+and we quote detection thresholds at Δ ln Z = 3 and Δ ln Z = 5,
+which lie in the “moderate” (Δ ln Z > 2.5) and “strong” (Δ ln Z > 5)
+bands of the Jeffreys-type scale as tabulated by Trotta (2008). Because
+the evidence integral penalizes the prior volume of 𝐴sig , Δ ln Z stays
+near zero for signals below the sensitivity of the data (Section 8). This
+built-in Occam penalty is useful, suppressing spurious low-amplitude
+detections.
+Because Δ ln Z carries this prior-volume penalty, we report alongside it a second, posterior-based criterion that does not, the posterior
+significance 𝑧 ≡ 𝐴med /𝜎𝐴, where 𝐴med is the posterior median of
+𝐴sig and 𝜎𝐴 = (𝑞 84 − 𝑞 16 )/2 its 1𝜎 half-width. We quote thresholds
+at 𝑧 = 2 and 3. For both criteria we also report the false-positive rate,
+i.e. how often the threshold is crossed when no planetary signal is
+present. This is measured directly on the airless control sample of
+Section 5. The evidence criteria are the stricter of the two. Because
+Δ ln Z pays a penalty of ≈2–3 units for the prior volume of 𝐴sig , a
+detection at Δ ln Z > 5 requires a posterior significance of ≈4𝜎 and
+Δ ln Z > 3 requires ≈3.3𝜎 (Section 6.1). The two criteria therefore
+disagree for weak signals, which the posterior can resolve at 2–3𝜎
+while the evidence remains indifferent. This matters increasingly as
+transits accumulate and the posterior narrows (Section 8).
+
+where the sum runs over unocculted heterogeneity components ℎ
+with covering fractions 𝑓 ℎ,𝑣 , 𝐹ℎ their emergent spectra, and 𝐹phot
+that of the quiescent photosphere. We include two components, a
+cool spot component with fixed 𝑇spot = 2360 K and 𝑓spot,𝑣 ∈ [0, 0.6],
+and a hot flare component approximated as a 𝑇 = 5000 K black body
+with 𝑓flare,𝑣 ∈ [0, 0.2]. Photosphere and spot spectra are drawn from
+the SPHINX model grid (Iyer et al. 2023) at the stellar parameters
+of Agol et al. (2021), with 𝑇phot = 2560 K for the photosphere, close
+to their 𝑇eff = 2566 ± 26 K. The mean model, template treatment,
+sampling, and model-comparison machinery are otherwise identical
+to Section 4.3, so that GPTLS and the stellar-model approach differ
+only in how the contamination is described. Full details and per-visit
+results are given in Appendix B.
+
+4.5 Injection-recovery protocol
+The calibration engine used throughout Sections 6 to 8 is injectionrecovery on real data. We add a synthetic planetary signal of known
+size to the real spectra and see how well the framework recovers it.
+Given a set of observed transmission spectra, we (i) inject a synthetic
+inj
+signal 𝐴sig 𝑇ˆ (𝜆), identical in all visits, at a known amplitude, (ii) run
+the full four-model fitting suite of Section 4.3, (iii) record the recovered posterior on 𝐴sig and the Bayes factor Δ ln Z, and (iv) repeat
+over a grid of injected amplitudes. For TRAPPIST-1 c the grid spans
+0–500 ppm in steps of 50 ppm (11 amplitudes), for the TRAPPIST-1 b
+control sample we use a reduced grid of 0, 100, and 200 ppm, and for
+the transit-scaling study 0–200 ppm in steps of 50 ppm. Each grid is
+run separately for the three template compositions over the full 0.8–
+5.0 𝜇m range and, as a check, over the 2–5 𝜇m range (Appendix G).
+Because the injections are added to the real spectra, the recovered
+statistics automatically incorporate the true covariance structure of
+TRAPPIST-1’s contamination and of our reduction, rather than an
+assumed noise model. This is the sense in which the calibration is
+empirical.
+From each grid (the set of injected amplitudes for one template
+composition on one set of spectra) we derive five summary statistics.
+The first asks whether the framework returns the right amplitude
+on average. We take the difference between the recovered and the
+injected amplitude at every grid point and average it over the grid,
+and call the result the offset, 𝛽. Its meaning depends on the data. On
+a planet known to have no atmosphere, a non-zero offset means the
+star adds signal, and we call it a bias. On a planet that may have
+an atmosphere, the offset is simply the amplitude the framework
+returns with nothing injected, and only the comparison with an airless
+planet can say whether that amplitude is more likely to come from
+the star or from a planetary atmosphere. We therefore measure the
+bias on TRAPPIST-1 b (Section 5) and the offset on TRAPPIST-1 c
+(Section 6). The second asks whether the framework passes every
+injected ppm through, or instead loses a fixed fraction of whatever
+is injected to the contamination model. We fit a straight line to
+MNRAS 000, 1–24 (2026)
+
+recovered versus injected amplitude and record its slope, which we
+call the throughput, 𝛼. A slope of one means nothing is absorbed, so
+that recovered minus injected is the same constant at every amplitude,
+and a slope below one means part of every injected signal is attributed
+to the star. The third asks whether the quoted uncertainties are honest.
+The coverage is the fraction of injections for which the injected value
+lies inside the 68 per cent credible interval, which should be close
+to 68 per cent if the posterior width is right. The fourth asks how
+large a signal must be before it is called a detection. The detection
+thresholds are the injected amplitudes at which Δ ln Z first crosses 3
+and 5, and at which 𝑧 first crosses 2 and 3. The fifth applies only to
+ensembles of subsets, where the same injected amplitude is detected
+in some subsets and missed in others depending on which epochs
+they contain. The detection probability is the fraction of subsets in
+which a given amplitude yields Δ ln Z > 5, and the amplitude at
+which it reaches 90 per cent is the most useful sensitivity measure
+for planning a programme, because the crossing of the mean Δ ln Z
+hides this dependence on the epochs one happens to observe.
+
+Density
+
+A. D. Rathcke et al.
+0.0150
+0.0125
+0.0100
+0.0075
+0.0050
+0.0025
+0.0000
+
+Density
+
+10
+
+0.010
+
+5 CALIBRATION ON THE AIRLESS PLANET
+TRAPPIST-1 B
+
+MNRAS 000, 1–24 (2026)
+
+GPTLS: = +6, = 31
+no-GP: = +56, = 44
+
+T-1b null (GPTLS)
+T-1b null (no-GP)
+T-1c
+
+(b)
+
+H2 O
+
+GPTLS: = +55, = 35
+no-GP: = +16, = 39
+
+(c)
+
+CH4
+
+GPTLS: = 10, = 48
+no-GP: = +41, = 105
+
+0.008
+
+Density
+
+The per-epoch GPs remove the part of the contamination that changes
+from visit to visit. Whatever contamination is the same in all four
+epochs survives, and the model has no way of telling it apart from
+a planetary feature (Section 4.1). On a planet that may have an
+atmosphere, the amplitude the framework returns is therefore the
+sum of any planetary signal and this persistent stellar component,
+and the two cannot be separated from that planet’s data alone. This
+is the limitation that Espinoza et al. (2025) identify for their singleplanet analysis of TRAPPIST-1 e.
+We address it with TRAPPIST-1 b. It has no detectable atmosphere
+(Greene et al. 2023; Ducrot et al. 2025; Gillon et al. 2026; Lim
+et al. 2023), it orbits the same star, and 17 PRISM transits of it are
+available (Section 2.2). We draw 100 random sets of four TRAPPIST1 b transits (matching the four of TRAPPIST-1 c), fit each set exactly
+as we will fit TRAPPIST-1 c, and record the amplitude the framework
+reports. Because TRAPPIST-1 b has no atmosphere, every recovered
+amplitude is spurious, and the spread of these 100 values is the
+distribution of spurious signals that the star, the pipeline, and the
+framework together produce with four transits. We call it the null
+distribution, and it is the calibration that the science target cannot
+provide. Its mean is the bias of the framework for a given atmospheric
+model template, its width is the amount by which the result depends
+on which four epochs one happens to observe, and counting how often
+the airless subsets cross a detection threshold gives the false-positive
+rate of that criterion. We also fit every subset with the offset-only and
+stellar-model comparison models of Sections 4.3 and 4.4.
+Table 6 and Fig. 4 show the result, and four properties matter.
+First, for CO2 and methane the null distributions are centred on
+zero. The star produces no persistent CO2 - or methane-like signal,
+so for these molecules the framework is unbiased, and an amplitude
+recovered on another planet of the same star can be taken at face
+value. (The centre of each distribution is itself uncertain by about
+15 ppm, because the 100 subsets are drawn from only 17 epochs, see
+Appendix F. The CO2 and methane centres are consistent with zero
+at that level, whereas the water centre below is not.)
+Second, for water the null distribution is not centred on zero.
+The airless TRAPPIST-1 b yields a spurious water amplitude of
++55 ± 34 ppm. This is the transit light source effect at work. Both
+the photosphere of an M8V star and its cooler spots have deep water
+
+0.012
+0.010
+0.008
+0.006
+0.004
+0.002
+0.000
+
+(a)
+
+CO2
+
+0.006
+0.004
+0.002
+0.000
+
+100
+
+0
+
+100
+
+200
+
+Recovered Asig at 0 ppm [ppm]
+
+300
+
+Figure 4. Null distributions of the recovered amplitude at zero injection over
+100 random four-transit subsets of the 17 TRAPPIST-1 b transits, shown as
+kernel density estimates for GPTLS (grey) and the offset-only model (orange),
+one template per panel. The numbers in each panel are the mean and the
+standard deviation of the null distribution over the 100 subsets, that is, the
+spurious amplitude the star produces on average and how much it changes
+from one set of four epochs to another (Table 6). The red line and triangle
+mark the value recovered from the four TRAPPIST-1 c transits, which lies
+0.7𝜎 below the GPTLS null mean for CO2 ( 𝑝 = 0.72), 0.4𝜎 above for H2 O
+( 𝑝 = 0.33), and 1.2𝜎 above for CH4 ( 𝑝 = 0.13). The displaced centre of
+the H2 O panel is the stellar water floor. The displaced offset-only curve in the
+CO2 panel is the spurious CO2 signal that the model without a GP produces
+on an airless planet (Section 5).
+
+bands, but of different strength, so whenever the unocculted disc differs in spot coverage from the transit chord, the ratio of their spectra
+imprints water bands onto the transit depth. Because such heterogeneity is present in every epoch, some of it survives the per-epoch
+GPs and projects onto the water template. We call this the stellar
+water floor. It is a distribution rather than a fixed number. Its value
+depends on which epochs one happens to observe, so any water amplitude measured on another planet of this star is a single draw from
+the sum of the floor and whatever the planet contributes, and cannot
+be separated into the two parts. The width of the floor distribution is
+thus the irreducible systematic for any water measurement, and it is
+why 32 per cent of the airless subsets show a spurious water signal
+above 2𝜎 in the posterior (Table 6).
+Third, the widths of the null distributions, 30 to 50 ppm, are a direct
+measurement of how much the recovered amplitude changes from one
+
+A calibrated contamination framework for TRAPPIST-1 c
+
+11
+
+Table 6. The TRAPPIST-1 c amplitudes compared with the airless null, for GPTLS (bold) and the two comparison models. 𝐴c is the amplitude recovered on
+the four TRAPPIST-1 c transits with nothing injected. 𝜇b and 𝜎b are the mean and standard deviation of the amplitudes recovered, with the same model, on
+100 random four-transit subsets of the airless TRAPPIST-1 b: the null distribution. The offset of TRAPPIST-1 c from the null is given in units of the null scatter,
+( 𝐴c − 𝜇b )/𝜎b , and 𝑝 is the fraction of the 100 airless subsets on which the recovered amplitude was at least as large as TRAPPIST-1 c’s. The last three columns
+are the fraction of airless subsets that would have been called a detection on the posterior criterion (𝑧 > 2, 𝑧 > 3) and on the evidence criterion (Δ ln Z > 3), i.e.
+the false-positive rates. For the evidence criterion only subsets with a positive recovered amplitude are counted, since a negative absorption feature is unphysical;
+for GPTLS this changes nothing, whereas the stellar-model approach, whose CO2 and H2 O null distributions are displaced to negative amplitudes, would reach
+Δ ln Z > 3 in 14 and 24 per cent of subsets if either sign were counted. All rows use the full 0.8–5 𝜇m range except those marked 2–5 𝜇m, which repeat the
+analysis on the 2–5 𝜇m range alone (Appendix G); all amplitudes are peak-to-trough (Section 4.2). Each 𝜇b carries an additional ≈15 ppm uncertainty from the
+finite 17-epoch pool (Appendix F).
+Atmospheric
+
+Contamination
+
+TRAPPIST-1 c
+
+Airless TRAPPIST-1 b (100 subsets)
+
+model
+
+model
+
+𝐴c [ppm] 𝜇b [ppm]
+
+CO2
+CO2
+CO2
+H2 O
+H2 O
+H2 O
+CH4
+CH4
+CH4
+CH4 , 2–5 𝜇 m
+CH4 , 2–5 𝜇 m
+CH4 , 2–5 𝜇 m
+
+GPTLS
+offset-only
+stellar-model
+GPTLS
+offset-only
+stellar-model
+GPTLS
+offset-only
+stellar-model
+GPTLS
+offset-only
+stellar-model
+
+−15.5
+−9.0
+−196.2
++70.1
++30.6
+−169.7
++46.9
++90.2
++63.0
++11.7
++57.6
++116.0
+
++6.1
++56.2
+−53.0
++55.4
++15.8
+−69.0
+−9.5
++40.7
++24.6
++3.8
+−0.5
++99.1
+
+set of four epochs to another. Once a small correction for the overlap
+between subsets is applied (two random sets of four out of 17 epochs
+share, on average, about a quarter of their epochs, which makes the
+spread look slightly smaller than it would be for independent sets,
+see Appendix C), this spread agrees with the posterior width the fits
+themselves report to within about 20 per cent (36 against 41 ppm
+for CO2 ). The framework’s error bars are therefore honest, and if
+anything slightly conservative. On data without contamination the
+posterior width is 25 ppm (Appendix F), so the widening on the real
+data is the price of allowing for GP realizations that could mimic the
+template. It is paid in the width of the uncertainty, not in a bias.
+Fourth, the null test shows how the comparison models behave
+when there is no atmospheric signal to find. The offset-only model
+returns a spurious CO2 amplitude of +56 ± 44 ppm on the airless
+TRAPPIST-1 b, and its methane null is unusable, with a width of
+more than 100 ppm. On the same airless subsets it exceeds 𝑧 = 2 in 33
+per cent of cases for CO2 and 29 per cent for methane, and Δ ln Z = 3
+in 6 and 19 per cent, against 0 to 1 per cent for GPTLS (Table 6).
+The stellar-model approach returns null distributions displaced by
+25 to 70 ppm, in a direction that depends on the template (Table 6;
+Appendix B). What these failures mean for calibration on the science
+target is discussed in Section 6.4.
+The 17 PRISM TRAPPIST-1 b archive can also be used to measure detection thresholds, and Section 8 does so with the same approach. Random sets of transits are drawn from the 17 archival ones,
+now with an increasing number of transits per set, synthetic signals are injected into each set, and the amplitude at which they
+become detectable is recorded. For sets of four transits, matching
+the TRAPPIST-1 c dataset, a CO2 feature needs 112 ppm to reach
+Δ ln Z > 3 and 135 ppm to reach Δ ln Z > 5. These are the thresholds a typical set of four epochs of this star affords, and the reference
+against which the four TRAPPIST-1 c epochs are judged next.
+
+6 RESPONSE TO INJECTED SIGNALS ON TRAPPIST-1 C
+Section 5 established what the framework returns when there is no
+atmosphere. Before comparing TRAPPIST-1 c with that null, we
+check on the four TRAPPIST-1 c epochs themselves that the frame-
+
+TRAPPIST-1 c against null
+
+𝑝 𝑧>2 𝑧>3
+
+𝜎b [ppm] Offset [ 𝜎b ]
+31.2
+43.9
+34.9
+34.4
+39.1
+49.6
+47.4
+104.3
+48.7
+57.3
+49.8
+59.1
+
+−0.69
+−1.48
+−4.10
++0.43
++0.38
+−2.03
++1.19
++0.47
++0.79
++0.14
++1.17
++0.29
+
+False-positive rate on TRAPPIST-1 b
+
+0.72
+0.93
+1.00
+0.33
+0.36
+0.98
+0.13
+0.28
+0.25
+0.40
+0.14
+0.40
+
+0.00
+0.33
+0.00
+0.32
+0.06
+0.00
+0.01
+0.29
+0.16
+0.05
+0.08
+0.59
+
+0.00
+0.07
+0.00
+0.04
+0.00
+0.00
+0.00
+0.20
+0.02
+0.02
+0.00
+0.32
+
+Δ ln Z > 3
+0.00
+0.06
+0.00
+0.02
+0.00
+0.00
+0.00
+0.19
+0.01
+0.01
+0.00
+0.28
+
+work responds to a real signal as it should. We inject each of the
+three templates of Section 4.2 (pure CO2 , pure H2 O, and pure CH4 )
+at amplitudes from 0 to 500 ppm, fit each injected data set with
+GPTLS and, for comparison, with the offset-only and stellar-model
+approaches, and measure the throughput, the coverage, and the detection thresholds defined in Section 4.5. The same grids restricted
+to 2–5 𝜇m are summarized in Appendix G. The offset of each grid,
+the amplitude the framework returns on TRAPPIST-1 c with nothing
+injected, is stated here but interpreted only in Section 7, where it
+is compared with the null distribution. Figure 5 illustrates a single
+injection-recovery experiment, and Figs 6 and 7 and Table 7 summarize all the grids.
+6.1 Carbon dioxide
+For the pure CO2 template the framework behaves as one would
+hope. The recovered amplitude rises one-for-one with the injected
+amplitude (Fig. 6), so the GP does not absorb any of the planetary
+signal, and the quoted uncertainties are honest, if anything slightly
+conservative, since the injected value lies inside the 68 per cent credible interval in every experiment. With these four transits, a CO2
+feature needs a peak-to-trough amplitude of about 150 ppm to reach
+moderate evidence (Δ ln Z > 3) and about 170 ppm to reach strong
+evidence (Δ ln Z > 5). On the posterior criterion a 3𝜎 detection
+requires 135 ppm, so the evidence criteria are stricter, corresponding
+to roughly 3.3𝜎 and 4𝜎, as expected from the Occam penalty of Section 4.3. These thresholds are higher than the 112 and 135 ppm of a
+typical four-epoch set from the TRAPPIST-1 b archive (Section 5),
+likely because two of the TRAPPIST-1 c epochs are flare-affected.
+We can put a number on what the contamination costs. For each
+of the four epochs, we build a synthetic transmission spectrum that
+keeps the observed wavelength grid and error bars but replaces the
+depths with a constant plus Gaussian noise drawn from those error bars, so that it contains white noise and nothing else, and then
+repeat the injections on these synthetic spectra (Appendix F). On
+them, the strong-detection threshold is 96 ppm and the posterior
+width 25 ppm, against 171 and 41 ppm on the real spectra. The contamination therefore costs these particular epochs a factor of 1.8 in
+sensitivity, against about 1.2 for typical epochs of the archive. The
+MNRAS 000, 1–24 (2026)
+
+A. D. Rathcke et al.
+
+Transit depth [ppm]
+
+12
+
+8000
+
+2022-07-11
+2023-10-29
+2023-11-08
+
+(a)
+
+2024-07-09
+full fit (GP + atmo)
+
+7500
+7000
+
+Transit depth [ppm]
+
+6500
+
+8000
+
+(b)
+
+GP-corrected data (4 epochs)
+recovered model (187 ppm)
+injected model (200 ppm)
+
+7500
+7000
+6500
+1
+
+Posterior density
+
+0.010
+0.008
+
+2
+
+3
+Wavelength [ m]
+
+4
+
+5
+
+(c)
+
+injected 200 ppm
+median 187 ppm
+
+0.006
+0.004
+0.002
+0.000
+
+50
+
+100
+
+150
+
+200
+Asig [ppm]
+
+250
+
+300
+
+350
+
+Figure 5. Anatomy of one injection-recovery experiment. The same 200 ppm pure CO2 template is injected into all four TRAPPIST-1 c epochs and fitted jointly,
+with a shared amplitude and baseline and a GP and depth offset per visit. (a) The four injected spectra, colour-coded by epoch as in Fig. 1, each with its full
+fitted model (thin solid line). (b) The same four spectra after subtracting each epoch’s own GP and depth offset, so that they collapse onto the shared model; the
+recovered atmospheric model (black) and the injected one (teal dashed) nearly coincide, because the recovery is unbiased for CO2 . (c) The posterior on 𝐴sig ,
+with the injected value and the posterior median (≈187 ppm) marked.
+
+offset of the CO2 grid is −13 ppm, close to the null mean of +6 ppm
+measured on TRAPPIST-1 b and small compared with the posterior
+width. Its interpretation follows in Section 7.1.
+
+6.2 Water
+For water the response is also one-for-one, but the whole line is
+shifted. The offset is +72 ppm, so whatever amplitude we inject, the fit
+returns about 72 ppm more. This is the stellar water floor of Section 5
+seen on TRAPPIST-1 c. The airless TRAPPIST-1 b returns +55 ±
+34 ppm, and TRAPPIST-1 c returns +70 ppm with nothing injected,
+a value consistent with a draw from that distribution. Because the
+floor is about twice the posterior width, the credible intervals never
+MNRAS 000, 1–24 (2026)
+
+contain the injected value (a coverage of 0 per cent). The intervals
+are honest about the planetary amplitude plus the floor, not about the
+planetary amplitude alone.
+The floor also makes the water detection thresholds misleading.
+Any injected water signal is added on top of the stellar water that is
+already in the spectra, so the fit responds to the sum of the two. The evidence crosses Δ ln Z = 3 for an injected amplitude of only 37 ppm,
+and the fit to the real TRAPPIST-1 c data with nothing injected already registers at 2𝜎 in the posterior. The stellar water thus lowers
+the thresholds, but for the wrong reason, since most of the signal that
+crosses them comes from the star, not from the planet. These thresholds, marked with a dagger in Table 7, are therefore not a measure of
+the sensitivity to planetary water. That sensitivity is best judged from
+
+A calibrated contamination framework for TRAPPIST-1 c
+
+13
+
+Table 7. Injection-recovery performance of GPTLS (bold) and of the two comparison models on the four TRAPPIST-1 c transits. All rows use the full 0.8–5 𝜇m
+range except those marked 2–5 𝜇m, which repeat the analysis on the 2–5 𝜇m range alone (Appendix G); all amplitudes are peak-to-trough (Section 4.2). Offset 𝛽:
+mean of recovered minus injected amplitude across the injection grid, which for unit throughput equals the amplitude returned with nothing injected. Throughput
+𝛼: slope of recovered against injected amplitude. 𝜎 𝐴 : mean 1𝜎 posterior half-width. Coverage: fraction of injections with the injected value inside the 68 per
+cent credible interval. Thresholds: injected amplitude at which the Bayes factor crosses Δ ln Z = 3 and 5, and at which the posterior significance crosses 𝑧 = 3.
+FP: number of zero-injection runs with Δ ln Z > 3. † Offset-assisted: a positive offset pushes the criterion over the line early, so these entries are not sensitivities
+(Section 6.2); 0† : the criterion is already exceeded with nothing injected. “–”: no crossing within the grid. The last three rows are the same experiment on
+white-noise spectra with the real error bars but no contamination (Appendix F).
+Atmospheric
+model
+
+model
+
+CO2
+CO2
+CO2
+H2 O
+H2 O
+H2 O
+CH4
+CH4
+CH4
+CH4 , 2–5 𝜇 m
+CH4 , 2–5 𝜇 m
+CH4 , 2–5 𝜇 m
+
+GPTLS
+offset-only
+stellar-model
+GPTLS
+offset-only
+stellar-model
+GPTLS
+offset-only
+stellar-model
+GPTLS
+offset-only
+stellar-model
+
+Recovery
+
+𝛽 [ppm]
+
+𝛼
+
+−13
+−8
+−204
++72
++30
+−178
++46
++88
++57
++14
++57
++114
+
+1.01
+1.00
+0.97
+1.00
+1.00
+0.96
+0.99
+0.97
+0.97
+1.00
+0.99
+0.97
+
+Detection threshold [ppm]
+
+𝜎 𝐴 [ppm] Coverage Δ ln Z > 3 / > 5 𝑧 > 3 FP
+100%
+100%
+0%
+0%
+100%
+0%
+73%
+0%
+0%
+100%
+0%
+0%
+
+146 / 171
+134 / 157
+282 / 299
+37 / 58†
+106 / 129
+272 / 291
+100 / 124†
+64 / 92†
+30 / 51†
+131 / 156
+56 / 76†
+0† / 6†
+
+135
+124
+281
+30†
+92
+269
+95†
+58†
+22†
+116
+49†
+
+0†
+
+0
+0
+1
+0
+0
+1
+0
+0
+0
+0
+0
+1
+
+White-noise spectra, same error bars, no contamination (Appendix F)
+CO2
+GPTLS
+−7 1.00
+25
+100%
+H2 O
+GPTLS
++9 1.00
+25
+100%
+CH4
+GPTLS
++8 1.00
+28
+100%
+
+79 / 96
+74 / 94
+84 / 102
+
+79
+65
+77
+
+0
+0
+0
+
+CO2
+
+unbiased
+
+H2 O
+
+41
+39
+25
+33
+40
+30
+47
+48
+28
+45
+34
+31
+
+102
+
+CH4
+
+100
+
+101
+
+50
+
+100
+
+lnZ
+
+Recovered injected [ppm]
+
+150
+
+Contamination
+
+0
+
+lnZ = 5
+lnZ = 3
+
+0
+
+50
+100
+
+CO2
+H2 O
+CH4
+
+100
+
+0
+
+100
+
+200
+
+300
+
+Injected amplitude [ppm]
+
+400
+
+500
+
+Figure 6. Recovery bias for pure CO2 , H2 O, and CH4 injections into the four
+TRAPPIST-1 c epochs (GPTLS), shown as recovered minus injected amplitude versus injected amplitude, with the three templates offset slightly in the
+horizontal direction for legibility. Error bars span the 16th–84th posterior
+percentiles. The dashed line marks an unbiased recovery. CO2 is recovered
+without bias, whereas H2 O and CH4 sit at a constant positive offset (Sections 6.2 and 6.3; Table 7).
+
+the same data without contamination (Appendix F), which gives a
+strong-detection threshold of 94 ppm. The practical consequence is
+that a claimed water detection on a TRAPPIST-1 planet from transmission spectroscopy carries a systematic uncertainty of several tens
+of ppm unless the stellar floor is measured independently.
+
+6.3 Methane
+Methane ought to be an easy molecule. It has bands across the whole
+bandpass (near 0.9, 1.15, 1.4, 1.7, 2.3, and 3.3 𝜇m), the star has none,
+and the airless planet accordingly shows no methane floor (Section 5).
+Yet on TRAPPIST-1 c the response, again one-for-one, is shifted by
+
+0
+
+100
+
+200
+
+300
+
+Injected amplitude [ppm]
+
+400
+
+500
+
+Figure 7. Detection significance Δ ln Z versus injected amplitude for the three
+templates (GPTLS, four TRAPPIST-1 c epochs). The vertical axis is linear
+below Δ ln Z = 1 and logarithmic above. Horizontal lines mark Δ ln Z = 3
+and 5. The H2 O and CH4 crossings are offset-assisted (Sections 6.2 and 6.3).
+
+a constant +46 ppm, about one posterior width, and the coverage
+drops to 73 per cent (Table 7). Since TRAPPIST-1 b shows nothing
+of the kind, this offset is not a property of the star but of these four
+epochs. The reason is where methane’s bands lie. Carbon dioxide’s
+strongest bands sit at 2.7 and 4.3 𝜇m, in the weakly contaminated
+part of the spectrum, whereas several of methane’s bands, spanning
+many spectral bins, sit shortward of 2 𝜇m, where the contamination
+is strongest and changes most from epoch to epoch (Section 3).
+Whatever epoch-specific structure the four TRAPPIST-1 c epochs
+happen to share there projects onto the template as if it were a signal.
+Two checks support this reading. Restricting the fit to 2–5 𝜇m, which
+removes the blue bands but keeps the 2.3 and 3.3 𝜇m ones, removes
+the offset entirely (offset +14 ppm and full coverage, Appendix G),
+and on data without contamination methane is recovered as cleanly as
+CO2 (Appendix F). Whether the offset could nonetheless be planetary
+MNRAS 000, 1–24 (2026)
+
+14
+
+A. D. Rathcke et al.
+
+is assessed against the null distribution in Section 7. The methane
+thresholds (100 and 124 ppm) are correspondingly marked as offsetassisted in Table 7, and the sensitivity to a planetary signal is best
+judged from the contamination-free data, 102 ppm at Δ ln Z > 5.
+6.4 The comparison models
+The two comparison models teach different lessons. The offset-only
+model, in which the contamination is absorbed only by the pervisit offsets and jitters, fails visibly for methane, where its offset is
+almost 90 ppm and its credible intervals never contain the injected
+value, and its modest offset for water (+30 ppm) is an accidental
+cancellation between absorbed signal and the stellar floor (Table 7).
+For CO2 , however, it passes every test on TRAPPIST-1 c. Its response
+is one-for-one, its offset is −8 ppm, its coverage is complete, and its
+thresholds are even slightly lower than those of GPTLS. Judged from
+TRAPPIST-1 c alone, one would conclude that the GP is unnecessary
+for CO2 . Section 5 has already shown that this conclusion is wrong.
+On the airless planet, the same model returns a CO2 signal of +56 ±
+44 ppm that is not there. This is the central methodological lesson of
+the paper. Injecting a signal tests how a model responds to an added
+feature, not whether the model already contains a false one, so a
+persistent floor is invisible to any calibration performed on the science
+target. Only a planet known to be airless can reveal it. Conversely,
+on data without contamination GPTLS and the offset-only model
+perform identically (Appendix F), i.e., the GP costs nothing when
+there is nothing for it to do.
+The stellar-model approach fails for all three templates. Its offsets are −204 ppm for CO2 , −178 ppm for water, and +57 ppm for
+methane, a sign that depends on the template. It absorbs up to 4 per
+cent of the injected signal, its credible intervals never contain the injected value, and it reports spurious detections with nothing injected
+for CO2 and water (Table 7). With only two fixed-temperature components, the model can reproduce the observed contamination only
+by pushing the covering fractions to values whose side effects at other
+wavelengths project onto whichever template is being fitted. This is
+the quantitative counterpart of a finding made repeatedly in the literature (Wakeford et al. 2019; Garcia et al. 2022; Lim et al. 2023;
+Iyer et al. 2023; Rackham & de Wit 2024; Espinoza et al. 2025),
+that current model spectra of ultracool photospheres are not accurate
+enough for this purpose. The full stellar-model results, including its
+own null test, are given in Appendix B.
+
+7 APPLICATION TO TRAPPIST-1 C
+With the null distribution measured on TRAPPIST-1 b (Section 5)
+and the response on the four TRAPPIST-1 c epochs checked (Section 6), the framework is calibrated, and we now apply it to
+TRAPPIST-1 c itself.
+7.1 No evidence for an atmospheric signal
+For all three templates the fit to the real TRAPPIST-1 c data prefers
+no signal. The evidence is negative in every case (Δ ln Z = −2.5,
+−0.1, and −0.9 for CO2 , water, and methane), and the recovered amplitudes are consistent with what the airless TRAPPIST-1 b produces
+(Table 6). TRAPPIST-1 c lies 0.7𝜎 below the null mean for CO2 ,
+0.4𝜎 above for water, and 1.2𝜎 above for methane, and in each case
+a substantial fraction of the airless subsets returns a larger value (72,
+33, and 13 per cent).
+Methane, at 1.2𝜎, deserves a closer look. Two facts argue against
+MNRAS 000, 1–24 (2026)
+
+Table 8. 95 per cent upper limits (ppm) on the peak-to-trough amplitude of
+planetary template-shaped signals in TRAPPIST-1 c’s transmission spectrum,
+with the physical prior 𝐴p ≥ 0. The three columns use progressively more
+of the TRAPPIST-1 b null distribution: none (statistical-only), its scatter but
+not its mean (floor-scatter), and both (floor-marginalized), as described in
+Section 7.2. The headline value for each molecule is in bold. Without the
+positivity prior the statistical-only (floor-marginalized) values are 50, 127,
+and 129 (65, 98, and 167) ppm for the three rows in order. The corresponding
+values for the 2–5 𝜇m range are given in Appendix G.
+Template
+
+Stat.-only
+
+Scatter
+
+Marg.
+
+CO2 full
+H2 O full
+CH4 full
+CH4 red
+
+70
+127
+133
+97
+
+93
+155
+165
+141
+
+90
+108
+173
+138
+
+a planetary origin. Repeating the fit on the 2–5 𝜇m range alone,
+which keeps the strongest methane bands but excludes the most contaminated wavelengths, shows no excess (Appendix G). If the offset
+were planetary methane, the range containing its strongest bands
+should show it at least as clearly. And the airless TRAPPIST-1 b
+shows no methane floor, so the offset is something specific to the
+four TRAPPIST-1 c epochs rather than a persistent feature of the star
+(Section 6.3). We therefore make no claim of a detection, while noting
+that a methane-shaped signal of a few tens of ppm cannot be excluded
+by these data. For water, the +70 ppm returned on TRAPPIST-1 c is
+consistent with a single draw from the stellar floor distribution, and
+any planetary contribution can only be bounded, which we do next.
+
+7.2 Upper limits on the amplitude of planetary features
+Turning the posteriors into upper limits on a planetary feature takes
+two steps. The first is a physical constraint. The fit is allowed to return
+negative amplitudes, because the calibration has to be able to measure an offset of either sign, but a planetary absorption feature cannot
+be negative. When we convert a posterior into a limit on the planetary
+amplitude 𝐴p , we therefore discard the negative part of the distribution and read off the 95th percentile of what remains. This matters
+when the posterior median is negative, as it is for CO2 . Without the
+truncation the limit would be tighter than the data justify. The second
+step involves a choice, namely how much of the TRAPPIST-1 b null
+distribution to use. Applying it to TRAPPIST-1 c assumes that the
+four TRAPPIST-1 c epochs are draws from the same distribution as
+random sets of four TRAPPIST-1 b epochs (Section 9.3), and we do
+not want the headline number to rest entirely on that assumption.
+We therefore give three limits of increasing assumption (Table 8), all
+computed numerically from the posterior samples of the amplitude
+from the TRAPPIST-1 c fit and the 100 null values from TRAPPIST1 b, with no Gaussian shapes assumed. The statistical-only limit uses
+the TRAPPIST-1 c posterior samples as they are. The floor-scatter
+limit subtracts from each sample a value drawn from the TRAPPIST1 b null distribution with its mean removed, so it allows for the star
+adding a signal of either sign without assuming what its mean is.
+The floor-marginalized limit subtracts a value drawn from the null
+distribution as measured, mean included. In each case the negative
+results are discarded and the 95th percentile of the rest is the limit.
+Because the 100 null values come from only 17 distinct epochs, the
+null mean is itself uncertain by about 15 ppm (Appendix F), and this
+is included as an additional random shift wherever the mean enters.
+Which limit is the headline depends on the molecule. For CO2
+and methane the null means on TRAPPIST-1 b are consistent with
+zero, so subtracting the floor shifts the posterior little and mainly
+
+A calibrated contamination framework for TRAPPIST-1 c
+widens it by the epoch-to-epoch scatter, and the floor-marginalized
+values are the headline, 𝐴p < 90 ppm for CO2 and < 173 ppm for
+methane. In words, a planetary CO2 feature larger than 90 ppm from
+peak to trough is ruled out at 95 per cent confidence, and likewise
+a methane feature larger than 173 ppm. The methane limit is the
+weakest of the three because it inherits the offset discussed above.
+For water the headline is the statistical-only limit, 𝐴p < 127 ppm,
+for the following reason. The amplitude measured on TRAPPIST1 c, +70 ppm, is the sum of a stellar part and a planetary part, and
+the one thing TRAPPIST-1 b establishes beyond doubt is that the
+stellar part is positive. The airless planet returns a water-like signal
+of +55 ± 34 ppm, above zero in 95 per cent of the subsets. The
+planetary part therefore cannot be larger than what is measured, and
+the 95th percentile of the measured amplitude, 127 ppm, is a valid
+upper limit on the planet that needs no assumption about how large
+the stellar part is. Subtracting the TRAPPIST-1 b floor gives a tighter
+value, 108 ppm, but that assumes the stellar part on the TRAPPIST1 c epochs is the same as on random TRAPPIST-1 b epochs, so we
+quote it as a refinement rather than as the headline. These amplitude
+limits are the result of this paper.
+7.3 What the amplitude limits mean for atmospheres
+Up to this point we have worked in amplitudes only. That was deliberate. An amplitude makes no assumption about which atmosphere, at
+what temperature, surface pressure, or composition, would produce
+a feature of a given size, and it is the quantity our calibration actually
+controls. Translating it into statements about atmospheres requires
+models, and models carry assumptions that the data do not test. In
+this section we make that translation, cautiously, and say where the
+caveats lie.
+The link between the two is the amplitude the fit would return
+for a real atmosphere. The fit can only scale the fixed template up
+or down, so for a model spectrum of a different shape it returns the
+amplitude at which the template best matches that spectrum, with
+each wavelength bin counted in proportion to how precisely the real
+TRAPPIST-1 c data measure it (a weighted least-squares fit, ignoring
+the GP). We call this the equivalent amplitude. It is not the same as the
+peak-to-trough height of the model spectrum itself. It can be smaller
+or larger, depending on how the shape of the model differs from that
+of the template in the bins that carry most of the weight. We compute
+it from platon model spectra of clear, isothermal atmospheres with
+a solid surface at the equilibrium temperature of 342 K (Gillon et al.
+2017), and check below how the numbers move at 300 and 500 K.
+Which surface pressures to compare at is not a free choice. For
+a planet with a solid surface, the amplitude is zero as long as the
+atmosphere is too thin to be opaque at any wavelength. It becomes
+non-zero once the centres of the strongest bands are opaque, and
+from there it grows only with the logarithm of the surface pressure, because each additional scale height of atmosphere raises the
+opaque level by the same height. It stops growing once the wavelengths between the bands are opaque as well, and beyond that point
+transmission spectroscopy cannot tell how much more atmosphere
+lies below. For the atmospheres in Table 9, a factor of ten in surface
+pressure, from 0.1 to 1 bar, changes the equivalent amplitude by only
+42 to 67 ppm, and a change of 20 ppm in a limit moves the pressure
+at which a model crosses it by a factor of two to three. An amplitude
+therefore constrains the presence of a thick atmosphere well and its
+surface pressure hardly at all, and inverting a limit into an excluded
+pressure would mean reading a nearly flat curve backwards. We do
+not do that. Instead we compare our limits with the amplitudes that
+four representative atmospheres would produce at two surface pres-
+
+15
+
+Table 9. Equivalent amplitudes of the four representative clear, isothermal
+atmospheres of Fig. 8 on TRAPPIST-1 c at surface pressures of 0.1 and
+1 bar and the equilibrium temperature of 342 K. The equivalent amplitude is
+what the amplitude fit would return for that atmosphere (Section 7.3). The
+equivalent amplitude is to be compared with the 95 per cent limits of Table 8
+(CO2 90 ppm, CH4 173 ppm, H2 O 127 ppm) and, for CO2 , with the fourtransit strong-detection threshold of 171 ppm. The last two columns give the
+outcome of that comparison, for 0.1 and 1 bar respectively. The detectability
+comparison is made only for CO2 , because the Δ ln Z > 5 thresholds for water
+and methane on the TRAPPIST-1 c epochs are offset-assisted (Sections 6.2
+and 6.3) and do not measure the sensitivity to a planetary signal. The CO2
+rows are the robust ones, since the methane limit is offset-assisted and the
+water limit rests on the sign of the stellar floor (Section 7.2).
+𝐴equiv [ppm]
+
+Above limit
+
+Detectable
+
+Composition
+
+0.1 bar
+
+1 bar
+
+0.1 / 1 bar
+
+0.1 / 1 bar
+
+Pure CO2
+N2 + 1% CO2
+N2 + 1% CH4
+N2 + 1% H2 O
+
+103
+87
+179
+74
+
+145
+154
+232
+137
+
+yes / yes
+no / yes
+yes / yes
+no / yes
+
+no / no
+no / no
+–
+–
+
+sures, 0.1 and 1 bar (Fig. 8; Table 9): pure CO2 , and N2 -dominated
+atmospheres with 1 per cent of CO2 , of CH4 , or of H2 O. These are
+pressures at which the models are on solid ground. What happens
+below 0.1 bar, where the model spectra consist of narrow line cores
+and the projection onto a 1-bar template is stretched furthest, is left
+to dedicated modelling work.
+The comparison supports the following statements, which we regard as weak constraints rather than measurements. A pure CO2
+atmosphere would produce 145 ppm at 1 bar and 103 ppm at 0.1 bar,
+both above our 95 per cent limit of 90 ppm, so clear pure-CO2 atmospheres of 0.1 bar or more are disfavoured. An N2 atmosphere with
+1 per cent CO2 would produce 154 ppm at 1 bar, above the limit,
+and 87 ppm at 0.1 bar, just below it. Neither atmosphere reaches the
+strong-detection threshold of 171 ppm at either pressure, so four transits could disfavour them but could not have detected them, which
+is the difference between exclusion, set by the 95 per cent limit, and
+detectability, set by the Δ ln Z > 5 threshold. For methane, the limit
+of 173 ppm inherits the epoch-specific offset and is therefore conservative. An N2 atmosphere with 1 per cent CH4 would produce 232
+and 179 ppm at 1 and 0.1 bar, both above it. For water, N2 with 1 per
+cent water would produce 137 ppm at 1 bar, above the 127 ppm limit,
+and 74 ppm at 0.1 bar, below it. This is the least robust of the statements, because the water limit rests on the sign of the stellar floor.
+All of these numbers assume the equilibrium temperature. At 300 K
+every amplitude in Table 9 is 13 to 21 per cent smaller and three of
+the comparisons change sign: pure CO2 at 0.1 bar drops to 82 ppm
+and N2 with 1 per cent CH4 at 0.1 bar to 143 ppm, both below their
+limits, so those two statements then hold only from 1 bar, and N2 with
+1 per cent water at 1 bar drops to 119 ppm, below the water limit.
+At 500 K every amplitude is 1.5 to 2 times larger, and the two CO2
+atmospheres at 1 bar would then have exceeded the strong-detection
+threshold.
+Thermal emission constrains TRAPPIST-1 c from the other end.
+The 15 𝜇m eclipse of Zieba et al. (2023) and the 15 𝜇m phase curves
+of Gillon et al. (2026) disfavour thick CO2 atmospheres through
+the heat they would carry to the nightside and the CO2 absorption
+at 15 𝜇m, and the phase curves leave either an airless surface or a
+tenuous, greenhouse-poor O2 -dominated atmosphere. Transmission
+rules out thick CO2 atmospheres through the size of the 4.3 𝜇m
+feature they would produce. Together the two leave four kinds of
+scenario: no atmosphere, a thin one, an aerosol-flattened one, or
+MNRAS 000, 1–24 (2026)
+
+16
+
+A. D. Rathcke et al.
+
+transit depth [ppm]
+
+transit depth [ppm]
+
+model, 1 bar
+
+model, 0.1 bar
+
+200 CO2, 342 K
+
+171
+
+100
+
+90
+
+0
+200 N2+1% CH4, 342 K
+
+173
+
+lnZ > 5
+
+95% limit
+
+N2+1% CO2, 342 K
+
+171
+90
+
+N2+1% H2O, 342 K
+127
+
+100
+0
+
+1
+
+2
+
+3
+
+4
+
+Wavelength [ m]
+
+5
+
+1
+
+2
+
+3
+
+4
+
+Wavelength [ m]
+
+5
+
+Figure 8. Model transmission spectra of the four representative atmospheres of Table 9 on TRAPPIST-1 c at 342 K, on the wavelength grid of the data and
+relative to the lowest point of each spectrum, at surface pressures of 1 bar (solid) and 0.1 bar (dashed). The vertical bars show the 95 per cent limit on the
+planetary amplitude for that molecule (CO2 90 ppm, CH4 173 ppm, H2 O 127 ppm) and, in the CO2 panels, the four-transit strong-detection threshold of 171 ppm.
+The bars are to be compared with the equivalent amplitudes of Table 9, which are what the fit would return for these spectra, rather than with the height of the
+curves. The two differ because the fit matches a fixed template shape to the spectrum with the data weights. The peak-to-trough heights of the curves at 0.1 and
+1 bar are 118 and 149 ppm for pure CO2 , 135 and 184 ppm for N2 with 1 per cent CO2 , 128 and 177 ppm for N2 with 1 per cent CH4 , and 80 and 128 ppm for
+N2 with 1 per cent H2 O, so the equivalent amplitude is below the curve height for the CO2 atmospheres and above it for the methane atmosphere.
+
+a non-absorbing one. O2 - or N2 -dominated atmospheres with CO2
+behave like the N2 +CO2 row of Table 9, with a smaller amplitude for
+a smaller CO2 content, whereas a pure N2 or O2 atmosphere without
+CO2 or CH4 is not constrained at all by our data.
+The main caveats are these. The models are clear and isothermal
+at the equilibrium temperature, so a cooler atmosphere gives smaller
+amplitudes and weaker statements, as the 300 K values above show,
+and aerosols would flatten the spectrum and weaken every statement.
+We also note that the projection onto the 1-bar template ignores how
+the GP responds to a spectrum of a different shape, such as that
+of a thinner atmosphere, so the amplitude the fit would recover for
+such an atmosphere could be somewhat smaller than the projected
+one. The limits rely on the TRAPPIST-1 b measurements less than
+one might expect. The water limit uses only the fact that the stellar
+contribution is positive, not its size, and the CO2 and methane limits use only the epoch-to-epoch scatter measured on TRAPPIST-1 b,
+because the null means for those two molecules are consistent with
+zero. Finally, the limits apply to features shaped like our three templates. An atmosphere whose spectrum resembles none of them is
+not constrained.
+
+those spectra the strong-detection threshold would have been 96 ppm
+instead of 171 ppm and the 95 per cent limit about 45 to 50 ppm
+instead of 90 ppm. In the terms of Table 9, that is the difference
+between ruling out thick CO2 atmospheres and detecting them. With
+the contamination-free threshold, a pure CO2 atmosphere of 0.1 bar
+or more and an N2 atmosphere with 1 per cent CO2 of 1 bar or more
+would both have been strongly detected at the equilibrium temperature. The scaling study of the next section gives the exchange rate. The
+threshold on the TRAPPIST-1 b archive reaches the contaminationfree four-transit value at seven to eight transits (94 and 92 ppm), so
+roughly twice the transits buy back the contamination-free sensitivity for the carbon species. For water there is no such exchange. The
+floor is independent of the number of transits, and from about eight
+transits on it is the star’s water that becomes formally significant, not
+the planet’s. For water the remedy is therefore not more transits. It
+is a measurement of the stellar floor, for which an airless sibling of
+the target is one route being pursued. Where no such measurement
+exists, a water detection on a rocky planet of a cool M dwarf should
+be treated as floor-limited rather than as a detection of the planet.
+
+7.4 The cost of contamination
+
+8 HOW MANY TRANSITS ARE NEEDED? AN EMPIRICAL
+SCALING STUDY
+
+The white-noise test of Appendix F lets us say what the contamination cost. In that test the four TRAPPIST-1 c spectra are replaced
+by synthetic ones that keep the real wavelength grid and the real
+per-bin uncertainties but contain only Gaussian noise, so they represent the same observations without any stellar contamination. On
+
+When planning observations of such targets, the simplest
+expectation
+√
+is that the smallest detectable feature shrinks as 1/ 𝑘 when 𝑘 transits
+are combined, as it would if the noise were white and independent
+from epoch to epoch. Stellar contamination is neither, so the real
+return on additional transits could be better or worse than this, and
+
+MNRAS 000, 1–24 (2026)
+
+Table 10. Empirical detection thresholds (ppm, peak-to-trough, full wavelength range) versus number of stacked transits 𝑘, from 50 random 𝑘-transit
+subsets of the 17-transit TRAPPIST-1 b archive per 𝑘, with GPTLS. Thresholds are the injected amplitudes at which the mean Δ ln Z across subsets
+crosses 5 and 3. “>200” indicates no crossing within the injection grid. One
+fit (CO2 , 𝑘 = 2, 150 ppm) failed to converge and is excluded, so that grid
+point averages 49 subsets. The H2 O thresholds are lowered by the persistent
+stellar water floor (Section 6.2) and cannot be read as planetary-detection
+thresholds.
+CH4
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+> 200
+160
+135
+117
+106
+94
+92
+79
+79
+
+170
+130
+112
+97
+87
+76
+75
+65
+66
+
+148
+102
+79
+60
+51
+41
+40
+27
+29
+
+111
+75
+58
+41
+31
+25
+24
+14
+16
+
+> 200
+> 200
+189
+173
+156
+153
+140
+134
+127
+
+> 200
+174
+160
+150
+131
+131
+120
+116
+111
+
+the TRAPPIST-1 b archive lets us measure it. For each 𝑘 from 2 to 10
+we drew 50 random sets of 𝑘 transits from the 17 available, injected
+the three templates at 0 to 200 ppm into each set, and recorded where
+the signals become detectable. To keep the number of parameters
+manageable we used the GPTLS variant with one length scale shared
+among visits and precomputed templates (Appendix C). Table 10 and
+Fig. 9 give the thresholds on the evidence criterion, Table 11 those
+on the posterior criterion together with the detection probabilities of
+Section 4.5, and the same runs on white-noise realizations of the same
+subsets (Appendix F) provide the contamination-free comparison.
+With the scaling study we find three results.
+First, the thresholds fall with 𝑘 almost exactly as they would
+for white noise. For CO2 the strong-detection threshold
+drops from
+√
+135 ppm at 𝑘 = 4 to 79 ppm at 𝑘 = 10, where 1/ 𝑘 scaling would
+predict about 85 ppm. The fitted exponent is −0.60 against −0.56 on
+white noise and −0.50 for pure averaging, a difference within the 10
+to 20 ppm uncertainty of the thresholds. The contamination does not
+change how the thresholds scale. It raises the CO2 threshold by 10
+to 30 per cent at every 𝑘 (Table F1), and the scatter of the recovered amplitude from one subset to another is the same on real and
+white-noise data. In other words, each added epoch is an independent
+draw of the contamination, and the GP averages it down like noise.
+Methane’s thresholds are higher than those of CO2 on this archive,
+on white noise as well as on the real data, so the difference is a
+property of the methane template on these error bars rather than of
+the contamination. Water’s steep fall is not a gain in sensitivity but
+rather the stellar floor becoming detectable.
+Second, the evidence criterion has a floor. At this per-transit precision a 50 ppm CO2 signal never reaches Δ ln Z = 3 for 𝑘 ≤ 10.
+The Occam penalty of Section 4.3 keeps the evidence near zero
+even when the posterior recovers the amplitude accurately, and the
+white-noise runs show the same behaviour, so it is a property of the
+statistic, not of the contamination. The floor is set by the ratio of the
+amplitude to the posterior width, so it recedes in proportion to the
+per-bin precision of the data, and it is not a limit on the amplitude
+the method can reach. The posterior criterion has no such floor, and
+its 3𝜎 threshold reaches 61 ppm at 𝑘 = 10 for CO2 (Table 11). For
+programme design we therefore also report the amplitude at which
+90 per cent of subsets yield Δ ln Z > 5, which captures the luck
+of which epochs one happens to observe. A 200 ppm CO2 feature
+is strongly detected in 44, 90, and 98 per cent of two-, three-, and
+four-transit subsets.
+
+Min. detectable
+amplitude [ppm]
+
+H2 O
+
+Min. detectable
+amplitude [ppm]
+
+CO2
+
+𝑘 Δ ln Z > 5 Δ ln Z > 3 Δ ln Z > 5 Δ ln Z > 3 Δ ln Z > 5 Δ ln Z > 3
+
+Min. detectable
+amplitude [ppm]
+
+A calibrated contamination framework for TRAPPIST-1 c
+
+CO2
+(a)
+160
+140
+120
+100
+80
+60
+
+17
+
+real lnZ > 5
+real lnZ > 3
+white noise lnZ > 5
+
+H2 O
+(b)
+150
+100
+50
+
+CH4
+(c)
+180
+160
+140
+120
+2 3 4 5 6 7 8 9 10
+
+Number of transits k
+
+Figure 9. Minimum detectable amplitude versus number of stacked transits
+𝑘 on the TRAPPIST-1 b archive, one panel per template, showing real-data
+thresholds at Δ ln Z > 5 (solid) and Δ ln Z > 3 (dotted), and the Δ ln Z > 5
+threshold on white-noise realizations of the same subsets (grey dashed).
+Curves start at the smallest 𝑘 for which the threshold falls within the 200 ppm
+injection grid. For H2 O the real threshold lies below the white-noise one not
+because water is easier to detect, but because the stellar water bias inflates
+the recovered amplitude, so the evidence is higher while the result is biased
+(Section 8).
+
+MNRAS 000, 1–24 (2026)
+
+18
+
+A. D. Rathcke et al.
+
+Table 11. Posterior-criterion thresholds and detection probabilities versus number of stacked transits 𝑘 (GPTLS, full wavelength range, 50 random 𝑘-transit
+subsets of the 17 TRAPPIST-1 b transits). 𝑧>3: injected amplitude (ppm) at which the mean posterior significance 𝐴med /𝜎 𝐴 crosses 3. 𝐴90 : injected amplitude
+(ppm) at which 90 per cent of subsets yield Δ ln Z > 5. FP: fraction of zero-injection subsets with 𝑧 > 2 (for H2 O this is the stellar floor being detected).
+“>200”: not reached within the injection grid.
+CO2
+
+H2 O
+
+𝑧>3
+
+𝐴90
+
+FP
+
+𝑧>3
+
+𝐴90
+
+FP
+
+𝑧>3
+
+𝐴90
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+169
+125
+105
+90
+80
+71
+71
+61
+61
+
+>200
+200
+187
+175
+143
+138
+138
+122
+114
+
+0.00
+0.02
+0.00
+0.02
+0.02
+0.00
+0.00
+0.00
+0.02
+
+116
+73
+54
+38
+28
+21
+21
+11
+15
+
+>200 0.16
+160 0.22
+139 0.32
+125 0.46
+94
+0.48
+87
+0.66
+88
+0.62
+75
+0.82
+81
+0.64
+
+>200
+175
+157
+146
+127
+125
+116
+112
+105
+
+>200 0.02
+>200 0.00
+>200 0.02
+>200 0.00
+200 0.00
+196 0.00
+188 0.00
+182 0.00
+158 0.00
+
+Third, the templates hit different walls. CO2 and methane are
+limited by the statistics of the contamination throughout, with no
+false positives at any 𝑘. Water is limited by the floor. The spurious
+amplitude on airless subsets stays at 44 to 56 ppm whatever 𝑘 is,
+while the contamination-free strong-detection threshold falls from
+117 ppm at 𝑘 = 4 to 65 ppm at 𝑘 = 10, and the contamination-free
+moderate-evidence threshold reaches the floor at 𝑘 = 10 (56 ppm).
+Well before that the floor inflates the false-positive rates on the real
+data, from 2 per cent at 𝑘 = 4 to 12 per cent at 𝑘 = 6 and 10
+to 14 per cent at 𝑘 = 9 to 10 on the evidence criterion, and from
+16 to more than 60 per cent on the posterior criterion (Table 11).
+Water searches around stars like TRAPPIST-1 are thus prone to
+floor-driven false positives from about six transits, and by ten transits
+the floor is as large as the contamination-free moderate-evidence
+threshold. Progress requires measuring the floor, for which the use
+of an airless companion, statistically as here or with back-to-back
+transits, is being pursued (TRAPPIST-1 JWST Community Initiative
+et al. 2024; Rathcke et al. 2025; Allen et al. 2026).
+We note that this scaling study comes with two caveats. The 50
+subsets at each 𝑘 are drawn from only 17 epochs and overlap, which
+does
+√ not bias the thresholds but makes their uncertainties larger than
+1/ 50 would suggest, and the shared length scale mildly restricts the
+GP (Appendix C). And the thresholds are peak-to-trough template
+amplitudes, and what they mean for a given atmosphere requires the
+models of Section 7.3. For TRAPPIST-1 c this means that a 200 ppm
+feature is strongly detected with three or more transits, whereas a
+clear pure-CO2 atmosphere at the equilibrium temperature, whose
+equivalent amplitude is 145 ppm at 1 bar and reaches at most 165 ppm
+even at 10 bar in our models, needs four typical transits and was not
+detectable at all with the actual four TRAPPIST-1 c epochs.
+
+9 DISCUSSION
+9.1 The combined observational picture for TRAPPIST-1 c
+Four JWST datasets now constrain TRAPPIST-1 c’s atmosphere from
+different directions. The 15 𝜇m eclipse of Zieba et al. (2023) found
+a dayside temperature between the values expected for no and for
+full heat redistribution, and disfavoured thick CO2 -dominated atmospheres. The 15 𝜇m phase curves of Gillon et al. (2026) extended
+this to the nightside. TRAPPIST-1 c has a dayside brightness temperature of 369 ± 23 K, cooler than TRAPPIST-1 b, and a nightside
+flux indistinguishable from that of the airless TRAPPIST-1 b, which
+strongly disfavours atmospheres of 1 bar or more with an efficient
+MNRAS 000, 1–24 (2026)
+
+CH4
+
+𝑘
+
+FP
+
+greenhouse effect and leaves either an airless planet with a more
+reflective surface than TRAPPIST-1 b or a tenuous, greenhousepoor O2 -dominated atmosphere. The NIRISS transmission spectra
+of Radica et al. (2025) excluded H2 -dominated atmospheres and disfavoured thick atmospheres rich in water, NH3 , or CO, but, lacking
+the 3–5 𝜇m region, could not constrain CO2 - or CH4 -rich compositions. This work closes that gap from the transmission side. For clear,
+isothermal atmospheres at the equilibrium temperature, pure CO2 atmospheres of 0.1 bar or more, N2 -dominated atmospheres with 1 per
+cent CO2 of 1 bar or more, and N2 atmospheres with 1 per cent
+CH4 of 0.1 bar or more would all have produced features larger than
+our limits (Table 9), and at 300 K the pure-CO2 and methane statements move to 1 bar. These are exclusions rather than detections. No
+clear CO2 -bearing atmosphere at the equilibrium temperature could
+have been strongly detected with four transits, and where exactly the
+boundary lies in pressure depends strongly on the assumed temperature and on the models, which is why we state it at 0.1 to 1 bar rather
+than as a precise value.
+What survives is a short list. There may be no atmosphere. There
+may be a thin CO2 -bearing one (a Mars-like atmosphere is allowed,
+and thinner atmospheres are beyond what our models can be trusted
+to constrain). There may be a non-absorbing one, since pure N2
+or O2 without CO2 or CH4 is not constrained at all. Or there may
+be an aerosol-covered one, whose flat spectrum evades templateshaped searches. The tenuous O2 -dominated atmosphere that the
+phase curves leave open belongs to the third category, and our data
+constrain it only through whatever CO2 or CH4 it carries (Table 9).
+This is consistent with the expectation that TRAPPIST-1 c, given
+its cumulative XUV exposure, retains at most a tenuous secondary
+atmosphere (Zahnle & Catling 2017; Krissansen-Totton 2023; Turbet
+et al. 2020), although evolutionary models also allow thick O2 - or
+CO2 -dominated atmospheres (Lincowski et al. 2018), and with the
+emerging pattern across the inner TRAPPIST-1 planets (Greene et al.
+2023; Ducrot et al. 2025; Gillon et al. 2026; Lim et al. 2023; Radica
+et al. 2025).
+
+9.2 The stellar water floor: a generic hazard for water searches
+around late M dwarfs
+The spurious water amplitude of +55±34 ppm on airless TRAPPIST1 b shows that the transit light source effect of an M8V star imprints a static, planet-like water signature on transmission spectra,
+which survives any correction based on epoch-to-epoch variability. GP marginalization, epoch differencing, and parametric fits with
+
+A calibrated contamination framework for TRAPPIST-1 c
+epoch-varying covering fractions all remove only the variable part.
+Two features make it dangerous. It is a distribution rather than a constant, whose width of 34 ppm is set by which epochs one observes and
+is itself the irreducible systematic for any water measurement, so a
+target’s apparent water amplitude can only be bounded (Section 7.2).
+And it grows more, not less, deceptive with data volume. As transits
+accumulate the statistical uncertainty shrinks below the floor and the
+floor itself becomes formally detectable, and on airless TRAPPIST1 b, 64 to 82 per cent of nine- and ten-transit subsets show a >2𝜎
+posterior water signal (Section 8). Its size, several tens of ppm, is
+comparable to an Earth-like water signal for a temperate TRAPPIST1 planet, so claimed water detections on planets of ultracool dwarfs
+should be regarded with suspicion unless the floor has been measured
+directly. Moran et al. (2023) provide an instructive analogue for an
+earlier-type M dwarf, where a tentative water feature on GJ 486 b
+could equally be attributed to unocculted starspots. An airless companion of the same star offers a way to measure the floor, either statistically, as done here with the TRAPPIST-1 b archive, or directly with
+back-to-back or simultaneous transits (TRAPPIST-1 JWST Community Initiative et al. 2024; Rathcke et al. 2025; Allen et al. 2026). How
+completely the contamination transfers from one planet to another
+is still being established, and rests on the assumption discussed in
+Section 9.3. Within that assumption, our measurement of the water
+floor gives the size of the effect to expect in other TRAPPIST-1 transmission spectra. By contrast, CO2 and methane are clean. The star
+contributes no persistent CO2 - or methane-like signal at our sensitivity, so the carbon species remain the most trustworthy molecules for
+atmosphere searches in this and similar systems, which is fortunate,
+since CO2 is also among the most physically expected heavy volatiles
+(Lincowski et al. 2018; Turbet et al. 2020; Wordsworth & Kreidberg
+2022).
+9.3 Relation to previous work, and limitations
+Our approach is closest to that of Espinoza et al. (2025) for
+TRAPPIST-1 e, who fit all epochs jointly with a GP per epoch and
+an atmospheric signal shared between them. We add two things. The
+TRAPPIST-1 b null test converts the central untestable assumption
+of a single-planet analysis, that no contamination component persists across epochs, into a measured quantity, and it is what exposes
+the offset-only model, which passes every test on the science target
+and returns a +56 ppm spurious CO2 signal on the airless planet.
+And the injection-recovery calibration on the real data, together with
+the white-noise validation, measures throughput, coverage, thresholds, and the cost of the contamination directly rather than assuming
+them. In the other direction, Espinoza et al. (2025) and Glidden et al.
+(2025) run full atmospheric retrievals under the GP marginalization,
+whereas we fit one template amplitude. The template approach buys
+calibratability at the cost of compositional detail, and the two are
+complementary. The parametric stellar-model correction, which we
+ran as a comparison, is biased by up to 204 ppm with a sign that
+depends on the template and fails its own null test, in line with the
+known inaccuracy of ultracool-photosphere models at JWST precision (Wakeford et al. 2019; Garcia et al. 2022; Lim et al. 2023; Iyer
+et al. 2023; Rackham & de Wit 2024).
+The limitations are the following. The constraints are templateshaped, so an atmosphere whose spectrum resembles none of the
+three templates, or a flat aerosol-dominated one, is not constrained.
+The model amplitudes of Table 9 assume clear, isothermal atmospheres and a projection that ignores the GP’s response to shape
+mismatch, and they are only trusted at the pressures where they are
+quoted (Section 7.3). Using the TRAPPIST-1 b null for TRAPPIST-
+
+19
+
+1 c assumes that the statistics of the contamination are the same along
+the two transit chords and across the two sets of epochs. The nearidentical impact parameters (Agol et al. 2021) and the demonstrated
+similarity of the contamination seen by b and c within a single epoch
+(Rathcke et al. 2025) support this, but a chord- or season-dependent
+component would not be captured. The 100 subsets are drawn from
+17 epochs and overlap, so the tails of the null distribution are less
+well sampled than 100 independent draws would be (Appendix C).
+The residual cost of the contamination after GP marginalization is
+a factor of 1.2 in threshold for typical epochs and 1.8 for the flareaffected TRAPPIST-1 c set, paid in posterior width rather than bias
+(Appendix F). And the fixed-template approach is a mildly optimistic
+stand-in for a full retrieval, whose additional parameters would raise
+the evidence thresholds by perhaps a few tens of per cent.
+
+9.4 Recommendations for future observations
+For CO2 -focused searches around mid-to-late M dwarfs with PRISM,
+on a star like TRAPPIST-1, three transits suffice for a strong detection
+of a 200 ppm feature, four transits reach about 135 ppm on typical
+epochs and 171 ppm on the actual TRAPPIST-1 c epochs, and nine to
+ten transits reach about 80 ppm, below the amplitude
+√ of every 1 bar
+atmosphere in Table 9. The thresholds fall as 1/ 𝑘 provided the
+contamination is marginalized jointly across epochs. At TRAPPIST1 c-like precision the contamination-free four-transit CO2 threshold is
+about 96 ppm, which the contamination raises by 20 per cent for typical epochs and 80 per cent for the flare-affected TRAPPIST-1 c set. A
+40 ppm feature would need about 20 transits without contamination
+and 25 to 45 with it, and a target with twice the per-bin precision
+needs a quarter as many. In short, GP marginalization with empirical calibration turns TRAPPIST-1’s stellar contamination from an
+unquantified systematic into a known cost, roughly a factor of two
+in transits for the carbon species, while water remains floor-limited
+unless the floor is measured, for which an airless companion of the
+same star, observed back-to-back or, as here, used as a statistical control sample, is the most promising avenue to explore (TRAPPIST-1
+JWST Community Initiative et al. 2024; Rathcke et al. 2025; Allen
+et al. 2026).
+Most systems do not offer an airless sibling. Without one, injectionrecovery on the target still calibrates throughput, coverage, and the
+false-positive rate for an added signal, but it cannot reveal a persistent
+floor. We recommend four mitigations. First, rely on prior physics,
+since the photosphere of a late M dwarf plausibly has no persistent
+CO2 - or methane-like features but certainly has water, and treat any
+water claim as floor-limited. Second, use model-independent variability metrics of the kind in Section 3 as a proxy for the size of a
+possible floor. Third, cross-check any signal against the part of the
+bandpass where the contamination is weakest, as we do for methane
+in Section 7.1. Fourth, report the ratio of the target’s zero-injection
+amplitude to its posterior width alongside the evidence, so that readers can judge a claim on both criteria. More broadly, any claimed
+molecular detection on a planet of an active M dwarf should come
+with an injection-recovery calibration on the actual data and, where
+the architecture permits, a null test on an airless sibling. Those were
+the two tests that exposed a +56 ppm spurious CO2 signal that every
+target-only test had missed.
+
+10 CONCLUSIONS
+We have presented GPTLS, an empirically calibrated Gaussianprocess framework for atmosphere detection in the presence of stellar
+MNRAS 000, 1–24 (2026)
+
+20
+
+A. D. Rathcke et al.
+
+contamination, and applied it to four JWST/NIRSpec PRISM transits
+of TRAPPIST-1 c from GO 2420, the first multi-epoch transmission
+spectroscopy of this planet covering the 3–5 𝜇m region. Our main
+conclusions are:
+(i) An airless neighbour calibrates the search. A null distribution built from 100 four-transit subsets of 17 archival PRISM transits
+of the airless TRAPPIST-1 b provides the first empirical measurement of the spurious signals that stellar contamination produces in
+the TRAPPIST-1 system. It turns the assumption underlying singleplanet analyses, that no contamination persists across epochs, into a
+measured quantity, and it exposes a +56 ppm spurious CO2 signal for
+a model without a GP that passes every injection test on the science
+target, so target-only calibration cannot reveal a persistent floor.
+(ii) The star has a water floor, and CO2 and methane are clean.
+For CO2 and methane the framework is unbiased, with null distributions centred on zero. For water it is not. The airless TRAPPIST-1 b
+returns +55 ± 34 ppm, a stellar water floor from the transit light
+source effect, which no epoch-differential method can remove and
+which becomes formally detectable as transits accumulate (falsepositive rates of 10 to 14 per cent at Δ ln Z > 3 and above 60 per
+cent at 2𝜎 posterior significance for nine to ten transits).
+(iii) CO2 is recovered faithfully, at a known cost. On the four
+TRAPPIST-1 c epochs, injected CO2 signals are recovered one-forone with honest uncertainties, and a feature needs 146 and 171 ppm
+peak-to-trough to reach Δ ln Z > 3 and 5. The same epochs without
+contamination would give 96 ppm, so the contamination costs them
+a factor of 1.8, against 1.2 for typical epochs of the archive. Methane
+recovery carries a +46 ppm offset specific to the TRAPPIST-1 c
+epochs, from its bands shortward of 2 𝜇m where the contamination
+is strongest.
+(iv) No atmospheric signal on TRAPPIST-1 c. The TRAPPIST1 c data show no evidence for an atmospheric signal. The evidence
+is negative for all three templates and every recovered amplitude is
+consistent with the airless null. The largest deviation, +1.2𝜎 (𝑝 =
+0.13) for methane, disappears when the fit is restricted to 2–5 𝜇m
+and has no counterpart on TRAPPIST-1 b, and the water amplitude
+lies 0.4𝜎 above the airless mean.
+(v) Thick CO2 atmospheres are ruled out, but could not have
+been detected. With the physical prior 𝐴p ≥ 0, the 95 per cent limits
+on planetary features are 90 ppm for CO2 , 173 ppm for methane,
+and 127 ppm for water. For clear, isothermal atmospheres at the
+equilibrium temperature, pure CO2 atmospheres of 0.1 bar or more,
+N2 -dominated atmospheres with 1 per cent CO2 of 1 bar or more, and
+N2 atmospheres with 1 per cent CH4 of 0.1 bar or more would have
+exceeded these limits (at 300 K the pure-CO2 and methane statements
+move to 1 bar). Where the boundary lies below that depends on the
+models and is not constrained by this work. The limits complement
+the NIRISS and emission constraints (Radica et al. 2025; Zieba
+et al. 2023; Gillon et al. 2026). No clear CO2 -bearing atmosphere
+at the equilibrium temperature could have been strongly detected
+with four transits, and roughly twice the transits would buy back the
+contamination-free sensitivity.
+(vi) The parametric correction fails. A parametric stellar-model
+correction with two SPHINX components is biased by up to 204 ppm
+with a sign that depends on the template, never contains the injected
+value in its credible intervals, and fails its own null test. Calibrated
+GP marginalization is the method
+√ of choice for such stars at present.
+(vii) Thresholds fall as 1/ 𝑘, and water hits the floor. On the
+TRAPPIST-1 b archive, the CO2 detection threshold falls
+√ with the
+number of transits close to, and slightly faster than, 1/ 𝑘, reaching
+about 80 ppm at 𝑘 = 9 to 10 with no false positives. The contaminaMNRAS 000, 1–24 (2026)
+
+tion raises the threshold by 10 to 30 per cent at every 𝑘 but does not
+change how it scales. A 200 ppm CO2 feature is strongly detected in
+44, 90, and 98 per cent of two-, three-, and four-transit programmes.
+Water searches become floor-limited beyond about six transits, and
+features below about 50 ppm never reach Δ ln Z = 3 for 𝑘 ≤ 10
+because of the Occam penalty of the evidence, although the posterior
+continues to resolve them.
+(viii) The GP costs nothing without contamination. Whitenoise simulations on the same error bars confirm that the framework is unbiased, with unit throughput, calibrated posteriors, and
+no false positives, and that the GP costs nothing when there is no
+contamination to model.
+The combination demonstrated here, a null test on an airless companion, injection-recovery calibration on the real data, and flexible
+marginalization of the contamination, is a transferable recipe for
+credible atmosphere searches on rocky planets of active M dwarfs,
+and the empirical scaling relations give concrete guidance for the
+deeper programmes that planets like TRAPPIST-1 c will require.
+
+ACKNOWLEDGEMENTS
+This work is based on observations made with the NASA/ESA/CSA
+James Webb Space Telescope. The data were obtained from the
+Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for
+Research in Astronomy, Inc., under NASA contract NAS 5-03127 for
+JWST. These observations are associated with programmes GO 2420,
+GO 1981, GO 6456, GO 9256, and DD 12492.
+
+DATA AVAILABILITY
+The JWST data used in this work are publicly available from the
+Mikulski Archive for Space Telescopes (MAST). The TRAPPIST1 c observations were obtained under GO programme 2420, and the
+TRAPPIST-1 b observations under programmes GO 1981, GO 2420,
+GO 6456, GO 9256, and DD 12492.
+
+REFERENCES
+Agol E., Dorn C., Grimm S. L., et al. 2021, PSJ, 2, 1
+Allen N. H., Espinoza N., Diamond-Lowe H., et al. 2025, AJ, 170, 240
+Allen N. H., Espinoza N., Boehm V. A., et al. 2026, AJ, 171, 105
+Ambikasaran S., Foreman-Mackey D., Greengard L., Hogg D. W., O’Neil M.,
+2015, IEEE Transactions on Pattern Analysis and Machine Intelligence,
+38, 252
+August P. C., Buchhave L. A., Diamond-Lowe H., et al. 2025, A&A, 695,
+A171
+Bello-Arufe A., Damiano M., Bennett K. A., et al. 2025, ApJ, 980, L26
+Berardo D., de Wit J., Rackham B. V., 2024, ApJ, 961, L18
+Birkmann S. M., Ferruit P., Giardino G., et al. 2022, A&A, 661, A83
+Bushouse H., Eisenhamer J., Dencheva N., et al. 2024, JWST Calibration
+Pipeline, Zenodo, doi:10.5281/zenodo.12692459
+Coulombe L.-P., Roy P.-A., Benneke B., 2024, AJ, 168, 227
+Ducrot E., Sestovic M., Morris B. M., et al. 2018, AJ, 156, 218
+Ducrot E., Lagage P.-O., Min M., et al. 2025, Nature Astronomy, 9, 358
+Espinoza N., Allen N. H., Glidden A., et al. 2025, ApJ, 990, L52
+Foreman-Mackey D., 2018, Research Notes of the American Astronomical
+Society, 2, 31
+Foreman-Mackey D., Agol E., Ambikasaran S., Angus R., 2017, AJ, 154, 220
+Fortune M., Gibson N. P., Diamond-Lowe H., et al. 2025, A&A, 701, A25
+Garcia L. J., Moran S. E., Rackham B. V., et al. 2022, A&A, 665, A19
+
+A calibrated contamination framework for TRAPPIST-1 c
+Gillon M., Jehin E., Lederer S. M., et al. 2016, Nature, 533, 221
+Gillon M., Triaud A. H. M. J., Demory B.-O., et al. 2017, Nature, 542, 456
+Gillon M., Ducrot E., Bell T. J., et al. 2026, Nature Astronomy, 10, 674
+Glidden A., Ranjan S., Seager S., et al. 2025, ApJ, 990, L53
+Greene T. P., Bell T. J., Ducrot E., Dyrek A., Lagage P.-O., Fortney J. J., 2023,
+Nature, 618, 39
+Grimm S. L., Demory B.-O., Gillon M., et al. 2018, A&A, 613, A68
+Hammond M., Guimond C. M., Lichtenberg T., et al. 2025, ApJ, 978, L40
+Holmberg M., Diamond-Lowe H., Mendonça J. M., et al. 2026, AJ, 171, 251
+Horne K., 1986, PASP, 98, 609
+Howard W. S., Kowalski A. F., Flagg L., et al. 2023, ApJ, 959, 64
+Ih J., Kempton E. M.-R., Whittaker E. A., Lessard M., 2023, ApJ, 952, L4
+Iyer A. R., Line M. R., 2020, ApJ, 889, 78
+Iyer A. R., Line M. R., Muirhead P. S., Fortney J. J., Gharib-Nezhad E., 2023,
+ApJ, 944, 41
+Jakobsen P., Ferruit P., Alves de Oliveira C., et al. 2022, A&A, 661, A80
+Koll D. D. B., Malik M., Mansfield M., et al. 2019, ApJ, 886, 140
+Kreidberg L., 2015, PASP, 127, 1161
+Kreidberg L., Stevenson K. B., 2025, Proceedings of the National Academy
+of Sciences, 122, e2416190122
+Krissansen-Totton J., 2023, ApJ, 951, L39
+Lim O., Benneke B., Doyon R., et al. 2023, ApJ, 955, L22
+Lincowski A. P., Meadows V. S., Crisp D., et al. 2018, ApJ, 867, 76
+Luque R., Coy B. P., Xue Q., et al. 2025, AJ, 170, 49
+Lustig-Yaeger J., Fu G., May E. M., et al. 2023, Nature Astronomy, 7, 1317
+Mansfield M., Kite E. S., Hu R., et al. 2019, ApJ, 886, 141
+May E. M., MacDonald R. J., Bennett K. A., et al. 2023, ApJ, 959, L9
+Meier Valdés E. A., Demory B.-O., Diamond-Lowe H., et al. 2025, A&A,
+698, A68
+Moran S. E., Stevenson K. B., Sing D. K., et al. 2023, ApJ, 948, L11
+Morris B. M., Agol E., Davenport J. R. A., Hawley S. L., 2018, ApJ, 857, 39
+Rackham B. V., de Wit J., 2024, AJ, 168, 82
+Rackham B., Espinoza N., Apai D., et al. 2017, ApJ, 834, 151
+Rackham B. V., Apai D., Giampapa M. S., 2018, ApJ, 853, 122
+Rackham B. V., Apai D., Giampapa M. S., 2019, AJ, 157, 96
+Radica M., Piaulet-Ghorayeb C., Taylor J., et al. 2025, ApJ, 979, L5
+Rathcke A. D., et al., 2025, ApJ, 979, L19
+Shields A. L., Ballard S., Johnson J. A., 2016, Physics Reports, 663, 1
+Speagle J. S., 2020, MNRAS, 493, 3132
+TRAPPIST-1 JWST Community Initiative de Wit J., Doyon R., Rackham
+B. V., et al. 2024, Nature Astronomy, 8, 810
+Trotta R., 2008, Contemporary Physics, 49, 71
+Turbet M., Bolmont E., Bourrier V., et al. 2020, Space Science Reviews, 216,
+100
+Vida K., Kővári Z., Pál A., Oláh K., Kriskovics L., 2017, ApJ, 841, 124
+Wachiraphan P., Berta-Thompson Z. K., Diamond-Lowe H., et al. 2025, AJ,
+169, 311
+Wakeford H. R., Lewis N. K., Fowler J., et al. 2019, AJ, 157, 11
+Weiner Mansfield M., Xue Q., Zhang M., et al. 2024, ApJ, 975, L22
+Wordsworth R., Kreidberg L., 2022, ARA&A, 60, 159
+Xue Q., Bean J. L., Zhang M., et al. 2024, ApJ, 973, L8
+Xue Q., Zhang M., Stürmer J., et al. 2025, ApJ, 995, L52
+Zahnle K. J., Catling D. C., 2017, ApJ, 843, 122
+Zhang M., Chachan Y., Kempton E. M.-R., Knutson H. A., 2019, PASP, 131,
+034501
+Zhang M., Chachan Y., Kempton E. M.-R., Knutson H. A., Chang W. H.,
+2020, ApJ, 899, 27
+Zhang M., Hu R., Inglis J., et al. 2024, ApJ, 961, L44
+Zieba S., Kreidberg L., Ducrot E., et al. 2023, Nature, 620, 746
+Zieba S., Kreidberg L., Coy B. P., et al. 2026, Nature Astronomy, 10, 1129
+
+APPENDIX A: PER-VISIT LIGHT-CURVE FITS AND
+POSTERIORS
+The white light-curve posteriors of the four TRAPPIST-1 c epochs
+are given in Table 2, and corner plots of the joint GP fits and the
+
+21
+
+native-resolution spectra are provided with the analysis products
+(Data Availability).
+
+APPENDIX B: FULL RESULTS OF THE
+STELLAR-MODEL APPROACH
+The stellar-model approach is specified in Section 4.4. It has a cool
+spot component at 𝑇spot = 2360 K and a flare component approximated as a 5000 K black body, with per-visit covering fractions
+𝑓spot,𝑣 ∈ [0, 0.6] and 𝑓flare,𝑣 ∈ [0, 0.2], photosphere and spot spectra
+from the SPHINX grid (Iyer et al. 2023) with 𝑇phot = 2560 K, and
+otherwise identical data, templates, priors, and sampler settings to
+GPTLS. All stellar-model fits (the TRAPPIST-1 c injection grids and
+the 100-subset control sample, for the three templates, over the full
+range and over the 2–5 𝜇m range of Appendix G) completed.
+The injection-recovery statistics are given in the stellar-model rows
+of Table 7 and the null-test results in those of Table 6. Three features summarize the model’s behaviour. First, the bias is large and
+template-dependent in sign, −204 ppm for CO2 and −178 ppm for
+H2 O, but +57 ppm for CH4 . Because the two fixed-temperature components cannot reproduce the observed contamination morphology,
+the fit drives the covering fractions to values whose chromatic residuals project onto each template in whichever direction that template’s
+bands correlate with them. Second, throughput is slightly below unity
+(𝛼 = 0.96–0.97) and coverage is 0 per cent for all three templates,
+and spurious Δ ln Z > 3 detections occur at zero injection for CO2
+and H2 O. Third, and decisively, the model does not produce a consistent null between the two planets. On the airless TRAPPIST-1 b
+subsets the stellar-model null distributions are themselves displaced,
+by −53 ppm for CO2 , −69 ppm for H2 O, and +25 ppm for CH4 , and
+the TRAPPIST-1 c amplitudes it recovers are 4.1𝜎 (CO2 ) and 2.0𝜎
+(H2 O) outliers from those distributions. Over the 2–5 𝜇m range its
+methane null is displaced to +99 ppm, so that 59 per cent of the
+airless subsets exceed 𝑧 = 2 and 28 per cent exceed Δ ln Z = 3
+(Table 6), so a majority of airless four-transit sets would have been
+called a methane detection. A parametric correction that yields different biases on two airless-or-nearly-airless planets of the same star
+cannot be calibrated by either.
+
+APPENDIX C: SIMPLIFICATIONS AND VALIDATION OF
+THE TRANSIT-SCALING STUDY
+Shared length scale. The scaling runs use the reduced GP variant
+of Section 4.1 in which a single Matérn-3/2 length scale is shared
+among visits, so that the parameter count grows as 3𝑘 + 2 (14 at
+𝑘 = 4, 32 at 𝑘 = 10) rather than 4𝑘 + 1 (17 and 41). Templates
+were precomputed with platon and read from file, with identical
+physics to the main runs. We validated the reduced model against
+the full per-visit-ℓ model at 𝑘 = 4, where both were run on the same
+archive. The subset-to-subset scatter of the recovered zero-injection
+CO2 amplitude is 30 ppm in the scaling run against 𝜎b = 31 ppm
+in the 100-subset control run with per-visit length scales, and the
+mean amplitudes agree to within a few ppm. Evidence values from
+independent refits of the same configuration reproduce to ∼0.5–1
+in Δ ln Z, so thresholds are quoted rounded to ≈10 ppm and Δ ln Z
+differences below ∼1 are not interpreted.
+Overlap of subsets. Two random 𝑘-subsets of 17 epochs share on
+average a fraction 𝑘/17 of their epochs,
+which suppresses the ob√︁
+served subset-to-subset scatter by ≈ 1 − 𝑘/17 but does not bias the
+MNRAS 000, 1–24 (2026)
+
+Completeness and sampling behaviour. Of the 6 750 GP scaling
+fits, one failed to converge (CO2 , 𝑘 = 2, 150 ppm, the subset of
+epochs 2024-12-10 and 2025-07-11). The dynamic sampler oscillated between the signal and no-signal modes for more than 24 h. It
+is excluded, and that grid point averages 49 subsets, and all other fits
+completed. We found that sampling difficulty varies between epochs,
+and subsets containing certain TRAPPIST-1 b visits required substantially longer run times, indicating more complex posterior geometries for the more active epochs.
+
+Normalised H flux
+
+mean threshold. It does reduce the number of effectively√independent
+subsets, so threshold uncertainties exceed the naive 1/ 50 expectation. The raw scatter of the recovered CO2 amplitude at zero injection
+is 49, 31, 30, 25, 20, 19, 19, 14, and 14 ppm for 𝑘 = 2, . . . , 10 (a raw
+exponent of −0.74). After overlap correction it is 52, 34,
+√ 34, 29, 25,
+25, 26, 20, and 22 ppm, with exponent −0.51, i.e. 1/ 𝑘. At 𝑘 = 4
+the TRAPPIST-1 c posterior half-width (𝜎𝐴 ≈ 41 ppm) exceeds the
+corrected scatter (34–36 ppm) by a factor ≈1.1–1.2.
+
+Normalised white-light flux
+
+A. D. Rathcke et al.
+(a)
+
+1.000
+0.998
+0.996
+0.994
+masked interval
+kept
+excluded (masked)
+
+0.992
+1.150
+1.125
+1.100
+1.075
+1.050
+1.025
+1.000
+0.975
+0.950
+
+(b)
+
+0
+8000
+7800
+Transit depth [ppm]
+
+22
+
+1
+
+2
+3
+Time from start of visit [hours]
+
+4
+
+(c)
+
+unmasked
+masked
+
+7600
+7400
+7200
+7000
+6800
+6600
+
+1
+
+2
+
+3
+Wavelength [ m]
+
+4
+
+5
+
+Figure D1. The 2023 November 8 flare. (a) Normalised white light curve
+with the masked interval shaded, where the red points are those excluded in
+the masked reduction. (b) Normalised flux in the native-resolution H𝛼
+channel, in which the flare appears as an emission spike during egress. (c)
+The transmission spectrum used in this work (grey, no masking) compared
+with the spectrum from an earlier reduction in which the flare interval was
+masked (red).
+
+APPENDIX D: THE FLARE IN THE 2023 NOVEMBER 8
+EPOCH
+Fig. D1 shows the flare of the 2023 November 8 visit and its effect
+on the transmission spectrum. In the white light curve (panel a) the
+flare falls during egress, and in the native-resolution H𝛼 channel
+(panel b) it stands out as a sharp emission spike. Panel (c) compares
+the transmission spectrum used in this work, in which nothing is
+masked, with one from an earlier version of the reduction in which
+the flare interval was excluded from the light-curve fit. The two differ
+mainly by a near-uniform shift in transit depth across the band, which
+is expected when part of the egress is removed from the fit and which
+the per-visit depth offset of our joint model absorbs by construction
+(Section 4.1). Beyond that shift the differences are small compared
+with the epoch-to-epoch structure of Section 3 and largest in the
+bluest bins, where the flare contributes most and where the per-visit
+GP is left to absorb the residual. Because the masked spectrum comes
+from a previous version of the pipeline, part of the difference may
+also reflect reduction changes unrelated to the flare.
+MNRAS 000, 1–24 (2026)
+
+A calibrated contamination framework for TRAPPIST-1 c
+APPENDIX E: TRAPPIST-1 B OBSERVATION LOG
+Table E1. The 17 archival NIRSpec PRISM transits of TRAPPIST-1 b used
+for the control sample and the transit-scaling study. The 2023-12-11 visit is a
+TRAPPIST-1 h observation from GO 1981 during which TRAPPIST-1 b also
+transited. The 2024-07-09 visit is the double transit of TRAPPIST-1 b and
+TRAPPIST-1 c from our own programme (Rathcke et al. 2025) and is the one
+epoch shared with the science dataset (Section 2.2). The remaining visits are
+from the TRAPPIST-1 b and e programmes GO 6456 and GO 9256 and from
+the DD programme 12492.
+#
+
+Date (UT)
+
+Programme
+
+#
+
+Date (UT)
+
+Programme
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+2023-12-11
+2024-07-05
+2024-07-09
+2024-07-11
+2024-12-10
+2025-06-05
+2025-06-11
+2025-06-17
+2025-06-29
+
+GO 1981
+GO 6456
+GO 2420
+GO 6456
+GO 6456
+GO 6456
+GO 6456
+GO 6456
+GO 9256
+
+10
+11
+12
+13
+14
+15
+16
+17
+
+2025-07-11
+2025-07-18
+2025-10-29
+2025-11-05
+2025-11-17
+2025-11-23
+2025-12-11
+2026-06-06
+
+GO 9256
+GO 9256
+GO 9256
+GO 9256
+GO 9256
+GO 9256
+DD 12492
+GO 9256
+
+APPENDIX F: WHITE-NOISE VALIDATION
+To separate the pipeline-and-inference behaviour of the framework
+from the astrophysical contamination, we repeated the analysis on
+synthetic spectra built from every real spectrum (17 TRAPPIST-1 b
+and 4 TRAPPIST-1 c). The wavelength grid and per-bin uncertainties
+were retained, and the depths replaced by the visit’s weighted-mean
+depth plus Gaussian noise drawn from the uncertainties (one realization per visit, fixed seed), with no correlated structure of any kind.
+File names were retained so that the random subset draws are the
+same visit combinations as in the real scaling study, and the same
+templates, priors, sampler settings, shared-ℓ variant, and injection
+grids were used. Two sets of runs were made, the four-TRAPPIST1 c-visit analogue of Section 6 (0–500 ppm, three templates, full
+range, per-visit length scales) and the scaling analogue of Section 8
+(𝑘 = 2–10, 25 subsets per 𝑘, 0–200 ppm, three templates, GPTLS
+and offset-only).
+The four-visit results are given in the white-noise rows of Table 7.
+In the absence of contamination the framework is unbiased (the
+residual ±7–9 ppm “biases” are the projection of the single fixed
+noise realization onto each template, ≈0.3𝜎𝐴, and are constant across
+the injection grid), has unit throughput, nominal coverage, and zero
+false positives, and GPTLS and the offset-only model are identical to
+within evidence noise, so the GP neither absorbs signal nor widens
+the posteriors when there is nothing to model. The comparison with
+the real four TRAPPIST-1 c epochs quantifies the cost of TRAPPIST1’s contamination after GP marginalization. The posterior half-width
+𝜎𝐴 is 25 ppm on white noise against 41 ppm on the real data for CO2
+(25 versus 33 ppm for H2 O, 28 versus 47 ppm for CH4 ), and the
+Δ ln Z > 5 CO2 threshold is 96 ppm against 171 ppm, a factor of
+1.8. For H2 O and CH4 the real thresholds are offset-assisted and not
+comparable. The white-noise values, 94 and 102 ppm, are the honest
+four-transit sensitivities for those templates on these error bars, on
+which the three templates are comparably sensitive (within 10 per
+cent). On the posterior criterion the white-noise thresholds are 79,
+65, and 77 ppm for 𝑧 > 3 (CO2 , H2 O, CH4 ), at or slightly below
+the Δ ln Z > 3 thresholds of the same rows, as on the real data
+(135 against 146 ppm for CO2 ). The lower CH4 sensitivity seen on
+the TRAPPIST-1 b archive (Table F1) is intrinsic to the template on
+those error bars, not a contamination effect.
+
+23
+
+Table F1. White-noise scaling study, giving the Δ ln Z > 5 detection thresholds (ppm) on white-noise realizations of the TRAPPIST-1 b archive with
+the same subsets, error bars, and configuration as Table 10, and the ratio of
+the real-data threshold to the white-noise one. H2 O ratios are below unity
+because the real thresholds are floor-assisted (Section 6.2). CH4 ratios are
+given where both thresholds are within the grid.
+CO2
+
+H2 O
+
+CH4
+
+𝑘
+
+WN
+
+real/WN
+
+WN
+
+real/WN
+
+WN
+
+real
+
+real/WN
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+172
+121
+115
+94
+98
+79
+76
+72
+67
+
+–
+1.32
+1.18
+1.24
+1.09
+1.19
+1.20
+1.10
+1.17
+
+166
+125
+117
+104
+89
+82
+74
+71
+65
+
+0.89
+0.82
+0.68
+0.58
+0.57
+0.51
+0.53
+0.38
+0.44
+
+>200
+181
+155
+149
+138
+128
+116
+113
+110
+
+>200
+>200
+189
+173
+156
+153
+140
+134
+127
+
+–
+–
+1.22
+1.16
+1.13
+1.19
+1.21
+1.19
+1.15
+
+The scaling results (Table F1) show that the contamination changes
+the level of the thresholds but not their behaviour. False positives are
+zero at every 𝑘 for both criteria, all templates, and both models. The
+mean Δ ln Z at zero injection drifts from −1.4 at 𝑘 = 2 to −2.3 at
+𝑘 = 10, identical to the real data, so the Occam floor is a pure priorvolume effect of the evidence statistic. The fitted exponents (Δ ln Z >
+5, 𝑘 = 4–10) are −0.56 for CO2 and −0.41 for CH4 on white noise
+against −0.60 and −0.43 on the real data, indistinguishable within
+the uncertainties, while for H2 O the white-noise exponent of −0.64
+against the real −1.15 confirms that the real-data steepness is the floor
+becoming detectable. The real CO2 threshold exceeds the white-noise
+one by a factor 1.1–1.3 at every 𝑘 (1.2 for a typical four-transit set,
+against 1.8 for the actual four TRAPPIST-1 c epochs, two of which are
+flare-affected, so the price is epoch-dependent). It is paid in posterior
+width, through marginalization over GP realizations that could mimic
+the template, and not in the precision of the recovered amplitude. The
+subset-to-subset scatter of the zero-injection CO2 amplitude is the
+same on real and white-noise data (30 versus 29 ppm at 𝑘 = 4, 14
+versus 12 ppm at 𝑘 = 10, a ratio of 1.05), whereas for H2 O and CH4
+it is ≈1.5 times larger on the real data, the floor’s epoch-to-epoch
+variance.
+Finally, the white-noise CH4 runs show a persistent −20 ppm offset
+at every 𝑘. Because the subset-averaged null mean depends on only
+17 base epochs (one noise
+√ realization each), it carries an irreducible
+uncertainty of ≈ 𝜎single / 17 ≈ 15 ppm, of which −20 ppm is a 1.3𝜎
+fluctuation. The same finite-pool uncertainty applies to every 𝜇b in
+Table 6. The CH4 “floor” of −10 ppm on the real TRAPPIST-1 b
+archive is consistent with zero, whereas the H2 O floor of +55 ppm is
+not.
+
+APPENDIX G: THE 2–5 𝜇M WAVELENGTH RANGE
+Because the stellar contamination is concentrated shortward of 2 𝜇m
+(Section 3), we repeated the main analysis on the 2–5 𝜇m range
+alone, with the same templates, priors, sampler settings, injection
+grids, control sample, and limit procedure. Table G1 summarizes
+the results for GPTLS. Three points are worth recording. First, for
+CO2 the thresholds are about 10 ppm higher than on the full range.
+Dropping the blue half removes the most contaminated wavelengths
+but also part of the band information, and the two effects nearly
+cancel, so the amplitude limit is correspondingly slightly weaker
+(111 against 90 ppm). Second, the water offset on TRAPPIST-1 c
+falls from +72 to +11 ppm and the null mean on airless TRAPPISTMNRAS 000, 1–24 (2026)
+
+24
+
+A. D. Rathcke et al.
+
+1 b from +55 to +42 ppm, with a wider scatter. The floor is carried
+by the stellar water bands at 1.4 and 1.85 𝜇m and is largely removed
+with them, which is direct evidence that it is stellar water. Third, the
+methane offset of Section 6.3 disappears. The offset is +14 ppm with
+full coverage, the null is centred on zero, and TRAPPIST-1 c shows
+no excess (+0.14𝜎, 𝑝 = 0.40). The offset seen on the full range
+therefore comes from the methane bands shortward of 2 𝜇m.
+Table G1. Results of the 2–5 𝜇m analysis (GPTLS), in the same conventions
+as Tables 7, 6, and 8 (amplitudes in ppm). The rows give the injectionrecovery offset, posterior half-width, coverage, and detection thresholds on
+the evidence and posterior criteria on the four TRAPPIST-1 c epochs, then
+the TRAPPIST-1 b null mean and scatter, the TRAPPIST-1 c amplitude, and
+its offset from the null, and finally the 95 per cent limit on the planetary
+amplitude with 𝐴p ≥ 0 (floor-marginalized for CO2 and CH4 , statistical-only
+for H2 O).
+
+Offset 𝛽
+Half-width 𝜎 𝐴
+Coverage
+Threshold Δ ln Z > 3
+Threshold Δ ln Z > 5
+Threshold 𝑧 > 3
+Null mean 𝜇b
+Null scatter 𝜎b
+TRAPPIST-1 c amplitude 𝐴c
+Offset from null 𝛿 𝜎
+𝑝
+95 per cent limit
+
+CO2
+
+H2 O
+
+CH4
+
+−23
+41
+100%
+156
+178
+146
++4.7
+43.9
+−19.8
+−0.56
+0.71
+111
+
++11
+42
+100%
+124
+158
+116
++42.0
+56.1
++10.7
+−0.56
+0.72
+89
+
++14
+45
+100%
+131
+156
+116
++3.8
+57.3
++11.7
++0.14
+0.40
+138
+
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+MNRAS 000, 1–24 (2026)
+
+

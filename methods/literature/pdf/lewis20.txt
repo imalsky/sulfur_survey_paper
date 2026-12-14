@@ -1,0 +1,2043 @@
+Draft version October 20, 2020
+Typeset using LATEX twocolumn style in AASTeX63
+
+Into the UV: The Atmosphere of the Hot Jupiter HAT-P-41b Revealed
+
+arXiv:2010.08551v1 [astro-ph.EP] 16 Oct 2020
+
+N. K. Lewis ,1 H. R. Wakeford ,2 R. J. MacDonald ,1 J. M. Goyal ,1 D. K. Sing ,3, 4 J. Barstow ,5, 6
+D. Powell ,7 T. Kataria ,8 I. Mishra ,1 M. S. Marley ,9 N. E. Batalha ,9 J. I. Moses ,10 P. Gao ,11
+T. J. Wilson ,12 K. L. Chubb ,13 T. Mikal-Evans ,14 N. Nikolov ,15, 16 N. Pirzkal,17 J. J. Spake,18
+K. B. Stevenson ,19 J. Valenti ,15 and X. Zhang20
+1 Department of Astronomy and Carl Sagan Institute, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+2 School of Physics, University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol BS8 1TL, UK
+3 Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+4 Department of Earth and Planetary Sciences, Johns Hopkins University, Baltimore, MD 21218, USA
+5 School of Physical Sciences, Open University, Walton Hall, Kents Hill, Milton Keynes, MK7 6AA UK
+6 Department of Physics and Astronomy, University College London, Gower St, London WC1E 6BT, UK
+7 Department of Astronomy and Astrophysics, University of California, Santa Cruz, CA 95064, USA
+8 Jet Propulsion Laboratory, California Institute of Technology, 4800 Oak Grove Drive, Pasadena, CA 91109, USA
+9 NASA Ames Research Center, MS 245-3, Mountain View, CA 94035, USA
+10 Space Science Institute, 4765 Walnut Street, Suite B, Boulder, CO 80301, USA
+11 Department of Astronomy, University of California, Berkeley, CA 94720, USA
+12 University of Exeter, Physics Building, Stocker Road, Exeter, Devon, Ex4 4QL, UK
+13 SRON Netherlands Institute for Space Research, Sorbonnelaan 2, 3584 CA, Utrecht, Netherlands
+14 Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, 77 Massachusetts Avenue, 37-241,
+
+Cambridge, MA 02139, USA
+15 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+16 Department of Physics & Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+17 Space Telescope Science Institute 3700 San Martin Drive Baltimore, MD 21218, USA
+18 Division of Geological and Planetary Sciences, California Institute of Technology, Pasadena, CA 91125, USA
+19 Johns Hopkins APL, 11100 Johns Hopkins Rd, Laurel, MD 20723, USA
+20 Department of Earth and Planetary Sciences, University of California, Santa Cruz, CA 95064, USA
+
+(Published October 8, 2020)
+
+Submitted to ApJL
+ABSTRACT
+For solar-system objects, ultraviolet spectroscopy has been critical in identifying sources for stratospheric heating and measuring the abundances of a variety of hydrocarbon and sulfur-bearing species,
+produced via photochemical mechanisms, as well as oxygen and ozone. To date, less than 20 exoplanets have been probed in this critical wavelength range (0.2-0.4 µm). Here we use data from Hubble’s
+newly implemented WFC3 UVIS G280 grism to probe the atmosphere of the hot Jupiter HAT-P-41b in
+the ultraviolet through optical in combination with observations at infrared wavelengths. We analyze
+and interpret HAT-P-41b’s 0.2-5.0 µm transmission spectrum using a broad range of methodologies
+including multiple treatments of data systematics as well as comparisons with atmospheric forward,
+cloud microphysical, and multiple atmospheric retrieval models. Although some analysis and interpretation methods favor the presence of clouds or potentially a combination of Na, VO, AlO, and CrH to
+explain the ultraviolet through optical portions of HAT-P-41b’s transmission spectrum, we find that
+the presence of a significant H− opacity provides the most robust explanation. We obtain a constraint
+for the abundance of H− , log(H− ) = −8.65 ± 0.62 in HAT-P-41b’s atmosphere, which is several orders
+of magnitude larger than predictions from equilibrium chemistry for a ∼1700-1950 K hot Jupiter. We
+Corresponding author: Nikole K. Lewis
+nikole.lewis@cornell.edu
+
+2
+
+Lewis et al.
+show that a combination of photochemical and collisional processes on hot hydrogen-dominated exoplanets can readily supply the necessary amount of H− and suggest that such processes are at work in
+HAT-P-41b and many other hot Jupiter atmospheres.
+Keywords: Exoplanet atmospheres (487); Observational astronomy (1145); Exoplanet atmospheric
+composition (2021); Spectroscopy (1558)
+1. INTRODUCTION
+
+For more than 50 years now a variety of space-based
+observatories have provided a window into the ultraviolet (UV) properties of planetary objects (see review in
+Brosch et al. 2006). The UV provides a unique perspective on a number of physical processes in planetary
+atmospheres, such as photodissociation and photoionization, as well as containing unique spectral indicators
+for a broad range of atoms, ions, and molecules. In the
+solar system the energy source for stratospheric heating
+is often absorption of solar UV radiation, usually by high
+altitude molecules or hazes produced by photochemical
+processes, ozone in Earth’s stratosphere being the prototypical example. Other examples include UV absorption by aerosols in the giant planet stratospheres (e.g.
+Zhang et al. 2015). We now know that these UV-driven
+processes and spectral signatures are not just limited
+to the solar system. Exoplanets have been observed to
+also possess stratospheres (e.g. Evans et al. 2017) and
+display signatures of a variety of atmospheric aerosols
+(e.g. Sing et al. 2016) and ionic species (e.g. Sing et al.
+2019; Hoeijmakers et al. 2019). However, the number
+of exoplanet transits observed at UV and near-UV (0.20.4 µm) wavelengths is only about a dozen, which limits
+our ability to fully explore the atmospheric processes
+shaping these worlds. Here we expand the sample of
+exoplanets with UV through infrared (IR) observations
+with our exploration of HAT-P-41b that leverages data
+using a new observing strategy with the Hubble Space
+Telescope.
+HAT-P-41b is an inflated ‘hot Jupiter’ (0.8 MJ ,
+1.7 RJ , 1940 K) discovered orbiting an F-type star by
+Hartman et al. (2012). The quiet nature of the host
+star, highly inflated planetary atmosphere, and short orbital period make HAT-P-41b an ideal target for spectroscopic analysis to probe the physics and chemistry
+at work in this planet’s atmosphere. For this reason, HAT-P-41b was targeted for five observations as
+part of the Panchromatic Exoplanet Treasury Survey
+(PanCET GO-14767, PIs: Sing & Lopez-Morales) using
+three modes on Space Telescope Imaging Spectrograph
+(STIS) (E230M, 2×G430L, G750L gratings) and the
+G141 infrared grism on Wide Field Camera 3 (WFC3),
+that would provide a spectrum from 0.22–1.7 µm. To
+further leverage Hubble’s spectroscopic capabilities, our
+
+team also selected HAT-P-41b as the prime target to
+test the use of WFC3’s UVIS G280 grism (GO-15288,
+PIs: Sing & Lewis) on exoplanet time series studies.
+WFC3’s UVIS grism provides continuous coverage in a
+single observation from the UV to the optical and has
+the potential to replace the equivalent three modes on
+STIS traditionally used. While the WFC3/UVIS grism
+presents some challenges for both observational strategies and data reduction, it is able to produce high precision spectroscopy from the UV through visible (0.2–
+0.8 µm) at higher resolution than the combination of
+the optical STIS modes (see Wakeford et al. 2020 for
+full details).
+Here we present a detailed exploration of the physics
+and chemistry that is shaping the transmission spectrum of HAT-P-41b from 0.2-5.0 µm. We have leveraged
+data from the newly commissioned WFC3-UVIS G280
+mode (0.2-0.8 µm) and combined with observations of
+the system from WFC3-IR G141 mode (1.1-1.7 µm)
+and Spitzer’s Infrared Array Camera (IRAC) (3.6 and
+4.5 µm channels). We present an independent analysis
+of the PanCET WFC3 G141 data that was previously
+published as part of a population study by Tsiaras et al.
+(2018), and combine it with the data published by Wakeford et al. (2020). In interpreting our transmission spectrum of HAT-P-41b we employ a broad range of analysis
+tools and techniques including comparisons with atmospheric forward model grids, three-dimensional general
+circulation models, aerosol microphysics models, and
+three different atmospheric retrieval tools. We apply
+this bevvy of analysis tools to transmission spectra of
+HAT-P-41b that utilize two different reduction methods
+for the WFC3 UVIS G280 data to test the robustness of
+our interpretation to data reduction method employed.
+This work highlights that our interpretation of exoplanet
+atmospheric characterization observations are served by
+exploring multiple reductions of the same data and multiple analyses that can provide complementary views of
+the processes shaping exoplanetary atmospheres.
+2. OBSERVATIONS
+
+Observations of the transiting hot Jupiter HAT-P-41b
+were obtained with Hubble and Spitzer Space Telescopes
+over three different observing programs to construct the
+transmission spectrum from 0.2–5 µm. Details of the re-
+
+HAT-P-41b’s Atmosphere Revealed
+duction and data analysis of the Hubble WFC3 UVIS
+G280 grism spectra (GO-15288, PI: Sing & Lewis) and
+Spitzer IRAC 3.6 and 4.5 µm (13044, PI: Deming) data
+can be found in Wakeford et al. (2020). In that work
+they present different analysis methods on the newly
+implemented UVIS grism mode, that result in two independent but consistent transmission spectra of approximately 60 measurements in 10 nm bins from 0.2–0.8 µm.
+The Spitzer measurements at 3.6 and 4.5 µm are used to
+further constrain the system parameters, a/R∗ , inclination, and orbital period which are then fixed in the spectroscopic analysis to prevent arbitrary offsets between
+the measurements. Here we outline the data analysis
+performed on the Hubble WFC3 IR G141 transmission
+spectra taken as part of the Hubble PanCET program
+(GO-14767, PI: Sing & Lopez-Morales) used to measure
+the planet’s near-IR spectrum, which is critical to the
+full interpretation of the atmosphere.
+A single transit of HAT-P-41b was observed on 2016
+October 16 using Hubble’s WFC3 IR G141 grism, 1.1–
+1.7 µm. The observations were conducted in spatial scan
+mode on the 256 subarray with an exposure time of 81
+seconds and a scan rate of 0.072”/s resulting in a scan
+length of approximately 45 pixels on the detector. The
+nearby companion is also visible in the scan and overlaps with the target spectrum by approximately 30 pixels. We therefore use the difference imaging technique
+(e.g., Kreidberg et al. 2014; Evans et al. 2016) to sample the target scan (NSAMP = 12) and reconstruct the
+target spectrum without the influence of the companion
+star. To ensure a robust interpretation of the full planetary transmission spectrum we opt not to use the published G141 transmission spectrum presented by Tsiaras
+et al. (2018) as Wakeford et al. (2020) provides updated
+HAT-P-41b system parameters that should be used consistently across reductions of the Hubble WFC3/UVIS
+G280, WFC3/IR G141 and Spitzer IRAC 3.6 and 4.5 µm
+observations used to construct the UV through IR spectrum considered in this study.
+We first analyse the broadband lightcurve from 1.1–
+1.7 µm prior to dividing the spectrum into multiple spectroscopic bins. The observation spanned 5 HST orbits,
+in this analysis we follow standard practices and discard the first orbit and the first exposure in each orbit as they are subject to additional systematics (e.g.,
+Deming et al. 2013; Sing et al. 2016). We analyze the
+transit time-series data using the instrument systematics marginalization technique outlined by Wakeford
+et al. (2016), that has been successfully applied to a
+range of datasets (e.g., Kilpatrick et al. 2018; Sing et al.
+2016; Wakeford et al. 2017, 2018, 2020). For a consistent analysis between all datasets we fix the system
+
+3
+
+parameters determined in Wakeford et al. (2020); orbital period = 2.69404861 days, inclination = 89.17o , and
+a/R∗ = 5.55. We also apply the same technique used to
+calculate the limb-darkening coefficients over the desired
+wavelengths; 3D stellar models using a 4-parameter nonlinear limb-darkening law. This ensures that there are
+no offsets between each dataset that would compromise
+the interpretation, which would be the case if using previously published analysis of these data from Tsiaras
+et al. (2018) that employ different assumptions (see Appendix A for more details).
+We obtained a transit depth precision of 12 ppm on
+the broadband lightcurve, with an average precision of
+40 ppm in 47 nm bins from 1.1–1.7 µm. We tested a
+range of binning options along the spectrum and found
+the 47 nm bins to be consistent in the structure of the
+resultant transmission spectrum while minimizing the
+scatter of the light curve residuals. Each lightcurve is
+independently analysed correcting for systematics using
+a grid of 50 sudo-stochastic polynomial models that account for observatory and instrument based systematics
+(see Wakeford et al. 2016). For each lightcurve we calculate the maximum likelihood estimation based on the
+Akaike information criterion (AIC) for each of the 50 potential systematic models. These are then used as an approximation of the evidence for that systematic correction and converted into a normalized weight. The transit depth measured based on the fit of each systematic
+model is then marginalized based on the weight assigned
+to the model such that the marginalized transit depth
+is representative of the evidence across all 50 models.
+This method is applied to each spectroscopic light curve
+measured in each wavelength bin (see spectroscopic light
+curves in the supplementary material). The full transmission spectrum we obtain for HAT-P-41b from 0.2–
+5 µm, combining the IR measurements with the UVIS
+and Spitzer data, is presented in Figure 1.
+3. SPECTRAL ANALYSIS
+
+Our initial comparison of HAT-P-41b’s transmission
+spectrum with theoretical predictions for the planet
+(Figure 1) highlights that further exploration of the
+physical and chemical processes shaping the spectrum
+is needed. Here we employ a multiple modelling approach to ensure that we fully explore these processes
+and our interpretation of HAT-P-41b’s spectrum is robust. We first employ one-dimensional (1D) scalable
+forward models that assume equilibrium chemistry and
+provide a range of parameterizations to represent the
+presence of aerosols in the atmosphere. We then leverage predictions from a three-dimensional (3D) general
+circulation model for HAT-P-41b to guide exploration of
+
+4
+
+Lewis et al.
+
+1.20
+
+Uniform cloud
+10x scattering
+1100x scattering
+WFC3/UVIS G280 Jitter
+WFC3/UVIS G280 Marginalized
+WFC3/IR G141 + Spitzer
+
+Transit Depth (%)
+
+1.15
+1.10
+1.05
+1.00
+0.95
+0.90
+0.2
+
+0.3
+
+0.4
+
+0.6
+
+0.8 1.0
+1.5
+Wavelength ( m)
+
+2.0
+
+2.5 3.0
+
+4.0
+
+5.0
+
+Figure 1. HAT-P-41b’s transmission spectrum from 0.2–5.0 µm (red/blue/grey points) obtained via observations with Hubble’s
+WFC3 UVIS G280 (0.2–0.8 µm) and IR G141 (1.1–1.7 µm) grisms and Spitzer’s IRAC Ch1 (3.6 µm) and Ch2 (4.5 µm)
+photometry. We include two reductions of the WFC3 UVIS G280 data that employ marginalization (blue circles) and jitter
+decorrelation (red squares) treatments of systematics. Theoretical transmission spectra from atmospheric models specific to
+HAT-P-41b from Goyal et al. (2019) are shown for comparison. Atmospheric models with large amounts of scattering due to
+the presence of small particles in the atmosphere (light green line) best match the Hubble WFC3 IR G141 and Spitzer Ch1 and
+Ch2 observations, but fail to match the Hubble WFC3 UVIS G280 observations where models with low scattering (teal line)
+and/or a uniform cloud deck (dark purple line) are preferred. This highlights the need for NUV (0.2–0.4 µm) and optical in
+additional to IR (1.0-5.0 µm) observations to robustly probe exoplanet atmospheres.
+
+aerosol formation using a microphysical model. Finally,
+we conduct a series of atmospheric retrieval analyses to
+infer the atmospheric composition of HAT-P-41b. In all
+our analyses we consider both the marginalization and
+jitter decorrelation treatments of the systematics for the
+Hubble WFC3 UVIS G280 data. Exploration of the similarities and differences in our inferences from these forward and inverse modelling approaches will allow us to
+robustly identify the physics and chemistry at work in
+HAT-P-41b’s atmosphere.
+3.1. Comparisons with Forward Models
+We begin our exploration of HAT-P-41b’s atmosphere
+by comparing our observed spectra with a grid of 1D forward models. The Goyal et al. (2019) library of ‘generic’
+exoplanet transmission spectra spans a broad range
+of atmospheric compositions, temperature, and aerosol
+properties, under the assumption of equilibrium chemistry. Our fitting procedure follows a similar methodology to Wakeford et al. (2018), repeated for each WFC3
+UVIS G280 data reduction. The resulting best fitting
+models for the jitter detrending and marginalization reductions are shown in Figure 2 (top panel). Though
+
+the forward model grid can fit most of the observations,
+mismatches occur in several spectral regions, especially
+near 1.5 and 3.6 µm. As a result, the χ2ν values for this
+equilibrium model were 2.24 and 2.60 for the jitter and
+marginalization cases, respectively.
+We find slight variations between the preferred forward models for each data reduction. The best fitting
+model for the marginalization data reduction estimates
+the atmospheric temperature at the pressures probed
+via transmission as 1400 K, with a solar metallicity, solar carbon-to-oxygen (C/O) ratio (0.56), and a significant cloud deck. In contrast, the best fitting model
+for the jitter detrending reduction approach prefers a
+colder atmosphere (900 K), 10× solar metallicity, subsolar C/O (0.35), and a significant cloud deck. The fits are
+broadly consistent within the limits provided by their
+pseudo-probability distributions1 . However, note that
+the best fitting model in the marginalization case allows for the presence of VO, which can be present under
+1 All our pseudo-probability distributions are available in the on-
+
+line supplementary material.
+
+5
+
+HAT-P-41b’s Atmosphere Revealed
+
+1.20 ×10
+
+HAT-P-41b: Chemical Equilibrium
+
+Transit Depth (Rp /R ∗ )2
+
+1.16
+
+2
+
+1.12
+
+ATMO fit (Marginalization)
+ATMO fit (Jitter)
+Marginalization Data
+Jitter Data
+
+1.08
+1.04
+1.00
+0.96
+0.92
+0.88
+
+WFC3 G280
+
+0.2
+
+0.3
+
+1.16 ×10
+
+0.6
+
+0.8 1.0
+
+Spitzer
+
+1.5
+
+2.0 2.5 3.0
+
+Wavelength ( m)
+
+4.0 5.0
+
+2
+
+HAT-P-41b: Self-consistent Clouds
+
+Transit Depth (Rp /R ∗ )2
+
+1.12
+
+0.4
+
+WFC3 G141
+
+CARMA
+Marginalization Data
+Jitter Data
+
+1.08
+1.04
+1.00
+0.96
+0.92
+0.88
+0.3
+
+WFC3 G280
+
+0.4
+
+WFC3 G141
+
+0.6
+
+0.8
+
+1.0
+
+1.5
+
+Wavelength ( m)
+
+Spitzer
+
+2.0
+
+2.5 3.0
+
+4.0
+
+5.0
+
+Figure 2. Forward model fits to HAT-P-41b’s transmission spectrum. Top: chemical equilibrium grid fit. Two independent
+WFC3 UVIS G280 data reduction techniques are shown: marginalization (blue) and jitter decorrelation (red). For each data
+reduction, the best fitting model from the Goyal et al. (2019) grid is displayed. Both fits favor a cloud deck to explain the
+continuum UVIS data, while the marginalization fit additionally includes VO opacity to fit optical substructure. Neither model
+can fit the two reddest WFC3 IR G141 data points nor the 3.6 µm Spitzer point. Bottom: self-consistent microphysical
+cloud model fit. Vertical cloud distributions are computed using CARMA (Gao et al. 2018), assuming solar metallicity, with
+transmission spectra computed as in Powell et al. (2019). The assumed temperature and vertical mixing profiles are perturbed
+from the globally averaged GCM profiles of Figure 3 to identify the model with minimal residuals. The best-fitting model favors
+a population of Al2 O3 clouds at ∼ 10−1 − 10−3 bar. The clouds become optically thin at longer wavelengths, resulting in an
+improved fit to the 3.6µm Spitzer point, but struggle to capture the WFC3 G141 H2 O feature in the optically thick regime.
+
+6
+
+Lewis et al.
+
+chemical equilibrium assumptions at 1400 K at relevant
+atmospheric pressures, to explain the spectral structure
+shortwards of 1 µm (Figure 2, top panel). This illustrates a degree of sensitivity to the chosen data reduction technique - we further quantify this in section 3.3.
+Our forward model comparison indicates clouds could
+play a key role in shaping HAT-P-41b’s transmission
+spectrum. However, our grid includes clouds via a simple cloud deck pressure decoupled from the atmospheric
+dynamics and thermochemical structure. We therefore
+verified the plausibility of the formation and advection
+of clouds in HAT-P-41b’s atmosphere by running a general circulation model using the SPARC/MITgcm (e.g.
+Showman et al. 2009; Kataria et al. 2016). We assume the same physical parameters of HAT-P-41b used
+throughout this study and a solar metallicity atmospheric composition consistent with the preferred 1D atmospheric models. The resulting globally and spatiallyaveraged temperature and vertical mixing profiles for
+the dayside, nightside, and each terminator are shown in
+Figure 3. The temperature profiles of the west (morning; green profiles) and east (evening; purple profiles)
+terminators cross multiple condensation curves indicating that a broad range of cloud species may be present
+in HAT-P-41b’s observable atmosphere. The ∼ 200 K
+difference between the terminators may drive differing
+cloud properties on each limb of the planet. With their
+plausibility and constraints on vertical mixing established, we turn to detailed microphysical modelling to investigate the physical nature and composition of clouds
+in the atmosphere of HAT-P-41b.
+
+3.2. Predictions for Cloud Formation
+We simulate cloud distributions for HAT-P-41b using
+the Community Aerosol and Radiation Model for Atmospheres (CARMA). CARMA is a one-dimensional binscheme aerosol microphysics model that computes vertical and size distributions of aerosol particles. CARMA
+solves a discretized continuity equation that accounts
+for aerosol nucleation, condensation, evaporation, and
+transport (see Gao et al. 2018, and references therein).
+The specific microphysical setup that we use for modeling condensational clouds in this work is described by
+Powell et al. (2019) and has been shown to reproduce
+trends in Hot Jupiter cloudiness across a broad range
+of parameter space. In this work we do not vary the
+microphysical parameters of the condensate species and
+we assume that the volatile species in the atmosphere
+have a solar abundance. We post-process these results
+to calculate transmission spectra using a modified version of Exo-Transmit that includes a Mie theory pre-
+
+scription for the cloud opacities as described by Powell
+et al. (2019).
+To model the observations of HAT-P-41b, we must
+choose input planetary properties. As the atmospheric
+metallicity and microphysical parameters are held constant, the remaining tunable parameters are the temperature profile and the amount of atmospheric vertical
+mixing. For both parameters, we begin by considering
+the globally averaged 3D GCM temperature and vertical mixing profile shown in Figure 3. We then vary both
+profiles by a constant factor, as both parameters are not
+well constrained, to derive cloud properties that give rise
+to simulated spectra that best match the observations.
+The best-fitting model, shown in Figure 2 (bottom
+panel), is 400 K hotter than the globally-averaged temperature profile from the 3D GCM and has two ordersof-magnitude less global mixing. The increase in temperature limits the supersaturation of the condensible
+species and thus the formation of clouds. This increase
+in temperature is consistent with temperature variations
+seen in the GCM, especially limb-to-limb variations (e.g.
+Kataria et al. 2016). Reducing the amount of vertical
+mixing further limits the formation of clouds as well as
+the vertical extent in the atmosphere of the cloud particles (see Powell et al. 2019). The level of reduction in the
+vertical mixing calculated from the GCM is consistent
+with studies of GCM tracer transport where the derived
+mixing of tracers is commonly two orders of magnitude
+less efficient than the transport of atmospheric gases
+(e.g. Parmentier et al. 2013). Both of these effects give
+rise to a population of large aluminum (Al2 O3 ) clouds
+at ∼ 10−1 − 10−3 bar that dominate the cloud opacity.
+These clouds are optically thick at short wavelengths
+and optically thin at longer wavelengths (Vahidinia et al.
+2014). The results of this one-dimensional globally averaged cloud modeling result in a similar spectral fit to
+the first order forward models considered in section 3.1
+(e.g. the jitter fit in the top panel of Figure 2). However, the inclusion of wavelength-dependant cloud opacities improves the fit at 3.6 µm. Nevertheless, this cloud
+model fails to reproduce the full shape of the H2 O feature centered at 1.4 µm. The corresponding χ2ν values
+for this cloud model were 2.67 and 2.85 for the jitter
+and marginalization cases, respectively. As an additional sanity check, we ran simple Mie theory model
+comparisons (Wakeford & Sing 2015), which required
+large (∼0.5-10 µm) particles that result in gray opacities out to 2 µm and miss key molecular absorption
+features. In seeking a model capable of explaining the
+observations over the full wavelength range, we turn now
+to retrieval analyses.
+
+7
+
+HAT-P-41b’s Atmosphere Revealed
+
+Global average
+Dayside Average
+Nightside Average
+East term average
+West term average
+CARMA best fit
+
+-5
+
+Pressure (bars)
+
+10-4
+
+10
+
+-3
+
+10
+
+-2
+
+Cr
+
+O
+Al 2 3
+iO 3
+CaT e
+F
+SiO 4
+Mg 2
+iO 3
+MgS
+
+MnS
+
+800
+
+S
+Na 2
+
+600
+
+ZnS
+
+100
+
+KCl
+
+10-1
+
+1000 1200 1400 1600 1800 2000 2200
+Temperature (K)
+
+10
+
+Pressure (bars)
+
+10
+
+-5
+
+10-4
+
+10
+
+-3
+
+10
+
+-2
+
+Global average
+Dayside Average
+Nightside Average
+East term average
+West term average
+CARMA best fit
+
+10-1
+100
+7
+10
+
+10
+
+8
+
+10
+k
+
+9
+
+10
+2
+
+zz
+
+10
+
+10
+
+11
+
+-1
+
+(cm s )
+
+Figure 3. Average pressure-temperature (PT) profiles (left) and vertical diffusion coefficient (kzz , right) derived from threedimensional general circulation model for HAT-P-41b. The average PT profiles intersect with the condensation curves of a
+number of potential cloud species (dotted lines in left panel), which indicates that clouds could play a critical role throughout
+HAT-P-41b’s atmosphere. The strength of the predicted vertical mixing in HAT-P-41b’s atmosphere (right panel) highlights
+that clouds formed at the bar level or below could be easily advected into the observable portion of the atmosphere near a
+millibar. Profiles for temperature and kzz that provided the CARMA model best fit to the data are shown for comparison.
+
+3.3. Atmospheric Retrieval Analyses
+Atmospheric retrievals relax many aforementioned assumptions, such as chemical equilibrium, opting instead
+to parametrize the atmospheric state. Bayesian sampling techniques explore millions of potential states,
+comparing their resultant transmission spectra with observations to derive posterior probability distributions
+for each model parameter. This inverse approach allows
+atmospheric properties, such as chemical abundances,
+temperature profiles, and cloud properties, to be retrieved directly from the data.
+Our retrieval philosophy employs two central principles to ensure robust atmospheric inferences. First, we
+conduct retrievals for each data reduction separately, establishing the sensitivity of derived atmospheric properties to different reduction techniques. Secondly, three
+different retrieval codes are independently applied to
+each data reduction: POSEIDON (MacDonald & Madhusudhan 2017), NEMESIS (Irwin et al. 2008; Barstow
+et al. 2017; Krissansen-Totton et al. 2018), and ATMO
+(Amundsen et al. 2014; Tremblin et al. 2015; Wakeford
+et al. 2017). We can thereby quantify the impact on our
+results of differing modelling choices (e.g. molecular line
+lists, temperature profiles, cloud parametrizations).
+We consider an extensive range of potential atmospheric components. Our investigations include opacity due to the following chemical species: H2 , He,
+H− , Na, K, Li, TiO, VO, AlO, SiO, TiH, CrH, FeH,
+AlH, CaH, SiH, H2 O, CH4 , CO, CO2 , NH3 , HCN,
+NO, H2 S, SH, PH3 , and C2 H2 . Isothermal (NEMESIS and ATMO) and non-isothermal temperature struc-
+
+tures (POSEIDON, Madhusudhan & Seager 2009) were
+considered. Three cloud models were examined: (i)
+an opaque cloud deck with a vertically-uniform haze
+(ATMO, Wakeford et al. 2017); (ii) a single cloud deck,
+with variable top and base pressures, and power law
+extinction with a variable index (NEMESIS, Barstow
+et al. 2017); and (iii) patchy clouds and haze around
+the terminator (POSEIDON, MacDonald & Madhusudhan 2017). Although these cloud prescriptions do not
+explicitly include Mie scattering calculations, our model
+fitting exercise with CARMA (see Section 3.2) demonstrates that more complex microphysical prescriptions
+for clouds do not fully explain the observed spectrum
+of HAT-P-41b. The influence of stellar contamination
+was also considered in the retrieval process (NEMESIS,
+e.g. Pinhas et al. 2018). Iterative expansion of the considered molecules was performed between the three retrieval codes until a minimal basis set was identified. All
+three codes use nested sampling to explore the parameter space, either via MultiNest (NEMESIS and POSEIDON, Feroz & Hobson 2008; Feroz et al. 2009, 2013;
+Buchner et al. 2014) or dynesty (ATMO, Speagle 2020).
+Our retrieved transmission spectra are compared to
+the observations of HAT-P-41b in Figure 4. Contrasting with the forward models of the previous sections, the
+retrievals prefer a combination of gas phase optical opacity sources instead of clouds. Specifically, at least one of
+
+8
+
+Lewis et al.
+
+1.20 ×10
+
+HAT-P-41b: Jitter Retrieval
+
+POSEIDON
+NEMESIS
+ATMO
+Data
+
+Transit Depth (Rp /R ∗ )2
+
+1.16
+
+2
+
+1.12
+1.08
+1.04
+1.00
+0.96
+0.92
+0.88
+
+WFC3 G280
+
+0.84
+0.2
+1.20 ×10
+
+0.4
+
+0.6
+
+0.8 1.0
+
+1.5
+
+Wavelength ( m)
+
+Spitzer
+
+2.0 2.5 3.0
+
+4.0 5.0
+
+2
+
+HAT-P-41b: Marginalization Retrieval
+
+Transit Depth (Rp /R ∗ )2
+
+1.16
+
+0.3
+
+WFC3 G141
+
+1.12
+
+POSEIDON
+NEMESIS
+ATMO
+Data
+
+1.08
+1.04
+1.00
+0.96
+0.92
+0.88
+0.84
+0.2
+
+WFC3 G280
+
+0.3
+
+0.4
+
+WFC3 G141
+
+0.6
+
+0.8 1.0
+
+1.5
+
+Wavelength ( m)
+
+Spitzer
+
+2.0 2.5 3.0
+
+4.0 5.0
+
+Figure 4. Atmospheric retrievals of HAT-P-41b’s transmission spectrum. Top: jitter decorrelation reduction. Bottom: systematic marginalization reduction. Each panel shows the median retrieved spectrum (solid lines) and 1σ confidence regions
+(shading) from three retrieval codes: POSEIDON (purple), NEMESIS (green), and ATMO (blue) (MacDonald & Madhusudhan
+2017; Barstow et al. 2017; Wakeford et al. 2017). All models are binned to a common spectral resolution (R = 100) for clarity.
+The three codes achieve an excellent fit across the full wavelength range, concurring on the presence of at least one significant
+opacity source in the visible and near-UV (H− , Na, CrH, VO, or AlO - see Appendix C for a spectral decomposition), H2 O in
+the near-infrared, and an absence of clouds in the observable atmosphere. This interpretation holds for both reductions.
+
+HAT-P-41b’s Atmosphere Revealed
+H− , AlO, CrH, or VO2 , in addition to Na, are required
+to explain the WFC3 UVIS G280 observations. By invoking chemical species with strong near-UV to visible
+opacities, but weak infrared opacities, the infrared observations can be well fit by H2 O alone. In particular,
+there is a clear preference for the bound-free opacity of
+the hydrogen anion, H− , which provides a smooth continuum across the UVIS range before falling off rapidly
+as the ionization threshold (∼ 1.64 µm) is approached.
+This continuum has similar spectral characteristics to a
+cloud deck across the UVIS range, potentially explaining
+the preference for clouds in our forward models (which
+do not include H− ). The other inferred opacity sources
+are somewhat sensitive to the retrieval code3 and chosen
+data reduction, as we demonstrate below. Nevertheless,
+all three retrieval codes agree on the interpretation of a
+strong near-UV to visible chemical opacity source, without the need for clouds in the observable atmosphere.
+3.4. The Atmospheric Composition of HAT-P-41b
+We detect the presence of H2 O in HAT-P-41b’s atmosphere at & 5σ confidence (jitter: 6.2σ; marginalization: 5.1σ). The visible and near-UV observations
+additionally require at least one other prominent opacity source, with candidates identified as H− , CrH, AlO,
+VO, or Na. Besides these species, our initial retrievals
+- ranging in complexity from 12 to 37 free parameters
+- included many parameters left largely unconstrained
+by the present observations (e.g. temperature structure
+and cloud properties). Consequently, the best-fitting χ2ν
+ranged from ∼ 1.7 to 3.0 (see Appendix B). We therefore
+constructed an 8-parameter ‘minimal’ model, including
+only those parameters found necessary (via the Bayesian
+evidence) to explain the observations: an isothermal,
+clear, atmosphere with H2 O, H− , Na, CrH, AlO, and
+VO. This best-fitting model attains χ2ν = 1.50 and 1.72
+for the jitter and marginalization cases, respectively.
+The χ2ν values obtained by our best-fitting retrieval
+models demonstrate a greatly improved quality of
+fit compared to the chemical equilibrium and selfconsistent cloud models considered in Sections 3.1 and
+3.2. However, we note that our chi-squared values still
+suggest some level of tension between the data and models. Under frequentist metrics one could still consider
+rejecting all the models presented here, but this argument assumes that both the data and models perfectly
+
+9
+
+capture all noise sources and atmospheric physics. Tactics such as error bar inflation (as done in studies such
+as Line et al. 2015; Zhang et al. 2018; Colón et al. 2020)
+and incorporating models of additional complexity (e.g.
+see discussion in Gibson 2014; Parviainen 2018) could
+be used to further reduce these chi-squared values, but
+could obfuscate our physical interpretation for HAT-P41b from these data and associated inter-model comparisons. It is important to note that both H2 O and
+UV-optical opacity sources are independently required
+to explain the observations, irrespective of chi-squared
+tests, as established by our Bayesian model comparisons.
+With reference to our best-fitting ‘minimal’ model, we
+conducted a series of Bayesian model comparisons with
+POSEIDON to compute detection significances for each
+inferred UV-optical chemical species. The jitter reduction yields moderate evidence for H− (2.9σ), weak evidence for CrH (2.7σ) and AlO (2.4σ), and a tentative
+hint of Na (2.0σ). The marginalization reduction yields
+moderate evidence for Na (2.9σ), weak evidence for H−
+(2.6σ) and CrH (2.5σ), and tentative hints of AlO (1.9σ)
+and VO (1.7σ). The specific spectral features giving
+rise to these inferences are shown in Appendix C (see
+Figure 7). The differing significances for Na and VO
+highlight the sensitivity of some atmospheric inferences
+to specific data reductions. However, our most rigorous conclusion holds for both reductions: at least one of
+H− , CrH, AlO, or VO is required at > 5σ (jitter: 5.1σ;
+marginalization: 5.5σ) to explain HAT-P-41b’s transmission spectrum.
+The retrieved abundances for each inferred chemical
+species4 are shown in Figure 5. All three codes provide
+precise H2 O abundances. Across both data reductions
+and all three retrieval codes, the retrieved H2 O abundance spans log(H2 O) ≈ -3.4 to -1.6 (with a mean precision of 0.5 dex). The H2 O abundances from ATMO are
+& 0.4 dex higher than those retrieved by NEMESIS and
+POSEIDON. Nevertheless, the retrieved abundances are
+consistent to 1σ - see Table 1. These results illustrate
+that the chosen data reduction technique at visible wavelengths can alter retrieved H2 O abundances by . 0.5
+dex. We additionally report a precise H− abundance,
+consistent across all three retrieval codes and both data
+reductions, with a mean value of log(H− ) = −8.65±0.62.
+Abundance constraints for the other inferred species are
+relatively weak, and can vary significantly between different retrieval codes and data reductions (e.g. the VO
+posteriors in Figure 5). However, the derived H2 O and
+
+2 Absorption data for H− , AlO, CrH and VO are taken from John
+
+(1988), Patrascu et al. (2015), Bernath (2020), and McKemmish
+et al. (2016), respectively.
+3 Note that NEMESIS does not currently support CrH, while
+ATMO does not support AlO.
+
+4 The
+
+abundances for other included chemical species are constrained only by upper bounds - see the supplementary material.
+
+10
+
+Lewis et al.
+
+Probability density (normalized)
+
+1.0
+
+1.0
+
+H−
+
+1.0
+
+AlO
+
+CrH
+
+1.0
+
+VO
+
+1.0
+
+0.8 POSEIDON
+NEMESIS
+ATMO
+
+0.8
+
+0.8
+
+0.8
+
+0.8
+
+0.8
+
+0.6
+
+0.6
+
+0.6
+
+0.6
+
+0.6
+
+0.6
+
+0.4
+
+0.4
+
+0.4
+
+0.4
+
+0.4
+
+0.4
+
+0.2
+
+0.2
+
+0.2
+
+0.2
+
+0.2
+
+0.2
+
+0.0
+
+6
+
+1.0
+
+Probability density (normalized)
+
+1.0
+
+H2 O
+
+Jitter
+
+5
+
+4
+
+3
+
+log (XH2O )
+
+2
+
+1
+
+0.0
+
+12 11 10
+
+9
+
+8
+
+log (XH )
+
+7
+
+6
+
+0.0
+
+10 9
+
+−
+
+1.0
+
+Marginalization H 2 O
+
+H
+
+8
+
+7
+
+6
+
+log (XAlO )
+
+5
+
+1.0
+
+−
+
+4
+
+3
+
+0.0
+
+10 9 8 7 6 5 4 3 2 1
+
+1.0
+
+AlO
+
+0.0
+
+log (XCrH )
+
+CrH
+
+10 9 8 7 6 5 4 3 2
+
+0.0
+
+log (XVO )
+
+1.0
+
+VO
+
+log (XNa )
+
+0.8
+
+0.8
+
+0.8
+
+0.8
+
+0.8
+
+0.6
+
+0.6
+
+0.6
+
+0.6
+
+0.6
+
+0.6
+
+0.4
+
+0.4
+
+0.4
+
+0.4
+
+0.4
+
+0.4
+
+0.2
+
+0.2
+
+0.2
+
+0.2
+
+0.2
+
+0.2
+
+6
+
+5
+
+4
+
+3
+
+log (XH2O )
+
+2
+
+1
+
+0.0
+
+12 11 10
+
+9
+
+8
+
+log (XH )
+−
+
+7
+
+6
+
+0.0
+
+10 9
+
+8
+
+7
+
+6
+
+log (XAlO )
+
+5
+
+4
+
+3
+
+0.0
+
+10 9 8 7 6 5 4 3 2 1
+
+log (XCrH )
+
+0.0
+
+10 9 8 7 6 5 4 3 2
+
+log (XVO )
+
+10 9 8 7 6 5 4 3 2 1
+
+1.0
+
+0.8 POSEIDON
+NEMESIS
+ATMO
+
+0.0
+
+Na
+
+0.0
+
+Na
+
+10 9 8 7 6 5 4 3 2 1
+
+log (XNa )
+
+Figure 5. Retrieved atmospheric composition of HAT-P-41b. The histograms show marginalized posterior probability distributions for the volume mixing ratios of each chemical species inferred by at least one retrieval code. The posteriors from
+POSEIDON (purple), NEMESIS (green), and ATMO (blue) are compared. Where a retrieval code does not include a given
+species, no histogram is shown. The error bars give the median retrieved abundances and ±1σ confidence levels. The retrievals
+agree on a 5σ detection of H2 O and evidence of at least one visible to near-UV absorber at 3σ confidence. The retrieved
+abundances from each code, and for each data reduction, are broadly consistent within their respective 1σ confidence regions.
+
+H− abundances are robust to both modelling choices and
+data reduction techniques. We note that these abundances are with respect to the original ‘full’ retrievals
+(see Table 1), ensuring that model uncertainty (overlapping absorption features, cloud-chemistry degeneracies,
+etc.) are automatically encoded in the quoted values.
+However, biases may still arise from neglected model
+complexity. In particular, retrieved H2 O and H− abundances from 1D retrieval methods can be biased by up to
+1 dex if compositional gradients arise between the morning and evening terminators (MacDonald et al. 2020).
+Such a bias would cause a slight overestimation in our
+retrieved H2 O abundances, and underestimate in our
+H− abundances (see MacDonald et al. 2020, Figure 3).
+The precise H2 O abundances we obtain can be converted into estimates of the atmospheric metallicity.
+By ‘metallicity’, we refer to the atmospheric O/H ratio relative to that of its star ([Fe/H] = 0.21, Stassun
+et al. (2017)). The retrieved molecular abundances are
+mapped into O/H ratios as in MacDonald & Madhusudhan (2019). We note that our metallicities should only
+be considered accurate to a factor of two5 , given that the
+5 At HAT-P-41b’s temperature, approximately half of the atmo-
+
+spheric O is expected to reside in CO (Madhusudhan 2012).
+
+current data are insensitive to CO. The metallicities derived by POSEIDON and NEMESIS are consistent with
+the stellar metallicity of HAT-P-41 for the marginal+3.80
+ization reduction: 1.73+6.26
+−1.24 × stellar and 1.22−0.92 ×
+stellar, respectively. The ATMO retrievals find ∼ 4×
+higher metallicities (due to the aforementioned higher
+H2 O abundances): 4.35+10.43
+−2.99 × stellar for the marginalization reduction. Comparatively, the jitter reduction
+favours slightly super-stellar metallicities: 3.65+5.59
+−2.25 ×
+stellar (POSEIDON), 1.79+4.66
+×
+stellar
+(NEMESIS),
+−1.33
+and 9.57+8.43
+−5.28 × stellar (ATMO). Nevertheless, all derived metallicities are consistent with the stellar value
+to 2σ. Overall, the metallicities derived by the different
+retrieval codes are consistent with each other. We conclude that the metallicity of HAT-P-41b’s atmosphere is
+consistent with being stellar, or slightly super-stellar, in
+line with expected mass-metallicity trends.
+3.5. The Case for Disequilibrium Chemistry
+Our retrieved abundances for visible to near-UV absorbers require an atmosphere in chemical disequilibrium. Here we consider disequilibrium mechanisms that
+might enhance the atmospheric abundance of AlO, CrH,
+and H− in HAT-P-41b’s atmosphere, the species common to both the jitter and marginalization data reduction analyses (see discussion in section 3.4). At the
+
+HAT-P-41b’s Atmosphere Revealed
+retrieved terminator temperature6 (∼ 1000 ± 200 K),
+the equilibrium abundances of CrH and AlO for a solar
+metallicity atmosphere are respectively ∼ 7 and 5 orders of magnitude below those we infer (Woitke et al.
+2018), which represents a significant discrepancy between the retrieved and equilibrium chemistry predicted
+abundances as well as the atmospheric metallicity we infer from the retrieved H2 O abundance. Even at depth in
+HAT-P-41b’s atmosphere (P ∼ 1 bar, T ∼ 2000 K) the
+expected abundances for CrH and AlO are several orders
+of magnitude less than the retrieved abundances (Woitke
+et al. 2018), which makes it difficult for a mechanism
+such as vertical quenching to account for their disequilibrium abundances. Given this difficulty in identifying
+a plausible mechanism for a significant enhancement of
+CrH or AlO in HAT-P-41b’s atmosphere we turn our
+attention to H− , which had the highest statistical significance (2.6–2.9σ) of the UV-optical absorbing species
+we considered in our retrievals. Under equilibrium thermochemistry, H− is not expected to exist in appreciable
+(≥10−9 mole fraction) quantities for T . 2500 K (Kitzmann et al. 2018). We verified the need for H− opacity by conducting an additional ATMO retrieval with
+chemical equilibrium enforced. This retrieval raised the
+atmospheric temperature to & 2500 K, far above Teq
+and predictions from the GCM (Figure 3), to create H−
+opacity with an abundance consistent with that found
+by our free retrievals (see the supplementary material).
+We explored the potential for photochemistry to enhance the abundance of H− in a hot Jupiter with
+T . 2500 K like HAT-P-41b. In the pressure regions
+probed by transits (∼1 mbar), Lavvas et al. (2014)
+show that electron densities will be roughly an order of magnitude higher than predictions from thermal ionization only. It is also expected that photochemistry will enhance the neutral H abundance by
+many orders of magnitude higher than those predicted
+by equilibrium chemistry (e.g. Liang et al. 2003; Moses
+et al. 2011). This expected increase in electron densities and neutral H abundance in the atmosphere of
+a hot Jupiter like HAT-P-41b increases the chance
+for production of H− via radiative electron attachment (H + e− → H− + γ), collisional electron attachment (H + e− + M → H− + M), and dissociative electron attachment (H2 + e− → H + H− ). For conditions
+relevant to HAT-P-41b, the latter process likely dominates, due to the prevalence of H2 and the moderately
+large rate coefficient of order of 10−13 cm3 s−1 (Janev
+6 Our retrieved temperature profiles are available in the supple-
+
+mentary material.
+
+11
+
+et al. 2003). The destruction of H− can occur through
+collisional detachment (e.g.
+H− + H → H2 + e− or
+−
+−
+H + H2 O → OH + H2 ) with rate coefficients for such
+reactions on the order of a few × 10−9 cm3 s−1 (Bruhns
+et al. 2010; Martinez et al. 2010). From the 0.1 mbar
+atmospheric density from the global-average GCM results described above and the mixing ratios of e− , H,
+and H2 from the model of Lavvas et al. (2014), we can
+estimate number densities for e− , H, and H2 near the
+∼0.1 mbar level of HAT-P-41b’s atmosphere to be ∼109 ,
+2 × 1013 , and 6 × 1014 cm−3 respectively. Assuming that in steady state the H− production and loss
+rates balance each other, and considering production
+solely by H2 dissociative electron attachment and destruction solely by collisional detachment with atomic
+H, we estimate a number density for H− on the order of
+106 cm−3 . This value corresponds to a H− mixing ratio
+of 2 × 10−9 , consistent with our retrieved value for the
+abundance of H− and roughly six orders of magnitude
+larger than expectations from equilibrium chemistry for
+a planet like HAT-P-41b. This order-of-magnitude estimate highlights that significant enhancement of H− due
+to photochemical processes is likely present in HAT-P41b and many other exoplanet atmospheres, thus shaping their UV-optical spectra. The production of H− will
+be particularly enhanced for hot planets that receive a
+high extreme UV flux from their host stars and have
+Na in the gas phase, which increases electron production (Lavvas et al. 2014). Such conditions are expected
+for HAT-P-41b (this work; Hartman et al. 2012; Linsky
+et al. 2014) and other hot Jupiters orbiting F-stars.
+4. DISCUSSION AND CONCLUSIONS
+
+Our analysis of the transmission spectrum of the
+hot Jupiter HAT-P-41b from 0.2-5.0 µm represents
+one of the most comprehensive explorations of an exoplanet atmosphere to date. In particular, our analysis includes new high-precision information at UV/NUV
+wavelengths provided by Hubble’s WFC3 UVIS G280
+grism. We leveraged multiple reductions of the WFC3
+UVIS G280 data and multiple spectral analysis tools to
+obtain a more complete and robust picture of the physical and chemical processes at work in HAT-P-41b’s atmosphere. We find that:
+• The presence of a significant cloud deck, composed
+of aluminum bearing species, provides a plausible
+explanation for the UV, optical and 4.5 µm portions of HAT-P-41b’s transmission spectrum, but
+is discrepant with observations in the NIR (1.11.7 µm) and at 3.6 µm. This highlights the need
+for broad wavelength coverage from the UV to IR
+
+12
+
+Lewis et al.
+to constrain atmospheric properties, in particular
+aerosols, in exoplanet atmospheres.
+• Our use of multiple reductions of the Hubble
+WFC3 UVIS G280 observations and multiple interpretation methods shows that in most areas we
+obtain a consistent picture for HAT-P-41b’s atmosphere, which proves the robustness of our results. We also highlight that potentially spurious
+conclusions can be drawn when relying on single
+data reduction and interpretation techniques. In
+particular, the presence of VO in HAT-P-41b’s atmosphere is more strongly preferred for data where
+the marginalization approach is used to correct for
+systematics in the WFC3 UVIS G280 data and in
+retrievals performed with the ATMO model.
+• We find evidence for the presence of the hydrogen anion, H− , in HAT-P-41b and provide precise constraints for its abundance: log(H− ) =
+−8.65 ± 0.62. This represents an abundance for
+H− several orders of magnitude larger than what
+would be expected via equilibrium chemistry for
+HAT-P-41b given its equilibrium temperature of
+∼1700-1950 K, retrieved temperature of ∼1000 K,
+and predictions of its thermal structure from one
+and three-dimensional models. This points to
+the possibility of a not yet considered disequilibrium chemistry process in hot Jupiter atmospheres, which may be driven by intense UV radiation from stars like HAT-P-41b’s F-type host
+star. Order-of-magnitude calculations from section 3.5 demonstrate that photochemical and collisional processes on hot hydrogen-dominated exoplanets can readily supply the necessary amount
+of H− .
+
+In the future, the James Webb Space Telescope
+(JWST) will provide the exoplanet community with
+high-precision spectroscopic observations of exoplanet
+atmospheres spanning 0.6-14 µm (Beichman et al. 2014).
+The complexities encountered in the reduction, analy-
+
+sis, and interpretation of the HAT-P-41b observations
+presented here will also be encountered with JWST observations; as such this study serves both to highlight
+the challenges and provides a needed test-bed for future transiting exoplanet observations. Additionally as
+highlighted by this work, observations in the UV/NUV
+critically complement atmospheric transmission observations in the optical and infrared, probing the presence
+of a range of chemical species and giving insights into
+processes occurring in upper atmospheres such as stratospheric heating and photochemistry.
+ACKNOWLEDGMENTS
+This research is based on observations made with the
+NASA/ESA Hubble Space Telescope obtained from the
+Space Telescope Science Institute, which is operated by
+the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5–26555. These
+observations are associated with programs GO-15288
+and GO-14767. This work is based in part on observations made with the Spitzer Space Telescope, which is
+operated by the Jet Propulsion Laboratory, California
+Institute of Technology under a contract with NASA.
+These observations are associated with program 13044.
+We thank Patrick Irwin for the use of NEMESIS, and
+Jake Taylor for assistance with the inclusion of H− opacity within the NEMESIS forward model.
+
+Software: IDL Astronomy user’s library (Landsman
+1995), NumPy (Oliphant 2006–), SciPy (Virtanen et al.
+2019), MatPlotLib (Caswell et al. 2019), AstroPy (Astropy Collaboration et al. 2018), Photutils (Bradley et al.
+2019), MultiNest (Feroz & Hobson 2008; Feroz et al.
+2009, 2013), PyMultiNest (Buchner et al. 2014), dynesty
+(Speagle 2020), ATMO (Amundsen et al. 2014; Tremblin et al. 2015, 2016; Wakeford et al. 2017; Goyal et al.
+2018), NEMESIS (Irwin et al. 2008; Barstow et al. 2017),
+POSEIDON (MacDonald & Madhusudhan 2017).
+Facilities: HST(WFC3), Spitzer(IRAC)
+
+APPENDIX
+
+A. WFC3-IR G141 TRANSMISSION COMPARISON
+
+Figure 6 shows the comparison between the reduction presented here and by Tsiaras et al. (2018)[T18] for Hubble’s
+WFC3 G141 grism observations of HAT-P-41b. To more accurately compare the shape of the transmission spectra
+the T18 spectrum was shifted down in altitude by 0.011%. This offset is likely caused by differences in the system
+parameters used in the light curve fitting stage of the analysis between T18 and this study which leverages updated
+parameters for the HAT-P-41b system published in Wakeford et al. (2020). Using common system parameters across
+all datasets considered in this study ensures a consistent analysis across the entire transmission spectrum and therefore
+
+13
+
+HAT-P-41b’s Atmosphere Revealed
+
+in the interpretation of the planetary atmosphere. In addition to an offset there is a small difference in the slope of the
+two transmission spectra that is most likely caused by differences in the assumed stellar properties and limb-darkening
+model employed. Again for consistency, we utilize the same models, methods, and system parameters (including
+updated stellar properties based on Morrell & Naylor (2019)) presented in Wakeford et al. (2020) to account for
+limb-darkening in the WFC3 G141 grism spectrum of HAT-P-41b.
+In Fig. 6 we compare the transmission spectra to the POSEIDON model that was fit to the jitter decorrelated
+transmission spectrum including the near-IR data. For the near-IR data only, when compared to the POSEIDON
+model binned to the resolution of the data, the data from this work has a χ2ν = 1.38 with 11 degrees of freedom
+(DOF), the published spectra from T18 without an offset has χ2ν = 2.70 with 25 DOF, and when shifted in altitude to
+the model χ2ν = 1.53 with 24 DOF. This demonstrates the similarity in the shape of the reduced transmission spectra
+and highlights the effect of offsets between different analysis techniques.
+
+1.10
+
+POSEIDON model full resolution
+POSEIDON model R=100
+Tsiaras et al. (2018)
+Tsiaras et al. (2018) [-0.011% fit offset]
+This work
+
+Transit Depth (%)
+
+1.08
+1.06
+1.04
+1.02
+1.00
+0.98
+1.1
+
+1.2
+
+1.3
+
+1.4
+Wavelength ( m)
+
+1.5
+
+1.6
+
+1.7
+
+Figure 6. Measured near-IR transmission spectrum of HAT-P-41b from HST/WFC3-IR G141 from this work (black) and
+the best fitting POSEIDON model using the jitter data (corresponding to the 6 parameter ‘minimal’ model) (grey & red).
+Also plotted are the published spectra by Tsiaras et al. (2018)[T18] (dark blue) and T18 shifted in altitude by -0.011% to the
+model by minimizing the chi-squared (light blue). This demonstrates the differences and similarities to the previously published
+spectrum and the reduction presented in this paper for use in the full UV-IR transmission spectrum.
+
+B. FULL ATMOSPHERIC RETRIEVAL RESULTS AND MODEL COMPARISON
+
+Table 1 summarises the retrieved values for the 8 common parameters our atmospheric retrievals found necessary to
+explain HAT-P-41b’s observed transmission spectrum. All three retrieval codes reach good agreement, despite their
+varying complexity, with all obtaining a precise H− abundance constraint and inferring a stellar (or slightly superstellar) O/H ratio. The Bayesian evidence and reduced chi-squared statistics both prefer a ‘minimal’ model (with
+only the 8 parameters in Table 1), which nevertheless yields consistent parameter constraints with the more complex
+retrieval models.
+C. SPECTRAL EVIDENCE OF UV-VISIBLE ABSORBERS IN HAT-P-41B’S ATMOSPHERE
+
+Figure 7 shows a spectral decomposition of our best-fitting model transmission spectra. This illustrates which
+features in the observations are attributed to specific chemical species. Note that these opacity contributions are
+relative to the H− continuum, which serves to ‘boost’ the transit depth contributions of other absorbing species. Both
+
+14
+
+Lewis et al.
+
+data reductions produce similar best-fitting models, with the only difference being a slight preference to include VO
+for the systematic marginalization reduction.
+Table 1. Atmospheric Retrieval Analysis Summary
+Data Reduction
+
+Jitter
+
+Marginalization
+
+Retrieval
+
+POSEIDON
+
+NEMESIS
+
+ATMO
+
+‘Minimal’
+
+POSEIDON
+
+NEMESIS
+
+ATMO
+
+‘Minimal’
+
+Parameters
+T1 mbar (K)
+Rp, ref (RJ )
+log(XH2 O )
+log(XH− )
+log(XAlO )
+log(XCrH )
+log(XVO )
+log(XNa )
+
+1148+194
+−182
+1.58+0.02
+−0.02
+−2.31+0.41
+−0.42
+−8.62+0.66
+−0.91
+−6.31+0.66
+−1.10
+−3.60+0.74
+−0.99
+−9.13+1.60
+−1.71
+−3.78+1.02
+−4.22
+
+1005+193
+−178
+1.59+0.01
+−0.02
+−2.61+0.55
+−0.58
+−8.72+0.58
+−0.53
+−5.92+0.75
+−0.94
+—
+−8.67+1.96
+−2.69
+−4.11+1.30
+−3.40
+
+1088+196
+−153
+1.64+0.01
+−0.01
+−1.89+0.27
+−0.35
+−8.22+0.48
+−0.54
+—
+−5.08+2.03
+−4.49
+−7.08+1.07
+−2.72
+−5.75+2.96
+−4.15
+
+1149+248
+−209
+1.58+0.02
+−0.02
+−2.57+0.49
+−0.47
+−8.64+0.57
+−0.55
+−6.53+0.73
+−1.44
+−4.08+0.93
+−1.31
+−9.67+1.60
+−1.57
+−4.45+1.27
+−4.52
+
+988+209
+−192
+1.60+0.01
+−0.02
+−2.63+0.67
+−0.55
+−8.88+0.68
+−0.64
+−7.13+0.92
+−2.22
+−4.15+1.05
+−1.78
+−7.40+1.29
+−1.59
+−2.98+0.70
+−2.18
+
+938+194
+−161
+1.59+0.01
+−0.01
+−2.78+0.61
+−0.60
+−9.00+0.60
+−0.51
+−7.92+1.44
+−2.88
+—
+−7.01+0.85
+−1.03
+−3.42+0.89
+−2.33
+
+936+272
+−233
+1.65+0.01
+−0.01
+−2.23+0.53
+−0.50
+−8.48+0.74
+−0.59
+—
+−5.27+1.99
+−3.17
+−6.38+1.07
+−1.79
+−3.00+0.99
+−3.12
+
+1124+274
+−250
+1.59+0.02
+−0.02
+−3.38+0.62
+−0.55
+−9.26+0.56
+−0.55
+−7.24+0.78
+−1.59
+−4.94+1.27
+−1.53
+−8.23+1.06
+−1.82
+−3.42+0.89
+−1.08
+
+Derived Properties
+O/H (× stellar)
+
+3.65+5.59
+−2.25
+
+1.79+4.66
+−1.33
+
+9.57+8.43
+−5.28
+
+1.96+4.07
+−1.30
+
+1.73+6.26
+−1.24
+
+1.22+3.80
+−0.92
+
++10.43
+4.35−2.99
+
+0.31+0.96
+−0.22
+
+473.9
+2.55
+37
+32
+
+159.8
+1.90
+17
+52
+
+473.3
+1.73
+12
+57
+
+478.9
+1.50
+8
+61
+
+472.6
+3.02
+37
+32
+
+152.5
+2.37
+17
+52
+
+473.9
+1.97
+12
+57
+
+477.8
+1.72
+8
+61
+
+Statistics
+ln(Evidence)
+χ2ν, min
+Nparam
+d.o.f.
+
+Note—All retrievals here have ‘free composition’, without the assumption of chemical equilibrium. The ‘minimal’ model contains
+only the 8 free parameters found necessary to fit either data reduction (i.e. those listed in the table). Only parameters with
+bounded constraints (i.e. both lower and upper bounds) are included - see the online supplementary material for full posterior
+distributions. Rp, ref is defined at P = 10 bar for NEMESIS and POSEIDON, and 1 mbar for ATMO. The NEMESIS retrievals
+use a different evidence normalizing factor to ATMO and POSEIDON. The stellar O/H is assumed equal to HAT-P-41’s stellar
+[Fe/H] (0.21, Stassun et al. (2017)). Equilibrium retrievals with similar complexity to the minimal model are omitted, due to
+their relatively poor fits (e.g. an ATMO equilibrium retrieval for the marginalization reduction obtained χ2ν, min = 2.38 for 62
+degrees of freedom).
+
+REFERENCES
+Amundsen, D. S., Baraffe, I., Tremblin, P., et al. 2014,
+A&A, 564, A59, doi: 10.1051/0004-6361/201323169
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K.
+2017, ApJ, 834, 50, doi: 10.3847/1538-4357/834/1/50
+
+Bradley, L., Sipőcz, B., Robitaille, T., et al. 2019,
+astropy/photutils: v0.7.2, v0.7.2, Zenodo,
+doi: 10.5281/zenodo.3568287
+Brosch, N., Davies, J., & Festou, M. 2006, Astrophysics and
+Space Science, 303, 103, doi: 10.1007/s10509-005-9027-2
+Bruhns, H., Kreckel, H., Miller, K. A., Urbain, X., & Savin,
+D. W. 2010, Phys. Rev. A, 82, 042708,
+
+Beichman, C., Benneke, B., Knutson, H., et al. 2014, PASP,
+126, 1134, doi: 10.1086/679566
+Bernath, P. F. 2020, J. Quant. Spectrosc. Radiat. Transf.,
+240, 106687, doi: 10.1016/j.jqsrt.2019.106687
+
+doi: 10.1103/PhysRevA.82.042708
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+Astronomy and Astrophysics, 564, A125,
+doi: 10.1051/0004-6361/201322971
+
+15
+
+2
+
+1.14 ×10
+1.12
+1.10
+1.08
+1.06
+1.04
+1.02
+1.00
+0.98
+0.96
+0.94
+0.2
+
+2
+
+Opacity Contributions
+Jitter
+
+Transit Depth (Rp /R ∗ )2
+Transit Depth (Rp /R ∗ )2
+
+Model
+H2 O
+H−
+AlO
+CrH
+
+Na
+CrH
+
+AlO
+
+0.4
+
+0.6
+
+0.8
+
+Wavelength ( m)
+
+1.0
+
+Na
+VO
+
+VO
+
+1.5
+
+Model
+H2 O
+H−
+AlO
+CrH
+
+Marginalization
+
+CrH
+
+AlO
+
+H2 O
+H
+
+WFC3 G280
+
+−
+
+WFC3 G141
+
+0.6
+
+0.8
+
+Wavelength ( m)
+
+1.0
+
+4
+3
+2
+1
+0
+-1
+-2
+-3
+-4
+-5
+-6
+2.0
+
+VO
+Na
+H2 + He
+Binned Model
+Observations
+
+CrH
+
+H2
+
+0.4
+
+−
+
+WFC3 G141
+
+Opacity Contributions
+
+0.3
+
+H2 O
+H
+
+WFC3 G280
+
+0.3
+
+VO
+Na
+H2 + He
+Binned Model
+Observations
+
+CrH
+
+H2
+
+4
+3
+2
+1
+0
+-1
+-2
+-3
+-4
+-5
+-6
+2.0
+
+Scale Heights
+
+1.14 ×10
+1.12
+1.10
+1.08
+1.06
+1.04
+1.02
+1.00
+0.98
+0.96
+0.94
+0.2
+
+Scale Heights
+
+HAT-P-41b’s Atmosphere Revealed
+
+1.5
+
+Figure 7. Opacity contributions to the best-fitting model transmission spectra of HAT-P-41b. Each panel shows the maximum
+likelihood spectrum (green shading) from the ‘minimal’ POSEIDON retrievals for each WFC3 G280 data reduction (top: jitter
+decorrelation; bottom: systematic marginalization). The UV-visible spectrum is shaped by H− bound-free opacity (black curve)
+from ∼ 0.4-1.6 µm. The opacity contributions of other retrieved species (H2 O, Na, CrH, AlO, and VO) are depicted relative
+to the H− continuum (colored curves). H2 Rayleigh scattering contributes opacity for wavelengths . 0.4 µm. The best-fitting
+model, binned to the resolution of each set of observations, is overlaid for comparison (gold diamonds).
+
+16
+
+Lewis et al.
+
+Caswell, T. A., Droettboom, M., Hunter, J., et al. 2019,
+matplotlib/matplotlib v3.1.0, v3.1.0, Zenodo,
+doi: 10.5281/zenodo.2893252
+Colón, K. D., Kreidberg, L., Line, M., et al. 2020, arXiv
+e-prints, arXiv:2005.05153.
+https://arxiv.org/abs/2005.05153
+Deming, D., Wilkins, A., McCullough, P., et al. 2013, ApJ,
+774, 95
+Evans, T. M., Sing, D. K., Wakeford, H. R., et al. 2016,
+ApJL, 822, L4, doi: 10.3847/2041-8205/822/1/L4
+
+Landsman, W. B. 1995, Astronomical Society of the Pacific
+Conference Series, Vol. 77, The IDL Astronomy User’s
+Library, ed. R. A. Shaw, H. E. Payne, & J. J. E. Hayes,
+437
+Lavvas, P., Koskinen, T., & Yelle, R. V. 2014, The
+Astrophysical Journal, 796, 15,
+doi: 10.1088/0004-637x/796/1/15
+Liang, M.-C., Parkinson, C. D., Lee, A. Y. T., Yung, Y. L.,
+& Seager, S. 2003, ApJL, 596, L247, doi: 10.1086/379314
+
+Evans, T. M., Sing, D. K., Kataria, T., et al. 2017, Nature,
+548, 58, doi: 10.1038/nature23266
+
+Line, M. R., Teske, J., Burningham, B., Fortney, J. J., &
+Marley, M. S. 2015, ApJ, 807, 183,
+doi: 10.1088/0004-637X/807/2/183
+
+Feroz, F., & Hobson, M. P. 2008, MNRAS, 384, 449,
+doi: 10.1111/j.1365-2966.2007.12353.x
+
+Linsky, J. L., Fontenla, J., & France, K. 2014, ApJ, 780, 61,
+doi: 10.1088/0004-637X/780/1/61
+
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020,
+ApJL, 893, L43, doi: 10.3847/2041-8213/ab8238
+
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2013, arXiv e-prints, arXiv:1306.2144,
+doi: 10.21105/astro.1306.2144
+
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+
+Gao, P., Marley, M. S., & Ackerman, A. S. 2018, ApJ, 855,
+86, doi: 10.3847/1538-4357/aab0a1
+
+Madhusudhan, N. 2012, ApJ, 758, 36,
+doi: 10.1088/0004-637X/758/1/36
+
+Gibson, N. P. 2014, MNRAS, 445, 3401,
+doi: 10.1093/mnras/stu1975
+
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637X/707/1/24
+
+Goyal, J. M., Wakeford, H. R., Mayne, N. J., et al. 2019,
+MNRAS, 482, 4503, doi: 10.1093/mnras/sty3001
+
+Martinez, Oscar, J., Yang, Z., Demarais, N. J., Snow, T. P.,
+& Bierbaum, V. M. 2010, ApJ, 720, 173,
+doi: 10.1088/0004-637X/720/1/173
+
+Goyal, J. M., Mayne, N., Sing, D. K., et al. 2018, MNRAS,
+474, 5158, doi: 10.1093/mnras/stx3015
+
+—. 2019, MNRAS, 486, 1292, doi: 10.1093/mnras/stz789
+
+Hartman, J. D., Bakos, G. Á., Béky, B., et al. 2012, AJ,
+144, 139, doi: 10.1088/0004-6256/144/5/139
+
+McKemmish, L. K., Yurchenko, S. N., & Tennyson, J. 2016,
+Mon. Not. R. Astron. Soc., 463, 771,
+doi: 10.1093/mnras/stw1969
+
+Hoeijmakers, H. J., Ehrenreich, D., Kitzmann, D., et al.
+2019, A&A, 627, A165,
+doi: 10.1051/0004-6361/201935089
+
+Morrell, S., & Naylor, T. 2019, Monthly Notices of the
+Royal Astronomical Society, 489, 2615,
+doi: 10.1093/mnras/stz2242
+
+Irwin, P. G. J., Teanby, N. A., de Kok, R., et al. 2008,
+JQSRT, 109, 1136, doi: 10.1016/j.jqsrt.2007.11.006
+
+Moses, J. I., Visscher, C., Fortney, J. J., et al. 2011, ApJ,
+737, 15, doi: 10.1088/0004-637X/737/1/15
+
+Janev, R., Reiter, D., & Samm, U. 2003, Collision
+Processes in Low-temperature Hydrogen Plasmas,
+Berichte des Forschungszentrums Jülich
+(Forschungszentrum, Zentralbibliothek)
+
+Oliphant, T. 2006–, NumPy: A guide to NumPy, USA:
+Trelgol Publishing. http://www.numpy.org/
+
+John, T. L. 1988, A&A, 193, 189
+
+Parviainen, H. 2018, Bayesian Methods for Exoplanet
+Science, 149, doi: 10.1007/978-3-319-55333-7 149
+
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, ApJ,
+821, 9, doi: 10.3847/0004-637X/821/1/9
+
+Parmentier, V., Showman, A. P., & Lian, Y. 2013, A&A,
+558, A91, doi: 10.1051/0004-6361/201321132
+
+Kilpatrick, B. M., Cubillos, P. E., Stevenson, K. B., et al.
+2018, AJ, 156, 103, doi: 10.3847/1538-3881/aacea7
+
+Patrascu, A. T., Tennyson, J., & Yurchenko, S. N. 2015,
+Mon. Not. R. Astron. Soc., 449, 3613,
+doi: 10.1093/mnras/stv507
+
+Kitzmann, D., Heng, K., Rimmer, P. B., et al. 2018, ApJ,
+863, 183, doi: 10.3847/1538-4357/aace5a
+
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, MNRAS, 480, 5314, doi: 10.1093/mnras/sty2209
+
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014,
+Nature, 505, 69, doi: 10.1038/nature12888
+
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, ApJ,
+887, 170, doi: 10.3847/1538-4357/ab55d9
+
+Krissansen-Totton, J., Garland, R., Irwin, P., & Catling,
+D. C. 2018, AJ, 156, 114, doi: 10.3847/1538-3881/aad564
+
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, ApJ,
+699, 564, doi: 10.1088/0004-637X/699/1/564
+
+HAT-P-41b’s Atmosphere Revealed
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59. http://dx.doi.org/10.1038/nature16068
+Sing, D. K., Lavvas, P., Ballester, G. E., et al. 2019, AJ,
+158, 91, doi: 10.3847/1538-3881/ab2986
+Speagle, J. S. 2020, MNRAS, doi: 10.1093/mnras/staa278
+Stassun, K. G., Collins, K. A., & Gaudi, B. S. 2017, AJ,
+153, 136, doi: 10.3847/1538-3881/aa5df3
+Tremblin, P., Amundsen, D. S., Chabrier, G., et al. 2016,
+ApJL, 817, L19, doi: 10.3847/2041-8205/817/2/L19
+Tremblin, P., Amundsen, D. S., Mourier, P., et al. 2015,
+ApJL
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, AJ,
+155, 156, doi: 10.3847/1538-3881/aaaf75
+Vahidinia, S., Cuzzi, J. N., Marley, M., & Fortney, J. 2014,
+ApJL, 789, L11, doi: 10.1088/2041-8205/789/1/L11
+Virtanen, P., Gommers, R., Burovski, E., et al. 2019,
+scipy/scipy: SciPy 1.2.1, v1.2.1, Zenodo,
+doi: 10.5281/zenodo.2560881
+
+17
+
+Wakeford, H. R., & Sing, D. K. 2015, A&A, 573, A122,
+doi: 10.1051/0004-6361/201424207
+Wakeford, H. R., Sing, D. K., Evans, T., Deming, D., &
+Mandell, A. 2016, The Astrophysical Journal, 819, 10.
+http://stacks.iop.org/0004-637X/819/i=1/a=10
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017,
+Science, 356, 628, doi: 10.1126/science.aah4668
+Wakeford, H. R., Sing, D. K., Deming, D., et al. 2018, AJ,
+155, 29, doi: 10.3847/1538-3881/aa9e4e
+Wakeford, H. R., Sing, D. K., Stevenson, K. B., et al. 2020,
+AJ, 159, 204, doi: 10.3847/1538-3881/ab7b78
+Woitke, P., Helling, C., Hunter, G. H., et al. 2018, A&A,
+614, A1, doi: 10.1051/0004-6361/201732193
+Zhang, X., West, R. A., Irwin, P. G. J., Nixon, C. A., &
+Yung, Y. L. 2015, Nature Communications, 6, 10231,
+doi: 10.1038/ncomms10231
+Zhang, Z., Zhou, Y., Rackham, B. V., & Apai, D. 2018, AJ,
+156, 178, doi: 10.3847/1538-3881/aade4f
+
+

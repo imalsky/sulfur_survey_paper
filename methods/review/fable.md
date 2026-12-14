@@ -1,0 +1,11 @@
+# Fable referee answers to brief.md (condensed copy of its report)
+Q1 (d): fit SiO2, MgSiO3, Mg2SiO4 on all five, one per fit; evidence-weighted average of S/O and Kzz; 15 runs. Fallback MgSiO3 for all + SiO2 sensitivity. SiO2 8.6 um overlaps SO2 8.7 um, so marginalise.
+Q2 hybrid: T_phot and T_het shared per star; f_het free per visit only for visits with data below ~2 um (NIRISS, PRISM); redder-only visits share one f_het (near-grey there, absorbed by offsets). Treat f_het as nuisance.
+Q3 (b) by coverage rule: free log H- abundance on every planet with data below 1.64 um, prior reaching negligible values. Saha (a) gives X_H- ~1e-12 at 1800 K, 10 mbar: cannot reproduce the detection. (c) is per-planet; (d) loses 1.15/1.4 um water. Term-off control run.
+Q4 keep kappa_IR, gamma; raise Tint ceiling to ~800 K (Thorngren+2019 up to 700 K; a cap binding only on hot planets biases Kzz with Teq). Report the per-planet prior volume rejected by the table window.
+Q5 (b) bluest in-house detector; check no offset posterior sits near the +-600 ppm edge.
+Q6 (a) both LD coefficients fixed from Stagger 3D, linear in time; Stagger spans Teff 4000-7000 K, [Fe/H] -3..0 (state clipping); free-LD white-light control reported; ramp as a reported nested test.
+Q7 (c) each visit its own group and offset; report a repeatability chi-square for every repeated mode (May+2023 GJ 1132b).
+Q8 raise to one ceiling just below the hottest planet's bound (~0.9), uniform in C/O; first check whether draws near the edge make visible CS2/CS (no opacity); edge-touching posteriors reported as lower limits.
+Q9 derive the cut from model validity and apply it archive-wide: mass 0.05-2 MJ (measured to 25%), Teq 700-2000 K (one catalogue, zero albedo, full redistribution), host Teff >= 4000 K, public JWST data covering 3.9-4.6 um reducible in-house. GJ 3470b out (mass, Teq, host). Warnings: WASP-52b seems to pass; exclude WASP-80b on the data rule only.
+Q10 ranked objections: UV input (run a UV-scaling test); S/O from SO2 alone (hierarchical fit with limits); Kzz-Tint degeneracy and 1D limb asymmetry; no jitter term; published NIRISS/MIRI geometry differences give slopes; fixed mass; CS2 without opacity (count draws); subset terms (Mie, H-) need term-off controls.

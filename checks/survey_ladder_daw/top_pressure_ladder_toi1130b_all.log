@@ -1,0 +1,49 @@
+[chem] config 'data/survey/toi1130b/toi1130b_survey.yaml': network /home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/SNCHO_photo_network_2025.txt, atmosphere /home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/atm_toi1130b_survey.txt, stellar flux /home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/sflux_toi1130b_survey.txt
+Equilibrium seed from /home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/solar_element_abundances.dat: He/H=0.083791507, C/H=0.00295, N/H=0.000708, O/H=0.00537, S/H=0.000141
+Input stellar spectrum from 2.0 to 700.0
+Photodissociation threshold: 655.5
+Using wavelength bins from 2.0 to 655.5
+The stellar flux is interpolated onto uniform grid of 0.1 (<240.0 nm) and 2.0 (>=240.0 nm) and conserving 100.94 % energy.
+Include molecular diffusion.
+[chem] setup 10.1s; nz=100 ni=93 photo=True
+[chem] elemental mode: exact column ratios to H via repair species [('He',), ('H2O',), ('CO', 'CH4'), ('N2',), ('H2S', 'CS2')]; baseline C/O = 0.5493
+[chem] diffusion scheme: use_vm_mol=False hybrid=False
+[ckd] bands lying fully inside the requested [1900, 9900] cm^-1 span [1900.014, 9893.332] cm^-1: a band cut by an edge is left out
+[ckd] ExoMolOP: 14 species, 1650 bands over [1900.0,9893.3] cm^-1, ng=16, T 100-3400 K, P 1.0e-05-1.0e+02 bar
+[ckd]   the table's pressure floor is 1.0e-05 bar; RT layers above it reuse that entry (k is Doppler-dominated and pressure-independent there).
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+[rt] ArtTransPure 100 layers, P=[1.0e-08,1.0e+01] bar, chord integration simpson
+Load CIA:  H2-H2
+Load CIA:  H2-He
+[rt] CIA + RT built; total 7.2s
+[rt] H2/He Rayleigh scattering enabled
+[topP] case: model top 1e-08 bar, nz=100, art_nlayer=100
+[chem] config '/home/imalsky/VULCAN_Project/vulcan-retrieval/output/survey/validation/vulcan_cfg_extended.yaml': network /home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/SNCHO_photo_network_2025.txt, atmosphere /home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/atm_toi1130b_survey.txt, stellar flux /home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/sflux_toi1130b_survey.txt
+Equilibrium seed from /home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/solar_element_abundances.dat: He/H=0.083791507, C/H=0.00295, N/H=0.000708, O/H=0.00537, S/H=0.000141
+Input stellar spectrum from 2.0 to 700.0
+Photodissociation threshold: 655.5
+Using wavelength bins from 2.0 to 655.5
+The stellar flux is interpolated onto uniform grid of 0.1 (<240.0 nm) and 2.0 (>=240.0 nm) and conserving 100.94 % energy.
+Include molecular diffusion.
+[chem] setup 9.1s; nz=110 ni=93 photo=True
+[chem] elemental mode: exact column ratios to H via repair species [('He',), ('H2O',), ('CO', 'CH4'), ('N2',), ('H2S', 'CS2')]; baseline C/O = 0.5493
+[chem] diffusion scheme: use_vm_mol=False hybrid=False
+[ckd] bands lying fully inside the requested [1900, 9900] cm^-1 span [1900.014, 9893.332] cm^-1: a band cut by an edge is left out
+[ckd] ExoMolOP: 14 species, 1650 bands over [1900.0,9893.3] cm^-1, ng=16, T 100-3400 K, P 1.0e-05-1.0e+02 bar
+[ckd]   the table's pressure floor is 1.0e-05 bar; RT layers above it reuse that entry (k is Doppler-dominated and pressure-independent there).
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+[rt] ArtTransPure 110 layers, P=[1.0e-09,1.0e+01] bar, chord integration simpson
+Load CIA:  H2-H2
+Load CIA:  H2-He
+[rt] CIA + RT built; total 7.1s
+[rt] H2/He Rayleigh scattering enabled
+[topP] extended: model top 1e-09 bar, nz=110, art_nlayer=110 (505s)
+
+max |Delta binned depth| = 0.10 ppm  (gate 25.0 ppm)
+
+VERDICT: PASS -- the 1e-08 bar model top is converged at the quoted precision
+[artifact] wrote /home/imalsky/VULCAN_Project/vulcan-retrieval/output/survey/validation/top_pressure_ladder.json

@@ -1,0 +1,735 @@
+                                                Draft version February 22, 2024
+                                                Typeset using LATEX preprint2 style in AASTeX631
+
+
+
+                                               JWST transmission spectroscopy of HD 209458b: a super-solar metallicity, a very low
+                                                                 C/O, and no evidence of CH4 , HCN, or C2 H2
+                                                Qiao Xue    ,1, 2 Jacob L. Bean     ,1 Michael Zhang ,1 Luis Welbanks              ,3 Jonathan Lunine,4
+                                                                                       and Prune August 1
+                                                            1
+                                                              Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL, USA
+arXiv:2310.03245v2 [astro-ph.EP] 21 Feb 2024
+
+
+
+
+                                                               2
+                                                                 School of Physics and Astronomy, Shanghai Jiaotong University, Shanghai, CN
+                                                          3
+                                                            School of Earth & Space Exoploration, Arizona State University, Tempe, AZ 85287, USA
+                                                                       4
+                                                                         Department of Astronomy, Cornell University, Ithaca, NY, USA
+
+                                                                                           ABSTRACT
+                                                       We present the transmission spectrum of the original transiting hot Jupiter
+                                                     HD 209458b from 2.3 – 5.1 µm as observed with the NIRCam instrument on the James
+                                                     Webb Space Telescope (JWST). Previous studies of HD 209458b’s atmosphere have
+                                                     given conflicting results on the abundance of H2 O and the presence of carbon- and
+                                                     nitrogen-bearing species, which have significant ramifications on the inferences of the
+                                                     planet’s metallicity (M/H) and carbon-to-oxygen (C/O) ratio. We detect strong fea-
+                                                     tures of H2 O and CO2 in the JWST transmission spectrum, which when interpreted
+                                                     using a retrieval that assumes thermochemical equilibrium and fractional grey cloud
+                                                     opacity yields 3+4                                       +0.12
+                                                                      −1 × solar metallicity and C/O = 0.11−0.06 . The derived metallicity
+                                                     is consistent with the atmospheric metallicity-planet mass trend observed in solar gas
+                                                     giants. The low C/O ratio suggests that this planet has undergone significant con-
+                                                     tamination by evaporating planetesimals while migrating inward. We are also able to
+                                                     place upper limits on the abundances of CH4 , C2 H2 and HCN of log(χCH4 ) = -5.6,
+                                                     log(χC2 H2 ) = -5.7, and log(χHCN ) = -5.1, which are in tension with the recent claim
+                                                     of a detection of these species using ground-based cross-correlation spectroscopy. We
+                                                     find that HD 209458b has a weaker CO2 feature size than WASP-39b when compar-
+                                                     ing their scale-height-normalized transmission spectra. On the other hand, the size of
+                                                     HD 209458b’s H2 O feature is stronger, thus reinforcing the low C/O inference.
+
+
+                                                     Keywords: Exoplanet atmospheres (487), Exoplanet atmospheric composition (2021),
+                                                               Transmission spectroscopy (2133)
+
+                                                            1. INTRODUCTION                             the subject of a number of breakthroughs that
+                                                 Detected initially by the radial velocity              sparked the study of exoplanetary atmospheres.
+                                               method in 1999, the hot Jupiter HD 209458b               Via transmission spectroscopy, it was the sub-
+                                               was the first exoplanet found to transit its host        ject of the first exoplanet atmosphere detec-
+                                               star (Charbonneau et al. 2000; Henry et al.              tion (Charbonneau et al. 2002), the first found
+                                               2000). Since then, it has been one of the most           to have an escaping atmosphere (Vidal-Madjar
+                                               frequently studied exoplanets and it has been            et al. 2003), the first observed to possess atomic
+2
+
+carbon and oxygen (Vidal-Madjar et al. 2004),       2017). However, Line et al. (2016), Sing et al.
+and the first to have its orbital velocity mea-     (2016) and Tsiaras et al. (2018) also reported
+sured, thus turning the system into a double-       solar to super-solar H2 O abundances, which is
+lined spectroscopic binary (Snellen et al. 2010).   more in line with expectations from traditional
+It was one of the first two exoplanets with de-     planet formation models (Owen & Encrenaz
+tected infrared emission (Deming et al. 2005),      2006; Öberg et al. 2011).
+and it was one of the first two exoplanets with       A second open question surrounds the car-
+the spectroscopic identification of water (Dem-     bon and nitrogen chemistry. Interpretation of
+ing et al. 2013a). What’s more, it was once         the Hubble Space Telescope (HST ) transmission
+thought to possess a stratospheric temperature      spectrum initially suggested strong evidence for
+inversion (Knutson et al. 2008; Burrows et al.      NH3 and/or HCN (MacDonald & Madhusud-
+2007), although that hypothesis was later re-       han 2017a), but a subsequent analysis lowered
+futed by subsequent observations and analysis       the detection significance and highlighted NH3
+(Diamond-Lowe et al. 2014; Schwarz et al. 2015;     as being the more likely of the two (MacDonald
+Line et al. 2016).                                  & Madhusudhan 2017b). One the other hand,
+  HD 209458b is still among the best targets        two high-resolution spectroscopy (HRS) analy-
+for atmospheric study in this era of thousands      ses both claimed the presence of HCN (Hawker
+of known transiting planets. It has a rela-         et al. 2018; Giacobbe et al. 2021). The latter of
+tively bright host star, a favorable planet-to-     these two studies also claimed the detection of
+star radius ratio, a high equilibrium tempera-      NH3 , CH4 , and C2 H2 in addition to H2 O and
+ture, and a low surface gravity. Ultimately, it     CO (Giacobbe et al. 2021). When assuming
+has the highest transmission spectroscopy met-      equilibrium chemistry and a clear atmosphere,
+ric (∼ 9001 ) of all known exoplanets (Kempton      the presence of all of these molecules together
+et al. 2018).                                       suggests a highly sub-solar metallicity (<1% of
+  Despite its great observability, several fun-     solar) and/or a C/O ratio of around 1 or higher
+damental questions about the composition            (compare to the solar value of 0.59, Asplund
+of HD 209458b’s atmosphere remain unsolved.         et al. 2021), which together challenge planet for-
+One of these questions is its atmospheric wa-       mation models (Mousis et al. 2012; Madhusud-
+ter abundance. Several groups have derived          han et al. 2014).
+sub-solar water abundances from measurements          In this paper, we present the first transmis-
+of its atmosphere (Madhusudhan et al. 2014;         sion spectrum of the archetypical hot Jupiter
+MacDonald & Madhusudhan 2017a; Brogi et al.         HD 209458b obtained with the James Webb
+2017; Welbanks et al. 2019a; Pinhas et al.          Space Telescope (JWST ) to answer these long-
+2019), with a recent re-analysis providing esti-    standing questions. We describe our observa-
+mates consistent with solar expectations within     tions and data analysis in §2, atmospheric mod-
+the uncertainties (Welbanks & Madhusudhan           eling in §3 and results in §4.
+2021). This could be caused by an overall
+                                                    2. OBSERVATIONS AND DATA ANALYSIS
+low metallicity or just a low oxygen abun-
+dance in the planet, neither of which are ex-         We observed two transits of HD 209458b with
+pected by standard models for giant planet for-     JWST’s NIRCam instrument (Greene et al.
+mation (Öberg & Bergin 2016; Booth et al.          2017) on November 10 and 16, 2022 (program
+                                                    GTO 1274, J. Lunine PI). Each observation
+    1
+        https://tess.mit.edu/science/tess-acwg/     lasted 8.01 hours, which is long enough to sam-
+                                                    ple the 3.12-hour transit and the baseline flux
+                                                                                                         3
+
+
+
+
+Figure 1. (a): JWST NIRCam data reduced by Eureka! (points with error bars). The short-wavelength
+data at 2.12 µm are plotted but not included in the retrieval. The best-fit chemical equilibrium model is
+shown as the solid maroon line. Absorption contributed by H2 O, CO2 , CO, H2 S and cloud are highlighted.
+(b): Model spectra of HD 209458b when scaling the abundances of HCN, CH4 , NH3 , C2 H2 to artificially
+higher levels are plotted with solid lines (see §4 for more details). Models with different C/O are plotted
+with dashed lines. The data behind the figure can be found in §6.
+
+                Table 1. White light curve best-fit parameters by Eureka! and SPARTA.
+
+                                Visit 1                                          Visit 2
+                 Eureka!               SPARTA                Eureka!               SPARTA
+ t0 (MJD) 59889.72649 ± 0.00003 59889.72646 ± 0.00003 59893.25125 ± 0.00002 59893.25120 ± 0.00003
+    a/R∗            /                     /                8.84 ± 0.02           8.84 ± 0.02
+      ◦
+    i( )            /                     /                86.74 ± 0.04         86.74 ± 0.03
+
+before and after the transit. Both observations         vation used the F322W2 filter, yielding spectra
+used the module A grism R mode to obtain                from 2.36 to 4.02 µm.
+time-series near-infrared spectra in the long-            Both visits employed the SUBGRISM64 sub-
+wavelength (LW) channel. The first observation          array and BRIGHT2 readout pattern. The first
+collected data with the F444W filter, yielding          observation used six groups per integration for
+spectra from 3.86 to 5.06 µm. The second obser-         a total of 7,107 integrations, while the second
+4
+
+used four groups per integration for a total of      the trace. The spatial profile used in the opti-
+9,473 integrations. Photometry was also ob-          mal extraction weighting is based on a median
+tained simultaneously in the short-wavelength        frame cleared of 10σ outliers. We excluded the
+(SW) channel during each LW channel observa-         five spectroscopic light curves with scattering
+tion. The SW photometry for both visits was          factors greater than 1.6× photon noise in the
+obtained in a narrow band at 2.12 µm using the       presented spectra.
+WLP4 filter with the BRIGHT1 readout pat-              SPARTA is a new, end-to-end pipeline that
+tern.                                                begins with the raw, uncalibrated files with
+   We reduced and analyzed the LW data inde-         JWST. SPARTA has its own up-the-ramp fitting
+pendently using two different pipelines. The         that does not depend on the JWST pipeline.
+first pipeline we used is Eureka! (Bell et al.       The detailed reduction algorithms of SPARTA
+2022), which has been utilized extensively by        can be found in Kempton et al. (2023). For
+the JWST Transiting Exoplanet Early Release          F332W2 and F444W, we let the spectral center
+Science (JTEC ERS) Team (JTEC ERS Team               be at the 35th and 33rd pixel respectively and
+et al. 2023; Ahrer et al. 2023; Alderson et al.      the extraction window to be 8 pixels. For spec-
+2023; Feinstein et al. 2023; Rustamkulov et al.      troscopic light curve fitting, we excluded three
+2023; Coulombe et al. 2023). The second              data points with scattering factors greater than
+pipeline we used is SPARTA2 , which was first uti-   1.35 or smaller than 1.0. As with Eureka!, the
+lized for the MIRI/LRS phase curve of GJ 1214b       transit light curve parameters were estimated
+(Kempton et al. 2023) and is also now being in-      using the dynamic nested sampling algorithm
+cluded in the JTEC ERS analyses of MIRI/LRS          (Higson et al. 2018) as implemented by the
+data of WASP-43b (Bell et al., submitted) and        dynesty package3 .
+WASP-39b (Powell et al., submitted).                   We generated both “white” light curves that
+   Our Eureka! implementation follows the            were summed over the full bandpass of each
+analyses of NIRCam data presented in Ahrer           observation and spectroscopic light curves that
+et al. (2023) and Bean et al. (2023). The            were summed over 0.04 µm each (yielding 69
+first two stages in Eureka! are identical with       channels in total) for the LW data. A 9σ outlier
+those in the JWST Science Calibration Pipeline       rejection on each light curve were performed and
+(jwst) except that we did a group-level back-        we fit each light curve with a transit model from
+ground subtraction and we increased the jump         the batman code (Kreidberg 2015) combined
+detection threshold to 6.0. Following Stage 2,       with a systematics model that is linear with
+Eureka! performed a column-by-column linear          time (i.e., c0 + c1 t). We trimmed the first 990
+fit to calculate the background in the region be-    integrations of the first observation and 1,176
+yond 13 pixels relative to the center of the spec-   integrations of the second (both approximately
+tral trace and subtracted it from the region of      the first 1 hour) due to the strong exponential-
+interest. Correction of the curvature of the spec-   like ramp at the beginning of the observations.
+tral trace was performed by shifting columns to        We adopted the orbital period as
+align the center of the spectral trace along the     3.52474859 days (Stassun et al. 2017), eccen-
+same row. Then optimal spectral extraction as        tricity as 0.0, and argument of periapsis as
+defined in Horne (1986) was performed for each       90.0◦ . The inclination i and semi-major axis
+integration within eight pixels on both sides of     in units of the host star radius a/Rs were de-
+
+    2                                                 3
+        https://github.com/ideasrule/sparta               https://dynesty.readthedocs.io/en/stable/
+                                                                                                    5
+
+termined by fitting the white light curve of the    scatter seen in the light curves (∼ 10× photon
+second visit because it has less noise than the     noise).
+first visit (more photons were collected in these
+shorter wavelength data). Then i and a/Rs                    3. ATMOSPHERIC MODELING
+were fixed in the analysis of all the spectro-        We retrieved the atmospheric properties of
+scopic channels. The mid-transit time of the        HD 209458b by fitting the JWST spectrum us-
+two observations is determined by fitting the       ing PLATON4 (Zhang et al. 2019, 2020), which
+white light curve of each observation. The best     has been used to determine the properties of
+estimated parameters can be found in Table 1.       several hot Jupiters (Jiang et al. 2021; Ahrer
+   As is typical, the measured transit depths       et al. 2022; Spyratos et al. 2023; Bean et al.
+depend on the limb darkening assumptions.           2023; August et al. 2023). Our retrieval setup
+We tried using limb-darkening coefficients for      assumed an isothermal atmosphere with equi-
+a four-parameter “non-linear” law calculated        librium chemistry and a “patchy” grey cloud
+from 3D stellar model atmospheres specific to       deck (the latter motivated by Line & Parmen-
+HD 209458 (Hayek et al. 2012), but the results      tier 2016). The retrieval included the planet ra-
+do not match our data well. Therefore, we           dius at 105 Pa, temperature, metallicity ([M/H]
+elected to instead fit for the limb darkening       = log(M/H) - log(M/H)Sun ), carbon-to-oxygen
+coefficients in the light curve modeling. We        (C/O) ratio, cloud-top pressure, and cloud frac-
+adopted the quadratic limb-darkening law re-        tion on the day-nightside terminator as free pa-
+parameterised by Kipping (2013).                    rameters. For the cloud fraction we use the
+   The SW data were reduced by enabling pho-        prescription of Pinhas et al. (2019). Addition-
+tometric analysis in Eureka! (see Bean et al.       ally, we included the mixing ratios of CH4 , NH3 ,
+2023). First, the centroid of the image was de-     C2 H2 , and HCN as free parameters (with log-
+termined by a 2D Gaussian fit. We then per-         uniform priors from 10−10 to 10−2 ) to obtain
+formed aperture photometry with radius of 45        constraints on their abundances separate from
+pixels and a background annulus spanning from       the equilibrium chemistry predictions because
+100 to 120 pixels because this combination min-     these four species are key detections in Gia-
+imized the scatter in the light curve. We didn’t    cobbe et al. (2021).
+correct for 1/f noise because it was not evident      Two additional cloud models are tested as fol-
+in our data. As we did for the LW data, the         lows. The first one is with spectral slope (where
+light curves from SW were fitted using dynamic      the absorption coefficient is characterized by
+nested sampling.                                    α ∝ A × λslope )(Zhang et al. 2019). Besides the
+   The transmission spectrum of HD 209458b          six parameters described above, we retrieved
+measured in the LW and SW NIRCam data               scattering amplitude A and slope, but neither
+by Eureka! is shown in Figure 1. The                of them can be well constrained. The second is
+weighted mean difference between the indepen-       Mie scattering which has a complex refractive
+dent Eureka! and SPARTA reductions of the LW        index of 1.33 − 0.1j. We retrieved number den-
+data is 1.67 σ (see Figure 6 for the comparison).   sity and the size of particles and the resulting
+The overlapping region of the two LW filters        C/O and [M/H] are consistent with the sim-
+(3.90 to 4.00 µm) agrees at 1.9 σ for Eureka!       pler “patchy” grey cloud deck model described
+reduction and 0.37σ for SPARTA. However, we         above.
+didn’t include the SW data in the atmospheric
+retrieval (see next section) because of the high     4
+                                                         https://platon.readthedocs.io/en/latest/
+6
+
+  The abundance grid is computed by                                      In Figure 1(a) we show the best-fit model
+FastChem5 and has five dimensions: species                             to our JWST transmission spectrum of
+name (in total 34 atomic and molecular species,                        HD 209458b, with the contributions from H2 O,
+same as Zhang et al. (2019)), temperature (100                         CO2 , CO, H2 S and the patchy cloud high-
+– 3000K with 100K interval), pressure(10−4 –                           lighted. The absorption features in the spec-
+108 Pa with decade interval), metallicity(from                         trum are primarily due to water (feature cen-
+[M/H] = -1 to [M/H] = 2 with 0.03 interval)                            tered at 2.8 µm) and carbon dioxide (feature
+and C/O (0.001 to 2.06 ). The carbon abun-                             centered at 4.3 µm), with perhaps a minor con-
+dance is computed by scaling the solar oxygen                          tribution from H2 S. The water and carbon diox-
+abundance with different C/O, and the other                            ide features are reduced in amplitude by about
+elements’ abundances (except H and He) are                             a factor of two due to the presence of a cloud
+scaled with metallicity.                                               deck. Our data favor a cloud patchiness frac-
+  The absorption coefficients used in the model-                       tion of ∼68% at 3.0σ significance8 . Previ-
+ing are from the DACE opacity database7 with a                         ous HST /WFC3 observations taken at shorter
+resolution of R = 100, 000 over 0.5 – 12 µm. We                        wavelengths (Deming et al. 2013b) identified
+included CH4 , CO, CO2 , H2 O, H2 S, NH3 , C2 H2 ,                     water vapour. This is the first detection of
+HCN, and SO2 as these are the molecules mak-                           CO2 in HD209458b’s atmosphere, continuing
+ing major contribution within this wavelength                          the trend of detections of this molecule using
+range (Pinhas et al. 2019). The adopted ab-                            JWST after WASP-39b (JTEC ERS Team et al.
+sorption coefficients that are compatible with                         2023), HD 149026b (Bean et al. 2023), and K2-
+PLATON used in our retrieval can be found in §6.                       18b (Madhusudhan et al. 2023). There is no
+  As a consistency check, we used PLATON to                            evidence for additional absorbers.
+retrieve the properties of WASP-39b from the                             In Figure 1(b) we present models where we
+JTEC ERS NIRSpec G395H spectrum of the                                 scale our equilibrium abundance of CH4 , NH3 ,
+planet (Alderson et al. 2023). We removed the                          C2 H2 , and HCN to the notional abundances
+data from 3.9 µm to 4.1 µm on WASP-39b’s                               from Giacobbe et al. (2021, their Extendend
+spectrum that covers the SO2 absorption fea-                           Data Table 4), which gave the maximum cross-
+ture produced by photochemistry (Tsai et al.                           correlation signal in their data on a species-by-
+2023). The best fit has T = 982+40 −39 K, [M/H] =                      species basis. These molecules have absorption
+                             +0.11
+1.39±0.16 and C/O = 0.66−0.25 , which are con-                         features in our bandpass and would have shown
+sistent with the results in Alderson et al. (2023)                     up (to varying degree) if their abundances were
+and Constantinou et al. (2023). However, we                            as high as those suggested by Giacobbe et al.
+found a strong degeneracy between temperature                          (2021). By including the volume mixing ratios
+and Rp (see more discussion of this in the next                        of CH4 , NH3 , C2 H2 , and HCN as free parame-
+section).                                                              ters in our retrieval, we provide 3σ upper limits
+                                                                       of (see Figure 2) log(χCH4 ) = -5.6, log(χNH3 )
+                                                                       = -4.2, log(χC2 H2 ) = -5.7, and log(χHCN ) = -
+                        4. RESULTS                                     5.1. The posteriors for the abundances of all
+                                                                       four molecules are consistent with the chemical
+    5
+      https://github.com/exoclime/FastChem                             equilibrium prediction from our best-fit model.
+    6
+      the interval is non-linear: [0.001, 0.005, 0.01, 0.02, 0.03,
+      0.04, 0.05, 0.1, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0,    8
+                                                                            calculated as median divided by deviation
+      1.05, 1.1, 1.2, 1.4, 1.6, 1.8, 2.0]
+    7
+      https://dace.unige.ch.
+                                                                                                          7
+                              Table 2. Equilibrium chemistry retrieval results.
+                                              HST /WFC3 + JWST            JWST only JWST only
+                           Parameter
+                                                   (Eureka!)               (Eureka!)   (SPARTA)
+                                                                               +0.006
+                                  a
+                           Rp (RJ )                1.339+0.007
+                                                        −0.006
+                                                                                           +0.006
+                                                                          1.353−0.007 1.350−0.006
+                                                                                +103
+                            T (K)                   1290+83
+                                                         −81               1088−88      1126+85
+                                                                                             −69
+                                                                               +0.30
+                            [M/H]                   0.69+0.34
+                                                        −0.25              0.54−0.23   0.86+0.33
+                                                                                           −0.49
+                             C/O                    0.23+0.12
+                                                        −0.15              0.11+0.02
+                                                                               −0.06   0.06+0.10
+                                                                                           −0.04
+                                                        +0.45                  +0.50       +0.38
+                log10(Cloudtop Pressure) (Pa)       1.32−0.44              1.69−0.68   1.77−0.62
+                                                                               +0.19
+                        cloud fraction              0.82+0.09
+                                                        −0.09              0.68−0.20   0.75+0.19
+                                                                                           −0.28
+                     WFC3 offset (ppm)               126+12
+                                                        −11                    /           /
+ a
+     Assumed Jupiter radius = 7.1492 × 107 m
+                                                           Of the four extra molecules that we explored,
+                                                         only the notional abundance of NH3 from Gi-
+                                                         acobbe et al. (2021) is potentially consistent
+                                                         with our retrieval results i.e., our 3σ upper limit
+                                                         is within an order of magnitude of their abun-
+                                                         dance). Our posterior for NH3 is not bounded
+                                                         on the low end, which is consistent with the
+                                                         constraints for this molecule from both Mac-
+                                                         Donald & Madhusudhan (2017a) and MacDon-
+                                                         ald & Madhusudhan (2017b), which are based
+                                                         on HST /WFC3 data. Therefore, the current
+                                                         space-based data are unable to determine if
+                                                         the molecule is present at equilibrium or higher
+                                                         abundances.
+                                                           To test if the cloud prescriptions would in-
+                                                         fluence the detection of CH4 , NH3 , C2 H2 , and
+                                                         HCN, we repeated the two cloud models de-
+                                                         scribed in §3 (paragraph 2) and recomputed the
+                                                         abundances of these four key molecules. We re-
+                                                         port the constrained 3σ upper limits of CH4 ,
+                                                         C2 H2 , and HCN are all less than 10−5 .
+Figure 2. Posteriors of the mixing ratios of CH4 ,         The abundances suggested by Giacobbe et al.
+NH3 , C2 H2 and HCN. The black lines show the me-        (2021) for the other three molecules we ex-
+dian of the posterior. The blue dashed lines indi-       plored (CH4 , HCN, and C2 H2 ) are highly in-
+cate the abundance predicted by equilibrium chem-        consistent with our results (i.e., our 3σ up-
+istry at T = 1088 K and P = 49 Pa (0.5 mbar). For        per limits are at least an order of magnitude
+C2 H2 and HCN the equilibrium values are off the
+                                                         lower than their abundances). However, the
+plots to the left. The red dotted lines show the
+proposed abundances of Giacobbe et al. (2021)
+                                                         reported volume mixing ratios from Giacobbe
+                                                         et al. (2021) are from models that maximize
+                                                         the cross-correlation functions for each species
+                                                         individually, and thus are not retrieved values
+8
+
+with proper uncertainties. Therefore, the spec-      a similar amount of planetesimal accretion as
+tra shown in Figure 1(b) might not represent         the solar system giant planets.
+the actual inference from their data, and further      The interior model in Thorngren & Fortney
+analysis is needed to assess the level of agree-     (2019) anticipates the maximum metal enrich-
+ment.                                                ment for an exoplanet population given its mass
+  In Figure 3, we show the corner plot for our       and radius for a “core-less” planet (i.e., the met-
+chemical equilibrium retrieval on the Eureka!        als and gas are thoroughly mixed within the
+reduction. Similar to our retrieval on WASP-         whole planet). These upper limits (as shown
+39b, we found a strong correlation between the       with blue circles in Figure 4) greatly exceed the
+temperature and the planet radius, which we          observed Jupiter and Saturn metal enrichments,
+believe is caused by the limitation of wavelength    implying that a huge percentage of metals must
+coverage. Specifically, the spectrum lacks the       be trapped within a core. The atmospheric
+continuum fully outside molecular absorption         metallicity of HD 209458b below this limit in-
+bands and the multiple bands of the same             dicates that some of the accreted metal is also
+molecule that are helpful for breaking degenera-     in its core.
+cies in transmission spectra (Benneke & Seager         The constraint on the atmospheric C/O of
+2012). On the other hand, these JWST data            HD 209458b from our spectrum is driven by
+precisely resolve the shape of the H2 O and CO2      a combination of the detected H2 O and CO2 ,
+features, and our assumption of chemical equi-       and the lack of detection of other molecules like
+librium provides additional constraints on the       CH4 that would be present in atmospheres with
+retrieval.                                           higher C/O values. In Figure 1(b), we show
+  To test the robustness of the wavelength cov-      models with C/O = 0.5, 1.0, and 1.5. We find
+erage of our JWST data, we compared it with          that with a higher C/O ratio, the water feature
+the best-fit parameters from joint HST /WFC3         at 2.3 µm is weakened and the CO2 feature is en-
+and JWST fitting, and the retrieved [M/H],           hanced until both of them are absent for C/O
+C/O are consistent at greater than 0.5σ. We          > 1. CH4 takes up the high carbon abundance
+also conducted a test to see the impact of the       above C/O ratios of unity.
+minor difference in the spectrum obtained by a         The low C/O ratio for HD 209458b inferred in
+different data reduction pipeline. We found the      our work is due to the strong H2 O absorption
+retrieved parameters from Eureka!’s spectrum         feature, which indicates a high oxygen abun-
+are within 1σ of those from SPARTA’s spectrum.       dance. As a comparison, we plotted the JWST
+The best retrieved atmospheric properties can        transmission spectra in units of scale height for
+be found in Table 2.                                 WASP-39b and HD 209458b in Figure 5 (left).
+  Using only the JWST data, PLATON favors a          HD 209458b exhibits a relatively stronger H2 O
+metallicity of 3+4                           +0.12
+                −1 × solar and a C/O = 0.11−0.06     feature and a weaker CO2 feature in comparison
+(bolded column in Table 2). The observed plan-       to WASP-39b. The latter exoplanet has a C/O
+etary atmospheric metallicity-mass trend in our      ranging from 0.3 to 0.46, as reported in the NIR-
+solar system has motivated a number of studies       Spec G395H paper (Alderson et al. 2023). The
+(Thorngren et al. 2016; Welbanks et al. 2019b).      C/O from this particular paper is chosen due
+As can be seen in Figure 4, our retrieved M/H is     to its bandpass similarity to our work. In Fig-
+within 1σ of the trend of methane abundances         ure 5 (right), we show the ratio of H2 O and CO2
+in the solar system giant planets. Our findings      abundances as a function of C/O ratio expected
+suggest that HD 209458b might have undergone         from chemical equilibrium. The χH2 O /χCO2 has
+                                                                                                    9
+
+
+
+
+                     Figure 3. Corner plot of the equilibrium chemistry retrieval.
+a dependence on metallicity because CO2 itself        librium (RCE) solver first described in Piskorz
+is a strong function of metallicity. Nevertheless,    et al. (2018) and recently used in JWST ob-
+given the similar metallicities of the two planets    servations of WASP-39b (Rustamkulov et al.
+(WASP-39b is ∼ 10 × solar, JTEC ERS Team              2023), WASP-96b (Radica et al. 2023), and
+et al. 2023), the χH2 O /χCO2 ratio is mostly in-     WASP-80b (Bell et al. 2023). We computed
+dicative of the different C/O ratios of the plan-     a grid of models under the assumption of 1-
+ets. The relative strength of H2 O vs. CO2 ab-        dimensional RCE given an irradiation and el-
+sorption thus demonstrates that HD 209458b’s          emental composition. The grid is computed
+C/O ratio is significantly lower than that of         for steps in the irradiation temperature of Tirr
+WASP-39b.                                             (1347 – 1557 K in steps of 15 K), [M/H] (-0.5
+  In addition to the main atmospheric retrieval       – 2.25 in steps of 0.125), and C/O (0.1 – 0.75
+described above, we performed a grid fit using        in steps of 0.05). A detailed description of the
+the ScCHIMERA Radiative Convective Equi-              ScCHIMERA grid and parameter estimation is
+10
+
+                                                      ing spectra covering 2.5 – 4.0 µm. By introduc-
+                                                      ing eddy diffusion transport, they found CH4
+                                                      quenches at P = 1 bar thus resulting in less
+                                                      CH4 compared to the equilibrium case and C/O
+                                                      is raised to 0.5 in disequilibrium as compared to
+                                                      0.19 in equilibrium. In order to test the impact
+                                                      of chemical disequilibrium on C/O, on top of the
+                                                      six parameters discussed in §3, we added one
+                                                      more free parameter P quenching in PLATON,
+                                                      the pressure at which quenching happens. How-
+                                                      ever, P quenching cannot be constrained ac-
+                                                      cording to our retrieval. Though our results
+                                                      disfavor the disequilibrium scenario, this may
+                                                      partly be because we assume the same quench-
+Figure 4. Atmospheric metallicity - planet mass       ing pressure for all molecules, while in reality
+trend. Grey dashed line shows metallicity-mass
+                                                      it should be different (Moses 2014). We also
+trend linearly regressed by (M/H) relative to solar
+                                                      assume an isothermal atmosphere with fixed
+= A×log(Mass) + B. The solar system giant planet
+data adapted from Thorngren et al. (2016) with the    abundance profile while in Kawashima & Min
+carbon abundance adopted as a proxy for the over-     (2021) the profile varies within the retrieval.
+all metallicity. The blue circles are obtained from   Further modeling work on this data set using
+Thorngren & Fortney (2019) showing a planet with-     more sophisticated treatments of disequilibrium
+out a core with all metals uniformly mixed through-   chemistry are thus warranted.
+out the gas.
+                                                                     5. DISCUSSION
+available in Radica et al. (2023) and Bell et al.       In this paper, we present the trans-
+(2023).                                               mission spectrum of the transiting hot
+  Generally, we performed the parameter es-           Jupiter HD 209458b with data observed with
+timation over the ScCHIMERA grid by post-             JWST /NIRCam from 2.3 – 5.1 µm. The data
+processing the 1D-RCE atmospheric structures          show clear features from water, carbon diox-
+through a transmission spectrum routine while         ide, and clouds. We do not detect evidence
+considering the presence of inhomogeneous             for additional molecules that had been previ-
+clouds and power-law hazes. The resulting pa-         ously claimed for this planet. Our retrieval
+rameter estimation derived a metallicity of ∼         results suggest a mild atmospheric metallicity
+1 − 2× solar and a sub-solar C/O ratio. The           enhancement between that of Jupiter and Sat-
+C/O ratio runs up against the lower bound limit       urn in our own solar system. The data also
+of the grid (0.1) and has a 2σ upper limit of         suggest a very low C/O ratio that stands out
+0.32. Given the consistency of the results from       from other emerging JWST results for giant
+the two different types of retrievals we empha-       exoplanets.
+size the PLATON results as the main finding in          In terms of non-detections, our upper limits
+this paper.                                           on the abundances of CH4 , HCN, and C2 H2 in
+  Kawashima & Min (2021) report large differ-         particular make the presence of these molecules
+ences in CH4 abundance and C/O between equi-          in the atmosphere of HD 209458b as claimed by
+librium and disequilibrium limits when retriev-       Hawker et al. (2018, HCN only) and Giacobbe
+                                                      et al. (2021, all three molecules) controversial.
+                                                                                                      11
+
+
+
+
+Figure 5. Left: JWST transmission spectra of HD 209458b and WASP-39b (spectrum adopted from
+Rustamkulov et al. 2023)) normalized by their atmospheric scale heights. Right: Calculated ratio of water
+and carbon dioxide abundance as a function of C/O at P = 1 mbar for the retrieved metallicity and
+temperature of each planet, calculated under the assumption of equilibrium chemistry. The triangle points
+show the abundance ratio based on their retrieved C/O. As can be seen from the spectra, HD 209458b has
+a higher ratio of H2 O to CO2 abundances, thus implying that it has a lower C/O ratio.
+Nevertheless, it is important to point out that        tary atmospheres (Gibson et al. 2011; Benneke
+Giacobbe et al. (2021) did not perform a re-           et al. 2019; Baxter et al. 2021; JTEC ERS Team
+trieval to put formal constraints on the abun-         et al. 2023). However, recent JWST observa-
+dances of the molecules they detected due to the       tions on transiting exoplanets WASP-80 b and
+challenge of such analyses on HRS data (e.g.,          K2-18 b show evidence of methane (Bell et al.
+Brogi & Line 2019). Therefore, it is not clear         2023; Madhusudhan et al. 2023). Understand-
+what the statistical significance is of the possi-     ing this molecule’s absence or existence is es-
+ble tension between the results. HRS in princi-        sential for understanding how planets form and
+ple may be sensitive to trace species that elude       evolve, how atmospheric processes work, and
+low-resolution spectroscopy, but it remains to         the habitability of planets. Future JWST ob-
+be seen whether the very low abundances con-           servations, like cycle 2 program 3557, might aid
+strained by our data would still yield a detection     in solving this mystery.
+in HRS data.                                             Our study disproves the previous claims of low
+  Studies on the robustness of molecular detec-        water abundance for this planet (Madhusudhan
+tions by HRS of exoplanets demonstrate that            et al. 2014; MacDonald & Madhusudhan 2017a;
+some detrending methods may induce false pos-          Brogi et al. 2017; Welbanks et al. 2019a; Pin-
+itive or inflated detections (Cheverall et al.         has et al. 2019). Instead of being depleted in
+2023). In their case study on HD 209458b,              water, our best-fit model gives enhanced metal-
+HCN, NH3 and CH4 were not observed by Chev-            licity and low C/O, indicating the atmosphere
+erall et al. (2023). However, a signal for CH4         of HD 209458b is rich in oxygen. We found a
+can be detected if the telluric contamination is       metallicity that is consistent with, but more
+not correctly removed. While methane (CH4 )            precise than Line et al. (2016) in emission and
+is ubiquitous in the atmosphere of solar sys-          Welbanks & Madhusudhan (2021) in transmis-
+tem giant planets, it absence has long been one        sion, which extends the agreement that is seen
+of the core puzzles of the study of exoplane-
+12
+
+between the solar system trend and exoplanet          et al. 2024). All additional data is available
+atmosphere abundances.                                upon request.
+  Line et al. (2016) and Brogi et al. (2017) have
+constrained the C/O of HD 209458b to < 1, yet
+our very low C/O ratio provides valuable in-
+sights into the planetary formation and evolu-
+tion. Espinoza et al. (2017) suggests a low C/O
+in gas giants compared to parent stars is caused
+by metal enrichment but not dependent on the
+formation location. Additionally, planetesimal
+pollution (Öberg et al. 2011) caused by forma-
+tion and migration sufficiently inward of the
+snowlines of carbon-bearing species may also re-
+sult in low (< 0.5) C/O and elevated metal en-
+richment. Through a comparative analysis of
+the spectra of this study and WASP-39b, we
+found the two have similar molecular features
+(namely water and CO2 ), while the variation in
+the ratio of water to carbon dioxide abundance
+leads to a distinct difference in the C/O. This is
+primarily because the value of χH2 O /χCO2 serves
+as a robust indicator of C/O, assuming compa-
+rable metallicity. It is important to note that
+this relationship is not influenced by specific re-
+trieval models, thus revealing the intrinsic char-
+acteristics of such planets.
+  Tsai et al. (2023) showed evidence of
+photochemically-produced SO2 in the atmo-
+sphere of WASP-39b. Since we do not detect
+SO2 at 4.05 µm, we have not made an effort to
+study the potential impact of chemical disequi-
+librium on the H2 S and SO2 abundance. De-
+tailed modeling to assesss our JWST transmis-
+sion spectrum in the context of the disequilib-
+rium process would be interesting.
+          6. DATA AVAILABILITY
+  The data presented in this paper were ob-
+tained from the Mikulski Archive for Space Tele-
+scopes (MAST) at the Space Telescope Science
+Institute. The specific observations analyzed
+can be accessed via DOI: 10.17909/f5j3-jq48.
+The data that were used to create all of the
+figures will be freely available on Zenodo (Xue
+                                                                                                     13
+
+         7. ACKNOWLEDGMENTS
+                                                      We thank Matteo Brogi for helpful discussions
+                                                      about the high-resolution spectroscopy results
+                                                      for HD 209458b. This work is based on obser-
+                                                      vations made with the NASA/ESA/CSA James
+                                                      Webb Space Telescope. The data were obtained
+                                                      from the Mikulski Archive for Space Telescopes
+                                                      at the Space Telescope Science Institute, which
+                                                      is operated by the Association of Universities
+                                                      for Research in Astronomy, Inc., under NASA
+                                                      contract NAS 5-03127 for JWST. These obser-
+                                                      vations are associated with program GTO 1274.
+                                                        This publication makes use of The Data &
+                                                      Analysis Center for Exoplanets (DACE), which
+                                                      is a facility based at the University of Geneva
+                                                      (CH) dedicated to extrasolar planets data vi-
+                                                      sualisation, exchange and analysis. DACE is
+                                                      a platform of the Swiss National Centre of
+                                                      Competence in Research (NCCR) PlanetS, fed-
+                                                      erating the Swiss expertise in Exoplanet re-
+                                                      search. The DACE platform is available at
+                                                      https://dace.unige.ch.
+
+                                                       Facilities: JWST(NIRCam)
+                                                       Software: Eureka! (Bell et al. 2022), PLA-
+                                                      TON (Zhang et al. 2020), SPARTA (Kempton
+                                                      et al. 2023), Astropy (Astropy Collaboration
+                                                      et al. 2013, 2018, 2022), dynesty (Speagle 2020),
+                                                      batman (Kreidberg 2015), hitran (Gordon et al.
+                                                      2022), HELIOSK (Grimm et al. 2021), Fastchem
+                                                      (Stock et al. 2018)
+
+                                                 APPENDIX
+
+
+
+                                            REFERENCES
+Ahrer, E., Wheatley, P. J., Kirk, J., et al. 2022,    Alderson, L., Wakeford, H. R., Alam, M. K., et al.
+ Monthly Notices of the Royal Astronomical              2023, Nature, 614, 664,
+ Society, 510, 4857, doi: 10.1093/mnras/stab3805        doi: 10.1038/s41586-022-05591-3
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M.,        Asplund, M., Amarsi, A. M., & Grevesse, N. 2021,
+ et al. 2023, Nature, 614, 653,                         A&A, 653, A141,
+ doi: 10.1038/s41586-022-05590-4                        doi: 10.1051/0004-6361/202140445
+14
+
+
+
+
+     Figure 6. Spectra reduced by Eureka! and SPARTA. The data behind the figure can be found in §6.
+Astropy Collaboration, Robitaille, T. P., Tollerud,     Brogi, M., & Line, M. R. 2019, AJ, 157, 114,
+  E. J., et al. 2013, A&A, 558, A33,                      doi: 10.3847/1538-3881/aaffd3
+  doi: 10.1051/0004-6361/201322068                      Burrows, A., Hubeny, I., Budaj, J., Knutson,
+Astropy Collaboration, Price-Whelan, A. M.,               H. A., & Charbonneau, D. 2007, The
+  Sipőcz, B. M., et al. 2018, AJ, 156, 123,              Astrophysical Journal, 668, L171,
+  doi: 10.3847/1538-3881/aabc4f                           doi: 10.1086/522834
+Astropy Collaboration, Price-Whelan, A. M., Lim,        Charbonneau, D., Brown, T. M., Latham, D. W.,
+  P. L., et al. 2022, ApJ, 935, 167,                      & Mayor, M. 2000, The Astrophysical Journal,
+  doi: 10.3847/1538-4357/ac7c74
+                                                          529, L45, doi: 10.1086/312457
+August, P. C., Bean, J. L., Zhang, M., et al. 2023,
+                                                        Charbonneau, D., Brown, T. M., Noyes, R. W., &
+  ApJL, 953, L24, doi: 10.3847/2041-8213/ace828
+Baxter, C., Désert, J.-M., Tsai, S.-M., et al. 2021,     Gilliland, R. L. 2002, The Astrophysical
+  A&A, 648, A127,                                         Journal, 568, 377, doi: 10.1086/338770
+  doi: 10.1051/0004-6361/202039708                      Cheverall, C. J., Madhusudhan, N., & Holmberg,
+Bean, J. L., Xue, Q., August, P. C., et al. 2023,         M. 2023, Robustness Measures for Molecular
+  Nature, doi: 10.1038/s41586-023-05984-y                 Detections using High-Resolution Transmission
+Bell, T. J., Ahrer, E.-M., Brande, J., et al. 2022,       Spectroscopy of Exoplanets, arXiv.
+  doi: 10.48550/ARXIV.2207.03585                          http://arxiv.org/abs/2303.01496
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023,   Constantinou, S., Madhusudhan, N., & Gandhi, S.
+  Methane Throughout the Atmosphere of the                2023, Early Insights for Atmospheric Retrievals
+  Warm Exoplanet WASP-80b.                                of Exoplanets using JWST Transit
+  https://arxiv.org/abs/2309.04042                        Spectroscopy, arXiv.
+Benneke, B., & Seager, S. 2012, ApJ, 753, 100,            http://arxiv.org/abs/2301.02564
+  doi: 10.1088/0004-637X/753/2/100                      Coulombe, L.-P., Benneke, B., Challener, R., et al.
+Benneke, B., Knutson, H. A., Lothringer, J., et al.       2023, Nature, 620, 292,
+  2019, Nature Astronomy, 3, 813,                         doi: 10.1038/s41586-023-06230-1
+  doi: 10.1038/s41550-019-0800-5
+                                                        Deming, D., Seager, S., Richardson, L. J., &
+Booth, R. A., Clarke, C. J., Madhusudhan, N., &
+                                                          Harrington, J. 2005, Nature, 434, 740,
+  Ilee, J. D. 2017, MNRAS, 469, 3994,
+                                                          doi: 10.1038/nature03507
+  doi: 10.1093/mnras/stx1103
+Brogi, M., Line, M., Bean, J., Dé sert, J.-M., &       Deming, D., Wilkins, A., McCullough, P., et al.
+  Schwarz, H. 2017, The Astrophysical Journal,            2013a, The Astrophysical Journal, 774, 95,
+  839, L2, doi: 10.3847/2041-8213/aa6933                  doi: 10.1088/0004-637X/774/2/95
+                                                                                                    15
+
+—. 2013b, The Astrophysical Journal, 774, 95,         JTEC ERS Team, Ahrer, E.-M., Alderson, L.,
+  doi: 10.1088/0004-637X/774/2/95                       et al. 2023, Nature, 614, 649,
+Diamond-Lowe, H., Stevenson, K. B., Bean, J. L.,        doi: 10.1038/s41586-022-05269-w
+  Line, M. R., & Fortney, J. J. 2014, The             Kawashima, Y., & Min, M. 2021, Astronomy &
+  Astrophysical Journal, 796, 66,                       Astrophysics, 656, A90,
+  doi: 10.1088/0004-637X/796/1/66                       doi: 10.1051/0004-6361/202141548
+Espinoza, N., Fortney, J. J., Miguel, Y.,             Kempton, E. M. R., Bean, J. L., Louie, D. R.,
+  Thorngren, D., & Murray-Clay, R. 2017, ApJL,          et al. 2018, PASP, 130, 114401,
+  838, L9, doi: 10.3847/2041-8213/aa65ca                doi: 10.1088/1538-3873/aadf6f
+Feinstein, A. D., Radica, M., Welbanks, L., et al.    Kempton, E. M.-R., Zhang, M., Bean, J. L., et al.
+  2023, Nature, 614, 670,                               2023, Nature, doi: 10.1038/s41586-023-06159-5
+  doi: 10.1038/s41586-022-05674-1                     Kipping, D. M. 2013, Monthly Notices of the
+Giacobbe, P., Brogi, M., Gandhi, S., et al. 2021,       Royal Astronomical Society, 435, 2152,
+  Nature, 592, 205,                                     doi: 10.1093/mnras/stt1435
+  doi: 10.1038/s41586-021-03381-x                     Knutson, H. A., Charbonneau, D., Allen, L. E.,
+Gibson, N. P., Pont, F., & Aigrain, S. 2011,            Burrows, A., & Megeath, S. T. 2008, The
+  Monthly Notices of the Royal Astronomical             Astrophysical Journal, 673, 526,
+  Society, 411, 2199,                                   doi: 10.1086/523894
+  doi: 10.1111/j.1365-2966.2010.17837.x               Kreidberg, L. 2015, Publications of the
+Gordon, I., Rothman, L., Hargreaves, R., et al.         Astronomical Society of the Pacific, 127, 1161,
+  2022, Journal of Quantitative Spectroscopy and        doi: 10.1086/683602
+  Radiative Transfer, 277, 107949,
+                                                      Line, M. R., & Parmentier, V. 2016, ApJ, 820, 78,
+  doi: https://doi.org/10.1016/j.jqsrt.2021.107949
+                                                        doi: 10.3847/0004-637X/820/1/78
+Greene, T. P., Kelly, D. M., Stansberry, J., et al.
+                                                      Line, M. R., Stevenson, K. B., Bean, J., et al.
+  2017, Journal of Astronomical Telescopes,
+                                                        2016, The Astronomical Journal, 152, 203,
+  Instruments, and Systems, 3, 035001,
+                                                        doi: 10.3847/0004-6256/152/6/203
+  doi: 10.1117/1.JATIS.3.3.035001
+                                                      MacDonald, R. J., & Madhusudhan, N. 2017a,
+Grimm, S. L., Malik, M., Kitzmann, D., et al.
+                                                        Monthly Notices of the Royal Astronomical
+  2021, ApJS, 253, 30,
+                                                        Society, 469, 1979, doi: 10.1093/mnras/stx804
+  doi: 10.3847/1538-4365/abd773
+Hawker, G. A., Madhusudhan, N., Cabot, S.             —. 2017b, The Astrophysical Journal, 850, L15,
+  H. C., & Gandhi, S. 2018, The Astrophysical           doi: 10.3847/2041-8213/aa97d4
+  Journal, 863, L11,                                  Madhusudhan, N., Crouzet, N., McCullough,
+  doi: 10.3847/2041-8213/aac49d                         P. R., Deming, D., & Hedges, C. 2014, The
+Hayek, W., Sing, D., Pont, F., & Asplund, M.            Astrophysical Journal, 791, L9,
+  2012, Astronomy & Astrophysics, 539, A102.            doi: 10.1088/2041-8205/791/1/L9
+  http://www.aanda.org/10.1051/0004-6361/             Madhusudhan, N., Sarkar, S., Constantinou, S.,
+  201117868                                             et al. 2023, Carbon-bearing Molecules in a
+Henry, G. W., Marcy, G. W., Butler, R. P., &            Possible Hycean Atmosphere.
+  Vogt, S. S. 2000, The Astrophysical Journal,          https://arxiv.org/abs/2309.05566
+  529, L41, doi: 10.1086/312458                       Moses, J. I. 2014, Philosophical Transactions of
+Higson, E., Handley, W., Hobson, M., & Lasenby,         the Royal Society A: Mathematical, Physical
+  A. 2018, Statistics and Computing, 29, 891,           and Engineering Sciences, 372, 20130073,
+  doi: 10.1007/s11222-018-9844-0                        doi: 10.1098/rsta.2013.0073
+Horne, K. 1986, Publications of the Astronomical      Mousis, O., Lunine, J. I., Madhusudhan, N., &
+  Society of the Pacific, 98, 609,                      Johnson, T. V. 2012, ApJL, 751, L7,
+  doi: 10.1086/131801                                   doi: 10.1088/2041-8205/751/1/L7
+Jiang, C., Chen, G., Palle, E., et al. 2021,          Owen, T., & Encrenaz, T. 2006,
+  Astronomy & Astrophysics, 656, A114,                  Planet. Space Sci., 54, 1188,
+  doi: 10.1051/0004-6361/202141824                      doi: 10.1016/j.pss.2006.05.030
+16
+
+Pinhas, A., Madhusudhan, N., Gandhi, S., &           Thorngren, D. P., Fortney, J. J., Murray-Clay,
+  MacDonald, R. J. 2019, Monthly Notices of the        R. A., & Lopez, E. D. 2016, The Astrophysical
+  Royal Astronomical Society, 482, 1485,               Journal, 831, 64,
+  doi: 10.1093/mnras/sty2544                           doi: 10.3847/0004-637X/831/1/64
+                                                     Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023,
+Piskorz, D., Buzard, C., Line, M. R., et al. 2018,     Nature, 617, 483,
+  AJ, 156, 133, doi: 10.3847/1538-3881/aad781          doi: 10.1038/s41586-023-05902-2
+Radica, M., Welbanks, L., Espinoza, N., et al.       Tsiaras, A., Waldmann, I. P., Zingales, T., et al.
+  2023, MNRAS, 524, 835,                               2018, The Astronomical Journal, 155, 156,
+  doi: 10.1093/mnras/stad1762                          doi: 10.3847/1538-3881/aaaf75
+                                                     Vidal-Madjar, A., des Etangs, A. L., Désert,
+Rustamkulov, Z., Sing, D. K., Mukherjee, S.,
+                                                       J.-M., et al. 2003, Nature, 422, 143,
+  et al. 2023, Nature, 614, 659,                       doi: 10.1038/nature01448
+  doi: 10.1038/s41586-022-05677-y
+                                                     Vidal-Madjar, A., Désert, J.-M., Etangs, A. L. d.,
+Schwarz, H., Brogi, M., de Kok, R., Birkby, J., &      et al. 2004, The Astrophysical Journal, 604,
+  Snellen, I. 2015, Astronomy & Astrophysics,          L69, doi: 10.1086/383347
+  576, A111, doi: 10.1051/0004-6361/201425170        Welbanks, L., & Madhusudhan, N. 2021, ApJ,
+Sing, D. K., Fortney, J. J., Nikolov, N., et al.       913, 114, doi: 10.3847/1538-4357/abee94
+  2016, Nature, 529, 59, doi: 10.1038/nature16068    Welbanks, L., Madhusudhan, N., Allard, N. F.,
+                                                       et al. 2019a, The Astrophysical Journal, 887,
+Snellen, I. A. G., de Kok, R. J., de Mooij, E.         L20, doi: 10.3847/2041-8213/ab5a89
+  J. W., & Albrecht, S. 2010, Nature, 465, 1049,     —. 2019b, The Astrophysical Journal Letters, 887,
+  doi: 10.1038/nature09111                             L20, doi: 10.3847/2041-8213/ab5a89
+Speagle, J. S. 2020, Monthly Notices of the Royal    Xue, Q., Bean, J., Zhang, M., et al. 2024, Data
+  Astronomical Society, 493, 3132,                     and model for ’JWST transmission spectroscopy
+                                                       of HD 209458b: a super-solar metallicity, a very
+  doi: 10.1093/mnras/staa278
+                                                       low C/O, and no evidence of CH4, HCN, or
+Spyratos, P., Nikolov, N. K., Constantinou, S.,        C2H2’, V2.0, Zenodo,
+  et al. 2023, Monthly Notices of the Royal            doi: 10.5281/zenodo.10557924
+  Astronomical Society, 521, 2163,                   Zhang, M., Chachan, Y., Kempton, E. M.-R.,
+  doi: 10.1093/mnras/stad637                           et al. 2020, The Astrophysical Journal, 899, 27,
+Stassun, K. G., Collins, K. A., & Gaudi, B. S.         doi: 10.3847/1538-4357/aba1e6
+                                                     Zhang, M., Chachan, Y., Kempton, E. M.-R., &
+  2017, The Astronomical Journal, 153, 136,
+                                                       Knutson, H. A. 2019, Publications of the
+  doi: 10.3847/1538-3881/aa5df3                        Astronomical Society of the Pacific, 131,
+Stock, J. W., Kitzmann, D., Patzer, A. B. C., &        034501, doi: 10.1088/1538-3873/aaf5ad
+  Sedlmayr, E. 2018, Monthly Notices of the          Öberg, K. I., & Bergin, E. A. 2016, The
+  Royal Astronomical Society,                          Astrophysical Journal Letters, 831, L19,
+  doi: 10.1093/mnras/sty1531                           doi: 10.3847/2041-8205/831/2/L19
+                                                     Öberg, K. I., Murray-Clay, R., & Bergin, E. A.
+Thorngren, D., & Fortney, J. J. 2019, The
+                                                       2011, The Astrophysical Journal, 743, L16,
+  Astrophysical Journal, 874, L31,                     doi: 10.1088/2041-8205/743/1/l16
+  doi: 10.3847/2041-8213/ab1137
+

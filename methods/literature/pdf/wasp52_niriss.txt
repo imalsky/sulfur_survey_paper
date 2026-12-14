@@ -1,0 +1,2606 @@
+MNRAS 000, 1–17 (2024)
+
+Preprint 24 December 2024
+
+Compiled using MNRAS LATEX style file v3.0
+
+arXiv:2412.17072v1 [astro-ph.EP] 22 Dec 2024
+
+Transmission spectroscopy of WASP-52 b with JWST NIRISS: Water and
+helium atmospheric absorption, alongside prominent star-spot crossings
+Marylou Fournier-Tondreau 1,2★ , Yanbo Pan 3 , Kim Morel 2 , David Lafrenière 2 , Ryan J.
+MacDonald 3 †, Louis-Philippe Coulombe 2 , Romain Allart 2 ‡, Loïc Albert 2 , Michael Radica 4,2 §,
+Caroline Piaulet-Ghorayeb 4 , Pierre-Alexis Roy 2 , Stefan Pelletier 5,2 , Lisa Dang 2 ¶, René Doyon 2 ,
+Björn Benneke 2 , Nicolas B. Cowan 6,7 , Antoine Darveau-Bernier 2 , Olivia Lim 2 , Étienne
+Artigau 2,8 , Doug Johnstone 9,10 , Lisa Kaltenegger 11 , Jake Taylor 1,2 , Laura Flagg 12
+Affiliations are listed at the end of the paper
+
+Accepted XXX. Received YYY; in original form 2024 December 22
+
+ABSTRACT
+
+In the era of exoplanet studies with JWST, the transiting, hot gas giant WASP-52 b provides an excellent target for atmospheric
+characterization through transit spectroscopy. WASP-52 b orbits an active K-type dwarf recognized for its surface heterogeneities,
+such as star-spots and faculae, which offers challenges to atmospheric characterization via transmission spectroscopy. Previous
+transit observations have detected active regions on WASP-52 through crossing events in transit light-curves and via the spectral
+imprint of unocculted magnetic regions on transmission spectra. Here, we present the first JWST observations of WASP-52 b.
+Our JWST NIRISS/SOSS transit observation, obtained through the GTO 1201 Program, detects two clear spot-crossing events
+that deform the 0.6–2.8 𝜇m transit light-curves of WASP-52 b. We find that these two occulted spots combined cover about
+2.4 % of the stellar surface and have temperatures about 400–500 K colder than the stellar photosphere. Our NIRISS/SOSS
+transmission spectrum is best-fit by an atmosphere with H2 O (10.8 𝜎), He (7.3 𝜎, with evidence of an escaping tail at ∼ 2.9 𝜎),
+hints of K (2.5 𝜎), and unocculted star-spots and faculae (3.6 𝜎). The retrieved H2 O abundance (log H2 O ≈ −4 ± 1) is consistent
+with a subsolar or solar atmospheric metallicity for two independent data reductions. Our results underscore the importance of
+simultaneously modelling planetary atmospheres and unocculted stellar heterogeneities when interpreting transmission spectra
+of planets orbiting active stars and demonstrate the necessity of considering different stellar contamination models that account
+for both cold and hot active regions.
+Key words: planets and satellites: atmospheres – planets and satellites: gaseous planets – planets and satellites: individual:
+WASP-52 b - starspots – methods: data analysis - techniques: spectroscopic.
+
+1 INTRODUCTION
+Transmission spectroscopy has proven to be one of the most powerful techniques for probing the composition of exoplanet atmospheres
+and making inferences about the formation and migration pathways
+of exoplanets (Seager & Sasselov 2000; Brown 2001). The James
+Webb Space Telescope (JWST) is now the leading observatory for
+characterizing the atmospheres of exoplanets through transmission
+spectroscopy (e.g., Fisher et al. 2024). The observations made with
+this new telescope have been fruitful so far, showing exquisite precision, revealing several spectral features, and leading to the first detections of CO2 and SO2 in the atmosphere of a hot Jupiter (WASP-39 b;
+JWST Transiting Exoplanet Community Early Release Science Team
+
+★ E-mail: marylou.fourniertondreau@physics.ox.ac.uk
+
+† NASA Hubble Fellowship Program (NHFP) Sagan Fellow
+‡ SNSF Postdoctoral Fellow
+§ NSERC Postdoctoral Fellow
+¶ Banting and Trottier Postdoctoral Fellow
+© 2024 The Authors
+
+et al. 2023; Rustamkulov et al. 2023; Alderson et al. 2023). Beyond
+providing better precision, JWST also improves on the spectral range
+available to its predecessors and now covers the absorption features of
+the most abundant molecules expected in hot Jupiter’s atmospheres,
+such as H2 O, CH4 , CO, and CO2 , as well as alkali metals, like Na
+and K (e.g., Burrows & Sharp 1999). With sensitivity to such a wide
+range of molecules, JWST offers an opportunity to study many out-ofequilibrium effects that can occur in exoplanet atmospheres, such as
+vertical mixing and photochemistry (e.g., Welbanks et al. 2024; Tsai
+et al. 2023). Also, JWST can provide new insights into the presence
+and characteristics of hazes and clouds (e.g., Inglis et al. 2024; Bell
+et al. 2024). A wide range of exotic condensates is proposed to exist,
+ranging from pure transition metals (like Fe) to silicates, sulphides,
+and salt/alkali condensates, which may give rise to significant cloud
+coverage (e.g., Wakeford & Sing 2015). However, clouds can also
+complicate transmission spectroscopy analyses by covering considerable portions of the atmosphere, making it challenging to identify
+the chemical species present therein (e.g., Deming et al. 2013). Stellar
+contamination has proven to be another main challenge in studying
+
+2
+
+Marylou Fournier-Tondreau et al.
+
+the atmospheres of exoplanets, limiting the inferences for rocky planets (e.g., Lim et al. 2023; Moran et al. 2023; Radica et al. 2024a), and
+potentially biasing those of inflated, gas giants if not well accounted
+for (e.g., Barstow et al. 2015; Fournier-Tondreau et al. 2024).
+The inflated (𝑅 = 1.27 𝑅 𝐽 ), Saturn-mass exoplanet (𝑀 = 0.46 𝑀 𝐽 )
+WASP-52 b (Hébrard et al. 2013) is an ideal target for atmospheric
+studies given its deep transit (𝛿 = 2.71 %), and large scale height
+(𝐻 ≈ 700 km), which is due to its high temperature (𝑇eq = 1315 K;
+orbital period about 1.75 days) and low surface gravity (log 𝑔 𝑝 =
+2.81 cm s −2 ). Prior analyses have often found muted spectral features
+in transmission spectra of WASP-52 b, which have been attributed to
+a cloudy atmosphere (Kirk et al. 2016; Chen et al. 2017; Alam et al.
+2018); nonetheless, water vapour absorption has been observed in the
+near-infrared (Tsiaras et al. 2018; Bruno et al. 2018, 2020), whereas
+sodium, potassium, hydrogen, and helium have been detected at highresolution (Chen et al. 2020; Kirk et al. 2022; Canocchi et al. 2024).
+The effect of its young and active K2V host star was carefully
+considered in past studies observing the planet in transit (e.g., Kirk
+et al. 2016; Bruno et al. 2020). Stellar activity has indeed long been
+acknowledged as a significant obstacle in characterizing exoplanet atmospheres through transmission spectroscopy (e.g., Pont et al. 2008;
+Czesla et al. 2009). The presence of stellar heterogeneities, such as
+star-spots and faculae, can result in bumps or dips in light-curves
+when situated along the transit path (e.g., Pont et al. 2007). Outside
+the transit chord, the stellar heterogeneities can cause a mismatch
+between the light source sampled by the planet’s transit and the assumed full stellar disk spectrum, resulting in the so-called transit
+light source effect (TLSE; Rackham et al. 2018). Therefore, occulted
+active regions can hinder the correct measurement of transit parameters and depths by substantially impacting transit light-curves (e.g.,
+Barros et al. 2013; Oshagh et al. 2014), whereas unocculted active
+areas can introduce spurious spectral features by the TLSE (e.g.,
+McCullough et al. 2014; Rackham et al. 2018).
+Many efforts have been undertaken to mitigate the impact of stellar
+activity and achieve unbiased atmospheric inferences (see Rackham
+et al. 2023 for a recent review with current recommendations). For occulted active regions, simply masking them when fitting light-curves
+does not completely negate their effect; accounting for them with a
+spot-transit model is the recommended strategy to mitigate their impact (Rackham et al. 2023); otherwise, these magnetic regions can
+potentially imprint strong slopes towards short visible wavelength
+(e.g., Oshagh et al. 2014). Previous studies of WASP-52 b have revealed transit light-curve anomalies associated with occultations of
+star-spots (Mancini et al. 2017; Bruno et al. 2018; May et al. 2018)
+and a facula (Kirk et al. 2016). When modelling active regions, the
+standard approach is to parametrize their position and size on the
+stellar surface from a “white” light-curve and then infer their temperature with the spectrophotometric light-curves. However, degeneracies can exist between all of those parameters (Fournier-Tondreau
+et al. 2024; Rackham et al. 2023), not only between the size and temperature (e.g., Pont et al. 2008). One approach worth considering,
+which we explore here, is the simultaneous and joint fitting of all
+spectrophotometric light-curves using both wavelength-dependent
+and -independent parameters. This method circumvents the need to
+fix the positions and sizes of active regions based on a broadband
+light-curve fit, thereby better exploiting the wavelength-dependence
+effect of stellar heterogeneities.
+For unocculted active regions, the current state of the art is to
+jointly fit for the properties of the stellar heterogeneities and of the
+planetary atmosphere when performing retrievals on transmission
+spectra (e.g., Pinhas et al. 2018; Rathcke et al. 2021). For WASP-52 b,
+Bruno et al. (2020) presented a joint retrieval analysis of its optical to
+MNRAS 000, 1–17 (2024)
+
+infrared transmission spectrum combining HST/WFC3 (Bruno et al.
+2018), HST/STIS and Spitzer/IRAC (Alam et al. 2018) observations.
+They found unocculted star-spots covering 5 % of the stellar surface
+with a temperature < 3000 K, and reported a water abundance of
+log H2 O = −3.30+0.94
+, a ∼ 0.1-10× solar metallicity and a subsolar
+−1.12
+carbon-to-oxygen ratio (C/O). Earlier studies (e.g., Alam et al. 2018)
+instead directly corrected the transmission spectrum based on stellar
+activity monitoring or occulted heterogeneity properties; however,
+this was proposed to underestimate the impact of unocculted active
+regions (Rackham et al. 2023). Hot giants can ultimately serve as test
+cases for validating and improving the mitigation of stellar contamination since they are known to have absorption features with similar
+amplitudes to those imprinted by stellar heterogeneities, as opposed
+to terrestrial planets, where TLSE can dominate over atmospheric
+features.
+Here, we present the 0.6–2.8 𝜇m transmission spectrum of WASP52 b, obtained with the Near Infrared Imager and Slitless Spectrometer (NIRISS) instrument of the JWST. Spot-crossing events deform
+the transit light-curves. We thus model those active regions in the
+light-curve fitting process and then jointly fit the properties of the
+planetary atmosphere and the unocculted stellar heterogeneities by
+performing retrievals on the resulting transmission spectrum. We
+briefly outline the observations and data reduction in Section 2. We
+describe the light-curve fitting and the modelling of the spot-crossing
+events in Section 3. We detail the retrieval analysis in Section 4 and
+follow up with the helium absorption analysis in Section 5. We summarize and discuss the results in Section 6 and conclude in Section 7.
+
+2 OBSERVATIONS & DATA REDUCTION
+A transit observation of WASP-52 b was obtained using the Single
+Object Slitless Spectroscopy (SOSS) mode of the NIRISS instrument
+(Albert et al. 2023; Doyon et al. 2023) as part of the JWST Guaranteed
+Time Observations (GTO) program cycle 1 (PID: 1201; PI: David
+Lafrenière). The time series observation (TSO) started on November
+27th , 2022, at 07:08:33.169 UTC and spanned 4.44 hours, which
+covered the 1.8 hr transit as well as 1.9 hr of baseline before and
+0.74 hr after the transit. It used the standard GR700XD/CLEAR
+combination, along with the SUBSTRIP256 detector, which captures
+diffraction orders 1 and 2 of the SOSS mode. There is a total of 265
+integrations, each consisting of 10 groups and lasting 60.434 seconds.
+We use stages 1 and 2 of the exoTEDRF1 pipeline (e.g., Radica
+et al. 2023; Radica 2024) to reduce the TSO, starting from the raw,
+uncalibrated files downloaded from the Mikulski Archive for Space
+Telescopes (MAST). In stage 1, exoTEDRF uses the same steps as
+the official jwst pipeline, except for the 1/ 𝑓 noise correction, to
+perform the detector-level calibrations. However, we do not apply
+the RefPixStep since the 1/ 𝑓 noise correction from exoTEDRF has
+the same purpose as the RefPixStep of the jwst pipeline, including
+the correction of the even-odd row variations (e.g., Feinstein et al.
+2023).
+As explained in Radica et al. (2023), the zodiacal background must
+be subtracted before correcting for the 1/ 𝑓 noise. Since a constant
+scaling of the Space Telescope Science Institute (STScI)2 SOSS
+SUBSTRIP256 background model does not completely remove the
+background (e.g., Lim et al. 2023; Fournier-Tondreau et al. 2024), we
+separately scale both sides of the pick-off mirror jump of the STScI
+1
+
+Formerly known as supreme-SPOON. Version 1.1.7 is used in this work.
+https://jwst-docs.stsci.edu/known-issues-with-jwst-dat
+a/niriss-known-issues/niriss-soss-known-issues#gsc.tab=0
+2
+
+WASP-52 b with JWST NIRISS/SOSS
+3 LIGHT-CURVE FITTING & OCCULTED STAR-SPOT
+ANALYSIS
+
+Table 1. Parameters of the WASP-52 planetary system.
+Parameters
+
+WASP-52
+
+Units
+
+Stellar parameters
+Spectral type
+Rotational period
+Stellar radius
+Effective temperature
+Stellar surface gravity
+Metallicity
+
+K2V
+11.8 ± 3.3
+0.79 ± 0.02
+5000 ± 100
+4.582 ± 0.014
+0.03 ± 0.12
+
+day
+R⊙
+K
+log10 cm s −2
+[Fe/H]
+
+Planetary and transit parameters
+Planet radius
+Planet mass
+Planet surface gravity
+Orbital period
+Orbital eccentricity
+Impact parameter
+Scaled semi-major axis
+Area ratio (𝑅p /𝑅∗ )2
+Transit duration
+Equilibrium temperature
+
+1.27 ± 0.03
+0.46 ± 0.02
+2.81 ± 0.03
+1.7497798 ± 0.0000012
+0
+0.60 ± 0.02
+7.3801 +0.1106
+−0.1073
+0.0271 ± 0.0004
+0.0754 ± 0.0005
+1315 ± 35
+
+RJ
+MJ
+log10 cm s −2
+day
+
+day
+K
+
+Note: Parameter values from Hébrard et al. (2013).
+
+model. This was done by using regions on the top of the detector
+above the third order trace, redward (𝑥 ∈ [228, 250], 𝑦 ∈ [380, 574])
+and blueward (𝑥 ∈ [227, 250], 𝑦 ∈ [793, 897]) of the background
+jump. The scaling factors between the median frame for each group
+and the background model were calculated by considering the 16th
+and 12th percentiles of the distribution of the ratios for the left and
+right side of the background step, respectively, to account for the
+small amount of flux present in the two regions.
+To remove the 1/ 𝑓 noise, which is treated at the group level, we
+carefully mask every order 0 contaminant as well as the two dispersed
+contaminants (one in the upper left corner and one below the first
+order’s trace in the center) on the detector to make sure they do not
+bias the reduction. Once the 1/ 𝑓 correction is done (refer to Radica
+et al. (2023) for a detailed description of this step), the previously
+subtracted background is re-added to each group in each integration.
+The final removal of the zodiacal background is performed in stage
+2, following the same procedure described above, along with further
+calibrations such as flat fielding and warm-pixel interpolation.
+The 1D spectral extraction was performed using the ATOCA algorithm (Darveau-Bernier et al. 2022), which takes into account the
+contamination between the first and second order on the detector.
+The APPLESOSS code (Radica et al. 2022) was used to create the
+specprofile reference file needed for ATOCA. During the extraction, all pixels flagged as DO_NOT_USE and all order 0 contaminants
+are modelled by the ATOCA algorithm. The spectra were extracted
+on the decontaminated traces using a box width of 30 pixels. We
+then used the PASTASOSS package3 (Baines et al. 2023) to obtain the
+wavelength solution for WASP-52 b’s observation. Lastly, any data
+point deviating by more than 5 𝜎 in time was clipped.
+A summary of the major reduction steps can be visualized in
+Figure A1. Furthermore, we reduced the observations with another
+independent pipeline, NAMELESS (e.g., Coulombe et al. 2023; Radica
+et al. 2023, Coulombe et al. in press), to verify the consistency of our
+results (see Appendix B).
+3
+
+3
+
+Available here: https://github.com/spacetelescope/pastasoss
+
+3.1 White light-curve fitting
+We construct a broadband light-curve, following Fournier-Tondreau
+et al. (2024), by summing the flux from wavelengths bluewards of
+1.5 𝜇m in order 1 (0.85–1.5 𝜇m) and from 0.65–0.85 𝜇m in order 2
+to keep the wavelength range where the spot-crossings have a more
+substantial effect. We mask the first 10 integrations and the 65th ,
+which had an anomalous background signal. The resulting broadband
+light-curve is shown in Figure 1 and displays two clear spot-crossing
+events, seen as bumps near the beginning and end of the transit. We
+fit a spot-transit model with two spot-crossing events using spotrod
+(Béky et al. 2014) with the Juliet package (Espinoza et al. 2019).
+We fix the orbital period to 1.7497798 d and the eccentricity to 0
+(Hébrard et al. 2013; all the values used in this paper are listed in
+Table 1). We fit for the mid-transit time 𝑡0 , the impact parameter 𝑏,
+the scaled semi-major axis 𝑎/𝑅∗ , the scaled planet radius 𝑅p /𝑅∗ , the
+spots’ 𝑥- and 𝑦-position, the spots’ radius 𝑅spot , the spot-to-stellar
+flux contrast 𝐹spot /𝐹∗ , a term to fix the zero point of the transit
+baseline 𝜃 0 , and the two quadratic limb darkening (LD) parameters
+(𝑞 1 , 𝑞 2 ) following the parameterization of Kipping (2013). We also
+fit for a scalar jitter term, 𝜎, which is added in quadrature to the flux
+error. We tested detrending against linear models with time, trace
+𝑥-position, trace 𝑦-position, and a linear and quadratic model with
+time. We find that the broadband light-curve is best fit by a transit
+model with a slope with time 𝜃 1 . We fit 17 parameters and sample
+the parameter space with 2000 live points using dynesty (Speagle
+2020). The priors and the best-fitting transit and spot parameters for
+the broadband light-curve fit are shown in Table A1. The reduced
+chi-squared statistic for the fit with the highest likelihood is 𝜒𝜈2 =
+1.18. This best-fitting spot-transit model is overplotted in the top
+panel of Figure 1, and a physical representation of the spot-crossings
+is shown in the bottom panel. We also tested a model with a facula
+(bright region) near the middle of the transit instead of two dark
+spots by allowing the contrast to be greater than one, but we ruled it
+out because the model could not reproduce the sharpness of the two
+bumps nor their asymmetry. Furthermore, we assessed the H-alpha
+light-curve and did not detect any features that could be indicative of
+flares.
+3.2 Spectrophotometric light-curve fitting
+We proceed to fit the spectrophotometric light-curves both at the
+pixel level and at a resolving power of 𝑅 = 100. At this point,
+𝑡 0 , 𝑏, 𝑎/𝑅∗ , the position and radius of the spots were fixed to the
+best-fitting values with the highest likelihood from the broadband
+fit following Fournier-Tondreau et al. (2024). The remaining transit
+parameters to be fitted were the scaled planet radius, the contrast for
+each spot, the two quadratic LD parameters for each spectrophotometric light-curve, alongside 𝜎, 𝜃 0 and 𝜃 1 . We put Gaussian priors
+on the LD parameters based on calculations from the ExoTiC-LD
+package (Wakeford & Grant 2022) using the 3D stagger grid (Magic
+et al. 2015). The widths of the Gaussian priors are set to 0.2 following
+Patel & Espinoza (2022). We use 500 live points for each spectral bin.
+The spectrophotometric light-curves for 14 bins at a resolving power
+of 𝑅 = 100, along with their corresponding best-fitting spot-transit
+model, are displayed in Figure 2. The resulting transmission spectra
+at the pixel level and 𝑅 = 100 are in agreement, as shown in Figure 3. It was better to fit the spectrophotometric light-curves at this
+lower resolution because the model cannot constrain the spot contrasts properly at the pixel level at wavelengths redwards of 1.8 𝜇m
+MNRAS 000, 1–17 (2024)
+
+Marylou Fournier-Tondreau et al.
+2.510-2.535µm
+
+1294ppm
+
+2.294-2.317µm
+
+1056ppm
+
+2.035-2.055µm
+
+846ppm
+
+1.805-1.823µm
+
+684ppm
+
+1.10 1.600-1.617µm
+
+609ppm
+
+1.419-1.434µm
+
+440ppm
+
+1.259-1.272µm
+
+444ppm
+
+1.15
+
+Relative Flux + Offset
+
+1.05
+
+Residuals + Offset
+
+4
+
+1.117-1.128µm
+0.990-1.000µm
+
+1.00
+
+0.878-0.887µm
+
+475ppm
+621ppm
+672ppm
+
+Order 1
+0.804-0.812µm
+
+847ppm
+
+0.742-0.749µm
+
+772ppm
+
+0.692-0.699µm
+
+669ppm
+
+0.90 0.626-0.632µm
+
+1317ppm
+
+0.95
+Figure 1. Planetary transit and spot-crossing modelling. Top: Broadband
+light-curve (blue) along with the best-fitting spot-transit model with the highest likelihood overplotted (black). The fit statistics are listed in the bottom
+left corner (reduced chi-squared 𝜒𝜈2 and error multiple needed to obtain a
+𝜒𝜈2 equal to unity e). Middle: Residuals to the transit fit with the root-meansquare (RMS) scatter. Bottom: Physical representation of the solution for the
+occulted star-spots (black circle) on the star (yellow circle), along with the
+transit motion in black (dashed lines representing the transit chord) of the
+planet (orange circle). The system, including the star-spots, is up-to-scale.
+
+due to the low signal-to-noise ratio, but that effect does not impact
+the transit depths. The transmission spectrum at 𝑅 = 100 was used
+for the retrieval analysis.
+3.3 Inferred occulted star-spot properties on WASP-52
+We constrain the temperature of each occulted star-spot by fitting
+PHOENIX synthetic stellar spectra (Husser et al. 2013) to the retrieved contrast spectrum of each spot. We fit for the spot temperature and set the surface gravity of the spot model as a free parameter
+following Fournier-Tondreau et al. (2024). We model each spot contrast spectrum by taking the flux ratio of a spot spectrum to the
+star spectrum. For the spot model, we use PHOENIX stellar models
+with temperatures from 4000 to 5000 K, logarithmic surface gravities (log 𝑔) from 1.5 to 5.5 dex and a fixed metallicity of 0.03 from
+Hébrard et al. (2013), and we interpolate these spectra linearly in
+temperature and log 𝑔. We compute a stellar spectrum for the star
+model with a temperature, log 𝑔, and metallicity fixed to Hébrard
+MNRAS 000, 1–17 (2024)
+
+Order 2
+2
+
+1
+
+0
+
+1
+
+2
+
+1
+
+0
+
+1
+
+Time from Mid-Transit (hour) Time from Mid-Transit (hour)
+Figure 2. Normalized spectrophotometric light-curves at a resolving power of
+𝑅 = 100. Left: Binned spectrophotometric light-curves, along with the bestfitting spot-transit models for different spectral bins (black). Right: Associated
+residuals to the transit fit in each bin with the RMS scatter indicated.
+
+et al. (2013) values. We employ dynesty (Speagle 2020) with 500
+live points to chart the parameter space. Figure 4 shows for each
+occulted spot the best-fitting contrast model overplotted on each retrieved spot contrast spectrum.
+The broadband light-curve fit led to precise measurements of the
+position of the spot occulted after the mid-transit but not to a wellconstrained position for the first spot. Similarly to Fournier-Tondreau
+et al. (2024), the best-fitting value of the 𝑦-position varies substantially between different broadband light-curve fits (without changing
+anything), and it is highly correlated with its size and contrast (see
+
+WASP-52 b with JWST NIRISS/SOSS
+
+5
+
+Transit Depth (Rp/R * )2 [ppm]
+
+28500
+28000
+27500
+27000
+26500
+JWST NIRISS pixel
+JWST NIRISS R = 100
+
+26000
+0.6
+
+0.8
+
+1
+
+HST/WFC3 with offset
+1.5
+
+Wavelength [ m]
+
+2
+
+2.5
+
+Figure 3. JWST NIRISS transmission spectrum of WASP-52 b at pixel resolution (faded grey) and binned to a resolving power of 𝑅 = 100 (blue). The HST/WFC3
+transmission spectrum retrieved by Bruno et al. (2018) with a spot-transit model is shown for comparison (orange); note that an offset of -250 ppm has been
+applied. Bar this overall offset, the shape of NIRISS and WFC3 transmission spectra show a remarkable agreement where they overlap in wavelength.
+
+Figure 4. Contrast spectra of the two star-spot crossings; the one occulted before the mid-transit (left panel) and the one after (right panel). Top: Retrieved spot
+contrast spectrum at a resolving power of 𝑅 = 100 (blue), along with the overplotted best-fitting contrast model for each spot (black). The chi-squared (𝜒 2 ) is
+listed in each bottom left corner. Bottom: Residuals to the contrast fit for each spot.
+
+MNRAS 000, 1–17 (2024)
+
+6
+
+Marylou Fournier-Tondreau et al.
+
+corner plot in Figure A2). Nonetheless, we find two cold spots of
+sizes 𝑅spot,1 = 0.13+0.05
+R and 𝑅spot,2 = 0.085+0.03
+R , with cor−0.04 *
+−0.019 *
+responding temperatures of ΔT1 = 420 ± 20 K and ΔT2 = 480 ±
+20 K colder than the photosphere. The coverage fraction of these two
+occulted spots combined is thus about 2.4 % of the visible stellar
+hemisphere. The surface gravities of the spot models are lower than
+the star by Δ log 𝑔1 = 2.4+0.4
+dex and by Δ log 𝑔2 = 1.4+0.6
+dex. These
+−0.3
+−0.5
+differences on the log 𝑔 for the spot model are similar to what we
+infer in Fournier-Tondreau et al. (2024) but bigger than physically expected. The increased magnetic pressure in active features decreases
+the gas pressure, which can be represented by a stellar model with
+a 0.5–1 dex lower surface gravity (Solanki 2003; Bruno et al. 2022).
+Therefore, we tested fitting only for the spot temperature, fixing the
+surface gravity to the stellar value. We find for the second occulted
+spot, the one that is well-constrained, that there is only weak evidence
+(log Bayes factor ln B01 = 1.3) to set the surface gravity of the spot
+model as a free parameter, whereas for the first spot, there is strong
+evidence (ln B01 = 6.3). Still, that does not impact the retrieved spot
+temperatures significantly.
+Furthermore, we also explored another light-curve fitting method
+that does not rely on a broadband light-curve fit in an attempt to
+lift some degeneracies. In this approach, all spectral light-curves are
+simultaneously and jointly fit by treating some parameters common
+to all spectral bins (achromatic) and some parameters varying for
+each spectral bin (chromatic). With this new approach, we retrieve
+the same solution for the second occulted star-spot and still find
+degenerate solutions for the 𝑦-position of the first one, where the
+𝑦-position is orthogonal to the path of the planet’s transit, leading to
+different spot sizes and temperatures.
+
+4 RETRIEVAL ANALYSIS
+We present inferences from a Bayesian retrieval analysis applied to
+WASP-52 b’s transmission spectrum. Given the strong signature of
+occulted star-spots in the spectrophotometric light-curves, we additionally consider here the influence of unocculted stellar active
+regions jointly with atmospheric models. In what follows, we first
+outline our retrieval configuration before detailing our interpretation of WASP-52 b’s transmission spectrum in the light of planetary
+atmosphere absorption and stellar contamination.
+
+lists and pressure broadening parameters included in the recent Poseidon v1.2 (Mullens et al. 2024) release, from the following line
+list sources: H2 O (Polyansky et al. 2018), Na and K (Ryabchikova
+et al. 2015), CO (Li et al. 2015), CO2 (Yurchenko et al. 2020), CH4
+(Yurchenko et al. 2024), NH3 (Coles et al. 2019), and HCN (Barber et al. 2014). We also include collision-induced absorption from
+H2 –H2 and H2 –He (Karman et al. 2019) and H2 Rayleigh scattering
+(Hohm 1994). Finally, we follow a parametric treatment of aerosols
+via the 4-parameter inhomogeneous cloud and haze prescription from
+MacDonald & Madhusudhan (2017a).
+Given the evidence of unocculted stellar features from the HST
+transmission spectra of WASP-52 b (Bruno et al. 2020), we also include stellar contamination parameters in our retrievals. We use three
+sets of model configurations, as described in Fournier-Tondreau et al.
+(2024): (i) atmosphere-only, (ii) one-heterogeneity + atmosphere, and
+(iii) star-spots + faculae + atmosphere. We applied all three models
+to the exoTEDRF transmission spectrum. We also explore the sensitivity of data reduction by running atmosphere-only and star-spots
++ faculae + atmosphere retrievals on the NAMELESS spectrum. The
+one heterogeneity model is defined by the stellar photosphere temperature, the heterogeneity temperature (less than the photosphere
+for spots, greater than the photosphere for faculae), and the heterogeneity covering fraction. The star-spots + faculae model has two
+heterogeneities, one assumed colder than the photosphere (spot), and
+one assumed warmer than the photosphere (faculae), each with their
+own covering fraction. Thus, the one-heterogeneity model adds three
+free parameters, while the star-spots + faculae model adds five free
+parameters. We additionally experimented with retrieving different
+surface gravities for the heterogeneities compared to the photosphere
+(as in Fournier-Tondreau et al. 2024) but found this unnecessary. We
+calculate the contribution from stellar contamination by interpolating
+PHOENIX models (Husser et al. 2013) using the PyMSG package
+(Townsend & Lopez 2023).
+We calculate model spectra at a spectral resolution of 𝑅 = 𝜆/𝑑𝜆 =
+20, 000 from 0.58 to 2.84 𝜇m using the configuration described
+above. We additionally include a relative offset parameter, 𝛿rel , between the NIRISS/SOSS order 1 and 2 spectra. Considering the
+atmospheric properties, stellar contamination properties, and order
+2 vs. 1 offset, our retrieval models have the following number of
+free parameters: 13 for the atmosphere-only model, 16 for the oneheterogeneity + atmosphere model, and 18 for the star-spots + faculae
++ atmosphere model. We summarize the priors for each model in Table 2.
+
+4.1 Retrieval configuration
+4.2 Retrieval results
+We perform retrievals on WASP-52 b’s transmission spectrum using
+the open source retrieval code Poseidon (MacDonald & Madhusudhan 2017a; MacDonald 2023), which uses the MultiNest algorithm
+to explore the multidimensional parameter space. All retrievals are
+conducted with 1,000 MultiNest live points to explore the posterior
+distributions of the parameter space smoothly.
+Our atmospheric model assumes an isothermal pressuretemperature (P-T) profile dominated by H2 and He (with an assumed
+ratio of He/H2 = 0.17). The atmospheric model spans 10 −7 –102 bar,
+with 100 layers spaced uniformly in log pressure, and uses a reference pressure of 10 bar as the boundary condition for hydrostatic
+equilibrium (i.e., the pressure where the retrieved reference radius is
+located). We consider several trace chemical species expected at the
+equilibrium temperature of WASP-52 b (Madhusudhan et al. 2016;
+Woitke et al. 2018; Mukherjee et al. 2024) with strong absorption
+features in the NIRISS/SOSS wavelength range: H2 O, Na, K, CO,
+CO2 , CH4 , NH3 and HCN. Our opacities use state-of-the-art line
+MNRAS 000, 1–17 (2024)
+
+WASP-52 b’s JWST NIRISS transmission spectrum can be explained
+by H2 O and K absorption alongside unocculted stellar active regions
+and atmospheric aerosols. We detect H2 O at 10.8 𝜎 confidence and
+hints of K at 2.5 𝜎 confidence but find no evidence of any other
+chemical species. Figure 5 demonstrates that the NIRISS/SOSS data
+exhibits a spectral slope with increasing transit depth towards short
+wavelengths, which can be explained by either a scattering haze or unocculted star-spots. When spots (but not faculae) are included in the
+retrieval model, we find that they partially substitute for the haze as
+the preferred explanation for the spectral slope in the NIRISS/SOSS
+data (as discussed further in Section 4.2.2) and increase the offset between the NIRISS/SOSS orders. However, the model including spots
+and faculae (preferred at 3.6 𝜎 over the atmosphere-only model and
+4.4 𝜎 over the spot-only model) still requires a contribution from
+atmospheric hazes. Regardless of the inclusion of stellar contamination, we find that an atmospheric haze with an inhomogeneous
+
+WASP-52 b with JWST NIRISS/SOSS
+
+7
+
+Table 2. Retrieval priors and results from WASP-52 b’s JWST NIRISS/SOSS transmission spectrum.
+exoTEDRF
+
+NAMELESS
+
+Priors
+
+Atmosphere
+
+Spots
+
+Spots + Faculae
+
+Atmosphere
+
+Spots + Faculae
+
+U (0.89, 1.46)
+
+1.18+0.01
+−0.01
+
+1.19+0.01
+−0.02
+
+1.19+0.01
+−0.01
+
+1.19+0.02
+−0.01
+
+1.21+0.01
+−0.01
+
+U (300, 1600)
+
+1075+170
+−161
+
+876+112
+−117
+
+1086+149
+−156
+
+1135+188
+−211
+
+890+208
+−244
+
+U (−12, −1)
+
+−3.75+0.88
+−0.57
+
+−1.34+0.22
+−0.40
+
+−4.18+0.60
+−0.44
+
+−4.13+0.74
+−0.41
+
+−3.90+1.41
+−0.56
+
+log K
+
+U (−12, −1)
+
+−8.86+1.06
+−0.87
+
+−5.16+0.87
+−1.09
+
+−9.40+0.87
+−0.90
+
+−9.29+0.86
+−0.87
+
+−9.12+1.69
+−1.10
+
+log CO2
+
+U (−12, −1)
+
+< −5.49
+
+< −4.47
+
+< −6.16
+
+< −5.55
+
+< −5.30
+
+Parameters
+P-T Profile
+Rp,ref (RJup )
+T (K)
+Composition
+log H2 O
+
+log CH4
+
+U (−12, −1)
+
+< −6.18
+
+< −5.22
+
+< −6.41
+
+< −6.54
+
+< −6.43
+
+log NH3
+
+U (−12, −1)
+
+< −5.55
+
+< −4.58
+
+< −5.94
+
+< −6.03
+
+< −6.07
+
+log HCN
+
+U (−12, −1)
+
+< −4.23
+
+< −2.61
+
+< −4.74
+
+< −3.92
+
+< −2.50
+
+U (−4, 8)
+
+7.37+0.44
+−0.68
+
+5.61+1.78
+−5.88
+
+6.65+0.82
+−1.07
+
+7.43+0.41
+−1.01
+
+6.06+1.26
+−3.19
+
+𝛾
+
+U (−20, 2)
+U (−6, 2)
+
+𝜙cloud
+
+U (0, 1)
+
+−4.47+1.58
+−7.88
+−3.12+3.28
+−1.81
+0.60+0.08
+−0.08
+
+−5.81+1.43
+−1.49
+−0.80+1.79
+−1.75
+0.49+0.08
+−0.07
+
+−5.77+0.96
+−0.75
+−1.17+2.07
+−2.41
+0.49+0.06
+−0.05
+
+−6.25+2.01
+−2.31
+
+log Pcloud
+
+−5.38+0.88
+−0.72
+−1.28+2.15
+−2.31
+0.56+0.06
+−0.05
+
+𝑓spot
+
+U (0, 0.5)
+
+—
+
+0.05+0.03
+−0.02
+
+0.34+0.10
+−0.12
+
+—
+
+0.23+0.11
+−0.07
+
+𝑓fac
+
+U (0, 0.5)
+
+—
+
+—
+
+0.18+0.15
+−0.08
+
+—
+
+0.13+0.09
+−0.05
+
+—
+
+4479+156
+−266
+
+—
+
+5734+271
+−226
+
+—
+
+5064+69
+−71
+
+177+88
+−87
+
+111+98
+−92
+
+Aerosols
+log 𝑎
+
+−1.19+2.01
+−2.01
+0.42+0.13
+−0.08
+
+Stellar Heterogeneities
+
+𝑇spot (K)
+
+U (3500, 5500)
+
+—
+
+3917+158
+−154
+
+𝑇fac (K)
+
+U (4500, 7500)
+
+—
+
+—
+
+N (5000, 100)
+
+—
+
+5019+87
+−92
+
+4664+94
+−137
+5755+320
+−227
+5111+42
+−35
+
+U (−500, 500)
+
+201+85
+−84
+
+301+94
+−89
+
+148+85
+−82
+
+𝑇phot (K)
+Data offset
+𝛿rel
+Statistics
+
+𝜒𝜈2
+
+1.03
+
+1.07
+
+0.91
+
+0.85
+
+0.74
+
+ln ZBayesian
+
+1117.4
+
+1114.7
+
+1122.5
+
+1119.1
+
+1123.8
+
+B01
+
+Ref
+
+0.07
+
+164
+
+Ref
+
+110
+
+Significance
+
+Ref
+
+N/A
+
+3.6𝜎
+
+Ref
+
+3.5𝜎
+
+terminator fraction is needed to explain the observations. We explore these atmospheric and stellar inferences quantitatively in the
+following subsections.
+4.2.1 Unocculted active regions on WASP-52
+We first determine whether unocculted active regions are required to
+explain WASP-52 b’s NIRISS transmission spectrum. Table 2 (lower
+rows) summarizes various fit quality and model comparison metrics (reduced chi-squared 𝜒𝜈 2 , log Bayesian evidence ln ZBayesian ,
+Bayes factors B01 and detection significances) from our retrievals
+with different stellar contamination model configurations, and data
+reductions. Across all two transmission spectra (exoTEDRF and
+NAMELESS), we find that the model, including star-spots and faculae, has the highest Bayesian evidence and the lowest reduced
+𝜒2 , with equivalent detection significances of > 3.5 𝜎 compared
+to the atmosphere-only model. However, the atmosphere-only model
+with no stellar contamination still provides a reasonable fit to the
+NIRISS/SOSS observations (𝜒𝜈 2 ≈ 1). Interestingly, there is no im-
+
+provement in the Bayesian evidence or reduced 𝜒2 when the retrieval
+configuration switches from atmosphere-only to the atmosphere +
+star-spots model. This indicates that adding a spectral slope from
+star-spots provides no additional explaining power compared to an
+atmospheric haze, so the fitness metrics penalize the additional three
+parameters introduced by the single stellar spot heterogeneity. The
+improvement in the fitting metrics from adding faculae arises from
+the data points with lower transit depths near 0.6 𝜇m (see Figure 5).
+Therefore, in what follows, we refer to the atmosphere + star-spots +
+faculae model as the ‘preferred’ model.
+The preferred stellar contamination model indicates the presence
+of both cold and hot active regions on WASP-52. Our results for
+exoTEDRF find star-spots and faculae covering 34+10
+% and 18+15
+%
+−12
+−8
+of the visible stellar hemisphere, with corresponding temperatures
+≈ 450 K cooler and ≈ 650 K hotter than the stellar photosphere,
+respectively. We find similar results for NAMELESS, albeit with a
+lower star-spot covering fraction of 23+11
+−7 % (see Table 2). These
+results demonstrate that unocculted active regions are also likely
+present on WASP-52, alongside the occulted active regions seen in
+MNRAS 000, 1–17 (2024)
+
+Marylou Fournier-Tondreau et al.
+
+8
+
+2.85 ×10
+
+Transit Depth (Rp /R ∗ )2
+
+2.82
+
+2
+
+WASP-52b
+
+Atmosphere only
+Atmosphere + Spots
+Atmosphere + Spots + Faculae
+NIRISS SOSS Ord 2
+Ord 1 (Atmosphere only)
+Ord 1 (Atmosphere + Spots)
+Ord 1 (Atmosphere + Spots + Faculae)
+
+Retrieval model comparison
+
+2.79
+2.76
+2.73
+2.70
+2.67
+2.64
+2.61
+
+spots
+faculae
+
+K
+
+0.6
+
+0.8
+
+H2 O
+
+H2 O
+
+1
+
+H2 O
+
+Wavelength ( m)
+
+H2 O
+
+1.5
+
+H2 O
+
+2
+
+2.5
+
+Stellar
+features
+4000 5000 6000
+
+4000 5000 6000
+
+4000 5000 6000
+
+0.0
+
+0.2
+
+0.4
+
+0.0
+
+0.2
+
+5 4 3 2 1
+
+12 9
+
+3
+
+6
+
+0.0
+
+0.4
+
+0.8
+
+500
+
+1000
+
+3 0 3 6
+
+20
+
+T phot
+
+T spot
+
+T fac
+
+f spot
+
+f fac
+
+0.4
+
+Atmosphere
+log H 2 O
+
+6
+
+log K
+
+log a
+
+3
+
+0
+
+log P cloud
+
+10
+
+γ
+
+0
+
+φ
+
+0
+
+T
+
+1500
+
+200 400
+
+δrel
+
+Figure 5. Atmospheric and stellar retrieval results for WASP-52 b. Top: NIRISS/SOSS transmission spectrum from the exoTEDRF dataset reduction (order 1:
+coloured and order 2: black data points), along with the three models overplotted: atmosphere-only (yellow), atmosphere + spots (red), and atmosphere + spots
++ faculae (blue). The coloured NIRISS/SOSS order 1 data are offset by the best-fitting retrieved offset from each model. The different models are represented by
+the median retrieved spectrum (solid line) and the ±1 𝜎 confidence interval (shaded contours). Bottom: Posterior probability distributions corresponding to the
+three retrieval models. The top row highlights the retrieved stellar contamination parameters, while the middle and bottom rows show the retrieved atmospheric
+properties (see Table 2 for the full retrieval results).
+
+the transit light-curves in Figure 1, consistent with previous HST
+observations (Bruno et al. 2018, 2020).
+
+4.2.2 The atmosphere of WASP-52 b
+We next report our atmospheric retrieval inferences and their sensitivity to stellar contamination model choices and data reductions
+(exoTEDRF vs. NAMELESS pipeline). Figure 5 presents our retrieval
+results for the exoTEDRF for the three stellar contamination models, while Figure 6 shows the sensitivity of our retrieval results to
+the two transmission spectra for the statistically preferred retrieval
+model (star-spots + faculae). We also provide the full retrieval results
+across all model and data combinations in Table 2.
+Our preferred atmospheric retrieval model favours sub-solar-tosolar H2 O and K abundances. We find broadly consistent H2 O
+abundances for both the atmosphere-only (exoTEDRF, atmosphereonly: log H2 O = −3.75+0.88
+) and atmosphere + star-spots + faculae
+−0.57
+MNRAS 000, 1–17 (2024)
+
+models (exoTEDRF, star-spots + faculae: log H2 O = −4.18+0.60
+),
+−0.44
+which are consistent with either a solar (log H2 Osolar ≈ −3.3; Asplund et al. 2021) or somewhat subsolar atmospheric metallicity.
+For the preferred retrieval model, we also find excellent agreement
+between exoTEDRF (star-spots + faculae: log H2 O = −4.18+0.60
+)
+−0.44
+and NAMELESS (star-spots + faculae: log H2 O = −3.90+1.41
+).
+Sim−0.56
+ilarly, we find sub-solar K abundances (e.g., log K = −9.40+0.87
+−0.90
+for exoTEDRF under the star-spots + faculae model, vs. log Ksolar ≈
+−6.9; Asplund et al. 2021). While we do not detect other gases,
+our retrievals place strong 2 𝜎 upper limits on the abundances of
+CO2 , CH4 , and NH3 ruling out abundances exceeding 10 ppm (see
+Table 2).
+Atmospheric hazes also play a role in shaping WASP-52 b’s
+NIRISS transmission spectrum. Our retrievals consistently favour
+a strongly scattering haze ∼ 106 stronger than H2 Rayleigh scattering with a scattering power law exponent of ∼ −6 (see Table 2). The
+hazes are distributed inhomogeneously around WASP-52 b’s termi-
+
+WASP-52 b with JWST NIRISS/SOSS
+
+9
+
+NAMELESS
+exoTEDRF
+
+Stellar
+features
+4000
+
+5000
+
+6000
+
+3
+
+2
+
+T phot
+
+4000
+
+5000
+
+6000
+
+6
+
+3
+
+6
+
+3
+
+6
+
+20
+
+T spot
+
+4000
+
+5000
+
+6000 0.0
+
+0.2
+
+0.4
+
+0.0
+
+0.2
+
+3
+
+0
+
+0.4
+
+0.8
+
+500
+
+1000
+
+T fac
+
+f spot
+
+f fac
+
+0.4
+
+Atmosphere
+5
+
+4
+
+log H 2 O
+
+1 12
+
+9
+
+3
+
+0
+
+log K
+
+log a
+
+log P cloud
+
+10
+
+γ
+
+0.0
+
+0
+
+φ
+
+0
+
+200
+
+δrel
+
+T
+
+1500
+
+400
+
+Figure 6. Sensitivity of retrieval results to dataset reduction. The posterior distributions for exoTEDRF (blue) and NAMELESS (green) are shown for the statistically
+preferred atmosphere + spots + faculae model. Top: Retrieved stellar contamination properties. Middle and bottom: Key retrieved atmospheric properties (see
+Table 2 for the full retrieval results).
+
+nator with a covering fraction of ≈ 50 % (e.g., 𝜙 = 0.49+0.08
+for
+−0.07
+exoTEDRF under the star-spots + faculae model). We do not find evidence for an optically thick high-altitude cloud deck for our preferred
+retrieval model with both star-spots and faculae.
+Under the assumption of only unocculted star-spots (with no faculae), we find an unphysical atmospheric solution with a significantly
+higher H2 O abundance than would be expected for a hot Jupiter like
+WASP-52 b (log H2 O ∼ −1, or 10% H2 O; see Figure 5). Besides the
+high H2 O abundance, this solution requires a lower atmospheric temperature (≈ 900 K vs. ≈ 1100 K for the star-spots + faculae model),
+ppm offset between the NIRISS orders, and stara large 301+94
+−89
+spots over 1000 K cooler than the stellar photosphere covering 5+3
+%
+−2
+of the stellar disk. We regard this extreme solution as unlikely —
+arising from the complex degeneracy between atmospheric hazes,
+unocculted star-spots, and the relative offset between the NIRISS
+orders — with the lower retrieved offsets for the preferred star-spots
++ faculae model (148+85
+ppm for exoTEDRF and 111+98
+ppm for
+−82
+−92
+NAMELESS) as additional lines of evidence that both star-spots and
+faculae must be considered simultaneously for reliable atmospheric
+inferences.
+
+build a reference light-curve surrounding the helium triplet by averaging all the light-curves (a total of 38) from 1.062 to 1.078 𝜇m and
+from 1.088 to 1.105 𝜇m. Therefore, this reference light-curve is not
+biased by escaping helium. A linear trend is visible in the out-oftransit baseline of the 47 individual and reference light-curves. We
+thus fit this trend using the reference light-curve and subtract it from
+all the light-curves assuming that no significant variation of the amplitude of the linear trend occurs over this narrow wavelength range.
+Then, each light-curve is normalized by its average out-of-transit
+flux measured on exposures taken at phase < -0.04, which reduces
+the impact of any extended helium atmosphere beyond transit on the
+final helium light-curve. We then compute relative light-curves by
+dividing them by the detrended reference light-curve to extract the
+excess absorption at each pixel; the result is shown in Figure 7. We
+see clear absorption of ∼ 2000 ppm during the transit, and additional
+post-transit absorption evidenced at ∼ 2.9 𝜎 (measured as the average
+flux post transit), indicating potential atmospheric escape beyond the
+Roche lobe in the form of a cometary-like tail. However, the lack of
+longer post-transit absorption makes it difficult to robustly confirm
+the presence of a cometary-like tail and estimate its duration. As a
+verification, we inspected the surrounding relative light-curves of the
+helium pixel, but they did not show any detectable absorption.
+
+5 DETECTION OF EXCESS HELIUM ABSORPTION
+
+In a second step, we build the transmission spectrum by measuring the absorption between transit contact points t2 and t3 for the 47
+relative light-curves, which is shown in Figure 8. This is preferred
+to the pixel resolution transmission spectrum derived in Section 2,
+as the latter is biased by the presence of the post-transit absorption signal. We confirm a clear signal of 1916 ± 264 ppm (7.3 𝜎)
+by fitting a Gaussian of free amplitude and full width at half maximum (FWHM). Based on the work done in Fournier-Tondreau et al.
+(2024), Radica et al. (2024b) and Piaulet-Ghorayeb et al. (2024), we
+also consider the following model: a Gaussian with a fixed width
+(0.75 Å) convolved at the native resolution of NIRISS/SOSS (𝑅 =
+
+We search for evidence of upper-atmosphere helium absorption by
+independently analyzing the pixel resolution light-curves and transmission spectrum around 1.083 𝜇m. Due to the escaping nature of
+this atmospheric tracer leading to potential pre- and post-transit absorption, it is mandatory to analyze the line using a data-driven
+approach.
+We first analyze the light-curves at the pixel resolution of
+NIRISS/SOSS for the 47 pixels around the helium pixel (centered
+at 1.083 𝜇m), covering the 1.062–1.105 𝜇m wavelength range. We
+
+MNRAS 000, 1–17 (2024)
+
+10
+
+Marylou Fournier-Tondreau et al.
+
+Excess absorption [ppm]
+
+Helium absorption [ppm]
+
+-2000
+-1000
+0
+1000
+2000
+3000
+4000 0.06
+
+2000
+1500
+1000
+500
+0
+500
+
+10780 10800 10820 10840 10860 10880 10900
+
+Wavelength [Å]
+
+0.04
+
+0.02
+
+Phase
+
+0.00
+
+0.02
+
+0.04
+
+Figure 8. Transmission spectrum around the helium triplet (indicated with
+the vertical dotted line), alongside the best Gaussian fit with a width fixed to
+0.75 Å once convolved at the native resolution (blue).
+
+Figure 7. Relative helium absorption light-curve. The transit contact points
+t1 , t2 , t3 and t4 are shown as vertical dotted lines from left to right. The grey
+horizontal dashed line indicates the lack of excess absorption compared to
+the reference light-curve.
+
+700), and at the expected location of the He I triplet absorption
+(10833.33 Å). This model provides an estimate of the resolved helium signature at high spectral resolution. The best-fit value for the
+helium amplitude expected at high-resolution is 5.5 ± 0.9 %. This is
+easily within reach of current high-resolution spectrographs for more
+robust detection and interpretation of the helium line shape, further
+constraining the mass-loss rate and dynamics. As shown in Fu et al.
+(2023), modelling of the unresolved helium triplet with JWST leads
+to significant degeneracy between the mass-loss rate and the thermospheric temperature. Thus, the optimal way to proceed to achieve a
+complete understanding of WASP-52 b upper atmosphere is through
+a combined modelling of JWST and a high-resolution spectrograph
+to have the signal fully resolved temporally and spectrally, out of the
+scope of this paper.
+Kirk et al. (2022) were the first to report the detection of helium in
+WASP-52 b’s atmosphere at high-resolution, whereas Vissapragada
+et al. (2020) had reported an upper limit at low resolution. Kirk et al.
+(2022) reported an excess absorption of 3.44 ± 0.31 % with the NIRSPEC instrument on the Keck II telescope and derived a mass-loss
+rate of ∼ 1.4 × 1011 g s −1 using the p-winds code (Dos Santos et al.
+2022). More recently, Allart et al. (2023) with the high-resolution
+spectropolarimeter SPIRou on the Canada–France–Hawaii Telescope
+(CFHT) found an upper limit at 1.69 % that disagreed with the previously published results. Our detection agrees with Kirk et al. (2022),
+which contrasts with Allart et al. (2023). Given that WASP-52 is a
+young active star with intense XUV irradiation (Allart et al. 2023),
+it might be possible that the helium signature of WASP-52 b is variable in time under the change of its stellar environment. Further
+high-resolution and JWST observations are thus required to fully
+characterize the escaping atmosphere of WASP-52 b.
+
+6 SUMMARY & DISCUSSION
+We presented here the first JWST transmission spectrum of WASP52 b, a hot Saturn-mass exoplanet orbiting an active K dwarf. Our
+NIRISS/SOSS observations required a careful analysis of stellar active regions, both in terms of crossing events during light-curve fitting
+MNRAS 000, 1–17 (2024)
+
+and contamination of the 0.6–2.8 𝜇m transmission spectrum during
+atmospheric retrieval. Our main results are as follows:
+• We detect two spot-crossing events with NIRISS/SOSS. We
+thus extracted the transmission spectrum using a spot-transit model
+to infer the properties of the occulted active regions on the host star
+WASP-52. The two occulted star-spots, one before the mid-transit and
+another after, cover together about 2.4 % of the stellar surface with
+temperatures ≈ 400–500 K colder than the photosphere. The bestfitting parameters (position, size, temperature) of the second spot are
+well constrained, but the 𝑦-position of the first spot, orthogonal to
+the path of the planet’s transit, is degenerate and correlated with its
+size and temperature. We found setting the star-spot surface gravity
+as a free parameter was unnecessary.
+• Our retrieval analysis finds that a model including unocculted
+spots and faculae, jointly with a planetary atmosphere, provides the
+best fit to WASP-52 b’s transmission spectrum. Spots and faculae are
+detected at 3.6 𝜎 compared to an atmosphere-only model. The unocculted star-spots and faculae cover ≈ 30 ± 10 % and ≈ 20 ± 10 %
+of the visible stellar hemisphere, respectively, with corresponding
+temperatures ≈ 450 K cooler and ≈ 650 K hotter than the stellar photosphere, respectively. The retrieved temperature of the unocculted
+star-spots is consistent with the inferred temperature of the occulted
+star-spots.
+• We detect multiple strong atmospheric absorption features
+caused by H2 O vapor (10.8 𝜎). The retrieved H2 O abundances
+suggest a sub-solar or solar atmospheric metallicity (log H2 O = 4.18+0.60
+for the exoTEDRF reduction; log H2 O = -3.90+1.41
+for the
+−0.44
+−0.56
+NAMELESS reduction).
+• We additionally find evidence of K absorption (2.5 𝜎) and a
+slope towards shorter wavelengths consistent with scattering from
+atmospheric hazes.
+• Finally, we detect atmospheric He with an excess absorption
+near 1.083 𝜇m of 1916 ± 264 ppm. A tentative signature of additional
+post-transit absorption is also present in the light-curve surrounding
+the He triplet (∼2.9 𝜎), hinting at potential atmospheric escape.
+We proceed to discuss the broader context surrounding our findings
+and the implications of our results.
+
+WASP-52 b with JWST NIRISS/SOSS
+6.1 The atmosphere of WASP-52 b in context
+Our results confirm the presence of H2 O vapour reported in previous works using the Hubble Space Telescope (Tsiaras et al. 2018;
+Bruno et al. 2018, 2020), alongside K and He from ground-based
+observations (Chen et al. 2020; Kirk et al. 2022). Our best-fitting
+retrieval model (including star-spots and faculae) finds a H2 O abundance of log H2 O = -4.18+0.60
+(exoTEDRF) or log H2 O = -3.90+1.41
+−0.44
+−0.56
+(NAMELESS), which is consistent within 1 𝜎 to the H2 O abundances
+reported from previous Hubble observations (log H2 O = −3.30+0.94
+−1.12
+(Bruno et al. 2020) and log H2 O = -4.09 ± 0.87 (Tsiaras et al. 2018)
+— though the latter study did not account for stellar activity). Our
+most precise H2 O abundance (from the exoTEDRF reduction) is subsolar to 2 𝜎 (compared to a solar value of log H2 O = -3.3; Asplund
+et al. 2021), which is suggestive of either a sub-solar atmospheric
+metallicity or a super-solar C/O ratio. We note that the wider uncertainties on the H2 O abundance from the NAMELESS reduction allow a
+solar H2 O abundance. Ultimately, additional observations at longer
+infrared wavelengths are necessary to detect other chemical tracers,
+such as CO2 and CO, to complete the chemical inventory of WASP52 b’s atmosphere and allow the study of more complex effects (such
+as disequilibrium chemistry and vertical mixing) and constrain the
+planet’s formation history.
+Our inference of a subsolar or solar H2 O abundance for WASP-52 b
+is consistent with the mass-metallicity trend seen for other hot giant
+exoplanets. In the solar system, a clear inverse trend is observed
+between planetary mass and atmospheric metallicity (using CH4
+as a proxy; Atreya et al. 2018), which is interpreted as evidence
+of formation via core accretion (Pollack et al. 1996). With a mass
+similar to Saturn and a host star with solar metallicity ([Fe/H] =
+0.03 ± 0.12; Hébrard et al. 2013), WASP-52 b would be expected to
+have an atmospheric metallicity near the value of 10 × solar inferred
+from Saturn’s CH4 abundance (Fletcher et al. 2009; Atreya et al.
+2018). However, population analyses of hot giant exoplanets have
+generally favoured a lower trendline for H2 O abundances compared
+to CH4 abundances in the solar system (e.g., Welbanks et al. 2019;
+Sun et al. 2024). The most recent exoplanet mass-metallicity trend
+presented by Sun et al. (2024) predicts an atmospheric O abundance
+for a 0.46 𝑀J planet almost identical to the stellar O abundance, in
+good agreement with our subsolar to solar H2 O abundance.
+Atmospheric hazes are needed to explain WASP-52 b’s JWST
+NIRISS transmission spectrum. We also find that a haze is required
+regardless of the inclusion of unocculted star-spots, which can mimic
+the signature of a scattering haze. Observations of muted spectral
+features in WASP-52 b’s transmission spectra were previously attributed to an optically thick cloud deck (Kirk et al. 2016; Chen
+et al. 2017; Alam et al. 2018), but the retrieval analysis on the combined HST/STIS, WFC3, and Spitzer/IRAC transmission spectrum
+performed by Bruno et al. (2020) was compatible with solutions with
+and without clouds. Our JWST retrieval analysis finds no evidence
+of optically thick high-altitude gray clouds, suggesting the primary
+aerosols in WASP-52 b’s upper atmosphere take the form of small
+particle scattering hazes. Ultimately, our findings of haze scattering
+in WASP-52 b’s atmosphere are compatible with theoretical work
+on aerosols and condensates, along with observational trends that
+suggest that hot Jupiters near WASP-52 b’s equilibrium temperature
+should have hazy atmospheres (e.g., Barstow et al. 2017).
+Additional observations will help us better understand the atmospheric chemical compositions and aerosol properties of WASP52 b. The JWST GO 3969 Program has recently obtained a NIRSPec/G395H transit spectrum for this planet ranging from 2.85.2 𝜇m. Combining the NIRSpec and NIRISS observations, will
+
+11
+
+allow detailed constraints on the atmospheric inventory on key O,
+C, and N-bearing molecules, including HCN near 3.1 𝜇m (MacDonald & Madhusudhan 2017b), H2 S near 4.0 𝜇m (Fu et al. 2024), CO2
+near 4.3 𝜇m (JWST Transiting Exoplanet Community Early Release
+Science Team et al. 2023), and CO near 4.7 𝜇m (Rustamkulov et al.
+2023).
+6.2 Accounting for the stellar activity of WASP-52
+6.2.1 Occulted star-spots impacting transit light-curves
+In this work, we jointly retrieved the parameters of the occulted active regions and the planetary transit. Two independent light-curve
+fitting methods effectively constrained the properties of the spot that
+was occulted after mid-transit. However, similarly to the findings in
+Fournier-Tondreau et al. (2024), our results for the first occulted spot
+indicate lingering uncertainties regarding the inferred star-spot properties. Deducing the two-dimensional distribution of heterogeneities
+from transit light-curves is a degenerate problem since varying the
+spot 𝑦-positions (orthogonal to the transit chord) can yield identical
+light-curves. Considering the correlation between the position of the
+spot and its size and temperature, this can lead to different spot properties. Additionally, the different assumptions within the spot-transit
+model may hinder some solutions from being ruled out. Specifically,
+spotrod assumes circular, homogeneous active regions (without
+umbra and penumbra structures for spots, nor elongated shapes for
+faculae), which follow the star limb darkening law (Béky et al. 2014).
+Moreover, we explored whether using all spectral channels to fit the
+spot position and radius would lift some degeneracies. Nevertheless, this method did not provide a unique solution for the first spot,
+which was also loosely constrained with the standard light-curve
+fitting method. Fortunately, regardless of the occulted spot correction method, our retrieval results between the derived exoTEDRF and
+NAMELESS transmission spectra are in good agreement despite using
+different spot parameters (see Table A1).
+Our work highlights the benefits of modelling star-spots in transit
+light-curves. First, the NIRISS/SOSS light-curves were significantly
+deformed by the spot-crossings and therefore masking them would
+decrease the observing efficiency. Second, the temperatures inferred
+for the occulted spots agree with those independently derived from
+our retrieval modelling of unocculted spots, which provides reassurance that both methods are accurately inferring properties of WASP52’s active regions. Furthermore, the retrieved covering fraction of
+occulted spots is expected to be much lower than that of unocculted
+spots, as the proportion of the photosphere swept by the planet’s transit chord is relatively small. Observational data suggest that active
+K-type dwarfs have an overall spot coverage between 20-35 % (e.g.,
+Nichols-Fleming & Blackman 2020), which is consistent with our
+results ( 𝑓spot ≈ 30 ± 10 % for exoTEDRF).
+6.2.2 Unocculted active regions contaminating transmission
+spectra
+The significant information gained from JWST NIRISS compared to
+its predecessor enables us to mitigate the size-temperature degeneracy of unocculted active regions, a limitation faced in earlier observations with Hubble (Bruno et al. 2020). This could explain why the
+inferred unocculted spot properties for our preferred model (Δ𝑇spot ≈
+450 K with 𝑓spot ≈ 30 ± 10 % for exoTEDRF) are not in agreement
+with those reported in Bruno et al. (2020), which found significantly
+cooler spots with a lower coverage fraction (𝑇spot < 3000 K with 𝑓spot
+= 5 %). Recently, Savanov & Dmitrienko (2019) showed, using three
+MNRAS 000, 1–17 (2024)
+
+12
+
+Marylou Fournier-Tondreau et al.
+
+independent observational sources, that spot temperatures for active
+stars with 𝑇eff ∼ 5000 K are expected to be about 750 K cooler than
+the stellar photosphere, which is in good agreement with our results,
+but contrasts the earlier trend reported by Berdyugina (2005). Additionally, Bruno et al. (2020) only accounted for unocculted spots,
+while our analysis indicates that the preferred retrieval model favours
+both unocculted spots and faculae rather than only spots. This adds
+to the growing body of evidence that employing a single population
+of unocculted active regions may be an overly simplified prescription
+of surface heterogeneities (e.g., Zhang et al. 2018; Lim et al. 2023;
+Fournier-Tondreau et al. 2024).
+In this work, we found that the treatment choice for unocculted active regions can strongly impact the retrieved atmospheric properties.
+Specifically, adopting a model with only a single stellar heterogeneity
+biased our retrieved H2 O abundances to unphysically high values via
+a complex degeneracy between unocculted star-spots, atmospheric
+hazes, and the atmospheric mean molecular weight. We also did
+not find any benefit in setting the surface gravities of active regions
+as a free parameter for WASP-52, unlike the findings of FournierTondreau et al. (2024) for HAT-P-18 b. However, we stress that these
+joint stellar and planetary retrievals rely on grids of 1D stellar models,
+which in turn limits their accuracy to the precision of these models
+(e.g., Iyer & Line 2020).
+6.2.3 Implications for stellar contamination modelling in exoplanet
+atmospheric retrievals
+Stellar contamination has rapidly become a key consideration in atmospheric retrievals with the advent of JWST. In particular, searches
+for rocky planet atmospheres have been hindered by the challenges of
+stellar contamination (Lim et al. 2023; Moran et al. 2023; Radica et al.
+2024a). WASP-52 b provides an ideal case study to assess methods
+for disentangling stellar contamination from atmospheric features, as
+both effects have similar magnitudes in WASP-52 b’s transmission
+spectrum. Our results demonstrate that multiple stellar contamination models, including independent populations of cold and hot active
+regions, should be considered in atmospheric retrievals.
+
+ACKNOWLEDGEMENTS
+This work is based on observations made with the James Webb Space
+Telescope. This project is undertaken with the financial support of
+the Canadian Space Agency. This research was enabled in part by
+support provided by Calcul Québec (www.calculquebec.ca) and
+the Digital Research Alliance of Canada (alliancecan.ca). This
+work benefited from financial support from the Fonds de Recherche
+du Québec — Nature et technologies (FRQNT) and Natural Sciences and Engineering Research Council (NSERC). M.F.T. acknowledges financial support from the Clarendon Fund Scholarship and
+the FRQNT. K.M. acknowledges financial support from the FRQNT.
+R.A. acknowledges the Swiss National Science Foundation (SNSF)
+support under the Post-Doc Mobility grant P500PT_222212 and the
+support of the Institut Trottier for Research on Exoplanets (iREx).
+R.J.M acknowledges support from NASA through the NASA Hubble Fellowship grant HST-HF2-51513.001, awarded by the Space
+Telescope Science Institute, which is operated by the Association
+of Universities for Research in Astronomy, Inc., for NASA, under
+contract NAS 5-26555. C.P.-G. acknowledges support from the E.
+Margaret Burbidge Prize Postdoctoral Fellowship from the Brinson
+Foundation. S.P. acknowledges the financial support of the Swiss
+National Science Foundation (within the framework of the National
+Centre of Competence in Research PlanetS supported under grant
+51NF40_205606). L.D. acknowledges support from the NSERC and
+the Trottier Family Foundation. N.B.C. acknowledges support from
+an NSERC Discovery Grant, a Tier 2 Canada Research Chair, and
+an Arthur B. McDonald Fellowship. N.B.C. also thank the Trottier
+Space Institute and the iREX for their financial support and dynamic
+intellectual environment. D.J. is supported by the National Research
+Council (NRC) Canada and by an NSERC Discovery Grant.
+
+DATA AVAILABILITY
+All data used in this study are publicly available from the Barbara A.
+Mikulski Archive for Space Telescopes4 .
+
+REFERENCES
+7 CONCLUSION
+The hot gas giant WASP-52 b stands out as a key benchmark for
+atmospheric characterization and stellar contamination mitigation in
+the JWST era. In this work, we present its first JWST observation
+while addressing the challenges posed by the host star’s activity in
+characterizing the exoplanet’s atmosphere. Our NIRISS/SOSS observation supports previous water, helium and potassium detections
+in WASP-52 b’s atmosphere and a subsolar or solar atmospheric
+metallicity. We identify both occulted star-spots and unocculted active regions (both spots and faculae) and emphasize the necessity of
+accounting for stellar activity when performing atmospheric characterization through transmission spectroscopy of exoplanets orbiting
+active stars. Specifically, our results highlight the importance of exploring different stellar contamination models to ensure accurate
+atmospheric inferences and avoid potential biases.
+Additionally, our study points to promising future avenues. First,
+the upcoming analysis of the JWST NIRSpec observation will expand
+the chemical inventory of WASP-52 b and refine the constraints on its
+atmospheric composition and aerosol properties. Second, the degeneracies between stellar contamination and atmospheric parameters
+call for the continued development of robust models and strategies
+to better mitigate stellar contamination in exoplanet observations.
+MNRAS 000, 1–17 (2024)
+
+Alam M. K., et al., 2018, AJ, 156, 298
+Albert L., et al., 2023, arXiv e-prints, p. arXiv:2306.04572
+Alderson L., et al., 2023, Nature, 614, 664
+Allart R., et al., 2023, A&A, 677, A164
+Asplund M., Amarsi A. M., Grevesse N., 2021, A&A, 653, A141
+Atreya S. K., Crida A., Guillot T., Lunine J. I., Madhusudhan N., Mousis
+O., 2018, in Baines K. H., Flasar F. M., Krupp N., Stallard T., eds,
+, Saturn in the 21st Century. Cambridge University Press, pp 5–43,
+doi:10.1017/9781316227220.002
+Baines T., Espinoza N., Filippazzo J., Volk K., 2023, arXiv e-prints, p.
+arXiv:2311.07771
+Barber R. J., Strange J. K., Hill C., Polyansky O. L., Mellau G. C., Yurchenko
+S. N., Tennyson J., 2014, MNRAS, 437, 1828
+Barros S. C. C., Boué G., Gibson N. P., Pollacco D. L., Santerne A., Keenan
+F. P., Skillen I., Street R. A., 2013, MNRAS, 430, 3032
+Barstow J. K., Aigrain S., Irwin P. G. J., Kendrew S., Fletcher L. N., 2015,
+MNRAS, 448, 2546
+Barstow J. K., Aigrain S., Irwin P. G. J., Sing D. K., 2017, ApJ, 834, 50
+Béky B., Kipping D. M., Holman M. J., 2014, MNRAS, 442, 3686
+Bell T. J., et al., 2024, Nature Astronomy, 8, 879
+
+4
+
+https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal
+.html
+
+WASP-52 b with JWST NIRISS/SOSS
+Berdyugina S. V., 2005, Living Reviews in Solar Physics, 2, 8
+Brown T. M., 2001, ApJ, 553, 1006
+Bruno G., et al., 2018, AJ, 156, 124
+Bruno G., et al., 2020, MNRAS, 491, 5361
+Bruno G., et al., 2022, MNRAS, 509, 5030
+Burrows A., Sharp C. M., 1999, ApJ, 512, 843
+Canocchi G., Morello G., Lind K., Carleo I., Stangret M., Pallé E., 2024,
+arXiv e-prints, p. arXiv:2410.15810
+Chen G., Pallé E., Nortmann L., Murgas F., Parviainen H., Nowak G., 2017,
+A&A, 600, L11
+Chen G., Casasayas-Barris N., Pallé E., Yan F., Stangret M., Cegla H. M.,
+Allart R., Lovis C., 2020, A&A, 635, A171
+Coles P. A., Yurchenko S. N., Tennyson J., 2019, MNRAS, 490, 4638
+Coulombe L.-P., et al., 2023, Nature, 620, 292
+Czesla S., Huber K. F., Wolter U., Schröter S., Schmitt J. H. M. M., 2009,
+A&A, 505, 1277
+Darveau-Bernier A., et al., 2022, Publications of the Astronomical Society
+of the Pacific, 134, 094502
+Deming D., et al., 2013, ApJ, 774, 95
+Dos Santos L. A., et al., 2022, A&A, 659, A62
+Doyon R., et al., 2023, arXiv e-prints, p. arXiv:2306.03277
+Espinoza N., Kossakowski D., Brahm R., 2019, MNRAS, 490, 2262
+Feinstein A. D., et al., 2023, Nature, 614, 670
+Fisher C., et al., 2024, MNRAS, 535, 27
+Fletcher L. N., Orton G. S., Teanby N. A., Irwin P. G. J., Bjoraker G. L., 2009,
+Icarus, 199, 351
+Fournier-Tondreau M., et al., 2024, MNRAS, 528, 3354
+Fu G., et al., 2023, in American Astronomical Society Meeting Abstracts. p.
+159.04
+Fu G., et al., 2024, Nature, 632, 752
+Hébrard G., et al., 2013, A&A, 549, A134
+Hohm U., 1994, Chemical Physics, 179, 533
+Husser T. O., Wende-von Berg S., Dreizler S., Homeier D., Reiners A.,
+Barman T., Hauschildt P. H., 2013, A&A, 553, A6
+Inglis J., et al., 2024, ApJ, 973, L41
+Iyer A. R., Line M. R., 2020, ApJ, 889, 78
+JWST Transiting Exoplanet Community Early Release Science Team et al.,
+2023, Nature, 614, 649
+Karman T., et al., 2019, Icarus, 328, 160
+Kipping D. M., 2013, MNRAS, 435, 2152
+Kirk J., Wheatley P. J., Louden T., Littlefair S. P., Copperwheat C. M.,
+Armstrong D. J., Marsh T. R., Dhillon V. S., 2016, MNRAS, 463, 2922
+Kirk J., Dos Santos L. A., López-Morales M., Alam M. K., Oklopčić A.,
+MacLeod M., Zeng L., Zhou G., 2022, AJ, 164, 24
+Li G., Gordon I. E., Rothman L. S., Tan Y., Hu S.-M., Kassi S., Campargue
+A., Medvedev E. S., 2015, The Astrophysical Journal Supplement Series,
+216, 15
+Lim O., et al., 2023, The Astrophysical Journal Letters, 955, L22
+MacDonald R. J., 2023, The Journal of Open Source Software, 8, 4873
+MacDonald R. J., Madhusudhan N., 2017a, MNRAS, 469, 1979
+MacDonald R. J., Madhusudhan N., 2017b, ApJ, 850, L15
+Madhusudhan N., Agúndez M., Moses J. I., Hu Y., 2016, Space Sci. Rev.,
+205, 285
+Magic Z., Chiavassa A., Collet R., Asplund M., 2015, A&A, 573, A90
+Mancini L., et al., 2017, MNRAS, 465, 843
+May E. M., Zhao M., Haidar M., Rauscher E., Monnier J. D., 2018, AJ, 156,
+122
+McCullough P. R., Crouzet N., Deming D., Madhusudhan N., 2014, ApJ,
+791, 55
+Moran S. E., et al., 2023, ApJ, 948, L11
+Mukherjee S., Fortney J. J., Wogan N. F., Sing D. K., Ohno K., 2024, arXiv
+e-prints, p. arXiv:2410.17169
+Mullens E., Lewis N. K., MacDonald R. J., 2024, arXiv e-prints, p.
+arXiv:2410.19253
+Nichols-Fleming F., Blackman E. G., 2020, MNRAS, 491, 2706
+Oshagh M., Santos N. C., Ehrenreich D., Haghighipour N., Figueira P., Santerne A., Montalto M., 2014, A&A, 568, A99
+Patel J. A., Espinoza N., 2022, AJ, 163, 228
+
+13
+
+Piaulet-Ghorayeb C., et al., 2024, The Astrophysical Journal Letters, 974,
+L10
+Pinhas A., Rackham B. V., Madhusudhan N., Apai D., 2018, MNRAS, 480,
+5314
+Pollack J. B., Hubickyj O., Bodenheimer P., Lissauer J. J., Podolak M.,
+Greenzweig Y., 1996, Icarus, 124, 62
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Lodi L., 2018, MNRAS, 480, 2597
+Pont F., et al., 2007, A&A, 476, 1347
+Pont F., Knutson H., Gilliland R. L., Moutou C., Charbonneau D., 2008,
+MNRAS, 385, 109
+Rackham B. V., Apai D., Giampapa M. S., 2018, ApJ, 853, 122
+Rackham B. V., et al., 2023, RAS Techniques and Instruments, 2, 148
+Radica M., 2024, The Journal of Open Source Software, 9, 6898
+Radica M., et al., 2022, PASP, 134, 104502
+Radica M., et al., 2023, arXiv e-prints, p. arXiv:2305.17001
+Radica M., et al., 2024a, arXiv e-prints, p. arXiv:2409.19333
+Radica M., et al., 2024b, ApJ, 962, L20
+Rathcke A. D., et al., 2021, AJ, 162, 138
+Rustamkulov Z., et al., 2023, Nature, 614, 659
+Ryabchikova T., Piskunov N., Kurucz R. L., Stempels H. C., Heiter U., Pakhomov Y., Barklem P. S., 2015, Phys. Scr., 90, 054005
+Savanov I. S., Dmitrienko E. S., 2019, INASAN Science Reports, 3, 244
+Seager S., Sasselov D. D., 2000, ApJ, 537, 916
+Solanki S. K., 2003, A&ARv, 11, 153
+Speagle J. S., 2020, Monthly Notices of the Royal Astronomical Society, 493,
+3132
+Sun Q., Wang S. X., Welbanks L., Teske J., Buchner J., 2024, AJ, 167, 167
+Townsend R., Lopez A., 2023, The Journal of Open Source Software, 8, 4602
+Tsai S.-M., et al., 2023, Nature, 617, 483
+Tsiaras A., et al., 2018, AJ, 155, 156
+Vissapragada S., et al., 2020, AJ, 159, 278
+Wakeford H., Grant D., 2022, Exo-TiC/ExoTiC-LD: ExoTiC-LD v2.1 Zenodo
+Release, Zenodo, doi:10.5281/zenodo.6809899
+Wakeford H. R., Sing D. K., 2015, A&A, 573, A122
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,
+Leininger T., 2019, ApJ, 887, L20
+Welbanks L., et al., 2024, Nature, 630, 836
+Woitke P., Helling C., Hunter G. H., Millard J. D., Turner G. E., Worters M.,
+Blecic J., Stock J. W., 2018, A&A, 614, A1
+Yurchenko S. N., Mellor T. M., Freedman R. S., Tennyson J., 2020, MNRAS,
+496, 5282
+Yurchenko S. N., Owens A., Kefala K., Tennyson J., 2024, MNRAS, 528,
+3719
+Zhang Z., Zhou Y., Rackham B. V., Apai D., 2018, AJ, 156, 178
+
+APPENDIX A: ADDITIONAL MATERIALS
+We provide supplementary materials related to the data reduction
+process (data products shown in Figure A1) and the fitting of the
+broadband light-curve (priors and results detailed in Table A1, and
+corner plot in Figure A2).
+
+APPENDIX B: ADDITIONAL REDUCTION
+We performed an independent reduction on the TSO using
+NAMELESS; we follow the steps described in detail in Coulombe
+et al. (2023) and Coulombe et al. (in press) to correct for instrumental effects. Bad pixels are flagged using the spatial derivative
+of the detector images and corrected using bicubic interpolation.
+The background is subtracted by independently scaling both sides
+of the background model provided by STScI. Cosmic ray events are
+addressed by computing the running median over time for all individual pixels and clipping any counts more than 4 𝜎 away from their
+MNRAS 000, 1–17 (2024)
+
+Marylou Fournier-Tondreau et al.
+
+14
+250
+
+25000
+22500
+20000
+17500
+15000
+12500
+10000
+7500
+
+(B)
+
+700
+600
+500
+400
+300
+200
+100
+0
+
+Counts (DN)
+
+200
+
+(A)
+
+150
+100
+50
+0
+250
+
+Counts (DN)
+
+200
+150
+100
+50
+
+(C)
+
+200
+
+40
+20
+
+150
+
+0
+
+100
+
+20
+
+50
+
+40
+
+0
+250
+
+(D)
+
+14
+12
+10
+8
+6
+4
+2
+0
+5
+
+Counts (DN/s)
+
+200
+150
+100
+50
+0
+250
+
+(E)
+
+4
+
+Counts (DN/s)
+
+200
+150
+
+3
+
+100
+
+2
+
+50
+
+1
+
+0
+
+Counts (DN)
+
+Spatial Pixel
+
+0
+250
+
+0
+
+250
+
+500
+
+750
+
+1000
+
+Spectral Pixel
+
+1250
+
+1500
+
+1750
+
+2000
+
+0
+
+Figure A1. Data products at different stages of the reduction process. (A): Raw, uncalibrated data frame of the 8th group of the 20th integration in data numbers
+(DN). (B): Same data frame as (A) after superbias subtraction. (C): 1/ 𝑓 noise in frame B. (D): Intregration 20 after ramp fitting and flat field correction. (E):
+Final calibrated median stack of all out-of-transit integrations.
+
+MNRAS 000, 1–17 (2024)
+
+WASP-52 b with JWST NIRISS/SOSS
+
+15
+
+Table A1. Broadband light-curve fit priors and results from WASP-52 b’s JWST NIRISS/SOSS transit light-curves.
+exoTEDRF
+Parameters
+
+NAMELESS
+
+Priors
+
+Highest Likelihood
+
+Median
+
+Highest Likelihood
+
+Median
+
+U [59910.39, 59910.44]
+
+59910.416339
+
+59910.416339 +0.000011
+−0.000011
+
+59910.416346
+
+59910.416341 +0.000014
+−0.000014
+
+Rp /R∗
+
+U [0.01, 0.9]
+
+0.1658
+
+0.1659+0.0005
+−0.0005
+
+0.1662
+
+0.1665+0.0004
+−0.0004
+
+b
+
+U [0.01, 0.9]
+
+0.598
+
+0.599+0.003
+−0.003
+
+0.598
+
+0.600+0.004
+−0.004
+
+a/R∗
+
+U [1, 20]
+
+7.246
+
+7.250+0.018
+−0.017
+
+7.26
+
+7.25+0.02
+−0.02
+
+q1
+
+U [0, 1]
+
+0.20
+
+0.18+0.03
+−0.03
+
+0.18
+
+0.16+0.02
+−0.02
+
+q2
+
+U [0, 1]
+
+0.29
+
+0.34+0.11
+−0.09
+
+0.31
+
+0.42+0.10
+−0.08
+
+𝜃0
+
+U [-10, 10]
+
+0.000283
+
+0.000279+0.000011
+−0.000011
+
+0.000287
+
+0.000268+0.000014
+−0.000014
+
+𝜃1
+
+U [-10, 10]
+
+0.000409
+
+0.000398+0.000009
+−0.000009
+
+0.000400
+
+0.000391+0.000011
+−0.000011
+
+L [0.1, 100000]
+
+107
+
+113+7
+−6
+
+169
+
+182+8
+−7
+
+xspot,1 (R∗ )
+
+U [-1, 0]
+
+-0.273
+
+-0.272+0.010
+−0.009
+
+-0.259
+
+-0.258+0.010
+−0.009
+
+yspot,1 (R∗ )
+
+U [0, 1]
+
+0.38
+
+0.39+0.06
+−0.07
+
+0.48
+
+0.48+0.2
+−0.03
+
+Rspot,1 (R∗ )
+
+U [0, 1]
+
+0.14
+
+0.13+0.05
+−0.04
+
+0.061
+
+0.078+0.019
+−0.017
+
+Fspot,1 /F∗
+
+U [0, 1]
+
+0.72
+
+0.75+0.05
+−0.06
+
+0.72
+
+0.76+0.07
+−0.11
+
+xspot,2 (R∗ )
+
+U [0, 1]
+
+0.370
+
+0.377+0.010
+−0.009
+
+0.389
+
+0.390+0.011
+−0.012
+
+yspot,2 (R∗ )
+
+U [0, 1]
+
+0.47
+
+0.45+0.03
+−0.04
+
+0.41
+
+0.41+0.05
+−0.05
+
+Rspot,2 (R∗ )
+
+U [0, 1]
+
+0.066
+
+0.085+0.03
+−0.019
+
+0.12
+
+0.12+0.04
+−0.03
+
+Fspot,2 /F∗
+
+U [0, 1]
+
+0.71
+
+0.76+0.06
+−0.07
+
+0.75
+
+0.72+0.08
+−0.09
+
+Transit
+t0 ( BJD - 2400000)
+
+𝜎 (ppm)
+
+Occulted star-spots
+
+Note: The set of parameters with the highest likelihood comes from the weighted samples.
+
+MNRAS 000, 1–17 (2024)
+
+Marylou Fournier-Tondreau et al.
+
+xspot, 1
+
+yspot, 1
+
+Rspot, 1
+
+Fspot, 1 /F *
+
+xspot, 2
+
+yspot, 2
+
+Rspot, 2
+
+0.8
+
+q2
+
+Fspot, 2 /F *
+
+10
+5
+12
+0
+13
+5
+0.0 150
+0
+0.0 024
+0
+0.0 026
+0
+0.0 028
+0
+0.0 030
+0.0003
+00 2
+0.0 36
+00
+0.0 38
+00
+0.0 40
+00
+42
+
+q1
+
+0.6
+
+a/R *
+
+0.4
+
+b
+
+0.0
+0.15
+0.10
+0.25
+0.20
+5
+0.5
+0.6
+0.7
+0.8
+0
+0.3.9
+4
+0.3
+6
+0.3
+8
+0.4
+0
+0.4
+0.32
+0.4
+0.5
+0.6
+0.7
+0.0
+5
+0.1
+0
+0.1
+5
+0.2
+0
+0.2
+
+Rp /R *
+
+0.1
+2
+0.1
+6
+0.2
+0
+0.2
+4
+0
+0..218
+5
+0.3
+0
+0.4
+5
+0.6
+0
+0.7
+5
+0.3
+0
+0.2 0
+8
+0.2 5
+7
+0.2 0
+5
+0.2 5
+40
+0.3
+0
+0.4
+5
+0.6
+0
+
+t0
+
+7.2
+7.20
+7.23
+7.26
+9
+
+0.0 0.0 0.0 01.0 0.0 0.0 0.0 0.00 0.0
+00 00 00 00 00 00 00 00 00
+3 3 4 4
+24 26 28 30 32
+0.4 6 8 0 2
+1
+0.4 630
+16
+0.4 32
+1
+0.4 634
+1
+0.4 636
+0.1163
+68
+0.1 40
+6
+0.1 48
+6
+0.1 56
+6
+0.1 64
+67
+2
+0.5
+92
+0.6
+00
+0.6
+08
+
+Fspot, 2 /F *
+
+Rspot, 2
+
+yspot, 2
+
+xspot, 2
+
+Fspot, 1 /F *
+
+Rspot, 1
+
+10 12 13 15 0. 0. 0. 0. 0.0 0.1 0.1 0.2 0. 0. 0. 0. 0. 0.3 0.3 0.3 0.4 0.4 0. 0. 0. 0. 0. 0.0 0.1 0.1 0.2 0.2
+5 0 5 02 4 6 8
+5 0 5 0 3 4 5 6 7 4 6 8 0 2 5 6 7 8 9 5 0 5 0 5
+
+0.3
+
+0
+
+0.4
+
+5
+
+0.6
+
+yspot, 1
+
+0
+
+x
+
+q
+
+q
+
+a/R *
+2
+1
+0.3 0.2 0.2 spot,
+0 10
+00 85 70 .255 .240 0.15 0.30 0.45 0.60 0.75 0.12 0.16 0.20 0.24 0.28 7.20 7.23 7.26 7.29
+
+R /R
+0.5 0.6 b0.6 0.16 0.16 0.16 0p.16 0.*16
+92 00 08 40 48 56 6 4 72
+
+16
+
+0
+
+1
+
+Figure A2. Posterior probability distributions from the broadband light-curve fit of the exoTEDRF dataset reduction. Note that the units of 𝑡0 are displayed as
+BJD - 2459910.
+
+median. We then correct for 1/ 𝑓 noise by scaling each column of the
+trace independently (considering only pixels within a 30-pixel distance from the center of the trace, also independently scaling orders
+1 and 2) and subtracting the additive constant that minimizes the
+chi-squared of the fit between the column at a given integration and
+its median over time. Background contaminants are masked when
+treating the 1/ 𝑓 noise to avoid biasing the light-curves. Finally, we
+extract the light-curves using a box aperture with a width of 32 pixels
+and use the wavelength solution from MAST.
+The light-curve fitting is done as described in Section 3, except that
+MNRAS 000, 1–17 (2024)
+
+the flux errors reported by the reduction pipeline are not used; we fit
+for the scalar jitter term. Table A1 shows the best-fitting broadband
+light-curve parameters. This retrieved transmission spectrum and
+the one from the reference exoTEDRF reduction are displayed in
+Figure B1. These two transmission spectra are in good agreement,
+displaying consistent features across the entire wavelength range of
+NIRISS/SOSS. There is an offset of 174.1 ppm between them, mainly
+due to the slight differences in the values fixed from the broadband
+light-curve fit.
+
+WASP-52 b with JWST NIRISS/SOSS
+
+28250
+
+exoTEDRF
+
+17
+
+NAMELESS with offset
+
+Transit Depth (Rp/R * )2 [ppm]
+
+28000
+27750
+27500
+27250
+27000
+26750
+26500
+
+Diff [ppm]
+
+26250
+500
+0
+-500
+0.6
+
+0.8
+
+1
+
+1.5
+
+Wavelength [ m]
+
+2
+
+2.5
+
+Figure B1. Comparison of NIRISS/SOSS transmission spectra obtained with two reduction pipelines: exoTEDRF (blue) and NAMELESS (green). Top: Transmission
+spectra are shown binned to a resolving power of 𝑅 = 100. Note that an offset of -174.1 ppm has been applied to the NAMELESS spectrum. Bottom: The difference
+between the exoTEDRF and NAMELESS reduction is shown.
+1 Department of Physics, University of Oxford, Parks Rd, Oxford, OX1 3PU, UK
+2 Trottier Institute for Research on Exoplanets and Département de Physique, Université de Montréal, 1375 Avenue Thérèse-Lavoie-Roux,
+
+Montréal, QC, H2V 0B3, Canada
+3 Department of Astronomy, University of Michigan, 1085 South University Avenue, Ann Arbor, MI 48109, USA
+4 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+5 Observatoire Astronomique, Université de Genève, 51 chemin Pegasi, 1290 Versoix, Switzerland
+6 Department of Physics, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+7 Department of Earth and Planetary Sciences, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+8 Observatoire du Mont-Mégantic, Université de Montréal, Montréal, QC, H3C 3J7, Canada
+9 NRC Herzberg Astronomy and Astrophysics, 5071 West Saanich Rd, Victoria, BC, V9E 2E7, Canada
+10 Department of Physics and Astronomy, University of Victoria, 3800 Finnerty Rd, Victoria, BC V8P 5C2, Canada
+11 Carl Sagan Institute and Astronomy Department, Cornell University, 302 Space Sciences Building, Ithaca, NY 14853, USA
+12 Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD, 21218, USA
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+MNRAS 000, 1–17 (2024)
+
+

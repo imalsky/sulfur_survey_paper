@@ -1,0 +1,458 @@
+
+Evidential Deep Learning for Interatomic Potentials
+Skip to main content
+ Report GitHub Issue
+ ×
+ Title:
+ Content selection saved. Describe the issue below:
+ Description:
+ Submit without GitHub
+ Submit in GitHub
+ Why HTML?
+ Report Issue
+ Back to Abstract
+ Download PDF
+ Contents
+ Reading mode
+ Colour theme
+Abstract
+1 Introduction
+2 Results
+2.1 Preliminary
+2.2 Framework of eIP
+2.3 Experiments
+2.4 Applications
+2.5 Discussions
+3 Methods
+3.1 Formulism of eIP
+3.2 Datasets
+3.3 Evaluation metrics
+3.4 Molecular dynamics (MD) simulations
+3.5 Uncertainty-driven dynamics (UDD) simulations
+References
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2407.13994v2 [physics.comp-ph] 16 Apr 2025
+Evidential Deep Learning for Interatomic Potentials
+Han Xu
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Affiliation: The State Key Laboratory of Chemical Engineering, College of Chemical and Biological Engineering, Zhejiang University, Hangzhou, 310027, China
+Taoyong Cui
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Affiliation: The Chinese University of Hong Kong, Hong Kong, 999077, China
+Chenyu Tang
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Jinzhe Ma
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Affiliation: School of Physical Science and Technology, ShanghaiTech University, Shanghai, 201210, China
+Dongzhan Zhou
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Yuqiang Li
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Xiang Gao
+Affiliation: The State Key Laboratory of Chemical Engineering, College of Chemical and Biological Engineering, Zhejiang University, Hangzhou, 310027, China
+Xingao Gong
+Affiliation: Key Laboratory for Computational Physical Sciences (MOE), State Key Laboratory of Surface Physics, Department of Physics, Fudan University, Shanghai, 200433, China
+Affiliation: Shanghai Qi Zhi Institute, Shanghai, 200232, China
+Wanli Ouyang
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Shufei Zhang
+Email: zhangshufei@pjlab.org.cn
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Mao Su
+Email: sumao@pjlab.org.cn
+Affiliation: Shanghai Artificial Intelligence Laboratory, Shanghai, 200232, China
+Affiliation: Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences, Shenzhen, 518055, China
+Abstract
+Machine learning interatomic potentials (MLIPs) have been widely used to facilitate large-scale molecular simulations with accuracy comparable to ab initio methods. In practice, MLIP-based molecular simulations often encounter the issue of collapse due to reduced prediction accuracy for out-of-distribution (OOD) data. Addressing this issue requires enriching the training dataset through active learning, where uncertainty serves as a critical indicator for identifying and collecting OOD data. However, existing uncertainty quantification (UQ) methods tend to involve either expensive computations or compromise prediction accuracy. In this work, we introduce evidential deep learning for interatomic potentials (eIP) with a physics-inspired design. Our experiments indicate that eIP provides reliable UQ results without significant computational overhead or decreased prediction accuracy, consistently outperforming other UQ methods across a variety of datasets. Furthermore, we demonstrate the applications of eIP in exploring diverse atomic configurations, using examples including water and universal potentials. These results highlight the potential of eIP as a robust and efficient alternative for UQ in molecular simulations.
+††equal-contributors: These authors contributed equally to this work.††equal-contributors: These authors contributed equally to this work.††equal-contributors: These authors contributed equally to this work.
+1 Introduction
+Molecular dynamics (MD) simulation provides atomic insights into physical and chemical processes and has become an indispensable research tool in computational physical science [1, 2, 3]. Classical MD simulation uses an empirical potential function to determine interatomic forces [4, 5], which is computationally efficient but not accurate enough, especially when polarization or many-body interactions are important [6]. In contrast, ab initio approach for modeling atomic interactions is based solely on fundamental physical principles, leading to generally higher accuracy and transferability [7, 8], but the high computational cost limits the size of systems that can be simulated. To achieve both efficiency and accuracy, machine learning interatomic potentials (MLIPs) have been proposed [9, 10, 11, 12], which allows to learn ab initio interatomic potentials and perform MD simulations with much lower computational cost. MLIPs have been successfully applied in the study of amorphous solid [13], catalysis [14], chemical reaction [15], and more.
+One of the primary challenges to MLIP-based MD simulations lies in the construction of the training dataset, which should include various configurations that may appear during the simulation. Inadequate training data will lead to decreased accuracy or even failure of the simulations [16, 17]. This challenge limits the application of MLIP-based MD simulations. Active learning based on uncertainty quantification (UQ) plays a crucial role in constructing training sets for MLIPs [18, 19, 20, 21]. During active learning, configurations with higher uncertainties are sampled to enrich the training set. This process usually needs to be repeated dozens or more times [19], and the computational cost required for UQ could be considerable. Therefore, a robust yet efficient method for UQ is desired.
+A variety of UQ methods have been developed for MLIPs.
+Moment tensor potential [22] uses an extrapolation parameter to estimate uncertainty, but this method does not apply to deep neural network models.
+Gaussian approximation potential [23] utilizes Gaussian process regression to provide UQ along with its predictions. However, the primary limitation of Gaussian approximation potential lies in its computational cost, which scales cubically with the dataset size.
+Ensemble methods [24] are quite reliable for UQ, but also suffer from computational burdens due to the training of multiple models.
+Single-model methods, such as Monte Carlo dropout [25, 26, 27], Gaussian mixture models (GMM) [28], and mean-variance estimation (MVE) [29], mitigate the computational issue, but their performances are still not satisfactory [30].
+Evidential deep learning [31, 32] is a promising alternative, which estimates uncertainty through a single forward pass and requires minimal extra computational resources. Another advantage of evidential deep learning is that it can estimate aleatoric and epistemic uncertainties separately.
+Aleatoric uncertainty arises from intrinsic noise in the data and cannot be evaded or reduced. In contrast, epistemic uncertainty reflects the fidelity of the model in its representation of the data (excluding aleatoric effects) and decreases as the number of training samples increases [33].
+The ability of evidential deep learning to distinguish between these two types of uncertainty is particularly beneficial for active learning, where we want to sample data with high epistemic uncertainty rather than aleatoric uncertainty.
+However, recent attempts [30, 34] trying to integrate evidential deep learning with MLIPs result in unsatisfactory performance. Failures may be attributed to inappropriate design in model architecture.
+In this work, we reexamine the uncertainty associated with MLIPs from a physical perspective and propose a framework for UQ based on evidential deep learning.
+We call this framework the evidential interatomic potential (eIP). The performance of eIP is evaluated across various datasets and benchmarked with other UQ methods, demonstrating outstanding performance with minimal additional computational cost.
+Then, we extend the application of eIP to active learning and uncertainty-driven dynamics (UDD) simulations [35], enabling efficient exploration of the diverse atomic configurations.
+Lastly, we train a universal potential using eIP and achieve real-time UQ during simulations, which is challenging for ensemble-based methods due to their computational complexity.
+2 Results
+2.1 Preliminary
+Machine learning interatomic potential (MLIP).
+MLIPs are used to predict energy and forces within a given atomic configuration. For a system comprising N atoms, MLIPs typically take the atomic species Z\in\mathbb{R}^{N} and coordinates R\in\mathbb{R}^{N\times 3} as input and outputs the total potential energy E . The forces F\in\mathbb{R}^{N\times 3} exerted on the atoms are derived by calculating the negative gradient of E with respect to the coordinates. The primary distinction among various MLIPs lies in the algorithm used to convert the input information into vectorized features that represent the local atomic environments. These features are designed to be invariant or equivariant under translation, rotation, and permutation.
+Aleatoric and epistemic uncertainty.
+Two categories of uncertainty can be modeled in deep learning. Aleatoric uncertainty arises from noise in data labels, while epistemic uncertainty arises from inaccurate predictions due to data scarcity. In the study of MLIPs, noise in data labels can be eliminated through strict ab initio calculations, although inappropriate calculation settings may introduce noise. In practice, MLIPs often suffer from epistemic uncertainty, which can be mitigated by adding more training data through active learning.
+For the sake of simplicity, the term ”uncertainty” mentioned in the following experimental results refers to epistemic uncertainty. We will discuss aleatoric uncertainty in Supplementary Section S2.
+Evidential deep learning.
+Evidential deep learning is an efficient method to estimate the uncertainty of the results predicted by neural networks. Starting from a maximum likelihood perspective, the targets are assumed to be drawn from a Gaussian distribution but with unknown mean and variance (\mu,\sigma^{2}) . A Gaussian prior is placed on the unknown mean \mu and an Inverse-Gamma prior on the unknown variance \sigma^{2} , leading to the Normal Inverse-Gamma distribution with a set of parameters \mathbf{m}=(\gamma,\nu,\alpha,\beta) . Neural networks are then trained to infer \mathbf{m} , and the prediction, aleatoric, and epistemic uncertainty are calculated as [31]:
+ \underbrace{\mathbb{E}[\mu]=\gamma}_{\text{prediction}},\quad\underbrace{\mathbb{E}[\sigma^{2}]=\frac{\beta}{\alpha-1}}_{\text{aleatoric}},\quad\underbrace{\text{Var}[\mu]=\frac{\beta}{\nu(\alpha-1)}}_{\text{epistemic}}. 
+(1)
+2.2 Framework of eIP
+Figure 1: Framework of eIP. (a) A typical equivariant interatomic potential model extracting both invariant and equivariant features. The invariant features are used to output the potential energy. (b) Evidential quantile regression. The equivariant features are used to output the parameters for uncertainty quantification.
+The framework of eIP consists of an MLIP block for energy and force prediction, and an evidential quantile regression block for UQ, as illustrated in Figure 1. In designing eIP, we have considered the following points, which are indispensable for achieving robust performances.
+Locality. In most MLIPs, the potential energy is calculated as the sum of atomic contributions, E=\sum_{i=1}^{N}E_{i} , with the model learning the mapping from the local environment of the atom i to E_{i} . Therefore, we estimate the uncertainty associated with E_{i} rather than the total potential energy E . However, we do not have the ground truth for E_{i} . Fortunately, we can adapt the atomic forces instead of E_{i} to estimate the uncertainty per atom.
+Directionality.
+We attribute the occurrence of uncertainty in MLIP predictions to inadequate learning of local atomic configurations. Consequently, the uncertainty should be directionally dependent. This point is illustrated using a three-atom toy system in Supplementary Section S1.
+In the following experiments, we employ the equivariant backbone PaiNN [36] to extract equivariant features and output the parameters of the Normal Inverse-Gamma prior distribution, but eIP applies to other equivariant backbones.
+Quantile regression. Evidential deep learning assumes that the targets are drawn from a Gaussian distribution, which may not adequately describe the target distribution of MLIPs. To alleviate this limitation, we employ the Bayesian quantile regression model [37], which improves upon the original evidential deep learning and yields better performance for non-Gaussian distributions. The calculation procedure of Bayesian quantile regression is similar to that of evidential deep learning, but the parameters \mathbf{m} are optimized with different loss functions.
+2.3 Experiments
+Figure 2: Results on ISO17 dataset with increasing data volume. (a)-(d) Scatter plots of uncertainties versus force errors using 1%, 5%, 30%, and 100% of the training data, respectively. Each point corresponds to the averaged uncertainty/error in a molecule. (e) Mean uncertainty on the test set. (f) Force mean absolute errors (MAEs) on the test set. (g) Spearman’s rank correlation coefficients between uncertainty and force error. (h) ROC-AUC scores.
+ISO17 dataset.
+We started by assessing the performance of eIP using the ISO17 dataset, which comprises MD trajectories of \text{C}_{7}\text{O}_{2}\text{H}_{10} isomers. This dataset is divided into in-distribution (ID) and out-of-distribution (OOD) subsets, making it particularly suitable for uncertainty quantification (UQ).
+In the ID scenario (known molecules/unknown conformations), the test molecules are also present in the training set. In contrast, the OOD scenario (unknown molecules/unknown conformations) involves test molecules that are not in the training set. The training set contains 400,000 conformations, which is a substantial amount for such small molecules. Therefore, we also explore the impact of training data volume. Specifically, we train the model using 1%, 5%, 30%, and 100% of the training data, respectively.
+Figure 2(a)-(d) show the scatter plots that compare uncertainties with force errors for different amounts of training data, demonstrating positive correlations in both ID and OOD scenarios.
+The mean uncertainty and mean absolute error (MAE) for force predictions are shown in Figure 2(e) and (f), respectively. As expected, both metrics decrease with an increase in the amount of training data. Furthermore, we evaluated the reliability of UQ using additional metrics, including Spearman’s rank correlation coefficient and the area under the receiver operating characteristic curve (ROC-AUC). As shown in Figure 2(g) and (h), both Spearman’s rank correlation coefficient and ROC-AUC improve as the amount of training data grows. In the ID scenario, Spearman’s rank correlation coefficients ranging from 0.74 to 0.86 and ROC-AUC values ranging from 0.86 to 0.93 indicate the strong performance of eIP. In the OOD scenario, although the molecules in the test set are absent from the training set, the metrics remain within favorable ranges, highlighting the robustness of eIP.
+Figure 3: Comparing eIP with other uncertainty quantification methods on silica glass dataset. (a) Hexbin plots of uncertainties versus atomic force errors. (b) Computational costs. The ”training time” here refers to the time required for each epoch. The ”inference time” includes the time cost of computing uncertainty. (c) Force mean absolute errors (MAEs) on the test set. (d) Spearman’s rank correlation coefficients between uncertainty and force error. (e) ROC-AUC scores.
+While all five methods achieve strong Spearman’s rank correlations and ROC-AUC scores, ensemble, dropout, and GMM require longer computation times; dropout and MVE exhibit much lower accuracy in force prediction.
+Silica glass dataset.
+We then evaluate eIP’s performance for more complex systems using a silica glass dataset, which comprises large bulk structures. Given the challenges in partitioning large structures into ID and OOD datasets, we adopted the dataset partition scheme consistent with the previous study [30].
+We also compare eIP with other UQ methods, including ensemble, Monte Carlo dropout, Gaussian mixture model (GMM), and Mean-variance estimation (MVE), whose implementations are provided in Supplementary S5.
+Figure 3(a) shows the scatter plots of uncertainties versus force errors and indicates that all methods achieve positive correlations.
+Figure 3(b) presents the computational efficiency analysis of the five methods. Despite the good performance of the ensemble method, it requires four times the training time of the other methods due to training four independent MLIPs. During the inference stage, the Monte Carlo dropout method needs four independent runs to obtain uncertainty. GMM obtains uncertainty through iterative calculations using the expectation-maximization algorithm, and it also requires a longer time to compute uncertainty. Both MVE and eIP have minimal training and inference times, comparable to that of a normal MLIP. Regarding the force prediction accuracy shown in Figure 3(c), ensemble, GMM, and eIP achieve the lowest errors, while dropout and MVE exhibit higher errors. Figure 3(d) and (e) further illustrate the comparison of Spearman’s correlation and ROC-AUC, respectively.
+Notably, Figure 3(e) shows that eIP performs even better than the ensemble method on the ROC-AUC metric.
+2.4 Applications
+Figure 4: Active learning with eIP. (a) Workflow. Potential energy and uncertainty are calculated simultaneously by eIP. (b) Illustration of uncertainty-driven dynamics (UDD). The potential energy surface (PES) is adaptively modified according to uncertainty, with the potential energy in high-uncertainty regions being reduced to facilitate enhanced sampling. (c) Simulation results in each generation. The evolution of potential energy and uncertainty over time is shown for both convential MD and eIP-UDD simulations. In MD simulations, the PES remains unmodified, whereas in eIP-UDD simulations, the PES is modified based on the uncertainty from eIP. 
+Active learning with eIP.
+UQ plays a key role in active learning for training set construction. The quality of the training set is particularly crucial for MLIP, as the accuracy of MLIPs can significantly decrease when encountering unseen atomic configurations, leading to the collapse of simulations [16]. Figure 4(a) illustrates a typical active learning workflow for MLIPs, where the data points with high uncertainty are iteratively explored to enrich the training set. In addition, uncertainty-driven dynamics (UDD) simulation [35] can be employed to enhance sampling efficiency. In UDD simulations, potential energy surface is modified so that the atomic configurations with higher uncertainties are assigned lower potential energies, and consequently, these structures become more accessible, as indicated in Figure 4(b). The implementation of UDD simulation with eIP is provided in Methods.
+We demonstrate the active learning process with eIP, using a water dataset as an example. In each generation, we performed both standard MD simulation and eIP-UDD simulation, and the changes in uncertainty and energy over simulation time are illustrated in Figure 4(c).
+The initial training set comprises 1,000 configurations sampled from a classical MD simulation trajectory generated using an empirical force field. The abnormal energy fluctuations suggest that both the MD and eIP-UDD simulations collapse very early.
+In the first iteration, the MD simulation remains stable after 50 ps. Although the eIP-UDD simulation collapses after 20 ps, the uncertainty increases over time, indicating that more previously unseen configurations are explored during the eIP-UDD simulation.
+In the second iteration, both the MD and the eIP-UDD simulations achieve stability after 50 ps. We also observe that the uncertainty does not increase significantly and this may suggest that configurations are explored sufficiently around certain local minima.
+Figure 5: Universal potential with eIP. (a) Comparison of atomic forces between eIP prediction and ground truth. (b) Hexbin plots of uncertainties versus atomic force errors. The Spearman’s rank correlation coefficient is 0.76. (c) ROC curve. The ROC-AUC score is 0.914.(d)-(f) Simulation results of \text{LiFePO}_{4} .
+(g)-(i) Simulation results of polydimethylsiloxane (PDMS).
+The potential energy curves (d) and (g) indicate that both MD and eIP-UDD simulations are stable, demonstrating the effectiveness of the universal potential. The uncertainty curves (e) and (h) reveal that eIP-UDD configurations exhibit higher uncertainty levels for both materials. The evolutions of configurational entropy (f) and (i) further confirms that eIP-UDD simulations generate more diverse configurations than conventional MD simulations.
+Application of eIP in universal MLIP.
+Finally, we explored the performance of eIP in universal MLIPs. To this end, we trained the model on the Materials Project Trajectory (MPtrj) dataset [38]. The hexibin plots and the ROC curve in Figure 5 (a)-(c) demonstrate the performance of eIP on such a large dataset.
+Then we tested the performance of eIP in enhanced sampling using UDD simulation.
+We selected two distinct materials as examples, namely lithium iron phosphate ( \text{LiFePO}_{4} ) and polydimethylsiloxane (PDMS).
+ \text{LiFePO}_{4} is a mature commercial cathode material for lithium ion batteries, while PDMS is a widely applied organosilicon polymer material. These materials serve as benchmarks for evaluating the configurational sampling performance of eIP-UDD simulations for both inorganic crystalline and organic polymeric systems.
+For each material, changes in potential energy, uncertainty, and configurational entropy over simulation time are shown in Figure 5(d)-(i).
+As expected, the trajectory of the eIP-UDD simulation has a larger uncertainty than that of the conventional MD simulation.
+The results of the configurational entropy in Figure 5(f) and (i) further prove that the eIP-UDD simulations have obtained more diverse configurations.
+2.5 Discussions
+UQ is a critical topic in various fields of machine learning, particularly in scientific applications such as molecular simulations based on MLIP. Conventional UQ methods suffer from either high computational costs or decreased prediction accuracy. In this work, we propose a single-model UQ method, called eIP, which achieves both efficiency and accuracy, as demonstrated by extensive experiments in various applications. The eIP framework incorporates locality, directionality, and quantile regression, all of which are essential for achieving optimal results. This is evident from the ablation study presented in Supplementary S3, where the absence of any single component leads to a noticeable decline in performance.
+Although ensemble methods have been widely used in active learning, they typically require training four or more models simultaneously. In practice, this process usually involves dozens or more iterations and takes a significant amount of time and computational resources to obtain a satisfactory training set. As a result, single-model UQ methods, such as eIP, have the potential to save several months in applications, making eIP a more efficient alternative when time constraints and computational resources are a significant concern. In addition, for large-scale simulations, ensemble methods require a significant amount of computation to evaluate the reliability of MLIP-based MD simulations, while eIP facilitates real-time assessment without incurring noticeable additional costs.
+3 Methods
+3.1 Formulism of eIP
+We employ quantile regression with maximum likelihood estimation to better model the uncertainty of MLIPs. Quantile regression is solved by minimizing the tiled loss for a given quantile q :
+ \mathcal{L}_{i}=\rho_{q}(\epsilon_{i})=\max(q\epsilon_{i},(q-1)\epsilon_{i}), 
+(2)
+where \epsilon_{i} denotes the residue for observation i .
+The quantile q follows an asymmetric Laplace distribution with mean \mu , variance \sigma , and an asymmetrical parameter equal to the quantile q  [39]. The likelihood function can be expressed as a scalar mixture of Gaussians [40, 41] \mathcal{N}(\mu+{\tau}z,\omega\sigma z) , where \tau=\frac{1-2q}{q(1-q)} , \omega=\frac{2}{q(1-q)} , z\sim\text{exp}\left(\frac{1}{\sigma}\right) .
+We assume that the atomic forces F\in\mathbb{R}^{N\times 3} come from a Gaussian distribution, but the mean and variance are unknown. For instance, the x-component of the force on the atom i follows:
+ f_{ix}\sim\mathcal{N}(\mu_{ix}+\tau z_{ix},\omega\sigma_{ix}z_{ix}). 
+(3)
+By placing a Gaussian prior on the unknown mean \mu_{ix} and an Inverse-Gamma prior on the unknown variance \sigma_{ix} , we obtain the Normal-Inverse-Gamma evidential prior p(\mu_{ix},\sigma_{ix}|\mathbf{m}_{ix}) with a set of parameters \mathbf{m}_{ix}=(\gamma_{ix},\nu_{ix},\alpha_{ix},\beta_{ix})  [31, 37].
+As a result, \gamma is equal to the predicted force
+ \mathbb{E}[\mu_{ix}]=\gamma_{ix}, 
+(4)
+and the x-component of epistemic uncertainty for the atom i is
+ \text{Var}[\mu_{ix}]=\frac{\beta_{ix}}{\nu_{ix}(\alpha_{ix}-1)}. 
+(5)
+The y- and z-components are computed similarly. We define the uncertainty \sigma_{i} associated with the atom i as
+ \sigma_{i}^{2}=\sqrt{\left(\frac{\beta_{ix}}{\nu_{ix}(\alpha_{ix}-1)}\right)^{2}+\left(\frac{\beta_{iy}}{\nu_{iy}(\alpha_{iy}-1)}\right)^{2}+\left(\frac{\beta_{iz}}{\nu_{iz}(\alpha_{iz}-1)}\right)^{2}}. 
+(6)
+The uncertainty for a configuration composed of N atoms is determined by computing the average:
+ \sigma=\frac{1}{N}\sum_{i=1}^{N}\sigma_{i}. 
+(7)
+The parameter \gamma_{ix} is equal to the predicted force f_{ix} , which is computed as the negative gradient of the predicted potential energy E . Other parameters, \nu_{ix} , \alpha_{ix} , and \beta_{ix} , are inferred by neural networks based on their corresponding atomic features. The model is trained by maximizing the probability p(f_{ix}|\mathbf{m}_{ix}) , leading to the negative log-likelihood (NLL) loss function [37]:
+ \displaystyle\mathcal{L}_{ix}^{\text{NLL}}= 
+ \displaystyle\frac{1}{2}\log\left(\frac{\pi}{\nu_{ix}}\right)-\alpha_{ix}\log(\Omega) 
+(8)
+ \displaystyle+\left(\alpha_{ix}+\frac{1}{2}\right)\log\left((f_{ix}^{\text{true}}-(\gamma_{ix}+\tau z_{ix}))^{2}\nu_{ix}+\Omega\right) 
+ \displaystyle+\log\left(\frac{\Gamma(\alpha_{ix})}{\Gamma(\alpha_{ix}+\frac{1}{2})}\right). 
+where \Omega=4\beta_{ix}(1+\omega z_{ix}\nu_{ix}) , z_{ix}=\frac{\beta_{ix}}{\alpha_{ix}-1} , and \Gamma(\cdot) is the gamma function.
+We use an evidence regularizer so that the model tends to output low confidence when the predictions are incorrect:
+ \mathcal{L}_{ix}^{\text{R}}=\rho_{q}(f_{ix}^{\text{true}}-\gamma_{ix})\cdot\left(2\nu_{ix}+\alpha_{ix}+\frac{1}{\beta_{ix}}\right). 
+(9)
+The y- and z-components are computed similarly. Finally, the overall loss function, including the L1 loss for energy prediction, is:
+ \mathcal{L}=|E^{\text{true}}-E|+\frac{w}{3N}\sum_{i=1}^{N}\sum_{a\in(x,y,z)}\left({\mathcal{L}_{ia}^{\text{NLL}}+\lambda\mathcal{L}_{ia}^{\text{R}}}\right), 
+(10)
+where w and \lambda are hyperparameters to adjust the weighting of each term.
+The details of eIP implementations are provided in Supplementary S4.
+3.2 Datasets
+ISO17 dataset.
+The ISO17 dataset [42] was obtained from http://quantum-machine.org/datasets/. We adopted the original splitting strategy for the training, validation, and test set. For training sets of different sizes, the smaller training sets were randomly sampled from the largest training set containing 400,000 conformations.
+Silica glass dataset.
+The silica glass dataset is obtained from a previously published study [30]. The dataset comprises 1691 configurations, each containing 699 atoms (233 Si and 466 O atoms), and we adopted the original dataset splitting scheme for training, validation, and testing. These configurations are generated through molecular dynamics simulations under various conditions, and density functional theory (DFT) calculations are performed to obtain the energies and forces.
+Water dataset.
+The initial water training set is taken from our previous work [17]. It comprises 1,000 configurations sampled from classical MD trajectories with an empirical force field. Each configuration contains 288 atoms with periodic boundary conditions.
+During active learning, we ran UDD simulations at 300 K and sampled 1,000 configurations for each iteration. The energies and forces are determined using density functional theory (DFT) calculations employing the cp2k software package [43] with the PBE-PAW-DFT-D3 method [44, 45, 46].
+MPtrj dataset.
+The MPtrj dataset [38] is a collection of MD trajectories designed for training a universal potential. It comprises millions of configurations covering 89 elements and the energies and forces are determined using DFT calculations. We adopted the original splitting strategy with an 8:1:1 training, validation, and test ratio.
+3.3 Evaluation metrics
+Spearman’s rank correlation coefficient.
+Spearman’s rank correlation is a non-parametric measure of the strength and direction of association between two ranked variables. Unlike Pearson’s correlation, which accesses linear relationships, Spearman’s rank correlation evaluates how well the relationship between two variables can be described using a monotonic function. We expect a larger error to be associated with a larger uncertainty, and their correlation does not necessarily be linear. Therefore, the Spearman’s rank correlation coefficient was used to assess the reliability of the uncertainty. A coefficient of 1 means perfect correlation, and a coefficient of 0 indicates that there is no correlation between the ranks of the two variables.
+Area under the receiver operating characteristic curve.
+The receiver operating characteristic (ROC) curve is a graphical representation of a classifier’s performance.
+The area under the ROC curve (ROC-AUC) provides a complementary evaluation metric for UQ that avoids the possible limitations of using the Spearman’s rank correlation coefficient alone.
+Following the approach of a previous study [30], we designed a classification task in which predictions with high errors are expected to exhibit high levels of uncertainty.
+The ROC-AUC score ranges from 0 to 1, with a score of 1 denoting a perfect classifier and 0.5 indicating performance no better than random choice.
+Configurational entropy.
+Configurational entropy quantifies the number of ways that atoms in a system can be arranged. High entropy indicates that the system is likely to take on many different arrangements, whereas low entropy implies a more ordered, less random state. We used configurational entropy as a metric to measure the diversity of configurations obtained during MD and UDD simulations. The formula for configurational entropy is:
+ S_{\text{conf}}=-\sum_{t}p(\mathcal{C}_{t})\log(p(\mathcal{C}_{t})), 
+(11)
+where p(\mathcal{C}_{t}) is the probability distribution of a configuration at timestep t .
+We estimated the probability distribution using the histogram of order parameters.
+For LiFePO4, the selected order parameters were the P-O-Fe angle and the PO4 tetrahedral distortion. For PDMS, we selected the end-to-end distance and the radius of gyration as the order parameters.
+To determine the probability distribution, the order parameter space was discretized into an N_{\text{e}}\times N_{\text{e}} grid, and the frequency of configurations within each grid cell was calculated. The configurational entropy was normalized by dividing it by the maximum possible entropy value, 2\log(N_{\text{e}}) , resulting in values between 0 and 1. A larger grid size N_{\text{e}} offers a finer resolution but may suffer from statistical noise, while a smaller N_{\text{e}} provides more robust statistics at a lower resolution. We used N_{\text{e}}=40 for all reported results. Varying the value of N_{\text{e}} does not significantly affect the results, as the configurational space was sampled sufficiently in our simulations.
+3.4 Molecular dynamics (MD) simulations
+MD simulations were performed using the Atomic Simulations Environment (ASE) Python library [47].
+The simulations are set with a timestep of 0.1 fs in the canonical (NVT) ensemble. The Berendsen thermostat [48] was used with a coupling temperature of 300 K and a decaying time constant \tau of 100 fs. The atomic velocities were initialized according to the Boltzmann distribution at 300K.
+The initial water configuration was selected from the water test set. The LiFePO4 configuration was obtained from the Materials Project, comprising 168 atoms in the unit cell. The PDMS configuration was constructed using three polymer chains with a polymerization degree of 25 and a density of 0.97 \text{g}\cdot\text{cm}^{-3} , containing 759 atoms in total. All systems were modeled with periodic boundary conditions.
+3.5 Uncertainty-driven dynamics (UDD) simulations
+The UDD simulation technique utilizes a bias energy that favors configurations with higher uncertainties. Kulichenko et al. introduce a bias energy [35] defined as:
+ E_{\text{bias}}(\sigma^{2})=A\left[\exp\left(-\frac{\sigma^{2}}{NB^{2}}\right)-1\right], 
+(12)
+where the parameters A and B are chosen empirically.
+The bias force F_{\text{bias}} is then determined by calculating the negative gradient of the bias energy:
+ F_{\text{bias}}=-\nabla(E_{\text{bias}}(\sigma^{2}))=-E_{\text{bias}}(\sigma^{2})^{\prime}\nabla\sigma^{2}. 
+(13)
+By leveraging eIP for UQ, the gradient of \sigma can be obtained through automatic differentiation.
+Notably, the bias force could become exceptionally large, leading to the collapse of molecular simulations.
+We found that limiting the magnitude of the bias forces using a clipping strategy proved not effective.
+To prevent this issue, we incorporate a Gaussian term to limit the magnitude of the bias force with two additional empirically chosen parameters C and D :
+ F_{\text{bias}}^{\text{limited}}=F_{\text{bias}}\frac{D}{\sqrt{2\pi}C}\exp\left(\frac{-F_{\text{bias}}^{2}}{2C^{2}}\right). 
+(14)
+This adjustment of bias force implies a new bias energy formulation and ensures more stable UDD simulations.
+Detailed discussions about the empirical parameters A , B , C , and D are provided in the Supplementary Section S6.
+Finally, the combined force F+F_{\text{bias}}^{\text{limited}} is used to guide the simulations toward configurations with higher uncertainties, enhancing the sampling for more diverse atomic configurations.
+Data availability
+The training data used for all models in this work are publicly available. The generated checkpoints and simulation trajectories are available at figshare [49].
+Code availability
+The source code for reproducing the key findings in this work is available at https://github.com/xuhan323/eIP.
+Acknowledgments
+This work was supported by Shanghai Artificial Intelligence Laboratory, Shanghai Committee of Science and Technology, China (Grant No. 23QD1400900), and the National Natural Science Foundation of China (Grant No. 12404291). H.X., T.C., and T.C. did this work during their internship at Shanghai Artificial Intelligence Laboratory.
+Author contributions
+M.S. and S.Z. conceived the idea and led the research. H.X. and T.C. developed the eIP code and trained the models. H.X. and J.M. performed the experiments and analyses. C.T. developed the active learning workflow and performed the molecular dynamics simulations. Y.L., X.G., and X.G. contributed technical ideas for datasets and experiments. D.Z. and W.O. contributed technical ideas for designing and training the models. H.X, C.T., and M.S. wrote the first draft. All authors discussed the results and reviewed the manuscript.
+Competing interests
+The authors declare no competing interests.
+References
+(1)
+McCammon, J. A., Gelin, B. R. & Karplus, M.
+Dynamics of folded proteins.
+nature 267, 585–590 (1977).
+(2)
+Karplus, M. & McCammon, J. A.
+Molecular dynamics simulations of biomolecules.
+Nature structural biology 9, 646–652 (2002).
+(3)
+Warshel, A.
+Molecular dynamics simulations of biological reactions.
+Accounts of chemical research 35, 385–395 (2002).
+(4)
+Cornell, W. D. et al.
+A second generation force field for the simulation of proteins, nucleic acids, and organic molecules.
+Journal of the American Chemical Society 117, 5179–5197 (1995).
+(5)
+MacKerell Jr, A. D. et al.
+All-atom empirical potential for molecular modeling and dynamics studies of proteins.
+The journal of physical chemistry B 102, 3586–3616 (1998).
+(6)
+Unke, O. T. et al.
+Machine learning force fields.
+Chemical Reviews 121, 10142–10186 (2021).
+(7)
+Car, R. & Parrinello, M.
+Unified approach for molecular dynamics and density-functional theory.
+Physical review letters 55, 2471 (1985).
+(8)
+Huang, B., von Rudorff, G. F. & von Lilienfeld, O. A.
+The central role of density functional theory in the ai age.
+Science 381, 170–175 (2023).
+(9)
+Butler, K. T., Davies, D. W., Cartwright, H., Isayev, O. & Walsh, A.
+Machine learning for molecular and materials science.
+Nature 559, 547–555 (2018).
+(10)
+Noé, F., Tkatchenko, A., Müller, K.-R. & Clementi, C.
+Machine learning for molecular simulation.
+Annual review of physical chemistry 71, 361–390 (2020).
+(11)
+Manzhos, S. & Carrington Jr, T.
+Neural network potential energy surfaces for small molecules and reactions.
+Chemical Reviews 121, 10187–10217 (2020).
+(12)
+Keith, J. A. et al.
+Combining machine learning and computational chemistry for predictive insights into chemical systems.
+Chemical reviews 121, 9816–9872 (2021).
+(13)
+Deringer, V. L. et al.
+Origins of structural and electronic transitions in disordered silicon.
+Nature 589, 59–64 (2021).
+(14)
+Galib, M. & Limmer, D. T.
+Reactive uptake of n2o5 by atmospheric aerosol is dominated by interfacial processes.
+Science 371, 921–925 (2021).
+(15)
+Zeng, J., Cao, L., Xu, M., Zhu, T. & Zhang, J. Z.
+Complex reaction processes in combustion unraveled by neural network-based molecular dynamics simulation.
+Nature communications 11, 5713 (2020).
+(16)
+Fu, X. et al.
+Forces are not enough: Benchmark and critical evaluation for machine learning force fields with molecular simulations.
+arXiv preprint arXiv:2210.07237 (2022).
+(17)
+Cui, T. et al.
+Online test-time adaptation for interatomic potentials.
+arXiv preprint arXiv:2405.08308 (2024).
+(18)
+Smith, J. S., Nebgen, B., Lubbers, N., Isayev, O. & Roitberg, A. E.
+Less is more: Sampling chemical space with active learning.
+The Journal of chemical physics 148 (2018).
+(19)
+Zhang, Y. et al.
+Dp-gen: A concurrent learning platform for the generation of reliable deep learning based potential energy models.
+Computer Physics Communications 253, 107206 (2020).
+(20)
+Yuan, X. et al.
+Active learning to overcome exponential-wall problem for effective structure prediction of chemical-disordered materials.
+npj Computational Materials 9, 12 (2023).
+(21)
+Moon, J. et al.
+Active learning guides discovery of a champion four-metal perovskite oxide for oxygen evolution electrocatalysis.
+Nature Materials 23, 108–115 (2024).
+(22)
+Novikov, I. S., Gubaev, K., Podryabinkin, E. V. & Shapeev, A. V.
+The mlip package: moment tensor potentials with mpi and active learning.
+Machine Learning: Science and Technology 2, 025002 (2020).
+(23)
+Bartók, A. P. & Csányi, G.
+G aussian approximation potentials: A brief tutorial introduction.
+International Journal of Quantum Chemistry 115, 1051–1057 (2015).
+(24)
+Lakshminarayanan, B., Pritzel, A. & Blundell, C.
+Simple and scalable predictive uncertainty estimation using deep ensembles.
+Advances in neural information processing systems 30 (2017).
+(25)
+Gal, Y. & Ghahramani, Z.
+Dropout as a bayesian approximation: Representing model uncertainty in deep learning, 1050–1059 (PMLR, 2016).
+(26)
+Wen, M. & Tadmor, E. B.
+Uncertainty quantification in molecular simulations with dropout neural network potentials.
+npj computational materials 6, 124 (2020).
+(27)
+Thaler, S., Mayr, F., Thomas, S., Gagliardi, A. & Zavadlav, J.
+Active learning graph neural networks for partial charge prediction of metal-organic frameworks via dropout monte carlo.
+npj Computational Materials 10, 86 (2024).
+(28)
+Zhu, A., Batzner, S., Musaelian, A. & Kozinsky, B.
+Fast uncertainty estimates in deep learning interatomic potentials.
+The Journal of Chemical Physics 158 (2023).
+(29)
+Nix, D. A. & Weigend, A. S.
+Estimating the mean and variance of the target probability distribution, Vol. 1, 55–60 (IEEE, 1994).
+(30)
+Tan, A. R., Urata, S., Goldman, S., Dietschreit, J. C. & Gómez-Bombarelli, R.
+Single-model uncertainty quantification in neural network potentials does not consistently outperform model ensembles.
+npj Computational Materials 9, 225 (2023).
+(31)
+Amini, A., Schwarting, W., Soleimany, A. & Rus, D.
+Deep evidential regression.
+Advances in Neural Information Processing Systems 33, 14927–14937 (2020).
+(32)
+Soleimany, A. P. et al.
+Evidential deep learning for guided molecular property prediction and discovery.
+ACS central science 7, 1356–1367 (2021).
+(33)
+Hüllermeier, E. & Waegeman, W.
+Aleatoric and epistemic uncertainty in machine learning: An introduction to concepts and methods.
+Machine learning 110, 457–506 (2021).
+(34)
+Wollschläger, T., Gao, N., Charpentier, B., Ketata, M. A. & Günnemann, S.
+Uncertainty estimation for molecules: desiderata and methods, 37133–37156 (PMLR, 2023).
+(35)
+Kulichenko, M. et al.
+Uncertainty-driven dynamics for active learning of interatomic potentials.
+Nature Computational Science 3, 230–239 (2023).
+(36)
+Schütt, K., Unke, O. & Gastegger, M.
+Equivariant message passing for the prediction of tensorial properties and molecular spectra, 9377–9388 (PMLR, 2021).
+(37)
+Hüttel, F. B., Rodrigues, F. & Pereira, F. C.
+Deep evidential learning for bayesian quantile regression.
+arXiv preprint arXiv:2308.10650 (2023).
+(38)
+Deng, B. et al.
+Chgnet as a pretrained universal neural network potential for charge-informed atomistic modelling.
+Nature Machine Intelligence 5, 1031–1041 (2023).
+(39)
+Yu, K. & Zhang, J.
+A three-parameter asymmetric laplace distribution and its extension.
+Communications in Statistics—Theory and Methods 34, 1867–1879 (2005).
+(40)
+Kotz, S., Kozubowski, T. & Podgorski, K.
+The Laplace distribution and generalizations: a revisit with applications to communications, economics, engineering, and finance (Springer Science & Business Media, 2012).
+(41)
+Kozumi, H. & Kobayashi, G.
+Gibbs sampling methods for bayesian quantile regression.
+Journal of statistical computation and simulation 81, 1565–1578 (2011).
+(42)
+Schütt, K. et al.
+Schnet: A continuous-filter convolutional neural network for modeling quantum interactions.
+Advances in neural information processing systems 30 (2017).
+(43)
+Kühne, T. D. et al.
+Cp2k: An electronic structure and molecular dynamics software package-quickstep: Efficient and accurate electronic structure calculations.
+The Journal of Chemical Physics 152 (2020).
+(44)
+Perdew, J. P., Burke, K. & Ernzerhof, M.
+Generalized gradient approximation made simple.
+Physical review letters 77, 3865 (1996).
+(45)
+Blöchl, P. E.
+Projector augmented-wave method.
+Physical review B 50, 17953 (1994).
+(46)
+Grimme, S., Antony, J., Ehrlich, S. & Krieg, H.
+A consistent and accurate ab initio parametrization of density functional dispersion correction (dft-d) for the 94 elements h-pu.
+The Journal of chemical physics 132 (2010).
+(47)
+Larsen, A. H. et al.
+The atomic simulation environment—a python library for working with atoms.
+Journal of Physics: Condensed Matter 29, 273002 (2017).
+(48)
+Berendsen, H. J., Postma, J. v., Van Gunsteren, W. F., DiNola, A. & Haak, J. R.
+Molecular dynamics with coupling to an external bath.
+The Journal of chemical physics 81, 3684–3690 (1984).
+(49)
+han xu.
+Evidential Deep Learning for Interatomic Potential (2025).
+URL https://figshare.com/articles/dataset/Evidential_Deep_Learning_for_Interatomic_Potential/28805819.
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+ L
+ A
+ T
+ E
+ xml
+ .
+ Instructions for reporting errors
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+ Click the "Report Issue" (
+ ) button, located in the page header.
+ Tip: You can select the relevant text first, to include it in your report.
+ Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)

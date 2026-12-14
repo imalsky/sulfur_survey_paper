@@ -1,0 +1,6991 @@
+Draft version August 19, 2026
+Typeset using LATEX twocolumn style in AASTeX631
+
+arXiv:2608.16990v1 [astro-ph.EP] 17 Aug 2026
+
+GEMS JWST: Hold on to your HATS(-6 b), a sub-solar metallicity giant planet with water, methane
+and ammonia in its atmosphere
+Giannina Guzmán Caloca ,1, 2 Caleb I. Cañas ,3, 2, ∗ Nicole L. Wallack ,4 Erin M. May ,5
+Shang-Min Tsai ,6 Simon Müller ,7 Ravit Helled ,7 Shubham Kanodia ,4 Jacob Lustig-Yaeger
+Knicole D. Colón ,2 Ian Czekala ,8 Megan Delamer ,9, 10 Peter Gao ,4 Te Han ,11
+Jessica Libby-Roberts ,9, 10, 12 Suvrath Mahadevan ,9, 10 Anjali A. A. Piette ,13
+Guðmundur Stefánsson ,14, 15 and Kevin B. Stevenson 5
+
+,5
+
+1 Department of Astronomy, University of Maryland, College Park, MD 20742, USA
+2 NASA Goddard Space Flight Center, 8800 Greenbelt Road, Greenbelt, MD 20771, USA
+3 Southeastern Universities Research Association, Washington, DC 20005, USA
+4 Earth and Planets Laboratory, Carnegie Science, 5241 Broad Branch Road, NW, Washington, DC 20015, USA
+5 Johns Hopkins APL, 11100 Johns Hopkins Rd, Laurel, MD 20723, USA
+6 Institute of Astronomy & Astrophysics, Academia Sinica (ASIAA), Taipei 10617, Taiwan
+7 Department of Astrophysics, University of Zürich, Winterthurerstrasse 190, 8057 Zürich, Switzerland
+8 School of Physics & Astronomy, University of St. Andrews, North Haugh, St. Andrews KY16 9SS, UK
+9 Department of Astronomy & Astrophysics, The Pennsylvania State University, 525 Davey Laboratory, University Park, PA 16802, USA
+10 Center for Exoplanets and Habitable Worlds, The Pennsylvania State University, 525 Davey Laboratory, University Park, PA 16802,
+
+USA
+11 Department of Physics & Astronomy, The University of California, Irvine, Irvine, CA 92697, USA
+12 Department of Physics and Astronomy, University of Tampa, Tampa, FL 33606, USA
+13 School of Physics and Astronomy, University of Birmingham, Edgbaston, Birmingham B15 2TT, UK
+14 Astrophysics & Space Institute, Schmidt Sciences, New York, NY 10011, USA
+15 Anton Pannekoek Institute for Astronomy, University of Amsterdam, Science Park 904, 1098 XH Amsterdam, The Netherlands
+
+ABSTRACT
+HATS-6 b is one of several recently discovered Giant Exoplanets orbiting M-dwarf Stars (GEMS) and
+is part of a JWST survey that aims to compare bulk and atmospheric properties of these rare planets
+against their FGK star counterparts. HATS-6 b is a warm (Teq ∼ 700 K), Saturn-mass (Mp ∼ 0.3 MJ ),
+Jupiter-radius (Rp ∼ 1 RJ ) planet that transits its star every ∼ 3 days. In this study, we present the
+transmission spectrum of HATS-6 b obtained with two transits using the PRISM mode of JWST
+Near Infrared Spectrograph (NIRSpec), spanning a wavelength range of 0.6 − 5.3 µm. Analyzing
+these JWST observations using an iterative approach between forward modeling and free chemistry
++0.2
+retrievals, we derive a low metallicity (log [M/H] = −1.99+0.2
+−0.2 ) sub-solar C/O (log [C/O] = −0.46−0.2 )
+atmosphere, and find strong evidence for H2 O, CH4 , and NH3 at volume mixing ratios (in log[X])
++0.18
++0.18
+of −4.88+0.25
+−0.24 , −5.38−0.19 , and −6.03−0.19 , respectively. We consistently retrieve a significantly lower
+Teq than predicted from the orbital configuration of HATS-6 b, which was impervious to any data
+reduction and retrieval choices, suggesting a non-zero bond albedo. Our planetary interior models
+retrieve bulk metallicities three orders of magnitude larger than our retrieved atmospheric metallicity,
+also suggesting that the atmosphere is not well-mixed. We find an excess feature around 3 µm, and
+expand on possible explanations for this, such as the presence of HCN or hydrocarbons like C2 H4 . Yet,
+due to the degeneracies present for hydrocarbon features in this wavelength region, we do not draw
+any conclusions about the excess feature and instead encourage further observations and follow-up of
+this intriguing target.
+
+Corresponding author: Giannina Guzmán Caloca
+gguzmanc@umd.edu
+
+2
+Keywords: Extrasolar gaseous giant planets (509) – Exoplanet atmospheres (487) – Exoplanet atmospheric composition (2021) – M dwarf stars (982) – Planetary atmospheres (1244) –
+Transmission spectroscopy (2133)
+1. INTRODUCTION
+
+In our galaxy, M-dwarfs are the most common stars
+(T. J. Henry et al. 2006; J. G. Winters et al. 2015; C.
+Reylé et al. 2021). Despite their ubiquitous hosts, the
+population of Giant Exoplanets orbiting M-dwarf Stars
+(Rp > 8 R⊕ , henceforth GEMS) is known to be rare
+(e.g., E. M. Bryant et al. 2023; T. Gan et al. 2023;
+R. I. Glusman et al. 2026). Under the theory of core
+accretion, M-dwarfs are predicted to rarely form such
+planets because of the low disk masses and long orbital
+timescales which impede the efficient formation of massive planetary cores (∼ 10 M⊕ ) required to activate runaway gas accretion (e.g., H. Mizuno 1980; D. J. Stevenson 1982; J. B. Pollack et al. 1996; M. Ikoma et al. 2000;
+G. Laughlin et al. 2004; R. Burn et al. 2021). Furthermore, there is observational evidence through radial velocity and transit surveys that the occurrence rates of
+giant planets decrease with decreasing stellar mass (e.g.,
+M. Endl et al. 2006; J. A. Johnson et al. 2007; B. P.
+Bowler et al. 2010; J. A. Johnson et al. 2010; E. Gaidos
+et al. 2013; X. Bonfils et al. 2013; B. T. Montet et al.
+2014; S. Sabotta et al. 2021; M. Beleznay & M. Kunimoto 2022).
+Recent discoveries of short period (P < 10 days)
+GEMS form part of a growing population that challenges our current theories of formation (e.g., S. Kanodia et al. 2023; M. Delamer et al. 2024; E. M. Bryant
+et al. 2025; S. Kanodia et al. 2025; A. Sandoval et al.
+2026; S. O’Brien et al. 2025). Some of these short period
+GEMS represent an extreme of planetary formation due
+to their high planet-to-star mass ratios, which would require more dust mass to be present in the protoplanetary
+disk than typically estimated for M-dwarfs (e.g., J. C.
+Morales et al. 2019; A. Quirrenbach et al. 2022; A. Hotnisky et al. 2025). Although conclusions from planetary
+formation studies are highly dependent on the models
+used and assumptions made (e.g., N. Movshovitz et al.
+2010; J. Venturini & R. Helled 2020; A. Kessler & Y.
+Alibert 2023), and despite the discovery of close-in giant planets around FGK stars inspiring new theories of
+planetary formation and migration (e.g., R. I. Dawson &
+J. A. Johnson 2018; J. J. Fortney et al. 2021), GEMS still
+continue to pose a challenge for formation theories, especially during the protoplanetary disk phase. Further∗ NASA Postdoctoral Program Fellow
+
+more, in contrast to their well-studied hot Jupiter counterparts, GEMS have equilibrium temperatures < 1000
+K due to the lower masses and temperatures of their Mdwarf hosts and may not display inflated atmospheres as
+a result (D. P. Thorngren & J. J. Fortney 2018). With
+temperatures < 1000 K, the dominant carbon-bearing
+species transitions from CO to CH4 (J. J. Fortney et al.
+2020). Additionally for these cooler temperatures, nitrogen species, such as NH3 , are expected at higher abundances than their hot Jupiter counterparts (K. Ohno &
+J. J. Fortney 2023). For this reason, we expect the atmospheres of GEMS to be distinct from the canonical
+hot Jupiter population.
+Studying the atmospheres of GEMS and comparing
+the results to those of giant planets orbiting FGK stars,
+including those in our own Solar System, will provide invaluable insight into this unique population of planets.
+S. Kanodia et al. (2024) detailed a survey design for the
+discovery of new GEMS and predicted the number of
+GEMS needed to draw sample-level statistical conclusions regarding their bulk properties. To complement
+this, C. I. Cañas et al. (2026) highlighted the GEMS
+JWST survey design and motivation for the Cycle 2
+JWST program GO 3171 (S. Kanodia et al. 2023). In
+this work, we present an in-depth atmospheric characterization of HATS-6 b, the second target observed as
+part of the GEMS JWST survey. HATS-6 b is a shortperiod (P ∼ 3 days), warm (Teq ∼ 700 K), Saturn-mass
+and Jupiter-radius planet (Mp ∼ 0.3 MJ , Rp ∼ 1 RJ ,
+ρp ∼ 0.39 g cm−3 ) orbiting a ∼ 0.6 M⊙ M1V star (J. D.
+Hartman et al. 2015).
+The system parameters for HATS-6 b are summarized
+in detail in Table 1. Section §2 details our observations;
+§3 describes the data reductions, including an investigation of spot crossing events (§3.4.1). We characterize the
+atmosphere of HATS-6 b utilizing both forward models,
+shown in §4 and Bayesian retrievals described in §5. We
+then present a detailed discussion on the results of our
+characterization studies in §6. HATS-6 b has also been
+the focus of recent theoretical global circulation model
+(GCM) studies (S. Kiefer et al. 2024a,b), and we discuss
+our results in relation to these simulations.
+2. OBSERVATIONS
+
+On 2024 January 15 and January 21 UT, we observed two transits of HATS-6 b (GO 3171; observation
+numbers 6 and 7) using the JWST NIRSpec PRISM
+
+3
+in Bright Object Time Series (BOTS) mode (S. M.
+Birkmann et al. 2022; N. Espinoza et al. 2023). The
+NRSRAPID readout pattern and the SUB32 array were
+utilized to observe the host star (J = 12.05) for target acquisition. All science observations were performed
+using the NRS1 detector with the SUB512 subarray
+(32 × 512 pixels) and consisted of 17850 integrations
+with 4 groups per integration. Exposures lasted ∼5.6
+
+hrs, providing a median observational cadence of 1.13 s.
+No observation saturated, as they remained below the
+conservative threshold for non-linearity effects used in
+A. L. Carter et al. (2024). The transit duration was ∼ 2
+hours with a ∼1.5 hour pre-transit baseline and a 1 hour
+post-transit baseline for each observation. We independently reduced the observations using ExoTiC-JEDI (L.
+Alderson et al. 2022) and Eureka! (T. Bell et al. 2022)
+and describe the reduction for each pipeline in §3.
+
+Table 1. System parameters for HATS-6 b
+Units
+
+Priora
+
+Joint Spot Fit
+
+Zero Spot Fit
+
+Source
+
+Stellar Mass (M⋆ )
+
+M⊙
+
+···
+
+0.59 ± 0.03
+
+···
+
+1
+
+Stellar Radius (R⋆ )
+
+R⊙
+
+···
+
+0.60 ± 0.03
+
+···
+
+1
+
+Effective Temperature (Teff )
+
+K
+
+···
+
+3791 ± 94
+
+···
+
+1
+
+Surface Gravity (log g⋆ )
+
+dex
+
+···
+
+4.65 ± 0.05
+
+···
+
+1
+
+Metallicity ([Fe/H])
+
+dex
+
+···
+
+0.36 ± 0.10
+
+···
+
+1
+
+This work
+
+Name
+Stellar parameters:
+
+Fitted transit parameters:
+day
+
+N (3.325272, 0.1)
+
+3.325271 ± 0.000005
+
+3.325264 ± 0.000003
+
+BJDTDB
+
+N (2460331.460000, 0.1)
+
+2460331.4608961740 ± 0.0000094
+
+2460331.4608793380 ± 0.0000043
+
+This work
+
+Eccentricity (e)
+
+···
+
+Fixed
+
+0
+
+0
+
+This work
+
+Argument of periastron (ω)
+
+deg
+
+Fixed
+
+···
+
+U (0, 1)
+
+Scaled semi-major axis (a/R⋆ )
+
+···
+
+N (13.65, 1.0)
+
+90
++0.0002
+−0.0002
++0.008
+13.725
+−0.008
+
+90
++0.0006
+0.1823
+−0.0006
++0.026
+13.623
+−0.022
+
+This work
+
+Scaled radius (Rp /R⋆ )
+
+Impact parameter (b)
+
+···
+
+U (0, 1)
+
+0.402 ± 0.001
+
+0.443 ± 0.003
+
+This work
+
+Inclination (i)
+
+deg
+
+···
+
+88.202
+
++5.38
+−5.38
+
++4.76
+88.136
+−5.98
+
+This work
+
+Semi-major axis (a)
+
+au
+
+···
+
+0.036 ± 0.01
+
+0.038 ± 0.01
+
+This work
+
+RJ
+M⊕
+
+···
+
+1.08 ± 0.06
+
+···
+
+This work
+
+Planet Mass (Mp )
+
+···
+
+101 ± 22
+
+···
+
+1
+
+Planet Teq (K)
+
+M⊕
+
+···
+
+713 ± 5
+
+···
+
+1
+
+Period (P )
+Time of mid-transit (T0 )
+
+0.1849
+
+This work
+This work
+
+Derived system parameters:
+
+Planetary Parameters:
+Planet Radius (Rp )
+
+Note—System parameters were derived from the white light curve fits with juliet (N. Espinoza et al. 2019) for our main Eureka1 reduction. We adopted the orbital
+parameter values from our joint spot fit due to reduced RMS in the white light curves.
+a Normal priors with a mean of X and standard deviation of Y are denoted as N (X, Y ).
+Uniform priors between a lower limit of X and upper limit of Y are denoted as U (X, Y ).
+
+References—1) T. Gan et al. (2025)
+
+3. INDEPENDENT REDUCTIONS
+
+The uncalibrated data files (*uncal.fits) were downloaded from the Barbara A. Mikulski Archive for Space
+Telescopes (MAST).1 The download consisted of each
+visit exposure broken down into 4 segment files. The
+raw files were processed using two independent pipelines
+described in the following sections.
+3.1. ExoTiC-JEDI
+
+1 https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.
+
+html
+
+For our first independent reduction, we used
+the Exoplanet Timeseries Characterisation - JWST
+Extraction and Diagnostics Investigator pipeline
+(ExoTiC-JEDI)2 (L. Alderson et al. 2022). The first
+two stages of the pipeline are wrappers to the jwst
+pipeline (v1.11.4 with CRDS v11.17.25, mask file
+jwst_nirspec_mask_0074.fits, and CRDS context
+jwst_1293.pmap) with minimal adjustments to the
+default settings. For Stage 1, we skipped both the
+superbias and jump steps. The latter, designed to
+flag outliers due to anomalies such as cosmic rays, has
+proven ineffective for observations with a small number
+of groups (e.g., Z. Rustamkulov et al. 2023). We also
+2 https://github.com/Exo-TiC/ExoTiC-JEDI
+
+4
+skipped the ExoTiC-JEDI custom_bias step. This step
+creates a custom pseudo-bias image using the median of
+the first group and was designed to reduce systematics
+in the data between the NRS1 and NRS2 detectors, yet
+NIRSpec PRISM only uses the NRS1 detector. Furthermore, we identified a trace-adjacent hot pixel in
+column 125, which introduced correlated noise to the
+extracted light curve for that column. First, we applied
+a “DO_NOT_USE” mask to the hot pixel. We then attempted to replace the hot pixel with the median value
+of the surrounding pixels. Despite these attempts to
+correct the hot pixel, the correlated noise persisted. In
+the end, we chose to mask that column entirely during
+the spectral fitting stage.
+Prior to ramp fitting in Stage 1, ExoTiC-JEDI includes a custom “de-stripping” stage, where the median
+background value is subtracted column-by-column at
+the group level. In order to subtract the background
+without removing any of the astrophysical signal, pixels within 10 times the Full-Width-at-Half-Maximum
+(FWHM) from the trace center were masked. This custom step removes the background and helps combat correlated noise at the detector readout level (such as “1/f
+noise” ; S. M. Birkmann et al. 2022; L. Alderson et al.
+2022; Z. Rustamkulov et al. 2023). For Stage 2, we ran
+the following steps: (1) assign_wcs, (2) extract_2d,
+(3) srctype, and (4) wavecorr directly from the jwst
+pipeline. For more detailed information about these
+pipeline steps, see the JWST documentation ( JDox
+Project Team 2016). For the extract_2d step, we modified the jwst default values for the wavelength range and
+slit height using the assign_wcs function. We updated
+these values because the default values from jwst were
+truncating the detector sub-array and introducing wavelength offsets between our reductions. Before extraction
+in Stage 3, we used data-quality flags to mark saturated,
+dead, bad, low quantum efficiency, and no gain pixels.
+We replaced said pixels with the median value of the
+5 pixels surrounding it. We also replaced outliers both
+spatially and temporally. Spatially, we applied a rejection threshold of 5σ deviation from the median using the
+median of the surrounding 20 columns for pixel replacement. Temporally, we applied a 10σ rejection threshold
+using the median of that pixel in the surrounding 10
+integrations (one integration ∼ 1 s).
+For spectral extraction, we used a box aperture that
+extended to 6 times the FWHM (∼0.7 pixels) on each
+side of the trace for a total aperture of 8.4 pixels. We
+also set a buffer of 4 pixels from the upper and lower
+aperture edges for further 1/f and background noise
+correction. ExoTiC-JEDI corrects for this noise by
+subtracting column-by-column the median of the unil-
+
+luminated region. In order to extract the final 1D
+light curves, ExoTiC-JEDI follows the steps for optimal spectral extraction outlined by K. Horne (1986).
+The pipeline also realigns any positional shifts determined by cross-correlation, and removes any outliers utilizing a 4σ rejection value. We extracted light curves at
+this stage both at the pixel-level resolution (470 spectroscopic channels) and spatially binned to a predetermined wavelength grid of 40 nm bins for a total of 120
+spectroscopic channels between 0.6 − 5.3 µm.
+3.2. Eureka!
+Eureka! (T. Bell et al. 2022) (v1.0) is an end-to-end
+data reduction pipeline for JWST time series observations. It allows for the processing of level 0 uncal data
+files, which are the raw uncalibrated data products from
+single exposures. The first two stages of Eureka! serve
+primarily as a wrapper for the jwst (H. Bushouse et al.
+2023) pipeline. In Stage 1, we used a custom group level
+background subtraction step (GLBS) that accounted for
+background and striping due to 1/f noise. For each
+group, we subtracted the median of the top and bottom 7 pixels in each column, after removing any outliers
+using a rejection threshold of 3σ. Eureka!’s Stage 1 also
+includes a custom reference pixel correction step to account for the lack of true reference pixels in NIRSpec
+PRISM’s 512 subarray. This step used a Row-by-row,
+Odd-Even By Amplifier (ROEBA) correction (e.g., as
+used by the tshirt pipeline in Z. Rustamkulov et al.
+2023). Using the top/bottom 8 rows as our reference
+rows, we subtracted the median of the even reference
+rows from all even rows, and the median of the odd reference rows from all odd rows. For Stage 2 of Eureka!,
+we made a few modifications to the default steps in the
+jwst pipeline. We did not run the flat field correction
+step nor the photometric calibration step (photom), used
+to convert to absolute flux units, as these add additional
+noise due to the uncertainty of the flux calibration. This
+is a standard method for exoplanet observations, where
+we are only concerned with relative measurements (i.e.
+Z. Rustamkulov et al. 2023; E. M. May et al. 2023).
+Stage 3 of Eureka! extracts the 1D stellar spectra.
+We first performed a second round of background subtraction, using a background exclusion region of 9 pixels,
+such that all pixels more than 9 away from the center
+of the spectrum are included in the background calculation. We again subtracted the median of each column,
+with an outlier threshold of 5 σ. The spectral extraction used the optimal extraction algorithm (K. Horne
+1986) with an aperture half width of 3 pixels on either
+side of the central pixel (e.g., 7 total pixels). We rejected outliers more than 10σ away from the median
+
+5
+when constructing the median frame for optimal extraction, and outliers more than 10σ away from the median
+frame when performing optimal extraction.
+Stage 4 of Eureka! assembles the white-light curve
+and spectroscopic light curves. The white-light curve
+was summed from data spanning 0.6 − 5.3 µm and corrected for outliers using a 4 σ threshold on the rolling
+median with a 10 integration box-car width. We iterated through 5 rounds of outlier removal. The spectroscopic light curves were also binned between 0.6 − 5.3
+µm in 40 nm bin widths (4 pixel bins), resulting in 120
+spectroscopic light curves. The same outlier rejection
+thresholds were applied.
+
+in §3.1 will be known as “ExoticJEDI” (jwst v1.11.4
+and CRDS v11.17.25). Finally, we adopt the Eureka1
+reduction over ExoticJEDI due to the lower scatter in
+the white-light curve, which had a Mean Absolute Deviation (MAD) of ∼ 490 ppm for Eureka1 vs 650 ppm
+for ExoticJEDI. We attributed this difference in MAD
+to the larger aperture used for the ExoticJEDI reductions. The differences between each pipeline are detailed
+in Table 2.
+
+3.3. Choosing our final reduction
+
+3.4.1. Investigating Spot Crossings
+
+We performed two independent Eureka! reductions,
+with two different jwst pipeline and CRDS configurations to test whether any notable differences arose from
+using independent configurations on the same exact
+pipeline. The second Eureka! reduction had the following differences: (i) Stage 1 employed a GLBS using
+the top/bottom 8 rows, (ii) Stage 3 adopted an aperture half width of 4 pixels with a background exclusion
+region of 7 pixels, an outlier rejection threshold of 7σ
+when generating the median, and a rejection threshold
+of 7σ when computing the spatial profile and for optimal extraction, (iii) Stage 4 calculated the rolling median using a width of 15 pixels and a rejection threshold
+of 3σ, and (iv) For Stage 4, we generated limb darkening coefficients with the ExoTiC-LD (D. Grant & H. R.
+Wakeford 2022; D. Grant & H. Wakeford 2024) package for a quadratic limb darkening law using the MPS2
+stellar grid (N. M. Kostogryz et al. 2022) on the same
+wavelength grid as the extracted light curves. For the
+MPS2 grid limb darkening calculations we adopted stellar parameters from J. D. Hartman et al. (2015).
+Aside from these configuration choices, the methods
+described above remained the same for both reductions.
+The first reduction (henceforth known as Eureka1) was
+reduced at the binned (120 channels) and pixel-level
+resolution (470 channels), whilst the second reduction
+(henceforth Eureka2) was only reduced at the binned
+resolution.
+We adopted the “Eureka1” (jwst v1.18.0 and CRDS
+v11.17.21) reduction at the pixel-level resolution as our
+main reduction for analysis since it uses a newer version of the JWST pipeline, and a limb darkening prescription that did not rely on pre-computed grids (see
+Appendix A). The Eureka! binned-then-fit reduction with a grid limb darkening prescription will henceforth be known as “Eureka2” (jwst v1.9.4 and CRDS
+v11.16.19), and the ExoTiC-JEDI reduction described
+
+During our initial white-light curve fitting, we noted
+some residual structure in both transits. Due to the
+high cadence nature of the data, some visible bumps,
+albeit small, were seen exclusively in the transiting part
+of the white light curve residuals. This structure was
+present across reductions and independent of noise and
+outlier treatment as well as aperture choices. Since this
+could be a potential indication of spot crossing events,
+we followed the same investigation steps as in C. I. Cañas
+et al. (2026). Spot crossings were investigated using two
+different code suites: spotrod (B. Béky et al. 2014) and
+fleck (B. M. Morris 2022).
+One main difference between the aforementioned spot
+modeling codes is that fleck does not wrap spots on
+the limb, making it suboptimal for fitting spots that sit
+close to the stellar limb. C. A. Murray et al. (2026)
+describe some of the limitations when modeling large
+spots with fleck and note that there may be bright artifacts in the transit model if an “overhang” in a limb
+spot intersects the transit chord. Furthermore, our implementation of fleck sampled the position along a 3D
+sphere using latitude and longitude, making sampling
+inefficient without tight informed priors on the spot positions. In contrast, the spotrod input requires a spot
+center using a projected planetary coordinate system.
+This allowed for sampling the center from a unit disk
+with uninformative uniform priors. By doing this, we do
+introduce degeneracies in spot position along the vertical
+axis (i.e. mirror images produce similar likelihoods), yet
+it is not expected that spot position will affect the spectral analysis as much as other spot parameters, such as
+spot contrast. The computational efficiency of our implementation of spotrod also allowed us to (i) simultaneously model both visits and (ii) explore the possibility
+of a greater number of spots than we could with fleck.
+For the fleck implementation in our Eureka2 reduction, we integrated fleck into the Eureka! light
+
+3.4. Light Curve Fitting
+
+6
+Table 2. Summary of reduction choices for HATS-6 JWST observations.
+
+jwst version
+CRDS version
+Limb darkening prescription
+Limb darkening priors adopted
+Systematic prescription
+Sampler for light curve fits
+Spot-fitting routine
+Binning routine
+
+Eureka1
+
+Eureka2
+
+ExoticJEDI
+
+1.18.0
+11.17.21
+Kipping 2013
+Uniform
+Quadratic polynomial
+dynesty
+spotrod
+pixel-level and binned extraction
+
+1.9.4
+11.16.19
+MPS2 Stellar Grid
+Gaussian
+Linear ramp
+emcee
+fleck
+binned extraction
+
+1.11.4
+11.17.25
+Kipping 2013
+Uniform
+Quadratic polynomial
+dynesty
+spotrod
+pixel-level and binned extraction
+
+References—CRDS: P. Greenfield & T. Miller (2016), dynesty: J. S. Speagle (2020), emcee: D. Foreman-Mackey et al. (2013),
+fleck: B. M. Morris (2022), jwst: H. Bushouse et al. (2023), Kipping 2013: D. M. Kipping (2013), MPS2 Stellar Grid: N. M.
+Kostogryz et al. (2022), spotrod: B. Béky et al. (2014)
+Note—We summarize the biggest differences in our three pipeline reductions. Due to lower scatter in the white light curve, we
+adopt Eureka1 as our final reduction. We note that for our Eureka1 reductions, joint white-light curve fitting was performed
+with juliet, while spectral fitting was performed with Eureka! due to available computational resources.
+
+curve fitting module.3 For both visits, we considered
+between 0 and 3 spots, inclusively. By comparing
+the Bayesian Information Criterion (BIC; G. Schwarz
+1978) and Akaike Information Criterion (AIC; H. Akaike
+1974), for visit 1 we found a statistical preference for 1
+spot, while for visit 2 we found a statistical preference
+for 0 spots.
+For the spotrod implementation on our Eureka1 reduction, we modeled from 0 to 5 spots4 for each visit,
+inclusively. We did so by integrating spotrod into the
+light curve fitting software juliet (N. Espinoza et al.
+2019). Both the AIC and BIC revealed a statistical preference for 1 spot in visit 1 and 3 spots in visit 2. The
+next best-fitting model favored 0 spots for both visits for
+both criteria, which would make our second visit results
+consistent with fleck results. The best-fitting models
+there had ∆BIC > 10 and ∆AIC > 16 that strongly
+favored a spot fit over our non-spotted fit. Our nonspotted fit presented higher Bayesian evidence (a Bayes
+factor of ln B0,13 = 5) overall. Formally, the model with
+the highest Bayesian evidence had 5 spots in visit 1 and
+1 spot in visit 2, a configuration heavily disfavored by
+the AIC and BIC (∆AIC51,13 ∼ 28, ∆BIC51,13 ∼ 61).
+We note that the Bayesian evidence relies on the fully
+marginalized likelihood (e.g., integrated over parameter
+3 Spot
+
+modeling with fleck is now a default functionality of
+Eureka!.
+4 Our spotrod implementation and sampling method allowed us to
+explore more spots in each visit when compared to fleck because
+the convergence time with spotrod was quick and thus compatible with the available computational resources.
+
+space) while the AIC and BIC are approximations of
+the evidence that penalize models (H. Akaike 1974; G.
+Schwarz 1978) based on complexity (in this case, number of spots). Here, we adopt the best fit based on the
+AIC/BIC metrics given the degeneracy in the spot parameters (e.g., B. Béky et al. 2014).
+We attributed the differences in our results from fleck
+and spotrod to differences in sampling and spot limb
+wrapping between the codes. Furthermore, differences
+in the limb darkening treatment of each reduction could
+also contribute to degeneracies in the spot-fitting results.
+In §3.4.3, we summarize the effects that our selected
+spot configurations have on the finalized transmission
+spectra. Given the limitations on sampling and spot
+wrapping around the stellar limbs for fleck, we move
+forward with our spotrod results for our analysis. Figure 1 shows our best-fit spot configurations along with
+the white light curves.
+The retrieved spots have radii that are larger than the
+planet (rp /R⋆ ∼ 0.18 compared with 0.2 ≲ rspot /R⋆ ≲
+0.3) but appear to be consistent with the size of spots
+observed on M dwarf using JWST (e.g., C. I. Cañas
+et al. 2026; R. Ashtari et al. 2026; C. A. Murray et al.
+2026). We adopt the best fitting spot configuration but
+note that there exists a degeneracy between the spot
+radius and spot contrast such that smaller spots can
+also provide similar light curves (e.g., a larger contrast
+for smaller spots; A. Silva-Valio et al. 2010; C. A. Murray & Z. Berta-Thompson 2026). We also note that
+our spot modeling with both fleck and spotrod assume a simplified model in which spots are circles with
+uniform limb darkening, ignoring the effects of complex
+
+7
+spot structures and differential limb-darkening that will
+be important for large spots (e.g., D. M. Kipping 2012;
+B. M. Morris 2022; V. Y. D. Sumida et al. 2026).
+3.4.2. White-light Curve Fitting
+For the binned-then-fit Eureka2 reductions, we tested
+both a linear and a quadratic temporal ramp. We also
+tested two different quadratic limb darkening prescriptions: fixed pre-calculated values from MPS2, and Gaussian priors centered at those same pre-calculated values
+that allow limb darkening parameters to float. We further explored a preference for linear temporal ramps and
+fixed limb darkening. We fit visit 1 and visit 2 independently, letting Rp /Rs , a/Rs , inclination, and mid-transit
+time be free parameters, in addition to the spot contrast, radius, latitude, and longitude for visit 1 using
+fleck. All fitting for Eureka2 is done using emcee (D.
+Foreman-Mackey et al. 2013).
+For the pixel-level (Eureka1 and ExoticJEDI) reductions, we excised the transit baseline and fit a polynomial to it using scipy.curve_fit (P. Virtanen et al.
+2020), which favored a quadratic temporal ramp. We
+chose the Kipping 2013 (D. M. Kipping 2013) prescription for quadratic limb darkening coefficients, sampling
+the limb darkening parameters using a wide uninformative prior. We fit visit 1 and visit 2 independently with
+Rp /Rs , a/Rs , inclination, and mid-transit time as free
+parameters, in addition to the spot contrast, radius, and
+spot position as free parameters for our spot fits, done
+with spotrod for Eureka1 and ExoticJEDI. The posteriors for all fits to these reductions were sampled with
+dynesty (J. S. Speagle 2020) using dynamic nested sampling with a convergence criterion of ∆ ln Z = 0.01. Table 1 summarizes our mean best-fit orbital parameters.
+3.4.3. Spectral Light Curve Fitting
+For the spectroscopic light curve fitting, we fixed the
+orbital parameters to the best-fit values for each reduction. In the Eureka2 reductions, we gave the quadratic
+limb darkening coefficients tight Gaussian priors centered on the values calculated from the MPS2 stellar grid
+(N. M. Kostogryz et al. 2022) (as detailed in §3.2). In
+contrast, for the Eureka1 and ExoticJEDI reductions,
+we allowed the limb darkening coefficients to float along
+wide uniform priors using the D. M. Kipping (2013) prescription. Limb darkening prescriptions have been extensively studied for the effect they have on extracted
+abundances (e.g., L.-P. Coulombe et al. 2024; R. E.
+Keers et al. 2024). Therefore, we adopted different limb
+darkening prescriptions for one of our reductions to observe the impact on the resulting spectra. We also modeled the transit spectra with different limb darkening
+
+model grids and found that the spectra were most affected by these differences blueward of 3 µm. We also
+note that none of the stellar grids were able to fully
+capture the complexities present in our spectra (see Appendix A), and therefore we proceeded with the Kipping
+2013 (D. M. Kipping 2013) free limb darkening prescription.
+We also adopted another difference in our spectroscopic light-curve fitting by defining two spectral resolutions: pixel-level and binned. “Pixel-level” refers to
+the entire native 470 channel resolution, while “binned”
+refers to a wavelength grid with 40nm bin widths (4
+pixel bins), resulting in 120 spectroscopic channels. We
+used both of these resolutions during our reductions.
+The two binning strategies we tested were the following: “bin-then-fit” v.s. “fit-then-bin”. For “bin-then-fit”
+we binned the data down to 40nm bin widths before
+fitting the spectral channels, resulting in 120 spectroscopic channels. For “fit-then-bin” we fit the spectroscopic light curves at native resolution, resulting in 470
+spectroscopic channels that can then be binned down to
+any desired wavelength grid.
+Binning before spectroscopic fitting leads to less computationally intensive fitting, but it may also hide important outliers that bias the resulting spectra. Fitting the light curves in native resolution first may also
+lead to smaller uncertainties in the extracted spectra
+(L.-P. Coulombe et al. 2024). Testing these approaches
+with the same reduction (ExoticJEDI) we find that
+the “fit-then-bin” v.s. “bin-then-fit” approaches led to
+some differences in the resulting spectra, especially redder than 4 µm and when a light curve with high correlated noise was not masked in the binning stage (Appendix B). We believe the differences in the redder end
+may be due to the bin-then-fit approach absorbing some
+of the high scatter that happens at those wavelengths
+in the pixel-level spectrum. Regardless, the resulting
+spectra remained within 2 σ of each other and therefore
+shouldn’t produce significant differences in the general
+conclusions. Therefore, we caution readers to employ
+the “fit-then-bin” approach wherever possible, especially
+if differences in visits are expected. In order to avoid
+any biases from outliers and maximize the amount of
+information we can extract from the spectra, we proceed with a pixel-level resolution spectral fit as our final
+reduction, and utilize this dataset for our final analysis
+in §5.3.2.
+We also investigated the chromatic effect of spot crossings with spotrod by performing spectral fits for our
+best-fit spot configurations (see §3.4.1). We do this by
+holding all spot parameters constant except the spot
+contrast. Despite our white light curves highly fa-
+
+8
+
+Normalized flux
+
+(a) JWST Visit 1 (1 spots)
+1.00
+
+1.00
+
+0.99
+
+0.99
+
+0.98
+
+0.98
+
+0.97
+
+Residuals
+
+(b) JWST Visit 2 (3 spots)
+
+0.97
+
+RMSE = 138 ppm
+
+0.0005
+
+0.0005
+
+0.0000
+
+0.0000
+
+0.0005
+
+0
+
+1
+
+Y (R )
+
+1.0
+
+2
+
+Hours elapsed
+
+3
+
+0.0005 0
+
+4
+
+0.5
+
+0.0
+
+0.0
+
+0.5
+
+0.5
+
+1.0
+
+200
+
+0.5
+
+0.0
+
+X (R )
+(seconds)
+100
+
+0.5
+
+1.0
+
+1.0
+
+1000
+
+1.0
+
+200
+
+0.5
+
+2
+3
+Hours elapsed
+
+0.0
+
+X (R )
+(seconds)
+100
+
+0.5
+
+4
+
+1.0
+
+1000
+
+100
+RMS (ppm)
+
+100
+RMS (ppm)
+
+1
+
+1.0
+
+0.5
+
+1.0
+
+RMSE = 135 ppm
+
+50
+20
+
+spotrod fit RMS
+
+50
+20
+
+spotrod fit RMS
+
+batman fit RMS
+
+10
+1
+
+Gaussian Std. Err.
+10
+Bin Size (N frames)
+
+batman fit RMS
+
+10
+1
+
+Gaussian Std. Err.
+10
+Bin Size (N frames)
+
+Figure 1. Panels (a) and (b) show the JWST NIRSpec PRISM white light curves produced using Eureka1 after binning to a
+cadence of 20 s. Top row: The data along with the best-fitting model (solid line) with the residuals below. Middle row: The
+stellar surface for the adopted spot configuration. The solid line is the position of the transit chord while dashed lines reflect
+the planet radius. The shading of the spots is arbitrary and is not meant to convey the spot flux ratio. Bottom row: The
+RMS for each visit for the spotrod model (blue) and spot-free model (orange) data. Gaussian white noise is shown as a red
+solid line. For our final reduction, we show that fitting for spots spectroscopically does not produce any significant differences
+in the final transmission spectra (see Appendix C). Because the wavelength-dependent transit depths generally demonstrated
+no sensitivity to spot crossings, we proceed with a hybrid approach in which we hold the orbital parameters constant from the
+spotted fit, but do not fit for the spots spectroscopically. This decision was made in order to avoid any overfitting due to higher
+model complexity and any degeneracies with limb darkening due to the spot on the stellar limb.
+
+9
+voring a spot crossing configuration, we do not find
+notable differences in the resulting spectra between
+our non-spotted and spotted configurations (see Appendix C). The same spots that were evident in the
+white light curve were not resolved spectroscopically
+with confidence. Because the wavelength-dependent
+transit depths generally demonstrated no sensitivity to
+spot crossings, we adopted the simplest model without
+spots. This was done in order to avoid any overfitting
+due to higher model complexity and any degeneracies
+with limb darkening since one of our spots is in the limb.
+Finally, we investigated the possibility of limb asymmetries in our data given recent evidence of possible
+limb asymmetries in other gas giants (R. J. MacDonald
+et al. 2020; M. M. Murphy et al. 2024). We used both
+catwoman (K. Jones & N. Espinoza 2020; N. Espinoza
+& K. Jones 2021) and harmonica (D. Grant & H. R.
+Wakeford 2023) for our analysis. catwoman models limb
+asymmetries as two semi-circles of different sizes, while
+harmonica models the effective radius as a function of
+angle from the planet’s orbital velocity vector (called a
+transmission string). First, we fit the white-light curve
+with both, allowing the semi-circle radius values to float
+in the case of catwoman and the first-order term (a1 )
+to float in the case of harmonica in order to allow for
+equatorial bulging. In both cases, there was some slight
+evidence of bulging in the evening limb of the planet, yet
+when performing spectroscopic fits with both catwoman
+and harmonica, we found a high negative correlation between the resulting limb spectra (see Appendix D) for
+all models and visits. Since our limbs are highly correlated, any features that arise in the limb spectra are not
+independent from each other, and often a perfect mirror
+of each other. This artifact makes any result from our
+limb asymmetry models an unreliable measure of anything physical happening in the atmosphere of HATS-6
+b. Therefore, we once again proceed with our simplest
+model, assuming that no limb asymmetries are present.
+
+unreliable. As a result, there is no co-added pixel-level
+reduction for this target and any mention of co-added
+data henceforth implies that it is also binned. We ultimately employ the pixel-level visit-by-visit spectra to
+make our final decisions on model choice in order to
+avoid any bias from the binned approach (see §5.3) and
+only use the coadded binned data to verify and synthesize our results. Finally, we run the final model on the
+co-added binned spectra to coalesce our results and report those along with the results for each single visit
+(see §5.3.2).
+
+3.5. Finalized Transmission Spectra
+
+(iii) 5 intrinsic temperatures | Tint = 50, 100, 200, 300,
+400 K
+
+The finalized transmission spectra are shown in Figure 2 (see more in Appendix E). Each reduction was
+done independently with the reduction choices outlined
+in Table 2. We chose Eureka1 as our primary reduction
+due to lower scatter in the data. Despite the different
+reduction choices made, there is generally good agreement in the data, and the biggest discrepancies can be
+traced back to limb darkening prescriptions and aperture choices. The co-added spectra were calculated only
+using the binned-then-fit version of our reductions because the two visits had different wavelength solutions,
+making a weighted average for our pixel-level spectra
+
+4. ATMOSPHERIC FORWARD MODELING
+
+4.1. Chemical Equilibrium with PICASO
+In order to explore how the atmosphere of HATS-6 b
+compared to the models of gas giants in chemical equilibrium, we leveraged the capabilities of PICASO (v3.2.2
+N. E. Batalha et al. 2019; S. Mukherjee et al. 2023). PICASO is an open-source modeling package that allows
+the user to explore one-dimensional radiative-convective
+thermochemical equilibrium (RCTE) models for a given
+set of grid parameters. PICASO utilizes a correlated-k
+opacity database that is publicly available (see R. Lupu
+et al. 2021) and uses abundances given by equilibrium
+chemistry from the Sonora Bobcat models for gas giants
+(M. S. Marley et al. 2021). For our RCTE chemical equilibrium grid, we adopted the pressure-temperature profile based on T. Guillot (2010) as the initial approximation for the climate model iterations. We adopted a wide
+range of intrinsic temperatures that are predicted for
+temperate giant planets (D. P. Thorngren et al. 2019),
+as well as a clear atmosphere. The model grid consists
+of the following parameters:
+(i) 13 metallicities | [M/H] = −1.0, −0.7, −0.5, −0.3,
+0.0, 0.3, 0.5, 0.7, 1.0, 1.3, 1.5, 1.7, 2.0 dex
+(ii) 6 carbon-to-oxygen ratios5 | C/O = 0.25, 0.5, 1.0,
+1.5, 2.0, 2.5
+
+(iv) 3 heat redistribution factors6 | rst = 0.25, 0.50,
+0.75
+The resulting grid consisted of a total of 1170 clearatmosphere models. Transmission spectra were calculated with PICASO from the RCTE model grid using a
+5 These are multiplicative factors of the protosolar abundance of
+
+[C/O]⊙ = 0.457 from K. Lodders (2010).
+6 This represents the fractional contribution of stellar radiation;
+see Equation 20 in S. Mukherjee et al. (2023).
+
+10
+3.45
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+3.10
+3.05
+3.45
+
+Eureka1 Visit 1
+ExoticJEDI Visit1
+
+Transit Depth (Rp /R ∗ )2 %
+
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+3.10
+3.05
+3.45
+
+Eureka1 Visit 2
+ExoticJEDI Visit 2
+
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+3.10
+3.05
+
+Eureka1 Co-added
+Eureka2 Co-added
+ExoticJEDI Co-added
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 2. The finalized, full-resolution transmission spectra shown by visit in the first two panels using Eureka1 and ExoticJEDI reductions. The lower panel shows the co-added transmission spectrum for each of the three reductions: Eureka1,
+Eureka2, and ExoticJEDI. We find a generally good agreement between all three reductions, on average within 2 σ of each
+other, despite a significant difference in limb-darkening and systematic treatment in the Eureka2 reduction, which could explain
+its slightly higher slope on the bluer end of the spectrum. The binned spectra have 120 spectral channels with 40nm bins. A
+comparison of the visits for each reduction is shown in Figure 24.
+
+resampled opacity database of R ∼ 60,000 (N. Batalha
+et al. 2020). Once the RCTE transmission spectra grid
+was calculated, we fit our native-resolution visits separately by using a χ2ν grid search algorithm implemented
+in PICASO. We fit from 1.5 − 5.3 µm in order to mitigate any model discrepancies due to TLS or aerosol
+contamination, since we do not forward model those effects. We explore haze and stellar contamination in our
+free chemistry retrievals (§5.2) instead. For our RCTE
+grid, both visits were best fit with the same combination of parameters and yielded goodness-of-fit criteria
+
+as follows: χ2ν = 1.523 for visit 1 and χ2ν = 1.378 for
+visit 2. The best-fit model had an intrinsic temperature (Tint ) of 50 K, a heat redistribution factor (rst ) of
+0.25, a metallicity ([M/H]) of −1.0 dex, and a sub-solar
+Carbon-to-Oxygen ratio (C/O) of 0.25 multiplicative to
+solar (equivalent to a C/O of 0.1145). The best-fit model
+sits at the lower metallicity and lower C/O limits of the
+k-correlated opacities from the Sonora Bobcat models
+such that we could not exclude lower atmospheric metallicity and C/O ratios for HATS-6 b.
+
+11
+Table 3. Parameters for the best-fitting models derived from PICASO (RCTE) and VULCAN
+(disequilibrium chemistry) on our visit by visit data.
+Parameter
+
+Units
+
+RCTE†
+
+Disequilibrium Chemistry
+
+Atmospheric metallicity ([M/H])
+Atmospheric carbon-to-oxygen ratio (C/O)‡
+Intrinsic Temperature (Tint )
+Heat redistribution factor (rst )
+Eddy diffusive coefficient (Kzz )
+Reduced chi-squared (χ2ν ) Visit 1
+Reduced chi-squared (χ2ν ) Visit 2
+
+dex
+···
+K
+···
+dex
+···
+···
+
+−1.0
+0.25
+50
+0.25
+···
+1.523
+1.378
+
+−1.0
+0.25
+50
+0.25
+7
+1.485
+1.333
+
+−1.0
+0.25
+50
+0.25
+9
+1.486
+1.334
+
+† Parameters that are empty in a given column were not applicable to the specific model.
+‡ The C/O in this table is the value reported by the Sonora Bobcat models (M. S. Marley et al.
+
+2021) and represents multiples of [C/O]⊙ = 0.457 based on the protosolar abundances from K.
+Lodders (2010).
+
+Note—The PICASO grid parameters are described in §4.1 while the VULCAN grid parameters are
+described in §4.2. Each column in the disequilibrium chemistry section represents the best-fit
+combination for independent eddy diffusive coefficients (Kzz ).
+
+4.2. Disequilibrium Processes with VULCAN
+In order to expand beyond the limitations of our chemical equilibrium models, we also model the effect of disequilibrium processes using the photochemical model
+VULCAN (S.-M. Tsai et al. 2017, 2021). We adopted the
+temperature profiles obtained from our RCTE grid and
+evolved the atmospheric composition from the initial
+equilibrium abundances set by FastChem (J. W. Stock
+et al. 2018). We used the S–N–C–H–O photochemical
+network 7 and the UV spectrum of GJ 436 (M3V; K.
+France et al. 2016; A. Youngblood et al. 2016; R. O. P.
+Loyd et al. 2016) as a proxy for the stellar UV spectrum of HATS-6 (M1V). Previous papers have shown
+that different M star analogues produce very similar results for this sort of modeling (R. Hu et al. 2025). Following a similar setup to C. I. Cañas et al. (2026), we
+investigated the same atmospheric parameter space as
+our RCTE models, along with two different strengths of
+vertical mixing (Kzz = 107 and 109 cm−2 s−1 ).
+Once we obtained the abundance profiles from VULCAN, we generated synthetic spectra as described in
+§4.1. We then fit the grid of disequilibrium chemistry
+transmission spectra using the same methods described
+in §4.1. Similar to our chemical equilibrium fits there
+was a single best-fit parameter combination for both vis7 https://github.com/exoclime/VULCAN/blob/master/thermo/
+
+SNCHO_photo_network_2024.txt
+
+its, with varying goodness-of-fit: χ2ν = 1.485 for visit 1
+and χ2ν = 1.333 for visit 2. The spectral fits are shown
+in Figure 3 and Figure 4. The best-fit model had an intrinsic temperature (Tint ) of 50 K, a heat redistribution
+factor (rst ) of 0.25, a metallicity ([M/H]) of −1.0 dex, a
+Carbon-to-Oxygen ratio (C/O) of 0.25 relative to solar,
+and a vertical mixing strength factor (Kzz ) of 107 cm/s2 .
+For both chemical equilibrium and disequilibrium fits,
+HATS-6 b consistently trended towards a metal-poor
+and sub-solar C/O atmosphere. In both cases, metallicity and C/O hit the grid lower limits, meaning we
+could not exclude lower metallicity and C/O ratios. We
+test for two different Eddy diffusion coefficients (Kzz ) for
+our disequilibrium models, and find that the difference
+in goodness of fit between our first and second best-fit
+models minimal (see Table 3). Finally, although our
+VULCAN implementation only yielded minor improvements to the fit compared to the RCTE fit, the consideration of disequilibrium processes allowed us to explore
+more physically motivated chemical networks during our
+analysis of free-chemistry retrievals presented in §5.
+4.3. Cloud contributions with virga
+With the goal of thoroughly exploring any physical
+processes that might affect our spectra, we implemented
+the cloud modeling suite virga and assumed spherical
+cloud particles (virga v1). Using a database of refractive indices (N. Batalha & M. Marley 2020), virga allows users to explore bulk H2 atmospheres using the
+cloud prescription from A. S. Ackerman & M. S. Marley
+(2001). We first ran condensation curves in virga as
+
+12
+
+(O − C)/σ
+
+3.4
+
+1e-06
+
+3.3
+
+0.0001
+
+3.2
+
+0.01
+
+3.1
+3.0
+2.5
+0.0
+2.5
+
+1
+
+VULCAN, log Kzz = 7, χν2 = 1.485
+RCTE, χν2 = 1.523
+
+100
+
+3σ
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength ( m)
+
+4.0
+
+4.5
+
+5.0
+
+Pressure (bar)
+
+Transit Depth ([Rp /R ]2 )
+
+1e 2
+
+500
+
+1000
+
+Temperature (K)
+
+Figure 3. Left: The best-fit clear-atmosphere RCTE and VULCAN forward models against the visit 1 Eureka1 reduction.
+Right: The respective pressure-temperature profiles of each model. Even though chemical disequilibrium with VULCAN
+provides a better fit to the data, the resulting pressure-temperature profiles are virtually the same.
+
+]2
+
+(O − C)/σ
+
+3.4
+
+1e-06
+
+3.3
+
+0.0001
+
+3.2
+
+0.01
+
+3.1
+3.0
+2.5
+0.0
+2.5
+
+1
+
+VULCAN, log Kzz = 7, χν2 = 1.333
+RCTE, χν2 = 1.378
+
+100
+
+3σ
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength ( m)
+
+4.0
+
+4.5
+
+5.0
+
+Pressure (bar)
+
+Transit Depth ([Rp /R )
+
+1e 2
+
+500
+
+1000
+
+Temperature (K)
+
+Figure 4. Left: The best-fit clear-atmosphere RCTE and VULCAN forward models against the visit 2 Eureka1 reduction.
+Right: The respective pressure-temperature profiles of each model. Even though chemical disequilibrium with VULCAN
+provides a better fit to the data, the resulting pressure-temperature profiles are virtually the same.
+
+a way to identify which condensate species were readily
+applicable to HATS-6 b. In order to identify which condensates could be present in the atmosphere of HATS-6
+b, we assumed an isotherm at 700 K (i.e., Figure 3 and
+Figure 4) within our pressures probed, along with a subsolar atmospheric metallicity, and found that the only
+species whose condensation curve crossed our isotherm
+within the virga framework was ZnS (M. R. Querry
+1998). We also tested a slightly lower temperature
+(∼ 500 K) that was more representative of our final re-
+
+sults, and found no new condensate species that crossed
+the lower temperature isotherm.
+We took our best-fit chemical equilibrium model and
+post-processed it with virga at R ∼ of 60,000. We found
+no quantifiable difference between the original spectra
+and the virga post-processed spectra. We then tested
+the same post-processing comparison at R ∼ 15,000 (N.
+Batalha et al. 2025) to extend the models to 15 µm,
+in case any differences between the models were more
+apparent redward of 5.3 µm. Finding no differences
+
+13
+between the wavelength-extended post-processed models, we isolated the cloud-top pressures in the calculated
+virga model and found that the ZnS cloud-top pressure
+sat at much higher pressures than we are able to probe
+with our transmission spectra for our assumed Kzz of
+107 (from our best-fit VULCAN models). Therefore, we
+concluded that none of the currently available condensate species in virga had a quantifiable effect on our
+data.
+5. ATMOSPHERIC RETRIEVALS
+
+We performed Bayesian atmospheric retrievals (e.g.,
+N. Madhusudhan 2018) assuming both equilibrium and
+free chemistry to further interpret our spectra. This
+inverse-modeling approach allows us to explore a full
+range of models that may be consistent with our data,
+along with uncertainties on the retrieved model parameters. We first run a set of chemical equilibrium retrievals, which we summarize in §5.1.4. Then, we perform an extensive set of exploratory retrievals on our
+Eureka1 binned co-added reductions. The purpose of
+the exploratory retrievals is to get a general sense of
+what chemistry and atmospheric models work best for
+our data. We summarize these exploratory retrievals
+in §5.2.1 - §5.2.3. Finally, informed by our results from
+our exploratory retrievals, we choose a canonical suite of
+models that is broadly representative of our exploratory
+results. We also physically inform our final chemistry
+using our forward models and run this canonical suite
+of models on our final visit-by-visit native resolution reductions (Eureka1) in order to avoid any potential biases from binning down our data. We use these independent visit-by-visit fits to choose our final model (see
+§5.2.4-§5.3). Finally, we run the final model with another retrieval suite to test the robustness of our results
+(§5.3.1), and also run it on the binned co-added data in
+order to coalesce our results and report a single value
+(§5.3.2). We verify that the general conclusions are not
+impacted by the choice of data reduction, and report
+to the reader our results for both our native resolution
+visit-by-visit fits and our binned co-added fits. Our final
+retrieval results are summarized in §5.3.2.
+5.1. Chemical Equilibrium Retrievals
+We first explored bulk atmospheric properties for
+HATS-6 b using chemical equilibrium retrievals with
+three different retrieval suites: PLATON, POSEIDON, and
+TauREx, which are described in the following subsections. For all chemical equilibrium retrievals, an isothermal temperature-pressure profile was adopted. All
+chemical equilibrium fits were run on the binned coadded data. We did not include the effects of ions or con-
+
+densation equilibrium in any of our equilibrium chemistry calculations. The results for chemical equilibrium
+retrievals are summarized in §5.1.4.
+5.1.1. Chemical Equilibrium with PLATON
+We explored chemical equilibrium models with the retrieval suite PLanetary Atmospheric Tool for Observer
+Noobs (PLATON v6.1; M. Zhang et al. 2019; M. Zhang
+et al. 2020; M. Zhang et al. 2025). This version of
+PLATON uses FastChem (J. W. Stock et al. 2018) to calculate the chemical equilibrium abundances between a
+pre-set grid of −2 ≤ log [M/H] ≤ 3 and 0.01 ≤ C/O ≤
+2. The PLATON prescription uses a cross-section opacity database with a resolution of R ∼ 20,000, and we
+adopted the default list of chemical species for chemical
+equilibrium calculations. We also fit for an error multiplier (a constant by which all errors are multiplied) to
+test whether the inclusion of an error multiplier significantly improves our fits and find that our results are
+not improved or affected by the inclusion of this error
+multiplier. The temperature-pressure profile was modeled with 13 atmospheric levels that covered pressures
+of 10−9 − 103 bar, and we adopted a reference pressure
+of 1 bar. We sampled the parameter space using the
+importance nested sampling algorithm, MultiNest (F.
+Feroz et al. 2009), through the PyMultiNest interface (J.
+Buchner et al. 2014; J. Buchner 2016) with N = 1000
+live points and a convergence criterion of ∆ ln Z = 0.5.
+5.1.2. Chemical Equilibrium with POSEIDON
+We also explored chemical equilibrium models with
+POSEIDON (R. J. MacDonald & N. Madhusudhan 2017;
+R. J. MacDonald 2023). POSEIDON also uses FastChem
+for the calculation of the equilibrium chemistry abundances in a grid that spans a pre-set range of −1 ≤
+log [M/H] ≤ 4 and 0.2 ≤ C/O ≤ 2. We adopted a crosssectional opacity resolution of R ∼ 20,000 for the radiative transfer calculations and included all species in the
+FastChem grid available for chemical equilibrium calculations in the POSEIDON code suite. The temperaturepressure profile was modeled with 42 atmospheric levels that covered pressures of 10−6 − 102 bar, and we
+adopted a reference pressure of 1 bar. We performed
+the retrievals on the co-added binned spectrum using
+PyMultiNest with N = 1000 live points and a convergence criterion of ∆ ln Z = 1.
+5.1.3. Chemical Equilibrium with TauREx
+We also performed chemical equilibrium retrievals
+with the package Tau Retrieval for Exoplanets (TauREx
+v3.2.4; A. F. Al-Refaie et al. 2021, 2022). We used the
+GGChem (Gleich-Gewichts-Chemie; P. Woitke et al. 2018)
+
+14
+plugin8 (A. F. Al-Refaie et al. 2022) for the calculations of the chemical equilibrium abundances, assuming
+a solar chemical abundance, an isothermal profile, and a
+clear or cloudy atmosphere. The inclusion of GGChem allowed us to probe wider priors for metallicity and C/O
+than we did for the other retrieval suites, which were
+restricted to pre-computed grids. We included all available species containing the elements H, He, C, N, O, P,
+S for the calculations provided by TauREx (Q. Changeat
+et al. 2025) or available on ExoMol (K. L. Chubb et al.
+2021). The temperature-pressure profile was modeled
+with 300 atmospheric levels that covered pressures of
+10−7 − 103 bar, and the reference pressure was 1000
+bar. The fits to the co-added spectrum used log-uniform
+priors of LU (−10, 5) for both log[M/H] and log[C/O].
+We sampled the opacities at a spectral resolution of R
+≳ 15, 000 for radiative transfer calculations. We sampled the posteriors using MultiNest with N = 1000 live
+points and a convergence criterion of ∆ ln Z = 1.
+5.1.4. Chemical Equilibrium Retrieval Results
+Figure 5 displays our chemical equilibrium best-fit
+models for the co-added Eureka1 spectrum and Figure 6 shows the corresponding posteriors. The chemical equilibrium retrievals show a worse chi-squared than
+our forward models. These retrievals also trended towards subsolar atmospheric metallicity (log[M/H] < -1),
+and near-solar Carbon-to-Oxygen ratios (C/O ∼ 0.20.4). Despite good agreement between the models of
+different retrieval suites, the chemical equilibrium retrievals highlighted a persistent artifact that permeated
+the retrieval analysis of this target: a consistently low
+retrieved temperature. Although the equilibrium temperature of HATS-6 b is expected to be 710 − 740 K
+from photometric analysis, which assumes efficient heat
+transport and a zero bond albedo, the retrieved temperatures ranged from 300–450 K for all equilibrium chemistry retrievals, which is not a negligible difference (R. J.
+MacDonald et al. 2020, i.e.,). If we still assume efficient
+and uniform heat redistribution, these retrieved temperatures would yield a bond albedo close to that of
+Venus (> 0.7), which would point toward the presence
+of clouds and hazes in the atmosphere of HATS-6 b. The
+best fitting chemical equilibrium model (χ2ν = 2.18) also
+pointed towards the need for clouds and hazes to better
+explain the data. In order to test if our results were a
+product of inefficient sampling we also used POSEIDON
+to run a chemical equilibrium retrieval with a more informed Gaussian prior around the expected 700 K Teq
+for the clear atmosphere fit. This exercise yielded both a
+8 https://github.com/ucl-exoplanets/GGchem
+
+high metallicity (log[M/H] ∼ 2.6) and a high Carbon-toOxygen ratio (C/O ∼ 1.89) that was pushing on prior
+bounds, a stark contrast to our retrievals with uninformed uniform priors. We note that the model with a
+Gaussian prior on temperature also had a worse fit to
+the data (χ2ν = 2.48; ln Z = 2095.84) compared to the
+equivalent clear atmosphere uninformed prior fit (χ2ν =
+2.27; ln Z = 2134.26).
+5.2. Free Chemistry Retrievals with POSEIDON
+The assumption of thermochemical equilibrium may
+bias the retrieved atmospheric parameters (e.g., A. F.
+Al-Refaie et al. 2022). To explore non-equilibrium conditions in the atmosphere of HATS-6 b, we performed
+a thorough set of exploratory retrievals for which we
+allowed individual chemical abundances to vary during inverse modeling. For this analysis we utilized
+POSEIDON. For all retrievals we adopted an isothermal
+temperature-pressure profile unless stated otherwise (i.e.
+the temperature-pressure profiles employed in §5.2.3).
+We performed our first iteration of retrievals on the
+binned coadded data in order to efficiently explore the
+parameter space and determine what physical prescriptions were most likely for our atmosphere. We also utilized this exploratory retrieval approach to test which
+parameters were driving certain results, such as the low
+retrieved Teq . With the information gleaned from these
+exploratory retrievals on the co-added binned data, we
+built a comprehensive set of canonical models (§5.3) that
+we run for our final analysis on our visit-by-visit reductions. We extract our conclusions from the visit-by-visit
+results, and check them against a final binned co-added
+reduction run in order to show which conclusions are
+robust across visits.
+5.2.1. Co-added Full Chemistry Spectral Retrievals with
+POSEIDON
+
+We began our free chemistry retrieval analysis by assuming ‘full chemistry’ composition for our initial fits.
+The full chemistry models included opacities for the following species: H2 O (O. L. Polyansky et al. 2018a), CH4
+(S. N. Yurchenko et al. 2024), CO2 (S. N. Yurchenko
+et al. 2020a), CO (G. Li et al. 2015a), SO2 (D. S. Underwood et al. 2016), NH3 (P. A. Coles et al. 2019a),
+HCN (R. J. Barber et al. 2014), C2 H2 (K. L. Chubb
+et al. 2020), H2 S (A. A. A. Azzam et al. 2016a), PH3
+(C. Sousa-Silva et al. 2015), CS (G. Paulose et al.
+2015), CS2 , C2 H4 , and C2 H6 (all from: I. E. Gordon
+et al. 2022). They also included collision-induced absorption (CIA) from H2 –H2 , H2 –He, H2 –CH4 , CO2 –H2 ,
+CO2 –CO2 , and CO2 –CH4 (I. E. Gordon et al. 2022).
+Furthermore, we assumed a bulk H2 and He composition
+reflective of their cosmochemical abundances (NHe /NH2
+
+15
+
+Transit Depth (Rp /R ∗ )2
+
+3.40 1e 2
+3.35
+3.30
+3.25
+3.20
+
+1σ
+
+2σ
+
+3σ
+
+(O-C)/σ
+
+3.15
+6
+4
+2
+0
+2
+4
+6
+
+Eureka1
+2 = 2.52, log[M/H] = -0.93, C/O = 0.28, T = 314 K
+POSEIDON; χred
+2
+PLATON; χred = 2.49, log[M/H] = -1.84, C/O = 0.56, T = 413 K
+2 = 2.50, log[M/H] = -2.5, C/O = 0.49, T = 453 K
+TauREx; χred
+
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 5. The best-fit chemical equilibrium models to our co-added data performed with three different retrieval suites. For
+all chemical equilibrium fits, the models produced poor fits to several features on the spectrum, namely near 3 µm and between
+4 − 5 µm region. For the 4.3 micron region, the differences between features are due to a combination of differences in the
+retrieval framework (namely prior constraints) and chemical networks used (FastChem vs GGChem) for each retrieval suite.
+
+= 0.17) and kept this fixed. We allowed the logarithmic
+mixing ratio of each of the listed species to float freely
+within prior bounds [U(−14.00, −1.00)] while maintaining evenly mixed vertical gas abundances.
+Along with a clear atmosphere, we also adopted an
+identical chemical configuration while applying different
+permutations of the cloud and haze parameters to investigate their contributions to the retrieval fits. Clouds
+and hazes were modeled using the haze/cloud-deck parameterization in R. J. MacDonald & N. Madhusudhan
+(2017). We also model the Transit Light Source effect
+(TLS) (B. V. Rackham et al. 2018) by parameterizing the stellar contamination component with synthetic
+stellar spectra using a spot coverage fraction and spot
+temperature using PHOENIX synthetic spectra (T.-O.
+Husser et al. 2013), generated using the pyMSG9 software package (v1.3; R. Townsend & A. Lopez 2023), to
+model the dilution effects on the spectra. We included a
+‘patchy cloud’ fit which also allowed more flexibility than
+a simple gray cloud-deck. For all exploratory retrievals,
+we adopt 1000 live points (N), an opacity resolution of
+R ∼ 20000, and a convergence criterion of ∆ ln Z = 1.0.
+The posteriors and results for all POSEIDON retrievals,
+
+along with the Eureka1 spectra, are available on Zenodo (G. Guzman Caloca & C. Cañas 2026).10
+The results of our initial exploratory free chemistry
+retrievals on the co-added spectra presented the same
+persistent artifact as our chemical equilibrium retrievals
+(see Appendix F): a significantly lower retrieved Teq .
+On average, our fits had Teq = 300 − 400 K retrieved
+temperatures. We also found robust constraints on H2 O,
+CH4 , and NH3 , and the average retrieved mixing ratios
+for these species are consistent with what was predicted
+from our VULCAN forward models. In addition, we retrieved an unusually high abundance of more complex
+aliphatic hydrocarbons, especially ethene (C2 H4 ). For
+some configurations, ethene was retrieved at abundances
+higher than methane. Methane is the simplest aliphatic
+hydrocarbon and is predicted to be the dominant hydrocarbon and much more abundant in a Teq ∼ 700 K
+atmosphere than other hydrocarbons, like C2 H4 . Furthermore, comparing against our VULCAN best-fit abundances, the abundances retrieved for these aliphatic
+hydrocarbons were unexpectedly high even when taking into account photochemical disequilibrium processes
+(see Figure 7). This begged the questions: what was the
+driver of our retrieved low Teq in our free chemistry fits,
+
+9 https://github.com/rhdtownsend/msg
+10 https://doi.org/10.5281/zenodo.21500595
+
+16
+.00
+Radius (RJ ) = 0.98+0
+−0.00
+
+TauREx
+PLATON
+POSEIDON
+
+40
+
+0
+
+80
+
+0
+
+12
+
+Teq (K)
+
+1
+00 600
+
+.07
+Teq (K) = 453.14+21
+−21.55
+
+log[M/H]
+1.5 0.0 1.5
+
+.14
+log[M/H] = −2.50 +0
+−0.15
+
+Radius (RJ )
+
+Teq (K)
+
+log[M/H]
+
+1.6
+
+1.2
+
+0.8
+
+0.4
+
+1.5
+
+0.0
+
+1.5
+
+00
+
+16
+
+00
+
+0
+
+12
+
+80
+
+0
+40
+
+00
+
+92
+
+1.0
+
+0.9
+
+84
+
+0.9
+
+0.9
+
+76
+
+0.4 0.8 1.2 1.6
+
+C/O
+
+.22
+C/O = 0.49 +0
+−0.15
+
+C/O
+
+Figure 6. The retrieved posteriors for our clear-atmosphere chemical equilibrium retrievals with three different retrieval suites.
+The captions at the top and the vertical dashed lines reflect the 16th, 50th, and 84th percentiles from the TauREx retrievals.
+By default, TauREx reports the planetary radius at the bottom of the atmosphere (103 bar) while POSEIDON and PLATON report
+the radius at 1 bar, which is why the distributions do not overlap. The corresponding best-fit models are shown in Figure 5.
+
+even when considering clouds and hazes, and why were
+we retrieving such high abundances of complex aliphatic
+hydrocarbons compared to model predictions?
+5.2.2. Wavelength Cutoff Tests and Species Contributions
+with POSEIDON
+
+As a means to pinpoint what part of our spectra might
+be driving the temperature down and identify where the
+strongest C2 H4 feature was, we also ran a retrieval wavelength cutoff test (see C. I. Cañas et al. 2026). In these
+tests, we fit small segments of the spectra in order to
+isolate which wavelength regions are responsible for various effects in our retrieved results. We ran these tests
+
+on a clear atmosphere, full chemistry model. From these
+tests, we concluded that our retrievals were anchoring
+onto a feature in the data redward of 2.5 µm and a further look into the chemical contributions of our best-fit
+models confirmed that there was a significant absorption
+feature between 3 − 3.5 µm that was best fit by C2 H4 .
+Due to the proximity with the methane absorption feature at ∼ 3.0−3.5 µm, we also performed a retrieval only
+for H2 O and CH4 to investigate whether higher abundances of CH4 in the absence of C2 H4 could also explain
+the feature around 3 − 3.3 µm. The result still trended
+to a lower temperature (Teq =350 K) and displayed a
+worse fit (χ2ν = 2.45) than the run including C2 H4 (χ2ν
+
+17
+
+10 6
+
+[M/H]=-1.00
+C/O=0.25
+Tint =50
+rst =0.25
+log Kzz =7
+T 1σ retrieved
+
+10 5
+10 4
+
+Pressure (bars)
+
+10 3
+10 2
+10 1
+100
+101
+102
+
+Temperature (K)
+
+00
+
+10 10
+
+14
+
+00
+
+12
+
+0
+
+00
+10
+
+80
+
+0
+60
+
+40
+
+0
+
+103
+
+CH 4
+CS
+CS 2
+H2 O
+H2 S
+
+10 9
+
+HCN
+NH 3
+S2
+C2 H4
+HCN
+
+CO 2
+
+10 8
+
+10 7
+
+H2 O 1σ retrieved
+CH4 1σ retrieved
+NH3 1σ retrieved
+Pressures Probed
+
+10 6
+
+Volume Mixing Ratios
+
+10 5
+
+10 4
+
+Figure 7. Our best-fit VULCAN chemical profiles. We highlight the 1σ retrieved planetary temperature and abundances from
+our final retrieval model with POSEIDON (M2.5; see Table 6) for our best-constrained species (H2 O, CH4 , and NH3 ) and show
+the abundances for these species as solid lines. For ease of comparison against forward model expectations from VULCAN, we
+also highlight the abundance profiles of C2 H4 and HCN as solid lines. These species were part of follow-up retrieval tests that
++0.34
+yielded tentative VMRs of: log C2 H4 = −6.20+0.49
+−2.09 and log HCN = −5.71−0.39 (see §6.2).
+
+= 1.97), with difficulty matching the region around 3
+µm. We concluded that the methane contribution retrieved in our simple chemistry run was not sufficient to
+explain the data between 3.0 − 3.3 µm, and we discuss
+this further in §6.2.
+5.2.3. Testing Different Temperature Priors with POSEIDON
+retrievals
+
+Another approach we took was to adjust our priors on
+the temperature in several ways: (i) an informative uniform prior centered at 713 K (± 100 K); χ2ν = 3.01 and
+ln Z = 770, (ii) a Gaussian prior (σ ± 100 K) around
+713 K; χ2ν = 3.06 and ln Z = 768, (iii) a fixed temperature retrieval; χ2ν = 3.09 and ln Z = 768, (iv) fitting for
+a Guillot (T. Guillot 2010) temperature-pressure (T-P)
+profile; χ2ν = 1.94 and ln Z = 822, and (v) fitting for a
+Madhusudhan & Seager (N. Madhusudhan & S. Seager
+2009) T-P profile; χ2ν = 2.07 and ln Z = 821. We ran
+these tests assuming a clear atmosphere with full chemistry. Finally, we ran both a Guillot T-P profile with a
+gray cloud deck; χ2ν = 1.98 and ln Z = 823, and a Madhusudhan & Seager T-P profile with a gray cloud deck
+as well; χ2ν = 2.04 and ln Z = 822.
+
+All of these tests resulted in worse fits to the
+data compared to our original isothermal run, except
+for the cloudy Guillot and Madhusudhan & Seager
+temperature-pressure profile tests, which yielded slightly
+better evidences (ln B1,2 ≃ 1.2−1.4) when comparing to
+the original fit. Yet, the abundances derived were indistinguishable from the original isothermal fit. This was
+because the best-fit T-P profiles were mostly isothermal
+in the regions of the atmosphere probed by our transmission spectra (Appendix G and Appendix H). In the end
+these more complex T-P profile fits yielded only a very
+slight statistical preference that we attribute to more
+flexibility in the model, but the physical insight gleaned
+from the best-fit models was indistinguishable from our
+isothermal fits, and we therefore decide to continue with
+our isothermal model.
+In the case of the other informative prior tests, they
+produced inconsistent and nonphysical results. This included CO and C2 H4 mixing ratios corresponding to 1%
+of the atmosphere as well as the planet radius hitting our
+higher prior bounds (Rp,ref ∼ 1.15). From these tests,
+we concluded that more informed priors on temperature
+or a more flexible thermal profile did not resolve any
+
+18
+degeneracies and instead exacerbated other limitations
+in the retrievals.
+
+visit, is summarized in Table 4. For verification of our
+final model fits, we utilized TauREx.
+
+5.2.4. Visit-by-visit retrievals with POSEIDON
+Our analysis first focused on the Eureka1 binned
+co-added spectra under the assumption the planet atmosphere was stable over the two visits, but while coadding our spectra allowed us to run a plethora of retrieval tests to gain a general understanding of our data,
+we also noted that there was unique structure within
+each visit. Some of this differing structure was especially present around the contentious 3 µm region that
+we identified during our chemical contribution analysis. Therefore, we performed visit-by-visit retrievals on
+each individual pixel-level resolution visit for our final
+retrievals, in order to allow comparison across visits. For
+full chemistry clear atmosphere fits, the difference across
+visits was not significantly notable. For retrievals including other physical parameters (i.e. clouds), we did notice
+significant visit-by-visit variations in the retrieved values for those parametric properties. We therefore proceeded with a visit-by-visit approach for our final set of
+retrievals.
+5.3. Canonical Model Suite Selection
+For our final canonical retrieval suite, we adopted
+N = 1000 live points, an opacity grid resolution of R
+∼ 60,000, and a convergence criterion ∆ ln Z = 1. In
+order to test the detection robustness of the chemical
+species that were physically informed by our VULCAN
+models, we also restricted the chemical species to the
+species identified as the most abundant within the pressures probed (see Figure 7) by using a VMR cutoff of
+10−7 (H2 O, CH4 , CO2 , CO, N2 , NH3 , CS2 , S, S2 , NS,
+CS2 , CS, and H2 S). We further restricted the chemical
+species in our final retrievals to those with available line
+lists in HITRAN (I. E. Gordon et al. 2022) and ExoMol
+(K. L. Chubb et al. 2021) for application in retrieval
+suites at our disposal. These models, which we refer to
+as “Sans Chemistry”, consisted of the following species:
+H2 O, CH4 , CO2 , CO, NH3 , CS, CS2 , and H2 S. CS2 was
+not only present in our forward models, but has also
+recently been observed in other giant planets (A. Triantafillides et al. 2026; F. Dai et al. 2026; M. Zhang
+et al. 2026).
+From our free chemistry retrievals with POSEIDON (see
+§5.2), we noticed that adding physical complexity to our
+atmosphere (in the form of clouds, haze, or TLS) generally improved the fits and brought our equilibrium temperature closer to what is expected. We therefore also
+adopt clouds, haze, and TLS as part of our canonical
+suite of models to test any evidence of these in the data.
+Our final retrieval suite, performed on each individual
+
+5.3.1. TauREx
+To ensure the robustness of the measured abundances
+and planet parameters from our canonical model, we
+also performed free-chemistry retrievals on the individual visits described in §5.2.4 using the retrieval code
+TauREx. We used publicly available molecular opacities11 (Q. Changeat 2025) compiled at a resolution of
+R = 50, 000 by Q. Changeat et al. (2025) following the
+procedures described in K. L. Chubb et al. (2021). We
+assumed an atmosphere composed mainly of hydrogen
+and helium with a solar He-to-H ratio (He/H2 =0.17)
+and trace molecular species. The retrievals included
+contributions from (i) the same species described in
+§5.3: H2 O (O. L. Polyansky et al. 2018b), CH4 (S. N.
+Yurchenko et al. 2017), CO2 (S. N. Yurchenko et al.
+2020b), CO (G. Li et al. 2015b), NH3 (A. R. Al Derzi
+et al. 2015; P. A. Coles et al. 2019b), H2 S (A. A. A.
+Azzam et al. 2016b; K. L. Chubb et al. 2021), CS (G.
+Paulose et al. 2015), and CS2 , (ii) Rayleigh scattering, and (iii) collision-induced absorption for H2 – CH4 ,
+H2 – H2 , H2 – He, CO2 – CO2 , CO2 – CH4 , and CO2 – H2
+pairs from HITRAN2024 (J. Terragni et al. 2025). We
+generated absorption cross-sections for CS2 at R =
+50, 000 with the PyRaT Bay12 package (Python Radiative Transfer in a Bayesian framework; P. E. Cubillos
+& J. Blecic 2021), assuming a hydrogen-helium dominated atmosphere (85% H2 and 15% He) and using the
+line-by-line transitions from all isotopologues and the
+relevant total internal partition sums (R. R. Gamache
+et al. 2025) available in HITRAN2024 (I. E. Gordon
+et al. 2026). The temperature-pressure profile was assumed to be isothermal and was modeled with 300 atmospheric levels that covered pressures of 10−7 − 103
+bar. We adopted the same priors as the POSEIDON retrievals where possible (e.g., planet and stellar parameters, molecular abundances). To replicate the effects of
+the R. J. MacDonald & N. Madhusudhan (2017) aerosol
+model, we included an opaque cloud deck along with a
+parameterized form of Mie scattering for small particles
+(fixed radii of 0.1 µm) following the formalism of J.-M.
+Lee et al. (2013). We performed the parameter estimation using the importance nested sampling algorithm
+MultiNest with an evidence tolerance of ∆ ln Z = 1 and
+N = 5000 live points.
+11 https://doi.org/10.5281/zenodo.15495830
+12 https://github.com/pcubillos/pyratbay
+
+19
+Table 4. POSEIDON Final Retrieval Model Suite
+Model Name
+M1: Full Chemistry
+M2.1: Sans Chemistry
+M2.2: Clouds
+M2.3: Haze
+M2.4: Clouds+TLS
+M2.5: Clouds+Haze
+
+Chemistry
+
+Bulk Properties
+
+H2 O, CH4 , CO2 , CO, SO2 , NH3 ,
+HCN, C2 H2 , C2 H4 , C2 H6 , H2 S, PH3 , CS, CS2
+H2 O, CH4 , CO2 , CO, NH3 , H2 S,
+CS, CS2
+H2 O, CH4 , CO2 , CO, NH3 , H2 S
+CS, CS2
+H2 O, CH4 , CO2 , CO, NH3 , H2 S
+CS, CS2
+H2 O, CH4 , CO2 , CO, NH3 , H2 S
+CS, CS2
+H2 O, CH4 , CO2 , CO, NH3 , H2 S
+CS, CS2
+
+Live Points
+Evolution Tolerance
+Opacity Database Resolution
+
+Clear Atmosphere
+Clear Atmosphere
+MacMad17 Gray Cloud Deck
+Parametric Rayleigh Scattering
+MacMad17 Gray Cloud Deck
+TLS prescription
+MacMad17 Gray Cloud Deck
+Parametric Rayleigh Scattering
+
+MultiNest Sampler Parameters
+1000
+1.0
+20000
+
+Note—MacMad17: R. J. MacDonald & N. Madhusudhan (2017). TLS prescription is described in §5.2.1
+
+5.3.2. Retrieval Results
+For our model selection criteria, we employed the metrics shown in Table 5. The models for the co-added
+spectra that yielded the highest statistical evidence were
+M2.4 (Clouds+TLS) and M2.5 (Clouds+Haze). Despite
+the higher statistical evidence of the TLS model (M2.4),
+we retrieve spot temperatures that are physically too
+low. Spot temperatures that are ∼ 1000 K less than
+the stellar photosphere temperature are not expected
+for M-dwarfs (M. Mori et al. 2025) nor from our derived
+spot temperatures from our white light curve spot modeling. We used the median spot flux ratio derived from
+the white light curves (see §3.4.2) along with PHOENIX
+spectra (T.-O. Husser et al. 2013) to derive spot temperatures of ∼ 3130 K for visit 1 and ∼ 3761 K for
+visit 2. Yet, we are retrieving spot temperatures of 2395
+K for visit 1 and 2679 K for visit 2. When comparing
+visit by visit results, model M2.4 (Clouds+TLS) had
+an unconstrained H2 O abundance for visit 1. We also
+compare models on a visit by visit basis and find
+that aside from H2 O in visit 1, the other chemical
+abundances do not change significantly depending on the model choice (Appendix I). In the end,
+we proceed with the most physically motivated model
+that also showed a high statistical evidence.
+We select the M2.5 model (Clouds+Haze) as our final
+model due to the following:
+(i) uniformity in the derived C/O and metallicity
+across visits, since we physically do not expect
+
+these to change significantly in nearly consecutive
+visits
+(ii) challenges retrieving physical posteriors for TLS,
+including an nonphysical temperature for the spots
+(M. Mori et al. 2025) that did not match our spot
+temperatures from our white light curve, and very
+low spot coverage fractions
+(iii) the high retrieved bond albedo (assuming efficient
+uniform heat redistribution) from our consistently
+lower retrieved Teq , which points to further evidence that clouds and hazes may be present in
+HATS-6 b. Previous GCM studies of this target
+also further point to an atmosphere dominated by
+aerosols (S. Kiefer et al. 2024b,b).
+We absolutely do not rule out the presence of TLS,
+but believe that in the case of HATS-6 b, clouds and
+hazes are just as physically motivated (see also §6.3) and
+produce more consistent visit-by-visit results. We also
+highlight the nonphysical spot parameters consistently
+retrieved for our TLS fits as a reason to not rely on our
+TLS fits, since statistical significance must be accompanied by a physically motivated result. Finally we stress
+that most of our final chemical abundances are not affected by our model selection (see Appendix I) and are
+within 1σ of each other for both M2.4 and M2.5, meaning our final conclusions do not change. We therefore
+proceed with adopting M2.5 (Clouds+Haze) as our final
+model. We also performed retrievals of our final model
+
+20
+on the co-added data in order to compare them with our
+retrieved abundances from our single-visit fits. These
+results are summarized in Table 6, and we find general
+agreement between our co-added fit and our visit-byvisit fits. We summarize our final retrieved model in
+Figure 8 and the retrieved abundances in Figure 9. In
+general, we find strong constraints on the abundances of
+H2 O, CH4 , and NH3 as well as a slightly lower Teq than
+expected. We also show the spectral contributions of
+each molecular species in our final model in Appendix J.
+
+Next, in order to explore whether differences in our
+data reduction were the culprit for the excess 3 µm feature and low retrieved Teq , we ran the final model fit
+on the following data reductions: (i) the ExoticJEDI
+reduction, and (i) the Eureka1 reduction. For both we
+used the co-added versions, where we binned the spectral light curves down to our wavelength grid before fitting them (See §3.3 and Appendix B). The wavelength
+grid used for our binned versions was calculated for 40
+nm bin widths between 0.6 and 5.3 µm, resulting in 120
+spectroscopic channels.
+We compared the results from our co-added ExoticJEDI and Eureka1 fit, and found general agreement
+between all fits. Despite some variation in goodness-offit criteria, in terms of retrieved parameter values there
+were minimal differences. The CO2 abundance did produce tighter posterior constraints specifically in our Eureka1 reduction. Yet, retrieved values for temperature,
+H2 O, CH4 , NH3 , were robustly similar across reductions.
+We summarize the reduction tests in Figure 10. We also
+show the spectral contributions of each molecular species
+in our final model in Appendix J. Ultimately, data reduction differences did not answer the question of why
+we consistently retrieved low Teq .
+We also ran our final model with another retrieval
+suite TauREx (§5.3.1) in order to test the robustness of
+our results across retrieval suites. Each code has a different treatment for cloud and haze properties which did
+not allow for direct implementation of the exact same
+model. For TauREx a parametrization of the code’s Mie
+scattering treatment was used to recreate a Rayleigh
+scattering slope as implemented in POSEIDON as well as
+a gray cloud deck. Furthermore, in the case of TauREx,
+a different reference pressure was used. Despite these
+differences in implementation, the general results are
+rather impervious to retrieval choices. Notably, all retrieved abundances are within 3σ of each other between
+all three retrieval codes. The differences between the
+
+retrieved abundances can likely be attributed to the differences in the retrieved haze parameters. The fact that
+we are retrieving a generally lower Teq is completely impervious to retrieval suite choice.
+5.3.3. Leave One Out Tests
+In order to test the robustness of our best-constrained
+species, we also performed a leave one out test of
+Bayesian retrievals with H2 O, CH4 , CO2 , and NH3 using
+the co-added Eureka1 data and our final model (M2.5).
+In these tests, we re-ran our final model with everything
+held constant except for the removal of a single molecule
+in order to determine the statistical significance of each
+molecule when fitting the model to the data. We then
+compare the Bayesian evidence of each model against
+the original model containing all molecules (our M2.5
+model) and derive an upper limit for the significance of
+each molecule. The results of this test are summarized
+in Table 7. For each molecule the ln B1,2 (with respect
+to our M2.5 model) was H2 O = 22.61, CH4 = 79.24,
+NH3 = 11.93, and CO2 = 4.24. Following the convention from D. P. Thorngren et al. (2026), we consider
+ln B1,2 ≥ 3.0 to be ’Minor Results’, ln B1,2 ≥ 5.9 to be
+’Detections’, and ln B1,2 ≥ 14.4 as ’Major Discoveries’.
+
+6. DISCUSSION
+
+6.1. A Low Retrieved Equilibrium Temperature
+In this paper, we perform an extensive comparison
+of both data reduction and retrieval choices for the atmosphere of HATS-6 b. In our initial free chemistry
+retrievals, we were retrieving Teq close to 300 K. By iterating through different retrieval tests and physically
+motivating a final set of chemical species using VULCAN, we were able to push our retrieved Teq closer to
+what was expected from photometric analysis. Based on
+our final canonical model (§5.3.2), we retrieved an atmospheric Teq of around 514+37
+−30 K which is still nearly 200
+K lower than expected from the initial characterization
+(J. D. Hartman et al. 2015) and follow-up observations
+of HATS-6 with SpeX (T. Gan et al. 2025). The lower
+Teq retrieved was persistent across data reductions, visits, and retrieval suite choices.
+HATS-6 b is not the only planet to present unexpected
+differences in retrieved Teq (e.g., A. Gressier et al. 2025).
+The Teq = 712 K measurement from J. D. Hartman et al.
+(2015) assumes a zero bond albedo with highly efficient
+heat transport. Keeping the latter assumption, the bond
+albedo for our retrieved Teq is AB = 0.71. This bond
+albedo is comparable to that of Venus (AB ∼ 0.75) in
+our own Solar System and higher than that of Jupiter
+
+21
+Table 5. Model selection
+Name
+Visit 1
+M1
+M2.1
+M2.2
+M2.3
+M2.4
+M2.5
+Visit 2
+M1
+M2.1
+M2.2
+M2.3
+M2.4
+M2.5
+
+Model Description
+
+χ2ν
+
+ln Z
+
+ln B2.1
+
+Significance
+
+log[C/O]
+
+log[M/H]
+
+Full Chemistry
+Sans Chemistry
+Clouds
+Haze
+Clouds + TLS
+Clouds + Haze
+
+1.39
+1.42
+1.41
+1.43
+1.3
+1.36
+
+2586.34
+2577.68
+2579.83
+2578.11
+2598.83
+2587.52
+
+···
+0.0
+2.15
+0.43
+21.15
+9.84
+
+···
+···
+2.6σ
+1.6σ
+6.8σ
+4.8σ
+
+0.63+0.50
+−0.42
+0.36+1.16
+−0.53
+0.34+1.35
+−0.60
+0.34+1.00
+−0.52
+1.73+0.78
+−0.66
+−0.12+0.41
+−0.31
+
+−2.04+0.35
+−0.31
+−2.60+0.23
+−0.20
+−2.89+0.32
+−0.41
+−2.59+0.22
+−0.20
+−1.76+0.78
+−0.63
+−2.31+0.29
+−0.27
+
+Full Chemistry
+Sans Chemistry
+Clouds
+Haze
+Clouds + TLS
+Clouds + Haze
+
+1.31
+1.33
+1.29
+1.34
+1.26
+1.26
+
+2590.96
+2585.09
+2592.48
+2585.5
+2597.95
+2595.19
+
+···
+0.0
+7.39
+0.41
+12.86
+10.1
+
+···
+···
+4.25σ
+1.59σ
+5.42σ
+4.87σ
+
+−0.25+0.34
+−0.31
+−0.52+0.30
+−0.28
+−0.79+0.23
+−0.21
+−0.53+0.30
+−0.26
+−0.37+0.38
+−0.30
+−0.69+0.23
+−0.20
+
+−1.73+0.31
+−0.28
+−2.03+0.28
+−0.26
+−2.24+0.36
+−0.36
+−2.04+0.28
+−0.25
+−1.69+0.39
+−0.33
+−1.83+0.36
+−0.34
+
+Note—The adopted model, M2.5 (see §5.3.2), is in bold. The final model was selected both based
+on statistical evidence as well as physical evidence such as uniformity in C/O and metallicity
+across visits and the unphysically low retrieved spot temperatures for the models containing
+TLS (M2.4 Clouds + TLS). Metallicity is calculated relative to solar. For reference, the Solar
+C/O in dex is log[C/O] = -0.25.
+
+3.40 ×10
+3.38
+
+Transit Depth (Rp /R ∗ )2
+
+3.36
+
+2
+
+HATS-6
+
+Retrieval Comparison
+
+3.34
+3.32
+3.30
+3.28
+3.26
+3.24
+3.22
+
+Visit 1 Fit
+Visit 2 Fit
+Coadded Data
+
+3.20
+0.6 0.8
+
+1
+
+1.5
+
+2
+
+T = 567 +66
+−53
+
+400
+
+T (K)
+
+600
+
+2.5
+
+3
+
+Wavelength ( m)
+
+.32
+log CH 4 = −5.45 +0
+−0.34
+
+8
+
+6
+4
+log CH 4 (VMR)
+
+4
+.30
+log NH 3 = −6.03 +0
+−0.33
+
+.38
+log H 2 O = −4.69 +0
+−0.37
+
+8
+
+6
+4
+log H 2 O (VMR)
+
+5
+
+8
+
+6
+4
+log NH 3 (VMR)
+
+Figure 8. Comparison of best-model fits per visit as well as posteriors for the most robustly detected species for our final
+POSEIDON model M2.5 (Clouds+Hazes). Note that the visit-by-visit retrievals were performed at pixel-level resolution (§3.5), but
+are plotted here against the co-added Eureka1 spectra for easier visualization. For reference, Figure 31 shows the individual
+spectral contribution of each molecular species to the final model shown above.
+
+22
+
+Table 6. Atmospheric retrieval priors and posteriors for the M2.5 model with
+clouds and haze using POSEDION. The abundances are the volume mixing ratios for
+each species.
+Parameters
+Rp, ref
+T
+log H2 O
+log CH4
+log NH3
+log CO2
+log CO
+log H2 S
+log CS2
+log CS
+log a
+γ
+log Pcloud
+log[C/O]
+log[M/H]
+log[C/H]
+log[O/H]
+log[S/H]
+log[N/H]
+χ2ν
+ln Z
+
+Priors
+
+Visit 1
+
+Visit 2
+
+Co-added
+
+U(0.85, 1.15)
+U(200.00, 1500.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−4, 8)
+U(−20, 2)
+U(−4, 1)
+···
+···
+···
+···
+···
+···
+···
+···
+
+1.032+0.001
+−0.001
+499+56
+−44
+−5.39+0.39
+−0.47
+−5.54+0.27
+−0.28
+−5.89+0.25
+−0.25
+−7.79+0.57
+−0.69
+−10.84+2.18
+−2.13
+−9.86+2.83
+−2.82
+−11.07+2.05
+−2.03
+−9.47+3.03
+−3.11
+0.34+0.58
+−0.50
+−3.49+1.23
+−1.47
+0.69+0.87
+−0.89
+−0.131+0.436
+−0.323
+−2.310+0.303
+−0.295
+−2.191+0.292
+−0.286
+−2.337+0.39
+−0.459
+
+1.029+0.001
+−0.002
+568+65
+−53
+−4.69+0.37
+−0.37
+−5.45+0.32
+−0.34
+−6.02+0.30
+−0.33
+−8.06+0.73
+−2.22
+−10.60+2.43
+−2.27
+−9.37+3.12
+−3.11
+−6.56+0.79
+−2.78
+−9.89+2.84
+−2.74
+−0.18+0.38
+−0.31
+−1.76+0.62
+−0.97
+0.51+0.99
+−1.11
+−0.690+0.233
+−0.205
+−1.834+0.356
+−0.337
+−2.048+0.338
+−0.323
+−1.635+0.374
+−0.369
+
+< 0.287
+−1.957+0.246
+−0.249
+1.36
+2587.52
+
+< 0.433
+−2.095+0.295
+−0.327
+1.26
+2595.19
+
+1.031+0.001
+−0.001
+514+35
+−27
+−4.88+0.25
+−0.24
+−5.38+0.18
+−0.19
+−6.03+0.18
+−0.19
+−7.59+0.41
+−0.44
+−9.92+2.81
+−2.78
+−10.11+2.68
+−2.56
+−7.14+0.73
+−3.33
+−9.41+2.98
+−3.13
+0.43+0.39
+−0.38
+−3.66+0.89
+−0.95
+0.75+0.85
+−0.88
+−0.460+0.199
+−0.169
+−1.990+0.219
+−0.209
+−2.013+0.196
+−0.192
+−1.826+0.246
+−0.242
+< 0.053
+−2.096+0.18
+−0.19
+1.73
+827.38
+
+Note—All chemical ratios are with respect to solar except C/O which is in native
+units. For reference, the Solar C/O in dex is log[C/O] = -0.25.
+
+23
+
+001
+R p, ref = 1.029 −+00..002
+001
+R p, ref = 1.032 −+00..001
+
+T
+4 6 7 9
+3 50 00 50 00
+
+T = 568 +65
+−53
+T = 499 +56
+−44
+
+Royalblue: Visit 2, sanschem, Clouds + Haze
+Maroon: Visit 1, sanschem, Clouds + Haze
+
+6
+
+log H 2 O
+5 4
+
+37
+log H 2 O = −4.69 −+00..37
+39
+log H 2 O = −5.39 −+00..47
+
+log CO 2
+log CH 4
+12 10 8 6 7.2 6.4 5.6 4.8
+
+.32
+log CH 4 = −5.45 +0
+−0.34
+.27
+log CH 4 = −5.54 +0
+−0.28
+
+73
+log CO 2 = −8.06 −+02..22
+57
+log CO 2 = −7.79 −+00..69
+
+log CO
+12 10 8 6
+
+.43
+log CO = −10.60 +2
+−2.27
+.18
+log CO = −10.84 +2
+−2.13
+
+log NH 3
+12 10 8 6
+
+.30
+log NH 3 = −6.02 +0
+−0.33
+25
+log NH 3 = −5.89 −+00..25
+
+log H 2 S
+12 10 7 5
+.5 .0 .5 .0
+
+12
+log H 2 S = −9.37 −+33..11
+.83
+log H 2 S = −9.86 +2
+−2.82
+
+log CS
+12 10 7 5
+.5 .0 .5 .0
+
+.84
+log CS = −9.89 +2
+−2.74
+.03
+log CS = −9.47 +3
+−3.11
+
+log CS 2
+12 10 7 5
+.5 .0 .5 .0
+
+79
+log CS 2 = −6.56 −+02..78
+05
+log CS 2 = −11.07 −+22..03
+
+log CH 4
+
+log CO
+
+log NH 3
+
+log H 2 S
+
+log CS
+
+12
+.5
+10
+.0
+7.5
+5.0
+2
+1
+0
+1
+
+log CO 2
+
+12
+.5
+10
+.0
+7.5
+5.0
+12
+.5
+10
+.0
+7.5
+5.0
+
+12
+10
+8
+6
+
+log H 2 O
+
+12
+10
+8
+6
+
+T
+
+12
+10
+8
+6
+
+R p, ref
+
+6
+5
+4
+7.23
+6.4
+5.6
+4.8
+
+1.0
+2
+1.0 6
+2
+1.0 9
+3
+1.0 2
+35
+45
+0
+60
+0
+75
+0
+90
+0
+
+2
+
+log P cloud
+1 0 1
+
+.989
+log P cloud = 0.515 +0
+−1.107
+.873
+log P cloud = 0.692 +0
+−0.893
+
+log CS 2
+
+log P cloud
+
+Figure 9. Visit-by-visit posteriors for our final M2.5 (cloud+haze) model for our POSEIDON retrievals done with our Eureka1
+reduction. All chemical abundances retrieved are within 1σ of each other, which was not the case for other models in our suite
+(i.e. cloud+TLS model M2.4).
+
+24
+
+3.40 ×10
+3.38
+
+HATS-6
+
+Retrieval Comparison
+
+Transit Depth (Rp /R ∗ )2
+
+3.36
+
+2
+
+3.34
+3.32
+3.30
+3.28
+3.26
+3.24
+
+Eureka Fit
+ExoTiC-JEDI Fit
+NIRSpec Eureka
+NIRSpec ExoTiC-JEDI
+
+3.22
+
+3.20
+0.6 0.8
+
+1
+
+1.5
+
+2
+
+500
+
+T (K)
+
+600
+
+3
+
+.22
+log CH 4 = −5.27 +0
+−0.23
+
+T = 480 +41
+−37
+
+400
+
+2.5
+
+700
+
+7
+
+4
+
+Wavelength ( m)
+
+6
+5
+log CH 4 (VMR)
+
+5
+
+.28
+log H 2 O = −4.55 +0
+−0.28
+
+4
+
+6
+
+5
+4
+log H 2 O (VMR)
+
+.22
+log NH 3 = −5.72 +0
+−0.24
+
+3
+
+7
+
+6
+5
+log NH 3 (VMR)
+
+4
+
+Figure 10. Retrieved abundance comparisons of our most robustly detected species for two different data reductions: Eureka1
+and ExoticJEDI. Our results for H2 O, CH4 , and NH3 as well as Teq are impervious to data reduction choices. These fits
+were performed with POSEIDON on the final selected model (M2.5) and the co-added data. For reference, Figure 31 shows the
+individual spectral contribution of each molecular species to the final model shown above.
+
+Table 7. Leave One Out Tests
+
+Molecule
+
+ln Z
+
+ln B1,2
+
+Significance
+
+M2.5: Clouds + Haze
+M2.5
+1.73 827.38
+H2 O
+2.21 804.77
+CH4
+3.36 748.14
+NH3
+1.98 815.45
+CO2
+1.83 823.14
+
+0.0
+22.61
+79.24
+11.93
+4.24
+
+···
+< 7.03σ
+< 12.80σ
+< 5.25σ
+< 3.38σ
+
+χ2ν
+
+Note—The reference model is described in §5.3.2.
+The ln B1,2 is calculated following T. Sellke et al.
+(2001) where model 1 is our M2.5 model with all
+molecules included. For reference, we follow the
+convention from D. P. Thorngren et al. (2026),
+and consider ln B1,2 ≥ 3.0 to be ’Minor Results’,
+ln B1,2 ≥ 5.9 to be ’Detections’, and ln B1,2 ≥
+14.4 as ’Major Discoveries’.
+
+25
+.00
+Radius = 1.03+0
+−0.00
+
+POSEIDON
+TauREx
+
+Teq
+
+6.0 5.5 5.0 4.5 400 480 560 640
+
+.12
+Teq = 498.76+56
+−44.39
+
+H2 O
+
+.39
+H2 O = −5.39+0
+−0.47
+
+CH4
+
+6.0 5.6 5.2 4.8
+
+.26
+CH4 = −5.54+0
+−0.29
+
+8
+9
+
+CO2
+
+7
+
+6
+
+.57
+CO2 = −7.79+0
+−0.68
+
+10
+12
+
+CO
+
+8
+
+6 10
+
+.15
+CO = −10.84+2
+−2.12
+
+NH3
+
+6.4 6.0 5.6 5.2
+
+.25
+NH3 = −5.89+0
+−0.25
+
+.03
+CS = −9.46+3
+−3.09
+
+.02
+CS2 = −11.06+2
+−2.02
+
+10
+
+Radius
+
+Teq
+
+H2 O
+
+CH4
+
+CO2
+
+CO
+
+NH3
+
+H2 S
+
+CS
+
+6
+
+8
+
+10
+
+12
+
+12
+10
+8
+6
+4
+12
+10
+8
+6
+4
+
+5.2
+
+5.6
+
+6.0
+
+6
+
+6.4
+
+8
+
+10
+
+12
+
+9
+8
+7
+6
+
+4.8
+10
+
+5.2
+
+5.6
+
+6.0
+
+4.5
+
+5.0
+
+5.5
+
+6.0
+
+1.0
+0
+1.0
+1
+1.0
+2
+1.0
+3
+1.0
+4
+40
+0
+48
+0
+56
+0
+64
+0
+
+12
+
+CS2
+
+8
+
+6
+
+CS
+
+12 10 8
+
+6
+
+4
+
+H2 S
+
+12 10 8
+
+6
+
+4
+
+.86
+H2 S = −9.90+2
+−2.77
+
+CS2
+
+Figure 11. Posteriors for our final M2.5 (cloud+haze model) on visit 1 by retrieval suite. The models show close agreement.
+The fact that we are retrieving a low Teq is completely impervious to retrieval suite choice.
+
+(AB ∼ 0.5; L. Li et al. 2018). The higher bond albedo
+of Jupiter and other gas giants in our Solar System is
+due to the presence of condensed molecules such as H2 O,
+CH4 , and NH3 (N. B. Cowan & E. Agol 2011), therefore
+a high albedo could be due to the presence of clouds
+and hazes in the atmosphere of HATS-6 b. This would
+be consistent with our results from retrievals which generally preferred a cloudy and hazy model over a clear
+atmosphere.
+Despite this, relating the planet’s bond albedo to any
+physical reflective properties in the atmosphere (i.e. so
+as to distinguish haze scattering from cloud presence)
+is a non-trivial matter that requires phase information
+from the planet (K. Heng et al. 2021, 2026). Previous
+statistical studies of Hot Jupiters typically favor bond
+
+albedo of < 0.35 (N. B. Cowan & E. Agol 2011; J. C.
+Schwartz & N. B. Cowan 2015; J. C. Schwartz et al.
+2017). Furthermore, bond albedo is sensitive to the host
+stellar type (e.g., M. S. Marley et al. 1999), making it
+possible that GEMS as a population has very different
+bond albedo than the Hot Jupiter population.
+Another explanation for such a significant difference
+in Teq is the potential presence of limb asymmetries
+(e.g., R. J. MacDonald et al. 2020; L. Welbanks & N.
+Madhusudhan 2022), since applying 1-D retrieval techniques to data with asymmetric terminators can cause
+deviations from expected bulk properties and inferred
+abundances. Given the recent findings for WASP-107 b
+(M. M. Murphy et al. 2024), we considered limb asymmetries in our analysis, but upon further study we found
+
+26
+.00
+Radius = 1.03+0
+−0.00
+
+POSEIDON
+TauREx
+
+Teq
+
+4.0 480 560 640 720 800
+
+.48
+Teq = 567.18+65
+−52.86
+
+4.0 6.4
+
+5.6
+
+H2 O
+
+4.8
+
+.37
+H2 O = −4.69+0
+−0.37
+
+6.4
+
+5.6
+
+CH4
+
+4.8
+
+.31
+CH4 = −5.45+0
+−0.34
+
+10
+12
+
+CO2
+
+8
+
+6
+
+.73
+CO2 = −8.07+0
+−2.20
+
+10
+12
+
+CO
+
+8
+
+6
+
+.39
+CO = −10.60+2
+−2.27
+
+NH3
+
+6.5 6.0 5.5 5.0
+
+.30
+NH3 = −6.03+0
+−0.33
+
+.85
+CS = −9.90+2
+−2.73
+
+.79
+CS2 = −6.56+0
+−2.79
+
++1
+
+Teq
+
+H2 O
+
+CH4
+
+CO2
+
+CO
+
+NH3
+
+12
+10
+8
+6
+4
+12
+10
+8
+6
+4
+12
+10
+8
+6
+4
+
+5.0
+
+5.5
+
+6.0
+
+6
+
+6.5
+
+8
+
+10
+
+6
+
+12
+
+8
+
+10
+
+12
+
+4.0
+
+4.8
+
+5.6
+
+6.4
+
+4.0
+
+4.8
+
+5.6
+
+35
+48
+0
+56
+0
+64
+0
+72
+0
+80
+0
+6.4
+
+20
+
+Radius
+
+0.0
+
+05
+0.0
+
+0.0
+
+CS2
+
+12 10 8
+
+6
+
+4
+
+CS
+
+12 10 8
+
+6
+
+4
+
+H2 S
+
+12 10 8
+
+6
+
+4
+
+.11
+H2 S = −9.38+3
+−3.10
+
+H2 S
+
+CS
+
+CS2
+
+Figure 12. Posteriors for our final M2.5 (cloud+haze) model on visit 2 by retrieval suite. The models show close agreement.
+The fact that we are retrieving a low Teq is completely impervious to retrieval suite choice.
+
+limited evidence in our data of any limb asymmetries
+(See §3). Although no strong evidence of limb asymmetries was present, there are possible degeneracies with
+limb darkening that may be muddling any signs of limb
+asymmetries. Better stellar models for M-dwarfs would
+allow us to break these degeneracies in the future and
+test the presence of limb asymmetries with more certainty.
+We also considered how in-transit spot crossings could
+be affecting our data, but we also found no chromatic evidence that these produced any differences in our transmission spectra (See §3). Regardless, we acknowledge
+that HATS-6 b is orbiting an M-dwarf and there could
+be nuanced stellar activity occurring that we were unable to model with our current capabilities. The M2.4
+
+Clouds+TLS fits had high statistical evidence (Table 5),
+and we do not rule out the possibility that there is stellar activity at play for this planet. Despite this caveat,
+our TLS fits still yielded similar retrieved temperatures
+(∼ 500 K) and chemical abundances to our other fits
+(see Appendix I).
+We believe that limitations in our understanding of
+M-dwarfs could potentially be driving some of these unexpected results. We are currently limited in our ability to untangle stellar effects in our spectra (i.e. spots,
+and limb darkening effects) from atmospheric signals
+(i.e. limb asymmetries). Therefore, more detailed modeling of M-dwarf activity could help constrain some of
+these effects for HATS-6 b. Our study highlights the
+importance of understanding the stellar environment of
+
+27
+exoplanetary systems, and the potential value of highsignal observations for breaking some of these degeneracies. We acknowledge that since this paper was written,
+NewEra stellar models (P. H. Hauschildt et al. 2025)
+have been released to the community, a potential step
+forward in improving constraints on the stellar environments of M-dwarf systems. Furthermore, the Pandora
+mission (T. Barclay et al. 2025) has launched with plans
+to constrain spot coverage fractions and the stellar environments of several systems, including M-dwarfs, to
+observe how the stellar environment affects our observations of exoplanetary atmospheres and how to mitigate
+these impacts in the infrared (E. V. Quintana et al. 2024;
+T. Barclay et al. 2025).
+6.2. An Excess Feature around 3 Microns
+When performing our initial exploratory retrievals,
+our full chemistry fits were displaying even lower Teq
+than our final informed chemistry fits. Through the
+wavelength cutoff tests (§5.2.2) we found that this phenomenon was driven entirely by an excess absorption
+feature around 3 microns that was not explained by the
+CH4 feature alone. This excess slope was consistently
+fitted by a C2 H4 feature inferred by the full chemistry
+models in all of our fits. Previous studies have also
+shown that JWST has the capability to detect these
+hydrocarbons (e.g., D. Gasman et al. 2022). Despite
+the strong constraint on C2 H4 , our physical modeling
+(even when accounting for chemical disequilibrium) did
+not predict the presence of C2 H4 or any aliphatic hydrocarbon in an atmosphere of ∼ 700 K (Figure 7). The
+excess slope remained consistent in our fits and because
+of this, we ran our final retrieval model with C2 H4 as a
+placeholder (see Figure 13). For our co-added run, we
+find a slight constraint on C2 H4 at VMR abundances
+2
+of log C2 H4 = −6.19+0.49
+−2.10 and a slightly lower χν value
+of 1.71 but also lower ln Z = 828.98 in comparison to
+our model without C2 H4 (χ2ν = 1.73; ln Z = 827.38),
+which does not point to a strong constrain on this feature in the coadded data, yet we note the evidence for
+this feature is more significant in visit 2 than visit 1. For
+visit 1, there is a slight preference for C2 H4 (ln Bref,C2 H4
+of 3.5) which corresponds to a maximum detection significance of 3σ, at a more tightly constrained VMR of
+log C2 H4 = −5.57+0.41
+−0.43 . For visit 2, there is a preference
+for C2 H4 (ln Bref,C2 H4 of 7.5) which corresponds to a
+maximum detection significance of 4.3σ, at a much less
+constrained VMR of log C2 H4 = −0.08+2.65
+−3.33 . Regardless, the abundances retrieved for C2 H4 for visit 1 are
+nearly similar to our retrieved CH4 abundances, which is
+not expected when the inferred source of hydrocarbons
+like C2 H4 is CH4 photolysis (e.g. C. V. Morley et al.
+
+2015; O. Venot et al. 2020; S.-M. Tsai et al. 2021). The
+retrieved median abundance for visit 2 is closer to what
+is expected based on our forward models.
+Due to the present degeneracies in the molecular features around the 3 µm space, we also performed our final
+retrieval model with HCN as a placeholder for this excess slope (see Figure 14). We find a constraint on HCN
+at VMR abundances of log HCN = −5.71+0.34
+−0.40 for our
+co-added fits and a lower χ2ν value of 1.64 in comparison
+to the reference model (χ2ν = 1.73) with an ln Bref,HCN
+of ∼ 4.9 corresponding to a maximum detection significance of 3.58σ. This suggests that the presence of HCN
+mitigated the discrepancy between the model and data
+around the 3 µm region as well, yet it introduced a new
+feature around 3.8–4.0 µm that worsened the fit in that
+region. Our retrieved abundance for HCN is consistent
+with the presence of HCN high up (P < 10−5 ; see Figure 7) in the atmosphere in our chemical disequilibrium
+models, yet the HCN abundance drops abruptly around
+the pressures best probed by our spectra (Appendix H).
+The excess slope around 3 µm being more pronounced
+in one visit over the other could be due to several effects:
+i) variability in the stellar environment, ii) variability in
+the atmosphere, iii) higher precision of the data in our
+first visit.
+Previous GCM studies of HATS-6 b (e.g., S. Kiefer
+et al. 2024b,a) have also shown a possible CH4 enhancement of ∼ 200 ppm in the evening terminator, which
+could point towards limb asymmetries being the culprit
+of this excess. Although these tests showcase possible
+explanations for the excess slope in the 3 µm region of
+our data, we are limited not only by the available chemistry of our standard opacity lists, but also by a degenerate wavelength region that hosts multiple hydrocarbon
+features (e.g., P. Niraula et al. 2025). In the end, we do
+not draw a conclusion on the presence of a feature in this
+region, but rather present to the reader the complexities
+that arise in understanding the chemistry of a warm Saturn around an M-dwarf with our current chemical and
+stellar models.
+This unexplained excess artifact in the data motivates
+further additional observations of HATS-6, especially in
+wavelength ranges where there are fewer degeneracies
+between features of hydrocarbon species. MIRI wavelength ranges have the capacity to disentangle different
+hydrocarbon features (D. Gasman et al. 2022) and offer more information regarding the possible presence of
+mineral clouds in the atmosphere of HATS-6 b (S. Kiefer
+et al. 2024b,a), making multi-wavelength observations of
+this target a worthwhile endeavor. Additionally, due to
+the degeneracies that arise between limb darkening and
+the possible presence of limb asymmetries, further stellar
+
+28
+modeling of M-dwarfs that allow us to draw upon more
+informed priors for our stellar modeling will be crucial in
+understanding the atmosphere of these GEMS moving
+forward.
+6.3. A low-metallicity and sub-solar C/O atmosphere
+with methane and ammonia
+Our final model (M2.5 Clouds+Haze) presents a lowmetallicity (log [M/H] = −1.99+0.2
+−0.2 ) and sub-solar C/O
+(log[C/O] = −0.46+0.2
+)
+atmosphere
+with the presence
+−0.2
+of clouds and haze. The metallicity and C/O values
+were derived from our best-fit free retrieval (M2.5) using the function volume_mixing_ratios2metallicity
+in petitRADTRANS (P. Mollière et al. 2019) and the coadded results. C/O is largely unconstrained for most of
+our retrievals which makes it difficult to compare results
+in C/O across models. In contrast, the low metallicity
+was persistent across all runs (see Table 5). Sub-solar
+C/O has been identified in other low-density Saturnmass targets such as WASP-39 b ( JWST Transiting Exoplanet Community Early Release Science Team et al.
+2023; E.-M. Ahrer et al. 2023), which could be due to
+chemical disequilibrium, or in the case of HATS-6 b, also
+a muting of the carbon features due to the presence of
+hazes or clouds. Our cloud and haze parametrization
+approaches were rather simple, mostly allowing the retrieval flexibility when fitting the data. Yet, the possibility of clouds and hydrocarbon hazes in the atmosphere
+of HATS-6 b is physically motivated by a low retrieved
+temperature, which points to a high albedo, as well as
+previous GCM studies of this target (S. Kiefer et al.
+2024b,a) that showcase the presence of complex mineral
+clouds.
+For our visit-by-visit fits, we find significantly different C/O ratios between visits. For all models except
+M2.5 (Clouds+Haze), we consistently find super-solar
+C/O for visit 1 and sub-solar C/O for visit 2. For model
+M2.5 we find C/O ratios that are 1σ away from each
+other, which is what further motivated our choice for
+this model over any others. Our other best-fit model
+M2.4 (Clouds+TLS) points to the presence of TLS effects on our spectra. If TLS is indeed the cause between the visit-by-visit differences, then the presence of
+TLS could be biasing the C/O ratio to be higher in our
+first visit. This is due to the modeled effects of spot
+inhomogeneities on the surface of our star affecting the
+reliable measurement of water abundance. We show a
+direct comparison of model M2.4 and model M2.5 abundances as well as detail priors and posteriors for model
+M2.4 (clouds + TLS) in Appendix I. Water is our most
+significantly abundant oxygen-bearing species that contributes to our derived C/O and any lack of constraint
+
+on its features due to TLS is directly correlated to deriving much higher C/O ratios.
+Therefore, several lines of evidence point to a possible sub-solar C/O for this planet, but we caution that
+the differences in these values by visit also motivates
+further follow-up, especially in the context of the possible presence of TLS. One way to explore these visitby-visit differences would be to perform multi-visit free
+retrievals. Stellar surfaces are prone to change, so fitting the TLS parameters independently per visit while
+jointly fitting the atmospheric abundances could be a
+way to glean more insight on the differences we are seeing in our visit-by-visit data. This also urges the need
+for tools that can reliably perform this kind of retrieval,
+as multi-visit observations of exoplanet atmospheres are
+becoming increasingly common in the era of JWST.
+When speaking of hazes, hydrocarbon aerosols are expected to dominate giant planet atmospheres with Teq
+< 950 K (P. Gao et al. 2020) due to the presence of
+CH4 as a reservoir species (J. J. Fortney et al. 2020).
+Studies have shown that CH4 photolysis could lead to
+the presence of hydrocarbons such as acetylene (C2 H2 )
+and ethene (C2 H4 ) in a planet’s atmosphere (e.g. O.
+Venot et al. 2015; K. Molaverdikhani et al. 2019). These
+molecules are important precursors for the presence of
+complex haze (C. V. Morley et al. 2015; O. Venot et al.
+2015; S.-M. Tsai et al. 2021). HATS-6 b sits in a parameter space where the presence of haze cannot be ruled
+out, and given the excess feature (§6.2) around 3 µm, the
+low retrieved Teq which points to a high bond albedo
+(§6.1), and the possibility of an active stellar environment, there is a chance that this planet may contain
+complex hydrocarbon haze.
+When testing for the effects of clouds in our spectra
+(see §4.3), we were limited by the assumption of spherical particulates and the available species in virga 1.0,
+as well as our NIRSpec wavelength range (0.6 − 5.3 µm.
+Yet, previous literature has also modeled the presence
+and formation of clouds in the atmosphere of HATS-6 b
+(S. Kiefer et al. 2024a,b) and have found that HATS-6 b
+lies in a parameter space that is amenable to the formation of more complex cloud species, for which effects are
+strongest in wavelengths > 8 µm. For warm Saturns,
+atmospheric temperatures are expected to be more uniform in comparison to their hot Jupiter counterparts
+(D. A. Christie et al. 2022; C. Helling et al. 2023), and
+due to their lower global temperatures, efficient horizontal heat transport is expected for these planets (T.
+Kataria et al. 2016; T. D. Komacek & A. P. Showman
+2016). These create amenable conditions for global homogeneous cloud coverage. GCM models (S. Kiefer et al.
+2024b) found observable differences between the morn-
+
+29
+3.40 ×10
+3.38
+
+Transit Depth (Rp /R ∗ )2
+
+3.36
+
+2
+
+HATS-6
+
+Retrieval Comparison
+
+3.34
+3.32
+3.30
+3.28
+3.26
+3.24
+3.22
+3.20
+0.6
+
+C 2 H 4 χν2 = 1.71
+
+2.4σ Significance
+No C2 H4 χν2 = 1.73
+NIRSpec
+
+1
+
+2
+
+3
+
+T = 486 +36
+−34
+
+400
+
+T (K)
+
+4
+
+Wavelength ( m)
+
+5
+
+.19
+log CH 4 = −5.39 +0
+−0.19
+
+600
+
+8
+
+7
+
+6
+5
+log CH 4 (VMR)
+
+.49
+log C 2 H 4 = −6.20 +0
+−2.09
+
+4
+
+8
+
+6
+log C 2 H 4 (VMR)
+
+4
+
+Figure 13. Comparisons between models with and without C2 H4 , and the resulting retrieved values for methane and Teq for
+the Eureka1 reductions. The significance noted is derived from the Bayesian evidence of each model. The presence of C2 H4
+drives the Teq further down from the expected Teq . We find a slight constraint on C2 H4 at VMR abundances of ∼ 10−6.20 and
+a slightly lower χ2ν value of 1.71 in comparison to our model without C2 H4 (χ2ν = 1.73). We note the evidence for this feature
+is more significant in visit 2 than visit 1. For reference, Figure 32 shows the individual spectral contribution of C2 H4 to the
+model shown above, and the arrow in the plot above highlights the region of strongest contribution from C2 H4 .
+
+ing and evening terminators for cloud deck height, CH4 ,
+and H2 O features on the order of 100–200 ppm. They
+found evidence for a cloud-driven temperature inversion
+at pressures lower than 103 bars, around the same pressure floor that our transmission spectrum stops probing.
+This kind of temperature inversion has been predicted
+for atmospheres with extended cloud-decks or photochemical haze (K. Heng et al. 2012; C. V. Morley et al.
+2012; M. E. Steinrueck et al. 2023). Observing such
+a temperature inversion, especially if its cloud-deck induced, is beyond the constraints provided by transmission spectroscopy. Yet, S. Kiefer et al. (2024b) mention
+that the presence of a visible CH4 feature in the transmission spectra of HATS-6 b could indicate that there
+is strong vertical mixing and upwelling of CH4 in the
+atmosphere. The GCM study by S. Kiefer et al. (2024a)
+ultimately presents HATS-6 b as a mostly cloudy atmosphere, with a temperature inversion ‘anti-greenhouse’
+effect that causes lower temperatures in the deeper parts
+of the atmosphere, and a possibly observable limb asymmetry of the CH4 feature around 3µm. We note that
+this limb asymmetry could be a potential explanation
+for our excess feature (§6.2). In order to verify this, improved stellar models will be needed in order to break
+degeneracies between stellar effects (i.e. limb darkening)
+
+and differences in the transmission spectra arising due
+to limb asymmetries.
+We ultimately placed reliable constraints for four gas
+species in the atmosphere of HATS-6 b: H2 O at a VMR
+of log H2 O = −4.88+0.25
+−0.24 and ln B1,2 =22.61; CH4 at a
+VMR of log CH4 = −5.38+0.18
+−0.19 and ln B1,2 =79.24; NH3
+at a VMR of log NH3 = −6.03+0.18
+−0.19 and ln B1,2 =11.93;
+and CO2 at a VMR of log CO2 = −7.59+0.41
+−0.44 and
+ln B1,2 =4.24. Following the convention from D. P.
+Thorngren et al. (2026), we consider ln B1,2 ≥ 3.0 to
+be ’Minor Results’, ln B1,2 ≥ 5.9 to be ’Detections’, and
+ln B1,2 ≥ 14.4 as ’Major Discoveries’. Model comparison
+metrics for these tests are summarized in Table 7.
+6.4. Bulk Properties of HATS-6
+We aimed to constrain the bulk properties of HATS6b using interior and thermal evolution models. Here,
+we used the open-source code GASTLI (L. Acuña et al.
+2024), which calculates adiabatic, one-dimensional hydrostatic models at a given intrinsic temperature. The
+thermal evolution is then constructed from the static
+models by integrating the luminosity equation, connecting the intrinsic temperature to the planetary age.
+The common approach to constrain planetary bulk
+compositions employs thermal evolution models in conjunction with measured values of planetary mass, ra-
+
+30
+3.40 ×10
+3.38
+
+Transit Depth (Rp /R ∗ )2
+
+3.36
+
+2
+
+HATS-6
+
+Retrieval Comparison
+
+3.34
+3.32
+3.30
+3.28
+3.26
+3.24
+3.22
+3.20
+0.6
+
+HCN χν2 = 1.64
+3.6σ Significance
+No HCN χν2 = 1.73
+NIRSpec
+
+1
+
+2
+
+3
+
+T = 505 +38
+−29
+
+400
+
+T (K)
+
+4
+
+Wavelength ( m)
+.19
+log CH 4 = −5.38 +0
+−0.20
+
+600
+
+8
+
+7
+
+5
+.34
+log HCN = −5.71 +0
+−0.39
+
+6
+5
+log CH 4 (VMR)
+
+4
+
+7
+
+6
+5
+log HCN (VMR)
+
+4
+
+Figure 14. Comparisons between models with and without HCN and the resulting retrieved values for methane and Teq for
+the Eureka1 reductions. The maximum significance noted is derived from the Bayesian evidence of each model. HCN provides
+some amelioration to the discrepancy around the 3 µm region, yet introduces a new feature around 3.8–4.0 µm. Our retrieved
+abundance for HCN is consistent with the presence of HCN high up in the atmosphere in our chemical disequilibrium models
+Figure 7, yet the expected HCN abundance drops abruptly around the pressures best probed by our spectra (Appendix H). For
+reference, Figure 33 shows the individual spectral contribution of HCN to the model shown above, and the arrow highlights the
+region where HCN contributes an excess feature near 4 µm.
+
+13 This is a good estimate for the upper bound as long as there are
+
+no inverted heavy-element gradients in the envelope. A hypothetical heavy-element rich atmosphere sitting on top of a pure
+hydrogen-helium envelope would slow down the cooling due to
+the increased opacity in the atmosphere.
+
+350
+Rp (RJ)
+Tint (K)
+
+1.15
+1.10
+
+300
+250
+
+HATS-6b
+
+1.05
+
+200
+150
+
+1.00
+
+100
+
+0.95
+0.90
+
+Intrinsic temperature (K)
+
+1.20
+
+Radius (RJ)
+
+dius and age (e.g., T. Guillot 2008; D. P. Thorngren
+et al. 2016). However, this method is challenging if the
+planetary radius is larger than what is predicted from
+standard evolution models for a pure hydrogen-helium
+composition.
+To demonstrate this is the case for HATS-6b, we calculated the cooling of the planet using its measured
+mass, zero-albedo equilibrium temperature, and assumed a pure hydrogen-helium composition and no central heavy-element core. This yielded an upper bound
+for the predicted radius from cooling curves 13 . The
+results for the planetary radius and intrinsic temperature together with the observational constraints on the
+planetary radius and age are shown in Fig. 15. For the
+system age, we intentionally assume a large range from
+1 to 10 Gyr to account for the likely large age uncertainty of previous estimates. Adopting the system age
+from J. D. Hartman et al. (2015) of 8.1 ± 4.3 Gyr would
+strengthen our conclusion. Matching the observed ra-
+
+50
+0
+
+2
+
+4
+
+6
+
+Age (Gyr)
+
+8
+
+10
+
+Figure 15. Radius (solid mauve line) and intrinsic temperature evolution (dashed dark green line) and the observed
+planet radius with ±1σ uncertainties (blue box). The cooling curve was calculated assuming a pure hydrogen-helium
+composition in proto-solar ratios without heavy elements.
+This demonstrates that HATS-6b is inflated beyond what
+standard cooling models predict. Explaining its observed radius requires an additional energy source.
+
+dius within 1σ is not possible even for ages at about
+1 Gyr. This suggests that the planet is inflated, and
+that it likely has an additional energy source that is not
+accounted for in standard thermal evolution models.
+
+31
+The inferred intrinsic temperature from our atmospheric forward modeling (see §4) opens up another path
+to estimate the interior properties for inflated planets:
+Rather than using thermal evolution models, we can calculate static interior models at specific intrinsic temperatures and constrain the bulk metallicity without using
+the age (see also D. K. Sing et al. 2024). The atmospheric forward models in this work constrain the intrinsic temperature to about 50 K for best-fit chemical
+equilibrium and disequilibrium models. Given the inflated radius of HATS-6b, from an evolution point of
+view, a higher intrinsic temperature would be worth exploring as well. For estimating the bulk composition of
+HATS-6b, we therefore test both the intrinsic temperature retrieved with the forward models (50 K), as well
+as a hotter intrinsic temperature of 300 K.
+We first calculated a four-dimensional grid of static
+interior models with GASTLI where the dimensions
+were the planetary mass (Mp ), atmospheric metallicity
+(log[M/H]), intrinsic temperature (Tint ) and core mass
+fraction (CMF). Atmospheric models below log[M/H] =
+-2 were extrapolated. We used a constant C/O ratio of
+0.10, which is the lower limit by the atmospheric grid.
+The grid of the evolution models was then used
+to construct a linear four-dimensional interpolator
+f (Mp , Tint , CMF, log(M/H)) that calculates the planetary radius. This was used as a forward model in a
+Markov Chain Monte Carlo approach to estimate posterior distributions of the model parameters. To constrain the parameters within the grid of thermal evolution models, we used uninformed uniform priors for the
+mass (0.08 to 0.6 MJ ), intrinsic temperature (30 to 400
+K), core mass fraction (0 to 0.6) and atmospheric metallicity (-3 to 0). The statistical model was further constrained by the observed parameters by using products
+of Gaussian likelihoods for the planetary mass, radius,
+retrieved atmospheric metallicity and intrinsic temperature.
+The posterior distributions of the model parameters
+are shown in Figure 16. Instead of the core mass fraction, we show the total planet metallicity Zp and note
+that since the atmospheric metallicity is small, Zp ≃
+CMF. We find that HATS-6b contains Zp = 0.14+0.09
+−0.08
+of heavy elements, which is three orders of magnitude larger than the mean atmospheric metallicity of
+Zatm ≃ 10−4 (corresponding to log[M/H] = -2). The
+extreme contrast between the interior and atmospheric
+metallicities is significant evidence that the planet is not
+fully mixed.
+Previously reported bulk-metallicity estimates retrieved with the planetsynth thermal evolution models
+(S. Müller & R. Helled 2021) were consistent with ei-
+
+ther no or very few heavy elements. However, on top of
+using a smaller planetary radius, the successful interior
+retrievals were likely related to samples with a young age
+and a radius that deviates more than 1σ from the observed mean value. If HATS-6b is indeed inflated as Fig.
+15 suggests, previous bulk-metallicity estimates are perhaps unreliable, and those presented in this work should
+be more realistic.
+We note that there are clearly theoretical uncertainties attached to the evolution models used to infer the
+composition of giant exoplanets (see, e.g., S. Müller &
+R. Helled 2023, for a review). One major uncertainty
+relates to the equations of state and opacities or atmospheric models (D. P. Thorngren et al. 2016; A. J. Poser
+et al. 2019; S. Müller et al. 2020a; S. Howard et al. 2025).
+Another important caveat is that the GASTLI models assume an adiabatic core-envelope structure and do not
+account for potential dilute-core structures in the interior (e.g., R. Helled & D. Stevenson 2017; S. M. Wahl
+et al. 2017; F. Debras & G. Chabrier 2019; S. Müller
+et al. 2020b; Y. Miguel et al. 2022; S. Howard et al.
+2023) or inverted heavy-element gradients in the atmosphere (S. Howard et al. 2023; S. Müller & R. Helled
+2024) that could affect the thermal evolution. While
+these uncertainties would affect the inferred bulk metallicity of HATS-6b, they would not alter our main conclusion that there is a gigantic divide between the bulk
+and atmospheric metallicities.
+6.5. HATS-6 b in the context of GEMS
+HATS-6 b is part of a survey that aims to constrain
+how atmospheric and bulk metallicity of GEMS compare to giant planets around FGK stars. TOI-5205 b
+(C. I. Cañas et al. 2026), HATS-75 b (R. Ashtari et al.
+2026), and TOI-5293A b (S. Kanodia et al. 2026) have
+all shown significant signs of stellar contamination in
+their transmission spectra. In contrast, although HATS6 b presents some evidence of stellar heterogeneity in the
+white light curve, we find that the transmission spectra
+for HATS-6 b is not as deeply affected by the TLS as
+the previous two planets. Despite stellar contamination,
+TOI-5205 b, HATS-75 b, and TOI-5293A b are sub-solar
+metallicity and super-solar C/O atmospheres. We note
+that our HATS-6 b results are consistent with the low
+atmospheric metallicity and high bulk metallicity measurements for these other three planets. Although our
+derived C/O ratios are hard to consolidate across visits,
+our final model yields a log[C/O] of ∼ −0.46, which is
+sub-solar in contrast to that of the other targets (TOI5205 b: 3σ lower limit log[C/O] ≳ 0.09 ; HATS-75 b:
+log[C/O] ∼ 1.04; TOI-5293A b: log[C/O] ∼ 1.23). In
+general, the derived C/O for HATS-6 b trends lower
+
+32
+Mp (MJ) = 0.34+0.07
+0.08
+
+Mp (MJ) = 0.31+0.07
+0.07
+
+Input parameters:
+Mp = 0.319 ± 0.070 MJ
+Rp = 1.080 ± 0.058 RJ
+Tint = 50 ± 20 K
+log(M/H) = -2.0 ± 0.2
+
+Rp (RJ) = 1.07+0.05
+0.05
+
+1.1
+
+Rp (RJ)
+
+1.0
+
+1.0
+0.9
+
+0.9
+0
+35
+25
+0
+1.5
+2.1
+2.4
+
+Zp = 0.12+0.08
+0.07
+
+Zp
+Mp (MJ)
+
+Rp (RJ)
+
+Tint (K)
+
+log(M/H)
+
+Zp
+
+Mp (MJ)
+
+Rp (RJ)
+
+Tint (K)
+
+log(M/H)
+
+0.4
+5
+
+0.3
+0
+
+0.1
+5
+
+1.2
+
+1.5
+
+1.8
+
+2.1
+
+2.4
+
+35
+0
+
+30
+0
+
+25
+0
+
+20
+0
+
+1.2
+
+1.1
+
+1.0
+
+0.9
+
+0.5
+
+0.4
+
+0.3
+
+0.2
+
+0.1
+
+0.2
+4
+
+0.1
+6
+
+0.0
+8
+
+1.2
+
+1.5
+
+1.8
+
+2.1
+
+2.4
+
+12
+5
+
+75
+10
+0
+
+50
+
+1.1
+
+1.0
+
+0.9
+
+0.8
+
+0.5
+
+0.4
+
+0.3
+
+0.2
+
+0.1
+5
+
+0.3
+0
+
+0.2
+
+0.4
+5
+
+4
+
+2.4
+
+Zp = 0.03+0.04
+0.02
+
+0.1
+6
+0.1
+
+1.8
+
+log(M/H)
+
+1.2
+1.5
+1.8
+2.1
+
+log(M/H)
+
+log(M/H) = 1.99+0.20
+0.20
+
+1.2 200
+
+log(M/H) = 1.99+0.20
+0.20
+
+0.0
+8
+
+Zp
+
+Tint (K) = 301.87+29.20
+29.16
+
+0
+
+Tint (K)
+
+12
+0
+10
+75
+50
+
+Tint (K)
+
+5
+
+0.8
+
+Tint (K) = 68.70+18.93
+18.87
+
+30
+
+Rp (RJ)
+
+1.1
+
+1.2
+
+Rp (RJ) = 0.93+0.02
+0.03
+
+Input parameters:
+Mp = 0.319 ± 0.070 MJ
+Rp = 1.080 ± 0.058 RJ
+Tint = 300 ± 30 K
+log(M/H) = -2.0 ± 0.2
+
+Zp
+
+Figure 16. Estimates for bulk metallicity Zp using measurements of planet mass, radius, intrinsic temperature, and atmospheric
+metallicity. Left) The fits assumed a Gaussian prior on Tint centered at 50 K based on best-fit chemical disequilibrium models
+and Right) 300 K, which best matched the observed radius. The input parameters for the statistical model are marked with a
+†
+and listed in the each panel.
+
+than its GEMS counterparts; this could possibly be due
+to better constraints on oxygen-bearing species (namely
+H2 O), due to the lack of strong stellar contamination in
+HATS-6 b observations, but also due to a general muting of the CH4 feature due to clouds. For all planets,
+robust detections of CH4 have been made.
+For HATS-6 b, in comparison to other GEMS survey
+targets, uncertainties and degeneracies remain that are
+much harder to untangle since we do not have strong
+constraints on the TLS effect. The clearest example of
+this is the excess feature seen around 3 µm, which could
+be due to unprecedented chemistry, limb asymmetries,
+haze, or changes in the stellar environment itself.
+
+rium retrievals which failed to capture features in the
+data and yielded atmospheric metallicities that hit the
+lowest prior bounds, pointing towards the presence of
+disequilibrium chemistry in the atmosphere of HATS-6
+b.
+
+7. CONCLUSION
+
+The presence of clouds and haze is physically consistent with previous GCM studies of HATS-6 b (S. Kiefer
+et al. 2024b,a) as well as with the high bond albedo
+derived from the consistently low Teq retrieved for this
+planet. Assuming our retrieved Teq and efficient heat
+transport yields a bond albedo of AB of 0.71, close to
+that of Venus in our own atmosphere, and higher than
+Jupiter (AB = 0.5). The higher bond albedo of Jupiter
+and other gas giants in our Solar System are due to the
+presence of condensed molecules such as H2 O, CH4 , and
+NH3 (N. B. Cowan & E. Agol 2011), therefore a high
+albedo could be due to a presence of clouds and hazes
+in the atmosphere of HATS-6 b.
+
+In this paper, we present the NIRSpec PRISM transmission spectra of HATS-6 b, a warm Saturn-mass and
+Jupiter-size planet orbiting an M-dwarf. We reduced
+our data with two different pipeline implementations
+and tested our sensitivity to in-transit spot crossings
+and limb asymmetries. We find no strong evidence
+for limb asymmetries, and find that our transmission
+spectra is not affected by chromatic effects from intransit spots. We then generated forward models of
+chemical equilibrium and disequilibrium expectations
+for HATS-6 b and used those to inform our priors for
+free-chemistry retrievals. We also ran chemical equilib-
+
+⋆ From informed free-chemistry retrievals, we infer a
+sub-solar metallicity(log [M/H] = −1.99+0.2
+−0.2 ) and
+sub-solar C/O (log[C/O] = −0.46+0.2
+;
+where
+solar
+−0.2
+log[C/O] is -0.25) atmosphere with the presence of
+clouds and haze. We find a lower than expected
+Teq (514+35
+−27 K) for HATS-6 b which permeated all
+retrieval tests.
+
+33
+⋆ We confidently constrain four chemical species in
+the atmosphere of HATS-6 b: H2 O (log H2 O =
++0.18
+−4.88+0.25
+−0.24 ), CH4 (log CH4 = −5.38−0.19 ), NH3
++0.18
+(log NH3 = −6.03−0.19 ), and CO2 from the 4.3
+µm feature (log CO2 = −7.59+0.41
+−0.44 ).
+Metrics for the leave one out tests for these molecules
+are summarized in Table 7.
+⋆ This is one of the few NH3 detections in an exoplanetary atmosphere to date (M. Mâlin et al.
+2025; G. Guilluy et al. 2022a,b), and only the second detection of ammonia from transmission spectroscopy.
+Constraining NH3 could offer potential insights into
+the bulk nitrogen content of a planet from which we
+could derive an N/O ratio (K. Ohno & J. J. Fortney
+2023). Deriving this ratio could be a potential tracer
+for planetary formation alongside measured C/O, since
+N/O has been shown to monotonically increase with
+radial distance (e.g., A. J. Cridland et al. 2016; A.M. A. Piso et al. 2016). The first detection of ammonia through transmission spectroscopy was in the atmosphere of WASP-107 b (L. Welbanks et al. 2024).
+WASP-107 b is a Neptune-mass but Jupiter-size exoplanet with an inflated atmosphere and a slightly higher
+Teq of 770 K which has presented evidence for limb
+asymmetries and high internal temperatures (> 345 K)
+suggestive of tidally driven inflation.
+⋆ While constraining the bulk properties of HATS-6
+b, we find that HATS-6 b likely has an inflated
+radius relative to what is expected from thermal
+evolution models, which would require an additional energy source to explain its observed radius,
+similar to the case of WASP-107 b.
+We also find a strong discrepancy between the observed atmospheric metallicity and the derived bulk
+metallicity (which is three orders of magnitude higher).
+This would suggest that HATS-6 b, similar to the other
+GEMS TOI-5205 b and HATS-75 b, is not fully mixed,
+analogous to gas giants in our own Solar System.
+We note an excess feature in the data around 3 µm
+and note that the strength of this excess feature is
+visit-dependent. Although free chemistry retrievals attributed C2 H4 to this excess feature, we also explore
+HCN due to its chemical plausibility in the atmosphere
+of HATS-6 b.
+⋆ We retrieve the C2 H4 feature at a VMR of
+log C2 H4 = −6.19+0.49
+−2.10 with a maximum detection significance of 2.38σ, and HCN at a VMR
+
+of log HCN = −5.71+0.34
+−0.40 with a maximum detection significance of 3.59σ as possible explanations for the excess feature around 3 µm. Due to
+the plethora of hydrocarbon features in this wavelength region (i.e. P. Niraula et al. 2025), we do not
+draw any conclusions from this analysis. Rather,
+we urge follow-up observations of this target at
+wavelength regions that can help break this degeneracy.
+Finally, we stress the need for better constraints on Mdwarf stellar environments (e.g. stellar age and rotation
+periods, spot coverage fractions, etc.), in order to break
+degeneracies in the transmission spectra of high-signal
+targets such as GEMS. This need is especially crucial for
+targets that do not present obvious signs of stellar contamination in the transmission spectra, such as the huge
+TLS slopes seen in other GEMS targets (e.g. TOI-5205
+C. I. Cañas et al. 2026) which have helped constrain the
+stellar photosphere. We also recommend the development of spectral retrieval tools that allow for multi-visit
+fits in order to better coalesce differences across visits
+in the potential presence of TLS and aerosol contamination, and recommend HATS-6 b for a case study in
+order to test the usefulness of these tools in the future.
+ACKNOWLEDGMENTS
+We thank the anonymous referee for valuable feedback
+which has improved the quality of this manuscript. We
+thank Adriana Kuehnel for her assistance in reducing
+JWST data as part of the GEMS JWST survey.
+This work is based on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The
+data were obtained from MAST at STScI, which is operated by the Association of Universities for Research in
+Astronomy, Inc., under NASA contract NAS 5-03127 for
+JWST. These observations are associated with program
+#3171. Support for program #3171 was provided by
+NASA through a grant from the Space Telescope Science
+Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA
+contract NAS 5-03127.
+The JWST data presented in this paper were obtained
+from MAST at STScI. The specific observations analyzed can be accessed via 10.17909/22d4-8136. Support
+for MAST for non-HST data is provided by the NASA
+Office of Space Science via grant NNX09AF08G and by
+other grants and contracts.
+CIC acknowledges support by NASA Headquarters
+through (i) an appointment to the NASA Postdoctoral
+Program at the Goddard Space Flight Center, administered by ORAU through a contract with NASA and (ii)
+under award number 80GSFC24M0006. S-.M. T. is sup-
+
+34
+ported by the National Science and Technology Council (grants 114-2112-M-001-065-MY3) and an Academia
+Sinica Career Development Award (AS-CDA-115-M03).
+S-.M. T. acknowledges the access to high-performance
+computing facilities provided by Academia Sinica Institute of Astronomy and Astrophysics (ASIAA).
+Resources supporting this work were provided by the
+NASA Scientific Computing project through the NASA
+Center for Climate Simulation (NCCS) at Goddard
+Space Flight Center. This content is solely the responsibility of the authors and does not necessarily represent
+the views of the NCCS.
+Goddard affiliates acknowledge support from the
+GSFC Sellers Exoplanet Environments Collaboration
+(SEEC), which is supported by NASA’s Planetary, Astrophysics and Heliophysics Science Divisions’ Research
+Program.
+
+Facilities: JWST
+
+Software: astroquery (A. Ginsburg et al. 2019),
+astropy ( Astropy Collaboration et al. 2018), catwoman
+(K. Jones & N. Espinoza 2020), dynesty (J. S. Speagle
+2020), emcee (D. Foreman-Mackey et al. 2013), Eureka!
+(T. Bell et al. 2022), ExoTiC-JEDI (L. Alderson et al.
+2022), ExoTiC-LD (D. Grant & H. R. Wakeford 2024),
+fleck (B. M. Morris 2022), GASTLI (L. Acuña et al.
+2024), GGChem (P. Woitke et al. 2018), harmonica (D.
+Grant & H. R. Wakeford 2023), jwst (H. Bushouse et al.
+2023), juliet (N. Espinoza et al. 2019), lightkurve
+( Lightkurve Collaboration et al. 2018), matplotlib
+(J. D. Hunter 2007), numpy (S. van der Walt et al. 2011),
+pandas (W. McKinney 2010), PICASO (S. Mukherjee
+et al. 2023), petitRADTRANS (P. Mollière et al. 2019),
+planetsynth (S. Müller & R. Helled 2021), PLATON
+(M. Zhang et al. 2019), POSEIDON (R. J. MacDonald
+& N. Madhusudhan 2017), pyMSG (R. Townsend & A.
+Lopez 2023), PyMultiNest (J. Buchner 2016), PyRaT
+Bay (P. E. Cubillos & J. Blecic 2021), pysynphot ( STScI
+Development Team 2013), scipy (P. Virtanen et al.
+2020), spotrod (B. Béky et al. 2014), TauREx (A. F.
+Al-Refaie et al. 2021, 2022), VULCAN (S.-M. Tsai et al.
+2017, 2021),
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, Precipitating
+
+Al-Refaie, A. F., Changeat, Q., Waldmann, I. P., & Tinetti,
+
+Condensation Clouds in Substellar Atmospheres, The
+
+G. 2021, TauREx 3: A Fast, Dynamic, and Extendable
+
+Astrophysical Journal, 556, 872, doi: 10.1086/321540
+
+Framework for Retrievals, ApJ, 917, 37,
+
+Acuña, L., Kreidberg, L., Zhai, M., & Mollière, P. 2024,
+GASTLI. An open-source coupled interior-atmosphere
+
+doi: 10.3847/1538-4357/ac0252
+Alderson, L., Grant, D., & Wakeford, H. 2022,
+
+model to unveil gas-giant composition, A&A, 688, A60,
+
+Exo-TiC/ExoTiC-JEDI: v0.1-beta-release„ v0.1 Zenodo,
+
+doi: 10.1051/0004-6361/202450559
+
+doi: 10.5281/zenodo.7185855
+
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023,
+
+Ashtari, R., Lustig-Yaeger, J., Libby-Roberts, J., et al.
+
+Early Release Science of the exoplanet WASP-39b with
+
+2026, GEMS JWST: HATS-75 b A Giant Planet with a
+
+JWST NIRCam, Nature, 614, 653,
+
+Subsolar Metallicity Atmosphere Orbiting an M Dwarf,
+
+doi: 10.1038/s41586-022-05590-4
+Akaike, H. 1974, A New Look at the Statistical Model
+
+AJ, 171, 294, doi: 10.3847/1538-3881/ae552c
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+
+Identification, IEEE Transactions on Automatic Control,
+
+et al. 2018, The Astropy Project: Building an
+
+19, 716
+
+Open-science Project and Status of the v2.0 Core
+
+Al Derzi, A. R., Furtenbacher, T., Tennyson, J., Yurchenko,
+S. N., & Császár, A. G. 2015, MARVEL analysis of the
+measured high-resolution spectra of 14 NH3 ,
+
+Package, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016a, ExoMol molecular line lists -
+
+J. Quant. Spec. Radiat. Transf., 161, 117,
+
+XVI. The rotation-vibration spectrum of hot H2 S,
+
+doi: 10.1016/j.jqsrt.2015.03.034
+
+MNRAS, 460, 4063, doi: 10.1093/mnras/stw1133
+
+Al-Refaie, A. F., Changeat, Q., Venot, O., Waldmann, I. P.,
+
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+
+& Tinetti, G. 2022, A Comparison of Chemical Models of
+
+Naumenko, O. V. 2016b, ExoMol molecular line lists -
+
+Exoplanet Atmospheres Enabled by TauREx 3.1, ApJ,
+
+XVI. The rotation-vibration spectrum of hot H2 S,
+
+932, 123, doi: 10.3847/1538-4357/ac6dcd
+
+MNRAS, 460, 4063, doi: 10.1093/mnras/stw1133
+
+35
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, ExoMol
+line lists - III. An improved hot rotation-vibration line
+list for HCN and HNC, MNRAS, 437, 1828,
+doi: 10.1093/mnras/stt2011
+Barclay, T., Quintana, E. V., Colón, K., et al. 2025, The
+Pandora SmallSat: A Low-Cost, High Impact Mission to
+Study Exoplanets and Their Host Stars, arXiv e-prints,
+arXiv:2502.09730, doi: 10.48550/arXiv.2502.09730
+Batalha, N., Freedman, R., Gharib-Nezhad, E., & Lupu, R.
+2020, Resampled Opacity Database for PICASO, Zenodo.
+https://zenodo.org/records/6928501
+Batalha, N., Freedman, R., Gharib-Nezhad, E., & Lupu, R.
+2025, Resampled Opacity Database for PICASO, Zenodo.
+https://zenodo.org/records/14861730
+Batalha, N., & Marley, M. 2020, Refractive Indices For
+Virga Exoplanet Cloud Model, Zenodo.
+https://zenodo.org/records/3758538
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+J. J. 2019, Exoplanet Reflected-light Spectroscopy with
+PICASO, The Astrophysical Journal, 878, 70,
+doi: 10.3847/1538-4357/ab1b51
+Béky, B., Kipping, D. M., & Holman, M. J. 2014,
+SPOTROD: a semi-analytic model for transits of spotted
+stars, MNRAS, 442, 3686, doi: 10.1093/mnras/stu1061
+Beleznay, M., & Kunimoto, M. 2022, Exploring the
+dependence of hot Jupiter occurrence rates on stellar
+mass with TESS, MNRAS, 516, 75,
+doi: 10.1093/mnras/stac2179
+Bell, T., Ahrer, E.-M., Brande, J., et al. 2022, Eureka!: An
+End-to-End Pipeline for JWST Time-Series
+Observations, The Journal of Open Source Software, 7,
+4503, doi: 10.21105/joss.04503
+Birkmann, S. M., Ferruit, P., Giardino, G., et al. 2022, The
+Near-Infrared Spectrograph (NIRSpec) on the James
+Webb Space Telescope. IV. Capabilities and predicted
+performance for exoplanet characterization, A&A, 661,
+A83, doi: 10.1051/0004-6361/202142592
+Bonfils, X., Delfosse, X., Udry, S., et al. 2013, The HARPS
+search for southern extra-solar planets. XXXI. The
+M-dwarf sample, A&A, 549, A109,
+doi: 10.1051/0004-6361/201014704
+Bowler, B. P., Johnson, J. A., Marcy, G. W., et al. 2010,
+Retired A Stars and Their Companions. III. Comparing
+the Mass-Period Distributions of Planets Around A-Type
+Stars and Sun-Like Stars, ApJ, 709, 396,
+doi: 10.1088/0004-637X/709/1/396
+Bryant, E. M., Bayliss, D., & Van Eylen, V. 2023, The
+occurrence rate of giant planets orbiting low-mass stars
+with TESS, MNRAS, 521, 3663,
+doi: 10.1093/mnras/stad626
+
+Bryant, E. M., Jordán, A., Hartman, J. D., et al. 2025, A
+transiting giant planet in orbit around a 0.2-solar-mass
+host star, Nature Astronomy,
+doi: 10.1038/s41550-025-02552-4
+Buchner, J. 2016, PyMultiNest: Python interface for
+MultiNest„ Astrophysics Source Code Library, record
+ascl:1606.005 http://ascl.net/1606.005
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014, X-ray
+spectral modelling of the AGN obscuring region in the
+CDFS: Bayesian model selection and catalogue, A&A,
+564, A125, doi: 10.1051/0004-6361/201322971
+Burn, R., Schlecker, M., Mordasini, C., et al. 2021, The
+New Generation Planetary Population Synthesis
+(NGPPS) - IV. Planetary systems around low-mass stars,
+Astronomy & Astrophysics, 656, A72,
+doi: 10.1051/0004-6361/202140390
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2023,
+JWST Calibration Pipeline„ 1.11.4 Zenodo,
+doi: 10.5281/zenodo.8247246
+Cañas, C. I., Lustig-Yaeger, J., Tsai, S.-M., et al. 2026,
+GEMS JWST: Transmission Spectroscopy of TOI-5205b
+Reveals Significant Stellar Contamination and a
+Metal-poor Atmosphere, AJ, 171, 260,
+doi: 10.3847/1538-3881/ae4976
+Carter, A. L., May, E. M., Espinoza, N., et al. 2024, A
+benchmark JWST near-infrared spectrum for the
+exoplanet WASP-39 b, Nature Astronomy, 8, 1008,
+doi: 10.1038/s41550-024-02292-x
+Changeat, Q. 2025, Reference HDF5 cross-sections for
+TauREx3, Zenodo, doi: 10.5281/zenodo.15495830
+Changeat, Q., Bardet, D., Chubb, K., et al. 2025, Cloud
+and haze parameterization in atmospheric retrievals:
+Insights from Titan’s Cassini data and JWST
+observations of hot Jupiters, A&A, 699, A219,
+doi: 10.1051/0004-6361/202453186
+Christie, D. A., Mayne, N. J., Gillard, R. M., et al. 2022,
+The impact of phase equilibrium cloud models on GCM
+simulations of GJ 1214b, MNRAS, 517, 1407,
+doi: 10.1093/mnras/stac2763
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+ExoMol molecular line lists - XXXVII. Spectra of
+acetylene, MNRAS, 493, 1531,
+doi: 10.1093/mnras/staa229
+Chubb, K. L., Rocchetto, M., Yurchenko, S. N., et al. 2021,
+The ExoMolOP database: Cross sections and k-tables for
+molecules of interest in high-temperature exoplanet
+atmospheres, A&A, 646, A21,
+doi: 10.1051/0004-6361/202038350
+
+36
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019a,
+ExoMol molecular line lists - XXXV. A
+rotation-vibration line list for hot ammonia, MNRAS,
+490, 4638, doi: 10.1093/mnras/stz2778
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019b,
+ExoMol molecular line lists - XXXV. A
+rotation-vibration line list for hot ammonia, MNRAS,
+490, 4638, doi: 10.1093/mnras/stz2778
+Coulombe, L.-P., Roy, P.-A., & Benneke, B. 2024, Biases in
+Exoplanet Transmission Spectra Introduced by
+Limb-darkening Parametrization, AJ, 168, 227,
+doi: 10.3847/1538-3881/ad7aef
+Cowan, N. B., & Agol, E. 2011, The Statistics of Albedo
+and Heat Recirculation on Hot Exoplanets, ApJ, 729, 54,
+doi: 10.1088/0004-637X/729/1/54
+Cridland, A. J., Pudritz, R. E., & Alessi, M. 2016,
+Composition of early planetary atmospheres - I.
+Connecting disc astrochemistry to the formation of
+planetary atmospheres, MNRAS, 461, 3274,
+doi: 10.1093/mnras/stw1511
+Cubillos, P. E., & Blecic, J. 2021, The PYRAT BAY
+framework for exoplanet atmospheric modelling: a
+population study of Hubble/WFC3 transmission spectra,
+MNRAS, 505, 2675, doi: 10.1093/mnras/stab1405
+Dai, F., Petigura, E., Livingston, J., et al. 2026,
+Photochemical CS2 Gas Detected on a 20-Myr-old
+Exoplanet, arXiv e-prints, arXiv:2606.00974,
+doi: 10.48550/arXiv.2606.00974
+Dawson, R. I., & Johnson, J. A. 2018, Origins of Hot
+Jupiters, Annual Review of Astronomy and Astrophysics,
+56, 175, doi: 10.1146/annurev-astro-081817-051853
+Debras, F., & Chabrier, G. 2019, New Models of Jupiter in
+the Context of Juno and Galileo, ApJ, 872, 100,
+doi: 10.3847/1538-4357/aaff65
+Delamer, M., Kanodia, S., Cañas, C. I., et al. 2024,
+TOI-4201: An Early M Dwarf Hosting a Massive
+Transiting Jupiter Stretching Theories of Core
+Accretion*, The Astrophysical Journal Letters, 962, L22,
+doi: 10.3847/2041-8213/ad1a19
+Endl, M., Cochran, W. D., Kürster, M., et al. 2006,
+Exploring the Frequency of Close-in Jovian Planets
+around M Dwarfs, The Astrophysical Journal, 649, 436,
+doi: 10.1086/506465
+Espinoza, N., & Jones, K. 2021, Constraining Mornings and
+Evenings on Distant Worlds: A new Semianalytical
+Approach and Prospects with Transmission Spectroscopy,
+AJ, 162, 165, doi: 10.3847/1538-3881/ac134d
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019, Juliet: a
+versatile modelling tool for transiting and non-transiting
+exoplanetary systems, doi: 10.1093/mnras/stz2688
+
+Espinoza, N., Úbeda, L., Birkmann, S. M., et al. 2023,
+Spectroscopic Time-series Performance of
+JWST/NIRSpec from Commissioning Observations,
+PASP, 135, 018002, doi: 10.1088/1538-3873/aca3d3
+Feroz, F., Hobson, M. P., & Bridges, M. 2009,
+MULTINEST: an efficient and robust Bayesian inference
+tool for cosmology and particle physics, MNRAS, 398,
+1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, emcee: The MCMC Hammer, PASP, 125, 306,
+doi: 10.1086/670067
+Fortney, J. J., Dawson, R. I., & Komacek, T. D. 2021, Hot
+Jupiters: Origins, Structure, Atmospheres, Journal of
+Geophysical Research: Planets, 126, e2020JE006629,
+doi: 10.1029/2020JE006629
+Fortney, J. J., Visscher, C., Marley, M. S., et al. 2020,
+Beyond Equilibrium Temperature: How the
+Atmosphere/Interior Connection Affects the Onset of
+Methane, Ammonia, and Clouds in Warm Transiting
+Giant Planets, AJ, 160, 288,
+doi: 10.3847/1538-3881/abc5bd
+France, K., Loyd, R. O. P., Youngblood, A., et al. 2016, The
+MUSCLES Treasury Survey. I. Motivation and Overview,
+ApJ, 820, 89, doi: 10.3847/0004-637X/820/2/89
+Gaidos, E., Fischer, D. A., Mann, A. W., & Howard, A. W.
+2013, An Understanding of the Shoulder of Giants:
+Jovian Planets around Late K Dwarf Stars and the Trend
+with Stellar Mass, The Astrophysical Journal, 771, 18,
+doi: 10.1088/0004-637X/771/1/18
+Gamache, R. R., Vispoel, B., Tennyson, J., et al. 2025,
+Partition sums for molecules and their isotopologues for
+HITRAN2024, J. Quant. Spec. Radiat. Transf., 345,
+109568, doi: 10.1016/j.jqsrt.2025.109568
+Gan, T., Theissen, C. A., Wang, S. X., Burgasser, A. J., &
+Mao, S. 2025, Metallicity Dependence of Giant Planets
+around M Dwarfs, ApJS, 276, 47,
+doi: 10.3847/1538-4365/ad9c65
+Gan, T., Wang, S. X., Wang, S., et al. 2023, Occurrence
+Rate of Hot Jupiters Around Early-type M Dwarfs Based
+on Transiting Exoplanet Survey Satellite Data, AJ, 165,
+17, doi: 10.3847/1538-3881/ac9b12
+Gao, P., Thorngren, D. P., Lee, E. K. H., et al. 2020,
+Aerosol composition of hot giant exoplanets dominated
+by silicates and hydrocarbon hazes, Nature Astronomy,
+4, 951, doi: 10.1038/s41550-020-1114-3
+Gasman, D., Min, M., & Chubb, K. L. 2022, Investigating
+the detectability of hydrocarbons in exoplanet
+atmospheres with JWST, A&A, 659, A114,
+doi: 10.1051/0004-6361/202141468
+
+37
+Ginsburg, A., Sipőcz, B. M., Brasseur, C. E., et al. 2019,
+astroquery: An Astronomical Web-querying Package in
+Python, AJ, 157, 98, doi: 10.3847/1538-3881/aafc33
+Glusman, R. I., Cañas, C. I., Kanodia, S., et al. 2026,
+Searching for GEMS: The Occurrence of Giant Planets
+Orbiting M Dwarfs within 100 pc, AJ, 171, 146,
+doi: 10.3847/1538-3881/ae2fbb
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al.
+2022, The HITRAN2020 molecular spectroscopic
+database, J. Quant. Spec. Radiat. Transf., 277, 107949,
+doi: 10.1016/j.jqsrt.2021.107949
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al.
+2026, The HITRAN2024 Molecular Spectroscopic
+Database, Journal of Quantitative Spectroscopy and
+Radiative Transfer, 353, 109807,
+doi: 10.1016/j.jqsrt.2026.109807
+Grant, D., & Wakeford, H. 2024, ExoTiC-LD: thirty
+seconds to stellar limb-darkening coefficients, The
+Journal of Open Source Software, 9, 6816,
+doi: 10.21105/joss.06816
+Grant, D., & Wakeford, H. R. 2022, Exo-TiC/ExoTiC-LD:
+ExoTiC-LD v3.0.0„ v3.0.0 Zenodo,
+doi: 10.5281/zenodo.7437681
+Grant, D., & Wakeford, H. R. 2023, Transmission strings: a
+technique for spatially mapping exoplanet atmospheres
+around their terminators, Monthly Notices of the Royal
+Astronomical Society, 519, 5114
+Grant, D., & Wakeford, H. R. 2024, ExoTiC-LD: thirty
+seconds to stellar limb-darkening coefficients, Journal of
+Open Source Software, 9, 6816, doi: 10.21105/joss.06816
+Greenfield, P., & Miller, T. 2016, The Calibration
+Reference Data System, Astronomy and Computing, 16,
+41, doi: https://doi.org/10.1016/j.ascom.2016.04.001
+Gressier, A., Batalha, N. E., Wogan, N., et al. 2025,
+JWST-TST DREAMS: Sulfur Dioxide in the Atmosphere
+of the Neptune-mass Planet HAT-P-26 b from NIRSpec
+G395H Transmission Spectroscopy, AJ, 170, 292,
+doi: 10.3847/1538-3881/ae0929
+Guillot, T. 2008, The composition of transiting giant
+extrasolar planets, Physica Scripta Volume T, 130,
+014023, doi: 10.1088/0031-8949/2008/T130/014023
+Guillot, T. 2010, On the radiative equilibrium of irradiated
+planetary atmospheres, Astronomy and Astrophysics,
+520, A27, doi: 10.1051/0004-6361/200913396
+Guilluy, G., Giacobbe, P., Carleo, I., et al. 2022a, The
+GAPS Programme at TNG. XXXVIII. Five molecules in
+the atmosphere of the warm giant planet WASP-69b
+detected at high spectral resolution, A&A, 665, A104,
+doi: 10.1051/0004-6361/202243854
+
+Guilluy, G., Giacobbe, P., Carleo, I., et al. 2022b, The
+GAPS Programme at TNG. XXXVIII. Five molecules in
+the atmosphere of the warm giant planet WASP-69b
+detected at high spectral resolution, A&A, 665, A104,
+doi: 10.1051/0004-6361/202243854
+Guzman Caloca, G., & Cañas, C. 2026, GEMS JWST:
+Hold on to your HATS(-6 b) Data Products, Zenodo,
+doi: 10.5281/zenodo.21500595
+Hartman, J. D., Bayliss, D., Brahm, R., et al. 2015,
+HATS-6b: A Warm Saturn Transiting an Early M Dwarf
+Star, and a Set of Empirical Relations for Characterizing
+K and M Dwarf Planet Hosts, AJ, 149, 166,
+doi: 10.1088/0004-6256/149/5/166
+Hauschildt, P. H., Barman, T., Baron, E., Aufdenberg,
+J. P., & Schweitzer, A. 2025, The NewEra model grid,
+A&A, 698, A47, doi: 10.1051/0004-6361/202554171
+Helled, R., & Stevenson, D. 2017, The Fuzziness of Giant
+Planets’ Cores, ApJ, 840, L4,
+doi: 10.3847/2041-8213/aa6d08
+Helling, C., Samra, D., Lewis, D., et al. 2023, Exoplanet
+weather and climate regimes with clouds and thermal
+ionospheres. A model grid study in support of large-scale
+observational campaigns, A&A, 671, A122,
+doi: 10.1051/0004-6361/202243956
+Heng, K., Edwards, B., & Cowan, N. B. 2026, The Albedo
+Problem and Cloud Cover on Hot Jupiters, ApJ, 996,
+L11, doi: 10.3847/2041-8213/ae2a1f
+Heng, K., Hayek, W., Pont, F., & Sing, D. K. 2012, On the
+effects of clouds and hazes in the atmospheres of hot
+Jupiters: semi-analytical temperature-pressure profiles,
+MNRAS, 420, 20, doi: 10.1111/j.1365-2966.2011.19943.x
+Heng, K., Morris, B. M., & Kitzmann, D. 2021,
+Closed-form ab initio solutions of geometric albedos and
+reflected light phase curves of exoplanets, Nature
+Astronomy, 5, 1001, doi: 10.1038/s41550-021-01444-7
+Henry, T. J., Jao, W.-C., Subasavage, J. P., et al. 2006, The
+Solar Neighborhood. XVII. Parallax Results from the
+CTIOPI 0.9 m Program: 20 New Members of the
+RECONS 10 Parsec Sample, The Astronomical Journal,
+132, 2360, doi: 10.1086/508233
+Horne, K. 1986, An optimal extraction algorithm for CCD
+spectroscopy., PASP, 98, 609, doi: 10.1086/131801
+Hotnisky, A., Kanodia, S., Libby-Roberts, J., et al. 2025,
+Searching for GEMS: Two Super-Jupiters Around M
+Dwarfs that May have Formed via Gravitational
+Instability, AJ, 170, 1, doi: 10.3847/1538-3881/add2ef
+Howard, S., Helled, R., & Müller, S. 2025, Giant exoplanet
+composition: The impact of the hydrogen–helium
+equation of state and interior structure, A&A, 693, L7,
+doi: 10.1051/0004-6361/202452783
+
+38
+Howard, S., Guillot, T., Bazot, M., et al. 2023, Jupiter’s
+interior from Juno: Equation-of-state uncertainties and
+dilute core extent, A&A, 672, A33,
+doi: 10.1051/0004-6361/202245625
+
+Kanodia, S., Cañas, C. I., Mahadevan, S., et al. 2024,
+Searching for Giant Exoplanets around M-dwarf Stars
+(GEMS) I: Survey Motivation, AJ, 167, 161,
+doi: 10.3847/1538-3881/ad27cb
+
+Howard, S., Guillot, T., Markham, S., et al. 2023, Exploring
+the hypothesis of an inverted Z gradient inside Jupiter,
+A&A, 680, L2, doi: 10.1051/0004-6361/202348129
+
+Kanodia, S., Cañas, C. I., Mahadevan, S., et al. 2025,
+Searching for GEMS: TOI-7149 b, an Inflated Giant
+Planet Causing a 12% Transit of a Fully Convective
+M-dwarf, AJ, 170, 203, doi: 10.3847/1538-3881/adf6db
+
+Hu, R., Bello-Arufe, A., Tokadjian, A., et al. 2025, A
+water-rich interior in the temperate sub-Neptune K2-18 b
+revealed by JWST, arXiv e-prints, arXiv:2507.12622,
+doi: 10.48550/arXiv.2507.12622
+Hunter, J. D. 2007, Matplotlib: A 2D graphics
+environment, Computing In Science & Engineering, 9, 90,
+doi: 10.1109/MCSE.2007.55
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A new extensive library of PHOENIX stellar
+atmospheres and synthetic spectra, A&A, 553, A6,
+doi: 10.1051/0004-6361/201219058
+Ikoma, M., Nakazawa, K., & Emori, H. 2000, Formation of
+Giant Planets: Dependences on Core Accretion Rate and
+Grain Opacity, ApJ, 537, 1013, doi: 10.1086/309050
+JDox Project Team. 2016, JWST User Documentation
+(JDox)„ JWST User Documentation Website
+https://jwst-docs.stsci.edu
+Johnson, J. A., Aller, K. M., Howard, A. W., & Crepp,
+J. R. 2010, Giant Planet Occurrence in the Stellar
+Mass-Metallicity Plane, PASP, 122, 905,
+doi: 10.1086/655775
+Johnson, J. A., Butler, R. P., Marcy, G. W., et al. 2007, A
+New Planet around an M Dwarf: Revealing a Correlation
+between Exoplanets and Stellar Mass*, The
+Astrophysical Journal, 670, 833, doi: 10.1086/521720
+Jones, K., & Espinoza, N. 2020, catwoman: A transit
+modelling Python package for asymmetric light curves,
+The Journal of Open Source Software, 5, 2382,
+doi: 10.21105/joss.02382
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Identification of carbon dioxide in an exoplanet
+atmosphere, Nature, 614, 649,
+doi: 10.1038/s41586-022-05269-w
+
+Kanodia, S., Cañas, C. I., Lustig-Yaeger, J., et al. 2026,
+GEMS JWST: A sub-Solar metallicity atmosphere for
+giant planet TOI-5293Ab orbiting a rapidly changing
+M-dwarf, arXiv e-prints, arXiv:2603.16464,
+doi: 10.48550/arXiv.2603.16464
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, The
+Atmospheric Circulation of a Nine-hot-Jupiter Sample:
+Probing Circulation and Chemistry over a Wide Phase
+Space, ApJ, 821, 9, doi: 10.3847/0004-637X/821/1/9
+Keers, R. E., Shapiro, A. I., Kostogryz, N. M., et al. 2024,
+Reliable Transmission Spectrum Extraction with a
+Three-parameter Limb-darkening Law, ApJ, 977, L7,
+doi: 10.3847/2041-8213/ad8b51
+Kessler, A., & Alibert, Y. 2023, The interplay between
+pebble and planetesimal accretion in population synthesis
+models and its role in giant planet formation, A&A, 674,
+A144, doi: 10.1051/0004-6361/202245641
+Kiefer, S., Samra, D., Lewis, D. A., et al. 2024a, Why
+heterogeneous cloud particles matter - Iron-bearing
+species and cloud particle morphology affect exoplanet
+transmission spectra, Astronomy & Astrophysics, 690,
+A244, doi: 10.1051/0004-6361/202450526
+Kiefer, S., Bach-Møller, N., Samra, D., et al. 2024b, Under
+the magnifying glass: A combined 3D model applied to
+cloudy warm Saturn-type exoplanets around M dwarfs,
+Astronomy and Astrophysics, 692, A222,
+doi: 10.1051/0004-6361/202450753
+Kipping, D. M. 2012, An analytic model for rotational
+modulations in the photometry of spotted stars, MNRAS,
+427, 2487, doi: 10.1111/j.1365-2966.2012.22124.x
+Kipping, D. M. 2013, Efficient, uninformative sampling of
+limb darkening coefficients for two-parameter laws,
+MNRAS, 435, 2152, doi: 10.1093/mnras/stt1435
+
+Kanodia, S., Mahadevan, S., Libby-Roberts, J., et al. 2023,
+TOI-5205b: A Short-period Jovian Planet Transiting a
+Mid-M Dwarf, The Astronomical Journal, 165, 120,
+doi: 10.3847/1538-3881/acabce
+
+Komacek, T. D., & Showman, A. P. 2016, Atmospheric
+Circulation of Hot Jupiters: Dayside-Nightside
+Temperature Differences, ApJ, 821, 16,
+doi: 10.3847/0004-637X/821/1/16
+
+Kanodia, S., Canas, C., Libby-Roberts, J., et al. 2023, Red
+Dwarfs and the Seven Giants: First Insights into the
+Atmospheres of Giant Exoplanets around M-dwarf Stars„
+JWST Proposal. Cycle 2, ID. #3171
+
+Kostogryz, N. M., Witzke, V., Shapiro, A. I., et al. 2022,
+Stellar limb darkening. A new MPS-ATLAS library for
+Kepler, TESS, CHEOPS, and PLATO passbands, A&A,
+666, A60, doi: 10.1051/0004-6361/202243722
+
+39
+Laughlin, G., Bodenheimer, P., & Adams, F. C. 2004, The
+
+MacDonald, R. J., & Madhusudhan, N. 2017, HD 209458b
+
+Core Accretion Model Predicts Few Jovian-Mass Planets
+
+in new light: evidence of nitrogen chemistry, patchy
+
+Orbiting Red Dwarfs, The Astrophysical Journal, 612,
+
+clouds and sub-solar water, MNRAS, 469, 1979,
+
+L73, doi: 10.1086/424384
+
+doi: 10.1093/mnras/stx804
+
+Lee, J.-M., Heng, K., & Irwin, P. G. J. 2013, Atmospheric
+
+Madhusudhan, N. 2018, Atmospheric Retrieval of
+
+Retrieval Analysis of the Directly Imaged Exoplanet HR
+
+Exoplanets, ed. H. J. Deeg & J. A. Belmonte (Cham:
+
+8799b, ApJ, 778, 97, doi: 10.1088/0004-637X/778/2/97
+
+Springer International Publishing), 2153–2182,
+
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015a,
+Rovibrational Line Lists for Nine Isotopologues of the
+
+doi: 10.1007/978-3-319-55333-7_104
+Madhusudhan, N., & Seager, S. 2009, A Temperature and
+
+CO Molecule in the X 1 Σ+ Ground Electronic State,
+
+Abundance Retrieval Method for Exoplanet
+
+ApJS, 216, 15, doi: 10.1088/0067-0049/216/1/15
+
+Atmospheres, ApJ, 707, 24,
+
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015b,
+Rovibrational Line Lists for Nine Isotopologues of the
+
+doi: 10.1088/0004-637X/707/1/24
+Mâlin, M., Boccaletti, A., Perrot, C., et al. 2025, First
+
+CO Molecule in the X 1 Σ+ Ground Electronic State,
+
+unambiguous detection of ammonia in the atmosphere of
+
+ApJS, 216, 15, doi: 10.1088/0067-0049/216/1/15
+
+a planetary mass companion with JWST/MIRI
+
+Li, L., Jiang, X., West, R. A., et al. 2018, Less absorbed
+solar energy and more internal heat for Jupiter, Nature
+Communications, 9, 3709,
+doi: 10.1038/s41467-018-06107-2
+
+coronagraphs, A&A, 693, A315,
+doi: 10.1051/0004-6361/202452695
+Marley, M. S., Gelino, C., Stephens, D., Lunine, J. I., &
+Freedman, R. 1999, Reflected Spectra and Albedos of
+
+Lightkurve Collaboration, Cardoso, J. V. d. M. a., Hedges,
+
+Extrasolar Giant Planets. I. Clear and Cloudy
+
+C., et al. 2018, Lightkurve: Kepler and TESS time series
+
+Atmospheres, ApJ, 513, 879, doi: 10.1086/306881
+
+analysis in Python, http://ascl.net/1812.013
+Lodders, K. 2010, in Principles and Perspectives in
+
+Marley, M. S., Saumon, D., Visscher, C., et al. 2021, The
+Sonora Brown Dwarf Atmosphere and Evolution Models
+
+Cosmochemistry, ed. A. Goswami & B. E. Reddy (Berlin,
+
+I. Model Description and Application to Cloudless
+
+Heidelberg: Springer Berlin Heidelberg), 379–417
+
+Atmospheres in Rainout Chemical Equilibrium, The
+
+Loyd, R. O. P., France, K., Youngblood, A., et al. 2016,
+The MUSCLES Treasury Survey. III. X-Ray to Infrared
+Spectra of 11 M and K Stars Hosting Planets, ApJ, 824,
+102, doi: 10.3847/0004-637X/824/2/102
+Lupu, R., Freedman, R., Gharib-Nezhad, E., Visscher, C.,
+& Molliere, P. 2021, Correlated k coefficients for H2-He
+atmospheres; 196 spectral windows and 1460
+
+Astrophysical Journal, 920, 85,
+doi: 10.3847/1538-4357/ac141d
+May, E. M., MacDonald, R. J., Bennett, K. A., et al. 2023,
+Double Trouble: Two Transits of the Super-Earth GJ
+1132 b Observed with JWST NIRSpec G395H, ApJ, 959,
+L9, doi: 10.3847/2041-8213/ad054f
+McKinney, W. 2010, in Proceedings of the 9th Python in
+
+pressure-temperature points, Zenodo.
+
+Science Conference, ed. S. van der Walt & J. Millman, 51
+
+https://zenodo.org/records/7542068
+
+– 56
+
+MacDonald, R. J. 2023, POSEIDON: A Multidimensional
+Atmospheric Retrieval Code for Exoplanet Spectra, The
+Journal of Open Source Software, 8, 4873,
+doi: 10.21105/joss.04873
+
+Miguel, Y., Bazot, M., Guillot, T., et al. 2022, Jupiter’s
+inhomogeneous envelope, A&A, 662, A18,
+doi: 10.1051/0004-6361/202243207
+Mizuno, H. 1980, Formation of the Giant Planets, Progress
+
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020, Why
+
+of Theoretical Physics, 64, 544, doi: 10.1143/PTP.64.544
+
+Is it So Cold in Here? Explaining the Cold Temperatures
+
+Molaverdikhani, K., Henning, T., & Mollière, P. 2019, From
+
+Retrieved from Transmission Spectra of Exoplanet
+
+Cold to Hot Irradiated Gaseous Exoplanets: Fingerprints
+
+Atmospheres, The Astrophysical Journal, 893, L43,
+
+of Chemical Disequilibrium in Atmospheric Spectra, ApJ,
+
+doi: 10.3847/2041-8213/ab8238
+
+883, 194, doi: 10.3847/1538-4357/ab3e30
+
+MacDonald, R. J., & Madhusudhan, N. 2017, HD 209458b
+
+Mollière, P., Wardenier, J. P., Boekel, R. v., et al. 2019,
+
+in new light: evidence of nitrogen chemistry, patchy
+
+petitRADTRANS: a Python radiative transfer package
+
+clouds and sub-solar water, Monthly Notices of the Royal
+
+for exoplanet characterization and retrieval, Astronomy
+
+Astronomical Society, 469, 1979,
+
+& Astrophysics, 627, A67,
+
+doi: 10.1093/mnras/stx804
+
+doi: 10.1051/0004-6361/201935470
+
+40
+Montet, B. T., Crepp, J. R., Johnson, J. A., Howard,
+
+Müller, S., Ben-Yami, M., & Helled, R. 2020a, Theoretical
+
+A. W., & Marcy, G. W. 2014, The TRENDS
+
+versus Observational Uncertainties: Composition of Giant
+
+High-contrast Imaging Survey. IV. The Occurrence Rate
+
+Exoplanets, ApJ, 903, 147,
+
+of Giant Planets around M Dwarfs, The Astrophysical
+
+doi: 10.3847/1538-4357/abba19
+
+Journal, 781, 28, doi: 10.1088/0004-637X/781/1/28
+
+Müller, S., & Helled, R. 2023, Warm giant exoplanet
+
+Morales, J. C., Mustill, A. J., Ribas, I., et al. 2019, A giant
+
+characterisation: current state, challenges and outlook,
+
+exoplanet orbiting a very-low-mass star challenges planet
+
+Frontiers in Astronomy and Space Sciences, 10, 1179000,
+
+formation models, Science, 365, 1441,
+doi: 10.1126/science.aax3198
+Mori, M., Fukui, A., Hirano, T., et al. 2025, Multiband,
+Multiepoch Photometry of the Spot-crossing System
+TOI-3884: Refined System Geometry and Spot
+Properties, AJ, 170, 204, doi: 10.3847/1538-3881/ade2df
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2012,
+Neglected Clouds in T and Y Dwarf Atmospheres, ApJ,
+756, 172, doi: 10.1088/0004-637X/756/2/172
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2015,
+Thermal Emission and Reflected Light Spectra of Super
+Earths with Flat Transmission Spectra, ApJ, 815, 110,
+doi: 10.1088/0004-637X/815/2/110
+Morris, B. M. 2022, fleck: Fast starspot rotational
+modulation light curves„ Astrophysics Source Code
+Library, record ascl:2203.009
+
+doi: 10.3389/fspas.2023.1179000
+Müller, S., & Helled, R. 2024, Can Jupiter’s Atmospheric
+Metallicity Be Different from the Deep Interior? ApJ,
+967, 7, doi: 10.3847/1538-4357/ad3738
+Müller, S., Helled, R., & Cumming, A. 2020b, The
+challenge of forming a fuzzy core in Jupiter, A&A, 638,
+A121, doi: 10.1051/0004-6361/201937376
+Niraula, P., de Wit, J., Hargreaves, R. J., Gordon, I. E., &
+Sousa-Silva, C. 2025, The Detection-versus-retrieval
+Challenge: Titan as an Exoplanet, ApJ, 995, L66,
+doi: 10.3847/2041-8213/ae27c2
+O’Brien, S., Wong, A., Han, T., et al. 2025, Searching for
+GEMS: TOI-5916 b & TOI-6158 b are two Saturn-density
+planets orbiting M2 dwarfs, arXiv e-prints,
+arXiv:2510.11798, doi: 10.48550/arXiv.2510.11798
+Ohno, K., & Fortney, J. J. 2023, Nitrogen as a Tracer of
+
+Movshovitz, N., Bodenheimer, P., Podolak, M., & Lissauer,
+
+Giant Planet Formation. I. A Universal Deep Adiabatic
+
+J. J. 2010, Formation of Jupiter using opacities based on
+
+Profile and Semianalytical Predictions of Disequilibrium
+
+detailed grain physics, Icarus, 209, 616,
+
+Ammonia Abundances in Warm Exoplanetary
+
+doi: 10.1016/j.icarus.2010.06.009
+
+Atmospheres, ApJ, 946, 18,
+
+Mukherjee, S., Batalha, N. E., Fortney, J. J., & Marley,
+M. S. 2023, PICASO 3.0: A One-dimensional Climate
+
+doi: 10.3847/1538-4357/acafed
+Paulose, G., Barton, E. J., Yurchenko, S. N., & Tennyson,
+
+Model for Giant Planets and Brown Dwarfs, The
+
+J. 2015, ExoMol molecular line lists - XII. Line lists for
+
+Astrophysical Journal, 942, 71,
+
+eight isotopologues of CS, MNRAS, 454, 1931,
+
+doi: 10.3847/1538-4357/ac9f48
+Müller, S., & Helled, R. 2021, Synthetic Evolution Tracks
+
+doi: 10.1093/mnras/stv1543
+Piso, A.-M. A., Pegues, J., & Öberg, K. I. 2016, The Role
+
+of Giant Planets, Monthly Notices of the Royal
+
+of Ice Compositions for Snowlines and the C/N/O Ratios
+
+Astronomical Society, 507, 2094,
+
+in Active Disks, ApJ, 833, 203,
+
+doi: 10.1093/mnras/stab2250
+
+doi: 10.3847/1538-4357/833/2/203
+
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024,
+
+Pollack, J. B., Hubickyj, O., Bodenheimer, P., et al. 1996,
+
+Evidence for Morning-to-Evening Limb Asymmetry on
+
+Formation of the Giant Planets by Concurrent Accretion
+
+the Cool Low-Density Exoplanet WASP-107b, Nature
+
+of Solids and Gas, Icarus, 124, 62,
+
+Astronomy, 8, 1562, doi: 10.1038/s41550-024-02367-9
+
+doi: 10.1006/icar.1996.0190
+
+Murray, C. A., & Berta-Thompson, Z. 2026, Quantifying
+
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+
+the Impact of Starspot-crossing Events on Retrieved
+
+2018a, ExoMol molecular line lists XXX: a complete
+
+Parameters from Transit Lightcurves, AJ, 171, 344,
+
+high-accuracy line list for water, MNRAS, 480, 2597,
+
+doi: 10.3847/1538-3881/ae5b74
+
+doi: 10.1093/mnras/sty1877
+
+Murray, C. A., Garcia, L., Rackham, B. V., et al. 2026, A
+
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+
+Panchromatic JWST Spectrum of a Giant Starspot on
+
+2018b, ExoMol molecular line lists XXX: a complete
+
+the Fully Convective M Dwarf TOI-3884, ApJ, 1003, L45,
+
+high-accuracy line list for water, MNRAS, 480, 2597,
+
+doi: 10.3847/2041-8213/ae6fb6
+
+doi: 10.1093/mnras/sty1877
+
+41
+Poser, A. J., Nettelmann, N., & Redmer, R. 2019, The
+Effect of Clouds as an Additional Opacity Source on the
+Inferred Metallicity of Giant Exoplanets, Atmosphere,
+10, 664, doi: 10.3390/atmos10110664
+
+Sellke, T., Bayarri, M. J., & Berger, J. O. 2001, Calibration
+of p Values for Testing Precise Null Hypotheses, The
+American Statistician, 55, 62.
+http://www.jstor.org/stable/2685531
+
+Querry, M. R. 1998, Optical Constants of Minerals and
+Other Materials from the Millimeter to the Ultraviolet
+(Chemical Research, Development & Engineering Center,
+U.S. Army Armament Munitions Chemical Command)
+
+Silva-Valio, A., Lanza, A. F., Alonso, R., & Barge, P. 2010,
+Properties of starspots on CoRoT-2, A&A, 510, A25,
+doi: 10.1051/0004-6361/200911904
+
+Quintana, E. V., Dotson, J. L., Colón, K. D., et al. 2024, in
+Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 13092, Space Telescopes
+and Instrumentation 2024: Optical, Infrared, and
+Millimeter Wave, ed. L. E. Coyle, S. Matsuura, & M. D.
+Perrin, 1309214, doi: 10.1117/12.3020633
+Quirrenbach, A., Passegger, V. M., Trifonov, T., et al. 2022,
+The CARMENES search for exoplanets around M dwarfs
+- Two Saturn-mass planets orbiting active stars,
+Astronomy & Astrophysics, 663, A48,
+doi: 10.1051/0004-6361/202142915
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, The
+Transit Light Source Effect: False Spectral Features and
+Incorrect Densities for M-dwarf Transiting Planets, The
+Astrophysical Journal, 853, 122,
+doi: 10.3847/1538-4357/aaa08c
+Reylé, C., Jardine, K., Fouqué, P., et al. 2021, The 10
+parsec sample in the Gaia era, Astronomy and
+Astrophysics, 650, A201,
+doi: 10.1051/0004-6361/202140985
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Early Release Science of the exoplanet WASP-39b with
+JWST NIRSpec PRISM, Nature, 614, 659,
+doi: 10.1038/s41586-022-05677-y
+Sabotta, S., Schlecker, M., Chaturvedi, P., et al. 2021, The
+CARMENES search for exoplanets around M dwarfs.
+Planet occurrence rates from a subsample of 71 stars,
+A&A, 653, A114, doi: 10.1051/0004-6361/202140968
+
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+A warm Neptune’s methane reveals core mass and
+vigorous atmospheric mixing, Nature, 630, 831,
+doi: 10.1038/s41586-024-07395-z
+Sousa-Silva, C., Al-Refaie, A. F., Tennyson, J., &
+Yurchenko, S. N. 2015, ExoMol line lists - VII. The
+rotation-vibration spectrum of phosphine up to 1500 K,
+MNRAS, 446, 2337, doi: 10.1093/mnras/stu2246
+Speagle, J. S. 2020, DYNESTY: a dynamic nested sampling
+package for estimating Bayesian posteriors and evidences,
+MNRAS, 493, 3132, doi: 10.1093/mnras/staa278
+Steinrueck, M. E., Koskinen, T., Lavvas, P., et al. 2023,
+Photochemical Hazes Dramatically Alter Temperature
+Structure and Atmospheric Circulation in 3D
+Simulations of Hot Jupiters, ApJ, 951, 117,
+doi: 10.3847/1538-4357/acd4bb
+Stevenson, D. J. 1982, Formation of the giant planets,
+Planet. Space Sci., 30, 755,
+doi: 10.1016/0032-0633(82)90108-8
+Stock, J. W., Kitzmann, D., Patzer, A. B. C., & Sedlmayr,
+E. 2018, FastChem: A computer program for efficient
+complex chemical equilibrium calculations in the
+neutral/ionized gas phase with applications to stellar and
+planetary atmospheres, Monthly Notices of the Royal
+Astronomical Society, 479, 865,
+doi: 10.1093/mnras/sty1531
+STScI Development Team. 2013, pysynphot: Synthetic
+photometry software package„ Astrophysics Source Code
+Library, record ascl:1303.023 http://ascl.net/1303.023
+
+Sandoval, A., Cañas, C. I., Kanodia, S., et al. 2026,
+Searching for GEMS: TOI-5349 b is a Saturn-like Planet
+Orbiting a Metal-rich Early M Dwarf, AJ, 171, 43,
+doi: 10.3847/1538-3881/ae16a2
+
+Sumida, V. Y. D., Estrela, R., Swain, M., & Valio, A. 2026,
+Where does the simplified stellar contamination model
+fail in exoplanet transmission spectroscopy?, A&A, 706,
+A281, doi: 10.1051/0004-6361/202556358
+
+Schwartz, J. C., & Cowan, N. B. 2015, Balancing the
+energy budget of short-period giant planets: evidence for
+reflective clouds and optical absorbers, MNRAS, 449,
+4192, doi: 10.1093/mnras/stv470
+
+Terragni, J., Gordon, I. E., Adkins, E. M., et al. 2025,
+Collision induced absorption in HITRAN2024: Enhanced
+and improved data for atmospheric and planetary
+studies, J. Quant. Spec. Radiat. Transf., 347, 109631,
+doi: 10.1016/j.jqsrt.2025.109631
+
+Schwartz, J. C., Kashner, Z., Jovmir, D., & Cowan, N. B.
+2017, Phase Offsets and the Energy Budgets of Hot
+Jupiters, ApJ, 850, 154, doi: 10.3847/1538-4357/aa9567
+Schwarz, G. 1978, Estimating the Dimension of a Model,
+Annals of Statistics, 6, 461, doi: 10.1214/aos/1176344136
+
+Thorngren, D. P., & Fortney, J. J. 2018, Bayesian Analysis
+of Hot-Jupiter Radius Anomalies: Evidence for Ohmic
+Dissipation?, AJ, 155, 214,
+doi: 10.3847/1538-3881/aaba13
+
+42
+Thorngren, D. P., Fortney, J. J., Murray-Clay, R. A., &
+Lopez, E. D. 2016, The Mass-Metallicity Relation for
+Giant Planets, ApJ, 831, 64,
+doi: 10.3847/0004-637X/831/1/64
+Thorngren, D. P., Gao, P., & Fortney, J. J. 2019, The
+Intrinsic Temperature and Radiative-Convective
+Boundary Depth in the Atmospheres of Hot Jupiters,
+The Astrophysical Journal Letters, 884, L6,
+doi: 10.3847/2041-8213/ab43d0
+Thorngren, D. P., Sing, D. K., & Mukherjee, S. 2026,
+Bayesian Model Comparison and Significance:
+Widespread Errors and How to Correct Them, ApJS,
+283, 10, doi: 10.3847/1538-4365/ae0e71
+Townsend, R., & Lopez, A. 2023, MSG: A software package
+for interpolating stellar spectra in pre-calculated grids,
+The Journal of Open Source Software, 8, 4602,
+doi: 10.21105/joss.04602
+Triantafillides, A., Beatty, T. G., Nixon, M. C., et al. 2026,
+The Identification of CS2 and Evidence for
+Carbon-Sulfur Chemical Coupling in a Warm Giant
+Exoplanet Atmosphere, arXiv e-prints, arXiv:2604.13168,
+doi: 10.48550/arXiv.2604.13168
+Tsai, S.-M., Lyons, J. R., Grosheintz, L., et al. 2017,
+VULCAN: An Open-source, Validated Chemical Kinetics
+Python Code for Exoplanetary Atmospheres, The
+Astrophysical Journal Supplement Series, 228, 20,
+doi: 10.3847/1538-4365/228/2/20
+Tsai, S.-M., Malik, M., Kitzmann, D., et al. 2021, A
+Comparative Study of Atmospheric Chemistry with
+VULCAN, The Astrophysical Journal, 923, 264,
+doi: 10.3847/1538-4357/ac29bc
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, ExoMol molecular line lists - XIV. The
+rotation-vibration spectrum of hot SO2 , MNRAS, 459,
+3890, doi: 10.1093/mnras/stw849
+van der Walt, S., Colbert, S. C., & Varoquaux, G. 2011,
+The NumPy Array: A Structure for Efficient Numerical
+Computation, Computing in Science and Engineering, 13,
+22, doi: 10.1109/MCSE.2011.37
+Venot, O., Hébrard, E., Agúndez, M., Decin, L., &
+Bounaceur, R. 2015, New chemical scheme for studying
+carbon-rich exoplanet atmospheres, A&A, 577, A33,
+doi: 10.1051/0004-6361/201425311
+Venot, O., Parmentier, V., Blecic, J., et al. 2020, Global
+Chemistry and Thermal Structure Models for the Hot
+Jupiter WASP-43b and Predictions for JWST, ApJ, 890,
+176, doi: 10.3847/1538-4357/ab6a94
+Venturini, J., & Helled, R. 2020, Jupiter’s heavy-element
+enrichment expected from formation models, A&A, 634,
+A31, doi: 10.1051/0004-6361/201936591
+
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+SciPy 1.0: fundamental algorithms for scientific
+computing in Python, Nature Methods, 17, 261,
+doi: 10.1038/s41592-019-0686-2
+Wahl, S. M., Hubbard, W. B., Militzer, B., et al. 2017,
+Comparing Jupiter interior structure models to Juno
+gravity measurements and the role of a dilute core,
+Geophys. Res. Lett., 44, 4649,
+doi: 10.1002/2017GL073160
+Welbanks, L., & Madhusudhan, N. 2022, On Atmospheric
+Retrievals of Exoplanets with Inhomogeneous
+Terminators, ApJ, 933, 79,
+doi: 10.3847/1538-4357/ac6df1
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, A high
+internal heat flux and large core in a warm Neptune
+exoplanet, Nature, 630, 836,
+doi: 10.1038/s41586-024-07514-w
+Winters, J. G., Henry, T. J., Lurie, J. C., et al. 2015, The
+Solar Neighborhood. XXXV. Distances to 1404 m Dwarf
+Systems Within 25 pc in the Southern Sky, The
+Astronomical Journal, 149, 5,
+doi: 10.1088/0004-6256/149/1/5
+Woitke, P., Helling, C., Hunter, G. H., et al. 2018,
+Equilibrium chemistry down to 100 K. Impact of silicates
+and phyllosilicates on the carbon to oxygen ratio, A&A,
+614, A1, doi: 10.1051/0004-6361/201732193
+Youngblood, A., France, K., Loyd, R. O. P., et al. 2016,
+The MUSCLES Treasury Survey. II. Intrinsic LYα and
+Extreme Ultraviolet Spectra of K and M Dwarfs with
+Exoplanets*, ApJ, 824, 101,
+doi: 10.3847/0004-637X/824/2/101
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., &
+Waldmann, I. P. 2017, A hybrid line list for CH4 and hot
+methane continuum, A&A, 605, A95,
+doi: 10.1051/0004-6361/201731026
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020a, ExoMol line lists - XXXIX.
+Ro-vibrational molecular line list for CO2 , MNRAS, 496,
+5282, doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020b, ExoMol line lists - XXXIX.
+Ro-vibrational molecular line list for CO2 , MNRAS, 496,
+5282, doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, ExoMol line lists - LVII. High accuracy
+ro-vibrational line list for methane (CH4 ), MNRAS, 528,
+3719, doi: 10.1093/mnras/stae148
+
+43
+Zhang, M., Chachan, Y., Kempton, E. M. R., & Knutson,
+H. A. 2019, Forward Modeling and Retrievals with
+PLATON, a Fast Open-source Tool, PASP, 131, 034501,
+doi: 10.1088/1538-3873/aaf5ad
+Zhang, M., Chachan, Y., Kempton, E. M.-R., Knutson,
+H. A., & Chang, W. H. 2020, PLATON II: New
+Capabilities and a Comprehensive Retrieval on HD
+189733b Transit and Eclipse Data, The Astrophysical
+Journal, 899, 27, doi: 10.3847/1538-4357/aba1e6
+
+Zhang, M., Paragas, K., Bean, J. L., et al. 2025, Retrievals
+on NIRCam Transmission and Emission Spectra of HD
+189733b with PLATON 6, a GPU Code for the JWST
+Era, AJ, 169, 38, doi: 10.3847/1538-3881/ad8cd2
+Zhang, M., Xue, Q., Yang, J., et al. 2026, C, N, O, S, and
+photochemistry in a temperate giant planet orbiting a
+late M dwarf, arXiv e-prints, arXiv:2606.23774,
+doi: 10.48550/arXiv.2606.23774
+
+44
+APPENDIX
+
+A. LIMB-DARKENING COMPARISON
+
+For the Eureka1 reduction, we allowed the limb darkening parameters to float and implemented wide uniform
+priors using the Kipping 2013 (D. M. Kipping 2013) prescription for a quadratic limb darkening law. Limb darkening
+prescriptions have been extensively studied for the effect they have on extracted abundances (e.g., L.-P. Coulombe
+et al. 2024; R. E. Keers et al. 2024). As a test, we adopted different limb darkening prescriptions by also implementing
+different stellar grids from ExoTiC-LD for one of our reductions in order to observe what effects they had on our
+resulting spectra. We find that the transmission spectrum is most affected by limb-darkening choices blueward of 3
+µm (Figure 17). We note that none of the stellar grids were able to fully capture the complexities that arose in our
+spectra, although the stellar grids were much more representative of the data than is the case for other GEMS (S.
+Kanodia et al. 2023). In order to avoid biasing our data with a pre-computed stellar grid, we proceed with Kipping
+2013 (D. M. Kipping 2013) free limb darkening as our final limb-darkening prescription.
+
+Transit Depth (Rp /R ) 2
+
+0.035
+
+Kipping 2013
+
+Kurucz
+
+MPS1
+
+MPS2
+
+PHOENIX
+
+0.034
+0.033
+0.032
+0.031
+0.030
+5
+
+(O − C)/σ
+
+1σ
+
+0
+5
+
+1
+
+0.8
+
+2
+Kurucz
+MPS1
+
+3
+
+4
+
+Wavelength ( m)
+
+MPS2
+PHOENIX
+
+5
+
+0.8
+
+Kipping 2013
+
+0.6
+
+0.6
+
+u2
+
+u1
+
+0.4
+0.4
+
+0.2
+0.0
+
+0.2
+
+0.2
+0.0
+
+1
+
+2
+
+3
+
+4
+
+Wavelength ( m)
+
+5
+
+1
+
+2
+
+3
+
+4
+
+Wavelength ( m)
+
+5
+
+Figure 17. Top: HATS-6 b transmission spectra for visit 1. The spectra shown are derived using fixed quadratic limb-darkening
+coefficients (u1 and u2 ) from ExoTiC-LD or fitting for the quadratic limb-darkening coefficients following the parametrization
+from D. M. Kipping (2013) (q1 and q2 ) and labeled as such. Middle: The residuals (O-C) with respect to the free limbdarkening spectra (labeled “Kipping 2013”). The residuals are divided by the observed error of the “Kipping 2013” spectrum.
+Bottom: The resulting limb-darkening coefficients, u1 and u2, for each implementation
+
+45
+B. BIN-THEN-FIT VS FIT-THEN-BIN
+
+During our reductions, we employ two different binning strategies: “bin-then-fit” v.s. “fit-then-bin”. In order to test
+the effect of different binning strategies in the data, we tested were the following: “bin-then-fit” v.s. “fit-then-bin”.
+Binning before spectroscopic fitting leads to less computationally intensive fitting, but it may also hide important
+outliers that bias the resulting spectra. Fitting the light curves in native resolution first may also lead to smaller
+uncertainties in the extracted spectra (L.-P. Coulombe et al. 2024). Testing these approaches with the same reduction
+(ExoticJEDI) we find that the “fit-then-bin” v.s. “bin-then-fit” approaches led to some differences in the resulting
+spectra. Especially redder than 4 µm and when a light curve with high correlated noise was not masked in the binning
+stage (Figure 18). In order to avoid any biases from outliers and maximize the amount of information we can extract
+from the spectra, we proceed with a pixel-level resolution spectral fit.
+
+Transit Depth (Rp /R ∗ )2
+
+3.45 1e 2
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+Bin-then-fit
+3.10
+Fit-then-bin
+3.05
+3
+2
+1
+0
+1
+
+Residuals/σ
+
+2
+
+σ
+
+3
+
+2σ
+1
+
+2
+
+3
+Wavelength ( m)
+
+4
+
+5
+
+Figure 18. Top: The transmission spectra resulting from two different binning approaches. For one approach, we fit the light
+curves at the pixel-level, resulting in ∼ 470 channels that we then bin down to a binned wavelength grid of 120 channels that
+are 40 nm wide. For the other, we employ the 120 channel wavelength grid at the light curve fitting stage, and bin our light
+curves before fitting them. The high residual difference around 1.5 µm is directly caused by a hot pixel in the trace that created
+high correlated noise in one of the light curves. This hot pixel was easily removed at the pixel-level resolution, but was not
+identified by the light-curve binning routine and in turn biased that data point for the “bin-then-fit” strategy, highlighting the
+dangers of binning at the light-curve stage. Bottom: Residuals with respect to the uncertainties in the first approach. The
+binning approach affects the data redder than 4 µm most.
+
+46
+C. CHROMATIC SPOT FITTING
+
+We also investigated the chromatic effect of spot crossings with spotrod by running spectral fits for our best-fit
+spot configurations (see §3.4.1). We do this by holding all spot parameters constant except the spot contrast. Despite
+our white light curves highly favoring a spot crossing configuration, we do not find notable differences in the resulting
+spectra between our non-spotted and spotted configurations (Figure 19). The same spots that were evident in the
+white light curve were not resolved spectroscopically with confidence. Because the wavelength-dependent transit depths
+generally demonstrated no sensitivity to spot crossings, we adopted the simplest model without spots. This decision
+was made in order to avoid any overfitting due to higher model complexity and any degeneracies that might arise from
+limb darkening since one of our spots is in the limb. The white light curve fits themselves presented some signs of
+over-fitting, especially for visit 2 (see Figure 1), and because limb-darkening is fitted freely, having a spot on the limb
+can be highly degenerate with limb-darkening effects.
+3.45 1e 2
+3.40
+
+Transit Depth (Rp /R ∗ )2
+
+3.35
+3.30
+3.25
+3.20
+3.15
+3.10
+3.05
+3.45 1e 2
+
+Eureka1 Spot-fit Visit 1
+Eureka1 Visit 1
+
+3.40
+
+Transit Depth (Rp /R ∗ )2
+
+3.35
+3.30
+3.25
+3.20
+3.15
+3.10
+
+(O-C)/σ
+
+3.05
+0.05
+
+0.00
+
+0.05
+
+Eureka1 Spot-fit Visit 2
+Euereka1 Visit 2
+
+Visit 1
+Visit 2
+1σ
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 19. Top: Transmission spectra for visit 1 with and without spot contrast fitted. Middle: Transmission spectra for
+visit 2 with and without spot contrast fitted. Bottom: Residuals (O-C) with respect to the uncertainties of the transmission
+spectra without spot fitting. We stress the fact that our residuals are zoomed in to a ± 0.05 σ axis in order to show any
+structure, highlighting the minimal difference between these fits.
+
+47
+D. LIMB ASYMMETRIES
+
+We also investigated the possibility of limb asymmetries in our data using both catwoman (K. Jones & N. Espinoza
+2020; N. Espinoza & K. Jones 2021) and harmonica (D. Grant & H. R. Wakeford 2023) for our analysis. In both
+cases, catwoman and harmonica, we found high negative correlation between the resulting limb spectra (see Figure 20Figure 23). We ran these tests both on the pixel-level and binned wavelength grid. The conclusions were consistent
+for both resolutions. Therefore, we once again proceed with our simplest model, assuming that no limb asymmetries
+are present.
+5.5 1e 2
+5.0
+
+catwoman morning limb
+catwoman evening limb
+
+Transit Depth (Rp /R ∗ )2
+
+4.5
+4.0
+3.5
+3.0
+2.5
+2.0
+
+High Negative Correlation; p-value: 3.98E-34
+1.5 Pearson R = -0.94
+Spearman R = -0.91
+Kendall Tau =-0.76
+1.0
+
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 20. The resulting transmission spectra for each limb with catwoman for visit 1, the correlation factors show that the
+resulting limb spectra are highly correlated.
+
+5.0 1e 2
+
+Transit Depth (Rp /R ∗ )2
+
+4.5
+
+catwoman morning limb
+catwoman evening limb
+
+4.0
+3.5
+3.0
+2.5
+2.0
+1.5
+
+High Negative Correlation; p-value: 2.95E-12
+Pearson R = -0.74
+Spearman R = -0.6
+Kendall Tau =-0.43
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 21. The resulting transmission spectra for each limb with catwoman for visit 2, the correlation factors show that the
+resulting limb spectra are highly correlated.
+
+48
+3.8 1e 2
+
+harmonica morning limb
+harmonica evening limb
+
+Transit Depth (Rp /R ∗ )2
+
+3.6
+
+3.4
+
+3.2
+
+3.0
+
+2.8
+
+2.6
+
+High Negative Correlation; p-value: 1.16E-13
+Pearson R = -0.65
+Spearman R = -0.63
+Kendall Tau =-0.46
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 22. The resulting transmission spectra for each limb with harmonica for visit 1, the correlation factors show that the
+resulting limb spectra are highly correlated.
+4.0 1e 2
+
+Transit Depth (Rp /R ∗ )2
+
+3.8
+
+harmonica morning limb
+harmonica evening limb
+
+3.6
+3.4
+3.2
+3.0
+2.8
+2.6
+
+High Negative Correlation; p-value: 7.45E-11
+Pearson R = -0.76
+Spearman R = -0.55
+Kendall Tau =-0.4
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 23. The resulting transmission spectra for each limb with harmonica for visit 2, the correlation factors show that the
+resulting limb spectra are highly correlated.
+
+49
+E. COMPARISON OF THE TRANSMISSION SPECTRA BY REDUCTION
+
+Figure 24 presents a comparison of both visits for all three reductions described in §3. For all reductions, we
+consistently observe a slight difference (< 2σ) between both visits (e.g., near 2.8 − 3.5 µm or 4.2 µm), suggesting that
+the change in visits is independent of the choices made during the data reduction and may reflect a change in the
+surface of HATS-6.
+
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+
+Eureka1, Visit 1
+Eureka1, Visit 2
+
+Transit Depth (Rp /R ∗ )2 %
+
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+
+ExoticJEDI, Visit 1
+ExoticJEDI, Visit 2
+
+3.40
+3.35
+3.30
+3.25
+3.20
+3.15
+
+Eureka2, Visit 1
+Eureka2, Visit 2
+1
+
+2
+
+3
+
+Wavelength ( m)
+
+4
+
+5
+
+Figure 24. The finalized, binned transmission spectra, shown by code, using Eureka1, ExoticJEDI, and Eureka2 reductions.
+We find a generally good agreement for the visits between both visits, on average within 2 σ of each other. The binned spectra
+have 120 spectral channels with 40nm bins.
+
+50
+F. FULL CHEMISTRY FITS
+
+We performed our first exploratory retrievals using the co-added ExoticJEDI reductions as well as a relaxed
+convergence criterion (∆ ln Z = 10). The full chemistry fits included opacities for: H2 O, CH4 , CO2 , CO, SO2 ,
+NH3 , C2 H2 , H2 S, PH3 , C2 H4 , and C2 H6 , as well as CIA from H2 –H2 , H2 –He, H2 –CH4 , CO2 –H2 , CO2 –CO2 , and
+CO2 –CH4 . We allowed the logarithmic mixing ratio of each of the listed species to float freely within prior bounds
+[U(−14.00, −1.00)] while maintaining evenly mixed vertical gas abundances. In Figure 25 we showcase the corner plot
+results from our full chemistry run with the binned coadded data (ln Z = 821.36) from this preliminary set of retrieval
+fits. We highlight the considerably low Teq of 380 K and the high retrieved abundance of C2 H4 . These findings drove
+us to further explore and constrain our retrievals (see §5.2.2 - §5.3.2) using physically motivated chemical species from
+our VULCAN forward models (Figure 7).
+
+.0004
+R p, ref = 1.0351 +0
+−0.0004
+
+T
+log CO 2
+log CH 4
+log H 2 O
+12 10 8 6 8 7 6 5 6.0 5.4 4.8 4.2 300 350 400 450
+
+T = 380 +22
+−23
+
+.23
+log H 2 O = −4.95 +0
+−0.25
+
+20
+log CH 4 = −5.62 −+00..21
+
+.50
+log CO 2 = −7.51 +0
+−0.54
+
+log CO
+
+12 10 8 6
+
+46
+log CO = −10.44 −+22..40
+
+log SO 2
+
+12 10 8
+
+.19
+log SO 2 = −10.89 +2
+−2.11
+
+log NH 3
+
+12 10 8 6
+
+45
+log NH 3 = −8.23 −+13..95
+
+log C 2 H 2
+log HCN
+12 10 8 6 12.5 10.0 7.5 5.0
+
+.47
+log HCN = −5.81 +0
+−3.56
+
+61
+log C 2 H 2 = −8.06 −+13..88
+
+log C 2 H 4
+
+12 10 8 6 10 8 6 4
+
+.34
+log C 2 H 4 = −5.57 +0
+−0.36
+
+log C 2 H 6
+
+39
+log C 2 H 6 = −10.49 −+22..34
+
+log H 2 S
+
+12 10 8 6
+
+.45
+log H 2 S = −10.28 +2
+−2.48
+
+log PH 3
+
+12 10 8
+
+62
+log PH 3 = −11.67 −+11..59
+
+log CS 2
+
+12 10 8 6
+
+.31
+log CS 2 = −9.60 +2
+−2.98
+
+log H 2 O
+
+log CH 4
+
+log CO 2
+
+log CO
+
+log NH 3
+
+log HCN
+
+log C 2 H 2
+
+log C 2 H 4
+
+log C 2 H 6
+
+log H 2 S
+
+12
+10
+8
+12
+10
+8
+6
+
+12
+10
+8
+log SO 2
+
+log PH 3
+
+log CS 2
+
+Figure 25. Retrieved parameters and abundances for our best-fit free chemistry runs.
+
+12
+.
+10 5
+.0
+7.5
+5.0
+
+T
+
+12
+10
+8
+6
+12
+.
+10 5
+.0
+7.5
+5.0
+12
+10
+8
+6
+10
+8
+6
+4
+12
+10
+8
+6
+12
+10
+8
+6
+
+R p, ref
+
+12
+10
+8
+6
+12
+10
+8
+6
+
+1.0
+1.034
+1.035
+1.036
+3037
+350
+400
+450
+0
+6.0
+5.4
+4.8
+4.2
+8
+7
+6
+5
+
+CS
+12 1log
+.5 0.0 7.5 5.0
+
+87
+log CS = −9.78 −+22..81
+
+log CS
+
+51
+G. TESTING DIFFERENT PRESSURE TEMPERATURE PROFILE
+
+For our retrievals, we tested fitting for a Guillot (T. Guillot 2010) temperature-pressure profile; χ2ν = 1.94 and ln
+Z = 822.07. We ran these tests assuming a clear atmosphere with full chemistry. The test yielded slightly better
+statistical evidence than the original fit (χ2ν = 1.97, ln Z = 821.36). Aside from yielding a Teq of 255 K and a Tint
+of 138 K, the abundances derived from the Guillot profile fit were indistinguishable from the original fit. This was
+because the best-fit temperature-pressure profile was mostly isothermal in the regions of the atmosphere probed by
+our transmission spectra (Figure 26). We had less successful results while employing the Madhusudhan and Seager
+pressure-temperature profile (N. Madhusudhan & S. Seager 2009). We retrieved an isotherm (see Figure 27) and
+produced a worse fit to the data (χ2ν = 2.08) than the isothermal full chemistry fit. In the end, from these tests we
+concluded that including a more complex and flexible thermal profile did not resolve the low Teq retrieved nor did it
+add any information to our retrievals.
+
+10 7
+10 6
+10 5
+
+Pressure (bar)
+
+10 4
+10 3
+10 2
+10 1
+100
+101
+102
+
+Retrieved P-T Profile (Median)
+Retrieved P-T Profile (1σ)
+Retrieved P-T Profile (2σ)
+
+0
+
+100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400
+
+Temperature (K)
+
+Figure 26. The retrieved Guillot pressure-temperature profile and its 2σ constraints. The profile remains mostly isothermal
+at our temperatures probed. The upper 2σ uncertainties get close to our photometric Teq (712 K), yet the derived abundances
+are nearly indistinguishable from our isothermal retrieval.
+
+52
+
+10 7
+10 6
+10 5
+
+Pressure (bar)
+
+10 4
+10 3
+10 2
+10 1
+100
+101
+102
+
+Retrieved P-T Profile (Median)
+Retrieved P-T Profile (1σ)
+Retrieved P-T Profile (2σ)
+
+0
+
+100
+
+200
+
+300
+
+400
+
+500
+
+Temperature (K)
+
+600
+
+700
+
+800
+
+Figure 27. The retrieved Madhusudhan and Seager pressure-temperature profile and its 2σ constraints. The profile remains
+isothermal at our temperatures probed. The upper 2σ uncertainties still do not encompass our photometric Teq (712 K).
+H. PRESSURE CONTRIBUTIONS
+
+In order to relate our free chemistry retrievals back to our chemically consistent forward models, we generate total
+pressure contribution plots that highlight the general strength of spectral contributions throughout our pressure grid
+(Figure 28). We iteratively generated pressure contribution plots for most of our retrievals as an analysis tool.
+
+53
+
+Figure 28. Pressure contribution plot for our final model M2.5. The darker regions signify that the contribution from all
+opacity sources in the transmission spectra is at its highest in those regions.
+I. MODEL COMPARISONS
+
+During model comparison, we had two high-evidence models to choose between. The first model (M2.4) parametrized
+clouds as a gray cloud deck with cloud-top pressure log(P) and TLS as a stellar surface with a spot coverage fraction,
+photosphere temperature, spot temperature, photosphere log(g), and spot log(g). The second model (M2.5) also
+parametrized a gray cloud deck, along with a haze slope (log a and γ). This meant that M2.4 had two free parameters
+more than M2.5, and we took this into consideration during our model selection since higher model complexity might
+make it easier for the model to fit the data in ways that might not be physically motivated. Due to this, we also
+analyzed the M2.4 posteriors and found that the spot temperature to be consistently unphysically low for an M-dwarf
+(1000 K less than the stellar photosphere) (M. Mori et al. 2025). By integrating the spot contrast in our white light
+curve spot fits, we derive spot temperatures of 3130 K for visit 1 and 3761 K for visit 2. Yet, we are retrieving spot
+temperatures of 2395 K for visit 1 and 2679 K for visit 2. Adjusting priors for the spot temperature did not alleviate
+this issue, causing the posterior to constantly hit lower prior bounds, or produce spot coverage fractions that were
+near-negligible (less than 3%). Both the presence of TLS and haze are physically motivated for this planet, but our
+M2.5 model yielded more consistent results across visits and more consistent metallicity and C/O as a result. In
+Figure 29 and Figure 30 we show the full posteriors of M2.4 and M2.5 overplotted by visit to show that the retrieved
+abundances are near equal for both models except for H2 O which was degenerate with the TLS parameters for one of
+our visit 1. In the end, our conclusion that HATS-6 b is low metallicity is impervious to model selection, while the
+C/O is sensitive to the unconstrained water feature in visit 1 if TLS is employed in the model. We show the full priors
+and posteriors for M2.4 (Clouds+TLS) in Table 8.
+
+54
+
+Table 8. Atmospheric retrieval priors and posteriors for the M2.4 model with clouds and TLS
+using POSEDION. The abundances are the volume mixing ratios for each species.
+Parameters
+Rp, ref
+T
+log H2 O
+log CH4
+log NH3
+log CO2
+log CO
+log H2 S
+log CS2
+log CS
+log Pcloud
+fspot
+Tspot
+Tphot
+log gspot
+log gphot
+log[C/O]
+log[M/H]
+log[C/H]
+log[O/H]
+log[S/H]
+log[N/H]
+χ2ν
+ln Z
+
+Priors
+
+Visit 1
+
+Visit 2
+
+Co-added
+
+U(0.85, 1.15)
+U(200.00, 1500.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−14.00, −1.00)
+U(−4, 1)
+U(0, 1)
+U(2300, 1.2 ∗ T∗ )
+N (T∗ , 54)
+U(log gphot − 0.5, log gphot + 0.5)
+U(log gphot − 0.5, log gphot + 0.5)
+···
+···
+···
+···
+···
+···
+···
+···
+
+1.016+0.004
+−0.004
+499+39
+−35
+−9.74+2.66
+−2.86
+−5.23+0.18
+−0.19
+−6.05+0.20
+−0.22
+−6.85+0.49
+−0.50
+−10.10+2.62
+−2.60
+−8.87+3.13
+−3.49
+−10.70+2.23
+−2.22
+−4.93+0.93
+−4.55
+−0.58+0.60
+−0.19
+0.04+0.01
+−0.01
+2394.3+112.3
+−67.4
+3830.0+38.2
+−26.3
+4.68+0.32
+−0.33
+4.75+0.28
+−0.37
+1.73+0.783
+−0.664
+−1.759+0.78
+−0.633
+−1.429+0.76
+−0.51
+−3.357+0.48
+−0.496
+
+1.021+0.003
+−0.004
+570+52
+−43
+−4.69+0.38
+−0.36
+−5.22+0.29
+−0.31
+−6.11+0.31
+−0.38
+−7.50+0.74
+−1.89
+−10.35+2.60
+−2.46
+−8.90+3.09
+−3.28
+−5.84+0.77
+−1.22
+−9.46+3.26
+−3.06
+−1.11+0.14
+−0.16
+0.02+0.01
+−0.01
+2697.1+443.7
+−267.9
+3833.3+39.8
+−28.2
+4.71+0.30
+−0.35
+4.63+0.34
+−0.32
+−1.996+0.344
+−0.24
+−1.69+0.385
+−0.333
+−1.722+0.403
+−0.348
+−1.637+0.376
+−0.359
+
+< 1.95
+−2.122+0.204
+−0.221
+1.30
+2598.83
+
+< 1.68
+−2.179+0.312
+−0.37
+1.26
+2597.95
+
+1.025+0.003
+−0.005
+524+43
+−35
+−5.18+0.28
+−0.34
+−5.30+0.18
+−0.19
+−6.22+0.21
+−0.24
+−7.26+0.39
+−0.42
+−9.10+2.73
+−3.23
+−10.12+2.73
+−2.57
+−7.30+2.38
+−4.44
+−7.30+2.38
+−4.44
+−0.77+0.14
+−0.12
+0.03+0.01
+−0.00
+3194.9+286.8
+−714.6
+3829.6+38.2
+−26.1
+4.50+0.45
+−0.26
+4.91+0.17
+−0.30
+0.006+0.56
+−0.291
+−2.0+0.2
+−0.2
+−1.807+0.401
+−0.24
+−2.094+0.275
+−0.327
+< 1.00
+−2.285+0.208
+−0.24
+1.75
+827.12
+
+Note—All chemical ratios are with respect to solar except C/O which is in native units. For
+reference, the Solar C/O in dex is log[C/O] = -0.25.
+
+55
+
+003
+R p, ref = 1.017 −+00..004
+001
+R p, ref = 1.032 −+00..001
+
+T
+log H 2 O
+12 10 7 5 36 42 48 54
+.5 .0 .5 .0 0 0 0 0
+
+T = 469 +26
+−25
+T = 499 +56
+−44
+
+Royalblue: Visit 1, sanschem, Clouds + TLS
+Maroon: Visit 1, sanschem, Clouds + Haze
+
+72
+log H 2 O = −10.27 −+22..54
+39
+log H 2 O = −5.39 −+00..47
+
+log CH 4
+6.6 6.0 5.4 4.8
+
+.16
+log CH 4 = −5.21 +0
+−0.16
+.27
+log CH 4 = −5.54 +0
+−0.28
+
+log CO 2
+12 10 8 6
+
+46
+log CO 2 = −6.77 −+00..51
+57
+log CO 2 = −7.79 −+00..69
+
+log CO
+12 10 8 6
+
+.51
+log CO = −10.00 +2
+−2.66
+.18
+log CO = −10.84 +2
+−2.13
+
+log NH 3
+7.2 6.6 6.0 5.4
+
+18
+log NH 3 = −6.02 −+00..19
+25
+log NH 3 = −5.89 −+00..25
+
+log H 2 S
+12 10 7 5
+.5 .0 .5 .0
+
+.21
+log H 2 S = −9.06 +3
+−3.40
+.83
+log H 2 S = −9.86 +2
+−2.82
+
+log CS
+12 9 6
+
+3
+
+.98
+log CS = −4.99 +0
+−5.00
+03
+log CS = −9.47 −+33..11
+
+log CS 2
+12 10 8 6
+
+.24
+log CS 2 = −10.78 +2
+−2.17
+.05
+log CS 2 = −11.07 +2
+−2.03
+
+12
+.5
+10
+.0
+7.5
+5.0
+
+log CO 2
+
+log CO
+
+log NH 3
+
+log H 2 S
+
+log CS
+
+12
+10
+8
+6
+0.8
+0.0
+0.8
+1.6
+
+7.2
+6.6
+6.0
+5.4
+
+log CH 4
+
+9
+6
+3
+
+12
+10
+8
+6
+
+log H 2 O
+
+12
+
+12
+10
+8
+6
+
+T
+
+6.6
+6.0
+5.4
+4.8
+
+R p, ref
+
+12
+.5
+10
+.0
+7.5
+5.0
+
+1.0
+0
+1.0 8
+1
+1.0 6
+2
+1.0 4
+32
+36
+0
+42
+0
+48
+0
+54
+0
+
+log P cloud
+0.8 0.0 0.8 1.6
+
+.007
+log P cloud = 0.043 +0
+−0.007
+873
+log P cloud = 0.692 −+00..893
+
+log CS 2
+
+log P cloud
+
+Figure 29. Comparison for Models M2.4 (Clouds+TLS) and M2.5 (Clouds+Haze) for visit 1. We only show the shared
+parameters between the two models in order to show that the chemical abundances between these models do not change
+drastically. Most of the difference is absorbed by the haze and TLS parameters.
+
+56
+
+004
+R p, ref = 1.024 −+00..004
+001
+R p, ref = 1.029 −+00..002
+
+T
+45 60 75
+0 0 0
+
+T = 455 +26
+−29
+T = 568 +65
+−53
+
+Royalblue: Visit 2, sanschem, Clouds + TLS
+Maroon: Visit 2, sanschem, Clouds + Haze
+
+log H 2 O
+12 10 7 5
+.5 .0 .5 .0
+
+37
+log H 2 O = −5.15 −+00..44
+37
+log H 2 O = −4.69 −+00..37
+
+log CH 4
+6 5
+
+4
+
+.20
+log CH 4 = −5.21 +0
+−0.20
+.32
+log CH 4 = −5.45 +0
+−0.34
+
+log CO 2
+12 10 8 6
+
+7
+
+80
+log CO 2 = −7.66 −+02..01
+73
+log CO 2 = −8.06 −+02..22
+
+log CO
+12 10 7 5
+.5 .0 .5 .0
+
+.58
+log CO = −10.48 +2
+−2.37
+.43
+log CO = −10.60 +2
+−2.27
+
+log NH 3
+12 10 8 6
+
+22
+log NH 3 = −6.08 −+00..24
+30
+log NH 3 = −6.02 −+00..33
+
+log H 2 S
+12 10 7 5
+.5 .0 .5 .0
+
+.00
+log H 2 S = −8.70 +3
+−3.54
+.12
+log H 2 S = −9.37 +3
+−3.11
+
+12
+
+log CS
+9 6
+
+3
+
+.05
+log CS = −9.58 +3
+−3.03
+84
+log CS = −9.89 −+22..74
+
+log CS 2
+12 9 6
+
+3
+
+.80
+log CS 2 = −5.90 +0
+−1.46
+.79
+log CS 2 = −6.56 +0
+−2.78
+
+log H 2 S
+
+log CS
+
+9
+6
+3
+2
+1
+0
+1
+
+log NH 3
+
+12
+
+log CO
+
+9
+6
+3
+
+12
+.5
+10
+.0
+7.5
+5.0
+
+log CO 2
+
+12
+
+12
+10
+8
+6
+
+4
+
+5
+
+6
+
+log CH 4
+
+12
+.5
+10
+.0
+7.5
+5.0
+
+log H 2 O
+
+7
+
+12
+.5
+10
+.0
+7.5
+5.0
+
+0
+
+0
+
+75
+
+0
+
+60
+T
+
+12
+10
+8
+6
+
+R p, ref
+
+45
+
+1.0
+1
+1.0 4
+2
+1.0 0
+2
+1.0 6
+32
+
+2
+
+log P cloud
+1 0 1
+
+.007
+log P cloud = 0.025 +0
+−0.007
+989
+log P cloud = 0.515 −+01..107
+
+log CS 2
+
+log P cloud
+
+Figure 30. Comparison for Models M2.4 (Clouds+TLS) and M2.5 (Clouds+Haze) for visit 2. We only show the shared
+parameters between the two models in order to show that the chemical abundances between these models do not change
+drastically. Most of the difference is absorbed by the haze and TLS parameters.
+
+57
+J. SPECTRAL DECOMPOSITION
+
+For our best-fit model (§5.3.2) as well as our HCN
+and C2 H4 models (§6.2), we run a spectral contribution
+function in which we forward model the planetary atmosphere and then remove opacities one by one in order
+to isolate each species. The results is a display of the
+spectral contribution of each species to the final best-fit
+planetary atmosphere model, seen in Figure 31 - Figure 33.
+
+58
+
+Transit Depth (%)
+
+3.40
+3.35
+
+M2.5 Clouds + Haze
+= 1.73, ln Z = 827.38
+
+χ2
+Planetary Atmosphere
+Bulk Species = H2 /He
+
+CH 4
+CO 2
+CO
+
+H2 O
+
+NH 3
+H2 S
+
+CS 2
+CS
+
+Total Clouds
+
+JWST NIRSpec PRISM
+
+3.30
+3.25
+
+Residuals (σ)
+
+3.20
+
+1
+
+2
+
+3
+
+4
+
+5
+
+1
+
+2
+
+3
+
+4
+
+5
+
+2
+0
+2
+
+Wavelength ( m)
+
+Figure 31. Spectral decomposition plot for our final M2.5 Clouds + Haze model. Contributions for each species to the final
+planetary atmosphere model are highlighted, including the contribution of our cloud + haze treatment (“Total Clouds”)
+
+59
+
+Transit Depth (%)
+
+3.40
+3.35
+
+Planetary Atmosphere
+Bulk Species = H2 /He
+
+M2.5 Clouds + Haze + C2 H4
+χ 2 = 1.71, ln Z = 828.98
+CH 4
+CO 2
+CO
+
+H2 O
+
+NH 3
+H2 S
+CS 2
+
+CS
+C2 H4
+
+Total Clouds
+
+JWST NIRSpec PRISM
+
+3.30
+3.25
+
+Residuals (σ)
+
+3.20
+
+1
+
+2
+
+3
+
+4
+
+5
+
+1
+
+2
+
+3
+
+4
+
+5
+
+2
+0
+2
+
+Wavelength ( m)
+
+Figure 32. Spectral decomposition plot for our final M2.5 Clouds + Haze model including C2 H4 . Contributions for each
+species to the final planetary atmosphere model are highlighted, including the contribution of our cloud + haze treatment
+(“Total Clouds”)
+
+60
+
+Transit Depth (%)
+
+3.40
+3.35
+
+Planetary Atmosphere
+Bulk Species = H2 /He
+
+M2.5 Clouds + Haze + HCN
+χ 2 = 1.64, ln Z = 832.3
+CH 4
+CO 2
+CO
+
+H2 O
+
+NH 3
+H2 S
+CS 2
+
+CS
+HCN
+
+Total Clouds
+
+JWST NIRSpec PRISM
+
+3.30
+3.25
+
+Residuals (σ)
+
+3.20
+
+1
+
+2
+
+3
+
+4
+
+5
+
+1
+
+2
+
+3
+
+4
+
+5
+
+2
+0
+2
+
+Wavelength ( m)
+
+Figure 33. Spectral decomposition plot for our final M2.5 Clouds + Haze model including HCN. Contributions for each species
+to the final planetary atmosphere model are highlighted, including the contribution of our cloud + haze treatment (“Total
+Clouds”)
+
+

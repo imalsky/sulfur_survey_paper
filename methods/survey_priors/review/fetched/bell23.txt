@@ -1,0 +1,928 @@
+                                              Methane Throughout the Atmosphere of the Warm Exoplanet
+                                                                    WASP-80b
+arXiv:2309.04042v1 [astro-ph.EP] 7 Sep 2023
+
+
+
+
+                                                      Taylor J. Bell1,2 , Luis Welbanks3,4 , Everett Schlawin5 , Michael R. Line3 , Jonathan J.
+                                                         Fortney6 , Thomas P. Greene2 , Kazumasa Ohno6,7 , Vivien Parmentier8 , Emily
+                                                      Rauscher9 , Thomas G. Beatty10 , Sagnick Mukherjee6 , Lindsey S. Wiser3 , Martha L.
+                                                                           Boyer, Marcia J. Rieke5 and John A. Stansberry
+                                                 1
+                                                     Bay Area Environmental Research Institute, NASA’s Ames Research Center, Moffett Field, CA,
+                                                                                                     USA.
+                                                     2
+                                                       Space Science and Astrobiology Division, NASA’s Ames Research Center, Moffett Field, CA,
+                                                                                                     USA.
+                                                           3
+                                                             School of Earth and Space Exploration, Arizona State University, Tempe, AZ, USA.
+                                                                                             4
+                                                                                               NHFP Sagan Fellow.
+                                                                       5
+                                                                         Steward Observatory, University of Arizona, Tucson, AZ, USA.
+                                                     6
+                                                       Department of Astronomy and Astrophysics, University of California Santa Cruz, Santa Cruz,
+                                                                                                   CA, USA.
+                                                              7
+                                                                Division of Science, National Astronomical Observatory of Japan, Tokyo, Japan.
+                                                      8
+                                                        Laboratoire Lagrange, Observatoire de la Côte d’Azur, Université Côte d’Azur, Nice, France.
+                                                                  9
+                                                                    Department of Astronomy, University of Michigan, Ann Arbor, MI, USA.
+                                                           10
+                                                               Department of Astronomy, University of Wisconsin-Madison, Madison, WI, USA.
+                                                                           11
+                                                                              Space Telescope Science Institute, Baltimore, MD, USA.
+
+
+
+
+                                              The abundances of major carbon and oxygen bearing gases in the atmospheres of giant exoplanets provide insights
+                                              into atmospheric chemistry and planet formation processes1, 2 . Thermochemistry suggests that methane should be
+                                              the dominant carbon-bearing species below ∼1000 K over a range of plausible atmospheric compositions3 ; this
+                                              is the case for the Solar System planets4 and has been confirmed in the atmospheres of brown dwarfs and
+                                              self-luminous directly imaged exoplanets5 . However, methane has not yet been definitively detected with space-
+                                              based spectroscopy in the atmosphere of a transiting exoplanet6–11 , but a few detections have been made with
+                                              ground-based, high-resolution transit spectroscopy12, 13 including a tentative detection for WASP-80b14 . Here we
+                                              report transmission and emission spectra spanning 2.4–4.0 micrometers of the 825 K warm Jupiter WASP-80b
+                                              taken with JWST’s NIRCam instrument, both of which show strong evidence for methane at greater than 6-
+                                              sigma significance. The derived methane abundances from both viewing geometries are consistent with each other
+                                              and with solar to sub-solar C/O and ∼5× solar metallicity, which is consistent with theoretical predictions15–17 .
+
+
+
+
+                                                                         1
+Main                                                              We find that our independent analyses agreed
+                                                             well within uncertainties (Fig. 2) for the emission
+The WASP-80 system is comprised of a bright                  spectra, with both showing suppressed emission long-
+(K=8.3 mag) and cool K7–M0 V star orbited by a               ward of ∼3.1 µm indicating the presence of methane.
+0.95 RJup , 0.54 MJup planet on a 3 day orbit18 . WASP-      There was a constant offset between the two transmis-
+80b is one of exceptionally few known giant exo-             sion spectra with the Eureka! median transit depth
+planets orbiting low-mass stars19 , and the planet has       being 161 ppm deeper than the median transit depth
+one of the highest planet-to-star mass ratios known          from tshirt. We ultimately choose to offset the
+to date. WASP-80b was chosen as part of the MAN-             tshirt spectra by +161 ppm to match the Eureka!
+ATEE NIRCam+MIRI GTO program (GTOs 1185                      spectra (discussed in detail in the Methods), after
+and 1177; ref.20 ) in part because the planet’s 825 K        which the two spectra agree well within uncertainties
+equilibrium temperature9 places it in an interesting         (Fig. 2). Both transmission spectra also show clear
+transitional regime where equilibrium chemistry mod-         evidence for methane with a ‘W’-shaped absorption
+els predict that there should be detectable CH4 and          feature centered around 3.3 µm composed of the cen-
+CO/CO2 features in the planet’s transmission and             tral ro-vibrational Q branch and the adjacent P and
+emission spectra21 . Warm, giant exoplanets around M-        R branches. For both the transmission and emission
+dwarf stars are also perhaps the most likely planets         spectra, we then use the mean of the two independent
+to exhibit detectable methane signatures due to their        analyses as our fiducial spectra and inflate our uncer-
+large radius ratios and the cool temperature of the          tainties to account for the disagreement between the
+stars, as well as the lower metallicity of giant planets     two analyses (see Methods).
+compared to sub-Neptunes which favors methane over                To interpret the observations and to quantify
+CO.                                                          the detection of methane, we fit the emission and
+    Previous low-resolution transmission observations        transmission spectra using a series of commonly
+of WASP-80b have shown a mostly featureless opti-            employed atmospheric Bayesian inference method-
+cal transmission spectrum22 with a potential Rayleigh        ologies known as retrievals28 . First, we perform
+scattering slope23 , a weak H2 O feature in the near-        retrievals using Aurora29 on both the emission and
+infrared23, 24 , no detectable methane9, 23 , and a poten-   transmission observations. Aurora computes atmo-
+tial detection of CO or CO2 from Spitzer’s 4.5 µm            spheric models assuming absorption due to H2 O,
+photometric band9, 23 . More recently, ref.14 detected       CH4 , NH3 , CO, CO2 , and SO2 with constant-with-
+methane in the transmission spectrum of WASP-80b             altitude gas volume mixing ratios, a non-isothermal
+using ground-based, high-resolution spectroscopy,            parameterized pressure-temperature profile follow-
+but their detection was only at 4.1 σ (0.1 σ above           ing the prescription from ref.30 , H2 -H2 and H2 -
+their detection threshold) and they could not obtain         He collision-induced absorption, and inhomogeneous
+abundance constraints. Meanwhile, secondary eclipse          clouds and hazes (for transmission only, see Methods).
+(hereafter just ‘eclipse’) observations of WASP-80b          The Bayesian parameter estimation is performed using
+from Spitzer’s 3.6 and 4.5 µm photometric bands were         the nested sampling algorithm MultiNest31 .
+consistent with a simple 851+13−14 K blackbody
+                                                  9, 23
+                                                        .         Our retrievals on the transmission and emission
+    We observed the eclipse and transit of WASP-80b          spectra find that the atmosphere of WASP-80b is best
+using the F322W2 grism of JWST’s Near Infrared               explained by significant absorption due to CH4 and
+Camera (NIRCam)25 on the 28th and 29th of October,           H2 O, while NH3 , CO, CO2 , and SO2 are not con-
+2022 UTC, respectively. Each observation consisted           strained by these observations. Both emission and
+of 1227 integrations with 6 groups per integration           transmission spectra show a significant absorption fea-
+and used the BRIGHT2 readout pattern and the SUB-            ture of CH4 between 3.0µm and 3.6µm, with its
+GRISM256 subarray, giving an overall exposure dura-          distinctive 3.3µm absorption line being clearly visi-
+tion of 5.97 hours per observation. We analyzed the          ble in both spectra. The spectra and their associated
+spectra from both observations using two independent         fits are summarized in Fig. 3. The retrieved chem-
+pipelines (Eureka!26 and tshirt27 ) to ensure our            ical abundances are consistent between our emis-
+results were robust to different data reduction and fit-     sion (i.e., log10 (CH4 )=−3.9+0.6
+                                                                                            −0.7 ) and transmission
+ting methods. The raw broadband (2.420–4.025 µm)             data (i.e., log10 (CH4 )=−4.2+0.5
+                                                                                            −0.7 ). The consistency
+and spectroscopic lightcurves are shown in Fig. 1.
+3
+
+                                         transit                                                                                   eclipse
+                                          t2        t3                                                                                t2          t3
+                             a             |         |                                                            b                    |           |
+                      4.00                                                                                 4.00                                            1.002
+                                                               1.00
+                      3.75                                                                                 3.75
+                                                                                                                                                           1.001
+    wavelength ( m)
+
+
+
+
+                                                                                         wavelength ( m)
+                      3.50                                     0.99                                        3.50
+
+
+
+
+                                                                   normalized flux
+
+
+
+
+                                                                                                                                                               normalized flux
+                      3.25                                                                                 3.25                                            1.000
+                                                               0.98
+                      3.00                                                                                 3.00
+                                                               0.97                                                                                        0.999
+                      2.75                                                                                 2.75
+                      2.50                                                                                 2.50
+                                                               0.96                                                                                        0.998
+                             c                                                                                    d
+                      1.00
+                                                                                                       1.001
+    normalized flux
+
+
+
+
+                                                                                     normalized flux
+                      0.99
+                                                                                                       1.000
+                      0.98
+                                                                                                       0.999
+                      0.97
+
+                         0.40    0.45 0.50 0.55 0.60                                                                  0.90        0.95    1.00      1.05
+                                   time (BJDTDB - 2,459,883)                                                                 time (BJDTDB - 2,459,881)
+    Fig. 1 | Spectroscopic and broadband NIRCam F322W2 lightcurves of the transit and eclipse of WASP-80b. The raw spectroscopic transit
+    (a) and eclipse (b) lightcurves after spectral binning (0.0146 µm bins) but without any temporal binning. The transit and eclipse’s second and
+    third contact points are indicated with red lines above the plots. The broadband (2.420–4.025 µm) transit (c) and eclipse (d) lightcurves are
+    shown in gray without error bars. The transit and eclipse’s second and third contact points are indicated with red vertical lines. Black points
+    with 1σ error bars show temporally binned data with a cadence of 5 minutes; note that the error bars in panel c are smaller than the point size.
+    BJDTDB is the date in the Barycentric Julian Date in the Barycentric Dynamical Time system.
+
+
+    between our dayside and terminator methane abun-                                        it is also less flexible due to the fewer number of
+    dances is in agreement with theoretical predictions for                                 free parameters in the paradigm. Within this frame-
+    warm exoplanets which are expected to show minimal                                      work, CH4 is detected at a higher significance of 8.1σ
+    longitudinal temperature gradients and well-mixed                                       in transmission and 8.7σ in emission. Our 1D-RCPE
+    atmospheres32, 33 . We investigate the significance of                                  fit to the transmission spectrum suggests metallici-
+    this molecular absorption feature by performing a                                       ties between ∼3–10× solar (at ±1σ ) and a roughly
+    Bayesian nested model comparison. Our model com-                                        solar to sub-solar C/O ratio (C/O < 0.57 at 2σ ), while
+    parison results in a significant 6.1σ detection of CH4                                  the fit to the emission spectrum is largely uninfor-
+    in both the transmission and emission spectra (for σ                                    mative on composition. This is generally consistent
+    estimation, see Methods).                                                               with the expectation of ∼5× solar metallicity for
+        This strong and significant detection of CH4 is                                     the planet from proposed relationships between mass
+    confirmed by our second modeling approach. Here,                                        and atmospheric metallicty15, 16 . Further, ref.34 deter-
+    we compute a grid of self-consistent 1-dimensional                                      mined a bulk metal mass fraction of Zp = 0.12,
+    radiative-convective photo-chemical-equilibrium (1D-                                    which, when combined with the proposed relationship
+    RCPE) models and fit for the atmospheric metallicity,                                   between bulk metal mass fraction and atmospheric
+    carbon-to-oxygen ratio, irradiation temperature, and                                    metallicity of ref.17 , would suggest a ∼4× solar atmo-
+    the presence of an opaque gray cloud opacity. While                                     spheric metallicity which is also consistent with our
+    this method rules out implausible chemical/thermal                                      findings.
+    solutions due to the inherent 1D-RCPE assumption,
+                              a                                                                                    3.00   a
+                      3.000
+                                                                                                                   2.98
+                      2.975
+                                                                                                                   2.96
+transit depth (%)
+
+
+
+
+                                                                                            transit depth (%)
+                      2.950
+                                                                                                                   2.94
+                      2.925
+                                                                                                                   2.92
+                      2.900                                                                                        2.90
+                      2.875                                                                                        2.88
+                      2.850                                                                                        2.86
+                      1,500                           Eureka!                                                     1,500   b
+                              b
+                                                      tshirt                                                      1,250         best-fit
+                      1,250                           methane cross-section                                                     no CH4
+eclipse depth (ppm)
+
+
+
+
+                                                                                            eclipse depth (ppm)
+                      1,000                                                                                       1,000         no H2 O
+                       750                                                                                         750
+                       500                                                                                         500
+                       250                                                                                         250
+                         0                                                                                           0
+                       -250                                                                                        -250
+                              2.4   2.6   2.8   3.0       3.2      3.4    3.6   3.8   4.0                                 2.4    2.6       2.8   3.0       3.2      3.4   3.6   3.8   4.0
+                                                      wavelength ( m)                                                                                  wavelength ( m)
+
+Fig. 2 | Independent reductions of the WASP-80b transmission                                Fig. 3 | Interpretation of WASP-80b’s transmission and emission
+and emission spectra. a, The transmission spectrum produced by                              spectra. The observed transmission (a) and emission (b) spectrum
+Eureka! compared to that produced by tshirt after offsetting                                (with 1σ error bars) are compared to the best-fit free retrieval model.
+the tshirt spectrum up by a constant 161 ppm. After the con-                                Colored regions demonstrate the contribution of different molecules,
+stant offset, the two spectra agree well within uncertainties (1σ error                     demonstrated with 68% confidence intervals for the “best-Fit” free
+bars are shown). Also shown in red is the log of the cross-section                          retrieval (green), with “no CH4 ” opacity (purple), and with “no
+of methane (in arbitrary units) to help indicate where methane                              H2 O” opacity (blue). Both the transmission and emission spectra
+signatures are expected. b, The emission spectrum produced by                               are strongly shaped by CH4 and H2 O.
+Eureka! and tshirt which agree well within uncertainties. Nei-
+ther analysis enforced a prior that the eclipse depths be greater than
+zero, but a solid line at 0 ppm shows that all wavelengths are consis-                      we can begin to directly link warm exoplanets and
+tent with a 0 ppm or greater eclipse depth at 1σ (1σ error bars are                         solar system giant planets under a unifying measure-
+shown).                                                                                     ment. Precise measurement of the methane mixing
+                                                                                            ratios in WASP-80b and other planets will allow for
+    The dearth of robust methane detections to date                                         more quantitative analyses of their atmospheric com-
+has prompted theoretical studies into mechanisms                                            positions and formation pathways1 , and will also per-
+to deplete methane in exoplanet atmospheres, such                                           mit more thorough investigations into disequilibrium
+as high metallicity, low C/O, and high interior heat                                        processes.
+flux8, 21, 35–37 . However, this definitive detection of
+methane throughout the atmosphere of WASP-80b                                               References
+with low-resolution JWST spectroscopy raises the
+question to what extent past non-detections were                                                       1. Öberg, K. I., Murray-Clay, R. & Bergin, E. A.
+affected by the sparse wavelength coverage and preci-                                                     The Effects of Snowlines on C/O in Planetary
+sion achievable with HST and Spitzer. Future studies                                                      Atmospheres. Astrophys. J. Lett. 743, L16 (2011).
+from the MANATEE program will explore the trans-                                                       2. Madhusudhan, N. C/O Ratio as a Dimension
+mission and emission spectrum of WASP-80b from 4–                                                         for Characterizing Exoplanetary Atmospheres.
+12 µm which will provide more precise compositional                                                       Astrophys. J. 758, 36 (2012).
+constraints for the planet, and further MANATEE pro-                                                   3. Burrows, A., Hubbard, W. B., Lunine, J. I. &
+gram observations will target other warm exoplanets,                                                      Liebert, J. The theory of brown dwarfs and extra-
+including those where HST and Spitzer were unable                                                         solar giant planets. Reviews of Modern Physics
+to detect methane (GJ 436b and GJ 3470b) and oth-                                                         73, 719–765 (2001).
+ers we may expect to contain methane (WASP-69b,                                                        4. Adel, A. & Slipher, V. M. The Constitution of
+WASP-107b). Methane has been the gas species used                                                         the Atmospheres of the Giant Planets. Physical
+to constrain the carbon abundance of solar system                                                         Review 46, 902–906 (1934).
+giant planets5 , and with this robust JWST detection
+5
+
+     5. Guillot, T. et al. Giant Planets from the Inside-         stars with TESS. Mon. Not. R. Astron. Soc. 521,
+        Out. arXiv e-prints arXiv:2205.04100 (2022).              3663–3681 (2023).
+     6. Stevenson, K. et al. Possible thermochemical dis-     20. Schlawin, E., Greene, T. P., Line, M., Fortney,
+        equilibrium in the atmosphere of the exoplanet GJ         J. J. & Rieke, M. Clear and Cloudy Exoplanet
+        436b. Nature 464, 1161–1164 (2010).                       Forecasts for JWST: Maps, Retrieved Composi-
+     7. Désert, J.-M. et al. Observational Evidence              tion, and Constraints on Formation with MIRI and
+        for a Metal-rich Atmosphere on the Super-Earth            NIRCam. Astron. J. 156, 40 (2018).
+        GJ1214b. Astrophys. J. Lett. 731, L40 (2011).         21. Moses, J. I. et al. Compositional Diversity in the
+     8. Benneke, B. et al. A sub-Neptune exoplanet with           Atmospheres of Hot Neptunes, with Application
+        a low-metallicity methane-depleted atmosphere             to GJ 436b. Astrophys. J. 777, 34 (2013).
+        and Mie-scattering clouds. Nature Astronomy 3,        22. Fukui, A. et al. Multi-band, Multi-epoch Obser-
+        813–821 (2019).                                           vations of the Transiting Warm Jupiter WASP-
+     9. Triaud, A. H. M. J. et al.               WASP-80b         80b. Astrophys. J. 790, 108 (2014).
+        has a dayside within the T-dwarf range.               23. Wong, I. et al.       The Hubble PanCET Pro-
+        Mon. Not. R. Astron. Soc. 450, 2279–2290 (2015).          gram: A Featureless Transmission Spectrum for
+    10. Swain, M. R., Vasisht, G. & Tinetti, G. The               WASP-29b and Evidence of Enhanced Atmo-
+        presence of methane in the atmosphere of an               spheric Metallicity on WASP-80b. Astron. J. 164,
+        extrasolar planet. Nature 452, 329–331 (2008).            30 (2022).
+    11. Gibson, N. P., Pont, F. & Aigrain, S.            A    24. Tsiaras, A. et al. A Population Study of Gaseous
+        new look at NICMOS transmission spec-                     Exoplanets. Astron. J. 155, 156 (2018).
+        troscopy of HD 189733, GJ-436 and XO-1:               25. Horner, S. D. & Rieke, M. J. The near-infrared
+        no conclusive evidence for molecular features.            camera (NIRCam) for the James Webb Space
+        Mon. Not. R. Astron. Soc. 411, 2199–2213 (2011).          Telescope (JWST). In Mather, J. C. (ed.) Opti-
+    12. Giacobbe, P. et al. Five carbon- and nitrogen-            cal, Infrared, and Millimeter Space Telescopes,
+        bearing species in a hot giant planet’s atmosphere.       vol. 5487 of Society of Photo-Optical Instru-
+        Nature 592, 205–208 (2021).                               mentation Engineers (SPIE) Conference Series,
+    13. Guilluy, G. et al. The GAPS Programme at TNG.             628–634 (2004).
+        XXXVIII. Five molecules in the atmosphere of          26. Bell, T. et al. Eureka!: An End-to-End Pipeline
+        the warm giant planet WASP-69b detected at high           for JWST Time-Series Observations. The Journal
+        spectral resolution. Astron. Astrophys. 665, A104         of Open Source Software 7, 4503 (2022).
+        (2022).                                               27. Schlawin, E. & Glidic, K. tshirt (2022). URL
+    14. Carleo, I. et al. The GAPS Programme at                   https://github.com/eas342/tshirt.
+        TNG XXXIX. Multiple Molecular Species in the          28. Madhusudhan, N. Atmospheric Retrieval of Exo-
+        Atmosphere of the Warm Giant Planet WASP-80               planets, 104 (Springer, 2018).
+        b Unveiled at High Resolution with GIANO-B.           29. Welbanks, L. & Madhusudhan, N. Aurora: A
+        Astron. J. 164, 101 (2022).                               Generalized Retrieval Framework for Exoplane-
+    15. Kreidberg, L. et al. A Precise Water Abundance            tary Transmission Spectra. Astrophys. J. 913, 114
+        Measurement for the Hot Jupiter WASP-43b.                 (2021).
+        Astrophys. J. Lett. 793, L27 (2014).                  30. Madhusudhan, N. & Seager, S. A Temperature
+    16. Welbanks, L. et al. Mass-Metallicity Trends in            and Abundance Retrieval Method for Exoplanet
+        Transiting Exoplanets from Atmospheric Abun-              Atmospheres. Astrophys. J. 707, 24–39 (2009).
+        dances of H2 O, Na, and K. Astrophys. J. Lett. 887,   31. Feroz, F., Hobson, M. P., Cameron, E. & Pet-
+        L20 (2019).                                               titt, A. N. Importance Nested Sampling and
+    17. Bean, J. L. et al. High atmospheric metal enrich-         the MultiNest Algorithm. The Open Journal of
+        ment for a Saturn-mass planet. Nature 618, 43–46          Astrophysics 2, 10 (2019).
+        (2023).                                               32. Perez-Becker, D. & Showman, A. P. Atmospheric
+    18. Triaud, A. H. M. J. et al. WASP-80b: a gas giant          Heat Redistribution on Hot Jupiters. Astrophys. J.
+        transiting a cool dwarf. Astron. Astrophys. 551,          776, 134 (2013).
+        A80 (2013).                                           33. Cooper, C. S. & Showman, A. P. Dynamics and
+    19. Bryant, E. M., Bayliss, D. & Van Eylen, V. The            Disequilibrium Carbon Chemistry in Hot Jupiter
+        occurrence rate of giant planets orbiting low-mass        Atmospheres, with Application to HD 209458b.
+    Astrophys. J. 649, 1048–1063 (2006).
+34. Thorngren, D. P., Fortney, J. J., Murray-Clay,
+    R. A. & Lopez, E. D. The Mass-Metallicity Rela-
+    tion for Giant Planets. Astrophys. J. 831, 64
+    (2016).
+35. Madhusudhan, N. & Seager, S. High Metallicity
+    and Non-equilibrium Chemistry in the Dayside
+    Atmosphere of hot-Neptune GJ 436b. Astro-
+    phys. J. 729, 41 (2011).
+36. Morley, C. V. et al. Forward and Inverse Mod-
+    eling of the Emission and Transmission Spec-
+    trum of GJ 436b: Investigating Metal Enrichment,
+    Tidal Heating, and Clouds. Astron. J. 153, 86
+    (2017).
+37. Fortney, J. J. et al. Beyond Equilibrium Tem-
+    perature: How the Atmosphere/Interior Connec-
+    tion Affects the Onset of Methane, Ammonia,
+    and Clouds in Warm Transiting Giant Planets.
+    Astron. J. 160, 288 (2020).
+7
+
+    Methods                                                     Instead of the default reference pixel correction, we
+                                                                use a row-by-row, odd/even by amplifier (ROEBA)
+    Data Reduction                                              correction41 using the background pixels, which can
+    Eureka!                                                     reduce the 1/f noise as compared to reference pix-
+                                                                els alone42 . We use the reference pixels in the bottom
+    Our Eureka! reduction used version 0.9 of the               4 rows for the odd/even correction and all pixels
+    Eureka! pipeline26 , CRDS version 11.16.16 and              from X=1846 to 2043 (0-based) for the row-by-
+    context 1019, and jwst package version 1.8.338 .            row correction. For the jump step of the pipeline,
+    The Eureka! Control Files and Eureka! Parame-               we use a threshold of 6 σ . We then proceed with
+    ter Files we used are available for download (https://      the rest of the steps in CALDETECTOR1 with the
+    doi.org/10.5281/zenodo.8264964), and the important          default parameters. We manually divide the images by
+    parameters are summarized below.                            an jwst nircam flat 0266.fits imaging flat
+         Eureka!’s Stage 1 and 2 use the jwst pipeline          field and mark all pixels that have a “DO NOT USE”
+    for basic calibration, and both stages were run with        DQ value to NaN. We multiply all rate images by the
+    their default settings with the exception of increas-       gain and integration time to estimate the total number
+    ing the Stage 1 jump step’s rejection threshold to 6.0      of electrons at the end of the ramp. Finally, we clean
+    (to avoid excessive false-positives) and skipping the       all images by combining 150 rate images at a time
+    photom step in Stage 2 as we do not need photomet-          and mark all pixels that deviate from the median rate
+    rically calibrated data. Our Stage 3 settings largely       image by more than 20 times the jwst pipeline error
+    follow those used for the Eureka! spectroscopic             for a given rate image as NaN.
+    reduction of ref.39 , with some slight modifications.           We perform a column-by-column background sub-
+    In particular, we instead cropped each frame to only        traction with a linear fit along the Y direction to
+    include y-pixels 5–64 and x-pixels 15–1709, masked          pixels Y=5 to 24 and Y=44 to 65 for all rate images.
+    pixels marked as “DO NOT USE” in the data qual-             For the spectral extraction, we first fit the spectrum
+    ity (DQ) array, clipped background pixels at 5-sigma        row-by-row along the dispersion direction of inte-
+    along the time axis, and smoothed the median frame          gration 613 with a smooth 40 knot univariate spline
+    used for optimal spectral extraction40 along the spec-      with SciPy43 in order to build a profile function as
+    tral direction using a 13-pixel wide boxcar filter, and     a function of wavelength. We then use a co-variance
+    we compute the temporal evolution of the spatial posi-      weighted extraction42 , assuming a uniform correlation
+    tion and PSF-width (after first summing along the           between pixels of 0.08 and a read noise of 14 e− . We
+    spectral direction) to later decorrelate against. We then   extract a rectangular aperture from 29 to 39 pixels
+    binned the spectra into 113 spectral channels span-         in the Y direction and 4 to 1747 in the X direction.
+    ning 2.420–4.025 µm (0.0146 µm bins), and we also           While this rectangular aperture does not track the cur-
+    produced a single “broadband” lightcurve spanning           vature of the trace and could influence the absolute
+    2.420–4.025 µm. We then removed a small number              flux and aperture corrections, we normalize the spectra
+    of obvious >10-sigma outliers compared to high-pass         by the out-of-transit and out-of-eclipse baselines, so
+    filtered version of the data computed using a 50-           this effect is not expected to affect the derived planet
+    integration wide boxcar filter (to ensure we do not         spectra. We use the profile along the Y direction to
+    sigma-clip the transit itself). We also removed the first   estimate the missing flux in pixels that marked as NaN
+    110 integrations from the eclipse visit which showed        and which deviate from the average profile by ≥120σ .
+    a decreasing signal.
+
+    tshirt
+                                                                Lightcurve Fitting
+    The tshirt pipeline is an open source pipeline that         Eureka!
+    extracts lightcurves of spectroscopic and photomet-         We first fit the transit broadband lightcurve to get the
+    ric data (https://tshirt.readthedocs.io). In the tshirt     best possible constraints on the planet’s orbital param-
+    analysis, we modified the CALDETECTOR1 stage                eters. We adopted Gaussian priors on the orbital period
+    of the jwst pipeline to turn the uncal files into           (P ), linear ephemeris (t0 ), inclination (i), and scaled
+    count rate images with less 1/f noise. We started           semi-major axis (a/R∗ ) based on the values of ref.9
+    with jwst pipeline version 1.6.038 , CRDS Ver-              (see also Extended Data Table 1) and assumed zero
+    sion 11.16.5, and CRDS context jwst 1009.pmap.              eccentricity. We used a starry44 transit model with
+broad, uninformative priors on the transit depth and        the F322W2 filter drops off steeply and we become
+freely fitted the reparameterized quadratic limb dark-      more strongly sensitive to pointing jitter in the spec-
+ening parameters45 . We allowed for a linear trend in       tral direction. As shown in Extended Data Fig. 1, our
+time, and linearly decorrelated against the changes in      spectroscopic fits show no evidence for residual red
+the spatial position and spatial PSF-width computed         noise.
+during Eureka!’s Stage 3. Finally, we also fitted a
+white-noise multiplier to ensure a reduced chi-squared      tshirt
+of 1 and avoid artificially constrained posteriors. No      Our tshirt analysis followed nearly the same pro-
+mirror “tilt” events41 were evident in either of our        cedure as the Eureka! analysis and also used the
+transit or eclipse observations.                            starry lightcurve code for the emission spectrum
+     We then sampled the posteriors of our model using      and exoplanet code for the transmission spectrum.
+PyMC3’s No U-Turns Sampler46 using two indepen-             As with the Eureka! analysis, we started with Gaus-
+dent chains, each taking 7,000 tuning draws and then        sian priors on the orbital parameters from ref.9 on the
+3,000 posterior samples with a target acceptance rate       broadband lightcurve fits and uninformative quadratic
+of 0.95. We confirmed the chains had converged using        limb darkening parameters45 . We first bin both the
+the Gelman-Rubin statistic47 and a visual comparison        broadband and spectroscopic lightcurves into 300 time
+of the two independent chains. We then used the 16th,       bins for faster lightcurve evaluation. We find the max-
+50th, and 84th percentiles from the PyMC3 samples           imum a priori solution to the lightcurves and clip any
+to estimate the best-fit values and their uncertain-        points that are more than 5σ from the maximum a pri-
+ties. The orbital parameters derived from this fit are      ori lightcurve and then find a new maximum a priori
+tabulated in Extended Data Table 1. We find a white-        solution for the clipped lightcurve points. We fit the
+noise level 6.1 times larger than the expected photon       lightcurves with a second order baseline (i.e., a nor-
+limit for this fit to the broadband lightcurve; the         malization term, a linear term, and quadratic term with
+excess noise is primarily caused by 1/f noise which         time, where the time coordinate is normalized to be
+degrades the improvements seen by spectrally binning        between -1.0 at the start and 1.0 at the end of the time
+the data42 . There is no evidence for stellar activity in   series). We also use the pymc3 No U-Turns sampler.
+either observation nor any starspot crossings in the        We initialize the fit from the maximum a priori solu-
+transit observations which is consistent with past tran-    tion and sample 3000 tuning steps and 3000 posterior
+sit observations22, 48 , although the star has previously   draws for the broadband lightcurve and spectroscopic
+been estimated to have a ∼3% spot-covering fraction         fit. As with Eureka! we froze the orbital parameters
+assuming a spot temperature ∼500 K below the stellar        from the broadband (at the mean of the posterior distri-
+effective temperature23, 49 .                               bution; see Extended Data Table 1) and use this for all
+     For the transmission spectrum, we then froze the       spectroscopic parameters. The final transmission and
+orbital parameters to the median values from the tran-      emission depths and errors are reported as the mean
+sit broadband lightcurve. We otherwise fit the data in      and standard deviation of the posterior distribution,
+the same manner as the broadband lightcurve, with the       respectively.
+exception of decreasing the number of tuning steps to            We compared the measured standard deviation of
+3000, the number of posterior samples to 1000, and the      the lightcurve from integrations 25–401 (the out-of-
+target acceptance rate to 0.85 as the sampler had fewer     transit baseline) to the theoretical photon and read
+difficulties converging for these less precise observa-     noise. We found that the broadband standard deviation
+tions. For the emission spectrum, we also froze the         per integration was 365 ppm as compared to 93 ppm
+orbital parameters as well as the planetary radius to the   theoretical limit, most likely due to 1/f noise. The
+median values from the transit broadband lightcurve         individual spectroscopic lightcurves ranged from 0.99
+fit. We otherwise fit the data in the same manner as        to 1.15 times the theoretical limit (5th to 95th per-
+the transmission spectrum with the exception of using       centile) and exhibited minimal residual red noise (see
+starry’s eclipse model (assuming a uniform bright-          Extended Data Fig. 1).
+ness map for the planet). For these spectroscopic fits,
+we find the noise level to typically be ∼25% above
+the photon limit; the main exception is in the last ∼5
+wavelength bins where the noise climbs to 2.2 times
+the photon limit as this is where the throughput of
+9
+
+    Comparing and Combining Independent Spectra               tshirt and then added in quadrature an error infla-
+    As shown in Fig. 2, aside from a constant 161 ppm         tion term equal to the root-mean-squared difference
+    offset between the Eureka! and tshirt transmis-           between the analyses at each wavelength. In the case
+    sion spectra, our two analyses were in close agreement    of only two pipelines, this error inflation term simpli-
+    at nearly all wavelengths in both the transmission        fies to just half the difference between the Eureka!
+    and emission spectra, very rarely disagreeing by more     and tshirt values. This inflates our median uncer-
+    than 1σ . In the hopes of eliminating the constant off-   tainty by only 3% but appreciably inflates the uncer-
+    set between our transmission spectra, we confirmed        tainties at the few wavelengths where larger dis-
+    that the limb darkening parameterization was the same     agreements arise between Eureka! and tshirt.
+    between both analyses and confirmed that both our         Finally, we also performed retrievals on the individ-
+    priors on the planet-to-star radius ratio were mini-      ual Eureka! and tshirt spectra and found that
+    mally informative. Next, we confirmed that the orbital    the results were consistent with the retrievals on our
+    parameters derived by each pipeline were consistent       fiducial, combined spectra.
+    with each other and also investigated the impact of
+    different systematic models during the fitting stage      Atmospheric Retrievals
+    between the two analyses. We refitted the Eureka!         To interpret the emission and transmission spectra, we
+    reduction using the exact same orbital parameters and     use atmospheric radiative transfer models combined
+    systematic model as used in the tshirt analysis           with a Bayesian inference method–commonly referred
+    and found that the resulting transmission spectrum        to as “atmospheric retrievals”. Retrievals employ
+    was still offset from the tshirt transmission spec-       a parameterized model of the atmosphere (a “for-
+    trum by 153 ppm. We also investigated the use of          ward model”), typically a 1D column, that includes
+    group-level background subtraction (GLBS) which           molecular gas abundances, a pressure-temperature
+    the tshirt analysis used but the Eureka! analysis         profile, and some flavor of cloud opacity in order
+    did not use. We re-reduced the data with Eureka!          to compute an emission or transmission spectrum.
+    using GLBS and using the tshirt orbital parameters        Below we describe two such forward models that
+    and systematics model when fitting, but the resulting     span a range of assumptions. Parameter estimation
+    spectrum was still offset from the tshirt analy-          with both of these models is performed using the
+    sis by 145 ppm. Finally, we performed a test with         nested sampling algorithm50 Multinest31 with the
+    the ROEBA step turned off in the tshirt pipeline;         pymultinest implementation51 , which derives the
+    the resulting spectra were 157 ppm deeper than the        posterior-probability distribution (constraints on each
+    fiducial tshirt transmission spectra, putting them        model parameter and their correlations) as well as the
+    right in line with the Eureka! transmission spectra.      Bayesian evidence (Z ) for each model. The ratio in
+    While the row-by-row subtraction algorithm41, 42 used     model evidences (the Bayes factor, B12 = Z1 /Z2 )
+    by tshirt reduces 1/f noise, it appears that it also      can be used to compare two models and estimate the
+    either introduces or removes a bias in the mean tran-     preference for one over another. This preference for
+    sit depth. As the mean transit depth was ultimately       a given model parameter can be converted to a corre-
+    not of importance for this work, we chose to offset       sponding σ level and is what we use to determine the
+    the tshirt transmission upward by 161 ppm so that         detection significance of methane29, 52, 53 .
+    the median transit depth between both pipelines were
+    in agreement, and we leave a detailed investigation       Free Retrieval
+    into the possible biases introduced or removed by the
+    row-by-row subtraction algorithm for future work.         We begin by performing agnostic atmospheric model
+        For our fiducial spectra, we decided to average       inferences with no assumptions about the chem-
+    together our two analyses (after offsetting tshirt’s      ical composition of the planet or its pressure-
+    transmission spectrum) and inflate our uncertainties      temperature profile. Instead of assuming chemical
+    to reflect any disagreements between the two. When        equilibrium or radiative-convective conditions, this
+    combining our independent spectra, we used the mid-       modeling paradigm attempts to understand the state
+    point between Eureka! and tshirt at each wave-            of the atmosphere by fitting directly for the atmo-
+    length as our mean depth. For our final uncertainties,    spheric conditions through a series of parameters for
+    we used the mean uncertainty between Eureka! and          its chemical composition and its pressure-temperature
+profile with no a priori expectations of physical con-            For both configurations, the atmospheric models
+sistency. This modeling approach is commonly known           assume line-by-line opacity sampling and are com-
+in the field as ‘free retrievals’54 . We use the retrieval   puted at a spectral resolution of R=30,000. The chem-
+framework Aurora29 , a code recently expanded from           ical absorbers considered are H2 O61 , CH4 62 , NH3 63 ,
+its original applications to transmission spectroscopy       CO61 , CO2 61 , and SO2 64 . The remaining filler gas is
+of exoplanets55 to the modeling and interpretation           assumed to be a solar composition mixture of H2 +He,
+of emission spectra of transiting exoplanets. Aurora         with a He to H2 ratio of 0.1729, 65 . Additionally, the
+includes the general methods for modeling emis-              models consider opacity due to H2 -H2 and H2 -He col-
+sion spectra of transiting exoplanets as described in        lision induced absorption66 . The models also include
+refs.56, 57 . We only consider secondary eclipse models      the effects of H2 -Rayleigh scattering. For our trans-
+in the pure absorption limit with negligible scattering      mission models with Aurora, we consider the possi-
+into the beam of radiation, an approximation gener-          bility of inhomogeneous clouds and hazes using the
+ally appropriate for the wavelengths of these JWST           1 sector prescription of ref.29 , in which the spectro-
+observations.                                                scopic effects of clouds and hazes are combined with a
+    The equation of radiative transfer for the emis-         clear atmosphere model following ref.67 . For the emis-
+sion spectrum is calculated by modeling the planetary        sion spectra, these considerations are not included in
+atmosphere using N layers or slabs, where each slab          our fiducial model as the planet likely lacks clouds that
+i has an optical depth τ , a temperature T , and a radi-     scatter or emit at thermal infrared wavelengths68, 69 .
+ation intensity Ii−1 from the layer underneath at an              The pressure structure of the planet is discretized
+angle θ from the normal such that cos(θ) = µ. Then,          using 100 layers in both transmission and emission.
+the radiation emergent from each slab is                     The atmospheric extent in our emission models is
+                                                             from 100 bar to 10−6 bar, while the transmission mod-
+                                                             els extend from 100 bar up to 10−9 bar. The pressure-
+Ii (λ, µ) = Ii−1 (λ, µ)e−τ (λ)/µ +B(T, λ)(1−e−τ (λ)/µ ),     temperature structure is parameterized following the
+                                                      (1)    6-parameter prescription from ref.69 , which has been
+where B(T, λ) is a Planck function at the tempera-           widely adopted in the field to describe the thermal
+ture T and wavelength λ; ref.58 . The outgoing flux          structure of exoplanetary atmospheres in both emis-
+at the top of the atmosphere (Ftop ) is calculated by        sion and transmission geometries. In our transmission
+integrating Equation 1, which in this N model layer          retrievals, we infer the reference pressure (Pref. ) at the
+we numerically integrate using the double ray method         reported planetary radius of WASP-80b. On the other
+with the weights W (µ) and µ values from ref.57 . The        hand, our emission models assume that this planetary
+observed planet-to-star flux ratio is given by the ratio     radius corresponds to a pressure ∼ 0.1 bar in order to
+of the planetary and stellar areas multiplied by the         calculate the equation of hydrostatic equilibrium.
+ratio of the outgoing flux at the top of the atmo-                Our transmission model has a total of 17 param-
+sphere and the stellar flux58 . We describe the stellar      eters: 6 for the volume mixing ratios of the chem-
+flux using an interpolated PHOENIX59 stellar model           ical species, 6 for the pressure-temperature profile,
+at the published9 photospheric temperature, stellar          4 for the inhomogeneous clouds and hazes, and 1
+metallicity, radius, and gravity.                            for the reference pressure. On the other hand, our
+     The description of the equations of radiative trans-    emission models have 12 parameters: 6 for the vol-
+fer for transmission spectroscopy as implemented in          ume mixing ratios of the chemical species and 6
+Aurora is available in ref.29 and are solved assum-          for the pressure-temperature profile. We compute the
+ing a parallel-plane atmosphere. As with the emis-           Bayesian parameter estimation using pyMultiNest51
+sion spectra models above, the transmission model            as described above, and a series of nested retrievals
+assumes hydrostatic equilibrium, and constant-with-          (e.g., removing a single species from the full retrieval)
+height atmospheric abundances. The resulting planet-         to calculate the model preference for each chemical
+to-star flux ratios (e.g., the resulting spectra) for the    species in our model.
+emission and transmission models are convolved and                The key results from the free retrievals are summa-
+binned to the resolution of the NIRCam observa-              rized in Extended Data Tables 2 and 3 and Extended
+tions taking into account the instrument sensitivity and     Data Fig. 2, and Extended Data Figs. 3 and 4 show
+following the methods in refs.29, 57, 60 .                   corner plots showing the covariance between all fit-
+                                                             ted parameters. Our retrieved methane abundances are
+11
+
+                                                         +0.6
+     consistent between emission (log10 (CH4 )=−3.9−0.7       )   1D-RCPE Retrieval
+                                                   +0.5
+     and transmission data (log10 (CH4 )=−4.2−0.7 ), with         Rather than fitting directly for the molecular gas abun-
+     strong detections of CH4 at 6.1 σ in both spectra.           dances and pressure-temperature profile, we instead
+     Besides CH4 , we find significant absorption due to          predict them under the assumption of 1-dimensional
+     H2 O in WASP-80b while the abundances of CO, CO2 ,           radiative-convective-photochemical-equilibrium (1D-
+     NH3 , and SO2 are not constrained with either of these       RCPE) given the irradiation and elemental composi-
+     observations. The presence of H2 O is preferred at           tion. Radiative-convective equilibrium (RCE) is used
+                                                          +0.8
+     2.6 σ with an abundance of log10 (H2 O)=−2.2−1.1             to compute the vertical pressure-temperature profile
+     in emission and at 4.6 σ with an abundance of                given the incident stellar flux, internal heat flux, and
+                          +0.6
+     log10 (H2 O)=−1.8−1.0     in transmission. These abun-       opacity structure of the atmosphere. RCE is achieved
+     dances are consistent with each other, although aided        when the net flux-divergence (in the vertical direc-
+     by the ∼1 dex constraints. Planets within this tem-          tion) is zero72 . We use the ScCHIMERA RCE solver
+     perature regime are expected to have fairly homoge-          first described in ref.73 ; with more recent updates
+     neous longitudinal temperature distributions (≲200 K         given in refs.74, 75 . Photochemical-equilibrium (PE)
+     at the typical pressures probed in transmission)70 . We      describes the “disequilibrium” chemical state of the
+     would, therefore, expect little to no variation in the       atmosphere accounting for the chemical kinetics aris-
+     thermochemical methane abundance between day and             ing from photochemistry and vertical mixing. We use
+     night (and across the terminator). Furthermore, ref.33       the VULCAN76, 77 tool to solve the photochemical
+     showed that horizontal mixing homogenizes longitu-           kinetics problem to derive the vertical gas volume
+     dinal abundances to those on the planetary daysides.         mixing ratios. We also assume an intrinsic temperature
+     The consistency between our dayside and terminator           of 100 K, following theoretical predictions78 .
+     methane abundances simultaneously confirms these                  The SCHIMERA RCE solver and the VUL-
+     expectations as well as bolsters the confidence in our       CAN chemical kinetics solver are coupled to self-
+     modeling analysis.                                           consistently derive the RCE pressure-temperature pro-
+         The retrieved pressure-temperature profile from          file and the disequilibrium vertical gas mixing ratios
+     the transmission spectrum is largely unconstrained           given the incident stellar flux (re-scaled to a speci-
+     and consistent in shape with isothermal profiles near        fied irradiation temperature, Tirr , that then scales to
+     the equilibrium temperature of the planet of ∼825 K.         the top-of-atmosphere PHOENIX59 stellar flux spec-
+     The retrieved temperature at the 100 mbar pressure           trum), the atmospheric metallicity, [M/H] (where
+     level, relatively near the expected photosphere of the       “[ ]” indicates log10 (M/H) relative to solar; 0 indi-
+     planet71 , is T100 mbar =960+330
+                                  −140 K from our transmis-       cates solar, +1 indicates 10× solar, and so on), and
+     sion spectrum retrievals. The transmission spectra do        the carbon-to-oxygen ratio, C/O (where the solar value
+     not constrain the presence of hazes in WASP-80b,             is 0.46; 79 ). The metallicity term uniformly scales
+     mainly due to the lack of data in the optical. As for        the solar79 abundances of all elements heavier than
+     the presence of clouds, the retrieval infers the presence    H and He (accounting for the re-normalization of
+     of optically thick clouds at pressures of ∼0.2 mbar or       H). The C/O is then adjusted after this scaling such
+     lower (2 σ upper limit), covering 15% to 60% of the          that the sum of C+O is preserved. The gas mixing
+     planet terminator (2 σ interval).                            ratios are initialized under the assumption of thermo-
+         On the other hand, the retrieval of the emis-            chemical equilibrium (using the NASA CEA2 Gibbs
+     sion data infers tighter constraints on the pressure-        free energy minimization solver80 ) given the pressure-
+     temperature structure of the planet with no tempera-         temperature profile and elemental abundances. While
+     ture inversions and with a temperature at 100 mbar of        the equilibrium chemistry routine solves for thousands
+     T100 mbar =912+74−96 K. The inferred dayside tempera-        of molecular/atomic species, we include the opac-
+     ture is consistent with the planet’s 825 K equilibrium       ity sources for only the major radiative species over
+     temperature, in agreement with the expectation that          most exoplanet conditions (H2 /He collision-induced
+     warm exoplanets should efficiently transport heat from       absorption, H/e-/H- bound/free-free continuum, and
+     their tidally synchronized daysides to their nightsides.     the line opacities for H2 O, CO, CO2 , CH4 , NH3 , H2 S,
+                                                                  PH3 , HCN, C2 H2 , OH, TiO, VO, SiO, FeH, CaH,
+                                                                  MgH, CrH, ALH, Na, K, Fe, Mg, Ca, C, Si, Ti, O, Fe+,
+                                                                  Mg+, Ti+, Ca+, C+).
+     A converged RCE-thermochemical-equilibrium              to fit the transmission spectrum. Within this frame-
+(1D-RCTE) solution to the atmospheric structure is           work, we then fit the emission and transmission spec-
+first obtained. The resulting 1D-RCTE temperature            tra separately. Extended Data Fig. 5 summarizes these
+and mixing ratio profiles for H2 , He, H2 O, CO, CO2 ,       fits, and corner plots showing the covariance between
+CH4 , NH3 , N2 , H2 S, HCN, and C2 H2 are used to            the fitted parameters are available in Extended Data
+initialize the VULCAN kinetics solver (to set the ele-       Figs. 6 and 7. These inferences are then re-run after
+mental abundances). We use the latest VULCAN setup           removing the methane opacity (note, methane is not
+(H-C-O-N-S kinetics network) as described in ref.77 .        a free parameter here, so there is no change in the
+We use the MUSCLES81–83 UV-stellar spectrum from             number of parameters) and the resultant evidences
+GJ676A (an M0V, v23) as a proxy for WASP-80. A               are used to compute the 1D-RCPE methane opacity
+power law eddy diffusion profile is used as described        detection significance. For the transmission and emis-
+in ref.77 (scaled in accordance with ref.84 , resulting      sion scenarios, we obtain, respectively, lnB12 =30.9
+in diffusivities between 5×106 and 7×109 cm2 /s).            and 36.0, corresponding to an 8.1 and 8.7 σ detection
+After convergence, we then extract the VULCAN-               of methane. H2 O is also detected at 8.2 σ in transmis-
+modified mixing ratio profiles for the above species         sion and at 3.4 σ in emission (see Extended Data Table
+and “fix” them in the 1D-RCTE solver, where equilib-         3). While methane is readily detected in both emission
+rium chemistry is again assumed for all other species        and transmission within the 1D-RCPE framework, the
+(e.g., Na, K, etc.). This ScCHIMERA-to-VULCAN-               constraints on [M/H] and C/O are not particularly
+to-ScCHIMERA represents a single “iteration”. We do          informative due to the relatively narrow wavelength
+this once more and find that the pressure-temperature        range which leads to a degeneracy between C/O and
+profile and gas mixing ratios do not change. This pro-       [M/H] (see Extended Data Figs. 6 and 7). Analy-
+cesses is repeated over a grid of Tirr (725–900 K in         sis of additional, broader-wavelength datasets could
+steps of 15 K), [M/H] (-0.5–2.0 in steps of 0.125),          help to break this degeneracy and enable more precise
+and C/O (0.05–0.75 in steps of 0.05) resulting in over       constraints on the elemental composition.
+4,000 converged 1D-RCPE atmospheric structures.
+     We perform parameter estimation over this grid          Data Availability
+(Tirr , [M/H], C/O) by post-processing the 1D-RCPE
+                                                             The data used in this paper are associated with JWST
+atmospheric structures through either a transmis-
+                                                             GTO program 1185 (PI Greene; observations 2 and
+sion or emission spectrum geometry routine at
+                                                             4) and will be publicly available from the Mikulski
+an R=100,000, and then top-hat binned to the
+                                                             Archive for Space Telescopes (https://mast.stsci.edu)
+data wavelength grid (including only the relevant
+                                                             at the end of their one-year exclusive access period.
+opacities61, 85, 86 , H2 -H2 /He CIA87 , H2 O88 , CO89 ,
+CO2 90 , CH4 91 , NH3 92 , HCN93 , C2 H2 94 , and H2 S95 )
+within the nested sampler. The temperature and
+gas mixing ratio profiles are tri-linearly interpolated      Code Availability
+(using the scipy43 RegularGridInterpolator)                  We used the following codes to process, extract,
+to any given set of Tirr , [M/H], and C/O before they        reduce and analyse the data: STScI’s JWST Calibra-
+are then passed into the spectral calculation routines.      tion pipeline38 , Eureka!26 , tshirt27 , starry44 ,
+Interpolating the atmospheric structure is more accu-        PyMC346 , and the standard Python libraries numpy96 ,
+rate than using a nearest neighbor or interpolating          astropy97, 98 , and matplotlib99 .
+pre-computed spectra directly. Within these on-the-fly
+spectral calculations we add in a vertically uniform
+grey cloud opacity (κcld,em/tr ) (independent opaci-
+ties in emission and transmission). This results in a
+                                                             References
+total of 4 parameters for each geometry. However, for         38. Bushouse, H. et al. Jwst calibration pipeline
+the transmission geometry we include two additional               (2022). URL https://doi.org/10.5281/zenodo.
+parameters—the cloud patchiness fraction along the                7325378.
+terminator67 and a scaling to the planetary radius (ref-      39. Ahrer, E.-M. et al. Early Release Science of
+erenced to 1 bar pressure)—for a total of 6 parameters            the exoplanet WASP-39b with JWST NIRCam.
+                                                                  Nature 614, 653–658 (2023).
+13
+
+     40. Horne, K. An optimal extraction algorithm for            in Exoplanetary Science, 17–1 (2021).
+         CCD spectroscopy. Publ. Astron. Soc. Pac. 98,        55. Welbanks, L. & Madhusudhan, N. On Atmo-
+         609–617 (1986).                                          spheric Retrievals of Exoplanets with Inhomo-
+     41. Schlawin, E. et al. JWST NIRCam Defocused                geneous Terminators. Astrophys. J. 933, 79
+         Imaging: Photometric Stability Performance and           (2022).
+         How It Can Sense Mirror Tilts. Publ. Astron.         56. Line, M. R. et al. A Systematic Retrieval Anal-
+         Soc. Pac. 135, 018001 (2023).                            ysis of Secondary Eclipse Spectra. I. A Com-
+     42. Schlawin, E. et al. JWST Noise Floor. I. Ran-            parison of Atmospheric Retrieval Techniques.
+         dom Error Sources in JWST NIRCam Time                    Astrophys. J. 775, 137 (2013).
+         Series. Astron. J. 160, 231 (2020).                  57. Gandhi, S. & Madhusudhan, N.            Retrieval
+     43. Virtanen, P. et al. SciPy 1.0: Fundamental               of exoplanet emission spectra with HyDRA.
+         Algorithms for Scientific Computing in Python.           Mon. Not. R. Astron. Soc. 474, 271–288 (2018).
+         Nature Methods 17, 261–272 (2020).                   58. Seager, S. Exoplanet Atmospheres: Physical
+     44. Luger, R. et al. starry: Analytic Occultation            Processes (2010).
+         Light Curves. Astron. J. 157, 64 (2019).             59. Husser, T. O. et al. A new extensive library
+     45. Kipping, D. M. Efficient, uninformative sam-             of PHOENIX stellar atmospheres and synthetic
+         pling of limb darkening coefficients for two-            spectra. Astron. Astrophys. 553, A6 (2013).
+         parameter laws. Mon. Not. R. Astron. Soc. 435,       60. Pinhas, A., Rackham, B. V., Madhusudhan, N.
+         2152–2160 (2013).                                        & Apai, D. Retrieval of planetary and stel-
+     46. Salvatier, J., Wiecki, T. V. & Fonnesbeck,               lar properties in transmission spectroscopy with
+         C. Probabilistic programming in python using             AURA. Mon. Not. R. Astron. Soc. 480, 5314–
+         pymc3. PeerJ Computer Science 2, e55 (2016).             5331 (2018).
+         URL https://doi.org/10.7717/peerj-cs.55.             61. Rothman, L. S. et al. HITEMP, the high-
+     47. Gelman, A. & Rubin, D. B. Inference from                 temperature molecular spectroscopic database.
+         Iterative Simulation Using Multiple Sequences.           J. Quant. Spectrosc. Radiat. Transf. 111, 2139–
+         Statistical Science 7, 457–472 (1992).                   2150 (2010).
+     48. Mancini, L. et al. Physical properties and           62. Yurchenko, S. N. & Tennyson, J. ExoMol line
+         transmission spectrum of the WASP-80 plan-               lists - IV. The rotation-vibration spectrum of
+         etary system from multi-colour photometry.               methane up to 1500 K. Mon. Not. R. Astron. Soc.
+         Astron. Astrophys. 562, A126 (2014).                     440, 1649–1661 (2014).
+     49. Kirk, J. et al. LRG-BEASTS III: ground-              63. Yurchenko, S. N., Barber, R. J. & Tennyson,
+         based transmission spectrum of the gas                   J. A variationally computed line list for hot
+         giant orbiting the cool dwarf WASP-80.                   NH3 . Mon. Not. R. Astron. Soc. 413, 1828–1834
+         Mon. Not. R. Astron. Soc. 474, 876–885 (2018).           (2011).
+     50. Skilling, J. Nested sampling for general bayesian    64. Underwood, D. S. et al. ExoMol molecular line
+         computation. Bayesian Analysis 1, 833–859                lists - XIV. The rotation-vibration spectrum of
+         (2006). URL https://doi.org/10.1214/06-BA127.            hot SO2 . Mon. Not. R. Astron. Soc. 459, 3890–
+     51. Buchner, J. et al. X-ray spectral modelling of the       3899 (2016).
+         AGN obscuring region in the CDFS: Bayesian           65. Asplund, M., Grevesse, N., Sauval, A. J. &
+         model selection and catalogue. Astron. Astro-            Scott, P. The Chemical Composition of the
+         phys. 564, A125 (2014).                                  Sun. Ann. Rev. Astron. Astrophys. 47, 481–522
+     52. Trotta, R. Bayes in the sky: Bayesian inference          (2009).
+         and model selection in cosmology. Contempo-          66. Richard, C. et al. New section of the HITRAN
+         rary Physics 49, 71–104 (2008).                          database: Collision-induced absorption (CIA).
+     53. Benneke, B. & Seager, S.           How to Dis-           J. Quant. Spectrosc. Radiat. Transf. 113, 1276–
+         tinguish between Cloudy Mini-Neptunes and                1285 (2012).
+         Water/Volatile-dominated Super-Earths. Astro-        67. Line, M. R. & Parmentier, V. The Influence of
+         phys. J. 778, 153 (2013).                                Nonuniform Cloud Cover on Transit Transmis-
+     54. Fortney, J. J., Barstow, J. K. & Madhusudhan, N.         sion Spectra. Astrophys. J. 820, 78 (2016).
+         Atmospheric Modeling and Retrieval. In Mad-          68. Fortney, J. J., Marley, M. S., Lodders, K.,
+         husudhan, N. (ed.) ExoFrontiers; Big Questions
+    Saumon, D. & Freedman, R. Comparative Plan-              820, 89 (2016).
+    etary Atmospheres: Models of TrES-1 and HD           82. Youngblood, A. et al. The MUSCLES Treasury
+    209458b. Astrophys. J. Lett. 627, L69–L72                Survey. II. Intrinsic LYα and Extreme Ultravi-
+    (2005).                                                  olet Spectra of K and M Dwarfs with Exoplan-
+69. Madhusudhan, N. & Seager, S. A Temperature               ets*. Astrophys. J. 824, 101 (2016).
+    and Abundance Retrieval Method for Exoplanet         83. Loyd, R. O. P. et al. The MUSCLES Treasury
+    Atmospheres. Astrophys. J. 707, 24–39 (2009).            Survey. III. X-Ray to Infrared Spectra of 11 M
+70. Kataria, T. et al. The Atmospheric Circulation           and K Stars Hosting Planets. Astrophys. J. 824,
+    of a Nine-hot-Jupiter Sample: Probing Circula-           102 (2016).
+    tion and Chemistry over a Wide Phase Space.          84. Komacek, T. D., Showman, A. P. & Parmen-
+    Astrophys. J. 821, 9 (2016).                             tier, V. Vertical Tracer Mixing in Hot Jupiter
+71. Welbanks, L. & Madhusudhan, N. On Degenera-              Atmospheres. Astrophys. J. 881, 152 (2019).
+    cies in Retrievals of Exoplanetary Transmission      85. Tennyson, J. et al. The 2020 release of the Exo-
+    Spectra. Astron. J. 157, 206 (2019).                     Mol database: Molecular line lists for exoplanet
+72. Marley, M. S. & Robinson, T. D.               On         and other hot atmospheres. J. Quant. Spec-
+    the Cool Side: Modeling the Atmospheres                  trosc. Radiat. Transf. 255, 107228 (2020).
+    of Brown Dwarfs and Giant Planets.                   86. Grimm, S. L. & Heng, K. HELIOS-K: An Ultra-
+    Ann. Rev. Astron. Astrophys. 53, 279–323                 fast, Open-source Opacity Calculator for Radia-
+    (2015).                                                  tive Transfer. Astrophys. J. 808, 182 (2015).
+73. Piskorz, D. et al. Ground- and Space-based           87. Karman, T. et al. Update of the HITRAN
+    Detection of the Thermal Emission Spectrum of            collision-induced absorption section. Icarus
+    the Transiting Hot Jupiter KELT-2Ab. Astron. J.          328, 160–175 (2019).
+    156, 133 (2018).                                     88. Polyansky, O. L. et al. ExoMol molecular line
+74. Mansfield, M. et al. A unique hot Jupiter spectral       lists XXX: a complete high-accuracy line list for
+    sequence with evidence for compositional diver-          water. Mon. Not. R. Astron. Soc. 480, 2597–2608
+    sity. Nature Astronomy 5, 1224–1232 (2021).              (2018).
+75. Iyer, A. R., Line, M. R., Muirhead, P. S., Fort-     89. Li, G. et al. Rovibrational Line Lists for Nine
+    ney, J. J. & Gharib-Nezhad, E. The SPHINX                Isotopologues of the CO Molecule in the X 1 Σ+
+    M-dwarf Spectral Grid. I. Benchmarking New               Ground Electronic State. Astrophys. J. Suppl.
+    Model Atmospheres to Derive Fundamental M-               216, 15 (2015).
+    dwarf Properties. Astrophys. J. 944, 41 (2023).      90. Huang, X., Schwenke, D. W., Tashkun, S. A.
+76. Tsai, S.-M. et al. VULCAN: An Open-source,               & Lee, T. J. An isotopic-independent highly
+    Validated Chemical Kinetics Python Code for              accurate potential energy surface for co2 iso-
+    Exoplanetary Atmospheres. Astrophys. J. Suppl.           topologues and an initial 12c16o2 infrared line
+    228, 20 (2017).                                          list. The Journal of chemical physics 136 (2012).
+77. Tsai, S.-M. et al. Photochemically produced          91. Hargreaves, R. J. et al. An Accurate, Exten-
+    SO2 in the atmosphere of WASP-39b. Nature                sive, and Practical Line List of Methane for the
+    617, 483–487 (2023).                                     HITEMP Database. Astrophys. J. Suppl. 247, 55
+78. Thorngren, D., Gao, P. & Fortney, J. J. The              (2020).
+    Intrinsic Temperature and Radiative-Convective       92. Coles, P. A., Yurchenko, S. N. & Tennyson,
+    Boundary Depth in the Atmospheres of Hot                 J.     ExoMol molecular line lists - XXXV.
+    Jupiters. Astrophys. J. Lett. 884, L6 (2019).            A rotation-vibration line list for hot ammo-
+79. Lodders, K., Palme, H. & Gail, H. P. Abun-               nia. Mon. Not. R. Astron. Soc. 490, 4638–4647
+    dances of the Elements in the Solar System.              (2019).
+    Landolt Börnstein 4B, 712 (2009).                   93. Harris, G. J., Tennyson, J., Kaminsky,
+80. Gordon, S. & Mcbride, B. J. Computer program             B. M., Pavlenko, Y. V. & Jones, H. R. A.
+    for calculation of complex chemical equilibrium          Improved HCN/HNC linelist, model atmo-
+    compositions and applications. Part 1: Analysis.         spheres and synthetic spectra for WZ Cas.
+    Technical Report (1994).                                 Mon. Not. R. Astron. Soc. 367, 400–406 (2006).
+81. France, K. et al. The MUSCLES Treasury Sur-              URL https://doi.org/10.1111/j.1365-2966.2005.
+    vey. I. Motivation and Overview. Astrophys. J.           09960.x.
+15
+
+      94. Chubb, K. L., Tennyson, J. & Yurchenko, S. N.         Research Fellowship. We thank Karl Misselt and
+          ExoMol molecular line lists – XXXVII. Spec-           Matthew Murphy for feedback on an early draft of the
+          tra of acetylene. Mon. Not. R. Astron. Soc.           manuscript.
+          493, 1531–1545 (2020). URL https://doi.org/10.
+          1093/mnras/staa229.                                   Author contributions T.J.B. led the data analysis
+      95. Azzam, A. A. A., Tennyson, J., Yurchenko, S. N.       effort, contributed the Eureka! analyses, verified the
+          & Naumenko, O. V. ExoMol molecular line lists         observing parameters, and led the writing of the
+          - XVI. The rotation-vibration spectrum of hot         paper. L.W. led the modeling analysis effort, con-
+          H2 S. Mon. Not. R. Astron. Soc. 460, 4063–4074        tributed to the analysis/interpretation of the spectra
+          (2016).                                               and contributed to the text. E.S. contributed to the
+      96. Harris, C. R. et al. Array programming with           modeling, observing specifications before JWST
+          NumPy. Nature 585, 357–362 (2020). URL                launch, and “tshirt” data analysis. M.R.L. contributed
+          https://doi.org/10.1038/s41586-020-2649-2.            to the text, conceptual direction of the manuscript,
+      97. Astropy Collaboration et al.         Astropy: A       and modeling analysis/interpretation of the spectra.
+          community Python package for astronomy.               T.P.G. contributed to the scientific case for making the
+          Astron. Astrophys. 558, A33 (2013).                   observations and led the observation planning; he also
+      98. Astropy Collaboration et al.        The Astropy       contributed to focusing the scientific content of the
+          Project: Building an Open-science Project and         manuscript. J.F. helped to plan initial observations,
+          Status of the v2.0 Core Package. Astron. J. 156,      contributed text to the draft, and provided comments.
+          123 (2018).                                           K.O. helped to interpret the results and contributed
+      99. Hunter, J. D. Matplotlib: A 2d graphics environ-      to the text of the paper. V.P. helped with the physical
+          ment. Computing in Science & Engineering 9,           interpretation of the spectrum. E.R. provided com-
+          90–95 (2007).                                         ments on the manuscript. L.S.W. provided preliminary
+     100. Allan, D. W. Statistics of atomic frequency stan-     1D grid models. S.M. used the PICASO atmospheric
+          dards. IEEE Proceedings 54, 221–230 (1966).           model to perform model fitting analysis on an early
+     101. Asplund, M., Amarsi, A. M. & Grevesse, N. The         version of the spectra. T.G.B. contributed to the plan-
+          chemical make-up of the Sun: A 2020 vision.           ning and execution of the observations, evaluation of
+          Astron. Astrophys. 653, A141 (2021).                  the observational results, modeling the stellar SED,
+                                                                and editing the manuscript. M.L.B. played a lead role
+                                                                in designing and executing the commissioning and
+     Acknowledgements T.J.B. and T.P.G. acknowledge             calibration of the NIRCam Instrument. M.R. lead
+     funding support from the NASA Next Genera-                 the development and testing of NIRCam including
+     tion Space Telescope Flight Investigations program         the demonstration of time series observations during
+     (now JWST) via WBS 411672.07.05.05.03.02.                  commissioning. J.A.S. led development of JWST
+     L.W. acknowledges support for this work provided           observation planning capabilities for exoplanet tran-
+     by NASA through the NASA Hubble Fellowship                 sits for 2 years, as well as commissioning of the
+     grant #HST-HF2-51496.001-A awarded by the Space            NIRCam instrument, and provided inputs on the
+     Telescope Science Institute, which is operated by          manuscript.
+     the Association of Universities for Research in
+     Astronomy, Inc., for NASA, under contract NAS5-            Competing interests The authors declare no compet-
+     26555. M.R.L. acknowledge NASA XRP award                   ing interests.
+     80NSSC19K0446 and STScI grant HST-AR-16139.
+     M.R.L. and L.W. acknowledge Research Computing             Additional information
+     at Arizona State University for providing HPC and          Correspondence and requests for materials should
+     storage resources that have significantly contributed      be addressed to Taylor J. Bell.
+     to the research results reported within this manuscript.   Reprints and permissions information is available
+     Funding for E.S. was provided by NASA Goddard              at www.nature.com/reprints.
+     Spaceflight Center. NIRCam team members are sup-
+     ported by NAS5-02105, a contract to the University
+     of Arizona. K.O. was supported by JSPS Overseas
+                                      Prior                           Eureka!’s Posterior                     tshirt’s Posterior
+         P (days)           3.06785234 ± 0.00000083               3.067851919 ± 0.000000031              3.067851945 ± 0.000000026
+      t0 (BJDTDB )        2,456,487.425006 ± 0.000025             2,456,487.425006 ± 0.000025            2,456,487.425006 ± 0.000025
+          a/R∗                     12.63 ± 0.1                           12.612 ± 0.036                         12.643 ± 0.032
+           i (◦ )                  89.02 ± 0.1                           88.890 ± 0.066                         88.938 ± 0.059
+Extended Data Table 1 | WASP-80b’s orbital parameters. The orbital priors9 used by both pipelines when fitting the transit broadband
+lightcurve as well as the posteriors derived from both pipelines. BJDTDB is the date in the Barycentric Julian Date in the Barycentric
+Dynamical Time system.
+
+
+
+
+Extended Data Fig. 1 | Lack of residual red noise in spectroscopic fits. Allan variance plots100 for each channel (normalized by the unbinned
+root mean square (RMS) in each channel) are shown in black lines while the ideal, white-noise behavior is shown in red. For reference, the
+timescale of transit/eclipse ingress is shown in each panel. The binned residuals closely follow the red line (within error) and indicate that there
+is no evidence for residual red noise in our fits.
+17
+
+
+
+
+                                              Parameter               Transmission   Emission    Prior Trans.   Prior Emiss.
+                                                                        −4.70⇓       −8.55⇓
+                           Chemical Species
+                                              log10 (XH2 O )                                      (−12, −1)      (−12, −1)
+                                                                            +0.5
+                                              log10 (XCH4 )            −4.2−0.7      −3.9+0.6
+                                                                                          −0.7    (−12, −1)      (−12, −1)
+                                              log10 (XNH3 )             −3.12⇑       −3.72⇑       (−12, −1)      (−12, −1)
+                                              log10 (XCO )              −1.32⇑       −1.05⇑       (−12, −1)      (−12, −1)
+                                              log10 (XCO2 )             −3.09⇑       −1.31⇑       (−12, −1)      (−12, −1)
+                                              log10 (XSO2 )             −4.68⇑       −6.84⇑       (−12, −1)      (−12, −1)
+                                              T1µbar (K)                782+79
+                                                                           −138       545+56
+                                                                                         −58       (0, 900)     (300, 1200)
+                                              α1 K−1/2                  0.9+0.6
+                                                                           −0.5       0.6+0.1
+                                                                                         −0.1    (0.02, 2.00)   (0.02, 2.00)
+                                              α2 K−1/2                  1.1+0.6       0.9+0.7
+                            P-T
+
+
+
+
+                                                                           −0.5          −0.5    (0.02, 2.00)   (0.02, 2.00)
+                                                                            +2.0
+                                              log10 P1 (bar)           −2.6−2.3      −0.1+0.9
+                                                                                          −1.0      (−9, 2)       (−6, 2)
+                                                                            +2.4
+                                              log10 P2 (bar)           −6.2−1.8      −2.7+2.5
+                                                                                          −2.1      (−2, 2)       (−6, 2)
+                                                                           +1.0
+                                              log10 P3 (bar)            0.4−1.3       1.2+0.6
+                                                                                         −0.8       (−2, 2)       (−6, 2)
+                                                                            +0.9
+                                              log10 Pref. (bar)        −3.5−0.7         N/A         (−9, 2)         N/A
+                                                                           +4.2
+                            Cloud/Haze
+
+
+
+
+                                              log10 (a)                 2.6−4.2         N/A        (−4, 10)         N/A
+                                                                            +6.6
+                                              γ                        −10.0−6.0        N/A        (−20, 2)         N/A
+                                                                            +1.6
+                                              log10 (Pcloud ) (bar)    −6.9−1.3         N/A         (−9, 2)         N/A
+                                              ϕclouds and hazes         0.4+0.1
+                                                                           −0.1         N/A          (0, 1)         N/A
+     Extended Data Table 2 | The retrieved atmospheric properties. Retrieved parameters are either shown with their median retrieved values
+     and 1σ uncertainties or with just their 3σ upper (⇑) or 3σ lower (⇓) limits. The uniform prior range for each parameter are shown as (lower,
+     upper) or as N/A when the parameter was not included in the retrieval.
+
+
+
+
+                                                                        Free Retrieval       1D-RCPE Grid-based Retrieval
+                                                                  ∆ ln Z Significance (σ)    ∆ ln Z   Significance (σ)
+                              CH4 (transmission)                   16.6            6.1        30.9           8.1
+                               CH4 (emission)                      16.8            6.1        36.0           8.7
+                              H2 O (transmission)                  9.0             4.6        31.0           8.2
+                               H2 O (emission)                     2.1             2.6        4.3            3.4
+     Extended Data Table 3 | The significance of molecular detections. The difference in the log Bayesian evidence (ln Z ) between models
+     with and without a specific molecule’s opacity are shown for both the ‘Free’ and ‘1D-RCPE’ retrievals, and the corresponding detection
+     significances are also shown.
+Extended Data Fig. 2 | Constraints on the abundances of key molecules in the atmosphere of WASP-80b. In panels a–e, the retrieved
+abundances of some key molecules from the emission and transmission spectra are shown with red and blue histograms, respectively; these
+histograms are also summarised using similarly coloured points at the median of the histogram with 1 σ error bars (and placed at arbitrary
+pressure levels). Besides CH4 whose abundance is bounded, all other posteriors are either upper or lower limits. In each of panels a–e, a
+representative 1D-RCPE derived mixing ratio profile with Solar C/O and 10× Solar metallicity101 is also plotted with a black dotted line. The
+retrieved pressure-temperature profile for each observing geometry is also shown in panel f, and the 1D-RCPE pressure-temperature profile
+corresponding to the model lines in panels a–e is also shown with a black dotted line.
+19
+
+
+
+
+     Extended Data Fig. 3 | Covariances in the free transmission retrieval. Posterior distribution for the free retrieval of JWST NIRCAM
+     F322W2 transmission spectra using Aurora.
+Extended Data Fig. 4 | Covariances in the free emission retrieval. Posterior distribution for the free retrieval of JWST NIRCAM F322W2
+emission spectra using Aurora.
+21
+
+
+
+
+     Extended Data Fig. 5 | Summary of the 1D-RCPE grid-based retrieval fits. The observed transmission (a) and emission (b) spectrum (with
+     1σ error bars) compared to an ensemble of from the 1D-RCPE retrieval fits, summarized with a 68% confidence band derived from 200 posterior
+     samples. The contribution from the major absorbers are indicated by removing them (“no CH4 ”, “no H2 O”) from the “best-fit” model during
+     the posterior sampling spectral post-processing.
+Extended Data Fig. 6 | Covariances in the 1D-RCPE transmission grid-based retrieval. Posterior distribution for the 1D-RCPE grid-based
+retrieval of JWST NIRCAM F322W2 transmission spectra using ScCHIMERA.
+23
+
+
+
+
+     Extended Data Fig. 7 | Covariances in the 1D-RCPE emission grid-based retrieval. Posterior distribution for the 1D-RCPE grid-based
+     retrieval of JWST NIRCAM F322W2 emission spectra using ScCHIMERA.
+

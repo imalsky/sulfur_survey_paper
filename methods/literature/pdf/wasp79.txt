@@ -1,0 +1,3190 @@
+Draft version April 23, 2021
+Typeset using LATEX twocolumn style in AASTeX63
+
+arXiv:2104.10688v1 [astro-ph.EP] 21 Apr 2021
+
+HST PanCET Program: A Complete Near-UV to Infrared
+Transmission Spectrum for the Hot Jupiter WASP-79b
+Alexander D. Rathcke ,1 Ryan J. MacDonald ,2 Joanna K. Barstow ,3, 4 Jayesh M. Goyal ,2
+Mercedes Lopez-Morales ,5 João M. Mendonça ,1 Jorge Sanz-Forcada ,6 Gregory W. Henry ,7
+David K. Sing ,8 Munazza K. Alam ,5 Nikole K. Lewis ,2 Katy L. Chubb ,9 Jake Taylor ,10
+Nikolay Nikolov ,11 and Lars A. Buchhave 1
+1 DTU Space, National Space Institute, Technical University of Denmark, Elektrovej 328, DK-2800 Kgs. Lyngby, Denmark
+2 Department of Astronomy and Carl Sagan Institute, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+3 School of Physical Sciences, The Open University, Walton Hall, Milton Keynes MK7 6AA, UK
+4 Department of Physics and Astronomy, University College London, Gower Street, London WC1E 6BT, UK
+5 Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+6 Centro de Astrobiologı́a (CSIC-INTA), ESAC Campus, Villanueva de la Cañada, Madrid, Spain
+7 Center of Excellence in Information Systems, Tennessee State University, Nashville, TN 30209 USA
+8 Department of Earth and Planetary Sciences, Johns Hopkins University, Baltimore, MD 21218, USA
+9 SRON Netherlands Institute for Space Research, Sorbonnelaan 2, 3584 CA, Utrecht, Netherlands
+10 Department of Physics (Atmospheric, Oceanic and Planetary Physics), University of Oxford, Parks Rd, Oxford, OX1 3PU, UK
+11 Space Telescope Science Institute, 3700 San Martin Dr, Baltimore, MD 21218, USA
+
+Submitted to AJ
+ABSTRACT
+We present a new optical transmission spectrum of the hot Jupiter WASP-79b. We observed three
+transits with the STIS instrument mounted on HST, spanning 0.3 − 1.0 µm. Combining these transits
+with previous observations, we construct a complete 0.3−5.0 µm transmission spectrum of WASP-79b.
+Both HST and ground-based observations show decreasing transit depths towards blue wavelengths,
+contrary to expectations from Rayleigh scattering or hazes. We infer atmospheric and stellar properties
+from the full near-UV to infrared transmission spectrum of WASP-79b using three independent retrieval
+codes, all of which yield consistent results. Our retrievals confirm previous detections of H2 O (at 4.0σ
+confidence), while providing moderate evidence of H− bound-free opacity (3.3σ) and strong evidence of
+stellar contamination from unocculted faculae (4.7σ). The retrieved H2 O abundance (∼ 1%) suggests
+a super-stellar atmospheric metallicity, though stellar or sub-stellar abundances remain consistent with
+present observations (O/H = 0.3−34× stellar). All three retrieval codes obtain a precise H− abundance
+constraint: log(XH− ) ≈ −8.0 ± 0.7. The potential presence of H− suggests that JWST observations
+may be sensitive to ionic chemistry in the atmosphere of WASP-79b. The inferred faculae are ∼ 500 K
+hotter than the stellar photosphere, covering ∼ 15% of the stellar surface. Our analysis underscores
+the importance of observing UV – optical transmission spectra in order to disentangle the influence of
+unocculted stellar heterogeneities from planetary transmission spectra.
+Keywords: methods: observational – planets and satellites: atmospheres – planets and satellites:
+gaseous planets – methods: data analysis
+1. INTRODUCTION
+
+Corresponding author: Alexander D. Rathcke
+rathcke@space.dtu.dk
+
+Transmission spectroscopy has proven a powerful
+method to study the atmospheres of transiting exoplanets. This technique takes advantage of the differing wavelength-dependence of absorption and scattering processes in planetary atmospheres, resulting in a
+wavelength-dependent planetary radius during transit
+
+2
+
+Rathcke et al.
+
+(Seager & Sasselov 2000; Brown 2001). Transmission
+spectra are sensitive to molecular, atomic, and ionic
+species, temperature structures, clouds, and hazes at the
+day-night terminator region (see Madhusudhan 2019, for
+a recent review). If the transit chord exhibits different
+stellar properties from the average stellar disk, transmission spectra are also sensitive to unocculted spots or
+faculae (e.g. Rackham et al. 2018; Pinhas et al. 2018).
+The last two decades have shown Hubble Space Telescope (HST) transmission spectroscopy observations to
+be very successful in probing the atmospheres of giant
+planets, yielding detection of several species. A nonexhaustive list of HST highlights include: detections of
+the alkali metals Na and K (e.g., Charbonneau et al.
+2002; Nikolov et al. 2014; Alam et al. 2018), escaping atomic species from large exospheres (e.g., VidalMadjar et al. 2003; Ehrenreich et al. 2015), H2 O detections and abundance measurements (e.g., Deming et al.
+2013; Pinhas et al. 2019), thermal inversions (e.g., Evans
+et al. 2017; Baxter et al. 2020), and a diverse range of
+cloud and haze properties (e.g., Sing et al. 2016; Gao
+et al. 2020). Transmission spectra of Neptune-sized and
+sub-Neptune-sized planets (e.g., Crossfield & Kreidberg
+2017; Benneke et al. 2019; Libby-Roberts et al. 2020)
+have also been reported. Ground-based observations
+have also reported several detections, including Na (e.g.,
+Sing et al. 2012; Nikolov et al. 2018), K (e.g., Nikolov
+et al. 2016; Sedaghati et al. 2016), Li (e.g., Tabernero
+et al. 2020), He (e.g., Nortmann et al. 2018; Allart et al.
+2018, and clouds/hazes (e.g., Huitson et al. 2017). These
+results illustrate a dynamic movement from characterization of individual exoplanet atmospheres to a statistically significant sample. High-quality transmission
+spectra spanning a wide wavelength range enable precision retrievals of atmospheric properties, allowing comparative studies across the exoplanet population (e.g.
+Barstow et al. 2017; Welbanks et al. 2019).
+Here we present a new optical transmission spectrum of the hot Jupiter WASP-79b, part of the HST
+Panchromatic Comparative Exoplanetary Treasury Program (PanCET)(PIs: Sing & López-Morales, Cycle 24,
+GO 14767). PanCET targeted 20 planets, allowing a
+simultaneous ultra-violet, optical, and infrared comparative study of exoplanetary atmospheres. This program
+also offers valuable observations in the UV and blueoptical (λ < 0.6 µm) that will be inaccessible to the
+James Webb Space Telescope (JWST).
+WASP-79b was discovered in 2012 by the groundbased, wide-angle transit search WASP-South (Smalley et al. 2012). WASP-79b is an inflated hot Jupiter
+with Rp = 1.7 RJ , Mp = 0.9 MJ , and a mean density
+of ρ ∼ 0.23 g cm−3 . It orbits its host star WASP-79
+
+(also known as CD-30 1812) with a period of P = 3.662
+days. WASP-79 is of spectral type F5 (Smalley et al.
+2012) and is located in the constellation Eridanus 248
+pc from Earth (Gaia Collaboration et al. 2018), making it relatively bright with V = 10.1 mag. WASP79b exhibits spin-orbit misalignment between the spin
+axis of the host star and the planetary orbital plane,
+revealing that this planet follows a nearly polar orbit
+(Addison et al. 2013). Recently, Sotzen et al. (2020) reported evidence for H2 O and FeH absorption in WASP79b’s atmosphere. They used near-infrared HST Wide
+Field Camera 3 (WFC3) transmission spectra observations, combined with ground-based Magellan/Low Dispersion Survey Spectrograph 3 (LDSS3) optical transmission spectra. Similar findings were reported by Skaf
+et al. (2020) for a different WFC3 data reduction.
+Here, we expand upon previous studies of WASP-79b’s
+transmission spectrum by presenting new HST/STIS observations. Our paper is structured as follows. In Section 2 we present our observations and reduction procedure. We present the analysis of the light curves in
+Section 3, and assess the likelihood of stellar activity
+contaminating our transmission spectrum in Section 4.
+We then go on to describe our retrieval procedures, and
+present the results from these in Section 5, discuss the
+results in Section 6, and summarize in Section 7.
+2. OBSERVATIONS AND DATA REDUCTION
+
+2.1. Observations
+WASP-79b was observed during three primary transit events with HST STIS, two with the G430L grating
+and one with the G750L grating. The specific observing
+dates and instrument settings are summarized in Table 1. Combined, the two gratings cover the wavelength
+regime from 2900 Å to 10270 Å, with an overlapping
+region from ∼5260-5700 Å. The two gratings have a
+resolving power of ∼2.7 and ∼4.9 Å per pixel for the
+G430L and G750L gratings, respectively. Thus, they
+offer a resolution of R = λ/∆λ = 500 − 1000.
+Each transit event consists of 57-77 spectra, spanning
+five HST orbits, where each HST orbit takes about ∼95
+minutes. Because HST is in a low-Earth orbit, the data
+collection is truncated for ∼45 minutes in each orbit
+when HST is occulted by the Earth. The observations
+were scheduled such that the transit event occurs in the
+third and fourth HST orbit, while the remaining orbits provide an out-of-transit baseline before and after
+each transit. All observations were made with the 52x2
+arcsec2 slit to minimize slit losses. Readout times were
+reduced by only reading out a 1024x128 pixel subarray
+of the CCD. This strategy has previously been found to
+deliver high signal-to-noise ratios (SNR) near the Pois-
+
+3
+
+HST transmission spectroscopy of WASP-79b
+
+STIS G430L
+STIS G750L
+
+60000
+50000
+
+Counts
+
+40000
+30000
+20000
+10000
+0
+3000
+
+4000
+
+5000
+
+6000
+
+7000
+
+Wavelength (Å)
+
+8000
+
+9000
+
+10000
+
+Figure 1. Sample stellar spectra of WASP-79, obtained from the STIS G430L grating (blue) and the G750L grating (red).
+
+son limit during the transit events (e.g., Huitson et al.
+2012; Sing et al. 2013). We show an example G430L and
+G750L spectra of WASP-79 in Figure 1.
+2.2. Cosmic Ray Correction
+The relatively long exposure times (149-207 s) meant
+that our images was contaminated by multiple cosmic
+rays. Similar to previous studies, we found that correcting for cosmic rays using the CALSTIS1 pipeline did
+not yield satisfactory results. We, therefore, performed
+a custom cosmic ray correction procedure based largely
+on the method described by Nikolov et al. (2014), which
+we explain here. For all the .flt images to be corrected,
+we created four difference images between the image
+itself and its two neighboring images on both sides in
+time. This effectively canceled out the stellar flux and
+left only the cosmic rays, which was seen as positive values for the image we were correcting and negative values
+for the neighboring image. Next, we created a median
+combined image from the four difference images, leaving
+only the cosmic ray events that we sought to identify and
+replace. For all pixels in the median image, we then computed the median of the 20 closest pixels in that row and
+flagged the pixel in question if it exceeded a 4σ threshold in that window. When all pixels in an image were
+analyzed, we replaced all the flagged pixels by a corresponding value obtained from the four nearest images
+in time. All pixels flagged as ‘bad’ by CALSTIS in the
+corresponding data quality frames was replaced in the
+same manner. Additionally, we inspected the extracted
+(see Section 2.3) 1D spectra for any potential cosmic ray
+hits missed by the procedure applied on the .flt images.
+1 CALSTIS comprises software tools developed for the calibration
+
+of STIS data (Katsanis & McGrath 1998) inside the IRAF environment.
+
+This was done by comparing every pixel with the corresponding value in all of the other spectra and flagging
+values more than 5σ above the median of that pixel. We
+found that a few cosmic ray hits still persisted, which
+further investigations revealed to be located primarily
+close to the peak of the stellar point-spread function in
+the .flt images. These was corrected by replacing them
+in the same manner as before, by using the four nearest
+images in time.
+2.3. Data Reduction and Spectral Extraction
+We performed a uniform data reduction for all the
+STIS data. The data was bias-, flat-, and dark-corrected
+using the latest version of CALSTIS v3.4 and the associated relevant calibration frames.
+1D spectra were extracted from the calibrated and corrected .flt science frames using the APALL procedure in
+IRAF. To determine what aperture size to use when running the APALL procedure, a number of different widths
+were tested, ranging from 9 to 17 pixels with a step size
+of 2. The aperture which provided the smallest out-oftransit baseline flux photometric scatter were then chosen. For all datasets, we found that this were achieved
+with an aperture of width 13. Like previous studies
+(e.g., Sing et al. 2013), no background subtraction was
+used as the background contribution is known to have a
+negligible effect. Ignoring the background can even help
+minimize the out-of-transit residual scatter (Sing et al.
+2011; Nikolov et al. 2015). The extracted spectra were
+then mapped to a wavelength solution obtained from
+the .x1d files. The discrepancy between exposure times
+for the G750L visit during the last HST orbit (exposure
+times of 149 s) compared to the preceding orbits (exposure times of 150 s) was corrected by extrapolating
+for the missing second under the assumption that the
+detector was still operating within its linearity regime.
+
+4
+
+Rathcke et al.
+Table 1. HST/STIS observing information
+UT date
+
+Visit number
+
+Optical element
+
+# of spectra
+
+Integration time (s)
+
+2017-10-08
+2017-10-23
+2017-11-03
+
+67
+68
+69
+
+G430L
+G430L
+G750L
+
+57
+57
+77
+
+207
+207
+150∗
+
+∗ The integration times for the last orbit were only 149 s.
+
+3. ANALYSIS
+
+3.1. Analysis procedure
+To allow for analyses to be done in a fully Bayesian
+framework, all fits were carried out by: (1) treating each
+light curve as a Gaussian process (GP), which we implemented through use of the GP Python package george
+(Ambikasaran et al. 2015); and (2) using the Nested
+Sampling (NS) (Skilling 2004) algorithm MultiNest
+(Feroz & Hobson 2008; Feroz et al. 2009, 2019), implemented by the Python package PyMultiNest (Buchner
+et al. 2014), which we combined with the GP likelihood
+function to conduct parameter inference.
+GPs have been widely applied by the exoplanet community in recent years. Common applications include
+modeling stellar activity signals in radial velocity data
+(e.g., Rajpaul et al. 2015; Jones et al. 2017) and the correction of instrumentally induced systematics in transit
+data (e.g., Gibson et al. 2012; Sedaghati et al. 2017;
+Evans et al. 2018). GPs offer a non-parametric approach that finds a distribution over all possible functions that are consistent with the observed data. The
+main assumption behind GPs is that the input comes
+from infinite-dimensional data where we have observed
+some finite-dimensional subset of that data and this subset then follows a multivariate normal distribution. This
+yields the key result that input data which lie close together in input space will also produce outputs that are
+close together. Formally, a GP is fully defined by a
+mean function and a kernel (covariance) function, and
+it is the kernel that determines the similarity of the inputs and how correlated the corresponding outputs are.
+Given the rapidly growing and already extensive use of
+GPs applied in the literature, we refer readers unfamiliar
+with GPs and their applications to this type of analysis
+to Gibson et al. (2012), which gives a good introduction
+to their uses on transmission spectroscopy data.
+We adopted the analytic transit model of Mandel &
+Agol (2002) for our GP mean function. This model is a
+function of mid-transit times (t0 ), the orbital period (P ),
+the planet-star radius ratio (Rp /R? ), the semi-major
+axis in units of stellar radii (a/R? ), the orbital incli-
+
+nation (i), and limb darkening coefficients. We used the
+BATMAN package to implement the transit model (Kreidberg 2015). Uncertainties for each data point were initially derived based solely on Poisson statistics.
+Nested sampling is a numerical method for Bayesian
+computation targeted at efficient calculation of the
+Bayesian evidence, with posterior samples produced as
+a by-product. Compared to traditional MCMC techniques, NS is able to sample from multi-modal and degenerate posteriors efficiently. It is a Monte Carlo algorithm that explores the posterior distribution by initially selecting a set of samples from the prior, called
+live points. The live points are then iteratively updated
+by calculating their individual likelihoods and replacing
+the live point with the lowest likelihood. This procedure ensures an increasing likelihood as the prior volume
+shrinks through each iteration and runs until a specified
+tolerance level is achieved.
+3.1.1. Model Comparison
+Our overall approach offers several advantages, some
+of which we briefly highlight here. Rather than enforcing a parametrized function to model the systematic effects, the GP allows for a non-parametric approach that
+simultaneously fits for both the transit and systematics.
+Picking an optimal systematics model or, in our case, an
+optimal kernel function requires the conduction of model
+comparison. It is a general problem that such optimization routines can lead to overfitting. This problem has
+well-established solutions, such as the Bayesian information criterion (BIC) (Schwarz 1978) and the Akaike
+information criterion (AIC) (Akaike 1974). These two
+corrective terms to maximum likelihoods both enforce
+a penalty, based on the number of model parameters,
+but are slightly different in the way they introduce the
+penalty term. One potential critical flaw of the BIC and
+AIC approaches is that the model selection is based on
+a single maximum likelihood estimate, which does not
+consider the uncertainties of the model parameters, θ .
+Rather than relying on these methods, our application
+of NS allowed us to not only carry out posterior inference but also model comparison in a Bayesian frame-
+
+5
+
+HST transmission spectroscopy of WASP-79b
+work. The model comparison was done as follows: With
+θ being the parameter vector, D the data, and M the
+model, then Bayes’ theorem is given by
+D , M) =
+p(θθ |D
+
+D |θθ , M)p(θθ |M)
+p(D
+,
+D |M)
+p(D
+
+(1)
+
+D , M ) is the posterior probability distribution
+where p(θθ |D
+D |θθ , M ) (hereafter L(θθ )) the likelihood, p(θθ |M )
+for θ , p(D
+D |M )
+(hereafter π(θθ )) the prior probability, and p(D
+(hereafter Z) is called the evidence or marginal likelihood.
+Z is a normalization constant for the posterior and
+is computed from samples produced from the posterior
+probability distribution of θ as
+Z
+Z = L(θθ )π(θθ )dθθ .
+(2)
+It follows that the posterior probability of model M is
+D |M)p(M)
+p(D
+.
+(3)
+D)
+p(D
+To perform a relative comparison between two models
+we then took the ratio of the model posterior probabilD ), yielding
+ities and cancelling the term p(D
+D) =
+p(M|D
+
+D |Mi ) p(Mi )
+D)
+p(D
+Zi π(Mi )
+p(Mi |D
+=
+=
+.
+D)
+D |Mj ) p(Mj )
+p(Mj |D
+p(D
+Zj π(Mj )
+
+3.1.2. Kernel Selection
+With a way of evaluating the comparative performance between kernels, we set out to determine what
+kernel to use in the light curve fits. We used time as
+input variable and included the following five different
+‘standard’ kernels in this investigation:
+1. Squared Exponential:
+
+
+(xn − xm )2
+k(xn , xm ) = σ 2 exp −
+2`2
+
+(5)
+
+2. Rational Quadratic:
+
+−α
+(xn − xm )2
+k(xn , xm ) = σ 1 +
+2α`2
+2
+
+(6)
+
+3. Mátern 3/2:
+3|xn − xm |2
+`
+
+!
+
+3|xn − xm |2
+`
+
+!
+
+p
+k(xn , xm ) = σ
+
+2
+
+1+
+p
+
+exp −
+
+×
+
+(7)
+
+4. Periodic:
+(4)
+
+With no a priori model preferences the π(Mi )/π(Mj )
+term cancels out, leaving us with only the evidence ratio
+Zi /Zj . This ratio is commonly referred to as the Bayes
+factor (Kass & Raftery 1995) and is what we used to
+directly compare two models. This model comparison
+comes with the benefit of incorporating Occam’s razor,
+automatically penalizing unreasonable model complexity that in turn would lead to overfitting (and worse predictive power). Hence, our approach eliminates the need
+for methods such as BIC or AIC to help perform kernel
+choices. However, we note that the evidence calculation is based not only on the choice of kernel, but also
+on the optimization of the hyperparameters, which can
+potentially get caught in bad local optima. This is usually accounted for by running the optimization routine
+multiple times with different starting conditions for the
+hyperparameters (see e.g., the Mauna Loa atmospheric
+CO2 example in Chapter 5 of Rasmussen & Williams
+2006), but the additional benefit of utilizing NS is its
+ability to handle irregular likelihood surfaces while still
+being efficient compared to MCMC methods. While this
+does not guarantee finding the global optima, we chose
+to rely on its ability to handle such a likelihood surface, as this provided us with a significant computational
+speed-up.
+
+
+
+2 sin2 (π|xn − xm |/p)
+k(xn , xm ) = σ 2 exp −
+`2
+(8)
+5. Linear:
+k(xn , xm ) = σ 2 (xn − c) (xm − c)
+
+(9)
+
+where xn , xm refer to the elements in the covariance
+matrix, σ is the maximum variance allowed, ` is the
+characteristic length scales, α is the Gamma distribution
+parameter, p is the period between repetitions, and c is
+a constant term. In addition, we also incorporated a
+white noise kernel in all fits, which has the form:
+2
+White Noise: k(xn , xm ) = σwn
+δ(xn , xm ),
+
+(10)
+
+where σwn is the amplitude of the white noise (i.e., photon noise) for each data point, and δ(xn , xm ) is the Kronecker delta function.
+To decide which kernel to use, we tried all these kernels separately in the white light curve fits (see Section 3.3) and compared them by their evidence. We
+then expanded upon this by utilizing the fact that any
+additive or multiplicative combination of these five kernels are still valid kernels. This allowed us to construct
+
+6
+
+Rathcke et al.
+
+more complex kernels built from these ‘standard’ kernels, which offered the possibility to model many different properties that some of the ‘standard’ kernels would
+struggle with. Rather than enforcing the structural form
+of our kernel of choice, we performed a comprehensive
+test of different kernels in the white light curve fits.
+This search was carried out by setting up a grid consisting of the above-mentioned five kernels and then trying
+all two-component additive and multiplicative combinations. Following this step, we allowed once again for
+an additional ‘standard’ kernel to be added or multiplied onto the existing two-component kernels. At this
+stage, we kept only the best performing kernel and attempted to expand the remaining kernel even further.
+We found the evidence did not improve (slightly worsened, in fact), indicating that no (or very little) structure was left. This was further reinforced by investigating the residuals after adding the 3rd ‘standard’ kernel,
+which was well-described by a normal distribution with
+a standard deviation similar to the photon noise.
+3.2. Limb Darkening Treatment
+The treatment of stellar limb darkening effects can
+have a significant impact on derived transmission spectra. Optimally, these effects could be accounted for by
+fitting for the coefficients defining a given limb darkening model. However, the incomplete phase coverage and
+the relatively low temporal sampling rate of the observations make it difficult to derive the coefficients directly
+from the data. Instead, we used the Limb Darkening
+Toolkit (LDTk) (Parviainen & Aigrain 2015) Python
+package, which utilizes the PHOENIX stellar models of
+Husser et al. (2013) to calculate limb darkening coefficients. This procedure allowed us to fix (rather than fit)
+the limb darkening coefficients in our light curve models to theoretical values, which gave us the advantage of
+freely picking a limb darkening law parametrized by a
+higher number of coefficients. Therefore, we made use
+of the non-linear limb darkening law described by four
+parameters (Claret 2003) and estimated the parameters
+based on the PHOENIX stellar model grid point closest
+to that of WASP-79. The resulting coefficients used in
+the light curve fits are shown in Table 6.
+3.3. White Light Curve Fits
+To refine system parameters for the planet, we initially
+performed fits for the light curves produced by a summation of the entire dispersion axis, commonly referred
+to as a white light curve. As several of the physical parameters of the system are wavelength-independent, we
+unsurprisingly obtain the most precise system parameters when including the entire wavelength range as this
+ensured the highest possible SNR.
+
+In accordance with common practice, we discarded all
+exposures from the first HST orbit and the first exposure of each subsequent orbit as they are known to suffer
+from unique and complex systematics arising from the
+telescope thermally relaxing into its new pointing position (Brown et al. 2001). We conducted the white light
+curve fit jointly for the two G430L grating visits, but
+separately from the G750L grating visit. Furthermore,
+we assumed a circular orbit (zero eccentricity), in correspondence with the results of Smalley et al. 2012, for all
+light curve fits. This enabled us to perform our fits by
+allowing t0 , Rp /R? , a/R? , i, and the hyperparameters
+related to the kernel function of the GP to vary as free
+parameters.
+As described above (see Section 3.1) we set out to find
+a suitable kernel for the GP, and this search resulted
+in a composite kernel consisting of the white noise kernel, a periodic kernel times a squared exponential kernel
+(hereafter referred to as a locally periodic kernel) and a
+Matérn-3/2 kernel. The resulting multi-component kernel takes the form:
+2
+k(xn , xm ) = σwn
+δ(xn , xm )
+
+
+
+
+2 sin2 (π|xn − xm |/p)
+|xn − xm |2
+2
++ σa exp −
+exp −
+`2a
+2`2b
+!
+!
+p
+p
+2
+2
+3|x
+−
+x
+|
+3|x
+−
+x
+|
+n
+m
+n
+m
++ σb2 1 +
+exp −
+`c
+`c
+
+(11)
+where σa , σb and `a , `b , `c are the allowed variance and
+correlation length scales for the corresponding part of
+the composite kernel.
+We note that while the search for the structural form
+of the kernel was determined by the data itself, the individual components of the kernel will reflect fits to physically introduced systematic effects (which could be of
+instrumental or astrophysical origin). Here, the locally
+periodic kernel component is physically motivated by
+the well-known breathing effect, which introduces substantial correlated systematics in the data (Brown et al.
+2001). This effect is the product of the spacecraft suffering from significant thermal variations in its low Earth
+∼95 minute orbits. The Matérn-3/2 kernel component
+is a flexible kernel, which performs well in modeling
+correlations on shorter length-scales, and thus are implemented to deal with residual correlated systematic
+effects of unknown origin. The fits assume uniform priors on all parameters. For the free transit parameters
+(i.e., the parameters of the GP mean function) we applied a bound on our uniform priors at ± 20σ from the
+Transiting Exoplanet Survey Satellite (TESS) (Ricker
+
+7
+
+HST transmission spectroscopy of WASP-79b
+1.002
+
+Normalized Flux
+
+1.000
+0.998
+0.996
+0.994
+0.992
+0.990
+0.988
+
+Residuals (ppm)
+
+0.986
+
+G430L (visit 67)
+
+G430L (visit 68)
+
+G750L (visit 69)
+
+500
+0
+500
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+Time from Mid-Transit (hours)
+Figure 2. WASP-79b HST/STIS normalized white light curves from the data obtained during the 3 visits (left to right): visit
+67 (G430L), visit 68 (G430L), and visit 69 (G750L). Top row: Data points after removing the systematic effects inferred from
+the GP analyses (blue and red points for the G430L and G750L gratings, respectively), with the best-fit model (solid lines) and
+the raw light curve data points prior to the GP analyses (transparent grey points). Bottom row: Corresponding O-C residuals,
+with photon noise error bars.
+Table 2. System Parameter Results
+
+G430L white light fit
+G750L white light fit
+TESS
+Weighted average
+
+a/R?
+
+Inclination [◦ ]
+
+7.31 ± 0.06
+7.28 ± 0.09
+7.29 ± 0.08
+7.29 ± 0.04
+
+86.012 ± 0.122
+85.900 ± 0.172
+85.929 ± 0.174
+85.963 ± 0.086
+
+et al. 2014) inferred values of Sotzen et al. (2020). For
+the GP kernel parameters, we set the length scale prior
+lower limit at zero and the upper limit at the value corresponding to the time between the first and the last
+observation, and the amplitude parameters were only
+restricted to not be larger than the difference between
+the minimum and maximum flux measurements.
+The results of these fits are summarized in Table 2
+and visualized in Figure 2. We found that our inferred
+wavelength-independent system parameters resulted in
+better fits as well as lower standard deviations than
+those quoted in the discovery paper of Smalley et al.
+(2012). We, therefore, chose to use these and the TESS
+photometry inferred values to calculate weighted average values (also shown in Table 2), which we use in the
+wavelength-binned fits.
+
+3.4. Spectrophotometric Light Curve fits
+In order to assemble the transmission spectrum, we
+extracted light curves from wavelength bins for both
+gratings. Specifically, we produced wavelength-binned
+light curves by dividing the spectra into bins varying
+in size from 85 to 1000 Å. We chose to customize bin
+sizes based on the criteria that the SNR in each bandpass was sufficiently high not to be dominated by photon
+noise, yet still small enough to preserve valuable information from the underlying transmission spectra. This
+criterion was achieved in all bins with an average SNR of
+∼1500. Additionally, we also made sure that the borders
+of the channels did not coincide with prominent stellar
+lines. Fits were then carried out in each spectrophotometric channel similar to the white light curve fits (see
+Section 3.3), but with the exception that we froze each
+wavelength-independent parameter to the weighted average values quoted in Table 2. Effectively, this meant
+that the fits carried out in the spectrophotometric channels only allowed for the parameter of interest, Rp /R? ,
+and the GP kernel parameters to vary as free parameters. Identical to the white light curve fits, we jointly fit
+the wavelength-binned light curves from our two data
+sets obtained with the G430L grating.
+We accounted for potential systematic discrepancies
+in the absolute transit depths between the G430L and
+
+8
+
+Rathcke et al.
+
+G750L gratings and put the combined STIS transmission spectrum on an absolute scale. First, we measured
+the offset between the two gratings using their overlapping region between 0.53-0.57 µm. We did this by fitting
+the light curve jointly for the two G430L data sets and
+separately for the G750L data set in the overlapping
+region. Secondly, TESS observed 12 transits of WASP79b in January and February of 2019, yielding a tight
+constraint of Rp /R? = 0.10675 ± 0.00014 (Sotzen et al.
+2020), that we utilized to calibrate the transmission
+spectrum to an absolute scale. Therefore, we performed
+a similar fit for the G750L grating in the 0.59 − 1.02 µm
+range corresponding to the TESS bandpass. Finally, we
+stitched the combined transmission spectra together by
+uniformly offsetting the G430L transmission spectra by
+the difference between the inferred values for the two
+gratings in the same bandpass, and then offsetting the
+entire transmission spectrum in the same way, anchoring
+it to the TESS value. The inferred values are noted in
+Table 3. The detrended binned light curves for all three
+visits are shown in Figure 3 for visits 67 and 68, and
+Figure 4 for visit 69. To check for the sensitivity of our
+limb darkening treatment, we repeated the analysis but
+applied the quadratic limb darkening law instead and
+fit for the two coefficients in the light curve models. We
+found the two treatments showed excellent consistency
+in the relative transit depths, and measurements in all
+channels agreed within 1σ (see the Appendix, Figures 11
+and 12). Our final stitching-corrected transmission spectrum is presented in Figure 5 (alongside the observations
+from Sotzen et al. 2020) and summarized in Table 6.
+A visual inspection of the transmission spectrum
+shows no obvious signs of absorption from sodium or
+potassium, but it does show decreasing transit depths
+towards blue wavelengths over the optical spectral
+range. This morphology also appears in ground-based
+LDSS3 data from Sotzen et al. (2020), though those data
+appear systematically vertically offset from the STIS
+data. It is not clear what is causing this vertical offset, but some explanations include: instrumental systematics, stellar variability, different orbital parameters,
+and/or different limb darkening coefficients. Nevertheless, we verified that excluding the LDSS3 data does not
+alter our atmospheric inferences in later sections.
+4. STELLAR ACTIVITY
+
+Stellar activity in the form of bright and dark spots
+can potentially introduce spurious features in the transmission spectra of exoplanets (e.g., Pont et al. 2013; McCullough et al. 2014; Rackham et al. 2018). Therefore,
+we performed an extensive inspection of available observations of the star to evaluate the effect that stellar
+
+Table 3. Stitching Parameters
+Data
+
+Rp /R?
+
+Bandpass
+
+G430L
+G750L
+G750L
+TESS
+
+0.10519
+0.10482
+0.10662
+0.10675
+
+0.53-0.57 µm
+0.53-0.57 µm
+0.59-1.02 µm
+0.59-1.02 µm
+
+activity might have on the observed transmission spectrum. In the case of WASP-79b, its host is an F5 star
+with a log g = 4.20 ± 0.15 cgs, suggesting that the star
+is either still on the main sequence or slightly evolved
+(Smalley et al. 2012). Photometric time-series observations with TESS suggest the star is quiet, with no
+obvious signs of periodic activity, as the baseline varies
+within 1σ at less than 1 mmag (Sotzen et al. 2020).
+Furthermore, Sotzen et al. (2020) included photometric observations of WASP-79 obtained with the Tennessee State University C14 Automated Imaging Telescope (AIT) at Fairborn Observatory (Henry 1999; Oswalt 2003). These included the 2017 and 2018 observing
+seasons, as well as the partial 2019 season available at
+the time. These observations did not reveal any significant variability within each season, nor did they indicate
+any significant year-to-year variability. We extend these
+observations by including the remainder of the 2019 observing season (adding 30 new observations). The AIT
+observations and their reduction are described in Sing
+et al. (2015), with the complete 2019 observing season
+shown in the supplementary material. These observations show no obvious signs of activity, in agreement
+with the findings of Sotzen et al. (2020).
+From the spectroscopic observations in the WASP-79b
+discovery paper (Smalley et al. 2012), the residuals in
+the radial velocity variations of WASP-79 and the lack of
+a correlation between radial velocity variations and line
+bisector spans also suggest low levels of stellar activity.
+However, the star has a projected rotational velocity of
+vsini = 19.1 ± 0.7 km s−1 , corresponding to a maximum
+rotation rate of 4.0 ± 0.8 days.
+We also considered XMM-Newton observations taken
+on 2017 July 18 (PI J. Sanz-Forcada) to evaluate the
+activity level of the star. XMM-Newton simultaneously observes with the EPIC X-ray detectors and the
+Optical Monitor (OM). The star was detected in Xrays (SNR=3.4) with a luminosity of 6 × 1028 erg s−1
+(Sanz-Forcada et al. in prep.). This implies a value
+of log LX /Lbol = −5.5, indicating a moderate level of
+activity (Wright et al. 2011). The analysis of the variability in the X-ray light curve is inconclusive, given
+
+9
+
+HST transmission spectroscopy of WASP-79b
+
+1.00
+
+3890-4160 Å
+0.98
+
+4160-4370 Å
+4370-4550 Å
+
+0.96
+
+4550-4730 Å
+4730-4920 Å
+
+0.94
+
+4920-5105 Å
+5105-5300 Å
+
+Normalized Flux
+
+0.92
+
+5300-5505 Å
+5505-5705 Å
+
+0.90
+1.00
+
+G430L (visit 67)
+2905-3890 Å
+3890-4160 Å
+
+0.98
+
+4160-4370 Å
+4370-4550 Å
+
+0.96
+
+4550-4730 Å
+4730-4920 Å
+
+0.94
+
+4920-5105 Å
+5105-5300 Å
+
+0.92
+
+5300-5505 Å
+5505-5705 Å
+
+0.90
+
+G430L (visit 68)
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+Time from Mid-Transit (hours)
+Figure 3. WASP-79b HST/STIS observations from data obtained during visit 67 (top) and visit 68 (bottom) with the G430L
+grating. Left panel: Detrended light curves (points) and best-fit transit model (solid lines). The wavelength-binned light curves
+are shifted vertically by an arbitrary constant for clarity and are arranged with the bluest spectrophotometric channel on top
+and the reddest channel on bottom. Right panel: Corresponding O-C residuals in parts per million.
+
+O-C Residuals (ppm)
+
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+2500
+0
+2500
+
+2905-3890 Å
+
+10
+
+1.00
+
+Rathcke et al.
+
+5550-5650 Å
+5650-5750 Å
+5750-5850 Å
+5850-5950 Å
+
+0.95
+
+5950-6050 Å
+6050-6150 Å
+6150-6250 Å
+6250-6345 Å
+6345-6440 Å
+
+Normalized Flux
+
+0.90
+
+6440-6525 Å
+6525-6655 Å
+6655-6780 Å
+6780-6930 Å
+6930-7075 Å
+
+0.85
+
+7075-7240 Å
+7240-7360 Å
+7360-7450 Å
+7450-7550 Å
+7550-7650 Å
+
+0.80
+
+7650-7760 Å
+7760-7860 Å
+7860-8100 Å
+8100-8500 Å
+8500-9200 Å
+
+0.75
+
+9200-10200 Å
+G750L (visit 69)
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+3
+
+2
+
+1
+
+Time from Mid-Transit (hours)
+
+0
+
+Figure 4. Same as Figure 3, but for visit 69 with the G750L grating.
+
+1
+
+2
+
+3
+
+O-C Residuals (ppm)
+
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+2500
+
+5265-5550 Å
+
+11
+
+Rp/R *
+
+HST transmission spectroscopy of WASP-79b
+0.108
+
+Rp/R *
+
+0.111
+0.110
+0.109
+0.108
+0.107
+0.106
+0.105
+0.104
+0.103
+0.102
+
+0.107
+0.106
+0.105
+3.0 3.5 4.0 4.5 5.0
+
+Wavelength [ m]
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+0.9
+
+1.0
+
+1.1
+
+Wavelength [ m]
+
+1.2
+
+1.3
+
+1.4
+
+STIS G430L (this work)
+STIS G750L (this work)
+TESS (Sotzen et al. 2020)
+LDSS3 (Sotzen et al. 2020)
+WFC3 G141 (Sotzen et al. 2020)
+Spitzer (Sotzen et al. 2020)
+
+1.5
+
+1.6
+
+1.7
+
+Figure 5. The HST/STIS transmission spectrum of WASP-79b. The 1σ error bars are obtained from our posterior samples
+(vertical lines), with the spectrophotometric channel size (horizontal lines) (blue and red circles for G430L and G750L, respectively). Also included are observations from Sotzen et al. (2020) (green, orange, purple, and brown circles for TESS, LDSS3,
+WFC3, and Spitzer, respectively).
+0.360
+
+0.362
+
+32
+
+0.364
+
+Phase
+
+0.366
+
+0.368
+
+0.370
+
+WASP 79 (Jul 2017)
+
+30
+
+OM/UVM2 counts/s (binning 100 s)
+
+the large error bars. However, the UV observations
+from XMM-Newton/OM (using the UVM2 filter, λc =
+2310 Å) are suggestive of variability (Figure 6). Though
+a detailed accounting of UV variability is beyond the
+scope of this work, we conducted a Bayesian model comparison with the UltraNest package (Buchner 2021) to
+quantify the evidence for variability. We found a Bayes
+factor of 21 in preference of a sinusoidal function over
+a flat line (equivalent to 3 σ evidence). The variability
+we infer is likely related to active regions lying in the
+chromosphere of the star. Although stellar activity is
+uncommon among early F stars, the fast rotation rate of
+WASP-79 and a stellar radius as high as 1.9 R (Smalley et al. 2012) could result in some level of activity,
+as has been observed in Procyon (F4IV-V, R = 2.06 R
+Sanz-Forcada et al. 2003, and references therein). Based
+partly on the signs of activity in the observed UV light
+curve, we include the effect of starspots and faculae in
+the atmospheric retrieval analyses that follow.
+
+28
+
+26
+
+24
+
+22
+
+20
+
+17.7
+
+17.8
+
+17.9
+
+18.0
+
+18.1
+
+18.2
+
+18.3
+
+Time (hrs since JD-2457952)
+
+18.4
+
+18.5
+
+18.6
+
+Figure 6. XMM-Newton Optical Monitor (UVM2 filter,
+100 s binning) light curve. Orbital phase of WASP-79b is
+indicated in the upper axis, using the orbital parameters of
+Smalley et al. (2012).
+
+5. ATMOSPHERIC RETRIEVAL ANALYSIS OF
+
+WASP-79B’S TRANSMISSION SPECTRUM
+We now turn to extract the planetary atmosphere
+and stellar properties from the transmission spectrum
+of WASP-79b. We employ the technique of atmospheric
+retrieval, which leverages a Bayesian framework to conduct parameter estimation and model comparison. This
+allows statistical constraints to be placed on the abundances of atomic and molecular species, the temperature
+structure, and the proliferation of clouds. We further
+
+include a parametrization of stellar heterogeneity to account for potential unocculted starspots or faculae.
+In what follows, we first describe our modeling and
+retrieval approach. We then present our combined inferences concerning the atmosphere of WASP-79b and
+the heterogeneity of its host star.
+
+12
+
+Rathcke et al.
+5.1. Atmospheric Retrieval Approach
+
+We conducted a series of atmospheric retrievals using
+three different codes. Each code was free to choose its
+own set of molecular, atomic, and ionic opacities, along
+with a pressure-temperature (P-T) profile and cloud /
+haze parametrization. Our approach, considering multiple independent retrieval codes, ensures robust atmospheric inferences. The configurations used by each retrieval code are summarized in Table 4.
+Our retrievals include chemical species with prominent
+spectral features over the observed wavelength range
+(Sharp & Burrows 2007; Tennyson & Yurchenko 2018)
+anticipated to be present in hot Jupiter atmospheres
+(Madhusudhan et al. 2016). For the near-infrared, we
+assess contributions from H2 O, CH4 , CO, CO2 , HCN,
+NH3 . For optical wavelengths, we consider Na, K, H− ,
+TiO, VO, FeH, and Fe. Each retrieval considered a subset of these potential species. Common opacity across
+all three codes are H2 O, H− , collision-induced absorption due to H2 -H2 and H2 -He (Richard et al. 2012), and
+H2 Rayleigh scattering.
+Multiple studies have recently considered the inclusion of H− opacity in atmospheric retrievals (e.g., Sotzen
+et al. 2020; Gandhi et al. 2020; Lothringer & Barman
+2020). However, there remains no consensus on how to
+parametrize H− opacity in a retrieval context. H− is expected to become an important opacity source at high
+temperatures, when H2 thermally dissociates to form
+atomic H (e.g., Bell & Cowan 2018; Parmentier et al.
+2018). Atomic H absorbing a photon in the vicinity of
+a free electron produces free-free H− absorption (Bell &
+Berrington 1987):
+hν + e− + H → H + e−
+
+(12)
+
+Alternately, photodissociation of a bound H− ion results
+in bound-free H− absorption (John 1988):
+hν + H− → H + e−
+
+(13)
+
+Although both processes are commonly referred to as
+‘H− opacity’, only the bound-free contribution involves
+a H− ion. Due to the distinct nature of these processes,
+we use a general treatment to parametrize H- opacity.
+Considering their combined opacity
+κH− = nH− σbf, H− + nH ne− αff, H−
+
+(14)
+
+where κH− is the H− extinction coefficient (in cm−1 ),
+σbf, H− is the bound-free H− cross section (given in cm2
+by eqs. 4 and 5 from John (1988)), αff, H− is the freefree H− binary cross section (given in cm5 by eq. 6 from
+John (1988) multiplied by kB T in cgs units), and ni
+are the number densities (in cm−3 ) of H− , H, and free
+
+electrons. We propose that a parametrization suitable
+for free retrievals is to treat the mixing ratios of H− , H,
+and e− as independent free parameters.
+We also included the effects of unocculted spot/faculae
+in all our retrievals (e.g., Rackham et al. 2018; Pinhas
+et al. 2018). This was motivated by the negative slope
+towards blue wavelengths in our transmission spectrum
+(Figure 5) - atmospheric scattering would instead cause
+a positive slope - and indicators of stellar activity for
+WASP-79 (Section 4). We adopt a consistent prescription for stellar heterogeneity across all three codes. This
+invokes a three-parameter model, based on the approach
+of Pinhas et al. (2018)
+∆λ, obs = ∆λ, atm λ, het
+
+(15)
+
+where ∆λ, obs is the observed transmission spectrum,
+∆λ, atm is the transmission spectrum from the planetary atmosphere alone, and λ, het is the wavelengthdependent ‘contamination factor’ from a heterogeneous
+stellar surface. For a two-component stellar disc with a
+photosphere and an excess heterogeneity (spots or faculae), the contamination factor can be written as (Rackham et al. 2018)
+
+
+−1
+Iλ, het (T∗, het )
+λ, het = 1 − fhet 1 −
+(16)
+Iλ, phot (T∗, phot )
+where fhet is the fractional stellar disc coverage of the
+heterogeneous regions, Iλ, het and Iλ, phot are the specific intensities of the heterogeneity and photosphere,
+respectively, with T∗, het and T∗, phot their corresponding temperatures. In our default retrieval prescription,
+we treat fhet , T∗, het , and T∗, phot as free parameters. We
+also investigated replacing the T∗, het parameter with the
+average temperature difference between heterogeneous
+regions and the photosphere: ∆T∗ = T∗, het − T∗, phot .
+Since the stellar photosphere temperature is known
+a priori, we place an informative Gaussian prior on
+T∗, phot . We compute stellar spectra by interpolating
+models from the Castelli-Kurucz 2004 atlas (Castelli &
+Kurucz 2003) using the pysynphot package (STScI Development Team 2013).
+All three codes conducted an atmospheric retrieval,
+as summarized in Table 4, for parameter estimation.
+The full posterior distributions from these retrievals are
+provided as supplementary material. Detection significances for key model components were also computed,
+via Bayesian model comparisons. We now provide a brief
+summary of each retrieval code.
+5.1.1. NEMESIS
+The NEMESIS spectroscopic retrieval code (Irwin
+et al. 2008) was originally developed for application to
+
+13
+
+HST transmission spectroscopy of WASP-79b
+Table 4. Atmospheric Retrieval Configurations
+Retrieval feature
+
+POSEIDON
+
+NEMESIS
+
+ATMO
+
+–
+X1
+X3
+X4
+X6
+X7
+X8
+X9
+X9
+X9
+X10
+X10
+X10
+X11
+X12
+X13
+
+–
+X1
+X3
+X5
+5
+5
+5
+X9
+X9
+X9
+5
+5
+5
+X11
+X12
+5
+
+–
+X2
+5
+5
+5
+5
+5
+X9
+5
+5
+5
+5
+5
+5
+5
+5
+
+Madhusudhan & Seager (2009)
+
+Guillot (2010)
+
+Isotherm
+
+Patchy cloud + haze
+
+Cloud or haze slab
+
+Cloud + haze
+
+Radius Ref. Pressure
+
+10 bar
+
+10 bar
+
+10−3 bar
+
+Stellar Heterogeneity
+
+T∗, phot , T∗, het , fhet
+
+T∗, phot , ∆T∗ , fhet
+
+T∗, phot , T∗, het , fhet
+
+Chemical Species
+H2 O
+CO
+CO2
+CH4
+HCN
+NH3
+H−
+H
+e−
+Na
+K
+Fe
+TiO
+VO
+FeH
+P-T Profile
+Clouds & Hazes
+
+Note—‘H− ’ denotes bound-free opacity of the hydrogen anion only. The free-free contribution arises
+when the H and e− abundances are included as separate free parameters.
+References—Line lists: Polyansky et al. (2018)1 , Barber et al. (2006)2 , Li et al. (2015)3 , Tashkun &
+Perevalov (2011)4 , Rothman et al. (2010)5 , Yurchenko et al. (2017)6 , Barber et al. (2014)7 , Yurchenko
+et al. (2011)8 , John (1988)9 , Ryabchikova et al. (2015)10 , McKemmish et al. (2019)11 , McKemmish et al.
+(2016)12 , Wende et al. (2010)13
+
+Solar System datasets. It combines a 1D parametrized
+radiative transfer model, using the correlated-k approximation (Lacis & Oinas 1991), with a choice of either optimal estimation (Rodgers 2000) or PyMultiNest
+(Feroz & Hobson 2008; Feroz et al. 2009, 2019; Buchner et al. 2014) for the retrieval algorithm (KrissansenTotton et al. 2018). In this work we use the PyMultiNest
+version of NEMESIS.
+The cloud parametrization used in NEMESIS follows
+that presented in Barstow et al. (2017) and Barstow
+(2020). The cloud is represented as a well-mixed slab
+constrained by top and bottom boundaries at variable
+pressures Ptop and Pbase ; the extinction efficiency is
+parametrized by a power law with a variable index, and
+the total optical depth is also retrieved. For the temperature profile, we use the parametrization presented
+in Guillot (2010). All other retrieved parameters are
+common to all three codes. The Gaussian prior for the
+
+stellar temperature for NEMESIS has a mean of 6600 K
+and a standard deviation of 500 K.
+5.1.2. POSEIDON
+POSEIDON (MacDonald & Madhusudhan 2017) is a
+radiative transfer and retrieval code designed to invert
+exoplanet transmission spectra. Applications in the literature range from hot Jupiters to terrestrial planets
+(e.g., Kilpatrick et al. 2018; MacDonald & Madhusudhan 2019; Kaltenegger et al. 2020). Radiative transfer
+is computed via the sampling of high spectral resolution
+(R ∼ 106 ) cross sections. Over 50 chemical species are
+supported as retrievable parameters, of which 15 are employed in this study. The P-T profile is parametrized as
+in Madhusudhan & Seager (2009). Clouds and hazes are
+parametrized according to the inhomogenous cloud prescription in MacDonald & Madhusudhan (2017). The
+stellar photosphere temperature, T∗, phot , has a Gaussian prior with a 6600 K mean and 100 K standard de-
+
+14
+
+Rathcke et al.
+
+2
+
+18
+16
+14
+12
+10
+8
+6
+4
+2
+0
+-2
+-4
+-6
+-8
+Spitzer
+-10
+4.0 5.0
+
+Transit Depth (Rp /R ∗ )2
+
+POSEIDON
+NEMESIS
+ATMO
+Observations
+
+WFC3 G141
+
+1.5
+
+2.0
+
+Wavelength ( m)
+
+3.0
+
+Scale Heights
+
+1.24 ×10
+1.22 WASP-79b
+Retrieved Spectrum
+1.20
+1.18
+1.16
+1.14
+1.12
+1.10
+1.08
+1.06
+1.04
+STIS G750
+1.02
+STIS G430
+LDSS-3C R
+1.00
+0.3 0.4
+0.6 0.8 1.0
+
+Figure 7. Atmospheric retrievals of WASP-79b’s transmission spectrum. Retrieved model spectra are shown for three retrieval
+codes: POSEIDON (purple), NEMESIS (green), and ATMO (blue) (MacDonald & Madhusudhan 2017; Irwin et al. 2008;
+Barstow et al. 2017; Amundsen et al. 2014; Wakeford et al. 2017). The median retrieved spectra (solid lines) and 1σ confidence
+regions (shading) from each code are binned to a common spectral resolution (R = 100). The spectral range for each instrument
+mode comprising the observations are indicated at the base of the plot. The preferred interpretation consists of H2 O opacity in
+the infrared, with the combination of H− opacity and the influence of unocculted stellar faculae in the visible.
+
+viation. The stellar heterogeneity temperature, T∗, het ,
+has a uniform prior from 60-140% of the a priori mean
+photosphere temperature. The heterogeneity coverage
+fraction, fhet , has a uniform prior from 0.0 − 0.5. The
+30-dimensional parameter space is explored using the
+nested sampling algorithm MultiNest (Feroz & Hobson
+2008; Feroz et al. 2009, 2019), as implemented by PyMultiNest (Buchner et al. 2014).
+
+5.2. Retrieval Results
+Here we present the results of our comparative retrievals. We first explore the best-fitting atmospheric
+and stellar interpretation matching the transmission
+spectrum of WASP-79b. Constraints on the atmospheric
+properties of WASP-79b are then presented, followed by
+inferences of stellar heterogeneity.
+5.2.1. Explaining the Transmission Spectrum of WASP-79b
+
+5.1.3. ATMO
+The ATMO forward model (Tremblin et al. 2015;
+Drummond et al. 2016; Goyal et al. 2018) has been used
+previously as a spectroscopic retrieval model for both
+transmission and emission spectra (e.g Wakeford et al.
+2017; Evans et al. 2017). We assume isothermal temperature profiles and perform free chemistry retrieval in
+this work. The cloud parametrization and opacities used
+in ATMO for our retrieval are described in Goyal et al.
+(2018, 2019). The stellar heterogeneity parameter priors are the same as described for POSEIDON above.
+In previous works, ATMO has employed the MCMC
+retrieval algorithm within EXOFAST (Eastman et al.
+2013). Here, we have updated ATMO to use the nested
+sampling code dynesty (Speagle 2020).
+
+Our retrievals arrived at a consistent explanation for
+the transmission spectrum of WASP-79b. Our bestfitting model spectra, shown in Figure 7, are characterized by three components: (i) H2 O opacity (explaining the absorption feature around 1.4 µm); (ii) spectral
+contamination from unocculted faculae (producing the
+negative slope over optical wavelengths); and (iii) H−
+bound-free absorption (resulting in a relatively smooth
+continuum from 0.4 - 1.3 µm). Our new STIS observations play a crucial role in the identification of faculae, extending the coverage of WASP-79b’s transmission
+spectrum to wavelengths < 0.6 µm where the effects of
+stellar contamination are more pronounced. We verified
+that retrievals excluding the LDSS3 data (i.e., STIS +
+WFC3 + Spitzer only) arrive at the same conclusion.
+
+15
+
+HST transmission spectroscopy of WASP-79b
+
+2
+
+Transit Depth (Rp /R ∗ )2
+
+Planetary Atmosphere
+H2 O + faculae
+H− + faculae
+
+WFC3 G141
+
+1.5
+
+2.0
+
+Wavelength ( m)
+
+16
+14
+12
+10
+8
+6
+4
+2
+0
+-2
+-4
+-6
+Spitzer
+-8
+4.0 5.0
+
+Best-fit Model
+Binned Model
+Observations
+
+3.0
+
+Scale Heights
+
+1.24 ×10
+1.22 WASP-79b
+Spectral Contributions
+1.20
+1.18
+1.16
+1.14
+1.12
+1.10
+1.08
+1.06
+1.04
+STIS G750
+1.02
+STIS G430
+LDSS-3C R
+1.00
+0.3 0.4
+0.6 0.8 1.0
+
+Figure 8. Contributions to the best-fitting model of the transmission spectrum of WASP-79b. The maximum likelihood
+retrieved spectrum (green shading) is decomposed into the following sub-models: (i) the planetary atmosphere spectrum,
+without contributions from faculae (grey); (ii) H2 O opacity and faculae, without contributions from H− opacity (blue); and (iii)
+H− opacity and faculae, without contributions from H2 O opacity (purple). Note that all four models include H2 -H2 collisioninduced absorption (CIA), seen most clearly for the ‘H− + faculae’ model redwards of 1.64 µm. The best-fitting model, binned to
+the resolution of the observations, is overlaid for comparison (gold diamonds). The spectra come from the ‘minimal’ POSEIDON
+model (see text for details) for illustration purposes. The best-fitting solutions from NEMESIS and ATMO are similar.
+
+The broad agreement between our retrievals, despite
+their quite different configurations (Table 4), motivated
+an exercise to identify the minimal model capable of
+explaining the present observations. Although the fit
+qualities shown in Figure 7 are comparable, the differing numbers of free parameters (30 for POSEIDON, 21
+for NEMESIS, and 9 for ATMO) resulted in a range
+of best-fitting reduced chi-square values suggestive of
+model over-complexity for the present datasets (χ2ν, min
+= 1.84, 1.68, and 1.25 for POSEIDON, NEMESIS, and
+ATMO, respectively). Taking the 9-parameters defining the ATMO model as a starting point, we ran additional retrievals with progressively fewer free parameters to identify the simplest model capable of explaining
+WASP-79b’s transmission spectrum - corresponding to
+the model with maximal Bayesian evidence (analogous
+to χ2ν, min minimization). This process arrived at a 7
+parameter ‘minimal’ model2 : H2 O and H− in a clear,
+isothermal, H2 -dominated atmosphere transiting a stel2 POSEIDON computed the ‘minimal’ retrieval, but the similar
+
+NEMESIS and ATMO fits would lead to the same conclusion.
+
+lar surface with unocculted faculae (χ2r, min = 1.12). We
+show the best-fitting spectrum from this retrieval in Figure 8, demonstrating consistency with the more complex
+models explored previously. With respect to this minimal model, Bayesian model comparisons yielded strong
+detections of faculae (4.7σ) and H2 O (4.0σ), along with
+moderate evidence of H− (3.3σ).
+The contributions of these opacity / contamination
+sources to the best-fitting minimal model spectrum are
+shown in Figure 8. The features of the observed spectrum are reproduced by a combination of H2 O, H− and
+H2 -H2 collision-induced absorption within the planet’s
+atmosphere, alongside contributions from unocculted
+faculae on the stellar surface. Faculae occupying regions of the star outside the transit chord result in the
+planet occulting a region of the star that is cooler and
+darker than the disc average, since faculae are relatively
+hot and bright. This results in an underestimation of
+the true planet-to-star radius ratio, as illustrated by the
+‘atmosphere only’ model in Figure 8, which has greater
+transit depths than the composite spectrum. The magnitude of this effect varies with wavelength, such that
+the faculae/disc contrast is most pronounced at shorter
+
+16
+
+Rathcke et al.
+
+Probability density (normalized)
+
+1.0
+
+Atmosphere
+
+0.8
+0.6
+0.4
+0.2
+0.0
+1.0
+
+Probability density (normalized)
+
+POSEIDON
+NEMESIS
+ATMO
+
+500
+
+1000
+
+1500
+
+Tatm
+
+Star
+
+2000
+
+2500
+
+10
+
+8
+
+6
+
+4
+
+log(XH2O )
+
+2
+
+0
+
+12 11 10
+
+9
+
+8
+
+7
+
+6
+
+0.3
+
+0.4
+
+log(XH )
+
+5
+
+4
+
+−
+
+POSEIDON
+NEMESIS
+ATMO
+
+0.8
+0.6
+0.4
+0.2
+0.0
+6000
+
+6500
+
+7000
+
+T∗, phot
+
+7500
+
+8000
+
+0
+
+200 400 600 800 1000 1200 1400 0.0
+
+∆T∗
+
+0.1
+
+0.2
+
+fhet
+
+0.5
+
+Figure 9. Retrieved model parameters from the transmission spectrum of WASP-79b. Posterior distributions from three
+retrieval codes are compared: POSEIDON (purple), NEMESIS (green), and ATMO (blue). Top panels: retrieved planetary atmosphere properties. Tatm represents either an isothermal temperature (ATMO) or the 1 mbar temperature where a parametrized
+temperature profile is used (NEMESIS and POSEIDON). Xi are the volume mixing ratios of H2 O and H− , respectively, plotted
+on a log10 scale. Bottom panels: retrieved stellar properties. T∗, phot , ∆T∗ , and fhet are the stellar photosphere temperature,
+heterogeneity-photosphere temperature difference, and heterogeneity coverage fraction, respectively. For each parameter, the
+median retrieved value (squares) and ±1 σ confidence regions (error bars) are overlaid.
+
+wavelengths, resulting in shallower transit depths in the
+near-UV and optical relative to the infrared, thus giving rise to the negative slope at short wavelengths. This
+‘transit light source effect’ is discussed more generally
+in Rackham et al. (2018).
+5.2.2. The Atmosphere of WASP-79b
+Our retrieved atmospheric properties3 are displayed in
+Figure 9 (top row) and summarized in Table 5. All three
+codes reach excellent agreement on the atmospheric pa3 Full posteriors are available in the supplementary material.
+
+rameters of WASP-79b, which all agree within their respective 1σ confidence intervals.
+Our robust detection of H2 O allows the atmospheric
+metallicity of WASP-79b to be constrained. We derive statistical constraints on the atmospheric O/H ratio
+from the full set of posterior samples as in MacDonald &
+Madhusudhan (2019). Taking the stellar [Fe/H] (= 0.03,
+Stassun et al. 2017) to be representative of the stellar
+[O/H], we compute the metallicity of WASP-79b (relative to its host star) via M = (O/H)atm /(O/H)∗ . Our
+retrieved metallicities are then as follows: 13.9+19.9
+−9.7 ×
+stellar (POSEIDON), 4.7+16.0
+×
+stellar
+(NEMESIS),
+and
+−4.4
+4.1+14.8
+×
+stellar
+(ATMO).
+The
+median
+retrieved
+values
+−3.8
+
+17
+
+HST transmission spectroscopy of WASP-79b
+Table 5. Retrieved Planetary and Stellar Parameters
+Retrieval
+
+POSEIDON
+
+NEMESIS
+
+ATMO
+
+Minimal
+
+Planetary Atmosphere
+T1 mbar (K)
+Rp, ref (RJ )
+log(XH2 O )
+log(XH− )
+
+958+217
+−168
+1.68+0.02
+−0.02
+−1.92+0.39
+−0.53
+−7.80+0.66
+−0.63
+
+936+272
+1028+303
+−233
+−196
++0.02
+1.62−0.03
+1.75+0.01
+−0.02
++0.66
+−2.37+0.64
+−1.19 −2.43−1.03
++0.78
+−7.72−0.79 −8.37+0.98
+−0.78
+
+836+187
+−139
+1.70+0.01
+−0.02
+−2.43+0.66
+−0.96
+−8.81+0.78
+−0.65
+
+Derived Properties
+O/H (× stellar)
+
+13.9+19.9
+−9.7
+
+4.7+16.0
+−4.4
+
+4.1+14.8
+−3.8
+
+4.1+14.8
+−3.7
+
+Stellar Properties
+T∗, phot (K)
+∆T∗ (K)
+fhet
+
+6619+84
+−80
+486+270
+−173
+0.15+0.09
+−0.07
+
+6992+281
+−271
+480+153
+−128
+0.17+0.07
+−0.05
+
+6616+67
+−71
+495+390
+−192
+0.14+0.11
+−0.07
+
+6623+87
+−92
+452+605
+−237
+0.15+0.20
+−0.10
+
+Statistics
+χ2ν, min
+Nparam
+Degrees of freedom
+
+1.84
+30
+31
+
+1.68
+21
+40
+
+1.25
+9
+52
+
+1.12
+7
+54
+
+Note— Only parameters with bounded constraints (i.e., both lower and upper
+bounds) are included in this summary table - see the online supplementary material for full posterior distributions. The ‘minimal’ retrieval is the simplest
+model that can fit our transmission spectra of WASP-79b: a clear, isothermal,
+atmosphere containing H2 O and H− alongside stellar contamination from unocculted faculae (7 free parameters) - also computed with POSEIDON. Rp, ref is
+defined at P = 10 bar for NEMESIS and POSEIDON, and 1 mbar for ATMO.
+∆T∗ = T∗, het − T∗, phot . The stellar O/H is assumed equal to WASP-79’s stellar
+[Fe/H] (0.03, Stassun et al. (2017)).
+
+are suggestive of a super-stellar metallicity for WASP79b. However, a stellar metallicity remains consistent
+with the present observations to 1σ for NEMESIS and
+ATMO (due to the long tails in their H2 O abundance
+posteriors), and to 2σ for POSEIDON.
+The bound-free absorption of H− inferred from our retrievals produces corresponding constraints on its abundance. All three retrievals concur on a H− abundance
+of log(XH− ) ≈ −8.0 ± 0.7 (see Table 5). This precise
+H− constraint arises from two principal features of our
+observations: (i) the high-precision WFC3 G141 data
+(∼ 50 ppm) closely follows the shape of the H− boundfree opacity near the photodissociation limit (see Figure 8); and (ii) the long spectral baseline provided by
+our STIS observations, alleviating normalization degeneracies (see, e.g., Heng & Kitzmann 2017; Welbanks &
+Madhusudhan 2019). We discuss the plausibility of our
+inferred H− opacity in Section 6.2.
+Our retrievals additionally constrain the terminator
+temperature of WASP-79b. Despite the three different
+P-T profile prescriptions (see Table 4), all three codes
+
+arrived at the same conclusion: a near-isothermal terminator with T ∼ 1000 ± 300 K. We summarize the retrieved temperatures for each code in Table 5, where for
+the non-isothermal profiles we quote T1 mbar as a photosphere proxy. This retrieved temperature is markedly
+colder than the equilibrium temperature of WASP-79b
+(1900 ± 50 K, Smalley et al. 2012). Recently, MacDonald et al. (2020) noted that most retrieved temperatures
+from transmission spectra are significantly colder than
+Teq . They attributed this trend to a bias arising from
+1D atmosphere assumptions. We discuss the impact of
+this bias on our retrieved metallicity in Section 6.3.
+The atmospheric region probed by our transmission
+spectrum is consistent with a lack of detectable cloud
+opacity. However, the limits on cloud properties derived
+by our retrievals (e.g., Pcloud > 10−5 bar to 2σ from
+POSEIDON) still allow for the existence of deeper cloud
+decks. Nevertheless, for the present observations, our
+results are invariant to the chosen cloud prescription.
+
+18
+
+Rathcke et al.
+5.2.3. Stellar Properties
+
+Our retrieved stellar properties are shown in Figure 9
+(bottom row) and also summarized in Table 5. All three
+retrievals produce a consistent interpretation: a stellar
+surface with ∼ 15% faculae coverage at a temperature
+contrast of ∼ 500 K. The only disagreement found is the
+retrieved photospheric temperature, for which NEMESIS retrieves a value ∼ 400 K higher than ATMO and
+POSEIDON. This difference arises from the Gaussian
+prior used for T∗, phot by POSEIDON and ATMO having a standard deviation 1/5th that used by NEMESIS (100 K vs. 500 K). However, this discrepancy does
+not influence the agreement for any of the other retrieved parameters, as it is the temperature contrast,
+∆T∗ , which governs the manifestation of spectral contamination from heterogeneous regions.
+The degeneracies between our retrieved stellar parameters are shown in Figure 10. The fractional faculae
+coverage, fhet , and faculae temperature, T∗, het , are partially degenerate. The origin of this degeneracy is intuitive: a large coverage fraction with relatively cool
+faculae produces a similar contamination signal to a
+lower coverage fraction with hot faculae. The uncertainties in other parameters introduced by this degeneracy are already accounted for in the marginalized posteriors shown in Figure 9. The fhet - T∗, het degeneracy is not, however, an exact degeneracy. For sufficiently large ∆T∗ , wavelength-dependent spectral signatures arise (from the intensity ratio in Equation 16) that
+cannot be compensated by varying fhet (see e.g., Pinhas
+et al. 2018). Such signatures are especially prominent
+at the short wavelengths sampled by our STIS G430L
+observations (0.3 - 0.6 µm, see Figure 7). This secondorder effect, crucially probed by STIS, allows bounded
+constraints on the faculae coverage fraction.
+6. DISCUSSION
+
+6.1. Comparison with Sotzen et al. (2020)
+and Skaf et al. (2020)
+An optical to infrared transmission spectrum of
+WASP-79b, combining results from Hubble/WFC3 with
+optical data from LDSS3 and photometry from TESS
+and Spitzer, has been published by Sotzen et al. (2020).
+A retrieval analysis on this dataset was performed using
+the ATMO retrieval code. Our present study extends
+the blue wavelength coverage of the transmission spectrum of WASP-79b from 0.6 µm down to 0.3 µm with
+Hubble/STIS G430L data while adding STIS G750L
+data to complement the prior LDSS3 observations.
+The ATMO free retrieval presented by Sotzen et al.
+(2020) considered many similar atmospheric parameters to those used here, including H2 O, CO, Na, K,
+
+Figure 10. Correlations between retrieved stellar parameters. The corner plot shows a subset of the posterior distribution from the ‘full’ POSEIDON retrieval model (all full posteriors are available in the supplementary material). The histograms correspond to the same (purple) histograms shown
+in Figure 9. The most significant correlation is a curved
+degeneracy between the faculae coverage fraction and the
+faculae temperature - indicating hotter faculae occupying a
+lower area produce similar quality spectral fits to cooler faculae occupying a greater area.
+
+VO, FeH, and H− . Our retrievals investigated a wider
+range of chemical species, cloud, and temperature profile
+parametrizations, and a stellar heterogeneity treatment
+(see Table 4). Despite our different retrieval prescriptions and expanded dataset, we obtain consistent H2 O
+abundances, temperatures, and agree on the overall lack
+of significant cloud opacity. However, differences emerge
+when considering other gaseous species. Sotzen et al.
+(2020) infer the presence of Na, although they stress
+that this is driven by the TESS photometry point having a deeper transit than the LDSS3 data, rather than
+a resolved Na profile. We do not find evidence for Na.
+The other key difference is that Sotzen et al. (2020) do
+not detect H− , but instead find evidence for FeH.
+These differences can be attributed to the additional
+information provided by our STIS observations. The
+combination of the WFC3 spectrum with the broad, relatively flat, STIS spectra leads our retrievals to favor
+H− as the optical absorber (modulated by unocculted
+faculae), rather than FeH. Whilst both FeH and H− are
+capable of fitting the short wavelength end of the WFC3
+
+HST transmission spectroscopy of WASP-79b
+spectrum, FeH absorption does not extend shortwards
+of ∼ 0.7µm (see Figure 14 in Sotzen et al. 2020 and
+Tennyson & Yurchenko 2018). The importance of H−
+is seen clearly in Figure 8, and is identified by all three
+retrieval codes, as shown in Figure 7. We performed
+an additional POSEIDON retrieval without H− opacity
+to investigate the differences between our results and
+Sotzen et al. (2020). In this case, FeH is recovered with
+a large abundance mode (log(FeH) = −2.8 ± 0.5) consistent with that found by Sotzen et al. (2020) (see the supplementary material). However, our retrievals considering both H− and FeH rule out such high FeH abundances
+(log(FeH) < −3.78 to 2σ) and have a higher Bayesian
+evidence. We also note that FeH abundances exceeding
+∼ 10−7 are unexpected in thermochemical equilibrium
+for a giant planet at WASP-79b’s equilibrium temperature (Visscher et al. 2010), and FeH abundances > 10−6
+were recently ruled out by high-resolution transmission
+spectra of 12 giant exoplanets (Kesseli et al. 2020). In
+summary, we find that the combined effect of H− and
+unocculted faculae provides a more robust explanation
+of WASP-79b’s transmission spectrum.
+Recently, Skaf et al. (2020) retrieved an alternative
+reduction of WASP-79b’s WFC3 transmission spectrum
+with the TauREx code. They also do not include H−
+opacity, and hence recover a similar FeH abundance to
+Sotzen et al. (2020). The retrieved temperature and
+H2 O abundance are consistent with our findings.
+6.2. Plausibility of H−
+H− is thought to become an important opacity source
+for high temperature planets when H2 thermally dissociates to form atomic hydrogen. H2 dissociation is
+generally expected to occur on the daysides of ‘ultrahot’ Jupiters (e.g., Bell & Cowan 2018), with prominent
+H− opacity expected around 2500 K (Arcangeli et al.
+2018). Under the assumption of chemical equilibrium,
+H− abundances decrease for lower temperatures, with
+observable signatures in transmission spectra not expected below ∼ 2100 K (Goyal et al. 2020).
+Our retrieved terminator temperature for WASP-79b
+(∼ 1000 K) lies in a regime where H− opacity would
+not be expected under equilibrium considerations. In
+comparison, the self-consistent models of Goyal et al.
+(2020) predict 1 mbar temperatures of ∼ 2000 K for
+WASP-79b (assuming C/O = 0.5, M/H = 10 × solar,
+and recirculation factor of unity). However, our three
+retrieval analyses assumed a uniform (1D) composition
+and temperature across the terminator. Transmission
+spectra of planets exhibiting non-uniform compositions
+in the terminator region can lead to biased temperatures
+when subject to a 1D atmospheric retrieval (MacDonald
+
+19
+
+et al. 2020; Pluriel et al. 2020). Given the strong temperature dependence of equilibrium H− abundances, one
+would expect large H− compositional gradients between
+different regions of the terminator. MacDonald et al.
+(2020) demonstrated that transmission spectra of planets for which H− is only present on the warmer evening
+terminator result in retrieved 1D temperatures biased ∼
+1000 K colder than the terminator average temperature.
+An inter-terminator H− abundance gradient therefore
+provides a potential explanation for the discrepancy between our retrieved temperatures, self-consistent models, and the existence of H− opacity.
+A further possibility is that the ∼ 10−8 H− abundance we infer results from disequilibrium photochemistry. Lewis et al. (2020) recently showed that a similar
+H− abundance can be produced in HAT-P-41b’s atmosphere (Teq ∼ 1900 K) by photochemical production of
+free electrons followed by dissociative electron attachment of H2 (H2 + e− → H + H− ).
+6.3. The Metallicity of WASP-79b in Context
+An essential goal of atmospheric studies is to relate retrieved properties to planetary formation histories and
+environments. The abundance enhancements of elements relative to hydrogen, or metallicity, provides a
+crucial link to planetary formation mechanisms (e.g.,
+Öberg et al. 2011; Madhusudhan et al. 2014; Mordasini
+et al. 2016). The Solar System giant planets exhibit
+an inverse correlation between planet mass and metallicity (from C/H measurements), commonly interpreted
+as evidence of formation by core-accretion (Pollack et al.
+1996). On the other hand, many hot Jupiter exoplanets are consistent with sub-stellar O/H ratios below
+the Solar System mass-metallicity trend (Barstow et al.
+2017; Pinhas et al. 2018; Welbanks et al. 2019). With
+a roughly Jovian mass (0.9 MJ ), WASP-79b provides
+an opportunity to benchmark a hot Jupiter metallicity
+against elemental abundance measurements of Jupiter.
+Our retrieved H2 O abundances generally suggest
+somewhat super-stellar O/H ratios for the atmosphere of
+WASP-79b (∼ 0.3−34× stellar). This is consistent with
+the C/H abundance of Jupiter of ∼ 4× solar (Atreya
+et al. 2018) and recent preliminary measurements of the
+equatorial O/H abundance of Jupiter from JUNO (Li
+et al. 2020). However, our median H2 O abundances are
+∼ 100× higher than those derived from transmission
+spectra of the similar mass hot Jupiters HD 209458b
+and HD 189733b (Barstow et al. 2017; MacDonald &
+Madhusudhan 2017; Pinhas et al. 2018; Welbanks et al.
+2019). We note that our retrieved H2 O abundances, and
+hence metallicities, may be biased by . 1 dex towards
+higher abundances if a H− abundance gradient exists
+
+20
+
+Rathcke et al.
+
+between the morning and evening terminators (see MacDonald et al. 2020, their Figure 3). Even accounting for
+a factor of 10 H2 O bias, the maximum likelihood H2 O
+abundance for WASP-79b would remain ∼ 10× higher
+than those of HD 209458b and HD 189733b. This suggests the formation of WASP-79b may be more analogous to Jupiter than to other similar mass hot Jupiters,
+indicative of a diversity of formation avenues at play
+across the hot Jupiter population.
+6.4. Faculae Characteristics
+Our retrievals favor models including stellar contamination, arising from unocculted faculae ≈ 500 K hotter than the photosphere of the host star and covering
+≈ 15% of the stellar surface (Table 5). A similar contamination effect was also observed in the transmission
+spectrum of GJ 1214b (Rackham et al. 2017), though
+that study found ∆T ≈ 350 K and a faculae coverage
+fraction about five times smaller (≈ 3%). However, it
+is hard to reconcile the presence of faculae on the surface of WASP-79 with other available observations: although our XMM-Newton observations indicate a moderate level of chromospheric activity, the stellar photosphere is not expected to present large active regions – as
+indicated by the low photometric variations in the TESS
+light curves described in Section 4. However, certain geometrical configurations of the system can resolve this
+apparent discrepancy. As WASP-79b follows a nearly
+polar orbit (Addison et al. 2013), we do not know the
+inclination of WASP-79. This opens the possibility that
+we are observing the star pole-on. We do not expect to
+see high levels of variability in the TESS data in this
+case, as effectively few active regions would rotate into
+or out of view. This scenario would explain the low-level
+photometric variability, while still allowing a high coverage fraction of unocculted faculae. While this remains
+speculative, we also note that the posteriors for our retrieved stellar parameters are broad. Consequently, a
+lesser degree of heterogeneity is still consistent with our
+transmission spectrum (e.g. ∆T ≈ 300 K temperature
+contrast with ≈ 7% coverage fraction lies within 1 σ).
+A promising avenue for future work would be to better constrain the degree of stellar heterogeneity WASP79 exhibits via out-of-transit stellar decomposition (e.g.,
+Wakeford et al. 2019; Iyer & Line 2020).
+6.5. Prospects for the potential JWST ERS
+Observations
+WASP-79b is a shortlisted target for the JWST
+Transiting Exoplanet Community ERS Program (PI:
+Batalha, ERS 1366, Bean et al. 2018). If observed,
+a complete transmission spectrum will be constructed
+
+from 0.6 - 5.3 µm via observations with four instrument modes: NIRISS SOSS, NIRSpec G235H, NIRSpec
+G395H, and NIRCam F322W2. Our results inform the
+potential science return of such observations.
+Consistent with previous studies (Sotzen et al. 2020;
+Skaf et al. 2020), we find an atmosphere with a high
+H2 O abundance (∼ 1%) and negligible cloud opacity.
+Our best-fitting models, therefore, predict a prominent
+3 µm H2 O feature spanning ∼ 4 scale heights (see Figure 8), which will be readily detectable by all four JWST
+observations. Consequently, precise H2 O abundance
+and metallicity determinations (. 0.2 dex, Sotzen et al.
+2020) will be possible. Spectrally-resolved CO and CO2
+features around 4.5 µm with NIRSpec G395H will further allow a precise C/O ratio determination.
+Our tentative inference of H− opacity offers intriguing possibilities for the potential JWST observations of
+WASP-79b. First, NIRISS SOSS can readily assess the
+presence of H− via precision measurements of the characteristic bound-free opacity in the optical and nearinfrared. If confirmed, a high-significance H− detection
+and abundance constraint would result. Secondly, the
+longest wavelength observations (> 4 µm) with NIRSpec G395H may detect free-free H− opacity, enabling
+one to measure the atmospheric electron mixing ratio
+(Lothringer & Barman 2020). JWST observations of
+WASP-79b, therefore, have the potential to open a window into ionic chemistry in hot Jupiter atmospheres.
+7. SUMMARY
+
+We presented a new optical transmission spectrum
+of the hot Jupiter WASP-79b using data from three
+HST/STIS transits obtained with the G430L and G750L
+gratings. We introduced a new data-driven Bayesian
+model comparison approach to optimize Gaussian process kernel selection and applied it to correct for systematics in our light curve data analysis. We combined our observations with LDSS3, HST/WFC3, and
+Spitzer data from Sotzen et al. (2020) to yield a complete transmission spectrum from the near-UV to infrared (0.3 − 5µm). We subjected this spectrum to a series of atmospheric retrievals with three different codes
+to infer properties of the host star and the planetary
+atmosphere. Our main findings are as follows:
+• Our measured HST/STIS transmission spectrum
+shows a peculiar slope: transit depths decrease towards blue wavelengths throughout the optical. A
+similar slope was observed by Sotzen et al. (2020)
+using ground-based LDSS3 data, with our observations extending the range down to 0.3 µm.
+
+HST transmission spectroscopy of WASP-79b
+• XMM-Newton/OM UV observations of WASP-79
+suggests some UV stellar activity, suggesting the
+presence of spots/faculae in the stellar chromosphere. We therefore included a simple model
+describing the chromatic effects that unocculted
+spots/faculae would have on the measured transmission spectrum within our retrievals. Our bestfitting model prefers a solution with ∼ 15% faculae coverage ∼ 500 K hotter than the stellar photosphere. Though auxiliary optical-wavelength
+photometric observations indicate low-level stellar variability, this may be consistent with our inferred heterogeneity if WASP-79 has a near poleon viewing geometry.
+
+& Denicola 2000), XMM-Newton Science Analysis System.4
+ACKNOWLEDGEMENTS
+We extend gratitude to the anonymous referee for a
+constructive report that improved our study. G. W.
+H. acknowledges long-term support from NASA, NSF,
+Tennessee State University, and the State of Tennessee
+through its Centers of Excellence Program. JSF acknowledges support from the Spanish State Research
+Agency project AYA2016-79425-C3-2-P.
+
+• Our retrievals all find a near-isothermal terminator
+with T ∼ 1000 ± 300 K, a somewhat super-stellar
+metallicity, and that WASP-79b’s atmosphere is
+best described by a combination of H2 O and H− .
+Our retrievals infer a H2 O abundance of ∼ 1% - in
+agreement with previous studies - and a H− abundance of log(XH− ) ≈ −8.0 ± 0.7. Our inclusion of
+HST/STIS data causes the retrievals to prefer H−
+and unocculted faculae over the previously suggested FeH opacities.
+
+• WASP-79b is one of the shortlisted targets for
+the JWST Transiting Exoplanet Community ERS
+program. We predict a H2 O feature of ∼ 4 scale
+heights at 3 µm would be accessible to nearinfrared JWST observations. Furthermore, abundance determinations of CO and CO2 around 4.5
+µm would allow for precise C/O ratio determinations, which consequently could be linked to the
+formation and migration history of WASP-79b.
+Finally, our inference of H− offers the intriguing
+possibility that JWST transmission spectra can
+directly measure the abundances of ionic species
+in hot Jupiter atmospheres.
+
+Software: george (Ambikasaran et al. 2015), MultiNest (Feroz & Hobson 2008; Feroz et al. 2009, 2019),
+PyMultiNest (Buchner et al. 2014), BATMAN (Kreidberg 2015), Limb Darkening Toolkit (LDTk) (Parviainen
+& Aigrain 2015), pysynphot (STScI Development Team
+2013), NEMESIS (Irwin et al. 2008), POSEIDON (MacDonald & Madhusudhan 2017), ATMO (Tremblin et al.
+2015; Drummond et al. 2016; Goyal et al. 2018) , Astropy
+(Astropy Collaboration et al. 2013, 2018), ISIS (Houck
+
+21
+
+4 XMM-Newton SAS: User Guide
+
+22
+
+Rathcke et al.
+APPENDIX
+
+Here we demonstrate that different treatments of limb darkening only have a minor impact on the resulting transmission spectrum (Figure 11 and 12). We also include tabulated values for the transmission spectrum that is presented
+in the main text (Table 6).
+
+Free quadratic coeffs
+Frozen nonlinear coeffs
+
+0.1065
+0.1060
+
+Rp/R *
+
+0.1055
+0.1050
+0.1045
+0.1040
+0.1035
+0.1030
+
+3000
+
+3500
+
+4000
+
+4500
+
+Wavelength [Å]
+
+5000
+
+5500
+
+Figure 11. Comparison of transmission spectra from the G430L dataset obtained by two different treatments of limb darkening.
+Red points are inferred by fitting with a quadratic limb darkening law, with coefficients allowed to vary, and blue/black points
+are inferred by using the nonlinear limb darkening law, as is done in the main text (see Section 3.2).
+
+0.110
+
+Free quadratic coeffs
+Frozen nonlinear coeffs
+TESS
+
+0.109
+
+Rp/R *
+
+0.108
+0.107
+0.106
+0.105
+0.104
+0.103
+
+6000
+
+7000
+
+8000
+
+Wavelength [Å]
+
+9000
+
+Figure 12. Same as Figure 11, but for the G750L grating.
+
+10000
+
+23
+
+HST transmission spectroscopy of WASP-79b
+
+Table 6. Results of the Spectrophotometric Light Curve fits for WASP-79b
+Wavelength Range [Å]
+
+Rp /R?
+
+u1
+
+u2
+
+u3
+
+u4
+
+2905 - 3890
+
+0.1054 ± 0.0011
+
+-0.1442
+
+1.0796
+
+-0.0603
+
+-0.0976
+
+3890 - 4160
+
+0.1053 ± 0.0008
+
+-0.0435
+
+0.4350
+
+1.0150
+
+-0.6323
+
+4160 - 4370
+
+0.1047 ± 0.0008
+
+-0.1230
+
+0.7619
+
+0.5932
+
+-0.4646
+
+4370 - 4550
+
+0.1040 ± 0.0008
+
+-0.0330
+
+0.4152
+
+1.0049
+
+-0.6321
+
+4550 - 4730
+
+0.1047 ± 0.0007
+
+-0.0793
+
+0.6712
+
+0.6262
+
+-0.4770
+
+4730 - 4920
+
+0.1041 ± 0.0008
+
+-0.1129
+
+0.9301
+
+0.1773
+
+-0.2873
+
+4920 - 5105
+
+0.1050 ± 0.0008
+
+-0.0565
+
+0.6682
+
+0.4954
+
+-0.4065
+
+5105 - 5300
+
+0.1044 ± 0.0008
+
+0.0123
+
+0.4235
+
+0.7403
+
+-0.4965
+
+5300 - 5505
+
+0.1049 ± 0.0008
+
+-0.0230
+
+0.6028
+
+0.4538
+
+-0.3709
+
+5505 - 5705
+
+0.1051 ± 0.0008
+
+-0.0009
+
+0.5412
+
+0.4922
+
+-0.3842
+
+5265 - 5550
+
+0.1043 ± 0.0011
+
+-0.0702
+
+0.7920
+
+0.2109
+
+-0.2691
+
+5550 - 5650
+
+0.1052 ± 0.0012
+
+-0.0767
+
+0.8429
+
+0.1091
+
+-0.2256
+
+5650 - 5750
+
+0.1048 ± 0.0011
+
+-0.0587
+
+0.7875
+
+0.1450
+
+-0.2348
+
+5750 - 5850
+
+0.1046 ± 0.0015
+
+-0.0842
+
+0.9007
+
+-0.0084
+
+-0.1737
+
+5850 - 5950
+
+0.1066 ± 0.0010
+
+-0.0857
+
+0.9190
+
+-0.0588
+
+-0.1494
+
+5950 - 6050
+
+0.1059 ± 0.0010
+
+-0.0854
+
+0.9270
+
+-0.0982
+
+-0.1270
+
+6050 - 6150
+
+0.1067 ± 0.0010
+
+-0.0275
+
+0.7034
+
+0.1682
+
+-0.2350
+
+6150 - 6250
+
+0.1062 ± 0.0011
+
+-0.0831
+
+0.9342
+
+-0.1711
+
+-0.0841
+
+6250 - 6345
+
+0.1053 ± 0.0012
+
+-0.0080
+
+0.6429
+
+0.2037
+
+-0.2447
+
+6345 - 6435
+
+0.1067 ± 0.0012
+
+-0.0921
+
+0.9854
+
+-0.2515
+
+-0.0544
+
+6435 - 6525
+
+0.1063 ± 0.0011
+
+-0.1001
+
+1.0355
+
+-0.3422
+
+-0.0155
+
+6525 - 6655
+
+0.1067 ± 0.0010
+
+-0.1402
+
+1.2937
+
+-0.7606
+
+0.1507
+
+6655 - 6780
+
+0.1060 ± 0.0010
+
+-0.0951
+
+1.0179
+
+-0.3571
+
+-0.0022
+
+6780 - 6930
+
+0.1058 ± 0.0010
+
+-0.0955
+
+1.0224
+
+-0.3807
+
+0.0092
+
+6930 - 7075
+
+0.1073 ± 0.0011
+
+-0.0975
+
+1.0373
+
+-0.4213
+
+0.0281
+
+7075 - 7240
+
+0.1067 ± 0.0010
+
+-0.0972
+
+1.0409
+
+-0.4537
+
+0.0457
+
+7240 - 7360
+
+0.1061 ± 0.0011
+
+-0.0979
+
+1.0468
+
+-0.4799
+
+0.0587
+
+7360 - 7450
+
+0.1071 ± 0.0013
+
+-0.0978
+
+1.0470
+
+-0.4962
+
+0.0674
+
+7450 - 7550
+
+0.1080 ± 0.0014
+
+-0.1008
+
+1.0634
+
+-0.5225
+
+0.0771
+
+7550 - 7650
+
+0.1074 ± 0.0013
+
+-0.1000
+
+1.0641
+
+-0.5410
+
+0.0875
+
+7650 - 7760
+
+0.1077 ± 0.0012
+
+-0.1015
+
+1.0760
+
+-0.5719
+
+0.1014
+
+7760 - 7860
+
+0.1059 ± 0.0015
+
+-0.1026
+
+1.0776
+
+-0.5798
+
+0.1048
+
+7860 - 8095
+
+0.1079 ± 0.0010
+
+-0.1047
+
+1.0889
+
+-0.6099
+
+0.1182
+
+8095 - 8500
+
+0.1061 ± 0.0011
+
+-0.1161
+
+1.1588
+
+-0.7529
+
+0.1802
+
+8500 - 9200
+
+0.1071 ± 0.0010
+
+-0.1197
+
+1.1574
+
+-0.7742
+
+0.1880
+
+9200 - 10200
+
+0.1059 ± 0.0013
+
+-0.1009
+
+1.0490
+
+-0.6456
+
+0.1358
+
+Note—These are the values obtained after applying the stitching correction described
+in Section 3.4.
+
+REFERENCES
+
+24
+
+Rathcke et al.
+
+Addison, B. C., Tinney, C. G., Wright, D. J., et al. 2013,
+ApJL, 774, L9, doi: 10.1088/2041-8205/774/1/L9
+Akaike, H. 1974, IEEE Transactions on Automatic Control,
+19, 716
+Alam, M. K., Nikolov, N., López-Morales, M., et al. 2018,
+AJ, 156, 298, doi: 10.3847/1538-3881/aaee89
+Allart, R., Bourrier, V., Lovis, C., et al. 2018, Science, 362,
+1384, doi: 10.1126/science.aat5879
+Ambikasaran, S., Foreman-Mackey, D., Greengard, L.,
+Hogg, D. W., & O’Neil, M. 2015, IEEE Transactions on
+Pattern Analysis and Machine Intelligence, 38, 252,
+doi: 10.1109/TPAMI.2015.2448083
+Amundsen, D. S., Baraffe, I., Tremblin, P., et al. 2014,
+A&A, 564, A59, doi: 10.1051/0004-6361/201323169
+Arcangeli, J., Désert, J.-M., Line, M. R., et al. 2018, ApJL,
+855, L30, doi: 10.3847/2041-8213/aab272
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Atreya, S. K., Crida, A., Guillot, T., et al. 2018, The Origin
+and Evolution of Saturn, with Exoplanet Perspective,
+Cambridge Planetary Science (Cambridge University
+Press), 5–43, doi: 10.1017/9781316227220.002
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Barber, R. J., Tennyson, J., Harris, G. J., & Tolchenov,
+R. N. 2006, MNRAS, 368, 1087,
+doi: 10.1111/j.1365-2966.2006.10184.x
+Barstow, J. K. 2020, MNRAS, 497, 4183,
+doi: 10.1093/mnras/staa2219
+Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K.
+2017, ApJ, 834, 50, doi: 10.3847/1538-4357/834/1/50
+Baxter, C., Désert, J.-M., Parmentier, V., et al. 2020,
+A&A, 639, A36, doi: 10.1051/0004-6361/201937394
+Bean, J. L., Stevenson, K. B., Batalha, N. M., et al. 2018,
+Publications of the Astronomical Society of the Pacific,
+130, 114402, doi: 10.1088/1538-3873/aadbf3
+Bell, K. L., & Berrington, K. A. 1987, Journal of Physics B
+Atomic Molecular Physics, 20, 801,
+doi: 10.1088/0022-3700/20/4/019
+Bell, T. J., & Cowan, N. B. 2018, ApJL, 857, L20,
+doi: 10.3847/2041-8213/aabcc8
+Benneke, B., Wong, I., Piaulet, C., et al. 2019, ApJL, 887,
+L14, doi: 10.3847/2041-8213/ab59dc
+Brown, T. M. 2001, ApJ, 553, 1006, doi: 10.1086/320950
+Brown, T. M., Charbonneau, D., Gilliland, R. L., Noyes,
+R. W., & Burrows, A. 2001, ApJ, 552, 699,
+doi: 10.1086/320580
+
+Buchner, J. 2021, arXiv e-prints, arXiv:2101.09604.
+https://arxiv.org/abs/2101.09604
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+Astronomy and Astrophysics, 564, A125,
+doi: 10.1051/0004-6361/201322971
+Castelli, F., & Kurucz, R. L. 2003, in IAU Symposium, Vol.
+210, Modelling of Stellar Atmospheres, ed. N. Piskunov,
+W. W. Weiss, & D. F. Gray, A20.
+https://arxiv.org/abs/astro-ph/0405087
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, ApJ, 568, 377, doi: 10.1086/338770
+Claret, A. 2003, A&A, 401, 657,
+doi: 10.1051/0004-6361:20030142
+Crossfield, I. J. M., & Kreidberg, L. 2017, AJ, 154, 261,
+doi: 10.3847/1538-3881/aa9279
+Deming, D., Wilkins, A., McCullough, P., et al. 2013, ApJ,
+774, 95, doi: 10.1088/0004-637X/774/2/95
+Drummond, B., Tremblin, P., Baraffe, I., et al. 2016, A&A,
+594, A69, doi: 10.1051/0004-6361/201628799
+Eastman, J., Gaudi, B. S., & Agol, E. 2013, PASP, 125, 83,
+doi: 10.1086/669497
+Ehrenreich, D., Bourrier, V., Wheatley, P. J., et al. 2015,
+Nature, 522, 459, doi: 10.1038/nature14501
+Evans, T. M., Sing, D. K., Kataria, T., et al. 2017, Nature,
+548, 58, doi: 10.1038/nature23266
+Evans, T. M., Sing, D. K., Goyal, J. M., et al. 2018, AJ,
+156, 283, doi: 10.3847/1538-3881/aaebff
+Feroz, F., & Hobson, M. P. 2008, MNRAS, 384, 449,
+doi: 10.1111/j.1365-2966.2007.12353.x
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2019, The Open Journal of Astrophysics, 2, 10,
+doi: 10.21105/astro.1306.2144
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al.
+2018, A&A, 616, A1, doi: 10.1051/0004-6361/201833051
+Gandhi, S., Madhusudhan, N., & Mandell, A. 2020, AJ,
+159, 232, doi: 10.3847/1538-3881/ab845e
+Gao, P., Thorngren, D. P., Lee, G. K. H., et al. 2020,
+Nature Astronomy, doi: 10.1038/s41550-020-1114-3
+Gibson, N. P., Aigrain, S., Roberts, S., et al. 2012, MNRAS,
+419, 2683, doi: 10.1111/j.1365-2966.2011.19915.x
+Goyal, J. M., Wakeford, H. R., Mayne, N. J., et al. 2019,
+MNRAS, 482, 4503, doi: 10.1093/mnras/sty3001
+Goyal, J. M., Mayne, N., Sing, D. K., et al. 2018, MNRAS,
+474, 5158, doi: 10.1093/mnras/stx3015
+Goyal, J. M., Mayne, N., Drummond, B., et al. 2020,
+MNRAS, 498, 4680, doi: 10.1093/mnras/staa2300
+Guillot, T. 2010, Astronomy and Astrophysics, 520, A27,
+doi: 10.1051/0004-6361/200913396
+
+HST transmission spectroscopy of WASP-79b
+Heng, K., & Kitzmann, D. 2017, MNRAS, 470, 2972,
+doi: 10.1093/mnras/stx1453
+Henry, G. W. 1999, PASP, 111, 845, doi: 10.1086/316388
+Houck, J. C., & Denicola, L. A. 2000, in Astronomical
+Society of the Pacific Conference Series, Vol. 216,
+Astronomical Data Analysis Software and Systems IX,
+ed. N. Manset, C. Veillet, & D. Crabtree, 591
+Huitson, C. M., Désert, J. M., Bean, J. L., et al. 2017, AJ,
+154, 95, doi: 10.3847/1538-3881/aa7f72
+Huitson, C. M., Sing, D. K., Vidal-Madjar, A., et al. 2012,
+MNRAS, 422, 2477,
+doi: 10.1111/j.1365-2966.2012.20805.x
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6, doi: 10.1051/0004-6361/201219058
+Irwin, P. G. J., Teanby, N. A., de Kok, R., et al. 2008,
+Journal of Quantitative Spectroscopy and Radiative
+Transfer, 109, 1136, doi: 10.1016/j.jqsrt.2007.11.006
+Iyer, A. R., & Line, M. R. 2020, ApJ, 889, 78,
+doi: 10.3847/1538-4357/ab612e
+John, T. L. 1988, A&A, 193, 189
+Jones, D. E., Stenning, D. C., Ford, E. B., et al. 2017,
+arXiv e-prints, arXiv:1711.01318.
+https://arxiv.org/abs/1711.01318
+Kaltenegger, L., MacDonald, R. J., Kozakis, T., et al. 2020,
+ApJL, 901, L1, doi: 10.3847/2041-8213/aba9d3
+Kass, R. E., & Raftery, A. E. 1995, Journal of the
+American Statistical Association, 90, 773,
+doi: 10.1080/01621459.1995.10476572
+Katsanis, R. M., & McGrath, M. A. 1998, The Calstis
+IRAF Calibration Tools for STIS Data, Space Telescope
+STIS Instrument Science Report
+Kesseli, A., Snellen, I. A. G., Alonso-Floriano, F. J.,
+Molliere, P., & Serindag, D. B. 2020, arXiv e-prints,
+arXiv:2009.04474. https://arxiv.org/abs/2009.04474
+Kilpatrick, B. M., Cubillos, P. E., Stevenson, K. B., et al.
+2018, AJ, 156, 103, doi: 10.3847/1538-3881/aacea7
+Kreidberg, L. 2015, PASP, 127, 1161, doi: 10.1086/683602
+Krissansen-Totton, J., Garland, R., Irwin, P., & Catling,
+D. C. 2018, AJ, 156, 114, doi: 10.3847/1538-3881/aad564
+Lacis, A. A., & Oinas, V. 1991, J. Geophys. Res., 96, 9027,
+doi: 10.1029/90JD01945
+Lewis, N. K., Wakeford, H. R., MacDonald, R. J., et al.
+2020, ApJL, 902, L19, doi: 10.3847/2041-8213/abb77f
+Li, C., Ingersoll, A., Bolton, S., et al. 2020, Nature
+Astronomy, 4, 609, doi: 10.1038/s41550-020-1009-3
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+Libby-Roberts, J. E., Berta-Thompson, Z. K., Désert,
+J.-M., et al. 2020, AJ, 159, 57,
+doi: 10.3847/1538-3881/ab5d36
+
+25
+
+Lothringer, J. D., & Barman, T. S. 2020, AJ, 159, 289,
+doi: 10.3847/1538-3881/ab8d33
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020,
+ApJL, 893, L43, doi: 10.3847/2041-8213/ab8238
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+—. 2019, MNRAS, 486, 1292, doi: 10.1093/mnras/stz789
+Madhusudhan, N. 2019, ARA&A, 57, 617,
+doi: 10.1146/annurev-astro-081817-051846
+Madhusudhan, N., Agúndez, M., Moses, J. I., & Hu, Y.
+2016, SSRv, 205, 285, doi: 10.1007/s11214-016-0254-3
+Madhusudhan, N., Amin, M. A., & Kennedy, G. M. 2014,
+ApJL, 794, L12, doi: 10.1088/2041-8205/794/1/L12
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637X/707/1/24
+Mandel, K., & Agol, E. 2002, ApJ, 580, L171,
+doi: 10.1086/345520
+McCullough, P. R., Crouzet, N., Deming, D., &
+Madhusudhan, N. 2014, ApJ, 791, 55,
+doi: 10.1088/0004-637X/791/1/55
+McKemmish, L. K., Masseron, T., Hoeijmakers, H. J., et al.
+2019, MNRAS, 488, 2836, doi: 10.1093/mnras/stz1818
+McKemmish, L. K., Yurchenko, S. N., & Tennyson, J. 2016,
+MNRAS, 463, 771, doi: 10.1093/mnras/stw1969
+Mordasini, C., van Boekel, R., Mollière, P., Henning, T., &
+Benneke, B. 2016, ApJ, 832, 41,
+doi: 10.3847/0004-637X/832/1/41
+Nikolov, N., Sing, D. K., Gibson, N. P., et al. 2016, ApJ,
+832, 191, doi: 10.3847/0004-637X/832/2/191
+Nikolov, N., Sing, D. K., Pont, F., et al. 2014, MNRAS,
+437, 46, doi: 10.1093/mnras/stt1859
+Nikolov, N., Sing, D. K., Burrows, A. S., et al. 2015,
+MNRAS, 447, 463, doi: 10.1093/mnras/stu2433
+Nikolov, N., Sing, D. K., Fortney, J. J., et al. 2018, Nature,
+557, 526, doi: 10.1038/s41586-018-0101-7
+Nortmann, L., Pallé, E., Salz, M., et al. 2018, Science, 362,
+1388, doi: 10.1126/science.aat5348
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16, doi: 10.1088/2041-8205/743/1/L16
+Oswalt, T. D. 2003, The Future of Small Telescopes In The
+New Millennium. Volume II - The Telescopes We Use,
+Vol. 288
+Parmentier, V., Line, M. R., Bean, J. L., et al. 2018, A&A,
+617, A110, doi: 10.1051/0004-6361/201833059
+Parviainen, H., & Aigrain, S. 2015, MNRAS, 453, 3821,
+doi: 10.1093/mnras/stv1857
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2019, MNRAS, 482, 1485, doi: 10.1093/mnras/sty2544
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, MNRAS, 480, 5314, doi: 10.1093/mnras/sty2209
+
+26
+
+Rathcke et al.
+
+Pluriel, W., Zingales, T., Leconte, J., & Parmentier, V.
+2020, A&A, 636, A66, doi: 10.1051/0004-6361/202037678
+Pollack, J. B., Hubickyj, O., Bodenheimer, P., et al. 1996,
+Icarus, 124, 62, doi: 10.1006/icar.1996.0190
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Pont, F., Sing, D. K., Gibson, N. P., et al. 2013, MNRAS,
+432, 2917, doi: 10.1093/mnras/stt651
+Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834,
+151, doi: 10.3847/1538-4357/aa4f6c
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+Rajpaul, V., Aigrain, S., Osborne, M. A., Reece, S., &
+Roberts, S. 2015, MNRAS, 452, 2269,
+doi: 10.1093/mnras/stv1428
+Rasmussen, C. E., & Williams, C. K. I. 2006, Gaussian
+Processes for Machine Learning (MIT Press)
+Richard, C., Gordon, I. E., Rothman, L. S., et al. 2012,
+JQSRT, 113, 1276, doi: 10.1016/j.jqsrt.2011.11.004
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2014, in
+Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 9143, Space Telescopes
+and Instrumentation 2014: Optical, Infrared, and
+Millimeter Wave, ed. J. Oschmann, Jacobus M.,
+M. Clampin, G. G. Fazio, & H. A. MacEwen, 914320,
+doi: 10.1117/12.2063489
+Rodgers, C. D. 2000, Inverse Methods for Atmospheric
+Sounding: Theory and Practice, doi: 10.1142/3171
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Ryabchikova, T., Piskunov, N., Kurucz, R. L., et al. 2015,
+PhyS, 90, 054005, doi: 10.1088/0031-8949/90/5/054005
+Sanz-Forcada, J., Brickhouse, N. S., & Dupree, A. K. 2003,
+ApJS, 145, 147, doi: 10.1086/345815
+Schwarz, G. 1978, Annals of Statistics, 6, 461
+Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916,
+doi: 10.1086/309088
+Sedaghati, E., Boffin, H. M. J., Jeřabková, T., et al. 2016,
+Astronomy and Astrophysics, 596, A47,
+doi: 10.1051/0004-6361/201629090
+Sedaghati, E., Boffin, H. M. J., MacDonald, R. J., et al.
+2017, Nature, 549, 238, doi: 10.1038/nature23651
+Sharp, C. M., & Burrows, A. 2007, ApJS, 168, 140,
+doi: 10.1086/508708
+Sing, D. K., Pont, F., Aigrain, S., et al. 2011, MNRAS, 416,
+1443, doi: 10.1111/j.1365-2966.2011.19142.x
+Sing, D. K., Huitson, C. M., Lopez-Morales, M., et al. 2012,
+MNRAS, 426, 1663,
+doi: 10.1111/j.1365-2966.2012.21938.x
+
+Sing, D. K., Lecavelier des Etangs, A., Fortney, J. J., et al.
+2013, MNRAS, 436, 2956, doi: 10.1093/mnras/stt1782
+Sing, D. K., Wakeford, H. R., Showman, A. P., et al. 2015,
+MNRAS, 446, 2428, doi: 10.1093/mnras/stu2279
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068
+Skaf, N., Bieger, M. F., Edwards, B., et al. 2020, AJ, 160,
+109, doi: 10.3847/1538-3881/ab94a3
+Skilling, J. 2004, in American Institute of Physics
+Conference Series, ed. R. Fischer, R. Preuss, & U. V.
+Toussaint, Vol. 735, 395–405, doi: 10.1063/1.1835238
+Smalley, B., Anderson, D. R., Collier-Cameron, A., et al.
+2012, A&A, 547, A61, doi: 10.1051/0004-6361/201219731
+Sotzen, K. S., Stevenson, K. B., Sing, D. K., et al. 2020,
+AJ, 159, 5, doi: 10.3847/1538-3881/ab5442
+Speagle, J. S. 2020, MNRAS, 493, 3132,
+doi: 10.1093/mnras/staa278
+Stassun, K. G., Collins, K. A., & Gaudi, B. S. 2017, AJ,
+153, 136, doi: 10.3847/1538-3881/aa5df3
+STScI Development Team. 2013, pysynphot: Synthetic
+photometry software package. http://ascl.net/1303.023
+Tabernero, H. M., Zapatero Osorio, M. R., Allart, R., et al.
+2020, arXiv e-prints, arXiv:2011.12197.
+https://arxiv.org/abs/2011.12197
+Tashkun, S. A., & Perevalov, V. I. 2011, JQSRT, 112, 1403,
+doi: 10.1016/j.jqsrt.2011.03.005
+Tennyson, J., & Yurchenko, S. 2018, Atoms, 6, 26,
+doi: 10.3390/atoms6020026
+Tremblin, P., Amundsen, D. S., Mourier, P., et al. 2015,
+ApJL, 804, L17, doi: 10.1088/2041-8205/804/1/L17
+Vidal-Madjar, A., Lecavelier des Etangs, A., Désert, J. M.,
+et al. 2003, Nature, 422, 143, doi: 10.1038/nature01448
+Visscher, C., Lodders, K., & Fegley, Bruce, J. 2010, ApJ,
+716, 1060, doi: 10.1088/0004-637X/716/2/1060
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017,
+Science, 356, 628, doi: 10.1126/science.aah4668
+Wakeford, H. R., Lewis, N. K., Fowler, J., et al. 2019, AJ,
+157, 11, doi: 10.3847/1538-3881/aaf04d
+Welbanks, L., & Madhusudhan, N. 2019, AJ, 157, 206,
+doi: 10.3847/1538-3881/ab14de
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+ApJL, 887, L20, doi: 10.3847/2041-8213/ab5a89
+Wende, S., Reiners, A., Seifahrt, A., & Bernath, P. F. 2010,
+A&A, 523, A58, doi: 10.1051/0004-6361/201015220
+Wright, N. J., Drake, J. J., Mamajek, E. E., & Henry,
+G. W. 2011, ApJ, 743, 48,
+doi: 10.1088/0004-637X/743/1/48
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., &
+Waldmann, I. P. 2017, A&A, 605, A95,
+doi: 10.1051/0004-6361/201731026
+
+HST transmission spectroscopy of WASP-79b
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011,
+MNRAS, 413, 1828,
+doi: 10.1111/j.1365-2966.2011.18261.x
+
+27
+
+

@@ -1,0 +1,2793 @@
+Draft version January 23, 2024
+Typeset using LATEX twocolumn style in AASTeX631
+
+Predicting Cloud Conditions in Substellar Mass Objects Using Ultracool Dwarf Companions
+Emily Calamari,1, 2 Jacqueline K. Faherty,2 Channon Visscher,3, 4 Marina E. Gemma,5, 6 Ben Burningham,7 and
+Austin Rothermich1, 2
+1 The Graduate Center, City University of New York, New York, NY 10016, USA
+2 Department of Astrophysics, American Museum of Natural History, New York, NY 10024, USA
+3 Department of Chemistry and Planetary Sciences, Dordt University, Sioux Center, IA, USA
+
+arXiv:2401.11038v1 [astro-ph.SR] 19 Jan 2024
+
+4 Center for Exoplanetary Systems, Space Science Institute, Boulder, CO, USA
+5 Department of Geosciences, Stony Brook University, Stony Brook, NY 11794, USA
+6 Department of Earth and Planetary Sciences, American Museum of Natural History, New York, NY 10024, USA
+7 Centre for Astrophysics Research, Department of Physics, Astronomy and Mathematics, University of Hertfordshire, Hatfield AL10
+
+9AB, UK
+
+ABSTRACT
+We present results from conducting a theoretical chemical analysis of a sample of benchmark companion brown dwarfs whose primary star is of type F, G or K. We summarize the entire known sample
+of these types of companion systems, termed “compositional benchmarks”, that are present in the
+literature or recently published as key systems of study in order to best understand brown dwarf
+chemistry and condensate formation. Via mass balance and stoichiometric calculations, we predict a
+median brown dwarf atmospheric oxygen sink of 17.8+1.7
+−2.3 % by utilizing published stellar abundances
+in the local solar neighborhood. Additionally, we predict a silicate condensation sequence such that
+atmospheres with bulk Mg/Si ≲ 0.9 will form enstatite (MgSiO3 ) and quartz (SiO2 ) clouds and atmospheres with bulk Mg/Si ≳ 0.9 will form enstatite and forsterite (Mg2 SiO4 ) clouds. Implications of
+these results on C/O ratio trends in substellar mass objects and utility of these predictions in future
+modelling work are discussed.
+1. INTRODUCTION
+
+Since the first brown dwarf was confirmed in 1995 (Rebolo et al. 1995; Nakajima et al. 1995), astronomers have
+worked to establish a set of spectral standards (Kirkpatrick 2005) – objects whose features define a given
+spectral type – as well as characteristic standards (e.g.
+Pinfield et al. 2006; Faherty et al. 2010; Gagné et al.
+2015) – objects for which properties like age and/or
+metallicity are independently known. These standards
+outline and define the changing temperature structures
+and chemical processes that occur in ultracool dwarf
+(UCD) atmospheres. Defining this sequence of standards is essential in order to calibrate and test cutting
+edge evolutionary, photometric and spectral models (ex:
+Burningham et al. 2009, 2013). While our understanding of brown dwarf science has advanced significantly in
+the near 30 years since the first spectral standards were
+discovered, countless open questions remain about the
+physical and chemical nature of these objects. To name
+a few: what types of convective processes and/or thermochemistry drives differences between observed and
+model spectra? What causes the appearance of observable atmospheric clouds and/or variability in certain ob-
+
+jects? How can we determine the formation history of an
+object from observational data? While this work does
+not attempt to put forth definitive answers to these questions, we do propose a path forward for those who seek
+to do so through careful examination of brown dwarf
+characteristic standards, known as “benchmarks”.
+Individual characterization of brown dwarf atmospheres and fundamental parameters (age, mass, effective temperature (Teff ), radius) is impeded by the
+age-mass-temperature degeneracy that exists due to the
+thermal evolution of these objects. Benchmark brown
+dwarfs provide the potential to break this degeneracy
+with the use of independently known parameters. One
+particularly useful subset of benchmarks are co-movers
+and companions – those that (a) belong to a moving
+group or cluster where the bulk properties of the collection of stars (e.g. age, metallicity, dynamic history)
+can be inferred (e.g. Gagné et al. 2015; Faherty et al.
+2016; Bowler et al. 2015) or (b) are co-moving in binary
+or multiple star systems where a detailed study of the
+primary companion star(s) can provide information for
+each object in the system (e.g. Pinfield et al. 2006; Faherty et al. 2010; Crepp et al. 2012; Deacon et al. 2014).
+
+2
+
+Calamari et al.
+
+Our focus in this work is on benchmark brown dwarfs
+belonging to a binary or multiple system with the specification that the primary star in the system is of spectral
+type F, G or K. In doing so, we aim to map the chemistry
+of nearby UCDs to the solar neighborhood population
+(≤ 100pc).
+Chemical mapping is one route in exploring the possible origins and evolutionary pathways of stars and planets within our galaxy. This approach has been taken by
+galactic cartographers to understand large scale chemical structure of disk stars (e.g. Twarog 1980; Hawkins
+2023) as well as solar neighborhood cartographers focusing on exoplanet host star abundances (e.g. Adibekyan
+et al. 2012; Teske et al. 2019; Delgado Mena et al. 2021).
+The chemical characterization of local solar-type (FGK)
+stars has several benefits – this data is grounded against
+the precise chemical abundances of our sun (i.e. Lodders
+2021), these spectra are free from molecular absorption
+bands that make M-type dwarfs difficult to characterize (see Tsuji & Nakajima 2014; Tsuji et al. 2015) and
+meteoritic data has established a near 1:1 relationship
+between solar abundances and primitive condensed material in the protoplanetary disk (Lodders 2003, 2021).
+To ground what types of chemistry we might expect in
+UCD atmospheres, Brewer & Fischer (2016) found that
+local (∼ < 350 pc) FGK stars have a carbon-to-oxygen
+(C/O) ratio distribution peaked around 0.47 (lower than
+that reported for the Sun at 0.55 by Lodders (2021))
+with a steep drop off at supersolar values such that no
+stars in their sample had a C/O > 0.7. This leaves the
+potential for carbon-rich atmospheres in the solar neighborhood (C/O > 0.65) to be < 0.13%. Additionally,
+Brewer & Fischer (2016) found that the magnesium-tosilicon (Mg/Si) ratio peaks around 1.0 with a broad distribution ranging from 0.8-1.4, where roughly 60% of
+systems have 1 < Mg/Si < 2. To understand the population of nearby brown dwarfs it is extremely useful
+to place them in context with what we currently know
+about the chemical distribution of the solar neighborhood, and how this agreement or disagreement can inform UCD atmospheric chemistry and formation pathways.
+With the use of the spectral inversion, or “retrieval”,
+modeling technique (Line et al. 2015; Burningham et al.
+2017), we have been able to probe the atmospheres of
+brown dwarfs and approximate molecular abundances
+from spectral data. However, even with these methods,
+converting from atmospheric molecular to bulk atomic
+abundance is a nontrivial task as we know metal condensates (MgSiO3 , Mg2 SiO4 , Al2 O3 , etc.) will sequester
+atoms into clouds starting from the high photosphere
+down into the deep, unobservable interior. A major par-
+
+ticipant of this thermochemical process is oxygen, due to
+its relatively high abundance in these atmospheres and
+its ability to form both volatile species (e.g. CO, CH4 ,
+H2 O, etc.) and refractory condensates (e.g. Mg2 SiO4 ,
+MgSiO3 , Al2 O3 , etc.). As a result, retrieving a reliable
+oxygen abundance for UCD atmospheres has been challenging (see e.g., Line et al. 2017; Calamari et al. 2022;
+Zalesky et al. 2022). To date, the attempts to account
+for oxygen sequestered in unobservable condensates have
+relied on an approximate correction factor from solarratio, thermochemical calculations done in Burrows &
+Sharp (1999) (in which the dominating oxygen sink for
+atmospheres < 2200 K is enstatite (MgSiO3 ) clouds),
+or the estimated removal of ∼ 20-23% of bulk oxygen
+based upon the abundances of rock-forming elements in
+a solar-composition gas (Visscher & Fegley 2005; Visscher et al. 2010b). The inability to accurately measure
+oxygen abundances directly impacts all of the aforementioned open questions in brown dwarf science; inhibiting not only understanding of the thermochemical and
+dynamical processes that govern these atmospheres, but
+also measurements of fundamental properties like metallicity and C/O ratio that may reveal formation history.
+To focus on answering some of these open questions,
+we revisit the work of earlier chemical models (Allard
+et al. 1997; Burrows & Sharp 1999; Ackerman & Marley 2001; Marley et al. 2002; Visscher & Fegley 2005;
+Visscher et al. 2010a,b) and update these assumptions
+to include an oxygen sink correction that is reflective of
+non-solar abundances and considers other minor refractory condensates that could shape observable spectra.
+By focusing on brown dwarf systems co-moving with a
+solar-type star and utilizing the bulk chemistry known
+for the primaries in these benchmark systems, we estimate condensate species and abundance based on a
+given system’s unique stellar, rather than solar, bulk
+abundances. For this theoretical framework, we will employ mass balance constraints and stoichiometric procedures found in previous thermochemical equilibrium
+studies of condensate formation in UCD atmospheres
+(Lodders 2002; Visscher & Fegley 2005; Visscher et al.
+2010a; Wakeford et al. 2017). By using a more accurate
+assessment of the chemical context of stellar systems, we
+aim to provide a more rigorous guide to estimating the
+loss of oxygen to clouds in UCD atmospheres by taking advantage of the full data set on benchmark brown
+dwarfs.
+In section 2, we discuss the utility of benchmark brown
+dwarfs in addressing current open questions in brown
+dwarf science and present the updated summary of companion benchmark systems (subsection 2.1). In section 3, we discuss the importance of L-type dwarf bench-
+
+3
+marks in constraining atmospheric chemistry as it relates to cloud model solutions and their impact on UCD
+modelling as a whole. In section 4, we outline the chosen published stellar abundance data set and the subsequent subset of companion benchmarks highlighted. In
+section 5, we give an overview of the theoretical gaseous
+absorbers and condensate species we expect to find in
+UCD atmospheres. In section 6, we outline the theoretical thermochemical framework and assumptions used in
+order to carry out this work. In section 7, we present our
+results from applying thermochemical equilibrium calculations to a collection of abundances of solar neighborhood FGK-type stars in order to quantify major oxygen
+sinks in companion UCD atmospheres. In section 8, we
+discuss the implications of these findings on future UCD
+atmospheric modelling.
+2. SIGNIFICANCE OF BENCHMARK BROWN
+
+DWARFS
+The first confirmed methane-bearing brown dwarf was
+Gliese 229B, which was found co-moving with the nearby
+M dwarf Gliese 229A. The kinematics and general chemical make-up of Gliese 229A were known at the time,
+therefore Gliese 229B was marked a “benchmark” brown
+dwarf given that the properties of the primary could be
+applied to the secondary. The term benchmark is now
+used more generally to highlight a UCD for which we
+have external empirical constraints that do not rely on
+model predictions (e.g. Pinfield et al. 2006; Burningham
+et al. 2009). By 2010, approximately 70 benchmarks
+were discovered and catalogued in the literature (e.g.
+Burgasser et al. 2005b; Faherty et al. 2010; Seifahrt et al.
+2010; Bihain et al. 2010) – a number that has more than
+doubled in recent years thanks to large or all-sky surveys such as the Two-Micron All-Sky Survey (2MASS;
+Skrutskie et al. 2006), Wide-Field Infrared Survey Explorer (WISE; Wright et al. 2010) and Panoramic Survey
+Telescope and Rapid Response System (Pan-STARRS;
+Chambers et al. 2016) as well as citizen science projects
+like the Backyard Worlds Planet 9 Collaboration (see
+Kuchner et al. 2017; Faherty et al. 2021; Schneider et al.
+2021; Rothermich et al. in prep.). This subset of brown
+dwarfs has systematic or spectral information that can
+lead to a more precise age estimation, metallicity and/or
+mass – all of which are extremely difficult parameters to
+probe independently for UCDs.
+The largest (and fastest growing) sample of benchmark objects comes from those that are widely separated
+from main sequence stars due to their relative abundance and ease of identification as they are individually
+resolved from their host star. At present there are >
+175 known companion benchmark brown dwarfs cata-
+
+logued in the literature (see Faherty et al. 2010; Deacon
+et al. 2014; Rothermich et al. in prep.). To understand
+the particular benefit of benchmark brown dwarfs, we
+can look to studies that have shown how empirical constraints can test current atmospheric and evolutionary
+models. For example, Burningham et al. (2009) presented the discovery of Wolf 940B, a T8.5 companion to
+the M4 dwarf, Wolf 940. In this work, they were able to
+take robust measurements for distance, metallicity and
+age from the primary and apply these to the secondary
+T dwarf companion to test model repeatability with a
+set of solar metallicity BT-Settl models (Allard et al.
+2003). They found that the models underestimated the
+flux peak in the K spectral band resulting in an overestimated model temperature of ∼ 100 K. They also
+showed that, at the time, non-solar metallicity model
+spectra did not agree well with observed data for late T
+dwarfs. With benchmark systems involving FGK-type
+primaries, we can even more precisely use inferred chemical properties from the primary (metallicity and abundance) to examine UCD atmospheric and evolutionary
+models such as work done in Bowler et al. (2009); Mann
+et al. (2013); Line et al. (2015); Wang et al. (2022).
+These works have been able to point out incongruities,
+or, alternatively, consistencies, between observed data
+and spectral and evolutionary models so that we may
+understand and tweak our underlying theoretical physical assumptions accordingly. While spectral or evolutionary analysis on non-benchmark brown dwarfs can
+also shed light on model precision, it is much more challenging to pinpoint the cause of poor matches when
+there are no certain constraints. This remains the significant motivation for studying benchmark brown dwarfs.
+2.1. The Compositional Benchmark Sample
+Of the collection of co-moving benchmark brown
+dwarfs, the main employment of known empirical properties is done through posterior comparison to resulting
+model values. While this is a useful comparative tool, it
+can also leave us with more open questions when known
+and model values are not within statistical agreement.
+As discussed above, this has been done in Burningham
+et al. (2009) to comment on and test model reproducibility of known spectral features. More recently, it can
+be seen in the work of Line et al. (2015); Kitzmann
+et al. (2020); Calamari et al. (2022) which all utilized
+versions of retrieval methods (see Line et al. 2015; Burningham et al. 2017; Mollière et al. 2020, etc.) to analyze
+the observed spectra of Gl 570D and HD 3651B (Burgasser et al. 2006; Mugrauer et al. 2006), Epsilon Indi
+Bab (King et al. 2010) and Gl 229B (Nakajima et al.
+1995; Oppenheimer et al. 1995), respectively, and deter-
+
+4
+
+Calamari et al.
+
+mine the highest likelihood fundamental parameters (i.e.
+molecular abundances, Teff , log(g), [M/H], etc.). To varied statistical degrees, what was reported in these studies was an inconsistency between the retrieved metallicity and carbon-to-oxygen (C/O) ratio of the companion
+and that known for its stellar host.
+This application of benchmark data has proven to be a
+powerful tool in examining and challenging the assumptions we might have about a particular system. Specifically, in Calamari et al. (2022) the retrieved carbon
+and oxygen abundances in Gl 229B were compared to
+those reported for its primary, revealing that Gl 229B
+appeared to be comparatively oxygen depleted (≈ 3σ
+disagreement). While there are a few ways of interpreting this result - most notably that the nascent origins
+of these two companions are inherently different - Calamari et al. (2022) concluded that this discrepancy, in
+part, was suggestive of misunderstood cloud chemistry
+in the modelling and theoretical estimations. It is important to note that only carbon and oxygen abundances
+for Gl 229A were readily available for comparative use
+in this system. However, this alone provided insight and
+motivation to re-examine the ways in which we model
+brown dwarf atmospheres and account for clouds.
+To fully utilize companion benchmarks in our modeling requires systems in which a wider range of atomic
+abundances are readily available. To predict the condensate species and cloud particle density, we need a
+picture of the chemical landscape beyond just carbon
+and oxygen. Specifically, we want to know the abundances of the dominant reactive metal species (Mg, Si,
+Al, and Ca) to determine what kinds of clouds we would
+expect to see if the UCD companion did, in fact, contain
+the same elemental abundances as its stellar companion.
+
+While most co-moving brown dwarfs are found orbiting
+M-dwarf stars (Faherty et al. 2010; Deacon et al. 2014),
+it is notoriously difficult to calculate atomic abundances
+for stars of this spectral type due to substantial molecular absorption bands throughout their spectra. As a
+result, we turn to benchmark systems in which the primary star is of spectral type F, G or K in hopes of
+attaining such chemical information.
+While there have been several individual discoveries
+and compiled samples of benchmark brown dwarfs (e.g.
+Pinfield et al. 2006; Burningham et al. 2009; Bowler
+et al. 2009; Faherty et al. 2010; Deacon et al. 2014;
+Rothermich et al. in prep.), here we conduct a thorough
+literature search for all brown dwarfs co-moving with an
+F, G or K primary. While this criterion significantly
+limits the sample size, as more than half of all known
+co-moving brown dwarfs are companions to objects of
+spectral type M or later, we do this to prioritize the
+availability and accuracy of stellar atomic abundances.
+In Table 1, we list all known and newly discovered brown
+dwarfs co-moving with an F, G or K primary star, labeling this subset as the brown dwarf compositional benchmark sample. It is important to note that in classifying
+compositional benchmarks, attention has been taken to
+isolate secondaries that are members of unresolved binaries, as disentangling their combined light spectra is a
+nontrivial task and can complicate analysis. One example of this type of system would be Gl 417 BC which is a
+spectroscopically unresolved L4.5 + L6 brown dwarf binary comoving with the G2 dwarf, Gl 417, (Kirkpatrick
+et al. 2001; Dupuy et al. 2014). However, as there is
+an increased binary frequency among widely separated
+brown dwarfs to stellar-type primaries (Burgasser et al.
+2005a), we include these here for completeness.
+
+39.00019195
+46.827
+68.019917
+78.3208
+
+101.6121946
+102.339167
+128.132502
+128.963611
+155.5623583
+167.621714
+
+195.2084201
+196.420872
+200.1820776
+202.5102524
+
+HD 14647
+HD 16270
+HD 19467
+HIP 21152
+HD 33632 Aa
+HD 37216
+HD 253662
+AB Pic
+LSPM J0632+5053
+HD 46588
+HD 47197
+HD 65486
+eta Cnc
+HD 72946
+HD 89744
+CD-28 8692
+HD 106888
+BD+60 1417
+BD+42 2363
+GJ 499 AB
+HD 116012
+TYC 892-36-1
+BD+75 510
+HD 118865
+HD 125141
+HD 126053
+CD-45 9206
+
+2MASS J02233667+5240066
+
+2MASS J02355993-2331205
+
+HD 19467 B
+
+HIP 21152 B
+
+HD 33632 Ab
+
+2MASS J05394952+525352
+
+2MASS J06135342+1514062
+
+AB Pic B
+
+2MASS J06324849+5053351
+
+2MASS J06462756+7935045
+
+HD 47197 B
+
+2MASS J07580132-2538587
+
+eta Cnc B
+
+HD 72946 B
+
+2MASS J10221489+4114266
+
+2MASS J11102921-2925186
+
+2MASS J12173646+1427119
+
+WISE J124332.17+600126.6
+
+2MASS J13005061+4214473
+
+GJ 499 C
+
+2MASS J13204427+0409045
+
+ULAS J13300249+0914321
+
+2MASS J13324530+7459441
+
+HD 118865 B
+
+2MASS J14165987+5006258
+
+ULAS J142320.79+011638.2
+
+2MASS J14284235-4628393
+
+217.1761684
+
+215.8371027
+
+214.2474598
+
+204.9323213
+
+203.188635
+
+190.88386
+
+184.4015804
+
+119.5073205
+
+98.202075
+
+94.804162
+
+93.4725944
+
+84.9566683
+
+35.902796
+
+33.086156
+
+29.7959843
+
+HD 12051
+HD 13724
+
+25.071311
+
+HD 13724 B
+
+BD+01 299
+
+ULAS J014016.91+015054.7
+
+12.361505
+
+10.8025
+
+9.829614
+
+7.6042199
+
+4.8859931
+
+RA
+
+2MASS J01591078+3312313
+
+HD 4113
+HD 4747
+
+HD 3651 B
+
+HD 4747 B
+
+HD 3651
+
+2MASS J00302476+2244492
+
+HD 4113 C
+
+LP 192-58
+BD+21 55
+
+2MASS J00193275+4018576
+
+Known Systems
+
+Primary
+
+Object
+
+T4.5
+
+T8
+
+L4
+
+T5
+
+L2
+
+L2
+
+L5
+
+L4
+
+L1
+
+L8γ
+
+L1
+
+L2
+
+L0
+
+L5
+
+L3.5
+
+T4.5
+
+L4
+
+L9
+
+L1.5
+
+L1
+
+L0.5
+
+L5
+
+L9.5
+
+L/T
+
+T5.5
+
+L1
+
+L1.5
+
+T4
+
+L6
+
+T5
+
+L/T
+
+T9
+
+T7.5
+
+L0.5
+
+K7Vk
+
+G1.5V
+
+G5
+
+F7V
+
+K8
+
+K-type
+
+K0V
+
+K5+M4
+
+K6V
+
+K0
+
+F8
+
+K5V
+
+F7V
+
+G8V
+
+K3III
+
+K4Vk
+
+F5V
+
+F7V
+
+G2
+
+K1V
+
+G8IV
+
+G5V
+
+F8V
+
+F5V
+
+G3V
+
+K2.5Vk
+
+F5
+
+G3/5V
+
+G9V
+
+K5
+
+G8/K0V
+
+G5V+M1V
+
+K0.5V
+
+K2
+
+K7
+
+Primary
+
+Secondary
+
+L2
+
+SpT
+
+SpT
+
+Table 1 continued
+
+-46.4784943
+
+1.276492
+
+50.1080132
+
+1.0766982
+
+74.995628
+
+9.2422718
+
+4.1522243
+
+20.7779818
+
+42.246548
+
+60.023957
+
+14.4531479
+
+-29.4221669
+
+41.2457764
+
+6.62277
+
+20.449967
+
+-25.6508698
+
+43.759194
+
+79.5818179
+
+50.893106
+
+-58.055611
+
+15.234332
+
+52.8992533
+
+37.2808
+
+5.409944
+
+-13.762028
+
+-23.52224277
+
+52.668514
+
+-46.816377
+
+33.207192
+
+1.8484382
+
+-23.212463
+
+-37.9826306
+
+21.254559
+
+22.7461537
+
+40.3151441
+
+Dec
+
+0.8
+88
+2.2-3.5
+
+41.47 ± 0.05
+18.48 ± 0.01
+97.48 ± 0.83
+
+570
+377.3
+
+24.07 ± 0.02
+
+148
+
+60.80 ± 0.20
+
+152.8
+
+38.3
+
+35.40 ± 0.01
+
+17.44 ± 0.01
+
+260.4
+
+246.85 ± 2.80
+
+47.11 ± 0.06
+
+516
+516
+
+132.8
+
+44.15 ± 0.06
+19.65 ± 0.02
+
+37
+
+44.96 ± 0.03
+
+30.31 ± 0.046
+
+50.8
+38.1
+
+39.79 ± 0.07
+67.18 ± 0.57
+
+6.5
+
+79.2
+
+2460
+
+47.4
+
+82.58 ± 0.13
+18.21 ± 0.04
+
+25.87 ± 0.08
+
+5.5
+
+50.14 ± 0.03
+
+38.68 ± 0.11
+
+20.1
+
+86.46 ± 0.34
+
+11.95
+
+21.22 ± 0.02
+
+27
+
+47.7
+
+80.41 ± 0.46
+
+0.75
+
+0.24
+
+28.08 ± 0.04
+
+52.1
+
+24.77 ± 0.02
+43.48 ± 0.06
+
+26.39 ± 0.02
+
+31
+
+38.56 ± 0.03
+
+1.6
+
+0.61
+
+408
+
+0.535
+
+41.92 ± 0.09
+18.85 ± 0.01
+
+43.21 ± 0.05
+
+43
+
+11.14 ± 0.01
+
+32.03 ± 0.02
+
+58.5
+117.1
+
+55.21 ± 0.11
+37.91 ± 0.14
+
+(arcsec)
+
+Separation
+
+(pc)
+
+dP rimary
+
+Table 1. The Compositional Benchmark Sample
+
+9000
+
+2630
+
+...
+
+9200
+
+1364
+
+...
+
+9708
+
+9708
+
+5640
+
+1662
+
+2170
+
+2026
+
+63
+
+10
+
+154
+
+1630
+
+43
+
+1420
+
+4499
+
+250-270
+
+> 1252
+
+753
+
+20
+
+17.5
+
+51
+
+250
+
+3300
+
+26.3
+
+1300
+
+35-45
+
+10
+
+22
+
+480
+
+3970
+
+3990
+
+(AU)
+
+Proj. Sep
+
+1-5
+
+2.3-14.4
+
+8.5-11
+
+1.5-4.9
+
+0.2-1.4
+
+0.2-1.5
+
+12-14
+
+3-5
+
+0.3-10
+
+0.01-0.15
+
+0.3-2.5
+
+9.5-13.5
+
+1.5-3
+
+1-2
+
+15000
+
+0.3-2.8
+
+0.26-0.79
+
+1.3-4.3
+
+0.2-10
+
+0.03
+
+< 10
+
+1.1-9.3
+
+1.2-4.5
+
+0.65-0.85
+
+4-10
+
+¡1
+
+0.5-2.4
+
+0.05-1.5
+
+2.2-10.2
+
+6.5-13.5
+
+0.9-3.7
+
+3-6
+
+0.7-4.7
+
+0.5-10
+
+0.3-10
+
+(Gyr)
+
+Age
+
+1, 2
+
+1, 2
+
+1, 7
+
+1, 33
+
+1, 34
+
+1, 2
+
+5
+
+1, 4
+
+1, 5
+
+1, 5
+
+1, 2
+
+11
+
+1, 4
+
+1, 25
+
+1, 2, 23
+
+1, 28
+
+1, 17
+
+1, 2
+
+1, 15
+
+1, 2
+
+2
+
+1, 16, 23
+
+1, 2
+
+1, 2
+
+19
+
+1, 29
+
+13
+
+1, 3
+
+2
+
+26
+
+1, 2
+
+3, 12
+
+18
+
+27
+
+1, 2, 8, 9, 23
+
+Ref
+
+5
+
+226.2388579
+
+331.0767776
+341.576865
+
+BD+06 2986
+* eta CrB
+* 47 Oph
+HD 164507
+HR 7672
+HD 203030
+V* HN Peg
+ϵ Indi
+BD+32 4510
+
+ULAS J150457.65+053800.8
+
+2MASS J15232263+3014562
+
+2MASS J17262235-0502110
+
+2MASS J18005854+1505198
+
+HR 7672 B
+
+HD 203030 B
+
+2MASS J21442847+1446077
+
+ϵ Indi Bab
+
+278.03311
+
+HD 51400
+PM J08515-6029
+HD 117987
+HD 170573
+
+CatWISE J065752.45+163350.2
+
+CatWISE J085131.24-603056.2
+
+CatWISE J133427.70-273053.1
+
+HD 8291
+Gl 337
+Gl 417
+
+HD 8291 B
+
+Gl 337 CD
+
+Gl 417 BC
+
+168.1055653
+
+138.0584919
+
+20.5708829
+
+6.2669728
+
+132.8801846
+
+104.46857
+
+89.787502
+
+35.8028953
+
+14.9956706
+
+3.522572
+
+47.9877566
+
+-54.162028
+
+-27.514766
+
+-60.5156128
+
+16.563966
+
+-38.7055027
+
+-6.371848
+
+-24.0672083
+
+33.325119
+
+-56.793953
+
+14.7683382
+
+26.22948
+
+17.070278
+
+15.08842874
+
+-5.0364
+
+30.2481943
+
+5.632459
+
+-21.3712191
+
+23.911611
+
+Dec
+
+L4.5+L6
+
+L8.5+L7.5
+
+L1+T3
+
+L4+L4
+
+T7
+
+L0
+
+L3
+
+L6
+
+L4
+
+L9
+
+L8
+
+L1.5
+
+T1.5+T6
+
+T2.5
+
+L7.5
+
+L4
+
+L1
+
+L5.5
+
+L8
+
+T6
+
+T7
+
+G2
+
+G8V+K1V
+
+G5V
+
+F8
+
+K4.5Vk
+
+K3V
+
+K7
+
+G5
+
+G0V
+
+K7
+
+K0
+
+K2*
+
+K5V
+
+G0V+
+
+K0V
+
+G0V
+
+G5IV
+
+F3V*
+
+G2V+G2V
+
+K8V
+
+K4V
+
+G2V
+
+Primary
+
+Secondary
+L4+L4
+
+SpT
+
+SpT
+
+42.9
+
+18.13 ± 0.02
+
+795
+
+487
+
+14
+
+1136
+
+43
+90
+
+619.3
+
+19.12 ± 0.01
+
+22.65 ± 0.02
+
+50
+
+36.95 ± 0.46
+
+20.35 ± 0.14
+
+95.3
+
+30.93 ± 0.01
+
+210
+
+64
+
+37.08 ± 0.78
+
+44.9
+
+54.5
+
+60.65 ± 1.30
+
+50.38 ± 0.35
+
+63
+
+67.13 ± 0.08
+
+54.01 ± 0.40
+
+102
+
+67.60 ± 0.08
+
+2000
+
+881
+
+2570
+
+8800
+
+11843
+
+1772
+
+2948
+
+2254
+
+3259
+
+4200
+
+6924
+
+1040
+
+11
+
+39.29 ± 0.09
+
+16
+
+0.79
+
+17.77 ± 0.01
+
+64.68 ± 3.23
+
+25.5
+
+45.44 ± 0.07
+
+1890
+
+1459
+
+294.1
+
+32.27 ± 0.16
+
+3635
+
+1230
+
+1525
+
+46.5
+
+(AU)
+
+Proj. Sep
+
+3.64 ± 0.003
+
+63.8
+195.3
+
+261.7
+
+5.88 ± 0.002
+17.86 ± 0.25
+
+2.64
+
+19.02 ± 0.02
+
+(arcsec)
+
+(pc)
+
+Separation
+
+18.20 ± 0.01
+
+dP rimary
+
+0.08-0.3
+
+0.6-3.4
+
+0.5-10
+
+<1
+
+9-13.5
+
+...
+
+<1
+
+...
+
+<1
+
+...
+
+...
+
+0.1-10
+
+0.8-2.0
+
+0.1-0.5
+
+0.13-0.4
+
+1-3
+
+3-4
+
+1.6-1.9
+
+3-5
+
+> 1.6
+
+2-10
+
+0.4-0.9
+
+(Gyr)
+
+Age
+
+References— 1.Gaia Collaboration et al. (2021), 2. Deacon et al. (2014), 3. Burningham et al. (2018), 4. Marocco et al. (2017), 5. Gomes et al.
+(2013), 6. Pinfield et al. (2006), 7. Lodieu et al. (2014), 8. Luhman et al. (2007), 9. Mugrauer et al. (2006), 10. Burgasser et al. (2000), 11.
+Faherty et al. (2022). 12. Skrzypek et al. (2016), 13. Crepp et al. (2012), 14. Scholz et al. (2003), 15. Metchev & Hillenbrand (2004), 16. Chauvin
+et al. (2005), 17. Zhang et al. (2010), 18. Crepp et al. (2016), 19. Currie et al. (2020), 20. Dupuy et al. (2009), 21. Potter et al. (2002), 22. Liu
+et al. (2002), 23. Faherty et al. (2010), 24. Rothermich et al. (in prep.), 25. Marocco et al. (2020), 26. Rickman et al. (2020), 27. Cheetham
+et al. (2018), 28. Maire et al. (2020), 29. Kuzuhara et al. (2022), 30. Kirkpatrick et al. (2000), 31. Wilson et al. (2001), 32. Reid et al. (2006),
+33. Pinfield et al. (2012), 34. Chiu et al. (2006)
+
+HD 2057
+
+2MASS J00250365+4759191
+
+Known Unresolved Binaries
+
+CatWISE J183207.94-540943.3
+
+203.61543
+
+HD 40781
+
+CatWISE J055909.00-384219.8
+
+45.0238923
+
+HIP 4417
+BPS CS 22963-0014
+
+CatWISE J005635.48-240401.9
+
+14.1478506
+
+326.1198745
+
+319.74572
+
+301.025833
+
+270.2436883
+
+261.59315
+
+230.8449168
+
+CatWISE J030005.73-062218.6
+
+Newly Discovered Systems
+
+2MASS J22461844+3319304
+
+224.3175381
+
+GJ 570
+
+GJ 570 D
+
+222.566667
+
+HD 130948
+
+HD 130948 BC
+
+RA
+
+Primary
+
+Object
+
+Table 1 (continued)
+
+1, 30
+
+1, 31
+
+1, 2
+
+32
+
+1, 24
+
+1, 24
+
+1, 24
+
+1, 24
+
+1, 24
+
+1, 24
+
+1, 24
+
+2
+
+1, 14, 23
+
+1, 8, 23
+
+1, 2, 6, 23
+
+1, 22
+
+1, 25
+
+2
+
+6
+
+1, 2
+
+1, 10, 23
+
+20, 21
+
+Ref
+
+6
+Calamari et al.
+
+7
+3. THE ROLE OF L-TYPE DWARFS IN
+
+BENCHMARKING
+At the ultracool end of the spectral sequence, the L,
+T and Y dwarfs exhibit spectra filled with large molecular absorption bands and atmospheres cool enough to
+form clouds. Of the 57 systems in the compositional
+benchmark sample listed in Table 1, ∼ 75% are systems in which the UCD companion is an L-type dwarf,
+a spectral classification bounded by 1300 < Teff < 2200
+K. This statistic is likely due to an observational bias as
+L dwarfs in the local region will be brighter, and therefore easier to identify, than T or Y dwarfs. However,
+this bias works in our favor in regard to calibrating and
+tuning atmospheric modelling of brown dwarfs due to
+the particularly cloudy photospheres of L dwarfs (Burningham et al. 2017; Suárez & Metchev 2022; Vos et al.
+2023).
+Calamari et al. (2022) showed that the population of
+brown dwarfs modelled with retrievals have an anomalously high median C/O ratio (∼ 0.79) which is shown to
+be inconsistent with the solar neighborhood, where the
+median C/O ratio for local F, G and K-type dwarfs is ∼
+0.47 (Brewer et al. 2016). While we could consider that
+this is a real attribute of this sample of brown dwarfs,
+uniformly oxygen-depleted atmospheres suggests a systematic modelling error in the way clouds are accounted
+for, as oxygen-rich condensates are known to play a major role in atmospheres < 2200 K. Within the substellar
+population, the most abundant object choices for evaluating the influence of clouds are L and T dwarfs. T
+dwarfs are the more simplistic objects to approach given
+the relative lack of silicate clouds in the photosphere
+and dominance of methane gas. However, for the examination of oxygen sequestration and condensate species
+formation, it is useful to examine the more complex photospheres of L dwarfs.
+A notable feature of UCD atmospheres is condensate
+formation, not only theorized to exist (e.g. Lunine et al.
+1986; Tsuji et al. 1996; Marley et al. 1999; Ackerman
+& Marley 2001; Lodders 2002, 2004; Kirkpatrick 2005)
+but also evidenced in observable mid-infrared spectra
+(Cushing et al. 2006; Suárez & Metchev 2022). As described in Kirkpatrick (2005), early L dwarfs near the
+M/L transition see the spectral line disappearance of
+TiO and VO as those molecules are sequestered into
+oxygen-bearing condensates (e.g., CaTiO3 , Ca4 Ti3 O10 ,
+Ca3 Ti2 O7 , Ti2 O3 , Ti3 O5 , Ti4 O7 ). Related to titanium
+condensate chemistry are aluminum and calcium, which
+form condensates (i.e. Al2 O3 , CaAl12 O19 , CaAl4 O7 ,
+Ca2 Al2 SiO7 ) at slightly higher temperatures than titanium, but similarly impact the availability of oxygen
+
+(Burrows & Sharp 1999; Allard et al. 2001; Lodders
+2002; Lodders & Fegley 2002; Wakeford et al. 2017).
+A similar phenomenon occurs with iron, magnesium
+and silicon at the transition into the mid-L (L4-L6)
+regime. The FeH and CrH absorption features that
+shape early- to mid-L spectra begin to weaken with the
+appearance of iron and magnesium-silicate clouds – most
+notably, forsterite (Mg2 SiO4 ) and enstatite (MgSiO3 ),
+the Mg-rich endmembers of olivine and pyroxene, respectively (Burrows & Sharp 1999; Lodders & Fegley
+2002, 2006a; Lodders 2010; Visscher et al. 2010a). Midinfrared observational evidence of this silicate cloud feature is catalogued in Suárez & Metchev (2022), which
+measured the strength of silicate absorption at 8-11 µm
+in 69 L dwarfs across spectral type L0-L8. They found
+evidence for silicate clouds across the L spectral sequence while also noting that this feature disappears
+upon entering the T spectral type (around T2). Despite theoretical predictions of photospheric alkali metal
+(KCl, Na2 S) and sulfide (MnS, ZnS) clouds in T dwarfs
+(e.g., Morley et al. 2012), they generally exhibit cloudless photospheres with the potential for the same silicate
+clouds to be forming in deeper, unobservable parts of the
+atmosphere (see Kirkpatrick 2005; Line et al. 2015, 2017;
+Calamari et al. 2022).
+Accordingly, if we want to understand and accurately
+model the chemistry of UCDs, we must first understand
+the thermochemical processes behind condensate (i.e.,
+cloud) formation. In order to check these thermochemical cloud predictions, a useful starting point is studying
+L dwarf spectra where we can test theory against observation, making L dwarf chemical benchmarks a prime
+target of study.
+4. SAMPLE SELECTION
+
+In exploring well-characterized systems, we began by
+cross-matching our compositional benchmark sample
+with published elemental abundance studies for main
+sequence stars (e.g. Adibekyan et al. 2012; Brewer et al.
+2016; Delgado Mena et al. 2021) in search of a host companion with well characterized chemistry. We prioritized
+literature spectroscopic chemical abundance studies of
+main sequence stars that had a uniform observational
+and/or reduction set-up to minimize systematics which
+could contaminate the analysis. We found that Brewer
+et al. (2016) and Rice & Brewer (2020) were inclusive of
+our sample and produced robust measurements for temperature, gravity, metallicity and abundance over a large
+sample (> 2,000) of main sequence stars. Both works
+utilized high resolution (R∼ 70,000), high signal-to-noise
+(S/N ≥ 200) HIRES spectra from the Keck I telescope.
+In Brewer et al. (2016), one-dimensional (1D) local ther-
+
+8
+
+Calamari et al.
+
+modyamic equilibrium (LTE) models were iteratively fit
+to observed spectra using the procedure described in
+Brewer et al. (2015). Rice & Brewer (2020) added to
+this work by using The Cannon, a machine learning
+technique (Ness et al. 2015; Casey et al. 2016), to build
+a well-characterized model trained on the data set from
+Brewer et al. (2016) that was shown to efficiently obtain
+high-precision stellar parameters with improved speed
+and accuracy. Both of these studies combined provide a
+uniform and reliable catalogue of stellar parameters and
+abundances from which we base our study.
+In Table 2, we outline the compositional benchmarks
+whose primaries have been thoroughly studied in either
+Brewer et al. (2016) or Rice & Brewer (2020), a total
+of 12 stars. We use the procedure outlined in Brewer &
+Fischer (2016) to convert from reported [X/H], the log10
+of the solar relative number abundance of an element
+with respect to hydrogen, to abundance ratios for a given
+two elements:
+X1 /X2 = 10([X1 /H]−(X1 /H)⊙ )−([X2 /H]−(X2 /H)⊙ )
+
+Table 2. Abundance Ratios of Selected Compositional Benchmark Primaries
+Name
+
+C/O
+
+Mg/Si
+
+Ca/Al
+
+Ref
+
+HD 12051
+HD 203030
+HD 46588
+HD 126053
+HD 19467
+HD 37216
+HD 164507
+HD 3651
+HD 4747
+HD 33632
+HD 130948
+HR 7672
+
+0.513
+0.468
+0.447
+0.426
+0.363
+0.479
+0.380
+0.501
+0.426
+0.398
+0.490
+0.549
+
+1.030
+0.939
+0.984
+1.030
+1.129
+0.918
+1.104
+1.030
+1.054
+1.079
+0.984
+1.054
+
+0.668
+1.011
+1.083
+0.653
+0.543
+0.822
+0.785
+0.623
+0.803
+0.803
+1.131
+0.767
+
+1
+1
+1
+1
+1
+2
+2
+2
+1
+2
+1
+1
+
+References—1. Brewer et al. (2016) 2. Rice &
+Brewer (2020)
+
+(1)
+
+We do this for [C/H], [O/H], [Mg/H], [Si/H], [Ca/H] and
+[Al/H] to determine C/O, Mg/Si and Ca/Al abundance
+ratios. Additionally, we examine these elemental abundances along with [Ti/H] and [V/H] as required inputs
+of the thermochemical equlibrium procedures detailed
+in section 6. We use the solar elemental abundances
+published in Lodders (2021).
+While we highlight this intersection of known compositional benchmarks with elemental abundances from
+Brewer et al. (2016) and Rice & Brewer (2020) (12
+stars), we use the data set from Brewer et al. (2016)
+with a cutoff for stars ≤ 100 pc (746 stars) as a guide
+for the kind of chemical distributions we might expect to
+find across the solar neighborhood. In Figure 1, we show
+abundance ratios for C/O, Mg/Si and Ca/Al for the
+compositional benchmark subset and the Brewer et al.
+(2016) solar neighborhood sample plotted against each
+other as well as overall metallicity, traced by [Fe/H], to
+outline the range of local chemical abundances on which
+we focus our discussion.
+
+5. REVIEW OF OBSERVATIONAL BROWN
+
+DWARF SPECTRAL SIGNATURES
+In this section, we review the spectral absorption features for brown dwarfs that have served as observational
+evidence for the predicted thermochemistry in these atmospheres. These features establish the available data
+that can be translated into fundamental parameter calculations such as C/O ratio and metallicity in retrieval
+studies for these objects.
+
+5.1. Major Absorbing Elements in Ultracool Dwarf
+Atmospheres
+As established in the foundational works of Tsuji
+(1964); Lunine et al. (1986); Burrows et al. (1997);
+Allard et al. (1997); Marley et al. (1999); Burrows &
+Sharp (1999); Lodders (1999, 2002); Lodders & Fegley
+(2002); Geballe et al. (2002); Lodders & Fegley (2006b);
+Kirkpatrick (2005); Lodders (2010) and Visscher et al.
+(2010a), the atmospheres of UCDs, and their subsequent spectra, are dominated by C, N, O, Ti, V, Fe,
+Cr and neutral alkali element chemistry. At temperatures starting near the M/L spectral transition and
+cooler (≤ 2200 K), we see atomic and neutral atom absorption shift toward broadband molecular absorption
+features due to H2 O, CO, CO2 , CH4 , NH3 , FeH, TiO,
+VO, CrH, H2 S, HCN throughout the optical and infrared
+(see: Burgasser et al. 2002; Geballe et al. 2002; Marley
+et al. 2002; Kirkpatrick 2005; Cushing et al. 2006; Faherty et al. 2014; Helling & Casewell 2014). Retrieval
+models attempt to constrain the abundances of these
+absorbers across spectral type – for L dwarfs mainly
+H2 O, CO, CO2 , CH4 , FeH, VO, TiO, CrH, Na, K; for T
+dwarfs H2 O, CO, CH4 , CO2 , NH3 , Na, K; for Y dwarfs
+H2 O, CO, CO2 , CH4 , NH3 , PH3 . To date, several retrieval studies have been able to constrain abundances
+of major absorbers (i.e. H2 O, CO, CH4 , NH3 , Na, K)
+in both L, T and early Y dwarfs (ex: Line et al. 2017;
+Zalesky et al. 2019a,b; Burningham et al. 2021; Zalesky
+et al. 2022; Calamari et al. 2022) with some studies on
+L dwarfs having shown abundance constraints on mi-
+
+9
+
+Figure 1. Highlighting the abundance ratios of the compositional benchmarks found in the Brewer et al. (2016); Rice & Brewer
+(2020) stellar abundances catalogues. Blue points represent the compositional benchmarks laid out in Table 1 while the yellow
+star indicates solar abundance ratios. The grey points show the chemical variance in solar neighborhood FGK stars from Brewer
+et al. (2016).
+
+nor metal hydrides and oxides (FeH, VO, TiO) as well
+(Burningham et al. 2017, 2021; Vos et al. 2023).
+In this subsection, we provide a brief overview on the
+dominant thermochemistry in the L, T and Y temperature regimes marked by the most abundant volatile elements (H, C, N, O), as these resulting species drive the
+C/O ratio and metallicity solutions in current retrieval
+modelling. We focus our discussion on thermochemical equilibrium assumptions for well-mixed, convective
+atmospheres as a necessary simplification in our modelling. For a more detailed discussion, see Lodders &
+Fegley (2002).
+Carbon and Oxygen. The most identifiable features in
+UCD spectra often result from carbon and oxygen chemistry in the form of H2 O, CH4 , CO and CO2 . In warmer,
+less dense atmospheres (i.e., L dwarf atmospheres) we
+expect to see more carbon and oxygen in CO and CO2
+whereas cooler, denser atmospheres (i.e., T or Y dwarf
+atmospheres) would show more CH4 and H2 O. We can
+consider CO2 to play a lesser role under thermochemical
+equilibrium assumptions as it is expected to be observable at much lower pressures (log P (bar) < -8) than
+the photospheric pressures we probe (1 < log P (bar) <
+10). For the remaining three major absorbers, they are
+governed by the net thermochemical reaction:
+CO + 3H2 ⇌ CH4 + H2 O
+
+(2)
+
+It is important to note that even in a CO-dominated atmosphere, the abundances of CH4 and H2 O do not drop
+to zero and vice versa. Lodders & Fegley (2002) also
+discuss the implication that overall metallicity ([Fe/H])
+has on the CH4 = CO boundary (i.e., the threshold in
+P − T space between a CO- or CH4 -dominated atmosphere). As metallicity decreases, the CH4 = CO boundary shifts to higher temperatures, whereas as metallicity increases the CH4 = CO boundary shifts to lower
+temperatures. Additionally, while CO2 is not considered a major C-bearing gas in these atmospheres, it is
+moderately abundant (-12 < log XCO2 < -6) in a COdominated atmosphere. Observational evidence for this
+species exists in hotter L dwarf atmospheres but subsequent retrieval modelling attempts failed to constrain
+its relatively low abundance (e.g. Line et al. 2015; Gonzales et al. 2020) and, as such, is not considered a major
+contributor in determining C/O ratios for brown dwarfs.
+While we focus our analysis in section 7 on thermochemical equilibrium assumptions, we do have observational evidence of chemical disequilibrium for the CO to
+CH4 conversion (i.e. Noll et al. 1997; Oppenheimer et al.
+1998; Miles et al. 2020) in brown dwarf atmospheres.
+This results in higher observed abundances of CO than
+predicted by thermochemical equilibrium due to rapid
+vertical mixing from the deeper, hotter atmosphere at
+
+10
+
+Calamari et al.
+
+rates faster than the chemical timescale conversion to
+CH4 (Prinn & Barshay 1977; Fegley & Lodders 1996;
+Lodders & Fegley 2002; Visscher et al. 2006; Visscher
+& Moses 2011). While this is a real, observed phenonmenon, we focus here on thermochemical equilibria for
+well-mixed atmospheres.
+For the CO to H2 O conversion, even in the regime
+where CO is the major C-bearing gas, half of all oxygen
+can still be in H2 O as oxygen is nearly twice as abundant as carbon. It is important to note, as discussed for
+a solar composition gas in Lodders & Fegley (2002), that
+the distribution of oxygen atoms between H2 O and CO
+in a UCD atmosphere is going to be affected by the production of oxygen-rich clouds. We discuss theorectical
+implications of this further in subsection 5.2.
+Under equilibrium conditions for pressure and temperature expected in UCD atmospheres (-4 < log P (bar)
+< 3; 250 < T (K) < 2500), H2 O, CO, CH4 and CO2
+will be the most abundant carbon- and oxygen-bearing
+species. Several other species exist within either CH4 or CO-dominated atmospheres and may play key roles
+in H-C-N-O reaction kinetics (i.e. CH3 , C2 H6 , CH2 O,
+CH3 OH) but their relative abundances and strength of
+their absorption lines are too weak to consider and have
+never been recovered in a spectral analysis.
+Nitrogen. The other major contributor shaping UCD
+spectra comes from the distribution of nitrogen in NH3 .
+Similar to the carbon and oxygen chemistry above, nitrogen chemistry in these atmospheres is governed by
+the net thermochemical reaction:
+0.5N2 + 1.5H2 ⇌ NH3
+
+(3)
+
+In cooler, denser atmospheres, NH3 gas dominates while
+N2 gas dominates in warmer, less dense atmospheres.
+Similar to the CH4 =CO boundary, the overall metallicity impacts the boundary temperature. As metallicity
+decreases, the NH3 = N2 boundary shifts to higher temperatures whereas as metallicity increases the NH3 =
+N2 boundary shifts to lower temperatures. As discussed
+for the carbon and oxygen chemistry, an N2 dominated
+atmosphere still has a nonzero abundance of NH3 . It is
+relevant to note here that any object showing NH3 absorption in their spectrum is expected to have CH4 as
+their major carbon-bearing species (Burrows et al. 2003;
+Canty et al. 2015; Line et al. 2017).
+While condensation of N-bearing species into NH3
+and/or NH4 SH is possible in the coolest atmospheres
+(e.g., Jupiter and Saturn; Lewis 1969; Carlson et al.
+1987; Lodders & Fegley 2006a), these types of condensate clouds are not expected in the warmer atmospheres
+of L and T dwarfs and do not play a role in subsequent
+modelling.
+
+As with the carbon chemistry, other minor N-bearing
+condensates are predicted to exist within either N2 - or
+NH3 -dominated atmospheres (i.e., CH3 NH2 , HCN). As
+N2 doesn’t have absorption features in the near-infrared,
+its abundance cannot be constrained by observational
+data and NH3 then remains the only major N-bearing
+species able to be constrained through retrieval modelling. As a result, NH3 is the only N-bearing species to
+contribute to metallicity calculations. This hinders our
+ability to quantify the total nitrogen budget in a given
+atmosphere.
+5.2. Major Refractory Condensates
+Beyond gaseous molecular absorption bands that
+shape brown dwarf spectra, we have theoretical and
+observational evidence of condensate absorption as
+mentioned in previous sections (see section 3, subsection 5.1). Thermochemically-derived condensation
+curves of many refractory mineral condensates overlap
+with the pressure and temperature profiles of UCDs, including CaTiO3 , Al2 O3 , Mg2 SiO4 , MgSiO3 , SiO2 , Fe
+metal, Na2 S, Li2 S, LiF, KCl, and ZnS (Marley et al.
+1999; Chabrier et al. 2000; Ackerman & Marley 2001;
+Lodders 1999; Marley et al. 2002; Lodders 2002; Lodders & Fegley 2002, 2006b; Visscher et al. 2006, 2010a;
+Morley et al. 2012; Wakeford et al. 2017).
+While the salt and sulfide clouds are expected in the
+observable photospheres of cooler T dwarfs, we have yet
+to find strong spectral evidence of these clouds using
+retrieval analysis. This could be due to a variety of reasons, including but not limited to clouds sinking below
+the photosphere in T dwarfs (e.g., Marley 1997; Marley
+et al. 2013; Line et al. 2015; Zalesky et al. 2022; Calamari
+et al. 2022) or weak or nonexistent spectral absorption
+features in the near infrared despite observed variance in
+infrared T dwarf colors (Morley et al. 2012). In warmer
+objects, or in deeper, hotter layers in T dwarfs, we find
+the mineral oxide and atomic iron condensates. These
+condensates will form the most substantial cloud layers in UCD atmospheres due largely to the high relative
+abundance of magnesium, iron and silicon.
+Due to the relatively high condensation temperature
+of Fe metal, nearly all of this elemental reservoir is condensing into a cloud layer below the photosphere in L
+dwarfs. This limits Fe abundance above this cloud layer
+and prohibits it from being a major gaseous absorber
+(as FeH, FeOH, Fe(OH)2 , FeS, etc.; Allard et al. 1997;
+Burgasser et al. 2002; Burrows & Sharp 1999; Visscher
+& Fegley 2005; Lodders & Fegley 2006b; Visscher et al.
+2010a) or a major oxygen sink (as condensed FeSiO3 or
+Fe2 SiO4 , iron endmembers of the pyroxene and olivine
+mineral groups, respectively; Visscher et al. 2010a).
+
+11
+Moreover, the hydrogen-rich atmospheres of UCDs are
+expected to be too reducing (i.e., the oxygen fugacity
+is too low) to allow for any appreciable formation of Fe
+oxides or Fe silicates under equilibrium conditions.
+Prior to the condensation points of forsterite
+(Mg2 SiO4 ) and enstatite (MgSiO3 ), the magnesium endmembers of the pyroxene and olivine mineral groups,
+corrundum (Al2 O3 ) and perovskite (CaTiO3 ) will condense. This will lower the available oxygen inventory
+above these clouds but as the abundances of calcium,
+aluminum and titanium are roughly two to three orders
+of magnitude less abundant than oxygen, the impact
+on the oxygen inventory is minimal. This is true also
+for the calcium silicate species anorthite (CaAl2 Si2 O8 )
+and diopside (CaMgSi2 O6 ) that are condensing in P −T
+space nearer to forsterite and enstatite but are still limited by the total calcium and aluminum abundance, minimally contributing to the depletion of atmospheric oxygen. So, we are effectively left with condensates that are
+significant sources of oxygen sinks in UCD atmospheres:
+forsterite, enstatite and quartz. At present, we have
+mid-infrared observational evidence of silicate condensate (Mg2 SiO4 , MgSiO3 and SiO2 ) absorption (Cushing
+et al. 2006; Burningham et al. 2021; Suárez & Metchev
+2022; Grant et al. 2023), however, deciphering the exact
+species responsible remains a challenge.
+In the following sections, we focus on the totality of
+these oxygen-rich condensate species (Mg2 SiO4 , MgSiO3
+and SiO2 , Al2 O3 , CaTiO3 , CaAl2 Si2 O8 , CaMgSi2 O6 )
+not only because their existence is most feasibly modeled
+(e.g. Burningham et al. 2021; Vos et al. 2023) but because they directly tie in to the determination of oxygen
+abundance in UCD atmospheres. As oxygen abundance
+can be a potential formation and evolution tracer (see
+Öberg et al. 2011; Madhusudhan 2012), it is essential
+to understand the impact condensate formation has on
+oxygen sequestration and how we can most accurately
+account for this in our modelling.
+6. THEORETICAL FRAMEWORK FOR
+THERMOCHEMICAL ANALYSIS IN BROWN
+DWARFS
+
+One major assumption in the framework of current
+UCD atmospheric modelling is the use of solar abundance ratios as the standard for understanding the
+chemistry of these atmospheres beyond spectral line absorbers. These solar abundance ratios are used not only
+to disentangle the effects of condensate formation but
+also as population calibrators to help us ground the fundamental parameters of nearby brown dwarfs. However,
+we’ve already seen from Brewer et al. (2016), as illustrated in Figure 1, that the solar C/O ratio lies at the
+
+higher end of the population of F, G and K type stars in
+the local solar neighborhood. This might suggest that
+using the solar C/O ratio as a chemical marker for the
+local brown dwarf population is an overestimation. As
+shown in Calamari et al. (2022), > 80% of the current
+population of retrieved brown dwarfs has a C/O ratio
+greater than solar (∼ 0.55 from Lodders (2021)) with >
+40% being greater than 0.8, a category of carbon-rich
+stars thought to be less than ∼ 1% of the local solar
+neighborhood (Brewer & Fischer 2016).
+While abundance ratios are a useful trend guide, if
+we want to understand the chemical makeup of UCD
+atmospheres it is more informative to examine actual
+elemental abundances (the occurrence of a given element relative to all other elements). We again point
+back to Calamari et al. (2022), where oxygen, specifically, appeared to be depleted in Gl 229B as compared
+to Gl 229A. While still an open question, this pinpoints
+what types of atmospheric, or even formation, dynamics could be causing such an outcome. If we want to
+explore this open question regarding oxygen in brown
+dwarfs, we turn not only to abundance ratios but individual element abundances. We know that the chemical
+makeup of the solar neighborhood does vary – in addition to using broad metrics like C/O ratio and metallicity ([Fe/H]), we want to know how specific element
+abundance may change and how that can impact subsequent cloud formation. Specifically, we look at species
+that act as potential oxygen sinks in UCD atmospheres
+(see subsection 5.2).
+6.1. Stellar Abundances as a Tool for Understanding
+Companion Atmospheres
+By focusing on well-studied primary stars, we can examine the total chemical makeup of a given system by
+using observationally measured abundances of certain
+elements. Assuming co-evality, we can use the stellar
+abundances of both volatile and refractory elements to
+examine how oxygen is theoretically being sequestered
+into refractory condensates in a companion UCD atmosphere. This methodology works uniquely for compositional benchmark systems by utilizing known host
+star element abundances and assuming a similar chemical makeup for its companion. This assumption is
+strongly supported by the observation in our own solar system that element abundances in the solar photosphere (with the exception of H and He) closely match
+the element abundances directly measured in the most
+primitive chondritic meteorites, widely thought to be the
+building blocks of the planets in our solar system (Lodders 2021). While this introduces a new assumption, we
+use this method in order to revisit the calculation done
+
+12
+
+Calamari et al.
+
+Figure 2. Oxygen sink fraction (Osink ) as function of bulk oxygen abundance (left), bulk silicon abundance (middle) and
+oxygen removed per silicon (right). Circles represent the solar neighborhood sample from Brewer et al. (2016) colored by their
+Mg/Si ratio. White crosses indicate the subset of compositional benchmarks and the yellow star represents the Sun. The grey
+dashed line shows the median oxygen sink fraction for the total solar neighborhood population with the shaded region bounding
+the first and third quartiles.
+
+in Burrows & Sharp (1999) where they employed solar
+abundances to predict that approximately 3.28 oxygen
+per silicon atom would end up in clouds (accounting for
+∼ 14% of bulk oxygen). We address implications and
+evaluations of our assumption in section 8.
+In order to constrain the amount of total oxygen that
+would sink into clouds for each benchmark system, we
+use the published abundances from Brewer et al. (2016);
+Rice & Brewer (2020) to stoichiometrically calculate
+how much oxygen will bond with the refractory elements
+Mg, Si, Ca, Al, Ti, and V. Under thermodynamic equilibrium conditions, in cooler atmospheres, O-bearing
+condensates form at the transition from the deep interior
+to cooler pressure layers near the photosphere. In these
+calculations, we assume that the total bulk abundance
+of each of these refractory elements is bonding with oxygen, forming MgO, SiO2 , CaO, Al2 O3 , TiO2 , VO. Subsequent refractory condensates (see subsection 5.2) can
+be constructed from combinations of these metal oxides,
+making the quantitative oxygen sink path-independent
+– i.e. the resulting phase composition(s) of the clouds
+are irrelevant. For example, enstatite and forsterite can
+be made by combining metal oxide building blocks via
+net thermochemical reactions:
+MgO + SiO2 ⇌ MgSiO3
+
+(4)
+
+2MgO + SiO2 ⇌ Mg2 SiO4
+
+(5)
+
+wherein the total amount of oxygen that may be sequestered into Mg-silicates is determined by the available abundances of Mg and Si, and not upon the relative proportions of particular silicate phases. For a
+
+more in-depth discussion of how these various gaseous
+oxides form mineral condensates, see Lodders (1999);
+Ackerman & Marley (2001); Allard et al. (2001); Lodders (2002, 2010); Visscher et al. (2010a); Wakeford et al.
+(2017).
+If we consider these types of chemical pathways for
+both major (Mg, Si) and minor (Ca, Al, Ti, V) refractory elements, we can determine a maximum oxygen
+sink fraction (the percent fraction of oxygen in condensate clouds) based upon oxidation stoichiometry (e.g.,
+see Visscher & Fegley 2005):
+ΣOcloud = 2ΣSi+ΣMg+ΣCa+1.5ΣAl+2ΣTi+ΣV (6)
+Osink =
+
+ΣOcloud
+ΣO
+
+(7)
+
+where ΣOcloud is the total amount of oxygen taken into
+metal oxides (and thus condensate clouds), ΣO is the
+total amount of oxygen, and Osink is the fraction of total oxygen in clouds in a given atmosphere. We note
+that though titanium and vanadium are strong gaseous
+absorbers, they are typically present in trace (∼ 1%)
+amounts in the most abundant mineral condensates.
+However, we include their abundances for completeness
+in our calculation.
+The advantage of this stoichiometric approach is that
+the total oxygen removal is limited only by the abundances of the major refractory elements and does not
+require prior knowledge of the distribution of elements
+into specific condensate phases. While our determination of Osink includes minor refractory elemental abundances (Ca, Al, Ti, V), Mg and Si are responsible for
+
+13
+> 90% of the oxygen removal into such clouds. Moreover, the abundances of minor metals tend to increase
+with increasing abundances of Mg and Si. Using elemental abundances from the Brewer et al. (2016) solar
+neighborhood sample, we can thus make a first order
+approximation for Osink in companion objects using the
+Mg and Si abundances as a proxy for all metal oxides:
+Osink ≈ 2.024(ΣSi/ΣO) + 1.167(ΣMg/ΣO)
+
+(8)
+
+From this relation, the number of oxygen atoms removed
+per silicon atom (cf. Fig. 2 and Burrows & Sharp 1999)
+can also be estimated:
+Ocloud /ΣSi ≈ 2.024 + 1.167(ΣMg/ΣSi)
+
+(9)
+
+where ΣMg/ΣSi describes the bulk Mg/Si abundance
+ratio in the system. The significance of this ratio for
+silicate phase composition will be explored in subsection 6.2.
+We can also consider the impact of the oxygen sink
+on the observable C/O ratio, such that the removal of
+oxygen into condensed phases will cause the C/O ratio
+to become greater above the condensate cloud layers relative to the “below-cloud” (i.e. bulk atmosphere) C/O
+ratio. This “above-cloud”, or observed, C/O ratio can
+be expressed by:
+1
+(C/O)obs = (C/O)bulk ×
+(10)
+1 − Osink
+where (C/O)obs is the observed C/O ratio in the upper atmosphere, (C/O)bulk is the bulk atmospheric C/O
+ratio, and Osink is the percent fraction of oxygen sequestered in clouds, calculated from equation (7).
+By substitution of Osink (equation 8) into equation
+(10), the (C/O)obs ratio can be estimated from the bulk
+elemental abundances for C, O, Mg and Si:
+(C/O)obs ≈
+
+ΣC
+ΣO − 2.024ΣSi − 1.167ΣMg
+
+(11)
+
+Moreover, the observed abundance trends for ΣMg,
+ΣSi, ΣO, and the C/O ratio in the Brewer et al.
+(2016) solar neighborhood sample were used to derive a more general relationship for finding (C/O)obs .
+From this sample, the abundances of Si and Mg can be
+roughly approximated by (ΣSi/ΣO) ∼ 0.1159(ΣC/ΣO)
+and (ΣMg/ΣO) ∼ 0.1165(ΣC/ΣO). Substitution into
+the above expression thus yields
+(C/O)obs ≈
+
+(C/O)bulk
+,
+1 − 0.371(C/O)bulk
+
+(12)
+
+which allows for estimates of the (C/O)obs ratio using
+only the bulk (C/O)bulk ratio. This expression can likewise be used to estimate bulk C/O, based upon observed
+values of the C/O ratio by accounting for the sequestration of oxygen into major condensate phases.
+
+6.2. Classifying Major Condensates
+In addition to determining the total percentage of oxygen in condensate clouds, we can also use the element
+abundances and abundance ratios of refractory elements
+to predict the type of oxygen-bearing clouds we might
+expect to see and model in a given atmosphere. Similar to the path-independent, stoichiometric calculations
+above, we can evaluate the silicate condensate sequence
+by a series of stoichiometric and mass balance calculations.
+Due to the high relative abundance of magnesium and
+silicon (as compared to calcium, aluminum, titanium or
+vanadium), the dominant oxygen-bearing condensates
+in UCD atmospheres are expected to be the well-known
+“silicates”: enstatite (MgSiO3 ), forsterite (Mg2 SiO4 )
+and quartz (SiO2 ). The inventories of these condensates will be affected (1) by the bulk abundances of their
+constituent elements (Mg, Si) and also (2) by the abundances of the minor refractory elements (Ca, Al, Ti, V)
+as these elements will condense into even more refractory
+oxygen-bearing clouds deeper in the atmosphere and can
+thus affect the available, “above-cloud” inventory of Mg
+or Si.
+A solar-composition gas will condense magnesium and
+silicon mostly into enstatite, forsterite (and possibly
+quartz, see below) with < 20% of Mg or Si into minor
+refractory condensates (cf. Lodders 2002; Visscher et al.
+2010a). However, to illustrate the silicate condensation
+sequence, we first consider a solar-composition gas where
+forsterite and enstatite are the only Mg- and Si-bearing
+condensates. We can thus determine the inventory of
+forsterite by the following:
+ΣMg = 2AMg2 SiO4 + AMgSiO3
+
+(13)
+
+ΣSi = AMg2 SiO4 + AMgSiO3
+
+(14)
+
+AMg2 SiO4 = ΣMg − ΣSi
+
+(15)
+
+where AX is the abundance of a given condensate species
+and ΣN is the abundance of a given element.
+From this example, we can see in a gas where Mg/Si
+> 1, forsterite effectively serves as a sink for “excess”
+magnesium. If Mg/Si = 1, no forsterite condenses and
+the only oxygen-rich condensate is enstatite. If Mg/Si <
+1, the above expression gives a nonphysical result (i.e.,
+a mass balance violation) for forsterite. In this case, we
+have a system characterized by “excess” Si which is able
+to condense into Mg-free species, namely quartz (SiO2 ).
+However, as previously stated, other Mg- and Sibearing condensates exist and can impact the available inventories of magnesium and silicon. The most
+abundant of the minor refractory species are diopside
+(CaMgSi2 O6 ) and anorthite (CaAl2 Si2 O8 ) (Allard et al.
+
+14
+
+Calamari et al.
+
+2001; Lodders 2002; Visscher et al. 2010a). We can
+take the first order approximation example from above
+and extend it to include these refractory species by assuming that anorthite is the main Al-bearing condensate and diopside is the main Ca-bearing condensate
+(in the very rare case where 2ΣAl > ΣCa, anorthite
+becomes Ca-limited and the excess Al can form spinel,
+MgAl2 O4 ). Assuming complete condensation of Ca and
+Al, the available inventories of Mg and Si at altitudes
+where we might consider forsterite, enstatite, or quartz
+as possible condensates are given by:
+NMg ≈ ΣMg − ACaMgSi2 O6
+
+(16)
+
+NSi ≈ ΣSi − 2ACaMgSi2 O6 − 2ACaAl2 Si2 O8
+
+(17)
+
+The forsterite regime threshold (cf. Eq. 15) is then
+AMg2 SiO4 ≈ ΣMg + ΣCa + 0.5ΣAl − ΣSi,
+
+(18)
+
+where a nonphysical value (AMg2 SiO4 < 0) again indicates an excess of Si and the formation of SiO2 . Using element abundances from the Brewer et al. (2016)
+solar neighborhood sample, this second-order stoichiometric approximation suggests a condensation regime
+highly sensitive to the bulk atmospheric Mg/Si ratio
+(ΣMg/ΣSi). For ΣMg/ΣSi ≳ 0.9 we anticipate the condensation of enstatite + forsterite, whereas for ΣMg/ΣSi
+≲ 0.9 we anticipate enstatite + quartz.
+In the following section, we discuss variations in the
+predicted silicate condensation sequence over a range
+of observed solar neighborhood stellar abundances via
+Brewer et al. (2016) and as a function of the Mg/Si
+ratio.
+7. SEQUESTERED OXYGEN IN COMPOSITIONAL
+
+BENCHMARK BROWN DWARFS
+In the following subsections we summarize the results
+of using stellar elemental abundances in compositional
+benchmark systems to predict the oxygen sink fraction
+and the silicate cloud regime. Additionally, we calculate
+these values for the Brewer et al. (2016) solar neighborhood sample to give a population overview of what we
+might expect to see for the entire compositional benchmark sample (see Table 1) as well as brown dwarfs in
+the local region.
+7.1. Effective Oxygen Removal in Ultracool Dwarf
+Atmospheres
+Using the mass balance and stoichiometric calculations explained above, we calculate an oxygen sink fraction, or the fraction of bulk oxygen lost to condensates
+in a UCD atmosphere, for the solar neighborhood as
+shown in Figure 2. We highlight the individual compositional benchmark systems among this larger sample to
+
+Figure 3. The predicted observed C/O ratio in a UCD companion as a function of the system’s bulk C/O ratio, using
+stellar elemental abundances from Brewer et al. (2016) and
+assuming removal of oxygen via condensation of metal oxides. The dashed line indicates the 1:1 line. The red curve is
+the estimated (C/O)obs from equation (12). The star indicates (C/O)bulk and the predicted (C/O)obs ratio using solar
+elemental abundances from Lodders (2021). Circles represent the compositional benchmarks subset colored by Mg/Si
+ratio while grey points show the solar neighborhood sample
+from Brewer et al. (2016).
+
+illustrate the potential for large variations in chemistry
+to exist. However, we plot the median of this entire
+sample such that the chemical distribution of the local
+solar neighborhood lends itself to an oxygen sink of ap+0.017
+proximately 17.8+1.7
+−2.3 % (or Osink ≈ 0.178−0.023 ). This is
+an upper limit estimate by assuming, not unreasonably,
+that all Mg-, Si-, Ca-, Al-, Ti-, and V-bearing oxides
+condense out at various points in the UCD atmosphere.
+In Figure 2, we show how this oxygen sink varies with
+bulk oxygen abundance such that in relatively oxygenrich atmospheres, the refractory elements have a lesser
+fractional impact where the opposite is true for relatively oxygen-poor environments. In relatively oxygenpoor stars, we find that the bulk abundances of Mg and
+Si are not necessarily uniformly depleted relative to oxygen thereby sequestering a larger fraction of oxygen in
+clouds. Additionally, we illustrate that the oxygen sink
+fraction trends intuitively with bulk silicon abundance
+such that systems with more silicon will sequester oxygen into clouds at a larger fractional occurrence. Finally, we show the variance in “oxygen removed per silicon atom” – a parameter defined in Burrows & Sharp
+
+15
+(1999) to describe the amount of oxygen in condensates.
+Burrows & Sharp (1999) estimated an O/Si removal factor of ∼ 3.28 using solar abundances from Anders &
+Grevesse (1989) while here we illustrate the scatter introduced by using elemental abundances from a larger
+stellar sample. We find a median O/Si removal factor
+of ∼ 3.19+0.05
+−0.06 which intuitively trends with Mg/Si such
+that systems with higher Mg/Si ratios will have higher
+O/Si ratios (cf. equation 9). However, we show that
+O/Si does not trend with the oxygen sink fraction and
+is therefore not a useful metric, alone, to estimate the
+total oxygen removed due to clouds.
+The predicted median oxygen sink fraction here is ∼
+10 percentage points less than that estimated in previous retrieval modelling work on T-type dwarfs (e.g. Line
+et al. 2015; Calamari et al. 2022), potentially driving the
+high brown dwarf C/O ratio trend discussed in Calamari
+et al. (2022) even steeper. If only ∼18% of total oxygen
+is being lost to clouds, we have to consider what other
+types of dynamical processes could be occurring in these
+atmospheres.
+Additionally, we show a predictive relation between
+the above- and below-cloud, or observed and bulk, C/O
+ratio in Figure 3 as laid out in subsection 6.1 via Equation 12. We determine a fit to this data based on the
+behavior of Mg/O, Si/O and Mg/Si ratios as bulk C/O
+increases. This generally correlates with a median oxygen sink fraction of ∼ 18% for the solar neighborhood
+population. However, we do show how observed C/O
+ratio increases nonlinearly as bulk C/O increases – a
+function of the fact that element abundances of O, Mg
+and Si in metal-poor systems are not necessarily uniformly depleted. As such, as bulk C/O ratio increases,
+or bulk oxygen abundance decreases (see Figure 2), there
+is a nonlinear increase in oxygen sink fraction which effects the observed UCD C/O ratio. This fit provides
+some guidelines for what we might expect given UCD
+retrieval model outputs.
+
+sation P − T points, thus capturing the upper limit of
+oxygen sequestration.
+Figure 4 shows a Mg/Si ratio threshold value of ∼ 0.9,
+such that UCD companions may be expected to exhibit
+the following equilibrium silicate condensate regime:
+• Mg/Si ≲ 0.9 : Enstatite + Quartz
+• Mg/Si ∼ 0.9 : Enstatite
+• Mg/Si ≳ 0.9 : Enstatite + Forsterite
+consistent with the second-order approximation described above (cf. equation 18). Moreover, we find that
+Mg-silicate condensation behavior is relatively independent of varying Ca and Al abundances, etc., suggesting that this threshold may serve as a guide to differentiating silicate cloud regimes in UCD atmospheres.
+For example, this finding is in agreement with previous
+retrieval work in Burningham et al. (2021) where the
+best fit model for the L4.5 dwarf, 2MASSW J2224438015852, was a layered cloud model consisting of enstatite, quartz and iron with an inferred Mg/Si=0.69.
+It is important to keep in mind that the particular
+sequence and identity of cloud condensate phases in
+a given UCD atmosphere will be subject to each object’s atmospheric properties including element abundance patterns, thermal structure, mixing, condensate
+re-equilibration, and gravity. Indeed, several works have
+suggested by closely examining both low and medium
+resolution optical and near infrared spectra as well as
+the scatter on color magnitude diagrams, that there
+is an atmospheric difference in young L dwarfs versus field L dwarfs. This difference can be linked to a
+low surface gravity in the former (e.g. Faherty et al.
+(2012, 2016); Suárez & Metchev (2023)). However, given
+these possible variations, the stoichiometric approach
+presented here provides a robust estimate of oxygen removal into refractory condensates and an estimate of atmospheric C/O inventories over a broad range of UCD
+atmospheres.
+
+7.2. Predicted Silicate Cloud Regime
+While the range in stellar elemental abundances creates variance in the oxygen sink fraction, it minimally
+impacts the silicate regime threshold, which is highly
+sensitive to the Mg/Si ratio. This behavior is demonstrated in Figure 4, which shows the equilibrium distribution of O-bearing phases at 1000 K and 1 bar as a
+function of ΣMg/ΣSi in an otherwise solar-composition
+gas (solar Mg/Si = 1.03 using abundances from Lodders
+2021). This P − T point was chosen as it is generally
+representative of UCD photospheric temperatures and
+pressures and also lies above Mg-silicate cloud conden-
+
+8. FUTURE APPLICATIONS IN EXTRASOLAR
+
+WORLD MODELLING
+In order to utilize these theoretical predictions, we
+turn back to retrieval modelling for brown dwarfs, as
+this is currently the only modelling technique that can
+explore the unique chemistry and thermodynamics of individualized spectra. These thermochemical predictions
+will act as guidelines but not constraints in future modelling attempts for compositional benchmarks. In particular, having empirical knowledge about the system
+will help ground our results in what is already known
+
+16
+
+Calamari et al.
+
+Figure 4. Predicted silicate regime and distribution of oxygen into condensates and vapor at 1000 K and 1 bar, based
+upon thermochemical equilibrium calculations over a range
+of bulk Mg/Si element abundance ratios in an otherwise
+solar-composition atmosphere. The fraction of the oxygen
+inventory removed into condensates corresponds to Osink as
+described in the text.
+
+rather than act as an a priori constraint, potentially biasing results.
+In future work, we will specifically return to the compositional benchmark sample outlined in Table 2 and
+shown in Figure 2 and Figure 3. Of the 12 systems
+with well characterized host stars, 10 have L-dwarf companions that would be excellent candidates for detailed
+cloud modelling via retrievals. However, only 4 systems
+(HD 130948BC, HD 203030B, HR 7672B, HD 4747B)
+have available near-infrared (NIR) spectral data. Additionally, only 2 of these 4 systems have full NIR spectral coverage (1-2.5 µm) which has been shown to be
+the minimum necessary requirement for robust retrieval
+modelling (Burningham et al. 2021). Beyond NIR spectral coverage alone, Burningham et al. (2021); Calamari
+et al. (2022); Vos et al. (2023) demonstrated the need for
+mid-infrared (MIR) spectral coverage in order to fully
+model molecular abundances and characterize condensate cloud species. In order to capitalize on the entire
+compositional benchmark sample outlined in Table 1, we
+will continue to require and employ the use of telescopes
+such as the James Webb Space Telescope (JWST) to
+provide detailed and full spectral coverage (1-28 µm) of
+these objects. Additionally, we will rely on optical telescopes such as HIRES on Keck or PEPSI on the Large
+Binocular Telescope (LBT) to obtain spectral coverage
+
+on the primaries listed in Table 1 to continue characterization of these systems.
+By obtaining full spectral coverage for L-type objects
+in the compositional benchmarks sample, we can then
+begin to conduct a suite of models (both cloudy and
+cloudless) where we might expect a best fit cloud model
+for each object in this sample to fall into the Mg/Si > 0.9
+(enstatite + forsterite) cloud regime. A result counter
+to that expected would certainly be cause for discussion
+on the chemical makeup of the UCD companion and its
+origins.
+Additionally, we can apply the oxygen sink correction
+in future work in the way that has been done in Line
+et al. (2015, 2017); Zalesky et al. (2022); Calamari et al.
+(2022) – increasing retrieved oxygen abundance by the
+percentage lost to clouds. However, this will be a much
+closer approximation to a true oxygen sink in these atmospheres since we have accounted for system-specific
+elemental abundances. While our median oxygen sink
+fraction is a good estimation for oxygen lost to clouds in
+UCDs that are solitary or have unknown host star chemistry, the compositional benchmark sample outlined in
+Table 2 has fractions uniquely specific to each system.
+This subset of host star chemistry reveals variance in
+oxygen sink fraction from 13 - 19%. Again, we might
+expect to see trends toward high C/O ratios (or relatively low retrieved oxygen abundances) strengthen as
+a result of this work. The population of brown dwarfs
+with a C/O > 0.8 will likely increase. As a result, oxygen loss in brown dwarf atmospheres remains an open
+question to be explored.
+Finally, the work presented here has implications for
+the atmospheric modeling of gas giant exoplanets whose
+effective temperatures (Teff ) cross into the L and T dwarf
+regime. While exoplanet modeling cannot assume coevality as we do here given the uncertainty in and influence of the formation process on those worlds, sequestration of oxygen into refractory condensates will certainly impact retrieved molecular abundances in those
+temperature atmospheres. Despite the added complications of processes such as late-stage accretion, planetary migration and atmospheric differentiation, host star
+abundance analysis is essential in order to reconstruct
+formation history. Moreover, the approach described
+here can provide clues to oxygen sequestration into condensate phases and estimates of bulk composition based
+on observed abundances of C- and O-bearing species in
+exoplanet atmospheres.
+9. CONCLUSIONS
+
+In this work, we present evidence in favor of using
+brown dwarfs in comoving systems with F, G or K type
+
+17
+stars (“compositional benchmarks”) to ground our exploration and understanding of the thermodynamic and
+chemical processes in brown dwarfs. As F, G and K
+type stars often have a wealth of data available, this
+provides us with external empirical information that will
+help ground our modelling in our attempt to disentangle
+what the fundamental properties of brown dwarfs, like
+C/O ratio, are telling us about their atmospheres and
+formation histories.
+Specifically, we have used published elemental abundances for a sample of compositional benchmarks, along
+with the local solar neighborhood population, from
+Brewer et al. (2016) to provide us with two empirical
+constraints: oxygen sink fraction and predicted silicate
+regime. Through a series of stoichiometric and mass
+balance calculations, we have determined that, given the
+bulk elemental abundances from a primary host star, the
+median oxygen sink in the companion UCD atmosphere
+is 17.8+1.7
+−2.3 %. This update provides context for previous
+work (e.g., Burrows & Sharp 1999; Lodders & Fegley
+2002; Visscher & Fegley 2005; Visscher & Moses 2011;
+Line et al. 2015) that have based oxygen sink estimates
+upon solar elemental abundances. We have also used
+the elemental abundances of our primary stars to de-
+
+termine the Mg/Si ratio threshold at which the silicate
+cloud composition transitions from enstatite (MgSiO3 )
++ quartz (SiO2 ) clouds (Mg/Si < 0.9) to enstatite +
+forsterite (Mg2 SiO4 ) clouds (Mg/Si > 0.9).
+Our global aim in this work is to utilize these chemical predictions in future brown dwarf retrieval modelling
+studies to help understand the thermochemical dynamics of cloud processes and oxygen sequestration in these
+atmospheres. By carefully studying brown dwarf atmospheric chemistry, we are one step closer to uncovering
+the formation and evolution pathways of these objects.
+ACKNOWLEDGMENTS
+This work was supported by the National Science
+Foundation via awards AST-1909776 and AST-1909837
+and NASA via award 80NSSC22K0142. This work also
+benefited from the 2022 Exoplanet Summer Program
+in the Other Worlds Laboratory (OWL) at the University of California, Santa Cruz, a program funded by the
+Heising-Simons Foundation. B. Burningham acknowledges support from UK Research and Innovation Science
+and Technology Facilities Council [ST/X001091/1]. C.
+Visscher acknowledges support from JWST Cycle 1 AR
+2232. The authors thank John M. Brewer for helpful
+discussions and comments which improved this work.
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, ApJ, 556, 872,
+doi: 10.1086/321540
+Adibekyan, V. Z., Sousa, S. G., Santos, N. C., et al. 2012,
+A&A, 545, A32, doi: 10.1051/0004-6361/201219401
+Allard, F., Guillot, T., Ludwig, H.-G., et al. 2003, in Brown
+Dwarfs, ed. E. Martı́n, Vol. 211, 325
+Allard, F., Hauschildt, P. H., Alexander, D. R., &
+Starrfield, S. 1997, ARA&A, 35, 137,
+doi: 10.1146/annurev.astro.35.1.137
+Allard, F., Hauschildt, P. H., Alexander, D. R., Tamanai,
+A., & Schweitzer, A. 2001, ApJ, 556, 357,
+doi: 10.1086/321547
+Anders, E., & Grevesse, N. 1989, GeoCoA, 53, 197,
+doi: 10.1016/0016-7037(89)90286-X
+Bihain, G., Rebolo, R., Zapatero Osorio, M. R., Béjar,
+V. J. S., & Caballero, J. A. 2010, A&A, 519, A93,
+doi: 10.1051/0004-6361/200913676
+Bowler, B. P., Liu, M. C., & Cushing, M. C. 2009, ApJ,
+706, 1114, doi: 10.1088/0004-637X/706/2/1114
+Bowler, B. P., Shkolnik, E. L., Liu, M. C., et al. 2015, ApJ,
+806, 62, doi: 10.1088/0004-637X/806/1/62
+Brewer, J. M., & Fischer, D. A. 2016, ApJ, 831, 20,
+doi: 10.3847/0004-637X/831/1/20
+
+Brewer, J. M., Fischer, D. A., Basu, S., Valenti, J. A., &
+Piskunov, N. 2015, ApJ, 805, 126,
+doi: 10.1088/0004-637X/805/2/126
+Brewer, J. M., Fischer, D. A., Valenti, J. A., & Piskunov,
+N. 2016, ApJS, 225, 32, doi: 10.3847/0067-0049/225/2/32
+Burgasser, A. J., Geballe, T. R., Leggett, S. K.,
+Kirkpatrick, J. D., & Golimowski, D. A. 2006, The
+Astrophysical Journal, 637, 1067, doi: 10.1086/498563
+Burgasser, A. J., Kirkpatrick, J. D., & Lowrance, P. J.
+2005a, AJ, 129, 2849, doi: 10.1086/430218
+Burgasser, A. J., Reid, I. N., Leggett, S. K., et al. 2005b,
+ApJL, 634, L177, doi: 10.1086/498866
+Burgasser, A. J., Kirkpatrick, J. D., Cutri, R. M., et al.
+2000, ApJL, 531, L57, doi: 10.1086/312522
+Burgasser, A. J., Kirkpatrick, J. D., Brown, M. E., et al.
+2002, ApJ, 564, 421, doi: 10.1086/324033
+Burningham, B., Faherty, J., Gagné, J., Mann, A., & Hung,
+C.-L. 2018, Research Notes of the American Astronomical
+Society, 2, 207, doi: 10.3847/2515-5172/aaee84
+Burningham, B., Marley, M. S., Line, M. R., et al. 2017,
+MNRAS, 470, 1177, doi: 10.1093/mnras/stx1246
+
+18
+
+Calamari et al.
+
+Burningham, B., Pinfield, D. J., Leggett, S. K., et al. 2009,
+MNRAS, 395, 1237,
+doi: 10.1111/j.1365-2966.2009.14620.x
+Burningham, B., Cardoso, C. V., Smith, L., et al. 2013,
+MNRAS, 433, 457, doi: 10.1093/mnras/stt740
+Burningham, B., Faherty, J. K., Gonzales, E. C., et al.
+2021, MNRAS, 506, 1944, doi: 10.1093/mnras/stab1361
+Burrows, A., & Sharp, C. M. 1999, ApJ, 512, 843,
+doi: 10.1086/306811
+Burrows, A., Sudarsky, D., & Lunine, J. I. 2003, ApJ, 596,
+587, doi: 10.1086/377709
+Burrows, A., Marley, M., Hubbard, W. B., et al. 1997, ApJ,
+491, 856, doi: 10.1086/305002
+Calamari, E., Faherty, J. K., Burningham, B., et al. 2022,
+ApJ, 940, 164, doi: 10.3847/1538-4357/ac9cc9
+Canty, J. I., Lucas, P. W., Yurchenko, S. N., et al. 2015,
+MNRAS, 450, 454, doi: 10.1093/mnras/stv586
+Carlson, B. E., Prather, M. J., & Rossow, W. B. 1987, ApJ,
+322, 559, doi: 10.1086/165751
+Casey, A. R., Hogg, D. W., Ness, M., et al. 2016, arXiv
+e-prints, arXiv:1603.03040,
+doi: 10.48550/arXiv.1603.03040
+Chabrier, G., Baraffe, I., Allard, F., & Hauschildt, P. 2000,
+ApJ, 542, 464, doi: 10.1086/309513
+Chambers, K. C., Magnier, E. A., Metcalfe, N., et al. 2016,
+arXiv e-prints, arXiv:1612.05560,
+doi: 10.48550/arXiv.1612.05560
+Chauvin, G., Lagrange, A. M., Zuckerman, B., et al. 2005,
+A&A, 438, L29, doi: 10.1051/0004-6361:200500111
+Cheetham, A., Ségransan, D., Peretti, S., et al. 2018, A&A,
+614, A16, doi: 10.1051/0004-6361/201630136
+Chiu, K., Fan, X., Leggett, S. K., et al. 2006, AJ, 131,
+2722, doi: 10.1086/501431
+Crepp, J. R., Gonzales, E. J., Bechter, E. B., et al. 2016,
+ApJ, 831, 136, doi: 10.3847/0004-637X/831/2/136
+Crepp, J. R., Johnson, J. A., Fischer, D. A., et al. 2012,
+ApJ, 751, 97, doi: 10.1088/0004-637X/751/2/97
+Currie, T., Brandt, T. D., Kuzuhara, M., et al. 2020, ApJL,
+904, L25, doi: 10.3847/2041-8213/abc631
+Cushing, M. C., Roellig, T. L., Marley, M. S., et al. 2006,
+ApJ, 648, 614, doi: 10.1086/505637
+Deacon, N. R., Liu, M. C., Magnier, E. A., et al. 2014, ApJ,
+792, 119, doi: 10.1088/0004-637X/792/2/119
+Delgado Mena, E., Adibekyan, V., Santos, N. C., et al.
+2021, A&A, 655, A99, doi: 10.1051/0004-6361/202141588
+Dupuy, T. J., Liu, M. C., & Ireland, M. J. 2009, The
+Astrophysical Journal, 692, 729,
+doi: 10.1088/0004-637x/692/1/729
+Dupuy, T. J., Liu, M. C., & Ireland, M. J. 2014, ApJ, 790,
+133, doi: 10.1088/0004-637X/790/2/133
+
+Faherty, J., Gagné, J., Popinchalk, M., et al. 2022, in
+Bulletin of the American Astronomical Society, Vol. 54,
+102.224
+Faherty, J. K., Beletsky, Y., Burgasser, A. J., et al. 2014,
+ApJ, 790, 90, doi: 10.1088/0004-637X/790/2/90
+Faherty, J. K., Burgasser, A. J., West, A. A., et al. 2010,
+AJ, 139, 176, doi: 10.1088/0004-6256/139/1/176
+Faherty, J. K., Burgasser, A. J., Walter, F. M., et al. 2012,
+ApJ, 752, 56, doi: 10.1088/0004-637X/752/1/56
+Faherty, J. K., Riedel, A. R., Cruz, K. L., et al. 2016,
+ApJS, 225, 10, doi: 10.3847/0067-0049/225/1/10
+Faherty, J. K., Gagné , J., Popinchalk, M., et al. 2021, The
+Astrophysical Journal, 923, 48,
+doi: 10.3847/1538-4357/ac2499
+Fegley, Bruce, J., & Lodders, K. 1996, ApJL, 472, L37,
+doi: 10.1086/310356
+Gagné, J., Faherty, J. K., Cruz, K. L., et al. 2015, ApJS,
+219, 33, doi: 10.1088/0067-0049/219/2/33
+Gaia Collaboration, Klioner, S. A., Mignard, F., et al. 2021,
+A&A, 649, A9, doi: 10.1051/0004-6361/202039734
+Geballe, T. R., Knapp, G. R., Leggett, S. K., et al. 2002,
+ApJ, 564, 466, doi: 10.1086/324078
+Gomes, J. I., Pinfield, D. J., Marocco, F., et al. 2013,
+MNRAS, 431, 2745, doi: 10.1093/mnras/stt371
+Gonzales, E. C., Burningham, B., Faherty, J. K., et al.
+2020, ApJ, 905, 46, doi: 10.3847/1538-4357/abbee2
+Grant, D., Lewis, N. K., Wakeford, H. R., et al. 2023,
+ApJL, 956, L29, doi: 10.3847/2041-8213/acfc3b
+Hawkins, K. 2023, MNRAS, doi: 10.1093/mnras/stad1244
+Helling, C., & Casewell, S. 2014, A&A Rv, 22, 80,
+doi: 10.1007/s00159-014-0080-0
+King, R. R., McCaughrean, M. J., Homeier, D., et al. 2010,
+A&A, 510, A99, doi: 10.1051/0004-6361/200912981
+Kirkpatrick, J. D. 2005, ARA&A, 43, 195,
+doi: 10.1146/annurev.astro.42.053102.134017
+Kirkpatrick, J. D., Dahn, C. C., Monet, D. G., et al. 2001,
+AJ, 121, 3235, doi: 10.1086/321085
+Kirkpatrick, J. D., Reid, I. N., Liebert, J., et al. 2000, AJ,
+120, 447, doi: 10.1086/301427
+Kitzmann, D., Heng, K., Oreshenko, M., et al. 2020, ApJ,
+890, 174, doi: 10.3847/1538-4357/ab6d71
+Kuchner, M. J., Faherty, J. K., Schneider, A. C., et al.
+2017, ApJL, 841, L19, doi: 10.3847/2041-8213/aa7200
+Kuzuhara, M., Currie, T., Takarada, T., et al. 2022, ApJL,
+934, L18, doi: 10.3847/2041-8213/ac772f
+Lewis, J. S. 1969, Icarus, 10, 365,
+doi: 10.1016/0019-1035(69)90091-8
+Line, M. R., Teske, J., Burningham, B., Fortney, J. J., &
+Marley, M. S. 2015, ApJ, 807, 183,
+doi: 10.1088/0004-637X/807/2/183
+
+19
+Line, M. R., Marley, M. S., Liu, M. C., et al. 2017, ApJ,
+848, 83, doi: 10.3847/1538-4357/aa7ff0
+Liu, M. C., Fischer, D. A., Graham, J. R., et al. 2002, ApJ,
+571, 519, doi: 10.1086/339845
+Lodders, K. 1999, ApJ, 519, 793, doi: 10.1086/307387
+—. 2002, ApJ, 577, 974, doi: 10.1086/342241
+—. 2003, ApJ, 591, 1220, doi: 10.1086/375492
+Lodders, K. 2004, Science, 303, 323,
+doi: 10.1126/science.1092865
+Lodders, K. 2010, in Formation and Evolution of
+Exoplanets, 157, doi: 10.1002/9783527629763.ch8
+—. 2021, SSRv, 217, 44, doi: 10.1007/s11214-021-00825-8
+Lodders, K., & Fegley, B. 2002, Icarus, 155, 393,
+doi: 10.1006/icar.2001.6740
+Lodders, K., & Fegley, B., J. 2006a, in Astrophysics Update
+2, ed. J. W. Mason, 1, doi: 10.1007/3-540-30313-8 1
+—. 2006b, in Astrophysics Update 2, ed. J. W. Mason, 1,
+doi: 10.1007/3-540-30313-8 1
+Lodieu, N., Pérez-Garrido, A., Béjar, V. J. S., et al. 2014,
+A&A, 569, A120, doi: 10.1051/0004-6361/201424210
+Luhman, K. L., Patten, B. M., Marengo, M., et al. 2007,
+ApJ, 654, 570, doi: 10.1086/509073
+Lunine, J. I., Hubbard, W. B., & Marley, M. S. 1986, ApJ,
+310, 238, doi: 10.1086/164678
+Madhusudhan, N. 2012, ApJ, 758, 36,
+doi: 10.1088/0004-637X/758/1/36
+Maire, A. L., Baudino, J. L., Desidera, S., et al. 2020,
+A&A, 633, L2, doi: 10.1051/0004-6361/201937134
+Mann, A. W., Brewer, J. M., Gaidos, E., Lépine, S., &
+Hilton, E. J. 2013, AJ, 145, 52,
+doi: 10.1088/0004-6256/145/2/52
+Marley, M. S. 1997, arXiv e-prints, astro.
+https://arxiv.org/abs/astro-ph/9706234
+Marley, M. S., Ackerman, A. S., Cuzzi, J. N., & Kitzmann,
+D. 2013, in Comparative Climatology of Terrestrial
+Planets, ed. S. J. Mackwell, A. A. Simon-Miller, J. W.
+Harder, & M. A. Bullock, 367–392,
+doi: 10.2458/azu uapress 9780816530595-ch015
+Marley, M. S., Gelino, C., Stephens, D., Lunine, J. I., &
+Freedman, R. 1999, ApJ, 513, 879, doi: 10.1086/306881
+Marley, M. S., Seager, S., Saumon, D., et al. 2002, ApJ,
+568, 335, doi: 10.1086/338800
+Marocco, F., Pinfield, D. J., Cook, N. J., et al. 2017,
+MNRAS, 470, 4885, doi: 10.1093/mnras/stx1500
+Marocco, F., Smart, R. L., Mamajek, E. E., et al. 2020,
+MNRAS, 494, 4891, doi: 10.1093/mnras/staa1007
+Metchev, S. A., & Hillenbrand, L. A. 2004, ApJ, 617, 1330,
+doi: 10.1086/425410
+Miles, B. E., Skemer, A. J. I., Morley, C. V., et al. 2020,
+AJ, 160, 63, doi: 10.3847/1538-3881/ab9114
+
+Mollière, P., Stolker, T., Lacour, S., et al. 2020, A&A, 640,
+A131, doi: 10.1051/0004-6361/202038325
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2012,
+ApJ, 756, 172, doi: 10.1088/0004-637X/756/2/172
+Mugrauer, M., Seifahrt, A., Neuhäuser, R., & Mazeh, T.
+2006, MNRAS, 373, L31,
+doi: 10.1111/j.1745-3933.2006.00237.x
+Nakajima, T., Oppenheimer, B. R., Kulkarni, S. R., et al.
+1995, Nature, 378, 463, doi: 10.1038/378463a0
+Ness, M., Hogg, D. W., Rix, H. W., Ho, A. Y. Q., &
+Zasowski, G. 2015, ApJ, 808, 16,
+doi: 10.1088/0004-637X/808/1/16
+Noll, K. S., Geballe, T. R., & Marley, M. S. 1997, ApJL,
+489, L87, doi: 10.1086/310954
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16, doi: 10.1088/2041-8205/743/1/L16
+Oppenheimer, B. R., Kulkarni, S. R., Matthews, K., &
+Nakajima, T. 1995, Science, 270, 1478,
+doi: 10.1126/science.270.5241.1478
+Oppenheimer, B. R., Kulkarni, S. R., Matthews, K., & van
+Kerkwijk, M. H. 1998, ApJ, 502, 932, doi: 10.1086/305928
+Pinfield, D. J., Jones, H. R. A., Lucas, P. W., et al. 2006,
+MNRAS, 368, 1281,
+doi: 10.1111/j.1365-2966.2006.10213.x
+Pinfield, D. J., Burningham, B., Lodieu, N., et al. 2012,
+MNRAS, 422, 1922,
+doi: 10.1111/j.1365-2966.2012.20549.x
+Potter, D., Martı́n, E. L., Cushing, M. C., et al. 2002,
+ApJL, 567, L133, doi: 10.1086/339999
+Prinn, R. G., & Barshay, S. S. 1977, Science, 198, 1031,
+doi: 10.1126/science.198.4321.1031
+Rebolo, R., Zapatero Osorio, M. R., & Martı́n, E. L. 1995,
+Nature, 377, 129, doi: 10.1038/377129a0
+Reid, I. N., Lewitus, E., Allen, P. R., Cruz, K. L., &
+Burgasser, A. J. 2006, AJ, 132, 891, doi: 10.1086/505626
+Rice, M., & Brewer, J. M. 2020, ApJ, 898, 119,
+doi: 10.3847/1538-4357/ab9f96
+Rickman, E. L., Ségransan, D., Hagelberg, J., et al. 2020,
+A&A, 635, A203, doi: 10.1051/0004-6361/202037524
+Rothermich, A., Faherty, J. K., Bardalez-Gagliuffi, D.,
+et al. in prep.
+Schneider, A. C., Meisner, A. M., Gagné, J., et al. 2021,
+ApJ, 921, 140, doi: 10.3847/1538-4357/ac1c75
+Scholz, R. D., McCaughrean, M. J., Lodieu, N., &
+Kuhlbrodt, B. 2003, A&A, 398, L29,
+doi: 10.1051/0004-6361:20021847
+Seifahrt, A., Reiners, A., Almaghrbi, K. A. M., & Basri, G.
+2010, A&A, 512, A37, doi: 10.1051/0004-6361/200913368
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ,
+131, 1163, doi: 10.1086/498708
+
+20
+
+Calamari et al.
+
+Skrzypek, N., Warren, S. J., & Faherty, J. K. 2016, A&A,
+589, A49, doi: 10.1051/0004-6361/201527359
+Suárez, G., & Metchev, S. 2022, MNRAS, 513, 5701,
+doi: 10.1093/mnras/stac1205
+—. 2023, MNRAS, 523, 4739, doi: 10.1093/mnras/stad1711
+Teske, J. K., Thorngren, D., Fortney, J. J., Hinkel, N., &
+Brewer, J. M. 2019, AJ, 158, 239,
+doi: 10.3847/1538-3881/ab4f79
+Tsuji, T. 1964, Proceedings of the Japan Academy, Series
+B, 40, 99, doi: 10.2183/pjab1945.40.99
+Tsuji, T., & Nakajima, T. 2014, PASJ, 66, 98,
+doi: 10.1093/pasj/psu078
+Tsuji, T., Nakajima, T., & Takeda, Y. 2015, PASJ, 67, 26,
+doi: 10.1093/pasj/psu160
+Tsuji, T., Ohnaka, K., Aoki, W., & Nakajima, T. 1996,
+A&A, 308, L29
+Twarog, B. A. 1980, ApJ, 242, 242, doi: 10.1086/158460
+Visscher, C., & Fegley, Bruce, J. 2005, ApJ, 623, 1221,
+doi: 10.1086/428493
+Visscher, C., Lodders, K., & Fegley, Bruce, J. 2006, ApJ,
+648, 1181, doi: 10.1086/506245
+—. 2010a, ApJ, 716, 1060,
+doi: 10.1088/0004-637X/716/2/1060
+Visscher, C., & Moses, J. I. 2011, ApJ, 738, 72,
+doi: 10.1088/0004-637X/738/1/72
+
+Visscher, C., Moses, J. I., & Saslow, S. A. 2010b, Icarus,
+209, 602, doi: 10.1016/j.icarus.2010.03.029
+Vos, J. M., Burningham, B., Faherty, J. K., et al. 2023,
+ApJ, 944, 138, doi: 10.3847/1538-4357/acab58
+Wakeford, H. R., Visscher, C., Lewis, N. K., et al. 2017,
+MNRAS, 464, 4247, doi: 10.1093/mnras/stw2639
+Wang, J., Kolecki, J. R., Ruffio, J.-B., et al. 2022, arXiv
+e-prints, arXiv:2202.02477.
+https://arxiv.org/abs/2202.02477
+Wilson, J. C., Kirkpatrick, J. D., Gizis, J. E., et al. 2001,
+AJ, 122, 1989, doi: 10.1086/323134
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al.
+2010, AJ, 140, 1868, doi: 10.1088/0004-6256/140/6/1868
+Zalesky, J. A., Line, M. R., Schneider, A. C., & Patience, J.
+2019a, ApJ, 877, 24, doi: 10.3847/1538-4357/ab16db
+—. 2019b, ApJ, 877, 24, doi: 10.3847/1538-4357/ab16db
+Zalesky, J. A., Saboi, K., Line, M. R., et al. 2022, arXiv
+e-prints, arXiv:2206.01199.
+https://arxiv.org/abs/2206.01199
+Zhang, Z. H., Pinfield, D. J., Day-Jones, A. C., et al. 2010,
+MNRAS, 404, 1817,
+doi: 10.1111/j.1365-2966.2010.16394.x
+
+

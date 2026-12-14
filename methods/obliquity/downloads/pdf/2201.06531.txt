@@ -1,0 +1,1934 @@
+                                               Astronomy & Astrophysics manuscript no. crm                                                                                            ©ESO 2022
+                                               January 20, 2022
+
+
+
+
+                                                         CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+                                                                                  The cases of HD 189733b and WASP-127b?
+                                                 E. Cristo1, 2 , N. C. Santos1, 2 , O. Demangeon1, 2 , J. H. C. Martins1, 2 , P. Figueira1, 3 , N. Casasayas-Barris4, 5 , M. R.
+                                               Zapatero Osorio6 , F. Borsa7 , S. G. Sousa1 , M. Oshagh4, 5 , G. Micela8 , H. M. Tabernero6 , J.V. Seidel9 , S. Cristiani10 , F.
+                                               Pepe9 , R. Rebolo4, 5, 11 , V. Adibekyan1, 2 , R. Allart9, 12 , Y. Alibert13 , T. Azevedo Silva1, 2 , V. Bourrier9 , A. Cabral14, 15 ,
+                                                 E. Esparza Borges4, 5 , J. I. González Hernández4, 5 , J. Lillo-Box6 , G. Lo Curto3 , C. Lovis9 , A. Manescau16 , P. Di
+                                               Marcantonio10 , C. J.A.P. Martins1, 17 , A. S. Mascareño4, 5 , D. Mégevand9 , A. Mehner3 , N. J. Nunes14 , E. Palle5, 18 , A.
+                                                                                                   Sozzetti19 , and S. Udry9
+                                                                                                  (Affiliations can be found after the references)
+arXiv:2201.06531v2 [astro-ph.EP] 19 Jan 2022
+
+
+
+
+                                                                                              Received XXXX xx, xxxx; accepted XXXX xx, xxxx
+
+                                                                                                                   ABSTRACT
+
+                                               Aims. In this paper we introduce CaRM, a semi-automatic code for the retrieval of broadband transmission spectra of transiting planets through
+                                               the chromatic Rossiter-McLaughlin method. We applied it to HARPS and ESPRESSO observations of two exoplanets to retrieve the transmission
+                                               spectrum and we analyze its fitting transmission models.
+                                               Methods. We used the strong radius dependence of the Rossiter-McLaughlin (RM) effect amplitude, caused by planetary companions, to measure
+                                               the apparent radius change caused by the exoplanet atmosphere. In order to retrieve the transmission spectrum, the radial velocities, which were
+                                               computed over wavelength bins that encompass several spectral orders, were used to simultaneously fit the Keplerian motion and the RM effect.
+                                               From this, the radius ratio was computed as a function of the wavelength, which allows one to retrieve the low-resolution broadband transmission
+                                               spectrum of a given exoplanet. CaRM offers the possibility to use two Rossiter-McLaughlin models taken from ARoME and PyAstronomy, associated
+                                               with a Keplerian function to fit radial velocities during transit observations automatically. Furthermore it offers the possibility to use some methods
+                                               that could, in theory, mitigate the effect of perturbation in the radial velocities during transits.
+                                               Results. We applied CaRM to recover the transmission spectrum of HD 189733b and WASP-127b, with HARPS and ESPRESSO data, respectively.
+                                               Our results for HD 189733b suggest that the blue part of the spectrum is dominated by Rayleigh scattering, which is compatible with former studies.
+                                               The analysis of WASP-127b shows a flat transmission spectrum.
+                                               Conclusions. The CaRM code allows one to retrieve the transmission spectrum of a given exoplanet using minimal user interaction. We demonstrate
+                                               that it allows one to compute the low-resolution broadband transmission spectra of exoplanets observed using high-resolution spectrographs such
+                                               as HARPS and ESPRESSO.
+                                               Key words. (Stars:) Planetary systems, Planets and satellites: atmospheres, Techniques: spectroscopy
+
+
+
+                                               1. Introduction                                                              a function of the wavelength, it is possible to recover the trans-
+                                                                                                                            mission spectrum of the planetary atmosphere (Seager & Sas-
+                                               Radial velocities (RVs) and photometry are the most effi-                    selov 2000).
+                                               cient methods used to detect and characterize exoplanetary sys-                  Transmission spectroscopy has now been broadly used to de-
+                                               tems1 . In particular, the first exoplanet detected orbiting a main-         tect both narrow- and broadband features (e.g., Kreidberg et al.
+                                               sequence star (using the RV method, Mayor & Queloz 1995)                     2014; Sing et al. 2016; Hoeijmakers et al. 2019, 2020; Allart
+                                               pushed forward the development of new state-of-art spectro-                  et al. 2020; Ehrenreich et al. 2020; Casasayas-Barris et al. 2021;
+                                               graphs (e.g., Mayor et al. 2003; Pepe et al. 2021). The improve-             Borsa et al. 2021). A notable example is the claimed discovery of
+                                               ment of instrumental and observational capabilities made it pos-             the sodium doublet signature in the atmosphere of the exoplanet
+                                               sible, not only to detect planets, but also to characterize them             HD 209458b (Charbonneau et al. 2002) with the NASA/ESA
+                                               and, in particular, their atmospheres (e.g., Sing et al. 2009; Wyt-          Hubble Space Telescope (HST), which opened a new era in the
+                                               tenbach et al. 2015; Nikolov et al. 2018; Ehrenreich et al. 2020).           study of exoplanetary atmospheres 2 . From the ground, the first
+                                                   During the transit of an exoplanet, the stellar radiation is fil-        molecular signature for the same element was detected by Red-
+                                               tered by the day-night terminator of the exoplanet’s atmosphere.             field et al. (2008) from the optical transmission spectrum of
+                                               When crossing the stellar disk, the radiation is blocked by opac-            the exoplanet HD 189733b. Furthermore, other molecules and
+                                               ity sources such as atoms, molecules, and small dust particles,              atomic species such as H2 O, CO, CH4 , CO2 , Li, K, Fe, or TiO
+                                               which mimic an increase in the radius of the planet (e.g., Bar-              have been observed, both from space and the ground, in several
+                                               man 2007; Seager & Deming 2010). By measuring the radius as                  exoplanets (Wilkins et al. 2013; Wakeford & Sing 2015; Sing
+                                                                                                                            et al. 2016; Tabernero et al. 2021).
+                                                 ?
+                                                   Based on Guaranteed Time Observations collected at the Euro-                 In broadband, Rayleigh scattering is responsible for the in-
+                                               pean Southern Observatory under ESO programme 1102.C-0744 by the             crease in opacity in the blue visible region of a spectrum, as a re-
+                                               ESPRESSO Consortium.
+                                               1                                                                            2
+                                                  www.exoplanet.eu                                                              See the recent result from Casasayas-Barris et al. (2021).
+
+                                                                                                                                                                        Article number, page 1 of 20
+                                                       A&A proofs: manuscript no. crm
+
+sult of the interaction of small particles with light. The character-    Table 1. CaRM parameters. The first set corresponds to the orbital prop-
+istic slope, which which originates in this mechanism, has been          erties combined with the parameters that may help to model activity
+                                                                         signals. The second constitutes the set of stellar properties, from which
+detected in several hot Jupiters (Pont et al. 2008; Wakeford et al.      ui , v sin i? , β0 , and ζt are also employed for the RM modeling.
+2013; Nikolov et al. 2018). The Rayleigh and/or Mie scatter-
+ing mask the presence of features from the deeper atmospheres,            Parameter                      Physical meaning
+which include the broadened alkali K and Na species, particu-                         −1
+larly in the visible, but also in the near-infrared (e.g., Wakeford       Vsys [km s ]                   Systematic velocity of the system
+et al. 2013; Wakeford & Sing 2015; Sing et al. 2016).                     Rp /R∗                         Radius ratio between planet and host star
+     The Rossiter-McLaughlin (RM) effect (Holt 1893; Rossiter             K [km s−1 ]                    Keplerian semi-amplitude
+1924; McLaughlin 1924) can be used as a tool to measure
+changes in the radius of an exoplanet with wavelength, the so-            a/R?                           Semi-major axis in units of stellar radius
+called chromatic Rossiter-McLaughlin (Dreizler et al. 2009).              i p [◦ ]                       Orbital inclination
+This alternative way of retrieving a transmission spectrum was            λ [◦ ]                         Spin-orbit angle
+explored for the first time by Snellen (2004), where the author
+                                                                          σ0 [km s−1 ]*                  Width of the best Gaussian fit to the CCFs
+measured, from ground-based observations, the increased am-
+plitude of the RM effect around Sodium D-lines when com-                  log(σW )                       Jitter logarithm amplitude
+pared with the average amplitude for the exoplanet HD 209458b.            ξ [km]                         Linear slope
+Later, Di Gloria et al. (2015) applied the same technique to              log(a)**                       Log-amplitude of the GP kernel
+HD 189733b using the High Accuracy Radial velocity Planet
+Searcher (HARPS, Mayor et al. 2003) data and found the broad-             log(τ)**                       Log-timescale of the GP kernel
+band signature of Rayleigh scattering, which has been confirmed           ∆φ0                            Shift in phase about the mid-transit
+by Oshagh et al. (2020).                                                  Stellar Properties
+     In this paper, we present CaRM, a novel implementation of
+the chromatic Rossiter-McLaughlin effect (CRM). The CRM, al-              v sin i? [km s−1 ]*            Projected stellar rotation velocity
+though low resolution, has the advantage of capturing the broad-          ui                             Limb-darkening coefficients
+band transmission spectrum of the exoplanet atmosphere. With              β0 [km s−1 ]*                  Width of the nonrotating star
+high-resolution techniques, the “renormalization” of the photo-
+metric continuum wipes out any information it contains in broad-          ζt [km s−1 ]*                  Macro-turbulence amplitude
+band.                                                                     (T eff , σTeff ) [K]           Effective temperature and uncertainty
+     CaRM has already been used in Santos et al. (2020) for the           (log(g), σlog(g) )             Surface gravity and uncertainty
+Echelle SPectrograph for Rocky Exoplanets and Stable Spec-                ([Fe/H], σ[Fe/H] ) [dex]       Metallicity and uncertainty
+troscopic Observations (ESPRESSO, Pepe et al. 2010, 2013,
+2021) data of HD 209458b. In this work, CaRM is used to analyze
+                                                                         Notes. (*) These parameters are replaced in the PyAstronomy RM model
+HARPS and ESPRESSO data of HD 189733b and WASP-127b,                     by the stellar angular velocity Ω. Additionally it is necessary to provide
+respectively. In Sect. 2 we describe the principles behind the RM        the inclination of the stellar rotation axis i? . This model does not incor-
+effect and how it can be used to measure the planet radius at dif-       porate the macro-turbulence effect on the RM anomaly.
+ferent wavelengths. We also present our implementation of the            (**)
+                                                                              Used for GPs.
+CRM effect in detail. In Sect. 3, we explore and assess the effect
+of considering different RM models and limb-darkening laws.
+Finally, we detail how we employed CaRM to retrieve the trans-           the center of the stellar disk and the position of the planetary
+mission spectrum of the exoplanets HD 189733b and WASP-                  disk at conjunction. Since the value of D can be a function of
+127b (Sects. 4, 5 and 6). For the former, we modeled the trans-          wavelength (λ), this equation shows that a measurement of the
+mission spectrum to, in addition, address the significance of the        amplitude of the RM effect can be used to measure the planet
+broadband feature that is observed.                                      radius variations as a function of the wavelength, that is to say to
+                                                                         retrieve the transmission spectrum of the exoplanet.
+                                                                             CaRM, for chromatic Rossiter-McLaughlin, is a code devel-
+2. CaRM                                                                  oped to measure amplitude variations of the RM anomaly as
+2.1. The chromatic Rossiter-McLaughlin effect                            function of wavelength. For this, the user has to provide the RVs
+                                                                         as a function of the wavelength. Then, the data in each wave-
+The RM effect is an anomaly in the RV curve of a star observed           length bin, defined by the user, are fitted with an RM model.
+during a transit or eclipse. When the planet or star crosses the         From the fit, the planet’s radius is computed and, as a result, the
+stellar disk, it covers regions with different stellar rotational RVs.   broadband transmission spectrum of the exoplanet is returned.
+This causes an unbalance of the integrated RVs for each element
+of the surface of the star, and a shift in its measured RV. The am-
+plitude (and shape) of the RM effect contains information about          2.2. Data input
+the radius ratio between planet and star, the impact parameter,
+                                                                         The input data can be given in the form of standard CCF files,
+the sky-projected spin-orbit angle, and spin velocity of the star
+                                                                         as delivered by their respective pipelines for ESPRESSO and
+(Triaud 2018):
+                                                                         HARPS, or text files (one for each bin). For ESPRESSO, the
+                        √                                                orders are duplicated thanks to the use of a pupil slicer delivering
+        2                                                                two simultaneous spectra (or two slices) for each spectral order
+ARM ∝     D(λ) v sin i? 1 − b2 ,                                 (1)
+        3                                                                (Pepe et al. 2021).
+where v sin i? is the equatorial velocity of the star projected over         For the automated retrieval of the RVs for HARPS and
+the line of sight, D(λ) = (Rp (λ)/R? )2 , and b the impact param-        ESPRESSO, the code takes as input the ranges of orders or
+eter which corresponds to the sky-projected distance between             slices, which define the bins, as well as the data paths and the
+Article number, page 2 of 20
+                                   E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+
+
+
+                                              *
+                                                  Which may include or not GPs or the linear slope.
+Fig. 1. Processes flow scheme of CaRM. The top gray area represents the user inputs and the bottom is for the last process execution in a run. The
+RVs can be directly read from text files or, alternatively, computed from the CCFs files for HARPS and ESPRESSO.
+
+
+DRS fits’ files extensions for the CCFs. For each bin, it per-             or the CCF technique that uses the cross-correlation between
+forms a flux weighted (by the inverse variance) sum of the cor-            the observed spectrum and a mask that indicates the location
+responding CCFs. The flux uncertainties are computed with the              and strength of the known stellar lines (Baranne et al. 1996).
+standard error for the weighted mean for each point 3 . The RV             ARoME is a code developed to accommodate these observation
+corresponds to the mean of the Gaussian fit of the resulting CCFs          techniques. The version we included in CaRM is an adaptation
+associated to each wavelength bin. For ESPRESSO, the error is              with Cython of the original library 5 . As inputs, the code uses the
+estimated by taking the gradient of the CCF flux (in the RVs’              planet to star radius ratio (Rp /R? ), the mid-transit mean-anomaly
+axis) and summing the inverse square of the former weighted                that is derived from the phase assuming an argument of perias-
+by the CCF errors. For HARPS, there is no information about                tron of π/2, the semi-major axis of the orbit (a/R? ), the orbital
+the uncertainty of the flux in each CCF point. In this case, we            inclination (i p ), the projected angle between the spin-axis and
+employed the Bouchy et al. (2001) method directly to each spec-            the orbital plane (λ), the projected rotational velocity, and the
+tral order (which is read from the S2D files). Both methods are            stellar macro-turbulence parameter ζt . This last parameter com-
+equivalent and are used to measure the contribution of the photon          bined with the stellar rotation velocity is added to the width of
+noise to the uncertainty in RV measurements.                               the Gaussian fit to the stellar surface CCF behind the planet (β0 )
+     For the text files, in the table format, the first line defines       plus the width that results from the Gaussian fit to the out-of-
+the wavelength range and the second provides the identification            transit CCFs (σ0 ).
+of each data column. The table itself is expected to contain the               The model available in the PyAstronomy package (Czesla
+observation times (BJD), the RVs, and respective uncertainties             et al. 2019) uses a geometrical approach to describe the RM
+(km s−1 ). An example is provided together with the code4 .                anomaly based on the description of Ohta et al. (2005) for RVs
+                                                                           derived from template matching. The projected velocity toward
+                                                                           the observer is modeled as the sum of the projected proper mo-
+2.3. The models                                                            tion and the rotational contribution of the surface. The model
+The RVs of a star hosting planets are composed of the joint ve-            uses the equatorial stellar angular velocity (Ω), which we com-
+locity of the system, the Keplerian motion, and, during the tran-          puted using the rotational velocity of the star (Vrot ) with a fixed
+sit, the RM effect. In CaRM, the Keplerian component is modeled            stellar radius, and the inclination of the stellar rotation axis (i? ).
+by a sinusoidal function (i.e., in this version only a circular or-            Both RM models require one to provide a set of limb-
+bit is considered) with a semi-amplitude K, an orbital period P,           darkening coefficients. For ARoME, it accepts both quadratic
+and a shift of the mid-transit time, in terms of orbital phase, ∆φ0 .      or nonlinear limb-darkening coefficients as input. In contrast,
+A constant velocity, Vsys , is added to account for the systemic           PyAstronomy only works with a linear law. The impact of
+velocity. For the "RM" component, we employed two distinct                 using different limb-darkening laws is explored in Sect.3. We
+models: ARoME (Boué et al. 2013) and Ohta et al. (2005) (imple-            use the limb-darkening toolkit LDTk6 (Parviainen & Aigrain
+mented in PyAstronomy, Czesla et al. 2019).                                2015), which is a package that automates the computation of the
+     The measurement of the Doppler shift of spectra can be made           limb-darkening profiles using specific intensity spectra gener-
+using, for example, the iodine cell technique (Butler et al. 1996)         ated from the PHOENIX spectral library (Husser et al. 2013). This
+                                                                           code allows the fit of limb-darkening profiles in specific, user
+3
+     = ni=1 σ12 , for n flux points with uncertainty σn .
+     1P
+                                                                            5
+    σ2        n
+                                                                                Available on: http://www.astro.up.pt/resources/arome/
+4                                                                           6
+  https://https://github.com/EduardoCristo/CaRM                                 https://github.com/hpparvi/ldtk
+
+                                                                                                                     Article number, page 3 of 20
+                                                        A&A proofs: manuscript no. crm
+
+provided, wavelength bins. To retrieve the coefficients, LDTk              definition, the chains (which are picked from a randomly drawn
+uses, in addition to the wavelength interval, the effective temper-        distribution from the priors), and log likelihood are provided to
+ature of the star T eff , the logarithm of the stellar surface grav-       the Markov chain Monte Carlo (MCMC) implementation emcee
+ity log(g), and the stellar metallicity [Fe/H]. We adopted an              (Foreman-Mackey et al. 2013). Each evaluation of the model is
+approach similar to the photometric transmission spectroscopy,             computationally expensive; however, with the parallelization po-
+where the limb-darkening profile is calculated integrating over            tentialities, the sampling is accelerated, reducing the overall time
+the full range of the wavelength bin. A word of caution is needed,         of computation.
+though, since the RM effect is a consequence of the shape varia-               The MCMC runs in two distinct phases. The burn-in is used
+tion of the stellar lines in a given wavelength range. Wavelength          to sample the posterior distributions and narrow the range of val-
+trends on the strength of individual spectral lines would change           ues of each parameter. After this, the final position of the walkers
+the limb-darkening profiles, which can potentially mimic chro-             is saved and used as the initial position for the production phase.
+matic variations.                                                          The fit of the chromatic data has a similar process. The major
+    CaRM also offers the possibility to model the activity-                distinction is the use of the updated parameters, fixing the con-
+induced RV signal using two approaches: adding a linear phase-             stant parameters from the white-light RV fitting. After the code
+dependent slope to the data and adding a GP model. The former              runs for all the passbands, the information is stored for analysis.
+takes into account long-term trends due to stellar rotation and the
+effect of stellar activity in the out-of-transit slope, while the latter
+can be used to try to model in-transit variability (e.g., occulted         3. The limb-darkening impact
+spots or granulation).                                                     Limb darkening is a radial effect produced by the observation
+    For the linear slope, if the transit window is provided, the           of atmospheric stellar layers at different temperatures. From
+code can identify the in-transit and out-of-transit measurements.          the perspective of the observer, the effective optical depth de-
+This is fitted simultaneously with the RM curve.                           creases with increasing radius due to lower gas density and
+    For the GP analysis, CaRM calls the celerite RealT erm ker-            a shorter line-of-sight distance through the star. Espinoza &
+nel (Foreman-Mackey et al. 2017). This requires the definition
+of the log of amplitude and timescale, log(a) and log(τ), of the
+residual RV signal. The GP kernel takes the following functional                                          λ = 0◦                λ = 30◦                λ = 60◦
+form:
+                                                                                                         Tef f = 4250K         Tef f = 5800K         Tef f = 7500K
+k(φ) = ae−φτ ,                                                      (2)                             10                    10                    10
+where φ is the orbital phase.                                                                        5
+                                                                           Non-linear
+
+
+
+
+                                                                                                                           5                     5
+                                                                            RV[m/s]
+
+
+
+
+                                                                                                     0                     0                     0
+2.4. Implementation                                                                                 −5                   −5                    −5
+                                                                                              −10                        −10                   −10
+CaRM is developed in a blend of Python3 and Cython3 with
+common standard packages such as Numpy and Scipy. The RM                                                                                       −15
+models are chosen by the user employing an input file. This file                                     3                     3                     3
+consists of a set of instructions to fit both the white light (i.e., us-
+                                                                             Non-linear−Linear
+
+
+
+
+                                                                                                     2                     2                     2
+                                                                              RV[×10 cm/s]
+
+
+
+
+ing the full passband of the instruments) and the chromatic data.
+                                                                                                     1                     1                     1
+There we define the stellar and orbital properties combined with
+the selection of the RM model. As input, we can select the pre-                                      0                     0                     0
+ferred limb-darkening law and provide stellar parameters such                                       −1                   −1                    −1
+as the radius, the effective temperature, log-surface gravity, and                                  −2                   −2                    −2
+metallicity (Table 1 and the documentation available on CaRM’s
+                                                                                                    −3                   −3                    −3
+page). Furthermore, in the same file, we provide the inputs and
+the initial estimates of the model parameters, or if each parame-                                    3                     3                     3
+                                                                             Non-linear−Quadratic
+
+
+
+
+ter must be fitted or not with a given prior. The range of the priors                                2                     2                     2
+                                                                                RV[×10 cm/s]
+
+
+
+
+and the possibility of some parameters to be independently fit of
+                                                                                                     1                     1                     1
+each night can be enabled. The code assumes that if the prior
+is not declared, the corresponding parameters are fixed with the                                     0                     0                     0
+value provided by the user input values.                                                            −1                   −1                    −1
+    A call of the code starts to build the “results” file in which                                  −2                   −2                    −2
+the parameters provided by the user are stored (see Fig. 1). The                                    −3                   −3                  −3
+times of observation for each epoch are converted into orbital                                            −3   0   3           −3 0       3           −3   0     3
+phases using the input values for the period and the mid-transit                                                           Orbital phase (×100)
+time. The passbands and stellar parameters are used to compute
+the limb-darkening coefficients, for the specified law, with LDTk.
+                                                                           Fig. 2. Stellar temperature impact, in RVs, in the limb-darkening laws.
+For the combined white light and chromatic analysis, the first             Top row: RM curve (computed with ARoME), with increasing spin-orbit
+data set that is run is for the white-light RVs. After this fitting,       misalignment, for three temperatures in the temperature range of the
+taking advantage of the higher S/N, it is possible to use the com-         FGK stars. Middle and bottom row: Residuals’ variation (in tenths of
+puted parameters to constrain the chromatic run (assuming they             cm/s) between a linear and a quadratic law. The RV scale is constant to
+are wavelength independent). The best-fit model values can be              emphasize the variation of the residuals’ amplitude with stellar temper-
+obtained, in an automated way and by user definition, as the               ature.
+posterior maximum probability or median solutions. The prior
+Article number, page 4 of 20
+                                                  E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+                                       08/09/2006                                     20/07/2007                                      29/08/2007
+            −1.88                                                  −1.86                                          −1.875
+RV [km/s]
+
+
+
+
+            −1.90                                                  −1.88                                          −1.900
+            −1.92                                                  −1.90                                          −1.925
+            −1.94                                                  −1.92
+                                                                                                                  −1.950
+            −1.96                                                  −1.94
+                                                                                                                  −1.975
+
+                                                                                                                     130
+                      200                                            120
+                                                                                                                     120
+                      175
+                                                                                                                     110
+            SNR
+
+
+
+
+                                                                     100
+                      150
+                                                                                                                     100
+                      125                                             80                                              90
+                      100
+                                                                      60                                              80
+
+
+                                                                     2.2                                             2.4
+                      2.1
+                      2.0                                                                                            2.2
+            Airmass
+
+
+
+
+                                                                     2.0
+                      1.9                                                                                            2.0
+                      1.8                                            1.8
+                                                                                                                     1.8
+                      1.7
+                      1.6                                            1.6                                             1.6
+                            0.00     0.05        0.10       0.15           0.00     0.05        0.10       0.15            0.00     0.05        0.10       0.15
+                                   Days since first epoch                         Days since first epoch                          Days since first epoch
+
+
+Fig. 3. RVs of HD 189733b retrieved from the CCF header for the white light. The error bars are not visible since they are smaller than the
+dimension of the markers. In the same column, the associated S/N near 580 nm and the airmass is a function of the number of days since the first
+epoch. The average signal-to-noise is 178, 102, and 116, respectively.
+
+
+Jordán (2016) studied the impact of the different limb-darkening                         despite the precision being able to be lower for single mea-
+laws (sect. A) in transit light curves. They conclude that, com-                         surements (depending, e.g., on the magnitude or spectral type).
+paring the limb darkening recovered for a number of Kepler tar-                          For the simulated hot-Jupiter system, the peak difference (< 25
+gets, there are biases introduced that are particularly relevant for                     cm s−1 ) is below the precision of most state-of-the-art spectro-
+noncentral transits. This can affect the determination of the stel-                      graphs. As such, we would not be able to measure differences
+lar inclination, semi-major axis (a/R? ), and the planet radius                          that originate from the choice of the limb-darkening law and
+(Rp /R? ). The proposed solution to partly solve these biases is                         which could produce some chromatic variability.
+to let the limb-darkening coefficients free with high polynomial
+order limb-darkening laws.
+                                                                                         4. Observations and data reduction
+    To verify if the choice of the limb-darkening law can pro-
+duce false transmission spectroscopy features, we assessed the                           To apply CaRM to the observations of HD 189733b and WASP-
+impact in RVs, assuming that the intrinsic law that models the                           127b, we computed the RVs using the CCF method. The CCFs
+stellar limb-darkening profile of the simulated system is non-                           from each observation were computed by the HARPS and
+linear. For this, we fit the limb-darkening laws (whose profiles                         ESPRESSO data reduction software packages (DRS version 3.4
+are compared in Fig. A.1) with the LDTk package for a simu-                              and 2.2.8, respectively), and they are provided per order and per
+lated typical system with a hot Jupiter (parameters in Table B.1).                       slice (ESPRESSO).
+The impact of the laws in the RM was computed with the aver-
+age temperature range (i.e., from minimum to maximum) of the
+                                                                                         4.1. HD 189733b
+FGK stars. We then compared the Rossiter-McLaughlin anoma-
+lies, computed with ARoME, to quantify the differences in RVs                            The HD 189733b data consists of three sets of observations taken
+between linear and quadratic laws with the underlying nonlinear                          on 8 September 2006, as well as 20 July and 29 August 2007
+law (Fig. 2).                                                                            with HARPS (Fig. 3). This corresponds to the same data ana-
+    The RVs’ comparisons show the same global behavior, with                             lyzed in Di Gloria et al. (2015). HARPS is a fiber-fed spectro-
+the quadratic law presenting the lowest residuals overall. In ad-                        graph installed on the 3.6 m telescope Cassegrain in La Silla. It
+dition, there is an increasing trend in the amplitude of the lin-                        covers a spectral range between 378 nm and 691 nm, distributed
+ear residuals, whilst there is a slight decrease for the quadratic                       over 71 echelle orders. The observations were acquired under
+law. ESPRESSO, for example, has achieved a precision of < 30                             the programs 072.C-0488(E), 079.C-0828(A) (PI:Mayor), and
+cm s−1 (Suárez Mascareño et al. 2020) on multiple observations,                          079.C-0127(A) (PI: Lecavelier des Étangs). The exposure time
+                                                                                                                                    Article number, page 5 of 20
+                                                           A&A proofs: manuscript no. crm
+
+                                      24/02/2019                                                           17/03/2019
+            −9.270
+                                                                               −9.270
+            −9.275
+RV [km/s]
+
+
+
+
+                                                                               −9.275
+            −9.280
+                                                                               −9.280
+            −9.285
+                                                                               −9.285
+
+
+
+                      60                                                           55
+
+                      50                                                           50
+             SNR
+
+
+
+
+                                                                                   45
+                      40
+                                                                                   40
+                      30
+                                                                                   35
+                      20
+
+
+                      2.5
+                                                                                  1.8
+            Airmass
+
+
+
+
+                      2.0                                                         1.6
+
+                                                                                  1.4
+                      1.5
+                                                                                  1.2
+                      1.0
+                            0.0   0.1               0.2             0.3                 0.0            0.1               0.2             0.3
+                                  Days since first epoch                                               Days since first epoch
+
+
+Fig. 4. RVs retrieved from the CCF header for the white light and respective error bars for each night for WASP-127b. In the same column, the
+associated S/N near 580 nm and the airmass is a function of the number of days since the first epoch.
+
+
+was set to 900s for the first night and 300s for the following one.        to-noise (S/N) and it is caused by an increase in the airmass (see
+The detector was set for the fast readout and low gain mode,               Fig. 4).
+which offers a lower overhead between exposures (23s when
+compared with 180s for the high gain mode) at the expense of
+increased readout noise.                                                   5. The transmission spectrum of HD 189733b
+     The CCFs were produced cross-correlating with a K0 spec-
+                                                                           5.1. The white-light RM fit
+tral template binary mask, closely matching the spectral type of
+the host star, HD 189733 (K2 V from Gray et al. 2003). This                As presented in Santos et al. (2020) for HD 209458b, the first
+choice is is different from that that adopted by Di Gloria et al.          step to retrieve the transmission spectrum is to fit the white-light
+(2015), which used the reduction available in the ESO archive.             data with the RM model. This is performed to fix wavelength-
+That reduction used a different mask, G2, for the last two nights.         independent parameters using the higher S/N data. We used the
+                                                                           ARoME model and adopted, as a reference, most parameters from
+                                                                           Triaud et al. (2009), which is the same source from the non
+4.2. WASP-127b                                                             model-specific parameters used by Di Gloria et al. (2015) (see
+                                                                           Table E.1). We also used the updated stellar parameters, with the
+The observations of WASP-127b were acquired on the 24 Febru-               exception of the stellar radius, derived in Sousa et al. (2008) and
+ary and 17 March 2020 under the GTO program ID 1102.C-0744                 listed in SWEET-CAT 7 (Santos et al. 2013) which compiles sets
+(PI: F. Pepe). In total, there are 148 RV measurements with 300s           of stellar atmospheric parameters derived, when possible, with a
+of integration. The spectrograph was set to singleHR21 mode                homogeneous methodology for planet host stars.
+with a spectroscopic HR (which corresponds to the highest pre-                  The initial value for the mean systematic velocity of the star
+scribed RV precision of the instrument), one UT, slow reading,             Vsys (−1.9 km s−1 ) was estimated by observation of the data, and
+and 2 × 1 binning. The RVs were extracted using a G8 mask as               it is only a rough estimate. In Fig. 3 we see that, taking the aver-
+provided by the ESPRESSO DRS. This same data were analyzed                 age position of the mid-transit as a reference, this value is quite
+by Allart et al. (2020) to study the atmosphere of WASP-127b in            variable. This variation is expected between observations as a
+high resolution.                                                           consequence of the nightly zero point, which can have an origin
+    The inspection of the data shows hints of a low amplitude              in the different calibrations performed at the beginning of each
+RM effect. The after transit RVs of the first night reveal an in-          night for different observations, or as a result of stellar variabil-
+creased dispersion and average error when compared with the
+                                                                           7
+rest of the data. This is accompanied by a decrease in the signal-             https://www.astro.up.pt/resources/sweet-cat/
+
+Article number, page 6 of 20
+                                    E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+Table 2. Set of priors for the white-light fit with ARoME for HD 189733b.                40
+In the table G represents a normal distribution where the first value cor-
+responds to the mean and the second is for the standard deviation. Also                  30
+U represents the uniform distribution with the respective lower and up-                  20
+per boundaries. The chromatic posteriors are not represented in the table
+as they change from bin to bin; the corner plots are in section 7.                       10
+
+
+
+
+                                                                             RV [m/s]
+                                                                                          0
+              Parameter             Prior
+              Vsys [km s−1 ]        U(−2.2, −1.6)                                        10
+              K [km s−1 ]           G(0.20196, 0.1)                                      20
+              Rp /R?                G(0.1581, 0.01581)
+                                                                                         30
+              v sin i? [km s−1 ]    G(3.05, 0.1)
+              σW [m s−1 ]           G(0, 25)                                             40
+                                                                                               0.02        0.00            0.02        0.04
+                                                                                                                   Phase
+Table 3. Posterior distribution of the white-light fitted parameters for
+the preferred solution of HD 189733b. The values correspond to the                                            res = 1.7;    = 1.7
+median of the distribution and the uncertainties correspond to a 68%
+confidence interval. The subscript numbers represent the posterior me-                  10.0
+dian of the values that were fitted independently for each observation.                  7.5
+        Parameter             Value         Uncertainty                                  5.0
+        Vsys, 0 [km s−1 ]
+
+                                                                             RV [m/s]
+                              −1.91934      ±0.00019                                     2.5
+        Vsys, 1 [km s−1 ]     −1.89739      ±0.00016
+        Vsys, 2 [km s−1 ]     −1.91172      ±0.00034                                     0.0
+        Rp /R∗                0.18250       +0.0017/−0.0016                              2.5
+        K0 [km s−1 ]          0.2069        +0.0015/−0.0014
+        K1 [km s−1 ]          0.2107        ±0.0013                                      5.0
+        K2 [km s−1 ]          0.1838        ±0.0019                                      7.5
+        v sin i? [km s−1 ]    3.253         ±0.05                                              0.02         0.00           0.02        0.04
+        σW, 0 [m s−1 ]        1.06          ±0.14                                                                   Phase
+        σW, 1 [m s−1 ]        1.32          +0.13/−0.14
+        σW, 2 [m s−1 ]        2.08          ±0.14
+                                                                             Fig. 5. HD 189733 RM fit. Top: Best fit model (solid red) of the com-
+                                                                             bined observations of HD 189733b with HARPS. The gray area corre-
+                                                                             sponds to a random sample of the posterior about the highest likelihood.
+ity8 . We chose to give a comprehensive uniform prior to account             The data points present two error bars, the green corresponding to the
+for these variations.                                                        original RVs’ uncertainties computation from the CCF method and the
+     The spin-orbit angle prior was fixed to the Triaud et al.               black after quadratically adding the white-noise level fitted to the data.
+(2009) estimate using the classic RM approach, −0.85+0.28       ◦
+                                                           −0.32 (us-        Bottom: Residuals after subtraction of the data from the best-fit. The
+ing also the same dataset). Other estimates from literature, using           lighter yellow represents the ingress and egress and the darker the re-
+different data sets or techniques, such as −1.4 ± 1.1◦ from Winn             gion where the planet is fully in front of the stellar disk. At the top of
+et al. (2006), −0.35 ± 0.3◦ and −0.67 ± 0.3◦ (independently es-              the residual’s plot, σres represents the average value of the RVs’ residual
+timated from two transits) from Collier Cameron et al. (2010)                dispersion, σW is the estimate of the jitter velocity, and σ is the average
+                                                                             uncertainty in the residual RVs.
+employing the line profile tomography technique, or −0.4 ± 0.2◦
+from Cegla et al. (2016) who used the reloaded RM technique,
+are compatible with the one adopted and they suggest an aligned
+orbit. The projected rotational velocity of the star (v sin i? ) was         a similar value as (Di Gloria et al. 2015), but it is important to
+first estimated by Bouchy et al. (2005) using the ELODIE spec-               note that there is a variability of 0.03 km s−1 between the aver-
+trograph, from the following line broadening method: 3.5 ± 1.0               age out-of-transit of the night with the highest and lowest value.
+km s−1 . Cegla et al. (2016) recovered the rotational profile of HD          This should not greatly impact the fit; nevertheless, the RM am-
+189733 and excluded the rigid body rotation with a high degree               plitude does not have a strong dependence on this parameter and
+of confidence. They discuss that considering the rigid body ro-              the variation represents a small percentage of the value we used
+tation in these cases biases the velocities’ (v sin i? ) computation         (Santos et al. 2020). The width of the nonrotating star β0 depends
+toward a lower value, and that it can produce wave-like residu-              on measurements of the CCF width of a sample of stars and in-
+als such as the ones observed by Triaud et al. (2009). We chose              corporates the instrumental profile. We used the calibration done
+to fit the velocity with a Gaussian prior centered on the value              for HARPS data, similar to the one presented in Santos et al.
+from Triaud et al. (2009) after the correction (minimizing the               (2002).
+RM residuals), as the RM models used by CaRM do not include                       The white light was set to run with 50 chains with an ini-
+stellar differential rotation.                                               tial burn-in phase with 1500 steps and 3000 for the production,
+     The value adopted for σ0 , that is, the width of the best Gaus-         using as an initial guess the parameters from Table E.1 and the
+sian fit, results from the averaged measurement of the out-of-               priors from Table 2. The individual fits of the three observations
+transit CCF widths obtained from a Gaussian fit. We estimate                 and residuals after subtraction of the best fit model are presented
+                                                                             in Fig. D.1. By inspection, there is some structure in the resid-
+8
+  We note that this star is chromospherically active (Bouchy et al.          uals of each night that turns out to be more evident when the
+2005; Boisse et al. 2009).                                                   residual RVs are combined (Fig. 5). The HARPS data of HD
+                                                                                                                           Article number, page 7 of 20
+                                                            A&A proofs: manuscript no. crm
+
+     0.161                                                                     0.161
+                                                                      run1                                                              Pont+ (2013)
+     0.160                                                            run2     0.160                                                    CaRM
+                                                                      run3
+     0.159                                                                     0.159
+
+     0.158                                                                     0.158
+RP /R∗
+
+
+
+
+     0.157                                                                     0.157
+
+     0.156                                                                     0.156
+
+     0.155                                                                     0.155
+
+     0.154                                                                     0.154
+
+     0.153                                                                     0.153
+
+
+
+                                                                               0.164
+     0.164
+                                                                               0.162
+
+     0.162
+RP /R∗
+
+
+
+
+                                                                               0.160
+
+
+     0.160                                                                     0.158
+
+
+                                                                               0.156
+     0.158         Di Gloria+ (2015)                                                          Oshagh+ (2020)
+                   CaRM                                                                       CaRM
+                                                                               0.154
+             400         450       500      550       600       650      700            400        450         500      550       600     650      700
+                                    Wavelength [nm]                                                             Wavelength [nm]
+
+
+
+Fig. 6. HD 189733b transmission spectra. Top left: Comparison of the transmission spectra retrieved with CaRM, with ARoME, for different setups
+(see text). The bins centered near 545nm are aligned for better comparison. After, a comparison between our result and Pont et al. (2013) observed
+with Hubble (STIS), Di Gloria et al. (2015) with HARPS, and Oshagh et al. (2020) which combines HARPS and CARMENES data. Shifts where
+applied to compare with the various literature sources.
+
+
+189733b have been extensively analyzed in the literature (e.g.,                    The median of the posterior distribution and uncertainties of
+Triaud et al. 2009; Di Gloria et al. 2015; Cegla et al. 2016), and             the fitted parameters are in Table 3. The K parameter, with a con-
+similar residual structures have been found. Some hypotheses                   tribution from the Keplerian amplitude and variability, differs the
+that were proposed to explain this are differential rotation, spot             most for the third night of observations. During this night, the
+crossing, or convective blueshift (CB).                                        beginning of the transit was not observed and roughly half of
+     The RM models we include assume a rigid body rotation for                 the data points correspond to out-of-transit measurements (Fig.
+the star, which is equivalent to fix the stellar surface rotational            D.1). It can be seen in the residuals, in Fig. 5, that structures
+velocity. It is known that stars possess differential rotation, in             with an amplitude up to ∼ 2.5 m s−1 do not correspond to in-
+particular the Sun, which is a function of the latitude. Cegla et al.          transit events. The higher level of activity also affects the jitter
+(2016) addressed this issue with the reloaded RM, which does                   amplitude, which is the highest from the three nights. The me-
+not assume any specific line profile (and then velocity profile)               dian value of β0 is in line with the value reported by Di Gloria
+to the occulted areas by the planet. They find that with differen-             et al. (2015). For the projected rotational velocity, the median
+tial rotation in the model, the wave-like features vanish. This star           value of the posterior seems to tend to a higher value, standing
+has also been reported to be active (Bouchy et al. 2005) and mul-              between the value reported by Triaud et al. (2009) and Bouchy
+tiple events of spot crossing have been detected in photometric                et al. (2005).
+transits (Pont et al. 2013). In the context of the RM, similar spot-
+crossing events (phase aligned) seem unlikely with observations                5.2. Transmission spectrum
+that are taken far apart in time. Furthermore, the effect would
+have to be present during the complete duration of the transit, as             The hot Jupiter HD 189733b has been extensively studied since
+the residuals have the same time span. Finally, CB (e.g., Shporer              its discovery (Bouchy et al. 2005). The bluer side of the optical
+& Brown 2011), which is caused by the disk-integrated differ-                  transmission spectrum of HD 189733b was reported to present a
+ences in brightness from the hotter upward-flowing material and                high radius-wavelength slope (Pont et al. 2008; Sing et al. 2008;
+the downward-flowing one, is a hypothesis that also needs to be                Di Gloria et al. 2015) which is not often seen in the transmis-
+considered. In ARoME, the effect of the CB is said to be negli-                sion spectra of exoplanets of this type, a possible signature of
+gible, as it only adds a constant offset to the RVs and does not               Rayleigh scattering. Furthermore, there is no evidence for the
+modify the RM signal. Despite this, Albrecht et al. (2012) shows               detection of wings of the sodium doublet, while their cores are
+that although symmetric, it contributes to distortions in ampli-               detected (e.g., Wyttenbach et al. 2015; Seidel et al. 2020). With
+tude of the RM signal as a result of distortions of the line profiles          the low amplitude water feature, the presence of an extended at-
+from the center to the stellar limb (Dravins et al. 2021).                     mosphere dominated by submicron haze particles seems to dom-
+Article number, page 8 of 20
+                                   E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+Table 4. Set of priors for the chromatics fit with ARoME for HD 189733b.   6. We preferred run2 (chromatic fit priors in Table 4) since it
+                                                                           minimizes the number of parameters in the model and, at the
+               Parameter          Prior                                    same time, can account for the chromatic variations during tran-
+               Vsys [km s−1 ]     U(−2.2, −1.6)                            sit. The first runs present problems when fitting the out-of-transit
+               K [km s−1 ]        G(0.20196, 0.1)                          slope in particular for the third night, as there is no available data
+               Rp /R?             G(0.1581, 0.01581)                       before ingress. Despite this, the comparison between retrievals
+               σW [m s−1 ]        G(0, 50)                                 show a good agreement at the 1σ level (Fig. 6 and Table C.1 for
+                                                                           the preferred solution).
+                                                                                To check the validity of fixing parameters from the white
+inate the spectra from visible to infrared wavelengths (Sing et al.        light to the chromatic runs, in particular the ones associated with
+2008, 2009).                                                               the ARoME model, we decided to measure the average out-of-
+     The chromatic Rossiter-McLaughlin method was applied                  transit CCF width as a function of the wavelength. We found
+twice to this target in the literature. The work of Di Gloria et al.       a positive slope from blue to red wavelengths, with an average
+(2015) found, with the same HARPS data analyzed here, the                  value which corresponds to the white-light σ0 (Table E.1). To
+same strong wavelength radius slope consistent with the obser-             check if this variation affected the transmission spectrum, we
+vations of Pont et al. (2008). The value of the slope from HARPS           provided as input to the code the measured σ0 instead of fixing
+data using the RVs obtained through the CCF method is larger               it to the white-light value. Since β0 is correlated with σ0 , these
+when compared with the HST observations. Later, the study of               variations also affect its value. We then quadratically added the
+Oshagh et al. (2020) shows that it is possible to obtain a slope           difference between the bin CCF width and the white-light value.
+closer to the one present on the transmission spectrum derived             There were no significant changes, within the error bars, on the
+from HST data, using RVs obtained via template matching (But-              final transmission spectrum. In addition to this, we also checked
+ler et al. 1996; Anglada-Escudé & Butler 2012). In the same                if the transmission spectrum could be the result of wavelength-
+paper, the hypothesis is raised that the standard templates from           dependent BIS variations. For this, we subtracted the white-light
+the HARPS DRS can contain blended lines that contribute to                 BIS from the value for each bin and compared it with the general
+changes in the retrieved RVs, contaminating the transmission               shape of the transmission spectrum. The BIS value corresponds
+spectrum. Alternatively, Oshagh et al. (2014) and Boldt et al.             to a few percent of the CCF widths; however, we did not find a
+(2020) show that stellar activity, such as spots of faculae, can           correlation with the radius variations.
+mimic broadband features such as the slopes from Rayleigh scat-
+tering mechanisms. In particular, the activity seems to affect the
+RVs’ observations producing variable slopes. Nevertheless, the             5.2.1. Transmission spectrum modeling with PLATON
+probability of the activity giving an origin to a coherent (in time)
+strong feature is low, in particular with data from several transits.      To analyze the preferred transmission spectrum, we used
+     To retrieve the transmission spectrum of HD 189733b, we               PLATON (Zhang et al. 2019, 2020). This tool is a Python pack-
+used the standard RVs, computed with the CCF method with the               age that computes transmission spectra and allows one to fit the
+default DRS masks (K0). As described in section 2, we can use              transmission models to retrieve atmospheric characteristics us-
+two methods that help to mitigate the impact of stellar activity           ing observational data (Zhang et al. 2020).
+in the retrieved transmission spectrum. In Santos et al. (2020),               As a template to run the retrieval, we used the publicly
+the slope K was set as a free parameter (for each night). Di Glo-          available code example 9 . We considered an isothermal atmo-
+ria et al. (2015) and Oshagh et al. (2020) fitted the out-of-transit       spheric profile, which constitutes an adequate approximation
+points of each night separately and removed a linear trend before          (e.g., Lecavelier Des Etangs et al. 2008; Heng & Kitzmann 2017)
+fitting the RM profile. In this context, K must be interpreted not         for the atmospheric layers probed by transmission spectroscopy
+purely as the Keplerian amplitude, but a combination of it with            in the visible, with equilibrium chemistry. The stellar and plane-
+the time-dependent linear slope. The in-transit observation can            tary radius were set with a normal distribution, with the standard
+also be affected by activity. Potential occultations of stellar spots      deviations and mean set to the values provided in Table E.1, tak-
+or faculae are observed in the residuals, with a profile similar to        ing a broader radius prior (3σ) to account for shifts in the average
+the RM anomaly. This is seen in Fig. 5 and discussed in section            radius of the transmission spectrum. We used the value reported
+5.1. Di Gloria et al. (2015) tried to mitigate the effect of these         by Triaud et al. (2009) for the planet mass (G(1.138, 0.025)) and
+residuals by subtracting the residuals that result from the white-         the posterior values reported in Zhang et al. (2020) for the other
+light fit from each chromatic bin. With CaRM, we chose not to              parameters of HD 189733b. We used the priors G(1089, 120) for
+perform this as it does not account for the chromatic variations of        the temperature of the atmosphere, G(1.08, 0.23) for the loga-
+the phenomenon that gives origin to it. Furthermore, the contri-           rithm of the metallicity, and G(0.66, 0.09) for the C/O ratio. We
+bution of the convective blueshift is differential along the stellar       increased the range of the uniform prior for the logarithm of the
+disk, causing center-to-limb variations (Cegla et al. 2016; Rein-          scattering factor and maintained the error multiple, U(−2, 6) and
+ers et al. 2016). The line profile is deeper and thinner at the disk       U(0.5, 5), respectively. The stellar temperature is fixed in the
+center and broader and shallower at the limb. The subtraction of           run, with the value also reported in Table E.1.
+the white-light line profiles from the chromatics creates residuals            We tested the retrieval comparing the evidence of a flat
+of variable width and depth (Dravins et al. 2021).                         model (no radius variation with wavelength) with one contain-
+     We performed three runs with CaRM to assess the impact on             ing Rayleigh scattering, fixing the scattering slope parameter to
+the transmission spectrum of different setups:                             4 (Fig. 7), and a combination of Rayleigh scattering and Na.
+                                                                           The Bayesian evidence was measured for each scenario using
+ – Gaussian processes with a linear slope ξ (run1);                        the built-in nested sampler to fit the transmission models. The
+ – fit the Keplerian semi-amplitude K (run2);
+ – fit the linear slope (run3).                                            data suggest the model with Rayleigh scattering is preferred
+                                                                           over the flat model (with a logarithmic Bayesian evidence of
+The parameters in these runs were fitted for each observation in-
+                                                                           9
+dependently, and the transmission spectra are compared in Fig.                 https://github.com/ideasrule/platon
+
+                                                                                                                    Article number, page 9 of 20
+                                                           A&A proofs: manuscript no. crm
+
+
+          0.161                                 Calculated (unbinned)               0.161                                                Calculated (unbinned)
+                                                Calculated (binned)                                                                      Calculated (binned)
+          0.160                                 Observed                            0.160                                                Observed
+
+          0.159                                                                     0.159
+
+          0.158                                                                     0.158
+ RP/R *
+
+
+
+
+          0.157
+
+
+
+
+                                                                           RP/R *
+                                                                                    0.157
+          0.156                                                                     0.156
+          0.155                                                                     0.155
+          0.154                                                                     0.154
+          0.153                                                                     0.153
+                  400   450      500      550        600        650                          400          450          500       550        600       650
+                                 Wavelength (nm)                                                                       Wavelength (nm)
+
+Fig. 7. Atmospheric models’ fit of the preferred transmission spectrum with a flat profile (left) and adding Rayleigh scattering (right).
+
+
+ln(z) = 32.4 ± 0.1 versus ln(z) = 31.7 ± 0.1). The model consid-                       8
+ering sodium does not present any major difference with the one
+considering only Rayleigh, and the retrieval outputs an interme-                       6
+diate logarithmic evidence (ln(z) = 32.2 ± 0.1). The transmission                      4
+spectrum we obtained presents a good agreement when com-
+                                                                                       2
+                                                                            RV [m/s]
+
+
+pared with Di Gloria et al. (2015). Nevertheless, the evidence is
+not sufficient (with a Bayes factor of ∆ ln(z) = 0.7 ± 0.1), due to                    0
+the low resolution, to confirm the presence of Rayleigh scatter-                       2
+ing following the Kass & Raftery (1995) criteria (which requires
+∆ ln(z) > 3).                                                                          4
+                                                                                       6
+6. The transmission spectrum of WASP-127b
+                                                                                            0.04   0.03         0.02   0.01 0.00     0.01    0.02    0.03    0.04
+6.1. The white-light fit of WASP-127b                                                                                       Phase
+Similarly to the analysis of HD 189733b, we started fitting                                                            res = 1.9;   = 1.8
+the combined observation in the full wavelength range of
+                                                                                       8
+ESPRESSO with the ARoME RM model. The Vsys encompasses a
+comprehensive interval around the observed average. The Rp /R?                         6
+prior is a Gaussian distribution centered in the value provided by                     4
+Seidel et al. (2020) and the standard deviation corresponds to
+                                                                                       2
+                                                                            RV [m/s]
+
+
+
+
+the 1σ uncertainty. The spin-orbit misalignment angle, in con-
+trast with the previous study, has no published value using the                        0
+classic RM analysis. It has been discussed in Cegla et al. (2016)                      2
+that the reloaded RM analysis tends to give distinct values for
+the angle, which is attributed to center-to-limb convective varia-
+                                                                                       4
+tions. For a slow rotating star, such as WASP-127, we found that                       6
+the residuals are dominated by these variations (producing am-                         8
+plitudes ∼ cm s−1 to ∼ 1 m s−1 ) and uncertainties in the obliquity                         0.04   0.03         0.02   0.01 0.00     0.01    0.02    0.03    0.04
+from 10◦ ∼ 20◦ . It was chosen, as a result, to let the spin-orbit                                                          Phase
+angle vary using a normal distribution prior with the mean from
+Allart et al. (2020) and a standard deviation of 20◦ to account for
+the differences in the methods (priors summarized in Table 5).              Fig. 8. Combined data fit and residuals. The elements in the plots have
+The MCMC run parameters were set in the same way as for HD                  the same meaning as in Fig. 5.
+189733b for all bins. The combined data with the best fit model,
+as well as the residuals after subtraction from one to the other,
+are provided in Fig. 8.
+     The posterior distribution of the fitted parameters for the            subgiants. Despite this, the star seems to present a low variabil-
+white light is found in Table 6. The median systemic veloc-                 ity from these observations taken 21 days apart. The spin-orbit
+ities for the observed nights present very similar values. The              angle value, −150.6+8.1  ◦
+                                                                                                 −8.7 , has a difference of approximately 20
+                                                                                                                                             ◦
+
+host star is, in fact, very similar to the Sun, but, with 9.7 ± 1.0         when compared with the value from Allart et al. (2020) (Table
+Gyr and a larger radius (Allart et al. 2020), it is at the end of           E.1). This is at the top of the estimated interval by Cegla et al.
+its main-sequence phase and evolving toward the branch of the               (2016) for the difference between the values obtained from the
+Article number, page 10 of 20
+                                   E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+
+
+
+      0.115                                                                                                        Palle+ (2017)
+                                                                                                                   Chen+ (2018)
+                                                                                                                   Spake+ (2021)
+      0.110                                                                                                        CaRM
+
+
+      0.105
+ RP /R∗
+
+
+
+
+      0.100
+
+
+      0.095
+
+
+      0.090
+                         400           450           500          550     600    650                           700           750            800
+                                                                 Wavelength [nm]
+
+Fig. 9. WASP-127b transmission spectrum retrieved with CaRM, with ARoME, compared with other sources in the literature (Palle et al. 2017 with
+NOT/ALFOSC; Chen et al. 2018 with NOT/ALFOSC and GTC/OSIRIS; and Spake et al. 2021 with HST/STIS and TESS). The gray bars represent
+the wavelength intervals where the CCFs were masked to mitigate atmospheric contamination. The horizontal bars, in our retrieval, correspond to
+the binning in wavelength.
+
+Table 5. Set of priors for the white-light fit with ARoME for WASP-127b.   Table 6. Posterior distribution of the white-light fitted parameters for
+                                                                           WASP-127b. The elements of the table have the same meaning as be-
+           Parameter              Prior                                    fore.
+           Vsys [km s−1 ]         U(−9.775, −8.775)
+           Rp /R?                 G(0.10103, 0.010103)                             Parameter           Value          Uncertainty
+           λ [◦ ]                 G(−128.4, 20)                                    Vsys, 0 [km s−1 ]   −9.27656       ±0.0020
+           v sin i? [km s−1 ]     G(0.53, 0.07)                                    Vsys, 1 [km s−1 ]   −9.27694       ±0.0018
+           ξ [km]                 G(0, 0.1)                                        Rp /R∗              0.0974         +0.0046/−0.0045
+           σW [m s−1 ]            G(0, 25)                                         λ [◦ ]              −150.6         +8.1/−8.7
+                                                                                   ξ 0 [km s−1 ]       0.028          ±0.011
+                                                                                   ξ 1 [km s−1 ]       −0.016         ±0.010
+classical RM when compared to the reloaded RM. Despite this,                       σW, 0 [m s−1 ]      1.58           +0.17/−0.16
+the angle solutions are compatible at the 68% level.                               σW, 1 [m s−1 ]      1.47           +0.14/−0.15
+
+
+6.2. The transmission spectrum of WASP-127b
+                                                                           mission spectroscopy. Despite this, the rotational velocity of the
+WASP-127b is an exoplanet that orbits a bright star in a short             star is low. The amplitude of the Rossiter-Mclaughlin effect is
+orbital period (Table E.1). In terms of proximity to the star and          just ∼ 3 m s−1 , which is an order of magnitude lower than the
+radius, it can be classified as a hot Jupiter; however, in terms           amplitude of the RM detected on HD 189733b.
+of mass, it resembles more a member of the Neptune popula-                     The first complete study of WASP-127b found a cloud-
+tion. With 0.18 Jupiter masses (Lam et al. 2017) and just over             free atmosphere for this puffy planet with a strong Rayleigh-
+a Jupiter radius, it is one of the lowest density planets known.           scattering signature and features compatible with TiO and VO
+Its high insolation and low mass places it in the so-called Nep-           (Palle et al. 2017). The tentative signature of sodium is also
+tune desert (Lecavelier Des Etangs 2006; Mazeh et al. 2016).               claimed and was later confirmed at a 5σ level by Chen et al.
+Lam et al. (2017) estimate a large-scale height for this exoplanet         (2018). Allart et al. (2020) also found signatures of sodium that
+atmosphere (∼ 2350 km), which makes it a good target for trans-            are compatible both with Chen et al. (2018) and Spake et al.
+                                                                                                                    Article number, page 11 of 20
+                                                       A&A proofs: manuscript no. crm
+
+Table 7. Set of priors for the chromatic fits with ARoME for WASP-127b.   when compared to broadband transmission spectroscopy from
+                                                                          space. The precision on the transmission spectrum depends, in
+              Parameter         Prior                                     a first degree, on the ratio between the Rossiter-McLaughlin
+              Vsys [km s−1 ]    U(−10.275, −8.275)                        amplitude and the uncertainties on the RV measurements. The
+              Rp /R?            G(0.10103, 0.010103)                      uncertainties can be improved by incorporating multiple tran-
+              ξ [km]            G(0, 1)                                   sits, and better RM models are fundamental to disentangle be-
+              σW [m s−1 ]       G(0, 250)                                 tween the planet and stellar signatures. Taking this in considera-
+                                                                          tion, CaRM proves to be a valuable tool to retrieve and study the
+                                                                          transmission spectra of exoplanets using state-of-the-art spectro-
+(2021), but the water feature amplitude analysis at 1.3µm seems           graphs such as ESPRESSO and future HIRES@ELT.
+to indicate, at least partially, the presence of clouds. This is com-
+                                                                          Acknowledgements. The authors acknowledge the ESPRESSO project team
+patible with the upper limits established by Seidel et al. (2020)         for its effort and dedication in building the ESPRESSO instrument. This work
+using simultaneous photometry, but with the less precise HARPS            was supported by FCT - Fundação para a Ciência e a Tecnologia through
+data. The two observations of WASP-127b with ESPRESSO                     national funds and by FEDER through COMPETE2020 - Programa Operacional
+have both in-transit and out-of-transit data, which allows for a          Competitividade e Internacionalização by these grants: UID/FIS/04434/2019;
+                                                                          UIDB/04434/2020; UIDP/04434/2020; PTDC/FIS-AST/32113/2017 &
+better determination of the activity-induced slope. We chose then         POCI-01-0145-FEDER-032113; PTDC/FIS-AST/28953/2017 & POCI-
+to fix the RV semi-amplitude and fit Vsys , Rp /R? , ξ, and log(σW ),     01-0145-FEDER-028953; PTDC/FIS-AST/28987/2017 & POCI-01-0145-
+with the priors from Table 7.                                             FEDER-028987. O.D.S.D. is supported in the form of work contract (DL
+     We decided not to use GPs with this data set, as there are no        57/2016/CP1364/CT0004) funded by national funds through Fundação para
+clear structures seen in the residuals (Fig. D.2). The analysis of        a Ciência e Tecnologia (FCT). The INAF authors acknowledge financial sup-
+                                                                          port of the Italian Ministry of Education, University, and Research with PRIN
+the transmission spectrum obtained with CaRM (Fig. 9, Table C.2)          201278X4FL and the "Progetti Premiali" funding scheme). N.J.N acknowledges,
+does not reveal broadband features, in contrast to what has been          additionally, support from FCT through the project CERN/FIS-PAR/0037/2019.
+found for the previous target. At low resolution, it is compatible        J.H.C.M. is supported in the form of a work contract funded by Fundação para
+with the conclusions of Palle et al. (2017), Chen et al. (2018),          a Ciência e Tecnologia (FCT) with the reference DL 57/2016/CP1364/CT0007;
+                                                                          and also supported from FCT through national funds and by FEDER-Fundo Eu-
+and Spake et al. (2021). In fact, the transmission spectrum pre-          ropeu de Desenvolvimento Regional through COMPETE2020-Programa Opera-
+sented in Palle et al. (2017) has a stronger slope in bluer regions       cional Competitividade e Internacionalização for these grants UIDB/04434/2020
+that we cannot probe because it is outside the wavelength range           & UIDP/04434/2020, PTDC/FIS-AST/32113/2017 & POCI-01-0145-FEDER-
+of ESPRESSO. Given the flatness of the retrieved spectrum and             032113, PTDC/FIS-AST/28953/2017 & POCI-01-0145-FEDER-028953,
+                                                                          PTDC/FIS-AST/29942/2017. R. A. is a Trottier Postdoctoral Fellow and
+large error bars, we did not try to model it with PLATON.                 acknowledges support from the Trottier Family Foundation. This work was
+                                                                          supported in part through a grant from FRQNT. This work has been carried
+                                                                          out within the framework of the National Centre of Competence in Research
+7. Conclusions                                                            PlanetS supported by the Swiss National Science Foundation. The authors
+                                                                          acknowledge the financial support of the SNSF. ASM, JIGH, CAP and
+CaRM is a semi-automatic code that uses the chromatic Rossiter-           RR acknowledge financial support from the Spanish Ministry of Science
+McLaughlin effect to retrieve the transmission spectra of exo-            and Innovation (MICINN) project PID2020-117493GB-I00, and from the
+planets. In this paper, we described the code and studied the vari-       Government of the Canary Islands project ProID2020010129. JIGH also
+                                                                          acknowledges financial support from the Spanish MICINN under 2013 Ramón
+ables to be considered to use this method.                                y Cajal program RYC-2013-14875. This work has been carried out in the frame
+    We used the code on HD 189733b with HARPS data and                    of the National Centre for Competence in Research “PlanetS” supported by the
+found similar results when compared with previous authors us-             Swiss National Science Foundation (SNSF). This project has received funding
+ing the same method. The white-light RM fit showed that the               from the European Research Council (ERC) under the European Union’s
+                                                                          Horizon 2020 research and innovation programme (project Spice Dune, grant
+model is not fully capable of reproducing the observations. The           agreement No 947634, project SCORE, grant agreement No 851555). V.A.
+residuals obtained after the subtraction of the best-fit model            acknowledges the support from FCT through Investigador FCT contract nr.
+show an RM-like pattern that has been previously attributed to            IF/00650/2015/CP1273/CT0001.
+spot-crossing events, differential stellar rotation, or CB (Triaud
+et al. 2009; Di Gloria et al. 2015; Cegla et al. 2016; Dravins et al.
+2021).
+    With PLATON, the planetary transmission spectrum was ana-             References
+lyzed, and we found that a model containing Rayleigh scattering           Albrecht, S., Winn, J. N., Johnson, J. A., et al. 2012, ApJ, 757, 18
+is preferred over a flat one. We do not have enough evidence with         Allart, R., Pino, L., Lovis, C., et al. 2020, Astronomy & Astrophysics, 644, A155
+this method to confirm the presence of the haze. Yet, Sing et al.         Anglada-Escudé, G. & Butler, R. P. 2012, The Astrophysical Journal Supple-
+                                                                             ment, 200, 15
+(2016) were able to confirm it using Hubble and Spitzer Space
+                                                                          Baranne, A., Queloz, D., Mayor, M., et al. 1996, Astronomy and Astrophysics
+Telescopes observations.                                                     Supplement Series, 119, 373
+    For WASP-127b, the white-light fit shows a rather stable sys-         Barman, T. 2007, ApJ, 661, L191
+tem in terms of the systemic velocity. The spin-orbit misalign-           Boisse, I., Moutou, C., Vidal-Madjar, A., et al. 2009, A&A, 495, 959
+ment found with the classical RM analysis shows a difference              Boldt, S., Oshagh, M., Dreizler, S., et al. 2020, Astronomy & Astrophysics, 635,
+of ∼ 20◦ with the reloaded RM solution. The transmission spec-               A123
+                                                                          Borsa, F., Allart, R., Casasayas-Barris, N., et al. 2021, Astronomy & Astro-
+trum, at the resolution CaRM is able to retrieve, is rather unre-            physics, 645, A24
+markable and with no identifiable features. Despite this, when            Bouchy, F., Pepe, F., & Queloz, D. 2001, Astronomy & Astrophysics, 374, 733
+compared with other literature sources, it is more consistent with        Bouchy, F., Udry, S., Mayor, M., et al. 2005, Astronomy and Astrophysics, 444,
+a flatter profile (Spake et al. 2021) than with a strong Rayleigh            L15
+scattering in the bluest part of the spectrum (Palle et al. 2017;         Boué, G., Montalto, M., Boisse, I., Oshagh, M., & Santos, N. C. 2013, Astron-
+                                                                             omy & Astrophysics, 550, A53
+Chen et al. 2018).
+                                                                          Butler, R. P., Marcy, G. W., Williams, E., et al. 1996, Publications of the Astro-
+    In this work, we show that CaRM is capable of reproducing                nomical Society of the Pacific, 108, 500
+both past analysis (with HD189733b) as well as performing new             Casasayas-Barris, N., Palle, E., Stangret, M., et al. 2021, The Astrophysical Jour-
+ones with ESPRESSO. However, it is a less sensitive method                   nal, 647, A26
+
+Article number, page 12 of 20
+                                        E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+Cegla, H. M., Lovis, C., Bourrier, V., et al. 2016, Astronomy & Astrophysics,       Seidel, J., Ehrenreich, D., Bourrier, V., et al. 2020, in European Planetary Science
+   588, A127                                                                           Congress, EPSC2020–273
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland, R. L. 2002, The
+   Astrophysical Journal, 568, 377
+Chen, G., Pallé, E., Welbanks, L., et al. 2018, Astronomy & Astrophysics, 616,      Seidel, J. V., Lendl, M., Bourrier, V., et al. 2020, Astronomy & Astrophysics,
+   A145                                                                                643, A45
+Collier Cameron, A., Bruce, V. A., Miller, G. R. M., Triaud, A. H. M. J., &
+   Queloz, D. 2010, Monthly Notices of the Royal Astronomical Society, 403,
+   151                                                                              Shporer, A. & Brown, T. 2011, ApJ, 733, 30
+Czesla, S., Schröter, S., Schneider, C. P., et al. 2019, PyA: Python astronomy-
+   related packages
+Czesla, S., Schröter, S., Schneider, C. P., et al. 2019, PyA: Python astronomy-     Sing, D. K., Désert, J.-M., des Etangs, A. L., et al. 2009, Astronomy & Astro-
+   related packages                                                                    physics, 505, 891
+Di Gloria, E., Snellen, I. A. G., & Albrecht, S. 2015, Astronomy & Astrophysics,
+   580, A84
+Doyle, A. P., Davies, G. R., Smalley, B., Chaplin, W. J., & Elsworth, Y. 2014,      Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature, 529, 59
+   Monthly Notices of the Royal Astronomical Society, 444, 3592
+Dravins, D., Ludwig, H.-G., & Freytag, B. 2021, Astronomy & Astrophysics
+Dreizler, S., Reiners, A., Homeier, D., & Noll, M. 2009, A&A, 499, 615              Sing, D. K., Vidal-Madjar, A., Désert, J.-M., des Etangs, A. L., & Ballester, G.
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature, 580, 597                   2008, The Astrophysical Journal, 686, 658
+Espinoza, N. & Jordán, A. 2016, Monthly Notices of the Royal Astronomical
+   Society, 457, 3573
+Foreman-Mackey, D., Agol, E., Ambikasaran, S., & Angus, R. 2017, The Astro-         Snellen, I. A. G. 2004, Monthly Notices of the Royal Astronomical Society, 353,
+   nomical Journal, 154, 220                                                          L1
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman, J. 2013, Publications
+   of the Astronomical Society of the Pacific, 125, 306
+Gray, R. O., Corbally, C. J., Garrison, R. F., McFadden, M. T., & Robinson, P. E.   Sousa, S. G., Adibekyan, V., Delgado-Mena, E., et al. 2018, Astronomy & As-
+   2003, The Astronomical Journal, 126, 2048                                          trophysics, 620, A58
+Heng, K. & Kitzmann, D. 2017, Monthly Notices of the Royal Astronomical
+   Society, 470, 2972
+Hoeijmakers, H. J., Ehrenreich, D., Kitzmann, D., et al. 2019, A&A, 627, A165       Sousa, S. G., Santos, N. C., Mayor, M., et al. 2008, Astronomy & Astrophysics,
+Hoeijmakers, H. J., Seidel, J. V., Pino, L., et al. 2020, A&A, 641, A123              487, 373
+Holt, J. R. 1893, Astronomy & Astrophysics (formerly The Sidereal Messenger),
+   12, 646
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013, Astronomy & As-       Spake, J. J., Sing, D. K., Wakeford, H. R., et al. 2021, Monthly Notices of the
+   trophysics, 553, A6                                                                Royal Astronomical Society, 500, 4042
+Kass, R. E. & Raftery, A. E. 1995, Bayes Factors
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014, Nature, 505, 69
+Lam, K. W. F., Faedi, F., Brown, D. J. A., et al. 2017, Astronomy & Astrophysics,   Suárez Mascareño, A., Faria, J. P., Figueira, P., et al. 2020, A&A, 639, A77
+   599, A3
+Lecavelier Des Etangs. 2006, Astronomy & Astrophysics, 461, 1185
+Lecavelier Des Etangs, A., Pont, F., Vidal-Madjar, A., & Sing, D. 2008, A&A,        Tabernero, H. M., Zapatero Osorio, M. R., Allart, R., et al. 2021, A&A, 646,
+   481, L83                                                                            A158
+Mayor, M., Pepe, F., Queloz, D., et al. 2003, The Messenger, 114, 20
+Mayor, M. & Queloz, D. 1995, Nature, 378, 355
+Mazeh, T., Holczer, T., & Faigler, S. 2016, Astronomy & Astrophysics, 589, A75      Triaud, A. H. M. J. 2018, Handbook of Exoplanets, 2
+McLaughlin, D. B. 1924, The Astrophysical Journal, 60, 22
+Nikolov, N., Sing, D. K., Fortney, J. J., et al. 2018, Nature, 557, 526
+Ohta, Y., Taruya, A., & Suto, Y. 2005, The Astrophysical Journal, 622, 1118         Triaud, A. H. M. J., Queloz, D., Bouchy, F., et al. 2009, Astronomy & Astro-
+Oshagh, M., Bauer, F. F., Lafarga, M., et al. 2020, Astronomy & Astrophysics,          physics, 506, 377
+   643, A64
+Oshagh, M., Santos, N. C., Ehrenreich, D., et al. 2014, Astronomy & Astro-
+   physics, 568, A99                                                                Wakeford, H. R. & Sing, D. K. 2015, Astronomy & Astrophysics, 573, A122
+Palle, E., Chen, G., Prieto-Arranz, J., et al. 2017, Astronomy & Astrophysics,
+   602, L15
+Parviainen, H. & Aigrain, S. 2015, Monthly Notices of the Royal Astronomical        Wakeford, H. R., Sing, D. K., Deming, D., et al. 2013, Monthly Notices of the
+   Society, 453, 3822                                                                 Royal Astronomical Society, 435, 3481
+Pepe, F., Cristiani, S., Rebolo, R., et al. 2021, Astronomy & Astrophysics, 645,
+   A96
+Pepe, F., Cristiani, S., Rebolo, R., et al. 2013, The Messenger, 153, 6             Wilkins, A., Deming, D., McCullough, P., et al. 2013, in EGU General Assem-
+Pepe, F. A., Cristiani, S., Lopez, R. R., et al. 2010, in Ground-based and Air-       bly Conference Abstracts, EGU General Assembly Conference Abstracts,
+   borne Instrumentation for Astronomy III, ed. I. S. McLean, S. K. Ramsay, &         EGU2013–10914
+   H. Takami (SPIE)
+Pont, F., Knutson, H., Gilliland, R. L., Moutou, C., & Charbonneau, D. 2008,
+   Monthly Notices of the Royal Astronomical Society, 385, 109                      Winn, J. N., Johnson, J. A., Marcy, G. W., et al. 2006, The Astrophysical Journal,
+Pont, F., Sing, D. K., Gibson, N. P., et al. 2013, Monthly Notices of the Royal       653, L69
+   Astronomical Society, 432, 2917
+Redfield, S., Endl, M., Cochran, W. D., & Koesterke, L. 2008, ApJ, 673, L87
+Reiners, A., Lemke, U., Bauer, F., Beeck, B., & Huke, P. 2016, Astronomy &          Wyttenbach, A., Ehrenreich, D., Lovis, C., Udry, S., & Pepe, F. 2015, Astronomy
+   Astrophysics, 595, A26                                                             & Astrophysics, 577, A62
+Rossiter, R. A. 1924, The Astrophysical Journal, 60, 15
+Santos, N. C., Cristo, E., Demangeon, O., et al. 2020, Astronomy & Astro-
+   physics, 644, A51                                                                Zhang, M., Chachan, Y., Kempton, E., & Knutson, H. 2019, in American Astro-
+Santos, N. C., Mayor, M., Naef, D., et al. 2002, A&A, 392, 215                        nomical Society Meeting Abstracts, Vol. 233, American Astronomical Soci-
+Santos, N. C., Sousa, S. G., Mortier, A., et al. 2013, Astronomy & Astrophysics,      ety Meeting Abstracts #233, 301.04
+   556, A150
+Seager, S. & Deming, D. 2010, Annual Review of Astronomy and Astrophysics,
+   48, 631                                                                          Zhang, M., Chachan, Y., Kempton, E. M.-R., Knutson, H. A., & Chang, W. H.
+Seager, S. & Sasselov, D. D. 2000, The Astrophysical Journal, 537, 916                2020, The Astrophysical Journal, 899, 27
+
+                                                                                                                                    Article number, page 13 of 20
+                                                       A&A proofs: manuscript no. crm
+
+
+ 1
+   Instituto de Astrofísica e Ciências do Espaço, Universidade do
+   Porto, CAUP, Rua das Estrelas, 4150-762 Porto, Portugal
+ 2
+   Departamento de Física e Astronomia, Faculdade de Ciências, Uni-
+   versidade do Porto, Rua do Campo Alegre, 4169-007 Porto, Portugal
+ 3
+   European Southern Observatory, Alonso de Córdova 3107, Vitacura,
+   Región Metropolitana, Chile
+ 4
+   Instituto de Astrofísica de Canarias (IAC), 38205 La Laguna, Tener-
+   ife, Spain
+ 5
+   Universidad de La Laguna (ULL), Departamento de Astrofísica,
+   38206 La Laguna, Tenerife, Spain
+ 6
+   Centro de Astrobiología (CSIC-INTA), Crta. Ajalvir km 4, E-28850
+   Torrejón de Ardoz, Madrid, Spain
+ 7
+   INAF - Osservatorio Astronomico di Brera, Via Bianchi 46, 23807
+   Merate, Italy
+ 8
+   INAF - Osservatorio Astronomico di Palermo, Piazza del Parla-
+   mento 1, 90134 Palermo, Italy
+ 9
+   Département d’astronomie de l’Université de Genève, Chemin Pe-
+   gasi 51, 1290 Versoix, Switzerland
+10
+   INAF - Osservatorio Astronomico di Trieste, via G. B. Tiepolo 11,
+   I-34143 Trieste, Italy
+11
+   Consejo Superior de Investigaciones Cientícas, Spain
+12
+   Department of Physics, and Institute for Research on Exoplanets,
+   Université de Montréal, Montréal, H3T 1J4, Canada
+13
+   Physics Institute, University of Bern, Sidlerstrasse 5, 3012 Bern,
+   Switzerland
+14
+   Instituto de Astrofísica e Ciências do Espaço, Faculdade de Ciên-
+   cias da Universidade de Lisboa, Campo Grande, PT1749-016 Lis-
+   boa, Portugal
+15
+   Faculdade de Ciências da Universidade de Lisboa (Departamento de
+   Física), Edifício C8, 1749-016 Lisboa, Portugal
+16
+   European Southern Observatory, Karl-Schwarzschild-Strasse 2,
+   85748 Garching b. München, Germany
+17
+   Centro de Astrofísica da Universidade do Porto, Rua das Estrelas,
+   4150-762 Porto, Portugal
+18
+   Instituto de Astrofísica de Canarias (IAC), E-38200 La Laguna,
+   Tenerife, Spain
+19
+   INAF - Osservatorio Astrofisico di Torino, via Osservatorio 20,
+   10025 Pino Torinese, Italy
+
+
+
+
+Article number, page 14 of 20
+                                                          E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+Appendix A: The limb-darkening laws                                                                       Appendix B: Simulated system parameters
+There are several parametrizations of limb darkening which can
+be more adequate depending on the physical properties of the                                              Table B.1. Simulated planetary system properties for a hot-Jupiter-like
+star. Some of those parametrizations, which can be used in CaRM,                                          planet. The variables that serve as input to LDTk have typical uncertain-
+are the linear (eq. A.1), the quadratic (eq. A.2), and the nonlinear                                      ties associated with them.
+(eq. A.3):
+                                                                                                                       Variable             Value
+                                                                                                                       R? [R ]              1.0
+                                                                                                                       T eff [K]            (4250, 5800, 7500) ± 50
+  I(µ)                                                                                                                 log(g)               4.44 ± 0.04
+         = 1 − u1 (1 − µ);                                                                       (A.1)                 [Fe/H] [dex]         0.0 ± 0.02
+I(µ = 1)                                                                                                               P [days]             4.0
+                                                                                                                       a [R? ]              4.0
+                                                                                                                       λ [◦ ]               0, 30, 60
+  I(µ)                                                                                                                 v sin i? [km s−1 ]   1.7
+         = 1 − u1 (1 − µ) − u2 (1 − µ)2 ;                                                        (A.2)                 Rp /R∗
+I(µ = 1)                                                                                                                                    0.10
+                                                                                                                       i [◦ ]               85.72
+                                                                                                                       σ0 [km s−1 ]         4.06
+              4                                                                                                        β0 [km s−1 ]         3.7
+  I(µ)                                                                                                                 ζt [km s−1 ]         0
+             X
+         =1−     un (1 − µn/2 ).                                                                 (A.3)
+I(µ = 1)     n=1
+                                                                                                          Appendix C: Transmission spectra tables
+The normalized intensities show the largest difference for µ =
+0 for the three temperatures, Fig.A.1, with µ representing the
+cosine of the angle between the observer line of view and the                                             Table C.1. Planet radius, in stellar radius units, obtained by our analysis
+normal to the stellar surface. We used the cumulative function                                            as a function of wavelength (λc and bin width ∆λ) for HD 189733b. The
+of the difference between models to show, not only the localized                                          uncertainties in the radius correspond to a 68% confidence interval. For
+                                                                                                          the analysis of the transmission spectrum, we subtracted 0.0277 Rp /R?
+differences expressed by larger slopes, but also the weight they
+                                                                                                          to match the average radius ratio of Pont et al. (2013).
+have on the total difference.
+                                                                                                                     λc          ∆λ         Rp /R?      Uncertainty
+      Linear                         Quadratic             Non-linear             Cumulative Difference              399.71      21.75      0.1871      +0.0015/-0.0016
+                              Tef f = 4250 K         Tef f = 5800 K         Tef f = 7500 K                           444.68      25.03      0.1850      ±0.0011
+                        1.0                    1.0                    1.0                                            494.75      26.69      0.1840      ±0.0009
+                                                                                                                     544.88      24.83      0.18178     +0.0010/-0.0009
+                        0.8                                                                                          598.23      29.60      0.1832      ±0.0011
+                                               0.8
+        I(µ)/I(µ = 1)
+
+
+
+
+                                                                      0.8                                            658.695     24.925     0.1845      ±0.0018
+                        0.6
+                                               0.6
+                                                                      0.6
+                        0.4                                                                               Table C.2. Same as Table C.1, but for WASP-127b. No shift was ap-
+                                               0.4
+                                                                      0.4                                 plied.
+
+                                                                                                                  λc           ∆λ           Rp /R?     Uncertainty
+                                                                        4
+                                               2.5
+                                                                                                                  398.345      21.195       0.0950     +0.0060/−0.0062
+                        1.5
+                                               2.0                                                                443.335      27.425       0.0982     +0.0052/−0.0053
+                                                                        3
+                                                                                                                  492.665      25.515       0.0995     +0.0051/−0.0050
+                        1.0                    1.5
+                                                                                                                  530.270      15.550       0.1074     +0.0058/−0.0059
+        X (%)
+
+
+
+
+                                                                        2
+                                               1.0                                                                567.730      25.320       0.0994     +0.0063/−0.0062
+                        0.5                                             1                                         622.410      26.81        0.1044     +0.0060/−0.0059
+                                               0.5
+                                                                                                                  673.115      19.855       0.1016     +0.0069/−0.0072
+                        0.0                    0.0                      0                                         761.325      29.315       0.1003     +0.0066/−0.0071
+                              0            1         0            1         0            1
+                                    µ                      µ                      µ
+
+
+
+Fig. A.1. Stellar temperature impact in the limb-darkening laws. Top                                      Appendix D: Individual nights fits
+row: Comparison between the normalized intensity for a linear and
+quadratic, and nonlinear limb-darkening laws (top). Bottom row: Cu-
+mulative percentage difference for the linear and quadratic laws and the
+nonlinear.
+
+     For the mock system we used, the cumulative difference be-
+tween the quadratic and nonlinear laws is no larger than 4%, and
+it increases with increasing stellar temperature. This is similar to
+the trend that is observed in RVs and shows that a correct model-
+ing of the limb-darkening law is important for future instruments
+with higher RV precision.
+                                                                                                                                                      Article number, page 15 of 20
+                                                                                    A&A proofs: manuscript no. crm
+
+
+                                                                                                                                                   res = 1.1; W = 1.1;            = 1.1
+            40
+                                                                                                                      3
+            30
+                                                                                                                      2
+            20
+            10                                                                                                        1
+
+
+
+
+                                                                                                          RV [m/s]
+ RV [m/s]
+
+
+
+
+             0                                                                                                        0
+            10                                                                                                        1
+            20                                                                                                        2
+            30                                                                                                        3
+
+                  0.03       0.02      0.01       0.00          0.01              0.02          0.03                        0.03        0.02        0.01        0.00       0.01          0.02          0.03
+                                                      Phase                                                                                                        Phase
+                                                                                                                                                   res = 1.4; W = 1.3;            = 1.4
+            40
+            30                                                                                                        4
+            20
+                                                                                                                      2
+            10
+                                                                                                          RV [m/s]
+ RV [m/s]
+
+
+
+
+             0
+                                                                                                                      0
+            10
+            20                                                                                                        2
+            30
+            40                                                                                                        4
+                 0.03      0.02      0.01      0.00          0.01          0.02          0.03      0.04                   0.03      0.02          0.01      0.00       0.01       0.02          0.03      0.04
+                                                      Phase                                                                                                        Phase
+                                                                                                                                                    res = 2.1; W = 2.1;              = 2.1
+            40
+                                                                                                                     10.0
+            30
+                                                                                                                      7.5
+            20
+                                                                                                                      5.0
+            10
+ RV [m/s]
+
+
+
+
+                                                                                                          RV [m/s]
+
+
+
+
+                                                                                                                      2.5
+             0
+                                                                                                                      0.0
+            10
+                                                                                                                      2.5
+            20
+            30                                                                                                        5.0
+
+            40                                                                                                        7.5
+                    0.01      0.00      0.01          0.02          0.03          0.04          0.05                             0.01      0.00          0.01      0.02       0.03       0.04          0.05
+                                                      Phase                                                                                                        Phase
+
+Fig. D.1. Data fit and residuals. The elements in the plots have the same meaning as in Fig. 5.
+
+
+
+
+Article number, page 16 of 20
+                                      E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+
+            8                                                                         8
+            6                                                                         6
+            4                                                                         4
+            2                                                                         2
+ RV [m/s]
+
+
+
+
+                                                                           RV [m/s]
+            0                                                                         0
+            2                                                                         2
+            4
+                                                                                      4
+            6
+                                                                                      6
+                0.04   0.03   0.02   0.01   0.00    0.01    0.02   0.03                   0.03   0.02     0.01   0.00     0.01     0.02   0.03   0.04
+                                        Phase                                                                     Phase
+                              res = 2.0; W = 1.6;   = 1.8                                               res = 1.8; W = 1.5;      = 1.7
+            8                                                                         8
+            6                                                                         6
+            4
+                                                                                      4
+            2
+RV [m/s]
+
+
+
+
+                                                                           RV [m/s]
+                                                                                      2
+            0
+                                                                                      0
+            2
+                                                                                      2
+            4
+            6                                                                         4
+            8                                                                         6
+                0.04   0.03   0.02   0.01   0.00    0.01    0.02   0.03                   0.03   0.02     0.01   0.00     0.01     0.02   0.03   0.04
+                                        Phase                                                                     Phase
+Fig. D.2. Data fit and residuals. The elements in the plots have the same meaning as in Fig. 5.
+
+
+
+
+                                                                                                                          Article number, page 17 of 20
+                                                         A&A proofs: manuscript no. crm
+
+Appendix E: Reference values table
+
+Table E.1. Reference values for the retrievals, CaRM and PLATON.
+
+                           HD189733                                                WASP-127
+    Parameter              Value                      Source                       Value                                  Source
+    R? [R ]                0.766+0.007
+                                −0.013                Triaud et al. (2009)         1.303 ± 0.037                          Allart et al. (2020)
+    T eff [K]              4969 ± 43                  Sousa et al. (2018)          5842 ± 14                              Allart et al. (2020)
+    log(g)                 4.60 ± 0.01                Sousa et al. (2018)          4.23 ± 0.02                            Allart et al. (2020)
+    [Fe/H] [dex]           −0.07 ± 0.02               Sousa et al. (2018)          −0.19 ± 0.01                           Allart et al. (2020)
+    T 0 [MBJD]             53988.30339+0.000072
+                                         −0.000039    Triaud et al. (2009)         2456776.621238 ± 0.00023181            Seidel et al. (2020)
+    P [days]               2.21857312+0.00000036
+                                        −0.00000076   Triaud et al. (2009)         4.17806203 ± 0.00000088                Seidel et al. (2020)
+    a [R? ]                8.756+0.0092
+                                −0.0056               Triaud et al. (2009)         7.808 ± 0.109                          Seidel et al. (2020)
+    λ [◦ ]                 −0.85+0.28
+                                 −0.32                Triaud et al. (2009)         −128.41+5.60
+                                                                                            −5.46                         Allart et al. (2020)
+    v sin(i? ) [km s−1 ]   3.05                       Triaud et al. (2009)         0.53+0.07
+                                                                                       −0.05                              Allart et al. (2020)
+    Rp [R? ]               0.1581 ± 0.0005            Triaud et al. (2009)         0.10103441 ± 0.00047197                Seidel et al. (2020)
+    K [m s−1 ]             201.96+1.07
+                                  −0.63               Triaud et al. (2009)         21.51 ± 2.78                           Seidel et al. (2020)
+    i [◦ ]                 85.508+0.10
+                                  −0.05               Triaud et al. (2009)         87.85 ± 0.35                           Seidel et al. (2020)
+    σ0 [km s−1 ]           3.10 ± 0.01                This worka                   3.146 ± 0.002                          This worka
+    β0 [km s−1 ]           2.518 ± 0.001              This workb                   3.313 ± 0.004                          This workb
+    ζt [km s−1 ]           4.0                        Di Gloria et al. (2015)      3.79 ± 0.05                            This workc
+
+Notes. (a) Computed using the average standard deviation of the Gaussian fit to the out-of-transit measurements. (b) Estimated as described in
+Santos et al. (2002). (c) Computed with the calibration of Doyle et al. (2014) and valid for stars with T eff from 5200K to 6400K and log(g) between
+4.0 and 4.6.
+
+
+
+
+Article number, page 18 of 20
+                                                                                                  E. Cristo et al.: CaRM: Exploring the chromatic Rossiter-McLaughlin effect
+
+Appendix F: Corner plot of HD 189733b
+
+                                 Vsys 0 = 1.9193+0.0002
+                                                 0.0002
+
+
+
+
+                                                             Vsys 1 = 1.8974+0.0002
+                                                                             0.0002
+                       4
+      98 97 97 96 96
+   1.8 1.8 1.8 1.8 1.8
+                  2 8
+             Vsys 1
+
+        0  6
+
+
+
+
+                                                                                        Vsys 2 = 1.9117+0.0003
+                                                                                                        0.0003
+               1    0
+           1.9
+          1         1
+      1.9
+   Vsys 2
+               1    2
+           1.9
+               1    3
+
+
+
+
+                                                                                                                        Rp/R* = 0.1825+0.0017
+           1.9
+
+
+
+
+                                                                                                                                       0.0016
+      80 .185 .190
+              0
+        Rp/R*
+   0.1   0
+
+
+
+
+                                                                                                                                                   K 0 = 0.2069+0.0015
+                 75
+
+
+
+
+                                                                                                                                                                0.0014
+           0.1
+   00 .204 .208 .212
+                0
+             K0
+      0    0
+
+
+
+
+                                                                                                                                                                            K 1 = 0.2107+0.0013
+                                                                                                                                                                                         0.0013
+           0.2
+                 16
+           0.2
+       12
+    K1
+   0.2
+                 08
+           0.2
+
+
+
+
+                                                                                                                                                                                                   K 2 = 0.1838+0.0019
+                                                                                                                                                                                                                0.0019
+   75 .180 .185 .190 .195 .204
+                0    0 0
+             K2
+      0    0
+
+
+
+
+                                                                                                                                                                                                                            vsini * = 3.2528+0.0530
+                                                                                                                                                                                                                                             0.0533
+           0.1
+            5
+    3.3 3.4
+   vsini *
+
+       0            5
+               3.1
+
+
+
+
+                                                                                                                                                                                                                                                log( W) 0 = 6.8450+0.1361
+                    0
+
+
+
+
+                                                                                                                                                                                                                                                                   0.1310
+               3.0
+                6.4
+   log( W) 0
+                6.8
+                7.2
+
+
+
+
+                                                                                                                                                                                                                                                                           log( W) 1 = 6.6303+0.1011
+                                                                                                                                                                                                                                                                                              0.1025
+   6.7 6.5 6.2  7.6
+                5
+      log( W) 1
+
+       5    0       0
+               7.0
+
+
+
+
+                                                                                                                                                                                                                                                                                                        log( W) 2 = 6.1771+0.0927
+                                                                                                                                                                                                                                                                                                                           0.0911
+                    5
+               5.7
+            0
+    log( W) 2
+   6.2 6.0
+      5             0
+               6.5
+
+
+
+                                      0
+                                           5
+                                                    0
+                                                        5
+
+
+                                                                 0
+                                                                      6
+                                                                            2
+                                                                                  8
+                                                                                        4
+                                                                                             13
+
+                                                                                                   12
+
+                                                                                                             11
+
+                                                                                                                   10
+
+                                                                                                                         75
+
+                                                                                                                               80
+
+                                                                                                                                       85
+
+                                                                                                                                             90
+
+                                                                                                                                                   00
+                                                                                                                                                         04
+                                                                                                                                                               08
+                                                                                                                                                                     12
+
+                                                                                                                                                                           04
+
+                                                                                                                                                                                 08
+
+                                                                                                                                                                                       12
+
+                                                                                                                                                                                             16
+
+                                                                                                                                                                                                   75
+                                                                                                                                                                                                         80
+                                                                                                                                                                                                               85
+                                                                                                                                                                                                                     90
+                                                                                                                                                                                                                             95
+                                                                                                                                                                                                                               0
+
+                                                                                                                                                                                                                               5
+
+                                                                                                                                                                                                                               0
+
+                                                                                                                                                                                                                               5
+
+                                                                                                                                                                                                                                                 7.6
+
+                                                                                                                                                                                                                                                       7.2
+
+                                                                                                                                                                                                                                                             6.8
+
+                                                                                                                                                                                                                                                                     6.4
+
+
+
+                                                                                                                                                                                                                                                                                0
+                                                                                                                                                                                                                                                                                      5
+                                                                                                                                                                                                                                                                                            0
+                                                                                                                                                                                                                                                                                                   5
+
+
+                                                                                                                                                                                                                                                                                                             0
+
+                                                                                                                                                                                                                                                                                                                   5
+
+                                                                                                                                                                                                                                                                                                                         0
+
+                                                                                                                                                                                                                                                                                                                               5
+                                    20
+                                          19
+                                                19
+                                                        18
+
+
+                                                                98
+                                                                     97
+                                                                           97
+                                                                                 96
+                                                                                       96
+
+
+
+
+                                                                                                                                                                                                                           3.0
+
+                                                                                                                                                                                                                           3.1
+
+                                                                                                                                                                                                                           3.3
+
+                                                                                                                                                                                                                           3.4
+
+
+
+
+                                                                                                                                                                                                                                                                               7.0
+                                                                                                                                                                                                                                                                                     6.7
+                                                                                                                                                                                                                                                                                           6.5
+                                                                                                                                                                                                                                                                                                  6.2
+
+
+                                                                                                                                                                                                                                                                                                            6.5
+
+                                                                                                                                                                                                                                                                                                                  6.2
+
+                                                                                                                                                                                                                                                                                                                        6.0
+
+                                                                                                                                                                                                                                                                                                                              5.7
+                                                                                            1.9
+
+                                                                                                  1.9
+
+                                                                                                        1.9
+
+                                                                                                                  1.9
+
+                                                                                                                        0.1
+
+                                                                                                                              0.1
+
+                                                                                                                                     0.1
+
+                                                                                                                                            0.1
+
+                                                                                                                                                  0.2
+                                                                                                                                                        0.2
+                                                                                                                                                              0.2
+                                                                                                                                                                    0.2
+
+                                                                                                                                                                          0.2
+
+                                                                                                                                                                                0.2
+
+                                                                                                                                                                                      0.2
+
+                                                                                                                                                                                            0.2
+
+                                                                                                                                                                                                  0.1
+                                                                                                                                                                                                        0.1
+                                                                                                                                                                                                              0.1
+                                                                                                                                                                                                                    0.1
+                                                                                                                                                                                                                          0.1
+                                   1.9
+                                         1.9
+                                               1.9
+                                                     1.9
+
+
+                                                              1.8
+                                                                    1.8
+                                                                          1.8
+                                                                                1.8
+                                                                                      1.8
+
+
+
+
+                                           Vsys 0                     Vsys 1                        Vsys 2                          Rp/R*                     K0                      K1                       K2                    vsini *             log( W) 0                    log( W) 1                   log( W) 2
+
+
+Fig. F.1. Corner plot of the joint white-light fit for the three HARPS observations of HD 189733b. The values and error bars represent the median
+and 1σ uncertainty for the posterior distributions. The number under the identification of each variable, when present, represents an individual fit
+of that particular parameter.
+
+
+
+
+                                                                                                                                                                                                                                                                             Article number, page 19 of 20
+                                                                                                                                        A&A proofs: manuscript no. crm
+
+Appendix G: Corner plot of WASP-127b
+
+                                                                   Vsys 0 = 9.2766+0.0002
+                                                                                   0.0002
+
+
+
+
+                                                                                             Vsys 1 = 9.2769+0.0002
+                                                                                                             0.0002
+      20 80 75 70 65 60
+   0.1 9.27 9.27 9.27 9.27 9.27
+                     Vsys 1
+
+
+
+
+                                                                                                                  Rp/R* = 0.0975+0.0048
+                                                                                                                                 0.0047
+         0                                5
+   Rp/R*
+     0.1
+                                    90
+                       0.0
+
+
+
+
+                                                                                                                                              = 150.8000+8.2241
+                         0 5
+
+
+
+
+                                                                                                                                                         8.9094
+                       10 0.07
+                                  5
+                               12
+                                  0
+                               15
+                                  5
+                               17
+
+
+
+
+                                                                                                                                                              log( W) 0 = 6.4446+0.1038
+                                                                                                                                                                                 0.1019
+                                  0
+                               20
+                                                               0
+   0.0 0.0 0.0 0.0 0.0 7.0 6.7 6.5 6.2 6.0 7.0 6.7 6.5 6.2 6.0
+                                                    log( W) 0
+
+                                                  5   0     5
+
+
+
+
+                                                                                                                                                                                     log( W) 1 = 6.5279+0.0969
+                                                                                                                                                                                                        0.1001
+                                          5 0 0
+                                log( W) 1
+
+                              5     0
+
+
+
+
+                                                                                                                                                                                                                         0 = 0.0278+0.0115
+                          0
+
+
+
+
+                                                                                                                                                                                                                                    0.0116
+                  6   9
+                0
+
+          0   3
+
+
+
+
+                                                                                                                                                                                                                                               1=   0.0165+0.0101
+      3
+
+
+
+
+                                                                                                                                                                                                                                                           0.0100
+                       75 .050 .025 .000 .025
+                                         0
+          1
+                       0.00    0    0
+
+
+                                                                     5
+                                                                           0
+                                                                                  5
+                                                                                               0
+                                                                                        9.2 55
+                                                                                               0
+
+                                                                                               5
+
+                                                                                               0
+
+                                                                                               5
+
+                                                                                               0
+                                                                                             75
+
+                                                                                                                        0
+
+                                                                                                                                5
+
+                                                                                                                                          0
+                                                                                                                                           0
+
+                                                                                                                                                5
+
+                                                                                                                                                    0
+
+                                                                                                                                                         5
+
+                                                                                                                                                              7.00
+                                                                                                                                                                  0
+                                                                                                                                                                  5
+                                                                                                                                                                  0
+                                                                                                                                                                              5
+                                                                                                                                                                                    0
+
+                                                                                                                                                                                          0
+                                                                                                                                                                                                5
+                                                                                                                                                                                                      0
+                                                                                                                                                                                                             5
+                                                                                                                                                                                                                  0
+                                                                                                                                                                                                                        3
+                                                                                                                                                                                                                              0
+                                                                                                                                                                                                                                    3
+                                                                                                                                                                                                                                               6
+
+                                                                                                                                                                                                                                          0.0 9
+                                                                                                                                                                                                                                              75
+                                                                                                                                                                                                                                              50
+                                                                                                                                                                                                                                              25
+                                                                                                                                                                                                                                              00
+                                                                                                                                                                                                                                              25
+                                                                    77
+                                                                          77
+                                                                                76
+                                                                                        76
+
+
+                                                                                            78
+
+                                                                                            77
+
+                                                                                            77
+
+                                                                                            76
+
+                                                                                            76
+
+
+
+                                                                                                                          9
+
+                                                                                                                                  0
+
+                                                                                                                                          2
+                                                                                                                                        20
+
+                                                                                                                                               17
+
+                                                                                                                                                    15
+
+                                                                                                                                                         12
+
+                                                                                                                                                               10
+
+                                                                                                                                                              6.7
+                                                                                                                                                              6.5
+                                                                                                                                                                            6.2
+                                                                                                                                                                                   6.0
+
+                                                                                                                                                                                         7.0
+                                                                                                                                                                                               6.7
+                                                                                                                                                                                                     6.5
+                                                                                                                                                                                                           6.2
+                                                                                                                                                                                                                 6.0
+                                                                                                                                                                                                                       0.0
+                                                                                                                                                                                                                             0.0
+                                                                                                                                                                                                                                   0.0
+                                                                                                                                                                                                                                         0.0
+                                                                                                                                                                                                                                           0.0
+                                                                                            7
+
+
+
+
+                                                                                         0.0
+
+                                                                                                                      0.0
+
+                                                                                                                              0.1
+
+                                                                                                                                      0.1
+
+
+
+
+                                                                                                                                                                                                                                          0.0
+                                                                                                                                                                                                                                          0.0
+                                                                                                                                                                                                                                          0.0
+                                                                                                                                                                                                                                          0.0
+                                                                   9.2
+                                                                         9.2
+                                                                               9.2
+                                                                                     9.2
+                                                                                        9.2
+
+
+                                                                                        9.2
+
+                                                                                        9.2
+
+                                                                                        9.2
+
+                                                                                        9.2
+
+
+
+
+                                                                               Vsys 0                 Vsys 1              Rp/R*                                        log( W) 0                 log( W) 1                           0                 1
+
+
+
+Fig. G.1. Corner plot of the joint white-light fit for the two ESPRESSO observations of WASP-127b.
+
+
+
+
+Article number, page 20 of 20
+

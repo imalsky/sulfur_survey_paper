@@ -1,0 +1,505 @@
+                                              Mon. Not. R. Astron. Soc. 000, 1–8 (2008)     Printed 19 November 2021       (MN LATEX style file v2.2)
+
+
+
+
+                                              Line-profile tomography of exoplanet transits I: The
+                                              Doppler shadow of HD 189733b ?
+
+                                              A. Collier Cameron1 †, V. A. Bruce1 , G. R. M. Miller1 , A. H. M. J. Triaud2 and
+arXiv:0911.5361v1 [astro-ph.SR] 27 Nov 2009
+
+
+
+
+                                              D.
+                                              1
+                                                 Queloz2
+                                                  SUPA, School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews, Fife KY16 9SS, UK.
+                                              2 Observatoire de l’Université de Genève, Chemin des Maillettes 51, CH-1290 Sauverny, Switzerland.
+
+
+
+
+                                              Accepted 0000 December 00. Received 0000 December 00; in original form 0000 October 00
+
+
+
+                                                                                ABSTRACT
+                                                                                The misalignment between the orbital plane of a transiting exoplanet and the spin
+                                                                                axis of its host star provides important insights into the system’s dynamical history.
+                                                                                The amplitude and asymmetry of the radial-velocity distortion during a planetary
+                                                                                transit (the Rossiter-McLaughlin effect) depend on the projected stellar rotation rate
+                                                                                v sin I and misalignment angle λ, where the stellar rotation axis is inclined at angle
+                                                                                I to the line of sight. The parameters derived from modelling the R-M effect have,
+                                                                                however, been found to be prone to systematic errors arising from the time-variable
+                                                                                asymmetry of the stellar spectral lines during transit. Here we present a direct method
+                                                                                for isolating the component of the starlight blocked by a planet as it transits the
+                                                                                host star, and apply it to spectra of the bright transiting planet HD 189733b. We
+                                                                                model the global shape of the stellar cross-correlation function as the convolution of
+                                                                                a limb-darkened rotation profile and a gaussian representing the Doppler core of the
+                                                                                average photospheric line profile. The light blocked by the planet during the transit is
+                                                                                a gaussian of the same intrinsic width, whose trajectory across the line profile yields
+                                                                                a precise measure of the misalignment angle and an independent measure of v sin I.
+                                                                                We show that even when v sin I is less than the width of the intrinsic line profile,
+                                                                                the travelling Doppler “shadow” cast by the planet creates an identifiable distortion
+                                                                                in the line profiles which is amenable to direct modelling. Direct measurement of
+                                                                                the trajectory of the missing starlight yields self-consistent measures of the projected
+                                                                                stellar rotation rate, the intrinsic width of the mean local photospheric line profile,
+                                                                                the projected spin-orbit misalignment angle, and the system’s centre-of-mass velocity.
+                                                                                Combined with the photometric rotation period, the results give a geometrical measure
+                                                                                of the stellar radius which agrees closely with values obtained from high-precision
+                                                                                transit photometry if a small amount of differential rotation is present in the stellar
+                                                                                photosphere.
+                                                                                Key words: planetary systems – stars: rotation – stars: activity – binaries: eclipsing
+                                                                                – techniques: spectroscopic
+
+
+
+                                              1     INTRODUCTION                                                  2009) and HAT-P-7b (Winn et al. 2009c; Narita et al. 2009)
+                                                                                                                  indicate violent dynamical histories for a significant fraction
+                                              The recent discoveries of strong projected spin-orbit mis-
+                                                                                                                  of the population of hot-Jupiter planets.
+                                              alignments in the transiting exoplanets XO-3b (Hébrard et
+                                              al. 2008, Winn et al. 2009a), HD 80606b (Winn et al. 2009b,              These misalignments are measured by obtaining
+                                              Pont et al. 2009) and WASP-14b (Johnson et al. 2009), and           densely-sampled radial-velocity observations during tran-
+                                              retrograde orbital motion in WASP-17b (Anderson et al.              sits. The starlight blocked by the planet during a transit
+                                                                                                                  possesses the radial velocity of the obscured part of the stel-
+                                              ?                                                                   lar surface. The radial-velocity centroid of the light emanat-
+                                                Based on data collected with the HARPS spectrograph at
+                                              ESO La Silla Observatory under the allocated programme 079.C-       ing from the visible parts of the stellar disk exhibits a reflex
+                                              0828(A). The data are publicly available at the CDS (cdsarc.u-      motion disturbance –the Rossiter-McLaughlin (RM) effect
+                                              strasbg.fr).                                                        – whose form depends on the projected stellar equatorial
+                                              † E-mail:acc4@st-and.ac.uk                                          velocity v sin I, the impact parameter b of the planet’s path
+2     A. Collier Cameron et al
+across the stellar disc, the projected misalignment angle λ        to derive new measurements of the projected stellar rotation
+between the orbital axis and the stellar spin axis, and the        velocity and spin-orbit misalignment angle.
+relative sizes of the star and planet.
+      Detailed semi-analytic formulations for determining the
+anomalous departure of the line centroid from the stellar re-
+flex orbit have been developed by Ohta, Taruya, & Suto             2     OBSERVATIONS AND DATA ANALYSIS
+(2005), Giménez (2006) and Hirano et al. (2009). The pro-         Densely-sampled spectral time-series of HD 189733 were ob-
+cess of measuring and interpreting this reflex velocity shift is   tained with the HARPS instrument on the ESO 3.6-m tele-
+not, however, straightforward. If the stellar rotation profile     scope at La Silla on the nights of 2006 September 8 and 2007
+is even partially resolved by the spectrograph, the missing        August 29. The observations are described in detail by Tri-
+light within the planet’s silhouette introduces an asymme-         aud et al. (2009). The 2006 September data were taken with
+try into the line spread function. For instruments such as         a cadence of 10.5 minutes, while the 2007 data were sam-
+SOPHIE and HARPS, radial velocities are derived using a            pled every 5.5 minutes. The signal-to-noise ratio (SNR) in
+gaussian fit to a cross-correlation function (CCF) computed        the continuum of each spectrum was typically 230 in echelle
+from the stellar spectrum and a weighted line mask (Baranne        orders 61 through 70 of all spectra in the 2006 sequence, and
+et al. 1996; Pepe et al. 2002). Such methods work extremely        130 for the 2007 data which employed shorter exposures.
+well for the symmetric and time-invariant profile shapes en-            The spectra were extracted and numerical cross-
+countered outside transit. When applied to profiles with a         correlation functions (CCF) were computed using the
+time-varying degree of intrinsic asymmetry, however, they          most recent version of the HARPS data-reduction software
+yield velocity measures that depart systematically from the        (Mayor et al. 2009). This involves order-by-order cross-
+velocity centroid of the visible starlight.                        correlation of the extracted stellar spectrum with a weighted
+      Winn et al. (2005) overcame this difficulty for their        mask function, as described by Baranne et al. (1996) and
+iodine-cell observations of HD 209458b using a direct mod-         Pepe et al. (2002). The mask used for these observations
+elling approach which they have employed in subsequent pa-         was derived from the line list for a star of spectral type
+pers. They built models of both the unobscured stellar pro-        K5. The SNR in the pseudo-continuum to either side of the
+file and the light blocked by the planet into their analysis       cross-correlation peak was measured to be ∼ 6300 for a typ-
+of the line-spread function, deriving semi-empirical correc-       ical spectrum in the 2006 series, and ∼ 3900 in the 2007
+tions to the model velocities to enable meaningful compari-        sequence. The cross-correlation process thus yields a multi-
+son with the data. Nonetheless, their study of the RM effect       plex gain factor of approximately 29 in SNR, for both data
+in HD 189733 (Winn et al. 2006) shows a clear pattern of           sets, allowing the SNR in any individual CCF to be esti-
+correlated radial-velocity residuals during the transit. In a      mated directly from the SNR of the original spectrum.
+more recent HARPS study of the RM effect during a transit
+of HD 189733b, Triaud et al. (2009) noted an almost iden-
+tical systematic pattern of correlated residuals between the       2.1    Stellar CCF profile model
+radial velocities of the gaussian fits to the CCFs, and the
+line centroid velocities of the best-fitting model computed        The CCF of a slowly-rotating star exhibits a flat continuum
+using the formulation of Giménez (2006).                          and a single dip, which can be fitted to high precision with
+      In developing an analytic model of this velocity anomaly     a gaussian profile. We assume that the local line profile at
+for cross-correlation spectra, Hirano et al. (2009) have shown     any point on the surface of a limb-darkened, rotating star
+that such errors are exacerbated as v sin I increases and          takes the form of a gaussian,
+the asymmetry becomes more extreme. If uncorrected, the                       1
+                                                                                  exp −x2 /2s2 ,
+                                                                                     `        ´
+                                                                   g(x) = √                                                     (1)
+anomaly can lead to significant over-estimation of the value                  2πs
+of v sin I, particularly for rapidly-rotating planet-host stars.
+                                                                   where the dimensionless velocity x = v/v sin I and gaussian
+The motivation for the present study is to develop a com-
+                                                                   sigma s = σ/v sin I are expressed in units of the projected
+prehensive model of the changes in CCF morphology that
+                                                                   stellar equatorial rotation speed v sin I.
+occur before, during and after a transit, in terms of the pro-
+                                                                        We assume a standard linear limb darkening model with
+jected stellar equatorial rotation speed, the spin-orbit mis-
+                                                                   limb-darkening coefficient u:
+alignment angle, the intrinsic width of the combined stellar
+CCF and instrumental broadening function, and the stel-            B(µ) = B(1)(1 − u + uµ)                                      (2)
+lar limb-darkening coefficient. In principle this approach is
+similar to that of Winn et al. (2005), but we use it to de-        using the standard convention that the direction cosine of
+compose the observed CCF into its various components and           the local surface normal relative to the line of sight is
+track them directly. A similar methodology has already been        µ = cos θ, with θ = 0 at the centre of the stellar disc. Assum-
+used to model the RM effect in the binary stars V1143 Cyg          ing solid-body rotation, the limb-darkened
+                                                                                                  p              rotation profile is
+(Albrecht et al. 2007) and DI Her Albrecht et al. (2009). To       obtained by substituting µ = √   1 −  x 2 − y 2 and integrating
+
+illustrate the effectiveness of this approach as an alternative    Eq. 2 between limits y = ± 1 − x2 , where x = v/v sin I as
+to gaussian-fitting in the study of transiting exoplanets, we      before. The resulting expression is normalised by integrating
+re-analyse the same HARPS observations of HD 189733b               over the range −1 < x < 1 to obtain (Gray 1976)
+described by Triaud et al. (2009). We show that the spec-                             √
+                                                                            6 (1 − u) 1 − x2 − π u x2 − 1 /4
+                                                                              `                       `        ´ ´
+tral signature of the light blocked by the planet is clearly       f (x) =                                          .           (3)
+                                                                                          π (3 − u)
+discernible in the residuals when a model of the unobscured
+starlight is subtracted from the data, and track it directly       These expressions are normalised such that
+                                                                               The Doppler shadow of HD 189733b                         3
+
+
+
+
+                                 !"
+
+
+                                       u
+                                       p
+
+                          b           zp
+
+                                xp
+
+
+Figure 1. Coordinate system used in definition of missing-light
+model. The instantaneous orbital coordinates of the planet, xp
+and zp , are projected on the plane of the sky. The coordinate
+up denotes projected distance from the stellar rotation axis. In
+this example, the projected obliquity λ is a positive angle. At
+this obliquity, the planet’s trajectory, with impact parameter b,
+carries it mainly across redshifted parts of the stellar surface, as
+denoted by the colour scale.
+
+Z ∞              Z 1
+      g(x)dx =         f (x)dx = 1.                             (4)
+ ∞                −1
+
+The observed rotation profile is the convolution of the two
+functions,
+       Z 1
+h(x) =     f (z)g(x − z)dz,                              (5)
+          −1
+
+which is computed via a straightforward numerical integra-
+tion. Since the CCFs are computed in the velocity frame of
+the solar-system barycentre, the shift of the model CCF to
+match a Keplerian orbit solution is achieved by defining xij           Figure 2. Residual maps of the time-series CCFs for the night
+for a pixel i with velocity vij in the barycentric frame to be         of 2006 September 7/8 (upper) and 2007 August 28/29 (lower).
+                                                                       The model stellar profile hij has been subtracted, leaving the
+xij = vij − (K(e cos ω + cos(νj + ω)) + γ)                      (6)    bright travelling signature of the starlight blocked by the planet
+                                                                       during the transit. This is seen superimposed on a fixed-pattern
+where νj is the true anomaly at the time of the jth obser-             residual spectrum αi which remains stable during each night but
+vation and all other orbital elements K, e,ω, γ have their             changes subtly from one night to the next.The horizontal dotted
+usual meanings.                                                        line gives the phase of mid transit. Crosses denote times of first,
+     The model of the jth observation of the stellar CCF is            second, third and fourth contact. The stellar radial velocity is
+thus h(xij ).                                                          plotted as a dotted curve flanked by dashed lines at ±v sin I.
+
+
+2.2   Missing-light model during transit
+                                                                       the starlight blocked by the planet during the total part of
+At any moment, the position of the planet on the plane of              a transit is
+the sky is given by
+                                                                            Rp2 1 − u + uµ
+                                                                       β=                                                          (9)
+xp    =   r sin(ν + ω − π/2)                                    (7)         R∗2 1 − u/3
+zp    =   r cos(ν + ω − π/2) cos i                              (8)                p
+                                                                       where µ = 1 − x2p − zp2 .
+where r is the instantaneous distance of the planet from the                The radial velocity of the missing starlight relative to
+star, and i is the inclination of the orbital angular momen-           the star’s instantaneous velocity depends on the projected
+tum vector to the line of sight. The z axis is parallel to the         distance of the planet from the stellar rotation axis. Follow-
+projected direction of the orbital axis (Fig. 1). If xp , zp and       ing Winn et al. (2005) we define λ = φspin − φorbit where φ
+r are expressed in units of the stellar radius, the fraction of        denotes position angle in the plane of the sky.
+4     A. Collier Cameron et al
+                                                                       of this residual bump after subtraction of the model stellar
+                                                                       profile from the observed CCFs is illustrated in greyscale
+                                                                       form in Fig. 2. The coefficient β depends on the ratio Rp /R∗
+                                                                       and the limb-darkening coefficient u. The width of the gaus-
+                                                                       sian g gives an additional constraint on the non-rotating
+                                                                       local CCF width s, given the reasonable assumption that
+                                                                       Rp << R∗ . The trajectory of the planet signature through
+                                                                       the line profile is described by up , which in turn depends on
+                                                                       v sin I and λ. These separate constraints on s, u and v sin I
+                                                                       are valuable, since they help to break any degeneracy in
+                                                                       the description of the shape of the stellar CCF, particularly
+                                                                       when v sin I is small compared to the intrinsic linewidth.
+
+
+
+                                                                       2.3    Model fitting and error scaling
+                                                                       The data and model are both orthogonalised by subtracting
+                                                                       their optimal mean values:
+                                                                                      X             X
+                                                                       d0ij = dij − (     dij wij /   wij )                 (12)
+                                                                                           ij              ij
+                                                                                           X           X
+                                                                       p0ij   =     pij − (  pij wij /   wij ).                  (13)
+                                                                                           ij              ij
+
+                                                                                                                 2
+                                                                       using inverse-variance weights wij = 1/σij  . The multiplica-
+                                                                       tive constant Â by which the model must be scaled to give
+                                                                       an optimal fit to the data is then given by the expression
+                                                                            X 0 0             X 02
+                                                                       Â =     dij pij wij /  p ij wij .                      (14)
+                                                                              ij                ij
+
+                                                                            The CCF obtained by cross-correlating a late-type stel-
+                                                                       lar spectrum with a line mask inevitably contains weak side-
+                                                                       lobes, caused by random alignments between stellar lines
+                                                                       and mask lines at arbitrary shifts. The cross-correlation dip
+                                                                       therefore appears superimposed on a background pseudo-
+                                                                       continuum which exhibits weak fixed-pattern residuals.
+                                                                       These appear as an alternating pattern of light and dark
+                                                                       vertical stripes in Fig. 2. Imperfect modelling and removal
+                                                                       of the spectrograph blaze function prior to cross-correlation
+Figure 3. Residual maps of the time-series CCFs for the night          can also produce a weak asymmetry in the CCF profile,
+of 2006 September 7/8 (upper) and 2007 August 28/29 (lower).           which would leave a similar pattern in the residuals. At this
+The scaled best-fit model hij of the stellar profile, the travelling   stage in the calculation, the sidelobe pattern is removed by
+planet signature β g(xij − up ) and the fixed sidelobe pattern αi      computing and subtracting the optimal average of the resid-
+have all been subtracted from the data as in Eq. 16, leaving only      ual spectra:
+noise.
+                                                                             X 0                     X
+                                                                       αi =     (dij − Âp0ij )wij /   wij .                    (15)
+                                                                               j                       j
+     Rotating the coordinate frame in the plane of the sky,
+we obtain the perpendicular distance of the planet from the            The sidelobe pattern can also be influenced by moonlight
+stellar rotation axis in units of the stellar radius:                  and telluric absorption levels, and potentially by weak, time-
+up = xp cos λ − zp sin λ,                                      (10)    variable asymmetries in the CCF caused by starspots. This
+                                                                       produces subtle changes in the sidelobe pattern from one
+which in turn yields the barycentric velocity of the missing           night to the next. Little change is seen within a single night.
+light, vp = up v sin I.                                                The method is therefore most effective when the spectrum-
+     The combined model of the stellar CCF and the missing             averaging summations are performed separately for different
+starlight during the total part of the transit is thus                 nights. The residuals following the subtraction of the side-
+pij = h(xij ) + β g(xij − up ).                                (11)    lobes and the signature of the light blocked by the planet
+                                                                       are shown in Fig. 3.
+Analytic expressions for computing β and up during the par-                 The goodness of the model fit to the observed CCF is
+tial phases of the transit are given by Ohta, Taruya, & Suto           then measured via the statistic
+(2005) and Giménez (2006).                                                   n
+     The term β g(xij −up ) represents the travelling gaussian
+                                                                              X
+                                                                       χ2 =     (d0ij − Âp0ij − αi )2 wij .                     (16)
+“bump” produced by the blocked starlight. The appearance                      i=1
+                                                                                  The Doppler shadow of HD 189733b                        5
+
+Table 1. System parameters from recent studies of HD 189733b. Values adopted from previous work are italicised.
+        Parameter      Winn et al. (2006)         Pont et al. (2007)          Triaud et al. (2009)         This study         Units
+
+
+        Tc           2453937.7759 ± 0.0001    2453931.12048 ± 0.00002      2453988.80339 ± 0.00006       2453988.8034               d
+        P                  2.218575             2.218581 ± 0.000002          2.218573 ± 0.000001           2.218573                 d
+        Ks                      -                         -                     0.202 ± 0.001                0.202         km s−1
+        e                      0                          0                    0.0041 ± 0.0022              0.0041
+        ω                       -                         -                        −24 ± 34                   -24           degrees
+        b                       -                  0.671 ± 0.008                 0.687 ± .006                0.687
+        i                  86.1 ± 0.2               85.68 ± 0.04                  85.51 ± 0.1                85.51          degrees
+        M∗               0 .82 ± 0 .03              0 .82 ± 0 .03                0 .82 ± 0 .03               0.82              M
+        R∗                0.73 ± 0.02                0.75 ± 0.01                  0.77 ± 0.01                0.77               R
+        Rp /R∗                  -                 0.1572 ± 0.0004              0.1581 ± 0.0005              0.1581
+
+
+Care is needed when estimating the error bars on both the                   Strongly-correlated pairs of parameters are best avoided
+data and the fitted parameters. The spectral resolving power           in MCMC, since they lead to slow convergence and unde-
+of HARPS is R = λ/∆λ = 120000, yielding a velocity res-                sirably strong correlations between successive steps in the
+olution of 2.5 km s−1 . The CCFs produced by the HARPS                 chain (Tegmark et al. 2004). We expect the parameters s
+data reduction pipeline are oversampled, being binned in               and v sin I, which together determine the width of the stellar
+velocity increments of 0.25 km s−1 . The errors on adjacent            CCF outside transit, to be correlated to some extent, since
+points in the CCF are therefore strongly correlated. In order          their quadrature sum is fixed by the width of the observed
+to ensure that all data points contributing to χ2 are statis-          CCF. To maintain orthogonality between jump parameters
+tically independent, we bin the data and the fitted model in           we replaced s with the full width at half maximum (FWHM)
+velocity, by a factor ten before computing χ2 . Initially we           of the CCF, which is approximated by
+estimate the relative uncertainties σij of the CCF data in
+each spectrum from the SNR of the original spectrum using              vccf = [(v sin I)2 + vg2 ]1/2 = v sin I[1 + 4s2 ln 2]1/2 .       (17)
+the multiplex gain factor described in Section 2 above.                Here vg is the FWHM of the gaussian representing the local
+                                                                       stellar and instrumental profile:
+                                                                                      √
+2.4   Markov-chain Monte Carlo parameter fitting                       vg = 2s v sin I ln 2.                                 (18)
+
+Given a sequence of CCFs derived from a set of spectra                     The Markov chain is constructed by repeatedly comput-
+densely sampled during transit and distributed around the              ing χ2 for a sequence of parameter sets {v sin I, λ, vccf , γ}.
+rest of the orbit, the overall χ2 statistic is therefore a func-       At each step k, a set of trial parameters is computed by
+tion of the orbital parameters K, e, ω and γ; the orbital              applying gaussian perturbations to the preceding set:
+period P and the epoch Tp of periastron; the parameters
+                                                                       v sin Ik    =   v sin Ik−1 + f σv sin I G(0, 1)
+v sin I, s and u describing the shape of the rotationally-
+broadened stellar CCF and the continuum tilt; and the error                 λk     =   λk−1 + f σλ G(0, 1)
+scaling factor f .                                                       vccf,k    =   vccf,k−1 + f σvccf G(0, 1)
+     The limited phase range of the HARPS observations                      γk     =   γk−1 + f σγ G(0, 1)
+does not permit as reliable a determination of the full
+set of orbital parameters as the combined SOPHIE and                   The scale factor f is of order unity. The goodness-of-fit
+HARPS data used by Triaud et al. (2009). We therefore                  is recalculated for the new parameter set, and the change
+chose not to fit the full radial-velocity orbit and the photo-         ∆χ2 = χ2k − χ2k−1 is computed. The new set is either ac-
+metric transit parameters simultaneously with the spectro-             cepted or rejected according to the Metropolis-Hastings rule:
+scopic transit parameters. Instead, we fixed the values of all         if ∆χ2 < 0 the set is accepted, and if ∆χ2 > 0, the new step
+                                                                                                            2
+other model parameters at the values given by Triaud et al.            is accepted with probability e−∆χ /2 . If the proposed pa-
+(2009) in their recent combined photometric and spectro-               rameters are accepted, they are written to the next record
+scopic analysis of the same system. These values are sum-              in the Markov chain. If not, the previous set of values is
+marised and compared with their values from earlier studies            recorded. The scale factor f is tuned to ensure that roughly
+in Table 1. Only the system centre-of-mass velocity, γ, was            25 percent of all steps are accepted once the chain has set-
+re-determined directly from the data. This was done because            tled down to a steady state; by trial-and-error we found that
+the star is known to exhibit starspot activity, so small night-        f = 0.7 achieved the desired acceptance rate.
+to-night changes in γ are to be expected as the star rotates.               The chain evolved to a steady state within about 100 ac-
+Although spot activity could in principle affect the appar-            cepted proposals. We terminated the initial “burn-in” phase
+ent value of K too, the latter is well-determined from RV              after at least 100 proposals had been accepted, when the
+observations collected over many orbits. Any degradation of            value of χ2k exceeded the median χ2 of all previous steps
+the fit by starpot-induced changes in the apparent radial              for the first time (Knutson et al. 2008). At this stage we
+acceleration during the transit is expected to be small.               refined our estimates of the variances of the binned CCF
+                                                                                                                2        2 2
+     We determined the model parameters v sin I, λ, s and              data, replacing the initial estimates σij  with σij χmin,j /nd .
+γ and their joint posterior probability distribution using a           Here χmin,j is the contribution of the jth spectrum to the χ2
+                                                                               2
+
+Markov-chain Monte Carlo (MCMC) approach.                              statistic for the best-fitting model in the chain so far, and
+6     A. Collier Cameron et al
+
+
+
+
+Figure 4. Correlation diagrams for the joint posterior probability distributions of the four model fitting parameters {v sin I, λ, vg , γ} for
+the transit of HD 189733b observed on 2006 September 7/8.
+
+
+
+
+Figure 5. Correlation diagrams for the joint posterior probability distributions of the four model fitting parameters {v sin I, λ, vg , γ} for
+the transits of HD 189733b observed on 2007 August 28/29.
+                                                                             The Doppler shadow of HD 189733b                        7
+nd is the number of degrees of freedom associated with the         Table 2. Mean and one-sigma errors for MCMC model parame-
+spectrum. This ensures that χ2 is scaled correctly, and that       ters fitted to the transit events recorded on 2006 September 7/8
+the posterior probability distributions of the fitted parame-      and 2007 August 28/29. Results are shown for three MCMC anal-
+ters have the correct variances.                                   yses using different values of the linear limb-darkening coefficient
+      We then ran the chain for a further 100 proposal accep-      u.
+tances, and re-evaluated the variances of the four fitting pa-
+rameters from the chains themselves. After a further short
+burn-in period, we performed a production run of 104 ac-               Parameter   2006 Sept 7/8      2007 Aug 28/29        Units
+cepted proposals. The correlation lengths of all four chains
+were computed as described by Tegmark et al. (2004), and               u = 0.675
+found to be of order 10 steps in all four parameters.                  v sin I      3.071 ± 0.019     3.113 ± 0.0252      km s−1
+      The profile decomposition method carries higher com-             λ           −0.37 ± 0.234       −0.65 ± 0.32       degrees
+putational overheads than the anomalous RV approaches                  vg           6.277 ± 0.024      6.243 ± 0.026      km s−1
+developed by Winn et al. (2005) and Hirano et al. (2009).              γ           −2.209 ± 0.010     −2.223 ± 0.012      km s−1
+Substantial speed gains can be realised by performing the
+                                                                       u = 0.725
+numerical integration to generate the synthetic stellar profile        v sin I     3.0835 ± 0.020     3.115 ± 0.024       km s−1
+only once per step in the Markov chain, and shifting the pro-          λ            −0.40 ± 0.24       −0.65 ± 0.33       degrees
+file to the appropriate orbital velocity at the time of each ob-       vg          6.286 ± 0.022      6.248 ± 0.026       km s−1
+servation. The MCMC analyses presented here, with chains               γ           −2.209 ± 0.011     −2.221 ± 0.013      km s−1
+comprising 104 accepted steps, incurred execution times of
+order 50 minutes on a standard 2.66 GHz laptop processor,              u = 0.775
+as opposed to a few minutes for a conventional analysis.               v sin I     3.088 ± 0.021      3.126 ± 0.024       km s−1
+                                                                       λ            −0.35 ± 0.25       −0.67 ± 0.33       degrees
+                                                                       vg          6.293 ± 0.024      6.252 ± 0.025       km s−1
+                                                                       γ           −2.208 ± 0.012     −2.222 ± 0.013      km s−1
+3   RESULTS
+In Figs. 4 and 5 we show the correlation diagrams for all four
+jump parameters, for the nights of 2006 September 7/8 and          They modelled the departure of the radial-velocity centroid
+2007 August 28/29. In these plots we show the FWHM vg of           from the gaussian-fitting velocity as a function of v sin I, and
+the intrinsic gaussian profile, rather than the FWHM vccf of       found that v sin I = 3.05 km s−1 yielded the best fit to the
+the convolved profile. Contrary to our initial expectations,       observed pattern of residuals. An identical pattern of residu-
+we find that v sin I and vg are only very weakly correlated.       als was seen in the earlier R-M study of this system by Winn
+This confirms that the two independent measures of both            et al. (2006). Their empirical correction procedure yielded
+quantities (from the shape of the stellar profile and the width    a lower v sin I = 2.97 ± 0.22 km s−1 . Our direct tracking of
+and trajectory of the missing-light signature) serve to fix        the missing-starlight component in the CCF eliminates the
+their values unambiguously.                                        need for such empirical corrections to indirect measures of
+     The four fitted parameters for each of the two transits       the missing-light velocity, and yields a more precise result
+are listed in Table 2, for three different values of the linear    that lies within the error ranges of both studies.
+limb-darkening coefficient u. These values bracket the value
+u ' 0.725 from the atlas9 models of Claret (2000) for a
+stellar effective temperature of 5050K, log g = 4.5 and near-
+                                                                   4     DISCUSSION AND CONCLUSIONS
+solar metallicity, as reported by Bouchy et al. (2005) for HD
+189733. The tabulated values illustrate that the best-fitting      In principle we could determine a lower limit on the stel-
+values of v sin I and vg are only very weakly dependent on         lar radius from v sin I and the photometric rotation pe-
+the precise value of u.                                            riod, which was determined by Henry & Winn (2008) to
+     Although the two sets of observations were made nearly        be 11.953 ± 0.009 days. The very close alignment of the pro-
+a year apart, the fitted values of the four parameters agree       jected orbital and spin axes in the plane of the sky makes
+within their uncertainty ranges. The radial velocity γ of          it highly probable that the inclination I of the stellar spin
+the system’s centre of mass remained constant to within            axis to the line of sight should be very close to the incli-
+10 m s−1 . The spin-orbit misalignment angle λ is found to         nation i = 85.5 degrees of the planet’s orbit. Assuming
+be slightly negative in both years. We find an absolute value      sin I = sin i = 0.997, our value for v sin I yields a direct
+slightly, but not significantly, smaller than the (0.85 ± 0.30)◦   estimate of the stellar radius R∗ = 0.732 ± 0.007 R , in-
+measured by Triaud et al. The uncertainty in λ is also 0.3         dependently of the usual assumptions involving isochrone
+degrees, comparable with the uncertainty derived by Triaud         fits to the stellar density and effective temperature. This is
+et al. (2009) from the same data.                                  significantly smaller than the R∗ = 0.77 ± 0.01 R deter-
+     Our value of v sin I = 3.10 ± 0.03 km s−1 is signifi-         mined by Triaud et al. (2009), and marginally less than the
+                                        −1
+cantly lower than the 3.32+0.02
+                             −0.07 km s     obtained by Triaud     R∗ = 0.75 ± 0.01 R found by Pont et al. (2007).
+et al. (2009) using an uncorrected fit to the HARPS ra-                  We suspect that the discrepancy arises from differential
+dial velocities. As Triaud et al. noted, the radial-velocity       rotation of the stellar photosphere. Gaudi & Winn (2007)
+measurements obtained during transit by gaussian fitting           pointed out that under some circumstances, the RM effect
+show systematic departures from the intensity-weighted av-         could be used to measure stellar differential rotation. As
+erage velocity of the unobscured parts of the stellar disc.        with most previous studies of this kind, we have measured
+8     A. Collier Cameron et al
+v sin I under the assumption that the star rotates as a solid        ened stellar spectrum; the result would then be used as the
+body. In all stars for which differential rotation has been          reference spectrum. A very similar procedure was described
+measured directly, however, a solar-like pattern is found:           by Winn et al. (2005) for calibrating the departure of the
+the equator rotates faster than the poles, with the depar-           velocities measured during a transit of HD 209458b from the
+ture from the equatorial spin rate having a sine-squared de-         predictions of the Ohta, Taruya, & Suto (2005) model, using
+pendence on latitude. The typical difference in rotational           high-resolution solar spectra.
+angular frequency ∆Ω = Ωequator − Ωpole is found to be of
+order 0.04 radian per day for rapidly-rotating stars K dwarfs
+similar to HD 189733, and only weakly dependent on rota-             ACKNOWLEDGMENTS
+tion rate (Barnes et al. 2005). This is very similar to the
+solar value of ∆Ω.                                                   We thank the HARPS consortium for providing some of the
+     If the starspots giving rise to the photometric modu-           observations presented here, and the ESO La Silla staff for
+lation signal are concentrated at the same stellar latitude          their support at the telescope. This research has made use of
+as the planet’s path across the stellar disc, we should derive       the ESO Data Archive, the NASA Astrophysics Data Sys-
+the correct value of the stellar radius. Unfortunately we have       tem, and the VizieR catalogue access tool, CDS, Strasbourg,
+no way of determining the dominant latitude from which the           France. AHMJT and GM acknowledge studentship support
+modulation signal originates. If the orbital and spin axes are       from the Swiss Fond National de Recherche Scientifique and
+closely aligned, the impact parameter of the planet’s path           the UK Science and Technology Facilities Council respec-
+across the star carries it across a stellar latitude of 39◦ in the   tively. We thank the referee, Dr J. Winn, for his insightful
+hemisphere facing away from the observer. Although Pont              suggestions for improving the original manuscript.
+et al. (2007) noted the passage of the planet across one or
+two isolated dark spots, these spots are significantly fore-
+shortened. It is reasonable to expect the modulation signal          REFERENCES
+to arise mainly from spots at intermediate to low latitude in        Albrecht S., Reffert S., Snellen I., Quirrenbach A., Mitchell
+the observer’s hemisphere. A difference in latitude of 20 or             D. S., 2007, A&A, 474, 565
+30 degrees is sufficient to give a difference in angular veloc-      Albrecht S., Reffert S., Snellen I. A. G., Winn J. N., 2009,
+ity δΩ ' 0.015 radians per day between the main spot belts               Natur, 461, 373
+and the latitudes traversed by the planet. This discrepancy          Anderson D. R., et al., 2009, arXiv, arXiv:0908.1553
+yields a stellar radius that is too small by about 3 percent,        Baranne A., et al., 1996, A&AS, 119, 373
+which is sufficient to reconcile our radius estimate with those      Barnes J. R., Cameron A. C., Donati J.-F., James D. J.,
+of Pont et al. (2007) and Triaud et al. (2009).                          Marsden S. C., Petit P., 2005, MNRAS, 357, L1
+                                                                     Bouchy F., et al., 2005, A&A, 444, L15
+     We conclude that direct modelling of the cross-
+                                                                     Claret A., 2000, A&A, 363, 1081
+correlation function during a planetary transit is feasible          Gaudi B. S., Winn J. N., 2007, ApJ, 655, 550
+even for a host star such as HD 189733 whose v sin I is com-         Giménez A., 2006, ApJ, 650, 408
+parable to the intrinsic line width. The profile decomposi-          Gray D. F., 1976, The observation and analysis of stellar
+tion method described here yields values and error estimates             photospheres (Wiley, New York)
+for the stellar spin rate and orbital obliquity that agree           Hébrard G., et al., 2008, A&A, 488, 763
+closely with the results of previous studies of this system.         Henry G. W., Winn J. N., 2008, AJ, 135, 68
+The parameter values are free of the systematic errors that          Hirano T., Suto Y., Taruya A., Narita N., Sato B., Johnson
+occur when velocity measurements are derived from gaus-                  J. A., Winn J. N., 2009, arXiv, arXiv:0910.2365
+                                                                     Johnson J. A., Winn J. N., Albrecht S., Howard A. W., Marcy
+sian fits to line profiles with inherent time-variable asym-
+                                                                         G. W., Gazak J. Z., 2009, PASP, 121, 1104
+metry. This circumvents the need for semi-empirical correc-
+                                                                     Knutson H. A., Charbonneau D., Allen L. E., Burrows A.,
+tions when modelling the Rossiter-McLaughlin effect. The                 Megeath S. T., 2008, ApJ, 673, 526
+method makes the fullest use of all the information present          Mayor M., et al., 2009, A&A, 493, 639
+in the cross-correlation function: v sin I is tightly constrained    Narita N., Sato B., Hirano T., Tamura M., 2009, arXiv,
+by the shape of the stellar rotation profile as well as by the           arXiv:0908.1673
+spectral signature of the starlight blocked by the planet. The       Ohta Y., Taruya A., Suto Y., 2005, ApJ, 622, 1118
+stellar radius obtained from the photometric rotation period         Pepe F., Mayor M., Galland F., Naef D., Queloz D., Santos
+and the stellar v sin I agrees well with values obtained from            N. C., Udry S., Burnet M., 2002, A&A, 388, 632
+high-precision transit photometry, if a modest amount of             Pont F., et al., 2007, A&A, 476, 1347
+                                                                     Pont F., et al., 2009, A&A, 502, 695
+differential rotation is present.
+                                                                     Tegmark M., et al., 2004, PhRvD, 69, 103501
+     The method described here could in principle be ex-             Triaud A. H. M. J., et al., 2009, arXiv, arXiv:0907.2956
+tended to observations for which an iodine cell is used to           Winn J. N., et al., 2005, ApJ, 631, 1215
+track the spectrograph PSF and wavelength scale. The anal-           Winn J. N., et al., 2006, ApJ, 653, L69
+ysis of such observations requires a reference spectrum of           Winn J. N., et al., 2009a, ApJ, 700, 302
+the host star, taken with the same instrument without the            Winn J. N., et al., 2009b, ApJ, 703, 2091
+iodine cell. An artificial reference spectrum could be gen-          Winn J. N., Johnson J. A., Albrecht S., Howard A. W., Marcy
+erated by convolving a limb-darkened rotation profile with               G. W., Crossfield I. J., Holman M. J., 2009c, ApJ, 703, L99
+the the spectrum of a narrow-lined star of the same spec-
+tral type. The Doppler signature of the light blocked by
+the planet could be mimicked by scaling, shifting and sub-           This paper has been typeset from a TEX/ LATEX file prepared
+tracting the same narrow-lined spectrum from the broad-              by the author.
+

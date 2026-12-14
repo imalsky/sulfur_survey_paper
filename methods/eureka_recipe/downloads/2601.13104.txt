@@ -1,0 +1,1458 @@
+
+BOWIE-ALIGN: Sub-solar C/O ratio and metallicity atmosphere of the misaligned hot Jupiter HAT-P-30 b
+Skip to main content
+ Report GitHub Issue
+ ×
+ Title:
+ Content selection saved. Describe the issue below:
+ Description:
+ Submit without GitHub
+ Submit in GitHub
+ Why HTML?
+ Report Issue
+ Back to Abstract
+ Download PDF
+ Contents
+ Reading mode
+ Colour theme
+Abstract
+1 Introduction
+2 Observations
+3 Data reduction
+3.1 Eureka!
+3.1.1 Light curve extraction
+3.1.2 Light curve fitting
+3.2 Tiberius
+3.2.1 Light curve extraction
+3.2.2 Light curve fitting
+3.3 The transmission spectrum of HAT-P-30b
+4 Atmospheric Modelling
+4.1 petitRADTRANS forward models
+4.2 petitRADTRANS retrievals
+4.2.1 Equilibrium chemistry
+4.2.2 Free chemistry
+4.2.3 Hybrid chemistry
+4.3 BeAR retrievals
+4.4 Overview of retrieval results
+5 Interior Structure Models
+6 Discussion
+6.1 The atmosphere of HAT-P-30 b
+6.2 Implications for formation
+7 Conclusions
+References
+A Full atmospheric retrieval results
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2601.13104v1 [astro-ph.EP] 19 Jan 2026
+BOWIE-ALIGN: Sub-solar C/O ratio and metallicity atmosphere of the misaligned hot Jupiter HAT-P-30 b 
+2026BOWIE-ALIGN: Sub-solar C/O ratio and metallicity atmosphere of the misaligned hot Jupiter HAT-P-30 b–12
+Alastair B. Claringbold
+††thanks: E-mail: alastair.claringbold@warwick.ac.uk
+Affiliation: Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+Affiliation: Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+Chloe E. Fisher
+Affiliation: Department of Physics, University of Oxford, Denys Wilkinson Building, Keble Road, Oxford, OX1 3RH, United Kingdom
+James Kirk
+Affiliation: Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+Eva-Maria Ahrer
+Affiliation: Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+Anna B. T. Penzlin
+Affiliation: Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+Affiliation: Ludwig-Maximilians-Universität München, Universitäts-Sternwarte, Scheinerstr. 1, 81679 München, Germany
+Daniel P. Thorngren
+Affiliation: Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+Mercedes López-Morales
+Affiliation: Space Telescope Science Institute, 3700 San Martin Drive, Baltimore MD 21218, USA
+Peter J. Wheatley
+Affiliation: Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+Affiliation: Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+Lili Alderson
+Affiliation: Department of Astronomy, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+Richard A. Booth
+Affiliation: School of Physics and Astronomy, University of Leeds, Leeds, LS2 9JT
+Duncan A. Christie
+Affiliation: Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+Charlotte Fairman
+Affiliation: School of Physics, HH Wills Physics Laboratory, Universty of Bristol, Tyndall Avenue, Bristol BS8 1TL, UK
+Nathan J. Mayne
+Affiliation: Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+Mason McCormack
+Affiliation: Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL 60637, USA
+Annabella Meech
+Affiliation: Center for Astrophysics | Harvard & Smithsonian, 60 Garden St, Cambridge, MA 02138, USA
+James E. Owen
+Vatsal Panwar
+Affiliation: Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+Affiliation: Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+Affiliation: Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+Denis E. Sergeev
+Affiliation: School of Physics, HH Wills Physics Laboratory, Universty of Bristol, Tyndall Avenue, Bristol BS8 1TL, UK
+Daniel Valentine
+Hannah R. Wakeford
+Affiliation: School of Physics, HH Wills Physics Laboratory, Universty of Bristol, Tyndall Avenue, Bristol BS8 1TL, UK
+Maria Zamyatina
+Affiliation: Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+Accepted XXX. Received YYY; in original form ZZZ
+Abstract
+We present the JWST NIRSpec/G395H transmission spectrum of the misaligned hot Jupiter HAT-P-30b from 2.8–5.2 \mu m as part of the BOWIE-ALIGN survey, a comparative survey designed to probe the link between planet formation and atmospheric composition in samples of misaligned and aligned hot Jupiters orbiting F-type stars.
+Through independent data reductions and retrieval analyses, we find evidence for absorption features of \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} and \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} in the atmosphere of HAT-P-30 b. Our retrieved abundances are consistent with equilibrium chemistry, from which we infer a sub-solar C/O ratio (0.16–0.45), and sub-solar and sub-stellar metallicity (0.2–0.8 \times solar, compared to a stellar metallicity of 1.1–1.6 \times solar), with muted spectral features.
+This
+composition challenges formation models of continuous migration and accretion within a steady disc of stellar metallicity, and
+could be the result of low C/O ratio gas accretion within the water ice line, low metallicity accretion due to the trapping of volatiles further out in the disc, or the combined accretion of low metallicity gas and carbon-poor solids.
+Keywords: 
+exoplanets – planets and satellites: gaseous planets, atmospheres, composition – techniques: spectroscopic
+1 Introduction
+The idea that the composition of an exoplanet atmosphere may conceal clues as to its formation location and migration history has been a key driver for the characterization of exoplanets. With the unparalleled precision and near-infrared wavelength coverage afforded by JWST, it is now possible to accurately measure relative elemental abundances in exoplanet atmospheres (JWST Transiting Exoplanet Community Early Release Science Team et al., 2023; Ahrer et al., 2023; Alderson et al., 2023; Feinstein et al., 2023; Rustamkulov et al., 2023, e.g.,). In principle, we can use the C/O ratio to infer where a planet formed relative to the ice lines of \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , and CO in the protoplanetary disc (Öberg et al., 2011).
+In practice, relating the atmospheric composition for a single planet to its formation history challenges this simple picture, with numerous physical processes obscuring the relationship between formation models and observed atmospheres. This is because, fundamentally, modelling planet formation includes a high dimensionality of poorly constrained parameters, including temperature profile, dust-to-gas ratio, and composition of the protoplanetary disc (Mollière et al., 2022, e.g.,).
+This can be additionally complicated by including physical processes important during formation, such as relative accretion of gas and solid (Espinoza et al., 2017), the evolution of ice lines (Morbidelli et al., 2016; Owen, 2020), the drift of volatile-carrying solids (Booth et al., 2017; Schneider and Bitsch, 2021), and the trapping of volatiles within ice (Ligterink et al., 2024), as well as the complexity arising due to migration, as planets can accrete in multiple environments through their evolution. Observations of protoplanetary discs have also revealed them to be diverse objects, with their radial composition varying between host stars (Law et al., 2021a; Law et al., 2021b). Furthermore, directly relating a planet’s atmospheric composition to its bulk elemental ratios is non-trivial, with potential impacts from cloud formation (Helling et al., 2016) or enrichment of an atmosphere uncoupled from the interior (Müller and Helled, 2024).
+As demonstrated by 72, while any single planet is a poor tracer of planet formation, we can use populations of exoplanets with similar dynamical properties implying shared formation histories
+to test whether atmospheric composition traces planet formation. In particular, 72 show how planets which underwent disc-migration should be chemically distinct from planets that underwent disc-free migration, with the precise nature of this distinction depending upon the behaviour of accreted silicates and the dominant carbon-bearing species within the disc. We can leverage the two distinct populations of aligned hot Jupiters, that likely migrated through the disc, and misaligned hot Jupiters, that likely underwent high-eccentricity migration after disc dispersal (Rasio and Ford, 1996; Wu and Murray, 2003; Muñoz et al., 2016). Comparing these two dynamically distinct populations we can test the predictions of 72.
+This is precisely the goal of the BOWIE-ALIGN survey (A spectral Light Investigation into gas Giant origiNs; JWST GO 3838; PIs: Kirk & Ahrer), by spectroscopically characterizing eight planets: four aligned hot Jupiters believed to have migrated through the disc, and four misaligned hot Jupiters believed to have migrated via high-eccentricity migration (Kirk et al., 2024a). All eight planets orbit stars above the Kraft Break ( T_{\mathrm{eff}}\gtrsim 6100 K), an observed shift in rotation rates attributed to much thinner surface convective zones than cooler stars causing less efficient magnetic breaking (Kraft, 1967; Beyer and White, 2024). Realignment of hot Jupiters due to tidal interactions with the star is unlikely to occur above the Kraft break, fitting the observation that hot Jupiters around cooler stars tend to have low stellar obliquities (Winn et al., 2010; Albrecht et al., 2012). This ensures the aligned planets in the BOWIE-ALIGN sample are not aligned due to re-alignment of the star, and are instead likely aligned due to migration through the disc.
+The transmission spectra of three planets from the BOWIE-ALIGN sample have been published to date. The misaligned planet WASP-15 b was found to host a super-stellar metallicity atmosphere with a solar C/O ratio and evidence of \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} absorption (Kirk et al., 2025). This combination of atmospheric properties was tentatively attributed to late planetesimal accretion. Meanwhile the aligned planet TrES-4 b was found to instead host a sub-stellar metallicity atmosphere with a sub-solar C/O ratio, challenging traditional planet formation models by suggesting either low C/O ratio gas accretion, or a combination of gas and carbon-poor solid accretion (Meech et al., 2025). Another aligned planet, KELT-7 b, was found to have very weak spectral features due to either a high cloud deck or low atmospheric metallicity, limiting the ability to place constraints on the C/O ratio and metallicity (Ahrer et al. submitted).
+In this work we present the JWST NIRSpec/G395H transmission spectrum of HAT-P-30 b, a misaligned hot Jupiter in the BOWIE-ALIGN programme, with a measured obliquity of 70.5^{+2.9}_{-2.8}  ∘(Cegla et al., 2023). HAT-P-30 b, also known as WASP-51 b, has a mass of 0.746\pm 0.021  MJup (Bonomo et al., 2017), a radius of 1.42\pm 0.03  RJup, equilibrium temperature of 1630\pm 42  K (Blažek et al., 2022), and an orbital period of 2.8106013\pm 0.0000006  days (Ivshina and Winn, 2022). We include a full summary of our adopted system parameters in Table 1.
+Table 1: System parameters for HAT-P-30 b. References are for: [1] Johnson et al. (2011), [2] Bonomo et al. (2017), [3] Blažek et al. (2022), [4] Ivshina and Winn (2022), and [5] Cegla et al. (2023).
+Parameter
+Value
+Reference
+Stellar parameters
+Mass, M {}_{\textrm{*}} (M⊙)
+ 1.242\pm 0.041 
+[2]
+Radius, R {}_{\textrm{*}} (R⊙)
+ 1.215\pm 0.051 
+[2]
+Effective Temperature, T_{\textrm{eff}} (K)
+ 6304\pm 88 
+[1]
+Age (Gyr)
+ 1.0^{+0.8}_{-0.5} 
+[2]
+Surface gravity, log g (cgs)
+ 4.36\pm 0.04 
+[2]
+Metallicity [Fe/H] (dex)
+ 0.13\pm 0.08 
+[2]
+Planetary parameters
+Mass, Mp (MJup)
+ 0.746^{+0.020}_{-0.021} 
+[2]
+Radius, Rp (RJup)
+ 1.417\pm 0.033 
+[3]
+Equ. Temperature, Teq (K)
+ 1630\pm 42 
+[3]
+Gravity, ( \mathrm{ms^{-2}} )
+ 9.2\pm 0.5 
+Orbital period, P (days)
+ 2.8106013\pm 0.0000006 
+[4]
+Obliquity, \lambda (degrees)
+ 70.5^{+2.9}_{-2.8} 
+[5]
+We describe the JWST observations in Section 2, and the data reduction and light curve fitting in Section 3. To derive the atmospheric composition of HAT-P-30 b, we outline an atmospheric retrieval analysis to interpret the spectrum in Section 4. In Section 5, we use interior structure models to place constraints on the atmospheric composition and infer the bulk metallicity of HAT-P-30 b based on the system parameters. We include a discussion of the atmosphere of HAT-P-30 b and its relevance to its formation history in Section 6, and present our conclusions in Section 7.
+Figure 1: White light curves for HAT-P-30b for each detector, NRS1 (green) and NRS2 (magenta) from the Eureka data reduction (left) and the residuals from the light curve fits (right).
+Table 2: The resulting system parameters from our fits to the individual JWST NIRSpec/G395H NRS1 and NRS2 white light curves, the system parameters from the combined fit to both the NRS1 and NRS2 data (Eureka only), and the weighted mean of both individual NRS1 and NRS2 fits (Tiberius only).
+Pipeline
+Instrument
+ T_{0} (BJD)
+ R_{\mathrm{p}}/R_{*} 
+ a/R_{*} 
+ i (∘)
+Eureka!
+NRS1
+ 2460380.639378\pm 0.000030 
+ 0.110156\pm 0.000090 
+ 6.819\pm 0.021 
+ 82.746\pm 0.031 
+Eureka!
+NRS2
+ 2460380.639344\pm 0.000034 
+ 0.10991\pm 0.00011 
+ 6.799\pm 0.018 
+ 82.717\pm 0.026 
+Eureka!
+Combined fit
+ 2460380.639363\pm 0.000018 
+ 0.109920\pm 0.000067 
+ 6.791\pm 0.009 
+ 82.699\pm 0.013 
+Tiberius
+NRS1
+ 2460380.639369\pm 0.000023 
+ 0.110265\pm 0.000070 
+ 6.798\pm 0.012 
+ 82.716\pm 0.017 
+Tiberius
+NRS2
+ 2460380.639335\pm 0.000029 
+ 0.109843\pm 0.000088 
+ 6.782\pm 0.017 
+ 82.690\pm 0.021 
+Tiberius
+Weighted mean
+ 2460380.639356\pm 0.000018 
+ 0.110101\pm 0.000055 
+ 6.792\pm 0.009 
+ 82.706\pm 0.013 
+2 Observations
+We observed one transit of HAT-P-30b with JWST on 10 March 2024, 22:20:47 UT as part of the GO 3838 programme, using the NIRSpec instrument (Jakobsen et al., 2022) in Bright Object Time Series (BOTS) mode, with the G395H grating, F290LP filter, and SUB2048 subarray. This setup provides spectroscopy from 2.8 – 5.2 \mu m at a resolution of R\sim 2700 , with a gap in coverage from 3.72 – 3.82 \mu m due to a physical gap between the NRS1 and NRS2 detectors. We use 26 groups per integration, with 925 integrations over 6.26 hours, including 2.25 hours during transit. We use a nearby faint star (2MASSJ08154583+0550218) for target acquistion in WATA mode with the SUB32 subarray and CLEAR filter.
+3 Data reduction
+We perform two independent data reductions, as prescribed by the BOWIE-ALIGN data analysis strategy found in Kirk et al. (2024a). We use two pipelines, Eureka! (Bell et al., 2022) and Tiberius (Kirk et al., 2017; Kirk et al., 2021), for the data reduction, broadly following the methodology for other BOWIE-ALIGN targets WASP-15 b (Kirk et al., 2025) TrES-4 b (Meech et al., 2025), and KELT-7 b (Ahrer et al., 2025), with exact details of the spectral extraction and light curve fitting detailed below.
+3.1 Eureka!
+We conduct a data reduction of HAT-P-30 b using the open-source python package Eureka! (Bell et al., 2022), which has been used extensively for analysing JWST exoplanet transmission spectra (Ahrer et al., 2023; Moran et al., 2023; Alderson et al., 2024; Wallack et al., 2024; Xue et al., 2024; Teske et al., 2025, e.g.,).
+3.1.1 Light curve extraction
+We follow previous BOWIE-ALIGN analyses when conducting our Eureka! analysis. We start with the uncalibrated files and run Stage 1 and 2 of Eureka! which is wrapped around the jwst pipeline (version 1.12.2, CRDS context pmap: 1253), with the following common modifications: we apply a correction factor to the jwst superbias (group 1, smooth, window length of 30 pixels), we increase the jump_rejection_threshold to 10.0 \sigma (Alderson et al., 2023, e.g., see), we run a group-level column-by-column background subtraction (with an outlier rejection threshold of 3\times median), and we skip the photom_step. Note that in order to compute the bias scale factor and run the 1/f background subtraction we mask the trace using 10 pixels around the central trace.
+In Stage 3, we extract the stellar spectrum for each integration. We apply a constant column-by-column background subtraction (excluding the 8/10 pixel area on both sides from the central trace pixel for NRS1/NRS2, respectively) using a 5-sigma threshold for outlier rejection along both the time and spatial axes. We extract the stellar spectrum using optimal spectral extraction (Horne, 1986) with an aperture half-width of 4 pixels. We further manually mask columns where the count is >15\sigma from a rolling mean of 20  pixels across the frame.
+The extracted stellar spectra are binned in Stage 4 following the common BOWIE-ALIGN grid, at R=100 and R=400. We mask outliers >5\sigma on the rolling median (25 pixels) of the binned light curves.
+3.1.2 Light curve fitting
+We follow the commonly used procedure that the broadband white light curves for NRS1 and NRS2 are fitted first, using the transit depth R_{\mathrm{p}}/R_{*} , the scaled stellar radius a/R_{*} , the mid-transit time T_{0} , and inclination i as free parameters. We further fit for a baseline offset and a linear slope. The orbital period and eccentricity of HAT-P-30 b are fixed, to 2.8106 days (Ivshina and Winn, 2022) and 0, respectively, and we fix the limb-darkening using the quadratic limb-darkening law and parameters u_{1},u_{2} . The limb-darkening values are computed for each bin in Eureka!’s Stage 4 using ExoTiC-LD (Grant and Wakeford, 2024) and the 3D Stagger grid (Magic et al., 2015), based on the stellar parameters from Table 1.
+The best-fit parameters are derived using the Python Markov Chain Monte Carlo (MCMC) sampler emcee (Foreman-Mackey et al., 2013), using 50 walkers and 3000 steps (of which 1000 were discarded as burn-in steps). The retrieved parameters for HAT-P-30 b’s orbit based on the white light curve from NRS1 and NRS2 are in Table 2, with the light curve fits presented in Figure  1. For our spectroscopic NRS1 and NRS2 fits, we then fixed the orbital parameters ( a/R_{*} , i , T_{0} ) to the best-fit values by the NRS1 or NRS2 white light curves, respectively.
+We fix the limb-darkening parameters to those calculated for each spectroscopic bin.
+Therefore, each spectroscopic light curve fit included three free parameters: the transit depth R_{\mathrm{p}}/R_{*} and the parameters describing the baseline offset and linear slope term of the light curve. The resulting transmission spectra at R=100 and R=400 are displayed in Fig. 2.
+We also perform a simultaneous fit to the white light curves from both detectors from which we derive the combined fit system parameters presented in Table 2. Using these system parameters to generate a transmission spectrum in the same manner causes negligible differences in the spectrum when compared to that generated with the individual system parameters for each detector, except for a minor vertical offset (with an average of 32 ppm for NRS1, 26 ppm for NRS2) with no slope or change of shape.
+3.2 Tiberius
+We also conduct a data reduction of HAT-P-30 b using Tiberius (Kirk et al., 2017; Kirk et al., 2021), an open-source package for data reduction and light-curve fitting originally developed for ground-based exoplanet atmosphere transmission spectroscopy, now used extensively for JWST observations (Rustamkulov et al., 2023; Moran et al., 2023; Kirk et al., 2024b, e.g.,).
+3.2.1 Light curve extraction
+For our Tiberius reduction, we followed an identical process as used in our BOWIE-ALIGN analyses of WASP-15b (Kirk et al., 2025) and TrES-4b (Meech et al., 2025), and use the same pipeline version (Tiberius: v1.0.4, jwst: v1.8.2) and calibration reference files. We refer the reader to Kirk et al. (2025) for a detailed explanation of this process. In short, we perform stage 1 using a modified version of the jwst pipeline, skipping the jump_step and adding our own 1/f correction. Stage 2 is performed by Tiberius after our own custom bad pixel flagging and correction procedure (Kirk et al., 2025, detailed in). We perform standard aperture photometry with an aperture full width of 8 pixels and perform an additional background subtraction at this stage, using a linear polynomial fitted to each pixel column after masking the 22 pixels centered on the stellar trace.
+To construct our light curves, we use the same two binning schemes as in our other BOWIE-ALIGN papers, namely a lower resolution R=100 wavelength grid and a higher resolution R=400 wavelength grid. Our NRS1 light curves span a wavelength range of 2.75–3.72 µm with NRS2 spanning 3.82–5.18 µm.
+3.2.2 Light curve fitting
+For our light curve fits, we again follow an identical procedure to that detailed in Kirk et al. (2025). We fit our light curves with a quadratically limb-darkened analytic transit light curve (implemented through batman, Kreidberg 2015) multiplied by a linear-in-time polynomial. For our white light curve fits, the free parameters are the planet-to-star radius ratio ( R_{\mathrm{p}}/R_{*} ), the planet’s inclination ( i ), the semi-major axis to stellar radius ratio ( a/R_{*} ), the time of mid-transit ( T_{0} ), and the two parameters of the linear polynomial ( c_{1} , c_{2} ). We held the period fixed to 2.81060126 d (Ivshina and Winn, 2022) and the eccentricity to 011
+ 1
+ We also tested fixing eccentricity to 0.035 according to the results of Johnson et al. (2011) but found that this led to a negligible difference in the resulting transmission spectra with a median difference of 1.5 ppm.. We fixed the limb darkening coefficients to the values found using the Stagger grid of 3D stellar atmosphere models (Magic et al., 2015) as computed by ExoTiC-LD (Grant and Wakeford, 2024) using the stellar parameters given in Table 1.
+Our best-fitting system parameters are derived from the white light curves and are given in Table 2. These are the result of optimization using a Levenberg-Marquardt algorithm. Following the fitting of the white light curves, we fit our spectroscopic light curves with the same model setup but with the system parameters fixed to the weighted mean values as given in Table 2. The result of this was the transmission spectra shown in Fig. 2.
+Figure 2: Transmission spectra of HAT-P-30 b from Tiberius (top) and Eureka! (bottom) data reductions, binned to spectral resolutions of R= 400 and R= 100.
+Figure 3: Comparison between transmission spectra obtained by our Tiberius and Eureka! reductions at R= 100, including the difference between the R=100 and R=400 spectra in green in the bottom panel. The shaded grey regions are the 1 \times and 2 \times the median transit depth uncertainty of the Eureka! R=100 reduction. We find that the difference between reductions depends linearly on wavelength, with a mean offset of + 35 ppm and - 21 ppm in NRS1 and NRS2 respectively.
+3.3 The transmission spectrum of HAT-P-30b
+We present the transmission spectra obtained from each of our reduction pipelines at spectral resolutions of R=100 and R=400 in Fig. 2. While these reductions agree well in overall feature shape and depths (with a 7 ppm mean offset), we do find that the difference between the reductions depends linearly on wavelength, as depicted in Fig. 3. We perform a linear fit on the differences, demonstrating a difference in slope of 100 ppm across the whole spectrum. The light curve fitting, while performed independently for the two reductions, arrived at the same systematic models and used the same limb-darkening coefficients, only differing in the use of MCMC versus Levenberg-Marquardt, which has been demonstrated to not impact the results. While our derived Eureka! transmission spectrum uses a different approach to system parameters (using the system parameters from each detector individually) than the Tiberius spectrum (using the weighted mean), we verify this is not the cause of the difference by testing a Eureka! transmission spectrum using system parameters from a combined white light curve fit. This results in a near-identical transmission spectrum with no slope and minimal detector offset ( \sim 5  ppm). Due to the high impact parameter of HAT-P-30 b, the limb-darkening is fixed in both of our reductions.
+A detailed investigation into differences in reduction method was performed for the previous BOWIE-ALIGN target WASP-15b (Kirk et al., 2025), finding that offset and slopes between the Tiberius and Eureka! reductions occur at the spectral extraction stage, as opposed to stage 1 extraction, system parameters, or limb-darkening coefficients. Understanding the difference between reductions is an ongoing effort for the field (Carter et al., 2024, e.g.).
+4 Atmospheric Modelling
+To interpret the Eureka! and Tiberius transmission spectra, we use a grid of simple 1D equilibrium forward models for an initial comparison to the data. We follow this with an atmospheric retrieval analysis to provide a detailed interpretation, independently implemented using the publicly available packages petitRADTRANS and BeAR. We detail the modelling setup and results of each package below.
+Figure 4: 1D isothermal chemical equilibrium forward models of HAT-P-30 b compared to the Eureka! R=100 transmission spectrum. The left panel depicts cloud-free models with the isotherm temperature set to 1630 K, the equilibrium temperature of HAT-P-30 b. The right panel depicts a selection of models at different metallicities with comparable fits to the data using different C/O ratios, isotherm temperatures, and opaque grey cloud-top pressures, all noted in the legend. These models demonstrate that the spectral features of HAT-P-30 b are muted compared to those predicted by cloud-free models. The degeneracies between composition, temperature, and clouds highlighted in the right panel demonstrate the need for a full exploration of the parameter space using atmospheric retrievals to interpret the spectrum of HAT-P-30 b.
+4.1 petitRADTRANS forward models
+We simulate the atmosphere of HAT-P-30 b with the petitRADTRANS 22
+ 2
+ https://petitradtrans.readthedocs.io/en/latest/ (Mollière et al., 2019, v3.1.3,) package, assuming a 1D isothermal atmosphere and chemical equilibrium. In all cases we assume a \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} /He-dominated atmosphere, and include R=1000 correlated- k line opacities from CO (Rothman et al., 2010), \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} (Polyansky et al., 2018), \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} (Yurchenko et al., 2020), \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} (Yurchenko et al., 2017), \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} (Azzam et al., 2016), \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} (Underwood et al., 2016), SO (Brady et al., 2024), HCN (Barber et al., 2014), and \text{NH}{\vphantom{\text{X}}}_{\smash[t]{\text{3}}} (Coles et al., 2019), as well as collisionally-induced absorption from \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{\hskip 1.29167pt--\hskip 1.29167pt}\text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} and \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{\hskip 1.29167pt--\hskip 1.29167pt}\text{He} (Borysow et al., 1988; Borysow et al., 2001; Borysow, 2002), and Rayleigh scattering from \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} and He (Dalgarno and Williams, 1962; Chan and Dalgarno, 1965). We model the atmosphere using 100 log-spaced pressure layers from 10^{-6} to 10^{2}  bar.
+We initially constructed a simple grid of cloud-free simulations with the temperature set to the equilibrium temperature, varying the C/O ratio from 0.2–1.0, and the log10 metallicity relative to solar ([M/H]) from -1 to 2. These simple models demonstrate visibly stronger spectral features than those present in the observed spectra, highlighting that the spectral features are muted to some degree, as shown in the first panel of Fig.  4.
+Figure 5: Median retrieved spectrum (red) of the Eureka! R=400 data (orange) from the petitRADTRANS equilibrium chemistry retrieval with no offset, with the posterior probability distributions of C/O ratio and [M/H].
+We then expanded this initial grid by including an opaque grey cloud deck at varying pressures (up to 0.1 mbar), and by reducing the isotherm temperature (down to 1000 K). By tuning the C/O ratio, isotherm temperature, and cloud-top pressure, we were able to create comparable, adequate fits to the data at a range of metallicities from 0.3-30\times solar, presented in the second panel of Fig.  4. This exemplifies the strong degeneracies in atmospheric models, particularly given the limited wavelength coverage of G395H data, with only subtle differences between these fits mainly visible at 4.4 \mu m and 3.3 \mu m. Our ability to constrain the atmosphere of HAT-P-30 b by eye with a course forward model grid alone is therefore limited, and we turn to the statistical power offered by atmospheric retrievals and nested sampling to fully explore the model parameter space.
+4.2 petitRADTRANS retrievals
+We perform a variety of atmospheric retrievals on the HAT-P-30 b transmission spectrum with petitRADTRANS (Nasedkin et al., 2024), using a similar setup to that used to analyse the spectrum of the BOWIE-ALIGN targets WASP-15 b (Kirk et al., 2025) and TrES-4 b (Meech et al., 2025). petitRADTRANS explores the multi-dimensional model transmission spectrum parameter space using Bayesian nested sampling (Skilling, 2004) implemented through MultiNest (Feroz and Hobson, 2008) with PyMultiNest (Buchner et al., 2014). As with other BOWIE-ALIGN targets, we use three principle setups: equilibrium chemistry, free chemistry, and hybrid chemistry.
+For all of our retrievals, we use the model setup properties and opacity sources described in Section 4.1. The stellar radius is fixed to the value of 1.215  R_{\odot} from Bonomo et al. (2017). For our standard retrieval setups, we assume an isothermal pressure-temperature profile with a wide uniform temperature prior of 500–3000 K. We also adopt a Gaussian prior for the gravity based on the mass and radius (Bonomo et al., 2017), and a wide uniform prior for the planetary radius of 0.8–2.2 R_{\mathrm{J}} , defined at a reference pressure of 1 mbar. We parametrize the impact of aerosols by including a grey cloud deck, with a log-uniform prior on the cloud-top pressure from 10^{-6}\, bar to 102 bar.
+We run our retrievals on the R=100 and R=400 transmission spectra from both the Eureka! and Tiberius reductions. We permit for an offset between NRS1 and NRS2, with a uniform prior of \pm 200 ppm. We determine the detection significances of different species by computing the difference in Bayesian evidence \ln{Z} between the retrieval with all species included, and the retrieval with the considered species omitted, converted into a frequentist significance value from the Bayes factor B_{m} via the p -value using p=\frac{1}{1+B_{m}} (Jeffreys, 1939). We summarise all of our retrieval results, including evidence and posteriors, in Table 3.
+4.2.1 Equilibrium chemistry
+Figure 6: Median retrieved transmission spectrum of the Eureka! R=400 data from the petitRADTRANS equilibrium chemistry retrieval convolved to a spectral resolution of R=400 , with the spectral contributions from \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , CO, and a grey cloud deck, and the combined absorption of all opacities (red).
+In our equilibrium retrievals, we assume all the atmospheric species are in chemical equilibrium, with the abundances of \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , CO, \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} , HCN, and \text{NH}{\vphantom{\text{X}}}_{\smash[t]{\text{3}}} interpolated from a pre-computed grid parametrized with temperature, pressure, C/O ratio, and [M/H]. We use a wide uniform prior in both C/O ratio (0.1–1.5) and [M/H] (-2–3). In this parametrization, the C/H ratio is fixed by the [M/H] value (Asplund et al., 2009, using solar values from), while the O/H ratio is computed by the ratio of the C/H to the C/O.
+We obtain consistent results across both reductions and resolutions, inferring a sub-Solar metallicity and a sub-Solar C/O ratio, with values of [M/H] = -0.42^{+0.48}_{-0.38} and C/O = 0.28^{+0.17}_{-0.12} from the Eureka! R=400 reduction, depicted in Fig. 5.
+We also infer cool limb temperatures of 1010^{+110}_{-70}  K, as is commonly observed in transmission spectroscopy retrievals (MacDonald et al., 2020; Welbanks and Madhusudhan, 2022), and poor constraints on the cloud-top pressure (with a peak in the posterior at 10 mbar - see Fig. 9). We see evidence for \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} and \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} at 3.3 and 2.1 \sigma significance respectively.
+The Eureka! reduction is consistent with no detector offset, while the Tiberius reduction has a median detector offset of -56\pm 35  ppm. Considering the metallicity posterior in Fig. 9 highlights a degeneracy present in the Tiberius reduction, with a lower evidence secondary mode with high metallicity ( \sim 60\times solar) and a large \sim 110  ppm detector offset. This degeneracy is far weaker in the Eureka! reduction, only representing a slight tail in the posterior metallicity distribution rather than a second peak.
+Repeating the retrievals on the R=400 reductions with no offset, we confirm that no offset is necessary for the Eureka! reduction, slightly increasing the Bayesian evidence with a Bayes factor of 4.5, and removing the high metallicity tail, resulting in a somewhat tighter posterior on the metallicity of -0.39^{+0.30}_{-0.27} . Not including an offset for the Tiberius reduction, on the other hand, is greatly disfavoured with a Bayes factor ( \frac{Z_{1}}{Z_{2}} ) of 1339, and gives discrepant results, with a lower C/O ratio, metallicity, and deeper clouds. We present this spectrum in Fig. 5, and the opacity contributions to this model in Fig. 6.
+Figure 7: Vertical mixing ratios of \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , CO, and \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} from the Eureka! R=400 petitRADTRANS equilibrium chemistry retrieval (lines), plotted with the median retrieved abundances with 1\sigma error bars for the detected species ( \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} and \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} ), and upper limits from the other species ( \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , CO, and \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} ) from the free chemistry retrieval (data points).
+4.2.2 Free chemistry
+For our free chemistry retrievals, the abundances of \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , CO, \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} , \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , and SO are free parameters, with a wide log-uniform prior in mass fraction from 10^{-12} to 10^{-0.5} . We also tested retrievals including opacity from other species including \text{NH}{\vphantom{\text{X}}}_{\smash[t]{\text{3}}} , HCN, OCS, \text{CS}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , and \text{N}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , but chose not to include them from our primary retrievals when the posteriors provided minimal constraints on their abundances. We obtain consistent results across all reductions and resolutions, retrieving a \log(X_{\mathrm{H_{2}O}}) abundance of -3.3\pm 0.8 , and a \log(X_{\mathrm{CO_{2}}}) abundance of -8.1^{+0.9}_{-1.8} from the Eureka! R=400 reduction. We also retrieve a very cold limb temperature of 650^{+120}_{-80} K, far cooler than the planet’s equilibrium temperature of 1630 K. We place 2 \sigma upper limits on the \log(X_{\mathrm{CH_{4}}}) abundance of -6.1 , \log(X_{\mathrm{CO}}) abundance of -3.6, and \log(X_{\mathrm{SO2}}) abundance of -5.3, respectively (see the posterior corner plot in Fig 11). There is also a strong peak in the posterior of the SO abundance at \sim 10  ppm, with a feature at 4.5 \mu m, although repeating the retrievals without SO find its inclusion is slightly disfavoured by the Bayesian evidence, and it does not affect the other posteriors. The free retrieval abundance posteriors are consistent with the chemistry implied by the equilibrium retrievals above 100 mbar, as demonstrated in Fig. 7.
+4.2.3 Hybrid chemistry
+In our hybrid chemistry retrievals, we combine the equilibrium chemistry approach to set the abundances of the carbon- and nitrogen-bearing species \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , CO, \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} , HCN, and \text{NH}{\vphantom{\text{X}}}_{\smash[t]{\text{3}}} , parameterized with C/O ratio and [M/H], and the free chemistry approach to set the abundances of sulfur species \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} , \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , and SO to be free parameters. This allows us to model an atmosphere broadly in chemical equilibrium, but with the abundance of sulfur species modified by photochemistry or a variable S/O ratio.
+Our hybrid chemistry results are broadly consistent with our equilibrium chemistry results, however, we do see stronger evidence for a high metallicity, high detector offset mode in both Eureka! and Tiberius reductions now, becoming the higher evidence mode in Tiberius R=400 . This appears to be caused by \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , which has a notable peak in the posterior at \sim 1  ppm abundance. The abundances of \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} and SO are unconstrained in the hybrid retrievals. All the hybrid retrievals have poorer evidence than their equilibrium chemistry counterparts. Each sulfur species added further decreases the evidence (disfavoured with a Bayes factor of 3 with all three species for the Eureka! reductions), except in the Tiberius R=400 reduction, where the inclusion of \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} minimally improves the Bayesian evidence (Bayes factor of 1.3).
+4.3 BeAR retrievals
+We also perform retrievals using the open-source GPU-accelerated Bern Atmospheric Retrieval code (BeAR 33
+ 3
+ Formerly known at Helios-r2. BeAR can be found at https://github.com/newstrangeworlds/bear) (Kitzmann et al., 2020). BeAR uses the MultiNest library (Feroz and Hobson, 2008) to perform the retrieval using Bayesian nested-sampling (Skilling, 2004), and using line-by-line opacity sampling. For our BeAR retrievals, we use a similar setup as in Kirk et al. (2025). We sample the opacities at a resolution of 0.1\text{\,}{\mathrm{cm}}^{-1} in wavenumber (equivalent to R\sim 20,000 – 30,000 ), and include the following molecules and their associated ExoMol and HITRAN line-lists: \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} (Polyansky et al., 2018), \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} (Yurchenko and Tennyson, 2014), CO (Li et al., 2015), \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} (Yurchenko et al., 2020), \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{S} (Azzam et al., 2016), \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} (Underwood et al., 2016), \text{NH}{\vphantom{\text{X}}}_{\smash[t]{\text{3}}} (Coles et al., 2019), and HCN (Barber et al., 2014). All these opacities are computed using Helios-k (Grimm and Heng, 2015) and are taken from the DACE database (Grimm et al., 2021). We also include opacity due to \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} Rayleigh scattering (Cox, 2000), and collision-induced absorption from \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} - \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} (Abel et al., 2011) and \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} -He (Abel et al., 2012). The atmosphere is divided into 200 levels, equal in log-pressure space, ranging from 10 bar to 10^{-8} bar.
+For the retrievals, the stellar radius is again fixed to 1.215  R_{\odot} (Bonomo et al., 2017). The planet’s gravity and radius at the 10 bar pressure level are free parameters in the retrieval. The gravity has a gaussian prior on \log{g} with a mean of 2.96 and a standard deviation of 0.03 in cgs units, and the radius has a uniform prior of 1.25–1.65 R_{\rm J} . The atmosphere is assumed to be isothermal, with a uniform prior on the temperature of 500– 2500\text{\,}\mathrm{K} . A grey cloud deck is included, and the cloud-top pressure is a free parameter in the retrieval, with a log-uniform prior of 10^{-7} –1.0 bar. We also include an offset between the NRS1 and NRS2 detectors, with a uniform prior from -100 to +100 ppm.
+We run two types of chemistry for our BeAR retrievals. Firstly, we assume free chemistry. In this retrieval, each molecule’s volume mixing ratio is a free parameter, with a log-uniform prior from 10^{-12} to 0.3. The mixing ratios are constant with altitude. The rest of the atmosphere is then filled with \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} and He, in a solar ratio of 0.17 (Asplund et al., 2009). Secondly, we assume equilibrium chemistry. For this, the free parameters are the [M/H], which has a log-uniform prior of 0.1–1000 \times solar, and the C/O ratio, which has a uniform prior of 0.1–2.0. [M/H] and C/O are related to the carbon and oxygen abundance in the same manner as in the petitRADTRANS models. The chemistry is calculated using FastChem (Stock et al., 2018; Stock et al., 2022), which is already integrated into BeAR. We apply both types of retrievals to the Eureka! and Tiberius spectra, and R=100 and R=400 . The results of our chemical equilibrium and free chemistry retrievals with BeAR at R=400 are shown in Figures 10 and 12, respectively.
+In the equilibrium chemistry case, we see a good agreement across the two data reductions. The only difference occurs in the detector offset, for which the retrieval on the Eureka! reduction favours no offset, while the Tiberius reduction retrieval finds an offset of -60^{+23}_{-21} ppm. For the Eureka R=400 retrieval, the retrieved [M/H] is -0.52^{+0.31}_{-0.25} , and the C/O ratio is 0.26^{+0.17}_{-0.11} . The results are consistent with the Tiberius and R=100 retrievals (see full results in Table 3).
+In the free chemistry case, we again see a good agreement between Eureka! and Tiberius reductions, with the exception of a bimodality in the Eureka! R=100 case
+. The alternative solution in the Eureka! case corresponds to an exceptionally high \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} abundance, which is compensated by a higher temperature, larger planet radius, lower water abundance, and a substantial negative offset of NRS2. However, at R=400 , the second solution in the Eureka! case is not present, and the retrievals agree with both the R=100 and R=400 Tiberius solution.
+Finally, we also tested the effects of adding stellar contamination to our free chemistry retrievals. For this, we use the PHOENIX grid of stellar models (Husser et al., 2013), and set the stellar values to those in Table 1.
+We retrieve the stellar effective temperature, using a Gaussian prior with a mean of 6304 K and a standard deviation of 88 K (Johnson et al., 2011). We then include the effects of hot and cold spots on the star, and retrieve their temperatures and covering fractions. For the hot spots, the temperature is a retrieved as a positive \Delta T with respect to the stellar effective temperature, using a uniform prior of 0–1000 K. For the cold spots, the temperature is retrieved as a negative \Delta T with respect to the stellar effective temperature, using a uniform prior of 0–1500 K. For both, the covering fractions use uniform priors of 0–0.5. For both reductions and resolutions, we find that adding stellar contamination to the retrievals has little effect on the results, and a Bayesian evidence comparison favours the retrieval without contamination in all cases except using the Eureka! reduction at R=100 . In the latter case, however, the Bayes factor is negligible at only 1.65. Overall we conclude that this constitutes no evidence for stellar contamination in the spectrum of HAT-P-30 b.
+Figure 8: Corner plot showing the posterior probability distributions from the favoured retrieval setup: the petitRADTRANS equilibrium chemistry retrieval on the R=400 Eureka! transmission spectrum with no detector offset.
+4.4 Overview of retrieval results
+Using two independent retrieval analyses with petitRADTRANS and BeAR on two independent data reductions at two spectral resolutions, with a variety of retrieval setups, we are able to put together a consistent picture for the atmosphere of HAT-P-30 b. The complete set of results are presented in Table 3, with the posterior corner plots for the R=400 retrievals displayed in Appendix A. We find that retrievals on the Tiberius reductions require an offset between the detectors, while the Eureka! reduction retrievals do not. We also generally find we get slightly tighter constraints using the R=400 retrievals, given the better ability to sample narrow spectral features. Therefore we favour the interpretations from the Eureka! R=400 retrieval with no offset.
+We present the median retrieved petitRADTRANS transmission spectrum to the Eureka! R=400 spectrum in Fig. 5 with equilibrium chemistry and the posteriors for metallicity and C/O ratio, as well as the spectral contributions of each opacity source in Fig. 6, and the posterior corner plot in Fig. 8.
+All the equilibrium retrievals have a consistent main result: sub-solar C/O ratio ( 0.29^{+0.16}_{-0.13} ) and metallicity ( -0.39^{+0.30}_{-0.27}\times solar), with exact numbers taken from the petitRADTRANS Eureka! R=400 equilibrium retrieval with no offest. The free chemistry retrievals are similarly concordant, and yield consistent abundances with those implied by the equilibrium chemistry, with the vertical abundance profiles depicted in Fig. 7.
+In a sub-sample of the retrievals, we do see a degree of bimodality, with an alternative explanation of a high-metallicity, \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} -dominated spectrum. This secondary mode appears in the BeAR free retrieval of the Eureka! R=100 spectrum, the petitRADTRANS equilibrium retrievals of both Tiberius spectra, and all the petitRADTRANS hybrid retrievals. The mode is highly degenerate with detector offset, requiring an offset of \sim 60 ppm in the Eureka! data and \sim 110 ppm in the Tiberius data. This mode represents a 50–100 \times solar metallicity, the lower end of which does fit within the constraints of a fully-mixed atmosphere from the interior structure modelling (see ahead to Section 5). This mode is only favoured over the low-metallicity mode in a single retrieval, the Tiberius R=400 petitRADTRANS hybrid retrieval. However, the evidence generally does not support the extra free parameters necessary for utilising a hybrid retrieval over equilibrium chemistry, and the \sim 110 ppm offset required is much larger than the typical offset observed in other data sets (Alderson et al., 2023; Moran et al., 2023, e.g.,). We therefore highly emphasize the lower metallicity mode as our favoured interpretation.
+We also note that all of our free chemistry retrievals have very cold limb temperatures of \sim 650 K. Cool limb temperatures are commonly observed in transmission spectroscopy of hot Jupiters, and can be attributed to the 1D modelling of the atmosphere (MacDonald et al., 2020) (i.e. limb asymmetries) or the isothermal parametrization used (Welbanks and Madhusudhan, 2022). This case, however, seems particularly extreme, with a 1000 K discrepancy from equilibrium temperature to observed isothermal temperature. We can see by comparing to the equilibrium chemistry retrievals, which are effectively forced into a higher temperature by the absence of \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} in the spectrum (the dominant carbon-carrier at low temperatures), that we may in fact be probing the cloud-top pressure–scale height degeneracy. The particular noise profile of the observation may be affecting the feature width and pushing us towards a low temperature explanation for the muted scale height, while in reality this is more likely an impact of clouds. This is demonstrated when restricting the temperature prior to higher temperatures, as the cloud top pressure is pushed higher to compensate. This does not impact our interpretation of the chemistry, however, as the abundances are consistent with the higher temperature equilibrium chemistry retrieval counterparts. A limb asymmetry analysis of the complete sample of BOWIE-ALIGN planets, including HAT-P-30 b, will be presented in future work.
+We do note that the contribution from \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} appears to be non-negligible (see Fig.  6), despite \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} not being expected at the high temperatures of HAT-P-30 b. If the retrieved low temperature of HAT-P-30 b is a result of the temperature profile parametrization or limb asymmetry, the retrieval may then be trying to minimise the contribution from \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} by suppressing the carbon content of the planet, reflected as a low C/O ratio and metallicity. To account for this, we run an equilibrium retrieval discarding \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} as an opacity source. This results in a temperature posterior of \sim 650  K, matching the free retrievals, as the absence of strong \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} features no longer sets a lower limit on the temperature. We account for this by repeating the retrieval without \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} with a temperature lower bound of 1000 K. This results in a completely consistent best-fit spectrum to the equilibrium retrieval including \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} , although the constraints on temperature, cloud-top pressure, and metallicity are all weaker. We therefore demonstrate that rather than the low temperature driving the inclusion of \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} in the spectrum, it is in fact the other way around, with the enhanced opacity at \sim 3.3-3.5 \mu m driving the retrieval to a lower temperature. We therefore do not believe that the low observed temperatures are suppressing the C/O ratio, but that our low temperature conclusion may instead be the result of enhanced transit depths at \sim 3.3-3.5 \mu m from the particular random noise draw of this observation, the presence of disequilibrium \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} or species with similar opacity, or a non-grey continuum opacity putting in a bluewards-increasing slope in that wavelength range. We conclude that the observed sub-solar C/O ratio is robust, while the metallicity, while consistent with sub-solar, may be less well constrained ( -0.38^{+0.83}_{-0.68} ) than our equilibrium models suggest, should the real temperature be higher and the opacity discovered to not be \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} . Fixing the temperature at the equilibrium temperature of 1630 K biases the metallicity posterior towards the higher end of that distribution ( 0.43^{+0.22}_{-0.46} ) but is still consistent with the nominal sub-solar metallicities within 2\sigma , while ruling out metallicities greater than 10xSolar. The C/O ratio is unchanged by the fixed temperature, while the need for clouds around 0.1-1 mbar to sufficiently mute the spectral features becomes evident. The Bayesian evidence does not support fixing the temperature (decrease in \ln{Z} of 6.7), and we note true temperature profile could very well diverge from an isotherm fixed to the equilibrium temperature.
+For the purpose of studying the implications of our retrieved parameters for planet formation and relation to other planets in the BOWIE-ALIGN sample, we recommend the use of the posteriors from the Eureka! R=400 petitRADTRANS retrieval with no offset between the detectors (Fig 8), as it is unimpacted by the degeneracy with the higher-metallicity mode. We therefore proceed with a C/O ratio of 0.29^{+0.16}_{-0.13} and metallicity of -0.39^{+0.30}_{-0.27} .
+5 Interior Structure Models
+Using the Bayesian framework of Thorngren and Fortney (2019), we estimate the bulk composition of HAT-P-30 b, accounting for uncertainties in the mass, radius, and age of the planet. The evolution models underlying the statistical model are again from Thorngren and Fortney (2018), and solve the equations of hydrostatic equilibrium, conservation of mass, and the equation of state in one dimension. The planet’s thermal state is evolved forward from a hot initial state using the atmosphere models of Fortney et al. (2007) to regulate heat flow out of the planet’s interior. The equilibrium temperature is well into the hot Jupiter range, so we account for the anomalous heating using the flux-heating relation of Thorngren and Fortney (2018). This implies a quite high intrinsic temperature of 653\pm 45 .
+The retrieval finds a bulk metallicity of Z=0.28\pm 0.03 (this is the statistical error from parameter uncertainties, not modeling uncertainty). This is within the expected range for a planet of this mass (Thorngren et al., 2016), being only moderately above average. If the planet were fully mixed, it would imply an atmospheric metallicity 2-sigma upper limit of 71.1\times Solar. The observed atmospheric metallicity could be less than this if the bulk metal is contained within a core or beneath a compositional gradient. It could not be greater, however, as this would be unstable to convection.
+The substantial enhancement of the bulk metallicity relative to that observed in its atmosphere is not an inconsistency – it instead implies that the planet has a massive core. To match the radius and atmospheric metallicity, the core must be at least 50M_{\oplus} . This could be either with a sharp core boundary or as a fuzzy core featuring an extensive compositional gradient (Helled and Stevenson, 2017, see e.g.) – structure models such as these don’t distinguish between those cases (Bloot et al., 2023). A planet like this could have formed if most of the metal accretion occurred early on, with the final stages being the accretion of metal-poor gas. Alternatively, if the planet formed in the ice line, there might be a substantial quantity of rock and iron mixed into its interior that has either settled out or cannot be seen in the atmosphere due to condensation.
+6 Discussion
+6.1 The atmosphere of HAT-P-30 b
+Our transmission spectrum, obtained from two consistent independent reductions, describes the wavelength-dependent opacity in the atmosphere of HAT-P-30 b from 2.8 \mu m and 5.2 \mu m at a resolution of R=400 . We have used parametric radiative transfer models, implemented using atmospheric retrievals from the petitRADTRANS and BeAR retrieval packages, with a variety of retrieval setups including equilibrium and free chemistry, to analyze this spectrum and make inferences about the atmospheric properties of HAT-P-30 b.
+In 22 of the 23 retrievals performed, the favoured interpretation is one of a low-metallicity and C/O ratio atmosphere, representing sub-solar abundances of carbon and potentially also oxygen, derived from the equilbrium chemistry retreivals ( 0.41^{+0.40}_{-0.19} and 0.77^{+0.84}_{-0.56} \times their solar abundances respectively, computed from the C/H, which is fixed by the metallicity, and the C/O ratio). In this interpretation, we require some muting of spectral features from cooler-than-expected temperatures ( \sim 1000 K in the equilibrium retrievals, \sim 650 K in the free retrievals due to the lack of chemical constraints) and clouds. No offset between detectors is favoured by the Bayesian evidence for the Eureka! spectra, while a \sim 55 ppm offset is required for the Tiberius spectra, matching the observed linear offset between the reductions. We see evidence for both \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} and \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} at 3.3 and 2.1 \sigma respectively.
+Favoured in the Tiberius R=400 petitRADTRANS hybrid chemistry retrieval, and present as a notable secondary mode in 4 other retrievals, is an alternative interpretation, with a highly super-solar metallicity of \sim 60\times solar. This is consistent with the upper limits of metallicity of a fully-mixed atmosphere suggested by our interior structure modelling. This mode requires freedom in both detector offset, needing a \sim 60 ppm offset in the Eureka! retrievals and \sim 110 ppm in the Tiberius retrievals, and \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} abundance, to appropriately fit the spectra with \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} features.
+We favour the low metallicity interpretation for the atmosphere of HAT-P-30 b for a number of reasons. Firstly, it is favoured in all of the standard equilibrium and free chemistry retrievals, and it is only not favoured with a single combination of reduction, resolution and retrieval pipeline, using the hybrid retrieval method - where the increase in complexity from the equilibrium method is not justified by the Bayesian evidence.
+Secondly, the large detector offset of 110 ppm that gives rise to the higher metallicity solution is greater than the offsets that have previously been present in NIRSpec/G395H observations of hot Jupiters (Alderson et al., 2023, e.g.,).
+Thirdly, the high metallicity modes only notably appears when the \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} abundance is a free parameter, to appropriately scale the transit depth at 4 \mu m. While \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} has been observed in exoplanet atmospheres (Alderson et al., 2023, e.g.,) and is predicted by photochemical models (Tsai et al., 2023; Kirk et al., 2025, e.g.,) in high metallicity hot Jupiters, including \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} does not improve the Bayesian evidence in all free retrievals, and 3 of 4 hybrid retrievals.
+We therefore highly emphasize our low metallicity ( -0.39^{+0.30}_{-0.27} ) and C/O ratio ( 0.29^{+0.16}_{-0.13} ) interpretation as that most favoured by our data and physical models. We do however note the existence of this physically-plausible alternative interpretation, with a high metallicity ( 1.77^{+0.31}_{-2.07} ) and potential \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} , representing a fully-mixed atmosphere, although we highlight it is by-in-large not favoured by our data. Further observations could definitively resolve between these scenarios, including NIRISS SOSS observations taken in March 2025 as part of JWST programme 5924 (PI: Sing). We also note that the apparent presense of \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} is somewhat impacting our interpretation of the chemistry and atmospheric temperature, and while this does not affect our inferred C/O ratio, disregarding \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} as a potential equilibrium opacity source does weaken the constraint on the metallicity to -0.38^{+0.83}_{-0.68} . We will investigate limb asymmetries of the BOWIE-ALIGN planets, a potential cause of the low observed temperature, in a future work, which could further refine our metallicity and temperature constraints.
+6.2 Implications for formation
+The preferred atmospheric retrieval solutions of HAT-P-30 b show a sub-solar C/O ratio and sub-solar, sub-stellar metallicity with C/O =0.18 –0.38 and [M/H] =-0.83 to -0.05 , dervied from petitRADTRANS equilibrium chemistry retrievals of the R=400 Eureka! reduction.
+The C/O ratio deviates from the solar value at the \sim 1.5\,\sigma level.
+In formation models, supersolar metallicities and subsolar C/O are the expected outcome of high solid accretion of oxygen-rich dust and ice (Madhusudhan et al., 2014, e.g.).
+However, we disfavour the high metallicity solutions with large detector offsets that appear in a subset of our retrievals (see Section 6.1).
+Constraints from the C/O ratio and metallicity alone lead to large degeneracies in the possible formation history of the planet. However, a sub-solar C/O ratio and a sub-solar metallicity together are harder to reproduce because the gas in protoplanetary discs typically has sub-solar metallicity but super-solar C/O (Bergin et al., 2024, see, e.g). For this reason, the retrieved atmosphere is inconsistent with the fiducial models of Penzlin et al. (2024) by at least 1- \sigma . The closest match is for a planet that accreted most of its gas far from the star, where the gas is extremely metal-poor and all carbon and oxygen carriers are frozen out on the dust. Since the solid-phase abundance at this location has a solar C/O ratio, adding solids at this location produces an atmosphere with a solar C/O. If the planet accretes solids after migrating further in, this is no longer the case – the composition of solids can reach a sub-solar C/O ratio due to, e.g., the sublimation of CO and \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} . Thus, by accreting gas far out but being enriched by a modest amount of solids as it migrates, a planet can reach sub-solar C/O ratios and metallicities in the outer disc in our models (Penzlin et al., 2024).
+Despite this, the fiducial simulations do not reach C/O ratios below 0.35 for sub-solar metallicity and, hence, exceed the best fit values of HAT-P-30 b. This mismatch is, however, sensitive to the composition of the disc – the depletion of CO into \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} or \text{C}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{6}}} instead (Bosman et al., 2019, e.g.) can lower the C/O ratio in the solids further and lead to a better agreement between models and observation.
+As noted by Meech et al. (2025) when discussing TrES-4b (which has similar metallicity and C/O ratio to HAT-P-30 b: \log{(Z/Z_{\odot})}=-0.41 to -0.04 and \mathrm{C/O}=0.30 –0.42), this is not the only possible channel of formation of sub-solar C/O and metallicities. Two further mechanisms allow a planet to reach sub-solar C/O and metallicity while migrating through the disc to a close-in orbit.
+In the first case, the abundances are dominated by the gas accreted. This requires the gas runaway phase of planet growth to happen just inside the water ice line (where the gas-phase C/O ratio can be sub-solar if the dust grains contain a significant amount of refractory carbon) and, therefore, accretes its bulk mass through water vapour-enriched gas and would predict that HAT-P-30 b’s metallicity is at most only slightly sub-stellar.
+The second case relies on accretion in an environment where the gas is depleted in metallicity by trapping volatile species in a dust trap further out in the disc.
+TrES-4b differs from HAT-P-30 b due to its orbital alignment: TrES-4b has an aligned orbit while HAT-P-30 b is misaligned. If this difference in orbital alignment reflects an essential role of high-eccentricity migration in HAT-P-30 b but not in TrES-4b, then TrES-4b will likely have migrated further through the disc to a close-in orbit and have probably accreted more gas and planetesimals in regions close to the star. This puts an additional caveat on the gas accretion-dominated scenario, in that the water snow line would have to be far enough out that HAT-P-30 b formed inside the water snow line while remaining far enough out that high-eccentricity migration remains possible ( \gtrsim 0.6  AU, Muñoz et al. 2016). As it stands, the similarity in composition between TrES-4b and HAT-P-30 b may, or may not, point to similar formation histories despite their different migration history, making it difficult to draw strong conclusions by comparing them. However, with the full sample of eight planets in the BOWIE-ALIGN survey, we can make statistically more meaningful comparisons between the populations, hopefully gaining new insights into the formation of gas giants.
+7 Conclusions
+We present the JWST NIRSpec/G395H transmission of HAT-P-30 b, the fourth planet observed as part of the BOWIE-ALIGN programme, and one of four misaligned planets in the eight planet BOWIE-ALIGN sample. We use two independent data reductions and a host of atmospheric retrievals from two different pipelines to demonstrate a consistent interpretation for the planet’s atmosphere. We find that HAT-P-30 b has a sub-solar metallicity of 0.41^{+0.40}_{-0.19}\times solar and a sub-solar C/O ratio of 0.29^{+0.16}_{-0.13} .
+We detect \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} ( 3.1\sigma ) and see evidence for \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} ( 2.1\sigma ), with consistent abundances between free and equilibrium chemistry retrievals, and evidence for muting of spectral features due to clouds and/or cool limb temperatures.
+We do not find evidence for stellar contamination or sulfur chemistry. We see no evidence for a detector offset in the Eureka! reduction, while we see a \sim 55 ppm detector offset between the detectors in the Tiberius reduction, becoming consistent with Eureka! with the free offset and therefore matching the observed linear offset between the reductions. We see evidence for a second possible atmospheric composition in a sub-set of the retrievals corresponding to a higher metallicity of \sim 60\times solar, consistent with the upper limit of a fully-mixed atmosphere from our internal structure modelling. This alternative mode is favoured in only one of 23 performed retrievals, and is absent in most of the performed retrievals, requiring a larger offset ( \sim 110 ppm for Tiberius, \sim 65 ppm for Eureka!) and \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} -abundance as a free parameter to adequately fit the observed transmission spectrum. We therefore strongly favour the low metallicity interpretation (discussed in more detail in Section 6.1), although we note that the metallicity constraints may be weaker depending on the cause of the low observed temperature.
+The retrieved abundances suggest a composition similar to another BOWIE-ALIGN target, TrES-4 b (Meech et al., 2025), which has a metallicity of 0.58^{+0.59}_{-0.32}\times solar and a C/O of 0.32^{+0.11}_{-0.08/} , comparing petitRADTRANS equilibrium chemistry retrievals with identical setups. Obtaining a low metallicity and low C/O ratio deviates from the expected outcome of formation models, being inconsistent with Penzlin et al. (2024) by >1\sigma . Several scenarios could explain this discrepancy, including accretion in the outer disc together with some CO depletion relative to the fiducial models, a composition dominated by gas accreted inside the water ice line, or accretion in a metallicity-depleted environment due to the trapping of volatile species further out in the disc. While HAT-P-30 b is misaligned in its orbit, TrES-4 b is aligned, suggesting that TrES-4 b may have migrated through disc migration rather than high-eccentricity migration. Given the constraints these migration mechanisms may place on the planet’s evolution relative to the ice lines, we could very well be probing different explanations that give rise to similar atmospheric compositions. We therefore await the full BOWIE-ALIGN sample of eight planets to fully explore the formation of these two populations of hot Jupiters and draw statistically meaningful inferences. We do note that HAT-P-30 b has a significant difference in metallicity and C/O ratio compared to its fellow misaligned hot Jupiter WASP-15 b, demonstrating significant diversity can exist in planets with presumed similar formation histories.
+Acknowledgements
+This work is based on observations made with the NASA/ESA/CSA JWST. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-03127 for JWST. These observations are associated with program #3838. This work was inspired by collaboration through the UK-led BOWIE+ collaboration. Support for program JWST-GO-3838 was provided by NASA
+through a grant from the Space Telescope Science Institute, which is operated by the
+Association of Universities for Research in Astronomy, Inc., under NASA contract NAS
+5-03127.
+We thank the reviewer for improving the manuscript with their helpful comments. A.B.C acknowledges studentship support from the UK Science and Technology Facilities Council (STFC).
+C.E.F acknowledges financial support from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation program under grant agreement no. 805445.
+J.K acknowledges financial support from Imperial College London through an Imperial College Research Fellowship grant.
+A.P acknowledges funding from the European Union under the European Union’s Horizon Europe Research and Innovation Programme 101124282 (EARLYBIRD). Views and opinions expressed are, however, those of the authors only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.
+PJW acknowledges support from the UK Science and Technology Facilities Council (STFC) through consolidated grant ST/X001121/1.
+R.A.B thanks the Royal Society for their support through a University Research Fellowship.
+N.J.M., D.E.S. and M.Z. acknowledge support from a UKRI Future Leaders Fellowship [Grant MR/T040866/1], a Science and Technology Facilities Funding Council Small Award [Grant ST/T000082/1], and the Leverhulme Trust through a research project grant [RPG-2020-82].
+Data Availability
+The raw data are available on the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, under program number #3838. The data products associated with this manuscript will also be made available on Zenodo.
+References
+Abel et al. (2011)
+M. Abel, L. Frommhold, X. Li, and K. L. C. Hunt
+Collision-induced absorption by h2 pairs: from hundreds to thousands of kelvin.
+The Journal of Physical Chemistry A 115 (25), pp. 6805–6812.
+Note: PMID: 21207941
+External Links: Document
+Cited by: §4.3.
+Abel et al. (2012)
+M. Abel, L. Frommhold, X. Li, and K. L. C. Hunt
+Infrared absorption by collisional H {}_{2} -He complexes at temperatures up to 9000 K and frequencies from 0 to 20 000 cm {}^{-1} .
+J. Chem. Phys. 136 (4), pp. 044319–044319.
+External Links: Document
+Cited by: §4.3.
+Ahrer et al. (2025)
+E. Ahrer, C. Fairman, J. Kirk, H. R. Wakeford, J. K. Barstow, A. B. Penzlin, L. Alderson, R. A. Booth, D. A. Christie, A. B. Claringbold, et al.
+BOWIE-align: weak spectral features in kelt-7b’s jwst nirspec/g395h transmission spectrum imply a high cloud deck or a low-metallicity atmosphere.
+Monthly Notices of the Royal Astronomical Society 543 (3), pp. 2442–2462.
+Cited by: §3.
+Ahrer et al. (2023)
+E. Ahrer, K. B. Stevenson, M. Mansfield, S. E. Moran, J. Brande, G. Morello, C. A. Murray, N. K. Nikolov, D. J. M. Petit dit de la Roche, E. Schlawin, P. J. Wheatley, S. Zieba, N. E. Batalha, M. Damiano, J. M. Goyal, M. Lendl, J. D. Lothringer, S. Mukherjee, K. Ohno, N. M. Batalha, M. P. Battley, J. L. Bean, T. G. Beatty, B. Benneke, Z. K. Berta-Thompson, A. L. Carter, P. E. Cubillos, T. Daylan, N. Espinoza, P. Gao, N. P. Gibson, S. Gill, J. Harrington, R. Hu, L. Kreidberg, N. K. Lewis, M. R. Line, M. López-Morales, V. Parmentier, D. K. Powell, D. K. Sing, S. Tsai, H. R. Wakeford, L. Welbanks, M. K. Alam, L. Alderson, N. H. Allen, D. R. Anderson, J. K. Barstow, D. Bayliss, T. J. Bell, J. Blecic, E. M. Bryant, M. R. Burleigh, L. Carone, S. L. Casewell, Q. Changeat, K. L. Chubb, I. J. M. Crossfield, N. Crouzet, L. Decin, J. Désert, A. D. Feinstein, L. Flagg, J. J. Fortney, J. E. Gizis, K. Heng, N. Iro, E. M. -R. Kempton, S. Kendrew, J. Kirk, H. A. Knutson, T. D. Komacek, P. Lagage, J. Leconte, J. Lustig-Yaeger, R. J. MacDonald, L. Mancini, E. M. May, N. J. Mayne, Y. Miguel, T. Mikal-Evans, K. Molaverdikhani, E. Palle, C. Piaulet, B. V. Rackham, S. Redfield, L. K. Rogers, P. Roy, Z. Rustamkulov, E. L. Shkolnik, K. S. Sotzen, J. Taylor, P. Tremblin, G. S. Tucker, J. D. Turner, M. de Val-Borro, O. Venot, and X. Zhang
+Early Release Science of the exoplanet WASP-39b with JWST NIRCam.
+Nature 614 (7949), pp. 653–658.
+External Links: Document,
+2211.10489
+Cited by: §1,
+§3.1.
+Albrecht et al. (2012)
+S. Albrecht, J. N. Winn, J. A. Johnson, A. W. Howard, G. W. Marcy, R. P. Butler, P. Arriagada, J. D. Crane, S. A. Shectman, I. B. Thompson, T. Hirano, G. Bakos, and J. D. Hartman
+OBLIQUITIES OF HOT JUPITER HOST STARS: EVIDENCE FOR TIDAL INTERACTIONS AND PRIMORDIAL MISALIGNMENTS*.
+The Astrophysical Journal 757 (1), pp. 18.
+External Links: ISSN 0004-637X,
+Document
+Cited by: §1.
+Alderson et al. (2024)
+L. Alderson, N. E. Batalha, H. R. Wakeford, N. L. Wallack, A. Aguichine, J. Teske, J. A. Redai, M. K. Alam, N. M. Batalha, P. Gao, et al.
+JWST compass: nirspec/g395h transmission observations of the super-earth toi-836b.
+The Astronomical Journal 167 (5), pp. 216.
+Cited by: §3.1.
+Alderson et al. (2023)
+L. Alderson, H. R. Wakeford, M. K. Alam, N. E. Batalha, J. D. Lothringer, J. Adams Redai, S. Barat, J. Brande, M. Damiano, T. Daylan, N. Espinoza, L. Flagg, J. M. Goyal, D. Grant, R. Hu, J. Inglis, E. K. H. Lee, T. Mikal-Evans, L. Ramos-Rosado, P. Roy, N. L. Wallack, N. M. Batalha, J. L. Bean, B. Benneke, Z. K. Berta-Thompson, A. L. Carter, Q. Changeat, K. D. Colón, I. J. M. Crossfield, J. Désert, D. Foreman-Mackey, N. P. Gibson, L. Kreidberg, M. R. Line, M. López-Morales, K. Molaverdikhani, S. E. Moran, G. Morello, J. I. Moses, S. Mukherjee, E. Schlawin, D. K. Sing, K. B. Stevenson, J. Taylor, K. Aggarwal, E. Ahrer, N. H. Allen, J. K. Barstow, T. J. Bell, J. Blecic, S. L. Casewell, K. L. Chubb, N. Crouzet, P. E. Cubillos, L. Decin, A. D. Feinstein, J. J. Fortney, J. Harrington, K. Heng, N. Iro, E. M. -R. Kempton, J. Kirk, H. A. Knutson, J. Krick, J. Leconte, M. Lendl, R. J. MacDonald, L. Mancini, M. Mansfield, E. M. May, N. J. Mayne, Y. Miguel, N. K. Nikolov, K. Ohno, E. Palle, V. Parmentier, D. J. M. Petit dit de la Roche, C. Piaulet, D. Powell, B. V. Rackham, S. Redfield, L. K. Rogers, Z. Rustamkulov, X. Tan, P. Tremblin, S. Tsai, J. D. Turner, M. de Val-Borro, O. Venot, L. Welbanks, P. J. Wheatley, and X. Zhang
+Early Release Science of the exoplanet WASP-39b with JWST NIRSpec G395H.
+Nature 614 (7949), pp. 664–669.
+External Links: Document,
+2211.10488
+Cited by: §1,
+§3.1.1,
+§4.4,
+§6.1.
+Asplund et al. (2009)
+M. Asplund, N. Grevesse, A. J. Sauval, and P. Scott
+The Chemical Composition of the Sun.
+Annual Review of Astronomy and Astrophysics 47, pp. 481–522.
+External Links: Document,
+0909.0948,
+ISSN 00664146
+Cited by: §4.2.1,
+§4.3.
+Azzam et al. (2016)
+A. A. Azzam, J. Tennyson, S. N. Yurchenko, and O. V. Naumenko
+ExoMol molecular line lists–xvi. the rotation–vibration spectrum of hot h2s.
+Monthly Notices of the Royal Astronomical Society 460 (4), pp. 4063–4074.
+Cited by: §4.1,
+§4.3.
+Barber et al. (2014)
+R. Barber, J. Strange, C. Hill, O. Polyansky, G. C. Mellau, S. Yurchenko, and J. Tennyson
+ExoMol line lists–iii. an improved hot rotation-vibration line list for hcn and hnc.
+Monthly Notices of the Royal Astronomical Society 437 (2), pp. 1828–1835.
+Cited by: §4.1,
+§4.3.
+Bell et al. (2022)
+T. J. Bell, E. Ahrer, J. Brande, A. L. Carter, A. D. Feinstein, G. Guzman Caloca, M. Mansfield, S. Zieba, C. Piaulet, B. Benneke, J. Filippazzo, E. M. May, P. Roy, L. Kreidberg, and K. B. Stevenson
+Eureka!: An End-to-End Pipeline for JWST Time-Series Observations.
+JOSS 7 (79), pp. 4503.
+Cited by: §3.1,
+§3.
+Bergin et al. (2024)
+E. A. Bergin, A. Bosman, R. Teague, J. Calahan, K. Willacy, L. I. Cleeves, K. Schwarz, K. Zhang, and S. Bruderer
+The carbon isotopic ratio and planet formation.
+The Astrophysical Journal 965 (2), pp. 147.
+Cited by: §6.2.
+Beyer and White (2024)
+A. Beyer and R. White
+The Kraft Break Sharply Divides Low Mass and Intermediate Mass Stars.
+American Astronomical Society Meeting Abstracts 243, pp. 205.08.
+Cited by: §1.
+Blažek et al. (2022)
+M. Blažek, P. Kabáth, A. A. A. Piette, N. Madhusudhan, M. Skarka, J. Šubjak, D. R. Anderson, H. M. J. Boffin, C. C. Cáceres, N. P. Gibson, S. Hoyer, V. D. Ivanov, and P. M. Rojo
+Constraints on TESS albedos for five hot Jupiters.
+MNRAS 513 (3), pp. 3444–3457.
+External Links: Document,
+2204.03327
+Cited by: Table 1,
+Table 1,
+§1.
+Bloot et al. (2023)
+S. Bloot, Y. Miguel, M. Bazot, and S. Howard
+Exoplanet interior retrievals: core masses and metallicities from atmospheric abundances.
+Monthly Notices of the Royal Astronomical Society 523 (4), pp. 6282–6292.
+Cited by: §5.
+Bonomo et al. (2017)
+A. S. Bonomo, S. Desidera, S. Benatti, F. Borsa, S. Crespi, M. Damasso, A. F. Lanza, A. Sozzetti, G. Lodato, F. Marzari, C. Boccato, R. U. Claudi, R. Cosentino, E. Covino, R. Gratton, A. Maggio, G. Micela, E. Molinari, I. Pagano, G. Piotto, E. Poretti, R. Smareglia, L. Affer, K. Biazzo, A. Bignamini, M. Esposito, P. Giacobbe, G. Hébrard, L. Malavolta, J. Maldonado, L. Mancini, A. Martinez Fiorenzano, S. Masiero, V. Nascimbeni, M. Pedani, M. Rainer, and G. Scandariato
+The GAPS Programme with HARPS-N at TNG . XIV. Investigating giant planet migration history via improved eccentricity and mass determination for 231 transiting planets.
+A&A 602, pp. A107.
+External Links: Document,
+1704.00373
+Cited by: Table 1,
+Table 1,
+§1,
+§4.2,
+§4.3.
+Booth et al. (2017)
+R. A. Booth, C. J. Clarke, N. Madhusudhan, and J. D. Ilee
+Chemical enrichment of giant planets and discs due to pebble drift.
+MNRAS 469 (4), pp. 3994–4011.
+External Links: Document,
+1705.03305
+Cited by: §1.
+Borysow (2002)
+A. Borysow
+Collision-induced absorption coefficients of h2 pairs at temperatures from 60 k to 1000 k.
+Astronomy & Astrophysics 390 (2), pp. 779–782.
+Cited by: §4.1.
+Borysow et al. (2001)
+A. Borysow, U. G. Jørgensen, and Y. Fu
+High-temperature (1000–7000 k) collision-induced absorption of h2 pairs computed from the first principles, with application to cool and dense stellar atmospheres.
+Journal of Quantitative Spectroscopy and Radiative Transfer 68 (3), pp. 235–255.
+Cited by: §4.1.
+Borysow et al. (1988)
+J. Borysow, L. Frommhold, and G. Birnbaum
+Collison-induced rototranslational absorption spectra of h2-he pairs at temperatures from 40 to 3000 k.
+Astrophysical Journal, Part 1 (ISSN 0004-637X), vol. 326, March 1, 1988, p. 509-515. NASA-supported research. 326, pp. 509–515.
+Cited by: §4.1.
+Bosman et al. (2019)
+A. D. Bosman, A. Banzatti, S. Bruderer, A. G. Tielens, G. A. Blake, and E. F. van Dishoeck
+Probing planet formation and disk substructures in the inner disk of herbig ae stars with co rovibrational emission.
+Astronomy & Astrophysics 631, pp. A133.
+Cited by: §6.2.
+Brady et al. (2024)
+R. P. Brady, S. N. Yurchenko, J. Tennyson, and G. Kim
+ExoMol line lists–lvi. the so line list, marvel analysis of experimental transition data and refinement of the spectroscopic model.
+Monthly Notices of the Royal Astronomical Society 527 (3), pp. 6675–6690.
+Cited by: §4.1.
+Buchner et al. (2014)
+J. Buchner, A. Georgakakis, K. Nandra, L. Hsu, C. Rangel, M. Brightman, A. Merloni, M. Salvato, J. Donley, and D. Kocevski
+X-ray spectral modelling of the agn obscuring region in the cdfs: bayesian model selection and catalogue.
+Astronomy & Astrophysics 564, pp. A125.
+Cited by: §4.2.
+Carter et al. (2024)
+A. Carter, E. May, N. Espinoza, L. Welbanks, E. Ahrer, L. Alderson, R. Brahm, A. Feinstein, D. Grant, M. Line, et al.
+A benchmark jwst near-infrared spectrum for the exoplanet wasp-39 b.
+Nature Astronomy 8 (8), pp. 1008–1019.
+Cited by: §3.3.
+Cegla et al. (2023)
+H. Cegla, N. Roguet-Kern, M. Lendl, B. Akinsanmi, J. McCormac, M. Oshagh, P. Wheatley, G. Chen, R. Allart, A. Mortier, et al.
+Exploring the stellar surface phenomena of wasp-52 and hat-p-30 with espresso.
+Astronomy & Astrophysics 674, pp. A174.
+Cited by: Table 1,
+Table 1,
+§1.
+Chan and Dalgarno (1965)
+Y. Chan and A. Dalgarno
+The refractive index of helium.
+Proceedings of the Physical Society 85 (2), pp. 227.
+Cited by: §4.1.
+Coles et al. (2019)
+P. A. Coles, S. N. Yurchenko, and J. Tennyson
+ExoMol molecular line lists–xxxv. a rotation-vibration line list for hot ammonia.
+Monthly Notices of the Royal Astronomical Society 490 (4), pp. 4638–4647.
+Cited by: §4.1,
+§4.3.
+Cox (2000)
+A. N. Cox
+Allen’s astrophysical quantities.
+Cited by: §4.3.
+Dalgarno and Williams (1962)
+A. Dalgarno and D. Williams
+Rayleigh scattering by molecular hydrogen..
+Astrophysical Journal, vol. 136, p. 690-692 136, pp. 690–692.
+Cited by: §4.1.
+Espinoza et al. (2017)
+N. Espinoza, J. J. Fortney, Y. Miguel, D. Thorngren, and R. Murray-Clay
+Metal Enrichment Leads to Low Atmospheric C/O Ratios in Transiting Giant Exoplanets.
+ApJ 838 (1), pp. L9.
+External Links: Document,
+1611.08616
+Cited by: §1.
+Feinstein et al. (2023)
+A. D. Feinstein, M. Radica, L. Welbanks, C. A. Murray, K. Ohno, L. Coulombe, N. Espinoza, J. L. Bean, J. K. Teske, B. Benneke, M. R. Line, Z. Rustamkulov, A. Saba, A. Tsiaras, J. K. Barstow, J. J. Fortney, P. Gao, H. A. Knutson, R. J. MacDonald, T. Mikal-Evans, B. V. Rackham, J. Taylor, V. Parmentier, N. M. Batalha, Z. K. Berta-Thompson, A. L. Carter, Q. Changeat, L. A. dos Santos, N. P. Gibson, J. M. Goyal, L. Kreidberg, M. López-Morales, J. D. Lothringer, Y. Miguel, K. Molaverdikhani, S. E. Moran, G. Morello, S. Mukherjee, D. K. Sing, K. B. Stevenson, H. R. Wakeford, E. Ahrer, M. K. Alam, L. Alderson, N. H. Allen, N. E. Batalha, T. J. Bell, J. Blecic, J. Brande, C. Caceres, S. L. Casewell, K. L. Chubb, I. J. M. Crossfield, N. Crouzet, P. E. Cubillos, L. Decin, J. Désert, J. Harrington, K. Heng, T. Henning, N. Iro, E. M. -R. Kempton, S. Kendrew, J. Kirk, J. Krick, P. Lagage, M. Lendl, L. Mancini, M. Mansfield, E. M. May, N. J. Mayne, N. K. Nikolov, E. Palle, D. J. M. Petit dit de la Roche, C. Piaulet, D. Powell, S. Redfield, L. K. Rogers, M. T. Roman, P. Roy, M. C. Nixon, E. Schlawin, X. Tan, P. Tremblin, J. D. Turner, O. Venot, W. C. Waalkes, P. J. Wheatley, and X. Zhang
+Early Release Science of the exoplanet WASP-39b with JWST NIRISS.
+Nature 614 (7949), pp. 670–675.
+External Links: Document,
+2211.10493
+Cited by: §1.
+Feroz and Hobson (2008)
+F. Feroz and M. P. Hobson
+Multimodal nested sampling: an efficient and robust alternative to Markov Chain Monte Carlo methods for astronomical data analyses.
+MNRAS 384 (2), pp. 449–463.
+External Links: Document,
+0704.3704
+Cited by: §4.2,
+§4.3.
+Foreman-Mackey et al. (2013)
+D. Foreman-Mackey, D. W. Hogg, D. Lang, and J. Goodman
+Emcee: the mcmc hammer.
+Publications of the Astronomical Society of the Pacific 125 (925), pp. 306.
+Cited by: §3.1.2.
+Fortney et al. (2007)
+J. J. Fortney, M. S. Marley, and J. W. Barnes
+Planetary radii across five orders of magnitude in mass and stellar insolation: application to transits.
+The Astrophysical Journal 659 (2), pp. 1661.
+Cited by: §5.
+Grant and Wakeford (2024)
+D. Grant and H. R. Wakeford
+ExoTiC-ld: thirty seconds to stellar limb-darkening coefficients.
+arXiv preprint arXiv:2408.10341.
+Cited by: §3.1.2,
+§3.2.2.
+Grimm and Heng (2015)
+S. L. Grimm and K. Heng
+HELIOS-K: An Ultrafast, Open-source Opacity Calculator for Radiative Transfer.
+ApJ 808 (2), pp. 182.
+External Links: Document,
+1503.03806
+Cited by: §4.3.
+Grimm et al. (2021)
+S. L. Grimm, M. Malik, D. Kitzmann, A. Guzmán-Mesa, H. J. Hoeijmakers, C. Fisher, J. M. Mendonça, S. N. Yurchenko, J. Tennyson, F. Alesina, N. Buchschacher, J. Burnier, D. Segransan, R. L. Kurucz, and K. Heng
+HELIOS-K 2.0 Opacity Calculator and Open-source Opacity Database for Exoplanetary Atmospheres.
+ApJS 253 (1), pp. 30.
+External Links: Document,
+2101.02005
+Cited by: §4.3.
+Helled and Stevenson (2017)
+R. Helled and D. Stevenson
+The fuzziness of giant planets’ cores.
+The Astrophysical Journal Letters 840 (1), pp. L4.
+Cited by: §5.
+Helling et al. (2016)
+Ch. Helling, E. Lee, I. Dobbs-Dixon, N. Mayne, D. S. Amundsen, J. Khaimova, A. A. Unger, J. Manners, D. Acreman, and C. Smith
+The mineral clouds on HD 209458b and HD 189733b.
+MNRAS 460 (1), pp. 855–883.
+External Links: Document,
+1603.04022
+Cited by: §1.
+Horne (1986)
+K. Horne
+An optimal extraction algorithm for ccd spectroscopy..
+Publications of the Astronomical Society of the Pacific 98 (604), pp. 609.
+Cited by: §3.1.1.
+Husser et al. (2013)
+T. -O. Husser, S. Wende-von Berg, S. Dreizler, D. Homeier, A. Reiners, T. Barman, and P. H. Hauschildt
+A new extensive library of PHOENIX stellar atmospheres and synthetic spectra.
+A&A 553, pp. A6.
+External Links: Document,
+1303.5632
+Cited by: §4.3.
+Ivshina and Winn (2022)
+E. S. Ivshina and J. N. Winn
+TESS Transit Timing of Hundreds of Hot Jupiters.
+ApJS 259 (2), pp. 62.
+External Links: Document,
+2202.03401
+Cited by: Table 1,
+Table 1,
+§1,
+§3.1.2,
+§3.2.2.
+Jakobsen et al. (2022)
+P. Jakobsen, P. Ferruit, C. Alves de Oliveira, S. Arribas, G. Bagnasco, R. Barho, T. L. Beck, S. Birkmann, T. Böker, A. J. Bunker, S. Charlot, P. de Jong, G. de Marchi, R. Ehrenwinkler, M. Falcolini, R. Fels, M. Franx, D. Franz, M. Funke, G. Giardino, X. Gnata, W. Holota, K. Honnen, P. L. Jensen, M. Jentsch, T. Johnson, D. Jollet, H. Karl, G. Kling, J. Köhler, M. -G. Kolm, N. Kumari, M. E. Lander, R. Lemke, M. López-Caniego, N. Lützgendorf, R. Maiolino, E. Manjavacas, A. Marston, M. Maschmann, R. Maurer, B. Messerschmidt, S. H. Moseley, P. Mosner, D. B. Mott, J. Muzerolle, N. Pirzkal, J. -F. Pittet, A. Plitzke, W. Posselt, B. Rapp, B. J. Rauscher, T. Rawle, H. -W. Rix, A. Rödel, P. Rumler, E. Sabbi, J. -C. Salvignol, T. Schmid, M. Sirianni, C. Smith, P. Strada, M. te Plate, J. Valenti, T. Wettemann, T. Wiehe, M. Wiesmayer, C. J. Willott, R. Wright, P. Zeidler, and C. Zincke
+The Near-Infrared Spectrograph (NIRSpec) on the James Webb Space Telescope. I. Overview of the instrument and its capabilities.
+A&A 661, pp. A80.
+External Links: Document,
+2202.03305
+Cited by: §2.
+Jeffreys (1939)
+H. Jeffreys
+Theory of probability.
+Theory of Probability.
+Cited by: §4.2.
+Johnson et al. (2011)
+J. A. Johnson, J. N. Winn, G. Á. Bakos, J. D. Hartman, T. D. Morton, G. Torres, G. Kovács, D. W. Latham, R. W. Noyes, B. Sato, G. A. Esquerdo, D. A. Fischer, G. W. Marcy, A. W. Howard, L. A. Buchhave, G. Fűrész, S. N. Quinn, B. Béky, D. D. Sasselov, R. P. Stefanik, J. Lázár, I. Papp, and P. Sári
+HAT-P-30b: A Transiting Hot Jupiter on a Highly Oblique Orbit.
+ApJ 735 (1), pp. 24.
+External Links: Document,
+1103.3825
+Cited by: Table 1,
+Table 1,
+§4.3,
+footnote 1.
+JWST Transiting Exoplanet Community Early Release Science Team et al. (2023)
+JWST Transiting Exoplanet Community Early Release Science Team, E. Ahrer, L. Alderson, N. M. Batalha, N. E. Batalha, J. L. Bean, T. G. Beatty, T. J. Bell, B. Benneke, Z. K. Berta-Thompson, A. L. Carter, I. J. M. Crossfield, N. Espinoza, A. D. Feinstein, J. J. Fortney, N. P. Gibson, J. M. Goyal, E. M. -R. Kempton, J. Kirk, L. Kreidberg, M. López-Morales, M. R. Line, J. D. Lothringer, S. E. Moran, S. Mukherjee, K. Ohno, V. Parmentier, C. Piaulet, Z. Rustamkulov, E. Schlawin, D. K. Sing, K. B. Stevenson, H. R. Wakeford, N. H. Allen, S. M. Birkmann, J. Brande, N. Crouzet, P. E. Cubillos, M. Damiano, J. Désert, P. Gao, J. Harrington, R. Hu, S. Kendrew, H. A. Knutson, P. Lagage, J. Leconte, M. Lendl, R. J. MacDonald, E. M. May, Y. Miguel, K. Molaverdikhani, J. I. Moses, C. A. Murray, M. Nehring, N. K. Nikolov, D. J. M. Petit dit de la Roche, M. Radica, P. Roy, K. G. Stassun, J. Taylor, W. C. Waalkes, P. Wachiraphan, L. Welbanks, P. J. Wheatley, K. Aggarwal, M. K. Alam, A. Banerjee, J. K. Barstow, J. Blecic, S. L. Casewell, Q. Changeat, K. L. Chubb, K. D. Colón, L. Coulombe, T. Daylan, M. de Val-Borro, L. Decin, L. A. Dos Santos, L. Flagg, K. France, G. Fu, A. García Muñoz, J. E. Gizis, A. Glidden, D. Grant, K. Heng, T. Henning, Y. Hong, J. Inglis, N. Iro, T. Kataria, T. D. Komacek, J. E. Krick, E. K. H. Lee, N. K. Lewis, J. Lillo-Box, J. Lustig-Yaeger, L. Mancini, A. M. Mandell, M. Mansfield, M. S. Marley, T. Mikal-Evans, G. Morello, M. C. Nixon, K. Ortiz Ceballos, A. A. A. Piette, D. Powell, B. V. Rackham, L. Ramos-Rosado, E. Rauscher, S. Redfield, L. K. Rogers, M. T. Roman, G. M. Roudier, N. Scarsdale, E. L. Shkolnik, J. Southworth, J. J. Spake, M. E. Steinrueck, X. Tan, J. K. Teske, P. Tremblin, S. Tsai, G. S. Tucker, J. D. Turner, J. A. Valenti, O. Venot, I. P. Waldmann, N. L. Wallack, X. Zhang, and S. Zieba
+Identification of carbon dioxide in an exoplanet atmosphere.
+Nature 614 (7949), pp. 649–652.
+External Links: Document,
+2208.11692
+Cited by: §1.
+Kirk et al. (2017)
+J. Kirk, P. J. Wheatley, T. Louden, A. P. Doyle, I. Skillen, J. McCormac, P. G. J. Irwin, and R. Karjalainen
+Rayleigh scattering in the transmission spectrum of HAT-P-18b.
+MNRAS 468 (4), pp. 3907–3916.
+External Links: Document,
+1611.06916
+Cited by: §3.2,
+§3.
+Kirk et al. (2025)
+J. Kirk, E. Ahrer, A. B. Claringbold, M. Zamyatina, C. Fisher, M. McCormack, V. Panwar, D. Powell, J. Taylor, D. P. Thorngren, et al.
+BOWIE-align: jwst reveals hints of planetesimal accretion and complex sulphur chemistry in the atmosphere of the misaligned hot jupiter wasp-15b.
+Monthly Notices of the Royal Astronomical Society, pp. staf208.
+Cited by: §1,
+§3.2.1,
+§3.2.2,
+§3.3,
+§3,
+§4.2,
+§4.3,
+§6.1.
+Kirk et al. (2024a)
+J. Kirk, E. Ahrer, A. B. T. Penzlin, J. E. Owen, R. A. Booth, L. Alderson, D. A. Christie, A. B. Claringbold, E. Esparza-Borges, C. E. Fisher, M. López-Morales, N. J. Mayne, M. McCormack, A. Meech, V. Panwar, D. Powell, D. E. Sergeev, J. Taylor, S. Tsai, D. Valentine, H. R. Wakeford, P. J. Wheatley, and M. Zamyatina
+BOWIE-ALIGN: A JWST comparative survey of aligned versus misaligned hot Jupiters to test the dependence of atmospheric composition on migration history.
+RAS Techniques and Instruments 3, pp. 691–704.
+External Links: Document
+Cited by: §1,
+§3.
+Kirk et al. (2021)
+J. Kirk, B. V. Rackham, R. J. MacDonald, M. López-Morales, N. Espinoza, M. Lendl, J. Wilson, D. J. Osip, P. J. Wheatley, I. Skillen, D. Apai, A. Bixel, N. P. Gibson, A. Jordán, N. K. Lewis, T. Louden, C. D. McGruder, N. Nikolov, F. Rodler, and I. C. Weaver
+ACCESS and LRG-BEASTS: A Precise New Optical Transmission Spectrum of the Ultrahot Jupiter WASP-103b.
+AJ 162 (1), pp. 34.
+External Links: Document,
+2105.00012
+Cited by: §3.2,
+§3.
+Kirk et al. (2024b)
+J. Kirk, K. B. Stevenson, G. Fu, J. Lustig-Yaeger, S. E. Moran, S. Peacock, M. K. Alam, N. E. Batalha, K. A. Bennett, J. Gonzalez-Quiles, M. López-Morales, J. D. Lothringer, R. J. MacDonald, E. M. May, L. C. Mayorga, Z. Rustamkulov, D. K. Sing, K. S. Sotzen, J. A. Valenti, and H. R. Wakeford
+JWST/NIRCam Transmission Spectroscopy of the Nearby Sub-Earth GJ 341b.
+AJ 167 (3), pp. 90.
+External Links: Document,
+2401.06043
+Cited by: §3.2.
+Kitzmann et al. (2020)
+D. Kitzmann, K. Heng, M. Oreshenko, S. L. Grimm, D. Apai, B. P. Bowler, A. J. Burgasser, and M. S. Marley
+Helios-r2: A New Bayesian, Open-source Retrieval Model for Brown Dwarfs and Exoplanet Atmospheres.
+ApJ 890 (2), pp. 174.
+External Links: Document,
+1910.01070
+Cited by: §4.3.
+Kraft (1967)
+R. P. Kraft
+Studies of Stellar Rotation. V. The Dependence of Rotation on Age among Solar-Type Stars.
+ApJ 150, pp. 551.
+External Links: Document
+Cited by: §1.
+Kreidberg (2015)
+L. Kreidberg
+batman: BAsic Transit Model cAlculatioN in Python.
+PASP 127 (957), pp. 1161.
+External Links: Document,
+1507.08285
+Cited by: §3.2.2.
+Law et al. (2021a)
+C. J. Law, R. A. Loomis, R. Teague, K. I. Öberg, I. Czekala, S. M. Andrews, J. Huang, Y. Aikawa, F. Alarcón, J. Bae, et al.
+Molecules with alma at planet-forming scales (maps). iii. characteristics of radial chemical substructures.
+The Astrophysical Journal Supplement Series 257 (1), pp. 3.
+Cited by: §1.
+Law et al. (2021b)
+C. J. Law, R. A. Loomis, R. Teague, K. I. Öberg, I. Czekala, S. M. Andrews, J. Huang, Y. Aikawa, F. Alarcón, J. Bae, E. A. Bergin, J. B. Bergner, Y. Boehler, A. S. Booth, A. D. Bosman, J. K. Calahan, G. Cataldi, L. I. Cleeves, K. Furuya, V. V. Guzmán, J. D. Ilee, R. Le Gal, Y. Liu, F. Long, F. Ménard, H. Nomura, C. Qi, K. R. Schwarz, A. Sierra, T. Tsukagoshi, Y. Yamato, M. L. R. van’t Hoff, C. Walsh, D. J. Wilner, and K. Zhang
+Molecules with ALMA at Planet-forming Scales (MAPS). III. Characteristics of Radial Chemical Substructures.
+ApJS 257 (1), pp. 3.
+External Links: Document,
+2109.06210
+Cited by: §1.
+Li et al. (2015)
+G. Li, I. E. Gordon, L. S. Rothman, Y. Tan, S. Hu, S. Kassi, A. Campargue, and E. S. Medvedev
+Rovibrational Line Lists for Nine Isotopologues of the CO Molecule in the X {}^{1} \Sigma {}^{+} Ground Electronic State.
+ApJS 216 (1), pp. 15.
+External Links: Document
+Cited by: §4.3.
+Ligterink et al. (2024)
+N. F. Ligterink, K. Kipfer, and S. Gavino
+Mind the trap-non-negligible effect of volatile trapping in ice on c/o ratios in protoplanetary disks and exoplanetary atmospheres.
+Astronomy & Astrophysics 687, pp. A224.
+Cited by: §1.
+MacDonald et al. (2020)
+R. J. MacDonald, J. M. Goyal, and N. K. Lewis
+Why Is it So Cold in Here? Explaining the Cold Temperatures Retrieved from Transmission Spectra of Exoplanet Atmospheres.
+ApJ 893 (2), pp. L43.
+External Links: Document,
+2003.11548
+Cited by: §4.2.1,
+§4.4.
+Madhusudhan et al. (2014)
+N. Madhusudhan, M. A. Amin, and G. M. Kennedy
+Toward Chemical Constraints on Hot Jupiter Migration.
+ApJ 794 (1), pp. L12.
+External Links: Document,
+1408.3668
+Cited by: §6.2.
+Magic et al. (2015)
+Z. Magic, A. Chiavassa, R. Collet, and M. Asplund
+The Stagger-grid: A grid of 3D stellar atmosphere models. IV. Limb darkening coefficients.
+A&A 573, pp. A90.
+External Links: Document,
+1403.3487
+Cited by: §3.1.2,
+§3.2.2.
+Meech et al. (2025)
+A. Meech, A. B. Claringbold, E. Ahrer, J. Kirk, M. López-Morales, J. Taylor, R. A. Booth, A. B. Penzlin, L. Alderson, D. A. Christie, et al.
+BOWIE-align: sub-stellar metallicity and carbon depletion in the aligned tres-4b with jwst nirspec transmission spectroscopy.
+Monthly Notices of the Royal Astronomical Society, pp. staf530.
+Cited by: §1,
+§3.2.1,
+§3,
+§4.2,
+§6.2,
+§7.
+Mollière et al. (2019)
+P. Mollière, J. Wardenier, R. Van Boekel, T. Henning, K. Molaverdikhani, and I. Snellen
+PetitRADTRANS-a python radiative transfer package for exoplanet characterization and retrieval.
+Astronomy & Astrophysics 627, pp. A67.
+Cited by: §4.1.
+Mollière et al. (2022)
+P. Mollière, T. Molyarova, B. Bitsch, T. Henning, A. Schneider, L. Kreidberg, C. Eistrup, R. Burn, E. Nasedkin, D. Semenov, et al.
+Interpreting the atmospheric composition of exoplanets: sensitivity to planet formation assumptions.
+The Astrophysical Journal 934 (1), pp. 74.
+Cited by: §1.
+Moran et al. (2023)
+S. E. Moran, K. B. Stevenson, D. K. Sing, R. J. MacDonald, J. Kirk, J. Lustig-Yaeger, S. Peacock, L. C. Mayorga, K. A. Bennett, M. López-Morales, E. M. May, Z. Rustamkulov, J. A. Valenti, J. I. Adams Redai, M. K. Alam, N. E. Batalha, G. Fu, J. Gonzalez-Quiles, A. N. Highland, E. Kruse, J. D. Lothringer, K. N. Ortiz Ceballos, K. S. Sotzen, H. R. Wakeford, S. E. Moran, K. B. Stevenson, D. K. Sing, R. J. MacDonald, J. Kirk, J. Lustig-Yaeger, S. Peacock, L. C. Mayorga, K. A. Bennett, M. López-Morales, E. M. May, Z. Rustamkulov, J. A. Valenti, J. I. Adams Redai, M. K. Alam, N. E. Batalha, G. Fu, J. Gonzalez-Quiles, A. N. Highland, E. Kruse, J. D. Lothringer, K. N. Ortiz Ceballos, K. S. Sotzen, and H. R. Wakeford
+High Tide or Riptide on the Cosmic Shoreline? A Water-Rich Atmosphere or Stellar Contamination for the Warm Super-Earth GJ˜486b from JWST Observations.
+The Astrophysical Journal Letters 948 (1), pp. L11.
+External Links: Link,
+Document
+Cited by: §3.1,
+§3.2,
+§4.4.
+Morbidelli et al. (2016)
+A. Morbidelli, B. Bitsch, A. Crida, M. Gounelle, T. Guillot, S. Jacobson, A. Johansen, M. Lambrechts, and E. Lega
+Fossilized condensation lines in the Solar System protoplanetary disk.
+Icarus 267, pp. 368–376.
+External Links: Document,
+1511.06556
+Cited by: §1.
+Müller and Helled (2024)
+S. Müller and R. Helled
+Can Jupiter’s Atmospheric Metallicity Be Different from the Deep Interior?.
+The Astrophysical Journal 967 (1), pp. 7.
+External Links: Document,
+2403.16273,
+ISSN 0004-637X,
+Link
+Cited by: §1.
+Muñoz et al. (2016)
+D. J. Muñoz, D. Lai, and B. Liu
+The formation efficiency of close-in planets via Lidov-Kozai migration: analytic calculations.
+MNRAS 460 (1), pp. 1086–1093.
+External Links: Document,
+1601.05814
+Cited by: §1,
+§6.2.
+Nasedkin et al. (2024)
+E. Nasedkin, P. Mollière, and D. Blain
+Atmospheric retrievals with petitradtrans.
+Journal of Open Source Software 9 (96), pp. 5875.
+External Links: Document,
+Link
+Cited by: §4.2.
+Öberg et al. (2011)
+K. I. Öberg, R. Murray-Clay, and E. A. Bergin
+The Effects of Snowlines on C/O in Planetary Atmospheres.
+ApJ 743 (1), pp. L16.
+External Links: Document,
+1110.5567
+Cited by: §1.
+Owen (2020)
+J. E. Owen
+Snow lines can be thermally unstable.
+MNRAS 495 (3), pp. 3160–3174.
+External Links: Document,
+2005.03665
+Cited by: §1.
+Penzlin et al. (2024)
+A. B. T. Penzlin, R. A. Booth, J. Kirk, J. E. Owen, E. Ahrer, D. A. Christie, A. B. Claringbold, E. Esparza-Borges, M. López-Morales, N. J. Mayne, M. McCormack, A. Meech, V. Panwar, D. Powell, D. E. Sergeev, J. Taylor, P. J. Wheatley, and M. Zamyatina
+BOWIE-ALIGN: how formation and migration histories of giant planets impact atmospheric compositions.
+Monthly Notices of the Royal Astronomical Society 535, pp. 171–186.
+External Links: ISSN 0035-8711,
+Document
+Cited by: §1,
+§6.2,
+§7.
+Polyansky et al. (2018)
+O. L. Polyansky, A. A. Kyuberis, N. F. Zobov, J. Tennyson, S. N. Yurchenko, and L. Lodi
+ExoMol molecular line lists xxx: a complete high-accuracy line list for water.
+Monthly Notices of the Royal Astronomical Society 480 (2), pp. 2597–2608.
+Cited by: §4.1,
+§4.3.
+Rasio and Ford (1996)
+F. A. Rasio and E. B. Ford
+Dynamical instabilities and the formation of extrasolar planetary systems.
+Science 274, pp. 954–956.
+External Links: Document
+Cited by: §1.
+Rothman et al. (2010)
+L. S. Rothman, I. Gordon, R. Barber, H. Dothe, R. R. Gamache, A. Goldman, V. Perevalov, S. Tashkun, and J. Tennyson
+HITEMP, the high-temperature molecular spectroscopic database.
+Journal of Quantitative Spectroscopy and Radiative Transfer 111 (15), pp. 2139–2150.
+Cited by: §4.1.
+Rustamkulov et al. (2023)
+Z. Rustamkulov, D. K. Sing, S. Mukherjee, E. M. May, J. Kirk, E. Schlawin, M. R. Line, C. Piaulet, A. L. Carter, N. E. Batalha, J. M. Goyal, M. López-Morales, J. D. Lothringer, R. J. MacDonald, S. E. Moran, K. B. Stevenson, H. R. Wakeford, N. Espinoza, J. L. Bean, N. M. Batalha, B. Benneke, Z. K. Berta-Thompson, I. J. M. Crossfield, P. Gao, L. Kreidberg, D. K. Powell, P. E. Cubillos, N. P. Gibson, J. Leconte, K. Molaverdikhani, N. K. Nikolov, V. Parmentier, P. Roy, J. Taylor, J. D. Turner, P. J. Wheatley, K. Aggarwal, E. Ahrer, M. K. Alam, L. Alderson, N. H. Allen, A. Banerjee, S. Barat, D. Barrado, J. K. Barstow, T. J. Bell, J. Blecic, J. Brande, S. Casewell, Q. Changeat, K. L. Chubb, N. Crouzet, T. Daylan, L. Decin, J. Désert, T. Mikal-Evans, A. D. Feinstein, L. Flagg, J. J. Fortney, J. Harrington, K. Heng, Y. Hong, R. Hu, N. Iro, T. Kataria, E. M. -R. Kempton, J. Krick, M. Lendl, J. Lillo-Box, A. Louca, J. Lustig-Yaeger, L. Mancini, M. Mansfield, N. J. Mayne, Y. Miguel, G. Morello, K. Ohno, E. Palle, D. J. M. Petit dit de la Roche, B. V. Rackham, M. Radica, L. Ramos-Rosado, S. Redfield, L. K. Rogers, E. L. Shkolnik, J. Southworth, J. Teske, P. Tremblin, G. S. Tucker, O. Venot, W. C. Waalkes, L. Welbanks, X. Zhang, and S. Zieba
+Early Release Science of the exoplanet WASP-39b with JWST NIRSpec PRISM.
+Nature 614 (7949), pp. 659–663.
+External Links: Document,
+2211.10487
+Cited by: §1,
+§3.2.
+Schneider and Bitsch (2021)
+A. D. Schneider and B. Bitsch
+How drifting and evaporating pebbles shape giant planets. I. Heavy element content and atmospheric C/O.
+A&A 654, pp. A71.
+External Links: Document,
+2105.13267
+Cited by: §1.
+Skilling (2004)
+J. Skilling
+Nested sampling.
+Bayesian inference and maximum entropy methods in science and engineering 735, pp. 395–405.
+Cited by: §4.2,
+§4.3.
+Stock et al. (2018)
+J. W. Stock, D. Kitzmann, A. B. C. Patzer, and E. Sedlmayr
+FastChem: A computer program for efficient complex chemical equilibrium calculations in the neutral/ionized gas phase with applications to stellar and planetary atmospheres.
+MNRAS 479 (1), pp. 865–874.
+External Links: Document,
+1804.05010
+Cited by: §4.3.
+Stock et al. (2022)
+J. W. Stock, D. Kitzmann, and A. B. C. Patzer
+FASTCHEM 2 : an improved computer program to determine the gas-phase chemical equilibrium composition for arbitrary element distributions.
+MNRAS 517 (3), pp. 4070–4080.
+External Links: Document,
+2206.08247
+Cited by: §4.3.
+Teske et al. (2025)
+J. Teske, N. E. Batalha, N. L. Wallack, J. Kirk, N. F. Wogan, T. A. Gordon, M. K. Alam, A. Aguichine, A. Wolfgang, H. R. Wakeford, et al.
+JWST compass: nirspec/g395h transmission observations of toi-776 c, a 2 r⊕ m dwarf planet.
+The Astronomical Journal 169 (5), pp. 249.
+Cited by: §3.1.
+Thorngren and Fortney (2019)
+D. Thorngren and J. J. Fortney
+Connecting Giant Planet Atmosphere and Interior Modeling: Constraints on Atmospheric Metal Enrichment.
+ApJ 874 (2), pp. L31.
+External Links: Document,
+1811.11859
+Cited by: §5.
+Thorngren et al. (2016)
+D. P. Thorngren, J. J. Fortney, R. A. Murray-Clay, and E. D. Lopez
+The Mass-Metallicity Relation for Giant Planets.
+ApJ 831 (1), pp. 64.
+External Links: Document,
+1511.07854
+Cited by: §5.
+Thorngren and Fortney (2018)
+D. P. Thorngren and J. J. Fortney
+Bayesian Analysis of Hot-Jupiter Radius Anomalies: Evidence for Ohmic Dissipation?.
+AJ 155 (5), pp. 214.
+External Links: Document,
+1709.04539
+Cited by: §5.
+Tsai et al. (2023)
+S. Tsai, E. K. H. Lee, D. Powell, P. Gao, X. Zhang, J. Moses, E. Hébrard, O. Venot, V. Parmentier, S. Jordan, R. Hu, M. K. Alam, L. Alderson, N. M. Batalha, J. L. Bean, B. Benneke, C. J. Bierson, R. P. Brady, L. Carone, A. L. Carter, K. L. Chubb, J. Inglis, J. Leconte, M. Line, M. López-Morales, Y. Miguel, K. Molaverdikhani, Z. Rustamkulov, D. K. Sing, K. B. Stevenson, H. R. Wakeford, J. Yang, K. Aggarwal, R. Baeyens, S. Barat, M. de Val-Borro, T. Daylan, J. J. Fortney, K. France, J. M. Goyal, D. Grant, J. Kirk, L. Kreidberg, A. Louca, S. E. Moran, S. Mukherjee, E. Nasedkin, K. Ohno, B. V. Rackham, S. Redfield, J. Taylor, P. Tremblin, C. Visscher, N. L. Wallack, L. Welbanks, A. Youngblood, E. Ahrer, N. E. Batalha, P. Behr, Z. K. Berta-Thompson, J. Blecic, S. L. Casewell, I. J. M. Crossfield, N. Crouzet, P. E. Cubillos, L. Decin, J. Désert, A. D. Feinstein, N. P. Gibson, J. Harrington, K. Heng, T. Henning, E. M. -R. Kempton, J. Krick, P. Lagage, M. Lendl, J. D. Lothringer, M. Mansfield, N. J. Mayne, T. Mikal-Evans, E. Palle, E. Schlawin, O. Shorttle, P. J. Wheatley, and S. N. Yurchenko
+Photochemically produced SO {}_{2} in the atmosphere of WASP-39b.
+Nature 617 (7961), pp. 483–487.
+External Links: Document,
+2211.10490
+Cited by: §6.1.
+Underwood et al. (2016)
+D. S. Underwood, J. Tennyson, S. N. Yurchenko, X. Huang, D. W. Schwenke, T. J. Lee, S. Clausen, and A. Fateev
+ExoMol molecular line lists–xiv. the rotation–vibration spectrum of hot so2.
+Monthly Notices of the Royal Astronomical Society 459 (4), pp. 3890–3899.
+Cited by: §4.1,
+§4.3.
+Wallack et al. (2024)
+N. L. Wallack, N. E. Batalha, L. Alderson, N. Scarsdale, J. I. A. Redai, A. Aguichine, M. K. Alam, P. Gao, A. Wolfgang, N. M. Batalha, et al.
+JWST compass: a nirspec/g395h transmission spectrum of the sub-neptune toi-836c.
+The Astronomical Journal 168 (2), pp. 77.
+Cited by: §3.1.
+Welbanks and Madhusudhan (2022)
+L. Welbanks and N. Madhusudhan
+On Atmospheric Retrievals of Exoplanets with Inhomogeneous Terminators.
+ApJ 933 (1), pp. 79.
+External Links: Document,
+2112.09125
+Cited by: §4.2.1,
+§4.4.
+Winn et al. (2010)
+J. N. Winn, D. Fabrycky, S. Albrecht, and J. A. Johnson
+Hot Stars with Hot Jupiters Have High Obliquities.
+The Astrophysical Journal 718 (2), pp. L145–L149.
+External Links: ISSN 0004-637X,
+Document
+Cited by: §1.
+Wu and Murray (2003)
+Y. Wu and N. Murray
+Planet Migration and Binary Companions: The Case of HD 80606b.
+ApJ 589 (1), pp. 605–614.
+External Links: Document,
+astro-ph/0303010
+Cited by: §1.
+Xue et al. (2024)
+Q. Xue, J. L. Bean, M. Zhang, L. Welbanks, J. Lunine, and P. August
+JWST transmission spectroscopy of hd 209458b: a supersolar metallicity, a very low c/o, and no evidence of ch4, hcn, or c2h2.
+The Astrophysical Journal Letters 963 (1), pp. L5.
+Cited by: §3.1.
+Yurchenko et al. (2017)
+S. N. Yurchenko, D. S. Amundsen, J. Tennyson, and I. P. Waldmann
+A hybrid line list for ch4 and hot methane continuum.
+Astronomy & Astrophysics 605, pp. A95.
+Cited by: §4.1.
+Yurchenko and Tennyson (2014)
+S. N. Yurchenko and J. Tennyson
+ExoMol line lists - IV. The rotation-vibration spectrum of methane up to 1500 K.
+MNRAS 440 (2), pp. 1649–1661.
+External Links: Document,
+1401.4852
+Cited by: §4.3.
+Yurchenko et al. (2020)
+S. Yurchenko, T. M. Mellor, R. S. Freedman, and J. Tennyson
+ExoMol line lists–xxxix. ro-vibrational molecular line list for co2.
+Monthly Notices of the Royal Astronomical Society 496 (4), pp. 5282–5291.
+Cited by: §4.1,
+§4.3.
+Appendix A Full atmospheric retrieval results
+We provide additional information from the atmospheric retrieval analysis described in Section 4. Table 3 summarizes the results from all 23 retrievals performed, while the corner plot of posterior probability distributions for the R=400 equilibrium results from petitRADTRANS and BeAR are presented in Fig. 9 and Fig. 10 respectively, and the R=400 free chemistry results are presented in Fig. 11 and Fig. 12.
+Table 3: Retrieval results from petitRADTRANS and BeAR, as described in Section 4. For posteriors with reasonably well-formed peaks in their posteriors we provide the median and 1\sigma confidence intervals, for unconstrained parameters, we provide the 2\sigma upper limits. Parameters which weren’t fitted in the retrieval model are marked with ‘–’. 
+Input spectrum
+ \ln{Z} 
+ R_{\mathrm{P}} (RJ)
+ \log g (cgs)
+ T_{\mathrm{iso}} (K)
+ \log P_{\mathrm{cloud}} (bar)
+C/O
+[M/H]
+ \text{H}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}}\text{O} 
+ \text{CO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} 
+CO
+ \text{CH}{\vphantom{\text{X}}}_{\smash[t]{\text{4}}} 
+ \text{SO}{\vphantom{\text{X}}}_{\smash[t]{\text{2}}} 
+SO
+Offset (ppm)
+petitRADTRANS
+Equilibrium Chemistry:
+Eureka! R=100 
+ 476.5\pm 0.3 
+ 1.337\pm 0.003 
+ 2.96\pm 0.02 
+ 1025{\begin{subarray}{c}+80\\
+-59\end{subarray}} 
+ -1.20{\begin{subarray}{c}+2.17\\
+-0.83\end{subarray}} 
+ 0.29{\begin{subarray}{c}+0.18\\
+-0.13\end{subarray}} 
+ -0.47{\begin{subarray}{c}+0.42\\
+-0.38\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ 8\pm 31 
+Eureka! R=400 
+ 1797.8\pm 0.1 
+ 1.336\pm 0.004 
+ 2.96\pm 0.02 
+ 1026{\begin{subarray}{c}+110\\
+-68\end{subarray}} 
+ -1.41{\begin{subarray}{c}+2.26\\
+-0.97\end{subarray}} 
+ 0.28{\begin{subarray}{c}+0.17\\
+-0.12\end{subarray}} 
+ -0.42{\begin{subarray}{c}+0.48\\
+-0.38\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ 3\pm 30 
+Tiberius R=100 
+ 474.5\pm 0.1 
+ 1.338\pm 0.005 
+ 2.96\pm 0.02 
+ 1014{\begin{subarray}{c}+106\\
+-73\end{subarray}} 
+ -1.63{\begin{subarray}{c}+2.31\\
+-0.80\end{subarray}} 
+ 0.30{\begin{subarray}{c}+0.19\\
+-0.14\end{subarray}} 
+ -0.34{\begin{subarray}{c}+0.53\\
+-0.44\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ -46\pm 36 
+Tiberius R=400 
+ 1803.9\pm 0.1 
+ 1.337\pm 0.006 
+ 2.96\pm 0.02 
+ 1009{\begin{subarray}{c}+107\\
+-69\end{subarray}} 
+ -1.69{\begin{subarray}{c}+2.33\\
+-0.66\end{subarray}} 
+ 0.30{\begin{subarray}{c}+0.19\\
+-0.13\end{subarray}} 
+ -0.29{\begin{subarray}{c}+0.63\\
+-0.40\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ -56\pm 35 
+Eq. Chemistry, no offset:
+Eureka! R=400 †
+ 1799.3\pm 0.1 
+ 1.336\pm 0.003 
+ 2.97\pm 0.02 
+ 1021{\begin{subarray}{c}+94\\
+-62\end{subarray}} 
+ -1.51{\begin{subarray}{c}+2.31\\
+-0.52\end{subarray}} 
+ 0.29{\begin{subarray}{c}+0.16\\
+-0.13\end{subarray}} 
+ -0.39{\begin{subarray}{c}+0.30\\
+-0.27\end{subarray}} 
+-
+-
+-
+-
+-
+-
+-
+Tiberius R=400 
+ 1796.7\pm 0.1 
+ 1.340\pm 0.003 
+ 2.96\pm 0.02 
+ 992{\begin{subarray}{c}+59\\
+-48\end{subarray}} 
+ 0.07{\begin{subarray}{c}+1.34\\
+-1.25\end{subarray}} 
+ 0.18{\begin{subarray}{c}+0.11\\
+-0.06\end{subarray}} 
+ -0.83{\begin{subarray}{c}+0.26\\
+-0.32\end{subarray}} 
+-
+-
+-
+-
+-
+-
+-
+Free Chemistry:
+Eureka! R=100 
+ 477.0\pm 0.4 
+ 1.341\pm 0.004 
+ 2.96\pm 0.02 
+ 668{\begin{subarray}{c}+110\\
+-86\end{subarray}} 
+ 0.61{\begin{subarray}{c}+0.92\\
+-0.99\end{subarray}} 
+-
+-
+ -3.2\pm 0.9 
+ -8.9{\begin{subarray}{c}+1.3\\
+-2.6\end{subarray}} 
+ <-3.0 
+ <-5.9 
+ <-5.1 
+ -5.0{\begin{subarray}{c}+1.0\\
+-2.9\end{subarray}} 
+ -5\pm 24 
+Eureka! R=400 
+ 1798.0\pm 0.1 
+ 1.342\pm 0.004 
+ 2.96\pm 0.02 
+ 666{\begin{subarray}{c}+115\\
+-81\end{subarray}} 
+ 0.50{\begin{subarray}{c}+0.95\\
+-0.96\end{subarray}} 
+-
+-
+ -3.3\pm 0.8 
+ -8.1{\begin{subarray}{c}+0.9\\
+-1.8\end{subarray}} 
+ <-3.6 
+ <-6.1 
+ <-5.3 
+ -5.4{\begin{subarray}{c}+1.2\\
+-2.5\end{subarray}} 
+ -11\pm 24 
+Tiberius R=100 
+ 474.6\pm 0.1 
+ 1.345\pm 0.005 
+ 2.96\pm 0.02 
+ 672{\begin{subarray}{c}+126\\
+-90\end{subarray}} 
+ 0.43{\begin{subarray}{c}+0.97\\
+-1.02\end{subarray}} 
+-
+-
+ -3.5{\begin{subarray}{c}+0.9\\
+-0.8\end{subarray}} 
+ -8.7{\begin{subarray}{c}+1.2\\
+-2.4\end{subarray}} 
+ <-3.1 
+ <-4.1 
+ <-5.9 
+ -5.2{\begin{subarray}{c}+1.0\\
+-2.9\end{subarray}} 
+ -55\pm 23 
+Tiberius R=400 
+ 1805.6\pm 0.1 
+ 1.344\pm 0.004 
+ 2.96\pm 0.02 
+ 650{\begin{subarray}{c}+117\\
+-77\end{subarray}} 
+ 0.52{\begin{subarray}{c}+0.96\\
+-1.03\end{subarray}} 
+-
+-
+ -3.4\pm 0.8 
+ -7.9{\begin{subarray}{c}+0.9\\
+-1.4\end{subarray}} 
+ <-2.7 
+ <-5.9 
+ <-5.5 
+ <-2.6 
+ -66\pm 24 
+Free Chemistry, no SO:
+Eureka! R=400 
+ 1797.6\pm 0.1 
+ 1.342\pm 0.005 
+ 2.96\pm 0.02 
+ 686{\begin{subarray}{c}+123\\
+-86\end{subarray}} 
+ 0.56{\begin{subarray}{c}+0.89\\
+-0.97\end{subarray}} 
+-
+-
+ -3.3{\begin{subarray}{c}+0.9\\
+-0.8\end{subarray}} 
+ -8.0{\begin{subarray}{c}+0.9\\
+-1.7\end{subarray}} 
+ <-2.5 
+ <-5.7 
+ <-5.6 
+-
+ -3\pm 24 
+Hybrid Chemistry:
+Eureka! R=100 
+ 475.4\pm 0.1 
+ 1.336\pm 0.006 
+ 2.96\pm 0.02 
+ 1008{\begin{subarray}{c}+74\\
+-68\end{subarray}} 
+ -0.25{\begin{subarray}{c}+1.49\\
+-1.46\end{subarray}} 
+ 0.29{\begin{subarray}{c}+0.16\\
+-0.12\end{subarray}} 
+ -0.36{\begin{subarray}{c}+2.09\\
+-0.41\end{subarray}} 
+-
+-
+-
+-
+ -6.4{\begin{subarray}{c}+0.6\\
+-3.6\end{subarray}} 
+ <-3.3 
+ -10\pm 44 
+Eureka! R=400 
+ 1796.9\pm 0.1 
+ 1.333\pm 0.007 
+ 2.96\pm 0.02 
+ 1019{\begin{subarray}{c}+124\\
+-78\end{subarray}} 
+ -1.70{\begin{subarray}{c}+1.78\\
+-0.68\end{subarray}} 
+ 0.31{\begin{subarray}{c}+0.18\\
+-0.13\end{subarray}} 
+ -0.05{\begin{subarray}{c}+1.96\\
+-0.52\end{subarray}} 
+-
+-
+-
+-
+ <-3.3 
+ <-2.9 
+ -32\pm 40 
+Tiberius R=100 
+ 474.1\pm 0.2 
+ 1.336\pm 0.006 
+ 2.96\pm 0.02 
+ 981{\begin{subarray}{c}+93\\
+-76\end{subarray}} 
+ -0.91{\begin{subarray}{c}+1.92\\
+-1.43\end{subarray}} 
+ 0.28{\begin{subarray}{c}+0.16\\
+-0.13\end{subarray}} 
+ -0.16{\begin{subarray}{c}+2.07\\
+-0.49\end{subarray}} 
+-
+-
+-
+-
+ <-3.8 
+ <-1.8 
+ -70\pm 47 
+Tiberius R=400 
+ 1803.5\pm 0.1 
+ 1.329\pm 0.006 
+ 2.96\pm 0.02 
+ 989{\begin{subarray}{c}+123\\
+-95\end{subarray}} 
+ -1.66{\begin{subarray}{c}+2.32\\
+-0.71\end{subarray}} 
+ 0.34{\begin{subarray}{c}+0.16\\
+-0.14\end{subarray}} 
+ 1.77{\begin{subarray}{c}+0.31\\
+-2.07\end{subarray}} 
+-
+-
+-
+-
+ <-3.8 
+ <-1.6 
+ -116\pm 39 
+BeAR
+Equilibrium Chemistry:
+Eureka! R=100 
+ -354.8\pm 0.1 
+ 1.256\pm 0.003 
+ 2.96\pm 0.02 
+ 998{\begin{subarray}{c}+58\\
+-51\end{subarray}} 
+ -1.75{\begin{subarray}{c}+0.41\\
+-0.24\end{subarray}} 
+ 0.3{\begin{subarray}{c}+0.19\\
+-0.13\end{subarray}} 
+ -0.5{\begin{subarray}{c}+0.32\\
+-0.26\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ -6\pm 26 
+Eureka! R=400 
+ -1522.3\pm 0.1 
+ 1.257\pm 0.003 
+ 2.96\pm 0.03 
+ 985{\begin{subarray}{c}+58\\
+-46\end{subarray}} 
+ -1.76{\begin{subarray}{c}+0.44\\
+-0.26\end{subarray}} 
+ 0.26{\begin{subarray}{c}+0.17\\
+-0.11\end{subarray}} 
+ -0.52{\begin{subarray}{c}+0.31\\
+-0.25\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ -4{\begin{subarray}{c}+23\\
+-24\end{subarray}} 
+Tiberius R=100 
+ -356.4\pm 0.1 
+ 1.258{\begin{subarray}{c}+0.003\\
+-0.004\end{subarray}} 
+ 2.96{\begin{subarray}{c}+0.03\\
+-0.02\end{subarray}} 
+ 974{\begin{subarray}{c}+62\\
+-48\end{subarray}} 
+ -1.84{\begin{subarray}{c}+0.36\\
+-0.26\end{subarray}} 
+ 0.26{\begin{subarray}{c}+0.19\\
+-0.11\end{subarray}} 
+ -0.5{\begin{subarray}{c}+0.3\\
+-0.27\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ -49{\begin{subarray}{c}+27\\
+-23\end{subarray}} 
+Tiberius R=400 
+ -1524.7\pm 0.1 
+ 1.259\pm 0.003 
+ 2.96\pm 0.02 
+ 969{\begin{subarray}{c}+56\\
+-47\end{subarray}} 
+ -1.9{\begin{subarray}{c}+0.27\\
+-0.24\end{subarray}} 
+ 0.25{\begin{subarray}{c}+0.18\\
+-0.11\end{subarray}} 
+ -0.46{\begin{subarray}{c}+0.29\\
+-0.27\end{subarray}} 
+-
+-
+-
+-
+-
+-
+ -60{\begin{subarray}{c}+23\\
+-21\end{subarray}} 
+Free Chemistry:
+Eureka! R=100 
+ -354.8\pm 0.1 
+ 1.278{\begin{subarray}{c}+0.013\\
+-0.005\end{subarray}} 
+ 2.96\pm 0.03 
+ 688{\begin{subarray}{c}+245\\
+-85\end{subarray}} 
+ -0.63{\begin{subarray}{c}+0.4\\
+-0.55\end{subarray}} 
+-
+-
+ -2.9{\begin{subarray}{c}+1.0\\
+-1.7\end{subarray}} 
+ -7.6{\begin{subarray}{c}+6.9\\
+-2.0\end{subarray}} 
+ <-2.3 
+ <-5.7 
+ <-5.5 
+-
+ -3{\begin{subarray}{c}+25\\
+-88\end{subarray}} 
+Eureka! R=400 
+ -1521.2\pm 0.1 
+ 1.277\pm 0.004 
+ 2.96\pm 0.03 
+ 674{\begin{subarray}{c}+93\\
+-76\end{subarray}} 
+ -0.66{\begin{subarray}{c}+0.43\\
+-0.57\end{subarray}} 
+-
+-
+ -2.7\pm 1.0 
+ -7.5{\begin{subarray}{c}+1.2\\
+-1.4\end{subarray}} 
+ <-3.1 
+ <-6.0 
+ <-5.9 
+-
+ -1{\begin{subarray}{c}+23\\
+-24\end{subarray}} 
+Tiberius R=100 
+ -355.5\pm 0.1 
+ 1.279{\begin{subarray}{c}+0.004\\
+-0.005\end{subarray}} 
+ 2.96\pm 0.03 
+ 659{\begin{subarray}{c}+105\\
+-77\end{subarray}} 
+ -0.7{\begin{subarray}{c}+0.46\\
+-0.56\end{subarray}} 
+-
+-
+ -2.9{\begin{subarray}{c}+0.9\\
+-1.0\end{subarray}} 
+ -8.2{\begin{subarray}{c}+1.3\\
+-1.9\end{subarray}} 
+ <-3.8 
+ <-6.1 
+ <-6.1 
+-
+ -41{\begin{subarray}{c}+22\\
+-24\end{subarray}} 
+Tiberius R=400 
+ -1522.6\pm 0.1 
+ 1.28{\begin{subarray}{c}+0.003\\
+-0.004\end{subarray}} 
+ 2.96\pm 0.03 
+ 644{\begin{subarray}{c}+92\\
+-70\end{subarray}} 
+ -0.66{\begin{subarray}{c}+0.43\\
+-0.57\end{subarray}} 
+-
+-
+ -2.9\pm 1.0 
+ -7.4{\begin{subarray}{c}+1.0\\
+-1.2\end{subarray}} 
+ <-3.8 
+ <-6.2 
+ <-6.0 
+-
+ -58{\begin{subarray}{c}+22\\
+-20\end{subarray}} 
+† Favoured interpretation.
+Figure 9: Corner plot showing the posterior probability distributions from the petitRADTRANS equilibrium chemistry retrievals on the R=400 transmission spectra from Tiberius (blue) and Eureka! (orange, from which the numbers are derived). The top right panel displays the best-fit models from each retrieval, offset by 500 ppm, with the reduced \chi^{2} of the fit indicated in the legend.
+Figure 10: Cornerplot showing the posteriors from the BeAR chemical equilibrium retrievals on the Tiberius (blue) and Eureka! (orange) reductions of HAT-P-30 b at R=400 . The top right insert shows the best-fit models for the Tiberius (blue) and Eureka! (orange) reductions. The Eureka! spectrum is offset by 1300 ppm for visualisation purposes. The legend in the bottom left indicates the reduced \chi^{2} values for each of the fits.
+Figure 11: Corner plot showing the posterior probability distributions from the petitRADTRANS free chemistry retrievals on the R=400 transmission spectra from Tiberius (blue) and Eureka! (orange, from which the numbers are derived). Abundances are given in units of \log mass fractions. The top right panel displays the best-fit models from each retrieval, offset by 500 ppm, with the reduced \chi^{2} of the fit indicated in the legend.
+Figure 12: Cornerplot showing the posteriors from the BeAR free-chemistry retrievals on the Tiberius (blue) and Eureka! (orange) reductions of HAT-P-30 b at R=400 . Abundances are given in units of \log vertical mixing ratios. The top right insert shows the best-fit models for the Tiberius (blue) and Eureka! (orange) reductions. The Eureka! spectrum is offset by 1300 ppm for visualisation purposes. The legend in the bottom left indicates the reduced \chi^{2} values for each of the fits.
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+ L
+ A
+ T
+ E
+ xml
+ .
+ Instructions for reporting errors
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+ Click the "Report Issue" (
+ ) button, located in the page header.
+ Tip: You can select the relevant text first, to include it in your report.
+ Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)

@@ -1,0 +1,4600 @@
+Draft version December 2, 2026
+Typeset using LATEX twocolumn style in AASTeX7.0.1
+
+Mitigating Charge Migration in JWST NIRISS Reveals That KELT-7 b is a Metal-enriched Ultra-hot
+Jupiter Orbiting a Young Metal-rich Star
+
+arXiv:2607.06708v2 [astro-ph.EP] 1 Dec 2026
+
+Stephen P. Schmidt ,1, ∗ Erin M. May ,2 Joshua D. Lothringer ,3 Patrick McCreery ,1
+Mei Ting Mak ,4, 5, † Myles Pope ,1 Harry Baskett ,5 Sagnick Mukherjee ,6, ‡ David K. Sing ,1, 7
+Katherine A. Bennett ,7 Arika Egan ,2 Guangwei Fu ,1 Daniel P. Thorngren ,8 Duncan A. Christie ,9, 5
+Carlos Gascón ,3 Le-Chris Wang ,10 Lakeisha M. Ramos Rosado ,1 Nathan J. Mayne ,5
+Natalie H. Allen ,1, ∗ Zafar Rustamkulov ,11 Mercedes López-Morales ,3 and Kevin C. Schlaufman 1
+1 William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+2 Johns Hopkins Applied Physics Laboratory, Laurel, MD 20723, USA
+3 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+4 Atmospheric, Oceanic, and Planetary Physics Department, University of Oxford, OX1 3PU, UK
+5 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+6 School of Earth and Space Exploration, Arizona State University, Tempe, AZ 85287, USA
+7 Morton K. Blaustein Department of Earth & Planetary Sciences, Johns Hopkins University, Baltimore, MD 21218, USA
+8 William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles Street, Baltimore, MD 21218,
+
+USA
+9 Max Planck Institute for Astronomy, Königstuhl 17, D-69117 Heidelberg, Germany
+10 Department of Astrophysical Sciences, Princeton University, 4 Ivy Lane, Princeton, NJ 08544, USA
+11 IPAC, California Institute of Technology, MC 100-22, 1200 East California Boulevard, Pasadena, CA 91125, USA
+
+(Received December 2, 2026)
+
+Submitted to AAS Journals
+ABSTRACT
+We present the first panchromatic JWST transmission spectrum of an ultra-hot Jupiter, combining
+NIRISS and NIRSpec observations to constrain KELT-7 b’s atmospheric properties. We show evidence
+for charge migration in our NIRISS observation between 1–1.5 µm, a wavelength range crucial to test
+for enhanced H− previously inferred from HST WFC3/IR G141 observations. We mitigate charge
+migration by fitting the ramp after extracting 1D stellar spectra at the group level. This “late-rampfit” method calculates KELT-7 b’s transmission spectrum between 1–1.5 µm to more closely match
+data less affected by the brighter-fatter effect at higher signal-to-noise. Using the transit-derived
+stellar mean density during stellar property inference reveals that KELT-7 is a 640 ± 100 Myr-old,
+[Fe/H] = 0.46 ± 0.02 star. Combined with NIRSpec and re-reduced WFC3/UVIS G280 data, our
+free retrieval analysis shows strong evidence for H2 O, CO2 , and TiO among high-temperature species,
+but not H− or clouds. Unaccounted-for systematics may therefore bias longer-wavelength WFC3/IR
+G141 transit depths shallower. Our free retrieval, two equilibrium retrievals, and self-consistent grid
+fit all prefer a high metallicity but find discrepant C/O ratios. Agglomerated together, we constrain
+a super-stellar M/H = 92+24
+−23 × Solar and C/O ≤ 0.9, suggesting enhanced metal accretion in the
+later stages of KELT-7 b’s formation. Our GCMs explain the observed lack of limb asymmetry with
+similar thermal structures between the two limbs, as well as superrotating jet-driven efficient horizontal
+mixing. The stark contrast between our panchromatic analysis and prior analyses on subsets of these
+data demonstrates the value of broad wavelength coverage for the comprehensive study of exoplanet
+atmospheres.
+Corresponding author: Stephen Schmidt
+sschmi42@jh.edu
+
+2
+
+Schmidt et al.
+
+Keywords: Exoplanets (498) — Exoplanet atmospheres (487) — Extrasolar gaseous giant planets (509)
+— Hot Jupiters (753) — Infrared astronomy (786) — Near infrared astronomy (1093) —
+Planetary Atmospheres (1244) — Exoplanet atmospheric composition (2021) — Transmission spectroscopy (2133) — Extrasolar gaseous planets (2172) — James Webb Space
+Telescope (2291)
+1. INTRODUCTION
+
+Ultra-hot Jupiters (UHJs), giant exoplanets with equilibrium temperatures Teq ≳ 2000 K, offer some of the
+clearest views of exoplanet atmospheric physics. At
+these temperatures cloud formation is limited to only
+a few species, making their hot day sides free of clouds
+(Parmentier et al. 2018; Kitzmann & Heng 2018). Meanwhile, the vaporization of refractory metals into metal
+oxides and hydrides enables a more complete view of the
+chemical makeup of giant exoplanets (Lothringer et al.
+2021, 2025) relative to the cloudier views of cooler hot
+Jupiters (Sing et al. 2016). Their closeness to their host
+stars also makes UHJ systems some of the best laboratories for the study of star–planet interactions, like tidal
+decay (e.g., Yee et al. 2020), mass loss (e.g., Haswell
+et al. 2012), anomalous heating (e.g., Thorngren & Fortney 2018; Schmidt et al. 2026), and magnetic interactions (e.g., Lanza et al. 2009, 2011). This makes UHJs
+the most valuable class of planets for assessing the connections between atmospheric composition, atmospheric
+dynamics, and planet formation.
+The James Webb Space Telescope (JWST) has revolutionized our view of UHJs through its unmatched
+precision and broad wavelength coverage, especially
+in conjunction with Hubble Space Telescope (HST)
+ultraviolet-visible light observations. Emission spectroscopy of UHJs with JWST has shown additional evidence for thermal inversions (e.g., Coulombe et al. 2023;
+Pelletier et al. 2026) that were predicted for highly irradiated planets (e.g., Hubeny et al. 2003; Fortney et al.
+2008) and previously discovered using HST eclipse data
+(Evans et al. 2017). Though TiO and VO, expected
+to be the main cause of thermal inversions, has been
+observed in UHJs through HST observations and highresolution ground-based spectroscopy (e.g., Sedaghati
+et al. 2017; Edwards et al. 2020; Fu et al. 2021; Prinoth
+et al. 2022; Pelletier et al. 2023), their presence has not
+yet been confirmed with JWST. The presence of other
+refractory species like SiO has been confirmed in UHJ
+atmospheres with JWST though, enabling calculation
+∗ NSF Graduate Research Fellow
+† Croucher Postdoctoral Fellow
+‡ 51 Pegasi b Postdoctoral Fellow
+
+of elemental ratios to assess formation scenarios (e.g.,
+Evans-Soma et al. 2025; Gapp et al. 2025; Lothringer
+et al. 2025). 3D atmospheric analyses of UHJs with
+JWST have also found evidence for weaker longitudinal temperature gradients (Challener et al. 2025) and
+inefficient heat redistribution (Splinter et al. 2025), in
+contrast with cloud cycling seen in cooler hot Jupiters
+(e.g., Fu et al. 2025; Mukherjee et al. 2026). Panchromatic case studies of UHJs have now been performed
+on secondary eclipse spectra (e.g., Kahle et al. 2026);
+however, to date no UHJ transmission spectrum study
+has incorporated more than 1 JWST instrument into its
+analysis, limiting the view of these planets’ atmospheres.
+KELT-7 b has recently joined the ensemble of UHJs
+observed by JWST and HST; however, discrepant findings have placed it strongly in tension with our understanding of typical UHJ atmospheres. The first published transmission spectroscopy of KELT-7 b was performed with HST’s WFC3 using its IR/G141 filter.
+With this data, Pluriel et al. (2020) inferred evidence
+for H2 O and a high abundance of H− in the planet’s
+atmosphere. Further HST observations of KELT-7 b at
+the shorter wavelengths offered by WFC3’s UVIS/G280
+filter suggested the presence of inhomogeneities on the
+surface of KELT-7 and confirmed the presence of H−
+seven orders of magnitude higher than predictions from
+equilibrium chemistry (Gascón et al. 2025). The first
+JWST observations of KELT-7 b, providing near- to
+mid-infrared wavelength coverage via its Near Infrared
+Spectrograph (NIRSpec; Ferruit et al. 2012; Birkmann
+et al. 2014)’s G395H mode, again showed weak features that were interpreted as evidence for either a
+low-metallicity atmosphere or a high cloud deck muting
+molecular features (Ahrer et al. 2025). The JWST NIRSpec/G395H results were difficult to reconcile with the
+amount of H− inferred from the HST WFC3 IR/G141
+data, resulting in an inconclusive story for the atmosphere of the planet.
+With its 0.85-2.85 µm wavelength coverage, JWST’s
+Near Infrared Imager and Slitless Spectrograph
+(NIRISS; Doyon et al. 2012, 2023) instrument bridges
+the gaps between these prior observations to offer a complete view of the molecular features in KELT-7 b’s ultraviolet to mid-infrared transmission spectrum. However,
+due to KELT-7’s bright apparent magnitude (mJ =
+
+KELT-7 b NIRISS
+7.739), the KELT-7 system is close to the NIRISS Substrip 96 detector’s brightness limit, resulting in additional systematic noise and broadening of the NIRISS
+point-spread function (PSF) due to accumulated charge.
+This effect, also known as the “brighter-fatter effect
+(BFE),” has been observed to occur in near-infrared
+Hawaii-XRG (HXRG) HgCdTe photodiode arrays used
+by JWST’s NIRISS, NIRSpec, and Near-infrared Camera (NIRCam) instruments (Plazas et al. 2018; Hirata
+& Choi 2020), as well as in mid-infrared detectors
+like JWST’s Mid-infrared Instrument (MIRI) (Argyriou
+et al. 2023). The net result is migration of charges from
+their observed locations, introducing nonlinearity that
+produces shallower transits in the brightest part of the
+detector. Maximizing the science output of these observations therefore requires this charge migration to be
+addressed during the reduction process.
+In this article we present a method to mitigate charge
+migration and unlock the full NIRISS transmission spectrum of KELT-7 b. We discuss this method in Section 2
+and describe the standard steps of our reduction process
+in Section 3; additionally, we reanalyze the HST WFC3
+UVIS/G280 observations in Section 4. To provide accurate inputs for our interpretation of the atmosphere
+of KELT-7 b, we perform an updated characterization
+of the host star KELT-7 using archival observations in
+Section 5. We then describe our retrieval analysis of
+the panchromatic transmission spectrum in Section 6
+and perform 3D climate modeling of KELT-7 b’s atmosphere in Section 7. We discuss our results in Section 8
+and summarize our findings in Section 9.
+2. MITIGATION OF CHARGE MIGRATION
+
+The NIRISS instrument’s full well capacity is roughly
+105,000 e− , i.e., 216 Analog-to-Digital Units (ADU) at a
+gain of 1.61 e− /ADU. However, several effects limit the
+ability of the instrument to accurately measure counts
+beyond certain thresholds below this limit. Some of its
+pixels experience A/D saturation, which can decrease
+the theoretical maximum for the affected pixels by up to
+20,000 e− . Nonlinearity effects also limit the maximum
+counts for a given pixel to be as low as 96,600 e− , and
+pedestal/bias subtraction further decreases the upper
+limit to 68,000-92,000 e− . The final limiting effect occurs when adjacent pixels report highly differing counts,
+where charges in the high-count pixel alter the detector’s electric field and cause additional photoelectrons
+to leak into neighboring pixels with lower charge. This
+effect is known as charge migration and is hypothesized
+to be responsible for the “brighter–fatter effect” that
+alters the PSF in near-infrared detectors like NIRISS
+(Hirata & Choi 2020). For the NIRISS detector, charge
+
+3
+
+migration has been observed from count rates starting
+at ∼23,300 e− , about 1/2 well-depth, though the actual
+limit has been seen to depend on the filter. While it
+sets a hard limit for NIRISS’s aperture masking interferometry mode due to the nature of those observations,
+charge migration is not prohibitive for SOSS observations of brighter targets, though it causes nonlinearity
+in the resulting data when handled naively by the jwst
+pipeline12 .
+When we initially investigated the observations, we
+noticed a nonlinearity in the wavelength range 1 µm ≲
+λ ≲ 1.5 µm. In the brightest regions of the detector
+(> 23, 000 e− ) we found clear evidence of the BFE,
+which we attribute to charge migration, as charges are
+seen to move from the brightest pixels to the nearby
+fainter pixels in the cross-dispersion direction. We illustrate this in Figure 1, where the count rate is seen to
+decrease in the brightest pixels and increase in the adjacent pixels above and below. Based on this evidence,
+we hypothesized that the additional nonlinearity in the
+ramp fit we observed when following the standard steps
+of the jwst pipeline could be caused by vertical (i.e.
+spacial—see Figure 1) charge migration.
+If a pixel is unable to record all of the photons it receives in the last group due to charge migration, then
+the photon measurements for that group in the brightest
+parts of the detector are lower than they are in reality.
+This results in a lower measured baseline flux of the
+star at these wavelengths. However, during a transit,
+the overall count rate is lower and therefore less affected
+by charge migration, impacting the out-of-transit flux
+more than the in-transit flux in a way that cannot simply be divided out. When the planet occults the star,
+the measured dip in brightness is relatively less than
+it would be had the entirety of the star’s baseline flux
+been captured, lowering the recorded transit depth at
+the affected wavelengths. With only three groups per
+integration, incorrect photon measurements for even a
+single group will significantly lower the measured transit depth in the brightest regions of the detector. It
+is therefore imperative to resolve the charge migration
+issue to successfully probe the full panchromatic transmission spectrum of KELT-7 b.
+If charge migration is indeed the cause of the nonlinearity, then collapsing the vertical axis, i.e. extracting
+the 1D stellar spectrum by summing the pixels within
+12 More
+
+information about the NIRISS detector’s performance is available at https://jwst-docs.stsci.edu/jwstnear-infrared-imager-and-slitless-spectrograph/nirissinstrumentation/niriss-detector-overview/niriss-detectorperformance#gsc.tab=0.
+
+4
+
+Schmidt et al.
+
+3
+
+X Pixel Column
+
+80
+
+2
+
+60
+
+1
+0
+
+40
+
+Relative Nonlinearity (%)
+
+4
+
+1
+2
+
+20
+
+3
+
+1000
+
+1200
+
+1400
+
+1600
+
+Y Pixel Column
+
+1800
+
+2000
+
+4
+
+Figure 1. Temporal average of the relative nonlinearity in our KELT-7 b NIRISS/SOSS observations after following the jwst
+pipeline up to and including the linearity step. Here we define the relative nonlinearity as the ratio between the differences
+between adjacent frames relative to 1, i.e., (f2 − f1 )/(f1 − f0 ) − 1 where 0 implies no nonlinearity. The color bar is cut off at ±4%
+to highlight the effect of charge migration. We also apply a PSF mask to the data, showing the cutoffs as dashed black lines.
+There are several traces within the wider NIRISS/SOSS trace where there is significant nonlinearity in the negative direction.
+Adjacent to these traces on both sides are other traces with significant nonlinearity in the positive direction. This is an effect we
+would expect to see if vertical (i.e. spacial) charge migration is affecting our data, meaning that correction during the reduction
+process is necessary to accurately measure the transit depth in the brightest region of the detector.
+
+the trace, prior to ramp fitting would allow the migrated
+charges to be counted as if they were in their “correct” locations. This would result in an accurate transit
+depth that is in agreement with the groups unaffected by
+charge migration. We therefore perform a modified version of the standard jwst data reduction pipeline that
+fits the ramp after summing each column of the detector to test this hypothesis. Here we assume that the
+extracted pixels’ nonlinearities are similar enough that
+extracting on the read pairs gives a sufficient approximation of a BFE correction. Combining pixels at the group
+level to mitigate charge migration has been performed
+previously on MIRI data (Deming et al. 2024); here, we
+apply a similar methodology to NIRISS observations.
+We call this modification the “late-ramp-fit” method,
+and execute the vertical charge migration test within the
+framework of two well-tested, open-source JWST spectrophotometric time series reduction pipelines: FIREFLy
+(Rustamkulov et al. 2022, 2023; Sing et al. 2024) and
+Eureka! (Bell et al. 2022).
+Upon reaching and completing the linearity step,
+both of our reductions diverge from the standard jwst
+pipeline reduction steps. We immediately perform the
+background subtraction, 1/f noise subtraction, and image cleaning steps for each individual group as if it were
+the finished output from Stage 1. With these grouplevel extracted 1D spectra, we calculate read pairs, or
+
+group differences13 , and perform a 1st -order numpy polyfit polynomial ramp fit with read pairs 1 and 2 (i.e., not
+including group 0 alone) and using the errors on each as
+weights, measuring the count rate in each pixel of the
+1D spectrum in e− /s. The polynomial fit ignores any
+correlation that may arise from sharing group 1, as well
+as any correlations between the groups due to photon
+noise; however, we expect that this effect is diminished
+when averaging over many pixels. This late-ramp-fit results in a single spectrophotometric time series that has
+corrected for spacial charge migration; at this stage, the
+data is in the same format and units as a traditional
+analysis.
+To illustrate the correction and precision offered by
+the late-ramp-fit method, we show the FIREFLy spectra
+for each read pair in comparison to the final transmission
+spectrum in Figure 2. Between 1–1.5 µm, the first two
+read pairs yield consistent transit depths less affected
+by the BFE whereas the final read pair is corrupted
+by nonlinearity. Conversely, at longer wavelengths the
+first two read pairs suffer from higher noise and large
+error bars, requiring all three groups in this wavelength
+range to maximize precision. Our late-ramp-fit method
+13 In other observational data reduction contexts, “reads” typi-
+
+cally refer to samples up the ramp or by frames rather than
+group differences.
+
+5
+
+KELT-7 b NIRISS
+
+0.0082
+0.0080
+0.0078
+0.0076
+
+Default Pipeline
+
+Late Ramp Fit
+
+0.0088
+0.0086
+0.0084
+0.0082
+0.0080
+0.0078
+0.0076
+0.0074
+6
+4
+2
+0
+-2
+6
+4
+2
+0
+-2
+6
+4
+2
+0
+-2
+
+1.00
+
+1.50
+
+Read 2 LRF Read 1 LRF Read 0 LRF
+
+Late Ramp Fit - Individual Read ( )
+
+Transit Depth (Rp / R )2
+
+Transit Depth (Rp / R )2
+
+0.0084
+
+1.25
+
+Charge Migration
+
+Classical Ramp Read 0
+Classical Ramp Read 1
+
+1.75
+
+2.00
+
+2.25
+
+2.50
+
+2.75
+
+Low Counts
+
+Classical Ramp Read 2
+Late Ramp Fit
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+2.50
+
+2.75
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+2.50
+
+2.75
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+2.50
+
+2.75
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+2.50
+
+2.75
+
+Wavelength ( m)
+
+Figure 2. Comparison between FIREFLy reductions of the individual read pairs of our KELT-7 b data and the resulting
+spectrum from our late-ramp-fit method. We plot in the top panel as light blue error bars the transmission spectrum using
+the default jwst pipeline. In addition to the larger error bars, there is a very small downward bias in transit depth when not
+accounting for the BFE. We plot in the second panel as colored error bars the default-pipeline transmission spectra for Read
+pair 0 (light green; group 0), Read pair 1 (dark green; groups 0 & 1), and Read pair 2 (dark blue; groups 1 & 2), as well as
+our late-ramp-fit spectrum (larger black markers with error bar caps; all three groups). We also highlight as the gray regions
+the charge migration-affected area (left) and the low-count area (right). We plot in the lower three panels the discrepancy
+between our late-ramp-fit spectrum and each read pair spectrum, with the marker face colors corresponding to the read pair in
+the upper panel. We show the 1-σ, 2-σ, and 3-σ ranges on these panels as colored bands of increasing transparency centered
+at zero, with the color corresponding to the read pair. Read pairs 0 and 1 exhibit deeper transit depths between 1–1.5 µm
+with large error bars at the longest wavelengths. We note that at certain wavelengths the late-ramp-fit spectrum is discrepant
+from the individual read pair spectra. This is most prevalent with Read pair 0, which we attribute to flux-dependent reset bias.
+On the other hand, Read pair 2 (which is most affected by charge migration) has a shallower transit depth between 1–1.5 µm
+often discrepant by more than 3σ, but smaller error bars at longer wavelengths. Our method of mitigating charge migration
+allows our resulting spectrum to maintain higher signal-to-noise than the individual read pair spectra at all wavelengths without
+compromising the unaffected groups’ transit depths at shorter wavelengths.
+
+6
+
+Schmidt et al.
+
+obviates this trade-off by producing a final spectrum
+that successfully captures both the accuracy of the unaffected early read pairs at short wavelengths and the high
+precision of the full integration at longer wavelengths.
+As the steps of the late-ramp-fit occur prior to light
+curve fitting, it is computationally inexpensive to perform given the benefit it provides for observations with
+few groups per integration. Furthermore, as we show in
+Appendix A, the presence of charge migration in other
+high signal-to-noise near- to mid-infrared instruments
+like NIRSpec suggests that our methodology will be applicable to affected data sets beyond NIRISS. We note,
+however, that the absolute accuracy of the late-ramp-fit
+cannot be determined from these data alone. In effect,
+our method brings the transmission spectrum in the affected wavelength region closer to the more-linear range
+of the NIRISS instrument’s HgCdTe pixels within read
+pair 1. We expect that this should improve its accuracy,
+but a test of this methodology on a transmission spectrum that is known to a high degree of certainty to be
+flat and featureless will be necessary to confirm it.
+3. JWST NIRISS REDUCTION
+
+We now apply our late-ramp-fit method among the
+other steps in the jwst pipeline to obtain the NIRISS
+transmission spectrum of KELT-7 b.
+3.1. Observations
+The KELT-7 system was observed by JWST’s NIRISS
+instrument using the Single Object Slitless Spectroscopy
+(SOSS; Albert et al. 2023) mode between 2025 February
+15 21:16:51 UTC and 2025 February 16 07:46:35 UTC
+as part of JWST GO Program 5924 (PI: D. Sing), totaling 9.84 hours. This observation used the GR700XD
+grism with the CLEAR filter, Substrip 96 subarray, and
+NISRAPID readout mode, observing a single transit of
+KELT-7 b across the wavelength range 0.85 µm–2.85
+µm. The entire exposure totaled 3045 integrations at
+three groups per integration, covering the full transit
+with pre- and post-transit baseline.
+3.2. FIREFLy
+Our FIREFLy reduction up to and including the linearity step in Stage 1 is similar to the reduction presented in Schmidt et al. (2025) in that we follow the default jwst pipeline and skip the jump step. We subtract
+the background by (1) scaling the flux jump caused by
+the reflection of zodiacal light off the pick-off mirror in
+the STScI NIRISS SOSS Substrip 96 background model
+to the flux jump present in the observed data and (2)
+adding a constant offset to match the flux level of the
+model SOSS background before and after the jump to
+
+the observed data. We perform this background subtraction in the relatively PSF-free lower left corner of
+the detector, with a box bounded by spectral pixels 5
+& 400 as well as spacial pixels 5 & 20. As we are performing the image cleaning and noise reduction steps
+for each group due to our late ramp fit, we perform a
+group-level 1/f subtraction only following the method
+presented in recent FIREFLy NIRISS reductions (e.g.,
+Liu et al. 2025; Schmidt et al. 2025; Wang et al. 2026).
+We clean bad pixels by flagging ones with sharp variance
+spikes of over 100σ using lacosmic (van Dokkum 2001).
+We then align frames and perform spectral box extractions for each group using a 31-pixel width aperture and
+an offset of 10 pixels from the pastasoss (Baines et al.
+2023a,b)-derived trace for Substrip 96 data14 . We select
+this aperture width as it minimizes the scatter in the
+white light curve. Using the late-ramp-fit method described in Section 2, we then perform the ramp fit and
+proceed to spectroscopic light curve fitting.
+Our FIREFLy white light curve fit, which we show in
+Figure 3, is based on a batman transit model (Kreidberg 2015) and utilizes the Markov Chain Monte Carlo
+(MCMC) algorithm provided by the emcee Python
+package (Foreman-Mackey et al. 2013), with 2000 iterations following a burn-in of 200 iterations. Starting
+with the raw spectrophotometric time series, we first
+trim the first and last ten pixel columns of our spectrum. We choose a systematics vector composed of a
+Bayesian Information Criterion-preferred linear term in
+time as well as a common-mode correction, which we
+obtain by applying an eight integration-wide Gaussian
+filter on the residual of a white light curve fit whose
+model’s systematics vector consists solely of the linear
+trend in time; this empirical filter choice captures the
+correlated noise signals well. We fit for the baseline
+flux, planet-to-star radius ratio Rp /R∗ , the scaled semimajor axis a/R∗ , the impact parameter b, the time of
+mid-transit T0 − 2460722, quadratic limb darkening coefficients u+ = u1 + u2 and u− = u1 − u2 , and the systematic vector terms. We report the orbital parameters
+for our white light curve fit in Table 1.
+For our spectroscopic light curve fit, we fix the orbital parameters to the fitted white light curve values
+and bin the data to R ∼ 200, totaling 238 spectroscopic
+bins. To minimize the additional scatter caused by fitting for limb darkening in this step, we perform a twostep process of (1) fitting for spectroscopic limb darkening coefficients, and (2) fixing them to an offset stellar
+atmosphere model. Using the quadratic u+ = u1 + u2
+14 This is a known issue with pastasoss.
+
+7
+
+KELT-7 b NIRISS
+
+pendent red noise, our common-mode correction shrinks
+these points’ error bars by roughly a factor of two. We
+additionally searched for limb asymmetries by repeating our light curve fitting procedure using the catwoman
+Python package (Espinoza & Jones 2021; Jones & Espinoza 2022), which we show in Figure 5, but we do not
+find any significant deviation from the spherical transmission spectrum.
+
+1.000
+
+Relative Flux
+
+0.998
+0.996
+0.994
+
+3.3. Eureka!
+
+Residual (ppm)
+
+0.992
+500
+0
+500
+
+0.50
+
+0.55
+0.60
+0.65
+0.70
+0.75
+Barycentric Julian Date (days) +2.460722e6
+
+Figure 3. FIREFLy white light curve of the NIRISS transit
+of KELT-7 b. In the upper panel, we plot as black points the
+individual integration-level measurements, and as the green
+line our median transit model after exploring the parameter
+space with emcee. This model includes a linear systematic
+trend in time and a common-mode correction to mitigate red
+noise in both the white light curve and transmission spectrum fit. In the lower panel, we plot the residuals between
+the data and the transit model.
+
+and u− = u1 − u2 parameterization, we calculate the
+χ2 between the spectroscopic theoretical and measured
+limb darkening coefficients with a constant offset for
+each parameter across several interpolated stellar atmosphere models using the ExoTiC-LD Python package
+(Grant & Wakeford 2024), assuming the stellar atmospheric metallicity, effective temperature, and surface
+gravity we present in Section 5, choosing the non-density
+cut parameters to avoid using parameters informed by
+this transit fit. We find that these fitted limb-darkening
+coefficients are best reproduced by the limb darkening
+coefficients from the MPS-ATLAS model set 1 grid of stellar atmosphere models (Kostogryz et al. 2022), setting
+the minimum µ value to 0.2 following Sing (2010) and
+with a wavelength-independent offset of 0.06031 for u+
+and −0.28518 for u− . We use these offset theoretical
+limb darkening coefficients in our spectroscopic light
+curve fits. We fit for the planet-to-star radius ratio
+Rp /R∗ , baseline flux, and systematic terms in each bin
+using the Levenberg-Marquardt algorithm provided by
+the lmfit Python package (Newville et al. 2024). We
+account for red noise in our spectrophotometric fit by
+inflating error bars in quadrature for wavelength bins
+where the residual RMS-bin size trend is above log linear (Pont et al. 2006; Winn et al. 2008). As the shortwavelength data is most affected by non-wavelength de-
+
+We also use the Eureka! pipeline to perform a reduction of the NIRISS/SOSS observations using the lateramp-fit methodology. The first two stages of Eureka!
+serve as a wrapper for the standard jwst pipeline, with
+options for additional data cleaning at the group level.
+In this reduction, in Stage 1 we extract read pairs rather
+than fitting for the ramp as is standard. To do this,
+we mask all but the two groups being considered (on
+one group, for the first group/read pair, turning the
+suppress one group flag to False so that the single
+group is not ignored). We otherwise follow the standard
+Stage 1 and Stage 2 JWST pipeline reduction steps.
+Eureka! Stage 3 performs 1D time series spectral
+extraction using the Horne (1986) optimal spectral extraction method. Prior to extracting the spectrum we
+perform a double-iteration outlier identification in the
+background region along the time axis with an outlier
+threshold of 5σ. We then perform a column-by-column
+background removal in a region 20 pixels away from the
+center of the trace using an outlier threshold of 25 σ and
+a flat (i.e 0th order) background level. We set the spectral aperture to a half width of 18 pixels, not including
+the central pixel, for a total of 37 pixels. We create a median optimal profile using a 5-σ outlier threshold. During spectral extraction we apply a 7-σ outlier threshold
+when comparing to the median frame. We determined
+all outlier thresholds and aperture sizes to optimize the
+noise level of the white light curve.
+In Stage 4 of the Eureka! pipeline, we bin the 1D time
+series spectra spectrally into light curves from 0.9 to 2.8
+µm. Here we use the same binning scheme as FIREFLy
+in addition to a single white light curve spanning the full
+range. We calculate limb darkening parameters in this
+stage using the MPS-ATLAS model set 2 (Kostogryz et al.
+2023) stellar atmosphere grid, assuming [M/H] = 0.0,
+Tef f = 6767 K, and log(g) = 4.1 (cgs) (Stassun et al.
+2019). Stage 5 of the Eureka! pipeline performs light
+curve fitting. We use batman for the astrophysical signal
+with quadratic limb darkening and a linear polynomial
+in time. For the white light curve fit, we fix the limb
+darkening to the previously calculated values and fit for
+a linear polynomial in time, center of transit time T0 ,
+
+Transit Depth (Rp / R )2
+
+8
+
+Schmidt et al.
+
+0.0084
+0.0082
+0.0080
+0.0078
+0.0076
+
+Residual ( )
+
+0.0074
+5
+
+FIREFLy
+
+Eureka!
+
+0
+5
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+Figure 4. The reduced NIRISS transmission spectrum of KELT-7 b at R ∼ 200 resolution. In the top panel we plot as green
+points the FIREFLy reduction and as blue points the Eureka! reduction. Both reductions perform spectral extractions for each
+group prior to fitting the ramp, a technique to mitigate vertical charge migration-caused nonlinearity we call the “late-ramp-fit”
+method. The error bars for the FIREFLy reduction are slightly larger than the error bars for the Eureka! reduction as FIREFLy
+inflates error bars to account for correlated noise. We apply a 44 ppm offset to the Eureka! reduction to account for our
+application of a common-mode correction in our FIREFLy reduction. In the lower panel we show the residual between the
+reductions. We also plot as gray regions with increasing transparency the 1-σ, 2-σ, and 3-σ ranges. Our reductions show
+point-by-point agreement across NIRISS/SOSS Order 1’s wavelength range, demonstrating that our late-ramp-fit methodology
+yields consistent results despite differing reduction choices between the two independent pipelines.
+
+Transit Depth (Rp / R )2
+
+0.010
+0.009
+
+Evening Limb
+Morning Limb
+
+0.008
+0.007
+0.006
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+Figure 5. Limb-resolved catwoman reduction of KELT-7 b’s NIRISS transmission spectrum. We plot as the purple error bars
+the evening terminator’s transmission spectrum and as the orange error bars the morning terminator’s transmission spectrum.
+The morning and evening limb transit depths are strongly anti-correlated and are consistent with each other across almost all
+of NIRISS SOSS’s wavelength range, indicating that KELT-7 b’s atmosphere does not exhibit limb asymmetry.
+
+KELT-7 b NIRISS
+Table 1. NIRISS White Light Curve Orbital Parameters
+Model Setting
+
+FIREFLy
+
+Eureka!
+
+T0 - 2460722
+a/R∗
+b
+i
+(Rp /R∗ )2
+
+0.650199 ± 0.000003
+5.586 ± 0.002
+0.594 ± 0.001
+83.90 ± 0.01
+0.007981 ± 0.000003
+
+0.650168 ± 0.000017
+5.545 ± 0.012
+0.604 ± 0.004
+83.75 ± 0.04
+0.007965 ± 0.000006
+
+Note—T0 is the time of transit in BJD, a/R∗ is the unitless
+scaled semimajor axis, b is the unitless impact parameter, i
+is the inclination in degrees, and (Rp /R∗ )2 is the squared
+planet-to-star radius ratio. As FIREFLy and Eureka! use
+different parameters to describe the inclination (impact
+parameter for FIREFLy and inclination for Eureka!), we also
+calculate and report the unfit-for parameter for each
+pipeline.
+
+scaled semimajor axis a/Rs , inclination i, and transit
+depth Rp /R∗ while holding the orbital period constant
+to the literature value of 2.73477 days (Stassun et al.
+2017). We report the best-fit values for this fit in Table 1. For the spectroscopic light curves we again fix
+the limb darkening to the previously calculated values
+and hold the orbital parameters constant at the values
+determined from the white light curve, fitting only for
+the transit depth and linear polynomial in time. We use
+emcee to perform these fits with 250 walkers, 500 burnin steps, and 2000 steps in the chain. We attribute the
+different fit orbital parameters in our Eureka! reduction
+compared to FIREFLy to our limb darkening choice; nevertheless, our spectra are in excellent agreement, with
+the vast majority of points consistent to within 1-σ.
+We show our resulting transmission spectra in Figure
+4, and they are available for download in this article’s
+Zenodo repository.
+4. HST UVIS RE-REDUCTION
+
+Inclusion of HST WFC3/UVIS G280 data in our
+free retrievals would help constrain inhomogeneities on
+KELT-7’s surface as well as the presence of aerosols or
+refractory species like TiO and VO in KELT-7 b’s atmosphere. However, the high resolution of the HST
+WFC3/UVIS G280 spectrum presented in Gascón et al.
+(2025) tends to lead to overfitting of stellar contamination in our free retrievals. To mitigate this, we rereduce these observations using a modified version of
+the FIREFLy pipeline that has been used in recent UVIS
+G280 analyses (e.g., Bennett et al. 2025). Starting with
+the raw .flt files from MAST, we perform a background
+subtraction using the most up-to-date background data
+
+9
+
+from STScI. We then perform cosmic ray removal using
+lacosmic. We calculate the wavelength solution and
+trace position based on the UVIS G280 calibration presented in Pirzkal (2020). We measure X-Y shifts by calculating the peak of the cross-correlation between each
+frame and the first frame in the series. We then extract
+spectra for both the +1 and -1 orders by selecting a box
+corresponding to the minimum and maximum X and Y
+bounds of the trace. For order +1, we add an additional
+10 pixels above and below this box to capture the full
+trace; for order -1, we instead add 7 pixels above and
+below due to its different shape. Finally, we sum each
+column to obtain the transmission spectrum.
+Following a similar base transit model as our JWST
+reduction, we fit the light curves for each order using
+emcee, fixing the orbital parameters to the values we
+obtained from our NIRISS reduction. After including
+the detrending vectors from the observation’s .jit files,
+we choose a systematics vector for each order based
+on the Akaike Information Criterion (AIC). For order
++1 this includes V2 dom, V2 roll, V3 roll, RA, Dec,
+LimbAng, Lat, X-shifts, Y-shifts, and a linear trend in
+time. For order -1 this includes V3 dom, V2 roll, RA,
+Dec, LimbAng, Lat, Long, lin orb, X-shifts, and a linear term in time15 . In our spectroscopic fits we first bin
+the data to R ≈ 10. We then use the same limb darkening prescription as NIRISS, including the parameterization, stellar atmosphere model used, and wavelengthindependent offsets for each limb darkening parameter.
+Constant offsets between calculated limb darkening coefficients and theoretical limb darkening coefficients have
+been shown to improve pipeline scatter for transmission
+spectrum observations (e.g., Rustamkulov et al. 2023;
+Sing et al. 2024). They have also been shown to be a
+good approximation for the true stellar limb darkening
+coefficients among the population of transiting giant exoplanets (Sing et al. 2026), hence our extrapolation here.
+We fit each bin using lmfit, fixing the systematics vector to the white light curve values. We then average
+the +1 and -1 orders to obtain the final transmission
+spectrum.
+We show the results of this reduction in Figure 6.
+Our reduction is at lower resolution than the spectrum
+presented in Gascón et al. (2025), though their shapes
+are consistent with one another without the need for a
+wavelength-independent shift in transit depth. We proceed to use this HST transmission spectrum in our free
+retrieval analysis.
+15 More details about these systematic vectors are available in
+
+Sing et al. (2019).
+
+10
+
+Schmidt et al.
+
+Transit Depth (Rp / R )2
+
+0.0090
+0.0085
+0.0080
+0.0075
+0.0070
+0.0065
+0.00600.2
+
+0.3
+
+0.4
+
+0.5
+
+Wavelength ( m)
+
+lluvia (Gascón et al. 2025)
+lluvia (Binned)
+FIREFLy R 10 (This work)
+0.6
+0.7
+0.8
+
+Figure 6. Comparison between our re-reduced HST WFC3/UVIS G280 transmission spectrum and archival higher-resolution
+data. Our reduction, which we plot as the green points, was performed using a modified version of the FIREFLy pipeline.
+For comparison, we plot as gray points the lluvia combined-order transmission spectrum from Gascón et al. (2025) at the
+original resolution (small points, transparent) and binned to FIREFLy’s resolution (large points, opaque). We prefer to use lower
+resolution HST UVIS data in our POSEIDON retrievals to avoid overfitting stellar contamination. The consistency between the
+archival data and our reduction demonstrates the fidelity of the FIREFLy pipeline for HST WFC3/UVIS G280 observations.
+5. STELLAR CHARACTERIZATION
+
+In order to accurately infer the atmospheric and fundamental properties of KELT-7 b, we also require precise and accurate stellar properties. The precise parallax measurements presented in Gaia Data Release (DR)
+3 significantly improve the precision of stellar parameters inferred by fitting multi-wavelength photometry
+and astrometry to theoretical stellar evolution models; however, to date no detailed characterization of the
+host star KELT-7 has been presented in the literature
+since the release of Gaia DR2 or DR3. We therefore
+use the Starlord Python package16 with archival stellar photometric data, Gaia DR3 astrometry, and threedimensional local extinction and reddening maps to infer
+accurate and precise fundamental and photospheric stellar parameters of KELT-7. Starlord performs simultaneous Bayesian fits of the Modules for Experiments
+in Stellar Evolution (MESA; Paxton et al. 2011, 2013,
+2018, 2019; Jermyn et al. 2023) Isochrones & Stellar
+Tracks (MIST; Dotter 2016; Choi et al. 2016) isochrone
+grid to a curated collection of data for the star using an
+MCMC simulation. This methodology, with heritage in
+our previous use of the isochrones Python package to
+perform these fits (Morton 2015), has been extensively
+used in the literature (e.g., Hamer & Schlaufman 2022;
+Schmidt et al. 2023, 2026, McCreery et al. in preparation) and has become the state-of-the-art when inferring
+16 www.github.com/dpthorngren/starlord
+
+stellar parameters. We use the derived stellar mass and
+radius of KELT-7 to then update the planet properties
+of KELT-7 b that we use in our retrieval analysis.
+The precise photometry from the JWST transit light
+curve of KELT-7 b enables our use of the stellar mean
+density as an additional constraint on KELT-7’s fundamental properties. From Kepler’s third law, it is possible
+to directly relate the stellar mean density to the scaled
+semimajor axis a/R∗ , allowing a model-independent
+constraint on the host star’s structure (Sozzetti et al.
+2007). This has been demonstrated for other transiting systems observed by JWST as a means of obtaining
+highly precise stellar properties (e.g., Sing et al. 2024,
+Rustamkulov et al., under review). We first select the
+a/R∗ and uncertainty from our Eureka! reduction, the
+Eureka! NRS1 & NRS2 joint fit a/R∗ from Ahrer et al.
+(2025), and the TESS-derived a/R∗ from Patel & Espinoza (2022). We use Eureka! in both JWST cases
+to limit pipeline-dependent systematics. We calculate
+the variance-weighted mean a/R∗ , adding in quadrature to each uncertainty the standard deviation of these
+measurements as a constant systematic uncertainty. We
+then compute the stellar mean density following Seager
+& Mallén-Ornelas (2003) (note a dropped factor of 3/4π
+prior to Equation 19):
+3π
+ρ∗,transit =
+GP 2
+
+
+
+a
+R∗
+
+3
+.
+
+(1)
+
+With this, we infer a stellar mean density ρ∗,transit =
+0.433±0.005 g cm−3 . This transit-inferred mean density,
+
+11
+
+KELT-7 b NIRISS
+in conjunction with broad-band photometry, enables the
+precise calculation of KELT-7’s mass, age, and metallicity.
+We fit the MIST grid to the following data:
+1. Galaxy Evolution Explorer (GALEX; Martin et al.
+2005) near-ultraviolet (NUV) photometry from
+the GUVcat AIS (Bianchi et al. 2017) including in
+quadrature a zero-point uncertainty of 0.02 mag;
+2. Tycho-2 BT and VT photometry including in
+quadrature their zero-point uncertainties (0.078,
+0.058) mag (Høg et al. 2000; Maı́z-Apellániz 2005);
+3. Gaia EDR3 G photometry including in quadrature its zero-point uncertainty (Gaia Collaboration et al. 2016, 2021; Fabricius et al. 2021; Riello
+et al. 2021; Rowell et al. 2021; Torra et al. 2021);
+4. Two-micron All-sky Survey (2MASS) JHKs photometry including their zero-point uncertainties
+(Skrutskie et al. 2006);
+5. Wide-field Infrared Survey Explorer (WISE) Allsky (Wright et al. 2010) W 1 and W 2 photometry in quadrature their zero-point uncertainties
+(0.032,0.037) mag17 .
+6. We also fit to a zero point-corrected Gaia EDR3
+parallax (Gaia Collaboration et al. 2021; Fabricius
+et al. 2021; Lindegren et al. 2021a,b; Rowell et al.
+2021; Torra et al. 2021),
+7. An estimated extinction value based on the 3D local extinction maps using the G-Tomo Python module (Lallement et al. 2022; Vergely et al. 2022), and
+
+proportional to volume between the Bailer-Jones et al.
+(2021) geometric distance minus/plus five times its uncertainty.
+We report the output of our Starlord Bayesian inference in Table 2. Both the mean density and GALEX
+ultraviolet photometry (Which strongly constrains the
+metallicity of the star; Nataf et al. 2024) independently
+move the stellar posterior in the direction of a younger,
+more massive, and metal-rich star. This results in a star
+more metal-enriched and younger than a less comprehensive inference, such as the first analysis of KELT-7
+presented by Bieryla et al. (2015), would suggest. As
+they performed their analysis prior to the first Gaia
+data release, Bieryla et al. (2015) were unable to incorporate photometric measurements into their fit as they
+lacked a precise parallax measurement. As a result, they
+were restricted to inferring the atmospheric metallicity
+of KELT-7 via its (rotationally-broadened) TRES spectrum. Our fit, on the other hand, incorporates KELT-7’s
+photometry, precise Gaia astrometry, and stellar density,
+and is not affected by rotational broadening. This explains the discrepancy between our inferred metallicity
+and the metallicity found by Bieryla et al. (2015).
+Using the Doppler semiamplitude reported by Bieryla
+et al. (2015) and NIRISS white light curve planet-tostar radius ratio with our updated stellar mass and radius, we follow the procedure of Schmidt et al. (2023)
+to calculate an updated mass and radius for KELT-7 b,
+which we report in Table 2. We also calculate an updated planetary surface gravity, log g = 3.15 ± 0.07, and
+zero-albedo equilibrium temperature, Teq = 2025 K. Using these updated stellar and planetary properties, we
+proceed to perform a retrieval analysis on KELT-7 b’s
+panchromatic transmission spectrum.
+
+8. Our transit-informed stellar mean density.
+6. RETRIEVAL ANALYSIS
+
+We use the data quality flags described in Hamer &
+Schlaufman (2022). We do not include the absolutelycalibrated JWST stellar spectrum in this analysis as it
+does not significantly improve our result.
+For our priors, we use a Chabrier (2003) log-normal
+mass prior for M∗ < 1 M⊙ joined to a Salpeter
+(1955) power-law prior for M∗ ≥ 1 M⊙ , a metallicity
+prior based on the Geneva-Copenhagen Survey (GCS;
+Casagrande et al. 2011), a log-uniform age prior between
+100 Myr and the age of the universe 13.721 Gyr, a uniform extinction prior in the interval between the value
+inferred by 3D local extinction and reddening maps minus/plus five times its uncertainty, and a distance prior
+17 https://wise2.ipac.caltech.edu/docs/release/allsky/expsup/
+
+sec4 4h.html#PhotometricZP
+
+We conduct a retrieval analysis on the combination
+of the JWST NIRISS transmission spectrum calculated
+in Section 3, the JWST NIRSpec/G395H transmission
+spectrum presented in Ahrer et al. (2025), and the HST
+WFC3/UVIS G280 transmission spectrum re-reduced in
+Section 4. While our free retrieval considers all of HST
+WFC3 UVIS/G280, JWST NIRISS/SOSS, and JWST
+NIRSpec/G395H, each of our equilibrium chemistry
+models only consider NIRISS and NIRSpec data. As the
+wavelength range of the HST WFC3/IR G141 transmission spectrum presented in Pluriel et al. (2020) overlaps
+in its wavelength range with our NIRISS transmission
+spectrum, we do not include it in our retrieval analyses.
+We perform our retrieval analysis using two open-source
+retrieval codes, POSEIDON and petitRADTRANS, and we
+summarize the configuration for each in Table 7 in Ap-
+
+12
+
+Schmidt et al.
+0.4
+0.8
+1.2
+1.6
+2.0
+2.4
+1.4
+1.58
+1.52
+1.66
+1.60
+1.64
+1.78
+2
+
+Planet Mass (MJup) Planet Radius (RJup)
+M = 1.64+0.01
+0.02
+
+3.0
+2.4
+1.8
+1.2
+0.6
+0.0
+
+Mp = 1.33+0.18
+0.18
+
+[Fe/H] = 0.46+0.02
+0.02
+
+0.45
+0.30
+0.15
+0.00
+0.15
+1.95
+1.90
+1.85
+1.80
+1.75
+1.70
+6880
+6800
+6720
+6640
+6560
+6480
+4.20
+4.16
+4.12
+4.08
+4.04
+4.00
+3.96
+
+Rp = 1.52+0.01
+0.01
+
+R = 1.75+0.01
+0.01
+
+Teff = 6772.05+29.21
+56.11
+
+log g = 4.17+0.00
+0.00
+
+1.2
+1.38
+1.46
+1.54
+1.62
+1.60
+1.78
+6
+0.0
+0.6
+1.2
+1.8
+2.4
+3.0
+0.1
+5
+0.0
+0
+0.1
+5
+0.3
+0
+0.4
+5
+1.7
+0
+1.7
+5
+1.8
+0
+1.8
+5
+1.9
+0
+1.9
+5
+648
+6560
+6640
+6720
+6800
+6880
+3.90
+4.06
+4.00
+4.04
+4.18
+4.12
+4.26
+0
+
+Surface Gravity (cgs) Temperature (K)
+
+Radius (R )
+
+Metallicity (Dex)
+
+Age (Gyr)
+
+t = 0.64+0.09
+0.08
+
+Planet Radius (RJup) Planet Mass (MJup)
+
+Mass (M )
+
+2.4
+2.0
+1.6
+1.2
+0.8
+0.4
+
+Mass (M )
+
+Age (Gyr)
+
+Metallicity (Dex)
+
+Radius (R )
+
+Temperature (K) Surface Gravity (cgs)
+
+Figure 7. Corner plot showing the posterior distribution of KELT-7’s fundamental stellar parameters (blue) and subsequent
+inference of KELT-7 b’s mass and radius (green).
+
+pendix B. In addition, we perform a grid fit using the
+PICASO planetary atmosphere modeling code to contextualize these results against a physically self-consistent
+equilibrium chemistry model; we summarize its configuration in Table 3.
+6.1. POSEIDON
+We use the POSEIDON Python package (MacDonald &
+Madhusudhan 2017; MacDonald 2023) to perform both
+free chemistry and equilibrium chemistry atmosphere
+retrievals on KELT-7 b’s transmission spectrum. Our
+atmosphere model assumes background gas consisting
+of H2 and He at Solar He/H2 = 0.17 (Asplund et al.
+2009). We construct atmospheres with 150 layers uniformly spaced in log pressure, ranging from 10−7 -102
+
+bar, under hydrostatic equilibrium. We solve for hydrostatic equilibrium with the assumption that that the
+atmosphere has a pressure of 10−3 bar at the reference
+radius. We freely retrieve the six T (P ) profile parameters following the prescription of Madhusudhan & Seager
+(2009). Our equilibrium chemistry atmosphere model
+considers the following trace species: H2 O, CH4 , CO2 ,
+CO, HCN, SO2 , H2 S, OCS, TiO, VO, and SiO; our free
+chemistry model also includes H− bound-free absorption and additional high-temperature species AlO, SH,
+and FeH18 . We retrieve the log volume mixing ratios
+18 We do not include these in the equilibrium chemistry POSEIDON
+
+retrieval as its FASTCHEM grid does not include them.
+
+13
+
+KELT-7 b NIRISS
+Table 2. KELT-7 System Properties
+Parameter
+M∗
+t∗
+[Fe/H]
+R∗
+Teff
+log g∗
+Mp
+Rp
+log gp
+Teq
+
+Description
+
+No Density Cut/GALEX
+
+Stellar Properties
+Mass (M⊙ )
+1.43+0.09
+−0.06
+Age (Gyr)
+1.97+0.37
+−0.51
+Photospheric Metallicity (dex)
+0.07+0.21
+−0.18
+Radius (R⊙ )
+1.79+0.02
+−0.02
+Effective Temperature (K)
+6630+60
+−50
+Surface Gravity (cgs)
+4.09+0.03
+−0.03
+Planet Properties
+Mass (MJup )
+1.22+0.18
+−0.17
+Radius (RJup )
+1.56+0.02
+−0.02
+Surface Gravity (cgs)
+3.09+0.06
+−0.06
+Zero-albedo Equilibrium Temperature (K)
+1984
+
+(VMRs) for each of the trace species in our model for our
+free chemistry retrievals. For our equilibrium chemistry
+retrievals, we instead retrieve the atmospheric metallicity and C/O ratio as calculated from the POSEIDON
+package’s FASTCHEM grid (Kitzmann & Stock 2018). For
+clouds and aerosols, we use the “slab” Mie scattering
+prescription presented in Mullens et al. (2024), where we
+vary the log volume mixing ratio of corundum Al2 O3 ,
+the only aerosol that may be condensed at the temperature of KELT-7 b’s atmosphere (Sing et al. 2013;
+Wakeford & Sing 2015), the particle size, the cloud top
+pressure of the cloud slab, and the pressure range of the
+cloud slab. We use the opacity data for the combination of amorphous alumina and γ crystalline corundum
+(i.e., the Al2O3 KH species in POSEIDON; Kitzmann &
+Heng 2018; Begemann et al. 1997; Koike et al. 1995)
+to allow more of our re-reduced WFC3/UVIS spectrum
+to be used than with pure crystalline corundum19 . As
+our free retrieval covers shorter wavelengths than our
+equilibrium retrieval, we marginalize over possible stellar contamination from unocculted starspots or faculae
+by interpolating PHOENIX stellar atmosphere models
+(Husser et al. 2013) using the PyMSG package (Townsend
+& Lopez 2023) and the three-parameter stellar contamination prescription from Rathcke et al. (2021). We allow for three free offsets, one between the NIRISS/SOSS
+and NIRSpec/G395H NRS1 data, another between the
+NIRISS/SOSS and NIRSpec/G395H NRS2 data, and
+a third between the NIRISS/SOSS and WFC3/UVIS
+19 At the wavelengths we are considering,
+
+the difference in resulting transmission spectra between it and pure γ crystalline
+corundum is negligible.
+
+With Density Cut/GALEX
+1.64+0.02
+−0.02
+0.64+0.10
+−0.09
+0.46+0.02
+−0.02
+1.75+0.01
+−0.01
+6770+30
+−60
+4.17+0.01
+−0.01
+1.33+0.18
+−0.18
+1.52+0.01
+−0.01
+3.15+0.07
+−0.07
+2025
+
+G280 data (when it is being considered). In total,
+our equilibrium chemistry model has 15 free parameters: the reference radius, 6 T (P ) profile parameters, 4
+aerosol parameters, 2 equilibrium chemistry parameters,
+and offsets between NIRISS/SOSS and the two detectors of NIRSpec/G395H. Our free chemistry model also
+includes 3 stellar contamination parameters, an offset
+between NIRISS/SOSS and HST WFC3/UVIS, and replaces the metallicity and C/O ratio with VMRs for 15
+trace species, totaling 32 free parameters.
+We calculate model spectra in our POSEIDON retrievals
+by solving the equation of radiative transfer in a cylindrical coordinate system for 100 incident stellar rays
+that are attenuated according to the atmospheric opacity along line-of-sight. We pre-compute our opacities
+at R = 20, 000 across a grid of temperatures and pressures using the Cthulhu Python package (Agrawal &
+MacDonald 2024; MacDonald & Agrawal 2024). We list
+our molecular species’ opacity sources in Appendix B.
+We also include continuum collision-induced absorption
+from H2 -H2 and H2 -He pairs Karman et al. (2019) and
+Rayleigh scattering for all gases (MacDonald & Lewis
+2022). In our free retrievals we include H− bound-free
+absorption using the line list from John (1988).
+In addition to our reference free chemistry model, we
+perform four nested retrievals: one without stellar contamination, one without the high-temperature species
+TiO, VO, SiO, AlO, SH, and FeH, and one each without
+individual species H2 O and CO2 to calculate Bayes factors and assess the statistical significance of these components of our model. We group the high-temperature
+species into one set of nested retrievals to facilitate a
+more direct comparison with Ahrer et al. (2025)’s test.
+We calculate model transmission spectra using opacity
+
+14
+
+Schmidt et al.
+
+sampling on a wavelength grid from 0.2–5.3 µm (or 0.75–
+5.3 µm for our equilibrium retrieval), and we perform
+nested sampling via the MultiNest algorithm using the
+PyMultiNest (Feroz & Hobson 2008; Feroz et al. 2009a,
+2019) Python package. This MultiNest run uses 1000
+live points to constrain the parameter space for each of
+our retrievals.
+6.2. Free Retrieval Results
+We show the results of our POSEIDON panchromatic
+free chemistry retrieval in Figure 8. Our retrieval exhibits decisive evidence (according to Thorngren et al.
+2026) for the presence of both stellar contamination
+(log10 Bcontam = 8.96) and the combination of the hightemperature species TiO, VO, AlO, SiO, SH, and FeH
+(log10 Bhi-temp = 9.76). Our retrieval prefers a stellar
+contamination fraction fhet = 0.25+0.08
+−0.07 , with a heterogeneity temperature Thet = 6890+40
+−30 and photosphere
+temperature Tphot = 6700+30
+;
+this
+is driven almost en−40
+tirely by the lower transit depths of the bluest HST
+WFC3/UVIS G280 data points and is likely to be at
+least in part unphysical, perhaps caused by detector
+edge effects or another systematic. In particular, we
+constrain a VMR for TiO of log XTiO = −5.06+0.21
+−0.24 ;
+its presence would cause a thermal inversion in KELT7 b’s atmosphere and motivates our inclusion of it in
+our PICASO self-consistent atmosphere models. We also
+confirm detections of H2 O and CO2 with Bayes factors
+log10 BH2 O = 23.05 and log10 BCO2 = 1.82, indicating decisive evidence for H2 O and strong evidence for
+CO2 in KELT-7 b’s atmosphere at VMRs log XH2 O =
++0.31
+−1.17+0.12
+−0.16 and log XCO2 = −3.35−0.38 . On the other
+hand, our POSEIDON free retrieval does not detect the
+presence of CO in KELT-7 b’s atmosphere as it prefers
+to fit OCS over CO at around 5 µm. This is implausible under the assumptions of equilibrium chemistry;
+without a CO detection, the C/O ratio cannot be well
+constrained in a free retrieval framework. We also do not
+detect H− opacity, in contrast with the previous studies that utilized HST WFC3/IR G141 data, or Al2 O3
+aerosols in KELT-7 b’s atmosphere.
+6.3. petitRADTRANS
+We perform an independent atmospheric retrieval
+analysis with petitRADTRANS (Mollière et al. 2019;
+Nasedkin et al. 2024) to contextualize our POSEIDON
+equilibrium chemistry results with the NIRSpec analysis presented in Ahrer et al. (2025).
+Because
+petitRADTRANS does not have a built-in treatment of
+stellar contamination, we also restrict our retrievals
+to the near-infrared JWST NIRISS/SOSS and NIRSpec/G395H data. We perform an equilibrium chem-
+
+istry retrieval with NIRSpec alone as a direct comparison to Ahrer et al. (2025) as well as an equilibrium
+chemistry retrieval with both the NIRISS and NIRSpec
+data. We closely match the setup of the retrievals in
+Ahrer et al. (2025), modeling an 80-layer atmosphere
+with a pressure range between 103 and 10−6 bar. We assume a 3-parameter Guillot (2010) T (P ) profile parameterization with an intrinsic temperature Tint = 500 K,
+an atmosphere in chemical equilibrium, and an opaque
+gray cloud deck. We match the base species included
+in Ahrer et al. (2025) and list our opacity sources in
+Appendix B. We also tested the use of HITEMP as
+our source for the H2 O line list, which we discuss in
+Appendix C. We included two data offsets: one between NIRISS/SOSS and NIRSpec/G395H NRS1 and
+another between NIRISS/SOSS and NIRSpec/G395H
+NRS2. We enumerate the full prior constraints and retrieval settings in Table 7 in Appendix B. As shown in
+Appendix C, we reproduce the results of Ahrer et al.
+(2025) with an identical retrieval setup, confirming that
+any differences in the petitRADTRANS retrievals when
+including the NIRISS/SOSS data stem from the additional information it provides rather than differences in
+the setup itself.
+6.4. PICASO
+In addition to our POSEIDON and petitRADTRANS equilibrium chemistry retrievals with a free T (P ) profile, we
+use the PICASO Python package (Batalha et al. 2019;
+Mukherjee et al. 2023; Mang et al. 2026), an opensource20 exoplanet atmosphere model suite adapted
+from prior planetary thermal structure and atmosphere
+codes (McKay et al. 1989; Marley & McKay 1999; Fortney et al. 2005; Cahoy et al. 2010), to perform a Bayesian
+grid fitting analysis of the NIRISS and NIRSpec transmission spectrum of KELT-7 b. We generate 100-layer
+one-dimensional climate models following the procedure
+presented in Mukherjee et al. (2023), producing homogeneous, physically self-consistent model atmospheres in
+radiative-convective equilibrium. Our models incorporate the Sonora grid of equilibrium chemistry models
+presented in Marley et al. (2021)21 . We list our opacity
+sources in Appendix B.
+For our grid of models, we vary four parameters: the
+intrinsic temperature Tint , the atmospheric metallicity
+[M/H], the C/O ratio, and the day side-to-night side
+heat redistribution factor frfacv (Mukherjee et al. 2023,
+Equation 20). We select three values of Tint : 500 K, 550
+K, and 600 K, to explore plausible values for KELT-7 b
+20 https://github.com/natashabatalha/picaso
+21 https://zenodo.org/records/5063476; (Marley et al. 2021).
+
+15
+
+KELT-7 b NIRISS
+
+×10 3
+8.4
+Transit Depth (Rp/R )2
+
+8.2
+
+Free Retrieval with Stellar Contamination
+& Al2 O3 Clouds
+
+8.0
+7.8
+7.6
+7.4
+
+Transit Depth (Rp/R )2
+
+7.2
+7.0 ×10 3
+8.9
+Full Spectrum
+8.8
+Bulk Species
+H2O
+8.7
+8.6
+8.5
+8.4
+8.3
+8.2
+8.1
+0.3
+0.5
+
+Retrieved Spectrum (Median)
+Retrieved Spectrum (1σ)
+Retrieved Spectrum (2σ)
+
+CH4
+CO2
+CO
+
+0.7
+
+SO2
+HCN
+H2S
+
+NIRISS SOSS Order 1
+NIRSpec G395H NRS1
+
+OCS
+TiO
+VO
+
+0.9 1
+1.5
+Wavelength ( m)
+
+SiO
+AlO
+
+2
+
+NIRSpec G395H NRS2
+HST WFC3 G280
+
+SH
+FeH
+
+2.5
+
+3
+
+HAl2O3_KH
+
+4
+
+5
+
+Figure 8. Summary of the results from our POSEIDON panchromatic free retrieval. In the upper panel we show a comparison
+between the retrieved transmission spectrum and the data used in our analysis. We plot as the black line the median retrieved
+spectrum and as (dark/light) gray polygons the (1/2)-σ ranges of the retrieved spectrum. We overplot as colored points
+with black borders the HST WFC3/UVIS (squares), JWST NIRISS (circles), and JWST NIRSpec (triangles) data points,
+differentiating between data from NIRSpec/G395H NRS1 (light green, upward-facing) and NIRSpec/G395H NRS2 (dark green,
+downward-facing) by the direction of the triangle as well as the color. We apply separate offsets between each detector of the
+archival JWST NIRSpec/G395H Eureka! reduction presented in Ahrer et al. (2025) as well as our re-reduced HST WFC3/UVIS
+G280 transmission spectrum. In the lower panel we show the spectral contribution corresponding to our median retrieved
+atmosphere. We strongly prefer the presence of both stellar contamination (log10 Bcontam = 8.96), though we find the fitted
+values to be unphysical, and the combination of the high-temperature species TiO (dark blue), VO (dark purple), AlO (light
+pink), SiO (dark pink), SH (light gold), and FeH (darker gold) (log10 Bhi-temp = 9.76). We also detect H2 O (light blue) and
+CO2 (dark green) with Bayes factors log10 BH2 O = 23.05 and log10 BCO2 = 1.82, indicating decisive evidence for H2 O and strong
+evidence for CO2 . We do not favor the presence of Al2 O3 aerosols (gray) or enhanced H− opacity (brown) in our retrieval.
+The addition of NIRISS data has enabled a panchromatic study of KELT-7 b’s atmosphere, disentangling questions left open
+by previous analyses on subsets of these data.
+
+16
+
+Schmidt et al.
+
+as predicted by Thorngren et al. (2019). To assess the
+potential effect of increased or inhibited recirculation
+efficiency, we select 0.3, 0.5, and 0.7 as our grid values for frfacv . Here frfacv = 0.5 corresponds to full heat
+redistribution. We use the full grid of metallicity and
+C/O base models with TiO and VO included from the
+Sonora grid (where available for each combination), as
+motivated by our free retrieval analysis. This includes
+metallicities [M/H] = -1.00 (except C/O = 1.50, 2.00,
+and 2.50), -0.70, -0.50, -0.30, 0.00, 0.30, 0.50, 0.70, 1.00,
+1.30, 1.50, 1.70, and 2.00, as well as C/O ratios 0.25,
+0.50, 1.00, 1.50, 2.00, and 2.50. In total, our grid has
+675 individual models.
+We perform a Bayesian grid fitting analysis using
+PICASO on our model grid (following the procedure presented in e.g., JWST Transiting Exoplanet Community
+Early Release Science Team et al. 2023; Barat et al.
+2025; Mukherjee et al. 2025). For the star and planet
+inputs, we use the median values calculated in Section
+5. We interpolate over our model grid’s chemical and
+thermal profiles, allowing each of the four input parameters to freely vary in our analysis. We generate model
+spectra using the radiative transfer algorithm presented
+in Toon et al. (1989).
+During our Bayesian grid fitting analysis, we simulate clouds in KELT-7 b’s atmosphere using the opensource VIRGA cloud code (Rooney et al. 2022; Batalha
+et al. 2026). Due to KELT-7 b’s atmospheric temperature, this is primarily corundum (Al2 O3 ). We first
+simulate cloud properties with the thermal properties
+of the clear grid model as inputs. Then, we generate
+model transmission spectra corresponding to these postprocessed clouds22 . Our cloud model includes two parameters: the cloud sedimentation factor fsed , defined
+as the ratio between the particle sedimentation velocity
+and the velocity of convective mixing, and the vertical eddy diffusion coefficient Kzz . Lower values of fsed
+produce cloud structures with droplets lofted to high
+altitudes in the atmosphere due to less efficient sedimentation; similarly, higher values of Kzz keeps larger
+cloud particles lofted in the atmosphere due to more increased vertical transport(Rooney et al. 2022; Ackerman
+& Marley 2001; Mukherjee et al. 2026).
+In addition to our model- and cloud-related parameters, we also include as free parameters a radius adjustment factor xRp such that the planet’s radius Rp =
+Rp,0 (1 + xRp ) (e.g., Mukherjee et al. 2026), an offset between NIRISS/SOSS and each detector of NIR-
+
+Spec/G395H, and the reference pressure Pref ; in total,
+our model has 10 parameters. We describe the priors
+for our grid fit in Table 3, and execute our Bayesian
+grid fitting analysis using PyMultiNest with 1000 live
+points.
+6.5. Equilibrium Retrieval and Grid Fit Results
+Each of our equilibrium chemistry retrievals and
+Bayesian grid fitting analysis on KELT-7 b’s transmission spectrum prefers a high atmospheric metallicity. We list the fitted values for each code in
+Table 3 (for PICASO) or in Table 4 (for POSEIDON
+and petitRADTRANS). Weighting each posterior equally
+to agglomerate our results23 , we find that between
+our three codes we infer a metallicity of log M/H =
++23
+1.96+0.13
+−0.10 , corresponding to M/H = 92−22 × Solar. We
+show the posterior corner plots for these analyses in
+Appendix D, as well as a spectral contribution for our
+PICASO analysis in Figure 9. As we show in Figure 10,
+the VMRs (as well as the 2-σ upper limits) inferred by
+our free retrieval analysis are also consistent with the
+chemical profiles from our PICASO analysis.
+Despite the similarity in the inferred atmospheric
+metallicity, our three analyses differ in their inferred
+C/O ratios: while POSEIDON prefers a low value at the
+edge of its prior range, petitRADTRANS prefers a more
+moderate value while PICASO allows a broad, uninformative range. Similar to the results of Ahrer et al. (2025),
+we rule out high C/O values above C/O ∼ 0.9. The
+higher C/O inferred by petitRADTRANS may in part be
+due to its exclusion of several oxygen-containing species
+that POSEIDON and PICASO include, namely OCS, SO2 ,
+TiO, VO, and SiO. The different inferred C/O ratios
+could also be related to how each code calculates C/O
+in reference to the metallicity: while petitRADTRANS
+sets metallicity from C/H and varies oxygen based on
+the C/O ratio, POSEIDON instead sets metallicity from
+O/H and varies carbon. Meanwhile, PICASO uses the
+total amount of C and O to set the metallicity, varying
+C/O while keeping their total number constant.
+Our petitRADTRANS equilibrium retrieval also differs
+from our POSEIDON retrieval in that its inferred atmospheric equilibrium temperature is ∼ 500 K cooler than
+KELT-7 b’s zero-albedo equilibrium temperature. On
+the other hand, our POSEIDON retrieval finds an atmospheric temperature much closer to the zero-albedo
+value. This could further explain the discrepancy
+between the C/O ratios inferred by POSEIDON and
+petitRADTRANS as equilibrium chemistry would require
+
+22 Because they are post-processed, these models do not account
+
+for the radiative effects of the clouds on the atmospheric thermal structure.
+
+23 We do this as we cannot calculate Bayes factors between the
+
+posteriors, and we do not prefer one retrieval over another.
+
+17
+
+KELT-7 b NIRISS
+Table 3. PICASO Grid Fit Priors & Fitted Values
+Parameter
+Tint /K
+[M/H] (dex)
+C/O (unitless)
+frfacv (unitless)
+log fsed (unitless)
+log Kzz (cm2 s−1 )
+xRp (unitless)
+δNRS1 /ppm
+δNRS2 /ppm
+log Pref (bar)
+
+Description
+
+Prior
+
+Fit Value
+
+Intrinsic Temperature
+Atmospheric Metallicity
+Atmospheric C/O Ratio
+Recirculation Efficiency
+Sedimentation Factor
+Vertical Eddy Diffusion Coefficient
+Radius Adjustment Factor
+NIRSpec NRS1 Offset
+NIRSpec NRS2 Offset
+Reference Pressure
+
+U(500, 600)
+U(0, 2.5)
+U(0.25, 2.5)
+U(0.3, 0.7)
+U(−4, 1)
+U(8, 11)
+U(−0.15, 0.15)
+U(−400, 400)
+U(−400, 400)
+U(−6, 0.9)
+
+552+32
+−33
+1.96+0.03
+−0.27
+0.46+0.15
+−0.13
+0.66+0.04
+−0.34
+−1.24+1.25
+−1.46
+9.63+0.89
+−0.98
+−0.01+0.01
+−0.01
+−107+8
+−8
+−68+7
+−7
+−3.24+1.98
+−1.82
+
+Table 4. Equilibrium Retrieval Results
+Parameter
+
+POSEIDON
+
+petitRADTRANS
+
+Reference Radius (Rp, ref /RJup )
+Atmospheric Temperature (Tref /K)
+1
+T (P ) Profile Curvature 1 (α1 /K− 2 )
+1
+T (P ) Profile Curvature 2 (α2 /K− 2 )
+T (P ) Profile Region 1 (log10 (P1 / bar))
+T (P ) Profile Region 2 (log10 (P2 / bar))
+T (P ) Profile Region 3 (log10 (P3 / bar))
+Infrared Opacity (log10 (κIR / cm2 g−1 ))
+Optical/Infrared Opacity Ratio (log10 (γ))
+Cloud Top Pressure (log10 (Pcloud / bar))
+Aerosol Volume Mixing Ratio (log10 Al2 O3 )
+Aerosol Particle Size (log10 (rAl2 O3 /µm))
+Slab Pressure Extent (∆ log10 Pslab )
+Metallicity (log M/H)
+C/O
+Data Offset 1 (δNRS1 /ppm)
+Data Offset 2 (δNRS2 /ppm)
+
+1.51+0.0005
+−0.0005
+2041+50
+−33
+1.00+0.65
+−0.54
+1.16+0.55
+−0.54
+−2.92+1.69
+−1.76
+−3.27+1.86
+−1.77
+0.23+1.15
+−1.24
+
+1.55+0.001
+−0.001
+1572+62
+−68
+—
+—
+—
+—
+—
+−0.56+0.16
+−0.17
+1.29+0.11
+−0.11
+−0.62+1.76
+−0.45
+—
+—
+—
+2.06+0.06
+−0.06
+0.73+0.01
+−0.01
+89+8
+−8
+18+9
+−8
+
+—
+—
+−1.86+1.86
+−2.38
+−17.91+9.98
+−7.96
+−2.03+0.65
+−0.64
+3.54+2.33
+−2.29
+1.91+0.06
+−0.06
+0.21+0.01
+−0.01
+101+6
+−6
+59+6
+−6
+
+Note—Tref refers to the top-of-atmosphere temperature for POSEIDON, while
+for petitRADTRANS it represents the equilibrium temperature. Offsets are
+relative to NIRISS/SOSS.
+
+relatively more carbon at lower temperatures to produce
+the same 4–5 µm CO and CO2 features that a hotter atmosphere would. Though our PICASO analysis does not
+provide any constraints on the intrinsic temperature, it
+does prefer high values of the heat redistribution parameter frfacv , suggesting efficient heat redistribution.
+Like our POSEIDON and petitRADTRANS retrievals, our
+PICASO analysis also does not constrain the presence of
+
+clouds, with wide posterior ranges for the cloud parameters fsed and Kzz .
+The overall shapes of our best-fit (petitRADTRANS and
+PICASO) and median (POSEIDON) spectra, which we compare in Figure 11, are quite similar to each other. They
+differ slightly in their best-fit offsets between NIRISS
+and the two detectors of NIRSpec as well as the shapes
+of individual features, but this is in part due to different
+
+18
+
+Schmidt et al.
+
+Transit Depth (Rp/R )2 [ppm]
+
+8600
+
+H2 O
+H2 S
+
+CO2
+CO
+
+HCN
+OCS
+
+TiO
+VO
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+5
+0
+5 1.0
+
+1.5
+
+2.0
+
+2.5
+
+Clouds+continuum
+Best-fit
+
+8400
+8200
+8000
+7800
+
+Residual [ ]
+
+7600
+
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+Wavelength [ m]
+
+Figure 9. Summary of the results from our PICASO equilibrium chemistry Bayesian grid fitting analysis. In the upper panel
+we show a comparison between the retrieved transmission spectrum and the data used in our analysis. We plot as the green
+line the best-fit retrieved spectrum and as black points the JWST NIRISS (unfilled circles) and NIRSpec (filled circles) data
+points. We overplot as shaded regions the spectral contribution for the best-fit spectrum. We apply separate offsets between
+NIRISS/SOSS and each detector of the archival JWST NIRSpec/G395H Eureka! reduction presented in Ahrer et al. (2025).
+In the lower panel we show the residual between the best-fit model and observed transmission spectrum points as black points
+with green centers. We also plot as dark and light shaded regions the 1-σ and 2-σ difference regions, with the horizontal black
+line representing exact agreement. Our self-consistent equilibrium chemistry model grid retrieves a high atmospheric metallicity
+and low C/O ratio for KELT-7 b. However, the best-fit model still fits the short-wavelength data poorly, relying on clouds to
+slightly mute features.
+
+choices of opacity tables or line lists. Notably, each of
+our analyses fits the data rather poorly at shorter wavelengths, preferring H2 O features when the actual data
+appear more muted.
+
+Table 5. Stellar and planetary parameters for GCM
+input
+Parameter
+
+Value
+−2
+
+7. 3D CLIMATE MODELING
+
+Our catwoman two-limb spectra of KELT-7 b did not
+yield significant deviations from the spherical transmission spectrum. To assess a physical scenario for which
+this would be possible, we perform 3D General Circulation Model (GCM) climate simulations of the atmosphere of KELT-7 b using the Met Office Unified
+Model (UM). The UM consists of the dynamical core,
+Even Newer Dynamics for General atmospheric modeling of the environment (ENDGame), and solves the nonhydrostatic, full deep-atmosphere equations of motion
+with varying gravity within the atmosphere (see Wood
+et al. 2014; Mayne et al. 2014a,b, 2017, for discussion).
+The UM has been adapted to study a range of gas giant
+exoplanets (Christie et al. 2021; Zamyatina et al. 2023,
+2024; Mak et al. 2025). The UM is also coupled with
+the 2-stream radiative transfer scheme from the “Suite
+
+Stellar irradiance [W m ]
+Stellar constant at 1 AU [W m−2 ]
+Inner radius [m]
+Domain height [m]
+Semi-major axis [AU]
+Orbital period [Earth day]
+Rotation rate [rad s−1 ]
+Surface gravity [m s−2 ]
+Specific gas constant [J K−1 kg−1 ]
+Specific heat capacity [J K−1 kg−1 ]
+Metallicity
+C/O ratio
+
+3.509×106
+7.587 × 103
+1.115×108
+9×106
+4.65×10−2
+2.73
+2.659×10−5
+12.4
+3.196 × 103
+1.2356 × 104
+10× Solar
+0.55
+
+of Community RAdiative Transfer codES” (Socrates,
+based on Edwards & Slingo 1996) and solves for the
+
+19
+
+KELT-7 b NIRISS
+
+10 6
+
+PICASO Best-fit
+Atmosphere
+
+10 5
+Pressure (Bar)
+
+10 4
+10 3
+10 2
+10 1
+100
+101 12
+
+H
+H2
+H
+CO
+CO2
+H2 O
+TiO
+VO
+POSEIDON
+Free Retrieval
+
+10
+
+8
+6
+4
+Log Volume Mixing Ratio (logXi)
+
+2
+
+2000
+3000
+Temperature (K)
+
+4000
+
+Figure 10. Comparison between our POSEIDON free retrieval results and the best-fit PICASO equilibrium chemistry model. We
+plot as the solid lines several select chemical profiles (colored lines, left panel) and the T (P ) profile (black line, right panel) from
+our PICASO grid fit analysis. We show the 1-σ and 2-σ confidence intervals for these profiles as shaded polygons. We overplot
+as the error bars the volume mixing ratios from our POSEIDON panchromatic free retrieval analysis, with left-pointing arrows
+corresponding to 2-σ upper limits. Our free retrieval results are well in agreement with the physically self-consistent PICASO
+best-fit model, pointing to a metal-rich atmosphere near chemical equilibrium for KELT-7 b.
+
+gaseous absorption from H2 O, CH4 , CO, CO2 , HCN,
+NH3 , Li, Na, K, Rb, and Cs, as well as collision-induced
+absorption from H2 -H2 and H2 -He from and Rayleigh
+scattering due to H2 and He using the correlated-k
+method (see details of line list opacity sources in Appendix B in Zamyatina et al. 2023). We do not include
+H− opacity as our free retrieval analysis disfavors its
+presence.
+We initialize the UM with a day side mean T (P )
+profile from the 1D radiative-convective-chemistry code
+ATMO (see for example Tremblin et al. 2015; Drummond et al. 2016, 2019) assuming thermochemical equilibrium for the species in the C/H/N/O network of
+Venot et al. (2012). For our model stellar electromagnetic spectrum, we use a BT-Settl model (Allard 2014).
+To correct for thermal inversions due to initial conditions (see Drummond et al. 2020; Zamyatina et al. 2024)
+caused by the slow evolution of the deep atmosphere in
+GCMs (Sainsbury-Martinez et al. 2019), we alter the
+T (P ) profiles from ATMO in the following ways: (1)
+by increasing the T (P ) structure by 500 K, (2) by applying an adiabatic correction between pressures of 1–
+10 bar, and (3) by smoothing the adiabatic region to an
+isothermal temperature of 3500 K, between 10 bar and
+the bottom of the model domain. We subsequently use
+the chemical kinetics and equilibrium schemes to study
+
+the climate and chemical species evolution of the planet.
+The kinetics chemistry scheme uses the C/H/N/O chemical network from Venot et al. (2019), which consists
+of 30 species and 181 reversible thermo-reactions (excluding photochemistry) and solves for the stiff ordinary differential equations which calculate the production and loss of chemical species (see Drummond et al.
+2020; Zamyatina et al. 2023, 2024, for further details).
+The chemical equilibrium scheme uses the Gibbs minimization scheme to calculate the same chemical species
+abundance listed in the chemical kinetics scheme, but
+within the local grid cell assuming chemical equilibrium
+(see Drummond, B. et al. 2018, for details).
+We list the stellar and planetary input parameters we
+use for the GCM in Table 5. During the spin-up phase
+of the kinetic chemistry setup, we vary both the radiative and dynamical time steps between 20 and 30 s
+before increasing to 60 s once the simulation becomes
+more stable. For the equilibrium chemistry setup, we
+opt for the radiative and dynamical time steps to be
+30 and 20 s, respectively, throughout the entire simulation runtime. To maintain numerical stability, we follow
+the approach from Zamyatina et al. (2023) and adopt
+a filtering constant K of ∼0.055 to help conserve axial
+angular moment, weaken the longitudinal filtering that
+is applied to the horizontal wind and prevent the forma-
+
+20
+
+Schmidt et al.
+
+Transit Depth (Rp/R )2
+
+0.0084
+0.0082
+0.0080
+0.0078
+0.0076
+
+petitRADTRANS
+POSEIDON
+PICASO
+
+0.0074
+1.0
+
+0.0
+
+1.5
+
+0.5
+
+2.0
+
+2.5
+
+1.0
+1.5
+log [M/H]
+
+2.0
+
+3.0
+
+Wavelength ( m)
+
+0.2
+
+3.5
+
+0.3
+
+0.4
+
+Ahrer et al. 2025
+NIRISS SOSS
+NIRSpec G395H
+
+4.0
+
+4.5
+
+0.5
+
+0.6 0.7
+C/O
+
+5.0
+
+0.8
+
+0.9
+
+1.0
+
+Figure 11. Comparison between equilibrium retrievals performed using petitRADTRANS (light blue) and POSEIDON (dark blue),
+as well as our PICASO Bayesian grid fitting analysis (dark green), on the JWST NIRISS and NIRSpec transmission spectra
+of KELT-7 b. In the upper panel we plot as unfilled points the NIRISS transmission spectrum presented in this work and as
+filled points the NIRSpec/G395H transmission spectrum presented in Ahrer et al. (2025). We overplot as solid lines the best-fit
+(for petitRADTRANS and PICASO) or median (for POSEIDON) spectra. The jumps present in each spectrum show the retrieved
+offsets from each code’s results posterior; note that they differ for each. We additionally overplot as the light green line the
+median spectrum from Ahrer et al. (2025)’s POSEIDON equilibrium chemistry retrieval on the Eureka! R ∼ 400 NIRSpec/G395H
+transmission spectrum. We apply an offset to this spectrum to better match the NIRISS data, but its high cloud deck causes
+it to not fit the short-wavelength data. In the lower panels we show posteriors for atmospheric metallicity (left) and C/O ratio
+(right) from each analysis presented in this work. While all three codes prefer a metal-rich atmosphere, petitRADTRANS prefers
+a moderate C/O ratio of 0.73+0.01
+−0.01 whereas POSEIDON approaches the lower end of its prior distribution and PICASO provides no
+strong constraint; combined together, we rule out C/O ≳ 0.9.
+
+tion of a retrograde equatorial flow. We also adopt the
+depth of the sponge layer to be 0.75 relative to the model
+domain height, and the vertical damping coefficient to
+be 0.2524 . All simulations are cloud- and haze-free and
+are performed using a horizontal grid spacing of 2.5◦ in
+longitude and 2◦ in latitude, with a vertical grid of 80
+equally-spaced model levels. To further maintain numerical stability, the lowest pressure of our simulation
+can only reach ∼ 10−3 on the day side and ∼ 10−4 bar
+24 For detailed discussions on the longitudinal filtering and sponge
+
+layer treatment, see Christie et al. (2024).
+
+on the night side for the kinetics chemistry setup, and
+∼ 10−4 on the day side and ∼ 3 × 10−5 bar on the night
+side for the equilibrium chemistry setup.
+We run the simulation for at least 800 Earth days to
+reach a pseudo-equilibrium, diagnosed by the plateauing
+of changes in the globally averaged top-of-atmosphere
+net energy flux, the maximum vertical and horizontal
+wind speeds, and the abundances of CH4 , CO, H2 O,
+CO2 , NH3 and HCN relative to their initial state. We
+temporally-average the results from the last 50 Earth
+days and present them within this study. We further calculate the transmission spectrum with POSEIDON, which
+we show in Figure 12 for equilibrium and Figure 13 for
+
+21
+
+KELT-7 b NIRISS
+
+8400
+
+Equilibrium GCM
+
+Transit Depth (Rp / R )2 (ppm)
+
+8200
+8000
+7800
+7600
+7400
+
+1
+
+CH4
+TiO
+
+2
+
+VO
+NH3
+
+Pressure (Bar)
+
+10 3
+10 2
+10 1
+100
+101
+102
+
+1500
+
+2000
+
+2500
+
+3000
+
+Temperature (K)
+
+FeH
+HCN
+
+NIRISS SOSS
+NIRSpec G395H NRS1
+
+3
+
+Wavelength ( m)
+Evening
+Morning
+
+Pressure (Bar)
+
+10 3
+10 2
+10 1
+100
+101
+102
+
+CO2
+CO
+
+Combined Spectrum
+H2 O
+
+3500
+
+CH4
+CO
+CO2
+H2 O
+NH3
+HCN
+
+12
+
+10
+
+NIRSpec G395H NRS2
+
+4
+
+8
+
+5
+
+6
+
+4
+
+Log Volume Mixing Ratio
+
+2
+Nightside
+Dayside
+
+CH4
+CO
+CO2
+H2 O
+NH3
+HCN
+
+12
+
+10
+
+8
+
+6
+
+Log Volume Mixing Ratio
+
+4
+
+2 1000
+
+1500
+
+2000
+
+2500
+
+Temperature (K)
+
+3000
+
+3500
+
+Figure 12. Results of our aerosol-free equilibrium chemistry general circulation model of KELT-7 b’s atmosphere. In the top
+panel we show the limb-averaged spectral contribution plot of our model with the JWST NIRISS and NIRSpec data overlaid
+for comparison purposes. We apply offsets to each dataset to best match the averaged model transmission spectrum. In the
+lower panels we show the thermal (two lines) and chemical (several lines) profiles for the evening and morning limbs (middle) as
+well as the day side and night side (bottom). Due to a strong equatorial super-rotating jet, our model’s T (P ) profile is similar
+between the limbs.
+
+kinetics. We use the GCM output T (P ) profile as well as
+the species abundance profiles of H2 O, CO2 , CO, CH4 ,
+NH3 , and HCN as input files, whereas the abundance
+of TiO, VO and FeH are calculated using the POSEIDON
+package’s FASTCHEM grid (Kitzmann & Stock 2018) with
+the GCM output T (P ) profile.
+Both the kinetic and equilibrium chemistry simulations show that the atmosphere of KELT-7 b exhibits
+a very strong equatorial super-rotating jet, as shown
+
+in Figure 14, a circulation pattern commonly found
+among tidally-locked planets due to the strong daynight temperature-pressure gradient. The maximum
+wind speed in our simulations reach ∼ 9213 m s−1 and
+∼ 10498 m s−1 for the kinetics and equilibrium chemistry setup, respectively. Such vigorous atmospheric circulation efficiently redistributes heat across longitudes
+through enhanced horizontal mixing. We note that the
+wind speeds obtained from our GCM simulations are not
+
+22
+
+Schmidt et al.
+
+8400
+
+Kinetics GCM
+
+Transit Depth (Rp / R )2 (ppm)
+
+8200
+8000
+7800
+7600
+CO2
+CO
+
+Combined Spectrum
+H2 O
+
+7400
+
+1
+
+CH4
+TiO
+
+VO
+NH3
+
+2
+
+10 2
+10 1
+100
+101
+102
+
+1500
+
+10 3
+
+2000
+
+2500
+
+Temperature (K)
+
+NIRISS SOSS
+NIRSpec G395H NRS1
+
+3
+
+Wavelength ( m)
+Evening
+Morning
+
+10 3
+Pressure (Bar)
+
+FeH
+HCN
+
+3000
+
+3500
+
+CH4
+CO
+CO2
+H2 O
+NH3
+HCN
+
+10
+
+NIRSpec G395H NRS2
+
+4
+
+8
+
+5
+
+6
+
+Log Volume Mixing Ratio
+
+4
+Nightside
+Dayside
+
+Pressure (Bar)
+
+10 2
+10 1
+100
+101
+102
+
+2
+
+12
+
+CH4
+CO
+CO2
+H2 O
+NH3
+HCN
+
+10
+
+8
+
+6
+
+Log Volume Mixing Ratio
+
+4
+
+2 1000
+
+1500
+
+2000
+
+2500
+
+Temperature (K)
+
+3000
+
+3500
+
+Figure 13. Results of our aerosol-free chemical kinetics general circulation model of KELT-7 b’s atmosphere. The format is
+the same as Figure 12. Similar to the equilibrium chemistry setup, our model’s chemistry and T (P ) profile are similar between
+the limbs due to the strong horizontal jet homogenizing material distribution, further explaining the lack of limb asymmetry
+seen during our NIRISS/SOSS reduction.
+
+quantitatively predictive and other models may produce
+different results. Moreover, the presence of the superrotating jet does not necessarily imply negligible temperature differences between the two planetary limbs.
+Previous GCMs have demonstrated that highly irradiated hot-Jupiters could exhibit a large limb asymmetries
+due to a less efficient heat redistribution, based on the
+balance between the radiative, advective and wave propagation timescales (Roth et al. 2024). In our simulations
+here, this balance produces a similar thermal structures
+between the two planetary limbs and give rise to a simi-
+
+lar chemical abundance profiles, as demonstrated by the
+equilibrium chemistry setup in Figure 12. The efficient
+horizontal transport associated with the jet further reduces abundance contrasts between species as demonstrated in the kinetic chemistry setup in Figure 13. This
+combined effect results in two-limb spectra that resemble the spherical transmission spectrum.
+8. DISCUSSION
+
+We have performed a full analysis of KELT-7 b’s
+panchromatic transmission spectrum using a new
+
+23
+
+Equilibrium
+Pressure [bar]
+
+0.0082
+
+9000
+7000
+5000
+3000
+50
+
+0
+
+50
+
+1000
+1000
+3000
+5000
+7000
+9000
+
+50
+
+0
+50
+Latitude [°]
+
+Figure 14. Zonally-averaged flow of our aerosol-free chemical kinetics and equilibrium chemistry setup within the general circulation model of KELT-7 b’s atmosphere. The strong
+wind speed facilitates efficient horizontal mixing and homogenies the heat and material distribution between the two
+planetary limbs.
+
+method to correct for charge migration in the NIRISS
+data. Our free retrieval analysis detects H2 O, CO2 ,
+and the set of 6 high-temperature species (dominated
+by TiO) as well as unocculted starspots. Notably, we do
+not detect H− opacity or a cloud deck. Meanwhile, our
+equilibrium chemistry analyses together prefer a superstellar M/H = 92+23
+−22 × Solar (∼ 32× Stellar), but
+poorly constrain the C/O ratio to C/O ≤ 0.9.
+Our retrieval results on the panchromatic transmission
+spectrum of KELT-7 b differ strongly from previous results on subsets of our data. For example, Gascón et al.
+(2025), which analyzed the HST data as well as photometric points from Spitzer, detected H− opacity seven
+orders of magnitude more abundant than predicted by
+equilibrium chemistry. While we do not strongly detect
+H− opacity in our free retrieval, the retrieved VMR’s
+1-σ range, log XH− = −10.11+1.20
+−1.16 , is within an order
+of magnitude of the equilibrium value. This places H− ,
+and by extension, KELT-7 b’s atmosphere, much more
+in line with the predictions from equilibrium chemistry.
+
+Transit Depth (Rp/R )
+
+10 5
+10 4
+10 3
+10 2
+10 1
+100
+101
+102
+10 5
+10 4
+10 3
+10 2
+10 1
+100
+101
+102
+
+Zonal velocity [m s 1]
+
+Kinetics
+Pressure [bar]
+
+KELT-7 b NIRISS
+
+0.0081
+0.0080
+0.0079
+0.0078
+0.0077
+
+JWST NIRISS SOSS (FIREFLy, This Work)
+HST WFC3/IR G141 (Pluriel et al. 2020)
+
+1.1
+
+1.2
+
+1.3
+
+1.4
+
+Wavelength ( m)
+
+1.5
+
+1.6
+
+1.7
+
+Figure 15. Comparison between our JWST NIRISS transmission spectrum and the HST WFC3/IR G141 transmission spectrum presented in Pluriel et al. (2020). We plot
+as green points our FIREFLy NIRISS/SOSS reduction and
+as black points the WFC3/IR G141 data with an offset applied. While the data are broadly consistent between 1.1–1.5
+µm, the WFC3/IR G141 data show shallower transit depths
+relative to NIRISS beyond 1.5 µm. As many other hot
+Jupiters’ G141 transmission spectra also exhibit a similar
+feature at these wavelengths, the shallower transit depths
+may be caused by an unaccounted-for instrumental systematic.
+
+Similarly, Ahrer et al. (2025)’s analysis on NIRSpec and
+the HST data found only tentative evidence for CO2 and
+H2 O; they also were unable to constrain the presence of
+any high-temperature species. On the other hand, our
+free retrieval finds strong detections of CO2 , H2 O, and
+the high-temperature species. We attribute this to the
+strong constraint on H2 O from NIRISS setting the spectrum’s baseline deeper than was observed in NIRSpec.
+This implies that the low-amplitude features in NIRspec are dominated by molecular opacity rather than a
+cloud deck. In the interpretation of their equilibrium retrievals, Ahrer et al. (2025) outlined the possibility that
+either a high-altitude cloud deck or a low-metallicity
+atmosphere could best explain their NIRSpec/G395H
+transmission spectrum. Our equilibrium analyses on
+the combination of NIRISS and NIRSpec data again
+contrasts with this, preferring no clouds and a highmetallicity atmosphere; as we show in Figure 11, the
+median POSEIDON model for the R ∼ 400 Eureka! NIRSpec/G395H data presented in Ahrer et al. (2025) is too
+cloudy to fit the short-wavelength NIRISS data. Given
+the significant differences between this previous work
+and ours, we emphasize that broad wavelength coverage beyond a single JWST instrument is crucial for the
+comprehensive study of exoplanet atmospheres.
+There is a distinct difference between the shape of our
+NIRISS transmission spectrum and the HST WFC3/IR
+
+24
+
+Schmidt et al.
+
+G141 transmission spectrum of KELT-7 b between 1.4–
+1.7 µm. We show this difference between our transmission spectrum and Pluriel et al. (2020)’s transmission spectrum in Figure 15. This feature was previously used to claim H− opacity in the planet’s atmosphere, but more precise follow-up from JWST disfavors this claim. We note that the JWST data longward of 1.5 µm, which shows the largest disagreement,
+is not affected by charge migration. This could indicate that an unaccounted-for instrumental systematic
+may be present among some WFC3/IR G141 observations. Indeed, many WFC3/IR G141 observations of hot
+Jupiters exhibit a similar shape as KELT-7 b’s at these
+wavelengths (e.g., Edwards et al. (2023) Figure 2, lower
+right, and Lothringer et al. (2025)). A future reanalysis effort should therefore be undertaken to correct for
+this, or to otherwise observe potentially affected planets’
+spectra with NIRISS to quantify the extent of the issue.
+The metallicity we infer for KELT-7 b is on the higher
+end of the plausible range for planets of KELT-7 b’s
+mass and KELT-7’s metallicity (Chachan et al. 2025)
+(Though the higher end of the mass distribution does
+show more variance in metallicity; e.g., Lothringer et al.
+2026). This high metallicity is not caused by clouds
+muting features outside of the morning/evening terminators; when we combine a flat line with a lower metallicity atmosphere’s transmission spectrum to simulate
+the effects of patchy clouds, we are still unable to fit
+the 1–1.5 µm region. As KELT-7 b’s radius is inflated,
+reconciling a high metallicity with radius inflation could
+require a reassessment of the relationship between atmospheric temperature and efficiency of heating for UHJs
+(e.g., Thorngren & Fortney 2018). Alternatively, additional heating mechanisms (especially ones that cause
+shallow heating; Schmidt et al. 2026) or enhanced atmospheric opacity from the high metallicity (e.g., Burrows et al. 2003; Burrows et al. 2007) may help explain KELT-7 b’s peculiar situation. Emission spectra
+or phase curve observations of KELT-7 b would be able
+to confirm the metallicity we have inferred and probe
+the thermal structure of KELT-7 b to assess its degree
+of peculiarity.
+It is difficult to contextualize the atmospheric metallicity we infer for KELT-7 b due to physical limitations
+imposed by the host star KELT-7. As the host star’s
+photospheric abundances are the most accurate proxy
+for protoplanetary disk abundances, detailed analysis of
+the host star’s carbon and oxygen abundances is necessary to obtain an accurate inference of formation location (e.g., Reggiani et al. 2022, 2024). However, our
+stellar analysis of KELT-7 is limited by the degree of
+rotational broadening present in its ground-based high-
+
+resolution optical spectrum. This precludes us from inferring KELT-7 b’s C/O ratio relative to its host star.
+Given our high atmospheric metallicity inference, it is
+still likely that KELT-7 b’s metallicity is super-stellar,
+but we are unable to quantify the degree to which this
+is the case.
+We must appeal to formation in a high-metallicity environment or late-stage metal enhancement of KELT7 b’s atmosphere to explain its super-stellar atmospheric
+metallicity in a planet formation context. While this
+could imply that it formed near an ice line, this would
+also have resulted in a lower envelope metallicity and a
+super-solar C/O ratio unless it accreted planetesimals
+late in its formation (Madhusudhan et al. 2017). Alternatively, KELT-7 b’s formation location could have
+become metal-enriched due to pebble drift (Booth et al.
+2017; Bitsch & Mah 2023) or photoevaporation in the
+protoplanetary disk (Lienert et al. 2024). Inefficient
+planetesimal accretion could also contribute to a high atmospheric metallicity for KELT-7 b (Danti et al. 2023).
+Disk migration remains the most plausible formation
+channel for KELT-7 b over in situ formation or higheccentricity migration. Though massive, metal-rich inner disks are necessary for in situ formation to occur
+(Bodenheimer et al. 2000; Batygin et al. 2016), the sublimation of solids in this part of the parent protoplanetary disk does not preferentially enrich the planet in
+metals. In situ formation scenarios would therefore produce a planet with a metallicity on par with the metallicity of the host star. While its aligned orbit (Zhou
+et al. 2016) points towards a dynamically cool formation
+pathway, it is still possible that KELT-7 b underwent
+high–eccentricity migration as this formation channel
+does not always cause a high stellar spin-orbit misalignment (e.g., Chatterjee et al. 2008). Other system properties (such as orbital period; e.g., Schmidt & Schlaufman 2026) could then be useful differentiators of formation location or used as priors in atmospheric inference studies to improve their results’ significance. While
+disk migration is possible, it is only likely to have occurred if the planet formed early in a massive, long-lived
+disk and the disk inner edge was slightly closer in than
+what is theoretically expected. Disk migration is relatively inefficient for planets around higher mass stars
+(> 1 M⊙ ), and disk lifetimes are shorter (Johnston et al.
+2024). KELT-7 b’s current semimajor axis, 0.04 AU, is
+also close or slightly interior to KELT-7’s protoplanetary disk magnetospheric truncation radius of 0.05 AU
+∗
+(rin ≈ 0.06( 2.4MM
+)1/3 AU; Mulders et al. 2015). As
+⊙
+KELT-7’s rotation period is faster than KELT-7 b’s orbital period (Tabernero et al. 2022), angular momentum is being transferred from the rotation of the star
+
+25
+
+KELT-7 b NIRISS
+to the orbit of the planet. If KELT-7 b indeed formed
+via this pathway, then KELT-7’s parent protoplanetary
+disk must have truncated closer to the star than theory
+would suggest.
+Finally, our POSEIDON free retrieval shows “decisive”
+evidence for stellar contamination from the shape of the
+HST WFC3/UVIS G280 transmission spectrum. However, KELT-7 is a mature F dwarf above the Kraft break
+and therefore not expected to possess a large convective envelope. It is therefore unlikely a priori for it to
+have strong magnetic activity and inhomogeneities that
+cover ∼ 25% of its surface as inferred by our free retrieval. Nevertheless, KELT-7’s rotation period is wellconstrained to be close to half of KELT-7 b’s orbital period from brightness modulations observed by the Transiting Exoplanet Survey Satellite (TESS) (Tabernero
+et al. 2022), and is similarly constrained via the combination of its high spectroscopic vsin i and the inferred
+radius from our analysis in Section 5. If this inference
+of unocculted stellar inhomogeneities is in part physical,
+then they may be caused by magnetic interactions between KELT-7 b and its host star. Further ultraviolet
+observations will be necessary to determine whether the
+observed shallow transit depths are caused by this, as
+opposed to an uncorrected-for instrumental systematic.
+9. CONCLUSION
+
+We performed a panchromatic transmission spectrum analysis of the ultra-hot Jupiter KELT-7 b, incorporating data from HST WFC3/UVIS G280, JWST
+NIRISS/SOSS, and JWST NIRSpec/G395H. After identifying nonlinearity in the NIRISS observations, we hypothesized that charge migration was to blame, and
+modified the standard jwst reduction pipeline to mitigate its effects. Finding that the charge migrationaffected region was recovered, we then re-reduced the
+HST WFC3/UVIS G280 observations to allow for a
+coarser binning scheme and performed both free and
+equilibrium retrieval analyses on KELT-7 b’s transmission spectrum. In the process, we also found that the
+NIRISS transmission spectrum’s shape differed from the
+HST WFC3/IR G141 spectrum. This may be an instrumental systematic that should be considered in future studies of those data. The late-ramp-fit method
+we demonstrated here for NIRISS should be thoroughly
+tested with appropriate calibration data to ensure its fidelity and the accuracy of the transit depths calculated
+with it; it should also be tested with other JWST instruments to ensure its applicability for detectors with fewer
+pixels. If these are confirmed, then it will be applicable
+to many JWST datasets near detector brightness limits,
+maximizing the science output of these observations.
+
+Our free retrievals on the full 0.2–5.1 µm spectrum with POSEIDON showed decisive evidence for H2 O,
+strong evidence for CO2 , decisive evidence for hightemperature species like TiO, as well as decisive evidence for unocculted faculae (though the inferred stellar contamination is likely unphysical). However, we did
+not find evidence for H− opacity or clouds. We used
+these results to inform an equilibrium retrieval analysis across three different codes, including a Bayesian
+grid fitting analysis on physically self-consistent atmosphere models with PICASO and forward model-based
+retrievals with POSEIDON and petitRADTRANS. Through
+these retrievals we constrained the atmospheric metallicity to a super-stellar 92+23
+−22 × Solar, but with discrepant
+C/O ratios that we attribute to differences in the inferred atmospheric temperature and molecules considered. These retrievals also did not constrain the presence of clouds in KELT-7 b’s atmosphere. The high
+super-stellar metallicity may indicate that KELT-7 b accreted metals late in its formation; on the other hand,
+the poorly-constrained C/O ratio offers little insight into
+KELT-7 b’s formation history. After finding no evidence
+of limb asymmetry in our NIRISS reduction, we calculated several 3D climate models of KELT-7 b to assess
+physical scenarios for which this would occur. We found
+that a strong super-rotating jet can facilitate horizontal mixing, homogenizing the planet’s terminators and
+transit in the process.
+This comprehensive analysis of KELT-7 b would not
+have been possible without the panchromatic spectra
+provided by HST and JWST. Our work has resolved
+several outstanding questions posed by previous work on
+KELT-7 b while also opening new ones about both the
+nature of the planet and the science now accessible with
+JWST and HST. Future studies of ultra-hot Jupiters will
+benefit from broader wavelength coverage to also obtain
+a clear view of these extreme planets’ atmospheres.
+ACKNOWLEDGMENTS
+We thank the anonymous referee for their helpful comments. We also thank Drake Deming and Michael Radica for helpful comments about our procedure. Stephen
+P. Schmidt is supported by the National Science Foundation Graduate Research Fellowship Program under
+Grant No. DGE2139757. Mei Ting Mak acknowledges
+support from the Croucher Postdoctoral Fellowship,
+funded by the Croucher Foundation. Nathan J. Mayne
+acknowledges support from a UKRI Future Leaders Fellowship [Grant MR/T040866/1], a Science and Technology Facilities Funding Council Small Award [Grant
+ST/T000082/1], and the Leverhulme Trust through a
+research project grant [RPG-2020-82]. Harry Baskett
+
+26
+
+Schmidt et al.
+
+acknowledges support from a Science and Technology
+Facilities Council Studentship [ST/Y509383/1]. Duncan A. Christie is supported by the Max Planck Society. Mercedes López-Morales is supported by individual research time under NASA contracts NAS5-26555
+and NAS5-03127 to the Associated Universities for Research in Astronomy for the operation of the Hubble
+Space Telescope and the James Webb Telescope Science Operations Centers at STScI. This work is based in
+part on observations made with the NASA/ESA/CSA
+JWST and HST. The data were obtained from the
+Mikulski Archive for Space Telescopes at the Space
+Telescope Science Institute, which is operated by the
+Association of Universities for Research in Astronomy,
+Inc., under NASA contract NAS 5-03127 for JWST.
+The specific JWST NIRISS observation analyzed here
+can be accessed via DOI:10.17909/bkfz-6x88, and
+the HST WFC3/UVIS G280 observation can be accessed via DOI:10.17909/0tkq-yk07. This work has
+made use of data from the European Space Agency
+(ESA) mission Gaia (https://www.cosmos.esa.int/gaia),
+processed by the Gaia Data Processing and Analysis
+Consortium (DPAC, https://www.cosmos.esa.int/web/
+gaia/dpac/consortium). Funding for the DPAC has
+been provided by national institutions, in particular
+the institutions participating in the Gaia Multilateral
+Agreement. The GCM results are produced using Met
+Office Software and the Monsoon3 system, a collaborative facility supplied under the Joint Weather and
+Climate Research Programme, a strategic partnership
+between the Met Office and the Natural Environment
+Research Council in the UK. This publication makes
+use of data products from the Two Micron All Sky
+Survey, which is a joint project of the University of
+Massachusetts and the Infrared Processing and Analysis
+Center/California Institute of Technology, funded by the
+National Aeronautics and Space Administration and the
+National Science Foundation. This publication makes
+use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University
+of California, Los Angeles, and the Jet Propulsion Labo-
+
+ratory/California Institute of Technology, funded by the
+National Aeronautics and Space Administration. This
+research has made use of the SIMBAD database, operated at CDS, Strasbourg, France (Wenger et al. 2000).
+This research has made use of the VizieR catalog access
+tool, CDS, Strasbourg, France. The original description
+of the VizieR service was published in Ochsenbein et al.
+(2000). This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National
+Aeronautics and Space Administration under the Exoplanet Exploration Program. This research has made
+use of NASA’s Astrophysics Data System Bibliographic
+Services.
+
+Facilities: ADS, CDS, CTIO:2MASS, Exoplanet
+Archive, FLWO:2MASS, Gaia, GALEX, HST(WFC3),
+JWST(NIRISS, NIRSpec), MAST, Simbad, WISE
+Software:
+AEOLUS (Sergeev & Zamyatina 2024),
+astropy (Astropy Collaboration et al. 2013, 2018, 2022),
+batman (Kreidberg 2015),
+catwoman (Jones & Espinoza 2022; Espinoza & Jones
+2021),
+dustmaps (Green 2018),
+emcee (Foreman-Mackey et al. 2013),
+Eureka! (Bell et al. 2022),
+ExoTiC-LD (Grant & Wakeford 2024),
+FIREFLy (Rustamkulov et al. 2022, 2023),
+gaiadr3 zeropoint (Lindegren et al. 2021a),
+IPython (Perez & Granger 2007),
+IRIS (contributors 2026),
+isochrones (Morton 2015),
+lacosmic (van Dokkum 2001),
+lmfit (Newville et al. 2024),
+matplotlib (Hunter 2007),
+numpy (Harris et al. 2020),
+PICASO (Batalha et al. 2019; Mukherjee et al. 2023)
+POSEIDON (MacDonald & Madhusudhan 2017; MacDonald 2023),
+PyMultiNest (Feroz et al. 2009b; Buchner et al. 2014),
+scipy (Jones et al. 2024; Virtanen et al. 2020)
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, ApJ, 556, 872,
+doi: 10.1086/321540
+Agrawal, A., & MacDonald, R. 2024, The Journal of Open
+
+Albert, L., Lafrenière, D., René, D., et al. 2023, PASP, 135,
+075001, doi: 10.1088/1538-3873/acd7a3
+Allard, F. 2014, in IAU Symposium, Vol. 299, Exploring
+
+Source Software, 9, 6894, doi: 10.21105/joss.06894
+
+the Formation and Evolution of Planetary Systems, ed.
+
+Ahrer, E.-M., Fairman, C., Kirk, J., et al. 2025, MNRAS,
+
+M. Booth, B. C. Matthews, & J. R. Graham, 271–272,
+
+543, 2442, doi: 10.1093/mnras/staf1535
+
+doi: 10.1017/S1743921313008545
+
+KELT-7 b NIRISS
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, A&A, 628, A120,
+doi: 10.1051/0004-6361/201935593
+Argyriou, I., Lage, C., Rieke, G. H., et al. 2023, A&A, 680,
+A96, doi: 10.1051/0004-6361/202346490
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+ARA&A, 47, 481,
+doi: 10.1146/annurev.astro.46.060407.145222
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L.,
+et al. 2022, ApJ, 935, 167, doi: 10.3847/1538-4357/ac7c74
+Azzam, A. A. A., Lodi, L., Yurchenko, S. N., & Tennyson,
+J. 2015, JQSRT, 161, 41, doi: 10.1016/j.jqsrt.2015.03.029
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, Monthly Notices of the Royal
+Astronomical Society, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M.,
+Demleitner, M., & Andrae, R. 2021, AJ, 161, 147,
+doi: 10.3847/1538-3881/abd806
+Baines, T., Espinoza, N., Filippazzo, J., & Volk, K. 2023a,
+Characterization of the visit-to-visit Stability of the
+GR700XD Wavelength Calibration for NIRISS/SOSS
+Observations, Tech. Rep. Technical Report
+JWST-STScI-008571, STScI,
+doi: 10.48550/arXiv.2311.07771
+Baines, T., Espinoza, N., Fillipazzo, J., & Volk, K. 2023b,
+Characterization of the visit-to-visit Stability of the
+GR700XD Spectral Traces for NIRISS/SOSS
+Observations, Tech. Rep. Technical Report
+JWST-STScI-008448, STScI,
+doi: 10.48550/arXiv.2311.07769
+Barat, S., Désert, J.-M., Mukherjee, S., et al. 2025, AJ, 170,
+165, doi: 10.3847/1538-3881/adec89
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+J. J. 2019, ApJ, 878, 70, doi: 10.3847/1538-4357/ab1b51
+Batalha, N. E., Rooney, C. M., Visscher, C., et al. 2026,
+AJ, 171, 98, doi: 10.3847/1538-3881/ae29e5
+Batygin, K., Bodenheimer, P. H., & Laughlin, G. P. 2016,
+ApJ, 829, 114, doi: 10.3847/0004-637X/829/2/114
+Begemann, B., Dorschner, J., Henning, T., et al. 1997, ApJ,
+476, 199, doi: 10.1086/303597
+
+27
+
+Bell, T., Ahrer, E.-M., Brande, J., et al. 2022, The Journal
+of Open Source Software, 7, 4503,
+doi: 10.21105/joss.04503
+Bennett, K. A., Sing, D. K., Stevenson, K. B., et al. 2025,
+AJ, 169, 111, doi: 10.3847/1538-3881/ad9dd1
+Bianchi, L., Shiao, B., & Thilker, D. 2017, ApJS, 230, 24,
+doi: 10.3847/1538-4365/aa7053
+Bieryla, A., Collins, K., Beatty, T. G., et al. 2015, AJ, 150,
+12, doi: 10.1088/0004-6256/150/1/12
+Birkmann, S. M., Ferruit, P., Alves de Oliveira, C., et al.
+2014, in Society of Photo-Optical Instrumentation
+Engineers (SPIE) Conference Series, Vol. 9143, Space
+Telescopes and Instrumentation 2014: Optical, Infrared,
+and Millimeter Wave, ed. J. Oschmann, Jacobus M.,
+M. Clampin, G. G. Fazio, & H. A. MacEwen, 914308,
+doi: 10.1117/12.2054642
+Bitsch, B., & Mah, J. 2023, A&A, 679, A11,
+doi: 10.1051/0004-6361/202347419
+Bodenheimer, P., Hubickyj, O., & Lissauer, J. J. 2000,
+Icarus, 143, 2, doi: 10.1006/icar.1999.6246
+Booth, R. A., Clarke, C. J., Madhusudhan, N., & Ilee, J. D.
+2017, MNRAS, 469, 3994, doi: 10.1093/mnras/stx1103
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+A&A, 564, A125, doi: 10.1051/0004-6361/201322971
+Burrows, A., Hubeny, I., Budaj, J., Knutson, H. A., &
+Charbonneau, D. 2007, ApJL, 668, L171,
+doi: 10.1086/522834
+Burrows, A., Sudarsky, D., & Hubbard, W. B. 2003, The
+Astrophysical Journal, 594, 545, doi: 10.1086/376897
+Cañas, C. I., Lustig-Yaeger, J., Tsai, S.-M., et al. 2026, AJ,
+171, 260, doi: 10.3847/1538-3881/ae4976
+Cahoy, K. L., Marley, M. S., & Fortney, J. J. 2010, ApJ,
+724, 189, doi: 10.1088/0004-637X/724/1/189
+Casagrande, L., Schönrich, R., Asplund, M., et al. 2011,
+A&A, 530, A138, doi: 10.1051/0004-6361/201016276
+Chabrier, G. 2003, PASP, 115, 763, doi: 10.1086/376392
+Chachan, Y., Fortney, J. J., Ohno, K., Thorngren, D., &
+Murray-Clay, R. 2025, ApJ, 994, 43,
+doi: 10.3847/1538-4357/ae0cbf
+Challener, R. C., Weiner Mansfield, M., Cubillos, P. E.,
+et al. 2025, Nature Astronomy, 9, 1821,
+doi: 10.1038/s41550-025-02666-9
+Chatterjee, S., Ford, E. B., Matsumura, S., & Rasio, F. A.
+2008, ApJ, 686, 580, doi: 10.1086/590227
+Choi, J., Dotter, A., Conroy, C., et al. 2016, ApJ, 823, 102,
+doi: 10.3847/0004-637X/823/2/102
+Christie, D. A., Mayne, N. J., Zamyatina, M., et al. 2024,
+MNRAS, 532, 3001, doi: 10.1093/mnras/stae1408
+Christie, D. A., Mayne, N. J., Lines, S., et al. 2021,
+MNRAS, 506, 4500, doi: 10.1093/mnras/stab2027
+
+28
+
+Schmidt et al.
+
+contributors, I. 2026, Iris, v3.15.0, Zenodo,
+doi: 10.5281/zenodo.595182
+Coulombe, L.-P., Benneke, B., Challener, R., et al. 2023,
+Nature, 620, 292, doi: 10.1038/s41586-023-06230-1
+Danti, C., Bitsch, B., & Mah, J. 2023, A&A, 679, L7,
+doi: 10.1051/0004-6361/202347501
+Deming, D., Fu, G., Bouwman, J., et al. 2024, PASP, 136,
+084402, doi: 10.1088/1538-3873/ad6692
+Dotter, A. 2016, ApJS, 222, 8,
+doi: 10.3847/0067-0049/222/1/8
+Doyon, R., Hutchings, J. B., Beaulieu, M., et al. 2012, in
+Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 8442, Space Telescopes
+and Instrumentation 2012: Optical, Infrared, and
+Millimeter Wave, ed. M. C. Clampin, G. G. Fazio, H. A.
+MacEwen, & J. Oschmann, Jacobus M., 84422R,
+doi: 10.1117/12.926578
+Doyon, R., Willott, C. J., Hutchings, J. B., et al. 2023,
+PASP, 135, 098001, doi: 10.1088/1538-3873/acd41b
+Drummond, B., Carter, A. L., Hébrard, E., et al. 2019,
+MNRAS, 486, 1123, doi: 10.1093/mnras/stz909
+Drummond, B., Tremblin, P., Baraffe, I., et al. 2016, A&A,
+594, A69, doi: 10.1051/0004-6361/201628799
+Drummond, B., Hébrard, E., Mayne, N. J., et al. 2020,
+A&A, 636, A68, doi: 10.1051/0004-6361/201937153
+Drummond, B., Mayne, N. J., Baraffe, I., et al. 2018, A&A,
+612, A105, doi: 10.1051/0004-6361/201732010
+Edwards, B., Changeat, Q., Baeyens, R., et al. 2020, AJ,
+160, 8, doi: 10.3847/1538-3881/ab9225
+Edwards, B., Changeat, Q., Tsiaras, A., et al. 2023, ApJS,
+269, 31, doi: 10.3847/1538-4365/ac9f1a
+Edwards, J. M., & Slingo, A. 1996, Royal Meteorological
+Society, 122, 689, doi: 10.1089/ast.2015.1422
+Espinoza, N., & Jones, K. 2021, AJ, 162, 165,
+doi: 10.3847/1538-3881/ac134d
+Evans, T. M., Sing, D. K., Kataria, T., et al. 2017, Nature,
+548, 58, doi: 10.1038/nature23266
+Evans-Soma, T. M., Sing, D. K., Barstow, J. K., et al.
+2025, Nature Astronomy, 9, 845,
+doi: 10.1038/s41550-025-02513-x
+
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2019, The Open Journal of Astrophysics, 2, 10,
+doi: 10.21105/astro.1306.2144
+Ferruit, P., Bagnasco, G., Barho, R., et al. 2012, in Society
+of Photo-Optical Instrumentation Engineers (SPIE)
+Conference Series, Vol. 8442, Space Telescopes and
+Instrumentation 2012: Optical, Infrared, and Millimeter
+Wave, ed. M. C. Clampin, G. G. Fazio, H. A. MacEwen,
+& J. Oschmann, Jacobus M., 84422O,
+doi: 10.1117/12.925810
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, PASP, 125, 306, doi: 10.1086/670067
+Fortney, J. J., Lodders, K., Marley, M. S., & Freedman,
+R. S. 2008, ApJ, 678, 1419, doi: 10.1086/528370
+Fortney, J. J., Marley, M. S., Lodders, K., Saumon, D., &
+Freedman, R. 2005, ApJL, 627, L69, doi: 10.1086/431952
+Fu, G., Deming, D., Lothringer, J., et al. 2021, AJ, 162,
+108, doi: 10.3847/1538-3881/ac1200
+Fu, G., Mukherjee, S., Stevenson, K. B., et al. 2025, ApJL,
+989, L17, doi: 10.3847/2041-8213/adf20f
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al.
+2016, A&A, 595, A1, doi: 10.1051/0004-6361/201629272
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al.
+2021, A&A, 649, A1, doi: 10.1051/0004-6361/202039657
+Gapp, C., Evans-Soma, T. M., Barstow, J. K., et al. 2025,
+AJ, 169, 341, doi: 10.3847/1538-3881/ad9c6e
+Gascón, C., López-Morales, M., MacDonald, R. J., et al.
+2025, AJ, 170, 178, doi: 10.3847/1538-3881/ade67e
+Gharib-Nezhad, E., Iyer, A. R., Line, M. R., et al. 2021,
+ApJS, 254, 34, doi: 10.3847/1538-4365/abf504
+Gordon, I. E., Rothman, L. S., Tan, Y., Kochanov, R. V.,
+& Hill, C. 2017, in 72nd International Symposium on
+Molecular Spectroscopy, TJ08,
+doi: 10.15278/isms.2017.TJ08
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al.
+2022, JQSRT, 277, 107949,
+doi: 10.1016/j.jqsrt.2021.107949
+Gorman, M. N., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 1652, doi: 10.1093/mnras/stz2517
+Grant, D., & Wakeford, H. 2024, The Journal of Open
+Source Software, 9, 6816, doi: 10.21105/joss.06816
+
+Fabricius, C., Luri, X., Arenou, F., et al. 2021, A&A, 649,
+A5, doi: 10.1051/0004-6361/202039834
+
+Green, G. 2018, The Journal of Open Source Software, 3,
+695, doi: 10.21105/joss.00695
+
+Feroz, F., & Hobson, M. P. 2008, MNRAS, 384, 449,
+doi: 10.1111/j.1365-2966.2007.12353.x
+
+Guillot, T. 2010, A&A, 520, A27,
+doi: 10.1051/0004-6361/200913396
+
+Feroz, F., Hobson, M. P., & Bridges, M. 2009a, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+
+Hamer, J. H., & Schlaufman, K. C. 2022, AJ, 164, 26,
+doi: 10.3847/1538-3881/ac69ef
+
+—. 2009b, MNRAS, 398, 1601,
+doi: 10.1111/j.1365-2966.2009.14548.x
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+
+KELT-7 b NIRISS
+Harris, G. J., Tennyson, J., Kaminsky, B. M., Pavlenko,
+Y. V., & Jones, H. R. A. 2006, MNRAS, 367, 400,
+doi: 10.1111/j.1365-2966.2005.09960.x
+Haswell, C. A., Fossati, L., Ayres, T., et al. 2012, ApJ, 760,
+79, doi: 10.1088/0004-637X/760/1/79
+Hirata, C. M., & Choi, A. 2020, PASP, 132, 014501,
+doi: 10.1088/1538-3873/ab44f7
+Høg, E., Fabricius, C., Makarov, V. V., et al. 2000, A&A,
+355, L27
+Horne, K. 1986, PASP, 98, 609, doi: 10.1086/131801
+Huang, X., Gamache, R. R., Freedman, R. S., Schwenke,
+D. W., & Lee, T. J. 2014, JQSRT, 147, 134,
+doi: 10.1016/j.jqsrt.2014.05.015
+Hubeny, I., Burrows, A., & Sudarsky, D. 2003, ApJ, 594,
+1011, doi: 10.1086/377080
+Hunter, J. D. 2007, Computing in science & engineering, 9,
+90
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6, doi: 10.1051/0004-6361/201219058
+Jermyn, A. S., Bauer, E. B., Schwab, J., et al. 2023, ApJS,
+265, 15, doi: 10.3847/1538-4365/acae8d
+John, T. L. 1988, A&A, 193, 189
+Johnston, H. F., Panić, O., & Liu, B. 2024, MNRAS, 527,
+2303, doi: 10.1093/mnras/stad3254
+Jones, E., Oliphant, T., Peterson, P., et al. 2024, SciPy:
+Open source scientific tools for Python.
+http://www.scipy.org/
+Jones, K., & Espinoza, N. 2022, Journal of Open Source
+Software, 7, 2382, doi: 10.21105/joss.02382
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Nature, 614, 649, doi: 10.1038/s41586-022-05269-w
+Kahle, K. A., Mollière, P., Kreidberg, L., et al. 2026, arXiv
+e-prints, arXiv:2606.21855,
+doi: 10.48550/arXiv.2606.21855
+Karman, T., Gordon, I. E., van der Avoird, A., et al. 2019,
+Icarus, 328, 160, doi: 10.1016/j.icarus.2019.02.034
+Kitzmann, D., & Heng, K. 2018, MNRAS, 475, 94,
+doi: 10.1093/mnras/stx3141
+Kitzmann, D., & Stock, J. 2018, FastChem: An ultra-fast
+equilibrium chemistry, Astrophysics Source Code
+Library, record ascl:1804.025. http://ascl.net/1804.025
+Koike, C., Kaito, C., Yamamoto, T., et al. 1995, Icarus,
+114, 203, doi: 10.1006/icar.1995.1055
+Kostogryz, N., Shapiro, A. I., Witzke, V., et al. 2023,
+Research Notes of the American Astronomical Society, 7,
+39, doi: 10.3847/2515-5172/acc180
+Kostogryz, N. M., Witzke, V., Shapiro, A. I., et al. 2022,
+A&A, 666, A60, doi: 10.1051/0004-6361/202243722
+Kreidberg, L. 2015, PASP, 127, 1161, doi: 10.1086/683602
+
+29
+
+Lallement, R., Vergely, J. L., Babusiaux, C., & Cox,
+N. L. J. 2022, A&A, 661, A147,
+doi: 10.1051/0004-6361/202142846
+Lanza, A. F., Pagano, I., Leto, G., et al. 2009, A&A, 493,
+193, doi: 10.1051/0004-6361:200810591
+Lanza, A. F., Bonomo, A. S., Pagano, I., et al. 2011, A&A,
+525, A14, doi: 10.1051/0004-6361/201015245
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, The
+Astrophysical Journal Supplement Series, 216, 15,
+doi: 10.1088/0067-0049/216/1/15
+Lienert, J. L., Bitsch, B., & Henning, T. 2024, A&A, 691,
+A72, doi: 10.1051/0004-6361/202348798
+Lindegren, L., Bastian, U., Biermann, M., et al. 2021a,
+A&A, 649, A4, doi: 10.1051/0004-6361/202039653
+Lindegren, L., Klioner, S. A., Hernández, J., et al. 2021b,
+A&A, 649, A2, doi: 10.1051/0004-6361/202039709
+Liu, R., Wang, L.-C., Rustamkulov, Z., & Sing, D. K. 2025,
+AJ, 169, 335, doi: 10.3847/1538-3881/adcba7
+Lodi, L., Yurchenko, S. N., & Tennyson, J. 2015, Molecular
+Physics, 113, 1998, doi: 10.1080/00268976.2015.1029996
+Lothringer, J. D., Lowson, N., & Fu, G. 2026, AJ, 171, 31,
+doi: 10.3847/1538-3881/ae1b8e
+Lothringer, J. D., Rustamkulov, Z., Sing, D. K., et al. 2021,
+ApJ, 914, 12, doi: 10.3847/1538-4357/abf8a9
+Lothringer, J. D., Bennett, K. A., Sing, D. K., et al. 2025,
+AJ, 169, 274, doi: 10.3847/1538-3881/adc117
+MacDonald, R. J. 2023, The Journal of Open Source
+Software, 8, 4873, doi: 10.21105/joss.04873
+MacDonald, R. J., & Agrawal, A. 2024, GitHub MartianColonist/Cthulhu: A Python package to calculate
+cross sections for substellar atmospheres — github.com,
+https://github.com/MartianColonist/Cthulhu
+MacDonald, R. J., & Lewis, N. K. 2022, ApJ, 929, 20,
+doi: 10.3847/1538-4357/ac47fe
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+Madhusudhan, N., Bitsch, B., Johansen, A., & Eriksson, L.
+2017, MNRAS, 469, 4102, doi: 10.1093/mnras/stx1139
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637X/707/1/24
+Maı́z-Apellániz, J. 2005, PASP, 117, 615,
+doi: 10.1086/430370
+Mak, M. T., Sergeev, D. E., Mayne, N. J., et al. 2025,
+MNRAS, 542, 1873, doi: 10.1093/mnras/staf1250
+Mang, J., Batalha, N. E., Morley, C. V., et al. 2026, ApJ,
+1000, 98, doi: 10.3847/1538-4357/ae47ff
+Marley, M., Saumon, D., Morley, C., et al. 2021, Sonora
+Bobcat: cloud-free, substellar atmosphere models,
+spectra, photometry, evolution, and chemistry, Zenodo,
+doi: 10.5281/ZENODO.5063476
+
+30
+
+Schmidt et al.
+
+Marley, M. S., & McKay, C. P. 1999, Icarus, 138, 268,
+doi: 10.1006/icar.1998.6071
+Marley, M. S., Saumon, D., Visscher, C., et al. 2021, ApJ,
+920, 85, doi: 10.3847/1538-4357/ac141d
+Martin, D. C., Fanson, J., Schiminovich, D., et al. 2005,
+ApJL, 619, L1, doi: 10.1086/426387
+Mayne, N. J., Baraffe, I., Acreman, D. M., et al. 2014a,
+Geoscientific Model Development, 7, 3059,
+doi: 10.5194/gmd-7-3059-2014
+—. 2014b, A&A, 561, A1,
+doi: 10.1051/0004-6361/201322174
+Mayne, N. J., Debras, F., Baraffe, I., et al. 2017, A&A, 604,
+A79, doi: 10.1051/0004-6361/201730465
+McKay, C. P., Pollack, J. B., & Courtin, R. 1989, Icarus,
+80, 23, doi: 10.1016/0019-1035(89)90160-7
+McKemmish, L. K., Masseron, T., Hoeijmakers, H. J., et al.
+2019, MNRAS, 488, 2836, doi: 10.1093/mnras/stz1818
+McKemmish, L. K., Yurchenko, S. N., & Tennyson, J. 2016,
+MNRAS, 463, 771, doi: 10.1093/mnras/stw1969
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+Morton, T. D. 2015, isochrones: Stellar model grid package,
+Astrophysics Source Code Library.
+http://ascl.net/1503.010
+Mukherjee, S., Batalha, N. E., Fortney, J. J., & Marley,
+M. S. 2023, ApJ, 942, 71, doi: 10.3847/1538-4357/ac9f48
+Mukherjee, S., Schlawin, E., Bell, T. J., et al. 2025, ApJL,
+982, L39, doi: 10.3847/2041-8213/adba46
+Mukherjee, S., Sing, D. K., Fu, G., et al. 2026, Science, 392,
+858, doi: 10.1126/science.adx5903
+Mulders, G. D., Pascucci, I., & Apai, D. 2015, ApJ, 798,
+112, doi: 10.1088/0004-637X/798/2/112
+Mullens, E., Lewis, N. K., & MacDonald, R. J. 2024, ApJ,
+977, 105, doi: 10.3847/1538-4357/ad8575
+Nasedkin, E., Mollière, P., & Blain, D. 2024, The Journal of
+Open Source Software, 9, 5875, doi: 10.21105/joss.05875
+Nataf, D. M., Schlaufman, K. C., Reggiani, H., & Hahn, I.
+2024, ApJ, 976, 87, doi: 10.3847/1538-4357/ad7c4e
+Newville, M., Otten, R., Nelson, A., et al. 2024,
+lmfit/lmfit-py: 1.3.2, 1.3.2, Zenodo,
+doi: 10.5281/zenodo.598352
+Ochsenbein, F., Bauer, P., & Marcout, J. 2000, A&AS, 143,
+23, doi: 10.1051/aas:2000169
+Owens, A., Yurchenko, S. N., & Tennyson, J. 2024,
+MNRAS, 530, 4004, doi: 10.1093/mnras/stae1110
+Parmentier, V., Line, M. R., Bean, J. L., et al. 2018, A&A,
+617, A110, doi: 10.1051/0004-6361/201833059
+Patel, J. A., & Espinoza, N. 2022, AJ, 163, 228,
+doi: 10.3847/1538-3881/ac5f55
+
+Patrascu, A. T., Yurchenko, S. N., & Tennyson, J. 2015,
+MNRAS, 449, 3613, doi: 10.1093/mnras/stv507
+Paxton, B., Bildsten, L., Dotter, A., et al. 2011, ApJS, 192,
+3, doi: 10.1088/0067-0049/192/1/3
+Paxton, B., Cantiello, M., Arras, P., et al. 2013, ApJS, 208,
+4, doi: 10.1088/0067-0049/208/1/4
+Paxton, B., Schwab, J., Bauer, E. B., et al. 2018, ApJS,
+234, 34, doi: 10.3847/1538-4365/aaa5a8
+Paxton, B., Smolec, R., Schwab, J., et al. 2019, ApJS, 243,
+10, doi: 10.3847/1538-4365/ab2241
+Pelletier, S., Benneke, B., Ali-Dib, M., et al. 2023, Nature,
+619, 491, doi: 10.1038/s41586-023-06134-0
+Pelletier, S., Coulombe, L.-P., Splinter, J., et al. 2026,
+A&A, 706, A2, doi: 10.1051/0004-6361/202556985
+Perez, F., & Granger, B. E. 2007, Computing in Science
+and Engineering, 9, 21, doi: 10.1109/MCSE.2007.53
+Pirzkal, N. 2020, Updated Calibration of the UVIS G280
+Grism, Instrument Science Report WFC3 2020-9, 27
+pages
+Plazas, A. A., Shapiro, C., Smith, R., Huff, E., & Rhodes, J.
+2018, PASP, 130, 065004, doi: 10.1088/1538-3873/aab820
+Pluriel, W., Whiteford, N., Edwards, B., et al. 2020, AJ,
+160, 112, doi: 10.3847/1538-3881/aba000
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Pont, F., Zucker, S., & Queloz, D. 2006, MNRAS, 373, 231,
+doi: 10.1111/j.1365-2966.2006.11012.x
+Prinoth, B., Hoeijmakers, H. J., Kitzmann, D., et al. 2022,
+Nature Astronomy, 6, 449,
+doi: 10.1038/s41550-021-01581-z
+Rathcke, A. D., MacDonald, R. J., Barstow, J. K., et al.
+2021, AJ, 162, 138, doi: 10.3847/1538-3881/ac0e99
+Reggiani, H., Galarza, J. Y., Schlaufman, K. C., et al. 2024,
+AJ, 167, 45, doi: 10.3847/1538-3881/ad0f93
+Reggiani, H., Schlaufman, K. C., Healy, B. F., Lothringer,
+J. D., & Sing, D. K. 2022, AJ, 163, 159,
+doi: 10.3847/1538-3881/ac4d9f
+Riello, M., De Angeli, F., Evans, D. W., et al. 2021, A&A,
+649, A3, doi: 10.1051/0004-6361/202039587
+Rooney, C. M., Batalha, N. E., Gao, P., & Marley, M. S.
+2022, ApJ, 925, 33, doi: 10.3847/1538-4357/ac307a
+Roth, A., Parmentier, V., & Hammond, M. 2024, Monthly
+Notices of the Royal Astronomical Society, 531, 1056,
+doi: 10.1093/mnras/stae984
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Rothman, L. S., Gordon, I. E., Babikov, Y., et al. 2013,
+JQSRT, 130, 4, doi: 10.1016/j.jqsrt.2013.07.002
+Rowell, N., Davidson, M., Lindegren, L., et al. 2021, A&A,
+649, A11, doi: 10.1051/0004-6361/202039448
+
+KELT-7 b NIRISS
+Rustamkulov, Z., Sing, D. K., Liu, R., & Wang, A. 2022,
+ApJL, 928, L7, doi: 10.3847/2041-8213/ac5b6f
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Sainsbury-Martinez, F., Wang, P., Fromang, S., et al. 2019,
+A&A, 632, A114, doi: 10.1051/0004-6361/201936445
+Salpeter, E. E. 1955, ApJ, 121, 161, doi: 10.1086/145971
+Schmidt, S. P., & Schlaufman, K. C. 2026, AJ, 171, 157,
+doi: 10.3847/1538-3881/ae3c11
+Schmidt, S. P., Thorngren, D. P., & Schlaufman, K. C.
+2026, ApJ, 1001, 35, doi: 10.3847/1538-4357/ae4c5e
+Schmidt, S. P., Schlaufman, K. C., Ding, K., et al. 2023,
+AJ, 166, 225, doi: 10.3847/1538-3881/ad0135
+Schmidt, S. P., MacDonald, R. J., Tsai, S.-M., et al. 2025,
+AJ, 170, 298, doi: 10.3847/1538-3881/ae019a
+Seager, S., & Mallén-Ornelas, G. 2003, ApJ, 585, 1038,
+doi: 10.1086/346105
+Sedaghati, E., Boffin, H. M. J., MacDonald, R. J., et al.
+2017, Nature, 549, 238, doi: 10.1038/nature23651
+Sergeev, D. E., & Zamyatina, M. 2024, Aeolus - a Python
+library for the analysis and visualisation of climate model
+output., 24.11.1.2, Zenodo, doi: 10.5281/zenodo.14030062
+Sing, D. K. 2010, A&A, 510, A21,
+doi: 10.1051/0004-6361/200913675
+Sing, D. K., Lecavelier des Etangs, A., Fortney, J. J., et al.
+2013, MNRAS, 436, 2956, doi: 10.1093/mnras/stt1782
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068
+Sing, D. K., Lavvas, P., Ballester, G. E., et al. 2019, AJ,
+158, 91, doi: 10.3847/1538-3881/ab2986
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831, doi: 10.1038/s41586-024-07395-z
+Sing, D. K., Lothringer, J. D., Valenti, J. A., et al. 2026,
+AJ, 172, 248, doi: 10.3847/1538-3881/aea21e
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ,
+131, 1163, doi: 10.1086/498708
+Sozzetti, A., Torres, G., Charbonneau, D., et al. 2007, ApJ,
+664, 1190, doi: 10.1086/519214
+Splinter, J., Coulombe, L.-P., Frazier, R. C., et al. 2025,
+AJ, 170, 323, doi: 10.3847/1538-3881/ae0e52
+Stassun, K. G., Collins, K. A., & Gaudi, B. S. 2017, AJ,
+153, 136, doi: 10.3847/1538-3881/aa5df3
+Stassun, K. G., Oelkers, R. J., Paegert, M., et al. 2019, AJ,
+158, 138, doi: 10.3847/1538-3881/ab3467
+Tabernero, H. M., Zapatero Osorio, M. R., Allende Prieto,
+C., et al. 2022, MNRAS, 515, 1247,
+doi: 10.1093/mnras/stac1759
+Thorngren, D., Gao, P., & Fortney, J. J. 2019, ApJL, 884,
+L6, doi: 10.3847/2041-8213/ab43d0
+
+31
+
+Thorngren, D. P., & Fortney, J. J. 2018, AJ, 155, 214,
+doi: 10.3847/1538-3881/aaba13
+Thorngren, D. P., Sing, D. K., & Mukherjee, S. 2026, ApJS,
+283, 10, doi: 10.3847/1538-4365/ae0e71
+Toon, O. B., McKay, C. P., Ackerman, T. P., &
+Santhanam, K. 1989, J. Geophys. Res., 94, 16287,
+doi: 10.1029/JD094iD13p16287
+Torra, F., Castañeda, J., Fabricius, C., et al. 2021, A&A,
+649, A10, doi: 10.1051/0004-6361/202039637
+Townsend, R., & Lopez, A. 2023, The Journal of Open
+Source Software, 8, 4602, doi: 10.21105/joss.04602
+Tremblin, P., Amundsen, D. S., Mourier, P., et al. 2015,
+ApJL, 804, L17, doi: 10.1088/2041-8205/804/1/L17
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+van Dokkum, P. G. 2001, PASP, 113, 1420,
+doi: 10.1086/323894
+Venot, O., Bounaceur, R., Dobrijevic, M., et al. 2019, A&A,
+624, A58, doi: 10.1051/0004-6361/201834861
+Venot, O., Hébrard, E., Agúndez, M., et al. 2012, A&A,
+546, A43, doi: 10.1051/0004-6361/201219310
+Vergely, J. L., Lallement, R., & Cox, N. L. J. 2022, A&A,
+664, A174, doi: 10.1051/0004-6361/202243319
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Wakeford, H. R., & Sing, D. K. 2015, A&A, 573, A122,
+doi: 10.1051/0004-6361/201424207
+Wang, L.-C., Rustamkulov, Z., Sing, D. K., et al. 2026, AJ,
+171, 147, doi: 10.3847/1538-3881/ae231b
+Wenger, M., Ochsenbein, F., Egret, D., et al. 2000, A&AS,
+143, 9, doi: 10.1051/aas:2000332
+Wilzewski, J. S., Gordon, I. E., Kochanov, R. V., Hill, C.,
+& Rothman, L. S. 2016, JQSRT, 168, 193,
+doi: 10.1016/j.jqsrt.2015.09.003
+Winn, J. N., Holman, M. J., Torres, G., et al. 2008, ApJ,
+683, 1076, doi: 10.1086/589737
+Wood, N., Staniforth, A., White, A., et al. 2014, Quarterly
+Journal of the Royal Meteorological Society, 140, 1505,
+doi: 10.1002/qj.2235
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al.
+2010, AJ, 140, 1868, doi: 10.1088/0004-6256/140/6/1868
+Yee, S. W., Winn, J. N., Knutson, H. A., et al. 2020, ApJL,
+888, L5, doi: 10.3847/2041-8213/ab5c16
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, MNRAS, 528, 3719, doi: 10.1093/mnras/stae148
+Yurchenko, S. N., Tennyson, J., Syme, A.-M., et al. 2022,
+MNRAS, 510, 903, doi: 10.1093/mnras/stab3267
+
+32
+
+Schmidt et al.
+
+Zamyatina, M., Hébrard, E., Drummond, B., et al. 2023,
+
+MNRAS, 519, 3129, doi: 10.1093/mnras/stac3432
+
+Zamyatina, M., Christie, D. A., Hébrard, E., et al. 2024,
+arXiv e-prints, arXiv:2402.14535,
+doi: 10.48550/arXiv.2402.14535
+Zhou, G., Latham, D. W., Bieryla, A., et al. 2016, MNRAS,
+460, 3376, doi: 10.1093/mnras/stw1107
+
+33
+
+KELT-7 b NIRISS
+Table 6. Model Opacity/Line List Sources and Retrieval Configuration
+Molecule
+
+POSEIDON
+
+petitRADTRANS
+
+PICASO
+
+H2 O
+CH4
+CO
+
+Polyansky et al. (2018)
+Yurchenko et al. (2024)
+Li et al. (2015)
+
+Polyansky et al. (2018)
+—
+Li et al. (2015)
+
+CO2
+HCN
+H2 S
+SO2
+OCS
+
+Yurchenko et al. (2020)
+Barber et al. (2014)
+Azzam et al. (2016)
+Underwood et al. (2016)
+Owens et al. (2024)
+
+Yurchenko et al. (2020)
+Harris et al. (2006)
+Azzam et al. (2016)
+—
+—
+
+TiO
+
+McKemmish et al. (2019)
+
+—
+
+VO
+
+McKemmish et al. (2016)
+
+—
+
+SiO
+AlO
+SH
+FeH
+NH3
+K
+Na
+H−
+
+Yurchenko et al. (2022)
+Patrascu et al. (2015)
+Gorman et al. (2019)
+Lodi et al. (2015)
+—
+—
+—
+John (1988)
+
+—
+—
+—
+—
+Gordon et al. (2022)
+Mollière et al. (2019)
+Allard et al. (2019)
+—
+
+Polyansky et al. (2018)
+—
+Li et al. (2015),
+Rothman et al. (2010),
+Gordon et al. (2017),
+Huang et al. (2014)
+—
+Azzam et al. (2015)
+—
+Rothman et al. (2013) &
+Wilzewski et al. (2016)
+McKemmish et al. (2019) &
+Gharib-Nezhad et al. (2021)
+McKemmish et al. (2016) &
+Gharib-Nezhad et al. (2021)
+—
+—
+—
+—
+—
+—
+—
+John (1988)
+
+APPENDIX
+
+A. DEMONSTRATION OF CHARGE MIGRATION IN NIRSPEC PRISM
+
+In addition to NIRISS, we expect that the other JWST instruments’ detectors should exhibit charge migration as
+we have shown in Section 2. As an example, we show in Figure 16 a relative nonlinearity figure similar to Figure 1 for
+the NIRSpec PRISM observations of TOI-5205. Like NIRISS, these observations exhibit alternating rows of positive
+and negative relative nonlinearity indicative of charge migration, which largely cancels when summed together. This
+suggests that our late-ramp-fit methodology will be broadly applicable to JWST time series observations with counts
+close to the detector limits.
+B. ATMOSPHERE MODEL COMPARISON
+
+In Table 6 we enumerate the opacity sources used in
+the Bayesian inference of KELT-7 b’s atmosphere in Section 6. We then describe the retrieval configurations in
+Table 7. The majority of the overlapping molecules have
+the same sources across the three codes.
+
+C. petitRADTRANS LINE LIST COMPARISON
+
+While attempting to recreate the results of Ahrer et al.
+(2025)’s petitRADTRANS retrieval analysis, we found
+that the atmospheric constraints were sensitive to the
+choice of line lists. We originally used HITEMP as our
+source for H2 O opacity data (Rothman et al. 2010) and
+included an expanded list of high-temperature species,
+including SiO (Yurchenko et al. 2022), TiO (McKem-
+
+34
+
+(f4 f3 ) (f2 f1 ) [DN]
+
+f2 f1 [DN / frame]
+
+104
+103
+
+20
+
+102
+
+10
+0
+
+30
+
+101
+0
+
+100
+
+200
+
+300
+
+400
+
+500
+
+100
+
+(b) (f3 f2)/(f2 f1) 1
+4
+2
+
+20
+
+0
+
+10
+
+[%]
+
+30
+
+NIRSpec PRISM charge migration (TOI-5205 b)
+(a) reference first frame difference f2 f1
+
+2
+4
+
+0
+
+200
+0
+200
+
+row 14
+row 15
+
+400
+0
+
+30
+
+100
+
+200
+
+300
+
+row 16
+rows 14+15+16
+400
+
+500
+
+(c) (f4 f3)/(f2 f1) 1
+4
+2
+
+20
+
+0
+
+10
+
+[%]
+
+Detector Y (row)
+
+(f3 f2 ) (f2 f1 ) [DN]
+
+Detector Y (row)
+
+Detector Y (row)
+
+Schmidt et al.
+
+2
+4
+
+0
+
+200
+0
+200
+
+row 14
+row 15
+
+400
+0
+
+100
+
+200
+
+300
+
+Detector X (column)
+
+row 16
+rows 14+15+16
+400
+
+500
+
+Figure 16. Demonstration of charge migration in the NIRSpec PRISM detector during the observation of TOI-5205 b (Cañas
+et al. 2026, available at https://doi.org/10.17909/29st-dz13). In panel (a), we show the difference between the first two frames
+as a point of reference, and plot as dotted horizontal white lines the NIRSpec PRISM trace. In panels (b) and (c) we show the
+relative nonlinearity following the same calculation as in Figure 1, but with the third frame (b) and the fourth frame (c). The
+lower panels of (b) and (c) show the relative nonlinearity of the rows near the middle of the trace, with the sum of the three
+as the black line. The same structure of low and high relative nonlinearity that follows the PSF peak gradient seen in NIRISS
+is also present in NIRSpec data, motivating the use of our late-ramp-fit methodology for the other JWST instruments.
+
+35
+
+KELT-7 b NIRISS
+Table 7. Atmospheric Retrieval Configuration Comparison
+Model Setting
+
+POSEIDON
+
+Atmospheric Model
+Pressure Grid
+10−7 –102 bar
+Number of Layers
+150
+Molecules Included
+H2 O, CH4 , CO, CO2 , HCN,
+SO2 , H2 S, OCS, TiO, VO,
+SiO, AlO, FeH, SH, H−
+He/H2 Ratio
+0.17
+P-T Profile Treatment
+Madhusudhan & Seager (2009)
+Cloud Treatment
+Mie Scattering
+(citation)
+(Mullens et al. 2024)
+Hydrostatic Boundary Condition
+log10 Pref
+Stellar Contamination Model
+Rathcke et al. (2021) One-spot
+Data Used
+HST WFC3/UVIS, JWST NIRISS,
+JWST NIRSpec/G395H
+Spectral Model
+Model Wavelength Grid
+0.2–5.3 µm
+Native Opacity Resolution
+0.01 cm−1
+Opacity Sampling Resolution
+R = 20,000
+Retrieval Priors and Settings
+Planetary Surface Gravity (log10 gp )
+3.09 (fixed)
+Reference Pressure (log10 (Pref / bar))
+10−3 (fixed)
+Reference Radius (Rp, ref )
+N (1.56, 0.312 ) RJup
+Atmospheric Temperature (Tref )
+U(750, 2500) K
+1
+T (P ) Profile Curvature 1 (α1 )
+U(0.3, 2.00) K− 2
+1
+T (P ) Profile Curvature 2 (α2 )
+U(0.3, 2.00) K− 2
+T (P ) Profile Region 1 (log10 (P1 / bar))
+U(−6, 0)
+T (P ) Profile Region 2 (log10 (P2 / bar))
+U(−6, 0)
+T (P ) Profile Region 3 (log10 (P3 / bar))
+U(−2, 2)
+2 −1
+Infrared Opacity (log10 (κIR / cm g ))
+—
+Optical/Infrared Opacity Ratio (log10 (γ))
+—
+Intrinsic Temperature (Tint )
+—
+Cloud Top Pressure (log10 (Pcloud / bar))
+U(−6, 1)
+Aerosol Volume Mixing Ratio (log10 Al2 O3 )
+U(−30, −1)
+Aerosol Particle Size (log10 (rAl2 O3 /µm))
+U(−3, −1)
+Slab Pressure Extent (∆ log10 Pslab )
+U(0, 7)
+Stellar Photosphere Temperature Tphot
+N (6632, 602 ) K
+Stellar Heterogeneity Temperature Thet
+U(4738, 8122) K
+Stellar Heterogeneity Fraction fhet
+U(0, 0.5)
+Free Chem Molecule Volume Mixing Ratio (log10 Xi )
+U(−12, −0.3)
+Equilibrium Chem Metallicity (log10 [M/H])
+U(0.5, 4.0)
+Equilibrium Chem C/O
+U(0.2, 2.0)
+Data Offset 1 (δrel, 1 )
+U(−750, 750) ppm
+Data Offset 2 (δrel, 2 )
+U(−750, 750) ppm
+Data Offset 3 (δrel, 3 )
+U(−750, 750) ppm
+MultiNest Live Points
+1000
+Retrieval Code Availability
+POSEIDON GitHub
+
+petitRADTRANS
+10−6 –103 bar
+80
+H2 O, CO, CO2 , NH3 ,
+H2 S, HCN, K, Na
+0.17
+Guillot (2010)
+Opaque Cloud
+—
+log10 Pref
+—
+JWST NIRISS, JWST
+NIRSpec/G395H
+0.85-5.2 µm
+R = 1,000
+–
+3.129 (fixed)
+10−1 (fixed)
+U(1.25, 2.00) RJup
+U(1000, 4000) K
+—
+—
+—
+—
+—
+U(−4, 2)
+U(−3, 3)
+500 K (Fixed)
+U(−6, 2)
+—
+—
+—
+—
+—
+—
+—
+U(−1.0, 3.0)
+U(0.1, 1.6)
+U(−1000, 1000) ppm
+U(−1000, 1000) ppm
+—
+1000
+petitRADTRANS GitLab
+
+Note—petitRADTRANS uses the planetary surface gravity from Ahrer et al. (2025) to facilitate a direct comparison
+with that analysis. Gaussian priors are summarized as N (µ, σ 2 ), where µ and σ are the mean and standard
+deviation, respectively. Tref refers to the top-of-atmosphere temperature for POSEIDON, while for petitRADTRANS it
+represents the equilibrium temperature. As petitRADTRANS lacks a stellar photosphere inhomogeneity treatment, our
+retrievals with it only consider the JWST NIRISS and JWST NIRSpec data.
+
+36
+
+Schmidt et al.
+
+HITEMP, No Hi-T species
+HITEMP, Hi-T species
+POKAZATEL ExoMol
+
+C/O = 0.60+0.22
+0.36
+C/O = 0.57+0.20
+0.34
+C/O = 0.64+0.17
+0.28
+0.90
+0.75
+0.60
+0.45
+0.30
+0.15
+
+log PCloud = 1.21+2.14
+2.20
+log PCloud = 1.08+2.14
+2.28
+log PCloud = 2.72+3.13
+1.88
+
+1.5
+0.0
+1.5
+3.0
+
+C/O Ratio
+
+1.5
+
+1.5
+0.0
+
+3.0
+
+4.5
+
+0.1
+5
+0.3
+0
+0.4
+5
+0.6
+0
+0.7
+5
+0.9
+0
+
+Metallicity
+
+1.8
+
+1.2
+
+0.6
+
+0.6
+0.0
+
+4.5
+
+1.2
+
+Cloudtop Pressure (bar)
+
+C/O Ratio
+
+Metallicity
+
+log [M/H] = 0.88+0.82
+0.80
+log [M/H] = 0.80+0.92
+0.82
+log [M/H] = 1.02+0.48
+0.83
+
+Cloudtop Pressure (bar)
+
+Figure 17. Comparison of posterior distributions of our petitRADTRANS retrievals with differing line lists on the JWST
+NIRSpec/G395H observations presented in Ahrer et al. (2025). When we use the ExoMol POKAZATEL line list for H2 O
+(Polyansky et al. 2018), we can recreate the results of Ahrer et al. (2025)’s petitRADTRANS retrievals. The differing results from
+our retrievals on the combination of NIRISS and NIRSpec therefore reflect the additional information from NIRISS rather than
+a difference in model inputs.
+
+mish et al. 2019), and VO (McKemmish et al. 2016).
+Our [M/H], C/O, and Pcloud measurement were far less
+constraining than in Ahrer et al. (2025), with long tails
+towards both high and low metallicity and C/O. Removing the high-temperature species only had a small effect
+on the posterior distributions. We then tested replacing
+the HITEMP H2 O line list with the ExoMol POKAZATEL list (Polyansky et al. 2018), resulting in posteriors
+that matched Ahrer et al. (2025) to < 0.2σ. This demonstrates that we can recreate the results of Ahrer et al.
+(2025) with an identical retrieval setup; therefore, our
+results when including NIRISS/SOSS data reflect the
+additional information from those observations rather
+than a difference in retrieval setup.
+
+D. EQUILIBRIUM RETRIEVAL/BAYESIAN
+
+ANALYSIS CORNER PLOTS
+Here we show for documentation purposes the corner plots for our equilibrium retrievals/Bayesian grid
+fitting analysis: Figure 18 for POSEIDON, Figure 19 for
+petitRADTRANS, and Figure 20 for PICASO.
+
+37
+
+KELT-7 b NIRISS
+
+Ref. Temp. (K)
+
+T(P) Pressure 3
+
+T(P) Pressure 2
+
+T(P) Pressure 1
+
+T(P) Slope 2
+
+T(P) Slope 1
+
+Ref. Radius (RJup)
+
+Rref = 1.51+0.00
+0.00
+
+a1 = 1.00+0.65
+0.54
+
+2.1
+1.8
+1.5
+1.2
+0.9
+0.6
+0.3
+2.1
+1.8
+1.5
+1.2
+0.9
+0.6
+0.3
+0.0
+1.5
+3.0
+4.5
+6.0
+0.0
+1.5
+3.0
+4.5
+6.0
+
+a2 = 1.16+0.55
+0.54
+
+log P1 = 2.92+1.69
+1.76
+
+log P2 = 3.27+1.86
+1.77
+
+log P3 = 0.23+1.15
+1.24
+
+1.6
+0.8
+0.0
+0.8
+1.6
+2320
+2240
+2160
+2080
+2000
+1920
+
+Tref = 2040.96+50.53
+33.47
+
+C/O = 0.21+0.01
+0.00
+
+Aerosol Size ( m)
+
+1.2
+1.6
+2.0
+2.4
+2.8
+0
+5
+10
+15
+20
+25
+30
+
+log [M/H] = 1.91+0.06
+0.06
+
+log Ptop = 1.86+1.86
+2.38
+
+log Pslab = 3.54+2.33
+2.29
+
+log rm = 2.03+0.65
+0.64
+
+log XAl2O3 = 17.91+9.98
+7.96
+
+NRS1 = 100.90+6.32
+6.19
+
+120
+110
+100
+90
+80
+
+NRS2 = 59.11+6.30
+6.04
+
+T(P) Pressure 2
+
+T(P) Pressure 3
+
+192
+0
+200
+0
+208
+0
+216
+0
+224
+0
+02.1320
+95
+0.2
+10
+0.2
+25
+0.2
+40
+0.2
+55
+0.2
+7
+1.60
+8
+1.7
+6
+1.8
+4
+1.9
+2
+2.0
+0
+2.0
+8
+Ref. Temp. (K)
+
+C/O Ratio
+
+Metallicity
+
+80
+90
+100
+110
+120
+30
+40
+50
+60
+70
+80
+
+T(P) Pressure 1
+
+30
+25
+20
+15
+10
+5
+0
+
+T(P) Slope 2
+
+2.8
+2.4
+2.0
+1.6
+1.2
+
+T(P) Slope 1
+
+6.0
+4.5
+3.0
+1.5
+0.0
+1.5
+0.0
+1.5
+3.0
+4.5
+6.0
+7.5
+
+Ref. Radius (RJup)
+
+1.6
+0.8
+0.0
+0.8
+1.6
+
+80
+70
+60
+50
+40
+30
+
+1.5
+1.5064
+1.5070
+1.5076
+1.5082
+1.5088
+1.5094
+100
+0.3
+0.6
+0.9
+1.2
+1.5
+1.8
+2.1
+0.3
+0.6
+0.9
+1.2
+1.5
+1.8
+2.1
+6.0
+4.5
+3.0
+1.5
+0.0
+6.0
+4.5
+3.0
+1.5
+0.0
+
+NRS2 Offset (ppm) NRS1 Offset (ppm)
+
+Metallicity
+Cloud Slab Extent Cloudtop Pressure (bar)
+
+2.08
+2.00
+1.92
+1.84
+1.76
+1.68
+1.5
+0.0
+1.5
+3.0
+4.5
+6.0
+7.5
+6.0
+4.5
+3.0
+1.5
+0.0
+
+Aerosol VMR
+
+C/O Ratio
+
+0.270
+0.255
+0.240
+0.225
+0.210
+0.195
+
+Cloudtop Pressure (bar) Cloud Slab Extent
+
+Aerosol Size ( m)
+
+Aerosol VMR
+
+NRS1 Offset (ppm) NRS2 Offset (ppm)
+
+Figure 18. Corner plot showing the posterior of our POSEIDON equilibrium chemistry retrieval. The solid regions in each
+covariance plot represent the 1-σ region of the posterior; likewise, the solid and dashed lines represent the 2-σ and 3-σ regions.
+More details about the priors are available in Table 7.
+
+38
+
+Schmidt et al.
+
+Metallicity
+
+[M/H] = 2.06+0.06
+0.06
+
+NRS2 Offset (ppm) NRS1 Offset (ppm)
+
+C/O Ratio
+
+C/O = 0.73+0.01
+0.01
+0.75
+0.60
+0.45
+0.30
+0.15
+0.00
+120
+105
+90
+75
+60
+45
+
+NRS1 = 88.57+8.15
+8.43
+
+NRS2 = 18.38+9.19
+8.47
+
+60
+45
+30
+15
+0
+15
+
+Rref = 1.55+0.00
+0.00
+
+Teq = 1572.53+61.64
+68.23
+
+log = 1.29+0.11
+0.11
+
+log IR = 0.56+0.16
+0.17
+
+0.0
+0.4
+0.8
+1.2
+1.6
+2.0
+2
+1
+0
+1
+2
+3
+Metallicity
+
+C/O Ratio
+
+45
+60
+75
+90
+105
+120
+15
+0
+15
+30
+45
+60
+1.5
+2
+1.5 5
+1.530
+1.535
+1.540
+1.545
+1.550
+55
+120
+0
+160
+0
+200
+0
+240
+0
+280
+0
+320
+0
+0.8
+1.2
+1.6
+2.0
+2.4
+2.8
+2.0
+1.6
+1.2
+0.8
+0.4
+0.0
+3
+2
+1
+0
+1
+2
+
+log Pcloud = 0.62+1.76
+0.45
+
+1.2
+0.6
+0.0
+0.6
+1.2
+1.8
+2.4
+0.0
+0
+0.1
+5
+0.3
+0
+0.4
+5
+0.6
+0
+0.7
+5
+
+Cloud Pressure (bar)
+
+T(P) IR Opac.
+
+T(P) O/IR Opac. Ratio T(P) Equil. Temp (K) Ref. Radius (RJup)
+
+1.555
+1.550
+1.545
+1.540
+1.535
+1.530
+1.525
+3200
+2800
+2400
+2000
+1600
+1200
+2.8
+2.4
+2.0
+1.6
+1.2
+0.8
+
+NRS1 Offset (ppm) NRS2 Offset (ppm)
+
+Ref. Radius (RJup)
+
+T(P) Equil. Temp (K) T(P) O/IR Opac. Ratio
+
+T(P) IR Opac.
+
+Cloud Pressure (bar)
+
+Figure 19. Corner plot showing the posterior of our petitRADTRANS NIRISS & NIRSpec equilibrium chemistry retrieval. More
+details about the priors are available in Table 7.
+
+39
+
+KELT-7 b NIRISS
+
+[M/H] = 1.95+0.03
+0.27
+
+2.0
+1.9
+1.8
+1.7
+1.6
+1.5
+1.4
+1.05
+0.90
+0.75
+0.60
+0.45
+0.30
+
+C/O = 0.46+0.15
+0.13
+
+fredist = 0.66+0.04
+0.34
+
+0.72
+0.64
+0.56
+0.48
+0.40
+0.32
+
+log fsed = 1.24+1.25
+1.46
+
+1
+0
+1
+2
+3
+4
+
+log Kzz = 9.63+0.89
+0.98
+
+10.8
+10.2
+9.6
+9.0
+8.4
+7.8
+0.02
+0.01
+0.00
+0.01
+0.02
+0.03
+
+xRp = 0.01+0.01
+0.01
+
+NRS1 =
+
+75
+90
+105
+120
+135
+
+107.32+8.44
+7.82
+
+NRS2 =
+
+68.23+6.97
+7.37
+
+45
+60
+75
+90
+105
+0.0
+1.5
+3.0
+4.5
+6.0
+Intrinsic Temp. (K)
+
+Metallicity
+
+C/O
+
+Heat Redistribution Cloud Sedimentation Eddy Diffusion Coeff.
+
+Radius Adj.
+
+Offset 1
+
+Offset 2
+
+Figure 20. Corner plot showing the posterior of our PICASO Bayesian grid fitting analysis.
+
+6.0
+4.5
+3.0
+1.5
+0.0
+
+0.0
+3
+0.0
+2
+0.0
+1
+0.0
+0
+0.0
+1
+0.0
+2
+135
+120
+105
+90
+7
+1055
+90
+75
+60
+45
+
+Pref = 3.24+1.98
+1.82
+
+500
+520
+540
+560
+580
+600
+1.4
+1.5
+1.6
+1.7
+1.8
+1.9
+2.0
+0.3
+0
+0.4
+5
+0.6
+0
+0.7
+5
+0.9
+0
+1.0
+5
+0.3
+2
+0.4
+0
+0.4
+8
+0.5
+6
+0.6
+4
+0.7
+2
+4
+3
+2
+1
+0
+1
+7.8
+8.4
+9.0
+9.6
+10.
+2
+10.
+8
+
+Ref. Pressure
+
+Offset 2
+
+Offset 1
+
+Radius Adj.
+
+Eddy Diffusion Coeff. Cloud Sedimentation Heat Redistribution
+
+C/O
+
+Metallicity
+
+Intrinsic Temp. (K)
+
+Tint = 551.85+31.69
+33.21
+
+Ref. Pressure
+
+

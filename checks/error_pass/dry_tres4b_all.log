@@ -1,0 +1,40 @@
+
+====================================================================================
+  RETRIEVAL CONFIG    spec=tres4b_all    TrES-4b    out_dir=/home/imalsky/VULCAN_Project/vulcan-retrieval/output/survey/tres4b_all_nautilus
+====================================================================================
+  --- forward model ---------------------------------------------------------------
+    nz=100   band 1.01-5.26 um   art_nlayer=100
+    network: thermo/SNCHO_photo_network_2025.txt   vulcan3 config: data/survey/tres4b/tres4b_survey.yaml
+    opacity: correlated-k (ExoMolOP tables, R=1000 bands, H2/He broadening)
+    molecules: H2O CO2 CO CH4 SO2 HCN C2H2 H2S NH3 OCS SH SO H2CO CS
+    photo=ON   lane queue: 528 lanes, refill 8
+  --- chemistry solve  (every value from the vulcan3 config) ----------------------
+    yconv_cri=0.01   count_max=10000   count_min=120
+    rtol=0.2   dt_max=1e+11 s
+  --- T-P profile -----------------------------------------------------------------
+    model=guillot   deep=free Tint   f=0.25   g=472.64cgs   infer_gamma=on
+    drawn RAW (no clip); profiles leaving the modelable T window on the RT or the chemistry grid are REJECTED + REDRAWN
+  --- composition, Kzz, mass, clouds ----------------------------------------------
+    sulfur=free (s_o)   mass=fixed   cloud_model=powerlaw
+  --- data ------------------------------------------------------------------------
+    REAL observed spectrum   band 1.02-5.25 um   groups=['NRS1', 'NRS2']
+  --- run -------------------------------------------------------------------------
+    rt_chunk=16   walltime governor: 46.0 h
+  --- parameters (11)   [prior : truth] -------------------------------------------
+    lnZ               U(-4.60517, 4.60517)                            truth=n/a
+    c_o               expU(-3.08922, 0.24)  [C/O 0.025-0.7]           truth=n/a
+    lnKzz             U(-4.60517, 6.90776)  [Kzz x0.01-x1e+03]        truth=n/a
+    s_o               U(-4.60517, 4.60517)  [S/O x0.01-x1e+02]        truth=n/a
+    Tirr              U(1017.3, 3560.5)                            truth=n/a
+    log10kappa        U(-4, 1)                            truth=n/a
+    log10gamma        U(-3, 0.30103)  [gamma 0.001-2]           truth=n/a
+    Tint              U(100, 800)                            truth=n/a
+    lnR0              U(-0.223144, 0.182322)                            truth=n/a
+    log10kappa_cloud  U(-7, 1)                            truth=n/a
+    cloud_alpha       U(0, 6)                            truth=n/a
+====================================================================================
+
+sampler: Sampler(n_live=1000, n_eff=5000, n_batch=1584, warm_starts=True)
+runtime: Runtime(solver='ffi', chem_rhs='grouped', bt_buffers=None, gpu_memory_fraction=0.9, xla_flags='--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE')
+out_dir: /home/imalsky/VULCAN_Project/vulcan-retrieval/output/survey/tres4b_all_nautilus
+lanes: 528   batch: 1584 points

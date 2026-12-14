@@ -1,0 +1,3446 @@
+Draft version July 6, 2025
+Typeset using LATEX twocolumn style in AASTeX631
+
+A Panchromatic Characterization of the Evening and Morning Atmosphere of WASP-107 b:
+Composition and Cloud Variations, and Insight into the Effect of Stellar Contamination
+
+arXiv:2505.13602v1 [astro-ph.EP] 19 May 2025
+
+Matthew M. Murphy,1 Thomas G. Beatty,2 Everett Schlawin,1 Taylor J. Bell,3, 4, 5 Michael Radica,6, 7, ∗
+Thomas D. Kennedy,8 Nishil Mehta,9 Luis Welbanks,10 Michael R. Line,10 Vivien Parmentier,9
+Thomas P. Greene,4 Sagnick Mukherjee,11, 12 Jonathan J. Fortney,11 Kazumasa Ohno,13 Lindsey Wiser,10
+Kenneth Arnold,2 Emily Rauscher,8 Isaac R. Edelman,3 and Marcia J. Rieke1
+1 Steward Observatory, 933 North Cherry Avenue, Tucson, AZ 85721, USA
+2 Department of Astronomy, University of Wisconsin–Madison, Madison, WI 53703, USA
+3 Bay Area Environmental Research Institute, NASA’s Ames Research Center, Moffett Field, CA 94035, USA
+4 Space Science and Astrobiology Division, NASA’s Ames Research Center, Moffett Field, CA 94035, USA
+5 AURA for the European Space Agency (ESA), Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+6 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+7 Institut Trottier de Recherche sur les Exoplanètes and Département de Physique, Université de Montréal, 1375 Avenue
+
+Thérèse-Lavoie-Roux, Montréal, QC, H2V 0B3, Canada
+8 Department of Astronomy and Astrophysics, University of Michigan, Ann Arbor, MI, 48109, USA
+9 Laboratoire Lagrange, Observatoire de la Côte d’Azur, CNRS, Université Côte d’Azur, Nice, France
+10 School of Earth and Space Exploration, Arizona State University, Tempe, AZ, USA
+11 Department of Astronomy and Astrophysics, University of California, Santa Cruz, CA, USA
+12 Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD, USA
+13 Division of Science, National Astronomical Observatory of Japan, 2-12-1 Osawa, Mitaka-shi 1818588 Tokyo, Japan
+
+(Received March 7, 2025; Revised May 19, 2025)
+
+Submitted to AJ
+ABSTRACT
+Limb-resolved transmission spectroscopy has the potential to transform our understanding of exoplanetary atmospheres. By separately measuring the transmission spectra of the evening and morning
+limbs, these atmospheric regions can be individually characterized, shedding light into the global distribution and transport of key atmospheric properties from transit observations alone. In this work, we
+follow up the recent detection of limb asymmetry on the exoplanet WASP-107 b (Murphy et al. 2024b)
+by reanalyzing literature observations of WASP-107 b using all of JWST’s science intruments (NIRISS,
+NIRCam, NIRSpec, and MIRI) to measure its limb transmission spectra from ∼1–12 µm. We confirm
+the evening–morning temperature difference inferred previously and find that it is qualitatively consistent with predictions from global circulation models. We find evidence for evening–morning variation
+in SO2 and CO2 abundance, and significant cloud coverage only on WASP-107 b’s morning limb. We
+find that the NIRISS and NIRSpec observations are potentially contaminated by occulted starspots,
+which we leverage to investigate stellar contamination’s impact on limb asymmetry measurements.
+We find that starspot crossings can significantly bias the inferred evening and morning transmission
+spectra depending on when they occur during the transit, and develop a simple correction model which
+successfully brings these instruments’ spectra into agreement with the uncontaminated observations.
+1. INTRODUCTION
+
+Corresponding author: Matthew M. Murphy
+mmmurphy@arizona.edu
+∗ NSERC Postdoctoral Fellow
+
+Exoplanetary science has entered a new era in which
+detailed characterization of exoplanetary atmospheres is
+readily possible. Observations using the James Webb
+Space Telescope (JWST) have enabled transmission
+and emission spectroscopy at both higher precision and
+wider continuous wavelength coverage than previously
+possible. Since JWST’s launch, humanity’s ability to
+
+2
+characterize an exoplanet has shifted from the mere detection of singular molecular species in the atmosphere
+to the measurement of the abundance of most major
+carbon- and oxygen-bearing molecules (e.g., Welbanks
+et al. 2024; Beatty et al. 2024). These observations have
+made new and powerful constraints on the circulation
+patterns (e.g., Kempton et al. 2023), interior heating
+processes (e.g., Welbanks et al. 2024; Sing et al. 2024),
+and nature of clouds and hazes (e.g., Grant et al. 2023;
+Dyrek et al. 2023; Schlawin et al. 2024a; Bell et al. 2024)
+that shape exoplanetary atmospheres.
+Besides expanding the scope and precision of prevalent
+techniques, JWST has enabled a new mode to probe exoplanet atmospheres. This new mode — limb-resolved
+transmission spectroscopy — probes spatial atmospheric
+heterogeneity by individually measuring the transmission spectrum of each planetary limb, rather than their
+combination as measured by traditional transmission
+spectroscopy. Several specific techniques have been developed to do this, including modeling the occulting
+planetary disk as independent hemispheres (Espinoza
+& Jones 2021; Jones & Espinoza 2022), modeling the
+disk’s shape using a Fourier series (Grant & Wakeford
+2023), and fitting specific sections of the transit ingress
+and egress separately (Espinoza et al. 2024). By separating each limb’s transmission spectrum, the evening
+and morning terminator regions can be separately characterized. As a result, heterogeneity in fundamental atmospheric properties between terminators, and by proxy
+the day and nightsides, often predicted by 3-dimensional
+atmospheric models (e.g. Kataria et al. 2016; Powell
+et al. 2019; Zamyatina et al. 2024) can be studied.
+Limb-resolved transmission spectroscopy with JWST
+is not the only technique that can deliver insight into
+the heterogeneity of transiting exoplanet atmospheres.
+For over a decade, phase curve observations have been
+used with great success to globally map the hemisphereintegrated distribution of atmospheric temperature and
+clouds, primarily for hot Jupiters (e.g. Knutson et al.
+2012; Beatty et al. 2019; May et al. 2022; Murphy
+et al. 2023). Also, high-resolution cross-correlation spectroscopy, typically from the ground, can separate the
+spectral signatures of the eastern and western hemispheres of transiting ultra-hot Jupiters due to their different rotational Doppler shifts, which has been used to
+infer heterogeneous wind speeds and molecular absorption (e.g. Bourrier et al. 2020; Hoeijmakers et al. 2020;
+Ehrenreich et al. 2020; Kesseli & Snellen 2021; Gandhi
+et al. 2022; Wardenier et al. 2023; Maguire et al. 2024).
+Limb-resolved transmission spectroscopy is complementary to these techniques and expands their discovery
+space. Phase curves and ground-based spectroscopy are
+
+generally limited to planets on very close-in orbits, typically with orbital periods of one-to-two days or less.
+On the other hand, limb-resolved transmission spectroscopy can reach planets with multi-day periods and
+thus greatly expand the set of planets and physical conditions that can be probed. Also, limb-resolved transmission spectroscopy involves only a transit observation,
+meaning it requires significantly less time investment
+than a phase curve. Altogether, limb-resolved transmission spectroscopy with JWST is a powerful new tool
+with the potential to significantly expand the community’s ability to study exoplanet atmospheres.
+So far, limb-resolved transmission spectroscopy with
+JWST has been used to detect limb asymmetry on two
+exoplanets: WASP-107 b (Murphy et al. 2024b) and
+WASP-39 b (Espinoza et al. 2024). WASP-107 b is a
+Teq ≈ 750 K, P = 5.72 day inflated Neptune (Anderson
+et al. 2017; Piaulet et al. 2021; Welbanks et al. 2024), on
+which Murphy et al. (2024b) inferred a ∼180 K temperature gradient between its evening and morning limbs
+from a single JWST/NIRCam F322W2 transit observation. WASP-39 b is a Teq ≈ 1100 K, P = 4.05 day hot
+Jupiter (Mancini et al. 2018), on which Espinoza et al.
+(2024) inferred a ∼177 K evening–morning temperature
+gradient from a single JWST/NIRSpec PRISM transit
+observation.
+The similarity between WASP-107 b’s and WASP39 b’s evening–morning temperature gradients is surprising given the large difference between their equilibrium temperatures. General circulation models (e.g.
+Kataria et al. 2016; Roth et al. 2024) and microphysical
+cloud formation models (e.g. Powell et al. 2019; Powell & Zhang 2024) typically predict that the limbs homogenize toward cooler temperatures, and that planets
+below ∼1000 K should have relatively homogeneous atmospheres. Therefore, the cooler WASP-107 b would
+generally not be expected to have comparable, or even
+stronger, heterogeneity than the hotter WASP-39 b.
+WASP-107 b has been extensively studied in the literature, which has revealed a number of other interesting
+properties. WASP-107 b appears to be on a near-polar
+orbit (Dai & Winn 2017; Rubenzahl et al. 2021), indicative of an active dynamical history. As mentioned,
+WASP-107 b’s atmosphere is highly inflated to the point
+of being a Jupiter-sized planet despite being Neptunemass (Anderson et al. 2017; Piaulet et al. 2021), which is
+likely driven by intense tidal heating in the planet’s interior (Welbanks et al. 2024; Sing et al. 2024) and related
+to its dynamical history. Fortunately, this inflated atmosphere makes WASP-107 b an excellent target to characterize in transmission, particularly using limb-resolved
+transmission spectroscopy. In addition, WASP-107 b is
+
+3
+currently experiencing significant atmospheric loss, evidenced by an immense (≈ 7 × the planet’s optical radius) outflowing exosphere of helium (Spake et al. 2018;
+Kirk et al. 2020; Spake et al. 2021). Altogether, these
+raise the question of whether WASP-107 b is an outlier
+in the warm planet population, or whether limb asymmetry may actually be common below ∼1000 K.
+In this work, we follow up on the work of Murphy
+et al. (2024b) with additional observations of WASP107 b to confirm the presence of limb asymmetry and
+further characterize its evening and morning limbs. We
+also perform an initial exploration of the impact that
+stellar contamination, specifically of the form of occulted starspots, has on limb-resolved transmission spectroscopy and measuring limb asymmetry with JWST.
+This is motivated by apparent spot crossings in two of
+the observations of WASP-107 b we analyze. Therefore,
+we aim to develop a simple model for the effect of occulted starspots on measuring limb asymmetry.
+2. OBSERVATIONS
+
+We reanalyzed five transit observations of WASP107b from JWST. These include two observations with
+JWST’s Near-Infrared Camera (NIRCam) using its
+long-wave grism with both the F322W2 and F444W
+filters, one with its Mid-Infrared Instrument (MIRI)
+in Low-resolution Spectroscopy (LRS) mode, one with
+its Near Infrared Imager and Slitless Spectrograph
+(NIRISS) in Single-Object Slitless Spectroscopy (SOSS)
+mode, and finally one observation with its Near Infrared
+Spectrograph (NIRSpec) with its G395H disperser. The
+details of these observations and the limb-combined
+transmission spectra derived therefrom have each been
+previously reported (Dyrek et al. 2023; Welbanks et al.
+2024; Sing et al. 2024, and Krishnamurthy et al. submitted.). We summarize the key details here.
+The NIRCam observations were taken on UT 2023
+January 14 (for the visit using F322W2) and UT 2023
+July 04 (F444W) as part of the MANATEE program
+(JWST-GTO-1185, PI: T. Greene; Schlawin et al. 2018).
+The visit using F322W2 yielded a spectrophotometric
+time series at 20.22 second cadence, with 1293 integrations in total, sampling ∼2.4 – 4.0 µm. The visit using
+F444W took 625 integrations at 41.7 second cadence,
+sampling ∼3.9 – 5.0 µm. The relative cadences of these
+two visits were designed to achieve the same signal in the
+two different wavelength regimes. The MIRI observation
+was taken on UT 2023 January 19 as part of JWSTGTO-1280 (PI: P.O. Lagage), exactly one full orbital period of WASP-107 b after the F322W2 visit. This MIRI
+visit took 4045 integrations at 6.5 second cadence, sampling wavelengths ∼5 – 14 µm. The NIRISS observation
+
+was taken on UT 2023 June 11 as part of JWST-GTO1201 (PI: D. Lafrenière). This NIRISS visit took 678
+integrations at approximately 11.5 second cadence, sampling wavelengths ∼0.85 – 2.7 µm in its first spectral order. In this work, we neglect NIRISS SOSS’ higher spectral orders due to their lower signal-to-noise ratios and
+limited additional wavelength coverage. The NIRSpec
+observation was taken on UT 2023 June 23 as part of
+JWST-GTO-1224 (PI: S. Birkmann). This NIRSpec
+visit took 1230 integrations at approximately 18 second
+cadence, discontinuously sampling wavelengths ∼2.7–
+5.2 µm across two detectors (NRS1 and NRS2). These
+five observations coincidentally captured two distinct
+epochs in time: The F322W2 and MIRI observations
+probed consecutive transits (5.72 days apart) in January of 2023 while the NIRISS, NIRSpec, and F444W
+observations probed transits that were each two periods (11.44 days apart) after one another in the summer
+of 2023. We also list the exact dates in chronological
+order in the Appendix Table A1. For comparison, the
+rotation period of the star WASP-107 is estimated to
+be approximately 17 days (Dai & Winn 2017; Močnik
+et al. 2017; Piaulet et al. 2021), relevant for our discussion of apparent spot crossings in some of these data in
+Section 4.2. All together, these JWST observations continuously sampled WASP-107b’s transmission spectrum
+from ∼0.85 – 14 µm, uniquely enabling a panchromatic
+investigation of limb asymmetry on WASP-107 b.
+3. DATA ANALYSIS
+
+3.1. Data Reduction
+3.1.1. JWST/NIRCam
+For the NIRCam F322W2 data, we use the same
+reduction with the tshirt (Schlawin & Glidic 2022)
+pipeline that was described and presented in Murphy et al. (2024b). We summarize the key details
+here. We used JWST pipeline version 1.8.4 and JWST
+CRDS context jwst 1039.pmap. We ran the default
+JWST pipeline Stage 1 reduction except we replaced
+the refpix step with a Row-by-row, odd/even by amplifier (ROEBA) correction (Schlawin et al. 2020) using
+background pixels for improved 1/f noise reduction. We
+used the reference pixels of the bottom four rows for the
+odd/even direction, and pixels from X=1846–2043 along
+the rows. We raised the default jump step threshold to
+6-σ. We performed column-by-column background subtraction using a linear fit of pixels Y=5 to Y=24 and
+Y=44 to Y=65. We applied covariance-weighted extraction (Schlawin et al. 2020) using a rectangular aperture
+with a full width of 10 pixels between Y=29 and Y=39.
+All pixel positions are given in zero-based counting.
+
+4
+Similarly, we used the same tshirt reduction for
+NIRCam F444W as described and presented in Welbanks et al. (2024), which we summarize here. We used
+JWST pipeline version 1.10.2 and JWST CRDS context jwst 1093.pmap (Bushouse et al. 2023). We ran
+the initial dq init, saturation and superbias steps
+of the jwst pipeline and again replaced the refpix step
+with a ROEBA correction (Schlawin et al. 2020). We
+used pixels 4 through 637 for row-by-row 1/f subtractions of the third and fourth amplifier (i.e. pixels 1538
+through 2044) and pixels 512 through 637 for the second
+amplifier (i.e. pixels 637 through 1024) on a group-bygroup basis. We proceeded with the rest of the jwst
+stage 1 pipeline, again raising the jump step threshold
+in the jwst pipeline to 6-σ. For the lightcurve extraction, we again used a column-by-column background
+subtraction with a linear robust line fit with 3-σ clipping for a background pixel region from Y=5 to Y=21
+and Y=41 to Y=64. We did covariance-weighted extraction (Schlawin et al. 2020) using a rectangular aperture
+with a full width of 10 pixels between Y=26 and Y=36.
+Since the measurement of limb asymmetry from a light
+curve may be highly sensitive to systematic timing errors (von Paris et al. 2016; Line & Parmentier 2016;
+Espinoza & Jones 2021; Murphy et al. 2024a), we took
+extra caution when calculating the time value of each
+NIRCam light curve point since the NIRCam detector is
+read out along the dispersion direction. The INT TIMES
+time-stamp and int mid BJD TDB column provided in
+the data corresponds to the last column read out. To
+account for this, we uniformly subtracted a 0.67 second
+offset, half of the read delay across the detector, from
+the timestamps in each channel of each NIRCam dataset
+so that our time arrays correspond to the middle of the
+array read-out.
+3.1.2. JWST/MIRI
+We used the Eureka! pipeline (Bell et al. 2022) reduction for MIRI LRS also described and presented in
+Welbanks et al. (2024), which we summarize here. We
+use version 0.9 of Eureka! with CRDS context ‘1097’
+and JWST pipeline version 1.10.2. The Eureka! control and parameter files we used are available for download at https://zenodo.org/records/10780449. We generally follow the default Stage 1 processing, but turn on
+the first-frame and last-frame steps (which discard these
+frames) and increase the jump rejection threshold to 7σ. We perform two iterations of 5-σ clipping along the
+time axis for background pixels and one iteration of 5-σ
+clipping along the spatial axis, as well as integrationlevel background subtracting using Y=11 to Y=61. We
+perform optimal spectral extraction of pixels within 4
+
+pixels of the spectra trace determined using a median
+integration. The MIRI time series exhibited a strong
+systematic trend at the beginning of the observation,
+typical of MIRI observations (e.g., Kempton et al. 2023;
+Bell et al. 2023), so we clipped the first 400 integrations
+(∼40 minutes).
+tshirt and Eureka! have been shown to produce
+consistent results from the same data (Bell et al. 2023;
+Murphy et al. 2024b; Welbanks et al. 2024), but tshirt
+performs a group-by-group correction step for 1/f noise
+in NIRCam data (Schlawin et al. 2020) using sky pixels
+whereas Eureka! uses reference pixels. On the other
+hand, Eureka! is better tuned for MIRI reduction than
+tshirt (see e.g. Bell et al. 2024). This is why we choose
+tshirt for NIRCam and Eureka! for MIRI.
+
+3.1.3. JWST/NIRISS
+We reduced the NIRISS/SOSS (Doyon et al. 2023;
+Albert et al. 2023) data using the publicly available
+exoTEDRF pipeline (Feinstein et al. 2023; Radica et al.
+2023; Radica 2024) pipeline, which has been widely
+used to analyze both NIRISS (Coulombe et al. 2023;
+Lim et al. 2023; Fournier-Tondreau et al. 2024; Gressier
+et al. 2025; Radica et al. 2025, 2024), and recently,
+NIRSpec (Benneke et al. 2024; Schmidt et al. 2025;
+Ahrer et al. submitted) observations. These observations of WASP-107 b were originally analyzed and published in Krishnamurthy et al. (submitted), and we reuse the same stellar spectra for this analysis — though
+we note that we re-model the light curves specifically
+for this work, as noted in Section 3.2. We provide a
+brief overview of the reduction process here, but refer
+the reader to Krishnamurthy et al. (submitted) for a
+more in-depth description.
+We perform the standard exoTEDRF stage 1 calibrations (e.g., Radica et al. 2024; Piaulet-Ghorayeb et al.
+2024) including superbias and non-linearity corrections,
+a time-domain cosmic ray flagging routine, and ramp
+fitting. We additionally correct the 1/f noise before ramp fitting (i.e., at the group-level) using the
+scale-achromatic method (Radica et al. 2023). Our
+stage 2 calibrations include flat field correction and bad
+pixel interpolation, for which we use a 7-σ threshold for
+both the temporal and spatial filtering. We subtract the
+background by scaling the standard STScI background
+model independently on either side of the background
+“step” (e.g., Lim et al. 2023; Fournier-Tondreau et al.
+2024). Finally, we extract the 2D stellar spectra with
+a simple box aperture of 32 pixels as the transit depth
+bias resulting from the order self-contamination is expected to be <2 ppm below 2.6 µm and <10 ppm from
+
+5
+2.6–2.85 µm (Radica et al. 2022; Darveau-Bernier et al.
+2022).
+Finally, we perform one extra calibration which was
+not part of the Krishnamurthy et al. (submitted) workflow. SOSS has the longest frame time of any of the
+JWST time series modes (5.494 s) — meaning that the
+longest wavelengths are read ∼5.5 s after the shortest.
+Since assessing the signatures of limb asymmetries in
+light curves requires precise knowledge of the transit
+timing (Murphy et al. 2024a) systematic biases in the
+light curve time stamps can, in turn, confound the ability to detect signatures of asymmetries. To this end,
+we use the refine soss timestamps routine within
+exoTEDRF to calculate timestamps for each individual
+detector column (i.e., wavelength), taking into account
+the precise time it is read relative to mid-integration —
+thereby ensuring the most reliable possible timing information for our light curves.
+3.1.4. JWST/NIRSpec
+Finally, we re-reduced the NIRSpec G395H data using tshirt. We used a similar raw data reduction and
+lightcurve extraction as in Schlawin et al. (2024b). As
+with the NIRCam analysis, we use the jwst pipeline
+for the Stage 1 (i.e. ramps-to-slopes) calculation with a
+modification to the reference pixel correction. We use
+JWST version 1.13.4, CRDS context jwst 1276.pmap
+and CRDS version 11.17.5. We initially run the dq init,
+saturation and superbias steps with default parameters. We replaced the reference pixel correction with
+a column-by-column ROEBA correction along the fastread direction (Schlawin et al. 2020), using a Gaussian
+process kernel to interpolate an approximately 1/f noise
+signal across the source aperture and between columns
+with celerite2 and a Savistky-Golay filter. We select
+the background pixels as all pixels below 1.5 DN/s from
+the MAST rate file automatically generated with JWST
+version 1.14.0 and CRDS context jwst 1253.pmap. After mitigating for 1/f noise with this column-by-column
+subtraction on a group-by-group basis, we return to the
+jwst pipeline linearity, dark current, jump and ramp fitting steps using default parameters except for the jump
+step threshold of 10-σ.
+We next extracted spectroscopic lightcurves from the
+ramp-fit data products. We initially fit a Gaussian to
+a reference image on a column-by-column basis and use
+a 3rd order polynomial fit to the Gaussian centroids to
+create a trace and fix this trace for all integrations. We
+then subtract the background on a column-by-column
+basis using all active pixels in a column that are more
+than 6 pixels from the source centroid, rounded to the
+nearest whole pixel. We then sum the source pixels using
+
+co-variance weighted extraction (Schlawin et al. 2020)
+with an aperture full width of 10 pixels, rounded to the
+nearest whole pixel. We collect all time stamps using the
+INT TIMES extension with the int mid BJD TDB column.
+3.1.5. Data Binning
+Following Murphy et al. (2024b), we binned the
+NIRCam F322W2 spectra into 30 equally-sized 0.05 µm
+full-width (R∼64) channels from 2.475 to 3.925 µm. We
+similarly binned the F444W spectra into 20 equallysized 0.055 µm (R∼81) channels from 3.927 to 4.971 µm,
+and the NIRISS SOSS data into 40 equally-sized 0.05 µm
+(R∼35) channels from 0.875 to 2.8 µm. We binned the
+MIRI LRS data into 37 total bins that were 0.1665 µm
+wide from 5–8 µm and 0.25 µm wide onward. These
+bins for MIRI were designed to maintain a spectral resolution of R∼40 across the entire bandpass, despite using uniform bin sizes. Then, since the NIRSpec data are
+fully encompassed by the NIRCam F322W2 and F444W
+bandpasses, we binned the NIRSpec data into the same
+channels as the NIRCam data where they overlapped
+(2.775 to 3.674 µm for NRS1, 3.927 to 4.971 µm for
+NRS2) to enable a direct comparison between the two
+instruments. These wavelength bins for each instrument
+were chosen to balance sufficient spectral sampling with
+minimized light curve scatter.
+3.2. Light Curve Modeling
+We modeled the light curve of each ith channel as the
+product of an astrophysical model, consisting of just a
+transit model Ti (θ, t), and a systematics model Si (θ, t).
+For the transit model, we used the package catwoman
+(Espinoza & Jones 2021; Jones & Espinoza 2022), which
+enables simultaneously fitting for the evening and morning planet-star radius ratio Rp /R⋆ , with a quadratic
+limb darkening treatment. For the systematics models
+we used visit-long linear ramps of the form
+Si (t) = mi (t − tmedian ) + bi ,
+
+(1)
+
+where m is the slope and b is the intercept. Each light
+curve model is then Ti × Si . To determine the bestfit model parameters θ, we employed Bayesian inference
+via the Markov Chain Monte Carlo method (MCMC)
+using the package emcee (Foreman-Mackey et al. 2013),
+treating each channel independently. We fixed most orbital parameters (time of conjunction tc , orbital period
+P , semi-major axis a/R⋆ , inclination i, eccentricity e,
+and argument of periastron ω) to the values previously
+constrained by Murphy et al. (2024b) from a simultaneous fit of nearly all available transit (JWST, TESS,
+Spitzer, SOAR) and radial velocity observations, which
+we have copied in Table 1 for convenience. Then, we
+
+6
+fit for the evening and morning planet-star radius ratios Rp,eve /R⋆ and Rp,morn /R⋆ , quadratic limb darkening coefficients u1 and u2 , the slope m, intercept b, and
+a relative flux uncertainty multiplier σ. For the limb
+darkening coefficients u1 and u2 , we applied Gaussian
+priors set to the values and 1σ uncertainties predicted
+by an Kurucz/ATLAS9 stellar model (Castelli & Kurucz
+2004) of WASP-107 calculated using ExoCTK (Bourque
+et al. 2021). Note that we fit directly for these coefficients, rather than reparametrizing them. We did not
+enforce priors (i.e., we use unbounded uniform priors) on
+the other fitting parameters. The multiplier term σ is a
+single value multiplied to all individual relative flux uncertainties in an individual time series, meant to ensure
+these uncertainties match the intrinsic light curve scatter. We used 21 walkers in the MCMC, set to 3 times
+the number of free parameters. We ran each channel’s
+MCMC sampling for 5000 steps after an initial 1000 step
+burn-in, which was over 60 times each parameter’s autocorrelation time and thus sufficient for each walker to
+converge.
+Table 1. Orbital parameters of WASP-107b derived by Murphy et al. (2024b) and fixed in each of our fits.
+Parameter
+Time of conjunction, tc (day)
+Orbital Period, P (day)
+Semi-major axis, a (R⋆ )
+Inclination, i (deg)
+Eccentricity, e
+Argument of Periapsis, ω (deg)
+
+Value
+2459958.747244 ± 8.2e-6
+5.7214872 ± 3.e-7
+18.05 ± 0.1
+89.57 ± 0.03
+0.05 ± 0.01
+-2.3 ± 6.1
+
+We achieved good fits to each light curve with reduced
+χ2 values generally ranging from 0.996 to 1.005. Galleries of the residual time series for each instrument are
+shown in Figures B1–B5 of the Appendix. The mean
+residuals were all consistent with zero and the standard
+deviation of residuals ranged from 587–877 ppm for NIRCam F322W2, 426–997 ppm for NIRCam F444W, 1209–
+7300 ppm for MIRI, 217–985 ppm for NIRISS, and 387–
+886 ppm for NIRSpec. To evaluate the robustness of
+our evening and morning transmission spectra against
+assumptions made during the fitting process, we ran
+several parameter variation tests which are described in
+Appendix Section C. In summary, we verified that our
+results were robust to the uncertainties in each fixed orbital parameter.
+4. RESULTS
+
+4.1. Evening and Morning Transmission Spectra
+
+Our best-fit evening and morning limb transmission
+spectra of WASP-107b are shown in Figure 1. We only
+show the results from NIRCam and MIRI here as we find
+evidence that the NIRISS and NIRSpec spectra are contaminated by starspot crossings during those transits,
+discussed further in Section 4.2. The best-fit NIRISS
+and NIRSpec spectra, including an attempt to correct
+them for this stellar contamination, are subsequently
+shown and compared to the NIRCam spectra in Figure 2. We find the same vertical offset between the
+NIRCam and MIRI spectra seen in the limb-combined
+spectrum by Welbanks et al. (2024), most likely caused
+by the different linearity properties of each detector. We
+apply a manual 285 ppm upward offset to the MIRI spectra as determined through an atmospheric retrieval by
+Welbanks et al. (2024). All together, we find that the
+best-fit evening and morning transmission spectra are
+consistent between NIRCam and MIRI. The NIRCam
+F322W2 and F444W spectra overlap by one channel,
+in which both the morning and evening depths agree
+nearly exactly. The overall offset between the evening
+and morning spectra is also visually consistent going between F322W2 and F444W, though this is modulated
+by an absorption feature due to SO2 (discussed further
+later) at the start of the F444W bandpass. When including the offset to the MIRI spectra, the F444W and MIRI
+spectra appear to align consistently as well. While there
+are no overlapping channels between F444W and MIRI,
+the absolute evening and morning limb depths are similar. There appears to be significant noise at the red-ends
+of both the F444W and MIRI spectra though, where
+the limb depths become relatively scattered and have
+larger uncertainties. These were also channels where
+the light curves themselves had the most intrinsic scatter, particularly beyond 11 µm, so we caution against
+over-interpreting those individual points. Potential correlated noise in the MIRI data may be contributing here
+as well, which we discuss further in Section 4.2.3. We
+compare these observed spectra to model transmission
+spectra later in Section 4.3.
+We see several interesting features in the spectra
+shown in Figure 1. First, the overall offset between
+the evening and morning spectra, initially seen by Murphy et al. (2024b) in just the F322W2 data, is generally consistent across the entire spectrum. There are
+some important exceptions due to molecular features,
+which we return to. Murphy et al. (2024b) found that
+this offset is primarily driven by a temperature gradient between the two terminators, which is supported
+by the consistency of the magnitude of this offset between observations, which we return to in Section 4.3.
+The F322W2 spectra are negligibly changed from that
+
+(
+
+)
+
+Limb Transit Depth 12 RRp 2 (ppm)
+
+7
+
+Evening-Limb
+Morning-Limb
+
+11200
+11000
+
+NIRCam F322W2
+NIRCam F444W
+
+MIRI LRS
+
+10800
+10600
+10400
+10200
+10000
+9800
+9600
+2.5 × 100
+
+2.75 × 100
+
+3
+
+3.25 × 100
+
+3.5 × 100
+
+3.75 × 100
+
+4
+
+4.25 × 100
+
+4.5 × 100
+
+5
+
+5.75 × 100
+
+6
+
+Wavelength ( m)
+
+6.25 × 100
+
+6.5 × 100
+
+7
+
+8
+
+9
+
+9.75 × 100
+
+10
+
+1.025 × 101
+
+1.05 × 101
+
+1.075 × 101
+
+11
+
+1.125 × 101
+
+1.15 × 101
+
+12
+
+1.175 × 101
+
+Figure 1. The evening and morning limb transmission spectra of WASP-107b as observed by JWST NIRCam F322W2 (circles),
+NIRCam F444W (squares), and MIRI/LRS (triangles). The evening limb spectrum is shown in orange, and the morning limb
+spectrum in blue. The diagram in the lower left illustrates the orientation of each limb relative to WASP-107 b’s transit
+trajectory, but note that the bodies in the diagram are not to scale, they are not aligned to the true orbital geometry, and the
+exact shape of the colored slices do not accurately represent the true shape and scale of the limbs as probed in transmission.
+The NIRCam F322W2 portion of the spectrum shown here matches that first presented by Murphy et al. (2024b). In addition,
+while not shown, the combination of our morning and evening spectra are consistent with the panchromatic limb-combined
+spectrum of these instruments presented in Welbanks et al. (2024).
+
+of Murphy et al. (2024b), displaying strong features
+around 2.7 µm, shown to be caused by water and CO2 ,
+and 3.3 µm, caused by methane (Welbanks et al. 2024).
+The F444W morning limb spectrum displays a notable
+feature at 4 µm, shown to be due to SO2 (Welbanks
+et al. 2024), but interestingly the same feature does
+not appear in the evening limb spectrum. However, the
+evening limb spectrum does exhibit known SO2 features
+at 7.5 µm and between 8–10 µm. This hints at a potential difference in the SO2 abundances between the
+evening and morning terminators, which we explore further in Section 4.4. Both limbs exhibit the strong 4.3 µm
+CO2 feature in the F444W data, but with different relative amplitudes. This may hint at a difference in the
+CO2 abundances as well, which we explore further in
+Section 4.5. Finally, we see a large, broad feature from
+approximately 6–11 µm in the morning limb spectrum
+which does not appear in the evening limb spectrum.
+This feature is reminiscent of the cloud transmission features inferred from the combined-limb MIRI spectrum
+by both Dyrek et al. (2023) and Welbanks et al. (2024),
+and its prevalence on just the morning limb may indicate an inhomogeneous cloud distribution. We discuss
+this further in Section 4.7
+4.2. The Impact of Stellar Contamination on
+Measuring Limb Asymmetry
+4.2.1. NIRISS and NIRSpec Results
+
+As mentioned in the previous section, we find potential evidence that stellar contamination has affected
+the NIRISS and NIRSpec limb tranmission spectra.
+Panel A of Figure 2 shows the best-fit NIRISS and
+NIRSpec limb spectra, with NIRISS represented by the
+star-shaped points and NIRSpec/G395H as the triangle
+points, compared to the NIRCam spectra (both F322W2
+and F444W) from Figure 1 shown as the circular points.
+Consistent with NIRCam and MIRI, the NIRISS limb
+spectra exhibit limb asymmetry where the evening limb
+is generally larger. In the several channels where NIRISS
+and NIRCam overlap, the morning limb spectra agree
+well, although the NIRISS spectrum exhibits large scatter toward the red-edge of its bandpass. In NIRISS’
+evening limb spectrum, the relative amplitude of the
+2.7 µm feature is similar to that of NIRCam, but appears to be offset to higher absolute transit depths than
+NIRCam. The NIRSpec spectra, on the other hand,
+appear far more discrepant. The NIRSpec spectra are
+morphologically similar to the NIRCam spectra, evident
+by the similar slopes from ∼3.0–3.5 µm, the 4 µm feature
+in the morning limb spectrum, and the large 4.3 µm features in each limb’s spectrum. However, there appears
+to be a significant relative offset, such that the polarity
+of the limb asymmetry in the NIRSpec spectra is opposite that of NIRCam. The NIRSpec and NIRISS spectra
+also overlap by roughly two channels, and exhibit the
+same polarity difference.
+
+Limb Transit Depth (ppm)
+
+8
+
+NIRCam, Evening
+NIRCam, Morning
+
+NIRISS, Evening
+NIRISS, Morning
+
+11000
+10500
+10000
+9500
+
+Limb Transit Depth (ppm)
+
+NIRSpec, Evening
+NIRSpec, Morning
+
+11000
+
+A) Uncorrected
+1.0
+1.5
+2.0
+NIRCam, Evening
+NIRCam, Morning
+
+2.5
+3.0
+3.5
+Wavelength ( m)
+NIRSpec, Evening + correction
+NIRSpec, Morning + correction
+
+4.0
+
+4.5
+
+5.0
+
+NIRISS, Evening + correction
+NIRISS, Morning + correction
+
+10500
+10000
+9500 B) Corrected
+1.0
+1.5
+
+2.0
+
+2.5
+3.0
+3.5
+Wavelength ( m)
+
+4.0
+
+4.5
+
+5.0
+
+Figure 2. Comparing the evening (orange) and morning (blue) limb transmission spectra observed with JWST/NIRISS SOSS
+(stars) and NIRSpec G395H (triangles) to those with JWST/NIRCam F322W2 and F444W (both circles). Panel A shows
+the nominal results for each instrument. Panel B shows the result of applying the correction we develop for contamination
+from starspot crossings to the NIRISS and NIRSpec spectra, discussed in Section 4.2.5. These corrections are +110 ppm and
++20 ppm uniform offsets to the NIRISS evening and morning limb spectra, respectively, and -195 ppm and +240 ppm offsets
+to the NIRSpec evening and morning limb spectra, respectively.
+
+Ignoring the discrepancies relative to NIRCam and
+one another for now, there are several interesting potential features in the NIRISS and NIRSpec limb spectra. The NIRISS morning limb spectrum appears to
+have a strong blueward slope from ∼2.4 µm to the blue
+end of the bandpass. If real, this slope could be indicative of the presence of some cloud or haze, potentially
+
+the same aerosol that causes the broad absorption seen
+in MIRI. On the other hand, the NIRISS evening limb
+spectrum does not appear to have such a strong blueward slope, potentially supporting the idea that WASP107 b’s evening limb is relatively clear compared to its
+morning limb (discussed further in Section 4.7). For
+NIRSpec, similar to NIRCam F444W, the morning limb
+
+9
+spectrum exhibits a strong feature at 4 µm, most likely
+caused by SO2 , whereas this region is relatively flat in
+the evening limb spectrum. Neglecting their offsets, the
+relative amplitudes of this 4 µm feature between the
+evening and morning limb spectra are consistent with
+that of NIRCam, and potentially support the idea that
+WASP-107 b’s morning limb has higher SO2 abundance.
+4.2.2. Potential Evidence for Spot Crossings
+In order to investigate potential light curve features,
+like spot crossings, in each observation, we derived the
+broadband (i.e., band-integrated) light curve for each
+instrument/mode’s observation following the same reduction methods previously described (Section 3.1). We
+turned to the broadband light curves since they have
+generally lower photometric scatter than in-band spectroscopic light curves, and marginalize over any noise
+that may only be present in one or a few individual
+channels. We then fit each broadband light curve individually, following the same procedure we used to fit
+the spectroscopic light curves (Section 3.2). We note
+that the best-fit limb depths were consistent with the
+spectroscopic limb depths in each case.
+Figure 3 shows the time series of residuals between
+each instrument/mode’s broadband light curves and the
+corresponding best-fit model. We order the time series
+according to wavelength. There appear to be several
+large bump-like features during the NIRISS (Panel A)
+and NIRSpec (Panels B & E) visits, highlighted in red,
+that are potentially starspot crossings. We identified
+these by eye by their similar shape and duration to
+previous starspot crossings observed in this system by
+Močnik et al. (2017), Dai & Winn (2017), and Sing et al.
+(2024). We identify two potential spot crossings during
+the NIRISS visit: one coinciding with the end of transit ingress near contact point T2 , and another at the
+beginning of egress near contact point T3 . There also
+appear to be two spot crossings during the NIRSpec
+visit: one near the middle of transit, and another also
+coinciding with T3 . We note that the mid-transit spot
+in the NIRSpec visit was also identified by Sing et al.
+(2024) in their analysis of the data, but not the egress
+spot. These are most visible in the NRS1 time series
+(Panel C) due to its reduced scatter relative to NRS2
+(Panel E). On the other hand, we see no spot crossings or bump-like features during either of the NIRCam
+or MIRI visits. We do note that the photometric precision of the NIRCam and MIRI light curves are relatively
+lower than that of NIRISS and NIRSpec though, which
+may hide low-amplitude crossings or features.
+4.2.3. Potential Correlated Noise
+
+Another possible explanation for the various features
+seen in the residual time series shown in Figure 3 could
+be correlated light curve noise. JWST is still early in its
+total science lifetime, especially if it indeed operates for
+the anticipated 20 years until its propellant is expended
+(Rigby et al. 2023), so the full behavior and correction
+of systematic errors in each JWST instrument are still
+being determined. There have been several instances
+already where systematic noise, sometimes of an undetermined source, has affected the results of JWST transmission spectroscopy (e.g., Alderson et al. 2024; Carter
+et al. 2024).
+To explore whether correlated noise is still present
+in the light curves, we conducted time-averaging tests,
+as introduced by Pont et al. (2006), on each of the
+broadband fits, measuring the root-mean-square of datamodel residuals as a function of temporal bin size. Figure 4 shows the results of these tests for each instrument/mode, showing both the relative (top) and absolute (bottom) RMS trends for the fairest comparison
+between instruments. When the residual RMS deviates
+from the expected behavior for white noise, which falls
+off with the square root of the number of integrations per
+bin, this is evidence for additional correlated or red noise
+in the data. We find that both NIRCam observations,
+shown as the black and orange lines, are fully consistent
+with white noise behavior and exhibit no evidence for
+unmitigated correlated noise. On the other hand, the
+NIRISS (blue), NIRSpec (purple and lime), and MIRI
+(red) results deviate from the white noise expectation,
+both in the relative and absolute cases, suggesting that
+residual red noise may be present in these data.
+If correlated red noise in the NIRISS and NIRSpec
+data is the source of the various bumps seen in the
+broadband residuals (Figure 3), then this noise may
+also be causing the difference in these instruments’ limb
+spectra relative to NIRCam. The MIRI limb spectra
+do not appear significantly inconsistent with NIRCam
+(Figure 1), though such comparison is less precise without overlapping wavelength bins. In either case, red
+noise may at least be causing some of the scatter seen in
+the MIRI limb spectra (e.g., shown later in comparison
+to the models in Figure 5), particularly at its shortest
+wavelengths. We cannot fully rule out this red noise being the cause of the discrepancies we seen between the
+limb spectra. However, given the similar durations of
+each spot-like bump in the residual time series and the
+fact that spot crossings have been previously observed
+several times for this system (Močnik et al. 2017; Dai &
+Winn 2017), spots are also a likely explanation. Further,
+even if spots are not the cause in our case, understanding
+what effect spot crossings, or more generally any bump-
+
+10
+
+Figure 3. Data-model residuals from fitting the broadband transit light curves of each instrument’s observation of WASP-107 b.
+Each time series is aligned relative to its local time of conjunction using the ephemeris of Murphy et al. (2024b). We binned the
+SOSS, F322W2, NRS1, F444W, NRS2, and MIRI light curves into 2.2, 3.4, 0.9, 7.0, 0.9, and 0.7 minute bins, respectively, so
+that all time series shown have similar scatter of ∼75 ppm. Binned data are in black, and the unbinned data are in gray. The
+vertical blue dashed lines mark the four approximate transit contact points for reference. We see potential starspot crossings,
+marked in red, during the NIRISS SOSS visit (Panel A) and the NIRSpec G395H visit (Panels C & E, simultaneous observations
+in two bands). We do not see evidence for spot crossings during either of the NIRCam or MIRI visits.
+
+11
+like feature in the light curve, would have on observed
+limb spectra has yet to be explored in the literature,
+and is necessary to investigate. For these reasons, in
+the rest of this work we assume spot crossings to be the
+cause of these features in the broadband residuals, and
+the primary contributors of the offsets we observed in
+the NIRISS and NIRSpec limb spectra (Figure 2). As
+we will show later on, the corrections we derive based
+on this assumption work well to bring these data into
+agreement with NIRCam, and may still be applicable
+even if correlated noise is the true root of this issue.
+
+Relative Residual RMS
+
+100
+
+10 1
+NIRISS SOSS
+NIRCam F322W2
+NIRCam F444W
+NIRSpec NRS1
+NIRSpec NRS2
+MIRI LRS
+White noise
+
+10 2
+
+10 3
+
+4.2.4. Modeling The Effect of Occulted Spots on
+Limb-resolved Spectra
+
+101
+
+100
+
+Bin Size (integrations)
+
+To investigate what impact these spot crossings may
+be having on the observed limb transmission spectra
+(Figure 2, Panel A), we performed a series of injectionrecovery tests. We describe these tests in detail in the
+Section D of the Appendix. In short, using starry
+(Luger et al. 2019, 2021b,a), we simulated the surface
+intensity map of WASP-107 in both a spot-free case and
+a case with one spot, basing the model spot’s properties on the observed crossings in the NIRISS and NIRSpec data. Then, using catwoman, we simulated and
+fit transit observations of a hypothetical WASP-107 b
+across each stellar disk for both a control case in which
+WASP-107 b has uniform limbs, and a test case in which
+WASP-107 b has limb asymmetry to evaluate how well
+the true limb depths can be recovered. The result of
+these tests is a model of the bias on the measured limb
+depths induced by a spot crossing, which can be used to
+correct for this bias in our real data.
+
+102
+
+Residual RMS (ppm)
+
+103
+
+102
+
+101
+
+100
+
+10 1
+
+NIRISS SOSS
+NIRCam F322W2
+NIRCam F444W
+NIRSpec NRS1
+NIRSpec NRS2
+MIRI LRS
+
+101
+
+White noise (SOSS)
+White noise (F322W2)
+White noise (F444W)
+White noise (NRS1)
+White noise (NRS2)
+White noise (LRS)
+
+102
+
+103
+
+Bin Size (s)
+
+104
+
+Figure 4. Results of time-averaging tests on each of our
+broadband fits (Figure 3). Top: Plotting the root-meansquare (RMS) of the data-model residuals, relative to the
+unbinned case, as a function of the number of integrations
+per bin N . The expected behavior of pure white noise
+√ is
+indicated by the dashed gray line, which falls off as 1/ N .
+Bottom: Plotting the raw RMS as a function of the actual
+temporal size of each bin. The expected white noise behaviors, different for each instrument, are plotted as dashed
+colored lines. Results for NIRISS are shown in blue, NIRCam F322W2 in black, NIRCam F444W in orange, NIRSpec
+NRS1 in purple, NIRSpec NRS2 in lime, and MIRI LRS in
+red. At the bottom, the small vertical lines indicate the
+length of transit ingress/egress for reference, either in units
+of each instrument’s integration time (top) or the actual time
+(bottom).
+
+4.2.5. Correcting for Spots in the NIRISS and NIRSpec
+Observations
+
+Using our model for the effect of spot crossings on the
+observed limb transmission spectra derived in Section D
+of the Appendix, we can correct the nominal NIRISS
+and NIRSpec limb transmission spectra for the crossings during each visit. For each individual spot, we use
+the difference between the retrieved evening and morning limb transit depths and the true, injected value in
+the control case (Panel E of Figure D7) as an additive
+correction factor. Comparing the time series in Figure 3
+to the mapping between time (during transit) and spot
+position in Panel C of Figure D7, the two spots during the NIRISS visit are located at longitudes of approximately -60◦ and +60◦ on the stellar disk, and the
+two spots during the NIRSpec visit at approximately
++20◦ and +60◦ . Due to the spot at -60◦ in the NIRISS
+data, our tests suggest the observed evening limb transit depth is increased by 230 ppm and the morning limb
+depth is decreased by 150 ppm. Due to the spot at +60◦
+
+12
+in both data sets, the evening limb depth is decreased
+by 120 ppm and the morning limb depth is increased by
+170 ppm. Then, due to the spot at +20◦ in the NIRSpec
+data, the evening limb depth is decreased by 75 ppm and
+the morning limb depth is increased by 70 ppm. Each of
+these values accounts for the fact that the mere presence
+of a spot biases the observed depth down by approximately 47 ppm. Adding these offsets together, assuming
+for simplicity that they are not chromatic, the NIRISS
+evening limb spectrum is offset by +110 ppm and the
+NIRISS morning limb spectrum by +20 ppm, while the
+NIRSpec evening limb spectrum is offset by -195 ppm
+and the NIRSpec morning limb spectrum by +240 ppm.
+It is important to note that, in reality, starspots have
+wavelength-dependent contrasts. Nevertheless, as discussed in the next paragraph we find that this simplified
+correction still works quite well, and fully measuring and
+accounting for the chromatic spot contrast is beyond the
+scope of this work.
+We correct for these spot-induced offsets by subtracting them from the nominal best-fit spectra (Panel A
+of Figure 2). The resulting spot-corrected NIRISS and
+NIRSpec limb spectra are shown in Panel B of Figure 2, again compared to the spot-free NIRCam spectra. Though this correction method is simple and makes
+a number of assumptions, we find that it brings the
+NIRISS and NIRSpec limb spectra into relatively good
+agreement with the NIRCam spectra. The evening and
+morning depths between the corrected NIRISS and NIRCam spectra in the 2.7 µm feature overlap well, though
+there are a couple of points of high scatter at the rededge of the NIRISS spectrum. The overall evening–
+morning offset between the corrected NIRSpec spectra
+agrees nearly exactly with what is seen in NIRCam, except for some points of high scatter at NIRSpec’s blue
+edge. Altogether, this shows that while spots can have
+a significant impact on the observed limb transmission
+spectra, they can be corrected for. Further modeling on
+this effect, particularly into its chromaticity, would be
+beneficial to the community going forward.
+4.3. Comparison to Literature Model Spectra
+Murphy et al. (2024b) performed initial fits to just the
+F322W2 evening and morning spectra, fixing the majority of atmospheric parameters to values based on Dyrek
+et al. (2023) and Welbanks et al. (2024) and then gridfitting for the temperature and gray cloud opacity on
+each limb. From this, Murphy et al. (2024b) inferred
+temperatures of approximately 790 K and 610 K on the
+evening and morning limbs (a difference of ∼180 K), respectively, and found tentative but inconclusive evidence
+for a small difference in gray cloud opacity as well. We
+
+compare our panchromatic spectra to the best-fit models of Murphy et al. (2024b), extended in wavelength
+range, in Panel A of Figure 5. We find that while these
+models fit the F322W2 portion of the data quite well,
+there are several shortcomings at longer wavelengths
+largely because F322W2 alone has insufficient constraining power for other molecules. These models did not include SO2 and naturally do not fit the SO2 features seen
+around 4 µm and 7.5–10 µm. Also, these models assume
+the equilibrium abundance of CO2 at the corresponding
+temperatures, which we find overpredicts the size of the
+4.5 µm CO2 feature on the evening limb, and underpredicts it on the morning limb. Finally, with no cloud
+opacity besides a gray cloud in the model, these models
+cannot fit the large feature from 6–10 µm on the morning limb. Besides these shortcomings with individual
+spectral features, the overall offset between the model
+evening and morning limb spectra is consistent with that
+seen in the observed spectra, outside of strong molecular features. This supports the evening–morning temperature difference initially measured by Murphy et al.
+(2024b).
+Welbanks et al. (2024) performed various retrievals on
+the combined F322W2, F444W, MIRI/LRS, as well as
+an HST/WFC3 combined-limb spectrum. From these,
+Welbanks et al. (2024) precisely measured the average
+abundances of the major molecules in WASP-107b’s atmosphere including H2 O, CO2 , CH4 , and SO2 . Also,
+Welbanks et al. (2024) found that the 6–11 µm cloud feature was best fit by a microphysics-agnostic Gaussianshaped feature after finding that models with typicallyconsidered cloud species, including silicates and salts,
+could not match the shape of the spectrum. We recomputed the best-fit models from Welbanks et al. (2024)
+at the morning and evening limb temperatures inferred
+by Murphy et al. (2024b), keeping the abundances of
+H2 O, CO2 , CH4 , SO2 , and NH3 fixed to the Aurora retrieval values (see Extended Data Table 2 of Welbanks
+et al. (2024)). These are shown in Panel B of Figure 5. In comparison to our evening and morning spectra, these models improve considerably upon those of
+Murphy et al. (2024b) outside of the F322W2 bandpass,
+and are generally able to fit the majority of the spectrum
+well. This further supports the ∼180 K evening-morning
+temperature difference from Murphy et al. (2024b). We
+still see several discrepancies though. The evening SO2
+feature at 4 µm is well fit, but this feature is underpredicted on the morning limb. The same is true for the
+CO2 feature at 4.5 µm. The evening limb spectrum redward of ∼6.5 µm is generally overpredicted by a nearly
+uniform amount, likely due to the added cloud opacity
+at these wavelengths in the model. On the other hand,
+
+Limb Transit Depth (ppm)
+
+13
+
+11000
+
+A)
+
+10500
+10000
+9500
+
+Limb Transit Depth (ppm)
+
+2.5 × 100
+
+11000
+
+Evening-Limb
+Morning-Limb
+3
+2.75 × 100
+
+3.25 × 100
+
+3.5 × 100
+
+3.75 × 100
+
+NIRCam F322W2
+NIRCam F444W
+4
+5
+4.25 × 100
+
+4.5 × 100
+
+MIRI LRS
+Best-fit of Murphy et al. 2024
+6
+7
+8
+9
+5.75 × 100
+
+6.25 × 100
+
+6.5 × 100
+
+Wavelength ( m)
+
+10
+
+1.025 × 101
+
+11
+
+1.05 × 101
+
+1.075 × 101
+
+1.05 × 101
+
+1.075 × 101
+
+1.05 × 101
+
+1.075 × 101
+
+1.125 × 101
+
+12
+
+1.15 × 101
+
+1.175 × 101
+
+1.15 × 101
+
+1.175 × 101
+
+1.15 × 101
+
+1.175 × 101
+
+B)
+
+10500
+10000
+9500
+2.5 × 100
+
+Adapted from Best-fit of Welbanks et al. 2024
+3
+4
+5
+
+7
+
+8
+
+9
+
+Best-fit of Welbanks et al. 2024 + SO2, CO2, & Cloud asymmetry
+Best-fit of Welbanks et al. 2024 + SO2, CO2 asymmetry only
+3
+4
+5
+6
+7
+
+8
+
+9
+
+2.75 × 100
+
+3.25 × 100
+
+3.5 × 100
+
+3.75 × 100
+
+4.25 × 100
+
+4.5 × 100
+
+5.75 × 100
+
+6
+
+6.25 × 100
+
+6.5 × 100
+
+Wavelength ( m)
+
+Limb Transit Depth (ppm)
+
+9.75 × 100
+
+11000
+
+9.75 × 100
+
+10
+
+1.025 × 101
+
+11
+
+1.125 × 101
+
+12
+
+C)
+
+10500
+10000
+9500
+2.5 × 100
+
+2.75 × 100
+
+3.25 × 100
+
+3.5 × 100
+
+3.75 × 100
+
+4.25 × 100
+
+4.5 × 100
+
+5.75 × 100
+
+6.25 × 100
+
+Wavelength ( m)
+
+6.5 × 100
+
+9.75 × 100
+
+10
+
+1.025 × 101
+
+11
+
+1.125 × 101
+
+12
+
+Figure 5. Comparing various model scenarios to our observed limb spectra of WASP-107 b. Panel A shows the best-fit models
+of Murphy et al. (2024b), whom initially inferred an evening–morning temperature difference based on the NIRCam F322W2
+spectra, extended to our wider wavelength range. We reduced the opacity of the F444W and MIRI points to emphasize that
+these data were not used in Murphy et al. (2024b). Panel B shows the best-fit models of Welbanks et al. (2024), recomputed for
+the differing evening and morning limb temperatures. We find evidence for evening–morning variation in the abundances of SO2
+and CO2 as well as heterogeneous cloud distribution. The solid line in Panel C shows the result of including these asymmetries,
+while the dotted line includes just the molecular asymmetries.
+
+the morning limb spectrum in MIRI is underpredicted,
+and the broad observed feature at these wavelengths is
+not well fit.
+From this comparison to the adapted models of Welbanks et al. (2024), we find supporting evidence for potential chemical variations in SO2 and CO2 as well as
+
+heterogeneous cloud distribution on top of the underlying evening–morning temperature gradient inferred by
+Murphy et al. (2024b). We explore each of these three
+possibilities in detail in the following Sections 4.4 – 4.7.
+As a preview of the results, the solid line Panel C of
+Figure 5 shows the result of including these asymme-
+
+14
+tries into the model of Welbanks et al. (2024), yielding
+a good and self-consistent fit of both the evening and
+morning-limb spectra from ∼2.5–11 µm. For reference
+of the individual effect of this potential cloud in the
+morning-limb spectrum, the blue dotted line shows the
+morning-limb model without including it. All together,
+the NIRCam and MIRI limb spectra are fit well considering the evening-morning temperature difference from
+Murphy et al. (2024b) in addition to these compositional
+and cloud heterogeneities.
+4.4. Evidence for Morning-Evening SO2 Variations
+By separating the transmission spectra of the evening
+and morning terminators, we have a unique opportunity to probe spatial variations in the abundance of
+the photochemical product SO2 in an exoplanet’s atmosphere. There have already been several estimates of the
+average SO2 abundance in WASP-107 b’s atmosphere
+in the literature, each derived from the limb-combined
+transmission spectrum. Using just MIRI, which probes
+two strong SO2 features, Dyrek et al. (2023) infer log10
+SO2 volume mixing ratios of log10 (SO2 ) = -5.03+0.33
+−0.18
+and -6.72+0.30
+−0.23 from two different retrieval frameworks:
+ARCiS and pRT, respectively. Using NIRCam in addition to MIRI, and thus probing three strong SO2 features, Welbanks et al. (2024) infer intermediate values
+of log10 (SO2 ) = -5.7 ± 0.4 from a free retrieval with
+Aurora and log10 (SO2 ) = -5.2 ± 0.2 from grid-based retrieval with CHIMERA. As seen in Figure 5 though, these
+updated SO2 abundances from Welbanks et al. (2024) do
+not seem to well fit the SO2 absorption features in individual limb transmission spectra. Sing et al. (2024) also
+estimated the SO2 abundance using just the NIRSpec
+observations, which cover just the single ∼4.0 µm feature. They find relatively larger values of log10 (SO2 ) =
++0.14
+-5.06−0.15
+from a free retrieval with ATMO and log10 (SO2 )
+= -4.59+0.19
+−0.18 from a free retrieval with NEMESIS.
+To test for and quantify a potential evening–morning
+variation in SO2 abundance, we generated a grid of
+model spectra for each limb with varying SO2 abundances. We set the limb temperatures based on Murphy
+et al. (2024b) and all other abundances based on Welbanks et al. (2024) as in Panel B of Figure 5, then we
+varied the volume mixing ratio from log10 (SO2 ) = -6.5
+to -4.0 in steps of 0.1. We then calculated the χ2 value
+between these model spectra and the observed spectra,
+focusing only on points at wavelengths of significant SO2
+absorption. For the evening limb, this included 6 channels from ∼3.9 to 4.2 µm to cover the feature in the
+NIRCam/F444W bandpass and 15 channels from ∼7 to
+10 µm to cover the several features in the MIRI/LRS
+bandpass, as indicated in Panel A of Figure 6. For the
+
+morning limb, we include the same 6 NIRCam/F444W
+channels but exclude the MIRI/LRS channels due to
+the apparently dominant overlapping cloud absorption
+at those wavelengths. These chosen channels are indicated in Panel B of Figure 6. We used the χ2 value
+to evaluate the goodness-of-fit of each model following
+the method of Wall & Jenkins (2012), where the confidence intervals at which a given model can be rejected
+are defined relative to the minimum χ2 value for a given
+number of degrees of freedom. In this case, there is one
+degree of freedom (the SO2 abundance) and the 68%,
+90%, and 99% confidence intervals are at relative χ2
+values of 1, 2.71, and 6.63, respectively.
+Figure 6 shows the results of this χ2 test. Panel A
+shows the observed evening limb spectrum, focused just
+on the relevant channels between NIRCam and MIRI,
+compared to the models that fall below the 68% confidence interval. Panel B shows the same for the morning
+limb spectrum. Panel C shows the relative χ2 curves as
+a function of the input SO2 abundance for each limb,
+compared to the literature average abundance values
+previously mentioned. These tests indeed show a higher
+volume mixing ratio of SO2 on WASP-107 b’s morning
+limb than on its evening limb, at least at the pressures
+probed in transmission. For the evening limb, we find
+the minimum χ2 at a volume mixing ratio of log10 (SO2 )
+= -5.4, and values between log10 (SO2 ) = -5.7 and -5.3
+cannot be rejected beyond 68% confidence. The morning limb distribution is less tightly constrained, likely
+due to the fewer data points used in the calculation, but
+prefers significantly higher amounts of SO2 . The distributions negligibly overlap below the 68% confidence
+interval. The morning limb’s minimum χ2 is at a value
+of log10 (SO2 ) = -4.7, and values between approximately
+log10 (SO2 ) = -5.3 and -4.3 cannot be rejected. These
+suggest that WASP-107 b’s SO2 abundance may be 5×
+higher at its cooler morning terminator than at the hotter evening terminator.
+To compare our limb-resolved abundances to the limbcombined retrieved values in the literature, we calculated the arithmetic mean of the minimum χ2 values for
+each limb. This yields an average SO2 volume mixing
+ratio of log10 (SO2 ) = -4.92. As shown in Panel C of
+Figure 6, this value is slightly larger than the literature
+values except for the NEMESIS retrieval of Sing et al.
+(2024), but is relatively consistent with those of ARCiS
+by Dyrek et al. (2023), CHIMERA by Welbanks et al.
+(2024), and ATMO by Sing et al. (2024). This demonstrates that retrievals on the limb-combined transmission spectrum can accurately retrieve the average abundance of a molecule.
+
+log10(SO2 V. M. R. ) Values:
+
+11200
+
+-5.60
+-5.50
+-5.40
+
+10800
+
+log10(SO2 V. M. R. ) Values:
+
+-5.30
+Included
+
+-5.30
+-5.20
+-5.10
+-5.00
+-4.90
+-4.80
+
+11200
+
+-4.70
+-4.60
+-4.50
+-4.40
+Included
+Excluded
+
+10800
+
+10400
+
+10400
+
+10000
+
+10000
+
+A) Evening Limb
+
+9600
+3.9
+8
+7
+
+4.0
+
+4.1
+
+B) Morning Limb
+4.2
+
+7
+
+Wavelength ( m)
+
+8
+
+9
+
+10 3.9
+
+4.0
+
+4.1
+
+4.2
+
+7
+
+Wavelength ( m)
+Evening Limb
+
+C)
+
+9
+
+10
+
+9600
+
+Morning Limb
+99% Confidence Interval
+
+6
+2- 2
+min
+
+8
+
+Limb Transit Depth (ppm)
+
+Limb Transit Depth (ppm)
+
+15
+
+ATMO (Sing et al. 2024) NEMESIS (Sing et al. 2024)
+5 pRT (Dyrek et al. 2023)
+CHIMERA (Welbanks et al. 2024)
+4
+Aurora (Welbanks et al. 2024)
+ARCiS (Dyrek et al. 2023)
+3
+90% Confidence Interval
+Evening & Morning Average
+2
+(This work, Murphy et al. 2025)
+68% Confidence Interval
+1
+0
+
+6.5
+
+6.0
+
+5.5
+
+5.0
+
+log10 SO2 Volume Mixing Ratio
+
+4.5
+
+4.0
+
+Figure 6. Investigating the abundances of SO2 on WASP-107 b’s evening and morning limbs. We performed a χ2 comparison
+between our observed limb spectra and model spectra with varying SO2 abundance. Panel A shows the evening limb spectrum
+from NIRCam F444W and MIRI LRS truncated to points within prominent SO2 features, with all models consistent within the
+68% confidence level. Panel B shows the same for the morning limb spectrum, with the points excluded from this calculation
+due to strong overlapping cloud absorption in MIRI plotted in gray. Panel C shows the full results of these tests, plotting the
+calculated χ2 value, relative to the minimum, as a function of the input SO2 abundance for the evening (orange) and morning
+(blue) limb cases. The corresponding confidence intervals based on Wall & Jenkins (2012) are plotted as horizontal lines. For
+reference, we also show SO2 abundances previously inferred from the limb-combined spectrum in the literature.
+
+Since they overlap in wavelength, the NIRSpec G395H
+limb transmission spectra could provide an independent check of this SO2 asymmetry seen by NIRCam.
+However, we did not include them in the above tests
+due to the spot contamination and a likely degeneracy
+between this contamination, our attempted correction
+(Section 4.2.5), and the modelled SO2 abundance. Nevertheless, we can use the corrected NIRSpec limb spectra as a qualitative check. As can be seen in Panel B
+of Figure 2, the amplitudes of the 4.0 µm SO2 feature
+on each limb are very consistent between NIRSpec (corrected) and NIRCam. This supports the existance of a
+heterogeneous SO2 distribution on WASP-107 b.
+4.5. Evidence for Morning-Evening CO2 Variations
+Similar to SO2 , we also observe an asymmetry in the
+amplitude of the ∼4.35 µm CO2 feature between WASP107 b’s evening and morning limbs, as highlighted in
+Figure 5. The limb depths within this feature reach the
+
+same peak value, but since the morning limb’s surrounding baseline is lower this means the morning limb feature is larger, and suggests that more CO2 is present on
+the morning-limb as well. In the literature, Dyrek et al.
+(2023) were unable to reliably estimate the average CO2
+abundance due to its insignificant contribution to the
+transmission spectrum in the MIRI bandpass. From the
+NIRCam data, Welbanks et al. (2024) inferred values of
+log10 (CO2 ) = -4.4 ± 0.7 with Aurora and log10 (CO2 )
+= -3.9 ± 0.3 using CHIMERA. From the NIRSpec data,
+Sing et al. (2024) inferred larger values of log10 (CO2 ) =
++0.36
+-3.33+0.29
+−0.25 with ATMO and log10 (CO2 ) = -2.62−0.34 with
+NEMESIS.
+To further investigate this asymmetry, we repeated
+the same χ2 comparison test that we did for SO2 in
+the previous section. We generated model transmission
+spectra at the temperature of each limb, varying the
+volume mixing ratios from log10 (CO2 ) = -5.5 to -3.5 in
+steps of 0.1. Then, we calculated the χ2 value between
+
+16
+
+log10(CO2 V. M. R. ) Values:
+
+A) Evening Limb
+
+-5.5
+-5.4
+-5.3
+-5.2
+
+10800
+10600
+
+-5.1
+-5.0
+Included
+Excluded
+
+log10(CO2 V. M. R. ) Values:
+
+B) Morning Limb
+
+-3.7
+-3.6
+-3.5
+
+-3.4
+Included
+Excluded
+
+11000
+10800
+10600
+
+10400
+
+10400
+
+10200
+
+10200
+
+10000
+
+10000
+
+9800
+8
+
+4.0
+
+4.2
+
+4.4
+
+4.6
+
+Wavelength ( m)
+
+4.8
+
+5.0
+
+4.0
+
+4.2
+
+C)
+
+2- 2
+min
+
+6
+
+Wavelength ( m)
+
+4.8
+
+5.0
+
+9800
+
+Morning Limb
+
+CHIMERA (Welbanks et al. 2024)
+ATMO (Sing et al. 2024)
+Evening & Morning Average
+NEMESIS
+Aurora (Welbanks et al. 2024)
+(This work, Murphy et al. 2025) (Sing et al. 2024)
+
+4
+90% Confidence Interval
+
+0
+
+4.6
+
+Evening Limb
+
+99% Confidence Interval
+
+2
+
+4.4
+
+Limb Transit Depth (ppm)
+
+Limb Transit Depth (ppm)
+
+11000
+
+68% Confidence Interval
+
+5.5
+
+5.0
+
+4.5
+
+4.0
+
+log10 CO2 Volume Mixing Ratio
+
+3.5
+
+3.0
+
+Figure 7. Investigating the abundances of CO2 on WASP-107 b’s evening and morning limbs. We performed a χ2 comparison
+between our observed limb spectra and model spectra with varying CO2 abundance, focusing on the ∼4.5 µm feature in
+NIRCam/F444W. Panel A shows the evening limb spectrum with all models consistent within the 68% confidence level, and
+Panel B shows the same for the morning limb spectrum. Panel C shows the full results of these tests, plotting the χ2 value,
+relative to the minimum, as a function of the input CO2 abundance for both the evening (orange) and morning (blue) limb
+cases. The corresponding confidence intervals based on Wall & Jenkins (2012), are plotted as horizontal lines. For reference, we
+also show CO2 abundances previously inferred for WASP-107 b from the limb-combined spectrum in the literature.
+
+these models and the observations, restricting this calculation only to points within the ∼4.35 µm CO2 feature.
+These included 8 channels between ∼4.2 and 4.55 µm,
+indicated by the colored points in Panels A and B of
+Figure 7 which were the same for each limb.
+Figure 7 shows the results of this CO2 χ2 test. As
+before, Panel A shows the observed evening limb spectrum compared to the models within the 68% confidence
+interval, Panel B shows the same for the morning limb
+spectrum, and Panel C shows the relative χ2 curves as
+a function of CO2 volume mixing ratio on each limb. In
+Panel C, the average abundances inferred by Welbanks
+et al. (2024) and Sing et al. (2024) are shown for comparison. Similar to SO2 , these tests suggest that there is
+a higher volume mixing ratio of CO2 on WASP-107 b’s
+cooler morning limb than on its evening limb. The difference in CO2 abundance appears more extreme, and
+of higher statistical significance than for SO2 . For the
+evening limb, we find the minimum χ2 at a volume mix-
+
+ing ratio of log10 (CO2 ) = -5.2, with values less than
+-5.5 or greater than -5.0 disfavored at over 68% confidence. For the morning limb, we find the minimum
+χ2 at log10 (CO2 ) = -3.6, with values less than -3.8 or
+greater than -3.3 disfavored. These distributions do not
+overlap even within the 99% confidence interval, and
+suggest that CO2 may be up to 40× more abundant on
+the morning limb than on the evening limb.
+The average of our χ2 -minimizing evening and morning limb abundances is log10 (CO2 ) = -3.9. This is
+nearly exactly the value inferred by the CHIMERA gridbased retrievals of Welbanks et al. (2024) on the limbcombined spectrum, and within the 1-σ uncertainty of
+their Aurora retrievals. This value is lower than that of
+both Sing et al. (2024) retrievals. The consistency with
+at least the CHIMERA retrievals again demonstrates that
+retrievals on a limb-combined transmission spectrum
+can well retrieve the average abundance of a molecule.
+Further, this and the SO2 average value from the pre-
+
+17
+vious section show that the average abundance value is
+dominated by the value on the limb where the molecule
+is most abundant. In the case of WASP-107 b, both
+were the morning limb.
+As in the previous section, we can use the corrected
+NIRSpec limb spectra as a qualitative check of this
+finding based on NIRCam. Interestingly, the relative
+strengths of the CO2 feature on each limb appear to
+be slightly different between NIRSpec (corrected) and
+NIRCam, with NIRSpec having a slightly higher amplitude evening-limb feature and a smaller amplitude
+morning-limb feature than NIRCam. This would potentially suggest a smaller asymmetry in CO2 abundance
+than the NIRCam data imply, assuming no temporal
+variation. However, the differences between the feature
+amplitudes are smaller than the corresponding uncertainties on those transit depths. Given this potential discrepancy, our inferred CO2 asymmetry should be treated
+as an upper limit. It is also worth highlighting that the
+limb-combined CO2 abundances inferred by Sing et al.
+(2024) from NIRSpec are generally higher than those by
+Welbanks et al. (2024) from NIRCam, indicating that
+temporal or, more likely, systematic differences between
+the two instruments may also be at play here. Additional follow-up observations would be useful to verify
+the true level of asymmetry.
+In these tests (and the SO2 tests in the previous section), we assume that the cloud opacity is the same on
+each limb in order to isolate the effect of changing the
+molecular abundance. However, it is possible that cloud
+opacity could also be contributing to the difference in
+feature amplitudes, especially given that the peaks of
+each limbs’ CO2 feature appear to reach the same absolute transit depth. This potential degeneracy is already partially explored by the models in Panel A of
+Figure 5, in which the CO2 abundance is set to the
+equilibrium value at each limb’s temperature, as determined by CHIMERA, but there is a difference
+in gray cloud
+
+opacity, with log10 κcld /cm2 g −1 = -1.78 on the morning limb and -1.58 on the evening limb (Murphy et al.
+2024b). As seen in Panel A though, this simple scenario
+does not explain the data and, as mentioned, the equilibrium abundance of CO2 vastly overpredicts the observed feature amplitude. To reduce the CO2 feature’s
+amplitude to the observed level relative to the surrounding wavelengths, the cloud opacity there would have to
+significantly increase. However, as discussed further in
+the next section, this seems inconsistent with the apparent lack of a cloud absorption feature at MIRI wavelengths. Follow-up work with more detailed modeling
+that encapsulates the combined and competing effects
+of temperature, molecular abundance, and cloud opac-
+
+ity – including potentially non-gray clouds – is needed
+to better understand this potential asymmetry in CO2
+abundance.
+4.6. Evidence for Uniform H2 O Abundance
+Motivated by the evidence for limb-to-limb variations
+in SO2 and CO2 abundance found in the previous sections, we used the same techniques to investigate potential variation in H2 O as well. There was no obvious
+hint of H2 O variation from the model comparisons in
+Figure 5, and both chemical and 3D models generally
+predict that H2 O should be homogeneously distributed
+throughout the atmosphere (Fortney et al. 2020; Zamyatina et al. 2024). Under the assumption that H2 O
+should be homogeneous, repeating this test therefore
+also serves as a validity check for the tests in Sections 4.4
+and 4.5. Further, this additional test may reveal the
+contribution of degenerate factors, such as clouds, to
+the SO2 and CO2 variations we infer, as discussed in
+the previous section.
+We repeated the χ2 comparison test using the same
+technique as in the previous sections, varying the volume
+mixing ratio of water from log10 (H2 O) = -3.5 to -1.5
+in steps of 0.1. This range encompasses the various retrieved values from the limb-combined spectra by Dyrek
+et al. (2023), Welbanks et al. (2024), and Sing et al.
+(2024). Then, we calculated the χ2 value between these
+models and each limb’s spectrum, focusing on the NIRCam/F322W2 spectrum due to the strong and broad
+H2 O feature at ∼2.7 µm. Figure 8 shows the results,
+again compared to literature retrieved values. Unlike
+for SO2 (Figure 6) and CO2 (Figure 7), we find no evidence for a variation in the H2 O abundance between
+WASP-107 b’s evening and morning limbs. The minimum χ2 is achieved at log10 (H2 O) = -2.5 for the evening
+limb and log10 (H2 O) = -2.3 for the morning limb, and
+the χ2 curves overlap well within the 68% confidence
+interval. This test therefore suggests WASP-107 b has
+a homogeneous H2 O distribution, consistent with theoretical expectations (Fortney et al. 2020; Zamyatina
+et al. 2024). Further, since the potential contribution
+of clouds to the spectrum is likely very similar between
+F322W2 and F444W (Dyrek et al. 2023; Welbanks et al.
+2024) this result suggests that any potential contamination from clouds to the apparent asymmetry in SO2 and
+CO2 is likely small.
+4.7. Evidence for Morning-limb Clouds
+Dyrek et al. (2023) and Welbanks et al. (2024) both
+inferred the presence of clouds in WASP-107 b’s atmosphere via strong, broad absorption in the MIRI LRS
+bandpass. We see the same broad absorption feature
+
+18
+
+log10(H2O V. M. R. ) Values:
+
+A) Evening Limb
+
+-2.6
+-2.5
+
+10800
+
+-2.4
+-2.3
+
+log10(H2O V. M. R. ) Values:
+
+B) Morning Limb
+
+-2.5
+-2.4
+-2.3
+
+-2.2
+-2.1
+
+11000
+10800
+
+10600
+
+10600
+
+10400
+
+10400
+
+10200
+
+10200
+
+10000
+
+10000
+
+9800
+8
+
+2.6
+
+2.8
+
+3.0
+
+3.2
+
+3.4
+
+Wavelength ( m)
+
+3.6
+
+3.8
+
+2.6
+
+C)
+
+2- 2
+min
+
+6
+pRT (Dyrek et al. 2023)
+4
+
+Aurora (Welbanks et al. 2024)
+
+90% Confidence Interval
+
+0
+
+3.0
+
+3.2
+
+3.4
+
+Wavelength ( m)
+
+3.6
+
+3.8
+
+9800
+
+Evening Limb
+Morning Limb
+CHIMERA (Welbanks et al. 2024)
+NEMESIS (Sing et al. 2024)
+ARCiS (Dyrek et al. 2023)
+
+99% Confidence Interval
+
+2
+
+2.8
+
+Limb Transit Depth (ppm)
+
+Limb Transit Depth (ppm)
+
+11000
+
+Evening & Morning Average ATMO (Sing et al. 2024)
+(This work, Murphy et al. 2025)
+
+68% Confidence Interval
+
+3.5
+
+3.0
+
+2.5
+
+log10 H2O Volume Mixing Ratio
+
+2.0
+
+1.5
+
+Figure 8. Investigating the abundances of H2 O on WASP-107 b’s evening and morning limbs. As in Sections 4.4 and 4.5, we
+performed a χ2 comparison between our observed limb spectra and model spectra with varying H2 O abundance, focusing on
+NIRCam/F322W2. Panel A shows the evening limb spectrum with all models consistent within the 68% confidence level, and
+Panel B shows the same for the morning limb spectrum. Panel C shows the full results of these tests, plotting the χ2 value,
+relative to the minimum, as a function of the input H2 O abundance for both the evening (orange) and morning (blue) limb
+cases. The corresponding confidence intervals based on Wall & Jenkins (2012), are plotted as horizontal lines. For reference, we
+also show H2 O abundances previously inferred for WASP-107 b from the limb-combined spectrum in the literature.
+
+from ∼6 to 11 µm in the morning-limb spectrum. The
+individual contribution of this putative cloud can be
+seen by comparing the solid blue model in Panel C
+of Figure 5, which includes the cloud following the
+parametrization of Welbanks et al. (2024), and the dotted line, which is the exact same model except without
+this cloud absorption. This broad absorption cannot be
+explained by any known gaseous opacity sources (Welbanks et al. 2024). The morning limb SO2 feature is also
+enhanced in Panel C, as discussed in Section 4.4, which
+slightly affects the SO2 feature around 7.5 µm but this
+is overshadowed by the cloud feature and cannot explain
+the broad feature by itself. Conversely, we do not see
+evidence that such absorption is present on the evening
+limb. This can be seen comparing Panels B and C of
+Figure 5. The evening-limb model in Panel C does not
+have the parametric cloud added, which we see fits the
+observed spectrum quite well. However, the model in
+Panel B does have this cloud added using the parame-
+
+ters from Welbanks et al. (2024), which yields a model
+that overpredicts the transit depth across these wavelengths.
+The presence of this broad feature in only the morning
+limb spectrum suggests WASP-107 b may have a heterogeneous cloud distribution on WASP-107 b; clouds may
+be present only on WASP-107 b’s morning limb, and
+likely nightside as well. If true, this is likely a consequence of the temperature difference between the limbs,
+which may help narrow down the exact type of condensate responsible for this feature. We explore this
+further in the following sections. It is important to note
+though that, as discussed in Section 4.2.3, the MIRI data
+does exhibits some evidence for residual correlated noise
+which may contribute to some of this apparent asymmetry. However, it seems unlikely that correlated noise by
+itself, especially in the absence of large-scale features in
+the light curve (as we see for NIRISS and NIRSpec, Section 4.2) could drive such a spectral feature, particularly
+
+19
+when it is also observed in the limb-combined spectrum
+of independent reductions (Dyrek et al. 2023; Welbanks
+et al. 2024).
+5. COMPARISON TO 3D CIRCULATION MODELS
+
+To further interpret WASP-107 b’s evening-morning
+differences that we infer from our limb transmission
+spectra, we compare our results to general circulation models (GCMs). We run new GCMs of WASP107 b using two different frameworks: RM-GCM and
+SPARC/MITgcm; described below.
+5.1. GCM Setup
+The RM-GCM was adapted from the University
+of Reading’s Intermediate General Circulation Model
+(Hoskins & Simmons 1975) for hot Jupiter atmospheres
+by Rauscher & Menou (2010), and has since been coupled to a plane-parallel radiative transfer code using
+double-gray (Rauscher & Menou 2012) and more recently picket-fence (Malsky et al. 2024) treatments. The
+model solves the primitive equations in spectral space
+horizontally, and on a logarithmically-spaced grid of σ
+(P/Psurf ) vertically. In the models presented here, opacities were generated using the picket-fence method with
+two thermal and three starlight channels (Parmentier &
+Guillot 2014; Parmentier et al. 2015), as implemented in
+the RM-GCM by Malsky et al. (2024). For the cloudy
+model, we applied the method of Roman & Rauscher
+(2019), with the updates described in Roman et al.
+(2021) and Malsky et al. (2024). Clouds are presumed
+to be present wherever local conditions are cooler than a
+species’ condensation curve. Where clouds are present,
+solid abundance is set as one tenth of the bulk atmospheric abundance of the limiting constituent of each
+species. This one tenth limit is imposed primarily for
+numerical stability in the radiative transfer calculations,
+and is required due to the inclusion of silicate cloud
+species. Cloud formation simulations typically predict
+the fraction of potential cloud-forming mass that condenses to be close to one, but this can be decreased
+by a factor of several with different choices for poorly
+constrained microphysical parameters (e.g., Powell &
+Zhang 2024). Particle sizes are prescribed as a function of pressure, fixed to 0.1 µm at pressures less than
+10 mbar, and increasing linearly with pressure in the
+deeper atmosphere. Together, the mass abundance and
+particle size yield the optical depth per bar, the singlescattering albedo, and the asymmetry parameter, which
+are then applied in combination with the gas-phase radiative transfer. We include cloud opacity from KCl,
+Cr, SiO2 , Mg2 SiO4 , VO, Ca2 SiO4 , CaTiO3 , and Al2 O3 ,
+but the strongest contributors to radiative feedback are
+
+SiO2 and Mg2 SiO4 . To treat the super-solar metallicity of WASP-107b, the picket-fence coefficients derived
+for solar-composition atmospheres by Parmentier et al.
+(2015) were applied, with pressure- and temperaturedependent Rosseland mean opacities using 10 x solar
+metallicity from Freedman et al. (2014). We assumed a
+solar carbon-to-oxygen ratio, and an internal heat flux
+corresponding to 400 K. RM-GCM version 5.0, used for
+the models presented here, is available online (Rauscher
+2023).
+The SPARC/MITgcm model (Showman et al. 2019)
+couples the MITgcm, a General Circulation Model
+maintained at the Massachusetts Institute of Technology (Adcroft et al. 2004) with the plane-parallel radiative transfer code of Marley & McKay (1999) and
+solves the primitive equations on a cube-sphere grid.
+SPARC/MITgcm has previously been widely applied to
+modelling the atmospheric dynamics of giant exoplanets (e.g. Showman et al. 2009; Parmentier et al. 2013a;
+Kataria et al. 2015, 2016; Parmentier et al. 2016; Steinrueck et al. 2019; Parmentier et al. 2021). We ran both
+a clear and cloudy atmosphere case. We treated clouds
+in the form of active tracers (Parmentier et al. 2013b)
+following the method of Parmentier et al. (2021) and
+Tan & Showman (2021), considering the molecules MnS
+and Na2 S. These tracer molecule clouds are added in
+the form of two tracer equations representing condensable vapor, and are simultaneously integrated. In other
+words, these clouds are created and destroyed according to the local temperature and pressure following the
+condensation curve of each species. The tracers also
+move in the atmosphere according to the atmospheric
+circulation. These tracer-based clouds are also radiatively active (i.e., radiative feedback from the cloud is
+accounted for). All cloud species are initialized with the
+solar abundance scaled to the metallicity of the planet.
+To best match the expected bulk physical properties of
+WASP-107 b, we set the model to have a metallicity of
+10 x the solar value, a sub-solar carbon-to-oxygen ratio of 0.25, and an internal heat flux corresonding to a
+temperature of 350 K (Welbanks et al. 2024).
+5.2. GCM Results
+Once each GCM converged, we extracted the latitudeaveraged temperature-pressure profile at the evening
+and morning terminators (longitudes of ±90◦ ), averaging together the profiles from longitudes within ±10◦ .
+The results are shown in Figure 9, with the RM-GCM
+results shown in the left-hand column (Panels Ai & Aii)
+and the SPARC/MITgcm results in the right-hand column (Panels Bi & Bii). The top panels (Ai & Bi) show
+the temperature-pressure profiles for each limb, with the
+
+20
+
+RM-GCM
+
+100
+
+A i)
+400
+
+600
+
+600
+
+800
+
+Murphy et al. 2024
+
+10 1
+
+A ii)
+0
+
+50
+
+100
+
+150
+
+Evening-Morning T (K)
+
+10 3
+
+Temperature (K)
+
+1000
+
+100
+
+1200
+Cloudy
+Clear
+
+10 6
+10 5
+10 4
+10 3
+10 2
+
+Pressure (bar)
+
+Pressure (bar)
+
+400
+
+Cloudy
+Clear
+
+10 2
+
+100
+
+1200
+
+10 4
+
+10 1
+
+Pressures Probed
+
+10 3
+
+1000
+
+Pressures Probed
+
+10 4
+
+B i)
+
+Temperature (K)
+
+10 6
+10 5
+
+800
+
+10 5
+
+10 2
+
+Murphy et al. 2024
+
+10 1
+
+Murphy et al. 2024
+
+Murphy et al. 2024
+
+Pressure (bar)
+
+10 2
+
+10 6
+
+Pressure (bar)
+
+10 3
+
+Evening, Cloudy
+Evening, Clear
+Morning, Cloudy
+Morning, Clear
+Na2S
+ZnS
+KCl
+MnS
+Evening, Data-based
+Morning, Data-based
+
+Pressures Probed
+
+10 4
+
+Pressures Probed
+
+10 5
+
+SPARC/MITgcm
+Evening, Cloudy
+Evening, Clear
+Morning, Cloudy
+Morning, Clear
+Na2S
+ZnS
+KCl
+MnS
+Evening, Data-based
+Morning, Data-based
+
+Murphy et al. 2024
+
+10 6
+
+10 1
+
+B ii)
+200
+
+250
+
+0
+
+50
+
+100
+
+150
+
+Evening-Morning T (K)
+
+200
+
+100
+250
+
+Figure 9. Results from our two GCM families’ runs of WASP-107 b. The left column (panels Ai and Aii) show the results
+from RM-GCM and the right column (panels Bi and Bii) from SPARC/MITgcm. The top panels (Ai and Bi) show the evening
+(orange) and morning (blue) terminator temperature-pressure profiles in each model for both a cloudy (solid) and clear (dashed)
+atmosphere case. For reference, the vertical dotted lines and shaded regions are the evening and morning limb temperatures and
+uncertainties determined from the observed limb spectra by Murphy et al. (2024b). We also plot the approximate condensation
+curves for relevant species (Na2 S, ZnS, KCl, MnS) following the equations of Morley et al. (2012) for 10x solar metallicity, but
+note these are independent of the GCM. The bottom panels (Aii and Bii) show the evening–morning temperature difference as
+a function of pressure, compared to that inferred by Murphy et al. (2024b). For reference, in each panel, the gray bar indicates
+the approximate range of pressures that our observations probe based on Dyrek et al. (2023).
+
+cloudy case shown as solid lines and the clear case as
+dashed lines. The bottom panels (Aii & Bii) show the
+evening-morning temperature difference as a function of
+pressure, calculated as the difference between the profiles shown in the top panels. For reference, we indicate
+the approximate range of pressures probed by our observations based on the contribution function determined
+by Dyrek et al. (2023), as well as the evening and morning limb temperatures and 1-σ uncertainties determined
+by Murphy et al. (2024b) as the vertical orange and blue
+shaded regions, respectively.
+
+We find that the two GCMs predict fairly different
+temperature pressure profiles. As can be seen comparing Panels Ai and Bi of Figure 9, the RM-GCM temperature profiles lie at cooler temperatures than that
+of SPARC/MITgcm by several hundred Kelvin. That
+the GCM models differ in the upper atmosphere is not
+unexpected. The two models use different prescriptions for radiative forcing, with SPARC/MITgcm using
+correlated-k radiative transfer with a sub-solar carbonto-oxygen ratio of 0.25 and RM-GCM using picket-fence
+radiative transfer with a solar carbon-to-oxygen ratio.
+
+21
+Differences in the degree and implementation of numerical dissipation used in the models may also be playing a role. The terminators are especially sensitive to
+model differences since radiation there is strongly inhomogeneous and temperature gradients are large. The
+larger difference between the two cloudy models can be
+ascribed to the different cloud species, cloud distributions, and particle sizes employed by the two models.
+The inclusion of clouds in the RM-GCM generally cools
+each limb relative to the cloud-free case most likely because the clouds are dominated by silicates which form
+deeper in the atmosphere and are more reflective, yielding a relatively low greenhouse effect and high albedo
+to cool the atmosphere. On the other hand, the MnS
+and Na2 S clouds in SPARC/MITgcm form higher in the
+atmosphere and contribute a stronger greenhouse effect,
+heating the atmosphere instead of cooling it. Treating
+clouds in GCMs requires simplified parameterizations
+for numerical feasibility, and a range of reasonable assumptions can produce significant differences in results.
+The differences between models from the two different
+codes in some sense represent the level of uncertainty intrinsic in modeling a complex atmosphere, where many
+different physical and numerical choices are required.
+The RM-GCM predicts very homogeneous terminators in the clear atmosphere case, with an eveningmorning temperature difference of only ∼10 K at the
+pressures probed in transmission. However, the inclusion of clouds drives a stronger heterogeneity, raising
+the limb temperature difference to a maximum of approximately 100 K. Although these profiles qualitatively
+agree with the results of Murphy et al. (2024b) and this
+work in that the evening limb is hotter than the morning
+limb, the evening-morning difference in the RM-GCM
+is relatively smaller and the absolute temperatures of
+each limb are much cooler. Similar to the discussion
+above, part of this discrepancy may be due to the fact
+that the picket-fence radiative transfer method used by
+the RM-GCM is not as physically realistic as that of
+SPARC/MITgcm at the low pressures probed in transmission.
+The SPARC/MITgcm, on the other hand, predicts
+a strong temperature heterogeneity in both the clear
+and cloudy atmosphere case, both also with a hotter
+evening limb. The peak temperature difference is approximately 125 K for the clear atmosphere, slightly
+below the pressures probed, and 210 K for the cloudy
+atmosphere, within the pressures probed. This cloudy
+model evening-morning temperature difference agrees
+extremely well with the 180 ± 36 K difference inferred by
+Murphy et al. (2024b), as indicated in green in Panel Bii
+of Figure 9. In addition, as seen in Panel Bi, the
+
+cloudy evening and morning limb temperature profiles
+from SPARC/MITgcm are very consistent with the limb
+temperatures inferred from the observed limb spectra
+by Murphy et al. (2024b). All together, these cloudy
+SPARC/MITgcm results agree very well with our observations, in terms of both the absolute temperature
+on each limb and the relative temperature gradient between them. Due to this agreement and the fact that
+SPARC/MITgcm’s radiative transfer method is more
+physically realistic at the relevant pressures, we consider
+it our “nominal” GCM model going forward.
+Both GCMs predict a larger evening–morning temperature difference at the pressures probed in transmission
+in their cloudy case than in their clear case. This shows
+the important role that cloud opacity plays in driving
+atmospheric heterogeneity, especially since both models
+treated clouds differently and considered different condensable species. The presence of clouds is also qualitatively consistent with the retrieval results of Dyrek et al.
+(2023) and Welbanks et al. (2024), and the potential
+cloud heterogeneity we infer (Section 4.7). To explore
+this further, Figure 10 shows the vertical-longitudinal
+distribution of clouds formed in our nominal cloudy
+SPARC/MITgcm model, in terms of their mass mixing
+ratio. These distributions are averaged over latitude.
+For reference, we also show the full thermal and circulation maps at various pressure levels in the Appendix
+Figure E8. We find that MnS condenses homogeneously
+in the deep atmosphere, with a cloud base around a
+few bars, and is well below the expected photosphere
+(around 10−3 - 10−4 bar; Dyrek et al. 2023). At these
+deep pressures, internal heat dominates and is globally
+homogeneous with no large-scale circulation structures,
+yielding this homogeneous cloud distribution. On the
+other hand, Na2 S condenses higher up in the atmosphere
+with a cloud base around 6 × 10−2 bar but the majority of cloud mass above it. Therefore, in this model the
+Na2 S cloud most significantly affects the atmosphere observed in transmission.
+Unlike the MnS cloud, the Na2 S cloud has a heterogeneous distribution. In particular, there is a hole in
+the cloud on the dayside (longitude of 0 deg) that extends below the expected photosphere. The cloud mass
+is not zero on the dayside, but is significantly lower than
+elsewhere in the atmosphere. This relative clearness
+extends into the evening limb as well, though not entirely, with the cloud mass becoming significant again
+near the evening terminator around pressures of 5 ×
+10−3 bar. The peak cloud mass is relatively uniformly
+distributed across the nightside, however there is a region at low pressures near the antistellar point (longitude of -180 deg) where the cloud dissipates near its
+
+22
+
+Na2S
+
+MnS
+
+1e 5
+
+10 5
+
+5.5
+4.9
+4.3
+3.7
+3.1
+2.5
+1.9
+1.3
+0.7
+0.1
+
+Mass Mixing Ratio
+
+Pressure (bar)
+
+10 4
+10 3
+10 2
+10 1
+100
+101
+102
+
+135 90 45 0
+
+45 90 135
+
+Longitude (deg)
+
+135 90 45 0
+
+45 90 135
+
+Longitude (deg)
+
+Figure 10. Spatial distributions of MnS (left) and Na2 S (right) clouds as a function of longitude, averaged over all latitudes,
+and pressure in our cloudy SPARC/MITgcm model. The color mapping represents the mass mixing ratio of the cloud particle,
+with the same scaling in each panel.
+
+base. From the antistellar point through the morning
+limb, though, the cloud mass is at its most significant
+and is uniformly distributed in longitude all the way
+through the morning limb until before the dayside again.
+Na2 S has significant feedback on the temperature of the
+atmosphere, and this cloud-break on the dayside and
+half of the evening limb is likely what drives the divergence between this model’s morning and evening limb
+T-P profiles. Altogether, this Na2 S cloud has a spatially
+heterogeneous distribution and is most significantly concentrated around the morning limb, with a relatively
+clearer (but not entirely cloud-free) dayside and evening
+limb. This is very consistent with the potential cloud
+heterogeneity we see in the limb spectra (Section 4.7).
+We discuss this further in the next section.
+The observations presented herein span two epochs
+separated, at most, by 194 days or approximately 33 orbits of WASP-107 b. In light of this long baseline, we
+also looked for temporal atmospheric variability in our
+GCMs to assess whether any variability should be expected between our observing epochs. Neither cloudy
+GCM varied significantly in time though. In both models, each limb’s temperature at any pressure did not vary
+by more than approximately 10 K over the last 200 days
+of the simulation.
+
+6. DISCUSSION
+
+6.1. Potential Explanations for WASP-107 b’s
+Heterogeneous Cloud
+
+In Section 4.7, we found evidence of a heterogeneous
+cloud distribution on WASP-107 b: a large cloud-like
+(Dyrek et al. 2023; Welbanks et al. 2024) absorption feature present only in the morning limb spectrum, suggesting that clouds may be located on WASP-107 b’s morning terminator but not its evening terminator. These
+morning clouds would likely be present on the planet’s
+nightside as well, and may originally condense there before being circulated through the morning limb.
+Dyrek et al. (2023) originally inferred the presence
+of clouds in WASP-107 b’s atmosphere based on the
+MIRI limb-combined spectrum, which exhibited a similar spectral shape to what we isolate in the morning
+limb spectrum. They found that a mix of silicates, particularly SiO2 , best fit their spectrum. Welbanks et al.
+(2024), in contrast, argued that such species may not
+be physically feasible at the relatively cool temperatures in WASP-107 b’s upper atmosphere and that, although species like SiO2 , Mg2 SiO4 , and MgSiO3 have
+strong spectroscopic features in the MIRI LRS bandpass, they could not explain the panchromatic limbcombined transmission spectrum. At WASP-107 b’s
+relatively cool temperature, silicate clouds should be
+horizontally homogeneous throughout the atmosphere.
+This was indeed true in our cloudy RM-GCM model,
+which includes these species. The homogeneity of these
+clouds through the atmosphere is therefore inconsistent with the spectral heterogeneity we observe in the
+limb-resolved spectra (Section 4.7). Further, these silicates are highly reflective and led to a relatively small
+
+23
+evening–morning temperature gradient in the RM-GCM
+which is also in conflict with the limb-resolved spectra.
+Unlike the silicate clouds, Na2 S clouds in our cloudy
+SPARC/MITgcm model yielded significant spatial heterogeneity, with a cloudier morning limb, and a large
+evening–morning temperature gradient consistent with
+the limb-resolved spectra. Therefore, Na2 S clouds may
+be a viable explanation for WASP-107 b’s limb asymmetry. Similarly, though ZnS and KCl are not included in
+the SPARC/MITgcm model, their condensation curves
+lie between the evening and morning temperatures as
+inferred by Murphy et al. (2024b) and by the GCM’s
+T-P profiles, as shown in Figure 9. This suggests that
+ZnS and KCl could condense on WASP-107 b’s morning limb but not its evening limb. If present, clouds of
+these species should also be heterogeneously distributed,
+potentially more strongly than Na2 S due to their lower
+condensation temperatures. Therefore, clouds made up
+of one of or a mixture of Na2 S, ZnS, and KCl are consistent with WASP-107 b’s limb asymmetry.
+One concern for this Na2 S, ZnS, or KCl scenario is
+that these species do not have strong absorption features, neither narrow or broad, in the MIRI LRS bandpass. As with the silicates, Welbanks et al. (2024)
+also showed that WASP-107 b’s panchromatic limbcombined spectrum could not be well fit by any of these
+species individually. Dyrek et al. (2023) similarly found
+that these species provided a poorer fit to their data
+than the silicate clouds. In fact, this lack of any good
+fits from a specific species is what led Welbanks et al.
+(2024) to develop a parametric description for this cloud,
+which we also used in this work.
+A potential resolution may be the way these condensates are mixed. Recent work by Kiefer et al. (2024)
+showed that, for the same cloud composition (fixed
+to the best-fit of Dyrek et al. 2023), simply changing the method used to mix the individual components
+can significantly change the resulting transmission spectrum. Methods like the Landau-Lifshitz-Looyeng effective medium theory can result in a broad and relatively amorphous cloud absorption feature whereas
+other methods like the System of Spheres Approximation can result in a feature with distinct peaks (e.g.
+see Figure 14 in Kiefer et al. 2024). However, this is
+likely only relevant when mixing species which each have
+strong absorption features at the relevant wavelengths
+to begin with, so it is unclear whether this could be a
+viable solution for Na2 S, ZnS, and KCl. Further modeling and consideration of this complexity in composition
+and cloud structure is necessary to better understand
+the nature of WASP-107 b’s clouds.
+
+Observations of WASP-107 b in eclipse will also be important for solving this problem. Eclipse spectroscopy,
+particularly using JWST MIRI/LRS to probe these
+same wavelengths, would be able to definitely confirm
+whether silicate clouds persist on the dayside or the dayside is indeed relatively clear with some sulfide clouds
+as our limb spectra and nominal GCM suggest. The
+eclipse observations using JWST NIRSpec currently being executed for JWST-GTO-1201 (PI: D. Lafrenière)
+will be useful as well, but due to NIRSpec’s wavelength
+range these observations may not be able to constrain
+the cloud properties as well as MIRI would.
+6.2. Linking chemical variations to atmospheric
+circulation
+Evening-morning chemical composition variations are
+intrinsically linked to atmospheric dynamics. Recent
+2D (Tsai et al. 2023a) and 3D (Zamyatina et al. 2024)
+circulation models have found that efficient circulation
+can act to homogenize the global distribution of specific molecules compared to the potentially heterogeneous distribution under equilibrium chemistry alone,
+with some dependence on local temperatures (Tsai et al.
+2023a) and whether the molecule is vertically quenched
+in the lower or upper atmosphere (Zamyatina et al.
+2024). For instance, Zamyatina et al. (2024) predict
+that the distribution of CH4 should be fairly homogeneous between the limbs under the action of circulation
+whereas CO2 , which quenches at relatively lower pressures, is less affected by circulation and can still have
+a heterogeneous distribution determined primarily by
+equilibrium chemistry. In fact, both Zamyatina et al.
+(2024) and Tsai et al. (2023b) predict that CO2 should
+be more abundant on a planet’s cooler morning limb,
+which is precisely what we observe on WASP-107 b (Section 4.5). However, Tsai et al. (2023b) predict an abundance difference of only a few to 10× difference in CO2 ,
+which is slightly smaller than the ∼40× difference we inferred for WASP-107 b, though we note that their models were tuned for the different exoplanet WASP-39 b.
+Zamyatina et al. (2024) predicted a similarly smaller difference of only a few to 10× difference, in terms of the
+mole fraction, though similarly their models were tuned
+for the exoplanet WASP-96 b. It is possible that degeneracy with a cloudiness gradient, and potentially temperature too, as mentioned in Section 4.5 not captured
+in our simple tests could lead to a slight overestimation of the evening–morning difference on WASP-107 b.
+We did also test whether our chosen spectral resolution
+could be biasing the inferred difference by repeating the
+test described in Section 4.5 at higher resolution, but
+found the same result.
+
+24
+Similar to CO2 , SO2 may also quench in the upper atmosphere since it is a photochemical product. However,
+Zamyatina et al. (2024) did not include photochemistry
+or SO2 in their models. Tsai et al. (2023b)’s 1D photochemical models for the hotter exoplanet WASP-39 b
+predict that, in the absence of mixing, SO2 should also
+be more abundant on the cooler morning limb, provided
+it is not too cold that SO2 production is shut off (Tsai
+et al. 2023a). Even if the morning limb temperature
+is too cold for local SO2 production, as in Tsai et al.
+(2023a), horizontal mixing transports SO2 away from
+the evening limb where it can build up on the nightside
+due to the lack of photodissociation. In this case, the
+morning limb SO2 abundance can be built up to a comparable or larger value that on the evening limb. This
+is consistent with the SO2 heterogeneity we observe on
+WASP-107 b.
+6.3. Potential Impact of Unocculted Starspots on
+Limb-resolved Transmission Spectroscopy
+In Section 4.2, we explored how the difference in
+observed limb transmission spectra between instruments/visits can be explained by starspot crossings during certain visits, and demonstrated that these can be
+corrected for. Here, we speculate on what impact unocculted starspots, as well as unocculted faculae, would
+have on limb transmission spectra. Given the several
+spot crossings observed during these JWST visits and
+in several other previous observations of WASP-107 b
+(Močnik et al. 2017), it is not unlikely that heterogeneities are present on WASP-107’s surface during a
+given observation even if a spot crossing is not observed.
+Based on the models of Rackham et al. (2018) and
+Rackham et al. (2019), unocculted spots/faculae can induce strong slopes, broad molecular features, and generally chromatic offsets in the observed limb-combined
+transmission spectrum relative to a spot-free scenario
+through the transit light source effect (TLSE), which
+has been seen in several JWST transit observations (e.g.
+Moran et al. 2023; May et al. 2023; Radica et al. 2025;
+Fournier-Tondreau et al. 2024). However, whether the
+same effects would be had on the limb-resolved transmission spectra is an open question that requires additional
+modeling. The same effects are indeed likely had on the
+two limb spectra together, which should be considered
+when combining multiple instruments or visits. We are
+more concerned, though, with whether the TLSE affects
+the relative difference between the limb spectra. Except
+in the edge case where an unocculted heterogeneity rotates out of view during the transit, and thus affects
+one period of transit more than another, it seems unlikely that unocculted heterogeneities would impact one
+
+limb’s spectrum differently than the other. Rather, we
+would expect the two limb spectra to be biased uniformly, and thus the TLSE would not create any false
+positive or negative limb asymmetry. However, further
+in-depth modeling of the TLSE in this context is necessary to verify this speculation.
+6.4. Comparison to WASP-39 b Limb Transmission
+Spectra
+Limb asymmetry was also recently detected on
+WASP-39 b (Espinoza et al. 2024). Here, we compare the published evening and morning limb spectra
+of WASP-39 b to WASP-107 b. For WASP-39 b, we use
+the catwoman (MM) spectra from Espinoza et al. (2024)
+whose methods align most closely to ours for WASP107 b. To make the comparison fair in relative terms,
+we scale the transit depths by the corresponding planet’s
+scale height, and compare relative to a zero-point defined by the depth at 4.15 µm. Assuming a mean molecular weight of µ = 2.3, we calculate scale heights of approximately 1017 km and 778 km for WASP 107 b’s
+evening and morning limbs, using Teve = 798 K and
+Tmorn = 611 K from Murphy et al. (2024b); and 861 km
+and 716 km for WASP-39 b’s evening and morning limbs,
+using Teve = 1068 K and Tmorn = 889 K from Espinoza
+et al. (2024). These correspond to evening and morning
+transit depths of 634 ppm and 485 ppm for WASP-107 b
+and 361 ppm and 300 ppm for WASP-39 b. We note
+that the WASP-39 b spectra are derived from ∼2–5 µm
+NIRSpec/PRISM spectra which overlap with both the
+NIRISS/SOSS and NIRCam spectra for WASP-107 b.
+However, given the issue with stellar contamination for
+NIRISS/SOSS discussed in Section 4.2, to be conservative we restrict this comparison to our WASP-107 b
+NIRCam spectra from ∼2.5–5 µm. Figure 11 shows this
+comparison, where Panel A compares the evening-limb
+spectra for each planet, Panel B compares the morninglimb spectra for each planet, and Panel C compares the
+evening and morning-limb spectra of just WASP-107 b
+for reference.
+From Panels A and B of Figure 11, we see that the
+relative limb transmission depths are similar between
+WASP-107 b and WASP-39 b. The amplitude of the absorption feature around 2.7 µm and the redward pseudocontinuum are 1-2 scale heights. Shown in Panel A, the
+relative evening limb depths are quite similar at all wavelengths between the two planets. The notable exception
+is the evening limb CO2 feature at 4.4 µm, which is of
+much higher amplitude (∼6 scale heights) for WASP39 b than WASP-107 b (∼2 scale heights). Espinoza
+et al. (2024) compared their limb spectra to a number of models, including from GCMs, forward models,
+
+25
+
+Relative Depth [NH]
+
+8
+
+WASP-39 b
+WASP-107 b
+
+6
+4
+2
+0
+2
+
+A) Evening
+2.5
+
+3.0
+
+Relative Depth [NH]
+
+6
+
+4.0
+
+4.5
+
+WASP-39 b
+
+5.0
+WASP-107 b
+
+4
+2
+0
+2
+
+7. CONCLUSIONS
+
+B) Morning
+2.5
+
+3.0
+
+4
+
+Relative Depth [NH]
+
+3.5
+
+Wavelength ( m)
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+Evening
+Morning
+
+3
+2
+1
+0
+1
+
+CO2 feature relative to that of WASP-39 b. Differences
+between the two planets’ bulk parameters (e.g., surface
+gravity, metallicity, C/O ratio) are likely contributing
+as well. Additional modeling of these two planets, as
+well as investigations into potential limb asymmetry on
+other planets – especially at intermediate temperatures
+– will be needed to fully understand the differences between these two planets, and what they generally imply
+about atmospheric circulation, chemistry, and cloud formation.
+
+C) Focus on WASP-107b
+2.5
+
+3.0
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+
+Figure 11. Comparing the relative limb transit depths of
+WASP-107 b to WASP-39 b (Espinoza et al. 2024). Panel A
+shows the evening limb spectra for each planet, relative to
+the depth at 4.15 µm and scaled to each planet’s scale height.
+Panel B shows the same for the morning limb spectra, and
+Panel C shows the relative evening and morning limb spectra
+just for WASP-107 b.
+
+and retrievals that considered various physical scenarios
+(e.g., chemical disequilibrium and clouds versus cloudfree atmosphere), but none of their models could reproduce the large amplitude of this feature. On the other
+hand, the relative morning limb depths for WASP-107 b
+are slightly smaller than those of WASP-39 b, except
+in the CO2 feature where they have approximately the
+same relative amplitude. From Panel C, we see that the
+WASP-107 b’s relative transit depths for each limb are
+nearly identical at all wavelengths, particularly between
+∼2.8–4.1 µm, except at 4.4 µm where the morning limb
+feature is slightly stronger.
+One leading hypothesis put forward by Espinoza et al.
+(2024) for WASP-39 b’s oversized evening limb CO2 feature is that WASP-39 b’s evening limb is clear while the
+morning limb is relatively cloudy. Based on our MIRI
+limb spectra (Section 4.7) we inferred a similar scenario
+on WASP-107 b. It may be the case that WASP-107 b’s
+evening limb is not entirely cloud free, especially at
+its lower temperature than WASP-39 b’s evening limb
+(∼800 K versus 1100 K), reducing the amplitude of its
+
+We reanalyzed panchromatic literature transit observations of WASP-107 b using JWST/NIRISS, NIRCam,
+NIRSpec, and MIRI to measure WASP-107 b’s evening
+and morning limb transmission spectra from ∼1 to
+12 µm. Our primary result is the combined evening and
+morning limb transmission spectra from NIRCam and
+MIRI, shown in Figures 1 and 5. Our limb spectra are
+consistent with the NIRCam F322W2-only results from
+Murphy et al. (2024b) and, further, we find:
+• The ∼180 K evening-morning temperature difference inferred by Murphy et al. (2024b) using the
+JWST/NIRCam F322W2 limb spectra can well
+explain the full panchromatic limb spectra. We
+ran new clear and cloudy GCMs of WASP-107 b,
+and our cloudy SPARC/MITgcm model matched
+this result very well in terms of both the individual temperature of each limb and the evening–
+morning temperature difference.
+• Evidence for evening–morning variation in the
+abundance of SO2 , with relatively more SO2 on
+WASP-107 b’s morning limb. Our comparison
+to forward models finds volume mixing ratios of
+approximately log10 (SO2 ) = -4.7 on the morning limb and log10 (SO2 ) = -5.4 on the evening
+limb, which is approximately a difference of 5×.
+The average of these abundances is consistent with
+literature limb-averaged abundances determined
+through retrievals on the limb-combined spectrum
+(Dyrek et al. 2023; Welbanks et al. 2024).
+• Evidence for evening–morning variation in the
+abundance of CO2 , also with relatively more CO2
+on WASP-107 b’s morning limb. Our forward
+model comparison finds volume mixing ratios of
+approximately log10 (CO2 ) = -3.6 on the morning
+limb and log10 (CO2 ) = -5.2 on the evening limb,
+nearly a difference of 40×. The average of these is
+also consistent with literature limb-averaged abundances determined through retrievals using the
+limb-combined spectrum (Welbanks et al. 2024).
+
+26
+• Evidence for heterogeneous cloud coverage on
+WASP-107 b. We observe the broad transmission
+feature caused by clouds previously detected by
+Dyrek et al. (2023) and Welbanks et al. (2024),
+and find that it is only present in the morning
+limb transmission spectrum. This is consistent
+with our cloud SPARC/MITgcm model which predicts a similar heterogeneous Na2 S cloud, though
+it is unclear whether Na2 S could explain the observed spectral feature. Though not present in our
+model, the condensation curves of ZnS and KCl
+also lie between our model’s evening and morning
+temperature-pressure profiles, and thus may also
+be responsible for this heterogeneity.
+We found evidence for starspot crossings during the
+NIRISS and NIRSpec transits which appear to significantly impact the observed limb spectra. Conversely,
+we saw no evidence for spot crossings during the NIRCam or MIRI visits, though the MIRI visit does exhibit
+some unmitigated red noise. Using simple starspot models combined with simulated transit observations and
+injection-recovery tests, we developed a model for how
+these spots affect the observed limb asymmetry as a
+function of the spot’s location in the light curve. We
+used this model to attempt to correct for the spots’ affect on the NIRISS and NIRSpec spectra, and found that
+it can qualitatively bring them into consistency with the
+spot-free NIRCam observations.
+Follow-up modeling work, particularly atmospheric retrievals, would be useful to verify the evening–morning
+chemical abundance variations we infer, and explore
+potential degeneracies with temperature, cloud properties, and disequilibrium effects in more detail. Similarly, emission spectroscopy observations of WASP-107 b
+would be useful to characterize its dayside atmosphere
+and verify these potential heterogeneities. We recommend eclipse observations using MIRI LRS which would
+be highly sensitive to the dayside cloud properties, and
+thus able to directly verify the cloud heterogeneity we
+infer in transmission.
+ACKNOWLEDGMENTS
+The authors would like to acknowledge and thank Dr.
+Dominic Samra for a helpful discussion that aided this
+manuscript, and Kipping (2025) for clarifying the naming of “time-averaging tests” used in this manuscript.
+M.M.M., E.S., and M.J.R. acknowledge funding from
+the NASA Goddard Spaceflight Center via NASA contract NAS5-02105. T.J.B. and T.P.G. acknowledge
+funding support from the NASA Next Generation Space
+Telescope Flight Investigations program (now JWST)
+via WBS 411672.07.04.01.02, and T.P.G acknowledges
+
+also funding support from WBS 411672.07.05.05.03.02
+in the same program (NIRCam). M.R.L. acknowledges
+support from STScI award HST-AR-16139. SM acknowledges the Templeton TEX cross-training fellowship for supporting this work. JJF acknowledges the
+support of JWST Theory Grant JWST-AR-02232-001A. K.O. acknowledges support from the JSPS KAKENHI Grant Number JP23K19072. M.R. acknowledges
+support from the Natural Sciences and Engineering Research Council of Canada, the Canadian Space Agency,
+and the fonds de recherche du Québec - nature et technologie. This work benefited from the 2023 and 2024
+Exoplanet Summer Program in the Other Worlds Laboratory (OWL) at the University of California, Santa
+Cruz, a program funded by the Heising-Simons Foundation and NASA. This research made use of the open
+source Python package exoctk, the Exoplanet Characterization Toolkit (Bourque et al. 2021).
+
+Facilities: JWST (NIRISS, NIRCam, NIRSpec,
+MIRI)
+
+Software: ExoCTK (Bourque et al. 2021), ExoTiC-LD
+(Grant & Wakeford 2022), numpy (Harris et al. 2020),
+matplotlib (Hunter 2007), catwoman (Espinoza & Jones
+2021; Jones & Espinoza 2022), starry (Luger et al. 2019,
+2021b,a)
+
+27
+
+APPENDIX
+
+A. OBSERVATION DETAILS
+Table A1. Dates of each transit observation of WASP-107 b using JWST
+Instrument
+NIRCam
+MIRI
+NIRISS
+NIRSpec
+NIRCam
+
+Mode/Disperser
+F322W2
+LRS
+SOSS
+G395H
+F444W
+
+Date (UT)
+2023 Jan 14
+2023 Jan 19
+2023 Jun 11
+2023 Jun 23
+2023 Jul 04
+
+Program
+JWST-GTO-1185
+JWST-GTO-1280
+JWST-GTO-1201
+JWST-GTO-1224
+JWST-GTO-1185
+
+Reference
+Welbanks et al. (2024), Murphy et al. (2024b), this work.
+Dyrek et al. (2023), Welbanks et al. (2024), this work.
+Krishnamurthy et al. (submitted), this work.
+Sing et al. (2024), this work.
+Welbanks et al. (2024), this work.
+
+B. LIGHT CURVE RESIDUAL GALLERIES
+
+28
+
+Figure B1. Gallery of light curve residuals from our fits to the JWST/NIRCam F322W2 spectroscopic light curves. Gray
+points are the light curve at native cadence, black points are binned to ∼500 s cadence chosen to be consistent across all
+instruments (Figures B2–B5). Each channel’s residual time series is vertically offset for visual separation. The vertical blue
+lines demarcate the approximate four transit contacts to indicate ingress and egress.
+
+29
+
+Figure B2. Gallery of light curve residuals from our fits to the JWST/NIRCam F444W spectroscopic light curves. Gray points
+are the light curve at native cadence, black points are binned to ∼500 s cadence chosen to be consistent across all instruments
+(Figures B1–B5). Each channel’s residual time series is vertically offset for visual separation. The vertical blue lines demarcate
+the approximate four transit contacts to indicate ingress and egress.
+
+30
+
+Figure B3. Gallery of light curve residuals from our fits to the JWST/MIRI LRS spectroscopic light curves. Gray points
+are the light curve at native cadence, black points are binned to ∼500 s cadence chosen to be consistent across all instruments
+(Figures B1–B5). Each channel’s residual time series is vertically offset for visual separation. Note that the left and middle
+panels share an offset, and the right panel has a different offset. The vertical blue lines demarcate the approximate four transit
+contacts to indicate ingress and egress.
+
+31
+
+Figure B4. Gallery of light curve residuals from our fits to the JWST/NIRISS SOSS spectroscopic light curves. Gray points
+are the light curve at native cadence, black points are binned to ∼500 s cadence chosen to be consistent across all instruments
+(Figures B1–B5). Each channel’s residual time series is vertically offset for visual separation. The vertical blue lines demarcate
+the approximate four transit contacts to indicate ingress and egress.
+
+32
+
+Figure B5. Gallery of light curve residuals from our fits to the JWST/NIRSpec G395H spectroscopic light curves, with NRS1
+data on the left and NRS2 on the right. Gray points are the light curve at native cadence, black points are binned to ∼500 s
+cadence chosen to be consistent across all instruments (Figures B1–B5). Each channel’s residual time series is vertically offset
+for visual separation, and note the different offsets in each panel. The vertical blue lines demarcate the approximate four transit
+contacts to indicate ingress and egress.
+
+33
+C. PARAMETER VARIATION TESTS
+
+As mentioned in Section 4, we tested the effect that the remaining uncertainty on WASP-107b’s orbital parameters
+has on the morning and evening transmission spectra that we derive. Typically, when dealing with the limb-combined
+transmission spectrum, such uncertainties are of little concern as variations within these parameters’ uncertainties
+would only include an achromatic vertical offset to the entire spectrum. However, these uncertainties may have a
+stronger affect on the relative limb-resolved transmission spectra. We aim to verify that such uncertainties are not
+causing any false positive or negatives, biasing our ultimate interpretation of WASP-107b’s atmosphere.
+We repeated the fits with catwoman described in Section 3.2 to the NIRISS, NIRCam, and MIRI data sets but
+unfixed one orbital parameter at a time. We allowed this unfixed parameter to vary as a sampled parameter during
+the MCMC, but applied a Gaussian prior on it based on the best-fit value and 1-σ uncertainty from Murphy et al.
+(2024b) whose posterior distributions for the relevant parameters were all approximately Gaussian. We tested the
+effect of unfixing the orbital period P , semi-major axis a/R⋆ , orbital inclination i, and eccentricity e. Specifically
+for the eccentricity, since there are still concerns whether WASP-107b’s apparent non-zero eccentricity is real or not
+(Piaulet et al. 2021; Murphy et al. 2024b), we did not apply a Gaussian prior. Rather, to allow for a possible circular
+orbit, we instead applied a uniform prior on e between 0 and 1-σ above the best-fit value. For each test, we then
+computed the relative change in Rp /R⋆ compared to the nominal case for each instrument/mode. The results for each
+instrument are shown in Figure C6, and compared to the relative transit depth uncertainty achieved in the nominal
+case.
+We find that no single parameter’s uncertainty makes a significant difference to the evening and morning limb
+spectra derived from any of the three datasets. As shown in Figure C6, the relative changes in the transit depths in
+individual channels are typically very small, around 0.25%, and the largest change in a single channel is only ∼1%.
+These relative changes are all smaller than the uncertainties on the transit depths, and are negligible compared to
+the overall difference between the morning and evening spectra. To avoid confusion, as transit depth is often quoted
+as a percentage, note that these are not absolute changes in transit depth, but rather relative changes computed as
+(δtest − δnominal ) /δnominal , where δ is the transit depth. Uncertainties in the inclination and eccentricity seem to have
+the largest effect on the spectra. This is likely because these parameters are most closely linked to the orientation of
+the projection of the planet’s orbit onto the stellar disk, and thus can effect asymmetries of the transit chord relative
+to the stellar disk.
+
+D. MODELING THE EFFECT OF STARSPOT CROSSINGS
+
+In Section 4.2.1, we found large discrepancies between the NIRISS and NIRSpec limb spectra and the NIRCam
+spectra that, as discussed and shown in Section 4.2.2, we believe are due to starspot crossings during the NIRISS and
+NIRSpec observations (Figure 3). To our knowledge, the effect that starspot crossings have when trying to measure
+limb asymmetry in transit has not been studied in the literature. Therefore, we here conduct an initial investigation
+of their effect.
+To measure what effect starspot crossings in the light curve have on the measured limb asymmetry, we perform a
+series of injection-recovery tests. Specifically, we simulate the transit of a planet, which we model with and without
+limb asymmetry, across a star with one spot within the transit chord and measure the limb transit depths as a function
+of spot properties. We intend to make a number of simplifying assumptions that restrict our scope to the situation
+seen in these observations, and reserve more general modeling of this effect for future work. To model the stellar
+disk, we used the package starry (Luger et al. 2019, 2021b,a). We assume a stellar mass of 0.683 M⊙ and radius
+of 0.67 R⊙ (Piaulet et al. 2021) and quadratic limb darkening with coefficients u1 = 0.15 and u2 = 0.35, which are
+approximately the median values inferred by our observations. To isolate the effect of the spot itself, we assume stellar
+rotation is negligible. As mentioned, we assume there is only a single spot on the stellar surface at a given time. We
+based the model spot’s properties on what would reproduce the observed bumps near ingress and egress in the NIRISS
+and NIRSpec data (Figure 3), which had amplitudes of approximately 300 ppm and durations on the order of 20-30
+minutes. We find that a model spot with a contrast of 0.1 and angular radius of 5◦ , when located at a longitude on
+the star that corresponds to these times in transit (±60◦ along the stellar equator), can reproduce such a bump in
+the light curve. There are likely multiple other combinations of spot properties that could reproduce the observations,
+but we are only concerned with the net effect on the light curve and not with constraining the properties of the spot
+itself. Spot contrast is wavelength dependent in reality but, for simplicity in this initial exploration, we neglect any
+
+34
+
+1.5
+1.0
+
+Evening limb
+
+Relative Change in Rp/R [%]
+
+0.5
+0.0
+0.5
+1.0
+1.5
+1.0
+
+Relative Uncertainty
+
+Varied P
+
+Varied a/R
+
+Varied i
+
+Varied e
+
+Morning limb
+
+0.5
+0.0
+0.5
+1.0
+1.5
+
+NIRISS SOSS
+
+2
+
+NIRCam
+F322W2
+
+NIRCam
+F444W
+
+4
+
+MIRI LRS
+
+6
+
+Wavelength [ m]
+
+8
+
+10
+
+Figure C6. Relative changes in the best-fit evening (top panel) and morning (bottom panel) limb transmission spectra when
+unfixing certain orbital parameters during the fit. The effects of unfixing the period are shown as circles, semi-major axis as
+squares, inclination as triangles, and eccentricity as stars. We compare these changes to the relative 1-σ uncertainty obtained
+on the limb depths, shown by the black dashed lines.
+
+wavelength dependence. We also assume the spots and the planet’s transit chord are along the stellar equator. Panel A
+of Figure D7 shows an example of what this spot looks like on the stellar intensity map.
+We then simulated transit light curves of a hypothetical WASP-107 b across the spotted star, placing a spot of the
+aforementioned contrast and radius at longitudes spanning -90◦ to 90◦ , in steps of 10◦ , on the stellar equator. We
+assumed the orbital parameters for WASP-107 b derived by Murphy et al. (2024b). Then, we compared these light
+curves to a reference light curve, calculated with no starspots, to measure the effect of the spot as a function of its
+location. Panel B of Figure D7 shows an example for the 60◦ spot. For reference, Panel C shows the mapping between
+the spot’s longitude and where the peak of the crossing-event would be in time relative to the time of conjunction.
+To prepare our injection models, we took the ratio of the spotted and spot-free light curves to use as a multiplicative
+model of the spot crossing’s effect. Panel D shows the value of this ratio at the crossing peak as a function of the
+spot’s location.
+With a measure of the spot crossing’s effect in hand, we generated two reference transit models of WASP-107 b using
+catwoman: a test case with limb asymmetry and a control case with no limb asymmetry. For the test case, we set a
+true evening limb Rp /R⋆ = 0.144454 and a morning limb Rp /R⋆ = 0.142555. This tests the scenario where the planet
+intrinsically has limb asymmetry that we are trying to retrieve, but there is a spot crossing during the observation.
+Then, for the control case, we set equal evening and morning limb radii of Rp /R⋆ = 0.1435, which is the radius of
+equivalent occulting area as the test case. This control case tests the impact of the spot in the absence of underlying
+limb asymmetry, and whether the spot crossing can lead to a false detection of limb asymmetry. For both cases, we
+injected the spot crossings at each longitude by multiplying the model light curve by the corresponding spot crossing
+model. We then generated simulated observed data of each light curve at 22 second cadence, similar to that used
+by both the NIRCam and NIRSpec, and injected white Gaussian noise of standard deviation 400 ppm to simulate
+photon noise. Then, we fit each set of simulated observations following the same method used on the real observations
+(Section 3.2). To marginalize over the effect of noise, we repeated each individual fit ten times, generating a new noise
+realization for each. We assumed that all orbital and limb darkening parameters are known exactly and fixed them
+in the fit. Figure D7 shows the results of these tests, with Panel E showing the control case results and Panel F the
+
+35
+
+A) WASP-107 (hypothetical) spotted surface map
+
+B) Example spot's effect on light curve
+T1 T2
+
+T4
+
+300
+
+-60
+
+-30
+
+0
+
+30
+
+60
+
+200
+150
+100
+50
+
+T3
+
+Spotted - Spot-free [ppm]
+
+250
+
+0
+3
+T4
+T3
+
+1.0
+
+C) Mapping longitude to crossing time
+
+1
+
+0
+
+1
+
+Time since tc [hr]
+D) Crossing event strengths
+
+2
+
+3
++1
+
+0.0006
+0.0005
+
+0.5
+
+0.0004
+
+0.0
+
+0.0003
+
+0.5
+
+0.0002
+
+1.0
+1.5
+
+0.0007
+
+0.0001
+
+T2
+T1
+90
+
+60
+
+30
+
+0
+
+30
+
+60
+
+90
+
+Spot longitude [deg]
+E) Control -- Injected spot but no limb asymmetry
+
+60
+
+30
+
+0
+
+30
+
+60
+
+Spot longitude [deg]
+F) Test -- Injected spot and limb asymmetry
+
+Mean Fit ± 1
+
+Injected
+Mean Fit ± 1
+
+0.145
+
+90
+
+90
+
+0.0000
+
+0.147
+
+Mean Fit ± 1
+Mean Fit ± 1
+
+Injected Evening
+Injected Morning
+
+Peak Spotted / Spot-free
+
+Time of crossing peak - tc [hr]
+
+1.5
+
+2
+
+0.146
+0.145
+
+Rp/R
+
+0.144
+0.143
+
+0.143
+
+0.142
+
+0.142
+0.141
+
+Rp/R
+
+0.144
+
+0.141
+90
+
+60
+
+30
+
+0
+
+30
+
+Spot Longitude [deg]
+
+60
+
+90 90
+
+60
+
+30
+
+0
+
+30
+
+Spot Longitude [deg]
+
+60
+
+90
+
+0.140
+
+Figure D7. Investigating the impact starspot crossings have on our ability to detect and measure limb asymmetry. We used
+starry and catwoman to simulate transit observations of WASP-107 b when crossing spots at different locations on the star.
+Panel A shows an example of the starry stellar intensity map with a spot of contrast 0.1 and angular radius 5◦ at a longitude
+of 60◦ , pointed to by the arrow. Panel B shows its relative effect on the transit light curve via the difference between the light
+curve with and without the spot. Panel C shows how the spot longitude maps to the spot crossing’s location within the transit.
+Panel D shows the strength of the spot’s effect on the light curve as a function of its longitude via the peak value of the ratio
+of the light curve with and without the spot – i.e., the factor by which the relative flux increases due to the spot’s bump at
+its peak. In other words, the amplitude of the bump due to the spot is equal to the relative flux of the spot-free light curve
+at a given time (related to longitude via Panel C) multiplied by the y value. We then performed injection-recovery tests on
+these simulated spotted transit observations to test how the spot crossing impacts the best-fit evening and morning limb radii
+in cases where there is no underlying limb asymmetry (Control case, Panel E), and where there is underlying limb asymmetry
+(Test case, Panel E).
+
+36
+test case results. Each semi-transparent line shows the best-fit evening (orange) and morning (blue) limb Rp /R⋆ as a
+function of the injected spot longitude for one iteration, and the thicker solid lines and shaded regions represent the
+mean and error on the mean of all ten iterations. For reference, the true evening and morning limb Rp /R⋆ values are
+shown as the horizontal dashed lines.
+From these tests, we find that the spot crossing’s effect can vary from negligible to significant depending on where
+the crossing occurs. This can be readily seen from our control case results, shown in Panel E of Figure D7. When
+the spot crossing occurs near the middle of transit, particularly between longitudes of approximately -30◦ and 10◦ ,
+it has negligible effect on the retrieval of uniform limbs. The best-fit evening and morning limb Rp /R⋆ are equal or
+consistent within 1-σ. Interestingly, while the uniformity is correctly retrieved, the retrieved Rp /R⋆ values are slightly
+smaller than the truth. This is likely because the upward light curve bump induced by the spot crossing – which is
+strongest around these longitudes (Figure D7, Panel D) yields higher relative flux within the transit which, in our
+setup, can only be compensated by smaller Rp /R⋆ . It is unclear why the Rp /R⋆ values seem to diverge around 20◦
+unlike the uniformity at -20◦ . On the other hand, spots nearer to the limb of the star, around ±60◦ , have a strong
+impact on the retrieved morning and evening limb radii. Such longitudes correspond to a crossing event at the second
+and third contact points – i.e., the end of ingress and the start of egress (Figure D7, Panel C). A spot near the end
+of ingress (-60◦ ) leads the fit to find a large evening > morning asymmetry while a spot near the beginning of egress
+(+60◦ ) leads the fit to find a large morning > evening asymmetry, both of which are false positives. This is likely
+because the spot-induced bump, when at these points in the transit, cause higher relative flux values that masquerade
+as either the ingress appearing late or the egress appearing early relative to uniform-limb case. The fit is then forced
+to compensate for this through the relative limb radii. For the spot near ingress, the morning limb is made smaller
+since it is the leading limb, and a smaller leading limb would also explain having a later ingress. Then, to preserve
+the total occulting area, the evening limb is forced to be larger. The reverse is true for the spot near egress, where
+the evening limb is made smaller since it is the trailing limb, and a smaller trailing limb would also explain having
+an earlier egress. All together, this control test shows that a spot crossing during ingress or egress could cause a false
+positive detection of limb asymmetry, with the polarity depending on whether the crossing is during ingress or egress.
+The test case results shown in Panel F of Figure D7 are similar to the control case results, only offset by the injected
+limb asymmetry. The spot crossings near the middle of transit, between longitudes of -30◦ and +30◦ , have little
+effect on the retrieved limb radii. The retrieved evening and morning Rp /R⋆ values are nearly consistent with the
+truths within 1-σ but, similar to in the control case, are both equally biased to slightly lower values by the spot.
+However, spots nearer the limb of the star, and thus near ingress and egress, again have a significant impact. In this
+case, spots near ingress (around -60◦ ) yield a retrieved limb asymmetry magnitude that is nearly double the truth.
+Conversely, spots near egress (around 60◦ ) have the opposite effect that, in this particular case, combine to yield
+no limb asymmetry. In some individual tests, the retrieved morning limb Rp /R⋆ was actually equal to the injected
+evening limb Rp /R⋆ and vice-versa, meaning the spot effectively switched the polarity of the retrieved limb asymmetry
+relative to the injected. Since the effects of the spot in this test case resemble that of the control case but with the
+underlying true evening–morning difference providing an additional offset, it seems the effect of spots will generally
+vary system-to-system.
+It is important to emphasize that the geometry in which we view the real WASP-107 system is not the same as we
+assumed in these simplified models. In these tests, we assume looking equator-on at WASP-107 and that WASP-107 b
+transits along the stellar equator because this made for the simplest and most easily interpretable setup. However, the
+real WASP-107 is seen slightly pole-on and WASP-107 b is likely on a polar orbit (Rubenzahl et al. 2021). Therefore,
+a spot that the planet occults at a certain point during transit would not be at the exact same location on the stellar
+surface in our models as they would be in real life, so the exact stellar longitudes of each spot should not be directly
+quoted. What fundamentally matters in this context is where the spot is in relation to the transit itself (e.g., near
+ingress or egress), as shown in Panel C of Figure D7, and our results should only be interpreted in that regard.
+E. ADDITIONAL GCM RESULTS
+
+E.1. Global Temperature and Circulation Structure of WASP-107 b
+
+37
+
+Figure E8. Temperature and circulation maps of WASP-107 b at various pressure levels from our cloudy SPARC/MITgcm
+model. Each panel represents a slice along a different isobar. The color mapping represents the gas temperature, and we use a
+different scaling in each panel. The lines with arrows represent the wind direction.
+
+38
+REFERENCES
+Adcroft, A., Campin, J.-M., Hill, C., & Marshall, J. 2004,
+Monthly Weather Review, 132, 2845,
+doi: 10.1175/MWR2823.1
+Albert, L., Lafrenière, D., Doyon, R., et al. 2023, PASP,
+135, 075001, doi: 10.1088/1538-3873/acd7a3
+Alderson, L., Batalha, N. E., Wakeford, H. R., et al. 2024,
+AJ, 167, 216, doi: 10.3847/1538-3881/ad32c9
+Anderson, D. R., Collier Cameron, A., Delrez, L., et al.
+2017, A&A, 604, A110,
+doi: 10.1051/0004-6361/201730439
+Beatty, T. G., Marley, M. S., Gaudi, B. S., et al. 2019, AJ,
+158, 166, doi: 10.3847/1538-3881/ab33fc
+Beatty, T. G., Welbanks, L., Schlawin, E., et al. 2024,
+ApJL, 970, L10, doi: 10.3847/2041-8213/ad55e9
+Bell, T., Ahrer, E.-M., Brande, J., et al. 2022, The Journal
+of Open Source Software, 7, 4503,
+doi: 10.21105/joss.04503
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023, Nature,
+623, 709, doi: 10.1038/s41586-023-06687-0
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024,
+Nightside clouds and disequilibrium chemistry on the hot
+Jupiter WASP-43b. https://arxiv.org/abs/2401.13027
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al. 2024,
+arXiv e-prints, arXiv:2403.03325,
+doi: 10.48550/arXiv.2403.03325
+Bourque, M., Espinoza, N., Filippazzo, J., et al. 2021, The
+Exoplanet Characterization Toolkit (ExoCTK), 1.0.0,
+Zenodo, doi: 10.5281/zenodo.4556063
+Bourrier, V., Ehrenreich, D., Lendl, M., et al. 2020, A&A,
+635, A205, doi: 10.1051/0004-6361/201936640
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2023,
+JWST Calibration Pipeline, 1.10.2, Zenodo,
+doi: 10.5281/zenodo.7829329
+Carter, A. L., May, E. M., Espinoza, N., et al. 2024, Nature
+Astronomy, 8, 1008, doi: 10.1038/s41550-024-02292-x
+Castelli, F., & Kurucz, R. L. 2004, New Grids of ATLAS9
+Model Atmospheres.
+https://arxiv.org/abs/astro-ph/0405087
+Coulombe, L.-P., Benneke, B., Challener, R., et al. 2023,
+Nature, 620, 292, doi: 10.1038/s41586-023-06230-1
+Dai, F., & Winn, J. N. 2017, AJ, 153, 205,
+doi: 10.3847/1538-3881/aa65d1
+Darveau-Bernier, A., Albert, L., Talens, G. J., et al. 2022,
+PASP, 134, 094502, doi: 10.1088/1538-3873/ac8a77
+Doyon, R., Willott, C. J., Hutchings, J. B., et al. 2023,
+PASP, 135, 098001, doi: 10.1088/1538-3873/acd41b
+Dyrek, A., Min, M., Decin, L., et al. 2023, arXiv e-prints,
+arXiv:2311.12515, doi: 10.48550/arXiv.2311.12515
+
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+580, 597, doi: 10.1038/s41586-020-2107-1
+Espinoza, N., & Jones, K. 2021, AJ, 162, 165,
+doi: 10.3847/1538-3881/ac134d
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024, arXiv
+e-prints, arXiv:2407.10294,
+doi: 10.48550/arXiv.2407.10294
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, PASP, 125, 306, doi: 10.1086/670067
+Fortney, J. J., Visscher, C., Marley, M. S., et al. 2020, AJ,
+160, 288, doi: 10.3847/1538-3881/abc5bd
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M.,
+et al. 2024, MNRAS, 528, 3354,
+doi: 10.1093/mnras/stad3813
+Freedman, R. S., Lustig-Yaeger, J., Fortney, J. J., et al.
+2014, ApJS, 214, 25, doi: 10.1088/0067-0049/214/2/25
+Gandhi, S., Kesseli, A., Snellen, I., et al. 2022, MNRAS,
+515, 749, doi: 10.1093/mnras/stac1744
+Grant, D., & Wakeford, H. R. 2022, Exo-TiC/ExoTiC-LD:
+ExoTiC-LD v3.0.0, v3.0.0, Zenodo,
+doi: 10.5281/zenodo.7437681
+Grant, D., & Wakeford, H. R. 2023, MNRAS, 519, 5114,
+doi: 10.1093/mnras/stac3632
+Grant, D., Lewis, N. K., Wakeford, H. R., et al. 2023,
+ApJL, 956, L32,
+doi: 10.3847/2041-8213/acfc3b10.3847/2041-8213/acfdab
+Gressier, A., MacDonald, R. J., Espinoza, N., et al. 2025,
+AJ, 169, 57, doi: 10.3847/1538-3881/ad97bf
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Hoeijmakers, H. J., Cabot, S. H. C., Zhao, L., et al. 2020,
+A&A, 641, A120, doi: 10.1051/0004-6361/202037437
+Hoskins, B. J., & Simmons, A. J. 1975, Quarterly Journal
+of the Royal Meteorological Society, 101, 637,
+doi: 10.1002/qj.49710142918
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+Jones, K., & Espinoza, N. 2022, Journal of Open Source
+Software, 7, 2382, doi: 10.21105/joss.02382
+Kataria, T., Showman, A. P., Fortney, J. J., et al. 2015,
+ApJ, 801, 86, doi: 10.1088/0004-637X/801/2/86
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, ApJ,
+821, 9, doi: 10.3847/0004-637X/821/1/9
+Kempton, E. M.-R., Zhang, M., Bean, J. L., et al. 2023,
+Nature, 620, 67–71, doi: 10.1038/s41586-023-06159-5
+Kesseli, A. Y., & Snellen, I. A. G. 2021, ApJL, 908, L17,
+doi: 10.3847/2041-8213/abe047
+
+39
+Kiefer, S., Samra, D., Lewis, D. A., et al. 2024, A&A, 690,
+A244, doi: 10.1051/0004-6361/202450526
+Kipping, D. 2025, Exoplaneteers Keep Calling Plots ”Allan
+Variance” Plots When They Aren’t.
+https://arxiv.org/abs/2504.13238
+Kirk, J., Alam, M. K., López-Morales, M., & Zeng, L. 2020,
+AJ, 159, 115, doi: 10.3847/1538-3881/ab6e66
+Knutson, H. A., Lewis, N., Fortney, J. J., et al. 2012, ApJ,
+754, 22, doi: 10.1088/0004-637X/754/1/22
+Lim, O., Benneke, B., Doyon, R., et al. 2023, ApJL, 955,
+L22, doi: 10.3847/2041-8213/acf7c4
+Line, M. R., & Parmentier, V. 2016, ApJ, 820, 78,
+doi: 10.3847/0004-637X/820/1/78
+Luger, R., Agol, E., Foreman-Mackey, D., et al. 2019, AJ,
+157, 64, doi: 10.3847/1538-3881/aae8e5
+Luger, R., Foreman-Mackey, D., & Hedges, C. 2021a, AJ,
+162, 124, doi: 10.3847/1538-3881/abfdb9
+Luger, R., Foreman-Mackey, D., Hedges, C., & Hogg, D. W.
+2021b, AJ, 162, 123, doi: 10.3847/1538-3881/abfdb8
+Maguire, C., Gibson, N. P., Nugroho, S. K., et al. 2024,
+A&A, 687, A49, doi: 10.1051/0004-6361/202449449
+Malsky, I., Rauscher, E., Roman, M. T., et al. 2024, ApJ,
+961, 66, doi: 10.3847/1538-4357/ad0b70
+Mancini, L., Esposito, M., Covino, E., et al. 2018, A&A,
+613, A41, doi: 10.1051/0004-6361/201732234
+Marley, M. S., & McKay, C. P. 1999, Icarus, 138, 268,
+doi: 10.1006/icar.1998.6071
+May, E. M., Stevenson, K. B., Bean, J. L., et al. 2022, AJ,
+163, 256, doi: 10.3847/1538-3881/ac6261
+May, E. M., MacDonald, R. J., Bennett, K. A., et al. 2023,
+ApJL, 959, L9, doi: 10.3847/2041-8213/ad054f
+Moran, S. E., Stevenson, K. B., Sing, D. K., et al. 2023,
+ApJL, 948, L11, doi: 10.3847/2041-8213/accb9c
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2012,
+The Astrophysical Journal, 756, 172,
+doi: 10.1088/0004-637x/756/2/172
+Močnik, T., Hellier, C., Anderson, D. R., Clark, B. J. M., &
+Southworth, J. 2017, MNRAS, 469, 1622,
+doi: 10.1093/mnras/stx972
+Murphy, M. M., Beatty, T. G., & Apai, D. 2024a, arXiv
+e-prints, arXiv:2407.17564,
+doi: 10.48550/arXiv.2407.17564
+Murphy, M. M., Beatty, T. G., Roman, M. T., et al. 2023,
+AJ, 165, 107, doi: 10.3847/1538-3881/acaec5
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024b,
+Nature Astronomy, doi: 10.1038/s41550-024-02367-9
+Parmentier, V., Fortney, J. J., Showman, A. P., Morley, C.,
+& Marley, M. S. 2016, ApJ, 828, 22,
+doi: 10.3847/0004-637X/828/1/22
+
+Parmentier, V., & Guillot, T. 2014, A&A, 562, A133,
+doi: 10.1051/0004-6361/201322342
+Parmentier, V., Guillot, T., Fortney, J. J., & Marley, M. S.
+2015, A&A, 574, A35, doi: 10.1051/0004-6361/201323127
+Parmentier, V., Showman, A. P., & Fortney, J. J. 2021,
+MNRAS, 501, 78, doi: 10.1093/mnras/staa3418
+Parmentier, V., Showman, A. P., & Lian, Y. 2013a, A&A,
+558, A91, doi: 10.1051/0004-6361/201321132
+—. 2013b, A&A, 558, A91,
+doi: 10.1051/0004-6361/201321132
+Piaulet, C., Benneke, B., Rubenzahl, R. A., et al. 2021, AJ,
+161, 70, doi: 10.3847/1538-3881/abcd3c
+Piaulet-Ghorayeb, C., Benneke, B., Radica, M., et al. 2024,
+ApJL, 974, L10, doi: 10.3847/2041-8213/ad6f00
+Pont, F., Zucker, S., & Queloz, D. 2006, MNRAS, 373, 231,
+doi: 10.1111/j.1365-2966.2006.11012.x
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, ApJ,
+887, 170, doi: 10.3847/1538-4357/ab55d9
+Powell, D., & Zhang, X. 2024, ApJ, 969, 5,
+doi: 10.3847/1538-4357/ad3de4
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+—. 2019, AJ, 157, 96, doi: 10.3847/1538-3881/aaf892
+Radica, M. 2024, Journal of Open Source Software, 9, 6898,
+doi: 10.21105/joss.06898
+Radica, M., Albert, L., Taylor, J., et al. 2022, PASP, 134,
+104502, doi: 10.1088/1538-3873/ac9430
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023,
+MNRAS, 524, 835, doi: 10.1093/mnras/stad1762
+Radica, M., Coulombe, L.-P., Taylor, J., et al. 2024, ApJL,
+962, L20, doi: 10.3847/2041-8213/ad20e4
+Radica, M., Piaulet-Ghorayeb, C., Taylor, J., et al. 2025,
+ApJL, 979, L5, doi: 10.3847/2041-8213/ada381
+Rauscher, E. 2023, RM-GCM code, Version 5.0, Zenodo,
+doi: 10.5281/zenodo.7962911
+Rauscher, E., & Menou, K. 2010, ApJ, 714, 1334,
+doi: 10.1088/0004-637X/714/2/1334
+—. 2012, ApJ, 750, 96, doi: 10.1088/0004-637X/750/2/96
+Rigby, J., Perrin, M., McElwain, M., et al. 2023, PASP,
+135, 048001, doi: 10.1088/1538-3873/acb293
+Roman, M., & Rauscher, E. 2019, ApJ, 872, 1,
+doi: 10.3847/1538-4357/aafdb5
+Roman, M. T., Kempton, E. M. R., Rauscher, E., et al.
+2021, ApJ, 908, 101, doi: 10.3847/1538-4357/abd549
+Roth, A., Parmentier, V., & Hammond, M. 2024, MNRAS,
+531, 1056, doi: 10.1093/mnras/stae984
+Rubenzahl, R. A., Dai, F., Howard, A. W., et al. 2021, AJ,
+161, 119, doi: 10.3847/1538-3881/abd177
+Schlawin, E., & Glidic, K. 2022, tshirt, GitHub.
+https://github.com/eas342/tshirt
+
+40
+Schlawin, E., Greene, T. P., Line, M., Fortney, J. J., &
+Rieke, M. 2018, AJ, 156, 40,
+doi: 10.3847/1538-3881/aac774
+Schlawin, E., Leisenring, J., Misselt, K., et al. 2020, AJ,
+160, 231, doi: 10.3847/1538-3881/abb811
+Schlawin, E., Mukherjee, S., Ohno, K., et al. 2024a, AJ,
+168, 104, doi: 10.3847/1538-3881/ad58e0
+Schlawin, E., Ohno, K., Bell, T. J., et al. 2024b, ApJL, 974,
+L33, doi: 10.3847/2041-8213/ad7fef
+Schmidt, S. P., MacDonald, R. J., Tsai, S.-M., et al. 2025,
+arXiv e-prints, arXiv:2501.18477,
+doi: 10.48550/arXiv.2501.18477
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, ApJ,
+699, 564, doi: 10.1088/0004-637X/699/1/564
+Showman, A. P., Tan, X., & Zhang, X. 2019, ApJ, 883, 4,
+doi: 10.3847/1538-4357/ab384a
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831–835, doi: 10.1038/s41586-024-07395-z
+Spake, J. J., Oklopčić, A., & Hillenbrand, L. A. 2021, AJ,
+162, 284, doi: 10.3847/1538-3881/ac178a
+
+Spake, J. J., Sing, D. K., Evans, T. M., et al. 2018, Nature,
+557, 68, doi: 10.1038/s41586-018-0067-5
+Steinrueck, M. E., Parmentier, V., Showman, A. P.,
+Lothringer, J. D., & Lupu, R. E. 2019, ApJ, 880, 14,
+doi: 10.3847/1538-4357/ab2598
+Tan, X., & Showman, A. P. 2021, MNRAS, 502, 2198,
+doi: 10.1093/mnras/stab097
+Tsai, S.-M., Moses, J. I., Powell, D., & Lee, E. K. H. 2023a,
+ApJL, 959, L30, doi: 10.3847/2041-8213/ad1405
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023b, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+von Paris, P., Gratier, P., Bordé, P., Leconte, J., & Selsis, F.
+2016, A&A, 589, A52, doi: 10.1051/0004-6361/201527894
+Wall, J. V., & Jenkins, C. R. 2012, Practical Statistics for
+Astronomers (Cambridge University Press)
+Wardenier, J. P., Parmentier, V., Line, M. R., & Lee, E.
+K. H. 2023, MNRAS, 525, 4942,
+doi: 10.1093/mnras/stad2586
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, arXiv
+e-prints, arXiv:2405.11018,
+doi: 10.48550/arXiv.2405.11018
+Zamyatina, M., Christie, D. A., Hébrard, E., et al. 2024,
+MNRAS, 529, 1776, doi: 10.1093/mnras/stae600
+
+

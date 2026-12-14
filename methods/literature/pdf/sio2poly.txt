@@ -1,0 +1,1986 @@
+Draft version August 14, 2024
+Typeset using LATEX twocolumn style in AASTeX631
+
+Neglected Silicon Dioxide Polymorphs as Clouds in Substellar Atmospheres
+Sarah E. Moran,1 Mark S. Marley,1 and Samuel D. Crossley1
+1 Department of Planetary Sciences and Lunar and Planetary Laboratory, University of Arizona, Tuscon, AZ, USA
+
+arXiv:2408.00698v2 [astro-ph.EP] 11 Aug 2024
+
+(Revised August 9, 2024)
+
+Submitted to ApJ Letters
+ABSTRACT
+Direct mid-infrared signatures of silicate clouds in substellar atmospheres were first detected in
+Spitzer observations of brown dwarfs, although their existence was previously inferred from nearinfrared spectra. With JWST’s Mid-Infrared Instrument (MIRI) instrument, we can now more deeply
+probe silicate features from 8 to 10 µm, exploring specific particle composition, size, and structure.
+Recent characterization efforts have led to the identification of silica (silicon dioxide, SiO2 ) cloud features in brown dwarfs and giant exoplanets. Previous modeling, motivated by chemical equilibrium,
+has primarily focused on magnesium silicates (forsterite, enstatite), crystalline quartz, and amorphous
+silica to match observations. Here, we explore the previously neglected possibility that other crystalline
+structures of silica, i.e. polymorphs, may be more likely to form at the pressure and temperature conditions of substellar upper atmospheres. We evaluate JWST’s diagnostic potential for these polymorphs
+and find that existing published transmission data are only able to conclusively distinguish tridymite,
+but future higher signal-to-noise transmission observations, directly imaged planet observations, and
+brown dwarf observations may be able to disentangle all four of the silica polymorphs. We ultimately
+propose that accounting for the distinct opacities arising from the possible crystalline structure of
+cloud materials may act as a powerful, observable diagnostic tracer of atmospheric conditions, where
+particle crystallinity records the history of the atmospheric regions through which clouds formed and
+evolved. Finally, we highlight that high fidelity, accurate laboratory measurements of silica polymorphs
+are critically needed to draw meaningful conclusions about the identities and structures of clouds in
+substellar atmospheres.
+1. INTRODUCTION
+
+Substellar objects are fundamentally about clouds.
+Clouds were understood as likely being present almost
+from the beginning of brown dwarf studies and are part
+of the reason that Jill Tarter even created the “brown”
+moniker, even though “brown is not a color” (Tarter
+1986). Silicates and other astrophysical “dust” were
+identified as the likely condensing species in objects from
+1000 to 2000 K via thermochemical equilibrium calculations (e.g., Fegley & Lodders 1996). Over the history of
+brown dwarf science – and over that of its successor and
+cousin hot Jupiter science – the field has subsequently
+striven to do a progressively better job modeling such
+clouds (e.g., Lunine et al. 1986; Sharp & Huebner 1990;
+Tsuji et al. 1996; Ackerman & Marley 2001; Calamari
+et al. 2024).
+Observationally, it was clear from optical and nearinfared slopes that condensate grains — clouds — had
+to be present in these warm substellar atmospheres (e.g.,
+
+Marley et al. 2002; Cushing et al. 2006). However, only
+with InfraRed Spectrograph (IRS) Spitzer observations
+did the distinctive silicate feature around 8 – 10 µm
+emerge observationally as a clear indicator of cloud composition (Roellig et al. 2004; Cushing et al. 2006; Looper
+et al. 2008; Stephens et al. 2009; Suárez & Metchev 2022)
+in L dwarf atmospheres.
+This silicate feature arises from the vibrational
+mode of the diatomic Si–O bond that is common
+to all silicates, which includes magnesium silicates
+(MgSiO3 , Mg2 SiO4 ), pure silicates (SiO, SiO2 ), calcium(Ca2 Al2 SiO7 , Ca2 SiO4 , CaMgSi2 O6 , Ca2 MgSi2 O7 ) and
+iron-bearing silicates (Fe2 SiO4 , FeSiO3 ), and intermediary cases from the solid solution such as olivine and pyroxene (Burrows & Sharp 1999; Wakeford & Sing 2015;
+Luna & Morley 2021). The feature is also commonly
+observed in cometary comae (Hanner et al. 1994).
+Silicate clouds were also quickly recognized as likely
+in hot Jupiter atmospheres from theory, Spitzer, and
+
+2
+
+Moran, Marley, & Crossley
+
+Hubble Space Telescope (HST) observations (e.g., Seager et al. 2000; Richardson et al. 2007; Wakeford & Sing
+2015; Lee et al. 2016; Gao et al. 2020). However, the loss
+of Spitzer’s longer wavelength mode in the Warm Spitzer
+era meant that observational confirmation for such cloud
+compositions awaited JWST’s mid-infared capabilities.
+From thermochemical equilibrium and nucleation efficiency calculations, magnesium silicates (i.e., MgSiO3 ,
+enstatite and Mg2 SiO4 , forsterite) were thought to be
+the likeliest composition of condensed particles near the
+photosphere of these objects warmer than ∼1000 K (Fegley & Lodders 1996; Burrows & Sharp 1999; Gao et al.
+2020). Significant efforts that followed focused on the
+particle morphology differences between crystalline and
+amorphous forms of enstatite and forsterite (Cushing
+et al. 2006; Helling et al. 2006), which was recognized as
+likely possible to observationally distinguish with JWST
+(Luna & Morley 2021). The question of particle morphology and whether silicates form and persist as amorphous or crystalline particles is the subject of some
+tension. Observational efforts have found evidence for
+amorphous forms (e.g., Cushing et al. 2006; Burningham
+et al. 2021; Dyrek et al. 2024) while high temperature,
+low pressure laboratory studies suggest crystalline formation via annealing should quickly occur even if particles form as amorphous initially (Fabian et al. 2000;
+Jäger et al. 2003; Toppani et al. 2006; Koike et al. 2013).
+Notably, pure silica – SiO2 – was initially discounted
+in many substellar atmospheric studies due to these
+thermochemical equilibrium considerations (e.g., Sharp
+& Huebner 1990; Fegley & Lodders 1996). Conversely,
+models that went beyond equilibrium chemistry, invoking “dirty grains” with precursor seed particles (Helling
+& Woitke 2006), predicted that SiO2 condensates were
+likely abundant (Helling et al. 2006; Lee et al. 2016).
+Recently, in both brown dwarfs and hot Jupiters, specific detections have been made that strongly favor pure
+SiO2 over magnesium silicate clouds alone. Burningham et al. (2021) performed an extensive atmospheric
+retrieval study of the L4.5 dwarf 2MASSW J2224438015852 and found strong evidence for a quartz cloud
+co-existing with an enstatite cloud above 0.1 bar, both
+made of sub-micron sized particles.
+Since the ongoing science mission of JWST, several
+JWST/MIRI programs have seen evidence for silicate
+clouds generally (Miles et al. 2023; Dyrek et al. 2024;
+Welbanks et al. 2024) but could not pinpoint the exact
+composition of the cloud due to the broadness of the absorption feature observed in the 8 – 10 µm region. Critically, Grant et al. (2023), hereafter G23, reported the
+first JWST/MIRI observations that confidently identified a high altitude pure quartz cloud layer made of
+
+nanometer-sized grains, which gives rise to a strong,
+sharp absorption feature in the transmission spectrum
+of the hot Jupiter WASP-17 b.
+The identification of quartz in addition to magnesium
+silicates has driven new theories about the condensation
+sequence of refractory materials in substellar objects. In
+particular, Burningham et al. (2021) noted that the object in which they detected the quartz cloud layer has
+a Mg/Si ratio of ∼0.69, far less than 1, which can readily shift the dominant equilibrium reservoir of silicate
+into quartz instead of forsterite. Calamari et al. (2024)
+delved further into the effect of the Mg/Si ratio on cloud
+composition and oxygen sequestration. They find that
+the fraction of substellar host stars with a Mg/Si ratio
+less than 0.9 is quite large, and therefore if companions
+inherit stellar abundances, quartz clouds should be relatively common in a variety of worlds (Calamari et al.
+2024).
+Thus, the history of silicate clouds has concentrated
+strongly on a condensation sequence driven by chemistry, with lesser attention given to particle morphologies beyond “glassy” or “crystalline”. Importantly, the
+literature has neglected significant focus on the multiple crystalline structural arrangements possible for silica, each of which has distinct optical properties and
+thus particle opacity. This neglect comes despite careful
+consideration given by some authors to accurate optical property computation accounting for all crystallographic axes (Kitzmann & Heng 2018; Luna & Morley
+2021). Indeed, at the high temperatures of brown dwarf
+and hot Jupiter upper atmospheres, quartz is not the
+stable crystalline form of silica, as shown in Figure 1.
+Instead both α- and β-quartz form below 1143 K at 1
+bar, with two alternative crystalline forms that are stable between 1143 K and 1986 K. Note that Figure 1 plots
+a constant temperature as a function of pressure for each
+polymorph stability region, as phase data is unavailable
+below 1 bar, though generally tends asymptotically toward constant at low pressures (e.g., Hurlbut & Klein
+1977; Swamy et al. 1994; Howie 1995; Koike et al. 2013).
+These different crystal arrangements, which are called
+“polymorphs,” have been observed to form in some laboratory experiments examining the formation of silicates
+in meteorites, cometary grains, young circumstellar environments, and evolved stellar envelopes (Fabian et al.
+2000; Koike et al. 2013). Consideration of these polymorphs has not yet propagated to the substellar atmospheric literature, which we seek to remedy here.
+In this work, we examine two polymorphs of crystalline SiO2 in addition to amorphous silica and quartz:
+β-cristobalite and β-tridymite.
+Using the coupled
+PICASO and Virga modeling framework, we account for
+
+Substellar Silica Cloud Polymorphs
+both the optical properties and densities of diverse silicon polymorph cloud particles. In Section 2 we discuss
+the physical properties of realistic silica condensates and
+crystalline structures, in Section 3 we discuss our model
+framework and assumptions, in Section 4 we compare
+our results against the spectrum of WASP-17 b as reported by G23, and in Section 5 we predict potential
+emission spectra with different silica polymorph clouds
+for a typical L dwarf. Then, in Section 6, we explore the
+limitations of this work and offer suggestions for followup efforts considering both experimental and theoretical
+approaches. We present our conclusions in Section 7.
+2. REALISTIC SILICA POLYMORPHS IN
+
+SUBSTELLAR ATMOSPHERES
+2.1. Substellar Upper Atmosphere Conditions
+When silicate clouds are expected, the observable atmospheres of brown dwarfs and hot Jupiters are typically in excess of 1000 K and, particularly for the latter,
+below 0.1 bar in pressure. If and when solid or liquid
+condensates form, they likely settle slowly under gravity to form distinct cloud layers that differ in composition based on the specific temperature conditions of the
+layer where vapor is transforming to condensate (Fegley
+& Lodders 1996; Visscher et al. 2010).
+Hot Jupiters are strongly radiatively forced by
+their host stars, which can generate much steeper
+temperature-pressure profiles compared to L dwarfs,
+causing multiple condensation curves to come into play
+for any given atmosphere (Wakeford et al. 2017). Small
+differences in the temperature-pressure profile can thus
+shift the dominant species of cloud formation (Sing et al.
+2016). This sensitivity may also give rise to the possibility not only of distinct cloud layers for any given
+planet, but also for a distinct dominant crystallinity for
+any given condensate, much like the diversity of crystal
+shapes of ice cloud particles in Earth’s atmosphere at
+varying altitudes (e.g., Libbrecht 2005).
+2.2. Silica Polymorph Formation and Material
+Properties
+The various polymorphs of SiO2 are distinguished by
+their internal crystallographic structures, each of which
+are stable in distinct pressure-temperature regimes
+(Heaney et al. 1994). At upper atmospheric pressures
+relevant to gas giant planets (< 1 bar), the stable or
+metastable crystalline SiO2 polymorphs include quartz,
+tridymite, and cristobalite (Table 1). Additionally, each
+polymorph also has low temperature (α) and high temperature (β) structures wherein crystallographic symmetry increases with temperature. As such, the presence
+
+3
+
+of specific SiO2 polymorphs can provide insight into the
+thermal history of the SiO2 grains.
+For example, SiO2 that crystallized or annealed with a
+trigonal α-quartz structure at low temperature will undergo a phase transition at 846 K to hexagonal β-quartz
+accompanied by a volume increase of 0.4% (Ringdalen
+2015). This transition occurs rapidly and reversibly because the relative positions of SiO2 tetrahedra are displaced without breaking atomic bonds. Increasing the
+temperature further induces a reconstructive phase transition from β-quartz directly to β-tridymite at 1143 K
+with a 14% increase in volume. Unlike displacive αβ transitions, reconstructive transitions between different polymorphs break and rearrange atomic bonds in
+the crystal. Consequently, the reverse transition from
+metastable tridymite back to quartz is endothermic and
+kinetically unfavored, requiring slow cooling over long
+timescales (∼ 105 yrs). This phase transition hysteresis during cooling provides a means of assessing both the
+peak temperature and cooling history of the grain; identification of high temperature polymorphs indicates that
+SiO2 grains cooled rapidly from high temperature. The
+utility of SiO2 polymorphs as recorders of thermal history is exemplified with in situ martian sediment analyses, where identification of tridymite provides evidence
+that SiO2 -rich lavas reached the surface, rapidly cooled,
+and broke down to form sediment at the planet’s surface
+(Morris et al. 2016; Yen et al. 2021; Payré et al. 2022).
+As phase transitions for SiO2 are primarily temperature dependent, similar inferences about formational
+temperatures can be made for SiO2 polymorphs in the
+atmospheres of exoplanets and brown dwarfs. Specific
+polymorphs may be remotely identified as their distinct
+crystal geometries are also manifested in their mid-to-far
+infrared (IR) spectra (Koike et al. 2013). Thus, identification of IR features consistent with a particular polymorph constrains the possible temperature range of its
+environment to the polymorph’s stability field.
+In astrophysical contexts, silica formation has been
+considered primarily in studies of protoplanetary disks
+(e.g., Fabian et al. 2000; Koike et al. 2013; Jang et al.
+2024). Experimental work has shown that nanometersized, laser ablated silicate and silica grains (“smokes”)
+and glasses anneal to high temperature, high symmetry
+crystalline phases over timescales of minutes to hours to
+days, with speed of crystallization increasing with temperature (Fabian et al. 2000; Jäger et al. 2003). In protoplanetary disks, the warm inner disk can quickly anneal
+amorphous silica to crystalline phases before particles
+experience radial or vertical drift to cooler temperature
+regions, acting as tracers of astrophysical dust evolution
+(Jang et al. 2024).
+
+4
+
+Moran, Marley, & Crossley
+
+SiO2 Polymorphs
+𝛼-quartz
+β-quartz
+tridymite
+cristobalite
+
+liquid
+droplets
+
+Figure 1. The expected silica polymorphs that form at 1 bar and elevated temperature (indicated by shading according to the
+legend). Also shown are condensation curves of cloud species for multiple atmospheric metallicities (dashed lines), along with
+temperature-pressure profiles (solid lines) of the hot Jupiters WASP-107 b (teal; Dyrek et al. 2024) and WASP-17 b (blue; Grant
+et al. 2023) and an L4.5 brown dwarf (gold; Marley et al. 2021). Where a solid curve crosses a dashed curve of the corresponding
+color, cloud particles will condense. To the left of a condensation curve but before the cristobalite stability region, liquid cloud
+droplets should form. Quartz, as previously invoked in observational studies, is not the expected first crystalline
+polymorph of silica to form at warm substellar upper atmospheric conditions.
+
+These studies assume that silica forms as a shockquenched amorphous phase, rather than via a high temperature gas phase condensation process, as may be
+more appropriate for substellar atmospheric cloud formation. Experiments that track this reverse transition,
+from a metastable high temperature polymorph to a
+lower but still elevated temperature phase, are lacking. The initial formation and stabilization of crystalline
+phases happens near instantaneously (∼ 10−12 s) if elevated temperatures are maintained (Takada 2018), while
+glassy or amorphous structures will form via quenching
+if a droplet is rapidly cooled below its melting temperature (or solidus). Additionally, data is lacking regarding
+the exact pressure-temperature dependence and stability of these high temperature phases below 1 bar, though
+consideration has been given to high pressure (∼GPa)
+regimes for terrestrial exoplanets (Duffy et al. 2015).
+In substellar atmospheres, the formation of silicate
+clouds of enstatite, forsterite, and silica are not expected
+to nucleate directly from vapor to either solid or liquid
+phases however. Instead, chemical reactions are thought
+to take place that combine gaseous magnesium, water,
+and SiO to form enstatite or forsterite (Visscher et al.
+2010), while solid silica is thought to nucleate from the
+chemical reaction of gaseous SiO and oxygen (Grant
+et al. 2023). Therefore, whether such species actually
+
+nucleate – and as what phase – depends upon the temperature, pressure, and chemical conditions within a
+region of atmosphere, which is not fully captured by
+current laboratory experimental constraints. If these
+species are able to form liquid droplets, then the laboratory experiments concerning their quenching behavior
+to form glassy structures should apply, but whether this
+occurs is as yet unknown.
+2.3. Silica Polymorph Optical Properties
+The bulk of this study relies on the fact that the
+different crystallinity of polymorphs necessarily means
+their bond lengths and arrangements differ, which corresponds to differences in spectroscopic absorption and
+scattering properties. Previous substellar cloud studies have already investigated similar spectral differences
+between quartz and glassy silica (Cushing et al. 2006;
+Burningham et al. 2021; Grant et al. 2023), and we expand upon these studies here.
+G23 takes their “α-crystal” and amorphous silica optical properties for their forward models from Kitzmann
+& Heng (2018). These values are themselves a compilation of data at 928 K (α-crystal, Zeidler et al. 2013), 300
+K (amorphous silica, Henning & Mutschke 1997), and
+room temperature (both α-crystal and amorphous SiO2 ,
+Philipp 1985 at wavelengths < 6.25 or 6.6 µm , not measured by Zeidler et al. and Henning & Mutschke, respec-
+
+5
+
+Substellar Silica Cloud Polymorphs
+Table 1. Low pressure silica polymorph material properties
+Name
+
+Crystal Habita
+
+Temperaturea
+(K)
+
+Densityb
+(g cm−3 )
+
+Refractive Indexb
+(at 550 nm)
+
+Optical Properties
+
+α-quartz
+
+trigonal
+
+< 846 stable
+
+2.65
+
+1.55
+
+< 6.25 µm, Philipp (1985)c
+> 6.25 µm, Zeidler et al. (2013)d
+
+β-quartz
+
+hexagonal
+
+846 – 1143 stable
+
+2.53
+
+1.54
+
+< 6.25 µm, Philipp (1985)c
+> 6.25 µm, Zeidler et al. (2013)d
+
+β-tridymite
+
+hexagonal
+
+1143 – 1743 stable
+390 – 1143 metastable
+
+2.22
+
+1.47
+
+< 6.7 µm, Philipp (1985)c
+6.7 – 9.0 µm, Lippincott et al. (1958)
+> 9.0 µm, Sitarz et al. (2000)e
+
+β-cristobalite
+
+cubic
+
+> 1743 stable
+543 – 1743 metastable
+
+2.20
+
+1.48
+
+< 7.0 µm, Philipp (1985)c
+> 7.0 µm, Koike et al. (2013)f
+
+glassy silica
+
+amorphous
+
+≤ 1300
+
+2.20
+
+1.46
+
+< 6.6 µm, Philipp (1985)
+> 6.6 µm, Henning & Mutschke (1997)
+
+NOTE— a) Koike et al. 2013 b) Hurlbut & Klein 1977 c) Actually α-quartz d) Actually β-quartz, measured at 928 K
+e) measured at 500 K, amplitude scaled by Lippincott et al. 1958 f ) annealed at 1773 K, measured at room temperature.
+
+tively). For the “α-crystal”, Kitzmann & Heng (2018)
+also account for the anisotropy of the crystal structures,
+using a mean value for the refractive index across all
+axes. However, Zeidler et al. (2013) note that their αquartz underwent a phase transition around 850 K to
+β-quartz, which is actually more likely at the elevated
+temperatures of a hot Jupiter upper atmosphere as seen
+in Figure 1. Of course, β-tridymite and β-cristobalite
+are even likelier to be stable at high altitudes and temperatures.
+In this work, we continue to use optical properties for
+amorphous and quartz silica from Kitzmann & Heng
+(2018) as in G23 for simplicity, where “quartz” is thus
+actually some combination of α- and β-quartz, with the
+β-phase applicable to wavelengths > 6.25 µm and the
+α-phase applicable shortward of 6.25 µm. We encourage
+future efforts to systematically measure the temperature
+dependencies and optical properties of silica phases at
+high resolution across a wide wavelength range.
+Extensive wavelength coverage for complex refractive
+indices of β-cristobalite and β-tridymite are lacking,
+though theoretical high energy (>5 eV) refractive indices (Chen et al. 2023) exist, as do numerous experimental infrared spectra. Even then, spectra in the exact range of interest, at relevant temperatures and pressures, are sparse
+2.3.1. Tridymite absorption
+For β-tridymite, absorption spectral data exist both at
+ambient and elevated temperatures in the mid- and far-
+
+infrared (>5 µm) (Plendl et al. 1967; Etchepare et al.
+1978; Cellai et al. 1995; Sitarz et al. 2000). Thermal
+emission spectra also exist, intended for use in studies
+of β-tridymite on Mars (Michalski et al. 2003).
+However, no wide-wavelength, calibrated infrared
+spectra at substellar atmospheric temperatures exist, so
+ultimately, we elect to use β-tridymite data as a combination from the infrared spectra presented in Lippincott
+et al. (1958) and Sitarz et al. (2000). Lippincott et al.
+(1958) provide the most complete data over wavelengths
+of interest to JWST (2.0 to 15.3 µm) and is available in
+physical units. However, these measurements were performed at room temperature, which should correspond
+to the α-phase of tridymite rather than the β-phase, as
+would be expected in a high temperature substellar atmosphere. The data likely also contain contamination
+due to water vapor in the measurement set-up, observable near 2.9 µm and 6.5 µm (Lippincott et al. 1958).
+We therefore exclude values shortward of 6.7 µm in our
+analysis. To convert the data to usable values for our
+Virga cloud model, we convert the transmission spectrum from percent transmission T to absorbance A and
+then to an absorption coefficient α using the Beer Lambert Law:
+A = − log10 (T )
+
+(1)
+
+α = ln(10) ∗ A/Ct
+
+(2)
+
+And then
+
+6
+
+Moran, Marley, & Crossley
+
+where C is the sample concentration, given as approximately 0.2% of tridymite, and t is the sample thickness,
+which is not given by Lippincott et al. (1958). However,
+they used the standard KBr pellet method to obtain
+their transmission data and we can reasonably estimate
+their pellets were in the range of 0.1 mm thick, with
+an order of magnitude on the uncertainty in thickness
+given typical KBr methods. Finally, we can obtain an
+estimate for the imaginary refractive index, k, by the
+equation
+α
+(3)
+4πν
+where ν is wavenumber. Sitarz et al. (2000) obtained
+tridymite spectral measurements from 9 to 24 µm at
+high temperatures up to 500 K. We use their spectra for
+our ultimate calculations, as increasing temperature appears to widen, weaken, and/or shift the peak of silica
+absorption bands (Cellai et al. 1995; Sitarz et al. 2000;
+Zeidler et al. 2013). However, they do not provide their
+absorbance data in physical units. Consequently, we use
+the k values we computed from Lippincott et al. (1958)
+as a calibration for the amplitude of absorption for the
+high temperature data, as well as for wavelength values
+between 6.7 and 9 µm. Given the sample thickness uncertainty, this propagates out to amplitude uncertainties
+for k of an order of magnitude as well. However, given
+the fact that the k amplitudes should not be that different from the other polymorphs, this order of magnitude
+is a very conservative upper limit. Our calculations using our nominal estimate for the thickness leads to reasonable values as seen in Figure 2. A more reasonable
+uncertainty in k would be on the order of ∼20%.
+Since we have no reliable data for β-tridymite’s imaginary refractive index shortward of 6.7 µm, we simply
+substitute the imaginary refractive index of α-quartz
+(Philipp 1985) for β-tridymite from 0.3 µm to 6.7 µm.
+Should the polymorphs in fact have substantially different imaginary refractive indices at visible and nearinfrared wavelengths, our study is thus limited in its application to observations either from JWST’s NIRSpec,
+NIRISS, or NIRCam instruments, or from any observations from HST.
+k(ν) =
+
+2.3.2. Cristobalite absorption
+To understand silica in debris disks, Koike et al. (2013)
+recently measured the mass absorption coefficient, κ
+[cm2 g], for a variety of polymorphs formed at high temperature, including for α-cristobalite from 7 µm to 200
+µm. Therefore, we are able to calculate the absorption
+coefficient, and thus an estimate of the imaginary refractive index k of β-cristobalite. First, we multiply Koike
+et al. (2013)’s meausured κ value for α-cristobalite by its
+
+material density, 2.33 g cm−3 , to obtain the absorption
+coefficient α [cm−1 ] and then apply Equation 3 above to
+obtain k. As with β-tridymite, we substitute the imaginary refractive index of α-quartz for β-cristobalite blueward of 7 µm where Koike et al. (2013) do not report
+measurements.
+2.3.3. Tridymite and Cristobalite real refractive indices
+Both β-cristobalite and β-tridymite lack measured
+real refractive indices n across the optical to midinfrared, we which require in order to calculate Mie coefficients for relevant cloud particle sizes. We therefore
+perform Kramers-Kronig analysis using the open-source
+code pyElli1 to estimate the real refractive index across
+the wavelength range of interest. Kramers-Kronig relations take the form
+∆n(λ) = n(λi ) − n(∞) =
+
+2
+π
+
+Z ∞
+0
+
+λk(λ)
+2 dλ
+1 − λλ2
+
+(4)
+
+i
+
+where we take n(∞) to be 0, the known real refractive
+index of each polymorph at a wavelength λi = 0.55 µm
+to be n(λi ) (see Table 1), and k(λ) to be the imaginary
+refractive index we computed from the laboratory data
+discussed above (Lippincott et al. 1958; Philipp 1985;
+Sitarz et al. 2000; Koike et al. 2013). Given the form
+of the integral, we require the wavelength grid to be
+very finely spaced, at constant discretisation, and significantly wider than the range of integration. Therefore we
+interpolate our β-tridymite and β-cristobalite k values
+to a grid of λ from 0.02 to 35 µm in steps of 3.5 ×10−3
+µm, which we then bin down to the resolution of the
+quartz and amorphous silica refractive indices used in
+G23. Our n values have corresponding uncertainty with
+k based on the Kramers-Kronig relation. Clearly, better
+laboratory data with fewer unknowns are required for
+silica polymorphs.
+With the complex refractive indices in hand (subject to the significant uncertainties discussed above), we
+compute Mie coefficients for each polymorph at a given
+particle size using PyMieScatt’s MieQCoreShell routine
+(Sumlin et al. 2018) over the standard Virga particle
+size grid (Batalha et al. 2020). This grid ranges from
+1×10−8 cm to 5.4 ×10−2 cm in 60 steps. Our literature
+and calculated complex refractive indices, and an example of the extinction efficiency Qext calculated for a 32
+nm radius particle, is presented in Figure 2. The refractive indices and Mie efficiencies clearly diverge between
+the different silica polymorphs, which we next input into
+the coupled PICASO-Virga framework described below.
+1 https://github.com/PyEllips/pyElli
+
+Substellar Silica Cloud Polymorphs
+
+7
+
+Figure 2. Optical properties of silica polymorphs. a) The real and b) imaginary refractive indices, and c) the extinction
+efficiencies of various silica polymorphs. Cristobalite and tridymite refractive indices were calculated as described in the text.
+The extinction efficiencies are shown for a particle radius of 32 nm. The different SiO2 crystalline forms have distinct
+scattering and absorption features that should be separable with the precision of JWST’s MIRI instrument.
+3. ATMOSPHERIC MODELS WITH PICASO AND
+
+Virga
+To generate cloudy hot Jupiter atmospheric models,
+we use the PICASO 3.0 climate and radiative transfer
+code (Batalha et al. 2019; Mukherjee et al. 2023) coupled
+to the cloud model Virga (Batalha et al. 2020; Rooney
+et al. 2022). Virga is the Python implementation of the
+Ackerman & Marley (2001) eddysed approach, which
+balances vertical mixing (parametrized by the eddy diffusivity, Kzz ) against particle rain-out (parametrized by
+a sedimentation efficiency factor, fsed ). For the L dwarf
+atmospheric model, we use the Sonora (Marley et al.
+2021) grid to obtain a baseline temperature-pressure
+and chemical profile before adding post-processed Virga
+clouds and carrying out radiative transfer with PICASO.
+3.1. WASP-17 b Models
+Since G23 used PICASO and Virga models in their interpretation of WASP-17 b’s atmosphere, we elect to
+use their best-fit chemistry, temperature-pressure profile, planetary, and cloud parameters. As such, for our
+WASP-17 b model, we use planetary parameters of 0.477
+MJup , 1.932 RJup , a planetary equilibrium temperature
+of 1771 K, a stellar effective temperature of 6550 K, a
+stellar metallicity of -0.25, and a stellar log(g) of 4.149
+(Anderson et al. 2011; Southworth et al. 2012). We also
+use G23’s best-fit atmospheric profile of 81× solar metallicity, internal temperature 220 K, heat redistribution
+0.67, and C/O ratio of 0.6 to include the atmospheric
+
+abundances of each molecule as can be accessed via Zenodo2 .
+For PICASO’s radiative transfer, we account for opacities from CH4 , CO, CO2 , Cs, H2 O, H2 S, K, Li, N2 O,
+NH3 , Na, O2 , O3 , PH3 , Rb, TiO, and VO from 0.3–
+14 µm. Our opacities use the standard release PICASO
+v2 database3 , which is resampled to R=10,000 from an
+original R∼106 line-by-line calculation (Freedman et al.
+2008), appropriate for R=100 models. Our opacities
+are therefore slightly lower resolution (R=10,000 vs.
+R=60,000) and lack several species compared to that
+used in G23, but we verify that we produce model spectra in reasonable agreement to those presented in G23.
+These models are also of equal or higher resolution to
+the JWST/MIRI Low Resolution Spectrometer (LRS;
+Kendrew et al. 2015) data presented in G23.
+For the condensation of SiO2 , Virga uses the same
+expression as G23, which is:
+104 /Tcond ≈ 6.14 − 0.35(logPT ) − 0.70[Fe/H]
+
+(5)
+
+where PT is in bars, Tcond is the temperature in Kelvin,
+and [Fe/H] is the log of the atmospheric metallicity. Figure 1 shows the temperature-pressure profile of WASP17 b, along with the condensation curve of SiO2 following this expression for several atmospheric metallcities,
+2 https://doi.org/10.5281/zenodo.8360121
+3 https://zenodo.org/records/3759675
+
+8
+
+Moran, Marley, & Crossley
+
+demonstrating that higher metallicity shifts the curve to
+higher temperatures. The condensation curve of SiO2
+droplets should be the same, regardless of what polymorphs ultimately form, though the nucleation energies
+required to condense directly from the gas phase to a
+solid particle may differ given the differences in mass
+density (Table 1) and possible differences in surface energy and contact angle that arise from the different crystal arrangements (see, e.g., Gao et al. 2020, for a discussion of conensate nucleation energy effects). Virga
+assumes that all possible condensing material condenses
+once the temperature-pressure profile crosses the saturation vapor pressure curve, and thus we ignore nucleation energy differences in our consideration of silica
+polymorph clouds. We encourage future microphysical
+modeling efforts to explore these effects.
+From the material condensation curve and planetary
+temperature-pressure profile, Virga computes a lognormal particle size distribution of condensate scaled by
+the mass distribution of particles. In both G23 and this
+work, we use a non-typical Virga log-normal width of
+1.2, which tightens the spread of possible particle sizes.
+A narrow range of particle sizes is required for a sharp
+cloud absorption feature to emerge from the spectrum.
+This particle size distribution is then used to generate Mie coefficients for each atmospheric layer where
+condensate is present. From these parameters, Virga
+then outputs condensate optical depth, single scattering
+albedo, and asymmetry factors as a function of pressure
+and wavelength. These are input into PICASO to generate model transmission spectra.
+Because Virga relies on mass balance to arrive at particle size distributions, the density of any condensate is
+a critical factor. The densities of each silica polymorph
+vary slightly as the specific crystal arrangement results
+in more or less dense atomic packing (see Table 1). Built
+into Virga for SiO2 is 2.65 g cm−3 , which is that of αquartz. To explore the effect of polymorph density on
+the altitude and opacity of the silica cloud layer, we first
+generate model transmission spectra using the α-quartz
+density for all polymorphs and only modify each model
+with appropriate optical properties. Next, we recompute each model allowing for both the correct optical
+properties and density of each polymorph as shown in
+Table 1. The results of both sets of model spectra are
+shown in Figure 3.
+While we focus here on the silica cloud layer, we also
+found it necessary to include a lower Al2 O3 cloud to
+achieve good fits to the data using the best-fit cloud mixing parameter values of Kzz (109.28 ) and fsed (0.322) of
+Grant et al. (2023). G23 only briefly mentions the lower
+Al2 O3 cloud layer, as it does not impact the longer in-
+
+frared JWST/MIRI observations where the silicate feature dominates the spectrum. However, we find that
+inclusion of the Al2 O3 cloud layer is critical to replicate
+the optical scattering slope observed by Hubble (Alderson et al. 2022), as seen in Figure 3. With more flexible
+atmospheric retrieval approaches using petitRADTRANS
+and POSEIDON, G23 did not require these Al2 O3 clouds.
+However, since our analysis uses the forward Virga
+model alone, we include Al2 O3 clouds in our baseline
+models for WASP-17 b.
+To determine the best-fit polymorph cloud model compared to the observational data, we rebin our synthetic
+spectra to the resolution of the data presented in G23,
+using both the Hubble data and Spitzer data (Alderson
+et al. 2022) and offset included by G23. We compute
+best fits by calculating the χ2ν between the data and
+each forward model. We use the same offset between the
+relative transit depth and the data as in G23. To assess
+the rank of our models, we compute the Bayesian Information Criterion (BIC) and the ∆BIC following Kass &
+Raftery (1995):
+BIC = χ2 + kln(n)
+
+(6)
+
+where k is the number of model parameters (in this
+case, either 1 for the optical properties or 2 for the
+optical properties and density), and n is the number of data points, which is 95 for the combined
+HST/Spitzer/JWST dataset and 28 for JWST/MIRI
+LRS alone. The significance of ∆BIC follows the intervals: 2 < ∆BIC as insignificant, 2 < ∆BIC < 6 as
+positive, 6 < ∆BIC < 10 as strong, and ∆BIC > 10 as
+very strong.
+3.2. L Dwarf Models
+To demonstrate the importance of considering silica
+polymorphs for brown dwarf atmospheres in addition to
+hot Jupiters, we also compute a series of forward models for each polymorph form in a putative L dwarf atmosphere. Following Burningham et al. (2021), we use
+a Sonora-Bobcat model base appropriate for an L4.5
+dwarf, with an effective temperature of 1700 K and a
+log(g) of 5.0, with a solar metallicity and C/O ratio.
+This temperature-pressure profile is plotted for reference in gold in Figure 1. The chemical abundances
+of this model can be found in the open source release
+on Zenodo4 . For these models, we use the same opacity database as in our WASP-17 b models, rebinned to
+R=3000, approximately that of JWST’s MIRI Medium
+4 https://zenodo.org/records/5063476
+
+Substellar Silica Cloud Polymorphs
+Resolution Spectrograph (MRS) across the wavelength
+range from 4.9 to 14 µm.
+We use a nominal Kzz of 105 , an fsed of 1, and a
+log-normal width of 1.2 to compute our Virga postprocessed clouds. The width of this log-normal particle size distribution is significantly lower than a standard Sonora-Virga run. As noted by Burningham et al.
+(2021), the standard eddysed (or in our case, Virga)
+scheme computes too wide a spread of particle sizes
+in distinct layers that blend out specific cloud features
+in favor of a broader, muddled silicate band that does
+not, at least in the case of the L4.5 dwarf 2MASSW
+J2224438- 015852 (Burningham et al. 2021), match observations. Therefore, we tune this parameter to a lower
+value to more clearly demonstrate differences that may
+arise from varied silica polymorphs. We do not attempt
+to fit or interpret the goodness-of-fit of these forward
+model runs, but merely perform them as a proof-ofconcept for follow-up studies.
+4. COMPARISONS TO WASP-17 B
+
+Our results show that accounting for individual SiO2
+polymorph optical properties does have demonstrable effects on the resulting planetary transmission spectrum.
+Figure 3 shows the outputs of our model runs. We provide a complete breakdown of our statistical fits to each
+model in the Appendix in Table 2 for the full data range
+and in Table 3 for the MIRI only data. Overall, we
+compute marginal differences in χ2ν (i.e., χ2 /n where
+n is the number of data points) between models with
+differing polymorph optical properties, similar to what
+G23 found between amorphous silica clouds and quartz
+clouds, where they reported a χ2ν of 1.05 and 0.98, respectively. Our amorphous and quartz cloud fits have
+χ2ν of 1.33 each, rather than finding a slight preference
+for quartz as G23 did. These differences in χ2ν most
+likely stem from the lower resolution (R=10,000) of our
+gaseous opacity database compared to G23 (R=60,000).
+However, as represented by the ∆BIC, both our sets of
+models and G23’s are within ∆BIC of 0.3–0.6 of each
+other, which is not a significant interval. The exception is tridymite, which has a ∆BIC of 5.3 from the
+best-fitting model, a positive interval suggesting the
+other polymorphs are preferred. We discuss this poor
+tridymite fit in more detail below.
+4.1. Silica Polymorph Optical Properties
+Examining the JWST MIRI/LRS region in panel b
+of Figure 3, the differences between polymorph optical
+properties, even with the same set of cloud mixing values, is apparent by eye. The tridymite clouds shift the
+Si–O peak distinctly towards bluer wavelengths, with
+
+9
+
+the cloud opacity better capturing the MIRI/LRS data
+peak at 8.38 µm and sharp dip in opacity around 9.12
+µm. However, the tridymite has too much opacity to
+fit the data well from 7.1 to 8.1 µm, resulting in an
+overall χ2ν of 1.38 for tridymite compared to 1.33 for
+quartz. We note that the error and extrapolation inherent to the overlapping, non-compatible datasets (Lippincott et al. 1958; Sitarz et al. 2000) used to construct
+the tridymite refractive indices make the uncertainty in
+the region from 6.7 – 9.0 µm particularly high. The Appendix contains an extended run using an alternative
+version of tridymite optical properties (Figure 5). Indeed, we find that the region from 7.3 to 8.1 µm drives
+the relatively poorer fit for the tridymite clouds. Removing this region from the tridymite fit produces a χ2ν
+of 1.317, which is the best-fitting model overall with the
+nominal cloud mixing fsed and Kzz values. Adjusting
+for this poorly fit region also brings the ∆BIC value
+for tridymite to a non-significant interval compared to
+the other polymorph fits, suggesting statistically equally
+good fits between them.
+Cristobalite has a narrower blue and red edge for the
+Si–O peak, compared to either quartz or amorphous
+silica. Cristobalite clouds also have slightly increased
+opacity tapering off toward the red edge of the feature.
+The narrower blue edge of the quartz feature, along with
+with the slightly bluer peak overall compared to amorphous silica, is primarily what drove G23’s preference
+for quartz over silica in the first place. With cristobalite, the subtle shift in opacity produces a χ2ν of 1.32,
+which is better (though again, not to strong statistical
+significance) compared to either quartz or amorphous
+silica.
+Either tridymite or cristobalite clouds would be selfconsistent with the temperature of the atmosphere at
+this altitude, depending on the exact pressure level of
+cloud nucleation. Some combination of both phases is
+also possible. Laboratory data that is continuous over
+the MIRI wavelength region, at exoplanetary temperatures of ∼1300 K – 2000 K, are needed to truly access
+the compatibility of the tridymite and cristobalite fits
+for WASP-17 b, as well as for future studies of exoplanetary atmospheric clouds.
+4.2. Silica Polymorph Optical Properties and Densities
+The addition of accurate densities only very subtly
+changes the particle distributions obtained from the
+nominal cloud mixing parameters, and thus the resulting
+planetary transmission spectra are similarly only subtly altered. The dotted lines of Figure 3b show the effect of proper density runs for each polymorph on top
+of the corresponding optical properties. The density of
+
+10
+
+Moran, Marley, & Crossley
+
+a)
+
+b)
+
+c)
+
+Figure 3. a) Atmospheric models of WASP-17 b using the Mie coefficients of different silica polymorphs, using the best-fit
+sedimentation efficiency and eddy diffusivity of the PICASO-Virga nested sampling analysis of Grant et al. (2023). Shown in
+light blue is the spectrum without the contribution from Al2 O3 clouds. b) The same as (a), but focused on the MIRI/LRS
+wavelength region as highlighted in (a) by the dotted grey box. Atmospheric models that account for the appropriate polymorph
+density in addition to optical properties are shown as dotted lines. c) Particle size distributions for each SiO2 polymorph using
+appropriate polymorph densities. Accounting for silica polymorphs result in differentiable effects on the observable
+transmission spectrum of WASP-17 b.
+
+quartz is 2.65 g cm−3 compared to ∼2.2 g cm−3 for βcristobalite, β-tridymite, and amorphous silica. Therefore the maximum mean particle size changes from ∼15
+nanometers for quartz to ∼19 nanometers for the lower
+density polymorphs, as seen in Figure 3c.
+The statistical fits when adding density variance shift
+by χ2ν s of only 0.005 to 0.007 for cristobalite and amorphous silica, and by a χ2ν of 0.01 for tridymite. When
+
+comparing ∆BICs against the non-density variation
+runs, this results in a positive but not strong preference
+for the uniform density due to the reduction of model
+parameters. Comparing the ∆BICs of only the density
+runs, we see no significant difference in the fits, except
+for tridymite, which again is driven by the poorly fit
+extrapolated region from 7.3 to 8.1 µm. There may be
+outlier parameter space of highly extended cloud layers
+
+Substellar Silica Cloud Polymorphs
+or low gravity planets where these density differences are
+more significant, but we leave this exploration to future
+work.
+
+11
+
+parameters can offer unique insights into the structure
+of exoplanetary atmospheres.
+5. PREDICTIONS FOR SILICA POLYMORPHS IN
+
+L DWARF ATMOSPHERES
+4.3. Sedimentation Efficiency Variations
+Figure 3a showcases the complete spectrum as computed using the same planetary and cloud mixing parameters as in the original observational paper (Grant
+et al. 2023). We show in light blue that, using quartz
+cloud opacity with the best-fit fsed and Kzz of G23, a
+deeper Al2 O3 cloud is necessary to recover the opticalto-NIR scattering slope close to the Hubble data of
+Alderson et al. (2022). Without this lower Al2 O3 cloud,
+the fits for each polymorph fall to over χ2ν ∼ 5.5 compared to χ2ν ∼ 1.3.
+As part of our exploration of the model parameter
+space, we included several PICASO/Virga runs varying
+the sedimentation efficiency fsed but maintaining the
+eddy diffusivity Kzz . We find an interesting solution
+wherein a lower level Al2 O3 cloud layer is not needed
+to match the JWST, HST, and Spitzer observations of
+WASP-17 b presented by Grant et al. (2023). Their
+PICASO/Virga winning model required this lower alumina cloud with their best-fit fsed of 0.3. However, we
+find that by tuning fsed to higher values – e.g., up to 3
+– we can generate a model that fits with slightly worse
+χ2ν though statistically unfavored BIC values with silica
+clouds alone (see Table 2 in the Appendix). This larger
+fsed results in mean particle sizes for the cloud deck that
+are an order of magnitude larger – up to 190 nanometers
+(Figure 6 in the Appendix, panel b). The cloud deck is
+slightly more compact as well, extending 2.4 µbar less
+than the fiducial G23 cloud. Such large fsed is unexpected for hot Jupiters, which are typically inferred to
+have fsed less than 1 (e.g., Ackerman & Marley 2001;
+Morley et al. 2015).
+While the POSEIDON and petitRADTRANS retrievals
+performed in Grant et al. (2023) were also able to find
+solutions without an alumina cloud layer at depth, they
+still found mean particle sizes on the order of 10 – 20
+nanometers. We tested all polymorphs in this model
+parameter sweep, and found consistent results that this
+high fsed case can match the data without the need for
+the Al2 O3 cloud at depth for each silica phase. We show
+only tridymite in Figure 6 for simplicity. Moreover, if we
+tune our fsed up to 3 but keep the Al2 O3 cloud deck, we
+find improved fits even beyond that of the nominal fsed
+= 0.3 run, with similarly larger particles. These fits are
+positively to strongly preferred over the nominal runs
+according to their BIC values. These results highlight
+that model searches beyond expected values for tuning
+
+Our brown dwarf Sonora Bobcat models postprocessed with the optical properties of the four silica
+polymorph phases are shown in Figure 4. Again, as with
+their exoplanet counterparts, we note visible differences
+in the spectra. The sharper, bluer tridymite cloud Si–
+O feature is strongest just short of 8.4 µm, compared
+to the quartz, cristobalite, and amorphous silica cloud
+features which are strongest just short of 9 µm. At redder wavelengths from 9 to 12 µm, the emergent flux
+from the quartz and amorphous silica models is stronger
+compared to both tridymite and cristobalite due to the
+higher extinction of the latter (as was demonstrated in
+Figure 2.)
+We do not attempt to fit any observational data to
+these model runs, as this exercise is meant primarily as
+motivation for considering mineral cloud polymorphs in
+follow-up studies both theoretical and observational for
+brown dwarfs. As noted in Burningham et al. (2021) and
+others, some combination of magnesium silicates, silica,
+and other refractory clouds could all contribute to the
+generally wide “silicate index” (Suárez & Metchev 2022)
+observed in L dwarfs. As in Figure 1, the temperaturepressure profile of a typical L dwarf crosses through the
+stability regions for all the silica polymorphs at 0.1 bar
+to millibar pressures, so the exact point of nucleation
+will matter for the formation of any particular phase
+cloud particle. Consideration of multiple silica polymorphs can help contribute to this broadening in the
+“silicate index” region without invoking additional cloud
+species, which should be carefully explored in future L
+dwarf studies.
+6. DISCUSSION AND FUTURE WORK
+
+6.1. Differentiating Silica Polymorphs
+As we have shown in Figures 3 and 4, the silica polymorphs can be distinguished by eye in atmospheric models in both emission and transmission for brown dwarfs
+and hot Jupiters. However, given the current data quality for WASP-17 b, only the tridymite clouds can be
+strongly statistically differentiated with current signalto-noise (SNR). On the other hand, due to both higher
+SNR and resolution from brown dwarfs and directly
+imaged planetary emission data, all silica polymorphs
+should be distinguishable should individual features be
+present (see the data quality, e.g., of VHS-1256 b; Miles
+et al. 2023). To statistically differentiate between cristobalite and quartz clouds for WASP-17 b would require
+
+Flux (erg/cm2/s/cm)
+
+12
+
+Moran, Marley, & Crossley
+
+quartz
+amorphous silica
+cristobalite
+tridymite
+
+1011
+
+1010
+
+4
+
+6
+
+8
+
+10
+
+Wavelength ( m)
+
+12
+
+14
+
+Figure 4. Emission spectra for Sonora-Bobcat brown dwarf atmospheric models with effective temperature of 1700 K and
+surface gravity log(g) = 5.0, post-processed with clouds generated with different Mie coefficients for silica polymorph cloud
+particles. In addition to affecting planetary transmission spectra, different polymorphs of crystalline silica
+clouds could be also differentiable with JWST/MIRI in emission for a wide range of warm substellar objects.
+
+an SNR at the current R∼100 of 300–500 compared to
+the current SNR∼75 from 7 to 11 µm. Such SNR could
+potentially be achievable for some hot Jupiter targets,
+including of WASP-17 b, by stacking multiple transit observations. Alternatively, higher resolution observations
+could be performed in transit with MIRI’s Medium Resolution Spectrometer, with R∼3000 over wavelengths
+from 5 to 12 µm. However, the signal-to-noise and general feasbility for such observations for this mode is as
+of yet uncharacterized in transit (Deming et al. 2024).
+In addition to SNR and resolution considerations, disentangling polymorph cloud signatures from each other
+is dependent on whether observations are performed in
+emission or transmission, as these are probing different
+atmospheric regions. In transmission only the limb of
+the planet is in view, while in emission the dayside of
+the planet is accessible. For a brown dwarf, emission
+gives information on the entire disk of the object and
+can vary with rotation (Biller et al. 2024). Transmission measurements also probe at slant geometry which
+can enhance the optical depth of clouds at high altitudes
+and low (millibar) pressures (e.g., Fortney 2005), while
+brown dwarf emission measurements are probing down
+to (bar) pressures nearing the photosphere (e.g., Brock
+et al. 2021). The combination of the differing viewing ge-
+
+ometry and contribution functions means that different
+cloud layers – with varying particle size distributions,
+cloud coverage, and competition from varying gas opacities – are being probed with the differing observational
+techniques. Whether silica cloud polymorphs will be resolvable is thus a balance between all these effects. The
+smallest particle sizes – with the strongest distinctions in
+polymorph features – may be accessible more easily with
+transmission spectroscopy that probes higher in the atmosphere, while higher SNR and resolution for directly
+imaged planets and brown dwarfs may allow the identification of polymorphs even when deeper, larger particle
+cloud decks are being probed.
+6.2. Laboratory Data at Relevant Conditions
+Given the large uncertainties due to our necessary extrapolations for the refractive indices, all our “best-fit”
+models should be taken with an enormous grain of salt5 .
+Our purpose in this work is to demonstrate that consideration of the observational effects of polymorphs is warranted. Crucially, extensive laboratory data is required
+to hone in on the suggested trends and inferred particle
+5 or sand, if you will
+
+Substellar Silica Cloud Polymorphs
+properties we introduce by including these polymorphs
+in our modeling analysis.
+As highlighted by Potapov & Bouwman (2022), temperature and pressure are critical controls on the ultimate spectra of astrophysical materials, and the values
+we must use here fall short. Moreover, since no reliable data exist for these polymorphs at ultraviolet to
+optical to near-infrared wavelengths, we could be missing critical information that could further differentiate
+these structures and provide further constraints on atmospheric conditions. Notably, previous high temperature laboratory evidence for the formation of tridymite
+and cristobalite in astrophysical environments relies on
+X-ray diffraction crystallography (Fabian et al. 2000),
+which should likely be performed in conjunction with
+spectral measurements to ascertain both the structure
+and spectral impact of different polymorphs.
+As noted in Section 2, a complete lack of temperaturepressure stability constraints exists for high temperature
+polymorphs below 1 bar in pressure, which is crucial to
+interpreting the ultimate fate of these particles as clouds
+in substellar atmospheres. Moreover, the timescales
+for these polymorphs to undergo phase transitions between the various crystalline arrangements has also, to
+our knowledge, never been measured at these elevated
+temperatures and pressures in the melt → solid direction of decreasing temperature. Instead, data exist regarding annealing from low to high temperature, or as
+shock-quenched glasses. As some crystallization experiments suggest that the structural evolution of silica
+polymorphs on short timescales can be strongly influenced by their initial structures (Hill & Roy 1958), both
+directions of thermal evolution, at low pressures, must
+be carefully measured to fully investigate the impact
+of a particle’s trajectory throughout a substellar atmosphere.
+6.3. Beyond Mie Theory
+In our computation of cloud opacity, we have used Mie
+Theory, which inherently assumes particles are spheres,
+as does most of the exoplanet cloud literature for computational speed. Given the crystalline nature of silica polymorphs, this spherical assumption is necessarily
+incorrect. Exoplanet atmospheric studies are increasingly including consideration of non-spherical aggregate
+cloud particles, which will change not only the opacities
+of such material (e.g., Min et al. 2006; Min 2015; Dominik et al. 2021; Ohno et al. 2020; Lodge et al. 2024;
+Vahidinia et al. 2024), but also their sedimentation and
+lofting throughout the atmosphere (Adams et al. 2019;
+Ohno et al. 2020; Samra et al. 2020, 2022; Vahidinia
+et al. 2024). Here, the differing densities of polymorphs,
+
+13
+
+in addition to their unique infrared absorption, will need
+to be accounted for.
+A further consideration is the growth mechanism of
+crystalline aggregates. The mathematical representation of aggregate particles must be informed by the primary method of growth (e.g., Ohno et al. 2020). For
+example, cristobalite has been experimentally observed
+to grow spherulitically, while quartz and tridymite grow
+as oriented crystalline films (Guinel & Grant Norton
+2006). Partial crystallization will add an additional
+layer of complexity to accurately describing cloud particle shapes if modeling more than simple spheres. We
+encourage future studies along this line of inquiry, which
+may add additional observables to unravel the complexity of polymorphic clouds.
+6.4. Disequilibrium and Intermediary Cloud
+Compositions
+The presence of alkali metals can also play a critical
+role in the formation of different SiO2 polymorphs. High
+temperature annealing experiments with SiO2 grains
+demonstrate that formation of tridymite requires minor concentrations (< 1 wt%) of “mineralizing agents”
+like Na or K (Mosesman & Pitzer 1941; Meneses et al.
+2014; Dapiaggi et al. 2015). Counter-intuitively, the
+presence of alkali metals causes SiO2 to partially crystallize first as cristobalite before reverting to the more a
+stable tridymite structure, even when the temperature
+is below the nominal stability range of pure cristobalite.
+Formation of cristobalite in these conditions most likely
+occurs while SiO2 passes through a transient amorphous
+stage during transformation between polymorphs. The
+crystallization rate of tridymite through this transitory
+phase occurs on a timescale of several hours at 1273 K
+in the presence of Na, with up to 60 wt% of SiO2 transforming to tridymite within 6 hours during annealing
+experiments with SiO2 grains <30 µm (Dapiaggi et al.
+2015). The same transformational sequence is observed
+with the presence of minor K, but at a much more sluggish rate.
+Thus, the presence of alkali metals permits the coexistence of cristobalite and tridymite in SiO2 grains if
+the cooling rate is faster than the rate of polymorphic
+transformation. This may be the case for exoplanetary
+cloud particles lofted from higher temperature regions
+at greater depths in the atmosphere. Extending this
+line of reasoning, the co-presence of both silica in addition to magnesium silicate cloud particles, as well as
+intermediary phases containing Fe, as inferred in previous studies (e.g., Burningham et al. 2021), may also
+serve to broaden and alter the shape of the silicate cloud
+feature in substellar atmospheres.
+
+14
+
+Moran, Marley, & Crossley
+
+6.5. Liquid, Crystal, or Amorphous Cloud Particles
+Whether or not silica clouds initially form as liquid
+droplets, crystalline “snowflakes”, or amorphous glassy
+particles has major implications for the clouds ultimately observed by telescopes. For higher temperature
+objects, such as the L dwarf and WASP-17 b profiles
+shown in Figure 1, the SiO2 condensation curve and the
+T-P profiles cross at 0.1 bar to millibar pressures at temperatures very near the melt-to-cristobalite transition.
+Slight differences in atmospheric metallicity or nucleation energy make it likely reasonable to assume these
+clouds form as crystalline particles, whereupon long (i.e.,
+geologic) timescales are required for them to relax down
+to a lower polymorph phase even if they are subsequently
+moved to cooler regions of the atmosphere.
+On the other hand, significantly cooler objects that
+have observed silica or silicate cloud features challenge
+this assumption. An example is that of the highly inflated WASP-107 b, which has an equilibrium temperature of only 750 K, 1000 K less than our case study objects of WASP-17 b and the L4.5 dwarf. Recent JWST
+observations have shown WASP-107 b requires a very
+high internal temperature of 300–500 K which is potentially driven by tidal heating (Welbanks et al. 2024).
+This internal heat flux is several hundred K higher than
+would be expected given the size and age of the planet
+(Dyrek et al. 2024; Sing et al. 2024; Welbanks et al.
+2024).
+JWST MIRI/LRS observations (5 – 12 µm), combined
+with past HST Wide Field Camera 3 (WFC3) data (0.8
+– 1.6 µm; Kreidberg et al. 2018; Spake et al. 2018)
+strongly (to 7σ) require the presence of silicate clouds to
+explain a spectral feature around 10 µm, muted water
+features, and the near-infrared scattering slope. The
+authors included a mixture of amorphous SiO, SiO2 ,
+and MgSiO3 particles at millibar pressure levels (Dyrek
+et al. 2024), though they did not test crystalline forms
+of these silicates. Another study combined NIRCam observations (2.4 – 5 µm) with the previous MIRI/LRS
+and HST/WFC3 data (covering 0.8 to 12 µm, in total)
+and also found a millibar level silicate cloud base would
+be required to match the data (Welbanks et al. 2024),
+while a NIRSpec G395H spectrum (2.9 – 5 µm) with
+depleted methane requires a very warm interior (Sing
+et al. 2024).
+The presence of such a high silicate cloud layer, along
+with the absence of CH4 , caused all three studies to
+infer very high vertical mixing rates, with eddy diffusivities of Kzz = 108 –1012 cm2 s−1 (Dyrek et al. 2024; Sing
+et al. 2024; Welbanks et al. 2024). In this scenario, silica
+cloud particles would form at depth (10s to 100s of bar)
+and be lofted to observable millibar levels. Examining
+
+the teal curve for WASP-107 b in Figure 1 (taken from
+Dyrek et al. 2024), we see that at these depths and temperatures, silica clouds would form as liquid droplets. It
+is therefore instructive to estimate how quickly such a
+liquid cloud droplet would rise through the atmosphere
+to the millibar pressures of the inferred cloud deck, including how long it spends in each polymorph stability
+region, to ascertain the likeliest silica polymorph for this
+object.
+We can approximate a vertical mixing timescale by
+relating the vertical eddy diffusion Kzz to the atmospheric scale height H (e.g., Komacek et al. 2019; Powell
+& Zhang 2024):
+H2
+τdyn ≈
+(7)
+Kzz
+where the scale height is defined as:
+H=
+
+kB T (z)
+.
+µg
+
+(8)
+
+.
+Then, we can equate the pressure P and the altitude z
+using the standard relation with scale height:
+P (z) = P0 e−z/H(z)
+
+(9)
+
+,
+to find the number of scale heights traversed by the particle, where P0 is the pressure at which the particle initially condenses and P (z) is the point at which the cloud
+particle is observed.
+Using WASP-107 b as our example, we can see from
+Figure 1 that the planet’s pressure-temperature profile
+crosses the SiO2 condensation curve at approximately 30
+bar. Along its ascent, the particle transitions through
+the stability regions of cristobalite, tridymite, and βquartz before reaching the α-quartz stability region at 1
+millibar. Under the 10× metallicity inference of Dyrek
+et al. (2024), the scale height of WASP-107 b is approximately 800 km, assuming a mean molecular weight µ
+of 2.8, an equilibrium temperature 750 K, and g of 270
+cm s−2 . We’ll assume here that the particle is coupled
+to the gas mixing timescale, for simplicity. Using the
+maximum inferred log Kzz (cm2 s−1 ) for this object, 11.7
+(Sing et al. 2024), we can then estimate the dynamical timescale for a particle to be ∼ 1.3×104 seconds,
+or 3 and a half hours for one scale height. The altitude change from 30 bars to a millibar is approximately
+10 scale heights, so the total time it takes the particle
+– moving at 220 km/hr – to reach the observed cloud
+layer is on the order of 37 hours.
+This estimate is of course naively neglecting the effects
+of drag, non-convective atmospheric layers, or advection, which would all serve to alter this timescale (Ko-
+
+Substellar Silica Cloud Polymorphs
+macek et al. 2019). Nevertheless, it provides a rough
+idea of the time for a silica particle to rise to observable levels. Thirty to forty hours is plenty of time for
+crystallization to occur, with the particle spending over
+2 hours in the cristobalite region and 7 hours in the
+tridymite region, with some combination of tridymite
+and cristobalite particles thus likely for the observed
+cloud layer. Localized, much faster updrafts could perhaps cause the clouds to rise quickly enough to quench
+the liquid droplets into amorphous glassy silica. Some
+combination of polymorphs is clearly possible in a vigorously mixed atmosphere, which would all broaden the
+observed Si–O peak, though perhaps biased toward the
+polymorph that dominates the cloud mass. Accounting
+for the continued presence of cloud particles at these
+high altitudes, rather than having them rain out to below observable levels, is another question in the case of
+WASP-107 b (Welbanks et al. 2024).
+6.6. Silica Polymorph Clouds as Meteorological Sensors
+In the previous subsection, we speculated on the vertical mixing of cloud particles and the implications for the
+fate of particular polymorph phases. However, substellar objects are 3-dimensional, which will impart more
+complicated dynamical mixing and advection in horizontal, longitudinal, and latitudinal directions.
+A recent microphysical study showed that cloud formation efficiency and persistence is enhanced in a 2dimensional framework, with certain cloud species able
+to be transported and survive on the daysides of hot
+Jupiters in cases where 1-dimensional models would not
+predict the existence of clouds (Powell & Zhang 2024).
+Silicate clouds are thought to form readily on the nightsides of a wide range of hot Jupiters (Gao & Powell
+2021), so accounting for the polymorph of silica clouds
+where they formed and their evolution to where they are
+observed has major diagnostic potential as a tracer of atmospheric thermal gradients, wind speeds, and rain-out.
+For brown dwarfs, observational studies combining
+decades of archival Spitzer data suggests that L dwarfs
+of L4-L6 spectral type are most silica-rich (Suárez
+& Metchev 2022), and that low-gravity, young atmospheres have broader, redder, silicate absorption. The
+authors take this as an indication of grain size and
+composition differences between condensates (Suárez &
+Metchev 2023). Consideration of silica polymorph cloud
+particles, with their distribution of Si–O peaks and differing densities, could further illuminate the dynamics of
+these objects. Finally, Suárez et al. (2023) also suggest
+that equatorial regions are preferentially cloudier, which
+careful accounting of polymorph features and their stability regions could also help constrain.
+
+15
+
+Because polymorphs record the thermal history of
+SiO2 grains, we propose that observing particular – or
+multiple – polymorph phases in silica cloud layers will
+act as atmospheric tracers relevant for a wide range
+of substellar atmospheres. General circulation models
+(GCMs) that include cloud tracers (e.g., Roman et al.
+2021; Lee et al. 2022; Steinrueck et al. 2023) coupled
+to phase-resolved observations (e.g., Lewis & Hammond
+2022; Hammond et al. 2024) accounting for cloud polymorph phase could offer major insight into the physical
+conditions of substellar objects.
+6.7. Applications for Lava Worlds and Silicate Vapor
+Atmospheres
+Here, we have focused on hot Jupiters and brown
+dwarfs, but the implications of silica polymorphs extend
+beyond gas giants. There is considerable recent interest
+in the idea of “lava worlds,” ultra-hot terrestrial planets
+which could have transient or tenuous silicate vapor atmospheres (e.g., Zieba et al. 2022; Zilinskas et al. 2022;
+Piette et al. 2023; Falco et al. 2024; Hu et al. 2024).
+If nightsides of these objects are cool enough, silicate
+clouds, potentially including silica if the chemistry of
+the outgassed atmosphere is favorable, could also form
+on these objects. If the atmosphere is escaping, the silicate atmosphere will also condense into dusty outflows
+(Booth et al. 2023; Campos Estrada et al. 2024). Moreover, if the atmosphere is tenuous enough, the nightsides
+of these planets could even experience atmospheric collapse, where a thin veneer of silicate “ice” lies on the
+surface, which could be detectable by albedo (Mansfield
+et al. 2019) or phase curve measurements (Kreidberg
+et al. 2019). Observations and models accounting for
+the silica polymorph likely to be stable in each regime
+could provide a tracer of the thermal history of the planetary surface and atmosphere, in addition to offering insight on the conditions of material outgassed from the
+interior.
+6.8. Mineral Cloud Polymorphs Beyond Silica
+Since many substellar atmospheric clouds are made of
+mineral species, the stable polymorph of each mineral
+at the relevant temperature-pressure condition must be
+considered. An extensive discussion of all potential polymorph clouds is beyond the scope of this work, but we
+briefly mention a few potentially important cloud species
+here. The species discussed below are expected to be the
+most dominant cloud masses for a variety of substellar
+temperatures based on their nucleation efficiencies (Gao
+et al. 2020).
+The magnesium silicates, MgSiO3 and Mg2 SiO4 , are
+known as their enstatite and forsterite crystalline poly-
+
+16
+
+Moran, Marley, & Crossley
+
+morphs at Earth surface conditions, in addition to having been identified in a multitude of different physical
+environments, including circumstellar shells surrounding
+evolved and young stars, comets, protoplanetary disks,
+and meteorites (e.g., Hanner et al. 1994; Jang et al.
+2024). For forsterite, known polymorphs are limited to
+high pressure (GPa, i.e., 104 bar) conditions (Presnall
+1995; Miyahara et al. 2021) not relevant to cloud formation. However for enstatite, the phases clinoenstatite,
+orthoenstatite, and protoenstatite are all stable at various high temperature (>800 – 1200 K)/low pressure
+conditions (Hurlbut & Klein 1977; Presnall 1995). Their
+exact stability regions are controversial to the point of
+the Earth surface ambient phase not being fully settled
+(Choudhury & Chaplot 2000), as some of these polymorphs are very challenging to synthesize and stabilize
+in the laboratory (Ohi et al. 2022). Protoenstatite has
+successfully been made experimentally and seems to be
+stable once formed, but infrared spectroscopy of all the
+enstatite crystalline phases remains incomplete (Roskosz
+et al. 2011; Matsuno et al. 2012). These polymorphs do
+exhibit significant peak shifts in Raman spectroscopy
+(Roskosz et al. 2011; Kanzaki & Xue 2017), so could
+very well have similar peak shifts in infrared spectra if
+measured.
+ZnS requires condensation nuclei to form efficiently
+(Gao & Benneke 2018). Assuming it does form, ZnS has
+two polymorphs, sphalerite (cubic) and wurtzite (hexagonal). These two crystal forms have slightly differing
+band gap energies and thus differing UV-Vis aborption
+peaks (Kole & Kumbhakar 2012). Wurtzite is the stable
+form above 1300 K, which is very near the condensation
+temperature at 10s to 100s of mbar atmospheric pressures at elevated (≳ 50× solar) atmospheric metallicity
+(Morley et al. 2012). Sphalerite may be the more common observed form given the temperatures where ZnS is
+expected to be one of the uppermost cloud layers, however (Morley et al. 2015; Gao & Benneke 2018). Substellar literature uses only the sphalerite form for optical
+properties of ZnS clouds (Morley et al. 2012; Wakeford
+& Sing 2015; Kitzmann & Heng 2018; Gao & Benneke
+2018; Batalha et al. 2020; Mollière et al. 2019; Lee et al.
+2022). The infrared absorption of ZnS is significantly
+weaker than other cloud species, however, making it
+likely difficult to observe with JWST/MIRI (Wakeford
+& Sing 2015). Nevertheless, given the UV-Vis differences (McCloy et al. 2009; Kole & Kumbhakar 2012),
+further study of ZnS polymorphs could be of interest
+for Hubble WFC3/UVIS and STIS studies, or eventual
+Habitable Worlds Observatory studies.
+While TiO2 particles may be largely hidden under
+an Al2 O3 cloud layer (Gao et al. 2020), the most sta-
+
+ble TiO2 polymorph across all temperatures is rutile
+(Hanaor et al. 2012). Kitzmann & Heng (2018)’s compilation of optical properties, which is also sourced by
+petitRADTRANS (Mollière et al. 2019), instead reports
+values for anatase from Zeidler et al. (2011). Zeidler
+and coauthors do also report values for rutile, which is
+sometimes used in other substellar atmospheric codes,
+such as gCMCRT (Lee et al. 2021, 2022). Anatase, while
+potentially more relevant for circumstellar dust regimes,
+readily transforms to rutile above 1200 K (Zeidler et al.
+2011), where TiO2 clouds are expected in substellar atmospheres (e.g., Helling et al. 2006; Lee et al. 2016; Gao
+et al. 2020).
+For alumina itself, a number of metastable transition
+crystalline phases exist that exhibit variance in their infrared spectral features (Gangwar et al. 2015). However,
+corundum (α-Al2 O3 ) is the only stable polymorph, regardless of temperature (Levin & Brandon 1998), and
+should therefore be the dominant form of Al2 O3 cloud
+particles in warm substellar atmospheres. Substellar
+atmospheric works frequently use amorphous alumina,
+(Kitzmann & Heng 2018; Lee et al. 2022), though crystalline forms are also used (Wakeford & Sing 2015;
+Mollière et al. 2019). We note that Zeidler et al. (2013)
+reports temperature-dependent corundum refractive indices which we encourage for future studies regarding
+alumina clouds.
+6.9. Polymorph Cloud Features in JWST MIRI/MRS
+In addition to the primary Si–O stretching band
+around 8 to 10 µm, silica polymorphs have additional
+absorption bands near 18 to 24 µm, as visible in Figure
+2. This longer wavelength feature arises from Si–O–Si
+bending modes. Like the ∼10 µm stretching feature, the
+exact wavelength of the bending mode absorption peak
+differs between each polymorph due to the differing bond
+energies unique to each crystal structure. These features
+may thus offer an additional diagnostic by which to determine the identity of cloud particles.
+However, JWST’s MIRI Medium Resolution Spectrometer (MRS) has not yet been proven out or approved for widespread transiting exoplanet studies.
+Moreover, MIRI/MRS Channel 4, covering 17.7 to 28
+µm, has markedly lower resolution and throughput compared to the shorter wavelength channels (Wells et al.
+2015; Argyriou et al. 2023; Labiano et al. 2021). Observations of brown dwarfs and directly imaged planets
+have borne out this precipitous drop in information content, with the drop in precision, resolution, and flux at
+these extended wavelengths resulting in studies treating
+MIRI/MRS Channel 4 spectra as a photometric point
+(e.g., Miles et al. 2023). Therefore, it is unlikely that
+
+Substellar Silica Cloud Polymorphs
+JWST observations will be able to make use of the 18
+to 24 µm bending mode of silica to distinguish between
+the various possible polymorphs that could make up
+warm substellar clouds. Future facilities should consider this possibility in their instrument design to further constrain the physics of cloud formation in exotic
+atmospheres.
+
+7. SUMMARY AND CONCLUSIONS
+
+In this work, we have reintroduced the idea of polymorphs – that is, specific crystalline arrangements of
+minerals based on thermodynamic stability – into the
+exoplanetary and substellar literature. Polymorphs have
+long been considered by both Earth and planetary geologists, as well as by protoplanetary astrophysics (e.g.,
+Fabian et al. 2000; Koike et al. 2013).
+Here, we focused on silica polymorphs in particular. We gathered what sparse laboratory data exist to
+compile and calculate optical properties for four silica
+polymorphs – quartz, amorphous silica, tridymite, and
+cristobalite – that should be stable at the elevated temperatures and low pressures of substellar upper atmospheres. We performed case studies for an exoplanet,
+WASP-17 b, and an L dwarf to demonstrate the observable effects of accounting for silica polymorph optical properties. We found that the cloud opacities do
+in fact diverge for both transmission and emission spectra when silica polymorphs are considered individually.
+We note that tridymite’s optical properties are particularly uncertain, which drives both the goodness-of-fit
+and differentiability of this polymorph in particular.
+We then proposed several lines of inquiry for followup studies of both silica and other mineral cloud polymorphs. These include more sophisticated modeling like
+the inclusion of non-Mie theory for cloud particles, investigation of the diversity of microphysical processes
+between mineral phases, exploration of cloud dynamics
+through both 2-dimensional models and GCMs, more
+complex cloud compositions, and applications for high
+temperature worlds across the mass range.
+
+17
+
+Our major conclusion is that mineral cloud polymorphs will act as “witness plates,” or diagnostic tracers of thermal conditions throughout the atmosphere.
+Given the complexity of atmospheric dynamics, daynight temperature contrasts, cloud nucleation, and thermal structure, we expect that combinations of polymorphs are quite likely.
+In summary, we have shown that the spectral effects
+of silica polymorphs are readily distinguishable within
+the resolution and wavelengths of JWST/MIRI. However, we urgently require laboratory measurements of
+these materials at sufficient resolution, wavelength coverage, and temperature/pressure conditions to be truly
+relevant and applicable for JWST studies of substellar
+atmospheres. Once equipped with adequate laboratory
+datasets, we recommend that modelers of these atmospheres no longer neglect mineral polymorphs.
+The authors thank N.E. Batalha for sharing the bestfit model for WASP-17 b, C. Koike for sharing the
+cristobalite absorption data, and H.R. Wakeford and
+M.J. Radke for helpful discussions. S.E. Moran thanks
+B.W. Patterson for painstakingly manually extracting
+the tridymite transmission spectrum from the 1958 figure, nonsensical axis scale and all. Portions of this work
+were performed in support of observations made with
+NASA/ESA/CSA’s JWST, which is operated by the Association of Universities for Research in Astronomy, Inc.,
+under NASA contract NAS 5-03127 for JWST. This
+work was performed in part in support of observations
+associated with program #2288.
+
+Software: Astropy (Astropy Collaboration et al.
+2013, 2018), IPython (Pérez & Granger 2007), Matplotlib (Hunter 2007), matplotlib-label-lines (Cadiou et al., 2022; https://zenodo.org/record/7428071),
+NumPy (van der Walt et al. 2011; Harris et al.
+2020), PICASO (Batalha et al. 2019; Mukherjee et al. 2023), pyElli (Müller and Dobener;
+https://github.com/PyEllips/pyElli),
+pysynphot
+(STScI Development Team 2013), PyMieScatt (Sumlin et al. 2018), Sonora (Marley et al. 2021), Virga
+(Batalha et al. 2020; Rooney et al. 2022)
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, ApJ, 556, 872,
+doi: 10.1086/321540
+Adams, D., Gao, P., de Pater, I., & Morley, C. V. 2019,
+ApJ, 874, 61, doi: 10.3847/1538-4357/ab074c
+Alderson, L., Wakeford, H. R., MacDonald, R. J., et al.
+2022, MNRAS, 512, 4185, doi: 10.1093/mnras/stac661
+
+Anderson, D. R., Smith, A. M. S., Lanotte, A. A., et al.
+2011, MNRAS, 416, 2108,
+doi: 10.1111/j.1365-2966.2011.19182.x
+Argyriou, I., Glasse, A., Law, D. R., et al. 2023, A&A, 675,
+A111, doi: 10.1051/0004-6361/202346489
+
+18
+
+Moran, Marley, & Crossley
+
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Batalha, N., Rooney, C. M., & Mukherjee, S. 2020, Virga:
+Initial Release, v0.0, Zenodo,
+doi: 10.5281/zenodo.3759888
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+J. J. 2019, ApJ, 878, 70, doi: 10.3847/1538-4357/ab1b51
+Biller, B. A., Vos, J. M., Zhou, Y., et al. 2024, MNRAS,
+532, 2207, doi: 10.1093/mnras/stae1602
+Booth, R. A., Owen, J. E., & Schulik, M. 2023, MNRAS,
+518, 1761, doi: 10.1093/mnras/stac3121
+Brock, L., Barman, T., Konopacky, Q. M., & Stone, J. M.
+2021, ApJ, 914, 124, doi: 10.3847/1538-4357/abfc46
+Burningham, B., Faherty, J. K., Gonzales, E. C., et al.
+2021, MNRAS, 506, 1944, doi: 10.1093/mnras/stab1361
+Burrows, A., & Sharp, C. M. 1999, ApJ, 512, 843,
+doi: 10.1086/306811
+Calamari, E., Faherty, J. K., Visscher, C., et al. 2024, ApJ,
+963, 67, doi: 10.3847/1538-4357/ad1f6d
+Campos Estrada, B., Owen, J. E., Jankovic, M. R., Wilson,
+A., & Helling, C. 2024, MNRAS, 528, 1249,
+doi: 10.1093/mnras/stae095
+Cellai, D., Carpenter, M. A., Kirkpatrick, R. J., Salje,
+E. K. H., & Zhang, M. 1995, Physics and Chemistry of
+Minerals, 22, 50, doi: 10.1007/BF00202680
+Chen, J., Zhang, Z., Guo, Y., & Robertson, J. 2023, Journal
+of Applied Physics, 133, 044101, doi: 10.1063/5.0134576
+Choudhury, N., & Chaplot, S. L. 2000, Solid State
+Communications, 114, 127,
+doi: 10.1016/S0038-1098(00)00027-2
+Cushing, M. C., Roellig, T. L., Marley, M. S., et al. 2006,
+ApJ, 648, 614, doi: 10.1086/505637
+Dapiaggi, M., Pagliari, L., Pavese, A., et al. 2015, Journal
+of the European Ceramic Society, 35, 4547,
+doi: https://doi.org/10.1016/j.jeurceramsoc.2015.08.015
+Deming, D., Fu, G., Bouwman, J., et al. 2024, arXiv
+e-prints, arXiv:2407.15937,
+doi: 10.48550/arXiv.2407.15937
+Dominik, C., Min, M., & Tazaki, R. 2021, OpTool:
+Command-line driven tool for creating complex dust
+opacities, Astrophysics Source Code Library, record
+ascl:2104.010. http://ascl.net/2104.010
+Duffy, T., Madhusudhan, N., & Lee, K. 2015, Treatise on
+Geophysics, 2
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51,
+doi: 10.1038/s41586-023-06849-0
+
+Etchepare, J., Merian, M., & Kaplan, P. 1978, The Journal
+of Chemical Physics, 68, 1531, doi: 10.1063/1.435922
+Fabian, D., Jäger, C., Henning, T., Dorschner, J., &
+Mutschke, H. 2000, A&A, 364, 282
+Falco, A., Tremblin, P., Charnoz, S., Ridgway, R. J., &
+Lagage, P.-O. 2024, A&A, 683, A194,
+doi: 10.1051/0004-6361/202347650
+Fegley, Bruce, J., & Lodders, K. 1996, ApJL, 472, L37,
+doi: 10.1086/310356
+Fortney, J. J. 2005, MNRAS, 364, 649,
+doi: 10.1111/j.1365-2966.2005.09587.x
+Freedman, R. S., Marley, M. S., & Lodders, K. 2008, ApJS,
+174, 504, doi: 10.1086/521793
+Gangwar, J., Gupta, B. K., Tripathi, S. K., & Srivastava,
+A. K. 2015, Nanoscale, 7, 13313, doi: 10.1039/c5nr02369f
+Gao, P., & Benneke, B. 2018, ApJ, 863, 165,
+doi: 10.3847/1538-4357/aad461
+Gao, P., & Powell, D. 2021, ApJL, 918, L7,
+doi: 10.3847/2041-8213/ac139f
+Gao, P., Thorngren, D. P., Lee, E. K. H., et al. 2020, Nature
+Astronomy, 4, 951, doi: 10.1038/s41550-020-1114-3
+Grant, D., Lewis, N. K., Wakeford, H. R., et al. 2023,
+ApJL, 956, L32, doi: 10.3847/2041-8213/acfc3b
+Guinel, M. J. F., & Grant Norton, M. 2006, Journal of
+Materials Research, 21, 2550, doi: 10.1557/jmr.2006.0317
+Hammond, M., Bell, T. J., Challener, R. C., et al. 2024,
+arXiv e-prints, arXiv:2404.16488,
+doi: 10.48550/arXiv.2404.16488
+Hanaor, D. A. H., Assadi, M. H. N., Li, S., Yu, A., &
+Sorrell, C. C. 2012, Computational Mechanics, 50, 185,
+doi: 10.1007/s00466-012-0728-4
+Hanner, M. S., Lynch, D. K., & Russell, R. W. 1994, ApJ,
+425, 274, doi: 10.1086/173984
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Heaney, P., Prewitt, C., Gibbs, G., of America, G. S., &
+of America, M. S. 1994, Silica: Physical Behavior,
+Geochemistry and Materials Applications, Reviews in
+Mineralogy & Geochemistry (Mineralogical Society of
+America).
+https://books.google.com/books?id=eXT4vQAACAAJ
+Helling, C., Thi, W. F., Woitke, P., & Fridlund, M. 2006,
+A&A, 451, L9, doi: 10.1051/0004-6361:20064944
+Helling, C., & Woitke, P. 2006, A&A, 455, 325,
+doi: 10.1051/0004-6361:20054598
+Henning, T., & Mutschke, H. 1997, A&A, 327, 743
+Hill, V., & Roy, R. 1958, Journal of the American Ceramic
+Society, 41, 532
+Howie, R. A. 1995, Mineralogical Magazine, 59, 771–771,
+doi: 10.1180/minmag.1995.059.397.22
+
+Substellar Silica Cloud Polymorphs
+Hu, R., Bello-Arufe, A., Zhang, M., et al. 2024, arXiv
+e-prints, arXiv:2405.04744,
+doi: 10.48550/arXiv.2405.04744
+
+19
+
+Libbrecht, K. 2005, Rep. Prog. Phys., 68,
+doi: 10.1088/0034-4885/68/4/R03
+
+Hunter, J. D. 2007, Computing in Science Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+
+Lippincott, E. R., Van Valkenburg, A., Weir, C. E.,
+Bunting, E. N., et al. 1958, Journal of Research of the
+National Bureau of Standards, 61, 61
+
+Hurlbut, C. S., & Klein, C. 1977, Manual of mineralogy
+(after James D. Dana) (Wiley)
+
+Lodge, M. G., Wakeford, H. R., & Leinhardt, Z. M. 2024,
+MNRAS, 527, 11113, doi: 10.1093/mnras/stad3743
+
+Jäger, C., Dorschner, J., Mutschke, H., Posch, T., &
+Henning, T. 2003, A&A, 408, 193,
+doi: 10.1051/0004-6361:20030916
+
+Looper, D. L., Kirkpatrick, J. D., Cutri, R. M., et al. 2008,
+ApJ, 686, 528, doi: 10.1086/591025
+
+Jang, H., Waters, L. B. F. M., Kamp, I., & Dullemond,
+C. P. 2024, arXiv e-prints, arXiv:2405.00375,
+doi: 10.48550/arXiv.2405.00375
+
+Luna, J. L., & Morley, C. V. 2021, ApJ, 920, 146,
+doi: 10.3847/1538-4357/ac1865
+Lunine, J. I., Hubbard, W. B., & Marley, M. S. 1986, ApJ,
+310, 238, doi: 10.1086/164678
+
+Kanzaki, M., & Xue, X. 2017, Journal of Mineralogical and
+Petrological Sciences, 112, 359, doi: 10.2465/jmps.170616
+
+Mansfield, M., Kite, E. S., Hu, R., et al. 2019, ApJ, 886,
+141, doi: 10.3847/1538-4357/ab4c90
+
+Kass, R. E., & Raftery, A. E. 1995, Journal of the
+American Statistical Association, 90, 773,
+doi: 10.1080/01621459.1995.10476572
+
+Marley, M. S., Seager, S., Saumon, D., et al. 2002, ApJ,
+568, 335, doi: 10.1086/338800
+
+Kendrew, S., Scheithauer, S., Bouchet, P., et al. 2015,
+Publications of the Astronomical Society of the Pacific,
+127, 623, doi: 10.1086/682255
+Kitzmann, D., & Heng, K. 2018, MNRAS, 475, 94,
+doi: 10.1093/mnras/stx3141
+Koike, C., Noguchi, R., Chihara, H., et al. 2013, ApJ, 778,
+60, doi: 10.1088/0004-637X/778/1/60
+Kole, A. K., & Kumbhakar, P. 2012, Results in Physics, 2,
+150, doi: https://doi.org/10.1016/j.rinp.2012.09.010
+Komacek, T. D., Showman, A. P., & Parmentier, V. 2019,
+ApJ, 881, 152, doi: 10.3847/1538-4357/ab338b
+Kreidberg, L., Line, M. R., Thorngren, D., Morley, C. V.,
+& Stevenson, K. B. 2018, ApJL, 858, L6,
+doi: 10.3847/2041-8213/aabfce
+Kreidberg, L., Koll, D. D. B., Morley, C., et al. 2019,
+Nature, 573, 87, doi: 10.1038/s41586-019-1497-4
+Labiano, A., Argyriou, I., Álvarez-Márquez, J., et al. 2021,
+A&A, 656, A57, doi: 10.1051/0004-6361/202140614
+Lee, E., Dobbs-Dixon, I., Helling, C., Bognar, K., &
+Woitke, P. 2016, A&A, 594, A48,
+doi: 10.1051/0004-6361/201628606
+Lee, E. K. H., Wardenier, J. P., Prinoth, B., et al. 2021,
+gCMCRT: 3D Monte Carlo Radiative Transfer for
+exoplanet atmospheres using GPUs, Astrophysics Source
+Code Library, record ascl:2111.015
+—. 2022, ApJ, 929, 180, doi: 10.3847/1538-4357/ac61d6
+Levin, I., & Brandon, D. 1998, Journal of the American
+Ceramic Society, 81, 1995,
+doi: https://doi.org/10.1111/j.1151-2916.1998.tb02581.x
+Lewis, N. T., & Hammond, M. 2022, ApJ, 941, 171,
+doi: 10.3847/1538-4357/ac8fed
+
+Marley, M. S., Saumon, D., Visscher, C., et al. 2021, ApJ,
+920, 85, doi: 10.3847/1538-4357/ac141d
+Matsuno, J., Tsuchiyama, A., Koike, C., et al. 2012, ApJ,
+753, 141, doi: 10.1088/0004-637X/753/2/141
+McCloy, J. S., Korenstein, R., & Zelinski, B. J. J. 2009,
+Journal of the American Ceramic Society, 92, 1725.
+https://api.semanticscholar.org/CorpusID:97065019
+Meneses, D. D. S., Eckes, M., del Campo, L., & Echegut, P.
+2014, Journal of Physics: Condensed Matter, 26, 255402,
+doi: 10.1088/0953-8984/26/25/255402
+Michalski, J. R., Kraft, M. D., Diedrich, T., Sharp, T. G.,
+& Christensen, P. R. 2003, Geophys. Res. Lett., 30, 2008,
+doi: 10.1029/2003GL018354
+Miles, B. E., Biller, B. A., Patapis, P., et al. 2023, ApJL,
+946, L6, doi: 10.3847/2041-8213/acb04a
+Min, M. 2015, in European Physical Journal Web of
+Conferences, Vol. 102, European Physical Journal Web of
+Conferences, 00005, doi: 10.1051/epjconf/201510200005
+Min, M., Dominik, C., Hovenier, J. W., de Koter, A., &
+Waters, L. B. F. M. 2006, A&A, 445, 1005,
+doi: 10.1051/0004-6361:20053212
+Miyahara, M., Tomioka, N., & Bindi, L. 2021, Progress in
+Earth and Planetary Science, 8, 59,
+doi: 10.1186/s40645-021-00451-6
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2012,
+ApJ, 756, 172, doi: 10.1088/0004-637X/756/2/172
+—. 2015, ApJ, 815, 110, doi: 10.1088/0004-637X/815/2/110
+Morris, R. V., Vaniman, D. T., Blake, D. F., et al. 2016,
+Proceedings of the National Academy of Science, 113,
+7071, doi: 10.1073/pnas.1607098113
+
+20
+
+Moran, Marley, & Crossley
+
+Mosesman, M. A., & Pitzer, K. S. 1941, Journal of the
+American Chemical Society, 63, 2348
+Mukherjee, S., Batalha, N. E., Fortney, J. J., & Marley,
+M. S. 2023, ApJ, 942, 71, doi: 10.3847/1538-4357/ac9f48
+Ohi, S., Osako, T., & Miyake, A. 2022, The Canadian
+Mineralogist, 60, 405, doi: 10.3749/canmin.2100010
+Ohno, K., Okuzumi, S., & Tazaki, R. 2020, ApJ, 891, 131,
+doi: 10.3847/1538-4357/ab44bd
+Payré, V., Siebach, K. L., Thorpe, M. T., Antoshechkina,
+P., & Rampe, E. B. 2022, Earth and Planetary Science
+Letters, 594, 117694, doi: 10.1016/j.epsl.2022.117694
+Pérez, F., & Granger, B. E. 2007, Computing in Science
+and Engineering, 9, 21, doi: 10.1109/MCSE.2007.53
+Philipp, H. 1985, in Handbook of optical constants of
+solids, ed. E. D. Palik, Vol. 1 (Academic Press), 719–765
+Piette, A. A. A., Gao, P., Brugman, K., et al. 2023, ApJ,
+954, 29, doi: 10.3847/1538-4357/acdef2
+Plendl, J., Mansur, L., Hadni, A., et al. 1967, Journal of
+Physics and Chemistry of Solids, 28, 1589,
+doi: https://doi.org/10.1016/0022-3697(67)90290-9
+Potapov, A., & Bouwman, J. 2022, Frontiers in Astronomy
+and Space Sciences, 9, 912302,
+doi: 10.3389/fspas.2022.912302
+Powell, D., & Zhang, X. 2024, Two-Dimensional Models of
+Microphysical Clouds on Hot Jupiters I: Cloud
+Properties. https://arxiv.org/abs/2404.08759
+Presnall, D. C. 1995, Phase Diagrams of Earth-Forming
+Minerals (American Geophysical Union (AGU)),
+248–268, doi: https://doi.org/10.1029/RF002p0248
+Richardson, L. J., Deming, D., Horning, K., Seager, S., &
+Harrington, J. 2007, Nature, 445, 892,
+doi: 10.1038/nature05636
+Ringdalen, E. 2015, JOM - Journal of the Minerals, Metals
+and Materials Society, 67, 484,
+doi: 10.1007/s11837-014-1149-y
+Roellig, T. L., Van Cleve, J. E., Sloan, G. C., et al. 2004,
+ApJS, 154, 418, doi: 10.1086/421978
+Roman, M. T., Kempton, E. M. R., Rauscher, E., et al.
+2021, ApJ, 908, 101, doi: 10.3847/1538-4357/abd549
+Rooney, C. M., Batalha, N. E., Gao, P., & Marley, M. S.
+2022, ApJ, 925, 33, doi: 10.3847/1538-4357/ac307a
+Roskosz, M., Gillot, J., Capet, F., Roussel, P., & Leroux,
+H. 2011, A&A, 529, A111,
+doi: 10.1051/0004-6361/201016244
+Samra, D., Helling, C., & Birnstiel, T. 2022, A&A, 663,
+A47, doi: 10.1051/0004-6361/202142651
+Samra, D., Helling, C., & Min, M. 2020, A&A, 639, A107,
+doi: 10.1051/0004-6361/202037553
+Seager, S., Whitney, B. A., & Sasselov, D. D. 2000, ApJ,
+540, 504, doi: 10.1086/309292
+
+Sharp, C. M., & Huebner, W. F. 1990, ApJS, 72, 417,
+doi: 10.1086/191422
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, doi: 10.1038/s41586-024-07395-z
+Sitarz, M., Handke, M., & Mozgawa, W. 2000,
+Spectrochimica Acta Part A: Molecular and
+Biomolecular Spectroscopy, 56, 1819,
+doi: https://doi.org/10.1016/S1386-1425(00)00241-9
+Southworth, J., Hinse, T. C., Dominik, M., et al. 2012,
+MNRAS, 426, 1338,
+doi: 10.1111/j.1365-2966.2012.21781.x
+Spake, J. J., Sing, D. K., Evans, T. M., et al. 2018, Nature,
+557, 68, doi: 10.1038/s41586-018-0067-5
+Steinrueck, M. E., Koskinen, T., Lavvas, P., et al. 2023,
+ApJ, 951, 117, doi: 10.3847/1538-4357/acd4bb
+Stephens, D. C., Leggett, S. K., Cushing, M. C., et al. 2009,
+ApJ, 702, 154, doi: 10.1088/0004-637X/702/1/154
+STScI Development Team. 2013, pysynphot: Synthetic
+photometry software package, Astrophysics Source Code
+Library, record ascl:1303.023. http://ascl.net/1303.023
+Suárez, G., & Metchev, S. 2022, MNRAS, 513, 5701,
+doi: 10.1093/mnras/stac1205
+—. 2023, MNRAS, 523, 4739, doi: 10.1093/mnras/stad1711
+Suárez, G., Vos, J. M., Metchev, S., Faherty, J. K., & Cruz,
+K. 2023, ApJL, 954, L6, doi: 10.3847/2041-8213/acec4b
+Sumlin, B. J., Heinson, W. R., & Chakrabarty, R. K. 2018,
+JQSRT, 205, 127, doi: 10.1016/j.jqsrt.2017.10.012
+Swamy, V., Saxena, S. K., Sundman, B., & Zhang, J. 1994,
+J. Geophys. Res., 99, 11,787, doi: 10.1029/93JB02968
+Takada, A. 2018, Journal of Non Crystalline Solids, 499,
+309, doi: 10.1016/j.jnoncrysol.2018.07.037
+Tarter, J. C. 1986, in Astrophysics of Brown Dwarfs, ed.
+M. C. Kafatos, R. S. Harrington, & S. P. Maran, 121–138
+Toppani, A., Libourel, G., Robert, F., & Ghanbaja, J.
+2006, GeoCoA, 70, 5035, doi: 10.1016/j.gca.2006.05.020
+Tsuji, T., Ohnaka, K., Aoki, W., & Nakajima, T. 1996,
+A&A, 308, L29
+Vahidinia, S., Moran, S. E., Marley, M. S., & Cuzzi, J. N.
+2024, PASP
+van der Walt, S., Colbert, S. C., & Varoquaux, G. 2011,
+Computing in Science Engineering, 13, 22,
+doi: 10.1109/MCSE.2011.37
+Visscher, C., Lodders, K., & Fegley, Bruce, J. 2010, ApJ,
+716, 1060, doi: 10.1088/0004-637X/716/2/1060
+Wakeford, H. R., & Sing, D. K. 2015, A&A, 573, A122,
+doi: 10.1051/0004-6361/201424207
+Wakeford, H. R., Visscher, C., Lewis, N. K., et al. 2017,
+MNRAS, 464, 4247, doi: 10.1093/mnras/stw2639
+
+Substellar Silica Cloud Polymorphs
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, Nature,
+doi: 10.1038/s41586-024-07514-w
+Wells, M., Pel, J.-W., Glasse, A., et al. 2015, Publications
+of the Astronomical Society of the Pacific, 127, 646,
+doi: 10.1086/682281
+Yen, A. S., Morris, R. V., Ming, D. W., et al. 2021, Journal
+of Geophysical Research: Planets, 126, e2020JE006569,
+doi: https://doi.org/10.1029/2020JE006569
+Zeidler, S., Posch, T., & Mutschke, H. 2013, A&A, 553,
+A81, doi: 10.1051/0004-6361/201220459
+
+21
+
+Zeidler, S., Posch, T., Mutschke, H., Richter, H., &
+Wehrhan, O. 2011, A&A, 526, A68,
+doi: 10.1051/0004-6361/201015219
+Zieba, S., Zilinskas, M., Kreidberg, L., et al. 2022, A&A,
+664, A79, doi: 10.1051/0004-6361/202142912
+Zilinskas, M., van Buchem, C. P. A., Miguel, Y., et al. 2022,
+A&A, 661, A126, doi: 10.1051/0004-6361/202142984
+
+22
+
+Moran, Marley, & Crossley
+APPENDIX
+
+A. STATISTICAL FITS OF POLYMORPH MODELS TO WASP-17 B DATA
+Model
+
+χ2
+
+χ2 /n
+
+BIC
+
+∆BIC
+
+Mie coefficients, BIC k = 1, n = 95, dof = 94
+quartz
+amorphous silica
+tridymite
+cristobalite
+
+126.3
+126.0
+131.0
+125.7
+
+1.330
+1.327
+1.379**
+1.323
+
+130.9
+130.6
+135.6
+130.3
+
+0.6
+0.3
+5.3
+–
+
+Mie coefficients and density, BIC k = 2, n = 95, dof = 93
+quartz
+amorphous silica
+tridymite
+cristobalite
+
+126.3
+125.4
+131.9
+125.2
+
+1.330
+1.320
+1.389
+1.318
+
+135.4
+134.5
+141.0
+134.3
+
+5.1
+4.2
+10.1
+4.0
+
+Supplemental Parameter Space Fits
+fsed variations, BIC k = 1, n = 95, dof = 94
+quartz only, fsed = 3
+177.8
+quartz only, fsed = 0.3
+525.0
+quartz, fsed = 3
+118.1
+
+1.872
+5.526
+1.243
+
+182.4
+529.6
+122.6
+
+59.8
+407.0
+–
+
+amorphous only, fsed = 3
+amorphous only, fsed = 0.3
+amorphous, fsed = 3
+
+178.3
+528.9
+118.7
+
+1.877
+5.567
+1.249
+
+182.9
+533.5
+123.3
+
+60.3
+410.9
+0.7
+
+tridymite only, fsed = 3
+tridymite only, fsed = 0.3
+tridymite, fsed = 3
+
+198.0
+546.1
+126.3
+
+2.084
+5.748
+1.329
+
+202.6
+550.7
+130.9
+
+80.0
+428.1
+8.3
+
+cristobalite only, fsed = 3
+cristobalite only, fsed = 0.3
+cristobalite, fsed = 3
+
+187.7
+529.8
+120.1
+
+1.976
+5.577
+1.264
+
+192.3
+534.4
+124.7
+
+69.7
+411.8
+2.1
+
+Table 2. The results of our goodness-of-fit testing of our silica cloud polymorph forward models compared to the combined
+Hubble, Spitzer, and JWST data presented in Grant et al. (2023). Except where denoted “only”, all models contain an additional
+deep pressure Al2 O3 cloud deck. **We stress that these values should be used for demonstration only, as the optical properties
+used involve heavy extrapolations. For example, this poorer tridymite fit results from the most extrapolated wavelength region;
+the fit improves to 1.317 (χ2 /n; χ2 = 125.2, BIC = 129.7) if 7.3 – 8.1 µm is excluded.
+
+23
+
+Substellar Silica Cloud Polymorphs
+Model
+
+χ2
+
+χ2 /n
+
+BIC
+
+∆BIC
+
+Mie coefficients, BIC k = 1, n = 28, dof = 27
+quartz
+amorphous silica
+tridymite
+cristobalite
+
+28.6
+30.5
+42.1
+31.5
+
+1.02
+1.09
+1.50**
+1.13
+
+31.9
+33.8
+45.4
+34.9
+
+–
+1.9
+13.5
+3.0
+
+Mie coefficients and density, BIC k = 2, n = 28, dof = 26
+quartz
+amorphous silica
+tridymite
+cristobalite
+
+28.6
+32.1
+45.9
+33.2
+
+1.02
+1.14
+1.64
+1.19
+
+35.3
+38.7
+52.5
+39.9
+
+3.4
+6.8
+20.6
+8.0
+
+Table 3. The results of our goodness-of-fit testing of our silica cloud polymorph forward models compared to only the
+JWST/MIRI LRS data presented in Grant et al. (2023). All models contain an additional deep pressure Al2 O3 cloud deck.
+We do not include the additional fsed parameter space fits from Table 2, as these are driven entirely by the optical slope and
+thus the MIRI data alone is not constraining, as detailed in Grant et al. (2023). **We stress that these values should be used
+for demonstration only, as the optical properties used involve heavy extrapolations. For example, the poorer tridymite fit results
+from the most extrapolated wavelength region; the fit improves to 1.39 (χ2 /n; χ2 = 39.0) if 7.3 – 8.1 µm is excluded.
+
+B. OPTICAL PROPERTY CHOICES FOR TRIDYMITE
+
+24
+
+Moran, Marley, & Crossley
+
+Figure 5. Additional polymorph models for WASP-17 b. We show here that the choice of whether to use the optical properties
+derived from Lippincott et al. (1958) or Sitarz et al. (2000) impacts the observed SiO2 feature. All models use the best-fit
+values for the P-T profile, chemistry, and cloud parameters as in G23. The main text uses only the Sitarz et al. (2000) values,
+as these measurements were taken at elevated temperature. These differences highlight the need for careful, precise laboratoy
+measurements of this polymorph.
+C. EXTENDED MODEL RUNS FOR WASP-17 B
+
+Substellar Silica Cloud Polymorphs
+
+a)
+
+25
+
+b)
+
+c)
+
+d)
+
+Figure 6. a) Virga atmospheric models of WASP-17 b using tridymite Mie coefficients and differing sedimentation efficiencies
+(fsed ), with no alumina cloud layer. Dark blue lines show fsed =0.3, consistent with the best-fit Virga models of Grant et al.
+(2023); light blue shows fsed =3. b) Particle size distributions for the two different fsed values, where fsed =0.3 is dark blue and
+fsed =3 is light blue. c) The same as (a), but focused on Hubble wavelengths. d) The same as (a), but focused on JWST/MIRI
+LRS wavelengths. With different sedimentation efficiency, silica clouds alone can explain observations of WASP17 b in Virga models without the need for a lower Al2 O3 cloud deck.
+
+

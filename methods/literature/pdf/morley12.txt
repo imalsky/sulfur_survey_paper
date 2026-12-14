@@ -1,0 +1,2574 @@
+D RAFT VERSION J ULY 25, 2018
+Preprint typeset using LATEX style emulateapj v. 5/2/11
+
+NEGLECTED CLOUDS IN T AND Y DWARF ATMOSPHERES
+1
+
+C AROLINE V. M ORLEY , J ONATHAN J. F ORTNEY 1, 2 , M ARK S. M ARLEY 3 , C HANNON V ISSCHER 4 , D IDIER S AUMON 5 , S. K. L EGGETT 6
+
+arXiv:1206.4313v2 [astro-ph.SR] 2 Aug 2012
+
+Draft version July 25, 2018
+
+ABSTRACT
+As brown dwarfs cool, a variety of species condense in their atmospheres, forming clouds. Iron and silicate
+clouds shape the emergent spectra of L dwarfs, but these clouds dissipate at the L/T transition. A variety of
+other condensates are expected to form in cooler T dwarf atmospheres. These include Cr, MnS, Na2 S, ZnS, and
+KCl, but the opacity of these optically thinner clouds has not been included in previous atmosphere models.
+Here, we examine their effect on model T and Y dwarf atmospheres. The cloud structures and opacities are
+calculated using the Ackerman & Marley (2001) cloud model, which is coupled to an atmosphere model to
+produce atmospheric pressure-temperature profiles in radiative-convective equilibrium. We generate a suite of
+models between Teff = 400 and 1300 K, log g=4.0 and 5.5, and condensate sedimentation efficiencies from
+fsed =2 to 5. Model spectra are compared to two red T dwarfs, Ross 458C and UGPS 0722–05; models that
+include clouds are found to match observed spectra significantly better than cloudless models. The emergence
+of sulfide clouds in cool atmospheres, particularly Na2 S, may be a more natural explanation for the “cloudy”
+spectra of these objects, rather than the re-emergence of silicate clouds that wane at the L-to-T transition. We
+find that sulfide clouds provide a mechanism to match the near- and mid-infrared colors of observed T dwarfs.
+Our results indicate that including the opacity of condensates in T dwarf atmospheres is necessary to accurately
+determine the physical characteristics of many of the observed objects.
+Subject headings: brown dwarfs — stars: atmospheres
+1. INTRODUCTION
+
+Since the first brown dwarfs were discovered two decades
+ago (Becklin & Zuckerman 1988; Nakajima et al. 1995), hundreds more brown dwarfs have been discovered using wide
+field infrared surveys. These substellar objects, too low in
+mass to fuse hydrogen in their cores, range in mass from ∼ 13
+to 75 MJ and are classified by their spectra into L, T, and most
+recently Y dwarfs (Kirkpatrick 2005; Cushing et al. 2011).
+Without hydrogen fusion as an internal energy source, brown
+dwarfs never reach a main-sequence state of constant luminosity; instead, they cool over time and will transition through
+the brown dwarf spectral sequence as different molecules and
+condensates form in their atmospheres. To model their atmospheres accurately requires an understanding of both the
+chemistry and physics of the materials that will condense into
+clouds.
+1.1. Modeling L and T Dwarfs
+1.1.1. L dwarfs
+Grain or condensate formation has been predicted to play an
+important role in L dwarf atmospheres since before the first
+brown dwarfs were discovered (Lunine et al. 1986, 1989).
+Modern equilibrium thermochemical models predict that a
+variety of different condensates will form in L dwarf atmospheres (Fegley & Lodders 1994; Lodders 1999); by comparing models to observations, it is now well-established
+that a variety of refractory materials condense in L dwarfs
+(see, e.g. Tsuji et al. 1996; Allard et al. 2001; Marley et al.
+1 Department of Astronomy and Astrophysics, University of California,
+Santa Cruz, CA 95064, USA; cmorley@ucolick.org
+2 Alfred P. Sloan Research Fellow
+3 NASA Ames Research Center, Moffett Field, CA 94035, USA
+4 Southwest Research Institute, Boulder, CO 80302, USA
+5 Los Alamos National Laboratory, Los Alamos, NM 87545, USA
+6 Gemini Observatory, Northern Operations Center, Hilo, HI 96720,
+USA
+
+2002; Burrows et al. 2006; Cushing et al. 2008). The condensates that appear to dominate, based on the abundances
+of elements available to condense, are corundum (Al2 O3 ),
+iron (Fe), enstatite (MgSiO3 ), and forsterite (Mg2 SiO4 ),
+and these species form cloud layers, removing atoms found
+within the clouds from the lower pressure atmosphere above
+(Fegley & Lodders 1996; Lodders & Fegley 2002; Lodders
+2003; Lodders & Fegley 2006; Visscher et al. 2010). Within
+windows between major molecular absorption bands, there is
+little gas opacity so, in models without clouds, the emergent
+flux comes from hotter layers deep within the atmosphere.
+Cloud opacity tends to suppress the flux in the near-infrared
+within these windows; a thick cloud layer limits the depth
+from which the planet can radiate, removing some of the
+flux at these wavelengths, and forcing it to other wavelengths
+(Ackerman & Marley 2001).
+When the opacity of these clouds is included in radiativeconvective equilibrium models of brown dwarf atmospheres,
+the resulting model spectra match those of observed L
+dwarfs (Cushing et al. 2006, 2008; Saumon & Marley 2008;
+Stephens et al. 2009). Observations show that there is a range
+of colors for a given spectral type, which are believed to be
+associated with cloud variations or metallicity, but the details
+of this are not fully understood. Regardless, observed colors and spectra of L dwarfs cannot be well-matched without a
+significant cloud layer (Burrows et al. 2006).
+1.1.2. T Dwarfs
+As a brown dwarf continues to cool, it undergoes a significant transformation in its observed spectrum when it reaches
+an effective temperature of approximately 1400 K. Objects
+cooler than this transitional effective temperature begin to
+show methane absorption features in their near-infrared spectra and, when these features appear, are classified as T dwarfs
+(Burgasser et al. 2002; Kirkpatrick 2005). Within a small
+range of effective temperature, the iron and silicate clouds become dramatically less important. Marley et al. (2010) show
+
+Morley et al.
+
+1.1.3. History of Modeling T Dwarfs
+The first T dwarf discovered, Gl229B (Nakajima et al.
+1995; Oppenheimer et al. 1995), was modeled by
+Marley et al. (1996), Allard et al. (1996), Fegley & Lodders
+(1996), and Tsuji et al. (1996) using cloud-free models.
+These models assume that the condensate-forming materials
+have been removed from the gas phase, but do not contribute
+to the cloud opacity. Early T dwarfs are generally quite
+well-modeled using cloudless atmospheric models. However,
+recent observations of cooler T dwarfs suggest that T dwarfs
+of type T8 or later (Teff . 800 K) appear to be systematically
+redder in J − K and J − H colors than the cloudless models
+predict (see Figure 1).
+One of the challenges of modeling brown dwarf spectra is
+the uncertainties in the absorption bands of major gas species
+such as methane and ammonia, as well as absorption due to
+collisional processes. Recent work by Saumon et al. (2012)
+has modeled a range of brown dwarfs using improved line lists
+for ammonia from Yurchenko et al. (2011) and an improved
+treatment of the pressure-induced opacity of H2 collisions
+from Richard et al. (2012). This work improves the accuracy
+of model near-infrared spectra and reddens the J − K colors
+of the model spectra with effective temperatures between 500
+and 1500 K. The color shift is due to decreased opacity in K
+band from collision-induced absorption and, for Teff . 500 K
+model only, increased ammonia opacity in J band. However,
+these improvements do not change the colors enough to match
+the colors of the coolest T dwarfs.
+Clouds are a natural way to redden near-infrared spectra.
+Cloud opacity limits the emergent flux most prominently in
+J band, so it reddens the J − K and J − H colors of the models. Burgasser et al. (2010) suggest that the remnants of the
+iron and silicate clouds could redden these cool T dwarfs, but
+here we suggest instead that the formation of other condensates, which naturally arise from equilibrium chemistry calculations, may play an important role.
+1.1.4. Y Dwarfs
+The proposed spectral class Y encompasses brown dwarfs
+that have cooled below Teff ∼500 K; a handful of these cool
+objects have recently been discovered (Cushing et al. 2011;
+Kirkpatrick et al. 2012). At these temperatures, NH3 begins to
+play a more significant role in shaping the near-infrared spectra, and sodium and potassium wane in importance in the optical because they condense into clouds. Appreciable amounts
+of H2 O and NH3 will condense into clouds at Teff ∼350 K and
+∼200 K, respectively, and will further alter Y dwarf spectra.
+As we discover and characterize more of these cold objects,
+the study of clouds will be crucial to understand their spectral
+characteristics.
+1.2. Secondary Cloud Layers
+
+10 log g: 5.0
+Absolute H Magnitude
+
+that this transition could potentially be explained by the breaking up of these cloud layers into patchy clouds, but the details of the transition are still very much unknown. However,
+the recent discovery of highly photometrically variable early
+T dwarfs suggests that cloud patchiness may indeed play a
+role (Radigan et al. 2012; Artigau et al. 2009). Regardless, as
+the clouds dissipate, the atmospheric windows in the nearinfrared clear. Flux emerges from deeper, hotter atmospheric
+layers, and the brown dwarf becomes much bluer in J − K
+color (see Figure 1).
+
+2300 K
+1900 K
+
+12
+
+1300 K
+
+14
+16
+
+1500 K
+1100 K
+
+800 K
+
+18 600 K
+
+20
+−1.5 −1.0 −0.5 0.0
+
+0.5
+
+J−H
+
+1.5
+
+1.0
+
+10 log g: 5.0
+Absolute J Magnitude
+
+2
+
+12
+
+2300 K
+1900 K
+
+14
+
+1300 K 1500 K
+
+16
+18
+
+1100 K
+
+800 K
+600 K
+
+20
+−2
+
+−1
+
+0
+
+J−K
+
+1
+
+2
+
+3
+
+F IG . 1.— Color-magnitude diagrams of L and T dwarfs. Top: Observed
+brown dwarf J − H color is plotted against the absolute H magnitude for all
+known brown dwarfs with measured parallax. M dwarfs are plotted as black
+circles, L dwarfs as red circles, and T dwarfs as blue circles. Observational
+data are from Dupuy & Liu (2012). Models are plotted as solid lines. Blue
+lines are cloudless models and red lines are cloudy ( fsed =2) models that include iron, silicate, and corundum clouds. Each labeled temperature marks
+the approximate location of the model with that effective temperature. The
+surface gravity of all models is log g =5.0 (1000m/s2 ). Bottom: Same as
+above, but J − K color is plotted against the absolute K magnitude.
+
+Neglected Clouds in Cool Brown Dwarfs
+Silicate, iron, and corundum, which are the condensates
+that dominate the cloud opacity in our L dwarf models, are
+not the only condensates that thermochemical models predict will form in substellar atmospheres as they cool. Other
+condensates will form at lower temperatures and add to the
+cloud opacity via the same physical processes that formed
+the iron and silicate cloud layers. In cool substellar atmospheres, Na2 S (sodium sulfide) has been predicted to play a
+potentially significant role (Lodders 1999; Lodders & Fegley
+2006; Visscher et al. 2006). Other species expected to condense at these lower temperatures (roughly 600 to 1400 K)
+include Cr, MnS, ZnS, and KCl.
+To our knowledge, none of these five condensates have
+been included in a brown dwarf atmosphere model before
+now. Marley (2000) estimated column optical depths for several of these species and recognized that Na2 S could be important at low Teff but did not include this species in subsequent modeling because of lack of adequate optical constant
+data. Burrows et al. (2001, 2002) noted that Na2 S and KCl
+will condense in cool T dwarfs, but also noted that the indices of refraction are difficult to find. Helling and collaborators (Helling & Woitke 2006) also recognized that some of
+these species will form condensates in some cases but also
+did not compute model atmospheres that included this opacity source. Fortney (2005) noted that some of these species
+might be detectable in extrasolar planet transit spectra which
+probe a longer path length through the atmosphere.
+2. METHODS
+2.1. Cloud Model
+To model cloudy T dwarf atmospheres, we modify the
+Ackerman & Marley (2001) cloud model. This model has
+successfully been used to model the effects of the iron,
+silicate, and corundum clouds on the spectra of L dwarfs
+(Saumon & Marley 2008; Stephens et al. 2009). Here, we do
+not include the opacity of iron, silicate, and corundum clouds;
+based on observed trends, we assume that the opacity of these
+clouds becomes negligible for the early T dwarfs. We instead
+include Cr, MnS, Na2 S, ZnS, and KCl.
+The Ackerman & Marley (2001) approach avoids treating the highly uncertain microphysical processes that create
+clouds in brown dwarf and planetary atmospheres. Instead, it
+aims to balance the advection and diffusion of each species’
+vapor and condensate at each layer of the atmosphere. It balances the upward transport of vapor and condensate by turbulent mixing in the atmosphere with the downward transport of
+condensate by sedimentation. This balance is achieved using
+the equation
+
+∂qt
+− fsed w∗ qc = 0,
+(1)
+∂z
+where Kzz is the vertical eddy diffusion coefficient, qt is the
+mixing ratio of condensate and vapor, qc is the mixing ratio
+of condensate, w∗ is the convective velocity scale, and fsed is
+a parameter that describes the efficiency of sedimentation in
+the atmosphere.
+This calculation provides the total amount of condensate at
+each layer of the atmosphere. The distribution of particle sizes
+at each level of the atmosphere is represented by a log-normal
+distribution in which the modal particle size is calculated using the sedimentation flux. A high sedimentation efficiency
+parameter fsed results in vertically thinner clouds with larger
+particle sizes, whereas a lower fsed results in more vertically
+− Kzz
+
+3
+
+extended clouds with smaller particles sizes. As a result, a
+higher fsed corresponds to optically thinner clouds and a lower
+fsed corresponds to optically thicker clouds.
+The Ackerman & Marley (2001) cloud model code computes the available quantity of condensible gas above the
+cloud base by comparing the local gas abundance (accounting for upwards transport by mixing via Kzz ) to the local condensate vapor pressure pvap . In cases where the formation of
+condensates does not proceed by homogeneous condensation
+we nevertheless compute an equivalent vapor pressure curve
+as described in Section 2.4.2.
+2.2. Atmosphere Model
+The cloud code is coupled to a 1D atmosphere model that
+calculates the pressure-temperature profile of an atmosphere
+in radiative-convective equilibrium. The atmosphere models
+are described in McKay et al. (1989); Marley et al. (1996);
+Burrows et al. (1997); Marley & McKay (1999); Marley et al.
+(2002); Saumon & Marley (2008); Fortney et al. (2008). This
+methodology has been successfully applied to modeling
+brown dwarfs with both cloudy and clear atmospheres
+(Marley et al. 1996, 2002; Burrows et al. 1997; Saumon et al.
+2006, 2007; Leggett et al. 2007a,b; Mainzer et al. 2007;
+Blake et al. 2007; Cushing et al. 2008; Geballe et al. 2009;
+Stephens et al. 2009).
+In the atmosphere model, the thermal radiative transfer is
+determined using the “source function technique” presented
+in Toon et al. (1989). Within this method, it is possible to
+include Mie scattering of particles as an opacity source in
+each layer. Our opacity database for gases, described extensively in Freedman et al. (2008), includes all the important absorbers in the atmosphere. This opacity database includes two significant updates since Freedman et al. (2008),
+which are described in Saumon et al. (2012): a new molecular line list for ammonia (Yurchenko et al. 2011) and an improved treatment of the pressure-induced opacity of H2 collisions (Richard et al. 2012).
+Both the cloud model and the chemical equilibrium calculations (see Section 2.4) are coupled with the radiative transfer
+calculations and the pressure-temperature profile of the atmosphere; this means that a converged model will have a temperature structure that is self-consistent with the clouds and
+chemistry.
+2.3. Mie Scattering by Cloud Particles
+We calculate the effect of the model cloud distribution on
+the flux using Mie scattering theory to describe the cloud
+opacity. Assuming that particles are spherical and homogeneous, we calculate the scattering and absorption coefficients
+of each species for each of the particle sizes within the model.
+In order to make these scattering calculations, we need to understand the optical properties (the real and imaginary parts
+of the index of refraction) of each material.
+The optical properties were found from a variety of diverse
+sources, summarized in Table 1. To calculate Mie scattering
+within the model atmosphere, we use a grid of optical properties at wavelengths from 0.268 to 227 µm. Where data were
+not available, we extrapolated the available data, following
+trends for similar known molecules.
+The molecules with the most complete published optical
+properties are ZnS and KCl, both of which are obtained from
+Querry (1987), who tabulates the optical constants for 24 different minerals.
+
+4
+
+Morley et al.
+5
+
+TABLE 1
+S OURCES OF O PTICAL P ROPERTIES
+
+Index of Refraction (real part)
+
+Interpolated grid points
+Montaner et al. 1979
+Khachai et al. 2009
+
+4
+
+3
+
+Source
+
+Wavelength Range
+
+KCl
+ZnS
+MnS
+Cr
+Na2 S
+
+Querry (1987)
+Querry (1987)
+Huffman & Wild (1967)
+Stashchuk et al. (1984)
+Montaner et al. (1979)
+Khachai et al. (2009)
+
+0.22-167 µm
+0.22-167 µm
+0.09-13 µm
+0.26-15 µm
+25-198 µm
+0.03-91 µm
+
+2
+
+1
+
+TABLE 2
+A BUNDANCES OF CONDENSATE - FORMING ELEMENTS
+0
+
+-2
+
+10
+
+-1
+
+10
+
+0
+
+10
+
+1
+
+2
+
+10
+
+µm)
+
+10
+
+3
+
+10
+
+Wavelength (
+1
+
+10
+Index of Refraction (imaginary part)
+
+Species
+
+Interpolated grid points
+Montaner et al. 1979
+
+Element
+
+A(El)a
+
+Major condensate
+
+Fe
+Si
+Mg
+O
+Al
+
+7.54 ± 0.03
+7.61 ± 0.02
+7.62 ± 0.02
+8.76 ± 0.05
+6.54 ± 0.02
+
+Na
+Zn
+Mn
+S
+Cr
+K
+Cl
+
+6.37 ± 0.03
+4.70 ± 0.04
+5.58 ± 0.03
+7.26 ± 0.03
+5.72 ± 0.05
+5.18 ± 0.05
+5.33 ± 0.06
+
+Fe
+Mg2 SiO4 , MgSiO3
+Mg2 SiO4 , MgSiO3
+Mg2 SiO4 , MgSiO3 , Al2 O3 , H2 O
+Al2 O3 , CaAl12 O19 ,
+CaAl2 O4 , Ca2 Al2 SiO7
+Na2 S
+ZnS
+MnS
+Na2 S, ZnS, MnS
+Cr
+KCl
+KCl
+
+Khachai et al. 2009
+0
+
+10
+
+-1
+
+10
+
+N OTE. — a Where A(El) = log[n(El)/n(H)] + 12
+-2
+
+10
+
+10-2
+
+10-1
+
+101
+100
+Wavelength µ
+(
+
+m)
+
+102
+
+103
+
+F IG . 2.— Na2 S index of refraction. The real and imaginary parts of the
+sodium sulfide index of refraction from the two sources used are plotted as a
+function of wavelength. Montaner et al. (1979) observational data are shown
+as a blue dashed line. Khachai et al. (2009) calculations are shown as a pink
+dashed line. The interpolated values used for the Mie scattering calculation
+are shown as pink circles.
+
+Optical properties for Cr are published in Stashchuk et al.
+(1984) from 0.26 to 15 µm. The optical properties from 15
+µm to 227 µm were linearly extrapolated from these experimental data following the trend of the optical properties of
+Fe. Various extrapolations were tested; the choice of optical
+properties beyond 15 µm does not change the results of the
+calculations in any meaningful way.
+Optical properties for MnS are published in
+Huffman & Wild (1967), from 0.09 to 13 µm. Optical
+properties from 15 µm to 227 µm are extrapolated, following
+the trends of the other two studied sulfide condensates ZnS
+and Na2 S.
+The optical properties for Na2 S, the clouds with the largest
+optical depth, are combined from two different sources.
+Montaner et al. (1979) provides experimental data in the infrared, from 25 to 198 µm. Khachai et al. (2009) provides
+first principles calculations of the optical properties from 0.03
+to 91 µm. In the region of overlap, the Montaner et al. (1979)
+laboratory values are used. The real and imaginary parts of
+the index of refraction are plotted in Figure 2.
+
+2.4. Chemistry Models
+2.4.1. Gas Phase Chemistry
+The abundances of molecular, atomic, and ionic species
+are calculated using thermochemical equilibrium following the models of Fegley & Lodders (1994, 1996); Lodders
+(1999); Lodders & Fegley (2002); Lodders (2002, 2003);
+Lodders & Fegley (2006); Lodders (2009). We adopt solarcomposition elemental abundances from Lodders (2003). The
+differences between Lodders (2003) and newer abundance
+measurements (e.g. Asplund et al. 2009) are not large enough
+to significantly alter the condensation temperatures considered in the paper. Lodders (2003) abundances were therefore
+selected for consistency with previous modeling efforts by our
+groups. The abundances of condensate-forming elements are
+listed in Table 2. We assume uniform heavy element abundance ratios over a range of metallicities from [Fe/H] = -0.5 to
+[Fe/H] = +0.5 in order to explore the metallicity dependence
+of the condensation temperature expressions.
+2.4.2. Cloud Condensation Chemistry
+A simplified equilibrium condensation approach is used to
+calculate saturation vapor pressures and condensation curves
+(see Figure 3) for Cr, MnS, Na2 S, ZnS, and KCl as a function
+of pressure, temperature, and metallicity, based upon the more
+comprehensive thermochemical models of Lodders & Fegley
+(see 2.4.1) and Visscher et al. (2006, 2010). In each case, we
+consider condensation from the most abundant Cr-, Mn-, Na-,
+Zn-, and K-bearing gas phases at the cloud base as predicted
+by the chemical models. The relative mass of each cloud (relative to Na2 S) is listed in Table 3, assuming complete removal
+of available condensate material from the gas phase.
+Chromium metal is the most refractory of the clouds con-
+
+Neglected Clouds in Cool Brown Dwarfs
+sidered here and condenses from monatomic Cr gas via the
+reaction
+Cr = Cr(s).
+(2)
+where ‘(s)’ indicates a solid phase. The condensation condition for Cr-metal is defined by
+p∗Cr ≥ p′Cr ,
+
+(3)
+
+where p′Cr is the saturation vapor pressure of Cr gas in equilibrium with Cr-metal and p∗Cr is the partial pressure of Cr below
+the cloud for a solar-composition gas (p∗Cr = q∗Cr pt , where q∗Cr
+is the mole fraction abundance of Cr and pt is the total atmospheric pressure). Upon condensation, the thermodynamic
+activity of Cr-metal is unity and the equilibrium constant (Kp )
+expression for reaction (3) can be written as
+p′Cr = Kp−1 .
+
+(4)
+
+Substituting for the temperature-dependent value of Kp , the
+saturation vapor pressure of Cr above the cloud base can be
+estimated using the expression
+log p′Cr ≈ 7.490 − 20592/T,
+
+(5)
+
+for T in Kelvin and p in bars. Below the cloud, we assume
+that Cr gas is approximately representative of the elemental
+Cr abundance in solar composition gas (see Table 3):
+log p∗Cr ≈ −6.052 + log pt + [Fe/H].
+
+(6)
+
+The condensation temperature as a function of the total atmospheric pressure (pt ) and metallicity can therefore be approximated by setting p∗Cr = p′Cr and rearranging to give
+104 /Tcond (Cr) ≈ 6.576 − 0.486 log pt − 0.486[Fe/H].
+
+(7)
+
+This expression yields a condensation temperature near ∼
+1520 K at 1 bar and solar metallicity (cf. Lodders & Fegley
+2006), and shows that greater total pressures and/or metallicities will lead to higher condensation temperatures. Condensation of Cr-metal effectively removes gas-phase chromium
+from the atmosphere, and the abundances of Cr-bearing gases
+rapidly decrease with altitude above the cloud.
+Our modeling of sulfide condensation chemistry follows
+that of Visscher et al. (2006), and the condensation reactions
+and temperature-dependent expressions presented here are
+taken from that study. The deepest sulfide cloud expected in
+brown dwarf atmospheres is MnS, which forms via the reaction
+H2 S + Mn = MnS(s) + H2 ,
+(8)
+The formation of the MnS cloud is limited by the total manganese abundance, which is 2% of the sulfur abundance in a
+solar-composition gas. The condensation curve for MnS is
+thus derived by exploring the chemistry of monatomic Mn,
+which is the dominant Mn-bearing gas near the cloud base.
+Using results from Visscher et al. (2006), the saturation vapor
+pressure of Mn above the cloud is given by
+log p′Mn ≈ 11.532 − 23810/T − [Fe/H],
+
+(9)
+
+where the metallicity dependence comes from H2 S (the dominant S-bearing gas) remaining in the gas phase above the MnS
+cloud base. By setting p∗Mn = p′Mn , the MnS condensation
+curve is approximated by Visscher et al. (2006):
+104 /Tcond (MnS) ≈ 7.447 − 0.42 log pt − 0.84[Fe/H],
+
+(10)
+
+5
+
+giving a condensation temperature near ∼ 1340 K at 1 bar in
+a solar-metallicity gas.
+The Na2 S cloud is the most massive of the metal sulfide
+clouds expected to form in brown dwarf atmospheres because Na is more abundant than either Mn or Zn in a solarcomposition gas (see Table 3). Sodium sulfide condenses via
+the net thermochemical reaction
+H2 S + 2Na = Na2 S(s) + H2 .
+
+(11)
+
+The mass of the Na2 S cloud is limited by the elemental abundance of sodium, which is 13% of the abundance of sulfur
+in a solar composition gas. Using results from Visscher et al.
+(2006), the saturation vapor pressure of Na above the cloud
+base is given by
+log p′Na ≈ 8.550 − 13889/T − 0.50[Fe/H],
+
+(12)
+
+where the metallicity dependence results from H2 S remaining in the gas phase above the Na2 S cloud and from the
+stoichiometry of Na and H2 S in the condensation reaction.
+The condensation temperature (where p∗Na = p′Na ) is given by
+Visscher et al. (2006):
+104 /Tcond (Na2 S) ≈ 10.045 − 0.72 log pt − 1.08[Fe/H], (13)
+indicating condensation near ∼ 1000 K at 1 bar in a solarmetallicity gas.
+The ZnS cloud layer forms via the reaction
+H2 S + Zn = ZnS(s) + H2 ,
+
+(14)
+
+The formation of the ZnS cloud is limited by the total Zn
+abundance, which is 0.3% of the S abundance in a solarcomposition gas. Using results from Visscher et al. (2006),
+the saturation vapor pressure of Zn over condensed ZnS is
+given by
+log p′Zn ≈ 12.812 − 15873/T − [Fe/H]
+
+(15)
+
+The condensation curve (where p∗Zn = p′Zn ) is approximated by
+Visscher et al. (2006):
+
+104 /Tcond (ZnS) ≈ 12.527 − 0.63 log pt − 1.26[Fe/H],
+
+(16)
+
+giving a condensation temperature of ∼ 800 K at 1 bar in a
+solar-metallicity gas.
+Our treatment of KCl condensation chemistry is similar
+to that for Cr-metal and the metal sulfides. With decreasing temperatures, KCl replaces neutral K as the dominant
+K-bearing gas in brown dwarf atmospheres (Lodders 1999;
+Lodders & Fegley 2006). The KCl cloud layer is thus expected to form via the net thermochemical reaction
+KCl = KCl(s),
+
+(17)
+
+and condenses as a solid over the range of conditions considered here. The vapor pressure of KCl above condensed KCl(s)
+is given by
+log p′KCl ≈ 7.611 − 11382/T,
+(18)
+derived from the equilibrium constant expression for the condensation reaction. The mass of the KCl cloud is limited by
+the total potassium abundance, which is 70% of the chlorine
+abundance in a solar-composition gas (Lodders 2003). Note
+that other K-bearing species may remain relatively abundant
+near cloud condensation temperatures, particularly at higher
+pressures (e.g., see Fegley & Lodders 1994 and Lodders 1999
+for a more detailed discussion of chemical speciation). However, KCl is the dominant K-bearing gas near the cloud base
+
+6
+
+Morley et al.
+TABLE 3
+A BUNDANCES OF C ONDENSATE -F ORMING S PECIES
+condensate
+
+p∗x below cloud basea
+
+cloud massb
+
+Cr
+MnS
+Na2 S
+ZnS
+KCl
+Fe
+
+p∗Cr ≈ 8.87 × 10−7 pt m
+p∗Mn ≈ 6.32 × 10−7 pt m
+p∗Na ≈ 3.97 × 10−6 pt m
+p∗Zn ≈ 8.45 × 10−8 pt m
+p∗KCl ≈ 2.55 × 10−7 pt m
+p∗Fe ≈ 5.78 × 10−5 pt m
+
+0.30
+0.36
+1.00
+0.05
+0.12
+20.85
+
+N OTE. — a Where p∗x is the partial pressure (in bars)
+of each gas phase species x below the predicted cloud
+base using solar-composition abundances from Lodders
+(2003), pt is the total atmospheric pressure, and the
+metallicity factor m is defined by log m = [Fe/H]. b Total
+condensate mass relative to the Na2 S cloud. Values for
+Fe shown for comparison.
+
+for the relevant P− T conditions expected in cool brown dwarf
+atmospheres (see Figure 3) over the range of metallicities (0.5 to +0.5 dex) considered here. For simplicity we therefore
+assume that KCl is approximately representative of the elemental K abundance below the cloud, given by
+log p∗KCl ≈ −6.593 + log pt + [Fe/H].
+
+(19)
+
+The condensation temperature as a function of pressure and
+metallicity is estimated by setting p∗KCl = p′KCl and rearranging
+to give
+104 /Tcond (KCl) ≈ 12.479 − 0.879 log pt − 0.879[Fe/H], (20)
+yielding a condensation temperature near ∼ 800 K at 1 bar in
+a solar-metallicity gas (cf. Lodders 1999; Lodders & Fegley
+2006). In general, the condensation curve expressions demonstrate that condensation temperatures increase with total pressure, as illustrated in Figure 4. Furthermore, higher metallicities are expected to result in higher condensation temperatures
+and more massive cloud layers in brown dwarf atmospheres.
+In each case, the saturation vapor pressures of cloud-forming
+species rapidly decrease with altitude above the cloud layers.
+2.5. Comparison to Other Cloud Models
+The Ackerman & Marley (2001) model is one method of
+several that have been applied to cloudy brown dwarf atmospheres. Helling et al. (2008) review various cloud modeling
+techniques and compare model predictions for various cases.
+The most important conceptual differences between these approaches lies in the assumptions of how condensed phases interact with the gas.
+In the chemical equilibrium approach (e.g. Allard et al.
+2001), condensed phases remain in contact with the gas phase
+and can continue to react with the gas even at temperatures
+well below the condensation temperature. As an example,
+when following this approach, Fe grains which first condense
+at temperatures of over 2000 K react with atmospheric H2 S
+to form FeS below 1000 K. In the condensation chemistry approach we employ here, the condensed phases are assumed
+to sediment out of the atmosphere and are not available to
+interact with gas phases at temperatures below the condensation temperature. Thus Fe grains form a discrete cloud
+layer and do not react to form FeS. H2 S consequently remains in the gas phase and reacts to form condensates as
+outlined in Section 2.4.2. Jupiter is an excellent example of
+the applicability of this framework, as the presence of H2 S
+
+in the observable atmosphere is only possible because Fe is
+sequestered in a deep cloud layer, which prevents the formation of FeS which otherwise deplete other gas phase S species
+(Fegley & Lodders 1994). The presence of alkali absorption
+in T dwarfs likewise demonstrates the applicability of condensation chemistry (Marley et al. 2002). A detailed comparison of true equilibrium condensation and cloud condensate
+removal from equilibrium can be found in Fegley & Lodders
+(1994); Lodders & Fegley (2006) and references therein.
+A different approach is taken by Helling & Woitke
+(Helling & Woitke 2006) who follow the trajectory of tiny
+seed particles of TiO2 that are assumed to be emplaced high
+in the atmosphere and sink downwards. As the seeds fall
+through the atmosphere they collect condensate material. In
+Helling & Woitke (2006) and numerous follow on papers
+(Helling et al. 2008; Witte et al. 2009, 2011; de Kok et al.
+2011) this group models the microphysics of grain growth
+given these conditions. Because the background atmosphere
+is not depleted of gaseous species until the grains fall through
+the atmosphere, a compositionally very different set of grains
+are formed. In particular they predict ‘dirty’ grains composed
+of layers of varying condensates.
+A direct comparison between the predictions of the various
+cloud modeling schools is often difficult because of differing assumptions of elemental abundances and the background
+thermal profile. Modeling tests in which predictions of the
+various groups are compared to data would be illuminating,
+but this is far beyond the scope of the work reported here.
+2.6. Evolution Model
+In order to calculate absolute magnitudes of the modeled
+brown dwarfs, we use the results of evolution models which
+determine the radius of a brown dwarf as it cools and contracts over its lifetime. We use the evolution models of
+Saumon & Marley (2008) with the surface boundary condition from cloudless atmospheres. Using a cloudless boundary
+condition instead of one consistent with these clouds changes
+the calculated magnitudes of the models very slightly, but
+does not change the overall trends or results.
+2.7. Model Grid
+To analyze the effect of these clouds, we generate a grid of
+182 model atmospheres at effective temperatures and surface
+gravities spanning the full range of T dwarfs. We calculate
+pressure-temperature profiles and synthetic spectra for atmospheres from 400 to 1300 K (50 to 100 K increments), with
+log(g) (cgs) of 4.0, 4.5, 5.0, and 5.5 and cloud sedimentation efficiency parameter fsed =2, 3, 4, and 5. For this study,
+we use only solar metallicity composition. We then compare
+these, both photometrically and spectroscopically, to observed
+T dwarfs.
+3. RESULTS
+
+3.1. Model Pressure-Temperature Profiles
+In Figure 3, we show the pressure-temperature profiles of
+models with effective temperatures of 400 K, 600 K, 900 K,
+and 1300 K. The surface gravity of the 400 K models is log
+g=4.5; for the hotter models, log g=5.0. We plot models with
+two different cloud sedimentation efficiencies which include
+only the Na2 S, MnS, ZnS, Cr, and KCl clouds. Because Na2 S
+and MnS are by far the most dominant cloud species (see Section 3.3), as a shorthand we refer to this collection of clouds
+as ‘sulfide clouds.’
+
+Neglected Clouds in Cool Brown Dwarfs
+
+Al 2 O 3
+
+Fe
+SiO 4
+Mg 2
+
+600 K 900 K
+1300 K
+
+O3
+MgSi
+Cr
+
+H2 O
+
+0
+
+MnS
+
+400 K
+
+Na 2 S
+
+−1
+
+ZnS
+KCl
+
+−2
+
+NH4 H2 PO4
+
+log( ressure) (bar)
+
+−3
+
+1
+20
+
+500
+
+1000
+Temperature (K)
+
+1500
+
+2000
+
+F IG . 3.— The pressure-temperature profiles of model atmospheres are plotted. Models at 400, 600, 900, and 1300 K are shown, and the effective temperature of the model is labeled on the plot. The surface gravity of the 400
+K model is log g=4.5; for the hotter models, log g=5.0. We show cloudless
+models in blue, and cloudy models with fsed =2 (red) and 4 (orange). Condensation curves for each condensate species are plotted. The cloudy models
+include the condensates Cr, MnS, Na2 S, ZnS, and KCl. Note that for each
+case, increasing the cloud thickness increases the temperature at a given atmospheric pressure. The 1-6 µm photosphere of each model is shown as a
+thicker line.
+
+The condensation curves of major and minor species predicted to form by equilibrium chemistry are also plotted. The
+location of a given cloud base is expected to be where the
+pressure-temperature profile of the model atmosphere crosses
+the condensation curve. Each model crosses the condensation curve of each species at very different pressures and, to a
+lesser extent, temperatures, so we expect that the significance
+of the clouds will be strongly controlled by the effective temperature of the model.
+The cloudy 400 K and 600 K models have two convection
+zones. All 900 and 1300 K models have a single deep convection zone.
+For all models, it is clear that, as in previous cloudy models
+of L dwarfs, adding cloud opacity has a “blanketing” effect
+on the model, increasing the temperature of the atmosphere
+for a given atmospheric pressure. As the cloud becomes optically thicker, the entire pressure-temperature profile becomes
+hotter; thus, on a plot of pressure-temperature profiles such as
+Figure 3, increasing the cloud opacity moves the whole profile
+to the right.
+3.2. Model Spectra
+In Figures 4 and 5, we show the spectra of the same example models at 1300, 900, 600, and 400 K: Figure 4 shows
+the wavelength-dependent brightness temperatures from these
+models, while 5 shows the model fluxes computed from the
+top of the atmosphere. The brightness temperature gives some
+insight into the depth into the atmosphere probed at each
+wavelength. Flux from 0.8 to 1.3 µm comes from the deepest, hottest layers of the atmosphere. Clouds change the flux
+in this wavelength range by limiting the depth from which
+flux emerges; conversely, the clouds do not change the depth
+probed between ∼2 and 5 µm because the clouds form below
+the layers from which most of the flux is emerging. However,
+the hotter atmospheric temperatures at a given pressure (see
+Figure 3) lead to slightly higher fluxes at these wavelengths.
+Though not plotted here, flux in the mid-infrared also comes
+
+7
+
+from above the cloud layer and is slightly higher because the
+entire pressure-temperature profile is hotter.
+For the hottest of these models (Teff =1300 K), the cloudy
+spectra look almost identical to the cloudless spectrum. This
+model is too hot to have much mass of these condensed
+species form in the photosphere. For a cooler model (Teff =900
+K), the cloudy spectra look different from the cloudless spectrum. As we decrease the sedimentation efficiency fsed in the
+model, the flux in Y and J bands decreases and the flux in K
+band increases.
+For the coldest two models shown (Teff =400, 600 K), the
+cloudy spectra look dramatically different from the cloudless
+spectrum in the near-infrared; even the thinnest cloud considered here ( fsed =5) causes the flux in Y and J to decrease by
+50% and the flux in K to correspondingly increase. Decreasing the sedimentation efficiency enhances this effect.
+Figure 6 shows the effect of the iron and silicate clouds on
+the spectra of models with the same effective temperatures
+(1300 K, 900 K, 600, and 400 K) and surface gravity. Note
+that unlike the sulfide clouds, these iron and silicate clouds
+substantially change the shape of the 1300 K and 900 K models by suppressing the flux in Y , J, and H and increasing the
+flux in K band and the mid-infrared. This strong effect at
+higher temperatures is due to the large amount of iron and
+silicate condensed in the visible atmosphere at those temperatures.
+3.3. Cloud Structure in Model Atmospheres
+Figure 7 shows the distribution of clouds in the model atmospheres for the three example cases. The locations of iron,
+silicate, and corundum clouds, using models that only include
+those clouds—the standard Saumon & Marley (2008) cloud
+configuration—are plotted for reference. The column optical
+depth is given by Equation 16 in Ackerman & Marley (2001),
+which calculates the cumulative geometric scattering optical
+depth by cloud particles through the atmosphere.
+For the 1300 K model, all of the sulfide clouds have tiny
+optical depths in the photosphere and do not affect the emergent spectra. The silicate and iron clouds would have significant optical depth (τ =2-3) and would substantially change the
+emergent spectra.
+For the 900 K model, all of the sulfide clouds have a column optical depth smaller than 1 in the photosphere. KCl and
+ZnS have tiny optical depth (τ < 2 × 10−2 ) and will not create
+an observable change in the spectrum. Na2 S and MnS have
+optical depth between 0.1 and 1 and will change the model
+spectra slightly.
+For the 600 K model, Na2 S is the most important condensate opacity source. KCl has a small optical depth and ZnS
+has a negligible optical depth. This result is expected, based
+on the abundances of each species (see Table 3). The other
+two clouds, MnS and Cr, are below the near-infrared photosphere, so also do not change the spectrum. The silicate and
+iron clouds would also be below the photosphere.
+Using our full grid of models, we can examine the importance of the Na2 S cloud as a function of Teff and surface gravity. Figure 8 shows how the column optical depth of this cloud
+varies from 400-1300 K and log g from 4.0-5.0 for a constant
+value of the parameter fsed . Moving to Teff values below 1300
+K, the Na2 S cloud grows in importance as it forms progressively deeper in the atmosphere, so that there is larger mass
+of condensate in the cloud. The maximum optical depth of
+the Na2 S cloud at pressure levels above the bottom of the 16 µm photosphere is largest for models with Teff of 600 K.
+
+Morley et al.
+
+800
+
+600
+
+1000
+
+800
+
+1200
+1400
+1600
+1800
+2000
+
+1300 K; log g: 5.0; cloudless
+1300 K; log g: 5.0; fsed=4
+2200
+1300 K; log g: 5.0; fsed=2
+24000.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+Wavelength (µm)
+
+Brightness Temperature (K)
+
+Brightness Temperature (K)
+
+8
+
+1000
+1200
+1600
+1800
+2000
+22000.5
+
+τ ~0.3
+
+MnS
+
+1400
+
+Cr
+900 K; log g: 5.0; cloudless
+900 K; log g: 5.0; fsed=4
+900 K; log g: 5.0; fsed=2
+
+τ ~0.44
+τ ~0.66
+
+1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+Wavelength (µm)
+
+200
+
+600
+800
+1000
+1200
+1400
+1600
+18000.5
+
+Na2 S
+
+τ ~0.68
+
+MnS
+600 K; log g: 5.0; cloudless
+Cr
+600 K; log g: 5.0; fsed=4
+600 K; log g: 5.0; fsed=2
+
+τ ~2.6
+
+1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+Wavelength (µm)
+
+Brightness Temperature (K)
+
+400
+Brightness Temperature (K)
+
+Na2 S
+
+400
+600
+800
+1000
+1200
+1400
+
+KCl
+Na2 S
+400 K; log g: 4.5; cloudless MnS
+400 K; log g: 4.5; fsed=4
+400 K; log g: 4.5; fsed=2
+Cr
+
+τ ~0.12
+τ ~2.3
+
+0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+Wavelength (µm)
+
+F IG . 4.— The model spectra are plotted as brightness temperature vs. wavelength. cloudless, fsed =2, and fsed =4 models are shown. The solid horizontal line
+indicates the temperature at the base of the each cloud, and the dashed horizontal line denotes the temperature of the layer in which column extinction optical
+depth of the cloud reaches 0.1. Note that for all clouds in the Teff 1300 K model, the column optical depth model never exceeds 0.1. The maximum column
+optical depth of the Na2 S clouds (τ at the cloud base) is calculated using the fsed =4 models and labeled on each plot.
+
+At lower Teff , much of the cloud opacity is below the visible
+atmosphere. The optical depth within the photosphere is significant (τ & 1) for models between 400 and 700 K.
+Figure 8 indicates that the cloud optical depth within the
+photosphere is largest for higher surface gravity atmospheres
+for a constant value of fsed . However, this does not necessarily predict that higher gravity brown dwarfs will have thicker
+clouds than lower gravity brown dwarfs because the parameter fsed is not necessarily independent of gravity.
+4. COMPARISON WITH OBSERVATIONS
+
+4.1. Color-Magnitude Diagrams
+In Figure 9, we plot the photometric colors in the nearinfrared of all brown dwarfs with measured parallaxes and
+apparent J and K magnitude errors smaller than 0.2 magnitudes (Dupuy & Liu 2012; Faherty et al. 2012). We also plot
+the calculated photometric colors of our suite of cloudless
+and cloudy models from 400-1300 K with several representative surface gravities. In Section 4.1 we discuss the general
+
+trends of the photometric colors of models at various effective
+temperatures and cloud sedimentation efficiencies. In Section
+4.2 we compare our model results to the photometric observations.
+As discussed in Sections 3.2 and 3.3, clouds in T dwarf atmospheres tend to suppress the flux in Y and J bands and increase the flux in K band. The flux shift from J to K gives
+cloudy models larger (redder) J − K and J − H colors than
+cloudless models.
+In Figure 9, the hottest cloudy models have nearly the same
+near-infrared colors as cloudless models. As we decrease the
+effective temperature of a cloudy model, more cloud material
+condenses; the model has a redder photometric color than a
+cloudless model with the same Teff . If we reduce the sedimentation efficiency ( fsed ) of the cloud, the cloud becomes optically thicker, and the model has a redder photometric color.
+The upper panels, which show J − K photometric colors,
+show that our sulfide cloud models can easily reach the colors
+of red T dwarfs, with fsed values of 4-5. The bulk of the T
+dwarf population is bluer than the fsed =5 model. However, the
+
+Neglected Clouds in Cool Brown Dwarfs
+4.0 1e5
+
+H
+
+1.5
+1.0
+
+K
+
+0.5
+1
+
+2
+
+1e5
+
+0.4
+
+1
+1e4
+
+2
+
+J
+
+1.4
+Flux (W/m2 /µm)
+
+1.0
+
+0.6
+
+1
+
+0.0
+
+2
+
+1e3
+
+0.2
+0.0
+
+1
+
+K
+
+2
+
+5
+
+6
+
+0.6
+0.4
+
+1
+
+2
+
+4
+3
+Wavelength (µm)
+
+5
+
+6
+
+600 K; log g: 5.0; fsed=2 (iron/sil)
+600 K; log g: 5.0; cloudless (iron/sil)
+
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+
+4
+3
+Wavelength (µm)
+
+5
+
+6
+
+1
+
+0.0
+1.4
+
+2
+
+1e3
+
+4
+3
+Wavelength (µm)
+
+5
+
+6
+
+400 K; log g: 4.5; fsed=2 (iron/sil)
+400 K; log g: 4.5; cloudless (iron/sil)
+
+1.2
+
+0.6
+
+H
+
+4
+3
+Wavelength (µm)
+
+900 K; log g: 5.0; fsed=2 (iron/sil)
+900 K; log g: 5.0; cloudless (iron/sil)
+
+1.4
+
+Y
+
+0.4
+
+2
+
+1e4
+
+400 K; log g: 4.5; fsed=2 (sulfide)
+400 K; log g: 4.5; fsed=4 (sulfide)
+400 K; log g: 4.5; cloudless (sulfide)
+
+J
+
+1.2
+
+1
+1e5
+
+0.0
+
+6
+
+K
+
+0.2
+
+Flux (W/m2 /µm)
+
+5
+
+H
+
+0.4
+
+0.8
+
+4
+3
+Wavelength (µm)
+
+Y
+
+0.8
+
+1.0
+
+0.2
+
+600 K; log g: 5.0; fsed=2 (sulfide)
+600 K; log g: 5.0; fsed=4 (sulfide)
+600 K; log g: 5.0; cloudless (sulfide)
+
+1.2
+
+1.5
+
+0.8
+
+K
+
+0.0
+
+2.0
+
+1.0
+
+H
+
+0.2
+
+2.5
+
+0.0
+
+6
+
+Y
+
+0.6
+
+1.0
+
+5
+
+Flux (W/m2 /µm)
+
+Flux (W/m2 /µm)
+
+0.8
+
+1.4
+
+4
+3
+Wavelength (µm)
+
+900 K; log g: 5.0; fsed=2 (sulfide)
+900 K; log g: 5.0; fsed=4 (sulfide)
+900 K; log g: 5.0; cloudless (sulfide)
+
+J
+
+3.0
+
+0.5
+
+Flux (W/m2 /µm)
+
+0.0
+1.0
+
+Flux (W/m2 /µm)
+
+Y
+
+2.0
+
+1300 K; log g: 5.0; fsed=2 (iron/sil)
+1300 K; log g: 5.0; cloudless (iron/sil)
+
+3.5
+
+Flux (W/m2 /µm)
+
+Flux (W/m2 /µm)
+
+3.0
+2.5
+
+4.0 1e5
+
+1300 K; log g: 5.0; fsed=2 (sulfide)
+1300 K; log g: 5.0; fsed=4 (sulfide)
+1300 K; log g: 5.0; cloudless (sulfide)
+
+J
+
+3.5
+
+9
+
+1.0
+0.8
+0.6
+0.4
+0.2
+
+4
+3
+Wavelength (µm)
+
+5
+
+6
+
+F IG . 5.— Model spectra. From top to bottom, Teff =1300 K, log g=5.0;
+Teff =900 K, log g=5.0; Teff =600 K, log g=5.0; Teff =400 K, log g=4.5. We
+show cloudy models with fsed =2 and 4 which include the condensates Cr,
+MnS, Na2 S, ZnS, and KCl and cloudless models for comparison. Note that
+for the Teff =400 K, Teff =600 K and Teff =900 K models, the cloudy models are
+progressively fainter in Y and J bands and brighter in K band as the sedimentation efficiency decreases. In contrast, for the Teff =1300 K case, the clouds
+do not significantly change the spectrum.
+
+0.0
+
+1
+
+2
+
+4
+3
+Wavelength (µm)
+
+5
+
+6
+
+F IG . 6.— Model spectra with iron/silicate clouds. As in Figure 5, from
+top to bottom, Teff =1300 K, log g=5.0; Teff =900 K, log g=5.0; Teff =600
+K, log g=5.0; Teff =400 K, log g=4.5. We show cloudy models with
+iron/silicate/corundum clouds (no sulfide clouds) with fsed =2 and cloudless
+models for comparison. Note that these clouds, unlike the sulfide clouds in
+Figure 5, significantly change the shape of the 1300 K model.
+
+10
+
+Morley et al.
+
+10-2
+
+Na2 S
+ZnS
+KCl
+Cr
+
+Pressure (bar)
+
+10-1
+100
+101
+102
+
+10-6
+
+1300 K; log g: 5.0
+
+10-5
+
+10-4
+
+10-2
+
+10-3 10-2 10-1 100
+Column Optical Depth
+Na2 S
+ZnS
+KCl
+Cr
+
+Pressure (bar)
+
+10-1
+
+102
+
+MnS
+Al2 O3
+Fe
+Mg2 SiO4
+
+101
+900 K; log g: 5.0
+
+10-5
+
+10-4
+
+10-2
+
+10-3 10-2 10-1 100
+Column Optical Depth
+Na2 S
+ZnS
+KCl
+Cr
+
+10-1
+
+Pressure (bar)
+
+101
+
+100
+
+102 -6
+10
+
+101
+
+102
+
+MnS
+Al2 O3
+Fe
+Mg2 SiO4
+
+100
+101
+102 -6
+10
+
+600 K; log g: 5.0
+
+10-5
+
+10-4
+
+10-2
+
+10-3 10-2 10-1 100
+Column Optical Depth
+Na2 S
+ZnS
+KCl
+Cr
+
+10-1
+
+Pressure (bar)
+
+MnS
+Al2 O3
+Fe
+Mg2 SiO4
+
+101
+
+102
+
+MnS
+Al2 O3
+Fe
+Mg2 SiO4
+
+101
+10
+
+400 K; log g: 4.5
+
+10-5
+
+10-4
+
+10-3 10-2 10-1 100
+Column Optical Depth
+
+cooler T dwarfs are generally well-matched by the models. In
+J − H, the color directly affected by cloud opacity limiting
+the depth to which one sees, the model colors are an excellent
+match to the data. The cloudy models are a much better match
+than the corresponding cloud-free models.
+4.2. Comparison to Observed T Dwarfs
+4.2.1. Expected Surface Gravity of T dwarfs
+Based on Saumon & Marley (2008) evolution models and
+assuming that observed brown dwarfs will have ages less than
+10 Gyr, we expect that the coldest objects modeled, between
+400-600 K, will have surface gravities less than log g=5.2.
+Hotter objects, between 1000 and 1300 K, will have surface
+gravities less than log g=5.5.
+4.2.2. Cloud Sedimentation Efficiency
+
+100
+
+102 -6
+
+F IG . 8.— The column optical depth of the Na2 S cloud above the bottom
+of the 1-6 µm photosphere in each model is plotted as a function of model
+effective temperature. The curves connecting the points are there to guide the
+eye. Three different surface gravities are shown and all models use fsed =2.
+The column optical depth peaks at temperatures of about 600 K, and models
+with higher surface gravity have a greater Na2 S column optical depth.
+
+101
+
+102
+
+F IG . 7.— Pressure vs. column optical depth. The column optical depth of
+each cloud species is plotted. The solid lines denote the clouds examined in
+this study: Na2 S, ZnS, KCl, Cr, and MnS. The dashed lines show the column
+optical depths of models that include only the more refractory clouds corundum (Al2 O3 ) iron (Fe), and forsterite (Mg2 SiO4 ) to show where those clouds
+would form in comparison to the sulfide clouds. All models use fsed =2. The
+shaded grey area shows the region of the atmosphere which lies within the λ =
+1 to 6 µm photosphere. Note that the Na2 S cloud is by far the most important
+of the added clouds for the 600 K model in the near-infrared. Also note that if
+the Al2 O3 , Fe, and Mg2 SiO4 persisted to effective temperatures of 900-1300
+K, they would be quite visible, which would not match observations.
+
+For the L dwarfs, we are generally able to match photometric colors by including silicate, iron, and corundum
+clouds with a sedimentation efficiency parameter of fsed =2±1
+(Stephens et al. 2009; Saumon & Marley 2008). However, for
+these cooler T dwarfs, models with these sulfide clouds with
+fsed =2 are redder than observed brown dwarfs. If we assume
+fsed is larger—around 4 or 5—we are able to match observed
+colors. The cloud model does not explicitly suggest any physical mechanism for why fsed would be different. However,
+since these objects are about 1000 K cooler than L dwarfs,
+it would not be surprising if these objects populate a different physical regime, and would have substantially different
+rates of atmospheric mixing and cloud condensation. Indeed,
+a large increase in fsed with lower Teff values is one way to
+quickly clear away the silicate and iron clouds (Knapp et al.
+2004)
+4.2.3. WISE Color-Color Diagrams
+Cushing et al. (2011) announced the discovery of six proposed Y dwarfs found by the WISE mission. Objects around
+the T-to-Y transition are cold enough to have NH3 absorption
+features in the near infrared.
+
+11
+
+10 log g: 4.5
+
+10 log g: 5.0
+
+12
+
+12
+
+12
+
+14
+16
+
+800 K
+600 K
+
+18
+20
+−2
+
+−1
+
+800 K
+fsed=2
+fsed=3
+600 K
+fsed=4
+fsed=5
+450 K
+NC
+1
+0
+2
+3
+
+16
+18
+
+800 K
+
+18
+
+600 K
+
+20
+−1.5 −1.0 −0.5 0.0
+
+J−H
+
+0.5
+
+fsed=2
+f =3
+600 K fsed=4
+sed
+fsed=5
+NC
+450 K
+1
+0
+2
+3
+
+−1
+
+fsed=2
+fsed=3
+fsed=4
+fsed=5
+NC
+1.0 1.5
+
+1300 K 1300 K
+
+14
+16
+18
+
+800 K
+
+20
+−2
+
+J−K
+
+−1
+
+10 log g: 5.0
+
+12
+
+12
+
+1300 K 1300 K
+
+16
+
+800 K
+
+800 K
+
+fsed=2
+fsed=3
+600 K fsed=4
+18
+fsed=5
+NC
+20
+−1.5 −1.0 −0.5 0.0 0.5 1.0 1.5
+
+J−H
+
+800 K
+
+600 K
+
+10 log g: 4.5
+
+14
+
+800 K
+
+800 K
+
+600 K
+
+−2
+
+Absolute H Magnitude
+
+Absolute H Magnitude
+
+1200 K
+
+1300 K
+
+800 K
+
+16
+
+20
+
+10 log g: 4.0
+
+14
+
+14
+
+J−K
+
+12
+
+1300 K 1300 K
+
+Absolute H Magnitude
+
+1200 K 1300 K
+
+Absolute J Magnitude
+
+10 log g: 4.0
+Absolute J Magnitude
+
+Absolute J Magnitude
+
+Neglected Clouds in Cool Brown Dwarfs
+
+J−K
+
+1300 K 1300 K
+
+14
+16
+
+0
+
+fsed=2
+fsed=3
+f =4
+600 K sed
+fsed=5
+NC
+1
+2
+3
+
+800 K fsed=2
+fsed=3
+18 600 K
+fsed=4
+fsed=5
+NC
+20
+−1.5 −1.0 −0.5 0.0 0.5 1.0 1.5
+800 K
+
+J−H
+
+F IG . 9.— Color-magnitude diagrams for M, L, and T dwarfs. As in Figure 1, observed ultracool dwarf color is plotted against the absolute magnitude for all
+known brown dwarfs with measured parallax. In the top 3 plots, J − K color is plotted against absolute J magnitude; in the bottom 3 plots, J − H color is plotted
+against absolute H magnitude. All photometry is in the MKO system. M dwarfs are plotted as black circles, L dwarfs as red circles, and T dwarfs as blue circles.
+Observational data are from Dupuy & Liu (2012); Faherty et al. (2012). The locations of the brown dwarfs Ross 458C and UGPS 0722-05, the objects to which
+we compare model spectra to observations in Figures 11 and 12, are shown with a purple star and square symbol, respectively. Models. Models are plotted as
+lines. Each labeled temperature marks the approximate locations of the model with that effective temperature. Three representative gravities are plotted: from
+left plot to right plot, log g=4.0, 4.5, and 5.0. Blue lines are cloudless models and red lines are cloudy models ( fsed =5, 4, 3, and 2 from left line to right line in
+each plot) that include the opacity of only the newly added clouds—Na2 S, Cr, MnS, ZnS, and KCl.
+
+We have obtained near-infrared photometry for two proposed Y0 dwarfs discovered using the Wide-field Infrared
+Survey Explorer (WISE) by Cushing et al. (2011). Y JH
+was obtained for WISEP J140518.40+553421.5 and Y J for
+J154151.65−225025.2, using the near-infrared imager NIRI
+(Hodapp et al. 2003) on the Gemini-North telescope on
+Mauna Kea, Hawaii. The photometry is on the Mauna Kea
+Observatories system (Tokunaga & Vacca 2005).The data
+were obtained via the Gemini queue program GN-2012A-Q106 on 2012 February 10; the program aims to supplement
+and improve on the photometry presented in the discovery
+paper. Individual exposure times of 60 s were used at Y and
+J, and 30 s at H; a 9-position dither pattern with 10" offsets
+was repeated as necessary for sufficient signal to noise.
+The total exposure time for WISEP J140518.40+553421.5
+was 9 minutes at Y and J and 58.5 minutes at H; for
+WISEP J154151.65-225025.2 the total exposure time was
+18 minutes at each of Y and J. Data were reduced in a
+standard fashion and flatfielded with calibration lamps on the
+telescope. The UKIRT faint standards FS 133 and 136 were
+
+used for photometric calibration; J and H were taken from
+Leggett et al. (2006), and Y from the UKIRT online catalog
+(http://www.jach.hawaii.edu/UKIRT/astronomy/calib/phot
+cal/fs ZY MKO wfcam.dat).
+The final reduced magnitudes are: Y = 21.41 ± 0.10,
+J = 21.06 ± 0.06 and H = 21.41 ± 0.08 for WISEP
+J140518.40+553421.5; Y = 21.63 ± 0.13 and J = 21.12 ± 0.06
+for WISEP J154151.65-225025.2.
+Figure 10 shows how clouds will effect these cold objects.
+H − W 2 is a useful temperature indicator for these objects,
+while J − H is sensitive to both the cloud structure and gravity. As the Teff of the non cloudy models decreases from 800 to
+500 K, the models become progressively bluer in J − H color.
+However, most of the proposed WISE Y dwarfs are redder
+than the cloudless model. The models that include the sulfide
+clouds match their colors better. This result tentatively suggests that for objects colder than T dwarfs, the sulfide clouds
+remain important. Of course, for objects with effective temperatures of ∼350 K, water will condense; at that point, H2 O
+clouds should contribute to the spectra (e.g. Burrows et al.
+
+12
+
+Morley et al.
+
+9
+
+9
+400 K
+
+8
+
+8
+
+7
+6
+
+7
+6
+
+550 K
+
+550 K
+
+4
+
+5
+
+800 K
+
+800 K
+
+4
+
+3
+
+log g: 4.0 1200 K
+2
+fsed=2
+fsed=4
+1
+NC
+−1
+−2
+0
+
+J−H
+
+550 K
+
+550 K
+
+H−W2
+
+H−W2
+
+5
+
+400 K
+
+3
+
+1
+
+800 K
+
+800 K
+
+log g: 5.0
+2
+fsed=2
+fsed=4
+1
+NC
+−1
+−2
+
+1200 K
+
+0
+
+J−H
+
+1
+
+F IG . 10.— Color-color diagrams using WISE and near infrared data. Observed J − H versus H − W 2 colors of L and T dwarfs (Kirkpatrick et al. 2011) and
+proposed WISE Y dwarfs (Cushing et al. 2011; Kirkpatrick et al. 2012) are plotted. For J and H bands we use MKO photometry. L and T dwarfs are plotted as
+red and blue dots, respectively. WISE Y dwarfs are plotted as purple error bars; Y dwarfs with magnitude upper limits are shown in pink. Model photometric
+colors are shown as solid and dashed lines; the blue line shows a cloudless model and the red lines show two cloudy models (from left to right, fsed =4 and fsed =2).
+Each labeled temperature marks the approximate location of the models with that effective temperature. Many of these cold brown dwarfs have photometric
+colors closer to the cloudy models than the cloud-free model. The left plot shows log g=4.0 and the right plot shows log g=5.0.
+
+2003).
+4.3. Comparison to Observed T Dwarf Spectra
+We now compare model spectra to two relatively cold, red
+T dwarfs, Ross 458C and UGPS 0722–05. The near-infrared
+spectra of these two objects are not well-matched by cloudless
+T dwarf spectra; by including our neglected clouds, which for
+these cool objects are dominated by the Na2 S cloud, we match
+their spectra more accurately.
+We compare models to both near-infrared spectra and nearand mid-infrared photometry. As in previous studies of brown
+dwarfs (Cushing et al. 2008; Stephens et al. 2009), we find
+that in different bands, the observations are best fit by models of different parameters. In this study, we focus on finding
+models that fit the shape of the spectra in the near-infrared
+where clouds play a significant role.
+4.3.1. Ross 458C
+Ross 458C is a late-type T dwarf (T7–9) which is separated by over 1100 AU from a pair of M star primaries. It has
+anomalously red near-infrared colors (J − K = −0.21 ± 0.06).
+Burgasser et al. (2010) obtained spectroscopic observations
+with the FIRE spectrograph (Simcoe et al. 2008, 2010) on the
+Magellan Baade 6.5 meter telescope at Las Campanas Observatory. They fit the spectrum using cloudless and cloudy models (which include only the opacity of the iron, silicate, and
+
+corundum clouds) and find that cloudy models fit significantly
+better than cloudless models. Burgasser et al. (2010) conclude that cloud opacity is necessary to reproduce the spectral data and invoke a reemergence of the iron and silicate
+clouds. We instead assume that the iron and silicate clouds
+are depleted, as we observe generally in other T dwarfs, and
+investigate the effect of the sulfide clouds.
+In Figure 11 we show the FIRE spectrum and the best
+fitting cloudy and cloudless models. We also show photometry in J, H, and K (Dupuy & Liu 2012), WISE photometry (Kirkpatrick et al. 2012), and Spitzer photometry
+(Burningham et al. 2011). The spectra used to generate these
+results differ somewhat from those in Burgasser et al. (2010)
+because we use models that include recent improvements to
+the opacity database (Saumon et al. 2012) for both ammonia
+and the pressure-induced opacity of H2 collisions. All models
+are fit by eye to the observations.
+Like Burgasser et al. (2010), we find that clouds are essential to match the spectrum of Ross 458C. Figure 11 shows the
+best fitting cloudless model and the two best fitting cloudy
+models (one including the iron and silicate clouds and the
+other including the sulfide clouds). The cloudless model is
+a poor representation of the spectral data; the flux in Y and J
+is too high and the flux in H and K is too low. The cloudy
+models are better representations of the relative flux in each
+band.
+
+Neglected Clouds in Cool Brown Dwarfs
+
+800 K; log g: 4.0; cloudless
+Ross 458C (Burgasser e al. 2010)
+
+1.5
+1.0
+0.5
+0.00.8
+
+0.00.8
+2.0 1e(15
+
+Flux (Watts/m2 /µm)
+
+Flux (Watts/m2 /µm)
+
+0.5
+
+2
+
+7
+3 4 5
+Wavelength (µm)
+
+10 12 15
+
+550 K; log g: 3.7; fsed=2 (iron/sil)
+Ross 458C (Burgasser et al. 2010)
+
+10-15
+10-16
+10-17
+10-18
+
+1.0
+
+1.2
+
+1.4 1.6 1.8 2.0
+Wavelength (µm)
+
+2.2
+
+2.4
+
+1
+
+2.6
+
+700 K; log g: 4.0; fsed=3 (sulfide)
+Ross 458C (Burgasser et al. 2010)
+
+1.5
+1.0
+0.5
+0.00.8
+
+10-17
+
+10-14
+
+1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6
+Wavelength (µm)
+
+2
+
+7
+3 4 5
+Wavelength (µm)
+
+10 12 15
+
+700 K; log g: 4.0; fsed=3 (sulfide)
+Ross 458C (Burgasser et al. 2010)
+
+10-14
+Flux (Watts/m2 /µm)
+
+Flux (Watts/m2 /µm)
+
+1.0
+
+10-16
+
+1
+
+550 K; log g: 3.7; fsed=2 (i on/sil)
+Ross 458C (Bu gasse et al. 2010)
+
+1.5
+
+10-15
+
+10-18
+
+1.0 1.2 1.4 1.6 1.8 2.0 2.2 2.4 2.6
+Wavelength (µm)
+
+2.0 1e−15
+
+800 K; log g: 4.0; cloudless
+Ross 458C (Burgasser et al. 2010)
+
+10-14
+Flux (Watts/m2 /µm)
+
+Flux (Wa s/m2 /µm)
+
+2.0 1e−15
+
+13
+
+10-15
+10-16
+10-17
+10-18
+1
+
+2
+
+7
+3 4 5
+Wavelength (µm)
+
+10 12 15
+
+F IG . 11.— Ross 458C near-infrared spectrum comparison between data and models. Three different models are compared to the observed spectrum and
+photometry of Ross 458C from Burgasser et al. (2010). The left panels show the near-infrared spectra; the right panels show the same spectra and models with
+near- and mid-infrared photometry. Yellow points show J, H, and K photometry; orange show Spitzer [3.6] and [4.5] photometry; red show WISE W 1, W 2,
+and W 3 photometry. The filters for the photometric bandpasses are shown with corresponding colors along the bottom. The top row shows a cloudless model
+spectrum that best matches the data, which has an effective temperature of 800 K and surface gravity log g=4.0. The middle row shows the best matching cloudy
+spectrum using iron and silicate clouds. The bottom row shows the best matching cloudy spectrum using sulfide clouds. Both cloudy models have significantly
+lower effective temperature (100-250 K cooler) than the cloudless best-matching model, but have similar (low) surface gravity. For this object, we can largely
+match the overall features of the spectrum using either iron/silicate clouds or sulfide clouds.
+
+14
+
+Morley et al.
+
+Burgasser et al. (2010) found that the surface gravity of
+Ross 458C must be low (log g=4.0) for models to match the
+observed spectrum. Likewise, we find that our best-fitting
+models have surface gravities of 4.0 (cloudless), 3.7 (silicate
+clouds), and 4.0 (sulfide clouds).
+We conclude that we do not need to invoke a reemergence
+of iron and silicate clouds into the photosphere of Ross 458C
+to reproduce the observed spectrum. Instead, we are able to
+reproduce the spectrum using the sulfide clouds which are naturally expected to form in the photospheres of cool T dwarfs.
+Section 5.2 contains additional discussion on which cloud
+species we expect to be important.
+The very red slope to the L band spectrum of Ross 458C—
+much redder than all the models—is reminiscent of the behavior of some cloudy L dwarfs, including 2MASS2224 and
+DE 0255 (L3.5 and L9 respectively) and may be a signature
+of very small dust grains (Stephens et al. 2009).
+The discrepancies at 4.5 µm are likely to be a result of nonequilibrium chemistry, which is not included in these models.
+This effect is discussed in more detail in Section 4.4.
+4.3.2. UGPS J072227.51-054031.2
+UGPS J072227.51-054031.2 (hereafter UGPS 0722–05) is
+a T9 or T10 dwarf with an effective temperature of approximately 500 K, discovered by Lucas et al. (2010). Previous
+spectral analysis with cloudless models has been unsuccessful at modeling the flux in the near-infrared in Y and J bands
+(Leggett et al. 2012).
+In Figure 12 we plot the near-infrared spectra published in
+Lucas et al. (2010) and Leggett et al. (2012) with the cloudy
+and cloudless models that are fit by eye to be the closest
+representations of the data. We also show J, H, K and
+Spitzer photometry (Lucas et al. 2010) and WISE photometry
+(Kirkpatrick et al. 2012). These models have similar temperatures and gravities to previous studies; Leggett et al. (2012)
+presented fits with Teff between 492 and 550 K and log g=3.52
+to 5.0, whereas our fits have Teff of 600 K (cloudless) and 500
+K (with sulfide clouds) and both have log g=4.5.
+Note that the flux in Y and J in cloudless models is systematically too high. The opacity of the sulfide clouds provides
+a natural mechanism to decrease the flux in Y and J and increase the flux in H and K bands. The match to the models
+is still not perfect. This may be due in part to incomplete line
+lists for methane; these cold objects have a significant amount
+of CH4 in the atmosphere, which absorbs strongly in the near
+infrared. The discrepancy at 4.5 µm is most likely due to absorption of CO as a result of non-equilibrium chemistry (see
+Section 4.4). Outstanding issues in T dwarf modeling are discussed in Section 5.3.
+4.4. Non-Equilibrium Chemistry
+We note that both of our preferred sulfide cloud models
+predict brighter M band (4.5 µm) photometry than is observed. This is likely a consequence of our neglect of nonequilibrium mixing of CO in this study. As first predicted by
+Fegley & Lodders (1996), such mixing is an important process in the atmospheres of brown dwarfs (Noll et al. 1997;
+Marley et al. 2002; Saumon et al. 2006; Stephens et al. 2009)
+as it is in solar system giants (Barshay & Lewis 1978) and the
+relative impact of the mixing increases with decreasing gravity (Hubeny & Burrows 2007; Barman et al. 2011). Absorption by excess atmospheric CO decreases the thermal emission in M band and is likely responsible for the mismatches
+
+seen in Figures 11 and 12, particularly for the lower gravity
+Ross 458C.
+The formation of the clouds considered in this study does
+not involve the species most affected by non-equilibrium
+chemistry such as CO and CH4 . The cloud models will
+therefore be only minimally affected by the changes in the
+pressure-temperature profile of the atmosphere due to the
+changes in gas opacity. However, the overall spectra of models will look quite different in regions where CO absorbs
+strongly, such as the 4.5 µm feature, so future, more comprehensive fits of sulphide cloud models to observations will
+have to include non-equilibrium models.
+5. DISCUSSION
+5.1. Formation of Clouds
+Clouds must form in brown dwarf atmospheres as they cool;
+there is no way to avoid the condensation of different species
+as the atmosphere reaches lower effective temperatures. In
+these models, we parameterize the opacity of clouds by creating a distribution of cloud material in the atmosphere which
+has a distribution of cloud particle sizes. Within the models,
+we can change those distributions. A cloud that sediments
+into a small number of large particles will settle into a thin
+layer and will not significantly change the emergent spectrum;
+the same cloud material organized into an extended cloud with
+small particle sizes will have a dramatic effect on the model
+spectrum.
+For these reasons, we require a model of cloud particle sizes
+and distribution as well as the underlying chemistry. When we
+consider models that include new or different clouds, we do
+not change any of the underlying chemistry of condensation;
+we change the opacity of the condensate particles and in doing
+so modify the effect that the cloud formation has on emergent
+flux.
+
+5.2. Sulfide or Silicate Clouds?
+Burgasser et al. (2010) invoked the reemergence of silicate
+clouds to explain the spectrum of Ross 458C. We suggest instead that the initial emergence of sulfide clouds would have
+a similar effect on the spectrum and provide a more natural
+explanation for the results.
+From observations, it is clear that the range in T dwarf colors just following the L/T transition is small; spectra of T
+dwarfs show no evidence that clouds still affect the emergent
+flux for objects slightly cooler than this transition. This observation suggests that the iron and silicate clouds have dissipated between 1400 and 1200 K (for typical field dwarfs)
+and are no longer important in T dwarf atmospheres. If iron
+and silicate clouds were sometimes important in T dwarf atmospheres, we would expect to see a population of relatively
+quite red objects at effective temperatures between that of
+Ross 458C and the L dwarfs; no brown dwarf with these properties has been observed.
+As T dwarfs cool, the range in observed infrared colors increases; a population of red T dwarfs develops, which are redder in the near-infrared than cloudless models predict. Based
+on these observations, we favor a mechanism that cannot
+strongly alter Teff ∼900-1200 K T dwarf atmospheres, but naturally reddens Teff .800 K T dwarfs.
+The emergence of sulfide clouds provides that natural explanation for this range in T dwarf colors at low effective temperatures. Just as the iron and silicate clouds condense in the
+photospheres of L dwarfs and change their observed spectra,
+
+Neglected Clouds in Cool Brown Dwarfs
+
+15
+
+1e−15
+
+550 K; l g g: 5.0; cl udless
+UGPS 0722-05 (Lucus et al. 2010)
+
+550 K; log g: 5.0; cloudless
+UGPS 0722-05 (Lucus et al. 2010)
+UGPS 0722-05 (Leggett et al. 2012)
+
+10-14
+
+UGPS 0722-05 (Leggett et al. 2012)
+Flux (Watts/m2 /µm)
+
+Flux (Watts/m2 /µm)
+
+2.5
+2.0
+1.5
+1.0
+
+10-15
+10-16
+10-17
+
+0.5
+10-18
+0.0
+
+1.0
+
+1.5
+
+2.0
+2.5
+3.0
+Wavelength (µm)
+
+3.5
+
+1
+
+4.0
+
+2
+
+4 5
+7
+3
+Wavelength (µm)
+
+10 12 15
+
+1e−15
+
+500 K; l g g: 4.5; fsed=5
+UGPS 0722-05 (Lucus et al. 2010)
+
+UGPS 0722-05 (Leggett et al. 2012)
+
+2.0
+1.5
+1.0
+
+500 K; log g: 4.5; fsed=5
+UGPS 0722-05 (Lucus et al. 2010)
+UGPS 0722-05 (Leggett et al. 2012)
+
+10-14
+
+Flux (Watts/m2 /µm)
+
+Flux (Watts/m2 /µm)
+
+2.5
+
+10-15
+10-16
+10-17
+
+0.5
+10-18
+0.0
+
+1.0
+
+1.5
+
+2.0
+2.5
+3.0
+Wavelength (µm)
+
+3.5
+
+4.0
+
+1
+
+2
+
+4 5
+7
+3
+Wavelength (µm)
+
+10 12 15
+
+F IG . 12.— UGPS 0722–05 near-infrared spectrum comparison. Two different models are compared to the observed spectrum of UGPS 0722–05 from
+Lucas et al. (2010). As in Figure 11, the left panels show the near-infrared spectra; the right panels show the same spectra and models with near- and midinfrared photometry. Yellow points show J, H, and K photometry; orange show Spitzer [3.6] and [4.5] photometry; red show WISE W 1, W 2, and W 3 photometry.
+The filters for the photometric bandpasses are shown with corresponding colors along the bottom. The top plot shows a cloudless model spectrum that best
+matches the data, which has an effective temperature of 550 K and surface gravity log g=5.0. The bottom plot shows the best matching cloudy spectrum using
+sulfide clouds; it has an effective temperature of 500 K, log g=4.5, and fsed =5.
+
+the sulfide clouds begin to condense in the photospheres of T
+dwarfs with temperatures cooler than 900 K, changing their
+observed spectra.
+We have not yet investigated whether the sulfide clouds will
+have identifiable spectral features that would confirm their
+presence in T dwarf atmospheres, but given the features in
+the sulfide indices of refraction (see Figure 2) these features
+would likely be in the mid-infrared.
+5.3. Outstanding Issues In T Dwarf Models
+There are several challenges in modeling T dwarfs that have
+not yet been addressed in these calculations. Because of the
+high densities in brown dwarf atmospheres, sodium and potassium bands at optical wavelengths are extremely pressurebroadened in T dwarf spectra (Tsuji et al. 1999; Burrows et al.
+2000; Allard et al. 2005, 2007). The wings of these broadened bands extend into the near-infrared in Y and J bands,
+creating additional opacity at those wavelengths. For these
+calculations, we use the line broadening treatment outlined in
+
+Burrows et al. (2000), which is somewhat ad hoc and potentially creates some inaccuracies in the model flux in Y and J
+bands. A calculation of the molecular potentials for potassium
+and sodium in these high pressure environments, as is carried
+out in Allard et al. (2005, 2007), would improve the accuracy
+of these models.
+Another challenge in modeling T dwarf spectra is the inadequacies of methane opacity calculations; methane is the only
+important gas-phase absorber with inadequate opacity measurements or calculations. Uncertainties in methane absorption bands create inaccuracies in T dwarf models, especially
+in H band where it is a very strong absorber (Saumon et al.
+2012).
+5.4. Breakup of Na2 S Cloud
+Sulfide clouds could form partial cloud layers with patchy
+clouds. One way to infer patchy cloud cover is to observe variability in photometric colors; variability can indicate high-contrast cloud features rotating in and out of view.
+
+16
+
+Morley et al.
+
+Radigan et al. (2012) studied objects at the L/T transition and
+inferred that the iron and silicate clouds could be in the process of breaking up and forming patchy clouds in those atmospheres. A similar study of the variability of cool T dwarfs
+could reveal a similar physical process in sulfide clouds.
+5.5. Constraining Cloud Models with More Data
+A larger number of high fidelity spectra of the coldest T
+dwarfs would help to constrain these cloudy models. Currently there are a few objects with effective temperatures
+cooler than 700 K with moderate resolution spectra. A larger
+sample of objects would give us better statistics on the overall population of T dwarfs, with different surface gravities,
+metallicities, and cloud structures.
+5.6. Water Clouds
+At cooler effective temperatures, water clouds will condense in brown dwarf atmospheres (Burrows et al. 2003).
+Oxygen is 300 times more abundant than sodium in a solarcomposition gas and the silicate clouds only use 20% of the
+total oxygen in the atmosphere, so water clouds will be much
+more massive and important in shaping the emergent flux.
+As missions like WISE find colder objects (Kirkpatrick et al.
+2011; Cushing et al. 2011) and these objects are observed
+spectroscopically, future models of brown dwarfs will need
+to include the condensation of these more volatile clouds.
+Before the water clouds condense, Lodders (1999);
+Lodders & Fegley (2006) predict that RbCl and CsCl will
+condense; however, the abundances of Cs and Rb are very
+low (Lodders 2003) so these clouds will be optically thin. If
+equilibrium conditions prevail, NH4 H2 PO4 would also condense (Fegley & Lodders 1994; Visscher et al. 2006) with a
+mass similar to that of the Na2 S cloud. Whether NH4 H2 PO4
+condenses or P remains in the gas phase as PH3 (as on Jupiter
+and Saturn) deserves further study to examine potential effects
+on the spectra of the coolest brown dwarfs.
+5.7. Application to Exoplanet Atmospheres
+Observations and models of T dwarfs provide a testbed to
+study planetary atmospheres. While brown dwarfs are more
+massive than planets, the atmospheres of T dwarfs have similar effective temperatures to those of young giant planets
+(Burrows et al. 1997; Fortney et al. 2008). The study of T
+dwarfs provides crucial tests of cloudy atmosphere models
+that will be applicable to directly-imaged exoplanet atmospheres.
+Cloud models designed originally for brown dwarfs are already being applied to exoplanets. Cloud models with iron
+and silicate clouds were originally developed to model L
+dwarf atmospheres; these models have been successfully applied to observations of the only directly imaged multiple
+planet system, HR 8799. Several studies of the HR 8799
+planets have shown that the iron and silicate clouds play
+a significant role in their atmospheres (Marois et al. 2008;
+Barman et al. 2011; Galicher et al. 2011; Bowler et al. 2010;
+Currie et al. 2011; Madhusudhan et al. 2011; Marley et al.
+2012).
+
+As instruments like the Gemini Planet Imager and SPHERE
+begin to discover new planets in the next few years, we will be
+able to apply brown dwarf models to colder planetary atmospheres in which clouds will likely play a key role in shaping
+their spectra.
+6. SUMMARY
+Cloud formation is a natural and unavoidable phenomenon
+in cool substellar atmospheres. At temperatures cooler than
+those of L dwarfs, chemistry dictates that additional condensates, beyond the silicates and iron, must form. We have examined the effect of including the most abundant of these
+lower-temperature condensates, Cr, MnS, Na2 S, ZnS, and
+KCl, in brown dwarf model atmospheres. Within the framework of the Ackerman & Marley (2001) cloud model, we
+have investigated the opacity of these clouds over a wide
+range of parameter space, across the relevant range of T
+dwarfs, to the warmest Y dwarfs. From our suite of models from 400 to 1300 K, log g=4.0 to 5.5, fsed =2 to 5, we have
+shown the likely role that these low-Teff clouds, dominated by
+sulfides, play in these cool atmospheres.
+Model spectra were compared to two T dwarfs, Ross 458C
+and UGPS 0722–05. These two objects have red near-infrared
+colors and are not well-matched by cloudless models. Model
+spectra that include the sulfide clouds match the observed
+spectra of both objects more accurately than cloudless models.
+The photometric colors of the cloudy models were calculated and compared to the full population of brown dwarfs
+with parallax measurements. This analysis shows that the sulfide clouds provide a mechanism to match the near-infrared
+colors of observed brown dwarfs. The agreement is particularly good in J − H, while in J − K the models are somewhat too red. WISE observations of the coolest T dwarfs and
+warmest Y dwarfs indicate the these new models fit observations better than cloud-free models.
+Our results indicate that understanding the opacity of condensates in brown dwarf atmospheres of all Teff is necessary
+to accurately determine the physical characteristics of the observed objects.
+We thank Rabah Khenata and the rest of his team in Algeria for providing calculations of optical properties for sodium
+sulfide. We thank Adam Burgasser for providing the spectrum
+for Ross 458C. We thank Katharina Lodders for providing the
+condensation chemistry tables used in the model calculations
+as well as other very helpful advice and suggestions. We also
+thank the anonymous referee for his or her suggestions. Based
+on observations obtained at the Gemini Observatory, which
+is operated by the Association of Universities for Research
+in Astronomy, Inc., under a cooperative agreement with the
+NSF on behalf of the Gemini partnership: the National Science Foundation (United States), the Science and Technology Facilities Council (United Kingdom), the National Research Council (Canada), CONICYT (Chile), the Australian
+Research Council Australia),Ministério da Ciência, Tecnologia e Inovação (Brazil) and Ministerio de Ciencia, Tecnología
+e Innovación Productiva (Argentina).
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, ApJ, 556, 872
+Allard, F., Allard, N. F., Homeier, D., Kielkopf, J., McCaughrean, M. J., &
+Spiegelman, F. 2007, A&A, 474, L21
+
+Allard, F., Hauschildt, P. H., Alexander, D. R., Tamanai, A., & Schweitzer,
+A. 2001, ApJ, 556, 357
+Allard, F., Hauschildt, P. H., Baraffe, I., & Chabrier, G. 1996, ApJ, 465,
+L123
+
+Neglected Clouds in Cool Brown Dwarfs
+Allard, N. F., Allard, F., & Kielkopf, J. F. 2005, A&A, 440, 1195
+Artigau, É., Bouchard, S., Doyon, R., & Lafrenière, D. 2009, ApJ, 701, 1534
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009, ARA&A, 47, 481
+Barman, T. S., Macintosh, B., Konopacky, Q. M., & Marois, C. 2011, ApJ,
+733, 65
+Barshay, S. S., & Lewis, J. S. 1978, Icarus, 33, 593
+Becklin, E. E., & Zuckerman, B. 1988, Nature, 336, 656
+Blake, C. H., Charbonneau, D., White, R. J., Marley, M. S., & Saumon, D.
+2007, ApJ, 666, 1198
+Bowler, B. P., Liu, M. C., Dupuy, T. J., & Cushing, M. C. 2010, ApJ, 723,
+850
+Burgasser, A. J., Marley, M. S., Ackerman, A. S., Saumon, D., Lodders, K.,
+Dahn, C. C., Harris, H. C., & Kirkpatrick, J. D. 2002, ApJ, 571, L151
+Burgasser, A. J., et al. 2010, ApJ, 725, 1405
+Burningham, B., et al. 2011, MNRAS, 414, 3590
+Burrows, A., Burgasser, A. J., Kirkpatrick, J. D., Liebert, J., Milsom, J. A.,
+Sudarsky, D., & Hubeny, I. 2002, ApJ, 573, 394
+Burrows, A., Guillot, T., Hubbard, W. B., Marley, M. S., Saumon, D.,
+Lunine, J. I., & Sudarsky, D. 2000, ApJ, 534, L97
+Burrows, A., Hubbard, W. B., Lunine, J. I., & Liebert, J. 2001, Reviews of
+Modern Physics, 73, 719
+Burrows, A., Sudarsky, D., & Hubbard, W. B. 2003, ApJ, 594, 545
+Burrows, A., Sudarsky, D., & Hubeny, I. 2006, ApJ, 650, 1140
+Burrows, A., et al. 1997, ApJ, 491, 856
+Currie, T., et al. 2011, ApJ, 729, 128
+Cushing, M. C., et al. 2006, ApJ, 648, 614
+—. 2008, ApJ, 678, 1372
+—. 2011, ApJ, 743, 50
+de Kok, R. J., Helling, C., Stam, D. M., Woitke, P., & Witte, S. 2011, A&A,
+531, A67
+Dupuy, T. J., & Liu, M. C. 2012, ApJS, 201, 19
+Faherty, J. K., et al. 2012, ApJ, 752, 56
+Fegley, B. J., & Lodders, K. 1994, Icarus, 110, 117
+—. 1996, ApJ, 472, L37
+Fortney, J. J. 2005, MNRAS, 364, 649
+Fortney, J. J., Marley, M. S., Saumon, D., & Lodders, K. 2008, ApJ, 683,
+1104
+Freedman, R. S., Marley, M. S., & Lodders, K. 2008, ApJS, 174, 504
+Galicher, R., Marois, C., Macintosh, B., Barman, T., & Konopacky, Q. 2011,
+ApJ, 739, L41
+Geballe, T. R., Saumon, D., Golimowski, D. A., Leggett, S. K., Marley,
+M. S., & Noll, K. S. 2009, ApJ, 695, 844
+Helling, C., & Woitke, P. 2006, A&A, 455, 325
+Helling, C., et al. 2008, MNRAS, 391, 1854
+Hodapp, K. W., et al. 2003, PASP, 115, 1388
+Hubeny, I., & Burrows, A. 2007, ApJ, 669, 1248
+Huffman, D. R., & Wild, R. L. 1967, Physical Review, 156, 989
+Khachai, H., Khenata, R., Bouhemadou, A., Haddou, A., Reshak, A. H.,
+Amrani, B., Rached, D., & Soudini, B. 2009, Journal of Physics
+Condensed Matter, 21, 095404
+Kirkpatrick, J. D. 2005, ARA&A, 43, 195
+Kirkpatrick, J. D., et al. 2011, ApJS, 197, 19
+—. 2012, ApJ, 753, 156
+Knapp, G. R., et al. 2004, AJ, 127, 3553
+Leggett, S. K., Marley, M. S., Freedman, R., Saumon, D., Liu, M. C.,
+Geballe, T. R., Golimowski, D. A., & Stephens, D. C. 2007a, ApJ, 667,
+537
+Leggett, S. K., Saumon, D., Marley, M. S., Geballe, T. R., Golimowski,
+D. A., Stephens, D., & Fan, X. 2007b, ApJ, 655, 1079
+Leggett, S. K., et al. 2006, MNRAS, 373, 781
+—. 2012, ApJ, 748, 74
+Lodders, K. 1999, ApJ, 519, 793
+—. 2002, ApJ, 577, 974
+—. 2003, ApJ, 591, 1220
+
+17
+
+—. 2009, ArXiv e-prints
+Lodders, K., & Fegley, B. 2002, Icarus, 155, 393
+—. 2006, Astrophysics Update 2 (Springer Praxis Books, Berlin: Springer,
+2006)
+Lucas, P. W., et al. 2010, MNRAS, 408, L56
+Lunine, J. I., Hubbard, W. B., Burrows, A., Wang, Y.-P., & Garlow, K. 1989,
+ApJ, 338, 314
+Lunine, J. I., Hubbard, W. B., & Marley, M. S. 1986, ApJ, 310, 238
+Madhusudhan, N., Burrows, A., & Currie, T. 2011, ApJ, 737, 34
+Mainzer, A. K., et al. 2007, ApJ, 662, 1245
+Marley, M. 2000, in Astronomical Society of the Pacific Conference Series,
+Vol. 212, From Giant Planets to Cool Stars, ed. C. A. Griffith &
+M. S. Marley, 152
+Marley, M. S., & McKay, C. P. 1999, Icarus, 138, 268
+Marley, M. S., Saumon, D., Cushing, M., Ackerman, A. S., Fortney, J. J., &
+Freedman, R. 2012, ApJ, 754, 135
+Marley, M. S., Saumon, D., & Goldblatt, C. 2010, ApJ, 723, L117
+Marley, M. S., Saumon, D., Guillot, T., Freedman, R. S., Hubbard, W. B.,
+Burrows, A., & Lunine, J. I. 1996, Science, 272, 1919
+Marley, M. S., Seager, S., Saumon, D., Lodders, K., Ackerman, A. S.,
+Freedman, R. S., & Fan, X. 2002, ApJ, 568, 335
+Marois, C., Macintosh, B., Barman, T., Zuckerman, B., Song, I., Patience, J.,
+Lafrenière, D., & Doyon, R. 2008, Science, 322, 1348
+McKay, C. P., Pollack, J. B., & Courtin, R. 1989, Icarus, 80, 23
+Montaner, A., Galtier, M., Benoit, C., & Bill, H. 1979, Physica Status Solidi
+Applied Research, 52, 597
+Nakajima, T., Oppenheimer, B. R., Kulkarni, S. R., Golimowski, D. A.,
+Matthews, K., & Durrance, S. T. 1995, Nature, 378, 463
+Noll, K. S., Geballe, T. R., & Marley, M. S. 1997, ApJ, 489, L87
+Oppenheimer, B. R., Kulkarni, S. R., Matthews, K., & Nakajima, T. 1995,
+Science, 270, 1478
+Querry, M. R. 1987, Optical Constants of Minerals and Other Materials
+From the Millimeter to the Ultraviolet (U.S. Army Armament Munitions
+Chemical Command)
+Radigan, J., Jayawardhana, R., Lafrenière, D., Artigau, É., Marley, M., &
+Saumon, D. 2012, ApJ, 750, 105
+Richard, C., et al. 2012, J. Quant. Spec. Radiat. Transf., 113, 1276
+Saumon, D., & Marley, M. S. 2008, ApJ, 689, 1327
+Saumon, D., Marley, M. S., Abel, M., Frommhold, L., & Freedman, R. S.
+2012, ApJ, 750, 74
+Saumon, D., Marley, M. S., Cushing, M. C., Leggett, S. K., Roellig, T. L.,
+Lodders, K., & Freedman, R. S. 2006, ApJ, 647, 552
+Saumon, D., et al. 2007, ApJ, 656, 1136
+Simcoe, R. A., et al. 2008, in Society of Photo-Optical Instrumentation
+Engineers (SPIE) Conference Series, Vol. 7014, Society of Photo-Optical
+Instrumentation Engineers (SPIE) Conference Series
+Simcoe, R. A., et al. 2010, in Society of Photo-Optical Instrumentation
+Engineers (SPIE) Conference Series, Vol. 7735, Society of Photo-Optical
+Instrumentation Engineers (SPIE) Conference Series
+Stashchuk, V. S., Dobrovolskaya, M. T., & Tkachenko, S. N. 1984, Optics
+and Spectroscopy, 56, 594
+Stephens, D. C., et al. 2009, ApJ, 702, 154
+Tokunaga, A. T., & Vacca, W. D. 2005, PASP, 117, 421
+Toon, O. B., McKay, C. P., Ackerman, T. P., & Santhanam, K. 1989, Journal
+of Geophysical Research, 94, 16287
+Tsuji, T., Ohnaka, K., & Aoki, W. 1999, ApJ, 520, L119
+Tsuji, T., Ohnaka, K., Aoki, W., & Nakajima, T. 1996, A&A, 308, L29
+Visscher, C., Lodders, K., & Fegley, Jr., B. 2010, ApJ, 716, 1060
+Visscher, C., Lodders, K., & Fegley, B. J. 2006, ApJ, 648, 1181
+Witte, S., Helling, C., Barman, T., Heidrich, N., & Hauschildt, P. H. 2011,
+A&A, 529, A44
+Witte, S., Helling, C., & Hauschildt, P. H. 2009, A&A, 506, 1367
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011, MNRAS, 413, 1828
+
+

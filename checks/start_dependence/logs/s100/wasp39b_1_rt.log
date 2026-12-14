@@ -1,0 +1,30 @@
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/start_dependence/s100.py", line 155, in <module>
+    do_rt(sys.argv[2], int(sys.argv[3]))
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/start_dependence/s100.py", line 117, in do_rt
+    ll = np.array([logl(ya, g) for g in grid])
+                   ^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/start_dependence/s100.py", line 113, in logl
+    return float(pipe._rt_val((fwd.aux_from_y(y, t[:nct]), t))[0])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/src/retrieval_framework/pipeline.py", line 552, in _rt_val
+    depth = self.fwd.rt_depth(aux, *self.rt_args(theta))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/src/retrieval_framework/retrieval_forward.py", line 362, in rt_depth
+    cloudy = self.rt.transmission_depth_r(vmr, vmr_h2, T_art, mmw_art, jnp.asarray(lnR0), vmr_he=vmr_he, **kw)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/exojax_rt.py", line 290, in transmission_depth_r
+    return _finish(_accumulate_dtau_ckd(*column, **extinction))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_rt_opacity.py", line 136, in _accumulate_dtau_ckd
+    ok = _column_ok(T_art, mmw_art, {**{key: vmr[key] for key in mols}, "H2": vmr_h2, "He": vmr_he})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_rt_opacity.py", line 98, in _column_ok
+    raise ValueError(
+ValueError: the RT column is outside what the model covers: mean molecular weight (amu) spans [nan, nan], allowed [1.008, inf]; H2O mixing ratio spans [nan, nan], allowed [0, 1]; CO2 mixing ratio spans [nan, nan], allowed [0, 1]; CO mixing ratio spans [nan, nan], allowed [0, 1]; CH4 mixing ratio spans [nan, nan], allowed [0, 1]; SO2 mixing ratio spans [nan, nan], allowed [0, 1]; HCN mixing ratio spans [nan, nan], allowed [0, 1]; C2H2 mixing ratio spans [nan, nan], allowed [0, 1]; H2S mixing ratio spans [nan, nan], allowed [0, 1]; NH3 mixing ratio spans [nan, nan], allowed [0, 1]; OCS mixing ratio spans [nan, nan], allowed [0, 1]; SH mixing ratio spans [nan, nan], allowed [0, 1]; SO mixing ratio spans [nan, nan], allowed [0, 1]; H2CO mixing ratio spans [nan, nan], allowed [0, 1]; CS mixing ratio spans [nan, nan], allowed [0, 1]; H2 mixing ratio spans [nan, nan], allowed [0, 1]; He mixing ratio spans [nan, nan], allowed [0, 1]. Reject the column: nothing is clamped.

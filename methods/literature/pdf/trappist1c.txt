@@ -1,0 +1,2209 @@
+Draft version January 6, 2025
+Typeset using LATEX twocolumn style in AASTeX631
+
+Promise and Peril: Stellar Contamination and Strict Limits on the Atmosphere Composition of
+TRAPPIST-1c from JWST NIRISS Transmission Spectra
+Michael Radica ,1, 2, ∗ Caroline Piaulet-Ghorayeb ,1, 2, † Jake Taylor ,3 Louis-Philippe Coulombe ,2
+Björn Benneke ,2 Loic Albert ,2 Étienne Artigau ,2, 4 Nicolas B. Cowan ,5, 6 René Doyon ,2, 4
+David Lafrenière ,2 Alexandrine L’Heureux ,2 and Olivia Lim 2
+
+arXiv:2409.19333v3 [astro-ph.EP] 3 Jan 2025
+
+1 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+2 Institut Trottier de Recherche sur les Exoplanètes and Département de Physique, Université de Montréal, 1375 Avenue
+
+Thérèse-Lavoie-Roux, Montréal, QC, H2V 0B3, Canada
+3 Department of Physics, University of Oxford, Parks Rd, Oxford OX1 3PU, UK
+4 Observatoire du Mont-Mégantic, Université de Montréal, Montréal, QC H3C 3J7, Canada
+5 Department of Physics, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+6 Department of Earth and Planetary Sciences, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+
+(Received; Revised; Accepted)
+
+Submitted to ApJL
+ABSTRACT
+Attempts to probe the atmospheres of rocky planets around M dwarfs present both promise and peril.
+While their favorable planet-to-star radius ratios enable searches for even thin secondary atmospheres,
+their high activity levels and high-energy outputs threaten atmosphere survival. Here, we present
+the 0.6–2.85 µm transmission spectrum of the 1.1 R⊕ , ∼340 K rocky planet TRAPPIST-1 c obtained
+over two JWST NIRISS/SOSS transit observations. Each of the two spectra displays 100–500 ppm
+signatures of stellar contamination. Despite being separated by 367 days, the retrieved spot and faculae
+properties are consistent between the two visits, resulting in nearly identical transmission spectra.
+Jointly retrieving for stellar contamination and a planetary atmosphere reveals that our spectrum can
+rule out hydrogen-dominated, ≲300× solar metallicity atmospheres with effective surface pressures
+down to 10 mbar at the 3-σ level. For high-mean molecular weight atmospheres, where O2 or N2 is the
+background gas, our spectrum disfavors partial pressures of more than ∼10 mbar for H2 O, CO, NH3 and
+CH4 at the 2-σ level. Similarly, under the assumption of a 100% H2 O, NH3 , CO, or CH4 atmosphere,
+our spectrum disfavors thick, >1 bar atmospheres at the 2-σ level. These non-detections of spectral
+features are in line with predictions that even heavier, CO2 -rich, atmospheres would be efficiently lost
+on TRAPPIST-1 c given the cumulative high-energy irradiation experienced by the planet. Our results
+further stress the importance of robustly accounting for stellar contamination when analyzing JWST
+observations of exo-Earths around M dwarfs, as well as the need for high-fidelity stellar models to
+search for the potential signals of thin secondary atmospheres.
+
+Keywords: Exoplanets (498); Extrasolar Rocky Planets (511); Exoplanet atmospheres (487); Planetary
+atmospheres (1244); Low mass stars (2050)
+1. INTRODUCTION
+
+Corresponding author: Michael Radica
+radicamc@uchicago.edu
+∗ NSERC Postdoctoral Fellow
+† E. Margaret Burbridge Postdoctoral Fellow
+
+The detection and characterization of the atmospheres
+of rocky, Earth-sized planets is one of the key science
+goals of JWST. Not only is the presence of an atmosphere a top-level requirement for potential habitability (Grenfell 2020), but constraining the composition of
+terrestrial planet atmospheres also has direct implications for our understanding of the formation and evo-
+
+2
+
+Radica et al.
+
+lution of small planet atmospheres (Turbet et al. 2023;
+Krissansen-Totton & Fortney 2022; Krissansen-Totton
+2023; Bolmont et al. 2017; Zahnle & Catling 2017).
+In recent years, the focus of such studies has been on
+small planets orbiting M dwarf stars, as the small size
+of late-type stars boosts the planet’s atmosphere signal,
+either in transmission or emission, compared to Sun-like
+stars (e.g., De Wit et al. 2016; Wakeford et al. 2019;
+Kreidberg et al. 2019; Lim et al. 2023; May et al. 2023;
+Greene et al. 2023; Zhang et al. 2024; Kirk et al. 2024).
+However, the potential promise of increased atmosphere observability also comes with a corresponding
+peril for atmosphere retention. Late-type stars have significantly longer pre-main sequence phases than Sun-like
+stars, during which time orbiting planets are subjected
+to large amounts of high-energy radiation (Wordsworth
+& Pierrehumbert 2013; Wheatley et al. 2017). Even at
+late times, during the M dwarf’s main sequence phase,
+they still maintain large outputs of high energy radiation, with LX /Lbol ratios significantly higher than those
+of earlier-type stars (Pizzolato et al. 2003; Wright et al.
+2011; Wheatley et al. 2017; Loyd et al. 2021), reaching
+up to ∼2000× that of the Sun for ultra-cool M dwarfs
+like TRAPPIST-1 (Wheatley et al. 2017; Bourrier et al.
+2017). The increased amounts of high energy radiation
+received by M dwarf planets results in the potential for
+corresponding increases in the efficiency of atmosphere
+loss processes (e.g., Wordsworth & Pierrehumbert 2013;
+Luger & Barnes 2015; Bolmont et al. 2017; Turbet et al.
+2023), resulting in uncertainty as to whether rocky planets around M dwarf stars can retain atmospheres to the
+present day (Zahnle & Catling 2017).
+Moreover, late-type stars also maintain higher levels of activity and photospheric inhomogeneities (i.e.,
+the presence of spots and faculae) than Sun-like stars
+(Peacock et al. 2019; Loyd et al. 2021). Unocculted
+spots and faculae on the host star’s photosphere (i.e.,
+inhomogeneities that lie outside of a planet’s transit
+chord), in particular, are a pernicious problem preventing the detection of atmospheres around Earth-like planets orbiting M dwarfs via transit observations (Rackham et al. 2018, 2019; Wakeford et al. 2019; Garcia
+et al. 2022; TRAPPIST-1 JWST Community Initiative
+et al. 2024; Rackham & de Wit 2024). The presence
+of unocculted inhomogeneities can impart spurious features on the transmission spectra of rocky planets, which
+can often be significantly larger than expected atmosphere features (Rackham et al. 2018, 2023; Lim et al.
+2023; TRAPPIST-1 JWST Community Initiative et al.
+2024; Rackham & de Wit 2024). This phenomenon
+is often referred to as the transit light source effect
+(TLSE). Despite these challenges, transit observations
+
+using the Hubble Space Telescope (HST) and now with
+JWST, have been able to widely rule out cloud-free,
+H/He-dominated atmospheres for rocky M dwarf planets (De Wit et al. 2016; Wakeford et al. 2019; Garcia
+et al. 2022; Libby-Roberts et al. 2022; Lim et al. 2023;
+Lustig-Yaeger et al. 2023; Cadieux et al. 2024; Damiano et al. 2024; Kirk et al. 2024), although such extended atmospheres are often already disfavoured based
+on mass and radius measurements alone (e.g., Agol et al.
+2021). In many cases though, the TLSE, still prevents us
+from robustly probing secondary, or high-mean molecular weight atmospheres in transmission (e.g., Wakeford
+et al. 2019; Lim et al. 2023; Cadieux et al. 2024; May
+et al. 2023; Moran et al. 2023).
+Observations of M dwarf planets in eclipse geometry
+circumvent the TLSE problem but bring with them their
+own sets of challenges: the planet’s orbital eccentricity
+must be well known to calculate the phase of the eclipse,
+emission observations favour planets with high temperatures potentially ruling out habitable-zone worlds, etc.
+Though, even without the impacts of the TLSE, emission studies of rocky M-dwarf planets, both in the JWST
+era and previously, have either been negative (i.e., favour
+atmosphereless interpretations; Kreidberg et al. 2019;
+Greene et al. 2023; Ih et al. 2023; Zhang et al. 2024;
+Mansfield et al. 2024; Xue et al. 2024) or unable to provide definitive evidence for the presence of a high-mean
+molecular weight (MMW) atmosphere (e.g., Zieba et al.
+2023; Lincowski et al. 2023), often due to degeneracies
+between atmospheric absorption and surface reflectivity
+(e.g., Ih et al. 2023; Lincowski et al. 2023).
+Here, we present transit observations of TRAPPIST1 c with JWST NIRISS/SOSS. TRAPPIST-1 c is the
+second innermost planet (a=0.01580 AU, Teq =340 K) of
+the TRAPPIST-1 system, with a mass and radius of
+1.3× and 1.1× that of the Earth, respectively (Gillon
+et al. 2016; Ducrot et al. 2020; Agol et al. 2021). It
+was first observed in transit by De Wit et al. (2016)
+with HST/WFC3 from 1.1 – 1.7 µm. Their observations rule out cloud-free, H/He-dominated atmosphere
+scenarios at >10-σ, but lack the precision to constrain
+the presence of a wide range (e.g., H2 O-rich, Venus-like)
+of higher-MMW atmospheres.
+TRAPPIST-1 c was then observed in emission with
+JWST MIRI/F1500W photometry by Zieba et al. (2023)
+at 15 µm. Their dayside brightness temperature of
+380±31 K rules out thick (>10 bar), CO2 -rich atmospheres, but remains consistent with a thin (0.01 bar)
+atmosphere composed purely of CO2 , or trace amounts
+of CO2 in thinner (0.1 – 10 bar), O2 -dominated atmospheres at a ∼2σ level. This was then followed up by
+Lincowski et al. (2023) who compared the Zieba et al.
+
+TRAPPIST-1c with JWST NIRISS
+(2023) eclipse depth to a broader range of potential
+atmosphere scenarios using a self-consistent modelling
+framework. Their results generally agree with those
+of Zieba et al. (2023), in that trace amounts of CO2
+in a thin O2 -dominated atmosphere provide the best
+matches to the data. However, they also also find that
+∼0.1 bar pure-O2 , and even ≲3 bar steam atmospheres
+are consistent with the data within ≲2σ. Venus-like atmospheres, though, are disfavoured at ≳3σ.
+This paper is organized as follows. We present the observations and data analysis in Section 2. We describe
+our analysis of the stellar photosphere in Section 3, and
+joint modelling of the atmosphere and stellar contamination in Section 4. We then discuss our results in
+Section 5 and follow up with a short conclusion in Section 6.
+2. OBSERVATIONS & DATA ANALYSIS
+
+We observed two transits of TRAPPIST-1 c with the
+SOSS mode of JWST’s NIRISS instrument (Albert et al.
+2023; Doyon et al. 2023) as part of program GO 2589
+(PI: O. Lim). The first visit started at 18:37:51 UTC
+on October 28, 2022, and the second at 21:09:46 UTC
+on October 31, 2023. Each visit lasted a total of 4.6 hr,
+and consisted of 159 integrations with 18 groups per
+integration.
+2.1. Data Reduction
+We reduce the time series observations (TSO) with
+the exoTEDRF pipeline1 (Radica 2024; Feinstein et al.
+2023; Radica et al. 2023), closely following standard
+procedures as described in, e.g., Radica et al. (2024);
+Cadieux et al. (2024); Piaulet-Ghorayeb et al. (2024).
+Concretely, we perform the standard exoTEDRF stage
+1 calibrations, including the correction of 1/f noise
+at the group-level (that is, before ramp fitting) using
+the scale-achromatic-window method introduced in
+exoTEDRF v1.4.0. With this algorithm, we only use
+rows within 30 pixels of the trace to estimate the 1/f
+level, which can potentially help to reduce residual red
+noise in SOSS TSOs, particularly with high group numbers (e.g., Feinstein et al. 2023; Holmberg & Madhusudhan 2023). We then proceed with the standard Stage
+2 calibrations (e.g., flat field correction, bad pixel interpolation, etc.). Notably, we perform a “piecewise”
+background subtraction (e.g., Lim et al. 2023; FournierTondreau et al. 2024; Radica et al. 2024), whereby the
+standard STScI SOSS background model is scaled separately on either side of the background “step”, as we
+found that a single scaling for the whole detector did
+1 https://github.com/radicamc/exoTEDRF
+
+3
+
+not adequately remove the background signal. As a final
+step in the calibrations, we performed a principle component analysis (PCA) on the 2D detector images (e.g.,
+Coulombe et al. 2023; Radica et al. 2024) to identify
+any detector-level trends (i.e., mirror tilt events, trace
+position drifts), which could impact the light curves.
+We extract the stellar spectrum using a simple box
+aperture with a width of 40 pixels, as the dilution effects due to the SOSS first and second order overlap
+are expected to be negligible for transit measurements
+(Darveau-Bernier et al. 2022; Radica et al. 2022). Finally, there are several undispersed contaminants due
+to background field stars (so-called “order 0” contaminants) present on the detector for both visits, several of which partially intersect the target spectral
+traces. These contaminants are located at wavelengths
+0.670–0.675 µm, 1.642–1.658 µm, and 2.064–2.072 µm,
+for visit 1, and 0.975–1.001 µm, 1.251–1.279 µm, and
+1.567–1.578 µm for visit 2. We simply mask these contaminants in the extracted spectra.
+2.2. White Light Curve Fitting
+We construct white light curves for each visit and each
+order by summing all flux on the detector in order 1 (0.85
+– ∼2.8 µm), and only wavelengths <0.85 µm in order 2.
+We fit these white light curves using the flexible exoUPRF
+library (Radica 2024). For each visit, we jointly fit the
+first and second order white light curves, as in Radica
+et al. (2024). Concretely, we fit an astrophysical transit model, as computed by BATMAN (Kreidberg 2015),
+with the orbital parameters (T0 , the time of mid-transit,
+inc, the orbital inclination, and a/R∗ , the scaled orbital
+semi-major axis) shared between both orders, and the
+scaled planet radius, Rp /R∗ fit to each order individually. We, furthermore, assume a circular orbit and fix
+the orbital period to 2.421937 d (Agol et al. 2021). We
+fit, separately for each order, the two parameters of the
+quadratic limb darkening law, u1 , u2 ∈ [−1, 1], in order to avoid potential biases that can be introduced by
+employing the Kipping (2013), parameterization (e.g.,
+Coulombe et al. 2024). We also tested several other
+limb-darkening treatments but found that the choice of
+parameterization did not impact the final spectra.
+We also fit a systematics model to the light curve for
+each order. For each visit, the first component of the systematics model is a linear trend with time. TRAPPIST1 is well-known to be a highly active star (Lim et al.
+2023), and we, therefore, include a Gaussian process
+(GP) with a Matérn 3/2 kernel, to model residual red
+noise in the visit 1 light curves not captured by the
+aforementioned detrending. We train the GP on the
+timeseries of the second eigenvalue extracted from the
+
+4
+
+Radica et al.
+
+Visit 1
+
+Visit 2
+
+H Flux
+Detrended Flux [arbitr. units] Relative Flux
+
+1.0025
+1.0000
+0.9975
+0.9950
+0.9925
+0.9900
+4000
+2000
+
+1.0025
+1.0000
+0.9975
+0.9950
+0.9925
+142 ppm
+
+0
+500
+
+Counts
+
+Residuals
+(ppm)
+
+0.9900
+500 144 ppm
+
+20
+0
+
+2
+
+3
+
+1
+
+0
+
+1
+
+Time from Transit Midpoint [hrs]
+2
+
+1
+
+0
+
+1
+
+Residuals/Scatter
+
+2
+
+3
+
+3
+
+2
+
+1
+
+0
+
+1
+
+Time from Transit Midpoint [hrs]
+3
+
+2
+
+1
+
+0
+
+1
+
+Residuals/Scatter
+
+2
+
+3
+
+Figure 1. White light curves and fit results for both visits. Top row: Raw white light curves for order 1, with the best-fitting
+astrophysical + systematics model overplotted in black. A flare is visible in the pre-transit baseline for visit 2. Second row: Hα
+time series (in arbitrary units) for each visit. The time series is relatively quiescent in visit 1, but traces the flare structure in visit
+2. Third row : White light curves after removal of the systematics model described in Section 2. The best-fitting astrophysical
+transit model is overplotted in black, and the systematics model that has been removed from the data is shown in the blue
+dashed line. Fourth row : Residuals after the removal of the astrophysical and systematics models. Bottom row : Histogram of
+residuals.
+
+PCA, which roughly corresponds to sub-pixel drifts of
+the trace position on the detector, as we find this reduces the residual scatter in the light curves by a further
+∼10% compared to training the GP on the light curve
+time axis. The characteristic amplitude of the GP was
+fit independently for each order, but the timescale was
+shared between both (e.g., Radica et al. 2024).
+During the pre-transit baseline of the second visit,
+there was a large flare event on the host star. We to correct this flare in the light curves by detrending against
+the Hα flux, computed for each integration by measuring the area between the flux in the Hα line and a local quadratic continuum, shown in the second panels
+in Figure 1. However, this avenue was unsuccessful as
+there is a slight time delay between the appearance of
+the flare in the Hα time series and in the white light
+curve, likely due to lags in energy release as a function
+of wavelength (Howard et al. 2023). However, given the
+broad structure of this flare compared to others seen in
+
+TRAPPIST-1 light curves (e.g., Howard et al. 2023), we
+found that we were able to adequately include the flare
+in our light curve fits using a GP which again employed
+the Matérn 3/2 kernel. As above, we fit the characteristic amplitude separately to each order, but shared the
+timescale between both.
+Finally, we include an error inflation term for each order of each visit, which is added in quadrature to the
+extracted flux errors. Our final models consist of 20 parameters for each visit — we use wide and uninformative
+priors in all cases. The results of the white light curve
+fits are shown in Figure 1 and the best-fitting astrophysical parameters are summarized in Table 1.
+2.3. Spectroscopic Light Curve Fitting
+To construct the spectrophotometric light curves, we
+sum the first order flux in bins of 80 pixels (corresponding to a constant resolving power of approximately
+R=25). The combined effects of the spectrum of the
+
+TRAPPIST-1c with JWST NIRISS
+late-M host star, and the low throughput of the SOSS
+order 2 mean that the second order trace is very faint for
+observations of TRAPPIST-1 planets (e.g., Lim et al.
+2023). We therefore do not bin order 2 further, and
+simply include the white light curve results in our transit spectrum. The orbital parameters from both visits
+are consistent between visits (Table 1) as well as with
+literature values (e.g., Agol et al. 2021), and so we fix
+them to the weighted average between the two visits
+when fitting the spectroscopically binned light curves.
+We include the same systematics model as mentioned
+above for each visit, except that we fix the characteristic timescale of the GP to the best-fitting value from the
+white light fit for each visit, and allow the amplitude to
+freely vary, since we can reasonably expect the impacts
+of stellar variability to be more prominent at bluer vs.
+redder wavelengths (e.g., Radica et al. 2024).
+We also reduce and fit the TSOs from each visit using the independent NAMELESS pipeline (Feinstein et al.
+2023; Coulombe et al. 2023). Further details of this analysis are presented in Appendix A, and a comparison of
+the spectra from both pipelines are shown in Figure 7.
+Since the spectra from each pipeline are consistent to
+within 1-σ for both visits (or ≲1 via a χ2 -per-data-point
+metric), we only consider the exoTEDRF spectrum for the
+remainder of our analysis.
+3. MODELLING OF THE STELLAR
+
+PHOTOSPHERE
+Before undertaking any planet atmosphere analysis, we first seek to better constrain the properties of
+TRAPPIST-1’s photosphere, and thereby aid in our attempts to disentangle veritable atmosphere signals from
+the TLSE. To this end, we perform two independent,
+but complementary analyses: one of the in-transit data
+via the TLSE (Section 3.1), and another focusing on the
+out-of-transit data via modelling the stellar spectrum itself (Section 3.2).
+3.1. Transit Light Source Effect Modelling
+We first model the transmission spectrum of
+TRAPPIST-1 c assuming that the TLSE can completely
+explain each visit’s transmission spectrum. This approach is motivated by the presence of small features
+resembling water absorption (e.g., around 1.4 µm; Figure 2) and a pronounced slope towards short wavelengths in the spectrum of the first visit. We use
+the open-source code stctm (Piaulet-Ghorayeb 2024;
+Piaulet-Ghorayeb et al. 2024) to perform the TLS retrievals. We model the presence of two populations of
+heterogeneities: spots (covering a fraction fspot of the
+photosphere, and cooler than the photosphere at a tem-
+
+5
+
+perature Tspot < Tphot ), and faculae (with ffac representing their covering fraction, and Tfac > Tphot their
+temperature).
+For each population of heterogeneities, we fit for
+the temperature difference to the photosphere (Thet =
+Tphot + ∆Thet ), and place a conservative uniform prior
+from 0 to 50% on the covering fraction for each of the
+components, fhet . The stellar photosphere temperature
+is fitted using a Gaussian prior, with the mean set by the
+literature value of 2566 K (Agol et al. 2021) and a standard deviation of 50 K. We allow faculae to be at most
+1000 K hotter than the photosphere (with an otherwise
+uniform prior on ∆Tfac > 0), while the minimum temperature of spots is set by the minimum temperature for
+which stellar models are available in our grid (2300 K).
+In the retrieval, we select at each iteration the closestmatching model (in effective temperature and surface
+gravity space) for the photosphere, spot, and faculae
+components from a finely-sampled pre-computed grid
+obtained with the MSG module (Townsend & Lopez 2023)
+using the PHOENIX (Husser et al. 2013) stellar model
+grid. We also introduce the fitting of ∆ log ghet (PiauletGhorayeb et al., in prep), the log g difference between
+the photosphere and heterogeneity components, allowing the heterogeneity spectra to use a lower log ghet than
+that of the photosphere, motivated by recent work (e.g.,
+Fournier-Tondreau et al. 2024).
+We use the affine-invariant Markov Chain Monte
+Carlo sampler emcee (Foreman-Mackey et al. 2013) to
+explore the parameter space, with the number of walkers
+set as 20 times the number of fitted parameters, and run
+the chains for 5000 steps, visually monitoring for convergence, and discard the first 60% as burn-in. In addition to the stellar heterogeneity properties, we fit the
+wavelength-independent transit depth of TRAPPIST1 c, D. We perform independent fits to the spectrum
+of each visit, as they are separated by about one year
+and should not, a priori, be affected by the same TLS
+contribution. We also perform additional retrievals considering only faculae or only spots in addition to the
+quiet stellar photosphere.
+We find that when either only spots or both spots and
+faculae are included in our model, we obtain a very good
+match to the observed spectra, without the need for a
+planetary atmosphere. The addition of faculae enables
+us to fit better the shortest-wavelength data points with
+a tentative downward slope which cannot be created by
+spots alone (Figure 2) and results in broader distributions on the spot properties given the interplay with a
+facula component. However, when only faculae are included in our retrievals, the resulting TLS model does
+not capture the observed spectral features, particularly
+
+6
+
+Visit 1
+
+7500
+7000
+6500
+60000.6
+7500
+
+Visit 2
+
+0.8
+
+Best-fit spot
+Best-fit spot + fac
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+2.0
+
+2.5
+
+3.0
+
+7000
+6500
+
+1
+2
+
+60000.6
+
+0.8
+
+1.0
+
+Median
+Max. likelihood, binned
+
+1.5
+Wavelength [ m]
+
+Visit 2
+
+Visit 1
+
+Tr. depth [ppm]
+
+Tr. depth [ppm]
+
+Radica et al.
+
+2350 2450 2550
+
+0
+
+2350 2450 2550
+
+0
+
+Tspot [K]
+Tspot [K]
+
+0.25
+
+0.5
+
+2750 3000 3250
+
+0
+
+0.25
+
+0.5
+
+0.25
+
+0.5
+
+2750 3000 3250
+
+0
+
+0.25
+
+0.5
+
+fspot
+fspot
+
+Tfac [K]
+Tfac [K]
+
+ffac
+ffac
+
+Figure 2. Results from the stellar-contamination-only fits to the transmission spectrum of each visit of TRAPPIST-1 c. Top
+panel: Best-fitting unocculted heterogeneity model (black line) to the observed visit 1 spectrum (black points). The median,
+1-, and 2-σ ranges from the posterior spectra (colour shading, smoothed to a resolving power of 100) are also shown, integrated
+within each of the spectral wavelength bins (diamonds), for easier comparison. We assume a contribution from both spots and
+faculae and that the photosphere component represents the transit chord. The best-fitting model obtained from a retrieval
+where only spots are considered is shown in dashed red. Second panel: Same as top, but for the fit to the visit 2 spectrum.
+Bottom panels: Posterior probability distributions of the spot and faculae temperatures, Tspot and Tfac , and covering fractions,
+fspot and ffac for both visits. The corresponding distributions of spot properties from the spot-only retrieval are overlaid in red
+. Stellar contamination alone can explain the wavelength-dependent variations in the spectrum, and the retrieved
+heterogeneity parameters are largely consistent across both visits.
+
+the broad absorption features around 1.4 and 1.9 µm (as
+faculae would predict these features to instead be inverted). The resulting parameters from these retrievals
+are therefore not presented, as they result in poorer fits.
+We find that similar spot and facula properties can
+explain both visits (Figure 2; Table 2), which motivates
+the use of a shared stellar contamination component in
+our joint retrievals of stellar and planetary atmosphere
+contributions to the spectra in Section 4. There is, however, a slight (< 1σ) offset between the “bare-rock” transit depths retrieved in the fit to visit 1 (Dv1 = 7035+152
+−170
+ppm) and visit 2 (Dv2 = 6859+141
+ppm).
+Finally,
+our
+−136
+retrievals do not support the use of different log g values
+for the photosphere and heterogeneity components, as
+we only find lower limits on ∆ log ghet (e.g., Figure 8).
+We use these TLS-only retrievals to produce “TLScorrected” spectra which we use to explore the limiting
+
+effect of stellar contamination on the constraining power
+of our observations (see Section 5.5; Figure 9), and for
+visualization purposes in order to interpret the results
+from our atmosphere retrievals (Figures 4 and 5). For
+each visit, the TLS-corrected spectrum is produced by
+dividing the observed spectrum by the best-fitting stellar contamination model, and then multiplying the result by the best-fit model bare-rock transit depth (6776
+ppm for visit 1, 6730 ppm for visit 2). These spectra aim
+to quantify the precision we could reach on atmospheric
+inferences given our observing setup if stellar contamination was not a factor.
+Finally, to obtain the joint visit 1+2 TLS-corrected
+spectrum shown on Figures 4 and 5 (but not used in the
+retrievals), we simply offset the visit 2 spectrum by the
+difference between the best-fit model bare-rock transit
+depths of each visit, and then average the two spectra.
+
+TRAPPIST-1c with JWST NIRISS
+3.2. Out-of-Transit Stellar Spectrum Modelling
+In order to verify the reliability of our TLS retrievals
+described above, as well as gain additional insights
+into the heterogeneous nature of the photosphere of
+TRAPPIST-1, we directly model the out-of-transit stellar spectrum, roughly following the methodologies of
+Wakeford et al. (2019) and Moran et al. (2023). For
+each visit, we first create a median stack of the stellar spectrum considering only the out-of-transit integrations. For visit 1, this includes both the pre- and posttransit baseline. For visit 2, we only include integrations
+before the flare event in the pre-transit baseline. The
+post-transit baseline appears, by eye, to be at a slightly
+higher level than the pre-transit baseline. We test fits
+for visit 2 using only the pre-transit and only the posttransit baselines, as well as both and note that we do not
+find any difference in the inferred photosphere or heterogeneity parameters as a result of these choices, and we
+therefore proceed using both the pre- and pos-transit
+baseline for the fits.
+We then flux calibrate the stellar spectra, following the
+procedure presented in Lim et al. (2023). Like Moran
+et al. (2023), we use the standard deviation of the stellar
+spectra as a function of time as the errors on each wavelength point, as we find this more representative than
+the pipeline-extracted flux errors.
+As with the TLS fits, we proceed to fit one-, two-, and
+three-component models (i.e., photosphere-only, photosphere + spots/facule, photosphere + spots + faculae)
+directly to the stellar spectra using the StellarFit2
+package. For consistency with the in-transit fits, we explore a grid of PHOENIX model spectra (Husser et al.
+2013), but also test a grid of SPHINX models (Iyer et al.
+2023), which include temperatures as low as 2000 K,
+more appropriate for modelling cold spots on ultra-cool
+dwarfs like TRAPPIST-1. All models in a given grid are
+scaled by R∗2 /D2 to represent the flux received at Earth,
+using R∗ =0.1192 R⊙ for the stellar radius (Agol et al.
+2021) and D=12.1 pc for the distance of the system to
+the Earth (Gillon et al. 2016).
+One-component fits have four free parameters: the
+stellar effective temperature, Tphot , the surface gravity,
+as well as a spectrum scaling factor (e.g., Wakeford et al.
+2019; Moran et al. 2023), and a multiplicative error inflation term. The photosphere temperature was allowed
+to vary from 2300 – 5000 K for the PHOENIX grid or
+2000 – 4000 K for the SPHINX grid, the log gravity from
+3.5 – 5.5 (PHOENIX) or 4.0 – 5.5 (SPHINX), and the
+scale factor from 0.8 – 1.2. Multi-component fits also
+2 https://github.com/radicamc/StellarFit
+
+7
+
+include the spot/faculae temperature (Tspot /Tf ac ), covering fraction (fspot /ffac ), and the gravity of the heterogeneity (e.g., Lim et al. 2023; Fournier-Tondreau et al.
+2024). Spot/faculae temperatures are required to be at
+least 100 K and up to 1000 K cooler/warmer than the
+photosphere, whereas their gravity must be within 1.0
+of the photosphere value.
+Unlike previous works, we do not simply consider a
+“best-fitting” model, but instead explore the full parameter space of model fits to obtain distributions on the
+photosphere and heterogeneity parameters analogous to
+our TLS retrievals. We use nested sampling for the
+posterior exploration, as implemented in the dynesty
+(Speagle 2020) package, which also allows us to assess
+the statistical evidence for including heterogeneities in
+our models. The best fitting three-component models
+for both stellar grids are shown in Figure 3, and are
+in excellent agreement with the in-transit TLS results.
+The best-fitting parameters from both the in-transit and
+out-of-transit analyses are also presented in Table 2.
+4. JOINT MODELLING OF ATMOSPHERE AND
+
+STELLAR CONTAMINATION
+We follow up our analysis of stellar contamination by
+using SCARLET (Benneke & Seager 2012, 2013; Benneke 2015; Benneke et al. 2019a,b; Pelletier et al. 2021;
+Piaulet et al. 2023) to more thoroughly explore the potential atmosphere scenarios consistent with our observation, while still accounting for the contributions of
+stellar contamination. The forward modelling component of SCARLET iteratively solves the radiative transfer equation and the 1D vertical structure of the atmosphere under the assumption of hydrostatic equilibrium,
+given the vertical temperature-pressure profile and the
+molecular abundances in each atmospheric layer. In the
+retrieval, the planetary radius is optimized for each set
+of sampled parameters to obtain the best match to the
+observed spectrum.
+We perform three categories of retrievals corresponding to different assumptions about the planetary atmosphere: (1) H2 /He-dominated scenarios; (2)
+single-component high-MMW atmospheres; (3) twocomponent high-MMW atmospheres with one infrared
+absorber present in the atmosphere and either N2 or O2
+acting as the background gas.
+We parameterize H2 /He-dominated atmospheres in
+the retrieval with a H2 /He mixture as the background
+gas (assuming He/H2 = 0.157), log-uniform priors on the
+abundances of N2 , CH4 , H2 O, CO, CO2 , and NH3 , and
+a log-uniform prior on the pressure at which the atmosphere becomes opaque (either due to the presence of a
+cloud deck or a solid surface). We use the HELIOS-K
+
+8
+
+Radica et al.
+
+Transit depth [ppm]
+
+7500
+7250
+7000
+6750
+6500
+6250
+
+1× solar, 100 bar
+
+200× solar, 100 bar
+6000
+0.5 0.6
+0.8
+
+200× solar, 0.1 mbar
+Visit 1+2, corrected
+
+1.0
+1.5
+Wavelength [ m]
+
+2.0
+
+2.5 3.0
+
+Effective surface pressure [bar]
+
+Figure 3. Results from the out-of-transit stellar spectrum fits. Top: Flux calibrated stellar spectra for visit 1 (black) and
+visit 2 (green) along with best-fitting PHOENIX and SPHINX three-component (i.e., photosphere + spots + faculae) stellar
+models. Visit 1 models are shown in blue and visit 2 in red, whereas PHOENIX models are denoted by lighter colours and
+SPHINX models by darker colours. PHOENIX models are only fit to wavelengths >1.1 µm as the fits to the shortest wavelengths
+were exceptionally poor. A zoom-in to a region of the spectrum is also included to visualize fine structure. Bottom: Posterior
+distributions for the photosphere temperature, as well as spot and faculae temperatures and distributions. As above, visit 1
+is shown in blue and visit 2 in red, whereas darker colours indicate SPHINX models and lighter colours PHOENIX models.
+Note that the cutoff in the spot temperature at 2300 K for the PHOENIX grid is due to models not being available at colder
+temperatures.
+
+10 6
+10 5
+1
+10 4
+2
+10 3
+2
+10
+3
+10 1 Thin atmosphere regime (<1 bar)
+100 Thick atmospheres (>1 bar)
+101
+102
+103
+104
+5
+100.01
+0.1
+1
+10
+100
+
+Metallicity [× solar]
+
+1000
+
+Figure 4. Constraints on H2 /He-dominated atmospheres on TRAPPIST-1 c from joint atmosphere and TLSE modelling.
+Left panel: Joint visit 1+2 spectrum, corrected by the best-fitting stellar contamination model (black points), with three
+representative atmosphere forward models overplotted. Right panel: Joint posterior probability on the effective surface pressure
+of a H2 /He-dominated atmosphere and its metallicity from the SCARLET atmosphere retrievals (colour shading). We show the
+1, 2, and 3σ confidence regions and three markers corresponding to the three models shown in the left panel. At low metallicities,
+we obtain a strict 3-σ upper limit of ∼10 mbar on the effective surface pressure of any H2 /He-dominated atmosphere, although
+thick high-metallicity atmospheres (>100× solar) are possible within the 3σ contours.
+
+9
+
+TRAPPIST-1c with JWST NIRISS
+(Grimm & Heng 2015; Grimm et al. 2021) compiled line
+lists for CH4 (Hargreaves et al. 2020), H2 O (Polyansky et al. 2018), CO (Hargreaves et al. 2019), CO2
+(Yurchenko et al. 2020), and NH3 (Coles et al. 2019).
+For single-component high-MMW atmospheres, we
+only explore absorbers with prominent features over the
+NIRISS/SOSS wavelength range; namely, atmospheres
+made of 100% CH4 , H2 O, CO, or NH3 . We also fit for
+the “effective surface pressure” at which the atmosphere
+becomes opaque.
+Finally, we also explore potential N2 -dominated atmospheres (similar to some terrestrial objects in the solar system), or O2 -dominated atmospheres (motivated
+by the possible O2 -CO2 atmosphere consistent with
+the MIRI eclipse observations of TRAPPIST-1 c; Zieba
+et al. 2023) where only one of CH4 , H2 O, CO, or NH3
+acts as an additional absorber beyond the broad N2 N2 or O2 -O2 collision-induced absorption features. In
+this retrieval setup, we fit for the partial pressure of
+each component. Unfortunately, the CH4 line lists does
+not extend all the way to the short-wavelength end of
+NIRISS/SOSS order 2 (Hargreaves et al. 2020). Therefore, we exclude the order 2 data points from the spectrum for the 100% CH4 , N2 -CH4 , and O2 -CH4 retrievals.
+We assume that the vertical temperature structure is
+isothermal, motivated by the fact that our transmission
+spectra would not the precision to measure any temperature gradient in the thin transit photosphere region
+we are probing. We use the nested sampling method
+(Skilling 2004, 2006) to sample the full parameter space,
+with the multi-ellipsoid method implemented using the
+nestle module3 within the SCARLET retrieval framework. The final posterior distributions are obtained
+from retrievals performed using at least 1000 live points.
+We compute forward models at R=31,250 before convolving them to the resolution of the spectrum, assuming a uniform throughput within each bin for the likelihood calculation.
+We also calculate forward models for 1 and 100×
+solar metallicity, H2 /He-dominated atmospheres with
+varying cloud-top pressures (Figure 4; left panel), and
+models for several high MMW compositions (Figure
+5; top panel), to put our retrieval results in context.
+For each model, the temperature-pressure profile is assumed to be isothermal at the equilibrium temperature
+of TRAPPIST-1 c.
+For each set of retrievals we account for the impacts
+of stellar contamination, thereby marginalizing over the
+interplay between unocculted stellar heterogeneities and
+3 https://github.com/kbarbary/nestle
+
+planetary absorption features. In addition to the planetary atmosphere properties, Motivated by the results
+in Section 3, we assume two heterogeneity populations:
+spots (cooler than the photosphere), and faculae (hotter
+than the photosphere). For each heterogeneity component, we fit a covering fraction (with a wide uniform
+prior of 0 to 50%) and a temperature contrast to the
+photosphere (following the uniform priors of the TLSonly fit). We also fit for the photosphere temperature
+itself, with a Gaussian prior based on the value reported
+by Agol et al. (2021).
+We allow the photosphere log g to vary within the
+range [2.5, 5.5] as lower log g values are required to obtain a good match of the PHOENIX models to the outof-transit spectrum of TRAPPIST-1 (see e.g., Lim et al.
+2023 and Section 3.2). Given that the TLS-only fit did
+not provide evidence for a difference in log g between the
+photosphere and heterogeneity components, we fix them
+to the same value for each model evaluation. Finally, we
+fit for an offset between the visit 1 and visit 2 spectra,
+motivated by the stctm retrieval results.
+Given the consistency between the stellar heterogeneity parameters inferred from both the TLS and stellar
+spectrum fits, we assume that the heterogeneity components for both visits are identical in our joint atmosphere fits. However, we note that we also performed
+one set of atmosphere+stellar contamination retrievals
+where we fit for visit-specific stellar heterogeneity properties, and found that this does not affect our inferences.
+We show the results for H2 /He-dominated atmospheres
+in Figure 4, and high-MMW atmospheres in Figures 5
+and 6.
+5. DISCUSSION
+
+5.1. Inferences of the Stellar Photosphere
+For the out-of-transit stellar modelling using both
+grids and visits, the photosphere temperature is generally higher than, but still broadly consistent with literature values (e.g., Agol et al. 2021; Davoudi et al.
+2024). The retrieved log gravities (∼3.8 for PHOENIX
+and ∼4.2 for SPHINX) are both significantly lower than
+the ∼5.2 found by Agol et al. (2021) and Davoudi et al.
+(2024), through this discrepancy was also noted in the
+TRAPPIST-1 spectra obtained with NIRISS/SOSS by
+Lim et al. (2023) in their observations of planet b.
+Our results from both grids are broadly consistent
+with the TLS retrievals (e.g., Figures 2, 3; Table 2).
+For SPHINX, a two-component model including a photosphere and spots is preferred at ∼4σ (using the Benneke & Seager (2013) Bayesian evidence to σ-level conversion) over a homogeneous photosphere model and at
+∼2σ over a model including both spots and faculae for
+
+10
+
+Radica et al.
+
+7400
+Transit Depth [ppm]
+
+7200
+7000
+6800
+6600
+6400
+6200
+60000.6
+
+H2 O
+NH3
+
+0.8
+
+CO
+CH4
+
+1.0
+
+NH3
+
+H2 O
+
+10 5
+
+100
+
+Psurf, eff [bar]
+
+1.5
+Wavelength [ m]
+
+10 5
+
+100
+
+Psurf, eff [bar]
+
+2.0
+
+2.5
+CH4
+
+CO
+
+10 5
+
+100
+
+Psurf, eff [bar]
+
+3.0
+
+10 5
+
+100
+
+Psurf, eff [bar]
+
+Figure 5. Constraints on high MMW atmosphere compositions for TRAPPIST-1 c. Top panel: Combined visit 1+2 spectrum
+of TRAPPIST-1 c corrected by the best-fitting stellar contamination model (black points, see text), and atmosphere models
+for deep, 100 bar atmospheres composed of 100% H2 O (blue), NH3 (green), CO (red), and CH4 (orange). Bottom panels:
+Marginalized posterior distributions on the effective surface pressure for different atmosphere compositions (labelled, with
+colours corresponding to the models in the top panel) The shaded areas correspond to the 1, 2, and 3σ upper limits obtained
+on the effective surface pressure in each composition scenario. When marginalizing over the impact of stellar contamination,
+the transmission spectrum disfavors thick, >1 bar atmospheres for all molecules at the 2σ-level.
+
+both visits. Like in the TLS retrievals, when faculae
+are included, the fits push the covering fraction to zero
+in order to minimize their contribution. Both the spot
+covering fraction and temperature are in excellent agreement with the TLS results. The spot temperatures are
+also consistent with those inferred by previous studies
+(e.g., Wakeford et al. 2019; Garcia et al. 2022; Lim et al.
+2023; Davoudi et al. 2024). For the PHOENIX grid,
+the results are also in excellent agreement with both
+the SPHINX grid and the TLS fit results (Table 2). In
+this case, the three-component fit is preferred (though
+the significance is low; ∼1.8σ). The faculae covering
+fraction is also only ∼3%, and therefore essentially negligible. For all grids tested, we find that the gravity of
+the heterogeneities is always consistent with that of the
+photosphere.
+We note though that the overall quality of the fits
+are unsatisfactory, with χ2ν values generally >350. The
+short wavelengths (≲1.1 µm) are especially badly fit
+by the PHOENIX grid in particular. In fact, the
+PHOENIX grid struggled to fit both the short and
+long wavelengths simultaneously, routinely overestimat-
+
+ing the flux >1.7 µm and finding photosphere temperatures that were highly inconsistent with literature values. We therefore restricted the models to wavelengths
+>1.1 µm for the PHOENIX grid where the models were
+better matches to the data. Performing the same test for
+the SPHINX grid does not alter the retrieved parameter
+distributions.
+Another caveat is that the high resolution of NIRSpec/G395H (∼2700) allowed Moran et al. (2023) to fit
+to individual stellar lines. However, in our case, the
+medium resolution of NIRISS/SOSS (∼700) does not
+provide this same capability (see the inset in Figure 3),
+and our fits are more sensitive to the broadband structures in the spectrum. In all, though we confirm the
+results of the in-transit TLS fits, our stellar spectrum
+analysis demonstrates the clear need for improved stellar models for ultra-cool stars. Moreover, we posit that
+since the in-transit analysis relies on ratios of stellar
+models instead of absolute fits, it may be more robust to
+the aforementioned model inaccuracies than direct fits
+to stellar spectra — something that should be explored
+further.
+
+11
+
+pabsorber at effective surf. [bar]
+
+10 8
+
+pabsorber at effective surf. [bar]
+
+TRAPPIST-1c with JWST NIRISS
+
+10 8
+
+10 6
+
+10 8
+
+N2-H2O
+
+10 6
+
+10 4
+10 2
+100
+
+ME
+0.1 bar
+1 bar
+10 bar
+
+102 10 4
+
+10 6
+
+Modern Earth
+10 2
+100
+
+pN2, eff. surf. [bar]
+
+10 6
+
+10 8
+
+N2-CO
+
+10 6
+10 4
+
+10 2
+
+10 2
+
+10 2
+
+100
+
+100
+
+100
+
+102 10 4
+
+102 10 4
+
+102 10 4
+
+10 6
+
+10 2
+
+100
+
+pN2, eff. surf. [bar]
+
+10 8
+
+O2-NH3
+
+10 6
+
+10 2
+
+100
+
+pN2, eff. surf. [bar]
+
+10 8
+
+O2-CO
+
+10 6
+
+10 4
+
+10 4
+
+10 4
+
+10 2
+
+10 2
+
+10 2
+
+10 2
+
+100
+
+100
+
+100
+
+100
+
+10 2
+
+100
+
+pO2, eff. surf. [bar]
+
+T
+
+10 4
+
+10 4
+
+102 10 4
+
+N2-CH4
+
+10 4
+
+10 8
+
+O2-H2O
+
+10 8
+
+N2-NH3
+
+102 10 4
+
+10 2
+
+100
+
+pO2, eff. surf. [bar]
+
+102 10 4
+
+10 2
+
+100
+
+pO2, eff. surf. [bar]
+
+T
+
+10 2
+
+Titan
+Hazy Titan
+100
+
+10 2
+
+100
+
+pN2, eff. surf. [bar]
+
+O2-CH4
+
+102 10 4
+
+pO2, eff. surf. [bar]
+
+Figure 6. Constraints on N2 - and O2 -dominated atmospheres from the transmission spectrum of TRAPPIST-1 c. Top panels:
+Two-dimensional posterior distribution of the partial pressure of the considered absorber at the effective surface pressure (left
+to right: H2 O, NH3 , CO, CH4 ) as a function of the partial pressure of the background gas N2 at the effective surface probed by
+the transmission spectrum. The 1 and 2σ contours are filled with different colour shadings. The parts of the parameter space
+corresponding to effective surface pressures of 0.1, 1, and 10 bar are outlined by the dotted, dashed, and solid sienna lines. We
+also illustrate where the amounts of methane in the atmosphere of Titan (with or without aerosols, purple markers; Charnay
+et al. 2014) and of water in the atmosphere of Modern Earth (blue marker; Kasai et al. 2011; Kelsey et al. 2022) would lie
+relative to our posterior distributions. Bottom panels: Same as the top panels, but for the retrievals with O2 rather than N2 as
+the background gas.
+
+5.2. Cloud-Free and Thick Hydrogen-Rich Atmospheres
+Are Ruled Out
+We find that, similarly to the closer-in planet
+TRAPPIST-1 b (Lim et al. 2023), we can confidently
+rule out thick or cloud-free hydrogen-dominated atmospheres, with a 3-σ limit of <10 mbar on the effective surface pressure of a H2 /He-dominated atmosphere
+atop TRAPPIST-1 c (Figure 4). The thin hydrogenrich atmosphere scenarios allowed by the transmission
+spectrum are, moreover, unlikely from an atmospheric
+evolution standpoint — TRAPPIST-1 c was exposed to
+large cumulative amounts of high-energy XUV irradiation from its host star, sufficient to strip away any
+primordial atmosphere (Hori & Ogihara 2020; Turbet
+et al. 2020) even when considering hydrogen outgassing
+(Hu et al. 2023). The transmission spectrum still allows within the 3-σ confidence contours for thick, highmetallicity (>100× solar) atmospheres, which may be
+more resilient against escape due to their higher MMWs.
+5.3. Limits on High-Mean Molecular Weight
+Atmospheres
+
+We, therefore, turn to evaluate the range of plausible
+high-metallicity atmosphere scenarios for TRAPPIST1 c, and focus on the detectability of H2 O-, NH3 -,
+CO- and CH4 in high-MMW atmospheres, as these
+infrared absorbers have sufficient opacity within the
+NIRISS/SOSS wavelength range to enable meaningful
+constraints.
+As expected from the high-metallicity tail of the surface pressure-metallicity distribution (Figure 4), the
+densest atmosphere cases we tested do not provide
+strong upper limits on the effective surface pressure. We
+find that deep, 100% H2 O, NH3 , and CH4 atmospheres
+remain compatible with our spectrum at the 3σ level,
+although >1 bar atmospheres are disfavored at the 2σ
+level (Figure 5). In the 100% CO case, we exclude even
+a 1-bar atmosphere at the 3σ level. However, we caution
+that this result mostly stems from the fact that CO has
+minimal opacity in the SOSS waveband from 2–2.5 µm,
+and a pure-CO atmosphere would elsewhere yield a perfectly flat spectrum. Therefore, this example only rules
+out 100% CO atmospheres, but likely not cases where
+
+12
+
+Radica et al.
+
+a CO-rich atmosphere is mixed with small amounts of
+another infrared absorber.
+We then turn to models that allow for lower atmospheric MMWs, where the infrared absorber can be
+a trace species rather than a dominant component —
+representative of the atmospheres of some solar system
+planets. In this scenario, the background gas is N2 or
+O2 , with only one of the aforementioned species as the
+active infrared absorber (Figure 6). We compare these
+limits, where available, with measured compositions of
+solar system bodies. In particular, we highlight in Figure 6 the amount of H2 O in Earth’s N2 -dominated atmosphere (using 0.4% as the mean mole fraction over the
+entire 1-bar atmosphere, although it can reach about
+one percent at sea level; Kasai et al. 2011; Kelsey et al.
+2022), or the amount of CH4 in Titan’s atmosphere,
+assuming either a cloud-free Titan scenario (where one
+can see down to the surface) with 5% CH4 , or a hazy
+scenario accounting for the fact that hydrocarbon haze
+opacity raises the effective surface pressure to ∼10 mbar,
+and with a factor of three less methane in the upper atmosphere (see e.g. Charnay et al. 2014).
+We find that similar amounts of water to what is observed in Earth’s atmosphere are disfavored at the 2σ
+level for TRAPPIST-1 c, while the transmission spectrum alone is not sensitive enough to the CH4 abundance to offer meaningful constraints on Titan-like atmospheres. Although our observations cannot rule out
+atmospheres where NH3 or CH4 make up the entire
+volatile budget (or are trace species in N2 - or O2 dominated atmospheres), the presence of methane and
+ammonia is unlikely on TRAPPIST-1 c from a modelling
+standpoint because of its vulnerability to destruction via
+photochemistry (Turbet et al. 2018).
+Since O2 is a heavier molecule than N2 , the O2 background scenarios generally correspond to more compact,
+higher-MMW atmospheres. Therefore, although the results are qualitatively similar to the N2 -background constraints, our transmission spectrum allows for larger
+amounts of the tested molecular absorbers in an O2 dominated atmosphere. Further, because of the lack of
+sensitivity to CO2 absorption with NIRISS/SOSS spectroscopy, we are not able to rule on any of the possible
+scenarios presented by Zieba et al. (2023) based on their
+MIRI eclipse observations of this planet. The photometric eclipse depth of 421±94 ppm at 15 µm was broadly
+consistent (better than 2σ) with a 0.01 bar pure CO2 atmosphere, or trace amounts of CO2 in a O2 -dominated
+atmospheres with a surface pressure less than ∼10 bar.
+We find that such an O2 -CO2 atmosphere would give
+rise in transmission to a ∼40 ppm CO2 absorption feature at 2.7 µm (at the red edge of the SOSS detector),
+
+and a larger ∼90 ppm absorption band at 4.3 µm. As
+demonstrated by Taylor et al. (2023), CO2 cannot be reliably probed at 2.7 µm with SOSS alone, even for a hotJupiter, whereas the 4.3 µm feature could potentially be
+detectable with ∼five transits with NIRSpec/G395M or
+PRISM.
+5.4. Implications for the Presence of an Atmosphere
+on TRAPPIST-1c
+Although it could still be explained by some high
+metallicity scenarios, our non-detection of any significant atmospheric signature in the transmission spectrum of TRAPPIST-1 c is also in line with modeling
+predictions that TRAPPIST-1 c could be a bare rock, as
+any substantial atmosphere is expected to be stripped
+over the 5–9 Gyr lifetime of its host star (Burgasser &
+Mamajek 2017), regardless of its initial volatile content
+(Krissansen-Totton 2023).
+Even if they remain tentative (at the 2σ level), our atmospheric retrieval results disfavor thick >1 bar atmospheres, even for high MMW compositions. The thin atmosphere scenarios that remain consistent with our observations given their smaller spectral features are however unlikely to be retained on TRAPPIST-1 c from a
+theoretical perspective. Even if Jeans escape (generally
+less efficient than blow-off) is expected to dominate for
+high-MMW atmospheres atop TRAPPIST-1 c, the escape rates even for resilient N2 -CO2 atmospheres range
+from one Earth atmosphere per Myr to one Earth atmosphere mass per Gyr (Van Looveren et al. 2024) at
+the present-day irradiation of this planet. The implications are even stricter when considering the fact that
+any atmosphere on TRAPPIST-1 c also would have had
+to withstand the early XUV-active stages of the late
+M dwarf’s evolution (Bolmont et al. 2017), and its position inside of the runaway greenhouse limit (Turbet
+et al. 2020) indicates that water could not have been
+efficiently shielded from escape via condensation in a
+liquid water ocean, even if this limit is pushed to closer
+host star-planet distances around M dwarfs in 3D models (Turbet et al. 2023).
+5.5. Impacts of Stellar Contamination on the
+Transmission Spectra
+Our two-transit study of TRAPPIST-1 c aptly summarizes the promise and peril of transmission observations of rocky planets around M dwarf host stars. There
+are now a plethora of studies that have shown that stellar contamination is a true bottleneck in the attempt
+to detect atmospheres around rocky, M dwarf planets
+via transmission spectroscopy (e.g., Zhang et al. 2018;
+Wakeford et al. 2019; May et al. 2023; Moran et al. 2023;
+
+13
+
+TRAPPIST-1c with JWST NIRISS
+Lim et al. 2023; Cadieux et al. 2024; Rackham & de
+Wit 2024). In most cases, different manifestations of
+the TLSE (i.e., different temperature distributions, covering fractions, etc. of stellar spots and faculae) give rise
+to obviously different transmission spectra between visits, allowing for a clear inference of the impacts of the
+TLSE, even without undertaking in-depth modelling.
+Consistency in the location and shapes of spectral features between visits has been argued to lend credence
+to an interpretation favouring a planetary atmosphere
+origin (e.g. May et al. 2023).
+However, despite the high level of consistency between
+the transmission spectra (∼1.1-σ on average), our retrieval analysis still finds that both visits can be entirely
+explained by stellar contamination. As shown in Figure 8, and summarized in Table 2, we find very similar
+stellar heterogeneity parameters (spot/faculae temperatures and covering fractions) for both visits. We also
+find both visits to be spot-dominated, with minimal contributions from faculae, whereas Lim et al. (2023) have
+one spot-dominated, and one facula-dominated visit in
+their two-transit analysis of TRAPPIST-1 b.
+The consistency between visits would perhaps be unsurprising if they were separated by a very small period of time, which would therefore probe similar spot
+and facula distributions on the host star. However, our
+two visits are separated by ∼367 d, significantly longer
+than the 3.3 d stellar rotation period (Luger et al. 2017).
+When phase-folded to the stellar rotation period, this
+corresponds to a phase difference of ∼0.21 — similar to
+the observations of Lim et al. (2023), who, as mentioned
+above, found no such consistency between their two visits. Moreover, both of our visits are at comparable stellar phases to those of Lim et al. (2023). This highlights
+the fact that the distributions of spots and faculae in
+the host star’s photosphere are entirely stochastic, and
+therefore TLSE models are non-predictive of future stellar contamination.
+Irrespective of whether we perform TLS-only or joint
+TLS-atmosphere retrievals, we still infer consistent stellar contamination parameters (Figure 8). This is consistent with our finding that the retrieval does not pick up
+on any “true” atmosphere signature that would warrant
+changes in the inferred TLS parameters.
+Finally, we evaluated the limiting effect of having to
+marginalize over stellar contamination on our sensitivity to thin 100% H2 O atmospheres. This choice was
+motivated by the fact that water is the molecule most
+affected by this marginalization, given that its features
+coincide with prominent unocculted stellar spot signatures, but refer the reader to Piaulet-Ghorayeb et al. (in
+prep) for a more detailed exploration of the impact of
+
+TLSE marginalization on other infrared absorbers. We
+performed a retrieval on the TLS-corrected spectra from
+both visits (see Section 3.1), using the exact same setup
+as the joint atmosphere + TLS retrieval except that only
+the atmosphere properties are retrieved.
+We find that our sensitivity drops by about two orders
+of magnitude through accounting for stellar contamination. As shown in Figure 9, without stellar contamination we could rule out at the 2σ (3σ) level 100% H2 O
+atmospheres with surface pressures down to ∼1 mbar
+(1.6 bar). However, when marginalizing over the TLSE,
+we can only rule out at the 2σ (3σ) level cases with surface pressures of less than ∼0.1 bar (45 bar). Therefore,
+we are in a regime where the unknown TLS contribution
+to the spectrum, rather than the precision of the measured transit depths themselves, is the limiting factor
+in our sensitivity to the presence of high-MMW atmospheres. Furthermore, this effect will be even more problematic in other datasets where one needs to marginalize
+over different stellar contamination realizations for each
+visit in joint retrievals (e.g., Piaulet-Ghorayeb et al., in
+prep).
+6. CONCLUSIONS
+
+Here, we presented the first JWST transmission
+spectrum of the second innermost planet in the
+TRAPPIST-1 system; TRAPPIST-1 c.
+Our 0.6 –
+2.85 µm NIRISS/SOSS spectrum reveals strong contamination by the TLSE in both visits. However, unlike in
+previous multi-visit analyses of rocky planets around M
+dwarfs (e.g., May et al. 2023; Moran et al. 2023; Cadieux
+et al. 2024), including TRAPPIST-1 b (Lim et al. 2023),
+we find consistent stellar heterogeneity properties between our two visits. Via an analysis of the in-transit
+data (i.e., the TLSE) and direct modelling of the outof-transit stellar spectrum, we find the stellar photosphere to be dominated by spots ∼300 K cooler than the
+ambient photosphere temperature and with a covering
+fraction of ∼25%. Faculae have negligible contributions
+to both visits, irrespective of the analysis technique or
+choice of stellar models. This results in nearly identical
+manifestations of the TLSE and thus transmission spectra. Our results support the need for joint modelling
+of the TLSE and atmosphere properties to achieve robust constraints on rocky, M dwarf planets in the era
+of JWST. Importantly, further stellar model fidelity is
+critically required to accurately model out the impact
+of the TLSE and reach the sensitivity to detect or rule
+out thin atmospheres on small planets via their transit
+spectra.
+When accounting for stellar contamination in our atmosphere analysis, we find that thick, clear hydrogen-
+
+14
+
+Radica et al.
+
+dominated compositions are ruled out at better than
+3-σ significance. The level of precision we reach does
+not enable us to rule out the cases with the highest
+MMW, where the atmosphere would be composed of
+100% of a heavy volatile species such as H2 O, NH3 , or
+CH4 , but even these scenarios are disfavored for >1 bar
+atmospheres at the 2σ-level due to the flatness of the
+TLSE-corrected spectrum. The sensitivity increases to
+partial pressures of about ≲10 mbar at 2σ for the same
+species in atmospheres with N2 or O2 as the background
+gas.
+Regardless, as shown by Krissansen-Totton (2023),
+even if TRAPPIST-1 c is completely atmosphere-less,
+this does not imply a similar fate for the outer,
+habitable-zone planets. Our work, though, does highlight the fact that we cannot simply rely on consistency
+of transmission spectra between different visits to infer the presence of a planetary atmosphere and rule out
+stellar contamination.
+
+Facilities: JWST(NIRISS), Exoplanet Archive
+Software: astropy (Astropy Collaboration et al.
+2013, 2018), celerite (Foreman-Mackey et al. 2017),
+exoTEDRF (Radica 2024), exoUPRF (Radica 2024),
+ipython (Pérez & Granger 2007), juliet (Espinoza
+et al. 2019), jwst (Bushouse et al. 2022), matplotlib
+(Hunter 2007), numpy (Harris et al. 2020), pymultinest
+(Buchner 2016), scipy (Virtanen et al. 2020)
+
+M.R. would like to acknowledge funding from the Natural Sciences and Research Council of Canada (NSERC),
+as well as from the Fonds de Recherche du Quebec Nature et Technologies (FRQNT). C.P.-G acknowledges
+support from the NSERC Vanier scholarship, and the
+Trottier Family Foundation. C.P.-G also acknowledges
+support from the E. Margaret Burbidge Prize Postdoctoral Fellowship from the Brinson Foundation. J.T was
+supported by the Glasstone Benefaction, University of
+Oxford (Violette and Samuel Glasstone Research Fellowships in Science 2024). A.L’H. acknowledges support from the FRQNT under file #349961. O.L. acknowledges financial support from the FRQNT. The authors acknowledge the financial support of the FRQNT
+through the Centre de recherche en astrophysique du
+Québec as well as the support from the Trottier Family
+Foundation and the Trottier Institute for Research on
+Exoplanets. This work is based on observations made
+with the NASA/ESA/CSA JWST. The data were obtained from the Mikulski Archive for Space Telescopes
+at the Space Telescope Science Institute, which is operated by the Association of Universities for Research
+in Astronomy, Inc., under NASA contract NAS 5-03127
+for JWST. The specific observations analyzed can be accessed via 10.17909/ys1r-b952. This research has made
+use of the NASA Exoplanet Archive, which is operated
+by the California Institute of Technology, under contract
+with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.
+APPENDIX
+
+TRAPPIST-1c with JWST NIRISS
+
+15
+
+A. NAMELESS REDUCTION AND EXOTEP LIGHT CURVE FITTING
+
+We reduce our two JWST NIRISS/SOSS visits of TRAPPIST-1c, starting from the uncalibrated raw data up to
+the extraction of the stellar spectra, using the NAMELESS pipeline (Coulombe et al. 2023; Feinstein et al. 2023). We
+first go through the Stages 1 and 2 steps of the STScI jwst pipeline (v1.12.5) (Bushouse et al. 2022), which include
+super-bias subtraction, reference pixel correction, non-linearity correction, ramp-fitting, and flat-fielding. We then
+proceed with a sequence of custom steps to correct for remaining sources of noise such as bad pixels, non-uniform
+background, cosmic-rays, and 1/f following the methods described in Benneke et al. (2024). We flag bad pixels by
+looking for pixels whose second derivative are significant (>7σ) outliers in the spatial domain. The counts of all flagged
+pixels are then corrected using the bicubic interpolation method of the scipy.interpolate.griddata function. We
+correct for the non-uniform background by individually scaling the two regions of the STScI model background4 that
+are separated by the sudden jump in background flux situated around spectral pixel x∼700. Any remaining cosmic
+rays are corrected by clipping any count that is more than four standard deviations away from the running median
+for all pixels. As for the 1/f noise correction, we follow the same method described in Coulombe et al. (2023) and
+Benneke et al. (2024) where we scale individually each column of the first and second spectral orders considering only
+pixels that are within a 30-pixel distance from the center of the traces to compute the 1/f noise. We then extract the
+stellar spectra from both spectral orders using a simple box aperture with a width of 36 pixels.
+We perform the broadband and spectroscopic fits of the light curves with the ExoTEP framework (Benneke et al.
+2019a,b). For our fit of the white-light curve, which is obtained by summing all wavelengths of the first spectral
+order (0.85–2.85 µm), we keep free the mid-transit time (T0 , considering uniform priors spanning the time of the
+observations for each visit), planet-to-star radius ratio (Rp /R∗ , U[0.01,0.2]), semi-major axis (a/R∗ , U[15,45]), and the
+impact parameter (b, U[0,1]). We consider the quadratic limb-darkening law and fit directly for u1 and u2 assuming
+large uniform priors (U[-3,3]) following Coulombe et al. (2024). For the first visit, we consider a quadratic trend
+for the systematics model. We also include in the fit a Matérn 3/2 Gaussian Process using the celerite python
+(Foreman-Mackey et al. 2017) to remove higher-frequency trends that are not corrected by our systematics model.
+The timescale and amplitude of the GP model are kept free assuming large uninformative uniform priors in log-space.
+As for the second visit, we cut the first 2.1 hours of the TSO and consider solely a linear slope for the systematics
+model. The transit light curves are then modelled in ExoTEP using the batman (Kreidberg 2015) python package, and
+we explore the parameter space using and the Markov chain Monte Carlo (MCMC) sampler emcee (Foreman-Mackey
+et al. 2013). We run the MCMC for 10,000 steps and discard the first 6,000 steps as burn-in. The same procedure is
+repeated for the spectroscopic light curves (assuming the same systematics model and GP for each visit), where we
+have fixed the orbital parameters of TRAPPIST-1 c to the best-fit values from the white-light curve of the first visit
+(a/R∗ = 28.55, b = 0.112). The light curves are fit using 100 and 30 equal-pixel bins for the first and second spectral
+orders, respectively. The resulting spectra, binned to a fixed resolving power of R = 25, are shown in Figure 7.
+B. ADDITIONAL FIGURE & TABLES
+
+Table 1 contains the best-fitting white light curve parameters for both NIRISS/SOSS visits. The orbital parameters
+(a/R∗ , inc) are consistent with each other, and with previous literature (e.g., Agol et al. 2021).
+Table 2 contains the best-fitting parameters from the three-component stellar models via both the in-transit (TLS)
+and out-of-transit analyses.
+Table 3 has the exoTEDRF transmission spectrum used in this work.
+We compare the posterior distributions of the spot, facula, and photosphere properties inferred from the TLS-only
+fit to the visit 1 and visit 2 spectra, and the joint atmosphere and stellar contamination retrievals (for the singlecomponent atmosphere cases) in Figure 8.
+Finally, we also present the results of our sensitivity study assessing the impact of marginalizing over the TLS effect
+on the atmosphere thicknesses that can be ruled out by our spectrum, in Figure 9.
+REFERENCES
+Agol, E., Dorn, C., Grimm, S. L., et al. 2021, Planet. Sci.
+4 https://jwst-docs.stsci.edu/
+
+J., 2, 1, doi: 10.3847/PSJ/abd022
+
+16
+
+7500
+7000
+6500
+6000
+
+exoTEDRF
+NAMELESS
+
+7500
+7000
+6500
+6000
+
+exoTEDRF
+NAMELESS
+
+Visit 1
+
+Visit 2
+
+7500
+7000
+6500
+6000
+2
+
+E-N( )
+
+Transit Depth [ppm]
+
+Radica et al.
+
+0
+2
+4
+
+0.6
+
+Visit 1: =0.7 , d2=0.49
+
+Visit 2: =1.1 , d2=1.26
+
+0.8
+
+1.5
+
+1.0
+
+2.0
+
+Wavelength [µm]
+
+2.5
+
+Figure 7. Comparison of transmission spectra from the exoTEDRF and NAMELESS pipelines. Top panel: Spectrum comparison
+for visit 1. Second panel: Same as top but for visit 2. Third panel: All four spectra from both pipelines and for both visits
+overplotted to show consistency. Bottom panel: Differences between spectra from each pipeline for visit 1 (blue) and visit 2 (red)
+divided by the error bar on each transit depth. The exoTEDRF and NAMELESS spectra are consistent to within 0.7σ on average
+for visit 1 and 1.1σ for visit 2. Also quoted are comparisons between the two reductions using a χ2 -per-data-point metric.
+
+Table 1. Best-fitting exoTEDRF white light transit parameters
+Parameter
+T0 [BJD]
+Rp /R∗,O1
+Rp /R∗,O2
+inc
+a/R∗
+u1,O1
+u2,O1
+u1,O2
+u2,O2
+
+Prior Range
+U[T0±2 hr]
+U[0.01, 0.9]
+U[0.01, 0.9]
+U[70, 90]
+U[5, 50]
+U[-1, 1]
+U[-1, 1]
+U[-1, 1]
+U[-1, 1]
+
+Visit 1
+2459881.401528+0.000033
+−0.000033
+0.08346+0.00092
+−0.00097
+0.08364+0.00260
+−0.00265
+89.73+0.17
+−0.22
+28.35+0.27
+−0.51
+0.405+0.100
+−0.105
+0.168+0.187
+−0.174
+0.671+0.229
+−0.348
+−0.098+0.509
+−0.402
+
+Value
+Visit 2
+2460249.515031+0.000042
+−0.000041
+0.08344+0.00163
+−0.00141
+0.08415+0.00881
+−0.00970
+89.38+0.32
+−0.26
+28.18+0.85
+−1.05
+0.283+0.197
+−0.212
+0.346+0.299
+−0.289
+0.302+0.442
+−0.510
+0.105+0.567
+−0.561
+
+Weighted Average
+−
+0.08345 ± 0.00112
+0.08379 ± 0.00472
+89.64 ± 0.24
+28.3 ± 0.54
+0.344 ± 0.134
+0.257 ± 0.217
+0.487 ± 0.344
+0.003 ± 0.477
+
+Note: For each visit, Rp /R∗ and the limb darkening parameters (u1 and u2 ) were fit separately for each order.
+All other parameters were jointly fit to both.
+
+17
+
+TRAPPIST-1c with JWST NIRISS
+
+Table 2. Retrieved parameters for the stctm retrievals performed on the transmission spectra (in-transit, TLS effect) assuming no atmosphere and two heterogeneity components, and from the three-component fit to the out-of-transit spectra using
+StellarFit. We quote the median parameters and ±1-σ intervals, or 2-σ limits when a parameter hits the edge of a prior.
+In-Transit (TLS)
+Visit 1
+Visit 2
++68
+2578−63
+2594+64
+−59
+
+Out-of-Transit
+Visit 1
+Visit 2
++18
+2591−22
+2595+19
+−21
++5
+2597−8
+2596+5
+−9
+
+PHOENIX
+SPHINX
+
+4.5+0.7
+−1.0
+
+4.3+0.7
+−0.8
+
+3.6+0.1
+−0.1
+4.2+0.1
+−0.1
+
+3.5+0.1
+−0.1
+4.2+0.1
+−0.1
+
+Tspot [K]
+
+PHOENIX
+SPHINX
+
+< 2510
+
+< 2523
+
+<2437
+2286+55
+−54
+
+<2432
+2284+74
+−58
+
+fspot
+
+PHOENIX
+SPHINX
+
+0.19+0.14
+−0.11
+
+0.19+0.14
+−0.11
+
+0.17+0.06
+−0.05
+0.24+0.03
+−0.03
+
+0.17+0.06
+−0.05
+0.22+0.03
+−0.02
+
+log gspot
+
+PHOENIX
+SPHINX
+
+> 2.6
+
+> 2.7
+
+3.6+0.1
+−0.1
+4.2+0.1
+−0.1
+
+3.6+0.1
+−0.1
+4.2+0.1
+−0.1
+
+Tfac [K]
+
+PHOENIX
+SPHINX
+
+2783+175
+−102
+
+2831+225
+−117
+
+3324+55
+−85
+<3054
+
+3396+49
+−71
+<3133
+
+ffac
+
+PHOENIX
+SPHINX
+
+< 0.39
+
+< 0.32
+
+0.03+0.01
+−0.01
+<0.07
+
+0.03+0.01
+−0.01
+<0.05
+
+log gfac
+
+PHOENIX
+SPHINX
+
+> 2.6
+
+> 2.7
+
+3.6+0.1
+−0.2
+4.1+0.2
+−0.2
+
+3.6+0.2
+−0.2
+4.3+0.2
+−0.1
+
+Parameter
+
+Model
+
+Teff [K]
+
+PHOENIX
+SPHINX
+
+log gphot
+
+Note: For the stctm fits, the values quoted for Tspot and Tfac are derived from
+the posterior samples of ∆Tspot , ∆Tfac , and Tphot , and the intervals reported for
+the heterogeneity log g are derived from the log gphot and ∆ log ghet samples.
+
+18
+
+Radica et al.
+
+TLS-only
+
+V1
+V2
+
+0.0 0.2 0.4 2350 2500
+
+0.0 0.2 0.4 2700 3200
+
+2450 2650
+
+3 4 5
+
+0.0 0.2 0.4 2350 2500
+
+0.0 0.2 0.4 2700 3200
+
+2450 2650
+
+3 4 5
+
+0.0 0.2 0.4 2350 2500
+
+0.0 0.2 0.4 2700 3200
+
+2450 2650
+
+3 4 5
+
+0.0 0.2 0.4 2350 2500
+
+0.0 0.2 0.4 2700 3200
+
+2450 2650
+
+3 4 5
+
+0.0 0.2 0.4 2350 2500
+fspot
+Tspot [K]
+
+0.0 0.2 0.4 2700 3200
+fspot
+Tfac [K]
+
+2450 2650 3 4 5
+Tphot [K] log gphot [cgs]
+
+TLS+H2O
+
+TLS+NH3
+
+TLS+CO
+
+TLS+CH4
+
+Figure 8. Posterior distributions of the inferred stellar surface properties from the TLS-only stctm retrieval (top row; visit 1
+in blue, visit 2 in pink), and from the joint stellar heterogeneity + planetary atmosphere retrievals performed with SCARLET,
+for the 100% H2 O, NH3 , CO, and CH4 cases (susequent rows; labelled).
+
+log10 psurf, bar (TLS marg.) <-1.02
+log10 psurf, bar (TLS rem.) <-2.94
+
+H2 O
+
+10 7 10 5 10 2 100
+Effective surface pressure [bar]
+Figure 9. Impact of marginalizing over all the possible TLS realizations rather than retrieving directly on a “TLS-corrected”
+spectrum with the same error bars. The posterior distribution on the H2 O effective partial pressure (from the 100% H2 O
+atmosphere retrieval) is shown for two cases: one where we perform a joint stellar contamination + planetary atmosphere
+retrieval on the observed spectrum (blue) and one where an atmosphere-only retrieval is performed on our best estimate of a
+TLS-free spectrum (orange). The 2σ upper limits we obtain are quoted at the top of the figure, and shown as dashed vertical.
+Marginalizing over the TLSE worsens our sensitivity to 100% H2 O atmospheres by roughly two orders of magnitude.
+
+19
+
+TRAPPIST-1c with JWST NIRISS
+
+Table 3. exoTEDRF transmission spectrum of TRAPPIST-1 c used in this work
+Wavelength
+(µm)
+0.72
+0.90
+0.98
+1.05
+1.12
+1.20
+1.28
+1.35
+1.43
+1.51
+1.59
+1.66
+1.74
+1.82
+1.90
+1.98
+2.06
+2.14
+2.21
+2.29
+2.37
+2.45
+2.53
+2.61
+2.69
+2.77
+
+Wavelength Error
+(µm)
+0.12
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+0.04
+
+Transit Depth (visit 1)
+(ppm)
+6495.76 ± 463.23
+6940.96 ± 162.46
+6863.36 ± 112.06
+7008.37 ± 98.91
+6999.78 ± 83.35
+6952.18 ± 71.99
+6957.36 ± 70.95
+7205.70 ± 81.75
+7093.85 ± 98.13
+7103.09 ± 94.84
+7066.62 ± 97.78
+7216.39 ± 96.84
+7195.63 ± 109.50
+7206.13 ± 127.63
+7057.07 ± 145.74
+7342.25 ± 148.19
+7004.14 ± 175.93
+7160.88 ± 151.13
+7394.33 ± 166.09
+6970.20 ± 153.40
+6874.09 ± 223.18
+7077.64 ± 225.76
+7046.87 ± 340.02
+7468.39 ± 389.34
+6707.51 ± 385.19
+6621.37 ± 414.79
+
+Transit Depth (visit 2)
+(ppm)
+7080.25 ± 918.63
+6884.63 ± 193.99
+7026.99 ± 147.35
+7049.40 ± 95.48
+6889.46 ± 77.15
+6988.60 ± 74.63
+6955.08 ± 72.35
+7081.42 ± 78.11
+7079.19 ± 95.84
+7154.09 ± 93.00
+6949.11 ± 120.23
+7171.97 ± 95.48
+7011.15 ± 110.87
+7295.62 ± 123.62
+7217.11 ± 158.78
+6961.31 ± 144.52
+7073.29 ± 167.36
+7154.43 ± 157.82
+6897.93 ± 147.24
+6997.21 ± 172.76
+6547.71 ± 198.38
+7116.19 ± 245.70
+7388.53 ± 327.30
+7336.15 ± 420.91
+6884.10 ± 356.58
+6666.19 ± 417.26
+
+20
+
+Radica et al.
+
+Albert, L., Lafrenière, D., René, D., et al. 2023, PASP, 135,
+075001, doi: 10.1088/1538-3873/acd7a3
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Benneke, B. 2015, Strict Upper Limits on the
+Carbon-to-Oxygen Ratios of Eight Hot Jupiters from
+Self-Consistent Atmospheric Retrieval, arXiv.
+http://arxiv.org/abs/1504.07655
+Benneke, B., & Seager, S. 2012, ApJ, 753, 100,
+doi: 10.1088/0004-637X/753/2/100
+—. 2013, ApJ, 778, 153, doi: 10.1088/0004-637X/778/2/153
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019a,
+Nat Astron, 3, 813, doi: 10.1038/s41550-019-0800-5
+Benneke, B., Wong, I., Piaulet, C., et al. 2019b, ApJL, 887,
+L14, doi: 10.3847/2041-8213/ab59dc
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al. 2024,
+JWST Reveals CH$ 4$, CO$ 2$, and H$ 2$O in a
+Metal-rich Miscible Atmosphere on a Two-Earth-Radius
+Exoplanet, arXiv. http://arxiv.org/abs/2403.03325
+Bolmont, E., Selsis, F., Owen, J. E., et al. 2017, Mon. Not.
+R. Astron. Soc., 464, 3728, doi: 10.1093/mnras/stw2578
+Bourrier, V., Ehrenreich, D., Wheatley, P. J., et al. 2017,
+A&A, 599, L3, doi: 10.1051/0004-6361/201630238
+Buchner, J. 2016, Stat Comput, 26, 383,
+doi: 10.1007/s11222-014-9512-y
+Burgasser, A. J., & Mamajek, E. E. 2017, The
+Astrophysical Journal, 845, 110,
+doi: 10.3847/1538-4357/aa7fea
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2022,
+JWST Calibration Pipeline, 1.7.0, Zenodo,
+doi: 10.5281/zenodo.7038885
+Cadieux, C., Doyon, R., MacDonald, R. J., et al. 2024,
+ApJL, 970, L2, doi: 10.3847/2041-8213/ad5afa
+Charnay, B., Forget, F., Tobie, G., Sotin, C., &
+Wordsworth, R. 2014, Icarus, 241, 269–279,
+doi: 10.1016/j.icarus.2014.07.009
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 4638, doi: 10.1093/mnras/stz2778
+Coulombe, L.-P., Roy, P.-A., & Benneke, B. 2024, arXiv
+e-prints, arXiv:2409.03812,
+doi: 10.48550/arXiv.2409.03812
+Coulombe, L.-P., Benneke, B., Challener, R., et al. 2023,
+Nature, 620, 292, doi: 10.1038/s41586-023-06230-1
+Damiano, M., Bello-Arufe, A., Yang, J., & Hu, R. 2024,
+The Astrophysical Journal Letters, 968, L22,
+doi: 10.3847/2041-8213/ad5204
+
+Darveau-Bernier, A., Albert, L., Talens, G. J., et al. 2022,
+PASP, 134, 094502, doi: 10.1088/1538-3873/ac8a77
+Davoudi, F., Rackham, B. V., Gillon, M., et al. 2024,
+ApJL, 970, L4, doi: 10.3847/2041-8213/ad5c6c
+De Wit, J., Wakeford, H. R., Gillon, M., et al. 2016,
+Nature, 537, 69, doi: 10.1038/nature18641
+Doyon, R., Willott, C. J., Hutchings, J. B., et al. 2023,
+PASP, 135, 098001, doi: 10.1088/1538-3873/acd41b
+Ducrot, E., Gillon, M., Delrez, L., et al. 2020, Astronomy &
+Astrophysics, 640, A112,
+doi: 10.1051/0004-6361/201937392
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019, Monthly
+Notices of the Royal Astronomical Society, 490, 2262,
+doi: 10.1093/mnras/stz2688
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+Foreman-Mackey, D., Agol, E., Ambikasaran, S., & Angus,
+R. 2017, AJ, 154, 220, doi: 10.3847/1538-3881/aa9332
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, Publications of the Astronomical Society of the
+Pacific, 125, 306, doi: 10.1086/670067
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M.,
+et al. 2024, Monthly Notices of the Royal Astronomical
+Society, 528, 3354, doi: 10.1093/mnras/stad3813
+Garcia, L. J., Moran, S. E., Rackham, B. V., et al. 2022,
+A&A, 665, A19, doi: 10.1051/0004-6361/202142603
+Gillon, M., Jehin, E., Lederer, S. M., et al. 2016, Nature,
+533, 221, doi: 10.1038/nature17448
+Greene, T. P., Bell, T. J., Ducrot, E., et al. 2023, Nature,
+618, 39, doi: 10.1038/s41586-023-05951-7
+Grenfell, J. L. 2020, Habitability, Role of the Atmosphere
+(Berlin, Heidelberg: Springer Berlin Heidelberg), 1–6,
+doi: 10.1007/978-3-642-27833-4 5098-2
+Grimm, S. L., & Heng, K. 2015, ApJ, 808, 182,
+doi: 10.1088/0004-637X/808/2/182
+Grimm, S. L., Malik, M., Kitzmann, D., et al. 2021, ApJS,
+253, 30, doi: 10.3847/1538-4365/abd773
+Hargreaves, R. J., Gordon, I. E., Rey, M., et al. 2020,
+ApJS, 247, 55, doi: 10.3847/1538-4365/ab7a1a
+Hargreaves, R. J., Gordon, I. E., Rothman, L. S., et al.
+2019, JQSRT, 232, 35, doi: 10.1016/j.jqsrt.2019.04.040
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Holmberg, M., & Madhusudhan, N. 2023, Monthly Notices
+of the Royal Astronomical Society, 524, 377,
+doi: 10.1093/mnras/stad1580
+Hori, Y., & Ogihara, M. 2020, ApJ, 889, 77,
+doi: 10.3847/1538-4357/ab6168
+Howard, W. S., Kowalski, A. F., Flagg, L., et al. 2023, ApJ,
+959, 64, doi: 10.3847/1538-4357/acfe75
+
+TRAPPIST-1c with JWST NIRISS
+Hu, R., Gaillard, F., & Kite, E. S. 2023, ApJL, 948, L20,
+doi: 10.3847/2041-8213/acd0b4
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6, doi: 10.1051/0004-6361/201219058
+Ih, J., Kempton, E. M.-R., Whittaker, E. A., & Lessard, M.
+2023, ApJL, 952, L4, doi: 10.3847/2041-8213/ace03b
+Iyer, A. R., Line, M. R., Muirhead, P. S., Fortney, J. J., &
+Gharib-Nezhad, E. 2023, ApJ, 944, 41,
+doi: 10.3847/1538-4357/acabc2
+Kasai, Y., Dupuy, E., Saito, R., et al. 2011, Atmospheric
+Chemistry and Physics, 11, 8607,
+doi: 10.5194/acp-11-8607-2011
+Kelsey, V., Riley, S., & Minschwaner, K. 2022, Atmospheric
+Measurement Techniques, 15, 1563,
+doi: 10.5194/amt-15-1563-2022
+Kipping, D. M. 2013, Monthly Notices of the Royal
+Astronomical Society, 435, 2152,
+doi: 10.1093/mnras/stt1435
+Kirk, J., Stevenson, K. B., Fu, G., et al. 2024, AJ, 167, 90,
+doi: 10.3847/1538-3881/ad19df
+Kreidberg, L. 2015, Publications of the Astronomical
+Society of the Pacific, 127, 1161, doi: 10.1086/683602
+Kreidberg, L., Koll, D. D. B., Morley, C., et al. 2019,
+Nature, 573, 87, doi: 10.1038/s41586-019-1497-4
+Krissansen-Totton, J. 2023, ApJL, 951, L39,
+doi: 10.3847/2041-8213/acdc26
+Krissansen-Totton, J., & Fortney, J. J. 2022, ApJ, 933, 115,
+doi: 10.3847/1538-4357/ac69cb
+Libby-Roberts, J. E., Berta-Thompson, Z. K.,
+Diamond-Lowe, H., et al. 2022, The Astronomical
+Journal, 164, 59, doi: 10.3847/1538-3881/ac75de
+Lim, O., Benneke, B., Doyon, R., et al. 2023, ApJL, 955,
+L22, doi: 10.3847/2041-8213/acf7c4
+Lincowski, A. P., Meadows, V. S., Zieba, S., et al. 2023,
+ApJL, 955, L7, doi: 10.3847/2041-8213/acee02
+Loyd, R. O. P., Shkolnik, E. L., Schneider, A. C., et al.
+2021, The Astrophysical Journal, 907, 91,
+doi: 10.3847/1538-4357/abd0f0
+Luger, R., & Barnes, R. 2015, Astrobiology, 15, 119,
+doi: 10.1089/ast.2014.1231
+Luger, R., Sestovic, M., Kruse, E., et al. 2017, Nature
+Astronomy, 1, 0129, doi: 10.1038/s41550-017-0129
+Lustig-Yaeger, J., Fu, G., May, E. M., et al. 2023, Nat
+Astron, 7, 1317, doi: 10.1038/s41550-023-02064-z
+Mansfield, M. W., Xue, Q., Zhang, M., et al. 2024, No
+Thick Atmosphere on the Terrestrial Exoplanet Gl 486b,
+arXiv. http://arxiv.org/abs/2408.15123
+
+21
+
+May, E. M., MacDonald, R. J., Bennett, K. A., et al. 2023,
+ApJL, 959, L9, doi: 10.3847/2041-8213/ad054f
+Moran, S. E., Stevenson, K. B., Sing, D. K., et al. 2023,
+ApJL, 948, L11, doi: 10.3847/2041-8213/accb9c
+Peacock, S., Barman, T., Shkolnik, E. L., Hauschildt, P. H.,
+& Baron, E. 2019, The Astrophysical Journal, 871, 235,
+doi: 10.3847/1538-4357/aaf891
+Pelletier, S., Benneke, B., Darveau-Bernier, A., et al. 2021,
+AJ, 162, 73, doi: 10.3847/1538-3881/ac0428
+Pérez, F., & Granger, B. E. 2007, Computing in Science
+and Engineering, 9, 21, doi: 10.1109/MCSE.2007.53
+Piaulet, C., Benneke, B., Almenara, J. M., et al. 2023,
+Nature Astronomy, 7, 206,
+doi: 10.1038/s41550-022-01835-4
+Piaulet-Ghorayeb, C. 2024, First release of stellar
+contamination modeling and retrieval code, 1.0.0,
+Zenodo, doi: 10.5281/zenodo.13153252
+Piaulet-Ghorayeb, C., Benneke, B., Radica, M., et al. 2024,
+ApJL, 974, L10, doi: 10.3847/2041-8213/ad6f00
+Pizzolato, N., Maggio, A., Micela, G., Sciortino, S., &
+Ventura, P. 2003, Astronomy & Astrophysics, 397, 147,
+doi: 10.1051/0004-6361:20021560
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, Mon. Not. R. Astron. Soc., 480, 2597,
+doi: 10.1093/mnras/sty1877
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+—. 2019, AJ, 157, 96, doi: 10.3847/1538-3881/aaf892
+Rackham, B. V., & de Wit, J. 2024, AJ, 168, 82,
+doi: 10.3847/1538-3881/ad5833
+Rackham, B. V., Espinoza, N., Berdyugina, S. V., et al.
+2023, RAS Techniques and Instruments, 2, 148,
+doi: 10.1093/rasti/rzad009
+Radica, M. 2024, JOSS, 9, 6898, doi: 10.21105/joss.06898
+Radica, M. 2024, radicamc/exoUPRF: v1.0.1, v1.0.1,
+Zenodo, doi: 10.5281/zenodo.12628066
+Radica, M., Albert, L., Taylor, J., et al. 2022, PASP, 134,
+104502, doi: 10.1088/1538-3873/ac9430
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023,
+Monthly Notices of the Royal Astronomical Society, 524,
+835, doi: 10.1093/mnras/stad1762
+Radica, M., Coulombe, L.-P., Taylor, J., et al. 2024, ApJL,
+962, L20, doi: 10.3847/2041-8213/ad20e4
+Skilling, J. 2004, in American Institute of Physics
+Conference Series, Vol. 735, Bayesian Inference and
+Maximum Entropy Methods in Science and Engineering:
+24th International Workshop on Bayesian Inference and
+Maximum Entropy Methods in Science and Engineering,
+ed. R. Fischer, R. Preuss, & U. V. Toussaint (AIP),
+395–405, doi: 10.1063/1.1835238
+
+22
+
+Radica et al.
+
+Skilling, J. 2006, Bayesian Anal., 1, doi: 10.1214/06-BA127
+Speagle, J. S. 2020, MNRAS, 493, 3132,
+doi: 10.1093/mnras/staa278
+Taylor, J., Radica, M., Welbanks, L., et al. 2023, Monthly
+Notices of the Royal Astronomical Society, 524, 817,
+doi: 10.1093/mnras/stad1547
+Townsend, R., & Lopez, A. 2023, Journal of Open Source
+Software, 8, 4602, doi: 10.21105/joss.04602
+TRAPPIST-1 JWST Community Initiative, De Wit, J.,
+Doyon, R., et al. 2024, Nat Astron, 8, 810,
+doi: 10.1038/s41550-024-02298-5
+Turbet, M., Bolmont, E., Bourrier, V., et al. 2020, SSRv,
+216, 100, doi: 10.1007/s11214-020-00719-1
+Turbet, M., Bolmont, E., Leconte, J., et al. 2018, A&A,
+612, A86, doi: 10.1051/0004-6361/201731620
+Turbet, M., Fauchez, T. J., Leconte, J., et al. 2023, A&A,
+679, A126, doi: 10.1051/0004-6361/202347539
+Van Looveren, G., Güdel, M., Boro Saikia, S., &
+Kislyakova, K. 2024, A&A, 683, A153,
+doi: 10.1051/0004-6361/202348079
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Wakeford, H. R., Lewis, N. K., Fowler, J., et al. 2019, AJ,
+157, 11, doi: 10.3847/1538-3881/aaf04d
+
+Wheatley, P. J., Louden, T., Bourrier, V., Ehrenreich, D.,
+& Gillon, M. 2017, Monthly Notices of the Royal
+Astronomical Society, 465, L74,
+doi: 10.1093/mnrasl/slw192
+Wordsworth, R. D., & Pierrehumbert, R. T. 2013, The
+Astrophysical Journal, 778, 154,
+doi: 10.1088/0004-637X/778/2/154
+Wright, N. J., Drake, J. J., Mamajek, E. E., & Henry,
+G. W. 2011, The Astrophysical Journal, 743, 48,
+doi: 10.1088/0004-637X/743/1/48
+Xue, Q., Bean, J. L., Zhang, M., et al. 2024, JWST
+Thermal Emission of the Terrestrial Exoplanet GJ 1132b,
+arXiv. http://arxiv.org/abs/2408.13340
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Zahnle, K. J., & Catling, D. C. 2017, ApJ, 843, 122,
+doi: 10.3847/1538-4357/aa7846
+Zhang, M., Hu, R., Inglis, J., et al. 2024, ApJL, 961, L44,
+doi: 10.3847/2041-8213/ad1a07
+Zhang, Z., Zhou, Y., Rackham, B. V., & Apai, D. 2018, AJ,
+156, 178, doi: 10.3847/1538-3881/aade4f
+Zieba, S., Kreidberg, L., Ducrot, E., et al. 2023, Nature,
+620, 746, doi: 10.1038/s41586-023-06232-z
+
+

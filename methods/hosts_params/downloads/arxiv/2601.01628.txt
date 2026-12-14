@@ -1,0 +1,1750 @@
+                                                Draft version January 6, 2026
+                                                Typeset using LATEX default style in AASTeX631
+
+
+
+
+                                              The MUSCLES Extension for Atmospheric Transmission Spectroscopy: Spectral energy distributions
+                                                              for 20 exoplanet host stars that JWST observed in Cycle 1
+                                                           David J. Wilson ,1 Allison Youngblood ,2 Girish M. Duvvuri ,3 Kevin France ,4, 1
+                                                       P. Christian Schneider ,5 Alexander Brown ,6 Isabella Longo ,1, 7 Cynthia S. Froning ,8
+                                                        Jacob L. Bean ,9 J. Sebastian Pineda ,1 Eliza M.-R. Kempton ,10, 11 Yamila Miguel ,12, 13
+                                                                       Thomas M. Evans-Soma ,14 and Zachory Berta-Thompson 4
+arXiv:2601.01628v1 [astro-ph.EP] 4 Jan 2026
+
+
+
+
+                                                             1 Laboratory for Atmospheric and Space Physics, University of Colorado, 600 UCB, Boulder, CO 80309
+                                                                                 2 NASA Goddard Space Flight Center, Greenbelt, MD 20771
+                                                                  3 Department of Physics and Astronomy, Vanderbilt University, Nashville, TN 37235, USA
+                                                            4 Department of Astrophysical and Planetary Sciences, University of Colorado, Boulder, CO 80309, USA
+                                                                                 5 Hamburger Sternwarte, Gojenbergsweg 112, 21029 Hamburg
+                                                             6 Center for Astrophysics and Space Astronomy, University of Colorado, 389 UCB, Boulder, CO 80309
+                                                              7 Department of Electrical and Computer Engineering, University of Texas, Austin, TX 78712, USA
+                                                                       8 Southwest Research Institute, 6220 Culebra Road, San Antonio, TX 78238, USA
+                                                                 9 Department of Astronomy and Astrophysics, University of Chicago, Chicago, IL 60637, USA
+                                                                 10 Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL 60637, USA
+                                                                     11 Department of Astronomy, University of Maryland, College Park, MD 20742, USA
+                                                                                      12 Leiden Observatory, Einsteinweg 55, 2333 CC Leiden
+                                                             13 SRON Netherlands Institute for Space Research, Niels Bohrweg 4, 2333 CA Leiden, The Netherlands
+                                                              14 School of Information and Physical Sciences, University of Newcastle, Callaghan, NSW, Australia
+
+
+
+                                                                                                         ABSTRACT
+                                                        Correctly interpreting JWST spectra of close-in exoplanets requires a measurement of the X-ray
+                                                      and ultraviolet light that the planets receive from their host stars. Here we provide spectral energy
+                                                      distributions (SEDs) covering the range ≈ 5−1×107 Å for 20 transiting exoplanet host stars observed in
+                                                      JWST Cycle 1. The SEDs are constructed out of new and archival Hubble Space Telescope, Chandra X-
+                                                      ray Observatory and/or XMM-Newton data combined with spectra from models or stars with similar
+                                                      properties (proxies) filling in unobserved gaps. We have also constructed SEDs of likely Habitable
+                                                      Worlds Observatory targets κ1 Ceti, τ Ceti, ϵ Indi and 70 Oph B for use as proxies. We find that the
+                                                      JWST target planets almost all experience much stronger ultraviolet fluxes than the Earth, especially
+                                                      in the extreme ultraviolet, even for planets with similar overall instellation. Strong ongoing or past
+                                                      atmospheric escape is possible for a majority of these planets. We also assess the now considerable
+                                                      sample of panchromatic stellar SEDs and its applicability for current JWST observations and beyond.
+
+
+                                                                                                    1. INTRODUCTION
+                                                The launch of JWST has enabled observations of transiting exoplanet atmospheres with unprecedented detail and
+                                              sensitivity (Kempton & Knutson 2024; Espinoza & Perrin 2025; Kreidberg & Stevenson 2025). Atmosphere studies of
+                                              close-in exoplanets rely on detailed characterization of their host stars, including their ultraviolet and X-ray emissions.
+                                              Among the very first results from JWST was the detection of SO2 in the atmosphere of the hot Jupiter WASP-
+                                              39 b (Tsai et al. 2023; Powell et al. 2024), which is produced by photochemistry driven by near- and far-ultraviolet
+                                              (NUV/FUV) photons. For smaller terrestrial exoplanets, non-detections of thick atmospheres (e.g., Kreidberg et al.
+                                              2019; Greene et al. 2023; Zieba et al. 2023; Zhang et al. 2024) may be explained by atmospheric escape due to the
+                                              high X-ray and extreme ultraviolet (EUV) emissions of their host stars.
+
+
+                                              Corresponding author: David J. Wilson
+                                              djwilson394gmail.com
+2
+
+  Although X-ray and ultraviolet stellar astronomy has been carried out for several decades with a focus on under-
+standing the physics of stellar atmospheres and activity (e.g. Schmitt et al. 1995; Walkowicz et al. 2008; Osten et al.
+2016), the last decade has seen a renewed interest in detailed high-energy stellar observations driven by the desire to
+better understand exoplanet atmospheres. Work on this topic has included large programs such as (Mega-) MUSCLES
+(France et al. 2016; Loyd et al. 2016; Wilson et al. 2025) and HAZMAT/KAT (Shkolnik & Barman 2014; Richey-Yowell
+et al. 2022), along with many smaller projects (e.g Guinan et al. 2016; Pineda et al. 2021; Diamond-Lowe et al. 2022;
+Feinstein et al. 2022; Engle 2024) These programs have considerably improved our understanding of (in particular) M
+and K dwarf stars as a function of both spectral type and age, and have provided a wide range of publicly available
+High Level Science Products (HLSPs). The HLSPs typically include full spectral energy distributions (SEDs) covering
+the X-ray through the ultraviolet to the optical and infrared, of which there are now several dozen available from the
+Mikulski Archive for Space Telescopes (MAST).
+  Despite this archive, new observations are still required to provide SEDs for JWST host stars. Previous surveys
+have focused mostly on M dwarf stars, whilst the JWST observations span a wider range of spectral types so suitable
+existing observations and/or proxy stars may not have been available. Furthermore, it has been consistently found
+that even stars with similar characteristics can have different high-energy spectra (Teal et al. 2022; Wilson et al. 2025),
+and scaling relationships between optical lines and ultraviolet lines and fluxes have considerable scatter (Youngblood
+et al. 2017; Melbourne et al. 2020). In the X-ray there is a well-established relationship between rotation period
+and X-ray luminosity (e.g Wright et al. 2018), but again with scatter of roughly an order of magnitude. Even when
+observing a given star, the ultraviolet (Kamgar et al. 2024) and X-ray (Ayres 2025) fluxes can vary considerable
+over a years-long stellar cycle. For all of these reasons, dedicated observations of each host star, close in time to the
+relevant exoplanet observation, remain the ideal. To this end, Behr et al. (2023) produced the MUSCLES Extension
+for Atmospheric Transmission Spectroscopy (MEATS), providing SEDs for the host stars of JWST GTO and ERS
+exoplanet transmission spectroscopy targets. Here we present Mega-MEATS, expanding the sample with SEDs for 20
+JWST GO Cycle 1 transiting exoplanet targets for which no or insufficient ultraviolet spectroscopy was available, based
+on Hubble Space Telescope (HST), XMM-Newton (XMM) and Chandra X-ray Observatory (Chandra) observations.
+  The SEDs will be made available along with this paper on the MUSCLES High Level Science Product page(France,
+Kevin et al. 2016)1 , with the same formats as described for Mega-MUSCLES in Wilson et al. (2025). In this paper we
+describe the observations and models used to construct the SEDs (Section 2), with detailed notes on each star where
+necessary (Appendix A). In Section 3 we discuss the impacts of the high energy radiation experienced by the JWST
+planets and compare it to the Sun and Earth, and assess the state-of-the-art of available exoplanet host star SEDs.
+We also provide SEDs for four notable, nearby stars that are used here as proxies but which are also potential targets
+for the Habitable Worlds Observatory (HWO) (Appendix B).
+                                                    2. SED CONSTRUCTION
+
+
+                                                           2.1. Overview
+  Following the methodology of MUSCLES and similar surveys, our SEDs combine observations in wavebands acces-
+sible with current facilities with model spectra filling in the gaps. The ideal collection of observations consists of a
+Chandra or XMM X-ray spectrum and FUV and NUV spectroscopy with HST, including, where necessary, a dedicated
+observation of the H I Lyman α 1215 Å emission line. These observations are then combined with APEC thin-plasma
+models and Differential Emission Measure (DEM) models filling in the gap between the X-ray and FUV spectra, a
+reconstruction of the Lyman α line that removes the effects of ISM absorption, and a PHOENIX stellar atmosphere
+model covering the optical and infrared. An example SED and the wavebands covered by the instruments and models
+used is shown in Figure 12 .
+  Table 1 shows our target list, along with relevant stellar parameters. The parameters were taken from the literature,
+using the NASA exoplanet archive (Christiansen et al. 2025)3 to collate the most up-to-date parameters. Because the
+SEDs are created primarily for planetary modeling, we use the stellar parameters presented in the planet discovery
+papers wherever possible.
+
+    1 https://archive.stsci.edu/prepds/muscles/
+                                                                                                           q
+    2 Plots throughout the paper scale the SEDs to the Earth Equivalent Instellation Distance (EEID=1 au       L∗
+                                                                                                               L⊙
+                                                                                                                  , Pecaut & Mamajek 2013),
+     allowing at-a-glance comparison with the Sun as seen from Earth.
+    3 https://exoplanetarchive.ipac.caltech.edu/
+                                                                                                                               3
+
+  FEEID (erg s−1cm−2Å−1)
+                                                 TOI-836 (K6)   X-ray            EUV           FUV   NUV       Optical/IR
+                             102
+                                                 Sun (G2)
+
+                             100
+
+
+                            10−2
+                             Instruments
+
+
+
+
+                                                                 XMM EPIC           COS G130M              STIS G230L
+                                                                         Chandra HRC STIS E140M            STIS E230M
+                                                            Chandra ACIS             STIS G140L                   STIS G430L
+                                                                 eROSITA             STIS G140M
+                             Models
+
+
+
+
+                                                                         APEC           Lyman α
+                                                                 DEM                                  PHOENIX
+
+
+                                           101                     102                       103                      104
+                                                                           Wavelength (Å)
+
+Figure 1. Top panel: SED of TOI-836, scaled to the Earth Equivalent Instellation Distance (EEID Mamajek & Stapelfeldt
+2023) and compared with the Sun. The dashed lines show the wavelength regions discussed in this paper. Middle panel:
+Approximate wavelength regions covered by the various telescope, instrument and grating setups used in this work. Where
+multiple cenwaves are available only ones used here are shown. Bottom panel: Approximate wavelength regions covered by
+model spectra. For both observations and models the exact wavelength regions used in each SED vary slightly depending on
+(for example) the quality of the data.
+
+
+  In some cases we were unable to obtain data in the X-ray and/or FUV due to some or all of the targets being either
+too faint, having too high an ISM column density along the line of sight, or too bright (and thus violating HST bright
+object protection limits). For stars without complete observations we have replaced the missing regions with data
+from carefully selected proxy stars.
+  The following subsections describe the production of the SEDs, starting with the observational data and followed
+by the models. Full details of all of the observations and notes on the SEDs and (if applicable) proxies for individual
+stars be found in Appendix A.
+
+
+
+
+                                                                           2.2. X-ray
+  The X-ray region of the SEDS (λ ≲ 120 Å) are based on a combination of new and archival observations and/or
+estimates from upper limits. XMM and/or Chandra archival data were available for 6 targets, and eROSITA data
+were available for the proxy star ϵ Indi (Appendix B). For the remainder, we used the relationship between rotation
+period and X-ray flux from Wright et al. (2018) to predict the expected count rate and obtain observations with either
+the EPIC instrument on board XMM-Newton for brighter targets (≳ 300 counts expected in the pn detector) or the
+    4
+
+Table 1. Target list and stellar parameters. Stars in this and all following tables are given in order of increasing Teff , restarting the
+order for the four proxy stars.
+
+     Star       Spectral Type      Teff (K)      Radius (R⊙ )       Mass (M⊙ )        PRot (days)     Distance (pc)      Av (mag)      Refs
+ GJ 4102           M3.5V           3300+80
+                                       −30     0.2789 ± 0.0014     0.284 ± 0.025          79.32           12.48              ···          1
+ K2-18              M2.5V        3457 ± 39      0.411 ± 0.038      0.359 ± 0.047        38.6+0.6
+                                                                                             −0.4          38.1              ···          2
+ GJ 367              M1          3522 ± 70      0.457 ± 0.013      0.454 ± 0.011      51.3 ± 0.13          9.42              ···        3, 4
+ TOI-776            M1V          3709 ± 70      0.538 ± 0.024      0.544 ± 0.028        30 − 40           27.15              ···          5
+ GJ 341              M0          3770 ± 40      0.5066+0.0169
+                                                       −0.0172       0.48 ± 0.03        7.9–15.0          10.45              ···          6
+ TOI-134            M1V          3800 ± 70        0.6 ± 0.022        0.62 ± 0.03       29.8 ± 1.3         25.18              ···        7, 8
+ TOI-260            M0V          4026 ± 14      0.607 ± 0.014      0.616 ± 0.032         31 ± 6           20.21              ···         10
+ TOI-178          mid/late K     4316 ± 70      0.651 ± 0.011        0.65+0.027
+                                                                          −0.029          ≤ 36            62.81              ···         11
+ NGTS-10             K5V         4400 ± 100     0.697 ± 0.036       0.696 ± 0.04     17.29 ± 0.008       ≈ 300a         0.0366+0.074
+                                                                                                                               −0.04     12
+ TOI-836             K7V         4552 ± 154      0.665 ± 0.01       0.678+0.049
+                                                                           −0.041   21.987 ± 0.097        27.51              ···         13
+ K2-141              K7V         4599 ± 79      0.681 ± 0.018      0.708 ± 0.028       13.9 ± 0.2          62.0           0.14+0.14
+                                                                                                                              −0.1       14
+ HATS-72             K4           4656 ± 9     0.7214 ± 0.0021    0.7311 ± 0.0028   48.725 ± 0.015       128.06         0.027+0.008
+                                                                                                                              −0.008     15
+ TOI-402             K1V          5125 ± 50     0.856 ± 0.017         0.9 ± 0.03       36.5 ± 0.2         44.86           0.02+0.02
+                                                                                                                              −0.02      16
+ TOI-421             G9V           5325+79
+                                       −58      0.871 ± 0.012       0.852+0.029
+                                                                           −0.021      43.24+0.57
+                                                                                             −0.55        74.96           0.11+0.12
+                                                                                                                              −0.08      17
+ WASP-63             G8          5550 ± 100        1.76+0.11
+                                                       −0.08           1.1+0.04
+                                                                          −0.06          ≤ 31.8          288.94           0.11+0.04
+                                                                                                                              −0.04    18, 19
+ HD 80606            G5V         5561 ± 24        1.04 ± 0.02       1.15 ± 0.27       20.0 ± 10.0         66.03              ···       18, 20
+ Kepler-51          mid-G        5670 ± 60      0.881 ± 0.011      0.985 ± 0.012     8.222 ± 0.007       801.73           0.39+0
+                                                                                                                              −0.0     21, 22
+ HIP 67522           G0V          5675 ± 75       1.38 ± 0.06        1.22 ± 0.05     1.418 ± 0.016       124.73           0.12+0.06
+                                                                                                                              −0.06      23
+ WASP-166            F9V          6050 ± 50       1.22 ± 0.06       1.19 ± 0.06        12.3 ± 1.9        114.55          0.093+0
+                                                                                                                               −0.0      24
+ WASP-121            F6V         6459 ± 140      1.458 ± 0.03       1.353+0.08
+                                                                           −0.079        ≈ 1.1           272.01         0.028+0.037
+                                                                                                                              −0.022   25, 26
+ Proxy stars
+ 70 Oph B            K4V         4359 ± 100     0.67 ± 0.008        0.73 ± 0.01           ···              5.11              ···       27, 28
+ ϵ Indi              K5V         4754 ± 35      0.736 ± 0.007       0.76 ± 0.01       32.9 ± 0.07          3.64              ···       29, 30
+ τ Ceti              G8V         5333 ± 78      0.816 ± 0.012      0.783 ± 0.012         34.0              3.65              ···       31–35
+ κ1 Ceti             G5V         5709 ± 11          0.946              0.98               9.3              9.28              ···       36–38
+Note—References: (1) Lustig-Yaeger et al. (2023); (2) Cloutier et al. (2017); (3) Goffo et al. (2023); (4) Lam et al. (2021); (5) Luque et al.
+  (2021); (6) DiTomasso et al. (2025); (7) Astudillo-Defru et al. (2020); (8) Mann et al. (2019); (10) Hobson et al. (2024); (11) Leleu et al.
+  (2021); (12) McCormac et al. (2020); (13) Hawthorn et al. (2023); (14) Malavolta et al. (2018); (15) Hartman et al. (2020); (16) Gandolfi
+  et al. (2019); (17) Carleo et al. (2020); (18) Stassun et al. (2017); (19) Bonomo et al. (2017); (20) Llorente de Andrés et al. (2021);
+  (21) Libby-Roberts et al. (2020); (22) Johnson et al. (2017); (23) Rizzuto et al. (2020); (24) Hellier et al. (2019); (25) Bourrier et al.
+  (2020); (26) Delrez et al. (2016); (27) Morris et al. (2019); (28) Eggenberger et al. (2008); (29) Laliotis et al. (2023); (30) Soubiran
+  et al. (2022, 2024); (31) Baliunas et al. (1996); (32) Brewer et al. (2016); (33) von Braun & Boyajian (2017); (34) Teixeira et al. (2009);
+  (35) Tang & Gai (2011); (36) Rucinski et al. (2004); (37) Mamajek & Stapelfeldt (2023); (38) Guinan et al. (2003).
+a The distance to NGTS-10 is poorly constrained due to an unreliable Gaia parallax (Appendix A).
+
+
+
+
+    HRC-I instrument on Chandra for fainter targets (≳ 30 counts expected)4 . Six targets were found to be too faint for
+    either observing mode.
+      X-ray spectra from XMM/EPIC, eROSITA and archival Chandra/ACIS observations were fit using the XSPEC
+    package (v12, Arnaud 1996) with Astrophysical Plasma Emission Code (APEC, Smith et al. 2001; Foster et al.
+    2012) models with 1–2 temperatures combined with an absorption profile from a fixed interstellar hydrogen column
+    density typically NH = 1018−19 cm−2 . Column densities below a few times 1019 cm−2 do not affect the derived fluxes
+    significantly: For example, changing the column density from 1018 cm−2 to 1019 cm−2 affects the 0.2 – 2.4 keV flux
+
+        4 Chandra ACIS is unfortunately no longer sensitive enough for observations of faint soft X-ray sources,   meaning that X-ray spectral
+         information cannot be obtained for many targets.
+                                                                                                                                     5
+
+                                                 6500
+
+                                                 6000
+
+                                                 5500
+
+                                                 5000
+
+
+
+
+                                      Teff (K)
+                                                 4500
+
+                                                 4000                       Data availability
+                                                 3500                        NUV, FUV and X-ray
+                                                                             NUV and FUV
+                                                 3000                        NUV only
+                                                        101                  102                 103
+                                                                    Distance (pc)
+
+     Figure 2. Distance and effective temperatures of the sample, colored according to whether or not the stars have X-ray and/or
+     FUV observation (either new to this program or archival). There were no stars for which we could obtain X-ray detections but
+     no FUV spectrum. The background scatter plot shows the distance and Teff for all exoplanet host stars within the plot limits,
+     retrieved from the NASA exoplanet archive.
+
+
+
+
+                                    Table 2. Parameters for the APEC models used in the SEDs.
+
+    Star       Fx (10−14 erg s−1 cm−2 )          kT1 (keV)    kT2 (keV)     Abundance (Solar)   log N(H I) (cm−2 )   Telescope/Instrument
+                                                        a
+ GJ 4102                 < 0.22                   0.3              ···             0.4                  ···              XMM/EPIC
+ GJ367                 10.0 ± 0.8              0.12+0.09
+                                                    −0.02      0.67+0.07
+                                                                    −0.13          0.4                 18.0              XMM/EPIC
+ TOI-776               2.5 ± 0.5             0.12 ± 0.03      0.83 ± 0.13          0.4                 18.0              XMM/EPIC
+ GJ341                  4.1+0.5
+                           −0.45               0.14+0.04
+                                                    −0.03      0.83+0.27
+                                                                    −0.17          0.4                 18.5              XMM/EPIC
+ TOI-134               2.4 ± 0.3             0.19 ± 0.026       0.9+0.46
+                                                                    −0.5           0.4                 18.0              XMM/EPIC
+ TOI-260               1.41+0.45
+                            −0.34              0.15+0.06
+                                                    −0.04       0.77+0.3
+                                                                     −0.2          0.4                 19.0              XMM/EPIC
+ TOI-178              0.23 ± 0.12                0.24b             ···             0.4                 19.0             Chandra/HRC
+ TOI-836                7.6+1.0
+                            −0.9            0.26 ± 0.025          ≤ 0.7            0.4                 17.0              XMM/EPIC
+ K2-141                1.37+0.28
+                            −0.36              0.28+0.03
+                                                    −0.05          ···             0.4                 19.0              XMM/EPIC
+ TOI-402              1.38 ± 0.16               0.193b             ···             0.6                 19.0             Chandra/HSC
+ HD 80606                < 0.07                   0.3a             ···             0.4                  ···              XMM/EPIC
+ HIP 67522            122.0 ± 8.0            1.13 ± 0.07           ···             0.4                 19.0             Chandra/ACIS
+ WASP-166             0.78 ± 0.17                0.43b             ···             0.6                 18.0             Chandra/HRC
+ WASP-121              1.4 ± 0.5            0.39 ± 0.0001          ···             0.4                 20.7              XMM/EPIC
+ τ Ceti               60.0 ± 20.0               0.8+0.3
+                                                    −0.1           ···             0.4                 17.0              XMM/EPIC
+ ϵ Indi               164.0+25.0
+                            −19.0            0.22 ± 0.03         1.1+0.6
+                                                                    −0.3           0.4                 17.0               eROSITA
+a Fixed to fit upper limits.
+b Assumed values.
+6
+
+by only a few percent. The models were used to fill in the gaps between the highest wavelength of the X-ray spectra
+(typically ≈ 50 Å) and 120 Å, as well as to adjust the XMM spectra for photon losses as described in Wilson et al.
+(2021).
+  The Chandra HRC observations provide an X-ray count rate over the waveband 1–123 Å (0.1–10 keV) but no spectral
+information. Background-subtracted X-ray count rates were measured using ciao version 4.14 (Fruscione et al. 2006).
+APEC models with parameters taken from similar stars (e.g. Ayres & Buzasi 2022; Brown et al. 2023) were then
+scaled to the count rate to estimate the X-ray flux and spectrum, and used in the SED to fill the entire range 1–120 Å.
+Uncertainties on all X-ray models were estimated by generating 10000 models with parameters randomly drawn from
+a normal distribution based on the fitted value and 1 σ uncertainties for each parameter, then using the standard
+deviation of the resulting flux values for each wavelength bin.
+
+                                       2.3. Ultraviolet and Optical Spectroscopy
+  The targets were observed with HST using the Space Telescope Imaging Spectrograph (STIS) and, for some targets,
+the Cosmic Origins Spectrograph (COS) instruments under program ID 16701. FUV spectra were obtained with either
+STIS G140L (1150–1730 Å) or COS G130M with the 1222 Å cenwave (1064–1360 Å). Where practical, we also obtained
+STIS G140M spectra at the 1222Å cenwave, providing medium-resolution data covering the Lyman α line. In the NUV,
+we obtained G230L spectra covering 1570–3180 Å, as well as an optical G430L spectrum covering 2900–5700 Å. Archival
+data in these or similar modes was used instead of new observations where available.
+  All observations were retrieved from MAST after they had been processed using the default CalCOS and CalSTIS
+data reduction pipelines. In several cases the automated pipeline failed to identify the spectral trace, in which case the
+traces were identified by eye in the flt images and re-extracted using stistools. Spectra using the same instrument
+setup were coadded with an uncertainty-weighted average. As with previous surveys we did not remove contributions
+of flares in the spectra. The only star to exhibit strong flares during the observations was HIP 67522, for which we
+present a detailed analysis in Froning et al. (submitted). Each spectrum was then visually inspected to determine
+what range to include in the SED, removing poor quality pixels at the edges of the spectra and determining which
+spectra should be included in regions of overlap. In almost all cases the red end of a lower-waveband spectrum was
+used instead of the overlapping blue end of a higher waveband spectrum.
+  The ultraviolet spectrum of stars can be significantly affected by interstellar reddening at larger distances. We
+retrieved literature measurements for stars (Section 2.6) and, where necessary, corrected the spectra using the as-
+tropy dust extinction (Gordon 2024) implementation of the Fitzpatrick (1999) model. However, in most cases the
+reddening was consistent with zero, as expected for targets in the Local Bubble.
+
+                                           2.4. Lyman alpha reconstructions
+   H I Lyman α (1215 Å) is by far the brightest FUV emission line, but absorption from the ISM and contamination
+from geocoronal airglow makes observing the full profile impossible for most stars. Slit spectroscopy with STIS is used
+to remove the airglow. We then take two approaches to recover the Lyman α line profile: reconstruction from the
+broad wings or an estimate based on scaling relations between activity indicators. In stars with low column density
+and/or high intrinsic line flux, the broad wings of the emission line are detected and are used to reconstruct the full
+line profile using lyapy (Youngblood & Newton 2022). In short, a model of the stellar intrinsic profile attenuated
+by interstellar H I and D I gas is convolved with the instrumental line spread function and forward-modeled to the
+observed spectrum (see Equations 1-3 from Youngblood et al. 2022). In the case of the absence of data or a poorly
+constrained reconstruction, the intrinsic flux of the line is estimated using scaling relationships with other ultraviolet
+emission line fluxes or stellar rotation period (Wood et al. 2005; Youngblood et al. 2016; Melbourne et al. 2020). A
+Gaussian profile with full width half max 150 km s−1 is then assumed in order to complete the SED. The estimated
+intrinsic fluxes and relevant fitted parameters are reported in Table 3.
+
+
+                                      2.5. Differential Emission Measure models
+  With the EUV unobservable due to the combination of a lack of suitable observatories and strong interstellar hydrogen
+absorption, we used differential emission measure (DEM) models to infer the unobserved regions of the high-energy
+spectrum between the red end of the X-ray data and APEC model (120 Å) and the blue end of the HST data (usually
+≈ 1150 Å). The inputs for the models are the X-ray spectra and/or APEC models combined with FUV emission line
+                                                                                                                                                                        7
+
+
+                                            Intrinsic × ISM          Intrinsic Lyα profile            Observed Spectrum                ISM profile
+                                                      GJ341                                 GJ367                            GJ4102
+                                         1.08                             1.0                                1.0
+
+
+
+
+                                                                                                                                              1.00
+                                                                                 6
+                                           6                                                                                                  0.75
+                                                                          0.8                                0.8
+
+
+
+
+                                                                                                                    0.2
+                                                                                 4
+                                                                          0.6                                0.6
+
+
+
+
+                                           4                                                                                                  0.50
+                                                                          0.4                                0.4
+
+
+
+
+                                         0.82                                    2                                  0.0
+                                                                          0.2                                0.2
+                                                                                                                                              0.25
+
+                                           0                                     0
+        Flux (10−13 erg s−1 cm−2 Å−1)
+
+
+
+
+                                                                          0.0                                0.0
+
+
+
+
+                                                                                                                                              0.00
+                                                     TOI-134                               TOI-178                           TOI-260
+                                                                          1.0
+
+
+
+
+                                                                                0.6
+                                                                                                             1.0
+
+
+
+
+                                                                                                                                              1.00
+
+
+
+
+                                                                                                                                                     ISM Transmission
+                                         0.6                                                                       0.75
+                                                                                                                                              0.75
+                                                                          0.8                                0.8
+
+
+
+
+                                         1.0                                    0.4
+                                                                                                                   0.50
+                                                                          0.6                                0.6
+
+
+
+
+                                                                                0.2                                                           0.50
+                                         0.5                              0.4                                0.4
+
+
+
+
+                                                                                0.0                                0.25
+                                                                                                                                              0.25
+                                         0.4
+                                                                          0.2                                0.2
+
+
+
+
+                                         0.0                              −0.2                                     0.00
+                                                                          0.0                                0.0
+
+
+
+
+                                                                                                                                              0.00
+                                                     TOI-421                               TOI-776                           TOI-836
+                                                                          1.0                                1.0
+
+
+
+
+                                                                                                                     4                        1.00
+                                         0.2
+                                                                                 2                                   3                        0.75
+                                                                          0.8                                0.8
+
+
+
+
+                                         0.2
+                                         0.1                              0.6                                0.6
+
+
+
+
+                                                                                                                     2                        0.50
+                                                                                 1
+                                         0.0
+                                                                          0.4                                0.4
+
+
+
+
+                                                                                                                     1
+                                                                          0.2                                0.2
+                                                                                                                                              0.25
+                             −0.1                                                0                                   0
+                              0.0                                         0.0                                0.0
+
+
+
+
+                                                                                                                                              0.00
+                                0.0
+                                 −200                    0    0.2   200             0.4
+                                                                                  −200        0      0.6
+                                                                                                       200            −200 0.8   0       2001.0
+                                                                                      Velocity (km s−1)
+
+
+Figure 3. New Lyman α reconstructions for this work, based on STIS G140M data. The orange dash-dotted line is the
+reconstructed intrinsic emission line, with the shaded area showing the ±1 σ uncertainties. Convolving the intrinsic line with
+the ISM profile (purple dashed line) results in the yellow model, reproducing the data (purple). Regions of the data with high
+uncertainties (e.g. in the line center of GJ 4102, top right) track where the spectrum was affected by airglow and generally do
+not contribute to the fit. Stars not shown here used either previously published reconstructions or scaling relationships from
+other emission lines and/or rotation period.
+
+
+fluxes. The emission line fluxes were measured from the HST data using spec2flux5 , a Python routine written for
+this project. First, the radial velocity of the spectrum is calculated by fitting Voigt profiles to strong emission lines
+(typically some or all of Si III 1206 Å and the C II 1335Å, Si IV 1400 Å and C IV 1550 Å doublets). The radial velocity
+is then used to estimate the positions of weaker lines which may otherwise have been missed or misidentified at their
+rest wavelengths. The line positions of a list of common ultraviolet lines are then visually inspected, with a Voigt fit
+attempted. For each line, we then determine whether to integrate over the model fit or over the spectrum following the
+methodology of France et al. (2018), or if the line is a non-detection. We find that for a given line, fluxes calculated
+from a model fit and from integrating over the spectrum are consistent, but that fitting first lowers the uncertainty.
+
+  5 https://github.com/bellalongo/spec2flux
+8
+
+                  Table 3. Parameters of the Lyman α line reconstructions or estimates for the sample.
+
+                  Star      FLyα (10−14 erg s−1 cm−2 Å−1 )    log N(H I) (cm−2 )   Self reversal parameter p a
+               GJ 4102                 1.32+0.38
+                                            −0.16                  17.84+0.32
+                                                                        −0.24                   ···
+                K2-18b                   3.2+3.1
+                                            −2.6                   18.16+0.44
+                                                                        −0.34                   ···
+                GJ 367                  42.9+3.9
+                                            −3.2                   17.78±0.09                 1.4±0.2
+               TOI-776                  15.3+2.8
+                                            −2.3                   18.65±0.06                 1.2+0.2
+                                                                                                 −0.1
+                GJ 341                  54.6+6.0
+                                            −5.6                   18.37+0.05
+                                                                        −0.06                 1.1+0.2
+                                                                                                 0.1
+               TOI-134                  11.0+2.8
+                                            −2.2                   18.71+0.07
+                                                                        −0.08                 1.6+0.5
+                                                                                                 −0.4
+               TOI-260                 8.56+0.13
+                                            −0.10                  17.80+0.13
+                                                                        −0.14                 1.6±0.4
+               TOI-178                 3.53+0.20
+                                            −0.12                  18.60+0.22
+                                                                        −0.36                 1.9+0.4
+                                                                                                 −0.3
+              NGTS-10c                 0.49±0.11                       ···                      ···
+               TOI-836d                 26.0+7.7
+                                            −5.5                   19.08±0.17                 2.0±0.3
+               K2-141c                 9.13±1.66                       ···                      ···
+              HATS-72c                 1.22±0.28                       ···                      ···
+               TOI-402c                 16.3±3.6                       ···                      ···
+               TOI-421                 1.91+0.36
+                                            −0.23                  17.72+0.34
+                                                                        −0.40                 2.4±0.1
+              WASP-63e                    0.17                         ···                      ···
+              HD 80606c                6.89±5.65                       ···                      ···
+              Kepler-51e                  0.12                         ···                      ···
+              HIP 67522c               58.6±11.9                       ···                      ···
+              WASP-166c                5.25±1.79                       ···                      ···
+              WASP-121e                1.16±0.03                       ···                      ···
+             a p = 0 corresponds to a full emission line with no depression near the line core, p = 1 corresponds
+              to enough self-reversal that the line core is flat-topped, and p > 1 corresponds to a visible dip in
+              intensity near the line core.
+             b Reconstructed flux and H I column density from dos Santos et al. (2020).
+             c Lyman α flux estimated based on the stellar rotation period (Wood et al. 2005; Youngblood et al.
+               2016).
+             d Gaussian priors were used for the intrinsic Lyman α parameters to constrain the fit to be roughly
+              consistent with the expected flux of a late K dwarf. This forced the H I column density value to
+              be larger than otherwise expected for a star at 28 pc (Wood et al. 2005).
+             e Lyman α flux is scaled from a proxy star (see Table 4). WASP-63’s proxy is the Sun (Woods et al.
+              2009), Kepler-51’s proxy is κ1 Cet (Wood et al. 2005), and WASP-121’s proxy is Procyon (Cruz
+              Aguirre et al. 2023).
+
+
+
+
+In either case a continuum subtraction is performed by fitting a polynomial to a short region on either side of the line.
+If the line is not detected we report it as a 3σ upper limit. Line lists for targets with FUV spectra are given in the
+Appendix (Table 5).
+   These flux measurements and upper limits were combined with either the X-ray spectra or APEC models as inputs
+to the DEM implementation developed in Duvvuri et al. (2021) and Duvvuri et al. (2023). The DEM uses the
+assumption of coronal equilibrium to simplify emission from plasma as an integral of the product of two functions: the
+contribution function, which describes the energy emitted by a volume of collisionally excited plasma as a function
+of temperature specific to each emission line and/or recombination continuum and which is calculable using atomic
+data (CHIANTI v10, Dere et al. 1997; Del Zanna et al. 2021) and the coronal equilibrium assumption, and the DEM,
+which quantifies the amount of collisionally excited plasma along the line of sight as a function of temperature. The
+Duvvuri et al. (2021) implementation uses the contribution functions of observed lines and spectra, a parameterization
+of the base-10 logarithm of the DEM as a fifth-order Chebyshev polynomial, and a parameterization of the model’s
+                                                                                                                                           9
+
+Table 4. Summary of stars where proxies were used. Stellar parameters are either copied from Table 1 or taken from the given references.
+In the third column, “<” indicates that the proxy star was used for the entire SED bluewards of the given wavelength.
+
+    Star        Proxy      Proxy Wavelengths (Å)                 Teff (K)                   Prot (days)                     Reference
+
+                                                           Star              Proxy       Star           Proxy
+ K2-18         GJ 832             < 1699                 3457 ± 39       3539+74
+                                                                             −79         38.6+0.6
+                                                                                             −0.4      40 ± 5.1     Loyd et al. (2016), this work
+ GJ 367        GJ 674           1367–1715               3522 ± 70        3404+57
+                                                                             −59       51.3 ± 0.13       32.9           Wilson et al. (2025)
+ GJ 341        GJ 676A          1367–1624                3770 ± 40       4014+90
+                                                                             −94         7.9 − 15        41.2           Wilson et al. (2025)
+ TOI-134       GJ 649           1364–1699                3800 ± 70       3621+41
+                                                                             −40        29.8 ± 1.3       23.8           Wilson et al. (2025)
+ TOI-260       GJ 410           1365–1649               4111 ± 171       3786+83
+                                                                             −89         31.0 ± 6        14.0           Pineda et al. (2021)
+ NGTS-10      70 Oph B      < 1214, 1217.5–1650         4400 ± 100     4359 ± 100     17.29 ± 0.008        ···               This work
+ HATS-72        ϵ Indi      < 1214, 1217.5–2100           4656 ± 9      4754 ± 35    48.725 ± 0.015   32.9 ± 0.07            This work
+ TOI-421        τ Ceti            < 1159                  5325+79
+                                                               −58     5333 ± 78        43.24+0.57
+                                                                                             −0.55       34.0                This work
+ WASP 63         Sun              < 1980                5550 ± 100     5772 ± 0.8         ≤ 31.8         ≈ 25           Woods et al. (2009)
+                 1
+ Kepler 51     κ Ceti             < 1699                 5670 ± 60      5709 ± 11     8.222 ± 0.007       9.3                This work
+ WASP-121      Procyon           Lyman α                6459 ± 140     6474 ± 94          ≈ 1.1         23 ± 2       Cruz Aguirre et al. (2023)
+
+
+
+
+      systematic uncertainty as an average fraction of the predicted flux to fit for the range of DEM functions consistent
+      with the observations, then combines this envelope of DEM possibilities with the contribution functions of emission
+      lines and hydrogen/helium continua between 120 – 1150 Å to predict an ensemble of 104 EUV spectra given both the
+      observational and model systematic uncertainties. The spectrum in the SED takes the median of the flux at each
+      wavelength from this ensemble and the difference between the median and 16th and 84 percentile values to calculate
+      asymmetric uncertainties. The logarithmic mean of the uncertainties is used for for the final symmetric error array in
+      the HLSP.
+                                                2.6. PHOENIX optical and infrared models
+        Wavelengths red-wards of the STIS G430L spectra (≳ 5690 Å) use a PHOENIX BT-Settl (CIFIST)(Allard 2016)
+      model. The model grid was retrieved from the SVO Theoretical spectra web server6 and converted into vacuum
+      wavelengths, then interpolated to match the stellar parameters in Table 1. Uncertainties were estimated by generating
+      models with Teff ±σTeff and taking the average difference in flux between them and the original model for each bin
+      (see Wilson et al. 2025 for a longer discussion).
+        We encourage users of these SEDs to replace the PHOENIX models with their own data and/or models generated
+      using stellar parameters of their choice, such that any analysis remains internally consistent (see for e.g. Thao et al.
+      2024). The G430L spectra were taken with the wide (52X0.2) slit for minimal slit losses and generally show excellent
+      agreement with other absolutely flux-calibrated data, so can be used as a baseline to scale alternative optical/IR
+      spectra onto the rest of the SED. We note that the wavelength coverage of the JWST instruments extends over much
+      of the wavelength space covered by the PHOENIX models, such that a full, space-based optical/IR SED for several
+      stars may be built up over time as a happy side effect of exoplanet observations.
+
+
+                                                                    2.7. Proxies
+        For ten targets we were unable to obtain the full observational dataset required to build an SED, so proxy stars
+      were required to build out the complete SED (Table 4). For each star we searched for stars with similar spectral type
+      and rotation period that either have published, publicly available SEDs or sufficient archival data to construct one
+      ourselves. Details of the four additional targets that we ended up constructing are given in Appendix B. The proxies
+      were either scaled by distance or to shared spectra and/or photometry. In all cases we retained as much as possible
+      of the original target spectrum (instead of, for example, replacing areas where the target was observed but the proxy
+
+        6 http://svo2.cab.inta-csic.es/theory/newov2/
+10
+
+                                  1.0
+                                  102 Stars at EEID                                                                      6000
+
+                                  100                                                                                    5000
+
+
+
+
+                                                                                                                              Teff (K)
+                                  0.8
+        Flux (erg s−1cm−2Å−1)
+
+
+
+                                 10−2
+                                                                                                                         4000
+                                 100.6
+                                    −4                                                              Sun at Earth
+                                                                                                                         3000
+                                                              102                  103                  104
+                                          Stars at planet b
+                                  0.4
+                                  104
+
+                                  101
+                                  0.2
+                                 10−2
+
+                                  0.0
+                                    0.0             500 0.2         1000      0.4
+                                                                                1500       2000
+                                                                                              0.6      2500        0.8 3000              1.0
+                                                                               Wavelength (Å)
+
+
+Figure 4. SEDs scaled to the EEID (top panel) and to the semi-major axis of each planet b (bottom panel). In the bottom
+panel the wavelength range is changed to expand the X-ray and ultraviolet range. The Sun at 1 au is overplotted in black for
+reference in both panels. Dashed lines show regions where proxies were used.
+
+
+had better S/N). The choice of proxy and scaling methods by star are given in Appendix A. If a proxy DEM is used
+then the ultraviolet fluxes used to calculate the DEM will only have come from the proxy star, even if FUV data for
+the target is available (e.g in the case of TOI-421).
+  As mentioned above, significant differences have been found in the X-ray and ultraviolet spectra for stars with
+similar characteristics, and even for the same star observed at different stages in its activity cycle (e.g. Kamgar et al.
+2024). Using proxies may therefore introduce a considerable systematic error into models using these SEDs, and we
+recommend caution when reporting any results that rely on a proxy spectrum. Comparing with additional stars of a
+similar spectral type that have data in the wavebands of interest is a sensible precaution.
+                                                                           3. DISCUSSION
+  Our targets were drawn from the list of transiting planet systems observed during JWST Cycle 1, providing a sample
+that is not statistically representative or unbiased. Our ability to draw broad conclusions about stellar astrophysics is
+therefore limited, so instead we will discuss the implications of the stellar SEDs for the specific planets being observed
+and the outlook for host star SED availability in JWST Cycle 2 and beyond.
+                                                                    3.1. Mega-MEATS and the Sun
+  Figure 4 shows the entire sample scaled to the EEID (top panel) and to the distance of each system’s planet b,
+which is the planet observed in the majority of JWST programs (bottom panel), and colored according to effective
+temperature. The SEDs here and in following plots are compared to the quiet Solar SED assembled by Woods et al.
+(2009)7 . Apparent from the top panel is that the XUV8 flux experienced in the habitable zones of these planets is
+
+  7 https://lasp.colorado.edu/lisird/data/whi ref spectra
+  8 X-ray and EUV, defined here as 10–911 Å. We cut off the integration at 10 Å as not all SEDs have data below that.
+                                                                                                                                                                         11
+
+                                           XUV (10–911 Å)                                         FUV (911–2000 Å)                            NUV (2000–3000 Å)
+       FEEID (erg s−1cm−2)
+                             104
+
+                             103
+
+                             102
+
+                             101
+
+                             100
+                                   4000     5000                               6000       0          25         50         75     0                  1      2        3
+                                          Teff (K)                                                        Prot (d)                                        Ro
+
+Figure 5. Integrated fluxes in three wavebands as a function of stellar Teff , rotation period and Rossby number. Points for the
+same star are joined
+                J by vertical dashed lines. Solar values were found by integrating the Woods et al. (2009) spectrum and are
+shown with the     symbol. The dashed horizontal lines extend the Solar values across the x-axis for easy comparison with the
+other stars. Empty markers show fluxes derived mainly from proxies.
+
+
+
+                                                                         106
+                                                                               HIP67522b WASP-121b
+                                              Relative XUV irradiation
+
+
+
+
+                                                                                                                           6000
+                                                                         105
+                                                                                               TOI-836b
+                                                                         104                    TOI-836c
+
+
+
+                                                                                                                                Host Teff (K)
+                                                                                                      TOI-776b             5000
+                                                                         103
+                                                                                                       TOI-776c
+                                                                         102
+                                                                                                                           4000
+                                                                         101    Mercury
+                                                                                          Venus
+                                                                         100               Earth
+                                                                                 Mars
+                                                                                                                           3000
+                                                                                      101                            102
+                                                                                          Vesc (km s−1)
+
+Figure 6. Instantaneous XUV irradiation relative to the Earth compared with escape velocity for the planets orbiting our stars
+with known masses and radii. The shaded area shows the order-of-magnitude range around the by-eye cosmic shoreline from
+Zahnle & Catling (2017). Planets with detected atmospheric escape are marked with stars and labeled.
+
+
+decoupled from spectral type, with orders-of-magnitude XUV flux difference between stars of similar Teff . In both
+plots the Earth has among the lowest XUV instellation, something particularity notable in the bottom panel where
+the XUV instellation of the Earth is low compared with the exoplanets despite middle-of-the-pack NUV instellation.
+XUV-driven atmospheric modification, expansion and/or escape likely plays a larger role at JWST target planets than
+it currently does in the Solar system, even at those planets with a similar total instellation to the Earth.
+   This finding does assume that we have estimated the currently unobservable EUV fluxes correctly. The EUV flux
+typically contributes 5-10 times the flux of the observable X-ray flux to the total XUV flux (see Table 6 for a full
+breakdown), and is the stronger driver of atmospheric escape (e.g. Youngblood et al. 2025). Whilst the DEM models
+represent the state-of-the-art EUV flux estimates and can reproduce the few available stellar EUV spectra (Duvvuri
+et al. 2025), other EUV estimates are available based on scaling relationships from, for example, X-ray flux (Sanz-
+Forcada et al. 2011), FUV emission line fluxes (France et al. 2018) and Lyman α flux (Linsky et al. 2014). We find that
+our EUV fluxes are comparable with these estimates, although they typically have ∼ order-of-magnitude uncertainties
+12
+
+so the comparison is limited (The typical S/N of the integrated DEM fluxes is ≈ 10). Further testing of the EUV
+fluxes is limited by the lack of empirical data, which must be provided by a future space mission.
+   Figure 5shows integrated XUV, FUV and NUV fluxes as functions of effective temperature, rotation period and
+Rossby number (calculated using Equation 5 from Wright et al. 2018).Stars where the EUV and FUV spectra are
+proxies are shown with empty markers. Note that, given the close match between target and proxy Teff and Prot
+(Table 4) the positions of the points would not noticeably change if the proxy star were plotted instead. Habitable
+zone XUV and FUV fluxes show no correlation with temperature and rotation period, with some adjacent stars differing
+by an order of magnitude. NUV fluxes do increase with temperature as blackbody emission from the photosphere
+shifts into the ultraviolet, an effect that can also be seen in the uptick of FUV fluxes for the hottest stars. The fluxes
+do generally trend down with increasing Rossby number, especially in the EUV, but still with plenty of scatter. We do
+not provide a fit to the EUV v Rossby number trend because, as noted above, the sample is not representative so the
+trend may not be generalisable to other stars. The (lack of) trends remain even if the proxy points are disregarded.
+Overall, the weak relationships between high-energy fluxes and more easily measurable stellar parameters reinforces
+the requirement for direct observations of exoplanet host stars and/or carefully chosen proxies.
+   The (Woods et al. 2009) Solar spectrum used here represents the Sun at Solar minimum. To check that the XUV
+excess remains over the entire Solar cycle, we retrieved spectra for Solar maximum and minimum from the FISM2
+database(Chamberlin et al. 2020), which provide semi-empirical models of the Solar X-ray and ultraviolet spectrum
+for every day since 19479 . We found that the integrated XUV flux of the Sun changed by a factor of ≈2.5 over the last
+Solar cycle, not enough to significantly change its position relative to the other stars on Figures 4 and 5. However,
+this does raise the point that the stars here have been observed at random points in their own activity cycles (if they
+have them), and similar changes in flux over time could affect their exoplanets. If some or all of these systems remain
+popular JWST targets, then a subset of these observations should be repeated in a few years time to see if the SEDs
+have changed enough to impact the interpretation of the exoplanet observations.
+                                             3.2. An instantaneous Cosmic Shoreline
+  The generally high XUV fluxes experienced by the JWST targets implies that many of them are susceptible to
+ongoing atmospheric escape. Figure 6 shows a version of the cosmic shoreline from Zahnle & Catling (2017) which
+compares the XUV fluxes with escape velocity10 , inspired by the empirical observation in the Solar system that objects
+with low escape velocities and high XUV fluxes are less likely to have retained atmospheres. Most formulations of
+the shoreline (e.g. Pass et al. 2025; Berta-Thompson et al. 2025) use an estimated time-integrated XUV flux, which
+suggest which planets may or may not have retained an atmosphere over their lifetimes. Here we instead show the
+“measured” (observed X-ray plus DEM-modelled EUV) instantaneous XUV fluxes, which indicate which planets may
+be undergoing atmosphere escape now. Highlighted are planets with published detections of atmospheric escape:
+WASP-121b (Sing et al. 2019); TOI-836 b and c (Zhang et al. 2025); and TOI-776 b and c (Loyd et al. 2025), as
+well as HIP 67522 b where there is strong circumstantial evidence for ongoing escape (Thao et al. 2024). Four of the
+planets with escaping atmospheres are, as expected, well above the shoreline, although the picture may be biased by
+unpublished non-detections. Three more planets without detected escape fall into a similar parameter space. K2-141 b,
+receiving ∼ 106 times the XUV instellation of the Earth, is a rocky ultra-short period planet with a likely molten
+surface and hints of an atmosphere formed by rock vapor (Zieba et al. 2022). Atmospheric formation and escape
+processes in such an extreme environment are likely quite complex and heavily influenced by the stellar ultraviolet
+input (Nguyen et al. 2022), although Ito & Ikoma (2021) find that mineral atmospheres can survive even under high
+XUV fluxes for rocky planets more massive than Earth. GJ 376 b (XUV irradiation 4 × 104 Earth) is, as put by
+Zhang et al. (2024), a “Dark, Hot, Airless Sub-Earth”11 , and the non-detection of an atmosphere is entirely consistent
+with the cosmic shoreline framework. TOI-134 b (= L168-9 b) is a ≈ 4M⊕ super-Earth (Astudillo-Defru et al. 2020;
+Hobson et al. 2024) with XUV irradiation 2 × 104 that of Earth: any atmosphere is likely long gone but its presence
+will be tested with JWST observations. The detections of atmospheric escape at the sub-Neptunes TOI-776 b and c
+(Loyd et al. 2025) are less consistent with the cosmic shoreline framework, and are somewhat in tension with JWST
+
+  9 https://lasp.colorado.edu/lisird/data/fism daily hr. Specifically, we used the Solar spectra for 2020 January 01 and 2024 August 01, which
+
+    we selected as representative of typical fluxes during Solar minimum and maximum respectively based on the light curves provided by the
+    database.
+  10 DiTomasso et al. (2025) find a mass upper limit of 4 M
+                                                              ⊕ for the Venus-sized GJ 341 b from radial velocity measurements, which (as they
+     acknowledge) is clearly unphysical. We therefore set the mass to 0.8 M⊕ to calculate the escape velocity in Figure 6
+  11 Presenting a considerable challenge to makers of exoplanet travel posters.
+                                                                                                                        13
+   1.0
+      9       MEATS
+   0.88
+      7       MUSCLES
+   0.66       Mega-MUSCLES
+n Stars
+
+
+
+
+      5       Other
+   0.44
+      3       Mega-MEATS
+   0.22                          (Sun)
+      1
+   0.0
+      0.00 1 2 3 4 5 6 70.28 9 0 1 2 3 4 50.46 7 8 9 0 1 2 30.64 5 6 7 8 9 0 10.82 3 4 5 6 7 8 91.0
+                    F                   G                       K                     M
+                                                Spectral Type
+
+Figure 7. Number of stars with full X-ray to ultraviolet SEDs available as MAST HLSP as a function of spectral type.
+Fractional spectral types have been rounded up. References: MUSCLES (Loyd et al. 2016); Mega-MUSCLES (Wilson et al.
+2025); MEATS (Behr et al. 2023); Mega-MEATS (This work); Other (Diamond-Lowe et al. 2021, 2022, 2024; Feinstein et al.
+2022).
+
+
+                                                 JWST targets with SEDS          Transit
+                                                 Other SEDs                      Eclipse
+                                                 JWST targets w/o SEDs           Phase Curve
+
+                                           102
+                                Prot (d)
+
+
+
+
+                                           101
+
+
+
+
+                                           100
+                                                 (Prot unknown)
+
+
+                                                     3000         4000    5000   6000
+                                                                     Teff (K)
+
+Figure 8. Effective temperatures and rotation periods for all stars targeted for JWST exoplanet observations (except direct
+imaging) in JWST Cycles 1–4, as well as additional stars with SEDs on MAST. Stellar parameters for the JWST stars are taken
+from the Exoplanet Archive and from either the references in Figure 7 or France et al. (2013) for the SEDs. Four stars with
+Teff > 8000 K are beyond the plot limits.
+
+
+observations returning non-detections of atmospheres at both planets (Alderson et al. 2025; Teske et al. 2025). Further
+planned observations with HST will better characterize the escape signals.
+
+                                   3.3. State of the art for JWST Cycle 2 and beyond
+   Mega-MEATS joins an increasing number of programs producing full SEDs for transiting planet host stars. In Figure
+7 we summarize the spectral types for which a full SED is available as a MAST HLSP (as well as the Woods et al.
+2009 Solar spectrum). The sample is dominated by early to mid M dwarfs, with few F and G stars. M dwarf planet
+hosts will dominate the transiting planet science return for JWST for sub-Neptune and rocky planets, but efforts to
+fill in the gaps in spectral type will be valuable both to better understand the high-energy behavior of stars across the
+14
+
+main sequence and prepare for the Habitable Worlds Observatory (HWO), which will search for Earth analogs around
+FGK stars (Mamajek & Stapelfeldt 2023).
+   Is the sample of stellar SEDs sufficient for current and future JWST observations? Figure 8 shows the host star
+effective temperatures and rotation periods (if known) for all JWST transmission spectroscopy, eclipse and/or phase
+curve targets in Cycles 1–4, along with the available SEDs. The target list was retrieved from TrExoLiSTS12 and
+matched with stellar parameters from the NASA Exoplanet Archive. Most regions of the parameter space have a
+good selection of nearby SEDs, such that multiple potential proxies are available if direct observations are impractical,
+although we again advise caution when presenting results that rely on a proxy star (e.g Teal et al. 2022). Many of
+these stars do have some ultraviolet and/or X-ray observational coverage, which could be used to construct partial
+SEDs with proxies filling in the gaps. There is a notable gap in the coverage of available SEDs around Teff ≈ 5000 K,
+Prot ≲ 10 d, where there are several JWST targets without SEDs with similar parameters: constructing SEDs to cover
+that region should be prioritized in order to maximize the scientific return from JWST.
+   Four A-type stars with Teff > 7000 K are beyond the plot limits of Figure 8, and have no available SEDs or proxies.
+Three (KELT-20, WASP-178 and KELT-9) have temperatures well in excess of the ≈ 8200 K point where stars stop
+forming chromospheres/coronae (Günther et al. 2022) and photosphere model atmospheres should suffice to predict
+high-energy output, although see Fossati et al. (2018) for a more detailed discussion. The fourth is WASP-189 which,
+with Teff = 8000 ± 80 (Lendl et al. 2020), may still exhibit coronal emission and should be observed with ultraviolet
+and/or X-ray telescopes in the future (there are no archival HST COS/STIS, Chandra or XMM observations, although
+an NUV spectrum was obtained by the CUTE cubesat Sreejith et al. 2023).
+                                                   4. CONCLUSIONS
+   We have added SEDs of 20 JWST transiting planet host stars and four nearby stars to the now considerable archive
+of publicly available stellar SEDs. Combined with previous programs, we now have SEDs or suitable proxies for the
+majority of exoplanet host stars observed in JWST Cycle 1 and beyond, and are building an increasingly comprehensive
+understanding of the high energy spectra of F, G, K and M type main sequence stars. We find that the planets in
+JWST Cycle 1 are receiving XUV fluxes up to six orders of magnitude greater than the Earth, even for planets with
+similar overall instellation. Under the cosmic shoreline formulation, many of the rocky planets in the sample have
+likely already lost their atmospheres, with ongoing and potentially detectable escape present at others.
+   Given the impact of extreme ultraviolet fluxes on the atmospheres of many of the most observable JWST target
+planets, the almost complete lack of EUV data for cool stars and resulting reliance on model spectra is a glaring
+knowledge gap. The MANTIS cubesat (Indahl & Wilson 2022) will launch the first orbital astrophysics EUV telescope
+in decades, providing simultaneous EUV, FUV and NUV stellar spectroscopy in concert with JWST observations,
+but will be limited by the typical short lifetime of cubesats to only a handful of stars. Launching an Explorer- or
+Probe-class EUV observatory is vital to ensure the best possible science return from JWST exoplanet observations.
+                                               5. ACKNOWLEDGMENTS
+  We thank the anonymous referee for a helpful review, as well as Tom Ayres and Brian Wood for sharing archival data
+and useful advice. This work was based on observations made with the NASA/ESA Hubble Space Telescope, obtained
+from the Data Archive at the Space Telescope Science Institute, which is operated by the Association of Universities
+for Research in Astronomy, Inc., under NASA contract NAS 5-26555. These observations are associated with program
+16701. Support for program 16701 was provided by NASA through a grant from the Space Telescope Science Institute.
+All of the HST data presented in this paper were obtained from the Mikulski Archive for Space Telescopes (MAST).
+This research has used data obtained with the Chandra X-ray Observatory and from the Chandra Data Archive. The
+CIAO software package was used to analyze these data. Chandra analysis was supported by SAO grant GO2-23002X.
+This paper employs a list of Chandra datasets, obtained by the Chandra X-ray Observatory, contained in the Chandra
+Data Collection (CDC) 513 10.25574/cdc.513.
+  This research has made use of data from XMM-Newton, an ESA science mission with instruments and contributions
+directly funded by ESA member states and NASA. This research has made use of data and/or software provided by
+the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics
+Science Division at NASA/GSFC. This work has made use of data from the European Space Agency (ESA) mission
+
+  12 https://www.stsci.edu/∼nnikolov/TrExoLiSTS/JWST/trexolists.html
+                                                                                                                      15
+
+Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been
+provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+This work is based on data from eROSITA, the soft X-ray instrument aboard SRG, a joint Russian-German science
+mission supported by the Russian Space Agency (Roskosmos), in the interests of the Russian Academy of Sciences
+represented by its Space Research Institute (IKI), and the Deutsches Zentrum für Luft- und Raumfahrt (DLR). The
+SRG spacecraft was built by Lavochkin Association (NPOL) and its subcontractors, and is operated by NPOL with
+support from the Max Planck Institute for Extraterrestrial Physics (MPE). The development and construction of the
+eROSITA X-ray instrument was led by MPE, with contributions from the Dr. Karl Remeis Observatory Bamberg
+& ECAP (FAU Erlangen-Nuernberg), the University of Hamburg Observatory, the Leibniz Institute for Astrophysics
+Potsdam (AIP), and the Institute for Astronomy and Astrophysics of the University of Tübingen, with the support
+of DLR and the Max Planck Society. The Argelander Institute for Astronomy of the University of Bonn and the
+Ludwig Maximilians Universität Munich also participated in the science preparation for eROSITA. This research has
+made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract
+with the National Aeronautics and Space Administration under the Exoplanet Exploration Program. This work
+made use of CHIANTI, a collaborative project involving George Mason University, the University of Michigan (USA),
+University of Cambridge (UK) and NASA Goddard Space Flight Center (USA). Y.M acknowledges funding from the
+European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme
+(grant agreement no. 101088557, N-GINE).
+
+
+  Facilities: HST (STIS and COS), XMM-Newton, Chandra, eRosita, IUE
+  Software: astropy (Astropy Collaboration, 2018), XSPEC (Arnaud 1996), stistools13 , scipy (Virtanen et al. 2020),
+numpy (Harris et al. 2020), matplotlib (Hunter 2007), CHIANTI (Dere et al. 1997; Del Zanna et al. 2021)
+
+                                                       APPENDIX
+
+
+                                              A. NOTES ON INDIVIDUAL STARS
+                                                      A.1. GJ 4102
+  GJ-4102 was only marginally detected in the XMM observations, so we fitted a nominal 0.3 keV APEC model to
+the total count rate and used that to calculate the upper limit on the flux. The DEM was underconstrained at lower
+temperatures due to the non-detection of Si II emission in the FUV spectrum, leading to a potential underestimation
+of flux around the 911 Å recombination continuum. We compared the DEM flux with that predicted by the N V
+scaling relationships from France et al. (2018) and found them to agree with in a factor ≈ 3; with no additional input
+to guide us we therefore include the DEM as is, but suggest caution when drawing conclusions that rely on the SED
+in the range ≈ 800 − 1000 Å.
+
+                                                       A.2. K2-18
+   HST suffered a guide star failure in the first of two visits to K2-18. Comparison of the G230L spectra from the
+first and second visit showed that after the guide star failure the star was improperly centered on the slit. Around
+50 percent of the flux was lost and an incorrect wavelength solution found. For the G230L spectra, we shifted the
+wavelength and flux to the correct values by comparison with the (we assume) correct spectrum from the second visit,
+before coadding all four final spectra. For the G430L spectra, the lines were insufficiently well-resolved to measure the
+Doppler shift so the wavelength calibration was unchanged. K2-18 has 16 archival Swift U-band observations obtained
+in 2020 April–July. We measured fluxes in each image with uvotsource using a 10” aperture, finding a statistically
+constant U band flux. The G430L spectrum was integrated over the Swift/UVOT U-band filter, and the spectrum flux
+scaled by the mean of the ratios of the integrated flux to the U-band measurements.
+   dos Santos et al. (2020) produced a Lyman α reconstruction based on STIS G140M data from HST PID 14221, which
+we reproduced and included in the SED. Otherwise, for wavelengths < 1699 Å we used GJ 832 from the MUSCLES
+
+  13 https://stistools.readthedocs.io/en/latest/
+16
+
+
+                                          1.0                     1.00                                  1.00                            1.00
+        Flux (10−13 erg s−1 cm−2 Å−1)                                   4
+                                         0.08
+                                          0.8                                                                   0
+                                                                                                        0.75 10
+
+
+
+
+                                                                                                                                            ISM Transmission
+                                                                  0.75   3                                                              0.75
+                                         0.06
+                                          0.6
+                                                                  0.50   2                              0.50                            0.50
+                                          0.4
+                                         0.04                                                                  10−1
+                                                                         1
+                                                                  0.25                                  0.25                            0.25
+                                          0.2
+                                         0.02
+                                                                         0                                     10−2
+                                          0.0                     0.00                                  0.00                             0.00
+                                            0.0
+                                              −500   0   0.2500               0.4
+                                                                             −500        0        500
+                                                                                                  0.6                 −5000.8   0   5001.0
+                                                                                               −1
+                                                                                 Velocity (km s )
+
+
+Figure 9. Lyman α profiles for TOI-836 showing the G140M spectrum (purple), reconstructed intrinsic profile (orange), model
+fit (yellow) and ISM transmission profile (light purple dashed line), as for Figure 3. The left panel shows the reconstruction with
+the default, loose priors on the Lyman α parameters. The middle panel shows the adopted reconstruction with the intrinsic flux
+constrained to be consistent with similar stars. The right hand panel is the same as the middle but with a log flux scale.
+
+
+survey (Loyd et al. 2016) as a proxy. MUSCLES used the EUV scaling relationships from Linsky et al. (2014) instead
+of DEMs, so we constructed a DEM for GJ 832 following the methodology described in Section 2.5. The GJ 832
+spectrum was scaled to the same distance as K2-18b, with the new DEM spliced in place of the MUSCLES EUV
+spectrum14 . K2-18 was serendipitously observed with XMM in 2024 (Obs. ID 0943530501) and was marginally
+detected in the EPIC-MOS detectors. We estimate log Lx = 26.6 ± 0.4 in the range 0.2–2.4 keV, in good agreement
+with the log Lx = 26.07 ± 0.6 found for GJ 832 by Brown et al. (2023).
+
+                                                              A.3. GJ 367, GJ 341, TOI-134, TOI-260
+  These stars, all M dwarfs, were found to violate STIS bright object protection polices the case of a flare, so they
+were observed with the COS G130M grating at the 1222 Å cenwave to move bright emission lines (Lyman α, Si IV and
+C IV) off the detector. We applied post-pipeline adjustments to the COS spectra as described in Wilson et al. (2025).
+The COS setup left a gap between ≈1370–1700 Å, which we filled with STIS G140L taken from stars with similar
+spectral types and rotation periods from the HST archive. We scaled the proxies to the same distance as the target
+stars then compared the emission line strengths in the region of overlap to confirm that they were reasonable choices.
+Emission lines from the proxy spectra were not used as inputs for the DEM.
+
+                                                                               A.4. NGTS-10
+  The large distance to NGTS-10 made FUV and X-ray observations impractical, so 70 Oph B was chosen as a proxy
+star with similar spectral type and activity. Stellar parameters for NGTS-10 were obtained from McCormac et al.
+(2020), who found that the Gaia DR2 parallax measurement had astrometric noise excess > 2 mas and is therefore
+unreliable. The DR3 measurement has a noise excess of ≈1.8, nominally below the reliability limit but close. We
+found that neither the distance inferred from the DR2 parallax (325 ± 29 pc) nor DR3 (258 ± 11 pc) reliably scaled
+the PHOENIX model to the G430L spectrum. We therefore scaled the model directly to the G430L spectrum above
+4500 Å using a least-squares fit.
+  Due to the incomplete 70 Oph B spectrum (Appendix B) there are no spectral regions of overlap to scale the two
+SEDs to each other, and as discussed the distance is unreliable. The wavebands of the 70 Oph B G160M and NGTS-10
+G230L spectra do overlap between 1568 Å and 1718 Å, but no flux is detected in the G230L spectrum in that range.
+We therefore used the ratios of the Gaia G magnitudes, as other available photometry for NGTS-10 is blended with a
+nearby companion (McCormac et al. 2020).
+
+  14 The GJ 832 DEM will be added to the MUSCLES HLSP along with this release, but a full update of the MUSCLES SEDs with DEMS
+
+     has yet to be completed.
+                                                                                                                      17
+
+                                                     A.5. TOI-836
+   The Youngblood et al. (2017) rotation period to Lyman α scaling relationship predicts an intrinsic Lyman α flux for
+TOI-836 of ≈ 3.5 × 10−13 erg s−1 cm−2 . An initial lyapy reconstruction with the default priors successfully fitted the
+data (Figure 9, left panel), but returned an intrinsic flux of ≈ 2 × 10−14 erg s−1 cm−2 , 17.5 times lower than expected.
+The reason for the low flux may be that the wings of the line profile, whilst clearly detected, are almost symmetrical,
+with no information from the line core detected. The symmetric line profile is similar to the zero velocity Lyman α
+measurement of EG UMa by Wilson et al. (2022), where lyapy returned a much weaker line than the (in that case
+known) true profile. We refit the data, forcing the intrinsic Lyman α flux to be similar to literature values for mid-K
+dwarfs. We found an intrinsic flux of 2.6+0.8
+                                          −0.6 × 10
+                                                    −13
+                                                         erg s−1 cm−2 , still somewhat below the estimate from rotation
+period but much closer than the unconstrained fit. While the reconstructed line center is now considerably higher
+flux than the observed spectrum (Figure 9 middle panel), the right panel of Figure 9 shows that the reconstruction
+is accurately reproducing the wings of the line. However, this solution does require a larger ISM column density (log
+N(H I) = 19.08 ± 0.17 cm−2 ) than expected from ISM maps for a star inside 30 pc (Youngblood et al. 2025, e.g ≈ 18.4
+cm−2 ). We do not have a satisfactory resolution to this contradiction, but we retain the constrained reconstruction
+for the HSLP.
+
+                                                     A.6. K2-141
+  The HST observations of K2-141 were affected by a guide star failure. A re-observation was requested to replace a
+G140L spectrum that was completely lost (dataset oeoo20010), but later analysis showed flux losses in the remaining
+G140L, G230L and G430L spectra (datasets oeoo20020, oeoo20030, oeoo20040). Photometry from archival Swift
+UVM2 and U-band images was used to scale the G230L and G430L spectra respectively as described for K2-18 (a
+single Swift image was available in each band). The second G140L spectrum from the first visit (dataset oeoo20020)
+was unsalvageable, so only the re-observed dataset oeoo42010 was used in the SED.
+
+                                                    A.7. HATS-72
+   No X-ray data is available for HATS-72 and, despite eight orbits of G140L observations, we did not detect it in the
+FUV. The star is well-centered in the acquisition images and no guide star issues were reported. We stacked the four
+flt images from each of two visits (assuming that the trace would fall in roughly the same place on the detector in
+each visit) but were still unable to identify the spectrum, even at Lyman α. The most plausible explanation for the
+non-detection is that the H I column density is higher than what was estimated when planning the observations. We
+therefore used ϵ Indi as a proxy star for wavelengths < 2100Å, with the exception of Lyman α which was estimated
+via the scaling relationships to rotation period from Wood et al. (2005) and Youngblood et al. (2016). To scale the
+proxy we used the ϵ Indi E230H spectrum, smoothing it to to the resolution of the HATS-72 G230L spectrum then
+using a least-squares fit to find the scaling factor. The Mg II lines in both spectra were masked out during the fit.
+We estimated an upper limit for the FUV spectrum from the non-detections of Fλ ≲ 4 × 10−17 erg s−1 cm−2 Å−1 over
+1220–1715 Å, which the scaled proxy spectrum falls below at all wavelengths.
+
+                                                     A.8. TOI-421
+  Whilst we were able to obtain an FUV spectrum with STIS G140L for TOI-421, the spectrum had low S/N with
+few recognizable emission lines, and no X-ray data was available. We therefore used τ Ceti as a proxy for the X-ray
+and EUV regions. A simple distance scaling showed good agreement between the NUV spectra of the two stars, so we
+did not further refine the scaling.
+
+                                                    A.9. WASP-63
+  The large distance and low expected high-energy flux of WASP-63 make X-ray and FUV observations impractical.
+We therefore filled the wavelength regions below 1980 Å with the quiet Solar spectrum from Woods et al. (2009).
+The Solar spectrum was scaled to match the G230L spectrum between 1980-2600 ÅẆe added a nominal 10 percent
+uncertainty on each flux bin of the proxy spectrum. These uncertainties are mainly included so that codes that require
+an uncertainty array have one, and should not be taken as accurate estimates of the flux uncertainties of WASP-63.
+
+                                                   A.10. HD 80606
+  HD 80606 was also only marginally detected with XMM and we used the same treatment as for GJ 4102.
+18
+
+                                103   X-ray                  EUV                FUV      NUV                  Optical/IR
+     FEEID (erg s−1cm−2Å−1)
+
+
+                                101
+
+
+                               10−1
+                                                                                                                           κ 1 Ceti
+                                                                                                                           τ Ceti
+                               10−3                                                                                        ε Indi
+                                                                                                                           70 Oph B
+                                              102                             103                             104
+                                                                      Wavelength (Å)
+
+                   Figure 10. SEDs constructed from archival data used as proxies for stars with insufficient X-ray and/or FUV data.
+
+
+                                                                   A.11. Kepler-51
+  Kepler-51 is too distant for FUV and X-ray observations, so we used κ1 Ceti as a proxy. These two stars have
+practically identical stellar parameters, and scaling the κ1 Ceti to the same distance as Kepler-51 produces an exact
+match across almost the whole spectrum. There is a troubling exception in the NUV from roughly 2100 Å (at shorter
+wavelengths the S/N of the the Kepler-51 spectrum is too low to be usable) to 2550 Å, where the scaled κ1 Ceti
+spectrum underpredicts the Kepler-51 spectrum by nearly a factor of two. Stellar activity should not produce such
+a strong effect as the photosphere flux dominates at these wavelengths in G stars, the stars have similar metallicites,
+and we have found no satisfactory instrumental explanation. We chose to scale the proxy spectrum to distance rather
+than to this region of the NUV spectrum, but users may want to experiment with scaling to the discrepant region.
+We found that the Mg II 2800 Å lines are completely absorbed by the ISM in the Kepler-51 spectrum, so the region
+2790–2810 Å was also replaced with the scaled κ1 Ceti spectrum.
+
+                                                                  A.12. HIP 67522
+  Our attempts to reconstruct the intrinsic Lyman α line of HIP 67522 returned unphyscial results, discussed extensively
+in Froning et al. (submitted). Currently the SED uses the Wood et al. (2005) scaling relationship version of the
+Lyman α line discussed in that paper, but we will update the HLSP if future work improves the reconstruction.
+
+                                                                  A.13. WASP-121
+  WASP-121 has extensive E230M, G430L and G750L observations obtained in the PanCET program (Evans et al.
+2018) which we included in our SED. The orders of the E230M spectra were combined by coadding each overlap
+region. For the optical spectra we used all of the 100 s exposure time G430L (12 datasets) and G750L (five datasets)
+observations. We did not exclude the in-transit spectra as the overall flux difference is only ∼ 1 percent. The G430L
+spectrum obtain in Program 16701 was not included as the lower exposure time led to no gain in S/N. The red end of
+the G750L spectra were strongly affected by fringing, which was removed using the stistools.defringe routine.
+  The combined new and archival spectra have a gap between 1720–2280 Å, so we used the PHOENIX model in
+that range. The model is in good agreement with the observed spectra at both ends: i.e. continuum flux from the
+chromosphere does not significantly contribute to the NUV spectrum of WASP-121. The G750L spectra extend the
+observed portion of the SED to 10230 Å, with the PHOENIX model covering longer wavelengths as usual.
+
+                                                           A.14. LTT 1445A and GJ 486
+  Although LTT 1445A and GJ 486 were observed as part of program 16701, more extensive observations were obtained
+in HST GO 16722. The program PIs decided to combine efforts, and the analysis and SEDs of these stars are presented
+in Diamond-Lowe et al. (2024).
+                                                                                                                        19
+
+                                                 B. ADDITIONAL SEDS
+   In several cases we required proxy stars with characteristics that were not represented in the existing set of available
+SEDs, mainly because our sample focuses on earlier-type stars than previous programs. We therefore have used archival
+data to produce SEDs of four additional stars. Whilst not JWST targets in Cycle 1, these stars are bright, nearby
+objects that are high-priority targets for the Habitable Worlds Observatory (HWO), appearing on the ExEP list of
+likely stars to search for Earth-like planets (Mamajek & Stapelfeldt 2023). The SEDs were constructed via the same
+general approach as the rest of the sample, combining ultraviolet and X-ray spectroscopy with DEM, Lyman α and
+PHOENIX models. Stellar parameters for the proxy stars were assembled from the literature and are given in Table
+1. Details specific to each star are given below.
+
+                                                 B.1. κ1 Ceti and τ Ceti
+  Archival STIS E140M and E230H spectra are available for both stars, along with E230M and G430L data for κ1 Ceti.
+For κ1 Ceti we used the the combined echelle spectrum from the STARCAT HSLP15 (Ayres 2010) with the G430L
+spectrum appended at λ > 2700 Å. For τ Ceti we coadded the orders of the echelle observations where they overlapped
+and filled in the gap between the E140M and E230H spectra (1710–2576 Å) with the PHOENIX model. The model
+was in good agreement with the spectra at both ends of the gap. For κ1 Ceti we used XMM RGS spectra instead of the
+usual EPIC+APEC model, combining the six available observations into a single spectrum. Lyman α reconstructions
+for both stars were reproduced from Wood et al. (2005).
+
+                                                       B.2. ϵ Indi
+  The ϵ Indi SED is by far the most complex assembled here, and provides a proof-of-concept for combining disparate
+archival data into usable SEDs. We obtained X-ray data from eROSITA DR1 (Merloni et al. 2024). All data from the
+different scans were combined and extracted with a circular source region, and an annulus for the background. The
+extracted spectrum was then fit with APEC models as for the other stars (Section 2.2). The ultraviolet spectrum was
+constructed from a Goddard High Resolution Spectrograph (GHRS) spectrum covering 1212–1219 Å, International
+Ultraviolet Explorer (IUE) low resolution spectra covering 1235–2576 Å and 2835–3350 Å and a STIS E230H spectrum
+covering 2576–2835 Å. The IUE spectra (29 shortwave and 26 longwave) were combined with a sensitivity-weighted
+coadd following the algorithm used for the HASP program (Debes et al. 2024). We reconstructed the Lyman α line
+from the GHRS spectrum using lyapy.
+
+                                                     B.3. 70 Oph B
+  Whilst the stellar parameters of 70 Oph B make it a good proxy for NGTS-10, the available X-ray and HST data
+does not allow a complete SED to be reconstructed. Specifically there is no coverage of Lyman α (the available COS
+spectra being compromised by geocoronal airglow) nor NUV spectra. All STIS spectra in the HST archive labeled as
+just HD165341 without an A or B suffix are from 70 Oph A. We can therefore only assemble a partial SED, but with
+sufficient coverage to fill in the gaps in the NGTS-10 spectrum. For the X-ray we used the Chandra HRC-S/LETG
+spectrum from Wood et al. (2018) covering 5–175 Å. For the FUV we used the available COS G130M and G160M
+spectra covering 1080-1706 Å with the region around Lyman α removed. Emission line fluxes from the X-ray and FUV
+spectra were used to compute a DEM model filling in the range 175–1080 Å. A future HST program to complete the
+SED should be a priority, given the high quality of the existing data and interest in 70 Oph B both as a proxy and a
+HWO target.
+
+                            C. EMISSION LINES IN FUV SPECTRA AND XUV FLUXES
+  Here we provide plots of the new FUV spectra presented here (Figures 11 and 12, a list of major emission line fluxes
+used to generate the DEM models (Table 5) and integrated X-ray and EUV fluxes (Table 6). The spectra are shown
+in order of descending Teff .
+
+
+
+
+  15 https://casa.colorado.edu/∼ayres/StarCAT/
+20
+
+                                      1.0
+                                      7.5 C IISi IIIN VSi II Si IIIC II O VSi IV                        C IV         WASP-121
+                                      5.0
+                                      2.5
+                                        5                                                                            WASP-166
+
+
+                                        0
+                                      0.8
+                                      100                                                                           HD-120411
+                                       50
+
+                                                                                                                     HD 80606
+                                      2.5
+     Flux (10−16 erg s−1 cm−2 Å−1)
+
+
+
+
+                                      0.0
+                                                                                                                        TOI-421
+                                      0.61
+                                        0
+                                        5                                                                               TOI-402
+
+                                        0
+                                        5                                                                                K2-141
+                                      0.4
+                                        0
+                                       15                                                                               TOI-836
+                                       10
+                                        5
+                                        1                                                                               TOI-178
+
+                                      0.20
+                                         1                                                                              TOI-776
+
+                                        0
+                                                                                                                        GJ 4102
+                                        1
+
+                                      0.00
+                                         0.0 1200        0.2 1300           0.41400      0.6
+                                                                                          1500                  1600
+                                                                                                                 0.8              1700
+                                                                                                                                    1.0
+                                                                             Wavelength (Å)
+
+                                             Figure 11. STIS G140L spectra presented here with the major emission lines marked.
+                                                                                                                        21
+                                    1.0
+                                             C II   Si III        NV    Si II                   TOI-260
+   Flux (10−15 erg s−1 cm−2 Å−1)     2                                                        C II
+
+                                    0.8
+                                      0
+                                                                                                  TOI-134
+                                      5
+                                    0.6
+                                      0
+                                      5                                                            GJ 341
+                                    0.4
+
+                                      0
+                                     20
+                                    0.2                                                            GJ 367
+
+
+
+                                    0.00
+                                       0.0   1175 0.2
+                                                   1200      12250.4 1250 12750.6   1300   0.8
+                                                                                           1325      1350 1.0
+                                                                  Wavelength (Å)
+Figure 12. COS G130M spectra. The spectra have been smoothed with a five-point boxcar for clarity. Regions affected by
+airglow are marked with grey backgrounds. Proxy spectra were used to fill in the rest of the FUV wavelength range for these
+stars, as detailed in Table 4.
+                                                                                                                                                                        22
+
+
+
+
+Table 5. List of FUV emission line flux measurements used to create the DEMs. Lines marked “m” are multiplets where the given wavelength is the approximate
+midpoint.
+
+
+                                                                            Line Flux (10−16 erg s−1 cm−2 )
+                     C IIIm        Si III         N Vm           S II         Si II          Si IIIm           C IIm          OV          Si IVm          C IVm
+
+         Star        1175 Å     1206.499 Å     1240.0 Å      1260 Å      1265 Å         1305 Å          1335.0 Å      1371 Å      1400.0 Å      1550.0 Å
+     GJ 4102        2.2 ± 0.3     3.0 ± 0.5      1.0 ± 0.2        ···         ≤ 0.3            ···            0.9 ± 0.2        ···        0.8 ± 0.4      5.9 ± 0.6
+     GJ 367        26.7 ± 1.5        ···        27.4 ± 1.4        ···       5.7 ± 0.6       33.1 ± 3.1        71.0 ± 2.3       ···           ···            ···
+     TOI-776        2 ± 0.35      5.8 ± 0.9     2.3 ± 0.14        ···      0.84 ± 0.24      9.7 ± 0.2            ···        3.1 ± 0.34   10.5 ± 0.5
+     GJ 341        13.9 ± 2.6     6.7 ± 1.7      6.0 ± 1.5        ···       2.9 ± 0.7          ···               ···           ···           ···            ···
+     TOI-134        6.5 ± 0.3     3.9 ± 0.4      8.3 ± 0.4        ···       2.4 ± 0.3          ···            26.7 ± 0.6       ···           ···            ···
+     TOI-260        3.6 ± 0.4     3.5 ± 0.4      2.0 ± 0.4      ≤ 1.0       2.0 ± 0.4          ···            8.9 ± 0.5        ···           ···            ···
+     TOI-178         ≤ 1.9         ≤ 3.7          ≤ 0.9           ···         ≤ 1.1            ···            4.2 ± 0.4        ···        1.5 ± 1.1      3.4 ± 0.5
+     TOI-836           ···           ···        11.5 ± 1.2        ···      311.0 ± 75.2        ···               ···           ···       12.8 ± 1.3      49.6 ± 3.6
+     K2-141          ≤ 4.3         ≤ 5.8          ≤ 2.4         ≤ 1.7         ≤ 1.5            ···            8.8 ± 1.0        ···        3.6 ± 1.5      18.8 ± 2.1
+     TOI-402         ≤ 11.7      11.5 ± 3.1       ≤ 4.9         ≤ 4.7         ≤ 4.5            ···            14.7 ± 1.7      ≤ 3.8      14.0 ± 4.8      16.0 ± 3.0
+     HD 80606          ···         ≤ 7.5          ≤ 1.0           ···       1.1 ± 0.3          ···            7.2 ± 0.5        ···        7.1 ± 0.7      11.1 ± 0.7
+     HIP 67522     213 ± 106     216 ± 102       85 ± 28.5        ···          ···             ···            290 ± 115        ···        246 ± 66       617 ± 165
+     WASP-166       3.7 ± 0.4    10.6 ± 1.4      1.2 ± 0.2      ≤ 0.6       1.0 ± 0.2       6.0 ± 0.6         7.1 ± 0.3       ≤ 0.4       5.9 ± 0.4      7.8 ± 0.8
+     WASP-121       5.3 ± 0.7    14.6 ± 1.4      3.0 ± 0.4        ···       2.8 ± 0.3          ···            7.4 ± 0.5        ···        6.6 ± 0.5      20.6 ± 1.4
+     Proxy Stars
+     GJ 832            ···           ···        31.3 ± 0.2     2.2 ± 0.1    5.0 ± 0.1       0.4 ± 0.0         33.4 ± 0.2    0.5 ± 0.0    22.5 ± 0.3      82.4 ± 0.5
+     70 Oph B      289.0 ± 5.9   231.0 ± 6.2    192.0 ± 4.7       ···       82.5 ± 2.8         ···          941.0 ± 9.6     10.2 ± 1.2   260.0 ± 5.5    817.0 ± 14.0
+     ϵ Indi            ···           ···       200.0 ± 100.0      ···          ···        2370.0 ± 225.0   1370.0 ± 160.0    ≤ 529.0      ≤ 864.0      1560.0 ± 281.0
+     τ Ceti            ···       314 ± 9.5        44 ± 3       3.2 ± 1.0    78.5 ± 2.8         ···            663 ± 7.4     5.0 ± 1.4    256 ± 4.4       547 ± 9.7
+     κ1 Ceti           ···       1810 ± 18      95.3 ± 3.5        ···       160 ± 13         224 ± 1          1780 ± 3      26.3 ± 0.4    2140 ± 4       843 ± 15
+                                                                               23
+
+         Table 6. Integrated X-ray and EUV fluxes for the sample.
+
+                 Flux (10−15 erg s−1 cm−2 )
+
+  Star      Fx−ray (10-100 Å)   FEUV (100-911 Å   FEUV /FX      XUV proxy?
+GJ 4102          0.1 ± 0.00         2.0 ± 0.04      16.5 ± 0.46
+K2-18           0.3 ± 0.01           1.2 ± 0.08      4.2 ± 0.30       Y
+GJ 367          16.0 ± 0.97        85.9 ± 4.47       5.4 ± 0.43
+TOI-776          4.0 ± 0.23        12.4 ± 0.90       3.1 ± 0.29
+GJ 341          5.6 ± 0.14          21.7 ± 1.65      3.9 ± 0.31
+TOI-134          2.7 ± 0.18        31.4 ± 2.48      11.5 ± 1.19
+TOI-260          1.3 ± 0.11         8.4 ± 0.77       6.6 ± 0.84
+TOI-178          0.3 ± 0.12         1.5 ± 0.12       4.4 ± 1.63
+NGTS-10          0.2 ± 0.02         0.2 ± 0.01       1.0 ± 0.13       Y
+TOI-836          8.3 ± 0.49        58.7 ± 3.04       7.1 ± 0.56
+K2-141          1.6 ± 0.15          10.6 ± 1.10      6.7 ± 0.94
+HATS-72          0.1 ± 0.01         0.5 ± 0.05       4.0 ± 0.59       Y
+TOI-402          2.0 ± 0.70        13.0 ± 1.26       6.4 ± 2.27
+TOI-421        0.04 ± 0.004          0.5 ± 0.03     11.3 ± 1.21       Y
+WASP-63           ≈ 0.005              ≈ 0.06       ≈ 12 ± 0.01       Y
+HD 80606         0.1 ± 0.01         3.2 ± 0.43      48.2 ± 9.43
+Kepler-51       0.1 ± 0.00           0.1 ± 0.01      1.6 ± 0.12       Y
+HIP 67522     126.0 ± 23.30        116.1 ± 7.72      0.9 ± 0.18
+WASP-166        0.9 ± 0.31           4.5 ± 0.49      5.0 ± 1.80
+WASP-121        1.5 ± 0.20           6.1 ± 0.42      4.0 ± 0.59
+                                    Solar max           ≈4
+                                    Solar min           ≈ 12
+24
+
+                                                D. OBSERVATIONS
+ Here, we provide full details of our ultraviolet and X-ray observations for each star (Table 7).
+
+                                           Table 7. Observation Summary
+
+
+                   Star       HST Mode          Date      Texp (s)   X-ray mode     Date       Texp (s)
+                 GJ 4102      STIS G140L     2022-09-29    7377        EPIC*      2020-02-16    19900
+                              STIS G140L     2023-05-24    4525                   2020-09-24    16000
+                             STIS G140M      2023-03-25    7348
+                              STIS G230L     2023-05-24    4786
+                              STIS G430L     2023-05-25     120
+
+
+                   K2-18      STIS G230L     2022-07-10    6810         ...
+                              STIS G230L     2022-12-07    2106
+                              STIS G430L     2022-07-10     300
+
+
+                  GJ 367      COS G130M      2022-01-01    1472        EPIC       2021-12-26    13000
+                             STIS G140M      2022-01-01    2033
+                              STIS G230L     2022-01-01    2057
+                              STIS G430L     2022-01-01     60
+
+
+                 TOI-776      STIS G140L     2022-05-31    7125        EPIC       2022-12-14    28000
+                              STIS G140L     2022-06-21    4618
+                              STIS G140L     2022-12-20    4618
+                              STIS G140L     2022-12-21    7125
+                             STIS G140M      2022-06-20    4591
+                              STIS G230L     2022-06-20    1991
+                              STIS G230L     2022-06-22    2366
+                              STIS G430L     2022-06-20     120
+
+
+                  GJ 341      COS G130M      2022-01-20    1592        EPIC       2022-01-23    24700
+                             STIS G140M      2022-01-20    2066
+                              STIS G230L     2022-01-20    2112
+                              STIS G430L     2022-01-20     30
+
+
+                 TOI-134      COS G130M      2022-04-12    8575        EPIC       2022-04-09    27950
+                             STIS G140M      2022-04-01    7189
+                              STIS G230L     2022-04-01    1998
+                              STIS G430L     2022-04-01     120
+
+
+                 TOI-260      COS G130M      2023-06-18    4004        EPIC       2023-06-18    18500
+                             STIS G140M      2023-08-21    2022
+                              STIS G230L     2023-08-21    2046
+                              STIS G430L     2023-08-21     60
+
+
+                                           Table 7 continued on next page
+                                                                                      25
+                             Table 7 (continued)
+
+ Star      HST Mode         Date      Texp (s)   X-ray mode     Date       Texp (s)
+
+
+TOI-178   STIS G140L     2022-12-27    2111        HRC        2022-08-25    9270
+          STIS G140L     2023-06-13    2111                   2023-09-23    14230
+          STIS G140M     2022-10-25    1989                   2023-09-24    12950
+          STIS G140M     2023-05-15    2086                   2023-11-03    10860
+          STIS G230L     2023-06-13    2366                   2023-11-05    9810
+          STIS G430L     2022-10-25     120
+
+
+NGTS-10   STIS G230L     2022-04-23    16180        ...
+          STIS G230L     2022-04-26    2108
+          STIS G430L     2022-04-23     180
+
+
+TOI-836   STIS G140L     2022-07-28    2058        EPIC       2022-07-25    30500
+          STIS G140M     2022-07-28    2359
+          STIS G230L     2022-07-28    2093
+          STIS G430L     2022-07-28     20
+
+
+K2-141    STIS G140L     2022-10-20    2498        EPIC*      2015-12-09    37900
+          STIS G140L     2023-05-10    2102
+          STIS G230L     2022-10-20    2042
+          STIS G430L     2022-10-20     60
+
+
+HATS-72   STIS G140L     2022-11-07    9640         ...
+          STIS G140L     2022-11-09    9640
+          STIS G230L     2022-12-02    4046
+          STIS G430L     2022-12-02     180
+
+
+TOI-402   STIS G140L     2022-12-09    1973        HRC        2023-09-12    14270
+          STIS G230L     2022-12-09    2007                   2023-09-16    14240
+          STIS G430L     2022-12-09     30                    2023-10-05    14410
+                                                              2023-10-06    10890
+                                                              2023-10-28    4820
+
+
+
+TOI-421   STIS G140L     2022-08-28    7086         ...
+          STIS G230L     2022-08-28    2101
+          STIS G430L     2022-08-28     10
+          STIS G140M*    2022-02-15    1965
+
+
+
+WASP-63   STIS G230L     2022-04-20    1554         ...
+
+
+                        Table 7 continued on next page
+26
+                                             Table 7 (continued)
+
+             Star       HST Mode            Date     Texp (s)   X-ray mode     Date       Texp (s)
+                       STIS G430L      2022-04-20      10
+
+
+          HD 80606     STIS G140L      2023-10-16     4613         EPIC*     2018-11-15    37900
+                       STIS G230L      2023-10-16     2120
+                       STIS G430L      2023-10-16       5
+
+
+          Kepler-51    STIS G230L      2023-01-23     4079          ...
+                       STIS G430L      2023-01-23      120
+
+
+          HIP 67522    STIS G140L      2022-09-03     9605         ACIS*     2021-02-08    2050
+                       STIS G140L      2022-09-05     4587
+                       STIS G230L      2022-09-05     2103
+                       STIS G430L      2022-09-05      10
+
+
+         WASP-166      STIS G140L      2022-05-31     7096         HRC       2023-11-01    9920
+                       STIS G140L      2022-06-06     3601                   2023-11-13    8790
+                       STIS G230L      2022-06-06     1754                   2024-02-02    10150
+                       STIS G430L      2022-06-06      10
+
+
+
+         WASP-121      STIS G140L      2022-10-06     6680         EPIC*     2017-04-06    9000
+                       STIS G430L      2022-10-06      10
+                       STIS E230M      2017-02-24     13060
+                       STIS E230M      2017-04-10     13060
+                       STIS G430L      2016-10-24     12210
+                       STIS G430L      2016-11-06     12210
+                       STIS G750L      2016-11-12     11592
+     ∗ Archival data from other programs.
+                                                                                                                           27
+
+                                                        REFERENCES
+Alderson, L., Moran, S. E., Wallack, N. L., et al. 2025, AJ,     Debes, J., Sankrit, R., Fischer, T., et al. 2024, The Hubble
+  169, 142, doi: 10.3847/1538-3881/adad64                          Advanced Spectral Product (HASP) Program,
+Allard, F. 2016, in SF2A-2016: Proceedings of the Annual           Instrument Science Report COS 2024-01, 31 pages
+  meeting of the French Society of Astronomy and                 Del Zanna, G., Dere, K. P., Young, P. R., & Landi, E. 2021,
+  Astrophysics, ed. C. Reylé, J. Richard, L. Cambrésy,           ApJ, 909, 38, doi: 10.3847/1538-4357/abd8ce
+  M. Deleuil, E. Pécontal, L. Tresse, & I. Vauglin, 223–227     Delrez, L., Santerne, A., Almenara, J. M., et al. 2016,
+Arnaud, K. A. 1996, in Astronomical Society of the Pacific         MNRAS, 458, 4025, doi: 10.1093/mnras/stw522
+  Conference Series, Vol. 101, Astronomical Data Analysis        Dere, K. P., Landi, E., Mason, H. E., Monsignori Fossi,
+  Software and Systems V, ed. G. H. Jacoby & J. Barnes,            B. C., & Young, P. R. 1997, A&AS, 125, 149,
+  17                                                               doi: 10.1051/aas:1997368
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,      Diamond-Lowe, H., Youngblood, A., Charbonneau, D.,
+  et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f         et al. 2021, AJ, 162, 10, doi: 10.3847/1538-3881/abfa1c
+Astudillo-Defru, N., Cloutier, R., Wang, S. X., et al. 2020,     Diamond-Lowe, H., Kreidberg, L., Harman, C. E., et al.
+  A&A, 636, A58, doi: 10.1051/0004-6361/201937179                  2022, AJ, 164, 172, doi: 10.3847/1538-3881/ac7807
+Ayres, T. 2025, AJ, 169, 281,                                    Diamond-Lowe, H., King, G. W., Youngblood, A., et al.
+  doi: 10.3847/1538-3881/adc570                                    2024, A&A, 689, A48, doi: 10.1051/0004-6361/202450107
+Ayres, T., & Buzasi, D. 2022, ApJS, 263, 41,                     DiTomasso, V., López-Morales, M., Peacock, S., et al. 2025,
+  doi: 10.3847/1538-4365/ac8cfc                                    ApJ, 979, 214, doi: 10.3847/1538-4357/ad9dd3
+                                                                 dos Santos, L. A., Ehrenreich, D., Bourrier, V., et al. 2020,
+Ayres, T. R. 2010, ApJS, 187, 149,
+                                                                   A&A, 634, L4, doi: 10.1051/0004-6361/201937327
+  doi: 10.1088/0067-0049/187/1/149
+                                                                 Duvvuri, G. M., Cauley, P. W., Aguirre, F. C., et al. 2023,
+Baliunas, S. L., Nesme-Ribes, E., Sokoloff, D., & Soon,
+                                                                   AJ, 166, 196, doi: 10.3847/1538-3881/acfa74
+  W. H. 1996, ApJ, 460, 848, doi: 10.1086/177014
+                                                                 Duvvuri, G. M., Sebastian Pineda, J., Berta-Thompson,
+Behr, P. R., France, K., Brown, A., et al. 2023, AJ, 166, 35,
+                                                                   Z. K., et al. 2021, ApJ, 913, 40,
+  doi: 10.3847/1538-3881/acdb70
+                                                                   doi: 10.3847/1538-4357/abeaaf
+Berta-Thompson, Z. K., Wachiraphan, P., & Murray, C.
+                                                                 Duvvuri, G. M., Berta-Thompson, Z. K., Pineda, J. S.,
+  2025, arXiv e-prints, arXiv:2507.02136,
+                                                                   et al. 2025, ApJ, 993, 138, doi: 10.3847/1538-4357/ae06a7
+  doi: 10.48550/arXiv.2507.02136
+                                                                 Eggenberger, P., Miglio, A., Carrier, F., Fernandes, J., &
+Bonomo, A. S., Desidera, S., Benatti, S., et al. 2017, A&A,
+                                                                   Santos, N. C. 2008, A&A, 482, 631,
+  602, A107, doi: 10.1051/0004-6361/20162988210.48550/
+                                                                   doi: 10.1051/0004-6361:20078624
+  arXiv.1704.00373
+                                                                 Engle, S. G. 2024, ApJ, 960, 62,
+Bourrier, V., Kitzmann, D., Kuntzer, T., et al. 2020, A&A,
+                                                                   doi: 10.3847/1538-4357/ad0840
+  637, A36, doi: 10.1051/0004-6361/201936647
+                                                                 Espinoza, N., & Perrin, M. D. 2025, arXiv e-prints,
+Brewer, J. M., Fischer, D. A., Valenti, J. A., & Piskunov,         arXiv:2505.20520, doi: 10.48550/arXiv.2505.20520
+  N. 2016, ApJS, 225, 32, doi: 10.3847/0067-0049/225/2/32        Evans, T. M., Sing, D. K., Goyal, J. M., et al. 2018, AJ,
+Brown, A., Schneider, P. C., France, K., et al. 2023, AJ,          156, 283, doi: 10.3847/1538-3881/aaebff
+  165, 195, doi: 10.3847/1538-3881/acc38a                        Feinstein, A. D., France, K., Youngblood, A., et al. 2022,
+Carleo, I., Gandolfi, D., Barragán, O., et al. 2020, AJ, 160,     AJ, 164, 110, doi: 10.3847/1538-3881/ac8107
+  114, doi: 10.3847/1538-3881/aba124                             Fitzpatrick, E. L. 1999, PASP, 111, 63, doi: 10.1086/316293
+Chamberlin, P. C., Eparvier, F. G., Knoer, V., et al. 2020,      Fossati, L., Koskinen, T., Lothringer, J. D., et al. 2018,
+  Space Weather, 18, e02588,                                       ApJL, 868, L30, doi: 10.3847/2041-8213/aaf0a5
+  doi: 10.1029/2020SW00258810.1002/essoar.10503732.2             Foster, A. R., Ji, L., Smith, R. K., & Brickhouse, N. S.
+Christiansen, J. L., McElroy, D. L., Harbut, M., et al. 2025,      2012, ApJ, 756, 128, doi: 10.1088/0004-637X/756/2/128
+  arXiv e-prints, arXiv:2506.03299,                              France, K., Arulanantham, N., Fossati, L., et al. 2018,
+  doi: 10.48550/arXiv.2506.03299                                   ApJS, 239, 16, doi: 10.3847/1538-4365/aae1a3
+Cloutier, R., Astudillo-Defru, N., Doyon, R., et al. 2017,       France, K., Froning, C. S., Linsky, J. L., et al. 2013, ApJ,
+  A&A, 608, A35, doi: 10.1051/0004-6361/201731558                  763, 149, doi: 10.1088/0004-637X/763/2/149
+Cruz Aguirre, F., France, K., Nell, N., et al. 2023, ApJ,        France, K., Loyd, R. O. P., Youngblood, A., et al. 2016,
+  956, 79, doi: 10.3847/1538-4357/aced9f                           ApJ, 820, 89, doi: 10.3847/0004-637X/820/2/89
+28
+
+France, Kevin, Froning, Cynthia, Behr, Patrick, et al. 2016,    Kreidberg, L., Koll, D. D. B., Morley, C., et al. 2019,
+  Measurements of the Ultraviolet Spectral Characteristics        Nature, 573, 87, doi: 10.1038/s41586-019-1497-4
+  of Low-mass Exoplanetary Systems (”MUSCLES”),                 Laliotis, K., Burt, J. A., Mamajek, E. E., et al. 2023, AJ,
+  STScI/MAST, doi: 10.17909/T9DG6F                                165, 176, doi: 10.3847/1538-3881/acc067
+Fruscione, A., McDowell, J. C., Allen, G. E., et al. 2006, in   Lam, K. W. F., Csizmadia, S., Astudillo-Defru, N., et al.
+  Society of Photo-Optical Instrumentation Engineers              2021, Science, 374, 1271, doi: 10.1126/science.aay3253
+  (SPIE) Conference Series, Vol. 6270, Observatory              Leleu, A., Alibert, Y., Hara, N. C., et al. 2021, A&A, 649,
+  Operations: Strategies, Processes, and Systems, ed. D. R.       A26, doi: 10.1051/0004-6361/202039767
+  Silva & R. E. Doxsey, 62701V, doi: 10.1117/12.671760          Lendl, M., Csizmadia, S., Deline, A., et al. 2020, A&A, 643,
+Gandolfi, D., Fossati, L., Livingston, J. H., et al. 2019,        A94, doi: 10.1051/0004-6361/202038677
+ ApJL, 876, L24, doi: 10.3847/2041-8213/ab17d9                  Libby-Roberts, J. E., Berta-Thompson, Z. K., Désert,
+Goffo, E., Gandolfi, D., Egger, J. A., et al. 2023, ApJL,         J.-M., et al. 2020, AJ, 159, 57,
+ 955, L3, doi: 10.3847/2041-8213/ace0c7                           doi: 10.3847/1538-3881/ab5d36
+Gordon, K. 2024, The Journal of Open Source Software, 9,        Linsky, J. L., Fontenla, J., & France, K. 2014, ApJ, 780, 61,
+ 7023, doi: 10.21105/joss.07023                                   doi: 10.1088/0004-637X/780/1/61
+Greene, T. P., Bell, T. J., Ducrot, E., et al. 2023, Nature,    Llorente de Andrés, F., Chavero, C., de la Reza, R.,
+  618, 39, doi: 10.1038/s41586-023-05951-7                        Roca-Fàbrega, S., & Cifuentes, C. 2021, A&A, 654,
+Guinan, E. F., Engle, S. G., & Durbin, A. 2016, ApJ, 821,         A137, doi: 10.1051/0004-6361/202141339
+ 81, doi: 10.3847/0004-637X/821/2/81                            Loyd, R. O. P., France, K., Youngblood, A., et al. 2016,
+                                                                  ApJ, 824, 102, doi: 10.3847/0004-637X/824/2/102
+Guinan, E. F., Ribas, I., & Harper, G. M. 2003, ApJ, 594,
+                                                                Loyd, R. O. P., Schreyer, E., Owen, J. E., et al. 2025,
+ 561, doi: 10.1086/376859
+                                                                  Nature, 638, 636, doi: 10.1038/s41586-024-08490-x
+Günther, H. M., Melis, C., Robrade, J., et al. 2022, AJ,
+                                                                Luque, R., Serrano, L. M., Molaverdikhani, K., et al. 2021,
+  164, 8, doi: 10.3847/1538-3881/ac6ef6
+                                                                  A&A, 645, A41, doi: 10.1051/0004-6361/202039455
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+                                                                Lustig-Yaeger, J., Fu, G., May, E. M., et al. 2023, Nature
+  2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+                                                                  Astronomy, 7, 1317, doi: 10.1038/s41550-023-02064-z
+Hartman, J. D., Jordán, A., Bayliss, D., et al. 2020, AJ,
+                                                                Malavolta, L., Mayo, A. W., Louden, T., et al. 2018, AJ,
+  159, 173, doi: 10.3847/1538-3881/ab7821
+                                                                  155, 107, doi: 10.3847/1538-3881/aaa5b5
+Hawthorn, F., Bayliss, D., Wilson, T. G., et al. 2023,
+                                                                Mamajek, E., & Stapelfeldt, K. 2023, in American
+  MNRAS, 520, 3649, doi: 10.1093/mnras/stad306
+                                                                  Astronomical Society Meeting Abstracts, Vol. 55,
+Hellier, C., Anderson, D. R., Triaud, A. H. M. J., et al.
+                                                                  American Astronomical Society Meeting Abstracts,
+  2019, MNRAS, 488, 3067, doi: 10.1093/mnras/stz1903
+                                                                  116.07
+Hobson, M. J., Bouchy, F., Lavie, B., et al. 2024, A&A,
+                                                                Mann, A. W., Dupuy, T., Kraus, A. L., et al. 2019, ApJ,
+  688, A216, doi: 10.1051/0004-6361/202450505
+                                                                  871, 63, doi: 10.3847/1538-4357/aaf3bc
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,      McCormac, J., Gillen, E., Jackman, J. A. G., et al. 2020,
+ 90, doi: 10.1109/MCSE.2007.55                                    MNRAS, 493, 126, doi: 10.1093/mnras/staa115
+Indahl, B., & Wilson, D. 2022, MANTIS: Monitoring               Melbourne, K., Youngblood, A., France, K., et al. 2020, AJ,
+  Activity from Nearby sTars with uv Imaging and                  160, 269, doi: 10.3847/1538-3881/abbf5c
+  Spectroscopy, NASA Prop. ID 22-APRA22-121                     Merloni, A., Lamer, G., Liu, T., et al. 2024, A&A, 682,
+Ito, Y., & Ikoma, M. 2021, MNRAS, 502, 750,                       A34, doi: 10.1051/0004-6361/202347165
+   doi: 10.1093/mnras/staa3962                                  Morris, B. M., Curtis, J. L., Sakari, C., Hawley, S. L., &
+Johnson, J. A., Petigura, E. A., Fulton, B. J., et al. 2017,      Agol, E. 2019, AJ, 158, 101,
+  AJ, 154, 108, doi: 10.3847/1538-3881/aa80e7                     doi: 10.3847/1538-3881/ab2e04
+Kamgar, L., France, K., & Youngblood, A. 2024, PASP,            Nguyen, T. G., Cowan, N. B., Pierrehumbert, R. T., Lupu,
+ 136, 024202, doi: 10.1088/1538-3873/ad119f                       R. E., & Moores, J. E. 2022, MNRAS, 513, 6125,
+Kempton, E. M. R., & Knutson, H. A. 2024, Reviews in              doi: 10.1093/mnras/stac1331
+  Mineralogy and Geochemistry, 90, 411,                         Osten, R. A., Kowalski, A., Drake, S. A., et al. 2016, ApJ,
+  doi: 10.2138/rmg.2024.90.12                                     832, 174, doi: 10.3847/0004-637X/832/2/174
+Kreidberg, L., & Stevenson, K. B. 2025, arXiv e-prints,         Pass, E. K., Charbonneau, D., & Vanderburg, A. 2025,
+  arXiv:2507.00933, doi: 10.48550/arXiv.2507.00933                ApJL, 986, L3, doi: 10.3847/2041-8213/adda39
+                                                                                                                         29
+
+Pecaut, M. J., & Mamajek, E. E. 2013, ApJS, 208, 9,             Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+  doi: 10.1088/0067-0049/208/1/9                                  Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Pineda, J. S., Youngblood, A., & France, K. 2021, ApJ,          von Braun, K., & Boyajian, T. 2017, Extrasolar Planets
+  911, 111, doi: 10.3847/1538-4357/abe8d7                         and Their Host Stars (Springer Science and Business
+Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024,         Media LLC), doi: 10.1007/978-3-319-61198-3
+  Nature, 626, 979, doi: 10.1038/s41586-024-07040-9             Walkowicz, L. M., Johns-Krull, C. M., & Hawley, S. L.
+Richey-Yowell, T., Shkolnik, E., Loyd, R. O. P., et al. 2022,     2008, ApJ, 677, 593, doi: 10.1086/526421
+  in Bulletin of the American Astronomical Society,             Wilson, D. J., Froning, C. S., Duvvuri, G. M., et al. 2021,
+  Vol. 54, 102.254                                                ApJ, 911, 18, doi: 10.3847/1538-4357/abe771
+                                                                Wilson, D. J., Youngblood, A., Toloza, O., et al. 2022, ApJ,
+Rizzuto, A. C., Newton, E. R., Mann, A. W., et al. 2020,
+                                                                  936, 189, doi: 10.3847/1538-4357/ac87a8
+  AJ, 160, 33, doi: 10.3847/1538-3881/ab94b7
+                                                                Wilson, D. J., Froning, C. S., Duvvuri, G. M., et al. 2025,
+Rucinski, S. M., Walker, G. A. H., Matthews, J. M., et al.
+                                                                  ApJ, 978, 85, doi: 10.3847/1538-4357/ad9251
+  2004, PASP, 116, 1093, doi: 10.1086/426928
+                                                                Wood, B. E., Laming, J. M., Warren, H. P., &
+Sanz-Forcada, J., Micela, G., Ribas, I., et al. 2011, A&A,
+                                                                  Poppenhaeger, K. 2018, ApJ, 862, 66,
+  532, A6, doi: 10.1051/0004-6361/201116594                       doi: 10.3847/1538-4357/aaccf6
+Schmitt, J. H. M. M., Fleming, T. A., & Giampapa, M. S.         Wood, B. E., Redfield, S., Linsky, J. L., Müller, H.-R., &
+  1995, ApJ, 450, 392, doi: 10.1086/176149                        Zank, G. P. 2005, ApJS, 159, 118, doi: 10.1086/430523
+Shkolnik, E. L., & Barman, T. S. 2014, AJ, 148, 64,             Woods, T. N., Chamberlin, P. C., Harder, J. W., et al.
+  doi: 10.1088/0004-6256/148/4/64                                 2009, Geophys. Res. Lett., 36, L01101,
+Sing, D. K., Lavvas, P., Ballester, G. E., et al. 2019, AJ,       doi: 10.1029/2008GL036373
+  158, 91, doi: 10.3847/1538-3881/ab2986                        Wright, N. J., Newton, E. R., Williams, P. K. G., Drake,
+Smith, R. K., Brickhouse, N. S., Liedahl, D. A., &                J. J., & Yadav, R. K. 2018, MNRAS, 479, 2351,
+  Raymond, J. C. 2001, ApJ, 556, L91, doi: 10.1086/322992         doi: 10.1093/mnras/sty1670
+Soubiran, C., Brouillet, N., & Casamiquela, L. 2022, A&A,       Youngblood, A., & Newton, E. R. 2022, allisony/lyapy:
+  663, A4, doi: 10.1051/0004-6361/202142409                       First release created for citation purposes in the
+                                                                  literature, v1.0.0, Zenodo, Zenodo,
+Soubiran, C., Creevey, O. L., Lagarde, N., et al. 2024,
+                                                                  doi: 10.5281/zenodo.6949067
+  A&A, 682, A145, doi: 10.1051/0004-6361/202347136
+                                                                Youngblood, A., Pineda, J. S., Ayres, T., et al. 2022, ApJ,
+Sreejith, A. G., France, K., Fossati, L., et al. 2023, ApJL,
+                                                                  926, 129, doi: 10.3847/1538-4357/ac4711
+  954, L23, doi: 10.3847/2041-8213/acef1c
+                                                                Youngblood, A., France, K., Loyd, R. O. P., et al. 2016,
+Stassun, K. G., Collins, K. A., & Gaudi, B. S. 2017, AJ,
+                                                                  ApJ, 824, 101, doi: 10.3847/0004-637X/824/2/101
+  153, 136, doi: 10.3847/1538-3881/aa5df3
+                                                                —. 2017, ApJ, 843, 31, doi: 10.3847/1538-4357/aa76dd
+Tang, Y. K., & Gai, N. 2011, A&A, 526, A35,                     Youngblood, A., France, K., Koskinen, T., et al. 2025, AJ,
+  doi: 10.1051/0004-6361/201014886                                170, 342, doi: 10.3847/1538-3881/ae0d88
+Teal, D. J., Kempton, E. M. R., Bastelberger, S.,               Zahnle, K. J., & Catling, D. C. 2017, ApJ, 843, 122,
+  Youngblood, A., & Arney, G. 2022, ApJ, 927, 90,                 doi: 10.3847/1538-4357/aa7846
+  doi: 10.3847/1538-4357/ac4d99                                 Zhang, M., Hu, R., Inglis, J., et al. 2024, ApJL, 961, L44,
+Teixeira, T. C., Kjeldsen, H., Bedding, T. R., et al. 2009,       doi: 10.3847/2041-8213/ad1a07
+  A&A, 494, 237, doi: 10.1051/0004-6361:200810746               Zhang, M., Bean, J. L., Wilson, D., et al. 2025, AJ, 169,
+Teske, J., Batalha, N. E., Wallack, N. L., et al. 2025, AJ,       204, doi: 10.3847/1538-3881/adb490
+  169, 249, doi: 10.3847/1538-3881/adb975                       Zieba, S., Zilinskas, M., Kreidberg, L., et al. 2022, A&A,
+Thao, P. C., Mann, A. W., Feinstein, A. D., et al. 2024, AJ,      664, A79, doi: 10.1051/0004-6361/202142912
+  168, 297, doi: 10.3847/1538-3881/ad81d7                       Zieba, S., Kreidberg, L., Ducrot, E., et al. 2023, arXiv
+                                                                  e-prints, arXiv:2306.10150,
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+                                                                  doi: 10.48550/arXiv.2306.10150
+  617, 483, doi: 10.1038/s41586-023-05902-2
+

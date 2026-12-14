@@ -1,0 +1,1762 @@
+                                               Astronomy & Astrophysics manuscript no. WASP-127_ESPRESSO                                                                              ©ESO 2020
+                                               October 30, 2020
+
+
+
+
+                                                WASP-127b: A misaligned planet with a partly cloudy atmosphere
+                                                    and tenuous sodium signature seen by ESPRESSO?
+                                                R. Allart1, ∗ , L. Pino2, 3 , C. Lovis1 , S. G. Sousa4 , N. Casasayas-Barris5, 6 , M. R. Zapatero Osorio7 , M. Cretignier1 , E.
+                                               Palle5, 6 , F. Pepe1 , S. Cristiani8, 9 , R. Rebolo5, 6, 10 , N.C. Santos4, 11 , F. Borsa12 , V. Bourrier1 , O.D.S. Demangeon4, 11 , D.
+                                               Ehrenreich1 , B. Lavie1 , J. Lillo-Box7 , G. Micela13 , M. Oshagh5, 6 , A. Sozzetti14 , H. Tabernero4, 11 , V. Adibekyan4, 11 , C.
+                                               Allende Prieto5, 6 , Y. Alibert15 , M. Amate5, 6 , W. Benz15 , F. Bouchy1 , A. Cabral16, 17 , H. Dekker18 , V. D’Odorico8, 9 , P.
+                                               Di Marcantonio8 , X. Dumusque1 , P. Figueira19, 4 , R. Genova Santos5, 6 , J. I. González Hernández5, 6 , G. Lo Curto19 , A.
+                                                 Manescau18 , C.J.A.P. Martins4, 22 , D. Mégevand1 , A. Mehner19 , P. Molaro8, 20 , N. J. Nunes16, 17 , E. Poretti12, 21 M.
+                                                                                    Riva14 , A. Suárez Mascareño5, 6 , S. Udry1 and F. Zerbi12
+arXiv:2010.15143v1 [astro-ph.EP] 28 Oct 2020
+
+
+
+
+                                                                                                  (Affiliations can be found after the references)
+
+                                                                                               Received January 1, 2015; accepted January 1, 2015
+
+                                                                                                                   ABSTRACT
+
+                                               Context. The study of exoplanet atmospheres is essential to understand the formation, evolution and composition of exoplanets. The transmission
+                                               spectroscopy technique is playing a significant role in this domain. In particular, the combination of state-of-the-art spectrographs at low- and
+                                               high-spectral resolution is key to our understanding of atmospheric structure and composition.
+                                               Aims. Two transits of the close-in sub Saturn-mass planet, WASP-127b, have been observed with ESPRESSO in the frame of the Guaranteed Time
+                                               Observations Consortium. Transit observations allow us to study simultaneously the system architecture and the exoplanet atmosphere.
+                                               Methods. We used the Reloaded Rossiter-McLaughlin technique to measure the projected obliquity λ and the projected rotational velocity
+                                               veq · sin(i∗ ). We extracted the high-resolution transmission spectrum of the planet to study atomic lines. We also proposed a new cross-correlation
+                                               framework to search for molecular species and we applied it to water vapor.
+                                               Results. The planet is orbiting its slowly rotating host star (veq · sin(i∗ ) = 0.53+0.07                                                      +5.60 ◦
+                                                                                                                                   −0.05 km·s ) on a retrograde misaligned orbit (λ = - 128.41−5.46 ).
+                                                                                                                                             −1
+
+                                               We detected the sodium line core at the 9-σ confidence level with an excess absorption of 0.34 ± 0.04 %, a blueshift of 2.74 ± 0.79 km·s−1 and a
+                                               FWHM of 15.18 ± 1.75 km·s−1 . However, we did not detect the presence of other atomic species but set upper-limits of only few scale heights.
+                                               Finally, we put a 3-σ upper limit, to the average depth of the 1600 strongest water lines at equilibrium temperature in the visible band, of 38 ppm.
+                                               This constrains the cloud-deck pressure between 0.3 and 0.5 mbar by combining our data with low-resolution data in the near-infrared and models
+                                               computed for this planet.
+                                               Conclusions. WASP-127b, with an age of about 10 Gyr, is an unexpected exoplanet by its orbital architecture but also by the small extension
+                                               of its sodium atmosphere (∼7 scale heights). ESPRESSO allows us to take a step forward in the detection of weak signals, thus bringing strong
+                                               constraints on the presence of clouds in exoplanet atmospheres. The framework proposed in this work can be applied to search for molecular
+                                               species and study cloud-decks in other exoplanets.
+                                               Key words. Planetary systems – Planets and satellites: atmospheres, individual: WASP-127b – Methods: observational – Techniques: spectro-
+                                               scopic
+
+
+                                               1. Introduction                                                              scope (HST) was the spearhead for several years, with multiple
+                                                                                                                            detections of water in the near-infrared (NIR), atomic species in
+                                               During the past few years, exoplanet atmospheric studies                     the visible, and a diversity of clouds and hazes (Kreidberg et al.
+                                               have tremendously grown. Detections of atomic and molecu-                    2014; Sing et al. 2016).
+                                               lar species are reported from the ultraviolet (UV) to the in-                Nowadays, ground-based high-resolution spectrographs are
+                                               frared at low- and high-resolution for Earth-mass to Jupiter-                starting to produce groundbreaking results that inform us on the
+                                               mass planets and from temperate to ultra-hot worlds. This di-                temperature structure and dynamics of exoplanet atmospheres
+                                               versity of observational studies relies first on precise radii and           (e.g. Snellen et al. 2010; Wyttenbach et al. 2015; Louden &
+                                               masses gathered by extensive photometric (e.g., WASP, Kepler                 Wheatley 2015; Brogi et al. 2016; Allart et al. 2018, 2019; Sei-
+                                               and TESS (Pollacco et al. 2006; Borucki et al. 2003; Ricker et al.           del et al. 2019; Casasayas-Barris et al. 2019; Borsa et al. 2019;
+                                               2014) and radial velocities surveys (Coralie, HARPS, HARPS-                  Ehrenreich et al. 2020). The advantage of the high-resolution
+                                               N, ESPRESSO (Queloz et al. 2000; Mayor et al. 2003; Cosentino                technique is that it resolves absorption lines, allowing to remove
+                                               et al. 2012; Pepe et al. 2020). Second, it relies on a diversity of          systematics (e.g., stellar, telluric, instrumental contamination), to
+                                               instruments able to characterize exoplanet atmospheres. Among                distinguish between atmospheric origin or Rossiter-McLaughlin
+                                               the most efficient ones, there are space telescopes and ground-              effect (Rossiter 1924; McLaughlin 1924; Casasayas-Barris et al.
+                                               based high-resolution spectrographs. The Hubble Space Tele-                  2020), and also to derive dynamical properties of the atmo-
+                                                ?                                                                           sphere. However, this technique suffers heavily from the Earth’s
+                                                   Based on Guaranteed Time Observations collected at the Euro-
+                                               pean Southern Observatory under ESO programme 1102.C-0744 by the
+                                                                                                                            atmosphere contamination, which manifests as telluric absorp-
+                                               ESPRESSO Consortium.                                                         tion lines at specific wavelength that need to be corrected. More-
+
+                                                                                                                                                                        Article number, page 1 of 19
+                                           A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+over, the Earth atmosphere introduces random flux variation that      of Li, a hint of K, a detection of Na (5-σ), the presence of hazes
+are uncalibrated. Therefore, the high-resolution technique pre-       and clouds and the presence of molecular absorptions (H2 O in
+vents any absolute absorption measurement. Instead, it measures       the J-band, and possibly CO2 at 4.5 microns). Moreover, the wa-
+only excess absorption from the local continuum. Fortunately,         ter detection reported is the strongest one observed in an exo-
+such absolute measurements can be obtained from space-based           planet with a mean amplitude around 800 ppm while previous
+low-resolution observations, and thus combining low- and high-        detections around Hot-Jupiters were around 200 ppm (Deming
+resolution is key to have a complete view for each exoplanet          et al. 2013; McCullough et al. 2014). Such planets with high
+studied but also a global picture of exoplanet atmospheres.           amplitude water signature in the J-band are well placed to be
+                                                                      studied from the ground with near-infrared spectrographs, allow-
+                                                                      ing to analyze the impact of hazes and clouds by measuring the
+2. A reference system for atmospheric studies:                        water content at different wavelengths (de Kok et al. 2014; Pino
+   WASP-127b                                                          et al. 2018a; Alonso-Floriano et al. 2019; Sánchez-López et al.
+                                                                      2019).
+WASP-127b (Lam et al. 2017) orbits a bright (V=10.17) G5-
+                                                                      ESPRESSO observations of WASP-127b will not only help re-
+type star with a period of 4.18 days. The host star is at the end
+                                                                      solve the debate on the presence of atomic species but also to
+of its main-sequence phase with an age of 9.7 ± 1.0 Gyr and ra-
+                                                                      search for water vapor and thus constrain the properties of the
+dius of 1.30 ± 0.04 R and has entered in the sub-giant phase.
+                                                                      planetary cloud-deck.
+Therefore, the planet might live for the second time an infla-
+tion process (Lopez & Fortney 2016), leading to its large radius          In Sect 3 we describe the ESPRESSO data used in this paper.
+(1.31 ± 0.03 R J ). Other processes could also explain this puffi-    In Sect. 4, we analyse the Rossiter-McLaughlin effect. In Sect. 5,
+ness, such as tidal heating (Bodenheimer et al. 2001, 2003),          we describe the methods used to search for atomic species and
+ohmic heating (Batygin et al. 2011), or migration processes           water vapor. Sect. 6 shows the results which are then discussed
+through Kozai effect (Kozai 1962; Fabrycky & Tremaine 2007;           in Sect. 7. We conclude in Sect. 8.
+Bourrier et al. 2018). WASP-127b is a lukewarm (∼600 times
+Earth irradiation) Saturn (0.165±0.025 M J ) at the right mass
+border of the evaporation desert (Lecavelier Des Etangs 2007)         3. ESPRESSO observations
+with half the mass of Saturn but a radius larger than Jupiter and     We observed two transits of WASP-127b (2019-02-24 and
+is thus a very low-density planet (∼0.09 g·cm−3 ). Assuming its       2019-03-17) with the Echelle SPectrograph for Rocky Exoplan-
+mean molecular weight is 2.3 g · mol−1 (hydrogen-helium com-          ets and Stable Spectroscopic Observations (ESPRESSO, Pepe
+position), its atmospheric scale height is about 2100 km. In this     et al. (2020)). ESPRESSO is a fiber-fed, ultra-stabilized high-
+case, the signal in transmission for one scale height is around       resolution echelle spectrograph installed at Paranal. It can col-
+420 ppm, making this planet, between those of its class, poten-       lect the light for any or all 8 m Unit Telescope (UT) of the Very
+tially one of the best to study exo-atmospheres through transmis-     Large Telescope (VLT). The observations have been obtained
+sion spectroscopy.                                                    in the frame of the GTO consortium (Prog: 1102.C-0744, PI:
+The stellar and planetary parameters used for this study are          F. Pepe) on UT2 in the HR21 mode (R ∼140000). The fiber
+given in Table 1. We derived the stellar mass, radius and age         B was used to monitor the sky. Due to instrumental limitations
+using the Padova stellar model isochrones (see.da Silva et al.        of the atmospheric dispersion compensator (ADC), exposures
+(2006) and Bressan et al. (2012) - http://stev.oapd.inaf.             above airmass 2.2 have been removed (the three last exposures
+it/cgi-bin/param_1.3), with the spectroscopic stellar pa-             of the first night). The first night has a globally higher Signal-
+rameters derived in this work together with the very precise Gaia     to-Noise Ratio (S/N), but it is more impacted by water column
+DR2 parallax (6.2409 +-0.0468 - Gaia Collaboration (2018)).           content, which impacts the search for water vapor (Sect 5 and 6).
+We derive T eff , log g, microturbulence and [Fe/H] with their un-    We summarized the night conditions in Table 2.
+certainties using ARES+MOOG, following the methodology de-            The data have been reduced using the version 2.0.0 Data
+scribed in Sousa (2014); Santos et al. (2013). We make use of         Reduction Software (DRS) pipeline. As moon contamination
+equivalent widths (EW) of iron lines measured using the ARES          is present on both nights, we used the CCF_SKYSUB_A2 and
+code1 (Sousa et al. 2007, 2015) on the combined ESPRESSO              S1D_SKYSUB_A3 products, which include the subtraction of the
+spectrum using the list of lines presented in Sousa et al. (2008).    sky contribution simultaneously recorded of fiber B, at the cost
+A minimization process assuming ionization and excitation equi-       of a marginally lower S/N.
+librium is used to find convergency for the best set of spec-
+troscopic parameters. Here we make use of a grid of Kurucz
+model atmospheres (Kurucz 1993) and the radiative transfer            4. Reloaded Rossiter-McLaughlin analysis
+code MOOG (Sneden 1973).
+Due to its recent discovery, only a few atmospheric studies have      We analyzed the RM effect with the Reloaded RM technique
+been reported so far. Visible low-resolution ground-based obser-      (Cegla et al. 2016; Bourrier et al. 2018; Ehrenreich et al. 2020).
+vations (Palle et al. 2017; Chen et al. 2018) indicate a rich atmo-   It consists in extracting the stellar surface radial velocity be-
+sphere with the presence of Na, K, Li, and hazes. The sodium de-      hind the planet at each exposure. The disk-integrated CCFs are
+tection was confirmed at high-resolution with HARPS (Žák et al.       Doppler shifted to the stellar rest frame using the orbital solu-
+2019), but the same data have been reanalyzed by Seidel et al.        tion (see Table 1). We flux-calibrated the CCFs by first normal-
+(2020b) showing a flat Na spectrum. More recently, HST/STIS           izing each CCF by its continuum level derived from a Gaussian
+and HST/WFC3 data have been combined (Spake et al. 2020;
+                                                                      2
+Skaf et al. 2020). Spake et al. (2020) has higher precision than         CCF stands for cross correlation function used to measure the radial
+Palle et al. (2017); Chen et al. (2018) and report a non-detection    velocity.
+                                                                      3
+                                                                         S1D stands for one dimentional spectrum after order merging.
+1                                                                     4
+   The last version of ARES code (ARES v2) can be downloaded at          This is the total exposures number including those below airmass 2.2
+                                                                      5
+http://www.astro.up.pt/∼sousasag/ares                                    Number of exposures before and after transit
+
+Article number, page 2 of 19
+                                     R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+                                Table 1: Adopted physical and orbital parameters for the WASP-127 system.
+
+                Parameter                       Symbol                        Value                         Reference
+                                                            Stellar parameters
+                Stellar mass                       M∗                  0.960 ± 0.023 M                      This work
+                Stellar radius                     R∗                  1.303 ± 0.037 R                      This work
+                Effective temperature             Te f f                  5842 ± 14 K                       This work
+                Metallicity                      [Fe/H]                   -0.19 ± 0.01                      This work
+                surface gravity                  log(g)                  4.23 ± 0.02 cgs                    This work
+                Age                                                    9.656 ± 1.002 Gyr                    This work
+                                                            Planet parameters
+                Planet mass                        Mp                  0.165 ± 0.021 M J               Seidel et al. (2020b)
+                Planet radius                      Rp                   1.311 ± 0.025 R J              Seidel et al. (2020b)
+                White-light radius ratio         R p /R∗          0.10103441 ±0.00047197               Seidel et al. (2020b)
+                Epoch of transit                   T0       2456776.621238 ± 0.00023181 BJD            Seidel et al. (2020b)
+                Duration of transit               T 14           0.18137185 ± 0.00035381 d             Seidel et al. (2020b)
+                Orbital period                      P            4.17806203 ± 0.00000088 d             Seidel et al. (2020b)
+                Systemic velocity                   γ                -9295.46 ± 1.4 m s−1                   This work
+                Semi-amplitude                     K∗                 21.51 ± 2.78 m s−1               Seidel et al. (2020b)
+                Eccentricity                        e                          0.0                     Seidel et al. (2020b)
+                Argument of the periastron          ω                          0.0                     Seidel et al. (2020b)
+                Scaled semi-major axis            a/R∗                   7.808 ± 0.109                 Seidel et al. (2020b)
+                Inclination                         ip                   87.84 ± 0.36 ◦                Seidel et al. (2020b)
+                Impact parameter                    b                     0.29 ± 0.045                 Seidel et al. (2020b)
+                Limb-darkening                     u1                         0.422                    Seidel et al. (2020b)
+                Limb-darkening                     u2                         0.214                    Seidel et al. (2020b)
+
+          Table 2: Observational log of the two nights.                 algorithm (Skilling 2006) via the python package pymultinest
+                                                                        (Buchner et al. 2014; Feroz & Hobson 2008; Feroz et al. 2009;
+         Observing nights     2019-02-24      2019-03-17                Feroz & Skilling 2013), which is widely used throughout exo-
+         Total spectra         71 (744 )           74                   planet research (e.g. Lavie et al. 2017; Peretti et al. 2019; Seidel
+         In-transit               43               39                   et al. 2020a; Ehrenreich et al. 2020). We use a gaussian likeli-
+         Out-of-transit5         19-9            13-18                  hood (L) and the priors are summarized in table 3. From spec-
+         texp [s]                300              300                   troscopic measurements, the star is known to be a slow rotator,
+         Airmass              1.07 - 2.17      1.07 -1.91               we thus set a tight uniform prior on veq · sin(i∗ ). The Gaussian
+         Seeing               0.28 - 2.05     0.45 - 1.13               priors on a/R∗ and ip are the posteriors of simultaneous Euler
+         S/N@550nm              32 - 88          43 - 77                photometry described in Seidel et al. (2020b).
+         PWV [mm]              5.8 - 7.9        3.0 - 3.7               The nested sampling algorithm is run with 10000 live points to
+                                                                        ensure a thorough exploration of the parameter space. The best-
+                                                                        fit model is reported in Fig. 2 and is obtained with a log(L) value
+fit and second by scaling the normalized CCFs to the plane-             of -19.12 for λ = -128.41+5.60    ◦                       +0.07
+                                                                                                     −5.46 , veq · sin(i∗ ) = 0.53−0.05 km·s ,
+                                                                                                                                            −1
+                                                                                     +0.11                +0.35 ◦
+tary transit depth at their respective time. To do so, we used the      a/R∗ = 7.81−0.11 and ip = 87.85−0.35 . The 1-σ uncertainties are
+Batman python package (Kreidberg 2015) to compute a theoret-            obtained from the posterior distributions shown in Fig. 3. The
+ical transit light curve based on the parameters given in Table 1.      posterior distributions on a/R∗ and ip are completely compatible
+The rescaled CCFs were then Doppler shifted by the velocity of          with their prior distributions and the parameters are uncorrelated
+the master out-of-transit CCF making the results independent of         meaning that they are not constrained by the fit. There is no cor-
+velocity offsets and then interpolated on a same velocity grid.         relation between λ and veq · sin(i∗ ) as expected since the impact
+We extracted the occulted stellar surface CCFs (hereafter local         parameter is different from 0 (Burrows et al. 2000; Bourrier et al.
+CCFs) by subtracting each scaled in-transit CCF from the mas-           2020; Ehrenreich et al. 2020). However, λ and veq · sin(i∗ ) show
+ter out-of-transit CCF (Fig. 1). A Gaussian fit is applied to each      some correlation with ip . This is a known degeneracy (Albrecht
+local CCFs to derive the projected velocity of the stellar surface      et al. 2012; Brown et al. 2017; Bourrier et al. 2020).
+behind the planet. Local CCFs during ingress and egress have            Our best-fit model shows that the old star WASP-127 is a slow
+been excluded as they have lower S/N and are more sensitive to          rotator while its planet has a misaligned retrograde orbit (a
+the limb-darkening law parameters.                                      view of the system is represented in Fig. 4). We also note that
+The local velocities (shown in Fig. 2) roughly follow a straight        the WASP-127 system does not fit in the known dichotomy of
+line, indicative of solid-body rotation and are first redshifted, and   hot exoplanets. Winn et al. (2010); Albrecht et al. (2012) have
+later blueshifted, which indicates a retrograde orbit. We fitted        reported that stars with Te f f below 6250 K have aligned sys-
+the local velocities with the model of stellar rotation described       tems which is not the case of WASP-127b (Te f f = 5842 ± 14 K).
+in Cegla et al. (2016); Bourrier et al. (2017, 2020); Ehrenre-          One possible scenario is that WASP-127b remained trapped in a
+ich et al. (2020) to constrain the projected rotational velocity,       Kozai resonance with an outer companion for billions of years,
+veq · sin(i∗ ), the projected obliquity, λ, and the impact parameter,   and only recently migrated close to its star (see e.g. the case of
+which we expressed as a/R∗ · cos(ip ). We perform a Bayesian            GJ436b, Bourrier et al. (2018)). An in depth analysis of the sys-
+inference on the model’s parameters using the nested sampling           tem dynamic is beyond the scope of the present study.
+
+                                                                                                                 Article number, page 3 of 19
+                                                     A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+                                        2019-02-24                                                          2019-03-17                         0.013
+        0.04                                                                     0.04
+
+        0.03                                                                     0.03
+                                                                                                                                               0.010
+        0.02                                                                     0.02
+
+        0.01                                                                     0.01                                                          0.007
+
+
+
+
+                                                                                                                                                    Relative Flux
+Phase
+
+
+
+
+        0.00                                                                     0.00
+
+        0.01                                                                     0.01                                                          0.004
+
+        0.02                                                                     0.02
+                                                                                                                                               0.001
+        0.03                                                                     0.03
+
+        0.04                                                                     0.04
+               15    10          5         0         5      10         15               15    10       5       0         5      10       15    -0.002
+                                 Velocity [km/s]                                                        Velocity [km/s]
+ Fig. 1: Local CCF map for both nights. Each row corresponds to a local CCF expressed in velocity in the star rest frame at a given
+ time. The two dashed dotted horizontal black lines represent the contact points t1 and t4 , the dashed horizontal black lines are t2 and
+ t3 , while the vertical dashed black line is at null velocity. The white cross are the local velocities derived by the gaussian fit. The
+ RM effect is clearly detected in both nights as the green trace.
+
+        Table 3: Priors on the stellar rotation model parameters.                   described in (Allart et al. 2017). We adjusted the fit region
+                                                                                    to the stronger telluric lines that are present in ESPRESSO.
+   Parameter        Prior type           Prior values         Posterior             To investigate the water residuals, we computed a CCF with
+   λ                Uniform              -180 - 180◦        -128.41+5.60
+                                                                     −5.46
+                                                                            ◦
+                                                                                    a binary telluric mask (see 5.4 and 6) on the transmission
+   veq · sin(i∗ )   Uniform              0 - 3 km·s−1      0.53+0.07 km·s   −1
+                                                               −0.05
+                                                                    +0.11           spectrum in the stellar rest frame (which across a night has only
+   a/R∗             Gaussian         µ = 7.81; σ = 0.11       7.81−0.11
+                                                                                    a constant shift with respect to the observer rest frame). Due
+   ip               Gaussian         µ = 87.84; σ = 0.36     87.85+0.35
+                                                                   −0.35
+                                                                          ◦
+                                                                                    to the higher water vapor content on the first night, a region of
+                                                                                    1 Å-wide (exclusion of the pixels) around each of the 20 deepest
+                                                                                    telluric lines has been masked. It is likely that once the telluric
+ 5. Extraction of planetary atmospheric signal
+                                                                                    lines reach a given depth (70-90 %), telluric models are missing
+ In this section we describe the reduction steps used to derive                     some physics that prevents a perfect correction.
+ the final products: the transmission spectrum and the planetary
+ CCFs. We first correct for telluric contamination (5.1) then we
+ normalized the spectra (5.2) before deriving the transmission
+                                                                                    5.2. Normalization
+ spectrum (5.3) and the CCFs to search for water vapor (5.4).
+                                                                                    It is necessary to properly normalize the spectra to extract plane-
+                                                                                    tary information. Moreover, ESPRESSO spectra are affected by
+ 5.1. Telluric correction
+                                                                                    two interference patterns induced by coude train optics. They
+ Ground-based spectra are impacted by the Earth’s atmosphere in                     become apparent when spectra taken in different telescope posi-
+ two different ways. First, the absolute flux is lost, so calibration               tions are divided by each other, creating sinusoidal "wiggles"6 .
+ is needed to recover it (this is why ground-based transmis-                        The first set of wiggles have a period of 30 Å at 600 nm and
+ sion spectroscopy is a differential process where in-transit                       amplitude of ∼1 % (Tabernero et al. submitted, Borsa et al. ac-
+ observations are compared to out-of-transit observations).                         cepted, Casasayas-Barris et al. submitted). In contrast, the sec-
+ Second, telluric band features absorb the stellar flux at precise                  ond wiggles have a shorter period of 1 Å at 600 nm and ampli-
+ wavelengths depending on the species (e.g., H2 O, O2 , CH4 , CO2                   tude of ∼0.1 % (Casasayas-Barris et al. submitted). Our WASP-
+ or O3 ). At high resolution, these bands are resolved as a forest                  127b observations have too low S/N to be sensitive to the second
+ of lines. Moreover, emission lines formed at higher altitudes in                   wiggles while the first wiggles are detectable and need to be cor-
+ the Earth’s atmosphere are also spectrally resolved, such as Na,                   rected. Contrarily to previous papers (Tabernero et al. submitted,
+ O, or OH. This telluric contamination has a more significant                       Borsa et al. accepted, Casasayas-Barris et al. submitted), we de-
+ impact at redder wavelengths but strong H2 O and O2 bands are                      cided to correct the wiggles directly on the stellar spectra and
+ already present in the ESPRESSO wavelength range.                                  not on the transmission spectrum.
+
+    We used the version 1.5.1 of the Molecfit (Smette et al.                        6
+                                                                                      A forthcoming paper will explain in details the properties of those
+ 2015; Kausch et al. 2015) software following the method                            wiggles
+
+ Article number, page 4 of 19
+                                                                                                       R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+                                      0.60
+Star surface velocity [km/s]
+
+                                      0.40
+
+                                      0.20
+
+                                      0.00
+
+                                   -0.20
+
+                                   -0.40
+
+                                   -0.60
+
+                                   -0.80
+                                                                      0.02                                          0.01                0.00                       0.01                      0.02
+                                                                                                                                      Phase
+Residuals [km/s]
+
+
+
+
+                                    0.40
+                                    0.20
+                                    0.00
+                                   -0.20
+                                   -0.40
+                                   -0.60
+                                                                 0.02                                0.01                   0.00               0.01             0.02        0.75    0.25   0.25     0.75
+                                                                                                                           Phase                                               Residuals [km/s]
+      Fig. 2: Top: Extracted local velocities for both nights (respectively blue and orange for the 2019-02-24 and 2019-03-17) with the
+      best-fit model in black. The vertical dotted lines represent the contact points t1 and t4 , the vertical loosely dotted lines represent the
+      contact points t2 and t3 and the vertical dashed line represents the mid-transit. Bottom left: The local velocity residuals against the
+      best-fit model for both nights. The vertical lines are similar as the top panel and the horizontal dashed line represents null velocity.
+      Bottom right: Distribution of the residuals in the bottom left panel.
+
+
+                                                                                                                                       The only hypothesis behind the algorithm is that the local max-
+                                                                                                                                       ima are probing the continuum of the spectrum.
+                                                                                                                                       To fit the wiggles with a periodicity of 30 Å the alpha shape
+                                                                                                                                       needs to have a smaller radius in order to capture the modula-
+                                                                                                                                       tion. Its value was selected to be about 4 Å here. Appendix E
+                                                                                                                                       shows the quality of this normalization.
+                                     0
+          veq sin(i ) [km s 1]
+                                 0.9
+                                        5
+                                 0.7
+                                        0
+                                 0.6
+
+
+
+
+                                                                                                                                       5.3. Transmission spectrum
+                                        5
+                                 0.4
+                                   8.2
+
+
+
+
+                                                                                                                                       To derive the transmission spectrum, we followed the methods
+                                   8.0
+
+
+
+
+                                                                                                                                       described in Wyttenbach et al. (2015); Allart et al. (2017), which
+           a/R
+                                   7.8
+
+
+
+
+                                                                                                                                       consist in Doppler shifting the normalized spectrum from the
+                                   7.6
+
+
+
+
+                                                                                                                                       Earth barycentric rest frame to the stellar rest frame by taking
+                                   .4 .0 .6 .2 .8 .4
+
+
+
+
+                                                                                                                                       into account the systemic velocity and the star radial velocity
+                                 86 87 87 88 88 7
+
+
+
+
+                                                                                                                                       (from the Keplerian). Then we computed the master-out spec-
+          ip [ ]
+
+
+
+
+                                                                                                                                       trum by averaging out-of-transit spectra. Individual transmission
+                                                                                                                                       spectra are obtained by dividing each spectrum by the master-out
+                                                                                                                                       spectrum. These individual transmission spectra can be used to
+                                                       0
+
+                                                            0
+
+                                                                   0
+
+                                                                        0
+
+                                                                              5
+
+                                                                                    0
+
+                                                                                           5
+
+                                                                                                   0
+                                                                                                7.4
+
+                                                                                                        7.6
+
+                                                                                                              7.8
+
+                                                                                                                    8.0
+
+                                                                                                                          86.2
+                                                                                                                             .4
+
+                                                                                                                             .0
+
+                                                                                                                             .6
+
+                                                                                                                             .2
+
+                                                                                                                             .8
+
+
+
+
+                                                                                                                                       study the origin of features and their evolution in time (see sec-
+                                                       14
+
+                                                            13
+
+                                                                 12
+
+                                                                        11
+
+                                                                             0.4
+
+                                                                                   0.6
+
+                                                                                         0.7
+
+                                                                                               0.9
+
+
+
+
+                                                                                                                           8
+
+                                                                                                                          87
+
+                                                                                                                          87
+
+                                                                                                                          88
+
+                                                                                                                          88
+
+
+
+
+                                                             [ ]              veq sin(i ) [km s 1]            a/R            ip [ ]
+                                                                                                                                       tion 6.2.1). They are then Doppler-shifted to the planet rest frame
+                                                                                                                                       and averaged. For the atomic species, we applied a weighted av-
+      Fig. 3: Posterior distribution of the best-fit Rossiter-McLaughlin                                                               erage to properly take into account the low core flux of stellar
+      model done with a Nested sampling and 10000 living points.                                                                       lines (Fig. 6, left panel). Weights are set to one over the uncer-
+                                                                                                                                       tainties square.
+      To do so, we are using the publicly available RASSINE code
+      (Cretignier et al. 2020). RASSINE is a python code using an al-                                                                  5.4. Cross-correlation function - CCF
+      pha shape strategy (Xu et al. 2019) to normalize the spectrum,
+      taking advantage of non-parametric models to fit the upper enve-                                                                 The cross-correlation function is used to maximize the S/N by
+      lope of the merged 1d spectrum. The authors showed that alpha                                                                    co-adding hundreds of lines together. In the exoplanets field, two
+      shape algorithms could provide more precise and more accurate                                                                    different methods are often used to compute CCFs. The first one
+      continuum normalization than classical iterative fitting methods.                                                                is mainly used to derive stellar radial velocities and consists of
+                                                                                                                                                                               Article number, page 5 of 19
+                                            A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+                                                                        the FWHM, and central velocity. We applied this method on the
+                                                                        data in Sect. 6.3 and in Appendix C, where we injected a cloud-
+                                                                        free model into the data to validate the procedure.
+
+
+                                                                        6. Transmission spectroscopy analysis
+                                                                        In this section, we look at atomic lines (6.2) that have previously
+                                                                        been reported in different exoplanets such as Na i, K i, Li i, and
+                                                                        H-α. We also search for water vapor in the subsection 6.3.
+
+                                                                        6.1. Telluric contamination
+                                                                        Fig. 5 shows the CCF of the transmission spectrum corrected
+                                                                        from telluric contamination (black) for both nights obtained with
+                                                                        the mask at 296 K (ambient temperature) between 7000 and
+                                                                        7500 Å in the stellar rest frame. The mask is composed of the 150
+                                                                        strongest water telluric lines. If no telluric correction is applied,
+                                                                        the corresponding CCFs (in grey) exhibit features respectively at
+                                                                        3 % and 5 %. Our telluric correction reduces this feature to the
+                                                                        noise level (1-pixel dispersion of 250 and 189 ppm). Nonethe-
+                                                                        less, the first night has still some telluric residuals around 0.2 %
+                                                                        peak-to-valley amplitude over a few pixels despite the telluric
+                                                                        masking applied (see Sect. 5.1). However, when we Doppler-
+Fig. 4: View of the star planet system at the ingress transit. The      shift to the planet rest frame, no residuals impact potential water
+stellar disk velocity has a color gradient from blue to red for         signatures at null velocity.
+negative to positive stellar surface velocity. The stellar rotation
+axis is shown as the black top arrow. The planet is represented         6.2. Atomic species
+by the black disk and occults first the red part of the star and then
+the blue part, following its misaligned orbit shown in green. The       For the atomic species, the transmission spectrum was built on
+green arrow represents the orbital axis.                                each night as the weighted average of the individual transmis-
+                                                                        sion spectra. This is done to avoid decreasing the final S/N due
+                                                                        to the low flux in the stellar line cores. The RM effect was not
+cross-correlating a spectrum with a binary mask (Baranne et al.         corrected for the lines presented hereafter, as it is always encom-
+1996; Pepe et al. 2002). This technique is also used for atmo-          passed inside the stellar line cores, and we verified that excluding
+spheric characterization (Allart et al. 2017; Pino et al. 2018a,        these regions when building the transmission spectrum does not
+2020). The second technique consists of cross-correlating a spec-       change the results. An example of these two effects is presented
+trum with a template or model, and it is mainly used for atmo-          in Sect. 6.2.1.
+spheric characterization (Snellen et al. 2010; Birkby et al. 2013;
+Brogi et al. 2016; Hoeijmakers et al. 2018) but also for stellar
+                                                                        6.2.1. The sodium doublet
+radial velocities (Astudillo-Defru et al. 2015; Anglada-Escudé
+et al. 2016). We discuss more in detail the advantages and dis-         Fig. 6 (left panel) shows the evolution of the co-added sodium
+advantages of both methods in Appendix A. In this paper, we             doublet lines in velocity space in the planet rest frame. We
+focus on the search for water vapor by applying the binary mask         binned on this map the two transits. One can see the individ-
+methods to the water band between 7000 and 7500 Å using the             ual transmission spectra of each night at the lower and higher
+HITRAN database (Gordon et al. 2010) for the telluric mask (5.1         phases where the two datasets do not overlap. The low SNR of
+and 6) and HITEMP for exoplanetary masks (Rothman et al.                the stellar sodium line cores is also clearly visible as a noisy
+2010). We discuss in Appendix B, the impact of different line-          band showing both excess emission (blue) and excess absorp-
+lists in the visible and for our work.                                  tion (orange) following the stellar track (Borsa & Zannoni 2018).
+To search for water vapor, we go further than what was previ-           Such an effect cannot be mistaken with any other as it is a high-
+ously done in Allart et al. (2017) by exploring in more detail the      frequency noise that happens not only during transit but at all
+temperature and the number of lines parameters (as discussed in         phases. The expected impact of the RM effect is encompassed
+Appendix B). The atmospheric temperature is explored from 100           by the white lines that follow the local stellar velocity in the
+to 3000 K with a 100 K step, and the number of lines is explored        planet’s rest frame. Moreover, due to the slow change of stellar
+from 100 to 3000 with a 100-lines step. We produced CCFs for            velocity across the transit chord, the RM effect is only present
+each set of temperatures and number of lines sampling the ve-           inside the low S/N regions of the stellar sodium line cores, as
+locity space between -50 and 50 km·s−1 with a step of to the            discussed previously. In addition, one can also see some broad
+pixel size, 0.5 km·s−1 . We then fitted a Gaussian on each CCF          excess absorption following the sodium planetary track in blue.
+where the central velocity, the FWHM, and amplitudes were re-           Fig. 6 (right panel) shows the transmission spectrum of the co-
+spectively initialized to 0 km·s−1 , 2.5 km·s−1 and 100 ppm. We         added sodium lines in the planet rest frame. Excess absorp-
+restricted the FWHM to value above 2 km·s−1 in the fit to at            tion is visible and Gaussian fits yield an excess absorption of
+least sample one ESPRESSO line spread function (LSF). We re-            0.34 ± 0.04 % (9-σ) with a blueshift of 2.74 ± 0.79 km·s−1 and
+ported on 2D maps (temperature vs number of lines): the detec-          a FWHM of 15.18 ± 1.75 km·s−1 . This excess absorption corre-
+tion level (amplitude divided by its uncertainty), the amplitude,       sponds to an extension of the atmosphere of 1.15 R p (6.8 scale
+Article number, page 6 of 19
+                                              R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+                       0.50                                                                         0.50
+                       0.25                                                                         0.25
+                       0.00                                                                         0.00
+
+
+
+
+                                                                            Excess absorption [%]
+Excessabsorption [%]
+
+
+
+
+                       0.25                                                                         0.25
+                       0.50                                                                         0.50
+                       0.75                                                                         0.75
+                       1.00                                                                         1.00
+                       1.25                                                                         1.25
+                       1.50                                                                         1.50
+                              40   20           0           20     40                                            40      20           0           20        40
+                                        Velocity [km s 1]                                                                     Velocity [km s 1]
+  Fig. 5: CCFs of the transmission spectrum corrected from the telluric features (black) and non-corrected (gray) in the stellar rest
+  frame using the water vapor mask at 296 K for both nights (2019-02-24 and 2019-03-17 from left to right). For the 2019-02-24
+  night, the dashed orange CCF shows the impact of 20 deepest telluric lines if they are not masked. The blue dashed line shows the
+  observer’s radial velocity, where telluric residuals would be expected.
+
+
+  heights), which is well below the Roche Lobe radius (1.96 R p ).                       to the set of CCFs with a broad range of temperature and number
+  To validate the significance of this signal, we performed Empir-                       of lines. All CCFs have gaussian features with a confidence level
+  ical Monte Carlo (EMC) simulations. We followed the method                             at least lower than 3.6-σ. We can thus conclude that there is no
+  described in Wyttenbach et al. (2015); Casasayas-Barris et al.                         robust detection of water vapor in the visible.
+  (2019); Seidel et al. (2019) that consists of generating three sce-                         To constrain the presence of water vapor and based on
+  narios (in/in, out/out and in/out) of 10 000 iterations each. For                      the equilibrium temperature and the results of Appendix C,
+  one iteration, the in- and out-of-transit spectra are randomized                       we looked at the CCF built with the mask with 1400 K and
+  among the pool of spectra for the considered scenario. The ab-                         1600 lines. This is shown in Fig. 13 for both nights and the aver-
+  sorption was measured on a 2 Å passband centered on both lines                         age. We added for comparison purposes the CCF, from Fig. 12,
+  on the transmission spectrum. The results are shown in Fig. 7.                         showing the highest confidence level in grey obtained with the
+  As expected, the in/in and out/out scenarios are centered at zero                      mask at 600 K and 1900 lines. The lack of difference between
+  absorption while the in/out scenario shows excess absorption.                          both CCFs reinforce the claim of non-detection.
+  These EMC simulations confirm that the absorption signal is not                        For the CCF at 1400 K and 1600 lines, the 1-pixel dispersion in
+  serendipitous but linked to the planet atmosphere.                                     the continuum for both nights is respectively of 41 and 57 ppm
+  As the co-addition of the two sodium lines has a detected plan-                        and for the combined CCF of 29 ppm. Based on Appendix C, we
+  etary signal, we have a look at the individual lines in Fig. 8 for                     can assume a line width of 2.5 km·s−1 leading to a 1-σ preci-
+  Na i D1 and Na i D2. Both lines are compatible with respectively                       sion of 13 ppm and thus to a 3-σ upper limit of 38 ppm which
+  excess absorption of 0.26 ± 0.05 % and 0.36 ± 0.06 % , radial ve-                      corresponds to 0.08 H. We described the impact of this exquisite
+  locity shift of 1.19 ± 1.60 km·s−1 and -2.02 ± 1.31 km·s−1 , and a                     precision in Sect. 7.
+  FWHM of 20.43 ± 3.46 km·s−1 and 18.70 ± 2.80 km·s−1 .
+
+  6.2.2. Other atmospheric tracers: K, Li and H-α
+                                                                                         7. Combining                 low-    and      high-resolution           spec-
+  We also searched for the potassium D1 line at 7698.96 Å (the                              troscopy
+  K i D2 line was not studied due to strong O2 telluric contam-
+  ination), the lithium line at 6707.76 Å and the H-α line at                            Table 4 summarizes the detection and non-detection obtained
+  6562.82 Å. Similarly to the Na i doublet, these lines are affected                     with the ESPRESSO data. In this section, we will first reconcili-
+  by low SNR residuals in the stellar line core. In Figs. 9, 10 and                      ate the low-resolution HST results to our high-resolution results
+  11, we present the combined transmission spectrum around each                          and then discuss in more details the sodium detection.
+  line. However, we do not detect any of the species even if the
+  1-pixel dispersion is respectively of 0.14, 0.12, and 0.20 %. As-                      Table 4: Atmospheric detection and non-detections summary for
+  suming a line width of 10 km·s−1 and following the formalism                           WASP-127b with ESPRESSO
+  of Allart et al. (2017), we can exclude excess absorption from
+  these atmospheric tracers at a confidence level of 0.09, 0.08, and                                Detection           Absorption         Equivalent R p         H
+  0.13 % at 3-σ. These upper limits correspond to 1.04, 1.04, and                                   Na doublet         0.34 ± 0.04 %           1.15              6.8
+  1.06 R p or 1.9, 1.7, and 2.8 scale height (H).
+                                                                                                    Non-detection     3-σ upper limit      Equivalent R p          H
+                                                                                                    K D1                  0.09 %               1.04               1.9
+  6.3. Search for water vapor                                                                       Li                    0.08 %              1.064               1.7
+  We applied the method described in Sect 5.4, and we show in                                       H-α                   0.08 %               1.04              2.8
+  Fig. 12 the detection levels obtained from a Gaussian fit applied                                 H2 O                 38 ppm               1.002              0.08
+
+                                                                                                                                          Article number, page 7 of 19
+                                                                   A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+          0.04                                                                                                                        0.6                                           1.3
+
+
+          0.03                                                                  1.5
+
+                                                                                                                                      0.4
+          0.02                                                                                                                                                                      1.2
+                                                                                1.0
+
+          0.01
+
+
+
+
+                                                                                      Excess absorption [%]
+
+
+                                                                                                              Excess absorption [%]
+
+
+
+
+                                                                                                                                                                                     Equivalent radius [Rp]
+                                                                                0.5                                                   0.2
+Phase
+
+
+
+
+          0.00                                                                                                                                                                      1.1
+
+                                                                                0.0
+          0.01
+                                                                                                                                      0.0
+                                                                                    0.5                                                                                             1.0
+          0.02
+
+
+          0.03                                                                      1.0
+                                                                                                                                      0.2
+
+          0.04
+                      40          20            0          20         40                                                                    40   20           0           20   40
+                                  Velocity [km s 1]                                                                                                   Velocity [km s 1]
+
+ Fig. 6: Left: Co-addition of the Na doublet lines as function of orbital phase in the planet rest frame considering the two transits.
+ The vertical black dashed dotted lines represents the expected position of planetary sodium. The two horizontal black dashed lines
+ are the t1 and t4 contact points while the loosely dashed lines are the t2 and t3 contact points. The two orange lines encompass the
+ FWHM of the stellar local lines causing the RM effect. The sodium stellar line core low SNR is clearly visible at any phases. Right:
+ Co-addition of the Na i doublet averaged across the two transits in grey and binned by ten elements in black. The vertical blue dash
+ dotted line represents the expected position of planetary sodium. The red curve is the best gaussian fit on the data.
+
+
+         400                                                                                                    be used to largely constrain the presence of clouds in the exo-
+                                                                                                                planet’s atmosphere by studying several water bands (Pino et al.
+                                                                                                                2018a; Alonso-Floriano et al. 2019; Sánchez-López et al. 2019).
+         350
+                                                                                                                Therefore, to see if the water detection at 1.3 microns obtained
+                                                                                                                at low-resolution is compatible with the non-detection obtained
+         300                                                                                                    in the visible at high-resolution, we computed a set of high-
+                                                                                                                resolution models described in Sect 7.1 to match both results.
+         250
+Counts
+
+
+
+
+         200                                                                                                    7.1. Model description
+
+         150                                                                                                    To interpret our results we employed the π η line-by-line radiative
+                                                                                                                transfer code (Ehrenreich et al. 2006, 2012; Pino et al. 2018b).
+                                                                                                                This code was already applied for the simultaneous interpre-
+         100
+                                                                                                                tation of ground-based, optical, high spectral resolution obser-
+                                                                                                                vations with HARPS and HST/WFC3 observations Pino et al.
+          50                                                                                                    (2018a). Here, we employ the version by (Pino et al. 2018a),
+                                                                                                                who extended π η to simulate the water bands observed by mul-
+           0                                                                                                    tiple optical to near-IR high spectral resolution instruments in-
+               0.06        0.04        0.02         0.00    0.02      0.04   0.06                   0.08
+                                              Excess absorption (%)                                             cluding ESPRESSO, and is thus suitable to our goal.
+                                                                                                                The considered opacity sources include sodium, potassium, wa-
+ Fig. 7: EMC simulations for the co-addition of the sodium dou-                                                 ter, Rayleigh scattering by molecular hydrogen, collisional-
+ blet. Three distributions have been randomized 10000 times                                                     induced absorption (CIA) and aerosols distinguished between a
+ each: in blue the in/in distribution, in orange the out/out distri-                                            gray absorber and a chromatic absorber. We name those "clouds”
+ bution and in green the in/out distribution. As expected, only the                                             and "hazes” respectively, following the convention by Earth at-
+ in/out distribution exhibits excess absorption.                                                                mosphere scientists. The alkali doublets are modelled with a
+                                                                                                                Voigt profile following Burrows et al. (2000); Iro et al. (2005).
+                                                                                                                For water, we employ the HITEMP line list Rothman et al.
+     ESPRESSO allows us to reach the fine 1-σ precision of                                                      (2013), converted to a cross-section with the HELIOS-K code
+ 13 ppm on the search of water vapor in the visible, which trans-                                               (Grimm & Heng 2015). The Rayleigh scattering cross-section
+ lates into 3-σ upper limit 0.08 H. This unique precision can                                                   for molecular hydrogen follows Dalgarno & Williams (1962,
+ Article number, page 8 of 19
+                                                          R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+                        0.8                                                                                                           0.8
+
+                                                                                   1.3                                                                                                                1.3
+
+                        0.6                                                                                                           0.6
+
+
+                                                                                   1.2                                                                                                                1.2
+                        0.4                                                                                                           0.4
+Excess absorption [%]
+
+
+
+
+                                                                                                             Excess absorption [%]
+                                                                                    Equivalent radius [Rp]
+
+
+
+
+                                                                                                                                                                                                       Equivalent radius [Rp]
+                        0.2                                                        1.1                                                0.2                                                             1.1
+
+
+
+                        0.0                                                        1.0                                                0.0                                                             1.0
+
+
+
+                        0.2                                                                                                           0.2
+
+
+
+                        0.4                                                                                                           0.4
+                         5888.0 5888.5 5889.0 5889.5 5890.0 5890.5 5891.0 5891.5                                                        5894.0 5894.5 5895.0 5895.5 5896.0 5896.5 5897.0 5897.5
+                                                Wavelength [Å]                                                                                                  Wavelength [Å]
+   Fig. 8: Transmission spectrum around the Na D2 (left) and Na D1 (right) line averaged across the two transits in grey and binned by
+   fifteen elements in black. The vertical blue dash dotted line represents the expected position of planetary sodium lines.
+
+                                                                                                                                                                                                      1.2
+                                                                                                                                      0.3
+                                                                                   1.2
+                        0.4
+                                                                                                                                      0.2
+
+                                                                                                                                                                                                      1.1
+                        0.2                                                        1.1                                                0.1
+Excess absorption [%]
+
+
+
+
+                                                                                                              Excess absorption [%]
+                                                                                    Equivalent radius [Rp]
+
+
+
+
+                                                                                                                                                                                                        Equivalent radius [Rp]
+                                                                                                                                      0.0
+                        0.0                                                        1.0                                                                                                                1.0
+                                                                                                                                      0.1
+
+
+                        0.2                                                                                                           0.2
+
+
+                                                                                                                                      0.3
+                        0.4
+
+                         7697.0 7697.5 7698.0 7698.5 7699.0 7699.5 7700.0 7700.5                                                            6706.0 6706.5 6707.0 6707.5 6708.0 6708.5 6709.0 6709.5
+                                                Wavelength [Å]                                                                                                  Wavelength [Å]
+
+                    Fig. 9: Same as figure 8 for the potassium line (7698.96 Å).                                                      Fig. 10: Same as figure 8 for the lithium line (6707.76 Å).
+
+
+   1965), and the CIA cross-section follows Richard et al. (2012).                                               where λ is the wavelength in Angstroms and S is a scale factor
+   Gray aerosols are modelled by setting the atmosphere as opaque                                                normalized to the Rayleigh scattering cross-section of molecu-
+   below a pressure Pc . Finally, the cross-section of chromatic ab-                                             lar hydrogen at 3500 Å. Gray absorbers dominate the aerosol
+   sorption by aerosols (σh ) is modelled as a power law of the form:                                            opacity budget at the wavelengths of our interest covered by
+                                                                                                                 ESPRESSO and HST WFC3, thus we consider our simple model
+                                                                                                                 adequate for our purpose. Pino et al. (2018b) provide a detailed
+                                      !−4                                                                        description of the opacities and the assumptions in the model.
+               λ                                                                                                 A full joint low-resolution (LR) + high-resolution (HR) retrieval
+   σh = S ·                                 ,                                            (1)                     is out of the scope of this paper. We instead consider an isother-
+            3, 500
+                                                                                                                                                                             Article number, page 9 of 19
+                                                                    A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+                                                                                                                            7.2. Water vapor and cloud deck
+                        0.6
+                                                                                                                            We first convolved the models to the HST resolution and binned
+                                                                                         1.2                                the models to match the Spake et al. (2020) data sampling. We
+                        0.4
+                                                                                                                            then adjusted each LR model to these data by fitting a constant
+                                                                                                                            vertical offset. The χ2red and BIC values have been reported in
+                        0.2                                                              1.1                                Table 6. Figs 14 and 15 shows those models and the HST data.
+                                                                                                                            Concomitantly, we convolved the high-resolution model (here-
+Excess absorption [%]
+
+
+
+
+                                                                                                  Equivalent radius [Rp]
+                                                                                                                            after HR models) by the instrumental LSF (2.0 km·s−1 ) of
+                        0.0                                                              1.0
+                                                                                                                            ESPRESSO and the planetary rotation (1.7 km·s−1 assuming
+                                                                                                                            tidally-lock rotation). We resampled the HR models to match
+                        0.2                                                                                                 the ESPRESSO sampling. Then, we only consider the spectral
+                                                                                                                            range between 6250 and 7600 Å for which we removed the con-
+                        0.4                                                                                                 tinuum to render the HR models as they should be observed from
+                                                                                                                            the ground, where the continuum is lost. Those excess absorption
+                                                                                                                            HR models are shown in the middle column of Fig. 15. Hereafter,
+                        0.6                                                                                                 we injected those HR models into the ESPRESSO data, and we
+                                                                                                                            computed the CCFs with a binary mask at Teq and 1600 lines.
+                        0.8                                                                                                 Finally, we fitted a Gaussian to each of those CCFs to measure
+                                                                                                                            if the injected signal can be retrieved. We report in Table 6, the
+                                                                                                                            Gaussian amplitude and the detection level.
+                              6561.0 6561.5 6562.0 6562.5 6563.0 6563.5 6564.0 6564.5                                       Based on this analysis summarized in Fig. 15 and Table 6, we
+                                                   Wavelength [Å]                                                           cannot only see if one model can reproduce both LR infrared
+                                                                                                                            and HR visible result but also what constraint the ESPRESSO
+                         Fig. 11: Same as figure 8 for the H-α line (6562.82 Å).                                            data can bring to HST/WFC3 data. On the LR side, we see that
+                                                                                                                            the cloud-free (Pc >100 mbar) and the most cloudy models do
+                                                                                                                            not fit well the HST/WFC3 data, but there are, in between, a
+                        3000                                                            5.0                                 range of models that do. The best model is obtained for pres-
+                                                                                                                            sure of 0.5 mbar, but models with pressure ranging from 0.3 to
+                                                                                                                            1 mbar are equally good as their ∆BIC is lower than 6. On the
+                                                                                                                            HR side, we can see that a clear signal is detected for the cloud-
+                        2500
+                                                                                         Gaussian detection level (sigma)
+
+
+
+
+                                                                                        4.0                                 free models (as expected in Appendix C), and thus those models
+                                                                                                                            do not reproduce the ESPRESSO results (Sect 6.3). Models for
+                                                                                                                            which the injected signal is recovered at more than 3-σ (i.e., a
+                        2000
+Temperature (K)
+
+
+
+
+                                                                                                                            hint of detection) can be rejected. Therefore, our ESPRESSO
+                                                                                        3.0                                 data are compatible with grey clouds that have a pressure below
+                                                                                                                            0.5 mbar. Combining the LR and HR data allows us to constrain
+                        1500                                                                                                the cloud deck pressure between 0.3 and 0.5 mbar. Based on the
+                                                                                                                            best model (P=0.3 mbar), we estimate that the 1.3 microns water
+                                                                                        2.0                                 band at high-resolution extend up to 6 scale height. This is the
+                                                                                                                            first time that high-resolution visible data is used to constrain
+                        1000                                                                                                the presence of clouds using water vapor lines. It is important to
+                                                                                                                            remind that there is a degeneracy with water abundance and ref-
+                                                                                        1.0                                 erence pressure, and that we chose only the best fit values from
+                         500                                                                                                Spake et al. (2020).
+
+
+                                                                                        0.0
+                                      500 1000 1500 2000 2500 3000
+                                                   # Lines
+   Fig. 12: Detectability map based on a gaussian fit for a set of
+   binary CCFs with temperature ranging from 100 to 3000 K and
+   including from the 100 to 3000 strongest water lines.
+
+
+
+   mal atmosphere, fix the abundances of sodium, potassium and
+   water to the free-free retrieval results by Spake et al. (2020),
+   and produce a grid of models with different cloud coverage. In-
+   deed, for a given abundance and reference pressure/radius, it is
+   aerosol coverage that controls the relative strength of water fea-
+   tures (de Kok et al. 2014; Pino et al. 2018a), which is our ob-
+   servable at high spectral resolution. We summarize in Tab. 5 the
+   parameters employed in our grid of models.
+   Article number, page 10 of 19
+                                                                R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+
+
+                           100                                                                    100                                                            100
+Excess absorption [ppm]
+
+
+
+
+                                                                        Excess absorption [ppm]
+
+
+
+
+                                                                                                                                       Excess absorption [ppm]
+                            50                                                                    50                                                             50
+
+                             0                                                                     0                                                              0
+
+                            50                                                                    50                                                             50
+
+                           100                                                                    100                                                            100
+
+                           150                                                                    150                                                            150
+                                   20          10    0     10      20                                   20    10     0     10     20                                   20    10     0      10     20
+                                          Velocity [km s 1]                                                  Velocity [km s 1]                                              Velocity [km s 1]
+   Fig. 13: Measured CCFs in the planet rest frame with water vapor mask at 1400 K and 1600 lines for both nights (left panel: 24-
+   02-2020 and middle panel:17-03-2020) and the combination of them (right panel). On the right panel, the combined CCF with the
+   highest confidence level from the temperature vs. number lines map (600 K and 1900 lines; Fig. 12) has been added in grey.
+
+                                                                    Table 5: Input π η parameters used in our model grid.
+
+                             Parameter               Value               Definition                                                                 Notes
+                               R s [R ]               1.39             Stellar radius                                                          Lam et al. (2017)
+                                T [K]                 820        Atmospheric temperature                                                 Spake et al. (2020) Tab. 11
+                          R p (10 bar)[R j ]         1.3586     Planet radius at 10 bar level                      Corresponds to 1.4 at 1 bar, consistent with Spake et al. (2020), Tab. 11
+                               M p [M j ]             0.18              Planet mass                                                            Lam et al. (2017)
+                                   S                  2.59          Hazes scale factor                                 does not significantly impact the strength of the water features
+                                                                                                                                  probed by ESPRESSO and HST, see text
+             log10 VMRNa [cgs]                        -4.89       Volume mixing ratio Na                                                 Spake et al. (2020) Tab. 11
+                   VMRK                               -8.01       Volume mixing ratio K                                                  Spake et al. (2020) Tab. 11
+                  VMRH2 O                             -2.87      Volume mixing ratio water                                               Spake et al. (2020) Tab. 11
+                   Pc [bar]                         104 –10−5         Gray clouds top                                             Sampled in logarithmically spaced steps
+
+
+
+
+                                                                                                                                                                            Article number, page 11 of 19
+                                          A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+                                                                                                                               1.4                         P = 0.01mbar
+        0.112                                                                            1.0                                                               P = 0.05mbar
+
+
+
+
+                                                                 Excess absorption [%]
+
+
+
+
+                                                                                                                                  Equivalent radius [Rp]
+                                                                                         0.8                                   1.3                         P = 0.1mbar
+                                                                                         0.6                                                               P = 0.15mbar
+        0.110                                                                                                                  1.2                         P = 0.2mbar
+                                                                                         0.4                                                               P = 0.3mbar
+                                                                                         0.2                                   1.1                         P = 0.5mbar
+        0.108                                                                                                                                              P = 0.7mbar
+                                                                                         0.0                                   1.0                         P = 1mbar
+                                                                                         0.2                                                               P = 2mbar
+        0.106                                                                                                                                              P = 5mbar
+                                                                                                40     20   0        20   40                               P = 10mbar
+                                                                                                        v [km s 1]                                         P = 100mbar
+Rp/Rs
+
+
+
+
+                                                                                                                                                           P = 1000mbar
+        0.104                                                                                                                                              P = 10000mbar
+
+        0.102
+
+        0.100
+
+        0.098
+
+                     4000         6000          8000         10000                             12000        14000         16000
+                                                       Wavelength [Å]
+Fig. 14: The low-resolution model described in Sect. 7.1 with different cut in pressure to represent various gray cloud decks (colored
+curves). In black, the HST data from Spake et al. (2020). The inset is the same as Fig. 6 (right panel) where we added in green the
+co-addition of the high-resolution model Na doublet lines which is not affected by the cloud deck pressure.
+
+
+
+
+Article number, page 12 of 19
+                                                            100                                                        1500                                                    0.104                                                                                                    100                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102                                                                                                                                                               1000                                                    0.102
+                                                             0                                                                                                                 0.100                                                                                                     0                                                                                                                 0.100
+                                                                                                                       500                                                                                                                                                                                                                         500
+                                                                                                                                                                               0.098    P = 0.01mbar                                                                                                                                                                                                       0.098    P = 1mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104                                                                                                    100                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102                                                                                                                                                               1000                                                    0.102
+                                                             0                                                                                                                 0.100                                                                                                     0                                                                                                                 0.100
+                                                                                                                       500                                                                                                                                                                                                                         500
+                                                                                                                                                                               0.098    P = 0.05mbar                                                                                                                                                                                                       0.098    P = 2mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104                                                                                                                                                               1500                                                    0.104
+                                                                                                                                                                               0.102                                                                                                    100                                                                                                                0.102
+                                                                                                                       1000                                                                                                                                                                                                                        1000
+                                                             0                                                                                                                 0.100                                                                                                     0                                                                                                                 0.100
+                                                                                                                       500                                                                                                                                                                                                                         500
+                                                                                                                                                                               0.098    P = 0.1mbar                                                                                                                                                                                                        0.098    P = 5mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104                                                                                                    200                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102                                                                                                    100                                                        1000                                                    0.102
+                                                             0                                                                                                                 0.100                                                                                                                                                                                                                       0.100
+                                                                                                                       500                                                                                                                                                               0                                                         500
+                                                                                                                                                                               0.098    P = 0.15mbar                                                                                                                                                                                                       0.098    P = 10mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104                                                                                                    200                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102                                                                                                    100                                                        1000                                                    0.102
+                                                             0                                                                                                                 0.100                                                                                                                                                                                                                       0.100
+                                                                                                                       500                                                                                                                                                                0                                                        500
+                                                                                                                                                                               0.098    P = 0.2mbar                                                                                                                                                                                                        0.098    P = 100mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+
+
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104                                                                                                    200                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102                                                                                                    100                                                        1000                                                    0.102
+                                                             0                                                                                                                 0.100                                                                                                                                                                                                                       0.100
+                                                                                                                       500                                                                                                                                                                0                                                        500
+                                                                                                                                                                               0.098    P = 0.3mbar                                                                                                                                                                                                        0.098    P = 1000mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+
+
+
+
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104                                                                                                    200                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102                                                                                                    100                                                        1000                                                    0.102
+                                                             0                                                                                                                 0.100                                                                                                                                                                                                                       0.100
+                                                                                                                       500                                                                                                                                                                0                                                        500
+                                                                                                                                                                               0.098    P = 0.5mbar                                                                                                                                                                                                        0.098    P = 10000mbar
+                                                            100                                                          0                                                                                                                                                              100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                                                                                                                                                                                                                                                                                                                                  Equivalent radius [Rp]
+
+
+
+
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000                                   50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                                                                                                                                                                                                              Excess absorption [ppm]
+                                                                                                                                                                                                                                                                                                                         Excess absorption [ppm]
+
+
+
+
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]                                                                Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+                                                            100                                                        1500                                                    0.104
+                                                                                                                       1000                                                    0.102
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+
+
+
+                                                             0                                                                                                                 0.100
+                                                                                                                       500
+                                                                                                                                                                               0.098    P = 0.7mbar
+                                                            100                                                          0
+
+
+
+
+                                                                                                                                                      Equivalent radius [Rp]
+                                                                  50   25 0 25          50                                    6500             7500                                    4000            6000   8000        10000       12000   14000   16000
+
+
+
+
+                                  Excess absorption [ppm]
+                                                                                             Excess absorption [ppm]
+                                                                       Wavelength [Å]                                           Wavelength [Å]                                                                       Wavelength [Å]
+
+
+
+                                Fig. 15: Combining low and high-resolution datasets. The color-code is the same as figure 14. Left column: ESPRESSO CCFs with injected models retrieved for the equilibrium
+                                temperature and 1600 lines. The best gaussian-fit model shown in black evaluates if the injected model could be retrieved in the ESPRESSO data. Middle column: The high-
+                                resolution model that is injected into the ESPRESSO data. Right column: The HST data in black are compared to low-resolution models. A minimization algorithm is applied to
+                                estimate the χ2red and BIC of each model compared to the data. Rows correspond to the same model with different cut in pressure simulating different gray cloud-deck.
+
+
+
+
+Article number, page 13 of 19
+                                           A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+7.3. Atomic species                                                    atmospheric layers which is quite uncommon for the gas giant
+                                                                       planets.
+High-resolution data from the ground cannot probe the wings            We proposed a new framework to search for water vapor and
+of the line far from the core because of the loss of absolute          other molecular species at high-resolution. This framework
+flux level. However, for low-resolution spectrographs, the lines’      is based on Occam’s razor principle to minimize the model-
+cores are diluted over tens of angstroms. The lack of line core        dependent variables. We tested it with success by injecting a
+signal can be compatible with the presence of wings if process         model into the data, and then we applied it to the ESPRESSO
+such as ionization are considered. The ESPRESSO data do not            data. Unfortunately, despite a good precision on the data, we did
+indicate the presence of potassium and lithium cores with an           not detect water vapor, but we fixed an upper limit of 38 ppm on
+upper limit of 1.9 and 1.7 H. Potassium and lithium have only          the presence of water in the 700-750 nm passband. Finally, we
+been reported on one LR dataset (Chen et al. 2018) but not with        combined this result to low-resolution detection of water at 1.3
+HST (Spake et al. 2020). Therefore, the situation is currently         microns to constrain the presence of clouds in the atmosphere
+unclear with respect to potassium and lithium in the atmosphere        of WASP-127b.
+of WASP-127b.
+                                                                           To conclude, we report for the first time that high-resolution
+     As presented in Sect. 6.2.1, we report the detection of sodium    visible data can differentiate between cloudy and cloud-free
+in the atmosphere of WASP-127b at the 9-σ level. We compare            worlds by measuring the water content and can also provide es-
+its absorption with LR datasets by convolving our transmission         sential information on the cloud deck pressure. The framework
+spectrum around the sodium to the resolution of HST/STIS and           to measure this water content will be applied to other exoplanets
+by binning over 35 Å to fit the HST/STIS bin centered at 5895 Å.       in the ESPRESSO GTO atmospheric survey and on other sur-
+Our ESPRESSO Na excess absorption of ∼0.34 % becomes over              veys such as the NIRPS GTO atmospheric survey. One of the
+the 35 Å bin an excess absorption of ∼0.03 % which is consis-          primary targets for this last survey could be, in fact, WASP-127b,
+tent with the relative absorption between the HST bin centered at      where the near-infrared water excess absorption would be about
+5895 Å and its two adjacent bins. Therefore, our high-resolution       800-1000 ppm once the telluric saturation bands are excluded.
+detection is compatible with the detection of Spake et al. (2020),
+                                                                       Acknowledgements. We thank the referee for their careful reading and their
+and also with Chen et al. (2018) who detected similar signal as        inputs. The authors acknowledge the ESPRESSO project team for its effort
+HST.                                                                   and dedication in building the ESPRESSO instrument. We thank Jessica
+We also report a slight blueshift on the sodium core of                Spake for the discussion on the HST datasets and important insight. We thank
+2.74 ± 0.79 km·s−1 . Blueshifts are not unusual for lukewarm and       Monika Lendl and Julia Seidel for their important feedback and discussions
+                                                                       on the EulerCam and HARPS data. We acknowledge the Geneva exoplanet
+hot gas giant exoplanets as it has been reported on several exo-       atmosphere group for fruitful discussions. This work has been carried out
+planets (Snellen et al. 2010; Brogi et al. 2016; Allart et al. 2018;   within the frame of the National Centre for Competence in Research’ PlanetS’
+Hoeijmakers et al. 2018; Flowers et al. 2019; Bourrier et al.          supported by the Swiss National Science Foundation (SNSF). The authors
+2020; Ehrenreich et al. 2020) and could be due to zonal winds          acknowledge the financial support of the SNSF. The research leading to these
+                                                                       results has received funding from the European Research Council (ERC)
+from the day-to-night side. In the inset of Fig. 14, we overplot-      under the European Union’s Horizon 2020 research and innovation programme
+ted to our Na detection the high-resolution model normalized to        (grant agreement No. 679633: Exo-Atmos). This work was supported by
+the local continuum. Since we are looking at the very narrow           FCT - Fundação para a Ciência e a Tecnologia through national funds and by
+core of the planetary lines, the pressure cut applied does not im-     FEDER through COMPETE2020 - Programa Operacional Competitividade e
+pact the doublet line depth and all our models are thus similar.       Internacionalização by these grants: UID/FIS/04434/2019; UIDB/04434/2020;
+                                                                       UIDP/04434/2020; PTDC/FIS-AST/32113/2017 & POCI-01-0145-FEDER-
+While our model reproduces the HST/STIS data as we assumed             032113; PTDC/FIS-AST/28953/2017 & POCI-01-0145-FEDER-028953;
+the same Na abundance as Spake et al. (2020), the shape is differ-     PTDC/FIS-AST/28987/2017 & POCI-01-0145-FEDER-028987 & PTDC/FIS-
+ent at high-resolution. Our model has an expected Na signature         OUT/29048/2017 & IF/00852/2015.. This project has received funding
+of about 1 % which do not reproduce well the observed excess           from the European Research Council (ERC) under the European Union’s
+                                                                       Horizon 2020 research and innovation programme (project Four Aces
+absorption. This difference might be due to a lack of hazes or an      grant agreement No 724427). O.D.S.D. is supported by by national funds
+inappropriate Na abundance in our model. Moreover, the FWHM            through Fundação para a Ciência e Tecnologia (FCT) in the form of a
+is not compatible either and is degenerated with many parame-          work contract (DL 57/2016/CP1364/CT0004) and project related funds
+ters such as Na abundance, hazes, various wind patterns, or ther-      (EPIC: PTDC/FIS-AST/28953/2017 & POCI-01-0145-FEDER-028953).
+                                                                       The INAF authors acknowledge financial support of the Italian Ministry
+mal broadening (e.g., Seidel et al. (2020a)). In order to explain      of Education, University, and Research with PRIN 201278X4FL and the
+how such a small extension is possible, a dedicated modeling of        "Progetti Premiali" funding scheme. V.A. acknowledges the support from FCT
+this signature is needed.                                              through Investigador FCT contract nr. IF/00650/2015/CP1273/CT0001.
+                                                                       This work has made use of data from the European Space Agency
+                                                                       (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), pro-
+8. Conclusion                                                          cessed by the Gaia Data Processing and Analysis Consortium (DPAC,
+                                                                       https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding
+We analyzed two transits of WASP-127b observed with                    for the DPAC has been provided by national institutions, in particular the
+                                                                       institutions participating in the Gaia Multilateral Agreement.
+ESPRESSO. We detected for the first time its RM effect and
+concluded that the planet has a misaligned retrograde orbit.
+We searched for the presence of atomic species, and despite
+exquisite precision of a few scale heights, we did not detect K,       References
+Li, or H-α. Nonetheless, we confirmed the presence of sodium
+by measuring an excess absorption arising from the Na doublet          Albrecht, S., Winn, J. N., Johnson, J. A., et al. 2012, The Astrophysical Journal,
+core lines, which extends up to 7 H only. This Na detection               757, 18
+                                                                       Allart, R., Bourrier, V., Lovis, C., et al. 2019, Astronomy and Astrophysics, 623,
+is compatible with the ones reported in the literature at low             A58
+resolution (Chen et al. 2018; Spake et al. 2020). In comparison,       Allart, R., Bourrier, V., Lovis, C., et al. 2018, Science, 362, 1384
+the water band at 1.3 microns extend up to 6 H if it was seen at       Allart, R., Lovis, C., Pino, L., et al. 2017, Astronomy and Astrophysics, 606,
+high-resolution. Therefore, Na and H2 O are probing the same              A144
+
+Article number, page 14 of 19
+                                            R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+Table 6: Grey cloud exploration through injection tests to combine low- and high-resolution datasets. The model highlighted in blue
+is the best model once LR and HR data are combined. Models in orange are the models compatible with LR data only, while models
+in olive are compatible at the 90 % confidence-level with HR data only.
+
+           Pressure [mbar]         HST χ2red       HST BIC        ESPRESSO retrieved amplitude                 ESPRESSO retrieved significance
+                 0.01               3.47             212.3                35 ± 23                                          1.5
+                 0.05               2.76            169.45                   —                                             0.0
+                  0.1               2.39            147.44                43 ± 22                                          1.9
+                 0.15               2.28            140.83                45 ± 22                                          2.0
+                  0.2               2.09            129.67                36 ± 14                                          2.5
+                  0.3               2.02            125.43                39 ± 14                                          2.8
+                  0.5               1.94            120.44                49 ± 14                                          3.5
+                  0.7               1.95            121.13                63 ± 14                                          4.4
+                   1                 2.0            124.02                71 ± 14                                          5.0
+                   2                2.34            144.57               104 ± 14                                          7.2
+                   5                3.41            208.68               162 ± 15                                         11.2
+                  10                4.23            258.09               193 ± 15                                         13.2
+                 100                7.94            480.43               233 ± 15                                         16.0
+                 1000               7.97            482.39               233 ± 15                                         16.0
+                10000               7.97            482.39               233 ± 15                                         16.0
+
+
+Alonso-Floriano, F. J., Sánchez-López, A., Snellen, I. A. G., et al. 2019, Astron-   Dalgarno, A. & Williams, D. A. 1965, PPS, 85, 685
+   omy and Astrophysics, 621, A74                                                    de Kok, R. J., Birkby, J., Brogi, M., et al. 2014, Astronomy and Astrophysics,
+Anglada-Escudé, G., Amado, P. J., Barnes, J., et al. 2016, Nature, 536, 437             561, A150
+Astudillo-Defru, N., Bonfils, X., Delfosse, X., et al. 2015, Astronomy and As-       Deming, D., Wilkins, A., McCullough, P., et al. 2013, The Astrophysical Journal,
+   trophysics, 575, A119                                                                774, 95
+Baranne, A., Queloz, D., Mayor, M., et al. 1996, Astronomy and Astrophysics          Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature, 580, 597
+   Supplement Series, 119, 373                                                       Ehrenreich, D., Tinetti, G., Lecavelier Des Etangs, A., Vidal-Madjar, A., & Sel-
+Barber, R. J., Tennyson, J., Harris, G. J., & Tolchenov, R. N. 2006, Monthly            sis, F. 2006, Astronomy and Astrophysics, 448, 379
+   Notices of the Royal Astronomical Society, 368, 1087                              Ehrenreich, D., Vidal-Madjar, A., Widemann, T., et al. 2012, Astronomy and
+Batygin, K., Stevenson, D. J., & Bodenheimer, P. H. 2011, The Astrophysical             Astrophysics, 537, L2
+   Journal, 738, 1                                                                   Fabrycky, D. & Tremaine, S. 2007, The Astrophysical Journal, 669, 1298
+Birkby, J. L., de Kok, R. J., Brogi, M., et al. 2013, Monthly Notices of the Royal   Feroz, F. & Hobson, M. P. 2008, Monthly Notices of the Royal Astronomical
+   Astronomical Society, 436, L35                                                       Society, 384, 449
+Bodenheimer, P., Laughlin, G., & Lin, D. N. C. 2003, The Astrophysical Journal,      Feroz, F., Hobson, M. P., & Bridges, M. 2009, Monthly Notices of the Royal
+   592, 555                                                                             Astronomical Society, 398, 1601
+Bodenheimer, P., Lin, D. N. C., & Mardling, R. A. 2001, The Astrophysical            Feroz, F. & Skilling, J. 2013, 1553, 106, conference Name: Bayesian Inference
+   Journal, 548, 466                                                                    and Maximum Entropy Methods in Science and Engineering: 32nd Interna-
+Borsa, F., Rainer, M., Bonomo, A. S., et al. 2019, Astronomy and Astrophysics,          tional Workshop on Bayesian Inference and Maximum Entropy Methods in
+   631, A34                                                                             Science and Engineering Place: eprint: arXiv:1312.5638
+Borsa, F. & Zannoni, A. 2018, Astronomy and Astrophysics, 617, A134                  Flowers, E., Brogi, M., Rauscher, E., Kempton, E. M.-R., & Chiavassa, A. 2019,
+Borucki, W. J., Koch, D. G., Lissauer, J. J., et al. 2003, 4854, 129, conference        The Astronomical Journal, 157, 209
+   Name: Future EUV/UV and Visible Space Astrophysics Missions and Instru-           Gaia Collaboration. 2018, VizieR Online Data Catalog, 1345
+   mentation.                                                                        Gandhi, S., Brogi, M., Yurchenko, S. N., et al. 2020, Monthly Notices of the
+Bourrier, V., Cegla, H. M., Lovis, C., & Wyttenbach, A. 2017, Astronomy and             Royal Astronomical Society, 495, 224
+   Astrophysics, 599, A33                                                            Gibson, N. P., Merritt, S., Nugroho, S. K., et al. 2020, Monthly Notices of the
+Bourrier, V., Ehrenreich, D., Lendl, M., et al. 2020, Astronomy and Astrophysics,       Royal Astronomical Society, 493, 2215
+   635, A205                                                                         Gordon, I. E., Rothman, L. S., Hill, C., et al. 2010, JQSRT, 111, 2139
+Bourrier, V., Lovis, C., Beust, H., et al. 2018, Nature, 553, 477                    Grimm, S. L. & Heng, K. 2015, The Astrophysical Journal, 808, 182
+Bressan, A., Marigo, P., Girardi, L., et al. 2012, Monthly Notices of the Royal      Hoeijmakers, H. J., Ehrenreich, D., Heng, K., et al. 2018, Nature, 560, 453
+   Astronomical Society, 427, 127                                                    Hoeijmakers, H. J., Ehrenreich, D., Kitzmann, D., et al. 2019, Astronomy and
+Brogi, M., de Kok, R. J., Albrecht, S., et al. 2016, The Astrophysical Journal,         Astrophysics, 627, A165
+   817, 106                                                                          Iro, N., Bézard, B., & Guillot, T. 2005, Astronomy and Astrophysics, 436, 719
+Brogi, M. & Line, M. R. 2019, The Astronomical Journal, 157, 114                     Kausch, W., Noll, S., Smette, A., et al. 2015, Astronomy and Astrophysics, 576,
+Brown, D. J. A., Triaud, A. H. M. J., Doyle, A. P., et al. 2017, MNRAS, 464, 810        A78
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014, Astronomy and Astro-          Kozai, Y. 1962, The Astronomical Journal, 67, 591
+   physics, 564, A125                                                                Kreidberg, L. 2015, Publications of the Astronomical Society of the Pacific, 127,
+Burrows, A., Marley, M. S., & Sharp, C. M. 2000, ApJ, 531, 438                          1161
+Casasayas-Barris, N., Pallé, E., Yan, F., et al. 2019, Astronomy and Astrophysics,   Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014, Nature, 505, 69
+   628, A9                                                                           Kurucz, R. L. 1993, Kurucz CD-ROM, Cambridge, MA: Smithsonian Astro-
+Casasayas-Barris, N., Pallé, E., Yan, F., et al. 2020, Astronomy and Astrophysics,      physical Observatory, |c1993, December 4, 1993
+   635, A206                                                                         Lam, K. W. F., Faedi, F., Brown, D. J. A., et al. 2017, Astronomy and Astro-
+Cegla, H. M., Lovis, C., Bourrier, V., et al. 2016, Astronomy and Astrophysics,         physics, 599, A3
+   588, A127                                                                         Lavie, B., Mendonça, J. M., Mordasini, C., et al. 2017, The Astronomical Jour-
+Chen, G., Pallé, E., Welbanks, L., et al. 2018, Astronomy and Astrophysics, 616,        nal, 154, 91
+   A145                                                                              Lecavelier Des Etangs, A. 2007, Astronomy and Astrophysics, 461, 1185
+Cosentino, R., Lovis, C., Pepe, F., et al. 2012, 8446, 84461V, conference Name:      Lopez, E. D. & Fortney, J. J. 2016, The Astrophysical Journal, 818, 4
+   Ground-based and Airborne Instrumentation for Astronomy IV                        Louden, T. & Wheatley, P. J. 2015, The Astrophysical Journal Letters, 814, L24
+Cretignier, M., Francfort, J., Dumusque, X., Allart, R., & Pepe, F. 2020, Astron-    MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020, The Astrophysical Journal,
+   omy and Astrophysics, 640, A42                                                       893, L43
+da Silva, L., Girardi, L., Pasquini, L., et al. 2006, Astronomy and Astrophysics,    Mayor, M., Pepe, F., Queloz, D., et al. 2003, The Messenger, 114, 20
+   458, 609                                                                          McCullough, P. R., Crouzet, N., Deming, D., & Madhusudhan, N. 2014, The
+Dalgarno, A. & Williams, D. A. 1962, ApJ, 136, 690                                      Astrophysical Journal, 791, 55
+
+                                                                                                                                   Article number, page 15 of 19
+                                                     A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+McLaughlin, D. B. 1924, The Astrophysical Journal, 60                                 Science Park 904 1098 XH Amsterdam, The Netherlands
+Palle, E., Chen, G., Prieto-Arranz, J., et al. 2017, Astronomy and Astrophysics,      3
+                                                                                          INAF-Osservatorio Astrofisico di Arcetri Largo Enrico Fermi 5
+   602, L15                                                                           I-50125 Firenze, Italy
+Pepe, F., Cristiani, S., Rebolo, R., et al. 2020, Accepted in A&A, arXiv e-prints,    4
+                                                                                        Instituto de Astrofísica e Ciências do Espaço, Universidade do Porto,
+   2010, arXiv:2010.00316
+                                                                                      CAUP, Rua das Estrelas, PT4150-762 Porto, Portugal
+Pepe, F., Mayor, M., Galland, F., et al. 2002, Astronomy and Astrophysics, 388,       5
+   632                                                                                  Instituto de Astrofísica de Canarias, Vía Láctea s/n, 38205 La Laguna,
+Peretti, S., Ségransan, D., Lavie, B., et al. 2019, Astronomy and Astrophysics,       Tenerife, Spain
+                                                                                      6
+   631, A107                                                                            Departamento de Astrofísica, Universidad de La Laguna, Spain
+                                                                                      7
+Pino, L., Désert, J.-M., Brogi, M., et al. 2020, The Astrophysical Journal Letters,       Centro de Astrobiología (CSIC-INTA), ESAC, Camino bajo del
+   894, L27                                                                           castillo s/n, 28692 Villanueva de la Cañada, Madrid, Spain
+Pino, L., Ehrenreich, D., Allart, R., et al. 2018a, Astronomy and Astrophysics,       8
+                                                                                         INAF – Osservatorio Astronomico di Trieste, via Tiepolo 11, 34143
+   619, A3                                                                            Trieste, Italy
+Pino, L., Ehrenreich, D., Wyttenbach, A., et al. 2018b, Astronomy and Astro-          9
+                                                                                         Institute for Fundamental Physics of the Universe, IFPU, Via Beirut
+   physics, 612, A53
+Pollacco, D. L., Skillen, I., Collier Cameron, A., et al. 2006, Publications of the   2, 34151 Grignano, Trieste, Italy
+                                                                                      10
+   Astronomical Society of the Pacific, 118, 1407                                          Consejo Superior de Investigaciones Científicas, E-28006 Madrid,
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al. 2018, Monthly Notices of      Spain
+                                                                                      11
+   the Royal Astronomical Society, 480, 2597                                               Departamento de Física e Astronomia, Faculdade de Ciências,
+Queloz, D., Mayor, M., Weber, L., et al. 2000, Astronomy and Astrophysics,            Universidade do Porto, Rua do Campo Alegre 687, PT4169-007 Porto,
+   354, 99                                                                            Portugal
+Richard, C., Gordon, I. E., Rothman, L. S., et al. 2012, Journal of Quantitative      12
+                                                                                           INAF – Osservatorio Astronomico di Brera, Via E. Bianchi 46,
+   Spectroscopy and Radiative Transfer, 113, 1276                                     23807 Merate (LC), Italy
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2014, 9143, 914320, conference     13
+   Name: Space Telescopes and Instrumentation 2014: Optical, Infrared, and
+                                                                                          INAF - Osservatorio Astronomico di Palermo , Piazza del Parlamento
+   Millimeter Wave Place: eprint: arXiv:1406.0151                                     1 , 90134 Palermo.
+                                                                                      14
+Rossiter, R. A. 1924, The Astrophysical Journal, 60                                        INAF – Osservatorio Astrofisico di Torino, Via Osservatorio 20,
+Rothman, L. S., Gordon, I. E., Babikov, Y., et al. 2013, Journal of Quantitative      I-10025 Pino Torinese, Italy
+                                                                                      15
+   Spectroscopy and Radiative Transfer, 130, 4                                             Universitat Bern, Physikalisches Institut, Siedlerstrasse 5, 3012
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010, Journal of Quantitative    Bern, Switzerland
+   Spectroscopy and Radiative Transfer, 111, 2139                                     16
+                                                                                          Faculdade de Ciênçias da Universidade de Lisboa (Departamento de
+Sánchez-López, A., Alonso-Floriano, F. J., López-Puertas, M., et al. 2019, A&A,       Física), Edificio C8, 1749-016 Lisboa, Portugal
+   630, A53                                                                           17
+                                                                                           Instituto de Astrofísica e Ciênçias do Espaço, Universidade de
+Santos, N. C., Sousa, S. G., Mortier, A., et al. 2013, Astronomy and Astro-
+   physics, 556, A150                                                                 Lisboa, Edificio C8, 1749-016 Lisboa, Portugal
+                                                                                      18
+Seidel, J. V., Ehrenreich, D., Pino, L., et al. 2020a, Astronomy and Astrophysics,          European Southern Observatory, Karl-Schwarzschild-Strasse 2,
+   633, A86                                                                           85748 Garching b. Munchen, Germany
+                                                                                      19
+Seidel, J. V., Ehrenreich, D., Wyttenbach, A., et al. 2019, Astronomy and Astro-           ESO, European Southern Observatory, Alonso de Cordova 3107,
+   physics, 623, A166                                                                 Vitacura, Santiago
+Seidel, J. V., Lendl, M., Bourrier, V., et al. 2020b, Accepted in A&A, arXiv e-       20
+                                                                                          Institute for Fundamental Physics of the Universe, IFPU, Via Beirut
+   prints, 2009, arXiv:2009.13386                                                     2, 34151 Grignano, Trieste, Italy
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature, 529, 59                21
+                                                                                          Fundación G. Galilei - INAF (TNG), Rambla J. A. Fernández Pérez
+Skaf, N., Bieger, M. F., Edwards, B., et al. 2020, The Astronomical Journal, 160,
+   109
+                                                                                      7, E-38712 Breña Baja (La Palma), Spain
+                                                                                      22
+Skilling, J. 2006, 872, 321, conference Name: Bayesian Inference and Maximum              Centro de Astrofísica da Universidade do Porto, Rua das Estrelas,
+   Entropy Methods In Science and Engineering                                         4150-762 Porto, Portugal
+Smette, A., Sana, H., Noll, S., et al. 2015, Astronomy and Astrophysics, 576,
+   A77
+Sneden, C. A. 1973, PhD thesis, journal Abbreviation: Ph.D. Thesis Publication
+   Title: Ph.D. Thesis
+Snellen, I. A. G., de Kok, R. J., de Mooij, E. J. W., & Albrecht, S. 2010, Nature,
+   465, 1049
+Sousa, S. G. 2014, Determination of Atmospheric Parameters of B-, A-, F- and
+   G-Type Stars. Series: GeoPlanet: Earth and Planetary Sciences, ISBN: 978-
+   3-319-06955-5. Springer International Publishing (Cham), Edited by Ewa
+   Niemczura, Barry Smalley and Wojtek Pych, pp. 297-310, 297
+Sousa, S. G., Santos, N. C., Adibekyan, V., Delgado-Mena, E., & Israelian, G.
+   2015, Astronomy and Astrophysics, 577, A67
+Sousa, S. G., Santos, N. C., Israelian, G., Mayor, M., & Monteiro, M. J. P. F. G.
+   2007, Astronomy and Astrophysics, 469, 783
+Sousa, S. G., Santos, N. C., Mayor, M., et al. 2008, Astronomy and Astrophysics,
+   487, 373
+Spake, J. J., Sing, D. K., Wakeford, H. R., et al. 2020, Monthly Notices of the
+   Royal Astronomical Society
+Winn, J. N., Fabrycky, D., Albrecht, S., & Johnson, J. A. 2010, The Astrophysical
+   Journal Letters, 718, L145
+Wyttenbach, A., Ehrenreich, D., Lovis, C., Udry, S., & Pepe, F. 2015, Astronomy
+   and Astrophysics, 577, A62
+Xu, X., Cisewski-Kehe, J., Davis, A. B., Fischer, D. A., & Brewer, J. M. 2019,
+   The Astronomical Journal, 157, 243
+Žák, J., Kabáth, P., Boffin, H. M. J., Ivanov, V. D., & Skarka, M. 2019, The
+   Astronomical Journal, 158, 120
+
+
+1
+  Observatoire astronomique de l’Université de Genève, Université de
+Genève, 51 chemin des Maillettes, CH-1290 Versoix, Switzerland
+* e-mail: romain.allart@unige.ch
+2
+  Anton Pannekoek Institute for Astronomy, University of Amsterdam
+
+Article number, page 16 of 19
+                                    R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+Appendix A: Binary masks or template matching for                     the S/R, it is thus necessary to optimize the number of lines in
+            CCFs                                                      the mask, but this number cannot be known a priori. While the
+                                                                      template-matching needs several parameters, the here-proposed
+In this Appendix, we describe the main difference between a           technique relies only on two parameters (temperature and num-
+CCF obtained through cross-correlation with a model or with a         ber of lines) that can be explored relatively quickly. Moreover,
+binary mask for atmospheric characterization. Both methods rely       the produced average line can be expressed on its basic proper-
+on different assumptions that are discussed below, except that        ties.
+they both need a line-list. The line-list selection is discussed in
+Appendix B. Nonetheless, the main idea is similar and consists
+of co-adding hundreds of lines to create an average line. Molecu-     Appendix A.3: Complementary between both methods
+lar lines in a planetary spectrum have different depths, and when     Nevertheless, the two methods are not opposite and are, in fact,
+hundreds of them are combined, the weakest lines will decrease        complementary. This can be seen as a two-steps approach. First,
+the SNR. Therefore, it is important to give proper weight to each     the binary mask method is applied, as it is faster, to retrieve
+line to maximize the SNR.                                             the basic properties of the average line and give a first con-
+                                                                      straint on the temperature range. Then, the template matching
+Appendix A.1: Template matching                                       method comes in a second step to retrieve in greater detail the
+                                                                      atmospheric properties (e.g., temperature-pressure profile, abun-
+The template matching is the most commonly used technique to          dances, cloud deck). We also note that in Pino et al. (2020), the
+detect molecular species in exoplanet atmospheres (e.g. Snellen       authors proposed a binary masks bayesian framework, bench-
+et al. 2010; Birkby et al. 2013; Brogi et al. 2016). It consists      marked it with template matching bayesian framework (Brogi &
+in building an atmospheric model that depends on the line posi-       Line 2019) and retrieved detailed information on the atmosphere
+tions, line cross-sections, temperature, mean-molecular weight,       of KELT-9b.
+molecule abundance, cloud deck, and haze scattering. The model
+produced has thus a proper weight of the intrinsic depth of the
+lines at each pixel. However, this technique requires that we have    Appendix B: Line-list comparison for water in the
+prior knowledge of the atmospheric properties or that we guess                    visible
+them well. Hence, a grid of models is required, which is com-
+putationally heavy. Recently, Brogi & Line (2019); Gibson et al.      Various molecular line-lists (e.g., HITEMP, ExoMol, ...) can re-
+(2020) have proposed and tested bayesian frameworks to find the       produce broad-band detection like the 1.3 microns water band.
+best model maximizing the S/N. These frameworks are able to           However, when going toward higher resolutions where indi-
+retrieve abundances, reconstruct the temperature-pressure profile     vidual lines are resolved (R ∼100000), the line positions and
+and can be used on low- and high-resolution datasets simultane-       cross-sections are less reliable7 . (Gandhi et al. 2020) studied
+ously. Finally, this method does not allow to easily retrieve basic   the impact of different line-lists in the infrared. The authors
+properties (it requires the new bayesian framework) of the av-        showed that water line-lists mostly diverged for temperature
+erage line such as its amplitude, its FWHM, or the continuum          above 1200 K and for low opacity lines. On the contrary, the
+dispersion that can be useful to compare to other results directly.   strongest water lines are in agreement between line-lists in term
+                                                                      of position and intensity. Here, we focus on the search for wa-
+                                                                      ter vapor in the visible range (7000 to 7500 Å) and we compare
+Appendix A.2: Binary masks                                            three existing line-lists: ExoMol BT2 (Barber et al. 2006), Exo-
+This method for atmospheric studies has barely been used so           mol Pokazatel (Polyansky et al. 2018) and HITEMP2010 (Roth-
+far (Allart et al. 2017; Pino et al. 2018a, 2020). It consists of     man et al. 2010). We applied the same technique as described
+building a binary mask (with an aperture width of one pixel)          in Sect 5.4 for each line-list. Fig. B.1 shows for each line-list,
+and summing the transmitted flux at each wavelength. The mask         the CCFs for a temperature of 1400 K, and 1600 lines. It clearly
+apertures are centered on the theoretical line positions that de-     reveals that the three line-lists present the same broad patterns,
+pend only on the temperature and that are associated with a given     but none of them shows a water signature. There are two possi-
+weight. Accordingly, this technique relies on three parameters:       ble explanations for this: either the water signal is muted by the
+line positions, temperature, and weights, and is not defined over     cloud-deck, as we proposed, or all line-lists are equally bad in
+the full spectral range. The major and more problematic ques-         the visible and thus prevent the search for water vapor.
+tions linked to this method is how the weights have to be set.
+At the difference with stellar masks used to extract radial ve-
+locities, it is not possible to measure the line contrasts for a      Appendix C: Injection model and constraints from
+given planet and apply it to all exoplanets. The weights of ex-                  binary masks
+oplanet masks encompass all the other parameters described in         In this Appendix, we injected the cloud-free model described in
+appendix A.1. Hoeijmakers et al. (2019) used a mixed approach         Sect 7.1 to see if our reduction steps described in Sect 5 could
+between template matching and binary mask, which consists in          modify or erase a planetary signature. Our second goal is to ap-
+using designed templates, for a given planet, to set the weights.     ply our CCF binary mask framework to the ESPRESSO data
+Here, we fixed the weight to one for each line to minimize model      when a planetary signature is present. To do so, we injected the
+assumptions and follow Occam’s razor principle. Now the diffi-        cloud-free model on each in-transit spectrum before applying the
+culty lies on how many lines have to be included in the mask          telluric correction. We then reran the Molecfit correction and
+starting from the strongest to maximize the S/N. On the one           the RASSINE normalization before extracting the transmission
+hand, including only a handful of lines implies that the CCF sig-     spectrum and deriving the CCFs.
+nal is high, as well as the noise. On the other hand, including
+all the lines minimizes the noise but at the expense of removing      7
+                                                                         There is a strong effort put into this such as the ExoMol and HITEMP
+the signal due to the thousands of weakest lines. To maximize         projects
+
+                                                                                                               Article number, page 17 of 19
+                                            A&A proofs: manuscript no. WASP-127_ESPRESSO
+
+                                                                           duction steps, including telluric correction, normalization, wig-
+                   100                                                     gles removal, interpolation due to Doppler-shifts, do not modify
+Absorption [ppm]
+                                                                           or erase a planetary signature.
+                    50                                                     As a general comment, the decision to look at the CCFs at Teq
+     Excess
+
+
+                                                                           and not at the HST/WFC3 retrieval temperature used to compute
+                     0                                                     the model can be explained in two points. Firstly, we want to fol-
+                    50                                                     low a model-independent approach as much as possible, which
+                                                                           favors choosing the equilibrium temperature and not the one
+                   100                                                     from a retrieval. Secondly, MacDonald et al. (2020) discusses
+                                                                           in great detail why HST/WFC3 retrievals applied to the water
+                   150                                                     band at 1.3 microns found temperatures lower than the equilib-
+                         20      10     0        10        20              rium temperatures. The explanation is based on the lack of so-
+                              Velocity [km s 1]                            phistication of those models that are generally 1-D and do not
+                                                                           allow different compositions between terminators, thus leading
+                   100                                                     to erroneous abundance, temperature, and temperature gradient.
+Absorption [ppm]
+
+
+
+
+                    50                                                               3000                                     15.0                              3000
+                                                                                                                                                                                                         600.0
+     Excess
+
+
+
+
+                     0
+
+
+
+
+                                                                                                                                 Gaussian detection level (sigma)
+                                                                                     2500                                     12.5                              2500
+
+
+
+
+                                                                                                                                                                                                                        Gaussian amplitude (ppm)
+                                                                                                                                                                                                         400.0
+                    50                                                                                                        10.0
+
+
+                                                                       Temperature (K)
+
+
+
+
+                                                                                                                                        Temperature (K)
+                                                                                     2000                                                                       2000
+                                                                                                                              7.5                                                                        200.0
+                   100                                                               1500
+                                                                                                                              5.0
+                                                                                                                                                                1500
+
+
+                   150                                                               1000                                     2.5                               1000                                     0.0
+
+                         20      10     0        10        20                            500                                  0.0                                   500
+                              Velocity [km s 1]                                                500 1000 1500 2000 2500 3000
+                                                                                                                              -2.5
+                                                                                                                                                                          500 1000 1500 2000 2500 3000
+                                                                                                                                                                                                         -200.0
+
+                                                                                                      # Lines                                                                    # Lines
+                   100
+Absorption [ppm]
+
+
+
+
+                                                                                     3000                                                                       3000                                     2.0
+
+                    50                                                               2500                                     5.0                               2500                                     1.0
+
+
+
+
+                                                                                                                                                                                                           Gaussian centroid (km/s)
+                                                                                                                               Gaussian FWHM (km/s)
+     Excess
+
+
+
+
+                     0                                                                                                        4.5                                                                        0.0
+                                                                       Temperature (K)
+
+
+
+
+                                                                                                                                 Temperature (K)
+                                                                                     2000                                                                       2000
+                                                                                                                                                                                                         -1.0
+                    50                                                               1500                                     4.0                               1500
+                                                                                                                                                                                                         -2.0
+                   100                                                               1000                                     3.5                               1000
+                                                                                                                                                                                                         -3.0
+
+                   150                                                                   500                                  3.0                                   500
+                                                                                                                                                                                                         -4.0
+                         20      10     0        10        20                                  500 1000 1500 2000 2500 3000                                               500 1000 1500 2000 2500 3000
+                              Velocity [km s 1]                                                       # Lines                                                                    # Lines
+
+                                                                           Fig. C.1: Temperature vs. number lines map representing the
+ Fig. B.1: CCFs for the ExoMol BT2 (top panel), the ExoMol                 Gaussian fit outputs for each CCF set, from top to bottom: the
+ Pokazatel (middle panel) and the HITEMP2010 (bottom panel)                detection level, the amplitude, the FWHM and the centroid po-
+ with a water binary mask at 1400 K and 1600 lines.                        sition. The detection map shows clearly that the binary mask
+                                                                           approach can constrain the temperature of the atmosphere and
+                                                                           the number of lines (i.e., the weights) required. The amplitude
+                                                                           map behaves as expected with the higher signal when fewer lines
+ Fig. C.1 presents the temperature vs. number lines map described          are considered, but they are the strongest. Conclusions from the
+ in Sect. 5.4 and reports the best value of each parameters of the         Gaussian FWHM and centroid are more difficult to draw, but at
+ Gaussian fit applied to each CCF. First, the detection map (top           least where the detection level is highest, the FWHM and the
+ row) shows clearly that the injected water vapor signature is de-         centroids vary smoothly as a function of temperature and num-
+ tected and that the binary mask procedure allows to constrain             ber of lines. This can be used to give more confidence in the
+ the water vapor temperature and additionally, the weights (ex-            detection.
+ pressed in the number of strongest lines) of the lines. Second,
+ while the Gaussian amplitude varies as expected (strongest am-
+ plitudes when fewer lines are included in the mask), it does not
+ provide a strong constraint on the signal apart from an indicative
+ mean amplitude of the water lines. Finally, the Gaussian FWHM
+ and centroid are used to verify that the detection is not obtained
+ for low or high-frequency noise at a velocity far from 0 km·s−1 .         Appendix D: Radial velocities
+ Fig. C.2 shows the observed CCF that maximizes the detection
+ for the equilibrium temperature, and the model CCF using the              In this appendix, we show the radial velocities of WASP-
+ same mask. One can see that the injected signal is well detected,         127b phase-folded around mid-transit to illustrate the classical
+ and it is also recovered in the 1-σ uncertainty. Therefore, our re-       Rossiter-Mclaughlin effect.
+ Article number, page 18 of 19
+                                                    R. Allart, L. Pino, C. Lovis et al.: WASP-127b seen by ESPRESSO
+
+
+                             300                                                       of the preliminary mode of spectra time-series normalization of
+                                                                                       RASSINE rather that the complete version since this latter could
+                             250                                                       absorb true planetary signatures in the Savitchy-Golay filtering.
+                                                                                       This was discussed by the authors in the Fig. 4 of their paper.
+                             200
+   Excess Absorption [ppm]
+
+
+                                                                                                            3.0
+                                                                                                            2.5
+                             150
+
+
+
+
+                                                                                    Excess absorption [%]
+                                                                                                            2.0
+                                                                                                            1.5
+                             100                                                                            1.0
+                                                                                                            0.5
+                               50                                                                           0.0
+                                                                                                            0.5
+                               0                                                                            1.0
+                                                                                                            1.5
+                               50                                                                            6000   6050   6100   6150   6200
+                                                                                                                                    Wavelength [Å]
+                                                                                                                                                  6250   6300    6350   6400
+
+
+                             100                                                       Fig. E.1: Transmission spectrum with (blue) or without (orange)
+                                                                                       the RASSINE normalization for the 2019-02-24 transit.
+                             150
+                                      40      20     0        20       40
+                                            Velocity [km s 1]
+      Fig. C.2: Measured CCF with the injected model with the water
+      vapor mask at 1400 K and 1600 lines in blue. The same mask is
+      used to compute the modeled CCF shown in orange. This mask
+      is used as it maximizes the detection level with the temperature
+      fixed to Teq .
+
+                        12.5
+                        10.0
+Radial velocity [m/s]
+
+
+
+
+                         7.5
+                         5.0
+                         2.5
+                         0.0
+                         2.5
+                         5.0
+                         7.5
+                                0.04 0.03 0.02 0.01 0.00 0.01 0.02 0.03 0.04
+                                                   Phase
+      Fig. D.1: Radial velocities of WASP-127b for both transits (re-
+      spectively blue and orange for the 2019-02-24 and 2019-03-17)
+      phased-folded. The radial velocities have been corrected from
+      the v syst and the keplerian model. We can clearly see the RM ef-
+      fect expected for a retrograde orbit with negative velocities dur-
+      ing the first part of the transit followed by positive radial veloc-
+      ities. The vertical dashed line is the mid-transit while the dense
+      vertical dotted lines correspond to t1 and t4 and the vertical dot-
+      ted lines are t2 and t3 . The horizontal dashed line corresponds to
+      null velocity.
+
+
+      Appendix E: Impact of the normalization
+      In this appendix, we show the impact of the RASSINE (Cretig-
+      nier et al. 2020) normalization on the transmission spectrum.
+      The wiggles are well suppressed by the RASSINE normaliza-
+      tion but few residuals are still present. This is due to the choice
+                                                                                                                                                Article number, page 19 of 19
+

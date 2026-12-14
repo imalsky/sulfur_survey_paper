@@ -1,0 +1,324 @@
+diff --git a/docs/method.md b/docs/method.md
+index 705e46e..079937d 100644
+--- a/docs/method.md
++++ b/docs/method.md
+@@ -51,9 +51,15 @@ species (He; H2O; CO and CH4; N2; H2S), and repeat. The residual is about $10^{-
+ 
+ ### Fixed-O C/O guess
+ 
+-A warm guess scales every C-bearing species by $e^c$ and the O-only carriers by
+-$b_z = 1 + (1 - e^c) O^C_z / O^O_z$, keeping each layer's O total. $b_z > 0$ only while
+-$c < \ln(1 + \min_z O^O_z / O^C_z)$, which `co_bz_bound` and `co_bz_margin` report.
++A warm guess scales every carbon carrier that holds no sulfur by $e^c$ and the O-only carriers by one factor for the
++column, $b = 1 + (1 - e^c) O^C / O^O$, with $O^C$ and $O^O$ the oxygen in each group summed over layers without a
++thickness weight, the convention of the repair's totals. This keeps the column's O total; $b > 0$ only while
++$c < \ln(1 + O^O / O^C)$, which `co_bz_bound` and `co_bz_margin` report. One factor per layer would go negative in
++upper layers that photolysis leaves short of O-only carriers, where the column could compensate. Sulfur-bearing
++carbon carriers (CS2, OCS) do not move with $c$, so the carbon knob never moves sulfur. A higher S/O adds each
++layer's sulfur increment as H2S, so no carbon or oxygen moves with sulfur; a lower one scales every sulfur carrier
++down. The repair then fixes each element on its group, sulfur on H2S and CS2 (on cold columns CS2 can hold most of
++the sulfur).
+ 
+ ### Kzz
+ 
+diff --git a/notes.md b/notes.md
+index 8d6bb20..959b3c2 100644
+--- a/notes.md
++++ b/notes.md
+@@ -8,7 +8,11 @@ Tags: [M] measured, [E] estimated, [I] inferred.
+ 
+ ## Current state
+ 
+-- Version 0.36.0 (on `main`, not released): 0.35.0 plus the aerosol continuum, a condensate's Mie extinction from a
++- Version 0.37.0 (on `main`, not released): 0.36.0 plus the corrected composition shift: one C/O compensation factor
++  for the column, a carbon knob that leaves sulfur carriers alone, a sulfur increase added as H2S, and sulfur repaired
++  on H2S and CS2 ("Cold start, abundance map, carbon repair"). Warm and stage-2 starts change; cold starts change only
++  through the sulfur repair group.
++  0.36.0: 0.35.0 plus the aerosol continuum, a condensate's Mie extinction from a
+   table built offline, with the profile keys `aerosol` and `aerosol_ln_sigma` and the `aerosol` argument of the two
+   transmission functions ("Aerosol"), and the H- bound-free continuum, the `hminus` argument of the same functions
+   ("H- continuum"). Nothing else moves: a profile without the keys, and a call without `hminus`, give the 0.35.0
+@@ -626,6 +630,13 @@ Tags: [M] measured, [E] estimated, [I] inferred.
+   build.
+ - `co_bz_margin(y)` is the fixed-O seed map's positivity margin; the planner gates its AD
+   dlnCO on it.
++- The corrected composition shift (0.37.0, the maintainer decided): one C/O compensation factor for the column instead
++  of one per layer, carbon carriers holding sulfur left out of the carbon knob, a sulfur increase added as H2S, and
++  sulfur repaired on (H2S, CS2). Over 2000 retrieval draws per column on four survey planets the stage-2 start failures
++  fall from 5.5% to 2.8% at C/O <= 0.70 and from 3.0% to 0.02% at lnZ <= 3.4; on paired draws certification is 80.6%
++  against 79.0% before, the certified columns agree within 5.5e-3 dex and step counts are unchanged [M,
++  vulcan-retrieval `scratch/co_fix/`]. The per-layer factor failed in top layers that photolysis leaves short of
++  O-only carriers; the sulfur step failed where CS2 carried the sulfur and scaling it moved carbon.
+ - `s_o`, ln of the S/O multiple, is an optional entry of the positional layout
+   (`CHEM_EXTRAS`; `build_chem_model(chem_extras=...)`, `params_from_vector(extras=...)`):
+   sulfur's target ratio scales by e^(lnZ + s_o) while O and N keep e^lnZ, the warm guess
+diff --git a/src/vulcan_forward/_elemental.py b/src/vulcan_forward/_elemental.py
+index 0014241..086288d 100644
+--- a/src/vulcan_forward/_elemental.py
++++ b/src/vulcan_forward/_elemental.py
+@@ -71,7 +71,8 @@ def bz_margin(y: ArrayLike, n_o: ArrayLike, carbon_mask: ArrayLike, o_only_mask:
+     """Return the positivity margin of the fixed-O C/O map on a column.
+ 
+     The map scales every C-bearing species by e^c and compensates the oxygen they carry by scaling the O-only carriers
+-    by b_z = 1 + (1 - e^c) OC_z / OO_z, so b_z > 0 iff c < ln(1 + OO_z/OC_z).
++    by b = 1 + (1 - e^c) OC / OO, with OC and OO layer sums with no dz weight (the convention of the repair's column
++    totals), so b > 0 iff c < ln(1 + OO/OC).
+ 
+     Parameters
+     ----------
+@@ -87,15 +88,15 @@ def bz_margin(y: ArrayLike, n_o: ArrayLike, carbon_mask: ArrayLike, o_only_mask:
+     Returns
+     -------
+     float
+-        ln(1 + min_z OO_z/OC_z): 0 where a layer has no O-only carriers, NaN where a layer has no oxygen in either
+-        group, so gate with ``not margin > x``.
++        ln(1 + OO/OC): 0 where the column has no O-only carriers, NaN where it has no oxygen in either group, so gate
++        with ``not margin > x``.
+     """
+     y = np.asarray(y, dtype=np.float64)
+     n_o = np.asarray(n_o, dtype=np.float64)
+-    oc_z = (y * (n_o * np.asarray(carbon_mask, dtype=np.float64))[None, :]).sum(axis=1)
+-    oo_z = (y * (n_o * np.asarray(o_only_mask, dtype=np.float64))[None, :]).sum(axis=1)
++    oc = (y * (n_o * np.asarray(carbon_mask, dtype=np.float64))[None, :]).sum()
++    oo = (y * (n_o * np.asarray(o_only_mask, dtype=np.float64))[None, :]).sum()
+     with np.errstate(divide="ignore", invalid="ignore"):
+-        return float(np.log(1.0 + np.min(oo_z / oc_z)))
++        return float(np.log(1.0 + oo / oc))
+ 
+ 
+ def _build_elemental(compo: np.ndarray, sidx: dict[str, int], y0_np: np.ndarray, ni: int) -> SimpleNamespace:
+@@ -107,13 +108,21 @@ def _build_elemental(compo: np.ndarray, sidx: dict[str, int], y0_np: np.ndarray,
+     metal_cols = [constants.ATOM_COLS[a] for a in ("O", "C", "N", "S")]
+     # Not an exact elemental direction (bound H scales along, 0.6% per e-fold of Z at 10x solar): the repair removes it.
+     metal_mask = jnp.asarray((compo[:, metal_cols].sum(axis=1) > 0).astype(np.float64))
+-    carbon_mask = jnp.asarray((compo[:, constants.ATOM_COLS["C"]] > 0).astype(np.float64))
+     sulfur_mask = jnp.asarray((compo[:, constants.ATOM_COLS["S"]] > 0).astype(np.float64))
+-    # The two masks partition all O between what C-carriers hold and what is free to compensate.
++    # The O-only carriers compensate the oxygen held by the carbon carriers the C/O knob moves.
+     nO_per_species = jnp.asarray(np.asarray(compo[:, constants.ATOM_COLS["O"]], dtype=np.float64))
+     o_only_mask = jnp.asarray(
+         ((compo[:, constants.ATOM_COLS["O"]] > 0) & (compo[:, constants.ATOM_COLS["C"]] == 0)).astype(np.float64)
+     )
++    # The carbon knob moves the C carriers that hold no S, so it never moves sulfur (CS2 can hold most of it).
++    c_no_s_mask = jnp.asarray(
++        ((compo[:, constants.ATOM_COLS["C"]] > 0) & (compo[:, constants.ATOM_COLS["S"]] == 0)).astype(np.float64)
++    )
++    n_s_per_species = jnp.asarray(np.asarray(compo[:, constants.ATOM_COLS["S"]], dtype=np.float64))
++    has_sulfur = bool(compo[:, constants.ATOM_COLS["S"]].sum() > 0)
++    if has_sulfur and "H2S" not in sidx:
++        raise ValueError("the network carries sulfur but no H2S, which takes a sulfur increase: use a network with H2S")
++    h2s_unit = jnp.zeros(ni, dtype=jnp.float64).at[sidx["H2S"]].set(1.0) if has_sulfur else None
+     present = [(e, sps) for e, sps in constants.ELEMENTAL_REPAIR if compo[:, constants.ATOM_COLS[e]].sum() > 0]
+     unrepaired = [e for e, sps in present if not any(sp in sidx for sp in sps)]
+     if unrepaired:
+@@ -159,8 +168,8 @@ def _build_elemental(compo: np.ndarray, sidx: dict[str, int], y0_np: np.ndarray,
+     )
+ 
+     def co_bz_margin(y: ArrayLike) -> float:
+-        """Return ``bz_margin`` on the column ``y``."""
+-        return bz_margin(y, nO_per_species, carbon_mask, o_only_mask)
++        """Return ``bz_margin`` on the column ``y``, over the C carriers the carbon knob moves."""
++        return bz_margin(y, nO_per_species, c_no_s_mask, o_only_mask)
+ 
+     rep_cols_j = jnp.asarray(rep_cols)
+     rep_group_j = jnp.asarray(rep_group)
+@@ -207,18 +216,25 @@ def _build_elemental(compo: np.ndarray, sidx: dict[str, int], y0_np: np.ndarray,
+     ) -> Array:
+         """Return the mask-scaled guess from a converged column, applying only the composition increments.
+ 
+-        A large perturbation is reached by small steps from a nearby converged state. The sulfur increment scales the
+-        S-bearing species and the projection repairs the oxygen they carry.
++        A large perturbation is reached by small steps from a nearby converged state. A lower S/O scales the S-bearing
++        species; a higher one adds each layer's sulfur increment as H2S, so no carbon moves with the sulfur. The
++        projection repairs the oxygen and hydrogen they carry.
+         """
+         c_o_inc = c_o - c_o_ref
+-        base = warm_y * jnp.exp((s_o - s_o_ref) * sulfur_mask)[None, :]
+-        # Layer by layer at fixed O: b_z (see bz_margin) keeps each layer's O total invariant, smooth in c_o.
+-        OC_z = (base * (nO_per_species * carbon_mask)[None, :]).sum(axis=1)
+-        OO_z = (base * (nO_per_species * o_only_mask)[None, :]).sum(axis=1)
+-        b_z = 1.0 + (1.0 - jnp.exp(c_o_inc)) * OC_z / OO_z  # (nz,)
+-        cofac = jnp.where(carbon_mask[None, :] > 0, jnp.exp(c_o_inc), 1.0)  # (1, ni)
+-        cofac = jnp.where(o_only_mask[None, :] > 0, b_z[:, None], cofac)  # (nz, ni)
+-        return base * jnp.exp((lnZ - lnZ_ref) * metal_mask)[None, :] * cofac
++        s_o_inc = s_o - s_o_ref
++        base = warm_y * jnp.exp(jnp.minimum(s_o_inc, 0.0) * sulfur_mask)[None, :]
++        # One b for the column (see bz_margin) keeps the column O total, which is what the repair enforces. A per-layer
++        # b goes negative in top layers that hold almost no O-only carriers, though the column could compensate.
++        o_in_c = (base * (nO_per_species * c_no_s_mask)[None, :]).sum()
++        o_free = (base * (nO_per_species * o_only_mask)[None, :]).sum()
++        b = 1.0 + (1.0 - jnp.exp(c_o_inc)) * o_in_c / o_free
++        cofac = jnp.where(c_no_s_mask[None, :] > 0, jnp.exp(c_o_inc), 1.0)  # (1, ni)
++        cofac = jnp.where(o_only_mask[None, :] > 0, b, cofac)  # (1, ni)
++        y = base * cofac
++        if h2s_unit is not None:
++            s_layer = (y * n_s_per_species[None, :]).sum(axis=1)
++            y = y + (s_layer * jnp.expm1(jnp.maximum(s_o_inc, 0.0)))[:, None] * h2s_unit[None, :]
++        return y * jnp.exp((lnZ - lnZ_ref) * metal_mask)[None, :]
+ 
+     return SimpleNamespace(
+         targets=_targets,
+diff --git a/src/vulcan_forward/_version.py b/src/vulcan_forward/_version.py
+index d9f2629..2d93b0c 100644
+--- a/src/vulcan_forward/_version.py
++++ b/src/vulcan_forward/_version.py
+@@ -1 +1 @@
+-__version__ = "0.36.0"
++__version__ = "0.37.0"
+diff --git a/src/vulcan_forward/constants.py b/src/vulcan_forward/constants.py
+index 8a1db6a..47a0add 100644
+--- a/src/vulcan_forward/constants.py
++++ b/src/vulcan_forward/constants.py
+@@ -189,8 +189,9 @@ HITRAN_BANDS_PER_CHUNK = 64
+ 
+ # Element -> adjuster species, scaled by one common factor per element: its dominant carriers in H2-dominated gas, so
+ # the linear repair stays small and well-conditioned. Carbon needs CO and CH4 together: below 900 K CH4 holds the carbon
+-# and CO only 1e-3 of it, so a CO-only repair of a 1% carbon error drives CO negative. H is the reference element.
+-ELEMENTAL_REPAIR = (("He", ("He",)), ("O", ("H2O",)), ("C", ("CO", "CH4")), ("N", ("N2",)), ("S", ("H2S",)))
++# and CO only 1e-3 of it, so a CO-only repair of a 1% carbon error drives CO negative. Sulfur likewise needs H2S and
++# CS2: on cold columns CS2 can hold most of the sulfur and H2S almost none. H is the reference element.
++ELEMENTAL_REPAIR = (("He", ("He",)), ("O", ("H2O",)), ("C", ("CO", "CH4")), ("N", ("N2",)), ("S", ("H2S", "CS2")))
+ # Renormalize-and-repair passes: one takes a warm guess's 1e-1 residual to 1e-10, two reach machine precision.
+ ELEMENTAL_REPAIR_ITERS = 3
+ 
+diff --git a/tests/test_co_margin.py b/tests/test_co_margin.py
+index 6b3fbfa..caccd0a 100644
+--- a/tests/test_co_margin.py
++++ b/tests/test_co_margin.py
+@@ -1,9 +1,9 @@
+ """The fixed-O C/O seed map's positivity margin, and the ChemParams layout.
+ 
+-One invariant: the margin is the worst layer's ln(1 + O_only/O_in_C), exactly 0 once some layer holds no O-only
+-carrier, NaN (refused by ``not m > x``) once a layer holds no oxygen at all. The engine evaluates it on the build column
+-(``co_bz_bound``) and on the converged column a tangent starts from (``co_bz_margin``); both route through this
+-function.
++One invariant: the margin is the column's ln(1 + O_only/O_in_C) over unweighted layer sums, exactly 0 once the column
++holds no O-only carrier, NaN (refused by ``not m > x``) once it holds no oxygen at all. The engine evaluates it on the
++build column (``co_bz_bound``) and on the converged column a tangent starts from (``co_bz_margin``); both route through
++this function, over the carbon carriers that hold no sulfur (the ones the carbon knob moves).
+ 
+ The ChemParams tests sit here because this module imports vulcan_chem before anything imports exojax, as the
+ import-order guard requires.
+@@ -22,15 +22,15 @@ C_MASK = np.array([0.0, 1.0, 1.0, 0.0])
+ OO_MASK = np.array([1.0, 0.0, 0.0, 0.0])
+ 
+ 
+-def test_margin_is_the_worst_layer_and_vanishes_without_o_only_carriers():
+-    # layer 0: O_only/O_C = 3/1; layer 1: 1/4 -> the min sets the margin
++def test_margin_is_the_column_s_and_vanishes_without_o_only_carriers():
++    # O_only/O_C over the column = (3 + 1)/(1 + 4), though layer 1 alone has 1/4
+     y = np.array([[3.0, 1.0, 5.0, 100.0], [1.0, 4.0, 5.0, 100.0]])
+-    assert bz_margin(y, N_O, C_MASK, OO_MASK) == np.log(1.0 + 0.25)
+-    # a layer with every O atom in CO: no compensation possible, margin 0
+-    y[1, 0] = 0.0
++    assert bz_margin(y, N_O, C_MASK, OO_MASK) == np.log(1.0 + 4.0 / 5.0)
++    # a column with every O atom in CO: no compensation possible, margin 0
++    y[:, 0] = 0.0
+     assert bz_margin(y, N_O, C_MASK, OO_MASK) == 0.0
+-    # a layer with no oxygen at all is NaN, and the gate form refuses it
+-    y[1, 1] = 0.0
++    # a column with no oxygen at all is NaN, and the gate form refuses it
++    y[:, 1] = 0.0
+     m = bz_margin(y, N_O, C_MASK, OO_MASK)
+     assert np.isnan(m)
+     assert not m > 0.1
+diff --git a/tests/test_converged_y_batch.py b/tests/test_converged_y_batch.py
+index 6fe4c96..0c3d18a 100644
+--- a/tests/test_converged_y_batch.py
++++ b/tests/test_converged_y_batch.py
+@@ -20,7 +20,7 @@ import pytest
+ if importlib.util.find_spec("vulcan3") is None:
+     pytest.skip("vulcan3 not installed (light-CI environment)", allow_module_level=True)
+ 
+-from vulcan_forward import vulcan_chem
++from vulcan_forward import constants, vulcan_chem
+ 
+ import jax
+ import jax.numpy as jnp
+@@ -128,40 +128,29 @@ def test_per_lane_references_match_the_scalar_calls(runs):
+     """``lnZ_ref`` and ``c_o_ref`` as (N,) arrays give every lane the composition its own column was converged at.
+ 
+     A warm-starting consumer needs this, since each row starts from its own anchor. Reference: the same warm
+-    continuation as a batch of one with the scalar reference. The bound is the convergence scale (a traced reference is
+-    not the folded constant of the scalar call), with the certificate lane for lane; the measured difference is 0, since
+-    subtracting a reference that rides the carry is the same arithmetic as subtracting the constant.
++    continuation as a batch of one with the scalar reference. The starts must be bitwise equal (a reference that rides
++    the carry is the same arithmetic as the constant) and the certificates must agree lane for lane. The final columns
++    are not compared: from bitwise-equal starts, a batch of one and a batch of two certify states that differ by up to
++    16% in CO2 at this test's loose ``yconv_cri`` (a convergence-scale effect of the batch width, not of the
++    references), so that comparison cannot see a reference bug.
+     """
+     chem, y_conv, _cd_b, _y_v, _cd_v, _y_pair = runs
++    setup = chem.converged_y.__self__.setup
+     th0 = jnp.asarray(THETAS)
+     th1 = jnp.asarray(THETAS + np.array([0.05, 0.02, 0.1, 5.0])[None, :])
+     yw = jnp.asarray(y_conv)
+-    # distinct per-lane references: each column's own (lnZ, c_o)
+-    y_a, cd_a = chem.converged_y_batch(th1, warm_y=yw, lnZ_ref=th0[:, 0], c_o_ref=th0[:, 1], return_conv_diag=True)
+-    y_a = np.asarray(y_a)
+     assert len({float(x) for x in np.asarray(THETAS)[:, 0]}) > 1  # not vacuous
++    # distinct per-lane references: each column's own (lnZ, c_o)
++    start_a = jax.vmap(setup.seeded_prep)(th1, yw, th0[:, 0], th0[:, 1])[0].y
++    _, cd_a = chem.converged_y_batch(th1, warm_y=yw, lnZ_ref=th0[:, 0], c_o_ref=th0[:, 1], return_conv_diag=True)
+     for k in range(THETAS.shape[0]):
+-        y_s, cd_s = chem.converged_y_batch(
+-            th1[k : k + 1],
+-            warm_y=yw[k : k + 1],
+-            lnZ_ref=float(THETAS[k, 0]),
+-            c_o_ref=float(THETAS[k, 1]),
+-            return_conv_diag=True,
+-        )
+-        y_s = np.asarray(y_s)[0]
+-        mix = y_s / y_s.sum(axis=1, keepdims=True)
+-        obs = mix > MIX_FLOOR
+-        rel = np.abs(y_a[k] - y_s) / np.maximum(np.abs(y_s), 1e-300)
+-        print(
+-            f"[refs lane {k}] array-vs-scalar reference over {int(obs.sum())} "
+-            f"cells: max rel {rel[obs].max():.3e} median "
+-            f"{np.median(rel[obs]):.3e}; accept_count "
+-            f"{int(np.asarray(cd_a.accept_count)[k])} vs "
+-            f"{int(np.asarray(cd_s.accept_count)[0])}",
+-            flush=True,
++        ref = (float(THETAS[k, 0]), float(THETAS[k, 1]))
++        start_s = setup.seeded_prep(th1[k], yw[k], *ref)[0].y
++        assert np.array_equal(np.asarray(start_a[k]), np.asarray(start_s)), k
++        _, cd_s = chem.converged_y_batch(
++            th1[k : k + 1], warm_y=yw[k : k + 1], lnZ_ref=ref[0], c_o_ref=ref[1], return_conv_diag=True
+         )
+         assert bool(np.asarray(cd_a.conv_normal)[k]) == bool(np.asarray(cd_s.conv_normal)[0])
+-        assert rel[obs].max() < REL_MAX
+ 
+ 
+ def test_inputs_that_would_be_ignored_are_refused(runs):
+@@ -299,6 +288,31 @@ def test_a_start_column_that_is_not_physical_is_refused(runs):
+     assert np.all(np.isnan(np.asarray(y)))
+ 
+ 
++def test_the_composition_shift_compensates_c_o_over_the_column_and_moves_no_carbon_with_sulfur(runs):
++    """The C/O step keeps the column's oxygen with one factor on the O-only carriers, so it stays physical up to the
++    column's margin even where single layers hold too few O-only carriers; a sulfur increase adds H2S, so no carbon
++    moves with it.
++    """
++    chem, y_b = runs[0], runs[1]
++    elem = chem.converged_y.__self__.setup.elem
++    lnZ, c_o, s_o = THETAS[1][0], THETAS[1][1], 0.0
++    y = np.array(y_b[1])
++    compo = np.asarray(chem.compo_array)
++    n_o, n_c, n_s = (compo[:, constants.ATOM_COLS[e]] for e in ("O", "C", "S"))
++    c_mask, oo_mask = (n_c > 0) & (n_s == 0), (n_o > 0) & (n_c == 0)
++    y[-1, oo_mask] *= 0.02  # a top layer short of O-only carriers, as photolysis leaves it
++    layer_margin = min(vulcan_chem.bz_margin(y[z : z + 1], n_o, c_mask, oo_mask) for z in range(y.shape[0]))
++    col_margin = chem.co_bz_margin(y)
++    assert layer_margin < col_margin - 0.1  # a per-layer factor would turn the worst layer negative below
++    step = layer_margin + 0.5 * (col_margin - layer_margin)
++    g = np.asarray(elem.guess(lnZ, c_o + step, s_o, jnp.asarray(y), lnZ, c_o, s_o))
++    assert g.min() >= 0.0
++    np.testing.assert_allclose((g @ n_o).sum(), (y @ n_o).sum(), rtol=1e-12)  # the column total, unweighted
++    g = np.asarray(elem.guess(lnZ, c_o, s_o + np.log(3.0), jnp.asarray(y), lnZ, c_o, s_o))
++    np.testing.assert_allclose(g @ n_c, y @ n_c, rtol=1e-12)
++    np.testing.assert_allclose(g @ n_s, 3.0 * (y @ n_s), rtol=1e-12)
++
++
+ def test_the_start_check_without_a_solve_is_the_solves_own(runs):
+     """``warm_start_ok`` says, with no solve, which warm starts the solve refuses: a negative density, and a C/O above
+     what the column's oxygen can compensate.

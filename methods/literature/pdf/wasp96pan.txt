@@ -1,0 +1,3785 @@
+Draft version August 21, 2026
+Typeset using LATEX twocolumn style in AASTeX631
+
+A Comprehensive Analysis of the Panchromatic Transmission Spectrum of the Hot-Saturn WASP-96
+b: Nondetection of Haze, Possible Sodium Limb Asymmetry, Stellar Characterization, and Formation
+History
+
+arXiv:2511.16771v2 [astro-ph.EP] 20 Aug 2026
+
+Le-Chris Wang ,1, 2 Zafar Rustamkulov ,3 David K. Sing ,2, 3 Joshua Lothringer
+Patrick McCreery ,2 Daniel Thorngren ,2 and Munazza K. Alam 4
+
+,2, 4
+
+1 Department of Astrophysical Sciences, Princeton University, 4 Ivy Lane, Princeton, NJ 08544, USA
+2 William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles St, Baltimore, MD 21218, USA
+3 Department of Earth and Planetary Science, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD 21218, USA
+4 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+
+(Received May 4, 2025; Revised Oct 2, 2025)
+
+Submitted to AAS Journals
+ABSTRACT
+We conduct a reanalysis of the JWST NIRISS/SOSS observation of the hot-Saturn WASP-96 b.
+Initial analysis of this data revealed an enhanced Rayleigh scattering slope at the blue end of the
+transmission spectrum, suggesting the presence of hazes at high altitudes. In this work, we report non-detection of this slope, confirming an atmosphere clear of high-altitude aerosols consistent
+with the pre-JWST results. Also contrary to the initial result, our results indicate the presence
+of gray cloud deck, although at relatively low altitudes/high pressures. We further combined the
+NIRISS/SOSS spectrum with VLT, HST, and Spitzer to produce a transmission spectrum from 0.35
+µm to 5 µm. We constrain the mass fraction of multiple chemical species, including: H2 O = −2.62+0.43
+−0.42 ,
++0.90
+K = −5.76+1.05
+−1.13 , and Na = −3.40−0.92 . C/O ratio and metallicity are tentatively constrained at sub+0.46
+stellar values (C/Oplanet = 0.57+0.07
+−0.12 and [Fe/H]planet = 0.01−0.52 compared to C/Ostar = 0.92 ± 0.25
+and [Fe/H]star = 0.24 ± 0.05). Inputing these composition constraints to interior structure models, we
+constrain a core mass of 43+8
+−15 M⊕ . This, in addition to our inferred super-stellar refractory-to-oxygen
+ratio (∆ log10 (R/O) = 1.48+0.57
+−0.62 ) and substellar C/O ratio, suggests that the core of WASP-96 b likely
+formed outside of water iceline, underwent disk-driven migration, and accreted its atmosphere inside
+the carbon soot line. We find evidence of atmospheric leading-trailing terminator asymmetries in the
+broadened sodium absorption feature with a transit time offset of 50 seconds, while the water features
+appear symmetric. CH4 , CO, and CO2 remain unconstrained due to spectral coverage limits. Upcoming JWST NIRSpec/G395H observations (ID 4082, PI: M. Radica) will be crucial for constraining
+these carbon-bearing species.
+
+Keywords: Astrochemistry (75) — Exoplanet astronomy (486) — Exoplanet atmospheres (487) — Exoplanets (498) — Planet Formation (1241) — Planetary Interior (1248) — Protoplanetary
+Disk (1300) — Stellar Abundances (1577) — Stellar Ages (1581) — Bayesian statistics
+(1900) — Exoplanet atmospheric composition (2021) — Transmission spectroscopy (2133)
+— James Webb Space Telescope (2291) — Exoplanet atmospheric dynamics (2307)
+1. INTRODUCTION
+
+lechris.wang@princeton.edu
+
+The combination of ground-based and space-based
+observations has contributed significantly to the study
+of exoplanet atmospheres. State-of-the-art space-based
+telescopes, such as the Hubble Space Telescope (HST)
+and the now-decommissioned Spitzer, have detected a
+
+ii
+
+Wang et al.
+
+rich diversity of molecular and atomic species through
+high-precision photometry and spectroscopy (e.g. Charbonneau et al. 2002; Sing et al. 2015, 2016; Garhart et al.
+2020; Nikolov et al. 2022; Boucher et al. 2023). HST
+spans a broad wavelength range from the ultraviolet to
+the near-infrared, with instruments such as Cosmic Origins Spectrograph (COS) (0.08 − 0.32 µm) and Space
+Telescope Imaging Spectrograph (STIS) (0.12−1.03 µm)
+enabling access to far-UV features like Lyman-alpha
+(e.g. Ehrenreich et al. 2008; Bourrier et al. 2018) and
+refractory metal lines (e.g. Lothringer et al. 2020;
+Gressier et al. 2023; Lothringer et al. 2025), and Wide
+Field Camera 3 (WFC3) providing low-resolution optical to near-infrared spectroscopy between 0.2 and 1.7
+µm. Spitzer, during its cryogenic phase, provided both
+photometry and spectroscopy across 3–40 µm, including
+low-resolution spectra for a small number of exoplanets
+(Grillmair et al. 2007; Swain et al. 2008). Following its
+coolant loss in 2009, Spitzer operated in its “warm” mission phase using the 3.6 and 4.5 µm channels, which still
+contributed significantly to exoplanet phase curves and
+transit observations until its decommissioning in 2020.
+In the meantime, ground-based telescopes have provided
+complementary data that advance our understanding of
+exoplanet atmospheres (e.g. Barman et al. 2015; Nikolov
+et al. 2018a; Ehrenreich et al. 2020; McGruder et al.
+2022; Petit dit de la Roche et al. 2024), offering key
+observational advantages such as high-resolution spectroscopy and cost-effectiveness.
+JWST is revolutionizing the field of exoplanet atmospheres by extending the spectral window to the infrared
+(0.6 µm to 14 µm) at moderate resolution (R ∼ 50-2600,
+compared to R ∼ 20-100 for HST). In its three years of
+operations, JWST has identified new molecular features
+that have never been constrained before, such as SO2 ,
+CO2 , and CH4 (e.g. JWST Transiting Exoplanet Community Early Release Science Team et al. 2023; Ahrer
+et al. 2023; Rustamkulov et al. 2023; Alderson et al.
+2023; Feinstein et al. 2023; Sing et al. 2024; Benneke
+et al. 2024; Schmidt et al. 2025; Kirk et al. 2025). The
+Near Infrared Imager and Slitless Spectrograph Single
+Object Slitless Spectroscopy (NIRISS/SOSS) mode (Albert et al. 2023) is one of the workhorse modes on JWST
+for transmission spectroscopy. Covering 0.6 µm to 2.85
+µm at moderate resolution (R ∼ 700), NIRISS/SOSS is
+able to constrain multiple water bands (e.g. Fu et al.
+2022; Piaulet-Ghorayeb et al. 2024; Louie et al. 2025),
+methane (e.g. Schmidt et al. 2025), and tentatively CO
+and CO2 (e.g. Feinstein et al. 2023; Taylor et al. 2023).
+By extending wavelength coverage to the optical, SOSS
+also covers alkali metals such as K (e.g. Feinstein et al.
+2023; Taylor et al. 2023; Fournier-Tondreau et al. 2025)
+
+and Li and is able to reveal the presence of clouds and
+hazes (e.g. Fu et al. 2022; Coulombe et al. 2025). However, since the wavelength coverage of all JWST instruments stops at 0.6 µm, JWST is only able to detect
+the red wing of the Na feature. Thus, combining JWST
+with other instruments that probe bluer wavelengths,
+such as the Very Large Telescope (VLT), is necessary to
+detect Na confidently (e.g. Feinstein et al. 2023; Fisher
+et al. 2024). Historically, the combination of HST transmission spectra with Spitzer Infrared Array Photometry
+(IRAC) has played a key role in constraining the carbonto-oxygen (C/O) ratio in exoplanet atmospheres (e.g.
+Spake et al. 2021; Nikolov et al. 2022), as the Spitzer
+points at the 3.6 and 4.5 µm channels overlap strongly
+with the most prominent absorption regions of CO, CO2 ,
+and CH4 . Therefore, in cases where only NIRISS/SOSS
+data (0.6–2.8 µm) are available, combining the SOSS
+spectrum with archival Spitzer photometric data could
+similarly improve constraints on the C/O ratio, particularly by providing sensitivity to CO and CO2 features
+that fall outside the NIRISS bandpass.
+In this paper, we present a re-analysis of the
+NIRISS/SOSS transit spectrum of WASP-96 b. WASP96 b (Hellier et al. 2014a) is a hot-Saturn with a mass of
+0.48 ± 0.03 MJ and a radius of 1.20 ± 0.06 RJ orbiting
+around a G-type star in 3.42 days. The low density and
+relatively high equilibrium (1285 ± 40 K, Hellier et al.
+2014b) temperature of WASP-96 b make it an excellent
+candidate for transmission spectroscopy. Early observations with FOcal Reducer/low dispersion Spectrograph
+2 (FORS2) on VLT revealed a clear pressure-broadened
+sodium feature, suggesting WASP-96 b is mostly free
+of clouds and hazes (Nikolov et al. 2018a). The measured sodium abundance is consistent with the stellar
+value. Later, Yip et al. (2021) and Nikolov et al. (2022)
+independently analyzed the transmission spectrum of
+WASP-96 b with HST/WFC3 and Spitzer/IRAC. These
+authors found solar-to-super-solar sodium and oxygen
+abundance, suggesting the bulk metallicity of WASP-96
+b is consistent with the mass-metallicity trend in the
+solar system (Thorngren et al. 2016). Nikolov et al.
+(2022) further found a sub-solar C/O assuming chemical equilibrium. Moreover, McGruder et al. (2022) independently confirmed the pressure-broadened sodium
+feature and the solar-to-super-solar sodium and water
+abundance using Magellan/IMACS.
+As a part of the JWST Early Release Observations
+(ERO) program (Pontoppidan et al. 2022), WASP-96
+b was observed by the JWST NIRISS/SOSS mode, extending the wavelenth coverage from HST’s 1.7 µm to
+2.8µm. Radica et al. (2023) and Taylor et al. (2023)
+presented the first analysis of the JWST NIRISS/SOSS
+
+Comprehensive Analysis of WASP-96
+data. These authors constrained potassium, solar-tosuper-solar metallicity, and a solar C/O in WASP-96
+b’s atmosphere. However, contrary to pre-JWST results, these authors found an enhanced blueward slope in
+the SOSS spectrum. Taylor et al. (2023) attributed the
+slope to the enhanced Rayleigh scattering and concluded
+that small, inhomogeneous aerosols could be present at
+high altitudes, while Radica et al. (2023) suggested that
+the slope could also be caused by the red end of the
+sodium wing.
+Given the abundance of high-quality pre-JWST observations, combining legacy datasets with new JWST
+spectra is particularly attractive for analyzing WASP96 b’s atmosphere. The comprehensive optical-to-nearinfrared coverage enabled by VLT, HST, and Spitzer
+provides constraints on alkali metals, water, and C/O
+ratio. The addition of JWST/NIRISS SOSS data probes
+the infrared region with higher precision and resolution. In this work, we reanalyze the NIRISS/SOSS data
+of WASP-96 b and combine the resulting transmission
+spectrum with VLT, HST, and Spitzer data. The Magellan/IMACS data is not included in the transmission
+spectrum analysis because it overlaps the VLT wavelengths (0.48 - 0.83 µm for Magellan and 0.36 - 0.82 µm
+for VLT), and the reduced spectrum from McGruder
+et al. (2022) is consistent with that from VLT. We analyze the consistency between NIRISS/SOSS data and
+previous legacy datasets and comprehensively analyze
+the atmospheric properties of WASP-96 b from the resulting panchromatic transmission spectrum from 0.35 5 µm. We describe the observations and data reduction
+in Section 2. We describe the processes to fit the light
+curves in Section 3. We present the transmission spectrum and describe the atmospheric analysis methods in
+Section 4. We show and analyze the results in Section
+5. We present a refined host star characterization analysis in Section 6. Finally, we discuss and summarize our
+findings in Section 7 and 8.
+2. OBSERVATIONS AND DATA REDUCTIONS
+
+2.1. Observations
+2.1.1. JWST NIRISS SOSS
+An observation of WASP-96 b with NIRISS SOSS was
+made as a part of the JWST Early Release Observations
+(Pontoppidan et al. 2022). The 6.4-hour Time Series
+Observation (TSO) started on UTC June 21, 2022, and
+includes 280 NISRAPID integrations with 14 groups per
+integration. A standard GR700XD/CLEAR combination was used together with the SUBSTRIP256 subarray
+to capture diffraction of all three spectral orders (covering 0.6 − 2.8 µm). The observation also includes an
+optional second exposure with the GR700XD/F277W
+
+iii
+
+combination that only permits spectral trace with wavelengths higher than 2.6 µm. This second exposure included 11 integrations and lasted for about 0.25 hours.
+The specific observations analyzed can be accessed via
+doi: 10.17909/xpp6-xh70.
+2.1.2. VLT + HST WFC3 + Spitzer IRAC
+Transit observations of WASP-96 b with the 8.2-meter
+VLT/FORS spectrograph were obtained on UTC July
+29th and August 22nd, 2017 as a part of Large Program
+199.C-0467 (PI: Nikolov, Nikolov et al. 2018a). The observation uses the multi-object-spectroscopy mode with
+grisms 600B and 600RI on the first and second nights
+respectively, covering 0.36 − 0.82 µm.
+Two primary transit observations of WASP-96 b with
+WFC3 on the Hubble Space Telescope (HST) were made
+as a part of Program 15469 (PI: Nikolov, Nikolov
+et al. 2018b). The first observation occurred on UTC
+December 18th, 2018 with dispersive element G102
+(0.8 − 1.1 µm). The second observation occurred on
+UTC December 28th, 2018 with dispersive element G141
+(1.1 − 1.7 µm). Together, both observations cover the
+spectral range of 0.8 − 1.7 µm. The specific descriptions
+of the observation are detailed in Nikolov et al. (2022).
+Two primary transits of WASP-96 b with Spitzer
+Space Telescope Infrared Array Camera (IRAC) in the
+3.6 and 4.5 µm channels were observed separately during two transit events as part of Program 14255 (PI:
+Nikolov, Nikolov et al. 2019). The two transit observations started on UTC October 22nd, 2019, and October
+29th, 2019, respectively.
+The data for the transmission spectra from observations with the three observatories described above
+were obtained both through private communication with
+Nikolov and from Nikolov et al. (2018a) and Nikolov
+et al. (2022).
+2.2. NIRISS SOSS Data Reduction
+We use the Fast InfraRed Exoplanet Fitting for
+Lightcurves (FIREFLy) pipeline (Rustamkulov et al.
+2022, 2023) for our reduction. FIREFLy was originally developed and optimized for JWST NIRSpec
+PRISM/G395H observations, and we have updated it to
+be capable of reducing NIRISS SOSS data with almost
+identical workflow (Liu et al. 2025). We follow almost
+the same procedures described in Liu et al. (2025), which
+we describe briefly below.
+First, we perform detector-level corrections to the uncalibrated data, where we follow most of the calibration
+steps as the jwst pipeline (version 1.14.0) using default
+values. Most notably, superbias subtraction, group-level
+column-correlated 1/f noise subtraction with the temporal median method, and ramp fitting are performed.
+
+iv
+
+Wang et al.
+
+With the exception of group-level 1/f subtraction, all
+the steps follow from the STScI pipeline (Bushouse et al.
+2023). For the temporal median method, we take the
+median of 7 consecutive integrations for each group,
+treating this as a reference ”uncontaminated” image.
+Subtracting each group image from this median image isolates the column-correlated 1/f noise component,
+which is then removed from the original group data.
+We find group-level 1/f subtraction typically lowers the
+noise by ∼5%.
+We then proceed to stage 2 of FIREFLy, where we
+perform bad pixel cleaning, background removal, and
+1D extraction. The shape of the SOSS sky background
+is formed when zodiacal light illuminates the pick-off
+mirror (POM) and is then dispersed by the GR700XD
+grism. A sharp, step-like feature appears within this
+background at 2.1 µm, which is caused by the physical edge of the POM. To remove this background structure, we use the background model publicly available on
+jwst-docs1 . We mask out the spectral traces and order
+contaminants and fit the background model to the flux
+level at y ∈ [200, 250] on either side of the flux jump
+(x ≃ 700). After the background is removed, we fully
+destrip the 1/f noise at the integration level by using
+both a temporal median method and a PSF mask. The
+PSF mask is constructed by applying a 5th percentile
+flux threshold, carefully chosen so that both the stellar
+trace and the contamination from the field stars are included; then, column median values for pixels outside
+of the PSF are subtracted. The PSF mask method also
+helps remove any remaining background. We use crosscorrelation to measure the positional shift of the stellar
+trace and shift stabilize the images with flux-conserving
+cubic spline interpolations. We detect only minor, random shifts (on the order 0.1 mas) along both axes. The
+measured positional shifts along both axes are incorporated to the systematics model in the light curve fitting
+step (see section 3).
+Since SOSS is a slitless spectrograph, starlight in
+the background within the field of view will unavoidably be dispersed onto the detector. If the dispersed
+starlight overlaps with the spectral trace of the target,
+it will introduce contamination to the transmission spectrum. This is the case for the WASP-96 b observation.
+As shown in Figure 3 of Radica et al. (2023), a firstorder contaminant lying below the order 1 spectral trace
+for roughly x ∈ [0, 1000] crosses the order 1 spectral
+trace for x ≳ 1000. This will introduce a wavelengthdependent dilution to the transmission spectra, primar1 https://jwst-docs.stsci.edu/
+
+ily affecting pixels between 1.3 and 1.5 µm. Moreover,
+a zeroth-order contaminant centered at x ≈ 790 also
+overlaps with the order 1 spectral trace partially (corresponding to wavelengths at ∼ 2.04 µm), which will
+also introduce dilution in the transmission spectra at
+wavelengths corresponding to those affected pixels.
+In order to correct those contaminants, we primarily follow the post-processing steps described in Radica
+et al. (2023). We identify that the zeroth-order contaminant spans about 11 columns in the horizontal direction. To correct the zeroth-order contaminants, we stack
+10 columns on either side of the contaminated regions
+and linearly interpolate over the contaminated region to
+roughly estimate the counts if the region were uncontaminated. To correct the first-order contaminants, we subtract the target order 1 trace modeled by the ATOCA algorithm (embedded in the extract1d method in the STScI
+pipeline Bushouse et al. 2023), which allows the firstorder contaminant to be better revealed. We manually
+fit the first-order target centroid to the order 1 contaminant, which gives us the wavelength solution. We find
+offset values identical to those reported by Radica et al.
+(2023). Finally, we fit PHOENIX stellar models (Husser
+et al. 2013) corrected for the instrument throughput to
+the extracted order 1 contaminant spectrum, and find
+the model with parameters Tef f = 3900 K, log g = 4.5,
+and [Fe/H] = 0.5 a good fit (shown in Figure 1), consistent with the parameters of the potential contaminant
+star in the field and the result reported by Radica et al.
+(2023). We smooth the model PHOENIX spectrum and
+use it to approximate a model order 1 contaminant trace,
+which is then subtracted.
+Finally, we use the box extraction to extract spectrophotometry for order 1 and order 2 spectral traces
+respectively, with the width of the extraction boxes optimized to minimize the scatter of off-transit data points.
+The optimally determined box width for order 1 is ∼ 28
+pixels while that for order 2 is 25 pixels. We do not correct for the contamination from the order overlap at the
+left side of the detector, as it only introduces negligible
+contamination to the transmission spectrum (DarveauBernier et al. 2022; Radica et al. 2022). For order 2 spectral trace, we only extract wavelengths ∈ [0.6, 0.85] µm.
+The extraction box for both orders is shown in Figure
+2.
+3. LIGHT CURVE ANALYSIS
+
+We sum the flux in the extraction region in Figure 2
+to obtain the white light curve (Figure 3) for each order
+by inspection. We trim the data in both time and wavelength to exclude some bad data points. The first 2 integrations are excluded because of the non-linear baseline
+
+v
+
+Comprehensive Analysis of WASP-96
+
+35
+
+Phoenix model
+Order 1 contaminant
+
+30
+
+Scaled Flux
+
+25
+20
+15
+10
+5
+0
+
+1.0
+
+1.2
+
+1.4
+
+1.6
+1.8
+2.0
+Wavelength ( m)
+
+2.2
+
+2.4
+
+2.6
+
+Figure 1. Comparison between the extracted order 1 contaminant spectrum and the best fitting PHOENIX stellar model
+spectrum corrected for SOSS throughput. The PHOENIX stellar model has Tef f = 3900 K, log g = 4.5, and [Fe/H] = 0.5. The
+large spike at ∼ 1.5 µm is due to a zeroth order contaminant overlapping with the first order contaminant.
+
+Y-axis (pixels)
+
+aperture width order 1: 27.77 pixels
+aperture width order 2: 25.0 pixels
+extraction region
+
+200
+100
+0
+
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+
+1500
+
+1750
+
+2000
+
+Figure 2. Extraction of 1D spectrum for order 1 and order 2 spectral traces with simple box extraction. The box widths are
+optimized so that the scatter for the out-of-transit light curves is minimized.
+
+flux trend they show. For the first-order spectral trace,
+we exclude the first five and last five columns. We use
+the out-of-transit part of the light curve to determine the
+best systematics models for detrending by running linear
+regression with different systematics combinations. We
+select the best model based on the Bayesian Information Criterion (BIC) (Kass & Raftery 1995). For order
+1 white light curve, the best systematics returned is a
+first-order linear term in time, lin1 . For order 2, the
+best systematics is a combination of X-axis trace shift,
+xs, and lin1 .
+
+We fit the white light curve with batman (Kreidberg
+2015). We fix the orbital period p and eccentricity e to
+3.4252602 days and 0 following Hellier et al. (2014c). We
+set the scaled semi-major axis a/R∗ , impact parameter
+b, and the mid-transit time t0 as free parameters, and
+jointly fit them with the other parameters: base flux f0 ,
+scaled planetary radius (Rp /R∗ )2 , the best systematics
+models, and the quadratic limb darkening coefficients
+q1 and q2 following the parametrization from Kipping
+(2013):
+q1 = (u1 + u2 )2
+
+q2 =
+
+u1
+2(u1 + u2 )
+
+(1)
+
+vi
+
+Wang et al.
+
+The limb darkening coefficients are approximated using the 3D stellar model from Magic et al. (2015) before fitting. We perform the joint fit by first using
+the Levenberg-Marquart least-squares minimization algorithm for an initial fit, and the Markov Chain Monte
+Carlo (MCMC) with wide uninformative priors to fully
+explore the parameter space. Both algorithms are provided by the lmfit package (Newville et al. 2014). The
+fitted white light curves for both orders are shown in
+Figure 3. The best-fit parameters are summarized in
+Table 1. The values from our fit are statistically consistent with those reported by Radica et al. (2023) within
+1 σ. We also find the residuals trace pure photon noise
+as they are binned down, as shown in Figure 4.
+To extract the transmission spectrum, we bin the spectrophotometry in wavelength by 10 pixels and fit the
+light curve at each bin individually. We fix t0 , a/R∗ , and
+b to the fitted median values from the white light curve
+fit for each order separately. We find the model limb
+darkening coefficients theoretically derived from the 3D
+stellar model (Magic et al. 2015) trace the fitted limb
+darkening coefficients well, so we fix the limb darkening
+coefficients to the model values. We only set (Rp /R∗ )2 ,
+the systematics model (same as that from the white light
+curve fit for each order), and f0 as free parameters. We
+find least squares method suffice to fit the light curves
+at each wavelength bins, as the posterior distribution is
+well-approximated by a multivariate Gaussian.
+4. SPECTRAL ANALYSIS
+
+4.1. Observed Transmission Spectrum
+We combine the transmission spectrum extracted from
+SOSS with that produced from HST, VLT, and Sptizer (Nikolov et al. 2018a, 2022), as shown in Figure
+5. We find the transmission spectrum from SOSS traces
+well the spectrum from VLT and Hubble at overlapping
+wavelengths. The spectrum from SOSS provides much
+higher resolution and smaller error bars, which could
+better constrain the abundances of possible atmospheric
+species. We do not find any offsets fitted between the
+VLT/Hubble spectrum and the SOSS spectrum.
+A comparison between the spectrum extracted by
+FIREFLy and that published by Radica et al. (2023)
+with Supreme-SPOON2 is shown in Figure 6. The most
+prominent difference is that the spectrum from FIREFLy does not have a slope at the blue end. Radica
+et al. (2023) attributes the slope to either enhanced
+Rayleigh scattering or pressure-broadened wings from
+sodium. However, such a slope is not seen in the VLT
+2 Now exoTEDRF
+
+data from Nikolov et al. (2018a) nor the ACESS spectrum from McGruder et al. (2022), so it is not likely that
+the slope is from the sodium wing. We investigate the
+cause of such difference in Section 7.1.
+4.2. Limb Asymmetry
+Planetary atmospheres are not perfectly uniform. The
+circulation of heat from the irradiated dayside to the
+non-irradiated nightside can lead to differences in atmospheric properties – such as temperature, chemical
+abundances, and cloud coverage – between the morning
+and evening terminators of a transiting exoplanet. This
+phenomenon is referred to as limb asymmetry (Caldas
+et al. 2019; Ehrenreich et al. 2020; Espinoza et al. 2024).
+In hot, tidally locked planets, these asymmetries manifest because the leading limb (often the morning limb)
+and the trailing limb (evening limb) experience different
+thermal and dynamical conditions (e.g. wind, atmospheric circulations), leading to slight variations in their
+effective radii. This discrepancy distorts the transit light
+curve, causing an apparent shift in the planet’s time of
+conjunction (Dobbs-Dixon et al. 2012) and creating a degeneracy between true orbital timing and atmospheric
+asymmetries.
+Early detections of limb asymmetries use highresolution ground-based spectroscopy that isolates the
+morning and evening terminators by their Dopplershifted spectral features (e.g. Ehrenreich et al. 2020;
+Bourrier et al. 2020; Kesseli & Snellen 2021). JWST enables us to probe limb asymmetries directly by revealing
+the small timing variations at conjunctions (e.g. Rustamkulov et al. 2023). The morning and evening limb
+transmission spectra can be extracted from the transit
+depths extracted at ingress and egress (e.g. Espinoza
+et al. 2024; Murphy et al. 2024), informing us of the differences in cloudiness and molecular abundance between
+the two limbs.
+We investigate the presence of limb asymmetry in
+WASP-96 b by examining the presence of wavelength dependence on the mid-transit time. We fit t0 , (Rp /R∗ )2 ,
+and the systematics vectors at lower resolution (R= 25)
+compared to Figure 5 to reveal the possible t0 variations at higher signal-to-noise. We also extend the bluest
+wavelength of SOSS order 2 to 0.59 µm to get slightly
+more complete coverage of the sodium wing. The difference between fitted t0 and the mid-transit-time obtained
+for the white light curve is shown in Figure 7. We find
+a blueward slope that extends to ∼ 0.7 µm on the order of 50 seconds, showing agreement with the pressurebroadened sodium wing revealed by both the VLT data
+(Nikolov et al. 2018a) and NIRISS/SOSS data. This
+slope does not show correlations with our systematic
+
+vii
+
+Comprehensive Analysis of WASP-96
+1.0000
+0.9975
+
+Relative Flux
+
+0.9950
+0.9925
+0.9900
+0.9875
+0.9850
+0.9825
+
+NIRISS/SOSS Order 1 Data (0.85 - 2.85 m)
+Best-fit NIRISS/SOSS Order 1 Model, = 0.91
+NIRISS/SOSS Order 2 Data (0.60 - 0.85 m)
+Best-fit NIRISS/SOSS Order 2 Model, = 0.94
+0.70
+
+0.75
+
+0.80
+
+0.85
+
+0.90
+
+Residual (ppm)
+
+1000
+
++2.459751e6
+
+Order 1 157 ppm
+Order 2 278 ppm
+
+750
+500
+250
+0
+250
+500
+0.70
+
+0.75
+
+0.80
+
+Barycentric Julian Date (days)
+
+0.85
+
+0.90
+
++2.459751e6
+
+Figure 3. Best fitting white light curves with residuals. Top: the best-fit white light curves for SOSS order 1 and order 2
+overplotted with the data. The reduced chi-square for order 1 is 0.91 and that for order 2 is 0.94. Bottom: The residuals for
+the white light curve fits. The scatter for order 1 is 157 ppm, and that for order 2 is 278 ppm. The red and blue dashed lines
+show median scatter of order 1 and order 2 residuals, respectively.
+
+Residual Scatter (ppm)
+
+1000
+
+Order 2
+Order 1
+White Noise Order 1
+White Noise Order 2
+Red Noise Order 2
+Red Noise Order 1
+
+100
+
+10
+1
+
+10
+
+Bin Size
+
+100
+
+Figure 4. The relationship between bin size and residual scatter for white light curve of order 1 and the√white light curve of
+order 2. The blue and green dashed lines are the theoretical decrease for white noise (proportional to 1/ N ) for order 1 and
+order 2, respectively, and the horizontal dashed lines are estimates of the red noise. The maximum bin size is chosen such that
+there are at least 10 data points to measure the standard deviations reliably. The residuals generally trace the photon noise.
+The red noise level for order 2 is ∼ 0 and is therefore off the scale of this plot.
+
+viii
+
+Wang et al.
+Table 1. Best-fitting white light curve parameters
+Order
+1
+2
+
+t0 [BJD − 2459751]
+0.82468 ± 4 × 10−5
+0.82471 ± 7 × 10−5
+
+(Rp /R∗ )2
+0.0142 ± 2 × 10−4
+0.0141 ± 3 × 10−4
+
+b
+0.7265 ± 0.0047
+0.7186 ± 0.0108
+
+a/R∗
+8.994 ± 0.047
+8.961 ± 0.103
+
+q2
+0.27 ± 0.22
+0.25 ± 0.18
+
+NIRISS/SOSS (This Work)
+VLT (Nikolov et al. 2018)
+HST (Nikolov et al. 2022)
+Spitzer (Nikolov et al. 2022)
+
+16500
+16000
+
+Transit Depth [ppm]
+
+q1
+0.17 ± 0.04
+0.50 ± 0.13
+
+16500
+16000
+
+15500
+
+15500
+
+15000
+
+15000
+
+14500
+
+14500
+
+14000
+
+14000
+
+13500
+
+13500
+
+13000
+
+13000
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+Wavelength [Micron]
+
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+Figure 5. SOSS transmission spectrum extracted with FIREFLy combined with VLT (Nikolov et al. 2018a), Hubble (Nikolov
+et al. 2022), and Spitzer (Nikolov et al. 2022) spectrum. At overlapping wavelengths, the VLT and Hubble spectra are consistent
+with the SOSS spectrum.
+
+Residual [ppm]
+
+Transit Depth [ppm]
+
+16500
+
+NIRISS/SOSS Supreme-SPOON (Radica+ 2023)
+NIRISS/SOSS FIREFLy (This Work)
+
+16500
+
+16000
+
+16000
+
+15500
+
+15500
+
+15000
+
+15000
+
+14500
+
+14500
+
+14000
+
+14000
+
+13500
+
+13500
+
+13000
+
+13000
+
+2000 0.6
+1000
+0
+1000
+2000
+0.6
+
+Flat fit
+Power-law fit
+
+2
+0.7
+flat
+
+0.7
+
+2
+powerlaw = 6.4
+
+0.8 1.0
+
+1.5
+
+2.0
+
+2.5
+
+0.8 1.0
+
+1.5
+
+2.0
+
+2.5
+
+Wavelength [Micron]
+
+2000
+1000
+0
+1000
+2000
+
+Figure 6. Top: SOSS spectrum extracted with FIREFLy compared with that published by Radica et al. (2023) using SupremeSPOON. Bottom: the residual between the SOSS spectrum extracted with FIREFLy and that published by Radica et al. (2023)
+using Supreme-SPOON. The slope at the blue end of the spectrum extracted by Radica et al. (2023) is not evident in the
+spectrum extracted with FIREFLy. This is also shown by the slope of the residual at the blue end in the Bottom panel. We
+fit a power-law (blue in the bottom panel) to the residuals and compare it with a flat-line fit (yellow in the bottom panel) at
+wavelengths < 0.8 µm; the power-law residual shape demonstrates a better fit, with a ∆χ2 of 6.4.
+
+ix
+
+Comprehensive Analysis of WASP-96
+vectors, and visual inspections of the light curves reveal good fits with no significant outliers. This could
+imply sodium winds being dredged up in the morning
+side and condensed out in the night side (Seidel et al.
+2023). As a result, the higher sodium abundance in
+the evening terminator leads to a positive shift of the
+mid-transit time. We note that this finding is only tentative as we only have the spectral information for the
+red side of the sodium wing, and it is degenerate with
+cloud scattering without the addition of optical shortwavelength data. Follow-up high-resolution RV studies are needed to constrain the possible sodium limb
+asymmetry fully (Louden & Wheatley 2015; Nikolov &
+Sainsbury-Martinez 2015). Other parts of the t0 spectrum are generally flat with wavelength and do not correlate with spectral features. This implies that the abundance of other species that we extract from our transmission spectrum are largely unbiased to within our errors
+by the limb asymmetries. In the remainder of this paper, we analyze the transmission spectra obtained with
+fixed T0 shown in Figure 5, because the spectral features appear to be symmetric in both limbs, except for
+the sodium feature that is not fully constrained in the
+SOSS wavelength range.
+4.3. Atmospheric Retrieval
+
+We perform an atmospheric retrieval for WASP-96 b
+with petitRADTRANS (pRT, Mollière et al. (2019)).
+We perform two suites of independent retrievals: I. a
+retrieval with SOSS-only data and II. a retrieval combining SOSS, VLT, HST, and Spitzer. For each suite, we
+model the atmosphere hierarchically, starting from simple models to complex ones. In particular, six models
+are explored:
+
+The species are retrieved freely while the abundances
+are assumed to be constant vertically. We include the
+following species as sources of opacity as they are significant sources of opacity in this spectral region (Table
+2): H2 O, CH4 , CO2 , CO, H2 S, K, and Na. We retrieve
+the mass fraction of these species with log-uniform prior
+from 10−15 to 1. We consider H2 -H2 and H2 -He collisioninduced absorption as sources of gas continuum opacities in addition to H2 Rayleigh scattering. Common to
+all our retrievals, we fit the following parameters in addition to the mass fraction of the atmospheric species:
+planet radius (Rp ), atmospheric temperature (T ), and
+an offset of the SOSS spectrum with the combined VLT,
+HST, and Spitzer spectrum from Nikolov et al. (2022).
+The pRT package uses the correlated-k approach to
+compute opacities at different wavelengths. The lineby-line data used to create the k-tables are derived from
+the following sources: H2 O (Polyansky et al. 2018), CH4
+(Yurchenko et al. 2017; Hargreaves et al. 2020), CO
+(Rothman et al. 2010; Li et al. 2015), CO2 (Yurchenko
+et al. 2020), H2 S (Azzam et al. 2016), K (Mollière et al.
+2019), and Na (Allard et al. 2019). We use pRT to
+create forward models for the planet’s atmosphere, and
+the nested sampling algorithm (Skilling 2004) through
+PyMultiNest (Feroz et al. 2009; Buchner et al. 2014) to
+estimate the model evidence and the parameter posterior distributions in the Bayesian framework. The retrievals are done with 2000 live points.
+We model the cloud and haze following the same prescription as Lecavelier Des Etangs et al. (2008). We
+include a power-law slope and enhanced Rayleigh scattering as a proxy for high-altitude hazes, and an opaque
+cloud deck at pressures P ≥ Pcloud . The opacity is parameterized by
+
+κ=
+1. isothermal and cloud-free model;
+2. isothermal model with a gray cloud deck;
+3. isothermal model with the inclusion of free scattering parameters caused by clouds and hazes;
+4. isothermal model with inhomogeneous clouds and
+hazes;
+5. model following the Guillot temperature profile
+(Guillot 2010) with the inclusion of cloud and
+hazes. We fix the internal temperature to 400 K
+following Thorngren et al. (2019).
+6. same model as 5 but with inhomogeneous clouds
+
+
+f · κ ( λ ) γ ,
+
+(P < Pcloud )
+
+∞,
+
+(P ≥ Pcloud )
+
+0 λ0
+
+(2)
+
+where λ0 is the reference wavelength (0.35 µm here), κ0
+is H2 -Rayleigh scattering cross section at λ0 (1.59×10−3
+cm2 /g), γ is the power-law scattering slope, and f is the
+Rayleigh scattering enhancement factor. We follow the
+prescription from Line & Parmentier (2016) to model
+inhomogeneous/patchy clouds: the atmosphere is computed with a linear combination of a cloudy atmosphere
+and a clear atmosphere, with the former being weighted
+by the cloud fraction θ and the latter being weighted by
+1 − θ. In sum, a list of priors used for all six models is
+shown in Table 2.
+We perform an additional retrieval that assumes
+chemical equilibrium to obtain the carbon-to-oxygen ratio (C/O) and atmospheric metallicity of WASP-96 b.
+
+x
+
+Wang et al.
+
+100
+80
+
+T0( ) - T0 (seconds)
+
+60
+40
+20
+0
+20
+40
+60
+0.5
+
+1.0
+
+1.5
+
+Wavelengths ( m)
+
+2.0
+
+2.5
+
+Figure 7. Wavelength dependence of the variation of mid-transit-time T0 (λ) compared to the value fitted for the white light
+curve at R= 25. The slope of T0 at the blue end coincides with the sodium wing in the transmission spectrum, suggesting
+possible day-side and night-side asymmetries in sodium abundance. Other parts of the T0 spectrum are flat with wavelength
+and do not correlate with spectral features, implying that our extracted abundances are largely unbiased.
+
+The setup follows the model 2 preferred by the free retrieval (the rightmost column of Table 2). We allow
+Rp , equilibrium temperature, metallicity ([Fe/H]), C/O,
+cloud-top pressure Pcloud , and Pquench (i.e. the pressure
+below which the abundances of atmospheric species are
+taken to be constant) to vary, and included the same set
+of atmospheric species as the free retrieval.
+5. RETRIEVAL RESULTS
+
+We select the best atmospheric models among the six
+listed in Section 4.3 for the two suites of retrievals by
+comparing the Bayesian evidence for each model. This
+comparison is interpreted on the frequentist “sigma”
+scale following Thorngren et al. (2025). Specifically, assuming Gaussian errors, the BIC is computed as
+BIC = χ2 + k ln N
+
+(3)
+
+where χ2 is the best-fit chi-squared, k is the number
+of free parameters, and N is the number of data points.
+The difference ∆BIC between models quantifies the significance of the removed species. Specifically,
+∆BIC = BICi − BICfull ,
+
+(4)
+
+where BICfull is the BIC for the full free chemistry
+model and BICi is the BIC for the model without the
+species i. Therefore, a larger and more positive ∆BIC
+implies stronger evidence for the presence of the species.
+
+∆BIC is translated to a detection significance σ via
+
+
+
+1
+p
+p = exp − ∆BIC , σ = Φ−1 1 −
+(5)
+2
+2
+where Φ−1 is the standard normal quantile function.
+We find that for both retrieval suites, the isothermal
+model with only a global low-altitude gray cloud deck
+is favored compared to more complex models by more
+than ∼ 3σ (Table 2). Moreover, the fitted parameters
+for these more complex models tend to match the values
+expected for an isothermal, haze-free atmosphere and
+are well constrained, indicating that the models naturally converge to the simpler physical assumptions. We
+therefore adopt this best model to infer the detection
+significance of different species in the WASP-96 b’s atmosphere. The inference process involves running the
+retrieval with the best model without a specific species,
+and then comparing the Bayesian Information Criterion
+(BIC) of this model to that of a reference model that
+includes all species.
+In the following sections, we present the retrieved atmospheric parameters for the two suites of independent
+retrievals based on SOSS-only data and combined SOSS,
+VLT, HST, and Spitzer data respectively.
+5.1. SOSS-only Retrieval
+For the free retrieval using only SOSS data, we present
+the median transmission spectrum at 10-pixel resolution
+
+xi
+
+Comprehensive Analysis of WASP-96
+
+Table 2. Priors of Parameters for Our suites of Hierarchical Free and Equilibrium Chemistry Retrievals along with the Bayesian Information
+Criterion (BIC) obtained for each model. A more negative BIC implies a more preferred model.
+Parameters
+
+Free Prior
+
+Fixed Value
+
+Model 1
+
+Model 2
+
+Model 3
+
+Model 4
+
+Model 5
+
+Model 6
+
+Equilibrium
+
+Rp (Rjup )
+Teq (K)
+log(Pcloud ) (bars)
+log f
+γ
+θ
+Tint (K)
+log γO/IR
+log κIR
+[Fe/H]
+C/O
+log Pquench
+log XH2 O
+log XCH4
+log XCO
+log XCO2
+log XH2 S
+log XK
+log XNa
+BIC with SOSS data
+BIC with combined data
+
+U(0.8, 1.6)
+U(100, 3600)
+U(−6, 2)
+U(−2, 4)
+U(−8, 1)
+U(0, 1)
+−
+x2
+− 8 , x ∈ [0, 1]
+U(−4, 2)
+U(−1.5, 2.5)
+U(0.1, 1.6)
+U(−6, 3)
+U(−15, 0)
+U(−15, 0)
+U(−15, 0)
+U(−15, 0)
+U(−15, 0)
+U(−15, 0)
+U(−15, 0)
+−
+−
+
+−
+−
+−
+0
+−4
+1
+400
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+−
+
+free
+free
+−
+fixed
+fixed
+fixed
+−
+−
+−
+−
+−
+−
+
+free
+free
+free
+fixed
+fixed
+fixed
+−
+−
+−
+−
+−
+−
+
+free
+free
+free
+free
+free
+fixed
+−
+−
+−
+−
+−
+−
+
+free
+free
+free
+free
+free
+free
+−
+−
+−
+−
+−
+−
+
+free
+free
+free
+free
+free
+fixed
+fixed
+free
+free
+−
+−
+−
+
+free
+free
+free
+free
+free
+free
+fixed
+free
+free
+−
+−
+−
+
+471.7
+613.0
+
+481.4
+618.6
+
+485.9
+643.6
+
+free
+free
+free
+fixed
+fixed
+fixed
+−
+−
+−
+free
+free
+free
+−
+−
+−
+−
+−
+−
+−
+431.3
+571.2
+
+free
+free
+free
+free
+free
+free
+free
+470.4
+652.3
+
+455.1
+584.4
+
+464.3
+597.3
+
+Note—An additional parameter, the offset between the SOSS and HST/VLT data, is fitted for the joint retrieval with Gaussian
+prior N (0, 200) ppm.
+
+for the isothermal model with a gray cloud deck from
+pRT - the most favored model among the six - in the
+middle panel of Figure 8, and the contributions of different species that explain this spectrum as well as the
+residuals are shown in the top and bottom panels of the
+figure respectively. The median model fits the transmission spectrum with χν = 1.40 (DoF = 267). We summarize the retrieved abundance for individual species we
+tested in Table 3 along with the detection significance on
+the frequentist ’sigma’ scale. The contribution of each
+species to the observed transmission spectrum is shown
+on the top panel of Figure 8.
+In summary, water is confidently detected across the
+SOSS wavelength range. CO2 and CO are disfavored
+by a small margin of BIC, and interestingly, the SOSS
+data points do not constrain sodium abundance, which
+is strongly present in the VLT data. However, one can
+clearly see an upward slope at the bluest wavelength
+range in the residual of the spectrum fit (bottom panel
+of Figure 8), which the model does not capture because
+of the limited number of data points. Potassium is
+
+marginally preferred by the SOSS data, and its abundance is well-constrained. As an additional test, we do
+not find evidence of lithium at ∼0.67 µm in the extracted transmission spectrum.
+As described above, our hierarchical atmospheric retrieval favors an isothermal atmospheric model with a
+homogeneous gray cloud deck at an equilibrium temperature of 1248+131
+−132 K. The isothermal PT profile is
+favored over the Guillot profile for WASP-96 b at > 5σ.
+A gray cloud deck is favored over a completely cloudless model at 3.7σ. The model that includes inhomogeneous clouds suggests the majority of the planetary
+terminator is covered by the cloud (θ = 0.96+0.03
+−0.05 ).
+We find the cloud deck is constrained at relatively low
+altitudes, with log P cloud = −1.56+0.41
+−0.97 . We do not
+find evidence of hazes: for the model that includes
+hazes, we find the scattering slope is largely Rayleighlike (γ = −4.51+2.72
+−2.31 ), with no evidence of enhancement
+(log f = −0.72+1.00
+−0.81 ). The full corner-plot of this model
+is shown in Figure A1.
+
+xii
+
+Wang et al.
+
+For the chemical equilibrium retrieval model using
+only SOSS data, we use the isothermal model with a
+gray cloud deck informed by the free retrieval. We find
++0.67
+C/O = 0.60+0.12
+−0.20 and [Fe/H] = 0.07−1.03 . In comparison, the solar value of C/O is roughly 0.55 (Lodders &
+Fegley 2002). Our result indicates that the C/O ratio
+and metallicity of WASP-96 b informed by SOSS data
+is consistent with solar values within 1σ. We note that
+chemical equilibrium should be a reasonable approximation in this case, as the spectra is dominated by H2 O,
+which is insensitive to vertical mixing and photochemical effects at these temperatures Mukherjee et al. (2024).
+Moreover, the lower BIC obtained for the equilibrium
+retrievals compared to the best free retrievals (Table 2)
+also indicates that chemical equilibrium is a reasonable
+approximation.
+
+5.2. Joint Retrieval
+For retrieval using joint VLT, HST, Spitzer, and SOSS
+data, we present the median transmission spectrum for
+the most favored model, the isothermal model with a
+gray cloud deck, in the middle panel of Figure 9. The
+median model fits the combined spectra with χν = 1.30
+(DoF = 385). We summarize the retrieved abundance
+and detection significance for each species for the combined spectra in Table 3. The contribution of each
+species to the observed transmission spectrum is shown
+on the top panel of Figure 9.
+Similar to the retrieval using only SOSS data, water
+and potassium are detected in the combined spectrum.
+Because of additional data points at the overlapping
+wavelengths provided by HST and VLT, the detection
+confidence of water and potassium is higher. While the
+model does not favor the detection of sodium with only
+SOSS data, the combined SOSS and VLT data at around
+0.6 µm fully constrains the sodium wing at 8.6σ confidence. CO is favored by the model, despite the low retrieved median mass ratio, and CO2 is again disfavored.
+Surprisingly, CH4 is constrained in the combined spectrum, with a detection significance of 3.7σ. A closer examination of the top and middle panel of Figure 9 shows
+the model attempts to fit a bump presented by the broad
+Spitzer photometric point at 3.6 µm, which corresponds
+to the CH4 feature favored by the model. The posterior of log (XCH4 ) also exhibits a long tail towards the
+low abundances (Table 3), further suggesting the disfavoring of CH4 . The model also attempts to fit the low
+Spitzer point at 4.5 µm, which explains the low median
+CO2 mass ratio compared to the SOSS-only retrieval
+as well as the broad uncertainty of mass ratios of CO
+
+and CO2 . Indeed, we performed an additional retrieval
+removing the Spitzer data, and the retrieved abundances for the carbon-bearing species are closer to the
+retrieval with SOSS-only data (log XCO = −8.05+4.16
+−4.05 ,
++0.64
++0.74
+log XCO2 = −3.51−1.44 , and log XCH4 = −4.70−5.56 ).
+We therefore caution that a robust constraint of CH4 ,
+CO, and CO2 requires higher resolution data at wavelengths greater than 3 µm. This highlights the importance of the SOSS synergy with JWST NIRSpec/G395H
+data, which can provide a panchromatic transmission
+spectrum from 0.6 µm to 5 µm.
+Consistent with the SOSS-only retrieval, our hierarchical atmospheric retrieval for the combined VLT, HST,
+Spitzer, and SOSS spectrum favors an isothermal atmospheric model with a homogeneous gray cloud deck at
+equilibrium temperature of 1265+125
+−116 K. An isothermal
+PT profile is favored over the Guillot profile at > 5σ.
+The joint retrieval tells the same story of the cloud and
+haze of WASP-96 b as the SOSS-only retrieval: an atmosphere with a global homogeneous (θ = 0.97+0.02
+−0.04 )
+gray cloud deck (8.0σ) at low altitudes (log P cloud =
++2.99
+−1.52+0.41
+−0.86 ) and no evidence of hazes (γ = −4.59−2.32
+and log f = −1.00+0.80
+−0.65 ). The full corner-plot of the
+model that includes inhomogeneous clouds and hazes is
+shown in Figure A2.
+For the chemical equilibrium retrieval using combined data, we find solar C/O and metallicity (C/O
++0.46
+= 0.57+0.07
+−0.12 and [Fe/H] = 0.01−0.52 ). This is consistent
+with retrieval using only SOSS data but with tighter
+constraints.
+6. STELLAR CHARACTERIZATION
+
+To characterize the fundamental properties and chemical abundances of the host star WASP-96, we employ a
+combined methodology based on Reggiani et al. (2022),
+Rustamkulov et al. (2025), and Ross et al. (2025). The
+approach leverages the precise stellar density derived
+from JWST transit light curves to refine the stellar
+age (Rustamkulov et al. 2025), while simultaneously
+constraining stellar parameters and abundances using
+broadband photometry and high-resolution optical spectroscopy (Reggiani et al. 2022). In brief, we first use
+stellar model grids to infer preliminary fundamental parameters, including metallicity. A high-resolution optical spectrum is then analyzed to measure equivalent
+widths from a reference linelist (optical spectrum from
+Magellan/MIKE; 2018B; PI: M. Alam, see Figure 10).
+A radiative transfer code is used to derive stellar parameters and chemical abundances from these equivalent
+widths, adopting the photometrically inferred parameters as priors. The resulting spectroscopic posteriors
+serve as updated priors for a subsequent isochrone fit.
+
+xiii
+
+Comprehensive Analysis of WASP-96
+
+Table 3. Atmospheric inference from NIRISS/SOSS-only and joint VLT, HST, NIRISS/SOSS, and Spitzer observations. We show posterior
+log Xi and log(VMR), along with Bayesian Information Criterion (BIC) comparison for models with and without that species as well as the χ2 and
+Degree of Freedom (DoF) for the retrievals without that species. ∆BIC = BICi − BICfull , where BICfull is the BIC for the full free chemistry
+model and BICi is the BIC for the model without the species i.
+Species
+
+H2 O
+K
+CO2
+CO
+CH4
+H2 S
+Na
+Cloud deck
+
+SOSS
+log Xi
+
+log(VMR)
+
+−3.08+0.64
+−0.45
+−6.34+1.53
+−1.20
+−4.11+0.89
+−5.36
+−8.13+4.49
+−4.43
+−6.77+2.46
+−5.37
+−3.90+1.15
+−7.02
+−9.90+3.30
+−3.31
+
+−3.98+0.64
+−0.45
+−7.57+1.55
+−1.20
+−5.39+0.89
+−5.30
+−9.19+4.48
+−4.44
+−7.65+2.49
+−5.35
+−5.10+1.17
+−7.02
+−10.90+3.34
+−3.33
+
+−
+
+−
+
+∆BIC
++127.5
++3.6
+−5.9
+−5.5
+−10.1
+−6.7
+−9.3
++16.8
+
+Joint
+2
+
+χ
+
+546.8
+422.8
+413.4
+413.8
+409.2
+412.6
+410.0
+436.0
+
+DoF
+287
+287
+287
+287
+287
+287
+287
+287
+
+Significance
+
+log Xi
+
+log(VMR)
+
+∆BIC
+
+χ2
+
+DoF
+
+Significance
+
++11.1σ
++1.4σ
+−1.9σ
+−1.9σ
+−2.7σ
+−2.1σ
+−2.6σ
++3.7σ
+
+−2.62+0.43
+−0.42
+−5.76+1.05
+−1.13
+−8.50+4.30
+−4.34
+−8.67+4.41
+−4.20
+−4.44+0.60
+−3.96
+−3.31+0.83
+−6.98
+−3.40+0.90
+−0.92
+
+−3.52+0.43
+−0.41
+−7.00+1.05
+−1.14
+−9.76+4.39
+−4.37
+−9.76+4.40
+−4.19
+−5.29+0.60
+−4.00
+−4.48+0.82
+−6.98
+−4.41+0.91
+−0.92
+
+−
+
+−
+
++177.8
++24.7
+−8.8
++3.0
++16.9
+−11.5
++79.1
++67.9
+
+718.7
+565.6
+532.2
+544.0
+557.9
+529.5
+620.1
+608.9
+
+405
+405
+405
+405
+405
+405
+405
+405
+
++13.2σ
++4.6σ
+−2.5σ
++1.2σ
++3.7σ
+−3.0σ
++8.6σ
++8.0σ
+
+Note—Negative ‘sigma’ values represent the case where having a species is disfavored.
+
+This iterative procedure allows for feedback between the
+photometric-isochrone and spectroscopic analyses until
+the stellar effective temperature, surface gravity, and
+metallicity converge consistently between both methods. This yields self-consistent, precise, and accurate
+stellar parameters and abundances. Finally, the stellar
+density derived from the JWST light curve, combined
+with the isochrone posteriors, constrains the stellar mass
+and therefore age with high precision. The ultra-precise
+Order 1 white light curve yields a 0.5%-uncertain constraint of WASP-96 b’s scaled semimajor axis, a/R∗ .
+Assuming a zero-eccentricity orbit for WASP-96 b (Hellier et al. 2014b), the best-fit a/R∗ yields a measurement
+of the parent star’s bulk density:
+ρ⋆, transit =
+
+3π
+GP 2
+
+
+
+a
+R⋆
+
+3
+(6)
+
+where P is the planet’s orbital period. Using our values of a/R∗ = 8.994±0.047 and P = 3.4252602 days,
+we find a stellar mean density of 1.17±0.018 g cm−3 ,
+or 0.83 ±0.015ρ⊙ . These values are in agreement with
+other analyses of the same observation (Taylor et al.
+2023). Since the eccentricity is measured to be consistent with 0, and the tidal circularization timescale is
+much shorter than the age of the system, the impact of
+eccentricity on the stellar density inference is well below the measurement uncertainty. We use this stellar
+density inference as a constraint on our subsequent fits
+to the star’s fundamental properties, as has been performed in other works (e.g., Sozzetti et al. 2007; Fortney et al. 2011; Eastman et al. 2023). Following the
+procedures described in (Rustamkulov et al. 2025), we
+compile 12 multiband photometric magnitudes spanning
+
+NUV to mid-IR wavelengths, the Gaia DR3 parallax, a
+high resolution optical stellar spectrum, and a galactic reddening estimate, which we use as input priors
+and likelihoods on an isochrones run (Morton 2015)
+(see Table 5). The magnitude uncertainties are corrected by their respective zero-point offset uncertainties, and we further increase the Gaia G, SkyMapper u,
+and SkyMapper v uncertainties to account for the star’s
+possible activity-related 1%-level variability seen in the
+Gaia Bp multi-epoch photometry. Using the MIST stellar evolution grid (Choi et al. 2016), the isochrones
+package explores the range of self-consistently allowable
+stellar parameters that can be explained by the inputs.
+This approach preserves the complex covariances network shared between the input data and the star’s inferred physical parameters. The magnitude-fit posteriors from the isochrones run are shown in Figure 11
+and indicate good agreement with the data (χ2ν = 0.72).
+We estimate stellar photospheric abundances using
+a Magellan/MIKE spectrum of WASP-96 obtained on
+2018-08-29 04:30:55 UT (2018B, PI: M. Alam, Figure
+10). Equivalent widths (EWs) of FeI and FeII lines are
+measured with REvIEW3 , using the linelist from Reggiani et al. (2022). Stellar parameters are then derived
+with the MOOG wrapper Q2 Ramı́rez et al. (2014) 4 ,
+which minimizes trends in Fe abundances with reduced
+EW and excitation potential. Using the posteriors of the
+inferred photometric solution (see above) in the spec3 https://github.com/madeleine-mckenzie/REvIEW
+4 https://github.com/astroChasqui/q2
+
+xiv
+
+Wang et al.
+
+1000
+
+CH4
+
+H2 O
+
+CO2
+
+K
+
+CO
+
+H2 S
+
+Na
+
+Cloud
+
+500
+0
+
+(RP/R * )2 [ppm]
+
+15500
+
+1000
+500
+
+Median1.0
+Model, = 1.40
+
+1.5NIRISS/SOSS (This Work)
+2.0
+
+2.5
+
+0
+15500
+
+15000
+
+15000
+
+14500
+
+14500
+
+14000
+
+14000
+
+13500
+
+13500
+
+13000
+1000
+
+13000
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+0
+
+1000
+0
+
+1000
+
+1000
+1.0
+
+1.5
+
+Wavelength [ m]
+
+2.0
+
+2.5
+
+Figure 8. Top: The contribution of different chemical species to the observed transmission spectrum. Middle: median bestfitting model spectrum with petitRADTRANS, retrieved with SOSS-only data. Bottom: the residuals of the spectrum fit. The
+SOSS-only data constrains the water and potassium features, while the sodium feature is not constrained due to the incomplete
+wavelength coverage. The retrieval favors the presence of a homogeneous gray cloud deck at low altitudes. The presence of haze
+is not favored.
+
+troscopic solutions ensures self-consistent stellar parameters and abundances.
+Abundances of non-iron species are determined using
+REvIEW EWs and the adopted stellar parameters, with
+NLTE corrections interpolated from precomputed grids.
+Only elements with multiple reliable lines and valid corrections are reported (Table 4). The uncertainties reported in the table are calculated using the line-by-line
+scatter. Further details on uncertainty estimation and
+potential systematics are provided in Reggiani et al.
+(2024).
+We use our best fit value of [F e/H] = 0.22 ±0.05
+as an input likelihood, and run isochrones with a
+MultiNest fit using 7000 live points and an evidence
+tolerance of 0.1. Then, we apply the transit-derived density of 1.17±0.018 g cm−3 as a cut to the posterior using
+Gaussian elimination (see Figure 12). The JWST density constraint is shown in Figure 12 as a vertical shaded
+region.
+The best-fit parameters resulting from the density cut
+are shown in Table 6, which also shows the same parameters without a density cut applied. The density cut
+does not shift any of the central values away, while improving the uncertainties in the degenerate parameters
+
+M⋆ , R⋆ , Teff , and the isochronal age, τiso/ρ by a factor if
+∼ 2 (Figure 13). Namely, we find R⋆ = 1.07 ± 0.005R⊙ ,
+M⋆ = 1.018 ± 0.014M⊙ , Teff = 5587 ± 36 K, L⋆ =
+1.005 ± 0.025L⊙ , and an age of 6.6 ±0.7 Gyr. These
+values, and our super-Solar [Fe/H], are in agreement
+with the previous findings of Hellier et al. (2014b) and
+Bonomo et al. (2017). Our reported random uncertainties do not take into account systematic effects such as
+the star’s unknown helium fraction and convective overshoot of the core, nor the systematic differences between
+stellar models and the uncertainties inherent to their input physics (Tayar et al. 2022, i.e.). Marginalizing over
+these systematic uncertainties, we estimate systematic
+age and mass uncertainties of 1 Gyr and 2%, respectively. Within these uncertainties, we confirm the status of WASP-96 as a Solar analog, with an 80% higher
+metal content. WASP-96 is slated for 3 back-to-back
+sectors of photometric monitoring by TESS in Summer
+2026, which may help refine its rotation period, thus
+constraining the tidal history shared among the star and
+planet.
+7. DISCUSSION
+
+7.1. Comparison with Earlier Results
+
+xv
+
+Comprehensive Analysis of WASP-96
+1500
+
+H2 O
+
+CO2
+
+H2 S
+
+CO
+
+K
+
+Na
+
+1500
+
+Cloud
+
+1000
+
+1000
+
+500
+
+500
+
+0
+16500
+16000
+
+(RP/R * )2 [ppm]
+
+CH4
+
+Median1 Model, = 1.30
+NIRISS/SOSS (This Work)
+
+2
+
+VLT (Nikolov et al.3 2018)
+HST (Nikolov et al. 2022)
+
+4 (Nikolov et al. 2022) 5
+Spitzer
+
+0
+16500
+16000
+
+15500
+
+15500
+
+15000
+
+15000
+
+14500
+
+14500
+
+14000
+
+14000
+
+13500
+
+13500
+
+13000
+
+13000
+
+12500
+1000
+
+1
+
+2
+
+3
+
+4
+
+5
+
+0
+
+12500
+1000
+0
+
+1000
+
+1000
+1
+
+2
+
+3
+
+Wavelength [ m]
+
+4
+
+5
+
+Figure 9. Same a Figure 8, but for combined SOSS, VLT, HST, and Sptizer spectrum. The combined data constrains sodium,
+potassium, and water. The presence of methane is not reliable as the model attempts to fit the two photometric points from
+Spitzer. Same as SOSS-only retrieval, we do not find evidence of haze, and we detect a homogeneous gray cloud deck at low
+altitudes.
+
+Figure 10.
+Sample regions of the WASP-96 Magellan/MIKE spectrum used to infer chemical abundances. The
+red lines indicate locations of the FeI line centers, while the
+blue lines indicate locations of OI line centers.
+
+Compared to the reduction provided by Radica et al.
+(2023), our reduced spectrum does not have a slope at
+the blue end that extends a long wavelength range, as
+shown in Figure 6. This updated result, however, agrees
+with the ground-based VLT data from Nikolov et al.
+(2018a). Consequently, our reduced transmission spectrum has different interpretations compared to that from
+Radica et al. (2023) and Taylor et al. (2023). Firstly, to
+explain the slope at the blue end, Taylor et al. (2023) invoked an enhanced Rayleigh scattering slope caused by
+
+Figure 11. The magnitude fit posteriors of the density-cut
+isochrones run shows good agreement with the measurements, with χ2ν = 0.72 indicating our inferences are not biased by photometric offsets.
+
+small aerosol particles, and Radica et al. (2023) argued
+the red wing of the pressure-broadened sodium absorption line could also lead to such a slope. As presented
+
+xvi
+
+Wang et al.
+
+Table 4. WASP-96 Spectroscopically Inferred Photospheric
+Abundances
+X (N )
+C I (4)
+O I (3)
+Na I (2)
+Mg I (2)
+Al I (4)
+Si I (14)
+Ca I (11)
+Sc II (5)
+Ti I (13)
+Ti II (8)
+V I (8)
+Cr I (13)
+Cr II (4)
+Mn I (2)
+Fe I (46)
+Fe II (15)
+Co I (9)
+Ni I (19)
+Cu I (3)
+Y II (2)
+Ba II (2)
+Ratio
+C/ONLTE
+[C/O]NLTE
+
+LTE A(X)
+8.870 ± 0.224
+9.061 ± 0.058
+6.591 ± 0.019
+7.577 ± 0.167
+6.662 ± 0.034
+7.776 ± 0.060
+6.494 ± 0.054
+4.636 ± 0.854
+5.154 ± 0.095
+5.061 ± 0.285
+4.210 ± 0.101
+5.986 ± 0.306
+5.753 ± 0.275
+6.728 ± 0.146
+7.684 ± 0.030
+7.740 ± 0.069
+6.449 ± 0.401
+6.535 ± 0.057
+6.297 ± 0.719
+3.197 ± 0.504
+4.123 ± 0.175
+Value
+0.923
+0.195
+
+NLTE A(X)
+8.857
+8.892
+6.480
+
+7.760
+6.269
+
+7.654
+7.738
+
+4.103
+Uncertainty
+0.249
+0.117
+
+[X/H]LTE
+0.41
+0.37
+0.37
+0.03
+0.23
+0.27
+0.19
+0.21
+0.18
+0.09
+0.31
+0.37
+0.13
+1.31
+0.22
+0.28
+1.51
+0.34
+2.12
+0.99
+1.85
+
+in Section 5, with the same haze parametrization, we do
+not find evidence of enhanced Rayleigh scattering in our
+retrieval (log f = −0.71+1.00
+−0.81 in our work vs log f > 1 reported by Taylor et al. 2023). Additionally, while Taylor
+et al. (2023) constrained sodium abundance using only
+SOSS data, our analysis demonstrates that it is unreliable to constrain sodium abundance without including data from shorter wavelength ranges. The reported
+constraint on sodium by Taylor et al. (2023) is partially
+driven by the broad slope at the blue end of their spectrum, which increases the confidence in sodium detection. Furthermore, the high gray cloud deck pressure
+reported by Taylor et al. (2023) (log Pcloud > 0) suggests that their model partially attributes the pressurebroadened sodium wing to explain the observed blueend slope. Our result constrains the cloud-top pressure
+at log P cloud = −1.56+0.41
+−0.97 . The value reported by Taylor et al. (2023) is 2 orders of magnitude higher, leading
+to their conclusion that a gray cloud deck is not present
+in WASP-96 b’s atmosphere. Our result suggests a gray
+cloud deck is present in WASP-96 b’s atmosphere, but
+at a relatively low altitude and high pressure. Finally,
+
+Parameter
+AV
+distance
+age
+Parameter
+AV
+[Fe/H]
+parallax
+Bandpass
+SkyMapper u
+SkyMapper v
+SkyMapper g
+SkyMapper r
+SkyMapper i
+SkyMapper z
+Gaia G
+2MASS J
+2MASS H
+2MASS Ks
+WISE W 1
+WISE W 2
+
+Unit
+mag
+pc
+log10 (yr)
+Unit
+mag
+mas
+Wavelength range (µm)
+0.31-0.38
+0.36-0.42
+0.43-0.64
+0.50-0.70
+0.70-0.86
+0.84-1.03
+0.39-0.97
+1.1-1.4
+1.4-1.8
+2.0-2.3
+2.7-3.9
+4.0-5.4
+
+Prior
+U(0.0, 0.1)
+U(340, 350)
+U(7, 10.1374)
+Likelihood
+0.03 ± 0.03
+0.24 ±0.05
+2.879531 ±0.02
+Magnitude
+14.469 ± 0.04
+14.093 ± 0.04
+12.687 ± 0.02
+12.343 ± 0.017
+12.192 ± 0.021
+12.161 ± 0.021
+12.372 ± 0.02
+11.267 ± 0.022
+10.936 ± 0.021
+10.914 ± 0.022
+10.844 ± 0.039
+10.903 ± 0.042
+
+Table 5. The input priors and likelihoods ingested in our
+isochrones run for WASP-96. For each bandpass, the listed
+wavelength range encloses the central 80% of the filter’s response curve. All magnitude uncertainties are inflated by
+their respective zero-point calibration uncertainty.
+
+Figure 12. The 2D density-age posterior histogram overlaid
+with the stellar density (vertical shaded bar) inferred from
+the transit of WASP-96 b. The MIST evolution tracks for
+[Fe/H] = 0.25 are shown as faint magenta. The marginal
+posteriors with and without the density cut are shown as
+magenta and purple histograms, respectively (right).
+
+xvii
+
+Comprehensive Analysis of WASP-96
+
+Table 6. Updated stellar parameters for WASP-96 with 1-σ uncertainties. The density cut did not significantly change the
+central values of any parameters, and rather reinforced them by collapsing the correlated age, mass, and radius uncertainties.
+Parameter
+Fitted stellar parameters
+ρ⋆
+M⋆
+R⋆
+log(g)
+Teff
+L⋆
+[Fe/H]
+d
+AV
+τiso/ρ
+
+Description
+
+Units
+
+With Transit ρ⋆
+
+isochrones
+
+density
+mass
+radius
+surface gravity
+effective temperature
+luminosity
+metallicity
+distance
+V -band extinction
+transit age⋆
+
+g cm−3
+M⊙
+R⊙
+log10 (cm s−2 )
+K
+L⊙
+dex
+pc
+mag
+×109 yr
+
+1.173 ± 0.018
+1.018 ± 0.014
+1.070 ± 0.005
+4.387 ± 0.006
+5587 ±32
+1.005 ± 0.025
+0.26 ± 0.05
+347.2 ± 2.2
+0.03 ± 0.03
+6.6 ± 0.7
+
+1.172 ± 0.05
+1.016 ± 0.023
+1.071 ± 0.011
+4.386 ± 0.015
+5585 ±41
+1.006 ±0.025
+0.26 ± 0.05
+347.3 ± 2.4
+0.03 ± 0.03
+6.7 ± 1.3
+
+⋆ Transit density constrained isochronal age.
+
+Figure 13. Truncated corner plot showing the isochrones
+posterior (red) overlaid by the transit density-cut posterior
+(purple). The transit density cut constrains the strongly
+covarying mass/radius/age posteriors, reducing their uncertainties by a factor of ∼2.
+
+Taylor et al. (2023) reported a 6σ preference for inhomogeneous clouds and hazes, while our retrieval finds a
+global homogeneous cloud deck is sufficient to explain
+the observed transmission spectrum.
+The difference between our most recent results and
+the previously published SOSS analysis likely arises from
+differences in the jwst pipeline version and calibration
+files. To investigate this, we attempted to reproduce the
+
+transmission spectrum published by Radica et al. (2023)
+by re-reducing the uncalibrated WASP-96 b SOSS data
+using the Supreme-SPOON pipeline, using exactly the
+same calibration and light curve fitting methods. The
+resulting transmission spectrum shows a much better
+agreement with our updated results (Figure 15). We fit
+a power-law to the residuals of Figure 6 and Figure 15
+respectively and compare it with a flat-line fit. Comparing our FIREFLy results with those published by Radica et al. (2023) at wavelengths < 0.8 µm (Figure 6),
+the power-law residual shape demonstrates a better fit,
+with a ∆χ2 of 6.4. This ∆χ2 value is 0.7 when comparing the refitted spectrum with the supreme-spoon
+results from our study and the spectrum produced by
+FIREFLy (Figure 15). The result implies the need to
+invoke an enhanced scattering slope to explain the difference. We perform the same test comparing the updated supreme-spoon result from our study and that
+published by Radica et al. (2023) in Figure A3. A powerlaw slope provides a better fit with ∆χ2 of 3.0. The
+only difference in the data reduction process between
+the two versions of the spectra is the version of the
+jwst pipeline and calibration files, indicating that the
+updated calibration methods in the jwst pipeline can
+likely result in transmission spectra with significantly
+different interpretations. This finding is also hinted by
+Liu et al. (2025), who performed a reanalysis of JWST
+NIRISS/SOSS and NIRSpec/G395H data for HAT-P-14
+b. Because the jwst pipeline and calibration files have
+undergone numerous updates since Radica et al. (2023),
+isolating which specific change drives the spectral differences reported here is beyond the scope of this work.
+We encourage future analyses to examine this effect in
+detail.
+Note that an apparent offset in baseline transit depth
+is present in Figure 15, but this is expected from two
+
+Wang et al.
+log f = 1.26+0.36
+0.27
+
+4.5
+
+3.0
+
+1.5
+
+= 2.96+0.48
+0.69
+
+5
+
+0.9
+
+0
+
+1.0
+
+5
+
+1.2
+
+0
+
+= 0.95+0.03
+0.08
+
+0
+
+5
+
+1.2
+
+0
+
+1.0
+
+5
+
+0.9
+
+0.7
+
+1.5
+
+3.0
+
+4.5
+
+2.4
+
+1.8
+
+1.2
+
+0.6
+
+0.7
+
+effects. First, orbital-parameter choices: our SupremeSPOON reduction fixes a/R⋆ and b to Radica et al.
+(2023) for both orders, whereas we fix them to each
+order’s best-fit white-light solution (Table 1). Because
+transit depths covary with a/R⋆ and b, these differing
+assumptions naturally shift baseline transit depths, an
+effect that appears larger in lower-S/N channels. Second, 1/f noise treatment: per Radica, M. (in prep.),
+applying group-level 1/f removal tends to dilute transit
+depths at wavelengths ≳ 2 µm. At the time of our reduction (March 2024), FIREFLy did not include grouplevel 1/f removal, while Supreme-SPOON did; this explains FIREFLy’s slightly higher depths beyond 2 µm
+in Figure 15 and matches the behavior seen in Radica et al. (2023) (their Figure C5), where pipelines that
+does not apply group-level 1/f removal (NAMELESS)
+sit systematically higher. This phenomenon also implicitly appears in other work (e.g. Coulombe et al. 2023;
+Fournier-Tondreau et al. 2024).
+We then investigate if the difference in retrieval results
+could be due to different retrieval codes. we performed
+an atmospheric retrieval using our petitRADTRANS
+framework on the original supreme-SPOON spectrum
+from Radica et al. (2023). We use model 4 to retrieve
+this original spectrum, as it most closely matches the
+retrieval setup from Boucher et al. (2023). The results
+are broadly consistent with those reported by Taylor
+et al. (2023): we recover a significantly enhanced scattering slope parametrized by a haze factor (f) approximately an order of magnitude larger than that retrieved
+from our updated spectrum and a cloud deck at very
+low pressure (∼ 0.29+1.06
+−1.00 bar), indicating a negligible
+contribution from grey clouds. This indicates an enhanced scattering slope has to be invoked to explain
+the spectrum presented by Radica et al. (2023). One
+notable difference, however, lies in the retrieved patchiness parameter. We find a value of 0.95+0.03
+−0.08 , which is
+consistent with their reported result within uncertainties but points toward a more homogeneous atmosphere.
+Given the minimal role of clouds at such low pressures,
+this constraint is likely driven by the homogeneity of
+hazes. Upon closer inspection of the posterior distributions, we find that patchiness is anti-correlated with the
+haze factor and positively correlated with the power-law
+scattering slope (γ) (Figure 14). Compared to Taylor
+et al. (2023), our retrieval yields a slightly lower haze
+factor and a larger γ, suggesting that degeneracies between these parameters may contribute to the observed
+differences in patchiness. It is possible that the subtle
+differences in model configuration can influence parameters like patchiness, particularly when the atmosphere
+is close to homogeneous.
+
+0.0
+
+xviii
+
+log f
+
+Figure 14. Posterior distributions of the patchiness parameter (θ), haze factor (log f ), and power-law scattering slope
+(γ) using our retrieval framework on the spectrum from Radica et al. (2023). The 2D joint posteriors show that patchiness is anti-correlated with the haze factor and positively
+correlated with γ, indicating degeneracies between these parameters. These degeneracies may account for the higher
+retrieved patchiness values compared to Taylor et al. (2023),
+as our retrieved haze factor is slightly lower and γ is slightly
+larger.
+
+Our metallicity retrieved from both the SOSS spectrum ([Fe/H] = 0.07+0.67
+−1.03 ) and the combined spectrum
+([Fe/H] = 0.01+0.46
+−0.52 ) is consistent with constraints from
+Radica et al. (2023) (between 1× and 5× solar) and
+Taylor et al. (2023) (log Z/Z⊙ = −0.63+0.64
+−0.44 ), despite
+slightly larger median values. This result is also consistent with the analysis of pre-JWST data. For example, McGruder et al. (2022) found a metallicity of
+Z/Z⊙ = 0.32+2.91
+−0.20 and both Yip et al. (2021) and
+Nikolov et al. (2022) reported a solar to super-solar
+metallicity.
+The possible sodium limb asymmetry that we show in
+Section 4.2 complicates our interpretation of the sodium
+abundance. Our data is inherently limited to comprehensively examine the limb asymmetry of sodium because 1. the JWST data is not able to entirely capture the sodium wings and 2. the VLT data is limited
+by precision and telluric-dominated systematics, which
+could fail to capture the minor time difference at conjunctions caused by the limb asymmetry. Given we
+only find evidence of limb asymmetry for the sodium
+feature, our study thus ignores the separate contributions from the morning and the evening limbs. This,
+however, could bias the retrieved sodium abundances
+(Taylor et al. 2020; Mukherjee et al. in prep). Other
+
+xix
+
+Comprehensive Analysis of WASP-96
+
+Residual [ppm]
+
+Transit Depth [ppm]
+
+16500
+
+Supreme-SPOON (This Work)
+FIREFLy (This Work)
+
+16500
+
+16000
+
+16000
+
+15500
+
+15500
+
+15000
+
+15000
+
+14500
+
+14500
+
+14000
+
+14000
+
+13500
+
+13500
+
+13000
+
+13000
+
+2000 0.6
+1000
+0
+1000
+2000
+0.6
+
+Flat fit
+Power-law fit
+
+2
+0.7
+flat
+
+0.7
+
+2
+powerlaw = 0.7
+
+0.8 1.0
+
+1.5
+
+2.0
+
+2.5
+
+0.8 1.0
+
+1.5
+
+2.0
+
+2.5
+
+Wavelength [Micron]
+
+2000
+1000
+0
+1000
+2000
+
+Figure 15. Same as Figure 6, but comparing the NIRISS/SOSS spectrum reduced by FIREFLy and that reduced by SupremeSPOON using the most up-to-date JWST calibration methods. Top: Compared to Figure 6, the spectra show better agreement.
+In particular, the haze-like slope at the blue end reported by Radica et al. (2023) and Taylor et al. (2023) is not present in the
+latest reduction. Bottom: The residual between the two spectra. The difference between the two reductions at the blue end that
+is evident in Figure 6 is not prominent when the comparison is made against the latest Supreme-SPOON reduction conducted
+in this work. We perform the same power-law fit vs flat line fit to the residuals as Figure 6; while the power-law provides a
+better fit with ∆χ2 of 6.4 in Figure 6, that statistic is 0.7 in this comparison, indicating the slope feature is not as significant.
+
+abundances reported by our study are unbiased by the
+limb asymmetry. Future studies can use either JWST
+NIRSpec/PRISM (e.g. Rustamkulov et al. 2023) or
+high-resolution radial velocity study (e.g. Ehrenreich
+et al. 2020) to fully analyze the sodium limb asymmetry
+hinted by our study.
+7.2. Combining JWST with VLT, HST, and Spitzer
+Our analysis demonstrates a powerful synergy between JWST, VLT, HST, and Spitzer. We find a statistically insignificant offset (37 ± 24 ppm) between our
+SOSS spectrum relative to the combined VLT-HSTSpitzer spectrum published by Nikolov et al. (2022).
+Previous studies, including Yip et al. (2021), Nikolov
+et al. (2022), and McGruder et al. (2022), have reported
+offsets between VLT and HST spectra, primarily attributed to the common-mode corrections used to mitigate systematics. In this work, we find that the HST
+and JWST/NIRISS SOSS spectra exhibit relatively consistent transit depths, suggesting better agreement between these space-based instruments. The fact that the
+SOSS spectrum simultaneously agrees with the VLT and
+HST spectrum at the overlapping wavelength regions indicates that while offsets may be needed to align groundbased and space-based instruments due to different sys-
+
+tematics, these adjustments do not introduce bias into
+the interpretation of the transmission spectrum.
+Our result shows that the SOSS data alone is not sufficient to constrain sodium. An upward slope at the
+bluest end in the residual of the spectrum fit due to the
+sodium wing can be seen (bottom panel of Figure 8), but
+the model fails to capture it due to the limited number of
+data points provided by the SOSS spectrum. However,
+combining the SOSS data with VLT observations yields
+a 8σ detection of sodium. This highlights the importance of including additional data at wavelengths bluer
+than 0.6 µm for future studies aiming to use JWST to
+constrain sodium features effectively.
+We caution against the use of Spitzer data to constrain
+carbon-bearing species, such as CO2 , CO, and CH4 , due
+to the limited resolution, which could significantly bias
+the retrieval results. The detection of CH4 in the combined spectrum is because the model attempts to fit the
+bump presented by a single Spitzer point at 3.6 µm.
+Likewise, the inconsistent CO and CO2 abundances between SOSS-only retrieval and the combined retrieval
+are primarily due to the model fitting a lower transit
+depth indicated by the single Spitzer photometric point
+at 4.5 µm. A more precise and accurate constraint on
+
+xx
+
+Wang et al.
+
+these carbon-bearing species requires higher-resolution
+data between 3 µm to 5 µm, highlighting the importance of the JWST NIRSpec observations for WASP-96
+b.
+7.3. Planet Formation Implication
+WASP-96 b uniquely offers an excellent case study
+for inferring planet formation history based on atmospheric abundances. The constrained refractory species,
+i.e. sodium and potassium, in a largely clear atmosphere
+allows us to obtain a refractory-to-oxygen ratio without
+being hindered by significant clouds. While a grey cloud
+deck is detected in our retrievals, they are consistently
+confined to high pressures and therefore do not significantly obscure the photospheric regions probed by the
+transmission spectrum. The refractory elements remain
+in solid states in most of the protoplanetary disk, while
+the volatile content of the accreted planetesimals varies
+depending on the location of the disk due to its lower
+condensation temperature. By measuring refractory-tooxygen ratio in the planetary atmosphere and compare
+that ratio to the stellar values, we can obtain an estimate of the rock-to-ice ratio of the accreted planetesimals and determine the atmospheric accretion location
+of the planet (Lothringer et al. 2021; Chachan et al.
+2023).
+We compare the retrieved atmospheric abundances of
+WASP-96 b with the elemental abundances of its host
+star, WASP-96. We denote the difference between the
+refractory-to-oxygen ratio of the planet and that of its
+host star as ∆ log10 (R/O). To obtain ∆ log10 (R/O),
+we first convert all the mass fractions shown to Volume
+Mixing Ratios (VMR) (shown in Table 3) using
+VMRi = Xi
+
+µ
+,
+µi
+
+(7)
+
+where Xi is the mass fraction of species i; µi is the molar
+mass of species i; and µ is the atmospheric mean molar
+mass. We combine the abundances of sodium and potassium to obtain an estimate of the refractory abundances.
+Similarly, we combine the retrieved abundances of H2 O,
+CO2 , and CO to obtain an estimate of the oxygen abundance. Combining the posteriors of refractory and oxygen abundance that we obtain above, we calculate the
+refractory to oxygen abundance. Finally, we divide this
+refractory to the oxygen abundance with stellar abundances that we calculate in Section 6. Due to the absence of reliable potassium absorption lines in the Magellan/Mike spectrum of WASP-96, we adopt the solar K
+abundance from (Lodders 2021) as a proxy for the stellar
+K abundance throughout this analysis. As a result, our
+estimate of ∆ log10 (R/O) for WASP-96 b is 1.48+0.57
+−0.62 .
+Our estimate of ∆ log10 (N a/O) using purely the stellar
+
+abundances and planet abundances yield similar result
+(1.50+0.57
+−0.62 ). This suggests that WASP-96 b likely underwent rock-rich planetesimal enrichment, which typically
+happens in the inner disk inside the H2 O iceline (Batygin et al. 2016; Boley et al. 2016).
+Theoretically, the inner disk is thought to be carbondepleted because inherited carbonaceous solids from the
+interstellar medium were irreversibly destroyed early in
+the disk’s evolution, when high temperatures pushed the
+”soot line” beyond the terrestrial planet-forming region
+(Cridland et al. 2019; Li et al. 2021; Okamoto & Ida
+2024). The soot line marks the radial boundary in the
+protoplanetary disk. Inside the soot line, refractory carbon grains are thermally destroyed and converted into
+gas-phase species like CO and CO2 . Our retrieved C/O
+for WASP-96 b from our self-consistent chemical equilibrium retrieval (C/Oplanet = 0.57+0.07
+−0.12 ) is consistent
+with the solar value, but it is low compared to its host
+star (C/Ostar = 0.92 ± 0.25). This sub-stellar C/O ratio of WASP-96 b’s atmosphere suggests that the planet
+accreted its atmosphere from materials thermally processed through the carbon soot line. The evaporated
+carbon remains in gaseous form and does not recondense until much farther out in the disk, beyond the CO
+snowline (Anderson et al. 2017; Krijt et al. 2020). Consequently, unless the horizontal mixing of the disk material is high, our result suggests that the atmospheric
+enrichment of WASP-96 b occurred within the soot line.
+Additionally, we run GGChem equilibrium chemistry
+models (Woitke et al. 2018) at the measured stellar C/O
+to assess whether WASP-96 b’s carbon-depleted atmosphere results from solid enrichment in a carbon-rich
+disk. Our models suggest that the solid phase remains
+oxygen-rich even at the elevated C/O, as is the case for
+WASP-96. It is not until the C/O ratio exceeds ∼ 1.07
+(Woitke et al. 2018) that graphite begins to condense,
+at which point the solid becomes carbon-rich. This implies that a sub-stellar atmospheric C/O requires enrichment by solid material that is both oxygen-rich and
+refractory-rich—consistent with solids that were thermally processed inside the soot line. This is consistent
+with our argument above.
+We further attempt to infer WASP-96 b’s accretion
+history through constraints on the planet’s core massfraction. We use interior models from Thorngren et al.
+(2016) with updated H/He EOS (Chabrier et al. 2019)
+and parametrization of the amount of metal in the core
+vs in the envelope. We use a Bayesian retrieval similar
+to Thorngren & Fortney (2019) to match our models
+of WASP-96 b. We input the mass from Hellier et al.
+(2014c) and the radius, equilibrium temperature, atmospheric metallcity, and age measured in this work to
+
+Comprehensive Analysis of WASP-96
+constrain the interior model. The posteriors are sampled with the Metropolis-Hastings MCMC algorithm.
+Our interior modeling constrains the core mass at
+Mc = 43+8
+−15 M⊕ (Figure 16). Given the planet’s relatively high density for its equilibrium temperature and
+the low observed atmospheric metallicity, the presence
+of a substantial core is therefore expected, as the low atmospheric enrichment would suggest that a significant
+fraction of the planet’s heavy elements is sequestered in
+a central core rather than mixed throughout the envelope. Forming such a massive core likely requires access
+to a locally enhanced reservoir of solids during the early
+stages of planet formation, as assembling tens of Earth
+masses in heavy elements is not easily achievable under
+standard disk conditions. This could, therefore, support
+the scenario in which the core of WASP-96 b formed
+outside of the water-ice line, where solid surface densities are enhanced by the presence of volatile ices, facilitating the rapid core accretion of tens of Earth masses
+of metals (Pollack et al. 1996). Once the core reached
+a sufficient mass to trigger runaway gas accretion, the
+planet may have undergone disk-driven migration towards its current close-in orbit (Lin et al. 1996). The
+planet could then have accreted a substantial portion of
+its atmosphere inside the carbon soot line, which could
+also explain the elevated ∆ log10 (R/O) and substellar
+C/O ratio.
+8. CONCLUSION
+
+In this work, we have revisited the NIRISS/SOSS
+data of WASP-96 b with an updated calibration pipeline
+based on FIREFLy and combined it with existing VLT,
+HST, and Spitzer data to produce a panchromatic view
+of the planet’s atmosphere. Our reanalysis of the
+JWST/NIRISS SOSS observations finds no evidence for
+the previously reported blue optical slope and inhomogeneous clouds, which is consistent with pre-JWST results.
+Instead, the combined spectrum is well explained by an
+isothermal atmosphere at solar and substellar metallicity, C/O ratio, global gray cloud deck at moderate altitudes, and detections of Na, K, and H2 O. The SOSSonly data is not sufficient to confidently constrain Na
+and K, and the short-wavelength VLT data significantly
+contributes to the robustness of the detections. We
+attribute the updated calibration method in the jwst
+pipeline as the most likely cause of the difference between our result and that reported by Radica et al.
+(2023) and Taylor et al. (2023). To isolate the effect
+of calibration, we re-reduced the dataset using the same
+reduction pipeline adopted by those studies but with
+the updated version of the jwst pipeline and calibration
+files. This re-reduction yields a spectrum that is nearly
+
+xxi
+
+identical to our FIREFLy result (Figure 15), demonstrating that the updated calibration alone can account
+for the differences in the inferred atmospheric properties.
+Tracking down which change made in the jwst pipeline
+and calibration files led to this difference is out of the
+scope of this work, and requires future investigations.
+We detect tentative evidence of limb asymmetry in the
+Na feature through the wavelength-dependent variations
+of the mid-transit time, which may suggest differences
+in sodium abundance between the morning and evening
+terminators. Additionally, we derive the stellar density
+using the JWST data and infer a precise age for WASP96 of 6.6 ± 0.7. We also present a self-consistent elemental abundance analysis of WASP-96 using an archival
+Magellan/MIKE spectrum (Table 4).
+Combining atmospheric and stellar characterizations,
+we demonstrate that we are able to speculate WASP-96
+b’s evolutionary history. Our interior modeling reveals
+a massive core of 43+8
+−15 M⊕ , and our atmospheric retrievals suggest a super-stellar refractory-to-oxygen ratio ∆ log10 (R/O) and a substellar C/O ratio, although
+no carbon-bearing species are confidently constrained
+at the resolution given by Spitzer and the C/O ratio
+is informed solely by the assumption of chemical equilibrium. Together, these findings imply that WASP-96
+b may have undergone disk-driven migration from outside the water-ice line, where high solid surface densities contribute to the buildup of the massive core, to
+inside the carbon soot line, where the planet accreted
+its refractory-rich and carbon-poor atmosphere. These
+combined insights provide important constraints on the
+formation and migration history of WASP-96 b.
+The SOSS-only data is only able to provide an upper limit of CO2 , CO, CH4 , and H2 S, while the combined spectrum provides tighter constraints of these
+species. However, these species are not robustly constrained at the resolution afforded by Spitzer. The upcoming JWST/NIRSPec G395H that covers 2.87 - 5.14
+µm will inform us more definitively of the presence of
+these carbon-bearing species.
+ACKNOWLEDGEMENTS
+We thank the anonymous referee for their helpful comments, which significantly improved the quality of this
+paper.
+This work is based on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The
+data were obtained from the Mikulski Archive for Space
+Telescopes at the Space Telescope Science Institute,
+which is operated by the Association of Universities
+for Research in Astronomy, Inc., under NASA contract
+NAS 5-03127 for JWST. This work is based on obser-
+
+xxii
+
+Wang et al.
++9.32
+M = 152.61−9.60
+
+45
+30
+15
+
+Mc
+
+60
+
++7.76
+Mc = 42.72−15.18
+
+18
+06
+
+0.
+
+12
+
+0.
+
+Ze
+
+0.
+
+24
+
++0.08
+Ze = 0.05−0.03
+
+0
+−
+
+2
+
+H
+
+2
+
+4
+
+0.
+
++1.00
+H = −0.14−1.00
+
+H
+
+5
+
+0
+
+5
+
+6.
+
+7.
+
+4
+
+4.
+
+2
+
+2
+−
+
+0
+
+4
+−
+
+24
+
+18
+
+Ze
+
+0.
+
+12
+
+0.
+
+06
+
+Mc
+
+0.
+
+0.
+
+60
+
+45
+
+30
+
+15
+
+0
+
+0
+
+M
+
+18
+
+0
+
+16
+
+14
+
+12
+
+0
+
+4.
+
+5
+
+6.
+
+0
+
+t
+
+7.
+
+5
+
+−
+
+4
+
++0.60
+t = 6.40−0.60
+
+t
+
+Figure 16. Corner plot of the posterior planet mass (M⊕ ), core mass (M⊕ ), envelope metallicity (unitless), heat factor
+(unitless), and age (Gyr) from the retrieval of the interior model. The heat factor represents the deviation from the mean in
+the hot Jupiter heating distribution of Thorngren & Fortney (2018). Our retrieval indicates a detection of a relatively massive
+core (43+8
+−15 M⊕ ).
+
+vations with the NASA/ESA Hubble Space Telescope
+(GO-15469, Nikolov et al. 2018b), obtained at the Space
+Telescope Science Institute (STScI) operated by AURA,
+Inc. This work is based on observations made with the
+Spitzer Space Telescope Nikolov et al. (2019), which is
+operated by the Jet Propulsion Laboratory, California
+Institute of Technology, under a contract with NASA.
+This paper includes data gathered with the 6.5-meter
+Magellan Telescopes located at Las Campanas Observatory, Chile.
+Some of the data presented in this article were obtained from the Mikulski Archive for Space Telescopes
+(MAST) at the Space Telescope Science Institute. The
+
+specific observations analyzed can be accessed via doi:
+10.17909/xpp6-xh70.
+L.C.W. gratefully acknowledges support from Johns
+Hopkins University via a Summer Bloomberg Distinguished Professor Fellowship Award, which enabled participation in Sing’s exoplanet group and facilitated the
+preliminary contributions to this study. L.C.W is grateful for the fruitful discussions with Adam Langeveld,
+Gavin Wang, Guangwei Fu, and Kevin Schlaufman.
+L.C.W thanks Stefanie Sun and David Tao for their music. L.C.W thanks JHU Music Dynasty for countless
+therapeutic sessions through A Cappella.
+
+xxiii
+
+Comprehensive Analysis of WASP-96
+APPENDIX
+
+A. ADDITIONAL PLOTS
+RP (RJup) = 1.17+0.01
+0.03
+
+90 120 150
+0
+0
+0
+30
+
+0
+
+60
+
+0
+
+Temp
+
+Temp = 1247.67+131.13
+132.80
+
+2
+4
+
+log Pcloud
+
+0
+
+2
+
+log Pcloud = 1.56+0.41
+0.97
+
+1.5
+0.0
+1.5
+3.0
+
+log(haze factor f)
+
+log(haze factor f) = 0.72+1.00
+0.81
+
+0
+4
+8
+
+CH4 = 8.31+3.63
+4.35
+
+CH4
+
+12
+
+8
+
+4
+
+patchiness
+
+patchiness = 0.96+0.03
+0.05
+
+0
+0
+0
+1
+1
+0 .80 .88 .96 .04 .12 12
+
+scattering slope
+
+4
+
+scattering slope = 4.51+2.72
+2.31
+
+H2 O
+
+12
+
+8
+
+4
+
+0
+
+H2O = 3.26+0.72
+0.40
+
+CO
+
+12
+
+8
+
+4
+
+0
+
+CO = 8.22+4.40
+4.37
+
+CO2
+
+12
+
+8
+
+4
+
+0
+
+CO2 = 4.18+0.87
+4.44
+
+H2 S
+
+12
+
+8
+
+4
+
+0
+
+H2S = 4.96+1.93
+6.64
+
+12
+
+8
+
+K
+
+4
+
+0
+
+K = 6.86+1.80
+0.98
+
+Na
+
+RP (RJup)
+
+log(haze factor f)
+
+scattering slope
+
+CH4
+
+H2 O
+
+CO
+
+CO2
+
+H2 S
+
+K
+
+4
+
+0
+
+8
+
+12
+
+4
+
+0
+
+8
+
+12
+
+4
+
+0
+
+8
+
+12
+
+4
+
+0
+
+8
+
+12
+
+4
+
+0
+
+8
+
+12
+
+4
+
+0
+
+8
+
+12
+
+2
+1.1
+
+4
+
+4
+1.0
+
+0
+
+6
+0.9
+
+8
+
+8
+0.8
+
+patchiness
+
+12
+
+0
+0.8
+
+4
+
+4
+
+8
+
+0
+
+12
+
+1.5
+
+1.5
+
+3.0
+
+0.0
+
+2
+
+log Pcloud
+
+2
+
+4
+
+0
+
+0
+
+00
+
+15
+
+0
+
+00
+
+90
+
+Temp
+
+12
+
+0
+
+60
+
+2.0
+
+30
+
+1.6
+
+1.2
+
+0.8
+
+0.4
+
+12
+
+8
+
+4
+
+0
+
+Na = 10.22+3.17
+3.01
+
+Na
+
+Figure A1. Corner plot for free retrieval with only JWST NIRISS/SOSS data. The retrieval is performed with petitRADTRANS with the isothermal PT-profile. The result is obtained from our hierarchical model 4 (isothermal model with inhomogeneous clouds and hazes).
+
+REFERENCES
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023,
+Nature, 614, 653, doi: 10.1038/s41586-022-05590-4
+
+Albert, L., Lafrenière, D., Doyon, R., et al. 2023,
+Publications of the Astronomical Society of the Pacific,
+135, 075001, doi: 10.1088/1538-3873/acd7a3
+
+xxiv
+
+Wang et al.
+RP (RJup) = 1.17+0.01
+0.02
+
+90 120 150
+0
+0
+0
+30
+
+0
+
+60
+
+0
+
+Temp
+
+Temp = 1196.38+133.17
+133.45
+
+2
+4
+
+log Pcloud
+
+0
+
+2
+
+log Pcloud = 1.52+0.41
+0.86
+
+0.0
+1.5
+3.0
+
+haze factor f
+
+1.5
+
+haze factor f = 1.00+0.80
+0.65
+
+0
+4
+8
+
+patchiness = 0.97+0.02
+0.04
+
+1.0
+6
+0.9
+0.8
+
+8
+
+patchiness
+
+4
+
+12
+
+scattering slope
+
+4
+
+scattering slope = 4.59+2.99
+2.32
+
+SOSS offset
+0.0 0.0 0.0 0.0 0.0
+00 00 00 00 00
+0 12 08 04 00 04
+
+SOSS offset = 0.00+0.00
+0.00
+
+CH4
+
+12
+
+8
+
+4
+
+CH4 = 5.81+1.55
+6.07
+
+H2 O
+
+12
+
+8
+
+4
+
+0
+
+H2O = 3.12+0.65
+0.40
+
+CO
+
+12
+
+8
+
+4
+
+0
+
+CO = 8.60+4.23
+4.19
+
+CO2
+
+12
+
+8
+
+4
+
+0
+
+CO2 = 8.53+4.10
+4.21
+
+H2 S
+
+12
+
+8
+
+4
+
+0
+
+H2S = 4.57+1.59
+7.11
+
+12
+
+8
+
+K
+
+4
+
+0
+
+K = 7.05+1.61
+1.03
+
+Na
+
+patchiness
+
+SOSS offset
+
+CH4
+
+CO
+
+CO2
+
+H2 S
+
+K
+
+4
+
+8
+
+0
+
+12
+
+4
+
+0
+
+8
+
+12
+
+4
+
+0
+
+8
+
+4
+
+0
+
+12
+
+8
+
+12
+
+4
+
+0
+
+8
+
+4
+
+12
+
+8
+H2 O
+
+0
+
+12
+
+4
+
+0
+
+8
+
+12
+
+1.0
+4
+
+0.9
+6
+
+0.8
+8
+
+4
+
+scattering slope
+
+4
+
+8
+
+0
+
+12
+
+1.5
+
+haze factor f
+
+1.5
+
+3.0
+
+0.0
+
+2
+
+2
+
+4
+
+2.0
+
+1.6
+
+0
+
+log Pcloud
+
+01
+0.0 2
+00
+0
+0.0 8
+00
+0.0 04
+00
+0
+0.0 0
+00
+04
+
+Temp
+
+0.0
+0
+
+RP (RJup)
+
+30
+0
+60
+0
+90
+0
+12
+00
+15
+00
+
+1.2
+
+0.8
+
+0.4
+
+12
+
+8
+
+4
+
+0
+
+Na = 4.81+1.65
+0.84
+
+Na
+
+Figure A2. Similar to Figure A1, but showing corner plot for free retrieval with joint JWST NIRISS/SOSS, HST, VLT, and
+Spitzer data.
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664, doi: 10.1038/s41586-022-05591-3
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, A&A, 628, A120,
+doi: 10.1051/0004-6361/201935593
+Anderson, D. E., Bergin, E. A., Blake, G. A., et al. 2017,
+ApJ, 845, 13, doi: 10.3847/1538-4357/aa7da1
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Barman, T. S., Konopacky, Q. M., Macintosh, B., &
+Marois, C. 2015, The Astrophysical Journal, 804, 61
+Batygin, K., Bodenheimer, P. H., & Laughlin, G. P. 2016,
+ApJ, 829, 114, doi: 10.3847/0004-637X/829/2/114
+
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al. 2024,
+arXiv e-prints, arXiv:2403.03325,
+doi: 10.48550/arXiv.2403.03325
+Boley, A. C., Granados Contreras, A. P., & Gladman, B.
+2016, ApJL, 817, L17, doi: 10.3847/2041-8205/817/2/L17
+Bonomo, A. S., Desidera, S., Benatti, S., et al. 2017, A&A,
+602, A107, doi: 10.1051/0004-6361/201629882
+Boucher, A., Lafreniére, D., Pelletier, S., et al. 2023,
+MNRAS, 522, 5062, doi: 10.1093/mnras/stad1247
+Bourrier, V., Lecavelier des Etangs, A., Ehrenreich, D.,
+et al. 2018, A&A, 620, A147,
+doi: 10.1051/0004-6361/201833675
+Bourrier, V., Ehrenreich, D., Lendl, M., et al. 2020, A&A,
+635, A205, doi: 10.1051/0004-6361/201936640
+
+xxv
+
+Comprehensive Analysis of WASP-96
+
+Residual [ppm]
+
+Transit Depth [ppm]
+
+16000
+
+Supreme-SPOON (This Work)
+Radica et al. (2023)
+
+16000
+
+15500
+
+15500
+
+15000
+
+15000
+
+14500
+
+14500
+
+14000
+
+14000
+
+13500
+
+13500
+
+13000
+2000 0.6
+1000
+0
+1000
+2000
+0.6
+
+Flat fit
+Power-law fit
+
+2
+0.7
+flat
+
+0.7
+
+2
+powerlaw = 3.0
+
+0.8 1.0
+
+1.5
+
+2.0
+
+2.5
+
+0.8 1.0
+
+1.5
+
+2.0
+
+2.5
+
+Wavelength [Micron]
+
+13000
+2000
+1000
+0
+1000
+2000
+
+Figure A3. Same as Figure 6 and Figure 15, but comparing the NIRISS/SOSS spectrum published by Radica et al. (2023)
+and that reduced by Supreme-SPOON using the most up-to-date JWST calibration methods. We perform the same power-law
+fit vs flat line fit to the residuals as in previous figures; the power-law provides a better fit with ∆χ2 of 3.0. The presence of a
+power-law slope seen at the residuals in both this figure and Figure 6 isolates JWST calibration methods as the likely cause of
+such difference.
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+A&A, 564, A125, doi: 10.1051/0004-6361/201322971
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2023,
+JWST Calibration Pipeline, 1.13.1, Zenodo,
+doi: 10.5281/zenodo.6984365
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, A&A, 623,
+A161, doi: 10.1051/0004-6361/201834384
+Chabrier, G., Mazevet, S., & Soubiran, F. 2019, ApJ, 872,
+51, doi: 10.3847/1538-4357/aaf99f
+Chachan, Y., Knutson, H. A., Lothringer, J., & Blake, G. A.
+2023, ApJ, 943, 112, doi: 10.3847/1538-4357/aca614
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, The Astrophysical Journal, 568, 377
+Choi, J., Dotter, A., Conroy, C., et al. 2016, ApJ, 823, 102,
+doi: 10.3847/0004-637X/823/2/102
+Coulombe, L.-P., Benneke, B., Challener, R., et al. 2023,
+Nature, 620, 292, doi: 10.1038/s41586-023-06230-1
+Coulombe, L.-P., Radica, M., Benneke, B., et al. 2025,
+Nature Astronomy, 9, 512,
+doi: 10.1038/s41550-025-02488-9
+Cridland, A. J., Eistrup, C., & van Dishoeck, E. F. 2019,
+A&A, 627, A127, doi: 10.1051/0004-6361/201834378
+
+Dobbs-Dixon, I., Agol, E., & Burrows, A. 2012, ApJ, 751,
+87, doi: 10.1088/0004-637X/751/2/87
+Eastman, J. D., Diamond-Lowe, H., & Tayar, J. 2023, AJ,
+166, 132, doi: 10.3847/1538-3881/aceda2
+Ehrenreich, D., Lecavelier Des Etangs, A., Hébrard, G.,
+et al. 2008, A&A, 483, 933,
+doi: 10.1051/0004-6361:200809460
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+580, 597
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+580, 597, doi: 10.1038/s41586-020-2107-1
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Fisher, C., Taylor, J., Parmentier, V., et al. 2024, MNRAS,
+535, 27, doi: 10.1093/mnras/stae2240
+Fortney, J. J., Demory, B.-O., Désert, J.-M., et al. 2011,
+ApJS, 197, 9, doi: 10.1088/0067-0049/197/1/9
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M.,
+
+Darveau-Bernier, A., Albert, L., Talens, G. J., et al. 2022,
+
+et al. 2024, MNRAS, 528, 3354,
+
+PASP, 134, 094502, doi: 10.1088/1538-3873/ac8a77
+
+doi: 10.1093/mnras/stad3813
+
+xxvi
+
+Wang et al.
+
+Fournier-Tondreau, M., Pan, Y., Morel, K., et al. 2025,
+MNRAS, 539, 422, doi: 10.1093/mnras/staf489
+
+Lodders, K. 2021, SSRv, 217, 44,
+doi: 10.1007/s11214-021-00825-8
+
+Fu, G., Espinoza, N., Sing, D. K., et al. 2022, ApJL, 940,
+L35, doi: 10.3847/2041-8213/ac9977
+
+Lodders, K., & Fegley, B. 2002, Icarus, 155, 393,
+doi: 10.1006/icar.2001.6740
+
+Garhart, E., Deming, D., Mandell, A., et al. 2020, AJ, 159,
+137, doi: 10.3847/1538-3881/ab6cff
+
+Lothringer, J. D., Fu, G., Sing, D. K., & Barman, T. S.
+2020, ApJL, 898, L14, doi: 10.3847/2041-8213/aba265
+
+Gressier, A., Lecavelier des Etangs, A., Sing, D. K., et al.
+2023, A&A, 672, A34, doi: 10.1051/0004-6361/202244429
+
+Lothringer, J. D., Rustamkulov, Z., Sing, D. K., et al. 2021,
+ApJ, 914, 12, doi: 10.3847/1538-4357/abf8a9
+
+Grillmair, C. J., Charbonneau, D., Burrows, A., et al. 2007,
+ApJL, 658, L115, doi: 10.1086/513741
+
+Lothringer, J. D., Bennett, K. A., Sing, D. K., et al. 2025,
+AJ, 169, 274, doi: 10.3847/1538-3881/adc117
+
+Guillot, T. 2010, A&A, 520, A27,
+doi: 10.1051/0004-6361/200913396
+
+Louden, T., & Wheatley, P. J. 2015, ApJL, 814, L24,
+doi: 10.1088/2041-8205/814/2/L24
+
+Hargreaves, R. J., Gordon, I. E., Rey, M., et al. 2020,
+ApJS, 247, 55, doi: 10.3847/1538-4365/ab7a1a
+
+Louie, D. R., Mullens, E., Alderson, L., et al. 2025, AJ,
+169, 86, doi: 10.3847/1538-3881/ad9688
+
+Hellier, C., Anderson, D. R., Collier Cameron, A., et al.
+2014a, MNRAS, 440, 1982, doi: 10.1093/mnras/stu410
+
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+A&A, 573, A90, doi: 10.1051/0004-6361/201423804
+
+—. 2014b, MNRAS, 440, 1982, doi: 10.1093/mnras/stu410
+—. 2014c, MNRAS, 440, 1982, doi: 10.1093/mnras/stu410
+
+McGruder, C. D., López-Morales, M., Kirk, J., et al. 2022,
+AJ, 164, 134, doi: 10.3847/1538-3881/ac7f2e
+
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6, doi: 10.1051/0004-6361/201219058
+
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Nature, 614, 649, doi: 10.1038/s41586-022-05269-w
+
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+Astronomy &amp; Astrophysics, 627, A67,
+doi: 10.1051/0004-6361/201935470
+
+Kass, R. E., & Raftery, A. E. 1995, Journal of the american
+statistical association, 90, 773
+
+Morton, T. D. 2015, isochrones: Stellar model grid package,
+Astrophysics Source Code Library, record ascl:1503.010
+
+Kesseli, A. Y., & Snellen, I. A. G. 2021, ApJL, 908, L17,
+doi: 10.3847/2041-8213/abe047
+
+Mukherjee, S., Fortney, J. J., Wogan, N. F., Sing, D. K., &
+Ohno, K. 2024, arXiv e-prints, arXiv:2410.17169,
+doi: 10.48550/arXiv.2410.17169
+
+Kipping, D. M. 2013, MNRAS, 435, 2152,
+doi: 10.1093/mnras/stt1435
+Kirk, J., Ahrer, E.-M., Claringbold, A. B., et al. 2025,
+MNRAS, 537, 3027, doi: 10.1093/mnras/staf208
+Kreidberg, L. 2015, PASP, 127, 1161, doi: 10.1086/683602
+Krijt, S., Bosman, A. D., Zhang, K., et al. 2020, ApJ, 899,
+134, doi: 10.3847/1538-4357/aba75d
+Lecavelier Des Etangs, A., Pont, F., Vidal-Madjar, A., &
+Sing, D. 2008, A&A, 481, L83,
+doi: 10.1051/0004-6361:200809388
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+Li, J., Bergin, E. A., Blake, G. A., Ciesla, F. J., &
+Hirschmann, M. M. 2021, Science Advances, 7, eabd3632,
+doi: 10.1126/sciadv.abd3632
+Lin, D. N. C., Bodenheimer, P., & Richardson, D. C. 1996,
+Nature, 380, 606, doi: 10.1038/380606a0
+Line, M. R., & Parmentier, V. 2016, ApJ, 820, 78,
+doi: 10.3847/0004-637X/820/1/78
+Liu, R., Wang, L.-C., Rustamkulov, Z., & Sing, D. K. 2025,
+arXiv e-prints, arXiv:2504.08903.
+https://arxiv.org/abs/2504.08903
+
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024,
+Nature Astronomy, 8, 1562,
+doi: 10.1038/s41550-024-02367-9
+Newville, M., Stensitzki, T., Allen, D. B., & Ingargiola, A.
+2014, LMFIT: Non-Linear Least-Square Minimization
+and Curve-Fitting for Python, 0.8.0, Zenodo,
+doi: 10.5281/zenodo.11813
+Nikolov, N., & Sainsbury-Martinez, F. 2015, ApJ, 808, 57,
+doi: 10.1088/0004-637X/808/1/57
+Nikolov, N., Sing, D., Fortney, J., et al. 2019,
+Characterizing a new prototype Saturn-mass exoplanet
+with the clearest atmosphere yet, Spitzer Proposal ID
+#14255
+Nikolov, N., Sing, D. K., Fortney, J. J., et al. 2018a,
+Nature, 557, 526, doi: 10.1038/s41586-018-0101-7
+Nikolov, N., Evans, T. M., Spake, J., et al. 2018b,
+Characterizing a new prototype Saturn-mass exoplanet
+with the clearest atmosphere yet, HST Proposal. Cycle
+25, ID. #15469
+Nikolov, N. K., Sing, D. K., Spake, J. J., et al. 2022,
+MNRAS, 515, 3037, doi: 10.1093/mnras/stac1530
+
+Comprehensive Analysis of WASP-96
+Okamoto, T., & Ida, S. 2024, A&A, 692, A11,
+doi: 10.1051/0004-6361/202451908
+Petit dit de la Roche, D. J. M., Chakraborty, H., Lendl,
+M., et al. 2024, arXiv e-prints, arXiv:2410.18663,
+doi: 10.48550/arXiv.2410.18663
+Piaulet-Ghorayeb, C., Benneke, B., Radica, M., et al. 2024,
+ApJL, 974, L10, doi: 10.3847/2041-8213/ad6f00
+Pollack, J. B., Hubickyj, O., Bodenheimer, P., et al. 1996,
+Icarus, 124, 62, doi: 10.1006/icar.1996.0190
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Pontoppidan, K. M., Barrientes, J., Blome, C., et al. 2022,
+ApJL, 936, L14, doi: 10.3847/2041-8213/ac8a4e
+Radica, M., Albert, L., Taylor, J., et al. 2022, PASP, 134,
+104502, doi: 10.1088/1538-3873/ac9430
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023,
+MNRAS, 524, 835, doi: 10.1093/mnras/stad1762
+Ramı́rez, I., Meléndez, J., Bean, J., et al. 2014, A&A, 572,
+A48, doi: 10.1051/0004-6361/201424244
+Reggiani, H., Galarza, J. Y., Schlaufman, K. C., et al. 2024,
+The Astronomical Journal, 167, 45,
+doi: 10.3847/1538-3881/ad0f93
+Reggiani, H., Schlaufman, K. C., Healy, B. F., Lothringer,
+J. D., & Sing, D. K. 2022, AJ, 163, 159,
+doi: 10.3847/1538-3881/ac4d9f
+Ross, A., Reggiani, H., Schlaufman, K. C., Plotnykov, M.,
+& Valencia, D. 2025, arXiv e-prints, arXiv:2508.16421,
+doi: 10.48550/arXiv.2508.16421
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Rustamkulov, Z., Schlaufman, K., Sing, D., et al. 2025, in
+American Astronomical Society Meeting Abstracts, Vol.
+243, American Astronomical Society Meeting Abstracts,
+341.09
+Rustamkulov, Z., Sing, D. K., Liu, R., & Wang, A. 2022,
+ApJL, 928, L7, doi: 10.3847/2041-8213/ac5b6f
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Schmidt, S. P., MacDonald, R. J., Tsai, S.-M., et al. 2025,
+arXiv e-prints, arXiv:2501.18477,
+doi: 10.48550/arXiv.2501.18477
+Seidel, J. V., Borsa, F., Pino, L., et al. 2023, A&A, 673,
+A125, doi: 10.1051/0004-6361/202245800
+
+xxvii
+
+Sing, D. K., Wakeford, H. R., Showman, A. P., et al. 2015,
+MNRAS, 446, 2428, doi: 10.1093/mnras/stu2279
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831, doi: 10.1038/s41586-024-07395-z
+Skilling, J. 2004, AIP Conference Proceedings, 735, 395,
+doi: 10.1063/1.1835238
+Sozzetti, A., Torres, G., Charbonneau, D., et al. 2007, ApJ,
+664, 1190, doi: 10.1086/519214
+Spake, J. J., Sing, D. K., Wakeford, H. R., et al. 2021,
+MNRAS, 500, 4042, doi: 10.1093/mnras/staa3116
+Swain, M. R., Bouwman, J., Akeson, R. L., Lawler, S., &
+Beichman, C. A. 2008, ApJ, 674, 482,
+doi: 10.1086/523832
+Tayar, J., Claytor, Z. R., Huber, D., & van Saders, J. 2022,
+ApJ, 927, 31, doi: 10.3847/1538-4357/ac4bbc
+Taylor, J., Parmentier, V., Irwin, P. G. J., et al. 2020,
+MNRAS, 493, 4342, doi: 10.1093/mnras/staa552
+Taylor, J., Radica, M., Welbanks, L., et al. 2023, MNRAS,
+524, 817, doi: 10.1093/mnras/stad1547
+Thorngren, D., & Fortney, J. J. 2019, ApJL, 874, L31,
+doi: 10.3847/2041-8213/ab1137
+Thorngren, D., Gao, P., & Fortney, J. J. 2019, ApJL, 884,
+L6, doi: 10.3847/2041-8213/ab43d0
+Thorngren, D. P., & Fortney, J. J. 2018, AJ, 155, 214,
+doi: 10.3847/1538-3881/aaba13
+Thorngren, D. P., Fortney, J. J., Murray-Clay, R. A., &
+Lopez, E. D. 2016, ApJ, 831, 64,
+doi: 10.3847/0004-637X/831/1/64
+Thorngren, D. P., Sing, D. K., & Mukherjee, S. 2025, arXiv
+e-prints, arXiv:2510.00169.
+https://arxiv.org/abs/2510.00169
+Woitke, P., Helling, C., Hunter, G. H., et al. 2018, A&A,
+614, A1, doi: 10.1051/0004-6361/201732193
+Yip, K. H., Changeat, Q., Edwards, B., et al. 2021, AJ,
+161, 4, doi: 10.3847/1538-3881/abc179
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., &
+Waldmann, I. P. 2017, A&A, 605, A95,
+doi: 10.1051/0004-6361/201731026
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+
+

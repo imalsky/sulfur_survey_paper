@@ -1,0 +1,5485 @@
+Cloudy mornings and clear evenings on a gas giant
+arXiv:2505.10910v2 [astro-ph.EP] 22 May 2026
+
+exoplanet
+Sagnick Mukherjee1,2,3∗ , David K. Sing1,4 , Guangwei Fu1 , Kevin B. Stevenson5 ,
+Stephen P. Schmidt1 , Harry Baskett6 , Mei Ting Mak6,7 , Patrick McCreery1 ,
+Natalie H. Allen1 , Katherine A. Bennett4 , Duncan A. Christie8 , Carlos Gascón9,10 ,
+Jayesh Goyal11,12 , Éric Hébrard6 , Joshua D. Lothringer13 ,
+Mercedes López-Morales13 , Jacob Lustig-Yaeger5 , Erin M. May5 , L. C. Mayorga5 ,
+Nathan Mayne6 , Lakeisha M. Ramos Rosado1 , Henrique Reggiani14 ,
+Zafar Rustamkulov4 , Kevin C. Schlaufman1 , Kristin S. Sotzen5 , Daniel Thorngren1 ,
+Le-Chris Wang1 , Maria Zamyatina6
+1 William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, USA.
+2 Department of Astronomy and Astrophysics, University of California, Santa Cruz, USA.
+3 School of Earth and Space Exploration, Arizona State University, Tempe, USA.
+4 Department of Earth & Planetary Sciences, Johns Hopkins University, Baltimore, USA
+5 Johns Hopkins Applied Physics Laboratory, Laurel, USA.
+6 Department of Physics and Astronomy, University of Exeter, Exeter, UK
+7 Atmospheric, Oceanic, and Planetary Physics Department, University of Oxford, Oxfordshire, UK
+8 Max Planck Institute for Astronomy, Heidelberg, Germany
+9 Center for Astrophysics, Harvard & Smithsonian, Cambridge, USA
+10 Institut d’Estudis Espacials de Catalunya, Barcelona, Spain
+11 School of Earth & Planetary Sciences, National Institute of Science Education and Research, Jatni, India
+
+1
+
+12 Homi Bhabha National Institute, Training School Complex, Anushaktinagar, Mumbai, India
+13 Space Telescope Science Institute, Baltimore, USA
+14 Gemini South, Gemini Observatory, National Science Foundation’s
+
+National Optical-Infrared Astronomy Research Laboratory, La Serena, Chile
+∗ Corresponding author. Email: smukhe50@asu.edu
+
+The spectra of exoplanet atmospheres are affected by aerosols (clouds and
+hazes) of uncertain origin. Proposed aerosol formation mechanisms include gas
+condensation or photochemical reactions. We measure the transmission spectrum
+of the tidally locked gas giant exoplanet WASP-94A b and identify asymmetry in
+its atmosphere. The morning limb is cooler and cloudy, while the evening limb is
+hotter and exhibits gaseous H2 O absorption features. We interpret this difference
+as due to the formation of cloud droplets near the morning limb, which evaporate
+during circulation to the evening limb. The dominant aerosols are clouds cycling
+between the day and night sides of the atmosphere, not photochemical hazes. The
+resulting asymmetry can severely bias chemical abundance measurements, unless
+limb-resolved spectroscopy is available.
+Aerosols are ubiquitous in the atmospheres of planets in the Solar System (1) and have been
+observed in exoplanet atmospheres (2–4). Aerosols affect the observed spectra of exoplanet atmospheres by muting gaseous absorption features, introducing additional spectral features, and
+changing the continuum slope (3, 5–7). Physically, aerosols can cause atmospheric heating or
+cooling, and alter atmospheric chemistry. There is limited information about the nature of these
+aerosols, their three dimensional (3D) atmospheric distribution, and the physical processes that
+determine their properties. It is debated whether aerosols in the atmospheres of highly irradiated
+giant exoplanets (known as hot Jupiters) are predominantly clouds formed through condensation
+of minerals from atmospheric gases (7, 8) or hazes produced by photochemical reactions driven by
+ultraviolet (UV) radiation from the host star (9–11).
+
+2
+
+The physical processes that govern aerosols in hot Jupiters – 3D atmospheric circulation, aerosol
+response to temperature, and UV irradiation, are uncertain inputs to atmospheric models of these
+planets (12–15). Simulations predict that atmospheric circulation can transport aerosols across a
+large fraction of the planet’s circumference or depth of its atmosphere (12–14), and that aerosols
+respond to 3D temperature gradients via evaporation, condensation, and chemical reactions (16–18).
+Theoretical estimates of the circulation timescales and aerosol particle sizes are uncertain by orders
+of magnitude (19, 20).
+Several observational techniques have been employed to investigate aerosols, including phasecurve observations that probe various phases of the planet as it orbits the host star (5, 21). Infrared
+phase-curves constrain the 3D structure of exoplanet atmospheres, but if the targeted planet has
+abundant aerosols, this technique leads to degeneracies between the inferred thermal and cloud
+properties (22, 23). Spectroscopic techniques at high spectral resolution that spatially separate the
+leading and trailing terminators (or limbs) of the planet (known as limb-resolved spectroscopy)
+have shown chemical asymmetry between the limbs of some hot Jupiters (4, 24), which might be
+due to condensation of gases in the colder night-side of the planet. However, that technique does
+not directly probe aerosols, so alternative physical mechanisms have been proposed to explain these
+asymmetries (25, 26).
+Limb-resolved transmission spectroscopy at low spectral resolution (27–29) uses transit light
+curves (the stellar flux as a function of time as the exoplanet passes between the star and the
+observer) to separately measure the transit depths for the leading morning limb and the trailing
+evening limb of the planet (30, 31). This technique demonstrated limb asymmetry in two gas giant
+exoplanets, driven by temperature difference between the limbs (27, 28). Those studies did not find
+signatures of scattering driven by aerosols in either limb.
+Uncertainties in aerosol physics limit our understanding of the formation and evolution of a wide
+variety of exoplanetary systems. The chemical compositions of exoplanets are typically inferred
+from measurements of their atmospheres (32, 33), but key uncertainties in the aerosol physics can
+bias these measurements (34–36).
+
+3
+
+Observations of WASP-94A b
+The hot Jupiter exoplanet WASP-94A b has a mass of 0.456 Jupiter masses (MJupiter ) and a radius
+of 1.72 Jupiter radii (RJupiter ) (37). We observed a single transit of WASP-94A b using the James
+Webb Space Telescope (JWST). The Near Infrared Imager and Slitless Spectrograph (NIRISS)
+instrument was used to obtain low-resolution time-resolved spectra between 0.8 to 2.8 μm (38).
+We construct white light curves of the transit in two broadband wavelength ranges covering strong
+H2 O absorption features, 0.9 to 1.2 μm and 1.35 to 1.5 μm, using the Fast InfraRed Exoplant
+Fitting Lyghtcurve Suite (FIREFLy) analysis pipeline (38, 39). We then fitted the data using two
+models with different assumed planet shapes: a spherically symmetric model and a model with
+limb-to-limb asymmetry (30,31,38). We initially fitted only the 0.9 to 1.2 μm band to constrain the
+planetary system parameters, including the mid-transit time (𝑇0 ) in each model. We then used the
+best-fitting 𝑇0 values from the 0.9 to 1.2 μm light curve as fixed parameters in the model fitting of
+the 1.35 to 1.5 μm band, in both models.
+Fig. 1A shows the observed light curve and both best-fitting models for the 1.35 to 1.5 μm
+band. The residuals for the asymmetric limb model (Fig. 1B) are consistent with zero, whereas
+those of the spherical planet model (Fig. 1C) show substantial deviations during ingress and egress.
+We calculate that the data prefer the asymmetric limb model over the spherical limb model with a
+statistical significance of 6𝜎 (38) , indicating asymmetric transit depths for the two limbs.
+The NIRISS spectroscopic light curves were binned to a spectral resolving power R∼50. We
+fitted the light curve at each wavelength using the asymmetric limb transit model (38). The light
+curve models at each wavelength were used to derive a transmission spectrum for each limb
+separately. Because hot Jupiters like WASP-94A b are expected to be tidally locked to their host
+stars (40), we identify the leading morning limb and the trailing evening limb during the ingress
+and egress (Fig. 2A). The resulting transmission spectra of the two limbs are shown in Fig. 2C-D.
+In addition to the FIREFLy analysis pipeline, we also use two independent data analysis pipelines,
+Eureka! and the Fu pipeline, to measure the morning and evening limb transmission spectra (38).
+The spectra extracted from the three pipelines are consistent with each other (38).
+The offset between the morning and evening limb spectra depends on the precision on 𝑇0 (41).
+We used observations of another transit of WASP-94A b measured with JWST’s Near Infrared
+
+4
+
+Spectrograph (NIRSpec) in combination with the NIRISS observations to improve the precision
+on 𝑇0 (38, 42). We measured the extent by which the offset between the morning and evening limb
+spectra might change due to our measured 𝑇0 and account for it within our modeling analysis (38).
+Star spots or faculae can also contaminate the transmission spectra of exoplanets (43). We used
+observations of the host star WASP-94A obtained with the Transiting Exoplanet Survey Satellite
+(TESS) to find that such spots or faculae do not contaminate our observed transmission spectra (38).
+
+Asymmetry caused by clouds not hazes
+The morning limb spectrum has no prominent gas absorption features and a sloped continuum,
+rising at shorter wavelengths, which is a signature of high-altitude aerosols (44). The evening limb
+spectrum does exhibit absorption features, consistent with gaseous H2 O (38), but has no substantial
+evidence of aerosols. This difference implies that the dominant aerosols on WASP-94A b are clouds,
+not hazes.
+Hazes are theoretically expected to be preferentially produced on the UV-irradiated permanent
+day-side (because WASP-94A b is tidally locked), then transported to other parts of the atmosphere
+by planet-wide atmospheric circulation (11, 12). Large haze particles (with particle radius 𝑟 > 30
+nm) would therefore be more abundant on the evening limb than the morning limb (19). That is
+the opposite to what we observe. Small haze particles (𝑟 < 30 nm) can get concentrated more on
+the morning limb (19, 45). However, theoretical modeling of several hot Jupiters shows that their
+over-concentration in the morning limb do not cause a complete suppression of gas absorption
+features in the morning limb while maintaining prominent absorption features on the evening limb
+at the wavelengths of our observations (45).
+Clouds are predicted to form in the cooler night-side of the planet then circulate downwind
+to the morning limb (14, 16). Further transport to the much hotter day-side is predicted to cause
+a large fraction of the cloud droplets to evaporate (14). This would cause the evening limb to be
+clearer than the morning limb, as we observed. We use a 3D general circulation model (GCM) to
+theoretically predict the atmospheric structure of WASP-94A b (38) without fitting the observed
+spectra. The GCM predicts cloud formation on the night-side, with a clear evening and a cloudy
+morning limb (Fig. 2B). By fitting the morning limb spectrum with atmosphere models that include
+5
+
+various types of aerosols, we find that clouds provide better fit to the morning limb spectrum than
+several haze species (38).
+
+Temperature variations and diurnal cycles
+We constructed an atmospheric model featuring two separate atmospheric columns with distinct
+temperature and cloud structures, each representing the morning and evening limbs (38). The temperature profiles of the two columns converge together in the deep atmosphere based on theoretical
+predictions (13, 14). We use this atmosphere model to fit the transmission spectrum of both limbs
+using a Bayesian atmospheric retrieval framework (38). Fig. 2C-D also shows the best-fitting retrieved theoretical model. We find the evening spectrum is dominated by H2 O absorption, which is
+detected with 10𝜎 significance (38). The morning limb spectrum is dominated by cloud absorption,
+which is detected with 9𝜎 significance (38).
+Fig. 3A shows the retrieved temperature-pressure (𝑇 (𝑃)) profiles of each limb, compared to
+the theoretically calculated condensation curves (8) of three potential cloud species:Fe, MgSiO3 ,
+and MnS at the temperatures of WASP-94A b. The 𝑇 (𝑃) profile of the evening limb is hotter than
+the morning limb, with a temperature difference of 449±83 K, which crosses the condensation
+curves at low pressure (high altitude). We therefore expect any cloud droplets at high altitudes on
+the morning limb would be evaporated at the same altitudes on the evening limb. We calculate
+the pressure range that contribute to the morning and evening limb spectrum with contribution
+functions for transmission spectroscopy (38, 46). These pressure ranges are shown with the red and
+blue vertical bars in Fig. 3B. The morning limb spectrum probes pressures ≤0.01 mbar whereas
+the evening limb spectrum probes 0.01 to 4 mbar. Fig. 3B also shows 𝑇 (𝑃) profiles for each limb
+of WASP-94A b predicted by our 3D GCM, which matches the measured temperature difference
+between limbs (38).
+Fig. 3 also shows the retrieved cloud properties of each limb. Fig. 3C-D shows the cloud optical
+depth profiles, which indicate that the evening limb becomes transparent at pressures < 1 mbar but
+the morning limb remains optically thick until ∼0.01 mbar. The retrieved temperature difference
+between the planet’s limbs is sufficient to drive the day-night cloud cycling (38), leading to the
+difference in the cloud optical depth between the limbs and hence the H2 O absorption features.
+6
+
+Fig. 3E-F shows the mean cloud droplet sizes for the three cloud species at each limb; we find that
+the morning limb has droplets with mean radius between 0.1 to 1 μm in the 0.01 to 1 mbar pressure
+range.
+The distribution of cloud droplets is thought to be connected to atmospheric circulation
+timescales, including the vertical mixing and the horizontal advection timescales (47, 48). We
+consider the balance between vertical lifting of cloud droplets and their gravitational settling to
+constrain the strength of vertical mixing, assuming steady state (38). This is quantified by the one dimensional (1D) vertical eddy diffusion parameter 𝐾zz ; we derive log10 (𝐾zz /cm2 s−1 ) = 11.73±0.87.
+This is consistent with the average altitude-dependent 𝐾zz profile predicted by the GCM (38). The
+vertical mixing timescale is ∼0.06 to 4 days. If the horizontal advection timescale at 0.01 mbar is
+much slower than the vertical mixing timescale, then cloud droplets are stable at these high altitudes.
+However, if the horizontal advection timescale is faster, then cloud droplets are not replenished
+quickly enough to be maintained at high altitude in the morning limb.
+The GCM predicts an equatorial jet that extends across the day- and night-sides of WASP94A b (38). The fastest advection timescale (which governs horizontal transport of the cloud
+droplets from the morning to the evening limb) is within this equatorial jet and typically ∼ 1.15 to
+2.2 days. The jet in the GCM spans latitudes ±40◦ for pressures < 1 bar. If the cloud droplets trace
+the wind velocities of the jet at higher altitudes in the GCM, then the vertical mixing timescale
+must be closer to 0.06 days than 4 days.
+
+Compositional measurement effects
+To approximate the spectrum that would have been observed if we had not resolved the two limbs,
+we derive a planet-wide spectrum using the the spherically symmetric model (Fig. 4A) (38). In
+addition to H2 O, we identified an additional absorption feature that could not be explained with
+our atmospheric model as it is due to outflowing metastable helium in the unbinned spherical
+spectrum at 1.083 μm (38). This absorption feature indicates rapid atmospheric mass-loss from
+WASP-94A b (38).
+We bin the spherical spectrum to the resolving power of the limb asymmetry spectrum for
+further analysis. The absorption features in the binned spherical spectrum are muted by a factor of
+7
+
+∼2, compared to the evening limb spectrum. We then applied a retrieval method, that models the
+spectrum with only one atmospheric column, to the spherical spectrum for comparison with the
+retrieval method with two atmospheric columns that was used for the limb-resolved spectra. The
+two modeling frameworks are otherwise identical. Fig. 4C-E shows the resulting constraints on
+the chemical composition and cloud properties from the limb-resolved and spherical spectra. The
+resulting constraints on the logarithm of metallicity, which is the abundance of heavier elements
+relative to Hydrogen, of WASP-94A b are +0.46±0.36 from the limb-resolved observations, and
++1.937±0.073 from the spherical spectrum. These values are inconsistent at greater than 4𝜎
+statistical significance. We conclude that not accounting for the limb asymmetry biases the inferred
+metallicity. This bias was theoretically predicted (34); it arises from the dilution of gas absorption
+features in the spherical spectrum. The inferred carbon-to-oxygen ratios (Fig. 4D) remain consistent
+but have different probability distributions for the same reasons. Fig. 4E shows that 𝐾zz is also
+affected by this bias, with the inferred values differing by 3𝜎. We also apply another retrieval
+method to the spherical spectrum, which models the planet-wide spectrum by linearly combining
+spectra from fully cloudy and fully clear atmosphere columns using a cloud-coverage fraction
+parameter (38). We find that this approach doesn’t alleviate these biases (38).
+We caution that this bias is unlikely to be limited to this planet or similar hot Jupiters. Fig. 4B
+shows the amplitude of the 1.4 μm H2 O absorption features measured from previous observations of
+transiting exoplanets with a variety of sizes, masses, and temperatures (49). These H2 O amplitudes
+were measured from the 1D spectrum without accounting for limb-asymmetry. The H2 O amplitude
+we measure from the spherical spectrum of WASP-94A b follows the same trend as other hot
+Jupiters (1000-2000 K). However, our separate measurements for the two limbs of WASP-94A b
+are at the extremes of the range observed in other hot Jupiters. We calculate the spherical planet
+H2 O feature amplitude from a grid of fully clear and very cloudy one-dimensional atmospheric
+models, and a grid of models with one clear and one very cloudy limb (as we inferred for WASP94A b) (38). If other hot Jupiters also have asymmetric limbs due to day/night cloud cycling, these
+models imply that their H2 O feature would be diluted to varying levels, potentially biasing the
+inferred composition and cloud properties. We expect similar issues to apply to smaller exoplanets,
+such as sub-Neptunes, which are theoretically predicted to have substantial aerosol cover (5, 21).
+
+8
+
+Limb asymmetric model
+Spherical model
+Observations
+
+1.0000
+
+Normalized flux
+
+0.9975
+0.9950
+0.9925
+0.9900
+
+A
+
+0.9875
+0.9850
+0.9825
+0.600
+
+Residual (ppm)
+
+600
+400
+200
+0
+200
+400
+600
+0.600
+
+B
+
+Residual (ppm)
+
+0.625
+
+600
+400
+200
+0
+200
+400
+600
+0.600
+
+C
+
+0.650
+
+0.675
+
+0.700
+
+0.725
+
+0.750
+
+0.775
+
+0.800
+
+Limb asymmetric model residuals
+
+0.625
+
+0.650
+
+0.675
+
+0.700
+
+0.725
+
+0.750
+
+0.775
+
+0.800
+
+Spherical model residuals
+Limb asymmetric model-Spherical model
+
+0.625
+
+0.650
+
+0.675
+
+0.700
+
+0.725
+
+0.750
+
+Time (BJD-2460595)
+
+0.775
+
+0.800
+
+Figure 1: Transit light curves of WASP-94A b and fitted models. (A) Black points are the
+broadband 1.35 to 1.5 μm light curve overlain with the fitted models assuming a spherical planet
+(red line) or allowing for asymmetric limbs (blue line). The same observations are plotted twice, with
+a constant vertical offset applied to separate the two model fits for clarity. The time in Barycentric
+Julian Date (BJD) is shown in the x-axis and the gray shaded region marks the times of ingress and
+egress. (B) Small blue points are the residuals between the asymmetric limb model and the data.
+These residuals are binned along the time axis and shown with the large blue points along with
+their 1𝜎 uncertainty. The blue line marks zero and the residuals are all consistent with zero. (C)
+Same as (B) but for the spherical planet model, which is inconsistent with zero during ingress and
+egress. The red line shows the difference between the asymmetric limb and the spherical model.
+
+9
+
+A
+
+B
+
+Evening
+
+Morning
+RM
+
+RE
+
+Model prediction
+
+Rs
+
+Winds
+
+Night-side
+cloud map
+
+to scale
+
+C
+
+D
+
+Figure 2: Observing geometry, model predictions, and transmission spectrum of the morning
+and evening limbs of WASP-94A b. (A) The observing geometry of WASP-94A b and its host star
+(to scale). The red and blue regions depict the evening and morning limbs of the planet, respectively.
+The radii of the evening limb (𝑅E ), morning limb (𝑅M ), and the star (𝑅S ) are indicated with white
+(for planet) and black (for star) arrows. The dotted cyan arrow depicts the direction of the equatorial
+jet expected from theoretical models of the planet. (B) The night-side cloud map of WASP-94A b
+predicted by the GCM. The predicted optical depth of clouds in the night-side is shown with the
+gray colorscale, and the evening and morning limbs are depicted with the same colors as (A). (C)
+Points are the observed transmission spectrum of the evening limb, on a non-linear wavelength
+scale. The red line is the best-fitting model from atmospheric retrieval analysis. The red, blue,
+indigo, and gray shaded regions are the contributions of H2 O, CO, CO2 , and clouds to the model,
+respectively. (D) Same as (C) but for the morning limb. All error bars show 1𝜎 uncertainties.
+
+10
+
+10 3
+10 1
+
+10 5
+10 3
+10 1
+101
+
+103
+
+103
+10 3 10 1
+
+800 1000 1200 1400 1600 1800 2000 2200 2400
+
+Temperature (K)
+
+10 7
+
+10 5
+
+B
+
+10 1
+101
+103
+
+Evening
+Morning
+Evening contribution
+
+101
+
+103
+
+Cloud optical depth
+
+D
+
+Morning
+
+10 1
+101
+
+Temperature (K)
+
+103
+10 3
+10 7
+
+10 1
+
+101
+
+103
+
+Cloud optical depth
+
+101
+
+Droplet radii ( m)
+
+F
+
+10 3
+10 1
+101
+
+103
+10 3 10 1
+
+800 1000 1200 1400 1600 1800 2000 2200 2400
+
+10 1
+
+10 5
+
+10 3
+
+Morning contribution
+Evening GCM
+Morning GCM
+
+10 3
+
+101
+
+10 5
+
+Pressure (bar)
+
+10 3
+
+Fe
+MgSiO3
+MnS
+
+E
+
+10 5
+
+101
+
+10 7
+
+Pressure (bar)
+
+C
+
+10 7
+
+Evening
+
+Pressure (bar)
+
+A
+
+10 7
+
+Pressure (bar)
+
+Pressure (bar)
+
+10 5
+
+Evening
+Morning
+Fe
+MgSiO3
+MnS
+
+Pressure (bar)
+
+10 7
+
+103
+10 3
+
+Fe
+MgSiO3
+MnS
+10 1
+
+101
+
+Droplet radii ( m)
+
+Figure 3: Retrieved temperature and cloud structure of the morning and evening limbs. (A)
+Retrieved temperature-pressure (𝑇 (𝑃)) profiles for the morning (blue) and evening (red) limbs, with
+lines indicating the median values and shading the 1𝜎 uncertainty. Dashed, dot-dashed, and dotted
+lines are theoretical condensation curves for MgSiO3 (cyan), Fe (orange), and MnS (purple) clouds,
+respectively. (B) 𝑇 (𝑃) profiles of the morning (blue) and evening (red) limbs predicted by the GCM
+are shown using dashed lines and compared with the retrieved 𝑇 (𝑃) profiles. The vertical red and
+blue bars show the pressures probed by the evening and morning limb spectra, respectively. These
+were calculated from the contribution function of the best-fitting retrieved model (38). (C)-(D) The
+retrieved cloud optical depth profiles, at 1.5 μm wavelength, for the evening and morning limbs.
+(E)-(F) Retrieved mean droplet radius profiles for different cloud species for the evening (E) and
+morning limbs (F). The solid lines are the median profiles and the shaded regions show the 1𝜎
+uncertainty for MgSiO3 (cyan), Fe (orange), and MnS (purple) clouds.
+11
+
+1.12
+
+3
+
+1.10
+
+2
+
+1.08
+
+1
+
+1.06
+0.9
+
+1.4 m H2O index
+
+3
+
+1
+
+1.3
+
+1.5
+
+1.8
+
+2.0
+
+Wavelength (microns)
+
+B
+
+Evening limb model 0
+Spherical model
+
+Observed evening
+Observed spherical
+
+3.7 Scale heights
+
+1.04
+
+2.3
+
+2.5
+
+1
+
+2
+
+[M/H]
+
+Evening limb model 2.5
+Spherical model
+
+D
+
+2.0
+1.5
+1.0
+0.5
+
+1.5
+
+2.0
+
+2.8 3.0 1
+
+0.5
+
+1.0
+
+C/O (×Solar)
+
+2 Limb asymmetry diluted H2O
+
+1.0
+
+Evening limb model
+Spherical model
+0.8
+
+1
+0
+
+2
+
+0
+
+Exoplanet population measurements
+WASP-94A b Spherical spectrum (JWST)
+WASP-94A b Morning spectrum (JWST)
+WASP-94A b Evening spectrum (JWST)
+
+Clear full H2O
+
+6
+4
+
+C
+1
+
+Probability density
+
+1.14
+
+8
+
+Probability density
+
+4
+
+1.5 Scale heights
+
+Evening limb model
+Spherical model
+
+Probability density
+
+A
+
+Transit depth (%)
+
+1.16
+
+5
+
+Number of scale heights
+
+1.18
+
+0.6
+
+E
+
+Gray clouds
+Very cloudy
+750
+
+1000
+
+0.4
+0.2
+
+1250
+
+1500
+
+1750
+
+Equilibrium temperature (K)
+
+2000
+
+2250
+
+8
+
+10
+
+12
+
+log(Kzz)
+
+14
+
+Figure 4: Inferred composition of WASP-94A b and the effect of limb asymmetry. (A) The
+observed transmission spectrum of the evening limb of WASP-94A b (red points) compared to the
+average spectrum extracted assuming the planet is spherically symmetric (black points). The solid
+lines show the median retrieved model spectra, and the shaded regions show the 1𝜎 uncertainties for
+each. The y-axis on the right side shows the number of atmospheric pressure scale heights probed
+by the observations, which has been calculated using the equilibrium temperature, gravity, and
+retrieved atmospheric mean molecular weight of WASP-94A b. (B) Amplitude of the 1.4 μm H2 O
+absorption feature for previous measurements of exoplanets (49) (light gray points). The black point
+shows the H2 O feature amplitude measured from the spherical spectrum of WASP-94A b, while
+the red and blue points show the H2 O amplitude measured separately for the evening and morning
+limbs, respectively. Overlaid are the H2 O amplitude predicted by self-consistent atmospheric models
+assuming a clear atmosphere (red), a very cloudy atmosphere (blue), an atmosphere with clouds
+that have wavelength-independent absorption (gray), and an atmosphere with limb-asymmetry (gray
+dashed). (C) The inferred probability distribution for atmospheric metallicity determined from the
+two spectra in (A). The inferred values differ by 4𝜎. (D) and (E) are the same as (C) but for the
+C/O ratio and 𝐾zz , respectively. All error bars show 1𝜎 uncertainties.
+12
+
+References and Notes
+1. K. H. Baines, et al., Storm clouds on Saturn: Lightning-induced chemistry and associated
+materials consistent with Cassini/VIMS spectra. Planet. Space Sci. 57 (14-15), 1650–1658
+(2009), doi:10.1016/j.pss.2009.06.025.
+2. D. K. Sing, et al., A continuum from clear to cloudy hot-Jupiter exoplanets without primordial
+water depletion. Nature 529 (7584), 59–62 (2016), doi:10.1038/nature16068.
+3. J. Inglis, et al., Quartz Clouds in the Dayside Atmosphere of the Quintessential Hot Jupiter
+HD 189733 b. Astrophys. J. Lett. 973 (2), L41 (2024), doi:10.3847/2041-8213/ad725e.
+4. D. Ehrenreich, et al., Nightside condensation of iron in an ultrahot giant exoplanet. Nature
+580 (7805), 597–601 (2020), doi:10.1038/s41586-020-2107-1.
+5. E. M. R. Kempton, et al., A reflective, metal-rich atmosphere for GJ 1214b from its JWST
+phase curve. Nature 620 (7972), 67–71 (2023), doi:10.1038/s41586-023-06159-5.
+6. P. Gao, et al., The Hazy and Metal-rich Atmosphere of GJ 1214 b Constrained by Nearand Mid-infrared Transmission Spectroscopy. Astrophys. J. 951 (2), 96 (2023), doi:10.3847/
+1538-4357/acd16f.
+7. H. R. Wakeford, D. K. Sing, Transmission spectral properties of clouds for hot Jupiter
+exoplanets. Astron. Astrophys. 573, A122 (2015), doi:10.1051/0004-6361/201424207.
+8. C. Visscher, K. Lodders, B. Fegley, Jr., Atmospheric Chemistry in Giant Planets, Brown
+Dwarfs, and Low-mass Dwarf Stars. III. Iron, Magnesium, and Silicon. Astrophys. J. 716,
+1060–1075 (2010), doi:10.1088/0004-637X/716/2/1060.
+9. C. C. Porco, et al., Imaging of Titan from the Cassini spacecraft. Nature 434 (7030), 159–168
+(2005), doi:10.1038/nature03436.
+10. A. Sánchez-Lavega, et al., Multilayer hazes over Saturn’s hexagon from Cassini ISS limb
+images. Nature Commun. 11, 2281 (2020), doi:10.1038/s41467-020-16110-1.
+
+13
+
+11. E. M. R. Kempton, J. L. Bean, V. Parmentier, An Observational Diagnostic for Distinguishing
+between Clouds and Haze in Hot Exoplanet Atmospheres. Astrophys. J. Lett. 845 (2), L20
+(2017), doi:10.3847/2041-8213/aa84ac.
+12. M. E. Steinrueck, et al., Photochemical Hazes Dramatically Alter Temperature Structure and
+Atmospheric Circulation in 3D Simulations of Hot Jupiters. Astrophys. J. 951 (2), 117 (2023),
+doi:10.3847/1538-4357/acd4bb.
+13. V. Parmentier, A. P. Showman, Y. Lian, 3D mixing in hot Jupiters atmospheres. I. Application
+to the day/night cold trap in HD 209458b. Astron. Astrophys. 558, A91 (2013), doi:10.1051/
+0004-6361/201321132.
+14. S. Lines, et al., Overcast on Osiris: 3D radiative-hydrodynamical simulations of a cloudy hot
+Jupiter using the parametrized, phase-equilibrium cloud formation code EDDYSED. Mon.
+Not. R. Astron. Soc. 488 (1), 1332–1355 (2019), doi:10.1093/mnras/stz1788.
+15. D. A. Christie, et al., The impact of mixing treatments on cloud modelling in 3D simulations
+of hot Jupiters. Mon. Not. R. Astron. Soc. 506 (3), 4500–4515 (2021), doi:10.1093/mnras/
+stab2027.
+16. V. Parmentier, J. J. Fortney, A. P. Showman, C. Morley, M. S. Marley, Transitions in the Cloud
+Composition of Hot Jupiters. Astrophys. J. 828 (1), 22 (2016), doi:10.3847/0004-637X/828/
+1/22.
+17. A. Arfaux, P. Lavvas, A large range of haziness conditions in hot-Jupiter atmospheres. Mon.
+Not. R. Astron. Soc. 515 (4), 4753–4779 (2022), doi:10.1093/mnras/stac1772.
+18. A. Arfaux, P. Lavvas, Coupling haze and cloud microphysics in WASP-39b’s atmosphere
+based on JWST observations. Mon. Not. R. Astron. Soc. 530 (1), 482–500 (2024), doi:
+10.1093/mnras/stae826.
+19. M. E. Steinrueck, et al., 3D simulations of photochemical hazes in the atmosphere of hot
+Jupiter HD 189733b. Mon. Not. R. Astron. Soc. 504 (2), 2783–2799 (2021), doi:10.1093/
+mnras/stab1053.
+
+14
+
+20. T. D. Komacek, A. P. Showman, V. Parmentier, Vertical Tracer Mixing in Hot Jupiter Atmospheres. Astrophys. J. 881 (2), 152 (2019), doi:10.3847/1538-4357/ab338b.
+21. L.-P. Coulombe, et al., Highly reflective white clouds on the western dayside of an exoNeptune. Nature Astron. (2025), doi:10.1038/s41550-025-02488-9.
+22. B. Burningham, et al., Retrieval of atmospheric properties of cloudy L dwarfs. Mon. Not. R.
+Astron. Soc. 470 (1), 1177–1197 (2017), doi:10.1093/mnras/stx1246.
+23. P. Mollière, et al., Retrieving scattering clouds and disequilibrium chemistry in the atmosphere
+of HR 8799e. Astron. Astrophys. 640, A131 (2020), doi:10.1051/0004-6361/202038325.
+24. T. Louden, P. J. Wheatley, Spatially Resolved Eastward Winds and Rotation of HD 189733b.
+Astrophys. J. Lett. 814 (2), L24 (2015), doi:10.1088/2041-8205/814/2/L24.
+25. A. B. Savel, et al., Diagnosing Limb Asymmetries in Hot and Ultrahot Jupiters with
+High-resolution Transmission Spectroscopy. Astrophys. J. 944 (1), 99 (2023), doi:10.3847/
+1538-4357/acb141.
+26. A. B. Savel, et al., No Umbrella Needed: Confronting the Hypothesis of Iron Rain on WASP76b with Post-processed General Circulation Models. Astrophys. J. 926 (1), 85 (2022), doi:
+10.3847/1538-4357/ac423f.
+27. N. Espinoza, et al., Inhomogeneous terminators on the exoplanet WASP-39 b. Nature
+632 (8027), 1017–1020 (2024), doi:10.1038/s41586-024-07768-4.
+28. M. M. Murphy, et al., Evidence for morning-to-evening limb asymmetry on the cool
+low-density exoplanet WASP-107 b. Nature Astron. 8, 1562–1574 (2024), doi:10.1038/
+s41550-024-02367-9.
+29. J. J. Fortney, et al., Transmission Spectra of Three-Dimensional Hot Jupiter Model Atmospheres. Astrophys. J. 709 (2), 1396–1406 (2010), doi:10.1088/0004-637X/709/2/1396.
+30. K. Jones, N. Espinoza, catwoman: A transit modelling Python package for asymmetric light
+curves. J. Open Source Softw. 7 (72), 2382 (2022), doi:10.21105/joss.02382.
+
+15
+
+31. N. Espinoza, K. Jones, Constraining Mornings and Evenings on Distant Worlds: A new
+Semianalytical Approach and Prospects with Transmission Spectroscopy. Astron. J. 162 (4),
+165 (2021), doi:10.3847/1538-3881/ac134d.
+32. K. I. Öberg, R. Murray-Clay, E. A. Bergin, The Effects of Snowlines on C/O in Planetary
+Atmospheres. Astrophys. J. Lett. 743 (1), L16 (2011), doi:10.1088/2041-8205/743/1/L16.
+33. L. Welbanks, et al., Mass-Metallicity Trends in Transiting Exoplanets from Atmospheric
+Abundances of H2 O, Na, and K. Astrophys. J. Lett. 887 (1), L20 (2019), doi:10.3847/
+2041-8213/ab5a89.
+34. M. R. Line, V. Parmentier, The Influence of Nonuniform Cloud Cover on Transit Transmission
+Spectra. Astrophys. J. 820 (1), 78 (2016), doi:10.3847/0004-637X/820/1/78.
+35. N. Madhusudhan, Exoplanetary Atmospheres: Key Insights, Challenges, and Prospects. Annu.
+Rev. Aston. Astrophys. 57, 617–663 (2019), doi:10.1146/annurev-astro-081817-051846.
+36. C. Mai, M. R. Line, Exploring Exoplanet Cloud Assumptions in JWST Transmission Spectra.
+Astrophys. J. 883 (2), 144 (2019), doi:10.3847/1538-4357/ab3e6d.
+37. M. Neveu-VanMalle, et al., WASP-94 A and B planets: hot-Jupiter cousins in a twin-star
+system. Astron. Astrophys. 572, A49 (2014), doi:10.1051/0004-6361/201424744.
+38. Materials and methods are available as supplementary materials.
+39. Z. Rustamkulov, D. K. Sing, R. Liu, A. Wang, Analysis of a JWST NIRSpec Lab Time Series:
+Characterizing Systematics, Recovering Exoplanet Transit Spectroscopy, and Constraining a
+Noise Floor. Astrophys. J. Lett. 928 (1), L7 (2022), doi:10.3847/2041-8213/ac5b6f.
+40. A. P. Showman, T. Guillot, Atmospheric circulation and tides of “51 Pegasus b-like” planets.
+Astron. Astrophys. 385, 166–180 (2002), doi:10.1051/0004-6361:20020101.
+41. M. M. Murphy, T. G. Beatty, D. Apai, An Analytic Characterization of the Limb Asymmetry—Transit Time Degeneracy. Astrophys. J. 974 (2), 179 (2024), doi:10.3847/1538-4357/
+ad7114.
+
+16
+
+42. E.-M. Ahrer, et al., Tracing the formation and migration history: molecular signatures in the
+atmosphere of misaligned hot Jupiter WASP-94 A b using JWST NIRSpec/G395H. Mon. Not.
+R. Astron. Soc. 540 (3), 2535–2554 (2025), doi:10.1093/mnras/staf819.
+43. D. K. Sing, et al., Hubble Space Telescope transmission spectroscopy of the exoplanet HD
+189733b: high-altitude atmospheric haze in the optical and near-ultraviolet with STIS. Mon.
+Not. R. Astron. Soc. 416 (2), 1443–1455 (2011), doi:10.1111/j.1365-2966.2011.19142.x.
+44. A. Lecavelier Des Etangs, F. Pont, A. Vidal-Madjar, D. Sing, Rayleigh scattering in the
+transit spectrum of HD 189733b. Astron. Astrophys. 481 (2), L83–L86 (2008), doi:10.1051/
+0004-6361:200809388.
+45. M. T. Mak, et al., The impact of different haze types on the atmospheres and observations
+of hot Jupiters: 3D simulations of HD 189733b, HD 209458b, and WASP-39b. Mon. Not. R.
+Astron. Soc. 542 (3), 1873–1900 (2025), doi:10.1093/mnras/staf1250.
+46. Z. Rustamkulov, et al., Early Release Science of the exoplanet WASP-39b with JWST NIRSpec
+PRISM. Nature 614 (7949), 659–663 (2023), doi:10.1038/s41586-022-05677-y.
+47. A. S. Ackerman, M. S. Marley, Precipitating Condensation Clouds in Substellar Atmospheres.
+Astrophys. J. 556, 872–884 (2001), doi:10.1086/321540.
+48. P. Gao, B. Benneke, Microphysics of KCl and ZnS Clouds on GJ 1214 b. Astrophys. J. 863 (2),
+165 (2018), doi:10.3847/1538-4357/aad461.
+49. G. Fu, et al., Statistical Analysis of Hubble/WFC3 Transit Spectroscopy of Extrasolar Planets.
+Astrophys. J. Lett. 847 (2), L22 (2017), doi:10.3847/2041-8213/aa8e40.
+50. S. Mukherjee, Data from paper “Cloudy mornings and clear evenings on a gas giant exoplanet”.
+Mikulski Archive for Space Telescopes [dataset] (2025), doi:10.17909/eptp-qq05.
+51. S. Mukherjee, et al., Cloudy mornings and clear evenings on a gas giant exoplanet. Zenodo
+[dataset] (2025), doi:10.5281/zenodo.15085825.
+
+17
+
+52. E.-M. Ahrer, Data from ’Tracing the formation and migration history: molecular signatures
+in the atmosphere of misaligned hot Jupiter WASP-94Ab using JWST NIRSpec/G395H’.
+Mikulski Archive for Space Telescopes [dataset] (2025), doi:10.17909/gsq8-zc73.
+53. S. Mukherjee, Data for paper ’Cloudy mornings and clear evenings on a gas giant exoplanet’.
+Mikulski Archive for Space Telescopes [dataset] (2026), doi:10.17909/m83w-8w86.
+54. S. Mukherjee, sagnickm/FIREFLy: FIREFLy (2026), doi:10.5281/zenodo.18616758.
+55. T. E. Team, Eureka! v1.2 (2025), doi:10.5281/zenodo.19076001.
+56. G. Fu, guangweifu/Tswift: v1 (2026), doi:10.5281/zenodo.18636325.
+57. D. K. Sing, et al., A warm Neptune’s methane reveals core mass and vigorous atmospheric
+mixing. Nature 630 (8018), 831–835 (2024), doi:10.1038/s41586-024-07395-z.
+58. S. P. Schmidt, et al., A Comprehensive Reanalysis of K2-18 b’s JWST NIRISS+NIRSpec
+Transmission Spectrum. Astron. J. 170 (6), 298 (2025), doi:10.3847/1538-3881/ae019a.
+59. H. Bushouse, et al., JWST Calibration Pipeline (2024), doi:10.5281/zenodo.7038885.
+60. P. G. van Dokkum, Cosmic-Ray Rejection by Laplacian Edge Detection. Publ. Astron. Soc.
+Pac. 113 (789), 1420–1427 (2001), doi:10.1086/323894.
+61. L. Kreidberg, batman: BAsic Transit Model cAlculatioN in Python. Publ. Astron. Soc. Pac.
+127 (957), 1161 (2015), doi:10.1086/683602.
+62. A. Kokori, et al., ExoClock Project. III. 450 New Exoplanet Ephemerides from Ground and
+Space Observations. Astrophys. J. Suppl. Ser. 265 (1), 4 (2023), doi:10.3847/1538-4365/
+ac9da4.
+63. T. M. Brown, D. Charbonneau, R. L. Gilliland, R. W. Noyes, A. Burrows, Hubble Space
+Telescope Time-Series Photometry of the Transiting Planet of HD 209458. Astrophys. J.
+552 (2), 699–709 (2001), doi:10.1086/320580.
+
+18
+
+64. E. Ahrer, et al., Atmospheric characterization and tighter constraints on the orbital misalignment of WASP-94 A b with HARPS. Mon. Not. R. Astron. Soc. 530 (3), 2749–2759 (2024),
+doi:10.1093/mnras/stae1000.
+65. D. Foreman-Mackey, D. W. Hogg, D. Lang, J. Goodman, emcee: The MCMC Hammer. Publ.
+Astron. Soc. Pac. 125 (925), 306 (2013), doi:10.1086/670067.
+66. D. C. Fabrycky, E. T. Johnson, J. Goodman, Cassini States with Dissipation: Why Obliquity
+Tides Cannot Inflate Hot Jupiters. Astrophys. J. 665 (1), 754–766 (2007), doi:10.1086/519075.
+67. P. Hut, Tidal evolution in close binary systems. Astron. Astrophys. 99, 126–140 (1981).
+68. S. J. Peale, Origin and Evolution of the Natural Satellites. Annu. Rev. Aston. Astrophys. 37,
+533–602 (1999), doi:10.1146/annurev.astro.37.1.533.
+69. Z. Magic, A. Chiavassa, R. Collet, M. Asplund, The Stagger-grid: A grid of 3D stellar
+atmosphere models. IV. Limb darkening coefficients. Astron. Astrophys. 573, A90 (2015),
+doi:10.1051/0004-6361/201423804.
+70. G. Fu, et al., Hydrogen sulfide and metal-enriched atmosphere for a Jupiter-mass exoplanet.
+Nature 632 (8026), 752–756 (2024), doi:10.1038/s41586-024-07760-y.
+71. T. Bell, et al., Eureka!: An End-to-End Pipeline for JWST Time-Series Observations. J. Open
+Source Softw. 7 (79), 4503 (2022), doi:10.21105/joss.04503.
+72. J. Bouwman, et al., Spectroscopic Time Series Performance of the Mid-infrared Instrument
+on the JWST. Publ. Astron. Soc. Pac. 135 (1045), 038002 (2023), doi:10.1088/1538-3873/
+acbc49.
+73. T. Baines, N. Espinoza, J. Filippazzo, K. Volk, Characterization of the visit-to-visit Stability
+of the GR700XD Spectral Traces for NIRISS/SOSS Observations. (Tech. Rep. JWST-STScI008448, STScI (2023)) doi:10.48550/arXiv.2311.07769.
+74. T. Baines, N. Espinoza, J. Filippazzo, K. Volk, Characterization of the visit-to-visit Stability
+of the GR700XD Wavelength Calibration for NIRISS/SOSS Observations. (Tech. Rep. JWSTSTScI-008571, STScI (2023)) doi:10.48550/arXiv.2311.07771.
+19
+
+75. D. Grant, H. R. Wakeford, ExoTiC-LD: thirty seconds to stellar limb-darkening coefficients.
+J. Open Source Softw. 9 (100), 6816 (2024), doi:10.21105/joss.06816.
+76. N. Kostogryz, et al., Stellar limb darkening. A new MPS-ATLAS library for Kepler, TESS,
+CHEOPS, and PLATO passbands. Astron. Astrophys. 666, A60 (2022).
+77. S. Mukherjee, N. E. Batalha, J. J. Fortney, M. S. Marley, PICASO 3.0: A One-dimensional
+Climate Model for Giant Planets and Brown Dwarfs. Astrophys. J. 942 (2), 71 (2023), doi:
+10.3847/1538-4357/ac9f48.
+78. N. E. Batalha, M. S. Marley, N. K. Lewis, J. J. Fortney, Exoplanet Reflected-light Spectroscopy
+with PICASO. Astrophys. J. 878 (1), 70 (2019), doi:10.3847/1538-4357/ab1b51.
+79. S. Mukherjee, N. E. Batalha, M. S. Marley, Cloud Parameterizations and their Effect on
+Retrievals of Exoplanet Reflection Spectroscopy. Astrophys. J. 910 (2), 158 (2021), doi:
+10.3847/1538-4357/abe53b.
+80. C. M. Rooney, N. E. Batalha, P. Gao, M. S. Marley, A New Sedimentation Model for Greater
+Cloud Diversity in Giant Exoplanets and Brown Dwarfs. Astrophys. J. 925 (1), 33 (2022),
+doi:10.3847/1538-4357/ac307a.
+81. T. Guillot, On the radiative equilibrium of irradiated planetary atmospheres. Astron. Astrophys.
+520, A27 (2010), doi:10.1051/0004-6361/200913396.
+82. A. Scott, W. W. Duley, Ultraviolet and Infrared Refractive Indices of Amorphous Silicates.
+Astrophys. J. Suppl. Ser. 105, 401 (1996), doi:10.1086/192321.
+83. D. R. Huffman, R. L. Wild, Optical Properties of 𝛼-MnS. Phys. Rev. 156 (3), 989–997 (1967),
+doi:10.1103/PhysRev.156.989.
+84. N. Batalha, M. Marley, Refractive Indices For Virga Exoplanet Cloud Model (2020), doi:
+10.5281/zenodo.5179187.
+85. S. Mukherjee, J. J. Fortney, N. F. Wogan, D. K. Sing, K. Ohno, Effects of Planetary Parameters
+on Disequilibrium Chemistry in Irradiated Planetary Atmospheres: From Gas Giants to SubNeptunes. Astrophys. J. 985 (2), 209 (2025), doi:10.3847/1538-4357/adc7b3.
+20
+
+86. I. E. Gordon, L. S. Rothman, Y. Tan, R. V. Kochanov, C. Hill, HITRAN2016: Part I. Line
+lists for H 2O, CO 2, O 3, N 2O, CO, CH 4, and O 2, in Int. Symp. Mol. Spectrosc., 72nd
+(2017), p. TJ08, doi:10.15278/isms.2017.TJ08.
+87. O. L. Polyansky, et al., ExoMol molecular line lists XXX: a complete high-accuracy line list
+for water. Mon. Not. R. Astron. Soc. 480 (2), 2597–2608 (2018), doi:10.1093/mnras/sty1877.
+88. L. S. Rothman, et al., HITEMP, the high-temperature molecular spectroscopic database. J.
+Quant. Spectrosc. Radiat. Transf. 111 (2010), doi:10.1016/j.jqsrt.2010.05.001.
+89. G. Li, et al., Rovibrational Line Lists for Nine Isotopologues of the CO Molecule in the
+X 1 Σ+ Ground Electronic State. Astrophys. J. Suppl. Ser. 216 (1), 15 (2015), doi:10.1088/
+0067-0049/216/1/15.
+90. X. Huang, R. R. Gamache, R. S. Freedman, D. W. Schwenke, T. J. Lee, Reliable infrared
+line lists for 13 CO2 isotopologues up to E′ = 18,000 cm−1 and 1500K, with line shape
+parameters. J. Quant. Spectrosc. Radiat. Transf. 147, 134 – 144 (2014), doi:https://doi.org/
+10.1016/j.jqsrt.2014.05.015.
+91. S. N. Yurchenko, J. Tennyson, R. J. Barber, W. Thiel, Vibrational transition moments of CH4
+from first principles. J. Mol. Spectrosc. 291, 69–76 (2013), doi:10.1016/j.jms.2013.05.014.
+92. S. N. Yurchenko, J. Tennyson, ExoMol line lists – IV. The rotation–vibration spectrum of
+methane up to 1500K. Mon. Not. R. Astron. Soc. 440 (2), 1649–1661 (2014), doi:10.1093/
+mnras/stu326.
+93. A. A. A. Azzam, J. Tennyson, S. N. Yurchenko, O. V. Naumenko, ExoMol molecular line
+lists – XVI. The rotation–vibration spectrum of hot H2S. Mon. Not. R. Astron. Soc. 460 (4),
+4063–4074 (2016), doi:10.1093/mnras/stw1133.
+94. G. J. Harris, J. Tennyson, B. M. Kaminsky, Y. V. Pavlenko, H. R. A. Jones, Improved
+HCN/HNC linelist, model atmospheres and synthetic spectra for WZ Cas. Mon. Not. R.
+Astron. Soc. 367 (1), 400–406 (2006), doi:10.1111/j.1365-2966.2005.09960.x.
+
+21
+
+95. R. J. Barber, et al., ExoMol line lists - III. An improved hot rotation-vibration line list for HCN
+and HNC. Mon. Not. R. Astron. Soc. 437 (2), 1828–1835 (2014), doi:10.1093/mnras/stt2011.
+96. I. E. Gordon, et al., The HITRAN2020 molecular spectroscopic database. J. Quant. Spectrosc.
+Radiat. Transfer. 277, 107949 (2022), doi:10.1016/j.jqsrt.2021.107949.
+97. L. S. Rothman, et al., The HITRAN2012 molecular spectroscopic database. J. Quant. Spectrosc. Radiat. Transf. 130 (2013), doi:10.1016/j.jqsrt.2013.07.002.
+98. S. N. Yurchenko, R. J. Barber, J. Tennyson, A variationally computed line list for hot NH3.
+Mon. Not. R. Astron. Soc. 413 (3), 1828–1834 (2011), doi:10.1111/j.1365-2966.2011.18261.x.
+99. J. S. Wilzewski, I. E. Gordon, R. V. Kochanov, C. Hill, L. S. Rothman, H2, He, and CO2
+line-broadening coefficients, pressure shifts and temperature-dependence exponents for the
+HITRAN database. Part 1: SO2, NH3, HF, HCl, OCS and C2H2. J. Quant. Spectrosc. Radiat.
+Transf. 168, 193–206 (2016), doi:https://doi.org/10.1016/j.jqsrt.2015.09.003.
+100. D. Saumon, M. S. Marley, M. Abel, L. Frommhold, R. S. Freedman, New H2 Collision-induced
+Absorption and NH3 Opacity and the Spectra of the Coolest Brown Dwarfs. Astrophys. J.
+750, 74 (2012), doi:10.1088/0004-637X/750/1/74.
+101. P. Lenzuni, D. F. Chernoff, E. E. Salpeter, Rosseland and Planck Mean Opacities of a ZeroMetallicity Gas. Astrophys. J. Suppl. Ser. 76, 759 (1991), doi:10.1086/191580.
+102. F. Feroz, M. P. Hobson, M. Bridges, MULTINEST: an efficient and robust Bayesian inference
+tool for cosmology and particle physics. Mon. Not. R. Astron. Soc. 398 (4), 1601–1614 (2009),
+doi:10.1111/j.1365-2966.2009.14548.x.
+103. R. J. MacDonald, N. Madhusudhan, HD 209458b in new light: evidence of nitrogen chemistry,
+patchy clouds and sub-solar water. Mon. Not. R. Astron. Soc. 469 (2), 1979–1996 (2017), doi:
+10.1093/mnras/stx804.
+104. R. J. MacDonald, POSEIDON: A Multidimensional Atmospheric Retrieval Code for Exoplanet Spectra. J. Open Source Softw. 8, 4873 (2023), doi:10.21105/joss.04873.
+
+22
+
+105. M. Asplund, N. Grevesse, A. J. Sauval, P. Scott, The Chemical Composition of the Sun. Annu.
+Rev. Aston. Astrophys. 47, 481–522 (2009), doi:10.1146/annurev.astro.46.060407.145222.
+106. N. Madhusudhan, S. Seager, A Temperature and Abundance Retrieval Method for Exoplanet
+Atmospheres. Astrophys. J. 707, 24–39 (2009), doi:10.1088/0004-637X/707/1/24.
+107. A. Agrawal, R. MacDonald, Cthulhu: An Open Source Molecular and Atomic Cross Section
+Computation Code for Substellar Atmospheres. J. Open Source Softw. 9 (102), 6894 (2024),
+doi:10.21105/joss.06894.
+108. S. N. Yurchenko, T. M. Mellor, R. S. Freedman, J. Tennyson, ExoMol line lists - XXXIX.
+Ro-vibrational molecular line list for CO2 . Mon. Not. R. Astron. Soc. 496 (4), 5282–5291
+(2020), doi:10.1093/mnras/staa1874.
+109. S. N. Yurchenko, A. Owens, K. Kefala, J. Tennyson, ExoMol line lists - LVII. High accuracy
+ro-vibrational line list for methane (CH4 ). Mon. Not. R. Astron. Soc. 528 (2), 3719–3729
+(2024), doi:10.1093/mnras/stae148.
+110. D. S. Underwood, et al., ExoMol molecular line lists - XIV. The rotation-vibration spectrum
+of hot SO2 . Mon. Not. R. Astron. Soc. 459 (4), 3890–3899 (2016), doi:10.1093/mnras/stw849.
+111. P. A. Coles, S. N. Yurchenko, J. Tennyson, ExoMol molecular line lists - XXXV. A rotationvibration line list for hot ammonia. Mon. Not. R. Astron. Soc. 490 (4), 4638–4647 (2019),
+doi:10.1093/mnras/stz2778.
+112. T. Ryabchikova, et al., A major upgrade of the VALD database. Phys. Scr. 90 (5), 054005
+(2015), doi:10.1088/0031-8949/90/5/054005.
+113. A. Owens, S. N. Yurchenko, J. Tennyson, ExoMol line lists - LVIII. High-temperature molecular line list of carbonyl sulphide (OCS). Mon. Not. R. Astron. Soc. 530 (4), 4004–4015 (2024),
+doi:10.1093/mnras/stae1110.
+114. T. Karman, et al., Update of the HITRAN collision-induced absorption section. Icarus 328,
+160–175 (2019), doi:10.1016/j.icarus.2019.02.034.
+
+23
+
+115. R. J. MacDonald, N. K. Lewis, TRIDENT: A Rapid 3D Radiative-transfer Model for Exoplanet
+Transmission Spectra. Astrophys. J. 929 (1), 20 (2022), doi:10.3847/1538-4357/ac47fe.
+116. J. Buchner, et al., X-ray spectral modelling of the AGN obscuring region in the CDFS:
+Bayesian model selection and catalogue. Astron. Astrophys. 564, A125 (2014), doi:10.1051/
+0004-6361/201322971.
+117. B. Drummond, et al., Implications of three-dimensional chemical transport in hot Jupiter
+atmospheres: Results from a consistently coupled chemistry-radiation-hydrodynamics model.
+Astron. Astrophys. 636, A68 (2020), doi:10.1051/0004-6361/201937153.
+118. M. Zamyatina, et al., Observability of signatures of transport-induced chemistry in clear
+atmospheres of hot gas giant exoplanets. Mon. Not. R. Astron. Soc. 519 (2), 3129–3153
+(2023), doi:10.1093/mnras/stac3432.
+119. M. Zamyatina, et al., Quenching-driven equatorial depletion and limb asymmetries in hot
+Jupiter atmospheres: WASP-96b example. Mon. Not. R. Astron. Soc. 529 (2), 1776–1801
+(2024), doi:10.1093/mnras/stae600.
+120. N. Wood, et al., An inherently mass-conserving semi-implicit semi-Lagrangian discretization
+of the deep-atmosphere global non-hydrostatic equations. Q. J. R. Meteorol. Soc. 140 (682),
+1505–1520 (2014), doi:10.1002/qj.2235.
+121. N. J. Mayne, et al., Using the UM dynamical cores to reproduce idealised 3-D flows. Geosci.
+Model Dev. 7 (6), 3059–3087 (2014), doi:10.5194/gmd-7-3059-2014.
+122. N. J. Mayne, et al., The unified model, a fully-compressible, non-hydrostatic, deep atmosphere
+global circulation model, applied to hot Jupiters - ENDGame for a HD 209458b test case.
+Astron. Astrophys. 561, A1 (2014-01-01), doi:10.1051/0004-6361/201322174.
+123. J. M. Edwards, Efficient Calculation of Infrared Fluxes and Cooling Rates Using the TwoStream Equations. J. Atmos. Sci. 53 (13), 1921–1932 (1996), doi:10.1175/1520-0469(1996)
+053⟨1921:ECOIFA⟩2.0.CO;2.
+
+24
+
+124. J. M. Edwards, A. Slingo, Studies with a flexible new radiation code. I: Choosing a configuration for a large-scale model. Q. J. R. Meteorol. Soc. 122 (531), 689–719 (1996), doi:
+10.1002/qj.49712253107.
+125. D. S. Amundsen, et al., Accuracy tests of radiation schemes used in hot Jupiter global
+circulation models. Astron. Astrophys. 564, A59 (2014), doi:10.1051/0004-6361/201323169.
+126. D. S. Amundsen, et al., The UK Met Office global circulation model with a sophisticated
+radiation scheme applied to the hot Jupiter HD 209458b. Astron. Astrophys. 595, A36 (2016),
+doi:10.1051/0004-6361/201629183.
+127. D. S. Amundsen, P. Tremblin, J. Manners, I. Baraffe, N. J. Mayne, Treatment of overlapping
+gaseous absorption with the correlated-k method in hot Jupiter and brown dwarf atmosphere
+models. Astron. Astrophys. 598, A97 (2017), doi:10.1051/0004-6361/201629322.
+128. A. S. Rajpurohit, et al., The effective temperature scale of M dwarfs. Astron. Astrophys. 556,
+A15 (2013), doi:10.1051/0004-6361/201321346.
+129. P. Tremblin, et al., Fingering Convection and Cloudless Models for Cool Brown Dwarf
+Atmospheres. Astrophys. J. Lett. 804 (1), L17 (2015), doi:10.1088/2041-8205/804/1/L17.
+130. B. Drummond, et al., The effects of consistent chemical kinetics calculations on the pressuretemperature profiles and emission spectra of hot Jupiters. Astron. Astrophys. 594, A69 (2016),
+doi:10.1051/0004-6361/201628799.
+131. B. Drummond, et al., The carbon-to-oxygen ratio: implications for the spectra of hydrogendominated exoplanet atmospheres. Mon. Not. R. Astron. Soc. 486 (1), 1123–1137 (2019),
+doi:10.1093/mnras/stz909.
+132. O. Venot, et al., A chemical model for the atmosphere of hot Jupiters. Astron. Astrophys. 546,
+A43 (2012), doi:10.1051/0004-6361/201219310.
+133. E. Caffau, H.-G. Ludwig, M. Steffen, B. Freytag, P. Bonifacio, Solar Chemical Abundances
+Determined with a CO5BOLD 3D Model Atmosphere. Sol. Phys. 268 (2), 255–269 (2011),
+doi:10.1007/s11207-010-9541-4.
+25
+
+134. S.
+
+Gordon,
+
+B.
+
+J.
+
+McBride,
+
+“Computer
+
+program
+
+for
+
+calculation
+
+of
+
+com-
+
+plex chemical equilibrium compositions and applications”. (NASA (1994)); URL.
+https://ntrs.nasa.gov/citations/19950013764.
+135. O. Venot, et al., Reduced chemical scheme for modelling warm to hot hydrogen-dominated
+atmospheres. Astron. Astrophys. 624, A58 (2019), doi:10.1051/0004-6361/201834861.
+136. A. Burrows, C. M. Sharp, Chemical Equilibrium Abundances in Brown Dwarf and Extrasolar
+Giant Planet Atmospheres. Astrophys. J. 512 (2), 843 (1999).
+137. N. Batalha, C. Rooney, S. Mukherjee, natashabatalha/virga: Initial Release (2020), doi:10.
+5281/zenodo.3759888.
+138. K. J. Zahnle, M. S. Marley, Methane, Carbon Monoxide, and Ammonia in Brown Dwarfs and
+Self-Luminous Giant Planets. Astrophys. J. 797 (1), 41 (2014), doi:10.1088/0004-637X/797/
+1/41.
+139. J. I. Moses, et al., Disequilibrium Carbon, Oxygen, and Nitrogen Chemistry in the Atmospheres of HD 189733b and HD 209458b. Astrophys. J. 737 (1), 15 (2011), doi:
+10.1088/0004-637X/737/1/15.
+140. S. Mukherjee, et al., Probing the Extent of Vertical Mixing in Brown Dwarf Atmospheres with
+Disequilibrium Chemistry. Astrophys. J. 938 (2), 107 (2022), doi:10.3847/1538-4357/ac8dfb.
+141. S. Mukherjee, et al., The Sonora Substellar Atmosphere Models. IV. Elf Owl: Atmospheric
+Mixing and Chemical Disequilibrium with Varying Metallicity and C/O Ratios. Astrophys. J.
+963 (1), 73 (2024), doi:10.3847/1538-4357/ad18c2.
+142. F. Pont, et al., The prevalence of dust on the exoplanet HD 189733b from Hubble and Spitzer
+observations. Mon. Not. R. Astron. Soc. 432 (4), 2917–2944 (2013), doi:10.1093/mnras/stt651.
+143. K. Ohno, Y. Kawashima, Super-Rayleigh Slopes in Transmission Spectra of Exoplanets
+Generated by Photochemical Haze. Astrophys. J. Lett. 895 (2), L47 (2020), doi:10.3847/
+2041-8213/ab93d7.
+
+26
+
+144. E. Schlawin, et al., Multiple Clues for Dayside Aerosols and Temperature Gradients in
+WASP-69 b from a Panchromatic JWST Emission Spectrum. Astron. J. 168 (3), 104 (2024),
+doi:10.3847/1538-3881/ad58e0.
+145. C. Helling, et al., Mineral cloud and hydrocarbon haze particles in the atmosphere of the
+hot Jupiter JWST target WASP-43b. Astron. Astrophys. 641, A178 (2020), doi:10.1051/
+0004-6361/202037633.
+146. B. N. Khare, et al., Optical constants of organic tholins produced in a simulated Titanian
+atmosphere: From soft x-ray to microwave frequencies. Icarus 60 (1), 127–137 (1984), doi:
+10.1016/0019-1035(84)90142-8.
+147. P. Lavvas, T. Koskinen, Aerosol Properties of the Atmospheres of Extrasolar Giant Planets.
+Astrophys. J. 847 (1), 32 (2017), doi:10.3847/1538-4357/aa88ce.
+148. N. Noy, M. Podolak, A. Bar-Nun, Photochemistry of phosphine and Jupiter’s Great Red Spot.
+J. Geophys. Res. 86, 11985–11988 (1981), doi:10.1029/JC086iC12p11985.
+149. L. A. Sromovsky, K. H. Baines, P. M. Fry, Saturn’s south polar cloud composition and
+structure inferred from 2006 Cassini/VIMS spectra and ISS images. Icarus 344, 113398
+(2020), doi:10.1016/j.icarus.2019.113398.
+150. L. N. Fletcher, et al., Saturn’s Atmosphere in Northern Summer Revealed by JWST/MIRI. J.
+Geophys. Res. Planets 128 (9), e2023JE007924 (2023), doi:10.1029/2023JE007924.
+151. C. He, et al., Optical properties of organic haze analogues in water-rich exoplanet atmospheres
+observable with JWST. Nature Astron. 8, 182–192 (2024), doi:10.1038/s41550-023-02140-4.
+152. I. S. Narrett, B. V. Rackham, J. de Wit, Axisymmetric High Spot Coverage on Exoplanet Host
+HD 189733 A. Astron. J. 167 (3), 107 (2024), doi:10.3847/1538-3881/ad1f6c.
+153. B. V. Rackham, D. Apai, M. S. Giampapa, The Transit Light Source Effect. II. The Impact
+of Stellar Heterogeneity on Transmission Spectra of Planets Orbiting Broadly Sun-like Stars.
+Astron. J. 157 (3), 96 (2019), doi:10.3847/1538-3881/aaf892.
+
+27
+
+154. E. N. Parker, Dynamics of the Interplanetary Gas and Magnetic Fields. Astrophys. J. 128, 664
+(1958), doi:10.1086/146579.
+155. L. A. Dos Santos, et al., p-winds: An open-source Python code to model planetary outflows and
+upper atmospheres. Astron. Astrophys. 659, A62 (2022), doi:10.1051/0004-6361/202142038.
+156. A. Oklopčić, C. M. Hirata, A New Window into Escaping Exoplanet Atmospheres: 10830 Å
+Line of Helium. Astrophys. J. Lett. 855 (1), L11 (2018), doi:10.3847/2041-8213/aaada9.
+157. M. Lampón, et al., Modelling the He I triplet absorption at 10 830 Å in the atmospheres of
+HD 189733 b and GJ 3470 b. Astron. Astrophys. 647, A129 (2021), doi:10.1051/0004-6361/
+202039417.
+158. S. Vissapragada, et al., The Upper Edge of the Neptune Desert Is Stable Against Photoevaporation. Astron. J. 164 (6), 234 (2022), doi:10.3847/1538-3881/ac92f2.
+159. K. France, et al., The MUSCLES Treasury Survey. I. Motivation and Overview. Astrophys.
+J. 820 (2), 89 (2016), doi:10.3847/0004-637X/820/2/89.
+160. A. Youngblood, et al., The MUSCLES Treasury Survey. II. Intrinsic LY𝛼 and Extreme
+Ultraviolet Spectra of K and M Dwarfs with Exoplanets*. Astrophys. J. 824 (2), 101 (2016),
+doi:10.3847/0004-637X/824/2/101.
+161. R. O. P. Loyd, et al., The MUSCLES Treasury Survey. III. X-Ray to Infrared Spectra of 11
+M and K Stars Hosting Planets. Astrophys. J. 824 (2), 102 (2016), doi:10.3847/0004-637X/
+824/2/102.
+162. D. J. Wilson, et al., The Mega-MUSCLES Spectral Energy Distribution of TRAPPIST-1.
+Astrophys. J. 911 (1), 18 (2021), doi:10.3847/1538-4357/abe771.
+163. P. R. Behr, et al., The MUSCLES Extension for Atmospheric Transmission Spectroscopy:
+UV and X-Ray Host-star Observations for JWST ERS & GTO Targets. Astron. J. 166 (1), 35
+(2023), doi:10.3847/1538-3881/acdb70.
+
+28
+
+164. G. Fu, et al., Water and an Escaping Helium Tail Detected in the Hazy and Methane-depleted
+Atmosphere of HAT-P-18b from JWST NIRISS/SOSS. Astrophys. J. Lett. 940 (2), L35 (2022),
+doi:10.3847/2041-8213/ac9977.
+165. P. McCreery, L. A. Dos Santos, N. Espinoza, R. Allart, J. Kirk, Tracing the Winds: A Uniform
+Interpretation of Helium Escape in Exoplanets from Archival Spectroscopic Observations.
+Astrophys. J. 980 (1), 125 (2025), doi:10.3847/1538-4357/ada6b9.
+166. A. Caldiroli, et al., Irradiation-driven escape of primordial planetary atmospheres. II. Evaporation efficiency of sub-Neptunes through hot Jupiters. Astron. Astrophys. 663, A122 (2022),
+doi:10.1051/0004-6361/202142763.
+167. D. P. Thorngren, D. K. Sing, S. Mukherjee, Bayesian Model Comparison and Significance:
+Widespread Errors and How to Correct Them. Astrophys. J. Suppl. Ser. 283 (1), 10 (2026),
+doi:10.3847/1538-4365/ae0e71.
+168. C. He, S. M. Hörst, M. Radke, M. Yant, Optical Constants of a Titan Haze Analog from
+0.4 to 3.5 𝜇m Determined Using Vacuum Spectroscopy. Planet. Sci. J. 3 (1), 25 (2022),
+doi:10.3847/PSJ/ac4793.
+169. J. I. Moses, et al., Photochemistry and diffusion in Jupiter’s stratosphere: Constraints from ISO
+observations and comparisons with other giant planets. J. Geophys. Res. Planets. 110 (E8),
+E08001 (2005), doi:10.1029/2005JE002411.
+
+Acknowledgments
+SM thanks Jonathan Fortney, Kazumasa Ohno, and Namrata Roy for discussion and feedback.
+We thank the anonymous reviewers whose feedback helped improve this manuscript. SM also
+acknowledges use of the lux supercomputer at University of California Santa Cruz, funded by
+National Science Foundation Major Research Instrumentation grant AST 1828315. HB, NM, EH
+and MZ acknowledge use of the Monsoon2 system, a collaborative facility supplied under the Joint
+Weather and Climate Research Programme, a strategic partnership between the Met Office and the
+Natural Environment Research Council. This work is based on observations made with the National
+29
+
+Aeronautics and Space Administration/European Space Agency/Canadian Space Agency James
+Webb Space Telescope. The data were obtained from the Mikulski Archive for Space Telescopes
+at the Space Telescope Science Institute, which is operated by the Association of Universities for
+Research in Astronomy, Inc., under National Aeronautics and Space Administration contract NAS
+5-03127 for JWST.
+Funding:
+
+SM was supported by the Templeton Theory-Experiment (TEX) Cross Training Fel-
+
+lowship from the John Templeton Foundation and the 51 Pegasi b postdoctoral fellowship from
+the Heising-Simons Foundation. SPS was supported by the National Science Foundation Graduate Research Fellowship Program under Grant No. DGE2139757. HB, MTM, NM, EH and MZ
+acknowledge support from a Science and Technology Facilities Council astronomy observation
+and theory small award [ST/Y00261X/1]. NM was also supported by a United Kingdom Research
+and Innovation Future Leaders Fellowship [grant number MR/T040866/1]. MTM acknowledges
+funding from the Bell Burnell Graduate Scholarship Fund [grant number BB005], administered and
+managed by the Institute of Physics. PM and KCS were supported by the National Aeronautics and
+Space Administration under Grant No. 80NSSC23K0266 issued through the Exoplanets Research
+Program (XRP). DKS received support from JWST GO program number 5924 through a grant
+from the Space Telescope Science Institute, which is operated by the Association of Universities
+for Research in Astronomy, Inc., under National Aeronautics and Space Administration contract
+NAS 5-03127.
+Author contributions:
+
+SM performed the FIREFLy data reduction of the observations. SM
+
+led the development of asymmetric limb atmospheric retrievals, performed the aerosol species
+retrievals, and led manuscript preparation. DKS was the principal investigator of the JWST program
+and oversaw new developments within the FIREFLy data reduction pipeline and its associated
+data analysis. DKS also contributed to atmospheric modeling, theoretical interpretations, and
+manuscript preparation. GF and KBS performed independent data reductions. SPS performed the
+patchy cloud atmospheric retrievals on the spherical planet spectrum. HB and MTM performed the
+GCM simulation, with contributions from NM, MZ, EH and DAC. PM modeled the helium ouflow
+signature in the planet’s spherical spectrum, with contribution from KCS and JL. NHA contributed
+
+30
+
+to the stellar contamination analysis. MLM, JLY, LCM, and JG contributed to the theoretical design
+and implementation of the two column Bayesian atmospheric retrieval for simultaneous analysis
+of the morning and evening limb spectrum. KBS, GF, NHA, KB, CG, LMRR, CW, EM, DT, ZR,
+and HR contributed to new developments in data reduction and analysis pipelines required for this
+work. KBS, GF, SPS, HB, PM, NHA, KB, DAC, CG, JG, EH, MLM, EM, LCM, NM, LMRR,
+HR, ZR, DT, CW, MZ, and MTM contributed to manuscript preparation. MTM, KBS, NHA, JL,
+JLY, EM, LCM, LMRR, KCS, KSS, and DT contributed to substantial revisions of the manuscript.
+NHA, KB, CG, LMRR, CW, EM, ZR, and KSS contributed to observation planning. GF, KBS,
+NHA, KB, JG, JL, MLM, NM, LMRR, HR, ZR, and KCS contributed to preparation of the JWST
+proposal.
+Competing interests:
+
+There are no competing interests to declare.
+
+Data and materials availability:
+
+The raw JWST observations obtained with the NIRISS in-
+
+strument are available on the Mikulski Archive for Space Telescopes (MAST) through program
+number 5924 (50). Our reduced transmission spectra of the morning and evening limbs are
+archived at Zenodo (51). The best-fitting models, uncertainties, and retrievals and GCM outputs are available in the same Zenodo repository (51). The raw JWST observations obtained with
+the NIRSpec instrument are available on MAST through program number 3154 (52). The TESS
+observations are also available on MAST (53). The FIREFly data analysis pipeline is available
+at https://github.com/sagnickm/FIREFLy and released on Zenodo (54). The Eureka! pipeline
+is available at https://github.com/kevin218/Eureka and released on Zenodo (55). The Fu data
+analysis pipeline is available at https://github.com/guangweifu/Tswift/tree/main and released on
+Zenodo (56).
+
+Supplementary materials
+Materials and Methods
+Figs. S1 to 24
+Tables S1 to S7
+References (57-169)
+31
+
+32
+
+Supplementary Materials for
+Cloudy mornings and clear evenings on a gas giant exoplanet
+Sagnick Mukherjee∗ , David K. Sing, Guangwei Fu, Kevin B. Stevenson,
+Stephen P. Schmidt, Harry Baskett, Mei Ting Mak, Patrick McCreery, Natalie H. Allen,
+Katherine A. Bennett, Duncan A. Christie, Carlos Gascón, Jayesh Goyal,
+Éric Hébrard, Joshua D. Lothringer, Mercedes López-Morales,
+Jacob Lustig-Yaeger, Erin M. May, L. C. Mayorga, Nathan Mayne,
+Lakeisha M. Ramos Rosado, Henrique Reggiani, Zafar Rustamkulov,
+Kevin C. Schlaufman, Kristin S. Sotzen, Daniel Thorngren, Le-Chris Wang,
+Maria Zamyatina
+∗ Corresponding author. Email: smukhe50@asu.edu
+
+This PDF file includes:
+Materials and Methods
+Figures S1 to 24
+Tables S1 to S7
+
+S1
+
+Materials and Methods
+
+1
+
+Data Reduction
+
+We observed WASP-94A b using NIRISS in the single-object slitless-spectroscopy (SOSS) mode
+on 11 to 12 October 2024. The observations started at 22:36:23 on 11 October Universal Time
+(UT) and continued for 11.51 hours, ending at 09:12:22 on 12 October UT. The observations were
+obtained with the SUBSTRIP256 subarray and included 3 groups per integration. There were 1458
+integrations for a total exposure time of 8.9 hours. The “NISRAPID” readout setting, which reads
+out all frames, was used for the NIRISS detector. Because WASP-94 is a binary system, the on-sky
+orientation of the detector was set to near the maximum the cross-dispersion separation between
+the two stars, which was 15′′ (229 pixels). The binary companion (WASP-94B) was located beyond
+the 256 pixel detector subarray, being separated by ∼229 pixels at the near optimal orientation. The
+point spread function (PSF) wing of WASP-94B is partly visible at the top of the 2D images, but
+did not contaminate the WASP-94A spectrum.
+We use three independent data reduction pipelines to analyze these observations – FIREFLy,
+Eureka!, and Fu. Below, we briefly describe the data reduction steps performed within each of
+these pipelines.
+
+1.1
+
+FIREFLy
+
+The FIREFLy data reduction is described elsewhere (39,46,57). We use v1.0.0 which was optimized
+to handle NIRISS/SOSS observations (58). For the NIRISS/SOSS observations of WASP-94A b,
+we implemented several additional steps within the analysis pipeline, described below.
+The FIREFLy routines analyze stage zero NIRISS/SOSS data by modifying of the JWST
+calibration pipeline (59) and starting from the uncalibrated images. FIREFLy modifies the method
+of flicker noise removal, which has a power spectral density inversely proportional to frequency ( 𝑓 )
+(or 1/ 𝑓 noise). This modification is necessary due to the slitless nature of the SOSS data. FIREFLy
+constructs a custom PSF mask for each observation using a detector count threshold. We used a
+mask count threshold of 12 analog-to-digital unit (ADU). This mask is then applied to exclude
+the PSF and any background sources across the detector. The background was removed from each
+
+S2
+
+group by scaling a background template to a region with minimal contamination from the PSF or
+other sources. With the background subtracted from each group, we used the unmasked regions
+to subtract the 1/ 𝑓 noise in a column-by-column basis at the group level. This step substantially
+reduces the 1/ 𝑓 noise in the data. The background is then re-added before the linearity step is
+applied. We find the noise is reduced by ∼5% using this process compared to only applying a 1/ 𝑓
+noise subtraction at the integration stage.
+To further clean the data, FIREFLy employs a static bad pixel cleaning routine by constructing
+a filter-smoothed median detector image, then cleaning pixels from each integration if they are 7𝜎
+outliers from the filter smoothed median image. Cosmic ray hits on the detector are cleaned from
+each integration using the Laplacian edge cosmic ray detection technique (60). We also perform an
+additional cleaning of the cosmic rays using a temporal cleaning method, where a rolling median
+detector image is created with 11 integrations at a time and 7𝜎 outliers of this rolling median
+image are cleaned from the respective integrations. At this stage, we perform another 1/ 𝑓 noise and
+background removal at the integration level by producing another custom PSF mask with a 15𝜎
+count threshold. To extract 1D spectrum from the cleaned detector images, we use a full aperture
+width of 31 pixels. We vary this aperture width through higher and lower values to select this
+optimum aperture width on the basis of the lowest median absolute deviation (MAD) value for the
+extracted white light curve of the transit. For these data, we found the optimal MAD is 76 ppm.
+The extracted white light curve between 0.85 to 2.75 μm along with the best-fitting asymmetric
+planet limb model are shown in Fig. S1. Fig. S2A shows the wavelength vs. time 2D map of the
+normalized extracted spectroscopic light curves with FIREFLy.
+To determine the statistical significance of preference of the asymmetric planet model over
+the spherical planet model, we construct two broadband light curves between 0.9 to 1.2 μm and
+1.35 to 1.5 μm. We use a spherical planet model (Batman (61)) and an asymmetric planet model
+(Catwoman (30, 31)) for fitting the light curve between 0.9 to 1.2 μm, allowing the mid-transit
+time (𝑇0 ) to be a fitted parameter. Then, we fit the light curve between 1.35 to 1.5 μm with both
+models after fixing 𝑇0 to the value obtained from fitting the light curve between 0.9 to 1.2 μm with
+each model (Fig. 1). We use two bands to prevent the spherical planet model from compensating
+for limb asymmetry by varying 𝑇0 , because 𝑇0 should be same at all wavelengths (Fig. S7). We
+find that the asymmetric planet model fit is preferred over the spherical planet model fit with
+S3
+
+a difference in the Bayesian information criteria (BIC) of ΔBIC = 31.23. We also find that the
+asymmetric planet model has a lower reduced-𝜒2 metric (𝜒𝜈2 ) than the spherical planet model with
+a difference Δ𝜒𝜈2 = 0.027. This corresponds to a 6𝜎 preference of the asymmetric planet model
+over the spherical planet model.
+1.1.1
+
+Constraining the mid-transit time
+
+We use the Catwoman routine (30, 31) to fit the white light curve with the asymmetric limb model
+to measure the transit depth of each limb of the planet and to constrain the system parameters of the
+planet. We trim the first 10 integrations in all the NIRISS/SOSS light curves to allow for detector
+settling. While fitting the white light curve, we fix the period of the planet to 3.9502 days (62),
+because the impact of the 1𝜎 period uncertainty on the transit light curve is ∼ 10−4 ppm. We
+vary the transit depths of the morning and evening limbs ((𝑅M /𝑅S )2 and (𝑅E /𝑅S )2 ), where 𝑅M
+and 𝑅E are the radii of the morning and evening limb of the planet, respectively. 𝑅S is the stellar
+radius. We also vary the mid-transit time (𝑇0 ), the semi-major axis (𝑎)-to-stellar radius ratio (𝑎/𝑅S ),
+impact parameter (𝑏), and the limb darkening coefficients (𝑢 + and 𝑢 − ). We assume a quadratic limb
+darkening law in our transit model (63). The limb darkening coefficient 𝑢 + is defined as 𝑢 1 + 𝑢 2
+and 𝑢 − is 𝑢 1 − 𝑢 2 , where 𝑢 1 and 𝑢 2 are the coefficients of the linear and quadratic terms in the
+limb darkening law (63), respectively. Free parameters were 𝑎/𝑅S , impact parameter (𝑏), the limb
+darkening coefficients, and the morning/evening transit depths without any applied priors. Initial
+values for those system parameters were taken from (64). We detrend the white light curve with a
+model that varies linearly with time. We use the emcee sampler (65) with 100 walkers and 1000
+iterations to fit the white light curve. Table S1 summarizes the free parameters and the resulting
+constraints on each from the white light curve. Fig. S1 shows the FIREFly white light curve and
+the best-fitting model from Catwoman.
+WASP-94A b has also been observed with JWST’s NIRSpec instrument, with the G395H
+grating (42). Because limb asymmetry can be sensitive to mid-transit time (41), we use these
+additional observations to more tightly constrain the mid-transit time (𝑇0 ) than the NIRISS/SOSS
+observations alone (Table S2). We analyze the NIRSpec/G395H data for both the “NRS1” and
+“NRS2” detectors using the standard FIREFLy pipeline v1.0.0 (57). We measure the white light
+curve of WASP-94A b from these observations between 2.75 to 3.66 μm for NRS1 and 3.86 to
+S4
+
+5.11 μm for NRS2. Then, we fitted the transit light curves for each detector with the Catwoman
+transit model following the same methodology as the white light curve fitting for the NIRISS/SOSS
+observations. Fig. S3A-C show the resulting white light curves. Fig. S3D shows the measured
+𝑇0 from each of the three transits with the Catwoman transit model, along with the combined 𝑇0
+and its uncertainty. The transit observed with NIRSpec happened 32 transits before the transit
+observed with NIRISS/SOSS. After calculating the 𝑇0 of the NIRSpec transit in the epoch of
+the NIRISS/SOSS measurement, we combine the three 𝑇0 measurements using inverse-variance
+weighted averaging and compute the uncertainty from the variance of the weighted average. The
+three 𝑇0 measurements are consistent with each other and combining them leads to a 21.9%
+improvement on the 𝑇0 precision. Table S2 lists the constraints on 𝑇0 from each white light curve
+and the combined 𝑇0 value and its uncertainty, which we adopt for subsequent analysis.
+1.1.2
+
+Fitting the spectroscopic light curves
+
+While fitting the spectroscopic light curves with Catwoman, we fix the 𝑇0 (to the combined value
+in Table S2), 𝑎/𝑅S , period, and 𝑏 to the median values determined from the white light curves. We
+assume that the planet’s orbit is circular and its spin axis is perfectly aligned with the orbital axis of
+the planet (spin-orbit angle 𝜙= 90◦ ), as expected for a tidally locked planet at such close proximity
+to its host star (66–68). We bin the spectroscopic light curves to a spectral resolving power 𝑅 ∼ 50
+before fitting them with a transit model. In addition to the morning/evening transit depths and the
+limb darkening coefficients, we also fitted a systematics model that varies linearly with time to the
+light curve from each spectroscopic channel. We use the emcee sampler for fitting these light curves.
+Fig. S2B shows the wavelength vs. time 2D map of the normalized best-fitting model light curves
+for each spectroscopic channel. Fig. S4A-B shows a comparison between 𝑢 + and 𝑢 − constrained
+from fitting the spectroscopic light curves with theoretically predicted values for WASP-94A (69).
+The theoretical predictions match the wavelength-dependence of both limb darkening parameters,
+but show a constant offset from the measured values from the light curves. Therefore, we apply
+an offset of -0.02586 to the model predictions for 𝑢 + and -0.008 to the model predictions of 𝑢 − to
+match the measured coefficient values. The stellar models with the applied offsets are also shown in
+Fig. S4A-B. We fitted the spectroscopic light curves again by fixing the limb darkening parameters
+to this modified stellar model prediction, to measure our final transmission spectra for the morning
+S5
+
+and the evening limbs. Fig. S4C-D show a comparison of the transmission spectrum derived for
+each limb with free limb darkening coefficients and the fixed limb darkening coefficients. We find
+that the features in the spectrum of each limb change very little in each case. We use the spectrum
+measured with the fixed limb darkening coefficients for our subsequent analysis.
+Fig. S5A-D show plots of the standard deviation of residuals vs. bin size for four randomly selected spectroscopic channels. We find that the spectroscopic light curves have negligible correlated
+√
+noise. The residuals follow a 1/ 𝑁 behavior, where 𝑁 is the bin size.
+1.1.3
+
+Dependence of spectra on 𝑇0
+
+The mid-transit time 𝑇0 has a substantial effect on the measured transmission spectrum for the
+morning and evening limbs of WASP-94A b. Following previous work (41), we calculate a timing
+uncertainty of 7.1 seconds is needed to probe a limb asymmetry feature that spans 1 atmospheric
+pressure scale height, so the 1.4 μm H2 O feature of 3.7 scale heights observed for WASP-94Ab
+corresponds to 26.3 second precision. Fig. S6A-C show how fixing the mid-transit time to the
+combined value 𝑇0 , 𝑇0 -1𝜎, and 𝑇0 +1𝜎 (Table S2) changes the resulting morning and evening limb
+spectrum. Fig. S6D-E show the morning and evening spectra measured by setting the mid-transit
+time to 𝑇0 ± 1𝜎, when a constant offset of ± 250 ppm is added to them. The offset causes them
+to overlap with the morning/evening limb spectrum derived by setting the mid-transit time to the
+combined 𝑇0 . The 1𝜎 uncertainty on the combined mid-transit time corresponds to moving the
+morning limb spectrum relative to the evening spectrum by ±250 ppm in transit depth. However,
+the shape of the spectrum and the spectral features for the morning and evening limb are not
+affected by the mid-transit time uncertainty. Therefore, we incorporate this additive shift within
+our modeling framework, described below (§2.1). Following an analytical formulation (41), our
+12 seconds uncertainty on the mid-transit time provides sensitivity to any limb-asymmetry signal
+>2 atmospheric pressure scale heights between the morning and evening limbs of WASP-94A b.
+This is related to the 250 ppm absolute transit depth uncertainty of the morning and evening limb
+spectra, not to the relative strengths of spectral features.
+
+S6
+
+1.1.4
+
+Extracting 1D spectrum assuming spherical planet
+
+We also derive a transmission spectrum of the planet by fitting the spectroscopic light curves with
+the Batman transit software (61), which assumes that the planet is a perfect sphere. We fitted the
+white light curve from the NIRISS/SOSS observations with Batman, which finds a mid-transit time
+𝑇0 =2460595.714929 (±1.7×10−5 ) BJD. The uncertainty on this mid-transit time from the spherical
+planet model is an order of magnitude smaller than we derived using Catwoman (Table S1) and
+differs by ∼1.4𝜎 from the limb-asymmetric planet model. Fig. S8E-F shows the spectrum extracted
+with the Batman transit model. We search for limb–to–limb asymmetry by fitting the mid-transit
+time (𝑇0 ) for each spectroscopic channel with the Batman transit model (27). The asymmetry in the
+spectroscopic light curves due to the asymmetric limbs then appears as a shifting 𝑇0 at wavelengths
+corresponding to absorption features, such as those of H2 O. Fig. S7A shows the 𝑇0 from Batman for
+each spectroscopic light curve: the derived value of 𝑇0 changes in the region of the H2 O absorption
+band between 1.35 to 1.5 μm. This is consistent with the 𝑇0 signature calculated analytically (41)
+from the transmission spectrum of the morning and the evening limbs measured with the Catwoman
+transit model. Fig. S7B also shows a comparison between the 1D spherical spectrum calculated
+by averaging the spectrum of the two limbs, with the 1D spherical spectrum derived from fitting
+the light curves with the Batman spherical transit model. The two spectra are consistent but have
+different uncertainties due to difference in the number of parameters involved in fitting the light
+curves. We adopt the spherical spectrum measured with a fixed 𝑇0 in the subsequent analysis.
+
+1.2
+
+Fu Pipeline
+
+The data reduction steps with the Fu pipeline (56, 70) were consistent with previous studies
+using SOSS (70). In stage 1, the data were processed by the JWST pipeline (59) up to the
+dark current step, followed by group-level background subtraction using the dark current.fits
+files (70). The spectra PSF was masked and a column-by-column median subtraction was performed
+using the unmasked regions. Subsequently, the datasets were processed through the jump step and
+ramp fit step, yielding rampfitstep.fits files.
+Next, we performed spectral extraction by identifying the vertical location of the spectral trace
+in each column through a column-by-column cross-correlation with the spectral PSF. Spectra were
+
+S7
+
+extracted using a fixed, 30-pixel-wide aperture centered around this identified spectral trace. Each
+spectroscopic light curve was cleaned by removing outliers using a rolling median.
+Similar to FIREFLy, we next fitted the white light curve with Catwoman model (31) and the
+emcee sampler (65), incorporating nine free parameters: visit-long slope, constant offset, midtransit time, mean planet radius 𝑅 𝑝 , deviation from the mean planet radius Δ𝑅 𝑝 , inclination, 𝑎/𝑅𝑆 ,
+𝑢 1 , and 𝑢 2 . To enhance sampling efficiency and alleviate degeneracy between the limbs radii, the
+default 𝑅M and 𝑅E parameters are reparameterized as 𝑅E = 𝑅 𝑝 - Δ𝑅 𝑝 /2 and 𝑅M = 𝑅 𝑝 + Δ𝑅 𝑝 /2,
+where 𝑅M and 𝑅E are the radius of each limb. The best-fitting white light curve parameters are
+listed in Table S1.
+Similar to FIREFLy, we used the best-fitting parameters from the white light curve (mid-transit
+time, inclination, and 𝑎/𝑅S ) as fixed values in the subsequent spectroscopic channel analyses.
+Model for each channel included four free parameters: visit-long slope, constant offset, 𝑅 𝑝 , and
+Δ𝑅 𝑝 . The two quadratic limb darkening parameters were fixed to the theoretical values with the
+offsets (69) discussed above. After fitting, 𝑅 𝑝 , and Δ𝑅 𝑝 were converted back to 𝑅E and 𝑅M . The
+final morning and evening limb transit spectra are shown in Fig. S8A-B. We discuss the differences
+below (§1.4).
+
+1.3
+
+Eureka!
+
+We modified the Eureka! pipeline (71) to account for the NIRISS/SOSS data. In Stage 1, we made
+no changes to the Eureka! wrapper around the default JWST pipeline, version 1.15.1 (59). Unlike
+the FIREFLy and Fu reductions, we did not correct for 1/ 𝑓 noise or apply group-level background
+subtraction at this stage. The resulting rateints files were found to be already sufficiently clean
+and the final Eureka! transmission spectrum matches the other reductions; therefore, we decided
+that these additional steps were unnecessary for this dataset. In Stage 2, we skipped the photom
+step, as recommended for time-series observations (72).
+In Stage 3, we supplied the PASTASOSS software (73, 74) with the NIRISS pupil position
+reported in the header to compute the trace and 1D wavelength solution for each spectral order. We
+then performed a double-iteration, 4𝜎 outlier rejection of the sky background region along the time
+axis and computed a median flux frame that is free of bad pixels. Before straightening the trace
+
+S8
+
+for a given order, we first masked the flux from the other order using the trace computed above
+and applied the spectral extraction half-width. We then shifted each column by an integer number
+of pixels to produce a roughly-straightened 2D spectrum for each order. Each order’s spectrum
+was centered at the location specified in the Eureka! control file (ECF). The column-by-column
+background subtraction routine operates on each spectral order. For our reduction, we used a
+background half-width of 22 pixels and a zeroth-order polynomial. We performed both standard
+and optimal spectral extraction for each order, using a spectral half-width of 17 pixels and the
+median frame as our optimal weighting function. In Stage 4, we computed white and spectroscopic
+light curves for each spectral order.
+We fitted the first order white light curve (0.86 to 2.80 μm) using the Catwoman transit
+model (31) with free quadratic limb darkening parameters, a quadratic baseline in time, and a
+scatter multiplier term. We estimate uncertainties using emcee (65) and list the results in Table
+S1. For the first order spectroscopic fits, we fix the transit time, inclination, and semi-major axis
+parameters to the best-fitting white light curve values. We also apply a fixed limb darkening model
+using ExoTiC-LD (75) and the MPS2 grid (76). For the spectroscopic light curves, we fitted a linear
+trend in time. We tested several resolutions and settled on 59 channels at constant resolving power
+(𝑅 ∼ 50).
+
+1.4
+
+Comparison of spectrum between independent pipelines
+
+Fig. S8A-D shows a comparison of the transmission spectrum of the evening and morning limbs
+measured with the three pipelines described above. The shape of the spectrum for each limb is
+consistent between the three pipelines. However, there are small offsets in transit depths between
+each of them. We find that this offset is driven by differences in the 𝑇0 constraints from the white light
+curve by each pipeline, as discussed in §1.1.3. The FIREFLy pipeline uses the NIRSpec/G395H
+white light curve along with the NIRISS/SOSS white light curve to determine the mid-transit time.
+The Fu and the Eureka! pipelines use only the white light curve from the NIRISS/SOSS observation
+to measure 𝑇0 . Although the derived 𝑇0 differ by less than their reported 1𝜎 uncertainty, they still
+affect the offset between the morning and evening spectrum because 𝑇0 is used as a fixed input
+for fitting the spectroscopic light curves in each pipeline. Fig. S9 shows the difference in transit
+
+S9
+
+depth at 1.4 μm between the morning and evening limbs from each pipeline, which depends on the
+mid-transit time 𝑇0 obtained by that pipeline. This effect leads to about 100 ppm offset differences
+between the spectra derived by the three pipelines. This is less than the ±250 ppm offset between
+the morning limb and evening limb spectra caused by the 12 s uncertainty (1𝜎) on 𝑇0 (see §1.1.3).
+To account for both offsets, we allow the morning spectrum to shift with a variable offset within
+±250 ppm relative to the evening spectrum in our modeling and Bayesian retrieval analysis below.
+Fig. S8E-F shows a comparison of the spherical spectrum measured with each pipeline, which are
+consistent with each other.
+
+2
+
+Atmospheric Modeling
+
+2.1
+
+Atmospheric Retrievals
+
+2.1.1
+
+Retrievals on morning and evening spectra
+
+We use the PICASO atmospheric model (77–79) and the VIRGA cloud model (47, 80) to perform
+a 1.5D Bayesian retrieval on the transmission spectrum of the morning and evening limbs of the
+planet simultaneously. Our retrieval of both limbs uses a previous 𝑇 (𝑃) parametrization (81),
+which includes 5 free parameters: equilibrium temperature 𝑇eq , opacity in the infrared wavelengths
+log(𝜅 IR ), opacity in the visible wavelengths log(𝛾), fraction of the visible stream in the two stream
+approximation 𝛼, and intrinsic temperature 𝑇int . We assume that the 𝑇int parameter is the same for
+the morning and the evening limbs, such that the 𝑇 (𝑃) profiles of both limbs converge to the same
+temperatures in the deep atmosphere. We also assume that the log(𝜅IR ), log(𝛾) and 𝛼 parameters
+remain the same between both the limbs, due to the lack of absorption features in the spectrum of the
+morning limb. These 𝑇 (𝑃) profile parameters control the shape of the 𝑇 (𝑃) profile, so fixing them
+forces the morning limb to have the same 𝑇 (𝑃) shape as the evening limb in the upper atmosphere.
+We allow the morning and evening limbs to have different 𝑇eq values to account for the temperature
+difference between the limbs.
+We simulate the clouds in the morning and evening limbs of the planet’s atmosphere using the
+VIRGA model (47, 80). The VIRGA cloud model simulates the cloud structure of the atmosphere
+using a balance between turbulent mixing and sedimentation of cloud droplets. The model includes
+S10
+
+two parameters: the cloud sedimentation factor 𝑓sed and the vertical eddy diffusion coefficient 𝐾zz .
+The 𝑓sed parameter is defined as the ratio between the sedimentation velocity of the cloud droplets
+and the velocity of convective mixing. Lower values of 𝑓sed produce more vertically extended cloud
+decks (47, 80). We assume both the morning and the evening limbs have the same 𝐾zz and 𝑓sed
+parameter, so the vertical dynamics of cloud droplets between the two limbs are not different. We
+include three cloud forming species that are potentially relevant to the temperature regime of this
+planet: MgSiO3 , Fe, and MnS; their optical constants are adopted from previous work (82–84). We
+assume thermochemical equilibrium for both limbs, because disequilibrium chemistry is negligible
+at WASP-94A b’s equilibrium temperature (85). We vary the metallicity ([M/H]) and carbon-tooxygen ratio (C/O) to calculate the abundances of gases in each limb based on the 𝑇 (𝑃) profile.
+The transmission spectrum mostly shows H2 O absorption features on the spectrum of the evening
+limb. The H2 O abundance can be affected by processes like vertical mixing or photochemistry, but
+its abundance is almost insensitive to the strength of mixing at 𝑇eq ≥ 1000K (85). The fractional
+change in H2 O abundance due to photochemical processes is also negligible especially at pressures
+∼ 1 mbar (85). We find no observational evidence of C- or N- bearing gases including CH4 , CO,
+and NH3 . However, our retrieval includes opacities for H2 , H2 O, CO, CO2 , CH4 , H2 S, HCN, N2 ,
+N2 O, and NH3 (86–99). We also include collision-induced opacities for H2 -H2 , He-H2 , and H2 -N2
+collisions (100, 101). We include a free parameter 𝑥𝑅 𝑝 , which varies the planet’s radius at 1 mbar
+as 𝑅 = 𝑅 𝑝 (1 + 𝑥𝑅 𝑝 ), where 𝑅 𝑝 is the measured planet radius from previous transit observations.
+We fit its value for both limbs simultaneously. Due to the dependence of the offset between the
+morning and evening limb spectra on the mid-transit time 𝑇0 (Fig. S6 and S9), we allow an
+additive offset that varies between ±250 ppm for the morning limb spectrum within our retrieval.
+Therefore, our retrieval model has 12 free parameters: 6 parameters for 𝑇 (𝑃) profiles of the limbs,
+2 chemical composition related parameters, 2 cloud parameters, 1 radius scaling parameter, and 1
+offset parameter.
+We use the pyMultiNest sampler (102) for parameter estimation from the observed spectra. We
+define the log-likehood function, ln(L), in our retrieval as
+!
+!
+morning
+morning 2
+evening
+evening 2
++ 𝑂 − 𝑓𝑖
+− 𝑓𝑖
+1 ∑︁ 𝑦𝑖
+1 ∑︁ 𝑦𝑖
+ln(L) = −
+−
+morning
+evening
+2 𝑖
+2 𝑖
+𝜎
+𝜎
+𝑖
+
+morning
+
+where 𝑦𝑖
+
+evening
+
+and 𝑦𝑖
+
+(S1)
+
+𝑖
+
+are the observed transit depth in the 𝑖 th spectral channel and 𝜎morning/evening
+S11
+
+denote their corresponding uncertainties. The 𝑖 parameter denotes each individual spectral channel.
+evening
+
+The 𝑓𝑖
+
+morning
+
+and 𝑓𝑖
+
+are the model transit depths from our retrieval model and 𝑂 is the offset
+
+parameter. We apply uniform priors on all 12 parameters, which is summarized in Table S3. We
+perform retrievals with 2000 live points and use evidence tolerance of 0.5 for convergence of the
+pyMultiNest routine. Fig. S10 shows the median retrieved spectrum for each limb along with ±1𝜎
+and ±2𝜎 envelopes. Fig. S11 shows the posterior probability distribution of the parameters and the
+correlations between them. The median and 1𝜎 constraint on each parameter are listed in Table S3.
+The 𝑇 (𝑃) profile and the cloud properties of each limb are shown in Fig. 3. We cannot determine
+the specific species responsible for the clouds from our observed spectrum. Silicate clouds might
+be composed of other Si- containing minerals such as fosterite (Mg2 SiO4 ) or quartz (SiO2 ) rather
+than MgSiO3 , but this does not affect our conclusions.
+Fig. S12A-B show the atmospheric pressures that contribute to the observed spectra as a function
+of wavelength for the evening and morning limb of the planet. These contribution functions were
+calculated from the derivative of the wavelength and pressure dependent atmospheric transmittance, with respect to pressure in the best-fitting model from the 1.5D retrieval following previous
+work (46). The contribution function measures the relative contribution of a pressure layer to the
+transmission spectrum for a given wavelength. We find that the evening limb spectrum is sensitive
+to pressure ranges between ∼0.01 to 4 mbar whereas the morning limb spectrum is sensitive to
+∼0.001 to 0.01 mbar.
+Fig. S13 shows gas abundance constraints obtained from the 1.5D retrievals on each planet
+limb. Only H2 O features were identified in the transmission spectrum, but our retrieval analysis
+constrains other gases too. Both limbs of the planet have the same metallicity and C/O constraints,
+but the allowed abundances of individual gases are different between the morning and evening
+limbs due to the different 𝑇 (𝑃) profiles. For example, CH4 could be more abundant in the colder
+morning limb than the hotter evening limb (Fig. S13). The H2 O abundance constraints for each
+limb are consistent with each other (Fig. S13).
+We perform two additional retrievals without H2 O and without clouds, which we use to determine the detection significance of each. Table S4 compares the Bayesian evidence of each retrieval
+with the nominal 1.5D retrieval. We conclude that H2 O is detected at 10𝜎 and clouds at 9.7𝜎.
+
+S12
+
+2.1.2
+
+Retrievals on the spherical spectrum
+
+We also use PICASO to perform 1D atmospheric retrievals on the spherically symmetric spectrum.
+The forward model is the same as for the simultaneous morning/evening limb model, except with
+only one limb. The only free parameters and priors that differ from the morning/evening limb model
+are the removal of 𝛿𝑇eq and the offset between the morning and evening limb spectra. Fig. S14 and
+Fig. S15 show the retrieved transmission spectrum and the corner plot of the posterior probability
+distributions, respectively. The priors and constraints on each parameter are listed in Table S5.
+Fig. S16A shows the abundance constraints for various gases from the 1D retrieval on the
+spherical spectrum. Fig. S16B compares the H2 O abundances from the 1D retrieval on the spherical
+spectrum and the 1.5D retrievals on the morning and evening limb spectrum. We find that the
+spherical retrieval has 20 times higher H2 O abundance than either the morning or evening limbs,
+which we ascribe to bias in the spherical measurement. Fig. S16C shows the contribution function
+for the transmission spectrum from the 1D retrieval; comparing this to the contribution functions
+for the two limbs (Fig. S12) shows that the spherical case is affected more by lower pressures
+(higher altitudes).
+We ascribe this bias to the use of a 1D retrieval model with global cloud cover to make
+inferences about an atmosphere that has patchy cloud coverage between the two limbs. The spherical
+transmission spectrum is an average between the morning and evening limb spectrum that effectively
+dilutes the strength of the gas absorption features (Fig. 4). In such cases, ignoring the cloud
+coverage causes the retrieval framework to decrease the atmospheric pressure scale height to match
+the absorption feature sizes (34). This can be achieved either by decreasing the temperature or
+increasing the mean molecular weight of the atmosphere. However, changing the temperature
+also affects the shape of the features because gaseous opacities are highly temperature dependent.
+Therefore, the model tends to enhance the atmospheric mean molecular weight by increasing
+the atmospheric metallicity. This bias does not arise from assumptions about chemistry (e.g.,
+thermochemical equilibrium) because those were the same in our 1.5D and 1D retrievals.
+
+S13
+
+2.1.3
+
+Patchy cloud retrievals on spherical spectrum
+
+We also use the POSEIDON Python package (103, 104) to perform an atmosphere retrieval on
+our WASP-94A b spherical transmission spectrum with 1D and patchy 2D cloud models. This
+atmosphere model assumes background gas consisting of H2 and He in the ratio He/H2 = 0.17 (105).
+We construct atmospheres with 150 layers uniformly spaced in log pressure, ranging from 10−7 to
+100 bar, assuming hydrostatic equilibrium. We impose the boundary condition that the atmosphere
+reaches a pressure of 10−3 bar at the planet’s reference radius, which we fit for. We freely retrieve
+the 𝑇 (𝑃) profile following published methods (106). This model considers the following trace
+species: CO, CO2 , CH4 , H2 O, SO2 , H2 S, HCN, NH3 , K, and OCS. We assume equilibrium
+chemistry and retrieve the atmospheric metallicity and C/O ratio. For clouds and aerosols, we use
+the inhomogeneous cloud and haze parameterization (103) which introduces several additional
+parameters: a Rayleigh enhancement factor log 𝑎 for the Rayleigh scattering cross-section of H2 , a
+scattering slope 𝛾, a cloud-top pressure log 𝑃cloud , and the fraction of limb cloud coverage 𝜙cloud .
+This cloud model is substantially different from that used in both the 1.5D and 1D retrievals with
+PICASO, because it does not assume specific aerosol optical properties to simulate clouds and
+hazes. For the 1D cloud model we assume a cloud coverage fraction 𝜙cloud = 1, while for the
+2D patchy cloud model we allow it to vary as a free parameter. In total, the 1D cloud model has
+12 free parameters: 6 𝑇 (𝑃) profile parameters, 3 cloud/haze parameters, and the reference radius,
+atmospheric metallicity, and C/O ratio. The patchy 2D cloud model has 13 free parameters: the
+same as the 1D cloud model, plus the cloud coverage fraction 𝜙.
+We calculate model spectra in the POSEIDON retrievals by solving the equation of radiative
+transfer in a cylindrical coordinate system for 100 incident stellar rays, which are attenuated
+according to the atmospheric opacity along line-of-sight. We pre-compute our opacities at high
+resolving power, 𝑅 = 60, 000, across a grid of temperatures and pressures using the Cthulhu Python
+package (107). We derive the opacities using the following spectroscopic line lists or measured cross
+sections: CO (89), CO2 (108), CH4 (109), H2 O (87), SO2 (110), H2 S (93), HCN (95), NH3 (111),
+K (112), and OCS (113). We also include continuum collision-induced absorption from H2 -H2 and
+H2 -He pairs (114) and Rayleigh scattering for all gases (115). We calculate model transmission
+spectra using opacity sampling on a wavelength grid from 0.8 to 2.9 μm, and we use nested sampling
+
+S14
+
+via the PyMultiNest (102, 116) Python package with 1000 live points to explore the parameter
+space for both of our retrievals.
+POSEIDON retrievals indicate an atmospheric metallicity ([M/H]=+1.91±0.15) and C/O ratio
+(C/O=0.27±0.07) that are severely inconsistent with our 1.5D PICASO simultaneous morninga
+and evening limb retrieval. However, the constraints on metallicity ([M/H]=+1.82±0.20) and C/O
+(C/O=0.28±0.09) obtained with the patchy cloud POSEIDON retrieval on the spherical spectrum
+are consistent with the constraints from the PICASO 1D retrieval on the spherical spectrum. The
+fitted patchy cloud models are shown in Fig. S17A. The retrieved probability distributions for
+the metallicity and C/O ratio are shown in Fig. S17B-D. The retrieved cloud parameter values
++0.79
++2.95
+are log 𝑎 = 3.87+0.44
+−0.42 , 𝛾 = −3.10−0.95 , and log 𝑃cloud = −3.45−0.55 . The cloud coverage frac-
+
+tion 𝜙cloud =0.93+0.04
+is consistent with a fully cloudy atmosphere, conflicting with the minimal
+−0.05
+cloud contribution to the evening limb spectrum in our limb-resolved observations. The posterior
+probability distribution for the cloud coverage fraction is shown in Fig. S17D. We interpret this
+inconsistency as further evidence of a bias when using spherical transmission spectra, even if the
+cloud coverage is allowed to be patchy.
+
+2.2
+
+3D Global Circulation Models
+
+We use the Met Office Unified Model (UM) GCM adopting the same fundamental setup as
+previous work (117–119) to simulate the 3D atmospheric structure of WASP-94A b. The dynamical
+core of the UM, ENDGame (120–122) solves the deep-atmosphere non-hydrostatic equations of
+motion using a semi-implicit semi-Lagrangian scheme on a constant angular grid. The radiative
+transfer is computed using SOCRATES (123–127) which solves the two-stream radiative transfer
+equations, handling opacities using the equivalent extinction and correlated-k methods. Opacity
+sources contained in the radiative transfer scheme are absorption due to CO, H2 O, CO2 , HCN,
+CH4 , NH3 , Li, Na, K, Rb, Cs and collision-induced absorption due to H2 -H2 and H2 -He, together
+with Rayleigh scattering due to H2 and He [ (118), their Appendix A]. UM computes the chemical
+structure and evolution of hot Jupiter atmospheres, using an “equilibrium” scheme.
+We adopt the PHOENIX BT-Settl stellar spectrum (128) with the closest match to the stellar parameters of WASP-94A (64). The UM simulations were initialized with a day-side mean
+
+S15
+
+pressure-temperature profile between 10−5 to 102 bar from the 1D radiative-convective-chemistry
+model ATMO (129–131) assuming chemical equilibrium and a chemical network (132). We applied an adiabatic correction to the input pressure-temperature profile between pressures of 10−1 to
+101 bar, which was smoothed using a Bézier curve to an isotherm of temperature 3500 K between
+101 to 102 bar. The adjusted profile corrects for fundamentally unphysical deep atmosphere thermal
+inversions due to initial conditions (117). We performed one simulation at solar metallicity (105)
+with adjusted abundances for C, O, N, and K (133). The gas phase chemistry is treated by an equilibrium chemical scheme which calculated the chemical abundances using (a) a Gibbs minimization
+scheme (134) for the C-H-O-N chemical species present in the reduced chemical network (135),
+and (b) the smoothing of the transformation boundaries for the alkali metals (136) . The UM
+employs a height based grid structure. Due to the temperature contrast between the two sides of
+the atmosphere, the pressure, for a given height, on the day-side and night-side varies by orders
+of magnitude. Therefore, as material advects between the day-side and night-side, gravity waves
+are induced, which cascade through the model domain causing numerical instabilities. To maintain
+model stability, we limit the minimum pressure to 10−5 bar. The UM simulation was evolved for
+1000 Earth days until the upper atmosphere (10−5 to 100 bar) reached pseudo-equilibrium, determined from the settling of maximum wind velocities, total outgoing top of atmosphere flux, and
+atmospheric kinetic energy. The input parameters for our simulations of WASP-94Ab are listed in
+Table S6.
+Fig. S18A shows the resulting zonal-mean zonal advection timescale as a function of pressure.
+We find an equatorial jet extends between the latitudes of ±40◦ , to a maximum depth of 1 bar. This
+region has a minimum transport timescale of 1.15 days. Surrounding the equatorial jet, a retrograde
+flow develops with a typical transport timescale an order of magnitude slower than that within the
+jet. Fig. S18C shows the zonal advection timescales at 0.01 mbar across different longitudes and
+latitudes, indicating the circulation pattern in the model. Fig. S18B shows the 𝑇 (𝑃) profile for the
+two limbs at mid-latitudes of the GCM. A temperature difference of 300 K is found between the
+morning and evening limbs of WASP-94A b at 1 mbar, similar to the value we inferred from the
+Bayesian retrievals on the limb asymmetric spectrum (449± 83 K). The temperature difference in
+the GCM averaged across all latitudes between the morning and evening limb is slightly lower ∼265
+K. Fig. S18D shows the temperature at 0.01 mbar across different latitudes and longitudes of the
+S16
+
+model; we find that the evening limb is hotter than the morning limb for most of the mid-latitudes
+surrounding the equatorial region of the planet.
+To investigate the cloud distribution at the morning and evening limbs, we use the cloud-free
+GCM outputs as inputs for the VIRGA cloud model (80, 137). The 𝑇 (𝑃) and 𝐾zz profiles at each
+latitude-longitude pair of the GCM were used as inputs to the VIRGA model to calculate the cloud
+distribution. A map of the cloud optical depth at ∼0.01 mbar as a function of latitude and longitude
+is shown in Fig. S19B. The colder 𝑇 (𝑃) profile of the morning limb (Fig. S18B) allows formation
+of Fe, MnS, and MgSiO3 clouds. Enhanced night-side cloud formation appears as increased opacity
+in Fig. S19B. Condensates in the mid-latitudes of the night-side are transported by the equatorial
+jet to the morning limb, resulting in a cloudy morning limb. However, Fig. S18B shows that the
+evening limb is too hot for these condensates. As a result, the cloud droplets are evaporated before
+they reach the evening limb, resulting in lower cloud opacity at the limb (Fig. S19B).
+Fig. S19A shows the globally averaged 𝐾zz profile estimated using the root mean square (RMS)
+of the vertical velocity along isobars and scale heights of the atmosphere. The 𝐾zz profile from
+our GCM simulation is consistent with the constraints from the retrievals from 1 bar to 0.01 mbar,
+differing by only 1.3𝜎. 𝐾zz is generally unknown in the atmospheres of exoplanets (138–141). 𝐾zz
+calculations using the RMS vertical velocity along isobars or the upward diffusive flux matched to
+the averaged vertical flux from the dynamics can differ by orders of magnitude (13). Therefore the
+value of 𝐾zz derived from our GCM could be an overestimation by several orders of magnitude. We
+use an alternative analytical prescription (13) to estimate the 𝐾zz parameter. We find that to keep
+cloud droplets with radii between 0.01 to 1 μm aloft near a pressure of 0.01 mbar at a temperature
+of 1500±100 K, 𝐾zz should be within 109 to 1011 cm2 s−1 . This is consistent with both the cloud
+model and the GCM. Therefore, the vertical mixing at the morning limb is strong enough to sustain
+small condensate droplets at lower pressures, as probed by our observations of the morning limb.
+
+2.3
+
+Self-consistent climate models
+
+To simulate the variation of the 1.4 μm H2 O feature amplitude with 𝑇eq of exoplanets (Fig. 4B),
+we use the 1D radiative-convective equilibrium climate modeling suite in PICASO (77). This
+climate model self-consistently solves the thermal and chemical structure of exoplanet atmospheres
+
+S17
+
+assuming radiative-convective equilibrium and thermochemical equilibrium. We simulated 1D
+cloud-free atmospheric models across an equilibrium temperature (𝑇eq ) range of 500 to 2500 K
+in 100 K increments, assuming solar metallicity and C/O ratios. We computed the transmission
+spectrum from these models and calculated the predicted amplitude of the 1.4 μm H2 O feature
+(Fig. 4B, red line), following previous work (49). To simulate the muting of the H2 O feature
+amplitude due to gray clouds, we post-process these clear atmosphere models with clouds, assuming
+a wavelength-independent cloud optical depth profile
+𝜏cld = 𝜅cld
+
+𝛿𝑃
+𝑔
+
+(S2)
+
+following previous work (46). Here, 𝜅 cld is the cloud opacity, 𝛿𝑃 is the pressure difference between
+atmospheric layers, and 𝑔 is the gravity of the planet. We assume a relatively high cloud opacity
+𝜅cld = 10−1 cm2 g−1 and generate the transmission spectra from these cloudy atmospheres. Following the same methodology as the clear atmosphere models, we then compute the H2 O feature
+amplitude from the cloudy atmosphere models (Fig. 4B, gray line). To simulate very cloudy conditions as seen in the morning limb of WASP-94A b, we assume a model transmission spectrum
+with the same slope as measured from the WASP-94A b’s morning limb spectrum (§2.4). The H2 O
+feature amplitude was then measured from these model spectra (Fig. 4B, blue line). We compute
+the H2 O feature amplitude of an atmosphere with limb-asymmetry by linearly combining the transmission spectra of the clear (red line in Fig. 4B) and the very cloudy atmosphere models (blue line
+in Fig. 4B) with a weight of 0.5 for each. This weighting assumes one limb of the model planet is
+fully clear and the other is cloudy. The H2 O feature amplitude of the resulting transmission spectra
+was then measured (gray dashed line in Fig. 4B). This H2 O feature amplitude is expected from the
+spherical transmission spectrum of a planet with limb asymmetry similar to WASP-94A b.
+
+2.4
+
+Slope of Morning Limb Transmission Spectrum
+
+We use a parametric model to measure the scattering slope of the morning limb transmission
+spectrum. Following previous work (142, 143), we define the wavelength-dependant planet radius,
+
+
+𝜆
+𝑅 𝑝 (𝜆) = 𝑅 𝑝0 + 𝐻×𝑆× ln
+(S3)
+1𝜇𝑚
+where 𝐻 is the atmospheric pressure scale height, 𝑅 𝑝0 is the baseline planet radius, and 𝑆 is the
+slope of the transmission spectrum. We fitted this parametrization to the morning limb spectrum
+S18
+
+of WASP-94A b, assuming 𝐻=1460 km, which is the pressure scale height at WASP-94A b’s
+equilibrium temperature. Fig. S20 shows the posterior probability distributions, which constrain
+𝑆=-1.37±0.23. This is inconsistent with the slope expected for Rayleigh scattering, which is 𝑆=4 (142). Instead, the slope is close to the value expected from grains in the settling regime with a
+constant mass fraction distribution of sizes, which is 𝑆 = −1 (142).
+
+2.5
+
+Do hazes fit better than clouds?
+
+We interpret the observations of WASP-94A b as due to condensate clouds that form on the colder
+planetary night-side and then cycle between a cooler and cloudier morning limb and a clearer
+and hotter evening limb. However, we do not detect any specific cloud absorption feature in our
+observations. Therefore, we also test whether clouds or hazes provide a better fit to the morning
+limb spectrum of WASP-94A b. We use the flexible cloud layer functionality of the VIRGA cloud
+model to simulate the effect of various aerosol species on the morning limb transmission spectrum
+from their refractive indices, following previous methods (144). We populate the atmosphere with
+arbitrary aerosol species using their real and imaginary refractive indices. We assume a Gaussian
+distribution for the logarithm of aerosol droplet radii with two parameters: the mean droplet size
+(𝑟 mean ), and the dimensionless standard deviation of the droplet size distribution (𝜎r ). We fix 𝜎r to
+0.01 to determine whether the resulting predicted morning limb spectrum has potentially observable
+features caused by aerosols. If the width of the aerosol particle size distribution is allowed to be
+higher, the resulting broad particle size distribution tends to erase aerosol-driven features making
+it difficult to probe such features in the morning limb spectrum.
+The aerosol model we use for silicate clouds has three tunable inputs: the base pressure of
+the cloud deck (𝑃base ), a column density of all aerosol particles (𝑛), and a scaling parameter for
+the layer-by-layer aerosol optical depth ( 𝑓layer ). The optical constants of the assumed cloud species
+(MgSiO3 ) are used to compute the optical depth (𝜏), asymmetry parameter (𝑔0 ), and the single
+scattering albedo (𝑤 0 ) at the base pressure 𝑃base . The layer-by-layer cloud optical depth is set
+to 0 for pressures greater than 𝑃base . For lower pressures, it is scaled with 𝑒 − 𝑓layer 𝑧/𝐻 for layers
+with pressures smaller than 𝑃base , where 𝑧/𝐻 is the ratio of atmospheric altitude (𝑧) and pressure
+scale height (𝐻) that increases with decreasing pressure. This scaling factor ensures that the cloud
+
+S19
+
+optical depth decreases exponentially with increasing altitude above the aerosol base, as found
+in microphysical cloud simulations (47, 48, 145). Our aerosol model for clouds therefore has four
+tunable parameters: 𝑛, 𝑓layer , 𝑃base , and 𝑟 mean for a given aerosol species with input refractive
+indices. In addition to these aerosol parameters, we assume that the morning limb atmosphere has
+an isothermal thermal structure with temperature 𝑇iso . We allow a uniform prior on 𝑇iso between 100
+to 3000 K. We also determine an H2 O abundance while fitting the aerosol model to the morning
+limb spectrum. We allow the H2 O abundance 𝑋H2 O to vary freely between −1≥ log10 (𝑋H2 O )≥−10.
+The H2 and He abundances, 𝑋H2 and 𝑋He , are then calculated using 𝑋H2 + 𝑋He = 1 − 𝑋H2 O and
+𝑋H2 /𝑋He = 5.1349 (105). Therefore, the aerosol model for the morning limb has 6 free parameters:
+𝑛, 𝑓layer , 𝑃base , 𝑟 mean , 𝑇iso , and log10 (𝑋H2 O ).
+To simulate haze-like aerosols, we use a different optical depth profile than clouds. The dependence of haze optical depth on pressure is dictated by the variation of haze particle concentration
+and haze particle sizes with pressure. Because hazes are expected to be produced photochemically at low pressures, their concentration can decrease with increasing pressure (18, 143). Haze
+particle sizes are expected to increase with increasing pressure due to collisional growth of haze
+particles (17, 18, 143). The layer-by-layer optical depth profile of hazes could therefore increase,
+decrease, or remain constant with increasing pressure. We assume that the haze opacity 𝜅 follows
+a power-law like pressure dependence 𝜅 ∝ (𝑃/𝑃top ) −𝛽 (143), where 𝑃 is atmospheric pressure,
+𝑃top is the pressure of the top of the haze layer, and 𝛽 is the dimensionless power-law parameter.
+The vertical haze optical depth (𝜏) profile is 𝜏 ∝ 𝜅𝑑𝑃, which implies 𝜏 ∝ (𝑃/𝑃top ) 1−𝛽 in this
+parametrization. If 0 ≤ 𝛽 < 1, the haze optical depth will increase with increasing pressure, similar
+to our cloud model. However, if 1 ≤ 𝛽, the haze optical depth remains constant (𝛽 = 1) or decreases
+with increasing pressure. The haze optical depth is assumed to be 0 for 𝑃 < 𝑃top in this model.
+The optical constants of the assumed haze species are used to compute the haze optical depth (𝜏),
+asymmetry parameter (𝑔0 ), and the single scattering albedo (𝑤 0 ) at the top pressure 𝑃top , which are
+then scaled with the assumed pressure-dependence described above for 𝑃 > 𝑃top . Therefore, our
+haze aerosol model also has 6 free parameters: 𝑛, 𝑃top , 𝛽, 𝑟 mean , 𝑇iso , and log10 (𝑋H2 O ).
+We fit the aerosol model to the morning limb transmission spectrum assuming 5 possible types
+of aerosols with different refractive indices. Four are used in the haze model: Titan tholins (146),
+soots (147), Saturn-like phosphorus hazes (148–150) (haze model), 400 K tholins (151) (haze
+S20
+
+model), and one in the cloud model: enstatite (MgSiO3 ) (82). We use the same Bayesian sampling
+method as our retrievals to estimate the free parameters of our aerosol model for each type of
+aerosol.
+Fig. S21 shows the best-fitting models fits for the morning limb spectrum from each of these
+haze/cloud species. The model with enstatite clouds has the highest Bayesian evidence ln(𝑍) =
+−28.0. The highest evidence haze model is that of soot, which has ln(𝑍) = −30.8. This corresponds
+to the soot model having a probability 0.06 times that of the enstatite model. The other haze species
+are more strongly disfavored, having probabilities 0.016 times that of the enstatite cloud model.
+The Bayesian evidence for each aerosol species along with constraints on the model parameters
+for them are presented in Table S7. We conclude there is moderate statistical preference for clouds
+over hazes as explanations for the morning limb of WASP-94A b
+
+2.6
+
+Stellar Activity
+
+Unocculted star spots can mimic the effect of aerosols on an exoplanet transmission spectrum
+by producing similar slopes at blue wavelengths (152, 153). However, our analysis localizes the
+aerosols in the planet’s atmosphere because they only appear prominently in one limb. Nevertheless
+star-spot or faculae crossing events during the transit can mimic planetary asymmetries in the transit
+light curve. We consider each of these scenarios in this section and quantify how they can affect
+our results.
+2.6.1
+
+Occulted star spots or faculae
+
+We analyze the residuals from the white light curve (Fig. S1) to search for spot or faculae crossings
+during the transit. We fitted the residuals with Gaussian functions that vary with time, to mimic the
+effects of spot or faculae crossings on the transit light curve. The Gaussian function has three free
+parameters: amplitude, mean time, and standard deviation. We use the emcee Bayesian sampler (65)
+to perform model fitting. We allow the amplitude to vary between -500 to 500 ppm and the mean
+time to vary within the duration of the transit. The standard deviation is allowed to vary from 8 s to
+the whole transit duration. Fig. S22 shows the residuals from the white light curve along with 1000
+models randomly drawn from the Bayesian sampler. None of the models show any Gaussian peaks
+
+S21
+
+or troughs, so we do not detect any spot or faculae crossing events during the observed transit of
+WASP-94A b. They are therefore unlikely to affect our conclusions.
+2.6.2
+
+Unocculted Spots
+
+Unocculted spots on the star can also contaminate the transmission spectra of exoplanets by altering
+the baseline stellar flux level in a wavelength dependant manner. We use TESS photometry of
+WASP-94A across three different epochs in 2018, 2020, and 2023 (53) to quantify the extent to
+which variable unocculted spots might affect our results. Fig. S23A-C show the normalized flux of
+WASP-94A observed with TESS during these three epochs. We mask the transits of WASP-94A b
+from the TESS light curve to leave only the host star brightness over time. Fig. S23D shows the
+Lomb-Scargle periodogram of the binned TESS light curve. The periodogram has several weak
+but statistically significant peaks within the 10-22 days timescale. The strongest power appears at
+11.1736 days. Fig. S23E shows the phase-folded the binned light curve of WASP-94A using this
+time period. Fig. S23E also shows the standard deviation of the entire binned TESS light curve. We
+find a variability of about ∼0.05% with this period.
+This period is much longer than the transit duration of WASP-94A b, so any unocculted variable
+components can be assumed to be static during the transit. We estimate the change in transit depth
+caused by unocculted spots with various spot temperatures [ (43); their Equation 4], matched to
+the 0.05% level variability. Fig. S23F shows the resulting change in transit depth as a function of
+wavelengths for various spot temperatures between 2000 and 5000 K; the nominal stellar effective
+temperature is assumed to be 6153 K (64). We find that if unocculted star spots are responsible
+for the ∼11 day timescale 0.05% level variability in WASP-94A, then their effect on the measured
+transit depth is ≤6 ppm at the wavelengths covered by our JWST observations. That is three orders
+of magnitude smaller than the transit depth we observe, and two orders of magnitude smaller
+than the limb asymmetry we measured. Therefore, unocculted star spots are unlikely to affect our
+conclusions.
+2.6.3
+
+Atmospheric Mass Loss
+
+The unbinned 1D spherical transmission spectrum exhibits excess metastable 1.083 μm helium
+absorption, though the line profile remains unresolved. Fig. S24A illustrates this absorption feature
+S22
+
+in the transmission spectrum and compares the light curve of the pixel containing the helium feature
+to a neighboring pixel and the white light curve in Fig. S24B-C. We constrain the helium transit
+depth to 1.17±0.01% and compare it to the white-light depth of 1.12±0.02%.
+Fully resolved metastable helium absorption can be used to constrain atmospheric mass-loss
+parameters; however, the unresolved nature of the absorption profile from our observations complicates this process. To estimate the mass-loss rate of WASP-94A b, we apply the one-dimensional,
+isothermal Parker-wind model (154) using the p-winds code (155). p-winds follows a mass-loss
+formulation from previous studies (156) with some modifications (157, 158). The model leverages
+planetary and stellar parameters to fit helium absorption features in the transmission spectrum and
+derive mass-loss properties, including the mass outflow rate and temperature. For this analysis,
+we adopt the high-energy spectral energy distribution (SED) of HD 149026 from the MUSCLES
+database as a proxy for the high-energy SED of WASP-94A (159–163). However, given the unresolved absorption line profile in our observations, the mass-loss rate and outflow temperature
+remain degenerate with each other when fitting an isothermal Parker-wind model to the feature.
+Fig. S24A displays an example best-fit given the constraints placed on the mass-loss parameters
+discussed above. However, the degeneracy between the mass-loss rate and outflow temperature
+results in multiple best-fit solutions. The low resolving power of this observation, which does not
+fully resolve the helium triplet feature, leads to a broader line profile to account for the wide helium
+triplet absorption window (164).
+With an estimate of the mass-loss rate, the outflow temperature can be further constrained (165).
+In the energy-limited mass-loss framework (166), the mass-loss efficiency, 𝜀, parameterizes the
+fraction of incident X-ray and ultraviolet (XUV) irradiation that powers atmospheric escape. The
+¤ can then be expressed in terms of the incident XUV flux (𝐹XUV ), the planetary
+mass-loss rate ( 𝑀)
+density (𝜌p ), and the gravitational constant (𝐺) as:
+3𝜀 𝐹XUV
+𝑀¤ =
+4𝐺 𝜌p
+
+(S4)
+
+For a He/H ratio of 10/90, the efficiency is estimated to be 0.34 ± 0.13 prior to the predicted
+breakdown of energy-limited mass loss formulations (𝐹XUV /𝜌p ∼ 104 cm3 s−3 ) and 0.10 ± 0.06
+thereafter. Using Equation S4, we constrain WASP-94A b’s mass-loss rate to 7.3+2.7
+× 1010 g s−1 .
+−2.6
+We estimate an outflow temperature between 4000-6000 K by applying the p-winds model.
+S23
+
+Table S1: Constraints on system and planetary parameters from different reduction pipelines.
+In each case, the white light curve for WASP-94A b was fitted with the Catwoman transit model. The
+first column lists the parameter followed by its units in the second column. The other three columns
+list the results from each data reduction pipeline. The values which are denoted as “calculated”
+were not fitted in that reduction pipeline but were derived from the median parameter values of
+related parameters. This includes the impact parameter and inclination, with each computed using
+the other’s median value. It also includes the limb darkening parameters 𝑢 1 and 𝑢 2 computed from
+𝑢 + and 𝑢 − , and vice versa.
+Parameter
+
+Unit
+
+FIREFLy
+
+Eureka!
+
+Fu
+
+(𝑅M /𝑅S )2
+
+%
+
+1.176±0.035
+
+1.170 ± 0.036
+
+1.153 ± 0.040
+
+(𝑅E /RS )2
+
+%
+
+1.078±0.035
+
+1.092 ± 0.036
+
+1.096 ± 0.039
+
+Period
+
+days
+
+3.9502 (fixed)
+
+3.950190
+
+3.950190
+
+Transit Time (𝑇0 )-2460595
+
+BJD
+
+0.71518±0.00018
+
+0.71511 ± 0.00019
+
+0.71506±0.00021
+
+𝑎/𝑅S
+
+-
+
+7.312±0.019
+
+7.313 ± 0.016
+
+7.320±0.019
+
+Impact Parameter 𝑏
+
+-
+
+0.150±0.018
+
+0.139 (calculated)
+
+0.141 (calculated)
+
+88.82 (calculated)
+
+88.91 ± 0.13
+
+88.89±0.17
+
+inclination 𝑖
+
+◦
+
+limb darkening 𝑢 +
+
+-
+
+0.3473±0.0071
+
+0.3839 (calculated)
+
+0.351 (calculated)
+
+limb darkening 𝑢 −
+
+-
+
+-0.004±0.015
+
+-0.1243 (calculated)
+
+-0.019 (calculated)
+
+limb darkening 𝑢 1
+
+-
+
+0.1716 (calculated)
+
+0.1298
+
+0.1660±0.0086
+
+limb darkening 𝑢 2
+
+-
+
+0.1756 (calculated)
+
+0.2541
+
+0.185±0.016
+
+90 (fixed)
+
+90 (fixed)
+
+90 (fixed)
+
+Spin-orbit angle 𝜙
+
+◦
+
+S24
+
+1.000
+
+Normalized flux
+
+0.998
+0.996
+0.994
+0.992
+
+A
+
+0.990
+0.988
+0.986
+
+Observations
+Limb asymmetric model
+
+Residual (ppm)
+
+0.55
+500
+250
+0
+250
+500
+
+0.60
+
+0.70
+
+0.75
+
+0.80
+
+0.85
+
+0.65
+
+0.70
+
+0.75
+
+0.80
+
+0.85
+
+B
+
+Residuals
+Binned residuals
+
+0.55
+
+0.65
+
+0.60
+
+Time (BJD-2460595)
+
+Figure S1: Observed and modeled white light curve. (A) shows the observed white light curve
+of WASP-94A b (black points) from the FIREFLy reduction and the best-fitting asymmetric limb
+model from Catwoman (blue line). The gray shaded regions mark the times of ingress and egress.
+(B) shows the binned (blue points) and unbinned residuals (black points) between the model and
+the data, which have a MAD of 76 ppm. The binned residuals were calculated using bins containing
+20 unbinned residuals. Error bars show 1𝜎 uncertainties.
+
+S25
+
+Table S2: Constraints on 𝑇0 from fitting the observed white light curves of WASP-94A b. The
+𝑇0 measured from transits observed with NIRISS/SOSS and NIRSpec/G395H (NRS1 & NRS2)
+are shown. The Catwoman transit model was used to constrain the 𝑇0 from each light curve. The
+first column lists the instrument used for each transit observation. The second column shows the
+measured 𝑇0 and the third column shows the 𝑇0 in the epoch of the NIRISS/SOSS observations.
+The fourth and fifth columns show the uncertainty on 𝑇0 in days and seconds, respectively.
+𝑇0
+𝑇0 uncertainty 𝑇0 uncertainty
+
+𝑇0
+(NIRISS/SOSS epoch)
+(BJD)
+
+(days)
+
+(s)
+
+(BJD)
+NIRISS/SOSS 2460595.71518 2460595.71518
+
+0.00018
+
+15.5
+
+G395H/NRS1
+
+2460469.30850 2460595.71495
+
+0.00025
+
+21.6
+
+G395H/NRS2
+
+2460469.30890 2460595.71535
+
+0.00054
+
+46.6
+
+Combined
+
+–
+
+0.00014
+
+12.1
+
+2460595.71512
+
+0.985
+
+2.75
+2.50
+
+0.990
+
+Normalized flux
+
+0.995
+
+1.000
+
+Light curve observations (FIREFLy)
+
+2.75
+
+A
+
+2.50
+
+1.010
+
+Light curve models (Catwoman)
+
+B
+
+Wavelength ( m)
+
+2.25
+
+Wavelength ( m)
+
+2.25
+
+1.005
+
+2.00
+
+2.00
+
+1.75
+
+1.75
+
+1.50
+
+1.50
+
+1.25
+
+1.25
+
+1.00
+
+1.00
+0.60
+
+0.65
+
+0.70
+
+0.75
+
+Time-2460595 (BJD)
+
+0.80
+
+0.85
+
+0.60
+
+0.65
+
+0.70
+
+0.75
+
+Time-2460595 (BJD)
+
+0.80
+
+0.85
+
+Figure S2: Observed and modeled spectroscopic light curves. (A) the observed spectroscopic
+light curves as a heat map, from the FIREFLy data reduction. (B) same as panel A, but for the
+Catwoman model fitted to these data.
+
+S26
+
+Table S3: Constraints from atmospheric retrieval on the morning and evening transmission
+spectra. Fitted parameters in the PICASO atmospheric retrieval on the morning and evening limb
+transmission spectra are listed in the first column. The second column lists their units. The third
+column lists the applied prior to each parameter, where U denotes uniform prior probability
+distribution and the following numbers show the range of allowed values for each parameter in the
+retrieval. The median of the posterior probability distribution for each parameter is listed in the
+fourth column. The 1𝜎 uncertainty on each parameter value is listed in the fifth column.
+Parameter
+
+Units
+
+Prior
+
+Median
+
+±1𝜎
+
+𝑇eq
+
+K
+
+U (800, 2100)
+
+1490
+
+74
+
+𝛿𝑇eq
+
+
+𝜅IR
+log
+2 −1
+ cm g 
+𝛾
+log
+2
+cm g−1
+
+K
+
+U (0, −600)
+
+-449
+
+83
+
+-
+
+U (−2.0, +0.5)
+
+0.22
+
+0.19
+
+-
+
+U (−2.0, +0.5)
+
+-1.32
+
+0.52
+
+𝛼
+
+-
+
+U (0, 1)
+
+0.5
+
+0.32
+
+𝑇int
+
+K
+
+U (30, 630)
+
+334
+
+180
+
+[M/H]
+
+-
+
+U (−1.0, +3.0)
+
++0.46
+
+0.36
+
+C/O
+
+-
+
+U (0.01, 2.0)
+
+0.75
+
+0.46
+
+log( 𝑓sed )
+
+
+𝐾zz
+log
+cm2 s−1
+
+-
+
+U (−4, +1.0)
+
+-3.03
+
+0.62
+
+-
+
+U (7, 14)
+
+11.73
+
+0.875
+
+𝑥𝑅 𝑝
+
+-
+
+U (−0.1, 0)
+
+-0.0495
+
+0.005
+
+offset (𝑂)
+
+ppm
+
+U (−250, 250)
+
++100
+
+120
+
+S27
+
+Table S4: Detection significance of H2 O and clouds. The logarithm of the evidence (Z) of the
+nominal 1.5D retrieval done simultaneously on the morning and evening transmissions spectrum,
+the retrieval without any H2 O, and the retrieval without any clouds are listed in the first column.
+Logarithm of the Bayes factor (B) for the latter two retrievals relative to the nominal case is listed
+in the second column. The relative probabilities are listed in the third column along with their
+corresponding detection significances in the fourth column. We calculate the probabilities and
+detection significances from the Bayes factor following previous work (167).
+Retrieval Type
+
+ln(Z)
+
+ln(B)
+
+Relative probability
+
+Detection Significance
+
+Nominal
+
+-60.2
+
+-
+
+1
+
+-
+
+No H2 O
+
+-114.6
+
+-54.4
+
+2.3 × 10−24
+
+10𝜎
+
+No Clouds
+
+-110.1
+
+-49.9
+
+2.13 × 10−22
+
+9.7𝜎
+
+Table S5: Constraints from atmospheric retrieval on the spherical planet spectrum. Same as
+Table S3, but for the PICASO retrieval on the spherical planet spectrum.
+Units
+
+Prior
+
+Median
+
+±1𝜎
+
+K
+
+U (800, 2100)
+
+1246
+
+130
+
+-
+
+U (−2.0, +0.5)
+
+-0.29
+
+0.74
+
+-
+
+U (−2.0, +0.5)
+
+-1.36
+
+0.61
+
+𝛼
+
+-
+
+U (0, 1)
+
+0.54
+
+0.32
+
+𝑇int
+
+K
+
+U (30, 630)
+
+312
+
+160
+
+[M/H]
+
+-
+
+U (−1.0, +3.0)
+
+1.937
+
+0.073
+
+C/O
+
+-
+
+U (0.01, 2.0)
+
+0.27
+
+0.21
+
+log( 𝑓sed )
+
+
+𝐾zz
+log
+cm2 s−1
+
+-
+
+U (−4, +1.0)
+
+-1.42
+
+0.21
+
+-
+
+U (7, 14)
+
+8.12
+
+0.58
+
+𝑥𝑅 𝑝
+
+-
+
+U (−0.1, 0)
+
+-0.0454
+
+0.0020
+
+Parameter
+𝑇eq
+
+
+
+
+𝜅IR
+2 −1
+ cm g 
+𝛾
+log
+2
+cm g−1
+log
+
+S28
+
+Table S6: GCM input parameters. Input parameters used in the UM general circulation model
+simulation for WASP-94A b are listed in the first column followed by their adapted values in the
+second column. The third column lists the units of the parameters and the last column lists the
+references from which those value were adapted.
+Parameter
+
+Value
+
+Units
+
+Reference
+
+Inner radius
+
+1.10×108
+
+m
+
+(64)
+
+Domain height
+
+3.67×107
+
+m
+
+-
+
+Semi-major axis
+
+0.0554
+
+AU
+
+(64)
+
+Orbital period
+
+3.95
+
+Earth days
+
+(64)
+
+Rotation rate
+
+1.84×10−5
+
+rad s−1
+
+(64)
+
+Surface gravity at inner boundary
+
+4.74
+
+m s−2
+
+(64)
+
+Specific gas constant
+
+3517.24
+
+J K−1 kg−1
+
+-
+
+Specific heat capacity
+
+1.30 × 104
+
+J K−1 kg−1
+
+-
+
+Stellar irradiance
+
+1.46 × 106
+
+W m−2
+
+-
+
+Stellar constant at 1 au
+
+4494.55
+
+W m−2
+
+-
+
+Intrinsic temperature
+
+100
+
+K
+
+-
+
+Longitude grid resolution
+
+2.5
+
+degrees
+
+-
+
+Latitude grid resolution
+
+2
+
+degrees
+
+-
+
+Number of vertical grid levels
+
+87
+
+-
+
+-
+
+S29
+
+S30
+
+(148–150)
+
+Phosphorus
+
+Saturn-like
+
+(168)
+
+Tholin
+
+(147)
+
+Soot
+
+(146)
+
+Tholin
+
+(82)
+
+(MgSiO3 )
+
+Clouds
+
+Type
+
+column.
+Aerosol
+
+17±1.0
+
+15±1.3
+
+7.17±2.2
+
+15±1.5
+
+14±1.9
+
+ 𝑛 
+log
+cm−2
+
+
+
+–
+
+–
+
+–
+
+–
+
+-2.34±0.86
+
+𝑃base
+log
+bar
+
+
+
+
+-7.6±1.2
+
+-7.2±0.78
+
+-5.1±1.7
+
+-8.22±0.64
+
+–
+
+𝑃top
+log
+bar
+
+
+
+–
+
+–
+
+–
+
+–
+
+0.51±0.13
+
+log( 𝑓layer )
+
+0.19±0.13
+
+0.22±0.18
+
+2.3±1.4
+
+0.16±0.12
+
+–
+
+𝛽
+cm
+
+mean
+
+
+
+-5.83±0.23
+
+-5.06±0.22
+
+-4.89±0.11
+
+-4.90±0.23
+
+-5.06±0.17
+
+log
+
+𝑟
+
+1100±230
+
+770±150
+
+1500±810
+
+610±71
+
+650±130
+
+𝑇iso (K)
+
+-6.2±1.9
+
+-6.1±2.4
+
+-9.1±2.2
+
+-6.3±2.6
+
+-8.0±2.0
+
+log(𝑋H2 O )
+
+-32.3
+
+-32.1
+
+-30.8
+
+-33.1
+
+-28.0
+
+ln(𝑍)
+
+0.013
+
+0.016
+
+0.06
+
+0.006
+
+1.0
+
+probability
+
+Relative
+
+model is listed in the tenth column, while the probability of the various haze models relative to the cloud model are listed in the eleventh
+
+to ninth column lists the constraints obtained on each parameter of the aerosol model. Logarithm of the Bayesian evidences (Z) for each
+
+Table S7: Fitted parameters for different aerosol models. The first column lists the aerosol type included in the model. The second
+
+1.000
+
+D
+
+A
+
+Flux
+
+0.995
+
+SOSS
+
+SOSS
+
+0.990
+0.985
+1.000
+
+0.60
+
+0.70
+
+Time - 2460595 (BJD)
+
+0.80
+
+B
+
+Flux
+
+0.995
+
+NRS1
+
+NRS1
+
+0.990
+0.985 0.16
+1.000
+
+0.24
+
+0.32
+
+Time - 2460469 (BJD)
+
+0.40
+
+C
+
+Flux
+
+0.995
+
+NRS2
+
+NRS2
+
+0.990
+0.985 0.16
+
+T0 constraint
+0.24
+
+0.32
+
+Time - 2460469 (BJD)
+
+0.7144
+
+0.40
+
+0.7150
+
+T0 (BJD) - 2460595
+
+0.7156
+
+Figure S3: White light curves of WASP-94A b observed with NIRISS/SOSS and NIRSpec/G395H and measured mid-transit times. (A) the observed white light curve of WASP-94A b
+(black points) with NIRISS/SOSS (same as Fig. S1) along with the best-fitting Catwoman transit
+model (blue line). The measured mid-transit time is shown (dashed black line). (B)-(C) Same as
+panel A, but for the transit observed with NIRSpec/G395H for the NRS1 and NRS2 detectors. (D)
+Comparison of the measured mid-transit times. The measured mid-transit times from the NIRSpec
+observations have been projected forward by 32 transits, corresponding to the gap between the
+NIRISS and NIRSpec observations. The solid blue line and the shaded region show the weighted
+mid-transit time and its uncertainty calculated from these three measurements. All error bars shown
+here represent 1𝜎 uncertainty.
+
+S31
+
+0.50
+
+A
+
+0.45
+
+Theoretical model
+Theoretical model-0.02586
+Free limb darkening
+
+0.40
+
+B
+
+0.2
+0.0
+
+0.35
+
+0.2
+
++
+
+0.30
+0.25
+
+0.4
+
+0.20
+
+0.6
+
+0.15
+
+0.8
+
+0.10
+0.05
+
+1.00
+
+1.25
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+1.0
+
+2.75
+
+1.25
+
+NIRISS/SOSS morning free limb darkening
+NIRISS/SOSS morning fixed limb darkening
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+2.25
+
+2.50
+
+2.75
+
+NIRISS/SOSS evening free limb darkening
+NIRISS/SOSS evening fixed limb darkening
+
+Transit depth (%)
+
+1.15
+
+1.15
+
+1.10
+
+1.10
+
+1.05
+1.00
+
+1.00
+
+1.20
+
+Transit depth (%)
+
+1.20
+
+Theoretical model
+Theoretical model-0.00802
+Free limb darkening
+
+1.05
+
+C
+1.00
+
+1.00
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+D
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+Figure S4: Effect of stellar limb darkening on the transmission spectrum. (A) the 𝑢 + parameter
+when fitted to each spectroscopic channel (black points). The 𝑢 + parameter predicted from theoretical models with and without offset (see text) are shown with blue lines. (B) Same as panel A, but for
+the 𝑢 − parameter. (C)-(D) the measured transmission spectrum of the morning and evening limbs,
+respectively. The blue points are the spectrum when limb darkening is fitted freely and the red
+points are the spectrum when limb darkening parameters are fixed to the 3D stellar model+offset.
+The spectrum with the freely fitted limb darkening are shown with an added offset of 0.005 μm to
+wavelengths for visual clarity. All error bars show 1𝜎 uncertainty.
+
+S32
+
+Residual scatter (ppm)
+Residual scatter (ppm)
+
+= 1.256 m
+
+103
+
+= 1.417 m
+
+103
+
+102
+
+102
+
+A
+101 100
+103
+
+B
+101
+
+102
+
+= 1.731 m
+
+103
+
+101 100
+103
+
+102
+
+101
+
+102
+
+103
+
+101
+
+102
+
+103
+
+= 2.113 m
+
+102
+
+C
+101 100
+
+D
+101
+
+Bin size
+
+102
+
+103
+
+101 100
+
+Bin size
+
+Figure S5: Correlated noise in the spectroscopic light curves. (A)-(D) the standard deviation of
+residuals as a function of bin size for four randomly selected spectroscopic channels at different
+wavelengths (blue points). The expected white noise behaviour is also shown (black dashed lines).
+In each case, we conclude there is negligible correlated noise is present in the spectroscopic light
+curves.
+
+S33
+
+T0+1
+
+1.25
+
+1.25
+
+Morning
+Evening
+
+A
+
+1.00
+
+1.05
+
+B
+
+1.00
+
+1.00 1.25 1.50 1.75 2.00 2.25 2.50 2.75
+
+Wavelength ( m)
+
+Evening
+Evening (+1 )+250 ppm
+Evening (-1 )-250 ppm
+
+Wavelength ( m)
+
+Morning
+Morning (+1 )-250 ppm
+Morning (-1 )+250 ppm
+
+Transit depth (%)
+
+1.20
+
+1.15
+
+1.15
+
+1.10
+
+1.10
+
+1.05
+1.00
+
+C
+1.00 1.25 1.50 1.75 2.00 2.25 2.50 2.75
+
+Wavelength ( m)
+1.25
+
+Transit depth (%)
+
+1.20
+
+1.10
+
+1.05
+
+1.00 1.25 1.50 1.75 2.00 2.25 2.50 2.75
+
+1.25
+
+1.15
+
+1.10
+
+1.05
+
+T0-1
+
+Transit depth (%)
+
+1.15
+
+1.10
+
+Morning
+Evening
+
+1.20
+
+Transit depth (%)
+
+1.15
+
+1.00
+
+1.25
+
+1.20
+
+Transit depth (%)
+
+1.20
+
+T0
+
+Morning
+Evening
+
+1.05
+
+D
+1.00
+
+1.00
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+E
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+Figure S6: Effect of mid-transit time uncertainty on the measured transmission spectrum for
+the morning and evening limb. (A) the morning (blue points) and evening limb spectrum (red
+points) if the mid-transit time is fixed to 𝑇0 +1𝜎, where 𝑇0 is the error-weighted mid-transit time.
+(B)-(C) Same as panel A, but when the mid-transit time is fixed to 𝑇0 and 𝑇0 -1𝜎, respectively. (D)
+the three evening limb spectra from panels A-C, when an offset of +250 ppm and -250 ppm is
+applied to the evening limb spectrum from the 𝑇0 +1𝜎 and the 𝑇0 -1𝜎 cases, respectively. The three
+spectra are shown with different symbols: spectra corresponding to 𝑇0 with circles, 𝑇0 + 1𝜎 with
+stars, and 𝑇0 − 1𝜎 with diamonds. A offset of ±0.003 μm has been applied to the wavelengths of
+the spectra corresponding to 𝑇0 ± 1𝜎 for visual clarity. (E) same as panel D, but for the morning
+limb spectrum. All error bars represent 1𝜎 uncertainty.
+
+S34
+
+Mid-transit time (s)
+
+T0 from Batman fit
+T0 derived from Catwoman fit
+
+60
+40
+
+A
+
+20
+0
+20
+0.8
+
+0.9
+
+1
+
+1.3
+
+1.5
+
+1.8
+
+2.0
+
+2.3 2.5
+
+2.8 3.0
+
+1
+
+Evening limb spectrum
+Morning limb spectrum
+Average from Catwoman spectrum
+Batman spectrum
+1.3
+1.5
+1.8 2.0
+
+2.3 2.5
+
+2.8 3.0
+
+Transit depth (%)
+
+1.25
+1.20
+1.15
+1.10
+1.05
+1.00
+0.8
+
+B
+0.9
+
+Wavelength ( m)
+
+Figure S7: Additional evidence of limb asymmetry in the spectroscopic light curves. (A) the
+mid-transit time (𝑇0 ) as a function of wavelength (black points) for all the spectroscopic light curves
+fitted with the spherical planet model. This allows an independent 𝑇0 for each channel, which can
+compensate for the limb asymmetry of the planet. We find peaks that match the wavelengths of the
+H2 O absorption bands, implying that they are stronger in one limb than the other. The 𝑇0 spectrum
+calculated from the separate spectra of the two limbs is shown for comparison (green line). (B) the
+average planet spectrum (black points) derived from the spectrum of the two limbs (blue and red
+points), compared to the spherical planet spectrum extracted from the full transit (black points). A
+0.005 μm offset has been added to the wavelengths of the spectrum shown with black points for
+visual clarity. All error bars represent 1𝜎 uncertainty.
+
+S35
+
+A
+
+1.20
+
+1.15
+
+1.15
+
+1.10
+
+1.10
+
+FIREFLy
+Eureka!
+Fu
+2.50 2.75
+
+1.05
+1.00
+
+Difference/
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+0
+
+1.20
+
+Transit depth (%)
+
+1.18
+
+FIREFLy
+Eureka!
+Fu
+
+B
+
+1.25
+
+1.20
+
+5
+
+Morning limb
+
+1.30
+
+Transit depth (%)
+
+Transit depth (%)
+
+1.25
+
+Evening limb
+
+1.00
+1.00
+
+FIREFLy and Eureka!
+FIREFLy and Fu
+Fu and Eureka!
+
+C
+1.00
+
+1.05
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+Wavelength ( m)
+
+2.50
+
+2.75
+
+Difference/
+
+1.30
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+0
+5
+
+2.75
+
+FIREFLy and Eureka!
+FIREFLy and Fu
+Fu and Eureka!
+
+D
+1.00
+
+2.50
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+2.25
+
+Wavelength ( m)
+
+2.50
+
+2.75
+
+E
+
+1.16
+1.14
+1.12
+
+FIREFLy
+Eureka!
+Fu
+
+1.10
+1.08
+
+Difference/
+
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+2
+0
+2
+4
+
+FIREFLy and Eureka!
+FIREFLy and Fu
+
+F
+1.00
+
+1.25
+
+1.50
+
+1.75
+
+2.00
+
+Wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+Figure S8: Comparison between different data reduction pipelines. (A) the evening limb spectrum measured from three different reduction pipelines – FIREFLy, Eureka!, and Fu (see legend).
+(B) same for the morning limb spectrum. (C)-(D) the residuals between the spectrum divided by
+the uncertainties (𝜎) derived from each pipeline for the evening and morning limbs, respectively.
+The range where the residuals between pipelines are within 1𝜎 and 2𝜎 are shown with the dark
+and light gray regions, respectively. (E) comparison between the spectrum from the three pipelines
+assuming a spherical planet model. (F) Same as panels C-D, but for the spherical planet spectrum.
+All error bars represent 1𝜎 uncertainty.
+
+S36
+
+Difference between limbs at 1.4 m (ppm)
+
+600
+
+Fu
+Eureka!
+FIREFLy
+
+400
+200
+0
+200
+400
+
+0
+
+1
+
+2
+
+3
+
+4
+
+T0-T0, Fu (s)
+
+5
+
+Figure S9: Comparison between mid-transit time and the difference in transit depths between
+limbs. The difference in the transit depths between the morning and evening limbs at 1.4 μm from
+the three data reduction pipelines are plotted as a function of the constrained mid-transit time from
+the white light curves, expressed as offsets from the Fu pipeline value. The uncertainty on 𝑇0 from
+each pipeline is larger than the difference in 𝑇0 between the pipelines. The error bars show 1𝜎
+uncertainty.
+
+1.25
+
+Transit depth (%)
+
+1.20
+1.15
+1.10
+1.05
+1.00
+0.8
+
+NIRISS/SOSS Morning
+NIRISS/SOSS Evening
+Morning limb model
+Evening limb model
+0.9
+
+1
+
+1.3
+
+1.5
+
+1.8
+
+Wavelength (microns)
+
+2.0
+
+2.3
+
+2.5
+
+2.8
+
+3.0
+
+Figure S10: Retrieved spectrum for each planet limb. The retrieved median spectrum for the
+evening and morning limbs along with their 1𝜎 and 2𝜎 envelopes are shown in red and blue,
+respectively. The observed evening and morning spectrum are also shown with red and blue points,
+respectively. Error bars show 1𝜎 uncertainty.
+S37
+
+Teq (K)
+
+Teq=
+1490+70
+78 K
+
+Teq (K)
+
+50 40 30 20
+0 0 0 0
+
+Teq=
+-449+83
+83 K
+
+log( IR)
+
+1.5 1.0 0.5 0.0
+
+log( IR)=
+0.22+0.15
+0.23
+
+log( )
+
+1.5 1.0 0.5 0.0
+
+log( )=
+-1.32+0.62
+0.42
+
+0.2 0.4 0.6 0.8
+
+=
+0.50+0.32
+0.31
+
+Tint (K)
+
+0.4 0.8 1.2 1.6 0.6 0.0 0.6 1.2 1.8 150 300 450 600
+
+Tint=
+334+180
+190 K
+
+[M/H]
+
+[M/H]=
+0.46+0.38
+0.35
+
+C/O (×solar)
+
+C/O (×solar)=
+0.75+0.48
+0.45
+
+log(f)
+
+3.6 3.0 2.4 1.8
+
+log(f)=
+-3.03+0.65
+0.58
+
+log(Kzz)
+
+9.0 10.5 12.0 13.5
+
+log(Kzz)=
+11.73+0.82
+0.94
+
+xRp
+
+1 2 0 0 0 0
+20 10
+0 0 0 00 00 .06 .05 .04 .03
+
+xRp=
+-0.0495+0.0045
+0.0056
+
+[M/H]
+
+C/O (×solar)
+
+log(f)
+
+9.0
+10
+.5
+12
+.0
+13
+.5
+0.0
+6
+0.0
+5
+0.0
+4
+0.0
+3
+20
+0
+10
+0
+0
+10
+0
+20
+0
+
+Tint (K)
+
+3.6
+3.0
+2.4
+1.8
+
+log( )
+
+15
+0
+30
+0
+45
+0
+60
+0
+0.6
+0.0
+0.6
+1.2
+1.8
+0.4
+0.8
+1.2
+1.6
+
+log( IR)
+
+0.2
+0.4
+0.6
+0.8
+
+Teq (K)
+
+1.5
+1.0
+0.5
+0.0
+
+50
+0
+40
+0
+30
+0
+20
+0
+1.5
+1.0
+0.5
+0.0
+
+50
+
+00
+
+16
+
+Teq (K)
+15
+
+13
+
+50
+
+offset (ppm)
+
+offset=
+99+97
+146 ppm
+
+log(Kzz)
+
+xRp
+
+offset (ppm)
+
+Figure S11: Corner plot for simultaneous retrieval on both limbs. The posterior probability
+distribution for each parameter are plotted in the diagonal panels. The vertical dashed lines show
+the median and ±1𝜎 constraint for each parameter (also listed in Table S3). The off-diagonal panels
+show the joint posterior probability distributions between each pair of parameters as a 2D heat
+map, showing correlations between fitted parameters. The contours on the heat map denote regions
+corresponding to 1𝜎, 2𝜎, and 3𝜎 constraints, respectively. Units of parameters that have been fitted
+in logarithmic space are listed in Table S3.
+
+S38
+
+10 5
+
+10 6
+
+0.06
+
+10 4
+
+0.04
+
+10 3
+10 2
+10 1
+
+0.08
+
+1.0
+
+1.5
+
+2.0
+
+Wavelength ( m)
+
+2.5
+
+3.0
+
+Morning
+
+0.10
+
+B
+
+0.08
+
+10 5
+
+Contribution
+
+A
+
+10 7
+
+Contribution
+
+Pressure (bar)
+
+10 6
+
+0.10
+
+Pressure (bar)
+
+Evening
+
+10 7
+
+0.06
+
+10 4
+
+0.04
+
+10 3
+
+0.02
+
+10 2
+
+0.00
+
+10 1
+
+0.02
+1.0
+
+1.5
+
+2.0
+
+Wavelength ( m)
+
+2.5
+
+3.0
+
+0.00
+
+Figure S12: Contribution function for the evening and morning limb spectrum. (A) the contribution function of the evening limb is plotted as a heat map for each pressure and wavelength. The
+contribution function measures the relative contribution of each pressure layer to the transmission
+spectrum for each wavelength and has been plotted here for the best-fitting 1.5D retrieval model for
+the evening limb. The contribution function was derived from the derivative of the transmittance
+of the atmosphere with respect to pressure for each wavelength. A darker gray color corresponds
+
+10 6
+H2 O
+CO2
+10 5
+CO
+H2 S
+10 4
+CH4
+10 3
+10 2 A
+10 1
+100
+101
+2
+1010
+8
+10 7
+
+Evening
+
+Pressure (bar)
+
+Pressure (bar)
+
+to higher contribution. (B) same as panel A, but for the morning limb spectrum.
+
+10 6
+
+10 5 10 4
+Abundance
+
+10 3
+
+10 2
+
+10 6
+H2 O
+CO2
+10 5
+CO
+H2 S
+10 4
+CH4
+10 3
+10 2 B
+10 1
+100
+101
+2
+1010
+8
+10 7
+
+Morning
+
+10 6
+
+10 5 10 4
+Abundance
+
+10 3
+
+10 2
+
+Figure S13: Constraints on molecular abundances. Abundances of potential atmospheric molecular gases on (A) the evening limb and (B) the morning limb. Lines show the median volume mixing
+ratio and the shaded regions are their 1𝜎 envelope. Only H2 O is detected in the spectrum but by
+assuming chemical equilibrium these calculations predict the abundances of other gases.
+S39
+
+Transit depth (%)
+
+1.18
+
+NIRISS/SOSS spherical planet model
+Median retrieved atmospheric model
+
+1.16
+
+1.14
+
+1.12
+
+1.10
+0.8
+
+0.9
+
+1
+
+1.3
+
+1.5
+
+1.8
+
+Wavelength ( m)
+
+2.0
+
+2.3
+
+2.5
+
+2.8
+
+3.0
+
+Figure S14: Retrieved spectrum for the spherical planet spectrum. The retrieved median spherical planet spectrum (gray line) along with its 1𝜎 (dark shading) and 2𝜎 (light shading) envelopes,
+compared to the measured spherical planet spectrum (black points). Error bars show 1𝜎 uncertainties.
+
+S40
+
+Teq (K)
+
+Teq=
+1246+130
+120 K
+
+log( IR)
+
+1.5 1.0 0.5 0.0
+
+log( IR)=
+-0.29+0.41
+1.08
+
+log( )
+
+1.5 1.0 0.5 0.0
+
+log( )=
+-1.36+0.79
+0.43
+
+0.2 0.4 0.6 0.8
+
+=
+0.54+0.30
+0.33
+
+Tint (K)
+
+20 30 40 50
+0 0 0 0
+
+Tint=
+312+170
+140 K
+
+C/O (×solar)=
+0.27+0.26
+0.17
+
+3 2 1 0
+
+log(f)=
+-1.42+0.22
+0.19
+
+log(Kzz)=
+8.12+0.67
+0.49
+
+log(Kzz)
+0.0 0.0 xR
+0 p0
+55 50 .045 .040 7.5 9.0 10.5 12.0
+
+log(f)
+
+C/O (×solar)1 1 1 [M/H]
+1 2
+
+0.4 0.8 1.2 1..600 .25 .50 .75 .00
+
+[M/H]=
+1.937+0.067
+0.079
+
+.0
+0.0
+55
+0.0
+5
+0.0 0
+4
+0.0 5
+40
+
+.5
+
+12
+
+3
+2
+1
+0
+
+log(f)
+
+9.0
+
+C/O (×solar)
+
+10
+
+[M/H]
+
+7.5
+
+Tint (K)
+
+0.4
+0.8
+1.2
+1.6
+
+log( )
+
+20
+0
+30
+0
+40
+0
+50
+0
+1.0
+0
+1.2
+5
+1.5
+0
+1.7
+5
+2.0
+0
+
+log( IR)
+
+0.2
+0.4
+0.6
+0.8
+
+Teq (K)
+
+1.5
+1.0
+0.5
+0.0
+
+90
+
+0
+10
+50
+12
+00
+13
+50
+15
+00
+1.5
+1.0
+0.5
+0.0
+
+xRp=
+-0.0454+0.0020
+0.0020
+
+log(Kzz)
+
+xRp
+
+Figure S15: Corner plot for 1D retrieval on the spherical spectrum of the planet. Same
+as Fig. S11, but for the 1D PICASO retrieval on the spherical spectrum of the planet. Units of
+parameters that have been fitted in logarithmic space are listed in Table S5.
+
+S41
+
+Pressure (bar)
+100
+
+10 6
+10 5
+10 4
+10 3
+10 2
+10 1
+100
+101
+2
+1010
+4
+
+10 8
+
+Spherical spectrum
+
+10 7
+
+C
+
+Comparison
+
+B
+
+10 3
+
+10 2
+Abundance
+
+10 1
+
+100
+
+0.10
+0.08
+
+10 6
+10 5
+
+0.06
+
+10 4
+
+0.04
+
+10 3
+
+0.02
+
+10 2
+10 1
+
+H2O (1D)
+H2O (Evening)
+H2O (Morning)
+
+Contribution
+
+Pressure (bar)
+
+Pressure (bar)
+
+Spherical spectrum
+10 6
+H2 O
+CO2
+10 5
+CO
+H2 S
+4
+10
+CH4
+3
+10
+10 2 A
+10 1
+100
+101
+2
+1010
+8
+10 4
+10 6
+10 2
+Abundance
+
+1.0
+
+1.5
+
+2.0
+
+Wavelength ( m)
+
+2.5
+
+3.0
+
+0.00
+
+Figure S16: Abundance constraints from the 1D retrieval on the spherical spectrum. (A) the
+biased abundance constraints from the 1D retrieval on the spherical transmission spectrum. Plotting
+symbols are the same as Fig. S13. (B) comparison between the constraints on H2 O abundance from
+the 1.5D retrieval on the morning and evening spectrum with the 1D retrieval on the spherical
+spectrum. The blue and red lines show the median retrieved H2 O abundance profile from the
+morning and evening limb, respectively. The black line shows the H2 O abundance retrieved from
+the spherical planet spectrum. The shaded regions show 1𝜎 envelopes on the abundances. (C) the
+contribution function (as in Fig. S12) of the 1D retrieval on the spherical spectrum.
+
+S42
+
+1.24
+
+×10 2
+
+WASP-94 Ab
+1.20 Equilibrium Retrieval
+
+Retrieved Spectrum (Median)
+Retrieved Spectrum (1σ)
+Retrieved Spectrum (2σ)
+Retrieved Spectrum (Binned)
+NIRISS SOSS
+
+1.18
+1.16
+1.14
+1.12
+1.10
+1.06
+
+Probability Density
+
+0.8
+
+2.00
+1.75
+1.50
+1.25
+1.00
+0.75
+0.50
+0.25
+0
+
+A
+
+1
+
+1.5
+
+.19
+[M/H] = 1.82 +0
+−0.22
+
+B
+
+1
+
+2
+
+8
+7
+6
+5
+4
+3
+2
+1
+
+2
+
+Wavelength ( m)
+.12
+C / O = 0.28 +0
+−0.06
+
+0.5
+
+1.0
+
+1.5
+
+C
+
+Probability Density
+
+1.08
+
+Probability Density
+
+Transit depth (Rp/R )2
+
+1.22
+
+2.0
+
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0.2
+
+2.5
+.040
+φcloud = 0.930 +0
+−0.050
+
+D
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+Figure S17: Results of the patchy 2D cloud retrieval with POSEIDON. (A) the retrieved median
+spectrum (blue line) with the 1𝜎 (dark shading) and 2𝜎 (light shading) regions, along with the
+measured spherical planet spectrum (unfilled black points). The median model spectrum binned
+to the resolving power of the data are shown with the blue filled diamond points. All error bars
+represent 1𝜎 uncertainties. Histograms of the posterior probability distributions for (B) atmospheric
+metallicity, (C) C/O ratio, and (D) cloud coverage fraction. The gray solid vertical lines in (B)-(D)
+show the median values of each posterior probability distribution. The gray dashed lines show the
+±1𝜎 values for the posterior probability distributions.
+
+S43
+
+Morning
+Evening
+MgSiO3
+MnS
+Fe
+
+Pressure (bar)
+
+10 4
+10 3
+
+A
+
+10 2
+10 1
+
+B
+
+100
+101
+
+75
+
+80
+
+50
+
+25
+
+0
+
+25
+
+Latitude ( )
+
+50
+
+75
+
+1000
+
+C
+
+60
+
+1500
+
+2000
+
+2500
+
+Temperature (K)
+
+3000
+
+3500
+
+D
+
+Latitude ( )
+
+40
+20
+0
+20
+40
+60
+80
+
+0
+
+50
+
+100 150 200 250 300 350 0
+
+Longitude ( )
+Transport time (days)
+100
+
+101
+
+50
+
+100 150 200 250 300 350
+
+Longitude ( )
+Temperature (K)
+
+102 948 1002 1056 1110 1164 1218 1272 1326 1380 1434
+
+Figure S18: 3D atmospheric structure from the GCM simulations of WASP-94A b. All panels
+show final day of the simulation. (A) zonal-mean zonal advective timescale (color bar) as a function
+of pressure and latitude. (B) 𝑇 (𝑃) profiles, at latitude 0◦ , for the morning (blue) and evening (red)
+limbs. Dashed lines are condensation curves for MgSiO3 (brown), Fe (green), and MnS (yellow),
+as in Fig. 3. (C) the zonal advective timescale at 0.01 mbar (color bar) as a function of longitude
+and latitude. The wind direction is marked with white arrows. The red and blue dashed lines show
+the locations of the evening and morning limb, respectively. (D) the temperature (colour bar) for an
+isobaric surface at 0.01 mbar. Horizontal wind vectors are over-plotted with black arrows.
+
+S44
+
+10 6
+
+Global average Kzz from GCM
+Retrieved Kzz
+Jupiter
+
+A
+
+60
+
+10 3
+10 2
+10 1
+
+0.0175
+0.0150
+
+20
+
+0.0125
+
+0
+
+0.0100
+
+20
+
+0.0075
+
+40
+
+100
+
+0.0050
+
+60
+
+101
+2
+1010
+2
+
+0.0200
+
+B
+
+40
+
+Latitude ( )
+
+Pressure (bar)
+
+10 4
+
+80
+
+Cloud
+
+10 5
+
+104
+
+106
+
+108
+
+1010
+
+Kzz (cm2s 1)
+
+1012
+
+1014
+
+80
+0
+
+0.0025
+50
+
+100
+
+150
+
+200
+
+Longitude ( )
+
+250
+
+300
+
+350
+
+0.0000
+
+Figure S19: Vertical mixing and cloud properties from GCM simulations of WASP-94A b.
+(A) the global mean 𝐾zz profile from the GCM (black dashed line) compared to constraints on 𝐾zz
+from the limb asymmetry observations (blue shaded region). The median (solid blue line), 1𝜎 (dark
+shading) and 2𝜎 (light shading) constraints are shown. The measured 𝐾zz profile for Jupiter (169)
+is shown with the orange line. (B) the cloud optical depth (grayscale) at 0.01 mbar obtained by
+post-processing the GCM with VIRGA to model MgSiO3 , Fe, and MnS clouds. The red and blue
+dashed lines show the locations of the evening and morning limb, respectively. The morning limb
+appears cloudy while the evening limb is relatively clear. Wind vectors are over-plotted with yellow
+arrows.
+
+S45
+
+Transit depth (%)
+
+NIRISS/SOSS Morning
+
+1.2
+1.1
+
+D
+
+1.0 1.0
+S=-1.37+0.23
+0.23
+
+B
+
+1.5
+2.0
+Wavelength ( m)
+
+2.5
+
+1.2
+
+C
+
+Rp0 (RJ)
+
+0.8
+
+1.2
+
+1.6
+
+2.0
+
+1.7
+05
+1.7
+08
+1.7
+11
+1.7
+14
+1.7
+17
+
+2.0
+
+1.6
+
+S
+
+0.8
+
+Rp0 (RJ)
+
+Rp0=1.7095+0.0017
+0.0018 RJ
+A
+
+S
+
+Figure S20: Slope of morning limb spectrum. Constraints on (A) planet radius, and (C) slope 𝑆
+of the morning limb spectrum. The left, middle, and right dashed vertical lines indicate the −1𝜎,
+median, and 1𝜎 values in both panels. (B) shows their joint posterior probability distribution. The
+contours represent 1𝜎, 2𝜎, and 3𝜎 envelopes of the joint posterior probability distribution. (D) the
+morning limb spectrum (blue points) and 500 samples of the fitted parametric model (blue lines).
+All error bars show 1𝜎 uncertainties.
+
+S46
+
+A
+
+1.20
+
+1.16
+
+1.14
+
+1.14
+
+1.12
+
+Transit depth (%)
+
+1.22
+
+1.12
+
+1
+
+1.3
+
+1.5
+
+1.8 2.0
+
+Wavelength ( m)
+
+2.3 2.5 2.8 3.0
+
+3.5
+
+Soot
+
+Morning, Soot, ln(Z)=-30.8
+NIRISS/SOSS Morning
+
+C
+
+1.20
+
+1.100.8 0.9
+1.24
+1.22
+
+1
+
+1.3
+
+Wavelength ( m)
+
+1.5
+
+1.8 2.0
+
+2.3 2.5 2.8 3.0
+
+1.3
+
+2.3 2.5 2.8 3.0
+
+3.5
+
+Saturn-like Haze
+Morning, Saturn-like , ln(Z)=-32.3
+NIRISS/SOSS Morning
+
+D
+
+1.20
+
+1.18
+
+1.18
+
+1.16
+
+1.16
+
+1.14
+
+1.14
+
+1.12
+1.100.8 0.9
+
+B
+
+1.18
+
+1.16
+
+1.24
+
+1.22
+
+Tholins
+Morning, Tholins (Khare), ln(Z)=-33.1
+NIRISS/SOSS Morning
+
+1.20
+
+1.18
+
+1.100.8 0.9
+
+1.24
+
+Transit depth (%)
+
+Transit depth (%)
+
+1.22
+
+MgSiO3
+Morning, MgSiO3, ln(Z)=-28.0
+NIRISS/SOSS Morning
+
+Transit depth (%)
+
+1.24
+
+1.12
+
+1
+
+1.3
+
+1.5
+
+1.8 2.0
+
+Wavelength ( m)
+1.24
+
+Transit depth (%)
+
+1.22
+
+2.3 2.5 2.8 3.0
+
+E
+
+3.5
+
+1.100.8 0.9
+
+1
+
+1.5
+
+1.8 2.0
+
+Wavelength ( m)
+
+3.5
+
+Tholins (400 K)
+Morning, Tholins (He, 400 K), ln(Z)=-32.1
+NIRISS/SOSS Morning
+
+1.20
+1.18
+1.16
+1.14
+1.12
+1.100.8 0.9
+
+1
+
+1.3
+
+1.5
+
+1.8 2.0
+
+Wavelength ( m)
+
+2.3 2.5 2.8 3.0
+
+3.5
+
+Figure S21: The morning limb spectrum with best-fitting models of different aerosol species.
+(A) the median (line) and 1𝜎 envelope (shading) of the best-fitting MgSiO3 cloud model compared
+to the morning limb spectrum (blue data points with 1𝜎 error bars). The other panels show the
+same for haze models of (B) Titan-like tholins, (C) soot, (D) Saturn-like hazes, and (E) higher
+temperature (400 K) tholins. The model parameters are listed in Table S7. All error bars show 1𝜎
+uncertainties.
+
+S47
+
+300
+
+Residual (ppm)
+
+200
+100
+0
+100
+200
+300
+0.55
+
+Transit
+NIRISS/SOSS WLC residuals
+0.60
+
+0.65
+
+0.70
+
+Time (BJD-2460595)
+
+0.75
+
+0.80
+
+0.85
+
+Figure S22: Search for star spot-crossings. The residuals between the white light curve observed
+with NIRISS/SOSS and the catwoman transit model (black data points with 1𝜎 uncertainties). The
+orange lines are 1000 draws from a Bayesian sampling analysis which fits Gaussian models to the
+residuals. We do not identify any occulted spots or faculae during the transit (gray shading).
+
+S48
+
+1.0100
+1.0075
+
+TESS (unbinnned)
+TESS (binnned)
+
+A
+
+B
+
+Relative flux
+
+1.0050
+
+C
+
+TESS (unbinnned)
+TESS (binnned)
+
+1.0025
+1.0000
+0.9975
+0.9950
+
+TESS (unbinnned)
+TESS (binnned)
+
+0.9925
+0.99001325 1330 1335 1340 1345 1350 2035
+
+2040
+
+Time (BJD - 2457000)
+
+2045
+
+2050
+
+2055
+
+Time (BJD - 2457000)
+
+2060 3155
+
+0.10
+
+3165
+
+3170
+
+3175
+
+3180
+
+Maximum Power
+False alarm probability = 1 %
+
+D
+
+0.08
+
+3160
+
+Time (BJD - 2457000)
+
+Power
+
+0.06
+0.04
+0.02
+0.00
+
+5
+
+10
+
+15
+
+Period (days)
+
+1.003
+
+25
+
+30
+
+E
+
+1.002
+
+Normalized flux
+
+20
+
+1.001
+1.000
+0.999
+0.998
+0.997
+
+Phased TESS flux
+Maximum power model
+Standard deviation (0.05%)
+
+Change in transit depth (ppm)
+
+0
+
+2
+
+4
+
+10
+
+6
+
+Period (days)
+
+8
+
+10
+
+F
+
+8
+6
+4
+2
+0
+2
+0.5
+
+Tspot= 2000 K
+Tspot= 3000 K
+Tspot= 4000 K
+Tspot= 5000 K
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+Wavelength ( m)
+
+3.0
+
+3.5
+
+4.0
+
+Figure S23: Effects of unocculted star spots on the transmission spectrum. (A)-(C) observed
+TESS light curve of WASP-94A at three separate epochs (black points) and in 1-hour bins (red
+points). Gaps are transits of WASP-94A b that have been masked. (D) Lomb-Scargle periodogram
+of the binned light curve. The period with the most power (11.173 days) is indicated by the red
+vertical line and the power corresponding to false alarm probability of 1% is indicated with the
+dashed blue horizontal line. (E) light curve phased with this period, overlain with the best-fitting
+sinusoid (red line). Blue shading indicates the ±1 standard deviation of the binned flux of WASP94A. We find stellar flux variability ≤0.05% in the TESS bandpass. (F) potential change in transit
+depth due to unocculted spots with four spot temperatures across the wavelengths covered by our
+JWST observations (gray shading). The effect is ≤6 ppm level.
+S49
+
+1.20
+
+A
+
+1.16
+
+0.990
+
+B
+
+1.14
+
+1.005
+=1.083 m
+White light curve 1.000
+
+1.12
+
+0.995
+0.990
+
+1.10
+1.08
+1.070
+
+0.985
+
+C
+
+1.075
+
+1.080
+
+1.085
+
+1.090
+
+Wavelength ( m)
+
+1.095
+
+0.65 0.70 0.75 0.80
+1.100 0.60Time
+(BJD-2460595)
+
+0.985
+
+Normalized flux
+
+Transit depth (%)
+
+0.995
+
+Normalized flux
+
+1.18
+
+=1.083 m 1.005
+=1.084 m 1.000
+
+=1.083 m
+Best fitting theoretical model
+
+0.85
+
+Figure S24: Detection of Helium outflow from WASP-94A b. (A) the excess transit depth
+of WASP-94A b due to metastable He absorption at 1.083 μm (black points). The best-fitting
+atmospheric mass-loss model for WASP-94A b atmosphere is shown (blue solid line). The dashed
+blue vertical line indicates the wavelength of expected He absorption. (B) comparison of the light
+curve within the He absorption band (1.083 μm; red points) with the light curve just outside it
+(1.084 μm; black points), showing excess transit depth at a light curve level. Small points show the
+unbinned data, while large points show data binned into bins of 40 points each. (C) comparison of
+the light curve within the He absorption band (red points) with the white light curve of WASP-94A b
+(green points; same as Fig. S1). Small and large points represent the same binning as panel B. Error
+bars represent 1𝜎 uncertainty.
+
+S50
+
+

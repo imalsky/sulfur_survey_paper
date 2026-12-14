@@ -1,0 +1,2069 @@
+Draft version August 9, 2024
+Typeset using LATEX twocolumn style in AASTeX631
+
+arXiv:2310.08637v2 [astro-ph.EP] 7 Aug 2024
+
+JWST-TST DREAMS: Quartz Clouds in the Atmosphere of WASP-17b
+David Grant ,1 Nikole K. Lewis ,2 Hannah R. Wakeford ,1 Natasha E. Batalha ,3 Ana Glidden ,4, 5
+Jayesh Goyal ,6 Elijah Mullens ,2 Ryan J. MacDonald ,7 Erin M. May ,8 Sara Seager ,4, 5, 9
+Kevin B. Stevenson ,8 Jeff A. Valenti ,10 Channon Visscher ,11, 12 Lili Alderson ,1 Natalie H. Allen ,13
+Caleb I. Cañas ,14 Knicole Colón ,14 Mark Clampin ,15 Néstor Espinoza ,10, 13 Amélie Gressier ,10
+Jingcheng Huang ,4 Zifan Lin ,4 Douglas Long ,10 Dana R. Louie ,14 Maria Peña-Guerrero ,10
+Sukrit Ranjan ,16 Kristin S. Sotzen ,8, 13 Daniel Valentine ,1 Jay Anderson ,10 William O. Balmer ,13, 10
+Andrea Bellini ,10 Kielan K. W. Hoch ,17 Jens Kammerer ,10 Mattia Libralato ,18 C. Matt Mountain,19
+Marshall D. Perrin ,10 Laurent Pueyo,10 Emily Rickman ,20 Isabel Rebollido ,21 Sangmo Tony Sohn ,10
+Roeland P. van der Marel ,10, 13 and Laura L. Watkins 18
+1 University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol, UK
+2 Department of Astronomy and Carl Sagan Institute, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+3 NASA Ames Research Center, Moffett Field, CA, 94035, USA
+4 Department of Earth, Atmospheric and Planetary Sciences, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+5 Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+6 School of Earth and Planetary Sciences (SEPS), National Institute of Science Education and Research (NISER), HBNI, Odisha, India
+7 Department of Astronomy, University of Michigan, 1085 S. University Ave., Ann Arbor, MI 48109, USA
+8 Johns Hopkins APL, 11100 Johns Hopkins Rd, Laurel, MD 20723, USA
+9 Department of Aeronautics and Astronautics, MIT, 77 Massachusetts Avenue, Cambridge, MA 02139, USA
+10 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+11 Chemistry & Planetary Sciences, Dordt University, Sioux Center, IA, USA
+12 Center for Extrasolar Planetary Systems, Space Science Institute, Boulder, CO, USA
+13 William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+14 NASA Goddard Space Flight Center, Greenbelt, MD 20771, USA
+15 NASA Headquarters, 300 E Street SW, Washington, DC 20546, USA
+16 Lunar and Planetary Laboratory/Department of Planetary Sciences, University of Arizona, Tucson, AZ 85721, USA
+17 Center for Astrophysics and Space Sciences, University of California, San Diego, La Jolla, CA 92093, USA
+18 AURA for the European Space Agency (ESA), Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+19 Association of Universities for Research in Astronomy, 1331 Pennsylvania Avenue NW Suite 1475, Washington, DC 20004, USA
+20 European Space Agency (ESA), ESA Office, Space Telescope Science Institute, Baltimore, MD 21218, USA
+21 Centro de Astrobiologı́a (CAB, CSIC-INTA), ESAC Campus Camino Bajo del Castillo, s/n, Villanueva de la Cañada, E-28692
+
+Madrid, Spain
+
+ABSTRACT
+Clouds are prevalent in many of the exoplanet atmospheres that have been observed to date. For
+transiting exoplanets, we know if clouds are present because they mute spectral features and cause
+wavelength-dependent scattering. While the exact composition of these clouds is largely unknown, this
+information is vital to understanding the chemistry and energy budget of planetary atmospheres. In
+this work, we observe one transit of the hot Jupiter WASP-17b with JWST’s MIRI LRS and generate
+a transmission spectrum from 5–12 µm. These wavelengths allow us to probe absorption due to the
+vibrational modes of various predicted cloud species. Our transmission spectrum shows additional
+opacity centered at 8.6 µm, and detailed atmospheric modeling and retrievals identify this feature
+as SiO2 (s) (quartz) clouds. The SiO2 (s) clouds model is preferred at 3.5–4.2σ versus a cloud-free
+model and at 2.6σ versus a generic aerosol prescription. We find the SiO2 (s) clouds are comprised
+of small ∼0.01 µm particles, which extend to high altitudes in the atmosphere. The atmosphere also
+shows a depletion of H2 O, a finding consistent with the formation of high-temperature aerosols from
+oxygen-rich species. This work is part of a series of studies by our JWST Telescope Scientist Team
+(JWST-TST), in which we will use Guaranteed Time Observations to perform Deep Reconnaissance
+of Exoplanet Atmospheres through Multi-instrument Spectroscopy (DREAMS).
+
+2
+1. INTRODUCTION
+
+Aerosols – clouds generated via condensation or hazes
+via photochemistry – are fundamental components of
+planetary atmospheres. Their ubiquity in the Solar System planets has now been extended to encompass many
+exoplanets (Gao et al. 2021), with indications of their
+presence from the very first transmission measurements
+of an exoplanet atmosphere (Charbonneau et al. 2002;
+Fortney et al. 2003). Aerosols may contribute significant
+opacity, impacting how light is reflected, absorbed, and
+re-radiated, and characterizing them is therefore crucial
+to understanding the entire energy budget, chemistry,
+and dynamics of exoplanet atmospheres.
+Observationally, the presence of aerosols is generally
+inferred by the muting, or entire obscuration, of spectral features (e.g., Kreidberg et al. 2015; Sing et al. 2016;
+Wakeford et al. 2019). This process can be associated
+with large (>1 µm-sized) particles which uniformly affect all wavelengths, or by small (<1 µm-sized) particles
+which preferentially scatter shorter wavelengths in the
+UV-optical. Whilst there is plentiful evidence for the
+existence and impact of aerosols, as yet no cloud species
+have been definitively identified in a transiting exoplanet
+atmosphere.
+Wakeford & Sing (2015) showed that uniform opacity
+or scattering can be linked to the particle size and composition of the clouds, where small sub-micron particles
+can show prominent absorption at mid-infrared wavelengths. The absorbing wavelengths (typically >3 µm)
+depend on the major diatomic bond, and its associated vibrational mode, and thereby enable specific cloud
+species to be identified. Gao et al. (2020) has shown
+that there may be a correlation between the composition of the aerosol and temperature of a planet’s atmosphere, where below 950 K aerosols are dominated by
+hazes, and above this temperature silicate clouds dominate with minor contributions from other oxygen-rich
+species. Silicates (as individual species or as a mixture of
+different silica-based grains) have previously been identified in brown-dwarf atmospheres using Spitzer spectroscopy (e.g., Cushing et al. 2006; Suárez & Metchev
+2022) and are largely held responsible for the L-T transition which spans typical hot Jupiter temperatures.
+Identifying these cloud species in exoplanet atmospheres
+is now possible with JWST’s Mid Infrared Instrument
+(MIRI, Wright et al. 2023), the only instrument suitable
+for transit spectroscopy that provides wavelength coverage beyond 5 µm, and has already detected the presence of silicates in the directly imaged spectrum of the
+planetary-mass companion VHS 1256-1257b (Miles et al.
+2023).
+
+In this study we observed WASP-17b, a hot Jupiter
+in a retrograde orbit around an F6 star (Anderson
+et al. 2010; Triaud et al. 2010) with an orbital period of 3.735 days (Alderson et al. 2022). WASP-17b
+has a mass, radius, and equilibrium temperature of
+0.477 MJup , 1.932 RJup , and 1771 K, respectively (Anderson et al. 2011; Southworth 2012). These parameters mean that WASP-17b has a huge atmospheric
+scale height of ∼2, 000 km, making it an ideal target
+for transmission spectroscopy. Furthermore, WASP17b’s tidally-locked orbit and permanent dayside irradiation are predicted to create large day-to-night and
+morning-to-evening differences in the atmospheric properties (Kataria et al. 2016; Zamyatina et al. 2023). In
+particular, temperatures of ∼1300 K, at 0.1 mbar pressure levels on the limb, may provide the necessary conditions for the condensation of various cloud species which
+are detectable with MIRI.
+WASP-17b has been previously observed with groundbased high-resolution instruments (Wood et al. 2011;
+Zhou & Bayliss 2012; Bento et al. 2014; Sedaghati
+et al. 2016; Khalafinejad et al. 2018), observed with the
+Spitzer and Hubble Space Telescopes (Mandell et al.
+2013; Sing et al. 2016; Alderson et al. 2022), and has
+been included in numerous modeling efforts (Barstow
+et al. 2016; Fisher & Heng 2018; Pinhas et al. 2019; Welbanks et al. 2019; Min et al. 2020; Alderson et al. 2022;
+Saba et al. 2022). These efforts have yielded strong detections of H2 O, a tentative detection of CO2 , and a
+variety of detections and non-detections of Na I and K
+I. The comprehensive analysis by Alderson et al. (2022),
+utilizing all of the available space-based data, presented
+two results pertinent to this analysis. First, the need
+to include a uniform/gray cloud deck and wavelengthdependent scattering aerosol prescription to model the
+data; and second, a bimodality in the retrieved H2 O and
+metallicity values.
+This paper is part of a series to be presented by
+the JWST Telescope Scientist Team (JWST-TST)1 ,
+led by M. Mountain and convened in 2002 following
+a competitive NASA selection process. In addition
+to providing scientific support for observatory development through launch and commissioning, the team
+was awarded 210 hours of Guaranteed Time Observer
+(GTO) time. This time is being used for studies in
+three different subject areas: (a) Transiting Exoplanet
+Spectroscopy (lead: N. Lewis); (b) Exoplanet and Debris Disk High-Contrast Imaging (lead: M. Perrin); and
+(c) Local Group Proper Motion Science (lead: R. van
+1
+
+https://www.stsci.edu/∼marel/jwsttelsciteam.html
+
+3
+der Marel). A common theme of these investigations
+is the desire to pursue and demonstrate science for
+the astronomical community at the limits of what is
+made possible by the exquisite optics and stability of
+JWST. The present paper is part of our work on Transiting Exoplanet Spectroscopy, which focuses on Deep
+Reconnaissance of Exoplanet Atmospheres using Multiinstrument Spectroscopy (DREAMS) of three transiting
+exoplanets representative of key classes: Hot Jupiters
+(WASP-17b, GTO 1353), Warm Neptunes (HAT-P-26b,
+GTO 1312), and Temperate Terrestrials (TRAPPIST1e, GTO 1331). Here we present our observational analysis and interpretation of WASP-17b’s mid-infrared (5–
+12 µm) transmission spectrum.
+2. OBSERVATIONS, DATA REDUCTION, AND
+
+SPECTRAL GENERATION
+We observed one transit of WASP-17b with JWST’s
+MIRI Low Resolution Spectroscopy (LRS) Slitless mode
+(Kendrew et al. 2015) as part of GTO-1353 (PI Lewis)
+on 12 to 13 March 2023 (program observation 5). For
+this transit observation we used the MIRI FASTR1 readout pattern and obtained a total of 1,276 integrations,
+each consisting of 175 groups, for a total exposure time
+of 35,716 s (9.92 hrs). This observational strategy gave
+us a time series spanning twice the ∼4.4-hour transit
+duration (Anderson et al. 2010, 2011) as well as an additional hour to account for the observation start window
+and detector settling timescales.
+To reduce the WASP-17b JWST MIRI LRS transit observation, we employ two independent pipelines
+designed for JWST exoplanet time-series observations:
+ExoTiC-MIRI (Grant et al. 2023) and Eureka! (Bell
+et al. 2022). In the following sections we describe
+specifics of the reductions performed to generate our
+JWST MIRI LRS transmission spectra of WASP-17b.
+We note that the reductions were initially performed independently with limited communication between individuals reducing the observations to ensure the robustness of our results.
+2.1. Data Reduction: ExoTiC-MIRI
+The ExoTiC-MIRI2 pipeline is interoperable with the
+JWST Science Calibration Pipeline (Bushouse et al.
+2022, jwst) enabling default processing steps to be
+switched out, or interleaved, with custom steps when
+warranted. Starting from the uncal.fits files we processed the data through the steps dq init, saturation, custom drop groups, custom linearity,
+2 https://exotic-miri.readthedocs.io/
+
+dark current, jump, and ramp fit, where the custom prefix denotes an ExoTiC-MIRI step. For the default jwst steps, standard settings from pipeline v1.8.2
+were used, and CRDS context 1077, except for the jump
+step where the rejection threshold was increased to 15
+to prevent spurious flagging of cosmic rays, and the gain
+value was set to 3.1 electrons/DN (Bell et al. 2023).
+As for the custom steps, the 175 groups are a sufficiently large number such that we could refine the grouplevel ramps prior to ramp fitting. Inspection of these
+ramps revealed evidence of the reset switch charge decay
+(RSCD) effect impacting the first ∼12 groups, the lastframe effect pulling down the final group (Ressler et al.
+2015; Wright et al. 2023), and residual non-linearity remaining in the groups between. This non-linearity persisted even after the default linearity correction was applied, most likely due to the interplay between the nonlinearity effect and debiasing-induced brighter-fatter effect (BFE) changing the apparent sensitivity of each
+pixel (Argyriou et al. 2023). As such, we performed
+a self-calibration of the linearity correction. The custom linearity step utilizes groups 12 to 40 as the presumed linear portion, and then extrapolates a linear fit
+from this region to derive a correction factor based on
+deviations of groups 12 to 174. The correction factor
+takes the form of a fourth-order polynomial where the
+zeroth- and first-order terms are held fixed at zero and
+one, respectively. The correction was derived per detector amplifier, essentially segmenting the correction into
+columns of differing fluence across the core of the point
+spread function owing to the dependence of the RSCD
+and BFE on said fluence. The first 12 and final group
+of each integration were dropped altogether.
+After ramp fitting, the newly created rateimages.fits
+files were processed with the steps assign wcs,
+src type, flat field, custom clean outliers,
+custom background subtract,
+and
+custom extract 1d. The custom cleaning step aims
+to remove any unidentified outliers as well as replace
+known bad pixels from the data quality arrays. To
+accomplish this, a spatial profile was estimated from
+polynomial fits to the detector columns as per optimal
+extraction (Horne 1986), and pixels were iteratively
+replaced by this profile value if they were more than
+four standard deviations discrepant or had the data
+quality flag do not use. The background step subtracts
+a row-by-row background using the median value from
+columns 12 to 22 and 50 to 68. A time series of stellar
+spectra were then extracted using a fixed-width box
+aperture. This aperture was centered on column 36 and
+extended 3 pixels in either direction.
+
+4
+2.2. Data Reduction: Eureka!
+3
+
+The Eureka! reduction pipeline leverages the JWST
+Science Calibration Pipeline (v1.8.2 Bushouse et al.
+2022, jwst) for stages 1 and 2. We started our Eureka! reduction with the uncal.fits files. In the stage 1
+“ramps-to-slopes” step, the default JWST MIRI timeseries observations settings are applied with the first and
+last groups of each integration masked, default linearity
+correction, 15σ jump rejection threshold, and default
+ramp-fitting algorithm applied. In stage 2, the ramp
+images created in stage 1 (rateints.fits) are further minimally calibrated according to default jwst pipeline settings. We performed stage 2 reductions both with and
+without the photom step applied to test for any sensitivity in our solution to wavelength-dependent calibrations
+(e.g., from the gain; Bell et al. 2023). The output of
+these first two stages are calibrated images (calints.fits)
+from which time-series stellar spectra can be extracted.
+In stage 3, background subtraction and spectral extraction are performed on the calibrated integration images. Here, we selected a half-width aperture for the
+spectral extraction and background exclusion regions of
+four and ten pixels from the central pixel of the spectral
+trace, respectively, which served to minimize the scatter
+in our extracted spectra and avoided several problematic
+pixels. Background subtraction was performed row-byrow for each integration image with outlier identification
+performed along the time axis with a double-iteration 5σ
+threshold rejection scheme. Optimal spectral extraction
+was then performed using a spatial profile defined by a
+median frame constructed from the time-series. A 5σ
+threshold was applied in flagging outliers in the median
+frame and then a 10σ threshold for outlier rejection was
+used for both constructing the spatial profile and during the optimal spectral extraction. In stage 4, spectroscopic and white-light light curves were then generated
+from the time series of the derived stellar spectra with
+a 5σ, five iteration clipping of outliers to a rolling temporal median spanning 10 data points.
+2.3. Light-curve Fitting and Spectral Generation
+Light-curve fitting was performed on the white-light
+curve (5–12 µm), and at three spectroscopic resolutions
+with 0.125, 0.25, and 0.5 µm wide bins for both the
+ExoTiC-MIRI and Eureka! reductions. These three different spectral resolutions were chosen to test the sensitivity of our derived spectra to the “odd-even row effects” that are known to exist for the JWST MIRI detector (Ressler et al. 2015). The light curves binned at 0.5
+3 https://eurekadocs.readthedocs.io/
+
+µm are shown in Figure 1. The independent ExoTiCMIRI and Eureka! reductions both found that the lightcurve model, f (t), that best represented the astrophysical and systematic trends in the observations had the
+form
+f (t) = T (ts , θ) × S(ts , tc ),
+(1)
+where T is the physical transit model, with the parameter vector θ, and the systematics model is described
+by
+S(ts , tc ) = r0 exp(r1 ts ) × (c0 + c1 tc ).
+(2)
+Here, r0 , r1 , c0 , and c1 are constants to be fit, and ts
+and tc are the observation times minus the light curve
+start time and centre-of-transit time, respectively.
+Both the ExoTiC-MIRI and Eureka! pipelines employed batman (Kreidberg 2015) to generate the transit model, T . The ExoTiC-MIRI light-curve fits used
+a fixed quadratic limb-darkening law where the coefficients for each bin are computed using ExoTiC-LD
+(Grant & Wakeford 2022) and Set One of the MPSATLAS stellar models (Kostogryz et al. 2022; Kostogryz
+et al. 2023). The Eureka! light-curve fits also used
+quadratic limb-darkening but reparameterized according to Kipping (2013), and additionally these fits decorrelated against the measured position and width of the
+spectral trace. Both the ExoTiC-MIRI and Eureka!
+light-curve fits also include an error multiplier, β, to
+capture possible error underestimation/overestimation,
+in particular due to the uncertainties in the detector
+gain (Bell et al. 2023). The ExoTiC-MIRI and Eureka!
+light-curve fits cut off the first 100 (47 minutes) and 65
+(30 minutes) integrations, respectively, to alleviate the
+model from fitting the worst of the systematic ramp.
+Additionally, the ExoTiC-MIRI light-curve fits manually masked the first data point from each segment, 12
+in total, due to anomalous background levels, along with
+any remaining 4-sigma outliers from a running median.
+These same 12 integrations are flagged and removed in
+stage 4 of the Eureka! pipeline.
+The fitting was performed on both the ExoTiCMIRI and Eureka! generated light curves with the
+Markov chain Monte Carlo (MCMC) algorithm, emcee
+(Foreman-Mackey et al. 2013). In both the ExoTiCMIRI and Eureka! light-curve fitting, the white light
+curve was first fit to constrain the best-fit values for
+the center-of-transit time. Additionally, in the ExoTiCMIRI light-curve fitting the semi-major axis and inclination were estimated from the white light curve, while
+Eureka! assumed the values from Alderson et al. (2022).
+These system parameter values were then held fixed in
+the spectroscopic light-curve fitting. See Table 1 for a
+complete list of system parameters and prior distributions used in the light-curve fitting. The transmission
+
+5
+
+ExoTiC-MIRI reduction
+
+Eureka! reduction
+
+1.0
+
+5.25
+5.75
+6.25
+6.75
+7.25
+7.75
+8.25
+
+0.8
+
+8.75
+9.25
+9.75
+
+0.7
+
+Wavelength / m
+
+Normalised flux + offset
+
+0.9
+
+10.25
+10.75
+11.25
+
+0.6
+
+11.75
+
+0.20
+
+0.15
+
+0.10
+
+0.05 0.00
+
+0.05
+
+0.10
+
+Time / BJD TDB - 2,460,016.726
+
+0.15
+
+0.20
+
+0.15
+
+0.10
+
+0.05 0.00
+
+0.05
+
+0.10
+
+Time / BJD TDB - 2,460,016.726
+
+0.15
+
+0.20
+
+Figure 1. ExoTiC-MIRI (left) and Eureka! (right) spectroscopic transit light curves, binned to a resolution of 0.5 µm, and
+best-fit models. The times on the x-axis have had the centre-of-transit time subtracted and the wavelengths of each light curve
+are shown on the right-hand y-axis.
+2
+
+spectra ([Rp /R∗ ] ) derived from each reduction are displayed in Figure 2.
+2.4. ExoTiC-MIRI and Eureka! Intercomparison
+Our analysis with both the ExoTiC-MIRI and Eureka! pipelines produces white light curves with precision (standard deviation of the normalised residuals,
+SDNR) measured at 465 and 453 ppm, respectively.
+The slight (12 ppm) precision increase in the Eureka!
+light curves is driven by two choices in the reductions.
+First, the ExoTiC-MIRI reduction discarded the first
+12 groups from the start of each ramp, decreasing the
+ramp-fitting’s statistical power with the aim of increasing accuracy, whereas the Eureka! reduction only discarded the first group. Second, the Eureka! reduction
+utilised optimal extraction, rather than a box aperture,
+and this was found to improve the precision.
+The transmission spectra from the ExoTiC-MIRI and
+Eureka! pipelines exhibit a consistent morphological
+
+structure, albeit with one primary difference. At wavelengths < 8 µm the Eureka! spectrum is systematically
+deeper. Further investigation showed the different linearity corrections lead to this discrepancy. The derived
+custom linearity correction in ExoTiC-MIRI (see Section 2.1) is smaller than the default correction for the
+same increase in observed data numbers, and this correction is amplifier dependent. An analysis of the grouplevel ramps revealed the default linearity correction led
+to larger deviations from a linear ramp relative to the
+custom linearity correction. This is true across all detector columns, but critically, these deviations were largest
+(by 58%) on the dispersion axis where most of the flux
+is collected. These differences are most likely due to
+ExoTiC-MIRI’s custom correction better taking into account the debiasing-induced BFE (Argyriou et al. 2023)
+specific to these data, which predominately impacts the
+bright pixels at the centre of the dispersion axis. This
+analysis indicates that the ExoTiC-MIRI reduction is
+
+6
+1.70
+
+Bin 0.50 m
+
+1.65
+1.60
+1.55
+1.50
+1.45
+1.40
+1.35
+1.70
+
+Bin 0.25 m
+
+Transit depth / %
+
+1.65
+1.60
+1.55
+1.50
+1.45
+1.40
+1.35
+1.70
+
+Bin 0.125 m
+
+1.65
+1.60
+1.55
+1.50
+1.45
+
+ExoTiC-MIRI
+Eureka!
+
+1.40
+1.35
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Wavelength / m
+
+10
+
+11
+
+12
+
+Figure 2. Comparison of transmission spectra generated at three resolutions for both the ExoTiC-MIRI (yellow) and Eureka!
+(blue) reductions. The resolutions correspond to bin widths of 0.50, 0.25, and 0.125 µm. The systematic differences at wavelengths < 8 µm are due to different linearity corrections used in each reduction (see Section 2.4 for details). All data products
+and models are available at https://doi.org/10.5281/zenodo.8360121.
+
+more reliable, and we choose to focus our atmospheric
+modeling primarily on these data.
+We note that at wavelengths > 8 µm the ExoTiCMIRI and Eureka! transit depths are consistent to better than one standard deviation across all three resolutions, and the residuals between the two reductions
+pass the Shapiro-Wilk test for normality (Shapiro &
+Wilk 1965). Any small stochastic differences arise from
+the choices to fit or fix the limb-darkening coefficients,
+semi-major axis, inclination, and the type of extraction
+aperture. We found the transmission spectra were insensitive to decisions about the limb-darkening law within
+each reduction.
+
+3. ATMOSPHERIC MODELING AND RETRIEVALS
+
+We employed grids of both self-consistent equilibriumchemistry atmospheric forward models and “freechemistry” atmospheric retrievals to interpret our midinfrared transmission spectrum of WASP-17b. We perform our fits on the 0.25 µm ExoTiC-MIRI reduction
+using the four different models detailed below. Additional tests are run at each stage to confirm our results.
+We considered the combination of our JWST MIRI
+LRS spectrum with the previously presented visible-tonear-IR transmission spectrum of WASP-17b presented
+in Alderson et al. (2022). In our spectral fitting we
+
+7
+have accounted for the presence of a clear positive offset (∼100 − 200 ppm) in the transit depths measured
+with JWST MIRI LRS and those measured with HST
++ Spitzer, which is common for multi-instrument and
+multi-epoch observations of transiting exoplanets (e.g.,
+Benneke et al. 2019; Ih & Kempton 2021). A summary
+of the modeling inputs and results is provided in Tables
+2 and 3.
+
+3.1. ATMO Grid of Forward Models
+We used a planet-specific grid of self-consistent model
+atmospheres for WASP-17b generated using ATMO
+(Tremblin et al. 2016; Amundsen et al. 2014; Drummond et al. 2016; Goyal et al. 2018), with radiativeconvective equilibrium pressure-temperature (P -T ) profiles consistent with equilibrium chemistry (Goyal et al.
+2020). This grid was generated for a range of heat redistribution factors (0.25, 0.5, 0.75, 1.0), metallicities
+(0.1x, 1x, 10x, 50x, 100x, 200x solar) and C/O ratios
+(0.35, 0.55, 0.70, 0.75, 1.0, 1.5). The internal temperature of the planet is assumed to be 100 K, although
+this value is not well known (see e.g., Thorngren et al.
+(2019) and Sarkis et al. (2021)). We test internal temperatures of 100 K, 200 K, and 300 K and find the differences in the modeled transmission spectrum to be negligible. Using this grid of WASP-17b model atmospheres,
+a grid of simulated transmission spectra was generated
+at R ∼ 1000 for a range of Rayleigh scattering haze
+factors (1x, 10x nominal Rayleigh scattering) and gray
+cloud factors (0.0x, 0.5x, 1.0x, 5.0x H2 Rayleigh scattering cross-section at 350 nm).
+We find that the best-fit ATMO model to the combined HST + Spitzer and JWST MIRI LRS datasets has
+a re-distribution factor of 0.5, solar metallicity, supersolar C/O ratio (0.7), haze factor of 10, and gray cloud
+factor of 0.5. This model is shown in the top panels of
+Figure 3. We note that models with 0.1x to 50x solar
+metallicity and 0.35 to 0.7 C/O ratios lie within the 3σ
+range of the best-fit model. We found consistent results
+across all 3 binning regimes for both the ExoTiC-MIRI
+and the Eureka! reductions presented in Figure 2, but
+note that the best-fit offsets between the JWST MIRI
+LRS and HST + Spitzer data differed between ExoTiCMIRI and Eureka! pipeline reductions. As previously
+discussed, the different linearity corrections applied in
+the ExoTiC-MIRI and Eureka! reductions resulted in
+offsets in the transit depth shortward of 8 µm. However,
+we find that allowing for an offset between the JWST
+MIRI LRS data and the HST + Spitzer data results
+in identical best-fitting atmospheric models, which indicates that our atmospheric interpretation is minimally
+
+sensitive to differences between the ExoTiC-MIRI and
+Eureka! reductions or the choice of spectral bin size.
+3.2. PICASO+Virga Grid of Forward Models
+We computed radiative-convective thermochemical
+equilibrium (RCTE) atmospheric models for WASP-17b
+using the well-vetted open-source model PICASO v3.14
+(Batalha et al. 2019; Mukherjee et al. 2023), which has
+heritage from Fortran codes developed to study Solar
+System giant planets (e.g., Marley & McKay 1999) and
+brown dwarfs (e.g., Marley & McKay 1999). We computed a grid of cloud-free models as a function of interior
+temperature of the planet (200 K & 300 K, Thorngren
+et al. 2019; Sarkis et al. 2021), atmospheric metallicity
+(9 values between 1–100×Solar), C/O ratio (5 values between 0.25–2×Solar), and the heat redistribution factor
+(0.5, 0.6, 0.7, 0.8). PICASO’s RCTE module utilizes
+correlated-k opacities that are detailed in Marley et al.
+(2021) and released by Lupu et al. (2021). We included
+the opacity sources for 29 species, but the most important for the JWST MIRI LRS wavelength region is the
+line list of H2 O (Polyansky et al. 2018). The chemical equilibrium abundances are computed on a pressuretemperature-M/H-C/O grid of thermochemical equilibrium models presented in Marley et al. (2021) following
+the work of Gordon & McBride (1994), Fegley & Lodders (1994), Lodders (1999), Lodders (2002), Lodders
+& Fegley (2002), Visscher et al. (2006), and Visscher
+et al. (2010), using elemental abundances from Lodders (2010). From our WASP-17b climate models we
+computed transmission spectra using opacities resampled to R = 60, 000 (Batalha et al. 2020) from original
+R ∼ 106 line-by-line calculations detailed in Freedman
+et al. (2008) and Gharib-Nezhad et al. (2021). We fit the
+cloud-free grid to both the ExoTiC-MIRI and Eureka!
+JWST MIRI LRS reductions using the “MLFriends”
+nested sampling Algorithm (Buchner 2016, 2019) implemented in the open-source Ultranest code (Buchner
+2021) and find agreement between the two, regardless of
+binning scheme. The best-fit model from the cloud-free
+grid has an internal temperature of 200 K, redistribution
+factor of 0.8, metallicity of 100×Solar, and super-solar
+C/O ratio (0.7).
+In order to account for the presence of clouds in
+WASP-17b’s atmosphere, we used the cloud-free grid’s
+pressure-temperature profiles to compute condensation
+cloud profiles using the Virga cloud model5 (Batalha
+et al. 2020; Rooney et al. 2022). The cloud methodology of Virga is detailed in Ackerman & Marley (2001).
+4 https://github.com/natashabatalha/picaso
+5 https://github.com/natashabatalha/virga
+
+8
+
+1.75
+
+10 6
+
+ATMO equilibrium, 2/N = 1.33, M/H = x1 solar, C/O = 0.7
+
+10 5
+10 4
+
+1.60
+1.55
+1.50
+
+10 2
+10 1
+
+1.40
+
+101
+
+1.35
+
+102
+10 6
+
+PICASO + VIRGA, 2/N = 0.98, M/H = x81 solar, C/O = 0.6
+
+10 5
+
+1.70
+
+10 4
+
+1.60
+1.55
+1.50
+
+10 3
+10 2
+10 1
+
+101
+0.3
+
+0.4
+
+0.6
+
+1.0
+
+1.5
+
+2.0
+
+3.0
+
+Wavelength / m
+
+4.0
+
+6.0
+
+8.0
+
+12.0
+
+102
+
+ar
+0 sol
+
+1.40
+
+solar
+
+100
+
+SiO 2 x1
+
+1.45
+
+x5
+SiO 2
+
+Pressure / bar
+
+1.65
+
+1.35
+
+ar
+0 sol
+
+100
+
+solar
+
+1.45
+
+1.75
+
+Transit depth / %
+
+10 3
+
+x5
+SiO 2
+
+Pressure / bar
+
+1.65
+
+SiO 2 x1
+
+Transit depth / %
+
+1.70
+
+1000 1500 2000 2500 3000
+
+Temperature / K
+
+Figure 3. Atmospheric modeling with ATMO (top panels, with a gray cloud and Rayleigh scattering haze prescription) and
+PICASO+Virga (bottom panels, with Mie-scattering cloud opacity of SiO2 (s) included). Here we show the best-fit transmission
+spectra applied to a combination of our JWST MIRI LRS data (0.25 µm ExoTiC-MIRI reduction, black circles) and the Alderson
+et al. (2022) HST + Spitzer data (gray squares). The corresponding pressure-temperature profiles are shown in the right-hand
+panels, along with SiO2 ’s condensation curves as defined in Equations 3 and 4.
+
+Virga models the balance between the turbulent diffusion (Kzz ) and sedimentation (fsed ) in horizontally uniform cloud decks, and therefore requires these two additional model parameters. We include two condensable species, SiO2 (s) and Al2 O3 (s), given the range of
+temperatures expected in WASP-17b’s atmosphere and
+presence of a clear spectroscopic feature near 8.6 µm.
+For SiO2 (s), we used the α-crystal optical constants
+computed at 928 K by Zeidler et al. (2013). For
+Al2 O3 (s), we used the amorphous optical constants computed at 873 K by (Koike et al. 1995; Begemann et al.
+1997). We note that we did explore a number of other
+cloud species, including MgSiO3 (s) and Mg2 SiO4 (s), for
+which we show the cross-sections in the left-hand panel
+of Figure 6. But, these cloud species could not match
+the observed mid-infrared spectroscopic features. We
+also tested the amorphous form of SiO2 (s), but this re-
+
+sults in a worse match to the 8.6 µm feature, and the
+reduced χ2 of the fit increases from 0.98 to 1.05 (90 degrees of freedom).
+The saturation vapor pressure curve of Al2 O3 was calculated in Wakeford et al. (2017). For SiO2 , we calculated the vapor pressure and condensation curve for
+the net thermochemical reaction, SiO(g) + H2O(g) =
+SiO2 (s) + H2(g), which is adopted because SiO and H2 O
+are the dominant Si- and O-bearing gases, respectively,
+at the temperatures pertinent to WASP-17b. This leads
+to condensation curves given by
+log P (SiO) ≈ 13.168 − 28265/T − [Fe/H],
+
+(3)
+
+or equivalently,
+104 /Tcond (SiO2 ) ≈ 6.14 − 0.35 log PT − 0.70[Fe/H],
+(4)
+
+9
+
+Without H2O
+
+Best-fit model
+
+Transit depth / %
+
+1.65
+
+Without SiO2(s) clouds
+
+CO2
+
+Without CO2
+
+Without CO
+
+SiO2(s)
+
+1.60
+
+H2 O
+
+CO
+
+1.55
+
+1.50
+
+1.45
+4
+
+5
+
+6
+
+7
+
+8
+
+Wavelength / m
+
+9
+
+10
+
+H2 O
+
+12
+
+SiO2(s) clouds
+1.65
+
+Transit depth / %
+
+1.65
+
+Transit depth / %
+
+11
+
+1.60
+1.55
+1.50
+1.45
+
+1.60
+1.55
+1.50
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Wavelength / m
+
+10
+
+11
+
+12
+
+7.0
+
+7.5
+
+8.0
+
+8.5
+
+9.0
+
+Wavelength / m
+
+9.5
+
+10.0
+
+Figure 4. Opacity contributions in our PICASO+Virga atmospheric model. Top panel: the best-fit model (gray) is shown
+against our JWST MIRI LRS data (0.25 µm ExoTiC-MIRI reduction, black circles) and the Alderson et al. (2022) Spitzer data
+(black squares). We also show four additional versions of the same best-fit model, each having a different source of opacity
+removed, to reveal which features can be attributed to which atmospheric species. Bottom panels: zoom-in of the opacity
+contributions (shaded regions) from the two primary atmospheric species, H2 O and SiO2 (s) clouds, detected at mid-infrared
+wavelengths. A summary of these modeling results can be found in Table 2.
+
+where PT is in bars. These condensation curves are
+shown in the right-hand panels of Figure 3.
+We fit our cloudy WASP-17b spectra to the ExoTiCMIRI reduction combined with HST + Spitzer data
+from Alderson et al. (2022) using Ultranest (Buchner
+2021). For the parameters confined to the grid we
+obtain 1σ constraints of 30-100×Solar metallicity, 0.40.7 C/O, a heat redistribution of 0.6-0.7, and internal
+temperature of 200-300 K. For the two cloud parame2
+ters the 1σ constraints are log Kzz = 9+0.75
+−0.29 cm /s and
++0.22
+fsed = 0.1−0.76 . We compared the cloudy model with
+the cloud-free model using their likelihood ratio, and
+we find that the SiO2 (s) cloud model is preferred by
+
+4.2σ. The maximum-likelihood cloudy model is shown
+in the bottom panels of Figure 3. Additionally, in
+Figure 4 the opacity contributions to this model are
+shown, highlighting that H2 O vapor and SiO2 (s) clouds
+dominate WASP-17b’s transmission spectrum at JWST
+MIRI LRS wavelengths.
+
+3.3. POSEIDON Atmospheric Retrievals
+We conducted free-chemistry retrievals with the inclusion of compositionally specific aerosols on HST, Spitzer,
+and JWST MIRI LRS observations of the transmission spectrum of WASP-17b using the open-source at-
+
+10
+mospheric retrieval code POSEIDON6 (MacDonald &
+Madhusudhan 2017; MacDonald 2023). Here we build
+upon the existing cloud models in POSEIDON to include retrievals with Mie-scattering aerosols. We calculated a database of effective extinction cross sections of
+aerosols species by adapting Zhang et al. (2019)’s implementation of the Mie-scattering algorithm presented
+in Kitzmann & Heng (2018). The effective aerosol extinction cross section is the combined absorption and
+scattering cross section integrated over a log-normal radius distribution centered around a mean particle size
+rm (µm). For computational efficiency, we precomputed
+effective extinction cross sections from the refractiveindex databases of Wakeford & Sing (2015) and Kitzmann & Heng (2018), where the relevant species are
+based on work by Henning & Mutschke (1997), Palik
+(1998), Andersen et al. (2006), and Zeidler et al. (2013).
+We considered mean particle sizes ranging from 0.001–
+10 µm and wavelengths spanning 0.2–30 µm at R = 1000.
+Our POSEIDON retrievals adopt a model configuration similar to Alderson et al. (2022), but with the addition of a parameterized Mie-scattering cloud model.
+We assume a one-dimensional H2 -He dominated atmosphere (with He/H2 = 0.17) with the gas-phase containing free abundances of H2 O, CH4 , CO2 , CO, Na, and K.
+The specific line lists used are detailed in the appendix
+of MacDonald & Lewis (2022), with particular reference to Polyansky et al. (2018), Yurchenko et al. (2017),
+Chubb et al. (2021), Tashkun & Perevalov (2011), Li
+et al. (2015), and Barklem & Collet (2016). We assume
+an isothermal pressure-temperature profile, which follows from the modeling of Alderson et al. (2022). The
+reference pressure is set at 10 bar. We ran retrievals
+both with and without the JWST MIRI LRS data (0.25
+µm ExoTiC-MIRI reduction), but always including the
+HST and Spitzer data. We consider three models: (1)
+a cloud-free model; (2) the gray cloud+scattering haze
+prescription found in Alderson et al. (2022); and (3) Miescattering SiO2 (s) clouds (both crystalline and amorphous states considered separately). Aerosol clouds are
+parameterized by the mean particle size, rm , the cloudtop pressure, Pcloud , the width of the cloud in log pressure space, ∆ log P , and the constant log mixing ratio of
+the aerosol in the cloud. The priors for our POSEIDON
+retrievals are summarized in Table 3.
+We computed the marginalised likelihood for each of
+the models and compared them via the Bayes factor to
+assess the support for each model. We find that the
+SiO2 (s) clouds model is preferred over no clouds by 3.5σ
+
+and also preferred over the generic aerosol prescription
+by 2.6σ. The best-fit model finds the SiO2 (s) clouds
+are comprised of small particles (∼ 0.01 µm) with a low
+mixing ratio (log X ∼ −12) located high in the atmosphere (Pcloud ≲ 1 mbar). Our data are highly informative of the particle size, as changes to this parameter
+dramatically alter both the optical scattering slope and
+the amplitude of the 8.6 µm vibrational-mode feature
+(see Figure 7). Both crystalline and amorphous SiO2 (s)
+aerosols are able to produce good fits to the data, with
+the crystalline form producing the best match to the
+peak position of the feature near 8.6 µm. In addition
+to SiO2 (s), we also considered Fe2 O3 (s) aerosols based
+on the alignment of refractive indices with the observed
+feature near 8.6 µm (see Figure 6). However, the bestfit model requires particle sizes of ∼ 0.001 µm, which
+is physically implausible (Sridevi et al. 2023). Thus we
+rule out Fe2 O3 (s) aerosols.
+For completeness, we also retrieve on our 0.25 µm Eureka! reduction. These retrievals also yield a preference
+for clouds, with both the SiO2 (s) and generic clouds preferred at 2.6σ and 3.0σ, respectively, over the cloud-free
+model. While the SiO2 (s) model produces a better fit to
+the Eureka! data than the generic clouds (reduced χ2 =
+1.14 versus 1.17), the Bayes factor does not support the
+SiO2 (s) model given the additional parameters in its definition. However, as detailed in section 2.4, the Eureka!
+reduction may be less reliable than the ExoTiC-MIRI
+reduction at shorter wavelengths and this impacts the
+amplitude and detectability of the 8.6 µm feature.
+Retrievals that do not include JWST MIRI LRS data
+indicate no preference over either of our cloud models, a result consistent with predictions from Mai &
+Line (2019). In all cases, our retrieved abundances for
+the gas-phase chemical species considered are consistent
+with the values presented in Alderson et al. (2022). In
+Figure 5 we show retrieved spectra with 1σ contours
+and posterior distributions for gas-phase species (H2 O,
+CH4 , CO2 , Na, K, CO), SiO2 (s) cloud properties, and
+isothermal atmospheric temperature.
+3.4. petitRADTRANS Atmospheric Retrievals
+To complement our POSEIDON retrievals, we performed free retrievals using petitRADTRANS7 (pRT)
+(Mollière et al. 2019), which has been used previously
+to explore specific aerosols and chemistry in brown
+dwarfs and directly imaged exoplanet atmospheres (e.g.,
+Mollière et al. 2020). Similar to POSEIDON, we
+opt to use an isothermal prescription for the pressure-
+
+6 https://github.com/MartianColonist/POSEIDON
+7 https://gitlab.com/mauricemolli/petitRADTRANS
+
+11
+
+Figure 5. Atmospheric retrievals with POSEIDON and petitRADTRANS using combinations of the JWST MIRI LRS (0.25
+µm ExoTiC-MIRI reduction) and the Alderson et al. (2022) HST + Spitzer data (see legend in the top panel). Top panel: median
+retrieved spectra (solid lines) and 1σ confidence regions (shaded regions). Bottom panels: retrieved posteriors for isothermal
+atmospheric temperature and gas-phase volume mixing ratios (columns one and two) and cloud properties from POSEIDON
+(column three) and petitRADTRANS (column four). POSEIDON’s agnostic cloud model is described by a constant aerosol
+mixing ratio, log SiO2 , mean particle size, log rm SiO2 , cloud-top pressure, log Pcloud SiO2 , and width of the cloud, ∆ log P SiO2 .
+petitRADTRAN’s physically motivated cloud model is described by the aerosol mixing ratio at the cloud base, log SiO2 base ,
+vertical mixing, log Kzz , sedimentation efficiency, fsed , and the cloud-base pressure, log Pbase SiO2 . A summary of these modeling
+results can be found in Table 3.
+
+12
+temperature profile and consider the case of a H2 -Hedominated atmosphere with H2 O, CO2 , SO2 , CH4 , CO,
+Na, and K as possible gas-phase species. The specific
+line lists used are detailed in Mollière et al. (2019), with
+particular reference to Rothman et al. (2010), Yurchenko
+et al. (2017), Chubb et al. (2021), Underwood et al.
+(2016), Tóbiás et al. (2018), and Piskunov et al. (1995).
+The reference pressure is set at 100 bar. We also allow
+for the presence of crystalline SiO2 (s) and use the same
+refractive indices as POSEIDON. However, we leverage
+the cloud model implementation built into pRT which is
+based on Ackerman & Marley (2001). This cloud model
+includes parameters for vertical mixing, Kzz , sedimentation efficiency, fsed , and cloud-base pressure, Pbase ,
+that give rise to a population of cloud particles with a
+log-normal size distribution and a specific mixing ratio
+across a range of pressures above the cloud base. The
+priors for our pRT retrievals are also summarized in Table 3.
+We performed pRT retrievals on the JWST MIRI LRS
+data alone (0.25 µm ExoTiC-MIRI reduction) and in
+combination with the HST + Spitzer data presented in
+Alderson et al. (2022). The results are displayed in Figure 5 alongside those from POSEIDON. We find abundances for the gas-phase species considered are consistent with estimates from POSEIDON, noting that only
+H2 O is constrained from the JWST MIRI LRS data
+alone and there is no strong evidence for SO2 , a photochemically produced species that has absorption signatures at MIRI wavelengths (Tsai et al. 2023). In our pRT
+retrievals, we find that the inclusion of SiO2 (s) clouds
+is preferred over a generic-clouds model, with χ2 values
+of 100.0 and 129.9 (80 and 82 degrees of freedom), respectively. The SiO2 (s) clouds have a cloud base in the
+1-10 mbar region of WASP-17b’s limb, and an average
+particle size of ∼0.01 µm, which is consistent with the
+findings from POSEIDON. These clouds are produced
+within the pRT cloud model with Kzz ∼ 106 cm2 s−1
+and an fsed on the order of 5, which is consistent with
+the best-fit models from PICASO+Virga considering the
+trade-offs between these two parameters in the context
+of the Ackerman & Marley (2001) cloud model.
+3.5. Atmospheric Modeling Intercomparison
+Our suite of forward models and retrievals for WASP17b have produced evidence for an atmosphere shaped
+by complex chemistry, where aerosols are required to
+fit the transmission spectrum of WASP-17b. Across all
+of our modeling efforts, we have trialled aerosols composed of SiO2 (s), Al2 O3 (s), Fe2 O3 (s), MgSiO3 (s), and
+Mg2 SiO4 (s). We find that SiO2 (s) is favoured as the
+dominant cloud species, and is statistically preferred
+
+over no clouds by 3.5σ in our POSEIDON free retrievals
+and at 4.2σ in our PICASO equilibrium-chemistry forward models. We additionally investigated a combination of SiO2 (s) and generic aerosol parameterisations
+with POSEIDON, and find that SiO2 (s) is still required
+to fit the spectrum at the 2.6σ level. This modeling
+suggests that small-particle SiO2 (s) clouds are present
+at the limb of WASP-17b’s atmosphere.
+Our free-chemistry retrievals all find an overall
+sub-solar abundance of H2 O, while our equilibriumchemistry forward models have preferences for supersolar metallicities and C/O ratios. These differences
+are most likely caused by the constraints imposed by
+RCTE in the forward models. In particular, the PICASO+Virga cloudy model has its metallicity driven to
+higher values because in Virga the gas mean mass mixing ratio is fixed to a constant value. Therefore, highermetallicity solutions may be needed to compensate for
+the low cloud opacity. The difference between the
+super-solar metallicity derived from both equilibriumchemistry forward models and the sub-solar metallicities
+found by the free-chemistry retrievals suggest that disequilibrium processes could be at play in WASP-17b’s
+atmosphere.
+All of our atmospheric models demonstrate how the
+mid-IR observations are key to identifying the cloud
+species, while observations at optical wavelengths may
+act to further constrain the cloud’s average grain size,
+density, and vertical location. Overall, our “fourpronged” theoretical exploration of WASP-17b’s atmospheric thermal structure and composition all point to
+a planetary transmission spectrum strongly shaped by
+H2 O vapor and SiO2 (s) clouds, with suggestions of absorption from CO and CO2 that will be more fully explored with our JWST NIRISS and NIRSpec observations of this planet (GTO-1353).
+4. DISCUSSION AND CONCLUSIONS
+
+We have presented a first look at the atmosphere of the
+hot Jupiter WASP-17b in the mid-infrared with JWST
+MIRI LRS from 5–12 µm. We performed multiple reductions of the data and demonstrated the importance
+of understanding the nuances of the MIRI detector. We
+found that different approaches to the linearity correction can lead to systematic differences at wavelengths
+< 8 µm. Our analysis of the group-level ramps showed
+that a self-calibrated linearity correction may be the best
+approach for accounting for the debiasing-induced BFE
+(Argyriou et al. 2023), and obtaining reliable spectra.
+The transmission spectrum suggests evidence for the
+specific absorption signature of SiO2 (s) clouds, with a
+peak in the transmission spectrum centered at 8.6 µm.
+
+13
+When including the HST + Spitzer data, this broad
+wavelength coverage enabled us to constrain the size of
+the SiO2 (s) particles (∼0.01 µm) through fitting the optical scattering slope and the amplitude of the 8.6 µm
+vibrational-mode feature, simultaneously. The SiO2 (s)
+clouds model is preferred at 3.5–4.2σ versus a cloud-free
+model and at 2.6σ versus a generic aerosol prescription.
+The shape of the feature is also likely modified from that
+of pure SiO2 (s) when combined with opacity from H2 O,
+as shown in Figure 4, or by aerosol aggregates composed
+of multiple species (dirty grains). Based on the available optical constants, we found that crystalline SiO2 (s)
+provides a better match to the peak position of the feature near 8.6 µm compared with amorphous SiO2 (s), but
+we note that for both species these have not been measured under WASP-17b conditions and further lab work
+is needed in the exoplanet regime.
+Atmospheric modeling of the transmission spectrum
+with equilibrium-chemistry forward models and freechemistry retrievals found a super-solar metallicity (up
+to 100× solar) with a depletion in H2 O and significant
+opacity from aerosols. Previous work by Alderson et al.
+(2022) showed a bimodal (sub-solar and super-solar) solution for H2 O based on the measured HST + Spitzer
+spectrum. We find that the addition of the JWST MIRI
+LRS wavelength range serves to solidify the finding of
+a sub-solar abundance of H2 O in WASP-17b’s atmosphere. The depletion of H2 O and super-solar C/O in
+the gas phase are likely a direct result of the formation of high-temperature aerosols which is dominated
+by oxygen-rich species. This fits well with theoretical
+studies which suggest that up to 30% of oxygen can
+be depleted from the gas-phase chemistry when condensate cloud formation is dominant in the atmosphere of
+hot Jupiters similar to WASP-17b (e.g., Lee et al. 2016;
+Lines et al. 2018).
+Helling et al. (2006) first suggested that SiO2 (s)
+should be the most abundant solid component in Ltype brown dwarf “dust clouds” under non-equilibrium
+conditions and would give rise to strong absorption features. Infrared observations and atmospheric retrievals
+of brown dwarfs have shown hints of the presence of
+SiO2 (s) grains in their atmospheres (Burningham et al.
+2021), but nothing to match the signature that we see in
+WASP-17b’s transmission spectrum. Burningham et al.
+(2021) also found that SiO2 may condense (instead of
+forsterite, but alongside enstatite) in atmospheres with
+subsolar Mg/Si abundance ratios. In studies on brown
+dwarfs, Helling et al. (2006) and Helling & Woitke (2006)
+suggested that seed particles of TiO2 (s) would allow for
+heterogeneous formation of “dirty grains” in the upper
+atmosphere. For hot Jupiters like WASP-17b, it is likely
+
+that horizontal transport of cloud particles across significant gradients in temperature could govern a similar
+heterogeneous formation process. The expected horizontal temperature range in WASP-17b’s atmosphere (e.g.,
+Kataria et al. 2016; Zamyatina et al. 2023) is well aligned
+with the L-dwarf scenarios explored by Helling & Woitke
+(2006) that resulted in the production of a population
+of small (∼10−2 µm) grains with a significant fraction
+of SiO2 (s) at pressures relevant to transmission spectroscopy (1-10 mbar). This strong indication of spectroscopic features, indicative of heterogeneous cloud formation processes in WASP-17b, opens up many new avenues for observational, theoretical, and laboratory exploration of aerosol formation and transport in exoplanetary atmospheres that will be vital for future measurements.
+We thank the anonymous referee for a helpful and
+constructive report. This paper reports work carried
+out in the context of the JWST Telescope Scientist
+Team (PI: Mountain). Funding is provided to the team
+by NASA through grant 80NSSC20K0586. Observations with the NASA/ESA/CSA JWST are associated
+with program GTO-1353 (PI: Lewis), obtained at the
+Space Telescope Science Institute, which is operated by
+AURA, Inc., under NASA contract NAS 5-03127. The
+JWST data presented in this paper were obtained from
+the Mikulski Archive for Space Telescopes (MAST) at
+the Space Telescope Science Institute. The specific observations analyzed can be accessed via 10.17909/e61rhk80, and data products and models are available at
+https://doi.org/10.5281/zenodo.8360121.
+D.G. acknowledges funding from the UKRI STFC
+Consolidated Grant ST/V000454/1.
+H.R.W. was
+funded by UK Research and Innovation (UKRI) under
+the UK government’s Horizon Europe funding guarantee
+[grant number EP/Y006313/1]. A.G. acknowledges support from the Robert R. Shrock Graduate Fellowship.
+JG acknowledges funding from SERB Research Grant
+SRG/2022/000727. R.J.M. is supported by NASA
+through the NASA Hubble Fellowship grant HST-HF251513.001, awarded by the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., for NASA, under
+contract NAS 5-26555. We acknowledge the MIT SuperCloud and Lincoln Laboratory Supercomputing Center for providing high performance computing resources
+that have contributed to the research results reported
+within this paper. Resources supporting this work were
+provided by the NASA High-End Computing (HEC)
+Program through the NASA Advanced Supercomput-
+
+14
+
+Software: ExoTiC-MIRI (Grant et al. 2023), Eureka! (Bell et al. 2022), ExoTiC-LD (Grant & Wakeford 2022), batman (Kreidberg 2015), emcee (ForemanMackey et al. 2013), ATMO (Tremblin et al. 2016;
+Amundsen et al. 2014; Drummond et al. 2016; Goyal
+et al. 2018), PICASO (Batalha et al. 2019; Mukherjee
+et al. 2023), Virga (Batalha et al. 2020; Rooney et al.
+2022), POSEIDON (MacDonald & Madhusudhan 2017;
+MacDonald 2023), petitRADTRANS (Mollière et al.
+2019), numpy (Harris et al. 2020), SciPy (Virtanen et al.
+2020), matplotlib (Hunter 2007), xarray (Hoyer & Hamman 2017; Hoyer et al. 2022), astropy (Astropy Collaboration et al. 2013, 2018; Price-Whelan et al. 2022).
+
+ing (NAS) Division at Ames Research Center. N.E.B.
+acknowledges support from NASA’S Interdisciplinary
+Consortia for Astrobiology Research (NNH19ZDA001NICAR) under award number 19-ICAR19 2-0041. We
+thank Evert Nasedkin for assistance using the pRT retrieval code.
+
+Facilities: JWST(MIRI LRS), HST(WFC3, STIS),
+Spitzer(IRAC)
+
+APPENDIX
+
+Table 1. Light curve fitting parameter information. Values are shown for the white light curve fits.
+ExoTiC-MIRI
+Parameter
+
+Prior
+
+P [days]
+t0 [BJDTDB − 2460016.7]
+
+Eureka!
+Value
+
+Prior
+
+Value
+
+fixed (Alderson et al. 2022)
+
+3.73548546
+
+fixed (Alderson et al. 2022)
+
+3.73548546
+
+U (-0.1, 0.1)
+
+0.026452 ± 0.000061
+
+N (0.02648, 0.05)
+
+0.026477 ± 0.000060
+7.025
+
+a/R∗
+
+U (6, 8)
+
+7.110 ± 0.040
+
+fixed (Sedaghati et al. 2016)
+
+i [degrees]
+
+U (80, 90)
+
+87.217 ± 0.135
+
+fixed (Alderson et al. 2022)
+
+86.9
+
+Rp /R∗
+
+U (0.10, 0.15)
+
+0.12472 ± 0.00016
+
+N (0.123, 0.05)
+
+0.12506 ± 0.00019
+
+Teff [K]
+
+fixed (Southworth 2012)
+
+6550
+
+···
+
+···
+
+Fe/H
+
+fixed (Southworth 2012)
+
+-0.25
+
+···
+
+···
+
+log g [cm/s2 ]
+
+fixed (Southworth 2012)
+
+4.149
+
+···
+
+···
+
+u1
+
+fixed
+
+0.05
+
+···
+
+···
+
+u2
+
+fixed
+
+0.06
+
+···
+
+···
+
+q1
+
+···
+
+···
+
+U(0, 0.05)
+
+0.0067 ± 0.0016
+
+q2
+
+···
+
+···
+
+U (0.15, 0.35)
+
+0.258 ± 0.069
+
+c0
+
+N (1, 0.01)
+
+1.000091 ± 0.000035
+
+N (1.001, 0.01)
+
+1.006164 ± 0.000055
+
+c1
+
+N (0, 0.01)
+
+−0.00033 ± 0.00026
+
+N (0, 0.01)
+
+−0.00102 ± 0.00036
+
+r0
+
+N (0, 0.1)
+
+0.00135 ± 0.00011
+
+N (0, 0.01)
+
+0.00151 ± 0.00022
+
+r1
+
+U (0, 200)
+
+40.3 ± 8.0
+
+U (5, 150)
+
+27.5 ± 5.1
+
+β
+
+U (0.1, 5)
+
+1.16 ± 0.02
+
+N (1.5, 0.5)
+
+1.724 ± 0.035
+
+x0
+
+···
+
+···
+
+N (0, 0.1)
+
+0.0439 ± 0.0069
+
+x1
+
+···
+
+···
+
+N (0, 0.5)
+
+0.026 ± 0.020
+
+Note—Parameter definitions: orbital period, P ; time of transit centre, t0 ; semi-major axis in units of stellar radius, a/R∗ ; inclination,
+i; planet radius in units of stellar radius, Rp /R∗ ; stellar effective temperature, Teff ; stellar metallicity, Fe/H; stellar gravity, log g;
+quadratic limb-darkening coefficients, u1 and u2 ; Kipping (2013) reparameterisation of the quadratic limb-darkening coefficients, q1 and
+q2 , systematic model parameters as defined in Equation 2, c0 , c1 , r0 , r1 ; error multiplier, β; decorrelation coefficients for trace position
+and width, x0 and x1 . Units for logarithmic parameters refer to the argument.
+
+15
+Table 2. Summary of atmospheric forward modeling.
+Atmo
+Parameter
+
+Range
+
+PICASO+Virga
+
+Best-fit value
+
+Range
+
+Fitted 1σ range
+
+Metallicity
+
+0.1–200
+
+1
+
+1–100
+
+30–100
+
+C/O
+
+0.35–1.5
+
+0.7
+
+0.1–0.9
+
+0.4–0.7
+
+Heat redistribution
+
+0.25–1.0
+
+0.5
+
+0.5–0.8
+
+0.6–0.7
+
+fixed
+
+100
+
+200–300
+
+200–300
+
+Gray cloud factor
+
+0–5
+
+0.5
+
+···
+
+···
+
+Rayleigh scattering haze factor
+
+1–10
+
+10
+
+···
+
+···
+
+···
+
+···
+
+8.7–9.8
+
+···
+
+···
+
+-0.7–0.3
+
+Internal temperature [K]
+
+log Kzz
+
+[cm2 /s]
+
+fsed
+
+Note—Parameter definitions: metallicity is given in units of Solar metallicity. C/O ratio is given in absolute units.
+Gray cloud factor is in units of H2 Rayleigh scattering cross-section at 350 nm. Haze factor is in units of nominal
+Rayleigh scattering. A heat redistribution value of 0.5 represents efficient redistribution and a value of 1.0 means no
+redistribution. Kzz is the vertical turbulent diffusion parameter and fsed is the sedimentation efficiency parameter.
+Units for logarithmic parameters refer to the argument.
+
+Table 3. Summary of atmospheric retrievals.
+POSEIDON
+
+petitRADTRANS
+
+Parameter
+
+Prior
+
+Posterior
+
+Prior
+
+Posterior
+
+log g [cm/s2 ]
+
+···
+
+···
+
+U (2.2, 3.0)
+
+2.67+0.07
+−0.07
+
+U (400, 2300)
+
+1250+143
+−113
+
+U (1000, 2000)
+
+1135+100
+−85
+
+U (1.5895, 2.1505)
+
+1.72+0.004
+−0.005
+
+U (1.8, 2.1)
+
+1.83+0.01
+−0.01
+
+log H2 O
+
+U (-12, -1)
+
+U (-13, -1)
+
+−4.75+0.33
+−0.29
+
+log CH4
+
+U (-12, -1)
+
+U (-13, -1)
+
+−10.21+2.30
+−2.36
+
+log CO2
+
+U (-12, -1)
+
+U (-13, -1)
+
+−5.54+0.53
+−0.72
+
+log CO
+
+U (-12, -1)
+
+U (-13, -1)
+
+−8.06+3.15
+−3.84
+
+log Na
+
+U (-12, -1)
+
+U (-13, -1)
+
+−10.05+2.59
+−2.49
+
+log K
+
+U (-12, -1)
+
+−4.53+0.37
+−0.36
+−8.52+1.69
+−2.23
+−5.40+0.56
+−0.67
+−7.61+2.53
+−2.83
+−9.20+1.91
+−1.80
+−8.31+0.80
+−1.74
+
+U (-13, -1)
+
+−10.02+1.87
+−2.65
+
+log SO2
+
+···
+
+···
+
+U (-13, -1)
+
+−10.825+2.22
+−2.17
+
+log SiO2
+
+U (-30, -1)
+
+···
+
+···
+
+log rm SiO2 [µm]
+
+U (-3, -1)
+
+···
+
+···
+
+log Pcloud SiO2 [bars]
+
+U (-7, 2)
+
+···
+
+···
+
+∆ log P SiO2 [bars]
+
+U (0, 9)
+
+−12.55+0.75
+−0.69
+−1.91+0.14
+−0.16
+−5.12+1.17
+−1.19
+2.36+1.65
+−1.36
+
+···
+
+···
+
+σlnorm [cm]
+
+···
+
+···
+
+U(1.05, 3.0)
+
+2.15+0.57
+−0.66
+
+log Kzz [cm2 /s]
+
+···
+
+···
+
+U(5.0, 13.0)
+
+6.36+1.26
+−0.82
+
+fsed
+
+···
+
+···
+
+U(0.1, 10.1)
+
+4.74+3.24
+−2.98
+
+log SiO2 base
+
+···
+
+···
+
+U (-10, 0)
+
+−5.75+0.77
+−0.72
+
+log Pbase SiO2 [bars]
+
+···
+
+···
+
+U (-10, 0)
+
+−3.10+0.63
+−1.11
+
+U (-1000, 1000)
+
+122+61
+−62
+
+U (-52000, 52000)
+
+118+71
+−73
+
+T [K]
+Rp,ref [RJ ]
+
+δrel [ppm]
+
+Note—Parameter definitions: gravity, g; isothermal atmospheric temperature, T ; reference radius, Rp,ref ; gasphase volume mixing ratios, log X; constant aerosol mixing ratio, log SiO2 ; mean particle size, log rm SiO2 ;
+cloud-top pressure, log Pcloud SiO2 ; width of the cloud, ∆ log P SiO2 ; width of the particle-size distribution,
+σlnorm ; vertical mixing, log Kzz ; sedimentation efficiency, fsed ; aerosol mixing ratio at the base, log SiO2 base ;
+cloud-base pressure, log Pbase SiO2 ; MIRI dataset offset, δrel . Units for logarithmic parameters refer to the
+argument.
+
+16
+
+10 16
+10 17
+8.0
+
+8.5
+
+9.0
+
+9.5
+
+8.0
+
+8.5
+
+9.0
+
+9.5
+
+10 18
+
+Al2O3
+Fe2O3
+Mg2SiO4
+MgSiO3
+
+10 20
+10 21
+
+0.4 0.6
+
+1.0
+
+SiO2 amorphous
+SiO2 crystalline
+
+2.0
+
+4.0
+
+7.0
+
+Wavelength / m
+
+12.0 20.0 30.0
+
+0.4 0.6
+
+1.0
+
+2.0
+
+8.6 m
+
+10 19
+
+8.6 m
+
+Effective cross-section / m2
+
+10 15
+
+4.0
+
+7.0
+
+Wavelength / m
+
+12.0 20.0 30.0
+
+Figure 6. Cloud condensate effective cross-sections. Left: candidate cloud species that were ruled out due to mismatching
+wavelengths of vibrational modes or unphysical particle sizes. Right: identified SiO2 (s) cloud species’s crystalline versus amorphous forms. The inset panel shows how the crystalline form provides a better match to the 8.6 µm feature, whose wavelength
+is indicated by the dashed gray line.
+
+1.70
+
+log rm SiO2 = -2.25
+
+No clouds
+
+log rm SiO2 = -2.00
+
+log rm SiO2 = -1.50
+
+log rm SiO2 = -1.00
+
+Transit depth / %
+
+1.65
+1.60
+1.55
+1.50
+1.45
+
+0.3
+
+0.4
+
+0.6
+
+1.0
+
+1.5
+
+2.0
+
+3.0
+
+Wavelength / m
+
+4.0
+
+6.0
+
+8.0
+
+12.0
+
+Figure 7. Transmission spectra generated from the best-fit POSEIDON model, but for a range of different SiO2 (s) cloud
+particle sizes. The particle size directly affects both the scattering slope in the optical and the amplitude of the vibrationalmode absorption in the mid-infrared. The retrieved particle-size posterior is log rm SiO2 = −1.91+0.14
+−0.16 .
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, ApJ, 556, 872,
+doi: 10.1086/321540
+
+Amundsen, D. S., Baraffe, I., Tremblin, P., et al. 2014,
+
+Alderson, L., Wakeford, H. R., MacDonald, R. J., et al.
+2022, MNRAS, 512, 4185, doi: 10.1093/mnras/stac661
+
+A&A, 564, A59, doi: 10.1051/0004-6361/201323169
+
+17
+Andersen, A. C., Mutschke, H., Posch, T., Min, M., &
+Tamanai, A. 2006, Journal of Quantitative Spectroscopy
+and Radiative Transfer, 100, 4
+Anderson, D. R., Hellier, C., Gillon, M., et al. 2010, ApJ,
+709, 159, doi: 10.1088/0004-637X/709/1/159
+Anderson, D. R., Smith, A. M. S., Lanotte, A. A., et al.
+2011, MNRAS, 416, 2108,
+doi: 10.1111/j.1365-2966.2011.19182.x
+Argyriou, I., Lage, C., Rieke, G. H., et al. 2023, arXiv
+preprint arXiv:2303.13517
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Barklem, P. S., & Collet, R. 2016, Astronomy &
+Astrophysics, 588, A96
+Barstow, J. K., Aigrain, S., Irwin, P. G., & Sing, D. K.
+2016, The Astrophysical Journal, 834, 50
+Batalha, N., Caoimherooney11, & Sagnickm. 2020,
+natashabatalha/virga: Initial Release, v0.0, Zenodo,
+Zenodo, doi: 10.5281/zenodo.3759888
+Batalha, N., Freedman, R., Gharib-Nezhad, E., & Lupu, R.
+2020, Resampled Opacity Database for PICASO, 2.0,
+Zenodo, doi: 10.5281/zenodo.6928501
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+J. J. 2019, The Astrophysical Journal, 878, 70
+Begemann, B., Dorschner, J., Henning, T., et al. 1997, The
+Astrophysical Journal, 476, 199
+Bell, T. J., Ahrer, E.-M., Brande, J., et al. 2022, Journal of
+Open Source Software, 7, 4503, doi: 10.21105/joss.04503
+Bell, T. J., Kreidberg, L., Kendrew, S., et al. 2023, arXiv
+preprint arXiv:2301.06350
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019,
+Nature Astronomy, 3, 813,
+doi: 10.1038/s41550-019-0800-5
+Bento, J., Wheatley, P., Copperwheat, C., et al. 2014,
+Monthly Notices of the Royal Astronomical Society, 437,
+1511
+Buchner, J. 2016, Statistics and Computing, 26, 383,
+doi: 10.1007/s11222-014-9512-y
+—. 2019, PASP, 131, 108005,
+doi: 10.1088/1538-3873/aae7fc
+—. 2021, The Journal of Open Source Software, 6, 3001,
+doi: 10.21105/joss.03001
+Burningham, B., Faherty, J. K., Gonzales, E. C., et al.
+2021, MNRAS, 506, 1944, doi: 10.1093/mnras/stab1361
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2022,
+JWST Calibration Pipeline, 1.8.2, Zenodo,
+doi: 10.5281/zenodo.7325378
+
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, The Astrophysical Journal, 568, 377
+Chubb, K. L., Rocchetto, M., Yurchenko, S. N., et al. 2021,
+Astronomy & Astrophysics, 646, A21
+Cushing, M. C., Roellig, T. L., Marley, M. S., et al. 2006,
+ApJ, 648, 614, doi: 10.1086/505637
+Drummond, B., Tremblin, P., Baraffe, I., et al. 2016, A&A,
+594, A69, doi: 10.1051/0004-6361/201628799
+Fegley, Bruce, J., & Lodders, K. 1994, Icarus, 110, 117,
+doi: 10.1006/icar.1994.1111
+Fisher, C., & Heng, K. 2018, Monthly Notices of the Royal
+Astronomical Society, 481, 4698
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, Publications of the Astronomical Society of the
+Pacific, 125, 306
+Fortney, J., Sudarsky, D., Hubeny, I., et al. 2003, The
+Astrophysical Journal, 589, 615
+Freedman, R. S., Marley, M. S., & Lodders, K. 2008, ApJS,
+174, 504, doi: 10.1086/521793
+Gao, P., Wakeford, H. R., Moran, S. E., & Parmentier, V.
+2021, Journal of Geophysical Research (Planets), 126,
+e06655, doi: 10.1029/2020JE006655
+Gao, P., Thorngren, D. P., Lee, E. K., et al. 2020, Nature
+Astronomy, 4, 951
+Gharib-Nezhad, E., Iyer, A. R., Line, M. R., et al. 2021,
+ApJS, 254, 34, doi: 10.3847/1538-4365/abf504
+Gordon, S., & McBride, B. J. 1994, Computer program for
+calculation of complex chemical equilibrium compositions
+and applications. Part 1: Analysis, Tech. rep.
+Goyal, J. M., Mayne, N., Sing, D. K., et al. 2018, MNRAS,
+474, 5158, doi: 10.1093/mnras/stx3015
+Goyal, J. M., Mayne, N., Drummond, B., et al. 2020,
+MNRAS, 498, 4680, doi: 10.1093/mnras/staa2300
+Grant, D., Valentine, D., & Wakeford, H. R. 2023,
+Exo-TiC/ExoTiC-MIRI: ExoTiC-MIRI v1.0.0, v1.0.0,
+Zenodo, doi: 10.5281/zenodo.8211207
+Grant, D., & Wakeford, H. R. 2022, Exo-TiC/ExoTiC-LD:
+ExoTiC-LD v3.0.0, v3.0.0, Zenodo,
+doi: 10.5281/zenodo.7437681
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Helling, C., Thi, W. F., Woitke, P., & Fridlund, M. 2006,
+A&A, 451, L9, doi: 10.1051/0004-6361:20064944
+Helling, C., & Woitke, P. 2006, A&A, 455, 325,
+doi: 10.1051/0004-6361:20054598
+Henning, T., & Mutschke, H. 1997, Astronomy and
+Astrophysics, v. 327, p. 743-754, 327, 743
+Horne, K. 1986, Publications of the Astronomical Society of
+the Pacific, 98, 609
+
+18
+Hoyer, S., & Hamman, J. 2017, Journal of Open Research
+Software, 5, doi: 10.5334/jors.148
+Hoyer, S., Roos, M., Joseph, H., et al. 2022, xarray,
+v2022.03.0, Zenodo, doi: 10.5281/zenodo.6323468
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+Ih, J., & Kempton, E. M. R. 2021, AJ, 162, 237,
+doi: 10.3847/1538-3881/ac173b
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, The
+Astrophysical Journal, 821, 9
+Kendrew, S., Scheithauer, S., Bouchet, P., et al. 2015,
+PASP, 127, 623, doi: 10.1086/682255
+Khalafinejad, S., Salz, M., Cubillos, P. E., et al. 2018,
+Astronomy & Astrophysics, 618, A98
+Kipping, D. M. 2013, MNRAS, 435, 2152,
+doi: 10.1093/mnras/stt1435
+Kitzmann, D., & Heng, K. 2018, MNRAS, 475, 94,
+doi: 10.1093/mnras/stx3141
+Koike, C., Kaito, C., Yamamoto, T., et al. 1995, Icarus,
+114, 203
+Kostogryz, N., Shapiro, A., Witzke, V., et al. 2023,
+Research Notes of the AAS, 7, 39
+Kostogryz, N. M., Witzke, V., Shapiro, A. I., et al. 2022,
+A&A, 666, A60, doi: 10.1051/0004-6361/202243722
+Kreidberg, L. 2015, Publications of the Astronomical
+Society of the Pacific, 127, 1161
+Kreidberg, L., Line, M. R., Bean, J. L., et al. 2015, The
+Astrophysical Journal, 814, 66
+Lee, E., Dobbs-Dixon, I., Helling, C., Bognar, K., &
+Woitke, P. 2016, A&A, 594, A48,
+doi: 10.1051/0004-6361/201628606
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, The
+Astrophysical Journal Supplement Series, 216, 15
+Lines, S., Mayne, N. J., Boutle, I. A., et al. 2018, A&A,
+615, A97, doi: 10.1051/0004-6361/201732278
+Lodders, K. 1999, ApJ, 519, 793, doi: 10.1086/307387
+Lodders, K. 2002, The Astrophysical Journal, 577, 974,
+doi: 10.1086/342241
+Lodders, K. 2010, in Astrophysics and Space Science
+Proceedings, Vol. 16, Principles and Perspectives in
+Cosmochemistry, 379, doi: 10.1007/978-3-642-10352-0 8
+Lodders, K., & Fegley, B. 2002, Icarus, 155, 393,
+doi: 10.1006/icar.2001.6740
+Lupu, R., Freedman, R., Gharib-Nezhad, E., Visscher, C.,
+& Molliere, P. 2021, Correlated k coefficients for H2-He
+atmospheres; 196 spectral windows and 1460
+pressure-temperature points, Zenodo,
+doi: 10.5281/zenodo.5590989
+MacDonald, R. J. 2023, The Journal of Open Source
+Software, 8, 4873, doi: 10.21105/joss.04873
+
+MacDonald, R. J., & Lewis, N. K. 2022, The Astrophysical
+Journal, 929, 20
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+Mai, C., & Line, M. R. 2019, ApJ, 883, 144,
+doi: 10.3847/1538-4357/ab3e6d
+Mandell, A. M., Haynes, K., Sinukoff, E., et al. 2013, The
+Astrophysical Journal, 779, 128
+Marley, M. S., & McKay, C. P. 1999, Icarus, 138, 268,
+doi: 10.1006/icar.1998.6071
+Marley, M. S., Saumon, D., Visscher, C., et al. 2021, ApJ,
+920, 85, doi: 10.3847/1538-4357/ac141d
+Miles, B. E., Biller, B. A., Patapis, P., et al. 2023, The
+Astrophysical journal letters, 946, L6
+Min, M., Ormel, C. W., Chubb, K., Helling, C., &
+Kawashima, Y. 2020, Astronomy & Astrophysics, 642,
+A28
+Mollière, P., Wardenier, J., Van Boekel, R., et al. 2019,
+Astronomy & Astrophysics, 627, A67
+Mollière, P., Stolker, T., Lacour, S., et al. 2020, A&A, 640,
+A131, doi: 10.1051/0004-6361/202038325
+Mukherjee, S., Batalha, N. E., Fortney, J. J., & Marley,
+M. S. 2023, The Astrophysical Journal, 942, 71
+Palik, E. D. 1998, Handbook of optical constants of solids,
+Vol. 3 (Academic press)
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2019, Monthly Notices of the Royal Astronomical
+Society, 482, 1485
+Piskunov, N., Kupka, F., Ryabchikova, T., Weiss, W., &
+Jeffery, C. 1995, Astronomy and Astrophysics
+Supplement, v. 112, p. 525, 112, 525
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Price-Whelan, A. M., Lim, P. L., Earl, N., et al. 2022, The
+Astrophysical Journal, 935, 167
+Ressler, M., Sukhatme, K., Franklin, B., et al. 2015,
+Publications of the Astronomical Society of the Pacific,
+127, 675
+Rooney, C. M., Batalha, N. E., Gao, P., & Marley, M. S.
+2022, ApJ, 925, 33, doi: 10.3847/1538-4357/ac307a
+Rothman, L. S., Gordon, I., Barber, R., et al. 2010, Journal
+of Quantitative Spectroscopy and Radiative Transfer,
+111, 2139
+Saba, A., Tsiaras, A., Morvan, M., et al. 2022, The
+Astronomical Journal, 164, 2
+Sarkis, P., Mordasini, C., Henning, T., Marleau, G. D., &
+Mollière, P. 2021, Astronomy & Astrophysics, 645, A79
+Sedaghati, E., Boffin, H. M., Jeřabková, T., et al. 2016,
+Astronomy & Astrophysics, 596, A47
+Shapiro, S. S., & Wilk, M. B. 1965, Biometrika, 52, 591
+
+19
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59
+Southworth, J. 2012, Monthly Notices of the Royal
+Astronomical Society, 426, 1291
+Sridevi, H., Bhat, M. R., Kumar, P. S., Kumar, N. M., &
+Selvaraj, R. 2023, Applied Nanoscience, 13, 5605–5613,
+doi: 10.1007/s13204-023-02780-y
+Suárez, G., & Metchev, S. 2022, MNRAS, 513, 5701,
+doi: 10.1093/mnras/stac1205
+Tashkun, S., & Perevalov, V. 2011, Journal of Quantitative
+Spectroscopy and Radiative Transfer, 112, 1403
+Thorngren, D., Gao, P., & Fortney, J. J. 2019, The
+Astrophysical Journal Letters, 884, L6
+Tóbiás, R., Furtenbacher, T., Császár, A. G., et al. 2018,
+Journal of Quantitative Spectroscopy and Radiative
+Transfer, 208, 152
+Tremblin, P., Amundsen, D. S., Chabrier, G., et al. 2016,
+ApJL, 817, L19, doi: 10.3847/2041-8205/817/2/L19
+Triaud, A. H., Cameron, A. C., Queloz, D., et al. 2010,
+Astronomy & Astrophysics, 524, A25
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, Monthly Notices of the Royal Astronomical
+Society, 459, 3890
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Visscher, C., Lodders, K., & Fegley, B. 2010, The
+Astrophysical Journal, 716, 1060,
+doi: 10.1088/0004-637x/716/2/1060
+
+Visscher, C., Lodders, K., & Fegley, Bruce, J. 2006, ApJ,
+648, 1181, doi: 10.1086/506245
+Wakeford, H. R., & Sing, D. K. 2015, A&A, 573, A122,
+doi: 10.1051/0004-6361/201424207
+Wakeford, H. R., Visscher, C., Lewis, N. K., et al. 2017,
+MNRAS, 464, 4247, doi: 10.1093/mnras/stw2639
+Wakeford, H. R., Wilson, T. J., Stevenson, K. B., & Lewis,
+N. K. 2019, Research Notes of the American
+Astronomical Society, 3, 7,
+doi: 10.3847/2515-5172/aafc63
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+The Astrophysical Journal, 887, L20
+Wood, P. L., Maxted, P. F., Smalley, B., & Iro, N. 2011,
+Monthly Notices of the Royal Astronomical Society, 412,
+2376
+Wright, G. S., Rieke, G. H., Glasse, A., et al. 2023,
+Publications of the Astronomical Society of the Pacific,
+135, 048003
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., &
+Waldmann, I. P. 2017, Astronomy & Astrophysics, 605,
+A95
+Zamyatina, M., Hébrard, E., Drummond, B., et al. 2023,
+Monthly Notices of the Royal Astronomical Society, 519,
+3129
+Zeidler, S., Posch, T., & Mutschke, H. 2013, Astronomy &
+Astrophysics, 553, A81
+Zhang, M., Chachan, Y., Kempton, E. M. R., & Knutson,
+H. A. 2019, PASP, 131, 034501,
+doi: 10.1088/1538-3873/aaf5ad
+Zhou, G., & Bayliss, D. 2012, Monthly Notices of the Royal
+Astronomical Society, 426, 2483
+
+

@@ -1,0 +1,1379 @@
+                                      MNRAS 000, 1–16 (2026)                                                  Preprint 7 December 2026                   Compiled using MNRAS LATEX style file v3.0
+
+
+
+
+                                      BOWIE-ALIGN: Insights into Gas Giant Formation from the Colours of
+                                      Aligned and Misaligned Hot Jupiters
+
+                                      James Kirk ,1★, Eva-Maria Ahrer ,2 , Alastair B. Claringbold ,3,4,1 , Charlotte Fairman ,5 , Anna B.T. Penzlin ,6 ,
+                                      Richard A. Booth ,7 , Annabella Meech ,8 , James E. Owen ,1 , Hannah R. Wakeford ,5 , Lili Alderson ,9 ,
+                                      Duncan A. Christie ,2 , Emma Esparza-Borges ,10 , Siddharth Gandhi ,3,4 , Mercedes López-Morales ,8 ,
+                                      Nathan J. Mayne ,11 , Mason McCormack ,12 , Vatsal Panwar ,13 , Diana Powell ,12 , Denis E. Sergeev ,5 ,
+arXiv:2612.07154v1 [astro-ph.EP] 4 Dec 2026
+
+
+
+
+                                      Jake Taylor ,14 , Daniel P. Thorngren ,15 , Daniel Valentine ,5 , Peter J. Wheatley ,3,4 , Maria Zamyatina ,11
+                                          1 Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+                                          2 Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany
+                                          3 Department of Physics, University of Warwick, Coventry CV4 7AL, UK
+                                          4 Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+                                          5 School of Physics, University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol BS8 1TL, UK
+                                          6 Ludwig-Maximilians-Universität München, Universitäts-Sternwarte, Scheinerstr. 1, 81679 München, Germany
+                                          7 School of Physics and Astronomy, University of Leeds, Leeds, LS2 9JT, UK
+                                          8 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+                                          9 Department of Astronomy, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+                                          10 Instituto de Astrofísica de Canarias, C. Vía Láctea, San Cristóbal de La Laguna 38205, Spain
+                                          11 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+                                          12 Department of Astronomy and Astrophysics, University of Chicago, Chicago, USA
+                                          13 School of Physics & Astronomy, University of Birmingham, Edgbaston, Birmingham B15 2TT, UK
+                                          14 Department of Physics, University of Oxford, Parks Rd, Oxford, OX1 3PU, UK
+                                          15 William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles Street, Baltimore, MD 21218, USA
+
+
+
+
+                                      ABSTRACT
+
+                                         Hot Jupiters orbiting hot stars retain their primordial obliquities, providing a record of their migration pathways and a test of the
+                                      migration–composition connection. We present the BOWIE-ALIGN sample comprising JWST/NIRSpec G395H transmission
+                                      spectra of seven such systems, including four misaligned and three aligned planets. We investigate compositional differences
+                                      as a function of obliquity using broad-band spectral indices, which we refer to as ‘colours’. Misaligned planets exhibit larger
+                                      CO2 − L and SO2 − L colours on average, where the L band primarily traces H2 O. Chemical equilibrium forward models
+                                      mapped onto this colour space suggest that misaligned planets are, on average, more metal-rich, with greater scatter. This is
+                                      consistent with their formation in more diverse environments within the larger solid reservoir of the outer disc. In contrast,
+                                      the two populations are only weakly separated in CO − L colour, providing at most tentative evidence for lower C/O in the
+                                      aligned systems which could be consistent with preferential accretion of oxygen-rich inner-disc solids. The colours of all planets
+                                      are consistent with super-solar metallicities and sub-solar C/O, indicating substantial solid enrichment regardless of migration
+                                      pathway. Comparing to other hot Jupiters, WASP-39b and HD 189733b lie closer to the misaligned population in colour space
+                                      despite their aligned orbits, suggesting disc-free migration followed by tidal realignment, while HD 209458b lies closer to the
+                                      aligned sample, consistent with disc migration. However, a clustering analysis does not cleanly recover the obliquity division,
+                                      reflecting substantial intra-population diversity. Larger samples are therefore needed to further explore the link between colour
+                                      and obliquity.
+                                      Key words: methods: observational – exoplanets – planets and satellites: atmospheres
+
+
+
+                                                                                                                           1 INTRODUCTION
+
+                                                                                                                           More than 30 years after their discovery (Mayor & Queloz 1995),
+                                                                                                                           the formation of hot Jupiters remains uncertain (e.g., Dawson &
+                                     ★        E-mail: j.kirk22@imperial.ac.uk (JK)                                         Johnson 2018; Fortney et al. 2021; Zink & Howard 2023; Gupta
+
+                                      © 2026 The Authors
+2      J. Kirk et al.
+et al. 2024; Kawai et al. 2025). Their atmospheres have long been            tral indices have previously been used to reveal correlations between
+thought to hold information vital to understanding their origins. In         exoplanet spectra and planetary parameters (e.g., Sing et al. 2016;
+particular, the carbon-to-oxygen ratio (C/O) is theorised to depend on       Stevenson 2016; Crossfield & Kreidberg 2017; Fu et al. 2017). Re-
+where a hot Jupiter accreted its atmosphere relative to the volatile ice     cently, Fu et al. (2025a) defined a set of four spectral indices for JWST
+lines of the protoplanetary disc within which it formed (e.g., Öberg         near-IR data (∼ 3−5 𝜇m), allowing them to construct ‘colour-colour’
+et al. 2011; Madhusudhan et al. 2014). Thus, C/O may not only                plots, motivated by the long history of colour-colour plots being used
+distinguish between in-situ versus ex-situ formation but give more           to classify astronomical objects and reveal population-level trends for
+localised information about, for example, whether a planet formed            stars, galaxies, brown dwarfs, and quasars (e.g., Johnson & Morgan
+exterior to the water ice line or carbon dioxide ice line. However,          1953; Rebull et al. 2000; Fan et al. 2001; Burgasser et al. 2007;
+this picture is made much more challenging by the time-dependence            High et al. 2009). Although the term ‘colour’ is traditionally used
+of ice lines’ radial locations (e.g., Morbidelli et al. 2016; Panić &        for differential measurements of broadband emission, we adopt it
+Min 2017; Owen 2020), the competition between solid to gaseous               here as a shorthand for the analogous broad-band spectral indices
+accretion in setting planetary compositions (e.g., Espinoza et al.           measured from transmission spectra. We refer to these quantities
+2017; Danti et al. 2023), the radial drift of solids in discs (e.g., Booth   as colours throughout this work as empirical diagnostics of relative
+et al. 2017; Schoonenberg & Ormel 2017; Williams et al. 2025), and           spectral feature strengths. Our use of colours is motivated by degen-
+the diversity in the measured properties of discs (e.g., Law et al.          eracies between temperature, cloud coverage, and metallicity that
+2021; Tabone et al. 2023; Kanwar et al. 2024; Long et al. 2025;              have challenged our efforts to retrieve C/O and O/H from the limited
+Zhang et al. 2025).                                                          wavelength coverage of our NIRSpec/G395H spectra (2.8–5.2 𝜇m,
+   Motivated by these uncertainties, we conducted an observing cam-          e.g. Ahrer et al. 2025b; Kirk et al. 2025; Fairman et al. 2026). We
+paign with JWST (‘BOWIE-ALIGN’, GO 3838, PIs: Kirk and Ahrer,                investigate retrievals further in a new, homogeneous analysis of the
+Kirk et al. 2024) to test whether planets with different orbital obliq-      spectra that is presented in our companion paper (Ahrer et al. 2026).
+uities (aligned and misaligned hot Jupiters) exhibit corresponding              This work is laid out as follows. We give an overview of the ob-
+differences in atmospheric composition (C/O and O/H).                        servational data in Section 2 and present the resulting spectra for all
+   Orbital obliquity, the angle between a planet’s orbital plane and         planets in Section 3. In Section 4 we detail our analysis to deter-
+the stellar spin axis, is thought to trace migration history. Aligned        mine whether aligned and misaligned planets can be distinguished in
+planets are typically associated with disc migration, which preserves        colour-colour space. In Section 5 we perform a k-means clustering
+the primordial orbital plane, whereas misaligned planets are often           analysis on our spectra. We discuss our results in Section 6, including
+attributed to high-eccentricity migration driven by dynamical inter-         what colours imply about composition (Section 6.1), how they com-
+actions that can tilt the orbital plane relative to the stellar spin axis    pare to our retrieval analyses (Section 6.2), and how they relate to
+(e.g., Rasio & Ford 1996; Wu & Murray 2003; Ford & Rasio 2008;               planet formation (Section 6.3). We then consider the colours of other
+Fabrycky & Winn 2009; Muñoz et al. 2016; Dawson & Johnson                    exoplanets in the literature to infer their possible migration histories
+2018; see Albrecht et al. 2022 for a review of exoplanet obliquities).       (Section 6.4). We conclude in Section 7.
+Therefore, if alignment traces a planet’s migration through a disc,             We also include Appendices that describe our new extraction of
+it should also result in a difference in the material accreted by the        WASP-17b’s transmission spectrum (Appendix A), the planetary
+planet during its evolution.                                                 parameters (Appendix B) and stellar C/O (Appendix C) used in this
+   In Penzlin & Booth et al. 2024, we performed a thorough theoreti-         study, colour-colour plots for all data reductions (Appendix D), and
+cal investigation of the possible atmospheric compositions of aligned        chemical equilibrium forward models generated over a wider range
+planets migrating through a disc and disc-free migrated, misaligned          of C/O (Appendix E) than presented in the main text.
+planets. This study was performed over a broad range of parameter
+space, covering the large uncertainty in the physics governing planet
+formation. This study showed that, while the absolute compositions
+                                                                             2 THE DATA
+of individual planets are uncertain in disc models, relative trends
+between planets formed in different environments are robust. This            As explained by Kirk et al. (2024), the BOWIE-ALIGN survey com-
+implies that population-level comparisons, rather than individual ob-        prises TrES-4b, KELT-7b, and NGTS-2b (all aligned), in addition
+jects, provide a powerful means of testing formation pathways and            to WASP-15b, HAT-P-30b, WASP-94Ab, and WASP-17b (all mis-
+informing disc models.                                                       aligned). The data for WASP-15b (Kirk et al. 2025), TrES-4b (Meech
+   For the BOWIE-ALIGN target sample, we observed hot Jupiters               et al. 2025), KELT-7b (Ahrer et al. 2025b), NGTS-2b (Fairman et al.
+with precisely measured orbital alignments (sky-projected obliqui-           2026), and HAT-P-30b (Claringbold et al. 2026) come from GO 3838
+ties) around F stars above the Kraft break, where tidal realignment is       (PIs Kirk and Ahrer), with WASP-94Ab from GO 3154 (PI: Ahrer,
+inefficient (e.g., Albrecht et al. 2012). This is crucial for our experi-    published in Ahrer et al. 2025a) and WASP-17b from GTO 1353 (PI:
+ment since cooler stars, with deep convective envelopes, can be tidally      Lewis, Lewis et al. in prep.).
+realigned by their planets, effectively erasing dynamical history (e.g.,        Each of the seven targets was observed in transmission with NIR-
+Winn et al. 2010). We return to this point later when comparing the          Spec/G395H from 2.8–5.2 𝜇m, with the stellar spectra split across
+spectra of planets orbiting later-type stars to the BOWIE-ALIGN              two detectors: NRS1 (2.8–3.7 𝜇m) and NRS2 (3.8–5.2 𝜇m). In or-
+sample (Section 6.4).                                                        der to mitigate biases arising from different reduction pipelines and
+   With all the BOWIE-ALIGN targets now published (Ahrer et al.              setups, here we adopt the uniform Tiberius reduction that has
+2025a,b; Kirk et al. 2025; Meech et al. 2025; Claringbold et al. 2026;       threaded through each of WASP-15b, TrES-4b, HAT-P-30b, NGTS-
+Fairman et al. 2026), we now perform the first combined investiga-           2b, KELT-7b and WASP-94Ab’s individual papers. However, we do
+tions of the complete sample. In this study, we perform a data-driven,       present the primary colour-colour plot from the use of the Eureka!
+model-independent, comparison of the BOWIE-ALIGN spectra by                  spectra in Appendix D to test the robustness of our conclusions
+employing the use of broad-band spectral indices to compare the              to different pipelines, which leads to consistent population-level
+relative strengths of absorption features across the population. Spec-       conclusions. For WASP-17b, we performed new reductions using
+
+MNRAS 000, 1–16 (2026)
+                                                                    BOWIE-ALIGN Population Colour-Colour Analysis                                    3
+Tiberius, adopting the same uniform approach used in the other            et al. (2025a): L (2.90–3.70 𝜇m)1 , SO2 (3.95–4.10 𝜇m), CO2 (4.25–
+BOWIE-ALIGN studies, and Eureka!. These reductions are de-                4.40 𝜇m), and CO (4.50–4.90 𝜇m)2 . In turn, we define a set of colours
+scribed in Appendix A.                                                    relative to the L band, namely SO2 − L, CO2 − L, and CO − L, such
+                                                                          that these colours trace molecular absorption strengths relative to
+                                                                          water. We experimented with variations of these bands but found this
+                                                                          made little difference to our population-level conclusions and thus
+                                                                          adopted the bands of Fu et al. (2025a), which will later allow us to
+3 THE TRANSMISSION SPECTRA                                                fold in their sample to our comparative analysis.
+                                                                              Figure 2 shows these colour bands over plotted on chemical equi-
+Figure 1 shows our homogeneously-extracted spectra for the BOWIE-
+                                                                          librium forward models generated using PLATON (Zhang et al. 2019,
+ALIGN sample, separated by their orbital alignments. These spectra
+                                                                          2020). This figure also includes opacity contributions from key
+are plotted in units of Δ(𝑅P )/𝐻, where 𝑅P is the transit radius and
+                                                                          molecules, namely H2 O (Polyansky et al. 2018), CO2 (Tashkun &
+𝐻 is the average atmospheric scale height assuming the equilibrium
+                                                                          Perevalov 2011), CO (Faure et al. 2013; Gordon et al. 2017) and SO2
+temperature of the planet. Plotting in these units allows for a direct
+                                                                          (Underwood et al. 2016). Figure 2 demonstrates that, in chemical
+comparison between the planets. The scale heights, and parameters
+                                                                          equilibrium, SO2 is only present in small quantities (< 0.1 ppm).
+used to derive these, are given for each planet in Appendix B. The
+                                                                          Thus, any evidence for SO2 in our spectra would be suggestive of
+baseline is set by the median of the wavelength bins between 3.85–
+                                                                          photochemical processes that can drive SO2 abundances up by sev-
+3.95 𝜇m (inclusive) where there is the least opacity. We note that our
+                                                                          eral orders of magnitude (Tsai et al. 2023).
+later colour-colour analysis is insensitive to the choice of "contin-
+                                                                              Figure 3 shows colour-colour plots for our spectra. These are tab-
+uum" normalisation since we plot relative colour differences for each
+                                                                          ulated in Table 1 and derived from our 𝑅 = 400 spectra, although
+planet.
+                                                                          as we show in Appendix D, the choice of initial resolution makes
+   The bottom panel of Figure 1 shows the average aligned and mis-
+                                                                          little difference when binning down to broad photometric bands. We
+aligned spectra with the uncertainties equal to the individual planets’
+                                                                          note that there is evidence for transit depth offsets between the NRS1
+uncertainties added in quadrature. While we do not directly inter-
+                                                                          and NRS2 spectra among the BOWIE-ALIGN sample, depending
+pret these mean spectra with atmospheric models, there is a phys-
+                                                                          on the reduction pipeline and spectral resolution used (Ahrer et al.
+ical grounding to do so as the average spectra are approximately
+                                                                          2025a,b; Kirk et al. 2025; Claringbold et al. 2026; Fairman et al.
+equivalent to the spectra generated from the geometric means of the
+                                                                          2026), with only TrES-4b consistently not requiring an offset (Meech
+individual planets’ abundance ratios (Kirk & Owen 2026). Further-
+                                                                          et al. 2025). Offsets between NRS1 and NRS2 are not unique to the
+more, Kirk & Owen (2026) show that it is appropriate to stack hot
+                                                                          BOWIE-ALIGN planets, however, with several other examples in
+Jupiters transmission spectra, given typical spectral uncertainties, if
+                                                                          the literature (e.g., Moran et al. 2023; Wallack et al. 2024; Alderson
+the range of planet equilibrium temperatures is ≲ 600 K – a range
+                                                                          et al. 2025; Teske et al. 2025). The depth offsets for the BOWIE-
+that is satisfied by the BOWIE-ALIGN spectra (Appendix B). Thus,
+                                                                          ALIGN planets are investigated and quantified in Ahrer et al. (2026).
+these average spectra provide a useful, and valid, comparison as they
+                                                                          For this study, we choose not to correct for offsets since these are
+reduce the inherent statistical noise and astrophysical scatter in the
+                                                                          model dependent and the motivation for this colour analysis is to
+aligned and misaligned samples.
+                                                                          avoid model-related biases. Nevertheless, we show that correcting
+   In all spectra, we see prominent absorption from H2 O which dom-       for a detector offset does not impact our population-conclusions in
+inates the NRS1 wavelengths (2.8–3.7 𝜇m), while we see contribu-          Appendix D. We discuss this further in Section 4.1.4.
+tions from CO2 , CO and H2 O at the NRS2 wavelengths (3.8–5.2 𝜇m).
+                                                                              Within each colour-colour panel of Figure 3, we compute the
+Interestingly, we also see apparent absorption by SO2 in the average
+                                                                          Euclidean distance between the mean aligned and mean misaligned
+misaligned spectrum but not in the average aligned spectrum. We dis-
+                                                                          spectra in colour-colour space. The largest separations are found in
+cuss the implications of these features on the inferred atmospheric
+                                                                          the SO2 − L vs. CO2 − L and CO2 − L vs. CO − L planes, with
+compositions in Section 6.1. As mentioned in the introduction and
+                                                                          the strongest population-level differences occurring in colour spaces
+in our planet-specific studies, we have found that the limited wave-
+                                                                          involving CO2 − L.
+length coverage of our NIRSpec/G395H observations, particularly
+                                                                              We also consider the colour differences in one dimension. These
+of the water band, leads to degeneracies between metallicity, cloud
+                                                                          are defined as the mean misaligned spectrum’s colour minus the mean
+coverage, and temperature. These degeneracies and the implications
+                                                                          aligned spectrum’s colour, with uncertainties added in quadrature.
+for our understanding of the planet’s metallicity and C/O are explored
+                                                                          We find Δ(CO2 − L) = 0.59 ± 0.16 (3.7𝜎), Δ(SO2 − L) = 0.34 ± 0.13
+in our companion paper (Ahrer et al. 2026). For the remainder of this
+                                                                          (2.6𝜎), and Δ(CO − L) = 0.14 ± 0.13 (1.1𝜎), each with units of
+study, we focus on whether the colours of the populations’ spectra
+                                                                          Δ(𝑅P )/𝐻. Given the small number of planets in each obliquity group,
+differ and what this implies about their likely compositions.
+                                                                          we tested the robustness of the inferred colour differences using a
+                                                                          leave-one-out analysis.
+                                                                              Specifically, we recomputed the difference between the mean mis-
+                                                                          aligned and aligned colours after removing one planet at a time.
+                                                                          This led to differences in the colour indices spanning 0.24 ± 0.16 to
+4 COLOUR-COLOUR ANALYSIS
+                                                                          0.97±0.15 Δ(𝑅P )/𝐻 for CO2 −L, 0.12±0.16 to 0.59±0.15 Δ(𝑅P )/𝐻
+As defined above, we use the term ‘colour’ as shorthand for the           for SO2 − L, and 0.02 ± 0.13 to 0.32 ± 0.12 Δ(𝑅P )/𝐻 for CO − L.
+broad-band spectral indices constructed from transmission spectra.
+Representing these indices in colour-colour space provides a useful
+way to classify exoplanet spectra and identify population-level char-     1 The L band is primarily sensitive to water absorption at the temperature of
+acteristics (e.g., Sing et al. 2016; Fu et al. 2025a). In our case, we    our planets.
+are interested in whether the colours of aligned and misaligned exo-      2 We note that the CO band also contains a significant contribution from
+
+planets differ. For this, we use the wavelength bands defined by Fu       H2 O but, as we later show, this band is sensitive to C/O changes.
+
+                                                                                                                           MNRAS 000, 1–16 (2026)
+4      J. Kirk et al.
+
+                                                                                     6
+           4                   WASP-15b          WASP-94Ab
+                               HAT-P-30b         WASP-17b
+                                                                                     4
+           3
+                                                                                     2
+
+
+
+
+                                                                            (RP)/H
+ (RP)/H
+
+           2
+           1                                                                         0
+           0                                                                         2
+           1                                                                         4
+                  3.0         3.5          4.0        4.5             5.0                   3.0         3.5         4.0         4.5        5.0
+                                                                                     6
+           4              TrES-4b          NGTS-2b          KELT-7b
+                                                                                     4
+           3
+                                                                                     2
+
+
+
+                                                                            (RP)/H
+ (RP)/H
+
+
+
+
+           2
+           1                                                                         0
+           0                                                                         2
+           1                                                                         4
+                  3.0         3.5          4.0        4.5             5.0                   3.0         3.5         4.0         4.5        5.0
+
+          2.5                                                                        3
+          2.0
+                                                                                     2
+                                                                            (RP)/H
+ (RP)/H
+
+
+
+
+          1.5
+          1.0                                                                        1
+          0.5                                                                        0
+          0.0      mean misaligned
+                   mean aligned                                                      1
+                  3.0         3.5          4.0        4.5             5.0                   3.0         3.5         4.0         4.5        5.0
+                            Wavelength [ m]                                                           Wavelength [ m]
+Figure 1. The BOWIE-ALIGN spectra, normalised by the planets’ atmospheric scale heights at a resolution of 𝑅 = 100 (left column) and 𝑅 = 400 (right
+column). The top row shows the misaligned planets (blues), the middle row shows the aligned planets (oranges) and the bottom panel shows the mean aligned
+and misaligned spectra.
+
+
+While the magnitude and statistical significance of the separation                The weak evidence for a difference in CO − L, on the other hand,
+vary across the leave-one-out realisations, none reverse the sign of           could be consistent with the misaligned planets having higher C/O,
+the difference between the aligned and misaligned populations, in-             which increases the abundance of CO relative to H2 O (Figure 2).
+dicating that the larger colour indices inferred for the misaligned            Taken together, these colour trends are consistent with higher metal-
+planets are not driven by any single planet.                                   licity in the misaligned planets and may also indicate higher C/O.
+                                                                               We further discuss the implications of these colour differences on
+   Figure 2 indicates that the larger CO2 − L and SO2 − L indices for          the atmospheric composition in Section 6.1.
+the misaligned planets are consistent with them having higher metal-
+licities, since the abundances of CO2 and SO2 rise more rapidly with
+metallicity than H2 O as highlighted by the bottom panel of Figure                As a further investigation of the differences between the two pop-
+2. Moreover, SO2 is known to be a sensitive tracer of metallicity              ulations’ spectra, we examine the band-by-band differences shown
+and is likely detectable only in moderately metal-rich atmospheres             in Figure 4. This analysis reveals that the primary driver of the sep-
+(≳ 10× solar; Tsai et al. 2023). However, as mentioned above, our              aration seen in the colour-colour plots is greater L-band absorption
+chemical equilibrium models do not show significant SO2 absorption             in the aligned spectra (ΔL = −0.26 ± 0.04 Δ(𝑅P )/𝐻, correspond-
+even at the higher metallicities. Instead, disequilibrium photochem-           ing to a 6.4𝜎 difference), together with enhanced CO2 absorption
+ical processes, in conjunction with high metallicity, are required for         (ΔCO2 = 0.33 ± 0.15 Δ(𝑅P )/𝐻 = 2.2𝜎) in the misaligned spectra.
+observable SO2 absorption (Tsai et al. 2023).                                  This is consistent with the colour-based interpretation, and is compat-
+
+MNRAS 000, 1–16 (2026)
+                                                                              BOWIE-ALIGN Population Colour-Colour Analysis                                        5
+
+                                     0.1X solar                                  1X solar                                         10X solar
+                    4
+                                                    C/O = 0.2
+                                                    C/O = 0.55
+                    3                               C/O = 0.8
+           (RP)/H
+
+
+
+                    2
+
+                    1
+
+                    0
+                          3                4                 5          3              4                5               3                4                 5
+                              Wavelength [ m]                               Wavelength [ m]                                 Wavelength [ m]
+                    4
+                              H2 O             CO           SO2
+                              CO2
+                    3
+           (RP)/H
+
+
+
+
+                    2
+
+                    1
+
+                    0
+                          3                4                 5          3              4                5               3                4                 5
+                              Wavelength [ m]                               Wavelength [ m]                                 Wavelength [ m]
+                 10 8
+                 10 6                                       H2
+Pressure [bar]
+
+
+
+
+                                                            He
+                 10 4                                       H2 O
+                                                            CO2
+                 10 2                                       CO
+                                                            SO2
+                  100                                       CH4
+                  102
+                        12 10        8     6        4   2         0   12 10     8     6      4      2       0      12 10          8      6      4      2       0
+                                         logXi                                      logXi                                             logXi
+
+ Figure 2. Chemical equilibrium atmospheric forward models generated with PLATON (Zhang et al. 2019, 2020) for varying metallicity (0.1, 1, 10× solar, left to
+ right columns) and C/O (0.2, dashed, 0.55, solid, 0.8, dotted). Top row: the spectra plotted in units of Δ(𝑅P )/𝐻 and binned to the BOWIE-ALIGN 𝑅 = 100
+ wavelength bins. The shaded regions indicate the spectral indices defined by Fu et al. (2025a) and used in our analysis (Section 4). Middle row: the contributions
+ from the key molecular opacity sources at these wavelengths. Bottom row: the vertical abundance profiles of select species extracted from the full chemical
+ grid. The primary takeaway is that the relative feature strength in the CO2 vs the L band increases with metallicity which would be reflected as a larger CO2 − L
+ spectral colour index.
+
+
+ ible with the misaligned planets having higher metallicity enhancing                limb asymmetries, and data reduction choices, including transit depth
+ CO2 absorption relative to water.                                                   offsets.
+
+
+ 4.1 Robustness tests                                                                4.1.1 System parameters
+ In this subsection, we show that the measured colour-colour differ-                 To determine whether the colour differences are driven by parame-
+ ences are robust to variations in system parameters, cloud properties,              ters other than the planets’ obliquities, we plot the planets’ CO2 − L
+
+                                                                                                                                       MNRAS 000, 1–16 (2026)
+ 6                      J. Kirk et al.
+
+                                     mean misaligned         mean aligned                                                             0.5
+                         2.0
+
+
+
+
+                                                                                                     Misaligned - Aligned [ (RP)/H]
+                                     W15b                    T4b                                                                      0.4
+                                     H30b                    N2b
+    CO2 - L [ (RP)/H]
+
+                         1.5         W94b                    K7b                                                                      0.3
+                                     W17b                                                                                                  larger in
+                         1.0                                                                                                          0.2 misaligned
+                         0.5                                                                                                          0.1 spectra
+                         0.0                                                                                                          0.0
+                                                                             d = 0.68 ± 0.15                                          0.1 larger in
+                         0.5                                                                                                                aligned
+                                     1.6     1.4   1.2       1.0    0.8     0.6    0.4     0.2                                        0.2 spectra
+                                                   SO2 - L [ (RP)/H]                                                                  0.3
+                                                                                                                                                     L   SO2          CO2   CO
+                        0.50                                                                                                                                   Band
+CO - L [ (RP)/H]
+
+
+
+
+                        0.25
+                                                                                                        Figure 4. A plot of the in-band colour comparisons between the aligned and
+                        0.00                                                                            misaligned spectra. Positive/negative values correspond to the feature being
+                                                                                                        larger/smaller in the misaligned spectra relative to the aligned spectra. This
+                        0.25                                                                            shows the primary differences are larger CO2 absorption in the misaligned
+                                                                                                        planets and larger H2 O (L-band) absorption in the aligned planets.
+                        0.50
+                                                                             d = 0.37 ± 0.13
+                        0.75
+                                     1.6     1.4   1.2       1.0    0.8     0.6    0.4     0.2
+                                                   SO2 - L [ (RP)/H]
+                                                                                                        and SO2 − L colours against planet mass, planet equilibrium temper-
+                                                                                                        ature, stellar metallicity, and stellar C/O in Figure 5. For WASP-17,
+                        0.50                                                                            WASP-94A, and HAT-P-30 we used measured C/O (from Polanski
+CO - L [ (RP)/H]
+
+
+
+
+                                                                                                        et al. 2022; Ahrer et al. 2024; Sun 2025, respectively), whereas for
+                        0.25                                                                            the remaining stars, we used empirically-derived C/O following the
+                        0.00                                                                            method explained in Appendix C.
+                                                                                                           Figure 5 shows that the aligned planets are, on average, hotter
+                        0.25                                                                            and more massive than the misaligned planets. However, because
+                                                                                                        the atmospheric scale height 𝐻 scales linearly with temperature and
+                        0.50                                                                            inversely with planetary mass, there is no significant difference be-
+                                                                             d = 0.61 ± 0.15
+                        0.75                                                                            tween the average scale heights of the two populations. Differences in
+                               0.5          0.0        0.5         1.0       1.5         2.0            scale height are therefore unlikely to be responsible for the observed
+                                                   CO2 - L [ (RP)/H]                                    colour offsets.
+                                                                                                           Differences in mass could be a confounding factor due to the
+                                                                                                        inverse relationship between mass and metallicity (e.g., Kreidberg
+ Figure 3. A comparison between the colours of the aligned planets’ spectra                             et al. 2014; Welbanks et al. 2019), with Fu et al. (2025a) recently
+ (oranges) and misaligned planets’ spectra (blues). The square symbols are the                          finding that their colour analysis favoured a mass-metallicity trend
+ colours derived from the average aligned/misaligned spectra. The Euclidean                             among existing JWST transmission spectra. However, if we remove
+ distances, 𝑑, between the mean aligned and misaligned spectral colours are
+                                                                                                        KELT-7b as the outlying most massive planet from the aligned planets
+ given in the bottom right of each plot. The misaligned planets show a system-
+                                                                                                        and recompute the mean aligned vs misaligned CO2 − L colour, we
+ atic enhancement in CO2 − L and SO2 − L colours, which are both consistent
+ with higher metallicities (Figure 2).                                                                  still find a significant difference, but now maintained for planets
+                                                                                                        with similar masses (Figure 5). Thus, the colour differences do not
+                                                                                                        appear to be driven solely by the different masses of the aligned
+ Table 1. The colours of the BOWIE-ALIGN planets and the average                                        and misaligned planets, although this test is limited by small-number
+ aligned/misaligned colours.                                                                            statistics.
+                                                                                                           Examining the stellar properties, we find no significant difference
+       Planet                                 SO2 − L              CO2 − L             CO − L
+                                                                                                        in host-star [Fe/H] between the aligned and misaligned populations,
+                                            [Δ(𝑅P )/𝐻]           [Δ(𝑅P )/𝐻]          [Δ(𝑅P )/𝐻]
+       WASP-15b                            −0.337 ± 0.209       1.953 ± 0.238       0.430 ± 0.194
+                                                                                                        but a marginally lower stellar C/O for the misaligned systems, partly
+       HAT-P-30b                           −0.975 ± 0.230       −0.221 ± 0.268      −0.473 ± 0.217      driven by the particularly low C/O measured for WASP-17 (0.18 ±
+       WASP-94Ab                           −0.921 ± 0.073       0.746 ± 0.086       0.042 ± 0.070       0.04, Polanski et al. 2022). This is noteworthy given that our colour
+       WASP-17b                            −0.737 ± 0.084       1.137 ± 0.096       0.230 ± 0.081       analysis suggests higher metallicities and possibly higher C/O for the
+       TrES-4b                             −1.524 ± 0.171       0.405 ± 0.196       0.147 ± 0.162       misaligned planets. The lack of corresponding enhancements in host-
+       NGTS-2b                             −1.141 ± 0.195       0.418 ± 0.227       −0.146 ± 0.180      star metallicity, and the lower average stellar C/O in the misaligned
+       KELT-7b                             −0.576 ± 0.183       0.108 ± 0.214       −0.257 ± 0.176      systems, supports an interpretation in which the observed colour
+       mean misaligned                     −0.742 ± 0.083       0.904 ± 0.095       0.057 ± 0.078       differences between the aligned and misaligned planets are not solely
+       mean aligned                        −1.080 ± 0.106       0.310 ± 0.123       −0.085 ± 0.100      driven by host-star abundances, but instead likely reflect intrinsic
+                                                                                                        atmospheric variations.
+
+ MNRAS 000, 1–16 (2026)
+                                                                                                        BOWIE-ALIGN Population Colour-Colour Analysis                                                                   7
+
+                                   2.0                        mean misaligned             mean aligned
+                                                              W15b                        T4b                                     0.25
+
+               CO2 - L [ (RP)/H]
+
+
+
+
+                                                                                                              SO2 - L [ (RP)/H]
+                                   1.5                        H30b                        N2b                                     0.50
+                                                              W94b                        K7b
+                                   1.0                        W17b                                                                0.75
+                                                                                                                                  1.00
+                                   0.5
+                                                                                                                                  1.25
+                                   0.0                                                                                            1.50
+                                   0.5                                                                                            1.75
+                                         0.4     0.6      0.8         1.0         1.2         1.4     1.6                                0.4     0.6      0.8         1.0         1.2         1.4      1.6
+                                                                 MP [MJ]                                                                                         MP [MJ]
+                                   2.0                                                                                            0.25
+               CO2 - L [ (RP)/H]
+
+
+
+
+                                                                                                              SO2 - L [ (RP)/H]
+                                   1.5                                                                                            0.50
+                                   1.0                                                                                            0.75
+                                                                                                                                  1.00
+                                   0.5
+                                                                                                                                  1.25
+                                   0.0                                                                                            1.50
+                                   0.5                                                                                            1.75
+                                         1600          1700      1800             1900          2000                                     1600          1700      1800             1900          2000
+                                                                  Teq [K]                                                                                        Teq [K]
+                                   2.0                                                                                            0.25
+               CO2 - L [ (RP)/H]
+
+
+
+
+                                                                                                              SO2 - L [ (RP)/H]
+
+                                   1.5                                                                                            0.50
+                                   1.0                                                                                            0.75
+                                                                                                                                  1.00
+                                   0.5
+                                                                                                                                  1.25
+                                   0.0                                                                                            1.50
+                                   0.5                                                                                            1.75
+                                          500 750 1000 1250 1500 1750 2000                                                                500 750 1000 1250 1500 1750 2000
+                                                                 H [km]                                                                                          H [km]
+                                   2.0                                                                                            0.25
+               CO2 - L [ (RP)/H]
+
+
+
+
+                                                                                                              SO2 - L [ (RP)/H]
+
+
+
+
+                                   1.5                                                                                            0.50
+                                   1.0                                                                                            0.75
+                                                                                                                                  1.00
+                                   0.5
+                                                                                                                                  1.25
+                                   0.0                                                                                            1.50
+                                   0.5                                                                                            1.75
+                                         0.3     0.2     0.1 0.0            0.1         0.2     0.3     0.4                              0.3     0.2     0.1 0.0            0.1         0.2     0.3      0.4
+                                                              [Fe/H] [dex]                                                                                    [Fe/H] [dex]
+                                   2.0                                                                                            0.25
+               CO2 - L [ (RP)/H]
+
+
+
+
+                                                                                                              SO2 - L [ (RP)/H]
+
+
+
+
+                                   1.5                                                                                            0.50
+                                   1.0                                                                                            0.75
+                                                                                                                                  1.00
+                                   0.5
+                                                                                                                                  1.25
+                                   0.0                                                                                            1.50
+                                   0.5                                                                                            1.75
+                                               0.2      0.3     0.4         0.5     0.6         0.7    0.8                                     0.2      0.3     0.4         0.5     0.6         0.7     0.8
+                                                                 (C/O)                                                                                           (C/O)
+Figure 5. The CO2 − L (left column) and SO2 − L colours (right column) for the misaligned planets (blues) and aligned planets (oranges) plotted against the
+planets’ masses (top row), planets’ equilibrium temperatures (second row), planets’ atmospheric scale heights (third row), stellar [Fe/H] (fourth row), and stellar
+C/O (bottom row).
+
+
+
+
+                                                                                                                                                                                                    MNRAS 000, 1–16 (2026)
+8      J. Kirk et al.
+4.1.2 Clouds                                                                                   2.0
+                                                                                                            0.1× solar
+To assess the effects of clouds, we generated a grid of forward mod-                                        1× solar
+                                                                                               1.5          10× solar
+els spanning C/O ratios (0.2, 0.55, 0.8), metallicities (0.1, 1, 10,                                        30× solar
+
+
+
+
+                                                                             CO2-L [ (RP)/H]
+20, 30× solar), and grey cloud-top pressures from 0.1 − 10−6 bar                               1.0
+(logarithmically spaced), using the ‘representative’ planet parame-
+ters from Kirk & Owen (2026), which are appropriate for stacked                                0.5
+transmission spectra. Figure 6 shows how the CO2 − L and CO − L
+indices vary with metallicity, C/O, and cloud-top pressure. Although                           0.0
+we computed separate models for the representative aligned and mis-                                         C/O = 0.2
+                                                                                               0.5          C/O = 0.55
+aligned planets, their predicted colour indices were more similar than                                      C/O = 0.8
+the observed differences. Therefore, we only plot the representative
+misaligned planet for clarity.                                                                              mean misaligned
+                                                                                               0.8          mean aligned
+   In the top panel of Figure 6, we see that no single atmospheric
+composition reproduces the CO2 −L indices of both aligned and mis-                             0.6
+
+
+
+
+                                                                             CO-L [ (RP)/H]
+aligned planets, unless the aligned planets host grey, opaque clouds
+at ≤ 10 𝜇bar. Such high-altitude, grey, optically thick clouds are un-                         0.4
+likely, as low pressures limit particle growth and number densities,                           0.2
+making it difficult to sustain the large particles required for grey opac-
+ity at 3 − 5 𝜇m. This would require extremely strong vertical mixing                           0.0
+(high 𝐾 𝑧𝑧 ) beyond typical expectations for hot Jupiter atmospheres
+                                                                                               0.2
+(e.g., Ackerman & Marley 2001; Powell et al. 2018; Gao et al. 2020).
+Focusing on deeper clouds (≥ 10−4 bar), the larger CO2 − L colours                                   10 6             10 5            10 4                 10 3          10 2     10 1
+of the misaligned planets could, in principle, arise from higher metal-                                                       Cloudtop pressure [bar]
+licity or higher C/O (=0.8). However, the bottom panel shows that the
+CO − L colours are inconsistent with high C/O, pointing instead to
+differences in metallicity. Taken together, these results indicate that       Figure 6. Dependence of the CO2 −L (top) and CO−L (bottom) colour indices
+clouds are unlikely to account for the observed colour differences.           on cloud-top pressure for a grid of forward models spanning metallicity
+We expand upon this test in Appendix E, exploring a wider range of            (coloured lines) and C/O ratio (linestyles). The horizontal shaded bands show
+C/O, and reach consistent conclusions.                                        the measured mean colours and 1𝜎 uncertainties for the aligned (orange)
+                                                                              and misaligned (blue) populations. The observed colour differences are not
+                                                                              explained by variations in cloud-top pressure alone, implying compositional
+4.1.3 Limb asymmetries                                                        differences between the two populations.
+
+It has been shown that unaccounted for limb asymmetries can bias
+retrievals towards low temperatures and high metallicities (e.g., Fu                       3.4         mean misaligned       mean aligned
+et al. 2025b). Retrievals run on the BOWIE-ALIGN spectra have, on                                      W15b                  T4b
+                                                                                                       H30b                  N2b
+occasion, skewed to high metallicities and low temperatures (Sec-                          3.2         W94b                  K7b
+                                                                                                       W17b                                                         5)
+tion 6.2), although it remains unproven that these are due to limb                                                                                                +2
+                                                                                                                                                            ' (Fu
+asymmetries. Among the BOWIE-ALIGN planets, limb asymme-                                   3.0                                                         izon
+                                                                             logg [cgs]
+
+
+
+
+                                                                                                                                                      or
+                                                                                                                                                 ry h
+tries have been detected in NIRISS/SOSS data for WASP-17b (Fu
+                                                                                                                                         y m met
+et al. 2025b) and WASP-94Ab (Mukherjee et al. 2025), although                              2.8                                       'As          elope
+NIRSpec/G395H did not reveal significant differences for WASP-                                                                           1 env
+                                                                                           2.6
+94Ab (Ahrer et al. 2025a). While we leave a comprehensive BOWIE-
+ALIGN limb asymmetries analysis to future work, we can estimate                            2.4
+the likely effect of this by comparing our planets’ parameters to the                                                                       limb-limb differences expected
+empirical ‘asymmetry horizon’ of Fu et al. (2025b). Figure 7 shows                               800           1000           1200           1400           1600         1800   2000
+that the BOWIE-ALIGN targets’ surface gravities and equilibrium                                                                              Teq [K]
+temperatures place them to the right of the horizon, suggesting there
+might be limb asymmetry differences. However, there is no system-
+atic variation between the aligned and misaligned systems, which              Figure 7. The BOWIE-ALIGN planets’ surface gravities and equilibrium
+suggests the relative colour contrasts are unlikely driven by relative        temperatures compared to the empirical ‘asymmetry horizon’ (black line,
+                                                                              with gray indicating the uncertainty envelope) as defined by Fu et al. (2025b).
+limb differences between the two populations.
+                                                                              All of our targets sit to the right of this relation, suggesting limb asymmetries
+                                                                              might be present, but there is no systematic difference between the aligned
+                                                                              and misaligned planets.
+4.1.4 Transit depth offsets & reduction pipeline
+Regarding transit depth offsets, our new, uniform retrieval analysis
+(Ahrer et al. 2026) finds evidence for depth offsets of up to 120 ppm         (Δ(CO2 − L) = 0.54 ± 0.16, Δ(SO2 − L) = 0.29 ± 0.13, Δ(CO − L) =
+between NRS1 and NRS2 for 6/7 targets, depending on the reduction             0.09 ± 0.13, each with units of Δ(𝑅P )/𝐻). This consistency arises
+and resolution, with TrES-4b as the only planet that consistently             because the inferred offsets are not systematically different between
+does not require offsets, in keeping with our planet-specific papers.         the aligned and misaligned samples, and thus do not bias the relative
+Importantly though, if we include these offsets in our spectra and            colour-colour differences. Accounting for detector offsets thus does
+recalculate the colour-colour differences, we find consistent results         not alter the conclusion that the misaligned planets are consistent with
+
+MNRAS 000, 1–16 (2026)
+                                                                    BOWIE-ALIGN Population Colour-Colour Analysis                                9
+higher metallicity than the aligned planets, although the evidence for    distribution generated by randomly permuting the labels within each
+a difference in C/O from the Δ(CO − L) is further weakened. These         bootstrap realisation. This gave a mean ARI for the null distribution
+adjusted colours are plotted in Figure D1.                                of 0.00 ± 0.24 and a mean match fraction of 0.67 ± 0.11. Therefore,
+   As a further test, we compute the CO2 − CO colour, which uses          in CO2 − L vs. SO2 − L space, the planets are clustered by obliquity
+only NRS2 data and is primarily sensitive to metallicity, as CO2          more often than expected by chance. This suggests that these colour
+increases more rapidly with metallicity than CO (Figure 2). We find       indices contain discriminating information related to obliquity.
+Δ(CO2 −CO) = 0.45±0.19 Δ(𝑅P )/𝐻 (2.4𝜎) between the misaligned                Applying the same bootstrap k-means procedure to the full trans-
+and aligned planets, consistent with the trends seen in the other         mission spectra yielded a mean ARI of −0.07 ± 0.10 and a mean
+colour indices and supporting higher metallicities in the misaligned      match fraction of 0.64 ± 0.07. These values are consistent with those
+population.                                                               from the corresponding null distribution (ARI = 0.03 ± 0.31, match
+   Figure D1 also shows our population conclusions are indepen-           fraction = 0.67 ± 0.13). Therefore, when the full spectral shapes are
+dent to differences in reduction pipeline (Tiberius vs Eureka!).          considered, there is no statistically significant separation of planets
+Thus, detector depth offsets and reduction choices do not impact our      by obliquity.
+population-level conclusions.                                                The differing outcomes of the colour-colour and full-spectrum
+                                                                          clustering analyses highlight that these approaches probe comple-
+                                                                          mentary aspects of the data. The colour indices isolate specific
+5 K-MEANS CLUSTERING OF THE SPECTRA                                       molecular absorption features relative to water and are therefore
+                                                                          sensitive to targeted chemical differences, whereas k-means applied
+To explore whether the planets preferentially cluster according to        to the full spectra tests for global similarity in spectral shape. As
+their obliquities, we performed a k-means clustering analysis. We did     such, the absence of clustering in the full spectra does not contradict
+this for both the CO2 − L vs. SO2 − L colour-colour indices, chosen       the colour-based results, but instead indicates that obliquity-related
+due to this colour space showing the maximum Euclidean separation         differences manifest as modest shifts in specific bands rather than as
+between aligned/misaligned planets (Figure 3), and the full transmis-     wholesale spectral restructuring.
+sion spectra where each spectrum is treated as a vector of Δ(𝑅P )/𝐻
+values across the 𝑅 = 400 wavelength grid. The k-means algorithm
+partitions the planets into clusters by minimising the within-cluster
+variance. To account for observational uncertainties, we applied a        5.2 Unconstrained number of clusters
+bootstrap approach by resampling each planet’s spectrum (or colour)       While the above test was designed to assess whether the known
+1000 times according to its measurement errors, after which k-means       obliquity classification is recovered when the number of clusters and
+clustering was performed.                                                 their relative sizes are fixed, we also performed a less informed test in
+                                                                          which the number of clusters was allowed to vary. For each bootstrap
+                                                                          realisation, we considered 𝑘 = 2–5 clusters and selected the value of
+5.1 Two clusters in a 4 vs 3 planet split
+                                                                          𝑘 that maximised the silhouette score, 𝑠 (Rousseeuw 1987), defined
+Given the small sample size (seven planets) and the a priori division     as
+into four misaligned and three aligned systems, we first fixed the
+number of clusters to 𝑘 = 2 and explicitly required the clustering to           𝑏−𝑎
+produce a 4 vs. 3 split in each bootstrap realisation. Clusterings that   𝑠=             ,                                                     (1)
+                                                                               max(𝑎, 𝑏)
+resulted in alternative partitions (e.g. 5 vs. 2) were discarded. This
+ensured that the clustering analysis directly tested whether the data     where 𝑎 is the mean intra-cluster Euclidean distance and 𝑏 is the mean
+preferentially recovered the known population sizes expected under        Euclidean distance to the nearest neighbouring cluster. A value of
+an obliquity-based separation. Thus, this analysis did not test whether   𝑠 = 1 indicates well-separated clusters, 𝑠 = 0 indicates overlapping
+the data favoured two clusters over one, but rather whether the result-   clusters, and negative values indicate that objects may be assigned
+ing groupings aligned with the known obliquity classification, given      to an inappropriate cluster. We varied the number of clusters from
+an enforced two-cluster, 4 vs. 3 partition.                               2–5, since by definition silhouette scores need more than one cluster,
+   For each realisation, we quantified the agreement between the          while the metric becomes uninformative as the number of clusters
+resulting clusters and the known aligned/misaligned classification        approaches the total sample size (𝑁 = 7).
+using both the Adjusted Rand Index (ARI) and the match fraction.             In CO2 −L versus SO2 −L space, two clusters were selected in 79%
+The ARI quantifies the similarity between the k-means cluster as-         of bootstrap realisations and yielded the highest mean silhouette score
+signments and the known aligned/misaligned labels by comparing            (𝑠 = 0.435±0.066), compared with 0.342±0.076, 0.321±0.093, and
+all pairs of planets and evaluating whether each pair is consistently     0.245 ± 0.079 for three, four, and five clusters, respectively. Thus,
+grouped together or separately. Crucially, the ARI corrects for the       the colour-colour space contains evidence for a two-cluster struc-
+level of agreement expected by chance for a random 4 vs. 3 partition      ture. However, the resulting clusters did not robustly correspond to
+of seven objects, such that ARI ∼ 0 indicates clustering no better than   the obliquity classification. Instead, the most common two-cluster
+random, while ARI = 1 corresponds to perfect recovery of the true         partition, occurring in 424/1000 realisations, placed WASP-15b and
+grouping. With only seven planets, this statistic is noisy but provides   WASP-17b in one group and the remaining five planets in the other.
+a conservative test of object-by-object separability. The match frac-     Although this partition contains two misaligned planets, it does not
+tion instead measures the fraction of planets assigned to the correct     reproduce the full 4 versus 3 obliquity division, which is consis-
+obliquity group, allowing for a global label swap between clusters,       tent with the overlap between the populations in colour-colour space
+and is therefore more intuitive but less conservative than the ARI.       (Figure 3).
+   Focusing on the CO2 − L versus SO2 − L colour–colour indices,             Applying the same procedure to the full transmission spectra
+we find a mean ARI of 0.31 ± 0.18 and a mean match fraction               yielded weaker clustering, with two clusters selected in 70% of re-
+of 0.82 ± 0.07. We compared the clustering performance to a null          alisations and a mean silhouette score of only 𝑠 = 0.114 ± 0.022
+
+                                                                                                                         MNRAS 000, 1–16 (2026)
+10      J. Kirk et al.
+for two clusters. The most common two-cluster solution separated
+                                                                                                     mean misaligned    mean aligned
+WASP-15b from the other six planets (455/1000 realisations).                                         W15b               T4b
+   These results are consistent with the substantial intra-population                                H30b               N2b
+diversity in the colours: although the misaligned planets tend towards
+                                                                                              1.0    W94b               K7b
+                                                                                                     W17b
+
+
+
+
+                                                                           CO - L [ (RP)/H]
+larger CO2 −L versus SO2 −L, the populations overlap sufficiently that
+their obliquity classification is not recovered as a natural clustering                       0.5
+solution.
+
+                                                                                              0.0
+                                                                                                                                   C/O = 0.2        Z = 0.1X solar
+6 DISCUSSION                                                                                                                       C/O = 0.55       Z = 1X solar
+                                                                                              0.5                                  C/O = 0.8        Z = 10X solar
+6.1 Composition trends in the BOWIE-ALIGN sample                                                                                                    Z = 30X solar
+
+As we showed in Section 4, the misaligned planets on average have                                    1.0   0.5 0.0 0.5 1.0 1.5                      2.0       2.5
+larger CO2 − L and SO2 − L colour indices, with weak evidence
+                                                                                                                  CO2 - L [ (RP)/H]
+for an enhancement in CO − L colour. We also demonstrated that
+these colour differences are robust to variations in system parameters,                       1.25    mean misaligned   mean aligned
+                                                                                                      W15b              T4b
+clouds, limb asymmetries, and data reduction choices (Section 4.1).                           1.00    H30b              N2b
+                                                                                                      W94b              K7b
+   We plot cloud-free chemical equilibrium forward models in Fig-                             0.75    W17b
+
+
+
+
+                                                                           CO - L [ (RP)/H]
+ure 2 to interpret what this means for the relative compositions of
+aligned vs misaligned planets. These forward models were generated                            0.50
+using PLATON (Zhang et al. 2019, 2020) for a planet with parame-                              0.25
+ters equal to the mean of the BOWIE-ALIGN sample (𝑅P = 1.6 𝑅J ,
+𝑀 𝑃 = 0.7 MJ , 𝑇eq = 1749 K, 𝑅★ = 1.6 R⊙ ). These models show
+                                                                                              0.00
+that the amplitude of the CO2 absorption feature is a sensitive tracer                        0.25                                     C/O = 0.2          0.1X solar
+                                                                                                                                       C/O = 0.55         1X solar
+of metallicity, while the SO2 abundance also responds strongly to                             0.50                                     C/O = 0.8          10X solar
+changes in metallicity (Figure 2), despite SO2 absorption not being                                                                                       30X solar
+prominent in these chemical equilibrium models. The observable                                0.75
+                                                                                                     1.0    0.5 0.0 0.5 1.0 1.5                     2.0        2.5
+presence of SO2 in such atmospheres is instead driven by photo-                                                    CO2 - L [ (RP)/H]
+chemistry, with independent photochemical models showing that the
+abundance of SO2 is a sensitive probe of metallicity (Tsai et al. 2023).
+The CO band is additionally sensitive to C/O across this parameter          Figure 8. Mapping the CO2 − L versus CO − L colour-colour space with
+space, driven by changes in the contributions of both CO and H2 O           chemical-equilibrium forward models. Top panel: BOWIE-ALIGN planets
+(Figure 2).                                                                 are shown as open circles, with mean values indicated by squares. Black lines
+   To further investigate the likely atmospheric compositions of our        show model predictions spanning metallicity (line styles) and C/O (symbols).
+planets, we next map the CO2 − L vs. CO − L colour-colour space             The grey shaded regions indicate the spread arising from differences in plan-
+with colours calculated using chemical equilibrium forward models.          etary scale heights. Increasing metallicity primarily enhances CO2 − L, while
+Unlike the models in Figure 2, we now generate a set of forward             CO − L is more sensitive to C/O. The mean colours of the misaligned planets
+                                                                            are consistent with higher metallicity and possibly higher C/O relative to
+models for each planet in the BOWIE-ALIGN sample, adopting the
+                                                                            the aligned population. Bottom panel: same as the top panel, but with the
+parameter values in Table B1. We generate these over a grid of
+                                                                            averaged representation (grey shaded regions) replaced by individual planet
+C/O (0.2, 0.55, 0.8) and metallicity (0.1, 1, 10, 30× solar). The           model tracks (coloured lines).
+results of this are shown in Figure 8. Since we generate a forward
+model for each planet, Figure 8 also demonstrates that differences
+in scale height across the sample cannot account for the observed           signal is small and, unlike Δ(CO2 − L), is not statistically significant
+separation in colour-colour space. This supports the interpretation         and does not remain robust under the tests described in Section 4.1,
+that the colour differences primarily reflect underlying compositional      providing only tentative evidence for a C/O difference. Finally, the
+variations rather than differences in bulk planetary properties.            misaligned planets span a greater range of CO2 − L and CO − L space
+   At a population level, Figure 8 demonstrates that the colours of         indicating more diverse compositions than the aligned planets which
+all targets are consistent with super-solar metallicities and sub-solar     are more closely clustered in this colour-colour space (Figure 8).
+to solar C/O. These models confirm that increasing metallicity leads           We emphasise that these conclusions are based on small samples
+primarily to an increase in CO2 −L colour, and secondarily an increase      (three aligned and four misaligned planets) and therefore motivate the
+in CO − L. Increasing C/O leads primarily to an increase in CO − L          need for an expanded sample. Nevertheless, we discuss the implica-
+colour and secondarily to an increase in CO2 − L colour.                    tions of these observed colour, and likely compositional, differences
+   The larger mean colour indices observed for the misaligned plan-         for planet formation and migration in Section 6.3.
+ets (Δ(CO2 − L) = 0.59 ± 0.16 Δ(𝑅P )/𝐻 and Δ(CO − L) = 0.14 ±
+0.13 Δ(𝑅P )/𝐻) suggest that the misaligned planets are, on average,
+more metal-rich, with possibly higher C/O ratios. A metallicity dif-
+                                                                            6.2 Comparison with retrieval analyses
+ference is further supported by Δ(SO2 − L) = 0.34 ± 0.13 Δ(𝑅P )/𝐻,
+with SO2 a known tracer of metallicity (e.g., Tsai et al. 2023). We         The compositional inferences drawn from our colour analysis are not
+do not interpret this directly with our chemical equilibrium forward        always fully consistent with those obtained from detailed retrieval
+models, however, as the observable abundance of SO2 is strongly             studies of individual planets nor from our new retrieval analysis
+influenced by disequilibrium processes. However, the Δ(CO − L)              (Ahrer et al. 2026). For example, retrieval analyses of the aligned
+
+MNRAS 000, 1–16 (2026)
+                                                                    BOWIE-ALIGN Population Colour-Colour Analysis                                 11
+TrES-4b (Meech et al. 2025) and misaligned HAT-P-30b (Claring-              the relatively higher O/H in the misaligned planets, then the tentative
+bold et al. 2026) favour sub-solar metallicities, although both are         evidence for misaligned planets also having higher C/O could be due
+consistent with solar values within uncertainties, with HAT-P-30b           to the accretion of more carbon-rich volatiles that have frozen out in
+also exhibiting a particularly low retrieved C/O ratio. In contrast,        the outer disc where these misaligned planets form.
+the chemical-equilibrium forward models shown in Figure 8 sug-                 A further consideration for these planets’ formation histories is
+gest super-solar metallicities for both planets, while still favouring      the role of sulphur. Recent theoretical work has begun to explore
+sub-solar C/O for TrES-4b and especially low C/O for HAT-P-30b.             how sulphur chemistry may encode information about formation
+    These differences likely arise in part from the distinct modelling      location and migration history. For example, Sommerville-Thomas
+approaches. Our colour interpretation relies on simple equilibrium          et al. (2026) suggest that volatile sulphur enrichment can arise if
+forward models designed to capture first-order trends, whereas re-          planets form exterior to the H2 S ice line, while Guzmán Franco et al.
+trieval analyses employ significantly more flexible parameterisations       (2026) show that inward migration into regions where FeS sublimates
+that can explore a wider range of atmospheric states. Moreover, we          may also enhance atmospheric sulphur abundances.
+have found that retrievals based on NIRSpec/G395H alone can suffer             The SO2 spectral indices of WASP-17b (0.50 ± 0.08 Δ(𝑅P )/𝐻),
+from degeneracies between temperature, metallicity, and clouds, in          WASP-15b (0.41 ± 0.20 Δ(𝑅P )/𝐻), HAT-P-30b (0.26 ±
+some cases permitting solutions with unphysically high metallici-           0.22 Δ(𝑅P )/𝐻), and KELT-7b (0.66 ± 0.17 Δ(𝑅P )/𝐻) are all
+ties or low temperatures (e.g, Ahrer et al. 2025b; Kirk et al. 2025;        suggestive of the presence of SO2 . This is consistent with the
+Claringbold et al. 2026; Fairman et al. 2026).                              weak evidence for SO2 inferred from retrieval analyses of these
+    For the above reasons, the analysis presented here focusses on rel-     planets (Kirk et al. 2025; Claringbold et al. 2026, Lewis et al. in
+ative colour differences between the aligned and misaligned planets,        prep.), although SO2 was not explicitly included in our retrievals
+which enable the identification of population-level trends that are         for the hotter KELT-7b (Ahrer et al. 2025b). Furthermore, there is
+independent of the model degeneracies affecting absolute metallicity        evidence for sulphur in the form of H2 S reported for WASP-94Ab
+and C/O estimates. Interpreted in this differential sense, the colour       (Ahrer et al. 2025a). In this context, the presence of sulphur species,
+analysis suggests that misaligned planets exhibit stronger CO2 ab-          particularly among the misaligned systems, raises the possibility that
+sorption relative to H2 O on average. This is consistent with an en-        their sulphur content retains signatures of similar formation and/or
+hancement in metallicity in the misaligned planets relative to the          migration processes. However, a larger and more homogeneous
+aligned planets. We further find that the colours of the population of      sample is required to determine whether any apparent connection
+planets as a whole, regardless of obliquity, are suggestive of enhanced     between sulphur chemistry and orbital misalignment is statistically
+metallicities and sub-solar C/O.                                            significant or coincidental.
+    In our new ensemble retrieval analysis presented in Ahrer et al.           Taken together, our results highlight the potential of combining the
+(2026), we find that CO2 is most robustly detected in WASP-15b,             obliquities of hot Jupiters around hot stars with atmospheric mea-
+WASP-17b, and WASP-94Ab, which is consistent with these objects             surements to probe planet formation pathways. Future studies with
+having the largest CO2 −L colour. Furthermore, at a population level,       larger samples and broader wavelength coverage will be essential for
+the retrievals similarly find the BOWIE-ALIGN planets to be metal           testing whether these trends persist and for refining their physical
+enhanced with sub-solar C/O. However, unlike this colour analysis,          interpretation. Of particular value will be observations of additional
+the retrievals do not find a robust difference between the aligned          aligned hot Jupiters orbiting early-type stars.
+and misaligned populations’ metallicities and C/O ratios. Instead,             In the current BOWIE-ALIGN sample, the aligned planets occupy
+the relative differences are sensitive to the choice of reduction and       a similar region of colour-colour space and were selected using the
+parameterisation of the retrieval. As we have previously discussed,         empirically motivated division between aligned and misaligned sys-
+it is challenging to measure precise and robust metallicities and C/O       tems near 𝑇eff ∼ 6100 K. However, recent work suggests that stellar
+using NIRSpec/G395H data alone. Thus, wider wavelength coverage             binarity may bias this empirical transition to lower effective temper-
+of the BOWIE-ALIGN sample is ultimately needed to determine                 atures than the true Kraft break for single stars, which likely occurs
+if the colour difference we see here translates into a measurable           closer to 𝑇eff ∼ 6500 K (Beyer & White 2024; Wang et al. 2026).
+metallicity and C/O difference.                                             While this implies that the canonical Kraft break lies at a somewhat
+                                                                            higher temperature than adopted in our initial selection, the aligned
+                                                                            systems in our sample remain clustered in colour-colour space, and
+6.3 Implications for formation pathways                                     only one target (TrES-4b; 6295 ± 65 K) lies below the revised break.
+Our colour-colour analysis suggests that at the population level, all       Expanding the sample to include aligned hot Jupiters orbiting hot-
+planets, regardless of obliquity, are consistent with super-solar metal-    ter, confirmed single stars will therefore provide an important test
+licities and sub-solar to solar C/O ratios (Figure 8). This is consistent   of whether the compositional trends identified here are intrinsic to
+with scenarios in which a non-negligible fraction of volatiles are ob-      migration pathway, rather than shaped by residual selection effects
+tained through solid accretion, which would push both populations           tied to stellar properties.
+towards higher metallicities and sub-solar C/O (e.g., Madhusudhan
+et al. 2014; Espinoza et al. 2017; Penzlin et al. 2024). Similarly, these
+                                                                            6.4 Extension to other systems
+colour trends are inconsistent with the composition being dominated
+by gas accretion, which generally produces low metallicities and            In this section we extend our colour analysis to planets in the literature
+super-solar C/O.                                                            to hypothesise their migration history based on whether their colours
+   Furthermore, the relative colours suggest that the misaligned plan-      more closely match the aligned or misaligned BOWIE-ALIGN plan-
+ets have, on average, higher and more diverse metallicities, and pos-       ets. Specifically, we add the colours of the eight planets published by
+sibly higher C/O although the evidence for the latter is weak. This         Fu et al. (2025a) to our CO2 − L vs CO − L plot in Figure 9. Of these
+could be a reflection of them forming in more diverse environments          eight planets, three are aligned according to the BOWIE-ALIGN def-
+further out in the disc where there is a larger reservoir of solid ma-      inition (|𝜆| < 30◦ , Kirk et al. 2024), four are misaligned (|𝜆| > 45◦ )
+terial for them to accrete. If the accretion of solids is responsible for   and one has no measured obliquity (the 17 Myr planet HIP 67522b).
+
+                                                                                                                           MNRAS 000, 1–16 (2026)
+12       J. Kirk et al.
+These planets orbit a wider array of spectral types (F–M) than the
+BOWIE-ALIGN sample, which is limited to F type stars.                                         2.0
+   Figure 9 shows that the CO2 − L and CO − L colours of WASP-                                          WASP-121b
+39b and HD 189733b are more similar to the misaligned BOWIE-                                  1.5 | | = 87.1 ± 0.3                     HIP 67522b
+                                                                                                                                            | |=?
+
+
+
+
+                                                                             CO-L [ (RP)/H]
+ALIGN planets than the aligned planets. This is despite the fact that
+both these planets are on aligned orbits (Winn et al. 2006; Mancini                           1.0                      HD 189733b
+et al. 2018; Cristo et al. 2024). One possible interpretation is that                                                | | = 1.0 ± 0.2      WASP-39b
+these planets experienced high-eccentricity migration followed by                             0.5 GJ 3470b
+                                                                                                  | | = 101.0 ± 29.0
+                                                                                                                                          | | = 0.0 ± 11.0
+tidal realignment. This is possible owing to their cooler host stars                                                                             WASP-107b
+(WASP-39: G type, HD 189733: K type) making tidal realignment                                 0.0                                        | | = 158.0 ± 19.0
+more efficient (e.g., Winn et al. 2010; Albrecht et al. 2012). In the case
+                                                                                              0.5               HD 209458b                   WASP-127b
+of HD 189733, the presence of a wide stellar companion (Bakos et al.                                            | | = 1.6 ± 0.1              | | = 150.6 ± 8.7
+2006) could, in principle, have driven high-eccentricity migration,
+although no such companion is known for WASP-39 (e.g., Ngo et al.                                        0             1          2      3           4           5
+2016).                                                                                                                     CO2-L [ (RP)/H]
+   Such an interpretation would be broadly consistent with
+population-level studies suggesting that high-eccentricity migration
+                                                                              Figure 9. Comparison between planets with measured CO2 − L and
+plays a significant role in hot Jupiter formation (Nelson et al. 2017;
+                                                                              CO − L from the literature (black/grey) and the BOWIE-ALIGN sample (or-
+Rice et al. 2022; Schmidt & Schlaufman 2026), although alternative
+                                                                              ange/blue). Literature planets are labelled with their obliquities. HD 189733b
+pathways, including co-planar high-eccentricity migration, remain             and WASP-39b lie closer to the misaligned population, while HD 209458b
+viable (Petrovich 2015; Zink & Howard 2023). A further considera-             lies within the aligned cluster, despite all three being on aligned orbits. Com-
+tion is the lower, Saturn-like mass of WASP-39b (0.281 MJ , Mancini           parison to the BOWIE-ALIGN colours suggests that HD 189733b and WASP-
+et al. 2018), which could introduce metallicity variations via a mass-        39b underwent tidal realignment following high-eccentricity migration, while
+metallicity relation and thereby influence its colour independently of        HD 209458b is consistent with disc migration preserving alignment. Grey
+migration history.                                                            points lie outside the regime where this comparison is valid. Literature colours
+   In contrast, the aligned hot Jupiter HD 209458b lies within the            are from Fu et al. (2025a) while obliquities are from TEPCAT (Southworth
+cluster of aligned BOWIE-ALIGN planets in colour space. Its spec-             2011).
+tral colours are therefore more consistent with disc migration and
+primordial alignment. The lack of evidence for a stellar companion
+to HD 209458 (e.g., Bergfors et al. 2013) further supports a quiescent        colour differences are robust to differences in system parameters,
+dynamical history.                                                            clouds, limb asymmetries, detector offsets and reduction pipeline.
+   For the remaining planets in the Fu et al. (2025a) sample, direct          This implies stronger CO2 and SO2 absorption relative to water in
+comparison is more complicated due to differences in temperature              the misaligned planets, consistent with higher atmospheric metallic-
+and mass regimes. GJ 3470b and WASP-107b are sufficiently cool                ities. The broader spread in CO2 − L among the misaligned planets
+that CH4 adds appreciable opacity to their near-IR spectra (Beatty            may further indicate a greater diversity in metallicity, potentially re-
+et al. 2024; Sing et al. 2024; Welbanks et al. 2024) which will               flecting formation across a wider range of environments within the
+fundamentally change their colours relative to the BOWIE-ALIGN                larger solid reservoir of the outer disc. However, the two popula-
+calibration. WASP-121b, on the other hand, is hot enough for water            tions are only weakly separated in CO − L colour, providing at most
+dissociation to play a significant role (Gapp et al. 2025; Evans-Soma         tentative evidence for higher C/O in the misaligned systems. If con-
+et al. 2025), which will again change this planet’s colour. Finally,          firmed with a larger sample, this could be consistent with a formation
+the lower mass of WASP-127b (0.18 MJ , Lam et al. 2017) means its             scenario in which aligned planets preferentially accrete oxygen-rich
+colour may be impacted by a mass-metallicity relation. Nevertheless,          solids from the inner disc, leading to lower C/O.
+the large obliquities of each of these objects are highly suggestive that        At the population level, the colours of all BOWIE-ALIGN planets
+they migrated via high-eccentricity migration. For example, WASP-             are consistent with super-solar metallicities and sub-solar to solar
+107b has been shown to have a small eccentricity ∼ 0.05 which                 C/O ratios, supporting formation pathways that involve substantial
+has been interpreted as evidence for it undergoing the final stages           solid accretion regardless of migration history. Our companion re-
+of high-eccentricity migration, possibly initiated by its outer, more         trieval study (Ahrer et al. 2026) similarly finds the population to be
+massive companion which could also account for its misaligned orbit           consistent with super-solar metallicities and sub-solar C/O, but does
+(e.g., Piaulet et al. 2021; Bourrier et al. 2023; Wu et al. 2026).            not reveal robust differences between aligned and misaligned planets.
+                                                                              This highlights the need for broader wavelength coverage to confirm
+                                                                              whether the observed colour differences translate into corresponding
+                                                                              differences in atmospheric composition.
+7 CONCLUSIONS
+                                                                                 K-means clustering in CO2 − L versus SO2 − L space reveals
+In this work, we investigated whether the transmission spectra of the         stronger structure than in the full transmission spectra. When con-
+BOWIE-ALIGN planets show systematic differences as a function of              strained to two clusters containing four and three planets, respec-
+orbital obliquity. We focus on broad-band colour-colour analyses and          tively, the clustering agrees with the aligned/misaligned classifica-
+chemical-equilibrium forward models, providing a complementary                tion more often than expected by chance, with a positive Adjusted
+empirical approach to our new, uniform retrieval analysis presented           Rand Index and a mean match fraction exceeding random expecta-
+by Ahrer et al. (2026).                                                       tion. However, when the number and sizes of clusters are allowed to
+   We find that the misaligned and aligned populations are offset in          vary, the preferred clustering does not naturally recover the obliquity
+two-dimensional colour-colour space, primarily driven by the mis-             division, reflecting substantial intra-population diversity.
+aligned planets exhibiting larger CO2 − L and SO2 − L colours. These             We also compare the colours of planets in the literature with JWST
+
+MNRAS 000, 1–16 (2026)
+                                                                  BOWIE-ALIGN Population Colour-Colour Analysis                                     13
+near-IR spectra to those of the BOWIE-ALIGN sample. WASP-39b,             Ahrer E.-M., et al., 2025a, MNRAS, 540, 2535
+HD 189733b, and HD 209458b are all on aligned orbits, but their po-       Ahrer E.-M., et al., 2025b, MNRAS, 543, 2442
+sitions in colour-colour space differ in their similarity to the BOWIE-   Ahrer E.-M., Kirk J., Alderson L., BOWIE-ALIGN A., 2026, MNRAS
+ALIGN populations. WASP-39b and HD 189733b are more consis-               Albrecht S., et al., 2012, ApJ, 757, 18
+tent with the misaligned population, which could be interpreted as the    Albrecht S. H., Dawson R. I., Winn J. N., 2022, PASP, 134, 082001
+                                                                          Alderson L., et al., 2022, MNRAS, 512, 4185
+end states of high-eccentricity migration followed by tidal realign-
+                                                                          Alderson L., et al., 2025, AJ, 169, 142
+ment. In contrast, HD 209458b is more consistent with the aligned         Asplund M., Amarsi A. M., Grevesse N., 2021, A&A, 653, A141
+population, which may reflect primordial alignment arising from           Bakos G. Á., Pál A., Latham D. W., Noyes R. W., Stefanik R. P., 2006, ApJ,
+migration through the protoplanetary disc.                                    641, L57
+   Although these conclusions are tentative given the small sample        Beatty T. G., et al., 2024, ApJ, 970, L10
+(three aligned and four misaligned planets), the consistency between      Bell T. J., et al., 2022, JOSS, 7, 4503
+colour analysis, forward-model interpretation, and constrained clus-      Bergfors C., et al., 2013, MNRAS, 428, 182
+tering suggests that obliquity may be related to atmospheric compo-       Beyer A. C., White R. J., 2024, ApJ, 973, 28
+sition at the population level. However, the lack of a natural recovery   Bonomo A. S., et al., 2017, A&A, 602, A107
+of the aligned/misaligned division in the unconstrained clustering        Booth R. A., Clarke C. J., Madhusudhan N., Ilee J. D., 2017, MNRAS, 469,
+                                                                              3994
+analysis highlights the substantial diversity within these populations.
+                                                                          Bourrier V., et al., 2023, A&A, 669, A63
+Expanding the sample of hot Jupiters with high-quality transmis-
+                                                                          Burgasser A. J., Cruz K. L., Kirkpatrick J. D., 2007, ApJ, 657, 494
+sion spectra and obliquity measurements will be essential to test         Claringbold A. B., et al., 2026, MNRAS, 546, stag143
+the robustness of these trends and to clarify the connection between      Cristo E., et al., 2024, A&A, 682, A28
+migration pathways and atmospheric composition.                           Crossfield I. J. M., Kreidberg L., 2017, AJ, 154, 261
+                                                                          Danti C., Bitsch B., Mah J., 2023, A&A, 679, L7
+                                                                          Dawson R. I., Johnson J. A., 2018, ARA&A, 56, 175
+ACKNOWLEDGEMENTS                                                          Espinoza N., Fortney J. J., Miguel Y., Thorngren D., Murray-Clay R., 2017,
+                                                                              ApJ, 838, L9
+This work is based on observations made with the NASA/ESA/CSA             Evans-Soma T. M., et al., 2025, Nature Astronomy, 9, 845
+James Webb Space Telescope. The data were obtained from the               Fabrycky D. C., Winn J. N., 2009, ApJ, 696, 1230
+Mikulski Archive for Space Telescopes at the Space Telescope Sci-         Fairman C., et al., 2026, MNRAS,
+ence Institute, which is operated by the Association of Universities      Fan X., et al., 2001, AJ, 122, 2833
+                                                                          Faure A., Wiesenfeld L., Drouin B. J., Tennyson J., 2013, J. Quant. Spectrosc.
+for Research in Astronomy, Inc., under NASA contract NAS 5-03127
+                                                                              Radiative Transfer, 116, 79
+for JWST. These observations are associated with program #3838.
+                                                                          Ford E. B., Rasio F. A., 2008, ApJ, 686, 621
+JK acknowledges financial support from Imperial College London            Foreman-Mackey D., Hogg D. W., Lang D., Goodman J., 2013, PASP, 125,
+through an Imperial College Research Fellowship grant and from the            306
+Royal Society through a University Research Fellowship. MLM is            Fortney J. J., Dawson R. I., Komacek T. D., 2021, Journal of Geophysical
+supported by individual research time under NASA contracts NAS5-              Research (Planets), 126, e06629
+26555 and NAS5-03127 to the Associated Universities for Research          Fu G., Deming D., Knutson H., Madhusudhan N., Mandell A., Fraine J.,
+in Astronomy for the operation of the Hubble Space Telescope and              2017, ApJ, 847, L22
+James Webb Space Telescope Science Operations Centers at STScI.           Fu G., et al., 2025a, arXiv e-prints, p. arXiv:2501.02081
+NJM and MZ are supported by a UKRI Future Leaders Fellowship              Fu G., et al., 2025b, ApJ, 989, L17
+and extension [grant numbers MR/T040866/1 & MR/Z000122/1].                Gao P., et al., 2020, Nature Astronomy, 4, 951
+                                                                          Gapp C., et al., 2025, AJ, 169, 341
+PJW acknowledges support from the UK Science and Technology Fa-
+                                                                          Gordon I. E., et al., 2017, J. Quant. Spectrosc. Radiative Transfer, 203, 3
+cilities Council (STFC) through consolidated grant ST/X001121/1.          Grant D., Wakeford H. R., 2024, Journal of Open Source Software, 9, 6816
+                                                                          Gupta A. F., et al., 2024, Nature, 632, 50
+                                                                          Guzmán Franco A. D., Savvidou S., Bitsch B., 2026, arXiv e-prints, p.
+DATA AVAILABILITY                                                             arXiv:2601.10285
+                                                                          High F. W., Stubbs C. W., Rest A., Stalder B., Challis P., 2009, AJ, 138, 110
+The extracted transmission spectra for all seven planets can              Horne K., 1986, PASP, 98, 609
+be found at this Zenodo link: https://doi.org/10.5281/                    Johnson H. L., Morgan W. W., 1953, ApJ, 117, 313
+zenodo.23244472. The individual planet papers contain addi-               Kanwar J., et al., 2024, A&A, 689, A231
+tional data: WASP-15b: https://doi.org/10.5281/zenodo.                    Kawai Y., Fukui A., Watanabe N., Fukazawa S., Narita N., 2025, AJ, 170,
+14779026 (Kirk et al. 2025); TrES-4b: https://doi.org/                        299
+10.5281/zenodo.15097695 (Meech et al. 2025); WASP-                        Kirk J., Owen J. E., 2026, MNRAS, 549, stag1035
+94Ab: https://doi.org/10.5281/zenodo.15430203 (Ahrer                      Kirk J., et al., 2024, RAS Techniques and Instruments, 3, 691
+                                                                          Kirk J., et al., 2025, MNRAS, 537, 3027
+et al. 2025a); KELT-7b: https://doi.org/10.5281/zenodo.
+                                                                          Kreidberg L., 2015, PASP, 127, 1161
+17092001 (Ahrer et al. 2025b); HAT-P-30b: https://doi.org/                Kreidberg L., et al., 2014, ApJ, 793, L27
+10.5281/zenodo.18682265 (Claringbold et al. 2026); NGTS-2b:               Lam K. W. F., et al., 2017, A&A, 599, A3
+https://doi.org/10.5281/zenodo.18864528 (Fairman et al.                   Law C. J., et al., 2021, ApJS, 257, 3
+2026).                                                                    Long F., et al., 2025, ApJ, 978, L30
+                                                                          Madhusudhan N., Amin M. A., Kennedy G. M., 2014, ApJ, 794, L12
+                                                                          Mancini L., et al., 2018, A&A, 613, A41
+                                                                          Mayor M., Queloz D., 1995, Nature, 378, 355
+REFERENCES
+                                                                          Meech A., et al., 2025, MNRAS, 539, 1381
+Ackerman A. S., Marley M. S., 2001, ApJ, 556, 872                         Moran S. E., et al., 2023, ApJ, 948, L11
+Ahrer E., et al., 2024, MNRAS, 530, 2749                                  Morbidelli A., et al., 2016, Icarus, 267, 368
+
+                                                                                                                            MNRAS 000, 1–16 (2026)
+14       J. Kirk et al.
+Muñoz D. J., Lai D., Liu B., 2016, MNRAS, 460, 1086                                                      16600
+                                                                                                                                            Tiberius
+Mukherjee S., et al., 2025, arXiv e-prints, p. arXiv:2505.10910                                                                             Eureka!
+                                                                                                         16400
+Nelson B. E., Ford E. B., Rasio F. A., 2017, AJ, 154, 106
+
+
+
+
+                                                                                   Transit depth [ppm]
+Ngo H., et al., 2016, ApJ, 827, 8                                                                        16200
+Nissen P. E., Chen Y. Q., Carigi L., Schuster W. J., Zhao G., 2014, A&A,
+    568, A25                                                                                             16000
+Öberg K. I., Murray-Clay R., Bergin E. A., 2011, ApJ, 743, L16
+                                                                                                         15800
+Owen J. E., 2020, MNRAS, 495, 3160
+Panić O., Min M., 2017, MNRAS, 467, 1175                                                                 15600
+Penzlin A. B. T., et al., 2024, MNRAS, 535, 171
+Petrovich C., 2015, ApJ, 805, 75                                                                         15400
+Piaulet C., et al., 2021, AJ, 161, 70
+                                                                                                         15200
+Polanski A. S., Crossfield I. J. M., Howard A. W., Isaacson H., Rice M., 2022,
+    Research Notes of the American Astronomical Society, 6, 155                                          15000
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,                                      3.0   3.5    4.0    4.5    5.0
+    Lodi L., 2018, MNRAS, 480, 2597                                                                                    Wavelength [ m]
+Powell D., Zhang X., Gao P., Parmentier V., 2018, ApJ, 860, 18
+Rasio F. A., Ford E. B., 1996, Science, 274, 954                                 Figure A1. The WASP-17b transmission spectrum extracted using Tiberius
+Raynard L., et al., 2018, MNRAS, 481, 4960                                       (light blue) and Eureka! (dark blue) at 𝑅 = 100.
+Rebull L. M., Hillenbrand L. A., Strom S. E., Duncan D. K., Patten B. M.,
+    Pavlovsky C. M., Makidon R., Adams M. T., 2000, AJ, 119, 3026
+Rice M., Wang S., Laughlin G., 2022, ApJ, 926, L17                               previously using our homogeneous approach with both Tiberius
+Rousseeuw P. J., 1987, Journal of Computational and Applied Mathematics,         and Eureka!. Thus, in this work, we perform a new extraction of the
+    20, 53                                                                       WASP-17b data from GTO 1353 (PI: Lewis). Figure A1 shows our
+Schmidt S. P., Schlaufman K. C., 2026, arXiv e-prints, p. arXiv:2601.14367       newly extracted transmission spectrum for WASP-17b resulting from
+Schoonenberg D., Ormel C. W., 2017, A&A, 602, A21
+                                                                                 both our Tiberius and Eureka! reductions, which are explained in
+Sing D. K., et al., 2016, Nature, 529, 59
+Sing D. K., et al., 2024, Nature, 630, 831
+                                                                                 more detail below.
+Sommerville-Thomas A., Kama M., Shottle O., Ran J., 2026, arXiv e-prints,
+    p. arXiv:2601.10508
+Southworth J., 2011, MNRAS, 417, 2166                                            A1 Tiberius reduction
+Southworth J., et al., 2012, MNRAS, 426, 1338
+                                                                                 For consistency with the other BOWIE-ALIGN studies, we adopt an
+Stassun K. G., Collins K. A., Gaudi B. S., 2017, AJ, 153, 136
+Stevenson K. B., 2016, ApJ, 817, L16
+                                                                                 identical Tiberius extraction and fitting procedure as described in
+Sun Q., 2025, arXiv e-prints, p. arXiv:2512.04420                                detail in Kirk et al. (2025) and which has been used in all subse-
+Tabone B., et al., 2023, Nature Astronomy, 7, 805                                quent BOWIE-ALIGN papers. This includes using the same jwst
+Tashkun S. A., Perevalov V. I., 2011, J. Quant. Spectrosc. Radiative Transfer,   and Tiberius pipeline versions and JWST calibration files. To fit
+    112, 1403                                                                    the light curves, we adopt our standard approach of using a linear
+Teske J. K., Khanal S., Ramírez I., 2016, ApJ, 819, 19                           polynomial to fit systematics in the data and the Levenberg-Marquadt
+Teske J., et al., 2025, AJ, 169, 249                                             algorithm to determine the best-fitting model parameters. Our fixed
+Tsai S.-M., et al., 2023, Nature, 617, 483                                       and fitted parameters for WASP-17b are presented in Table A1.
+Underwood D. S., Tennyson J., Yurchenko S. N., Huang X., Schwenke D. W.,
+    Lee T. J., Clausen S., Fateev A., 2016, MNRAS, 459, 3890
+Wallack N. L., et al., 2024, arXiv e-prints, p. arXiv:2404.01264
+                                                                                 A2 Eureka! reduction
+Wang X.-Y., Wang S., Ong J. M. J., 2026, ApJ, 996, L7
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,             We performed a Eureka! (Bell et al. 2022) reduction with a setup
+    Leininger T., 2019, ApJ, 887, L20                                            similar to the ones used previously with the BOWIE-ALIGN. How-
+Welbanks L., et al., 2024, Nature, 630, 836                                      ever, in contrast to Tiberius, we opted not to use completely identi-
+Williams J., Krijt S., Bitsch B., Houge A., Bergner J., 2025, MNRAS, 544,
+                                                                                 cal extraction parameters but instead allowed for small changes that
+    3562
+                                                                                 improved the precision of the light curves (e.g., a larger area back-
+Winn J. N., et al., 2006, ApJ, 653, L69
+Winn J. N., Fabrycky D., Albrecht S., Johnson J. A., 2010, ApJ, 718, L145        ground subtraction for HAT-P-30b) or adapted the outlier rejection
+Wu Y., Murray N., 2003, ApJ, 589, 605                                            to provide better masking.
+Wu Y., et al., 2026, ApJ, 996, L28                                                  For our WASP-17b Eureka! reduction, we started with
+Zhang M., Chachan Y., Kempton E. M. R., Knutson H. A., 2019, PASP, 131,          uncal.fits files and ran Stage 1&2 within Eureka! which are
+    034501                                                                       wrappers for the jwst pipeline. The only customisation we applied
+Zhang M., Chachan Y., Kempton E. M. R., Knutson H. A., Chang W. H.,              was the group-level column-by-column background subtraction (us-
+    2020, ApJ, 899, 27                                                           ing the weighted average, after masking outliers > 5× median), and
+Zhang K., et al., 2025, ApJ, 989, 1                                              increasing the jump step detection threshold from the default of 4𝜎
+Zink J. K., Howard A. W., 2023, ApJ, 956, L29
+                                                                                 to 10𝜎.
+                                                                                    In Stage 3, we used optimal extraction (Horne 1986) to extract the
+                                                                                 stellar spectra, using an aperture half width of 4 pixels. Prior to that
+                                                                                 we also conducted another round of column-by-column background
+APPENDIX A: EXTRACTING WASP-17b’S
+                                                                                 subtraction using the area that is 8 pixels from the trace centre, and
+TRANSMISSION SPECTRUM
+                                                                                 after masking 7𝜎 outliers in both the spatial and time axes.
+Of the seven BOWIE-ALIGN targets observed with NIR-                                 When generating the light curves at the 𝑅 = 100 and 𝑅 = 400
+Spec/G395H, WASP-17b is the only one not to have been extracted                  binning schemes in Stage 4 we performed a further outlier rejection
+
+MNRAS 000, 1–16 (2026)
+                                                                       BOWIE-ALIGN Population Colour-Colour Analysis                                         15
+
+Table A1. The adopted/fixed parameters and our resulting fit parameters                0.9
+from our study of WASP-17b. The stellar parameters [Fe/H], 𝑇eff , log 𝑔★ are
+from Bonomo et al. (2017), with 𝑃 from Alderson et al. (2022) and 𝑒 from               0.8
+Southworth et al. (2012). The fit parameters are newly derived in this work.
+                                                                                       0.7
+   Fixed parameter (unit)                             Value
+   [Fe/H] (dex)                                   −0.19 ± 0.09                         0.6
+
+
+
+
+                                                                               (C/O)
+   𝑇eff (K)                                        6650 ± 80                           0.5
+   log 𝑔★ (cgs)                                   4.16 ± 0.03
+   𝑃 (days)                                 3.73548545 ± 0.00000026                    0.4
+   𝑒                                                   0                                                                W15              W17
+                                                                                       0.3                              H30              W17 (Polanski+22)
+   Tiberius fit parameter (unit)                      Value                                                             H30 (Sun 25)     K7
+                                                                                                                        W94              N2
+   𝑅P /𝑅★                                    0.125224 ± 0.000051                       0.2                              W94 (Sun 25)     T4
+   𝑖 (◦ )                                        87.32 ± 0.06
+                                                                                                                        W94 (Ahrer+25)
+                                                7.132 ± 0.017                                0.3   0.2   0.1   0.0     0.1      0.2      0.3     0.4         0.5
+                                                                                                                     [Fe/H]
+   𝑎/𝑅★
+   𝑇0 (BJD)                               2460035.403939 ± 0.000024
+   Eureka! NRS1 fit parameter (unit)                  Value
+   𝑅P /𝑅★                                      0.125557+0.000098
+                                                       −0.000089               Figure C1. The stellar C/O for the stars in our sample. Open circles correspond
+   𝑖 (◦ )                                       87.261 ± 0.085                 to empirically-derived values using the C/O–[Fe/H] relations from Nissen
+   𝑎/𝑅★                                           7.114+0.024                  et al. (2014) (dashed black line), with the [Fe/H] values given in Table B1.
+                                                       −0.025
+                                                                               Filled symbols show measured C/O values for WASP-17b (Polanski et al.
+   𝑇0 (BJD)                               2460035.4039907 ± 0.000031
+                                                                               2022), WASP-94Ab (Ahrer et al. 2025a; Sun 2025) and HAT-P-30 (Sun
+   Eureka! NRS2 fit parameter (unit)                  Value                    2025). The shaded grey band indicates the solar C/O ratio of 0.59 ± 0.08
+   𝑅P /𝑅★                                     0.1250107+0.000090
+                                                        −0.000094
+                                                                               (Asplund et al. 2021).
+   𝑖 (◦ )                                       87.382 ± 0.094
+   𝑎/𝑅★                                           7.156+0.025
+                                                       −0.027
+   𝑇0 (BJD)                               2460035.4039045 ± 0.000033
+                                                                               Nissen et al. (2014)’s (C/O)–[Fe/H] empirical relations derived for
+                                                                               thin disc stars with planets. Furthermore, we take the mean C/O in-
+on the binned light curves, clipping points at > 5𝜎 over a running             ferred from their equations 2 and 3, which give the C/O derived from
+box-car filter using 25 integrations (0 − 1 outliers per binned light          the O I triplet at 7774 Å and the forbidden O I line at 6300 Å. Figure
+curve are masked this way).                                                    C1 shows the empirically-derived C/O for the stars in our sample,
+    We fitted the light curves in Stage 5, using batman (Kreidberg             along with the measured C/O values for WASP-94A (Ahrer et al.
+2015) for the transit model and emcee (Foreman-Mackey et al. 2013)             2025a; Sun 2025), WASP-17 (Polanski et al. 2022), and HAT-P-30
+for the MCMC parameter sampling. We fitted the NRS1 and NRS2                   (Sun 2025). These are tabulated in Table B1. For WASP-94A and
+white-light light curves separately, finding the best-fit values for the       HAT-P-30, the empirically-derived C/O agrees to within 1𝜎 and the
+system parameters (scaled stellar radius 𝑎/𝑅★, inclination 𝑖, and              measured C/O. This comparison also allows us to scale the C/O un-
+mid-transit time 𝑇0 ) which were then fixed for the spectroscopic light        certainties from the empirical relation by a factor of 2.12 to match the
+curve fitting. We show the median value of the white light curve fit of        measured C/O uncertainty of WASP-94Ab from Ahrer et al. (2025a).
+NRS1 and NRS2 with Eureka! with their 16th and 84th percentile                 For WASP-17, there is a larger discrepancy between the empirical
+uncertainties in Table A1. For each spectroscopic light curve we then          value (0.57 ± 0.09) and measured value (0.18 ± 0.04, Polanski et al.
+fitted for five parameters: the transit depth 𝑅P /𝑅★, limb-darkening           2022). We do not investigate the cause of this discrepancy and take
+parameter 𝑢 1 , two coefficients of a linear slope in time, and an error       the measured C/O value for this star from Polanski et al. (2022). Us-
+inflation parameter. We assumed a quadratic limb-darkening law and             ing the empirical value instead would increase the average C/O of the
+fix the second limb-darkening parameter 𝑢 2 to the value calculated            misaligned stars, bringing it closer to that of the aligned sample, but
+by ExoTiC-LD (Grant & Wakeford 2024) using the stellar parameters              would not qualitatively affect our conclusion that stellar abundances
+shown in Table A1.                                                             do not drive the possible differences in planetary C/O suggested by
+                                                                               the CO − L colours.
+
+APPENDIX B: THE PLANETS’ PARAMETERS
+This appendix includes the planet and stellar parameters used in this
+study, tabulated in Table B1.                                                  APPENDIX D: COLOUR-COLOUR PLOTS FOR
+                                                                               DIFFERENT REDUCTION SETUPS
+                                                                               In this Appendix, we show the CO2 − L vs CO − L colour-colour
+APPENDIX C: STELLAR C/O
+                                                                               plot for spectra extracted using Tiberius and Eureka! in Figure D1.
+Of the eight stars in the BOWIE-ALIGN sample, only three have                  This figure demonstrates that our population-level conclusion that the
+measured C/O that we are aware of (WASP-17, Polanski et al. 2022;              BOWIE-ALIGN spectra are consistent with (super)solar metallicities
+WASP-94A, Ahrer et al. 2025a; Sun 2025; and HAT-P-30, Sun 2025).               and (sub)solar C/O, which together imply solid accretion, are robust
+For the remaining stars, we use empirically-derived C/O values from            against differences in the reduction pipeline, spectral resolution and
+the relations presented in Nissen et al. (2014). Specifically, we use          whether or not detector offsets are taken into account.
+
+                                                                                                                                  MNRAS 000, 1–16 (2026)
+  16                      J. Kirk et al.
+
+  Table B1. Planetary and stellar parameters used in this work. The 𝑅P , Teq and H for WASP-15b through NGTS-2b are derived from the Tiberius analyses of
+  the NIRSpec/G395H transit light curves. Letter superscripts indicate the references for each value. These are: a) Bonomo et al. (2017), b) Kirk et al. (2025), c)
+  this work, d) Claringbold et al. (2026) , e) Ahrer et al. (2025a), f) Teske et al. (2016), g) Polanski et al. (2022), h) Meech et al. (2025), i) Stassun et al. (2017), j)
+  Ahrer et al. (2025b), k) Raynard et al. (2018), l) Fairman et al. (2026), m) Sun (2025).
+
+         Planet                     MP (MJ )               RP (RJ )         Teq (K)               H (km)                    R★ (R ⊙ )                [Fe/H]★ (dex)     Teff (K)         (C/O)★
+         WASP-15b                0.542 ± 0.054a         1.335 ± 0.065b    1642 ± 4b             782 ± 109b               1.477 ± 0.072a            −0.170 ± 0.110a   6372 ± 13a      0.51 ± 0.07c
+         HAT-P-30b               0.746 ± 0.021a         1.302 ± 0.055d    1710 ± 24d            563 ± 50d                1.215 ± 0.051a            0.059 ± 0.012m    6304 ± 88a      0.53 ± 0.06m
+         WASP-94Ab               0.456 ± 0.036a         1.669 ± 0.052e    1615 ± 20e           1428 ± 144e               1.620 ± 0.050a             0.320 ± 0.004f   6153 ± 75a      0.68 ± 0.10e
+         WASP-17b                0.512 ± 0.037a         1.916 ± 0.068c    1761 ± 21c           1827 ± 187c               1.572 ± 0.056a            0.000 ± 0.030g    6650 ± 80a      0.18 ± 0.04g
+         TrES-4b                 0.498 ± 0.033a         1.758 ± 0.078h    1826 ± 19h           1641 ± 182h               1.810 ± 0.080a             0.280 ± 0.090a   6295 ± 65a      0.69 ± 0.06c
+         KELT-7b                 1.390 ± 0.220i         1.592 ± 0.062j     2037 ± 3j             538 ± 95j               1.810 ± 0.070i             0.139 ± 0.081a    6768 ± 7i      0.63 ± 0.06c
+         NGTS-2b                 0.740 ± 0.130k         1.645 ± 0.045l    1650 ± 24l            873 ± 161l               1.702 ± 0.047k            −0.060 ± 0.090k   6478 ± 94k      0.55 ± 0.06c
+
+
+                   1.00                                                                                                               0.1× solar
+                                                                                                                         1.5          1× solar
+                   0.75     Tiberius                                                                                                  10× solar
+                                                                                                                         1.0          30× solar
+
+
+
+
+                                                                                                       CO2-L [ (RP)/H]
+                   0.50
+CO - L [ (RP)/H]
+
+
+
+
+                                                                                                                         0.5
+                   0.25
+                                                                                                                         0.0
+                   0.00                                                                                                  0.5
+                                                                          R100                                                        C/O = 0.1
+                   0.25                                                   R100 with NRS2 offset
+                                                                                                                         1.0          C/O = 0.55
+                                                                          R400                                                        C/O = 1.0
+                                                                          R400 with NRS2 offset
+                   0.50                                                   1 pixel
+                                                                          1X solar                                                    mean misaligned
+                                                                          10X solar                                      0.6          mean aligned
+                   0.75
+                          1.0    0.5    0.0       0.5        1.0    1.5       2.0        2.5
+                                              CO2 - L [ (RP)/H]                                                          0.4
+                                                                                                       CO-L [ (RP)/H]
+
+
+
+
+                   1.00                                                                                                  0.2
+
+                   0.75     Eureka!                                                                                      0.0
+
+                   0.50                                                                                                  0.2
+CO - L [ (RP)/H]
+
+
+
+
+                   0.25                                                                                                  0.4
+                                                                                                                               10 6          10 5         10 4       10 3         10 2      10 1
+                   0.00
+                                                                                                                                                     Cloudtop pressure [bar]
+                                                                                    WASP-15b
+                   0.25                                                             HAT-P-30b
+                                                                                    WASP-94Ab
+                                                                                    WASP-17b
+                   0.50                                                             TrES-4b             Figure E1. Dependence of the CO2 − L (top) and CO − L (bottom) colour in-
+                                                                                    NGTS-2b             dices on cloud-top pressure for a grid of forward models spanning metallicity
+                                                                                    KELT-7b
+                   0.75                                                                                 (coloured lines) and a wider range of C/O ratios (linestyles) than presented in
+                          1.0    0.5    0.0       0.5        1.0    1.5       2.0        2.5            Figure 6. See caption of Figure 6 for details.
+                                              CO2 - L [ (RP)/H]
+                                                                                                        indices on cloudtop pressure over a wider range of C/O ratios than
+  Figure D1. The CO2 − L versus CO − L colour-colour plot for data reduced                              presented in Section 4.1.2. Like our finding in Section 4.1.2, clouds
+  with Tiberius (top panel) and Eureka! (bottom panel). Marker symbols                                  alone cannot be the sole cause of the colour differences, unless one
+  with uncertainties indicate the different spectral resolutions and whether a                          invokes a physically-unlikely 10−5 bar grey cloud deck. The primary
+  retrieval-derived offset between NRS1 and NRS2 has been applied (Ahrer
+                                                                                                        differences when going to C/O = 1 are that the the sign of CO2 − L
+  et al. 2026). Dot-dashed and solid lines show the colours corresponding to
+                                                                                                        changes, and the amplitude of CO − L reduces.
+  1× and 10× solar metallicities for each planet, with knots marking C/O = 0.2,
+  0.55, and 0.8 (from low to high 𝑦 values). The consistency between panels                                These differences can be understood when considering the dif-
+  indicates that the inference of supersolar metallicities and (sub)solar C/O for                       ferent molecular contributions at higher values of C/O. Figure E2
+  the BOWIE-ALIGN sample is robust to differences in data reduction.                                    demonstrates that at C/O = 1, the H2 O and CO2 opacity drop sharply
+                                                                                                        and are accompanied by a rise in CH4 absorption and a HCN fea-
+                                                                                                        ture at 4 𝜇m (the contribution of HCN is not shown independently).
+  APPENDIX E: CHEMICAL EQUILIBRIUM FORWARD                                                              These high C/O models are inconsistent with the measured spectra
+  MODELS WITH WIDER RANGE OF C/O                                                                        (Figure 1) which all show H2 O slopes rising towards 3 𝜇m, together
+                                                                                                        with CO2 , characteristic of C/O < 1 (Figure 2).
+  In this appendix, we present results of simulations from our chemical
+  equilibrium forward models, both with and without clouds, over a                                      This paper has been typeset from a TEX/LATEX file prepared by the author.
+  wider range of C/O ratios.
+     Figure E1 shows the dependence of the CO2 −L and CO−L colour
+
+  MNRAS 000, 1–16 (2026)
+                                                                         BOWIE-ALIGN Population Colour-Colour Analysis                                      17
+
+                                     0.1X solar                              1X solar                                        10X solar
+                    4
+                                                  C/O = 0.1
+                                                  C/O = 0.55
+                    3                             C/O = 1.0
+           (RP)/H
+
+
+
+                    2
+
+                    1
+
+                    0
+                          3                4               5         3             4                5              3               4                5
+                              Wavelength [ m]                            Wavelength [ m]                               Wavelength [ m]
+                    4
+                              H2 O          CO            CH4
+                              CO2           SO2
+                    3
+           (RP)/H
+
+
+
+
+                    2
+
+                    1
+
+                    0
+                          3                4               5         3             4                5              3               4                5
+                              Wavelength [ m]                            Wavelength [ m]                               Wavelength [ m]
+                 10 8
+                 10 6                                     H2
+Pressure [bar]
+
+
+
+
+                                                          He
+                 10 4                                     H2 O
+                                                          CO2
+                 10 2                                     CO
+                                                          SO2
+                  100                                     CH4
+                  102
+                        12 10        8     6      4   2        0   12 10    8      6     4      2       0     12 10         8      6      4     2       0
+                                         logXi                                  logXi                                           logXi
+
+ Figure E2. Chemical equilibrium forward models generated over a wider range of C/O (= 0.1, dashed, = 0.55; solid; = 1, dotted). See caption of Figure 2 for
+ details.
+
+
+
+
+                                                                                                                                 MNRAS 000, 1–16 (2026)
+

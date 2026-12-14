@@ -1,0 +1,3077 @@
+Draft version December 1, 2026
+Typeset using LATEX twocolumn style in AASTeX7.0.1
+
+JWST-MEP: Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+Måns Holmberg ,1 Néstor Espinoza ,1 Yanbo Pan ,2 Ryan J. MacDonald ,3 Maria E. Steinrueck ,4, ∗
+Thomas Kennedy,5 Dominic Samra ,4 Luis Welbanks ,6 Rafael Brahm ,7 Eva-Maria Ahrer,8
+Duncan A. Christie ,9 Wolf Cukier,10 Carlos Gascón,1 Kevin Heng ,11, 12, 13 Nathan J. Mayne ,14
+Matthew C. Nixon ,15, ∗ Diana Powell,4 Emily Rauscher ,5 Yoav Rotman,6 and Arjun B. Savel16
+
+arXiv:2611.41912v1 [astro-ph.EP] 30 Nov 2026
+
+1 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+2 Department of Astronomy, University of Virginia, 530 McCormick Road, Charlottesville, VA 22904, USA
+3 School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+4 Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL 60637, USA
+5 Department of Astronomy, University of Michigan, 1085 S University Ave, Ann Arbor, MI 48109, USA
+6 School of Earth and Space Exploration, Arizona State University, 781 Terrace Mall, Tempe, AZ 85287, USA
+7 Facultad de Ingenierı́a y Ciencias, Universidad Adolfo Ibáñez, Avenida Diagonal Las Torres 2640, 7941169 Peñalolén, Santiago, Chile
+8 Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany
+9 Max Planck Institute for Astronomy, Königstuhl 17, D-69117 Heidelberg, Germany
+10 Department of Astronomy & Astrophysics, the University of Chicago, Chicago, IL, 60637, USA
+11 Ludwig Maximilian University, Faculty of Physics, Scheinerstr. 1, Munich D-81679, Germany
+12 Munich Center for Geoastronomy, Ludwig Maximilian University, Theresienstrasse 41, D-80333, Munich, Germany
+13 University College London, Department of Physics & Astronomy, Gower St, London, WC1E 6BT, United Kingdom
+14 Department of Physics and Astronomy, University of Exeter, Exeter EX4 4QL, UK
+15 School of Earth and Space Exploration, Arizona State University, Tempe, AZ, USA
+16 Astronomy Department, University of Maryland, College Park, 4296 Stadium Dr., College Park, MD 20742 USA
+
+ABSTRACT
+The quality of JWST observations has opened a new frontier in exoplanet atmospheric characterisation, enabling transmission spectroscopy to directly resolve the terminator and probe atmospheric
+dynamics. We present two JWST/NIRSpec transmission spectra of the hot Jupiter Kepler-12 b that
+resolve the planet’s morning and evening limbs. We identify pronounced limb asymmetries, with tem+110
+peratures at 1 mbar of 1546+65
+−63 K and 900−100 K on the evening and morning limbs, respectively,
+corresponding to a temperature contrast of 650+130
+−140 K. The morning limb is also substantially cloudier,
+while the evening limb shows no evidence for aerosols in the observable atmosphere. This temperature contrast is markedly larger than predicted by general circulation models (≲ 300–400 K) and
+exceeds previous measurements for other exoplanets (≲ 450 K). We detect H2 O (ln B = 350.9) and
+CO2 (ln B = 8.2), and find evidence for H2 S (ln B = 4.1), and infer subsolar elemental abundances.
+Despite the strong thermal and aerosol contrasts, we find no statistically significant differences in gasphase abundances between the limbs, although a higher CO2 abundance on the morning limb is weakly
+favoured. In addition to spatial structure, we detect significant visit-to-visit variability, although its
+physical origin remains more uncertain: it could arise from changes in the planetary atmosphere, such
+as cloud variability, or from potential stellar variability. We further show that properly accounting
+for inter-wavelength and inter-limb covariance is essential for limb-resolved spectroscopy, yielding substantially improved constraints on atmospheric properties. Together, these results demonstrate JWST
+transmission spectroscopy as a robust probe of thermal asymmetries and aerosol distributions in giant
+exoplanet atmospheres.
+1. INTRODUCTION
+Email: mholmberg@stsci.edu
+∗ 51 Pegasi b fellow
+
+Atmospheric circulation plays a fundamental role in
+shaping the observable properties of exoplanet atmospheres. For close-in, tidally locked planets, intense stellar irradiation drives large day–night temperature contrasts, giving rise to complex three-dimensional atmo-
+
+2
+spheric structures and dynamical processes (e.g., A. P.
+Showman et al. 2009). As a result, the planetary terminator is not expected to be homogeneous, but instead to
+reflect distinct physical and chemical conditions across
+the morning and evening limbs (e.g., J. J. Fortney et al.
+2010). With the advent of the James Webb Space Telescope (JWST), we now have the precision and stability
+required to directly probe these effects (as first demonstrated by N. Espinoza et al. 2024; M. M. Murphy et al.
+2024b), opening a new window into the dynamics and
+chemistry of exoplanet atmospheres. General circulation
+models (GCMs) and cloud microphysics models predict
+substantial differences in temperature, chemistry, and
+cloud properties across the terminator, driven by the
+interplay of atmospheric advection, microphysical processes, and radiative timescales (e.g., T. Kataria et al.
+2016; D. Powell et al. 2019; M. T. Roman et al. 2021;
+M. Zamyatina et al. 2024; M. T. Mak et al. 2025).
+Observational evidence for atmospheric asymmetries
+has steadily grown in recent years. Ground-based highresolution spectroscopy has revealed asymmetries in atmospheric winds and composition for several highly irradiated exoplanets (e.g., T. Louden & P. J. Wheatley
+2015; V. Bourrier et al. 2020; H. J. Hoeijmakers et al.
+2020; D. Ehrenreich et al. 2020; A. Y. Kesseli & I. A. G.
+Snellen 2021; S. Gandhi et al. 2022). More recently,
+limb-resolved analyses with JWST have begun to directly separate the transmission spectra of the morning and evening hemispheres. These studies have reported differences in temperature structure, cloud coverage, and molecular abundances across a range of planets (e.g., WASP-39 b, WASP-107 b, and WASP-94 A b;
+N. Espinoza et al. 2024; M. M. Murphy et al. 2024b; S.
+Mukherjee et al. 2026; G. Fu et al. 2025), demonstrating the potential of JWST to spatially resolve exoplanet
+atmospheres during transit.
+Despite these advances, robustly characterizing limb
+asymmetries remains challenging. The inferred morning and evening spectra are strongly degenerate with
+each other and with key system parameters, including
+transit timing and orbital geometry (N. Espinoza & A.
+Jordán 2015; N. Espinoza et al. 2024; M. M. Murphy
+et al. 2024a). These degeneracies induce significant covariance between the spectra of the two limbs (N. Espinoza & A. Jordán 2015). If neglected, this covariance
+can lead to loss of information and potentially biased atmospheric inferences. Addressing this challenge requires
+improved analysis techniques. In this work, we introduce a framework that explicitly accounts for inter-limb
+and inter-wavelength covariance, building on the formalism developed by N. Espinoza & A. Jordán (2015).
+
+In addition to spatial inhomogeneities, exoplanet atmospheres also exhibit temporal variability. Timedependent processes such as evolving cloud coverage,
+dynamical instabilities, and radiative feedback may produce changes in atmospheric temperature structure and
+composition (e.g., V. Parmentier et al. 2013; S. Lines
+et al. 2018; T. D. Komacek & A. P. Showman 2020).
+While variability is well established in brown dwarfs and
+directly imaged exoplanets (see the review by B. Biller
+2017), evidence for time-variable atmospheres in transiting giant exoplanets remains limited, with only tentative evidence reported to date (D. J. Armstrong et al.
+2016; B. Jackson et al. 2019; T. J. Bell et al. 2019; A.
+Pai Asnodkar et al. 2022; Q. Changeat et al. 2024). Establishing the presence and origin of such variability is
+therefore a major objective for JWST, particularly for
+multi-epoch observations that are commonly analysed
+under the assumption of a steady state atmosphere.
+In this work, we present two JWST/NIRSpec PRISM
+observations of the giant exoplanet Kepler-12 b (J. J.
+Fortney et al. 2011) obtained as part of the JWST Morning/Evening Program (MEP; JWST GO program 3969;
+PIs: N. Espinoza & D. Powell). The MEP survey targets seven hot Jupiters spanning equilibrium temperatures of approximately 1000-2000 K with broadly similar
+bulk properties, enabling comparative studies of atmospheric asymmetries across a controlled sample. As part
+of this survey, we perform the first atmospheric characterisation of Kepler-12 b using limb-resolved transmission spectroscopy. With a radius of Rp = 1.7 RJ , a mass
+of Mp = 0.43 MJ , and an equilibrium temperature of
+Teq ≈ 1500 K (AB = 0), Kepler-12 b is a highly inflated
+hot Jupiter with a large atmospheric scale height. Its optical phase curve exhibits a westward-shifted brightness
+peak indicative of asymmetric cloud coverage (L. J. Esteves et al. 2015; D. Angerhausen et al. 2015), making it
+an especially compelling target for limb-resolved studies
+with JWST. Moreover, the host star appears photometrically and chromospherically quiet (J. J. Fortney et al.
+2011; L. J. Esteves et al. 2015), minimizing the impact of
+stellar contamination and variability. The two visits presented here are separated by approximately two months,
+enabling a joint investigation of both spatial structure
+and temporal variability in the planet’s atmosphere.
+This paper is organised as follows. In Section 2, we
+describe the observations and data reduction. In Section 3, we present the atmospheric retrieval framework
+and results. In Section 4, we discuss the implications of
+our findings and summarise our conclusions.
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+2. OBSERVATIONS AND DATA REDUCTION
+
+We observed two transits of the giant exoplanet
+Kepler-12 b using JWST/NIRSpec PRISM on 22 April
+2024 and 2 July 2024, covering the near-infrared wavelength range from 0.6–5.4 µm. Each observation consists
+of 29,131 integrations with 5 groups per integration, corresponding to a total duration of approximately 11 hours
+per visit. Given the target’s magnitude of J = 12.4, the
+observations remain below the detector saturation limit
+for all wavelengths. During the first visit, the high-gain
+antenna (HGA) moved during the transit at a phase of
+around 0.01. However, this event produced no measurable long-term effects in the light curve, and we simply
+masked the affected integrations. The pointing stability
+of both visits is nominal for JWST observations, with
+an average standard deviation of 0.001 pixels after binning every 10 integrations (14-second cadence). Overall,
+both datasets are of high quality, with no evidence for
+significant instrumental systematics.
+After reducing the data and extracting the light
+curves, we first constrain the system parameters using
+the white-light curves. We then generate transmission
+spectra at native spectral resolution (binning every two
+detector pixels) and estimate the associated covariance
+matrices using a new analysis framework introduced in
+this work. Additionally, we characterise correlated-noise
+properties in Appendix B, limb darkening properties
+in Appendix C, and light-curve trends in Appendix D,
+which we use to generate the transmission spectra.
+2.1. Data reduction
+We adopt JExoRES (M. Holmberg & N. Madhusudhan
+2023; N. Madhusudhan et al. 2023) to reduce the observations. This involves using the JWST Science Calibration Pipeline (H. Bushouse 2020) for Stages 1-2 to
+calibrate the data. During Stage 1, we perform an additional column-by-column background subtraction step
+to mitigate 1/f noise at the group level. In Stage 3, we
+then extracted the spectra using the optimal extraction
+algorithm (K. Horne 1986), while iteratively rejecting
+5σ outliers. For the extraction, we used the first three
+principal components of the data cube as a time-varying
+model of the point spread functions (PSFs). This analysis did not reveal any sudden morphological changes
+to the PSFs. For each integration, we mask spectral
+channels with more than 20% of their flux removed due
+to outliers. We then perform sigma clipping on the extracted light curve of each spectral channel using a 4σ
+threshold, where the transit signal was removed by a
+median high-pass filter.
+Furthermore, as mentioned above, we masked 10 integrations following the HGA movement during the first
+
+3
+
+visit. We also removed the first 15 minutes of each visit
+to exclude any short-lived settling behaviours. Finally,
+we binned the light curves every 10 integrations to reduce data volume, resulting in a 14-second cadence. As
+a robustness check, we find that all parameters from the
+white light curve fit remain consistent, as well as the
+transmission spectra themselves, regardless of whether
+we bin the light curves over time.
+
+2.2. White-light light-curve analysis
+We jointly fit the band-integrated (0.6-5.4 µm) whitelight curves of the two visits to refine the orbital parameters of Kepler-12 b. We model the transit light
+curves using batman (L. Kreidberg 2015) and catwoman
+(N. Espinoza & K. Jones 2021; K. Jones & N. Espinoza
+2022). Prior to the analysis, we corrected an issue regarding the calculation of the geometry in catwoman, as
+described in Appendix A. This fix is now implemented
+in the latest version of the code (version 1.1.0). To account for time-correlated noise, we employed Gaussian
+process (GP) models using the celerite package (D.
+Foreman-Mackey et al. 2017). Posterior distributions
+were sampled using nested sampling via MultiNest (F.
+Feroz et al. 2009; J. Buchner et al. 2014) with 1000 live
+points.
+We considered two canonical models: (1) a limbaveraged transit model using batman, and (2) a limbresolved model using catwoman. In both cases, we
+adopted informative priors from J. J. Fortney et al.
+(2011) on the orbital period P , impact parameter b,
+√
+√
+stellar density ρ⋆ , e cos ω, and e sin ω, where e and
+ω are the eccentricity and argument of periastron. For
+the limb-averaged model, we additionally imposed informative priors on the mid-transit time T0 , while for
+the limb-resolved model we adopted a broader uniform
+prior on T0 . We obtain consistent system parameters
+when instead assuming a circular orbit and adopting
+broad uniform priors on all orbital parameters. Moreover, fitting separate mid-transit times for the two visits
+using wide uniform priors does not significantly influence the inferred limb-averaged transit depths; the corresponding mid-transit times are 60422.262046+0.000026
+−0.000025
+and 60493.269541+0.000025
+days,
+respectively,
+assuming
+−0.000026
+no limb asymmetry. For the limb-asymmetric model, we
+fix the angle between the two hemispheres to ϕ = 90◦ .
+We define the morning and evening transit depths as the
+effective area ratios between the semicircles and the star,
+such that the total transit depth satisfies δ = δM + δE .
+For limb darkening, we employ the quadratic limbdarkening law using the parameterisation and priors
+from D. M. Kipping (2013). We let the limb darken-
+
+1.0000
+
+1.0000
+
+0.9975
+
+0.9975
+
+0.9950
+
+Visit 1
+
+0.9950
+
+0.9925
+
+0.9925
+
+0.9900
+
+0.9900
+
+0.9875
+
+0.9875
+
+0.9850
+
+0.9850
+0.04
+
+Flux difference (ppm)
+
+200
+150
+100
+
+0.02
+
+0.00
+
+0.02
+
+0.04
+
+Binned data, exponentials removed
+GP corrected
+Difference
+Asymmetric model
+Normal model
+
+50
+0
+50
+
+0.04
+
+0.02
+
+0.00
+
+Phase
+
+0.02
+
+0.02
+
+0.04
+
+0.00
+
+0.02
+
+0.04
+
+Transits removed
+
+1000
+800
+600
+400
+200
+0
+
+100
+0.04
+
+Visit 2
+
+1200
+
+Flux excess (ppm)
+
+Relative flux
+
+4
+
+Visit 1 (offset 150 ppm)
+Visit 2
+0.04
+
+0.02
+
+0.00
+
+Phase
+
+0.02
+
+0.04
+
+Figure 1. Top: The Kepler-12 b white-light curves of both visits. The blue and orange curves represent the median models,
+while the dashed grey curves represent the out-of-transit model flux. Bottom: The left panel shows the difference between the
+two white-light curves. The grey data points represent the raw data, after removing the exponential trends, while the black data
+points show the data after removing the exponential and GP components. These data points have been binned for clarity. The
+dark blue and pink model fits represent the transit models with and without limb asymmetry, respectively. The binned model
+points are shown in yellow and light blue, respectively. The right panel shows the light curves after dividing out the transit
+model to illustrate the exponential trends and time-correlated noise.
+
+ing be the same for both visits, as we find no evidence
+for variable limb darkening coefficients.
+Our canonical fits include an exponential settling
+trend (implemented according to Appendix D) with a
+common timescale between the two visits, an exponential GP kernel with shared hyperparameters, independent white-noise jitter terms for each visit, and independent transit depths between epochs. The white-light
+curves are shown in Figure 1, while the inferred system
+parameters are presented in Appendix H. The standard
+deviations of the light curve residuals (not removing the
+GP components) are 183 ppm and 181 ppm for visit 1
+and 2, respectively.
+The data strongly favour an exponential settling trend
+over a linear trend (ln B = 13.2, adopting the same
+parameterisation as for the exponential trend, but setting τ → ∞). Allowing the exponential timescale to
+vary independently between visits is disfavoured (ln B =
+−2.8), yielding e-folding timescales of 5.56+0.56
+−0.46 hr and
+6.11+0.92
+−0.68 hr for the two visits, respectively. This is in
+line with recent works, which also suggest that an expo-
+
+nential trend with a shared timescale between exposures
+fit NIRSpec PRISM observations well (B. Cassese et al.
+2026; D. Kipping et al. 2026). The similarity of these
+timescales may suggests a common origin, potentially
+related to detector settling, analogous to the behaviour
+observed with MIRI (e.g., J. Bouwman et al. 2023; T. J.
+Bell et al. 2024; M. Fortune et al. 2025; N. J. Connors
+et al. 2025; M. Holmberg et al. 2026).
+The data strongly favour models accounting for timecorrelated noise (ln B = 27.7). Comparing different GP
+kernels, we find that an exponential kernel is moderately
+preferred over a stochastically driven damped
+harmonic
+√
+oscillator (SHO) kernel with Q = 1/ 2 (ln B = 3.0),
+the latter commonly used to describe stellar granulation.
+However, this does not exclude stellar granulation as a
+possible source of the observed correlated noise.
+2.3. Evidence for visit-to-visit differences
+We detect a small but significant difference in the
+white-light transit depths between the two visits. The
+second visit exhibits a transit depth that is ∆δ =
+50+16
+−15 ppm deeper than the first visit. When allowing for
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+limb asymmetries, we find that most of this difference
+appears to originate from the evening hemisphere. The
+second visit for this limb is deeper by ∆δE = 109+38
+−39
+ppm. In contrast, the morning hemisphere shows a
+smaller difference, with ∆δM = −58+38
+−38 ppm. However,
+the significance for a difference in the variability between
+the two limbs is weaker than that for the overall transit
+depth variation, given that ∆δE − ∆δM = 167+74
+−76 ppm
+corresponds to a ∼2σ effect. Moreover, while the overall transit depth difference (∆δ) and the visit-averaged
+limb asymmetry (δ̄E − δ̄M ) are robust (within the uncertainties) to widening the priors on the orbital period
+and mid-transit time, or allowing separate mid-transit
+times for the two visits, the inferred values of ∆δE and
+∆δM are sensitive to these assumptions. We therefore
+focus on the temporal variability of the limb-averaged
+spectrum rather than the individual limb-resolved spectra in Section 3.5, as the relative contributions of the
+morning and evening limbs to the observed variability
+remain uncertain.
+These differences cannot be explained by inconsistencies in the inferred system parameters or by variations
+in stellar limb darkening, as the two visits are jointly
+fit and show no evidence for differing limb-darkening
+profiles. Letting the exponential timescales vary independently between visits does not significantly change
+the transit depth difference. The signal is also robust to
+the adopted correlated-noise model: both the canonical
+exponential GP kernel and the SHO kernel yield consistent results. Furthermore, the observed offset persists
+throughout most of the transit, rather than appearing
+as a localised feature, although some asymmetries are
+present during ingress and egress (see Figure 1). Explaining the signal through occulted star spots would
+therefore require active regions extending across most
+of the transit chord. Given the low impact parameter
+(b = 0.18), the absence of rotational modulation in the
+Kepler light curve (L. J. Esteves et al. 2015), and the
+low chromospheric activity inferred from HIRES spectroscopy (J. J. Fortney et al. 2011), this scenario appears
+unlikely. At present, we cannot distinguish between unocculted stellar heterogeneities and genuine atmospheric
+variability as the origin of the observed differences.
+2.4. Spectroscopic light-curve analysis and
+transmission spectra
+After characterizing the system parameters (see Section 2.2), correlated-noise properties (Appendix B), limb
+darkening (Appendix C), and exponential trends (Appendix D), we fit the spectroscopic light curves at native
+spectral resolution (binning every two detector pixels).
+For the limb-averaged analysis, we adopt the symmetric
+
+5
+
+system parameters, while for the limb-resolved analysis
+we adopt the asymmetric solution, as described in Section 2.2. Each spectroscopic light curve is fit independently using the same framework as for the white-light
+analysis. In addition to the transit depths, we fit for
+an exponential trend amplitude and a white-noise error
+inflation term for each wavelength channel, resulting in
+3-4 free parameters per light curve. All other parameters are fixed. We fit the light curves of the two visits
+separately.
+A key aspect of our analysis is the treatment of covariance between the inferred transit depths (across different wavelengths, limbs, and visits). In particular, the
+covariance structure of limb-resolved spectra cannot be
+neglected without substantial information loss, as discussed in Section 4.6. We express the total covariance
+matrix as
+Σ = Σcommon + Σindividual ,
+(1)
+where Σindividual describes the covariance from the individual spectroscopic light-curve fits, while Σcommon
+captures covariance induced by shared model parameters, such as orbital and limb darkening parameters. In
+the limb-resolved case, the covariance matrix contains
+strong negative correlations between the inferred morning and evening transit depths, as described in N. Espinoza & K. Jones (2021).
+To estimate Σcommon , we propagate uncertainties in
+the shared model parameters into the transmission spectra. We do this by sampling from the posterior distributions of the common parameters, re-fitting the spectroscopic light curves for each realisation, and computing the sample covariance of the resulting ensemble of spectra. In our case, the common parameters
+are the limb-darkening parameters ([Fe/H], log(g), Teff ,
+u1, offset , u2, offset ; see Appendix C), timescale parameters for the exponential trends (p1 , p2 ; see Appendix D),
+√
+and the system parameters (P, T0 , b, ρ⋆ , e cos ω,
+√
+e sin ω). This approach naturally maps uncertainties
+in the shared parameters onto the inferred transmission
+spectra and can be expanded to include spot-crossing
+parameters. In total, we generate 1000 realisations of
+both the limb-averaged and limb-resolved transmission
+spectra for each visit. These realisations are obtained
+using maximum likelihood estimation rather than nested
+sampling, as the latter did not provide sufficient precision for robust covariance estimation17 . The final transmission spectra which we use for the atmospheric retrievals correspond to the median of the resulting en17 The precision of the posterior-sample medians was insufficient
+
+to robustly resolve the small differences between different transmission spectra realisations.
+
+6
+
+Transit depth (%)
+
+1.525
+1.500
+
+Transmission spectrum of Kepler-12 b
+NIRSpec PRISM: Average spectrum
+Limb-resolved model
+H2 O
+Limb-averaged model
+
+1.475
+
+H2 O
+
+H2 O
+
+H2 S
+
+1.450
+
+H2 O
+
+1.425
+
+CO2
+
+H2 O
+
+1.400
+1.375
+1.350
+
+0.6
+
+0.8
+
+1.1
+
+1.5
+
+2.1
+
+Wavelength ( m)
+
+2.8
+
+3.9
+
+5.3
+
+Figure 2. The near-infrared transmission spectrum of Kepler-12 b, obtained by averaging the spectra from the two visits.
+The limb-averaged spectrum, obtained using batman, is shown by the dark grey data points, while the light grey points show
+the sum of the morning and evening spectra. The error bars correspond to the square root of the diagonal elements of the
+covariance matrix, while the full covariance matrix is used in the retrieval likelihood. The pink curve shows the median model
+from the normal limb-averaged retrieval, which uses the limb-averaged data shown in dark grey, while the dark blue curve
+shows the median of the sum of the retrieved morning and evening models from the limb-resolved retrieval. The pink shaded
+regions correspond to the 1–2σ intervals of the limb-averaged model. The agreement between the two models illustrates the
+consistency between the limb-averaged and limb-resolved retrievals; no offset has been applied. The limb-resolved retrieval
+includes a reduced set of chemical species, excluding Na and K, as described in Section 3.3. Prominent spectral features are
+labelled.
+
+semble of realisations, which is consistent with the standard single-fit spectra within a few ppm, well below the
+measurement uncertainties.
+We also combine the spectra from the two visits to
+perform time-averaged atmospheric retrievals. For this,
+we compute the unweighted average of the spectra. We
+propagate the full covariance through the averaging using the corresponding linear transformation d′ = Ad,
+giving
+Σ′ = AΣAT .
+(2)
+Here, Σ is the full covariance matrix of the data
+d, including correlations across wavelengths, visits, and limbs. For the limb-averaged case, d =
+(d(1) , d(2) ), while for the limb-resolved case, d =
+(1)
+(1)
+(2)
+(2)
+(dE , dM , dE , dM ). We show the visit-combined limbaveraged transmission spectrum in Figure 2.
+Finally, we confirm that the sum of the morning and
+evening spectra is consistent with the limb-averaged
+spectrum (as obtained using batman), as illustrated in
+Figure 2. The propagated covariance (after repeated use
+of equation (2)) is also consistent, given that the correlation coefficients agree within 0.01 and the square roots
+of the diagonal elements agree to within a few per cent.
+3. ATMOSPHERIC RETRIEVALS
+
+In this section, we describe the atmospheric retrievals
+of the Kepler-12 b data presented in this work. Our
+retrievals are carried out in three stages: first, we anal-
+
+yse the limb-averaged transmission spectrum; second,
+we examine the limb-resolved spectra; and third, we investigate potential time variability.
+3.1. Retrieval setup
+We adopt the forward-modelling framework of
+POSEIDON (version 1.3.2; R. J. MacDonald & N. Madhusudhan 2017; R. J. MacDonald & N. K. Lewis 2022;
+R. J. MacDonald & N. Madhusudhan 2024) as implemented in Appendix G and develop a custom retrieval
+framework to jointly fit the morning and evening spectra. Our forward models use 100 pressure layers, loguniformly spaced between 10−6 and 102 bar, and are
+generated at a spectral resolution of R = 20, 000 with
+opacity sampling. We include opacity from the following
+gaseous species: H2 O, CO, CO2 , H2 S, SO2 , CH4 , NH3 ,
+HCN, C2 H2 , Na, and K (O. L. Polyansky et al. 2018;
+G. Li et al. 2015; S. N. Yurchenko et al. 2020; A. A. A.
+Azzam et al. 2016; D. S. Underwood et al. 2016; S. N.
+Yurchenko et al. 2024; P. A. Coles et al. 2019; R. J. Barber et al. 2014; K. L. Chubb et al. 2020; T. Ryabchikova
+et al. 2015). These are selected based on expectations
+from thermochemical equilibrium and photochemistry in
+hot H2 -rich atmospheres (e.g., N. Madhusudhan et al.
+2016), as well as their significant opacity in the near
+infrared.
+For the free chemistry retrievals, we assume a constant mixing ratio with height. In terms of clouds/haze,
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+we adopt the Mie-scattering fuzzy deck parameterisation from M. Zhang et al. (2019), as implemented in
+POSEIDON (E. Mullens et al. 2024), parameterised by
+5 parameters: the cloud top pressure of an opaque
+cloud (log Ptop ), the maximum aerosol number density
+(log nmax ), the mean aerosol particle size (log(rm /µm)),
+and the fractional scale height relative to the scale height
+of the gas (f ). Here, f determines how rapidly the
+aerosol number density n falls off with height h, via
+log n = log nmax −
+
+h
+,
+f Hgas
+
+(3)
+
+where Hgas is the scale height of the background gas;
+such that f = 1 implies an approximately constant mixing ratio. We assume a log-normal particle size distribution with a width of 0.5 dex, as standard in POSEIDON.
+Given that the terminator could be inhomogeneous, we
+used a patchy cloud model (M. R. Line & V. Parmentier
+2016) for the normal limb-averaged transmission spectrum, introducing one additional parameter (ϕclouds ).
+Depending on the retrieval, as described below, we adopt
+KCl, ZnS, MnS, MgSiO3 , or Fe aerosols (H. R. Wakeford
+& D. K. Sing 2015; D. Kitzmann & K. Heng 2018).
+For the limb-resolved retrievals, we jointly fit the
+morning and evening spectra using one forward model
+for each hemisphere18 . Since the spectra exhibit strong
+covariance, we adopt a multivariate normal likelihood
+function (similar to N. Espinoza & K. Jones 2021), defined as
+ln L = −
+
+
+1 2
+(χ + ln |Σ| + k ln(2π) ,
+2
+
+(4)
+
+with
+χ2 = (d − m)T Σ−1 (d − m) ,
+
+(5)
+
+where d and m denote the data and model vectors, respectively, and where Σ is the k × k covariance matrix. Here, k equals the number of data points, which
+is doubled for the limb-resolved retrievals compared to
+the limb-averaged retrievals.
+All retrievals are performed using the nativeresolution transmission spectra. We set the planetary
+mass of Kepler-12 b to Mp = 137 M⊕ (J. J. Fortney
+et al. 2011) and fix the radius to the average white-light
+radius, while fitting for the reference pressure Pref . The
+complete list of parameters and priors are given in Appendix I (Tables 5). Posterior distributions are sampled
+using MultiNest with 1000 live points.
+In addition to free-chemistry retrievals, we perform
+retrievals under the assumption of chemical equilib-
+
+7
+
+rium using the limb-resolved spectra. For these models, molecular abundances are computed using fastchem
+(J. W. Stock et al. 2018, 2022; D. Kitzmann et al. 2024),
+without condensation, at each model evaluation. Rather
+than fitting individual molecular abundances, we retrieve the elemental abundances of carbon, oxygen, and
+sulfur relative to solar values (M. Asplund et al. 2021),
+allowing each element to vary between 10−2 and 102
+times solar. The molecular abundances are calculated
+on a pressure grid with a resolution of 0.5 dex, which we
+then interpolate onto our finer grid with 100 layers.
+
+3.2. Limb-averaged retrievals
+We begin with the time- and limb-averaged transmission spectrum, corresponding to the mean of the standard spectra of both visits, adopting a free-chemistry
+model that nominally features an isothermal pressuretemperature (P-T) profile. We conduct atmospheric retrievals using a range of aerosol species, including KCl,
+ZnS, MnS, MgSiO3 , and Fe, which may exist in the observable atmosphere based on the planet’s equilibrium
+temperature. We also allow for patchy clouds. Our findings indicate that all aerosol species, except MnS, offer
+a comparable fit to the data. The abundances and temperature constraints are consistent across these aerosol
+species, with the exception of MnS, which is somewhat
+disfavoured, showing ln B values between -2.2 and -2.5
+compared to the other species. Adopting MnS yields
+abundances and temperature constraints that differ by
+∼2σ. When adopting KCl, ZnS, MgSiO3 , or Fe, we
+find their ln B values within 0.3 of one another, indicating that none of these species is statistically favoured
+over the others. Among these four species, we observe
+varying aerosol abundances and mean particle sizes.
+Overall, we establish a maximum 95% upper limit19
+of log(rm /µm) < −0.68. Moving forward, we select
+MgSiO3 as our canonical aerosol species. The model fit
+and abundance constraints are illustrated in Figures 2
+and 3, respectively.
+We detect H2 O (ln B = 350.9) and CO2 (ln B = 8.2)
+in the transmission spectrum of Kepler-12 b, together
+with a weaker inference of H2 S at ln B = 4.1. For these
+species, we find the following abundance constraints:
++0.20
+log(XH2 O ) = −4.39+0.12
+−0.11 , log(XCO2 ) = −7.61−0.22 , and
++0.18
+log(XH2 S ) = −5.09−0.21 , as provided in Table 1. We do
+not find evidence for other gas species. We retrieve an
+isothermal temperature constraint of Tiso = 1346+69
+−74 K.
+All atmospheric constraints are presented in Table 5.
+19 All upper limits mentioned in this work are provided as 95%
+
+18 Which we multiply by 1/2 before comparing with the data.
+
+upper limits.
+
+8
+In addition to testing various aerosol species, we also
+examined several other model assumptions. Our results show little evidence for a more complex pressuretemperature (P-T) profile. Adopting the 6-parameter
+P-T profile from N. Madhusudhan & S. Seager (2009) results in somewhat lower evidence (ln B = −1.4) and produces a profile that is consistent with being isothermal.
+Moreover, the retrieved temperature at 1 mbar is consistent with the isothermal temperature constraint given
+above. We also find that the abundance constraints are
+fully consistent between these two P-T profiles. We also
+conducted a retrieval that included the effects of stellar
+heterogeneities (B. V. Rackham et al. 2018), but found
+no evidence to support this effect (ln B = −1.6), which
+again resulted in consistent abundance constraints. For
+this, we adopted uniform priors for the spot temperature between 6100 ± 2000 K, a uniform prior between
+zero and one for the spot covering fraction, and a normal
+prior for the photospheric temperature of 6100 ± 100 K.
+Furthermore, a model that excluded aerosols provided a
+much poorer fit to the data (ln B = −46.0), indicating
+strong evidence for their presence. Similarly, setting the
+cloud fraction to unity also led to a significantly worse
+fit to the data (ln B = −9.1).
+All retrievals were performed using the likelihood
+described in equation (4), which accounts for covariance arising from uncertainties in common parameters,
+as detailed in Sections 2.4 and 3.1. Notably, setting
+Σcommon = 0 resulted in consistent constraints and did
+not yield significantly lower evidence (ln B = −0.7).
+This finding suggests that the limb-averaged transmission spectrum of Kepler-12 b is not sensitive to uncertainties from common parameters, such as limb darkening or system parameters.
+3.3. Limb-resolved retrievals
+We jointly fit the average morning and evening spectra
+of Kepler-12 b while accounting for the non-negligible
+covariance between data points. The covariance matrix is presented in Appendix F. We adopt a model
+including H2 O, CO2 , CO, and H2 S in the gas phase;
+and MgSiO3 aerosols. We select this subset of gaseous
+species given that these are either detected in the normal spectrum (H2 O, CO2 , H2 S) or are expected to be
+abundant in the atmosphere (CO). Adopting KCl, ZnS,
+or Fe aerosols does not significantly change the retrieved
+abundances or temperature constraints, as discussed below. We present the morning and evening spectra of
+Kepler-12 b in Figure 4.
+To begin, we conduct a free-chemistry retrieval where
+we allow all atmospheric properties to vary between the
+two limbs, except the reference pressure Pref , which we
+
+keep as a common parameter20 . In total, this model
+has 19 free parameters. We evaluate the significance of
+potential chemical asymmetries by performing a series
+of retrievals in which we fix the gas abundances to be
+identical between the two limbs, one species at a time.
+Generally, we do not find significant evidence for abundance asymmetries between the morning and evening
+limbs (ln B < 1.3, where the maximum occurs for CO2 ).
+However, the morning limb shows weak preference for
+higher CO2 abundances. The two-dimensional marginal
+posterior distributions of the log mixing ratios are presented in Figure 5. Although the marginal posteriors for
+some species peak away from the diagonal, which represents equal abundances, the Bayesian evidence provides
+only weak support for allowing independent abundances
+between the limbs. For H2 O, we obtain log(XH2 O, E ) =
++0.64
+−4.49+0.10
+−0.10 and log(XH2 O, M ) = −3.20−0.69 . For CO2 ,
+the abundance on the evening limb has a 95% upper
+limit of log(XCO2 , E ) < −8.1, while on the morning limb,
+we find log(XCO2 , M ) = −4.89+0.91
+−0.97 . Despite this apparent contrast, the full joint posterior retains a tail towards
+equal CO2 abundances, with approximately 99.3% of the
+posterior favouring a higher abundance on the morning limb. This corresponds to a significance of approximately 2.7σ (two-sided), while the Bayesian evidence
+(ln B = 1.3) indicates that the improvement of the fit
+does not strongly justify the additional freedom of independent limb abundances.
+H2 S has a posterior distribution that allows for its
+presence on either the morning or evening limbs, or
+both together. The anti-correlation between the two
+limb spectra allows the H2 S absorption to be distributed
+between the limbs while producing a similar combined
+spectrum. However, removing H2 S from both limbs simultaneously cannot reproduce the observed feature in
+the combined spectrum. We obtain 95% upper limits of
+log(XH2 S, E ) < −4.9 and log(XH2 S, M ) < −2.7.
+Finally, we find that a model which shares the abundances of all gaseous species between the two limbs produces a comparable fit to the data and yields abundance
+constraints that are consistent with the analysis of the
+limb-resolved spectrum, as shown in Table 1 and Figure 3. Therefore, given the weak Bayesian evidence for
+abundance asymmetries, we use symmetric abundances
+going forward unless otherwise stated. Additional ob20 Allowing P
+ref
+
+to vary between the limbs produce consistent
+results for the retrieved Pref values along with all other atmospheric parameters. Similarly, setting Pref = 10 bar and fitting
+for a common Rp (e.g., L. Welbanks & N. Madhusudhan 2022)
+also give consistent atmospheric constraints.
+
+Probability density
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+
+Limb-resolved (no covariance)
+Limb-resolved
+4.44+0.10
+0.09
+Limb-averaged
+
+7.75+0.19
+0.22
+7.61+0.20
+0.22
+
+4.39+0.12
+0.11
+4.39+0.19
+0.17
+
+5.5
+
+5.0
+
+4.5
+
+4.0
+
+log(XH2O)
+
+3.5
+
+3.0
+
+10
+
+9
+
+8
+
+7
+
+log(XCO2)
+
+6
+
+9
+
+5.33+0.18
+0.25
+5.09+0.18
+0.21
+
+5
+
+8
+
+7
+
+6
+
+5
+
+log(XH2S)
+
+4
+
+3
+
+Figure 3. Marginal posterior distributions of the log mixing ratios of H2 O, CO2 , and H2 S in the atmosphere of Kepler-12 b
+for different retrieval scenarios. The constraints obtained from the retrieval of the limb-averaged transmission spectrum are
+indicated in pink. The posteriors shown in purple and green represent the constraints from the limb-resolved spectrum, with
+and without accounting for covariance, respectively.
+
+Retrieval
+
+H2 O
+
+CO2
+
+H2 S
+
+CO
+
+SO2
+
+CH4
+
+NH3
+
+HCN
+
+C2 H2
+
+Na
+
+K
+
++0.20
++0.18
+Limb-averaged −4.39+0.12
+−0.11 −7.61−0.22 −5.09−0.21 < −4.8 < −7.1 < −8.3 < −6.8 < −8.0 < −8.1 < −10.1 < −8.4
+
+Limb-resolved
+
++0.19
++0.18
+−4.44+0.10
+−0.09 −7.75−0.22 −5.33−0.25 < −5.7
+
+–
+
+–
+
+–
+
+–
+
+–
+
+Table 1. Retrieved abundance constraints in log volume mixing ratios. Only H2 O, CO2 , and H2 S are detected for which we
+provide the median and ±1σ constraints. For other species, we report the 95% upper limit. For the limb-resolved case presented
+here, we assumed symmetrical gas abundances across the morning and evening limbs using a subset of species (H2 O, CO2 , H2 S,
+and CO), as described in Section 3.3.
+
+servations are required to robustly determine whether
+the atmosphere exhibits inhomogeneous abundances.
+3.3.1. Aerosol properties
+We observe a significant difference in aerosol properties between the morning and evening limbs. A model
+that excludes aerosols on the morning limb is strongly
+disfavoured (ln B = −44.0), whereas a model without aerosols on the evening limb is weakly preferred
+(ln B = 1.4). We therefore find no evidence for aerosols
+in the observable atmosphere of the evening terminator, while aerosols are required to explain the morning
+spectrum. This result is consistent with the strong preference for patchy aerosols in the limb-averaged analysis
+presented in Section 3.2. Although, unlike the limbaveraged analysis, adopting patchy clouds here yields
+somewhat lower evidence (ln B = −2.1) than the nominal aerosol model and does not significantly affect the
+retrieved abundances or temperature structure. The
+morning-limb cloud fraction is constrained to be ϕM =
+0.884+0.076
+−0.107 , while the evening-limb cloud fraction remains largely unconstrained. The total cloud fraction,
+retrieved to be ϕ = (ϕM +ϕE )/ 2 = 0.414+0.045
+−0.043 using the
+limb-averaged spectrum (see Table 5), is consistent with
+ϕM /2 = 0.442+0.038
+−0.054 , assuming ϕE = 0 in the observable
+atmosphere.
+
+We further consider a retrieval including MgSiO3 ,
+KCl, ZnS, and Fe aerosols on both limbs. This model
+yield consistent abundance and temperature constraints
+and weakly favour KCl as the dominant aerosol species.
+However, this preference is not statistically significant,
+as replacing MgSiO3 with KCl alone results in only a
+marginal improvement in fit quality (ln B = 0.5). We
+therefore adopt MgSiO3 as our fiducial aerosol species,
+as it is likely more physically plausible under the atmospheric conditions of Kepler-12 b; KCl condensation
+generally requires substantially lower temperatures. Importantly, the choice of aerosol species does not affect
+our conclusions regarding the atmospheric temperature
+structure or molecular abundances.
+For the morning limb, the MgSiO3 retrieval yields
+a mean particle size of log(rm, M /µm) = −1.23+0.22
+−0.27 ,
+while the KCl retrieval provides only an upper limit of
+log(rm, M /µm) < −1.03. The MgSiO3 constraint is consistent with the limb-averaged result of log(rm /µm) =
+−0.98+0.21
+−0.33 (which also adopted MgSiO3 ). Opaque cloud
+decks are not invoked to explain the data, with 95% limits of log(Pdeck, E /bar) > −0.65 and log(Pdeck, M /bar) >
+−1.0. Overall, we find strong evidence for aerosols on
+the morning limb and retrieve consistent aerosol properties between the limb-averaged and limb-resolved analysis, but we are unable to definitively identify the aerosol
+
+Transit depth (%)
+
+Transit depth (%)
+
+10
+
+0.775
+0.750
+0.725
+0.700
+0.675
+0.650
+0.625
+0.775
+0.750
+0.725
+0.700
+0.675
+0.650
+0.625
+
+Evening limb
+Baseline uncertainty
+0.6
+
+0.8
+
+1.1
+
+1.5
+
+2.1
+
+2.8
+
+3.9
+
+5.3
+
+3.9
+
+5.3
+
+Morning limb
+Baseline uncertainty
+0.6
+
+0.8
+
+1.1
+
+1.5
+
+2.1
+
+Wavelength ( m)
+
+2.8
+
+Figure 4. Limb-resolved transmission spectra of Kepler-12 b, binned to R = 15 for clarity. The plotted uncertainties correspond
+to the (binned) diagonal elements of Σindividual (see Section 2.4). The blue and red curves show the median free-chemistry model
+for the morning and evening limbs, respectively, assuming an isothermal P-T profile and equal abundances between the two
+limbs. The shaded regions correspond to the model’s 1–2σ intervals. The yellow points represent the binned model. The
+uncertainties in the overall offsets between the two spectra, derived from Σcommon , which we refer to as baseline uncertainties,
+are illustrated by the black error bars (201 ppm and strongly anti-correlated). Due to these baseline uncertainties, the model
+can be offset from the data while still providing a good fit. For visual comparison, we shift the morning and evening model
+spectra by +67 ppm and −67 ppm, respectively. The retrievals were performed on the unshifted spectra, and these shifts are
+applied only for visualization. The offsets were chosen to approximately align the model and data and are small compared with
+the ∼200 ppm baseline uncertainties. Grey dashed curves show the median morning and evening model spectra, to facilitate
+direct comparison.
+
+species responsible. Upcoming observations using MIRI
+LRS (JWST GO 7849), may be able to better constrain
+which aerosol species are present.
+3.3.2. Temperature structure
+A significant temperature gradient is observed between the morning and evening limbs. For the isothermal model in which the chemical abundances are shared
+between the two limbs, we retrieve an evening temperature of Tiso, E = 1545+54
+−54 K and a morning temperature
+of Tiso, M = 881+100
+K,
+corresponding to a temperature
+−94
+difference of ∆Tiso = 660+110
+−110 K.
+To assess the impact of the assumed P-T profile parameterisation, we also consider non-isothermal atmospheres. We first adopt a two-point profile defined by
+temperatures at fixed pressures of Pdeep = 10 bar and
+Phigh = 10−5 bar, with the temperature varying linearly
+in log P between these points and remaining isothermal outside this region. We then consider a three-
+
+point profile by introducing an additional temperature
+node at a free pressure, Pmid . These profiles were then
+smoothed to remove sharp edges, as implemented in
+POSEIDON. For these models, we adopt the priors Tdeep ∼
+U(450 K, 3000 K), Tmid ∼ U(450 K, 2000 K), Thigh ∼
+U(450 K, 2000 K), and log(Pmid /bar) ∼ U(−5, 1). The
+pressure Pmid is shared between the two limbs. The retrievals assume a common Pref between the two limbs;
+allowing Pref to vary between the limbs yields consistent
+thermal profiles.
+The non-isothermal models are weakly disfavoured relative to the isothermal model, with ln B = −1.2 and
+ln B = −2.5 for the two-point and three-point profiles, respectively. Nevertheless, the retrieved molecular abundances and aerosol properties remain fully consistent across all P-T parameterisations. The temperatures near the photosphere, at 1 mbar, are similarly
+robust: for the two-point profile we obtain T1 mbar, E =
++110
+1541+68
+−63 K and T1 mbar, M = 910−110 K, while for the
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+
+11
+
+Figure 5. Two-dimensional posterior distributions of the mixing ratios of H2 O, CO2 , H2 S, and CO, showing the constraints for
+each limb. The purple and orange contours represent the 68% and 95% probability regions for the free chemistry and chemical
+equilibrium retrievals, respectively, where the chemical equilibrium case assumes equal elemental abundances between the limbs.
+The purple regions indicate the posterior distribution for the free chemistry retrieval. The chemical equilibrium abundances are
+presented at a pressure of 1 mbar, which approximately corresponds to the pressure probed through transmission spectroscopy.
+The diagonal dashed lines shows the lines of equal mixing ratios between the morning and evening limbs. The black error bars
+for H2 O, CO2 , and H2 S show the free chemistry constraints on these species under the assumption of equal abundances between
+the limbs. For CO, we show the 95% upper limit.
+
+5
+
+Log(P / bar)
+
+4
+3
+2
+1
+0
+
+Morning contribution
+Evening contribution
+
+1
+250
+
+500
+
+750 1000 1250 1500 1750 2000 2250
+
+Temperature (K)
+
+Figure 6.
+Retrieved P-T profiles for the morning and
+evening spectra, shown in blue and red, respectively. These
+profiles were obtained by adopting the three-point P-T profile described in Section 3.3.2. The coloured lines correspond
+to the median model, while the shaded regions represent the
+1–2σ intervals. The grey dashed and solid lines represent the
+median contribution function for the morning and evening
+spectra, respectively.
+
+three-point profile we obtain T1 mbar, E = 1546+65
+−63 K
+and T1 mbar, M = 900+110
+K.
+These
+correspond
+to
+tem−100
+perature differences of ∆T1 mbar = 640+130
+K
+and
+−140
+∆T1 mbar = 650+130
+K,
+respectively.
+We
+therefore
+con−140
+clude that the inferred temperature contrast at the
+photosphere is insensitive to the assumed P-T profile
+complexity. We adopt the retrieved P-T profile from
+the three-point model as our fiducial temperature constraints, shown in Figure 6.
+
+Allowing the chemical abundances to vary independently between the two limbs leads to a somewhat lower
+temperature on the morning side, although the results
+remain consistent within 2σ. In this case, we retrieve
++92
+Tiso, E = 1582+60
+−61 K and Tiso, M = 696−76 K, corresponding to a larger temperature contrast of ∆Tiso =
+935+81
+−88 K. Regardless of the abundance parameterisation
+adopted, the evening terminator is found to be significantly hotter than the morning terminator. A conservative estimate from the three-point P–T profile places the
+95% lower limit on the 1 mbar temperature difference at
+408 K.
+3.3.3. Stellar heterogeneities
+As for the limb-averaged analysis, we find that stellar heterogeneities are disfavoured by the limb-resolved
+spectra (ln B = −3.2). For this analysis, we note
+that unocculted stellar heterogeneities modify the morning and evening transmission spectra equally, assuming
+that heterogeneities does not change significantly during
+transit, for example, due to stellar rotation. We justify
+this assumption by the lack of periodic modulations in
+the Kepler light curves of Kepler-12 (J. J. Fortney et al.
+2011).
+Despite the lower evidence of this model, we recover
+consistent abundance constraints and aerosol properties when compared to models without stellar heterogeneities. In this case, we retrieve Tiso, E = 1481+64
+−60 K
+and Tiso, M = 926+95
+K,
+corresponding
+to
+a
+temperature
+−88
+contrast of ∆Tiso = 550+120
+−120 K. Although this is somewhat lower than what we find without stellar heterogeneities, it remains consistent within the uncertainties.
+
+12
+3.3.4. Constraints on low-temperature species
+Due to the low inferred temperature on the morning
+limb, we run an additional retrieval including CH4 and
+NH3 , where we let the abundances of all species vary
+between the two limbs. However, we find no evidence
+for the inclusion of these species. In fact, this retrieval
+results in lower evidence compared to the retrieval with
+only H2 O, CO2 , CO, and H2 S (ln B = −3.8). For CH4 ,
+we obtained a 95% upper limit of log(XCH4 , M ) < −7.5
+on the morning side and log(XCH4 , E ) < −8.2 on the
+evening side. Similarly, for NH3 , we found a 95% upper limit of log(XNH3 , M ) < −5.8 on the morning side
+and log(XNH3 , E ) < −6.7 on the evening side. These results are consistent with the analysis of the normal limbaveraged transmission spectrum, where we also did not
+detect CH4 and NH3 .
+3.3.5. The effects of covariance
+Finally, we evaluate the importance of accounting for
+the covariance by conducting a retrieval that only uses
+the diagonal elements of Σindividual . We find that neglecting the covariance significantly reduces the sensitivity of the retrieval. In this scenario, H2 O is the
+only species for which we obtain meaningful constraints,
+specifically log(XH2 O ) = −4.39+0.19
+−0.17 . The precision on
+the H2 O log mixing ratio thus decreases by a factor of
+two when neglecting the covariance, while CO2 and H2 S
+are not detected at all. Likewise, the precision of the
+morning/evening temperature difference is also reduced,
+with ∆Tiso = 650+190
+−140 K. We compare these abundance
+constraints to the standard constraints in Figure 3. Additionally, the evidence is considerably diminished compared to the model fit that correctly incorporates the covariance, with ln B = −176. We therefore emphasise the
+importance of considering covariance when interpreting
+limb-resolved transmission spectra.
+3.4. Chemical-equilibrium retrieval
+We perform additional retrievals of the limbasymmetry spectra, imposing chemical equilibrium on
+the species H2 O, CO2 , CO, and H2 S. These species are
+expected to be the dominant carbon, oxygen, and sulfurbearing species in chemical equilibrium, and they exhibit
+significant spectral features in the near infrared. We do
+not consider other species in this analysis, such as CH4 ,
+Na or K, as we obtain strict upper limits on their abundances. In total, we fit the elemental abundances of
+C, O, and S using log-uniform priors ranging between -2
+and 2 dex relative to solar abundances. The abundances
+of other elements, except for H and He, are fixed to scale
+with oxygen. We compute the abundances separately for
+each limb due to the differing temperatures.
+
+The retrieved elemental abundances are sub-solar,
++0.55
+with [C/H] = −0.98+0.66
+−0.53 , [O/H] = −0.87−0.26 , and
++0.40
+[S/H] = −0.27−0.25 . These correspond to a C/O ratio of
+0.45+0.16
+−0.21 , consistent with sub-solar to solar values. We
+caution, however, that these inferences may be biased by
+disequilibrium chemistry or other unmodeled processes.
+The inferred mixing ratios at 1 mbar, approximately
+the pressure level probed, agree with the free-chemistry
+constraints within the 95% probability contours (Figure 5). The posterior distributions nevertheless differ
+in shape because the chemical-equilibrium retrieval imposes more restrictive assumptions, with the morning
+and evening abundance constraints consequently showing closer agreement.
+3.5. Time-resolved retrievals
+Next, we assess the possibility of temporal variability
+between the two visits. As a first step, we repeat the retrievals in Sections 3.2 and 3.3 for each visit separately.
+The retrieved atmospheric constraints are provided in
+Appendix I (see Tables 5 and 6). We find that the H2 O
+and CO2 abundances are consistent within ∼2σ. H2 S is
+detected in the first visit but not in the second. Other
+parameters are consistent within ∼ 1 − 2σ. Moreover,
+as shown in Figure 7 and indicated by the white-light
+curve analysis in Section 2.3, the transit depths differ
+systematically between the two visits, particularly at
+shorter wavelengths. Thus, although there is some tension between the retrieved atmospheric parameters, it
+is not immediately clear what drives the observed spectral differences or how significant these differences are.
+To investigate this further, we conduct a series of joint
+free-chemistry retrievals of the limb-averaged transmission spectra of both visits, systematically varying which
+parameters are allowed to change between visits.
+We restrict this analysis to the limb-averaged spectra
+because the inferred variability of the individual limbresolved spectra is more sensitive to the adopted orbital
+assumptions, as discussed in Section 2.3. For completeness, we present the limb-resolved spectra of the two
+visits in Appendix J (Figure 15). This approach enables
+us to assess the significance of the observed spectral differences and determine which properties, if any, need to
+vary to explain the observations, while also accounting
+for the covariance between the two data sets.
+We perform the joint retrievals using the same subset of gaseous species as in Section 3.3 (i.e., H2 O, CO2 ,
+CO, and H2 S). First, we run a reference retrieval assuming that all parameters are constant in time. We confirm that this yields atmospheric constraints consistent
+with those obtained from the retrieval of the average
+spectrum. Next, we run a retrieval with stellar hetero-
+
+Transit depth (%)
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+
+13
+
+Data, visit 1
+Data, visit 2
+Model fit, visit 1
+Model fit, visit 2
+
+1.48
+1.46
+1.44
+1.42
+1.40
+1.38
+
+Difference (ppm)
+
+0.6
+
+0.8
+
+1.1
+
+1.5
+
+Varying clouds ( 2/N = 1.12)
+
+200
+
+2.1
+
+2.8
+
+3.9
+
+5.3
+
+Varying stellar heterogeneities ( 2/N = 1.21)
+
+100
+0
+0.6
+
+0.8
+
+1.1
+
+1.5
+
+2.1
+
+Wavelength ( m)
+
+2.8
+
+3.9
+
+5.3
+
+Figure 7. Normal limb-averaged transmission spectra of Kepler-12 b from both visits. The blue and orange data points
+correspond to visits 1 and 2, respectively, and are binned to R = 15 for visual clarity. The blue and orange curves, along with
+the shaded regions, indicate the median model fits and their associated 1–2σ regions for visits 1 and 2, respectively. The model
+shown in the top panel is jointly fit to both spectra, where the only varying parameter is the aerosol abundance. The turquoise
+and pink points represent the binned model for visits 1 and 2, respectively. The bottom panel illustrates the difference between
+the two visits, with R = 2 in black and R = 15 in light grey. The model in pink corresponds to the varying cloud-abundance
+model in the top panel, while the dark blue model shows the varying stellar-heterogeneity model. We report the χ2 /N for the
+visit-to-visit difference, calculated using the R = 15 data, where N is the number of data points.
+
+Retrieval Scenario
+Varying stellar heterogeneities
+
+ln B
+2.2 (3.3)
+
+Varying gas abundances
+
+-4.0
+
+Varying temperature
+
+0.1
+
+Varying aerosol abundance (log nmax )
+
+5.7
+
+Varying cloud coverage fraction
+
+6.5
+
+Table 2. Log Bayes factors for different model assumptions
+when jointly fitting the transmission spectra of both visits,
+compared to a model with a static atmosphere. For the case
+involving varying stellar heterogeneities, we also computed
+the Bayes factor in comparison to a model that included
+static stellar heterogeneities, which is presented in parentheses. More details are provided in Section 3.5.
+
+geneities in which we keep the atmospheric parameters
+constant while allowing the spot/facula temperature and
+covering fraction to vary between visits. This allows
+
+us to test whether the apparent variability can be explained by changes in unocculted stellar heterogeneities
+between the visits. We then perform a series of tests
+allowing each of the following atmospheric properties
+to vary independently between visits: (1) the molecular abundances, (2) the isothermal temperature, (3) the
+cloud fraction, and (4) the maximum aerosol number
+density, while keeping the other parameters constant in
+time.
+The Bayes factors for the different cases are presented
+in Table 2. When compared to the steady-state reference model, we find a strong preference for allowing
+either the cloud fraction (ln B = 6.5) or the maximum
+aerosol number density (ln B = 5.7) to vary between
+visits. Varying the molecular abundances or the temperature does not yield a better fit to the data. We also
+find that allowing for temporal changes in unocculted
+stellar heterogeneities yields a more modest increase in
+evidence (ln B = 2.2 − 3.3), depending on whether the
+model is compared to a static model with or without
+stellar heterogeneities. Despite the significantly lower
+
+14
+evidence, this model is able to reasonably fit the spectra
+as shown in Figure 7; suggesting that the model evidence may be penalised by the additional parameters
+describing the stellar heterogeneities. Overall, we find
+strong evidence that the transmission spectra differ between the two visits, with temporal changes in aerosol
+properties providing the most strongly favoured explanation among the models considered. Additional observations will be crucial to establish the physical origin of
+the variability.
+Although the limb-resolved analysis suggests that
+most of the variability originates from the evening limb,
+this interpretation is sensitive to the adopted orbital assumptions, as discussed in Section 2.3. If the observed
+variability is driven by clouds, an evening-limb origin
+would be somewhat unexpected, given that we observe
+a relatively cloud-free evening limb and a cloudier morning limb. We might therefore expect cloud variability
+to have a larger effect on the morning limb. However,
+other forms of atmospheric variability not explored in
+our retrievals could also contribute to the observed differences. Alternatively, if the variability is stellar in origin, it could reflect subtle changes in occulted stellar
+heterogeneities near the stellar limb which mimic temporal variations in the inferred limb asymmetry.
+4. SUMMARY AND DISCUSSION
+
+We present the first transmission spectrum of
+the hot Jupiter Kepler-12 b, obtained using two
+JWST/NIRSpec PRISM (0.6–5.4 µm) transit observations separated by approximately two months. We detect H2 O (ln B = 350.9) and CO2 (ln B = 8.2) in the
+planet’s atmosphere and find strong evidence for pronounced limb asymmetries. We also infer the presence
+of H2 S at a lower significance of ln B = 4.1. Through
+a joint analysis of the limb-resolved spectra, we infer a cloudy morning limb that is significantly cooler
+than the evening limb, which appears largely cloud-free
+within the observable atmosphere. While the retrieved
+gas-phase abundances are broadly consistent between
+the two limbs, the morning limb weakly favours enhanced abundances, particularly for CO2 . Under the
+assumption of chemical equilibrium and common elemental abundances across the terminator, we infer subsolar atmospheric abundances of carbon, oxygen, and
++0.55
+sulfur, with [C/H] = −0.98+0.66
+−0.53 , [O/H] = −0.87−0.26 ,
++0.40
+and [S/H] = −0.27−0.25 , corresponding to a C/O ratio of 0.45+0.16
+−0.21 . In addition to the spatial variations
+across the terminator, we find strong evidence for temporal variability in the transmission spectrum between
+the two observing epochs (ln B = 5.7 − 6.5). Our retrievals suggest that the observed variability can be ex-
+
+plained by changing cloud properties; however, variable
+stellar heterogeneities also fit the data and cannot be
+ruled out.
+4.1. A large temperature contrast across the terminator
+We retrieve a large temperature contrast between the
+two limbs, with T1 mbar, E = 1546+65
+−63 K and T1 mbar, M =
+900+110
+K
+(see
+Section
+3.3.2).
+This corresponds to
+−100
+a difference of ∆T1 mbar = 650+130
+−140 K, with a 95%
+lower limit of >408 K. This contrast exceeds predictions
+from general circulation models, which typically find
+∼ 200–400 K for planets with Teq ∼ 1500 K (T. Kataria
+et al. 2016; A. Triantafillides et al. 2025). The inferred
+temperature difference is also larger than other observational constraints to date, as illustrated in Figure 8. The
+closest case is WASP-94 b, with ∆T = 448+80
+−75 K from
+NIRISS SOSS observations (S. Mukherjee et al. 2026).
+Interestingly, WASP-94 b and Kepler-12 b share similar
+bulk properties (A. S. Bonomo et al. 2017; M. NeveuVanMalle et al. 2014), including mass (0.46 MJ ), radius
+(1.72 RJ ), and equilibrium temperature (Teq ≈ 1600 K),
+which may point to common atmospheric processes driving large terminator asymmetries.
+In contrast, cooler planets exhibit smaller temperature contrasts. For example, WASP-39 b and WASP107 b show ∆T = 177+65
+−57 K (N. Espinoza et al. 2024)
+and ∼180 K (M. M. Murphy et al. 2024b, 2025), respectively. At higher irradiation, MIRI LRS eclipse mapping of WASP-17 b (Teq = 1770 K) yields ∆T ∼ 500 K
+(D. Valentine et al. 2024). Finally, G. Fu et al. (2025)
+predict ∆T ≈ 700 K for Kepler-12 b based on trends
+between forward models and the observed 1.4 µm H2 O
+feature in several NIRISS SOSS spectra. Overall, these
+comparisons place Kepler-12 b among the most extreme
+cases of terminator temperature asymmetry currently
+known. While our conservative lower limit (>408 K)
+overlaps with the highest previously reported values, the
+nominal contrast of ∼ 650 K suggests that Kepler-12 b
+may represent the upper end of the distribution.
+4.2. Cloud distribution and properties
+Our retrievals reveal a strongly asymmetric aerosol
+distribution across the terminator. The morning limb
+is consistently found to be aerosol-rich in both visits,
+whereas the observable atmosphere of the evening limb is
+consistent with being clear, with no evidence supporting
+the inclusion of aerosols. This behaviour is qualitatively
+similar to WASP-94 A b (S. Mukherjee et al. 2026), although in that case aerosols are inferred on both limbs,
+whereas for Kepler-12 b we find no evidence for aerosols
+on the evening limb. We also find no statistically significant preference for a specific condensate species, although MnS is disfavoured.
+
+Probability density
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+
+Non-isothermal
+Isothermal + Stellar Contamination
+Isothermal
+
+Kepler-12 b
+
+WASP-94 A b
+WASP-39 b
+0
+
+200
+
+400
+
+600
+
+800
+
+1000
+
+Temperature difference at 1 mbar (K)
+
+1200
+
+Figure 8. Retrieved temperature difference between the
+morning and evening limbs of Kepler-12 b at 1 mbar, as
+described in Section 3.3. The orange and pink posteriors
+come from retrievals adopting an isothermal P-T profile with
+and without stellar heterogeneities, respectively. Note that
+stellar heterogeneities is not favoured by the data but is included here for completeness. The purple posterior comes
+from the retrieval case using the three-point P-T profile. The
+black data points represent constraints for WASP-39 b (N.
+Espinoza et al. 2024) and WASP-94 A b (S. Mukherjee et al.
+2026) for comparison.
+
+The retrieved cloud properties suggest a vertically extended aerosol layer composed of small particles. We
+place a conservative 95% upper limit on the mean particle size of log(rm,,M /µm) ≲ −1.0, consistent with the
+small particles predicted by cloud microphysics models (e.g., D. Powell et al. 2019). Such particles naturally produce the strong spectral slope observed on the
+morning limb while exhibiting long settling timescales
+that favour vertically extended cloud structures. This
+interpretation is further supported by the retrieved large
+value of fM = 0.72+0.15
+−0.14 , which suggests a relatively homogeneous vertical aerosol distribution rather than a localised cloud deck. Compared to WASP-94 A b, where
+particle sizes of 0.1–1 µm were inferred (S. Mukherjee
+et al. 2026), we derive comparable or smaller particle
+sizes, potentially indicating less efficient particle growth
+or lofting.
+Independent observations further support this picture.
+The optical Kepler phase curve peaks after secondary
+eclipse (D. Angerhausen et al. 2015; L. J. Esteves et al.
+2015), indicating enhanced reflectivity on the western
+(morning) hemisphere. This is naturally explained by
+a higher cloud coverage on the morning side, consistent
+with our transmission spectroscopy results.
+The observed aerosol asymmetry also provides insight
+into their origin. Because aerosols are detected only
+on the morning limb, they are unlikely to consist pri-
+
+15
+
+marily of photochemical hazes produced on the dayside. Although photochemical models predict a range of
+haze abundances depending on the atmospheric structure, they do not produce hazier morning limbs than
+evening limbs (M. T. Mak et al. 2025). Instead, our results are naturally explained if condensates form on the
+nightside, are advected to the morning terminator, and
+subsequently evaporate as they circulate across the dayside (S. Mukherjee et al. 2026). Extending limb-resolved
+observations across a broader range of planetary temperatures and gravities, while simultaneously constraining
+particle sizes, will provide powerful new tests of cloud
+microphysics and atmospheric circulation in hot Jupiter
+atmospheres.
+4.3. Is CO2 enhanced on the morning limb?
+Although we do not find strong evidence for chemical
+asymmetries overall, the retrievals systematically allow
+for higher abundances on the morning limb. This is especially pronounced for CO2 , where on the evening limb
+we obtain only an upper limit of log(XCO2, E ) < −8.1,
+whereas the morning-limb abundance is constrained to
+log(XCO2, M ) = −4.89+0.91
+−0.97 . A similar asymmetry has
+been reported for WASP-107 b (M. M. Murphy et al.
+2025), with log(XCO2, M ) ≈ −3.6 and log(XCO2 , E ) ≈
+−5.2. Such limb-to-limb differences in CO2 abundance
+are qualitatively consistent with expectations from photochemistry (S.-M. Tsai et al. 2023; M. Zamyatina et al.
+2024, although we note that these works do not consider
+sub-solar metallicities.). However, models generally predict smaller contrasts than those inferred for Kepler12 b and WASP-107 b. Given the limited precision,
+additional observations of Kepler-12 b are required to
+robustly establish the magnitude of this potential asymmetry. More broadly, limb-resolved spectroscopy across
+a wider sample of giant exoplanets will be essential to
+determine whether large CO2 contrasts are common or
+not.
+4.4. Evidence for disequilibrium processes
+We find no evidence for CH4 in the atmosphere of
+Kepler-12 b, despite the relatively low temperatures on
+the morning limb. Under chemical equilibrium, such
+temperatures would predict CH4 abundances of around
+-6.5 to -4.5 between 10−4 and 10−1 bar, based on our
+elemental abundance constraints – in clear tension with
+our morning-limb upper limit of log(XCH4 , M ) < −7.5.
+This discrepancy provides evidence for disequilibrium
+processes, such as photochemistry or vertical and horizontal mixing, that could act to suppress the CH4 abundance. Similar depletions of CH4 relative to equilibrium expectations have been reported for WASP-39 b
+
+16
+(S. Constantinou & N. Madhusudhan 2024; A. Lueber
+et al. 2024; Z. Chen et al. 2025), WASP-107 b (A. Dyrek
+et al. 2024; L. Welbanks et al. 2024), and HD 189733 b
+(G. Fu et al. 2024), based on recent JWST observations.
+In contrast, our upper limit on NH3 is consistent with
+equilibrium predictions.
+We also find that Na and K are strongly depleted relative to chemical equilibrium expectations, with 95% upper limits of < −8.5 and < −10.0 for Na and K, respectively. These upper limits lie well below the log mixing
+ratios predicted for both the morning and evening limbs,
+of around -6.5 and -7.5 for Na and K, respectively, assuming that they scale with oxygen. This is consistent
+with similar findings for WASP-39 b, where Na and K
+are depleted by 2–3 dex relative the inferred metallicity
+based of C-, O-, and S-bearing species (S. Constantinou & N. Madhusudhan 2024). A possible explanation
+is condensation and potential night-side cold trapping,
+which may remove alkali species from the observable atmosphere (V. Parmentier et al. 2013; T. Kataria et al.
+2016).
+4.5. Possible evidence for atmospheric variability
+We find evidence for temporal variability in the transmission spectrum of Kepler-12 b based on two JWST observations obtained 71 days apart. As already indicated
+by the white-light analysis (see Section 2.3), the transit
+depth during the second visit is larger by 50+16
+−15 ppm.
+By jointly fitting the spectra from both epochs, we are
+able to investigate the origin and significance of this difference.
+The data strongly favour variability over a steadystate spectrum. We find that the observed changes
+can be reproduced by cloud variability, either through
+changes in cloud fraction or aerosol abundance. An alternative explanation is variability arising from stellar
+heterogeneities. Although this scenario is disfavoured
+by the Bayesian evidence, it nevertheless provides an acceptable fit to the limb-averaged observations and cannot be conclusively ruled out. Indeed, the observed signal may result from a combination of atmospheric and
+stellar effects. Overall, while the evidence for spectral
+variability is strong, its attribution to atmospheric or
+stellar variability remains more uncertain.
+Evidence for atmospheric variability in transiting exoplanets remains scarce. Recent analyses of repeated
+HST observations of the ultra-hot Jupiter WASP121 b have reported significantly larger variations in
+the dayside temperature structure between epochs (Q.
+Changeat et al. 2024). Our results demonstrate the
+potential of repeated JWST transmission spectroscopy
+to probe temporal changes in exoplanet atmospheres
+
+and provide tentative evidence that the atmospheric
+structure of a transiting giant exoplanet may evolve on
+timescales of months.
+4.6. The importance of covariance in limb-resolved
+spectroscopy
+A key advance of this work is the explicit treatment
+of covariance. This requires both estimating the covariance matrix of the spectra and propagating it through
+the retrieval analysis. Two primary sources of covariance are present. First, there is a strong negative covariance between the inferred morning and evening transit
+depths at a given wavelength (N. Espinoza & K. Jones
+2021). Second, uncertainties in shared parameters, such
+as the orbital geometry and limb-darkening coefficients,
+introduce correlated structure across wavelengths and
+between the two limbs. Consequently, the relative shape
+of the spectra is generally much better constrained than
+the absolute offset between the morning and evening
+spectra. We show the covariance matrix of the morning
+and evening spectra in Appendix F.
+Accounting for covariance is essential for robust atmospheric inference of limb-resolved spectra, as shown
+in this work. If neglected, the retrievals treat the two
+limbs as independent measurements and fail to utilise
+the additional information present in the covariance. In
+our analysis (see Section 3.3), this leads to substantially
+weaker constraints: the uncertainty of the log volumemixing ratio of H2 O increases by approximately a factor
+of two, while CO2 and H2 S are no longer detected. The
+impact is also reflected in the Bayesian evidence, which
+decreases dramatically (ln B = −176).
+Our framework also addresses a common challenge in
+limb-resolved spectroscopy: the uncertain absolute offset between the morning and evening spectra (N. Espinoza et al. 2024; M. M. Murphy et al. 2024a; G.
+Fu et al. 2025). By propagating uncertainties in the
+shared model parameters, we construct a covariance
+term (Σcommon ) that quantifies the uncertainty in the
+absolute transit depths. As a result, the absolute offset
+between the two spectra is no longer arbitrary, but instead becomes a well-defined quantity that is rigorously
+incorporated into the atmospheric retrievals.
+4.7. Future prospects
+The results presented here motivate several directions
+for future work. The pronounced cloud asymmetry and
+inferred particle sizes call for comparisons with cloud microphysics models. In particular, coupling cloud formation processes – such as nucleation, growth, and settling
+– with atmospheric dynamics will be crucial for understanding the persistence of a cloudy morning limb alongside a largely clear evening limb at observable pressures.
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+The large temperature contrast between the two limbs
+also provides an important constraints for general circulation models. Current models generally predict smaller
+terminator temperature contrasts, suggesting that key
+physical processes, such as atmospheric drag, radiative
+timescales, or cloud–radiation feedback, may need to be
+explored further to reproduce the observed behaviour.
+The possible evidence for temporal variability provides
+additional motivation to investigate the atmospheric dynamics underlying these differences. Detailed comparisons with disequilibrium chemistry models, including
+vertical and horizontal mixing, photochemistry, and condensation, will be essential for interpreting the apparent
+depletion of CH4 and alkali species in Kepler-12 b, as
+well as the tentative evidence for enhanced CO2 on the
+morning limb. Future observations will provide valuable additional constraints. In particular, upcoming
+JWST/MIRI LRS observations (GO Program 7849, PI:
+S. Moran & L. Alderson) will extend the spectral coverage into the mid-infrared, potentially enabling improved
+constraints on the aerosol composition.
+Taken together, these results highlight the power of
+multi-epoch, limb-resolved transmission spectroscopy.
+With JWST, we are no longer limited to static, onedimensional views of exoplanet atmospheres, but can
+begin to map their spatial structure and temporal evolution via transmission spectroscopy. Kepler-12 b provides
+a compelling example of this emerging frontier, revealing
+how atmospheric dynamics, chemistry, and cloud formation interact to shape the observable properties of giant
+exoplanets.
+
+17
+
+ACKNOWLEDGMENTS
+This work is based on observations made with the
+NASA/ESA/CSA JWST. The data were obtained from
+the Mikulski Archive for Space Telescopes at the Space
+Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc.,
+under NASA contract NAS 5-03127 for JWST. These
+observations are associated with JWST GO Program
+3969 (PIs: N. Espinoza & D. Powell). Support for program JWST GO Program 3969 was provided by NASA
+through a grant from the Space Telescope Science Institute. MH and DS acknowledges funding as part of
+JWST GO program 3969. MS and MCN acknowledges
+support from the Heising-Simons Foundation through
+the 51 Pegasi b fellowship. DAC is supported by the
+Max Planck Society. R.B. acknowledges support from
+FONDECYT Project 1241963. NJM acknowledges support via a UKRI Future Leaders Fellowship and extension [grant numbers MR/T040866/1 & MR/Z000122/1],
+a Science and Technology Facilities Council Consolidated Grant [ST/R000395/1] and the Leverhulme Trust
+through a research project grant [RPG-2020-82].
+DATA AVAILABILITY
+The JWST data presented in this article were obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute. The specific observations analyzed can be
+accessed via doi:10.17909/zetv-mj35. The transmission spectra of Kepler-12 b reported in this work
+are available on the Open Science Framework at
+doi:10.17605/OSF.IO/T654A.
+
+Facilities: JWST (NIRSpec)
+APPENDIX
+A. TREATMENT OF A MODELLING ISSUE IN
+
+CATWOMAN
+We identified an issue in the implementation of
+catwoman (before version 1.1.0; N. Espinoza & K. Jones
+2021; K. Jones & N. Espinoza 2022) that significantly
+impacted the inferred limb-resolved transmission spectra of Kepler-12 b. The issue originates from the computation of the angle, denoted as θ in N. Espinoza & K.
+Jones (2021), between the line that separates the two
+semicircles and the line extending from the centre of
+the planet to the centre of the star. This computation
+depends on the side of the star on which the planet is located, determined by the condition t > T0 (as specified
+in Table A.2 of N. Espinoza & K. Jones (2021)). How-
+
+ever, as initially implemented, this approach presents
+two main problems: first, the value of T0 used for this
+condition is fixed at model initiation and does not get
+updated if T0 is later changed. Second, the method fails
+when the value of T0 corresponds to an epoch different from the data, as it does not account for periodicity
+when evaluating this condition. Consequently, depending on how catwoman is used, the computation of the
+geometry may become inaccurate. To resolve these issues, we replaced the t > T0 condition with xp > 0,
+where xp is the x-position of the planet relative to the
+centre of the star. This change resolved the issues and
+is now implemented in the latest version of catwoman
+(version 1.1.0).
+
+u1
+
+log(a)
+
+7.5
+
+0.40
+0.35
+0.30
+0.25
+0.20
+0.15
+0.10
+0.05
+
+u2
+
+18
+
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+0.05
+0.10
+
+Free time scale
+Fixed time scale
+Constant model
+
+8.0
+8.5
+9.0
+
+log(c / s 1)
+
+0.6
+
+1.0
+
+1.8
+
+3.1
+
+5.4
+
+2.0
+2.5
+3.0
+3.5
+4.0
+0.6
+
+1.0
+
+1.8
+
+Wavelength ( m)
+
+3.1
+
+5.4
+
+Figure 9. Wavelength dependence of the GP kernel parameters. The top and bottom panels show the inferred GP
+amplitudes and timescales, respectively. The grey and black
+data points were obtained assuming fixed and free timescales,
+respectively. The orange lines represent the median models,
+as described in Appendix B, along with the 1σ intervals in a
+lighter shade of orange.
+B. NOISE CHARACTERISATION
+
+As mentioned in Section 2.2, we find strong evidence
+for time-correlated noise in the light curves, which could
+be due to instrumental systematics, stellar granulations,
+or both. Here, we characterise the wavelength dependence of this noise – finding it approximately wavelength
+independent at the current precision. To do this, we
+split the data into three large bins with R ≈ 1 and
+fit these light curves independently, while fixing the
+orbital parameters to those of Table 4, assuming no
+limb asymmetry. Using an exponential kernel, defined
+as κ(∆t) = ae−c∆t , we find that the GP amplitudes
+(i.e., variance) and time-scales are consistent across the
+wavelength bins, as illustrated in Figure 9. Note that
+the timescale is not well-constrained for the reddest
+data point (3.1-5.4 µm); however, we find that the
+95% upper limit is consistent with the data at shorter
+wavelengths. Therefore, to estimate the average of the
+timescale, we only used the two bins in the 0.6-3.1 µm
+range. Similarly, since the amplitude and timescale are
+strongly correlated, we fixed the GP timescale to the
+above average value and re-fit the light curves to obtain our final estimate of the amplitudes. As a result,
+we find average values of log(a) = −8.61 ± 0.08 and
+
+0.6
+
+0.9
+
+0.6
+
+0.9
+
+1.4
+
+2.2
+
+3.5
+
+5.4
+
+1.4
+
+2.2
+
+3.5
+
+5.4
+
+Wavelength ( m)
+
+Figure 10. Stellar limb-darkening coefficients (LDCs) of
+Kepler-12 in the NIRSpec PRISM bandpass. The black data
+points correspond to the empirical LDCs at R = 5. The
+green curves represent the median model along with the 1σ
+and 2σ contours in lighter shades of green. The yellow points
+correspond to the binned model. The dashed curves show the
+median model without any offsets. The model is described
+in Appendix C.
+
+log(c/s−1 ) = −2.96 ± 0.24, which we adopt for the spectroscopic light curve fitting.
+C. STELLAR LIMB DARKENING
+
+Stellar limb darkening is an important consideration
+for transmission spectroscopy (e.g., N. Espinoza & A.
+Jordán 2015). Several approaches have been used in the
+literature when it comes to JWST transmission spectroscopy, ranging from interdependently fitting the limbdarkening coefficients (LDCs) for each light curve to using values predicted by stellar models (either directly or
+as priors, see e.g., Z. Rustamkulov et al. 2023; L. Alderson et al. 2023; A. D. Feinstein et al. 2023). In this work,
+we adopt a hybrid approach where we fit a global model
+to the empirical LDCs.
+First, we bin the light curves to a resolution of R = 5
+and fit these using the the system properties in Table 4,
+assuming no limb-asymmetry. As for the analysis of
+the white light curves, we utilise quadratic LDCs using the parametrisation by D. M. Kipping (2013) and
+fitted for an exponential trend using the parametrisa-
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+tion described in Appendix D. We jointly fitted both
+visits, used the wavelength-independent GP parameters
+derived in Appendix B, and fitted for a white noise inflation parameter. Next, we construct a model of the
+LDCs using the MPS-ATLAS stellar model grid (MPS1;
+N. M. Kostogryz et al. 2022, 2024). For each wavelength bin, we generate a synthetic (noiseless) light curve
+with spotrod21 (B. Béky et al. 2014) using the intensity profile from the stellar model (while taking into
+account the spectral resolution and throughput function of NIRSpec PRISM), as a function of metallicity [Fe/H], surface gravity log(g) and effective temperature Teff . We then fit these light curves to obtain the
+model LDCs (I. D. Howarth 2011), which we repeat
+across a grid of [Fe/H] ∈ [−0.3, 0.3], log(g) ∈ [4.0, 5.0]
+and Teff ∈ [5500 K, 6500 K].
+We then use the empirical LDCs in combination with
+the above model to fit for the stellar properties (three
+parameters), wavelength-independent offsets for u1 and
+u2 (two parameters), and an error inflation parameter
+(one parameter). We allow for potential offsets since
+previous work have suggested that these are needed
+to fit similar JWST data (e.g., Z. Rustamkulov et al.
+2023). For each model evaluation, we linearly interpolate the model LDCs to the desired stellar properties.
+We construct a likelihood function that accounts for
+the covariance between u1 and u2 and use MultiNest
+to sample from the posterior distribution. We adopt
+[Fe/H] ∼ N (0.01, 0.05), log(g) ∼ N (4.17, 0.02) as informative priors, based on stellar parameters derived from
+spectroscopy (as described in Appendix E). For the temperature, we first adopt Teff ∼ U (5500 K, 6500 K). This
+results in a posterior constraint of Teff = 6101 ± 91 K,
+which is in good agreement with the value of 6100 ±
+100 K derived from spectroscopy. For the final fit, we
+adopt Teff ∼ N (6100 K, 100 K) as the prior for the temperature to be consistent with the treatment of the other
+parameters.
+As shown in Figure 10, the resulting model fits the
+data well. We find that significant offsets are needed,
+both in u1 and u2 , suggesting that the wavelengthdependence of the LDCs is well described by the stellar
+model, while the average is not. The inferred offsets of
+0.0457 ± 0.0079 and −0.0931 ± 0.0098 for u1 and u2 , respectively, indicate that the stellar limb of Kepler-12 is
+brighter than predicted by the stellar models, similar to
+WASP-39 (Z. Rustamkulov et al. 2023). For robustness,
+we also adopt the ATLAS9 stellar model grid (R. Kurucz 1993) and find that it provides a comparable model
+21 We employ spotrod to numerically compute transit light curves
+
+using custom stellar intensity profiles.
+
+19
+
+fit (| ln B| = 0.2) and a consistent temperature estimate
+(6190 ± 86 K, using broad priors). Finally, with these
+fitted parameters in hand, we generate model LDCs at
+native resolution for the spectroscopic light curve fitting.
+In summary, this framework not only enables us to determine precise LDCs, but it also demonstrates that it
+is possible to independently infer stellar effective temperatures from the wavelength dependence of the LDCs
+using high-quality JWST data. Future work is needed
+to assess whether this is applicable to other stellar types.
+D. TREATMENT OF LIGHT-CURVE TRENDS
+
+We utilise the following parametrisation to model the
+exponential trends in the light curves:
+Fobs (t) = F⋆ ((1 + A)(1 − w) + w) ,
+w=
+
+1 − e−(t−tstart )/τ
+,
+1 − e−(tend −tstart )/τ
+
+(D1)
+
+where Fobs (tstart ) = F⋆ (1 + A) and Fobs (tend ) = F⋆
+are the fluxes at the beginning and end of the observation, respectively, independent of the timescale τ . Moreover, for large values of τ , we have w(τ → ∞) =
+(t − tstart )/(tend − tstart ), such that equation (D1) reduces to a straight line between the two endpoints.
+This parametrisation provides a natural way to interpolate between an exponential and a linear function while
+avoiding strong degeneracies between the parameters.
+Next, we characterise the wavelength dependence of
+the exponential trends in the R = 5 light curves (see
+Appendix C) to inform the fitting of the spectroscopic
+light curves. As shown in Figure 11, we find that the amplitudes of the exponential trends are strongest at short
+wavelengths, reaching a level of around 0.1%. Furthermore, apart from an overall offset in the amplitudes,
+the wavelength dependence appears to be consistent between the two visits. The fact that we observe these exponential trends in two independent visits, with similar
+characteristics, may suggests that the cause is instrumental. Previous works have also invoked exponential
+trends to explain the light curves of NIRSpec time-series
+observations (Z. Rustamkulov et al. 2023; B. Cassese
+et al. 2026; D. Kipping et al. 2026), further indicating a
+systematic effect.
+Detector settling is a possible explanation for the observed trends, similar to what has been reported for
+MIRI (e.g., J. Bouwman et al. 2023; T. J. Bell et al.
+2024). Recent investigations into the detector settling
+behaviour of MIRI have found evidence that the settling timescale depends on the flux incident on the pixels (N. J. Connors et al. 2025; M. Holmberg et al. 2026).
+For this reason, we investigate this potential dependence
+
+0.0
+
+log( / days)
+
+1200
+1000
+800
+600
+400
+200
+0
+200
+400
+
+Visit 1 (minus 300 ppm)
+Visit 2
+0.6
+
+0.9
+
+1.4
+
+2.2
+
+Wavelength ( m)
+
+0.4
+0.6
+0.8
+
+3.5
+
+5.4
+
+Figure 11. Amplitudes of the light-curve exponential settling trends as a function of wavelength and visit. After
+applying an offset of -300 ppm, the wavelength dependence
+is consistent between the two visits.
+
+in our NIRSpec observations. Figure 12 shows the measured timescales as a function of the mean flux of each
+wavelength bin. We find that regions of high flux, corresponding to short wavelengths, have shorter exponential
+timescales, while at lower fluxes we derive only limits.
+Using these empirical constraints, we fit a linear relation
+using the form
+log(τ ) = p1 log(Fλ ) + p2 ,
+
+0.2
+
+(D2)
+
+where τ is the timescale (in days), Fλ is the flux (in
+DN/s), and p1 and p2 are dimensionless constants. We
+fit this relationship to the data by constructing an empirical likelihood function using the posterior samples of
+the exponential timescales for each bin. We take this approach because the marginal posterior distributions are
+not normally distributed. The resulting model fit is displayed in Figure 12. In contrast, when we fit only a constant value (i.e., p1 = 0), the fit is poorer (ln B = −2.7).
+With the inferred constraints on p1 and p2 , we proceed
+to predict the exponential timescale at native resolution, which we then utilise to fit the spectroscopic light
+curves. For added robustness, we also analyse the NIRSpec PRISM observation of HAT-P-65 b within our program (JWST GO 3969) and find a similar correlation
+between the exponential timescale and flux.
+Finally, we assess the impact of imposing the above
+timescale–flux relation on the inferred transmission
+spectrum. We compare the nominal limb-averaged spectrum, which adopts this relation, to a version in which
+the timescale is treated as a free parameter. For this
+comparison, we use the second visit. The difference between the spectra is shown in Figure 13 (green curve).
+
+3.4
+
+3.6
+
+3.8
+
+4.0
+
+4.2
+
+4.4
+
+4.6
+
+log(flux / (DN s 1) )
+
+4.8
+
+Figure 12. Exponential settling timescale of the light curves
+as a function of flux. For reference, flux lower than 104 DN/s
+corresponds to wavelengths longer than 2.5 µm.
+
+Linear - Exp (fixed)
+Exp (free) - Exp (fixed)
+
+300
+
+Transit depth
+difference (ppm)
+
+Exponential amplitude (ppm)
+
+20
+
+200
+100
+0
+100
+200
+300
+1
+
+2
+
+3
+
+4
+
+Wavelength ( m)
+
+5
+
+Figure 13. Difference between transmission spectra from
+the second visit derived under different trend assumptions.
+The green curves show the difference between spectra obtained when the exponential timescale is treated as a free
+parameter and when it is fixed to the relation derived in
+Appendix D. The pink curves show the difference between
+spectra obtained using an exponential trend and a linear
+trend. The faint curves indicate the raw differences, while
+the opaque curves show a smoothed version for clarity. The
+grey curves indicate the 1σ uncertainties.
+
+We find no systematic differences, with most data points
+consistent within uncertainties. We therefore conclude
+that fixing the exponential timescale according to the
+above relation does not bias the inferred transmission
+spectrum. The advantage of this approach is improved
+precision: the spectrum is ∼15% more precise below
+1.7 µm, with the gain decreasing toward longer wave-
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+Parameter
+
+Value
+
+Teff (K)
+
+6100 ± 100
+
+[Fe/H] (dex)
+
+0.01 ± 0.05
+
+v sin(i) (km/s)
+
+3.3 ± 0.5
+
+log(g) (dex)
+
+4.17 ± 0.02
+
+M⋆ (M⊙ )
+
+1.13 ± 0.04
+
+R⋆ (R⊙ )
+
+1.45 ± 0.02
+
+21
+
+Table 3. Stellar properties of Kepler-12 derived in this work
+using HIRES data.
+
+lengths. In contrast, adopting a linear trend significantly biases the transit depth at wavelengths shorter
+than ∼3.5 µm, by up to ∼100 ppm at 1 µm (see the pink
+curve in Figure 13). Such biases can affect inferences of
+atmospheric scattering slopes or stellar heterogeneity.
+E. STELLAR PROPERTIES OF KEPLER-12
+
+We computed the atmospheric stellar parameters
+for Kepler-12 using publicly available HIRES spectra.
+We downloaded the raw HIRES data associated with
+Kepler-12 obtained on 2009-09-05. We processed the
+data with the ceres pipeline (R. Brahm et al. 2017a)
+to generate the wavelength calibrated and continumm
+normalised spectrum. Then we used the zaspe code
+(R. Brahm et al. 2017b) to obtain the atmospheric parameters from the high resolution spectrum. zaspe uses
+synthetic spectra generated with the ATLAS9 models
+(R. L. Kurucz 1979; F. Castelli & R. L. Kurucz 2003)
+that are compared to the observed spectrum in the spectral regions that are the most sensitive ones to changes
+in the stellar parameters. Reliable uncertainties in the
+atmospheric parameters are computed by taking into
+account that the main error budget originates from systematic mismatches between the observed spectrum and
+the best fit model. We provide the derived properties in
+Table 3.
+F. COVARIANCE MATRIX
+
+Figure 14 shows the covariance matrix for the timeaveraged morning and evening spectra. The construction of this matrix is described in Section 2.4, which is
+then utilised for the limb-resolved retrievals outlined in
+Section 3.3.
+G. A COMPUTATIONALLY OPTIMISED
+
+FORWARD MODEL
+We optimised the implementation of the POSEIDON
+(R. J. MacDonald & N. Madhusudhan 2017; R. J. Mac-
+
+Figure 14.
+The full covariance matrix of the morning
+and evening spectra at native spectral resolution (binned
+over every two detector pixels), corresponding to the average spectra from both visits. The first 210 spectral channels
+correspond to the evening spectrum, and the remaining 210
+channels correspond to the morning spectrum. Within each
+quadrant, the off-diagonal covariance is approximately constant at ± 4 × 10−8 , corresponding to a shared baseline uncertainty of approximately 200 ppm for each spectrum. This
+is the covariance matrix used for the retrievals in Section 3.3.
+
+Donald & N. K. Lewis 2022; R. J. MacDonald & N. Madhusudhan 2024) transmission-spectrum forward model
+to improve computational performance. To leverage
+GPU acceleration, we implemented the majority of the
+forward-model calculations using MLX (A. Hannun et al.
+2023). After generating the atmospheric profiles and
+setting up the geometry, the calculations of extinction
+coefficients, radiative transfer, spectral convolution, and
+binning are performed in a fully vectorised manner. We
+also optimised the interpolation of aerosol cross sections. Retrievals performed with this optimised version reproduce the results obtained with the standard
+POSEIDON implementation. These optimisations make
+repeated forward-model evaluations more computationally tractable for the limb-resolved retrieval framework
+developed in this work. For a representative model containing 100 atmospheric layers, 11 gas species, patchy
+Mie-scattering aerosols, and 47,825 wavelength points
+(R = 20,000 between 0.5–5.5 µm), the optimised implementation requires 5.5 ms per forward-model evaluation
+on an Apple M3 Max chip with 40 GPU cores and 64 GB
+of unified memory. Under the same conditions, the stan-
+
+22
+dard POSEIDON implementation requires 246.1 ms when
+executed on a single CPU thread.
+In addition to the optimisations mentioned above, we
+also addressed an issue related to the implementation
+of patchy clouds in version 1.3.2 of POSEIDON. In the
+standard implementation, the cloud fraction ϕ and the
+parameter f , which determines the vertical aerosol profile, were mapped to the same value. As a result, f was
+set internally to the value of ϕ, while the input value
+of f was left unused. By resolving this, we are able to
+retrieve both parameters.
+
+I. ATMOSPHERIC RETRIEVAL CONSTRAINTS
+
+We present the full set of priors and parameter estimates from the atmospheric retrieval analysis of Kepler12 b in Tables 5 and 6. Details of the retrieval analysis
+are provided in Section 3.
+
+J. INDIVIDUAL-VISIT MORNING AND EVENING
+
+SPECTRA
+
+H. SYSTEM PARAMETERS
+
+Table 4 presents the Kepler-12 b system parameters
+derived from the white light curve analysis of both visits (see Section 2.2), along with the adopted priors. We
+consider two standard white light curve models: one
+including limb asymmetries and one without. All parameters are consistent between the two models.
+
+Figure 15 shows the morning and evening spectra of
+the two visits, along with retrieved atmospheric models.
+The retrieved parameters for both visits are given in
+Table 6. Note that the time variability of these spectra is
+more uncertain than that of the limb-averaged spectra,
+as discussed in Sections 2.3 and 3.5.
+
+REFERENCES
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664, doi: 10.1038/s41586-022-05591-3
+Angerhausen, D., DeLarme, E., & Morse, J. A. 2015,
+PASP, 127, 1113, doi: 10.1086/683797
+Armstrong, D. J., de Mooij, E., Barstow, J., et al. 2016,
+Nature Astronomy, 1, 0004, doi: 10.1038/s41550-016-0004
+Asplund, M., Amarsi, A. M., & Grevesse, N. 2021, A&A,
+653, A141, doi: 10.1051/0004-6361/202140445
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Béky, B., Kipping, D. M., & Holman, M. J. 2014, MNRAS,
+442, 3686, doi: 10.1093/mnras/stu1061
+Bell, T. J., Zhang, M., Cubillos, P. E., et al. 2019, MNRAS,
+489, 1995, doi: 10.1093/mnras/stz2018
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024, Nature
+Astronomy, 8, 879, doi: 10.1038/s41550-024-02230-x
+Biller, B. 2017, The Astronomical Review, 13, 1,
+doi: 10.1080/21672857.2017.1303105
+Bonomo, A. S., Desidera, S., Benatti, S., et al. 2017, A&A,
+602, A107, doi: 10.1051/0004-6361/201629882
+Bourrier, V., Ehrenreich, D., Lendl, M., et al. 2020, A&A,
+635, A205, doi: 10.1051/0004-6361/201936640
+Bouwman, J., Kendrew, S., Greene, T. P., et al. 2023,
+PASP, 135, 038002, doi: 10.1088/1538-3873/acbc49
+Brahm, R., Jordán, A., & Espinoza, N. 2017a, PASP, 129,
+034002, doi: 10.1088/1538-3873/aa5455
+
+Brahm, R., Jordán, A., Hartman, J., & Bakos, G. 2017b,
+MNRAS, 467, 971, doi: 10.1093/mnras/stx144
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+A&A, 564, A125, doi: 10.1051/0004-6361/201322971
+Bushouse, H. 2020, in Astronomical Society of the Pacific
+Conference Series, Vol. 527, Astronomical Data Analysis
+Software and Systems XXIX, ed. R. Pizzo, E. R. Deul,
+J. D. Mol, J. de Plaa, & H. Verkouter, 583
+Cassese, B., Kipping, D., Changeat, Q., et al. 2026, AJ,
+171, 150, doi: 10.3847/1538-3881/ae3a81
+Castelli, F., & Kurucz, R. L. 2003, in IAU Symposium, Vol.
+210, Modelling of Stellar Atmospheres, ed. N. Piskunov,
+W. W. Weiss, & D. F. Gray, A20.
+https://arxiv.org/abs/astro-ph/0405087
+Changeat, Q., Skinner, J. W., Cho, J. Y.-K., et al. 2024,
+ApJS, 270, 34, doi: 10.3847/1538-4365/ad1191
+Chen, Z., Ji, J., Chen, G., Yan, F., & Tan, X. 2025, AJ,
+169, 294, doi: 10.3847/1538-3881/adc803
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+MNRAS, 493, 1531, doi: 10.1093/mnras/staa229
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 4638, doi: 10.1093/mnras/stz2778
+Connors, N. J., Monaghan, C., Benneke, B., & Dang, L.
+2025, ApJL, 989, L11, doi: 10.3847/2041-8213/adee0d
+Constantinou, S., & Madhusudhan, N. 2024, MNRAS, 530,
+3252, doi: 10.1093/mnras/stae633
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51,
+doi: 10.1038/s41586-023-06849-0
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+Parameter
+
+Prior
+
+Value (limb-averaged)
+
+Value (limb-resolved)
+
+P (days)
+
+N(4.4379637, 0.0000002)
+
+4.437963747+0.000000022
+−0.000000022
+
+4.43796370+0.00000016
+−0.00000016
+
+T0 (BJD)
+
+N(55003.50835, 0.00002)
+
+55003.508350+0.000019
+−0.000019
+
+-
+
+U(55003.50735, 55003.50935)
+
+-
+
+55003.50859+0.00027
+−0.00028
+
+√
+e cos ω
+
+N(-0.001, 0.054)
+
+0.000+0.049
+−0.051
+
+−0.001+0.050
+−0.048
+
+√
+e sin ω
+
+N(0.001, 0.114)
+
+−0.006+0.068
+−0.067
+
+−0.004+0.067
+−0.065
+
+b
+
+N(0.174, 0.011)
+
+0.1797+0.0081
+−0.0081
+
+0.1803+0.0079
+−0.0082
+
+ρ⋆ (ρ⊙ )
+
+N(0.354, 0.017)
+
+0.3503+0.0064
+−0.0056
+
+0.3501+0.0058
+−0.0055
+
+q1
+
+U(0, 1)
+
+0.1059+0.0064
+−0.0058
+
+0.1061+0.0062
+−0.0058
+
+q2
+
+U(0, 1)
+
+0.353+0.023
+−0.023
+
+0.352+0.022
+−0.022
+
+(Rp /R⋆ )1
+
+U(0.108, 0.126)
+
+0.118933+0.000085
+−0.000084
+
+†
+0.118929+0.000079
+−0.000080
+
+(Rp /R⋆ )2
+
+U(0.108, 0.126)
+
+0.119135+0.000081
+−0.000081
+
+†
+0.119140+0.000079
+−0.000077
+
+(Rp, E /R⋆ )1
+
+U(0.108, 0.126)
+
+-
+
+0.1171+0.0018
+−0.0017
+
+(Rp, E /R⋆ )2
+
+U(0.108, 0.126)
+
+-
+
+0.1180+0.0017
+−0.0017
+
+(Rp, M /R⋆ )1
+
+U(0.108, 0.126)
+
+-
+
+0.1208+0.0016
+−0.0017
+
+(Rp, M /R⋆ )2
+
+U(0.108, 0.126)
+
+-
+
+0.1203+0.0017
+−0.0017
+
+i (deg)
+
+-
+
+†
+88.715+0.062
+−0.060
+
+†
+88.709+0.063
+−0.060
+
+a/R⋆
+
+-
+
+†
+8.008+0.048
+−0.043
+
+†
+8.007+0.044
+−0.042
+
+u1
+
+-
+
+†
+0.2298+0.0087
+−0.0091
+
+†
+0.2296+0.0086
+−0.0087
+
+u2
+
+-
+
+†
+0.096+0.018
+−0.017
+
+†
+0.096+0.017
+−0.017
+
+23
+
+Table 4. Inferred system parameters of Kepler-12 b using our two NIRSpec PRISM visits. The prior distributions on the period
+√
+√
+P , mid-transit time T0 , impact parameter b, stellar density ρ⋆ , e cos ω, and e sin ω are obtained from J. J. Fortney et al.
+(2011). The prior distribution on the planet-to-star radius ratios (Rp /R⋆ )i corresponds to the Kepler transit depth ±2000 ppm.
+The limb-darkening parameters q1 and q2 represent the quadratic limb-darkening parametrisation by D. M. Kipping (2013). We
+give T0 in terms of BJD − 2400000.5 days. Derived parameters are denoted with † .
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+
+580, 597, doi: 10.1038/s41586-020-2107-1
+
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+
+Espinoza, N., & Jones, K. 2021, AJ, 162, 165,
+
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, Monthly
+
+doi: 10.3847/1538-3881/ac134d
+Espinoza, N., & Jordán, A. 2015, MNRAS, 450, 1879,
+doi: 10.1093/mnras/stv744
+Espinoza, N., & Jordán, A. 2015, Monthly Notices of the
+Royal Astronomical Society, 450, 1879,
+doi: 10.1093/mnras/stv744
+
+Notices of the Royal Astronomical Society, 398, 1601,
+doi: 10.1111/j.1365-2966.2009.14548.x
+Foreman-Mackey, D., Agol, E., Ambikasaran, S., & Angus,
+R. 2017, AJ, 154, 220, doi: 10.3847/1538-3881/aa9332
+Fortney, J. J., Shabram, M., Showman, A. P., et al. 2010,
+
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+
+ApJ, 709, 1396, doi: 10.1088/0004-637X/709/2/1396
+
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+
+Fortney, J. J., Demory, B.-O., Désert, J.-M., et al. 2011,
+
+Esteves, L. J., De Mooij, E. J. W., & Jayawardhana, R.
+
+The Astrophysical Journal Supplement Series, 197, 9,
+
+2015, ApJ, 804, 150, doi: 10.1088/0004-637X/804/2/150
+
+doi: 10.1088/0067-0049/197/1/9
+
+24
+Parameter
+
+Prior
+
+Visit 1
+
+Visit 2
+
+Combined
+
+log(Pref /bar)
+
+U(-6, 0)
+
+−2.30+0.17
+−0.17
+
+−1.77+0.16
+−0.19
+
+−2.09+0.12
+−0.13
+
+Tiso (K)
+
+U(450, 2000)
+
+1237+93
+−105
+
+1290+100
+−110
+
+1346+69
+−74
+
+log(XH2 O )
+
+U(-12, -0.3)
+
+−4.04+0.20
+−0.16
+
+−4.52+0.14
+−0.13
+
+−4.39+0.12
+−0.11
+
+log(XCO2 )
+
+U(-12, -0.3)
+
+−7.06+0.27
+−0.31
+
+−8.54+0.52
+−1.31
+
+−7.61+0.20
+−0.22
+
+log(XH2 S )
+
+U(-12, -0.3)
+
+−4.57+0.21
+−0.22
+
+< −5.7
+
+−5.09+0.18
+−0.21
+
+log(XCO )
+
+U(-12, -0.3)
+
+< −4.7
+
+< −5.2
+
+< −4.8
+
+log(XCH4 )
+
+U(-12, -0.3)
+
+< −8.0
+
+< −8.3
+
+< −8.3
+
+log(XNH3 )
+
+U(-12, -0.3)
+
+< −6.6
+
+< −7.0
+
+< −6.8
+
+log(XHCN )
+
+U(-12, -0.3)
+
+< −7.3
+
+< −8.1
+
+< −8.0
+
+log(XC2 H2 )
+
+U(-12, -0.3)
+
+< −7.7
+
+< −8.2
+
+< −8.1
+
+log(XSO2 )
+
+U(-12, -0.3)
+
+< −6.6
+
+< −7.5
+
+< −7.1
+
+log(XNa )
+
+U(-12, -0.3)
+
+< −6.9
+
+< −7.9
+
+< −8.4
+
+log(XK )
+
+U(-12, -0.3)
+
+< −9.2
+
+< −10.2
+
+< −10.1
+
+log(Pdeck /bar)
+
+U(-3, 2)
+
+−0.5+1.5
+−1.3
+
+−0.2+1.2
+−1.1
+
+−0.1+1.3
+−1.3
+
+log(rm /µm)
+
+U(-3, 1)
+
+−1.36+0.34
+−0.29
+
+−1.05+0.31
+−0.42
+
+−0.98+0.21
+−0.33
+
+log(nmax, MgSiO3 )
+
+U(0, 25)
+
+12.6+3.7
+−3.1
+
+12.6+6.0
+−4.3
+
+10.6+4.7
+−2.6
+
+ϕ
+
+U(0, 1)
+
+0.379+0.078
+−0.062
+
+0.480+0.086
+−0.067
+
+0.414+0.045
+−0.043
+
+f
+
+U(0, 1)
+
+0.54+0.18
+−0.14
+
+0.32+0.19
+−0.10
+
+0.54+0.23
+−0.16
+
+Table 5. Retrieved atmospheric parameters for the limb-averaged analysis of Kepler-12 b, as described in Sections 3.2 and 3.5.
+
+Fortune, M., Gibson, N. P., Diamond-Lowe, H., et al. 2025,
+A&A, 701, A25, doi: 10.1051/0004-6361/202554198
+Fu, G., Welbanks, L., Deming, D., et al. 2024, Nature, 632,
+752, doi: 10.1038/s41586-024-07760-y
+Fu, G., Mukherjee, S., Stevenson, K. B., et al. 2025, ApJL,
+989, L17, doi: 10.3847/2041-8213/adf20f
+Gandhi, S., Kesseli, A., Snellen, I., et al. 2022, MNRAS,
+515, 749, doi: 10.1093/mnras/stac1744
+Hannun, A., Digani, J., Katharopoulos, A., & Collobert, R.
+2023, MLX: Efficient and flexible machine learning on
+Apple silicon, https://github.com/ml-explore
+Hoeijmakers, H. J., Cabot, S. H. C., Zhao, L., et al. 2020,
+A&A, 641, A120, doi: 10.1051/0004-6361/202037437
+Holmberg, M., & Madhusudhan, N. 2023, MNRAS, 524,
+377, doi: 10.1093/mnras/stad1580
+Holmberg, M., Madhusudhan, N., Binet, M., et al. 2026,
+ApJL, 1005, L53, doi: 10.3847/2041-8213/ae6640
+
+Horne, K. 1986, Publications of the Astronomical Society of
+the Pacific, 98, 609, doi: 10.1086/131801
+Howarth, I. D. 2011, MNRAS, 418, 1165,
+doi: 10.1111/j.1365-2966.2011.19568.x
+Jackson, B., Adams, E., Sandidge, W., Kreyche, S., &
+Briggs, J. 2019, AJ, 157, 239,
+doi: 10.3847/1538-3881/ab1b30
+Jones, K., & Espinoza, N. 2022, Journal of Open Source
+Software, 7, 2382, doi: 10.21105/joss.02382
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, ApJ,
+821, 9, doi: 10.3847/0004-637X/821/1/9
+Kesseli, A. Y., & Snellen, I. A. G. 2021, ApJL, 908, L17,
+doi: 10.3847/2041-8213/abe047
+Kipping, D., Cassese, B., Changeat, Q., et al. 2026, AJ,
+172, 76, doi: 10.3847/1538-3881/ae743d
+Kipping, D. M. 2013, MNRAS, 435, 2152,
+doi: 10.1093/mnras/stt1435
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+Parameter
+
+Prior
+
+Visit 1
+
+Visit 2
+
+Combined
+
+log(Pref /bar)
+
+U(-6, 0)
+
+−2.07+0.10
+−0.13
+
+−1.65+0.06
+−0.08
+
+−1.85+0.07
+−0.07
+
+Tiso, E (K)
+
+U(450, 2000)
+
+1512+74
+−73
+
+1558+75
+−65
+
+1545+54
+−54
+
+Tiso, M (K)
+
+U(450, 2000)
+
+960+130
+−110
+
+740+130
+−110
+
+881+100
+−94
+
+log(XH2 O )
+
+U(-12, -0.3)
+
+−4.27+0.14
+−0.13
+
+−4.53+0.12
+−0.11
+
+−4.44+0.10
+−0.09
+
+log(XCO2 )
+
+U(-12, -0.3)
+
+−7.26+0.25
+−0.27
+
+−8.62+0.54
+−1.37
+
+−7.75+0.19
+−0.22
+
+log(XH2 S )
+
+U(-12, -0.3)
+
+−4.83+0.20
+−0.22
+
+< −5.9
+
+−5.33+0.18
+−0.25
+
+log(XCO )
+
+U(-12, -0.3)
+
+< −5.3
+
+< −5.3
+
+< −5.7
+
+log(Pdeck, E /bar)
+
+U(-3, 2)
+
+0.55+0.97
+−0.98
+
+0.45+1.00
+−0.95
+
+0.44+1.04
+−0.89
+
+log(Pdeck, M /bar)
+
+U(-3, 2)
+
+0.2+1.2
+−1.2
+
+0.45+0.96
+−0.96
+
+0.4+1.0
+−1.0
+
+log(rm, E /µm)
+
+U(-3, 1)
+
+−1.60+1.38
+−0.92
+
+−1.65+1.35
+−0.90
+
+−1.61+1.43
+−0.93
+
+log(rm, M /µm)
+
+U(-3, 1)
+
+−1.34+0.27
+−0.28
+
+−1.38+0.27
+−0.27
+
+−1.23+0.22
+−0.27
+
+log(nmax, MgSiO3 , E )
+
+U(0, 25)
+
+6.8+6.8
+−4.6
+
+6.7+6.4
+−4.4
+
+6.6+6.7
+−4.5
+
+log(nmax, MgSiO3 , M )
+
+U(0, 25)
+
+11.8+2.6
+−2.3
+
+11.6+2.2
+−2.0
+
+11.0+2.4
+−1.9
+
+fE
+
+U(0, 1)
+
+0.36+0.38
+−0.26
+
+0.34+0.37
+−0.24
+
+0.38+0.39
+−0.28
+
+fM
+
+U(0, 1)
+
+0.68+0.16
+−0.14
+
+0.75+0.14
+−0.15
+
+0.72+0.15
+−0.14
+
+25
+
+Table 6. Retrieved atmospheric parameters for the limb-resolved analysis of Kepler-12 b, as described in Sections 3.3 and 3.5.
+Kitzmann, D., & Heng, K. 2018, MNRAS, 475, 94,
+doi: 10.1093/mnras/stx3141
+Kitzmann, D., Stock, J. W., & Patzer, A. B. C. 2024,
+MNRAS, 527, 7263, doi: 10.1093/mnras/stad3515
+Komacek, T. D., & Showman, A. P. 2020, ApJ, 888, 2,
+doi: 10.3847/1538-4357/ab5b0b
+Kostogryz, N. M., Witzke, V., Shapiro, A. I., et al. 2022,
+A&A, 666, A60, doi: 10.1051/0004-6361/202243722
+Kostogryz, N. M., Shapiro, A. I., Witzke, V., et al. 2024,
+Nature Astronomy, 8, 929,
+doi: 10.1038/s41550-024-02252-5
+Kreidberg, L. 2015, Publications of the Astronomical
+Society of the Pacific, 127, 1161, doi: 10.1086/683602
+Kurucz, R. 1993, Robert Kurucz CD-ROM, 13
+Kurucz, R. L. 1979, ApJS, 40, 1, doi: 10.1086/190589
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+Line, M. R., & Parmentier, V. 2016, ApJ, 820, 78,
+doi: 10.3847/0004-637X/820/1/78
+Lines, S., Mayne, N. J., Boutle, I. A., et al. 2018, A&A,
+615, A97, doi: 10.1051/0004-6361/201732278
+
+Louden, T., & Wheatley, P. J. 2015, The Astrophysical
+Journal Letters, 814, L24,
+doi: 10.1088/2041-8205/814/2/L24
+Lueber, A., Novais, A., Fisher, C., & Heng, K. 2024, A&A,
+687, A110, doi: 10.1051/0004-6361/202348802
+MacDonald, R. J., & Lewis, N. K. 2022, ApJ, 929, 20,
+doi: 10.3847/1538-4357/ac47fe
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+MacDonald, R. J., & Madhusudhan, N. 2024, POSEIDON:
+Multidimensional atmospheric retrieval of exoplanet
+spectra,, Astrophysics Source Code Library, record
+ascl:2412.028 http://ascl.net/2412.028
+Madhusudhan, N., Agúndez, M., Moses, J. I., & Hu, Y.
+2016, SSRv, 205, 285, doi: 10.1007/s11214-016-0254-3
+Madhusudhan, N., Sarkar, S., Constantinou, S., et al. 2023,
+ApJL, 956, L13, doi: 10.3847/2041-8213/acf577
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637x/707/1/24
+Mak, M. T., Sergeev, D. E., Mayne, N. J., et al. 2025,
+MNRAS, 542, 1873, doi: 10.1093/mnras/staf1250
+Mukherjee, S., Sing, D. K., Fu, G., et al. 2026, Science, 392,
+858, doi: 10.1126/science.adx5903
+
+26
+
+Figure 15. Same as Figure 4, but showing both visits separately. The data is binned to R = 15 for clarity. The blue and orange
+data points and models correspond to visit 1 and 2, respectability. The morning model spectra have been offset +67 ppm while
+the evening model spectra have been offset −67 ppm for visual clarity.
+Mullens, E., Lewis, N. K., & MacDonald, R. J. 2024, ApJ,
+977, 105, doi: 10.3847/1538-4357/ad8575
+Murphy, M. M., Beatty, T. G., & Apai, D. 2024a, ApJ,
+974, 179, doi: 10.3847/1538-4357/ad7114
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024b,
+Nature Astronomy, 8, 1562,
+doi: 10.1038/s41550-024-02367-9
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2025,
+AJ, 170, 61, doi: 10.3847/1538-3881/addf38
+Neveu-VanMalle, M., Queloz, D., Anderson, D. R., et al.
+2014, A&A, 572, A49, doi: 10.1051/0004-6361/201424744
+Pai Asnodkar, A., Wang, J., Eastman, J. D., et al. 2022,
+AJ, 163, 155, doi: 10.3847/1538-3881/ac51d2
+Parmentier, V., Showman, A. P., & Lian, Y. 2013, A&A,
+558, A91, doi: 10.1051/0004-6361/201321132
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, ApJ,
+887, 170, doi: 10.3847/1538-4357/ab55d9
+Rackham, B. V., et al. 2018 Astrophys. J., 853, 122
+Roman, M. T., Kempton, E. M.-R., Rauscher, E., et al.
+2021, ApJ, 908, 101, doi: 10.3847/1538-4357/abd549
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+
+Ryabchikova, T., Piskunov, N., Kurucz, R. L., et al. 2015,
+PhyS, 90, 054005, doi: 10.1088/0031-8949/90/5/054005
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, ApJ,
+699, 564, doi: 10.1088/0004-637X/699/1/564
+Stock, J. W., Kitzmann, D., & Patzer, A. B. C. 2022,
+MNRAS, 517, 4070, doi: 10.1093/mnras/stac2623
+Stock, J. W., Kitzmann, D., Patzer, A. B. C., & Sedlmayr,
+E. 2018, MNRAS, 479, 865, doi: 10.1093/mnras/sty1531
+Triantafillides, A., Savel, A. B., Kempton, E. M.-R., et al.
+2025, ApJ, 986, 187, doi: 10.3847/1538-4357/add3f6
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+Valentine, D., Wakeford, H. R., Challener, R. C., et al.
+2024, AJ, 168, 123, doi: 10.3847/1538-3881/ad5c61
+Wakeford, H. R., & Sing, D. K. 2015, A&A, 573, A122,
+doi: 10.1051/0004-6361/201424207
+Welbanks, L., & Madhusudhan, N. 2022, ApJ, 933, 79,
+doi: 10.3847/1538-4357/ac6df1
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024,
+Nature, 630, 836, doi: 10.1038/s41586-024-07514-w
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+
+Limb Asymmetries and Possible Evidence for Time Variability in Kepler-12 b
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, MNRAS, 528, 3719, doi: 10.1093/mnras/stae148
+Zamyatina, M., Christie, D. A., Hébrard, E., et al. 2024,
+MNRAS, 529, 1776, doi: 10.1093/mnras/stae600
+
+27
+
+Zhang, M., Chachan, Y., Kempton, E. M.-R., & Knutson,
+H. A. 2019, PASP, 131, 034501,
+doi: 10.1088/1538-3873/aaf5ad
+
+

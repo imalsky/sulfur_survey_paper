@@ -1,0 +1,1484 @@
+                                                 Draft version January 25, 2018
+                                                 Typeset using LATEX twocolumn style in AASTeX61
+
+
+
+
+                                                THE TRANSIT LIGHT SOURCE EFFECT: FALSE SPECTRAL FEATURES AND INCORRECT DENSITIES
+                                                                        FOR M-DWARF TRANSITING PLANETS
+
+
+                                                                        Benjamin V. Rackham,1, 2, 3 Dániel Apai,1, 4, 3 and Mark S. Giampapa5
+
+
+
+                                               1 Department of Astronomy/Steward Observatory, The University of Arizona, 933 N. Cherry Avenue, Tucson, AZ 85721, USA
+arXiv:1711.05691v3 [astro-ph.EP] 24 Jan 2018
+
+
+
+
+                                               2 National Science Foundation Graduate Research Fellow.
+                                               3 Earths in Other Solar Systems Team, NASA Nexus for Exoplanet System Science.
+                                               4 Department of Planetary Sciences, The University of Arizona, 1629 E. University Blvd, Tucson, AZ 85721, USA
+                                               5 National Solar Observatory, 950 N. Cherry Avenue, Tucson, AZ 85719, USA
+
+
+
+                                                                           (Received Oct. 4, 2017; Revised Dec. 5, 2017; Accepted Dec. 6, 2017)
+
+                                                                                                         ABSTRACT
+                                                  Transmission spectra are differential measurements that utilize stellar illumination to probe transiting exoplanet
+                                               atmospheres. Any spectral difference between the illuminating light source and the disk-integrated stellar spectrum
+                                               due to starspots and faculae will be imprinted in the observed transmission spectrum. However, few constraints exist for
+                                               the extent of photospheric heterogeneities in M dwarfs. Here, we model spot and faculae covering fractions consistent
+                                               with observed photometric variabilities for M dwarfs and the associated 0.3–5.5 µm stellar contamination spectra. We
+                                               find that large ranges of spot and faculae covering fractions are consistent with observations and corrections assuming a
+                                               linear relation between variability amplitude and covering fractions generally underestimate the stellar contamination.
+                                               Using realistic estimates for spot and faculae covering fractions, we find stellar contamination can be more than 10×
+                                               larger than transit depth changes expected for atmospheric features in rocky exoplanets. We also find that stellar
+                                               spectral contamination can lead to systematic errors in radius and therefore the derived density of small planets.
+                                               In the case of the TRAPPIST-1 system, we show that TRAPPIST-1’s rotational variability is consistent with spot
+                                               covering fractions fspot = 8+18                                               +16
+                                                                            −7 % and faculae covering fractions ff ac = 54−46 %. The associated stellar contamination
+                                               signals alter transit depths of the TRAPPIST-1 planets at wavelengths of interest for planetary atmospheric species
+                                               by roughly 1–15 × the strength of planetary features, significantly complicating JWST follow-up observations of this
+                                               system. Similarly, we find that stellar contamination can lead to underestimates of bulk densities of the TRAPPIST-1
+                                               planets of ∆(ρ) = −3+3 −8 % , thus leading to overestimates of their volatile contents.
+
+
+                                                       Keywords: methods: numerical, planets and satellites: atmospheres, fundamental parameters, stars:
+                                                                 activity, starspots, techniques: spectroscopic
+
+
+
+
+                                               Corresponding author: Benjamin V. Rackham
+                                               brackham@as.arizona.edu
+2                                                    Rackham et al.
+
+                 1. INTRODUCTION                              between the incident and transmitted light to identify
+   Transmission spectroscopy, the multi-wavelength            the absorbers present in the media studied (e.g., Sea-
+study of transits that reveals the apparent size of the ex-   ger & Sasselov 2000). The level of accuracy with which
+oplanet as a function of wavelength (e.g., Seager & Sas-      the incident spectrum is known will directly determine
+selov 2000; Brown 2001), provides the best opportunity        the level of accuracy with which the transmitted light is
+to study the atmospheres of small and cool exoplanets         understood. In the transiting exoplanet case, the inci-
+in the coming decades. During a transit, exoplanets           dent light is measured by observing the disk-integrated
+appear larger at some wavelengths due to absorption or        stellar spectrum before the transit (e.g., Brown 2001),
+scattering of starlight by their atmospheres. The scale       the assumption being that the disk-integrated spectrum
+of the signal depends inversely on the square of the stel-    is identical to the light incident on the planetary atmo-
+lar radius (Miller-Ricci et al. 2009), prompting a focus      sphere. However, this is only an approximation: the
+on studying exoplanets around M dwarf stars.                  planet is not occulting the entire stellar disk but only a
+   A rapidly growing number of exciting M dwarf               small region within the transit chord at a given time.
+exoplanet systems hosting super-Earth and Earth-              Thus, the light source for the transmission measure-
+mass planets have been discovered to date, including          ment is a small time-varying annulus within the stellar
+GJ 1132b (Berta-Thompson et al. 2015), LHS 1140b              disk defined by the planet’s projection, the spectrum
+(Dittmann et al. 2017), and the TRAPPIST-1 system             of which may differ significantly from the disk-averaged
+(Gillon et al. 2016, 2017; Luger et al. 2017), an ultracool   spectrum. Such differences are expected due to the fact
+dwarf only 12 parsecs away hosting a system of seven          that stellar atmospheres are rarely perfectly homoge-
+transiting Earth-sized planets. The low densities of the      neous, as illustrated by spatially resolved observations
+TRAPPIST-1 planets may indicate high volatile con-            of the Sun (e.g., Llama & Shkolnik 2015, 2016). Cool
+tents, and as many as three of them may have surface          stellar spots (umbra and penumbra), hot faculae, and
+temperatures temperate enough for long-lived liquid wa-       even latitudinal temperature gradients will result in a
+ter to exist (Gillon et al. 2017). Frequent flaring (Vida     spectral mismatch, even if some of these will not be ev-
+et al. 2017) and strong XUV radiation from the host star      ident in broad-band photometric light curves.
+(Wheatley et al. 2017), however, can lead to significant         The Sun displays a clear latitudinal dependence of
+water loss for these planets (Bolmont et al. 2017), and       active regions that gives rise to the so-called butterfly
+3D climate modeling suggests TRAPPIST-1e provides             diagram (Maunder 1922; Babcock 1961; Mandal et al.
+the best opportunity for present-day surface water and        2017). Transiting exoplanets have been proposed to be
+an Earth-like temperature in the system (Wolf 2017).          tools to probe the latitudinal and temporal distribu-
+   While M dwarf exoplanets provide an excellent op-          tions of active regions in other stars (Dittmann et al.
+portunity to study small and cool exoplanets (Barstow         2009; Llama et al. 2012). High-resolution transit ob-
+& Irwin 2016), they also represent a significant chal-        servations can be used to spatially resolve the emergent
+lenge. Spots with covering fractions as low as 1% on          stellar spectrum along the transit path of the planet
+M dwarfs introduce radial velocity jitter that can mask       (Cauley et al. 2017; Dravins et al. 2017a,b). Morris et al.
+the presence of habitable zone Earth-sized exoplanets         (2017) recently utilized the highly misaligned exoplanet
+(Andersen & Korhonen 2015). Variability monitoring            HAT-P-11b to probe the starspot radii and latitudinal
+suggests 1–3% of M dwarfs have spot covering fractions        distribution of its K4 dwarf host star and found that,
+of 10% or more (Goulding et al. 2012). In addition to         much like the Sun, spots on HAT-P-11 emerge preferen-
+radial velocity jitter, unocculted spots also introduce er-   tially at two low latitudes. In general, however, orbital
+rors in wavelength-dependent planetary radii recovered        planes of transiting exoplanets tend to be more aligned
+from transit observations (e.g., Pont et al. 2008). Given     with stellar rotation axes than that of HAT-P-11b, dis-
+the dependence of density calculations on measurements        playing obliquities of . 20◦ (Winn et al. 2017). To com-
+of exoplanet radii (ρ ∝ R−3 ), any errors in radius deter-    plicate matters further, unlike the Sun and HAT-P-11,
+minations are amplified by a factor of 3 in the estimate      M dwarfs may exhibit spots at all latitudes (Barnes et al.
+of the exoplanet bulk density and can lead to significant     2001). Thus, stellar latitudes sampled by transit chords
+consequences for the development of accurate exoplanet        may not provide a representative picture of photospheric
+models.                                                       active regions.
+   Unocculted spots are one manifestation of a generic           Correcting transmission spectra for photospheric het-
+issue with transit observations that we term the transit      erogeneities within the transit chord, such as spots (e.g.,
+light source effect (Figure 1): Any transmission spectro-     Pont et al. 2013; Llama & Shkolnik 2015) and faculae
+scopic measurement relies on measuring the difference         (Oshagh et al. 2014), is possible, provided they are large
+                                           Transit Light Source Effect                                                          3
+
+                                          The Transit Light Source Effect
+                                                                                              Spectral Difference due to
+                                                     Pre-transit Stellar Disk is the          Different Spot/Faculae
+                                                     Assumed Light Source                     Contributions Contaminates
+                                                                                              Transit Spectrum
+
+
+
+
+                                                                                                    Observed Transit Spectrum
+                                                                                                    True Planetary Spectrum
+
+
+
+
+                                                    Actual Light Source is the Chord
+                                                    Defined by the Planet’s Projection
+
+
+Figure 1. A Schematic of the Transit Light Source Effect. During a transit, exoplanet atmospheres are illuminated by the
+portion of a stellar photosphere immediately behind the exoplanet from the point of view of the observed. Changes in transit
+depth must be measured relative to the spectrum of this light source. However, the light source is generally assumed to be
+the disk-integrated spectrum of the star. Any differences between the assumed and actual light sources will lead to apparent
+variations in transit depth.
+
+enough to produce an observable change in the light                  Zellem et al. (2017) present a novel method to remove
+curve during the transit. Modulations in the shape of             relative changes in the stellar contribution to individual
+the transit light curve can be used to constrain the tem-         transits utilizing the out-of-transit data flanking each
+perature (Sing et al. 2011) and size (Béky et al. 2014) of       transit observation. The strength of this approach lies
+the occulted photospheric feature, which determine its            in that it does not require additional measurements to
+contribution to the transmission spectrum, or more sim-           provide a relative correction for differences in spot and
+ply, time points including the crossing event may be ex-          faculae covering fractions between observations. How-
+cluded from the transit fit (e.g., Pont et al. 2008; Carter       ever, as with other variability-based techniques, this ap-
+et al. 2011; Narita et al. 2013).                                 proach cannot correct for any persistent level of spots or
+   Unocculted heterogeneities, however, represent a more          faculae that may be present in all observations and can
+pathological manifestation of the transit light source ef-        strongly alter transmission spectra (McCullough et al.
+fect because they do not produce temporal changes in              2014; Rackham et al. 2017).
+the observed light curve. Previous attempts to correct               Useful constraints on spot and faculae covering frac-
+for unocculted photospheric features have largely relied          tions are hindered by observational and theoretical lim-
+on photometric monitoring of the exoplanet host star              its on our knowledge of stellar photospheres. On the
+to ascertain the extent of photospheric heterogeneities           Sun, the disk passage of sunspots can produce rela-
+present (Pont et al. 2008, 2013; Berta et al. 2011; Désert       tive declines in the solar total irradiance in the range
+et al. 2011; Sing et al. 2011; Knutson et al. 2012; Narita        of ∼ 0.1% to 0.3% (e.g., Kopp et al. 2005). By con-
+et al. 2013; Nascimbeni et al. 2015; Zellem et al. 2015).         trast, field mid-to-late M dwarfs (M < 0.35 M ) with
+This approach is limited in two respects: 1) rotational           detectable rotation periods display rotational modula-
+variability monitoring traces only the non-axisymmetric           tions with semi-amplitudes of 0.5–1.0% (Newton et al.
+component of the stellar heterogeneity (Jackson & Jef-            2016), corresponding to peak-to-trough variability full-
+fries 2012), i.e., any persistent, underlying level of het-       amplitudes of 1–2%. Thus, variability amplitudes in M
+erogeneity will not be detectable with variability moni-          dwarfs are roughly an order of magnitude larger than in
+toring; and 2) the source of the variability is commonly          the Sun.
+assumed to be a single giant spot, the size of which scales          Despite the clear importance of constraining spot and
+linearly with the variability amplitude, an assumption            faculae covering fractions for exoplanet host stars, a sys-
+which provides only a lower limit on the extent of active         tematic attempt to connect observed variabilities to cov-
+regions.                                                          ering fractions and thus stellar contamination signals is
+                                                                  absent in the literature on transmission spectroscopy.
+4                                                    Rackham et al.
+
+  In this work, we employ a forward modeling approach                     Table 1. Adopted stellar parameters
+to explore the range of spot covering fractions consistent
+with observed photometric variabilities for field M dwarf      Sp. Type     Tphot (K)    Tspot (K)    Tf ac (K)   log g (cgs)
+stars and their associated effects on visual and near-
+infrared (0.3–5.5 µm) planetary transmission spectra. In          M0V          3800        3268         3900          4.7
+Section 2, we detail our model for placing constraints on         M1V          3600        3096         3700          4.7
+spot and faculae covering fractions and their associated          M2V          3400        2924         3500          4.8
+stellar contamination spectra. Section 3 provides the
+                                                                  M3V          3250        2795         3350          4.9
+modeling results. We place our results in the context of
+observational attempts to constrain stellar heterogeneity         M4V          3100        2666         3200          5.3
+and examine their impact on transmission spectra and              M5V          2800        2408         2900          5.4
+density estimates of M dwarf exoplanets in Section 4,             M6V          2600        2236         2700          5.6
+including a focused discussion of the TRAPPIST-1 sys-
+                                                                  M7V          2500        2150         2600          5.6
+tem. Finally, we summarize our conclusions in Section 5.
+                                                                  M8V          2400        2064         2500          5.7
+                     2. METHODS                                   M9V          2300        1978         2400          5.6
+              2.1. Synthetic stellar spectra                  Note—The photosphere temperature Tphot , spot tempera-
+   We employed the PHOENIX (Husser et al. 2013) and            ture Tspot , facula temperature Tf ac , and surface gravity log g
+DRIFT-PHOENIX (Witte et al. 2011) stellar spectral             we adopt for each M dwarf spectral type are listed.
+model grids to generate spectra for the immaculate pho-
+tospheres, spots, and faculae of main sequence M dwarfs
+with spectral types from M0V to M9V. Both model grids
+are based on the stellar atmosphere code PHOENIX              from the increased realism of 3D magnetohydrodynam-
+(Hauschildt & Baron 1999), with the DRIFT-PHOENIX             ics models.
+model grids including additional physics describing the          Table 1 lists our adopted stellar parameters. For each
+formation and condensation of mineral dust clouds             spectral type, we calculated the surface gravity g from
+(Woitke & Helling 2003, 2004; Helling & Woitke 2006;          the stellar masses and radii summarized by Kaltenegger
+Helling et al. 2008a,b; Witte et al. 2009) that is applica-   & Traub (2009) and adopted the stellar effective temper-
+ble to late M dwarfs and brown dwarfs. We considered          ature from that same work as the photosphere temper-
+models with solar metallicity ([Fe/H] = 0.0) and no           ature Tphot . Following Afram & Berdyugina (2015), we
+alpha-element enrichment ([α/Fe] = 0.0). We linearly          adopted the relation Tspot = 0.86 × Tphot , in which Tspot
+interpolated between spectra in the grids to produce          is the spot temperature. We adopted the scaling relation
+0.3–5.5 µm model spectra for the surface gravities and        Tf ac = Tphot +100 K (Gondoin 2008) for the facula tem-
+temperatures we required.                                     perature. Although there are uncertainties in the scaling
+   The implicit assumption with this approach is that the     relations of starspots and faculae, we do not expect our
+emergent spectrum from distinct components of a stel-         general results to be sensitive to the adopted relations.
+lar photosphere, such as the immaculate photosphere,          The temperature ranges of the spectral grids allowed us
+spots, and faculae, can be approximated by models of          to simulate photosphere, spot, and facula spectra for
+disk-integrated stellar spectra of different temperatures.    spectral types M0V–M5V with the PHOENIX model
+This approximation is commonly used in transit spec-          grid and M5V–M9V with the DRIFT-PHOENIX model
+troscopy studies to constrain the contribution of unoc-       grid.
+culted photospheric heterogeneities to exoplanet trans-
+mission spectra (Pont et al. 2008; Sing et al. 2011; Huit-
+son et al. 2013; Jordán et al. 2013; Pont et al. 2013;         2.2. Spot covering fraction and variability amplitude
+Fraine et al. 2014; Sing et al. 2016; Rackham et al. 2017).                              relation
+However, this simplification neglects the dependence of          We explored the range of spot covering fractions con-
+the spectra of photospheric heterogeneities on magnetic       sistent with an observed 1% I-band variability full-
+field strength and limb distance, both of which modu-         amplitude for each spectral type. We modeled the stellar
+late the emergent spectra of magnetic surface features        photosphere using a rectangular grid with a resolution
+(Norris et al. 2017). Nonetheless, we adopt the simpli-       of 180 × 360 pixels. We initialized the model with an
+fying assumption of parameterizing component spectra          immaculate photosphere, setting the value of each reso-
+by temperature and note that future efforts may benefit       lution element to the flux of the photosphere spectrum
+                                                  Transit Light Source Effect                                                   5
+
+integrated over Bessel I-band response 1 . Likewise, when              is nearly edge-on, and obliquities between the stellar
+adding spots or faculae to the model, we utilized the in-              rotation axis and planetary orbital plane are generally
+tegrated I-band fluxes of their respective spectra.                    . 20◦ (Winn et al. 2017), this assumption is good for
+   We considered four cases of stellar heterogeneities by              most transiting exoplanet systems. Following this pro-
+varying two parameters: spot size and the presence or                  cedure, we added spots to the immaculate photosphere
+absence of faculae. In terms of spot size, we examined                 iteratively until reaching 50% spot coverage.
+cases with smaller and larger spots, which we deem the                    We repeated this procedure 100 times for a given set
+“solar-like spots” and “giant spots” cases. In the solar-              of stellar parameters and heterogeneity case to examine
+like spots case, each spot had a radius of Rspot = 2◦ ,                the central tendency and dispersion in modeling results.
+covering 400 ppm of the projected hemisphere and rep-                  In each trial, we recorded the minimum spot covering
+resenting a large spot group on the Sun (Mandal et al.                 fraction that produced a variability full-amplitude of 1%
+2017). In the giant spots case, each spot had a radius of              (A = 0.01). Using the results of the 100 trials, we cal-
+Rspot = 7◦ , covering 5,000 ppm of the projected hemi-                 culated the mean spot covering fraction fspot,mean cor-
+sphere and corresponding roughly to the largest spots                  responding to A = 0.01 and its standard deviation. We
+detectable on active M dwarfs through molecular spec-                  defined the spot covering fractions 1σ below and above
+tropolarimetry (Berdyugina 2011). For cases with facu-                 the mean as fspot,min and fspot,max , respectively.
+lae, we included faculae at a facula-to-spot area ratio of                As spots were allowed to overwrite faculae in our
+10:1, following observations of the active Sun (Shapiro                model but not vice versa, the facula-to-spot area ra-
+et al. 2014). Thus, the stellar heterogeneity cases we                 tio drifted from its original 10:1 value as spots were
+considered were the following: solar-like spots, giant                 added to the model. Thus a distribution of facular-
+spots, solar-like spots with faculae, and giant spots with             covering fractions existed for each spot covering frac-
+faculae.                                                               tion of interest. Accordingly, to quantify the central
+   For each spectral type and stellar heterogeneity case,              tendency and dispersion in results for models including
+we examined the dependence of the variability on the                   faculae, we calculated the mean and standard deviation
+spot covering fraction through an iterative process. In                of facular-covering fractions in the 100 trials for each
+each iteration, we added a spot to the model pho-                      spot covering fraction of interest. We defined ff ac,mean
+tosphere at a randomly selected set of coordinates2 ,                  as the mean facular-covering fraction corresponding to
+recorded the spot covering fraction, and generated a                   fspot,mean , ff ac,min as the mean facular-covering frac-
+phase curve. In cases including faculae, we added half                 tion corresponding to fspot,min minus one standard de-
+of the facular area at positions adjacent to the spot and              viation of that distribution, and ff ac,max as the mean
+half in a roughly circular area at another randomly se-                facular-covering fraction corresponding to fspot,max plus
+lected set of coordinates. We allowed spots to overwrite               one standard deviation of that distribution.
+faculae but not vice versa in successive iterations to en-
+sure the spot covering fraction increased monotonically.                    2.3. Model for stellar contamination spectra
+We generated a phase curve by applying a double cosine                    Using the spot and faculae covering fractions deter-
+weighting kernel to one hemisphere of the rectangular                  mined through our variability modeling, we modeled the
+grid (180 × 180 pixels), summing the flux, and repeat-                 effect of stellar heterogeneity on observations of visual
+ing the process for all 360 x-coordinates (“latitudes”) in             and near-infrared (0.3–5.5 µm) exoplanet transmission
+the model (Figure 2). We recorded the variability full-                spectra. We utilized the Composite Photosphere and
+amplitude A as the difference between the minimum and                  Atmospheric Transmission (CPAT) model described in
+maximum normalized flux in the phase curve at each it-                 Rackham et al. (2017) and the spectra described in Sec-
+eration. This approach assumes the stellar rotation axis               tion 2.1. Recasting Equation (11) of Rackham et al.
+is aligned well with the plane of the sky. As the pres-                (2017) in terms of transit depths and simplifying terms,
+ence of transits ensures that the planetary orbital plane              we find
+                                                                                                         Dλ
+                                                                                     Dλ,obs =                Fλ,het
+                                                                                                                       ,     (1)
+   1
+                                                                                               1 − fhet (1 − Fλ,phot )
+            http://www.aip.de/en/research/facilities/stella/
+instruments/data/johnson-ubvri-filter-curves                           in which Dλ,obs is the observed transit depth, Dλ
+   2 We assumed no latitudinal dependence for the spot distribu-
+
+tion. This assumption is good for active M dwarf stars (Barnes
+                                                                       is the nominal transit depth (i.e., the square of the
+et al. 2001; Barnes & Collier Cameron 2001), but may not hold          true wavelength-dependent planet-to-star radius ratio),
+for earlier spectral types (Morris et al. 2017). We will examine the   Fλ,phot is the spectrum of the photosphere, Fλ,het is the
+additional complication of latitudinal dependence of photospheric
+                                                                       spectrum of a photospheric heterogeneity (i.e., spots or
+features in a future paper.
+                                                                       faculae), and fhet is the fraction of the projected stellar
+6                                                                   Rackham et al.
+
+                               Model Hemisphere                                                                                        Phase Curve
+                90                                                      1.0
+                                                                                                                1.02
+                60
+
+
+
+
+                                                                              Norm. brightness
+                                                                                                                1.01
+                30
+ Latitude [ ]
+
+
+
+
+                                                                                                   Norm. flux
+                 0                                                      0.5                                     1.00
+                                                                                                                                                      A
+
+                30
+                                                                                                                0.99
+                60
+                                                                                                                0.98
+                90                                                      0.0
+                     90      60       30     0       30    60      90                                                  0          90         180          270        360
+                                     Longitude [ ]                                                                                Rotation phase [ ]
+Figure 2. Example of a model stellar photosphere and variability amplitude determination. The left panel shows one hemisphere
+of an example model photosphere with giant spots and facular regions after applying a double cosine weighting kernel. The
+right panel displays the phase curve produced by summing the hemispheric flux over one complete rotation of the model. The
+vertical dashed line illustrates the variability full-amplitude A, defined as the difference between the maximum and minimum
+normalized flux , which is ∼ 4% in this case.
+
+disk covered by the heterogeneity (see also McCullough                                           photosphere and spots). In the case that spots and fac-
+et al. 2014, Equation (1)). This formalism assumes the                                           ulae are present in the stellar disk, the expression be-
+transit chord can be described well by Fλ,phot , which is                                        comes
+the case for transits of an immaculate photosphere. It
+                                                                                                                                             1
+also applies to transit observations in which the ampli-                                           λ,s+f =                           Fλ,spot                Fλ,f ac
+                                                                                                                                                                         ,
+tude of the spot- or faculae-crossing event is larger than                                                             1 − fspot (1 − Fλ,phot ) − ff ac (1 − Fλ,phot )
+the observational uncertainty, thus enabling the param-                                                                                               (3)
+eters of the photospheric heterogeneity to be modeled                                            in which the λ,s+f is the contamination spectrum pro-
+(e.g., Sanchis-Ojeda & Winn 2011; Huitson et al. 2013;                                           duced by the combination of unocculted spots and facu-
+Pont et al. 2013; Tregloan-Reed et al. 2013; Scandariato                                         lar regions and the subscripts “spot” and “fac” refer to
+et al. 2017) or the affected portion of the light curve                                          spots and faculae, respectively.
+to be removed from the analysis (e.g., Pont et al. 2008;
+Carter et al. 2011; Narita et al. 2013).                                                                                         3. RESULTS
+  The denominator on the right side of Equation (1)                                               3.1. Spot covering fraction and variability amplitude
+represents the signal imprinted on the observed transit                                                                     relation
+depth by the stellar heterogeneity. It is a multiplica-                                             We find that, for all M dwarf spectral types, an ob-
+tive change to the transit depth independent of the ex-                                          served variability full-amplitude corresponds to a typi-
+oplanet transmission spectrum. Therefore, by dividing                                            cally wide range of spot covering fractions. Averaging
+Equation (1) by Dλ , we can define the term                                                      over all spectral types, Table 2 provides a summary of
+                                                 1                                               the key results by heterogeneity case, including the spot
+                          λ,het =                   F
+                                                    λ,het
+                                                               ,        (2)                      and faculae covering fractions consistent with a 1% vari-
+                                     1 − fhet (1 − Fλ,phot )
+                                                                                                 ability full-amplitude, the average transit depth change
+which we refer to as the contamination spectrum here-                                            over the full wavelength range studied, and the primary
+after. Approaching the problem in this way allows con-                                           contributor (spots or faculae) to the stellar contamina-
+tamination spectra to be calculated for different stellar                                        tion spectrum.
+parameters and applied to any exoplanetary transmis-                                                For a given variability, we find that the spot cover-
+sion spectrum of interest.                                                                       ing fraction depends strongly on the spot size. Figure 3
+  Equation (2) holds when the stellar disk can be de-                                            illustrates the origin of this dependence using two ex-
+scribed by two spectral components (i.e., immaculate                                             amples of model photospheres with fspot = 3%. For
+                                                               Transit Light Source Effect                                                                         7
+
+                                              Table 2. Summary of variability modeling results by heterogeneity case
+
+
+                             Model Parameter                                                        Heterogeneity Case
+                                                                Giant Spots    Solar-like Spots     Giant Spots + Faculae                  Solar-like Spots + Faculae
+
+                      Spot covering fraction, fspot (%)            0.9+1.3
+                                                                      −0.4          12+23
+                                                                                      −6                              0.5+0.8
+                                                                                                                         −0.1                            14+16
+                                                                                                                                                           −7
+
+              Faculae covering fraction, ff ac (%)                    -               -                               4.6+7.4
+                                                                                                                         −1.4                            63+5
+                                                                                                                                                           −25
+
+          Average transit depth change,  (%)                        0.4             5.0                               -0.4                               5.8
+Primary contributor to contamination spectrum                      Spots            Spots                         Faculae                                Spots
+
+    Note—Here we summarize key results from the four cases of stellar photosphere heterogeneities that we considered (see
+     Section 2.2). For each heterogeneity case, we provide the mean covering fractions of spots (and faculae, if possible) consistent
+     with a 1% I-band rotational variability across all spectral types considered. The error bars on these values refer to the means
+     of the fspot,min , fspot,max , ff ac,min , and ff ac,max parameters defined in Section 2.2. Also included is the average transit
+     depth change produced by all models across the 0.3–5.5 µm wavelength range and a qualitative assessment of the photospheric
+     heterogeneity that dominates the contamination spectrum.
+
+
+
+
+                                                  Variability Produced by 3% Spot Coverage
+                                        min                                   max
+                                                                                                               1.01
+                                                                                                                                                  max
+   Giant Spots
+
+
+
+
+                                                                                                  Norm. flux
+
+                                                                                                                                        Giant spots
+                                                                                                               1.00
+                                                                                                                                large-amplitude variability
+
+                                                                                                                              min
+
+                                                                                                               0.99
+                                                                                                               1.01
+                                                                                                                                      Solar-like spots
+   Solar-like Spots
+
+
+
+
+                                                                                                                                small-amplitude variability
+                                                                                                  Norm. flux
+
+
+
+
+                                                                                                                              min
+                                                                                                               1.00
+                                                                                                                                               max
+
+
+
+                                                                                                               0.99
+                                                                                                                       0            90     180 270               360
+                                                                                                                                    Rotation phase [ ]
+    Figure 3. Illustration of dependence of variability on spot size. The case of giant (solar-like) spots is shown on the top (bottom)
+    row. Both cases include 3% spot coverage. The stellar hemispheres corresponding to the minima (maxima) of the phase curves
+    are shown in the left (center) column. The right column shows the phase curves for the two cases, and the phases of illustrated
+    hemispheres are indicated.
+8                                                            Rackham et al.
+
+
+
+
+                         Table 3. Filling factors and scaling coefficients determined by spots-only models
+
+
+                           Sp. Type        Model Grid         fspot,min   fspot,mean   fspot,max        Ca
+
+                                                                 Giant Spots
+                             M0V            PHOENIX             0.007          0.011     0.026     0.084 ± 0.030
+                             M1V            PHOENIX             0.006          0.011     0.029     0.092 ± 0.036
+                             M2V            PHOENIX             0.006          0.011     0.028     0.104 ± 0.041
+                             M3V            PHOENIX             0.006          0.010     0.022     0.100 ± 0.038
+                             M4V            PHOENIX             0.005          0.008     0.019     0.105 ± 0.043
+                             M5V            PHOENIX             0.006          0.010     0.023     0.092 ± 0.035
+                             M5V        DRIFT-PHOENIX           0.005          0.008     0.019     0.116 ± 0.041
+                             M6V        DRIFT-PHOENIX           0.005          0.008     0.015     0.106 ± 0.040
+                             M7V        DRIFT-PHOENIX           0.006          0.008     0.023     0.106 ± 0.040
+                             M8V        DRIFT-PHOENIX           0.006          0.009     0.023     0.106 ± 0.041
+                             M9V        DRIFT-PHOENIX           0.005          0.009     0.021     0.107 ± 0.042
+                                                               Solar-like Spots
+                             M0V            PHOENIX              0.10          0.20      0.50      0.022 ± 0.009
+                             M1V            PHOENIX              0.08          0.17      0.46      0.024 ± 0.009
+                             M2V            PHOENIX              0.07          0.12      0.42      0.027 ± 0.011
+                             M3V            PHOENIX              0.06          0.10      0.30      0.029 ± 0.010
+                             M4V            PHOENIX              0.05          0.11      0.30      0.028 ± 0.010
+                             M5V            PHOENIX              0.07          0.11      0.43      0.027 ± 0.010
+                             M5V        DRIFT-PHOENIX            0.05          0.09      0.25      0.032 ± 0.012
+                             M6V        DRIFT-PHOENIX            0.06          0.13      0.28      0.029 ± 0.010
+                             M7V        DRIFT-PHOENIX            0.06          0.11      0.30      0.030 ± 0.011
+                             M8V        DRIFT-PHOENIX            0.05          0.11      0.30      0.028 ± 0.011
+                             M9V        DRIFT-PHOENIX            0.06          0.10      0.28      0.028 ± 0.010
+a Scaling coefficient for square root scaling relation (Equation 4)
+
+Note—Section 2.2 provides the definitions of the spot covering fractions fspot,min , fspot,mean , and fspot,max .
+                                             Transit Light Source Effect                                                9
+
+a given spot covering fraction, the number density of           values of C with an uncertainty determined by the 68%
+spots is lower in the giant spots case than the solar-like      dispersion in model outcomes (i.e., the shaded regions
+spots case, leading to more concentrated surface hetero-        in Figure 4).
+geneities and larger variability signals. A single spot,           Figure 5 shows the results of the variability model-
+for example, will always lead to rotational variability,        ing for the spots-and-faculae case. In contrast to the
+while the variability signals from multiple spots posi-         spots-only case, the addition of faculae leads to larger
+tioned around the photosphere can add destructively,            I-band variability full-amplitudes and a plateau in the
+leading to a lower observed variability full-amplitude.         relation for small spot covering fractions. As a result,
+The solar-like spots case demonstrates this effect. It in-      a larger range of fspot corresponds to A = 0.01 than in
+cludes the same spot covering fraction as the giant spots       the spots-only case. Variability full-amplitudes begin to
+case but produces a markedly lower level of variability.        grow asymptotically again for fspot > 0.1 because the
+While chromospheric diagnostics may be used to distin-          photospheres are nearly fully covered with faculae (due
+guish active and quiet stars, variability monitoring can        to the 10:1 faculae:spot ratio) and additional faculae do
+only place a lower limit on the spot covering fraction.         not contribute to the photospheric heterogeneity. Ta-
+In effect, the rotational variability full-amplitude reflects   ble 4 provides the range of fspot and ff ac in the spots
+only the non-axisymmetric component of the stellar het-         and faculae case for each spectral type.
+erogeneity. The axisymmetric component, which can                  For both spots-only and spots-and-faculae models, the
+be larger than the non-axisymmetric one, does not con-          variability modeling results show that extrapolations as-
+tribute to the observed variability but will affect trans-      suming a linear relation between the observed variabil-
+mission spectra.                                                ity and spot covering fraction tend to underestimate the
+  Figure 4 shows the results of our variability amplitude       true spot covering fraction. Additionally, there is not a
+modeling efforts for the spots-only case. For each spec-        one-to-one relation between the observed variability and
+tral type and spot size, the relationship between the           the spot covering fraction; instead, each observed vari-
+spot covering fraction and observed I-band variability          ability full-amplitude corresponds to a range of covering
+full-amplitude differs notably from a linear relation. Gi-      fractions.
+ant spots lead to overall larger variability full-amplitudes
+than solar-like spots do for the same spot covering frac-                  3.2. Stellar contamination spectra
+tion. With the exception of variability full-amplitudes
+                                                                   Figure 6 shows the contamination spectra produced by
+≤ 1% caused by giant spots, the linear relation is a
+                                                                the spots-only models for three representative spectral
+poor approximation to the actual variability relation
+                                                                types. The shaded regions illustrate the range of con-
+and underestimates the spot covering fraction. Instead,
+                                                                tamination spectra possible due to the range of spot cov-
+the variability full-amplitude grows asymptotically as a
+                                                                ering fractions allowed. Unocculted spots lead to an in-
+function of spot covering fraction.
+                                                                crease in transit depths across the full wavelength range
+  The shaded regions in Figure 4 illustrate the disper-
+                                                                studied, with the largest increases at the shortest wave-
+sion in the model outcomes. In effect, a given observed
+                                                                lengths. Variations in transit depth due to differences
+variability full-amplitude corresponds to a range of
+                                                                in the molecular opacities between the photosphere and
+spot covering fractions, which widens further for larger
+                                                                spots are also apparent. They are strongest for mid-M
+variability full-amplitudes. Additionally, the solar-like
+                                                                dwarfs and overlap with many regions of interest for exo-
+spots case allows for still wider ranges of spot cover-
+                                                                planetary transmission features. We find that while the
+ing fractions. Table 3 provides the values of fspot,min ,
+                                                                spectral type determines the specific features present,
+fspot,mean , and fspot,max (see Section 2.2) resulting from
+                                                                the overall scale of the contamination spectrum is largely
+the set of 100 variability models we conducted for each
+                                                                independent of spectral type.
+spectral type.
+                                                                   Spot size, however, has a strong effect on the scale
+  Following the apparent square root dependence of the
+                                                                of the contamination spectra for a given covering frac-
+variability full-amplitude A on the spot covering frac-
+                                                                tion. Considering the mean spot covering fractions con-
+tion, we fit via least squares a scaling relation of the
+                                                                sistent with a 1% variability full-amplitude, giant spots
+form
+                                   0.5                          alter transit depths by an average of 0.4% across 0.3–
+                       A = C × fspot                      (4)
+                                                                5.5 µm wavelengths for M dwarf spectral types. Given
+to each set of models, in which C is a scaling coefficient      the allowed range of spot covering fractions, however,
+that depends on both the spot contrast and size. We find        the average change could be as low as 0.2% or as high
+the relationship is approximated well by Equation 4 for         as 0.9%. Solar-like spots, by contrast, produce much
+all spots-only models. In Table 3, we provide the fitted        larger changes to transit depths due to the larger spot
+         10                                                                               Rackham et al.
+
+                                                                           Variability Amplitudes of Spots-Only Models
+                                                   0.10
+                                                                       Early M Dwarfs                                     Late M Dwarfs
+                                                             A fspot                                                     A fspot
+                                                   0.08
+                                   Giant Spots
+Peak-to-trough I-band Variability Amplitude (A)
+
+
+
+
+                                                   0.06
+
+                                                   0.04
+
+                                                   0.02                                          AM                                                          AM
+                                                   0.00
+                                                  0.025
+                                                             A fspot                                              A fspot
+                                                  0.020
+Solar-like Spots
+
+
+
+
+                                                  0.015
+                                                                                                 AM                                                          AM
+                                                  0.010
+
+                                                  0.005
+                                                            M0V M1V M2V M3V M4V M5V                           M5V        M6V         M7V         M8V     M9V
+                                                  0.000
+                                                      0.0      0.1       0.2    0.3        0.4     0.5 0.0         0.1         0.2         0.3         0.4     0.5
+                                                                                        Spot Covering Fraction (fspot)
+     Figure 4. Variability full-amplitudes as a function of spot covering fraction for the spots-only case. Results from PHOENIX
+     and DRIFT-PHOENIX models are shown in the left and right columns, respectively. Results using giant and solar-like spots
+     are shown in the top and bottom rows, respectively. Note the difference in vertical scale in the upper and lower panels. Solid
+     lines give the mean spot covering fraction for each spectral type and the shaded region indicates the range encompassing 68% of
+     the model outcomes for the earliest spectral type in each plot, which is comparable to the dispersion in model outcomes for all
+     other spectral types. Additionally, the expected relation if variability were a linear function of spot covering fraction is shown as
+     a dash-dotted line, given the I-band photosphere and spot fluxes of the earliest spectral type. The horizontal dashed lines show
+     the TRAPPIST-1 variability full amplitude and the gray shaded region highlights the range of typical M dwarf photometric
+     modulations detected by Newton et al. (2016). For each case, the variability grows asymptotically as a function of fspot and the
+     linear relation generally underestimates fspot . The dispersion in model outcomes demonstrates that a range of spot covering
+     fractions corresponds to a given variability.
+
+     covering fractions present in this case. In this case, the                                       4 shows that spot filling factors in all giant spots cases
+     average change to transit depths at these wavelengths                                            are very low, typically . 1%, but they are on average
+     for the mean spot covering fraction is 5.0% and could                                            2.2× smaller in the giant spots and faculae case than
+     be as low as 2.6% or as high as 16%, considering the                                             in the giant spots-only case. Thus, a general finding is
+     allowed range of spot covering fractions.                                                        that the facular component can dominate the visual and
+       Figure 7 shows contamination spectra produced by the                                           near-infrared contamination spectra for low spot cover-
+     spots and faculae variability models. In the giant spots                                         ing fractions. On average, in the giant spots and faculae
+     case, the contamination spectra for all M dwarf spec-                                            case, transit depths are decreased by 0.4% across this
+     tral types are dominated in the 0.3–5.5 µm wavelength                                            wavelength range for M dwarf spectral types. Given the
+     range by the facular contribution, which reduces transit                                         range of allowed spot- and faculae-covering fractions in
+     depths at these wavelengths. Comparing Tables 3 and                                              these models, this average decrease could be as low as
+                                                                               Transit Light Source Effect                                                        11
+
+                                                                        Variability Amplitudes of Spots+Faculae Models
+                                                   0.10
+                                                                       Early M Dwarfs                                      Late M Dwarfs
+                                                             A fspot                                                     A fspot
+                                                   0.08
+                                   Giant Spots
+Peak-to-trough I-band Variability Amplitude (A)
+
+
+
+
+                                                   0.06
+
+                                                   0.04
+
+                                                   0.02                                          AM                                                          AM
+                                                   0.00
+                                                  0.025
+                                                             A fspot                                              A fspot
+                                                  0.020
+Solar-like Spots
+
+
+
+
+                                                  0.015
+                                                                                                 AM                                                          AM
+                                                  0.010
+
+                                                  0.005
+                                                            M0V M1V M2V M3V M4V M5V                           M5V        M6V         M7V         M8V     M9V
+                                                  0.000
+                                                      0.0      0.1       0.2    0.3        0.4     0.5 0.0         0.1         0.2         0.3         0.4     0.5
+                                                                                        Spot Covering Fraction (fspot)
+     Figure 5. Variability full-amplitudes as a function of spot covering fraction for the spot-and-faculae case. Note the difference
+     in vertical scale in the upper and lower panels. Figure elements are the same as those in Fig. 4 In contrast to the spots-only case,
+     the addition of faculae in the variability modeling leads to larger variability amplitudes and a relative plateau in the relation
+     for spot covering fractions fspot < 0.1.
+
+     0.3% or high as 0.9%. However, the contamination spec-                                           to that of the unocculted stellar disk and we calculate
+     tra of all M dwarf spectral types are more pronounced                                            the contamination spectra shown in Figure 7 without
+     at shorter wavelengths, producing a mean decrease in                                             the contribution from a faculae heterogeneity. Nonethe-
+     transit depth of 2.4% for 0.3–1 µm wavelengths. We                                               less, the range of facular-covering fractions presented in
+     note this result is consistent with the visual transmis-                                         Table 4, particularly for late M dwarfs, shows that facu-
+     sion spectrum of GJ 1214b (Rackham et al. 2017), which                                           lar coverages are largely unconstrained and thus a wide
+     orbits a mid-M dwarf host star.                                                                  range of facular contributions to stellar contamination
+        The case of solar-like spots and faculae presents a chal-                                     spectra are possible for the solar-like spots case.
+     lenge to our original assumption of an immaculate tran-                                            Regardless of the precise contribution from faculae,
+     sit chord. The facular coverages determined in these                                             the addition of faculae to the heterogeneity model for the
+     models are typically > 50% and range as high as 72%.                                             solar-like spots case generally increases the spot covering
+     If these facular coverages were indeed present, faculae                                          fractions that are consistent with an I-band variability
+     would represent the dominant component of the stellar                                            full-amplitude of 1% (Table 4). On average, spot cover-
+     disk and likely the transit chord as well, precluding at-                                        ing fractions in the solar-like spots and faculae case are
+     tempts to mask faculae crossings in light curves. There-                                         1.2× larger than those in the case of solar-like spots only,
+     fore, we assume in this case that the the faculae-covering                                       leading to an average increase in transit depth across M
+     fraction within the transit chord is roughly equivalent
+12                                                            Rackham et al.
+
+                                 Table 4. Filling factors determined by spots and faculae models
+
+
+                Sp. Type        Model Grid        fspot,min    fspot,mean     fspot,max   ff ac,min   ff ac,mean   ff ac,max
+
+                                                        Giant Spots and Faculae
+                  M0V           PHOENIX             0.006        0.011          0.044      0.058        0.106       0.367
+                  M1V           PHOENIX             0.005        0.008          0.029      0.047        0.082       0.265
+                  M2V           PHOENIX             0.004        0.007          0.019      0.039        0.066       0.183
+                  M3V           PHOENIX             0.003        0.005          0.016      0.032        0.049       0.158
+                  M4V           PHOENIX             0.003        0.004          0.009      0.029        0.042       0.096
+                  M5V           PHOENIX             0.003        0.003          0.005      0.024        0.030       0.051
+                  M5V       DRIFT-PHOENIX           0.003        0.003          0.004      0.023        0.029       0.046
+                  M6V       DRIFT-PHOENIX           0.003        0.003          0.004      0.023        0.025       0.040
+                  M7V       DRIFT-PHOENIX           0.003        0.003          0.004      0.023        0.025       0.038
+                  M8V       DRIFT-PHOENIX           0.003        0.003          0.003      0.024        0.025       0.035
+                  M9V       DRIFT-PHOENIX           0.003        0.003          0.003      0.024        0.026       0.037
+                                                      Solar-like Spots and Faculae
+                  M0V           PHOENIX             0.14          0.21          0.44        0.68         0.72        0.56
+                  M1V           PHOENIX             0.16          0.23          0.34        0.69         0.72        0.65
+                  M2V           PHOENIX             0.12          0.19          0.38        0.65         0.72        0.62
+                  M3V           PHOENIX             0.10          0.15          0.26        0.58         0.69        0.71
+                  M4V           PHOENIX             0.11          0.16          0.32        0.62         0.70        0.67
+                  M5V           PHOENIX             0.06          0.16          0.33        0.45         0.70        0.66
+                  M5V       DRIFT-PHOENIX           0.02          0.14          0.21        0.15         0.68        0.72
+                  M6V       DRIFT-PHOENIX           0.01          0.06          0.25        0.09         0.44        0.71
+                  M7V       DRIFT-PHOENIX           0.01          0.10          0.26        0.08         0.60        0.71
+                  M8V       DRIFT-PHOENIX           0.01          0.10          0.26        0.08         0.58        0.71
+                  M9V       DRIFT-PHOENIX           0.01          0.05          0.24        0.08         0.39        0.72
+
+Note—Section 2.2 provides the definitions of the spot covering fractions fspot,min , fspot,mean , and fspot,max , and the faculae covering
+ fractions ff ac,min , ff ac,mean , and ff ac,max .
+
+
+
+
+dwarf spectral types of 5.8% in the 0.3–5.5 µm wave-                        formation in the specific case of M dwarf stars. In brief
+length range.                                                               summary, the Hα line appears only weakly in absorp-
+                                                                            tion in the cool photospheres of M dwarfs. However, as
+                      4. DISCUSSION
+                                                                            demonstrated by Cram & Mullan (1979), the onset of
+   We find that, for a range of host star spectral types,                   chromospheric heating leads first to an increase in ab-
+heterogeneous stellar photospheres strongly alter trans-                    sorption strength of the line. With further non-radiative
+mission spectra. In the following sections, we compare                      heating the line eventually attains a maximum in ab-
+the spot and faculae covering fractions determined by                       sorption equivalent width. Enhanced heating causes Hα
+our modeling efforts with empirical results, discuss the                    to become collisionally controlled and driven into emis-
+effect of stellar contamination on derived planetary pa-                    sion as the defining observational characteristic of a dMe
+rameters, and examine the example of the TRAPPIST-1                         star.
+system in detail.                                                              Based on this general behavior of Hα line formation in
+                                                                            M dwarfs, Giampapa (1985) discussed how the observed
+         4.1. Comparison with empirical results
+                                                                            equivalent width of Hα absorption yields estimates of
+  Active region properties such as fractional areal cov-                    the minimum area coverage of active regions. Since it
+erage are difficult to ascertain in spatially unresolved                    is a chromospheric feature, its observed strength will be
+observations of stars. However, estimates can be made                       a function of its intrinsic absorption in plage and the
+based on the unique properties of chromospheric line
+                                                                    Transit Light Source Effect                                            13
+
+                                                Stellar Contamination Spectra Produced by Spots-Only Models
+                                1.5                  Giant Spots                   30                  Solar-like Spots
+                                      O2
+                                        H2 O
+                                                                             M0V        O2
+                                                                                          H2 O
+                                                                                                                                      M0V
+                                               CH4                                               CH4
+                                1.0                   CO2                          20                      CO2
+                                                        N2 O                                                 N2 O
+                                                               O3                                                   O3
+                                                                        CO                                                     CO
+                                0.5                                                10
+
+                                0.0                                                 0
+Rel. Transit Depth Change [%]
+
+
+
+
+                                1.5                                                30
+                                      O2
+                                        H2 O
+                                                                             M5V        O2
+                                                                                          H2 O
+                                                                                                                                      M5V
+                                               CH4                                               CH4
+                                1.0                   CO2                          20                      CO2
+                                                        N2 O                                                 N2 O
+                                                               O3                                                   O3
+                                                                        CO                                                     CO
+                                0.5                                                10
+
+                                0.0                                                 0
+                                1.5                                                30
+                                      O2
+                                        H2 O
+                                                                             M9V        O2
+                                                                                          H2 O
+                                                                                                                                      M9V
+                                               CH4                                               CH4
+                                1.0                   CO2                          20                      CO2
+                                                        N2 O                                                 N2 O
+                                                               O3                                                   O3
+                                                                        CO                                                     CO
+                                0.5                                                10
+
+                                0.0                                              0
+                                      0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0       0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+                                                                          Wavelength [ m]
+      Figure 6. Stellar contamination spectra produced by spots-only models. Contamination spectra for early, mid, and late M
+      dwarf spectral types are shown. Models for giant (solar-like) spots are shown in the left (right) column. Solid lines give the
+      contamination spectrum for the mean spot covering fraction consistent with a 1% variability full-amplitude. The shaded regions
+      illustrate the range of contamination spectra produced by spot covering fractions consistent with that same variability (see
+      Table 3). Overlapping wavelength bands for key exoplanetary atmospheric features are given.
+
+      total fractional area coverage of associated magnetically                       In the case of dMe stars, more intense chromospheric
+      active facular regions. For specific M dwarf (non-dMe)                        heating gives rise to Hα emission which by itself does
+      stars with measurements available at that time, ranging                       not lead to a direct estimate of facular area cover-
+      in spectral type from M1.5 to M5.5, he deduced model-                         age. However, there is direct observational evidence for
+      independent filling factors of facular regions exceeding                      widespread, multi-kilogauss magnetic fields outside of
+      10–26%. A more stringent inference of minimum filling                         spots in active M dwarfs (i.e., dMe stars) at high filling
+      factor can be obtained from calculations of the max-                          factors in excess of 50% based on the analysis of mag-
+      imum Hα absorption equivalent width attained in M                             netically sensitive photospheric features (Saar & Linsky
+      dwarf model chromospheres. Based on these computa-                            1985; Reiners et al. 2009). Furthermore, the absence of
+      tions (Cram & Mullan 1979), Giampapa (1985) found                             any reported rotational modulation of Hα emission in
+      a range in the minimum active region filling factor of                        dMe stars is consistent with the occurrence of an az-
+      31–67% in the case of non-dMe stars characterized by                          imuthally symmetric, spatially widespread presence of
+      (R − I)K = 0.9, corresponding to about Tef f = 3500 K.                        facular regions on their surfaces.
+      Therefore, the fractional area coverage of faculae of even                      In addition to active regions characterized by bright
+      relatively quiescent M dwarfs is widespread.                                  chromospheric emission or, in the case of quiescent M
+                                                                                    dwarfs, chromospheric Hα absorption, the occurrence
+             14                                                             Rackham et al.
+
+                                             Stellar Contamination Spectra Produced by Spots+Faculae Models
+                                0                   Giant Spots + Faculae          30                  Solar-like Spots
+                                                                                        O2                                           M0V
+                                                                                          H2 O
+                                                                                                 CH4
+                                1                                      CO          20                      CO2
+                                                                  O3                                         N2 O
+                                                           N2 O                                                     O3
+                                                         CO2                                                                  CO
+                                2             CH4                                  10
+                                      H2 O
+                                    O2
+                                                                             M0V
+                                3                                                   0
+Rel. Transit Depth Change [%]
+
+
+
+
+                                0                                                  30
+                                                                                        O2                                           M5V
+                                                                                          H2 O
+                                                                                                 CH4
+                                1                                      CO          20                      CO2
+                                                                  O3                                         N2 O
+                                                           N2 O                                                     O3
+                                                         CO2                                                                  CO
+                                2             CH4                                  10
+                                      H2 O
+                                    O2
+                                                                             M5V
+                                3                                                   0
+                                0                                                  30
+                                                                                        O2                                           M9V
+                                                                                          H2 O
+                                                                                                 CH4
+                                1                                      CO          20                      CO2
+                                                                  O3                                         N2 O
+                                                           N2 O                                                     O3
+                                                         CO2                                                                  CO
+                                2             CH4                                  10
+                                      H2 O
+                                    O2
+                                                                             M9V
+                                3                                              0
+                                    0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0       0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+                                                                        Wavelength [ m]
+      Figure 7. Stellar contamination spectra produced by spots and faculae models. The figure elements are the same as those in
+      Figure 6.
+
+      of periodic or quasi-periodic light curve modulations in                      spot-to-stellar effective temperature is in the range of
+      photometric bandpasses, indicative of the presence of                         0.81–0.87. In general, Afram & Berdyugina (2015) find
+      cool spots, has an extensive record of observations. In                       for M dwarfs that spot models tend to have a spot-to-
+      a study of a compilation of extensive datasets, New-                          photosphere temperature ratio of 0.86. Based on these
+      ton et al. (2016, 2017) measured photometric semi-                            measurements, for a semi-amplitude of ∼ 2% with a
+      amplitudes in the range of roughly 0.5–4% (Newton                             range of Tspot /Tef f of ∼ 0.8 to 0.9 we estimate spot
+      et al. 2017, Fig. 9). We can therefore infer minimum                          filling factors in the range of ∼ 7–12%. Given that
+      starspot filling factors fspot ∼ 1–8% of the visible stel-                    the photometric modulation depends on both contrast
+      lar disk in the case of completely black spots. Esti-                         and departures from a longitudinally symmetric surface
+      mates of starspot temperatures provide a further refine-                      distribution of spots, this spot filling factor estimate
+      ment of the minimum spot filling factor. In an inves-                         should be regarded as a minimum value since the ob-
+      tigation of the magnetic properties of spots on the ac-                       served light curve modulation could arise from depar-
+      tive, early M dwarf AU Mic (dM1e), Berdyugina (2011)                          tures from axial symmetry in an otherwise widespread
+      utilized polarimetric observations of temperature- and                        and uniform distribution of small spots. In fact, Jackson
+      magnetically-sensitive diatomic molecules to find spot                        & Jeffries (2013) demonstrate that small-amplitude light
+      temperatures ∼ 500–700 K cooler than the surround-                            curve modulation can arise from the combined effect of
+      ing photosphere, and with associated magnetic field                           a random distribution of small spots characterized by
+      strengths as high as 5.3 kG. With an effective tem-                           a uniform size (i.e., scale length) and a plausible tem-
+      perature of 3775 K (Pagano et al. 2000), the ratio of                         perature contrast with the surrounding photosphere of
+                                          Transit Light Source Effect                                                 15
+
+0.7. As an illustration, their Monte Carlo simulations       feature. For early spectral types, the increase in tran-
+of light-curve amplitudes due to a large number of ran-      sit depth can be more than ten times that expected for
+domly distributed spots with, say, a characteristic length   planetary features. Such a strong feature could be eas-
+scale of 3.5 degrees yield a mean amplitude of 1% with a     ily identified as stellar in origin, though the scale of the
+filling factor of ∼ 30% (Jackson & Jeffries 2013, Fig. 4)    feature, combined with the wide range of stellar con-
+in qualitative agreement with our variability modeling.      tributions possible, would limit the accuracy of any de-
+Thus, in this context, we conclude that high filling fac-    termination of the underlying planetary feature. Later
+tors of spots and faculae, such as those determined in       spectral types present a more pathological circumstance,
+this work, are a plausible interpretation of the observed    as the magnitude of the transit depth change due to stel-
+light curve modulations seen in M dwarfs.                    lar contamination is comparable to that of a planetary
+                                                             atmospheric feature, allowing the signals to be easily
+  4.2. Stellar contamination mimicking and masking           mistaken. Therefore, constraining spot sizes and, by
+                    exoplanetary features                    extension, spot covering fractions, will be essential for
+                                                             investigations of atmospheric features in transmission
+  As shown in Figures 6 and 7, stellar heterogeneity
+                                                             spectra of low-mass exoplanets around late M dwarfs,
+can introduce significant spectral features in visual and
+                                                             such as the TRAPPIST-1 system. We consider this topic
+near-infrared transmission spectra. These deviations re-
+                                                             in more detail in Section 4.5 below.
+sult from a difference in flux between the immaculate
+photosphere and heterogeneities such as spots and fac-             4.3. Comparison to observational precisions
+ulae (Equation 3). Unocculted spots introduce positive
+features in transmission spectra that may be mistaken           Thus far we have discussed the effect of stellar het-
+for evidence of absorption or scattering in the exoplanet    erogeneity on transmission spectra in terms of relative
+atmosphere. By contrast, unocculted faculae introduce        transit depth changes. This approach is useful because
+negative features, which can mask genuine spectral fea-      the multiplicative change in transit depth produced by
+tures originating in the exoplanet atmosphere.               unocculted spots and faculae can be applied to any plan-
+  Figure 8 illustrates the effect of stellar contamination   etary transmission spectrum. However, it is also infor-
+at visual and near-infrared wavelengths of interest for      mative to convert these relative transit depth changes
+molecular features in exoplanetary atmospheres. In gen-      to absolute ones that can be compared to observational
+eral, stellar contamination increases transit depths and     precisions afforded by current and near-future facilities.
+may mimic exoplanetary features, with the exception in          To do this, we must adopt parameters for the tran-
+the case of giant spots and faculae, in which the contri-    siting exoplanet. At a minimum, these are the plane-
+bution from faculae dominates and may mask exoplan-          tary radius and the expected scale of a planetary at-
+etary features. Transit depth changes are largest and        mospheric feature. We consider two end-member cases
+therefore most problematic for: 1) solar-like spots cases,   for this comparison: a hot Neptune and an Earth-twin.
+2) earlier spectral types, and 3) molecules with absorp-     For the hot Neptune case, we adopt the parameters of
+tion bands at relatively short wavelengths, such as O2 .     GJ 436b (Butler et al. 2004; Gillon et al. 2007), which
+  As a comparison for scale, the dashed horizontal line      is one of the largest and hottest planets known to tran-
+in Figure 8 indicates the 1.3% change in transit depth       sit an M dwarf and represents a more readily observ-
+expected for a transiting Earth-twin (atmospheric mean       able exoplanet atmosphere. Its near-infrared transmis-
+molecular weight µ = 28.97 amu; equilibrium tempera-         sion spectrum (Knutson et al. 2014) displays a weighted
+ture Teq = 288 K) due to an atmospheric feature cover-       mean transit depth of D = 0.70% and a 200-ppm vari-
+ing five pressure scale heights. In the giant spots cases,   ation in transit depth (Knutson et al. 2014), which has
+stellar contamination can alter transit depths at over-      been interpreted as an H2 O absorption feature cover-
+lapping wavelengths by a non-negligible fraction of this     ing 0.46 ± 0.25 atmospheric scale heights (Crossfield &
+amount, the effect of which is to boost the apparent size    Kreidberg 2017). This feature produces a relative tran-
+of features in the spots-only case and to weaken them in     sit depth change of
+the giant spots and faculae case. Therefore, large unoc-                        ∆D   2.0 × 10−4
+culted spots can lead to a range of erroneous interpre-                  p =      =            = 2.9%.              (5)
+                                                                                 D   7.0 × 10−3
+tations of transmission spectra: molecular abundances
+may appear enhanced or depleted and the presence of a        We adopt this observed relative transit depth change
+obscuring haze layer can be masked or mimicked.              and the best-fit planetary radius of GJ 436b (Rp =
+  By contrast, solar-like spots cases increase transit       3.95 R⊕ ; Gillon et al. 2007) for the hot Neptune case.
+depths by much more than an expected exoplanetary            The other end-member case we consider is that of a
+                      16                                                           Rackham et al.
+
+                                                          Effect of Stellar Contamination on Planetary Absorption Features
+                                                  2.0
+                                                                                                                                Giant Spots
+                                                  1.5                                   5-scale-height planetary feature
+                                                  1.0
+                                                  0.5
+                                                                                                                                                    O2
+Transit Depth Change at Feature Wavelengths [%]
+
+
+
+
+                                                  0.0
+                                                   40                                                                      Solar-like Spots H2O
+
+                                                  20                                                                                               CH4
+                                                                                                                                                   CO2
+                                                   0
+                                                   0
+                                                                                                                                                   N2 O
+                                                   1
+                                                                                                                                                    O3
+                                                   2
+                                                                                                                  Giant Spots + Faculae CO
+                                                   3
+                                                  30                                                        Solar-like Spots + Faculae
+                                                  20
+                                                  10
+                                                   0
+                                                        M0V   M1V     M2V    M3V    M4V       M5V       M6V        M7V        M8V         M9V
+                                                                                    Spectral Type
+         Figure 8. Effect of stellar contamination at wavelengths of planetary absorption features. The change in transit depth
+         integrated over wavelengths of interest for molecular species is shown as a function of spectral type. From top to bottom, the
+         panels illustrate results for four cases: giant spots, solar-like spots, giant spots and faculae, and solar-like spots and faculae.
+         Points correspond to the mean stellar contamination signal and error bars to the dispersion in the strength of the signal illustrated
+         by the shaded regions in Figures 6 and 7. Horizontal dashed lines show the expected transit depth change for a feature covering
+         five scale heights in an Earth-like atmosphere, which is independent of stellar spectral type.
+
+         transiting Earth-twin (Rp = 1.0 R⊕ ; µ = 28.97 amu;                                 consider. The results are summarized in Tables 5 and 6
+         Teq = 288 K), which produces a relative transit depth                               for the hot Neptune and Earth-twin cases, respectively.
+         change of p = 1.3% for a 5-scale-height planetary fea-                             Comparing these values of ∆Dp and ∆Ds suggests that
+         ture and represents a larger observational challenge.                               for hot Neptunes variations in transit depth due to the
+            For each of these planetary cases, we calculate tran-                            planetary atmosphere are roughly an order of magnitude
+         sit depths D and absolute transit depth changes due to                              larger than those due to stellar heterogeneity for giant
+         planetary atmospheric features ∆Dp as a function of M                               spot cases. However, stellar signals are larger than plan-
+         dwarf spectral type using the stellar radii provided in                             etary signals for all solar-like spot cases, with the largest
+         Table 1. We also calculate the mean absolute transit                                difference between the signals for earlier spectral types.
+         depth change due to stellar heterogeneity ∆Ds at wave-                              For Earth-twins transiting M dwarfs, in the case of giant
+         lengths of interest for H2 O absorption (as discussed in                            spots, planetary signals are at least three times larger
+         Section 4.2) for each of the four heterogeneity cases we                            than stellar ones for all M dwarf spectral types. How-
+                                         Transit Light Source Effect                                               17
+
+ever, as with the hot Neptune case, stellar signals due     contribution of stellar variability to measurements. The
+to solar-like spots are larger than planetary signals for   bulk density of an exoplanet calculated from discovery
+all M dwarf spectral types.                                 transits can provide a clue as to their volatile content,
+   The question remains, however, of how these plane-       making it one of the primary factors affecting whether
+tary and stellar signals compare to observational preci-    a planet is selected for follow-up observations. Further-
+sions. The most precise transmission spectrum obtained      more, the unfiltered Kepler photometry often remains
+with HST/WFC3 to date contains a typical uncertainty        the most precise transit depth measurement for most
+of 30 ppm on the transit depth in each wavelength chan-     small planets, and therefore its accuracy affects infer-
+nel (Kreidberg et al. 2014). This is similar to the noise   ences made about individual planets as well as ensem-
+floors for James Webb Space Telescope (JWST ) instru-       bles of planets.
+ments adopted by Greene et al. (2016) for wavelength           Our work here, however, shows that the stellar con-
+ranges of interest in this study: 20 ppm for NIRISS         tributions can be larger than previously suspected and
+SOSS (λ = 1–2.5 µm) and 30 ppm for NIRCam grism             may still contribute significantly even at red visual and
+(λ = 2.5–5.0 µm). We adopt 30 ppm as a fiducial noise       near-infrared wavelengths, given the large range of stel-
+floor for both HST and JWST observations. Consid-           lar heterogeneity levels that may correspond to an ob-
+ering this detection threshold, our results suggest that    served rotational variability level. To determine the
+planetary atmospheric features are detectable for hot       scale of the contribution, we calculated the range of
+Neptunes orbiting M dwarfs of all spectral types (Ta-       radius and, by extension, density errors by integrating
+ble 5). The effects of unocculted giant spots and facular   the contamination spectra presented in Section 3.2 over
+regions are detectable for host stars with spectral types   the Bessel I-band filter bandpass, which is similar to
+of roughly M3V and later, while in the more problem-        bandpasses used by ground-based transit surveys such
+atic case of solar-like spots, the effects of unocculted    as MEarth (Nutzman & Charbonneau 2008) and TRAP-
+spots and faculae are detectable for all M dwarf spectral   PIST (Gillon et al. 2011; Jehin et al. 2011), and the Ke-
+types. In the case of a transiting Earth-twin (Table 6),    pler 3 and TESS (Ricker et al. 2015; Sullivan et al. 2015)
+we estimate that planetary atmosphere features are de-      spectral responses.
+tectable for spectral types M6V and later. The effects         The resulting systematic radius and density errors are
+of unocculted giant spots and facular regions may alter     shown in Figure 9. Positive radius errors, which indi-
+the strength of these features by ∼ 20% but will only       cate the apparent planetary radius is larger than the
+independently reach the detection threshold of 30 ppm       true planetary radius, correspond to negative density er-
+for M9V host stars. However, in the case of solar-like      rors, which indicate that the apparent density is smaller
+spots, we estimate that the effects of unocculted spots     than the true bulk density. We note that this systematic
+and faculae may be apparent in observations of spectral     density error provides only a minimum estimate of the
+types as early as M3V or M4V.                               total error in planetary bulk density, to which the ob-
+   In summary, we find that the most precise exist-         servational uncertainty in radius and any error in mass
+ing HST/WFC3 G141 transmission spectra as well as           estimate must be also be added.
+upcoming JWST transmission spectra of small planets            As with the investigation into false planetary absorp-
+around M dwarfs can be significantly influenced by stel-    tion features, we find the primary determinant of the
+lar contamination; any analysis of such spectra should      systematic density error to be the spot size. Small spots
+consider the possible range of systematic contamination     cases are the most problematic, with an average den-
+due to the transit light source effect.                     sity error of 13% across all spectral types and band-
+                                                            passes that we considered and a maximum of 29% for
+   4.4. Systematic errors in density measurements           M1 dwarfs in the Kepler bandpass. In the giant spots
+                                                            cases, by contrast, density errors are 1% on average and
+   As the fundamental effect of starspots in this context
+                                                            the largest are 3%. Aside from spot size, spectral type
+is to influence the apparent radius of the planet rela-
+                                                            is the second-largest determinant of the systematic er-
+tive that of its star, we also explore here the impact
+                                                            ror. Earlier M dwarf spectral types tend to produce
+of starspots on planet density measurements. Transit-
+                                                            density errors that are larger on average. Additionally,
+ing planet surveys utilize visual and near-infrared band-
+                                                            they demonstrate a larger dispersion in possible errors,
+passes for discovery efforts (e.g., Nutzman & Charbon-
+                                                            as indicated by the error bars, given the wider range of
+neau 2008; Jehin et al. 2011; Gillon et al. 2011). With
+the exception of Kepler, which utilizes a broad, unfil-
+                                                              3 https://archive.stsci.edu/kepler/fpc.html
+tered visual bandpass, these surveys typically favor red-
+der wavelengths such as I-band in order to minimize the
+18                                                     Rackham et al.
+
+       Table 5. Transit depths and absolute transit depth changes for a representative hot Neptune by spectral type
+
+
+      Sp. Type      D       ∆Dp                                 ∆Ds by Heterogeneity Case
+                                    Giant Spots   Solar-like Spots    Giant Spots + Faculae   Solar-like Spots + Faculae
+                  (ppm)    (ppm)       (ppm)           (ppm)                  (ppm)                     (ppm)
+
+        M0V        3400      99          13             240                    -11                       260
+        M1V        5400     160          21             330                    -18                       450
+        M2V        6800     200          24             300                    -21                       460
+        M3V        8600     250          30             300                    -21                       480
+        M4V       19000     560          63             880                    -44                       1300
+        M5V       33000     950         100            1100                    -85                       1900
+        M6V       58000     1700        150            2700                    -160                      1200
+        M7V       91000     2600        240            3300                    -240                      3000
+        M8V       110000    3100        300            3600                    -260                      3200
+        M9V       200000    5900        550            6200                    -450                      2900
+
+Note—Listed are the planetary transit depth D, transit depth change due to planetary atmospheric features ∆Dp , and, for
+ the four heterogeneity cases we consider, the transit depth change due to stellar heterogeneity ∆Ds (shown in bold for cases
+ in which the stellar transit depth change is larger than that due to planetary atmospheric features). The scale of the stellar
+ signal is smaller than that of a hot Neptune atmospheric feature for all giant spots cases, but it is generally larger than the
+ planetary signal for cases with solar-like spots.
+
+
+
+spot and faculae covering fractions corresponding to an              will lead on average to systematic radii overestimates of
+observed variability (see Tables 3 and 4). Finally, we               4.3% and density underestimates of 13%.
+find that the systematic errors are generally larger for
+bluer observational bandpasses, though the effect of the                    4.5. Application to TRAPPIST-1 system
+bandpass is smaller than that of either the spot size or               We utilized the approach detailed in Section 2 to place
+host star spectral type.                                             constraints on spot and faculae covering fractions for
+   To place the systematic radius errors in context, the             TRAPPIST-1 and their effects on observations of the
+difference in radius between an entirely rocky compo-                TRAPPIST-1 planets. We opted to explore the case of
+sition and a planet with 25% H2 O by mass for plan-                  the TRAPPIST-1 planets because currently they repre-
+ets with masses between 0.125 and 32 Earth masses is                 sent the best examples of habitable zone, possibly rocky
+10-12% (Zeng et al. 2016, Table 2), illustrated by the               planets and these planets are also likely to be primary
+shaded regions in Figure 9. In terms of an observational             targets for in-depth JWST transit spectroscopy.
+comparison, we note that the 1-sigma uncertainty on
+the radius of LHS 1140b is 7.0% (Dittmann et al. 2017),                      4.5.1. Spot and faculae covering fractions
+giving it one of the best constrained densities of a sub-               We adopted the stellar parameters for TRAPPIST-1
+Neptune exoplanet to date. Therefore, while the effect               from Gillon et al. (2017), including stellar mass, radius,
+of unocculted giant spots is easily hidden within obser-             effective temperature, and metallicity. With these pa-
+vational uncertainties, unocculted solar-like spots can              rameters, we interpolated spectra covering 0.3–5.5 µm
+introduce a systematic error in radius that is compara-              from the DRIFT-PHOENIX model grid. We set the
+ble to the total error combined from the observational               photosphere temperature to the effective temperature
+uncertainties in the radial velocity and transit photom-             and calculated the spot and faculae temperatures using
+etry measurements and can significantly alter interpre-              the relations outlined in Section 2.1.
+tations of the volatile content of an exoplanet. We note                We integrated these spectra over the Bessel I-band
+that this applies to M dwarf planets that will be discov-            response, similar to the I+z bandpass utilized by the
+ered by TESS, for which we predict sunspot-like spots                TRAPPIST survey (Gillon et al. 2016, 2017), to sim-
+                                                                     ulate the contributions of these spectral components to
+                                               Transit Light Source Effect                                                      19
+
+          Table 6. Transit depths and absolute transit depth changes for a transiting Earth-twin by spectral type
+
+
+      Sp. Type      D       ∆Dp                                  ∆Ds by Heterogeneity Case
+                                    Giant Spots    Solar-like Spots    Giant Spots + Faculae    Solar-like Spots + Faculae
+                  (ppm)    (ppm)       (ppm)            (ppm)                 (ppm)                       (ppm)
+
+        M0V         220      2.8         0.8              15                    -0.7                        16
+        M1V         350      4.5         1.3              21                    -1.2                        29
+        M2V         430      5.6         1.6              19                    -1.4                        29
+        M3V         550      7.2         2.0              19                    -1.4                        31
+        M4V        1200      16          4.0              56                    -2.8                        82
+        M5V        2100      27          6.5              73                    -5.4                       120
+        M6V        3700      48          9.4             180                    -10                         76
+        M7V        5800      76          15              210                    -15                        190
+        M8V        6900      90          20              230                    -17                        210
+        M9V        13000     170         35              400                    -29                        190
+
+Note—Listed are the planetary transit depth D, transit depth change due planetary atmospheric features ∆Dp , and, for the
+ four heterogeneity cases we consider, the transit depth change due to stellar heterogeneity ∆Ds (shown in bold for cases in
+ which the stellar transit depth change is larger than that due to planetary atmospheric features). The scale of the stellar signal
+ is smaller than that of an Earth-twin atmospheric feature for all giant spots cases, but it is larger than the planetary signal
+ for all cases with solar-like spots.
+
+
+
+photometric observations. From visual inspection of Ex-               faculae cases. For both cases, we find a large range of
+tended Data Figure 5 of Gillon et al. (2016), we estimate             spot covering fractions is consistent with the observed
+the variability full-amplitude of TRAPPIST-1 to be 1 %.               variability full-amplitude. We find fspot = 11+18
+                                                                                                                      −6 % for
+   Long-baseline monitoring of TRAPPIST-1 using the                   the spots-only case, in which the quoted value is the
+Spitzer Space Telescope, covering 35 transits, shows                  mean spot covering fraction and the uncertainty refers
+no definitive evidence of spot crossings (Gillon et al.               to 68% dispersion in model results. For the spots and
+2017). Likewise, no spot crossings are apparent in ex-                faculae case, we find fspot = 8+18                 +16
+                                                                                                      −7 % and ff ac = 54−46 %.
+isting HST/WFC3 transit observations of TRAPPIST-                     By contrast, under the assumption that the distribution
+1b and TRAPPIST-1c covering 1.1–1.7 µm with the                       of photospheric heterogeneities is fully asymmetric, in
+G141 grism (de Wit et al. 2016), though the preci-                    which case the variability amplitude would scale linearly
+sion of G141 observations has allowed for the detec-                  with the spot covering fraction with a slope determined
+tion of large spot crossing events in other M dwarf                   by the spot and photosphere I-band fluxes, one would
+transit observations (Kreidberg et al. 2014). There-                  infer a spot covering fraction of 1.0%. We conclude that
+fore, we assume that the presence of very large spots                 spot and faculae covering fractions for TRAPPIST-1 are
+like those detected through molecular spectropolarime-                largely unconstrained by the observed photometric vari-
+try on active M dwarfs (Berdyugina 2011), each cov-                   ability amplitude, though the allowed range of fractions
+ering 0.5% of the projected stellar disk and compa-                   is typically much larger than one would infer by assum-
+rable in size to the TRAPPIST-1 planets, is unlikely.                 ing a linear relation between spot covering fraction and
+Accordingly, we adopt a spot size of 2◦ (400 ppm or                   variability amplitude.
+0.04% of the projected stellar disk), typical of large
+spot groups on the Sun (Mandal et al. 2017). Given                       4.5.2. Stellar contamination in transmission spectra
+the radius of TRAPPIST-1 (R = 0.117 ± 0.0036; Gillon                     The visual and near-infrared contamination spec-
+et al. 2017), this translates to spots with a radius of               tra produced by the wide range of spots we infer for
+Rspot = 1.63 ± 0.50 × 103 km.                                         TRAPPIST-1 are shown in the center panel of Fig-
+   The left panel of Figure 10 displays the results of our            ure 10. The stellar contamination is a multiplicative
+variability modeling for both spots-only and spots and                effect and independent of the planetary transmission
+       20                                                 Rackham et al.
+
+                           Effect of Stellar Contamination on Planetary Density Calculation
+                                                Kepler        TESS        I-band
+                    1
+                                                                                                        Giant Spots -3
+                                                                                                                          -2
+                   0.5
+                                                                                                                          -1
+                    0                                                                                                      0
+                   20
+                                                                                                  Solar-like Spots -60
+                                                                                Diff. between rocky and 25% H2O planet -40
+                   10
+
+
+
+
+                                                                                                                                 Density Error [%]
+Radius Error [%]
+
+
+
+
+                                                                                                                          -20
+                    0                                                                                                      0
+                    0                                                                                                      0
+                                                                                                                           2
+                    -1
+                                                                                                                           4
+                    -2
+                                                                                         Giant Spots + Faculae 6
+
+                   20
+                                                                                    Solar-like Spots + Faculae -60
+                                                                                                                          -40
+                   10
+                                                                                                                          -20
+                    0                                                                                                      0
+                         M0V   M1V     M2V     M3V        M4V       M5V         M6V        M7V        M8V        M9V
+                                                          Spectral Type
+   Figure 9. Effect of stellar contamination on planetary density calculation. The systematic radius error is shown as a function of
+   spectral type. The corresponding density error is shown at right. Note the difference in sign. The panels illustrate results from
+   four cases of heterogeneities as shown in Figure 8. Colors correspond to the Kepler (blue), TESS (green), and I-band (orange)
+   photometric bands. The mean radius error is shown as a point and error bars correspond to the dispersion in the strength of
+   the contamination signal (see Figures 6 and 7). The gray shaded region illustrates the relative difference in radius between an
+   entirely rocky exoplanet and one with a significant volatile content for a range of masses between 0.125 and 32 Earth masses
+   (see text).
+
+   spectrum (Equation 2). Thus, these relative transit                 only models, to exploit the increased realism of the spots
+   depth changes are applicable to observations of each                and faculae models. The solid line shows the contamina-
+   exoplanet in the TRAPPIST-1 system. As with the                     tion spectrum corresponding to the mean spot covering
+   solar-like spot models in Figure 7, contributions from              fraction and the shaded region the range of spectra for
+   unocculted faculae are not included, given that facu-               the 68% confidence interval on fspot . Compared to the
+   lae covering fractions in our models are typically > 50%            contamination spectrum predicted by the fully asym-
+   and are therefore likely to be distributed homogeneously            metric assumption, shown as a dash-dotted line, we find
+   throughout the stellar disk. However, we calculate the              the level of stellar contamination to be roughly an order
+   contribution of unocculted spots using the spot covering            of magnitude larger.
+   fractions determined by the spots and faculae models,                 Integrating over wavelengths of interest for key plan-
+   which are generally smaller than those from the spots-              etary molecular features, we illustrate the practical im-
+                                                                       Transit Light Source Effect                                                                                                                       21
+
+                                                    Stellar Contamination in the TRAPPIST-1 System
+                                           Spot Coverage                                                    Contamination Spectra                                                        Mol. Feature Errors
+                                           A fspot                                                     25                                                                           15
+
+
+
+
+                                                                       Rel. Transit Depth Change [%]
+
+
+
+
+                                                                                                                                                    Rel. Transit Depth Change [%]
+I-band Var. Full-Amplitude (A)
+
+
+                                                                                                            O2
+                                 0.03                                                                        H2 O                                                                         Stellar contamination
+                                                                                                       20           CH4
+                                                                                                                          CO2                                                                       Expected range of
+                                                                                                                                                                                    10              planetary features
+                                 0.02                                                                  15                  N2 O
+                                                                                                                              O3
+                                                                                                       10                                  CO
+                                 0.01
+                                                        ATRAPPIST1                                                                                                                   5
+                                                                                                        5
+                                                        spots-only
+                                                    spots+faculae
+                                 0.00                                                                   0                                                                            0 O H O CH CO N O O CO
+                                    0.0 0.1 0.2 0.3 0.4 0.5                                                   1       2 3 4                  5                                          2 2    4  2 2   3
+                                      Spot Covering Fraction (fspot)                                                Wavelength [ m]                                                           Molecule
+     Figure 10. Summary of the effect of stellar heterogeneity in the TRAPPIST-1 system. The left panel shows I-band variability
+     full-amplitudes as a function of spot covering fraction for spots-only (teal) and spots and faculae (gray) cases. Results from solar-
+     like spots models are shown. The plot elements are the same as those in Figure 4. The central panel shows the contamination
+     spectra produced by spot covering fractions consistent with the observed variability of TRAPPIST-1. The plot elements are the
+     same as those in Figure 6. The right panel shows the relative transit depth change at wavelengths of interest for key molecular
+     features in exoplanet atmospheres. The shaded region illustrates the range of relative transit depth changes of interest for
+     atmospheric features from the TRAPPIST-1 planets, assuming a 5 scale height feature in an Earth-like atmosphere
+
+     pact on observations in the right panel of Figure 10. For                                                                     Table 7. Revised densities for the TRAPPIST-1
+     all molecules considered, we find the mean relative tran-                                                                     planets
+     sit depth change to be comparable to or larger than that
+     produced by an exoplanetary atmospheric feature. The                                                                           Planet         Density from                                Revised Density
+     shaded region in this panel illustrates the range of fea-
+                                                                                                                                                 Gillon et al. (2017)                          from This Work
+     ture scales for the six innermost TRAPPIST-1 planets,
+                                                                                                                                                                                     a
+     calculated using the planetary parameters from Gillon                                                                                                                    (ρ⊕ )                   (ρ⊕ )
+     et al. (2017) and assuming an Earth-like atmospheric
+                                                                                                                                      b              0.66 ± 0.56                                   0.68+0.67
+                                                                                                                                                                                                       −0.58
+     mean molecular weight (µ = 28.97 amu). They range
+     from 0.8% for TRAPPIST-1g to 2.5% for TRAPPIST-                                                                                   c             1.17 ± 0.53                                   1.21+0.68
+                                                                                                                                                                                                       −0.57
+                                                                                                                                                                                                       +0.73
+     1d. Given the transit depths of the TRAPPIST-1 plan-                                                                             d              0.89 ± 0.60                                   0.92−0.63
+     ets, these correspond to absolute transit depth changes                                                                           e             0.80 ± 0.76                                       +0.90
+                                                                                                                                                                                                   0.83−0.79
+     of 59 ppm (TRAPPIST-1g) to 168 ppm (TRAPPIST-
+                                                                                                                                       f             0.60 ± 0.17                                   0.62+0.23
+                                                                                                                                                                                                       −0.19
+     1b). Assuming the same 30 ppm detection thresh-
+     old as in Section 4.3, atmospheric features with these                                                                            g             0.94 ± 0.63                                   0.97+0.77
+                                                                                                                                                                                                       −0.66
+
+     scales are, in principle, detectable with both HST and                                                                        a ρ = 5.51g cm−3
+                                                                                                                                      ⊕
+     JWST. In contrast to the planetary atmospheric signal,
+                                                                                                                                   Note—No mass and therefore density estimate
+     mean molecular feature errors produced by unocculted                                                                           for TRAPPIST-1h is available from Gillon et al.
+     spots range from 2.1% for CO to 4.3% for O2 . For                                                                              (2017).
+     the planet with the shallowest transit depth in this set,
+     TRAPPIST-1d (D = 0.367±0.017 %; Gillon et al. 2017),
+     a 2.1% relative change in transit depth corresponds to
+     an absolute transit depth change of 77 ppm, which il-
+                                                                                                                           sion spectra. Errors are most pronounced for molecules
+     lustrates that the range of uncertainties we predict for
+                                                                                                                           with absorption bands at shorter wavelengths. Large
+     all molecular features for the TRAPPIST-1 planets are
+                                                                                                                           uncertainties exist for each molecular feature error due
+     above the fiducial 30 ppm noise floor. In other words, we
+                                                                                                                           to the wide range of spot covering fractions and accom-
+     predict stellar heterogeneity will significantly impact the
+                                                                                                                           panying contamination spectra possible.
+     interpretation of high-precision TRAPPIST-1 transmis-
+22                                                  Rackham et al.
+
+   Finally, we calculate density errors for the TRAPPIST-        to those of sunspots, we find a typical variability
+1 planets due to stellar contamination. Integrating the          amplitude may correspond to spot covering frac-
+contamination spectra presented in the center panel              tions 0.14 > fspot > 0.44 and faculae covering
+of Figure 10 over the Spitzer/IRAC 4.5-µm band-                  fractions 0.56 > ff ac > 0.72 for M0 dwarfs and
+pass, we find an integrated systematic radius error of           0.01 > fspot > 0.24 and 0.08 > ff ac > 0.72 for
+δ(Rp ) = 1.1+2.5
+               −1.0 %, in which the quoted value is the          M9 dwarfs. These wide ranges correspond to a
+mean and the error refers to the 68% dispersion in mod-          similarly large uncertainty in the level of stellar
+eling results. These values translate to density errors of       contamination present in transmission spectra.
+∆(ρ) = −3+3 −8 %; in other words, overestimating the plan-
+etary radius leads to an underestimate of the planetary        4. In stars with very large spots, the stellar contam-
+density. Such a systematic error in density measure-              ination signal in the 0.3–5.5 µm wavelength range
+ments could lead to overestimates of the volatile con-            can be dominated by the contribution from unoc-
+tent of the TRAPPIST-1 planets. We provide updated                culted faculae, thereby decreasing observed tran-
+densities for the six innermost TRAPPIST-1 planets in             sit depths. However, for stars with solar-like spots
+Table 7, adjusting the values reported by Gillon et al.           and the same observed variability, we find facular
+(2017) for the density error due to stellar contamination.        coverage to be so widespread that faculae repre-
+Our analysis suggests that stellar contamination may be           sent the dominate component of the photosphere
+partially responsible for the relatively low densities re-        and are not likely to contribute to a heterogeneity
+ported for planets in this system. More generally, this           signal.
+effect will be an important consideration when select-         5. Depending on spot size, we find the stellar contam-
+ing targets for characterization follow-up from among a           ination signal can be more than 10× larger than
+photometrically detected sample.                                  transit depth changes expected for atmospheric
+                  5. CONCLUSIONS                                  features in rocky exoplanets. Stellar contamina-
+                                                                  tion is most problematic for 1) stars with solar-
+  We have presented an examination of stellar contam-             like spots, 2) early M dwarf spectral types, and
+ination in visual and near-infrared (0.3–5.5 µm) trans-           3) molecules such as O2 with absorption bands at
+mission spectra of M dwarf exoplanets using model pho-            relatively short wavelengths.
+tospheres for M0–M9 dwarf stars with increasing levels
+of spots and faculae. Our key findings are the following.      6. We show that the stellar contamination is not lim-
+                                                                  ited to visual wavelengths but can also be very
+   1. For a given spot covering fraction, larger spots
+                                                                  significant in the near-infrared bands, likely affect-
+      will produce a larger observed variability ampli-
+                                                                  ing upcoming James Webb Space Telescope spec-
+      tude than that of smaller spots. Constraining the
+                                                                  troscopy of transiting exoplanets. In the case of
+      typical spot size for exoplanet host stars is there-
+                                                                  a transiting Earth-twin, we find unocculted giant
+      fore crucial, since it will mediate the relationship
+                                                                  spots can alter the strength of planetary absorp-
+      between spot covering fraction and observed vari-
+                                                                  tion features in transmission spectra by ∼ 20% and
+      ability amplitude.
+                                                                  unocculted spots and faculae can produce features
+   2. The relationship between spot covering fraction             greater than 30 ppm for spectral types M3V and
+      and observed variability amplitude is non-linear,           later.
+      scaling generally like a square root relation (Equa-
+                                                               7. We find that stellar spectral contamination across
+      tion 4) with a coefficient 0.02 < C < 0.11 that de-
+                                                                  photometric bands due to unocculted starspots
+      pends on spot contrast and size. As such, previous
+                                                                  with sizes comparable to large sunspot groups
+      corrections that have assumed a linear relationship
+                                                                  can lead to significant errors in radius and there-
+      between these variables likely underestimate the
+                                                                  fore density, which may in turn lead to overesti-
+      true spot covering fraction and, therefore, spec-
+                                                                  mates of planetary volatile content and introduce
+      tral contamination due to unocculted spots. We
+                                                                  a stellar-type dependent bias in the density dis-
+      will explore this further in an upcoming paper.
+                                                                  tribution of small planets. This result motivates
+   3. In contrast to the low levels of spot covering              a possible re-assessment of mass-radius relation-
+      fractions (∼1%) used in the literature, we show             ships derived from Kepler data as well as calls for
+      that a given variability amplitude corresponds to           caution when interpreting upcoming broad-band
+      a wide range of spot and faculae covering frac-             TESS photometry-based exoplanet density mea-
+      tions. For example, assuming spot sizes similar             surements.
+                                            Transit Light Source Effect                                                    23
+
+   8. In the case of the TRAPPIST-1 system, we find            heterogeneities. This is particularly critical to achiev-
+      spot covering fractions fspot = 8+18
+                                       −7 % to be consis-      ing an accurate picture of the evolution of exoplanet
+      tent with the variability reported by Gillon et al.      system properties from young, active systems to those
+      (2016) when considering variability due to both          with older, more quiescent stellar hosts. In prepara-
+      spots and faculae. The associated stellar contam-        tion for precise JWST observations probing for molecu-
+      ination signals in the optical and near-infrared al-     lar features and potential biosignatures such as oxygen,
+      ter transit depths at wavelengths of interest for        water, and methane from small exoplanets orbiting M
+      planetary atmospheric species by roughly 1–15            dwarfs, we encourage the community to work towards an
+      × the strength of the planetary feature, signifi-        equally precise understanding of the stellar photospheres
+      cantly complicating James Webb Space Telescope           providing the light source for transit observations.
+      follow-up observations of this system. Similarly,
+      stellar contamination can cause bulk densities of
+      the TRAPPIST-1 planets to be underestimated                B.R. acknowledges support from the National Science
+      by 3+8                                                   Foundation Graduate Research Fellowship Program un-
+           −3 %, leading to overestimates of their volatile
+      contents.                                                der Grant No. DGE-1143953. D.A. acknowledges sup-
+                                                               port from the Max Planck Institute for Astronomy,
+   For TRAPPIST-1 and exciting M dwarf exoplanet               Heidelberg, for a sabbatical visit. This research has
+hosts in general, tighter constraints on spot and facu-        made use of NASA’s Astrophysics Data System and the
+lae covering fractions are crucial for correct interpreta-     Python modules SciPy, NumPy, and Matplotlib. The
+tions of high-precision visual and near-infrared trans-        results reported herein benefited from collaborations
+mission spectra from low-mass exoplanets. Stellar con-         and/or information exchange within NASA’s Nexus for
+tamination is likely to be a limiting factor for detecting     Exoplanet System Science (NExSS) research coordina-
+biosignatures in transmission spectra of habitable zone        tion network sponsored by NASA’s Science Mission Di-
+planets around M dwarfs. Conversely, exoplanet tran-           rectorate. The National Solar Observatory is operated
+sit observations in multiple bands can be utilized as a        by AURA under a cooperative agreement with the Na-
+spatial probe to infer the properties of stellar surface       tional Science Foundation.
+
+
+                                                       REFERENCES
+Afram, N., & Berdyugina, S. V. 2015, A&A, 576, A34             Butler, R. P., Vogt, S. S., Marcy, G. W., et al. 2004, ApJ,
+Andersen, J. M., & Korhonen, H. 2015, MNRAS, 448, 3053           617, 580
+Babcock, H. W. 1961, ApJ, 133, 572                             Carter, J. A., Winn, J. N., Holman, M. J., et al. 2011, ApJ,
+Barnes, J. R., & Collier Cameron, A. 2001, MNRAS, 326,           730, 82
+  950                                                          Cauley, P. W., Redfield, S., & Jensen, A. G. 2017, AJ, 153,
+Barnes, J. R., Collier Cameron, A., James, D. J., & Donati,      217
+  J.-F. 2001, MNRAS, 324, 231                                  Cram, L. E., & Mullan, D. J. 1979, ApJ, 234, 579
+Barstow, J. K., & Irwin, P. G. J. 2016, MNRAS, 461, L92        Crossfield, I. J. M., & Kreidberg, L. 2017, ArXiv e-prints,
+Béky, B., Kipping, D. M., & Holman, M. J. 2014, MNRAS,          arXiv:1708.00016
+  442, 3686                                                    de Wit, J., Wakeford, H. R., Gillon, M., et al. 2016, Nature,
+Berdyugina, S. V. 2011, in Astronomical Society of the           537, 69
+  Pacific Conference Series, Vol. 437, Solar Polarization 6,   Désert, J.-M., Sing, D., Vidal-Madjar, A., et al. 2011, A&A,
+  ed. J. R. Kuhn, D. M. Harrington, H. Lin, S. V.                526, A12
+  Berdyugina, J. Trujillo-Bueno, S. L. Keil, & T. Rimmele,     Dittmann, J. A., Close, L. M., Green, E. M., & Fenwick, M.
+  219                                                            2009, ApJ, 701, 756
+Berta, Z. K., Charbonneau, D., Bean, J., et al. 2011, ApJ,     Dittmann, J. A., Irwin, J. M., Charbonneau, D., et al.
+  736, 12                                                        2017, Nature, 544, 333
+Berta-Thompson, Z. K., Irwin, J., Charbonneau, D., et al.      Dravins, D., Ludwig, H.-G., Dahlén, E., & Pazira, H.
+  2015, Nature, 527, 204                                         2017a, A&A, 605, A90
+Bolmont, E., Selsis, F., Owen, J. E., et al. 2017, MNRAS,      —. 2017b, A&A, 605, A91
+  464, 3728                                                    Fraine, J., Deming, D., Benneke, B., et al. 2014, Nature,
+Brown, T. M. 2001, ApJ, 553, 1006                                513, 526
+24                                                     Rackham et al.
+
+Giampapa, M. S. 1985, ApJ, 299, 781                             McCullough, P. R., Crouzet, N., Deming, D., &
+Gillon, M., Jehin, E., Magain, P., et al. 2011, in European       Madhusudhan, N. 2014, ApJ, 791, 55
+  Physical Journal Web of Conferences, Vol. 11, European        Miller-Ricci, E., Seager, S., & Sasselov, D. 2009, ApJ, 690,
+  Physical Journal Web of Conferences, 06002                      1056
+Gillon, M., Pont, F., Demory, B.-O., et al. 2007, A&A, 472,     Morris, B. M., Hebb, L., Davenport, J. R. A., Rohn, G., &
+  L13                                                             Hawley, S. L. 2017, ApJ, 846, 99
+Gillon, M., Jehin, E., Lederer, S. M., et al. 2016, Nature,     Narita, N., Fukui, A., Ikoma, M., et al. 2013, ApJ, 773, 144
+  533, 221                                                      Nascimbeni, V., Mallonn, M., Scandariato, G., et al. 2015,
+Gillon, M., Triaud, A. H. M. J., Demory, B.-O., et al. 2017,      A&A, 579, A113
+  Nature, 542, 456                                              Newton, E. R., Irwin, J., Charbonneau, D., et al. 2017,
+Gondoin, P. 2008, A&A, 478, 883                                   ApJ, 834, 85
+Goulding, N. T., Barnes, J. R., Pinfield, D. J., et al. 2012,   Newton, E. R., Irwin, J., Charbonneau, D.,
+  MNRAS, 427, 3358                                                Berta-Thompson, Z. K., & Dittmann, J. A. 2016, ApJL,
+Greene, T. P., Line, M. R., Montero, C., et al. 2016, ApJ,        821, L19
+  817, 17                                                       Norris, C. M., Beeck, B., Unruh, Y. C., et al. 2017, A&A,
+Hauschildt, P. H., & Baron, E. 1999, Journal of                   605, A45
+  Computational and Applied Mathematics, 109, 41                Nutzman, P., & Charbonneau, D. 2008, PASP, 120, 317
+Helling, C., Dehn, M., Woitke, P., & Hauschildt, P. H.          Oshagh, M., Santos, N. C., Ehrenreich, D., et al. 2014,
+  2008a, The Astrophysical Journal, 675, L105                     A&A, 568, A99
+Helling, C., & Woitke, P. 2006, A&A, 455, 325                   Pagano, I., Linsky, J. L., Carkner, L., et al. 2000, ApJ, 532,
+Helling, C., Woitke, P., & Thi, W.-F. 2008b, A&A, 485, 547        497
+Huitson, C. M., Sing, D. K., Pont, F., et al. 2013, MNRAS,      Pont, F., Knutson, H., Gilliland, R. L., Moutou, C., &
+  434, 3252                                                       Charbonneau, D. 2008, MNRAS, 385, 109
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013,   Pont, F., Sing, D. K., Gibson, N. P., et al. 2013, MNRAS,
+  A&A, 553, A6                                                    432, 2917
+Jackson, R. J., & Jeffries, R. D. 2012, MNRAS, 423, 2966        Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834,
+—. 2013, MNRAS, 431, 1883                                         151
+Jehin, E., Gillon, M., Queloz, D., et al. 2011, The             Reiners, A., Basri, G., & Browning, M. 2009, ApJ, 692, 538
+  Messenger, 145, 2                                             Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015,
+Jordán, A., Espinoza, N., Rabus, M., et al. 2013, ApJ, 778,      Journal of Astronomical Telescopes, Instruments, and
+  184                                                             Systems, 1, 014003
+Kaltenegger, L., & Traub, W. A. 2009, The Astrophysical         Saar, S. H., & Linsky, J. L. 1985, ApJL, 299, L47
+  Journal, 698, 519                                             Sanchis-Ojeda, R., & Winn, J. N. 2011, ApJ, 743, 61
+Knutson, H. A., Benneke, B., Deming, D., & Homeier, D.          Scandariato, G., Nascimbeni, V., Lanza, A. F., et al. 2017,
+  2014, Nature, 505, 66                                           A&A, 606, A134
+Knutson, H. A., Lewis, N., Fortney, J. J., et al. 2012, ApJ,    Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916
+  754, 22                                                       Shapiro, A. I., Solanki, S. K., Krivova, N. A., et al. 2014,
+Kopp, G., Lawrence, G., & Rottman, G. 2005, SoPh, 230,            A&A, 569, A38
+  129                                                           Sing, D. K., Pont, F., Aigrain, S., et al. 2011, MNRAS, 416,
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014,          1443
+  Nature, 505, 69                                               Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+Llama, J., Jardine, M., Mackay, D. H., & Fares, R. 2012,          529, 59
+  MNRAS, 422, L72                                               Sullivan, P. W., Winn, J. N., Berta-Thompson, Z. K., et al.
+Llama, J., & Shkolnik, E. L. 2015, ApJ, 802, 41                   2015, ApJ, 809, 77
+—. 2016, ApJ, 817, 81                                           Tregloan-Reed, J., Southworth, J., & Tappert, C. 2013,
+Luger, R., Sestovic, M., Kruse, E., et al. 2017, Nature           MNRAS, 428, 3671
+  Astronomy, 1, 0129                                            Vida, K., Kővári, Z., Pál, A., Oláh, K., & Kriskovics, L.
+Mandal, S., Hegde, M., Samanta, T., et al. 2017, A&A, 601,        2017, ApJ, 841, 124
+  A106                                                          Wheatley, P. J., Louden, T., Bourrier, V., Ehrenreich, D.,
+Maunder, E. W. 1922, MNRAS, 82, 534                               & Gillon, M. 2017, MNRAS, 465, L74
+                                           Transit Light Source Effect                                                   25
+
+Winn, J. N., Petigura, E. A., Morton, T. D., et al. 2017,     Wolf, E. T. 2017, ApJL, 839, L1
+ ArXiv e-prints, arXiv:1710.04530                             Zellem, R. T., Griffith, C. A., Pearson, K. A., et al. 2015,
+Witte, S., Helling, C., Barman, T., Heidrich, N., &             ApJ, 810, 11
+ Hauschildt, P. 2011, A&A, 529, A44                           Zellem, R. T., Swain, M. R., Roudier, G., et al. 2017, ApJ,
+Witte, S., Helling, C., & Hauschildt, P. H. 2009, A&A, 506,     844, 27
+ 1367
+                                                              Zeng, L., Sasselov, D. D., & Jacobsen, S. B. 2016, ApJ, 819,
+Woitke, & Helling. 2003, A&A, 399, 297
+                                                                127
+Woitke, P., & Helling, C. 2004, A&A, 414, 335
+

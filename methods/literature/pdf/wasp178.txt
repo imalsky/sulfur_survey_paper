@@ -1,0 +1,4548 @@
+Draft version March 20, 2025
+Typeset using LATEX twocolumn style in AASTeX631
+
+arXiv:2503.15472v1 [astro-ph.EP] 19 Mar 2025
+
+Refractory and Volatile Species in the UV-to-IR Transmission Spectrum of Ultra-hot Jupiter
+WASP-178b with HST and JWST
+Joshua D. Lothringer ,1 Katherine A. Bennett ,2 David K. Sing ,2, 3 Brian Kehoe-Seamons,4
+Zafar Rustamkulov ,2 Henrique Reggiani ,5 Kevin C. Schlaufman ,3 Patrick McCreery ,3 Seti Norris,1
+Peter Hauschildt ,6 Ceiligh Cacho-Negrete,1 Amélie Gressier ,1 Néstor Espinoza ,1 Cyril Gapp ,7, 8
+Thomas M. Evans-Soma ,9, 7 Kevin B. Stevenson ,10 Hannah Wakeford ,11 Neale Gibson ,12
+Jamie Wilson,13 and Nikolay Nikolov 1
+1 Space Telescope Science Institute, Baltimore, MD
+2 Department of Earth and Planetary Sciences, Johns Hopkins University, Baltimore, MD
+3 William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles St, Baltimore, MD 21218, USA
+4 Department of Physics, Utah Valley University, Orem, UT
+5 Gemini South, Gemini Observatory, NSF’s NOIRLab, Casilla 603, La Serena, Chile
+6 Hamburger Sternwarte, Gojenbergsweg 112, 21029 Hamburg, Germany
+7 Max-Planck-Institut für Astronomie, Königstuhl 17, D-69117 Heidelberg, Germany
+8 Department of Physics and Astronomy, Heidelberg University, Im Neuenheimer Feld 226, D-69120 Heidelberg, Germany
+9 School of Information and Physical Sciences, University of Newcastle, Callaghan, NSW, Australia
+10 Johns Hopkins APL, 11100 Johns Hopkins Rd, Laurel, MD 20723, USA
+11 School of Physics, University of Bristol, H.H. Wills Physics Laboratory, Bristol, UK
+12 Trinity College Dublin, University of Dublin, Dublin, Ireland
+13 Department of Mathematics and Statistics, University of Limerick, Limerick, Ireland
+
+(Received January 31, 2025; Revised March 12, 2025; Accepted March 13, 2025)
+
+Submitted to AJ
+ABSTRACT
+The atmospheres of ultra-hot Jupiters are unique compared to other planets because of the presence of
+both refractory and volatile gaseous species, enabling a new lens to constrain a planet’s composition,
+chemistry, and formation. WASP-178b is one such ultra-hot Jupiter that was recently found to exhibit
+enormous NUV absorption between 0.2 and 0.4 µm from some combination of Fe+, Mg, and SiO. Here,
+we present new infrared observations of WASP-178b with HST/WFC3 and JWST/NIRSpec/G395H,
+providing novel measurements of the volatile species H2 O and CO in WASP-178b’s atmosphere. Atmospheric retrievals find a range of compositional interpretations depending on which dataset is retrieved,
+the type of chemistry assumed, and the temperature structure parametrization used due to the combined effects of thermal dissociation, the lack of volatile spectral features besides H2 O and CO, and
+the relative weakness of H2 O and CO themselves. Taken together with a new state-of-the-art characterization of the host star, our retrieval analyses suggests a solar to super-solar [O/H] and [Si/H],
+but sub-solar [C/H], perhaps suggesting rock-laden atmospheric enrichment near the H2 O iceline. To
+obtain meaningful abundance constraints for this planet, it was essential to combine the JWST IR data
+with short-wavelength HST observations, highlighting the ongoing synergy between the two facilities.
+1. INTRODUCTION
+
+Ultra-hot Jupiters are roughly defined as planets
+above about 2000–2200 K. Around this temperature,
+theoretical studies have suggested a fundamental transition exists from cloudy, neutral, molecule-dominated
+atmospheres to cloud-free, ion-rich, atom-dominated
+stratospheres (Lothringer et al. 2018; Parmentier et al.
+2018; Kitzmann et al. 2018). So far, these predictions
+
+generally appear to have been borne out by a wide number of observations of such systems (e.g., Mansfield et al.
+2020a,b; Baxter et al. 2020; Gao et al. 2020; Hoeijmakers
+et al. 2018).
+One of the most unique aspects of ultra-hot Jupiters
+is the ability to measure refractory elements in their atmospheres, thanks to the fact that their atmospheres
+remain hot enough to avoid the condensation of such
+species, at least on their dayside. These refractory
+
+2
+elements have been seen through a variety of highresolution observations, both in transmission and emission (e.g., Hoeijmakers et al. 2018; Hoeijmakers et al.
+2019), while also recently being detected in the gaseous
+molecular form of SiO in the JWST/NIRSpec/G395H
+phase curve of WASP-121b (Evans-Soma et al. 2025;
+Gapp et al. 2025).
+Ideally, this variety of species can be used to measure
+the bulk refractory and volatile ratios that one can then
+use to infer a rock-to-ice ratio. Such a measurement is
+extremely useful because it probes two different reservoirs of material available during planet formation and
+can therefore be used to more precisely constrain the
+formation mechanism and migration history of a planet
+(Turrini et al. 2021; Schneider & Bitsch 2021; Lothringer
+et al. 2021; Pacetti et al. 2022; Chachan et al. 2023).
+This is especially critical since the C/O ratio alone is not
+thought to be enough information to uniquely constrain
+such formation histories, even as simply as identifying
+whether a planet formed inside or outside the H2 O ice
+line (e.g., Mordasini et al. 2016).
+
+1.1. The WASP-178 System
+WASP-178b/KELT-26b (hereafter WASP-178b) is a
+Teq = 2470 ± 60 K ultra-hot Jupiter orbiting the V =
+9.95 chemically peculiar A-star HD 134004, hereafter
+WASP-178 (Hellier et al. 2019; Rodrı́guez Martı́nez et al.
+2020). The host star’s high effective temperature at
+9200+200
+−170 K makes it the second-hottest known planethosting star, second only to KELT-9 (Gaudi et al. 2017).
+While this fact has consequences for the planet’s atmosphere itself (e.g., Lothringer & Barman 2019), it also
+means that WASP-178b is more amenable to characterization at short-wavelengths compared to nearly all
+other planets thanks to the bright UV “backlight” from
+the host star.
+To that end, HST/WFC3/G280 (0.2–0.8 µm) observations of the system revealed an enormous NUV absorption feature in the planet’s transmission spectrum
+extending nearly 20 scale-heights from the optical continuum that atmospheric retrievals identified as some
+combination of Mg, Fe, and SiO (Lothringer & Sing,
+et al., 2022). This robustly implied that silicate clouds
+have not condensed at the terminator of WASP-178b, in
+line with other empirical trends (Gao et al. 2020) and
+theoretical modeling (e.g., Visscher et al. 2010). Complementary high-resolution HST/STIS/E230M (0.23–
+0.31µm) observations were unable to detect escaping
+Mg+ or Fe+ from WASP-178b, suggesting that the atmosphere probed by NUV observations is still bound to
+the planet (though not necessarily hydrostatically).
+
+Na, Hα, Hβ, Mg, Fe, and Fe+ were also recently detected in WASP-178b with high-resolution ESPRESSO
+transit observations (Damasceno et al. 2024), confirming the presence of these silicate cloud precursors at the
+terminator. Furthermore, Pagano et al. (2024) used
+CHEOPS and TESS to measure a dayside temperature of around 2250–2800 K and a geometric albedo
+between 0.1–0.35, also indicative of the absorption of
+short-wavelength light by refractory species, rather than
+strong reflection from clouds or hazes. Combining the
+CHEOPS and TESS eclipse observations with highresolution CRIRES+ data, Cont et al. (2024) measured
+a super-solar metallicity and a solar C/O ratio on the
+dayside of WASP-178b.
+Here, we present new transit observations with
+HST/WFC3/G102 and G141, extending the continuous short-wavelength coverage out to 1.7 µm. We combine this with new JWST/NIRSpec/G395H observations from 2.8 to 5.1 µm, providing a measurement of
+the carbon and oxygen content of WASP-178b’s atmosphere to complement the refractory species detected at
+short wavelengths. We first describe results of our characterization of the host star in Section 2. Section 3 describes the methods used to reduce and analyze the data
+planet’s transmission spectrum, including atmospheric
+retrievals. Section 5 explains the results of the data analysis and the atmospheric retrievals. Section 6 provides
+a discussion of the results, including interpretations as
+to the planet’s formation in Section 6.4, followed by a
+conclusion in Section 7.
+2. STELLAR CHARACTERIZATION AND SYSTEM
+
+PROPERTIES
+To better understand the formation of the planet,
+we first refine our knowledge of the host star. We infer the fundamental and photospheric stellar parameters of WASP-178 using the isochrones (Morton 2015)
+package to execute with MultiNest (Feroz & Hobson
+2008; Feroz et al. 2009, 2019) a simultaneous Bayesian
+fit of the Modules for Experiments in Stellar Evolution
+(MESA; Paxton et al. 2011, 2013, 2018, 2019; Jermyn
+et al. 2023) Isochrones & Stellar Tracks (MIST; Dotter 2016; Choi et al. 2016) isochrone grid to a curated
+collection of data for the star. We fit the MIST grid to
+1. SkyMapper Southern Survey DR4 uvriz photometry including in quadrature their zero-point uncertainties (0.03,0.02,0.01,0.01,0.02) mag (Onken
+et al. 2024);
+2. Gaia DR2 G photometry including in quadrature its zero-point uncertainty (Gaia Collabora-
+
+3
+tion et al. 2016, 2018b; Arenou et al. 2018; Busso
+et al. 2018; Evans et al. 2018a; Riello et al. 2018);
+3. Two-micron All-sky Survey (2MASS) JHKs photometry including their zero-point uncertainties
+(Skrutskie et al. 2006a);
+4. Wide-field Infrared Survey Explorer (WISE)
+CatWISE2020 W 1W 2 photometry including
+in quadrature their zero-point uncertainties
+(0.032,0.037) mag1 (Wright et al. 2010; Mainzer
+et al. 2011; Eisenhardt et al. 2020; Marocco et al.
+2021);
+5. a zero point-corrected Gaia DR3 parallax (Gaia
+Collaboration et al. 2021; Fabricius et al. 2021;
+Lindegren et al. 2021a,b; Rowell et al. 2021; Torra
+et al. 2021); and
+6. an estimated extinction value based on a threedimensional extinction map (Lallement et al. 2022;
+Vergely et al. 2022).
+As priors we use
+1. a Chabrier (2003) log-normal mass prior for M∗ <
+1 M⊙ joined to a Salpeter (1955) power-law prior
+for M∗ ≥ 1 M⊙ ;
+2. a metallicity prior based on the GenevaCopenhagen Survey (GCS; Casagrande et al.
+2011);
+3. a log-uniform age prior between 10 Myr and 10
+Gyr;
+4. a uniform extinction prior in the interval 0 mag
+< AV < 0.5 mag; and
+5. a distance prior proportional to volume between
+the Bailer-Jones et al. (2021) geometric distance
+minus/plus five times its uncertainty.
+From the a/Rs measured from the white light curve
+as described in Section 3, we calculate the stellar density
+to be ρs = 0.589 ± 0.0038 g cm−3 . We plot the results
+of these analyses in Figure 1. Our final age inference
+of 140+100
+−80 Myr indicates the WASP-178 is relatively
+young compared to the Solar System and only a fraction into the host star’s expected lifetime of about 1.7
+Gyr given its estimated mass (Harwit 1988). We discuss
+these system parameters in the context of WASP-178b’s
+formation in Section 6.4.
+1 https://wise2.ipac.caltech.edu/docs/release/allsky/expsup/
+
+sec4 4h.html#PhotometricZP
+
+As argued by Reggiani et al. (2022), the atmospheric
+elemental abundances of giant planets can only be interpreted relative to the elemental abundances of their
+parent protoplanetary disks as often observable in the
+photospheres of their host stars. This approach is not
+applicable for WASP-178 b, as the star WASP-178 is
+known to be a chemically peculiar A star of subclass Am
+(Hellier et al. 2019) for which the abundances in its photosphere are not representative of its bulk abundances
+or the primordial abundances of the protoplanetary disk
+it once possessed. For chemically peculiar planet host
+stars like beta Pic that are members of a moving group,
+solar-type stars in the same moving group can be used as
+protoplanetary disk abundance proxies (Reggiani et al.
+2024). WASP-178 is not known to be a member a moving group, so some other approach is needed to estimate
+the elemental abundances of WASP-178 b’s parent protoplanetary disk.
+The accurate and precise age (τ = 140+100
+−80 Myr) we
+inferred for WASP-178 based on our measurement of its
+mean density allows us to use solar neighborhood open
+clusters of the same age to infer the expected elemental
+abundances of WASP-178. To that end, we consider
+all open clusters with individual star membership data
+from (Gaia Collaboration et al. 2018a) and select those
+clusters within 500 pc of the Sun and ages consistent
+with age of WASP-178. We then focus on the subset
+of those clusters with 15 or more published elemental
+abundance inferences for individual stars from either the
+fourth phase of the Sloan Digital Sky Survey (SDSS-IV)
+or the Gaia-ESO Survey (GES) and use them to infer
+the expected abundance of WASP-178 (Abdurro’uf et al.
+2022; Gilmore, G. et al. 2022; Randich, S. et al. 2022).
+The Pleiades and α Persei are the only two open clusters with SDSS-IV data and ages consistent with WASP178. We find that the average elemental abundances of
+those two clusters are consistent, supporting the fidelity
+of our approach. Blanco 1 and NGC 6405 are the only
+two open clusters with GES data and ages consistent
+with WASP-178. We find that the average elemental
+abundances of those two clusters are consistent, further supporting the fidelity of our approach. Moreover,
+these GES-based abundances are also consistent with
+the SDSS-IV based abundances of the Pleiades and alpha Persei thereby confirming the suitability of young
+open clusters as proxies for the unknown abundances of
+the WASP-178’s former protoplanetary disk.
+Overall, combining both the SDSS-IV and GES data,
+we find the bulk abundances of WASP-178, and therefore the protoplanetary disk from which WASP-178 b
+was formed, which are shown in Table 1. All elemental
+ratios measured are less than 0.15 dex within solar com-
+
+1.90
+2.00
+2.10
+2.20
+
+4
+
+2.20
+2.10
+2.00
+1.90
+400
+300
+200
+100
+0
+0.2
+
+3.1.1. FIREFLy Reduction
+
+WASP−178
+Mass = 2.02+0.04
+−0.05 MSun
+τ = 140+100
+Myr
+−80
+Fe H = 0.03+0.10
+−0.12
+d = 408+3
+−3 pc
+AV = 0.18+0.04
+−0.05 mag
+Teff = 9200+200
+−170 K
+log g = 4.28+0.01
+−0.01
+Radius = 1.70+0.01
+−0.01 RSun
+
+Mass
+
+[MSun]
+
+[
+
+τ
+
+[Myr]
+[Fe H]
+
+0.0
+−0.2
+−0.4
+420
+415
+410
+405
+400
+
+]
+
+( )
+
+d
+[pc]
+
+AV
+
+0.25
+
+[mag]
+
+0.15
+0.05
+9800
+
+Teff
+
+9400
+
+[K ]
+
+9000
+8600
+
+log(g)
+
+4.290
+4.280
+4.270
+1.74
+1.72
+1.70
+1.68
+1.66
+
+1.74
+
+Radius 1.72
+[RSun] 1.70
+1.68
+1.66
+1.68
+1.70
+1.72
+1.74
+
+4.290
+
+9800
+
+4.280
+
+9400
+
+4.270
+
+9000
+
+0.25
+
+0.15
+
+8600
+
+0.05
+
+0.0
+
+0.2
+400
+405
+410
+415
+420
+
+−0.2
+
+−0.4
+
+1.90
+2.00
+2.10
+2.20
+0
+100
+200
+300
+400
+
+1.66
+
+Figure 1. Posterior distribution from the stellar characterization in Section 2. Our analysis improves the precision on
+the fundamental stellar parameters, most significantly the
+age, which we constrain to be 140+100
+−80 Myr.
+
+position. Throughout the rest of the paper, we compare
+abundances in the planet’s atmosphere relative to stellar
+and solar primordial abundances interchangeably based
+on these results.
+3. DATA REDUCTION AND ANALYSIS
+
+3.1. JWST/NIRSpec/G395H Observations
+We observed one transit of WASP-178b with
+JWST/NIRSpec/G395H as part of Cycle 1 program
+JWST-GO-2055 (PI: Lothringer) on March 7, 2023. The
+visit consisted of a 7-hour time-series, centered on the
+3.47 hour-long transit of WASP-178b. We used the
+SUB2048 subarray to read out both detectors, NRS1
+and NRS2, obtaining the full wavelength coverage of
+2.8–5.1 µm. We used the NRSRAPID readout mode
+with 605 total integrations of 45 groups for a total of
+27,225 frames, reaching a maximum of 80% saturation
+in the brightest pixel.
+For target acquisition, due to the high saturation magnitude (J=11.2) of the fastest NIRSpec Wide Aperture
+Target Acquisition sequence, we did not directly acquire
+on WASP-178 (J=9.775, Skrutskie et al. 2006b) as this
+would fully saturate ≥ 2 pixels, which could prevent the
+target acquisition algorithm from working. We therefore
+first acquired on the nearby (17.867 arcseconds) J=16.3
+star 15090619-4242069 (Gaia Collaboration et al. 2018b)
+before offsetting to the location of WASP-178.
+
+We reduced the data using the Fast InfraRed Exoplanet Fitting Lyghtcurve (FIREFLy) (Rustamkulov
+et al. 2023; Sing et al. 2024) reduction suite. The reduction started with the uncalibrated (uncal.fits) images
+and performs a customized reduction using the STScI
+jwst pipeline. During stage 1, we include 1/f destriping at the group level before the ramp is fit. We used
+the default superbias step, but skipped the dark-current
+stage of the STScI pipeline. We then use the custom-run
+pipeline 2D images after the assign wcs step, and performed customized cleaning of bad pixels, cosmic rays
+and hot pixels identifying them both spatially and in
+time. These corrections affect about 0.002% of the pixels spatially and 0.02% in time for the two detectors. A
+further 1/f destriping is also performed at the integration level. We optimized the width of our flux extraction
+aperture to minimize the standard deviation of the white
+light curve, finding an aperture full-width of 5.3 pixels
+which was used to extract the 1D spectra with intrapixel
+flux extraction centered on the spectral trace.
+We then form a time series from the extracted 1D
+spectra, trimming off the first 575 and last 10 pixels of
+NRS1, as well as the first 8 and last 18 pixels of NRS2.
+The beginning of the time series appears well behaved
+so we do not trim any frames at the beginning of the
+time series. We then fit this white light curve of each
+detector (NRS1 and NRS2) independently, varying the
+transit center time (T0 ), the orbital distance in units of
+stellar radii (a/Rs ), the impact parameter (b), transit
+depth (Rp /Rs ), and the flux baseline. Stellar limb darkening was fixed to quadratic coefficients fit to the custom
+WASP-178 PHOENIX stellar model used in (Lothringer
+& Sing, et al., 2022).
+In our fits to the white light curve, we tried a variety of
+systematics models for detrending, including the x and
+y position of the spectrum on the dector (as well as their
+covariate xy), an integration level scaling of the superbias, and trends with time. For NRS1, a linear trend in
+time was the only statistically significantly decorrelate
+(i.e., the only vector whose coefficient was not found to
+be consistent with zero). For NRS2, no detrending vectors were justified and effectively the raw extracted light
+curve was directly fit. These same systematics models
+(or lack thereof in the case of NRS2) were used for the
+spectroscopic light curves as well. Table 1 lists the orbital parameters fit from the white light curves. We
+present orbital parameters as both the weighted average
+from the NRS1 and NRS2 fits, as well as a joint fit to
+
+5
+Table 1. WASP-178 System Parameters
+Parameter
+
+NRS1
+
+NRS2
+
+Weighted Average
+
+Joint Fit
+
+Reference
+
+Planetary Parametersa
+T0
+a/Rs
+b
+(Rp /Rs )2 (%)
+q1 (fixed)
+q2 (fixed)
+Rp (RJ )
+Mp (MJ )
+log g (cm/s2 )
+Spin-Orbit λ (◦ )
+Teff (K)
+log(g) (cgs)
+[Fe/H] (dex)
+Ms (M⊙ )
+Rs (R⊙ )
+ρs (g cm−3 )
+Age (Myr)
+AV (mag)
+d (pc)
+v sin i (km s−1 )
+Vturb (km s−1 )
+Variability (mmag)
+[Fe/H]phot (dex)
+[Ca/H]phot (dex)
+[Sc/H]phot (dex)
+[Cr/H]phot (dex)
+[Ni/H]phot (dex)
+[Fe/H]
+[Al/Fe]
+[C/Fe]
+[Ca/Fe]
+[Cr/Fe]
+[K/Fe]
+[Mg/Fe]
+[Mn/Fe]
+[N/Fe]
+[Ni/Fe]
+[O/Fe]
+[Sc/Fe]
+[Si/Fe]
+[Ti/Fe]
+
+0.870808 ± 0.000026
+7.037 ± 0.018
+0.5418 ± 0.0033
+1.1512 ± 0.0012
+0.0198
+0.1355
+
+0.870851 ± 0.000035 0.870826 ± 0.00002 0.87080 ± 0.00003
+7.037 ± 0.025
+7.037 ± 0.015
+7.037 ± 0.015
+0.5398 ± 0.0048
+0.5410 ± 0.0027
+0.5420 ± 0.0030
+1.1537 ± 0.0016
+1.1522 ± 0.001
+0.0131
+0.1152
+1.77 ± 0.01
+1.66 ± 0.12
+3.12 ± 0.03
+105+3.6
+−4.2
+Stellar Parameters
+9200+200
+−170
+4.28 ± 0.01
+0.03+0.10
+−0.12
+2.02+0.04
+−0.05
+1.70 ± 0.01
+0.589 ± 0.0038
+140+100
+−80
+0.18+0.04
+−0.05
+408 ± 3
+8.2 ± 0.6
+2.9 ± 0.2
+< 1.5
++0.21 ± 0.16
+−0.06 ± 0.14
+−0.35 ± 0.08
++0.43 ± 0.10
++0.32 ± 0.12
+Open Cluster Proxy Abundance Analysis
+−0.02 ± 0.06
+−0.04 ± 0.05
+−0.10 ± 0.09
+−0.01 ± 0.07
+−0.06 ± 0.07
+−0.04 ± 0.05
+−0.07 ± 0.03
++0.03 ± 0.08
++0.13 ± 0.07
+−0.05 ± 0.04
++0.01 ± 0.04
+−0.06 ± 0.07
++0.01 ± 0.02
+−0.06 ± 0.04
+
+a Orbital Parameters of WASP-178b are taken from the JWST-only white light curve fits with FIREFLy.
+
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+Hellier et al. (2019)
+This work
+Damasceno et al. (2024)
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+Hellier et al. (2019)
+Hellier et al. (2019)
+Hellier et al. (2019)
+Hellier et al. (2019)
+Hellier et al. (2019)
+Hellier et al. (2019)
+Hellier et al. (2019)
+Hellier et al. (2019)
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+
+6
+both datasets simultaneously. We use the former in the
+spectroscopic fits described below.
+We fit the light curves using the emcee MCMC sampler (Foreman-Mackey et al. 2013). For NRS1, our fit
+results in a scatter of about 125 ppm per point with a
+calculated photon noise of 101 ppm, meaning that our
+fit reaches 123% of photon noise. For NRS2, the fit is a
+little worse with 185 ppm observed scatter with 132 ppm
+photon noise for 139% photon noise. Figure 2 shows the
+resulting fits to the data and their residuals. We find
+no sources of significant red noise when calculating the
+Allan deviation and therefore to did not pursue more
+complex systematics modelling of the lightcurves..
+After fitting the white light curve, we split the data
+into spectroscopic time series with 10 pixel-wide bins for
+an effective resolution of approximately R∼500. The
+two-dimensional spectroscopic light curves are shown
+in Appendix A Figures 11 and 12. We used the
+same systematics model as in the white light curve
+fits and similarly fixed the quadratic limb-darkening coefficients to the custom WASP-178 PHOENIX stellar
+model (Hauschildt et al. 1999) used in (Lothringer &
+Sing, et al., 2022). Due to their relatively Gaussian
+posteriors, the spectroscopic light curves were then fit
+using weighted least-squares minimization with lmfit
+(Newville et al. 2016) using orbital parameters fixed to
+the weighted average of the NRS1 and NRS2 values.
+The resulting spectroscopic transit depths are shown
+in Figure 3. We compared the transmission spectrum
+to an identical analysis with freely fit quadratic limbdarkening coefficients and found the spectra to be very
+similar (see Appendix B Figures 13 and 14). For atmospheric interpretation, described below, we chose the
+fixed limb-darkening reduction because it had somewhat
+smaller error bars and the results were consistent with
+the fitted limb-darkening analysis.
+3.1.2. transitspectroscopy Reduction
+We also independently reduced the WASP-178b
+JWST observations with transitspectroscopy (Espinoza 2022). Stage 1, a wrapper for the jwst calibration pipeline (v1.14.0), applied default calibration
+steps, replacing the jump detection step with a custom
+function that calculates differences between consecutive
+groups for each pixel. Stage 2 converted raw integration images into time-series light curves for both detectors. The spectral traces were determined using crosscorrelation with a Gaussian profile and smoothed using
+a spline function. The trace spanned 550–2041 x-pixels
+for NRS1 and 5–2042 x-pixels for NRS2. The background subtraction is performed by masking the spectral
+trace in the median rate frame, calculating the median
+
+of out-of-trace pixels, and subtracting this background
+from each integration frame. For 1/f noise removal, the
+median frame was scaled to each individual integration
+and then subtracted — from this residual frame, the 1/f
+noise in a given column is then estimated as the median
+of masked column pixels outside a 3-pixel inner radius
+and beyond an 8-pixel outer radius. This noise was then
+subtracted from each integration. The stellar flux was
+extracted using a simple box method with a 3-pixel radius. We generated pixel light curves for each column
+and white light curves by summing flux across all pixels
+in each detector.
+Light curves were fit using juliet (Espinoza et al.
+2019), which incorporates the batman package (Kreidberg et al. 2015) for modeling transits. Orbital parameters—period (P ), mid-transit time (t0 ), scaled semimajor axis (a/R⋆ ), and impact parameter (b)—were
+fixed to refined values from Hellier et al. (2019). The
+planet-to-star radius ratio (RP /R⋆ ) was fitted with uniform priors (0–0.2). Limb-darkening coefficients (u1 , u2 )
+for the quadratic law were sampled uniformly between
+-3 and 3. Additional parameters included a mean outof-transit flux factor (mflux ; normal distribution, mean
+0, standard deviation 0.1) and a white noise jitter term
+(σw ; log-uniform, 10–10,000 ppm). Systematic trends
+were modeled with a linear function in time. The transit depths and their uncertainties were derived as the
+median and variance of the posterior distribution of
+(Rp /Rs )2 for each wavelength bin.
+3.2. HST/WFC3 Observations
+To extend the existing HST/WFC3/G280 (0.2–
+0.8 µm) transmission spectrum of WASP-178b,
+we observed one transit of WASP-178b with
+HST/WFC3/G102 (0.8–1.15 µm) on March 4th, 2021
+and one transit with G141 (1.125–1.65 µm) on February 19th, 2021 as part of program HST-GO-16450 (PI:
+Lothringer). These observations use an HgCdTe detector and utilize an “up-the-ramp” sampling technique,
+analogous to JWST. Both WFC3-IR observations utilized the spatial-scanning mode (e.g., Deming et al.
+2013), in which forward and reverse scans are created
+as the telescope nods slowly in the cross-dispersion direction over the course of the observation. This allows
+for increased S/N by increasing the duty cycle of the
+observations and maximizing the amount of time collecting photons. The observations took place over the
+course of five orbits, with eight groups per integration.
+The G102 observation had 70 total integrations and the
+G141 observation had 78 total integrations.
+3.2.1. HST/WFC3 IR Reduction
+
+1.000
+
+0.998
+
+0.998
+
+Relative Flux
+
+1.000
+0.996
+0.994
+0.992
+
+0.994
+0.992
+0.990
+
+0.990
+
+0.988
+
+0.988
+0.85
+
+Residual (ppm)
+
+0.996
+
+0.90
+
+0.95
+
+1.00
+
+1.05
+
+1.10
+
++2.46001e6
+
+250
+0
+250
+0.85
+
+0.90
+
+0.95
+
+1.00
+
+1.05
+
+Barycentric Julian Date (days)
+
+1.10
+
++2.46001e6
+
+(a) NRS1
+
+Residual (ppm)
+
+Relative Flux
+
+7
+
+0.85
+
+0.90
+
+0.85
+
+0.90
+
+0.95
+
+1.00
+
+1.05
+
+1.10
+
+0.95
+
+1.00
+
+1.05
+
+1.10
+
++2.46001e6
+
+500
+0
+500
+
+Barycentric Julian Date (days)
+
++2.46001e6
+
+(b) NRS2
+
+Figure 2. White light curve fits to the FIREFLy-reduced JWST/NIRSpec/G395H data for NRS1 (left) and NRS2 (right). The
+top panel shows the fit to the raw data, normalized to the out-of-transit baseline. The bottom panel shows the resulting residuals
+to the fit. While the NRS1 light curve is fit with a linear slope in time, the NRS2 light curve is not. Significant red noise was
+not detected in the Allan deviation.
+
+To reduce these observations, we used the pipeline
+WRECS (Stevenson et al. 2014), which is the precursor to
+the Eureka! pipeline (Bell et al. 2022). We began with
+the ima files and utilize “difference images” in order to
+calculate the up-the-ramp slope. This was followed by
+background subtraction, after which we applied a rough
+pixel-drift correction. Next, we performed a 10σ outlier
+rejection, and finally applied a sub-pixel drift correction.
+We extracted the stellar spectrum with an aperture
+half-width of 25 pixels using the optimal extraction algorithm implemented by Horne (1986). To fit the white
+light and spectroscopic light curves, we assumed a circular orbit and fixed T0 , a/Rs , and b to the fitted values
+from the JWST white-light curve fits (Table 1). We also
+fixed P = 3.3448 days (Hellier et al. 2019). We used the
+quadratic limb darkening law and fixed the limb darkening coefficients using the PHOENIX stellar model from
+(Lothringer & Sing, et al., 2022) to keep the HST reduction consistent with the JWST reduction.
+The transit itself was modeled using the analytic approach from Mandel & Agol (2002). The systematics
+were handled by fitting a linear slope alongside an exponential ramp, as is standard for HST/WFC3 IR observations (e.g., Berta et al. 2012; Kreidberg et al. 2014;
+Stevenson et al. 2014). If the ramp is not fit and we only
+fit for the linear slope (as in Deming et al. 2013), we are
+left with correlated noise in the residuals. We fit the forward and reverse scans separately and excluded the first
+orbit in the white light curve fit due to the sharper ramp
+seen in the first orbit (e.g., see Berta et al. 2012; Kreidberg et al. 2014). For both the white light and spectroscopic light curves, we used Differential-Evolution
+
+Markov Chain Monte Carlo (DEMC) (Ter Braak 2006;
+ter Braak & Vrugt 2008) to fit the light curves.
+We use the best-fit white light model to apply a
+common-mode correction in the spectroscopic fits. This
+entails dividing each spectroscopic light curve by the
+transit-removed white light curve, which removes nonwavelength-dependent effects. In this way, we remove
+the exponential ramp and do not re-fit for it at the spectroscopic stage. The only systematic we fit for is the linear term, which does have some wavelength-dependence.
+For the spectroscopic fits, we used all five orbits, though
+we excluded the first six points from the first orbit, as
+these still show a strong ramp and greatly increase the
+red noise in the residuals. Additionally, we combine the
+forward and reverse scans together at this point. Other
+than that, we treat the spectroscopic fits analogously to
+the white light curve fits (fixing the same orbital parameters and using quadratic limb darkening from the same
+custom PHOENIX model of the star used for the G280
+limb-darkening coefficients). Once the light curves are
+fit, we rescale the error bars if there is red noise in the
+residuals (calculated as the median of the excess noise
+across all bin sizes in time). The final WFC3/G102 and
+G141 transmission spectra are seen in Figure 4.
+We combined the HST WFC3/IR observations with
+the HST/WFC3/G280 transit spectrum of WASP-178b
+from program HST-GO-16086 (PI: Lothringer), described in (Lothringer & Sing, et al., 2022).
+3.3. The UVOIR Transmission Spectrum of
+WASP-178b
+
+8
+
+Transit Depth
+
+0.0125
+
+FIREFLy
+transitspectroscopy
+
+0.0120
+
+0.0115
+
+0.0110
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+4.0
+
+4.5
+
+5.0
+
+Transit Depth
+DiÆerence (æ)
+
+1
+0
+°1
+°2
+
+FIREFLy - transitspectroscopy
+
+Transit Radius/Heq
+(15 Point Moving Avg.)
+
+3.0
+2
+1
+
+3.5
+
+WASP-178b (FF)
+WASP-178b (ts)
+
+WASP-121b
+WASP-121b PC
+
+0
+
+CO
+°1
+
+H₂O
+3.0
+
+SiO
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+Wavelength (µm)
+
+Figure 3. Top: Transmission spectrum of WASP-178b from the FIREFLy and transitspectroscopy reductions. Middle:
+Transit depth difference between the FIREFLy and transitspectroscopy reductions, in units of the transit depth uncertainty.
+Solid lines show a second order polynomial fit to NRS1 and NRS2. Bottom: The FIREFLy reduction compared to two versions
+of the transit spectrum of ultra-hot Jupiter WASP-121b from Gapp et al. (2025), after normalizing to each planet’s equilibrium
+scale height and taking a 15-point moving average. The points with errorbars indicate the average measurement uncertainty.
+
+Figure 3 shows the reduced JWST observations with
+FIREFLy and transitspectroscopy. NRS1 shows a
+slope towards short wavelengths corresponding to H2 O
+absorption, while NRS2 shows a stronger absorption
+peak at 4.6 µm, corresponding to CO. No other major
+spectral features are clearly evident by eye, though both
+reductions do have smaller, higher-frequency peaks and
+troughs. While the self-consistent 1D-RCE PHOENIX
+model shown in Figure 4 exhibits a similarly flat H2 O
+feature, the magnitude of the CO absorption is significantly over-predicted.
+The two reductions roughly agree, with a divergence
+at the longest wavelengths and a sub-σ offset between
+the NRS1 and NRS2 detectors, a difference that has
+been seen in other data sets with these same pipelines
+(Gressier et al. 2024), likely arising due to differences
+in the 1/f noise subtraction. The reductions were
+truly independent, however, with only the bin locations
+matched for Figure 3. All other reduction steps were
+carried out independently, from the orbital parameters
+
+used to the limb-darkening coefficients. Despite this, as
+we discuss in Section 5.2.1, full-spectrum retrievals with
+each reduction give consistent interpretations, indicating that the atmospheric interpretations discussed here
+are relatively robust to the treatment of the data.
+We also compare the spectrum of WASP-178b to that
+of WASP-121b in Figure 3 (Gapp et al. 2025). Because the WASP-121b observations were taken as part
+of a phase curve, two reductions are shown, one fitting the out-of-transit baseline as flat and another using
+phase curve information to fit the out-of-transit baseline.
+Compared to both reductions of the WASP-121b spectrum, WASP-178b’s H2 O feature is significantly flatter. WASP-121b also exhibits shallow transit depths
+between 4.2 and 4.3 µm. WASP-178b shows no such
+trough at 4.2 µm and the spectrum instead smoothly
+increases towards the peak of the CO absorption around
+4.6 µm. Even though the transit depths are very similar
+where SiO absorbs, there is no apparent IR spectral feature from SiO detected in WASP-178b. As we discuss
+
+9
+in Section 5.2, however, this lack of a spectral feature in
+the IR is still consistent with the large UV absorption
+being due to SiO.
+Figure 4 then shows the FIREFLy data reduction,
+used for the rest of our analysis, alongside the observations from HST/WFC3. The large NUV absorption
+dominates the entire transmission spectrum, stretching
+nearly 20 scale heights and dwarfing the H2 O and CO
+spectral features, which absorb over between 1 and 3
+scale heights. The G102 and G141 spectral range is relatively featureless, with a downtrend in transit depth extending out to 1.6 µm indicative of strong H− opacity.
+This is another important difference between WASP178b and WASP-121b, where the latter exhibited clear
+H2 O absorption at both 1.2 and 1.4 µm (Evans et al.
+2018b), while the former’s spectrum is much more featureless.
+4. ATMOSPHERE MODELING METHODS
+
+In order to interpret our spectrum, we use a number of
+different approaches, including self-consistent 1D radiative convective modeling with PHOENIX, as well as atmospheric retrievals with both petitRADTRANS (Mollière
+et al. 2019; Nasedkin et al. 2024) and ATMO (Drummond
+et al. 2016; Tremblin et al. 2017; Amundsen et al. 2014).
+Using ATMO allows us to directly compare to the results
+for WASP-121b (Gapp et al. 2025), which used an identical setup, while the use of petitRADTRANS enables us
+to retrieve a wide variety of short-wavelength opacity
+sources. We run retrievals with both chemical equilibrium and free chemistry and assume different temperature structure parametrizations. We describe each in
+turn below.
+
+4.2. petitRADTRANS Retrieval
+We use petitRADTRANS (Version 3, Mollière et al.
+2019; Nasedkin et al. 2024) to retrieve the atmospheric
+properties of WASP-178b from our observations. Our 1dimensional setup uses 80 vertical layers spread evenly
+in log-space between 100 and 10−6 bars. We use pretabulated correlated-K tables to calculate opacities. Included molecular opacities were H2 O (Rothman et al.
+2010), CO (Rothman et al. 2010), CO2 (Yurchenko et al.
+2020), SiO (Yurchenko et al. 2022b), TiO (McKemmish
+et al. 2019), VO (McKemmish et al. 2016), and FeH
+(Wende et al. 2010). We also included Fe, Fe+, Mg,
+and Mg+ from Kurucz & Bell (1995). H2 -H2 and H2 -He
+collision-induced absorption (CIA) is included, as well as
+H− (Gray 1992), which is calculated in chemical equilibrium in all cases.
+We performed retrievals both in chemical equilibrium, with O/H, C/H, Si/H, Fe/H, and Ti/H as free
+parameters (with the latter two fixed to solar for retrievals of only the JWST data), and with free chemistry, where the individual abundances are treated
+as vertically-uniform free parameters. We compared
+isothermal retrievals with retrievals that used the 3parameter radiative-equilibrium parametrization from
+Guillot (2010), hereafter referred to as “3TP”. We
+tested the inclusion of a grey cloud layer in a chemical equilibrium retrieval as well, but its inclusion was
+not statistically justified. We ran the retrievals with the
+Multinest sampling algorithm (Feroz & Hobson 2008;
+Feroz et al. 2009, 2019; Buchner et al. 2014), with most
+retrievals using 1000 live points unless otherwise stated.
+Our priors are listed in Table 2.
+
+4.1. PHOENIX Self-Consistent 1D Model
+To obtain our fiducial theoretical expectations, we calculated custom atmosphere models of WASP-178b with
+PHOENIX (Version 19, Hauschildt et al. 1999; Barman
+et al. 2001). We use a similar setup to (Lothringer et al.
+2018) with 64 vertical layers, spaced log-uniformly between an optical depth of 103 and 10−10 , corresponding to between approximately 70 and 10−10 bars, respectively. Our opacity includes all atoms and ions up
+to uranium from Kurucz & Bell (1995).This version of
+PHOENIX uses updated molecular line lists compared
+to previous versions used to study exoplanets, particularly CO (Li et al. 2015), H2 O (Polyansky et al. 2018),
+SiO (Yurchenko et al. 2022a), VO (McKemmish et al.
+2016), and TiO (McKemmish et al. 2019). The model
+is irradiated with a 9400 K star with stellar parameters
+from Hellier et al. (2019). We run the model iteratively,
+assuming full heat-redistribution, until it reaches within
+∼1 K of radiative equilibrium in each layer.
+
+Parameter
+Free Mass Fractions
+log10 [O/H]
+log10 [C/H]
+log10 [Si/H]
+log10 [Fe/H]
+log10 [Ti/H]
+WFC3-IR offset
+WFC3-UVIS offset
+Rp (cm)
+Tiso (K)
+Teq (K)
+log10 (γ)
+log10 (κIR ) (cm2 /g)
+
+Lower Bound
+−10.0
+−2.0
+−2.0
+−3.0
+−3.0
+−5.0
+−0.0010
+−0.0010
+8.73888×109
+1000.0
+1000.0
+−2.0
+−3.0
+
+Upper Bound
+0.0
+−8.0
+−8.0
+−9.0
+−9.0
+−11.0
+0.0010
+0.0010
+1.71282×1010
+4000.0
+4000.0
+2.0
+2.0
+
+Table 2. petitRADTRANS retrieval uniform priors for selected
+parameters.
+
+10
+We performed retrievals with the JWST data
+alone, as well as in combination with the three
+HST/WFC3 grism observations. When including the
+HST observations, we fit for two offsets between
+HST/WFC-UVIS/G280, HST/WFC-IR/G102+G141,
+and JWST/NIRSpec/G395H. We chose to fit for offsets between the non-overlapping datasets to marginalize over any uncertainty in the transit depth between instruments/detectors or between epochs of observations.
+To the latter point, while WASP-178 is not known to be
+a particularly active star, our observations are separated
+by a little more than two years, over which time there
+has been no known monitoring of the host star.
+4.3. ATMO Retrieval
+We also used the 1D-2D radiative-convective equilibrium model ATMO (Amundsen et al. 2014; Drummond
+et al. 2016; Tremblin et al. 2017) to retrieve the atmospheric properties of WASP-178b from our JWST observations. Additional details of the ATMO retrieval suite
+can be found in Sing et al. (2024). We did not run ATMO
+on the full HST+JWST dataset because of a lack of
+up-to-date atomic opacities at short wavelengths, relevant to fit the UVIS/G280 data. This would also require further developments to the chemistry implementation within ATMO to incorporate the atomic and ionized
+species. Therefore we used ATMO primarily as a check on
+agreement with petitRADTRANS for the JWST observations.
+For the NIRSpec WASP-178 b data, we fit the P-T
+profile with a parameterized Guillot (2010) profile with
+two optical channels (“5TP”) Line et al. (2012), finding
+it preferred over a simple isotherm. We assumed chemical equilibrium, including rainout. We fit the elemental
+abundances of [C/C⊙ ], [O/O⊙ ], and [Si/Si⊙ ] individually, with the rest of non-H/He elements varied together
+in a single metallicity term Z. These four elemental
+abundance parameters were used with the parameterized P-T profile to determine the chemical equilibrium
+abundances at each model evaluation. We included
+the spectrally active species of H2 -H2 , H2 -He (CIA)
+opacities, H2 O (Barber et al. 2006), CO2 (Tashkun
+& Perevalov 2011), CO (Rothman et al. 2010), CH4
+(Yurchenko & Tennyson 2014), NH3 (Yurchenko et al.
+2011), H2 S (Rothman et al. 2010), SO2 (Underwood
+et al. 2016), SiO (Yurchenko et al. 2022b), PH3 (SousaSilva et al. 2015), H- John (1988); Bell & Berrington
+(1987) HCN Barber et al. (2014), and C2 H2 Rothman
+et al. (2013). The fit consisted of 10 free parameters, 5
+for the T-P profile, 4 for the abundances, and the planetary radius at a reference pressure of 1 mbar was also
+fit.
+
+5. ATMOSPHERE RETRIEVAL RESULTS
+
+5.1. JWST-Only Retrievals
+We first computed atmosphere retrievals using only
+the JWST/NIRSpec/G395H observations to investigate
+the precision with which we could measure H2 O and CO
+with IR data alone, as well as to search for additional
+absorption from species like SiO or CO2 .
+5.1.1. JWST-Only Chemical Equilibrium Retrievals
+We performed atmospheric retrievals assuming chemical equilibrium using both petitRADTRANS and ATMO.
+The top panel of Figure 4 shows the fits to the JWST
+data alone. Both the petitRADTRANS and ATMO chemical equilibrium retrievals fit the data well, reaching
+χ2 /Ndata of 1.01 and 1.04, respectively.
+Table 3 lists the retrieved abundances from both
+petitRADTRANS and ATMO and Figure 5 shows the vertical profile of the retrieved abundances for H2 O, CO,
+CO2 , and SiO as implied by the retrievals. The elemental abundance ratios are also shown graphically in
+Figure 8. The retrievals are both drawn to super-solar
++26
+metallicities, with high [O/H] at 36+21
+−22 and 44−16 × solar, from petitRADTRANS and ATMO respectively. Each
+retrieval also measures a super-solar [Si/H] at 11+27
+−8 and
+17+26
+−15 × solar for petitRADTRANS and ATMO respectively.
+We look at whether SiO is detected in the IR with the
+free retrievals in Section 5.1.2.
+While ATMO prefers a somewhat higher C/O than
+petitRADTRANS at 0.4 ± 0.19 versus 0.09+0.25
+−0.07 , the 1σ
+regions for both retrievals overlap at a slightly sub-solar
+C/O ratio. The difference in C/O ratio between the two
+retrievals may be attributed to the retrieved temperature structure in each retrieval, seen in Figure 6, where
+petitRADTRANS prefers a hotter atmosphere compared
+to ATMO. Therefore, to make up for dissociated H2 O,
+petitRADTRANS must decrease the C/O ratio to preserve
+similar H2 O/CO ratios.
+The high metallicity measured in the chemical
+equilibrium retrievals is surprising. WASP-178b is
+1.66±0.12 MJ (Hellier et al. 2019), so one would not
+expect the planet to be primordially enriched in heavy
+elements an order of magnitude more than Jupiter, no
+matter how the planet formed. The spectrum as shown
+in Figure 4 does not intuitively indicate that there is
+a lot of H2 O in the atmosphere, i.e., the H2 O feature
+from 2.8-3.7 µm is relatively flat. Considering H2 O is a
+canonical indicator of metallicity (Deming et al. 2013),
+this behavior is at first puzzling.
+To explain the high-metallicity preference in the retrievals, we compared spectra from the Goyal et al.
+(2018) grid of ATMO forward models at a variety of Tiso ,
+
+11
+0.01300
+PHOENIX 1D-RCE
+pRT Chem. Eq. Best-fit (χ2 = 1.01)
+
+0.01275
+
+pRT Solar Metallicity Best-fit (χ2 = 1.07)
+pRT Free Best-fit (χ2 = 1.03)
+
+0.01250
+
+ATMO Chem. Eq. Best-fit (χ2 = 1.04)
+
+Transit Depth
+
+0.01225
+0.01200
+0.01175
+0.01150
+0.01125
+0.01100
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+Wavelength (µm)
+0.017
+
+PHOENIX 1D-RCE
+pRT Chem. Eq. Iso. Best-fit (χ2 = 1.169)
+pRT Chem. Eq. 3TP Best-fit (χ2 = 1.177)
+
+Transit Depth
+
+0.016
+
+pRT Free Best-fit (χ2 = 1.170)
+
+0.015
+
+0.014
+
+0.013
+
+0.012
+
+0.011
+0.2
+
+0.5
+
+1.0
+
+2.0
+
+5.0
+
+Wavelength (µm)
+
+Figure 4. Top: Best-fit spectra from the petitRADTRANS (pRT) and ATMO retrievals fitting only the JWST/NIRSpec/G395H
+spectrum. Bottom: Best-fit spectra from petitRADTRANS fitting the entire 0.2-5.1 µm HST+JWST spectrum. Black points
+show the spectrum with the offsets fitted in the free chemistry retrieval, while grey points show the spectrum with the offsets
+corresponding to the chemical equilibrium retrieval. While the self-consistent PHOENIX radiative-convective equilibrium model
+shows the correct features, it underpredicts the NUV absorption and overpredicts magnitude of the IR features. The flexibility
+of the retrievals allows them to fit the data well (i.e., χ2 /N < 1.2).
+
+[Fe/H]2 , and C/O. We show these models spread in
+[Fe/H], normalized at approximately 3.8 µm, at both an
+isothermal temperature of 1200 and 2500 K in Figure 7.
+At 1200 K, the spectra behave more intuitively, where
+increasing the metallicity causes the H2 O absorption at
+3 µm to appear larger until about 50× solar ([Fe/H] =
+1.7), when the increasing mean molecular weight of
+the atmosphere starts to decrease the scale height of
+the atmosphere, causing the spectral features to appear
+2 In reference to the Goyal et al. (2018) models, [Fe/H] refers to
+
+the scaling of all heavy elements in the atmosphere, including C
+and O, not just Fe.
+
+smaller at the highest metallicities. However, at 2500 K,
+the H2 O feature monotonically decreases in size with increasing metallicity, seeming to suggest that the more
+H2 O there is in an ultra-hot Jupiter atmosphere, the
+smaller the spectral feature. One reason for this behavior is the fact that increasing the metallicity raises the
+photosphere to a level where the H2 O abundance is increasingly affected by thermal dissociation, resulting in
+a correspondingly weaker spectral feature.
+The retrieval attempts to match the relatively flat 2.83.7 µm region by increasing [O/H]. At high metallicity,
+however, CO2 starts becoming a significant absorber,
+even at these high temperatures, though the JWST data
+
+12
+H2 O
+
+Pressure (bars)
+
+10
+
+−6
+
+0.00
+
+0.04
+
+0.06
+
+0.08
+
+0.10
+
+CO
+0.12
+
+0.14
+
+10
+
+−6
+
+10−5
+
+10−5
+
+10−4
+
+10−4
+
+10−3
+
+10−3
+
+10−2
+
+10−2
+
+10−1
+
+10−1
+
+100
+10−12
+
+10−6
+
+Pressure (bars)
+
+0.02
+
+Normalized Contribution Function
+
+10−10
+
+10−8
+
+10−6
+
+CO2
+
+10−4
+
+Normalized Contribution Function
+
+0.00
+
+0.02
+
+0.04
+
+0.06
+
+10−2
+
+100
+10−12
+
+10−6
+10−5
+
+10−4
+
+10−4
+
+10−3
+
+10−3
+
+10−2
+
+10−2
+
+10−1
+
+10−1
+10−10
+
+10−8
+
+10−6
+
+10−4
+
+0.02
+
+10−10
+
+0.04
+
+10−8
+
+0.06
+
+10−6
+
+0.08
+
+10−4
+
+10−2
+
+SiO
+0.08
+
+10−5
+
+100
+10−12
+
+0.00
+
+10−2
+
+VMR
+pRT Chem Eq. JWST
+pRT Chem Eq. JWST + HST
+ATMO Chem Eq. JWST
+pRT Free JWST
+
+0.00
+
+100
+10−12
+
+0.02
+
+10−10
+
+0.04
+
+10−8
+
+0.06
+
+10−6
+
+0.08
+
+10−4
+
+10−2
+
+VMR
+pRT Free JWST + HST
+ATMO Chem Eq. JWST (W-121b)
+Chem Eq. Contribution Function
+
+Figure 5. Abundance profiles for H2 O, CO, SiO, and CO2 (clock-wise from upper-left) from the various retrieval scenarios.
+The abundance profile for WASP-121b from the ATMO chemical equilibrium retrieval is shown for comparison. Also shown are
+the normalized contribution functions (black) from the pRT chemical equilibrium retrieval, showing approximately where in the
+atmosphere each molecule is being measured. For SiO, the solid black contribution function shows where the 4.1 µm feature
+probes, while the dashed line shows where the NUV feature probes. The profile for the ATMO chemical equilibrium retrieval of
+SiO (dashed yellow) represents the 1-σ upper-limit.
+
+show no such prominent CO2 feature. The retrieval can
+reduce the abundance of CO2 by either increasing the
+temperature, such that the more stable CO molecule remains the dominant carbon-bearing species, or by increasing the C/O ratio, such that there are fewer O
+atoms and CO remains the preferred carbon-bearing
+species. The retrievals appear to prefer the former scenario, perhaps to preserve the correct H2 O/CO ratio, as
+ATMO and petitRADTRANS both find an inverted temperature profile, which will simultaneously dissociate H2 O
+to provide a flat 2.8-3.7 µm region, while preventing high
+abundances of CO2 . Such an inversion is also predicted
+by the 1D PHOENIX RCE model. We note that when
+we mask the 4.1-4.5 µm region, we retrieve a similarly
+high [Z/H] of 1.61±0.28, indicating that the high metal-
+
+licity constraint is not driven by the presence or absence
+of CO2 as has been seen for several other JWST datasets
+to date (e.g., Rustamkulov et al. 2023; Alderson et al.
+2022).
+As a test, we also ran a chemical equilibrium retrieval with petitRADTRANS where we fixed the metallicity to solar, a reasonable assumption given the planet’s
+mass. By fixing the metallicity, we can see whether
+there is an alternative way for the retrieval to fit the
+data besides moving to higher metallicity. Indeed, a
+decent goodness-of-fit can be achieved, with the fixedmetallicity retrieval reaching χ2 /Ndata = 1.07. In order to fit the spectrum, the retrieval finds two modes:
+a high-temperature (≈2900 K), low-C/O (<0.2) mode
+and a low-temperature (≈1500 K), high C/O (≈0.9)
+
+13
+JWST-Only
+10−6
+
+0.0
+
+0.2
+
+Normalized Contribution Function
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+Pressure (bars)
+
+10−5
+10−4
+10−3
+10−2
+10−1
+100
+
+1000
+
+2000
+
+3000
+
+4000
+
+5000
+
+Temperature (K)
+ATMO Chemical Equilibrium
+pRT Chem. Eq. 3TP
+pRT Free Chemistry Iso.
+
+PHOENIX 1D-RCE
+NIRSpec/G395H CF
+
+JWST+HST
+10−6
+
+0.0
+
+0.2
+
+Normalized Contribution Function
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+Pressure (bars)
+
+10−5
+10−4
+10−3
+10−2
+10−1
+100
+
+1000
+
+2000
+
+3000
+
+4000
+
+5000
+
+Temperature (K)
+pRT Chem. Eq. Iso.
+pRT Chem. Eq. 3TP
+pRT Free Chemistry Iso.
+pRT Free 3TP
+
+PHOENIX 1D-RCE
+NIRSpec/G395H CF
+UVIS/G280 CF
+
+Figure 6. Temperature profiles from various retrieval scenarios and the PHOENIX 1D radiative-convective equilibrium model. Top: Retrievals using only the JWST NIRSpec
+observations. Bottom: Retrievals using both the HST and
+JWST observations. Dotted lines indicate relevant contribution function profiles. While the shape of the retrieved temperature profile greatly varies, JWST+HST retrievals converge on a 1 mbar temperature around 3200 K. While this
+is much hotter than the planet’s equilibrium temperature of
+∼2450 K (Hellier et al. 2019; Rodrı́guez Martı́nez et al. 2020),
+this may indicate that the transmission spectrum probes a
+temperature inversion.
+
+mode, with the best fit being in the latter mode. Both
+modes can be interpreted as different ways at lowering
+the magnitude of the H2 O bump between 2.8-3.7 µm,
+either through thermal dissociation or a lower H2 O/CO
+ratio.
+
+5.1.2. JWST-Only Free Chemistry Retrievals
+
+In addition to the chemical equilibrium retrievals described above, we also ran retrievals with
+petitRADTRANS where the abundance (via the mass
+fraction) of individual chemical species were treated
+as free parameters and the abundances are considered
+uniform with pressure. Figure 4 shows the best-fit
+spectrum from the JWST-only free retrieval, compared
+with those from the chemical equilibrium retrievals described above. The free retrieval reaches χ2 /Ndata =
+1.03. This is actually somewhat worse than the chemical
+equilibrium retrievals. This could be a sign that thermal dissociation is changing the molecular abundances
+across the transit photosphere, which is not accounted
+for when we keep abundances uniform with pressure.
+Even if the free retrieval can adjust to the abundance
+at the photospheric pressure, if the abundance actually
+varies appreciably across the pressures probed by our
+observations, this subtle effect would not be accounted
+for in the free retrieval.
+As above, the retrieved VMRs are shown in Figure 5.
+Note that because petitRADTRANS retrieves abundances
+in mass fraction, rather than volume mixing ratio, a constant mass fraction with pressure will lead to a bend in
+the volume mixing ratio (VMR) where the thermal dissociation of H2 into H begins, since this will nearly double the number of particles in the atmosphere. The measured abundances listed in Table 3 are then the VMR
+at a mean molecular weight of 2.3. Since WASP-178b’s
+atmosphere is hot enough that the thermal dissociation
+of molecules is relevant, one should consider the freely
+retrieved abundance to be representative of the transmission photosphere (i.e., the pressure level probed by
+the observations), and not necessarily the atmosphere
+or planet as a whole.
+Interestingly, the abundances measured in the free retrieval tell a different story compared to the chemical
+equilibrium retrievals. As shown in Table 3 and Figure 8, relatively low abundances are measured in the
+free retrievals. This can at least in part be explained
+by thermal dissociation: the free retrieval will be measuring abundances at the photosphere, which are likely
+undergoing at least some amount of thermal dissociation. Figure 5 shows that in the chemical equilibrium
+case, the abundance of H2 O starts dissociating around
+1 mbar, reaching the abundances measured by the free
+retrieval at about 0.01-0.1 mbar. However, CO and SiO
+also undergo dissociation, but at an altitude above the
+transit photosphere.
+While H2 O, CO, and CO2 all exhibit bounded constraints, SiO is not well measured, implying that IR absorption of SiO is not detected, despite the large NUV
+absorption attributed to SiO. We explore this further in
+
+14
+
+Transit depth (normalized at 4.0 µm)
+
+1200K ATMO Grid
+1.07
+
+[Fe/H] = 0.0
+
+[Fe/H] = 1.7
+
+[Fe/H] = 1.0
+
+[Fe/H] = 2.0
+
+2500K ATMO Grid
+1.07
+
+[Fe/H] = 2.3
+
+1.06
+
+1.06
+
+1.05
+
+1.05
+
+1.04
+
+1.04
+
+1.03
+
+1.03
+
+1.02
+
+1.02
+
+1.01
+
+1.01
+
+1.00
+
+1.00
+
+0.99
+2.5
+
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+5.5
+
+Wavelength (µm)
+
+0.99
+2.5
+
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+5.5
+
+Wavelength (µm)
+
+Figure 7. Isothermal transmissions spectra at 1200 (left) and 2500 K (right) at a range of metallicities from the forward models
+of Goyal et al. (2018). The spectra are all normalized to 1.0 at 4.0 µm to compare feature sizes and shapes. While the H2 O
+feature at 1200 K becomes larger with metallicity before decreasing, at 2500 K, the magnitude of H2 O monotonically decreases
+with metallicity.
+
+the combined JWST+HST retrievals in Section 5.2 and
+compare to WASP-121b, where SiO has been detected
+in the IR, in Section 6.3.4.
+5.2. Full UV-to-IR Retrievals
+It is clear that despite the definite molecular detections in the JWST/NIRSpec/G395H transmission spectrum of WASP-178b, the IR data alone is insufficient
+to place robust constraints on the planet’s composition.
+To that end, we combine the JWST transmission spectrum with observations from all of the spectroscopic
+grisms of HST/WFC3. The combination of G280, G102,
+and G141 provides nearly continuous spectral converage
+from 0.2-1.7 µm, probing the NUV to the NIR. For the
+full spectral range, we use petitRADTRANS, which can
+model both the refractory species present at short wavelengths and the volatile species at longer wavelengths.
+Similar to the JWST-only data in Section 5.1, we perform both chemical equilibrium and free retrievals. In
+chemical equilibrium, we retrieval additional elemental
+abundances, adding [Fe/H] and [Ti/H] to account for
+species like Fe, Fe+, FeH, and TiO that may absorb at
+shorter wavelengths. Similarly, we added Fe, Fe+, FeH,
+Mg, Mg+, TiO, and VO to the free retrieval. We also
+explore how the retrieval results depend on the temperature structure parametrization, since a temperature inversion has been hypothesized to help explain the large
+absorption in the NUV (Lothringer & Sing, et al., 2022).
+We note here an interesting convergence in the retrieved TP profiles, seen in the bottom panel of Figure 6.
+While the JWST-only retrievals retrieved profiles that
+varied by > 1000 K, the full-spectrum retrievals all converge towards a temperature of about 3200 K at 1 mbar,
+about where we would expect the transit photosphere
+
+to be. This also agrees well with the 1D self-consistent
+model, which assumes full-heat redistribution. It appears that by adding the short-wavelength data, likely
+the large-amplitude features from the NUV observations
+especially, the retrievals all prefer a hotter atmosphere
+scenario, regardless of the other retrieval assumptions.
+The retrieved temperature between the retrievals of
+about 3200 K at 1 mbar is significantly warmer than
+the planet’s equilibrium temperature of ∼ 2450 K. it
+could be the case that our observations are probing
+a strong temperature inversion, as expected from the
+self-consistent model. The temperature may be further
+biased towards hot temperatures because of the puffy,
+strongly-irradiated dayside (Pluriel et al. 2020). It is
+unclear why the chemical equilibrium retrieval prefers a
+non-inverted atmosphere, while the free retrieval finds
+an inverted atmosphere. We hypothesize that since the
+UV refractory species probe higher in the atmospheres
+compared to the molecular volatile species, the chemical equilibrium retrieval may be using a non-inverted
+profile to refine the scale height or absorption between
+these two regimes.
+5.2.1. HST+JWST Chemical Equilibrium Retrievals
+The best-fit full-spectrum chemical equilibrium retrieved model results in a χ2 /N of 1.169 and 1.177 for
+the isothermal and 3-parameter TP (3TP) retrievals, respectively. While somewhat worse than the JWST-only
+fits, the best fit shown in Figure 4 is able to match the
+very large absorption in the NUV, the flat optical, and
+the muted H2 O and CO in the infrared.
+As in Section 5.1, the molecular abundances retrieved
+are shown in Table 3 and Figure 8 with vertical profiles of H2 O, CO, CO2 , and SiO shown in Figure 5. We
+
+15
+Table 3. Abundance Constraints for WASP-178b from ATMO and petitRADTRANS Retrievals
+Retrieval
+
+ATMO
+
+pRT
+
+pRT
+
+pRT
+
+pRT
+
+pRT
+
+pRT
+
+Chemistry
+
+Chem. Eq.
+
+Chem. Eq.
+
+Chem. Eq.
+
+Chem. Eq.
+
+Free Chem.
+
+Free Chem.
+
+Free Chem.
+
+Dataset
+
+JWST-only
+
+JWST-only
+
+JWST+HST
+
+JWST+HST
+
+JWST-only
+
+JWST+HST
+
+JWST+HST
+
+TP
+
+5TP
+
+3TP
+
+Isothermal
+
+3TP
+
+Isothermal
+
+Isothermal
+
+3TP
+
+ln Z
+Weight
+H2 O†
+CO†
+CO2 †
+SiO†
+Fe†
+Fe+†
+FeH†
+Mg†
+Mg+†
+TiO†
+VO†
+[O/H]‡
+[C/H]‡
+[Si/H]‡
+[Fe/H]‡
+[Ti/H]‡
+C/O‡
+[Si/O]‡
+[Si/C]‡
+
+2026.0 ± 0.5
+−3.30+0.80
+−0.96
+−2.05+0.23
+−0.26
+−5.43+0.67
+−0.83
+−3.55+0.65
+−∞
+–
+–
+–
+–
+–
+–
+–
+1.64+0.16
+−0.19
+1.47+0.21
+−0.25
+1.24+0.42
+−0.91
+–
+–
+0.4 ± 0.19
+−0.40+0.51
+−1.00
+−0.23+0.52
+−1.01
+
+2559.9 ±0.1
+−3.42+0.51
+−0.65
+−3.17+0.65
+−0.75
+−6.58+0.72
+−0.83
+−3.81+0.67
+−0.68
+–
+–
+–
+–
+–
+–
+–
+1.56+∞
+−0.41
+0.67+∞
+−0.74
+1.04+0.54
+−0.51
+–
+–
+0.09+∞
+−∞
+−0.44+0.74
+−∞
+0.51+0.49
+−0.53
+
+3187.6 ± 0.2
+0.0018
+−3.30+0.47
+−0.56
+−5.16+0.22
+−0.34
+−7.96+0.63
+−0.70
+−4.62+0.15
+−0.21
+−4.74+0.01
+−0.01
+−4.97+0.02
+−0.01
+−9.64+0.2
+−0.03
+−4.45+0.01
+−0.01
+–
+−7.80+0.01
+−0.02
+−9.35+0.01
+−0.06
+0.4+0.45
+−0.43
+−1.61+0.25
+−0.29
+0.22+0.13
+−0.14
+0.45+0.53
+−0.65
+−2.81+0.86
+−∞
+0.01+0.01
+−0.00
+−0.18+0.49
+−0.49
+1.83+0.33
+−0.30
+
+3193.9 ± 0.2
+0.9618
+−5.34+0.83
+−0.60
+−5.61+0.20
+−0.19
+−9.95+0.55
+−0.75
+−4.93+0.20
+−0.24
+−4.69+0.11
+−0.07
+−5.08+0.12
+−0.45
+−8.77+0.37
+−0.16
+∗
+−4.44+0.014
+−0.01
+–
+−8.01+0.38
+−0.55
+∗
+−10.14+0.47
+−0.63
++∞
+1.49−1.01
+−2.04+0.20
+−0.21
+−0.13+0.13
+−0.12
+−2.51+1.20
+−∞
+−2.93+0.80
+−∞
+0.01+0.01
+−∞
+−1.64+1.06
+−∞
+1.90+0.27
+−0.25
+
+2551.7 ± 0.1
+−5.40+0.82
+−0.82
+−3.53+1.20
+−1.20
+−7.72+0.65
+−0.65
+−7.43+2.40
+−2.50
+–
+–
+–
+–
+–
+–
+–
+−0.10+1.03
+−1.25
+0.09+1.03
+−1.25
+−2.81+2.19
+−2.56
+–
+–
+0.93+0.65
+−0.03
+−2.70+2.46
+−2.56
+−2.90+2.44
+−2.58
+
+3187.8 ± 0.2
+0.0020
+−6.26+0.14
+−0.14
+−5.44+0.23
+−0.24
+−9.58+0.99
+−1.09
+−5.08+0.18
+−0.17
+−6.45+3.37
+−3.28
+−10.06+0.93
+−0.88
+−6.40+3.33
+−3.40
+−6.00+3.35
+−3.35
+−3.35+0.17
+−0.17
+−10.73+0.58
+−0.48
+−10.29+0.83
+−0.79
+−1.60+0.16
+−0.16
+−1.92+0.24
+−0.23
+−0.59+0.17
+−0.17
+−1.86+3.33
+−∞
+−3.64+0.58
+−∞
+0.30 +0.10
+−0.10
+1.01+0.07
+−0.07
+1.33+0.23
+−0.23
+
+3190.6 ± 0.2
+0.0344
+−6.22+0.12
+−0.12
+−5.38+0.20
+−0.20
+−9.55+0.90
+−1.01
+−5.05+0.15
+−0.14
+−6.51+3.10
+−2.95
+−9.98+0.87
+−0.83
+−6.56+3.08
+−2.92
+−6.04+3.00
+−3.11
+−3.45+0.21
+−0.26
+−10.72+0.52
+−0.44
+−10.29+0.77
+−0.73
+−1.56+0.14
+−0.14
+−1.86+0.20
+−0.20
+−0.56+0.15
+−0.15
+−2.02+3.08
+−∞
+−3.63+0.52
+−∞
+0.31+0.09
+−0.09
+1.01+0.06
+−0.06
+1.30+0.19
+−0.19
+
+† Quoted abundances from the chemical equilibrium retrievals are the contribution-function-weighted volume mixing ratio
+for each atom and molecule.
+‡ Quoted abundances from the free retrievals are calculated manually from the posteriors of the atomic and molecular
+abundances.
+∗ Abundance not varied by a free parameter, but representative of solar abundance at the retrieved temperature and
+pressures.
+
+also show the posterior cross-sections for the 3TP and
+isothermal retrievals shown in Figures 9 and 10, respectively. While the quality of fits for the isothermal and
+3TP retrievals are similar, the agreement between elemental abundances varies. Constraints on [C/H], [Si/H],
+and [Ti/H] are similar between the two retrievals, while
+[O/H] and [Fe/H] are significantly different. We discuss
+each measurement in turn.
+[O/H] —[O/H] is found to be consistent with solar
+within 1σ for the isothermal retrieval, while the 3TP
+retrieval prefers a super-solar [O/H] reaching the upper
+prior, similar to what was found in the JWST-only retrievals from Section 5.1. The 3TP retrieval does, how-
+
+ever, allow for a long tail towards lower [O/H], overlapping with the isothermal [O/H] measurement. The 3TP
+[O/H] measurement appears to be negatively correlated
+with γ (see Figure 9), the ratio between the optical and
+infrared mean opacity, which determines the magnitude
+of any non-isothermal behavior (i.e., the inversion). This
+correlation indicates that the retrieval is also finding a
+more isothermal mode approaching solar [O/H] matching the isothermal retrieval’s behavior.
+This is reflective of the general degeneracy in ultra-hot
+Jupiter retrievals, whereby the [O/H] and temperature
+can be effectively traded-off due to the effects of thermal dissociation. For example, a measurement of approximately solar H2 O at the transit photosphere could
+
+16
+ATMO
+JWST-only
+Chem. Eq.
+5TP
+pRT
+JWST-only
+Chem. Eq.
+3TP
+
+pRT
+JWST+HST
+Chem. Eq.
+Isothermal
+pRT
+JWST+HST
+Chem. Eq.
+3TP
+
+pRT
+JWST-only
+Free Chem.
+Isothermal
+pRT
+JWST+HST
+Free Chem.
+Isothermal
+
+pRT
+JWST+HST
+Free Chem.
+3TP
+pRT
+JWST+HST
+Evidence Weighted
+
+2
+1
+
+log(X/Xsolar )
+
+0
+−1
+−2
+−3
+−4
+−5
+
+[O/H]
+
+[C/H]
+
+[Si/H]
+
+[Fe/H]
+
+[Ti/H]
+
+3
+
+Elemental Ratio
+
+2
+1
+0
+−1
+−2
+−3
+
+C/O
+
+[Si/O]
+
+[Si/C]
+
+Figure 8. Graphical representation of the elemental ratios inferred from the retrievals listed in Table 3 in the style of Gandhi
+et al. (2023)’s Figure 3. Redder colors represent retrievals assuming chemical equilibrium, while bluer colors represent free chemistry retrievals. Measurements with square markers retrieve on only the JWST data, while circular markers are measurements
+from retrievals of the full-spectrum dataset. In black we show our preferred constraints, the evidence-weighted measurements
+from all HST+JWST retrievals, dominated by the 3TP chemical equilibrium model in pink.
+
+indicate either a relatively cool, solar [O/H] atmosphere
+or a hotter, super-solar [O/H] atmosphere undergoing
+thermal dissociation of molecules. Measuring CO in addition to H2 O does not fix this problem, as the [C/H] or
+C/O ratio can also be adjusted.
+[C/H] & C/O —Both retrievals agree on significantly
+sub-solar [C/H] abundances depleted by a factor of between 10-100, with C/O ratios of < 0.02 at 3σ. It appears that the large-scale height implied by the NUV
+absorption requires a low [C/H] to explain the relatively muted CO feature in the IR. A very low [C/H]
+would have important implications for planet formation
+(Öberg et al. 2011; Mordasini et al. 2016). We discuss
+these implications in Section 6.4.
+
+[Si/H] —Both retrievals also agree on a [Si/H] abundance close to solar. This is interesting because SiO was
+not clearly detected in the IR, yet the retrieval uses SiO
+to fit the NUV absorption feature. This suggests that
+the non-detection of SiO in the IR does not preclude significant absorption in the NUV, where the SiO opacity is
+stronger by about four orders of magnitude (Yurchenko
+et al. 2018). [Si/H] is also the most robustly constrained
+refractory abundance for this dataset, so we interpret its
+significance relative to planet formation in Section 6.4.
+We do note a caveat in our measure of [Si/H]. Because much lower pressures are probed by SiO in the
+UV (10−3 − 10−6 bar, see Figure 5), we may be reaching
+part of the atmosphere that is not strictly in hydrostatic
+equilibrium. In this case, our abundance measurements
+
+17
+would be an overestimate, as the absorption is spread
+along a longer atmospheric column than our hydrostatic
+models assume.
+[Ti/H] —Again, both retrievals agree on a significantly
+
+sub-solar [Ti/H] abundance due to the apparent absence
+of TiO absorption at optical wavelengths. The depletion
+of Ti relative to other refractories has been seen in highresolution studies of ultra-hot Jupiters (Pelletier et al.
+2023; Gandhi et al. 2023) and points to cold-trapping of
+Ti on the nightside of these planets (Parmentier et al.
+2013; Beatty et al. 2017; Hoeijmakers et al. 2024).
+[Fe/H] —Lastly, the retrievals differ in the measurement
+of [Fe/H]. The 3TP retrieval places very wide constraints
+centered at very low abundance, while the isothermal
+retrieval prefers near-solar [Fe/H] within 1σ. The difference in [Fe/H] is responsible for the visible difference
+between the chemical equilibrium best-fits in Figure 4,
+where the isothermal fit exhibits neutral Fe absorption
+between 0.3-0.45 µm that the 3TP retrieval discards by
+depleting [Fe/H]. It is not clear why the isothermal retrieval keeps a higher [Fe/H], but we hypothesize that it
+is in order to help fit the NUV spectrum with increased
+metal absorption due to the isothermal retrievals inability to increase the scale height through a temperature
+inversion.
+[Si/O] & [Si/C] —We can use pairs of elemental abundances relative to H to get relative abundance ratios that
+can sometimes be better constrained than any absolute
+ratio (Gibson et al. 2022). For example, [Si/O] is calculated to be consistent with solar in both the isothermal
+and 3TP full-spectrum chemical equilibrium retrievals,
+though with uncertainty up to a dex. If [O/H] is even
+greater than our prior, the corresponding [Si/O] would
+be lower. [Si/C] is found to be consistently and significantly super-solar. Each of these ratios can be used as
+independently constraining refractory-to-volatile ratios
+(Lothringer et al. 2021).
+
+We also use the full HST+JWST spectrum to test
+the retrieval’s sensitivity to the JWST data reduction.
+Running the same isothermal chemical equilibrium retrieval with the JWST/NIRSpec data reduction from
+transitspectroscopy results in consistent atmospheric
+constraints, as shown by the posteriors in Figure 10.
+5.2.2. HST+JWST Free Chemistry Retrievals
+Finally, we computed retrievals assuming free chemistry as we did in Section 5.1. As shown in Figure 4, the
+best-fit free chemistry retrieval to the full HST+JWST
+dataset has χ2 /N of 1.170, only marginally better than
+the equilibrium chemistry fit at χ2 /N = 1.177. Full pos-
+
+terior distribution corner plots are shown in Appendix C
+Figures 15 and 16.
+We find good agreement between the isothermal and
+3TP retrievals when freely retrieving abundances. This
+suggests that the differences between the temperature
+structure retrievals in Section 5.2.1 were not primarily
+due to fitting the spectral features differently (besides
+in the case of the Fe absorption discussed above), but
+rather through the extrapolation of the measured photospheric abundances to bulk abundances through chemical equilibrium assumptions. This is further reflected
+in the fact that the molecular and atomic abundances
+(weighted by the contribution function) in the chemical
+equilibrium retrievals listed in Table 3 and Figure 8 show
+consistent abundances between the isothermal and 3TP
+retrievals, yet the extrapolated elemental abundances
+vary. The one exception is H2 O, where the 3TP chemical equilibrium retrieval found a lower H2 O abundance
+than the isothermal chemical equilibrium retrieval in the
+photospheric region, yet a higher [O/H] elemental abundance, highlighting the important role of H2 O dissociation in measuring ultra-hot Jupiter compositions.
+Additionally, the atomic and molecular abundances
+measured in the HST+JWST free retrievals agrees
+broadly with those found in chemical equilibrium. The
+difference, however, is in the extrapolated elemental
+abundances. In all cases, the free-retrieval elemental
+abundances are found to be significantly sub-solar. This
+is expected and simply due to the fact that thermal dissociation is not accounted for in the free retrieval when
+extrapolating the measured atomic and molecular abundances to their elemental abundances. Hence, the free
+chemistry retrievals are likely to underestimate the true
+elemental abundances.
+
+6. DISCUSSION
+
+6.1. Bayesian Model Comparison
+In this study, we have tested a number of retrieval
+models in an attempt to measure the composition of
+WASP-178b. To determine which model assumptions
+or parametrization are justifiable, here we compare the
+Bayesian Evidence as calculated in the Nested Sampling
+retrievals. The ratio between the evidences (or equivalently, the difference in their logarithms) is the Bayes
+factor and can be used to compare the statistical support for one model over another (e.g., Trotta 2008).
+Table 3 lists the evidence for the various retrieval scenarios, including free versus equilibrium chemistry and
+the isothermal versus 3-parameter temperature structure (3TP) parametrization. We note that the priors
+used in the retrievals are listed in Table 2 and that the
+
+18
+[O/H] = 1.49+0.26
+−1.01
+
+[Si/H] = −0.13+0.13
+−0.12
+
+1.
+
+5
+
+0.
+
+0
+
+[Fe/H] = −2.51+1.20
+−1.27
+
+3.
+
+0
+
+−
+
+[Fe/H]
+
+[Si/H]
+[C/H]
+− −
+0. 0. 0. 0. 0. −2 −2 −2 −1 −1
+50 25 00 25 50 .8 .4 .0 .6 .2
+
+[C/H] = −2.04+0.20
+−0.21
+
+6
+1.
+3.
+
+2
+
+−
+
+2.
+
+4
+
+−
+
+[Ti/H]
+
+−
+
+[Ti/H] = −2.93+0.80
+−0.66
+
+UV offset − − NIR
+− −offset
+6
+7 4 3 2 1 −
+
+00 20 40 60 80
+
+−
+
++42.50
+NIR offset = −215.67−45.72
+
+45
+
+0
+
+00
+
+50
+
++75.02
+UV offset = 573.84−77.80
+
+R
+
+log10 γ
+eq
+1. 1. 1. p 1.
+− −
+72 74 75 77 30
+0 0 0 0 25 27 30 32
+5
+0
+5
+0 0
+1 .8 .4 .0 .4 00 50 00 50
+
+Rp = 1.77+0.00
+−0.01
+
+log10 γ = −0.55+0.15
+−0.12
+
+0
+
+κIR = 0.53+0.26
+−0.24
+
+UV offset
+
+Rp
+
+Teq
+
+log10 γ
+
+1
+0
+−
+
+1
+
+2
+−
+
+8
+0.
+4
+0.
+0
+0.
+4
+
+0.
+
+−
+
+NIR offset
+
+−
+
+6
+
+40
+− 0
+32
+− 0
+24
+− 0
+16
+−0
+80
+30
+0
+45
+0
+60
+0
+75
+0
+1.
+72
+5
+1.
+74
+0
+1.
+75
+5
+1.
+77
+0
+25
+00
+27
+50
+30
+00
+32
+50
+
+[Ti/H]
+
+−
+
+4
+
+1.
+
+−
+
+2
+
+0
+0.
+
+2.
+
+5
+1.
+
+3.
+
+0
+3.
+
+[Fe/H]
+
+−
+
+[Si/H]
+
+−
+
+[C/H]
+
+−
+
+[O/H]
+
+−
+
+−
+
+0.
+6
+0.
+0
+0.
+6
+1.
+2
+1
+− .8
+2.
+8
+−
+2.
+4
+−
+2.
+0
+−
+1.
+6
+−
+− 1. 2
+0.
+− 50
+0.
+2
+0. 5
+00
+0.
+25
+0.
+50
+
+−
+
+2
+
+−
+
+1
+
+κIR
+
+T
+
++110.97
+Teq = 3330.90−154.00
+
+κIR
+
+Figure 9. Retrieved posteriors for the full-spectrum HST+JWST retrieval under chemical equilibrium and with the 3-parameter
+temperature structure from Guillot (2010). Elemental ratios are represented relative to solar, data offsets are in ppm, the planet
+radius Rp is in units of Jupiter radii, the temperature is in Kelvin, γ is unitless, and κIR is in cm2 /g.
+
+computed evidence can depended arbitrarily on the chosen priors.
+In general, for both the JWST-only and JWST+HST
+retrievals, we find that the 3TP parametrization is justified at the 3σ level over an isothermal approximation,
+with Bayes factors of ⪆ 3. Similarly, chemical equilibrium is preferred over free chemistry, likely due to its
+
+ability to fit the atmosphere adequately with fewer free
+parameters. Despite these results, we still recommend
+fitting the data with a variety of assumptions to evaluate the robustness of any single retrieval result. We note
+that some free parameters, like the FeH or VO abundance, could likely be removed from the free retrieval
+
+19
++0.45
+[O/H] = 0.40−0.43
++0.40
+[O/H] = 0.68−0.50
+
+[C/H]
+
+− − − − −
+2. 2. 1. 1. 0.
+5 0 5 0 5
+
++0.25
+[C/H] = −1.61−0.29
++0.39
+[C/H] = −1.50−0.33
+
+8
+0.
+4
+0.
+
++0.53
+[Fe/H] = 0.45−0.65
++1.17
+[Fe/H] = −0.62−1.39
+
+0
+0.
+5
+1.
+
+−
+
+[Fe/H]
+
+1.
+
+5
+
+0.
+
+0
+
+[Si/H]
+
+1.
+
+2
+
++0.13
+[Si/H] = 0.22−0.14
++0.13
+[Si/H] = 0.38−0.14
+
+6
+1.
+
+−
+
+2.
+
+4
+
+−
+
+[Ti/H]
+
+−
+
+0.
+
+8
+
+−
+
+3.
+
+0
+
++0.86
+[Ti/H] = −2.81−0.76
++0.87
+[Ti/H] = −2.86−0.71
+
+UV Offset − − IR−Offset
+−
+30 45 60 75 90 60 45 30 15
+0 0 0 0 0 0 0 0 0
+
+−
+
+3.
+
+2
+
+IR Offset = −176.52+37.85
+−39.22
+IR Offset = −191.40+39.36
+−43.69
+
+UV Offset = 591.67+77.80
+−77.10
+UV Offset = 572.44+89.52
+−81.95
+
+R
+
+1 1 p1
+72 .74 .75 .77
+5 0 5 0
+
++0.01
+Rp = 1.74−0.01
++0.01
+Rp = 1.75−0.01
+
+UV Offset
+
+Rp
+
+30
+00
+32
+50
+35
+00
+37
+50
+
+0
+
+75
+
+0
+
+60
+
+0
+
+45
+
+0
+90
+1. 0
+72
+1. 5
+74
+1. 0
+75
+1. 5
+77
+0
+
+IR Offset
+
+30
+
+6
+−
+0
+− .8
+60
+0
+−
+45
+0
+−
+30
+0
+−
+15
+0
+
+4
+
+−
+
+1.
+
+2
+
+5
+1.
+
+2.
+
+0
+0.
+
+[Ti/H]
+
+−
+
+5
+1.
+
+3.
+
+0
+3.
+
+[Fe/H]
+
+−
+
+[Si/H]
+
+−
+
+[C/H]
+
+−
+
+[O/H]
+
+−
+2.
+− 5
+2.
+− 0
+1.
+− 5
+1.
+− 0
+0.
+5
+0.
+0
+0.
+4
+0.
+8
+1.
+2
+
+−
+
+−
+
+1.
+
+6
+0.
+8
+0.
+0
+0.
+8
+
+T
+
+30 32 35 iso37
+00 50 00 50
+
+1.
+
+Tiso = 3341.38+131.90
+−100.51
+Tiso = 3551.81+278.93
+−211.01
+
+Tiso
+
+Figure 10. Retrieved posteriors for the full-spectrum HST+JWST isothermal chemical equilibrium retrieval using both the
+FIREFLy (blue, top titles) and transitspectroscopy (red, bottom titles) reductions.
+
+with little consequence to the fit, thus improving the
+evidence.
+With the evidence for each retrieval, we can calculate
+a weight for each retrieval to combine the posteriors into
+a final inferred constraint on the elemental abundances.
+We first define a normalized evidence,
+
+∆ ln Zi = ln Zi − max (ln Z),
+
+(1)
+
+before calculating the weight as
+e∆ ln Zi
+wi = P ∆ ln Zj
+je
+
+(2)
+
+where Z is the Bayesian Evidence from the retrievals
+and i and j refer to the different retrieval models (Hoeting et al. 1999). The resulting weights are listed in
+Table 3, with the 3TP chemical equilibrium retrieval
+
+20
+Table 4. Final Evidence-Weighted Average Abundance
+Measurements for WASP-178b from HST+JWST Retrievals
+Parameter
+[O/H]
+[C/H]
+[Si/H]
+[Fe/H]
+[Ti/H]
+[Si/O]
+[Si/C]
+C/O
+
+Value
+1.47+0.28
+−1.10
+−2.03+0.20
+−0.21
+−0.14+0.13
+−0.14
+−2.45+1.23
+−∞
+−2.95+0.81
+−∞
+−1.56+0.97
+−0.30
+1.90+0.25
+−0.25
+0.00+0.01
+−0.00
+
+clearly dominating the weight. We then combine the
+posterior samples from all petitRADTRANS JWST+HST
+retrievals by taking a proportional number of samples
+from each retrieval’s posterior to create a 7000 sample
+weighted-average posterior. The results are listed in Table 4 and shown in Figure 8. The evidence-weighted
+abundances are dominated by those measured in the
+3TP chemical equilibrium retrieval, which had the highest evidence and therefore highest weight.
+6.2. Transmission Spectra of Ultra-hot Jupiters
+The complication in measuring a consistent and robust atmospheric composition described in the retrieval
+results above highlight the complexity of interpreting
+observations of ultra-hot Jupiter atmospheres. On the
+face of it, the NIRSpec/G395H transmission spectrum
+of WASP-178b appears to be straightforward: somewhat
+weak but clearly apparent H2 O and CO are detected at
+relatively good S/N, with no identifiable unexpected features. Assuredly, some of the complications come from
+thermal dissociation of H2 O (and to some degree, H2 ).
+The chemical equilibrium retrievals of WASP-178b are
+generally forced to higher [O/H] to account for this dissociation. There can thus be a degeneracy between the
+temperature structure and the molecular abundances.
+Ultra-hot Jupiters are subject to a number of potentially relevant 2- and 3D effects. The strong day-night
+temperature gradient means that there are contributions
+from both the day- and night-side hemispheres of the
+planet at the terminator (Pluriel et al. 2020). The puffy,
+hot, and dry dayside results in a stronger CO spectral
+feature, while the H2 O remains weak because its only
+contribution is coming from the colder, more compact
+nightside hemisphere. Vertical and east-west effects can
+also be relevant, as pointed out by (Pluriel et al. 2022).
+Unfortunately for the sake of disentangling all of these
+effects, the 1D retrievals presented here fit the data quite
+well. We obtain χ2 per data point < 1.2 in our relatively simple retrievals across the entire 0.2-5.1µm range,
+
+despite probing around 3 dex of pressure, with data
+from two different telescopes, with four different observing modes, on four different detectors, at four different epochs, measuring atoms, ions, and molecules. This
+means that we may not be able to use Bayesian model
+comparison to justify a more complex model. However,
+since we know these atmosphere to not be 1D or isothermal, physically-motivated choices may need to be made
+for datasets like this, even if they are not statistically
+justified. We will explore these more complex models in
+future work.
+Another avenue towards obtaining more robust elemental abundances for atmospheres such as WASP178b’s is to search for other carbon and oxygen-bearing
+species that can help trace dissociation. This would include the products of H2 O dissociation, OH and atomic
+O. To that end, we tested exploratory free retrievals
+with OH included, and did not find significant constraints from our dataset. OH and O may be probed
+best at high-resolution, which when combined with lowresolution observations, may provide the most complete
+picture of atmospheric composition.
+6.3. Comparison to WASP-121b
+WASP-121b is another ultra-hot Jupiter that has also
+been observed in transit with JWST/NIRSpec/G395H
+(Gapp et al. 2025)as part of the phase curve observation of Program 1729 (PIs: Evans-Soma, Kataria, MikalEvans et al. 2023). WASP-121b is about 100 K cooler
+than WASP-178b and orbits a much later-type star (F6
+versus A0).
+WASP-178b’s infrared spectrum shows some distinct
+differences with WASP-121b. As shown in Figure 3,
+WASP-121b’s spectrum shows stronger H2 O features,
+discernible SiO absorption at 4.1 µm, and a divergence
+from WASP-178b at 4.9 µm. As mentioned in Section 5, WASP-121b shows clear H2 O absorption at 1.2
+and 1.4 µm, while WASP-178b remains much more featureless across the optical and infrared. At shorter wavelengths, the two planets agree much more closely, with
+each showing similarly large NUV absorption as discussed in Evans et al. (2018b); Sing et al. (2019) and
+(Lothringer & Sing, et al., 2022).
+6.3.1. [O/H] and Thermal Dissociation
+As in WASP-178b, H2 O dissociation was found to be
+important for retrievals of WASP-121b. A comparison
+between the inferred degree of dissociation for WASP178b and WASP-121b would inform our understanding
+of the atmospheric physics in this regime since even more
+H2 O could be dissociated in WASP-178b compared to
+WASP-121b due to its ∼ 100 K warmer equilibrium temperature and the higher UV flux from the earlier-type
+
+21
+host star, which can lead to a stronger temperature inversion (Lothringer & Barman 2019).
+Similar to our results here, chemical equilibrium retrievals of WASP-121b’s JWST/NIRSpec spectrum preferred high-metallicity, while free retrievals measured a
+depleted abundance of H2 O. This was interpreted to
+be a result of thermal dissociation, where the photospheric abundance is depleted, but chemical equilibrium
+retrievals extrapolate a high-metallicity bulk elemental
+abundance. As we discussed here, the high metallicity in the chemical equilibrium retrievals can also raise
+the photosphere to lower pressures, where thermal dissociation is more effecting, thereby muting the molecular features. Two-dimensional day/night retrievals performed for WASP-121b with NEMESIS favored a higher
+H2 O abundance on the nightside than the dayside, consistent with thermal dissociation of H2 O and complicating the inference of bulk [O/H] abundances (Gapp et al.
+2025).
+6.3.2. C/O Ratio
+A stark difference in WASP-121b and WASP-178b’s
+transmission are the inferred C/O ratio. Gapp et al.
+(2025) found a significantly super-solar C/O ratio, especially when accounting for the phase curve in the out-oftransit baseline. The high C/O of WASP-121b is backed
+up with two independent ground-based high-resolution
+studies finding similarly elevated values (Smith et al.
+2024; Pelletier et al. 2025).
+For WASP-178b however, we find a much lower C/O
+ratio, with full-spectrum chemical equilibrium retrievals
+measuring [C/H] to be 10–100 × (at 1σ) depleted relative to solar metallicity. While our shorter transit
+baseline could affect our transmission spectrum and explain some of the difference between the two planets,
+this could also signal an important compositional difference between WASP-121b and WASP-178b, which
+would have implications for the planet’s formation (see
+Section 6.4).
+6.3.3. Nightside Contamination
+As mentioned above, Gapp et al. (2025) fit WASP121b’s time series light curve as part of a phase curve
+observation. When the spectroscopic transit depths are
+calculated, the out-of-transit baseline was treated as 1)
+a portion of the sinusoidal phase curve and 2) flat, with
+each method giving slightly different results, shown in
+Figure 3, attributed to flux contamination from the dayside hemisphere rotating out of view and then into view.
+This phenomenon will impact all planetary transits.
+Unfortunately, our WASP-178b observations do not include sufficient baseline to detect the phase curve behavior, so we must treat the out-of-transit baseline as flat.
+
+However, this effect is likely less important for WASP178b since its period is over twice as long as WASP121b’s, 3.34 days (Hellier et al. 2019) versus 1.27 days
+(Delrez et al. 2016). Thus, the out-of-transit baseline
+will be flatter during our observations than it would be
+for WASP-121b.
+The nightside of WASP-178b’s atmosphere may also
+contaminate the transit depths in a similar fashion. Theoretically, this could serve to mute the CO absorption
+feature since the planet-to-star flux ratio generally increases with wavelength. Assuming a 2000 K nightside
+temperature and stellar parameters as listed in Table 1,
+we can expect nightside contamination of the transmission spectrum between optical and infrared wavelengths
+on the order of only 15 ppm (Kipping & Tinetti 2010),
+which is much smaller than our measurement uncertainties.
+
+6.3.4. SiO and Refractory Abundances
+Gapp et al. (2025) found evidence of SiO absorption
+around 4.2 µm, providing an exciting avenue to measure
+refractory and volatile abundances from the same transmission spectrum. Free retrievals subsequently measured SiO abundances of about 300 ppm. Absorption
+by SiO was already suggested from the NUV spectrum
+of WASP-121b (Lothringer & Sing, et al., 2022). While
+this same NUV absorption was seen in WASP-178b, the
+NIRSpec/G395H spectrum presented here shows no obvious absorption by SiO in the infrared. Our JWSTonly free retrievals find a 1σ upper limit of about 20
+ppm with full-spectrum free retrievals measuring SiO to
+be between 6.5 and 12.6 ppm at 1σ confidence. As with
+[C/H], this might signal another composition difference
+between WASP-121b and WASP-178b, with the former
+being more rich in refractory elements. However, the
+same caveats relating to [O/H], namely thermal dissociation, and the higher temperature of WASP-178b apply
+here to the [Si/H] measurement.
+While the high-resolution analyses of Smith et al.
+(2024) and Pelletier et al. (2025) agree on the C/O ratio of WASP-121b, they each come to somewhat different conclusions regarding the refractory-to-volatile
+ratio, with the former finding a slightly super-stellar
+refractory-to-volatile ratio and the latter finding evidence for the opposite. The abundances measured
+with JWST from Gapp et al. (2025) do not clear up
+the picture either, as these depend on the retrieval
+and baseline assumptions. Retrieving the complete
+low-resolution UVOIR spectrum of WASP-121b could
+clarify the interpretation of the planet’s refractory-tovolatile ratio, particularly when combined with recent
+
+22
+NIRISS/SOSS observations from Program JWST-GTO1201 (PI: Lafrenière) to produce a continuous spectrum.
+6.4. Constraints on Formation
+6.4.1. Clues from System Properties
+The goal of the present study is to measure the
+refractory-to-volatile ratio of WASP-178b in order to
+constrain the planet’s formation location and mechanism. From our stellar characterization in Section 2,
+we now know WASP-178b formed within the past ∼100
+Myr. This age is well within the timescale for the
+Kozai-Lidov mechanism to decrease the planet’s semimajor axis and leave the planet mis-aligned (Fabrycky &
+Tremaine 2007). However, this would be on the shorter
+end of possible timescales for secular interactions with
+other planets in the system to have enough time to excite
+the orbit (Wu & Lithwick 2011; Chontos et al. 2022). As
+the star is above the Kraft break of ⪆6200 K, the spin of
+the star and planet’s orbit will not re-align (Kraft 1967).
+Hellier et al. (2019) noted excess astrometric noise
+from WASP-178’s 5-parameter astrometric solution in
+Gaia DR2 (Gaia Collaboration et al. 2018b), which
+persists in DR3 (Gaia Collaboration et al. 2023) at
+0.140 mas. This excess noise is considered significant
+if astrometric excess noise sig > 2 and this value
+is 28.9 for WASP-178. This excess noise could be from
+an unseen companion, perhaps the same that interacted
+with WASP-178b to send it into its present-day shortperiod orbit. At 10 AU (0.025.′′ angular separation),
+this excess noise as astrometric wobble would correspond
+to a minimum mass of about 12 MJ , while at 100 AU
+(0.25.′′ ), this would correspond to a minimum mass of
+about 1.2 MJ . Given the age of the system, a planet
+between 1.2 and 12 MJ planet would be between about
+400 and 1000 K (Marley et al. 2021). Despite the distance to the WASP-178 system, such companions may
+be detectable with next-generation direct imaging facilities.
+We note that with high spatial resolution speckle
+imaging of WASP-178 with Gemini-South/Zorro,
+Rodrı́guez Martı́nez et al. (2020) ruled out bright companions from 17 mas to 1.7.′′ at a contrast of 4.2 mag
+at 562 nm and from 28 mas out to 1.7.′′ at a contrast of
+5-7 ∆-mag at 832 nm. With the Southern Astrophysical
+Research Telescope SOAR, only a 7.1 mag source was
+seen at 2.4.′′ separation in Ic -band observations (738–909
+nm). However, no similar source is seen in Gaia and at
+such a large angular separation, this source is unlikely
+to be gravitationally bound if it is real.
+As mentioned in Section 2, WASP-178 is a likely Am
+star, with peculiar metal abundances (weak Ca and Sc
+lines with higher abundances of other heavy metals) and
+
+an unusually slow rotation (see Table 1 Hellier et al.
+2019; Rodrı́guez Martı́nez et al. 2020). In our comparison to open clusters of similar age and distance, we
+inferred a primordial abundances for the WASP-178 system as listed in Table 1, broadly consistent with solar
+metallicity to within 0.15 dex.
+6.4.2. Clues from WASP-178b’s Atmosphere
+Although variations in retrieval constraints complicate
+unambiguous conclusions about formation, interpreting
+the similarities across different retrieval scenarios can
+still yield robust insights into WASP-178b’s formation
+mechanism. Any [Si/H] measurement can be interpreted
+as a strict lower-limit on the bulk abundance of Si since
+there may be additional Si cold-trapped into nightside
+clouds, dissociated into atomic Si, or trapped in the
+planet’s core. The lowest [Si/H] value we measured from
+the full 0.2-5.1 µm spectrum came from the isothermal
+free-chemistry retrieval with a 1σ range between 0.17
+and 0.38× solar. Therefore, the refractory material as
+traced by Si, can be depleted by no more than a factor of about 10 relative to solar. The largest [Si/H]
+measurements come from the chemical equilibrium retrievals, which find [Si/H] much closer to solar. This
+range is consistent with the [Fe/H] measurements from
+high-resolution ground-based surveys of similar planets
+in Gandhi et al. (2023).
+Qualitatively, an [Si/H] abundance within an order
+of magnitude of solar metallicity suggests a formation
+that was not solely driven by gas-accretion, though
+this is clear from other ultra-hot Jupiter measurements.
+On the other hand, a significantly sub-solar C/O ratio
+would seemingly rule out a distant gas-dominated accretion scenario, suggesting accretion by oxygen-rich gas or
+planetesimals. Combining both the sub-solar C/O and
+[Si/H] that is broadly consistent with solar would point
+towards an oxygen-rich planetesimal/pebble formation
+scenario. If [O/H] is indeed super-solar in WASP-178b,
+this would suggest a sub-solar refractory-to-volatile ratio
+and would further indicate that the solids accreted by
+the planet were ice-rich in addition to being oxygen-rich,
+pinpointing atmospheric enrichment occurring between
+the H2 O and CO2 ice line.
+Another way to view these constraints is through
+the [Si/O] and [Si/C] ratios. While the free retrievals
+find a super-solar [Si/O], the more reliable constraint
+comes from the full-spectrum chemical equilibrium retrievals, which find a sub-solar to solar [Si/O]. This contrasts strongly with [Si/C], which is universally found
+to be super-solar in the full-spectrum retrievals, regardless of temperature structure parametrization or
+chemistry assumptions. These constraints could imply,
+
+23
+as above, that WASP-178b was enriched with oxygenrich, carbon-depleted, refractory-containing material,
+perhaps some rock-H2 O ice mixture.
+This analysis also demonstrates that there is not one
+single refractory-to-volatile ratio to quote for a given
+planet, but ratios of multiple species can more powerfully discern the detailed planetary composition. The
+combination of [Si/O] and [Si/C] measurements helps
+elucidate the potentially complex behavior of rocky and
+icy material participating in material enrichment. Even
+in the presence of significant molecular dissociation, consistent and informative abundance constraints can still
+be gained.
+7. CONCLUSION
+
+In this work, we presented the 0.2–5.1 µm transmission spectrum of WASP-178b, combining all of
+HST/WFC3’s spectroscopic grisms (0.2–1.7 µm) with
+JWST/NIRSpec/G395H (2.8–5.5 µm). The entire UVto-IR spectrum shows strong refractory absorption in
+the NUV but muted H2 O and CO absorption at longer
+wavelengths. The spectrum is qualitatively similar to
+WASP-121b in that there is strong NUV absorption and
+no CO2 , but the relative magnitude of the spectral features is quite different between the two planets.
+We fit these data with a suite of atmospheric retrievals
+from both petitRADTRANS and ATMO. While our original
+objective was to measure a robust refractory-to-volatile
+ratio, we found that this goal was hindered by complications of thermal dissociation and degeneracies within the
+retrieval setup. We discuss many of the effects at work in
+the retrieval results, including identifying the monotonic
+flattening of the H2 O spectral features with increasing
+metallicity at high temperatures. In the end, we find
+that combining short-wavelength data with the infrared
+JWST data is necessary to obtain useful constraints on
+the planet’s composition, with the most robust measurement being a super-solar [Si/C] and sub-solar [Ti/H]. We
+combine these results with a thorough characterization
+of the host star to suggest WASP-178b’s atmosphere
+was enriched in a carbon-depleted environment during
+accretion, while the titanium depletion reinforces the
+ubiquity of cold-trapping (Ti) on the nightside in ultrahot Jupiters.
+Overall, the opportunity to use ultra-hot Jupiters
+to measure chemical inventories inaccessible to all
+other gas-giant atmosphere remains an important goal.
+Refractory-to-volatile elemental abundances can break
+important degeneracies in planet formation models
+(Chachan et al. 2023). The challenge is then to understand both the stellar abundances and the planetary
+atmospheres robustly enough to interpret such obser-
+
+vations. For WASP-178b, this may require more data,
+including continuous wavelength coverage to account for
+effects like dissociation, phase curves to measure the
+planet-wide temperature profiles and transit baseline,
+and high-resolution observations to probe trace species,
+like the products of dissociation, e.g., OH. The exploration and interpretation of ultra-hot Jupiters will benefit from more modeling to understand underlying physical processes at work in ultra-hot atmospheres, as well
+as more complex, physically-motivated retrieval setups.
+ACKNOWLEDGMENTS
+This research is based on observations made with the
+NASA/ESA Hubble Space Telescope obtained from the
+Space Telescope Science Institute, which is operated by
+the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5–26555. These
+observations are associated with programs 16086 and
+16450. This work is based in part on observations
+made with the NASA/ESA/CSA James Webb Space
+Telescope. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc.,
+under NASA contract NAS 5-03127 for JWST. These
+observations are associated with program 2055. Support for program 2055 was provided by NASA through
+a grant from the Space Telescope Science Institute,
+which is operated by the Association of Universities
+for Research in Astronomy, Inc., under NASA contract
+NAS 5-03127. All HST and JWST data used in this
+paper can be found in MAST: 10.17909/npy2-w182.
+The SDSS-IV Data Release 17 (Abdurro’uf et al. 2022)
+Apache Point Observatory Galactic Evolution Experiment (APOGEE; Majewski et al. 2017) spectra our
+open cluster elemental abundances were derived from
+were collected with the APOGEE spectrograph (Zasowski et al. 2013, 2017; Wilson et al. 2019; Beaton et al.
+2021) on the Sloan Foundation 2.5-m Telescope (Gunn
+et al. 2006). As part of SDSS DR17, these spectra were
+reduced and analyzed with the APOGEE Stellar Parameter and Chemical Abundance Pipeline (ASPCAP;
+Allende Prieto et al. 2006; Holtzman et al. 2015; Nidever et al. 2015; Garcı́a Pérez et al. 2016) using an Hband line list, MARCS model atmospheres, and modelfitting tools optimized for the APOGEE effort (Alvarez
+& Plez 1998; Gustafsson et al. 2008; Hubeny & Lanz
+2011; Plez 2012; Smith et al. 2013, 2021; Cunha et al.
+2015; Shetrone et al. 2015; Jönsson et al. 2020). Funding
+for the Sloan Digital Sky Survey IV has been provided
+by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the Participat-
+
+24
+ing Institutions. SDSS-IV acknowledges support and
+resources from the Center for High Performance Computing at the University of Utah. The SDSS website is
+www.sdss4.org. SDSS-IV is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS Collaboration including the Brazilian Participation Group, the Carnegie Institution for
+Science, Carnegie Mellon University, Center for Astrophysics — Harvard & Smithsonian, the Chilean Participation Group, the French Participation Group, Instituto
+de Astrofı́sica de Canarias, The Johns Hopkins University, Kavli Institute for the Physics and Mathematics
+of the Universe (IPMU) / University of Tokyo, the Korean Participation Group, Lawrence Berkeley National
+Laboratory, Leibniz Institut für Astrophysik Potsdam
+(AIP), Max-Planck-Institut für Astronomie (MPIA Heidelberg), Max-Planck-Institut für Astrophysik (MPA
+Garching), Max-Planck-Institut für Extraterrestrische
+Physik (MPE), National Astronomical Observatories of
+China, New Mexico State University, New York University, University of Notre Dame, Observatário Nacional / MCTI, The Ohio State University, Pennsylvania State University, Shanghai Astronomical Observatory, United Kingdom Participation Group, Universidad
+Nacional Autónoma de México, University of Arizona,
+University of Colorado Boulder, University of Oxford,
+University of Portsmouth, University of Utah, University of Virginia, University of Washington, University
+of Wisconsin, Vanderbilt University, and Yale University. The national facility capability for SkyMapper has
+been funded through ARC LIEF grant LE130100104
+from the Australian Research Council, awarded to the
+University of Sydney, the Australian National University, Swinburne University of Technology, the University of Queensland, the University of Western Australia,
+the University of Melbourne, Curtin University of Technology, Monash University and the Australian Astronomical Observatory. SkyMapper is owned and operated by The Australian National University’s Research
+School of Astronomy and Astrophysics. The survey data
+were processed and provided by the SkyMapper Team
+at ANU. The SkyMapper node of the All-Sky Virtual
+Observatory (ASVO) is hosted at the National Computational Infrastructure (NCI). Development and support
+of the SkyMapper node of the ASVO has been funded
+in part by Astronomy Australia Limited (AAL) and the
+Australian Government through the Commonwealth’s
+Education Investment Fund (EIF) and National Collaborative Research Infrastructure Strategy (NCRIS),
+particularly the National eResearch Collaboration Tools
+and Resources (NeCTAR) and the Australian National
+Data Service Projects (ANDS). This work has made
+
+use of data from the European Space Agency (ESA)
+mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis
+Consortium (DPAC, https://www.cosmos.esa.int/web/
+gaia/dpac/consortium). Funding for the DPAC has
+been provided by national institutions, in particular
+the institutions participating in the Gaia Multilateral
+Agreement. This publication makes use of data products from the Two Micron All Sky Survey, which is
+a joint project of the University of Massachusetts and
+the Infrared Processing and Analysis Center/California
+Institute of Technology, funded by the National Aeronautics and Space Administration and the National
+Science Foundation. This publication makes use of
+data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the
+National Aeronautics and Space Administration. This
+research has made use of the SIMBAD database, operated at CDS, Strasbourg, France (Wenger et al. 2000).
+This research has made use of the VizieR catalog access
+tool, CDS, Strasbourg, France. The original description
+of the VizieR service was published in Ochsenbein et al.
+(2000). This research has made use of NASA’s Astrophysics Data System Bibliographic Services. Based on
+data obtained from the ESO Science Archive Facility
+with DOI: https://doi.org/10.18727/archive/25.
+
+Facilities:
+HST(WFC3),
+JWST(NIRSpec),
+CTIO:2MASS, Gaia, IRSA, NEOWISE, Skymapper,
+Sloan (APOGEE), WISE
+Software: PandExo (Batalha et al. 2017), astropy (Astropy Collaboration et al. 2018), PHOENIX
+(Hauschildt et al. 1999; Barman et al. 2001), emcee
+(Foreman-Mackey et al. 2013), lmfit (Newville et al.
+2016), PyMultiNest (Buchner et al. 2014), MultiNest
+(Feroz & Hobson 2008; Feroz et al. 2009, 2019), FIREFLy
+(Rustamkulov et al. 2023), transitspectroscopy (Espinoza 2022), ATMO, (Drummond et al. 2016; Tremblin
+et al. 2017; Amundsen et al. 2014), petitRADTRANS
+(Mollière et al. 2019; Nasedkin et al. 2024), isochrones
+(Morton 2015), R (R Core Team 2024), TOPCAT (Taylor
+2005)
+
+25
+APPENDIX
+
+A. 2D JWST/NIRSPEC SPECTROSCOPIC LIGHT CURVES
+
+Light Curve Data
+
+1.002
+
+100
+
+1.001
+
+80
+
+1.000
+
+60
+
+0.999
+
+40
+
+0.998
+
+20
+
+0.997
+
+0
+
+Relative Flux
+
+Wavelength (Bin #)
+
+120
+
+0
+
+100
+
+200
+
+300
+
+Time (Frame #)
+
+400
+
+500
+
+600
+
+Figure 11. Two-dimensional spectroscopic light curves from JWST/NIRSpec/G395H/NRS1.
+
+0.996
+
+26
+
+Light Curve Data
+
+140
+
+1.002
+1.001
+
+100
+
+1.000
+
+Relative Flux
+
+Wavelength (Bin #)
+
+120
+
+80
+
+0.999
+
+60
+
+0.998
+
+40
+
+0.997
+
+20
+0
+
+0
+
+100
+
+200
+
+300
+
+Time (Frame #)
+
+400
+
+500
+
+600
+
+Figure 12. Two-dimensional spectroscopic light curves from JWST/NIRSpec/G395H/NRS2.
+
+0.996
+
+27
+B. COMPARING JWST/NIRSPEC LIGHT CURVE FITTING ASSUMPTIONS
+0.0130
+
+Fixed LDC
+Fixed LDC, w/ Linear
+Fitted LDC
+
+Transit Depth
+
+0.0125
+
+0.0120
+
+0.0115
+
+0.0110
+
+0.0105
+
+0.0100
+
+2.8
+
+3.0
+
+3.2
+
+3.4
+
+3.6
+
+0.00100
+
+Fixed LDC, w/ Linear - Fixed LDC
+Fitted LDC - Fixed LDC
+
+0.00075
+0.00050
+
+Residuals
+
+0.00025
+0.00000
+−0.00025
+−0.00050
+−0.00075
+−0.00100
+
+2.8
+
+3.0
+
+3.2
+
+3.4
+
+3.6
+
+Wavelength (µm)
+
+Figure 13. A comparison of different light-curve fitting methods to the NRS1 data: 1) Fixing the limb-darkening coefficients
+(LDCs, blue), 2) fixed LDCs and with a linear slope in time, 3) fitted LDCs. All three approaches to fitting the light curve
+result in data points that are very consistent within the measurement uncertainty of each point, with no discernible systematic
+trends.
+
+28
+Fixed LDC
+Fixed LDC, w/ Linear
+Fitted LDC
+
+0.0130
+
+Transit Depth
+
+0.0125
+
+0.0120
+
+0.0115
+
+0.0110
+
+0.0105
+
+3.8
+
+4.0
+
+4.2
+
+4.4
+
+4.6
+
+4.8
+
+5.0
+
+5.2
+
+Fixed LDC, w/ Linear - Fixed LDC
+Fitted LDC - Fixed LDC
+
+0.00075
+0.00050
+
+Residuals
+
+0.00025
+0.00000
+−0.00025
+−0.00050
+−0.00075
+−0.00100
+
+3.8
+
+4.0
+
+4.2
+
+4.4
+
+4.6
+
+4.8
+
+5.0
+
+5.2
+
+Wavelength (µm)
+
+Figure 14. Same as Figure 13, but for NRS2. As with NRS1, all three approaches to fitting the light curve result in data
+points that are very consistent within the measurement uncertainty of each point, with no discernible systematic trends.
+
+IR Offset
+
+0
+
+UV Offset
+
+0
+75
+1. 0
+6
+1. 5
+6
+1. 8
+7
+1. 1
+7
+1. 4
+77
+30
+00
+32
+00
+34
+0
+36 0
+0
+38 0
+− 00
+3.
+− 0
+1.
+5
+0.
+0
+1.
+5
+
+60
+
+0
+
+45
+
+30
+
+−
+4
+− 80
+4
+− 00
+3
+− 20
+24
+0
+
+Rp
+Tiso
+log Pc
+
+−
+6
+− .5
+6
+− .0
+5
+− .5
+5.
+0
+
+H2O
+
+6.
+− 4
+5.
+− 6
+4.
+− 8
+− 4. 0
+11
+− .2
+10
+− .4
+9.
+− 6
+8.
+− 8
+8.
+0
+−
+10
+−
+8
+−
+6
+−
+4
+−
+2
+−
+5.
+− 5
+5
+− .0
+4
+− .5
+4
+− .0
+3.
+5
+−
+11
+− .0
+10
+− .5
+10
+− .0
+9.
+5
+−
+11
+−
+10
+−
+9
+−
+8
+
+−
+
+CO
+CO2
+FeH
+SiO
+TiO
+VO
+
+−
+10
+−
+8
+−
+6
+−
+4
+−
+−2
+1
+−1
+10
+−
+9
+−
+8
+−
+7
+−
+10
+−
+8
+−
+6
+−
+4
+−
+2
+−
+6
+−
+5
+−
+4
+−
+3
+
+−
+6
+
+−
+
+Mg+
+Mg
+Fe+
+Fe
+VO
+− − − − − − − − − − − − − − − − − − − − −
+5 4 3 10 8 6 4 2 11 10 9 8 7 10 8 6 4 2 11 10 9 8
+
+− − −TiO − − − − SiO
+FeH −1 −1 − CO2
+− − −
+− −
+− − CO
+− − − − −H2O−
+− − log Pc
+11 10 10 9
+.0 .5 .0 .5 5.5 5.0 4.5 4.0 3.5 10 −8 −6 −4 −21.2 0.4 9.6 8.8 8.0 6.4 5.6 4.8 4.0 6.5 6.0 5.5 5.0 3.0 1.5 0.0 1.5
+30 32 34Tiso
+3 3 1 1 1 R1p 1
+00 00 00 600 800 .65 .68 .71 .74 .77
+30
+0
+
+UV Offset
+45 60 75
+0 0 0
+
+29
+
+C. FREE-CHEMISTRY POSTERIORS DISTRIBUTIONS
+
+IR Offset = −338.34+46.69
+−50.32
+
+UV Offset = 396.15+64.33
+−63.07
+
+Rp = 1.76+0.01
+−0.01
+
+Tiso = 3211.13+74.24
+−90.07
+
+log Pc = 0.85+1.45
+−1.51
+
+H2O = −6.26+0.14
+−0.14
+
+CO = −5.44+0.23
+−0.24
+
+CO2 = −9.58+0.99
+−1.09
+
+FeH = −6.40+3.33
+−3.40
+
+SiO = −5.08+0.18
+−0.17
+
+TiO = −10.73+0.58
+−0.48
+
+VO = −10.29+0.83
+−0.79
+
+Fe = −6.45+3.37
+−3.28
+
+Fe+ = −10.06+0.93
+−0.88
+
+Mg = −6.00+3.35
+−3.35
+
+Mg+ = −3.35+0.17
+−0.17
+
+Fe
+Fe+
+Mg
+Mg+
+
+Figure 15. Posterior distribution for the petitRADTRANS retrieval on the full 0.2-5.1 µm spectrum, using free chemistry and
+an isothermal atmosphere.
+
+NIR Offset
+UV Offset
+Rp
+−
+
+Teq
+5
+0
+
+−
+
+log Pc
+−
+6.
+− 5
+6.
+− 0
+5.
+− 5
+5.
+0
+−
+6.
+− 0
+5.
+− 4
+4.
+− 8
+− 4. 2
+11
+− .2
+10
+− .4
+9.
+− 6
+8.
+− 8
+8.
+0
+−
+10
+−
+8
+−
+6
+−
+4
+−
+− 2
+5.
+− 5
+5
+− .0
+4
+− .5
+4
+− .0
+3.
+5
+−
+1
+− 1.0
+1
+− 0.5
+10
+− .0
+9
+− .5
+9
+− .0
+11
+−
+10
+−
+9
+−
+8
+−
+10
+−
+8
+−
+6
+−
+4
+−
+−2
+1
+−1
+10
+−
+9
+−
+8
+−
+7
+−
+10
+−
+8
+−
+6
+−
+4
+−
+2
+−
+4.
+− 0
+3.
+− 6
+3.
+− 2
+2.
+8
+
+1.
+5
+0.
+0
+1.
+5
+
+0
+
+κIR
+
+−
+0.
+
+5
+
+1.
+
+1.
+
+0
+
+0.
+
+3.
+
+log10 γ
+−
+
+5
+
+1.
+
+74
+1. 0
+75
+1. 5
+77
+0
+12
+0
+18 0
+0
+24 0
+0
+30 0
+0
+36 0
+00
+
+1.
+
+50
+
+− 0
+40
+− 0
+30
+− 0
+20
+0
+30
+0
+40
+0
+50
+0
+60
+0
+
+−
+
+− − −TiO
+Mg
+Fe+
+Fe
+VO
+FeH −1 −1 − CO2
+− − Mg+
+− −
+− − −
+− −
+− − CO
+− − − − H2O
+− −
+11 10 10 −9 −9−5 −5 −4SiO
+4. 3. 3. 2. −1 − − − − −1 −1 − − − −1 − − − − −1 −1 − −
+.0 .5 .0 .5 .0 .5 .0 .5 4.0 3.5 10 −8 −6 −4 −21.2 0.4 9.6 8.8 8.0 6.0 5.4 4.8 4.2 6.5 6.0 5.5 5.0
+0 8 6 4 2 1 0 9 8
+0 6 2 8 0 8 6 4 2 1 0 9 8 7
+−
+1.
+5
+
+0.
+
+0
+
+1.
+
+5
+
+log Pc
+−
+3.
+0
+
+− κIR
+1. 0.
+5
+0
+
+− log10 γ 12 18 24 T30eq 36
+1. 0. 1. 0 0 0 0 0
+5
+0
+5 0 0 0 0 0
+1.
+
+1 Rp1
+74 .75 .77
+0 5 0
+
+UV Offset
+
+30 40 50 60
+0 0 0 0
+
+30
+NIR Offset = −311.71+44.56
+−46.31
+
+UV Offset = 436.79+71.83
+−66.32
+
+Rp = 1.76+0.01
+−0.00
+
+Teq = 3197.19+591.79
+−1062.14
+
+log10 γ = 0.30+0.81
+−2.24
+
+κIR = −2.86+1.21
+−0.67
+
+log Pc = 0.90+1.28
+−1.40
+
+H2O = −6.22+0.12
+−0.12
+
+CO = −5.38+0.20
+−0.20
+
+CO2 = −9.55+0.90
+−1.01
+
+FeH = −6.56+3.08
+−2.92
+
+SiO = −5.05+0.15
+−0.14
+
+TiO = −10.72+0.52
+−0.44
+
+VO = −10.29+0.77
+−0.73
+
+Fe = −6.51+3.10
+−2.95
+
+Fe+ = −9.98+0.87
+−0.83
+
+Mg = −6.04+3.00
+−3.11
+
+Mg+ = −3.45+0.21
+−0.26
+
+H2O
+CO
+CO2
+FeH
+SiO
+TiO
+VO
+Fe
+Fe+
+Mg
+Mg+
+
+Figure 16. Posterior distribution for the petitRADTRANS retrieval on the full 0.2-5.1 µm spectrum, using free chemistry and
+the 3-parameter TP parametrization from Guillot (2010).
+
+31
+REFERENCES
+Abdurro’uf, Accetta, K., Aerts, C., et al. 2022, ApJS, 259,
+35, doi: 10.3847/1538-4365/ac4414
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2022,
+arXiv e-prints, arXiv:2211.10488.
+https://arxiv.org/abs/2211.10488
+Allende Prieto, C., Beers, T. C., Wilhelm, R., et al. 2006,
+ApJ, 636, 804, doi: 10.1086/498131
+Alvarez, R., & Plez, B. 1998, A&A, 330, 1109.
+https://arxiv.org/abs/astro-ph/9710157
+Amundsen, D. S., Baraffe, I., Tremblin, P., et al. 2014,
+A&A, 564, A59, doi: 10.1051/0004-6361/201323169
+Arenou, F., Luri, X., Babusiaux, C., et al. 2018, A&A, 616,
+A17, doi: 10.1051/0004-6361/201833234
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M.,
+Demleitner, M., & Andrae, R. 2021, AJ, 161, 147,
+doi: 10.3847/1538-3881/abd806
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Barber, R. J., Tennyson, J., Harris, G. J., & Tolchenov,
+R. N. 2006, MNRAS, 368, 1087,
+doi: 10.1111/j.1365-2966.2006.10184.x
+Barman, T. S., Hauschildt, P. H., & Allard, F. 2001, ApJ,
+556, 885, doi: 10.1086/321610
+Batalha, N. E., Mandell, A., Pontoppidan, K., et al. 2017,
+PASP, 129, 064501, doi: 10.1088/1538-3873/aa65b0
+Baxter, C., Désert, J.-M., Parmentier, V., et al. 2020,
+A&A, 639, A36, doi: 10.1051/0004-6361/201937394
+Beaton, R. L., Oelkers, R. J., Hayes, C. R., et al. 2021, AJ,
+162, 302, doi: 10.3847/1538-3881/ac260c
+Beatty, T. G., Madhusudhan, N., Tsiaras, A., et al. 2017,
+AJ, 154, 158, doi: 10.3847/1538-3881/aa899b
+Bell, K. L., & Berrington, K. A. 1987, Journal of Physics B
+Atomic Molecular Physics, 20, 801,
+doi: 10.1088/0022-3700/20/4/019
+Bell, T., Ahrer, E.-M., Brande, J., et al. 2022, The Journal
+of Open Source Software, 7, 4503,
+doi: 10.21105/joss.04503
+Berta, Z. K., Charbonneau, D., Désert, J.-M., et al. 2012,
+ApJ, 747, 35, doi: 10.1088/0004-637X/747/1/35
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+A&A, 564, A125, doi: 10.1051/0004-6361/201322971
+Busso, G., Cacciari, C., Carrasco, J. M., et al. 2018, Gaia
+DR2 documentation Chapter 5: Photometry, Gaia DR2
+documentation, European Space Agency; Gaia Data
+Processing and Analysis Consortium. Online at
+https://gea.esac.esa.int/archive/documentation/GDR2/,
+id. 5
+
+Casagrande, L., Schönrich, R., Asplund, M., et al. 2011,
+A&A, 530, A138, doi: 10.1051/0004-6361/201016276
+Chabrier, G. 2003, PASP, 115, 763, doi: 10.1086/376392
+Chachan, Y., Knutson, H. A., Lothringer, J., & Blake, G. A.
+2023, ApJ, 943, 112, doi: 10.3847/1538-4357/aca614
+Choi, J., Dotter, A., Conroy, C., et al. 2016, ApJ, 823, 102,
+doi: 10.3847/0004-637X/823/2/102
+Chontos, A., Murphy, J. M. A., MacDougall, M. G., et al.
+2022, AJ, 163, 297, doi: 10.3847/1538-3881/ac6266
+Cont, D., Nortmann, L., Yan, F., et al. 2024, A&A, 688,
+A206, doi: 10.1051/0004-6361/202450064
+Cunha, K., Smith, V. V., Johnson, J. A., et al. 2015, ApJL,
+798, L41, doi: 10.1088/2041-8205/798/2/L41
+Damasceno, Y. C., Seidel, J. V., Prinoth, B., et al. 2024,
+A&A, 689, A54, doi: 10.1051/0004-6361/202450119
+Delrez, L., Santerne, A., Almenara, J. M., et al. 2016,
+MNRAS, 458, 4025. https://arxiv.org/abs/1506.02471
+Deming, D., Wilkins, A., McCullough, P., et al. 2013, ApJ,
+774, 95, doi: 10.1088/0004-637X/774/2/95
+Dotter, A. 2016, ApJS, 222, 8,
+doi: 10.3847/0067-0049/222/1/8
+Drummond, B., Tremblin, P., Baraffe, I., et al. 2016, A&A,
+594, A69, doi: 10.1051/0004-6361/201628799
+Eisenhardt, P. R. M., Marocco, F., Fowler, J. W., et al.
+2020, ApJS, 247, 69, doi: 10.3847/1538-4365/ab7f2a
+Espinoza, N. 2022, TransitSpectroscopy, 0.3.11, Zenodo,
+doi: 10.5281/zenodo.6960924
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019,
+MNRAS, 490, 2262, doi: 10.1093/mnras/stz2688
+Evans, D. W., Riello, M., De Angeli, F., et al. 2018a, A&A,
+616, A4, doi: 10.1051/0004-6361/201832756
+Evans, T. M., Sing, D. K., Goyal, J. M., et al. 2018b, AJ,
+156, 283, doi: 10.3847/1538-3881/aaebff
+Evans-Soma, T. M., Sing, D. K., Barstow, J. K., et al.
+2025, Nature Astronomy, Accepted
+Fabricius, C., Luri, X., Arenou, F., et al. 2021, A&A, 649,
+A5, doi: 10.1051/0004-6361/202039834
+Fabrycky, D., & Tremaine, S. 2007, ApJ, 669, 1298,
+doi: 10.1086/521702
+Feroz, F., & Hobson, M. P. 2008, MNRAS, 384, 449,
+doi: 10.1111/j.1365-2966.2007.12353.x
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2019, The Open Journal of Astrophysics, 2, 10,
+doi: 10.21105/astro.1306.2144
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, PASP, 125, 306, doi: 10.1086/670067
+
+32
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al.
+2016, A&A, 595, A1, doi: 10.1051/0004-6361/201629272
+Gaia Collaboration, Babusiaux, C., van Leeuwen, F., et al.
+2018a, A&A, 616, A10,
+doi: 10.1051/0004-6361/201832843
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al.
+2018b, A&A, 616, A1, doi: 10.1051/0004-6361/201833051
+—. 2021, A&A, 649, A1, doi: 10.1051/0004-6361/202039657
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al.
+2023, A&A, 674, A1, doi: 10.1051/0004-6361/202243940
+
+Hoeijmakers, H. J., Kitzmann, D., Morris, B. M., et al.
+2024, A&A, 685, A139,
+doi: 10.1051/0004-6361/202244968
+Hoeting, J. A., Madigan, D., Raftery, A. E., & Volinsky,
+C. T. 1999, Statistical Science, 14, 382 ,
+doi: 10.1214/ss/1009212519
+Holtzman, J. A., Shetrone, M., Johnson, J. A., et al. 2015,
+AJ, 150, 148, doi: 10.1088/0004-6256/150/5/148
+Horne, K. 1986, PASP, 98, 609, doi: 10.1086/131801
+
+Gandhi, S., Kesseli, A., Zhang, Y., et al. 2023, AJ, 165,
+242, doi: 10.3847/1538-3881/accd65
+
+Hubeny, I., & Lanz, T. 2011, Synspec: General Spectrum
+Synthesis Program, Astrophysics Source Code Library,
+record ascl:1109.022. http://ascl.net/1109.022
+
+Gao, P., Thorngren, D. P., Lee, E. K. H., et al. 2020, Nature
+Astronomy, 4, 951, doi: 10.1038/s41550-020-1114-3
+
+Jermyn, A. S., Bauer, E. B., Schwab, J., et al. 2023, ApJS,
+265, 15, doi: 10.3847/1538-4365/acae8d
+
+Gapp, C., Evans-Soma, T. M., Barstow, J. K., et al. 2025,
+The Astronomical Journal, Accepted
+
+John, T. L. 1988, A&A, 193, 189
+
+Garcı́a Pérez, A. E., Allende Prieto, C., Holtzman, J. A.,
+et al. 2016, AJ, 151, 144,
+doi: 10.3847/0004-6256/151/6/144
+Gaudi, B. S., Stassun, K. G., Collins, K. A., et al. 2017,
+Nature, 546, 514, doi: 10.1038/nature22392
+Gibson, N. P., Nugroho, S. K., Lothringer, J., Maguire, C.,
+& Sing, D. K. 2022, MNRAS, doi: 10.1093/mnras/stac091
+Gilmore, G., Randich, S., Worley, C. C., et al. 2022, A&A,
+666, A120, doi: 10.1051/0004-6361/202243134
+Goyal, J. M., Mayne, N., Sing, D. K., et al. 2018, MNRAS,
+474, 5158, doi: 10.1093/mnras/stx3015
+Gray, D. F. 1992, The observation and analysis of stellar
+photospheres., Vol. 20 (Cambridge University Press,
+Cambridge, UK)
+Gressier, A., Espinoza, N., Allen, N. H., et al. 2024, ApJL,
+975, L10, doi: 10.3847/2041-8213/ad73d1
+
+Jönsson, H., Holtzman, J. A., Allende Prieto, C., et al.
+2020, AJ, 160, 120, doi: 10.3847/1538-3881/aba592
+Kipping, D. M., & Tinetti, G. 2010, MNRAS, 407, 2589,
+doi: 10.1111/j.1365-2966.2010.17094.x
+Kitzmann, D., Heng, K., Rimmer, P. B., et al. 2018, ApJ,
+863, 183, doi: 10.3847/1538-4357/aace5a
+Kraft, R. P. 1967, ApJ, 150, 551, doi: 10.1086/149359
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014,
+Nature, 505, 69, doi: 10.1038/nature12888
+Kreidberg, L., Line, M. R., Bean, J. L., et al. 2015, ApJ,
+814, 66, doi: 10.1088/0004-637X/814/1/66
+Kurucz, R. L., & Bell, B. 1995, Atomic line list
+(Smithsonian Astrophysical Observatory)
+Lallement, R., Vergely, J. L., Babusiaux, C., & Cox,
+N. L. J. 2022, A&A, 661, A147,
+doi: 10.1051/0004-6361/202142846
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+
+Guillot, T. 2010, A&A, 520, A27,
+doi: 10.1051/0004-6361/200913396
+
+Lindegren, L., Bastian, U., Biermann, M., et al. 2021a,
+A&A, 649, A4, doi: 10.1051/0004-6361/202039653
+
+Gunn, J. E., Siegmund, W. A., Mannery, E. J., et al. 2006,
+AJ, 131, 2332, doi: 10.1086/500975
+
+Lindegren, L., Klioner, S. A., Hernández, J., et al. 2021b,
+A&A, 649, A2, doi: 10.1051/0004-6361/202039709
+
+Gustafsson, B., Edvardsson, B., Eriksson, K., et al. 2008,
+A&A, 486, 951, doi: 10.1051/0004-6361:200809724
+
+Line, M. R., Zhang, X., Vasisht, G., et al. 2012, ApJ, 749,
+93, doi: 10.1088/0004-637X/749/1/93
+
+Harwit, M. 1988, Astrophysical Concepts
+
+Lothringer, J. D., & Barman, T. 2019, ApJ, 876, 69,
+doi: 10.3847/1538-4357/ab1485
+
+Hauschildt, P. H., Allard, F., & Baron, E. 1999, ApJ, 512,
+377, doi: 10.1086/306745
+Hellier, C., Anderson, D. R., Barkaoui, K., et al. 2019,
+MNRAS, 490, 1479, doi: 10.1093/mnras/stz2713
+Hoeijmakers, H. J., Ehrenreich, D., Heng, K., et al. 2018,
+Nature, doi: 10.1038/s41586-018-0401-y
+Hoeijmakers, H. J., Ehrenreich, D., Kitzmann, D., et al.
+2019, A&A, 627, A165,
+doi: 10.1051/0004-6361/201935089
+
+Lothringer, J. D., Barman, T., & Koskinen, T. 2018, ApJ,
+866, 27, doi: 10.3847/1538-4357/aadd9e
+Lothringer, J. D., Rustamkulov, Z., Sing, D. K., et al. 2021,
+ApJ, 914, 12, doi: 10.3847/1538-4357/abf8a9
+Lothringer, J. D., Sing, D. K., Rustamkulov, Z., et al. 2022,
+Nature, 604, 49, doi: 10.1038/s41586-022-04453-2
+Mainzer, A., Bauer, J., Grav, T., et al. 2011, ApJ, 731, 53,
+doi: 10.1088/0004-637X/731/1/53
+
+33
+Majewski, S. R., Schiavon, R. P., Frinchaboy, P. M., et al.
+2017, AJ, 154, 94, doi: 10.3847/1538-3881/aa784d
+
+Paxton, B., Bildsten, L., Dotter, A., et al. 2011, ApJS, 192,
+3, doi: 10.1088/0067-0049/192/1/3
+
+Mandel, K., & Agol, E. 2002, ApJL, 580, L171,
+doi: 10.1086/345520
+
+Paxton, B., Cantiello, M., Arras, P., et al. 2013, ApJS, 208,
+4, doi: 10.1088/0067-0049/208/1/4
+
+Mansfield, M., Bean, J. L., Stevenson, K. B., et al. 2020a,
+ApJL, 888, L15, doi: 10.3847/2041-8213/ab5b09
+
+Paxton, B., Schwab, J., Bauer, E. B., et al. 2018, ApJS,
+234, 34, doi: 10.3847/1538-4365/aaa5a8
+
+Mansfield, M., Line, M. R., Bean, J. L., et al. 2020b,
+Research Square, 18, doi: 10.21203/rs.3.rs-93825/v1
+
+Paxton, B., Smolec, R., Schwab, J., et al. 2019, ApJS, 243,
+10, doi: 10.3847/1538-4365/ab2241
+
+Marley, M. S., Saumon, D., Visscher, C., et al. 2021, ApJ,
+920, 85, doi: 10.3847/1538-4357/ac141d
+
+Pelletier, S., Benneke, B., Ali-Dib, M., et al. 2023, Nature,
+619, 491, doi: 10.1038/s41586-023-06134-0
+
+Marocco, F., Eisenhardt, P. R. M., Fowler, J. W., et al.
+2021, ApJS, 253, 8, doi: 10.3847/1538-4365/abd805
+
+Pelletier, S., Benneke, B., Chachan, Y., et al. 2025, AJ,
+169, 10, doi: 10.3847/1538-3881/ad8b28
+
+McKemmish, L. K., Masseron, T., Hoeijmakers, H. J., et al.
+2019, MNRAS, 488, 2836, doi: 10.1093/mnras/stz1818
+
+Plez, B. 2012, Turbospectrum: Code for spectral synthesis,
+Astrophysics Source Code Library, record ascl:1205.004.
+http://ascl.net/1205.004
+
+McKemmish, L. K., Yurchenko, S. N., & Tennyson, J. 2016,
+MNRAS, 463, 771, doi: 10.1093/mnras/stw1969
+Mikal-Evans, T., Sing, D. K., Dong, J., et al. 2023, ApJL,
+943, L17, doi: 10.3847/2041-8213/acb049
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+Mordasini, C., van Boekel, R., Mollière, P., Henning, T., &
+Benneke, B. 2016, ApJ, 832, 41,
+doi: 10.3847/0004-637X/832/1/41
+Morton, T. D. 2015, isochrones: Stellar model grid package,
+Astrophysics Source Code Library.
+http://ascl.net/1503.010
+Nasedkin, E., Mollière, P., & Blain, D. 2024, The Journal of
+Open Source Software, 9, 5875, doi: 10.21105/joss.05875
+Newville, M., Stensitzki, T., Allen, D. B., et al. 2016, Lmfit:
+Non-Linear Least-Square Minimization and
+Curve-Fitting for Python, Astrophysics Source Code
+Library, record ascl:1606.014
+
+Pluriel, W., Leconte, J., Parmentier, V., et al. 2022, A&A,
+658, A42, doi: 10.1051/0004-6361/202141943
+Pluriel, W., Zingales, T., Leconte, J., & Parmentier, V.
+2020, A&A, 636, A66, doi: 10.1051/0004-6361/202037678
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+R Core Team. 2024, R: A Language and Environment for
+Statistical Computing, R Foundation for Statistical
+Computing, Vienna, Austria.
+https://www.R-project.org/
+Randich, S., Gilmore, G., Magrini, L., et al. 2022, A&A,
+666, A121, doi: 10.1051/0004-6361/202243141
+Reggiani, H., Galarza, J. Y., Schlaufman, K. C., et al. 2024,
+AJ, 167, 45, doi: 10.3847/1538-3881/ad0f93
+Reggiani, H., Schlaufman, K. C., Healy, B. F., Lothringer,
+J. D., & Sing, D. K. 2022, AJ, 163, 159,
+doi: 10.3847/1538-3881/ac4d9f
+
+Nidever, D. L., Holtzman, J. A., Allende Prieto, C., et al.
+2015, AJ, 150, 173, doi: 10.1088/0004-6256/150/6/173
+
+Riello, M., De Angeli, F., Evans, D. W., et al. 2018, A&A,
+616, A3, doi: 10.1051/0004-6361/201832712
+
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16, doi: 10.1088/2041-8205/743/1/L16
+
+Rodrı́guez Martı́nez, R., Gaudi, B. S., Rodriguez, J. E.,
+et al. 2020, AJ, 160, 111, doi: 10.3847/1538-3881/ab9f2d
+
+Ochsenbein, F., Bauer, P., & Marcout, J. 2000, A&AS, 143,
+23, doi: 10.1051/aas:2000169
+
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+
+Onken, C. A., Wolf, C., Bessell, M. S., et al. 2024, arXiv
+e-prints, arXiv:2402.02015,
+doi: 10.48550/arXiv.2402.02015
+
+Rothman, L. S., Gordon, I. E., Babikov, Y., et al. 2013,
+JQSRT, 130, 4, doi: 10.1016/j.jqsrt.2013.07.002
+
+Pacetti, E., Turrini, D., Schisano, E., et al. 2022, ApJ, 937,
+36, doi: 10.3847/1538-4357/ac8b11
+Pagano, I., Scandariato, G., Singh, V., et al. 2024, A&A,
+682, A102, doi: 10.1051/0004-6361/202346705
+
+Rowell, N., Davidson, M., Lindegren, L., et al. 2021, A&A,
+649, A11, doi: 10.1051/0004-6361/202039448
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Salpeter, E. E. 1955, ApJ, 121, 161, doi: 10.1086/145971
+
+Parmentier, V., Showman, A. P., & Lian, Y. 2013, A&A,
+558, A91, doi: 10.1051/0004-6361/201321132
+
+Schneider, A. D., & Bitsch, B. 2021, A&A, 654, A72,
+doi: 10.1051/0004-6361/202141096
+
+Parmentier, V., Line, M. R., Bean, J. L., et al. 2018, A&A,
+617, A110, doi: 10.1051/0004-6361/201833059
+
+Shetrone, M., Bizyaev, D., Lawler, J. E., et al. 2015, ApJS,
+221, 24, doi: 10.1088/0067-0049/221/2/24
+
+34
+Sing, D. K., Lavvas, P., Ballester, G. E., et al. 2019, AJ,
+158, 91, doi: 10.3847/1538-3881/ab2986
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831, doi: 10.1038/s41586-024-07395-z
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006a,
+AJ, 131, 1163, doi: 10.1086/498708
+—. 2006b, AJ, 131, 1163, doi: 10.1086/498708
+Smith, P. C. B., Sanchez, J. A., Line, M. R., et al. 2024,
+AJ, 168, 293, doi: 10.3847/1538-3881/ad8574
+Smith, V. V., Cunha, K., Shetrone, M. D., et al. 2013, ApJ,
+765, 16, doi: 10.1088/0004-637X/765/1/16
+Smith, V. V., Bizyaev, D., Cunha, K., et al. 2021, AJ, 161,
+254, doi: 10.3847/1538-3881/abefdc
+Sousa-Silva, C., Al-Refaie, A. F., Tennyson, J., &
+Yurchenko, S. N. 2015, MNRAS, 446, 2337,
+doi: 10.1093/mnras/stu2246
+Stevenson, K. B., Bean, J. L., Fabrycky, D., & Kreidberg,
+L. 2014, ApJ, 796, 32, doi: 10.1088/0004-637X/796/1/32
+Tashkun, S. A., & Perevalov, V. I. 2011, JQSRT, 112, 1403,
+doi: 10.1016/j.jqsrt.2011.03.005
+Taylor, M. B. 2005, in Astronomical Society of the Pacific
+Conference Series, Vol. 347, Astronomical Data Analysis
+Software and Systems XIV, ed. P. Shopbell, M. Britton,
+& R. Ebert, 29
+Ter Braak, C. J. F. 2006, Statistics and Computing,
+Volume 16, Issue 3, pp 239-249, 2006, 16,
+doi: 10.1007/s11222-006-8769-1
+ter Braak, C. J. F., & Vrugt, J. A. 2008, Statistics and
+Computing, 18, 435, doi: 10.1007/s11222-008-9104-9
+Torra, F., Castañeda, J., Fabricius, C., et al. 2021, A&A,
+649, A10, doi: 10.1051/0004-6361/202039637
+Tremblin, P., Chabrier, G., Mayne, N. J., et al. 2017, ApJ,
+841, 30, doi: 10.3847/1538-4357/aa6e57
+Trotta, R. 2008, Contemporary Physics, 49, 71,
+doi: 10.1080/00107510802066753
+
+Turrini, D., Schisano, E., Fonte, S., et al. 2021, ApJ, 909,
+40, doi: 10.3847/1538-4357/abd6e5
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+Vergely, J. L., Lallement, R., & Cox, N. L. J. 2022, A&A,
+664, A174, doi: 10.1051/0004-6361/202243319
+Visscher, C., Lodders, K., & Fegley, Bruce, J. 2010, ApJ,
+716, 1060, doi: 10.1088/0004-637X/716/2/1060
+Wende, S., Reiners, A., Seifahrt, A., & Bernath, P. F. 2010,
+A&A, 523, A58, doi: 10.1051/0004-6361/201015220
+Wenger, M., Ochsenbein, F., Egret, D., et al. 2000, A&AS,
+143, 9, doi: 10.1051/aas:2000332
+Wilson, J. C., Hearty, F. R., Skrutskie, M. F., et al. 2019,
+PASP, 131, 055001, doi: 10.1088/1538-3873/ab0075
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al.
+2010, AJ, 140, 1868, doi: 10.1088/0004-6256/140/6/1868
+Wu, Y., & Lithwick, Y. 2011, ApJ, 735, 109,
+doi: 10.1088/0004-637X/735/2/109
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011,
+MNRAS, 413, 1828,
+doi: 10.1111/j.1365-2966.2011.18261.x
+Yurchenko, S. N., Bond, W., Gorman, M. N., et al. 2018,
+MNRAS, 478, 270, doi: 10.1093/mnras/sty939
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., & Tennyson, J. 2014, MNRAS, 440, 1649,
+doi: 10.1093/mnras/stu326
+Yurchenko, S. N., Tennyson, J., Syme, A.-M., et al. 2022a,
+MNRAS, 510, 903, doi: 10.1093/mnras/stab3267
+—. 2022b, MNRAS, 510, 903, doi: 10.1093/mnras/stab3267
+Zasowski, G., Johnson, J. A., Frinchaboy, P. M., et al.
+2013, AJ, 146, 81, doi: 10.1088/0004-6256/146/4/81
+Zasowski, G., Cohen, R. E., Chojnowski, S. D., et al. 2017,
+AJ, 154, 198, doi: 10.3847/1538-3881/aa8df9
+
+

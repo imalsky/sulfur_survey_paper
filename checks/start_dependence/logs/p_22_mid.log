@@ -1,0 +1,20 @@
+vulcan-forward 8065f52 dirty: M src/vulcan_forward/_elemental.py; M src/vulcan_forward/constants.py; M tests/test_converged_y_batch.py
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+build 17s nz 100 count_max 20000
+A runner is traced under an outer jit or vmap, so it cannot raise DtMinFrozenError. Unless the caller already does, call vulcan3.raise_if_frozen on termination_reason right after that call.
+wall 1029s accept 20000 t 3.531e+12 dt 1.77e+08 longdy 9.35e-05 longdydt 1.06e-15 slope_min 1e-08 cert True branch 1 reason 1 start max rel dev (y>1) 2.05e-02
+elem warm [ 2.90000e-06  4.40000e-06  4.20000e-06 -1.84808e-02  7.00000e-06] start [ 0.  0.  0. -0.  0.] final [4.980e-05 1.916e-04 2.168e-04 2.135e-04 2.173e-04]
+  NH3  deep log10(final/start) max|.| 0.001 mean -0.001
+  HCN  deep log10(final/start) max|.| 0.003 mean -0.003
+  CH4  deep log10(final/start) max|.| 0.000 mean +0.000
+  N2   deep log10(final/start) max|.| 0.009 mean +0.009
+  H2O  deep log10(final/start) max|.| 0.000 mean +0.000
+  CO   deep log10(final/start) max|.| 0.000 mean -0.000
+  CO2  deep log10(final/start) max|.| 0.000 mean -0.000
+  H2S  deep log10(final/start) max|.| 0.000 mean +0.000
+  SO2  deep log10(final/start) max|.| 0.000 mean +0.000

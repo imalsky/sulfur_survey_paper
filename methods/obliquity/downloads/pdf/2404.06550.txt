@@ -1,0 +1,861 @@
+                                              MNRAS 000, 1–11 (2024)                                                 Preprint 11 April 2024               Compiled using MNRAS LATEX style file v3.0
+
+
+
+
+                                              Atmospheric characterisation and tighter constraints on the orbital
+                                              misalignment of WASP-94 A b with HARPS
+                                              E. Ahrer1,2,3,4★ , J. V. Seidel5 †, L. Doyle1,2 , S. Gandhi1,2,6 , B. Prinoth5,7 , H. M. Cegla1,2 ‡,
+                                              C. H. McDonald8,1,2 , N. Astudillo-Defru9 , E. Ayache10 , R. Nealon1,2 , Dimitri Veras1,2,11 ,
+                                              P. J. Wheatley1,2 , D. Ehrenreich12
+                                              1 Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, CV4 7AL Coventry, UK
+                                              2 Department of Physics, University of Warwick, Gibbet Hill Road, CV4 7AL Coventry, UK
+                                              3 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+arXiv:2404.06550v1 [astro-ph.EP] 9 Apr 2024
+
+
+
+
+                                              4 Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+                                              5 European Southern Observatory, Alonso de Córdova 3107, Vitacura, Región Metropolitana, Chile
+                                              6 Leiden Observatory, Leiden University, Postbus 9513, 2300 RA Leiden, The Netherlands
+                                              7 Lund Observatory, Division of Astrophysics, Department of Physics, Lund University, Box 43, 221 00 Lund, Sweden
+                                              8 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge, CB3 0HA, UK
+                                              9 Departamento de Matemática y Física Aplicadas, Universidad Católica de la Santísima Concepción, Alonso de Rivera 2850, Concepción, Chile
+                                              10 The Oskar Klein Centre, Department of Astronomy, Stockholm University, AlbaNova, SE-106 91 Stockholm, Sweden
+                                              11 Centre for Space Domain Awareness, University of Warwick, Gibbet Hill Road, CV4 7AL Coventry, UK
+                                              12 Observatoire astronomique de l’Université de Genève, Chemin Pegasi 51b, 1290 Versoix, Switzerland
+
+
+
+
+                                              Accepted XXX. Received YYY; in original form ZZZ
+
+
+
+                                              ABSTRACT
+                                              We present high spectral resolution observations of the hot Jupiter WASP-94 A b using the HARPS instrument on ESO’s
+                                              3.6m telescope in La Silla, Chile. We probed for Na absorption in its atmosphere as well as constrained the previously
+                                              reported misaligned retrograde orbit using the Rossiter-McLaughlin effect. Additionally, we undertook a combined atmospheric
+                                              retrieval analysis with previously published low-resolution data. We confirm the retrograde orbit as well as constrain the orbital
+                                              misalignment with our measurement of a projected spin-orbit obliquity of 𝜆 = 123.0 ± 3.0◦ . We find a tentative detection of Na
+                                              absorption in the atmosphere of WASP-94 A b, independent of the treatment of the Rossiter-McLaughlin effect in our analysis
+                                              (3.6𝜎 and 4.4𝜎). We combine our HARPS high resolution data with low resolution data from the literature and find that while
+                                              the posterior distribution of the Na abundance results in a tighter constraint than using a single data set, the detection significance
+                                              does not improve (3.2𝜎), which we attribute to degeneracies between the low and high resolution data.
+                                              Key words: exoplanets – methods: observational – techniques: spectroscopic – planets and satellites: atmospheres – planets and
+                                              satellites: individual: WASP-94 A b
+
+
+
+                                              1 INTRODUCTION                                                                 Jupiters have dissociated atmospheres, i.e., elements such as Na exist
+                                                                                                                             in their atomic and ionic form (e.g. Seager & Sasselov 2000).
+                                              Hot Jupiters — Jupiter-sized exoplanets orbiting their host stars at
+                                              a close distance — have been at the forefront of exoplanet research               Transmission spectroscopy is the method of determining transit
+                                              as they exhibit relatively large signatures when observing both tran-          depth versus wavelength and is used to study the atmospheres of ex-
+                                              sit events and obtaining radial velocity measurements due to their             oplanets, identifying molecules and atomic species as well as clouds
+                                              closeness to the host star and large size and mass (e.g. Mayor &               and hazes that absorb the transmitted light in the observed wavelength
+                                              Queloz 1995; Charbonneau et al. 2000). In addition, they can also              ranges. It has been successfully applied in low spectral resolution as
+                                              show extended atmospheres that result in large atmospheric signa-              well as high spectral resolution regimes. While low resolution spec-
+                                              tures that can be detected e.g. using transmission spectroscopy (e.g.          troscopy allows for studying broadband features e.g. scattering slopes
+                                              Charbonneau et al. 2002; Snellen et al. 2008, 2010; Pont et al. 2013;          and clouds (e.g. Lecavelier Des Etangs et al. 2008; Kreidberg et al.
+                                              Sing et al. 2016). Due to their large temperatures hot and ultra-hot           2014; Sing et al. 2015; Kirk et al. 2017; Espinoza et al. 2019; Spyratos
+                                                                                                                             et al. 2021; Ahrer et al. 2023a) as well as atomic and molecular sig-
+                                                                                                                             natures such as Na (e.g. Charbonneau et al. 2002; Redfield et al.
+                                                                                                                             2008; Nikolov et al. 2018; Alderson et al. 2020), water vapour (e.g.
+                                              ★ E-mail: ahrer@mpia.de                                                        Huitson et al. 2013; Wakeford & Sing 2015; Kreidberg et al. 2018;
+                                              † ESO Fellow, E-mail: jseidel@eso.org                                          Carone et al. 2021; Ahrer et al. 2023c; Feinstein et al. 2023), car-
+                                              ‡ UKRI Future Leaders Fellow                                                   bon dioxide (e.g. The JWST Transiting Exoplanet Community Early
+
+                                              © 2024 The Authors
+2      E. Ahrer et al.
+Release Science Team et al. 2023; Taylor et al. 2023) and sulphur             Table 1. Stellar and planetary parameters for the WASP-94 A planetary sys-
+dioxide bands (Alderson et al. 2023; Rustamkulov et al. 2023; Dyrek           tem. References are as follows [1] Neveu-Vanmalle et al. (2014), [2] Teske
+et al. 2023), high resolution spectroscopy is used to identify species        et al. (2016), [3] Bonomo et al. (2017), [4] Gaia Collaboration et al. (GAIA
+by resolving their individual lines e.g. Fe/Fe+ (e.g. Hoeĳmakers et al.       DR3, 2023), [5] Andrae et al. (GAIA DR3 GSP-Phot, 2023) and [6] Garhart
+2018, 2019; Ehrenreich et al. 2020; Gandhi et al. 2022), Na doublet           et al. (2020).
+(e.g. Casasayas-Barris et al. 2018; Seidel et al. 2019; Hoeĳmakers
+et al. 2020; Prinoth et al. 2022), He (e.g. Salz et al. 2018; Allart et al.                         Stellar parameters of WASP-94 A
+2019; Spake et al. 2018), among many others.                                   Parameter                                     WASP-94 A          Reference
+   Combining low and high resolution transmission spectroscopy
+observations allows us to probe for both individual lines as well as           Brightness, 𝑉mag                                 10.1                [1]
+continuum in exoplanetary atmospheres (e.g. Brogi et al. 2017; Pino            Spectral type                                     F8                 [1]
+et al. 2018; Khalafinejad et al. 2021). For example, Brogi et al. (2017)       Effective Temperature, 𝑇eff (K)                6194 ± 5              [2]
+                                                                               Age (Gyr)                                     2.55 ± 0.25            [2]
+showed that combining low resolution data from Hubble Wide Field
+                                                                               Surface gravity, log 𝑔 (log10 (cm/s2 ))      4.210 ± 0.011           [2]
+Camera 3 (WFC3) and high resolution observations with CRyogenic
+                                                                               Metallicity [Fe/H]                           0.320 ± 0.004           [2]
+Infra-Red Echelle Spectrograph (CRIRES) can result in much tighter             Mass, 𝑀* (𝑀⊙ )                               1.450 ± 0.090         [3], [1]
+retrieved constraints on atmospheric abundances in an exoplanet at-            Radius, 𝑅* (𝑅 ⊙ )                            1.5784+0.0095
+                                                                                                                                   −0.0110
+                                                                                                                                                   [4,5]
+mosphere, in this case the hot Jupiter HD 209458 b.                            Systemic velocity 𝛾 (km s −1 )                8.36 ± 0.19            [5]
+   In this work, we present high resolution transit observations of
+WASP-94 A b using the HARPS instrument (High Accuracy Radial                                     Planetary parameters of WASP-94 A b
+Velocity Planet Searcher; Mayor et al. 2003) at ESO’s 3.6m-telescope           Parameter                                        Value           Reference
+at La Silla, Chile. HARPS has been utilised to detect exoplanets (e.g.
+Udry et al. 2007; Bonfils et al. 2013; Delisle et al. 2018; Unger et al.       Period, P (days)                          3.9501907+0.0000044
+                                                                                                                                   −0.0000030
+                                                                                                                                                    [1]
+                                                                               Semi-major axis, a (AU)                      0.0554+0.0012
+                                                                                                                                   −0.0011
+                                                                                                                                                    [3]
+2021) as well as for the characterisation of exoplanet atmospheres                                                                +0.034
+                                                                               Mass, 𝑀p (𝑀Jup )                              0.456 −0.036           [3]
+(e.g. Wyttenbach et al. 2017; Seidel et al. 2019; Mounzer et al. 2022;
+                                                                               Radius, 𝑅p (𝑅Jup )                             1.72+0.06
+                                                                                                                                  −0.05
+                                                                                                                                                    [1]
+Steiner et al. 2023).
+                                                                               Inclination, i (◦ )                            88.7 ± 0.7            [1]
+   WASP-94 A b is a hot Jupiter with a mass of half of Jupiter’s               Surface gravity, log g (log10 (cm/s2 ))       2.590+0.044            [3]
+                                                                                                                                   −0.042
+and a radius of 1.72 RJup (see Table 1). We further introduce the              Equilibrium temperature, 𝑇eq (K)               1508 ± 75             [6]
+WASP-94 system in Section 2, followed by a summary of the HARPS
+observations in Section 3. We show the Rossiter-McLaughlin effect
+analysis in Section 4 which includes the updated constraint on the            strument (Baranne et al. 1996), Neveu-Vanmalle et al. (2014) found
+orbital alignment. Our analysis of WASP-94 A b’s atmosphere in                that the orbit of WASP-94 A b is misaligned and likely retrograde
+the form of a transmission spectrum and atmospheric retrieval is              with a spin-orbit obliquity of 𝜆 = 151◦ ± 20◦ .
+presented in Section 5 and 6. We conclude the paper in Section 7.                WASP-94 A b’s atmosphere has been previously studied with the
+                                                                              EFOSC2 spectrograph on the New Technology Telescope (NTT).
+                                                                              Ahrer et al. (2022) presented a low resolution transmission spectrum
+2 WASP-94 SYSTEM                                                              from 4020 – 7140 Å, showing evidence for a scattering slope as well
+                                                                              as a Na absorption feature.
+The WASP-94 system consists of two F-type stars, WASP-94 A (F8)
+and WASP-94 B (F9) with V magnitudes of 10.1 and 10.5, respec-
+tively. Their angular distance is 15.03 ± 0.01 arcseconds and their
+orbital separation is estimated to be at 2700 AU (Neveu-Vanmalle              3 OBSERVATIONS
+et al. 2014). Using GAIA DR2 the distance of the system was de-               Observations of WASP-94 A took place as part of the HEARTS sur-
+termined to be 212.46 ± 2.50 pc (GAIA DR2, Bailer-Jones et al.                vey (ESO programme 097.C-1025(B); PI: Ehrenreich). We collected
+2018).                                                                        data of one transit of WASP-94 A b on the night of 15 July 2016 using
+   Neveu-Vanmalle et al. (2014) discovered that both stars host a             the HARPS spectrograph (Mayor et al. 2003). The weather condi-
+planetary satellite: WASP-94 A b is transiting and seen in RV mea-            tions were adequate, slightly affected by thin clouds. The humidity
+surements while WASP-94 B b does not transit and has been de-                 ranged from 30 % at the beginning of the night up to 70% around
+tected by RV measurements only. WASP-94 A b is a hot Jupiter,                 midnight and down to 40 % at the end of the night. The seeing was
+with a radius of 1.72+0.06    R
+                        −0.05 Jup
+                                     (Neveu-Vanmalle et al. 2014), a          not recorded.
+                 +0.034
+mass of 0.456 −0.036 MJup (Bonomo et al. 2017) and an equilib-                   Overall 55 exposures were taken: 5 before the transit, 26 during the
+rium temperature of 1508 ± 75 K (Garhart et al. 2020), orbiting its           transit and 24 after the transit. The airmass values ranged from 2.44
+host star in a 3.9501907+0.0000044
+                         −0.0000030
+                                     day period (Neveu-Vanmalle et al.        at the beginning of the night, down to 1.004 during the maximum
+2014). WASP-94 B b is a Jupiter-sized planet with an orbital period           altitude and up to 1.75 at the end of the night. The signal-to-noise
+of 2.00839 ± 0.00024 days (Neveu-Vanmalle et al. 2014). All rele-             (SNR) at the wavelength range of the Na doublet varied throughout
+vant stellar and planetary parameters of the WASP-94 A system are             the night from 26 up to 62, with a median value of 48. The exposure
+summarised in Table 1. Note that for our modelling of the planetary           times for all frames were 600s, except for the first one which was
+transit and Rossiter-McLaughlin correction we did not use the planet          exposed for 700s.
+radius and stellar radius separately as displayed in Table 1, instead            The HARPS Data Reduction Pipeline (DRS v3.8) extracts the
+we used the ratio of planet to star radius 𝑅p /𝑅∗ = 0.10859 in the Na         spectra order by order from the 2D images from the Echelle spec-
+wavelength range from Ahrer et al. (2022).                                    trograph and are stored as e2ds.fits files. The region of the Na
+   By measuring the Rossiter-McLaughlin (RM) effect (Rossiter                 doublet lies in the order number 56, covering a wavelength range of
+1924; McLaughlin 1924) using observations with the CORALIE in-                5850.24 to 5916.17 Å.
+
+MNRAS 000, 1–11 (2024)
+                                                                            HARPS observations of the WASP-94 A system                                             3
+4 ROSSITER-MCLAUGHLIN ANALYSIS
+                                                                                                               Residual CCFs (Out-of transit - In-transit)
+                                                                                            0.0150
+When a planet transits a host star, a portion of the starlight is blocked
+from the line-of-sight and a distortion of the velocities is observed,                      0.0125
+known as the Rossiter-McLaughlin (RM) effect (see Rossiter (1924);
+                                                                                            0.0100
+McLaughlin (1924) for original studies and Queloz et al. (2000) for
+
+
+
+
+                                                                            Residual Flux
+the first exoplanet case). The shape of the RM curve contains infor-                        0.0075
+mation about the planet-to-stellar radius ratio, the rotational velocity
+of the star, the impact parameter and the projected obliquity, 𝜆, which                     0.0050
+is the sky-projected angle between the stellar spin axis and planetary                      0.0025
+orbital plane. Neveu-Vanmalle et al. (2014) observed WASP-94 A b
+using the CORALIE spectrograph (Baranne et al. 1996) obtaining 24                           0.0000
+measurements in transit and an additional 24 out-of-transit spectra                         0.0025
+over the full orbit. Through these observations, they found WASP-
+                                                                                                        15      10       5      0      5      10      15
+94 A b is misaligned and likely retrograde with a projected obliquity                                                       Local Flux
+of 𝜆 = 151 ± 20◦ . In this study, we conduct our own analysis of the                                 0.0025 0.0000 0.0025 0.0050 0.0075 0.0100 0.0125 0.0150
+RM effect using the CORALIE measurements from Neveu-Vanmalle
+                                                                                              0.02
+et al. (2014) in combination with our HARPS observations to further
+                                                                                              0.00
+
+
+
+
+                                                                                    Phase
+constrain the spin-orbit obliquity 𝜆.
+    We utilised the Reloaded-RM technique (RRM: Cegla et al. 2016)                            0.02
+which isolates the blocked starlight behind the planet to spatially                           0.04
+resolve the stellar spectrum and can be used to derive 𝜆. Firstly, the                                 15      10        5          0        5           10   15
+                                                                                                                             Velocity (km/s)
+CORALIE and HARPS disk-integrated cross-correlation functions
+(CCFs) are shifted and re-binned in velocity space to correct for the          Figure 1. Top panel: The local CCFs (out-of-transit – in-transit) in the stellar
+Keplerian motions of the star induced by WASP-94 A b (using the                rest frame of the star behind WASP-94 A b. The light grey are the out-of-
+orbital properties in Table 1). Next, for each observation a master-out        transit observations and the purple (CORALIE) and orange (HARPS) lines
+disk-integrated CCF was created through a summation of all out-of-             are the in-transit observations. The changing gradient of the orange/purple
+                                                                               lines represents the changing centroid position where the darker orange/purple
+transit disk-integrated CCFs followed by normalising the continuum
+                                                                               is more redshifted. Dashed orange/purple lines are observations that have a
+to unity. Each master-out disk-integrated CCF was then fitted by a
+                                                                               stellar disk position ⟨ 𝜇⟩ < 0.30 and are not used in the analysis. Bottom
+Gaussian profile to determine the systemic velocity, 𝛾, where this             panel: A top view of all data from both CORALIE and HARPS showing a
+was subtracted from all disk-integrated CCFs to shift them to the              map of the local CCFs colour-coded by the local flux. A dotted line at phase
+stellar rest frame. Each disk-integrated CCF was normalised using              zero and 0 km s −1 in both plots is included to guide the eye.
+the continuum and then scaled using a transit light curve model with
+quadratic limb darkening from the fitted transit parameters in Table 1.
+This allows the local CCFs to be obtained by directly subtracting in-         Carlo (MCMC) method implemented using the Python package
+transit disk-integrated CCFs from the master-out disk-integrated CCF          emcee (Foreman-Mackey et al. 2013). A total of 200 walkers with
+for each night, see Figure 1.                                                 5000 steps and an additional burn-in phase of 5000 steps were
+    To determine the stellar velocity behind the occulted planet we           used. For the solid body (SB) scenario, uniform priors were set
+fit Gaussian profiles to each of the local CCFs which included the            on the RRM model parameters 𝑣 eq sin 𝑖 ∗ ∼ U (0, 100) km s −1 and
+parameters offset (i.e. continuum), amplitude, centroid, and FWHM.            𝜆 ∼ U (−180◦ , 180◦ ). When including DR, uniform parameters were
+Flux errors were determined as the standard deviation of the con-             included for 𝛼 ∼ U (−1.0, 1.0), 𝑖 ∗ ∼ U (0◦ , 180◦ ), 𝑣 eq ∼ U (0, 100)
+tinuum and were assigned to each local CCF and included in the                km s −1 and 𝜆 ∼ U (−180◦ , 180◦ ). Finally, we initiate the walkers in
+Gaussian fit. The resulting local RVs of the planet occulted starlight        a Gaussian ball around the maximum likelihood result. The results
+can be seen in Figure 2 as a function of phase and stellar disk po-           are summarised in Table 2 along with the Bayesian Information Cri-
+sition behind the planet in units of brightness weighted ⟨𝜇⟩ (where           terion (BIC) for each of the models where a lower value represents
+𝜇 = cos 𝜃). We removed CCFs with limb angles ⟨𝜇⟩ < 0.30 from our              a better fit. Note that for all models using SB stellar rotation models
+analysis, resulting in two CCFs being removed from the CORALIE                𝑖∗ and 𝛼 are fixed under the assumption of rigid body rotation and
+observations. Close to the limb local CCF profiles can be very noisy          the 𝑣 eq column corresponds to 𝑣 eq sin 𝑖 ∗ . For these models, we are
+(see Cegla et al. 2016), in this case the depth of the local CCF was          unable to determine the 3D obliquity, 𝜓.
+not significant enough to enable a Gaussian fit, see Figure 1 where              As WASP-94 A is an F8 type star with an effective temperature of
+they are shown as dashed lines.                                               𝑇eff = 6194 K, we would expect to observe the net convective velocity
+    The local RVs in Figure 2 were fitted modelling the local, pro-           shift caused by granules to change as a function of limb angle (i.e.
+jected stellar velocities behind the planet described in Cegla et al.         from the centre to the limb of the star) due to line-of-sight changes.
+(2016), henceforth referred to as the RRM model. The model de-                To account for this, we fit the local RVs for CLV and SB rotation
+pends on the position of the transiting planet centre with respect to         at the same time adding a linear, quadratic or cubic polynomial to
+the stellar disk, projected obliquity (𝜆), stellar inclination (𝑖∗ ), the     the SB model fit as a function of limb angle. However, according
+equatorial rotational velocity (𝑣 eq ), the differential rotational shear     to the BIC of the models none of these are significant enough to be
+(𝛼), quadratic stellar limb darkening (u1 and u2 ), and centre-to-            considered a detection of CLV. It is highly likely the signal-to-noise
+limb convective variations (CLVs) of the star (𝑣 conv ). For WASP-            of the exposures in both the HARPS and CORALIE data is not high
+94 A, we fitted for different scenarios depending on whether or               enough to allow for a clear detection (see Doyle et al. 2022, for an
+not we account for differential rotation (DR) and CLVs. We sam-               example with ESPRESSO of a similar spectral type). Finally, we fit
+ple the RRM model parameters using a Markov Chain Monte                       a differential rotation scenario to the local RVs where the result can
+
+                                                                                                                                             MNRAS 000, 1–11 (2024)
+4                 E. Ahrer et al.
+
+                                                                                                               16th Jul 2016 (HARPS)
+                        4                                                                                      19th Jul 2014 (CORALIE)
+                                                                                                               Solid Body (SB)                           0.9
+                                                                                                               Differential Rotation (DR)
+                        2                                                                                      SB + CLV linear                           0.8
+    Local RV (kms 1)
+
+
+                                                                                                               SB + CLV quadratic
+                                                                                                               SB + CLV cubic
+                                                                                                                                                         0.7
+                        0
+                                                                                                                                                         0.6
+                        2                                                                                                                                0.5
+                                                                                                                                                         0.4
+                        4
+                             0.02                         0.01                   0.00                  0.01                        0.02
+    Residuals (kms 1)
+
+
+
+
+                        0
+
+                        2    SB            SB + CLV linear              SB + CLV quadratic            SB + CLV cubic               DR
+                            0.02                          0.01                0.00                     0.01                        0.02
+                                                                             Phase
+Figure 2. Top panel: The local RVs determined from the local CCFs of the regions occulted by the planet as a function of phase. The data points are colour coded
+by the stellar disk position behind the planet in units of brightness weighted ⟨ 𝜇⟩ (where 𝜇 = cos 𝜃). The best-fit model for solid body rotation (SB: red line)
+is shown, along with the SB plus centre-to-limb linear (blue), SB plus centre-to-limb quadratic (green), SB plus centre-to-limb cubic (orange) and differential
+rotation (DR: black) models. Bottom panel: The residuals (local RVs - model) for all models with colours corresponding to the top panel model lines, with a
+horizontal line at 0 to guide the eye.
+
+
+Table 2. MCMC results for WASP-94 A and the derived 3D spin-orbit obliquity using solid-body (SB) stellar rotation model with centre-to-limb convective
+variations (CLVs) or differential rotation (DR) model. CLV1, CLV2 and CLV3 correspond to centre-to-limb linear, quadratic and cubic, respectively. The BIC
+of each model was calculated using 𝜒 2 and the respective degrees of freedom.
+
+            Model           No. of Model       𝑣eq                𝑖∗         𝛼                𝜆           𝑐1              𝑐2            𝑐3        BIC     𝜒2     𝜓
+                             Parameters      (km s −1 )          (◦ )                        (◦ )                                                               (◦ )
+
+            SB                    2        5.45 ± 0.45        90.0          0.0         123.0 ± 3.0        –               –            –         71.1   63.8    –
+            SB + CLV1             3        5.94 ± 0.60        90.0          0.0         120.2 ± 3.3   −0.28 ± 0.25         –            –         73.2   62.4    –
+            SB + CLV2             4        5.95 ± 0.65        90.0          0.0         120.6 ± 3.5   −0.48 ± 2.0      0.1 ± 1.3        –         79.4   65.0    –
+            SB + CLV3             5        7.07 ± 0.80        90.0          0.0         114.8 ± 3.2    −26.3 ± 12       38 ± 17     −17.8 ± 8.0   75.5   57.4    –
+            DR                    4                +2
+                                            5.82 ± −1             +29
+                                                            101.0 −53   −0.07 ± 0.25    126.2 ± 5.0        –               –            –         118    103     –
+
+
+
+be seen in Table 2. In this case, we find a bimodal distribution to                       = 4.2 ± 0.5 km s −1 , which agrees within 2𝜎) and refined projected
+be present in 𝑖 ∗ which indicates a degeneracy, likely caused by the                      obliquity of 𝜆 = 123 ± 3◦ . The projected obliquity lies within 1.5𝜎
+spectroscopic transits from HARPS and CORALIE not being precise                           and the 𝑣 eq sin 𝑖∗ lies within 2.5𝜎 of the values determined by Neveu-
+enough to separate between the star pointing away or towards us. We                       Vanmalle et al. (2014).
+also ran the MCMC fitting for DR fixing 𝑖 ∗ < 90 degrees (away) and
+𝑖∗ > 90 degrees (towards) to get an estimate on 𝑖∗ and 𝛼. Overall, we
+found these models had a higher BIC than the SB models and 𝛼 was                          5 TRANSMISSION SPECTRUM
+consistent with zero. Note that we ran additional DR models which
+include CLV variations and are not listed in Table 2 as they showed                       We follow Seidel et al. (2019) to calculate the transmission spectrum
+equivalent behaviour to the DR-only model.                                                in the order of the Na doublet. We separate the planetary signal from
+                                                                                          the stellar signal by using the out-of-transit data to create a master
+   In summary, we find the solid body, SB, rotation model is the best                     spectrum of the star. The in-transit spectra are shifted by the various
+fit to the local RVs with a 𝑣 eq sin 𝑖∗ = 5.45 ± 0.45 km s −1 (from                       Doppler shifts moving from the observer’s rest frame to the planetary
+spectral line broadening in Neveu-Vanmalle et al. (2014) 𝑣 eq sin 𝑖 ∗                     rest frame, in which the results are provided.
+
+MNRAS 000, 1–11 (2024)
+                                                                           HARPS observations of the WASP-94 A system                                                                     5
+5.1 Telluric correction
+
+                                                                                                                                                  4
+The main impact on transmission spectroscopy from the ground is the
+
+
+
+
+                                                                                                                                                      Rot. velocity vrot = vsini [km/s]
+absorption of light by Earth’s atmosphere which creates additional
+absorption lines in our spectra. Depending on the relative velocity
+between the observer and the planet, these lines can overlap with
+the stellar Na doublet and distort the amplitude and shape of the                                                                                 2
+lines. The established tool to correct for this effect in the optical is
+molecfit (Smette et al. 2015; Kausch et al. 2015), an ESO tool for
+correcting telluric absorption lines in ground-based high-resolution                                                                              0
+data (version 1.15.0). We applied the same parameters as used in
+Allart et al. (2017). For recent applications of molecfit to the range
+of the Na doublet for HARPS data see Hoeĳmakers et al. (2020);                                                                                        2
+Seidel et al. (2020); Mounzer et al. (2022); Steiner et al. (2023).
+For a more comprehensive overview of different methods to correct
+tellurics see Langeveld et al. (2021), with the caveat that they em-
+ploy an outdated version of molecfit for their assessment. A visual
+                                                                                                                                                      4
+inspection of the corrected vs. uncorrected spectra showed no over-
+or under-correction of the telluric lines around the Na doublet. All
+telluric lines were reduced to the noise level.
+A second source of telluric contamination is the emission of telluric      Figure 3. Illustration of the transit of WASP-94 A b, showing the position of
+Na. The Na layer in Earth’s mesosphere can get excited by meteor           the planet at every 4th exposure starting at the bottom right. As it is retrograde
+showers, introducing Na emission features in the Na D doublet. Both        it blocks the red-shifted region from the star during the first half of the transit
+the thickness of the layer and the occurrence of meteor showers de-        and the blue-shifted area during the second half.
+pend on season and location and thus contamination is not easily
+predicted. To check for these emission features, fibre B of HARPS
+is set to the sky and measures the background. We did not find any
+contamination on fibre B for the presented dataset.                        to WASP-94 A b at each point during the transit. For the local stellar
+                                                                           spectra, we used the local RVs computed from RM effect analysis as
+                                                                           described in Section 4 to create shifted stellar spectra (from the out-
+5.2 Stellar correction                                                     of-transit data) that represent the local stellar spectra at each point
+After the telluric correction was performed, each spectrum was             during the transit.
+shifted into the stellar rest frame by using the systemic velocity,
+the barycentric Earth radial velocity (BERV) and the stellar velocity.
+This was done so that the stellar proportion of each spectrum can be
+identified as it is constant in the stellar rest frame and eliminated,     5.2.2 Modelled correction
+leaving solely the planet’s spectral contribution.
+                                                                           As an alternative and to ensure the accuracy of our RM and CLVs
+   We masked any flux measurements of < 200 electrons per pixel
+                                                                           correction, we modelled the effect using the open-source StarRo-
+as data at this level is dominated by read-out noise instead of photon
+                                                                           tator python package1 . Using input star and planetary parame-
+noise. These data thus introduce spurious contamination from the
+                                                                           ters StarRotator generates the stellar spectrum during the transit.
+instrument and can potentially mask a planetary signal. A total of 44
+                                                                           The stellar spectrum was calculated using the Vienna Atomic Line
+pixels were masked, which is an average of 0.8 per exposure.
+                                                                           Database (VALD; Piskunov et al. 1995; Ryabchikova et al. 2015) in
+   While the stellar spectrum does not vary in principle, centre-to-
+                                                                           combination with the python installation of Spectroscopy Made
+limb variations and the RM effect change our stellar spectra and
+                                                                           Easy (SME; Valenti & Piskunov 1996; Piskunov & Valenti 2017;
+affect the transmission spectrum. This is likely to be undetectable
+                                                                           Wehrhahn et al. 2023), which are commonly used for propagating
+for slow-rotating stars, but might cause masking of features for stars
+                                                                           RM and CLVs effects for high-resolution transmission spectroscopy
+with rotation (Wyttenbach et al. 2020). However, different correction
+                                                                           (e.g. Casasayas-Barris et al. 2019; Yang et al. 2023)
+methods are currently in use (e.g. Wyttenbach et al. 2020; Casasayas-
+                                                                              The star input parameters were based on the preferred solid-body
+Barris et al. 2021) and we, therefore, test two methods for correcting
+                                                                           model following our RM analysis (see Table 2) and the planet parame-
+for these two effects. Note that WASP-94 A is also an F-type star
+                                                                           ters followed Table 1 except for the transit depth and limb-darkening
+where limb variations are not as pronounced as earlier type stars
+                                                                           parameters which were taken from the light curve fit of WASP-
+(e.g., see Csizmadia 2018).
+                                                                           94 A b’s transit in the Na doublet in low spectral resolution (Ahrer
+                                                                           et al. 2022). This code then allows us to calculate the RM effect at
+5.2.1 Numerical correction                                                 the spectral resolution of HARPS for the planet phases we observed.
+                                                                           We were able to utilise this to correct our in-transit stellar spectra by
+First, we followed the stellar correction as described by Wyttenbach       dividing out the modelled RM effect in each spectrum.
+et al. (2020) which uses local stellar spectra (the stellar spectrum
+behind the planet during the transit) generated from the out-of-transit
+spectra and the transit depth of the planet to calculate the RM effect
+and limb-darkening variations for the observed transmission annulus.
+   For the transit depth and limb-darkening we utilised the batman         1 Github: https://github.com/Hoeijmakers/StarRotator, accessed:
+Python package (Kreidberg 2015) to compute the flux change due             2023-12-07
+
+                                                                                                                                MNRAS 000, 1–11 (2024)
+   6                      E. Ahrer et al.
+                                                                                        observing conditions, etc. The probability of such a false-positive
+                  1.025
+Normalised Flux
+
+                                                                                        detection can be estimated using a bootstrapping analysis with an
+                  1.000                                                                 Empirical Monte Carlo (EMC) introduced by Redfield et al. (2008).
+                  0.975                                                                    For this purpose, we create two independent data sets from our
+                                                                                        data, where one includes the in-transit data while the other consists
+                           5886   5888   5890     5892      5894   5896   5898   5900
+                                                Wavelength (Å)                          of the out-of-transit data, all in the planetary rest frame. Following
+                                                                                        Redfield et al. (2008), we randomly draw in-transit and out-of-transit
+                  1.025
+Normalised Flux
+
+
+
+
+                                                                                        data sets to create a virtual transmission spectrum. We consider three
+                  1.000                                                                 scenarios: (1) ‘in-in’, where all drawn spectra are taken from the real
+                                                                                        in-transit data and randomly considered either in- or out-of-transit
+                  0.975                                                                 for our virtual transmission spectrum; (2) ‘out-out’, where all spectra
+                           5886   5888   5890     5892      5894   5896   5898   5900   are drawn from the real out-of-transit data and randomly considered
+                                                Wavelength (Å)
+                                                                                        as either in- or out-of-transit for our virtual transmission spectrum;
+                  1.025
+Normalised Flux
+
+
+
+
+                                                                                        (3) ‘in-out’, where the virtual transmission spectrum is created using
+                                                                                        randomly drawn real in-transit and out-of-transit spectra for the vir-
+                  1.000
+                                                                                        tual in- and out-of-transit spectra. In the case where the detection is
+                  0.975                                                                 not spurious and indeed of planetary nature we expect that only the
+                           5886   5888   5890     5892      5894   5896   5898   5900   ‘in-out’ scenario shows a detection.
+                                                Wavelength (Å)                             The results of this bootstrapping assessment are shown in Fig. 5,
+                                                                                        where we conducted this analysis using the in-transit spectra when
+                                                                                        correcting using the numerical correction (Section 5.2.1) and the
+   Figure 4. HARPS transmission spectrum of WASP-94 A b in the planetary
+                                                                                        StarRotator modelled correction (Section 5.2.2). Both of them
+   rest frame, for the wavelength range with the Na doublet. The black points
+   represent the data, while the green line shows the running median over 10            show that ‘in-in’ and ‘out-out’ are centred at zero, while the ‘in-out’
+   points. The two lines from the Na doublet, D2 and D1 , are indicated with the        is non-zero with a fitted peak at ≈ −0.1% and a standard devia-
+   vertical dashed lines at 0.588995 and 0.589592 µm, respectively.                     tion of ≈ 0.03%, thus ruling out a spurious detection of a planetary
+   Top panel: Transmission spectrum without any corrections for the Rossiter-           atmosphere due to systematic effects.
+   McLaughlin (RM) effect or centre-to-limb variations (CLVs).
+   Centre panel: Transmission spectrum using the numerical RM and CLVs
+   correction by Wyttenbach et al. (2020).                                              5.3.3 Na absorption depth
+   Bottom panel: Transmission spectrum applying an RM and CLVs correction
+   based on a generated model using StarRotator. Note that the correction is            We fitted Gaussian profiles to both lines in the Na doublet of the
+   almost non-visible (compared to the top panel), with a maximum effect of             two transmission spectra retrieved with the numerical and modelled
+   0.5% at the beginning and the end of the transit which is just about smaller         stellar correction using a nested sampling algorithm (Polychord
+   than the average uncertainty.                                                        Handley et al. 2015). The resulting fits are shown in Fig. 6. The
+                                                                                        Gaussian fit to both lines is strongly favoured over a straight line with
+                                                                                        a Bayesian evidence difference of 9.5 (≈ 4.0𝜎) and 8.5 (≈ 2.7𝜎) for
+   5.3 Results                                                                          the numerical and modelled approach, respectively.
+   5.3.1 Transmission spectrum                                                             We calculated the relative absorption depth by averaging the flux in
+                                                                                        the Na lines and comparing it to the average flux in chosen reference
+   The transmission spectrum was computed by moving each corrected                      bands in the continuum, following e.g. Charbonneau et al. (2002).
+   in-transit spectrum into the planet’s rest frame, using the planet’s                 We selected a blue (B) and red (R) control wavelength band with a
+   velocity at each point in time. These spectra were then summed and                   width of 12 Å, at 5874 — 5886 Å and 5898 — 5910 Å, respectively.
+   normalised by the mean value. We did not take into account any                       The fluxes at the Na doublet are then summed within an area of
+   frames where the planetary Na line falls onto the same wavelength                    1.5 Å, 3 Å, 6 Å and 12 Å on each side of each line core (following
+   bin as the stellar line to avoid any contamination from residuals of                 e.g. Wyttenbach et al. 2015, 2017; Seidel et al. 2019) and subtracted
+   the stellar correction.                                                              from the average of the fluxes in the B and R wavelength bands. The
+      We computed the transmission spectrum for three cases, shown in                   absorption depths found are displayed in Table 3 with their respective
+   Fig. 4: (1, top panel) without a correction for the RM effect and centre-            detection levels. For the two narrowest Na bands the depths range
+   to-limb variations, (2, middle panel) RM effect and CLVs is corrected                from 0.118% up to 0.209% with detection significances of 2.7𝜎 up
+   for using the numerical method by Wyttenbach et al. (2020), see                      to 4.4𝜎. This is also consistent with the significance found using the
+   Section 5.2.1, and (3, bottom panel) using a StarRotator model to                    Bayesian evidence model differences between fitting a straight line
+   remove effects by the RM and CLVs, see Section 5.2.2.                                and fitting Gaussian functions to the absorption lines discussed at the
+      As a result, in Fig. 4 we see that the Na doublet in the transmission             beginning of this Section.
+   spectrum of WASP-94 A b demonstrates an unusual W-shape using
+   both the numerical and modelled correction for the RM and CLVs.
+   Note that the transmission spectrum using the numerical correction
+   (centre) shows higher uncertainties as we take the uncertainties in                  6 ATMOSPHERIC RETRIEVAL
+   the local stellar spectra into account.                                              We perform atmospheric retrievals with HyDRA-H (Gandhi et al.
+                                                                                        2019, 2022), combining the high spectral resolution observations
+                                                                                        with HARPS using the numerical stellar correction (as it showed the
+   5.3.2 False-positive assessment
+                                                                                        larger Na feature and is based on our real data) with low resolution
+   A wrongly identified — ‘false-positive’ — detection can occur due to                 observations taken with the NTT (Ahrer et al. 2022). Our setup in-
+   systematic noise e.g. from instrumental effects, stellar spots, varying              cludes three free parameters for the volume mixing ratios of H2 O,
+
+   MNRAS 000, 1–11 (2024)
+                                                                                       HARPS observations of the WASP-94 A system                                    7
+
+                                                                      in-out                                                                            in-out
+             800                                                      in-in                  800                                                        in-in
+                                                                      out-out                                                                           out-out
+             600                                                                             600
+Counts
+
+
+
+
+                                                                                       Counts
+             400                                                                             400
+
+
+             200                                                                             200
+
+
+                  00.20   0.15     0.10   0.05   0.00   0.05   0.10     0.15    0.20            00.20   0.15     0.10   0.05    0.00    0.05     0.10     0.15    0.20
+                                 Relative absorption depth %                                                   Relative absorption depth %
+  Figure 5. Distribution of our bootstrapping analysis for the Na doublet for 5,000 random selections for the stellar-corrected spectra using the numerical RM
+  correction (left) and using the StarRotator modelled correction (right). The ‘in-out’ describes the case where an in- and out-of-transit spectrum were used,
+  while the ‘in-in’ and ‘out-out’ describe the cases where only in- and only out-of-transit spectra were utilised, respectively. Therefore the ‘in-out’ distribution is
+  the only one that is expected to be centred at a non-zero value if the signal is indeed of planetary origin which is true in both cases, slightly stronger using the
+  numerical RM correction (left).
+
+
+
+
+                  1.02
+Normalised Flux
+
+
+
+
+                  1.00
+
+                  0.98
+                     5886                 5888             5890                 5892       5894                     5896                 5898                    5900
+                                                                                 Wavelength (Å)
+
+                  1.02
+Normalised Flux
+
+
+
+
+                  1.00
+
+                  0.98
+                     5886                 5888             5890                 5892       5894                     5896                 5898                    5900
+                                                                                 Wavelength (Å)
+
+  Figure 6. WASP-94 A b transmission spectrum binned in black and unbinned in light grey with a Gaussian fit to both Na doublet lines in red. Top panel:
+  Transmission spectrum retrieved with numerical stellar correction method (Section 5.2.1) and its fitted Gaussian function. Bottom panel: Transmission spectrum
+  retrieved with modelled stellar correction (Section 5.2.2) and its Gaussian fit.
+
+
+  Na and K, with their opacities derived using the ExoMol line list for                for partial clouds and hazes in the atmosphere of WASP-94 A b, us-
+  H2 O (Polyansky et al. 2018), and the Kurucz line list for Na and K                  ing the cloud fraction as a free parameter (Line & Parmentier 2016).
+  (Kurucz & Bell 1995). We additionally include 6 parameters that de-                  For the high resolution observations, we also include two additional
+  termine the temperature profile of the atmosphere using the method                   parameters, the deviation from the planet’s known systemic velocity,
+  of Madhusudhan & Seager (2009). We also include a reference pres-                    dVsys , and a term to account for additional broadening introduced by
+  sure at which the planetary radius is set into our retrieval. We allow
+
+                                                                                                                                           MNRAS 000, 1–11 (2024)
+8      E. Ahrer et al.
+
+Table 3. Relative absorption depth and detection level of Na in the atmosphere                                1.26
+                                                                                                                        HARPS+NTT
+of WASP-94 A b (calculated as depth over the standard deviation), observed
+                                                                                                              1.24      NTT only
+
+
+
+
+                                                                                 Transit depth (Rp/Rs)2 (%)
+with HARPS for different wavelength band widths.                                                                        Ahrer et al. 2022
+                                                                                                              1.22
+                           Numerical correction     Modelled correction
+                                                                                                              1.20
+        band                depth (%)         𝜎      depth (%)          𝜎
+
+     2 × 0.75 Å        0.209 ± 0.058        3.7𝜎    0.149 ± 0.055      2.7𝜎
+                                                                                                              1.18
+     2 × 1.5 Å         0.147 ± 0.034        4.4𝜎    0.118 ± 0.033      3.6𝜎                                   1.16
+      2×3Å             0.062 ± 0.023                0.047 ± 0.022
+                                                                                                              1.14
+                                            2.8𝜎                       2.2𝜎
+      2×6Å             0.040 ± 0.018        2.3𝜎    0.028 ± 0.017      1.7𝜎
+
+                                                                                                              1.12
+                                                                                                              1.10
+Table 4. Parameters and uniform prior ranges for our retrieval. We retrieve                                          4000 4500 5000 5500 6000 6500 7000
+the Na, K and H2 O abundances, temperature profile, and partial cloud/haze                                                       Wavelength (Å)
+parameters. Our temperature profile includes 6 free parameters, and our
+cloud/haze parametrisation includes 4 free parameters (see Section 6). The
+quoted values retrieved values here are from using both high resolutions
+                                                                                  Figure 7. Low spectral resolution transmission spectrum of WASP-94 A b
+HARPS and low resolution NTT data.
+                                                                                  using NTT/EFOSC2 (black) as published by Ahrer et al. (2022) with our
+                                                                                  retrieved models using NTT data only (NTT only, turquoise) and combining
+          Parameter                 Prior Range      Retrieval Constraint         it with our HARPS observations (HARPS+NTT, dark blue).
+
+          log(𝑋H2 O )               U (−15, −1)            −8.4+4.1
+                                                               −4.0
+           log(𝑋Na )                U (−15, −1)            −6.6+1.6
+                                                                                  7 DISCUSSION AND CONCLUSIONS
+                                                               −1.0
+           log(𝑋K )                 U (−15, −1)            −6.7+2.0               7.1 Orbital misalignment
+                                                               −4.9
+            𝑇top / K               U (750, 3000)          1900+680
+                                                              −1270               With our analysis of the Rossiter-McLaughlin effect, we have con-
+                    1
+           𝛼1 / K − 2                   U (0, 1)           0.7 ± 0.2              firmed the previously suggested retrograde orbit of WASP-94 A b
+                       1                                                          (Neveu-Vanmalle et al. 2014) and retrieved constraints on the pro-
+           𝛼2 / K − 2                   U (0, 1)            0.6+0.3
+                                                               −0.2               jected spin-orbit obliquity of 𝜆 = 123 ± 3◦ . The orbital misalignment
+         log( 𝑃1 /bar)                  U (−6, 2)         −1.6 ± 1.6              of WASP-94 A b allows us to draw some conclusions about the sys-
+                                                                                  tem’s formation and evolution.
+         log( 𝑃2 /bar)                  U (−6, 2)          −4.1+1.6
+                                                               −1.2
+                                                                                     Its close-in orbit makes it unlikely that WASP-94 A b formed
+         log( 𝑃3 /bar)                  U (−2, 2)           0.6+0.9
+                                                               −1.2               around the stellar companion, WASP-94 B, and was dynamically
+         log( 𝑃ref /bar)                U (−4, 2)          −3.4+0.7
+                                                               −0.9
+                                                                                  exchanged between the two stars (Moeckel & Veras 2012), or that its
+                                                                                  highly inclined orbit could be explained by capture of a free-floating
+          log( 𝛼haze )                  U (−4, 6)           1.7+2.1
+                                                               −3.3               planet in analogy to the retrograde orbit of Neptune’s moon Triton
+               𝛾haze                U (−20, −1)           −12.3+6.3
+                                                               −5.0               (Agnor & Hamilton 2006; Goulinski & Ribak 2018).
+         log( 𝑃cl /bar)                 U (−6, 2)          −3.2+1.4
+                                                               −1.2
+                                                                                     Therefore, WASP-94 A b likely formed in situ around WASP-94 A
+                                                                                  and then migrated to its current orbital configuration. Models in
+                𝜙cl                     U (0, 1)            0.7+0.2
+                                                               −0.3               which planets migrate within the protoplanetary disc achieve lower
+               dVsys                U (−50, 50)            −2.1+6.2
+                                                               −5.4               obliquities than that required here (Lin & Papaloizou 1986; Mill-
+     Rotation rate/ km s −1             U (0, 50)          12.2+11.2              holland & Spalding 2020), suggesting that WASP-94 A b migrated
+                                                               −5.7
+                                                                                  after its protoplanetary disc had dissipated. Similarly, perturbations
+                                                                                  driven by planetary mass companions also struggle to achieve high
+                                                                                  obliquities (Chatterjee et al. 2008; Petrovich & Tremaine 2016).
+the rotation velocity of the planet. Overall, our retrieval has 16 free              The stellar companion WASP-94 B is then likely the origin of the
+parameters, with the prior ranges shown in Table 4.                               perturbation which drove WASP-94 A b towards its current orbit (see
+   We perform three retrievals, one using both data sets as well as one           figure 24 of Albrecht et al. 2022 for a comparison of the obliquity
+for each data set individually. The retrieved parameters using both               distributions produced by various misalignment mechanisms). The
+low and high resolution data are shown next to their priors in Table 4.           well-studied Kozai-Lidov mechanism (Kozai 1962; Lidov 1962) in-
+The low resolution NTT/EFOSC2 data is shown in Fig. 7 along with                  volves a distant companion driving alternating cycles of high eccen-
+the combined and individual retrieved model.                                      tricity and inclination for an inner companion and has been widely
+   While most parameters were consistent across all retrievals, the               invoked to form hot Jupiters (e.g. Holman et al. 1997; Wu & Mur-
+abundance of Na and cloud-top level show tighter constraints when                 ray 2003; Naoz et al. 2011). Kozai-Lidov cycles driven by a stellar
+combining the low and high spectral resolution from NTT and                       companion can force planets onto high obliquity and even retrograde
+HARPS, as seen in Fig. 8. However, when computing the detec-                      orbits (Naoz et al. 2011; Anderson et al. 2016; Li et al. 2014). The
+tion significance for Na by comparing the Bayesian evidence for                   planet’s pericentre can be driven to small enough distances that tidal
+models with and without Na, we did not find a significant improve-                interactions between the planet and star can disrupt the cycle and
+ment when retrieving Na on both low and high resolution data sets                 cause the planet’s orbit to shrink and circularize at its frozen in
+with 2.6𝜎 (NTT only), 3.1𝜎 (HARPS only) and 3.2𝜎 (NTT+HARPS                       orientation (e.g. Rasio & Ford 1996; Fabrycky & Tremaine 2007;
+combined).                                                                        Matsumura et al. 2010), producing a misaligned hot Jupiter.
+
+MNRAS 000, 1–11 (2024)
+                                                                                  HARPS observations of the WASP-94 A system                            9
+                                                                                  Table 1), the Kraft break should be around ∼ 6000 K, placing WASP-
+                                                                                  94 A in the hot, fast rotating regime. Thus, WASP-94 A b is consistent
+                                                                                  with the previously identified pattern of highly oblique planets being
+                                                                                  hosted by hot (𝑇eff > 6000 K) stars.
+                                                                                     The full evolutionary history of the WASP-94 system required to
+                                                                                  produce the observed orbital configuration will be studied further in
+                                                                                  future work with the goal of placing additional constraints on the
+                                                                                  system parameters.
+
+
+                                                                                  7.2 Transmission spectrum
+                                                                                  Using observations of one transit with HARPS we find tentative
+                                                                                  evidence for Na in the atmosphere of WASP-94 A b. Depending on the
+                                                                                  treatment of the Rossiter-McLaughlin correction, we find detection
+                                                                                  significances of 3.7–4.4𝜎 and 2.7–3.6𝜎.
+                                                                                     While we used state-of-the-art methods to correct for telluric and
+                                                                                  stellar effects, we still found unusual structures in the transmission
+                                                                                  spectrum instead of Gaussian-shaped Na doublet absorption lines.
+                                                                                  For this reason, we investigated whether varying planet and stellar
+                                                                                  parameters within their 1𝜎 uncertainties could account for the ob-
+                                                                                  served shape, e.g. velocities computed by our RM analysis, systemic
+                                                                                  velocity, etc. However, we did not find any evidence for any planet
+                                                                                  or stellar parameters to alter the shape of the transmission signifi-
+                                                                                  cantly enough to explain the W-shape. Therefore we conclude that
+                                                                                  the cloudy observing conditions and low flux in several frames are
+                                                                                  driving the noise structure in the transmission spectrum.
+
+
+                                                                                  7.3 Atmospheric inferences combining with low resolution data
+                                                                                  We combined our high spectral resolution HARPS observations of
+                                                                                  the atmosphere of WASP-94 A b with low resolution data from the
+                                                                                  literature (Ahrer et al. 2022) to test whether we can achieve tighter
+                                                                                  constraints and a higher detection significance when running an at-
+                                                                                  mospheric retrieval analysis on both simultaneously.
+                                                                                     We find that the abundance of Na and the cloud-top level did
+                                                                                  show tighter posterior distributions than each data set individually
+                                                                                  (see Fig. 8). However, the detection significance of Na performed
+                                                                                  by Bayesian model comparison against a retrieval without Na did
+                                                                                  not improve significantly. With our combined analysis we find a sig-
+                                                                                  nificance of 3.2𝜎, while the retrievals on the individual data sets
+                                                                                  result in 2.6𝜎 and 3.1𝜎 for NTT and HARPS, respectively. This only
+                                                                                  marginal increase in the detection of Na may be due to temperature
+Figure 8. Posterior distributions of the atmospherical retrieval analysis using
+                                                                                  degeneracies in the two data sets. While the low-resolution-only re-
+the HARPS observations from this work, applying a numerical correction to
+the RM-effect which showed higher detection significance than the modelled        trieval prefers a lower temperature, the high resolution one converges
+approach (see Section 5.3.3 and Table 3) and combined with the low spectral       to a higher temperature. Consequently, the combined retrieval shows
+resolution data (NTT) from Ahrer et al. (2022). Top panel: Constraints on         something in between, as shown in Table 4, more akin to the equi-
+the abundance of Na from NTT, HARPS and combined. Bottom panel: Con-              librium temperature of the planet, thereby not increasing the overall
+straints on the cloud-top level from NTT, HARPS and combined.                     detection significance of Na given the slight tension between the data
+                                                                                  sets. That the temperature is degenerate with the relative optical depth
+                                                                                  of Na was also found by Pino et al. (2018) in their study combining
+   The effective temperature of WASP-94 A (𝑇eff = 6194±5 K, Teske                 low and high resolution observations of hot Jupiter HD 189733b.
+et al. 2016) places it close to the Kraft break, which is a transition               Nevertheless, these Na detection significances comply with the
+between fast rotating hot stars and cooler stars with thicker convective          ones found using solely the HARPS spectrum and comparing the Na
+envelopes and slower rotations due to magnetic braking (Kraft 1967;               doublet to surrounding bands as discussed in the previous section
+Albrecht et al. 2022; Dawson 2014). Previous studies have identified              (see also Section 5.3.3), validating our sodium detection.
+that stars above 𝑇eff = 6000 K host hot Jupiters with a wider range
+of obliquities than cooler stars (Winn et al. 2010; Schlaufman 2010).
+                                                                                  7.4 Future Avenues
+This dichotomy has been attributed to changes in the tidal realignment
+timescales driven by the different stellar structures on either side of           Further transit observations are needed to fully characterise the shape
+the Kraft break (e.g. Albrecht et al. 2012).                                      and potential offset of the Na absorption feature in the atmosphere
+   Given WASP-94 A’s effective temperature and metallicity (see                   of this planet. WASP-94 A b is an ESPRESSO GTO target thus we
+
+                                                                                                                                MNRAS 000, 1–11 (2024)
+10       E. Ahrer et al.
+expect that the high-resolution signals from the planet’s atmosphere            Casasayas-Barris N., et al., 2018, A&A, 616, A151
+will be further explored by this team in the near future.                       Casasayas-Barris N., et al., 2019, A&A, 628, A9
+   In addition, WASP-94 A b is scheduled to be observed by JWST                 Casasayas-Barris N., et al., 2021, Astronomy & Astrophysics, 647, A26
+in June 2024 (ID #3154; Ahrer et al. 2023b) to test C/O and metal-              Cegla H. M., Lovis C., Bourrier V., Beeck B., Watson C. A., Pepe F., 2016,
+licity predictions based on planet formation and migration models                   Astronomy and Astrophysics, 588
+                                                                                Charbonneau D., Brown T. M., Latham D. W., Mayor M., 2000, The Astro-
+following its retrograde and misaligned orbit (e.g. Öberg et al. 2011;
+                                                                                    physical Journal, 529, L45
+Madhusudhan et al. 2014; Booth et al. 2017).                                    Charbonneau D., Brown T. M., Noyes R. W., Gilliland R. L., 2002, The
+                                                                                    Astrophysical Journal, 568, 377
+                                                                                Chatterjee S., Ford E. B., Matsumura S., Rasio F. A., 2008, ApJ, 686, 580
+ACKNOWLEDGEMENTS                                                                Csizmadia S., 2018, Stellar Limb Darkening’s Effects on Exoplanet Charac-
+                                                                                    terization. Springer International Publishing, pp 1403–1417
+E.A. acknowledges the financial support of the Department of                    Dawson R. I., 2014, ApJ, 790, L31
+Physics at the University of Warwick and the Max Planck Society.                Delisle J. B., et al., 2018, A&A, 614, A133
+This work was supported by a UKRI Future Leaders Fellowship                     Doyle L., et al., 2022, MNRAS, 516, 298
+MR/T040866/1. R.N. acknowledges support from UKRI/EPSRC                         Dyrek A., et al., 2023, arXiv e-prints, p. arXiv:2311.12515
+through a Stephen Hawking Fellowship (EP/T017287/1). C.H.M.                     Ehrenreich D., et al., 2020, Nature
+                                                                                Espinoza N., et al., 2019, Monthly Notices of the Royal Astronomical Society,
+gratefully acknowledges support from the Leverhulme Centre for
+                                                                                    482, 2065
+Life in the Universe at the University of Cambridge. P.J.W ac-
+                                                                                Fabrycky D., Tremaine S., 2007, ApJ, 669, 1298
+knowledges support from the Science and Technology Facili-                      Feinstein A. D., et al., 2023, Nature, 614, 670
+ties Council (STFC) under consolidated grants ST/T000406/1 and                  Foreman-Mackey D., Hogg D. W., Lang D., Goodman J., 2013, PASP, 125,
+ST/X001121/1. This work has made use of data from the European                      306
+Space Agency (ESA) mission Gaia (https://www.cosmos.esa.                        Gaia Collaboration et al., 2023, A&A, 674, A1
+int/gaia), processed by the Gaia Data Processing and Analysis                   Gandhi S., Madhusudhan N., Hawker G., Piette A., 2019, The Astronomical
+Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/                              Journal, 158
+dpac/consortium). This work has made use of the VALD database,                  Gandhi S., Kesseli A., Snellen I., Brogi M., Wardenier J. P., Parmentier V.,
+operated at Uppsala University, the Institute of Astronomy RAS in                   Welbanks L., Savel A. B., 2022, Monthly Notices of the Royal Astro-
+Moscow, and the University of Vienna.                                               nomical Society, 515, 749
+                                                                                Garhart E., et al., 2020, The Astronomical Journal, 159, 137
+                                                                                Goulinski N., Ribak E. N., 2018, MNRAS, 473, 1589
+                                                                                Handley W. J., Hobson M. P., Lasenby A. N., 2015, Monthly Notices of the
+DATA AVAILABILITY                                                                   Royal Astronomical Society, 453, 4384
+                                                                                Hoeĳmakers H. J., et al., 2018, Nature, 560, 453
+The raw and HARPS-pipeline processed data is available via the                  Hoeĳmakers H. J., et al., 2019, Astronomy and Astrophysics, 627, A165
+ESO archive, programme 097.C-1025(B), PI: Ehrenreich.                           Hoeĳmakers H. J., et al., 2020, A&A, 641, A123
+                                                                                Holman M., Touma J., Tremaine S., 1997, Nature, 386, 254
+                                                                                Huitson C. M., et al., 2013, Monthly Notices of the Royal Astronomical
+                                                                                    Society, 434
+REFERENCES
+                                                                                Kausch W., et al., 2015, A&A, 576, A78
+Agnor C. B., Hamilton D. P., 2006, Nature, 441, 192                             Khalafinejad S., et al., 2021, Astronomy and Astrophysics, 656
+Ahrer E., Wheatley P. J., Kirk J., Gandhi S., King G. W., Louden T., 2022,      Kirk J., Wheatley P. J., Louden T., Doyle A. P., Skillen I., McCormac J., Irwin
+    Monthly Notices of the Royal Astronomical Society, 510, 4857                    P. G. J., Karjalainen R., 2017, Monthly Notices of the Royal Astronomical
+Ahrer E., Wheatley P. J., Gandhi S., Kirk J., King G. W., Louden T., Welbanks       Society, 468, 3907
+    L., 2023a, Monthly Notices of the Royal Astronomical Society                Kozai Y., 1962, AJ, 67, 591
+Ahrer E.-M., et al., 2023b, Testing the C/O Ratio Prediction for Hot Jupiters   Kraft R. P., 1967, ApJ, 150, 551
+    from Disk-Free Migration, JWST Proposal. Cycle 2, ID. #3154                 Kreidberg L., 2015, Publications of the Astronomical Society of the Pacific,
+Ahrer E. M., et al., 2023c, Nature, 614, 653                                        127, 1161
+Albrecht S., et al., 2012, Astrophysical Journal, 757, 18                       Kreidberg L., et al., 2014, Nature, 505, 69
+Albrecht S. H., Dawson R. I., Winn J. N., 2022, PASP, 134, 082001               Kreidberg L., Line M. R., Thorngren D., Morley C. V., Stevenson K. B., 2018,
+Alderson L., et al., 2020, Monthly Notices of the Royal Astronomical Society,       The Astrophysical Journal Letters, 858, L6
+    497, 5182                                                                   Kurucz R. L., Bell B., 1995, Atomic Line Data. Smithsonian Astrophysical
+Alderson L., et al., 2023, Nature, 614, 664                                         Observatory, Cambridge, MA
+Allart R., Lovis C., Pino L., Wyttenbach A., Ehrenreich D., Pepe F., 2017,      Langeveld A. B., Madhusudhan N., Cabot S. H. C., Hodgkin S. T., 2021,
+    A&A, 606, A144                                                                  MNRAS, 502, 4392
+Allart R., et al., 2019, A & A, 623, A58                                        Lecavelier Des Etangs A., Pont F., Vidal-Madjar A., Sing D., 2008, Astron-
+Anderson K. R., Storch N. I., Lai D., 2016, MNRAS, 456, 3671                        omy and Astrophysics, 481, 83
+Andrae R., et al., 2023, A&A, 674, A27                                          Li G., Naoz S., Kocsis B., Loeb A., 2014, ApJ, 785, 116
+Bailer-Jones C. A. L., Rybizki J., Fouesneau M., Mantelet G., Andrae R.,        Lidov M. L., 1962, Planet. Space Sci., 9, 719
+    2018, The Astronomical Journal, 156, 58                                     Lin D. N. C., Papaloizou J., 1986, ApJ, 309, 846
+Baranne A., et al., 1996, Astronomy and Astrophysics Supplement Series,         Line M. R., Parmentier V., 2016, The Astrophysical Journal, 820, 78
+    119                                                                         Madhusudhan N., Seager S., 2009, Astrophysical Journal, 707
+Bonfils X., et al., 2013, A&A, 549, A109                                        Madhusudhan N., Amin M. A., Kennedy G. M., 2014, Astrophysical Journal
+Bonomo A. S., et al., 2017, Astronomy and Astrophysics, 602, 107                    Letters, 794, 12
+Booth R. A., Clarke C. J., Madhusudhan N., Ilee J. D., 2017, Monthly Notices    Matsumura S., Peale S. J., Rasio F. A., 2010, ApJ, 725, 1995
+    of the Royal Astronomical Society, 469                                      Mayor M., Queloz D., 1995, Nature, 378, 355
+Brogi M., Line M., Bean J., Désert J. M., Schwarz H., 2017, ApJ, 839, L2        Mayor M., et al., 2003, The Messenger, 114, 20
+Carone L., et al., 2021, Astronomy and Astrophysics, 646, A168                  McLaughlin D. B., 1924, The Astrophysical Journal, 60
+
+MNRAS 000, 1–11 (2024)
+                                                                                HARPS observations of the WASP-94 A system       11
+Millholland S. C., Spalding C., 2020, ApJ, 905, 71
+Moeckel N., Veras D., 2012, MNRAS, 422, 831
+Mounzer D., et al., 2022, A&A, 668, A1
+Naoz S., Farr W. M., Lithwick Y., Rasio F. A., Teyssandier J., 2011, Nature,
+    473, 187
+Neveu-Vanmalle M., et al., 2014, Astronomy and Astrophysics, 572, A49
+Nikolov N., et al., 2018, Nature, 557, 526
+Öberg K. I., Murray-Clay R., Bergin E. A., 2011, Astrophysical Journal
+    Letters, 743, 16
+Petrovich C., Tremaine S., 2016, ApJ, 829, 132
+Pino L., et al., 2018, Astronomy & Astrophysics, 612
+Piskunov N., Valenti J. A., 2017, A&A, 597, A16
+Piskunov N. E., Kupka F., Ryabchikova T. A., Weiss W. W., Jeffery C. S.,
+    1995, A&AS, 112, 525
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+    Lodi L., 2018, Monthly Notices of the Royal Astronomical Society, 480
+Pont F., Sing D. K., Gibson N. P., Aigrain S., Henry G., Husnoo N., 2013,
+    Monthly Notices of the Royal Astronomical Society, 432, 2917
+Prinoth B., et al., 2022, Nature Astronomy, 6, 449
+Queloz D., Eggenberger A., Mayor M., Perrier C., Beuzit J. L., Naef D., Sivan
+    J. P., Udry S., 2000, Astronomy and Astrophysics, 359
+Rasio F. A., Ford E. B., 1996, Science, 274, 954
+Redfield S., Endl M., Cochran W. D., Koesterke L., 2008, The Astrophysical
+    Journal, 673, L87
+Rossiter R. A., 1924, The Astrophysical Journal, 60
+Rustamkulov Z., et al., 2023, Nature, 614, 659
+Ryabchikova T., Piskunov N., Kurucz R. L., Stempels H. C., Heiter U., Pakho-
+    mov Y., Barklem P. S., 2015, Phys. Scr., 90, 054005
+Salz M., et al., 2018, A&A, 620, A97
+Schlaufman K. C., 2010, ApJ, 719, 602
+Seager S., Sasselov D. D., 2000, The Astrophysical Journal, 537, 916
+Seidel J. V., et al., 2019, Astronomy and Astrophysics, 623
+Seidel J. V., et al., 2020, A&A, 641, L7
+Sing D. K., et al., 2015, Monthly Notices of the Royal Astronomical Society,
+    446, 2428
+Sing D. K., et al., 2016, Nature, 529, 59
+Smette A., et al., 2015, A&A, 576, A77
+Snellen I. A., Albrecht S., De Mooĳ E. J., Le Poole R. S., 2008, Astronomy
+    and Astrophysics, 487, 357
+Snellen I. A., De Kok R. J., De Mooĳ E. J., Albrecht S., 2010, Nature, 465,
+    1049
+Spake J. J., et al., 2018, Nature, 557, 68
+Spyratos P., et al., 2021, Monthly Notices of the Royal Astronomical Society,
+    506, 2853
+Steiner M., et al., 2023, A&A, 672, A134
+Taylor J., et al., 2023, MNRAS, 524, 817
+Teske J. K., Khanal S., Ramírez I., 2016, The Astrophysical Journal, 819, 19
+The JWST Transiting Exoplanet Community Early Release Science Team
+    et al., 2023, Nature, 614, 649
+Udry S., et al., 2007, A&A, 469, L43
+Unger N., et al., 2021, A&A, 654, A104
+Valenti J. A., Piskunov N., 1996, A&AS, 118, 595
+Wakeford H. R., Sing D. K., 2015, Astronomy and Astrophysics, 573, A122
+Wehrhahn A., Piskunov N., Ryabchikova T., 2023, A&A, 671, A171
+Winn J. N., Fabrycky D., Albrecht S., Johnson J. A., 2010, ApJ, 718, L145
+Wu Y., Murray N., 2003, ApJ, 589, 605
+Wyttenbach A., Ehrenreich D., Lovis C., Udry S., Pepe F., 2015, Astronomy
+    and Astrophysics, 577
+Wyttenbach A., et al., 2017, A&A, 602, A36
+Wyttenbach A., et al., 2020, Astrophysics A&A, 638, 87
+Yang Y., Chen G., Wang S., Yan F., 2023, arXiv e-prints, p. arXiv:2312.02413
+
+
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+
+
+
+                                                                                                               MNRAS 000, 1–11 (2024)
+

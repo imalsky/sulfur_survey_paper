@@ -1,0 +1,52 @@
+PAIRS (shallow vs deep). dlog = max|dlog10 X| over 1e-4..0.1 bar where X>1e-5 in either; '-' none above.
+q = CH4/CO quench p (bar), * = bottom layer itself >0.1 dex off; bot = bottom layer max dex from eq (species)
+case                         pair     R100max ppm (um)     rms    CH4    CO   H2O   NH3   CO2   SO2   H2S   cert s/d  q shallow|deep        bot shallow|deep             Tbot s/d K
+hatp12b corner_lnK+0.00_lnZ+0.0 100/1000      5.7 ( 4.88)     1.3   0.00  0.02  0.00  0.00     -     -  1.42   1/1        100*|811        0.12(H2S )| 0.00(NH3 )    588/ 1005
+hatp12b corner_lnK+6.91_lnZ+0.0 100/1000    398.1 ( 4.33)   129.1   0.06  3.94  0.01  1.32  6.24     -  0.79   1/1        100*|811        1.65(NH3 )| 0.32(NH3 )    588/ 1005
+tres4b corner_lnK+0.00_lnZ+0.0 100/1000      6.3 ( 3.92)     2.5   0.05  0.86  0.02  0.06  1.31  0.01  0.01   1/1        100*|658        0.07(NH3 )| 0.00(NH3 )    755/ 1103
+tres4b corner_lnK+6.91_lnZ+0.0 100/1000     57.3 ( 4.37)     8.2   0.01  2.17  0.00  0.03     -     -  0.02   1/1        100*|811        0.04(NH3 )| 0.00(NH3 )    755/ 1103
+w39b corner_lnK+0.00_lnZ+0.0 100/1000     14.0 ( 4.42)     2.9   0.00  0.23  0.00  0.01  0.02     -  0.04   1/1        100*|658        0.02(H2S )| 0.01(NH3 )    662/ 1123
+w39b corner_lnK+6.91_lnZ+0.0 100/1000    628.2 (10.54)   308.6   0.40     -  0.00  2.10     -     -  0.58   1/1        100*|811        2.12(NH3 )| 0.02(NH3 )    662/ 1123
+w39b corner_lnK+6.91_lnZ+3.4 100/1000    106.5 ( 1.54)    37.8   0.04  0.20  0.03  1.77  0.93     -  0.98   1/1        100*|811        2.34(NH3 )| 0.04(CO  )    662/ 1123
+w39b corner_lnK+6.91_lnZ-4.6 100/1000    566.7 ( 1.51)   175.6   0.05     -  0.00  2.84     -     -     -   1/1        100*|811        2.84(NH3 )| 0.05(NH3 )    662/ 1123
+
+BOTTOM: quench levels (bar; * = bottom layer >0.1 dex off) and the bottom-in-equilibrium verdict (CH4/CO, NH3 and every one of the seven species with X_eq > 1e-6 within 0.1 dex)
+hatp12b_1000_corner_lnK+0.00_lnZ+0.0     CH4/CO      811  NH3   0.0433  bottom in eq: True
+hatp12b_1000_corner_lnK+6.91_lnZ+0.0     CH4/CO      811  NH3   1e+03*  bottom in eq: False
+hatp12b_100_corner_lnK+0.00_lnZ+0.0      CH4/CO     100*  NH3   0.0433  bottom in eq: False
+hatp12b_100_corner_lnK+6.91_lnZ+0.0      CH4/CO     100*  NH3     100*  bottom in eq: False
+tres4b_1000_corner_lnK+0.00_lnZ+0.0      CH4/CO      658  NH3     6.58  bottom in eq: True
+tres4b_1000_corner_lnK+6.91_lnZ+0.0      CH4/CO      811  NH3     6.58  bottom in eq: True
+tres4b_100_corner_lnK+0.00_lnZ+0.0       CH4/CO     100*  NH3     5.34  bottom in eq: False
+tres4b_100_corner_lnK+6.91_lnZ+0.0       CH4/CO     100*  NH3     5.34  bottom in eq: False
+w39b_1000_corner_lnK+0.00_lnZ+0.0        CH4/CO      658  NH3    0.231  bottom in eq: True
+w39b_1000_corner_lnK+6.91_lnZ+0.0        CH4/CO      811  NH3    0.231  bottom in eq: True
+w39b_1000_corner_lnK+6.91_lnZ+3.4        CH4/CO      811  NH3      534  bottom in eq: True
+w39b_1000_corner_lnK+6.91_lnZ-4.6        CH4/CO      811  NH3   0.0285  bottom in eq: True
+w39b_100_corner_lnK+0.00_lnZ+0.0         CH4/CO     100*  NH3    0.285  bottom in eq: False
+w39b_100_corner_lnK+6.91_lnZ+0.0         CH4/CO     100*  NH3     100*  bottom in eq: False
+w39b_100_corner_lnK+6.91_lnZ+3.4         CH4/CO     100*  NH3     100*  bottom in eq: False
+w39b_100_corner_lnK+6.91_lnZ-4.6         CH4/CO     100*  NH3     100*  bottom in eq: False
+
+COLUMNS: bottom T, certification and health. cap = accepted steps reached count_max or term 3.
+column                              Tbot K TartMax win cert br   acc term    longdy  s1:cert acc term  fin neg atom_rel solve_s flags
+hatp12b_1000_corner_lnK+0.00_lnZ+0.0    1005     431   1    1  1   138    1    0.0084      1  3845    1    1   0  9.6e-07     307 
+hatp12b_1000_corner_lnK+6.91_lnZ+0.0    1005     431   1    1  2  1641    1       0.1      1  3162    1    1   0  6.5e-04     345 
+hatp12b_100_corner_lnK+0.00_lnZ+0.0     588     431   1    1  2   121    1    0.0313      0 10001    3    1   0  6.0e-05     619 cap
+hatp12b_100_corner_lnK+6.91_lnZ+0.0     588     431   1    1  1   121    1    0.0018      1  2842    1    1   0  1.8e-03     253 
+tres4b_1000_corner_lnK+0.00_lnZ+0.0    1103     780   1    1  1   147    1   0.00238      1  1917    1    1   0  2.0e-07     176 
+tres4b_1000_corner_lnK+6.91_lnZ+0.0    1103     780   1    1  1   147    1    0.0023      1  1222    1    1   0  1.0e-06     119 
+tres4b_100_corner_lnK+0.00_lnZ+0.0     755     780   1    1  1   121    1   0.00543      1  5771    1    1   0  8.9e-04     382 
+tres4b_100_corner_lnK+6.91_lnZ+0.0     755     780   1    1  1   121    1   0.00784      1  6678    1    1   0  1.7e-04     424 
+w39b_1000_corner_lnK+0.00_lnZ+0.0     1123     505   1    1  1   155    1   0.00089      1  3598    1    1   0  3.6e-06     312 
+w39b_1000_corner_lnK+6.91_lnZ+0.0     1123     505   1    1  2   155    1    0.0221      1  1207    1    1   0  8.0e-05     112 
+w39b_1000_corner_lnK+6.91_lnZ+3.4     1123     505   1    1  2   638    1    0.0953      1  1207    1    1   0  9.2e-03     149 
+w39b_1000_corner_lnK+6.91_lnZ-4.6     1123     505   1    1  2   589    1    0.0646      1  1207    1    1   0  6.6e-06     140 
+w39b_100_corner_lnK+0.00_lnZ+0.0       662     505   1    1  2   121    1     0.018      0 10001    3    1   0  2.4e-05     637 cap
+w39b_100_corner_lnK+6.91_lnZ+0.0       662     505   1    1  1   121    1   0.00472      1  9790    1    1   0  3.3e-03     605 
+w39b_100_corner_lnK+6.91_lnZ+3.4       662     505   1    1  2  8975    1    0.0999      1  9790    1    1   0  5.2e-02    1164 
+w39b_100_corner_lnK+6.91_lnZ-4.6       662     505   1    1  2   855    1    0.0977      1  9790    1    1   0  1.9e-05     659 
+
+REPRODUCIBILITY: round 2 100-bar columns against round 1's same columns
+
+FAILED: columns whose log ends in an exception (no npz written)

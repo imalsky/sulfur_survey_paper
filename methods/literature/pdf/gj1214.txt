@@ -1,0 +1,2315 @@
+Astronomy & Astrophysics manuscript no. aanda
+November 3, 2026
+
+©ESO 2026
+
+Correcting stellar contamination in transmission spectroscopy
+with contemporaneous monitoring: Application to GJ 1214 b⋆
+
+arXiv:2609.35721v2 [astro-ph.EP] 2 Nov 2026
+
+Ò. Porqueras-León1,2 , M. Perger1,2 , J. C. Morales1,2 , I. Ribas1,2 , J. Blanco-Pozo1,2,3 , H. Tabernero1,2 , E. Herrero1 ,
+E. Pallé4,5 , H. Parviainen4,5 , F. Murgas4,5 , C. Rodríguez-López6 , P. H. Hauschildt7 , A. Schweitzer7 , N.-E. Nèmec1,2 ,
+D. Baroch1 , N. R. C. Gomes1,2 , G. Anglada-Escudé1,2 , J. Aceituno8 , N. Narita4,9,10 , A. Fukui4,9 , M. Mori10,11 , and
+Y. Smolyarova12
+1
+
+Institut d’Estudis Espacials de Catalunya (IEEC), Edifici RDIT, Campus PMT-UPC, 08860 Castelldefels (Barcelona), Spain
+e-mail: porqueras@ieec.cat
+2
+Institut de Ciències de l’Espai (ICE, CSIC), Campus UAB, c/Can Magrans s/n, 08193 Bellaterra (Barcelona), Spain
+3
+Facultat de Física, Universitat de Barcelona (UB), Martí Franquès 1, 08028, Barcelona, Spain
+4
+Instituto de Astrofísica de Canarias (IAC), 38200 La Laguna, Tenerife, Spain
+5
+Departamento de Astrofísica, Universidad de La Laguna (ULL), 38206 La Laguna, Tenerife, Spain
+6
+Instituto de Astrofísica de Andalucía (IAA-CSIC), Glorieta de la Astronomía s/n, 18008 Granada, Spain
+7
+Hamburger Sternwarte, Gojenbergsweg 112, 21029 Hamburg, Germany
+8
+Centro Astronómico Hispano en Andalucía, Observatorio de Calar Alto, Sierra de los Filabres, 04550, Gérgal, Almería, Spain
+9
+Komaba Institute for Science, The University of Tokyo, 3-8-1 Komaba, Meguro, Tokyo 153-8902, Japan
+10
+Astrobiology Center, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+11
+National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+12
+Barcelona School of Economics (BSE), 08005 Barcelona, Spain
+Received 15 May 2026 / Accepted 26 October 2026
+ABSTRACT
+Context. Transmission spectroscopy has emerged as an essential tool for characterising the atmospheres of transiting exoplanets.
+
+However, stellar surface inhomogeneities contaminate transmission spectra, posing a major challenge, particularly to high-precision
+observations like those from the James Webb Space Telescope (JWST).
+Aims. We develop and apply practical methodologies to correct for stellar contamination in transmission spectroscopy data, thereby
+improving the accuracy of exoplanet atmospheric characterisation.
+Methods. We obtained coordinated multi-band photometry and high-resolution spectroscopy around JWST observations of GJ 1214 b
+and applied two correction frameworks: (i) an inversion with the StarSim code, in which we infer stellar activity parameters from
+the monitoring data and propagate them to corrections; and (ii) UnSPOTTER, a data-driven approach in which neural networks (NNs)
+are trained on a large suite of StarSim simulations to learn the mapping from the monitoring data to the corrections.
+Results. Both frameworks agree within uncertainties and indicate that the JWST observations of GJ 1214 occurred at a favourable
+rotation phase with low stellar contamination. For UnSPOTTER, the inferred corrections can be constrained at the ∼10–30 ppm level
+across the JWST wavelength range, implying post-correction residuals of the same order. If the same system were observed near activity maximum, the predicted contamination would be strongly chromatic and substantially affect atmospheric retrievals, highlighting
+the importance of coordinated ground-based monitoring and robust activity correction techniques to accurately interpret transmission
+spectra.
+Conclusions. The two approaches are complementary but serve different roles. The inversion yields physically interpretable parameters and surface maps, whereas UnSPOTTER marginalises more efficiently over surface-configuration degeneracies and provides tighter
+predictive corrections once trained and validated within the relevant simulation domain. The NNs carry an upfront training cost, but
+then enable fast predictions within their training distribution. Our pipeline can potentially be generalised to other active stars: with
+multi-band and multi-technique monitoring around JWST visits, it can provide activity-level forecasts for scheduling and activity
+corrections for atmospheric analyses.
+Key words. planetary systems – starspots – stars: activity – stars: individual: GJ 1214 – planets and satellites: atmospheres
+
+1. Introduction
+Over the past three decades, exoplanetary research has witnessed
+ground-breaking advancements, marked by the discovery of exoplanets through methods like the Doppler technique and photometric transits (e.g. Mayor & Queloz 1995; Charbonneau et al.
+⋆
+
+Based on observations collected at Centro Astronómico Hispano en
+Andalucía, Calar Alto, jointly operated by the Instituto de Astrofísica de
+Andalucía (IAA-CSIC) and Junta de Andalucía.
+
+2000; Anglada-Escudé et al. 2016; Gillon et al. 2017). Expanding beyond detection, the scientific community now also endeavours to characterise the atmospheres of known transiting planets. Transmission spectroscopy has emerged as a pivotal method,
+where the chromatic dependence of the planetary transit depth
+reveals crucial information about the planet’s atmosphere, enabling the study of its chemical composition, abundances, and
+physical properties (e.g. Seager & Sasselov 2000; Charbonneau
+
+Article number, page 1 of 22
+
+A&A proofs: manuscript no. aanda
+
+et al. 2002; Tinetti et al. 2007; Fortney et al. 2010; Tsiaras et al.
+2019; Madhusudhan 2019).
+In practice, the transit depth is measured as the square of the
+planet-to-star radius ratio, p2 (λ) B (Rp /R⋆ )2 for a homogeneous
+stellar disc, with its wavelength (λ) dependence tracing atmospheric opacity. However, the presence of magnetically-driven
+evolving active regions and granulation patterns on stellar surfaces introduces challenges to the accurate measurement of transit depths by inducing a variety of signals (Sing et al. 2011; McCullough et al. 2014; Rackham et al. 2017). The inhomogeneous
+distribution of bright and dark magnetic features (e.g. faculae
+and spots) means that the conventional approach of using the
+entire visible stellar disc as the reference light source during a
+planet’s transit may not accurately represent the flux occulted
+by the planet along its transit chord. This phenomenon is known
+as the transit light source (TLS) effect (Rackham et al. 2018,
+2019, 2023). Failure to account for the TLS effect results in
+the contamination of the transmission spectrum with stellar features, biasing the retrieval of planetary atmospheric properties.
+For instance, the James Webb Space Telescope (JWST) NIRISS
+transmission spectra of TRAPPIST-1 b exhibit robust evidence
+of stellar contamination (Lim et al. 2023), and Edwards et al.
+(2021) encountered challenges using Hubble Space Telescope
+(HST) observations of LHS 1140b. Changes in visit-to-visit contamination and offsets between instruments have also been reported in JWST spectra of GJ 3090 b (Ahrer et al. 2025). Despite
+significant research efforts, characterising stellar contamination
+in transmission spectroscopy remains a challenge that highlights
+the critical need for advanced tools to address and mitigate stellar effects, ensuring more robust and conclusive assessments of
+exo-atmospheres.
+Several strategies have been used to mitigate these effects. One approach is forward-modelling of active photospheres, in which chromatic biases are predicted by simulating
+spots/faculae, e.g. SOAP (Boisse et al. 2012; Cristo et al. 2025),
+StarSim (Herrero et al. 2016; Rosich et al. 2020; Gomes et al.,
+in prep.), SAGE (Chakraborty et al. 2024), actress (Johnson
+et al. 2021) or StARPA (Cracchiolo et al. 2021a,b; Thompson
+et al. 2024). These tools can be used to interpret monitoring data
+or compute correction factors under an assumed surface configuration. Another approach is joint planet–star retrieval, which
+embeds stellar heterogeneity directly in the fit so that activity
+parameters are inferred alongside atmospheric properties, e.g.
+AURA (Pinhas et al. 2018) or ASteRA (Thompson et al. 2024). In
+practice, many of these frameworks describe the stellar contamination through simplified disc-averaged prescriptions. While
+such treatments can be adequate in some favourable regimes,
+recent work has shown that they can significantly bias the inferred stellar-contamination correction, and therefore the corrected transmission spectrum, when limb darkening, the spatial
+distribution of active regions, and the transit geometry become
+important (Sumida et al. 2026). Surface-based approaches such
+as StarSim, by contrast, retain these geometric effects explicitly.
+In parallel, other developments are expanding the practical
+toolkit. Data-driven and machine learning (ML) approaches have
+been explored mainly for related tasks such as detecting and
+correcting spot-crossing signatures in transit light curves (Nikolaou et al. 2023) or accelerating retrievals (Ardévol Martínez
+et al. 2022), with early demonstrations on simulated and limited observed datasets. Meanwhile, theory is refining the spectra
+and centre-to-limb behaviour of magnetic components, with advances in 3D radiative magnetohydrodynamics (MHD) models
+informing facular and spot contrasts, improving the priors and
+templates that forward models and joint retrievals rely on, and
+Article number, page 2 of 22
+
+quantifying when 1D atmosphere models are insufficient to reproduce the behaviour of magnetic regions (Witzke et al. 2022;
+Bhatia et al. 2025; Smitha et al. 2025).
+Despite this progress, there remains a practical gap between
+activity monitoring and correction: given contemporaneous time
+series around a transit, there is no standardised route to derive
+epoch-specific chromatic corrections with uncertainties that can
+be propagated to the observed transmission spectra.
+In this work, we introduce a pipeline to mitigate stellar
+contamination in transmission spectroscopy, and apply it to
+JWST/NIRSpec G395H observations of GJ 1214 b. The pipeline
+combines coordinated monitoring around the transits (multiband photometry and high-resolution spectroscopy in the case
+of GJ 1214 b) with two complementary correction frameworks:
+(i) an inversion approach with StarSim that fits the monitoring data to infer physically interpretable stellar activity parameters and propagates them into wavelength-dependent transitdepth corrections; and (ii) UnSPOTTER,1 a data-driven approach
+in which a transformer-encoder neural network (NN) ensemble
+is trained on a suite of StarSim simulations to learn the mapping
+from the same monitoring observables to the chromatic contamination, marginalising over surface-configuration degeneracies.
+Section 2 details the methodology and defines the two correction frameworks. Section 3 describes the GJ 1214 system, the
+monitoring and JWST datasets, and the data reduction. Section 4
+presents the inferred stellar-contamination corrections at the observed JWST epochs and near activity maximum. Section 5 discusses the implications, agreement between frameworks, and
+key limitations. Section 6 summarises our conclusions.
+
+2. Methodology
+We use two complementary frameworks to assess the consistency of the inferred stellar-contamination corrections and compare their uncertainties. Both use StarSim,2 (Herrero et al.
+2016; Rosich et al. 2020; Gomes et al., in prep.) a modelling
+code that simulates the effects of stellar activity on photometric and spectroscopic time series. Both frameworks aim to infer the wavelength-dependent stellar contamination correction
+to p2 (λ), which we denote by ∆p2 (λ). In the inversion framework, StarSim is used to directly fit the observed monitoring time series to infer an ensemble of stellar surface configurations, which are then propagated into contamination corrections. In the UnSPOTTER framework, StarSim is instead used
+in forward mode to generate a synthetic training set spanning
+the target-relevant parameter space and observing characteristics, from which a neural-network ensemble learns the mapping from monitoring observables to the associated contamination spectrum. Once trained, UnSPOTTER is applied directly to
+the observed monitoring data. A schematic overview is shown in
+Fig. 1.
+2.1. The StarSim modelling code
+
+In StarSim, active elements are represented as circular regions
+with effective temperatures lower/higher than that of the quiet
+photosphere; we denote these as spots/faculae, respectively. The
+code divides the stellar photosphere into a grid of elements
+(spots, faculae or quiet photosphere) and assigns synthetic stellar spectra Doppler-shifted according to their projected veloc1
+Uncontaminated Spectra from Photospheric Observables using
+Transformers for TLS Effect Removal.
+2
+https://github.com/dbarochlopez/starsim
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+Inversion framework
+Observed monitoring
+Time series + target
+constraints
+
+StarSim inversion
+Fit the monitoring data
+
+Forward transit
+simulations
+Propagate every
+surface model
+
+Compatible surface models
+Ensemble of active-region maps
+
+Contamination spectra
+Ensemble of ∆p2 (λ)
+
+Correct the observed
+transmission spectrum
+Epoch-specific stellar-contamination
+correction with uncertainties
+
+Observed monitoring
+
+UnSPOTTER framework
+Target-informed design
+Priors, cadence, uncertainties,
+and observed variability level
+
+StarSim simulations
+Sample the
+training domain
+
+Synthetic labelled dataset
+Monitoring time series + true
+∆p2 (λ) for each simulation
+
+Observations / Target inputs
+
+Forward simulations
+
+Train UnSPOTTER
+Neural-network ensemble
+
+Fitting / Learning
+
+Apply to observations
+Predicted ∆p2 (λ)
+
+Correction products
+
+Fig. 1: Schematic overview of the two stellar-contamination correction frameworks. Both approaches use the same underlying
+StarSim physical model but differ in how they use the monitoring observations (see text).
+ity, with corresponding effective temperature. The centre-tolimb variation can either be specified through an analytic limbdarkening law or obtained directly from atmosphere-model specific intensities; in this work, we use the latter approach for both
+spots and the quiet photosphere. Using the atmosphere-model
+intensities directly provides a more accurate representation of
+their centre-to-limb variation than an approximate analytic limbdarkening law. StarSim can additionally model faculae using a
+limb-brightening prescription (see Herrero et al. 2016). Observables are computed by integrating the specific intensities over the
+visible hemisphere, thus working with µ-resolved spectra Iλ (µ),
+with µ being the cosine of the angle between the surface normal
+and the line of sight.
+Recent 3D MHD simulations suggest that the solar
+spot/facula dichotomy does not straightforwardly carry over to
+low-mass stars: magnetic regions that would be called “faculae”
+in the solar context may only be weakly brighter than the quiet
+photosphere or even have negative contrast in the optical/near-IR
+(Beeck et al. 2015; Johnson et al. 2021; Norris et al. 2023; Kostogryz et al. 2026; Shapiro et al. 2026). Since the target analysed in this work is an M4 dwarf (Section 3), for which such
+simulations do not predict solar-like bright faculae to dominate,
+we adopt a simplified two-component photosphere in which all
+magnetically active surface inhomogeneities are represented by
+cooler dark components. For simplicity and consistency with
+StarSim, we refer to these dark components as spots throughout.
+A set of seven parameters are used to characterise an active
+region: the time of appearance, lifetime, location on the surface
+(colatitude θsp and longitude ϕsp ), angular radius (rsp ), temperature contrast (∆T sp B T ⋆ − T sp ), and time-evolution law. The last
+two variables are assumed to be identical for all active elements.
+The StarSim modelling code also takes into account all the
+relevant geometric, physical and wavelength-dependent features
+related to the presence of active regions, such as limb darkening/brightening, convective blueshift (Baroch et al. 2020), and
+the projection of each surface element. StarSim can also simulate the effects of a planet on the time series. In this work, the
+planet is treated as an opaque occulting disc and its contribution
+to the system flux is neglected. At each timestamp, the projected
+position of the planet is computed and the contribution from surface elements occulted by the planetary disc is removed from
+the disc-integrated flux. Consequently, spot or facular crossings
+are naturally included when an active region intersects the transit chord. A number of stellar and planet input parameters can be
+adjusted, such as the effective temperature of the star, its rotation
+period, its radius, and the surface gravity.
+
+After integrating the whole surface, the code is able to deliver
+light curves and cross-correlation functions (CCFs) for a variety
+of instruments. From the CCF, the radial velocity (RV) and common activity indicators such as the bisector inverse slope (BIS),
+full width at half maximum (FWHM) and contrast, as well as
+the chromatic index (CRX, Zechmeister et al. 2018), can be accessed.
+2.2. Transmission spectroscopy with StarSim
+
+To simulate the transmission spectrum of an exoplanet, we
+first adapt the resolution and sampling of the synthetic spectra
+used by StarSim (e.g. PHOENIX, Husser et al. 2013, see Appendix A for further details). Then, we compute a time series of
+disc-integrated stellar spectra before, during, and after transit,
+and construct synthetic spectral light curves by integrating the
+spectra over user-defined wavelength bins and/or weighting by
+instrumental throughputs (e.g. JWST/NIRSpec, or Ariel/AIRS;
+Tinetti et al. 2018). We estimate p2 (λ) = (Rp /R⋆ )2 from these
+light curves by fitting analytic transit models computed with
+batman3 (Kreidberg 2015). As a validation step, we also performed Bayesian transit fits with juliet4 (Espinoza et al. 2019)
+and verified that p2 (λ) values were consistent for representative
+channels.5
+The transit model is parametrised by the planet-to-star radius ratio p, semi-major axis a/R⋆ , orbital inclination i, time
+of mid-transit T c , orbital period Pp , eccentricity e, argument of
+periastron ω, and limb-darkening (LD) coefficient vector u. For
+each transit, we first fit the white light curve to obtain the global
+white-light transit solution after removing a linear out-of-transit
+baseline to account for rotational modulation of the spotted stellar surface. For spectroscopic channels, we renormalise each by
+a channel-specific linear baseline, fix the global white-light solution, and fit per-channel {p(λ), u(λ)}. Limb darkening is fitted in compact, physically-bounded parameter spaces following the parametrisations in Kipping (2013, 2016). We adopted
+the quadratic LD law for this work. As an additional check, we
+tested the three-parameter law, which has been shown to mitigate some wavelength-dependent biases (Keers et al. 2024), but
+we did not find significant differences for the GJ 1214 system
+analysed in this paper (see Appendix B for details).
+The fitted compact parameters are transformed to the u
+coefficients used by batman for model evaluation. Optimi3
+
+https://lkreidberg.github.io/batman
+https://juliet.readthedocs.io/en/latest/
+5
+These routines were implemented within StarSim and are planned
+for inclusion in a forthcoming public release (Gomes et al., in prep.).
+4
+
+Article number, page 3 of 22
+
+A&A proofs: manuscript no. aanda
+
+sation uses Levenberg–Marquardt (LM, Moré 1978) when
+no bounds are required and Trust-Region-Reflective (TRF,
+Branch et al. 1999) when enforcing physical bounds (e.g. p ∈
+[0, 1], compact LD parameters ∈ [0, 1]), as implemented in
+scipy.optimize.curve_fit (Virtanen et al. 2020). Because
+the simulated light curves have no per-point uncertainties we
+perform unweighted least-squares. The stellar contamination
+correction is then defined as the differential signal relative to an
+inactive photosphere,
+
+ensemble of ∆p2 (λ) values at λ. This approach propagates the
+surface-configuration degeneracy into the final correction.
+
+∆p2 (λ) B p2active (λ) − p2inactive (λ).
+
+2.4.1. Synthetic dataset generation
+
+(1)
+
+2.3. Inverse modelling correction framework
+
+StarSim can also be run in inverse mode to infer a stellar activity model that reproduces the observed time series. This is
+solved with a two-level scheme: an outer Monte Carlo sampling
+draws Nsteps realisations of the global model parameters (e.g. Prot
+or ∆T sp ) and, at each step, a simulated-annealing optimiser performs Niters,SA iterations to search for a spot configuration that
+maximises the joint log-likelihood ℓ = ln L of the monitoring
+data. Fitting multiple bands and spectroscopic activity indicators
+simultaneously helps reduce degeneracies such as between spot
+area coverage and temperature contrast (see Rosich et al. 2020).
+2.3.1. Stellar surface inference from the monitoring data
+
+We fit the monitoring time series with the inverse mode, using
+priors informed by literature values (when available) and fixing parameters that are weakly constrained by the monitoring
+dataset.
+The number of spots is fixed in StarSim’s inverse mode.
+We therefore fit a sequence of models with increasing spot count
+and select Nsp by balancing goodness of fit against model complexity using the Akaike information criterion (AIC; Akaike
+1974). For each candidate number of spots N, we evaluate the
+maximised log-likelihood ℓ̂N and compute AIC using the corresponding number of free parameters kN . In our setup each additional spot adds three parameters (ϕsp , θsp , rsp ), so kN = k0 + 3N,
+with k0 common to all models. We also compute the Bayesian
+information criterion (BIC; Schwarz 1978) and adjacent-model
+log-likelihood gains ∆ℓ̂N−1→N = ℓ̂N − ℓ̂N−1 as diagnostic crosschecks. Because the data are time series with correlated residuals
+and spot models are non-regular, these metrics are used heuristically rather than as formal hypothesis tests. The full diagnostics
+for the case of GJ 1214 are given in Appendix C.
+2.3.2. Ensemble summaries for ∆p2 (λ)
+
+Once Nsp is selected, we first discard inversion runs that did not
+return a valid likelihood or physically admissible surface configuration. Among the remaining inversion runs, we retain all
+solutions with ∆ℓNsp = ℓ̂Nsp − ℓNsp ≤ 15 relative to the maximumlikelihood solution. This leaves Nsol valid solutions. For each
+remaining surface map, we simulate spectral light curves at
+the transmission-spectroscopy epochs with and without active
+regions, and compute the corresponding correction spectrum
+∆p2 (λ) using the procedure in Section 2.2.
+Because many distinct surface configurations fit the monitoring data comparably well, we propagate this map degeneracy
+into the correction by treating all retained solutions equally. At
+each wavelength bin, we adopt the ensemble mean of ∆p2 (λ)
+as our point estimate. Uncertainties are quantified by the central 68% interval, defined by the 16th and 84th percentiles of the
+Article number, page 4 of 22
+
+2.4. Deep learning correction framework
+
+We train UnSPOTTER, a NN ensemble to predict stellar contamination corrections directly from the monitoring time series.
+
+We generate a synthetic dataset of Nsims StarSim simulations.
+For each simulation, we generate the corresponding time series
+(e.g. multi-band photometry, RVs, activity indices) and the associated corrections ∆p2 (λ), computed using the procedure detailed in Section 2.2. We sample model parameters from priors
+designed to span the range consistent with the target system: parameters that have literature constraints are sampled from priors
+centred on the literature values, while epoch-dependent parameters are drawn independently for each simulation from distributions tuned so that the simulated monitoring time series reproduce the empirical variability level of the observed monitoring
+dataset. We also removed a small number of simulated realisations that produced pathological correction spectra, such as unphysical values.
+To make the simulated data more representative of real observations and improve noise robustness, we augment each independent base simulation by generating Nnoisy noisy realisations.
+We add Gaussian noise to all observables, with a standard deviation equal to the quadrature sum of (i) the measurement uncertainties of the real data and (ii) the data–model residuals from the
+best-fit inversion. This accounts for reported uncertainties and
+residual variability and regularises the network against spurious
+fluctuations (see also Perger et al. 2023).
+The train, validation, and test sets are defined at the level of
+the independent StarSim base simulations, before noise augmentation. We first reserve 20% of the base simulations as
+an independent test set and then assign 20% of the remaining simulations to validation, yielding an approximate 64/16/20
+train/validation/test split. All Nnoisy realisations derived from a
+given base simulation remain in the same partition, preventing
+noisy versions of the same stellar-surface configuration from appearing in both training and evaluation data. The validation set
+is used for hyperparameter selection, training diagnostics, and
+checkpoint selection, whereas the test set is held out from model
+fitting and is used only for final performance assessment and calibration.
+This split allows a substantial number of simulations to be
+reserved for validation and testing while still allocating the majority to training. In particular, for the GJ 1214 application presented in Sect. 4.2, the learning-curve analysis in Appendix E
+shows that the adopted training-set size lies in a regime of diminishing returns.
+2.4.2. Preprocessing
+
+For preprocessing, we treat each observational modality as a separate branch b (e.g. I-band photometry, V-band photometry, RV
+residuals, BIS. . . ). It is important to note that since branches correspond to different observables, they in general have different
+timestamps and number of observations, that is, branch b has Lb
+Lb
+observations at timestamps {tℓ(b) }ℓ=1
+. Each branch is supplied to
+the model as an array of shape (Nsims · Nnoisy , Lb , 1).
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+We apply per-branch normalisation. For the photometric
+branches and output corrections, we subtract the training-set
+mean and divide by the training-set standard deviation. For the
+spectroscopic branches (RV residuals, FWHM, BIS), we subtract the per-simulation mean and apply training-set standardisation, scaling by the empirical standard deviation measured in
+the real monitoring series. This addresses a known simulation–
+observation amplitude mismatch: StarSim models the underlying stellar variability signal, while the observed variability
+amplitude also reflects instrumental effects, residual systematics, and non-activity Doppler contributions in the RVs. Without
+rescaling, the NN could misinterpret this amplitude difference as
+informative structure.
+These reference scalings are computed once from the observed monitoring data and subsequently kept fixed for all synthetic inputs. They are therefore determined solely from the input
+observations as part of the target-specific preprocessing, and do
+not make use of the simulated ∆p2 values.
+Each observation (branch b, observation index ℓ, timestamp
+(b)
+tℓ ) is encoded into a token:
+⊤
+(b)
+(b) 
+τ(b)
+ℓ = vℓ , PE tℓ , eb ,
+
+(2)
+
+where:
+– v(b)
+ℓ ∈ R is the normalised measurement (flux, RV residual, or
+activity index) after per-branch normalisation, representing
+the measured stellar variability with this observation.
+– PE(t) ∈ Rdtemp is a fixed sinusoidal time encoding in the spirit
+of the original Transformer positional encoding (Vaswani
+et al. 2017), defined component-wise as
+!
+!
+t˜
+t˜
+PE(t)2i = sin 2i/d
+, PE(t)2i+1 = cos 2i/d
+,
+(3)
+n temp
+n temp
+with n = 10,000, i = 0, . . . , dtemp /2−1, and t˜ B (t −tref )/tscale
+is a normalised timestamp, defined using a fixed reference
+epoch tref and fixed timescale tscale to keep the encoding arguments on a numerically well-behaved scale over typical monitoring baselines. This encoding injects information about
+the observation temporal order and spacing, enabling the NN
+to reason about quasi-periodic and long-range temporal correlations.
+– eb ∈ Rdemb is a learned embedding vector that encodes the
+data modality. This allows the model to distinguish and combine different types of observations. Each branch b is assigned an integer index that is mapped, via a trainable embedding layer, to a dense vector eb . These embeddings are
+optimised jointly with the rest of the NN.
+Let I = {(b, ℓ) : b = 1, . . . , B, ℓ = 1, . . . , Lb }. We order I so
+′
+tℓ(bk k ) are non-decreasing timestamps (tℓ(bk k ) ≤ tℓ(bk′k ) if k < k′ ). Then,
+the input sequence for a given simulation is the time-ordered
+concatenation of tokens,
+(b2 )
+(bL ) ⊤
+1)
+∈ RL×dtok ,
+(4)
+X = τ(b
+ℓ1 , τℓ2 , . . . , τℓL
+where dtok = 1 + dtemp + demb and L = |I| =
+
+PB
+
+b=1 Lb .
+
+2.4.3. Architecture, hyperparameter tuning and training
+
+The sequence of tokens is processed by a transformer encoderinspired architecture depicted in Fig. 2, which is implemented in
+TensorFlow/Keras (Abadi et al. 2016; Chollet et al. 2018). The
+
+sequence is first projected with a dense layer to the model dimension dmodel . The projected tokens are passed through a stack of
+Nblocks transformer encoder layers. Each layer applies multi-head
+self-attention (MHSA) with Nheads heads, residual connections,
+layer normalisation, and a two-layer position-wise (i.e. applied
+independently to each token) feed-forward network of dimension dFFN . Attention is bidirectional over the full time-sorted
+sequence and across branches, allowing tokens from different
+branches and epochs to attend to one another. We use post-norm
+blocks, in which layer normalisation is applied after the residual
+addition, and dropout (randomly zeroing a fraction of activations
+during training) is applied after the input projection and after the
+MHSA and feed-forward outputs, with dropout rate (probability
+that any given neuron will be deactivated) dropouttr .
+After the final encoder block, the token sequence is aggregated with global average pooling across tokens to produce
+a fixed-length summary vector. This is processed by Ndense
+fully connected layers with dimension ddense and dropout rate
+dropoutdense and finally a linear output layer returning the predicted contamination vector ∆p2 (λ) ∈ RNλ defined on the target
+wavelength grid. All hidden dense layers use rectified linear unit
+(ReLU) activations, i.e. zero for negative inputs and linear for
+non-negative inputs.
+We optimise the NN architecture and training configuration using Optuna (Akiba et al. 2019), a Bayesian optimisation framework that adaptively explores the hyperparameter
+space and prunes (early stops) unpromising trials. The hyperparameters included in the search space are dtemp , demb , dmodel ,
+Nblocks , Nheads , dFFN , dropouttr , Ndense , ddense , dropoutdense , initial learning rate η0 (a hyperparameter that controls how much
+the weights are adjusted in response to estimated errors during training), and batch size (number of training samples processed in one forward/backward pass before updating model
+weights). We adopt Optuna’s default Tree-structured Parzen Estimator (TPE) sampler, which adaptively explores promising regions of parameter space based on prior trials. To accelerate
+the search, we use the MedianPruner in combination with the
+TFKerasPruningCallback to prune trials whose intermediate
+validation losses are worse than the running median at the same
+epoch. Architecturally inconsistent configurations are explicitly
+pruned. Each trial is trained for up to 15 epochs (full passes of the
+training set through the learning algorithm) with early stopping,
+sufficient to evaluate relative model quality without expending
+full training resources.
+The hyperparameter search is performed on the fixed
+train/validation partition. The same validation set is used for
+learning-rate scheduling and checkpoint selection during final
+training, while the independent test set is not used at either stage
+and is reserved for final performance assessment and uncertainty
+calibration.
+The network is trained with the Adam optimiser (Kingma &
+Ba 2014), a training algorithm that computes an adaptive effective step size for each parameter using running estimates of the
+gradient and its variance, while still being controlled by a global
+learning rate. We therefore use a ReduceLROnPlateau scheduler to reduce this global learning rate when the validation loss
+stops improving. We train the final model for 30 epochs, retaining the weights saved from the epoch with lowest validation loss.
+We adopt mean absolute error (MAE) as the loss function as it
+reduces sensitivity to outliers and produces less biased predictors
+in repeated trainings, and monitor mean squared error (MSE) as
+a complementary metric.
+Article number, page 5 of 22
+
+A&A proofs: manuscript no. aanda
+Transformer encoder stack
+
+Inputs
+Time series
+(photometry, RV, indices)
+
+Tokenisation
+Norm. + PE(t) + eb
+
+Build sequence
+Concat. & time-sort
+Project dtok → dmodel
+
+Add & LayerNorm
+
+Position-wise FFN
+Dense → ReLU → Dense
+
+× Nblocks
+
+Multi-head self-attention (MHSA)
+(Nheads heads)
+
+Pooling + Dense
+Global avg. pool → dense + dropout
+
+Output
+∆p2 (λ)
+
+Add & LayerNorm
+
+Fig. 2: Neural-network architecture used for the UnSPOTTER correction framework.
+2.4.4. Posterior-predictive inference and uncertainties
+
+To predict ∆p2 (λ) for the transit of interest, we use the actual
+observed monitoring data as inputs to the network. Hence, the
+(b)
+sequence of measurements ṽ(b)
+ℓ at observation times tℓ also has
+e(b)
+some associated measurement uncertainties σ
+ℓ .
+To propagate the uncertainties in the observed monitoring
+data, we generate R Monte Carlo realisations of the input sequence by sampling each token value from a normal distribution,
+2
+v̂(b,r)
+∼ N ṽ(b)
+σ(b)
+ℓ
+ℓ , (e
+ℓ ) ,
+
+r = 1, . . . , R,
+
+(5)
+
+while keeping the temporal encoding and branch embeddings
+fixed. Hence, each token takes the form
+⊤
+(b)
+τ(b,r)
+= v̂(b,r)
+(6)
+ℓ
+ℓ , PE(tℓ ), eb .
+Each perturbed input sequence represents a plausible instance of the monitoring data given the measurement errors,
+
+1 ,r)
+2 ,r)
+X̂ (r) = τ(b
+, τ(b
+, . . . , τℓ(bLL ,r) ⊤ ,
+(7)
+ℓ1
+ℓ2
+that is, the chronologically ordered sequence of tokens for the
+r-th Monte Carlo realisation.
+Let g( · ; ω) : RL×dtok → RNλ denote the neural map from
+inputs to the wavelength-dependent contamination spectrum
+∆p2 (λ), with trained NN weights ω. To account for model uncertainty, we perform D stochastic forward passes for each realisation with dropout active, producing predictions
+ŷ(r,d) = g(X̂ (r) ; ω(d) ),
+
+d = 1, . . . , D,
+
+(8)
+
+where ω(d) denotes the effective weight configuration obtained
+by applying a random dropout mask to ω during the d-th forward pass. This procedure, known as Monte Carlo dropout (Gal
+& Ghahramani 2015), corresponds to sampling from an approximate posterior distribution over the network weights.
+To reduce biases from individual network initialisations and
+stochastic training realisations, we train an ensemble of M
+independently-initialised networks, each sharing the same fixed
+hyperparameters. Different random seeds produce diverse local
+optima of the optimisation procedure; pooling across these replicas improves both calibration and coverage (Lakshminarayanan
+et al. 2016). We hence obtain draws y(m,r,d) from the approximate
+posterior predictive distribution (the prediction from NN model
+m, input realisation r, and dropout pass d). The posterior predictive distribution for the contamination spectrum is then approximated by
+M
+
+p(y∗ | X̂, Dtrain ) ≈
+
+R
+
+D
+
+
+1 XXX
+δ y∗ − y(m,r,d) ,
+S m=1 r=1 d=1
+
+Article number, page 6 of 22
+
+(9)
+
+where S = MRD is the total number of pooled draws, and Dtrain
+is the training dataset.
+Posterior summaries are computed from the pooled draws,
+y(m,r,d) . Let the set of indices for all draws be
+S = {(m, r, d) | 1 ≤ m ≤ M, 1 ≤ r ≤ R, 1 ≤ d ≤ D} .
+
+(10)
+
+For each wavelength bin λ j , let
+y s, j B y(m,r,d)
+,
+j
+
+for s = (m, r, d) ∈ S,
+
+(11)
+
+denote the pooled draws from the combined input Monte Carlo,
+dropout, and ensemble procedure. The empirical marginal cumulative distribution function (CDF) at wavelength λ j is then
+CDF j (y) =
+
+
+1X
+1 y s, j ≤ y ,
+S s∈S
+
+(12)
+
+where 1(·) is the indicator function, equal to 1 when its argument
+is true and to 0 otherwise. The q-th percentile of the approximate
+posterior predictive is defined as the generalised inverse of the
+CDF:
+n
+o
+q
+P j (q) = inf y : CDF j (y) ≥ 100
+,
+q ∈ (0, 100).
+(13)
+Our point estimate for the correction at each wavelength is the
+posterior mean,
+∆p2 (λ j ) B
+
+1X
+y s, j .
+S s∈S
+
+(14)
+
+The corresponding raw uncertainty interval is defined by the
+
+16th and 84th percentiles of this distribution, P j (16), P j (84) .
+The uncertainty represented by the ensemble, input perturbations, and Monte Carlo dropout is not guaranteed to yield predictive intervals (PIs) with the desired 68% empirical coverage.
+Thus, we additionally calibrate the width of the raw intervals using the independent test set. Since the true contamination spectrum is known for every synthetic test simulation, the empirical
+coverage of the PIs can be measured directly.
+Importantly, this calibration does not determine the
+wavelength-to-wavelength or case-to-case variation of the uncertainty. These variations are already encoded in the posteriorpredictive distributions. Instead, we preserve this structure and
+scale the deviations of the lower and upper interval bounds from
+the central prediction by a single common factor. The calibration therefore adjusts only the absolute scale of the uncertainty
+intervals.
+Since the final prediction is made for a particular set of monitoring observations, we estimate this scale factor from test simulations whose synthetic monitoring signals are compatible with
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+the observed ones. For branch b and observation ℓ, we define the
+standardised residual
+(b),sim
+xi,ℓ
+− xℓ(b),obs
+z(b)
+=
+,
+i,ℓ
+(b),aug
+σℓ
+
+(15)
+
+(b),sim
+where xi,ℓ
+is the value of the corresponding monitoring observable for the test simulation i, xℓ(b),obs is its observed value,
+(b),aug
+and σℓ
+is the scatter adopted for that measurement in the
+noise augmentation described in Sect. 2.4.1. We then quantify
+the agreement between simulation i and the observed monitoring dataset using the Manhattan distance
+B
+
+di =
+
+L
+
+b
+1 XX
+z(b) .
+L b=1 ℓ=1 i,ℓ
+
+(16)
+
+We define the calibration sample as the test simulations
+whose monitoring data are compatible with the observations
+at the level of the adopted augmentation noise. If a simulation reproduces the same underlying monitoring signal as the
+observations, the standardised residuals defined above follow
+z ∼ N(0, 1). Thus, we derive the expected distribution of d under this noise model and use the simulations below the percentile
+corresponding to a 3σ Gaussian probability (99.73%) to determine the uncertainty scale calibration.
+For each simulation i in this calibration sample and wavelength bin λ j , let ŷi, j denote the central prediction, yi, j the known
+raw
+simulated correction, and Li,raw
+j and U i, j the raw 16th- and 84thpercentile bounds. We rescale the lower and upper bounds using
+a common multiplicative factor s,
+
+
+
+
+Li,calj = ŷi, j − s ŷi, j − Li,raw
+Ui,calj = ŷi, j + s Ui,raw
+j ,
+j − ŷi, j . (17)
+The minimum scale factor required for the calibrated interval
+to contain the known simulated value is
+
+ŷi, j − yi, j
+
+
+
+yi, j < ŷi, j ,
+
+
+raw ,
+
+
+ ŷi, j − Li, j
+ri, j = 
+(18)
+
+yi, j − ŷi, j
+
+
+
+
+,
+y
+≥
+ŷ
+.
+i,
+j
+i,
+j
+
+ U raw − ŷi, j
+i, j
+
+3. A model for GJ 1214
+3.1. The GJ 1214 system
+
+GJ 1214 is a nearby M4 dwarf star hosting a sub-Neptune planet,
+GJ 1214 b. The planet was discovered by the MEarth transit survey (Charbonneau et al. 2009). Early RV and transit follow-up
+established GJ 1214 b as a low-density sub-Neptune and refined
+its ephemeris (e.g. Anglada-Escudé et al. 2013; Harpsøe et al.
+2013; Gillon et al. 2014). GJ 1214 is active and photometrically
+variable due to rotating active regions (Berta et al. 2011; Narita
+et al. 2013; Nascimbeni et al. 2015). Mallonn et al. (2018) measured a ∼ 125-day rotation period and found variability dominated by unocculted dark spots. Table 1 summarises the properties of the system.
+With a high transmission spectroscopy metric (Kempton
+et al. 2018), GJ 1214 b is a benchmark for atmospheric studies. Early ground- and space-based transmission spectra were
+essentially featureless across the optical and near-infrared, consistent with either a high mean-molecular-weight atmosphere
+or a hydrogen-dominated atmosphere muted by high-altitude
+clouds/hazes (Kreidberg et al. 2014; Cáceres et al. 2014; Rackham et al. 2017). HST/WFC3 observations by Kreidberg et al.
+(2014) showed a flat near-IR spectrum with high precision, supporting high-altitude aerosols.
+Recent JWST observations have further constrained the atmosphere of GJ 1214 b. MIRI-LRS thermal phase-curve data
+provided spectrally resolved emission and evidence for a metalrich atmosphere with a thick aerosol layer (Kempton et al.
+2023). JWST/NIRSpec G395H transmission spectroscopy reported tentative CO2 and CH4 features, favouring very high atmospheric metallicity beneath optically thick aerosols (Schlawin
+et al. 2024). Ohno et al. (2025) combined the HST/WFC3,
+JWST/NIRSpec G395H, and JWST/MIRI-LRS transmission
+spectrum to infer a metal-dominated atmosphere below the
+aerosol deck. Stellar activity has been reported to have a significant impact on the transit depths of this system. Rackham
+et al. (2017) found optical transit depths shallower than those in
+the near-infrared and interpreted this as evidence for unocculted
+faculae. However, subsequent long-term monitoring by Mallonn
+et al. (2018) found the variability of GJ 1214 to be more consistent with a spot-dominated photosphere.
+3.2. Observations and data reduction
+
+For a given scale factor s, the calibrated interval contains the
+known value yi, j if and only if ri, j ≤ s. Therefore, choosing the
+68th percentile of the ri, j values sets the empirical coverage of
+the calibration sample to 68%:
+n o
+s = Q0.68 ri, j ,
+(19)
+
+We conducted ground-based monitoring around the JWST observations presented in Schlawin et al. (2024) using a variety of
+telescopes and instruments. Table 2 summarises the key aspects
+of the datasets used in our analysis, including monitoring periods, time spans, and number of retained nightly-binned points.
+
+where Q0.68 denotes the empirical 68th percentile over the calibration simulations and wavelength bins.
+We evaluate the calibration using five-fold cross-validation
+within the calibration sample. Independent base simulations are
+divided among the folds, with all realisations originating from
+the same base simulation kept together. For each fold, s is estimated using the other four folds and the resulting intervals are
+evaluated on the held-out simulations. This provides an out-offold estimate of the empirical coverage obtained by the calibration procedure. After this validation, the final factor is estimated
+from the complete calibration sample and applied to the PI obtained for the observed monitoring data.
+
+The Joan Oró Telescope (TJO, Colomé et al. 2010), located
+at Montsec Observatory, is a robotic telescope featuring a
+0.8 m primary mirror with an F/9.6 optical system in RitcheyChrétien configuration. It employs the Large Area Imager for
+Astronomy (LAIA), a high-performance CCD camera (Andor
+iKon XL 230-84) installed at its Cassegrain focus, which provides a non-vignetted field of view (FOV) of 30 ′ diameter
+(0.44 arcsec/pixel). We used the Johnson-Cousins I filter. Raw
+frames were corrected for dark current and bias, and were flatfielded using the ICAT6 pipeline (Colome & Ribas 2006). Aper-
+
+3.2.1. Photometry
+
+6
+
+IEEC Calibration and Analysis Tool.
+Article number, page 7 of 22
+
+A&A proofs: manuscript no. aanda
+
+Table 1: System parameters for GJ 1214 (top) and GJ 1214 b (bottom).
+Parameter
+Mass
+Effective temperature
+Spectral Type
+Surface gravity∗
+Radius
+Spot temperature contrast∗∗
+Rotation period∗∗
+Orbital period
+Planet-to-star radius ratio
+Semi-major axis to stellar radius ratio
+Impact parameter
+Eccentricity
+RV semi-amplitude
+Orbit inclination
+Transit Midpoint
+
+Symbol
+M⋆
+T⋆
+Sp. T
+log g
+R⋆
+∆T sp
+
+Value
+0.1820+0.0042
+−0.0041
+3101 ± 43
+M4V
+5.0286+0.0078
+−0.0088
+0.2162+0.0025
+−0.0024
+339+155
+−144
+372+138
+−182
+126.9+4.0
+−2.7
+125 ± 5
+
+Prot
+Pp
+p B Rp /R⋆
+a/R⋆
+b
+e
+K
+ip
+Tc
+
+Unit
+M⊙
+K
+−
+dex
+R⊙
+K
+
+Reference
+Ma24
+Ma24
+Ne14
+Ma24
+Ma24
+This work
+Ma18
+This work
+Ma18
+
+days
+
+1.580404531+0.000000018
+−0.000000017
+0.11589 ± 0.00016
+14.97+0.12
+−0.14
+0.264+0.020
+−0.023
+0.0062+0.0079
+−0.0044
+14.38+0.57
+−0.56
+88.980+0.094
+−0.085
+2455701.413328+0.000066
+−0.000059
+
+days
+−
+−
+−
+−
+m s−1
+deg
+days (BJDTDB )
+
+Ma24
+Ma24
+Ma24
+Ma24
+Ma24
+Ma24
+Ma24
+Cl21
+
+Notes. (*) For simplicity, we write log for log10 and ln for loge . (**) The literature values from Mallonn et al. (2018) were used to define the priors
+adopted in the inversion and in the simulations used for UnSPOTTER. The rows labelled “this work” report posterior summaries from the inversion.
+References. Ne14: Newton et al. (2014); Ma18: Mallonn et al. (2018); Cl21: Cloutier et al. (2021); Ma24: Mahajan et al. (2024).
+
+ture photometry was performed with AstroImageJ (Collins et al.
+2017), selecting an optimal aperture size that minimised the root
+mean square error (RMS) of the resulting relative fluxes.
+MuSCAT2 (Narita et al. 2019) is a four-colour simultaneous
+imaging instrument mounted on the 1.52 m Telescopio Carlos
+Sánchez at the Teide Observatory, Spain. It employs four separate CCDs to simultaneously capture images in four photometric
+bands: g, r, i, and zs . MuSCAT2 uses four Princeton Instruments
+PIXIS 1024B-series CCD cameras (e2v CCD47-10 sensors), one
+per band, providing a 7.4 ′ × 7.4 ′ FOV (0.44 arcsec/pixel). The
+raw data were reduced using the MuSCAT2 pipeline (Parviainen
+et al. 2019), which performs dark and flat field calibrations, and
+computes aperture photometry for the target and several stars in
+the field.
+The T90 telescope at Observatorio de Sierra Nevada (OSN)
+is a 90 cm Ritchey-Chrétien telescope equipped with a CCD
+camera Andor Ikon-L DZ936N-BEX2-DD 2k×2k with an FOV
+of 13.2 ′ × 13.2 ′ (0.387 arcsec/pixel). Typically, 20 exposures
+were obtained in each of the V and R filters per night, with exposure times of 150 s and 120 s, respectively. Each CCD frame
+was corrected in a standard way for bias and flat-fielding. We
+performed aperture photometry testing different aperture sizes
+to select the optimal ones.
+In all cases, systematic trends were corrected using differential photometry with the brightest reference stars in the field that
+showed no variability. Then, we removed outliers and measurements affected by poor observing conditions or low signal-tonoise ratio using 3-sigma clipping. We binned intra-night points
+into nightly means using inverse-variance weighting, and propagated uncertainties accordingly. After these quality cuts, we retained all 22 TJO I-band nights, 29 out of 33 OSN nights and
+all 37 MuSCAT2 nights. We also obtained TJO B-band data (22
+Article number, page 8 of 22
+
+Table 2: Summary of observational datasets used in this study.
+Instrument
+TJO
+OSN
+MuSCAT2
+CARMENES
+
+Period
+May–Oct 2023
+Jun–Sep 2023
+May–Oct 2023
+Jun–Sep 2023
+
+Span (days)
+136
+88
+139
+94
+
+Nused
+22
+29
+37
+26
+
+Notes. The period indicates the approximate monitoring window, and
+the span gives the elapsed time between the first and last observations
+used in the analysis. Nused is the number of nightly binned points retained after quality cuts, reported per band or time series, i.e. effectively
+the number of nights retained.
+
+nights), but excluded them from the analysis due to insufficient
+precision.
+3.2.2. Spectroscopy
+
+We also monitored GJ 1214 with the CARMENES instrument,
+a high-resolution, dual-channel spectrograph operating from the
+3.5 m telescope of the Calar Alto Observatory (Quirrenbach et al.
+2018). It simultaneously captures stellar spectra in two wavelength ranges: visible-red (520–960 nm) and near-infrared (960–
+1710 nm), with resolving powers of 94 600 and 80 400, respectively.
+The CARMENES spectra were processed with the
+CARMENES caracal7 pipeline (Caballero et al. 2016). We derived RVs, FWHM, and BIS from the CARMENES data using
+7
+
+CARMENES Reduction And CALibration.
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+the raccoon8 pipeline (Lafarga et al. 2020). The RVs were corrected for nightly zero-points, instrumental drift, and secular acceleration (Ribas et al. 2023). Outlier removal was conducted
+using 3-sigma clipping. After quality cuts, we retained 26 out of
+30 CARMENES epochs. To isolate stellar activity signals, we
+subtracted the known planet-induced signal from the RV time
+series using the orbital parameters listed in Table 1. We refer to
+the resulting time series as the RV residuals.
+3.2.3. JWST/NIRSpec transmission spectroscopy
+
+We use the JWST/NIRSpec G395H transmission spectrum of
+GJ 1214 b from Schlawin et al. (2024), based on two transits
+observed on UT 2023-07-18 and UT 2023-07-19 (MANATEE
+GTO-1185) covering 2.8–5.1 µm. These two observed transits
+are hereafter referred to as t143 and t145 , respectively, where
+the subscript denotes the integer part of the mid-transit time in
+BJDTDB −2460000 days; e.g. t143 has T c ≃ 143.93 days. Schlawin
+et al. (2024) extracted the spectra with two independent pipelines
+(tshirt and Eureka!), hence we adopt the published wavelength bins and transit-depth measurements from both reductions
+for comparison with our predicted stellar-contamination corrections. Visual inspection and the analysis in Schlawin et al. (2024)
+show no evidence for spot-crossing anomalies at the achieved
+precision; we therefore treat stellar heterogeneities as unocculted
+and exclude simulated configurations that would produce spot
+crossings along the transit chord.
+
+4. Results
+Here, we present the application of our two stellar activity correction frameworks—inverse modelling and deep learning—to
+the ground-based monitoring and JWST/NIRSpec observations
+of GJ 1214 b. We analysed two distinct epoch pairs: the observed JWST/NIRSpec transits (t143 and t145 ), hereafter “observed epochs”, and, following the same notation, the pair of
+transits closest to the photometric minimum (t191 and t192 ), hereafter “activity maximum epochs”, since under our adopted spotonly modelling they correspond to a local activity maximum, i.e.
+a larger relative contribution of the cooler component to the discintegrated flux.
+In order to cover the full JWST/NIRSpec G395H wavelength range and to examine the wavelength dependence of the
+correction beyond it, we adapted for use in StarSim the µresolved specific-intensity spectra Iλ (µ) from the state-of-the-art
+NewEra PHOENIX models (Hauschildt et al. 2025). We used
+spectra computed at 127 µ values for log g = 4.5, 5.0, 5.5 and
+T eff = 2300–3500 K, spanning the stellar parameter space required for GJ 1214. In the present analysis, we compute corrections over 0.4–12 µm, while comparisons with the published
+JWST/NIRSpec transmission spectrum are restricted to the observed G395H range.
+4.1. Inverse modelling correction framework
+
+We used the inverse modelling approach detailed in Section
+2.3 to fit the monitoring multi-band photometry, RVs and spectroscopic activity indicators with StarSim’s inverse mode. We
+adopted the conservative priors informed by previous studies
+and initial tests found in Table 3. The remaining stellar parameters were fixed to the values found in Table 1. In addition, we
+8
+Radial velocities and Activity indicators from Cross-COrrelatiON
+with masks. https://github.com/mlafarga/raccoon
+
+Table 3: Inversion priors.
+Parameter
+ϕsp
+θsp
+rsp
+∆T sp ∗
+Prot ∗
+
+Prior Distribution
+U(0, 360)
+U(0, 180)
+U(0, 20)
+NTr (372, 182, 0, 900)
+NTr (125, 5, 100, 150)
+
+Units
+deg
+deg
+deg
+K
+days
+
+Notes. (*) NTr (µ, σ, a, b) denotes the truncated normal distribution with
+mean µ, standard deviation σ, lower bound a and upper bound b. For
+stellar parameters, truncated normal priors are based on values found in
+Table 1, truncated within physical and/or model limits.
+
+Table 4: Spot-number selection using ∆AIC relative to the minimum AIC value.
+Nsp
+1
+2
+3
+4
+5
+
+∆AIC
+26.683
+2.302
+2.943
+0.000
+4.605
+
+Notes. ∆AIC B AICN −minN AICN for the suite of fixed-Nsp inversions.
+
+fixed parameters that are not constrained by the available monitoring: the convective shift to CS = 0, motivated by the results
+of Liebing et al. (2021), who found no net convective blueshift
+or redshift for stars below ∼ 4000 K; we assumed no differential
+rotation (dΩ = 0), and adopted a constant spot-evolution law,
+i.e. each active region was assumed to keep a fixed size throughout its lifetime. Each inversion evaluated Nsteps = 1000 random
+draws of the stellar parameters and ran Niters,SA = 7000 SA iterations. We adopt Nsp = 4 for our analysis, as favoured by the AIC
+(Table 4). Full diagnostics for ℓ̂N , ∆ℓ̂, AIC and BIC are reported
+in Appendix C.
+Figure 3 illustrates the mean spot-covering multiplicity for
+the host star, folded to the hemisphere opposite to the transit chord (overlaps add) to account for the degeneracy between
+hemispheres in systems with a spin angle close to 90 deg, and the
+posterior distribution of the fitted global parameters. Here, the
+multiplicity at a given surface element is defined as the average
+number of spots covering that element across the retained inversion solutions, with overlaps adding. It is therefore not a covering fraction and can exceed unity. The corresponding surface
+configurations at the JWST epochs and near activity maximum
+shown in the left and middle panels, respectively, indicate that
+the retained solutions preferentially place spot coverage at high
+latitudes. The posterior distributions of ∆T sp and Prot inferred
+by the inversion are consistent with the literature estimates from
+Mallonn et al. (2018) adopted in Table 1 (right panel of Fig. 3).
+The disc-map panels shown in this figure should be interpreted as an ensemble diagnostic, not as uniquely retrieved surface images. Darker colours indicate larger mean spot-covering
+multiplicity, i.e. surface elements that are covered more often
+by spots across the retained inversion solutions at that epoch;
+they do not encode spot temperature, intensity, or contrast. High
+values in adjacent surface elements can arise from different
+spot placements across solutions and should not be interpreted
+as a single large spot. Because several distinct spot configuraArticle number, page 9 of 22
+
+A&A proofs: manuscript no. aanda
+
+tions reproduce the monitoring data comparably well, we further
+summarised the retained inversion ensemble with a K-medoids
+clustering analysis of the full spot configurations. This favours
+K = 5 recurring surface families. Figure 4 shows the corresponding cluster-conditional spot-covering maps for the representative
+epoch t145 , illustrating that the inversion does not return a unique
+surface map, but rather a small number of recurrent high-latitude
+spot configurations. The clustering metric, K-selection diagnostic, and additional representative medoid plots are given in Appendix D.
+The multi-band light curves exhibit a coherent lowamplitude rotational modulation that is reproduced by the inversion models across filters, as shown in the left panels of Fig. 5,
+indicating a stable large-scale asymmetry over the monitoring
+baseline. The lower left panel of Fig. 5 also shows the spot filling
+factor ff sp predicted by the retained inversion solutions, defined
+as the ratio of the projected area of visible active regions to the
+projected stellar disc area. This is therefore a model-dependent
+geometric quantity, computed from the explicit surface maps at
+each epoch, and depends on the spot distribution, visibility, and
+projection effects. It should not be directly identified with filling
+factors inferred from other prescriptions, such as disc-integrated
+spectroscopic multi-component fits, which instead infer fluxor spectrum-weighted component fractions from the unresolved
+stellar spectrum and typically do not explicitly model the surface
+geometry or its associated centre-to-limb and chord-versus-disc
+effects.
+A direct comparison can be made with Mallonn et al. (2018),
+who also inferred projected spot filling factors for GJ 1214 using
+StarSim. Their values of approximately 5–10% during the more
+active seasons of their monitoring are somewhat larger than the
+∼0.5–4% inferred here, although our value near activity maximum (3.8±1.7% at t191 ) approaches the lower end of their range.
+Given the different observing epochs and the long-term evolution of GJ 1214 reported by Mallonn et al. (2018), our results
+are therefore qualitatively consistent with previous evidence for
+time-variable spot coverage at the percent level.
+In contrast, the RV residuals, BIS and FWHM show comparatively weak variability and are also reproduced by the joint fit
+(Fig. 5, right). Fitting the photometry and spectroscopic indicators jointly therefore disfavours solutions that match the photometric modulation by invoking large spot-induced Doppler signals, helping restrict the allowed spot latitudes, coverage and
+temperature contrast.
+4.2. Deep learning correction framework
+
+We applied the UnSPOTTER correction framework described in
+Section 2.4 to GJ 1214, performing Nsims = 100 000 simulations,
+and drawing stellar and planet parameters from the priors in Table 6. The noise augmentation (Section 2.4.1) was instantiated
+using the actual GJ 1214 data for Nnoisy = 6 realisations. We use
+timestamps in BJDTDB (days). For the temporal normalisation
+(Section 2.4.2), we set tref = 2 460 000 d and tscale = 1 d.
+We optimised the NN hyperparameters for t145 using Optuna
+and adopted the best-performing configuration, listed in Table 5,
+for all four epoch-specific ensembles of M = 20 independently
+initialised networks for each transit, with D = 50 Monte Carlo
+dropout passes for each of R = 1000 realisations of the input
+sequence. The models share the same input representation and
+output wavelength grid, motivating a common architecture and
+training configuration to keep the comparison between epochs
+controlled, while each ensemble is trained independently.
+Article number, page 10 of 22
+
+Table 5: NN hyperparameters selected using Optuna.
+Parameter
+dtemp
+demb
+dmodel
+Nblocks
+Nheads
+dFFN
+dropouttr
+Ndense
+ddense
+dropoutdense
+η0
+Batch size
+
+Search space
+{4, 5, . . . , 16}
+{2, 3, . . . , 8}
+{16, 32, 64, 96, 128}
+{1, 2, 3, 4, 5}
+{2, 3, . . . , 8}
+{64, 128, 256}
+[0, 0.5]
+{1, 2, 3}
+{64, 128, 256, 512}
+[0, 0.5]
+LogUniform(10−4 , 10−3 )
+{32, 64, 128, 256}
+
+Adopted value
+14
+4
+32
+4
+4
+128
+8.47 × 10−3
+2
+128
+7.51 × 10−2
+4.61 × 10−4
+64
+
+Notes. Trials with dmodel mod Nheads , 0 were pruned to enforce an integer attention head dimension. LogUniform(a, b) denotes a distribution
+for which log x is sampled uniformly between log a and log b.
+
+Generating the synthetic dataset on a machine equipped with
+two Intel Xeon E5-2690 v4 CPUs (28 physical cores in total) required approximately 348 h (14.5 days) for the four epochs considered here. Training UnSPOTTER on a single NVIDIA Tesla
+V100 GPU required approximately 127 h (5.3 days) for all four
+epochs.
+We evaluate UnSPOTTER on the independent synthetic test
+sets before applying it to the observations. Figure 6 shows
+the wavelength-dependent mean absolute error (MAE) of
+the predicted stellar-contamination spectrum. Across the four
+epoch-specific NN ensembles, the test-set MAE over the 0.4–
+12 µm range is 14.29–14.93 ppm, with corresponding root mean
+squared errors (RMSEs) of 26.68–27.22 ppm. The comparable
+test errors support the suitability of this configuration across
+the four epochs. The larger errors towards the optical reflect
+the stronger wavelength dependence of the stellar-contamination
+signal in this regime.
+The uncertainty calibration described in Sect. 2.4.4 yields
+multiplicative scale factors s of about 1.9 for the observed
+epochs (t143 and t145 ) and 2.4 for the activity-maximum epochs
+(t191 and t192 ). These factors adjust the absolute scale of the uncertainty intervals to achieve 68% coverage while preserving
+their wavelength-dependent structure and case-to-case variation.
+The calibrated intervals remain close to the nominal 68% coverage over most of the wavelength range, becoming mildly conservative towards optical wavelengths at the activity-maximum
+epochs, by about 4 percentage points.
+We also tested the dependence of the predictive accuracy on
+the number of independent training simulations and found that
+the adopted training-set size lies in a regime of diminishing returns: increasing the training sample reduces the mean test MAE
+by an amount comparable to the run-to-run dispersion between
+independently trained networks (Appendix E).
+4.3. Predicted stellar contamination
+
+Figure 7 shows the posterior summaries of ∆p2 (λ) over 0.4–
+12 µm for the inversion and UnSPOTTER frameworks, for the
+transits corresponding to the JWST observations (t143 , t145 ). The
+inferred corrections are epoch dependent. At the observed JWST
+epochs (t143 , t145 ), both frameworks predict corrections with
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+Fig. 3: Spot coverage diagnostics at t145 (left) and t191 (middle) from the inversion. The colour scale shows the mean spot-covering
+multiplicity (expected number of spots covering each surface element, overlaps add) across retained inversion solutions, after folding
+to the hemisphere opposite to the transit chord for visualisation. The transit chord band is overplotted in grey. The annotated ff sp is
+the disc-integrated mean spot filling factor evaluated at that epoch. Right: posterior distributions of the global parameters inferred
+by the inversion.
+
+Fig. 4: Cluster-conditional spot-covering multiplicity maps for the retained inversion solutions at t145 , obtained from the K-medoids
+clustering analysis. The colour at a given surface element indicates the mean spot-covering multiplicity, i.e. the average number of
+spots covering that element across the solutions in the corresponding cluster, after folding to the hemisphere opposite to the transit
+chord (overlaps add). White curves show the spot outlines of the corresponding cluster medoids, and the transit chord band is shown
+in grey. The bottom right panel shows the medoid of the largest cluster at t145 . This is a representative discrete spot configuration
+from the dominant surface family, included to contrast with the ensemble coverage maps shown elsewhere.
+maximum–minimum differences below ∼20 ppm and weakly
+wavelength-dependent across the NIRSpec/G395H range. For
+comparison, Fig. 8 shows the same as Fig. 7 but for transits
+at the epochs near the photometric minimum or local activity maximum (t191 , t192 ). Both frameworks predict larger, structured corrections, with a maximum–minimum difference of up
+to ∼100 ppm over 2.6–5.5 µm. We report pairwise summaries for
+(t143 , t145 ) because the published JWST/NIRSpec G395H transmission spectrum combines the two observed transits. We use
+the same paired presentation for (t191 , t192 ) for consistency. The
+two transits within each epoch pair yield mutually consistent correction posteriors: for a given framework, the posterior means of
+the two transits differ by ≲ 10 ppm, well within the corresponding uncertainty intervals (see Appendix G for the individualtransit corrections). Figure 9 compares the corresponding predictions over 2.6–5.5 µm to the Schlawin et al. (2024) spectrum
+
+(centred at zero for visual clarity). The analogous inversion comparison is shown in Appendix F (Fig. F.1).
+The principal structures discussed by Schlawin et al. (2024)
+are the increased transit depths near 4.3 µm and 2.8 µm, attributed to possible CO2 absorption, together with CH4 around
+3.3 µm. At the observed epochs, our predicted stellar-activity
+corrections are considerably smaller and more weakly chromatic
+than these features and do not reproduce their spectral structure.
+The predicted correction therefore leaves the candidate molecular features essentially unchanged.
+We also examine whether the predicted corrections are compatible with the earlier HST/WFC3 transmission spectrum of
+Kreidberg et al. (2014) in Appendix H (Fig. H.1).
+To quantify how precisely the stellar-contamination correction can be inferred from the monitoring data, Fig. 10 shows
+σ68 , the half-width of the calibrated 68% PI, for the UnSPOTTER
+Article number, page 11 of 22
+
+A&A proofs: manuscript no. aanda
+
+Fig. 5: Inversion model fits to the monitoring time series. Left: photometric light curves from TJO and OSN (top) and MuSCAT2
+(middle), with the corresponding StarSim spot filling factor (bottom). Right: RV residuals and activity indices from CARMENES.
+Table 6: Simulation intervals for the stellar (top) and planet (bottom) parameters for the deep learning correction framework.
+Stellar parameter
+Effective temperaturea
+Spot temperature contrasta
+Mass
+Radius
+Surface gravitya
+Convective shiftb
+Differential rotationc
+Inclinationd
+Rotation period
+Number of spotse
+Spot radius f
+Spot longitude
+Spot colatitudeg
+
+Symbol
+T⋆
+∆T sp
+M⋆
+R⋆
+log g
+CS
+dΩ
+i⋆
+Prot
+Nsp
+rsp
+ϕsp
+θsp
+
+Unit
+K
+K
+M⊙
+R⊙
+dex
+CS⊙
+dΩ⊙
+deg
+days
+−
+deg
+deg
+deg
+
+StarSim simulation interval
+NTr (3101, 43, 2300, 3500)
+NTr (372, 182, 0, T ⋆ − 2300)
+NTr (0.1820, 0.0042, 0, 1)
+NTr (0.2162, 0.0025, 0, 1)
+NTr (5.0286, 0.0088, 4.5, 5.5)
+U(0, 0.5)
+0
+90
+NTr (125, 5, 0, 300)
+U{2, 10}
+2
+ExpTr (Nsp
+/200, 1, 30)
+U(0, 360)
+
+
+◦
+90◦ + 180
+[arccos
+U
+1 − arccos U 2 ] [0,θ ]∪[θ ,180◦ ]
+π
+
+Orbital period
+Planet-to-star radius ratio
+Impact parameter
+RV semi-amplitude
+Transit midpointh
+
+Pp
+p
+b
+K
+Tc
+
+days
+−
+−
+m s−1
+days (BJD − 2460000)
+
+NTr (1.580404531, 0.000000018, 1.5804, 1.5805)
+NTr (0.11589, 0.00016, 0.1, 0.2)
+NTr (0.264, 0.023, 0, 1)
+NTr (14.38, 0.57, 0, 100)
+NTr (−4298.586672, 0.000066, −4298.7, −4298.5)
+
+−
+
++
+
+Notes. (a) The lower/upper limits are chosen since the stellar atmosphere models have T ⋆ ranging from 2300 K to 3500 K and log g from 4.5 dex to
+5.5 dex. (b) In units of the solar convective shift CS⊙ . (c) In units of the solar differential rotation dΩ⊙ . (d) Defined from 0◦ (pole-on) to 180◦ (opposite
+pole-on), with i⋆ = 90◦ corresponding to equator-on. (e) U{a, b} denotes a discrete uniform distribution over the integers a, . . . , b, b ≥ a. This is
+distinct from U(a, b), a continuous uniform distribution over the real interval (a, b). (f) ExpTr (λ, a, b) denotes the truncated exponential distribution
+λe−λ(x−a)
+(g)
+with rate parameter λ, lower bound a, and upper bound b, i.e. with PDF f (x) = 1−e
+U1,2 ∼ U(0, 1), and the subscript denotes
+−λ(b−a) , a ≤ x ≤ b.
+180◦
+truncation to avoid spot crossings, with θ± = π arccos(b ∓ p) ± (rsp + δ), where δ is a small angular margin (accounting for the StarSim grid
+resolution) to ensure the spot and planet are not assigned to the same surface cell. (h) Epoch based on Cloutier et al. (2021).
+Article number, page 12 of 22
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+Fig. 6: UnSPOTTER validation on test set simulations. Mean absolute error of the predicted stellar-contamination spectrum as a
+function of wavelength.
+
+Fig. 7: Activity correction ∆p2 (λ) over 0.4–12 µm for the observed JWST epochs (t143 , t145 ).
+predictions at the two epoch pairs. Smaller values correspond to
+more tightly constrained corrections. Across the JWST/NIRSpec
+G395H range, the uncertainty of the correction is typically of order 10–20 ppm or lower for the observed epochs and remains
+at the 20–30 ppm level or lower near activity maximum. The
+mean half-width across this range is 12.4 ppm for the observed
+epoch pair and 19.7 ppm for the activity-maximum pair. Over the
+broader 0.4–12 µm range, the uncertainty increases towards the
+blue edge, reaching ∼35 ppm for the observed epochs and ∼60
+ppm near activity maximum close to λ ∼ 0.4 µm. From roughly
+λ ≳ 1 µm onwards, the correction precision is below 30 ppm.
+
+5. Discussion
+The inversion and UnSPOTTER yield consistent corrections for
+GJ 1214. This agreement provides a robustness check: the two
+approaches are sensitive to different modelling risks (discrete
+surface-family assumptions for the inversion; training domain
+coverage/generalisation for the NNs), so their agreement reduces
+
+Fig. 8: Same as Fig. 7, but for epochs near activity maximum
+(t191 , t192 ).
+the likelihood that the inferred chromatic structure is methodspecific.
+The two methods should therefore be interpreted as complementary tools with different roles, rather than as interchangeable
+estimators. The inversion provides interpretability (maps and
+physical parameters) and diagnostics when fits or assumptions
+fail. UnSPOTTER naturally marginalises over a broader activity
+parameter set defined by the simulation priors, and is designed
+to provide the sharper predictive correction once the target is
+well represented by the training domain. Using both therefore
+separates explanation (what surface maps best explain the data,
+and what ∆p2 follows) from prediction (averaging over many
+surface maps consistent with stars and monitorings like these,
+what ∆p2 should we expect), and flags regimes where either the
+monitoring is insufficient or the NNs are out-of-distribution.
+The uncertainty bands of the two frameworks also differ in a
+meaningful way. In the inversion, the quoted interval is obtained
+from the spread of ∆p2 (λ) across all retained surface-map solutions that reproduce the monitoring comparably well. Because
+the inversion is formulated at the level of explicit spot configurations, this spread reflects not only the uncertainty in the contamination spectrum itself, but also residual degeneracies among the
+reconstructed surface maps within the adopted four-spot model,
+as well as possible mismatch between that simplified model and
+the true stellar photosphere. Different four-spot configurations
+can fit the monitoring similarly well while still producing somewhat different corrections, and this effect can be amplified if the
+true surface is more complex than the adopted model, so that several approximate four-spot reconstructions reproduce the monitoring comparably well. We therefore interpret the inversion interval as reflecting both map-level degeneracy and model uncertainty within the adopted inversion framework. These map-level
+degeneracies thus broaden the inversion interval. The choice of
+Nsp = 4 is deliberate: it provides a practical balance between fit
+quality and model complexity, while avoiding the stronger degeneracies and convergence difficulties that arise for a higher
+number of spots. UnSPOTTER, by contrast, is trained to predict
+∆p2 (λ) directly from the monitoring observables, and can therefore marginalise more efficiently over surface-configuration differences that are weakly constrained by the data but have limited
+relevance for the final correction. In our application this leads to
+narrower uncertainty intervals, suggesting that the NN provides
+Article number, page 13 of 22
+
+A&A proofs: manuscript no. aanda
+
+Fig. 9: Comparison of predicted activity corrections over the JWST/NIRSpec G395H range with the transmission spectrum from
+Schlawin et al. (2024) (both tshirt and Eureka! reductions), obtained using UnSPOTTER. Left: observed epochs (t143 , t145 ). Right:
+epochs near activity maximum (t191 , t192 ). The same published JWST/NIRSpec transmission spectrum is shown in both panels.
+Curves and data are centred around zero for visual clarity. The purple CH4 and green CO2 fills are illustrative molecular profiles
+based on petitRADTRANS calculations (Mollière et al. 2019; Blain et al. 2024), shown at arbitrary vertical scale.
+
+Fig. 10: Half-width of the calibrated 68% predictive interval for
+the UnSPOTTER stellar-contamination corrections.
+a more precise predictive estimate of the stellar-contamination
+correction while remaining consistent with the inversion at the
+level of the posterior means.
+The results also show a clear epoch dependence: the corrections are smallest at the observed epochs (t143 , t145 ), near a
+photometric maximum, and largest near the photometric minimum (t191 , t192 ). This is expected as, under our adopted twocomponent model, a photometric maximum corresponds to
+a smaller contribution of the cooler component to the discintegrated flux, reducing the mismatch between the transit chord
+and the disc average and hence yielding smaller ∆p2 .
+At the observed JWST epochs, the predicted corrections
+across the NIRSpec/G395H range remain well below the scale of
+the tentative spectral features reported by Schlawin et al. (2024),
+suggesting that stellar spots are unlikely to be the dominant origin of those features in the published transmission spectrum.
+In contrast, if the observations had been scheduled at activity
+Article number, page 14 of 22
+
+maximum, the predicted peak-to-peak amplitudes are comparable to, and in places exceed, the reported spectral structure. Crucially, this highlights that visit timing relative to the activity cycle can determine whether stellar contamination is negligible or
+retrieval-limiting without an explicit correction.
+The largest differences among correction frameworks occur
+towards the blue edge of our plotted range (λ ∼ 0.4 µm), particularly near activity maximum. Although this regime lies closer in
+wavelength to the monitoring photometry than the mid-infrared
+does, the bluest monitoring bands are also the noisiest and we excluded the B-band data from the analysis. In addition, spot contrast becomes more pronounced towards shorter wavelengths,
+so a given uncertainty or bias in the parameters that control it
+produces a larger effect on the inferred corrections. This regime
+is therefore plausibly more affected by modelling systematics
+and simulation–reality mismatch. This is consistent with recent
+JWST observations of TOI-3884, where empirical M-dwarf spot
+contrasts are reproduced by 1D atmosphere models at λ ≳ 1 µm
+but are underestimated at shorter wavelengths (Murray et al.
+2026).
+The quality of the inferred stellar-contamination corrections
+can be improved mainly through better physical inputs and
+better monitoring. On the modelling side, the physical accuracy of the corrections will improve as more realistic specificintensity libraries and active-region spectra become available,
+in particular improved centre-to-limb behaviour and magneticregion contrasts from modern 3D MHD calculations. On the observational side, denser and more contemporaneous monitoring
+would improve both approaches. In particular, better rotationalphase coverage and denser sampling close to the transmissionspectroscopy epochs would constrain the activity state more
+tightly, while improved precision and wavelength coverage in
+the bluest photometric bands would help at short wavelengths,
+where the corrections are most sensitive to spot contrast. Combining multi-band photometry with high-quality spectroscopic
+activity indicators remains especially valuable for reducing the
+main activity degeneracies, such as between spot surface coverage and temperature contrast. Extensions that include occulted
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+heterogeneities, when warranted by the data quality, would
+also broaden the applicability of the framework. In this sense,
+the inversion is useful for diagnosing which aspects of the
+activity model and monitoring are weakly constrained, while
+UnSPOTTER is particularly well-suited to delivering precise corrections once trained within an appropriate simulation domain.
+Application of UnSPOTTER to other active stars would require target-specific simulations using suitable stellar intensity
+spectra and stellar and activity priors, with synthetic simulations
+matched to the observed timestamps and uncertainties. The network would then be retrained, validated and calibrated for the
+new application. The required sampling and phase coverage depend on the complexity and temporal evolution of the activity
+pattern, as well as the precision and type of monitoring available.
+For sufficiently stable patterns, phase coverage can be accumulated across several rotations.
+Contemporaneous observations are key to constraining the
+rotational phase and activity state at the transmission spectroscopy epoch, allowing the correction to incorporate information about the star during that particular visit rather than relying
+only on its long-term activity level.
+
+6. Conclusions
+In this work, we present two frameworks, inversion and
+UnSPOTTER, that use ground-based monitoring around transmission spectroscopy observations to produce epoch-specific chromatic corrections to stellar contamination, with uncertainties that
+can be propagated to atmospheric retrievals.
+We applied these frameworks to the planetary system hosted
+by GJ 1214. We recover consistent corrections at the JWST
+epochs using both methodologies, which clearly suggest that
+observations occurred at a favourable activity phase with low
+chromatic contamination. For UnSPOTTER, the inferred stellarcontamination corrections can be constrained to a precision of
+∼15 ppm across the JWST/NIRSpec G395H range for the observed epochs. The uncertainty increases towards the blue edge
+of the broader 0.4–12 µm range, reaching about 35 ppm for
+the observed epochs and about 60 ppm near activity maximum
+around λ ∼ 0.4 µm, while from roughly λ ≳ 1 µm onwards it
+remains below the 30-ppm level.
+A counterfactual evaluation suggests that the same system
+would imprint strongly chromatic contamination that could plausibly mimic atmospheric features near the local activity maximum (photometric minimum), highlighting the key value of
+monitoring-informed scheduling and activity correction to accurately interpret transmission spectra.
+The inversion yields a set of interpretable surface maps consistent with the monitoring data, rather than a single unique
+reconstruction. In particular, the clustering analysis shows that
+the retained inversion solutions organise into a small number
+of recurrent surface families, providing a useful diagnostic of
+the remaining map degeneracy and of which aspects of the inferred stellar-surface structure are robust. For GJ 1214, these recurrent families are high-latitude, indicating that while the exact
+spot map remains non-unique, the broader stellar-surface structure is more robustly constrained. UnSPOTTER marginalises over
+a broader ensemble of spot configurations learned from simulations, which makes the predicted correction less sensitive to
+nuisance surface-map degeneracies that are poorly constrained
+by the monitoring data but have limited impact on the inferred
+correction. The two methods are complementary: the inversion
+provides physical interpretability; the NNs provide sharper constraints on the stellar contamination corrections. The inversion
+
+can also inform the simulation priors and noise model used to
+train the NNs. In our target- and epoch-specific implementation,
+the NNs carry an upfront training cost, but then enable rapid inference. This makes UnSPOTTER particularly well-suited to scalable uses (e.g. across many epochs/targets within a trained domain).
+This methodology can potentially be extended to other active stars with rotational modulation. Such applications would
+require target-specific simulations, retraining, and validation
+tailored to the available monitoring data. With these conditions, given photometric and/or spectroscopic monitoring around
+transmission spectroscopy observations, the framework may deliver activity-level forecasts for scheduling and consistent corrections for atmospheric analyses, supporting high-precision exoplanet atmosphere characterisation for JWST-class transmission spectroscopy and future missions (e.g. Ariel).
+Acknowledgements. We thank the two anonymous referees and the editor
+for their constructive comments and suggestions, which helped improve the
+manuscript. We thank Mark R. Swain for a helpful discussion. This publication
+has been made possible by funding from the European Research Council (ERC)
+under the European Union’s Horizon Europe programme (ERC Advanced Grant
+SPOTLESS; no. 101140786). Views and opinions expressed are however those
+of the author(s) only and do not necessarily reflect those of the European Union
+or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them. Financial support has also been
+provided by Spanish grants PID2020-120375GB-I00, PID2021-125627OB-C31,
+PID2022-137241NB-C43, PID2023-150491NB-I00, and PID2024-158486OBC31 funded by MCIU/AEI/10.13039/501100011033 and by “ERDF A way of
+making Europe”, by MCIU/AEI grant CNS2022-136050, and by the Generalitat de Catalunya via SGR 01526/2021 and the CERCA programme. This work
+was also partly supported by the Spanish program Unidad de Excelencia María
+de Maeztu CEX2020-001058-M awarded to ICE and Severo Ochoa CEX2021001131-S awarded to IAA, financed by MCIN/AEI/10.13039/501100011033,
+and by the MaX-CSIC Excellence Award MaX4-SOMMA-ICE, and by the
+Marie Skłodowska-Curie Actions grant agreement No 101149286 (INCITE). We
+thank Calar Alto Observatory for allocation of director’s guaranteed time to this
+programme (DGT.23A.313). Data were partly collected with the 90-cm telescope
+at Sierra Nevada Observatory (OSN), operated by the IAA-CSIC. The Joan Oró
+Telescope (TJO) at the Montsec Observatory (OdM) is owned by the Catalan
+Government and operated by the Institute of Space Studies of Catalonia (IEEC).
+This article is based on observations made with the MuSCAT2 instrument, developed by ABC, at Telescopio Carlos Sánchez operated on the island of Tenerife
+by the IAC in the Spanish Observatorio del Teide. This work is partly supported
+by JSPS KAKENHI Grant Numbers JP24H00017, JP24K00689, JP24K17083,
+JP25K24620, JP26H01402, JP26K00755, and JSPS Grant-in-Aid for JSPS Fellows Grant Number JP24KJ0241. We acknowledge financial support from the
+Agencia Estatal de Investigación of the Ministerio de Ciencia e Innovación
+MCIN/AEI/10.13039/501100011033 and the ERDF “A way of making Europe”
+through projects PID2021-125627OB-C32 and PID2024-158486OB-C32. This
+work is supported by the European Union (ERC AdvG SPEAR, GA 101200674).
+Views and opinions expressed are however those of the authors only and do
+not necessarily reflect those of the European Union or the European Research
+Council. Neither the European Union nor the granting authority can be held responsible for them. This work is part of the first author’s doctoral thesis, within
+the framework of the Doctoral Program in Physics at the Universitat Autònoma
+de Barcelona. The data production, processing and analysis tools for this paper
+have been developed, implemented and operated in collaboration with the Port
+d’Informació Científica (PIC) data center. PIC is maintained through a collaboration agreement between the Institut de Física d’Altes Energies (IFAE) and
+the Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas
+(CIEMAT).
+
+References
+Abadi, M., Agarwal, A., Barham, P., et al. 2016, arXiv e-prints,
+arXiv:1603.04467
+Ahrer, E.-M., Radica, M., Piaulet-Ghorayeb, C., et al. 2025, ApJ, 985, L10
+Akaike, H. 1974, IEEE Transactions on Automatic Control, 19, 716
+Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. 2019, arXiv e-prints,
+arXiv:1907.10902
+Anglada-Escudé, G., Amado, P. J., Barnes, J., et al. 2016, Nature, 536, 437
+Anglada-Escudé, G., Rojas-Ayala, B., Boss, A. P., Weinberger, A. J., & Lloyd,
+J. P. 2013, A&A, 551, A48
+
+Article number, page 15 of 22
+
+A&A proofs: manuscript no. aanda
+Ardévol Martínez, F., Min, M., Kamp, I., & Palmer, P. I. 2022, A&A, 662, A108
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022, ApJ, 935,
+167
+Baroch, D., Morales, J. C., Ribas, I., et al. 2020, A&A, 641, A69
+Beeck, B., Schüssler, M., Cameron, R. H., & Reiners, A. 2015, A&A, 581, A42
+Berta, Z. K., Charbonneau, D., Bean, J., et al. 2011, ApJ, 736, 12
+Bhatia, T. S., Panja, M., Cameron, R. H., & Solanki, S. K. 2025, A&A, 693,
+A264
+Blain, D., Mollière, P., & Nasedkin, E. 2024, The Journal of Open Source Software, 9, 7028
+Boisse, I., Bonfils, X., & Santos, N. C. 2012, A&A, 545, A109
+Branch, M. A., Coleman, T. F., & Li, Y. 1999, SIAM Journal on Scientific Computing, 21, 1
+Caballero, J. A., Guàrdia, J., López del Fresno, M., et al. 2016, in Society
+of Photo-Optical Instrumentation Engineers (SPIE) Conference Series, Vol.
+9910, Observatory Operations: Strategies, Processes, and Systems VI, ed.
+Peck, A. B., Seaman, R. L., & Benn, C. R., 99100E
+Cáceres, C., Kabath, P., Hoyer, S., et al. 2014, A&A, 565, A7
+Carnall, A. C. 2017, arXiv e-prints, arXiv:1705.05165
+Chakraborty, H., Lendl, M., Akinsanmi, B., Petit dit de la Roche, D. J. M., &
+Deline, A. 2024, A&A, 685, A173
+Charbonneau, D., Berta, Z. K., Irwin, J., et al. 2009, Nature, 462, 891
+Charbonneau, D., Brown, T. M., Latham, D. W., & Mayor, M. 2000, ApJ, 529,
+L45
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland, R. L. 2002, ApJ,
+568, 377
+Chollet, F. et al. 2018, Keras: The Python Deep Learning library, Astrophysics
+Source Code Library, record ascl:1806.022
+Cloutier, R., Charbonneau, D., Deming, D., Bonfils, X., & Astudillo-Defru, N.
+2021, AJ, 162, 174
+Collins, K. A., Kielkopf, J. F., Stassun, K. G., & Hessman, F. V. 2017, AJ, 153,
+77
+Colomé, J., Casteels, K., Ribas, I., & Francisco, X. 2010, in Society of PhotoOptical Instrumentation Engineers (SPIE) Conference Series, Vol. 7740, Software and Cyberinfrastructure for Astronomy, ed. Radziwill, N. M. & Bridger,
+A., 77403K
+Colome, J. & Ribas, I. 2006, in IAU Special Session, Vol. 6, IAU Special Session,
+11
+Cracchiolo, G., Micela, G., Morello, G., & Peres, G. 2021a, MNRAS, 507, 6118
+Cracchiolo, G., Micela, G., & Peres, G. 2021b, MNRAS, 501, 1733
+Cristo, E., Faria, J. P., Santos, N. C., et al. 2025, A&A, 702, A84
+Earl, N., Tollerud, E., O’Steen, R., et al. 2025, astropy/specutils: v2.1.0
+Edwards, B., Changeat, Q., Mori, M., et al. 2021, AJ, 161, 44
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019, MNRAS, 490, 2262
+Fortney, J. J., Shabram, M., Showman, A. P., et al. 2010, ApJ, 709, 1396
+Gal, Y. & Ghahramani, Z. 2015, arXiv e-prints, arXiv:1506.02142
+Gillon, M., Demory, B.-O., Madhusudhan, N., et al. 2014, A&A, 563, A21
+Gillon, M., Triaud, A. H. M. J., Demory, B.-O., et al. 2017, Nature, 542, 456
+Harpsøe, K. B. W., Hardis, S., Hinse, T. C., et al. 2013, A&A, 549, A10
+Hauschildt, P. H., Barman, T., Baron, E., Aufdenberg, J. P., & Schweitzer, A.
+2025, A&A, 698, A47
+Herrero, E., Ribas, I., Jordi, C., et al. 2016, A&A, 586, A131
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013, A&A, 553, A6
+Johnson, L. J., Norris, C. M., Unruh, Y. C., et al. 2021, MNRAS, 504, 4751
+Kaufman, L. & Rousseeuw, P. J. 1990, Finding Groups in Data: An Introduction
+to Cluster Analysis (John Wiley & Sons)
+Keers, R. E., Shapiro, A. I., Kostogryz, N. M., et al. 2024, ApJ, 977, L7
+Kempton, E. M.-R., Bean, J. L., Louie, D. R., et al. 2018, PASP, 130, 114401
+Kempton, E. M.-R., Zhang, M., Bean, J. L., et al. 2023, Nature, 620, 67
+Kingma, D. P. & Ba, J. 2014, arXiv e-prints, arXiv:1412.6980
+Kipping, D. M. 2013, MNRAS, 435, 2152
+Kipping, D. M. 2016, MNRAS, 455, 1680
+Kostogryz, N., Shapiro, A. I., Witzke, V., et al. 2026, A&A, 713, A204
+Kreidberg, L. 2015, Publications of the Astronomical Society of the Pacific, 127,
+1161
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014, Nature, 505, 69
+Lafarga, M., Ribas, I., Lovis, C., et al. 2020, A&A, 636, A36
+Lakshminarayanan, B., Pritzel, A., & Blundell, C. 2016, arXiv e-prints,
+arXiv:1612.01474
+Liebing, F., Jeffers, S. V., Reiners, A., & Zechmeister, M. 2021, A&A, 654, A168
+Lim, O., Benneke, B., Doyon, R., et al. 2023, ApJ, 955, L22
+Madhusudhan, N. 2019, ARA&A, 57, 617
+Mahajan, A. S., Eastman, J. D., & Kirk, J. 2024, ApJ, 963, L37
+Mallonn, M., Herrero, E., Juvan, I. G., et al. 2018, A&A, 614, A35
+Mayor, M. & Queloz, D. 1995, Nature, 378, 355
+McCullough, P. R., Crouzet, N., Deming, D., & Madhusudhan, N. 2014, ApJ,
+791, 55
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019, A&A, 627, A67
+Moré, J. J. 1978, in Lecture Notes in Mathematics, Berlin Springer Verlag, Vol.
+630, 105–116
+
+Article number, page 16 of 22
+
+Murray, C. A., Garcia, L., Rackham, B. V., et al. 2026, ApJ, 1003, L45
+Narita, N., Fukui, A., Ikoma, M., et al. 2013, ApJ, 773, 144
+Narita, N., Fukui, A., Kusakabe, N., et al. 2019, Journal of Astronomical Telescopes, Instruments, and Systems, 5, 015001
+Nascimbeni, V., Mallonn, M., Scandariato, G., et al. 2015, A&A, 579, A113
+Newton, E. R., Charbonneau, D., Irwin, J., et al. 2014, AJ, 147, 20
+Nikolaou, N., Waldmann, I. P., Tsiaras, A., et al. 2023, RAS Techniques and
+Instruments, 2, 695
+Norris, C. M., Unruh, Y. C., Witzke, V., et al. 2023, MNRAS, 524, 1139
+Ohno, K., Schlawin, E., Bell, T. J., et al. 2025, ApJ, 979, L7
+Parviainen, H., Tingley, B., Deeg, H. J., et al. 2019, A&A, 630, A89
+Perger, M., Anglada-Escudé, G., Baroch, D., et al. 2023, A&A, 672, A118
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D. 2018, MNRAS, 480,
+5314
+Quirrenbach, A., Amado, P. J., Ribas, I., et al. 2018, in Society of Photo-Optical
+Instrumentation Engineers (SPIE) Conference Series, Vol. 10702, Groundbased and Airborne Instrumentation for Astronomy VII, ed. Evans, C. J.,
+Simard, L., & Takami, H., 107020W
+Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834, 151
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ, 853, 122
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2019, AJ, 157, 96
+Rackham, B. V., Espinoza, N., Berdyugina, S. V., et al. 2023, RAS Techniques
+and Instruments, 2, 148
+Ribas, I., Reiners, A., Zechmeister, M., et al. 2023, A&A, 670, A139
+Rosich, A., Herrero, E., Mallonn, M., et al. 2020, A&A, 641, A82
+Schlawin, E., Ohno, K., Bell, T. J., et al. 2024, ApJ, 974, L33
+Schwarz, G. 1978, Annals of Statistics, 6, 461
+Seager, S. & Sasselov, D. D. 2000, ApJ, 537, 916
+Shapiro, A. I., Seager, S., Solanki, S. K., et al. 2026, ApJ, 1008, 24
+Sing, D. K., Pont, F., Aigrain, S., et al. 2011, MNRAS, 416, 1443
+Smitha, H. N., Shapiro, A. I., Witzke, V., et al. 2025, ApJ, 978, L13
+Sumida, V. Y. D., Estrela, R., Swain, M., & Valio, A. 2026, A&A, 706, A281
+Thompson, A., Biagini, A., Cracchiolo, G., et al. 2024, ApJ, 960, 107
+Tinetti, G., Drossart, P., Eccleston, P., et al. 2018, Experimental Astronomy, 46,
+135
+Tinetti, G., Vidal-Madjar, A., Liang, M.-C., et al. 2007, Nature, 448, 169
+Tsiaras, A., Waldmann, I. P., Tinetti, G., Tennyson, J., & Yurchenko, S. N. 2019,
+Nature Astronomy, 3, 1086
+Vaswani, A., Shazeer, N., Parmar, N., et al. 2017, arXiv e-prints,
+arXiv:1706.03762
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020, Nature Methods, 17, 261
+Witzke, V., Shapiro, A. I., Kostogryz, N. M., et al. 2022, ApJ, 941, L35
+Zechmeister, M., Reiners, A., Amado, P. J., et al. 2018, A&A, 609, A12
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+Appendix A: Preparation of synthetic spectra for
+
+StarSim
+The main steps of the procedure that we implemented to adapt
+the synthetic spectra to the instrument’s characteristics and the
+desired spectral channels are:
+
+P
+and the covered width Wi B j ∆λi j . The resampled intensity is
+the overlap-weighted average of the input bin-averaged intensities,
+P e
+j Iλ (λ j , µ) ∆λi j
+samp
+P
+Iλ (λi , µ) =
+,
+(A.7)
+j ∆λi j
+
+Appendix A.1: Spectral degradation to instrumental
+resolution
+
+which corresponds to Eq. (3) of Carnall (2017) upon identifying
+∆λi j = Pi j wi and swapping i ↔ j.
+
+We degrade each specific intensity spectrum Iλ (λ, µ) to the instrument’s wavelength-dependent resolving power R(λ) using a
+Gaussian line-spread function (LSF). With
+
+Appendix A.3: Binning to published transmission-spectrum
+channels
+
+λ
+R(λ) =
+,
+FWHMLSF (λ)
+
+FWHMLSF (λ)
+σλ (λ) =
+,
+√
+2 2 ln 2
+
+the continuous convolution targeted at grid point λ j is
+
+
+Z
+ (λ′ − λ j )2 
+′
+Iλ (λ , µ) exp−
+ dλ′
+2σ2j 
+e
+
+
+,
+Iλ (λ j , µ) =
+Z
+ (λ′ − λ j )2 
+′
+ dλ
+exp−
+2σ2j 
+
+bin
+Given channel centres λmid
+m and widths ∆λm , we form edges
+
+(A.1)
+
+(A.2)
+
+where σ j B σλ (λ j ).
+On the discrete, non-uniform grid {λk }, we approximate the
+integrals by Riemann sums over a finite window W j = {k :
+|λk − λ j | ≤ 3σ j }:
+
+
+X
+ (λk − λ j )2 
+Iλ (λk , µ) exp−
+ ∆λk
+2σ2j 
+k∈W j
+e
+
+
+Iλ (λ j , µ) =
+,
+(A.3)
+X
+ (λk − λ j )2 
+
+
+exp−
+ ∆λk
+2σ2j 
+k∈W
+j
+
+with ∆λk the local pixel width (e.g. ∆λk ≈ 21 (λk+1 − λk−1 ) or,
+if available, the tabulated bin width wk = λ+k − λ−k ). To avoid
+applying an undersampled kernel, if the local width in pixels
+σpix,j B
+
+σj
+,
+∆λ j
+
+∆λ j ≈ 12 (λ j+1 − λ j−1 ),
+
+(A.4)
+
+falls below 0.5, we leave the point unchanged. Outside the tabulated R(λ) range we fix FWHMLSF to the edge value (constant
+beyond the blue/red edges).
+This procedure is applied independently for each µ value.
+Appendix A.2: Flux-conserving resampling to instrumental
+sampling
+
+After degradation, we resample e
+Iλ (λ, µ) from the
+model grid to the instrumental sampling using the
+FluxConservingResampler class of specutils (Earl
+et al. 2025; Astropy Collaboration et al. 2022), which implements the SpectRes flux-conserving algorithm (Carnall 2017).
+In the sense of their Eq. (1), each input value e
+Iλ (λ j , µ) is the
+bin-averaged specific intensity across the input pixel with edges
+[λ−j , λ+j ],
+
+w j B λ+j − λ−j .
+
+(A.5)
+
+For an output pixel i with edges [λ−i , λ+i ] define the geometric
+overlap
+
+
+∆λi j = max 0, min(λ+j , λ+i ) − max(λ−j , λ−i ) ,
+(A.6)
+
+mid
+bin
+1
+λmin
+m = λm − 2 ∆λm ,
+
+mid
+bin
+1
+λmax
+m = λm + 2 ∆λm ,
+
+(A.8)
+
+and compute the channel-averaged specific intensity from the
+instrument-sampled spectrum:
+Z λmax
+m
+1
+samp
+⟨Iλ ⟩m (µ) = max
+Iλ (λ, µ) dλ,
+(A.9)
+min
+min
+λm − λm
+λm
+evaluated numerically by trapezoidal integration over the instrument grid. Bins whose edges are not fully contained in the model
+coverage are discarded.
+Appendix A.4: Densified theoretical sampling
+
+To plot smooth theoretical curves while remaining consistent
+with the observed channels, we insert N uniformly spaced intermediate bins between consecutive published bins m and m+1
+by linearly interpolating both centres and widths:
+mid
+mid
+λmid
+m, j = (1 − α j ) λm + α j λm+1 ,
+
+(A.10)
+
+bin
+bin
+∆λbin
+m, j = (1 − α j ) ∆λm + α j ∆λm+1 ,
+j
+,
+j = 1, . . . , N.
+αj =
+N+1
+
+(A.11)
+(A.12)
+
+Outside the published range we extend with equispaced centres (edge spacing) and fixed widths (edge width). For each bin,
+we compute the channel-averaged intensity via the same procedure defined above.
+
+Appendix B: On the choice of limb darkening laws
+In Figures B.1 and B.2 we show the difference between the activity corrections derived with the three-parameter and quadratic
+LD laws for the inversion framework.
+For each visit, we compare the two LD prescriptions on a
+solution-by-solution basis. That is, for each retained inversion
+solution, corresponding to the same underlying stellar-surface
+configuration, we recompute the correction spectrum ∆p2 (λ)
+with both LD laws and compute the difference.
+Over the full analysed 0.4–12 µm range, the combined mean
+difference remains small and 0 lies within the 68% interval at
+every wavelength bin for both epoch pairs. However, the 68%
+interval broadens towards the blue edge of the range, reaching several tens of ppm near λ ∼ 0.4 µm. In contrast, over the
+JWST/NIRSpec G395H range (2.8–5.1 µm), both the mean difference and the 68% interval remain small: the combined mean
+difference stays below 0.8 ppm for the observed epochs and below 0.1 ppm near activity maximum, while the corresponding
+68% intervals remain at the level of only a few ppm half-width.
+Article number, page 17 of 22
+
+A&A proofs: manuscript no. aanda
+
+These values are negligible compared to the tens-of-ppm
+scale of the reported spectral structure in the JWST transmission spectrum (e.g. an in–out CO2 band depth difference of
+58 ± 15 ppm; Schlawin et al. 2024). We therefore conclude that,
+for GJ 1214 b and our observing geometry (b ≃ 0.26), the choice
+between these two LD prescriptions has a negligible impact on
+the inferred stellar-contamination corrections in the NIRSpec
+G395H bandpass for this particular target, although larger effects
+are expected towards λ ∼ 0.4 µm and when using the quadratic
+law for high-precision transmission spectroscopy, particularly
+for planets with moderate to high impact parameters (b ≳ 0.5)
+(Keers et al. 2024).
+
+Appendix C: Spot-number selection diagnostics
+In regular nested models, the likelihood-ratio statistic 2∆ℓ̂ is
+asymptotically χ2 -distributed with degrees of freedom equal to
+the number of additional free parameters. Spot models are nonregular (e.g. boundary solutions such as rsp → 0 and multimodal likelihood surfaces), and our optimisation is stochastic;
+therefore we use 2∆ℓ̂ as a heuristic diagnostic of fit improvement
+rather than as a formal hypothesis test.
+AIC is prediction-oriented, whereas BIC applies a stronger
+complexity penalty scaling with ln n f , where n f is the sample
+size. We compute n f as the number of fitted data points entering
+the likelihood. Because our monitoring data are time series with
+correlated residuals and shared systematics across indicators, n f
+should be interpreted as an effective sample size; hence, in this
+regime, BIC tends to be conservative. We therefore selected Nsp
+based on AIC and used BIC and 2∆ℓ̂ as diagnostic cross-checks.
+The AIC is defined as
+AICN = 2kN − 2ℓ̂N ,
+
+(C.1)
+
+where ℓ̂N is the maximised log-likelihood of the N-spot model
+and kN is its number of free parameters, and the Bayesian information criterion (BIC) as
+BICN = kN ln n f − 2ℓ̂N .
+
+(C.2)
+
+In our StarSim setup all non-spot parameters are common
+to all spot-count families. Substituting kN = k0 + 3N into AIC
+and BIC gives
+
+
+AICN = 2k0 + 6N − 2ℓ̂N ,
+(C.3)
+| {z }
+AIC⋆N
+
+
+
+
+
+BICN = k0 ln n f + 3N ln n f − 2ℓ̂N .
+|
+{z
+}
+
+(C.4)
+
+BIC⋆N
+
+The additive constants 2k0 and k0 ln n f are identical for all spotcount families and therefore cancel in model comparisons. We
+thus report AIC⋆N and BIC⋆N , and their differences relative to the
+minimum across Nsp .
+For GJ 1214, we use n f = 306 (the total number of fitted data points across all time series). The resulting diagnostics
+(ℓ̂N , ∆ℓ̂, 2∆ℓ̂, AIC⋆ , BIC⋆ ) are listed in Table C.1.
+The diagnostics show the expected trade-off between fit quality and complexity: AIC⋆ is minimised at Nsp = 4, whereas BIC⋆
+favours Nsp = 2 because of its stronger complexity penalty. Since
+our goal is predictive performance and BIC is likely overly conservative in this non-regular, time-correlated setting, we adopt
+AIC as the primary criterion and therefore use Nsp = 4 in the
+main analysis.
+Article number, page 18 of 22
+
+Appendix D: Clustering analysis of inversion
+surface-map solutions
+The inversion produces an ensemble of Nsol retained spot configurations that fit the monitoring data comparably well. To summarise the structure of this ensemble in surface-configuration
+space, we cluster the full Nsp -spot solutions at a given epoch
+using a K-medoids algorithm, where each cluster representative (the medoid) is an actual inversion solution (Kaufman &
+Rousseeuw 1990). This analysis is used only to aid interpretation of dominant families of surface solutions; our contamination corrections ∆p2 (λ) are still computed from the full retained
+ensemble as described in Section 2.3.2.
+Because each inversion solution is a full surface configuration, clustering requires a notion of dissimilarity between two
+Nsp -spot solutions. We represent the i-th retained solution as an
+unordered set of spots,
+Si = { si,1 , . . . , si,Nsp },
+
+si,n = (θi,n , ϕi,n , ri,n ),
+
+(D.1)
+
+where (θ, ϕ) is the spot-centre position (colatitude and longitude)
+and r is the angular radius.
+We define a spot dissimilarity metric that combines an angular separation term and a radius difference penalty. For two spots
+s = (θ, ϕ, r) and s′ = (θ′ , ϕ′ , r′ ),
+
+δ(s, s′ ) = wang ∆ψ (θ, ϕ), (θ′ , ϕ′ ) + wr |r − r′ |,
+(D.2)
+where ∆ψ is the great-circle distance, and (wang , wr ) are fixed
+weights (we adopt wang = 1 and wr = 0.3).
+The distance between two Nsp -spot solutions is then defined
+by optimally matching their spots (minimum-cost assignment)
+under δ:
+Nsp
+X
+
+
+δ si,n , s j,π(n) ,
+d(Si , S j ) = min
+(D.3)
+π∈Π
+
+n=1
+
+where Π is the set of permutations of {1, . . . , Nsp }.
+For a given K, K-medoids selects a set of medoid indices
+MK = {m1 , . . . , mK } ⊂ {1, . . . , Nsol }, where each mk corresponds
+to an actual inversion solution (medoid) Smk . Given a candidate
+medoid set MK , each solution Si is assigned to its nearest medoid
+under the configuration distance d, and the total within-cluster
+dissimilarity is the sum of these nearest-medoid distances. The
+objective for a fixed K is therefore
+J(K) B
+
+min
+
+MK ⊂{1,...,Nsol }
+
+Nsol
+X
+i=1
+
+
+min d Si , Smk .
+
+mk ∈MK
+
+(D.4)
+
+For a fixed K, we minimise J(K) with the standard Partitioning Around Medoids (PAM) algorithm (Kaufman & Rousseeuw
+1990), which iteratively updates the medoid set until no further
+improvement in J(K) is found.
+We select K with an elbow criterion based on the relative
+improvement
+J(K − 1) − J(K)
+RI(K) B
+(K ≥ 2),
+(D.5)
+J(K − 1)
+adopting a threshold τ = 0.12 and choosing the smallest K such
+that RI(K) < τ. For t145 this yields K = 5 (Fig. D.1, top).
+For each cluster we compute a cluster-conditional mean spotcovering multiplicity map on a latitude–longitude grid folded
+to the anti-planet hemisphere (overlaps add), and overplot the
+medoid spot outlines along with the transit chord band for context; these cluster-conditional maps are shown in the main text
+(Fig. 4). In this appendix, we additionally show the corresponding all-solution mean spot-covering multiplicity map with the
+medoid of the largest cluster overplotted (Fig. D.1, bottom).
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+(a) Observed epochs (t143 and t145 ).
+
+(b) Activity maximum epochs (t191 and t192 ).
+
+Fig. B.1: Difference between LD prescriptions in activity corrections derived using the inversion framework.
+
+(a) Observed epochs (t143 and t145 ).
+
+(b) Activity maximum epochs (t191 and t192 ).
+
+Fig. B.2: Same quantity as in Fig. B.1, but restricted to the wavelength range used for comparison with the Schlawin et al. (2024)
+transmission spectrum. Curves have been centred around 0 for clarity.
+Table C.1: Spot-number selection diagnostics for the StarSim inversions of GJ 1214.
+Nsp
+1
+2
+3
+4
+5
+
+ℓ̂N
+572.987
+588.178
+590.857
+595.329
+596.026
+
+∆ℓ̂
+–
+15.191
+2.680
+4.471
+0.697
+
+2∆ℓ̂
+–
+30.381
+5.359
+8.943
+1.395
+
+AIC⋆
+-1139.974
+-1164.356
+-1163.715
+-1166.658
+-1162.052
+
+∆AIC⋆
+26.683
+2.302
+2.943
+0.000
+4.605
+
+BIC⋆
+-1128.803
+-1142.014
+-1130.203
+-1121.975
+-1106.199
+
+∆BIC⋆
+13.211
+0.000
+11.811
+20.039
+35.815
+
+Notes. We report ℓ̂N , adjacent-model gains ∆ℓ̂N−1→N = ℓ̂N − ℓ̂N−1 , and the ranking-equivalent information criteria AIC⋆N and BIC⋆N (see text),
+along with differences relative to the minimum (lower is better). Derived quantities are computed from full-precision values and rounded to three
+decimals.
+
+Appendix E: UnSPOTTER learning curve
+To assess whether the size of the synthetic training set limits
+the predictive performance of UnSPOTTER, we performed a controlled learning-curve experiment. We used the network configuration adopted in the main analysis and progressively reduced
+the number of independent base simulations used for training to
+
+12.5%, 25%, 50%, 75%, and 100% of the adopted training sample, while keeping the validation and test sets fixed. The experiment was performed for the t145 network. As in the production
+training, each independent base simulation contributes six noisy
+realisations. Three networks with different random initialisations
+were trained at each training-set size.
+Article number, page 19 of 22
+
+A&A proofs: manuscript no. aanda
+
+Fig. D.1: Additional clustering diagnostics for the inversion surface-map ensemble at the t145 epoch. Top: Elbow diagnostic for selecting K, showing the K-medoids objective J(K) and relative improvement RI(K). The horizontal line marks the adopted threshold
+τ = 0.12; the vertical line marks K = 5, the smallest value with RI(K) < τ. Bottom: All-solution mean spot-covering multiplicity
+map in a Hammer projection, with the spot outlines of the largest cluster’s medoid overplotted in white.
+Figure E.1 shows the resulting test-set MAE. The error decreases systematically as the training sample is increased, from
+21.54 ± 0.14 ppm at 12.5% of the training set to 16.50 ± 0.47
+ppm for the full training set. The improvement becomes progressively smaller towards the largest training-set sizes: increasing
+the training sample from 75% to 100% decreases the mean MAE
+from 16.94 to 16.50 ppm, an improvement of approximately 0.44
+ppm (2.6%), comparable to the run-to-run dispersion between
+independently initialised networks at these sample sizes.
+The learning curve therefore places the adopted training-set
+size in a regime of diminishing returns, as it indicates that the
+predictive performance is no longer strongly limited by the number of synthetic training simulations, and that substantially enlarging the simulation set would be expected to yield only modest further gains relative to the additional computational cost.
+
+Appendix F: Comparison with the JWST/NIRSpec
+transmission spectrum for the inversion
+framework
+Figure F.1 shows the same comparison with the Schlawin et al.
+(2024) transmission spectrum as in Figure 9, but using the
+inversion-based corrections.
+Article number, page 20 of 22
+
+Appendix G: Corrections for individual transits
+Figures G.1 and G.2 show the inversion and UnSPOTTER corrections derived for each individual epoch (t143 , t145 , t191 and t192 ).
+
+Appendix H: Comparison with the HST/WFC3
+transmission spectrum
+Figure H.1 compares the UnSPOTTER corrections with the
+HST/WFC3 transmission spectrum of Kreidberg et al. (2014), to
+assess whether the corrections inferred from our monitoring are
+compatible with the previously measured, featureless spectrum.
+The HST/WFC3 spectrum combines twelve transits observed in
+2012–2013, during a different observing period from our monitoring and potentially sampling different stellar activity states.
+We therefore make an illustrative comparison with the corrections inferred for both the observed epochs and the epochs near
+activity maximum in our monitoring.
+Assuming a flat intrinsic planetary transmission spectrum,
+we compare the HST measurements with each fixed mean correction profile averaged over the HST wavelength bins, fitting
+only a constant depth offset. Using the quoted HST uncertainties as independent Gaussian errors gives χ2 = 20.0 and 21.0
+
+Ò. Porqueras-León et al.: Correcting stellar contamination in transmission spectroscopy with contemporaneous monitoring
+
+Fig. E.1: Learning curve for the UnSPOTTER network at the t145 epoch. The horizontal axis gives the fraction of the complete training
+set used for training. Small points show the test-set MAE for three independently initialised trainings at each sample size, while
+filled markers and error bars show their mean and standard deviation. The validation and test sets are held fixed throughout the
+experiment.
+
+Fig. F.1: Same as Fig. 9, but for the inversion.
+for 21 degrees of freedom for the observed and near-maximum
+epoch pairs, respectively. The HST measurements are therefore
+statistically consistent with the chromatic corrections predicted
+for both activity levels examined here.
+
+Article number, page 21 of 22
+
+A&A proofs: manuscript no. aanda
+
+(a) t143 and t145
+
+(b) t191 and t192
+
+Fig. G.1: Comparison of transit depth corrections for inversions.
+
+(a) t143 and t145
+
+(b) t191 and t192
+
+Fig. G.2: Comparison of transit depth corrections for the UnSPOTTER framework.
+
+Fig. H.1: Illustrative comparison of UnSPOTTER activity corrections with the HST/WFC3 transmission spectrum from Kreidberg
+et al. (2014). Curves and data are centred around zero for visual clarity.
+Article number, page 22 of 22
+
+

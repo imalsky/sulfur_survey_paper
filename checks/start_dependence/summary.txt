@@ -1,0 +1,61 @@
+Start dependence of certified columns: two-stage against cold (10 bar survey model of 4986dbf; configs extracted to case/)
+
+Continuation: warm_y = the certified column, refs = the draw's own lnZ, c_o, s_o (zero increments; start equals column to
+<1e-5 relative, except toi1130b_000 two-stage at 4.6e-3, whose column was 4e-3 off its C target and the projection
+repaired it; cont.py "start max rel dev"), forced 20000 accepted steps (count_min 19999), production certificate
+thresholds, save_evolution every 250 steps. Reproduction check: the cold solve of wasp107b_007 repeats 1519 steps,
+longdy 0.0965, deep species bitwise to 0.000 dex (logs/p_22_coldcheck.log).
+
+Deep NH3 = mean log10 X over p >= 1 bar.
+
+toi1130b_005 (S/O extreme): two-stage column relaxes to the cold one (NH3 gap 0.428 -> 0.001 dex by t 5e12 s,
+  r4 fine run); cold holds over 2.0e15 s. Stage 2 redone from y1 (r6): 224 steps, longdy 0.0125, certified at t 1.9e9 s
+  during the dt ramp, same column (NH3 +0.428 vs cold). Spectrum: certified two-stage vs continued: 12.8 ppm at 3.0 um,
+  28 ppm max (1-5 um, R100), d ln L 9.7; continued two-stage equals cold to 0.1 ppm (spec_toi1130b_005.txt).
+toi1130b_002 (high C/O): both columns drift together; after 60k steps (t 8.3e11 s) gap 0.65 -> 0.04 dex. Cold moved
+  -5.37 -> -6.07, two-stage -6.02 -> -6.11. Fit of rate vs level: zero-rate level -6.11, e-folding 1.5e11 s
+  (drift.txt). Exit dt stalls at 1.38e7 s; certificate window = 500 steps = 6.9e9 s. Certificate passes at every
+  checkpoint while the cold column moves 0.7 dex.
+wasp107b_007 (S/O extreme): over 3.5e12 s (100x the cold certification time 3.5e10 s) deep NH3 moves +0.0002 (two-stage),
+  -0.0012 (midpoint), -0.0030 dex (cold), each linear in time. N/H drifts 2.2e-4 in each run, the size of the
+  two-stage change, so its sign is not resolved; midpoint and cold are 12x and 31x that floor. Zero-rate level
+  -5.38 (midpoint and cold only) to -5.44 (all three); two-stage -5.48, cold -4.92. e-folding about 6e14 s,
+  extrapolated from under 1 % of one e-folding. One-way drift that scales with distance: one attractor, near the
+  two-stage column; not bistable.
+toi1130b_000 (high lnZ): dt stalls at 1.9e3 s, so 20k steps reach only 3.8e7 s; rates 7.6e-12 (two-stage),
+  3.4e-12 (mid), 6.2e-13 dex/s (cold), each linear and one-way over the run (40x the N/H drift for two-stage); fit
+  zero-rate level -4.13 (cold -4.10, two-stage -3.52), e-folding 8.4e10 s, extrapolated from 0.05 % of one
+  e-folding: leans cold, weak. Certificate window 500 steps = 9.5e5 s.
+toi1130b_003 (control, routes agree): nothing moves (rate 5e-16 dex/s).
+
+Fast-forward arm (mtol 1e-12, dt_max 1e14): dt unchanged on 4 of 5 draws (stall cause unverified); the 5th
+  (toi1130b_005, dt 1e14) broke the element budget (6 %) and is discarded.
+Element drift over 20k forced steps at production settings: 5e-5 to 7e-4 relative to H (1.5e-3 over 60k).
+
+NH3 gap is vertically uniform up to 1e-4 bar (quenched column) for wasp107b_007, toi1130b_002, toi1130b_000:
+  not a deep-only error.
+
+100 bar model (current runs/survey/toi1130b_all.yaml, live engine with uncommitted _elemental.py/constants.py edits):
+  toi1130b_005 and toi1130b_000: two-stage and cold certified columns agree to 0.005 and 0.02 dex, 0.26 and 0.15 ppm.
+  toi1130b_002 and toi1130b_003: cold hits the 10000-step cap uncertified. toi1130b_002 cold continued 20k steps reaches
+  the two-stage column exactly (0.000 dex); the two-stage column holds over 4.2e10 s (10x its certification time).
+  toi1130b_003 cold continued 20k steps also reaches the two-stage column exactly (0.000 dex at all levels); the
+  two-stage column holds. Inferred, not shown in general (4 draws of one planet, old-prior T-P, engine with uncommitted
+  stage-2 map edits, only 2 both-certified pairs): no start dependence seen at 100 bar; cold hit the cap on 2 of 4.
+
+toi1130b_002 spectra (spec_toi1130b_002.txt): certified cold vs two-stage 6.0 ppm at 3.0 um, d ln L 0.88; after
+  continuation the pair agrees to 0.1-0.24 ppm; the two-stage column itself moved 0.24 ppm.
+
+drift_tol 0.1 (shipped, off) measured: toi1130b_005 stage 2 still certifies at 224 steps (same column); wasp107b_007 cold
+  certifies at 1549 steps with the same column (0.000 dex). Neither class is caught (r7_*).
+  toi1130b_002 cold certifies at 8274 steps with the same column; toi1130b_000 cold at 9459 steps, same column.
+  drift_tol 0.1 catches none of the four draws.
+
+Certification time and look-back window (window = longdy / longdydt at the certificate, r7 and coldcheck runs):
+  wasp107b_007 cold   t 3.5e10 s, window 1.7e10 s (t/2)          slow e-folding ~6e14 s
+  toi1130b_002 cold   t 4.8e8 s,  window 2.3e8 s (t/2)           slow e-folding 1.5e11-3.6e11 s
+  toi1130b_000 cold   t 1.5e7 s,  window 9.5e5 s (500 steps x dt 1.9e3 s)   slow e-folding ~8e10 s (weak)
+  toi1130b_005 two-stage redo   t 1.9e9 s, window 7.7e8 s, during the dt ramp; relaxation done by ~5e12 s
+  The slow mode adds about gap x ln10 x window / e-folding to longdy: 3e-5 for wasp107b_007 cold, ~1e-3 for
+  toi1130b_002 cold, against yconv_min 0.1 and yconv_cri 0.01. The midpoint column of wasp107b_007 certifies on the
+  tight branch (longdy 9e-5) at the end of its continuation.

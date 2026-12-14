@@ -1,0 +1,3355 @@
+Draft version July 24, 2024
+Typeset using LATEX twocolumn style in AASTeX631
+
+Toward robust corrections for stellar contamination in JWST exoplanet transmission spectra
+Benjamin V. Rackham
+
+1, 2, ∗
+
+and Julien de Wit
+
+1, 2
+
+1 Department of Earth, Atmospheric and Planetary Sciences, Massachusetts Institute of Technology, 77 Massachusetts Avenue,
+
+Cambridge, MA 02139, USA
+2 Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+
+arXiv:2303.15418v2 [astro-ph.EP] 22 Jul 2024
+
+ABSTRACT
+Transmission spectroscopy is still the preferred characterization technique for exoplanet atmospheres,
+although it presents unique challenges that translate into characterization bottlenecks when robust
+mitigation strategies are missing. Stellar contamination is one such challenge that can overpower the
+planetary signal by up to an order of magnitude, and thus not accounting for it can lead to significant biases in the derived atmospheric properties. Yet this accounting may not be straightforward,
+as important discrepancies exist between state-of-the-art stellar models and measured spectra and between models themselves. Here we explore the extent to which stellar models can be used to reliably
+correct for stellar contamination and yield a planet’s uncontaminated transmission spectrum. We find
+that discrepancies between stellar models can significantly contribute to the noise budget of JWST
+transmission spectra of planets around stars with heterogeneous photospheres, the true number of
+unique photospheric spectral components and their properties can only be accurately retrieved when
+the stellar models have sufficient fidelity, and under such optimistic circumstances the contribution
+of stellar contamination to the noise budget of a transmission spectrum is considerably below that
+of the photon noise for the standard transit observation setup. Therefore, we advocate for further
+development of model spectra of stars and their active regions in a data-driven manner, empirical
+approaches for deriving spectra of photospheric components using the observatories with which the
+atmospheric explorations are carried out, and analysis techniques accounting for multimodal posterior
+distributions for photospheric parameters of interest, which will be increasingly revealed by precise
+JWST measurements.
+
+Keywords: Transmission spectroscopy (2133); Stellar atmospheres (1584); Planet hosting stars (1242);
+Exoplanet atmospheres (487); Fundamental parameters of stars (555); Starspots (1572)
+1. INTRODUCTION
+
+Transmission spectroscopy, the multiwavelength study
+of the shadows cast by transiting exoplanets (e.g., Seager & Sasselov 2000; Brown 2001), provides a powerful
+tool for constraining the physical structure and chemical composition of exoplanet atmospheres, as recently
+demonstrated by the JWST Early Release Science observations of WASP-39b (JWST Transiting Exoplanet
+Community Early Release Science Team et al. 2023;
+Ahrer et al. 2023; Alderson et al. 2023; Feinstein et al.
+2023; Rustamkulov et al. 2023). However, the transmission spectrum only contains information related to the
+wavelength-dependent opacity of a planet’s atmosphere
+alone when the stellar disk is limb darkened but other∗ 51 Pegasi b Fellow
+
+wise featureless. For stars with notable coverage of photospheric heterogeneities like spots and faculae, the difference in the hemisphere-averaged emission spectrum
+of the star and the transit-chord-averaged one imprints
+features in the transmission spectrum (e.g., Sing et al.
+2011; McCullough et al. 2014; Rackham et al. 2017), a
+phenomenon dubbed the transit light source (TLS) effect (Rackham et al. 2018, 2019). Active FGK stars
+and nearly all M dwarfs are expected to produce detectable TLS, or “stellar contamination,” signals in precise transmission spectra. The imprints of the TLS effect are most evident at shorter (visible and ultraviolet)
+wavelengths, where the contrast between the quiescent
+photosphere, spots, and faculae is greatest (Rackham
+et al. 2018, 2019), though impacts on near-infrared observations are possible for active stars as well (Zhang
+et al. 2018; Lim et al. 2023).
+
+2
+
+Rackham & de Wit
+
+In this context, recent work has explored the potential to identify stellar contamination signals in transmission spectra and disentangle them from signals arising
+from the planetary atmosphere. Pinhas et al. (2018) presented a framework for jointly constraining stellar and
+planetary spectral signals in transmission spectra using
+nested sampling to assess the evidence for models that
+include stellar contamination. Applying this framework
+to a sample of hot giant exoplanets observed by the Hubble Space Telescope (HST ), they find evidence for stellar
+contamination in two of nine spectra. Looking forward
+to JWST , Iyer & Line (2020) explored the potential
+impact of stellar contamination on JWST transmission
+spectra of sub-Neptunes transiting M dwarfs, finding
+that biased inferences of planetary properties are possible when ignoring stellar heterogeneity corrections or
+applying stellar models that have limited fidelity with
+respect to the true stellar spectrum, i.e., models that
+do not accurately match the data. Iyer & Line (2020)
+also tested the utility of using the out-of-transit stellar
+spectrum to constrain stellar photospheric heterogeneity
+and find that this approach offers no improvement over
+an analysis of the in-transit data in the case where the
+models have high fidelity with respect to the true stellar
+spectrum and the number of distinct spectral components (e.g., quiescent photosphere, spots, faculae) is not
+in question.
+At the same time, other recent work has focused on
+constraining and mitigating for the heterogeneity of the
+stellar disk at the time of transit by leveraging the stellar spectrum collected during the out-of-transit baseline.
+Specifically, in this approach the temperatures and filling factors of the different photospheric components are
+constrained to enable corrections for their contributions
+to the joint in-transit spectrum (e.g., Zhang et al. 2018;
+Wakeford et al. 2019; Garcia et al. 2022). Early on, these
+mitigation studies revealed two bottlenecks. First, fitting host star spectra with the precisions afforded by
+space-based platforms is a challenge for current models, especially for late M dwarfs such as TRAPPIST-1
+(Gillon et al. 2016, 2017). Zhang et al. (2018) showed
+that the uncertainties on the HST/WFC3/G141 spectra
+of TRAPPIST-1 need to be inflated by factors of ∼23
+to produce adequate fits with respect to stellar models. The subsequent studies of Wakeford et al. (2019)
+and Garcia et al. (2022) yielded consistent challenges,
+which are expected to worsen in the JWST era following a substantial increase in precision (see recent review
+from Rackham et al. 2023). Second, with the current
+data quality and model fidelity, an ensemble of models
+may fit an out-of-transit spectrum equally well, leading
+to a range of corrected atmospheric spectra with a scat-
+
+ter many times larger than the photon noise (see, e.g.,
+Fig. 6 from Wakeford et al. 2019 and Fig. 7 from Garcia
+et al. 2022).
+As stellar contamination can overpower the planetary
+signal by up to an order of magnitude (Rackham et al.
+2018), not accounting for it when performing atmospheric retrieval can lead to important biases in inferred
+planetary atmospheric parameters (Iyer & Line 2020).
+A zeroth-order mitigation strategy to account for the
+imperfections of stellar models and avoid biases in the
+corrected planetary spectra is thus to inflate the uncertainties of the stellar spectra (e.g., Zhang et al. 2018),
+thereby decreasing the precision of planetary inferences.
+However, the optimal study of exoplanet atmospheres
+with current facilities demands refined mitigation approaches that can harness the precision of these observations to reduce biases and uncertainties as much as
+possible.
+Here we explore the limits of using baseline out-oftransit observations to infer the photospheric properties
+of cool stars and mitigate for stellar contamination in
+transmission spectra, with a particular consideration for
+the fidelity of current stellar models. Our analysis complements that recently conducted for opacity models by
+Niraula et al. (2022, hereafter N22). Our work builds
+on previous studies of heterogeneity constraints enabled
+by out-of-transit stellar spectra by considering K and M
+spectral types with a range of activity levels and, presenting an analysis framework that assesses the suitability of models with one to four spectral components, uses
+Bayesian model averaging to derive the final spectral
+model and relevant corrections to transmission spectra,
+and propagates the additional uncertainty due to limited model fidelity onto the stellar contamination correction. We first investigate the utility of out-of-transit
+JWST spectra for identifying a complex photosphere
+with multiple spectral components and whether inferences are limited by the data quality at hand or the fidelity of stellar spectral models. If the latter, this means
+that new stellar models (theoretical or empirical) may
+help us move toward a photon-noise-dominated regime.
+Then, setting aside model fidelity, we assess whether this
+approach permits inferences of photospheric parameters
+that are accurate and precise enough to reduce biases
+in transmission spectra. Finally, we evaluate the contribution of stellar contamination to the total noise and
+how this scales with the ratio of the out-of-transit to
+in-transit observations.
+Note that we focus in this paper on configurations
+in which heterogeneities are present but not occulted
+by the transiting exoplanet. Mitigation strategies for
+occulted active regions can be found in other studies
+
+3
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+(e.g., Fu et al. 2022). Relevant to our analysis here,
+we note that when active regions are occulted by the
+transiting planet, one can constrain the temperature of
+the occulted heterogeneity. This constraint can then be
+used as a prior on the out-of-transit spectral analysis
+to infer the total covering fraction of the heterogeneity
+and, in turn, the impact of any unocculted features.
+This paper is organized as follows. Section 2 presents
+our approach for generating the synthetic datasets for
+analysis. Section 3 details our retrieval approach for
+inferring constraints from simulated out-of-transit stellar spectra. Section 4 shares our results, and Section 5
+summarizes our findings while placing them in the larger
+context of JWST observations.
+2. DATA SYNTHESIS
+
+In order to explore the ability of current stellar models
+to support the reliable correction of stellar contamination in JWST exoplanet transmission spectra, we follow
+a sensitivity analysis similar to that introduced in N22
+for opacity models. We explore two systems and five levels of heterogeneities in our sensitivity analysis, which
+we describe in the following.
+2.1. Properties of the Synthetic Systems
+We adopt synthetic systems similar to those introduced in N22 as representative examples of planets that
+would be high-priority targets for JWST . These correspond to an Earth-sized planet around an M dwarf
+star and a Jupiter-sized planet around a K dwarf star.
+We note that we adopt these planetary parameters and
+transmission spectra solely in order to simulate precisions for nominal cases. The specifics of these systems
+do not impact our analysis because we are strictly interested in inferences of stellar parameters and associated
+contamination signals that derive from an analysis of
+the out-of-transit stellar spectra.
+The warm Jupiter has a mass of 1 Mjup , radius of
+1 Rjup , a reference temperature of 500 K, and a transit duration of 5.80 hr. The super-Earth has a mass of
+1 M⊕ , radius of 1 R⊕ , a reference temperature of 300 K,
+and a transit duration of 1.00 hr. The details of the atmospheric model of each planet, given in Table 2 of N22,
+are not important for this analysis, as we are interested
+instead in the impact of the host stars.
+The K dwarf has an effective temperature of Teff =
+5270 K, a stellar mass of Ms = 0.88 M⊙ , and a stellar radius of Rs = 0.813 R⊙ , parameters that correspond to a K0 dwarf (Pecaut & Mamajek 2013). For
+the M dwarf, Teff = 2810 K, Ms = 0.102 M⊙ , and
+Rs = 0.137 R⊙ , corresponding to an M6 dwarf (Pecaut
+& Mamajek 2013). In both cases, we consider solar-
+
+Table 1. Parameters of the Five Heterogeneity Cases.
+Case
+
+Description
+
+1
+2l
+2h
+3l
+3h
+
+No activity
+Spots, low activity
+Spots, high activity
+Spots and faculae, low activity
+Spots and faculae, high activity
+
+fspot (%)
+
+ffac (%)
+
+0
+1
+5
+1
+5
+
+0
+0
+0
+10
+30
+
+metallicity stars ([Fe/H] = 0.0). We also adopt a brightness of J = 11 for both host stars, corresponding to
+distances of 191 and 20.5 pc for the K0 and M6 stars,
+respectively.
+2.2. Synthetic Cases of Photospheric Heterogeneity
+For each host star, we consider five photospheric heterogeneity scenarios, detailed in Table 1. The first case,
+case 1, is a quiescent star, for which the quiescent
+photosphere spectrum is the only spectral component
+present on the stellar disk. The next two cases, cases
+2l and 2h, are for a star with two spectral components,
+those of the quiescent photosphere and a spot. The spot
+coverage is 1% in the low-activity case (case 2l) and 5%
+in the high-activity case (case 2h). The last two cases,
+cases 3l and 3h, are for a star with three spectral components, those of the quiescent photosphere, spots, and
+faculae. The coverages of the spots are the same as the
+previous low-activity and high-activity cases, and the
+coverages of the faculae are 10% and 30% for case 3l
+and case 3h, respectively.
+For each star, we adopt the effective temperature as
+the temperature of the quiescent photosphere. For the
+K dwarf, we set the spot and facula temperatures to
+3830 and 5380 K, respectively, following Rackham et al.
+(2019). For the M dwarf, we set the spot temperature
+to 86% of the photospheric temperature (2420 K) and
+the facula temperature to 2910 K, following Afram &
+Berdyugina (2015) and Rackham et al. (2018), respectively.
+We generate the model truth of the (out-of-transit)
+stellar spectrum as the linear combination of the constituent spectra weighted by their filling factors. We
+do not assume any specific position on the stellar disk
+for the spots and faculae besides that they are present
+outside of the transit chord and thus undetectable via
+crossing events (e.g., Fu et al. 2022). As a result, we take
+the component spectra to be representative of spots at
+all positions and neglect the impact of limb darkening.
+
+4
+
+Rackham & de Wit
+2.3. Stellar Spectral Models
+
+We explore the impact of imperfections in the stellar spectral models on our inferences by performing
+two types of retrievals. In what we call “direct” retrievals, the same stellar spectral model grid is used
+to simulate the dataset and retrieve on it. In “cross”retrievals, different model grids are used for the data
+simulation and retrieval. In both cases, the synthetic
+data are generated using the PHOENIX stellar spectral
+model grid1 (Husser et al. 2013). Relevant to our purposes, the PHOENIX grid spans effective temperatures
+of Teff ∈ [2300, 7000] K in 100 K steps and surface gravities of log g ∈ [0.0, 6.0] in steps of 0.5. For all spectral
+models, we linearly interpolate between grid points in
+terms of Teff , [Fe/H], and log g using the speclib package2 (Rackham 2023).
+For the cross-retrievals, we use other model grids to
+retrieve on the data. This allows us to examine potential
+limitations introduced by the models under the assumption that the differences between state-of-the-art models
+provide a proxy of the differences between the models
+and reality. At the sampling of our simulated datasets
+(see Section 2.4), these differences average ∼10 ppt for
+K0 stars and earlier types and ∼200 ppt for M6 stars—
+with local differences above 100% (Figure 1). Considering that planetary signals within reach of JWST ’s precision can be of the order of a few hundred parts per
+million (e.g., Rustamkulov et al. 2023), it is crucial to
+explore how uncertainties stemming from model fidelity
+will challenge our retrievals that incorporate TLS signals.
+Given the temperature regimes of the state-of-theart model grids, we used different models for the K0
+and M6 cross-retrievals. For the K0 case, we used
+the MPS-ATLAS model grid (Witzke et al. 2021; Kostogryz et al. 2023), which spans effective temperatures
+of Teff ∈ [3500, 9000] K in 100 K steps and surface gravities of log g ∈ {3.0, 3.5, 4.0, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.0}.
+For the M6 case, we used the SPHINX model grid
+(Iyer et al. 2023), which spans effective temperatures of
+Teff ∈ [2000, 4000] K in 100 K steps and surface gravities
+of log g ∈ [4.0, 5.5] in steps of 0.25. As with the direct
+retrievals, we fixed the metallicity ([Fe/H] or [M/H]) of
+all spectra to 0. For the SPHINX model grid, we also
+fixed C/O = 0.5.
+The wavelength range of all models encompasses
+the 0.6–5.3 µm range of NIRSpec/PRISM, the instrument for our simulated observations (see Sec-
+
+tion 2.4). However, all three model grids—PHOENIX,
+MPS-ATLAS, and SPHINX—are calculated at higher
+spectral resolutions (R∼100,000–500,000, R∼500,000,
+and R∼250, respectively) than provided by NIRSpec/PRISM (R∼100). When comparing the models to
+the data, we convolve the model spectra with a Gaussian
+kernel to match the resolution of the data and downsample them to match the pixel sampling of the simulated
+data.
+2.4. Simulated precisions
+We simulated the precision of JWST observations
+of our synthetic targets using PandExo3 (version 2.0;
+Batalha et al. 2017). We focus on observations with
+the Near Infrared Spectrograph (NIRSpec) with the
+low-resolution (R∼100) PRISM disperser, following the
+approach of the observations of WASP-39b (JWST
+Transiting Exoplanet Community Early Release Science
+Team et al. 2023; Rustamkulov et al. 2023) through the
+JWST Transiting Exoplanet Community Early Release
+Science Program (Bean et al. 2018).
+We used NIRSpec in Bright Object Time Series mode
+with the 1.′′ 6 × 1.′′ 6 fixed-slit aperture (s1600a1) and
+PRISM disperser. This setup provides spectra spanning 0.6–5.3 µm at a spectral resolving power of R∼100.
+We also used the SUB512 subarray, five groups per integration, and the NRSRAPID read mode. We set the
+total observing time to three times the transit duration.
+We assumed a constant noise floor of 10 ppm, consistent with the 3σ upper limit of 14 ppm measured in lab
+time series (Rustamkulov et al. 2022) and the lack of
+significant systematic errors noted in the observations
+of WASP-39b (Rustamkulov et al. 2023).
+We note that our choice of J=11 apparent magnitudes
+for the host stars places them among the best targets
+that can be observed with NIRSpec/PRISM, making our
+simulated datasets among the best single-visit datasets
+possible with this observing mode. Combining the data
+from the full out-of-transit baseline, our simulated spectra have a typical per-pixel signal-to-noise ratio (S/N)
+of 16,000 (∼62 ppm error). To guard against our results
+being driven by a single noise instance, we generated five
+datasets for each stellar spectrum in which we perturb
+the model truths by noise instances randomly drawn
+from Gaussian distributions given by the per-pixel uncertainties.
+3. RETRIEVALS
+
+We retrieved on each of the 50 simulated out-of-transit
+stellar spectra (2 host stars × 5 activity levels × 5 noise
+
+1 http://phoenix.astro.physik.uni-goettingen.de/
+2 https://github.com/brackham/speclib
+
+3 https://exoctk.stsci.edu/pandexo/
+
+5
+
+6
+
+10
+
+5
+
+10
+
+4
+
+1
+
+2
+3
+4
+Wavelength (µm)
+
+0.01
+0.00
+rms = 9.4 ppt
+
+1
+
+2
+3
+4
+Wavelength (µm)
+
+10
+
+5
+
+10
+
+4
+
+5
+
+0.02
+
+0.01
+
+Flux (erg/s/cm2/Å)
+
+10
+
+PHOENIX
+MPS-ATLAS
+
+PHOENIX
+SPHINX
+
+1
+Relative flux difference
+
+Relative flux difference
+
+Flux (erg/s/cm2/Å)
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+
+2
+3
+4
+Wavelength (µm)
+
+5
+
+0.4
+0.2
+0.0
+0.2
+
+5
+
+rms = 83.1 ppt
+
+1
+
+2
+3
+4
+Wavelength (µm)
+
+5
+
+Figure 1. State-of-the-art model spectra of quiescent K0 and M6 dwarfs at the wavelengths and resolution of NIRSpec/PRISM.
+The left column shows spectra of a K0 dwarf drawn from the PHOENIX and MPS-ATLAS grids. The top panel shows the
+spectra, and the bottom panel shows the flux difference between them, normalized to the flux of the PHOENIX model. The
+right column shows the same for the PHOENIX and SPHINX spectra of the M6 dwarf used as an example in this work. See
+also Iyer et al. (2023, Figure 1) for a comparison of M dwarf spectra across many stellar models.
+
+instances) using four models, accounting for one, two,
+three, and four spectral components, respectively. We
+refer to these as the “1-comp,” “2-comp,” “3-comp,” and
+“4-comp” models hereafter. The rationale behind testing this range of model complexity is that it encompasses
+all of the true complexity of our input models and more,
+thereby allowing us to assess when biases emerge from
+our inability to robustly constrain the true complexity of
+the observed photosphere. The following provides further details on the models and the retrieval procedure.
+3.1. Model Definition
+We model the flux at wavelength λ received from each
+host star Fλ as
+Fλ =
+
+N
+X
+i=1
+
+
+fi Si,λ
+
+Rs
+Ds
+
+2
+,
+
+(1)
+
+in which fi and Si,λ are the filling factors and emergent spectra of the ith spectral component present on
+the stellar disk, N is the number of spectral components, Rs is the stellar radius, and Ds is the stellar dis-
+
+tance. The units of our model and simulated data are
+erg s−1 cm−2 Å−1 .
+The goal of the retrieval procedure is to identify the
+values that maximize the likelihood L of the model
+(Fmodel ) when compared to the data (Fdata ). For the
+natural logarithm of the likelihood function, we adopt
+
+
+
+1 X (Fdata,λ − Fmodel,λ )2
+2
+ln L = −
++
+ln
+2πσ
+.
+λ
+2
+σλ2
+(2)
+Following Foreman-Mackey et al. (2013, 2019)4 , we
+model the σλ as the quadrature sum of photon noise
+σphot,λ , given by the simulations in Section 2.4, and an
+additional noise term σjitter,λ , which encapsulates any
+additional noise present in the data. We parameterize
+the additional noise as a fractional underestimation of
+the variance following
+σjitter,λ = fvar Fmodel,λ ,
+4 See
+
+(3)
+
+https://emcee.readthedocs.io/en/stable/tutorials/line/, for
+an example implementation.
+
+6
+
+Rackham & de Wit
+Table 2. Free Parameters and Their
+Priors for the Four Retrieval Models.
+Parameter
+
+Prior
+
+Unit
+
+Tn∈{1,2,3,4}
+fn∈{1,2,3,4}
+Rs
+ln fvar
+
+U(2300, 5500)
+D(0, 1)
+U(0.08, 1.00)
+U(−50, 0)
+
+K
+...
+R⊙
+...
+
+Note— U(a, b) designates a uniform
+prior over the range (a, b). D(a, b)
+designates a Dirichlet prior over the
+range (a, b).
+
+which means that the amplitude of σjitter,λ scales with
+the model flux. While we did not inject systematic noise
+into the simulations, this approach adds a level of realism to our retrievals, effectively inflating the data uncertainty to account for any shortcomings of the models
+in describing the data.
+3.2. Priors
+Table 2 summarizes the free parameters for our four
+models and their priors. We parameterize the spectral
+components by their temperatures (T1 , T2 T3 , and T4 ),
+and we place wide, uniform priors on all temperatures.
+We place a joint Dirichlet prior5 on all filling factors
+(f1 , f2 , f3 , and f4 ) such that their values sum to 1. To
+prevent degenerate solutions and automatically ensure
+that the number order of the components corresponds
+to their prevalence on the stellar disk, we enforce f1 >
+f2 > f3 > f4 with a likelihood penalty.
+The stellar radius and distance are fully degenerate
+parameters in our model (Equation 1). Rather than assuming errors to use for normal priors on these parameters, we fix Ds to the adopted distance and fit for Rs
+with a uniform prior. We also fix the stellar metallicity
+[Fe/H] to 0 and the surface gravity log g to the value
+given by the mass and radius of host star provided in
+Section 2.1.
+The final free parameter in each model is the fractional
+underestimation of the variance fvar , which accounts for
+additional noise in the data (Equation 3). To ensure
+that it is always positive, and to allow the sampling to
+explore a large dynamic range, we fit for ln fvar with
+a uniform prior of (−50, 0). We note that the median
+value of ln(σphot,λ /Fdata,λ ) is −10, and so the parameter
+
+space included in this prior spans scenarios in which
+systematic errors are many orders of magnitude below
+or above the photon noise.
+In total, there are 3, 6, 8, and 10 free parameters
+for the 1-comp, 2-comp, 3-comp, and 4-comp models,
+respectively.
+3.3. Model Inference
+We derive the posterior probability distributions of
+the model parameters with the nested sampling Monte
+Carlo algorithm MLFriends (Buchner 2014, 2017) using
+the UltraNest6 Python package (Buchner 2021). We
+use slice sampling to efficiently explore the parameter
+space, using 400 live points and defining the number of
+steps as 10 times the number of parameters. At each
+sampling step, we use the speclib7 Python package
+(Rackham 2023) to generate the component spectra included in the model. We use the SpectralGrid object
+within speclib to do this efficiently, loading a spectral grid into memory once with the fixed metallicity
+and surface gravity values and linearly interpolating between temperature grid points to produce the sample
+spectra. We note that linear interpolation is likely not
+the best approach in the high-S/N regime in which we
+are operating here. We discuss this complication further
+in Section 5.
+3.4. Model Selection
+Our studied parameter space covers 50 simulated
+datasets (2 host stars × 5 activity levels × 5 noise instances). We retrieve on each using two spectral grids,
+the PHOENIX grid for “direct” retrievals or another
+for “cross”-retrievals (MPS-ATLAS for the K dwarf and
+SPHINX for the M dwarf). For each dataset–grid pair,
+we would like to test our four model complexities (1comp to 4-comp) and determine which model best describes the data.
+We approach model selection in two ways. In the first,
+we use the Bayesian evidence (ln Z) of each model computed by UltraNest as the basis for model selection. We
+define the best model as the simplest model that produces a significantly better fit than other models. We
+adopt a Bayes factor of ∆ ln Z = 5.0 as the threshold for
+significance, corresponding to an odds ratio of ∼150 : 1
+(Trotta 2008) or a 3.6σ result (Benneke & Seager 2013).
+In other words, we selected a more complex model over
+a simpler one only when it provides a marginal increase
+in the ln Z of 5.0 or more.
+6 https://johannesbuchner.github.io/UltraNest/
+
+5 See https://johannesbuchner.github.io/UltraNest/priors.html.
+
+7 https://github.com/brackham/speclib
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+In the second approach, we use the Akaike information
+criterion (AIC; Akaike 1974) for model selection. Given
+the AIC values for the four model complexities for a
+given dataset–grid pair, we calculate the Akaike weights
+for each model. We then define the best model as that
+which gives the highest Akaike weight. We note that in
+our case the AIC modified for small sample sizes (AICc)
+is nearly identical to the AIC because the number of
+data points is much larger than the number of fitted
+parameters.
+In total, the 400 nested sampling retrievals in this
+analysis cover two host stars, five activity levels, two
+spectral model grids, four model complexities, and five
+noise realizations.
+4. RESULTS
+
+In analyzing the results of the retrievals, we focus on
+four topics: whether we can infer the correct level of
+complexity, whether we can retrieve the correct photospheric parameters, whether we can then calculate the
+proper correction and thus reduce biases on the transmission spectrum, and the impact of accounting for the
+heterogeneity on the uncertainty budget. We present
+each of these topics in turn in the following.
+4.1. Inferring the Correct Level of Complexity
+4.1.1. Direct Retrievals
+We first review the results for the direct-retrieval
+cases, which assume model fidelity. As detailed in Section 3.4, we analyzed 50 simulated spectra (10 input
+spectra × 5 noise realizations), trying to fit to each four
+models with varying levels of complexity.
+In terms
+of the Bayesian-evidence-based criteria laid out in Section 3.4, we find that the correct level of complexity
+was inferred in 46 out of 50 cases. The four exceptions
+were all different noise realizations of the M6 case 3l
+dataset, for which the 2-comp model was preferred. In
+terms of the Akaike-weight-based criteria (Section 3.4),
+the correct level of complexity was inferred in 48 out of
+50 cases (Figure 2). The exceptions were single noise
+instances of the M6 case 2l and 3l datasets. Interestingly, in the former dataset, the correct model complexity still receives a substantial Akaike weight. This motivates us to explore corrections based on Bayesian model
+averaging using the Akaike weights, which we discuss in
+Section 4.3. Further goodness-of-fit details are given in
+Appendix A.
+
+7
+
+inferred in 15 out of 50 cases. Regardless of noise instance, the correct complexity was selected for the K0
+case 2l and 2h datasets and M6 case 2l datasets. In
+terms of Akaike weight, the results are also similar for
+all noise instances (Figure 3). The 2-comp models were
+most highly weighted for all K0 spectra, and the 3-comp
+models were most highly weighted for all M6 spectra
+except the M6 case 3h spectra, for which the 2-comp
+models were favored. As a result, based on the Akaike
+weights, the correct model complexity was selected in
+only 15 out of 50 cases.
+Nonetheless, whether the cross-retrievals happened to
+identify the right level of complexity or not, they universally provide poor fits to the data in terms of reduced χ2
+(χ2r ≫ 1 before inflating errors) in this high-S/N regime.
+While PHOENIX model fits have χ2r ≈ 1 before accounting for the inflated uncertainties (Table 4), the corresponding values for the cross-retrievals are χ2r ∼ 104 for
+the MPS-ATLAS models and χ2r ∼ 105 for the SPHINX
+models (Table 5). This underscores that intermodel differences are substantially larger than the measurement
+precision of the synthetic spectra used.
+As an example, we highlight the K0 case 1 crossretrieval with the MPS-ATLAS grid (Figure 4). Like our
+other simulated spectra, this spectrum has a typical perpixel S/N of 16,000 (∼62 ppm error). At this precision,
+the differences between the PHOENIX spectra used to
+simulate the data and the MPS-ATLAS spectra used in
+the retrieval are readily apparent. The bottom panel of
+Figure 4 shows that the residuals for all cross-retrieval
+models are many orders of magnitude higher than those
+of the correctly inferred direct-retrieval model. This example underscores that the fidelity of the model grid,
+i.e., its ability to accurately describe the data, is crucially important for arriving at the appropriate inferences.
+We caution that this does not mean that one should
+simply select the model grid that provides the best
+fits when inferring photospheric properties from out-oftransit spectra. Instead, the results of this exercise raise
+concerns about model-based inferences of photospheric
+heterogeneity in general, assuming that the differences
+between modern model spectra provide a proxy for the
+differences between models and actual spectra of photospheric components. We return to this point in the
+discussion.
+4.2. Inferring Stellar Parameters
+
+4.1.2. Cross-retrievals
+We now turn to the results of the cross-retrieval cases.
+Here the results are similar for all noise instances. In
+terms of Bayesian evidence, the correct complexity was
+
+Table 3 summarizes the uncertainties and biases on
+the retrieved stellar parameters. The results for the
+
+8
+
+Rackham & de Wit
+
+case 1
+
+case 2l
+
+case 2h
+
+case 3l
+
+case 3h
+
+1 2 3 4
+
+1 2 3 4
+
+1 2 3 4
+
+1 2 3 4
+
+1 2 3 4
+
+0.5
+0.0
+1.0
+
+M6
+
+Akaike weight
+
+1.0
+
+K0
+
+Akaike weight
+
+Direct retrievals
+
+0.5
+0.0
+
+N
+
+N
+
+N
+
+N
+
+N
+
+Figure 2. Akaike weights for model fits with different levels of complexity in the case of the direct retrievals. Here the same
+model grid was used to simulate and retrieve on the data. The top and bottom rows give results for the K0 and M6 stars,
+respectively. From left to right, the panels give results for the 1, 2l, 2h, 3l, and 3h cases, respectively. In each panel, the Akaike
+weights are shown for the models with N spectral components, and the correct model complexity is indicated by a star. The
+colors distinguish results for the five noise models. For the direct retrievals, the Akaike weights generally favor the correct model
+complexity, though the noise instance can change this, and other models sometimes receive substantial weight.
+
+case 2l
+
+case 2h
+
+case 3l
+
+case 3h
+
+1 2 3 4
+
+1 2 3 4
+
+1 2 3 4
+
+1 2 3 4
+
+1 2 3 4
+
+0.5
+0.0
+1.0
+
+M6
+
+Akaike weight
+
+1.0
+
+case 1
+
+K0
+
+Akaike weight
+
+Cross retrievals
+
+0.5
+0.0
+
+N
+
+N
+
+N
+
+N
+
+N
+
+Figure 3. Akaike weights for model fits with different levels of complexity in the case of the cross-retrievals. The figure
+elements are the same as those in Figure 2. The top row gives results for the K0 star, simulated with PHOENIX and retrieved
+with MPS-ATLAS. The bottom row gives results for the M6 star, simulated with PHOENIX and retrieved with SPHINX. In
+most cases, the cross-retrievals (i.e., retrievals with lower model fidelity) fail to weight models with the correct complexity.
+
+9
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+
+Table 3. Stellar Parameter Uncertainties and Biases for Preferred Models.
+Grid
+
+Star
+
+Case
+
+Model
+
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+M
+M
+M
+M
+M
+S
+S
+S
+S
+S
+
+K0
+K0
+K0
+K0
+K0
+M6
+M6
+M6
+M6
+M6
+K0
+K0
+K0
+K0
+K0
+M6
+M6
+M6
+M6
+M6
+
+1
+2l
+2h
+3l
+3h
+1
+2l
+2h
+3l
+3h
+1
+2l
+2h
+3l
+3h
+1
+2l
+2h
+3l
+3h
+
+1
+2
+2
+3
+3
+1
+2
+2
+3
+3
+1
+2
+2
+3
+3
+1
+2
+2
+3
+3
+
+Rs
+
+T1
+
+T2
+
+σ (R⊙ )
+
+z
+
+σ (K)
+
+z
+
+1.5 × 10−6
+5.8 × 10−6
+6.0 × 10−6
+9.7 × 10−6
+9.6 × 10−6
+7.7 × 10−7
+1.8 × 10−6
+1.8 × 10−6
+1.8 × 10−6
+1.9 × 10−6
+0.00028
+0.00061
+0.00062
+0.00056
+0.00058
+0.00041
+0.00032
+0.00030
+0.00074
+0.00071
+
+−1.3
+0.13
+−0.44
+−0.31
+−2.1
+−0.13
+−0.46
+0.023
+1.9
+1.5
+−7.5
+−14
+−15
+−15
+−15
+−1.4
+−9.8
+−6.9
+−7.1
+−6.1
+
+0.0079
+0.063
+0.068
+19
+4.7
+0.010
+0.043
+0.045
+3.3
+4.2
+1.9
+5.5
+7.5
+25
+28
+3.3
+2.5
+2.4
+12
+13
+
+0.80
+0.43
+−0.45
+−1.8
+1.9
+0.10
+0.56
+0.13
+−1.6
+−5.8
+15
+−2.4
+−0.99
+−0.58
+−0.5
+0.53
+19
+20
+3.1
+2.9
+
+T3
+
+σ (K)
+
+z
+
+4.9
+0.97
+35
+8.7
+
+0.72
+−0.065
+4.7
+0.44
+
+8.0
+1.5
+38
+250
+
+1.2
+0.22
+0.54
+0.87
+
+55
+55
+780
+840
+
+4.7
+4.5
+0.68
+0.66
+
+87
+88
+39
+370
+
+−17
+−17
+6.0
+0.25
+
+σ (K)
+
+13
+2.5
+
+19
+300
+
+570
+700
+
+77
+370
+
+f1
+
+f2
+
+f3
+
+z
+
+σ
+
+z
+
+σ
+
+z
+
+σ
+
+z
+
+0.34
+2.1
+
+8.0 × 10−5
+8.3 × 10−5
+0.063
+0.048
+
+−0.62
+0.40
+3.2
+1.2
+
+8.0 × 10−5
+8.3 × 10−5
+0.064
+0.048
+
+0.62
+−0.40
+−3.2
+−1.2
+
+0.00020
+0.00018
+
+0.20
+2.1
+
+−1.6
+−0.95
+
+0.00025
+0.00025
+0.045
+0.05
+
+−0.95
+−0.29
+−0.29
+−4.5
+
+0.00025
+0.00025
+0.045
+0.034
+
+0.95
+0.29
+0.34
+6.3
+
+0.0016
+0.018
+
+−1.2
+0.82
+
+0.010
+−0.21
+
+0.0057
+0.0074
+0.13
+0.14
+
+9.4
+6.2
+1.0
+−0.46
+
+0.0057
+0.0074
+0.12
+0.12
+
+−9.4
+−6.2
+−0.78
+0.75
+
+0.020
+0.031
+
+−2.1
+−0.72
+
+−19
+−3.8
+
+0.0016
+0.0054
+0.11
+0.15
+
+−0.87
+−7.8
+2.3
+−0.56
+
+0.0016
+0.0054
+0.11
+0.15
+
+0.87
+7.8
+−2.3
+0.33
+
+0.0023
+0.0038
+
+−1.4
+9.2
+
+Note— Results are shown for the first noise instance. The grids are PHOENIX (P), MPS-ATLAS (M), and SPHINX (S). Uncertainties are given in terms of the standard
+deviation of the posterior sample (σ). Biases are given in terms of z-score (z) for the true value relative to the mean and standard deviation of the posterior sample, with
+|z| > 3 in bold. For clarity, means of the posterior samples are not shown.
+
+10
+
+Rackham & de Wit
+
+10
+
+14
+
+10
+
+15
+
+10
+
+16
+
+Residual (ppt)
+
+Flux (erg/s/cm2/Å)
+
+data
+
+20
+
+1-comp
+
+2-comp
+
+3-comp
+
+4-comp
+
+PHOENIX 1-comp
+
+0
+1
+
+2
+3
+4
+Wavelength (µm)
+
+5
+
+ior is dependent on the noise instance for the K6 case
+3l retrieval, highlighting the role that even small levels
+of noise can play in this sort of analysis. On the other
+hand, the results for the M6 case 3h spectrum are similar for all noise instances, which suggests an inherent
+limitation in this sort of analysis for highly active M
+dwarfs.
+For the cross-retrievals, the precision and accuracy
+of all posterior inferences are notably worse. The median standard deviations on all inferred temperatures
+and covering fractions are 47 K and 1.4% (14,000 ppm),
+respectively. The mean of the posterior sample is within
+5σ of the true value for only 29 of the 52 inferred parameters. In short, while the stellar parameters are generally estimated accurately and precisely for the direct
+retrievals, estimates from the cross-retrievals are both
+biased and relatively imprecise.
+4.3. Inferring Corrections and Reducing Biases
+
+Figure 4. Best fits to the K0 case 1 spectrum for MPSATLAS models with one to four components. The top panel
+shows the simulated NIRSpec/PRISM spectrum in black,
+along with the four fits. Uncertainties for the data and posterior models are smaller than the line widths. Likewise,
+differences between the data, simulated with the PHOENIX
+grid, and the models, interpolated from the MPS-ATLAS
+grid, are too small to be apparent at this scale. The bottom
+panel shows the residuals for the fits, normalized to the data.
+In this view, residuals on the order of 10 ppt (1%) are evident. For comparison, the gray line shows the residuals for a
+direct retrieval with the best-fit one-component PHOENIX
+model. The relative scales of the residuals for the cross- and
+direct retrievals gives a sense of the impact of uncertainties
+due to stellar models vs. photon noise.
+
+models reflecting the true complexity and in the case
+of the first noise instance are included. For the direct retrievals, the median standard deviations on all
+inferred temperatures and covering fractions are 4.5 K
+and 930 ppm, respectively. The mean of the posterior
+sample is within 1σ of the true value for most parameters.
+Only six parameters, all from the K0 case 3l and M6
+case 3h fits, are more than 3σ from truth. The parameter uncertainties for these two fits are also much larger
+than for other direct retrievals. Closer inspection of the
+results reveals that the posterior distributions are multimodal, meaning that the nested sampling algorithm
+identified other possible parameter combinations that
+provide fits comparable to that of the input parameters.
+Given the prevalence of these other modes, the means
+of the posterior parameter distributions are thus biased
+with respect to the true values. Turning to the results
+from the other noise instances, we find that this behav-
+
+We are now interested in whether our estimates of
+the stellar parameters enable stellar contamination corrections that can reduce bias in the transmission spectra. In light of the cross-retrievals’ overall poor fits (Section 4.1.2) and degraded inferences (Section 4.2), we now
+focus on the direct retrievals only. While the AIC generally favored the correct level of complexity for these
+retrievals (Section 4.1), we use Bayesian model averaging here to incorporate properly weighted information
+from fits of all model complexities in the correction calculation. The results from all noise instances are similar,
+and so for simplicity we again focus on the first noise instance.
+4.3.1. Calculating True and Inferred Stellar Contamination
+We calculate the impact of the photospheric heterogeneity on the transmission spectrum as
+S1,λ
+ϵλ = PN
+i=1 fi Si,λ
+
+(4)
+
+in which Si is the spectrum of the ith spectral component and fi is its filling factor. This expression is
+equivalent to those presented by Rackham et al. (2018,
+2019) but terms are rearranged to clearly convey their
+origin. The numerator corresponds to the mean stellar
+spectrum illuminating the exoplanet atmosphere during
+the transit, whereas the denominator corresponds to the
+full-disk stellar spectrum observed outside of the transit.
+The observed transmission spectrum is then
+Dobs,λ = ϵλ Dtrue,λ ,
+
+(5)
+
+in which Dtrue,λ is the true planetary transmission
+spectrum, i.e., the square of the wavelength-dependent
+
+11
+
+case 1
+
+case 2l
+
+case 2h
+
+case 3l
+
+case 3h
+
+Xr,2 cor = 1.10
+
+Xr,2 cor = 1.18
+
+Xr,2 cor = 1.08
+
+Xr,2 cor = 0.79
+
+Xr,2 cor = 0.98
+
+Xr,2 cor = 1.13
+
+Xr,2 cor = 1.08
+
+Xr,2 cor = 0.99
+
+Xr,2 cor = 1.18
+
+Xr,2 cor = 1.37
+
+1
+
+1
+
+1
+
+1
+
+1
+
+17
+
+K0
+
+16
+
+6
+5
+
+M6
+
+Transit Depth (ppt) Transit Depth (ppt)
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+
+3 5
+(µm)
+
+3 5
+(µm)
+Truth
+
+3 5
+(µm)
+Observed
+
+3 5
+(µm)
+Corrected
+
+3 5
+(µm)
+
+Figure 5. Change in bias of transmission spectra after applying corrections implied by the direct retrievals. The top and
+bottom panels show results for the K0 and M6 stars, respectively. From left to right, the columns correspond to cases 1,
+2l, 2h, 3l, and 3h. In each panel the black lines give the true transmission spectra of the planet (warm Jupiter in the top
+row, super-Earth in the bottom), and the blue and orange points show the observed (contaminated) and corrected transmission
+spectrum, respectively. The reduced χ2 values (χ2r ) of the residuals with respect to the true transmission spectrum for the
+observed and corrected spectra are shown in blue and orange, respectively. Uniform offsets (not shown) are applied to minimize
+χ2r in all cases. The corrections reduce the bias for the cases with two or three types of photospheric heterogeneities, either by
+bringing the transmission spectra more in line with the true values (e.g., cases 2l and 2h) or by increasing the uncertainties
+to reflect our imperfect understanding of the stellar photospheric properties (e.g., cases 3l and 3h).
+
+planet-to-star radius ratio (Rp,λ /Rs )2 . When N = 1,
+ϵλ = 1 and there is no contamination. The implicit assumption with Equation 4 is that the planet transits
+the dominant spectral component, whereas the other
+spectral components are present elsewhere on the stellar
+disk. This is due to our focus in this study on indirectly
+constraining heterogeneities whose presence cannot be
+inferred directly through occultations by the transiting
+exoplanet (e.g., Espinoza et al. 2019; Fu et al. 2022). In
+the case where multiple spectral components are present
+in the transit chord, the numerator of Equation 4 can be
+replaced with another summation using the filling factors of the components within the transit chord (Zhang
+et al. 2018, Equation 7).
+We calculated the posterior samples of ϵλ using the parameter values at each step in the equally weighted posterior sample. We used the Akaike weights shown in Figure 2 to properly weight the estimates from each model
+complexity and create a final, model-averaged posterior
+
+sample of ϵλ . We then calculated the inferred values of
+Dtrue,λ using Equation 5 and propagating the measurement uncertainties of Dobs,λ and ϵλ through the equation using a Monte Carlo approach. For each step in the
+sampling, this included drawing a sample of Dobs,λ using the means and standard deviations of the data points
+and dividing it by the sample value of ϵλ to build a posterior sample of the corrected transmission spectrum, of
+which we report the mean and standard deviation. To
+distinguish our inferences from actual true values of the
+transmission spectra, which we know in this exercise, we
+refer to our inferences as Dcor,λ hereafter.
+4.3.2. Corrected Transmission Spectra
+Figure 5 shows the observed and corrected transmission spectra from the direct retrievals using the modelaveraged results for the stellar contamination signal. As
+shown previously (e.g., Rackham et al. 2018, 2019), the
+impact of the TLS effect is strongest at shorter wave-
+
+12
+
+Rackham & de Wit
+
+lengths, though in the high-activity cases the heterogeneous photosphere can alter the observed transmission
+spectrum well into the near-infrared (∼3 µm). To assess
+the change in bias, we calculated the reduced χ2 (χ2r )
+between the data and the model truth for both Dobs,λ
+and Dcor,λ . As transmission spectra are largely insensitive to uniform shifts, we apply achromatic offsets (not
+shown in Figure 5) to minimize χ2r in all fits.
+We find that the stellar contamination corrections reduce χ2r and thus the bias in the transmission spectra
+in 8 of 10 spectra.
+For the two spectra from case
+1, stellar contamination is not an issue and ϵλ = 1 by
+definition. In this sense, the fact that the correction
+only marginally increases χ2r (by 0.004 and 0.021 for the
+K0 and M6 case 1 spectra, respectively) is a good result because, in principle, the Akaike weights could have
+more strongly favored the 2-comp to 4-comp models,
+leading us to inject bias in the transmission spectrum
+with a greater unnecessary stellar contamination correction. In total, the corrections reduced the χ2r between
+the data and the true planetary transmission spectrum
+by 1.00 on average, with the largest reduction being 8.01
+(K0 case 2h) and the worst outcome being the increase
+of 0.002 for the M6 case 1 spectrum.
+The fits to the K0 case 3l and M6 case 3h spectra
+warrant special attention. While the corrections ultimately reduced χ2r , Figure 5 shows that, without considering the achromatic offset, the corrected spectra are
+actually further from the model truth than the observed
+spectra. As discussed in Section 4.2 and shown in Table 3, these are the two fits for which the photospheric
+parameter inferences are both biased and less precise
+owing to multimodal posterior distributions. In effect,
+Figure 5 shows that the biased and less precise estimates
+of the photospheric parameters ultimately translate to
+biased stellar contamination corrections and higher uncertainties on the corrected transmission spectra. As
+noted in Section 4.2, this behavior depends on the noise
+instance for the K6 case 3l retrieval but persists for all
+noise instances for the M6 case 3h retrieval, suggesting
+an inherent limitation in relying on model spectra to derive stellar contamination corrections for highly active M
+dwarfs. Thus, while relying on “perfect” spectral models but producing biased inferences, these results both
+underscore the limitations of this approach in general in
+this highly nonlinear parameter space, a point we return
+to in the discussion.
+
+lected models for the stellar photosphere and propagating their uncertainties on the final uncertainties of the
+transmission spectra.
+Figure 5 again illustrates the
+primary result in this context for the direct retrievals.
+It shows that the median per-pixel uncertainty on all
+transmission spectra increased 7% from 90 to 96 ppm.
+Thus, we find that, for the direct retrievals, the stellar
+contamination correction contributes negligibly to the
+overall uncertainty budget. This highlights that when
+the model fidelity is high, we are indeed in a regime
+where measurement uncertainties dominate and the instruments can be used to their maximum potential.
+Turning to the cross-retrievals, Figure 6 illustrates the
+most salient point in this context, which is that the ultimate uncertainty contribution of model-based corrections for stellar contamination depends strongly on how
+well the models are able to describe the true spectra
+behind the data (i.e., the “model fidelity”). Focusing
+on the M6 case 2h dataset, this figure shows that in
+the case of the direct retrieval the median relative uncertainty on ϵ, med(σ(ϵ)/ϵ) = 230 ppm, is vanishingly
+small compared to the relative uncertainty on the transit depth, med(σ(D)/D) = 5700 ppm, due to the high
+degree of fidelity between the synthetic stellar spectrum
+and the PHOENIX-based retrieval. This leads to a correction that imparts no notable additional uncertainty
+on the final transmission spectrum when propagating
+uncertainties through Equation 5. Thus, when aiming
+for a per-point uncertainty of, say, 50 ppm on a 2% transit depth (e.g., Rustamkulov et al. 2023) and employing
+stellar models for a stellar contamination correction, the
+discrepancy between the stellar spectrum and any stellar
+model used should be less than 50 ppm / 2% = 2.5 ppt
+in order for the correction to not dominate the final uncertainty.
+On the other hand, in the cross-retrieval case the relative uncertainty on ϵ is an order of magnitude larger
+(med(σ(ϵ)/ϵ) = 2300 ppm), stemming from the need to
+inflate uncertainties to produce adequate fits (χ2r ≈ 1).
+Thus, the stellar contamination correction contributes
+appreciably to the final uncertainty of the transmission
+spectrum, and the median per-pixel uncertainty of the
+corrected spectrum is 45% larger. Moreover, due to the
+lack of model fidelity, the correction is improper, and the
+“corrected” spectrum exhibits as much bias with respect
+to the true spectrum as the observed spectrum.
+4.4.1. Impact of the Baseline Duration
+
+4.4. Impact on the Uncertainty Budget
+The final result that we consider here is the impact
+on the uncertainty budget. We are interested in the
+impact of applying the derived corrections from the se-
+
+We also explored how these results depend on the duration of the out-of-transit baseline, repeating our entire
+retrieval analysis with simulated datasets with longer
+out-of-transit baselines, from two times the transit du-
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+ration (our nominal case) to 10 times it (Figure 6, top
+row). For the direct retrievals, we find that σ(ϵ)/ϵ decreases with increasing baseline, as expected, though it
+is already much lower than σ(D)/D with even the shortest out-of-transit baseline. Thus, the final uncertainties
+on the corrected transmission spectra are limited by the
+transit duration and not by the out-of-transit baseline.
+By contrast, for the cross-retrievals, σ(ϵ)/ϵ is comparable to σ(D)/D for all baselines because the model
+fidelity limits the precision of the photospheric inferences, not the data uncertainty. From this we conclude
+that when aiming to correct for the TLS effect using a
+model-based approach, an out-of-transit baseline that is
+at least double the transit duration is sufficient to shift
+the limiting factor in the final precision from the data
+to the models. However, empirical approaches to TLS
+corrections (e.g., TRAPPIST-1 JWST Community Initiative et al. 2023; Berardo et al. 2024) and other considerations, such as stellar variability, will warrant longer
+out-of-transit baselines in some cases.
+5. CONCLUSIONS & FUTURE WORK
+
+We investigated the use of out-of-transit stellar spectra to enhance JWST ’s scientific return while reducing
+biases in exoplanet transmission spectra, with a focus
+on the impact of stellar model fidelity. Our analysis
+produced two primary findings.
+1. The fidelity of stellar models is crucially important for identifying the right complexity of a photosphere and deriving appropriate corrections for
+transmission spectra. The differences between existing model grids dominate the total noise budget. This translates into needing to inflate photonnoise error bars by 50% or more (Figure 6), which
+prevents efforts from harnessing the full potential
+of JWST for transits of stars with heterogeneous
+photospheres. Moreover, we note that even when
+accounting for this inflation, significant biases on
+the derived properties of the stellar photosphere
+are possible, leading to improper corrections (Figure 5, bottom right panel). This finding is similar
+to earlier findings of de Wit et al. (2012) and N22,
+which have shown that an apparently good fit can
+hide a compensation for a model’s lack of fidelity
+via biases in the model parameters.
+2. If the model fidelity is on par with the precision of
+the spectra, it is possible to reliably infer the correct model parameters (including the true number of components). This means that with sufficient model fidelity—meaning that the relative
+error on the stellar model is smaller than the relative uncertainty on the transit depth (e.g., 2.5 ppt
+
+13
+
+for a 2% transit depth measured at 50 ppm)—one
+can expect to correct for stellar contamination to
+the maximum extent possible, given the information content of the data, and there is no modeldriven bottleneck. In this context, we show that as
+long as the out-of-transit baseline is at least twice
+the transit duration, the uncertainty associated
+with the correction of the stellar contamination
+is marginal compared to the photon noise on the
+transmission spectrum, thereby allowing photonlimited science (i.e., harnessing the full potential
+of JWST ).
+These findings should motivate both further theoretical developments in modeling the spectra of stars and
+their heterogeneities and new observational strategies to
+derive empirical constraints on stellar photospheric heterogeneity from highly precise JWST spectra. In fact,
+we suggest that observational strategies could be developed to acquire these empirical constraints with the
+observatories with which the planetary atmospheres will
+be explored to ensure a “fidelity” on par with the data
+driving the atmospheric characterization. We provide in
+the following a few additional considerations for future
+works.
+5.1. Spectral Model Grids and Interpolation Schemes
+The typical standard deviation of our component temperature estimates is 4.5 K (Section 4.2), while the spacing of the temperature grids is 100 K for all three model
+grids used. This means that the sampling of the model
+grid is insufficient for the high-S/N data at hand. In
+other words, while precise JWST may be able to constrain the temperatures of spectral components at the
+∼5 K level, this effort is limited by the relative sparse
+sampling of 100 K in available grids (roughly 20 times
+greater than possible constraints.) To support the reliable correction of stellar contamination in JWST exoplanet transmission spectra, we suggest that it would be
+useful to generate model grids with spacings in temperature (and other dimensions, where possible) that are
+two orders of magnitude smaller than those currently
+available (e.g., 1 K) in order to bring the model spacing in line with constraints that are now possible with
+JWST spectra.
+In addition, for simplicity we use a linear interpolation scheme here, which could also contribute to reducing the fidelity of the models over the coarse grid available (see, e.g., Czekala et al. 2015). We also recommend
+that future work explore the impact in this context of
+linear interpolation versus more precise (but complex)
+approaches, such as bicubic interpolation or spectral emulation via principal component analysis (e.g., Czekala
+
+14
+
+Rackham & de Wit
+
+10
+
+3
+
+10
+
+2
+
+10
+
+1
+
+10
+
+0
+
+med( (D)/D)
+
+med( ( )/ )
+
+2
+4
+6
+8
+10
+Out-of-transit baseline / transit duration
+
+17
+16
+15
+1
+
+Observed
+
+Corrected
+
+2
+3
+4
+Wavelength (µm)
+
+5
+
+Uncertainty (ppm)
+
+4
+
+Cross Retrieval
+10
+
+4
+
+10
+
+3
+
+10
+
+2
+
+10
+
+1
+
+10
+
+0
+
+Transit Depth (ppt)
+
+10
+
+Transit Depth (ppt)
+
+Uncertainty (ppm)
+
+Direct Retrieval
+
+med( (D)/D)
+
+med( ( )/ )
+
+2
+4
+6
+8
+10
+Out-of-transit baseline / transit duration
+
+17
+16
+15
+1
+
+Observed
+
+Corrected
+
+2
+3
+4
+Wavelength (µm)
+
+5
+
+Figure 6. Median fractional uncertainties of the transmission spectrum, med(σ(D)/D), and the stellar contamination signal,
+med(σ(ϵ)/ϵ), for the K0 case 2h dataset. The left (right) column shows BMA results for the direct retrieval (cross-retrieval).
+In the top row, the black points show the median fractional uncertainty on the transit depth as a function of the out-of-transit
+baseline, and the green points show the same for the stellar contamination signal. For the direct retrieval, med(σ(ϵ)/ϵ) is
+consistently smaller than med(σ(D)/D), and it tends to decrease with increasing out-of-transit baseline, as expected. For
+the cross-retrieval, med(σ(ϵ)/ϵ) is comparable to med(σ(D)/D) and does not decrease with increasing baseline because it is
+limited by the model fidelity, not the photon noise. The bottom row shows the true (black), observed (blue), and corrected
+(orange) transmission spectra resulting from these retrievals. The direct-retrieval results show that when the model fidelity
+is sufficient, an accurate stellar contamination correction is possible and its contribution to the noise budget of the planetary
+spectrum is negligible. By contrast, the cross-retrieval results show that with limited model fidelity, med(σ(ϵ)/ϵ) is on par
+with med(σ(D)/D), yielding uncertainties on the corrected transmission spectrum that are roughly twice as large and a stellar
+contamination correction that is not guaranteed to be accurate.
+
+et al. 2015) or machine learning (Badenas-Agusti et al.
+2024).
+5.2. Heterogeneities Are Not Your Average
+Photosphere
+Out-of-transit spectra are currently fitted using a combination of stellar spectra weighted by different filling
+factors. This approach thus assumes that spot and facula spectra can be approximated by stellar spectra derived from 1D radiative–convective models. Although
+this assumption may be passable for spots (Rackham
+et al. 2023), it has been shown to be a poor assumption
+for facula spectra, which contain magnetically induced
+features that are not captured well by the simplified 1D
+models (Witzke et al. 2022). The increased differentia-
+
+tion of a component’s features, while more problematic
+because the components are more challenging to approximate with current models, will also make their contribution easier to disentangle in observations. While a
+new generation of calculations for the spectra of heterogeneities are underway (e.g., with MPS-ATLAS; Witzke
+et al. 2021), the prospect of supporting the benchmarking of said models with empirical constraints within
+reach with JWST is tantalizing.
+5.3. When Worse Can Also Mean Better
+As with facula spectra, for which the challenge of fitting them is also an unexpected benefit, the challenge of
+constraining photospheric heterogeneity in cooler stars
+may be lessened by that same heterogeneity. In Sec-
+
+15
+
+6
+
+10
+
+5
+
+10
+
+4
+
+5400
+
+5
+
+10
+
+4
+
+3000
+
+5200
+5000
+
+2900
+2800
+
+4800
+2
+4
+Wavelength (µm)
+
+Relative flux difference
+
+10
+
+1.0
+0.5
+
+4400
+
+6
+
+4200
+
+4
+
+4000
+
+0.0
+
+3800
+
+0.5
+
+2
+4
+Wavelength (µm)
+
+4600
+
+2
+4
+Wavelength (µm)
+
+Temperature (K)
+
+10
+
+Temperature (K)
+Flux (erg/s/cm2/Å)
+Relative flux difference
+
+Flux (erg/s/cm2/Å)
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+
+2700
+2600
+2500
+
+2
+2400
+
+0
+2
+4
+Wavelength (µm)
+
+Figure 7. Flux changes due to temperature variations for the range of stellar models we consider. The left column shows
+PHOENIX models relevant to our K0 case, and the right column shows PHOENIX models relevant to our M6 case. The top
+panels show the spectra in absolute flux units, while the bottom panels show each set normalized to the middle-temperature
+model in each set. The wavelengths and resolution of the spectra are relevant to NIRSpec/PRISM. Larger flux differences are
+evident for the set of models relevant to the M6 case, which lead to more successful inferences from the retrievals.
+
+tion 4.3 we found that, before applying an achromatic
+offset, the corrections derived from the direct retrievals
+of the K0 case 3l and, to a lesser extent, M6 case 3h
+spectra actually increased the bias in the transmission
+spectra (Figure 5), due to multimodal posterior distributions derived from the out-of-transit stellar spectra. Ultimately, these incorrect inferences, deriving from highS/N spectra simulated and fitted with the same spectral
+grid, highlight the challenge of deriving constraints in
+this temperature regime. Figure 7 shows the sensitivity
+of stellar spectra to temperature variations over ranges
+covering the components of our K0 and M6 cases. It
+highlights that the sensitivity of the spectra relevant to
+a K0 and its photospheric components is smaller than
+for the M6 case (Figure 8), which relates to the expectation of a lower level of stellar contamination. However, the strengths of temperature-sensitive features in
+the spectra actually support the detection and characterization of these heterogeneities, and thus the correction of stellar contamination. Thus, we note that the
+lack of significant differentiation in the K0 models can
+
+also lead to biased inferences when a particular noise
+realization permits another nearby, nearly blackbody
+model to fit the data, though working at higher resolving power with other JWST observational modes (e.g.,
+NIRSpec/G395H, NIRISS SOSS) may help here and is
+the topic of a future study.
+5.4. Mind the Gaps: Carefully Navigating
+Multimodality
+Due to an increase in information content for JWST
+spectra, the posterior probability distributions of derived photospheric parameters are tighter than found
+with even HST spectra (e.g., Garcia et al. 2022) and
+may exhibit multiple modes (i.e., solutions) that would
+otherwise be indistinguishable. In other words, the increase in instrumental precision leads to a more granular distribution of probability (or χ2 ) over the parameter space. Additionally, as we are increasingly able to
+probe contributions from multiple spectral components,
+the resulting increase in the dimensionality of the parameter space may also increase the likelihood of modes
+emerging. As the field of exoplanetary science moves
+
+Relative sensitivity to temperature
+
+16
+
+Rackham & de Wit
+
+1.0
+0.8
+0.6
+0.4
+0.2
+3000
+4000
+5000
+6000
+Model effective temperature (K)
+
+Figure 8.
+The sensitivity of PHOENIX stellar models, sampled at the wavelength range and resolution NIRSpec/PRISM, to changes in stellar temperature. The relative change in stellar flux is shown as a function of the model
+effective temperature, normalized to the value for a model
+of 2500 K. The sensitivity to temperature decreases with increasing temperature, with models around 6000 K displaying
+roughly 20% of the sensitivity of the 2500 K model.
+
+into an era of high information content data, we expect
+to increasingly see multimodal parameter estimates for
+stellar photospheric properties and concomitant stellar
+contamination signals.
+Multimodal distributions are challenging to navigate
+with classical analysis techniques like Markov Chain
+Monte Carlo algorithms, which tend to home in on one
+local minimum and may not identify other possible solutions. Nested sampling approaches, as used here, can
+more effectively identify multimodal posteriors (Buchner 2014, 2017). However, as reported in Section 4.2,
+significant biases in the inferences are still possible with
+this approach. Even if the minimum associated with
+truth is probed, the mean parameter estimate may be
+significantly biased from the truth by the inclusion of
+many other modes in the posterior sample. In turn, this
+results in stellar contamination corrections that increase
+the uncertainty on the transmission spectrum but do not
+reduce its bias. In this context, we suggest that special
+care be taken in future works to further develop and
+refine approaches for handling multimodal distributions
+in the context of parameter estimates for photospheric
+properties of exoplanet hosts.
+5.5. Empirical Heterogeneity Constraints
+
+We have worked under the assumption that different
+stellar model grids are equally good. Another possibility is that advances, including, among other things,
+updated opacities for a wide range of sources (e.g., Tennyson et al. 2016, 2020; Gordon et al. 2017, 2022), have
+allowed more recent grids to more closely resemble reality. In this case, the differences between model grids
+then reflect the growth in our understanding rather than
+a remaining understanding gap to cross. To assess this
+possibility, we recommend that these techniques be applied to real JWST data, starting with an inactive star
+and advancing to more active stars to understand the
+limits of model-based inferences with real data—keeping
+in mind that a “good fit” does not automatically imply
+“model fidelity.” We also recommend the further exploration of empirical approaches for deriving the unique
+spectral components of a photosphere and their filling
+factors (e.g., Berardo et al. 2024), enabling corrections
+that are independent of spectral models.
+ACKNOWLEDGEMENTS
+We thank the reviewer for the constructive feedback
+that has improved this study. We thank Prajwal Niraula for providing the transmission spectra from N22.
+We also thank Aisha Iyer for providing the SPHINX
+spectral grid (Iyer et al. 2023) and Sasha Shapiro and
+Nadiia Kostogryz for pointing us to the MPS-ATLAS
+model library (Witzke et al. 2021). B.V.R. thanks the
+Heising-Simons Foundation for support. This material
+is based upon work supported by the National Aeronautics and Space Administration under Agreement No.
+80NSSC21K0593 for the program “Alien Earths.” The
+results reported herein benefited from collaborations
+and/or information exchange within NASA’s Nexus for
+Exoplanet System Science (NExSS) research coordination network sponsored by NASA’s Science Mission Directorate. The authors acknowledge the MIT SuperCloud and Lincoln Laboratory Supercomputing Center
+for providing (HPC, database, consultation) resources
+that have contributed to the research results reported
+within this paper/report.
+This research has made
+use of NASA’s Astrophysics Data System Bibliographic
+Services. This research has made use of the SIMBAD
+database, CDS, Strasbourg Astronomical Observatory,
+France (Wenger et al. 2000). This research has made use
+of the NASA Exoplanet Archive, which is operated by
+the California Institute of Technology, under contract
+with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.
+
+Facilities: Exoplanet Archive.
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+
+Software: Astropy (Astropy Collaboration et al.
+2013, 2018, 2022), Matplotlib (Hunter 2007), NumPy
+
+17
+
+(Harris et al. 2020), Pandas (McKinney 2010), SciPy
+(Virtanen et al. 2020), Speclib (Rackham 2023)
+
+APPENDIX
+
+A. GOODNESS-OF-FIT RESULTS
+
+Tables 4 and 5 provide the full goodness-of-fit details for the direct- and cross-retrieval fits, respectively. For
+simplicity, we focus on the results from the first of the five noise instances tested. For each retrieval, these tables
+provide the degrees of freedom (dof), the χ2 value, the χ2 value after accounting for the error inflation determined via
+the fit (χ2infl ), the reduced χ2 values before and after accounting for the error inflation (χ2r and χ2r,infl , respectively), the
+marginal Bayesian evidence (∆ ln Z), the marginal Bayesian information criterion (∆BIC), the marginal AIC (∆AIC),
+the Akaike weight (w), and its accompanying evidence ratio (ER). ∆ ln Z is defined based on the Bayesian-evidencebased criteria presented in Section 3.4, and ∆BIC and ∆AIC are defined with respect to the minimum BIC and AIC,
+respectively, in a set of models.
+
+REFERENCES
+Afram, N., & Berdyugina, S. V. 2015, A&A, 576, A34,
+doi: 10.1051/0004-6361/201425314
+
+—. 2021, The Journal of Open Source Software, 6, 3001,
+
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023,
+Nature, 614, 653, doi: 10.1038/s41586-022-05590-4
+
+Czekala, I., Andrews, S. M., Mandel, K. S., Hogg, D. W., &
+
+Akaike, H. 1974, IEEE Transactions on Automatic Control,
+19, 716
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664, doi: 10.1038/s41586-022-05591-3
+
+doi: 10.21105/joss.03001
+Green, G. M. 2015, ApJ, 812, 128,
+doi: 10.1088/0004-637X/812/2/128
+de Wit, J., Gillon, M., Demory, B. O., & Seager, S. 2012,
+A&A, 548, A128, doi: 10.1051/0004-6361/201219060
+Espinoza, N., Rackham, B. V., Jordán, A., et al. 2019,
+
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L.,
+et al. 2022, ApJ, 935, 167, doi: 10.3847/1538-4357/ac7c74
+
+Foreman-Mackey, D., Farr, W., Sinha, M., et al. 2019, The
+
+Badenas-Agusti, M., Viaña, J., Vanderburg, A., et al. 2024,
+MNRAS, 529, 1688, doi: 10.1093/mnras/stae421
+Batalha, N. E., Mandell, A., Pontoppidan, K., et al. 2017,
+PASP, 129, 064501, doi: 10.1088/1538-3873/aa65b0
+Bean, J. L., Stevenson, K. B., Batalha, N. M., et al. 2018,
+PASP, 130, 114402, doi: 10.1088/1538-3873/aadbf3
+
+MNRAS, 482, 2065, doi: 10.1093/mnras/sty2691
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+J. 2013, PASP, 125, 306, doi: 10.1086/670067
+Journal of Open Source Software, 4, 1864,
+doi: 10.21105/joss.01864
+Fu, G., Espinoza, N., Sing, D. K., et al. 2022, ApJL, 940,
+L35, doi: 10.3847/2041-8213/ac9977
+Garcia, L. J., Moran, S. E., Rackham, B. V., et al. 2022,
+A&A, 665, A19, doi: 10.1051/0004-6361/202142603
+
+Benneke, B., & Seager, S. 2013, ApJ, 778, 153,
+doi: 10.1088/0004-637X/778/2/153
+
+Gillon, M., Jehin, E., Lederer, S. M., et al. 2016, Nature,
+
+Berardo, D., de Wit, J., & Rackham, B. V. 2024, ApJL,
+961, L18, doi: 10.3847/2041-8213/ad1b5b
+
+Gillon, M., Triaud, A. H. M. J., Demory, B.-O., et al. 2017,
+
+Brown, T. M. 2001, ApJ, 553, 1006, doi: 10.1086/320950
+
+Gordon, I. E., Rothman, L. S., Hill, C., et al. 2017, JQSRT,
+
+Buchner, J. 2014, arXiv e-prints, arXiv:1407.5459,
+doi: 10.48550/arXiv.1407.5459
+
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al.
+
+—. 2017, arXiv e-prints, arXiv:1707.04476,
+doi: 10.48550/arXiv.1707.04476
+
+533, 221, doi: 10.1038/nature17448
+Nature, 542, 456, doi: 10.1038/nature21360
+203, 3, doi: 10.1016/j.jqsrt.2017.06.038
+2022, JQSRT, 277, 107949,
+doi: 10.1016/j.jqsrt.2021.107949
+
+18
+
+Rackham & de Wit
+Table 4. Goodness-of-fit Results for Direct Retrievals with the First Noise Instance
+Grid
+
+Star
+
+Case
+
+Model
+
+dof
+
+χ2
+
+χ2infl
+
+χ2r
+
+χ2r,infl
+
+∆ ln Z
+
+∆BIC
+
+∆AIC
+
+w
+
+ER
+
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+PHOENIX
+
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+
+1
+1
+1
+1
+2l
+2l
+2l
+2l
+2h
+2h
+2h
+2h
+3l
+3l
+3l
+3l
+3h
+3h
+3h
+3h
+1
+1
+1
+1
+2l
+2l
+2l
+2l
+2h
+2h
+2h
+2h
+3l
+3l
+3l
+3l
+3h
+3h
+3h
+3h
+
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+
+382
+382
+382
+382
+1.17 × 105
+366
+366
+366
+3.13 × 106
+417
+417
+417
+1.20 × 105
+469
+426
+426
+3.15 × 106
+723
+423
+451
+466
+466
+466
+466
+2.63 × 104
+389
+387
+389
+7.98 × 105
+372
+372
+372
+3.60 × 104
+405
+395
+395
+9.04 × 105
+534
+406
+407
+
+382
+380
+380
+380
+399
+366
+359
+360
+399
+413
+414
+410
+401
+389
+388
+373
+400
+477
+420
+446
+457
+436
+427
+433
+424
+389
+383
+384
+403
+371
+366
+366
+427
+404
+392
+394
+404
+484
+405
+391
+
+0.955
+0.962
+0.967
+0.972
+293
+0.922
+0.927
+0.932
+7.83 × 103
+1.05
+1.06
+1.06
+300
+1.18
+1.08
+1.08
+7.87 × 103
+1.82
+1.07
+1.15
+1.17
+1.17
+1.18
+1.19
+65.8
+0.980
+0.979
+0.989
+2.00 × 103
+0.936
+0.941
+0.946
+90.1
+1.02
+1.00
+1.00
+2.26 × 103
+1.35
+1.03
+1.03
+
+0.954
+0.957
+0.961
+0.966
+0.998
+0.922
+0.908
+0.916
+0.998
+1.04
+1.05
+1.04
+1.00
+0.98
+0.983
+0.95
+0.999
+1.20
+1.06
+1.14
+1.14
+1.10
+1.08
+1.1
+1.06
+0.979
+0.97
+0.977
+1.01
+0.934
+0.926
+0.932
+1.07
+1.02
+0.992
+1.00
+1.01
+1.22
+1.02
+0.994
+
+0
+−7.86
+−12.7
+−18.4
+−902
+0
+−7.93
+−11.4
+−1.52 × 103
+0
+−2.53
+−6.49
+−862
+−11.7
+0
+−1.73
+−1.51 × 103
+−106
+0
+−16.7
+0
+−7.30
+−12.3
+−18.2
+−713
+0
+−6.02
+−10.3
+−1.37 × 103
+0
+−4.57
+−9.69
+−773
+0
+−6.22
+−3.69
+−1.38 × 103
+−55.8
+0
+−9.63
+
+0
+18.0
+30.0
+42.0
+>103
+0
+12.3
+24.0
+>103
+0
+12.0
+24.0
+>103
+22.3
+0
+12.0
+>103
+217
+0
+38.2
+0
+17.7
+29.6
+41.7
+>103
+0
+8.49
+22.8
+>103
+0
+12.0
+24.0
+>103
+0
+1.24
+14.1
+>103
+111
+0
+12.7
+
+0
+6.00
+10.0
+14.0
+>103
+0
+4.31
+8.04
+>103
+0
+3.99
+8.04
+>103
+30.3
+0
+3.96
+>103
+225
+0
+30.2
+0
+5.66
+9.65
+13.7
+>103
+0
+0.492
+6.79
+>103
+0
+4.01
+7.98
+>103
+6.76
+0
+4.85
+>103
+119
+0
+4.71
+
+0.946
+0.0471
+6.33 × 10−3
+8.62 × 10−4
+0
+0.882
+0.102
+0.0159
+0
+0.867
+0.118
+0.0156
+0
+<10−6
+0.879
+0.121
+0
+<10−6
+1
+<10−6
+0.936
+0.0552
+7.53 × 10−3
+9.72 × 10−4
+<10−6
+0.551
+0.431
+0.0185
+0
+0.867
+0.117
+0.016
+0
+0.0303
+0.891
+0.0787
+0
+<10−6
+0.913
+0.0868
+
+1.00
+20.1
+149
+>103
+>103
+1.00
+8.64
+55.6
+>103
+1.00
+7.37
+55.6
+>103
+>103
+1.00
+7.26
+>103
+>103
+1.00
+>103
+1.00
+17.0
+124
+963
+>103
+1.00
+1.28
+29.7
+>103
+1.00
+7.44
+54.1
+>103
+29.4
+1.00
+11.3
+>103
+>103
+1.00
+10.5
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Hunter, J. D. 2007, Computing in Science and Engineering,
+9, 90, doi: 10.1109/MCSE.2007.55
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6, doi: 10.1051/0004-6361/201219058
+Iyer, A. R., & Line, M. R. 2020, ApJ, 889, 78,
+doi: 10.3847/1538-4357/ab612e
+Iyer, A. R., Line, M. R., Muirhead, P. S., Fortney, J. J., &
+Gharib-Nezhad, E. 2023, ApJ, 944, 41,
+doi: 10.3847/1538-4357/acabc2
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Nature, 614, 649, doi: 10.1038/s41586-022-05269-w
+
+Kostogryz, N., Shapiro, A. I., Witzke, V., et al. 2023,
+Research Notes of the American Astronomical Society, 7,
+39, doi: 10.3847/2515-5172/acc180
+Lim, O., Benneke, B., Doyon, R., et al. 2023, ApJL, 955,
+L22, doi: 10.3847/2041-8213/acf7c4
+McCullough, P. R., Crouzet, N., Deming, D., &
+Madhusudhan, N. 2014, ApJ, 791, 55,
+doi: 10.1088/0004-637X/791/1/55
+McKinney, W. 2010, in Proceedings of the 9th Python in
+Science Conference, ed. Stéfan van der Walt & Jarrod
+Millman, 56 – 61, doi: 10.25080/Majora-92bf1922-00a
+Niraula, P., de Wit, J., Gordon, I. E., et al. 2022, Nature
+Astronomy, doi: 10.1038/s41550-022-01773-1
+
+19
+
+Towards Robust Stellar Contamination Corrections in JWST Spectra
+Table 5. Goodness-of-fit Results for Cross-retrievals with the First Noise Instance
+Grid
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+MPS-ATLAS
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+SPHINX
+
+Star
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+K0
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+M6
+
+Case
+1
+1
+1
+1
+2l
+2l
+2l
+2l
+2h
+2h
+2h
+2h
+3l
+3l
+3l
+3l
+3h
+3h
+3h
+3h
+1
+1
+1
+1
+2l
+2l
+2l
+2l
+2h
+2h
+2h
+2h
+3l
+3l
+3l
+3l
+3h
+3h
+3h
+3h
+
+Model
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+1
+2
+3
+4
+
+dof
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+400
+397
+395
+393
+
+χ2
+
+χ2infl
+6
+
+5.92 × 10
+7.24 × 106
+7.18 × 106
+7.12 × 106
+6.83 × 106
+7.17 × 106
+7.15 × 106
+7.12 × 106
+2.33 × 107
+7.15 × 106
+7.11 × 106
+7.12 × 106
+6.64 × 106
+7.15 × 106
+7.07 × 106
+7.02 × 106
+1.25 × 107
+6.98 × 106
+6.88 × 106
+6.86 × 106
+1.12 × 108
+1.15 × 108
+1.28 × 108
+1.28 × 108
+1.13 × 108
+1.14 × 108
+1.27 × 108
+1.28 × 108
+1.14 × 108
+1.12 × 108
+1.26 × 108
+1.27 × 108
+1.05 × 108
+1.09 × 108
+1.19 × 108
+1.21 × 108
+9.33 × 107
+9.95 × 107
+1.04 × 108
+1.06 × 108
+
+400
+398
+398
+397
+400
+398
+398
+398
+402
+397
+398
+399
+399
+398
+398
+398
+399
+399
+398
+400
+400
+399
+399
+400
+399
+400
+399
+399
+399
+400
+399
+399
+399
+400
+399
+399
+401
+400
+399
+398
+
+Pecaut, M. J., & Mamajek, E. E. 2013, ApJS, 208, 9,
+doi: 10.1088/0067-0049/208/1/9
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, MNRAS, 480, 5314, doi: 10.1093/mnras/sty2209
+Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834,
+151, doi: 10.3847/1538-4357/aa4f6c
+Rackham, B. V. 2023, speclib, 0.0-beta.0, Zenodo, Zenodo,
+doi: 10.5281/zenodo.7868050
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+—. 2019, AJ, 157, 96, doi: 10.3847/1538-3881/aaf892
+Rackham, B. V., Espinoza, N., Berdyugina, S. V., et al.
+2023, RAS Techniques and Instruments, 2, 148,
+doi: 10.1093/rasti/rzad009
+
+χ2r
+
+χ2r,infl
+4
+
+1.48 × 10
+1.82 × 104
+1.82 × 104
+1.81 × 104
+1.71 × 104
+1.81 × 104
+1.81 × 104
+1.81 × 104
+5.81 × 104
+1.8 × 104
+1.8 × 104
+1.81 × 104
+1.66 × 104
+1.8 × 104
+1.79 × 104
+1.79 × 104
+3.13 × 104
+1.76 × 104
+1.74 × 104
+1.74 × 104
+2.81 × 105
+2.89 × 105
+3.23 × 105
+3.27 × 105
+2.82 × 105
+2.87 × 105
+3.22 × 105
+3.25 × 105
+2.85 × 105
+2.83 × 105
+3.18 × 105
+3.22 × 105
+2.63 × 105
+2.75 × 105
+3.02 × 105
+3.07 × 105
+2.33 × 105
+2.51 × 105
+2.64 × 105
+2.69 × 105
+
+1.00
+1.00
+1.01
+1.01
+1.00
+1.00
+1.01
+1.01
+1.00
+0.999
+1.01
+1.02
+0.998
+1.00
+1.01
+1.01
+0.997
+1.00
+1.01
+1.02
+1.00
+1.01
+1.01
+1.02
+0.997
+1.01
+1.01
+1.02
+0.998
+1.01
+1.01
+1.02
+0.997
+1.01
+1.01
+1.02
+1.00
+1.01
+1.01
+1.01
+
+∆ ln Z
+−60.0
+0
+−1.34
+−4.16
+−75.4
+0
+−0.771
+−3.09
+−168
+0
+−1.06
+−3.51
+−74.5
+0
+−1.15
+−4.08
+−138
+0
+−1.43
+−3.39
+−18.6
+0
+3.78
+2.45
+−19.0
+0
+4.54
+2.76
+−27.7
+−8.02
+0
+−1.51
+−22.4
+0
+1.94
+−0.183
+−32.0
+0
+−0.429
+−3.21
+
+∆BIC
+
+∆AIC
+
+118
+0
+11.4
+23.3
+149
+0
+11.2
+23.2
+329
+0
+10.5
+22.3
+146
+0
+11.1
+23.0
+273
+0
+9.45
+21.4
+40.1
+0.819
+0
+11.4
+43.0
+2.65
+0
+11.6
+53.3
+10.3
+0
+10.9
+48.1
+0
+4.60
+16.7
+66.2
+0
+10.5
+22.6
+
+130
+0
+3.38
+7.33
+161
+0
+3.23
+7.16
+341
+0
+2.50
+6.32
+158
+0
+3.05
+7.05
+285
+0
+1.45
+5.44
+60.1
+8.82
+0
+3.41
+62.9
+10.6
+0
+3.57
+73.3
+18.3
+0
+2.90
+63.5
+3.40
+0
+4.06
+78.2
+0
+2.51
+6.59
+
+w
+−6
+
+<10
+0.827
+0.152
+0.0211
+<10−6
+0.815
+0.162
+0.0227
+<10−6
+0.752
+0.216
+0.0319
+<10−6
+0.802
+0.174
+0.0236
+<10−6
+0.646
+0.312
+0.0426
+<10−6
+0.0102
+0.837
+0.152
+<10−6
+4.16 × 10−3
+0.853
+0.143
+<10−6
+8.68 × 10−5
+0.81
+0.19
+<10−6
+0.139
+0.761
+0.1
+<10−6
+0.756
+0.216
+0.0280
+
+ER
+>103
+1
+5.43
+39.1
+>103
+1
+5.03
+35.9
+>103
+1
+3.48
+23.5
+>103
+1
+4.60
+34.0
+>103
+1
+2.07
+15.2
+>103
+82.1
+1
+5.49
+>103
+205
+1
+5.97
+>103
+>103
+1
+4.26
+>103
+5.48
+1
+7.61
+>103
+1
+3.51
+27.0
+
+Rustamkulov, Z., Sing, D. K., Liu, R., & Wang, A. 2022,
+ApJL, 928, L7, doi: 10.3847/2041-8213/ac5b6f
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916,
+doi: 10.1086/309088
+Sing, D. K., Pont, F., Aigrain, S., et al. 2011, MNRAS, 416,
+1443, doi: 10.1111/j.1365-2966.2011.19142.x
+Tennyson, J., Yurchenko, S. N., Al-Refaie, A. F., et al.
+2016, Journal of Molecular Spectroscopy, 327, 73,
+doi: 10.1016/j.jms.2016.05.002
+—. 2020, JQSRT, 255, 107228,
+doi: 10.1016/j.jqsrt.2020.107228
+
+20
+
+Rackham & de Wit
+
+TRAPPIST-1 JWST Community Initiative, de Wit, J.,
+Doyon, R., et al. 2023, arXiv e-prints, arXiv:2310.15895,
+doi: 10.48550/arXiv.2310.15895
+Trotta, R. 2008, Contemporary Physics, 49, 71,
+doi: 10.1080/00107510802066753
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Wakeford, H. R., Lewis, N. K., Fowler, J., et al. 2019, AJ,
+157, 11, doi: 10.3847/1538-3881/aaf04d
+
+Wenger, M., Ochsenbein, F., Egret, D., et al. 2000, A&AS,
+143, 9, doi: 10.1051/aas:2000332
+Witzke, V., Shapiro, A. I., Kostogryz, N. M., et al. 2022,
+ApJL, 941, L35, doi: 10.3847/2041-8213/aca671
+Witzke, V., Shapiro, A. I., Cernetic, M., et al. 2021, A&A,
+653, A65, doi: 10.1051/0004-6361/202140275
+Zhang, Z., Zhou, Y., Rackham, B. V., & Apai, D. 2018, AJ,
+156, 178, doi: 10.3847/1538-3881/aade4f
+
+

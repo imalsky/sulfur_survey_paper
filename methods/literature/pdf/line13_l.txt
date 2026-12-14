@@ -1,0 +1,1387 @@
+                                              Accepted to the Astrophysical Journal
+                                              Preprint typeset using LATEX style emulateapj v. 5/2/11
+
+
+
+
+                                               A SYSTEMATIC RETRIEVAL ANALYSIS OF SECONDARY ECLIPSE SPECTRA I: A COMPARISON OF
+                                                                     ATMOSPHERIC RETRIEVAL TECHNIQUES
+                                                                                                         Michael R. Line
+                                                              Division of Geological and Planetary Sciences, California Institute of Technology, Pasadena, CA 91125
+
+
+                                                                                                         Aaron S. Wolf
+                                                              Division of Geological and Planetary Sciences, California Institute of Technology, Pasadena, CA 91125
+arXiv:1304.5561v2 [astro-ph.EP] 22 Aug 2013
+
+
+
+
+                                                                                                            Xi Zhang
+                                                              Division of Geological and Planetary Sciences,California Institute of Technology, Pasadena, CA 91125
+
+
+                                                                                                        Heather Knutson
+                                                              Division of Geological and Planetary Sciences,California Institute of Technology, Pasadena, CA 91125
+
+
+                                                                                                        Joshua A. Kammer
+                                                              Division of Geological and Planetary Sciences, California Institute of Technology, Pasadena, CA 91125
+
+
+                                                                                                          Elias Ellison
+                                                                                        Flintridge Preparatory School, La Cañada, CA 91011
+
+
+                                                                                                          Pieter Deroo
+                                                                                   Jet Propulsion Laboratory, California Institute of Technology
+
+
+                                                                                                           Dave Crisp
+                                                                                   Jet Propulsion Laboratory, California Institute of Technology
+
+
+                                                                                                          Yuk L. Yung
+                                                              Division of Geological and Planetary Sciences,California Institute of Technology, Pasadena, CA 91125
+                                                                                             Accepted to the Astrophysical Journal
+
+                                                                                                   ABSTRACT
+                                                       Exoplanet atmosphere spectroscopy enables us to improve our understanding of exoplanets just as
+                                                     remote sensing in our own solar system has increased our understanding of the solar system bodies.
+                                                     The challenge is to quantitatively determine the range of temperatures and molecular abundances
+                                                     allowed by the data which is often difficult given the low information content of most exoplanet
+                                                     spectra which commonly leading to degeneracies in the interpretation. A variety of spectral retrieval
+                                                     approaches have been applied to exoplanet spectra, but no previous investigations have sought to com-
+                                                     pare these approaches. We compare three different retrieval methods: optimal estimation, differential
+                                                     evolution Markov chain Monte Carlo, and bootstrap Monte Carlo on a synthetic water dominated
+                                                     hot-Jupiter. We discuss expectations of uncertainties in abundances and temperatures given current
+                                                     and potential future observations. In general we find that the three approaches agree for high spectral
+                                                     resolution, high signal-to-noise data expected to come from potential future spaceborne missions, but
+                                                     disagree for low resolution, low signal-to-noise spectra representative of current observations. We also
+                                                     compare the results from a parameterized temperature profile versus a full classical Level-by-Level
+                                                     approach and discriminate in which situations each of these approaches is applicable. Furthermore,
+                                                     we discuss the implications of our models for the inferred C to O ratios of exoplanetary atmospheres.
+                                                     Specifically we show that in the observational limit of a few photometric points, the retrieved C/O is
+                                                     biased towards values near solar and near one simply due to the assumption of uninformative priors.
+                                                     Subject headings: planetary systems — planets and satellites: atmospheres — radiative transfer—
+                                                                         methods: data analysis–methods:statistics
+
+                                                                                                                                         1. INTRODUCTION
+                                              mrl@gps.caltech.edu                                                    Thermal emission spectra (∼ 1-30 microns) of extra-
+                                               1 Correspondence to be directed to mrl@gps.caltech.edu              solar planets can tell us about their atmospheric tem-
+2                                                        Line et al.
+
+peratures and compositions (see e.g., Charbonneau et al.        Line et al. (2012) used the much faster optimal estima-
+2005; Tinetti et al. 2007; 2010; Grillmair et al. 2007;         tion (e.g, Rodgers 2000) approach to estimate the error
+2008; Swain et al. 2009a; 2009b; Madahusudhan & Sea-            distributions of each parameter. This approach is much
+ger 2009; Stevenson et al. 2011; Madhusudhan et al.             faster due to the assumption that the parameter error
+2011; Lee et al. 2012; Line et al. 2012). At the moment,        distributions are Gaussian. However, this Gaussian as-
+these observations come in two types, broadband pho-            sumption may result in an incorrect estimate of the error
+tometry mainly from the Spitzer Space Telescope (see            distributions (Benneke & Seager 2012).
+e.g., Knutson et al. 2010) and ground-based instruments           The goals of this paper are to first understand the com-
+(Croll et al. 2010; Anderson et al. 2010; Gibson et             position and temperature uncertainty distributions for
+al. 2010; Deming et al. 2012; Gillon et al. 2012 ), as          different degrees of observational quality, and second to
+well as higher resolution spectra such as Hubble Space          understand how those derived uncertainty distributions
+Telescopes Wide Field Camera 3 (WFC3) (Berta et al.             differ between the two fundamental parameter estima-
+2012; Swain et al. 2012; Deming et al. 2013 ) and Near          tion approaches, optimal estimation and MCMC. This
+Infrared Camera and Multi-Object Spectrometer (NIC-             investigation represents the first direct comparison and
+MOS) (Swain et al. 2009a; 2009b; Tinetti et al. 2010;           synthesis of these retrieval approaches as applied to ex-
+Gibson et al. 2011; Crouzet et al. 2012). From these ob-        oplanet atmospheres. A secondary goal is to understand
+servations, signatures of a variety of molecules have been      how the derived composition uncertainties propagate into
+detected including H2 O, CH4 , CO and CO2 (Tinetti et           the C/O uncertainty. We accomplish these goals by com-
+al. 2007; Swain et al. 2009a; 2009b; Tinetti et al. 2010),      paring three different retrieval algorithms: optimal esti-
+although the robustness of some of these detections have        mation (OE), a new MCMC algorithm known as differen-
+recently been called into question (Gibson et al. 2011).        tial evolution Markov chain Monte Carlo (DEMC), and
+These same data have been used to infer the presence            the model-dependent bootstrap Monte-Carlo approach
+of atmospheric temperature inversions for a subset of           (BMC). This investigation is analogous to the inves-
+hot Jupiters (e.g., Burrows et al. 2007, Knutson et al.         tigation carried out by Ford (2005) on radial velocity
+2008;2010; Forntey et al. 2008; Madhusudhan & Seager            data. First we will describe the three different retrieval
+2009; 2010).                                                    techniques as well as our forward model in §2. We
+   While the above studies have given us insight into the       call our three-pronged retrieval approach CHIMERA-
+nature of these planetary atmospheres, very few have fo-        CaltecH Inverse ModEling and Retrieval Algorithms.
+cused on the uncertainties in temperatures and compo-           Second, we compare the three spectral retrieval meth-
+sitions. Until relatively recently (Madhusudhan & Sea-          ods on different synthetic spectral data sets of varying
+ger 2009, Madhusudhan et al. 2011, Lee et al. 2012,             observational quality in order to assess the robustness
+and Line et al. 2012), most compositions and temper-            of the error estimations from each approach in §3. We
+atures and thus the subsequent conclusions, were de-            will also compare the parameterized temperature profile
+termined through self-consistent forward modeling ap-           approach (e.g., Madhusudhan & Seager 2009; Line et al.
+proaches that only explore a few potential solutions with-      2012) with the Level-by-Level profile approach (Lee et al.
+out a well-defined characterization of the uncertainty dis-     2012). Finally, we will discuss the implications of these
+tributions of the physical parameters (e.g., Burrows et al.     uncertainties for the estimated C to O ratios.
+2005; Fortney et al. 2005; Burrows et al. 2007). Fur-
+thermore, some self-consistent solutions make physical                                2. METHODS
+assumptions that may not necessarily be valid in exo-             In this section we describe the retrieval techniques, the
+planetary atmospheres such as the assumption of ther-           forward model, and the parameterizations we use to re-
+mochemical equilibrium gas concentrations or radiative-         trieve the temperatures and compositions from thermal
+convective temperature structures (that is they may ig-         emission spectra.
+nore other potentially important processes such as verti-
+cal mixing, photochemistry, zonal winds etc.). Addition-                     2.1. The Retrieval Techniques
+ally, this forward modeling approach is often unguided
+by the data and primarily driven by preconceived no-              We use three different retrieval techniques to infer the
+tions of how the atmosphere “should” look (as pointed           compositions and temperatures from a spectrum. The
+out by Lee et al. 2012 and Benneke & Seager 2012) with          techniques are inherently Bayesian as they attempt to
+the best solutions being the few that provide the lowest        solve the inverse problem by summarizing the full shape
+values of chi-squared.                                          of the posterior in terms of the location in parameter
+   In order to more rigorously characterize the ranges          space of the maximum likelihood and the uncertainties
+of allowable temperatures and compositions, Madhusud-           about that location. The first, and the fastest (least
+han & Seager (2009) developed a multidimensional grid           number of forward model calls) of these approaches, is
+search approach which can fully characterize the un-            optimal estimation, the second is the model-dependent
+certainty distributions for each parameter. Subsequent          bootstrap Monte Carlo, and the third is differential evo-
+studies (Madhusudhan et al. 2011; Benneke & Seager              lution Markov chain Monte Carlo.
+2012) used the more sophisticated Markov chain Monte
+                                                                             2.1.1. Optimal Estimation (OE)
+Carlo approach (MCMC) to accomplish this goal. How-
+ever, such approaches require the computation of many             The optimal estimation retrieval approach is well es-
+millions of models in order to fully characterize the pa-       tablished in the fields of Earth atmosphere remote sens-
+rameter uncertainties which may not be feasible for more        ing (Rodgers 1976; Towmey 1996; Rodgers 2000; Livesay
+sophisticated forward models with many free parameters.         et al. 2006; Kuai et al. 2013), solar system atmosphere
+In order to remedy this problem Lee et al. (2012) and           remote sensing (Conrath et al. 1998; Irwin et al. 2008;
+                                       Secondary Eclipse Atmospheric Retrieval                                         3
+
+Nixon et al. 2007; Fletcher et al. 2007; Greathouse et al.   The second term represents the prior uncertainties be-
+2011), and recently exoplanet atmosphere remote sensing      fore making the measurements, which has less influence
+(Lee et al. 2012; Line et al. 2012). The basic approach      for higher quality data. Again, the major assumption in
+is to minimize a cost function to obtain the maximum         equations 1 and 4 is that the posterior for each paramter
+a posteriori (MAP) solution. Using Bayes theorem and         is Gaussian. This assumption is only valid when the re-
+the assumption that the data likelihood and the prior are    gion in phase space over which the forward model can be
+Gaussian , one can derive the following cost function (or    linearized is broader than the parameter uncertainties.
+log likelihood):                                             However, it is this assumption that allows this approach
+                                                             to be extremely fast requiring only tens of forward model
+          J(x) = (y − F(x))T S−1
+                              e (y − F(x))                   calls, which given the speed of our forward model (∼5
+                     +(x − xa )T S−1
+                                  a (x − xa )         (1)    seconds), results in a full retrieval in only a few minutes.
+                                                             As we shall see in §3, this assumption is valid for data
+where y is the set of n observations, x is the set of m      that is of high resolution and signal-to-noise, but breaks
+parameters which we wish to retrieve or the state vector,    down for low resolution, low signal-to-noise data. In or-
+F(x) is the forward model that maps the state vector         der to ensure that the global minimum of equation 1 is
+onto the observations (described in §2.2), and Se is the     found, multiple starting guesses are used. They generally
+n × n data error covariance matrix (typically off diag-      all converge to the same solution.
+onal terms are zero and the diagonal elements are the
+square of the 1σ errors of the observations). xa is the        2.1.2. Model Dependent Bootstrap Monte-Carlo (BMC)
+a priori state vector and Sa is the m × m a priori co-
+variance matrix. The first term in equation 1 is simply        A common way to more robustly characterize errors is
+“chi-squared” and the second term represents the prior       through a Monte-Carlo resampling of the data (see e.g.,
+knowledge of the parameter distribution before we make       Press et al. 2002 Chapter 15.6, Ford 2005 §4.2) in which
+the observations. For high quality observations the sec-     many thousands of realizations of the original data (in
+ond term is generally not important as most of the in-       our case, the spectra) are created using the uncertainties
+formation in constraining the state vector comes from        from the original dataset. These synthetic data are then
+the observations. For low quality observations it is just    refit using, say, OE, and the resulting best fit parameter
+the opposite. Following Irwin et al. 2008 we minimize        distributions represent the uncertainties. There are mul-
+equation 1 with Newton’s iteration method given by           tiple ways of generating the synthetic data realizations.
+                                                             The most common way is the residual resampling ap-
+        xi+1 = xa + S−1  T      −1 T
+                     a Ki (Ki Sa Ki + Se )
+                                          −1
+                                                             proach in which data realizations are created by adding
+                     (F(x) − y − Ki (xa − xi ))       (2)    the randomly shuffled residual between the best fit model
+                                                             and the data back to the original best fit model. This
+where i is the iteration index and Ki is the Jacobian        new realization is then fit and the process is repeated
+                      ∂Fn
+matrix at i (Knm = ∂x   m
+                          ). Rather than taking the full     many times. The approach we take is similar, but rather
+Newton step we damp the solution with                        than generate a new spectrum using the residual, we sim-
+                  0           xi+1 − xi                      ply take the best fit, from OE, and then resample each
+                 xi+1 = xi +                        (3)      point by drawing it from a normal distribution with a
+                                1+ζ                          mean given by the best fit value and the width given
+where ζ is the damping parameter. At each iteration we       by the data error bar for that point. We chose this ap-
+                            0
+evaluate J(xi+1 ) and J(xi+1 ). If the latter is smaller,    proach over the residual resampling approach because
+                                                   0         sparse coverage spectra, like those from broadband ob-
+we set the state vector for the next iteration to xi+1 and   servations, have virtually no residual as they can be fit
+decrease ζ by 0.3. Otherwise we keep increasing ζ by a       perfectly due to the greater number of parameters than
+factor of 10 and re-evaluate equation 3 and equation 1       data points. We typically generate ∼1000 spectra re-
+          0
+until J(xi+1 ) becomes less than J(xi+1 ). Convergence       alizations that are then refit by optimal estimation to
+is achieved when J changes by less than 1 × 10−6 from        obtain the state vector parameter distributions.
+the previous iteration, which typically occurs after ∼10s
+of iterations. The resulting state vector is the MAP so-      2.1.3. Differential Evolution Markov Chain Monte Carlo
+lution, or the “best-fit”. Assuming that the posterior                                    (DEMC)
+is normal which is achieved by linearizing the forward         The MCMC approach has revolutionized parameter es-
+model about the best-fit solution, the uncertainties on      timation and error analysis in many fields. It is routinely
+the state vector parameters are given by the posterior       used in radial velocity (Ford 2005 ) and transit light curve
+covariance matrix                                            (e.g., Eastman, Gaudi, & Agol 2013) error analysis. Re-
+               Ŝ = (KT S−1     −1 −1                        sults from a well converged MCMC analysis can gener-
+                         e K + Sa )                   (4)
+                                                             ally be considered as the best possible representation of
+Again, this matrix represents a multi-dimensional nor-       the parameter uncertainties. Recently, this approach has
+mal distribution (see Rodgers 2000 for the derivation).      been applied to the exoplanet atmosphere retrieval prob-
+The diagonal elements are the square of the marginal-        lem (Madhusudhan et al. 2011; Benneke & Seager 2012).
+ized errors whereas the off diagonal terms describe the      Unlike optimal estimation, MCMC approaches make no
+correlations/degenracies amongst the parameters. The         assumptions about the shape of the posterior, but rather
+first term ,KT S−1
+                e K, represents the uncertainties due to     evaluate the posterior with millions of samples.
+the measurement errors. This term uses the local gradi-        The basic approach of MCMC is to sample the poste-
+ent information to estimate the parameter uncertainties.     rior through a random walk process. The random walk
+4                                                          Line et al.
+
+is carried out by drawing states from some proposal dis-          ness. Repeat this process for the other Nchains −1 chains.
+tribution and evaluating whether or not the proposed
+state has an increased likelihood over the previous. Typ-            5. Evaluate the Metropolis (Metropolis et al. 1953)
+                                                                                                  1
+ically the proposal distribution is a normal distribution         ratio, r = P (xp )/P (xi ) = e− 2 (J(xp )−J(xi )) . If r is larger
+with a mean given by the current state in the chain (xi )         than 1, set xi+1 = xp and if it is smaller only accept
+and a user defined width to achieve a particular accep-           if it is larger than a random number between 1 and
+tance rate (Gibbs sampling or Metropolis-Hastings). If            0. Otherwise do not update the chain, set xi+1 = xi .
+the proposed state (xp ) has an improved likelihood over          Repeat for the other Nchains − 1 chains. Add the
+the current state, then that state is kept (xi+1 = xp )           updated links in all Nchains to Xhistory .
+and a new proposal is made from that location. If the
+proposal state has not improved the likelihood, then that           6. Repeat steps 4 and 5 until convergence is met. Con-
+state is either rejected or accepted with some probability.       vergence can be determined by looking at the trace plots
+This previous state dependent random walk constitutes             of Xhistory for each parameter or by using the Gelman-
+a Markov chain. Given enough samples this Makov chain             Rubin statistic on the set of Nchains chains. For this we
+will converge to the target posterior (see Ford 2005 for a        use the algorithm from Eastman, Gaudi, & Agol 2013
+more detailed explanation).                                       which requires the Gelman-Rubin statistic to be less than
+   Rather than standard MCMC approaches, we use                   1.01 and the number of independent draws to be greater
+an adaptive algorithm known as differential evolution             than 1000 for each parameter . Convergence typically
+Markov chain Monte Carlo (DEMC) (ter Braak 2006; ter              occurs in less than 105 links in each of the Nchains for
+Braak & Vrugt 2008). The purpose of this approach is to           a total of Nchains × 105 links, ***with given the speed
+obtain more appropriate proposal states by identifying            of our forward model takes ∼5 days for a typical run.
+the proper scale and orientation of the current estimate          This is about an order of magnitude less than parallel
+of the posterior. This scale and orientation information          tempering or pure Metropolis-Hastings.
+comes from the chain history. This approach gives
+a more efficient probing method for highly correlated                              2.2. The Forward Model
+parameter spaces and yields improved convergence rates.
+Our DEMC procedure is as follows:                                    The forward model, F(x), is the most important part
+                                                                  of any retrieval algorithm. It is what maps the state
+  1. Apply the OE technique to the measurements to                vector of retrievable parameters onto the observations.
+obtain the best fit state vector and posterior covariance         In the case of atmospheric retrieval, the forward model
+matrix, Ŝ. This step provides an initial estimate of the         takes temperatures and compositions and generates a
+posterior.                                                        model spectrum. Our particular forward model numeri-
+                                                                  cally solves the planet-parallel thermal infrared radiation
+   2. Initialize Ninit links (xi=0−Ninit ) in each of Nchains     problem for an absorbing, emitting atmosphere (we ne-
+(typically 3 chains, more chains will slow convergence)           glect scattering). We first divide the atmosphere into
+independent chains (arrays) by randomly drawing state             Nlev discretized atmospheric layers. The absorption op-
+vectors from the multivariate normal described by the             tical depth for the k th gas in the z th layer at wavelength
+posterior covariance matrix from step 1. Set the last             λ is
+link in one of the chains to the best fit state vector                                                    ∆Pz
+                                                                                   ∆τk,z,λ = fk,z σk,z,λ                   (6)
+obtained in step 1. This step provides a good starting                                                   µatm g
+history from which our initial proposal states can be
+drawn. Combine each of the independent chains into                where fk,z is the volume mixing ratio of the k th gas in
+one long chain that composes the history, Xhistory .              the z th layer , σk,z,λ is the absorption cross section per
+                                                                  molecule of the k th gas in z th layer at wavelength λ, ∆Pz
+  3. Evaluate the cost function, J, in equation 1 for the         is pressure thickness of the z th slab, µatm is the mean
+last link in each of the chains. If using a flat prior ignore     molecular weight of the atmosphere and g is the gravity.
+the second term. This, again, is simply the equivalent of         The absorption cross sections are pre-computed on a 1
+evaluating chi-squared.                                           cm−1 wavenumber grid at 20 evenly spaced temperature
+                                                                  and log-pressure points from 500-3000K and 50-10−6 bars
+  4. Draw two random numbers, R1 and R2 , between                 respectively (similar to Sharp & Burrows 2007). The
+zero and Nchains × i, where i is the current state in the         cross sections for each wavelength on the pre-computed
+chain. Initially, i = Ninit . Evaluate the proposed jump          grid are interpolated to the atmospheric temperatures
+state given by                                                    and pressures in the z th slab. To compute the total slab
+                                                                  optical depth we sum the contribution from each gas to
+              xp = xi + γ(xR1 − xR2 ) + e                (5)      obtain
+                                                                                               Ngas
+where xR1 and xR2 are the states from different points                                          X
+in the the chain history,                                                             ∆τz,λ =        ∆τk,z,λ               (7)
+                      p Xhistory . γ is a scale factor                                             k=1
+typically set to 2.38/ (2 ∗ m) (ter Braak 2006), where
+m is the number of parameters. This factor is meant               Upon computing the optical depths at each level, we can
+to give acceptance rates of ∼0.23 for large m. e is a             now solve for the upwelling irradiance with
+vector drawn from a multivariate normal distribution
+                                                                                     N
+with a small variance relative to the chain variance in                              Xlev                PNlev
+order to introduce a small amount of additional random-                       Iλ =          Bλ (Tz )e−    j=z    ∆τj,λ
+                                                                                                                         ∆τz,λ   (8)
+                                                                                     z=0
+                                                     Secondary Eclipse Atmospheric Retrieval                                            5
+
+where Nlev is the number of atmospheric levels and                         the tabulated cross sections from the line strength
+Bλ (Tz ) is the Planck function at wavelength λ and tem-                   databases. We have validated our forward model through
+perature in the z th slab. We use 90 atmospheric layers                    a detailed comparison with the Oxford NEMESIS group
+to compute the upwelling flux.                                             (e.g., Lee et al. 2012) and our results agree to better
+  An important part of the forward model when using                        than 5% (see Figure 1).
+the optimal estimation approach is the computation of                        An additional component of the forward model is the
+the Jacobian, or the sensitivity to the upwelling irradi-                  instrumental function used to convolve with the high-
+ance with respect to the desired retrievable parameters.                   resolution model spectrum. For the broadband points
+When possible, it is preferable that the Jacobian be cal-                  we simply integrate the flux from the high-resolution
+culated analytically for both improvements in speed and                    model spectrum with the appropriate filter function for
+in accuracy. We are interested in the retrieval of both                    that point. When fitting higher resolution observations,
+abundances and temperatures so we must compute the                         the instrumental function is assumed to be a Gaussian
+Jacobian with respect to both the abundances and tem-                      (valid for grating spectrometers) in wavelength with a
+peratures. We make the assumption of vertically uniform                    full width at half maximum (FWHM) determined by ob-
+gas mixing ratios throughout the atmosphere and hence,                     servations.
+fk,z is independent of z. We now differentiate equation                      Now that we have a well defined forward model we can
+8 with respect to the uniform gas mixing ratios for each                   define our state vector. Again, we wish to retrieve the
+gas fk to obtain                                                           abundances of CH4 , CO2 , CO, and H2 O and the tem-
+                                                                           perature profile. More specifically, we choose to retrieve
+                     Nlev
+               ∂Iλ   X              PNlev      ∆τk,z,λ                     the log of the abundances as they can vary by orders of
+                   =      Bλ (Tz )e− j=z ∆τj,λ                             magnitude and to prevent negative mixing ratios. Our
+               ∂fk                               fk
+                     z=0                                                   state vector is given by
+        Nlev                                         Nlev
+        X                    PNlev                   X   ∆τk,j,λ             x = [log(fH2 O ), log(fCH4 ), log(fCO ), log(fCO2 ), T ]T .
+    −          (Bλ (Tz )e−    j=z    ∆τj,λ
+                                             ∆τz,λ               )   (9)
+        z=0                                          j=z
+                                                          fk                                                                         (11)
+                                                                           where the fk ’s are all assumed constant with altitude.
+The first term is due to the changing emissivity of the                    We feel this is appropriate for two reasons. First, vertical
+emitting slab and the second term is how the change in                     mixing will smooth out the mixing ratio profiles over the
+transmittance affects the upwelling irradiance.                            thermal infrared photosphere (Line et al. 2010, Moses
+  The sensitivity of the irradiance to a change in tem-                    et al. 2011, Line et al. 2011), and secondly current ob-
+perature in the z th slab is given by                                      servations simply do not have the information content to
+                                                                           warrant the retrieval of vertical mixing ratio information
+   ∂Iλ      PNlev            PNlev        ∂Bλ (Tz )
+       = (e− j=z+1 ∆τj,λ − e− j=z ∆τj,λ )           (10)                   (see Lee et al. 2012). In the next section we describe
+   ∂Tz                                      ∂Tz                            how to go about retrieving the temperature profile.
+This equation is similar to equation 14 in Irwin et al.
+2008 but we have neglected the first and last terms in                       2.2.1. Parameterized vs. Level-by-Level (Level-by-Level)
+their formula as they are small.                                                                  Temperature Profile
+   Since the observations are reported as the ratio of the                   We employ two approaches to retrieve the tempera-
+planet flux to the stellar flux and not the irradiance, we                 ture profiles. The first, and the most commonly used in
+perform a disk integration of equations 8-10 using four                    Earth and solar system atmosphere retrieval problems, is
+point Guassian quadrature and then divide by an inter-                     the Level-by-Level approach. This is the approach used
+polated PHOENIX stellar flux grid model (Allard et al.                     in Lee et al. 2012. The second is a parameterized tem-
+2000) .                                                                    perature profile approach similar to the approach used in
+   We include only CH4 , CO2 , CO, H2 O, H2 , and He in                    Madhusudhan & Seager 2009 and Line et al. 2012. Each
+our model. H2 and He are fixed in our models at ther-                      has its advantages and disadvantages described below.
+mochemically justifiable abundances. The exact abun-                         The Level-by-Level temperature retrieval approach
+dances of these species is not critical as the sensitivity                 seeks an estimate of the temperature at each of the Nlev
+of the spectrum to H2 and He is minimal. We retrieve                       model layers. This approach is advantageous in that
+only CH4 , CO2 , CO, and H2 O. We choose these species                     there are no pre-conceived assumptions made about how
+because they are the most spectroscopically active and                     the atmospheric temperature should be parameterized.
+abundant species. Admittedly we could/should include                       If the spectral signal-to-noise and resolution are high
+every possible atmospheric constituent but this would                      enough, there is generally enough sensitivity to obtain
+be unwieldy and reliable high temperature absorption                       information about the temperature in individual atmo-
+line lists only exist for a few. On that note, we use                      spheric layers. However, there is a finite vertical resolu-
+the HITEMP database (Rothman et al. 2010) to com-                          tion given the quality of the observations. Typically this
+pute the tabulated cross-sections for CO2 , CO, and H2 O                   resolution is set by the width of the thermal emission
+and the STDS database for CH4 (Wenger & Champion                           weighting functions and how much they overlap. Gener-
+1998). Below 1.7 µm for CH4 we simply use the HI-                          ally, when the spectra are noisy the Level-by-Level ap-
+TRAN (Rothman et al. 2009) database for lack of any-                       proach fits the noise which results in unphysical structure
+thing better (to the best of our knowledge). We use the                    in the retrieved temperature profile. This is analogous
+Barysow et al. (2001;2002) and Jørgensen et al. (2000)                     to fitting a high-degree polynomial to only a few points.
+databases for the computation of the H2 -H2 /He collision                  There are ways to smooth unphysical structure, one of
+induced opacities. The Reference Forward Model (RFM-                       them being to assume a correlation among the atmo-
+http://www.atm.ox.ac.uk/RFM/) was used to compute                          spheric layers (Rodgers 2000, Irwin 2008) implemented
+6                                                                Line et al.
+
+through the prior covariance matrix, Sa , with                          and κIR the Planck mean thermal infrared opacity. This
+                                          −|ln(Pi /Pj )|                τ − P mapping assumes a linear relation between the op-
+            Sa,ij = (Sa,ii Sa,jj )1/2 e        h           .   (12)     tical depth and pressure, or a pressure independent in-
+                                                                        frared opacity. More complicated mappings that account
+Here Pi and Pj are the pressures at the ith and j th levels,            for the pressure dependence of κIR can also be used (see
+respectively and h is the correlation length that controls              e.g., Robinson & Catling 2012).
+the level of smoothing. The correlation length can be                      This temperature parameterization has 5 free parame-
+thought of as the number of scale heights over which                    ters governing its structure: κIR , γv1 , γv2 , β, and α. Our
+the temperatures are correlated. For our simulations we                 parameterized state vector again, is given by equation 11
+choose h = 7 as this provides a sufficient level of detail              but with T replaced with [κIR , γv1 , γv2 , β, α]. Com-
+without producing unphysical oscillations. When using                   bined with the gases this gives a total of 9 free param-
+this approach our state vector is exactly as it is in equa-             eters. The temperature profiles are then reconstructed
+tion 11 with T being an Nlev vector of temperatures at                  from the probability distributions of those 5 parameters.
+each level. The Level-by-Level approach is only appro-                     We should note that currently most exoplanet spec-
+priate when the information content of the spectra is                   tra often have fewer measurements than desired state
+sufficiently high such that the addition of the Nlev addi-              variables. This means that each parameter cannot be
+tional parameters is justified. For most current exoplanet              uniquely determined. This is not a new problem (e.g.,
+spectra, this is an invalid approach.                                   Madhusudhan & Seager 2009). This is why the prior is
+   The second temperature profile retrieval approach                    crucial. We can think of the prior as an artificial set of
+makes use of a parameterization. This approach is ad-                   “data” on which the retrieval (all retrieval approaches)
+vantageous when the information content of a spectrum                   can rely when the measurements are insufficient to con-
+is low as the number of free variables is greatly reduced.              strain a given parameter. Therefore the resulting con-
+However, the parameterization does force the retrieved                  straints on a given parameter are a combination of the in-
+atmospheric temperature structure to conform only to                    formation obtained from the spectra and the prior knowl-
+the profile shapes and physical approximations allowed                  edge. In the extreme case of no observational constraint,
+by that paramterization. For our particular parameter-                  the posterior will simply be the prior. Hence, it is critical
+ization, we assume the atmosphere to be in radiative                    to choose an appropriate prior, especially for cases when
+equilibrium based upon the analytic radiative equilib-                  there are more parameters than measurments.
+rium temperature profile of Guillot 2010 (and others such                  With the optimal estimation formalism, we can assess
+as Hansen 2008; Heng et al. 2012; Robinson & Catling                    the degree to which the constraint comes from the mea-
+2012). This is the same parameterization used in Line                   sured spectra versus the prior through what is called the
+et al. 2012. This profile assumes two independent down-                 averaging kernel. The averaging kernel is an m × m ma-
+welling visible channels of radiation and one upwelling                 trix whose elements are given by
+stream of thermal emission. Briefly, the temperature as
+a function of the thermal optical depth,τ , is given by                                             ∂xi,retrieved
+                                                                                            Aij =                 .             (17)
+          3T 4 2           3T 4                  3T 4                                                 ∂xj,true
+T (τ ) = int ( +τ )+ irr (1−α)ξγ1 (τ )+ irr αξγ2 (τ )
+ 4
+            4 3              4                     4                    where xi,retrieved is the retrieved value of the ith parame-
+                                                        (13)
+with                                                                    ter and xj,true is the true value of the j th parameter. The
+                                                                        diagonal elements tell us how much a retrieved parame-
+       2    2         γi τ                2γi     τ2                    ter will respond to an actual change in that parameter
+ξ γi = +       [1 + (      − 1)e−γi τ ] +     (1 − )E2 (γi τ )
+       3 3γi           2                   3       2                    in the atmosphere. For a given change in the true atmo-
+                                                        (14)            spheric state of some parameter i, if the measurements
+where γ1 and γ2 are the ratios of the Planck mean opac-                 are perfect, we would expect to retrieve exactly that same
+ities in the visible streams to the thermal stream and                  change and hence, the value of Aii would be one. If the
+the parameter α (range 0 to 1) partitions the flux be-                  measurements contribute nothing to our knowledge of
+tween the two visible streams. E2 (γτ ) is the second or-               parameter i, that is all of our knowledge of its value is
+der exponential integral function. The internal heat flux               from the prior, then Aii will be zero. We can use this
+is parameterized by the temperature ,Tint , which is fixed              diagnostic to assess how heavily our error estimations
+since it has little impact on the spectra. The stellar in-              are informed by the measurements. This is most impor-
+put at the top of the atmosphere is represented by Tirr                 tant when using the Level-by-Level temperature profile
+given by                                                                retrieval. The sum of the diagonal elements of this ma-
+                                R∗                                      trix determines the total number of independent pieces
+                     Tirr = β( )1/2 T∗                  (15)            of information that can be retrieved from the measure-
+                                2a
+                                                                        ments. This can never be larger than the total number
+where R∗ and T∗ are the stellar radius and temperature,                 of individual data points.
+a is the semi-major axis, and β is a catch all term on the
+order of unity for the albedo, emissivity, and day-night                       3. TEST ON SYNTHETIC MEASUREMENTS
+redistribution. The grey infrared optical depth can be
+mapped onto pressure coordinates using                                    In this section, we apply the CHIMERA to a set of
+                                                                        synthetic measurements in order to assess the robustness
+                               κIR P                                    of each retrieval algorithm.
+                         τ=                                    (16)
+                                 g
+                                                                                       3.1. Synthetic Observations
+where P is the pressure, g the surface gravity (at 1 bar),
+                                        Secondary Eclipse Atmospheric Retrieval                                              7
+
+   We create a generic hydrogen dominated hot jupiter          added to each point.
+planet and derive its emission spectrum in three different       The third observational scenario illustrates the perfor-
+observing scenarios. Table 1 summarizes the basic planet       mance of a potential modest (by modest we mean rea-
+parameters used to generate the model atmosphere and           sonable cost) future spaceborne, FINESSE-like, telescope
+contrast spectrum. For simplicity we assume that the           (bottom, Figure 3). These simulated observations are
+trace species have mixing ratios that are constant with        created by convolving the high resolution spectrum with
+altitude. Equations 13-16 are used to generate the atmo-       a moderate resolution Gaussian instrumental profile with
+spheric temperature profile of the planet from the val-        a FWHM of 0.0075 µm (R∼300 at 2 µm). The mea-
+ues in Table 1 . Figure 2 shows the model atmosphere           surement error bars, and hence random noise, are only
+and spectrum of the synthetic planet. The raw flux is          suggestive and are based on a FINESSE-like noise model
+divided by a PHOENIX stellar grid model that closely           (Swain 2012). This spectral resolution is comparable to
+matches the chosen stellar properties. The thermal emis-       that of Exoplanet Characterization Observatory (EchO)
+sion contribution functions (Figure 2, top-right) suggest      below 5 µm, but less than the James Webb Space Tele-
+that most of the emission originates between a few bars        scope (JWST) Near Infrared Spectrometer.
+and a few mbars. Our synthetic data only provide be-             Aside from the potential development of a ground-
+lievable estimates for the temperatures and abundances         based near-IR spectroscopy program, most observations
+over this region of the atmosphere. The thermal contri-        for the foreseeable future are likely to fall somewhere be-
+bution functions indicate that the emission from shorter       tween the first and second cases. We are also being opti-
+wavelengths comes from deeper layers in the atmosphere         mistic in our “worst” case observational scenario by in-
+and regions of high opacity tend to push the emission to       cluding four broadband points instead of the now typical
+higher altitudes. In this example, water is the dominant       two from IRAC. In the latter case it is impossible to pro-
+opacity source and acts almost like a continuum absorber       vide any unique constraints on the atmosphere without
+across the spectrum (Figure 2, bottom-right ). If we had       imposing many pre-conceived assumptions and priors.
+no absorbing molecular species other than H2 /He most
+emission would originate from the ∼10 bar level.                                      3.2. The Prior
+   We compare the retrieval approaches on only one sin-          As mentioned in §2.1.1, the prior is important when
+gle fictitious example for illustrative purposes. Admit-       the spectral information content is limited. We use a
+tedly there are potentially infinite combinations of tem-      prior on both the gases and the temperature profile. For
+peratures and compositions that exist in nature and one        the purposes of this synthetic study, we assume Gaussian
+example planet does not do that diversity justice. In a        priors on the parameters that control the temperature
+future investigation, currently in progress, Part II, we ex-   profile and on the gas abundances. We could have cho-
+plore a small set of actual observations of exoplanetary       sen flat (un-informed) priors, however, the formalism of
+atmospheres that span a wide range of effective tempera-       optimal estimation requires that the prior be Gaussian,
+tures and compositions. Our conclusions to come regard-        and hence we maintain this prior for all of the retrieval
+ing the retrieval approaches generally hold on the more        approaches. We choose extremely broad Gaussian pri-
+diverse set of planetary compositions.                         ors in order to mitigate the influence they have on the
+   We now create simulated observations for our synthetic      retrievals. For the temperature profile prior, we choose
+planet under three different regimes. The first regime         parameters that would reasonably match an atmosphere
+is a set of broadband observations through four of the         that is in radiative equilibrium over a wide range of con-
+Spitzer Infrared Array Camera (IRAC) channels at 3.6,          ditions (e.g., variations in κIR , γv1 , γv2 , β, and α ). Table
+4.5, 5.7, and 8 µm (top-left, Figure 3). This represents       2 lists the prior parameters we use in terms of the prior
+the spectral quality that is most commonly available for       mean, xa and the prior covariance matrix, Sa .
+hot jupiters today. To create the synthetic observations,        In addition to the Gaussian priors, we impose a lower
+the spectrum in Figure 1 is first integrated over the IRAC     limit on mixing ratios with a value 1 × 10−12 and an up-
+filter functions at each channel and then random noise is      per limit requiring the sum of the mixing ratios of the
+added to each channel determined by the error bars size.       four retrieved gases to be less than 0.15. These limits
+The size of the error bars are representative of typical       attempt to bound what can be reasonably expected for
+errors of IRAC observations (e.g., Machalek et al. 2009).      the compositions of a hydrogen dominated atmosphere.
+   The second observational scenario is a multi-               Also, it would be impossible to detect a gas with an abun-
+instrument case combining both Spitzer photometry,             dance less than 1 ppt in these simulations. We do not
+ground based photometry, and Hubble Wide Field Cam-            place constraints on the correlations amongst the differ-
+era 3 spectra (WFC3) (top-right Figure 3). This com-           ent molecules. There are a variety of C to O ratios,
+bined set of observations from various instruments is          metallicities, and disequilibrium effects that can lead to
+more representative of the current level of observations       all sorts of combinations of chemical abundances. Im-
+that can be made today, and likely for the next half-          posing too many constraints would negate the purpose
+decade, for many planets (e.g., WASP12b, WASP4b,               of the retrieval. Nature also has a tendency to surprise
+HD209458b). Again, we use the same four Spitzer IRAC           us beyond our physical expectations, therefore we feel it
+channels and error bars as before but also include ground      would be unwise to impose stringent physical constraints
+based H and Ks band photometry points. The error bars          on the correlations amongst the gas abundances.
+are taken from Crossfield et al. (2012). To create the           We also impose a limit on the parameters that gov-
+synthetic WFC3 measurements (1.15-1.63 µm), the high           ern the temperature structure. We do not allow κIR
+resolution spectrum is convolved with a Gaussian instru-       to go above or below 10 and 1 × 10−4 , respectively. The
+mental profile with a FWHM of 0.0325 µm with error             lower limit is roughly the order of magnitude value of the
+bars taken from Swain et al. (2012). Random noise is           Planck mean opacity expected for an all hydrogen atmo-
+8                                                              Line et al.
+
+sphere. The upper limit is a bit extreme but would be                 guesses are used. These typically all converge to the same
+representative of an extremely opaque atmosphere. The                 temperature and gas solution. As described in §2.1.3,
+upper and lower bounds on γ1 and γ2 are between 10 and                the covariance matrix and the best fit from OE are then
+1 × 10−4 and are chosen to allow for a reasonable span of             used to initialize the DEMC chains. Finally, the best fit
+temperature profiles ranging from ones with inversions                from OE is used to initialize the synthetic measurement
+to ones nearly transparent to solar radiation. α can only             realizations used in the BMC. Figures 5-9 and Table 3
+have physically meaningful values between 0 and 1. β                  summarize the retrieval results and form the basis for the
+cannot have values below 0, and we impose an upper                    comparisons. The bounds quoted in Table 3 are for the
+limit of 2. A value of unity would be perfect radiative               68% confidence intervals.
+equilibrium with unit emissivity, full redistribution, and               We must be careful in interpreting the confidence in-
+zero albedo. The upper limit would be representative                  terval values when the posteriors extend to the imposed
+of low redistribution efficiency or a low emissivity. This            upper and lower limits, especially when those limits are
+value could go higher in the presence of very low emissiv-            somewhat arbitrary. Parameters with posteriors that ap-
+ity and redistribution. Generally these upper and lower               proach the imposed lower limit will result in an overesti-
+limits rarely matter as most of the posteriors lie well               mate of the lower bound on the confidence interval and
+within their ranges.                                                  an underestimate in the upper bound due to the imposed
+   Additionally we do not attempt to self-consistently                upper limit. In some cases if there were no Gaussian prior
+solve for the opacity parameters and composition for sev-             or no lower limit, the lower bound could extend to −∞!
+eral reasons. First, we do not know what the visible                  Of course we would interpret such a case as only having
+aborbers are since we are not retrieving them. Hence,                 an upper bound.
+we would not be able to self-consistently solve for γ1 and               Figure 5 shows the spectral fits. The first row shows
+γ2 unless we a-priori assumed we knew what those ab-                  the single best fit from optimal estimation. The second
+sorbers were, their abundances, and vertical distributions            and third rows show the fits from the BMC and DEMC,
+(at which levels do they absorb). Second, the infrared                respectively. Since the BMC and the DEMC provide
+opacity, κIR , is constant with altitude (pressure) in this           many thousands of spectra, rather than plot each one,
+parameterization. Generally the opacity may have a                    we summarize the fits by showing the median spectrum
+pressure dependence, and hence solving self-consistantly              along with the 1- and 2σ spread at each wavelength. Il-
+for this constant-with-altitude opacity would not actually            lustrating the fits in this manner is more representative
+recover the pressure dependence of this opacity. Though               of the posterior than plotting spectra of different chi-
+we tried to choose a physically motivated parameteriza-               squared levels. In other words, if a random set of pa-
+tion, and it is as radiative equilibrium throughout the at-           rameters is drawn from the posterior, there would be a
+mosphere is maintained, the parameters can be thought                 95% chance that the flux at any one wavelength of the
+of simply as free parameters.                                         spectrum resulting from that parameter draw would fall
+   Figure 4 shows the resulting temperature distribution              with in the 2σ spread etc. We also show the best fits as
+and gas priors (inset). The prior temperature profile dis-            determined by BMC and DEMC. These best fits, while
+tributions are reconstructed by propagating the Gaus-                 different than the best fit from OE, are of negligible dif-
+sian prior probability distributions (including the above             ference both in terms of the best fit state vector and
+limits) of κIR , γv1 , γv2 , β, and α in Table 2 through equa-        cost function value. There is little if any spread in the
+tions 13-16. Upon reconstructing the temperature pro-                 fits as the measurement quality improves. In the fol-
+files there are thousands of temperatures for each pres-              lowing subsections we summarize posteriors for the gas
+sure level. With these profiles a histogram of temper-                compositions, temperatures, and C to O ratios for each
+atures at each level can be constructed. Rather than                  observational scenario.
+show the “spaghetti diagram” with thousands of indi-
+vidual profiles, we show the 1σ (68%) and 2σ (95 %)                                3.3.1. Gas Abundance Retrievals
+confidence intervals at each pressure level. These confi-
+dence intervals are what is shown in Figure 4.                          The gas mixing ratio retrieval results are summarized
+                                                                      in Figures 6 and 7. Figure 6 shows histograms of the
+3.3. Results from the Parameterized Temperature Profile               marginalized posterior for each of the four gases as a
+                                                                      result of each retrieval approach and observational sce-
+  We apply the three retrieval techniques to the three                nario. We take the DEMC posterior (blue) to be repre-
+synthetic observations in Figure 3 under the radiative                sentative of the true posterior. The optimal estimation
+equilibrium temperature profile parameterization. This                posteriors (solid red curve) and the prior (dot-dashed
+temperature profile has few parameters (5) because of                 red curve) are smooth because they are constructed an-
+the assumption of radiative equilibrium. The tempera-
+ture prior in Figure 4 is used in all three techniques for            alytically from the diagonal elements of Ŝ. Figure 7 is
+all three retrieval cases. In each case, we retrieve the              a “stair-step” plot that shows the correlations amongst
+parameter distributions for the following state vector:               the four gases and the gases with temperature compar-
+                                                                      ing optimal estimation to the DEMC. For brevity, we do
+    x = [log(fH2 O ), log(fCH4 ), log(fCO ), log(fCO2 ),              not show the bootstrap Monte Carlo correlations. The
+                   log(κIR ), log(γv1 ), log(γv2 ), β, α]T . (18)     solid blue filled regions are the 1 (dark) and 2 (light)
+                                                                      σ confidence intervals derived from the DEMC, and the
+where again, the fi s are the altitude independent volume-            red curves are the 1σ (inner) and 2σ(outer) confidence
+mixing ratios. We start by first applying the optimal                 intervals derived from OE.
+estimation approach. In order to ensure that the retrieval              The first column of Figure 6 shows the marginalized
+does not get stuck in a local minimum, multiple starting              gas posteriors for the broadband observational scenario
+                                        Secondary Eclipse Atmospheric Retrieval                                           9
+
+and the top set of panels of Figure 7 show the correla-        is virtually no reduction in the uncertainties on CH4 ,
+tions amongst the gases. In this observational scenario,       CO, and CO2 . In fact the marginalized posteriors (Fig-
+the three retrieval techniques produce quite different pos-    ure 6) produced by DEMC in this observational scenario
+teriors. H2 O has a fairly narrow posterior (relative to the   look nearly identical to the previous case. Optimal esti-
+prior) near the true state, suggesting that it is reasonably   mation provides an accurate error estimation for water
+well constrained, at the 1σ level, by even this low infor-     but appears to provide an overly optimistic estimation
+mation content spectra. This is unsurprising as water          of the uncertainties on CH4 . OE, as in the previous sce-
+is prevalent across all of the channels in this particular     nario, captures the essence of large uncertainties on CO
+spectrum (see Jacobian in Figure 2). At the 2σ level,          and CO2 with broad Gaussians. bootstrap Monte Carlo
+however, the OE retrievals provide less of a constraint        underestimates the uncertainties in all species with the
+(Figure 7). The CH4 and CO2 posteriors abruptly fall           exception of water.
+off towards their upper end suggesting an upper bound            Finally, results for a hypothetical future spaceborne
+constraint on these gases. The low end of their posteriors     telescope are shown in the last column of Figure 6 and
+begin to track the prior down to the imposed lower limit       bottom set of panels of Figure 7. The reduction in un-
+indicating that from this observational scenario, there        certainties are staggering when compared to the previous
+really is no observable lower limit to the abundances of       observational scenarios. All of the gases are constrained
+these species. CH4 has a better defined upper edge than        to within better than an order of magnitude. This is
+CO2 because both the 3.6 µm and 8 µm channels over-            an orders-of-magnitude improvement over the previous
+lap with the strongest methane absorption bands. CO            cases. The high signal-to-noise and high spectral resolu-
+is virtually unconstrained by the synthetic broadband          tion combine to provide excellent coverage of each of the
+measurements as it closely matches the prior across the        four gases. With this high quality spectrum, all three
+full range of values. The difficulty in constraining CO        retrieval approaches give the same results. The Gaus-
+and CO2 is due to the inability of the 4.5 µm broadband        sian assumption used in optimal estimation is perfectly
+photometric measurement to decouple the CO and CO2             appropriate in this case. The differences in the 1σ uncer-
+strong bands, at least for this particular combination of      tainties derived from OE are less than ∼ 10% than the
+compositions. It is possible that either of these species      uncertainties derived from DEMC. The two-dimensional
+may be better well constrained if their abundances are         confidence intervals in Figure 7 also agree quite well. The
+higher. There is a slight hint of an inverse correlation,      prior also plays very little role in the retrieval as shown
+as expected, from the optimal estimation results in Fig-       with the near unit averaging kernel elements in Table 3.
+ure 7, however this correlation is not apparent from the
+DEMC results.                                                             3.3.2. Temperature Profile Retrievals
+   Our implementation of optimal estimation struggles to          The marginalized posteriors for the five parameters
+appropriately capture the errors in this observational sce-    that govern the shape of the temperature profile for each
+nario. This is because it approximates the posteriors          observational scenario are shown in Figure 8. We find
+with broad Gaussians which simply do not capture the           very little sensitivity in all scenarios, e.g., the retrieved
+appropriate structure. It does, however, do a fairly good      posterior is just the prior, to the α parameter that gov-
+job of determining the true state. The Gaussian approx-        erns the partitioning between the two downwelling visible
+imation cannot appropriately handle upper bounds on            streams. We suspect this would not always be the case
+CH4 and CO2 , causing an overestimate of the 1σ up-            especially if a thermal inversion exists. In the broadband
+per bound. We note, that at least it is overestimating         scenario it appears that the first four temperature param-
+the errors rather than underestimating them. OE does           eters are un-informed by the data. Again, the posterior
+a fine job at approximating the posterior for CO, which        is the prior (with the BMC retrieval technique severely
+happens to be similar to the prior, again suggesting no        underestimating the uncertainties on these parameters
+constraint. This is reaffirmed by looking at the aver-         relative to DEMC and OE). There is more sensitivity to
+aging kernel element, A, in Table 3 which shows that           the β parameter since that controls the overall magnitude
+most ( 70%) of the information in constraining CO comes        of the temperature profile. At higher spectral resolution
+from the prior (see §2.2.1). The bootstrap Monte Carlo         the agreement amongst the techniques is not quite as
+(green curve) completely fails to appropriately capture        good as it is in Figure 6. We owe this to the strong non-
+the posterior in this particular observational scenario.       linearities in the temperature profile parameterization.
+This is because the different realizations from the BMC        There are a variety of combinations and distributions of
+approach produce parameter distributions that are con-         parameters that can recreate the same spread in temper-
+fined to a small area of phase space localized near the best   atures over the pressure levels of which the spectrum is
+fit solution from optimal estimation and cannot therefore      sensitive. Because of this, we believe it is more construc-
+sample the entirety of the posterior.                          tive and physically meaningful to look at the resultant
+   The second column of Figure 6 shows the gas posteri-        temperature profiles themselves.
+ors for the multi-instrument observational scenario. The          We can reconstruct the temperature profiles by ran-
+information gain from this synthetic observational sce-        domly drawing state vector parameters from the pos-
+nario is only marginal relative to the broadband case.         terior, derived from any of the techniques. Figure 9
+Water has the largest improvement in uncertainty due to        shows range of temperature profiles that can be recon-
+the leverage provided by the WFC3 spectra which cov-           structed. The dark and light red swaths show the 1
+ers the 1.15 µ and 1.4 µm water bands. Upon inspecting         and 2σ bounds on the reconstructed temperature pro-
+Figure 7 we find that the WFC3 data combined with the          files. The blue curve is the statistical median of these
+ground based photometric points trims the 2σ tail but          profiles and the light blue curve is the best-fit tempera-
+does little to improve the 1σ uncertainties. Sadly, there      ture profile from each scenerio. This median profile not
+10                                                      Line et al.
+
+representative of any one given temperature profile, and      less prevalent. In the two lower resolution observational
+in fact this median profile may not even provide a good       scenarios the other molecular abundances have less of a
+fit to the observations or adhere to the parameterization,    correlation since their absorption is less prevalent. How-
+but is shown simply as a statistical summary of all pos-      ever, as the spectral resolution increases the absorption
+sible temperature profiles. The black curve is the true       bands of these other molecules are better resolved al-
+temperature profile.                                          lowing for a stronger correlation with temperature. In
+   The temperature profile posteriors for the broadband       in cooler (T < 1000 K) planets methane will be more
+scenario (first column Figure 9) from OE and DEMC             prevalent. When methane is abundant it has a similar
+have similar widths and both capture the entire true          continuum-like impact on the spectrum (see Figure 1).
+temperature profile within the 2σ interval. There is also     This will result in a strong correlation with temperature
+a non-negligible (∼30-50%) reduction in the tempera-          just as it is with water, even in the lower resolution sce-
+ture precision compared with the prior, over the atmo-        narios. We can see hints of the happening towards the
+spheric region probed by these observations. Outside          upper limit of the methane abundance in broadband sce-
+of the range spanned by the thermal emission contribu-        nario in Figure 7.
+tion functions (Figure 2), the temperature uncertainty
+grows and begins to relax back towards the prior where                           3.3.3. C to O Ratios
+there is no observational constraint. Again, the BMC ap-        Determination of the C to O ratios of explanatory at-
+proach completely underestimates the error when com-          mospheres is critical to the understanding of their atmo-
+pared with the other two approaches because of its inabil-    spheric chemistry (Lodders & Fegley 2002; Moses et al.
+ity to fully characterize the posterior outside of a small
+region of phase space localized around the OE original        2012) and formation environments (Öberg, Murray-Clay,
+best fit.                                                     & Bergin 2011; Madhusudhan et al. 2011). Given the
+   Moving onto the multi-instrument observations (mid-        abundance posteriors derived with CHIMERA, we can
+dle column Figure 9) we find a 22% reduction in the tem-      compute C/O posterior distributions (Figure 10) . The
+perature uncertainty between 1 and 0.01 bars. The large       C/O is calculated with the following formula,
+number of spectral channels from the WFC3 data that                              ΣC   CH4 + CO + CO2
+have weighting functions over this region are the primary               C/O =       ≈                  .            (19)
+                                                                                 ΣO   H2 O + CO + 2CO2
+contributors to this increased precision. OE and BMC
+underestimate the temperature uncertainties relative to       There are a few simple things to note about this equa-
+DEMC at 100 mbars, but the OE and DEMC have rea-              tion. When CO is the dominant species, C/O is 1. If
+sonable agreement over the entire profile.                    CO2 is the dominant species, C/O will be 1/2. When
+   The future spaceborne telescope observations improve       methane dominates the C/O will be large and when H2 O
+the temperature uncertainties by a remarkable factor of       dominates C/O will be small. The solar C/O is 0.55. A
+∼ 4.5 over the previous case. optimal estimation slightly     number of exoplanets have reported C/O’s near 1. We
+overestimates the temperatures outside the atmospheric        can construct the C/O probability distributions by prop-
+levels probed by the observations. This overestimate is       agating the probability distributions of each gas through
+due to the overestimation of the γv1 and γv2 posterior        equation 19, similar to the method used to construct
+widths. These two parameters control the relative dif-        the temperature profile posteriors. Before inspecting the
+ference between the upper atmosphere and lower atmo-          posteriors derived from CHIMERA, we find it illustrative
+sphere temperatures. Hence, extreme values of γv1 and         to investigate the prior. Upon propagating the Gaussian
+γv2 will affect these regions more than the middle atmo-      priors (with the limits) of the gases through equation 19
+sphere. This why the OE and the DEMC temperatures             we obtain the C/O prior in Figure 10. We find that this
+agree in the middle atmosphere but not outside of it.         prior has two peaks, one is at a C/O of 1 and the other
+   We also show the correlations of the molecular abun-       is at a C/O of 0.5. The locations of these peaks are in-
+dances with temperature in Figure 7. Rather than show         sensitive to whether or not the gas abundance priors are
+the correlations of the molecular abundances with the         uniform or broad Gaussians. These peaks are also insen-
+five temperature profile parameters, we choose to show        sitive to the lower and upper bounds placed on either a
+how they correlate with a more physically useful quan-        uniform or Gaussian gas prior. These double peaks are
+tity, the 100 mbar temperature, which again, where most       due to an elegant mathematical misfortune. For illustra-
+of the thermal emission emanates. In this particular          tive purposes, let us assume we draw the set of four gases
+scenario, the spectrum is dominated by water absorp-          from a uniform log prior. We would expect then, that
+tion, as is the case for most hot-jupiters with solar-like    one gas will have a larger abundance than the other three
+composition. This large abundance of water acts almost        25% of the time. This means that in roughly 25% of the
+like a continuum absorber, e.g., it absorbs everywhere in     draws CO will dominate, which would cause the ratio in
+our synthetic observations. This results in a strong cor-     equation 19 to be one, 25% of the time. A similar argu-
+relation with temperature. If the water abundance in-         ment goes for CO2 resulting in a C/O of 0.5 roughly 25%
+creases the temperature must also increase to maintain        of the time. So we see, that if we did not observe a par-
+the same upwelling flux, and vice-versa. This correlation     ticular planet, and assumed uniformed priors on each of
+is prevalent in all three observational scenarios, as even    the gases, we would naturally conclude that the planet
+the broadband points are strongly effected by water va-       has equal chances of having a C/O of one or one-half.
+por absorption (see Figure 2). However, if water is at a      However, our priors are not uniform, but rather broad
+lower abundance, as can bee seen in the 2σ tail in the        Gaussians, but they are broad enough that this behavior
+broadband scenario, the correlation disappears because        still occurs, with a slight preference for a C/O of one.
+the strength of the continuum-like absorption becomes            If we observe this planet with the four broadband
+                                        Secondary Eclipse Atmospheric Retrieval                                         11
+
+points we obtain the posteriors in the upper-left panel         is used to produce a similar temperature profile prior as
+of Figure 10. OE and DEMC produce similar C/O pos-              in Figure 4. This correlation helps reduce the effective
+teriors both of which maintain the two peaked features          number of levels that have to be independently retrieved.
+at 1 and 0.5 but with overall less power in the peaks.          Admittedly, the degree of correlation is somewhat of an
+These features persist simply because the gas posteriors        external arbitrary parameter, but it is chosen to avoid
+from DEMC and OE do not deviate too strongly from the           over-fitting (i.e., fitting to the noise) without hindering
+prior. There is more probability in the lower C/O tail          the Level-by-Level flexibility. It can be thought of as a
+than in the prior because of the higher values of H2 O          smoothing, or more specifically, a regularization. We can
+preferred by the measurements over the prior. This is           also use the averaging kernel profile to assess where the
+good, since the C/O for our fictitious planet is much           temperature is constrained by the measurements versus
+less than one or one-half. BMC anomalously captures             the prior. The gas priors are the same as before. We
+the true C/O at the peak of its posterior. Again, BMC           choose only to compare the results from optimal estima-
+greatly underestimates the posterior widths because it          tion and the bootstrap Monte Carlo. We do not attempt
+only searches a localized region about the OE best fit.         the DEMC approach on such a large (∼100) number of
+Since the OE best fit gas abundances are very near truth        parameters, as MCMC algorithms (to the best of our
+(Figure 6), the BMC posteriors, which are highly local-         knowledge) are not well suited for large numbers of pa-
+ized about the OE best fit parameters, will overempha-          rameters because of the large number of steps required
+size the C/O derived by that best fit.                          to fully map the n-dimensional probability distribution
+   The story is the same for the multi-instrument obser-        when n is large.
+vational scenario. Unfortunately, at least in this exam-           Figure 11 shows the spectral fits as a result of OE and
+ple, it appears that the WFC3 and ground based data             BMC using the Level-by-Level temperature approach,
+provide very little additional constraints in reducing the      similar to Figure 5. Figure 12 shows the marginalized
+C/O uncertainty, with the double peaked feature from            gas posteriors. We find the gas posteriors and the agree-
+the prior persisting in the DEMC results.                       ment amongst the retrieval techniques are very similar
+   Improving the observational quality further with a fu-       to those derived in Figure 6 using the parameterized
+ture spaceborne telescope essentially obtains the correct       temperature profile. This is somewhat surprising given
+value to high precision. The peak of the posterior is           the extremely different temperature profile retrieval ap-
+far enough away from the double peaked prior that the           proaches. This suggests that the gas abundances can be
+results appear to be less influenced by the prior than          properly and consistently retrieved regardless of the tem-
+the previous cases. All three retrieval approaches give a       perature profile assumptions. We could, however, imag-
+nearly identical posterior.                                     ine a contrived example in which the true temperature
+   From this exercise we have learned that it is difficult to   profile is so wildly different from what can be reasonably
+constrain the C to O ratio of an exoplanet atmosphere.          approximated with the parameterization, that the two
+Simple, uninformed, or nearly uninformed priors on the          approaches would yield differing gas posteriors.
+gas abundances produce a double peaked C/O prior at                Figure 13 shows temperature profile posteriors under
+near solar value and one. Even in the best cases, current       the Level-by-Level temperature profile assumption. For
+observations are likely to provide only an upper limit on       the broadband scenario, the uncertainties more or less do
+this quantity. This result suggests that previously pub-        not improve much beyond the prior. The greatest gain in
+lished claims to detect enhanced C to O ratios with pho-        improvement is over the region spanned by the averaging
+tometry alone may be influenced by these subtle biases,         kernel (green curve). The uncertainty reduces from the
+and should be viewed with strong skepticism. We will            prior uncertainty of ±400 K to ±265 K at 100 mbars.
+discuss this issue in the context of specific exoplanets in     The BMC approach using the Level-by-Level tempera-
+a companion paper.                                              ture profile produces a much smaller error than the OE
+                                                                approach, and at some levels the 2σ uncertainties do
+3.4. Results from the Level-by-Level Temperature Profile        not even capture the true state. Again, this because
+   The Level-by-Level temperature profile approach at-          the BMC is only able to characterize a highly localized
+tempts to determine the temperature for each model              region around the OE best fit.
+layer. In contrast to the parameterized temperature pro-           The reduction in temperature uncertainty due to the
+file which had only 5 parameters, the Level-by-Level ap-        addition of the WFC3 and ground-based photometry
+proach requires as many parameters as model layers, for a       data is more apparent with the Level-by-Level approach
+total of 90 parameters. This larger number of parameters        than with the parameterized approach. The uncertain-
+is far greater than the number of meaningful constraints        ties in temperature at 100 mbars are reduced to ±177 K,
+provided by most observations. However, this approach           though smaller uncertainties are achieved at deeper lev-
+makes no assumptions about the physical structure of the        els due to the addition of the WFC3 data which probe
+temperature profile (e.g., radiative, radiative-convective,     deeper atmospheric levels. This is why the averaging
+advection etc.). While there is no potentially biasing          kernel profile peaks at a deeper level. The BMC results
+parameterization, the retrievals can result in unphysical       show a larger uncertainty than they do in the broadband
+temperature profiles. Obviously, the temperature at each        observational scenario but still greatly underestimate the
+of the 90 levels cannot be perfectly retrieved, but rather      profile spread relative to optimal estimation.
+the retrievals have to depend on the prior when spectral           The future spaceborne telescope observations reduce
+information on the temperature is sparse.                       the temperature uncertainties to ±70K, a factor of nearly
+   For the Level-by-Level prior we assume an a prior vari-      four better than what can be done with the broadband
+ance of 400 K and covariance amongst each level with all        observations. Outside of the region spanned by the aver-
+other levels given by equation 12. The 400 K variance           aging kernel uncertainties relax back to the prior widths.
+12                                                       Line et al.
+
+As before, in both cases the BMC approach underesti-           prove useful for quick reductions of large, high-quality
+mates the temperature uncertainties relative to the OE         data sets. The optimal estimation formalism also allows
+derived uncertainties. The uncertainties in temperature        for the calculation of the averaging kernel (§2.2.1), which
+derived using the Level-by-Level temperatures are a fac-       is a useful diagnostic to determine how much of the pos-
+tor of two larger than those derived with the parameter-       terior is influenced by the prior versus the measurements.
+ized temperature profile. This is because the retrievals       The bootstrap Monte Carlo approach generally fails to
+with the parameterization only allow temperature pro-          capture the essence of the posteriors. This is because the
+files that conform to radiative equilibrium whereas the        regeneration of synthetic measurement realizations based
+Level-by-Level retrievals can allow for a wider range of       on the optimal estimation best fit only sample a localized
+possibilities that do not necessarily have to conform to       region of phase space near the best fit solution. This is
+this constraint.                                               especially problematic in the cases where there are fewer
+   Another way to determine the robustness of the Level-       spectral data points than parameters. In this scenario,
+by-Level retrieval is to explore the role of the prior tem-    even with small measurement error, there will still be
+perature profile (see e.g., Lee et al. 2012). For this, we     many possible best-fit solutions, thus creating enormous
+investigate the effect of three different temperature pri-     degeneracies among the parameters. Since the BMC is
+ors (different prior profiles, xa but same widths, Sa ) on     initialized with only one possible best-fit set of parame-
+the retrieved profiles and check to see if they are consis-    ters out of many, the derived parameter uncertainties will
+tent with the estimated errors (Figure 14). The shaded         only be representative of the uncertainties about that lo-
+grey region in Figure 14 is the 1σ retrieval uncertainty       calized best fit. We therefore strongly advise against the
+from Figure 13 using the nominal prior. Two of the other       bootstrap Monte Carlo approach when the number of
+priors are the nominal profile with a ±500 K offset, and       parameters is larger than the number of spectral data
+the third is an isothermal profile set to the equilibrium      points. In the high signal-to-noise and high spectral res-
+temperature of the planet. In all three cases we find          olution regime, both the BMC and OE methods provide
+that the retrieved profiles fall with in the 1σ bounds         reasonable parameter uncertainties. We have also intro-
+of the nominal retrieved profile. This suggests that al-       duced the application of differential evolution Markov
+though different temperature profile priors are used, they     chain Monte Carlo to the spectral retrieval problem and
+generally produce retrieved profiles that are statistically    found that convergence can be obtained efficiently by
+consistent with each other. As the spectral quality im-        using an appropriate proposal distribution based on the
+proves, the different priors produce identically the same      chain history. This approach appears to be valid in all
+retrieved profiles over the atmospheric regions spanned        observational scenarios but requires many hundreds of
+by the thermal emission weighting functions. Outside of        thousands of forward model calls.
+this region, the profiles diverge and relax towards their         We find that for the particular combination of gas
+respective priors with no consequence on the spectra.          abundances in our synthetic planet, the broadband ob-
+This is yet another demonstration that the spectra are         servations provide limited constraints on the gas abun-
+only sensitive to a small region of the atmosphere be-         dances. For this example planet, the Spitzer photome-
+tween a few bars up to a few mbars. While some of these        try does a particularly poor job constraining the relative
+Level-by-Level profiles may not be physical, especially in     abundance of CO, with most posteriors simply reflecting
+the broadband observational scenario, they are a more          their priors (§3.3.1). The addition of WFC3 observations
+direct reflection of the information provided by the mea-      provide little additional constraint on the gas abundances
+surements in the absence of a parameterized model.             derived from dayside thermal emission spectra, with the
+                                                               exception of a slight improvement on the water abun-
+            4. DISCUSSION & CONCLUSIONS                        dances. This is primarily due to the limited spectral cov-
+  We have developed a new statistically robust suite           erage provided by the red grism on WFC3, which spans
+of exoplanet atmospheric retrieval algorithms known as         the wavelengths from 1.2-1.6 µm. Admittedly, our choice
+CHIMERA. This suite consists of the optimal estimation         of molecular abundances is unfair to CH4 , CO and CO2 ,
+(OE, §2.1.1 ), bootstrap Monte Carlo (BMC, §2.1.2),            so our conclusions are somewhat pessimistic for these
+and differential evolution Markov chain Monte Carlo            molecules. We could imagine other planets with greater
+(DEMC, §2.1.3) approaches and a validated forward              abundances of these species which would provide more
+model (§2.2). We have tested each of these approaches          spectral leverage and hence better constraints. A wider
+on the dayside thermal emission spectra for a synthetic        range of compositions will be explored in future investiga-
+planet under a variety of observational scenarios ranging      tion. As the measurement quality improves, the param-
+from current observations to potential future observa-         eter uncertainties decrease and become more Gaussian.
+tions (§3). In general, we find that the three retrieval       Moderate cost future spaceborne instruments have the
+approaches produce similar posteriors when the mea-            capability of obtaining better than order-of-magnitude
+surement quality is good, typically when there are more        constraints on gas compositions with their posteriors gen-
+observed spectral channels than retrievable parameters         erally being independent of the prior. This is typically
+(Figures 6 and 7 ). The Gaussian approximation made            many orders of magnitude better than current observa-
+by optimal estimation breaks down and becomes invalid          tional capabilities (Table 3). The derived gas posteriors
+for low resolution measurements, but is perfectly valid        are also independent of whether or not a parameterized
+for high resolution measurements likely to come from fu-       or Level-by-Level temperature profile is used (Figure 6
+ture spaceborne observations. This approach also appro-        vs. Figure 12). We also find strong correlations of the
+priately captures the correlations amongst the various         water abundance, if it is abundant, with temperature as
+parameters. This approach is much less of a compu-             has been pointed out in other investigations (see e.g., Lee
+tational burden than Monte Carlo approaches and will           et al. 2012 for a nice example) in all observational sce-
+                                            Secondary Eclipse Atmospheric Retrieval                                                     13
+
+narios. Correlations amongst the gas abundances them-                 cally consistent profiles in low quality observational sce-
+selves become more prevalent in the higher resolution                 narios, we would still recommend using a parameteriza-
+future telescope scenario.                                            tion for said cases. However, for high quality spectra
+  Constraining the C to O ratio of exoplanet atmo-                    the Level-by-Level approach is recommended given its
+spheres is very difficult due to the broad nature of some             slightly more pessimistic temperature uncertainties and
+of the gas posteriors, especially CO. In the absence of               its non-dependence on a particular parameterization.
+valid observational constraints the posteriors for these                 In a follow up investigation we will use CHIMERA to
+molecules simply reflect the priors, which produce a                  perform a uniform analysis of an ensemble of secondary
+double-peaked distiribution with maxima at C to O ra-                 eclipse spectra. Such a study will allow us to determine
+tios of 0.5 and 1 (§3.3.3, Figure 10). Only high quality              the biases introduced by the choice of fitting method for
+observations from the future spaceborne telescope scene-              individual planets and to derive a uniform set of relative
+rio are independent of the double-peaked prior. As a                  abundances and temperatures for these planets that can
+result, caution must be taken when interpreting C to O                be reliably inter-compared and trends identified. This
+ratios from broad gas posteriors.                                     kind of uniform analysis has the potential to provide
+  Reasonable temperature constraints could be obtained                invaluable insights into exoplanetary atmospheric pro-
+in all observational scenarios and temperature retrieval              cesses and formation environments.
+approaches, though the bootstrap Monte Carlo approach
+again fails to fully capture the posterior (§3.3.2, Figure                              5. ACKNOWLEDGEMENTS
+9). The temperature profiles and corresponding uncer-                   We thank Jaimin Lee and Leigh Fletcher for their will-
+tainties can only be trusted for the region over which the            ingness to compare radiative transfer codes. We also
+thermal emission contribution functions peak, typically               thank John Johnson and Jonathan Fortney for useful
+between a few bars and a few mbars (Figure 2). Out-                   conversations. We thank members of Yuk Yungs group
+side of this window, the temperature profiles are strongly            for useful comments. This research was supported in part
+affected by their priors. The Level-by-Level tempera-                 by an NAI Virtual Planetary Laboratory grant from the
+ture profile approach overestimates the temperature un-               University of Washington to the Jet Propulsion Labo-
+certainties compared with the parameterization due to                 ratory and California Institute of Technology. Part of
+the allowance of more profiles (§3.4). These Level-by-                the research described here was carried out at the Jet
+Level profiles can be unphysical but are more reflective              Propulsion Laboratory, California Institute of Technol-
+of the measurements without imposing preconceived no-                 ogy, under a contract with the National Aeronautics and
+tions of how the physical structure of the atmosphere                 Space Administration. YLY was supported in part by
+should behave. While this approach produces statisti-                 NASA NNX09AB72G grant to the California Institute
+                                                                      of Technology.
+                                                              REFERENCES
+Allard, F., Hauschildt, P. H., & Schweitzer, A. 2000, ApJ, 539,       Ford, E. B. 2005, AJ, 129, 1706
+  366                                                                 Fortney, J. J., Marley, M. S., Lodders, K., Saumon, D., &
+Anderson, D. R., Gillon, M., Maxted, P. F. L., et al. 2010, VizieR      Freedman, R. 2005, ApJ, 627, L69
+  Online Data Catalog, 351, 39003                                     Fletcher, L. N., Irwin, P. G. J., Teanby, N. A., et al. 2007, Icarus,
+Benneke, B., & Seager, S. 2012, ApJ, 753, 100                           189, 457
+Berta, Z. K., Charbonneau, D., Désert, J.-M., et al. 2012, ApJ,      Gibson, N. P., Aigrain, S., Pollacco, D. L., et al. 2010, MNRAS,
+  747, 35                                                               404, L114
+Borysow, A. 2002, A&A, 390, 779                                       Gibson, N. P., Pont, F., & Aigrain, S. 2011, MNRAS, 411, 2199
+Borysow, A., Jørgensen, U.G., Fu, Y. 2001,                            Gillon, M., Triaud, A. H. M. J., Fortney, J. J., et al. 2012, A&A,
+  J. Quant. Spec. Radiat. Transf., 68, 235                              542, A4
+Burrows, A., Hubeny, I., Budaj, J., Knutson, H. A., &                 Greathouse, T. K., Richter, M., Lacy, J., et al. 2011, Icarus, 214,
+  Charbonneau, D. 2007, ApJ, 668, L171                                  606
+Burrows, A., Hubeny, I., & Sudarsky, D. 2005, ApJ, 625, L135          Grillmair, C. J., Charbonneau, D., Burrows, A., et al. 2007, ApJ,
+Charbonneau, D., Allen, L. E., Megeath, S. T., et al. 2005, ApJ,        658, L115
+  626, 523                                                            Grillmair, C. J., Burrows, A., Charbonneau, D., et al. 2008,
+Charbonneau, D., Knutson, H. A., Barman, T., et al. 2008, ApJ,          Nature, 456, 767
+  686, 1341                                                           Guillot, T. 2010, A&A, 520, A27
+Conrath, B. J., Gierasch, P. J., & Ustinov, E. A. 1998, Icarus,       Harrington, J., Hansen, B. M., Luszcz, S. H., et al. 2006, Science,
+  135, 501                                                              314, 623
+Crisp, D., Atlas, R. M., Breon, F. M., Brown, L. R., Burrows, J.      Harrington, J., Luszcz, S., Seager, S., Deming, D., & Richardson,
+  P., Ciais, P., Schroll, S. 2004, Adv. in Space Res., 34, 700-709.     L. J. 2007, Nature, 447, 691
+Croll, B., Jayawardhana, R., Fortney, J. J., Lafrenière, D., &       Hansen, B. M. S. 2008, ApJS, 179, 484
+  Albert, L. 2010, ApJ, 718, 920                                      Heng, K., Hayek, W., Pont, F., & Sing, D. K. 2012, MNRAS, 420,
+Crossfield, I. J. M., Knutson, H., Fortney, J., et al. 2012, ApJ,       20
+  752, 81                                                             Irwin, P. G. J., Teanby, N. A., de Kok, R., et al. 2008,
+Crouzet, N., McCullough, P. R., Burke, C., & Long, D. 2012,             J. Quant. Spec. Radiat. Transf., 109, 1136
+  ApJ, 761, 7                                                         Jørgensen, U. G., Hammer, D., Borysow, A., & Falkesgaard, J.
+Deming, D., Fraine, J. D., Sada, P. V., et al. 2012, ApJ, 754, 106      2000, A&A, 361, 283
+Deming, D., Wilkins, A., McCullough, P., et al. 2013,                 Knutson, H. A.,Charbonneau, D., Allen, L. E., et al. 2007,
+  arXiv:1302.1141                                                       Nature, 447, 183
+Désert, J.-M., Sing, D., Vidal-Madjar, A., et al. 2011, A&A, 526,    Knutson, H. A., Charbonneau, D., Allen, L. E., Burrows, A., &
+  A12                                                                   Megeath, S. T. 2008, ApJ, 673, 526
+Désert, J.-M., Bean, J., Miller-Ricci Kempton, E., et al. 2011,      Knutson, H. A., Lewis, N., Fortney, J. J., et al. 2012, ApJ, 754, 22
+  ApJ, 731, L40                                                       Lee, J.-M., Fletcher, L. N., & Irwin, P. G. J. 2012, MNRAS, 420,
+Eastman, J., Gaudi, B. S., & Agol, E. 2013, PASP, 125, 83               170
+14                                                                  Line et al.
+
+Line, M. R., Liang, M. C., & Yung, Y. L. 2010, ApJ, 717, 496                Rodgers, C.D., Inverse methods for atmospheric sounding,
+Line, M. R., Vasisht, G., Chen, P., Angerhausen, D., & Yung,                  Theory and Practice, 2000
+  Y. L. 2011a, ApJ, 738, 32                                                 Rothman, L. S., Gordon, I. E., Barbe, A., et al. 2009,
+Line, M. R., Zhang, X., Vasisht, G., et al. 2012, ApJ, 749, 93                J. Quant. Spec. Radiat. Transf., 110, 533
+Lodders, K., & Fegley, B. 2002, Icarus, 155, 393                            Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24                              J. Quant. Spec. Radiat. Transf., 111, 2139
+Madhusudhan, N., Harrington, J., Stevenson, K. B., et al. 2011,             Stevenson, K. B., et al. 2010, Nature, 464, 1161
+  Nature, 469, 64                                                           Swain, M. R., Vasisht, G., Tinetti, G., et al. 2009a, ApJ, 690,
+Machalek, P., McCullough, P. R., Burrows, A., et al. 2009, ApJ,               L114
+  701, 514                                                                  Swain, M. R., Tinetti, G., Vasisht, G., et al. 2009b, ApJ, 704,
+Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A.              1616
+  H., Teller, E., 1953, The journal of chemical physics, 21, 1087           Swain, M., Deroo, P., Tinetti, G., et al. 2012, arXiv:1205.4736
+Moses, J. I., Visscher, C., Fortney, J. J., et al. 2011, ApJ, 737, 15       Swain, M. R. 2012, American Astronomical Society Meeting
+Nixon, C. A., Achterberg, R. K., Conrath, B. J., et al. 2007,                 Abstracts #220, 220, #505.05
+  Icarus, 188, 47                                                           ter Braak, C. J. 2006, Statistics and Computing, 16, 239-249
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJ, 743,             ter Braak, C. J., & Vrugt, J. A. 2008, Statistics and Computing,
+  L16                                                                         18, 435-446
+Press, W.H., Teukolksy, S., Vetterling, W.T., Fannery, B. 1995,             Tinetti, G., Vidal-Madjar, A., Liang, M.-C., et al. 2007, Nature,
+  Numerical Recipies: The art of scientific computing, sec. ed.,              448, 169
+  Camb. Univ. Press                                                         Tinetti, G., Griffith, C. A., Swain, M. R., et al. 2010, Faraday
+Robinson, T. D., & Catling, D. C. 2012, ApJ, 757, 104                         Discussions, 147, 369
+Rodgers, C. D. 1976, Reviews of Geophysics and Space Physics,               Tinetti, G., Deroo, P., Swain, M. R., et al. 2010, ApJ, 712, L139
+  14, 609                                                                   Twomey, S., Herman, B., & Rabinoff, R. 1977, JAS, 34, 1085
+                                                                            Wenger, C., & Champion, J. P. 1998,
+                                                                              J. Quant. Spec. Radiat. Transf., 59, 471
+
+
+
+                                                             TABLE 1
+ Parameters used to generate the fictitious model atmosphere and spectrum. Rp is the planet radius in units of Jupiter
+radii, Rstar is the stellar radius in units of solar radii, Tstar is the stellar effective temperature, a is the semimajor axis,
+ Tint is the internal heat flux temperature of the planet, g is the planetary surface gravity. γv1 , γv2 , κIR , α, and β are
+         the parameters that control the shape of the radiative equilibrium temperature profile. The fi ’s are the
+                   constant-with-altitude volume mixing ratios for each species in parts-per-million (ppm).
+                                                            Parameter          Value
+                                                              Rp (RJ )         1.138
+                                                          Rstar (Rsun )        0.756
+                                                             Tstar (K)          5040
+                                                              a(AU )           0.031
+                                                             Tint (K)           100
+                                                         log(g)(cms−2 )        3.341
+                                                                γv1         1.58 × 10−1
+                                                                γv2         1.58 × 10−1
+                                                          κIR (cm2 g −1 )    3 × 10−2
+                                                                 α               0.5
+                                                                 β               1.0
+                                                            fH2 (ppm)        8.5 × 105
+                                                            fHe (ppm)        1.5 × 105
+                                                          fH2O (ppm)             370
+                                                          fCH4 (ppm)              1
+                                                           fCO (ppm)            31.6
+                                                           fCO2 (ppm)            0.2
+
+
+
+
+                                                         TABLE 2
+Gaussian prior parameter values and widths. The true state is the same as in Table 1 but in logarithmic units for some of
+the parameters. The mixing ratios of each gas, fk , are in ppm. The infrared opacity, κIR , has units of cm2 g −1 . γv1 , γv2 , α,
+                  and β are all unit-less. Note that we retrieve the log of all values except α and β.
+                                                                                  p
+                               Parameter True Prior State (xa,i ) Prior Width ( (Sa,ii ))
+                                 log(γv1 )   -0.8         -0.9                 1
+                                 log(γv2 )   -0.8         -0.7                 1
+                                log(κIR )   -1.52         -2.0                0.5
+                                    α         0.5         0.5                0.05
+                                    β          1           1                 0.25
+                               log(fH2O ) 2.568            2                   6
+                               log(fCH4 )     0.0          1                   6
+                                log(fCO )   2.663          2                   6
+                               log(fCO2 ) -0.70            1                   6
+                                       Secondary Eclipse Atmospheric Retrieval                                           15
+
+                                                        TABLE 3
+    Numerical summary of the retrieval results for several parameters as derived from each retrieval technique and
+    observational scenario. For each parameter and each observational scenario we show the true value, the 1σ (68%
+    confidence interval) marginalized prior uncertainties, and the 1σ marginalized uncertainties derived from optimal
+estimation (OE), bootstrap Monte Carlo (BMC), and differential evolution Markov chain Monte Carlo (DEMC) as well
+  as the averaging kernal element for that paramter (A) . The gas abundances, fi , are given in terms of volume mixing
+ratio. We also show a representative temperature (100 mbars temperature) and the C-to-O ratio. This table is layed out
+    so that for a given parameter easy comparisons in either the observational scenario (left-right) or the retrieval
+                                          techniques (top-bottom) can be made.
+
+         Paramter                        Broadband                 Multi-Instrument              Future Telescope
+         fH2O         True:            3.70 × 10−04                  3.70 × 10−04                  3.70 × 10−04
+                      Prior:   4.94 × 10−10 − 3.92 × 10−03   4.94 × 10−10 − 3.92 × 10−03   4.94 × 10−10 − 3.92 × 10−03
+                      OE:      1.25 × 10−06 − 7.82 × 10−03   3.68 × 10−06 − 7.03 × 10−04   2.31 × 10−04 − 4.56 × 10−04
+                      BMC:     5.74 × 10−05 − 2.68 × 10−04   1.18 × 10−05 − 2.45 × 10−04   2.44 × 10−04 − 4.03 × 10−04
+                      DEMC:    1.88 × 10−07 − 1.24 × 10−03   7.02 × 10−06 − 1.38 × 10−03   2.83 × 10−04 − 4.97 × 10−04
+                      A:                   0.872                         0.983                         0.999
+         fCH4         True:            1.00 × 10−06                  1.00 × 10−06                  1.00 × 10−06
+                      Prior:   2.63 × 10−10 − 2.55 × 10−03   2.63 × 10−10 − 2.55 × 10−03   2.63 × 10−10 − 2.55 × 10−03
+                      OE:      8.89 × 10−11 − 5.73 × 10−04   4.54 × 10−09 − 3.92 × 10−05   7.50 × 10−07 − 1.54 × 10−06
+                      BMC:     6.40 × 10−08 − 1.64 × 10−06   9.07 × 10−08 − 3.89 × 10−06   7.62 × 10−07 − 1.46 × 10−06
+                      DEMC:    1.87 × 10−11 − 1.98 × 10−07   4.45 × 10−11 − 1.94 × 10−06   7.31 × 10−07 − 1.52 × 10−06
+                      A:                   0.259                         0.979                         0.999
+         fCO          True:            3.16 × 10−05                  3.16 × 10−05                  3.16 × 10−05
+                      Prior:   4.94 × 10−10 − 3.92 × 10−03   4.94 × 10−10 − 3.92 × 10−03   4.94 × 10−10 − 3.92 × 10−03
+                      OE:      4.97 × 10−10 − 2.43 × 10−03   7.40 × 10−10 − 4.13 × 10−03   5.87 × 10−06 − 3.13 × 10−05
+                      BMC:     2.05 × 10−06 − 6.10 × 10−05   3.00 × 10−07 − 1.81 × 10−05   4.37 × 10−06 − 2.76 × 10−05
+                      DEMC:    2.08 × 10−10 − 5.35 × 10−04   8.93 × 10−11 − 7.06 × 10−05   3.69 × 10−06 − 2.67 × 10−05
+                      A:                   0.316                         0.176                         0.996
+         fCO2         True:            2.00 × 10−07                  2.00 × 10−07                  2.00 × 10−07
+                      Prior:   2.63 × 10−10 − 2.55 × 10−03   2.63 × 10−10 − 2.55 × 10−03   2.63 × 10−10 − 2.55 × 10−03
+                      OE:      7.73 × 10−11 − 1.78 × 10−04   5.07 × 10−09 − 4.25 × 10−03   1.94 × 10−07 − 4.82 × 10−07
+                      BMC:     9.44 × 10−09 − 3.61 × 10−07   1.64 × 10−09 − 1.10 × 10−07   2.03 × 10−07 − 4.29 × 10−07
+                      DEMC:    2.21 × 10−11 − 9.01 × 10−07   2.33 × 10−11 − 7.36 × 10−07   2.29 × 10−07 − 5.02 × 10−07
+                      A:                   0.508                         0.689                         0.999
+         T100mb [K]   True:                 1313                          1313                          1313
+                      Prior:             876 − 1503                    876 − 1503                    876 − 1503
+                      OE:                932 − 1358                   1075 − 1274                   1267 − 1340
+                      BMC:              1150 − 1249                   1117 − 1284                   1278 − 1327
+                      DEMC:             1048 − 1355                   1135 − 1373                   1294 − 1348
+         C/O          True:             8.00 × 10−2                   8.00 × 10−2                   8.00 × 10−2
+                      Prior:        3.82 × 10−02 − 8.00           3.82 × 10−02 − 8.00           3.82 × 10−02 − 8.00
+                      OE:           2.07 × 10−03 − 1.00          6.26 × 10−03 − 0.938       2.25 × 10−2 − 8.93 × 10−2
+                      BMC:          1.60 × 10−02 − 0.32          1.29 × 10−02 − 0.427      1.81 × 10−02 − 8.09 × 10−2
+                      DEMC:        3.75 × 10−04 − 0.970          1.94 × 10−04 − 0.720      1.33 × 10−02 − 7.00 × 10−2
+16                                                             Line et al.
+
+             3
+                                                             CH4                                                   CO2
+
+
+             2
+
+
+
+
+             1
+
+
+                                          NEMESIS Forward Model
+                                          CHIMERA Forward Model
+
+             3
+                                                             CO                                                    H2O
+
+
+             2
+
+
+
+
+             1
+
+
+
+
+  Fig. 1.— Comparison of the thermal emission spectrum from our forward model (black) with the NEMESIS forward model (red). The
+temperature-pressure profile is shown in the inset. For this comparison we assume uniform mixing ratios of 10−4 for CH4 , CO2 , CO, and
+H2 O. H2 is set to 0.85 and He is set to 0.15. This planet is assumed to be hydrogen dominated (mean molecular weight of 2.3 amu) with
+a radius of 1RJ , a gravity of 22 ms−2 orbiting a 5700 K pure blackbody star with a radius of 1Rsun .
+                                                Secondary Eclipse Atmospheric Retrieval                                                  17
+
+                             Temperature Pro le                          Thermal Emission Weighting Functions
+
+
+
+
+                                Planet Spectrum                                          Gas Jacobians
+                                                                             H2O
+
+
+                                                                1250 K
+
+                                                                             CH4
+                                       1665 K
+
+
+
+
+                                                                             CO
+                                                       1048 K
+
+
+
+                                                                             CO2
+
+
+
+
+  Fig. 2.— Synthetic planet atmosphere and spectrum. Top-Left: Model temperature-pressure profile. The solid curve is the temperature
+profile and the dashed curve is the averaged thermal emission contribution function, or where the emission in the atmosphere is coming from.
+The temperature profile is constructed using equations 13-16 and the parameters in Table 1. Top-Right: Thermal emission contribution
+function. This plot shows where the emission is coming from as a function of wavelength, smoothed to a resolution of 0.05 microns. Red
+corresponds to the peak of the thermal emission weighting functions, where the optical depth is unity, and blue represents zero emission.
+Most emission emanates between a few bars and 0.01 bars with deeper layers probed by shorter wavelengths. Bottom-Left: Resulting
+spectrum smoothed to a resolution of 0.05 microns. Blackbodies for the hottest, coolest, and average temperatures are shown. The dotted
+curves at the bottom are the filter profiles for typical photometric observations. Bottom-Right: Gas Jacobian generate from equation
+9. This plot shows the sensitivity of the flux contrast as a function of wavelength to the various absorbers (the units are arbitrary but
+consistent).
+18                                                              Line et al.
+
+                            Broadband                                                   Multi-Instrument
+
+
+
+
+                                                        Future Telescope
+
+
+
+
+ Fig. 3.— The spectrum of the synthetic hot jupiter observed in three different scenarios. These “observations” are created by convolving
+the high resolution spectrum in Figure 1 with the appropriate instrumental profiles. Random noise is then added to each data point.
+Top-Left: Synthetic observations as viewed through the Spitzer broadband 3.6, 4.5, 5.7, and 8 µm channels. Top-Right: Multi instrument
+observations that include WFC3 (1.15-1.63 µm), ground based H and Ks , and Spitzer Broadband (3.6, 4.5, 5.7, and 8 µm). Bottom:
+Hypothetical future spaceborne observations. The dotted curves on the bottom of each plot are the photometric transmission functions.
+                                          Secondary Eclipse Atmospheric Retrieval                                                   19
+
+
+
+
+                                                                               Gas Priors
+                                                                                       H2O & CO
+                                                                                       CO2 & CH4
+
+
+
+
+  Fig. 4.— Temperature and gas priors (inset). Dark red represents the 1σ spread in the allowed temperature profiles as a result of the
+prior parameter distributions in Table 2. Light red is the 2σ spread allowed in the temperature profiles. The blue curve is the median
+temperature profile and the black curve is the temperature profile constructed from xa in Table 2 . The gas priors are broad Gaussians.
+H2 O and CO have the same prior mean, CH4 and CO2 have the same prior mean. Note that the prior is gaussian in log of the mixing
+ratios. The y-axis on the inset is normalized probability.
+20                                                                Line et al.
+
+                         Broadband                             Multi-Instrument                             Future Telescope
+              Data
+              Best Fit
+              Median
+              1-sigma
+              2-sigma
+ OE
+BMC
+DEMC
+
+
+
+
+  Fig. 5.— Fits to the three different sets of data (columns) from each of the three different retrieval techniques (rows). The first scenario
+consists of the four IRAC photometry channels. The second scenario consists of the four IRAC photometry channels, ground based H and
+Ks band photometry, and HST WFC3 spectroscopy. The third scenario is representative of a FINESSE-like future, spaceborne telescope.
+The best fits from each scenario and technique are shown in light blue. The light-blue circles with the black borders are the best fits binned
+to the data. The chi-squared per datapoint from the optimal estimation best fit broadband scenario, multi-instrument scenario, and future
+telescope scenario are respectively, 0.197, 0.686, and 0.955. The bootstrap Monte Carlo and the differential evolution Markov chain Monte
+Carlo approaches generate many thousands of spectra. The median of these spectra is shown in blue and the 1- and 2σ spread in the
+spectra are shown in dark and light-red, respectively. The best fit from the thousands of spectra are shown in light blue. The best fit
+reduce-chi-squares from BMC and DEMC are of similar values to those from OE. The dotted curves at the bottom of each panel are the
+broadband filter transmission functions. The insets are a zoom in of a spectral region between 1and 2 µm to better show the spread in the
+spectra. Note that there is virtually no spread in the spectra for the future telescope case.
+                                            Secondary Eclipse Atmospheric Retrieval                                                       21
+
+                        Broadband                            Multi-Instrument                          Future Telescope
+                      Prior
+                      OE
+                      DEMC
+    P(H2O)
+
+
+                      BMC
+                      True
+    P(CH4)
+    P(CO)
+    P(CO2)
+
+
+
+
+  Fig. 6.— Marginalized posterior probability distributions for each of the retrieved gases (rows) and observational scenario (columns).
+In each panel the probability distribution for each retrieval technique are shown in different colors. The Gaussian probability distributions
+from optimal estimation are in red, differential evolution Markov chain Monte Carlo in blue, and bootstrap Monte Carlo in green. The
+priors for each gas are the dot dashed red curve. The true answer is the vertical black line.
+22                                                               Line et al.
+
+
+                            Broadband                                                          Multi-Instrument
+
+
+
+
+                                                           Future Telescope
+
+
+
+
+  Fig. 7.— Gas correlations for each of the observing scenarios. The red curves in each are the analytic confidence intervals from the
+optimal estimation posterior covariance matrix (Ŝ). The inner ellipses are the 1σ (68%) and the outer ellipses are the 2σ (95%) confidence
+interval. The 1- and 2σ confidence intervals derived from the differential evolution Markov chain Monte Carlo are shown in dark and light
+blue, respectively. Note that the scales for the confidence intervals derived from the broadband observations (top) and the multi-instrument
+observations (middle) are the same. The scale on the future telescope (bottom) confidence intervals is much smaller.
+                                           Secondary Eclipse Atmospheric Retrieval                                                     23
+
+                          Broadband                         Multi-Instrument                       Future Telescope
+                                          Prior
+                                          OE
+                                          DEMC
+       P(κIR)
+
+
+                                          BMC
+                                          True
+       P(γ1)
+       P(γ2)
+        P(α)
+       P(β)
+
+
+
+
+  Fig. 8.— Marginalized posterior probability distributions for each of the retrieved temperature parameters (rows) and observational
+scenario (columns). In each panel the probability distribution for each retrieval technique are shown in different colors. The Gaussian
+probability distributions from optimal estimation are in red, differential evolution Markov chain Monte Carlo in blue, and bootstrap Monte
+Carlo in green. The priors for each gas are the dot dashed red curve. The true answer is the vertical black line.
+24                                                              Line et al.
+
+                        Broadband                         Multi-Instrument                       Future Telescope
+                                        Best Fit
+                                        True
+                                        Prior
+                                        Median
+                                        1-sigma
+ OE
+
+
+
+
+                                        2-sigma
+ BMC
+ DEMC
+
+
+
+
+  Fig. 9.— Temperature profile posteriors for each observational scenario (columns) and each retrieval technique (rows). The solid black
+curve in each panel is the true temperature profile constructed with equations 13-16 and the parameters in Table 1. The dashed black
+curve is constructed from the temperature parameters, xa , just as in Figure 4 The blue curve is the median temperature profile. The light
+blue curve in each panel is the best fit temperature profile for the corresponding scenario and technique. The dark and light red regions
+are the 1- and 2σ (68% and 95%) uncertainties, respectively.
+                                                                                              Secondary Eclipse Atmospheric Retrieval                                  25
+
+                                                        Broadband                                                                                   Multi-Instrument
+
+             Normalized Posterior Probability
+
+
+
+
+                                                                                                                 Normalized Posterior Probability
+                                                Prior
+                                                OE
+                                                DEMC
+                                                BMC
+                                                True
+
+
+
+
+                                                           C/O                                                                                            C/O
+
+                                                                                                          Future Telescope
+                                                           Normalized Posterior Probability
+
+
+
+
+                                                                                                                 C/O
+
+
+  Fig. 10.— C to O ratio posteriors. The dot-dashed red curve is the prior, the solid red curve is from OE, blue is from DEMC, and green
+is from BMC. The vertical dashed line is the true C/O. The top left panel are the C/O’s derived from the broadband observational scenario,
+top right are the C/O’s derived from the multi-instrument scenario, and the bottom are the C/O’s derived from the future spaceborne
+telescope scenario. Though it appears that the BMC characterizes the C/O errors well, it is for the wrong reasons. See §3.3.3
+26                                                               Line et al.
+
+                          Broadband                            Multi-Instrument                              Future Telescope
+               Data
+               Best Fit
+OE
+
+
+
+
+               Data
+               Median
+               1-sigma
+               2-sigma
+               Best Fit
+BMC
+
+
+
+
+  Fig. 11.— Fits to the three different sets of data (columns) from two of the retrieval techniques (rows) using the Level-by-Level
+temperature approach. The best fits are shown in light blue. The optimal estimation best fit in each observational scenario is the global
+best fit. The light-blue circles with a black border are the best fit spectra binned to the data. The chi-squared per data point values for
+the broadband, multi-instrument, and future telescope scenarios are respectively, 0.155, 0.665 , and 0.948. The bootstrap Monte Carlo
+approach generates many thousands of spectra. The median of these spectra is shown in blue and the 1- and 2σ spread in the spectra are
+shown in dark and light-red, respectively. The dotted curves at the bottom of each panel are the broadband filter transmission functions.
+                                           Secondary Eclipse Atmospheric Retrieval                                                                               27
+
+                      Broadband                           Multi-Instrument                       Future Telescope
+                    Prior
+                    OE
+                    BMC
+    H2 O
+
+
+
+                    True
+
+
+
+
+                                                                                                                              Normalized Posterior Probability
+    CH4
+    CO
+    CO2
+
+
+
+
+  Fig. 12.— Marginalized posterior probability distributions for each of the retrieved gases (rows) and observational scenario (columns)
+using the Level-by-Level temperature profile approach. In each panel the posteriors for optimal estimation (red) and bootstrap Monte
+Carlo (green) are shown. The Gaussian priors for each gas are shown with the dot dashed red curve. The true answer is the vertical black
+line.
+28                                                              Line et al.
+
+                    Broadband                          Multi-Instrument                       Future Telescope
+OE
+
+
+
+
+                                      True
+                                      Median
+                                      1-sigma
+                                      2-sigma
+                                      Avg. Ker
+BMC
+
+
+
+
+                                      Prior TP
+
+
+
+
+ Fig. 13.— Temperature profile posteriors using the Level-by-Level temperature profile approach for each observational scenario (columns)
+and two of the retrieval technique (rows). The solid black curve in each panel is the true temperature profile constructed with equations
+13-16 and the parameters in Table 1. The blue curve is the median temperature profile. The dashed black curve is the priortemperature
+profile constructed from xa , as in Figure 4. The prior widths for each level (not shown) are ±400 K. The dark and light red regions are
+the 1- and 2σ (68% and 95%) uncertainties, respectively. The green curve is the averaging kernel profile for temperature. The atmospheric
+regions over which this is a maximum is where we can retrieve temperature information with less dependence on the prior (see text).
+                                                 Secondary Eclipse Atmospheric Retrieval                                                   29
+
+                      Broadband                              Multi-Instrument                             Future Telescope
+                                     True
+
+                                     Priors
+
+                                     Retrieved
+                                     1-sigma
+
+
+
+
+               Data
+
+               Retrieved
+
+
+
+
+  Fig. 14.— The effect of three different Level-by-Level temperature profile priors on the retrieved temperatures (top) and spectra (bottom).
+The different temperature profile priors are shown as the colored dashed curves. The prior widths (not shown) at each level are ±400 K,
+similar to those in Figure 13. The resultant retrieved profiles are shown as the solid colored curves. The thick black curve is the true
+temperature profile. The solid grey region is the 1σ confidence interval from the retrievals in Figure 13. Note how the retrieved profiles all
+converge within the 1σ confidence interval regardless of the temperature prior. The best agreement is in the middle atmosphere where the
+thermal emission weighting functions are a maximum, and hence the averaging kernel profiles from Figure 13 are also a maximum. The
+spectra in the second row illustrate the effects of the different retrieved temperature profiles of corresponding color. There is virtually no
+difference in the resultant spectra for high quality data. The dotted curves at the bottom are the broadband filter functions.
+

@@ -1,0 +1,1058 @@
+                                                 Draft version January 9, 2023
+                                                 Typeset using LATEX twocolumn style in AASTeX631
+
+
+
+
+                                                      Early Insights for Atmospheric Retrievals of Exoplanets using JWST Transit Spectroscopy
+                                                                     Savvas Constantinou,1 Nikku Madhusudhan,1 and Siddharth Gandhi2, 3, 4
+                                                                  1 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, UK
+                                                                    2 Leiden Observatory, Leiden University, Postbus 9513 2300 RA, Leiden, The Netherlands
+                                                                            3 Department of Physics, University of Warwick, Coventry CV4 7AL, UK
+                                                            4 Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+arXiv:2301.02564v1 [astro-ph.EP] 6 Jan 2023
+
+
+
+
+                                                                              (Accepted 24 December 2022, The Astrophysical Journal Letters)
+
+                                                                                                           Abstract
+                                                          We have entered the era of the James Webb Space Telescope (JWST). We use the first JWST
+                                                        transmission spectrum of the hot Saturn-mass exoplanet, WASP-39 b, obtained with the NIRSpec
+                                                        instrument in the 3-5 µm range to investigate (a) what atmospheric constraints are possible with
+                                                        JWST-quality data in this spectral range, (b) requirements for atmospheric models used in retrievals,
+                                                        (c) effect of differences between data reduction pipelines on retrieved atmospheric properties, and (d)
+                                                        complementarity between JWST data in the 3-5 µm range and HST observations at shorter wave-
+                                                        lengths. JWST spectra in the 3-5 µm range provide a promising avenue for chemical detections while
+                                                        encompassing a window in cloud opacity for several prominent aerosols. We confirm recent inferences
+                                                        of CO2 , SO2 , H2 O, and CO in WASP-39 b, report tentative evidence for H2 S, and retrieve elemental
+                                                        abundances consistent with Saturn’s metallicity. We retrieve molecular abundances with ∼0.3-0.6 dex
+                                                        precision with this relatively limited spectral range. When considering the 3-5 µm data alone, reported
+                                                        differences in spectra with different reduction pipelines can affect abundance estimates by up to ∼1 dex
+                                                        and the detectability of less prominent species. Complementing with data at shorter wavelengths, e.g.
+                                                        with other JWST instruments or HST WFC3 (∼0.8-1.7 µm), can significantly improve the accuracy
+                                                        and precision of the abundance estimates. The high data quality enables constraints on aerosol prop-
+                                                        erties, including their composition, modal size and extent, motivating their consideration in retrievals.
+                                                        Our results highlight the promise of JWST exoplanet spectroscopy, while underscoring the importance
+                                                        of robust data reduction and atmospheric retrieval approaches in the JWST era.
+
+
+                                                        Keywords: James Webb Space Telescope (2291) — Exoplanet Atmospheres (487) — Radiative Transfer
+                                                                  (1335) — Transmission Spectroscopy (2133) — Infrared Spectroscopy (2285)
+
+                                                                 1. INTRODUCTION                                   our understanding of chemical and physical processes in
+                                                 The first observations with the James Webb Space                  exoplanets is already underway.
+                                               Telescope (JWST) are now available, heralding the                     Exoplanet transmission spectroscopy with the Hubble
+                                               dawn of a new era in our understanding of exoplan-                  Space Telescope (HST), along with ground-based ob-
+                                               etary atmospheres. With a virtually complete cover-                 servations with facilities like the Very Large Telescope
+                                               age of the near-mid infrared, transmission spectroscopy             (VLT), have over the last 20 years been a key driver of
+                                               with JWST enables simultaneous constraints on multi-                the field’s remarkable growth (Seager & Sasselov 2000;
+                                               ple chemical species and other physical properties in ex-           Charbonneau et al. 2002; Vidal-Madjar et al. 2003; Dem-
+                                               oplanetary atmospheres (Beichman et al. 2014; Steven-               ing et al. 2013; Ehrenreich et al. 2015; Sing et al. 2016;
+                                               son et al. 2016; Batalha & Line 2017; Kalirai 2018; Bean            Nikolov et al. 2016; Kreidberg 2018). Paired with the-
+                                               et al. 2018; Sarkar et al. 2020). The generational leap in          oretical developments in atmospheric modelling and re-
+                                                                                                                   trievals, HST transmission spectra in the optical and
+                                                                                                                   near-infrared (NIR) have led to important constraints
+                                              Corresponding author: S. Constantinou, N. Madhusudhan
+                                                                                                                   on the abundances of chemical species including H2 O,
+                                              sc938@cam.ac.uk, nmadhu@ast.cam.ac.uk
+2
+
+Na and K, as well as the properties of clouds and hazes       Min 2021). As a result, WASP-39 b is the target of
+in several exoplanetary atmospheres (Madhusudhan &            choice for the JWST Early Release Science (ERS) pro-
+Seager 2009; Madhusudhan et al. 2014; Kreidberg et al.        gram, which has already led to novel inferences of CO2
+2014; Wakeford et al. 2018; Barstow et al. 2017; Pinhas       and SO2 in its atmosphere (The JWST Transiting Ex-
+et al. 2019; Welbanks et al. 2019; Madhusudhan 2018).         oplanet Community Early Release Science Team et al.
+Most of these atmospheric detections were made for ir-        2022; Alderson et al. 2022; Rustamkulov et al. 2022).
+radiated gas giants, whose relative rarity (Howard et al.       We consider the JWST observations of WASP-39 b
+2010; Mayor et al. 2011; Wang et al. 2015; Fulton et al.      over the 3-5 µm range, obtained with the NIRSpec
+2021) is offset by their comparative observability. This      PRISM spectrograph(The JWST Transiting Exoplanet
+is largely due to their extended, hydrogen-dominated          Community Early Release Science Team et al. 2022).
+atmospheres giving rise to large spectral signatures and      Beyond its high data quality, this spectral range is rep-
+hence high signal-to-noise observations.                      resentative of the majority of observations JWST is set
+   Our goal in this work is to obtain a first glimpse into    to make over Cycle 1. Specifically, most Cycle 1 observa-
+atmospheric properties of exoplanets that can be re-          tions are set to be made with the NIRSpec spectrograph
+trieved with JWST-quality transmission spectra. While         using the G395 grating over a similar ∼3-5 µm range.
+observations with HST have been limited to wavelengths        As such, our work is also a feasibility study, with the
+below 1.7 µm, JWST promises a substantial increase            present observations of WASP-39 b constituting a near-
+in both sensitivity and spectral range. In particular,        best case scenario.
+the ∼3-5 µm range accessible with the NIRSpec instru-           We also consider how minor variations in the JWST
+ment (Ferruit et al. 2012) opens uncharted territory in       observations, particularly those arising from differences
+chemical discovery space, as evidenced by recent infer-       between reduction pipelines, can affect the retrieved at-
+ences of CO2 and SO2 in the atmosphere of an exoplanet        mospheric constraints. We do this by retrieving on two
+(The JWST Transiting Exoplanet Community Early Re-            different reduction of the same observations, obtained
+lease Science Team et al. 2022; Rustamkulov et al. 2022;      with the Tiberius and Eureka pipelines, which have been
+Alderson et al. 2022). Here we assess atmospheric con-        reported to give slightly different results, particularly
+straints that are possible with JWST transmission spec-       over the 3.6 µm Spitzer band (The JWST Transiting Ex-
+tra in the ∼3-5µm range and modeling requirements for         oplanet Community Early Release Science Team et al.
+retrieval frameworks in the JWST-era. We further in-          2022).
+vestigate the sensitivity of retrievals to differences in       Besides analysing the JWST data alone, we also
+spectra obtained using different data reduction pipelines     consider their complementarity with prior observa-
+as well as complementarity with NIR spectra with the          tions. For this work, we consider pairing the 3-5 µm
+HST/WFC3 instrument (0.8-1.7 µm).                             JWST observations with those obtained previously with
+   We focus on WASP-39 b, which is one of the first exo-      HST/WFC3 (0.8-1.7 µm), examining how this affects
+planets whose transmission spectrum has been observed         the precision and accuracy of atmospheric constraints.
+with JWST. The planet has a mass of 0.28 ± 0.03 MJ ,          This pairing is particularly important, as several of the
+a radius of 1.28 ± 0.04 RJ and a zero-albedo equilib-         Cycle 1 targets have or are set to be also observed with
+rium temperature of 1170 K (Faedi et al. 2011; Mancini        HST/WFC3. In doing so, we seek to assess the com-
+et al. 2018). It orbits a G8-type host star with an in-       plementarity between JWST 3-5 µm observations and
+termediate brightness of J = 10.7 and V = 12.1 (Faedi         HST.
+et al. 2011). WASP-39 b is therefore an example of              In what follows, we discuss the observations in section
+the immense diversity in the known exoplanet popula-          2 and our retrieval methodology in section 3. The results
+tion. While its closest solar system analogue by mass         of our investigation are presented in section 4, followed
+is Saturn (M = 0.3 MJ ), it is significantly larger, with     by our summary and discussion in section 5.
+a radius greater than Jupiter’s and significantly more
+strongly irradiated than any solar system gas giant. The          2. PRIOR AND CURRENT OBSERVATIONS
+notably low gravity of WASP-39 b makes its atmosphere
+                                                                The atmosphere of WASP-39 b has been extensively
+highly conducive to transmission spectroscopy observa-
+                                                              probed in transmission spectroscopy from both ground
+tions and has already led to detections of H2 O, Na and
+                                                              and space. The first space-based observations were
+K with prior HST and ground-based facilities (Fischer
+                                                              carried out in 2013, using the HST/STIS G430L and
+et al. 2016; Nikolov et al. 2016; Sing et al. 2016; Tsiaras
+                                                              G750L gratings (GO 12473, PI: D Sing) (Fischer et al.
+et al. 2018; Wakeford et al. 2018; Pinhas et al. 2019;
+                                                              2016; Sing et al. 2016), covering the 0.29-1.0 µm wave-
+Kirk et al. 2019; Welbanks et al. 2019; Kawashima &
+                                                              length range. Paired with photometric observations
+                                                                                                                                                      3
+
+                    2.30         WASP-39 b
+                                                                                                                CO2
+                                                                                                                                      8
+                                                                                                                                H2O
+Transit Depth (%)
+
+
+                    2.25           Best Fit Model   Without Aerosols                                                   CO
+                                                                                                                                      6
+
+
+
+
+                                                                                                                                           Scale Heights
+                    2.20                H2O                                                          SO2
+                                                                                          6°8 Hsc
+                                                                                                                                      4
+                    2.15         H2O
+                                                                                         H2S
+                           H2O                            2°3 Hsc
+                    2.10                                                                                                              2
+
+                    2.05                                                                                                              0
+
+                    2.00                                                                                                              °2
+                                 HST/WFC3                                                      JWST/NIRSpec PRISM
+
+                             1                        2                      3                      4                       5
+                                                                       Wavelength (µm)
+Figure 1. A transmission spectrum of WASP-39 b. The circles with error bars show the JWST NIRSpec PRISM spectrum
+in the 3-5 µm range reduced with the Tiberius pipeline (The JWST Transiting Exoplanet Community Early Release Science
+Team et al. 2022) along with prior HST/WFC3 observations in the 0.8-1.7 µm range (Wakeford et al. 2018). The solid curve in
+brown shows our retrieved best fit spectrum, and the same spectrum but without opacity contributions from aerosols is shown
+in blue for reference (see section 4.2.1). The heights of the prominent spectral features in the JWST and HST bands in terms of
+a characteristic atmospheric scale height are denoted by arrows; a nominal slant photospheric temperature of 800 K is assumed
+motivated by the retrieved constraints. The contributions of individual molecules are shown in figure 6 in the Appendix.
+
+with Spitzer (90092, PI: J.-M. Désert), these observa-                          ity, at −3.86+1.31                 +1.25
+                                                                                                 −1.36 and −4.22−1.12 . Kirk et al. (2019)
+tions were used to infer a cloud-free atmosphere, with                           presented a combined transmission spectrum consisting
+prominent spectral features arising from Na and K. This                          of the HST/WFC3 observations presented by Wakeford
+is in agreement with conclusions drawn from ground-                              et al. (2018) and Spitzer photometry in the NIR, while
+based VLT observations by Nikolov et al. (2016), span-                           combining HST/STIS and VLT observations with new
+ning the 0.4-0.8 µm range using the Focal Reducer/Low                            observations using the William Herschel Telescope in the
+Dispersion Spectrograph 2 (FORS2) (096.C-0765, PI: N.                            optical. Using a retrieval framework assuming equilib-
+Nikolov).                                                                        rium chemistry, they obtain an atmospheric metallicity
+  Further spectroscopic observations were carried out                            constraint of 282+65
+                                                                                                    −58 × solar, at its median corresponding
+in the NIR using the the HST Wide Field Camera 3                                 to H2 O, Na and K log-mixing ratios of -0.9, -3.3 and -4.5,
+(WFC3) G102 and G141 grisms (GO 14169, PI: H.                                    respectively. Using this same combined dataset, Wel-
+Wakeford; GO 14260, PI: D. Deming), which together                               banks et al. (2019) find that composition constraints are
+cover a wavelength range of 0.8-1.7 µm. These ob-                                dependent on the choice of prior, obtaining log-mixing
+servations revealed prominent H2 O absorption features.                          ratio estimates of −0.65+0.14            +1.14         +2.30
+                                                                                                            −1.83 , −3.62−2.69 and −5.62−2.05
+Combining the new HST/WFC3 observations with prior                               for H2 O, Na and K with their canonical retrieval, and
+ones with VLT, HST/STIS and Spitzer, Wakeford et al.                             −2.43+0.27           +0.50              +0.71
+                                                                                        −0.24 , −6.17−0.51 and −7.24−1.06 for a more con-
+(2018) report an enriched atmospheric metallicity con-                           strained prior. More recently, Kawashima & Min (2021)
+straint of 151+48
+              −46 × solar using a retrieval framework as-                        analysing the combined HST/STIS, WFC3 and Spitzer
+suming chemical equilibrium. The median value cor-                               observations presented by Sing et al. (2016), Fischer
+responds to log-mixing ratios of ∼ −1.3, ∼ −3.6 and                              et al. (2016) and Wakeford et al. (2018), constrain an at-
+∼ −4.8 for H2 O, Na and K, respectively. By contrast,                            mospheric metallicity consistent with solar to within 1-
+Tsiaras et al. (2018), using an alternative reduction of                         σ when considering disequilibrium chemistry. They also
+the same HST/WFC3 G141 observations, find a signifi-                             report a moderately super-solar metallicity constraint,
+cantly lower H2 O log-mixing ratio of −5.94 ± 0.61.                              corresponding to an H2 O log-mixing ratio of ∼-2.6.
+  This disparity in the inferred atmospheric composi-                               The JWST observations of WASP-39 b used in the
+tion of WASP-39 b persisted through subsequent anal-                             present study have been obtained with the Near Infrared
+yses. Retrievals carried out by Pinhas et al. (2019) us-                         Spectrograph (NIRSpec) PRISM (Ferruit et al. 2012;
+ing the WFC3 G141 observations reduced by Tsiaras                                Birkmann et al. 2014) over a single transit in July 2022
+et al. (2018) along with HST/STIS and Spitzer data                               as part of the JWST Early Release Science (ERS) (The
+found an H2 O log-mixing ratio corresponding to a sub-                           JWST Transiting Exoplanet Community Early Release
+                             +0.72
+solar metallicity, at −4.07−0.78   , but Na and K log-                           Science Team et al. 2022). Spanning a subset of the full
+mixing ratios corresponding to a super-solar metallic-                           NIRSpec PRISM ∼0.6-5 µm range, the new data shows
+4
+
+absorption peaks that are significantly larger in size than   sections are computed following Mie theory (Bohren
+those observed previously in the HST/WFC3 bandpass,           et al. 1983). We assume a modified gamma distribu-
+corresponding to 6-8 vs 2-3 atmospheric scale heights.        tion for the aerosol particle sizes Deirmendjian (1969),
+Several reductions of the same observations were pre-         with the modal particle size, rc , of the distribution, be-
+sented, which are reported to be largely comparable but       ing a free parameter in the model. We additionally con-
+with small deviations, especially in the 3-4 µm range.        sider the vertical extent of the aerosol layer, described
+For the sake of robustness, we consider two reductions,       by the relative scale height of the aerosols, hc = H    H ,
+                                                                                                                       c
+
+
+based on their level of agreement over the Spitzer 3.6 µm     where Hc is the aerosol scale height and H is the atmo-
+bandpass, in order to assess the effect different reduc-      spheric scale height. hc is another free parameter in the
+tion pipelines may have on the retrieved atmospheric          model with values ranging from 0 to 1. An hc value of 1
+properties. Specifically, we use the data obtained us-        implies that aerosols have a constant mixing ratio with
+ing the Eureka and Tiberius pipelines. Both the Eureka        altitude, while a value of 0 corresponds to no aerosols
+and Tiberius pipelines give rise to observations which,       being present in the observable atmosphere. We incor-
+when binned to the Spitzer 3.6 µm bandpass, are at a          porate this in our model as an exponential decrease in
+higher transit depth than that observed by Spitzer it-        the aerosol mixing ratio with altitude:
+self. The Tiberius pipeline value is consistent with the                                              
+Spitzer point to within 1-σ, while the Eureka value lies                                      (n − 1)z
+                                                                          Xi (z) = Xi,0 exp −            ,            (1)
+at ∼2-σ of the Spitzer point and between those of the                                           H(z)
+tshirt and FIREFLy pipelines. The 3-5 µm JWST data
+                                                                where Xi denotes the mixing ratio of the ith aerosol
+obtained with the Tiberius pipeline that are used in the
+                                                              species, H(z) is the local atmospheric scale height kµg  BT
+
+present study are shown in figure 1, along with prior                                      1
+                                                              at an altitude z, and n = hc . Our model also accounts
+observations with HST/WFC3.
+                                                              for an inhomogeneous coverage of the terminator atmo-
+                                                              sphere by aerosols, whose coverage fraction, fc , is a third
+                     3. METHODS                               free parameter.
+  We retrieve the atmospheric properties of WASP-39 b           Our aerosol model can include an arbitrary number of
+from the spectroscopic observations described in section      aerosol species. The mixing ratio of each of the aerosol
+2 using a variant of the AURA retrieval framework (Pin-       species is a separate free parameter. For the retrievals
+has et al. 2018). The forward model computes radiative        we consider in this work, the modal particle size, vertical
+transfer in a plane-parallel atmosphere in transmission       extent and fractional coverage parameters are universal,
+geometry. The model assumes hydrostatic equilibrium           applying to all aerosol species in the model.
+and local thermodynamic equilibrium in a H2 -rich at-           In light of the JWST observations probing a novel
+mosphere. The pressure-temperature (P-T) profile and          part of the spectrum and the high precision of obser-
+uniformly-distributed volume mixing ratios of the chem-       vations, we carry out a staged retrieval approach. We
+ical absorbers are free parameters in the model. In this      begin by considering a maximal set of gaseous and Mie
+work, we additionally retrieve the properties of Mie scat-    scattering aerosol species. This maximal model consid-
+tering aerosols, as discussed below. We also consider         ers opacity contributions from a large number of gaseous
+the conventional parametric cloud/haze prescription in        chemical species. It also includes Mie scattering arising
+AURA, for reference, as well as the effect of stellar het-    from inhomogeneous coverage of the terminator atmo-
+erogeneities. The parametric atmospheric model is cou-        sphere by aerosols of MgSiO3 , Na2 S, MnS, ZnS, SiO2 ,
+pled to a Bayesian inference and parametric estimation        Al2 O3 , FeO, Fe2 O3 , TiO2 , NaCl and Mg2 SiO4 (Wake-
+routine based on the Nested Sampling algorithm, im-           ford & Sing 2015; Pinhas & Madhusudhan 2017).
+plemented via the PyMultiNest package (Feroz et al.             We then consider a reduced canonical set of param-
+2009; Buchner et al. 2014; Feroz et al. 2019).                eters, based on initial indications by our maximal re-
+  In order to consider the spectral contributions of          trieval and chemical expectations, which we use for all
+aerosols the model includes extinction from Mie scat-         retrieval cases presented in this work. The final set of
+tering particles in the planetary atmosphere. Using the       gaseous chemical species included in the present canoni-
+approach in Pinhas & Madhusudhan (2017) we explore            cal model comprises of H2 O, CO, CO2 , H2 S, SO2 , CH4 ,
+a range of possible condensate species that can be preva-     NH3 , HCN, C2 H2 . We additionally include opacity
+lent in irradiated giant exoplanets, e.g., MgSiO3 , Na2 S,    contributions arising from H2 -H2 and H2 -He collision-
+MnS, ZnS, SiO2 , Al2 O3 , FeO, Fe2 O3 , TiO2 , NaCl and       induced absorption (Richard et al. 2012), as well as
+Mg2 SiO4 , based on data from Wakeford & Sing (2015);         ZnS (Querry 1987) and MgSiO3 (Dorschner et al. 1995)
+Pinhas & Madhusudhan (2017). The extinction cross             aerosols. Our choice for these two aerosol species is
+                                                                                                                           5
+
+driven by both thermochemical expectations for the con-      39 b. We first consider the JWST/NIRSpec PRISM
+densates based on the terminator temperature (Morley         observations on their own, examining the constraints
+et al. 2013) and indicative constraints obtained with our    such observations can lead to. We also assess how
+maximal model retrievals. The absorption cross-sections      the retrieved atmospheric constraints vary due to minor
+for the gaseous species are derived following Gandhi &       differences between reduction pipelines, by considering
+Madhusudhan (2017), using line lists of H2 O, CO and         JWST observations reduced by both Tiberius and Eu-
+CO2 from Rothman et al. (2010) and Li et al. (2015),         reka. We then present our findings from joint retrievals
+CH4 from Yurchenko & Tennyson (2014), NH3 from               on both the JWST observations over the 3-5 µm range
+Yurchenko et al. (2011), HCN from Harris et al. (2006)       and prior HST/WFC3 data. In doing so we establish the
+and Barber et al. (2014), C2 H2 from Chubb et al. (2020)     complementarity between JWST and HST/WFC3. We
+SO2 from Underwood et al. (2016) and H2 S from Azzam         once again carry this out for data obtained with both
+et al. (2016) and Chubb et al. (2018).                       the Tiberius and Eureka reduction pipelines, examin-
+  Our canonical atmospheric model has a total of 21          ing the differences between the resulting atmospheric
+free parameters. The first 9 correspond to the individual    constraints and how they vary with differences in our
+log-mixing ratios of the gaseous chemical species listed     retrieved atmospheric model. Our retrieved constraints
+above. Another two free parameters describe the log-         are summarised in table 1.
+mixing ratios of ZnS and MgSiO3 aerosols and another
+3 describe their fractional coverage, modal particle size
+                                                                           4.1. Retrievals with JWST Data
+and vertical extent, as described above. The terminator
+temperature profile is modelled by 6 parameters using           We first focus on the recently-released JWST observa-
+the parametrisation of Madhusudhan & Seager (2009).          tions of WASP-39 b. As discussed in section 3, we anal-
+The last free parameter for our canonical model is the       yse the observations with a staged retrieval approach.
+planet radius, RP , defined at a nominal reference pres-     We begin by considering a maximal set of chemical
+sure of 0.1 bar. For retrievals on combined JWST and         species, including gases and Mie scattering aerosols. We
+HST/WFC3 observations, we additionally retrieved for         then consider a reduced set of chemical absorbers, based
+a linear offset between the two datasets.                    on physical plausibility and their initial constraints ob-
+  We use log-uniform priors between 10−12 -10−0.3 for        tained by our maximal retrieval. Our reduced set of
+the mixing ratios of gaseous species, and between 10−30 -    chemical species comprising our canonical model con-
+10−6 for the mixing ratios of MgSiO3 and ZnS aerosols.       sists of H2 O, CO, CH4 , HCN, H2 S and SO2 , as well as
+We set the prior for the modal particle size, rc to a log-   ZnS and MgSiO3 aerosols. 1
+uniform distribution ranging between 1 nm and 1µm and           We consider data obtained with the Tiberius and Eu-
+both the fc and hc priors are uniform between 0-1. The       reka pipelines presented by The JWST Transiting Ex-
+prior for the temperature at the top of the atmosphere,      oplanet Community Early Release Science Team et al.
+T0 , is also uniformly distributed between 300-1600 K.       (2022), which produce somewhat different transit depths
+  For completeness, we also explore retrievals including     when binned over the Spitzer 3.6 µm photometric band.
+the effects of stellar heterogeneities as well as a more     Specifically, the Tiberius pipeline produces data that are
+traditional parametric approach to model clouds/hazes,       the closest to the Spitzer 3.6 µm transit depth measure-
+instead of Mie scattering by aerosols, as pursued by de-     ment, with all other pipelines including Eureka which
+fault in AURA. For the parametric clouds/hazes, we           yields transit depths that are more than 1-σ higher than
+use a four-parameter combination of inhomogeneous            the Spitzer value.
+grey opacity clouds and modified Rayleigh-like hazes            The retrieved spectral fit to the JWST observations
+(MacDonald & Madhusudhan 2017; Pinhas et al. 2018).          with our canonical model is shown in figure 2. The ob-
+We incorporate stellar heterogeneities in the model fol-     servations display a highly prominent absorption peak
+lowing (Rackham et al. 2017) as described in Pinhas          at 4.3 µm that has been previously attributed to CO2
+et al. (2018). This model involves three free parame-        (The JWST Transiting Exoplanet Community Early Re-
+ters, describing the fractional surface coverage of het-     lease Science Team et al. 2022), as well as a smaller
+erogeneities, their overall effective temperature, and the   absorption feature at 4.0 µm. Moreover, the spectrum
+temperature of the pristine photosphere.                     trends upwards at shorter wavelengths. For both reduc-
+                                                             tion pipelines, our retrievals produce good fits to the
+                                                             data.
+                     4. RESULTS
+ We now proceed to investigate the performance of at-
+mospheric retrievals on a JWST spectrum of WASP-             1   During the preparation of this work, we learned about the in-
+                                                                 dependent inference of SO2 using the same data (Rustamkulov
+                                                                 et al. 2022).
+6
+
+                                                                          JWST
+                     2.30
+ Transit Depth (%)
+
+
+                                   Tiberius           Eureka
+                     2.25
+                                   Median        1σ        2σ
+                     2.20
+                     2.15
+                     2.10
+                     2.053.0                  3.5                   4.0                  4.5                    5.0
+
+
+                                                                 JWST + HST/WFC3
+                     2.20
+ Transit Depth (%)
+
+
+
+
+                                   HST/WFC3
+                     2.15
+
+                     2.10
+
+                     2.05
+
+                       0.8        0.9         1.0          1.1       1.2        1.3            1.4       1.5          1.6         1.7
+                     2.30
+ Transit Depth (%)
+
+
+
+
+                                   JWST (Tiberius)
+                     2.25
+                     2.20
+                     2.15
+                     2.10
+                     2.053.0                  3.5                   4.0                  4.5                    5.0
+                                                                   Wavelength (µm)
+Figure 2. Retrieved spectral fits obtained for two of the retrievals considered in this work, using our canonical model described
+in section 3. The top panel shows the retrieved spectral fit for JWST NIRSpec PRISM 3-5 µm observations reduced with the
+Tiberius pipeline (data shown in black errorbars with yellow circles). Also shown are the same observations reduced with the
+Eureka pipeline (in green). The lower two panels show different wavelength regions of the retrieved spectral fit to the combination
+of HST/WFC3 observations (0.8-1.7 µm) and JWST/NIRSpec PRISM observations reduced with Tiberius; see section 2. In
+all three panels, the darkest orange line denotes the median retrieved spectrum while the two lighter orange regions denote the
+corresponding 1- and 2-σ contours.
+
+                               4.1.1. Tiberius Reduction                       Our retrievals obtain constraints for the log-mixing
+                                                                            ratios of CO2 , SO2 , H2 O, H2 S and CO. Driven by the
+                                                                            very prominent CO2 absorption peak at 4.3 µm, we
+   We begin by considering the data obtained via the                        constrain the log-mixing ratio of CO2 to −6.28+0.38 −0.31 .
+Tiberius reduction pipeline. As shown in figure 2, our                      Additionally, our retrieval attributes the smaller ab-
+retrieval obtains a good fit to the two significant ab-                     sorption peak seen at 4.0 µm to SO2 , constraining its
+sorption features at 4.0 and 4.3 µm, as well as the trend                   log-mixing ratio to −7.01+0.23
+                                                                                                        −0.20 . CO is invoked to ex-
+of increasing transit depth towards lower wavelengths.                      plain the data redward of the CO2 feature, with a log-
+Moreover, the retrieval also fits smaller features within                   mixing ratio of −4.25+0.39
+                                                                                                  −0.35 . Additionally, H2 O and H2 S
+that trend. We confirm that the larger peak at 4.3 µm                       are constrained to log-mixing ratios of −4.85+0.38
+                                                                                                                            −0.35 and
+                                                                                  +0.36
+is due to CO2 and the smaller peak at 4.0 µm due to                         −5.32−0.42 , respectively, and are used to fit the spec-
+SO2 , as reported previously (The JWST Transiting Ex-                       trum below 4.0 µm. The posterior distributions re-
+oplanet Community Early Release Science Team et al.                         trieved for each of these molecules are shown in figure
+2022; Rustamkulov et al. 2022).                                             3.
+                                                                                                                                        7
+
+                                        Table 1. Retrieved atmospheric parameters for WASP-39 b.
+
+                     Case                         log(XH2 O )        log(XCO2 )      log(XSO2 )       log(XCO )        log(XH2 S )      T0 /K
+                                                         Canonical Retrieval Model
+ JWST Tiberius                                    −4.85+0.38
+                                                       −0.35      −6.28+0.38
+                                                                        −0.31     −7.01+0.23
+                                                                                       −0.20         −4.25+0.39
+                                                                                                          −0.35       −5.32+0.36
+                                                                                                                           −0.42       862+64
+                                                                                                                                          −63
+ JWST Eureka                                      −3.29+0.59
+                                                       −0.56
+                                                                        +0.63
+                                                                  −5.11−0.54      −6.40+0.39
+                                                                                       −0.35         −4.17+0.61
+                                                                                                          −0.61       −4.11+0.49
+                                                                                                                           −0.46       738+54
+                                                                                                                                          −55
+ Tiberius + HST/WFC3                              −3.27+0.26
+                                                       −0.24      −4.52+0.36
+                                                                        −0.30     −5.94+0.22
+                                                                                       −0.19         −2.58+0.51
+                                                                                                          −0.50       −4.01+0.27
+                                                                                                                           −0.24       757+40
+                                                                                                                                          −43
+ Eureka + HST/WFC3                                −3.28+0.33
+                                                       −0.27
+                                                                        +0.51
+                                                                  −4.57−0.38      −6.31+0.25
+                                                                                       −0.24         −3.61+0.37
+                                                                                                          −0.40       −4.17+0.29
+                                                                                                                           −0.26       666+53
+                                                                                                                                          −72
+
+                                                          Other Retrieval Models
+ Tiberius + HST/WFC3, Parametric Cl./Hz.          −3.69+0.31
+                                                       −0.25     −4.75+0.41
+                                                                       −0.39     −6.21+0.24
+                                                                                      −0.23          −2.40+0.47
+                                                                                                          −0.45       −4.49+0.31
+                                                                                                                           −0.25       758+63
+                                                                                                                                          −61
+ Eureka + HST/WFC3, Parametric Cl./Hz.            −3.14+0.34
+                                                       −0.31     −4.49+0.41
+                                                                       −0.41     −6.32+0.30
+                                                                                      −0.29          −3.62+0.48
+                                                                                                          −0.62       −4.49+0.41
+                                                                                                                           −0.41       683+52
+                                                                                                                                          −44
+ Tiberius + HST/WFC3, Stellar Het.                −3.44+0.27
+                                                       −0.26     −4.65+0.34
+                                                                       −0.33     −6.05+0.22
+                                                                                      −0.21          −2.85+0.42
+                                                                                                          −0.44       −4.19+0.26
+                                                                                                                           −0.25       763+49
+                                                                                                                                          −51
+ Eureka + HST/WFC3, Stellar Het.                  −3.34+0.31
+                                                       −0.27     −4.58 +0.41
+                                                                       −0.34     −6.29+0.24
+                                                                                      −0.24          −3.58+0.35
+                                                                                                          −0.36       −4.09+0.24
+                                                                                                                           −0.26       656+53
+                                                                                                                                          −48
+
+Note—The table shows the retrieved log-mixing ratios of molecules with notable detection significances along with the temperature at the top
+ of the model atmosphere. The top four rows show the retrievals using our canonical model, with the top two obtained with JWST NIRSpec
+ 3-5 µm data alone and the remaining two with a combination of JWST and HST data. We consider JWST data reported using two pipelines,
+ Tiberius and Eureka, as discussed in section 4. The bottom four rows show constraints on the JWST+HST data obtained with two other
+ retrieval considerations: (a) replacing the Mie scattering aerosols with a conventional parametric cloud/haze prescription, and (b) including
+ stellar heterogeneities, as described in section 3.
+
+
+
+
+          In addition to the above mixing ratio constraints, our           at a ∼3-σ level. Additionally, H2 S is marginally pre-
+       retrieval obtains a P-T profile that is consistent with an          ferred at a ∼2-σ level.
+       isotherm to within 1-σ, constraining T0 , the tempera-                We therefore find that while the detection significance
+       ture at the top of the model atmosphere to 862+64   −63 K.          of each molecule varies significantly, they are all re-
+       Additionally, this retrieval does not obtain any con-               trieved with roughly similar precision, e.g. both CO2
+       straints for the properties of Mie scattering aerosols.             and H2 S are constrained with a precision of 0.4 dex,
+       The posterior distributions for the log-mixing ratios of            despite CO2 having an extremely high detection signif-
+       MgSiO3 and ZnS which are largely unconstrained, with                icance while the H2 S is only marginally preferred. As
+       that of MgSiO3 displaying a somewhat prominent peak                 such, the precision with which the abundance of a chem-
+       at ∼-10. The posterior distributions for the modal par-             ical species is estimated is not necessarily indicative of
+       ticle size, fractional terminator coverage and vertical ex-         how robustly it is detected.
+       tent are also unconstrained.
+          We carry out additional retrievals to assess the detec-                            4.1.2. Eureka Reduction
+       tion significance for each of the constrained molecules               We now consider retrievals carried out on the 3-
+       presented above. We do this by performing a Bayesian                5 µm JWST data obtained with the Eureka reduction
+       model comparison between our canonical retrieval model              pipeline. This dataset is more deviant from the Spitzer
+       and one without the molecule in question (Pinhas et al.             3.6 µm channel datapoint than that from the Tiberius
+       2018). We find that both SO2 and, particularly, CO2                 pipeline, with the resulting averaged transit depth lying
+       are confidently detected. In the case of CO2 , the model            ∼2 σ higher than the Spitzer point. It is representa-
+       including it is preferred at a ∼16-σ level, while the               tive of multiple data reductions presented by The JWST
+       inclusion of SO2 in the model is favoured at a ∼4-                  Transiting Exoplanet Community Early Release Science
+       σ level. This is consistent with the fact that both                 Team et al. (2022).
+       molecules present significant absorption features in the              With this dataset, our retrievals once again provide
+       observed wavelength range, and their exclusion therefore            abundance constraints for several molecules. These in-
+       significantly deteriorates the achievable fit. All other            clude CO2 , at a log-mixing ratio of −5.11+0.63
+                                                                                                                       −0.54 , as well as
+       molecules are retrieved with a lower detection signifi-             SO2 at −6.40+0.39   , which the retrieval invokes  to explain
+                                                                                         −0.35
+       cance. We find that H2 O, which was previously detected             the feature at 4.0 µm, similarly to our findings with the
+       with HST/WFC3 observations, and CO, which was un-                   Tiberius reduction data. The retrieval also constrains
+       detected before the advent of JWST, are both preferred              the mixing ratios of H2 O, CO and H2 S to −3.29+0.59    −0.56 ,
+                                                                           −4.17+0.61              +0.49
+                                                                                  −0.61 and −4.11−0.46 , respectively. The retrieval
+8
+
+                                                                         JWST
+                                                            JWST Tiberius             JWST Eureka
+                      1.0
+Probability density
+
+
+
+
+                      0.8
+
+                      0.6
+
+                      0.4
+
+                      0.2
+
+                      0.0
+                            −7 −6 −5 −4 −3 −2   −7 −6 −5 −4 −3 −2   −7 −6 −5 −4 −3 −2    −7 −6 −5 −4 −3 −2      −7 −6 −5 −4 −3 −2
+                                log(XH2O)           log(XCO2 )          log(XSO2 )             log(XCO)               log(XH2S)
+
+                                                                 JWST + HST/WFC3
+                                                   Tiberius + HST/WFC3                Eureka + HST/WFC3
+                      1.0
+Probability density
+
+
+
+
+                      0.8
+
+                      0.6
+
+                      0.4
+
+                      0.2
+
+                      0.0
+                            −7 −6 −5 −4 −3 −2   −7 −6 −5 −4 −3 −2   −7 −6 −5 −4 −3 −2    −7 −6 −5 −4 −3 −2      −7 −6 −5 −4 −3 −2
+                                log(XH2O)           log(XCO2 )          log(XSO2 )             log(XCO)               log(XH2S)
+
+Figure 3. Posterior distributions of retrieved molecular abundances. Top: Posteriors obtained with JWST NIRSpec PRISM
+3-5 µm data reduced by the Tiberius and Eureka pipelines (The JWST Transiting Exoplanet Community Early Release Science
+Team et al. 2022). Bottom: Posteriors with the same two JWST spectra combined with HST/WFC3 data (Wakeford et al.
+2018). From left to right, the panels show the posteriors for log-mixing ratios of H2 O, CO2 , SO2 , CO and H2 S. Horizontal
+errorbars denote the retrieved median and 1-σ interval for the posterior of corresponding colour.
+
+additionally obtains posterior distributions for CH4 and                     of CO2 at &20-σ, while SO2 and H2 O are preferred at a
+HCN which are notably peaked at log-mixing ratio val-                        ∼4-σ level. The detection significances for CO and H2 S
+ues of ∼-7 and ∼-6, respectively, but have significant                       are once again not as high as those obtained for CO2
+probability density extending to the lower end of the                        and SO2 , both of which are preferred ∼3-σ level.
+prior range. As such neither constitutes a precise or                          The inclusion of CO in the model is favoured at a
+robust constraint.                                                           ∼3-σ level. Lastly, the inclusion of H2 S is preferred at
+   The retrieval does not obtain any constraints for the                     a ∼4-σ level. As with our prior retrieval on data from
+properties of our included ZnS and MgSiO3 aerosols.                          the Tiberius pipeline, we find that the precision with
+The mixing ratios for both aerosol species remain un-                        which the mixing ratio of each species is constrained is
+constrained, as were the posteriors for the fractional                       not indicative of how confidently it is detected.
+cloud coverage, particle size and vertical extent. Higher                            4.1.3. Comparison of Retrieved Constraints
+aerosol mixing ratios coincide with smaller particle sizes,
+which together result in negligible spectral contribu-                         Both reduction pipelines lead to mixing ratio con-
+tions. We also once again retrieve a P-T profile that                        straints with precisions below one dex. Additionally,
+is consistent with an isotherm to within 1-σ. Our re-                        both lead to extremely confident detection significances
+trieval constrains T0 , the temperature at the top of the                    for CO2 as well as a slightly less confident but still ro-
+atmosphere, to 738+54                                                        bust detection of SO2 . They also both result in moder-
+                    −55 K.
+   As before, we perform Bayesian model comparisons                          ate model preferences in favour of H2 O and CO.
+to assess the degree of model preference for including                         Despite the above, we find significant differences in at-
+each molecule with abundance constraints. We find a                          mospheric parameters retrieved with the two datasets.
+very significant model preference towards the inclusion                      Most notably, despite their precision, the retrieved
+                                                                             abundance constraints for CO2 , SO2 , H2 O and CO from
+                                                                                                                         9
+
+the two datasets are not consistent to within 1-σ, in            We first consider adding HST/WFC3 observations to
+some cases differing by 1 dex or more. This indicates         ∼3-5 µm JWST/NIRSpec PRISM data reduced with the
+that each dataset leads retrievals to a different spectral    Tiberius pipeline. Our retrieval once again achieves a
+baseline. As a result, retrievals then invoke different am-   good fit to the JWST/NIRSpec observations, while also
+plitudes of spectral features in order to explain the data.   finding a good fit to the HST/WFC3 data. The best-fit
+Another significant difference is in the detection signifi-   spectrum, along with the corresponding scale heights of
+cance of H2 S, with Eureka leading to a relatively robust     different features is shown in figure 1. The individual
+detection of 4-σ while Tiberius leads to only a tentative     molecular opacity contributions to the best-fit spectrum
+indication of its presence, with a 2-σ detection signifi-     are shown in figure 6 in the Appendix. Additionally, the
+cance. We additionally find other pipeline-specific fea-      retrieved median spectral fit and corresponding 1- and
+tures, in the form of peaked, but largely unconstrained       2-σ contours are shown in figure 2. The retrieval invokes
+posterior distributions for HCN and CH4 obtained with         H2 O to explain the HST/WFC3 data as expected, while
+the Eureka pipeline data but not with the Tiberius data.      the JWST observations are explained with CO2 , SO2
+   We also find differences between the retrieved temper-     H2 S and CO. Notably, the size of the CO2 feature is
+ature profiles. While both retrievals obtain P-T profiles     significantly larger (∼8 scale heights) than that of H2 O
+that are consistent with an isotherm, they lie more than      in the HST/WFC3 band (∼2-3 scale heights).
+2-σ away from each other. This is likely another conse-          The retrieved atmospheric constraints from this com-
+quence of the two datasets leading retrievals to different    bined dataset retrieval are notably different to those ob-
+spectral baselines.                                           tained from the JWST data alone, with the increased
+   Thanks to the extreme precision of the JWST obser-         spectral coverage at shorter wavelengths leading the re-
+vations, we therefore find that pipeline-specific features    trieval to better constrain the spectral baseline. Specif-
+can lead to significant differences in retrieved quanti-      ically, the retrieved log-mixing ratios for CO2 and SO2
+ties. As such, we find that while both retrievals lead to     are now −4.52+0.36                  +0.22
+                                                                               −0.30 and −5.94−0.19 , while that of H2 O
+                                                                                        +0.26
+molecular detections of key species, they can lead to sig-    is constrained to −3.27−0.24 . Additionally, CO and H2 S
+nificantly different mixing ratio estimates. As such, the     are constrained to log-mixing ratios of −2.58+0.51 −0.50 and
+significance with which a chemical species is detected        −4.01+0.27
+                                                                     −0.24 . Compared     to  the estimates obtained  from
+may not always indicate an accurate abundance esti-           our retrieval on Tiberius-derived data alone, the present
+mate, when considering spectra in the ∼3-5 µm range           constraints are all higher by ∼1 dex or more. The com-
+alone.                                                        plete posterior distribution is shown in figure 4.
+                                                                 The increase in wavelength coverage also allows our
+     4.2. Retrievals on Combined JWST and HST                 retrieval to constrain the broad wavelength contribu-
+                        Observations                          tions from Mie scattering MgSiO3 aerosols. Specifically,
+   We now examine how atmospheric constraints re-             we obtain a log-mixing ratio constraint of −6.99+0.55   −0.65
+trieved from JWST observations in the ∼3-5 µm are             for MgSiO3 particles, with a modal particle size of
+affected when we additionally include observations at         log(rc /µm) = −2.71+0.20−0.17 . These particles are found to
+shorter wavelengths obtained with HST/WFC3. This              be extended up to high altitudes, with a relative scale
+allows us to assess the complementarity of JWST obser-        height, hc of 0.85+0.08
+                                                                                  −0.9 and occupying roughly half of the
+vations over the 3-5 µm range, which form a substan-          terminator atmosphere, with a coverage fraction con-
+tial part of JWST Cycle 1 programs, with HST spec-            strained to 51+7 −7 %. Meanwhile, we also find an upper
+tra at shorter wavelengths (0.8-1.7 µm). As before, we        limit for the mixing ratio of ZnS particles of -9.81 at
+consider JWST spectra obtained with the Tiberius and          99% confidence. This indicates that the data are best
+Eureka pipelines and in both cases combine them with          fit by spectral features specific to MgSiO3 .
+HST/WFC3 G102 and G141 observations in the ∼0.8-                 The retrieved spectral contributions from the MgSiO3
+1.7µm range presented by Wakeford et al. (2018). We           aerosol particles are such that there is significant opacity
+retrieve with the same canonical atmospheric model as         contributions over the HST/WFC3 wavelength range,
+in prior sections, which is described in detail in section    while the 3-5 µm range covered by the NIRSpec PRISM
+3. As noted there, we additionally retrieve for a ver-        observations lie mostly within an opacity window. As
+tical linear offset between the JWST and HST/WFC3             such, it is likely that retrievals on these JWST observa-
+datasets.                                                     tions alone are unable to distinguish between a cloud-
+                                                              free case and one with most of the observations lying
+                                                              within an opacity window of a partially cloudy atmo-
+       4.2.1. Tiberius Reduction and HST/WFC3                 sphere.
+10
+
+
+
+
+Figure 4. Full posterior distribution from the retrieval using the JWST/NIRSpec PRISM 3-5 µm spectrum, reduced with the
+Tiberius pipeline, combined with HST/WFC3 data (0.8-1.7 µm). The model parameters correspond to the canonical atmospheric
+model described in section 3. Horizontal errorbars denote the median and 1-σ interval for each retrieved parameter. Also shown
+is the retrieved P-T profile, with the black line denoting the median retrieved profile, while darker and lighter orange contours
+indicate the 1- and 2-σ intervals.
+                                                                                                                       11
+
+  Our retrieval also finds a P-T profile that is not consis-   This indicates that the data do not preclude significant
+tent with an isotherm to within 1-σ, as shown in figure        spectral contributions from aerosols. Meanwhile, the
+4. Specifically, our retrieval constrains T0 , the temper-     posterior for the mixing ratio of MgSiO3 aerosols is un-
+ature at the top of the atmosphere to 757+40   −43 K. The      constrained.
+constrained P-T profile then increases in temperature             The retrieval finds an atmospheric P-T profile that
+at higher pressures, with the median profile reaching a        is consistent with an isotherm to within 1-σ. Specifi-
+temperature of ∼900 K at a pressure of 1 bar.                  cally, it constrains the T0 , the temperature at the top
+  We once again carry out a Bayesian model compari-            of the atmosphere to 666+53 −72 K. Notably, this temper-
+son to assess the detection significance for each molecule.    ature is more than 1-σ away from that obtained with
+We find that the inclusion of CO2 is again very strongly       only JWST/NIRSpec data.
+preferred, at a ∼20 σ level. H2 O is now also strongly            As with other retrievals, we find that the inclusion of
+preferred, at a ∼ 13 σ level, thanks to the addition of        CO2 in our retrieved atmospheric model is very strongly
+HST/WFC3 observations which encompass strong H2 O              preferred, with a detection significance of ∼25 σ. H2 O is
+absorption features. SO2 meanwhile is preferred at a           also preferred at a lower but still highly confident ∼12 σ
+∼4 σ level while now the inclusion of H2 S is also pre-        level. Meanwhile, SO2 , H2 S and CO are all preferred at
+ferred at a ∼4 σ level. Lastly, the inclusion of CO is         a ∼3 σ level.
+preferred at ∼3 σ level. H2 S in particular is now more           We therefore find that the addition of HST/WFC3 ob-
+strongly preferred than when retrieving on JWST data           servations to the Eureka pipeline data once again affects
+alone in section 4.1.1.                                        the retrieved atmospheric properties. In addition to im-
+  We therefore find that the inclusion of HST/WFC3             proving the precision of all abundance constraints, in-
+observations are highly informative to retrievals on           cluding those with no features in the HST/WFC3 band,
+JWST observations in the ∼3-5 µm range. This is                it also leads to different results for aerosol parameters.
+evident in the significantly higher retrieved abundance               4.2.3. Comparison of Retrieved Constraints
+constraints relative to those obtained with the same
+                                                                  We find that the retrieved mixing ratio values for H2 O,
+JWST data alone in section 4.1.1, as well as their in-
+                                                               CO2 , SO2 and H2 S all now agree to within 1-σ between
+creased precision and detection significances. Moreover,
+                                                               the two JWST pipelines. This is a notable difference
+we find that combined HST/WFC3 and JWST obser-
+                                                               with our prior retrievals on JWST data alone, which
+vations over the 3-5 µm range can, in principle, lead
+                                                               differed by 1 dex or more. On combining HST/WFC3
+to constraints for the physical properties of atmospheric
+                                                               data with JWST data from the Tiberius pipeline, we
+aerosols, as well as the terminator’s temperature struc-
+                                                               find that there is a significant change in the retrieved
+ture.
+                                                               abundance constraints, in some cases increasing by more
+        4.2.2. Eureka Reduction and HST/WFC3                   than 1 dex relative to those obtained from JWST obser-
+  We now consider pairing the JWST/NIRSpec 3-                  vations alone. Meanwhile, adding HST/WFC3 observa-
+5 µm data obtained with the Eureka pipeline with               tions to data from the Eureka pipeline does not result
+HST/WFC3 G141 and G102 observations. Unlike the                in as significant a shift in retrieved mixing ratios.
+retrievals on data from the Tiberius pipeline described           Despite the general agreement between the retrieved
+above, we find that combining HST/WFC3 data with               mixing ratio values, differences still persist between the
+observations reduced with Eureka does not lead to sig-         two JWST datasets. Most notably, the retrieved mixing
+nificant changes in the retrieved atmospheric properties.      ratios of CO differ by more than 1-σ. Such pipeline-
+Specifically, our retrieval constrains the log-mixing ra-      specific constraints persist when we consider an ex-
+                      +0.51                +0.25
+tio of CO2 to −4.57−0.38    , SO2 to −6.31−0.24  , H2 O to     panded retrieval model, such as one including KOH and
+−3.28−0.27 , CO to −3.61−0.40 and H2 S to −4.17+0.29
+       +0.33                +0.37
+                                                    −0.26 .    NaOH, which may be present based on prior Na and K
+These constraints are generally more precise than those        constraints. In this case, we find that the HST/WFC3
+obtained with the corresponding JWST/NIRSpec data              + Eureka dataset leads to a preference for KOH rather
+alone.                                                         then H2 S, while retrieving on HST/WFC3 + Tiberius
+  We find tentative indications of spectral contributions      still leads to a preference for H2 S over KOH.
+from Mie-scattering aerosols using this dataset. Specifi-         Secondly, we find different reduction pipelines also
+cally, we find an upper limit for the mixing ratio of ZnS      lead to different constraints for aerosols present in
+of -6.65 at 99% confidence, which corresponds to signif-       the atmosphere. In the case of our retrievals on
+icant spectral contributions. The same is true for the         the HST/WFC3 + Tiberius dataset, we obtain pre-
+constraints obtained for log(rc /µm), fc and Hc , which        cise constraints on sub-micron MgSiO3 aerosols covering
+have 99% confidence upper limits of 0.96, -6.15 and 0.97.      roughly half the terminator atmosphere with an effec-
+12
+
+tively full vertical atmospheric extent. The retrieval also   mission spectroscopy. Our goal is to investigate (a) the
+specifically invoked MgSiO3 as opposed to ZnS, which          nature of atmospheric constraints that are possible with
+is also a part of our canonical model. Meanwhile, the         high-precision JWST data in the ∼3-5 µm range, (b)
+retrieval on HST/WFC3 + Eureka data instead leads to          modeling requirements for atmospheric retrievals with
+only tentative constraints for ZnS aerosols and none for      such data, (c) how sensitive the retrieved atmospheric
+MgSiO3 .                                                      properties are to differences in spectra from different re-
+   Lastly, we also find different retrieved temperature       duction pipelines, and (d) how such data may be com-
+profiles. Retrieving on HST/WFC3 + Tiberius data,             plemented with observations at shorter wavelengths.
+we find a non-isothermal P-T profile, which may also
+be consistent with that obtained with Tiberius pipeline                           5.1. Key Lessons
+data alone, depending on the specific altitude probed           We identify the following key lessons for atmospheric
+by the retrieval. Meanwhile, the HST/WFC3 + Eureka            retrievals of transiting exoplanets using JWST transmis-
+dataset leads to a P-T profile that is consistent with        sion spectra, particularly in the 3-5 µm range.
+an isotherm. It is also inconsistent with the tempera-
+ture obtained with Eureka pipeline data alone, as well as        • The ∼3-5 µm range provides an important av-
+the temperature obtained with HST/WFC3 + Tiberius.                 enue for molecular detections, as it encompasses
+The temperature constraint is relevant for interpreting            windows in extinction cross section for several
+the retrieved atmospheric composition and understand-              aerosols. Consequently, molecular opacity within
+ing the physical and chemical processes giving rise to             this range can give rise to highly prominent spec-
+them. We also conclude that while precise transmis-                tral features. JWST observations over the ∼3-
+sion spectra over a wide wavelength range can in princi-           5 µm may therefore lead to confident molecular
+ple lead to constraints for the terminator’s temperature           detections even for potentially cloudy atmospheres
+structure, such constraints are sensitive to minor varia-          with low-amplitude (.2-3 scale height) spectral
+tions in the data, such as those introduced by differences         features in the HST/WFC3 hand (∼0.8-1.7 µm)
+in reduction pipelines.                                            (e.g. Stevenson 2016; Fu et al. 2017; Crossfield &
+   We also consider how our findings are affected by               Kreidberg 2017). Our results add to studies using
+changes to our model, described in section 3, the re-              simulated JWST observations (Wakeford & Sing
+sults of which are summarised in table 1. On in-                   2015; Pinhas & Madhusudhan 2017; Mai & Line
+cluding the effects of stellar heterogeneities in our              2019; Lacy & Burrows 2020).
+model, we find that our retrieved abundance constraints
+are consistent with those obtained with our canonical            • In order for retrievals to obtain accurate abun-
+model. We also consider the impact of using a para-                dance estimates with JWST observations in the
+metric cloud/haze prescription rather than physically-             ∼3-5 µm range, complementary observations may
+motivated Mie-scattering aerosols. In this case, we find           be needed at shorter wavelengths. This allows re-
+that our retrieved abundances are different by up to               trievals to constrain the spectral baseline needed
+∼0.5 dex, underscoring the need for a physically mo-               for accurate and precise estimates of molecular
+tivated aerosol model in order to obtain accurate abun-            abundances. Specifically, we find that complemen-
+dance constraints in the JWST era.                                 tary observations with HST/WFC3 can be highly
+                                                                   effective for this goal, resulting in changes in the
+                                                                   retrieved abundances by up to one dex in some
+          5. SUMMARY AND DISCUSSION
+                                                                   cases, compared to retrievals using ∼3-5 µm spec-
+  We use the first JWST observations of an exoplanet               tra alone.
+transmission spectrum in the 3-5 µm range to obtain
+early insights into atmospheric retrievals that are possi-       • JWST observations over a wide wavelength
+ble in the JWST era. This spectral range is particularly           range can in principle constrain the presence of
+important to investigate, considering the large alloca-            clouds/hazes, as well as their specific nature, e.g.
+tion of JWST time in Cycle 1 for exoplanet spectroscopy            particle composition and size. This has been pre-
+using NIRSpec observations in the ∼3-5µm range. We                 viously considered with simulated JWST observa-
+focus on the JWST NIRSpec PRISM observations of the                tions (e.g. Benneke & Seager 2013; Wakeford &
+hot Saturn WASP-39b, observed as part of the JWST                  Sing 2015; Pinhas & Madhusudhan 2017; Mai &
+ERS program (The JWST Transiting Exoplanet Com-                    Line 2019; Lacy & Burrows 2020) and with HST-
+munity Early Release Science Team et al. 2022), ar-                era observations (Benneke et al. 2019). It is there-
+guably one of the most promising exoplanets for trans-             fore important that atmospheric retrievals have
+                                                                                                                                               13
+
+  the capability to properly treat the complex spec-
+
+
+
+
+                                                            Elemental Abundance (×Solar)
+  tral signatures that aerosols can contribute to a                                                                    WASP-39 b
+  planet’s transmission spectrum.                                                               2
+                                                                                                       UN
+                                                                                           10
+
+• As expected from prior theoretical works, JWST
+  transmission spectra in the near-infrared can
+  provide precise abundance constraints for sev-                                                                           S
+                                                                                           101
+  eral prominent molecules in exoplanetary atmo-                                                                                         J
+  spheres(e.g. Beichman et al. 2014; Greene et al.
+  2016; Howe et al. 2017; Kalirai 2018; Bean et al.                                                   O C  S 
+  2018). For the present case, we retrieve abun-                                                       H    H     H
+  dance constraints with a precision of ∼0.3-0.5 dex                                       100
+  for prominent molecules, even with the relatively
+                                                                                                                10−1                     100
+  limited spectral range considered. Combining this
+  data with other JWST observations can lead to                                                                    Mass (MJ)
+  even more precise abundance constraints.
+                                                           Figure 5. Initial constraints on the elemental abundances
+                                                           in the atmosphere of WASP-39 b. The O/H (blue), C/H
+• Small differences in JWST spectra, such as those
+                                                           (red) and S/H (yellow) ratios are derived from the molecular
+  arising due to different reduction pipelines, can        abundances retrieved from JWST data in the 3-5 µm range
+  have a notable impact on the retrieved con-              combined with HST/WFC3 data (0.8-1.7 µm). The elemen-
+  straints and detections, particularly forless promi-     tal abundances are shown relative to solar values (Asplund
+  nent species. This is thanks to the high precision       et al. 2021). The dashed vertical line denotes the planet
+  that JWST observations can have, especially for          mass (0.28 MJ ). Closed and open circles within the gray
+  giant exoplanets. For the case of the WASP-39 b          shaded region refer to retrievals using JWST data from the
+  observations we consider, which are for a single         Tiberius and Eureka pipelines, respectively, offset horizon-
+                                                           tally for clarity. The C/H abundances for solar system giant
+  transit, we find that differences in spectra aris-
+                                                           planets (Atreya et al. 2022) along with a linear fit (in brown)
+  ing from differences between reduction pipelines         and the O/H in Jupiter from Juno (Li et al. 2020) are shown
+  can affect which species are detected at a 2-3σ          for reference.
+  level. Therefore, robust data reduction pipelines
+  are needed in order to converge on accurate chem-                                          future studies assess the robustness of their find-
+  ical detections.                                                                           ings by carrying out a full Bayesian model com-
+                                                                                             parison for each chemical species that may be de-
+• A high detection significance for a particular chem-                                       tected.
+  ical species does not indicate that its abundance
+  is constrained accurately. For instance, retriev-                                        • The spectral ranges of JWST instruments allow
+  ing on JWST/NIRSpec PRISM observations ob-                                                 for the detection of chemical species that have not
+  tained with the Tiberius pipeline leads to a ∼25σ                                          been hitherto considered in exoplanet retrievals,
+  detection significance. However, on supplement-                                            and potentially chemical processes that may have
+  ing these observations with HST/WFC3 G141 and                                              not been anticipated. In the present example of
+  G102 data, the retrieved mixing ratio estimate is                                          WASP-39 b, we independently confirm the pres-
+  1 dex higher, as the retrieval finds a different spec-                                     ence of SO2 reported by Rustamkulov et al. (2022)
+  tral baseline.                                                                             and Alderson et al. (2022), while also finding
+                                                                                             tentative indications of H2 S. We therefore find
+• The precision with which the abundance of a                                                that retrieval frameworks must be open to diverse
+  chemical species is constrained is not indicative                                          chemistry if they are to be capable of fully taking
+  of how confidently it is detected. For instance, us-                                       advantage of JWST observations.
+  ing JWST NIRSpec PRISM observations reduced
+  with the Tiberius pipeline, we constrain the mix-                                                 5.2.   The Atmosphere of WASP-39 b
+  ing ratios of CO2 and H2 S with a precision of             In light of the above considerations, we present ini-
+  .0.4 dex. While CO2 is detected with extremely           tial constraints on the atmospheric properties of WASP-
+  high confidence, however, H2 S is not, with our re-      39 b. We confirm the presence of CO2 , CO and SO2
+  trievals finding only a tentative 2-σ model prefer-      reported by The JWST Transiting Exoplanet Commu-
+  ence for its inclusion. It is therefore essential that   nity Early Release Science Team et al. (2022) and Rus-
+14
+
+tamkulov et al. (2022); Alderson et al. (2022). We ad-       tations for condensing species (Morley et al. 2013). Our
+ditionally find tentative indications for the presence of    findings are also in agreement with preferences for non-
+H2 S, with detection sigificances between ∼2-4 σ across      grey spectral contributions from aerosols obtained with
+our retrievals. Our abundance estimate of SO2 supports       a forward model analysis of NIRISS observations (Fein-
+prior findings of disequilibrium chemistry at work in the    stein et al. 2022).
+atmosphere of WASP-39 b (Tsai et al. 2022). Addi-               Our retrievals also lead to constraints for the planet’s
+tionally, the presence of H2 S suggested by our retrievals   terminator temperature. Using the Tiberius reduction
+further supports this, as H2 S is expected to be the pri-    of the JWST data along with HST/WFC3 data, we find
+mary sulfur reservoir under chemical equilibrium deeper      tentative indications of a non-isothermal temperature,
+in the atmosphere (Zahnle et al. 2009; Wang et al. 2017;     with a temperature of 757+40 −43 K at the top of the at-
+Hobbs et al. 2021; Polman et al. 2022), which photo-         mosphere. Meanwhile, JWST data from Eureka and
+chemically reacts with H2 O in the upper atmosphere to       HST/WFC3 observations instead lead to a P-T profile
+form SO2 .                                                   that is consistent with an isotherm, with a temperature
+   As our retrievals obtain abundance constraints for a      of 666+53
+                                                                    −72 K.
+range of oxygen-, carbon- and sulfur-bearing species, we        WASP-39 b and its ERS observations are set to allow
+can begin to probe the relative enrichment of each ele-      an in-depth comparison between a solar-system planet
+ment in the atmosphere of WASP-39 b, as shown in fig-        and an extrasolar planet. Our results contribute an early
+ure 5. Considering the constraints obtained with JWST        step towards a next-generation comparative study be-
+observations reduced by the Tiberius pipeline combined       tween Saturn and an exoplanet that is a near-Saturn
+with HST/WFC3 data, we find that the inferred O/H,           analogue in both mass and metallicity.
+C/H and S/H values correspond to 15+30          +46
+                                       −10 ×, 21−14 × and       The results presented above are only initial constraints
+   +15
+17−7 × solar enrichments, respectively (Asplund et al.       for the atmospheric properties of WASP-39 b, obtained
+2021). Such enhancements are consistent with the at-         with a relatively limited spectral range of JWST obser-
+mospheric metallicity of Saturn based on CH4 measure-        vations (∼3-5 µm). Future retrievals with all available
+ments, at 8.67±0.35× solar, and with recent suggestions      data (∼0.6-5 µm) can significantly improve upon the
+for WASP-39 b(Alderson et al. 2022; Rustamkulov et al.       constraints presented in this work. However, our study
+2022; Feinstein et al. 2022). Meanwhile, the equivalent      highlights the need for rigorous data reduction and re-
+O/H, C/H and S/H inferences using JWST observa-              trieval considerations as well as a robust exploration of
+tions reduced with the Eureka pipeline and HST/WFC3          the available parameter space. The retrievals in this
+data correspond to 4+6         +4          +11
+                       −2 ×, 2−1 × and 11−7 × solar en-      work involved ∼109 model evaluations to achieve that
+richments. In this case, the oxygen and sulfur enrich-       goal.
+ments are still consistent with the metallicity of Saturn,      In addition to physically motivated aerosol consid-
+while carbon is somewhat less enriched. We note that         erations, future retrievals may also consider the effect
+the uncertainties in our O/H and C/H estimates are           of inhomogeneous temperature (Nixon & Madhusudhan
+primarily driven by the CO mixing ratio constraints,         2022) and chemical (Rocchetto et al. 2016) structures,
+which are retrieved with precisions of ∼0.4-0.5 dex. Re-     as well as the impact of stellar heterogeneity aided by
+trievals combining the present JWST/NIRSpec PRISM            optical data (Rackham et al. 2017; Pinhas et al. 2018)
+data with recently-published NIRSpec G395H obser-            and other molecular opacity sources. While such model
+vations(Alderson et al. 2022) that also encompass the        sophistication may not be applicable in all cases, es-
+∼4.8 µm CO feature may further refine the present es-        pecially for moderately irradiated planets like WASP-
+timates.                                                     39 b, a holistic approach is recommended for accurate
+   Beyond constraints for gaseous species, we also obtain    retrievals of atmospheric properties in the JWST era.
+tentative indications of non-gray opacity contributions         Our results provide a glimpse into the richness of at-
+from Mie-scattering aerosols. Specifically, our retrieval    mospheric science that JWST is set to enable, thanks to
+on JWST data reduced with the Tiberius pipeline and          its unprecedented sensitivity and wide spectral cover-
+HST/WFC3 observations infers the presence of MgSiO3          age that includes hitherto unexplored wavelengths. Our
+aerosols. These aerosols are found to have a modal par-      results also highlight the sophistication demanded of at-
+ticle size of ∼2 nm and cover ∼50% of the planet’s ter-      mospheric models and retrievals, as well as the robust-
+minator. Meanwhile, retrieving on JWST data from Eu-         ness required of reduction pipelines, if we are to rise to
+reka and HST/WFC3 observations, we find tentative in-        the challenge and make full use of the discovery oppor-
+dications of ZnS aerosols instead. These compositional       tunities that JWST presents.
+constraints are consistent with thermochemical expec-
+                                                                                                                                15
+
+   This work was performed using resources provided                   Release Science (ERS) Program (PI: N. Batalha). We
+by the Cambridge Service for Data Driven Discovery                    thank NASA, ESA, CSA, STScI, the ERS team, and
+(CSD3) operated by the University of Cambridge Re-                    everyone whose efforts have contributed to JWST and
+search Computing Service (www.csd3.cam.ac.uk), pro-                   exoplanet science with JWST.
+vided by Dell EMC and Intel using Tier-2 funding from                   We thank the anonymous referee for their valuable
+the Engineering and Physical Sciences Research Coun-                  comments. SC thanks Anjali Piette for helpful discus-
+cil (capital grant EP/P020259/1), and DiRAC fund-                     sion on Mie scattering. NM acknowledges support from
+ing from the Science and Technology Facilities Council                the MERAC Foundation, Switzerland, and the UK Sci-
+(www.dirac.ac.uk). This work uses data reduced from                   ence and Technology Facilities Council (STFC). SG is
+observations made with the NASA/ESA/CSA JWST,                         grateful to Leiden Observatory at Leiden University for
+as part of The Transiting Exoplanet Community Early                   the award of the Oort Fellowship.
+
+                                                             APPENDIX
+
+
+  Figure 6 shows the spectral contributions from gaseous species in our retrieved best fit spectrum, obtained for
+JWST/NIRSpec PRISM observations reduced with Tiberius and HST/WFC3 data. We note that this figure does not
+include spectral contributions from MgSiO3 aerosols, for visual clarity. As such, the combined spectral contributions
+correspond to the blue curve in figure 1.
+ Transit Depth (%)
+
+
+
+
+                               Combined   H2 O       CO          CO2             H2 S          SO2
+                     2.3
+
+
+
+                     2.2
+
+
+
+                     2.1
+
+
+
+                     2.0
+                           1                2                     3                           4                         5
+                                                      Wavelength (µm)
+Figure 6. The spectral contributions from H2 O, CO, CO2 , SO2 and H2 S to the best fit spectrum obtained from the retrieval
+on JWST observations reduced by the Tiberius pipeline combined with HST/WFC3 data. Also shown is the resulting spectrum
+from all molecular spectral contributions, corresponding to the aerosol-free model shown in figure 1. Spectral contributions from
+MgSiO3 aerosols as shown in figure 1 are not included here, for visual clarity.
+
+
+
+
+                                                            REFERENCES
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2022,              Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+  arXiv e-prints, arXiv:2211.10488.                                     Naumenko, O. V. 2016, MNRAS, 460, 4063,
+  https://arxiv.org/abs/2211.10488                                      doi: 10.1093/mnras/stw1133
+Asplund, M., Amarsi, A. M., & Grevesse, N. 2021, A&A,
+                                                                      Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+  653, A141, doi: 10.1051/0004-6361/202140445
+                                                                        437, 1828, doi: 10.1093/mnras/stt2011
+Atreya, S. K., Crida, A., Guillot, T., et al. 2022, arXiv
+  e-prints, arXiv:2205.06914.                                         Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K.
+  https://arxiv.org/abs/2205.06914                                      2017, ApJ, 834, 50, doi: 10.3847/1538-4357/834/1/50
+16
+
+Batalha, N. E., & Line, M. R. 2017, AJ, 153, 151,             Ferruit, P., Bagnasco, G., Barho, R., et al. 2012, in Society
+  doi: 10.3847/1538-3881/aa5faa                                 of Photo-Optical Instrumentation Engineers (SPIE)
+Bean, J. L., Stevenson, K. B., Batalha, N. M., et al. 2018,     Conference Series, Vol. 8442, Space Telescopes and
+  PASP, 130, 114402, doi: 10.1088/1538-3873/aadbf3              Instrumentation 2012: Optical, Infrared, and Millimeter
+Beichman, C., Benneke, B., Knutson, H., et al. 2014, PASP,      Wave, ed. M. C. Clampin, G. G. Fazio, H. A. MacEwen,
+  126, 1134, doi: 10.1086/679566                                & J. Oschmann, Jacobus M., 84422O,
+Benneke, B., & Seager, S. 2013, ApJ, 778, 153,                  doi: 10.1117/12.925810
+  doi: 10.1088/0004-637X/778/2/153                            Fischer, P. D., Knutson, H. A., Sing, D. K., et al. 2016,
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019,       ApJ, 827, 19, doi: 10.3847/0004-637X/827/1/19
+  Nature Astronomy, 3, 813,                                   Fu, G., Deming, D., Knutson, H., et al. 2017, ApJL, 847,
+  doi: 10.1038/s41550-019-0800-5                                L22, doi: 10.3847/2041-8213/aa8e40
+Birkmann, S. M., Ferruit, P., Alves de Oliveira, C., et al.   Fulton, B. J., Rosenthal, L. J., Hirsch, L. A., et al. 2021,
+  2014, in Society of Photo-Optical Instrumentation             ApJS, 255, 14, doi: 10.3847/1538-4365/abfcc1
+  Engineers (SPIE) Conference Series, Vol. 9143, Space        Gandhi, S., & Madhusudhan, N. 2017, MNRAS, 472, 2334,
+  Telescopes and Instrumentation 2014: Optical, Infrared,      doi: 10.1093/mnras/stx1601
+  and Millimeter Wave, ed. J. Oschmann, Jacobus M.,           Greene, T. P., Line, M. R., Montero, C., et al. 2016, ApJ,
+  M. Clampin, G. G. Fazio, & H. A. MacEwen, 914308,             817, 17, doi: 10.3847/0004-637X/817/1/17
+  doi: 10.1117/12.2054642                                     Harris, G. J., Tennyson, J., Kaminsky, B. M., Pavlenko,
+Bohren, C. F., Huffman, D. R., & Kam, Z. 1983, Nature,          Y. V., & Jones, H. R. A. 2006, MNRAS, 367, 400,
+  306, 625                                                      doi: 10.1111/j.1365-2966.2005.09960.x
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,        Hobbs, R., Rimmer, P. B., Shorttle, O., & Madhusudhan,
+  A&A, 564, A125, doi: 10.1051/0004-6361/201322971              N. 2021, MNRAS, 506, 3186,
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,       doi: 10.1093/mnras/stab1839
+  R. L. 2002, ApJ, 568, 377, doi: 10.1086/338770              Howard, A. W., Marcy, G. W., Johnson, J. A., et al. 2010,
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,            Science, 330, 653, doi: 10.1126/science.1194854
+  Monthly Notices of the Royal Astronomical Society, 493,     Howe, A. R., Burrows, A., & Deming, D. 2017, ApJ, 835,
+  1531, doi: 10.1093/mnras/staa229                              96, doi: 10.3847/1538-4357/835/1/96
+Chubb, K. L., Naumenko, O., Keely, S., et al. 2018,           Kalirai, J. 2018, Contemporary Physics, 59, 251,
+  JQSRT, 218, 178, doi: 10.1016/j.jqsrt.2018.07.012            doi: 10.1080/00107514.2018.1467648
+Crossfield, I. J. M., & Kreidberg, L. 2017, AJ, 154, 261,     Kawashima, Y., & Min, M. 2021, A&A, 656, A90,
+  doi: 10.3847/1538-3881/aa9279                                doi: 10.1051/0004-6361/202141548
+Deirmendjian, D. 1969, Electromagnetic scattering on          Kirk, J., López-Morales, M., Wheatley, P. J., et al. 2019,
+  spherical polydispersions.                                    AJ, 158, 144, doi: 10.3847/1538-3881/ab397d
+Deming, D., Wilkins, A., McCullough, P., et al. 2013, ApJ,    Kreidberg, L. 2018, in Handbook of Exoplanets, ed. H. J.
+  774, 95, doi: 10.1088/0004-637X/774/2/95                      Deeg & J. A. Belmonte, 100,
+Dorschner, J., Begemann, B., Henning, T., Jaeger, C., &         doi: 10.1007/978-3-319-55333-7 100
+ Mutschke, H. 1995, A&A, 300, 503                             Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014, ApJL,
+Ehrenreich, D., Bourrier, V., Wheatley, P. J., et al. 2015,     793, L27, doi: 10.1088/2041-8205/793/2/L27
+  Nature, 522, 459, doi: 10.1038/nature14501                  Lacy, B. I., & Burrows, A. 2020, ApJ, 904, 25,
+Faedi, F., Barros, S. C. C., Anderson, D. R., et al. 2011,      doi: 10.3847/1538-4357/abbc6c
+  A&A, 531, A40, doi: 10.1051/0004-6361/201116671             Li, C., Ingersoll, A., Bolton, S., et al. 2020, Nature
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2022,        Astronomy, 4, 609, doi: 10.1038/s41550-020-1009-3
+  arXiv e-prints, arXiv:2211.10493.                           Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+  https://arxiv.org/abs/2211.10493                              216, 15, doi: 10.1088/0067-0049/216/1/15
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,          MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+  398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x             1979, doi: 10.1093/mnras/stx804
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.       Madhusudhan, N. 2018, in Handbook of Exoplanets, ed.
+  2019, The Open Journal of Astrophysics, 2, 10,               H. J. Deeg & J. A. Belmonte, 104,
+  doi: 10.21105/astro.1306.2144                                doi: 10.1007/978-3-319-55333-7 104
+                                                                                                                           17
+
+Madhusudhan, N., Crouzet, N., McCullough, P. R.,              Sarkar, S., Madhusudhan, N., & Papageorgiou, A. 2020,
+  Deming, D., & Hedges, C. 2014, ApJL, 791, L9,                 MNRAS, 491, 378, doi: 10.1093/mnras/stz2958
+  doi: 10.1088/2041-8205/791/1/L9                             Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916,
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,               doi: 10.1086/309088
+  doi: 10.1088/0004-637X/707/1/24                             Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+Mai, C., & Line, M. R. 2019, ApJ, 883, 144,                     529, 59, doi: 10.1038/nature16068
+  doi: 10.3847/1538-4357/ab3e6d                               Stevenson, K. B. 2016, ApJL, 817, L16,
+Mancini, L., Esposito, M., Covino, E., et al. 2018, A&A,        doi: 10.3847/2041-8205/817/2/L16
+  613, A41, doi: 10.1051/0004-6361/201732234
+                                                              Stevenson, K. B., Lewis, N. K., Bean, J. L., et al. 2016,
+Mayor, M., Marmier, M., Lovis, C., et al. 2011, arXiv
+                                                                PASP, 128, 094401,
+  e-prints, arXiv:1109.2497.
+                                                                doi: 10.1088/1538-3873/128/967/094401
+  https://arxiv.org/abs/1109.2497
+                                                              The JWST Transiting Exoplanet Community Early Release
+Morley, C. V., Fortney, J. J., Kempton, E. M. R., et al.
+                                                                Science Team, Ahrer, E.-M., Alderson, L., et al. 2022,
+  2013, ApJ, 775, 33, doi: 10.1088/0004-637X/775/1/33
+                                                                arXiv e-prints, arXiv:2208.11692.
+Nikolov, N., Sing, D. K., Gibson, N. P., et al. 2016, ApJ,
+                                                                https://arxiv.org/abs/2208.11692
+  832, 191, doi: 10.3847/0004-637X/832/2/191
+                                                              Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2022, arXiv
+Nixon, M. C., & Madhusudhan, N. 2022, ApJ, 935, 73,
+                                                                e-prints, arXiv:2211.10490.
+  doi: 10.3847/1538-4357/ac7c09
+                                                                https://arxiv.org/abs/2211.10490
+Pinhas, A., & Madhusudhan, N. 2017, MNRAS, 471, 4355,
+  doi: 10.1093/mnras/stx1849                                  Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, AJ,
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,           155, 156, doi: 10.3847/1538-3881/aaaf75
+  R. 2019, MNRAS, 482, 1485, doi: 10.1093/mnras/sty2544       Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.        2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+  2018, MNRAS, 480, 5314, doi: 10.1093/mnras/sty2209          Vidal-Madjar, A., Lecavelier des Etangs, A., Désert, J. M.,
+Polman, J., Waters, L. B. F. M., Min, M., Miguel, Y., &         et al. 2003, Nature, 422, 143, doi: 10.1038/nature01448
+  Khorshid, N. 2022, arXiv e-prints, arXiv:2208.00469.        Wakeford, H. R., & Sing, D. K. 2015, A&A, 573, A122,
+  https://arxiv.org/abs/2208.00469                             doi: 10.1051/0004-6361/201424207
+Querry, M. 1987, Chemical Research, Development and           Wakeford, H. R., Sing, D. K., Deming, D., et al. 2018, AJ,
+  Engineering Center, U.S. Army Armament Munitions             155, 29, doi: 10.3847/1538-3881/aa9e4e
+  Chemical Command                                            Wang, D., Miguel, Y., & Lunine, J. 2017, ApJ, 850, 199,
+Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834,    doi: 10.3847/1538-4357/aa978e
+  151, doi: 10.3847/1538-4357/aa4f6c                          Wang, J., Fischer, D. A., Horch, E. P., & Huang, X. 2015,
+Richard, C., Gordon, I., Rothman, L., et al. 2012, JQSRT,      ApJ, 799, 229, doi: 10.1088/0004-637X/799/2/229
+  113, 1276 ,                                                 Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+  doi: https://doi.org/10.1016/j.jqsrt.2011.11.004             ApJLett, 887, L20, doi: 10.3847/2041-8213/ab5a89
+Rocchetto, M., Waldmann, I. P., Venot, O., Lagage, P. O.,     Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011,
+  & Tinetti, G. 2016, ApJ, 833, 120,                            MNRAS, 413, 1828,
+  doi: 10.3847/1538-4357/833/1/120                              doi: 10.1111/j.1365-2966.2011.18261.x
+Rothman, L., Gordon, I., Barber, R., et al. 2010, JQSRT,
+                                                              Yurchenko, S. N., & Tennyson, J. 2014, MNRAS, 440, 1649,
+  111, 2139 ,
+                                                                doi: 10.1093/mnras/stu326
+  doi: https://doi.org/10.1016/j.jqsrt.2010.05.001
+                                                              Zahnle, K., Marley, M. S., Freedman, R. S., Lodders, K., &
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2022,
+                                                                Fortney, J. J. 2009, ApJL, 701, L20,
+  arXiv e-prints, arXiv:2211.10487.
+                                                                doi: 10.1088/0004-637X/701/1/L20
+  https://arxiv.org/abs/2211.10487
+

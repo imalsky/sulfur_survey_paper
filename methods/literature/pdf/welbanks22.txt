@@ -1,0 +1,2045 @@
+Draft version August 2, 2024
+Typeset using LATEX twocolumn style in AASTeX63
+
+On the Application of Bayesian Leave-One-Out Cross-Validation to Exoplanet Atmospheric Analysis
+Luis Welbanks,1, ∗ Peter McGill,2 Michael Line,1 and Nikku Madhusudhan3
+1 School of Earth & Space Exploration, Arizona State University, Tempe, AZ, 85257, USA
+2 Department of Astronomy & Astrophysics, University of California, Santa Cruz, CA, 95064,USA
+
+arXiv:2212.03872v2 [astro-ph.EP] 1 Aug 2024
+
+3 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge, CB3 0HA, UK
+
+(Accepted December, 2022)
+
+Submitted to AJ
+ABSTRACT
+Over the last decade exoplanetary transmission spectra have yielded an unprecedented understanding
+about the physical and chemical nature of planets outside our solar system. Physical and chemical
+knowledge is mainly extracted via fitting competing models to spectroscopic data, based on some
+goodness-of-fit metric. However, current employed metrics shed little light on how exactly a given
+model is failing at the individual data point level and where it could be improved. As the quality of
+our data and complexity of our models increases, there is an urgent need to better understand which
+observations are driving our model interpretations. Here we present the application of Bayesian leaveone-out cross validation to assess the performance of exoplanet atmospheric models and compute the
+expected log pointwise predictive density (elpdLOO ). elpdLOO estimates the out of sample predictive
+accuracy of an atmospheric model at data point resolution providing interpretable model criticism.
+We introduce and demonstrate this method on synthetic HST transmission spectra of a hot Jupiter.
+We apply elpdLOO to interpret current observations of HAT-P-41b and assess the reliability of recent
+inferences of H− in its atmosphere. We find that previous detections of H− are dependent solely
+on a single data point. This new metric for exoplanetary retrievals complements and expands our
+repertoire of tools to better understand the limits of our models and data. elpdLOO provides the
+means to interrogate models at the single data point level, a prerequisite for robustly interpreting the
+imminent wealth of spectroscopic information coming from JWST.
+Keywords: methods: data analysis — planets and satellites: atmospheres — techniques: spectroscopic
+
+1. INTRODUCTION
+
+Our understanding of exoplanet atmospheres has fundamentally changed in the last decade due to the
+plethora of space- and ground-based spectroscopic observations of transiting exoplanets from facilities such as
+the Hubble Space Telescope (HST, e.g., Deming et al.
+2013; McCullough et al. 2014; Sing et al. 2016), the
+Spitzer Space Telescope (e.g., Désert et al. 2011; Pont
+et al. 2013; Stevenson et al. 2017), the Very Large Telescope (VLT, e.g., Nikolov et al. 2016; Sedaghati et al.
+2017), among others (e.g., Chen et al. 2017; Rackham
+luis.welbanks@asu.edu
+∗ NHFP Sagan Fellow
+
+et al. 2017; Chen et al. 2018; Espinoza et al. 2019; von
+Essen et al. 2019). In particular, the transmission spectra of exoplanets, which encode the apparent change in
+planetary size as a function of wavelength, have provided
+us with important constraints on the chemical composition of exoplanet atmospheres (e.g., Charbonneau et al.
+2002; Deming et al. 2013; Sing et al. 2016), information
+regarding the prevalence of clouds and hazes (e.g., Pont
+et al. 2008; Nikolov et al. 2016; Kreidberg et al. 2014a;
+Benneke et al. 2019), and other atmospheric properties
+at the day-night terminator of the planet (see e.g., Madhusudhan 2019, for a review).
+The interpretation of these observations is routinely
+performed by means of model fitting and comparison techniques, i.e., atmospheric retrievals. Currently,
+
+2
+
+Welbanks, McGill, Line & Madhusudhan
+
+atmospheric retrievals using Bayesian inference methods are widely employed to obtain parameter estimates
+from transit spectra (see e.g., Madhusudhan 2018, for
+a review). Through comparing competing atmospheric
+models, multiple chemical species have been identified
+and proposed as the cause of observed absorption features (e.g., Nikolov et al. 2016; Sedaghati et al. 2017;
+Chen et al. 2017). The retrieved constraints have enabled initial results on the abundances of these chemical
+species (e.g., Kreidberg et al. 2014b; Barstow et al. 2017;
+MacDonald & Madhusudhan 2017), as well as comparative studies searching for trends in the composition of
+exoplanet atmospheres (e.g., Madhusudhan et al. 2014;
+Pinhas et al. 2018; Fisher & Heng 2018; Welbanks et al.
+2019). Fundamentally, the conclusions drawn from exoplanetary atmospheric retrievals always depend on a
+comparison between competing models.
+However, the inferences and conclusions made using
+these techniques can be conflicting. For instance, while
+a chemical species may be inferred using a specific data
+set and modeling strategy (e.g., Sedaghati et al. 2017;
+Chen et al. 2017), observations of the same planet obtained with different facilities and interpreted with different models, may not lead to the same conclusions
+(e.g., Espinoza et al. 2019; Spake et al. 2021). Likewise, the resulting best-fit solutions can sometimes be
+incompatible with the observations according to some
+goodness-of-fit metrics (e.g., MacDonald & Madhusudhan 2019; Colón et al. 2020). Interpretations of the
+same observations using different models and model fitting techniques have also led to opposing conclusions
+(e.g., Sing et al. 2016; Barstow et al. 2017; Pinhas et al.
+2019). Overall, these apparent disagreements highlight
+the need for a thorough understanding of the limits of
+our models and the sensitivity of our inferences on the
+spectroscopic observations used.
+It is desirable to have a method to assess the robustness of model inferences and their sensitivity to individual observations. However, existing model assessment
+metrics such as the Bayesian evidence, χ2 , p-value, or
+Bayesian Information Criterion (BIC), provide a single
+global summary value for the performance of the model
+conditioned on the entire dataset (e.g., Madhusudhan &
+Seager 2009; Benneke & Seager 2013; Colón et al. 2020;
+Alderson et al. 2022), making it difficult to shed light
+on which specific observations affect the model performance. Furthermore, these commonly used metrics can
+be hard to interpret as their assessment of the model performance may be at odds with each other (e.g., Colón
+et al. 2020; Lewis et al. 2020; Sheppard et al. 2021).
+Besides these metrics, some studies have used an information content based approach (i.e., quantifying the
+
+change in the state of knowledge by making a measurement, e.g., Line et al. 2012; Batalha & Line 2017) to
+estimate the wavelengths and the precisions required to
+better inform the parameters in atmospheric models of
+transmission spectra. However, these efforts have been
+limited to simple atmospheric models with a small number of parameters. Additionally, the information content
+based approach has yet to be successfully implemented
+as a tool for model comparison and model assessment in
+atmospheric retrievals of transmission spectra.
+There is a need for complementary model performance
+metrics that can assess performance both at the dataset
+and individual data point level. These metrics must take
+into account the sources of uncertainty in our models,
+and be generally applicable to non-linear atmospheric
+models of increasing complexity. Crucially, for their successful application to atmospheric retrievals, these metrics must be computationally inexpensive. The advent
+of such tools is paramount upon the imminent data release from the James Webb Space Telescope (JWST) at
+wavelengths inaccessible by existing facilities and at unprecedented precisions (e.g., Greene et al. 2016). Such a
+model performance metric is also key to ensure reliable
+and robust inferences and conclusions from current and
+upcoming observations.
+In this paper, we explore the application of the expected log pointwise predictive density estimated by
+Bayesian leave-one-out cross-validation (elpdLOO ) as an
+interpretable model selection, comparison, and criticism
+tool. While elpdLOO is starting to be applied in some areas of astronomy (e.g., Morris et al. 2021; Meier Valdés
+et al. 2022; McGill et al. 2022; Neil et al. 2022), has
+yet to be used in the context of atmospheric retrievals
+of transmission spectra. elpdLOO (e.g., Vehtari & Ojanen 2012) is a metric that quantifies the out of sample
+predictive accuracy of a model, e.g., how well does the
+model predict unseen data. This Bayesian metric can
+provide an indication of model performance at the data
+point or dataset level. Besides single-model assessment,
+elpdLOO is a powerful tool for model comparison as it
+can highlight the relative performance of two models at
+the data point resolution. Using the Pareto Smoothed
+Importance Sampling (PSIS; Vehtari et al. 2015) approximation for elpdLOO we demonstrate that this metric is computationally feasible for exoplanet atmospheric
+models.
+We begin by summarizing the method of atmospheric
+retrievals as well as the advantages and disadvantages
+of the statistical metrics currently employed for model
+selection in Section 2. In Section 3 we introduce the
+concept of Bayesian cross validation and the algorithm
+to compute elpdLOO . We explain our atmospheric re-
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+trieval setup in Section 4 and in Section 5 we demonstrate the power of elpdLOO in atmospheric retrievals
+of transmission spectra by testing elpdLOO on synthetic
+observations of a hot Jupiter. Then, we use elpdLOO
+to assess the robustness of recent inferences of the hydrogen anion H− in the atmosphere of the hot Jupiter
+HAT-P-41b in Section 6. We conclude by summarizing
+our findings and exploring future research directions in
+Section 7.
+2. MODEL ASSESSMENT IN EXOPLANET
+
+ATMOSPHERIC RETRIEVALS
+Atmospheric retrieval frameworks are powerful tools
+to infer the atmospheric properties of an exoplanet from
+its spectrum. At their core these tools couple an atmospheric model describing the physical state of the planetary atmosphere, a prior distribution over the possible
+values of the model parameters, and a parameter estimation scheme. Although a wide range of parameter
+estimation schemes have been used (see e.g., Madhusudhan 2018, for a review), nested sampling (e.g., Skilling
+2006; Feroz et al. 2009; Buchner et al. 2014) prevails in
+the literature.
+2.1. Frequentist Hypothesis Testing
+Fit quality metrics like χ2 and corresponding p-values
+are commonly used in retrieval studies to assess whether
+or not a model adequately explains the data (e.g., Colón
+et al. 2020; Lewis et al. 2020; Sheppard et al. 2021;
+Alderson et al. 2022). Studies generally compute the
+reduced χ2 , χ2red = χ2M /ν where ν is the degrees of freedom, and values greater than one are considered “poor”
+fits, while values smaller than one are considered an
+overfit (Andrae et al. 2010). Similarly, the p-value is interpreted as the probability that random noise can result
+in the observed data given that the model being tested
+is true, with some studies considering p-values < 10−3
+indicative of “poor” fits (e.g., Colón et al. 2020).
+However, these fit quality metrics have two main pitfalls within the context of atmospheric retrievals. First,
+the atmospheric models used in exoplanetary retrievals
+are not linear in their parameters. As a result, estimating the true number of degrees of freedom of a given
+model to compute χ2red is not possible. Second, current studies ignore the uncertainty in the estimate of
+χ2 which in practice can be difficult to estimate. These
+limitations affect estimates of the p-value as this metric
+relies on the assumption that χ2 statistics are appropriate for the model being tested. Furthermore, the pvalue penalizes complex models with a large number of
+parameters, likely resulting in a preference for simpler
+and possibly incomplete models.
+
+3
+
+2.2. Bayesian Hypothesis Testing
+More recently, model comparison/selection using
+the Bayesian Evidence1 (e.g., Benneke & Seager 2013;
+Sedaghati et al. 2017; Welbanks & Madhusudhan 2021a)
+has become customary due to nested sampling techniques which permit its computation (e.g., Skilling 2006;
+Feroz et al. 2009; Buchner et al. 2014). This metric is
+computed by taking the ratio of evidences (also know
+as the Bayes’ factor) between two models. Additionally, the difference in evidence between models has been
+mapped to a commonly used ‘sigma’ scale and introduced to the field of exoplanetary retrievals by Benneke
+& Seager (2013). Besides its straightforward computation, Bayesian model evidence has the appealing property of penalizing model complexity that is not supported by the data effectively applying Occam’s razor
+to model selection.
+Bayesian metrics allow the incorporation of prior information about a parameter when calculating the probability distribution of interest. Under pathological circumstances, this key feature could be misused by a practitioner. For instance, a different choice of prior, e.g.,
+to one more or less informative, will result in a different Bayesian evidence due to the associated change
+in prior space, and may lead to a different interpretation regarding the model preference. This presents a
+challenge in the context of exoplanet atmosphere because commonly, the priors for the model parameters
+(e.g., chemical abundances, P-T profile parameters, etc.)
+have somewhat arbitrary boundaries and vary significantly different between studies. For instance, changing the priors on a given chemical species (e.g., H2 O)
+from uniform in log-space (e.g., -1 to -12, see e.g., Welbanks & Madhusudhan 2019) to a prior motivated by
+the species’ thermo-chemical equilibrium expectations
+(e.g., logarithmic from -2 to -4) would significantly reduce the prior space and could result in a very different
+model evidence and associated interpretation, without
+necessarily changing any posterior inferences. Therefore, improper use of these Bayesian metrics through
+e.g., inappropriate prior choices, can propagate through
+to the Bayes factor, and potentially affect the reported
+detection significance.
+3. LEAVE-ONE-OUT CROSS-VALIDATION
+
+The model assessment metrics described in Section 2
+provide a single value shedding little light on exactly
+1 The Bayesian Information Criterion (BIC), which is an approxi-
+
+mation to the Bayesian Evidence, has also been used in the field
+to perform model comparison/selection (e.g., Sotzen et al. 2020;
+Spake et al. 2021; Alderson et al. 2022)
+
+4
+
+Welbanks, McGill, Line & Madhusudhan
+
+where and how each model is failing or performing well.
+From this single number, it is non-trivial to estimate
+whether the models would perform better or worse at
+other wavelengths, or to estimate which parts of the data
+are driving our inferences. To overcome these challenges,
+we propose the application of Bayesian Leave-one-out
+cross-validation to compute the expected log pointwise
+predictive density (elpdLOO ) to aid interpretation of atmospheric retrievals. In the rest of this section we closely
+follow Vehtari et al. (2017), and outline the theory behind elpdLOO .
+Consider an atmospheric model M, which is being
+fit to a spectroscopic data set D. Here D = {Di }N
+i=1
+is the set of N spectroscopic data points where, Di =
+{∆i , σ∆i } comprised of a transit depth (∆i ), and transit
+depth error (σ∆i ) pair, at a wavelength λi . Then, using
+Bayes’ theorem the posterior distribution for each of the
+⃗ for a given model (M) is
+model parameters (θ)
+⃗
+p(θ|D,
+M) =
+
+⃗ M)p(θ|M)
+⃗
+p(D|θ,
+.
+p(D|M)
+
+(1)
+
+⃗ M) is the likelihood and represents the
+Here, p(D|θ,
+probability of observing the data (D) given a specific
+⃗ The likelihood is multiset of model parameters (θ).
+⃗
+plied by the prior distribution p(θ|M)
+and divided by
+the Bayesian model evidence p(D|M). A retrieval uses
+the likelihood and prior to compute estimates for the
+Bayesian model evidence and posterior distributions for
+the model’s parameters.
+To complement existing model selection and criticism,
+we introduce the leave-one-out expected log posterior
+predictive density elpdLOO obtained by Bayesian crossvalidation. Bayesian leave-one-out cross-validation is
+one way to estimate the out of sample predictive accuracy of a model (i.e., the expected log pointwise predictive density, see e.g., Gelman et al. 2014, for a review).
+Bayesian leave-one-out cross-validation works by fitting
+a given model M to D−i , the full data set (D) with the
+ith data point, Di , left out. The posterior distribution
+of the fit it used to assess how well the left out data
+point is predicted. This procedure is then repeated for
+each data point in turn. Ultimately, this allows each
+data point to be scored on how well it is predicted by
+a given model conditioned on the rest of the dataset.
+These data point scores can then be compared pairwise
+between competing models or totaled over the data set
+to give an indication of overall model performance. The
+elpdLOO for Di is the expected log posterior predictive
+density,
+elpdLOO,i,M = log p(Di |D−i , M).
+
+(2)
+
+The posterior predictive density can be calculated by
+taking the expectation of the likelihood of the Di with
+respect to the posterior of the model fitted to D−i ,
+p(Di |D−i , M) =
+
+Z
+
+⃗ M)p(θ|D
+⃗ −i , M)dθ.
+⃗
+p(Di |θ,
+
+(3)
+
+The elpdLOO score quantifies how well the model fit
+to the data (i.e., trained model under the chosen prior),
+performs on unseen data where each data point is left
+out in turn. On the other hand, the Bayesian evidence
+quantifies the probability of the data agreeing with the
+specified model under the chosen prior. Therefore, they
+are fundamentally different quantities that when used
+together can enrich our understanding of our models and
+their ability to explain the data.
+In practice, if we have S samples from the posterior distribution obtained by fitting the model to D−i
+s
+({θ̂−i
+}Ss=1 ), we can estimate the posterior predicted density of Di with,
+S
+
+p(Di |D−i , M) =
+
+1X
+s
+p(Di |θ̂−i
+, M).
+S s=1
+
+(4)
+
+All data point scores can be totaled over the full data
+set to give a indication of overall model performance,
+elpdLOO,M =
+
+N
+X
+
+elpdLOO,i,M .
+
+(5)
+
+i=1
+
+Two competing model’s (M1 , M2 ) overall performance
+can be computed by taking the difference in elpd score
+with,
+∆elpdLOO,M1 ,M2 = elpdLOO,M1 − elpdLOO,M2 .
+
+(6)
+
+Here, a positive ∆elpdLOO,M1 ,M2 would mean that M1
+has the better out of sample predictive performance.
+In principle, calculating the exact elpdLOO score
+would require fitting the model to infinite data. Therefore, the assumption here is that the N data points used
+to calculate the elpdLOO score come from a larger population making it possible to calculate their standard
+error (SE). The SE of the estimated elpdLOO score is
+SE(elpdLOO,M ) =
+
+q
+
+N VN
+i=1 (elpdLOO,i,M ),
+
+(7)
+
+while the SE for the difference between two scores is
+given by,
+SE(∆elpdLOO,M1 ,M2 )
+q
+= N VN
+i=1 (elpdLOO,i,M1 − elpdLOO,i,M2 ).
+
+(8)
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+Here, V is the variance operator.
+Naive computation of all elpdLOO,i,M terms for a
+given model would be computationally expensive. This
+is because each term requires a full Bayesian refit of
+the model to obtain posterior samples. Overall, N full
+Bayesian fits would be required. In the case of exoplanet atmospheric modeling, N ≈ 100 − 1000 and one
+Bayesian refit, typically performed with nested sampling, can take ≳ 27 Central Processing Unit (CPU)
+hours (e.g., Zhang et al. 2020). This required computation is clearly prohibitive, therefore, we have to turn
+to the Pareto Smoothed Importance Sampling (PSIS;
+Vehtari et al. 2015) approximation outlined in (Vehtari
+et al. 2017) to calculate elpdLOO,i,M 2 .
+We defer a detailed explanation of the PSIS approximation to Appendix A.1, but briefly outline the method
+here following Vehtari et al. (2015) and Vehtari et al.
+(2017). PSIS allows us to approximately compute all
+elpdLOO,i,M for a model without having to refit the
+model N times. When using the PSIS approximation,
+the model is fit to the whole data once (e.g., one retrieval) and the posterior samples from this single inference are re-weighted using importance sampling to
+approximate the effect of leaving each data point out
+in turn. Instead of raw importance weights being using in the approximation, the distribution of importance weights is fitted with a Pareto distribution (Zhang
+& Stephens 2009) and a set of smoothed importance
+weights is drawn from this distribution and used. This
+is called PSIS and it serves two purposes. Firstly, PSIS
+acts to stabilize the importance sampling approximation by removing extreme weights that can dominate
+and make the importance sampling approximation unreliable (Vehtari et al. 2015). Secondly, the fitted shape
+parameter of the Pareto distribution, k, traces the number of finite moments of the importance weights distribution and acts as diagnostics on the reliability of the
+importance sampling approximation. For LOO, k identifies cases when the posterior distribution changes significantly upon removing a data point and, therefore,
+the importance sampling approximation would be unreliable and should not be used. Vehtari et al. (2015) determined empirically that PSIS estimates were reliable
+for k ⪅ 0.7. In the case of LOO, the PSIS approximation is used for each data point where k < 0.7. For
+data points where k ≥ 0.7, the PSIS approximation is
+likely to be unreliable, so a full refit of the model is performed and used to calculate elpdLOO,i,M . Overall, this
+2 We used the code available at https://github.com/avehtari/PSIS
+
+for the PSIS approximation. The relevant PSIS methods are also
+available in the Arviz python package (Kumar et al. 2019).
+
+5
+
+allows all elpdLOO,i,M terms to be computed with less
+than N refits of the model. For brevity, in what follows
+elpdi,M ≡ elpdLOO,i,M .
+3.1. Limitations and other considerations
+Bayesian leave-one-out cross-validation presents an
+additional tool for model criticism and comparison
+within the context of atmospheric retrievals. This tool
+allows us to compare two models on a per-data-point
+scale, but as with any other model comparison metric,
+it cannot be used in isolation to argue definitively for or
+against a detection of a spectral feature in an exoplanet
+atmosphere. The reliability of an inference can only be
+robustly established by considering multiple model comparison and criticism tools and metrics.
+For instance, elpdLOO,M does not penalize for model
+complexity. Therefore, when trying to assess two models with varying degrees of complexity, Bayesian leaveone-out cross-validation could be used alongside metrics
+that have a built in Occam’s razor such as the Bayesian
+evidence. Additionally, as is the case for existing analysis using the Bayesian evidence, when the set of possible
+models is large, model comparison with elpdLOO,M may
+result in a combinatorial explosion of possible pairwise
+combinations.
+Additionally, the difference in elpdLOO,M score
+(Equation 6) between different pairs of models can
+be difficult to interpret and has not been commonly
+mapped to a ‘sigma’ scale as other model comparision
+metrics have. Moreover, the standard error for the difference between two scores (Equation 8) comes from the
+consideration that we are estimating the LOO predictive accuracy of a model using a finite sample of N
+data points (see e.g., Vehtari et al. 2017). As such,
+the standard error estimate may be inaccurate if the
+number of observations is limited (see e.g., Sivula et al.
+2020, for a discussion on the uncertainty in elpd estimates). Therefore, we caution against using the difference of elpdLOO,M scores in units of standard errors as
+a proxy for sigma significance, but it can be useful to visualize the relative performance of different models. We
+further explore this and other future considerations in
+Section 7.2.
+4. ATMOSPHERIC RETRIEVAL SETUP
+
+First, we demonstrate the use of elpd on synthetic
+HST STIS and HST WFC3 observations, the common
+observational setup in the pre-JWST era, to obtain intuition for the information that this metric can provide as
+well as demonstrate its conformance with prior expectations. Then, we apply this tool to the interpretation of
+current observations of the transiting hot Jupiter HATP-41b (Hartman et al. 2012) obtained with HST WFC3
+
+6
+
+Welbanks, McGill, Line & Madhusudhan
+
+UVIS G280, HST WFC3 G141, and Spitzer IRAC from
+Wakeford et al. (2020) and Lewis et al. (2020) spanning
+the wavelength range 0.2 to 5.0 µm. Particularly, we
+assess the previous detection of H− absorption in the
+planet’s atmosphere – a result in significant discrepancy
+with thermo-chemical expectations.
+The observations are interpreted using Aurora (Welbanks & Madhusudhan 2021a) with the atmospheric forward model following the standard prescription in Welbanks & Madhusudhan (2019); Welbanks et al. (2019)
+and Welbanks & Madhusudhan (2021a). The model atmosphere is divided into 100 layers equally spaced logarithmically from 10−6 -102 bar. The Bayesian inference is
+performed using the nested sampling algorithm (Skilling
+2004) through MultiNest (Feroz et al. 2009) and the
+Python package PyMultiNest (Buchner et al. 2014).
+4.1. Synthetic Observations
+We generate synthetic HST-STIS and HST-WFC3
+synthetic observations assuming spectral resolutions and
+precisions comparable to existing observations (e.g.,
+Sing et al. 2016), generally following the procedure described in Welbanks & Madhusudhan (2021b). First, we
+generate spectra at a higher resolution of R ∼ 13, 000
+on average, from 0.3–2.0 µm sampled line-by-line, and
+solving radiative transfer in transmission geometry. The
+resulting spectra is used to produce a binned spectrum
+following the methods outlined in Pinhas et al. (2018).
+The resulting binned spectra has a resolution and precision of RHST−STIS = 20 and 100 ppm, respectively,
+for HST-STIS, and RHST−WFC3 = 60 and 50 ppm for
+HST-WFC3. The synthetic observations include Gaussian scatter.
+The synthetic observations are generated for a planet
+with the same system parameters as HD 209458b (e.g.,
+Rp = 1.359RJ , Mp = 0.685MJ , and Rstar = 1.155R⊙
+Torres et al. 2008). The model generating the synthetic data assumes a clear, H2 -rich, isothermal atmosphere at the equilibrium temperature of the planet
+Teq = 1450 K, with solar abundances of H2 O, Na,
+and K (i.e., log(XH2 O ) = −3.3, log(XNa ) = −5.76,
+log(XK ) = −6.97, e.g., Asplund et al. 2009). We assume a reference pressure for the planetary radius of 10
+bar.
+4.2. Atmospheric Model
+Our atmospheric model computes radiative transfer
+in a parallel-plane planet atmosphere in transmission
+geometry in hydrostatic equilibrium. The chemical absorbers considered in this work are H2 O (Rothman et al.
+2010), Na (Allard et al. 2019), K (Allard et al. 2016),
+CrH (Bauschlicher et al. 2001), AlO (Patrascu et al.
+
+2015), VO (McKemmish et al. 2016), bound-free H−
+(John 1988), and H2 -H2 and H2 -He collision induced
+absorption (CIA; Richard et al. 2012).
+First, to test the implementation of elpd, we use a similar model to the one that generated the synthetic observations. Namely, the atmospheric model considers absorption due to H2 O, Na, and K, with the volume mixing
+ratio of each species as a free parameter. The PressureTemperature (P-T) profile is assumed to be isothermal,
+with 1 free parameter for the atmospheric temperature
+and 1 free parameter for the reference pressure (Pref. ) at
+the assumed planet radius of Rp = 1.359RJ . Instead of
+assuming a clear atmosphere, the model considers the
+presence of inhomogeneous clouds and hazes following
+the generalized parameterization in Welbanks & Madhusudhan (2021a) using one fraction for the combined
+effects of clouds and hazes. In total, this model has 9
+free parameters: 3 chemical species, 1 isothermal temperature, 1 reference pressure, and 4 parameters for inhomogeneous clouds and hazes.
+Second, we implement the same atmospheric model
+used by Lewis et al. (2020) to interpret the HAT-P-41b
+observations and used to infer a ≳ 2.6σ detection of H−
+(i.e., their “minimal” model setup). This atmospheric
+model has an isothermal, clear atmosphere with absorption due to H2 O, Na, CrH, AlO, VO, and H− . Following
+Lewis et al. (2020), we retrieve the planetary radius for
+a reference pressure at 10 bar. In total, this model has
+8 parameters: 6 chemical species, 1 for the isothermal
+temperature of the atmosphere, and 1 for Rp,ref. . We
+follow the retrieval setup from Lewis et al. (2020) to
+enable a direct comparison with their results suggesting
+the presence of significant H− opacity in the atmosphere
+of HAT-P-41b.
+5. INTERROGATING A KNOWN MODEL
+
+Before applying elpd to real spectroscopic data, we
+first build intuition by computing this metric on the
+synthetic data described in Section 4.1. In this case
+we know the true underlying model that generated the
+data. By knowing the true model and the physical properties it represents, we can sense check the elpd score in
+the context of exoplanet atmospheric models, and build
+intuition on how to apply it to real data sets. In this
+section we use the atmospheric model explained in Section 4.2 considering 3 chemical absorbers, an isothermal
+atmosphere, an the possibility of inhomogeneous clouds
+and hazes. In what follows we compute the elpd score
+using the PSIS approximation and found it to be accurate and significantly faster than the naive method of
+computing elpd saving ≈ 4, 000 CPU hours of computation (see Appendix A.2).
+
+7
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+
+1.64
+
+Median retrieved model
+1σ
+2σ
+
+8.5
+
+1.62
+
+8.0
+1.60
+
+7.5
+
+1.58
+1.56
+1.54
+
+elpdi ,Reference
+
+Transit Depth (%)
+
+1.66
+
+7.0
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+1.2
+
+1.4
+
+1.6
+
+1.8
+
+Wavelength (µm)
+Figure 1. Reference model fit and simulated data as described in Section 5. Each of the data points are colored by their PSIS
+approximated elpd score (elpdi,Reference ). Data points with a lighter (more yellow) color have a higher elpd score and are better
+predicted by the model when left out.
+
+As commonly performed in the exoplanetary atmospheric retrieval literature, we compare a ‘reference
+model’ with the highest degree of complexity, to a series
+of less complex models for which one or more parameters, or model components, have been removed. Here,
+our ‘reference model’ is described in Section 4.2 and is
+similar to the model that generated the synthetic observations. Namely, our reference model considers absorption due to H2 O, Na, K, an isothermal P-T profile,
+and the possibility of inhomogeneous clouds and hazes.
+Then, we compare this reference model to four other
+models: 1) same as reference model but without H2 O
+absorption, 2) same as reference model but without Na
+absorption, 3) same as reference model but without K
+absorption, and 4) same as reference model but without
+the presence of inhomogenous clouds and hazes.
+Performing the model comparison using the difference
+of the Bayesian evidence and converting it to a ‘detection significance’ as commonly performed in the literature (e.g., Benneke & Seager 2013; MacDonald & Madhusudhan 2017; Welbanks & Madhusudhan 2021a) results in a model preference for H2 O of 27σ, Na of 6σ,
+K of 2σ, while the inclusion of inhomogeneous clouds in
+the model is not preferred at a 2σ level. This comparison of the Bayesian evidence supports the known input
+of the model generating the data: the presence of H2 O,
+Na, and K. Additionally, the Bayesian evidence comparison indicates that the additional model complexity
+associated with including the presence of inhomogeneous
+clouds and hazes is not supported by the data.
+
+Despite the three chemical components being present
+in the true model generating the data, their associated
+‘detection significances’ are substantially different. This
+may be due to the fact that a large number of data points
+cover the broad H2 O absorption features while the main
+features due to Na and K are only encompassed by a
+few spectral bins. However, this information is not provided by the model comparison metric by itself. Additionally, the interpretation of a ‘detection significance’
+higher than 10σ (i.e., a probability of 1-7×10−24 , e.g.,
+MacDonald & Madhusudhan 2019) is difficult as it represents the relative preference between two models which
+may be equally incorrect. Finally, the difference in the
+Bayesian evidence does not provide any information at
+the data-point (or spectral feature) resolution about the
+strengths or deficiencies of the model.
+Detailed information about the model performance at
+the per-data-point level can be teased out using the elpd
+metric. Figure 1 shows the retrieved median model and
+the confidence intervals of the retrieval using the reference model on the synthetic observations. The synthetic
+observations have been color coded by their elpd score.
+The darker blue spectral points in Figure 1 have a lower
+elpd score than the bright yellow points, and are comparatively worse predicted by the atmospheric model,
+when left out of the fit. For instance, the elpd score
+suggests that the spectral point at 1.27µm, which has
+the lowest elpd score of 6.7, is the worst explained by
+the model as shown by the data fit, where it is far away
+from the model.
+
+8
+
+1.62
+1.60
+1.58
+1.56
+1.54
+
+H2O Comparison
+0.5
+
+1.0
+
+1.5
+
+Transit Depth (%)
+
+1.66
+2 σ Reference
+2 σ No K
+
+1.64
+1.62
+1.60
+1.58
+1.56
+1.54
+
+K Comparison
+0.5
+
+1.0
+
+1.5
+
+0.40
+0.34
+0.28
+0.23
+0.17
+0.11
+0.06
+0.00
+−0.06
+−0.11
+
+Wavelength (µm)
+
+2 σ Reference
+2 σ No Na
+
+Na Comparison
+0.5
+
+1.0
+
+1.5
+
+2 σ Reference
+2 σ No Clouds
+
+Clouds Comparison
+0.5
+
+1.0
+
+1.5
+
+10
+9
+8
+7
+6
+4
+3
+2
+1
+0
+
+0.10
+0.06
+0.03
+0.00
+−0.03
+−0.06
+−0.10
+−0.13
+−0.16
+
+elpdi ,Reference − elpdi ,No Clouds
+
+1.64
+
+39
+35
+30
+26
+22
+17
+13
+9
+4
+0
+
+elpdi ,Reference − elpdi ,No Na
+
+2 σ Reference
+2 σ No H2O
+
+elpdi ,Reference − elpdi ,No K
+
+Transit Depth (%)
+
+1.66
+
+elpdi ,Reference − elpdi ,No H2O
+
+Welbanks, McGill, Line & Madhusudhan
+
+Wavelength (µm)
+
+Figure 2. Comparison between the reference model (purple) and simpler models (green) with shaded regions showing their
+retrieved 2σ confidence intervals. The synthetic observations are color coded by their ∆elpd score following Equation 6, between
+the reference model and models without H2 O (top left), Na (top right), K (bottom left), and inhomogeneous clouds and hazes
+(bottom right). Data points with larger positive ∆elpd scores (redder points) indicate that the reference model is better
+at explaining them. H2 O absorption preferentially explains data points at ∼ 1.1-1.7µm, Na absorption at ∼ 0.6µm, and K
+absorption at ∼ 0.8µm, in agreement with expectations. The increase in the predictive performance of the model (the numerical
+scale of the color map) is largest due to H2 O, followed by Na, and K; the inclusion of inhomogeneous clouds and hazes in the
+model does not improve the predictive performance of the model for this input cloud free atmosphere.
+
+The primary utility of elpd lies in model comparison.
+As such, Figure 2 shows the per-data-point difference in
+elpd score (∆elpd score) between the reference model
+and the less complex models used3 . Additionally, Figure 2 shows the retrieved confidence interval for each
+of the models compared. The top left panel, showing
+the comparison of the models including and not including H2 O absorption, has the highest difference in elpd
+scores. The magnitude of the difference is then followed
+by the models comparing the presence of Na, then K,
+and finally the presence of inhomogeneous clouds and
+hazes.
+3 The elpd scores for all models are calculated using the PSIS ap-
+
+proximation. The Pareto k values for all data points for all models are < 0.7 indicating that the approximation is reliable.
+
+In agreement with intuition, the top left panel of Figure 2 shows that the spectral signatures of H2 O in the
+near-infrared are responsible for the better performance
+of our model in the HST-WFC3 region (1.1 − 1.7µm)
+of our synthetic observations. Similarly, the top right
+and bottom left panels of Figure 2 show that the models with Na and K absorption improve the model performance near 0.59µm and 0.77µm, respectively. Here,
+and unlike the H2 O case for which the largest difference in elpd scores closely follow the influence of the
+broadband molecular features, the largest difference in
+elpd score follows the points near the sharp Na and K
+doublets. Finally, the presence of inhomogeneous clouds
+and hazes do not improve the model performance significantly and have the smallest difference in elpd scores
+per data point of all models considered.
+The difference in elpd scores as shown in Figure 2 allows us to diagnose the performance of the models on a
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+
+6
+
+∆elpd/SE
+
+4
+2
+
+Increased
+predictive
+performance
+
+↑
+↓
+
+0
+−2
+−4
+
+Decreased
+predictive
+performance
+
+H2 O
+Na
+K Clouds
+Adding Model Component
+
+Figure 3. Predictive model performance quantified by the
+sum of the ∆elpd scores (Equation 6) over the entire dataset
+divided by their standard error (SE, Equation 8) see Table
+1. The ∆elpd scores are computed by the difference in elpd
+score between the reference model and models without H2 O
+(blue), Na (orange), K (green), and inhomogeneous clouds
+and hazes (red). Positive values indicate an increase in the
+predictive performance of the reference model due to the addition of the specific model component. On the other hand,
+negative values indicate a decreased predictive performance
+of the model due to the inclusion of the specific model component.
+
+per-data-point level and understand the regions of the
+data where our model may be under-performing relative
+to other models. A smaller difference in elpd scores indicates a similar performance between the models considered. Additionally, this metric allows us to infer which
+subset of the data are responsible for the preference of
+one model over the other, e.g., infrared HST-WFC3 observations are responsible for the preference of models
+with H2 O absorption.
+Finally, we can compare the difference in elpd scores
+between two or more pairs of models. Figure 3 shows
+the total difference in elpd scores between the reference
+model and the less complex models in units of their standard error (i.e., Equations 6 normalized by Equation 8).
+Figure 3 shows that the model component responsible
+for the largest increase in the predictive performance of
+our reference model is H2 O absorption. Relative to no
+improvement in model performance (i.e., a elpd difference of zero), the inclusion of H2 O absorption improves
+the out of sample predictive performance of the model
+by ∼ 5 standard errors. This improvement is followed
+by Na (∼ 2 standard errors) and K (∼ 2 standard errors). On the other hand, the inclusion of inhomogeneous clouds and hazes decreased the predictive performance of the model at ∼ 1.5 standard errors.
+
+9
+
+Table 1 summarizes these results alongside other common model comparison metrics for our analysis of these
+synthetic observations. Despite the similarities between
+the Log Evidence and the elpd score, or the ∆elpd score
+divided by its standard error and the ‘detection significance’ in σ–units, we caution against interpreting them
+as interchangeable quantities as explained in Section 3.
+Importantly, we compute the standard error (i.e., the
+uncertainty) of the reported ∆elpd score, unlike the detection significance which is rarely quantified by its numerical uncertainty4 (see Section 3).
+The information provided by the elpd metric for this
+atmospheric model for which we know the true input
+agrees with our expectations. Using this metric enables
+us to identify deficiencies in the models as a function
+of wavelength, e.g., the lack of H2 O absorption fails to
+explain the observations in the near-infrared. Additionally, it provides us a way to quantify the improvement
+in our models by quantifying the out of sample predictive performance of each model and comparing them.
+This demonstration on a well understood atmospheric
+scenario showcases the power of this metric to provide
+us information at the per-data-point level and highlight
+the strengths and deficiencies of our models. Besides
+its application to well understood atmospheric scenarios, elpd can help us diagnose the impact of less understood model considerations such as planet inhomogeneities (e.g., clouds, hazes, and multi-dimensional effects), chemical detections of species with unclear spectroscopic features (e.g., metal hydrides in the optical, or
+H- opacity), and the effects of instrument systematics
+(e.g., correlated and non-Gaussian noise).
+6. THE CASE OF H− IN HAT-P-41B
+
+Having built intuition for the elpd metric, we proceed
+to implement it to the transmission spectrum of the hot
+Jupiter HAT-P-41b spanning the UV to infrared wavelengths from 0.2-5.0 µm. HAT-P-41b is the first hot
+Jupiter for which significant H− absorption has been
+invoked as the most robust explanation for its transmission spectrum by Lewis et al. (2020). With a retrieved
+H− abundance several orders of magnitude larger than
+thermochemical equilibrium expectations (e.g., Kitzmann et al. 2018; Parmentier et al. 2018), understanding the robustness and reliability of this inference is
+paramount. By implementing the elpd metric to the
+4 By numerical uncertainty, we mean the uncertainty in the model
+
+evidence due to the algorithm used to estimate this quantity,
+e.g., the log evidence uncertainty as determined by the nested
+sampling output. Accounting for these numerical uncertainties
+can change the reported detection significance by up to ∼ 0.5σ
+in some cases.
+
+10
+
+Welbanks, McGill, Line & Madhusudhan
+Table 1. Summary Statistics of Retrieval on Synthetic Observations
+Model
+Reference
+No H2 O
+No Na
+No K
+Clear atmosphere
+
+χ2
+0.90
+19.47
+1.76
+0.95
+0.81
+
+DOF
+37
+38
+38
+38
+41
+
+p-value
+
+Log Evidence
+
+DS
+
+BIC
+
+elpd Score
+
+∆elpd Score (SE)
+
+366.4
+7.3
+348.2
+365.6
+367.4
+
+Ref.
+27σ
+6σ
+2σ
+N/A
+
+67.65
+770.50
+97.65
+66.74
+52.44
+
+377.7
+6.0
+358.8
+376.6
+378.2
+
+Ref.
+371.7 (75.5)
+18.9 (10.4)
+1.2 (0.6)
+−0.5 (0.3)
+
+−1
+
+6.48 × 10
+→0
+2.53 × 10−3
+5.57 × 10−1
+7.98 × 10−1
+
+Note—DS means Detection Significance. The DS is defined for a pair of models with a ratio of evidences (e.g.,
+Bayes factor) ≥ 1 (e.g., Trotta 2008). N/A means that the DS is not defined since the reference model has a smaller
+evidence than the model being tested, e.g., B<1. The clear atmosphere model is preferred over the reference model
+at 2σ. The p-value for the model without H2 O is too small and tends to zero.
+
+same data and atmospheric setup used to infer the presence of H− , we seek to identify which data points drive
+this possible detection.
+We perform a retrieval following the “minimal” model
+in Lewis et al. (2020), as explained in Section 4.2, as
+this is the setup for which H− was inferred at a ≳ 2.6σ
+level. We perform the retrieval on the combination
+of HST WFC3 G141, Spitzer IRAC observations and
+the HST UVIS G280 data from the jitter decorrelation
+or systematic marginalization treatments in Wakeford
+et al. (2020). We compare our retrieved H− abundances
+and isothermal temperatures to those from Lewis et al.
+(2020) for the same data and model configurations. Furthermore, we compare our derived χ2ν,min and difference
+in Bayesian evidence, translated to a ‘detection significance’ using the formalism in Benneke & Seager (2013)
+as explained in Welbanks & Madhusudhan (2021a), to
+those reported in Lewis et al. (2020).
+When using the UVIS jitter decorrelation data, our
+retrieval does not find evidence of H− absorption (<
+2σ). Our derived ‘detection significance’ of 1.6σ is
+lower by more than 1σ to the reported value of 2.9σ
+by Lewis et al. (2020). Nonetheless, the retrieved
++0.66
+log(H− ) = −9.04−1.17
+and isothermal temperature of
++197
+T= 1008−120 K are consistent with the derived properties by Lewis et al. (2020). Additionally, our χ2ν,min =
+1.55 is very close to χ2ν,min = 1.50 in Lewis et al. (2020).
+The agreement in retrieved properties and χ2ν,min alongside a disagreement in associated ‘detection significance’
+may be the result of dissimilar priors and subtle model
+assumptions between our work and those employed in
+Lewis et al. (2020).
+On the other hand, when considering the systematic
+marginalization HST UVIS G280 observations our retrieval finds a 2.7σ model preference for H− absorption,
+comparable to the 2.6σ for the same model and data
+from Lewis et al. (2020). This configuration retrieves
+
+log(H− ) = −9.32+0.52
+−0.51 for an isothermal temperature
+of T= 984+205
+K
+consistent with Lewis et al. (2020).
+−163
+Likewise, the derived χ2ν,min = 1.83 is comparable to the
+value of χ2ν,min = 1.72 from Lewis et al. (2020). This configuration reproduces the weak-to-moderate evidence of
+H− in HAT-P-41b.
+With the reproduction of the weak-to-moderate detection of H− in HAT-P-41b in mind, we proceed to
+calculate the approximated PSIS elpd values, as explained in Section 3, to quantify out of sample predictive performance for the reference model relative to the
+model without H− absorption. Figure 4 shows the retrieved transmission spectrum and confidence intervals
+for this retrieval, with the data points color coded by
+their ∆elpd score (Equation 6) between the reference
+model including H− absorption and the model without
+H− absorption. Points with a large positive value (redder points) are better explained by the reference model
+with H− (i.e., the reference model has a better out of
+sample predictive performance), while the large negative
+values (bluer points) are better explained by the model
+without H− absorption (i.e., the reference model has a
+worse out of sample predictive performance).
+The data point with the largest ∆elpd = 1.69 in Figure 4 is the Spitzer IRAC point at 3.6 µm, while the
+point with the lowest ∆elpd = −1.56 is at ∼ 1.52 µm
+from HST WFC3 G141. Of the four points with the
+largest ∆elpd, two are from the HST WFC3 G141 observations (i.e., points at ∼ 1.14 µm and ∼ 1.56 µm)
+covering wavelengths at which the spectral contribution
+of H− may be expected (see e.g., Figure 7 in Lewis et al.
+2020), while two fall outside of this spectral range (i.e.,
+points at 3.6 µm and 0.385 µm).
+The Spitzer IRAC point at 3.6 µm, highlighted by
+an arrow in Figure 4, is the point with highest ∆elpd
+score. To assess the robustness of the H− detection in
+HAT-P-41b, we perform an additional retrieval with the
+
+11
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+
+Median retrieved model
+1σ
+2σ
+
+Transit Depth (%)
+
+1.15
+1.10
+
+1.0
+
+0.3
+0.0
+
+1.00
+
+−0.3
+
+↑
+
+0.95
+
+0.85
+0.2
+
+1.3
+
+0.7
+
+1.05
+
+0.90
+
+1.6
+
+HAT-P-41b H− Model Comparison
+HST-UVIS
+0.3
+
+0.4
+
+HST-WFC3
+
+0.5 0.6 0.7 0.8
+
+1.0 1.2 1.4 1.6
+
+SPITZER
+2.0
+
+3.0
+
+4.0
+
+−0.7
+−1.0
+−1.3
+
+elpdi ,Reference − elpdi ,No H−
+
+1.20
+
+5.0
+
+Wavelength (µm)
+Figure 4. Retrieved transmission spectrum of HAT-P-41b for the reference “minimal” model and HST UVIS G280 observations
+with systematic marginalization treatment, HST WFC3 G141, and Spitzer IRAC 3.6µm and 4.5µm observations from Wakeford
+et al. (2020) and Lewis et al. (2020). Data points are color coded by the ∆elpd score between the reference “minimal” model
+and the model without H− absorption. Redder data points (larger positive ∆elpd score) are better explained by the reference
+model with H− absorption while the bluer points (larger negative ∆elpd score) are better explained by the model without H−
+absorption. Orange arrow indicates the data point with the highest ∆elpd score (3.6µm), at a wavelength were bound-free H−
+absorption is not expected. The retrievals indicate a 2.7σ detection of H− , but removing the data point with the highest ∆elpd
+score (i.e., Spitzer point at 3.6µm) removes this preference.
+
+same “minimal” model as before but without the data
+point with the highest ∆elpd. We find that without the
+Spitzer IRAC point at 3.6 µm the reference model with
+H− absorption is not preferred (< 2σ) over the model
+without H− . This means that the 2.7σ ‘detection significance’ previously quoted depends on the transit depth
+at 3.6 µm being reliable. Unsurprisingly, if both Spitzer
+photometric points are removed from the retrieval (e.g.,
+only HST UVIS G280 and HST WFC3 G141 observations are considered) we do not find a preference for H−
+absorption.
+When the Spitzer IRAC point at 3.6 µm is not considered in the retrieval, the retrieved abundance of H−
++0.57
+is log(H− ) = −9.80−0.83
+and the retrieved isothermal
+temperature is T= 811.69+278.34
+−167.40 K. Additionally, the
+derived χ2ν,min = 1.79 is comparable to that of Lewis
+et al. (2020). Overall, while the inferred properties of
+HAT-P-41b remain largely consistent, removing this single transit depth results in the non-detection of H− absorption in the atmosphere of HAT-P-41b using current
+observations.
+Besides the presence of H− , absorption due to H2 O
+has been previously inferred or detected in HAT-P-41b
+(e.g., Tsiaras et al. 2018; Fisher & Heng 2018; Lewis
+et al. 2020; Sheppard et al. 2021). Specifically, Lewis
+
+et al. (2020) find a ≳ 5σ detection of H2 O for their
+HST WFC3/UVIS, WFC3 G141, and Spitzer IRAC observations, considered in this work, although the model
+configuration associated with this detection is unclear.
+For the same set of observations including the systematic marginalization HST UVIS G280, and the “minimal” model considered above, our retrieval finds a model
+preference for H2 O absorption at 4.7σ, similar to that
+reported by Lewis et al. (2020).
+Figure B2 in the Appendix shows the ∆elpd for
+the reference model including H2 O absorption and the
+model without H2 O. Following our intuition, the points
+with the largest positive ∆elpd scores, i.e., those better
+explained by the presence of H2 O absorption, fall within
+the wavelength range of the HST WFC3 G141 observations (∼ 1.1-1.7µm) where H2 O has a prominent absorption feature. The point at ∼ 1.38µm has the largest
+∆elpd = 4.73 score, almost 3× the highest ∆elpd score
+for the H− model comparison.
+We sum all ∆elpd scores over the full data set and calculate the standard error of this difference (Equation 8)
+to quantify the overall performance of each of the models
+considered. Figure 5 shows the overall ∆elpd score for
+each of the models considered divided by their calculated
+standard error. As before, a larger and positive ∆elpd
+
+12
+
+Welbanks, McGill, Line & Madhusudhan
+
+3.0
+
+∆elpd/SE
+
+2.5
+2.0
+1.5
+1.0
+0.5
+0.0
+−0.5
+
+H2 O
+H−
+Adding Model Component
+
+Figure 5. ∆elpd scores (i.e., predictive model performance)
+divided by their standard error (SE) for the inclusion of H2 O
+(blue) and H− (orange) absorption for the reference “minimal” model and HST WFC3/UVIS (systematic marginalization), HST WFC3 G141, and Spitzer IRAC observations.
+Adding H2 O absorption into the reference model results in
+a larger increase in the predictive performance of the model
+than including H− absorption.
+
+means that adding the model component, e.g., H2 O or
+H− absorption, increased the predictive performance of
+the model. We find that including H2 O absorption increases the predictive performance of the model by 1.7
+standard errors, while including H− absorption increases
+the predictive performance by 1.0 standard error. This
+∆elpd for H− suggests that H− absorption does not
+significantly improve the predictive performance of the
+model.
+Overall, implementing elpd as a model performance
+metric on retrievals of transmission spectrum of HATP-41b provides complementary per-data-point information, enabling further scrutiny on the possible detection
+of H− in the atmosphere of the planet. Particularly, elpd
+indicates that the weak/moderate (≳ 2.6σ) detection of
+H− is contingent on the transit depth at a single data
+point (i.e., 3.6 µm). Additionally, the inclusion of H− on
+the atmospheric models does not significantly improve
+the predictive performance of the model. Complementing retrieval studies with elpd analysis, as performed
+here for the UV to IR spectrum of HAT-P-41b, can provide key information to investigate the robustness of our
+findings, understand the limits of the data, and contextualize our inferences by the observations.
+7. SUMMARY AND DISCUSSION
+
+Understanding the limitations of our data and our
+models has become a key need for the robust and re-
+
+liable interpretation of spectroscopic observations of exoplanet atmospheres. Particularly, as the resolution and
+precision of our observations improves in the upcoming
+decade, and atmospheric models include previously neglected physical effects, there is the need for diagnostic metrics that can provide insights into strength and
+weakness of a model. To that effect we have incorporated elpd to exoplanet atmospheric retrievals.
+Unlike conventional model assessment metrics employed in atmospheric retrievals such as the Bayesian
+evidence or χ2 , elpd provides an assessment of the model
+performance at the per-data-point level as well as for the
+model over the entire data set. At its core, elpd provides
+an estimate for the ability of a model to predict (i.e., explain) each left out data point. By understanding which
+data points are better explained by each of the models
+considered, we can quantify the dependency of our inferences on the observations obtained. In other words,
+elpd provides the tools to contextualize the atmospheric
+inferences and detections as a function of the observations. We briefly summarize the main advantages of this
+tool:
+• elpd allows each data point to be scored on how
+well it is predicted by a given model when it is
+left out of the model fit. This gives us information about the model performance at the per-datapoint level.
+• The elpd score can also be totaled over the entire
+dataset, giving an estimate of the overall out of
+sample predictive performance of the model.
+• The ∆elpd score between different models is an additional metric to assess the need for using more
+complex models over simpler models with individual components removed.
+• elpd helps assess the sensitivity of resulting inferences on specific data points in the dataset.
+As with any other model comparison metric, elpd has
+drawbacks and areas that need to be further explored
+within the context of atmospheric retrievals. These include:
+• elpd as a metric does not penalize model complexity. Therefore, when assessing models of increasing complexity, elpd should be used alongside metrics like the Bayesian evidence which do penalize
+model complexity.
+• elpd score comparison may result in a large number of pairs of models being examined. This could
+lead, in principle, to a combinatorial explosion of
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+possible pairwise model comparisons. This problem is similar to those of other metrics such as the
+Bayesian evidence.
+• elpd should be used alongside existing model assessment and comparison metrics. Together these
+metrics can provide a holistic picture of the reliability of the data-model interpretation.
+7.1. Is there H− in the Atmosphere of HAT-P-41b?
+As we approach the era of JWST observations, covering wavelengths never probed before with unprecedented
+precision, it is paramount to determine what constitutes
+a robust and reliable detection. To date, there is still
+debate as of what constitutes a clear atmospheric signature, especially for chemical species or atmospheric
+processes with uncertain spectroscopic signatures. For
+example, a source of continuum opacity such as H− does
+not provide strong spectral features as other prevalent
+species in exoplanet atmospheres such as H2 O, Na, or K.
+Therefore, previous studies have resorted to calculating
+the difference in Bayesian evidence for models with and
+without a model component to quantify its presence, a
+common practice in the field.
+Indeed, as explained in Section 6, Lewis et al. (2020)
+report the tantalizing need for significant H− absorption in the atmosphere of HAT-P-41b to best explain its
+transmission spectrum. If confirmed, this would suggest
+strong chemical disequilibrium in the atmosphere of the
+planet and would imply the need for new atmospheric
+models capable of capturing more complex physical effects such as photochemical processes. On the other
+hand, if this suggestion is invalidated this would highlight the challenges in understanding the limitations of
+our models and our data. Below we contextualize the
+additional information obtained by using elpd on the
+transmission spectrum of HAT-P-41b.
+Our retrieval analysis in Section 6 can reproduce the
+weak-to-moderate detection (∼ 2.7σ) of H− in HATP-41b using the same “minimal” model and the HST
+WFC3/UVIS G280 with systematic marginalization,
+HST WFC3 G141, and Spitzer IRAC observations as
+Lewis et al. (2020), by means of Bayesian evidence comparison. However, when using the jitter decorrelation
+HST WFC3/UVIS G280 and the same “minimal” model
+we obtain a non-significant (1.6σ) preference for H− absorption. Our analysis suggests that the presence of H−
+is only supported by the combination using the systematic marginalization data.
+Our elpd analysis on the retrieval configuration that
+supports the results from Lewis et al. (2020) provides
+two main insights. First, the best explained data point
+by the model including H− absorption is at a wavelength
+
+13
+
+at which signatures of H− contribution are not strong. If
+the data point with the highest ∆elpd score is removed
+from the retrieval analysis, the presence of H− absorption is no longer preferred by our models. Second, the
+increase in predictive performance of the models with
+H− , i.e., how much better does the model with H− explain the observations relative to the model without H− ,
+is not significant (≲ 1 SE). In comparison the presence
+of H2 O absorption, the other species inferred/detected
+by several studies (e.g., Tsiaras et al. 2018; Fisher &
+Heng 2018; Lewis et al. 2020; Sheppard et al. 2021), is
+detected at ∼ 5σ, better explains the observations at
+wavelengths where H2 O absorption is expected, and increases the predictive performance of the models more
+significantly (∼ 2 SE).
+The sensitivity of the H− detection to the Spitzer
+IRAC point at 3.6 µm, may be the result of changes to
+the continuum level of the spectrum when H− absorption is included or not in the model. When included,
+the bound-free H− absorption provides a continuum in
+the optical and infared wavelengths (i.e.,≲ 2µm) that
+can help explain the HST UVIS and HST WFC3 G141
+observations, but due to its decline in absorption at
+longer wavelengths allows for a lower transit depth in the
+3.6 µm datapoint. This opacity drop in the mid-infrared
+is not present when species other than H− , in combination with other model components (e.g., retrieved radius
+at 10 bar), are used to explain the HST UVIS and HST
+WFC3 G141 observations, resulting in a slightly higher
+transit depth at 3.6 µm. The later is less compatible
+with the Spitzer IRAC 3.6 µm observation. This level
+of model criticism is achievable for the first time thanks
+to the implementation of Bayesian leave-one-out cross
+validation.
+Therefore, our analysis suggests that H− is weakly
+detected in the atmosphere of HAT-P-41b if systematic marginalization treatment of the HST WFC3/UVIS
+G280 is correct, and the transit depth of the Spitzer
+IRAC photometric point at 3.6 µm is precise and accurate. Existing and future observations at these and complementary wavelengths can help verify this inference.
+For example, the retrieval analysis of Sheppard et al.
+(2021) using HST STIS observations (0.3-1.0 µm) at
+similar wavelengths does not require significant H− absorption to explain the transmission spectrum of HATP-41b. Future studies could perform a consistent reanalysis of these HST STIS, HST WFC3/UVIS, HST
+WFC3 G141, and Spitzer IRAC observations to better assess the need for H− absorption in HAT-P-41b.
+Finally, future JWST observations with NIRSPEC or
+NIRCAM could provide important insights in the nearIR where the interaction of electrons and neutral H, not
+
+14
+
+Welbanks, McGill, Line & Madhusudhan
+
+considered by Lewis et al. (2020) or this work, can have
+significant contributions to the observed spectrum.
+7.2. Future Considerations
+For the work in the paper, including the PSIS elpd
+approximation, we have operated under the assumption
+of additive white Gaussian noise for all models. Recent work by Ih & Kempton (2021) suggests that the
+presence of more complex and correlated noise of instrument or stellar origin could impact atmospheric parameter estimation. The methods in the paper can be
+generalized to general correlated Gaussian noise models (Sundararajan & Keerthi 2001; Bürkner et al. 2020).
+A future direction of research would be to investigate
+correlated Gaussian noise models with PSIS-elpd using the Gaussian Process (Rasmussen & Williams 2005;
+Ambikasaran et al. 2015; Foreman-Mackey et al. 2017;
+Foreman-Mackey 2018) noise model implemented in Aurora (Welbanks & Madhusudhan 2021a).
+Further cross-validation schemes specific to exoplanet
+atmospheric data sets could also be developed in the
+future (see e.g., Bürkner et al. 2020, for an example
+of a cross-validation scheme appropriate for time-series
+data). In these schemes, instead of leaving out one data
+point all the data points coming from a single instrument could be left out. This particular cross-validation
+scheme could be used to diagnose systematic instrument
+effects. Moreover, a cross-validation scheme leaving out
+several data points clustered around a spectral feature
+could be explored to differentiate between localized signatures of specific chemical species, and non-localized
+effects like clouds and hazes.
+Bayesian leave-one-out cross validation can help us determine the observational requirements (e.g., resolution,
+wavelength coverage, signal-to-noise) required for upcoming observational campaigns (e.g., upcoming HST
+and JWST GO Cycles) and the next generation of large
+mission concept studies and probe missions (e.g., National Academies of Sciences & Medicine 2021). Particularly, computation of the elpd score using simulated
+observations can help us understand which observations
+will be decisive in detecting different atmospheric processes. Furthermore, PSIS (see Section 3 and Appendix
+A.1) can help us understand the sensitivity of the derived posterior distributions (e.g., the derived atmospheric abundances) to specific observations.
+Finally, although we have demonstrated elpd on lowresolution transmission spectra, the methods introduced
+
+here are readily applicable to emission spectra and highresolution studies. For instance, future studies may investigate the robustness of high-resolution inferences to
+individual lines or parts of the spectrum. Furthermore,
+future studies can use elpd to assess the need for additional observations in order to better constrain or confirm previous atmospheric inferences.
+7.3. Concluding Remarks
+We are about to embark into journey of discovery.
+The imminent high-precision infrared data from JWST
+(Greene et al. 2016), is bound to revolutionize our understanding of exoplanet atmospheres. These long-awaited
+observations may help us infer previously unseen chemical species, directly ascertain the 3D properties of exoplanets, and deduce disequilibrium processes that will
+build towards our search for life in other worlds. These
+radical discoveries can only be trusted if we acquire the
+ability to reliably extract the atmospheric properties
+from an observed spectrum with a thorough understanding of the limits of the data and models. In this context,
+elpd opens our eyes to a new dimension where we can
+clearly identify the specific data points upon which our
+inferences hinge. This new tool helps us revisit our data
+analysis and check for its robustness, identify the limitations of our models, and plan for the observations
+required to confirm our discoveries. The diverse and
+complementary set of tools to assess the robustness and
+reliability of our discoveries will help us navigate this
+exploration into the unknown.
+
+ACKNOWLEDGMENTS
+Support for this work was provided by NASA
+through the NASA Hubble Fellowship grant #HSTHF2-51496.001-A awarded by the Space Telescope Science Institute, which is operated by the Association of
+Universities for Research in Astronomy, Inc., for NASA,
+under contract NAS5-26555. This work was performed
+using resources provided by the Research Computing at
+Arizona State University.
+
+Software: Aurora (Welbanks & Madhusudhan
+2021a), Matplotlib (Hunter 2007), MultiNest (Feroz
+et al. 2009, 2013), Numpy (Harris et al. 2020), Pandexo (Batalha & Line 2017), PyMultiNest (Buchner et al.
+2014), SciPy (Virtanen et al. 2020), Arviz (Kumar et al.
+2019).
+
+APPENDIX
+
+A. PARETO SMOOTHED IMPORTANCE
+
+SAMPLING APPROXIMATION
+A.1. Method
+Due to the significant computational cost required
+to calculate elpdi,M naively for exoplanet atmospheric
+
+models and data sets, we use the Pareto Smoothed Im-
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+portance Sampling (PSIS; Vehtari et al. 2015) approximation outlined in (Vehtari et al. 2017). The following
+sections closely follow Vehtari et al. (2015) and Vehtari
+et al. (2017).
+Generally, the PSIS approximation works by instead
+of refitting the model N times, the model is fit to the
+whole data set and then the posterior samples are reweighted via importance sampling to estimate the effect
+of leaving each data point out. The model is only refit when the PSIS approximation is deemed poor. The
+procedure allows elpdi,M to be estimated with significantly less refits of the model and makes computing elpd
+feasible.
+In general, importance sampling is a Monte Carlo
+method that allows the expectation of some hard to sample distribution (f ) to be computed,
+
+15
+
+the importance sampling will fail. The loud-failing diagnostic is the value of the shape parameter of the fitted Pareto distribution (Pareto k). The Pareto k value
+traces the number of finite moments of the raw weights
+distribution and therefore the quality of the importance
+sampling approximation. Vehtari et al. (2015) empirically find that if k < 0.7, the PSIS approximation is
+likely to be reliable, whereas k > 0.7 indicates the PSIS
+approximation is unreliable and should not be used.
+To compute elpd approximately and quickly, PSIS is
+used in the following way (Vehtari et al. 2017). First the
+model is fit to the full data set. We then have samples
+readily available from the posterior distribution where
+⃗
+g = p(θ|D,
+M) in Equation A2. We wish to re-weight
+these samples using PSIS to approximate Equation 3.
+To use PSIS, we see by comparing Equations 3 and A2
+that we need to compute the ratio,
+
+Z
+Ef [h(θ)] =
+
+h(θ)f (θ)dθ.
+
+(A1)
+
+Since f is hard to sample from, we wish to use samples
+from a different distribution (g) that is easy to sample
+from, or has samples readily available, to evaluate Equation A1. Providing the ratio r of f and g is known up to
+some normalization for the samples from g ({θ̂gs }Ss=1 ),
+Equation A1 can be estimated with importance sampling as,
+PS
+Ef [h(θ)] ≈
+
+s
+s
+s=1 r(θ̂g )h(θ̂g )
+.
+PS
+s
+s=1 r(θ̂g )
+
+(A2)
+
+Here, r(θ̂gs ) = f (θ̂gs )/g(θ̂gs ) is the ratio of f and g up
+to some normalization constant, and the samples from g
+are being re-weighted by the importance weights r(θ̂gs ).
+The standard importance sampling approximation in
+Equation A1, however, is typically unstable due to extreme values of the importance weights dominating the
+approximation (Vehtari et al. 2015). To remedy this
+problem PSIS is used instead of standard importance
+sampling. In PSIS, the raw importance weights (r(θ̂gs ))
+in Equation A1 are replaced with a set of “smoothed”
+weights (r̃(θ̂gs )) which stabilize the approximation. The
+smoothed weights are calculated by fitting a Pareto distribution (Zhang & Stephens 2009) to the tail of the
+raw weights and replacing the extreme raw weights with
+draws from the fitted Pareto distribution.
+In addition to stabilizing the importance sampling approximation, PSIS provides a diagnostic on how well the
+importance sampling approximation will work. Essentially PSIS fails loudly. When the posterior distribution
+from fitting the full dataset is not a good proposal distribution (i.e., when the posterior distribution changes
+significantly upon removing the data point in question)
+
+⃗ =
+r(θ)
+=
+
+⃗ −i , M)
+⃗
+⃗
+p(θ|D
+p(θ|M)p(D
+−i |θ, M)
+∝
+⃗
+⃗
+⃗ M)
+p(θ|D,
+M)
+p(θ|M)p(D|
+θ,
+⃗ M)
+p(D−i |θ,
+.
+⃗
+p(D|θ, M)
+
+(A3)
+(A4)
+
+Here, the proportionality arises from Bayes theorem
+which states that the posterior equals the prior × likelihood up to a normalization constant (i.e., the evidence).
+All models in this work have a white Gaussian noise
+model which factorizes over the data points which means
+the ratio simplifies to,
+⃗ ∝
+r(θ)
+
+1
+.
+⃗ M)
+p(Di |θ,
+
+(A5)
+
+Putting everything together and denoting θ̂s as one of
+⃗
+S samples from the full posterior p(θ|D,
+M) we have,
+PS
+p(Di |D−i , M) ≈
+
+s
+s
+s=1 r̃(θ̂ )p(Di |θ̂ , M)
+.
+PS
+s
+s=1 r̃(θ̂ )
+
+(A6)
+
+For each of the left of data points the raw weights are
+calculated via Equation A5 and are then smoothed. If
+k < 0.7 we deem PSIS reliable and use it to calculate
+elpdi,M via Equation A6. For each data point where
+smoothing results in k > 0.7 we do not use the PSIS
+approximation. Instead we perform a full Baysian refit
+with the data point left out and evaluate elpdi,M exactly
+via Equation 4. Overall, this procedure allows the computation of all elpdi,M terms with only a small number
+of expensive refits of the model.
+A.2. Validating the PSIS Approximation
+In this section we assess the accuracy of the PSIS
+approximation for an exoplanet atmospheric model.
+
+16
+
+Welbanks, McGill, Line & Madhusudhan
+Synthetic Data
+0.8
+
+Pareto k
+
+Exact elpdi ,M
+
+9
+
+8
+
+Approximation
+unreliable
+
+↑
+↓
+0.6 Approximation
+
+Real Data
+
+Reference Model
+H2 O Model
+Na Model
+K Model
+Clouds Model
+
+reliable
+
+0.4
+0.2
+
+7
+7
+
+8
+
+9
+
+PSIS approximated elpdi ,M
+
+0.0
+
+Approximation
+unreliable
+
+Reference Model
+H− Model
+H2 O Model
+
+↑
+↓
+0.6 Approximation
+0.8
+
+Pareto k
+
+Synthetic Data
+
+reliable
+
+0.4
+0.2
+0.0
+
+0
+
+20
+
+40
+
+Data index
+
+−0.2
+
+0
+
+20
+
+40
+
+60
+
+Data index
+
+Figure A1. Left: Exact elpd terms (Equation 4) against PSIS approximated elpd terms (Equation A6) for the synthetic data
+scenario described in Section 5. The exact terms we calculated by refitting the model N (46) times with each data point left
+out in turn. One-to-one correspondence is shown as a dashed line. The PSIS approximated elpd terms are in good agreement
+with the exact terms. Middle: Pareto k values for the PSIS approximation for each data point and for each model considered in
+Section 5. Reference model is shown in blue, while models without H2 O, Na, K, or clouds are shown in orange, green, red, and
+purple, respectively. Data point number is ordered by increasing wavelength. Right: As middle panel but for the real data in
+Section 6 and the “minimal” model used as reference (green points), the model without H− absorption (orange points), and the
+model without H2 O absorption (purple points). For the synthetic and real observations, all Pareto k values are < 0.7 indicating
+that the PSIS approximation is reliable for all left out data points. This means all elpd terms were computed with PSIS and
+only one model fit had to be performed.
+
+Specifically, we use the atmospheric model explained in
+Section 4.2 considering 3 chemical absorbers, an isothermal atmosphere, an the possibility of inhomogeneous
+clouds and hazes. First we calculate the elpd score exactly by performing independent retrievals in which each
+individual spectroscopic data point is removed in turn
+and remains ‘unseen’ (i.e., N = 46 refits of the model
+or retrievals). The resulting exact elpdi terms are evaluated for each data point using Equation 4. Then, we
+calculate the same elpdi terms using the PSIS approximation (Equation A6) The resulting approximated PSIS
+and exact elpdi are shown Figure A1, along with the
+Pareto k values from the PSIS approximation.
+Figure A1 shows the approximated PSIS elpd scores
+and exact elpd scores lie along a unity line and are in
+agreement with one another. The middle panel of Figure
+A1 shows the Pareto k values for the approximation,
+with all of them below the empirical value of < 0.7.
+As a result, the PSIS approximation only required one
+refit of the model compared to the 46 refits required to
+compute all the elpd terms exactly, and still provided
+accurate results. Overall, the PSIS approximation was
+accurate and saved ≈ 4, 000 CPU hours of computation
+in this case, i.e., the PSIS approximation took ≈ 1/N =
+
+1/46 of the computation of the exact calculation. For
+completeness, we include in the right panel of Figure A1
+the Pareto k values for the approximations employed in
+Section 6.
+B. AUXILIARY RETRIEVAL INFORMATION
+Table B1 shows the priors used for the retrievals
+in Sections 5 and 6. Figure B2 shows the retrieved
+transmission spectrum of HAT-P-41b on the HST
+UVIS/G280 systematic marginalization, HST WFC3
+G141, and Spitzer IRAC observations from Wakeford
+et al. (2020) and Lewis et al. (2020). The data points are
+color coded by their ∆elpd score between the reference
+“minimal” model with H2 O absorption and the model
+without H2 O absorption. A larger positive value (redder point) indicates that the point is better explained
+by the presence of H2 O absorption (i.e., better out of
+sample predictive performance by the reference model)
+while a larger negative value (bluer point) indicates that
+the datum is better explained by the model without
+H2 O absorption (i.e., worse out of sample predictive
+performance by the reference model). As expected, the
+points with the largest ∆elpd score lie within the HST
+WFC3 observations (e.g., ∼ 1.1-1.7µm) where H2 O has
+a prominent absorption feature.
+
+REFERENCES
+Alderson, L., Wakeford, H. R., MacDonald, R. J., et al.
+2022, MNRAS, 512, 4185, doi: 10.1093/mnras/stac661 2,
+3
+
+Allard, N. F., Spiegelman, F., & Kielkopf, J. F. 2016, A&A,
+589, A21, doi: 10.1051/0004-6361/201628270 6
+
+17
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+Table B1. Parameters and Priors for Retrievals in this Work
+Parameter
+
+Prior Distribution
+
+Xi
+T0
+Rp, 10 bar
+Pref.
+Pcloud
+a
+γ
+ϕclouds+hazes
+
+Synthetic Observations
+−12
+
+Log-uniform
+Uniform
+Uniform
+Log-uniform
+Log-uniform
+Log-uniform
+Uniform
+Uniform
+
+HAT-P-41b Minimal Model
+
+−0.3
+
+10−12 –10−1.0
+400–2200 K
+1.4–1.8 RJ
+N/A
+N/A
+N/A
+N/A
+N/A
+
+10
+–10
+800–2000 K
+N/A
+10−6 –102 bar
+10−6 –102 bar
+10−4 –1010
+−20–2
+0–1
+
+Note—N/A means that the parameter was not considered in the model by construction.
+
+Median retrieved model
+1σ
+2σ
+
+Transit Depth (%)
+
+1.15
+1.10
+
+4.1
+3.4
+2.8
+2.1
+
+1.05
+
+1.4
+1.00
+
+0.7
+
+0.95
+
+0.0
+
+HAT-P-41b H2O Model Comparison
+0.90
+0.85
+0.2
+
+HST-UVIS
+0.3
+
+0.4
+
+HST-WFC3
+
+0.5 0.6 0.7 0.8
+
+1.0 1.2 1.4 1.6
+
+SPITZER
+2.0
+
+3.0
+
+4.0
+
+5.0
+
+−0.7
+−1.4
+
+elpdi ,Reference − elpdi ,No H2O
+
+1.20
+
+−2.1
+
+Wavelength (µm)
+Figure B2. As Figure 4 but for the ∆elpd score between the reference “minimal” model and the model without H2 O absorption.
+Redder data points are preferentially explained by H2 O absorption. The data points with a larger ∆elpd score (redder data
+points) indicate a preference for H2 O absorption, and fall at wavelengths near the ∼ 1.4µm H2 O feature as expected.
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, A&A, 628, A120,
+doi: 10.1051/0004-6361/201935593 6
+Ambikasaran, S., Foreman-Mackey, D., Greengard, L.,
+Hogg, D. W., & O’Neil, M. 2015, IEEE Transactions on
+Pattern Analysis and Machine Intelligence, 38, 252,
+doi: 10.1109/TPAMI.2015.2448083 14
+Andrae, R., Schulze-Hartung, T., & Melchior, P. 2010,
+arXiv e-prints, arXiv:1012.3754.
+https://arxiv.org/abs/1012.3754 3
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+ARA&A, 47, 481,
+doi: 10.1146/annurev.astro.46.060407.145222 6
+
+Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K.
+2017, ApJ, 834, 50, doi: 10.3847/1538-4357/834/1/50 2
+Batalha, N. E., & Line, M. R. 2017, AJ, 153, 151,
+doi: 10.3847/1538-3881/aa5faa 2, 14
+Bauschlicher, C. W., Ram, R. S., Bernath, P. F., Parsons,
+C. G., & Galehouse, D. 2001, JChPh, 115, 1312,
+doi: 10.1063/1.1377892 6
+Benneke, B., & Seager, S. 2013, ApJ, 778, 153,
+doi: 10.1088/0004-637X/778/2/153 2, 3, 7, 10
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019,
+Nat. Astron., 3, 813, doi: 10.1038/s41550-019-0800-5 1
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014, A&A,
+564, A125, doi: 10.1051/0004-6361/201322971 3, 6, 14
+
+18
+
+Welbanks, McGill, Line & Madhusudhan
+
+Bürkner, P.-C., Gabry, J., & Vehtari, A. 2020,
+Computational Statistics, 1 14
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, ApJ, 568, 377, doi: 10.1086/338770 1
+
+Kumar, R., Carroll, C., Hartikainen, A., & Martin, O. 2019,
+Journal of Open Source Software, 4, 1143,
+doi: 10.21105/joss.01143 5, 14
+
+Chen, G., Guenther, E. W., Pallé, E., et al. 2017, A&A,
+600, A138, doi: 10.1051/0004-6361/201630228 1, 2
+
+Lewis, N. K., Wakeford, H. R., MacDonald, R. J., et al.
+2020, ApJL, 902, L19, doi: 10.3847/2041-8213/abb77f 2,
+3, 6, 9, 10, 11, 13, 14, 16
+
+Chen, G., Pallé, E., Welbanks, L., et al. 2018, A&A, 616,
+A145, doi: 10.1051/0004-6361/201833033 1
+
+Line, M. R., Zhang, X., Vasisht, G., et al. 2012, ApJ, 749,
+93, doi: 10.1088/0004-637X/749/1/93 2
+
+Colón, K. D., Kreidberg, L., Welbanks, L., et al. 2020, AJ,
+160, 280, doi: 10.3847/1538-3881/abc1e9 2, 3
+
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804 2, 7
+
+Deming, D., Wilkins, A., McCullough, P., et al. 2013, ApJ,
+774, 95, doi: 10.1088/0004-637X/774/2/95 1
+
+—. 2019, MNRAS, 486, 1292, doi: 10.1093/mnras/stz789 2,
+7
+
+Désert, J. M., Sing, D., Vidal-Madjar, A., et al. 2011, A&A,
+526, A12, doi: 10.1051/0004-6361/200913093 1
+
+Madhusudhan, N. 2018, in Handbook of Exoplanets, ed.
+H. J. Deeg & J. A. Belmonte (Springer), 104,
+doi: 10.1007/978-3-319-55333-7 104 2, 3
+
+Espinoza, N., Rackham, B. V., Jordán, A., et al. 2019,
+MNRAS, 482, 2065, doi: 10.1093/mnras/sty2691 1, 2
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x 3, 6, 14
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2013, arXiv e-prints, arXiv:1306.2144.
+https://arxiv.org/abs/1306.2144 14
+Fisher, C., & Heng, K. 2018, MNRAS, 481, 4698,
+doi: 10.1093/mnras/sty2550 2, 11, 13
+Foreman-Mackey, D. 2018, Research Notes of the American
+Astronomical Society, 2, 31,
+doi: 10.3847/2515-5172/aaaf6c 14
+Foreman-Mackey, D., Agol, E., Ambikasaran, S., & Angus,
+R. 2017, AJ, 154, 220, doi: 10.3847/1538-3881/aa9332 14
+Gelman, A., Hwang, J., & Vehtari, A. 2014, Statistics and
+computing, 24, 997 4
+Greene, T. P., Line, M. R., Montero, C., et al. 2016, ApJ,
+817, 17, doi: 10.3847/0004-637X/817/1/17 2, 14
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+14
+Hartman, J. D., Bakos, G. Á., Béky, B., et al. 2012, AJ,
+144, 139, doi: 10.1088/0004-6256/144/5/139 5
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55 14
+
+Madhusudhan, N. 2019, ARA&A, 57, 617,
+doi: 10.1146/annurev-astro-081817-051846 1
+Madhusudhan, N., Crouzet, N., McCullough, P. R.,
+Deming, D., & Hedges, C. 2014, ApJL, 791, L9,
+doi: 10.1088/2041-8205/791/1/L9 2
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637X/707/1/24 2
+McCullough, P. R., Crouzet, N., Deming, D., &
+Madhusudhan, N. 2014, ApJ, 791, 55,
+doi: 10.1088/0004-637X/791/1/55 1
+McGill, P., Anderson, J., Casertano, S., et al. 2022, arXiv
+e-prints, arXiv:2206.01814.
+https://arxiv.org/abs/2206.01814 2
+McKemmish, L. K., Yurchenko, S. N., & Tennyson, J. 2016,
+MNRAS, 463, 771, doi: 10.1093/mnras/stw1969 6
+Meier Valdés, E. A., Morris, B. M., Wells, R. D., Schanche,
+N., & Demory, B. O. 2022, arXiv e-prints,
+arXiv:2205.08560. https://arxiv.org/abs/2205.08560 2
+Morris, B. M., Delrez, L., Brandeker, A., et al. 2021, A&A,
+653, A173, doi: 10.1051/0004-6361/202140892 2
+National Academies of Sciences, E., & Medicine. 2021,
+Pathways to Discovery in Astronomy and Astrophysics
+for the 2020s, doi: 10.17226/26141 14
+Neil, A. R., Liston, J., & Rogers, L. A. 2022, ApJ, 933, 63,
+doi: 10.3847/1538-4357/ac609b 2
+
+Ih, J., & Kempton, E. M. R. 2021, AJ, 162, 237,
+doi: 10.3847/1538-3881/ac173b 14
+
+Nikolov, N., Sing, D. K., Gibson, N. P., et al. 2016, ApJ,
+832, 191, doi: 10.3847/0004-637X/832/2/191 1, 2
+
+John, T. L. 1988, A&A, 193, 189 6
+
+Parmentier, V., Line, M. R., Bean, J. L., et al. 2018, A&A,
+617, A110, doi: 10.1051/0004-6361/201833059 9
+
+Kitzmann, D., Heng, K., Rimmer, P. B., et al. 2018, ApJ,
+863, 183, doi: 10.3847/1538-4357/aace5a 9
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014a,
+Nature, 505, 69, doi: 10.1038/nature12888 1
+—. 2014b, ApJL, 793, L27,
+doi: 10.1088/2041-8205/793/2/L27 2
+
+Patrascu, A. T., Yurchenko, S. N., & Tennyson, J. 2015,
+MNRAS, 449, 3613, doi: 10.1093/mnras/stv507 6
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2019, MNRAS, 482, 1485, doi: 10.1093/mnras/sty2544
+2
+
+On the Application of Bayesian Leave-One-Out Cross-Validation
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, MNRAS, 480, 5314, doi: 10.1093/mnras/sty2209 2,
+6
+Pont, F., Knutson, H., Gilliland, R. L., Moutou, C., &
+Charbonneau, D. 2008, MNRAS, 385, 109,
+doi: 10.1111/j.1365-2966.2008.12852.x 1
+Pont, F., Sing, D. K., Gibson, N. P., et al. 2013, MNRAS,
+432, 2917, doi: 10.1093/mnras/stt651 1
+Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834,
+151, doi: 10.3847/1538-4357/aa4f6c 1
+Rasmussen, C., & Williams, C. 2005, Gaussian Processes
+for Machine Learning, Adaptive Computation and
+Machine Learning series (MIT Press).
+https://books.google.com/books?id=Tr34DwAAQBAJ
+14
+Richard, C., Gordon, I. E., Rothman, L. S., et al. 2012,
+JQSRT, 113, 1276, doi: 10.1016/j.jqsrt.2011.11.004 6
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001 6
+Sedaghati, E., Boffin, H. M. J., MacDonald, R. J., et al.
+2017, Nature, 549, 238, doi: 10.1038/nature23651 1, 2, 3
+Sheppard, K. B., Welbanks, L., Mandell, A. M., et al. 2021,
+AJ, 161, 51, doi: 10.3847/1538-3881/abc8f4 2, 3, 11, 13
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068 1, 2, 6
+Sivula, T., Magnusson, M., Alonzo Matamoros, A., &
+Vehtari, A. 2020, arXiv e-prints, arXiv:2008.10296.
+https://arxiv.org/abs/2008.10296 5
+Skilling, J. 2004, in American Institute of Physics
+Conference Series, Vol. 735, American Institute of
+Physics Conference Series, ed. R. Fischer, R. Preuss, &
+U. V. Toussaint, 395–405, doi: 10.1063/1.1835238 6
+Skilling, J. 2006, BayAn, 1, 833, doi: 10.1214/06-BA127 3
+Sotzen, K. S., Stevenson, K. B., Sing, D. K., et al. 2020,
+AJ, 159, 5, doi: 10.3847/1538-3881/ab5442 3
+Spake, J. J., Sing, D. K., Wakeford, H. R., et al. 2021,
+MNRAS, 500, 4042, doi: 10.1093/mnras/staa3116 2, 3
+
+19
+
+Stevenson, K. B., Line, M. R., Bean, J. L., et al. 2017, AJ,
+153, 68, doi: 10.3847/1538-3881/153/2/68 1
+Sundararajan, S., & Keerthi, S. S. 2001, Neural
+computation, 13, 1103 14
+Torres, G., Winn, J. N., & Holman, M. J. 2008, ApJ, 677,
+1324, doi: 10.1086/529429 6
+Trotta, R. 2008, ConPh, 49, 71,
+doi: 10.1080/00107510802066753 10
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, AJ,
+155, 156, doi: 10.3847/1538-3881/aaaf75 11, 13
+Vehtari, A., Gelman, A., & Gabry, J. 2017, Statistics and
+computing, 27, 1413 4, 5, 15
+Vehtari, A., & Ojanen, J. 2012, Statistics Surveys, 6, 142 2
+Vehtari, A., Simpson, D., Gelman, A., Yao, Y., & Gabry, J.
+2015, arXiv preprint arXiv:1507.02646 2, 5, 15
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261,
+doi: https://doi.org/10.1038/s41592-019-0686-2 14
+von Essen, C., Mallonn, M., Welbanks, L., et al. 2019,
+A&A, 622, A71, doi: 10.1051/0004-6361/201833837 1
+Wakeford, H. R., Sing, D. K., Stevenson, K. B., et al. 2020,
+AJ, 159, 204, doi: 10.3847/1538-3881/ab7b78 6, 10, 11,
+16
+Welbanks, L., & Madhusudhan, N. 2019, AJ, 157, 206,
+doi: 10.3847/1538-3881/ab14de 3, 6
+—. 2021a, ApJ, 913, 114, doi: 10.3847/1538-4357/abee94
+3, 6, 7, 10, 14
+—. 2021b, arXiv e-prints, arXiv:2112.09125.
+https://arxiv.org/abs/2112.09125 6
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+ApJL, 887, L20, doi: 10.3847/2041-8213/ab5a89 2, 6
+Zhang, J., & Stephens, M. A. 2009, Technometrics, 51, 316
+5, 15
+Zhang, M., Chachan, Y., Kempton, E. M. R., Knutson,
+H. A., & Chang, W. H. 2020, ApJ, 899, 27,
+doi: 10.3847/1538-4357/aba1e6 5
+
+

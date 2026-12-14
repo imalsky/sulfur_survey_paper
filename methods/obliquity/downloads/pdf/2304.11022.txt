@@ -1,0 +1,1220 @@
+                                               Astronomy & Astrophysics manuscript no. RRM_W52_HP30                                                                                 ©ESO 2023
+                                               April 24, 2023
+
+
+
+
+                                               Exploring the stellar surface phenomena of WASP-52 and HAT-P-30
+                                                                         with ESPRESSO?
+                                                H. M. Cegla1, 2, 3,?? , N. Roguet-Kern1 , M. Lendl1 , B. Akinsanmi1 , J. McCormac2, 3 , M. Oshagh4, 5 , P. J. Wheatley2, 3 ,
+                                               G. Chen6 , R. Allart7 , A. Mortier8 , V. Bourrier1 , N. Buchschacher1 , C. Lovis1 , D. Sosnowska1 , S. Sulis9 , O. Turner1 , N.
+                                                Casasayas-Barris4, 5 , E. Palle4, 5 , F. Yan10 , M. R. Burleigh11 , S. L. Casewell11 , M. R. Goad11 , F. Hawthorn2, 3 , and A.
+                                                                                                         Wyttenbach1
+
+                                                     1
+                                                        Observatoire Astronomique de l’Université de Genève, Chemin Pegasi 51b, CH-1290 Versoix, Switzerland
+                                                     2
+                                                        Physics Department, University of Warwick, Coventry CV4 7AL, United Kingdom
+                                                      3
+arXiv:2304.11022v1 [astro-ph.EP] 21 Apr 2023
+
+
+
+
+                                                        Centre for Exoplanets and Habitability, University of Warwick, Coventry CV4 7AL, UK
+                                                      4
+                                                        Instituto de Astrofísica de Canarias (IAC), 38205 La Laguna, Tenerife, Spain
+                                                      5
+                                                        Deptartamento de Astrofísica, Universidad de La Laguna (ULL), 38206 La Laguna, Tenerife, Spain
+                                                      6
+                                                        CAS Key Laboratory of Planetary Sciences, Purple Mountain Observatory, Chinese Academy of Sciences, Nanjing 210023, China
+                                                      7
+                                                        Department of Physics, and Institute for Research on Exoplanets, Université de Montréal, Montréal, H3T 1J4, Canada
+                                                      8
+                                                        School of Physics & Astronomy, University of Birmingham, Edgbaston, Birmingham, B15 2TT, UK
+                                                      9
+                                                        Aix Marseille Univ, CNRS, CNES, LAM, 38 rue Frédéric Joliot-Curie, 13388 Marseille, France
+                                                     10
+                                                        Department of Astronomy, University of Science and Technology of China, Hefei 230026, China
+                                                     11
+                                                        Department of Physics and Astronomy, University of Leicester, University Road, Leicester, LE1 7RH, UK
+
+                                                    Received X X XXXX / Accepted X X XXXX
+
+                                                                                                                 ABSTRACT
+
+                                                    We analyse spectroscopic and photometric transits of the hot Jupiters WASP-52 b and HAT-P30 b obtained with ESPRESSO, Eulercam
+                                                    and NGTS for both targets, and additional TESS data for HAT-P-30. Our goal is to update the system parameters and refine our
+                                                    knowledge of the host star surfaces. For WASP-52, the companion planet has occulted starspots in the past, and as such our aim was
+                                                    to use the reloaded Rossiter–McLaughlin technique to directly probe its starspot properties. Unfortunately, we find no evidence for
+                                                    starspot occultations in the datasets herein. Additionally, we searched for stellar surface differential rotation (DR) and any centre-to-
+                                                    limb variation (CLV) due to convection, but return a null detection of both. This is unsurprising for WASP-52, given its relatively cool
+                                                    temperature, high magnetic activity (which leads to lower CLV), and projected obliquity near 0◦ (meaning the transit chord is less
+                                                    likely to cross several stellar latitudes). For HAT-P-30, this result was more surprising given its hotter effective temperature, lower
+                                                    magnetic field, and high projected obliquity (near 70◦ ). To explore the reasons behind the null DR and CLV detection for HAT-P-30,
+                                                    we simulated a variety of scenarios. We find that either the CLV present on HAT-P-30 is below the solar level or the presence of DR
+                                                    prevents a CLV detection given the precision of the data herein. A careful treatment of both DR and CLV is required, especially for
+                                                    systems with high impact factors, due to potential degeneracies between the two. Future observations and/or a sophisticated treatment
+                                                    of the red noise present in the data (likely due to granulation) is required to refine the DR and CLV for these particular systems; such
+                                                    observations would also present another opportunity to try to examine starspots on WASP-52.
+                                                    Key words. Methods: data analysis – Planets and satellites: atmospheres – Planets and satellites: fundamental parameters – Planets
+                                                    and satellites: WASP-52 b, HAT-P-30 b – Techniques: radial velocities – Techniques: spectroscopic
+
+
+                                               1. Introduction                                                            be mistaken for wholesale Doppler shifts that can mask or
+                                                                                                                          mimic the Doppler reflex motion induced by a planetary com-
+                                               Transiting exoplanets have the power to open a new and unique              panion (Saar & Donahue 1997) – even solar-level convec-
+                                               observational window on stellar astrophysics, which in turn                tion/granulation and p-mode oscillations alone are large enough
+                                               can feed back into exoplanet confirmation and characterisa-                to completely disguise the Doppler wobble of an Earth twin
+                                               tion techniques. The surfaces of Sun-like stars have numerous              (Cegla 2019, and references therein). Starspots, faculae/plage,
+                                               inhomogeneities (e.g., but not limited to, magnetoconvection,              and limb-dependent convective variations have all been shown
+                                               pressure-mode oscillations, stellar differential rotation, spots,          to contaminate planet atmosphere interpretations if treated in-
+                                               faculae/plage) that contaminate planetary measurements. For                correctly, even introducing false-positive signatures (e.g. Mc-
+                                               example, stellar surface phenomena alter the observed stellar              Cullough et al. 2014; Oshagh et al. 2014; Bruno et al. 2020;
+                                               absorption line profiles and introduce asymmetries that may                Casasayas-Barris et al. 2020; Chen et al. 2020, and references
+                                                                                                                          therein). Ignoring these effects can also bias our measurements
+                                                Send     offprint   requests  to:   H.    M.    Cegla,   e-mail:          of star-planet system geometries (Czesla et al. 2015; Cegla et al.
+                                               h.cegla@warwick.ac.uk                                                      2016b; Oshagh et al. 2016, 2018), as well as our stellar rotation
+                                                 ?
+                                                   Based on observations made at ESO’s VLT (ESO Paranal Observa-          interpretations (e.g. Triaud et al. 2009, 2015; Cegla et al. 2016a).
+                                               tory, Chile) under ESO programmes 0102.C-0493 and 0102.D-0789.             Moreover, as stellar differential rotation is believed to play a key
+                                                ??
+                                                   UKRI Future Leaders Fellow
+
+                                                                                                                                                                     Article number, page 1 of 29
+                                               A&A proofs: manuscript no. RRM_W52_HP30
+
+role in the dynamo process that generates magnetic fields, sys-         0493 (PI: G. Chen). WASP-52 is an interesting system as its
+tematically neglecting it in exoplanet observations may also bias       hot Jupiter is known to occult regions of increased magnetic ac-
+our understanding of magnetic activity as a whole. The ability to       tivity on its relatively bright host, including evidence for both
+spatially resolve our Sun provides a wealth of information; how-        spots and faculae/plage (Kirk et al. 2016; Mancini et al. 2017;
+ever, transiting planets allow the unique opportunity to spatially      Bruno et al. 2018; Öztürk & Erdem 2019). If we can isolate the
+resolve and explore the physics at play in distant stars across a       local cross-correlation function (CCF) from such an active re-
+variety of spectral types.                                              gion, with the reloaded RM, then we can compare its shape and
+     One such technique that harnesses this power of transiting         net convective blueshift with regions from the quiescent pho-
+exoplanets is the reloaded Rossiter–McLaughlin (RRM). In its            tosphere, as well as predictions from simulations. Herein, we
+first application, using data from HARPS (High Accuracy Ra-             combine the spectroscopic transits with both simultaneous and
+dial velocity Planet Searcher), Cegla et al. (2016a) were able          long-term photometric monitoring of WASP-52 to identify po-
+to put constraints on the stellar surface differential rotation of      tential active regions. Previous RM observations of WASP-52
+HD 189733, self-consistently derive the system’s 3D obliquity,          also indicated that this system might have a small misalignment
+and place limits on the centre-to-limb variation in the net convec-     (24+17 ◦
+                                                                            −9 ; Hébrard et al. 2013), which would make detecting stel-
+tive velocities. However, HD 189733 is a slowly rotating, mag-          lar differential rotation slightly easier; however, the ESPRESSO
+netically active K dwarf, with an aligned planetary companion;          observations clearly show this system has a projected alignment
+these combined aspects mean that while this system’s brightness         near zero (Chen et al. 2020, and this work herein), in line with
+lends itself to high precision radial velocities (RVs), the overall     the photometric analysis of Mancini et al. (2017). Nonetheless,
+amplitude of the differential rotation and convective centre-to-        the increased resolution, RV precision and collecting power of
+limb variations is low and therefore difficult to measure (Roguet-      ESPRESSO at the VLT means this target still warrants investi-
+Kern et al. 2022). Moreover, while this host star is magnetically       gation in regards to the detection of stellar surface differential
+active, the planet does not transit these regions and therefore can-    rotation, as well as centre-to-limb variations in the net convec-
+not be used to directly probe them. Similar constraints were true       tive blueshift. On the other hand, HAT-P-30 was identified as
+for other RRM analyses (Bourrier et al. 2017, 2018, 2022); how-         an ideal candidate for probing stellar surface differential rota-
+ever, we note that their use of the RRM did allow them to make          tion as the previously determined projected obliquity of its hot
+significant advances in the star-planet obliquity measurements,         Jupiter companion is relatively large, 73.5 ± 9.0◦ (Johnson et al.
+including the first such measurements for an M dwarf. In a recent       2011), meaning there is a high likelihood that the planet will oc-
+study by Doyle et al. (2022), the authors were able to put stronger     cult multiple latitudes. Additionally, HAT-P-30’s high effective
+constraints on the convective centre-to-limb variations of WASP-        temperature (∼6300 K) and evidence for low magnetic activity
+166 and even pull out a tentative detection using the RRM tech-         (based on photometric monitoring and its log R0HK ) means the
+nique. The convective centre-to-limb variations of specific stel-       centre-to-limb variation in its net convective blueshift should be
+lar lines were also retrieved using transiting exoplanets as probes     higher and more easily detectable.
+of the stellar surfaces of HD 209458 and HD 189733 (Dravins                  Both WASP-52 and HAT-P-30 rotate relatively slowly,
+et al. 2017, 2018); for a more in-depth discussion on future ob-        ∼3 km s−1 and ∼2 km s−1 , respectively; this means the impact
+servational prospects, we advise the reader to see Dravins et al.       of stellar surface differential rotation (DR) will be subtle and
+(2021). Similarly, for a more in-depth discussion on stellar sur-       similar in scale to the expected centre-to-limb variations (CLV)
+face differential rotation across spectral types, using different       in the net convective blueshift. As a result, we also perform in-
+techniques, we advise the reader to see Balona & Abedigamba             jection/recovery tests for these signatures using model star ob-
+(2016) and references therein.                                          servations, combined with local RV uncertainties based on (and
+     Nonetheless, we can advance the stellar characterisation ca-       extrapolated from) the empirical data.
+pability via the RRM if we optimise the instrument and/or tele-              In Section 2, we detail the spectroscopic and photometric
+scope choice and the target selection. Higher precision spectro-        observations taken as a part of this campaign. The transit light
+graphs and larger telescope diameters naturally improve the RV          curves and analysis of the long-term photometry is described in
+precision of individual measurements, while higher resolution           Section 3, while the reloaded RM analysis is performed in Sec-
+spectrographs allow us to further resolve any potential centre-to-      tion 4. The simulated DR and CLV injection/recovery tests can
+limb variations that arise from changes in the stellar line profile     be found in Section 5. We summarise and conclude in Section 6.
+shapes. On the other hand, stars with a higher effective temper-
+ature, lower magnetic activity, and/or a later stage of evolution
+can have a higher amplitude centre-to-limb variation due to con-        2. Observations
+vection. Similarly, stars with equivalent differential rotation, but
+a higher overall stellar rotation have a larger amplitude effect that   We observed simultaneous spectroscopic and photometric tran-
+is easier to measure. There are also some star-planet geometries        sits of two hot Jupiters: WASP-52 b and HAT-P-30 b (also known
+that are more favourable than others; for example, geometries           as WASP-51 b; to avoid confusion, we use the HAT nomencla-
+where the planet crosses more stellar latitudes may make it eas-        ture hereafter).
+ier to detect the surface differential rotation (Serrano et al. 2020;
+Roguet-Kern et al. 2022). Additionally, if the planet occults an
+                                                                        2.1. Spectroscopic observations
+active region, then we can isolate the starlight from these areas
+and probe the impact of the magnetic field directly.                    Spectroscopic transits were observed with the ESPRESSO
+     It is for the reasons above that we analyse transit ob-            (Echelle SPectrograph for Rocky Exoplanets and Stable Spec-
+servations of WASP-52 b and HAT-P-30 b1 , taken with the                troscopic Observations) spectrograph in single UT mode on one
+ESPRESSO spectrograph on the Very Large Telescope (VLT) as              of the 8 m telescopes of the VLT (Very Large Telescope) at the
+part of programmes 0102.D-0789 (PI: H. M. Cegla) and 0102.C-            ESO Paranal as part of programmes 0102.D-0789 (PI: H. M.
+                                                                        Cegla) and 0102.C-0493 (PI: G. Chen). Successful transit obser-
+1
+    also known as WASP-51 b                                             vations of WASP-52 b, with ESPRESSO, were taken on October
+Article number, page 2 of 29
+                                          Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+Table 1. Summary of the ESPRESSO observations, including the number of observations per night (with the in- and out-of-transit breakdown in
+brackets alongside those in-transit that passed the quality threshold) and exposure time. S/N is the average from order 103, i.e. near ∼550 nm.
+
+                                         Target                Night      Nobs (in [pass] /out)                 texp    S/N
+                                        WASP-52∗            31-10-2018     24 (11 [11] / 13)                   500 s    27
+                                        WASP-52†            07-11-2018      18 (8 [7] / 10)                    800 s    31
+                                        WASP-52†            14-11-2018       15 (8 [7] /7)                     800 s    35
+                                        HAT-P-30∗           10-01-2019     53 (31 [25] / 22)                   200 s    38
+                                        HAT-P-30∗           27-03-2019     52 (30 [23] /22)                    200 s    35
+                                 ∗
+                                     Run ID: 0102.D-0789
+                                 †
+                                     Run ID: 0102.C-0493
+
+
+31st, November 7th, and November 14th 2018 (an attempt to ob-
+serve a transit on October 3rd was unsuccessful due to a failure in
+the telescope control system). Transits of HAT-P-30 b were ob-                               1.00                                      EulerCam 2018-10-31
+served with ESPRESSO on January 10th and March 27th 2019.
+All ESPRESSO observations employed the 2x1 binning in slow
+readout, high resolution mode (R∼140 000); further details can
+be found in the summary in Table 1. Each set of observations                                                                           EulerCam 2018-11-07
+has approximately a 1 hr baseline before and after transit; all ob-
+servations were reduced with version 2 of the ESPRESSO Data                                  0.95                                         NGTS 2018-09-12
+Reduction Software 2 .
+
+2.2. Photometric observations
+                                                                             Relative flux
+
+
+
+We obtained photometric transit observations of both WASP-52                                                                              NGTS 2018-10-31
+and HAT-P-30 with the goal of revising planetary parameters,                                 0.90
+measuring a precise ephemeris of the targets, and searching for
+the signatures of spot-crossing events in simultaneous observa-
+tions. To do so, we used both EulerCam at the 1.2m Euler tele-                                                                            NGTS 2018-11-07
+scope (Lendl et al. 2012) and the Next Generation Transit Sur-
+vey (NGTS) (Wheatley et al. 2018); the latter consists of twelve
+20 cm telescopes located at Paranal observatory. All ground-                                 0.85
+based photometry was obtained using relative aperture photom-                                                                             NGTS 2018-11-14
+etry with iterative selection of stable reference stars and aperture
+sizes. For HAT-P-30, we also make use of data provided by the
+photometric TESS satellite (Ricker et al. 2015).
+     WASP-52: We obtained photometric transit observations in
+parallel with the first two ESPRESSO spectroscopic observa-                                  0.80
+tions with EulerCam using a Geneva V band filter (Rufener &                                    -0.10   -0.05    0.00     0.05      0.10      0.15   0.20
+Nicolet 1988). The choice of a comparably blue band was moti-                                                     Time since mid-transit [d]
+vated by the aim of increasing sensitivity to spot-crossing events
+manifesting themselves as bumps in the transit light curve. With          Fig. 1. Ground-based transit photometry of WASP-52 together with the
+NGTS (using a single 20 cm telescope), we obtained paral-                 best-fit models (solid curves). The data have been baseline corrected
+lel observations to all three ESPRESSO observations, plus two             and binned into 2-minute intervals.
+additional transit observations on 2018-09-12 and 2018-10-31.
+NGTS is equipped with a single broad optical filter with high
+transmission between 500 and 900 nm (Wheatley et al. 2018).               NGTS between 30 August 2018 and 1 December 2018. An aver-
+     In the interest of refining/updating the stellar rotation period     age of 50 10 second images were obtained each night and com-
+for WASP-52, we also performed long-term photometric moni-                bined into a single, high precision photometric measurement.
+toring for this target. The discovery paper reported a stellar ro-
+tation period near ∼12 d (Hébrard et al. 2013) based on their                 HAT-P-30: We obtained photometric transit observations
+v sin i? and stellar radius measurements, assuming the rotation           with both, EulerCam and NGTS in parallel to both ESPRESSO
+axis of the star was aligned with the orbital plane of the planet;        observations. As for WASP-52, a Geneva V band filter (Rufener
+however, they also reported a ∼16 d periodicity observed in two           & Nicolet 1988) was used for EulerCam, while NGTS observa-
+seasons of WASP data. Later reports from Louden et al. (2017);            tions were made using a single 20 cm telescope with a broad
+Bruno et al. (2020); Rosich et al. (2020) favour a stellar rotation       optical bandpass (Wheatley et al. 2018). We also include TESS
+period closer to ∼16-18 d. To fully sample these periodicities            observations of HAT-P-30 obtained during its Sector 7. We made
+and explore the stellar variability present near our transit obser-       use of the TESS Science Processing Operations Center (Jenk-
+vations, we obtained 79 nights of photometric monitoring with             ins et al. 2016) 2-min cadence PDC light curve (Smith et al.
+                                                                          2012; Stumpe et al. 2014), which we additionally filtered for
+2
+   ftp://ftp.eso.org/pub/dfs/pipelines/espresso/espdr-reflex-tutorial-    low-frequency trends using a 6-hour boxcar while masking the
+2.2.1.pdf                                                                 transits of planet b. All light curves are summarised in Table 2.
+
+                                                                                                                                 Article number, page 3 of 29
+                                                                A&A proofs: manuscript no. RRM_W52_HP30
+
+Table 2. Summary of photometric observations included in this work. The nomenclature for the baseline models, pi (par1 ), refers to an i-th order
+polynomial in parameter par1 , with t, fwhm and xy referring to time, full-width at half maximum and coordinate shifts, respectively and off
+denoting a constant offset. The σw values refer to supplementary white noise resulting from the CONAN analysis of each light curve, added to the
+uncertainties in quadrature; see Section 3.
+
+                              Date          Instrument       Bandpass            Baseline model                   White noise σw [ppm]      RMS (2 min) [ppm]
+                          WASP-52
+                           31-10-2018        EulerCam        Geneva V            p3 (t) + p1 (fwhm)                         883                      1298
+                           31-10-2018         NGTS            NGTS                       p1 (t)                            7588                      3483
+                           01-11-2018         NGTS            NGTS                       p1 (t)                            8729                      4158
+                           07-11-2018        EulerCam        Geneva V                    p1 (t)                             736                      1248
+                           07-11-2018         NGTS            NGTS                       p1 (t)                            8865                      3893
+                           14-11-2018         NGTS            NGTS                       p1 (t)                            7080                      3512
+                          HAT-P-30
+                           10-01-2019        EulerCam        Geneva V                  p2 (t)                              528                        892
+                           10-01-2019         NGTS            NGTS                     p1 (t)                              867                       2241
+                           27-03-2019        EulerCam        Geneva V             p (t) + p2 (xy)
+                                                                                   1
+                                                                                                                           870                       1173
+                           27-03-2019         NGTS            NGTS                     p1 (t)                              526                       2385
+                          January 2019         TESS           TESS                      off                                 0                         977
+
+
+
+
+                                                                  EulerCam 2019-01-10
+                   1.00
+                                                                                                                1.000
+                                                                                                Relative flux
+
+
+
+
+                                                                                                                0.995
+                                                                  EulerCam 2019-03-27
+                   0.98
+                                                                                                                0.990
+                                                                       NGTS 2019-01-10
+   Relative flux
+
+
+
+
+                                                                                                                   -0.15   -0.10   -0.05    -0.00      0.05     0.10   0.15
+                   0.96                                                                                                            Time since mid-transit [d]
+
+
+                                                                                              Fig. 3. TESS transit photometry of HAT-P-30 together with the best-fit
+                                                                                              models. The data have been phase-folded, with data binned into 14-
+                                                                                 03-27
+                                                                       NGTS 2019-01-10        minute intervals shown in black.
+                   0.94
+
+                                                                                              3. Light curve modelling
+                                                                                              We used the transit light curves described above to derive up-
+                                                                                              dated parameters and ephemerides for the WASP-52 and HAT-
+                   0.92                                                                       P-30 systems. To do so we used a Markov chain Monte Carlo
+                                                                                              (MCMC) approach implemented in the CONAN package (Lendl
+                          -0.15   -0.10    -0.05    0.00     0.05         0.10     0.15       et al. 2020). We assumed stellar parameters from Johnson et al.
+                                          Time since mid-transit [d]                          (2011) and Mancini et al. (2017) and radial-velocity amplitudes
+                                                                                              from Johnson et al. (2011) and Hébrard et al. (2013) for HAT-
+                                                                                              P-30 and WASP-52, respectively, and assumed circular orbits
+Fig. 2. Ground-based transit photometry of HAT-P-30 together with the                         following the original RV analysis (which is sensible given their
+best-fit models (solid curves). The data have been baseline corrected and                     short periods). We further assumed quadratic limb-darkening pa-
+binned into 2-minute intervals.
+                                                                                              rameters, fixed to values derived with the limbdark tool (Es-
+                                                                                              pinoza & Jordán 2015) for each passband. A wide range of para-
+                                                                                              metric baseline models were tested to fit systematic trends of
+                                                                                              each light curve, however low-order polynomials were found to
+                                                                                              be adequate via comparison of the Bayes factor (e.g. Carlin &
+                                                                                              Louis 2009). The baseline models used are listed in Table 2, and
+                                                                                              the light curves, together with their best-fit models are shown in
+                                                                                              Figures 1, 2, and 3. We allowed for additional white noise in each
+                                                                                              light curve by independently requiring each data set to produce
+Article number, page 4 of 29
+                                     Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. 4. Three-spot model fit to the NGTS photometry of WASP-52. The data is binned per night and the red curves show random samples from the
+posterior distribution; spot evolution, which is unaccounted for in SOAP, is the most likely reason for the divergence in fit.
+
+Table 3. Star-planet parameters for the WASP-52 system                 Table 4. Star-planet parameters for the HAT-P-30 system
+
+
+  Par.                Value                       Reference               Par.                 Value                         Reference
+  T0      2458374.60896530+0.00037832
+                              −0.00028912 d       This work               T0      2458491.91561223+0.00019437
+                                                                                                       −0.00024875 d         This work
+   P         1.74977083+0.00001028
+                         −0.00001200 d            This work                P         2.81057534+0.00003581
+                                                                                                  −0.00003041 d              This work
+   ip         1.48573310+0.00377061
+                          −0.00326637             This work                ip         1.43941624+0.00257064
+                                                                                                   −0.00231606               This work
+  Rp        0.16739970+0.00109760
+                        −0.00113988 R?            This work               Rp        0.10896401+0.00060343
+                                                                                                 −0.00086416 R?              This work
+ a/R?         7.16832287+0.11414292
+                          −0.10113834             This work              a/R?         6.61749789+0.09170950
+                                                                                                   −0.08749245               This work
+   u1                0.69880                      This work                u1              0.48526013                        This work
+   u2                0.08777                      This work                u2              0.20773733                        This work
+   K         0.0843 ± 0.0030 km s−1           Hébrard et al. 2013          K         0.0907 ± 0.0021 km s−1            Maciejewski et al. 2016
+   e                    0                     Hébrard et al. 2013          e                     0                     Maciejewski et al. 2016
+   ω                   90◦                    Hébrard et al. 2013          ω                    90◦                    Maciejewski et al. 2016
+ Te f f           5014 ± 41 K                  Chen et al. 2020          Te f f              6338 +162
+                                                                                                   −124                 Stassun et al. 2019
+ log g             4.48 ± 0.08                 Chen et al. 2020          log g              4.284+0.028                Maciejewski et al. 2016
+                                                                                                  −0.026
+ Vmag            12.192 ± 0.069               Stassun et al. 2019        Vmag            10.352 ± 0.007                 Stassun et al. 2019
+ Fe/H              0.06 ± 0.03                 Chen et al. 2020          Fe/H             0.130 ± 0.080                 Johnson et al. 2011
+
+
+
+a reduced χ2 of unity and increasing the uncertainties to reach        use this long-term photometric monitoring to constrain the po-
+this condition. A Gelman & Rubin (Gelman & Rubin 1992) test            tential stellar inclination and rotation rate. We use theSOAP code
+confirmed good convergence of the MCMC chains. The updated             (Oshagh et al. 2013; Dumusque et al. 2014; Akinsanmi et al.
+parameters are given in Tables 3 and 4 for WASP-52 and HAT-            2018) to fit a spot model to our long-term photometry, shown
+P-30, respectively.                                                    in Figure 4. We note that the current version of SOAP does not
+    From Mancini et al. (2017), we expect anomalies from spot          consider the evolution of active regions, and as a result the fit
+occultations for WASP-52 b to be of the order of ∼0.005-0.01 in        is mostly constrained by the first stellar rotation. We assumed
+normalised flux (e.g., see their Figures 1-3) and to occur over a      different number of spots (2, 3,and 4) and fit for the longitude,
+∼40 minute duration. We note that the 2-minute WASP-52 data            latitude and size of each of the spots, alongside the stellar incli-
+from EulerCam has an RMS around 0.001 in normalised flux               nation and rotation period. The observations were nightly binned
+(see Table 2); as such, we should be able to detect any potential      before fitting since spots induce longer-term flux variations. We
+spot crossings with high significance. Unfortunately, as shown         compared the different models using the Bayes factor and found
+in Figure 1, we do not find any significant evidence for spot oc-      that the 3-spot model was preferred. From our photometric spot
+cultations during the WASP-52 b transits herein.                       modelling, we find i? = 77.1 ± 15.6◦ and Prot = 17.69 ± 0.12 d
+    Nonetheless, WASP-52 does show long-term spot modula-              (this Prot is in agreement with the recent analysis by Rosich et al.
+tion, as evidenced in the monitoring from NGTS in Figure 4. We         2020).
+                                                                                                                 Article number, page 5 of 29
+                                               A&A proofs: manuscript no. 0.035
+                                                                          RRM_W52_HP30
+
+4. Reloaded Rossiter-McLaughlin                                                               0.030
+                                                                                              0.035
+                                                                                              0.025
+                                                                                              0.030
+For the reloaded RM method, we create master-out CCFs for
+
+
+
+
+                                                                                   CCF Flux
+each night by co-adding the respective out-of-transit CCFs.                                   0.020
+                                                                                              0.025
+Then the master-out and all individual CCFs are continuum nor-
+
+
+
+
+                                                                              CCF Flux
+                                                                                              0.015
+                                                                                              0.020
+malised and multiplied by a transit light curve (generated with
+
+
+
+
+                                                                        LocalLocal
+the batman code; Kreidberg 2015) based on the modelling in                                    0.010
+                                                                                              0.015
+Section 3 to put them on an correct relative scale. We note
+that we adpot the limb darkening coefficients used in the Eu-                                 0.005
+                                                                                              0.010
+lerCam fitting, as its V band filter is a close approximation to the                          0.000
+                                                                                              0.005
+ESPRESSO bandpass; we did test various limb darkening sce-
+narios, with the final results being consistent with 1σ; however,                             0.000
+we caution that for higher precision datasets, the limb darkening
+choice warrants close consideration as a mismatch can result in
+systematic biases in the local RVs. In turn, this allows us to di-                             0.04                                             0.000
+rectly subtract the individual CCFs from the master-out CCFs,
+                                                                                                                                                0.005
+on a night by night basis; for the in-transit observations we iso-                             0.04                                             0.000
+                                                                                               0.02
+late the starlight behind the planet, which we refer to as the local                                                                            0.010
+                                                                                                                                                0.005
+
+
+
+
+                                                                                                                                                              FluxCCF Flux
+CCF, and for the out-of-transit observations the residuals pro-
+
+
+
+
+                                                                        PhasePhase
+                                                                                               0.02                                             0.015
+vide information on the precision of the data. We then determine                               0.00                                             0.010
+
+
+
+
+                                                                                                                                                           Local
+the RV of the local CCF from the centroid of a Gaussian fit. For                                                                                0.020
+                                                                                                                                                0.015
+
+
+
+
+                                                                                                                                                    Local CCF
+                                                                                          0.00
+more details see Cegla et al. (2016a).                                                   −0.02
+                                                                                                                                                0.025
+    To model the local RVs, we consider a variety of scenar-                                                                                    0.020
+ios for each target: solid body rotation alone (SB), solid body                          −0.02                                                  0.030
+                                                                                         −0.04                                                  0.025
+rotation with a centre-to-limb variation in the net convective
+blueshift (SB+CLV), differential rotation alone (DR), and differ-                        −0.04        −15   −10    −5    0     5      10   15   0.030
+ential rotation with a CLV (DR+CLV). We follow the coordinate                                                     Velocity (km s−1)
+system laid out in Cegla et al. (2016a), and similarly assume a                         −15 −10 −5            0     5     10     15
+solar-like stellar rotation law (but allowing for anti-solar rota-        Fig. 5. Local stellar CCFs,Velocity
+                                                                                                        behind(km
+                                                                                                                thestransiting
+                                                                                                                    −1)
+                                                                                                                               planet (i.e. CCFout -
+tion), as well as test both a linear and quadratic limb-dependent         CCFin ), for WASP-52. Top: plotted in various colours in the stellar rest
+polynomial for the CLV. We remind the reader that the disc-               frame (indicated by a dotted horizontal line); the two in-transit local
+integrated net convective blueshift is encoded in the RV of the           CCFs that fail the signal-to-noise test are shown as dashed lines. Indi-
+master-out CCFs, which is removed from the local RVs to ac-               vidual out-of-transit CCFs subtracted from the master CCFout are dis-
+count for the systemic velocities and any nightly offsets from            played in grey. Bottom: plotted as a function of phase and colour-coded
+atmospheric, instrumental, or slowly evolving stellar variability         by the flux; a further horizontal dashed line indicates zero phase.
+(relative to the transit timescales, e.g. spots/plage); this subtrac-
+tion is accounted for in the CLV polynomials within the c0 for-
+mulation.                                                                 pressed in pixel units (Allart et al. 2017). For our Gaussian fit
+    To perform each model comparison, we utilise the emcee                to perform optimally, the local CCF contrast must be discernible
+software package (Foreman-Mackey et al. 2013) and compute                 from the surrounding noise. Herein, we exclude data where the
+MCMCs with a Gaussian likelihood function. We use 200 walk-               local CCF contrast is less than 10 times the precision of the local
+ers, 2000 accepted steps, and following a visual inspection of            CCF; this effectively removes data near the stellar limb. Various
+the chains opt for a burn-in of 500 steps (we also discard a few          thresholding factors were tested and each local CCF was exam-
+chains with significantly lower likelihood). We note that for our         ined by eye to confirm the local CCFs were discernible and that
+least constrained cases, we did test using 20000 steps, but found         the respective Gaussian fits were appropriate.
+results consistent within 1σ. We assume uninformative, uniform
+priors to stay within the physical boundaries and our coordinate          4.1. WASP-52
+system. In particular we constrain the stellar inclination (i? ) to
+0–180◦ , the projected spin-orbit obliquity (λ) to -180–180◦ , and        The local CCFs behind the transiting planet, and along the transit
+the differential rotation rate (α) to -1–1 (note α < −1 is physi-         chord, for WASP-52 are shown in Figure 5; the residuals from a
+cally possible, but we exclude this regime for computational ease         subtraction between the master-out and individual out-of-transit
+and because this parameter space is highly unlikely). For WASP-           CCFs are also shown in grey and provide an indication of the
+52, we use also the long-term photometric monitoring and spot             precision. For the three nights of WASP-52 observations, only
+modelling from Section 3 to perform additional analyses with              two local CCFs, very near the stellar limb, fail the aforemen-
+Gaussian priors placed on the stellar rotation and inclination.           tioned quality test; they are indicated as dotted lines. Due to the
+    Data near the stellar limb have a lower signal-to-noise ra-           low v sin i? of WASP-52 and the noise in the local CCFs, it is
+tio; this is in part due to increased limb darkening, but largely         hard to discern the stellar rotation by eye, but this becomes easier
+due to the fact that the planet is only partially on the stellar disc     to see when the local (or residual) CCFs are plotted as a function
+at ingress and egress. To select data of a sufficient quality we          of phase and colour-coded by flux, as shown in the bottom of
+set a threshold based off the dispersion of the continuum rela-           Figure 5.
+tive to the contrast (i.e. depth) of the local CCF. The theoretical           The corresponding local RVs for WASP-52, across the transit
+precision on the
+               √ local CCF contrast achievable by fitting a Gaus-         chord, are displayed in Figure 6. If WASP-52 b had occulted a
+sian is σcont / FWHM, where σcont is the dispersion of the local          magnetically active region on the host star, then we would expect
+CCF continuum and FWHM is the full-width half maximum ex-                 to see a net redshift relative to the surrounding local RVs, due
+Article number, page 6 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+                                                                            constrain. Implementing the uninformative, uniform priors from
+                                                                            above, we find a DR fit results in a split distribution for α, i? ,
+                                                                            and veq (though the median value for the latter remains close
+                                                                            to the v sin i? derived under the SB assumption). The projected
+                                                                            obliquity appears robust, with a Gaussian distribution and me-
+                                                                            dian value close to zero, as found in the SB fits. We note that
+                                                                            the α distributions are clustered towards the extrema of the uni-
+                                                                            form prior, and are much larger than other DR determinations in
+                                                                            the literature, which indicates the fits may not be physical. The
+                                                                            most probable explanation for these split distributions is that as
+                                                                            α nears 0, the sin(θlat ) term drops out, which leaves only the
+                                                                            sin(i? ) latitudinal dependency, and sin(i? ) = sin(π − i? ). In this
+                                                                            instance, we see resulting i? distributions centred around ∼ 60◦
+                                                                            and ∼ 120◦ and a divergence at α = 0.
+                                                                                Hence, such bi-modal distributions in α and i? likely indicate
+                                                                            that the spectroscopic transits alone are not precise enough to
+                                                                            differentiate between solar and anti-solar rotation and/or a star
+                                                                            pointing towards or away from us. As such, we explore fitting for
+Fig. 6. Top: local RVs as a function of phase (in black), over-plotted      a solar-like and anti-solar DR rotation separately (i.e α ≥ 0 and
+with the various model fits for the velocity contributions behind WASP-     α ≤ 0, respectively); both of these instances result in a similar,
+52 b along the transit chord. Bottom: residuals between the measured lo-    albeit slightly worse, quality of fit compared to the SB case(s).
+cal RVs and the aforementioned model fits, with a dotted line at 0 km s−1   In each case, |α| still diverges towards 1, and we are unable to
+to guide the eye.                                                           completely break degeneracy between veq and sin i? . As a result,
+                                                                            we do not assign a physical interpretation of the α derived from
+                                                                            these fits.
+to the suppression of convection in said region. Similar to the
+transit light curve analysis, there is no strong evidence for any               We note that following Chaplin et al. (2019), we would ex-
+spot or plage crossings during these observations; that is to say,          pect the p-modes for WASP-52 to be averaged out within the
+it is unlikely that there were any discernible magnetically active          given exposure times. Nonetheless, further binning the data can
+regions along the transit chord during these times.                         increase the S/N. Since p-modes were not expected to be an is-
+     In Figure 6, we also plot the best fit models for the vari-            sue, and we found no evidence for spot occultations, we opted
+ous SB, DR, and CLV scenarios. The respective coefficients for              to bin the data in phase to preserve spatial resolution (in bins
+the various fits, their Bayesian Information Criterion (BIC), and           of ∼0.004). However, we found the results here were consistent
+reduced chi squared statistic (χ2r ) are provided in Table 5. It is         with the unbinned data.
+important to note that the residuals to the various best fit models             In the case of WASP-52, we can use the long-term photomet-
+under the SB rotation are non-Gaussian, e.g. failing the Shapiro,           ric monitoring from NGTS in an attempt to further constrain the
+D’Agostino’s K2 , and Anderson-Darling tests for normality (see             potential DR. In Section 3, spot modelling with SOAP indicated
+Virtanen et al. 2020, for further references); this is largely due to       i? = 77.1 ± 15.6◦ and Prot = 17.69 ± 0.12 d. In turn, we use
+the points closest to the stellar limb. Hence, an inspection of the         these to add Gaussian priors on i? and veq in a further DR fit of
+BIC must be taken with caution.                                             the local RVs. Although veq , λ and i? are well constrained, we
+                                                                            are still unable to break the degeneracy between veq and α, with
+                                                                            the preferred α approaching the α = 1 boundary (with the result
+     The non-Gaussian residuals from the pure SB model
+                                                                            largely consistent with the 0 ≤ α ≤ 1 prior). Hence, we do not
+prompted us to inspect whether our uncertainties might be under-
+                                                                            trust the rotational shear returned from this DR model fit. Unfor-
+estimated; to test this we explored the best fit of SB rotation
+                                                                            tunately, even with the slight inclination of the stellar spin axis,
+and a white noise term, σ. Introducing an additional white noise
+                                                                            the small projected alignment means the planet likely occults
+term will, by design, push our χ2r towards 1. Nonetheless, the
+                                                                            only 4◦ of latitude (half that of the HD 189733 b system); this
+improvement in the BIC suggests that there is evidence that our
+                                                                            fact combined with the slow rotation means the absolute change
+local RV uncertainties might be under-estimated by as much as
+                                                                            in rotational velocity from any rotational shear along the transit
+60 m s−1 on average. However, the residuals of the SB+σ fit still
+                                                                            chord is very small.
+fail normality tests.
+     The non-normality of the residuals in these two tests in-
+dicate it is possible there may be unaccounted for correlated               4.2. HAT-P-30
+noise present in the data, e.g. from stellar surface variability.
+Hence, we also fit for an additional contribution from CLV (i.e.            The local CCFs behind the transiting planet for HAT-P-30 are
+SB+CLV); we test both a linear and quadratic form for the CLV               shown in Figure 7; the residuals from a subtraction between the
+(CLVlin and CLVquad , respectively). In both cases the CLV poly-            master-out and individual out-of-transit CCFs are shown in grey
+nomial coefficients are consistent with zero within 2σ (though              in the top plot and in dark purple in the bottom plot. The local
+they are highly correlated with λ for the quadratic case). The              CCFs that fail the quality test are shown as dotted lines in the
+v sin i? and λ also remain consistent with those from the pure SB           top of Figure 7. Of the 61 in-transit local CCFs from the two
+fit and all three scenarios provide similar goodness of it, meaning         transits, 48 pass the quality test. Although HAT-P-30 is brighter
+the extra free parameters in the CLV models cannot be justified.            than WASP-52, the very high impact factor for this system (b ≈
+     We further explore whether any constraints can be placed on            0.86) means its planet spends less time fully on the stellar disc
+the potential level of DR on WASP-52, although given the pro-               and occults regions with much heavier limb darkening, both of
+jected alignment of the system, this is likely to be difficult to           which decrease the signal-to-noise of the resulting local CCFs.
+                                                                                                                     Article number, page 7 of 29
+                                                      A&A proofs: manuscript no. RRM_W52_HP30
+
+Table 5. Best fit results for the models of the local RVs of WASP-52
+
+
+     Modela          veq (km s−1 )     i? (◦ ) b            α            λ (◦ )                       c1 (km s−1 )    c2 (km s−1 )   σ (km s−1 )    BIC      χ2r      ψ (◦ )
+       SB            2.06±0.04b          90c                0b        0.64±0.62                             –              –             –          48.2     1.8       –b
+     SB + σ          2.04±0.05b          90c                0b         0.60+0.93
+                                                                            −0.94                           –              –          0.06+0.03
+                                                                                                                                          −0.02     33.5     1.1       –b
+   SB + CLVlin       2.06±0.04b          90c                0b        0.38±0.64                         -0.2+0.13
+                                                                                                            −0.14          –             –          49.2     1.8       –b
+                                                                                                             +1.49
+  SB + CLVquad       2.07±0.04b          90c                0b         2.94+2.21
+                                                                            −2.20                      -1.98−1.48      1.41+1.18
+                                                                                                                            −1.17        –          51.0     1.8       –b
+       DR              1.99+0.60
+                           −0.43     115.93+18.96
+                                             −47.65     -0.50+0.97
+                                                             −0.33     0.59+0.64
+                                                                            −0.66                           –              –             –         104.6     4.4   33.53+16.73
+                                                                                                                                                                         −16.27
+  DR (0≤ α ≤1)         2.51+0.18
+                           −0.14      64.58+11.24
+                                           11.71         0.71+0.21
+                                                             −0.40   0.66 ± 0.57                            –              –             –          52.0     1.9   20.92+11.75
+                                                                                                                                                                         −10.6
+ DR (-1≤ α ≤0)         1.82+0.62
+                           −0.30     122.05+16.87
+                                             −17.26     -0.58+0.26
+                                                             −0.27     0.56+0.67
+                                                                            −0.65                           –              –             –          49.4     1.8   37.36+16.44
+                                                                                                                                                                         −16.23
+ DR (phot. prior)      2.47+0.08
+                           −0.10      67.83+7.83
+                                            −7.62        0.73+0.20
+                                                             −0.32    0.66±0.56                             –              –             –          50.8     1.8   17.39+7.61
+                                                                                                                                                                         −7.71
+
+
+
+Notes. (a) Assuming uninformative, uniform priors, unless otherwise indicated. (b) i? is constrained to 0-180◦ , and values > 90◦ indicate the star’s
+rotation axis is pointing away from the LOS. (c) Fixed under the assumption of rigid body rotation; we note this means the value in the veq column
+for this row corresponds to veq sin i? and that we are unable to determine the 3D obliquity, ψ.
+
+                                                                                                      0.012
+    The projected misalignment of this system is clearly indi-
+cated in Figure 7, as the centroid of the local CCFs all lie to                                       0.010
+                                                                                                      0.012
+one side of the stellar rest frame; this is further evidenced by                                      0.008
+
+
+                                                                                         Flux Flux
+                                                                                                      0.010
+the corresponding local RVs plotted in Figure 8. At this stage
+                                                                                                      0.006
+                                                                                                      0.008
+                                                                                    CCF CCF
+in the initial analysis we noted a significant offset between the
+two transits, which was remedied by utilising the sky-subtracted              LocalLocal              0.004
+                                                                                                      0.006
+observations for the second transit.                                                                  0.002
+                                                                                                      0.004
+    In Figure 8, we also plot the best fit models for the vari-                                       0.000
+                                                                                                      0.002
+ous SB, DR, and CLV scenarios. The respective coefficients for
+                                                                                                     −0.002
+                                                                                                      0.000
+the various fits, their BIC, and reduced chi squared statistic (χ2r )
+are provided in Table 6. Similar to the WASP-52 analysis, the                                        −0.004
+                                                                                                     −0.002
+residuals to the various best fit models under the SB rotation                                       −0.004
+are non-Gaussian, e.g. failing the Shapiro, D’Agostino’s K2 , and                                      0.03
+Anderson-Darling tests for normality, and an inspection of the
+                                                                                                                                                                     −0.002
+BIC must be taken with caution.                                                                        0.03
+                                                                                                       0.02
+                                                                                                                                                                     0.000
+                                                                                                                                                                     −0.002
+    Despite the slightly higher v sin i? , larger projected obliq-                                     0.02
+uity, and increased brightness compared to WASP-52, the best-fit                                       0.01                                                          0.002
+                                                                                                                                                                     0.000
+
+
+
+
+                                                                                                                                                                                          CCF Flux
+                                                                                       Phase
+
+
+
+
+model is similarly the SB+σ, indicating here that the uncertain-                                       0.01
+                                                                                                       0.00
+                                                                                                                                                                     0.004
+                                                                                                                                                                     0.002
+
+
+
+
+                                                                                                                                                                                   LocalFlux
+ties may potentially be underestimated by up to ∼ 130 m s−1 .                                                                                                        0.006
+                                                                                   Phase
+
+
+
+
+                                                                                                                                                                     0.004
+                                                                                                       0.00
+
+
+
+
+                                                                                                                                                                             Local CCF
+There are likely a combination of additional factors at play here.
+                                                                                                      −0.01                                                          0.008
+For example, the R p /R? is smaller for WASP-52 b, and the im-                                                                                                       0.006
+pact factor of HAT-P-30 b is much higher, meaning the planet is                                       −0.01
+                                                                                                      −0.02                                                          0.010
+                                                                                                                                                                     0.008
+nearly always grazing and always occulting regions of high limb                                                                                                      0.012
+                                                                                                      −0.02                                                          0.010
+darkening. The higher effective temperature of HAT-P-30 also                                          −0.03
+means this star will have larger p-mode and granulation vari-                                                   −15    −10    −5     0      5      10   15           0.012
+                                                                                                      −0.03
+ability, contributing to higher red noise in the local RVs; this is                                                          Velocity (km s−1)
+evident in Figures 6 and 8 where the median RV uncertainties                                                    −15    −10    −5     0      5      10   15
+are ∼ 70 and ∼ 290 m s−1 , respectively.                                                                                     Velocity (km s−1)
+                                                                                  Fig. 7. Local stellar CCFs, behind the transiting planet (i.e. CCFout -
+    For HAT-P-30, the posteriors are well-defined in the SB and                   CCFin ), for HAT-P-30. Top: plotted in various colours in the stellar rest
+                                                                                  frame (indicated by a dotted horizontal line); the two in-transit local
+SB+σ model fits (e.g. see Figures B.1 and B.2), but there is a
+                                                                                  CCFs that fail the signal-to-noise test are shown as dashed lines. Indi-
+strong correlation between the v sin i? and the c1 coefficient for                vidual out-of-transit CCFs subtracted from the master CCFout are dis-
+the SB+CLVlin fit (see Figure A.3). Interestingly, when inves-                    played in grey. Bottom: plotted as a function of phase and colour-coded
+tigating the more flexible quadratic CLV contribution, the CLV                    by the flux; a further horizontal dashed line indicates zero phase.
+coefficients are both linearly correlated with v sin i? , but there
+is a split in this distribution resulting in a V-shaped correla-
+tion (see Figure B.4). The λ and v sin i? relationship also goes                      The initial DR fit reveals a binary distribution in i? , similar to
+from well-defined in the linear CLV model to a banana shape in                    what we saw for WASP-52, but the α distribution is relatively flat
+the quadratic CLV model, where the centroid of the banana oc-                     this time (as opposed to the binary distribution seen in WASP-
+curs near λ = 0◦ . The quadratic CLV coefficients are also now                    52). As such, we explore both solar/anti-solar priors and priors
+strongly correlated with λ, which is no longer reliably recovered                 to enforce i? to either point towards or away from the line-of-
+(λ = 9.94+45  ◦
+           −53 ). The behaviour of the SB and CLV fits indicates                  sight. In all cases, the projected obliquity and equatorial velocity
+that at high impact factors, the stellar rotation and centre-to-limb              remain in agreement within 1σ. When i? is forced to point to-
+convective contribution may become degenerate if the observa-                     wards the observer, there is broad agreement with the anti-solar
+tions are of insufficient RV precision compared to their relative                 DR fit, with i? ≈ 50-60◦ . Similarly, the solar DR fit is in broad
+contributions.                                                                    agreement when forcing i? to point away, with i? ≈ 120-140◦ .
+Article number, page 8 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+                                                                            precision of the observations which still limit this system even
+                                                                            after binning, perhaps due to red noise from the granulation.
+
+
+                                                                            5. Simulations
+                                                                            Given the relatively low effective temperature of WASP-52,
+                                                                            combined with its slow rotation and the low projected obliquity,
+                                                                            we did not expect to detect DR or CLV for this target (we remind
+                                                                            the reader the aim was to explore spot occultations, but there
+                                                                            was insufficient evidence of occultations for the transits herein).
+                                                                            However, given both the higher effective temperature and large
+                                                                            projected misalignment of HAT-P-30, our aim was to detect both
+                                                                            DR and CLV for this target. As shown in Section 4, we did not
+                                                                            find sufficient evidence for either phenomena in either of our tar-
+                                                                            gets. Here, we briefly simulate the HAT-P-30 system to explore
+                                                                            further under what scenarios we should be able to detect DR and
+                                                                            CLV if present at a solar-like level. In particular, we explore a va-
+                                                                            riety of projected obliquities, stellar inclinations, stellar rotation
+Fig. 8. Top: local RVs as a function of phase (in black), over-plotted      rates, and impact factors.
+with the various model fits for the velocity contributions behind HAT-P-        We follow the procedure in Roguet-Kern et al. (2022) to sim-
+30 b along the transit chord. Bottom: residuals between the measured lo-    ulate local RVs with appropriate uncertainties and test DR/CLV
+cal RVs and the aforementioned model fits, with a dotted line at 0 km s−1   retrievals; where not stated the parameters are fixed to those in
+to guide the eye. We note the DR fit without additional priors is a poor    Table 4 for the HAT-P-30 system. In our first simulations, we ex-
+fit due to the bi-modal distributions in the fitted parameters, see main    plore the conditions where we might expect to confidently detect
+text and Appendix B for details.
+                                                                            DR if present at the solar level (i.e. a differential shear = 0.2), ne-
+                                                                            glecting any CLV contributions. We set v sin i? = 3.6 km s−1 and
+On the other hand, the solar and anti-solar α distributions are             explore the whole λ parameter space (-180 to +180◦ , in 4◦ steps).
+relatively flat, while the i? priors resulted in α distributions that       We vary i? between 0-180◦ in 2◦ steps, and veq is then derived
+favoured the extrema of the uniform priors. Nonetheless, in all             given the fixed v sin i? value above. We use the time sampling of
+cases α = 0 cannot be disregarded and the BIC favours the solid             the observations herein, and the local RV uncertainties are set by
+body solutions. Moreover, it is clear from Figure 8, that the dif-          Equation 1 in Roguet-Kern et al. (2022):
+ference in the various model fits is small relative to the scatter in
+the data.                                                                                 s             !2
+    As HAT-P-30 was the more ideal target to search for DR and                                 1    1              V       1           LC(µ)
+                                                                            RVerr (µ) =           ·          · 10 2.5 ·          ·             · C,    (1)
+CLV (owing to its larger obliquity and higher effective temper-                               gain R∗                     texp       1 − LC(µ)
+ature and lower magnetic activity), for this target we also tested
+the DR+CLV fits for various CLV polynomials up to cubic. This                   where the gain was set to 6 for ESPRESSO3 , R∗ is the stel-
+was partially inspired by Doyle et al. (2022), where the authors            lar radius, texp is the exposure time in seconds, and LC is the
+found a potentially large CLV on the hot F star WASP-166 could              light curve (which is also a function of centre-to-limb angle, µ).
+dominate over the DR effects; in this case, a DR fit could only be          In Roguet-Kern et al. (2022), C is a constant scaled to the local
+preferred if both DR and a cubic CLV were fit simultaneously.               uncertainties of HD 189733 to account for other instrumental
+However, in each case here the CLV coefficients were still al-              setup and environmental parameters. At the time, this constant
+ways consistent with zero, the α distribution was relatively flat           was found to accurately predict the local RV uncertainties from
+and the i? distribution split around 90◦ , as before. It is interesting     a RRM analysis for various star-planet systems. This is indeed
+to note that λ was only recovered around 70◦ when considering               the case for WASP-52, but here we find using the same C sys-
+the linear CLV; for the higher orders the preferred obliquity was           tematically under predicts the uncertainties for HAT-P-30. All
+near 40-50◦ . For completeness, we also tested a SB plus cubic              three systems have a similarly slow rotation, but HAT-P-30 is
+CLV fit; as expected we found the CLV coefficients consistent               much hotter so the convective broadening of the local CCF is
+with zero, but the λ distribution was then centred closer to 60◦            much larger and may lead to a decease in the overall RV pre-
+with a large tail towards lower obliquities, effectively cutting off        cision. Advancing Equation 1 is beyond the scope of this paper
+some of the CLV-λ degeneracy seen in the SB+CLVquad fit. In all             and will be the subject of future work; herein we scale C to the
+cases, we could not justify the extra degrees of freedom required           empirically derived uncertainties measured in Section 4. We opt
+by these models.                                                            to use the predicted uncertainties, rather than the empirical, as
+                                                                            they represent the most ideal observing conditions and the most
+    As a final effort, we also tried binning the data to reduce the         ideal scenario of pure white noise, thereby setting an lower limit.
+impact of p-modes. Following the methodology in Chaplin et al.              Following Roguet-Kern et al. (2022), we use the difference in
+(2019), we expect the p-modes to have a negligible effect with              BIC assess goodness of fit. To account for different realisations
+exposure times near 8 minutes. To very roughly account for un-              of white noise, we repeat the simulation and fit three times and
+certainties discussed in Chaplin et al. (2019), we opted to bin             take the average.
+in approximately 20 minute intervals. We repeated the analysis                  As expected, the uncertainties are too large to justify the
+above on the binned data, but found that the parameters were                more complicated DR model over SB regardless of any potential
+consistent within 1σ. The null effect of binning here may indi-
+cate that the dominate issues are not due to p-modes, but rather            3
+                                                                              The gain is set to 1 for HARPS, under which the original expression
+the geometry of the system (e.g. the high impact factor) and/or             was derived.
+
+                                                                                                                               Article number, page 9 of 29
+                                                   A&A proofs: manuscript no. RRM_W52_HP30
+
+Table 6. Best fit results for the models of the local RVs of HAT-P-30, assuming uninformative, uniform priors
+
+
+      Model            veq (km s−1 )     i? (◦ ) a          α          λ (◦ )     c1 (km s−1 )   c2 (km s−1 )   σ (km s−1 )    BIC    χ2r      ψ (◦ )
+                                   b
+        SB              3.62+0.07
+                             −0.06         90b              0b       70.19+2.54
+                                                                          −2.46        –              –             –          74.8   1.5       –b
+      SB + σ           3.63±0.07b          90b              0b       70.49+2.86
+                                                                          −2.77        –              –         0.13±0.08      69.3   1.3       –b
+    SB + CLVlin        3.41±0.23b          90b              0b       69.45+2.83
+                                                                          −2.81
+                                                                                        +0.71
+                                                                                   -0.69−0.69         –             –          77.8   1.5       –b
+                                   b
+   SB + CLVquad         1.53+0.87
+                             −0.35         90b              0b       9.94+45.15
+                                                                         −53.02    16.03+7.42
+                                                                                         −8.30   -19.85+9.80
+                                                                                                        −8.72       –          85.2   1.6       –b
+        DR                   +1.47
+                         4.51−0.68      66.17+68.88
+                                             −23.20     -0.28+0.67
+                                                             −0.53   73.19+8.41
+                                                                          −7.01        –              –             –         238.7   5.1   74.27+13.79
+                                                                                                                                                  −7.49
+  DR (0≤ α ≤1)           5.08+2.28
+                             −1.30     126.94+20.67
+                                               −60.44    0.30+0.41
+                                                             −0.23   75.92+8.89
+                                                                          −5.70        –              –             –         123.3   2.5   84.56+8.62
+                                                                                                                                                  −13.93
+  DR (-1≤ α ≤0)          4.40+1.17
+                             −0.61      57.01+50.82
+                                             −16.00     -0.49+0.37
+                                                             −0.36   70.47+6.63
+                                                                          −6.27        –              –             –          90.5   1.7   72.41+6.24
+                                                                                                                                                  −6.99
+  DR (0≤ i? ≤90)         4.38+1.01
+                             −0.55      51.94+19.53
+                                             −13.02     -0.55+0.45
+                                                             −0.33   71.60+6.58
+                                                                          −5.63        –              –             –          82.2   1.5    71.6+5.06
+                                                                                                                                                 −5.83
+ DR (90≤ i? ≤180)        5.43+2.26
+                             −1.66     135.97+13.60
+                                               −30.46
+                                                             +0.42
+                                                         0.33−0.40   77.66+7.93
+                                                                          −9.28        –              –             –          80.8   1.5         +5.74
+                                                                                                                                            87.8914.32
+
+
+Notes. (a) i? is constrained to 0-180◦ , and values > 90◦ indicate the star’s rotation axis is pointing away from the LOS. (b) Fixed under the
+assumption of rigid body rotation; we note this means the value in the veq column for this row corresponds to veq sin i? and that we are unable to
+determine the 3D obliquity, ψ.
+
+
+stellar inclination or projected obliquity. The most likely limit-                We also explored a simplified case, where the star rotated
+ing factors for a DR detection are the low projected stellar ro-             as a solid body (with the rate above) and had a solar-like CLV.
+tation rate and the high impact factor. Hence, we also simulate              In this case, we predict a CLV detection in the entire parameter
+scenarios with either a v sin i? = 5 km s−1 and 10 km s−1 , or the           space explored above, in other words, a SB+CLV fit is preferred
+measured rotation v sin i? = 3.6 km s−1 and an impact factor of b            over a SB fit. If the star rotated as a solid body, any latitudinal
+= 0.2, 0.4, or 0.6.                                                          variation in RV could only originate from a CLV contribution.
+     We find that either a faster rotation or lower impact factor            In the DR case, the latitudinal contribution could come from the
+could indeed enable a DR detection. For the v sin i? = 10 km s−1             rotational shearing or the CLV; these extra degrees of freedom
+(b ≈ 0.87) and b = 0.6-0.4 (v sin i? = 3.6 km s−1 ) cases there are          require a higher precision to disentangle. Hence, for HAT-P-30
+some combinations of λ and i? where a DR detection may be                    it is likely that either the CLV level is below that of the solar
+feasible. For the known obliquity near 70◦ , there may be poten-             values explored here or the contribution of DR prevents a CLV
+tial for a DR detection if the stellar inclination were near 90◦ or          detection given the precision of the current dataset. We note that
+the star was pole-on. We note that the accuracy of the retrieved             since we only simulated one functional form of CLV, we cannot
+differential shear, α, is improved for lower impact factors, ex-             comment on the detectability of a CLV with a different shape.
+cept at b = 0.2 where the absolute value of the stellar rotation
+rate along the transit chord (for the known obliquity) is low and
+thus DR becomes difficult (or impossible) to detect (e.g. shown              6. Summary and concluding remarks
+in Roguet-Kern et al. (2022)).                                               We analysed spectroscopic and photometric transits of WASP-
+     We also tested these various scenarios under the assumption             52 b and HAT-P-30 b to examine the respective host stars’ stellar
+of the (lower) uncertainty derived when the scalar C was derived             surface phenomena. As WASP-52 b has often occulted starspots
+from HD 189733. Naturally, this led to a larger DR detection                 in the past, our goal was to use the reloaded RM technique to iso-
+parameter space, where we would have expected to detect DR                   late the starlight from such regions and examine the spot prop-
+for HAT-P-30. Hence, if the star was potentially cooler, it may              erties directly. A secondary goal for this target was to explore
+have been possible to detect DR (if present at the solar level) at           potential differential rotation and convective centre-to-limb vari-
+the real impact factor and stellar rotation rate.                            ations; given the slow rotation of this system, the moderate/low
+     To explore the potential for a CLV detection for HAT-P-30,              effective temperate and high magnetic activity of the K dwarf
+we first took a DR+CLV model and added the subsequent white                  host star this was foreseen to be challenging. However, a DR
+noise (as described above). We explored the same parameter                   and CLV detection was the primary goal for the hotter F star
+space as before, except we kept λ near the known value, explor-              HAT-P-30, with its projected obliquity previously known to be
+ing between 50-100◦ . We use the CLV from Roguet-Kern et al.                 near 70◦ ; in this case the higher effective temperature of the host
+(2022) based off the net 0 G solar MHD simulations in Cegla                  star (and lower magnetic activity) is expected to lead to a larger
+et al. (2018). We note that for a hot, F dwarf like HAT-P-30,                (more easily detectable) CLV, while a higher obliquity means the
+this CLV is likely an under-estimate (e.g. see Beeck et al. 2013;            planet is likely to occult more stellar latitudes and therefore more
+Doyle et al. 2022).                                                          easily enable a DR detection.
+     As the CLV is on the same order as the DR, we expect our                    From the photometric transits (using Eulercam and NGTS
+simulated injeciton/recory to perform similarly to the pure DR               for both targets, and additional TESS data for HAT-P-30), we
+case; this was indeed the case. The high impact factor of HAT-P-             have updated the ephemeris for each system and the correspond-
+30 b means that planet track is always at high limb angles (low              ing transit parameters. For WASP-52, we also performed long-
+µ), making it difficult to trace the full centre-to-limb behaviour.          term photometric monitoring with NGTS to further refine the
+However, even for the simulations with b = 0.6 or 0.4, we were               stellar rotation period, which we found to be 17.69 ± 0.12 d (in
+still unable to prefer a DR+CLV model given the precision of the             agreement with the literature). Unfortunately, we find no evi-
+simulated data. If instead we had a higher precision dataset, e.g.           dence for spot occultations during the transits observed herein
+matching that scaled from HD 189733, then we predict a CLV                   for WASP-52 b.
+detection if b = 0.4 and the stellar rotation axis was perpendicu-               For both systems, the preferred stellar surface model is solid
+lar or the pole-on.                                                          body rotation plus a white noise term. We note that the p-modes
+Article number, page 10 of 29
+                                          Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+are expected to be averaged out within the individual exposures                 has received funding from the European Research Council (ERC) under the Eu-
+for WASP-52. For HAT-P-30, we expect the p-modes to be neg-                     ropean Union’s Horizon 2020 research and innovation programme (project Spice
+                                                                                Dune, grant agreement No 947634). R. A. is a Trottier Postdoctoral Fellow and
+ligible with larger exposure times and examined the data binned                 acknowledges support from the Trottier Family Foundation; this work was sup-
+on 20 minute intervals, but found no significant changes in the                 ported in part through a grant from FRQNT. The authors would like to thank
+returned model fits. All stellar surface model fits that included               Dan Foreman-Mackey for useful discussions and the anonymous referee for their
+a CLV polynomial returned coefficients consistent with zero.                    constrictive report which help improved the manuscript.
+When considering a linear CLV contribution, λ was unaffected.
+However, a quadratic CLV fit for HAT-P-30 resulted in a split
+distribution in λ, indicating the stellar rotation and CLV may be               References
+degenerate at high impact factors if RV precision is insufficient.
+An attempt to recover DR resulted in bi-modal distributions for                 Akinsanmi, B., Oshagh, M., Santos, N. C., & Barros, S. C. C. 2018, A&A, 609,
+                                                                                   A21
+both targets. To overcome these degeneracies for WASP-52, we                    Allart, R., Lovis, C., Pino, L., et al. 2017, A&A, 606, A144
+tried utilising Gaussian priors on i? and Prot (from the photom-                Balona, L. A. & Abedigamba, O. P. 2016, MNRAS, 461, 497
+etry) and also restricting the parameter space to either a purely               Beeck, B., Cameron, R. H., Reiners, A., & Schüssler, M. 2013, A&A, 558, A49
+solar-like or anti-solar differential shear. Whilst restricting the             Bourrier, V., Cegla, H. M., Lovis, C., & Wyttenbach, A. 2017, A&A, 599, A33
+                                                                                Bourrier, V., Lovis, C., Beust, H., et al. 2018, Nature, 553, 477
+parameter space did improve the goodness of fit, it was not suffi-              Bourrier, V., Zapatero Osorio, M. R., Allart, R., et al. 2022, A&A, 663, A160
+cient to justify the extra degrees of freedom. For HAT-P-30, we                 Bruno, G., Lewis, N. K., Alam, M. K., et al. 2020, MNRAS, 491, 5361
+did not have a prior on the stellar rotation, so we further restricted          Bruno, G., Lewis, N. K., Stevenson, K. B., et al. 2018, AJ, 156, 124
+                                                                                Carlin, B. & Louis, T. 2009, Bayesian methods for data analysis, Texts in statis-
+the DR parameter space to explore a solar-like vs anti-solar shear                 tical science (CRC Press)
+and whether the star was pointing towards us or away; of these,                 Casasayas-Barris, N., Pallé, E., Yan, F., et al. 2020, A&A, 635, A206
+a solar-like shear with the star pointing towards the observer was              Cegla, H. 2019, Geosciences, 9, 114
+preferred, but not over solid body rotation. For HAT-P-30, we                   Cegla, H. M., Lovis, C., Bourrier, V., et al. 2016a, A&A, 588, A127
+                                                                                Cegla, H. M., Oshagh, M., Watson, C. A., et al. 2016b, ApJ, 819, 67
+also tried to fit DR and CLV simultaneously, in case both effects               Cegla, H. M., Watson, C. A., Shelyag, S., et al. 2018, ApJ, 866, 55
+are on the same order, but we were still unable to constrain either             Chaplin, W. J., Cegla, H. M., Watson, C. A., Davies, G. R., & Ball, W. H. 2019,
+effect.                                                                            AJ, 157, 163
+                                                                                Chen, G., Casasayas-Barris, N., Pallé, E., et al. 2020, A&A, 635, A171
+    Due to the somewhat surprising result for HAT-P-30, we sim-                 Czesla, S., Klocová, T., Khalafinejad, S., Wolter, U., & Schmitt, J. H. M. M.
+ulated various scenarios to try to identify when DR and/or CLV                     2015, A&A, 582, A51
+might be detectable, if present at the solar level. Given the pre-              Doyle, L., Cegla, H. M., Bryant, E., et al. 2022, MNRAS, 516, 298
+                                                                                Dravins, D., Gustavsson, M., & Ludwig, H.-G. 2018, A&A, 616, A144
+cision of our dataset for HAT-P-30, we predict that a DR detec-                 Dravins, D., Ludwig, H.-G., Dahlén, E., & Pazira, H. 2017, A&A, 605, A91
+tion would only be possible if the star was either spinning much                Dravins, D., Ludwig, H.-G., & Freytag, B. 2021, A&A, 649, A17
+faster (e.g. near 10 km s−1 ) or the impact factor was lower (e.g.              Dumusque, X., Boisse, I., & Santos, N. C. 2014, ApJ, 796, 132
+between b = 0.4 to 0.6). However, at too low of an impact factor                Espinoza, N. & Jordán, A. 2015, MNRAS, 450, 1879
+                                                                                Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman, J. 2013, PASP, 125,
+(e.g. b = 0.2), the transit chord covers very low stellar rotation                 306
+rates, given the high projected obliquity, and thus DR would be-                Gelman, A. & Rubin, D. B. 1992, Statistical Science, 7, 457
+come challenging or impossible. We postulate that the limiting                  Hébrard, G., Collier Cameron, A., Brown, D. J. A., et al. 2013, A&A, 549, A134
+                                                                                Jenkins, J. M., Twicken, J. D., McCauliff, S., et al. 2016, in Society of Photo-
+factors for the precision may be the host star brightness, red noise               Optical Instrumentation Engineers (SPIE) Conference Series, Vol. 9913, Soft-
+due to granulation (which is higher for hotter stars), and/or the                  ware and Cyberinfrastructure for Astronomy IV, ed. G. Chiozzi & J. C. Guz-
+high impact factor which means the transit chord is heavily limb                   man, 99133E
+darkened and the planet is nearly always grazing. If the host star              Johnson, J. A., Winn, J. N., Bakos, G. Á., et al. 2011, ApJ, 735, 24
+                                                                                Kirk, J., Wheatley, P. J., Louden, T., et al. 2016, MNRAS, 463, 2922
+had been more similar to HD 189733, we may have been able to                    Kreidberg, L. 2015, PASP, 127, 1161
+recover a DR+CLV detection if the stellar inclination was either                Lendl, M., Anderson, D. R., Collier-Cameron, A., et al. 2012, A&A, 544, A72
+perpendicular or pole-on. Interestingly, if the true stellar rota-              Lendl, M., Bouchy, F., Gill, S., et al. 2020, MNRAS, 492, 1761
+tion could be represented by a solid body, then we predict that                 Louden, T., Wheatley, P. J., Irwin, P. G. J., Kirk, J., & Skillen, I. 2017, MNRAS,
+                                                                                   470, 742
+we would have expected a SB+CLV detection if the CLV were                       Maciejewski, G., Dimitrov, D., Mancini, L., et al. 2016, Acta Astron., 66, 55
+present at the solar level (or higher). This indicates that either the          Mancini, L., Southworth, J., Raia, G., et al. 2017, MNRAS, 465, 843
+CLV for this system is below the solar values or possibly that the              McCullough, P. R., Crouzet, N., Deming, D., & Madhusudhan, N. 2014, ApJ,
+DR present is preventing a CLV confirmation given the precision                    791, 55
+                                                                                Oshagh, M., Boisse, I., Boué, G., et al. 2013, A&A, 549, A35
+of the current dataset.                                                         Oshagh, M., Dreizler, S., Santos, N. C., Figueira, P., & Reiners, A. 2016, A&A,
+    Further observations and/or a sophisticated treatment of the                   593, A25
+                                                                                Oshagh, M., Santos, N. C., Ehrenreich, D., et al. 2014, A&A, 568, A99
+red noise present in these observations is required to refine the               Oshagh, M., Triaud, A. H. M. J., Burdanov, A., et al. 2018, A&A, 619, A150
+potential differential rotation and convective centre-to-limb vari-             Öztürk, O. & Erdem, A. 2019, MNRAS, 486, 2290
+ations present on WASP-52 and HAT-P-30. Future observations                     Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, Journal of Astronomical
+of WASP-52 also present a new opportunity to capture starspot                      Telescopes, Instruments, and Systems, 1, 014003
+                                                                                Roguet-Kern, N., Cegla, H. M., & Bourrier, V. 2022, arXiv e-prints,
+occultations and directly probe the spot properties. Moreover,                     arXiv:2203.07151
+we advocate for a thorough and cautious approach when search-                   Rosich, A., Herrero, E., Mallonn, M., et al. 2020, A&A, 641, A82
+ing for these subtle stellar signatures as various degeneracies are             Rufener, F. & Nicolet, B. 1988, A&A, 206, 357
+                                                                                Saar, S. H. & Donahue, R. A. 1997, 485, 319
+possible; this is especially true for systems with high impact fac-             Serrano, L. M., Oshagh, M., Cegla, H. M., et al. 2020, MNRAS, 493, 5928
+tors (i.e grazing transits).                                                    Smith, J. C., Stumpe, M. C., Van Cleve, J. E., et al. 2012, PASP, 124, 1000
+                                                                                Stassun, K. G., Oelkers, R. J., Paegert, M., et al. 2019, AJ, 158, 138
+Acknowledgements. HMC, NRK, VB, ML and CL, BA acknowledge the finan-            Stumpe, M. C., Smith, J. C., Catanzarite, J. H., et al. 2014, PASP, 126, 100
+cial support of the National Centre for Competence in Research “PlanetS” sup-   Triaud, A. H. M. J., Gillon, M., Ehrenreich, D., et al. 2015, MNRAS, 450, 2279
+ported by the Swiss National Science Foundation (SNSF). This research has       Triaud, A. H. M. J., Queloz, D., Bouchy, F., et al. 2009, A&A, 506, 377
+made use of NASA’s Astrophysics Data System Bibliographic Services. HMC         Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020, Nature Methods, 17, 261
+was supported during this project from both an NCCR PlanetS CHEOPS Fel-         Wheatley, P. J., West, R. G., Goad, M. R., et al. 2018, MNRAS, 475, 4476
+lowship and a UKRI Future Leaders Fellowship (MR/S035214/1). This project
+
+                                                                                                                               Article number, page 11 of 29
+                                  A&A proofs: manuscript no. RRM_W52_HP30
+
+Appendix A: Posterior Distributions for WASP-52
+
+
+
+
+Appendix B: Posterior Distributions for HAT-P-30
+
+
+
+
+Article number, page 12 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. A.1. WASP-52 corner plot for solid body stellar rotation (SB); displayed are the one and two dimensional projections of the posterior
+probability distributions and their corresponding log-normal likelihood estimates. Vertical dashed lines correspond to the median values and their
+respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the samples.
+
+
+
+
+                                                                                                                   Article number, page 13 of 29
+                                               A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. A.2. WASP-52 corner plot for solid body stellar rotation with an additional white noise term (SB+σ); displayed are the one and two di-
+mensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates. Vertical dashed lines
+correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the samples.
+
+
+
+
+Article number, page 14 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. A.3. WASP-52 corner plot for solid body stellar rotation with a linear centre-to-limb variation due to convection (SB+CLVlin ); displayed
+are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates.
+Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of
+the samples.
+
+
+
+
+                                                                                                                    Article number, page 15 of 29
+                                                 A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. A.4. WASP-52 corner plot for solid body stellar rotation with a quadratic centre-to-limb variation due to convection (SB+CLVquad ); displayed
+are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates.
+Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of
+the samples.
+
+
+
+
+Article number, page 16 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. A.5. WASP-52 corner plot for differential stellar rotation (DR); displayed are the one and two dimensional projections of the posterior
+probability distributions and their corresponding log-normal likelihood estimates. Vertical dashed lines correspond to the median values and their
+respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the samples.
+
+
+
+
+                                                                                                                   Article number, page 17 of 29
+                                                 A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. A.6. WASP-52 corner plot for differential stellar rotation, assuming a positive (solar-like) rotational shear (DR, 0 ≤ α ≤ 1); displayed are the
+one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates. Vertical
+dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the
+samples.
+
+
+
+
+Article number, page 18 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. A.7. WASP-52 corner plot for differential stellar rotation, assuming a negative (antisolar) rotational shear (DR, −1 ≤ α ≤ 0); displayed are the
+one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates. Vertical
+dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the
+samples.
+
+
+
+
+                                                                                                                      Article number, page 19 of 29
+                                                 A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. A.8. WASP-52 corner plot for differential stellar rotation, with priors on veq and i? from long-term photometric monitoring (DR, phot. prior);
+displayed are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood
+estimates. Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th
+percentiles of the samples.
+
+
+
+
+Article number, page 20 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. B.1. HAT-P-30 corner plot for solid body stellar rotation (SB); displayed are the one and two dimensional projections of the posterior
+probability distributions and their corresponding log-normal likelihood estimates. Vertical dashed lines correspond to the median values and their
+respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the samples.
+
+
+
+
+                                                                                                                   Article number, page 21 of 29
+                                               A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. B.2. HAT-P-30 corner plot for solid body stellar rotation with an additional white noise term (SB+σ); displayed are the one and two di-
+mensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates. Vertical dashed lines
+correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the samples.
+
+
+
+
+Article number, page 22 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. B.3. HAT-P-30 corner plot for solid body stellar rotation with a linear centre-to-limb variation due to convection (SB+CLVlin ); displayed
+are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates.
+Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of
+the samples.
+
+
+
+
+                                                                                                                    Article number, page 23 of 29
+                                                 A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. B.4. HAT-P-30 corner plot for solid body stellar rotation with a quadratic centre-to-limb variation due to convection (SB+CLVquad ); displayed
+are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates.
+Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of
+the samples.
+
+
+
+
+Article number, page 24 of 29
+                                       Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. B.5. HAT-P-30 corner plot for differential stellar rotation (DR); displayed are the one and two dimensional projections of the posterior
+probability distributions and their corresponding log-normal likelihood estimates. Vertical dashed lines correspond to the median values and their
+respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the samples.
+
+
+
+
+                                                                                                                   Article number, page 25 of 29
+                                                  A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. B.6. HAT-P-30 corner plot for differential stellar rotation, assuming a positive (solar-like) rotational shear (DR, 0 ≤ α ≤ 1); displayed are the
+one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates. Vertical
+dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the
+samples.
+
+
+
+
+Article number, page 26 of 29
+                                        Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. B.7. HAT-P-30 corner plot for differential stellar rotation, assuming a negative (antisolar) rotational shear (DR, −1 ≤ α ≤ 0); displayed are the
+one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood estimates. Vertical
+dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th percentiles of the
+samples.
+
+
+
+
+                                                                                                                       Article number, page 27 of 29
+                                                  A&A proofs: manuscript no. RRM_W52_HP30
+
+
+
+
+Fig. B.8. HAT-P-30 corner plot for differential stellar rotation, assuming a stellar inclination pointing towards the line-of-sight (DR, 0 ≤ i? ≤ 90);
+displayed are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal likelihood
+estimates. Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th, and 84th
+percentiles of the samples.
+
+
+
+
+Article number, page 28 of 29
+                                      Cegla et al.: Stellar surface phenomena of WASP-52 and HAT-P-30
+
+
+
+
+Fig. B.9. HAT-P-30 corner plot for differential stellar rotation, assuming a stellar inclination pointing away from the line-of-sight (DR, 90 ≤
+i? ≤ 180); displayed are the one and two dimensional projections of the posterior probability distributions and their corresponding log-normal
+likelihood estimates. Vertical dashed lines correspond to the median values and their respective 1σ uncertainties calculated from the 16th, 50th,
+and 84th percentiles of the samples.
+
+
+
+
+                                                                                                                   Article number, page 29 of 29
+

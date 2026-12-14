@@ -1,0 +1,189 @@
+{
+  "artifact": "resolution_ladder",
+  "title": "Vertical-grid (art_nlayer) convergence of the binned depth",
+  "verdict": {
+    "status": "FAIL",
+    "summary": "case runs/survey/wasp17b_all.yaml; art_nlayer ladder [100, 150, 225]; the case's is 100. NOT converged at the declared gates -- adopt the lowest tested passing rung as the case's art_nlayer. Jacobian axis NOT run (--jacobian); the depth gate alone does not certify gradient convergence."
+  },
+  "measurements": [
+    {
+      "name": "max |Delta binned depth|, art_nlayer 100 -> 150",
+      "value": "5.17 ppm",
+      "value_raw": 5.171452315686636,
+      "unit": "ppm",
+      "gate": "< 5.0 ppm",
+      "decisive": true,
+      "passed": false
+    },
+    {
+      "name": "max |Delta binned depth|, art_nlayer 150 -> 225",
+      "value": "1.01 ppm",
+      "value_raw": 1.0148829635396595,
+      "unit": "ppm",
+      "gate": "(informational)",
+      "decisive": false,
+      "passed": null
+    }
+  ],
+  "provenance": {
+    "generated_utc": "2026-12-10T20:37:17Z",
+    "command": "resolution_ladder.py --spec runs/survey/wasp17b_all.yaml",
+    "cwd": "/Users/imalsky/Documents/Emulators/VULCAN_Project/vulcan-retrieval",
+    "repos": {
+      "VULCAN3": {
+        "commit": "bc718ef5e51a32affe96623f3982fba2ce2a30c2",
+        "src_tree": "b9ae91bbec0b26b45ff3d3f9c65b234d4a638bf3",
+        "dirty": false,
+        "dirty_files": [],
+        "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkout": "VULCAN-JAX"
+      },
+      "vulcan-forward": {
+        "commit": "feb075d3c10ca0af74710b2f6d3c8fcd448133c0",
+        "src_tree": "a4dbd17e92dbfa507f68035636ad6a9b95ce21a4",
+        "dirty": false,
+        "dirty_files": [],
+        "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkout": "vulcan-forward"
+      },
+      "vulcan-retrieval": {
+        "commit": "16a6567f1ad1abf2f014b2593f99b32c5be38c2f",
+        "src_tree": "140b5247e66dee11e43917f8c4e4d7024f27913d",
+        "dirty": true,
+        "dirty_files": [
+          "D docs/autodiff.md",
+          " M docs/code.md",
+          " M docs/conf.py",
+          " M docs/example.md",
+          " M docs/gpu.md",
+          " M docs/index.md",
+          " M docs/install.md",
+          " M docs/method_summary.md",
+          " M docs/tutorials/01_photochemistry.md",
+          " M docs/tutorials/02_forward_spectrum.md",
+          " M docs/tutorials/03_gradients.md",
+          " M docs/tutorials/04_run_spec.md",
+          " M docs/tutorials/index.md"
+        ],
+        "src_diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "checkout": "vulcan-retrieval"
+      }
+    },
+    "versions": {
+      "python": "3.12.14",
+      "platform": "macOS-26.6-arm64-arm-64bit",
+      "jax": "0.6.2",
+      "jaxlib": "0.6.2",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "exojax": "2.6.0",
+      "vulcan3": "0.21.0",
+      "vulcan-forward": "0.35.0",
+      "vulcan-retrieval": "0.28.0"
+    },
+    "jax_devices": [
+      "cpu:cpu"
+    ],
+    "hardware": {
+      "platform": "macOS-26.6-arm64-arm-64bit",
+      "processor": "arm",
+      "cpu_count": 10,
+      "hostname": "Isaacs-MacBook-Air.local"
+    },
+    "data": {
+      "observations": null,
+      "VULCAN_FORWARD_DATA": null,
+      "data_root_resolved": "/Users/imalsky/Documents/Emulators/VULCAN_Project/vulcan-retrieval/data",
+      "vulcan_cfg_name": "data/survey/w17b/W17b_cap10k.yaml",
+      "case_inputs": {
+        "config": {
+          "path": "/Users/imalsky/Documents/Emulators/VULCAN_Project/vulcan-retrieval/data/survey/w17b/W17b_cap10k.yaml",
+          "sha256": "2daaf9b2f6cfb6b7e00ccdc75e7a86512d64527dc4cbb9897ea8821ecbeac626"
+        },
+        "atm_file": {
+          "path": "/Users/imalsky/Documents/Emulators/VULCAN_Project/vulcan-retrieval/data/survey/w17b/atm_W17b_Kzz.txt",
+          "sha256": "3c58f5229f74c102ac0fab60edf29cede1d4c3e07d7f0eb768584c7c7b21929a"
+        },
+        "sflux_file": {
+          "path": "/Users/imalsky/Documents/Emulators/VULCAN_Project/vulcan-retrieval/data/survey/w17b/sflux-MUSCLES-wasp-17_w17b.txt",
+          "sha256": "3e7570d6505e6c0c23eb757823b12fc7202c6a8200769f1ac5fcb5d47d7c0c99"
+        }
+      },
+      "network_file": {
+        "path": "/Users/imalsky/Documents/Emulators/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/SNCHO_photo_network_2025.txt",
+        "sha256": "4e8d537ac746c0ec364a02f59deb4a9875990124de664be7938d11ecf62c7b63"
+      }
+    },
+    "env_overrides": {
+      "JAX_PLATFORMS": "cpu",
+      "VULCAN3_ATOM_LIST": "H,O,C,N,S",
+      "VULCAN3_NETWORK": "thermo/SNCHO_photo_network_2025.txt"
+    },
+    "user": "imalsky",
+    "resolved_config": {
+      "use_photo": true,
+      "yconv_cri": 0.01,
+      "molecules": [
+        "H2O",
+        "CO2",
+        "CO",
+        "CH4",
+        "SO2",
+        "HCN",
+        "C2H2",
+        "H2S",
+        "NH3",
+        "OCS",
+        "SH",
+        "SO",
+        "H2CO",
+        "CS"
+      ],
+      "nu_min": 826.0,
+      "nu_max": 9900.0,
+      "art_nlayer": 100,
+      "art_ptop_bar": 1e-09,
+      "rt_integration": "simpson",
+      "use_rayleigh": true,
+      "gs_cgs": 348.12,
+      "network": "thermo/SNCHO_photo_network_2025.txt",
+      "atom_list": [
+        "H",
+        "O",
+        "C",
+        "N",
+        "S"
+      ],
+      "vulcan_cfg_name": "data/survey/w17b/W17b_cap10k.yaml",
+      "rp_cm": 13650160000.0,
+      "rstar_cm": 109364000000.0,
+      "p_ref_bar": 0.001,
+      "art_pbtm_bar": 7.0,
+      "aerosol": "SiO2_alpha",
+      "aerosol_ln_sigma": 0.5
+    },
+    "resolved_config_sha256": "97191a49c28407fb2ec6ec2a66ad433366819db3c61d80d13671f594af3db966",
+    "science_data": {
+      "opacity_sha256": {
+        "H2O": "adf7aef2769ce4c652130d682e36d302e789df78da6ac96c2f55a5c204e47757",
+        "CO2": "c96dd25c8a90cc782d1b47caf6eeca4efa75909dc6469df49445e89b456ac922",
+        "CO": "1334f9d3cc4c2f8d0cde2950aafc7a7ac3e03e942d4f2ce65dad2eeff0c60b8b",
+        "CH4": "fa7ba762a61a49e88f52f415549e5d3d80f3b5e2ab558a042243ee453cf903fd",
+        "SO2": "9ee120820160062d66039de44b37d814349164d56987434663b048cdb5312862",
+        "HCN": "bf94567c6663e8cebe6707703560e07db0f3bb586558f888a6cbc05e4f218771",
+        "C2H2": "6bf79acc195c0f76c9b40497bc168ea069b0313415d3ee89f27f16bc3fd9a5aa",
+        "H2S": "8972e44c966170d0a34aa3f65d27d7f3ee0b74511deae3cf877ffd1b819d479b",
+        "NH3": "cdaeab48044591694077f38e968660e2f3dadb138b0b0f793943fb10864fe418",
+        "OCS": "18a9deee85b38ff93bbc4ee984e38a2705e67424b11c6e1a11c2fc5ec92446a9",
+        "SH": "c36a8706373c0fa38733fe6aee7005dd346dfe4dd5326ff32d56aa33fbc03a09",
+        "SO": "bfac4f7f70f701ce0621e2943387a47f962621db728851d8bd6eb790877a0191",
+        "H2CO": "caada22b096f3e5dfb143ebe19759020d8b3b3e1d85a7616fc06e6ebee79c582",
+        "CS": "c318275a10d644d1c3c492e8ece7aedb56e01c9982cce6760f678eba120b8074"
+      },
+      "cia_sha256": {
+        "H2-H2_2011.cia": "14f56ff889a474402136be721fcc286921a1b47ce5f7c3dff90af2d4c74b20e5",
+        "H2-He_2011.cia": "4f0eb9cd69a1c383f53a1431495bae0c01a30a41cc1b8433c2d726763ff45431"
+      }
+    }
+  }
+}

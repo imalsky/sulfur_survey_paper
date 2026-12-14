@@ -1,0 +1,3603 @@
+MNRAS 000, 1–12 (2022)
+
+Preprint 29 May 2023
+
+Compiled using MNRAS LATEX style file v3.0
+
+arXiv:2305.16887v1 [astro-ph.EP] 26 May 2023
+
+Awesome SOSS: Atmospheric Characterisation of WASP-96 b using the
+JWST Early Release Observations
+Jake Taylor 1,2★ , Michael Radica 2 , Luis Welbanks 3 †, Ryan J. MacDonald 4 ‡, Jasmina Blecic 5,6
+Maria Zamyatina 7 , Alexander Roth1 , Jacob L. Bean 8 , Vivien Parmentier1,9 , Louis-Philippe Coulombe 2 ,
+Adina D. Feinstein 8 , Néstor Espinoza 10,11 , Björn Benneke2 , David Lafrenière 2 , René Doyon 2
+and Eva-Maria Ahrer 12,13
+1 Department of Physics (Atmospheric, Oceanic and Planetary Physics), University of Oxford, Parks Rd, Oxford OX1 3PU, UK
+2 Institut Trottier de Recherche sur les Exoplanètes and Département de Physique, Université de Montréal, 1375 Avenue Thérèse-Lavoie-Roux,
+
+Montréal, QC, H2V 0B3, Canada
+3 School of Earth and Space Exploration, Arizona State University, 781 Terrace Mall, Tempe, AZ, 85287, USA
+4 Department of Astronomy, University of Michigan, 1085 S. University Ave., Ann Arbor, MI 48109, USA
+5 Department of Physics, New York University Abu Dhabi, PO Box 129188 Abu Dhabi, UAE
+6 Center for Astro, Particle, and Planetary Physics (CAP3), New York University Abu Dhabi, PO Box 129188 Abu Dhabi, UAE
+7 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+8 Department of Astronomy & Astrophysics, University of Chicago, 5640 S Ellis Ave, Chicago, IL 60637, USA
+9 Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, France
+10 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+11 Department of Physics and Astronomy, Johns Hopkins University, 3400 N Charles St, Baltimore, MD 21218, USA
+12 Centre for Exoplanets and Habitability, University of Warwick, Coventry, UK
+13 Department of Physics, University of Warwick, Coventry, UK
+
+Accepted XXX. Received YYY; in original form ZZZ
+
+ABSTRACT
+
+The newly operational JWST offers the potential to study the atmospheres of distant worlds with precision that has not been
+achieved before. One of the first exoplanets observed by JWST in the summer of 2022 was WASP-96 b, a hot-Saturn orbiting
+a G8 star. As part of the Early Release Observations program, one transit of WASP-96 b was observed with NIRISS/SOSS to
+capture its transmission spectrum from 0.6–2.85 µm. In this work, we utilise four retrieval frameworks to report precise and
+robust measurements of WASP-96 b’s atmospheric composition. We constrain the logarithmic volume mixing ratios of multiple
+chemical species in its atmosphere, including: H2 O = −3.59+0.35
+, CO2 = −4.38+0.47
+and K = −8.04+1.22
+−1.71 . Notably, our results
+−0.35
+−0.57
+offer a first abundance constraint on potassium in WASP-96 b’s atmosphere, and important inferences on carbon-bearing species
+such as CO2 and CO. Our short wavelength NIRISS/SOSS data are best explained by the presence of an enhanced Rayleigh
+scattering slope, despite previous inferences of a clear atmosphere — although we find no evidence for a grey cloud deck. Finally,
+we explore the data resolution required to appropriately interpret observations using NIRISS/SOSS. We find that our inferences
+are robust against different binning schemes. That is, from low 𝑅 = 125 to the native resolution of the instrument, the bulk
+atmospheric properties of the planet are consistent. Our systematic analysis of these exquisite observations demonstrates the
+power of NIRISS/SOSS to detect and constrain multiple molecular and atomic species in the atmospheres of hot giant planets.
+Key words: planets and satellites: atmospheres – planets and satellites: gaseous planets – planets and satellites: individual:
+WASP-96 b
+
+1 INTRODUCTION
+After launch in December 2021, a careful journey to L2, and a successful commissioning period, JWST finally began its long-awaited
+science operations on July 12, 2022. It is a credit to how far the
+field of exoplanet astronomy has progressed in the past couple of
+★ E-mail: jake.taylor@physics.ox.ac.uk
+
+† NASA Sagan Fellow
+‡ NASA Sagan Fellow
+© 2022 The Authors
+
+decades that some of the very first observations with this revolutionary new observatory were of transiting exoplanets. JWST vastly
+extends the wavelength range with which exoplanet atmospheres can
+be probed from space. Previous state-of-the-art observations with
+the Hubble Space Telescope (HST) probed UV, optical, and near
+infrared wavelengths out to 1.7 µm. The Spitzer Space Telescope
+enabled predominantly photometric measurements further into the
+infrared, although only the bluest bandpasses at 3.6 and 4.5 µm remained in operation after the coolant ran out in 2009. In combination,
+
+2
+
+Taylor et al.
+
+the four instruments on board the JWST allows for the study of exoplanet atmospheres from 0.6–28 µm; enabling the characterization
+of their atmospheres at wavelengths never seen before, broadening
+our discovery space into uncharted territories. This is evident from
+the first results from the Early Release Science (ERS) observations
+of the hot-Jupiter WASP-39 b which yielded the first ever detections
+of CO2 and SO2 (The JWST Transiting Exoplanet Community Early
+Release Science Team et al. 2022; Alderson et al. 2022; Rustamkulov
+et al. 2022; Tsai et al. 2022).
+The Early Release Observations (ERO) program was designed
+to provide the astronomical community with publicly available data,
+touching on many of the key science objectives of JWST, immediately
+after the end of the commissioning period (Pontoppidan et al. 2022).
+For the exoplanet portion of the ERO program, transits of two hotSaturns, WASP-96 b (Hellier et al. 2014) and HAT-P-18 b (Hartman
+et al. 2011; Fu et al. 2022) were observed with the Single Object
+Slitless Spectroscopy (SOSS) mode (Albert et al. submitted) of the
+Near Infrared Imager and Slitless Spectrograph (NIRISS) instrument
+(Doyon et al. submitted).
+This work focuses on WASP-96 b, an inflated hot-Saturn exoplanet
+with a mass of 0.498± 0.03 MJ , a radius of 1.2±0.06 RJ , and an equilibrium temperature of ∼1300 K. It orbits a G8 star in the constellation
+of Phoenix with an orbital period of 3.4 d. The planet’s short orbital
+period, combined with its low density makes it an ideal candidate for
+atmospheric spectroscopy. Indeed, there have been multiple previous
+atmospheric studies of this planet, with the first being a groundbased spectrum using VLT/FORS2 by Nikolov et al. (2018). This
+observation covered a spectral range of 0.36–0.82 µm using spectroscopic bins with widths of 0.016 µm. This spectroscopic precision
+allowed for the measurement of the pressure-broadened sodium D
+line with wings reported to cover six atmospheric pressure scale
+heights (Nikolov et al. 2018). The visibility of the sodium wings
+suggested that there are no clouds or hazes obscuring them in the
+atmosphere at the pressure ranges probed in transmission (Fortney
+2005). This was supported by their atmospheric modeling which
+finds no evidence for additional opacity due to clouds. Nikolov et al.
+(2018) further conclude that the abundance of Na is consistent with
+the measured stellar value.
+Prior to the commissioning period of JWST, Nikolov et al. (2022)
+published the transmission spectrum of WASP-96 b using HST and
+Spitzer, providing the first look at the infrared spectrum of the planet
+using space-based instrumentation. To explore the atmospheric constituents in detail they couple the HST and Spitzer observations
+with the previous VLT observations. They find an offset between
+the space and ground-based data, consistent with what was found by
+Yip et al. (2021) who explored the impact of combining space-based
+and ground-based observations. Together, the HST and Spitzer observations confirm previous findings that the transmission spectrum
+is consistent with a cloud-free atmosphere. They are able to put a
+constraint on the absolute sodium and oxygen abundance and find
+them to be 21+27
+× and 7+11
+× solar values, respectively.
+−4
+−14
+Later, McGruder et al. (2022) published a study of WASP-96 b
+adding to the existing ensemble of transit measurements using the
+ground-based telescope IMACS/Magellan as part of the ACCESS
+project (Jordán et al. 2013; Rackham et al. 2017). Their transmission
+spectrum covers the spectral range of 0.44–0.9 µm, which overlaps
+with the VLT/FORS2 observations of Nikolov et al. (2018), enabling an independent confirmation of the sodium feature with its
+pressure-broadened wings. They combine their two transits with the
+published VLT/FORS2 and HST data and perform spectral retrievals
+on the combined spectrum (0.4–1.644 µm). Their results indicate
+solar-to-super solar abundances of Na and H2 O, with log-mixing raMNRAS 000, 1–12 (2022)
+
+tios of −5.4+2.0
+and −4.5+2.0
+respectively, in rough agreement with
+−1.9
+−2.0
+Nikolov et al. (2022) and with previous suggestions of super-solar
+alkali abundances (Welbanks et al. 2019).
+This study is the second paper in a two-part series providing an
+in-depth treatment of the ERO observations of WASP-96 b. The
+companion paper, Radica et al. (submitted) focuses on the reduction and extraction of the planet’s transmission spectrum from the
+SOSS time series observations (TSO), as well as provides some
+initial insights into the composition of WASP-96 b’s atmosphere
+through comparisons of the planet’s transmission spectrum with
+grids of self-consistent atmospheric models. They conclude that the
+NIRISS/SOSS observations of WASP-96 b are best explained by
+a cloud-free atmosphere, with a solar-to-super-solar metallicity atmosphere and solar carbon-to-oxygen ratio (C/O). In this study, we
+perform a detailed atmospheric characterization of WASP-96 b using
+the spectrum presented in Radica et al. (submitted). NIRISS/SOSS
+provides spectral coverage from 0.6–2.8 µm, covering the red wing of
+the 0.59 µm sodium doublet as well as multiple water bands. Hence
+we can assess the robustness of previous observations (Nikolov et al.
+2022; McGruder et al. 2022) and independently confirm them with
+an instrument specifically built to study exoplanet atmospheres.
+In the era of HST, exoplanet atmosphere observations were generally binned to a resolution which achieved a sufficient signal to noise
+ratio to obtain spectral information. The choice of binning, though,
+has remained somewhat arbitrary; for example, with HST/WFC3
+G141 (1.1–1.7 microns), Line et al. (2016) use 10 spectral bins for
+the secondary eclipse of HD 209458b and Kreidberg et al. (2014)
+use 22 spectral bins for the transmission spectrum and 15 spectral
+bins for the secondary eclipse of WASP-43b. Hence, for the same
+instrument, different spectral binning was used throughout the literature, and as of yet, there has been no exploration of whether different
+spectral bin choices impact the inferred atmospheric properties.
+We therefore aim to answer the following questions:
+(i) What are the chemical species present in WASP-96 b’s atmosphere are what are their abundances? Is the atmosphere indeed cloud
+free?
+(ii) How robust against the choice of framework and model assumptions are the retrieved chemical abundances?
+(iii) Does binning the data from native to lower resolution produce
+different inferred abundances?
+This work is organized as follows: we provide a brief overview of
+the observations and data reduction in Section 2. We outline the different modelling strategies, both through inference (e.g., retrievals)
+and forward models, in Section 3, and present the modelling results
+in Section 4. Section 5 contains a brief discussion of these results,
+and we summarize our work in Section 6.
+
+2 OBSERVATIONS
+One transit of the hot-Saturn WASP-96 b was observed with
+NIRISS/SOSS on June 21, 2022 as part of the JWST Early Release Observations (ERO) program (Pontoppidan et al. 2022). The
+total duration of the time series observation (TSO) was 6.4 hr. The
+SUBSTRIP256 subarray configuration was used to capture the first
+three diffraction orders of the target star on the detector (Albert et
+al. submitted), which provides access to the full 0.6–2.8 µm wavelength range of the SOSS mode. Order 1 covers the 0.85–2.8 µm
+wavelength range, with the 0.6–0.85 µm information provided by order 2. The third order is generally too faint to be extracted, and does
+not provide any unique wavelength coverage (Albert et al. submitted).
+
+Atmospheric Characterisation of WASP-96 b
+The reduction of these data, using the supreme-SPOON pipeline1
+(Feinstein et al. 2023; Coulombe et al. 2023, Radica et al. submitted) are treated in depth in Radica et al. (submitted). In that work,
+they present a walkthrough of the critical reduction steps, including
+correction of the zodiacal background light and 1/ 𝑓 noise. Their final transmission spectrum, which we make use of in this work, was
+extracted with the ATOCA algorithm (Darveau-Bernier et al. 2022;
+Radica et al. 2022) to explicitly model the self-contamination of the
+first and second diffraction orders on the detector. The transit depths
+were additionally fit at the pixel level (that is, one transit depth per
+pixel column on the detector), and were post-processed to correct for
+contamination from background field stars, which can occur due to
+the slitless nature of the SOSS mode. This spectrum is shown at the
+pixel-level, as well as binned several lower resolutions in Figure 1.
+Their spectrophotometric light curves reach an average precision of
+1.2× and 1.4× the photon noise for order 1 and 2 respectively, resulting in an average pixel-level transit depth precision of 522 ppm and
+534 ppm respectively.
+
+3 SPECTRAL ANALYSIS
+We use two different modelling approaches to thoroughly explore
+WASP-96 b’s atmosphere. The first is comparisons with forward
+models computed using 3D General Circulation Models (GCMs).
+These allow us to explore the potential formation of different species
+of cloud condensates in the atmosphere of WASP-96 b (e.g., Samra
+et al. 2023), and also consider chemical kinetics (Zamyatina et al.
+2023). The second is a spectral retrieval analysis that allows us to
+infer the atmospheric properties of WASP-96 b, such as its chemical
+composition and temperature structure, directly from the Radica et
+al. (submitted) transmission spectrum (Figure 1). For the retrieval
+analysis, we use four different codes: CHIMERA (Line et al. 2013),
+Aurora (Welbanks & Madhusudhan 2021), POSEIDON (MacDonald
+& Madhusudhan 2017; MacDonald 2023) and PyratBay (Cubillos &
+Blecic 2021) to ensure that the atmospheric composition we retrieve
+is robust against the choice of retrieval code. The model setups for
+each of the two approaches are detailed below.
+
+3.1 3D Forward Modelling using GCMs
+Although all previous observational studies of this planet have concluded a cloud-free upper atmosphere for WASP-96 b (Nikolov et al.
+2018, 2022; McGruder et al. 2022), the idea that clouds could be
+present in the atmosphere of this planet was recently explored by
+Samra et al. (2023). Their 3D GCM model considers a kinetic,
+non-equilibrium formation model for mixed material cloud particles. Their GCM models show that clouds could indeed be ubiquitous in the low-pressure, terminator regions of WASP-96 b’s atmosphere, with silicate and metal oxide clouds being the most prominent condensate species. They conclude that the Nikolov et al. (2022)
+transmission spectrum can also be fit with cloudy models. However,
+whether the clouds predicted by the kinetic model actually form in
+WASP-96 b depends on whether they are cold-trapped below the photosphere (Parmentier et al. 2016; Powell et al. 2018), a mechanism
+that cannot currently be resolved with the kinetics models.
+We perform our own GCM modelling to investigate the plausibility that WASP-96 b could host clouds. For our first GCM analysis, we
+
+1
+
+https://github.com/radicamc/supreme-spoon
+
+3
+
+use the non-grey SPARC/MITgcm (Showman et al. 2009). Specifically, we make use of the large grid of models generated by Roth
+et al. (in prep). The GCM setup is very similar to that described in
+Parmentier et al. (2018, 2021), but does not consider cloud condensation. The model grid spans a wide range of equilibrium temperatures,
+atmospheric metallicity, orbital period, and surface gravities which is
+then interpolated into the specific WASP-96 b parameters. However,
+other parameters such as the planet radii are fixed and the models
+have an infinite drag timescale. The resulting thermal profiles are
+then interpolated to the system parameters of WASP-96 b.
+The thermal profiles are read into CHIMERA (see Section 3.2.1 for
+more details) to produce a transmission spectrum of an atmosphere
+that has a solar C/O and metallicity of 1× and 10× solar. The thermal
+profiles and transmission spectra are shown in Figure 2. To capture
+the PT profile parameter space spanned by our range of considered
+metallicities, we denote the 1× solar profile in a solid line, and the
+edge of the shaded area denotes the 10× solar profile. It can be seen
+that the PT structures cross the condensation curves for various cloud
+species. Specifically, the SPARC/MITgcm predicts that the morning
+limb favours high-altitude Na2 S clouds with deeper MnS clouds,
+whereas in the evening limb only MnS clouds could condense in the
+pressure regions probed by transmission. Silicate clouds should form
+only in the 1× solar metallicity case, and only in the deep layers of
+the atmosphere (∼1 bar). Depending on whether vertical mixing is
+large enough, they could be efficiently mixed up to the pressure levels
+probed by the observations or remain trapped in the deep layers of
+the atmosphere (Powell et al. 2018).
+Our second GCM analysis utilizes the Met Office Unified Model
+(UM) run specifically for WASP-96 b. We used the same basic model
+setup as in Drummond et al. (2020) and Zamyatina et al. (2023) with
+the following changes: (a) the PHOENIX BT-Settl stellar spectrum
+(Rajpurohit et al. 2013) closely matching WASP-96, (b) WASP-96 b
+parameters from Hellier et al. (2014), and (c) the UM version 11.6,
+initialised with (d) WASP-96 b dayside-average pressure-temperature
+profile obtained with the 1D radiative-convective-chemistry model
+ATMO (Drummond et al. 2016) assuming chemical equilibrium for
+the chemical species present in the Venot et al. (2012) chemical
+network. We further assume the atmosphere to be cloud/haze free and
+have a solar metallicity and C/O ratio based on the initial modelling
+of Radica et al. (submitted).
+Within the UM framework, we ran two simulations, each with a
+different chemical scheme: one assuming chemical equilibrium, and
+the other a chemical kinetics scheme, which computes the production
+and loss of the chemical species present in the Venot et al. (2019)
+reduced chemical network. We will refer to these simulations as "UM
+1× solar equilibrium" and "UM 1× solar kinetics", respectively, with
+the latter simulation accounting for the opacity changes not only due
+to changes in pressure and temperature, but also due to the transport
+of chemical species in the atmosphere. The left panel of Figure 2
+shows that both UM simulations predict similar limb-average PT
+profiles (weighted over all latitudes and ±20◦ longitude), with the
+morning limb being colder than the evening limb at pressures <1
+bar. Contrary to the SPARC/MITgcm, pressure-temperature profiles
+from the UM suggest that only MnS clouds could form on WASP96 b’s limbs. This is because the UM predicts a shallower temperature
+gradient at pressures <10 −2 bar causing the UM to have temperatures
+100–200 K higher than those predicted at comparable pressures by
+the SPARC/MITgcm. Both GCMs predict similar positions for the
+MnS cloud decks on both limbs, when the assumed metallicity is 1×
+solar. However, given that the MnS nucleation rate is relatively low
+(Gao et al. 2020), these clouds might not form quickly enough for
+their opacity to be relevant for WASP-96 b.
+MNRAS 000, 1–12 (2022)
+
+4
+
+Taylor et al.
+
+17000
+
+Transit depth [ppm]
+
+16000
+15000
+14000
+13000
+12000
+
+R125
+0.75
+
+1.00
+
+R250
+
+R500
+
+pixel
+
+1.25
+
+1.50 1.75 2.00
+Wavelength [microns]
+
+2.25
+
+2.50
+
+2.75
+
+Figure 1. The full 0.6–2.8 µm NIRISS/SOSS spectrum of WASP-96 b from Radica et al. (submitted). The pixel level spectrum is shown in grey, as well as when
+binned to a resolution of R=500, 250, and 125 in purple, blue, and red respectively.
+
+Morning Limb
+Evening Limb
+MnS
+Na2S
+MgSiO3
+
+Pressure (bar)
+
+10 4
+10 3
+10 2
+10 1
+
+15500
+
+100
+101
+
+UM 1x Solar Equilibrium
+UM 1x Solar Kinetics
+SPARC/MITgcm 1x Solar
+SPARC/MITgcm 10x Solar
+
+15750
+
+(Rp/R*)2 (ppm)
+
+10 5
+
+15250
+15000
+14750
+14500
+14250
+14000
+13750
+
+800
+
+1000
+
+1200
+
+1400
+
+Temperature (K)
+
+1600
+
+1800
+
+1.0
+
+1.5
+
+2.0
+
+Wavelength (microns)
+
+2.5
+
+Figure 2. Left: Temperature profiles generated from the SPARC MIT/gcm and the UM. The morning and evening limbs are shown in blue and red respectively.
+The solid blue line is the 1× solar model from the MIT/gcm, with the shading showing the parameter space covered between a 1× solar and 10× solar model, both
+assuming chemical equilibrium. The crosses and circles are from the UM, showing equilibrium and kinetics cases respectively, both for a 1x solar metallicity.
+Condensation curves for three different cloud species are shown: Na2 S, MnS, and MgSiO3 in orange, purple, and green respectively. The line style denotes curves
+for different atmospheric metallicities: solid, dashed and dotted for 1× and 10× solar, respectively. Right: WASP-96 b NIRISS/SOSS transmission spectrum
+from Radica et al. (submitted) binned to a resolution of R=125 (black points with error bars) compared to simulated transmission spectra from outputs of the
+UM and SPARC MIT/gcm. The orange and red lines are UM models, with and without considering kinetics. The blue and purple lines are from the SPARC
+MIT/gcm 1× and 10× solar metallicity runs, respectively.
+
+The right panel of Figure 2 shows that both the UM and the
+SPARC/MITgcm simulations produce transmission spectra that agree
+well with WASP-96 b’s JWST NIRISS/SOSS transmission spectrum
+in the range 1.3–2.15 µm. Blueward of 1.3 µm, however, K and H2 O
+features are muted relative to those predicted by the haze and cloud
+MNRAS 000, 1–12 (2022)
+
+free GCM models, suggesting the presence of a scattering opacity
+source. Redward of 2.15 µm, the observations and the models broadly
+agree, but the observed transit depths vary highly with wavelength.
+Of particular note is the region between 2.15–2.5 µm, where the
+"UM 1× solar kinetics" simulation predicts a higher transit depth
+
+Atmospheric Characterisation of WASP-96 b
+than the "UM 1× solar equilibrium" simulation. This difference is
+caused by an enhancement of the abundance of CH4 due to transportinduced quenching, which is captured only in the UM kinetics simulation. However, we are not able to robustly distinguish between
+these two cases with the current data. Another difference is that,
+because the solar-composition SPARC/MITgcm predicts cooler limb
+temperatures than the UM simulation, the spectral features of the
+SPARC/MITgcm are shallower than the observations. However, the
+SPARC/MITgcm 10× solar metallicity leads to a hotter thermal profile and thus to a better match to the data. This difference highlights
+the intrinsic dependence of the observables to the modelling framework when using complex, 3D, GCMs (Showman et al. 2020).
+Overall, both clear-sky GCMs used in this study provide good
+agreement with our JWST NIRISS/SOSS transmission spectrum of
+WASP-96 b. However, we are not able to robustly distinguish between
+1× and 10× solar metallicity models with the current data, and both
+models struggle to reproduce the observations blueward of 1.3 µm.
+This further motivates an in-depth investigation using atmospheric
+retrievals.
+
+3.2 Atmospheric Retrieval
+Atmospheric retrievals are a powerful tool to extract information
+about an exoplanet atmosphere directly from the data (Madhusudhan
+& Seager 2009). We explore the data in a hierarchical way, from
+simple (e.g., cloud free, free abundances, isothermal) to complex
+models (e.g., inclusion of hazes and clouds, chemical equilibrium,
+non-isothermal), with multiple retrieval codes. The first set of retrievals we perform are ‘free chemistry’ retrievals, which directly
+infer the volume mixing ratios (VMR) for a set of chemical species
+assumed to be present in the atmosphere (the VMRs are assumed
+constant with altitude). Each retrieval framework assumed that the
+atmosphere is dominated by H2 – expected for objects that have physical properties similar to Saturn, and included the same molecules
+as opacity sources. All frameworks use the WASP-96 system parameters reported in Hellier et al. (2014). The second set of retrievals
+are performed assuming that the vertical abundances of the chemical
+species are in thermochemical equilibrium.
+To robustly interpret our WASP-96 b observations, we employ
+four different retrieval frameworks: CHIMERA (Line et al. 2013),
+Aurora (Welbanks & Madhusudhan 2021), POSEIDON (MacDonald
+& Madhusudhan 2017; MacDonald 2023) and PyratBay (Cubillos &
+Blecic 2021). A multiple-retrieval approach allows us to compare
+our results in the regime of high-precision data (Barstow et al. 2020,
+2022), thereby quantifying the stability of our atmospheric inferences
+to model implementations. The common molecules to each code are:
+H2 O, CO, CO2 , CH4 , NH3 , HCN, Na and K, these have a prior
+U(−12,−1)2 for all VMRs. The set-up of each code is explained in
+the following subsections. Furthermore, CHIMERA is also used to
+run a chemical equilibrium retrieval, as an additional test.
+
+3.2.1 CHIMERA
+We use CHIMERA3 to perform both free and chemically consistent
+spectral retrievals. CHIMERA is the only framework in this study that
+
+2
+
+with the exception of Aurora which has U(−12,−0.3) (Welbanks et al.
+2019)
+3 The open source code can be found here: https://github.com/mrline/
+CHIMERA
+
+5
+
+uses the correlated-𝑘 approach (Lacis & Oinas 1991) when computing transmission through the atmosphere. The 𝑘-tables are computed
+at a resolution of R=3000; the line-by-line data used to calculate the
+𝑘-tables are from the following sources: H2 O (Polyansky et al. 2018;
+Freedman et al. 2014), CO2 (Freedman et al. 2014), CO (Rothman
+et al. 2010a), CH4 (Rothman et al. 2010a), HCN (Barber et al. 2014),
+Na (Kramida et al. 2018; Allard et al. 2019), and K (Kramida et al.
+2018; Allard et al. 2016a), and were computed following the methods
+described in Gharib-Nezhad et al. (2021); Grimm et al. (2021). We
+assume the atmosphere is dominated by H2 , with a He/H2 ratio of
+0.1764; therefore, we also model the H2 -H2 and H2 -He collisioninduced absorption (CIA) (Richard et al. 2012).
+To compute the thermal structure, we use the parameterisation
+described in Madhusudhan & Seager (2009). This approach splits
+the atmosphere into three layers: the upper atmosphere, where no
+inversion can take place, a middle region, where an inversion is
+possible, and a deep layer, where the thermal structure is isothermal.
+We also consider a scenario in which the temperature structure is
+isothermal, and find that the abundances do not dependent on the
+thermal structure parameterisations. We also consider an atmosphere
+that is just parameterised by an isothermal model, it can be seen that
+all retrievals tend towards an isothermal temperature structure 4.
+Our chemically consistent retrievals aim to explore the impact of
+physical coupling between the atmospheric composition and temperature structure. Specifically, the molecular and atomic vertical
+abundances are assumed to be in thermochemical equilibrium. The
+equilibrium abundances are computed using the NASA CEA (Chemical Equilibrium with Applications) model (Gordon & McBride 1994)
+for a given C/O, metallicity, and temperature structure. Thus, the C/O
+ratio and metallicity are free parameters for these retrievals instead
+of the chemical abundances themselves.
+We model hazes following the prescription of Lecavelier Des
+Etangs et al. (2008), which treats hazes as enhanced H2 Rayleigh
+scattering with a free power law slope. This parameterisation expresses the opacity as 𝜎Hazes = 𝛼𝜎0 (𝜆/𝜆0 ) 𝛾 , where 𝛼 is the Rayleigh
+enhancement factor and 𝛾 is the scattering slope (equal to −4 for H2
+Rayleigh scattering). 𝜎0 is the H2 Rayleigh cross section at 𝜆0 , given
+by 2.3×10 −27 cm2 and 430 nm respectively. Alongside the haze calculation, we fit for a constant-in-wavelength grey cloud with opacity
+𝜅cloud . Hence, we term this model “Simple Haze + Cloud model".
+To explore the parameter space, we coupled our parametric forward
+model with the Bayesian Nested Sampling algorithm PyMultiNest
+(Feroz et al. 2009; Buchner et al. 2014).
+3.2.2 Aurora
+We complement our atmospheric analysis by inferring the atmospheric properties of WASP-96 b using Aurora Welbanks & Madhusudhan (2021), a Bayesian atmospheric retrieval framework for
+the interpretation of ground- and space-based observations of transiting exoplanets. Our atmospheric model setup generally follows
+a similar approach to previous atmospheric studies (e.g., Welbanks
+& Madhusudhan 2019) with the same priors for WASP-96 b as in
+the analysis of the existing VLT observations (Nikolov et al. 2018)
+presented in Welbanks et al. (2019). Our atmospheric model computes line-by-line radiative transfer in transmission geometry in a
+plane-parallel atmosphere. The pressure structure of the atmosphere
+assumes hydrostatic equilibrium for a varying-with-height gravity, in
+a grid of 100 layers uniformly distributed in log-pressure from 10 −7
+to 100 bar. The Bayesian inference is performed using the framework
+MultiNest (Feroz et al. 2009) through its Python implementation PyMultiNest (Buchner et al. 2014) using 2000 live points.
+MNRAS 000, 1–12 (2022)
+
+6
+
+Taylor et al.
+
+We explore a series of atmospheric model scenarios with Aurora
+including the possibility of multidimensional clouds and hazes (e.g.,
+Welbanks et al. 2019), terminator inhomogeneities (e.g., Welbanks
+& Madhusudhan 2022), and other modelling assumptions regarding
+the number of free parameters in our retrievals (e.g., Welbanks &
+Madhusudhan 2019). Through this exploration of models we determined a fiducial 19 parameter model for our ‘free retrieval’ analysis using Aurora and other similar frameworks. This model setup
+considers a non-isothermal pressure-temperature structure parameterized using the six parameter prescription of Madhusudhan &
+Seager (2009). Eight sources of opacity are considered in our models. These species, expected to be the main absorbers for hot gas
+giants (e.g., Madhusudhan 2019), are parameterized by their logarithmic volume mixing ratios assumed to be constant with height.
+The species and their corresponding line lists are CH4 (Yurchenko &
+Tennyson 2014; Yurchenko et al. 2017), CO (Rothman et al. 2010b),
+CO2 (Rothman et al. 2010b), H2 O (Rothman et al. 2010b), HCN
+(Barber et al. 2014), K (Allard et al. 2016b), Na (Allard et al. 2019),
+and NH3 (Yurchenko et al. 2011). We further include H2 —H2 and
+H2 –He collision induced absorption (CIA; Richard et al. 2012) and
+H2 -Rayleigh scattering (Dalgarno & Williams 1962). The opacities
+are computed following the methods described in Gandhi & Madhusudhan (2017, 2018); Gandhi et al. (2020) and Welbanks et al.
+(2019).
+We consider the presence of clouds and hazes in our atmospheric
+models using the modeling strategy for inhomogeneous terminator
+cover presented in Line & Parmentier (2016). We consider the presence of scattering hazes as deviations from the Rayleigh scattering
+in the models by following the parameterization of Lecavelier Des
+Etangs et al. (2008) as described above. The spectroscopic effect of
+clouds is included by considering the presence optically thick cloud
+decks at a specific pressure level. The combination of inhomogeneous
+clouds and hazes is implemented following the single-sector prescription as explained in Welbanks et al. (2019) using four additional free
+parameters. Finally, we use one free parameter to infer the reference
+pressure corresponding to the assumed planetary radius. To compare
+our high-resolution (R∼30,000) spectra to the NIRISS/SOSS observations we follow the model binning strategy presented in Pinhas
+et al. (2018).
+
+modified to place the reference temperature parameter at 10 mbar.
+The four-parameter inhomogeneous aerosol model follows MacDonald & Madhusudhan (2017). Finally, eight parameters specify the
+constant-in-altitude free abundances of H2 O, CO, CO2 , CH4 , HCN,
+NH3 , Na, and K. The model constructs an atmosphere ranging from
+10 −8 –100 bar, with 100 layers uniformly distributed in log-pressure,
+and assumes a H2 + He-dominated background atmosphere with
+He/H2 = 0.17. The Bayesian retrieval of this 19-parameter space
+used 1,000 PyMultiNest live points.
+At each location in the parameter space, POSEIDON computed
+WASP-96 b transmission spectra at a resolution of 𝑅 = 20,000 from
+0.55–2.9 µm. The radiative transfer uses opacity sampling of highresolution pre-computed cross sections (𝑅 ∼ 106 ) from the following
+line list sources: H2 O (Polyansky et al. 2018), CO (Li et al. 2015),
+CO2 (Tashkun & Perevalov 2011), CH4 (Yurchenko et al. 2017),
+HCN (Barber et al. 2014), NH3 (Coles et al. 2019), Na (Ryabchikova
+et al. 2015), and K (Ryabchikova et al. 2015). We additionally include
+continuum opacity from H2 and He CIA (Karman et al. 2019) and
+H2 Rayleigh scattering (Hohm 1994). We convolve each 𝑅 = 20,000
+model spectrum with the instrument Point Spread Function (PSF),
+before binning down to the resolution of the observations (here, 𝑅 =
+125) to compute the likelihood of each parameter combination. We
+treat NIRISS/SOSS orders 1 and 2 separately during the convolution
+and binning procedure, accounting for their different intrinsic PSFs
+and instrument transmission functions.
+3.2.4 PyratBay
+
+The third atmospheric retrieval code we employ is POSEIDON (MacDonald & Madhusudhan 2017; MacDonald 2023). POSEIDON is a
+well-established atmospheric modelling and spectral retrieval code
+that was recently released as an open-source4 Python package (MacDonald 2023). The radiative transfer technique underlying POSEIDON’s transmission spectrum forward model is described in MacDonald & Lewis (2022). Our POSEIDON retrieval samples the parameter space using the Bayesian nested sampling algorithm MultiNest, deployed via its Python wrapper PyMultiNest (Feroz et al.
+2009; Buchner et al. 2014).
+Our WASP-96 b POSEIDON retrieval analysis employs a
+19-parameter model accounting for non-isothermal pressuretemperature profiles, inhomogeneous clouds and hazes, and the eight
+common chemical species described above. One parameter encodes
+the planetary radius at a 10 mbar reference radius. The five-parameter
+PT profile follows the prescription in Madhusudhan & Seager (2009),
+
+Lastly, we also employed PyratBay, the Python Radiative-transfer
+in a Bayesian framework. PyratBay5 is an open-source framework for exoplanet atmospheric modelling, spectral synthesis, and
+Bayesian retrieval. It utilizes the most up to date line-by-line opacity sources from ExoMol (Tennyson et al. 2016), HITEMP (Rothman et al. 2010a), atomic species Na, K (Burrows et al. 2000) and
+collision-induced opacities of H2 -H2 (Borysow et al. 2001; Borysow
+2002) and H2 -He pairs (Borysow et al. 1988, 1989; Borysow &
+Frommhold 1989). For effective use in retrieval, we compress these
+large databases (while retaining information from the dominating line
+transitions), using the available package (Cubillos 2017). To model
+the vertical temperature structure, we implement three parameterization schemes: isothermal, and Line et al. (2013) and Madhusudhan
+& Seager (2009) prescriptions. This retrieval framework also implements a self-consistent 1D radiative-convective equilibrium scheme
+(Malik et al. 2017), the classic “power law+gray” prescription, a
+“single-particle-size” haze profile, a “patchy cloud” prescription for
+transmission geometry (Line & Parmentier 2016), and two complex
+Mie-scattering cloud models. The first is a fully self-consistent microphysical kinetic cloud model of Helling & Woitke (2006) which
+follows the formation of seed particles, growth of various solid materials, evaporation, gravitational settling, elemental depletion and
+replenishment (Blecic et al. 2023). The other is a parametrized Miescattering thermal stability cloud model (Kilpatrick et al. 2018; Venot
+et al. 2020).
+In this work, we assumed the atmosphere of WASP-96 b to be
+hydrogen dominated (He/H2 = 0.17) and include collision-induced
+absorption of H2 -H2 and H2 -He. We included molecular opacity
+sources of H2 O (Polyansky et al. 2018), CH4 (Hargreaves et al.
+2020), NH3 (Yurchenko et al. 2011; Yurchenko 2015), HCN (Harris
+
+4
+
+5
+
+3.2.3 POSEIDON
+
+POSEIDON
+is
+available
+MartianColonist/POSEIDON
+MNRAS 000, 1–12 (2022)
+
+here:
+
+https://github.com/
+
+The open-source PyratBay code can be found here: https://pyratbay.
+readthedocs.io/en/latest/
+
+Atmospheric Characterisation of WASP-96 b
+et al. 2006, 2008), CO (Li et al. 2015), and CO2 (Rothman et al.
+2010b) and resonant-line cross-sections of Na and K. In addition, we
+account for the Rayleigh-scattering cross-section of H2 (Dalgarno
+& Williams 1962) and an unknown haze particulate, by applying a
+power law prescription of Lecavelier Des Etangs et al. (2008). Our radiative transfer routine uses opacity sampling of high-resolution precomputed cross sections tables generated at a resolution of R∼4×107 ,
+calculates the transmission spectra at 𝑅 = 20,000, and computes the
+likelihood of each model by binning it down to resolution of 𝑅 = 125.
+We generated the atmosphere between 10 −9 –100 bar, with 81 layers
+uniformly distributed in log-pressure, retrieving in addition to the
+constant-with-altitude molecular and alkali volume mixing ratios
+listed above, also the Lecavelier Des Etangs et al. (2008) haze parameters and the planetary radius at the reference pressure of 0.1 bar.
+To find the best modelling setup we tested our available temperature
+parametrizations and the full range of the cloud models from simple
+to complex Mie-scattering clouds, assuming species expected to be
+seen on this temperature regimes. We compared these models using
+the Bayesian Information criteria (BIC Liddle 2007). We found the
+lowest BIC for the model assuming Madhusudhan & Seager (2009)
+temperature prescription with patchy opaque cloud deck and hazes,
+accounting for both Lecavelier Des Etangs et al. (2008) and Dalgarno
+& Williams (1962) haze particles and opacities from H2 O, CO2 , CO,
+Na and K. To explore the phase space of these parameters, we have
+coupled our atmospheric model with the Bayesian Nested Sampling
+algorithm PyMultiNest (Feroz et al. 2009; Buchner et al. 2014) and
+the Multi-core Markov-chain Monte Carlo code MC3 (Cubillos et al.
+2016). Both algorithms returned the same constraints.
+
+4 RESULTS
+In this section we present the results from our retrieval analysis. We
+also discuss the impact the resolution of the data has on our inferred
+abundances.
+4.1 Retrievals
+Using the frameworks described above, we infer the atmospheric
+properties of WASP-96 b using the NIRISS/SOSS observations
+binned to four different constant resolutions (R = 125, 250, 500, and
+pixel level). As discussed below (see Section 4.2), we find our inferences robust regardless of the resolution of the binned observations.
+Therefore, we present our results using the R = 125 binned observations for clarity. Our first consideration is the possible presence of
+clouds and hazes. As described above, our atmospheric frameworks
+compute scenarios representative of cloud-free atmospheres, hazy
+atmospheres, cloudy atmospheres, and atmospheres with inhomogeneous cloud and haze cover. Comparing these atmospheric scenarios
+using their Bayesian evidence and comparing them to a ‘sigma’ scale
+(e.g., Benneke & Seager 2013; Welbanks & Madhusudhan 2021),
+we find a 6𝜎 model preference for inhomogeneous clouds and hazes
+over simple cloud-free atmospheres. However, we note that it is primarily a Rayleigh scattering slope which we detect as opposed to
+any opacity from a grey cloud deck (see Section 4.1.2). We thus limit
+our discussion to the “inhomogeneous clouds and hazes” model runs
+moving forwards.
+The use of more complex prescriptions separating the spectroscopic effects of clouds from those of hazes across inhomogeneous
+terminators (e.g., Welbanks & Madhusudhan 2021), may result in
+lower model preferences but consistent inferred atmospheric properties. The full retrieved posterior distributions for Aurora, POSEI-
+
+7
+
+DON, PyratBay and CHIMERA can be found in Figures A2, A3, A4
+and A5 respectively.
+4.1.1 Retrieved Abundances
+The results for the inhomogeneous haze and cloud model runs for
+all four frameworks are presented in Figure 4, where we present
+the best-fit transmission spectra, thermal structure and posteriors for
+H2 O, CO, CO2 , Na and K. We do not present the posteriors for NH3 ,
+HCN or CH4 as they remain mostly unconstrained given existing observations. The retrieved abundances from all codes are summarized
+in Table 1, and generally remain consistent within 1-𝜎, demonstrating
+that the retrieved atmospheric properties are robust against different
+model implementations. They are also largely consistent with a solar
+metallicity atmosphere, in agreement with the interpretation of Radica et al. (submitted) using self-consistent radiative thermochemical
+equilibrium models.
+Using the Aurora framework, we then assess the detection significance of each molecule. This is done by computing the Bayesian
+evidence for a model without each molecule and comparing to the
+original model with all species included. We present the breakdown
+in Table 2.
+As a final test, we perform a chemically consistent retrieval on the
+same data using CHIMERA in order to directly retrieve the atmosphere log(C/O) and log(Met). Like the free retrieval, we fit for our
+Simple Haze + Cloud model. We find the log(C/O) = −0.30+0.17
+−0.37
+and log(Met) = −0.63+0.64
+, where solar values are log(C/O) = −0.26
+−0.44
+and log(Met) = 0. We present the full posterior distribution of this
+simulation in Figure A6. Therefore we find that the data is consistent
+with a model that has a solar C/O ratio within 1𝜎 and a solar metallicity within 1𝜎. These results are consistent with the modelling work
+presented in Radica et al. (submitted). We further demonstrate the
+consistency with Radica et al., (submitted) in Figure 3, the left panel
+compares the free retrieved results compared to the volume mixing
+ratios obtained from the best fitting model in Radica et al., (submitted), it can be seen that the abundances obtained in our free retrieval
+are consistent with these profiles. The outlier is the abundance of
+CO2 , which we find to be consistent with a volume mixing ratio of
+10x solar. The right panel shows the retrieved volume mixing ratios
+for the chemical equilibrium framework, these are again consistent
+with the free retrieval and the models of Radica et al., (submitted).
+4.1.2 Retrieved Cloud Parameters
+We describe in more detail the model preference for inhomogeneous
+clouds and hazes over the cloud free model described above. The
+models considering the presence of inhomogeneous clouds and hazes
+suggest a large fraction (≳70% i.e., 𝜃 = 0.88+0.09
+Aurora; 0.74+0.08
+−0.18
+−0.08
++0.07
++0.15
+CHIMERA; 0.91 −0.17 POSEIDON; 0.81 −0.15 PyratBay) of the planetary terminator covered by either clouds or scattering hazes. However, the retrieved pressure at which the cloud deck is present is
+consistently high (log10 (Pcloud ) = 0.39+1.04
+Aurora; 0.38+1.05
+PO−1.08
+−1.09
++1.2
+SEIDON; 0.2 −1.2 PyratBay) suggesting that the spectroscopic impact of these gray clouds is minimal. Similarly, the low cloud opacity
+(e.g., log(𝜅cloud ) = -32.66+1.62
+) retrieved by our CHIMERA analysis
+−1.48
+suggests low impact due to clouds.
+On the other hand, our inferred haze scattering properties suggest
+they make a significant contribution in our WASP-96 b observations.
+While the scattering slope is retrieved to be largely Rayleigh-like
+(i.e.t, 𝛾 = −4.00+0.76
+Aurora; −4.31+0.80
+CHIMERA; −3.75+0.68
+−1.01
+−0.22
+−0.92
++1.1
+POSEIDON; −4.5 −1.4 PyratBay), the slope is enhanced by more than
+MNRAS 000, 1–12 (2022)
+
+Taylor et al.
+10 5
+
+Pressure [bar]
+
+10 4
+10 3
+10 2
+
+10 5
+
+H2 O
+CO
+CO2
+Na
+K
+
+10 4
+
+Pressure [bar]
+
+8
+
+10 1
+100
+101
+102 11
+10
+
+10 3
+10 2
+
+H2 O
+CO
+CO2
+Na
+K
+
+10 1
+100
+101
+
+10 7
+
+10 9
+
+10 5
+
+10 3
+
+Volume Mixing Ratio
+
+102 11
+10
+
+10 1
+
+10 9
+
+10 7
+
+10 5
+
+10 3
+
+Volume Mixing Ratio
+
+10 1
+
+Figure 3. Left: Dashed lines show the Vertical volume mixing ratios obtained from the best-fit ScCHIMERA model in Radica et al., (submitted) compared
+to the horizontal lines which represent the retrieved abundances from the Aurora framework. The dotted line shows 10x solar metalicity. Right: The best-fit
+retrieved vertical volume mixing ratios obtained from the chemical equilibrium retrieval, the shading representing the 1𝜎 uncertainty. These are compared to
+retrieved results from the free retrieval from Aurora. We note that the vertical location of the retrieved free abundances are arbitrary and do not represent the
+region probed.
+
+Aurora
+CHIMERA
+POSEIDON
+PyratBay
+Solar (1200K @ 1mbar)
+
+log(H2 O)
+
+log(CO)
+
+log(CO2 )
+
+log(Na)
+
+log(K)
+
+−3.59+0.35
+−0.35
+−3.73+0.21
+−0.20
+−3.70+0.36
+−0.32
++0.56
+−3.70 −0.48
+−3.37
+
+−3.25+0.91
+−5.06
+−3.39+0.74
+−3.71
+−3.22+0.81
+−2.83
++2.1
+−4.7 −4.8
+−3.27
+
+−4.38+0.47
+−0.57
+−4.80+0.37
+−0.52
+−4.87+0.54
+−0.86
++0.75
+−4.84 −0.96
+−6.71
+
+−6.85+2.48
+−3.10
+−4.10+0.60
+−2.31
+−5.13+1.07
+−3.13
++2.5
+−5.7 −1.8
+−5.42
+
+−8.04+1.22
+−1.71
+−7.14+0.60
+−1.02
+−7.90+0.85
+−1.59
++2.1
+−8.8 −1.5
+−6.61
+
+Table 1. Retrieved abundances and their accompanying error for our baseline model. We present the results from all of the retrieval frameworks. In the final row
+we present the abundance of each species calculated at solar metalicity and C/O. The elemental abundances were obtained from Lodders & Fegley (2002). We
+present the vertical volume mixing ratio for these species and compare them to the retrieved values in Figure 3.
+
+Chemical Species
+
+log(VMR)
+
+Detection significance (𝜎)
+
+H2 O
+CO
+CO2
+Na
+K
+
+-3.59 +0.35
+−0.35
+-3.25 +0.91
+−5.06
++0.47
+-4.38 −0.57
+-6.85+2.48
+−3.10
+-8.04+1.22
+−1.71
+
+16.8
+1.72
+2.88
+1.24
+2.02
+
+Clouds and Hazes
+
+-
+
+6.69
+
+Table 2. Retrieved abundances from Aurora and their accompanying detection significance. We also present the detection significance of using our
+cloud+haze model compared to a cloud free model.
+
+one order of magnitude (log10 (𝛼) = 1.85+0.73
+Aurora; 1.70+0.60
+−0.47
+−0.41
+POSEIDON; 2.49+0.95
+PyratBay). The inferences from the chemical
+−0.77
+equilibrium retrievals with CHIMERA remain largely in agreement
+and suggestive of spectroscopic signatures of Rayleigh scattering
+rather than clouds (e.g., log10 (𝜅cloud ) = −33.21+1.20
+, 𝛾 = −3.31+0.43
+,
+−1.11
+−0.50
++0.26
++0.05
+log10 (𝛼) = −1.39 −0.27 and f = 0.93 −0.10 ). All models thus tell the
+story of an atmosphere with small aerosol particles that produce
+a Rayleigh scattering slope at short wavelengths, but no evidence
+for a grey cloud deck, which, as is also the case with our chemical
+inferences above, is consistent with the interpretation of Radica et
+al. (submitted).
+MNRAS 000, 1–12 (2022)
+
+4.2 Resolution Testing
+Atmospheric retrievals can be computationally demanding, and the
+spectral resolution of the forward model is a large factor in determining the speed of the calculation. To thoroughly study the spectrum
+of an exoplanet atmosphere, one needs to perform multiple retrieval
+studies, each study requiring on the order of 104 to 105 model calculations; which can become unfeasible at the native R∼700 resolution
+of NIRISS/SOSS. In this section, we seek to answer the question: Do
+we infer the same abundances if we bin the native resolution data to
+lower resolutions?
+To answer this we perform a retrieval analysis on three different
+transmission spectrum resolutions: R = 125, R = 250, and R = 500,
+shown in Figure 1. We use the same parameterised model presented
+in Figure 4 and correlated-𝑘 tables calculated at R=3000; hence the
+model has a resolution six times greater than the maximum data
+resolution. We find that the retrieved abundances for data with a
+resolution of R=125 are the same as with a resolution of R=500.
+Hence, no information is lost when binning the data. We present the
+posteriors of H2 O, CO2 , and K in Figure 5. The colours correspond
+to those in Figure 1.
+
+5 DISCUSSION
+Since the first ground-based observations of WASP-96 b by Nikolov
+et al. (2018) revealed pressure-broadened Na wings, the planet has
+
+1.575
+1.550
+1.525
+1.500
+1.475
+1.450
+1.425
+1.400
+1.375
+
+10 6
+
+CHIMERA
+PyratBay
+POSEIDON
+Aurora
+
+10 4
+10 2
+100
+
+1.0
+
+Probability Density
+
+9
+
+Pressure (bar)
+
+(Rp/R*)2 %
+
+Atmospheric Characterisation of WASP-96 b
+
+1.5
+
+2.5
+
+Wavelength (microns)
+CO2
+CO
+
+H2 O
+
+4
+
+2.0
+
+2 10
+
+5
+
+6
+
+1000 1500
+Temperature (K)
+K
+
+Na
+
+4
+
+Volume Mixing Ratios
+
+10
+
+5
+
+10
+
+102
+
+5
+
+Figure 4. Top: Best fit model and best fit temperature profiles, both with 1𝜎 error envelope. The models have the following colours: CHIMERA = purple,
+Pyratbay = green, POSEIDON = blue and Aurora = red. The data is binned to R=125. Bottom: Posterior distribution of each molecule that had some constraint,
+with the same colour coordination as the best fit models. The horizontal line indicates the 1𝜎 range. The full 2D corner plots are presented in Appendix A.
+
+CO2
+
+K
+
+Probability Density
+
+H2 O
+
+5
+
+4
+
+3
+
+2
+
+10
+
+5
+
+Volume Mixing Ratios
+
+10.0
+
+7.5
+
+5.0
+
+Figure 5. Retrieved posterior distributions on the chemical composition of WASP-96 b’s atmosphere from our resolution test. We binned our observations to
+R=500, R=250, and R=125 to explore if this binning down of the data causes a loss of information. Posteriors for R=125 are shown in red, blue is R=250 and
+purple is R=500. The points and error bars show the median retrieved value, and 1𝜎 credible interval for each test. A retrieval on each resolution yields consistent
+abundances to well within 1𝜎, allowing us to conclude that no information is lost when binning our WASP-96 b NIRISS/SOSS transmission observations.
+
+MNRAS 000, 1–12 (2022)
+
+10
+
+Taylor et al.
+
+held the unique privilege of being one of the few "cloud-free" exoplanets known. Subsequent studies (Nikolov et al. 2022; McGruder
+et al. 2022) added HST/WFC3 transit depths, as well as additional
+ground-based transmission observations from Magellan/IMACS,
+however the conclusion of the cloud-free nature of WASP-96 b’s
+upper atmosphere remained unchanged. The GCM models of Samra
+et al. (2023), though, found that the terminator region of WASP-96 b
+should be entirely covered in clouds given the temperature structure
+of the planet. Moreover, they show that cloudy transmission spectra
+can provide an equally good fit to the ensemble of transmission data
+analyzed in Nikolov et al. (2022).
+Our two independent GCM models also predict that clouds should
+be able to form at the terminator of WASP-96 b in the pressure
+regions probed by transmission spectroscopy (see Figure 2). These
+models predict that the atmosphere is likely dominated by MnS and
+Na2 S clouds. MgSiO3 clouds should form in the deep layers of the
+atmosphere and would be observable only if the vertical mixing was
+extremely large to easily replenish the upper atmosphere in cloudforming material, an assumption that is inherent to the Samra et al.
+(2023) calculation.
+One solution to this discrepancy could be that smaller particles
+than predicted by Samra et al. (2023) form in larger quantities at
+low pressures in WASP-96b’s atmosphere. These could be composed of 𝑁𝑎 2 𝑆 or KCl which would naturally form at much lower
+pressures than the silicate clouds that dominate the cloud composition in the 100 to 10 mbar range. However, the detection of sodium
+and potassium in WASP-96b’s atmosphere seems to rule out this
+possibility. MnS is another candidate for forming clouds at low pressures (Parmentier et al. 2016; Morley et al. 2012), however, Gao
+et al. (2020) predicts that the nucleation rates for MnS are so low
+that they should hardly form. Another option would be the formation
+of a high altitude haze layer formed of photochemically produced
+particles. Photochemistry is known to naturally form small particles
+at low pressures that can produce strong scattering slopes (Lavvas
+& Koskinen 2017; Kawashima & Ikoma 2019; Helling et al. 2020;
+Steinrueck et al. 2021). Additional information about the cloud composition could be gathered by targeting the resonant features of the
+cloud-forming material in the JWST/MIRI LRS bandpass.
+We further note that our detection of a strong scattering slope in
+the optical is partially degenerate with the abundance of gaseous
+sodium in the atmosphere. Indeed when a scattering slope is not included in the retrievals, we obtain an unphysical alkali abundances
+(e.g., log10 (Na) = −2.540.28
+with CHIMERA). However, including
+−0.34
+enhanced Rayleigh scattering, the Na abundances drops to slightly
+super-solar to solar values, in agreement with Nikolov et al. (2022).
+Our inferred abundances of Na and of the presence of a scattering
+slope therefore needs to be carefully interpreted because of this degeneracy, driven by the fact that the NIRISS/SOSS bandpass cuts off
+at 0.6 µm, and is therefore only able to probe the red wing of the Na
+feature. Without fully resolving the Na feature peak, it is difficult to
+differentiate between a slope caused by a Rayleigh scattering haze,
+or the red wing of a broadened Na feature. More work needs to be
+conducted to further understand this degeneracy in the context of
+observations with NIRISS/SOSS.
+5.1 Comparison to Radica et al., (submitted)
+A suite of forward models were compared to the data in our companion paper (Radica et al., submitted). Three different grids of models
+were used: PICASO, ATMO and ScCHIMERA, producing a picture
+of an atmosphere that has a metallicity of 1 – 5× solar and a solar
+C/O. Our free retrieval results demonstrate that we are obtaining an
+MNRAS 000, 1–12 (2022)
+
+abundance of H2 O that is consistent with solar values and a CO2
+abundance that is super solar, this demonstrates that our results are
+consistent with Radica et al., submitted. Similarly to Radica et al.,
+submitted, we need to invoke enhanced Rayleigh scattering slope to
+match the observations at the shortest wavelengths, but find no spectroscopic impact from a grey cloud deck. We compare the vertical
+volume mixing ratios obtained from the best fit ScCHIMERA model
+with our retrieved results in Figure 3 which shows we are obtaining
+a consistent picture of the atmosphere.
+
+6 CONCLUSIONS
+In this paper we have performed a detailed atmospheric characterisation of WASP-96 b using the transmission spectrum obtained with
+NIRISS/SOSS as part of the Early Release Observations, and first
+presented in Radica et al. (submitted).
+We ran GCM simulations in order to model the planet’s atmosphere
+using the SPARC MIT/gcm and the UM. These clear-sky models
+are able to well fit the spectrum redward of 1.3 µm, and favour an
+atmosphere with solar metallicity. However, blueward of 1.3 µm, the
+GCMs under predict the observed transit depths, likely indicating
+missing opacities such as a scattering haze.
+We then performed a suite of retrievals using four different
+modelling frameworks: CHIMERA, Aurora, PyratBay, and POSEIDON. We find that a model with patchy clouds and hazes best
+describe the data and that each framework produces results which
+are consistent within 1𝜎. We report the retrieved abundances from
+Aurora as log10 (H2 O) = −3.59+0.35
+, log10 (K) = −8.04+1.22
+,
+−1.71
+−0.35
+log10 (CO) = −3.25, and log10 (CO2 ) = −4.38+0.47
+.
+We
+find
+a
+large
+−0.57
+tail in the posterior CO, so we describe this abundance as an upper limit. Further transmission observations with JWST, particularly
+with NIRSpec G395H are necessary to more accurately constrain the
+abundance of CO.
+The retrieved abundance of H2 O is consistent with Yip et al.
+(2021) and McGruder et al. (2022). Our precision is ∼10× better
+than McGruder et al. (2022) and ∼4× better Yip et al. (2021). Our
+range of retrieved abundances of Na is consistent with Nikolov et al.
+(2022), McGruder et al. (2022), Yip et al. (2021) and Welbanks et al.
+(2019), however given that NIRISS’ wavelength coverage does not
+capture the complete Na feature, this results in a degeneracy between
+the abundance of Na and a Rayleigh scattering slope. This is also
+reflected in the extremely low detection significance for Na (1.24 𝜎).
+We therefore caution against any strong interpretations of this Na
+abundance. We also report a constrained abundance of potassium,
+although with only a marginal detection significance (∼2𝜎), in the
+atmosphere of WASP-96 b which was not found in previous studies
+due to the lower resolution of the optical data. The strong potassium
+constraint in the atmosphere of WASP-39 b from NIRISS/SOSS (Feinstein et al. 2023), and the tentative detection here, demonstrates
+how powerful this instrument is to study alkali metals, and opens the
+door for a new tracer of formation history, the K/O ratio (Feinstein
+et al. 2023).
+Our chemically consistent retrievals favour an atmosphere that has
+a solar C/O ratio within 1𝜎 and solar metallicity within 1𝜎. We find
+the log(C/O) = −0.30+0.17
+and log(Met) = −0.63+0.64
+, where solar
+−0.37
+−0.44
+values are log(C/O) = −0.26 and log(Met) = 0. This is consistent with
+the GCM models and the grid models in Radica et al. (submitted)
+which favour an atmosphere that is 1× solar C/O and 1 – 5× solar
+M/H.
+We explore the appropriate resolution to study observations obtained with NIRISS/SOSS. We find that binning the data from native
+
+Atmospheric Characterisation of WASP-96 b
+to R=125 does not impact the inferred abundances. This is useful,
+given that retrievals at native resolution are computational demanding. In the era of JWST, we need to explore more complex models, which are computational demanding in themselves, therefore we
+should trade data resolution for model complexity.
+Finally, it is critical to note that the previous studies retrieved on
+a transmission spectrum created through the combination of multiple instruments, with six transits required to construct the Nikolov
+et al. (2022) spectrum. The NIRISS/SOSS transmission spectrum we
+have presented here was obtained with one single transit observation, further highlighting the undeniable potential of JWST to unveil
+atmospheres of transiting exoplanets.
+
+ACKNOWLEDGEMENTS
+We thank the anonymous reviewer for their detailed feedback
+which greatly improved our manuscript. JT thanks the John Fell
+Fund and the Canadian Space Agency for financially supporting
+this work. MR acknowledges financial support from the National
+Sciences and Research Council of Canada (NSERC), the Fonds de
+Recherche du Québec - Nature et Technologies (FRQNT), and the
+Institut Trottier de recherche sur les exoplanètes (iREx). LW and
+RJM acknowledge support for this work provided by NASA through
+the NASA Hubble Fellowship grant #HST-HF2-51496.001-A
+and #HST-HF2-51513.001, respectively, awarded by the Space
+Telescope Science Institute, which is operated by the Association
+of Universities for Research in Astronomy, Inc., for NASA, under
+contract NAS5-26555.
+JB acknowledges the support received in part from the NYUAD
+IT High Performance Computing resources, services, and staff
+expertise.
+MZ was supported through a UKRI Future Leaders Fellowship
+MR/T040866/1. MZ’s Met Office Unified Model simulations were
+performed using the DiRAC Data Intensive service at Leicester,
+operated by the University of Leicester IT Services, which forms
+part of the STFC DiRAC HPC Facility (www.dirac.ac.uk).
+The equipment was funded by BEIS capital funding via STFC
+capital grants ST/K000373/1 and ST/R002363/1 and STFC DiRAC
+Operations grant ST/R001014/1. DiRAC is part of the National
+e-Infrastructure. A portion of this analysis was carried out on the
+High Performance Computing resources at New York University
+Abu Dhabi and resources provided by the Research Computing at
+Arizona State University.
+This work is based observations made with the NASA/ESA/CSA
+James Webb Space Telescope. The data were obtained from the
+Mikulski Archive for Space Telescopes at the Space Telescope
+Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS
+5-03127 for JWST.
+
+SOFTWARE
+– astropy; Astropy Collaboration et al. (2013, 2018)
+– matplotlib; Hunter (2007)
+– numpy; Harris et al. (2020)
+– scipy; Virtanen et al. (2020)
+– Met Office Unified Model materials were produced using Met
+Office Software.
+– PyMultiNest (Buchner et al. 2014)
+
+11
+
+– corner (Foreman-Mackey 2016)
+
+DATA AVAILABILITY
+All data used in this study is publicly available from the Barbara A.
+Mikulski Archive for Space Telescopes6 . The models generated in
+this paper can be made available on request.
+
+REFERENCES
+Alderson L., et al., 2022, arXiv e-prints, p. arXiv:2211.10488
+Allard N. F., Spiegelman F., Kielkopf J. F., 2016a, A&A, 589, A21
+Allard N. F., Spiegelman F., Kielkopf J. F., 2016b, A&A, 589, A21
+Allard N. F., Spiegelman F., Leininger T., Molliere P., 2019, A&A, 628, A120
+Astropy Collaboration et al., 2013, A&A, 558, A33
+Astropy Collaboration et al., 2018, AJ, 156, 123
+Barber R. J., Strange J. K., Hill C., Polyansky O. L., Mellau G. C., Yurchenko
+S. N., Tennyson J., 2014, MNRAS, 437, 1828
+Barstow J. K., Changeat Q., Garland R., Line M. R., Rocchetto M., Waldmann
+I. P., 2020, MNRAS, 493, 4884
+Barstow J. K., Changeat Q., Chubb K. L., Cubillos P. E., Edwards B., MacDonald R. J., Min M., Waldmann I. P., 2022, Experimental Astronomy,
+53, 447
+Benneke B., Seager S., 2013, ApJ, 778, 153
+Blecic J., Helling C., Woitke P., Dobbs-Dixon S., Greene T., 2023, in prep
+Borysow A., 2002, A&A, 390, 779
+Borysow A., Frommhold L., 1989, ApJ, 341, 549
+Borysow J., Frommhold L., Birnbaum G., 1988, ApJ, 326, 509
+Borysow A., Frommhold L., Moraldi M., 1989, ApJ, 336, 495
+Borysow A., Jorgensen U. G., Fu Y., 2001, J. Quant. Spectrosc. Radiative
+Transfer, 68, 235
+Buchner J., et al., 2014, Astronomy and Astrophysics, 564, A125
+Burrows A., Marley M. S., Sharp C. M., 2000, ApJ, 531, 438
+Coles P. A., Yurchenko S. N., Tennyson J., 2019, MNRAS, 490, 4638
+Coulombe L.-P., et al., 2023, arXiv e-prints, p. arXiv:2301.08192
+Cubillos P. E., 2017, ApJ, 850, 32
+Cubillos P. E., Blecic J., 2021, MNRAS, 505, 2675
+Cubillos P., et al., 2016, MC3: Multi-core Markov-chain Monte Carlo code,
+Astrophysics Source Code Library, record ascl:1610.013 (ascl:1610.013)
+Dalgarno A., Williams D. A., 1962, ApJ, 136, 690
+Darveau-Bernier A., et al., 2022, PASP, 134, 094502
+Drummond B., Tremblin P., Baraffe I., Amundsen D. S., Mayne N. J., Venot
+O., Goyal J., 2016, Astronomy and Astrophysics, 594
+Drummond B., et al., 2020, Astronomy and Astrophysics, 636
+Feinstein A. D., et al., 2023, Nature, 614, 670
+Feroz F., Hobson M. P., Bridges M., 2009, MNRAS, 398, 1601
+Foreman-Mackey D., 2016, The Journal of Open Source Software, 1, 24
+Fortney J. J., 2005, MNRAS, 364, 649
+Freedman R. S., Lustig-Yaeger J., Fortney J. J., Lupu R. E., Marley M. S.,
+Lodders K., 2014, ApJS, 214, 25
+Fu G., et al., 2022, arXiv e-prints, p. arXiv:2211.13761
+Gandhi S., Madhusudhan N., 2017, MNRAS, 472, 2334
+Gandhi S., Madhusudhan N., 2018, MNRAS, 474, 271
+Gandhi S., et al., 2020, MNRAS, 495, 224
+Gao P., et al., 2020, Nature Astronomy
+Gharib-Nezhad E., Iyer A. R., Line M. R., Freedman R. S., Marley M. S.,
+Batalha N. E., 2021, ApJS, 254, 34
+Gordon S., McBride B. J., 1994, Technical report, Computer program for calculation of complex chemical equilibrium compositions and applications.
+Part 1: Analysis
+Grimm S. L., et al., 2021, ApJS, 253, 30
+
+6
+
+https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html
+MNRAS 000, 1–12 (2022)
+
+12
+
+Taylor et al.
+
+Hargreaves R. J., Gordon I. E., Rey M., Nikitin A. V., Tyuterev V. G.,
+Kochanov R. V., Rothman L. S., 2020, ApJS, 247, 55
+Harris G. J., Tennyson J., Kaminsky B. M., Pavlenko Y. V., Jones H. R. A.,
+2006, MNRAS, 367, 400
+Harris G. J., Larner F. C., Tennyson J., Kaminsky B. M., Pavlenko Y. V.,
+Jones H. R. A., 2008, MNRAS, 390, 143
+Harris C. R., et al., 2020, Nature, 585, 357
+Hartman J. D., et al., 2011, ApJ, 726, 52
+Hellier C., et al., 2014, MNRAS, 440, 1982
+Helling C., Woitke P., 2006, A&A, 455, 325
+Helling C., Kawashima Y., Graham V., Samra D., Chubb K. L., Min M.,
+Waters L. B. F. M., Parmentier V., 2020, A&A, 641, A178
+Hohm U., 1994, Chemical Physics, 179, 533
+Hunter J. D., 2007, Computing in Science & Engineering, 9, 90
+Jordán A., et al., 2013, ApJ, 778, 184
+Karman T., et al., 2019, Icarus, 328, 160
+Kawashima Y., Ikoma M., 2019, ApJ, 877, 109
+Kilpatrick B. M., et al., 2018, AJ, 156, 103
+Kramida A., Yu. Ralchenko Reader J., and NIST ASD Team 2018,
+NIST Atomic Spectra Database (ver. 5.6.1), [Online]. Available:
+https://physics.nist.gov/asd [2019, February 6]. National Institute of Standards and Technology, Gaithersburg, MD.
+Kreidberg L., et al., 2014, ApJ, 793, L27
+Lacis A. A., Oinas V., 1991, Journal of Geophysical Research: Atmospheres,
+96, 9027
+Lavvas P., Koskinen T., 2017, ApJ, 847, 32
+Lecavelier Des Etangs A., Pont F., Vidal-Madjar A., Sing D., 2008, A&A,
+481, L83
+Li G., Gordon I. E., Rothman L. S., Tan Y., Hu S.-M., Kassi S., Campargue
+A., Medvedev E. S., 2015, ApJS, 216, 15
+Liddle A. R., 2007, MNRAS, 377, L74
+Line M. R., Parmentier V., 2016, ApJ, 820, 78
+Line M. R., et al., 2013, ApJ, 775, 137
+Line M. R., et al., 2016, AJ, 152, 203
+Lodders K., Fegley B., 2002, Icarus, 155, 393
+MacDonald R. J., 2023, Journal of Open Source Software, 8, 4873
+MacDonald R. J., Lewis N. K., 2022, ApJ, 929, 20
+MacDonald R. J., Madhusudhan N., 2017, MNRAS, 469, 1979
+Madhusudhan N., 2019, ARA&A, 57, 617
+Madhusudhan N., Seager S., 2009, ApJ, 707, 24
+Malik M., et al., 2017, AJ, 153, 56
+McGruder C. D., et al., 2022, AJ, 164, 134
+Morley C. V., Fortney J. J., Marley M. S., Visscher C., Saumon D., Leggett
+S. K., 2012, ApJ, 756, 172
+Nikolov N., et al., 2018, Nature, 557, 526
+Nikolov N. K., et al., 2022, MNRAS, 515, 3037
+Parmentier V., Fortney J. J., Showman A. P., Morley C., Marley M. S., 2016,
+ApJ, 828, 22
+Parmentier V., et al., 2018, A&A, 617, A110
+Parmentier V., Showman A. P., Fortney J. J., 2021, MNRAS, 501, 78
+Pinhas A., Rackham B. V., Madhusudhan N., Apai D., 2018, MNRAS, 480,
+5314
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Lodi L., 2018, MNRAS, 480, 2597
+Pontoppidan K. M., et al., 2022, ApJ, 936, L14
+Powell D., Zhang X., Gao P., Parmentier V., 2018, ApJ, 860, 18
+Rackham B., et al., 2017, ApJ, 834, 151
+Radica M., et al., 2022, PASP, 134, 104502
+Rajpurohit A. S., Reylé C., Allard F., Homeier D., Schultheis M., Bessell
+M. S., Robin A. C., 2013, Astronomy and Astrophysics, 556, 1
+Richard C., et al., 2012, J. Quant. Spectrosc. Radiative Transfer, 113, 1276
+Rothman L. S., et al., 2010a, J. Quant. Spectrosc. Radiative Transfer, 111,
+2139
+Rothman L. S., et al., 2010b, J. Quant. Spectrosc. Radiative Transfer, 111,
+2139
+Rustamkulov Z., et al., 2022, arXiv e-prints, p. arXiv:2211.10487
+Ryabchikova T., Piskunov N., Kurucz R. L., Stempels H. C., Heiter U., Pakhomov Y., Barklem P. S., 2015, Physica Scripta, 90, 054005
+MNRAS 000, 1–12 (2022)
+
+Samra D., Helling C., Chubb K. L., Min M., Carone L., Schneider A. D.,
+2023, A&A, 669, A142
+Showman A. P., Fortney J. J., Lian Y., Marley M. S., Freedman R. S., Knutson
+H. A., Charbonneau D., 2009, ApJ, 699, 564
+Showman A. P., Tan X., Parmentier V., 2020, Space Sci. Rev., 216, 139
+Steinrueck M. E., Showman A. P., Lavvas P., Koskinen T., Tan X., Zhang X.,
+2021, MNRAS, 504, 2783
+Tashkun S. A., Perevalov V. I., 2011, Journal of Quantitative Spectroscopy
+and Radiative Transfer, 112, 1403
+Tennyson J., et al., 2016, Journal of Molecular Spectroscopy, 327, 73
+The JWST Transiting Exoplanet Community Early Release Science Team
+et al., 2022, arXiv e-prints, p. arXiv:2208.11692
+Tsai S.-M., et al., 2022, arXiv e-prints, p. arXiv:2211.10490
+Venot O., Hébrard E., Agúndez M., Dobrĳevic M., Selsis F., Hersant F., Iro
+N., Bounaceur R., 2012, Astronomy and Astrophysics, 546
+Venot O., Bounaceur R., Dobrĳevic M., Hébrard E., Cavalié T., Tremblin P.,
+Drummond B., Charnay B., 2019, Astronomy and Astrophysics, 624, 1
+Venot O., et al., 2020, ApJ, 890, 176
+Virtanen P., et al., 2020, Nature Methods, 17, 261
+Welbanks L., Madhusudhan N., 2019, AJ, 157, 206
+Welbanks L., Madhusudhan N., 2021, ApJ, 913, 114
+Welbanks L., Madhusudhan N., 2022, ApJ, 933, 79
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,
+Leininger T., 2019, ApJ, 887, L20
+Yip K. H., Changeat Q., Edwards B., Morvan M., Chubb K. L., Tsiaras A.,
+Waldmann I. P., Tinetti G., 2021, AJ, 161, 4
+Yurchenko S. N., 2015, J. Quant. Spectrosc. Radiative Transfer, 152, 28
+Yurchenko S. N., Tennyson J., 2014, MNRAS, 440, 1649
+Yurchenko S. N., Barber R. J., Tennyson J., 2011, MNRAS, 413, 1828
+Yurchenko S. N., Amundsen D. S., Tennyson J., Waldmann I. P., 2017, Astronomy and Astrophysics, 605, A95
+Zamyatina M., et al., 2023, Monthly Notices of the Royal Astronomical
+Society, 519, 3129
+
+APPENDIX A: POSTERIOR DISTRIBUTION FOR FINAL
+MODEL
+
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+Atmospheric Characterisation of WASP-96 b
+
+13
+
+log(H2O) = 3.59+0.35
+0.34
+
+5.0
+7.5
+10
+.0
+
+log(CO)
+
+2.5
+
+log(CO) = 3.28+0.93
+4.96
+
+5.0
+7.5
+10
+
+.0
+
+log(CO2)
+
+2.5
+
+log(CO2) = 4.38+0.47
+0.58
+
+5.0
+7.5
+10
+
+.0
+
+log(Na)
+
+2.5
+
+log(Na) = 6.94+2.56
+3.03
+
+5.0
+7.5
+
+log(H2O)
+
+log(CO)
+
+log(CO2)
+
+log(Na)
+
+2.5
+
+5.0
+
+.0
+7.5
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+.0
+10
+
+2.5
+
+5.0
+
+.0
+7.5
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+.0
+10
+
+2.5
+
+5.0
+
+10
+
+.0
+7.5
+
+10
+
+.0
+
+log(K)
+
+2.5
+
+log(K) = 8.06+1.25
+1.67
+
+log(K)
+
+Figure A1. The posterior distribution of the key atmospheric consitutiants. The colour scheme is the same as Figure 4 (CHIMERA = purple, Pyratbay = green,
+POSEIDON = blue, and Aurora = red), with the reference quoted abundance constraints above each histogram being from the Aurora framework.
+
+MNRAS 000, 1–12 (2022)
+
+Taylor et al.
+
+14
+
+log(H2O) = 3.59+0.34
+0.34
+
+6
+8
+10
+
+log(Na)
+
+4
+
+log(Na) = 6.84+2.48
+3.09
+
+6
+8
+10
+
+log(K)
+
+4
+
+log(K) = 8.04+1.22
+1.70
+
+6
+8
+10
+
+log(CH4)
+
+4
+
+log(CH4) = 8.86+2.07
+2.05
+
+6
+8
+10
+
+log(NH3)
+
+4
+
+log(NH3) = 8.97+2.07
+1.96
+
+6
+8
+10
+
+log(CO) = 3.27+0.92
+5.03
+
+5.0
+7.5
+.0
+
+log(CO)
+
+2.5
+
+log(HCN)
+
+4
+
+log(HCN) = 8.63+2.19
+2.19
+
+4
+6
+8
+10
+
+log(CO2)
+
+10
+
+log(CO2) = 4.38+0.46
+0.57
+
+90
+0
+
+10
+50
+
+T0
+
+12
+00
+
+13
+50
+
+T0 = 943.78+118.39
+89.36
+
+1.2
+0.8
+
+a1
+
+1.6
+
+a1 = 1.44+0.37
+0.44
+
+1.2
+2
+
+0
+
+log(p1) = 1.38+1.55
+1.78
+
+4
+
+log(p1)
+
+0.4
+
+0.8
+
+a2
+
+1.6
+
+0.4
+
+a2 = 1.19+0.53
+0.60
+
+2
+4
+
+log(p2)
+
+0
+
+log(p2) = 3.93+1.90
+1.37
+
+0.8
+0.0
+0.8
+
+log(Pref) = 0.48+0.21
+0.24
+
+0.6
+1.2
+1.8
+
+log(a) = 1.85+0.72
+0.47
+
+4.5
+3.0
+1.5
+
+log(a)
+
+6.0
+
+2.4
+
+log(Pref)
+
+0.0
+
+1.6
+
+log(p3)
+
+1.6
+
+log(p3) = 0.68+0.91
+1.35
+
+4
+6
+8
+
+log(CTP) = 0.39+1.05
+1.06
+
+0.0
+1.5
+
+patchy = 0.88+0.09
+0.17
+
+5
+0.7
+0
+0.6
+
+a1
+
+a2
+
+log(p1)
+
+log(p2)
+
+log(p3)
+
+log(Pref)
+
+log(a)
+
+log(CTP)
+
+0
+
+5
+
+0
+
+0.6
+
+0.7
+
+0.9
+
+1.5
+
+1.5
+0.3
+0
+0.4
+5
+
+0.0
+
+4
+
+6
+
+gamma
+
+2
+3.0
+
+8
+
+10
+
+6.0
+
+4.5
+
+3.0
+
+1.5
+
+1.2
+
+0.6
+0.0
+
+1.8
+
+2.4
+
+1.6
+
+1.6
+
+Figure A2. The posterior distribution from the Aurora framework.
+
+MNRAS 000, 1–12 (2022)
+
+0.8
+
+0.8
+0.0
+
+2
+
+4
+
+0
+
+2
+
+4
+
+0
+
+1.6
+
+1.2
+
+0.8
+
+0.4
+
+1.6
+
+1.2
+
+50
+
+0.8
+
+00
+
+T0
+
+0.4
+
+50
+
+13
+
+4
+
+0
+90
+
+6
+
+8
+
+10
+
+log(CO2)
+
+12
+
+log(CO)
+
+2.5
+
+5.0
+
+4
+
+7.5
+
+.0
+
+6
+
+log(HCN)
+
+10
+
+8
+
+4
+
+6
+
+log(NH3)
+
+10
+
+8
+
+4
+
+6
+
+log(CH4)
+
+10
+
+8
+
+4
+
+6
+
+log(K)
+
+10
+
+8
+
+4
+
+10
+
+6
+
+8
+
+10
+
+log(Na)
+
+10
+
+log(H2O)
+
+1.8
+
+2.4
+
+3.0
+
+3.6
+
+0.3
+
+4.2
+
+0
+
+0.4
+
+5
+
+patchy
+
+0.9
+
+0
+
+3.0
+
+log(CTP)
+
+1.5
+
+10
+
+gamma
+
+2
+
+gamma = 4.00+0.76
+1.01
+
+patchy
+
+Atmospheric Characterisation of WASP-96 b
+
+15
+
+Rp = 1.22+0.00
+0.00
+
+1.2
+0.4
+
+0.8
+
+a1
+
+1.6
+
+a1 = 1.12+0.57
+0.58
+
+1.2
+0.4
+
+0.8
+
+a2
+
+1.6
+
+a2 = 1.09+0.60
+0.59
+
+2
+4
+6
+
+log(p1)
+
+0
+
+log(p1) = 4.16+2.73
+2.50
+
+2
+4
+6
+
+log(p2)
+
+0
+
+log(p2) = 3.76+2.52
+2.70
+
+0.8
+0.0
+0.8
+
+T0 = 1107.05+121.07
+112.05
+
+00
+0
+
+10
+
+00
+
+12
+
+T0
+
+14
+
+00
+
+1.6
+
+log(p3)
+
+1.6
+
+log(p3) = 0.38+1.09
+1.32
+
+2.4
+3.0
+3.6
+
+log(CO) = 3.24+0.80
+2.78
+
+5.0
+7.5
+10
+.0
+
+log(CO)
+
+2.5
+
+4.2
+
+log(H2O)
+
+1.8
+
+80
+
+log(H2O) = 3.70+0.37
+0.32
+
+6
+8
+10
+9.0
+
+7.5
+
+6.0
+
+log(CH4) = 9.07+2.02
+1.91
+
+8
+
+6
+
+log(HCN) = 8.89+2.06
+1.97
+
+10
+
+log(HCN)
+
+10
+.5
+
+log(CH4)
+
+log(CO2)
+
+4
+
+log(CO2) = 4.87+0.54
+0.86
+
+6.0
+7.5
+9.0
+10
+.5
+
+log(NH3)
+
+log(NH3) = 9.03+1.92
+1.88
+
+5.0
+7.5
+10
+.0
+
+log(Na)
+
+2.5
+
+log(Na) = 5.12+1.06
+3.15
+
+7.5
+9.0
+10
+.5
+
+log(K)
+
+6.0
+
+log(K) = 7.90+0.84
+1.58
+
+4.5
+3.0
+
+gamma = 3.75+0.68
+0.90
+
+4
+6
+8
+
+log(CTP) = 0.37+1.05
+1.08
+
+1
+0
+1
+
+patchy = 0.91+0.07
+0.16
+
+0.9
+5
+0.7
+0
+0.6
+5
+
+log(CO)
+
+log(CH4)
+
+log(K)
+
+log(a)
+
+gamma
+
+log(CTP)
+
+5
+
+0
+
+5
+
+0
+
+0.4
+
+0.6
+
+0.7
+
+0.9
+
+1
+
+1
+
+0
+
+2
+2
+
+4
+
+6
+
+8
+
+10
+
+6.0
+
+4.5
+
+6.0
+
+3.0
+
+1.5
+
+7.5
+
+.5
+9.0
+
+2.5
+
+log(Na)
+
+10
+
+.0
+
+5.0
+
+7.5
+
+6.0
+
+log(NH3)
+
+10
+
+7.5
+
+9.0
+
+.5
+
+6
+
+log(HCN)
+
+10
+
+8
+
+10
+
+6.0
+
+7.5
+
+.5
+9.0
+
+4
+
+log(CO2)
+
+10
+
+6
+
+8
+
+10
+
+2.5
+
+.0
+
+5.0
+
+7.5
+
+1.8
+
+2.4
+
+log(H2O)
+
+10
+
+3.0
+
+00
+
+3.6
+
+4.2
+
+0
+
+00
+
+1.6
+
+00
+
+T0
+
+14
+
+log(p3)
+
+80
+
+0.8
+
+0.8
+0.0
+
+2
+
+1.6
+
+4
+
+0
+
+log(p2)
+
+12
+
+log(p1)
+
+6
+
+2
+
+4
+
+6
+
+0
+
+1.6
+
+1.2
+
+0.4
+
+0.8
+
+a2
+
+10
+
+a1
+
+1.6
+
+1.2
+
+32
+
+0.8
+
+24
+
+0.4
+
+16
+
+1.2
+
+1.2
+
+Rp
+
+1.2
+
+08
+
+0.4
+00
+
+1.2
+
+1.2
+
+patchy
+
+0
+
+2
+
+log(CTP)
+
+10
+
+gamma
+
+2
+
+1.5
+
+log(a)
+
+6.0
+
+log(a) = 1.70+0.59
+0.40
+
+patchy
+
+Figure A3. The posterior distribution from the POSEIDON framework.
+
+MNRAS 000, 1–12 (2022)
+
+Taylor et al.
+
+16
+
+log(p1) = 6.11+3.15
+2.00
+
+0.0
+2.5
+5.0
+
+log(p3) = 1.46+2.45
+3.38
+
+0.0
+2.5
+5.0
+
+a1 = 1.18+0.55
+0.60
+
+1.2
+0.4
+
+0.8
+
+a1
+
+1.6
+
+7.5
+
+log(p3)
+
+7.5
+
+log(p2)
+
+log(p2) = 3.18+3.55
+3.72
+
+1.2
+0.4
+
+0.8
+
+a2
+
+1.6
+
+a2 = 1.17+0.57
+0.57
+
+00
+0
+
+10
+
+00
+
+15
+
+T0
+
+20
+
+00
+
+T0 = 1170.14+209.38
+241.88
+
+Rp
+
+70
+
+1.1
+
+85
+
+1.2
+
+00
+
+1.2
+
+15
+
+50
+
+Rp = 1.21+0.00
+0.01
+
+2.4
+3.2
+4.0
+
+log(Na) = 5.67+2.44
+1.78
+
+5.0
+7.5
+10
+.0
+
+log(Na)
+
+2.5
+
+4.8
+
+log(H2O)
+
+1.6
+
+1.1
+
+log(H2O) = 3.70+0.55
+0.48
+
+6
+8
+10
+
+log(K)
+
+4
+
+log(K) = 8.83+2.13
+1.53
+
+6
+8
+10
+
+log(CH4)
+
+4
+
+log(CH4) = 8.35+2.42
+2.50
+
+6
+8
+10
+
+log(NH3)
+
+4
+
+log(NH3) = 8.80+2.21
+2.16
+
+6
+8
+10
+
+log(HCN)
+
+4
+
+log(HCN) = 8.72+2.13
+2.20
+
+5.0
+7.5
+8
+
+6
+
+4
+
+log(CO2) = 4.84+0.74
+0.96
+
+10
+
+log(CO2)
+
+10
+.0
+
+log(CO)
+
+2.5
+
+log(CO) = 4.72+2.05
+4.80
+
+6.0
+4.5
+3.0
+
+a = 4.47+1.13
+1.38
+
+1.5
+
+0.0
+
+log(CTP) = 0.17+1.22
+1.18
+
+patchy = 0.81+0.15
+0.15
+
+0.9
+5
+0.7
+0
+0.6
+
+a
+
+log(Na)
+
+log(K)
+
+log(CH4)
+
+log(CO)
+
+Figure A4. The posterior distribution from the PyratBay framework.
+
+MNRAS 000, 1–12 (2022)
+
+a
+
+log(CTP)
+
+5
+
+0
+
+5
+
+0
+
+0.4
+
+0.6
+
+0.7
+
+0.9
+
+1.5
+
+1.5
+
+3.0
+
+0.0
+
+2.5
+
+.0
+
+5.0
+
+7.5
+
+10
+
+6.0
+
+4.5
+
+log(Ray)
+
+7.5
+12
+.5
+
+3.0
+
+4
+
+log(CO2)
+
+1.5
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+4
+
+7.5
+
+.0
+
+6
+
+log(HCN)
+
+10
+
+8
+
+4
+
+6
+
+log(NH3)
+
+10
+
+8
+
+4
+
+10
+
+6
+
+8
+
+4
+
+10
+
+6
+
+8
+
+10
+
+2.5
+
+.0
+
+5.0
+
+7.5
+
+1.6
+
+2.4
+
+log(H2O)
+
+10
+
+3.2
+
+4.0
+
+00
+
+15
+4.8
+
+85
+
+Rp
+
+1.2
+
+1.2
+
+00
+
+70
+
+1.1
+
+T0
+
+1.1
+
+00
+
+0
+
+00
+
+20
+
+1.6
+
+50
+
+1.2
+
+0.4
+
+0.8
+
+a2
+
+15
+
+a1
+
+1.6
+
+1.2
+
+0.8
+
+2.5
+
+log(p3)
+
+0.4
+
+5.0
+
+0.0
+
+7.5
+
+2.5
+
+5.0
+
+0.0
+
+log(p2)
+
+10
+
+log(p1)
+
+7.5
+
+2.5
+
+0.0
+
+5.0
+
+7.5
+
+0.4
+
+5
+
+patchy
+
+0
+
+3.0
+
+log(CTP)
+
+1.5 12.5 10.0
+
+7.5
+
+5.0
+
+2.5
+
+1.5
+
+log(Ray)
+
+7.5
+
+log(Ray) = 2.49+0.95
+0.76
+
+patchy
+
+Atmospheric Characterisation of WASP-96 b
+
+17
+
+T0 = 1085.68+62.74
+52.38
+
+2.5
+5.0
+7.5
+.0
+
+log(H2O)
+
+log(H2O) = 3.73+0.21
+0.20
+
+2.5
+5.0
+7.5
+.0
+
+log(CH4)
+
+10
+
+log(CH4) = 8.83+1.88
+2.02
+
+5.0
+7.5
+.0
+
+log(CO)
+
+2.5
+
+10
+
+log(CO) = 3.39+0.74
+3.71
+
+2.5
+5.0
+7.5
+.0
+
+log(CO2)
+
+10
+
+log(CO2) = 4.80+0.37
+0.52
+
+2.5
+5.0
+7.5
+.0
+
+log(NH3)
+
+10
+
+log(NH3) = 8.95+1.89
+1.95
+
+2.5
+5.0
+7.5
+.0
+
+log(HCN)
+
+10
+
+log(HCN) = 9.01+2.30
+1.81
+
+5.0
+7.5
+.0
+
+log(Na)
+
+2.5
+
+10
+
+log(Na) = 4.10+0.60
+2.31
+
+5.0
+7.5
+.0
+
+log(K)
+
+2.5
+
+10
+
+log(K) = 7.14+0.60
+1.02
+
+1.0
+0
+1.0
+0.9
+
+5
+
+xRp
+
+5
+
+1.1
+
+0
+
+10
+
+xRp = 1.04+0.00
+0.00
+
+28
+30
+32
+
+logRayAmp = 5.56+0.27
+0.25
+
+3
+0
+3
+6
+
+RaySlope = 3.28+0.50
+0.51
+
+5
+10
+
+T0
+
+log(NH3)
+
+log(K)
+
+logKcld
+
+5
+
+0
+
+10
+
+3
+
+logRayAmp
+
+15
+
+3
+
+0
+
+6
+
+9
+
+26
+
+28
+
+30
+
+0
+34
+32
+
+5
+
+xRp
+
+1.1
+
+0
+
+5
+
+1.0
+
+1.0
+
+0.9
+
+2.5
+
+5.0
+
+.0
+7.5
+
+2.5
+
+log(Na)
+
+10
+
+5.0
+
+.0
+7.5
+
+2.5
+
+log(HCN)
+
+10
+
+5.0
+
+.0
+7.5
+
+10
+
+2.5
+
+5.0
+
+.0
+7.5
+
+2.5
+
+log(CO2)
+
+10
+
+5.0
+
+.0
+7.5
+
+2.5
+
+log(CO)
+
+10
+
+5.0
+
+.0
+7.5
+
+2.5
+
+log(CH4)
+
+10
+
+5.0
+
+.0
+7.5
+
+2.5
+
+log(H2O)
+
+10
+
+5.0
+
+90
+0
+12
+00
+15
+00
+18
+00
+10
+.0
+7.5
+
+60
+
+0
+
+15
+
+RaySlope
+
+0
+
+9
+
+logRayAmp
+
+34
+
+logKcld
+
+26
+
+logKcld = 33.15+1.16
+1.22
+
+RaySlope
+
+Figure A5. The posterior distribution from the CHIMERA framework.
+
+MNRAS 000, 1–12 (2022)
+
+Taylor et al.
+
+18
+
+T0 = 1090.95+148.59
+130.39
+
+2
+4
+
+logP1
+
+0
+
+2
+
+logP1 = 2.00+2.54
+2.57
+
+2
+4
+
+logP2
+
+0
+
+2
+
+logP2 = 2.19+2.42
+2.22
+
+0.0
+0.8
+
+logP3
+
+0.8
+
+logP3 = 0.12+1.03
+1.14
+
+0.6
+0.2
+
+0.4
+
+a1
+
+0.8
+
+1.0 1.6
+
+a1 = 0.80+0.15
+0.20
+
+0.6
+0.2
+
+0.4
+
+a2
+
+0.8
+
+1.0
+
+a2 = 0.72+0.20
+0.26
+
+1
+0
+1
+
+logMet
+
+2
+
+3
+
+logMet = 0.63+0.64
+0.44
+
+0.3
+0.6
+
+logCtoO
+
+0.0
+
+0.3
+
+logCtoO = 0.30+0.17
+0.37
+
+0.9
+
+5
+
+xRp
+1.0
+1.0
+0
+5
+
+1.1 0
+0 .9
+
+xRp = 1.03+0.00
+0.00
+
+30
+32
+
+logKcld
+
+28
+
+26
+
+logKcld = 33.20+1.18
+1.14
+
+0
+3
+6
+
+logRayAmp
+
+3
+
+34
+
+logRayAmp = 1.46+0.28
+0.29
+
+5
+10
+15
+
+RaySlope
+
+0
+
+9
+
+RaySlope = 3.32+0.42
+0.54
+
+0.6
+0.4
+
+logP1
+
+logP3
+
+a1
+
+a2
+
+logMet
+
+logCtoO
+
+logKcld
+
+patchy
+
+1.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+5
+
+RaySlope
+
+0
+
+10
+
+3
+
+15
+
+3
+
+logRayAmp
+
+Figure A6. The chemical equilibrium posterior distribution from the CHIMERA framework.
+
+MNRAS 000, 1–12 (2022)
+
+0
+
+6
+
+9
+
+26
+
+28
+
+30
+
+5
+
+0
+34
+32
+
+1.1
+
+0
+xRp
+
+1.0
+
+5
+
+1.0
+
+0.3
+
+0.9
+
+0.3
+0.0
+
+0.6
+
+2
+
+3
+0.9
+
+1
+
+1
+
+0
+
+1.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+1.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+0.8
+
+0.8
+0.0
+
+2
+1.6
+
+2
+logP2
+
+0
+
+4
+
+2
+
+2
+
+0
+
+4
+
+00
+
+00
+
+18
+
+0
+
+00
+T0
+
+15
+
+12
+
+90
+
+60
+
+0
+
+0.2
+
+patchy
+
+0.8
+
+1.0
+
+patchy = 0.93+0.05
+0.09
+
+

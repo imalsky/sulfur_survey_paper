@@ -1,0 +1,4131 @@
+Draft version December 18, 2018
+Typeset using LATEX twocolumn style in AASTeX61
+
+THE TRANSIT LIGHT SOURCE EFFECT II: THE IMPACT OF STELLAR HETEROGENEITY ON
+TRANSMISSION SPECTRA OF PLANETS ORBITING BROADLY SUN-LIKE STARS
+
+arXiv:1812.06184v1 [astro-ph.EP] 14 Dec 2018
+
+Benjamin V. Rackham,1, 2, 3 Dániel Apai,1, 4, 5, 2 and Mark S. Giampapa6, 7
+
+1 Department of Astronomy/Steward Observatory, The University of Arizona, 933 N. Cherry Avenue, Tucson, AZ 85721, USA
+2 Earths in Other Solar Systems Team, NASA Nexus for Exoplanet System Science.
+3 National Science Foundation Graduate Research Fellow.
+4 Department of Planetary Sciences, The University of Arizona, 1629 E. University Blvd, Tucson, AZ 85721, USA
+5 Max Planck Institute for Astronomy, Königstuhl 17, 69117 Heidelberg, Germany
+6 National Solar Observatory, 950 N. Cherry Avenue, Tucson, AZ 85719, USA
+7 Lunar and Planetary Laboratory, University of Arizona, Tucson, AZ 85711, USA
+
+(Received 2018 September 7; Revised 2018 December 12; Accepted 2018 December 14)
+
+Submitted to The Astronomical Journal
+ABSTRACT
+Transmission spectra probe exoplanetary atmospheres, but they can also be strongly affected by heterogeneities in
+host star photospheres through the transit light source effect. Here we build upon our recent study of the effects
+of unocculted spots and faculae on M-dwarf transmission spectra, extending the analysis to FGK dwarfs. Using a
+suite of rotating model photospheres, we explore spot and facula covering fractions for varying activity levels and the
+associated stellar contamination spectra. Relative to M dwarfs, we find that the typical variabilities of FGK dwarfs
+imply lower spot covering fractions, though they generally increase with later spectral types, from ∼0.1% for F dwarfs
+to 2–4% for late-K dwarfs. While the stellar contamination spectra are considerably weaker than those for typical
+M dwarfs, we find that typically active G and K dwarfs produce visual slopes that are detectable in high-precision
+transmission spectra. We examine line offsets at Hα and the Na and K doublets and find that unocculted faculae in
+K dwarfs can appreciably alter transit depths around the Na D doublet. We find that band-averaged transit depth
+offsets at molecular bands for CH4 , CO, CO2 , H2 O, N2 O, O2 , and O3 are not detectable for typically active FGK
+dwarfs, though stellar TiO/VO features are potentially detectable for typically active late-K dwarfs. Generally, this
+analysis shows that inactive FGK dwarfs do not produce detectable stellar contamination features in transmission
+spectra, though active FGK host stars can produce such features and care is warranted in interpreting transmission
+spectra from these systems.
+Keywords: methods: numerical, planets and satellites: atmospheres, fundamental parameters, stars:
+activity, starspots, techniques: spectroscopic
+
+Corresponding author: Benjamin V. Rackham
+brackham@as.arizona.edu
+
+2
+
+Rackham, Apai, & Giampapa
+1. INTRODUCTION
+
+Transiting exoplanets provide an opportunity to study
+the atmospheres of distant worlds. During a transit,
+the host star illuminates the exoplanet’s atmosphere, enabling measurements of the properties of the optically
+thin upper atmosphere. Changes in transit depth as a
+function of wavelength, i.e. the transmission spectrum,
+encode information about absorption and scattering in
+the exoplanet’s atmosphere (Seager & Sasselov 2000;
+Brown 2001; Hubbard et al. 2001). This technique has
+led to discoveries of atomic and molecular absorption
+in exoplanetary atmospheres (e.g., Charbonneau et al.
+2002; Sing et al. 2012), provided constraints on their
+bulk metallicities (Fraine et al. 2014; Kreidberg et al.
+2014a, 2015; Wakeford et al. 2017, 2018; Nikolov et al.
+2018), and has recently begun to enable comparative
+studies of exoplanetary atmospheres (Sing et al. 2016;
+Barstow et al. 2017; Pinhas et al. 2018, 2019).
+At the same time, photospheric heterogeneities on the
+host star produce wavelength-dependent effects on the
+transmission spectrum through the transit light source
+(TLS) effect. Essentially, transit observations are differential measurements that necessarily compare transit depth changes to an out-of-transit baseline. However, the out-of-transit baseline is set by the integrated
+stellar disk, while the actual light source for the transmission measurement is provided by the emergent spectrum of the spatially resolved transit chord. As a result, any spectral difference between the integrated stellar disk and the transit chord will be imprinted on the
+differential measurement (Pont et al. 2008; Berta et al.
+2011; Sing et al. 2011; McCullough et al. 2014). Given
+this fundamental difference from a classical laboratory
+transmission measurement, in which the spectrum of
+the light source is well-characterized, exoplanet transmission spectroscopy studies should assume some level
+of TLS contamination (or “stellar” contamination) exists with every measurement and seek to place limits
+on it. For further context on stellar contamination of
+transmission spectra, we refer the reader to Apai et al.
+(2018).
+The most prominent photospheric heterogeneities are
+magnetic active regions. These include spots—cool,
+dark regions of suppressed convection (Parker 1955;
+Babcock 1961)—and faculae—the hot, bright walls of
+flux tubes (Spruit 1976) and granules (Keller et al. 2004;
+Lites et al. 2004) revealed via projection effects. These
+active regions, i.e. spots and faculae, are ubiquitous features of stars with convective outer layers (See reviews
+by Ruzmaikin 2001; Berdyugina 2005; Strassmeier 2009;
+Collier Cameron 2017). When present within the transit chord, active regions produce time-resolved bumps in
+
+transit light curves that affect transit depth determinations (e.g., Pont et al. 2008). More perniciously, when
+present outside the transit chord, active regions affect
+transit depths through the TLS effect.
+The ability of stars to imprint spectral features in
+transmission spectra has been recognized for more than
+a decade, mostly in the form of in-depth studies of individual exoplanet host stars (e.g., Pont et al. 2008, 2013;
+Bean et al. 2010; Berta et al. 2011; Sing et al. 2011;
+Jordán et al. 2013; Oshagh et al. 2014; Cauley et al.
+2017; Rackham et al. 2017). In a systematic study of
+stellar contamination in M dwarfs (Rackham et al. 2018,
+hereafter Paper I), we found that rotational variability amplitudes that are typically observed for M dwarfs
+correspond to a wide range of spot and facula covering fractions. Accordingly, a wide uncertainty exists for
+the scale of the stellar contamination spectra associated
+with these active regions. This finding has important
+implications for high-precision observations of low-mass
+planets around M dwarfs, for which active regions can
+imprint molecular features in transmission spectra on a
+scale that is comparable to or even an order of magnitude larger than that of atmospheric features of small,
+rocky exoplanets.
+In contrast to their M-dwarf counterparts, FGK
+dwarfs generally display lower relative amplitudes of
+rotational brightness variations. For example, McQuillan et al. (2014) derive rotation periods for over 34,000
+main-sequence Kepler stars with effective temperatures
+below 6500 K, roughly a quarter of the full Kepler sample. They find that periodic fractions decreases with
+increasing temperature, from 0.83 for stars in their
+coolest temperature bin (Teff < 4000 K) to 0.20 for
+stars in their hottest bin (Teff ∈ [6000, 6500] K), in
+broad agreement with results from Basri et al. (2013).
+They also find that variability amplitudes decrease with
+increasing temperature as well, with median amplitudes
+of 0.7% and 0.2% for these same bins (see their Table 1
+and Figure 3). These lower periodic fractions and variability amplitudes for hotter stars point to differences
+in the properties of magnetic active regions and suggest that FGK dwarfs generally pose fewer difficulties
+for transmission spectroscopy observations than cooler
+stars.
+Yet, despite their overall lower rotational variabilities,
+FGK stars still present their own challenges for transmission spectroscopy. Recently, Cauley et al. (2018)
+examined the effects of spots and faculae on chromospherically sensitive atomic lines in high-resolution visual transmission spectra of G and K dwarfs. They explored models for four effective temperatures from 4500
+K to 6000 K, corresponding to mid-K to early-G dwarfs,
+
+Transit Light Source Effect II
+and ranges of spot covering fractions from 0.3% to 10%
+and facular covering fractions from 5 to 50%. They
+found that large facular covering fractions can appreciably alter transit depths for Hα, Ca II K, and Na I
+D, which underscores the need to constrain active region covering fractions for active G and K dwarf hosts
+in order to properly interpret atomic line detections in
+high-resolution transmission spectra.
+Observational efforts also attest to the challenges
+posed by FGK stars to transmission spectroscopy studies. The hot Jupiter HD 189733b, for example, demonstrates a strong blue-ward slope in its visual transmission spectrum, which has been interpreted as Rayleigh
+scattering by condensate grains in the planetary atmosphere (Lecavelier Des Etangs et al. 2008; Pont et al.
+2008, 2013; Sing et al. 2011, 2016). The data used to
+arrive at this interpretation have been corrected for the
+effect of the 1–2% coverage of unocculted spots that one
+would infer from variability monitoring of the K1V host
+star (Pont et al. 2013). However, if the spot coverage is
+instead ∼ 4%, McCullough et al. (2014) showed that the
+observed transmission spectrum is also consistent with
+a clear planetary atmosphere and a larger contribution
+from unocculted spots. Furthermore, some uncertainty
+exists as to whether the in-transit Hα absorption signature has a stellar or planetary origin or some combination of both, though the lack of a clear relationship
+between the stellar activity level and the Hα absorption signal argues against a purely stellar origin (Cauley
+et al. 2017). Similarly, in a recent study of the visual
+transmission spectrum of the hot Jupiter WASP-19b,
+Espinoza et al. (2019) applied an atmospheric retrieval
+approach that considers both stellar and planetary spectral features and found that the TiO features observed in
+one of their six transits likely originate with unocculted
+spots on the active G9V host star, in contrast to previous planetary interpretations for the features (Sedaghati
+et al. 2017). These tensions in interpretations illustrate
+the need for a systematic study of the spectral features
+produced in transmission spectra by broadly Sun-like
+stars.
+In this work, we extend our analysis of the TLS effect to investigate stellar contamination in 0.05–5.5 µm
+transmission spectra of exoplanets with FGK host stars.
+We find that stellar contamination is generally less problematic for FGK dwarfs, though potentially observable
+signals are possible for more active host stars, later spectral types, and observations at shorter wavelengths. Section 2 details the rotational variability model for FGK
+dwarfs that we use to determine spot and facula covering fractions corresponding to typical activity levels. We
+present in Section 3 the contamination spectra for typ-
+
+3
+
+ically active FGK dwarfs. In Section 4, we discuss the
+scale of the stellar contamination and examine trends in
+spectral features, and we summarize the key findings of
+this analysis in Section 5.
+2. STELLAR VARIABILITY MODELING
+
+We modeled rotational variability amplitudes due to
+photospheric heterogeneities for F, G, and K dwarfs following the method detailed in Paper I. Following convention, we organized our analysis around spectral types,
+which is effectively the same as organizing it by effective
+temperature with irregular grid spacing. In the following section, we briefly summarize the methodology and
+detail differences in the current analysis with respect to
+Paper I.
+2.1. Adopted Stellar Parameters
+We generated model photospheres for spectral types
+F5V–K9V, including three photospheric components—
+immaculate photosphere, spots, and faculae—and parameterizing them by their temperatures. We adopted
+the effective temperature Teff for each spectral type from
+those tabulated by Pecaut & Mamajek (2013) and set
+the photosphere temperature Tphot to this value. We
+linearly interpolated within the grid of solar-metallicity
+stellar models of Siess et al. (2000) to determine masses
+and radii for early main sequence stars with these effective temperatures, with which we calculated surface
+gravities.
+Typical starspot temperature contrasts vary as a function of stellar effective temperature, with larger temperature contrasts observed for hotter stars (Berdyugina
+2005, and references therein). We fitted a linear relation
+to the photosphere and spot temperatures of dwarfs presented in Table 5 of Berdyugina (2005), excluding the
+outliers of the solar penumbra and EK Dra, and adopted
+the following relation for the spot temperature Tspot as
+function of Tphot :
+Tspot = 0.418 × Tphot + 1620 K,
+
+(1)
+
+in which both temperatures are given in Kelvin.
+Following Gondoin (2008), we adopted faculae temperatures of Tfac = Tphot + 100 K. For comparison, Kobel et al. (2011) find an average contrast of 3.7% in quiet
+Sun network magnetic elements with a broad range of
+about −15% to +10%. A 3.7% contrast on the Sun
+would correspond to roughly a 50 K increase over the
+photosphere, so we find the simple scaling relation that
+we adopt to be suitable. We note, however, that this
+simple relation neglects the complex dependence of facular contrast on magnetic field strength and limb distance
+(Norris et al. 2017), which we save for consideration in
+a future work.
+
+4
+
+Rackham, Apai, & Giampapa
+
+Table 1 lists the adopted surface gravities and photosphere, spot, and faculae temperatures for each spectral type. We note that the relation that we adopt for
+Tspot is determined using a stellar sample with effective temperatures between 3,300 K (M3) and 5,870 K
+(G1) (Berdyugina 2005, and references therein) and so
+may not hold for F dwarfs. However, in their study of
+rotation periods for main-sequence Kepler targets with
+Teff < 6500 K, McQuillan et al. (2014) detect rotational
+variability for 4318 dwarfs with Teff ∈ [5980, 6500] K
+(see their Table 1), corresponding to spectral types F5V
+to F9V. They find a periodic detection fraction of 0.20
+for stars with Teff ∈ [6000, 6500] K, similar to the fractions for stars with Teff ∈ [5000, 5500] K (0.27) and
+Teff ∈ [5500, 6000] K (0.16). We interpret this as evidence that the physical mechanism which drives rotational variability in G and K dwarfs, i.e., starspots and
+faculae, extends to stars as hot as F5 dwarfs. Therefore,
+we adopt the scaling relation in Equation 1 for our full
+sample of spectral types.
+For additional context, we briefly review in Section 2.1.1 the literature on F dwarf photospheric features.
+2.1.1. Note on F Dwarf Parameters
+Going from hotter to cooler stars, chromospheric and
+coronal emission first occurs on the main sequence in the
+F dwarf stars, for which models of stellar structure also
+predict the onset of outer convection zones. In particular, a sharp increase in the detection rate of stellar X-ray
+emission is seen at (B − V) ∼ 0.3, coinciding with lateA-to-early-F main sequence stars (Schmitt 2001). While
+magnetic activity is clearly present, little is known about
+the morphology of the emergent magnetic flux regions
+in the photospheres of F dwarfs. However, long-term
+monitoring programs in Ca II H and K and Strömgren
+photometry suggest a rather homogeneous spatial distribution of magnetic regions on F dwarfs.
+Noyes et al. (1984) included 34 F stars (see their Table 1) in their study of rotation, convection, and activity on the main sequence, based on early results from
+intensive monitoring of the H and K lines to detect rotational modulation. Of these, only 7 objects exhibited
+rotational modulation in their H and K lines while no
+periodic variability was seen in the remaining 27 stars,
+even though chromospheric activity in this sample was
+enhanced by an average factor of 1.5 compared to the
+Sun. In their summary of the cycle properties of the
+stars in the Mt. Wilson Survey, Baliunas et al. (1995)
+included 40 F stars in their sample (see their Table 2).
+Of these, definitive cycle periods were measured in only
+10 objects, which were all ∼ F5 or later. Broad band
+
+Table 1. Adopted stellar parameters
+Sp. Type
+
+Tphot (K)
+
+Tspot (K)
+
+Tfac (K)
+
+log g (cgs)
+
+F5V
+
+6510
+
+4340
+
+6610
+
+4.32
+
+F6V
+
+6340
+
+4270
+
+6440
+
+4.35
+
+F7V
+
+6240
+
+4230
+
+6340
+
+4.36
+
+F8V
+
+6150
+
+4190
+
+6250
+
+4.38
+
+F9V
+
+6040
+
+4140
+
+6140
+
+4.40
+
+G0V
+
+5920
+
+4090
+
+6020
+
+4.42
+
+G1V
+
+5880
+
+4080
+
+5980
+
+4.43
+
+G2V
+
+5770
+
+4030
+
+5870
+
+4.46
+
+G3V
+
+5720
+
+4010
+
+5820
+
+4.47
+
+G4V
+
+5680
+
+3990
+
+5780
+
+4.47
+
+G5V
+
+5660
+
+3980
+
+5760
+
+4.48
+
+G6V
+
+5590
+
+3960
+
+5690
+
+4.49
+
+G7V
+
+5530
+
+3930
+
+5630
+
+4.50
+
+G8V
+
+5490
+
+3910
+
+5590
+
+4.51
+
+G9V
+
+5340
+
+3850
+
+5440
+
+4.54
+
+K0V
+
+5280
+
+3830
+
+5380
+
+4.55
+
+K1V
+
+5170
+
+3780
+
+5270
+
+4.56
+
+K2V
+
+5040
+
+3730
+
+5140
+
+4.58
+
+K3V
+
+4840
+
+3640
+
+4940
+
+4.61
+
+K4V
+
+4620
+
+3550
+
+4720
+
+4.64
+
+K5V
+
+4450
+
+3480
+
+4550
+
+4.67
+
+K6V
+
+4200
+
+3370
+
+4300
+
+4.73
+
+K7V
+
+4050
+
+3310
+
+4150
+
+4.78
+
+K8V
+
+3970
+
+3280
+
+4070
+
+4.81
+
+K9V
+
+3880
+
+3240
+
+3980
+
+4.85
+
+photometric observations are consistent with the results
+from the H and K monitoring in the context of apparent
+departures from axisymmetric distributions of magnetic
+regions. In particular, Radick et al. (1982) found that
+photometric variability was not present in stars earlier
+than ∼ F7 at a detection limit of 0.5%. Thus, F stars are
+characterized by a distinct lack of departures from axial
+symmetry of their surface distributions of magnetic flux.
+The direct measurement of magnetic field properties
+on these stars has proven challenging because of their
+
+Transit Light Source Effect II
+relatively more rapid rotation1 and the apparent absence
+of large-scale fields that typically give rise to spectrophotometric modulations. As discussed by Giampapa &
+Rosner (1984), the relatively higher angular velocities
+of F dwarfs results in the generation of flux ropes at the
+base of the thin convection zone that are characterized
+by small spatial scales (Schmitt & Rosner 1983). Following magnetic flux rope dynamo generation, only minimal expansion of the emergent flux ropes is expected to
+occur. Thus, even though magnetic activity may be enhanced, large-scale inhomogeneities do not necessarily
+occur. The transition between this behavior in the limit
+of thin convection zones to solar-like, ”thick” convection
+zones must occur at about F7V, since it is near this spectral type that photometric variability begins to appear,
+at least as documented in ground-based observations.
+Finally, we note that high activity in the form of Xray or Ca II emission can be present in F dwarfs even
+if only low-amplitude photometric variability is present.
+For example, Pizzolato et al. (2003, Table 4) show that
+saturated X-ray emission with log LX ∼ 30.1–30.3 occurs for F stars later than F5. Schröder et al. (2009,
+0
+Figure 13) find enhanced log RHK values relative to the
+Sun in F dwarfs though with a declining envelope of values toward early F dwarfs, where convection zones are
+thinning out. Therefore, on one hand, low photometric
+variability among F dwarfs does not necessarily mean
+low magnetic activity. On the other hand, however, it
+is clear that activity is decreasing toward spectral types
+earlier than about F5–F7.
+2.2. Stellar Spectral Components
+For each spectral type, we generated spectra for
+the immaculate photosphere, spots, and faculae using the PHOENIX stellar spectral model grid (Husser
+et al. 2013). We utilized models with solar metallicity ([Fe/H] = 0.0) and no α-element enrichment
+([α/Fe] = 0.0). The PHOENIX grid provides highresolution spectra covering 0.05–5.5 µm for effective
+temperatures in steps of 100 K for Teff ∈ [2300, 7000] K
+and 200 K for Teff ∈ [7000, 12000] K. Surface gravities
+are provided in steps of 0.5 for log g ∈ [0.0, 6.0]. We
+linearly interpolated within the model grid in terms of
+temperature and surface gravity to produce component
+spectra with the parameters detailed in Table 1.
+2.3. Rotational Variability Model
+
+1 This rapid rotation of F dwarfs can introduce equator-to-pole
+temperature gradients (Deupree 2011), which represent a distinct
+source of stellar contamination that we do not consider in detail
+here.
+
+5
+
+We employed the rotational modeling approach detailed in Paper I to investigate the range of photospheric heterogeneities consistent with observed variabilities. The approach involves iteratively adding active regions to a model photosphere and recording the
+peak-to-trough variability amplitude A that results from
+rotating the model after each addition, as illustrated in
+Figure 1. Active regions are added at random coordinates until the model photosphere has the desired maximum spot coverage. The entire process is repeated 100
+times to build up statistics on the dependence of the
+variability amplitude on the spot covering fraction.
+We refer the reader to Paper I for a detailed description of the variability model and provide here the
+specifics for this work. However, one important assumption of this model bears repeating. As in Paper I, we
+assume that the stellar rotation axis is aligned with the
+plane of the sky. This assumption is good for most transiting exoplanet systems, since the presence of transits
+indicates a nearly edge-on planetary orbit, and obliquities between the stellar rotation axis and planetary orbital plane are generally . 20◦ (Winn et al. 2017). The
+principal exceptions to this rule are hot stars with hot
+Jupiters, which tend to have high obliquities (Schlaufman 2010; Winn et al. 2010a; Albrecht et al. 2012;
+Mazeh et al. 2015). The threshold stellar temperature
+above which these systems have a broader obliquity distribution is 6090+150
+−110 K (Dawson 2014), which roughly
+coincides with the “Kraft break” separating cool stars
+with convective envelopes from hot stars with radiative
+envelopes (Kraft 1967) and the boundary between F and
+G spectral types for our adopted parameters (Table 1).
+This suggests that determining spot and facula covering fractions from variability amplitudes for individual
+F-dwarf systems with hot Jupiters may require a more
+detailed treatment of the obliquity than the simple assumption that we make here. Nonetheless, as we find the
+TLS spectral signals produced by F dwarfs to be relatively minor compared to those for later spectral types
+(see Section 4), we make this assumption for all models
+in this study and note that more detailed models may
+be required to investigate active region coverages in individual F-dwarf systems of interest or other notably
+oblique systems, such as the HAT-P-11 system (Winn
+et al. 2010b; Hirano et al. 2011; Yee et al. 2018).
+As in Paper I, we used a model photosphere with a
+resolution of 180 × 360 pixels. We simulated the immaculate photosphere, spots, and faculae by setting the pixel
+values to the flux of the component spectra integrated
+
+6
+
+Rackham, Apai, & Giampapa
+
+Model Hemisphere
+
+90
+
+1.004
+
+0
+
+0.5
+
+30
+60
+
+Norm. Flux
+
+30
+
+Norm. Brightness
+
+Latitude ( )
+
+60
+
+90
+
+Phase Curve
+
+1.006
+
+1.0
+
+1.002
+
+A
+
+1.000
+0.998
+0.996
+
+90
+
+60
+
+30
+
+0
+
+30
+
+Longitude ( )
+
+60
+
+90
+
+0.0
+
+0.994
+
+0
+
+90
+
+180
+
+270
+
+Rotation Phase ( )
+
+360
+
+Figure 1. An example of a model stellar photosphere and phase curve. The left panel shows one hemisphere of an example
+model photosphere with spots and facular regions after applying a double cosine weighting kernel. The right panel displays
+the phase curve produced by summing the hemispheric flux over one complete rotation of the model. The vertical dashed line
+illustrates the variability amplitude A, defined as the difference between the maximum and minimum normalized flux, which is
+∼ 1% in this case.
+
+over the Kepler instrument response function2 . This allows us to directly compare the rotational variabilities
+from our models to those reported by McQuillan et al.
+(2014). We fixed the spot size to Rspot = 2◦ so that
+each spot covered 400 ppm of a projected hemisphere
+(13 resolution elements), akin to large spot groups on
+the Sun (Mandal et al. 2017). While a detailed history of facular observations exists for the Sun (e.g.,
+Makarov & Makarova 1996; Shapiro et al. 2014), little
+is known about the prevalence, distribution, and temperature contrasts for faculae on other stars3 . Given
+this considerable uncertainty, we considered cases both
+with and without faculae. We refer to these hereafter
+as the spots+faculae and spots cases, respectively.
+For the spots+faculae models, we added faculae at the
+10:1 facula-to-spot area ratio observed for the active Sun
+(Shapiro et al. 2014), half of which were associated with
+spots and half of which were located independently, following the approach detailed in Paper I.
+Spots on the Sun are found at active latitudes that
+vary predictably over the course of a solar cycle (Maunder 1904), giving rise to the well-known butterfly diagram (Maunder 1922). While individual sunspots can
+2 http://keplergo.arc.nasa.gov/Instrumentation.shtml
+3
+
+Observations of transiting exoplanets, though, offer a promising probe of stellar photospheres that can shed light on this problem (e.g., Dravins et al. 2017a,b, 2018; Rackham et al. 2017; Espinoza et al. 2019).
+
+appear at latitudes as high as ± 40–50◦ , sunspot locations generally start around 28◦ from the equator at the
+beginning of a solar cycle and drift towards the equator
+over the course of a cycle (Hathaway 2011). Spots on the
+K4 dwarf HAT-P-11 have a mean latitude of ≈ 16◦ ± 1◦
+and are generally found within 30◦ of the equator (Morris et al. 2017), which illustrates that the active latitudes
+observed on the Sun apply to at least some mid-K dwarfs
+as well. Faculae, on the other hand, are not confined to
+equatorial regions on the Sun; they can be found associated in spots or alone in polar regions (Makarov &
+Makarova 1996). Following these results, we restricted
+the locations of spots but not faculae to latitudes within
+30◦ of the equator.
+For each spectral type, we generated 100 model photospheres and added spots (and faculae) to each at randomly selected coordinates until we reached a full-disk
+spot covering fraction of 33%. This is the maximum
+spot coverage possible for our models, given the restriction on the spot latitudes. From the set of 100 models,
+we calculated the mean and standard deviation of the
+variability amplitude as a function of spot covering fraction.
+Finally, we note that adopting a solar-like spot distribution in our models may cause us to underestimate the
+spot coverages and thus TLS signals from stars with
+notably different spot distributions. Polar spots, for
+example, are commonly observed in Doppler images of
+rapidly rotating stars (see Strassmeier 2009, and refer-
+
+Transit Light Source Effect II
+ences therein). If present on an exoplanet host star, such
+a spot configuration would contribute little to the rotational variability while producing a relatively large TLS
+signal. While our intent here is to investigate typical active region coverages and TLS signals for Sun-like stars,
+studies of exoplanet host stars with suspected nonsolar active region distributions could benefit from other
+approaches such as stellar spectral decomposition (e.g.,
+Neff et al. 1995; Gully-Santiago et al. 2017) and simultaneous retrievals of stellar and planetary properties in
+transmission spectra (e.g., Pinhas et al. 2018; Espinoza
+et al. 2019). We discuss some of these techniques in
+Section 4.9.
+2.4. Variability as a Function of Spot Covering
+Fraction
+We find that the variability amplitudes for each spectral type behave as a predictable function of the spot
+covering fraction. Variability amplitudes grow with increasing spot coverages until they reach a maximum
+near 16.5%—at which point half of the photosphere
+within the allowed latitudes is covered in spots—and
+then decline as the spot coverages continue to increase
+to the maximum spot covering fraction and the equatorial band completely fills with spots. The behavior is
+roughly symmetric about spot coverages of 16.5% and
+similar for both spots and spots+faculae models.
+As a result, variability amplitudes near the maximum
+amplitude correspond to a range of spot covering fractions, while smaller variability amplitudes correspond to
+two distinct spot covering fractions. Therefore, the relatively low variability amplitudes considered in this work
+(see Section 2.5) have both low- and high-spot-coverage
+solutions. In this study, we are primarily interested in
+studying the extent of photospheric heterogeneities and
+the associated stellar contamination spectra for typical
+FGK stars. While spot coverages of 33% and higher
+have been identified for young and/or active stars such
+as LkCa 4 (Gully-Santiago et al. 2017), we consider the
+turnover in variability amplitudes above 16.5% spot coverage and the relatively low variabilities associated with
+nearly 33% spot coverage to be artifacts of our model
+prescriptions. Accordingly, we restrict our analysis to
+spot covering fractions below 16.5%. We note that a
+more realistic model would allow for a wider latitudinal
+spot distribution for very active stars (i.e., those with
+spot covering fractions 10% and higher).
+Figure 2 shows the variability amplitudes as a function of spot covering fraction for all spectral types that
+we consider. The relationship between variability amplitudes and spot covering fractions appears similar for
+spots and spots+faculae models. In both cases the
+
+7
+
+variability amplitudes grow with a square-root-like dependence on the spot covering fraction. However, the
+variability amplitudes grow more slowly for low spot
+covering fractions in the spots+faculae models than
+in the spots models, indicating that the presence of
+faculae tends to suppress the rotational variability.
+These results contrast with those on M dwarfs, which
+show that the addition of faculae leads to large initial increases in variability amplitudes and larger amplitudes
+overall for the maximum spot covering fractions (Paper I). This difference owes to our model assumptions:
+We adopt a fixed temperature difference between the
+facula and immaculate photosphere components, which
+causes the facular contrast to decrease with increasing
+photosphere temperatures. The contrast is largest for
+M dwarfs and smallest for F dwarfs. Therefore, the
+inclusion of faculae in the models leads to large initial increases in variability for the coolest stars. Additionally, for spot covering fractions above ∼ 10%, the
+spots+faculae models are completely covered by either
+spots or faculae, given the 10:1 facula-to-spot area ratio
+that we adopt. For M dwarfs, the contrast between spots
+and faculae is notably larger than that between spots
+and immaculate photosphere, which causes the overall larger variability amplitudes for the spots+faculae
+models. While for FGK stars, the spots/photosphere
+and spots/faculae contrasts are more comparable, resulting in the similar amplitudes for the spots and
+spots+faculae models.
+The apparent square-root-like dependence of the variability amplitude on the spot covering fraction can be
+understood as a consequence of the random longitudinal distribution of the spots. For the case in which
+only spots contribute to the photospheric heterogeneity, the maximum brightness during a rotation will be
+at the longitude with the fewest spots, and the minimum brightness will be at the longitude with the most
+spots. As the spots are distributed randomly in longitude, the expectation value for this difference for given
+√
+number of spots n will be on the order of n, and the
+expectation value for the rotational variability ampli√
+tude will be on the order of αΩ n, where α is the spot
+contrast (1 − Fspot /Fphot )4 and Ω is the solid angle of
+the spot. The dependence
+p of A on fspot should therefore scale roughly as fspot , since n ∼ fspot . For a
+given value of fspot , the relation should be steeper for
+larger spot contrasts and sizes. Of course, the presence of faculae complicates this picture, as they can occur in association with spots or in isolated regions, and
+4 In the Kepler bandpass, the values of α for the models we use
+vary (nonmonotonically) from 0.86 for F0V to 0.73 for K9V.
+
+8
+
+Rackham, Apai, & Giampapa
+
+Spots
+
+2.5
+
+Variability Amplitudes
+
+Spots+Faculae
+
+F dwarfs
+
+2.0
+
+F dwarfs
+F5V
+
+1.0
+G0V
+
+0.5
+0.0
+2.5
+
+G dwarfs
+
+2.0
+
+G dwarfs
+
+G5V
+
+1.5
+1.0
+
+K0V
+
+0.5
+0.0
+2.5
+
+K dwarfs
+
+2.0
+
+K dwarfs
+
+Spectral Type
+
+Peak-to-trough Kepler Variability Amplitude (%)
+
+1.5
+
+K5V
+
+1.5
+1.0
+
+K9V
+
+0.5
+0.0
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+14
+
+Spot Covering Fraction (%)
+
+16 0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+14
+
+Spot Covering Fraction (%)
+
+16
+
+Figure 2. Variability amplitudes as a function of spot covering fraction for spots (left) and spots+faculae (right) models. The
+top, middle, and bottom rows illustrate the results of models for F, G, and K main sequence spectral types, respectively. Solid
+curves give the mean variability as a function of spot covering fraction, color-coded by spectral type. For the earliest spectral
+type in each panel, the shaded region indicates the range encompassing 68% of the model outcomes, which is comparable to
+the dispersion in model outcomes for all other spectral types. The dash-dotted line shows the expected scaling of spot covering
+fraction and variability for this spectral type, given its Kepler-band photosphere and spot fluxes and assuming a linear relation.
+For all models, the linear relation is clearly not the appropriate scaling between the spot covering fraction and photometric
+variability, although it is a less poor approximation than in the case of M dwarfs (Paper I). Additionally, the horizontal lines
+show the median (solid line) and the 16th and 84th percentiles (dashed lines) of variability amplitudes for Kepler dwarf stars
+for this spectral type (McQuillan et al. 2014). In each case, the variability grows asymptotically as a function of fspot until
+reaching a maximum near 16.5%, at which point half of the equatorial band is populated with spots and the photosphere is
+maximally heterogeneous. The dispersion in model outcomes leads to a range of spot covering fractions that correspond to a
+given amplitude.
+
+their brightness contribution thus weakens the relationship between spot coverage and longitudinal brightness.
+The exact analytical dependence of A on fspot (and ffac )
+will depend on these parameters as well as inclination
+and limb-darkening effects (as pointed out by Jackson &
+Jeffries 2012); a full derivation of it is outside the scope
+of this analysis but could yield interesting insights in a
+future study. For the present, we refer the reader to
+Jackson & Jeffries (2013) for a more detailed discussion
+
+of the relation between variability amplitude and spot
+filling factor, typical size, and contrast.
+Given the apparent square-root-like dependence of the
+variability amplitudes on the spot covering fraction, we
+fit via least squares a scaling relation of the form
+0.5
+A = C × fspot
+
+(2)
+
+to the variability amplitudes of the spots and spots+faculae
+models for each spectral type, following Paper I. In this
+
+Transit Light Source Effect II
+Table 2. Scaling relation coefficients for variability models
+Sp. Type
+
+C
+
+9
+
+agreement with results from the Sun, for which the signal from spots dominates the rotational brightness variations as viewed in the ecliptic plane (Shapiro et al.
+2016)5 .
+
+spots
+
+spots+faculae
+
+2.5. Amplitude of Typical Activity Level
+
+F5V
+
+0.050 ± 0.018
+
+0.051 ± 0.020
+
+F6V
+
+0.049 ± 0.020
+
+0.050 ± 0.020
+
+F7V
+
+0.049 ± 0.019
+
+0.051 ± 0.019
+
+F8V
+
+0.050 ± 0.019
+
+0.049 ± 0.020
+
+F9V
+
+0.050 ± 0.020
+
+0.047 ± 0.018
+
+G0V
+
+0.050 ± 0.019
+
+0.047 ± 0.018
+
+G1V
+
+0.049 ± 0.019
+
+0.050 ± 0.019
+
+G2V
+
+0.050 ± 0.019
+
+0.050 ± 0.019
+
+G3V
+
+0.053 ± 0.022
+
+0.050 ± 0.019
+
+G4V
+
+0.047 ± 0.018
+
+0.047 ± 0.018
+
+G5V
+
+0.049 ± 0.019
+
+0.048 ± 0.018
+
+G6V
+
+0.048 ± 0.018
+
+0.048 ± 0.018
+
+G7V
+
+0.050 ± 0.018
+
+0.049 ± 0.019
+
+G8V
+
+0.051 ± 0.020
+
+0.047 ± 0.018
+
+G9V
+
+0.048 ± 0.018
+
+0.051 ± 0.019
+
+K0V
+
+0.049 ± 0.018
+
+0.048 ± 0.019
+
+K1V
+
+0.049 ± 0.018
+
+0.050 ± 0.018
+
+K2V
+
+0.051 ± 0.019
+
+0.047 ± 0.019
+
+K3V
+
+0.048 ± 0.020
+
+0.047 ± 0.018
+
+K4V
+
+0.048 ± 0.019
+
+0.046 ± 0.018
+
+K5V
+
+0.045 ± 0.017
+
+0.045 ± 0.016
+
+K6V
+
+0.047 ± 0.018
+
+0.045 ± 0.018
+
+K7V
+
+0.042 ± 0.017
+
+0.043 ± 0.017
+
+K8V
+
+0.041 ± 0.015
+
+0.046 ± 0.017
+
+K9V
+
+0.041 ± 0.016
+
+0.046 ± 0.017
+
+In order to investigate typical levels of stellar contamination on transmission spectra, we must adopt a
+reference variability amplitude to use when estimating
+typical active region covering fractions. For the sun,
+disk passage of spots can decrease total solar irradiance
+by as much as ∼ 0.3%, while faculae can increase it by
+0.1% (Willson et al. 1986). Turning to a wider sample,
+McQuillan et al. (2014) investigated periodic photometric variability amplitudes for the full Kepler sample of
+main-sequence stars, building upon early analyses that
+focused on early subsets of the Kepler data (Basri et al.
+2010, 2011), specific spectral types (McQuillan et al.
+2013), or exoplanet candidate host stars (Walkowicz &
+Basri 2013). For the full sample including spectral types
+F5V to M4V, they find a median amplitude, defined as
+the range between the 5th and 95th percentile of normalized flux, of ∼ 5600 ppm or 0.56%, though the typical
+amplitude varies with Teff . In Table 3, we summarize
+the data in their Table 1 for spectral types F5V–K9V
+separately, defining the spectral types by the outlined
+Teff ranges. We provide the median and 1σ (16th to
+84th percentile) range of amplitudes for each spectral
+type bin. These values are also illustrated in Figure 3.
+Later spectral types show higher variability amplitudes
+on average. Median variability amplitudes are highest
+and 1σ ranges widest for late G and early K dwarfs.
+We define a “typically active” star as one showing a
+rotational variability amplitude in the Kepler bandpass
+equal to the median for its spectral type. Accordingly,
+we adopt the median amplitudes from Table 3 as the
+reference amplitudes Aref that we use to determine the
+spot and facula covering fractions corresponding to the
+typical activity level for each spectral type.
+
+expression, C is a scaling coefficient that depends on the
+properties of the active regions and determines the amplitude of the relation. Table 2 provides the fitted values
+of C with uncertainties that reflect the 68% dispersion
+in variability amplitudes illustrated by the shaded regions in Figure 2. These can be used to estimate spot
+covering fractions from observed variabilities of FGK
+main sequence stars.
+The values of C show that the variability amplitudes
+are similar between the spots and spots+faculae models, which illustrates that faculae do not strongly affect
+the rotational variability amplitudes. This finding is in
+
+2.6. Spot and Facula Covering Fractions for Reference
+Amplitude
+Table 4 details and Figure 4 illustrates the active region covering fractions corresponding to the reference
+amplitude for each spectral type. For each set of models, the mean covering fraction consistent with Aref is
+given. The uncertainties reflect the range of covering
+5 By contrast, Shapiro et al. (2016) also find that faculae dominate the long-term brightness variability on cycle time scales in
+the Sun and Sun-like stars for wavelengths shorter than 1.2 µm,
+regardless of viewing inclination.
+
+10
+
+Rackham, Apai, & Giampapa
+
+Table 3. Median and 1σ Range of Variability Amplitudes
+from McQuillan et al. (2014) by Spectral Type Bins
+Teff (K)
+
+Nbin
+
+Range
+
+2.0
+1.8
+
+Variability Amplitude
+Median (%)
+
+1σ (%)
+
+F5V
+
+[6425, 6575)
+
+373
+
+0.12
+
+[0.07, 0.31]
+
+F6V
+
+[6290, 6425)
+
+855
+
+0.13
+
+[0.07, 0.36]
+
+F7V
+
+[6195, 6290)
+
+832
+
+0.16
+
+[0.07, 0.44]
+
+F8V
+
+[6095, 6195)
+
+847
+
+0.21
+
+[0.09, 0.61]
+
+F9V
+
+[5980, 6095)
+
+1411
+
+0.25
+
+[0.08, 0.76]
+
+G0V
+
+[5900, 5980)
+
+1099
+
+0.32
+
+[0.10, 0.97]
+
+G1V
+
+[5825, 5900)
+
+1106
+
+0.37
+
+[0.14, 1.06]
+
+G2V
+
+[5745, 5825)
+
+1409
+
+0.41
+
+[0.14, 1.18]
+
+G3V
+
+[5700, 5745)
+
+754
+
+0.41
+
+[0.17, 1.17]
+
+G4V
+
+[5670, 5700)
+
+633
+
+0.46
+
+[0.18, 1.19]
+
+G5V
+
+[5625, 5670)
+
+839
+
+0.51
+
+[0.19, 1.34]
+
+G6V
+
+[5560, 5625)
+
+1379
+
+0.50
+
+[0.21, 1.42]
+
+G7V
+
+[5510, 5560)
+
+1121
+
+0.56
+
+[0.23, 1.48]
+
+G8V
+
+[5415, 5510)
+
+1926
+
+0.61
+
+[0.26, 1.56]
+
+G9V
+
+[5310, 5415)
+
+2267
+
+0.67
+
+[0.31, 1.66]
+
+K0V
+
+[5225, 5310)
+
+1703
+
+0.75
+
+[0.32, 1.75]
+
+K1V
+
+[5105, 5225)
+
+2162
+
+0.73
+
+[0.34, 1.68]
+
+K2V
+
+[4940, 5105)
+
+2737
+
+0.76
+
+[0.36, 1.71]
+
+K3V
+
+[4730, 4940)
+
+2560
+
+0.73
+
+[0.36, 1.60]
+
+K4V
+
+[4535, 4730)
+
+1550
+
+0.69
+
+[0.37, 1.49]
+
+K5V
+
+[4325, 4535)
+
+1415
+
+0.72
+
+[0.37, 1.46]
+
+K6V
+
+[4125, 4325)
+
+1793
+
+0.67
+
+[0.35, 1.28]
+
+K7V
+
+[4010, 4125)
+
+799
+
+0.68
+
+[0.37, 1.23]
+
+K8V
+
+[3925, 4010)
+
+449
+
+0.63
+
+[0.36, 1.16]
+
+K9V
+
+[3865, 3925)
+
+272
+
+0.62
+
+[0.36, 1.22]
+
+Kepler Variability Amplitude (%)
+
+Sp. Type
+
+Median and 1 Range of Variability Amplitudes
+
+1.6
+1.4
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V
+
+K9V
+
+Figure 3. Medians (points) and 68% ranges (error bars)
+of Kepler variability amplitudes by spectral type. Data are
+summarized from McQuillan et al. (2014) and color-coded
+by spectral type, following Figure 2. See also Table 3.
+
+model assumptions, facula covering fractions are roughly
+10 times larger than their spotted counterparts. In effect, faculae dampen the rotational variability produced
+by spots at low activity levels, allowing larger covering
+fractions to be consistent with the same reference variability level. This effect is visible in Figure 2, in which
+the relations between spot coverage and variability for
+the spots+faculae models are shifted to the right with
+respect to those of the spots models.
+3. STELLAR CONTAMINATION ANALYSIS
+
+fractions that are consistent with Aref for 68% of the
+models. In Figure 2, this range is illustrated as the intersection of Aref and the shaded 1σ envelopes for the
+variability amplitudes from the models. Since A and its
+1σ envelope grow with a square-root-like dependence on
+fspot , this intersection produces uncertainties that are
+asymmetric and larger on the higher end.
+Considering the spots models, we find the reference
+variability levels are consistent with mean spot covering fractions of 0.1% to 2.1% with 1σ ranges that are
+comparable to the means. Generally, spot covering fractions are larger and their 1σ ranges are wider for later
+spectral types. For the spots+faculae models, spot
+covering fractions are systematically higher than those
+from the spots models, though the values are consistent within their uncertainties. As expected, given our
+
+With the active region covering fractions identified by
+the variability modeling, we can explore the typical levels of stellar contamination that we should expect for
+transmission spectra of exoplanets with FGK host stars.
+3.1. Model for Stellar Contamination Spectra
+We calculate the stellar contamination signal in the
+exoplanet transmission spectrum following the approach
+detailed in Paper I. In short, we take the covering fractions identified in Section 2 and, assuming the exoplanet
+does not transit any active regions, calculate their effect
+on the observed transmission spectrum using the same
+stellar spectral components detailed above.
+For the spots case, the stellar contamination spectrum is given by
+λ,s =
+
+1
+S
+
+λ,spot
+1 − fspot (1 − Sλ,phot
+)
+
+,
+
+(3)
+
+11
+
+Transit Light Source Effect II
+
+Covering Fractions for Reference Activity Levels
+Spot Covering Fraction (%)
+
+7
+
+Spots
+Sp. Type
+
+6
+5
+
+F5V
+F6V
+
+4
+
+F7V
+
+3
+
+F8V
+
+2
+
+F9V
+
+1
+
+G1V
+
+0
+7
+Spot Covering Fraction (%)
+
+Table 4. Covering fractions for reference activity level as determined by variability models
+
+G0V
+
+G2V
+
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V
+
+K9V
+
+G3V
+G4V
+G5V
+
+Spots+Faculae
+
+G6V
+G7V
+
+6
+
+G8V
+
+5
+
+G9V
+
+4
+
+K0V
+
+3
+
+K2V
+
+K1V
+
+K3V
+
+2
+
+K4V
+
+1
+
+K5V
+K6V
+
+0
+
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V
+
+K9V
+
+K7V
+K8V
+
+Facula Covering Fraction (%)
+
+K9V
+
+40
+
+spots+faculae
+
+fspot (%)
+
+fspot (%)
+
+ffac (%)
+
+0.1+0.1
+−0.1
+0.1+0.1
+−0.1
+0.1+0.1
+−0.1
+0.1+0.2
+−0.1
+0.2+0.3
+−0.1
+0.3+0.5
+−0.1
+0.4+0.7
+−0.2
+0.5+0.9
+−0.2
+0.4+0.8
+−0.2
+0.6+1.2
+−0.3
+0.7+1.0
+−0.4
+0.8+1.0
+−0.4
+1.0+1.6
+−0.5
+1.0+1.7
+−0.4
+1.3+2.4
+−0.6
+1.8+2.6
+−0.9
+1.7+3.3
+−0.9
+1.7+2.9
+−0.8
+1.8+3.4
+−0.9
+1.4+2.6
+−0.7
+1.7+3.5
+−0.8
+1.4+2.7
+−0.7
+2.1+3.4
+−1.2
+1.6+3.6
+−0.8
+1.5+2.8
+−0.8
+
+0.1+0.2
+−0.1
+0.1+0.2
+−0.1
+0.2+0.2
+−0.1
+0.3+0.5
+−0.1
+0.5+0.6
+−0.2
+0.9+0.7
+−0.4
+1.0+1.1
+−0.5
+1.1+1.1
+−0.5
+1.2+1.1
+−0.5
+1.5+1.5
+−0.6
+1.8+2.0
+−0.7
+1.7+1.5
+−0.7
+2.1+2.3
+−0.8
+2.4+1.9
+−0.9
+2.5+2.4
+−0.8
+3.0+2.9
+−1.1
+3.0+2.5
+−1.0
+3.5+3.6
+−1.2
+3.2+2.9
+−1.1
+3.3+2.9
+−1.2
+3.8+3.1
+−1.6
+3.5+2.3
+−1.5
+3.6+3.3
+−1.2
+3.1+2.6
+−1.4
+2.9+2.8
+−0.9
+
+1+2
+−1
+1+2
+−1
+2+2
+−1
+3+4
+−1
+5+6
+−2
+8+6
+−3
+10+9
+−4
+10+8
+−4
+11+9
+−4
+14+10
+−5
+16+12
+−5
+15+10
+−6
+18+13
+−6
+20+10
+−6
+21+12
+−5
+24+13
+−7
+24+12
+−7
+26+14
+−7
+25+13
+−7
+26+13
+−7
+28+12
+−9
+27+10
+−9
+27+13
+−7
+25+12
+−9
+23+13
+−6
+
+Spots+Faculae
+
+30
+
+in which Sλ,spot and Sλ,phot are the spot and immaculate
+photosphere spectra, respectively (see also McCullough
+et al. 2014; Rackham et al. 2017; Zellem et al. 2017).
+For the spots+faculae case, the stellar contamination
+spectrum is given by
+
+20
+10
+0
+
+spots
+
+λ,s+f =
+
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V
+
+K9V
+
+Figure 4. Active region covering fractions corresponding to
+reference activity levels by spectral type. Spot covering fractions for the spots models are shown in the top panel. For
+the spots+faculae models, spot (faculae) covering fractions
+are shown in the middle (bottom) panel. The data are colorcoded by spectral type, following Figure 2. See also Table 4.
+
+1
+Sλ,spot
+Sλ,fac
+1 − fspot (1 − Sλ,phot
+) − ffac (1 − Sλ,phot
+)
+
+, (4)
+
+in which Sλ,fac is the facula spectra and the remaining
+terms have the same meaning as above.
+In general, for the case in which the planet occults
+a nominal emergent spectrum Sλ,0 and n other spectral components with covering fractions f1 , f2 , . . . , fn
+are present elsewhere on the projected stellar disk, the
+
+12
+
+Rackham, Apai, & Giampapa
+
+stellar contamination spectrum is given by
+λ,n =
+
+1
+1−
+
+Sλ,i
+i=1 fi (1 − Sλ,0 )
+
+Pn
+
+.
+
+(5)
+
+This expression is algebraically exact for a transit of
+disk of uniform intensity. Since stellar disks actually display intensity profiles, it is an approximation to the true
+physical effect. In greater detail, the emergent spectrum
+of the transit chord is most important near mid-transit,
+and its characteristics will therefore depend on the impact parameter of the transit. Likewise, the contrast of
+the nth spectral component with the nominal spectral
+component Sλ,n /Sλ,0 will depend on the wavelengthdependent intensity profile of the stellar disk, which can
+produce limb darkening or brightening or be relatively
+negligible at some wavelengths (e.g., Claret 2000), and
+the location of the nth component. We are interested
+here in examining the scale of the TLS effect for FGK
+stars generally, and so we ignore these higher-order effects, though in-depth studies involving precise observations of individual systems could benefit from considering them.
+In all cases, λ represents a multiplicative change to
+the true transit depth (i.e., the square of the wavelengthdependent planet-to-star radius ratio Dλ = (Rλ,p /Rs )2 )
+owing to the heterogeneity of the stellar photosphere.
+This combines with the planetary signal to produce the
+observed transit depth:
+Dλ,obs = λ Dλ .
+
+(6)
+
+As noted above, this calculation assumes that the
+light source illuminating the exoplanet atmosphere is described well by a single spectral component, Sλ,phot . Of
+course, spots or faculae may be present within the transit chord as well in some cases. This formalism still applies to these cases as long as the heterogeneities within
+the transit chord produce crossing events with amplitudes that are larger than the observation uncertainty,
+which allows them to be identified and taken into account (e.g., Pont et al. 2008; Carter et al. 2011; Narita
+et al. 2013). In fact, crossing events are useful for understanding the stellar contamination of the transmission
+spectrum because they enable constraints on the sizes
+and contrasts of active regions (Sanchis-Ojeda & Winn
+2011; Huitson et al. 2013; Mancini et al. 2013; Pont et al.
+2013; Tregloan-Reed et al. 2013; Scandariato et al. 2017;
+Espinoza et al. 2019; Bixel et al., submitted). Still, active regions may be present within the transit chord with
+contrasts or sizes that do not allow them to be readily
+detected (Mallonn et al. 2018). More complicated models considering the distributions of heterogeneities both
+inside and outside the transit chord may be warranted
+
+by observations of more active host stars (e.g., Zhang
+et al. 2018), though that additional complication is beyond the scope of this work.
+3.2. Stellar Contamination Spectra
+Figure 5 illustrates the stellar contamination spectra
+that correspond to the reference variability levels for
+each spectral type. For the spots models, we find that
+unocculted spots consistent with Aref increase transit
+depths at all wavelengths studied. The contamination
+spectra steadily increase with decreasing wavelengths for
+wavelengths shorter than ∼ 1.7µm, producing apparent blueward slopes. Late K-dwarf contamination spectra contain markedly more structure than their earlier
+spectral type counterparts. In general, the scale of the
+contamination spectra increases for later spectral types.
+The 1σ prediction intervals on the contamination spectra, dictated by the 68% range of fspot and illustrated by
+the shaded regions in Figure 5, are asymmetric, comparable to the absolute transit depth change (i.e., |λ − 1|)
+on the upper end and roughly half that value on the
+lower end.
+The contamination spectra for the spots+faculae
+models are generally similar to those of the spots models but show strong differences at wavelengths shorter
+than ∼ 1.5µm. As with the spots model, the primary
+effect of the stellar contamination is to increase transit
+depths over most of the wavelengths studied. However,
+owing to the presence of unocculted faculae, these spectra do not display the slopes seen at visual wavelengths
+with the spots models. Instead, they are relatively flat
+from the near-infrared (NIR) to wavelengths as short as
+∼ 0.5µm and then decrease sharply. Later spectral types
+begin to show these decreases at longer wavelengths. For
+late K dwarfs, strong decreases in transit depth are possible across visual wavelengths; the effect of unocculted
+faculae can even overwhelm that of unocculted spots to
+produce decreases in transit depth over the full wavelength range studied.
+Thus, considering exoplanet host stars with typical activity levels, we find that G dwarfs produce stellar contamination signals that are a factor a few larger than
+those of F dwarfs, while typically active K dwarfs produce signals that are more than an order of magnitude
+larger. Unocculted faculae can partially cancel out the
+effect of unocculted spots at visual wavelengths and can
+lead to large decreases in transit depths at ultraviolet
+(UV) wavelengths. We compare the scale of these stellar contamination signals to those of observational precisions and planetary atmospheric features in Section 4.1.
+Finally, we note that for all spectral types and stellar contamination models, the most significant effects
+
+13
+
+Transit Light Source Effect II
+
+1.002
+
+O2
+H2 O
+
+Stellar Contamination Spectra
+
+Spots+Faculae
+
+F dwarfs
+CH4
+
+CO2
+N2 O
+
+1.001
+
+1.002
+1.001
+
+O3
+
+CO
+
+F5V
+
+1.000
+CH4
+
+Stellar Contamination Factor
+
+0.999
+1.000
+1.015
+
+O2
+H2 O
+
+G dwarfs
+CH4
+
+CO2
+N2 O
+
+O3
+
+CO
+
+1.005
+1.000
+
+1.020
+
+O2
+H2 O
+
+K dwarfs
+CH4
+
+CO2
+N2 O
+
+1.015
+1.010
+1.005
+1.000
+0.995
+0.990
+0.985
+1.040
+
+O3
+
+G0V
+CO
+
+G dwarfs
+
+O2
+H2 O
+
+CH4
+
+CO2
+N2 O
+
+G5V
+
+K0V
+O3
+
+CO
+
+K dwarfs
+
+O2
+H2 O
+
+K5V
+
+1.020
+O3
+
+CO
+
+1.000
+CH4
+
+0.980
+1.000
+
+CO2
+N2 O
+
+0.998
+
+1.010
+
+1.040
+
+F dwarfs
+
+O2
+H2 O
+
+Spectral Type
+
+Spots
+
+0.960
+0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 5.5
+Wavelength ( m)
+
+CO2
+N2 O
+
+K9V
+O3
+
+CO
+
+0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 5.5
+Wavelength ( m)
+
+Figure 5. Stellar contamination spectra for spots (left) and spots+faculae (right) models. Contamination spectra for F, G,
+and K dwarfs are color-coded by spectral type and shown in the top, middle, and bottom panels, respectively. Solid lines indicate
+the contamination spectrum for the mean spot covering fraction consistent with the median variability amplitude for the spectral
+type (Table 3). The shaded regions illustrate the range of contamination spectra produced by spot covering fractions consistent
+with that same variability (see Table 4) for the earliest spectral type in each panel. Wavelength bands for key molecular features
+in exoplanetary atmospheres are given. Note the different y-axis scales.
+
+are present at the shortest wavelengths. This suggests
+that UV transit observations can therefore be used to
+place constraints on unocculted heterogeneities that affect transmission spectra more subtlety at longer wavelengths. However, the stellar models used for this analysis lack chromospheres, which contribute significantly
+to emergent spectra at UV wavelengths, so a considerable level of uncertainty exists for the UV contamination spectra presented here. Additionally, this picture
+is complicated by temporal variability of transit depths
+due to changing stellar activity levels (e.g., Llama &
+Shkolnik 2015). We discuss the impact of chromospheres
+further in Section 4.8.
+3.2.1. Visual Stellar Contamination Spectra
+
+Visual contamination features are of particular interest in the present study, given the availability of visual
+transmission spectra from both ground- and space-based
+facilities and the increased ability of stellar active regions to contaminate visual measurements. Figure 6
+provides a closer look at the features in the stellar contamination spectra at visual wavelengths. For the spots
+models, the contamination spectra for F and G dwarfs
+show blueward slopes and few other spectral features.
+Slight features are evident at wavelengths of atomic absorption for exoplanet atmospheres, namely Na I, Hα,
+and K I, which we explore further in Section 4. K dwarfs,
+on the other hand, present more varied contamination
+spectra, with notable increases in transit depth around
+
+14
+
+Rackham, Apai, & Giampapa
+
+Visual Stellar Contamination Spectra
+
+Spots
+H H
+
+Na H
+
+Spots+Faculae
+
+K F dwarfs
+
+1.002
+
+1.002
+
+H
+F5V
+
+1.000
+0.998
+0.996
+
+Stellar Contamination Factor
+
+1.000
+1.015
+
+H H
+
+Na H
+
+K G dwarfs
+
+Na H
+
+K F dwarfs
+
+H
+
+G0V
+
+G5V
+
+1.000
+
+1.010
+
+0.990
+
+1.005
+1.000
+1.025
+
+1.010
+
+H
+
+K0V
+H
+
+0.980
+H H
+
+Na H
+
+1.020
+
+K K dwarfs
+
+1.015
+1.010
+1.005
+
+1.020
+1.000
+0.980
+0.960
+0.940
+
+1.000
+0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+Wavelength ( m)
+
+Na H
+
+Spectral Type
+
+1.001
+
+K G dwarfs
+
+H
+
+K5V
+
+K9V
+H
+
+Na H
+
+K K dwarfs
+
+0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+Wavelength ( m)
+
+Figure 6. Visual stellar contamination spectra for spots (left) and spots+faculae (right) models. The figure elements are
+the same as those for Figure 5. Prediction intervals on the spectra are suppressed for clarity. Key atomic absorption lines are
+indicated. Note the varying y-axis scales.
+
+TiO molecular absorption features across visual wavelengths. These features are strongest for later K dwarfs.
+Turning to the spots+faculae models, we see in Figure 6 that the blueward slopes of the spots models
+are muted by the presence of faculae, leading to contamination spectra that are generally flat for most visible wavelengths and decrease notably for wavelengths
+/ 0.5 µm. Still, λ remains systematically > 1 for F and
+G stars at NIR wavelengths. Late K dwarfs are again
+the exception, as their contamination spectra tend to decrease across all visible wavelengths and possess notably
+stronger spectral features than those of earlier spectral
+types.
+4. DISCUSSION
+
+4.1. Scale of the Stellar Contamination
+We first examine how the scale of the stellar contamination compares to that of observational precisions.
+
+We consider UV, visual, and NIR wavelengths separately due to the distinct behaviors exhibited by the
+contamination spectra and the different observational
+approaches used to study these wavelength regimes. Accordingly, we define the UV stellar contamination factor
+UV
+¯ , the visual stellar contamination factor vis
+¯ , and the
+NIR contamination factor NIR
+¯ as the means of the contamination spectra for wavelength ranges 0.05–0.4 µm,
+0.4–0.9 µm, and 0.95–5.5 µm, respectively. These values
+are provided in Table 5 for all FGK contamination spectra that we calculate, along with 1σ prediction intervals
+calculated by taking the means of their 1σ estimates (the
+shaded regions in Figure 5).
+For the spots models, the effects of stellar contamination are more pronounced at shorter wavelengths and for
+later spectral types. For F dwarfs, we find the mean values of UV
+¯ , vis
+¯ , and NIR
+¯ are 1.0010, 1.0009, and 1.0004,
+respectively, all of which point to relatively minor in-
+
+15
+
+Transit Light Source Effect II
+Table 5. Mean values of stellar contamination spectra at UV, visual, and NIR wavelengths.
+Sp. Type
+
+F5V
+F6V
+F7V
+F8V
+F9V
+G0V
+G1V
+G2V
+G3V
+G4V
+G5V
+G6V
+G7V
+G8V
+G9V
+K0V
+K1V
+K2V
+K3V
+K4V
+K5V
+K6V
+K7V
+K8V
+K9V
+
+spots
+
+spots+faculae
+
+UV
+¯
+
+vis
+¯
+
+NIR
+¯
+
+UV
+¯
+
+vis
+¯
+
+NIR
+¯
+
+1.0005+0.0006
+−0.0002
+1.0005+0.0005
+−0.0001
+1.0007+0.0009
+−0.0002
+1.0014+0.0020
+−0.0006
+1.0020+0.0028
+−0.0008
+1.0029+0.0048
+−0.0013
+1.0039+0.0073
+−0.0019
+1.0049+0.0089
+−0.0025
+1.0044+0.0078
+−0.0019
+1.0063+0.0124
+−0.0029
+1.0069+0.0102
+−0.0037
+1.0075+0.0107
+−0.0037
+1.0096+0.0164
+−0.0047
+1.0096+0.0178
+−0.0040
+1.0134+0.0251
+−0.0063
+1.0177+0.0274
+−0.0088
+1.0172+0.0349
+−0.0093
+1.0168+0.0299
+−0.0079
+1.0180+0.0360
+−0.0086
+1.0139+0.0260
+−0.0067
+1.0167+0.0354
+−0.0075
+1.0136+0.0264
+−0.0063
+1.0201+0.0349
+−0.0113
+1.0153+0.0358
+−0.0074
+1.0145+0.0276
+−0.0073
+
+1.0004+0.0005
+−0.0002
+1.0004+0.0004
+−0.0001
+1.0006+0.0008
+−0.0002
+1.0012+0.0017
+−0.0005
+1.0017+0.0024
+−0.0007
+1.0024+0.0041
+−0.0011
+1.0033+0.0061
+−0.0016
+1.0041+0.0075
+−0.0021
+1.0037+0.0066
+−0.0016
+1.0053+0.0105
+−0.0025
+1.0058+0.0086
+−0.0031
+1.0063+0.0090
+−0.0031
+1.0081+0.0138
+−0.0040
+1.0081+0.0149
+−0.0034
+1.0113+0.0209
+−0.0052
+1.0148+0.0228
+−0.0074
+1.0143+0.0289
+−0.0078
+1.0140+0.0247
+−0.0065
+1.0149+0.0297
+−0.0072
+1.0115+0.0214
+−0.0055
+1.0137+0.0288
+−0.0062
+1.0110+0.0212
+−0.0051
+1.0159+0.0274
+−0.0089
+1.0120+0.0279
+−0.0058
+1.0113+0.0213
+−0.0057
+
+1.0002+0.0003
+−0.0001
+1.0002+0.0002
+−0.0001
+1.0003+0.0004
+−0.0001
+1.0006+0.0008
+−0.0002
+1.0008+0.0012
+−0.0003
+1.0012+0.0020
+−0.0005
+1.0016+0.0030
+−0.0008
+1.0020+0.0036
+−0.0010
+1.0018+0.0032
+−0.0008
+1.0026+0.0051
+−0.0012
+1.0028+0.0042
+−0.0015
+1.0031+0.0043
+−0.0015
+1.0039+0.0066
+−0.0019
+1.0039+0.0072
+−0.0017
+1.0055+0.0101
+−0.0026
+1.0072+0.0109
+−0.0036
+1.0070+0.0139
+−0.0038
+1.0068+0.0119
+−0.0032
+1.0074+0.0144
+−0.0035
+1.0057+0.0105
+−0.0028
+1.0069+0.0142
+−0.0031
+1.0055+0.0105
+−0.0025
+1.0078+0.0132
+−0.0044
+1.0058+0.0132
+−0.0028
+1.0053+0.0099
+−0.0027
+
+0.9960−0.0054
++0.0017
+0.9947−0.0077
++0.0022
+0.9930−0.0082
++0.0031
+0.9868−0.0151
++0.0056
+0.9797−0.0215
++0.0088
+0.9640−0.0228
++0.0143
+0.9575−0.0312
++0.0166
+0.9332−0.0366
++0.0233
+0.9301−0.0370
++0.0240
+0.9202−0.0398
++0.0234
+0.9111−0.0447
++0.0249
+0.9099−0.0386
++0.0277
+0.8877−0.0474
++0.0274
+0.8664−0.0378
++0.0311
+0.8044−0.0314
++0.0181
+0.8001−0.0316
++0.0247
+0.8080−0.0353
++0.0277
+0.8596−0.0415
++0.0305
+0.7950−0.0498
++0.0377
+0.7955−0.0497
++0.0401
+0.8646−0.0337
++0.0351
+0.9473−0.0099
++0.0150
+0.9407−0.0122
++0.0116
+0.9406−0.0165
++0.0195
+0.9312−0.0250
++0.0147
+
+1.0002+0.0004
+−0.0001
+1.0002+0.0004
+−0.0001
+1.0003+0.0004
+−0.0001
+1.0006+0.0010
+−0.0003
+1.0007+0.0013
+−0.0003
+1.0004+0.0011
+−0.0003
+1.0006+0.0023
+−0.0005
+1.0022+0.0035
+−0.0011
+1.0016+0.0032
+−0.0009
+1.0018+0.0045
+−0.0011
+1.0022+0.0070
+−0.0013
+1.0014+0.0040
+−0.0010
+1.0019+0.0081
+−0.0014
+1.0021+0.0064
+−0.0017
+1.0018+0.0086
+−0.0015
+1.0022+0.0119
+−0.0022
+1.0004+0.0086
+−0.0016
+1.0010+0.0150
+−0.0024
+0.9961+0.0083
+−0.0007
+0.9916+0.0066
++0.0005
+0.9882+0.0068
++0.0013
+0.9850+0.0018
++0.0031
+0.9826+0.0034
++0.0024
+0.9813−0.0010
++0.0054
+0.9795−0.0033
++0.0039
+
+1.0003+0.0004
+−0.0001
+
+creases in transit depths. For G dwarfs, the corresponding means are 1.0069, 1.0058, and 1.0028, respectively,
+and for K dwarfs they are 1.0164, 1.0133, and 1.0066.
+In the NIR, the scale of the contamination spectra
+for the spots+faculae models is comparable to that of
+the spots models. The mean value of NIR
+¯ is 1.0005,
+1.0032, and 1.0030 for F, G, and K dwarfs, respectively.
+By contrast, the corresponding means at visual wavelengths are smaller (1.0004, 1.0016, and 0.9908 for F,
+G, and K dwarfs, respectively) that those of the spots
+models and point to absolute transit depth changes that
+are notably smaller. This owes to the opposing signals
+of unocculted spots and faculae largely canceling out at
+visual wavelengths. At UV wavelengths, however, the
+effects of unocculted faculae dominate and we find that
+the mean value of UV
+¯ is 0.9900, 0.9084, and 0.8683 for
+F, G, and K dwarfs, respectively. In other words, unoc-
+
+1.0003+0.0005
+−0.0001
+1.0004+0.0005
+−0.0002
+1.0007+0.0010
+−0.0003
+1.0010+0.0014
+−0.0005
+1.0015+0.0015
+−0.0007
+1.0018+0.0025
+−0.0009
+1.0025+0.0028
+−0.0011
+1.0024+0.0028
+−0.0011
+1.0030+0.0038
+−0.0013
+1.0036+0.0054
+−0.0015
+1.0033+0.0036
+−0.0015
+1.0042+0.0064
+−0.0017
+1.0047+0.0051
+−0.0020
+1.0050+0.0068
+−0.0019
+1.0061+0.0087
+−0.0026
+1.0058+0.0070
+−0.0023
+1.0063+0.0107
+−0.0028
+1.0057+0.0081
+−0.0024
+1.0051+0.0080
+−0.0024
+1.0050+0.0083
+−0.0029
+1.0014+0.0044
+−0.0015
+0.9996+0.0057
+−0.0009
+0.9980+0.0029
+−0.0001
+0.9968+0.0022
++0.0003
+
+culted faculae decrease transit depths in the UV, and the
+decreases are approximately 10% of the transit depth for
+G and K dwarfs on average.
+Whether these effects are detectable will depend on
+both observational precisions and the planet-to-star radius ratio of the system in question, as the stellar contamination signal scales with the nominal transit depth.
+For comparison with observational precisions, we adopt
+30 ppm as our fiducial detection threshold. This is
+comparable to the typical transit depth uncertainty for
+current high-precision HST /WFC3 transmission spectra observations (Kreidberg et al. 2014b) and systematic
+noise floors adopted by Greene et al. (2016) for NIRISS
+SOSS (λ = 1–2.5 µm; 20 ppm) and NIRCam grism (λ
+= 2.5–5.0 µm; 30 ppm) observations with the James
+Webb Space Telescope (JWST ). For simplicity, we consider systems with a nominal transit depth of D = 1%,
+
+16
+
+Rackham, Apai, & Giampapa
+
+which corresponds to giant planets with radii ranging
+from R = 0.4 RJup in the case of a K9V host star to
+R = 1.4 RJup in the case of a F9V host.
+Under these assumptions, stellar contamination would
+produce a 30 ppm feature and rise to the level of detectability when |λ − 1| > 0.003. Therefore, considering
+the mean values tabulated in Table 5, we find that for
+spots models, the effects of unocculted spots for typically active FGK stars are detectable in the UV and
+visual for spectral types G1V and later and in the NIR
+for spectral types G6V and later. For spots+faculae
+models, we find that the effects of unocculted heterogeneities are detectable in the UV for all spectral types
+F5V and later, while they are only detectable for K3V
+and later in the visual and G4V and later (excepting
+K6V and K7V) in the NIR.
+To summarize, we find that unocculted heterogeneities
+in typically active G and K dwarfs can generally affect
+transmission spectra at levels relevant to current and
+near-future observational precisions. The effects are less
+pronounced for F dwarfs, though the impact of unocculted faculae may be apparent at UV wavelengths for
+these stars. While we focus on stars with typical activity
+levels here, we note that the stellar contamination signal obviously depends on the activity level of the star.
+Therefore, more active stars can produce larger stellar
+contamination signals than we detail here, and these
+may be detectable for earlier spectral types.
+How the scale of the stellar contamination compares
+to that of planetary transmission features will depend
+on the parameters of the exoplanet in question. For
+the giant planets producing the nominal D = 1% transit depths that we consider here, planetary transmission
+features are considerably larger than the 30 ppm threshold that we adopt (e.g., Sing et al. 2016). Nonetheless,
+this analysis shows that for these planets, the stellar
+contamination signal of typically active FGK hosts can
+imprint on the transit depth at a scale that is detectable.
+Therefore, we conclude that potential stellar contamination should be a consideration for all high-precision
+transmission spectroscopy studies of FGK-hosted exoplanets, particularly for observations with later host
+stars, more active hosts, and at shorter wavelengths.
+4.2. Visual Slopes
+The most prominent feature of the contamination
+spectra from the spots models are the slopes produced
+at visual wavelengths. They are of particular interest
+here because they can be potentially confused with scattering slopes originating in exoplanet atmospheres.
+To quantify the scale of the visual slopes in the contamination spectra, we first define the average value of
+
+λ in a wavelength bin ∆λ centered on some wavelength
+λ0 as
+Z λ0 +∆λ/2
+1
+avg (λ0 , ∆λ) =
+λ dλ.
+(7)
+∆λ λ0 −∆λ/2
+We then define the visual offset δvis as
+δvis = D[avg (λ1 , ∆λ) − avg (λ2 , ∆λ)],
+
+(8)
+
+in which D = 1%, λ1 = 0.4 µm, λ2 = 0.9 µm, and
+∆λ = 0.1 µm. Note that this formulation produces
+positive values for cases in which λ1 > λ2 , i.e. contamination spectra that increase towards shorter wavelengths. For each spectral type and model framework
+(spots and spots+faculae), we calculate δvis from the
+mean contamination spectrum. We also calculate δvis
+for the upper and lower 1σ estimates for the contamination spectrum (i.e., the shaded regions in Figure 5),
+which we use to determine the 1σ prediction interval on
+δvis .
+Figure 7 illustrates the visual offsets that we calculate for the spots and spots+faculae models. The
+spots models produce positive visual offsets that increase in magnitude for later spectral types. For spectral types G9V and later, δvis is greater than the 30 ppm
+detection threshold, meaning that unocculted spots on
+a typically active G9V–K9V host star can produce detectable increases in transit depths across the visual.
+However, these estimates are all consistent with the detection threshold at 1σ.
+The spots+faculae models, on the other hand, produce visual offsets that are negative and increase in magnitude more starkly for later spectral types. We find
+that the absolute value of δvis is greater than the detection threshold at 1σ confidence or higher for spectral types G0V and later. Faculae on K5V host stars
+have the largest effect, producing visual offsets of δvis =
+−350 ppm at 3.4σ confidence. These findings suggest
+that unocculted faculae can appreciably decrease visual
+transit depths in high-precision transmission spectra of
+exoplanets that orbit typically active G and K dwarfs.
+This last point is interesting to consider in the context of the flat visual transmission spectra that are
+commonly observed for hot Jupiters (e.g., Gibson et al.
+2013; Huitson et al. 2017; Parviainen et al. 2018).
+These are counter to model predictions for clear atmospheres, which should show transit depths that increase
+at shorter wavelengths as a signature of Rayleigh scattering (Seager & Sasselov 2000; Fortney et al. 2010).
+Our results suggest that faculae can decrease visual
+transit depths at the level of a few hundreds of ppm,
+which is comparable to the precisions of current spacebased (e.g., Sing et al. 2016) and ground-based observations (e.g., Espinoza et al. 2019; Nikolov et al. 2018).
+
+17
+
+Transit Light Source Effect II
+
+Visual Offsets in FGK Transmission Spectra
+Assuming 1% Transit Depth
+
+0.4-0.9 m Offset (ppm)
+
+100
+
+Spots
+
+Feature
+
+80
+60
+
+Wavelength(s)
+
+Na D doublet
+
+5894.570
+
+Hα
+
+6564.665
+
+K I doublet
+
+7667.009, 7701.084
+
+40
+20
+0
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V K9V
+
+0
+0.4-0.9 m Offset (ppm)
+
+Table 6. Vacuum wavelengths used
+in analysis of transit depth line offsets
+
+100
+200
+300
+400
+
+Spots+Faculae
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V K9V
+
+Figure 7. Visual offsets in transmission spectra for spots
+(top) and spots+faculae (bottom) models, assuming a nominal 1% transit depth. For both model types, later spectral
+types produce larger visual offsets but with opposing signs.
+The gray shaded region illustrates offsets that are below our
+adopted 30 ppm detection threshold. The data are colorcoded by spectral type, following Figure 2. Note the varying
+y-axis scales.
+
+Therefore, it is possible that unocculted faculae could
+be counteracting signals from scattering slopes, making them at least in part responsible for the observed
+flat spectra. This observation underscores the importance of atmospheric retrievals that consider both stellar
+and planetary signals in transmission spectra (Espinoza
+et al. 2019; Pinhas et al. 2018), which are discussed
+further in Section 4.9.
+
+On the other hand, the effect of unocculted faculae depends on the value of ffac for typically active G and K
+dwarfs, which we find could be between ≈ 8% for early
+G dwarfs and ≈ 28% for late K dwarfs (Table 4). While
+He I 10830 Å equivalent width observations suggest that
+active F and G dwarfs can have active region filling factors of up to ∼ 80–100% (Andretta et al. 2017), the Sun
+at solar maximum only reaches a maximum annual average value of ffac ≈ 3% (Shapiro et al. 2014), a factor
+of a few less than our estimates for early G dwarfs and
+roughly an order of magnitude less than our estimates
+for late K dwarfs. Our approach relies on extrapolating the observed 10:1 facula-to-spot area ratio at solar
+maximum (Shapiro et al. 2014) to higher activity levels.
+However, this ratio may not hold for high activity levels
+generally. Additionally, other stars may exhibit different facula-to-spot area ratios than the Sun does. In this
+light, it possible that we have overestimated ffac and
+therefore the effects of faculae on transmission spectra.
+To complicate matters further, the Sun displays a timedependence on the facula-to-spot area ratio throughout its activity cycle, with a facula-to-spot area ratio
+of 100:1 at solar minimum (Shapiro et al. 2016), primarily due to the absence of spots, and therefore we
+should expect other stars to do so as well. Future efforts to constrain facular coverages for interesting exoplanet host stars generally and in a time-resolved way
+near transit observations could be useful in this respect.
+4.3. Atomic Absorption Features
+The stellar contamination spectra for both spots and
+spots+faculae models show distinct features at narrow
+atomic lines in the visual. These include Hα, the Na D
+doublet, and the K I doublet, all of which also produce
+prominent features in transmission spectra of giant exoplanets. Broad absorption features from alkali metals
+point to cloud-free atmospheres and can be used to place
+constraints on their absolute abundances and in turn the
+atmospheric metallicity (Nikolov et al. 2018). Alternatively, increases in transit depth only around the narrow
+cores of these lines point to the presence of clouds and
+
+18
+
+Rackham, Apai, & Giampapa
+
+Transit Depth Line Offsets in FGK Transmission Spectra Assuming 1% Transit Depth
+40
+
+20
+0
+20
+
+40
+
+20
+0
+20
+
+Spots
+
+20
+0
+20
+
+40
+
+40
+
+40
+
+F5V G0V G5V K0V K5VK9V
+Spectral Type
+300
+
+F5V G0V G5V K0V K5VK9V
+Spectral Type
+300
+
+F5V G0V G5V K0V K5VK9V
+Spectral Type
+300
+
+200
+
+200
+
+200
+
+0
+100
+
+Spots+Faculae
+
+K Offset (ppm)
+
+100
+
+Na Offset (ppm)
+
+Spots+Faculae
+
+H Offset (ppm)
+
+Spots
+K Offset (ppm)
+
+Spots
+Na Offset (ppm)
+
+H Offset (ppm)
+
+40
+
+100
+0
+100
+
+Spots+Faculae
+
+100
+0
+100
+
+200
+
+200
+
+200
+
+300
+F5V G0V G5V K0V K5VK9V
+Spectral Type
+
+300
+F5V G0V G5V K0V K5VK9V
+Spectral Type
+
+300
+F5V G0V G5V K0V K5VK9V
+Spectral Type
+
+Figure 8. Transit depth offsets in transmission spectra at Hα (left), the Na D doublet (middle), and the K doublet (right)
+for spots (top) and spots+faculae (bottom) models, assuming a nominal 1% transit depth. While spots models for typically
+active FGK dwarfs do not produce detectable transit depth offsets at these line wavelengths, the results of the spots+faculae
+models suggest that detectable Na offsets are possible for K dwarfs and late G dwarfs. The gray shaded region illustrates offsets
+that are below our adopted 30 ppm detection threshold. The error bars indicate 1σ prediction intervals, which are generally
+smaller than the point size. The data are color-coded by spectral type, following Figure 2. Note the varying y-axis scales.
+
+hazes (e.g., Sing et al. 2016). Hα absorption features
+can be used to probe column densities and excitation
+temperatures in exoplanetary exospheres (Jensen et al.
+2012).
+To quantify the effects of these features on observations, we define the transit depth line offset δline as
+δline = D[avg (λline , ∆λ) − cont (λline , ∆λ)],
+
+(9)
+
+in which the continuum value cont is calculated as
+cont = [avg (λline −1.5∆λ, ∆λ)+avg (λline +1.5∆λ, ∆λ)]/2
+(10)
+and we set D = 1% and ∆λ = 20Å.
+Table 6 lists the wavelengths used for the line offset
+analysis. We obtained air wavelengths for these features
+
+from the NIST Handbook of Basic Atomic Spectroscopic
+Data6 and converted them to vacuum wavelengths following Birch & Downs (1994). The individual lines of
+the sodium doublet are separated by only 6Å, so we used
+their average as the line wavelength. As the individual
+lines of the potassium doublet are separated by more
+than 30Å, we calculated δline for each line separately
+and, finding them to be comparable, report the mean.
+Figure 8 illustrates the line offsets that we calculate
+from the stellar contamination spectra and their 1σ prediction intervals. None of the line offsets from the spots
+models register above our 30 ppm detection threshold.
+
+6 https://www.nist.gov/pml/handbook-basic-atomic-spectroscopic-data
+
+Transit Light Source Effect II
+For the spots+faculae models, we find that no K offsets are detectable and neither are Hα offsets, with the
+exception of an outlier at K2V. These lines are relatively narrow in the model stellar spectra, and thus the
+line offsets are relatively insignificant when integrated
+over bandpasses relevant to low-resolution transmission
+spectroscopy (i.e., ∆λ = 20Å). However, we find that
+Na offsets are detectable for spectral types G9V and
+later. Interestingly, Na offsets generally trend smoothly
+towards more negative values for spectral types F0V to
+K4V before sharply turning around and decreasing to
+near zero for late K dwarfs. Inspection of the stellar
+component spectra shows that the Na D doublet continuously broadens for spectral types from F0V to K9V.
+For the latest K dwarfs, the Na D doublet becomes
+broader than 20Å, which complicates the determination
+of the continuum level. Therefore, the turn-around in
+the Na offset seen for the latest K dwarfs is an artifact of
+our selection for ∆λ and not representative of a physical
+transition in the stellar atmospheres.
+The upshot of this analysis is that unocculted spots
+on typically active FGK dwarfs are not likely to produce
+detectable changes in transit depths around atomic features, though unocculted faculae can alter transit depths
+detectably around the Na D doublet. However, the
+caveats discussed in Section 4.2 regarding our prescriptions for modeling faculae apply here as well.
+4.4. Trends in Visual Features
+The analysis in the previous sections shows that, with
+a few exceptions, visual stellar contamination features
+are generally not detectable in transmission spectra of
+exoplanets hosted by typically active FGK dwarfs. However, more active host stars may still be problematic.
+To investigate this, we repeated the analysis presented
+in Section 3, defining an “active star” as one showing a
+rotational variability amplitude in the Kepler bandpass
+equal to the 84% percentile for its spectral type. Accordingly, we use as the reference amplitudes for this “active
+case” the 1σ upper limits on the variability amplitudes
+(i.e., the 84% percentiles) from Table 3. In this case, the
+active region covering fractions that correspond to the
+reference amplitude are a factor of a few higher than for
+the nominal case. Specifically, in the spots case, fspot is
+7 times larger on average, while in the spots+faculae
+case, fspot and ffac are 4 and 3 times larger, respectively.
+These larger covering fractions produce larger stellar
+contamination signals, making more features detectable
+above our adopted threshold. In general, the offsets
+trend with spectral type in the same manner as shown
+in Figures 7 and 8 but the scales of the offsets are exaggerated. For the spots models, positive visual offsets
+
+19
+
+are larger than 30 ppm for spectral types F9V and later
+and reach a peak of 254 ppm at spectral type K5V. Additionally, positive Na offsets are > 30 ppm for spectral
+types G4V–K2V. For the spots+faculae models, the
+negative visual offsets are > 30 ppm in magnitude for all
+spectra types and reach a peak value of −483 at spectral
+type K5V. Positive Hα offsets and negative Na offsets
+are detectable for late G to mid K dwarfs. K offsets are
+smaller than our adopted threshold for all spectral types
+but begin to increase for late K dwarfs.
+The magnitudes of these offsets, particularly with respect to the visual slope and the Na line offset, are such
+that they could be confused with features originating
+the the atmospheres of transiting exoplanets. However,
+these features trend with each other and with spectral
+type in systematic ways. These trends can be used to
+identify features with a stellar origin and disentangle
+them from planetary ones.
+Figure 9 illustrates these trends for the spots models
+in the active case. Generally, all offsets are near-zero
+for the earliest spectral type and increase for later spectral types. The largest offset overall is the visual (0.4–
+0.9 µm) offset, and the largest line offset is that of Na.
+Starting with F5V, these both increase for later spectral types, reaching maxima around late G dwarfs, after
+which the visual offsets remain roughly the same, while
+the Na offsets decrease. The signs and relative magnitude of these features could point to a stellar origin for
+features observed in transmission spectra, particularly
+for exoplanets hosted by late G or K dwarfs.
+Figure 10 illustrates the observed trends in offsets for
+the spots+faculae models. Compared to the spots
+models, the offsets have larger magnitudes and the
+trends have the opposite signs, due to the ability of unocculted faculae to dominate the visual slope and line
+offsets.
+In general, identifying these trends in observations remains a challenge, given the current state-of-the-art precision. Of the trends illustrated in Figures 9 and 10, only
+that between the Na line offset and the visual slope in
+Figure 10 produces changes in both features well above
+the adopted 30 ppm detection threshold (and, essentially, only for K dwarfs). This points to a potential
+limitation of the usefulness of these diagnostics. However, these trends will be more evident in stars that are
+more active than our “active case” (recalling that we
+define an “active star” as one with a rotational variability only 1σ above the median), and future observational
+precisions may very well push below the 30 ppm threshold. For these reasons, we point out these trends so that
+they may be of use in disentangling stellar and planetary
+features in transmission spectra in future studies.
+
+20
+
+H Offset (ppm)
+
+Rackham, Apai, & Giampapa
+
+Visual Features in FGK Transmission Spectra Due to Unocculted Spots
+Assuming 1% Transit Depth
+20
+F5V
+
+0
+
+G0V
+
+20
+Deeper
+transit
+
+G5V
+
+0
+Shallower
+transit
+
+K0V
+
+Spectral Type
+
+Na Offset (ppm)
+
+50
+
+50
+K Offset (ppm)
+
+20
+
+K5V
+
+0
+K9V
+20
+200
+0
+200
+0.4-0.9 m Offset (ppm)
+
+20
+
+0
+20
+H Offset (ppm)
+
+50
+
+0
+Na Offset (ppm)
+
+50
+
+Figure 9. Trends in transit depth changes in visual FGK contamination spectra features for spots models. The magnitudes
+of stellar contamination features for FGK dwarfs generally grow with later spectral types. They also trend in systematic ways
+in terms of their signs and relative strengths, which we suggest could be used to identify features with a stellar origin. Positive
+(negative) values indicate deeper (shallower) transits. Note the varying axis scales.
+
+4.5. Molecular Absorption Features
+In addition to enabling studies of atomic absorption features, transmission spectra are useful probes of
+molecular absorption bands in exoplanet atmospheres.
+The contamination spectra plotted in Figure 5 show
+broad features owing to changes in molecular opacities
+between the immaculate photosphere and stellar active
+regions. Figure 5 also illustrates wavelengths of interest
+for some potentially detectable molecules in exoplanet
+atmospheres, including CH4 , CO, CO2 , H2 O, N2 O, O2 ,
+and O3 . If the values of stellar contamination spectra
+within these bands differ systematically from those of
+adjacent wavelengths, the stellar signal could mimic or
+mask exoplanetary molecular features in transmission
+spectra.
+
+We investigate this possibility quantitatively following
+a similar approach to the analysis of atomic absorption
+features detailed in Section 4.3. We define the transit
+depth band offset as
+δband = D[avg (λband , ∆λband )−cont (λline , ∆λband , ∆λ)],
+(11)
+in which λband is the central wavelength of the molecular
+band, ∆λband is its width, and we set D = 1% as before.
+In this case, the continuum value cont is calculated as
+cont = [avg (λ0 , ∆λ) + avg (λ1 , ∆λ)]/2
+
+(12)
+
+in which λ0 = λband − ∆λband − 0.5∆λ, λ1 = λband +
+∆λband + 0.5∆λ, and we set ∆λ = 0.1 µm. Thus, δband
+represents the difference in the average value of a transmission spectrum within a molecular absorption band
+relative to the average of the flanking regions. We deter-
+
+21
+
+Transit Light Source Effect II
+
+H Offset (ppm)
+
+Visual Features in FGK Transmission Spectra Due to Unocculted Spots+Faculae
+Assuming 1% Transit Depth
+50
+F5V
+
+0
+50
+
+G0V
+
+Deeper
+transit
+
+200
+
+G5V
+
+0
+Shallower
+transit
+
+200
+
+K0V
+
+Spectral Type
+
+Na Offset (ppm)
+
+400
+
+K Offset (ppm)
+
+400
+10
+
+K5V
+
+0
+K9V
+
+10
+500
+0
+500
+0.4-0.9 m Offset (ppm)
+
+50
+0
+50
+H Offset (ppm)
+
+400
+
+200 0 200
+Na Offset (ppm)
+
+400
+
+Figure 10. Trends in transit depth changes in visual FGK contamination spectra features for spots+faculae models. As with
+the spots models, the magnitudes of the stellar contamination features grow for later spectral types, though the signs of the
+features differ, which indicates that the effects of unocculted faculae dominate at visual wavelengths. Positive (negative) values
+indicate deeper (shallower) transits. Note the varying axis scales.
+
+mine the value of δband for each of the bands7 illustrated
+in Figure 5 and calculate the molecular offset δmol for
+each molecule as the average of δband for the molecular
+bands weighted by the band widths.
+We find that none of the molecular offsets for CH4 ,
+CO, CO2 , H2 O, N2 O, O2 , or O3 are larger than our
+adopted 30 ppm detection threshold. The largest offsets
+are those for O2 , H2 O, and CH4 , which are illustrated
+in Figure 11. While all are still below the adopted detection threshold, the later spectral types produce relatively larger offsets. For the spots models, the O2 and
+H2 O offsets are positive, while the CH4 offsets are neg7 The longest-wavelength bands of H O and O are within
+2
+3
+0.1 µm of the long-wavelength end of the contamination spectra,
+so these two bands have truncated baselines for determining cont .
+
+ative. The offsets trend similarly in the spots+faculae
+models, except that the O2 and H2 O offsets start to become more negative for spectral types later than around
+K5V, while those for CH4 become more positive. In each
+case, O2 and H2 O offsets trend in the opposite direction
+as the CH4 offsets.
+Of course, these offsets are calculated for typically
+active FGK dwarfs and nominal transit depths of 1%,
+so more active host stars or deeper transit depths could
+render the molecular offsets larger than our adopted
+detection threshold. By the same token, improvements
+in observational techniques or instrumentation could
+enable finer precisions in transmission spectra than
+30 ppm. In any case, we point out here the trends
+in these molecular offsets so that they may be useful for
+identifying stellar contamination features in transmission spectra in future studies.
+
+22
+
+Rackham, Apai, & Giampapa
+
+Molecular Offsets in FGK Transmission Spectra Assuming 1% Transit Depth
+
+Offset (ppm)
+
+40
+
+Spots
+
+20
+0
+20
+
+O2
+
+40
+F5V
+
+Offset (ppm)
+
+40
+
+G0V
+
+H2 O
+G5V
+Spectral Type
+
+CH4
+K0V
+
+K5V
+
+K9V
+
+K5V
+
+K9V
+
+Spots+Faculae
+
+20
+0
+20
+
+O2
+
+40
+F5V
+
+G0V
+
+H2 O
+G5V
+Spectral Type
+
+CH4
+K0V
+
+Figure 11. Offsets in transmission spectra at wavelengths of interest for O2 , H2 O, and CH4 for spots (top) and spots+faculae
+(bottom) models, assuming a nominal 1% transit depth. While offsets generally grow in magnitude for later spectral types,
+none are above our adopted 30 ppm detection threshold. The gray shaded region illustrates offsets that are below our adopted
+30 ppm detection threshold.
+
+4.5.1. Water spectral features
+Water features in transmission spectra are of particular interest, given their ubiquity in existing hot Jupiter
+(e.g., Sing et al. 2016) and some hot super-Neptune
+(Fraine et al. 2014; Stevenson et al. 2016; Wakeford
+et al. 2017) observations to date. For typically active FGK dwarfs, considering the spots models, we
+find the largest offsets at H2 O absorption bands for
+spectral type K7V. In this case, unocculted spots inflate a 1% transit depth by δH2 O = 7+11
+−4 ppm. For
+spots+faculae models, by comparison, the largest offset, δH2 O = 9+8
+−3 ppm, is found for K4 dwarfs. Generalized for any transit depth, these values correspond
++0.0011
+to maximal values of H2 O = 1.0007−0.0004
+for spots
+models and H2 O = 1.0009+0.0008
+−0.0003 for spots+faculae
+models.
+
+In both cases, the net effect of unocculted heterogeneities is to increase transit depths, potentially mimicking a planetary water absorption feature. The scale of
+the effect, however, is far smaller than that of planetary
+features that have been probed in transmission spectra
+to date. For comparison, the commonly studied 1.4 µm
+water absorption band has an amplitude of a few hundreds of ppm for hot Jupiters (e.g., Sing et al. 2016)
+and the hot Neptunes in which it has been yet detected
+(Fraine et al. 2014; Wakeford et al. 2017). Furthermore, the observed stellar contamination signal scales
+with the nominal transit depth (following Equation 6),
+so for transits of planets smaller than hot Jupiters and
+Neptunes—in which the planetary atmospheric signals
+will be smaller than the existing detections—the stellar contamination signal will be correspondingly smaller
+as well. Thus, we conclude that stellar contamination
+
+23
+
+Transit Light Source Effect II
+
+Molecular Offsets for Earth-Sun Analog
+30
+
+Spots
+
+Offset (ppb)
+
+20
+10
+0
+10
+20
+
+O2 H2O CH4 CO2 N2O O3 CO
+
+30
+
+Molecule
+
+30
+
+Spots+Faculae
+
+20
+Offset (ppb)
+
+at wavelengths of interest for H2 O—or CH4 , CO, CO2 ,
+N2 O, O2 , or O3 , for that matter—is not problematic for
+transmission spectroscopy studies involving typically active FGK host stars. For a discussion of these species
+in transmission spectra of Earth-like planets, see Section 4.6. As always, stellar activity is an important
+caveat: special care should be taken in studies involving host stars with larger variability amplitudes than
+the medians tabulated in Table 3 or other indicators of
+stellar activity.
+Another important caveat comes from a potential limitation of our approach, which is that we fix spot and
+facula temperatures to set values. As we are investigating an already large parameter space, out of necessity we do not allow for a range of active region
+temperatures for a given spectral type. However, a
+range of active region temperatures are likely present
+on a given star. On the Sun (Teff = 5800 K), for
+example, sunspot umbrae generally have temperatures
+of 3900–4800 K and penumbrae 5400–5550 K (Solanki
+2003, and references therein). In this study we adopt
+Tspot = 4030 K for G2 dwarfs, roughly in line with these
+values. Nonetheless, sunspots as cool as Tspot ' 3200 K
+have been observed. These are notable because water
+forms in sunspots cooler than about 3900 K and represents the dominant opacity source in unusually cool
+sunspots (Wallace et al. 1995). Therefore, adopting a
+fixed spot temperature may lead us to underestimate
+δH2 O for spectral types G8V and earlier, for which we
+set Tspot > 3900 K. Still, the values of δH2 O that we
+determine for spectral types G9V–K9V are roughly two
+orders of magnitude below the amplitudes of planetary
+water absorption features that have been detected to
+date. This fact suggests that our top-level conclusions
+are likely not affected by fixing active region temperatures to set values, though we caution that more detailed
+investigations are warranted for specific observational
+cases in which the host star is relatively active or the
+expected scale of the planetary feature is smaller than
+in the existing detections.
+
+10
+0
+10
+20
+
+O2 H2O CH4 CO2 N2O O3 CO
+
+30
+
+Molecule
+
+Figure 12. Transit depth offsets within molecular absorption bands in transmission spectra of a typically active G2V
+dwarf, assuming a nominal 84 ppm transit depth. For both
+spots (top) and spots+faculae (bottom) models, the offsets at wavelengths of interest for important planetary atmospheric species are more than an order of magnitude smaller
+than ∆D⊕ . The molecules are ordered by the the wavelength
+of their respective shortest-wavelength bands (see Figure 5),
+which illustrates that the largest offsets are generally found
+for the molecules with bands at shorter wavelengths. The
+error bars indicate 1σ prediction intervals, which are generally smaller than the point size. Note that the offset values
+are given in parts-per-billion.
+
+4.6. Earth-Sun analog systems
+One interesting example that warrants further investigation here is that of Earth-Sun analog systems. These
+systems are targets of long-term efforts to characterize
+truly Earth-like exoplanets and search for biosignatures.
+Given the Earth-Sun radius ratio, the nominal transit
+depth of such a system is D⊕ = 84 ppm. Within the
+wavelength range of this study, Earth’s transmission
+spectrum displays prominent absorption bands from
+from H2 O, CO2 , O2 , and O3 (e.g., Ehrenreich et al.
+2006; Kaltenegger & Traub 2009; Pallé et al. 2009). An
+
+order of magnitude approximation for the scale of spectral features in transmission spectra ∆D (Miller-Ricci
+et al. 2009) for an Earth-Sun system gives
+∆D⊕ ∼
+
+2H⊕ R⊕
+= 2 × 10−7
+R2
+
+(13)
+
+or 200 parts-per-billion (ppb) for features covering a single scale height.
+For comparison, Figure 12 illustrates the molecular
+offsets for important planetary molecular absorbers in
+
+24
+
+Rackham, Apai, & Giampapa
+
+the 0.05–5.5 µm range in an Earth-Sun analog system.
+To calculate these offsets, we use the stellar contamination spectrum for the typically active G2 dwarf (presented in Figure 5) and assume D = 84 ppm. Of
+the molecular features highlighted in Figure 5, we find
+the largest overall offset, ∼ 20 ppb, for O2 with the
+spots+faculae model. The remaining offsets are generally < 10 ppb. In other words, the scale of the stellar
+contamination is roughly an order of magnitude smaller
+than a single-scale-height planetary transmission feature.
+We conclude, therefore, that stellar contamination
+in Earth-Sun analog systems will not preclude lowresolution observations of planetary molecular features.
+High-resolution (R ∼ 100,000) observations, in which
+planetary lines are Doppler-shifted away from stellar
+lines (e.g., Snellen et al. 2010; Brogi et al. 2012; Rodler
+et al. 2012), should suffer even less from this effect.
+Given the future potential for high-resolution observations, including searches for potential biosignatures
+(Snellen et al. 2013; Rodler & López-Morales 2014; BenAmi et al. 2018), a detailed examination of the effect
+of stellar contamination on high-resolution observations
+of Earth-Sun analog systems would be worthwhile, but
+it is outside of the scope of this work. In any case,
+the minute scales of both ∆D⊕ and δmol emphasize the
+importance of precisely understanding the photospheric
+properties of interesting exoplanet host stars, including
+active region contrasts and covering fractions at the time
+of transit observations.
+4.7. TiO/VO in Visual Contamination Spectra
+Titanium oxide (TiO) and vanadium oxide (VO) are
+two important molecular absorbers in planetary atmospheres, particularly in those of hot giant planets. They
+display significant opacity across the full visual wavelength range (Hill et al. 2013), which allows them to
+significantly affect pressure-temperature profiles of hot
+giant planets. Evidence for TiO/VO absorption features in the transmission spectra of the ultra-hot Jupiter
+WASP-121b (Evans et al. 2016), for example, pointed
+to the presence of a thermal inversion in the planetary
+atmosphere, which was later confirmed by an thermal
+emission spectrum obtained through secondary eclipse
+observations (Evans et al. 2017).
+At the same time, TiO/VO are also present in stellar
+atmospheres. They absorb more strongly at cooler stellar temperatures, and observations of TiO/VO molecular features have long been used to constrain spot temperatures and filling factors (Vogt 1979, 1981; Ramsey
+& Nations 1980). In this study, we find that unocculted
+spots can impart TiO/VO features in exoplanet trans-
+
+mission spectra. This is most clearly illustrated by the
+K-dwarf contamination spectra in the lower left panel
+of Figure 6, which closely resemble the absorption spectrum of TiO (Hill et al. 2013).
+A straightforward calculation of δmol for TiO and VO
+as defined in Section 4.5 is complicated by the tight
+packing of molecular bands across the visual wavelength
+range, where their absorption cross-sections are important. However, we can gain some quantitative insight
+into the impact of strong visual molecular absorbers
+in spots on transmission spectra by investigating deviations from simple slopes in the visual contamination
+spectra. To this end, we define the TiO/VO offset as
+δTiO/VO = max [D( − line )],
+
+(14)
+
+in which  is the stellar contamination spectrum in the
+0.4–0.9 µm range, line is a simple line fit to the points
+used in Section 4.2 to define the visual offset (Equation 8), and we set D = 1% as before. In other words,
+δTiO/VO provides an estimate of the amplitude of the
+deviations from a simple slope in a visual stellar contamination spectrum for a planet with a 1% transit
+depth. To simulate observational precisions, we calculate δTiO/VO with stellar contamination spectra than
+have been down-sampled from the resolution of the
+PHOENIX models to a spectral resolution of 100 Å.
+We calculate δTiO/VO for all spots models, in which
+visual molecular features are most apparent, including
+contamination spectra and their 1σ prediction intervals
+for our nominals case and the active case defined in Section 4.4. The results are illustrated in Figure 13. The
+offsets grow with later spectral types. For our nominal
+case of typically active FGK dwarfs, we find that only K7
+dwarfs produce offsets greater than our adopted 30 ppm
+detection threshold, though none of the estimates of
+δTiO/VO are greater than a few tens of ppm. For our
+active case, on the other hand, we find estimates for
+δTiO/VO that are greater than 30 ppm for spectral types
+G8V and later and that are roughly 150 ppm for late
+K dwarfs. We conclude that visual molecular features
+are generally not significant for typically active FGK
+dwarfs, though they can be significant for more-active
+K and late G dwarfs. Therefore, we caution that stellar
+molecular features should be a consideration for late G
+and K dwarfs, especially if they display larger variability amplitudes than the medians tabulated in Table 3
+or other indications of stellar activity. Examples of such
+systems include WASP-6, WASP-19, and HD 189733,
+all of which are late G or early K dwarfs with relatively
+0
+high chromospheric activity indices (log RHK > −4.5;
+Sing et al. 2016).
+
+Transit Light Source Effect II
+
+TiO/VO Features in FGK Transmission Spectra
+Assuming 1% Transit Depth
+
+TiO/VO Offset (ppm)
+
+60
+
+Spots, nominal case
+
+50
+40
+30
+20
+10
+0
+F5V
+
+TiO/VO Offset (ppm)
+
+250
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+K5V
+
+K9V
+
+K5V
+
+K9V
+
+Spots, active case
+
+200
+150
+100
+50
+0
+F5V
+
+G0V
+
+G5V
+K0V
+Spectral Type
+
+Figure 13. TiO/VO offsets in transmission spectra for
+spots models, assuming a nominal 1% transit depth. The
+scale of the offsets grows with later spectral types. For typically active FGK dwarfs (top), offsets are relatively small,
+reaching a few tens of ppm for late K dwarfs. For more-active
+FGK dwarfs (bottom, see Section 4.4), offsets are roughly
+150 ppm for late K dwarfs. The gray shaded region illustrates offsets that are below our adopted 30 ppm detection
+threshold. The data are color-coded by spectral type, following Figure 2. Note the varying y-axis scales.
+
+4.8. Additional Impact of Stellar Chromospheres
+In this initial study we examine the effects of heterogeneity purely in a photospheric context. However, we
+recognize the widespread occurrence of chromospheres
+in late-type stars, which may be operationally defined
+as an outer atmospheric region coinciding with the onset
+of a positive temperature gradient with height (Linsky
+
+25
+
+1980). In a physical context, chromospheric and coronal regions on the Sun and, by extension, in late-type
+stars are spatially associated with emergent magnetic
+flux, i.e., precisely the kind of heterogeneities that affect the interpretation of exoplanet transmission spectra. Chromospheric heating can impact spectral line
+profile shapes and strengths, including those of key features such as the Ca II H and K resonance lines in the
+blue-visible and their UV counterparts, the Mg II h and
+k resonance lines; the Ca II infrared triplet lines, the
+Na I D lines and the Balmer lines. Additionally, lower
+chromospheric and upper photospheric heating can alter
+the ionization fractions of neutral metal species, notably
+that of the Fe I lines and K I in addition to the concentrations of molecular species such as CO.
+Some quantitative insight on the magnitude of the effects of enhanced chromospheric heating on atomic lines
+is provided by results of long-term studies of solar variability. Livingston et al. (2007) summarizes observations of spectral line variability seen in the Sun-as-astar in their multi-decadal program from 1974 to 2006.
+Inspection of the figures in Livingston et al. (2007) reveals, for example, that the peak-to-peak full disk cycle
+variations in the Ca II K index, defined as the relative
+strength of the line core in a central 1 Å bandpass, are
+approximately 25%. The Na I D lines can change by 22%
+in central intensity during the solar cycle, while photospheric Fe I lines can exhibit central intensity changes
+of ∼ 6%. The central depths of both the Ca II IR triplet
+feature at 8542 Å and Hα also vary in phase with the solar cycle, though at lower relative amplitudes compared
+to the Ca II K line.
+The particular case of the CO molecule is interesting
+because its formation and behavior is intimately linked
+to the inhomogeneous nature of the solar atmosphere. In
+particular, Ayres (1981) observed that in the presence
+of localized mechanical heating, CO molecules begin to
+disassociate, leading to a decline in radiative cooling.
+A new equilibrium only is established at higher temperatures where ionized Ca and Mg become the dominant radiative coolants in the chromosphere. Outside of
+these regions, the outer atmospheres exists at a temperature less than that of the chromospheric temperature
+minimum with radiative cooling in the CO bands playing a key role in determining the local thermal structure. As Ayres (1981) concludes, the heterogeneous solar atmosphere is thermally bifurcated between hot chromospheric regions where the CO molecule is depleted
+and locally cold regions where CO is enhanced (see also
+Ayres & Rabin 1996).
+At cooler effective temperatures beginning with the K
+dwarfs, Hα becomes a prominent indicator of the pres-
+
+26
+
+Rackham, Apai, & Giampapa
+
+ence of chromospheres in emission and absorption (Cram
+& Mullan 1979; Cram & Giampapa 1987). The Ca II
+core emission and Hα strength are correlated with K
+dwarfs that exhibit very weak H and K emission and also
+show weak Hα absorption that is dominated by the photospheric contribution. However, among late K dwarfs
+and early M dwarfs, even those objects with weak Ca II
+emission still display significant Hα absorption (Robinson et al. 1990). Thus, as Cram & Giampapa (1987)
+conclude, the presence of Hα chromospheres in K and
+M dwarfs is ubiquitous—a truly immaculate star in this
+class may be nonexistent. Therefore, future investigations of specific atomic or molecular features as they
+may appear in exoplanet transmission spectra may have
+to include considerations of the impact of chromospheric
+and coronal heating on their formation, depending on
+the level of precision required.
+4.9. Promising Paths Forward
+While we find that stellar contamination in transmission spectra of FGK dwarfs is less problematic generally
+than found for M dwarfs in Paper I, there are still circumstances when observers should tread carefully. In
+particular, special care should be taken to disentangle
+stellar and planetary features in observations involving mid-G to late-K dwarfs—especially active ones—and
+minute planetary spectral features on the order of tens
+of ppm or less. Here we briefly review approaches that
+can be useful in these situations.
+There are a suite of forward-modeling approaches that
+provide useful priors for interpreting transmission spectra. In particular, we use variability models in this work
+to explore spot and facula covering fractions for typically
+active FGK dwarfs and their associated range of stellar
+contamination signals. These results can be applied to
+appropriate FGK host stars, i.e. those with variability
+amplitudes comparable to the medians tabulated in Table 3. For more or less active stars, the scaling relation
+coefficients provided in Table 2 can be used to estimate
+the spot covering fraction, which in turn can be used to
+approximate the scale of the stellar contamination signal
+relative to those detailed here. For simplicity, we present
+observational offsets in Section 4 assuming D = 1%, but
+these values all scale directly with D, so it is trivial to
+scale them to different transit depths.
+The same general forward-modeling approach can be
+applied to individual interesting stars. Spake et al.
+(2018), for example, apply the approach detailed here to
+WASP-107 and find that the scale of the observed helium absorption feature at 10,833 Å in the transmission
+spectrum of WASP-107b is much greater that what can
+be produced by photospheric heterogeneities. These au-
+
+thors also investigate and discount the possibility that
+the observed helium feature could arise from an inhomogeneous chromosphere, which is an important step
+for attributing a planetary origin to lines that are also
+present in chromospheres (see also Cauley et al. 2018).
+When applying this approach to individual host stars,
+active region crossings observed during exoplanetary
+transits are particularly helpful. These light curve
+anomalies encode the active region size and contrast
+(i.e., temperature), estimates of which can be obtained
+with tools like SPOTROD (Béky et al. 2014) or PyTranSpot
+(Juvan et al. 2018). These parameters in turn provide
+useful inputs to the variability modeling approach that
+we employ here, refining estimates of the total active
+region covering fractions corresponding to an observed
+photometric variability (e.g., Espinoza et al. 2019).
+Even more detailed studies of important individual
+stars can provide further insights. For example, using a
+combination of high-resolution NIR spectra and longterm photometric monitoring, (Gully-Santiago et al.
+2017) constrain the spot temperature of the weak-lined
+T-Tauri star LkCa 4 and trace the temporal evolution
+of the spot filling factor. Combining both radial velocity
+and photometric time-series, the StarSim tool (Herrero
+et al. 2016) can also be used to trace the temporal evolution of photospheric heterogeneities and thus the stellar
+contamination signals at the time of transit. Studies
+of the out-of-transit stellar spectra flanking transit observations can provide further insights into the relative
+change in the stellar contamination signal between transits (Zellem et al. 2017).
+Finally, transmission spectra retrievals that allow for
+stellar contamination can be used to disentangle stellar
+and planetary spectral features. Within a nested sampling framework (Skilling 2006), the Bayesian evidence
+for models with and without stellar contamination can
+be straightforwardly compared. Using this approach,
+Espinoza et al. (2019) concluded that the TiO absorption features observed in the visual transmission spectrum of WASP-19b are likely produced by unocculted
+spots in the photosphere of the active G9V host star.
+Meanwhile, using the same approach, Bixel et al. (submitted) found no evidence of stellar contamination in
+the visual transmission spectrum of WASP-4b, a system
+similar in most respects but with a less-active host star.
+In a systematic study of the Sing et al. (2016) sample of
+hot Jupiters using a joint stellar and planetary retrieval
+framework, Pinhas et al. (2018) identified a tentative
+but suggestive trend between the chromospheric activ0
+ity index log RHK and the Bayesian evidence in support
+of models that allow for stellar contamination features.
+0
+If confirmed, this finding suggests that log RHK can be
+
+Transit Light Source Effect II
+used to predict whether stellar contamination will affect
+transmission spectra from a given host star. Along with
+the trends in stellar contamination features discussed in
+Section 4.4, systematic trends like these can provide further context for interpreting spectral features in a given
+transmission spectrum.
+5. CONCLUSIONS
+
+We have presented a study of photospheric heterogeneity in FGK stars and its associated effect on exoplanet transmission spectra in the 0.05–5.5 µm wavelength range. The key results of this study are as follows:
+1. For both spots and spots+faculae models, rotational variability amplitudes in the Kepler bandpass show a square-root-like dependence on the
+spot covering fraction, allowing estimates of spot
+covering fractions to be obtained from observed
+variabilities.
+2. Relative to M dwarfs, the lower variabilities that
+are typically observed for FGK stars point to lower
+active region covering fractions and enable tighter
+estimates on the covering fractions from rotational
+variability modeling.
+3. We find that the median Kepler variability amplitudes for spectral types F5V–K9V correspond
+to spot covering fractions that generally increase
+with later spectral types, from roughly 0.1% for F
+dwarfs to 2–4% for late K dwarfs.
+4. If present on the unocculted stellar disk, these heterogeneities primarily impact transmission spectra by increasing transit depths across the studied
+wavelength range. The largest differences between
+the stellar contamination spectra that we calculate for spots and spots+faculae models occur
+at wavelengths / 0.5 µm, for which the spots
+models predict relatively large increases in transit
+depth, while the spots+faculae models predict
+strong decreases in transit depth. Thus, transit
+observations at short wavelengths can be used to
+constrain the presence of unocculted faculae on the
+stellar disk.
+5. In general, the largest impacts of stellar contamination in transmission spectra are evident at UV
+and visual wavelengths. We calculate the offsets between blue (0.4 µm) and red (0.9 µm) visual transit depths owing to stellar contamination.
+Assuming a nominal transit depth of 1% and a
+30 ppm detection threshold, we find that typically
+active G and K dwarfs can impart detectable visual offsets on transmission spectra.
+
+27
+
+6. Exploring line offsets in stellar contamination
+spectra around Hα and the Na D and K doublets, we find that unocculted spots on typically
+active FGK dwarfs do not alter transit depths detectably, though unocculted faculae in K dwarfs
+can decrease transit depths around the Na D doublet by a few hundreds of ppm. For more active
+host stars, we caution that detectable changes
+may be evident for more atomic features and earlier spectral types, and we suggest that trends in
+relative strengths of these features can be used to
+identify their stellar origin.
+7. We calculate transit depth offsets at wavelengths
+of interest for CH4 , CO, CO2 , H2 O, N2 O, O2 , and
+O3 and find that none are detectable for typically
+active FGK dwarfs, again assuming a 1% transit
+depth and 30 ppm detection threshold. Of these,
+the largest offsets are apparent at wavelengths of
+interest for O2 , H2 O, and CH4 , which have molecular bands at shorter wavelengths. Larger offsets
+are possible for more active host stars, and so
+we suggest that future works exercise care when
+studying these features in the atmospheres of exoplanets hosted by active G and K stars.
+8. Defining the deviation of the visual stellar contamination spectrum from a simple slope as a proxy
+for TiO/VO features, we find that stellar TiO/VO
+features in transmission spectra are potentially detectable for typically active late-K dwarfs and, for
+active stars, can be apparent for spectral types as
+early as G8V.
+9. Taking the long view, we explore stellar contamination in an Earth-Sun analog system and find
+that transit depth offsets due to stellar contamination at wavelengths of interest for important
+atmospheric molecular absorbers are / 20 ppb,
+roughly an order of magnitude less than the scale
+of a planetary atmospheric feature covering a single scale height.
+The whole of this analysis shows that stellar contamination in transmission spectra of FGK-hosted exoplanets is generally less problematic than for exoplanets orbiting M dwarfs. The impact of the TLS effect is most
+prominent at shorter wavelengths. While it can produce
+detectable slopes in visual transmission spectra from G
+and K dwarfs and, for more-active late-G and K dwarfs,
+detectable offsets at wavelengths of interest for TiO/VO,
+TLS signals are generally minor at wavelengths of planetary atomic and molecular features. This bodes well for
+high-precision observations of these targets, including
+
+28
+
+Rackham, Apai, & Giampapa
+
+those expected to be discovered by the recently launched
+TESS mission (Ricker et al. 2015), with current groundand space-based facilities and near-future facilities like
+JWST . However, within the parameter space that we
+explore, more care should be exercised for observations
+at shorter wavelengths and those with host stars that
+are more active or of later spectral types.
+
+B.R. acknowledges support from the National Science
+Foundation Graduate Research Fellowship Program under Grant No. DGE-1143953. D.A. acknowledges support from the Max Planck Institute for Astronomy, Heidelberg, for a sabbatical visit. M.S.G. thanks the Lu-
+
+nar and Planetary Lab at the University of Arizona for
+hosting him during his sabbatical leave. We thank the
+anonymous referee for their constructive comments. The
+results reported herein benefited from collaborations
+and/or information exchange within NASA’s Nexus for
+Exoplanet System Science (NExSS) research coordination network sponsored by NASA’s Science Mission Directorate. The National Solar Observatory is operated
+by AURA under a cooperative agreement with the National Science Foundation. This research has made use
+of NASA’s Astrophysics Data System.
+
+Software: Astropy (Astropy Collaboration et al.
+2013, 2018), Matplotlib (Hunter 2007), NumPy (van der
+Walt et al. 2011), SciPy (Jones et al. 2001–)
+
+REFERENCES
+Albrecht, S., Winn, J. N., Johnson, J. A., et al. 2012, ApJ,
+757, 18
+Andretta, V., Giampapa, M. S., Covino, E., Reiners, A., &
+Beeck, B. 2017, ApJ, 839, 97
+Apai, D., Rackham, B. V., Giampapa, M. S., et al. 2018,
+ArXiv e-prints, arXiv:1803.08708
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123
+Ayres, T. R. 1981, ApJ, 244, 1064
+Ayres, T. R., & Rabin, D. 1996, ApJ, 460, 1042
+Babcock, H. W. 1961, ApJ, 133, 572
+Baliunas, S. L., Donahue, R. A., Soon, W. H., et al. 1995,
+ApJ, 438, 269
+Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K.
+2017, ApJ, 834, 50
+Basri, G., Walkowicz, L. M., & Reiners, A. 2013, ApJ, 769,
+37
+Basri, G., Walkowicz, L. M., Batalha, N., et al. 2010, ApJL,
+713, L155
+—. 2011, AJ, 141, 20
+Bean, J. L., Miller-Ricci Kempton, E., & Homeier, D. 2010,
+Nature, 468, 669
+Béky, B., Kipping, D. M., & Holman, M. J. 2014, MNRAS,
+442, 3686
+Ben-Ami, S., López-Morales, M., Garcia-Mejia, J., Gonzalez
+Abad, G., & Szentgyorgyi, A. 2018, ApJ, 861, 79
+Berdyugina, S. V. 2005, Living Reviews in Solar Physics, 2,
+8
+Berta, Z. K., Charbonneau, D., Bean, J., et al. 2011, ApJ,
+736, 12
+Birch, K. P., & Downs, M. J. 1994, Metrologia, 31, 315
+
+Brogi, M., Snellen, I. A. G., de Kok, R. J., et al. 2012,
+Nature, 486, 502
+Brown, T. M. 2001, ApJ, 553, 1006
+Carter, J. A., Winn, J. N., Holman, M. J., et al. 2011, ApJ,
+730, 82
+Cauley, P. W., Kuckein, C., Redfield, S., et al. 2018, AJ,
+156, 189
+Cauley, P. W., Redfield, S., & Jensen, A. G. 2017, AJ, 153,
+217
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, ApJ, 568, 377
+Claret, A. 2000, A&A, 363, 1081
+Collier Cameron, A. 2017, The Impact of Stellar Activity
+on the Detection and Characterization of Exoplanets, 23
+Cram, L. E., & Giampapa, M. S. 1987, ApJ, 323, 316
+Cram, L. E., & Mullan, D. J. 1979, ApJ, 234, 579
+Dawson, R. I. 2014, ApJ, 790, L31
+Deupree, R. G. 2011, ApJ, 735, 69
+Dravins, D., Gustavsson, M., & Ludwig, H.-G. 2018, A&A,
+616, A144
+Dravins, D., Ludwig, H.-G., Dahlén, E., & Pazira, H.
+2017a, A&A, 605, A90
+—. 2017b, A&A, 605, A91
+Ehrenreich, D., Tinetti, G., Lecavelier Des Etangs, A.,
+Vidal-Madjar, A., & Selsis, F. 2006, A&A, 448, 379
+Espinoza, N., Rackham, B. V., Jordán, A., et al. 2019,
+MNRAS, 482, 2065
+Evans, T. M., Sing, D. K., Wakeford, H. R., et al. 2016,
+ApJL, 822, L4
+Evans, T. M., Sing, D. K., Kataria, T., et al. 2017, Nature,
+548, 58
+Fortney, J. J., Shabram, M., Showman, A. P., et al. 2010,
+ApJ, 709, 1396
+
+Transit Light Source Effect II
+Fraine, J., Deming, D., Benneke, B., et al. 2014, Nature,
+513, 526
+Giampapa, M. S., & Rosner, R. 1984, ApJL, 286, L19
+Gibson, N. P., Aigrain, S., Barstow, J. K., et al. 2013,
+MNRAS, 436, 2974
+Gondoin, P. 2008, A&A, 478, 883
+Greene, T. P., Line, M. R., Montero, C., et al. 2016, ApJ,
+817, 17
+Gully-Santiago, M. A., Herczeg, G. J., Czekala, I., et al.
+2017, ApJ, 836, 200
+Hathaway, D. H. 2011, SoPh, 273, 221
+Herrero, E., Ribas, I., Jordi, C., et al. 2016, A&A, 586,
+A131
+Hill, C., Yurchenko, S. N., & Tennyson, J. 2013, Icarus,
+226, 1673
+Hirano, T., Narita, N., Shporer, A., et al. 2011, PASJ, 63,
+531
+Hubbard, W. B., Fortney, J. J., Lunine, J. I., et al. 2001,
+ApJ, 560, 413
+Huitson, C. M., Désert, J.-M., Bean, J. L., et al. 2017, AJ,
+154, 95
+Huitson, C. M., Sing, D. K., Pont, F., et al. 2013, MNRAS,
+434, 3252
+Hunter, J. D. 2007, Computing In Science & Engineering,
+9, 90
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6
+Jackson, R. J., & Jeffries, R. D. 2012, MNRAS, 423, 2966
+—. 2013, MNRAS, 431, 1883
+Jensen, A. G., Redfield, S., Endl, M., et al. 2012, ApJ, 751,
+86
+Jones, E., Oliphant, T., Peterson, P., et al. 2001–, SciPy:
+Open source scientific tools for Python, , .
+http://www.scipy.org/
+Jordán, A., Espinoza, N., Rabus, M., et al. 2013, ApJ, 778,
+184
+Juvan, I. G., Lendl, M., Cubillos, P. E., et al. 2018, A&A,
+610, A15
+Kaltenegger, L., & Traub, W. A. 2009, The Astrophysical
+Journal, 698, 519
+Keller, C. U., Schüssler, M., Vögler, A., & Zakharov, V.
+2004, ApJ, 607, L59
+Kobel, P., Solanki, S. K., & Borrero, J. M. 2011, A&A, 531,
+A112
+Kraft, R. P. 1967, ApJ, 150, 551
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014a,
+ApJL, 793, L27
+—. 2014b, Nature, 505, 69
+Kreidberg, L., Line, M. R., Bean, J. L., et al. 2015, ApJ,
+814, 66
+
+29
+
+Lecavelier Des Etangs, A., Pont, F., Vidal-Madjar, A., &
+Sing, D. 2008, A&A, 481, L83
+Linsky, J. L. 1980, ARA&A, 18, 439
+Lites, B. W., Scharmer, G. B., Berger, T. E., & Title,
+A. M. 2004, SoPh, 221, 65
+Livingston, W., Wallace, L., White, O. R., & Giampapa,
+M. S. 2007, ApJ, 657, 1137
+Llama, J., & Shkolnik, E. L. 2015, ApJ, 802, 41
+Makarov, V. I., & Makarova, V. V. 1996, SoPh, 163, 267
+Mallonn, M., Herrero, E., Juvan, I. G., et al. 2018, A&A,
+614, A35
+Mancini, L., Ciceri, S., Chen, G., et al. 2013, MNRAS, 436,
+2
+Mandal, S., Hegde, M., Samanta, T., et al. 2017, A&A, 601,
+A106
+Maunder, E. W. 1904, MNRAS, 64, 747
+—. 1922, MNRAS, 82, 534
+Mazeh, T., Perets, H. B., McQuillan, A., & Goldstein, E. S.
+2015, ApJ, 801, 3
+McCullough, P. R., Crouzet, N., Deming, D., &
+Madhusudhan, N. 2014, ApJ, 791, 55
+McQuillan, A., Aigrain, S., & Mazeh, T. 2013, MNRAS,
+432, 1203
+McQuillan, A., Mazeh, T., & Aigrain, S. 2014, ApJS, 211,
+24
+Miller-Ricci, E., Seager, S., & Sasselov, D. 2009, ApJ, 690,
+1056
+Morris, B. M., Hebb, L., Davenport, J. R. A., Rohn, G., &
+Hawley, S. L. 2017, ApJ, 846, 99
+Narita, N., Fukui, A., Ikoma, M., et al. 2013, ApJ, 773, 144
+Neff, J. E., O’Neal, D., & Saar, S. H. 1995, ApJ, 452, 879
+Nikolov, N., Sing, D. K., Fortney, J. J., et al. 2018, Nature,
+557, 526
+Norris, C. M., Beeck, B., Unruh, Y. C., et al. 2017, A&A,
+605, A45
+Noyes, R. W., Hartmann, L. W., Baliunas, S. L., Duncan,
+D. K., & Vaughan, A. H. 1984, ApJ, 279, 763
+Oshagh, M., Santos, N. C., Ehrenreich, D., et al. 2014,
+A&A, 568, A99
+Pallé, E., Zapatero Osorio, M. R., Barrena, R.,
+Montañés-Rodrı́guez, P., & Martı́n, E. L. 2009, Nature,
+459, 814
+Parker, E. N. 1955, ApJ, 121, 491
+Parviainen, H., Pallé, E., Chen, G., et al. 2018, A&A, 609,
+A33
+Pecaut, M. J., & Mamajek, E. E. 2013, ApJS, 208, 9
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2019, MNRAS, 482, 1485
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, MNRAS, 480, 5314
+
+30
+
+Rackham, Apai, & Giampapa
+
+Pizzolato, N., Maggio, A., Micela, G., Sciortino, S., &
+Ventura, P. 2003, A&A, 397, 147
+Pont, F., Knutson, H., Gilliland, R. L., Moutou, C., &
+Charbonneau, D. 2008, MNRAS, 385, 109
+Pont, F., Sing, D. K., Gibson, N. P., et al. 2013, MNRAS,
+432, 2917
+Rackham, B., Espinoza, N., Apai, D., et al. 2017, ApJ, 834,
+151
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122
+Radick, R. R., Hartmann, L., Mihalas, D., et al. 1982,
+PASP, 94, 934
+Ramsey, L. W., & Nations, H. L. 1980, ApJL, 239, L121
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015,
+Journal of Astronomical Telescopes, Instruments, and
+Systems, 1, 014003
+Robinson, R. D., Cram, L. E., & Giampapa, M. S. 1990,
+ApJS, 74, 891
+Rodler, F., & López-Morales, M. 2014, ApJ, 781, 54
+Rodler, F., Lopez-Morales, M., & Ribas, I. 2012, ApJL,
+753, L25
+Ruzmaikin, A. 2001, SSRv, 95, 43
+Sanchis-Ojeda, R., & Winn, J. N. 2011, ApJ, 743, 61
+Scandariato, G., Nascimbeni, V., Lanza, A. F., et al. 2017,
+A&A, 606, A134
+Schlaufman, K. C. 2010, ApJ, 719, 602
+Schmitt, J. H. M. M. 2001, in Astronomical Society of the
+Pacific Conference Series, Vol. 248, Magnetic Fields
+Across the Hertzsprung-Russell Diagram, ed. G. Mathys,
+S. K. Solanki, & D. T. Wickramasinghe, 199
+Schmitt, J. H. M. M., & Rosner, R. 1983, ApJ, 265, 901
+Schröder, C., Reiners, A., & Schmitt, J. H. M. M. 2009,
+A&A, 493, 1099
+Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916
+Sedaghati, E., Boffin, H. M. J., MacDonald, R. J., et al.
+2017, Nature, 549, 238
+Shapiro, A. I., Solanki, S. K., Krivova, N. A., et al. 2014,
+A&A, 569, A38
+Shapiro, A. I., Solanki, S. K., Krivova, N. A., Yeo, K. L., &
+Schmutz, W. K. 2016, A&A, 589, A46
+Siess, L., Dufour, E., & Forestini, M. 2000, A&A, 358, 593
+Sing, D. K., Pont, F., Aigrain, S., et al. 2011, MNRAS, 416,
+1443
+
+Sing, D. K., Huitson, C. M., Lopez-Morales, M., et al. 2012,
+MNRAS, 426, 1663
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59
+Skilling, J. 2006, Bayesian Anal., doi:10.1214/06-BA127
+Snellen, I. A. G., de Kok, R. J., de Mooij, E. J. W., &
+Albrecht, S. 2010, Nature, 465, 1049
+Snellen, I. A. G., de Kok, R. J., le Poole, R., Brogi, M., &
+Birkby, J. 2013, ApJ, 764, 182
+Solanki, S. K. 2003, A&A Rv, 11, 153
+Spake, J. J., Sing, D. K., Evans, T. M., et al. 2018, Nature,
+557, 68
+Spruit, H. C. 1976, SoPh, 50, 269
+Stevenson, K. B., Bean, J. L., Seifahrt, A., et al. 2016, ApJ,
+817, 141
+Strassmeier, K. G. 2009, A&A Rv, 17, 251
+Tregloan-Reed, J., Southworth, J., & Tappert, C. 2013,
+MNRAS, 428, 3671
+van der Walt, S., Colbert, S. C., & Varoquaux, G. 2011,
+Computing in Science and Engineering, 13, 22
+Vogt, S. S. 1979, PASP, 91, 616
+—. 1981, ApJ, 250, 327
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017,
+Science, 356, 628
+Wakeford, H. R., Sing, D. K., Deming, D., et al. 2018, AJ,
+155, 29
+Walkowicz, L. M., & Basri, G. S. 2013, MNRAS, 436, 1883
+Wallace, L., Bernath, P., Livingston, W., et al. 1995,
+Science, 268, 1155
+Willson, R. C., Hudson, H. S., Frohlich, C., & Brusa, R. W.
+1986, Science, 234, 1114
+Winn, J. N., Fabrycky, D., Albrecht, S., & Johnson, J. A.
+2010a, ApJ, 718, L145
+Winn, J. N., Johnson, J. A., Howard, A. W., et al. 2010b,
+ApJL, 723, L223
+Winn, J. N., Petigura, E. A., Morton, T. D., et al. 2017,
+AJ, 154, 270
+Yee, S. W., Petigura, E. A., Fulton, B. J., et al. 2018, AJ,
+155, 255
+Zellem, R. T., Swain, M. R., Roudier, G., et al. 2017, ApJ,
+844, 27
+Zhang, Z., Zhou, Y., Rackham, B. V., & Apai, D. 2018, AJ,
+156, 178
+
+

@@ -1,0 +1,1412 @@
+                                               MNRAS 000, 1–20 (2017)                               Preprint 29 May 2017             Compiled using MNRAS LATEX style file v3.0
+
+
+
+
+                                               HD 209458b in New Light: Evidence of Nitrogen
+                                               Chemistry, Patchy Clouds and Sub-Solar Water
+
+                                                Ryan J. MacDonald1? & Nikku Madhusudhan1 †
+                                               1 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge, CB3 0HA, UK
+
+
+
+
+                                               Accepted 2017 March 30. Received 2017 March 29; in original form 2017 January 4
+arXiv:1701.01113v2 [astro-ph.EP] 26 May 2017
+
+
+
+
+                                                                                  ABSTRACT
+                                                                                  Interpretations of exoplanetary transmission spectra have been undermined by ap-
+                                                                                  parent obscuration due to clouds/hazes. Debate rages on whether weak H2 O features
+                                                                                  seen in exoplanet spectra are due to clouds or inherently depleted oxygen. Asser-
+                                                                                  tions of solar H2 O abundances have relied on making a priori model assumptions,
+                                                                                  e.g. chemical/radiative equilibrium. In this work, we attempt to address this problem
+                                                                                  with a new retrieval paradigm for transmission spectra. We introduce POSEIDON, a
+                                                                                  two-dimensional atmospheric retrieval algorithm including generalised inhomogeneous
+                                                                                  clouds. We demonstrate that this prescription allows one to break vital degenera-
+                                                                                  cies between clouds and prominent molecular abundances. We apply POSEIDON to
+                                                                                  the best transmission spectrum presently available, for the hot Jupiter HD 209458b,
+                                                                                  uncovering new insights into its atmosphere at the day-night terminator. We exten-
+                                                                                  sively explore the parameter space with an unprecedented 108 models, spanning the
+                                                                                  continuum from fully cloudy to cloud-free atmospheres, in a fully Bayesian retrieval
+                                                                                  framework. We report the first detection of nitrogen chemistry (NH3 and/or HCN)
+                                                                                  in an exoplanet atmosphere at 3.7-7.7σ confidence, non-uniform cloud coverage at
+                                                                                  4.5-5.4σ, high-altitude hazes at >3σ, and sub-solar H2 O at &3-5σ, depending on the
+                                                                                  assumed cloud distribution. We detect NH3 at 3.3σ and 4.9σ for fully cloudy and
+                                                                                  cloud-free scenarios, respectively. For the model with the highest Bayesian evidence,
+                                                                                  we constrain H2 O at 5-15 ppm (0.01-0.03× solar) and NH3 at 0.01 − 2.7 ppm, strongly
+                                                                                  suggesting disequilibrium chemistry and cautioning against equilibrium assumptions.
+                                                                                  Our results herald new promise for retrieving cloudy atmospheres using high-precision
+                                                                                  HST and JWST spectra.
+                                                                                  Key words: planets and satellites: atmospheres — planets and satellites: individual
+                                                                                  (HD 209458b) — methods: data analysis — techniques: spectroscopic
+
+
+
+                                               1   INTRODUCTION                                                    abundances. Such constraints are just beginning to provide
+                                                                                                                   tantalising clues to planetary formation and migration path-
+                                               We stand at the precipice of a new age – one where the vi-
+                                                                                                                   ways (e.g. Öberg et al. 2011; Madhusudhan et al. 2014c;
+                                               sion of characterising exoplanets in exquisite detail is rapidly
+                                                                                                                   Mordasini et al. 2016). While a variety of observations have
+                                               being realised. Tremendous progress has been made in re-
+                                                                                                                   been used to study exoplanetary atmospheres, the majority
+                                               cent years towards observing various aspects of exoplanetary
+                                                                                                                   have focused on transiting hot Jupiters (T ∼ 800 − 3000 K)
+                                               atmospheres, including chemical signatures (Snellen et al.
+                                                                                                                   whose extended atmospheres and favourable geometry make
+                                               2010; Deming et al. 2013), temperature profiles (Haynes
+                                                                                                                   them especially amenable to transit spectroscopy.
+                                               et al. 2015; Line et al. 2016), circulation patterns (Steven-
+                                               son et al. 2014), clouds/hazes (Sing et al. 2016), and escape            The most observed molecule in exoplanetary atmo-
+                                               processes (Ehrenreich et al. 2015); for recent reviews see e.g.     spheres to date is H2 O. In recent years, the Hubble Space
+                                               Madhusudhan et al. (2014a); Crossfield (2015); Madhusud-            Telescope’s (HST) Wide Field Camera 3 (WFC3) has en-
+                                               han et al. (2016c). Using state-of-the-art atmospheric re-          abled robust detections of H2 O in numerous exoplanetary
+                                               trieval techniques, it is now also possible to use spectroscopic    transmission spectra (e.g. Deming et al. 2013). However, in
+                                               observations to extract precise constraints on the chemical         almost all cases the amplitudes of H2 O absorption features
+                                                                                                                   are significantly lower than those expected of a cloud-free
+                                                                                                                   solar-composition atmosphere – typically ∼2 scale heights
+                                               ? Email: r.macdonald@ast.cam.ac.uk                                  (Deming et al. 2013; Kreidberg et al. 2015; Sing et al. 2016)
+                                               † Email: nmadhu@ast.cam.ac.uk                                       instead of ∼5-10 (Madhusudhan et al. 2014a). Taken at face
+
+                                               © 2017 The Authors
+2     MacDonald & Madhusudhan
+value, this could imply a plethora of atmospheres inher-          Benneke 2015; Waldmann et al. 2015a; Line & Parmentier
+ently depleted in oxygen (Madhusudhan et al. 2014b). Al-          2016), thermal emission (Lee et al. 2012; Barstow et al. 2013;
+ternatively, they may be explained by invoking a high alti-       Line et al. 2013, 2016; Waldmann et al. 2015b) and reflected
+tude (P <1 mbar) opaque cloud deck (Deming et al. 2013)           light (Lee et al. 2013; Lupu et al. 2016; Lavie et al. 2016).
+or uniform-in-altitude grey opacity, such as haze particles       The most robust inferences of the molecular abundances to
+(Pont et al. 2013). Given the increasing number of low-           date have been derived from near-infrared spectra obtained
+amplitude or even flat spectra observed (e.g Kreidberg et al.     by HST WFC3 in the ∼ 1.1 − 1.7 µm range which contains
+2014; Knutson et al. 2014a,b; Ehrenreich et al. 2014; Sing        strong spectral features due to H2 O, CH4 , NH3 and HCN.
+et al. 2016) the consideration of clouds has been elevated to          The WFC3 transmission spectrum of HD 209458b
+the forefront of transmission spectroscopy.                       (Deming et al. 2013) was first retrieved by Madhusudhan
+     The fundamental issue with deriving chemical abun-           et al. (2014b). They reported a water abundance of ∼0.01-
+dances in cloudy exoplanetary atmospheres lies in innate          0.05× the prediction for a solar abundance atmosphere (∼
+degeneracies between clouds and chemistry. A wide range           5×10−3 ), despite a super-solar stellar metallicity of [O/H] =
+of solutions exist, spanning high-altitude clouds with con-       0.092 ± 0.036 (Brewer et al. 2016). Such low inferred H2 O
+cealed solar abundances and low-altitude, or non-existent,        abundances may provide interesting constraints on plane-
+clouds with sub-solar abundances. This naturally leads to         tary formation and migration (Madhusudhan et al. 2014c).
+extremely loose constraints consistent with the full range        However, this retrieval assumed a cloud-free atmosphere.
+from sub-solar through super-solar abundances (e.g., Ben-         Benneke (2015) revisited this spectrum with a retrieval
+neke 2015). It is thus clear that clouds pose an existential      including clouds, albeit with assumed radiative-convective
+challenge to robustly estimating chemical abundances. Most        equilibrium along with a priori C-N-O chemistry, and in-
+efforts to retrieve atmospheric properties of cloudy atmo-        ferred a composition consistent with solar abundances (also
+spheres have employed one-dimensional models – i.e. homo-         see section 5). This view was further reinforced by Sing et al.
+geneous terminator cloud coverage. This is despite predic-        (2016), who used transmission spectra of ten hot Jupiters to
+tions from Global Circulation Models (GCMs) that large            claim that clouds and hazes, not sub-solar H2 O, sufficiently
+temperature contrasts of many hundreds of K may fuel a            explain the spectra. However, this work only considered a
+prominence of partially cloudy terminators on tidally locked      small grid of forward models with chemical equilibrium as-
+hot Jupiters (Parmentier et al. 2016). The effect of partial      sumed, rather than a retrieval. In another effort, Tsiaras
+clouds on transmission spectra retrieval has recently been        et al. (2016b) also detected H2 O but were unable to ro-
+examined by Line & Parmentier (2016).                             bustly constrain its abundance. Suggestions of solar H2 O
+     Here, we offer a potential solution to the problem of in-    abundances have since been called into question. Barstow
+terpreting transmission spectra of cloudy exoplanets. We in-      et al. (2017) performed retrievals of the Sing et al. (2016)
+troduce POSEIDON, a new atmospheric retrieval algorithm           datasets and found that nine of their ten planets possess
+that includes generalised two-dimensional inhomogeneous           sub-solar water abundances once the assumption of chemi-
+cloud distributions. By not assuming global cloud coverage        cal equilibrium is relaxed – with HD 209458b the driest at
+across the terminator, regions without clouds are sampled         ∼ 0.01−0.02× solar. These competing lines of evidence leaves
+during transmission – effectively allowing one to ‘peer be-       the question of sub-solar water abundances unsettled.
+low’ the clouds and break many of the degeneracies between             In this work, we examine these differing conclusions
+clouds and chemical abundances. The method we propose             through the application of our two-dimensional retrieval
+enables the simultaneous retrieval of cloud/haze properties       code, POSEIDON. Using a state-of-the-art nested sam-
+along with precise molecular abundance constraints.               pling algorithm, we extensively explore the model param-
+     We demonstrate our new retrieval paradigm on the             eter space in a fully Bayesian retrieval framework with >108
+best transmission spectrum available, namely that of the          model spectra. Unlike the retrievals of Madhusudhan et al.
+hot Jupiter HD 209458b. As the first transiting exoplanet         (2014b) and Barstow et al. (2017), we additionally include
+(Charbonneau et al. 2000), HD 209458b ignited the fledgling       the nitrogen-bearing molecules NH3 and HCN. In what fol-
+field of exoplanetary atmospheres. Serving as the prototyp-       lows, we introduce our retrieval framework in §2. We validate
+ical target for atmospheric characterisation, it was the first    POSEIDON using a simulated dataset in §3. We retrieve the
+exoplanet observed to contain Na (Charbonneau et al. 2002).       atmospheric properties of HD 209458b in §4. Finally, in §5
+Various carbon and oxygen-rich molecular species have been        we summarise our results and discuss the implications.
+claimed in its atmosphere, including H2 O, CH4 , CO and CO2
+(Barman 2007; Swain et al. 2009; Madhusudhan & Seager
+2009; Snellen et al. 2010; Deming et al. 2013). Of these detec-   2   ATMOSPHERIC RETRIEVAL WITH
+tions, H2 O has been robustly verified by WFC3 spectroscopy           INHOMOGENEOUS CLOUDS
+(Deming et al. 2013) and CO by high resolution Doppler
+spectroscopy (Snellen et al. 2010).                               Here we introduce POSEIDION, our modelling and retrieval
+                                                                  framework for transmission spectra. Extracting atmospheric
+     Constraining abundances of chemical species became
+                                                                  properties from an observed spectrum involves two compo-
+possible with the invention of atmospheric retrieval for exo-
+                                                                  nents: i) a parametric forward model ; ii) a statistical retrieval
+planets (Madhusudhan & Seager 2009; Madhusudhan et al.
+                                                                  algorithm to sample the model parameter space. Typical for-
+2011). Retrieval techniques allow atmospheric properties to
+                                                                  ward models assume one-dimensional geometry, i.e. average
+be derived directly from observational data in a statisti-
+                                                                  temperature, composition and cloud properties across the
+cally robust manner. Retrieval is now a mature field, with
+                                                                  terminator. In this work we generalise the formulation to
+a wide range of codes developed and deployed to analyse
+                                                                  account for azimuthally inhomogeneous cloud properties.
+atmospheres in transmission (Benneke & Seager 2012, 2013;
+
+                                                                                                         MNRAS 000, 1–20 (2017)
+                                                                                                    HD 209458b in New Light                    3
+
+
+
+
+Figure 1. The geometry of a transiting exoplanet. Left: rays of stellar light of an initial intensity I0 at impact parameter b are attenuated
+due to passage through an atmosphere of height H A . Right: face on projection, with the limb divided into N regions of polar angular
+extent ∆φ n , each of which may possess different cloud opacity as a function of b (radial extent exaggerated). Note that the observed
+transit radius R p represents an average radius at which the atmosphere becomes opaque.
+
+
+
+2.1      Forward Model                                                   considered (corresponding to 10−6 bar), b is the impact pa-
+                                                                         rameter and τλ (b) is the optical depth encountered by a ray
+Our forward model computes the transmission spectrum of
+                                                                         at a given impact parameter. Equation 2 can be intuitively
+an exoplanet as it transits its host star. We model the day-
+                                                                         understood: the first term is achromatic absorption due to
+night terminator of the atmosphere assuming hydrostatic
+                                                                         an opaque disk of radius Rp , the second is absorption due
+equilibrium and terminator-averaged temperature structure
+                                                                         to the annulus of the atmosphere and the third is a cor-
+and chemistry. The model allows for inhomogeneous az-
+                                                                         rection term accounting for rays that have sufficiently small
+imuthal cloud and haze distributions. Line-by-line radiative
+                                                                         τλ to transmit thorough the atmosphere below the observed
+transfer is evaluated under the geometry depicted in Figure
+                                                                         planetary radius. Though the correction term for rays with
+1.
+                                                                         r < Rp is often neglected, it must be considered for trans-
+                                                                         mission spectra with two-dimensional clouds – the observed
+2.1.1    Radiative Transfer                                              transit radius represents the average radius at which the
+                                                                         planet becomes opaque, which can differ considerably from
+The transmission spectrum of a generalised two-dimensional               the local opaque radius in sectors with low opacity (see Fig-
+atmosphere (derived in Appendix A) is represented by the                 ure 1). Note that Equation 1 reduces to Equation 2 in the
+wavelength-dependant transit depth, ∆λ , given by                        case N = 1. In this work we consider only models with N ≤ 2,
+        ∫ 2π             N                                               leaving the more general case reserved for future work.
+      1                  Õ
+∆λ =         δλ (φ) dφ ≈   φ̄n δλ,n                    (1)                     To evaluate Equation 2, we require the optical depth
+     2π 0
+                            n=1                                                     ∫ send                   ∫ R p +H A                 
+                                                                                                                                   r
+where δλ (φ) is the transmission spectrum of an axially sym-             τλ (b) = 2        κλ (s 0 )ds 0 = 2            κλ (r) √           dr (3)
+metric atmosphere with the same composition, temperature                             s=0                      b                 r 2 − b2
+structure and cloud properties of the atmosphere at polar                where κ is the extinction coefficient, s is the ray path length
+angle φ - i.e. the ‘one-dimensional’ transit depth. We ap-               through the atmosphere and we have suppressed the sec-
+proximate this general case by discretising the atmosphere               tor subscript n. The extinction is in turn a function of the
+into N sectors with different properties, specified by the re-           chemistry and cloud properties in each layer
+duced polar angular extent of the nth sector, φ̄n ≡ ∆φn /2π,              κλ (r) =κchem (r) + κcia (r) + κcloud (r)
+                  φ̄n ≡ 1). Note that two sectors with differ-
+            ÍN
+(such that n=1                                                                                   Nspec
+ent φ̄ but similar properties can be grouped into one. The                                       Õ
+                                                                                  κchem (r) =          nm (r) σm,λ (r)
+equivalent 1D transit depth of a sector, δλ,n , is given by                                                                                  (4)
+                                                                                                 m=1
+               ∫ R p +H A                        ∫ Rp                                         N
+                                                                                               spec Nspec
+       R2p + 2           b 1 − e−τλ, n (b) db − 2      be−τλ, n (b) db
+                                                                                               Õ     Õ
+                Rp                                  0
+                                                                                  κcia (r) =              nm (r) nl (r) α̃ml,λ (r)
+δλ,n =                                                                                         m=1 l ≥m
+                                     R∗2
+                                                                         where nm and σm,λ are the number density and absorption
+                                                                (2)      cross section of the mth species, α̃ml,λ is the binary absorp-
+Here, Rp and R∗ are the observed radii of the planet and star            tion coefficient due to collisionally-induced absorption be-
+respectively, H A is the maximal height of the atmosphere                tween species m and l and κcloud is the extinction due to
+
+MNRAS 000, 1–20 (2017)
+4       MacDonald & Madhusudhan
+clouds and hazes (defined in section 2.1.4). Each of these
+                                                                                           10 -19
+                                                                                                            H2 O       HCN
+quantities are written as functions of the radial coordinate                               10 -20           CH 4       CO
+                                                                                                                                    WFC3 Bandpass
+r, which is short-hand for the pressure and temperature in                                 10 -21           NH 3       CO 2
+
+
+
+
+                                                                   Cross Section (cm 2 )
+each layer at which the cross sections are computed. In or-
+der to evaluate the total extinction, we thus must specify
+                                                                                           10 -22
+the pressure-temperature (P-T) profile of the atmosphere.                                  10 -23
+                                                                                           10 -24
+2.1.2    Pressure-Temperature Profile                                                      10 -25
+We divide our model atmosphere into 100 layers spaced uni-
+                                                                                           10 -26
+formly in log-pressure between 10−6 bar and 10 2 bar. The                                  10 -27
+temperature in each layer is computed via the parametric P-                                10 -281.1         1.2       1.3      1.4 1.5        1.6   1.7
+T profile equations given in Madhusudhan & Seager (2009)
+             √
+           α1 T −T0
+                                                                                                                              λ (µm)
+P = P0 e                  (P0 < P < P1 )
+             √
+           α2 T −T2                                         (5)         Figure 2. Cross sections of spectrally active molecules in the
+P = P2 e                  (P1 < P < P3 )
+                                                                        HST WFC3 bandpass, evaluated at 1400 K and 10−3 bar – rep-
+T = T3                         (P > P3 )                                resentative of the upper atmosphere of HD 209458b probed in
+where P0 and T0 are the pressure and temperature at the top             transmission.
+of the atmosphere, P1,3 and T1,3 are specified at layer bound-
+aries and P2 and T2 specify the conditions at the (poten-               Figure 2 shows the resulting molecular cross sections at a
+tial) temperature inversion point. The temperature slopes               representative temperature and pressure of 1400 K and 10−3
+are controlled by α1 and α2 . This profile is generic and can           bar. For Na and K, we use the cross sections used in Chris-
+include thermal inversions. However, in transmission there is           tiansen et al. (2010), based on semi-analytic Lorentzian line
+no source function (i.e. thermal emission), which means in-             profiles, which will be replaced with more accurate cross sec-
+versions are unphysical. We account for this taking P2 ≤ P1 .           tions in future work. For collisionally-induced absorption, we
+      Once P and T are specified in each layer, the total num-          consider H2 − H2 and H2 − He absorption from the HITRAN
+ber density, ntot (r), and r are determined by the ideal gas law        database (Richard et al. 2012).
+and hydrostatic equilibrium. This requires a reference pres-
+sure, Pref , to be specified, which we take to be the pressure
+at which r = Rp . The gravitational field follows an inverse            2.1.4                  A Generalised 2D Cloud/Haze Prescription
+square law over radial distance with g(Rp ) = 9.192 m s−1               Correctly modelling exoplanet transmission spectra requires
+and Rp = 1.359RJ for HD 209458b. We further assume a                    the inclusion of clouds and hazes. We consider ‘cloudy’ re-
+H2 − He dominated atmosphere with mean molecular weight                 gions of our atmosphere to consist of an opaque cloud deck
+per particle µ = 2.3. Taking into account continuity at                 at pressures P ≥ Pcloud and scattering due to hazes above the
+boundaries, and considering only average terminator pro-                clouds (Lecavelier des Etangs et al. 2008). The extinction is
+files, our parametric P-T profile is specified by 7 parameters:         given by
+(α1, α2, T0, P1, P2, P3, Pref ).
+                                                                                                           a σ0 (λ/λ0 )γ       (P < Pcloud )
+                                                                                                       
+                                                                        κcloud (r) =                                                                 (6)
+2.1.3    Chemistry                                                                                         ∞                   (P ≥ Pcloud )
+We consider the main chemical species regarded as spec-                 where λ0 is a reference wavelength (here, 350 nm), σ0 is the
+trally active between 0.3−1.7µm in hot Jupiter atmospheres:             H2 -Rayleigh scattering cross section at the reference wave-
+H2, He, H2 O, CH4, NH3, HCN, CO, CO2, Na and K (Seager &                length (5.31 × 10−31 m2 ), a is the ‘Rayleigh-enhancement fac-
+Sasselov 2000; Madhusudhan et al. 2016c). We quantify the               tor’ and γ is the ‘scattering slope’. The first term in Equation
+abundance of each chemical species by its mixing ratio:                 6 accounts for scattering due to high-altitude hazes, whilst
+Xi ≡ ni /ntot , which we assume to be uniform in the observ-            the second term models the sharp cut-off in transmission
+able atmosphere. We ascribe a single mixing ratio for each              due to the high optical depths encountered inside clouds in
+species in the day-night terminator region of the atmosphere            the transit geometry (Fortney 2005).
+– effectively corresponding to the average limb abundance.                   POSEIDON accounts for the possibility of generalised
+     The molecular cross sections are pre-computed line-by-             azimuthally-dependant terminator cloud coverage (Figure
+line following the methodology outlined in Hedges & Mad-                1). In this work, we take N = 2 in Equation 1 and consider re-
+husudhan (2016) and Gandhi & Madhusudhan (submitted).                   gion 1 to contain clouds/hazes according to Equation 6 and
+We use the latest theoretical and experimental line lists               region 2 to be clear. In this limit, we recover the ‘patchy
+available, drawing from the HITEMP database for H2 O, CO                cloud’ case given in Line & Parmentier (2016)
+and CO2 (Rothman et al. 2010) and EXOMOL for CH4 ,
+                                                                        ∆λ = φ̄ δλ,cloudy + (1 − φ̄) δλ,clear                                        (7)
+HCN and NH3 (Tennyson et al. 2016). The pre-computed
+cross sections are binned down to a resolution of 1 cm−1 on             where we have defined φ̄1 ≡ φ̄, δλ,1 ≡ δλ,cloudy , δλ,2 ≡ δλ,clear
+a pre-defined temperature and pressure grid ranging from                and used φ̄2 = 1 − φ̄1 to make the correspondence clear.
+10−4 − 10 2 bar and 300 − 3500 K. Given a P-T profile, PO-              The reduced polar angle φ̄ then encodes the total terminator
+SEIDON interpolates these cross sections linearly in log-               cloud coverage (though the cloud need not be distributed
+pressure and temperature to those in each atmospheric layer.            continuously with a sharp boundary at the clear interface).
+
+                                                                                                                                 MNRAS 000, 1–20 (2017)
+                                                                                                           HD 209458b in New Light                5
+
+                        ×10 2
+                1. 56     a = 10 3         a = 10 2           a = 10 1                          γ = − 12      γ= −8         γ= −4
+Transit Depth
+
+
+
+
+                1. 52
+                1. 48
+                1. 44
+                1. 40
+                        ×10 2
+                1. 56     Pc = 10 −4 bar              Pc = 10 −3 bar     Pc = 10 0 bar          φ̄ = 1     φ̄ = 0. 5    φ̄ = 0
+Transit Depth
+
+
+
+
+                1. 52
+                1. 48
+                1. 44
+                1. 40
+                          0.4              0.8       1.2                 1.6                  0.4           0.8         1.2             1.6
+                                                λ (µm)                                                             λ (µm)
+  Figure 3. The variation of an R ≈ 10000 transmission spectrum (blue) with cloud/haze properties. The top panels show progressively
+  enhanced scattering in the optical due to hazes, whilst the bottom panels show the variation with the opaque cloud deck pressure (left)
+  and terminator cloud fraction (right). In all cases, the atmosphere is solar-composition at an isothermal temperature of 1400 K.
+
+
+
+  In clear regions, we arbitrarily set Pcloud = 50 bar (in order                     2.2   Statistical Retrieval
+  to ensure it has no effect on the transmission spectrum)
+  and consider scattering in the visible to be solely due to                         Ultimately, we are interested in extracting the underlying
+  molecular H2 - using the cross section given in Dalgarno &                         properties of an exoplanet atmosphere – i.e, the values of
+  Williams (1962).                                                                   the parameters underlying the forward model (P-T profile,
+       Figure 3 shows the effect of varying our cloud-                               chemistry, clouds etc.) – from observed transmission spec-
+  parameters (a, γ, Pcloud, φ̄) on a default fiducial transmis-                      tra. An additional question one must assess is the suitability
+  sion spectrum (blue) generated by the POSEIDON forward                             of the forward model itself in light of the data. These two
+  model. The top panels demonstrate that a and γ encode the                          tasks, parameter estimation and model comparison, can be
+  strength and slope, respectively, due to scattering, which                         accomplished within a Bayesian framework.
+  tends to manifest most prominently at visible wavelengths                                The basic architecture of our retrieval algorithm is de-
+  λ < 0.7µm. In contrast, the altitude of the opaque cloud                           picted in Figure 4. The atmosphere is encoded by a vector
+  and the cloud coverage along the terminator strongly influ-                        of underlying physical parameters. For a given parameter
+  ence spectra across both the optical and infrared. Raising                         combination, the forward model outputs a spectrum that
+  the cloud deck (lowering Pcloud ) results in an increased tran-                    is convolved with relevant instrument point spread func-
+  sit depth at all wavelengths, as the τ = 1 surface is pushed                       tions (PSF) and/or integrated over the respective instru-
+  to progressively higher altitudes. As φ̄ → 1, the base-level                       ment functions to produce predicted data points. At each
+  of the spectrum becomes increasingly flat until the one-                           point in parameter space, these predicted data points, de-
+  dimensional limit of a uniform cloud acting to shrink the                          noted by ymod , are compared with the observed data points,
+  transmitting annulus of the atmosphere is recovered.                               yobs , to compute the likelihood of the given set of parame-
+       With the combination of temperature structure, chem-                          ters. The likelihood in turn informs the choice of the next set
+  istry and cloud properties now all specified, Equation 1 can                       of parameters by the statistical retrieval algorithm, depicted
+  be computed and the transmission spectra evaluated. By                             on the right of Figure 4. The algorithm allows thorough ex-
+  specifying this model in terms of parameters, a large en-                          ploration of the entire multi-dimensional parameter space
+  semble of spectra can be evaluated for different atmospheric                       and computation of the Bayesian evidence – which quanti-
+  properties. We now turn to the essence of retrieval: the usage                     fies the suitability of the model itself. POSEIDON employs
+  of a statical algorithm to extract atmospheric properties.                         a nested sampling algorithm to accomplish this purpose.
+
+  MNRAS 000, 1–20 (2017)
+6       MacDonald & Madhusudhan
+
+                                                                     Table 1. Retrieval parameters and prior probabilities
+
+                                                                         Parameter          Prior                      Range
+
+                                                                         α1,2               Uniform                    0.02 to 1 K−1/2
+                                                                         T0                 Uniform                    800 to 1600 K
+                                                                         P1,2               Log-uniform                10−6 to 10 2 bar
+                                                                         P3                 Log-uniform                10−2 to 10 2 bar
+                                                                         Pref               Log-uniform                10−4 to 10 2 bar
+                                                                         Xi                 Log-uniform                10−10 to 10−2
+                                                                         a                  Log-uniform                10−4 to 10 8
+                                                                         γ                  Uniform                    −20 to 2
+                                                                         Pcloud             Log-uniform                10−6 to 10 2 bar
+                                                                         φ̄                 Uniform†                   0 to 1
+
+
+                                                                     †   For additional sectors, a Dirichlet prior is more appropriate.
+
+                                                                     unity, in the most general case a flat Dirchlet prior (uni-
+                                                                     form over a simplex subspace) is most appropriate. Here
+                                                                     we use the fact that we know a priori that the dominant
+Figure 4. Architecture of the atmospheric retrieval algorithm        component of hot Jupiter atmospheres is H2 − He to treat
+POSEIDON. A forward model is repeatedly called to generate           the remaining gases as trace species with log-uniform priors
+transmission specta for different parameter inputs – each selected   – this assumption must be relaxed for high mean molecular
+and guided by a nested sampling algorithm. The output is a set
+                                                                     weight atmospheres, such as those of super-Earths (Benneke
+of posterior samples and the Bayesian evidence.
+                                                                     & Seager 2012). Similarly, for a two-sector atmosphere we
+                                                                     need only ascribe a single uniform parameter φ̄1 , with the
+    We proceed to summarise the parametrisation of our               extent of the second sector automatically specified by the
+forward model in section 2.2.1, define the statistical aspects       unity summation condition.
+and terminology of atmospheric retrieval in section 2.2.2
+and, finally, describe the nested sampling statistical algo-
+rithm employed by POSEIDON in section 2.2.3.                         2.2.2        Bayesian Framework
+                                                                     Consider a set of forward models Mi described by an under-
+                                                                     lying set of physical parameters θ. Our a priori expectations
+2.2.1   Atmospheric Parametrisation
+                                                                     on the values of the parameters are encoded in the prior
+In this implementation, the POSEIDON forward model                   probability density function: p (θ |Mi ). By obtaining a set of
+is described by up to 16 parameters: 7 for the                       observations y obs , we can formally update our knowledge on
+terminator P-T profile, 5 for the terminator chem-                   the values of these parameters via Bayes’ theorem
+istry (XH2 O , XCH4 , XNH3 , XHCN , XNa ) and a 4-parameter
+                                                                                            p (y obs |θ , Mi ) p (θ |Mi ) L (y obs |θ , Mi ) π (θ |Mi )
+cloud/haze description. The allowed range and Bayesian               p (θ |y obs , Mi ) =                                ≡
+prior used for each parameter are given in Table 1. Note                                           p (y obs |Mi )               Z (y obs |Mi )
+that we have restricted our choice of molecules to those ex-                                                                                   (8)
+pected to dominate absorption in the WFC3 bandpass (see
+                                                                     where in the equivalency we have defined the conven-
+Figure 2), thus the retrieval results we present do not include
+                                                                     tional notation for the likelihood function, L, prior, π, and
+XCO and XCO2 . We have further elected not to describe the K
+                                                                     Bayesian evidence, Z. The quantity on the left-hand side is
+abundance by an additional parameter, given the simplicity
+                                                                     the posterior probability density function, which quantifies
+of our current alkali cross section implementation, instead
+                                                                     our knowledge on the values of the parameters of model Mi
+fixing the K/Na ratio to the solar value (≈ 6.4 × 10−2 ). Since
+                                                                     following an observation. The priors for each parameter are
+we focus on hot Jupiters, we assume a H2 − He dominated
+                                                                     given in Table 1, whilst the likelihood – a measure of the
+atmosphere with a fixed He/H2 ratio of 0.17.
+                                                                     plausibility of the forward model producing the observed
+      We elect for generous ‘uninformative’ priors. A uniform
+                                                                     data for a choice of model parameters – is given, for obser-
+prior probability distribution (section 2.2.2) is ascribed to
+                                                                     vations with independently distributed Gaussian errors, by
+parameters expected to vary by less than two orders of mag-
+nitude, whilst a uniform-in-the-logarithm prior is used for
+                                                                                            N
+                                                                                                                                             !
+parameters expected to vary over many orders of magni-                                      Öobs
+                                                                                                     1            [yobs, k − ymod, k (θ)]2
+tude. We elect in this initial work to restrict ourselves to         L (y obs |θ , Mi ) =          √     exp −                                   (9)
+                                                                                            k=1     2πσk                    2σk2
+N = 2 atmospheric sectors, in which case only 1 parameter,
+φ̄, is required to describe two-dimensional effects. An addi-        where y mod (θ) are the set of (binned) model data points
+tional subtlety in the choice of these priors must be made           produced by convolving the output of the forward model
+explicit: since both the mixing ratios Xi and the reduced            with the relevant instrument PSFs and integrating over the
+polar extent φ¯i are subject to the constraint of addition to        corresponding instrument functions.
+
+                                                                                                                    MNRAS 000, 1–20 (2017)
+                                                                                      HD 209458b in New Light                 7
+     The Bayesian evidence is the key quantity employed in       multi-dimensional integral in Equation 10, and so renders
+Bayesian model comparison. From Equation 8, we see that it       Bayesian model comparison challenging. Atmospheric re-
+is simply the normalising factor that ensures the integral of    trieval is currently undergoing a phase-transition, with the
+the posterior probability density over the entire parameter      technique of nested sampling (Skilling 2004) – which allows
+space evaluates to unity                                         efficient computation of both the Bayesian evidence in addi-
+                 ∫                                               tion to providing posterior samples for parameter estimation
+Z (y obs |Mi ) =   L (y obs |θ , Mi ) π (θ |Mi ) dθ     (10)     – now utilised in the majority of applications (Benneke &
+                 all θ
+                                                                 Seager 2013; Benneke 2015; Waldmann et al. 2015a; Line &
+The value of the evidence can be qualitatively understood as     Parmentier 2016; Lupu et al. 2016; Lavie et al. 2016).
+a ‘figure of merit’ that is maximised by models with a high            POSEIDON implements the multimodal nested sam-
+likelihood in a compact parameter space (Trotta 2008). To        pling algorithm MultiNest (Feroz & Hobson 2008; Feroz
+see this, consider the addition of a new parameter to a model.   et al. 2009, 2013) via the Python wrapper PyMultiNest
+By extending the dimensionality of the parameter space,          (Buchner et al. 2014). MultiNest computes the Bayesian ev-
+the value of the prior probability density π will be diluted     idence numerically by transforming Equation 10 to a one-
+across this additional volume. The evidence for this more        dimensional integral; evaluated by sweeping through pro-
+complex model will then only increase if the new volume          gressively increasing iso-likelihood contours containing a set
+contains previously unsampled regions of high likelihood. In     of ‘live points’ drawn from progressively shrinking ellipsoids.
+contrast to simply fitting a spectrum, the Bayesian evidence     The full history of these samples serves to widely chart
+provides an automatic implementation of Occam’s Razor by         the posterior – see Benneke & Seager (2013) for a detailed
+penalising models with unjustified complexity.                   discussion of the algorithm. A notable strength of Multi-
+      The quantitative utility of the evidence becomes clear     Nest in the context of atmospheric retrieval is its ability
+when using Bayes’ theorem to consider the relative proba-        to navigate significantly non-Gaussian, degenerate and non-
+bility of two competing models in light of the data              trivially curved posteriors, in addition to being fully paral-
+p (Mi |y obs )   Z (y obs |Mi ) p (Mi )        p (Mi )           lelised for cluster computing.
+              =                      ≡ Bi j          (11)          By coupling the POSEIDON forward model to Multi-
+p M j y obs      Z y obs M j p M j             p Mj
+                                                                 Nest, we are able to assess the plausibility of a wide variety
+where in the equivalency we have defined the Bayes factor        of physical phenomena (e.g. detections of chemical species,
+for model i vs. model j. We assume the final factor, express-    hazes, clear vs. cloud-free atmospheres). For each model, we
+ing their a priori odds ratio, to be unity. Thus the ratio       derive the posterior probability distributions of the under-
+of the evidences between two models allows the adequacy          lying parameters, which typically requires the evaluation of
+of the models themselves to be assessed. Values of at least      many millions of spectra to obtain robust parameter esti-
+Bi j = 3, 12, 150 are often interpreted as ‘weak’, ‘moderate’    mates. Now that our retrieval framework has been estab-
+and ‘strong’ detections in favour of Mi over M j (Trotta 2008;   lished, we proceed to demonstrate its effectiveness.
+Benneke & Seager 2013). The Bayes factor can in turn be
+related to the commonly used frequentist measure of sigma-
+significance (Selke et al. 2001), which we also communicate
+when presenting Bayes factors during model comparison.
+                                                                 3     VALIDATION
+     Once an adequate model is identified via Bayesian
+model comparison, one can then constrain the parameters          There are two key steps to validate a retrieval code: i) verify
+within the chosen model. This is accomplished by drawing         that the forward model outputs correct spectra; ii) success-
+samples from the posterior (Equation 8) and marginalising        fully retrieve the atmospheric state underlying a simulated
+(integrating) over the full range of the other parameters. The   dataset produced by the forward model. Tests of this man-
+resulting probability density histograms for each parameter      ner enable the accuracy and reliability of a retrieval code
+encode our knowledge of the underlying physics of the at-        to be established, as well as bringing to light any potential
+mosphere. Strictly speaking, the Bayesian evidence is not        biases or degeneracies in the results that could impact the
+required if parameter estimation is the only goal (as Z only     interpretation of real spectra.
+normalises the posterior), though the implicit assumption in
+this case is that the model itself is ‘correct’.
+
+                                                                 3.1    Forward Model Validation
+2.2.3   Nested Sampling
+                                                                 Prior to the generation of a simulated dataset, we under-
+The statistical algorithms employed by retrieval codes are       took an internal comparison between the POSEIDON for-
+becoming increasingly sophisticated. Early retrievals used       ward model and that utilised in Madhusudhan et al. (2014b).
+grid-based parameter space exploration (Madhusudhan &            Though the radiative transfer schemes and parametric P-
+Seager 2009) or optimal estimation techniques (Lee et al.        T profiles in both models are identical, to make a direct
+2012; Line et al. 2012; Barstow et al. 2013) that do not allow   comparison the cloud and haze parametrisation built into
+for full marginalisation of the posterior. Rigorous parameter    POSEIDON was set to a cloud-free atmosphere (i.e. φ̄ = 0)
+estimation in a Bayesian framework was enabled by the inte-      and we temporarily replaced our new cross sections with
+gration of Markov Chain Monte Carlo (MCMC) algorithms            those employed in Madhusudhan et al. (2014b). We tested
+into retrieval codes (e.g. Madhusudhan et al. 2011; Benneke      our model over a range of parameters, finding only a minor
+& Seager 2012; Line et al. 2013). However, these techniques      offset (∼ 10−5 ) in the transit depth due to the higher order
+do not permit a computationally efficient evaluation of the      numerical methods employed by POSEIDON.
+
+MNRAS 000, 1–20 (2017)
+8            MacDonald & Madhusudhan
+                                2
+                    1. 56 ×10
+                                True Model                 Retrieved Binned
+                                Retrieved Model            Simulated Data                                                       6
+                    1. 54
+                                                                                                                                5
+                    1. 52                                                                                                       4
+    Transit Depth
+
+
+
+
+                                                                                                                                     Scale Heights
+                    1. 50                                                                                                       3
+                                                                                                                                2
+                    1. 48                                                                   10 -6
+                                                                                            10 -5                               1
+                                                                                            10 -4
+                                                                                            10 -3
+                    1. 46                                                                                                       0
+
+                                                                                  P (bar)
+                                                                                            10 -2
+                                                                                            10 -1
+                                                                                            10 0                                -1
+                    1. 44                                                                   10 1
+                                                                                            10 2
+                                                                                                 800   1200   1600     2000     -2
+                                                                                                         T (K)
+                    1. 42
+                         0.2    0.4    0.6         0.8        1.0         1.2               1.4        1.6       1.8          2.0
+                                                               λ (µm)
+Figure 5. Validation of POSEIDON’s ability to retrieve a spectrum and P-T profile from a synthetic data set. Main figure: a high
+resolution (R ≈ 10000) spectrum is generated by the forward model, convolved with the WFC3 G141 & STIS G430 / G750 PSFs and
+integrated over the corresponding instrument functions to produce binned synthetic model points. Gaussian errors of 120ppm and 40ppm
+in the optical and near-infrared are added to create synthetic observations, shown in green. The yellow diamonds are the median binned
+model points resulting from the retrieval. The red and blue curves are Gaussian smoothed representations of the true spectrum and
+median retrieved spectrum, respectively. The dark and light purple regions indicate 1σ and 2σ confidence regions in the transit depth
+at each wavelength, derived from 10,000 random samples drawn from the posterior distribution. The number of equivalent scale heights
+above (R p /R∗ )2 is computed with respect to the median retrieved photosphere temperature. Inset: retrieved terminator P-T profile. The
+red and blue curves are the true and median retrieved temperature profiles, respectively, the purple regions 1σ and 2σ confidence regions
+for the temperature in each layer and the red region the 1σ extent of the near-infrared photosphere (τ = 1 at 1.5µm).
+
+
+
+3.2          Retrieval Validation                                      observations. We first convolved the high-resolution spec-
+                                                                       trum with the relevant PSFs for the HST STIS (G430/G750)
+We now proceed to demonstrate the typical results from
+                                                                       and WFC3 (G141) instruments and integrated over the cor-
+an application of the POSEIDON retrieval code to a given
+                                                                       responding instrument functions to produce a set of low-
+dataset. The goal here is to start with a synthetic data set,
+                                                                       resolution binned spectral points at the same wavelength lo-
+based on a known model spectrum, and use POSEIDON to
+                                                                       cations as the HD 209458b data given in Sing et al. (2016).
+retrieve the underlying model parameters. This allows us to
+                                                                       We added Gaussian errors at the levels of 120ppm and
+test how well the parameters can be obtained.
+                                                                       40ppm in the visible and near-infrared respectively to pro-
+     We first generated a high-resolution fiducial solar-
+                                                                       duce simulated STIS and WFC3 data points. The combined
+composition transmission spectrum, using the planetary
+                                                                       dataset served as the input to POSEIDON.
+properties of HD 209458b. The P-T profile parameters were
+chosen to produce a monotonically decreasing temperature                    We initialised multiple nested sampling runs with 1,000-
+with altitude, such that the temperature in the photosphere            8,000 live points in order to confirm consistency. To ef-
+(P ∼ 10−2 bar) is around that of the planetary equilibrium             ficiently compute the millions of models required to ade-
+temperature (Tphot ≈ 1400 K). We ascribed a cloud cover-               quately explore the entire 16 dimensional parameter space,
+age of 40 per cent to the terminator, with cloudy regions              we evaluated transmission spectra at 2000 wavelengths uni-
+consisting of a high altitude opaque cloud deck at 0.1 mbar            formly spaced over the range 0.2-2.0 µm. We show the full
+subsumed in a uniform-with-altitude haze. The values of the            posterior for the retrieval with 4,000 live points in Figure
+physical parameters used to produce the spectrum are given             6. We find that this number of live points offers an opti-
+in the embedded table in Figure 6.                                     mum trade-off between minimising the error in the com-
+     With the spectrum generated, we produced a simulated              puted Bayesian evidence (∆ ln Z ≈ 0.05) and optimising the
+dataset at a precision commensurate with currently available           overall time necessary to reach the convergence criteria.
+
+                                                                                                                     MNRAS 000, 1–20 (2017)
+                                                                                             HD 209458b in New Light                  9
+
+
+
+
+Figure 6. Full posterior distribution from POSEIDON’s retrieval of the atmospheric properties underlying the synthetic data in Figure 5.
+Main figure: corner plot depicting correlations between pairs of retrieved parameters and marginalised histograms for each parameter.
+The red dashed lines and green squares indicate the true values of each parameter. Table inset: the true parameter values used to
+generate the simulated dataset and the corresponding median retrieved values. All parameters are correctly retrieved to within 1σ.
+
+
+     The median retrieved spectrum shows excellent agree-              file to < 50 K. Indeed, the 1σ extent of the profile is tightly
+ment with the true spectrum. Figure 5 shows that they are              constrained to ∼ 100 K, with the contours matching the over-
+coincident throughout the spectral range 0.3-2.0 µm to <               all shape of the profile with altitude. As expected, the con-
+40ppm precision – even where there is limited data cover-              straint becomes tighter around the photosphere (P ∼ 10−2
+age. The WFC3 bandpass is constrained even more tightly,               bar), where the information content is greatest, and expands
+typically to < 20ppm precision. The only region of signifi-            at altitudes away from those probed in transmission. This
+cant deviation is in the UV below 0.3 µm, where there are              demonstrates that the terminator P-T profile shape can be
+no data points to inform the retrieval.                                correctly inferred from high-precision transmission spectra.
+     The true P-T profile agrees with median retrieved pro-                  Figure 6 demonstrates that POSEIDON correctly re-
+
+MNRAS 000, 1–20 (2017)
+10      MacDonald & Madhusudhan
+trieves all the parameters used to generate our simulated         Table 2. Bayesian Model Comparison of the Terminator Cloud
+dataset to 1σ. The most tightly constrained parameters are        Distribution on HD 209458b
+the abundances of H2 O and CH4 , which are on the order of
+0.2 dex. Where absorption signatures of a molecular species        Model            Evidence     Best-fit    Bayes Factor Detection
+are not deemed necessary to explain the data, such as with                           ln (Zi )     χr,min
+                                                                                                   2             B0i       of Ref.
+the low NH3 and HCN abundances, the posterior retains the          Patchy Clouds      953.16       1.45           Ref.          Ref.
+flat shape of the prior below an established upper bound.
+                                                                   Uniform Clouds 944.91           1.52         3.8 × 10 3     4.5σ
+Though the mode of the cloud deck pressure is coincident
+with the true value, and the terminator cloud fraction is          Cloud Free         940.47       1.62         3.3 × 10 5     5.4σ
+sharply localised, the haze properties remain relatively un-       No Haze            949.57       1.57            36          3.2σ
+constrained at the noise level of the optical data. This is un-    Fixed Fraction     953.60       1.44           0.65         N/A
+surprising, as light transmitting through the relatively small
+fraction of the model atmosphere above the 0.1 mbar cloud
+                                                                  Notes : The ‘fixed fraction’ model has φ̄ held at the best fit value
+deck will be insensitive to the haze. Indeed, the small tails
+                                                                  from the ‘patchy clouds’ model (0.47). The ‘no haze’ model is a
+in the chemical abundances to higher values can be seen as        patchy cloud model that considers only H2 -Rayleigh scattering
+stemming from a weak correlation with the possibility of          in cloudy regions. χr,min
+                                                                                      2     is the minimum reduced chi-square. An
+strong (a ≈ 10 6 ) hazes. For data where the scattering slope     nσ detection (n ≥ 3) indicates the degree of preference for the
+can be readily resolved, we do not see this tail.                 reference model over the alternative model.
+
+
+3.2.1   Breaking Cloud-Composition Degeneracies
+Chemical inferences are relatively independent of the val-
+ues of the cloud parameters. This can be seen in Figure 6
+by the roughly horizontal correlations between the detected
+chemical abundances and cloud properties. This is enabled
+by the clear sector of the terminator, which allows POSEI-
+DON to disentangle the reference pressure from that of the
+cloud deck and hence break the degeneracy between uniform
+clouds and chemistry. To reiterate: non-uniform termina-
+tor cloud coverage enables precise determination of chemical
+abundances from transmission spectra.
+     Having verified POSEIDON’s ability to correctly re-
+trieve atmospheric properties from high-precision transmis-
+sion spectra, we now turn our attention towards the observed
+transmission spectrum of HD 209458b.
+
+
+
+4    RESULTS: APPLICATION TO HD 209458B
+We here report the first application of POSEIDON to an ex-
+oplanet transmission spectrum. Specifically, we consider the
+visible & near-infrared spectrum of HD 209458b presented in
+Sing et al. (2016), as this is the highest quality transmission
+spectrum presently available. Our retrieval, which includes       Figure 7. HD 209458b’s terminator cloud properties, retrieved
+observations over the range ∼ 0.3 − 1.7µm taken by the HST        within the ‘patchy clouds’ model (see Table 2). Main figure: cor-
+STIS and WFC3 instruments, is the most extensive to date,         ner plot depicting correlations between pairs of derived parame-
+involving the computation of an unprecedented 108 spectra.        ters and marginalised histograms for the values of each parameter
+     We ran a comprehensive suite of retrievals spanning          extracted by the retrieval. Table inset: median retrieved cloud
+the model space of cloudy atmospheres. Four different             parameters and 1σ confidence levels.
+cloud/haze prescriptions were considered: partial cloud cov-
+erage (both with and without hazes), uniform clouds and
+                                                                  4.1   Cloud Properties
+cloud-free atmospheres. Within each cloud prescription
+we performed nested model comparisons, whereby multi-             We detect the presence of partial cloud coverage across the
+ple retrievals are performed with chemical species selec-         terminator of HD 209458b. Table 2 summarises the results
+tively removed to evaluate their detection significances. This    of our Bayesian model comparison, which indicates a 4.5σ
+amounts to 8 independent retrievals, with ∼ 5 × 106 model         preference for the patchy cloud model over the uniform cloud
+computations each, for each cloud prescription, i.e. &108         model. The cloud-free model is ruled out to > 5σ when
+model computations in total. We finally report constraints        compared to the patchy cloud model and to 3.4σ when
+on the terminator chemical abundances and temperature             compared to uniform clouds. These detection significances
+profile for the cloud model most preferred by the data. We        can be understood by examining the posterior of the patchy
+additionally illuminate how the assumed cloud model influ-        cloud retrieval (Figure 7), which indicates a cloud fraction
+ences the inferred chemical abundances.                           of φ̄ = 0.57 +0.07
+                                                                               −0.12
+                                                                                     . Given that the cloud fraction is closer to 1
+
+                                                                                                            MNRAS 000, 1–20 (2017)
+                                                                                                  HD 209458b in New Light                        11
+
+                            2
+                1. 56 ×10
+                                                                                                               Best-fit Model
+                                                                                                               Binned Model           6
+                1. 54                                                                                          Data
+                                                                                                                                      5
+                1. 52                                                                                                                 4
+Transit Depth
+
+
+
+
+                                                                                                                                           Scale Heights
+                1. 50                                                                                                                 3
+                                                                                                                                      2
+                1. 48                                                                                                                 1
+                1. 46                                                                                                                 0
+                                                                                                                                      -1
+                1. 44
+                                                                                                     HD 209458b                       -2
+                1. 42
+                     0.2     0.4         0.6          0.8          1.0         1.2          1.4          1.6         1.8          2.0
+                                                                    λ (µm)
+  Figure 8. POSEIDON’s retrieval of the visible & near-infrared transmission spectrum of HD 209458b. The observed transit depth is
+  indicated by green circles with error bars. The dark red curve is a Gaussian smoothed representations of the best-fit retrieved spectrum.
+  The yellow diamonds are the median binned model points produced by the retrieval. The dark and light purple regions indicate 1σ
+  and 2σ confidence regions (at R ≈ 10000) in the transit depth at each wavelength derived from 10,000 random sample draws from the
+  posterior distribution. The black dotted line indicates the value of (R p /R∗ ) 2 . The number of equivalent scale heights above this reference
+  baseline is computed with respect to the median retrieved photosphere temperature (see section 4.3).
+
+
+
+  than 0, it is unsurprising that the Bayesian evidence of the              favour lower temperature solutions (e.g., see Tsiaras et al.
+  uniform cloud model exceeds that of the cloud-free model.                 2016b)
+  Even after marginalising over the other parameters, the pos-                    We infer a high altitude (∼ 0.01 − 0.1 mbar) cloud deck
+  terior probability distribution of φ̄ is inconsistent with val-           on the cloudy fraction of the terminator. Above this cloud
+  ues of 0 or 1 (5σ range: 0.14 − 0.77); reinforcing the large              deck, we report a moderate detection (3.2σ) of high-altitude
+  penalty the Bayesian evidence suffers when forced to con-                 hazes. The necessity of strongly enhanced Rayleigh scatter-
+  sider models fixed at these values. As one final assessment               ing (∼ 5, 000 − 100, 000 × H2 -Rayleigh) is visibly apparent
+  of the presence of partial clouds, we conducted an additional             in Figure 8 from the steep increase in the transit depth to-
+  retrieval where the cloud fraction was held fixed at the best             wards shorter wavelengths. In addition to the high strength
+  fit (min χr2 ) value from the patchy cloud retrieval (φ̄ ≈ 0.47).         of the scattering coefficient, the generalised slope is remark-
+  This model, the ‘fixed fraction’ model in Table 2, possess                ably negative, tending to prefer values towards the lower
+  the largest value of the Bayesian evidence amongst our cloud              edge of the prior. The presence of such a strong scattering
+  models and hence reinforces our assertion that patchy clouds              cross section at these altitudes suggests two immediate pos-
+  are favoured by the data.                                                 sibilities: i) incredibly light particles capable of being lofted
+                                                                            to these altitudes by vertical mixing; ii) continuous replen-
+       The detection significance of patchy clouds is found to              ishment of the species at altitude (e.g. by photochemical
+  be somewhat sensitive to the lower limit of the temperature               reactions).
+  prior considered. Identical retrievals with a lower limit on                    In what follows, we select the ‘fixed fraction’ cloud
+  T0 of 400 K result in values of ln Z of 949.35 and 947.17                 model, unless otherwise stated. This is the model that max-
+  for uniform clouds and cloud-free atmospheres respectively.               imises the Bayesian evidence, and thus holds the greatest
+  The corresponding detection significances for patchy clouds               sway in light of the data. We display the full posterior of
+  are 3.2 σ and 3.8 σ, respectively. This effect is caused by a             this model in Figure 9. Note in particular that the values
+  tendency for both cloud-free and uniform cloud models to                  of the cloud parameters (and their associated errors) in this
+
+  MNRAS 000, 1–20 (2017)
+12     MacDonald & Madhusudhan
+
+
+
+
+Figure 9. Full posterior distribution from POSEIDON’s retrieval of the transmission spectrum of HD 209458b. Main figure: corner
+plot depicting correlations between pairs of retrieved parameters and marginalised histograms for the values of each parameter extracted
+by the retrieval. The abundances of Na and H2 O are tightly constrained, relatively independently of the clouds parameters – vindicating
+the prediction from the synthetic data retrieval shown in Figure 6 and discussed in section 3.2.1. Table inset: median retrieved values
+and 1σ confidence levels for each parameter, following marginalisation over the other 14 dimensions of the parameter space.
+
+
+model remain consistent to within 1σ of the values shown               the cloud model that is supported by the data, in the next
+in Figure 7. This indicates that the uncertainty induced by            section we will demonstrate how the inferred values and con-
+allowing the cloud fraction to vary as a free parameter does           straints on the retrieved chemical abundances crucially de-
+not overly effect the inferences of the remaining cloud pa-            pend on the assumed cloud model.
+rameters compared to the case when it is fixed at the best
+fit value. In order to illustrate the importance of selecting
+
+
+                                                                                                             MNRAS 000, 1–20 (2017)
+                                                                                                                                 HD 209458b in New Light                             13
+                                 1.0                                 1.0                            1.0                                       1.0
+Probabilitydensity(normalised)
+
+
+
+
+                                                   Cloud Free
+                                 0.8                                 0.8             Solar H 2 O    0.8                                       0.8
+                                                   Partial Clouds
+                                 0.6               Uniform Clouds    0.6                            0.6                                       0.6
+
+                                 0.4                                 0.4                            0.4                                       0.4
+
+                                 0.2                                 0.2                            0.2                                       0.2
+
+                                 0.0 7       6     5    4    3      2 0.06.0 5.5 5.0 4.5 4.0 3.5 3.00.010    9      8   7    6   5      4   3 0.010    9     8    7     6   5    4      3
+                                                 log(XNa )                     log(XH2 O )                         log(XNH3 )                                log(XHCN )
+
+Figure 10. Marginalised posterior distributions of the chemical abundances on the terminator of HD 209458b. The red, green and blue
+histograms are inferences from the ‘cloud-free’, ‘fixed fraction’ and ‘uniform clouds’ models summarised in Table 2. H2 O, Na / K and
+NH3 / HCN are detected in all three models (Table 3). NH3 is detected in both the cloud-free and uniform cloud models at confidence
+levels of 4.9σ and 3.3σ respectively. All three models are inconsistent with a solar water abundance (indicated by the dashed orange
+line at log(XH2 O ) = -3.3) at > 3σ confidence. The uniform cloud model is biased to higher abundances (see text for discussion), whilst
+the cloud-free model is consistent with the abundances from the preferred partial cloud model. The cloud-free model underestimates the
+uncertainty in the derived abundances. For clarity, we do not show the posterior of the ‘patchy clouds’ model of Table 2 (which is almost
+identical to that of the ‘fixed fraction’ model). We also do not show CH4 , as it is unconstrained in all our retrievals (e.g. Figure. 9).
+
+
+4.2                                    Chemistry                                                      Table 3. Bayesian Model Comparison of the Chemistry on the
+                                                                                                      Terminator of HD 209458b
+4.2.1                                    Detections
+We confirm previous detections of Na (Charbonneau et al.                                                  Model             Evidence        Best-fit       Bayes Factor Detection
+2002; Snellen et al. 2008) and H2 O (Deming et al. 2013) in                                                                  ln (Zi )        χr,min
+                                                                                                                                              2                B0i        of Ref.
+the transmission spectrum of HD 209458b. Our nested model                                                 Full Chemistry 953.60              1.44                Ref.           Ref.
+comparison establishes the presence of H2 O and an alkali
+                                                                                                          No H2 O / CH4      904.62          2.35            1.9 × 10 21        10.1σ
+absorber (Na / K) at 9.1σ and 7.3σ confidence, respectively
+(Table 3). We do not detect CH4 , though we establish at                                                  No H2 O            914.62          2.14            8.4 × 10 16        9.1σ
+> 10σ confidence that the presence of either CH4 or H2 O                                                  No Na / K          928.92          1.93            5.2 × 10 10        7.3σ
+is required (due to their overlapping absorption features at                                              No NH3 / HCN       948.37          1.53                186            3.7σ
+1.15 µm and 1.40 µm – see Benneke & Seager 2013, and                                                      No NH3             952.80          1.44                2.2            N/A
+Figure 2).                                                                                                No HCN             953.35          1.42                1.3            N/A
+     We additionally detect the presence of nitrogen chem-
+                                                                                                          No CH4             954.01          1.42                0.7            N/A
+istry (in the form of NH3 and/or HCN) at 3.7σ confidence.
+The Bayes factor of the model including nitrogen chemistry
+compared to the model without is 186 - indicating ‘strong                                             Notes : The ‘full chemistry’ model includes opacity due to
+evidence’ in favour of the presence of NH3 and/or HCN on                                              H2, He, Na, K, H2 O, CH4, NH3, HCN and corresponds to the ‘fixed
+the Jeffreys’ scale. This detection is robust to the assumed                                          fraction’ cloud model given in Table 2. χr,min
+                                                                                                                                               2     is the minimum re-
+cloud model, rising to 4.9σ and 7.7σ in uniformly cloudy                                              duced chi-square. An nσ detection (n ≥ 3) indicates the degree
+                                                                                                      of preference for the reference model over the alternative model.
+and cloud-free models, respectively. In all cases, the chem-
+ical detections and confidences are insensitive to the lower
+limit on the temperature prior.
+     When considering the partial cloud model preferred by                                            report are amongst the most precise ever obtained from an
+the data (Table 2), we are unable to distinguish between the                                          exoplanet transmission spectrum (∼ 0.3 dex for H2 O). This is
+presence of NH3 and HCN. This is due to the effect of par-                                            despite our marginalisation over two-dimensional terminator
+tial clouds in altering the slopes of absorption features (see                                        cloud coverage, due to POSEIDON’s ability to break the
+Figure 3). However, in both cloud-free and uniformly cloudy                                           degeneracy between clouds and chemistry (Section 3.2.1).
+models this degeneracy is lifted and NH3 is detected at 4.9σ                                          We explore how the assumed cloud distribution affects the
+(B0i = 22,000) and 3.3σ (B0i = 58) confidence respectively.                                           inferred abundances in section 4.2.4.
+We do not detect HCN in the cloud-free or uniformly cloudy                                                 The terminator of HD 209458b is inconsistent with a
+models, obtaining flat abundance posteriors with established                                          solar H2 O abundance. This is established at > 5σ con-
+upper limits of ∼ 10−6 and 10−4 respectively. The influence                                           fidence for both partial cloud and cloud-free models and
+of nitrogen chemistry on the transmission spectrum is shown                                           at > 3σ confidence for uniform clouds. The retrieved
+in Figure 11 and discussed further in section 4.2.3.                                                  value, log(XH2 O ) = −5.24 +0.36
+                                                                                                                                 −0.27
+                                                                                                                                       , is remarkably consistent with
+                                                                                                      the
+                                                                                                       values reported by both Madhusudhan et al. (2014b)
+                                                                                                       −5.27 +0.65
+                                                                                                             −0.16
+                                                                                                                    and Barstow et al. (2017) (−5.3 to −5.0). This
+4.2.2                                    Abundance Constraints
+                                                                                                      is unsurprising, as the observed spectrum (Figure 8) shows
+We report our constraints on the chemical abundances on                                               the amplitude of the H2 O absorption feature at 1.4 µm is
+HD 209458b’s terminator in Figure 10. The abundances we                                               only 2 scale-heights – whereas a solar composition atmo-
+
+MNRAS 000, 1–20 (2017)
+  14            MacDonald & Madhusudhan
+
+                            2
+                1. 51 ×10
+                            Best-fit Model
+                            NH 3 → HCN                                  HD 209458b                                                3
+                1. 50       No NH3 / HCN
+                            Binned Model
+                            Data
+                1. 49                                                                                                             2
+Transit Depth
+
+
+
+
+                                                                                                                                      Scale Heights
+                1. 48
+                                                                                                                                  1
+                1. 47
+
+                1. 46                                                                                                             0
+                                                        Hubble WFC3
+                1. 45
+                     1.0    1.1      1.2        1.3         1.4        1.5        1.6        1.7        1.8        1.9        2.0
+                                                                  λ (µm)
+  Figure 11. Evidence of nitrogen chemistry on the terminator of HD 209458b. The observed transit depth is indicated by green circles
+  with error bars. The best fit spectrum (2ppm NH3 ) is shown in red at a resolution of R ≈ 10000. The yellow diamonds are the binned
+  model points corresponding to the best-fit spectrum. The black spectrum is a model identical to the best fit with the abundances of
+  NH3 and HCN interchanged (such that HCN becomes the dominant nitrogen-bearing species). The blue spectrum is a model identical
+  to the best fit with NH3 and HCN removed. The dark red, black and blue curves are Gaussian smoothed representations of the high-
+  resolution spectra with corresponding colours. Performing full atmospheric retrievals, exploring our entire parameter space of chemistry,
+  temperature structure and clouds/hazes, establishes that the model including NH3 and HCN (red) is preferred by the data over models
+  with no nitrogen chemistry at 3.7σ confidence. The primary evidence for a nitrogen-bearing species comes from the additional absorption
+  over the spectral range ∼ 1.45 − 1.70 µm.
+
+
+  sphere at a similar temperature and cloud coverage fraction            higher Bayes factor in Table 3) that the presence of NH3
+  would give ∼ 5 scale heights (Figure 5).                               is marginally preferred over HCN when considering partial
+        We demonstrate that the Na abundance can be reason-              cloud coverage. This symmetry is broken when considering
+  ably well-constrained (∼ 0.6 dex), despite the ∼ 120 ppm               cloud-free or uniformly cloudy models, both of which feature
+  errors in the optical STIS data. Whilst this serves as an              well-constrained NH3 and a flat posterior for HCN - explain-
+  important demonstration of principle, we caution against               ing the NH3 detections observed in these models. Given the
+  reading too much into the retrieved values. This is due to             combination of these high NH3 detection significances and
+  the simplicity of our treatment of the alkali cross sections in        the coincident peak of its abundance distribution between
+  the present work (see section 2.1.3). We will address precise          the cloud-free and the partial cloud models, we strongly sus-
+  alkali abundance constraints in future work.                           pect that it is this species, not HCN, that is the source of
+                                                                         the detected nitrogen chemistry.
+        The abundances of both NH3 and HCN show a sharp
+  peak at ∼ 10−6 with a tail towards lower abundances. The
+  abundance of ammonia is the best constrained at log(XNH3 ) =           4.2.3   Nitrogen Chemistry
+  −6.03 +0.46
+         −1.88
+               (0.01−2.7 ppm). The tails stem from the fact that
+                                                                         We now proceed to identify the absorption features giv-
+  either of these nitrogen-bearing species can explain the ob-
+                                                                         ing rise to our detection of nitrogen chemistry. In Fig-
+  served absorption features - if one has high abundance, the
+                                                                         ure
+                                                                          11 we show the effect on our best-fit spectrum (red)
+  other will have low abundance and vice versa. Ultimately
+  it is this long tail that prevents a unique determination of            log X[H2 O, CH4, NH3, HCN] = [−5.21, −8.63, −5.72, −8.39] of re-
+  the species causing the absorption. It can be seen from the            moving the NH3 and HCN. Given that NH3 is the dominant
+  lower probability density of the tail in Figure 10 (and the            nitrogen-bearing molecule for this spectrum, this amounts
+
+                                                                                                                MNRAS 000, 1–20 (2017)
+                                                                                         HD 209458b in New Light                15
+to an assessment of the impact of ammonia on near-infrared           to erroneously high values under the assumption of uniform
+transmission spectra.                                                clouds is a consequence of a fundamental degeneracy be-
+      The primary impact of NH3 absorption in the WFC3               tween clouds, hazes, the reference pressure and the chemi-
+bandpass is to raise the transit depth of HD 209458b by ∼            cal abundances. For uniform terminator cloud coverage, the
+5×10−5 compared to what would be expected from pure H2 O             cloud deck pressure, Pcloud and the pressure at the radius
+absorption (blue) over the spectral range ∼ 1.45 − 1.7 µm. A         of the planet, Pref , are equal, existing on a line in parame-
+secondary feature of magnitude ∼ 1 × 10−5 is seen between ∼          ter space without a unique solution. Defining Pref at a radii
+1.2 − 1.3 µm. These absorption features are readily identified       different to Rp merely offsets the line of degeneracy. This
+by an examination of the NH3 cross section (Figure 2), which         family of solutions determines the baseline of the spectrum
+is seen to dominate that of H2 O over these two regions. The         (Figure 8, black dotted line). When Pref and Pcloud are low-
+necessity of additional absorption is evident from the data          ered along this solution line, both the amplitude of spectral
+itself, as there are 4 data points elevated by 2σ and one point      features and the Rayleigh-enhancement factor can rise to
+elevated by 3σ above the model without nitrogen chemistry.           produce an identical spectrum. We have verified that this
+      We now offer suggestions on how to distinguish be-             biasing to higher abundances is an artefact of the uniform
+tween NH3 and HCN in transmission spectra when nitrogen              cloud model itself by running simulated retrievals with so-
+chemistry is detected. The difficulty inherent in this task is       lar Na abundances and confirming that the behaviour seen
+demonstrated in Figure 11, where the black curve shows the           in Figure 10 can be reproduced for synthetic data. We thus
+effect of interchanging the abundances of NH3 and HCN,               caution against the blind application of uniform cloud mod-
+such that HCN becomes the dominant nitrogen-bearing                  els; indeed, our results suggest that cloud-free models are a
+molecule. HCN causes an increase in the transit depth that is        better option if one solely wishes to estimate the chemical
+almost identical to that of NH3 from ∼ 1.53 − 1.6 µm (Figure         abundances of a transiting exoplanet to within 1σ
+2) , though it generally matches pure H2 O absorption out-                 We have shown that partial cloud coverage breaks the
+side this range. The degeneracy with NH3 may be lifted by            degeneracy between clouds and chemistry imposed artifi-
+high resolution observations in three regions of the WFC3            cially by the assumption of uniform clouds (section 3.2).
+bandpass: i) 1.2 − 1.32 µm; ii) 1.46 − 1.52 µm; iii) 1.6 − 1.7 µm.   Alternatively, this degeneracy may be broken by assuming
+Given that the difference between NH3 and HCN dominated              a priori knowledge of the scattering slope in the optical
+spectra are of the order of the error bars (35ppm), this is          (e.g Benneke & Seager 2012) or of the molecular/condensate
+pushing the frontier of current observational capabilities.          chemistry (Benneke 2015). The attraction of partial clouds
+      There is, however, another potential avenue that may           is that we do not have to make such assumptions, allowing
+enable the unique detection of NH3 / HCN with WFC3 ob-               us to directly retrieve cloud, haze, chemical and tempera-
+servations. Namely, the sharp NH3 posterior shown in Figure          ture properties of the atmosphere simultaneously. Though
+10’s cloud-free model suggests that genuinely cloud-free at-         we have shown that partial clouds enable precise determina-
+mospheres may allow highly robust detections of NH3 and/or           tion of the H2 O and CH4 abundances, and are preferred by
+HCN. We discuss this possibility further in what follows.            the Bayesian evidence at high significance, they complicate
+                                                                     the interpretation of nitrogen chemistry as they tend to ren-
+                                                                     der the slopes of molecular features more shallow (Figure 3,
+4.2.4   The Influence of Clouds on Chemical Abundances               bottom right). This decreases the magnitude of the transit
+We now proceed to quantify the extent to which the cloud             depth ‘gap’ induced by nitrogen chemistry over the range
+model assumed by a retrieval can influence the inferred              ∼ 1.45 − 1.70 µm (Figure 11) by broadening the width of the
+chemical abundances. We have already identified an innate            pure H2 O absorption feature.
+challenge in distinguishing between NH3 and HCN in par-                    Given these chemical and cloud inferences, we now pro-
+tially cloudy transmission spectra. We further saw in sec-           ceed to present our retrieved P-T profile of the terminator of
+tion 4.2.1 and Figure 10 that the detection significances and        HD 209458b. The combination of all three of these proper-
+abundance constraints depend crucially on the cloud model            ties in required to build a coherent picture of the conditions
+employed by retrievals.                                              on the terminator.
+     In general, our cloud-free abundances are artificially
+well constrained at lower values than those inferred by the
+                                                                     4.3   Temperature Structure
+preferred partial cloud model (though they remain consis-
+tent within 1σ). However, this suggests that planets with            The temperature structure on the terminator of HD 209458b
+genuinely low cloud coverage may permit strong detections            is not isothermal. If the data supported an isothermal profile,
+with precise abundance constraints. This is especially ev-           we would expect to see α1, 2 tending towards larger values,
+ident in the case of nitrogen chemistry, where our cloud-            which we do not observe (see Figure 9). Whilst unsurpris-
+free model clearly identifies the presence of NH3 at ≈ 5σ            ing from physical arguments and Global Circulation Model
+and constrains its abundance to log(XNH3 ) = −5.92 +0.10−0.11
+                                                              .      (GCM) simulations, this point merits emphasis. It is often
+We hence suggest that, even given current observational er-          assumed in transmission retrieval that with currently avail-
+rors, precise abundance determinations of nitrogen-bearing           able data: i) it is not possible to retrieve the shape of the
+molecules may be obtained on planets with low overall ter-           terminator P-T profile; ii) an isothermal profile does not
+minator cloud coverage.                                              overly affect the inferred abundances. Here we demonstrate
+     In contrast, the uniform cloud model tends to overes-           the invalidity of the first assumption for high-precision data,
+timate chemical abundances. This is strikingly apparent in           which was also examined by Barstow et al. (2013), and for
+the case of Na, which favours unphysical values towards the          a critical examination of the second we refer the reader to
+upper limit of the prior (10−2 ). The biasing of abundances          Rocchetto et al. (2016).
+
+MNRAS 000, 1–20 (2017)
+16            MacDonald & Madhusudhan
+          10 -6                                                     5     SUMMARY AND DISCUSSION
+                                        HD 209458b
+          10 -5                      Terminator PT Profile          In this work, we have established a framework for retrieving
+                                                                    properties of transiting exoplanet atmospheres with inho-
+                                                                    mogeneous clouds. As an initial demonstration, we applied
+          10 -4                                                     our new atmospheric retrieval algorithm POSEIDON to the
+                                                                    visible and near-infrared transmission spectrum of the hot
+          10 -3                                                     Jupiter HD 209458b. Our major findings are as follows:
+                                                                       • We have found a potential avenue to break degeneracies
+P (bar)
+
+
+
+
+                                   Photosphere
+          10 -2                                                     between clouds and chemistry. Such degeneracies are artifi-
+                                                                    cially imposed by assuming one-dimensional cloud coverage
+                                                                    and can be lifted by considering two-dimensional inhomoge-
+          10 -1
+                                                                    neous cloud distributions. This enabled us to demonstrate
+                                                                    precise determinations of the abundances of the prominent
+          10 0                                                      chemical species in a given spectral bandpass.
+                                                                       • We report the first detection of nitrogen chemistry in
+          10 1                                                      an exoplanet atmosphere – established at > 3.7σ confidence.
+                                                                    Both cloud-free and uniform cloud models identify NH3 as
+            2                                                       the probable cause of nitrogen-induced absorption observed
+          10800 1000 1200 1400 1600 1800 2000 2200 2400             over the range 1.45 − 1.7µm. The ammonia abundance is
+                                T (K)                               constrained to 0.01-2.7 ppm.
+                                                                       • The H2 O abundance on the terminator of HD 209458b
+Figure 12. POSEIDON’s retrieval of the terminator P-T profile       is 30 − 100× sub-solar (5-15 ppm). This is established by
+on HD 209458b. The dark blue curve represents the median P-T        a fully Bayesian exploration of ∼ 108 transmission spectra,
+profile, with the dark and light purple regions indicating the 1σ   including two-dimensional cloud/haze distributions.
+and 2σ confidence regions of the temperature in each layer (de-        • Partially cloudy models are favoured by a Bayesian
+rived from 10,000 random sample draws from the posterior). The      model comparison over both uniformly cloudy (4.5σ) and
+1σ extent of the near-infrared photosphere (τ = 1 at 1.5µm) is      cloud-free (5.4σ) models. The terminator cloud fraction is
+shown by the red shaded region. The median temperature in the       constrained to 57+7
+                                                                                      −12
+                                                                                          per cent.
+photosphere on the terminator, 1221 K, is approximately 200 K
+                                                                       • Scattering due to high-altitude (P < 0.05 mbar) hazes
+below the planetary equilibrium temperature, with the tempera-
+                                                                    is detected at 3.2σ.
+ture changing by ∼ 50 K across the photosphere.
+                                                                       • The terminator temperature structure of a transit-
+                                                                    ing exoplanet can be constrained using high-precision HST
+      Figure 12 shows our retrieved P-T profile. We high-           transmission spectra. The temperature in the line of sight
+light in red the near-infrared photosphere (τ = 1 at 1.5µm),        near-infrared photosphere is constrained to 1221+131
+                                                                                                                    −138
+                                                                                                                         K.
+as this is the region predominately probed in transmission.
+                                                                         We have demonstrated that a wealth of information may
+Notably, the temperature is not constant across the pho-
+                                                                    be extracted from currently available high-precision HST
+tosphere, changing by ∼ 50 K. By assuming an isothermal
+                                                                    transmission spectra. Our most interesting result is that
+profile, this behaviour, and its effect on molecular cross sec-
+                                                                    non-uniform terminator properties may provide an avenue
+tions, will not be captured. As expected intuitively, a tight
+                                                                    to extract additional information from exoplanet transmis-
+constraint on the temperature is obtained at these altitudes
+                                                                    sion spectra. Indeed, it appears that the consideration of
+(Tphot = 1221+131
+                −138
+                     K). The confidence regions naturally ex-
+                                                                    inhomogeneous cloud coverage may have represented ‘miss-
+pand away from the regions directly probed by the observa-
+                                                                    ing physics’ that enabled us to break degeneracies in an
+tions, particularly at pressures & 100 mbar where we would
+                                                                    otherwise underspecified problem. Exoplanet atmospheres
+usually expect the atmosphere to be opaque in slant geome-
+                                                                    are inherently multi-dimensional, and to treat them as one-
+try due to collisionally-induced opacity alone. Our retrieved
+                                                                    dimensional will at best miss key insights and at worse incur
+photospheric temperature is some 200 K colder than the
+                                                                    unnecessary degeneracies.
+planetary equilibrium temperature (Teq ≈ 1450 K). This is
+unsurprising, given that transmission spectra probe high al-
+titudes in the cooler terminator region. Again, we emphasise
+                                                                    5.1    Disequilibrium Nitrogen Chemistry
+that such inferences are made possible by the high-precision
+transmission spectrum.                                              Given what is known from solar system and brown dwarf
+      This profile represents the average terminator P-T pro-       studies, our detection of nitrogen chemistry in an exoplanet
+file. Strictly speaking, we expect this to be composed of two       atmosphere should come as no surprise. In particular, am-
+underlying profiles: a cooler profile in the cloudy terminator      monia is present both on Jupiter – in the form of high al-
+region and a warmer profile in the clear region – as conden-        titude clouds (Sato & Hansen 1979) – and in brown dwarf
+sates tend to form in cooler regions, where the P-T profile         atmospheres (e.g. Roellig et al. 2004; Saumon et al. 2006;
+may intersect additional condensation curves than in the            Cushing et al. 2008). Recently, Line et al. (2015) demon-
+warmer region. This averaging also explains the relatively          strated that NH3 can be detected on brown dwarfs using
+high-altitude photosphere, as the opaque cloud deck we in-          low-resolution near-infrared data, though they noted a lack
+fer at Pcloud ≈ 0.01 − 0.1 mbar in the cloudy region combines       of obvious spectral features leading to their detection. We
+with the cloud-free region to determine the τ = 1 surface.          demonstrated in Figures 2 and 11 that the absorption fea-
+
+                                                                                                        MNRAS 000, 1–20 (2017)
+                                                                                   HD 209458b in New Light                17
+tures contributing to our NH3 detection in the near-infrared    5.2   Implications for Formation Conditions
+are located over the ranges ∼ 1.45−1.7 µm and ∼ 1.2−1.3 µm.
+                                                                Recent years have seen increased interest in utilising elemen-
+Additionally, the fact that Madhusudhan et al. (2016a) re-
+                                                                tal ratios as formation diagnostics. In particular, the C/O
+ported sharp NH3 abundance constraints in a population
+                                                                ratio is often invoked in attempts to constrain planetary for-
+of three T-type brown dwarfs using WFC3 data alone fur-
+                                                                mation and migration pathways relative to the snowlines of
+ther supports our detection. We also note that the nitrogen-
+                                                                major condensates (e.g. Öberg et al. 2011; Madhusudhan
+bearing molecule HCN has been suggested, at low statistical
+                                                                et al. 2014c). Nitrogen chemistry offers complimentary di-
+significance, as a potential component in the atmosphere of
+                                                                agnostics, as enhanced N/H ratios are anticipated for plan-
+the super-Earth 55 Cancri e (Tsiaras et al. 2016a). However,
+                                                                ets forming further out in protoplanetary disks (Piso et al.
+as we have noted in section 4.2.1 our detection significance
+                                                                2016). Indeed, Piso et al. (2016) suggested that the N/O ra-
+of nitrogen chemistry varies dependant on the cloud model
+                                                                tio for planets forming in outer disks could be significantly
+employed – with the lowest confidence being that for the
+                                                                enhanced relative to the stellar value and to the C/O ratio.
+partial cloud model at 3.7σ. This sensitivity raises the pos-
+                                                                      Our present constraints on H2 O and NH3 suggest a sce-
+sibility that additional physical mechanisms not considered
+                                                                nario where the planet formed far out in the disk and mi-
+in our models could produce a similar effect to that which we
+                                                                grated to its present location by dynamical scattering. The
+attribute to nitrogen chemistry. To adequately address this
+                                                                sub-solar H2 O mixing ratio we find, despite the consider-
+will require a concerted effort with both the development
+                                                                ation of clouds/hazes, is inconsistent with an atmospheric
+of increasingly sophisticated retrieval forward models along-
+                                                                composition of solar elemental abundances. Either a signifi-
+side additional observations with sufficiently high precision
+                                                                cantly sub-solar overall metallicity or super-solar C/O ratio
+to resolve the differences between models with and without
+                                                                are required to explain such low abundances (Madhusudhan
+nitrogen chemistry.
+                                                                et al. 2014a). On the other hand, as discussed above, the
+                                                                observed NH3 abundance is consistent with non-equilibrium
+                                                                chemistry along with a nearly solar N abundance (Moses
+                                                                et al. 2011). Therefore, a consistent possible explanation for
+     Inferring nitrogen chemistry and resulting abundance
+                                                                both the low H2 O and high NH3 abundance we observe is
+constraints heralds the opening of a new window into exo-
+                                                                the presence of a super-solar C/O as well as a super-solar
+planetary composition and atmospheric dynamics. The am-
+                                                                N/O ratio; the metallicity can be solar in all elements except
+monia abundance we infer (≈1 ppm) using our most pre-
+                                                                O. This composition can be achieved if the planet formed be-
+ferred model represents a & 100 × enhancement over the
+                                                                yond the CO2 or CO snowlines, accretes mostly gas (Öberg
+value expected of an atmosphere in thermochemical equi-
+                                                                et al. 2011; Madhusudhan et al. 2014c; Piso et al. 2016)
+librium with solar nitrogen abundance at our constrained
+                                                                and migrated to its current orbit by disk-free mechanisms
+temperature in the photosphere (Moses et al. 2011). This
+                                                                (Madhusudhan et al. 2014c) or formed via pebble accretion
+suggests non-equilibrium processes may prove necessary
+                                                                (Madhusudhan et al. 2016b). This is further supported by
+in order to transport ammonia from regions where such
+                                                                the fact that the host star HD 209458 is super-solar in metal-
+high abundances can naturally form. One such avenue is
+                                                                licity, including O, which means that it would be infeasible
+transport-induced quenching, whereby regions where the
+                                                                to obtain such a low oxygen abundance in the planet if it
+characteristic dynamical timescale (τdyn ) is less than the
+                                                                migrated through the disk and accreted planetesimals (e.g.
+chemical reaction timescale (τchem ) reflect the abundance
+                                                                Brewer et al. 2016; Mordasini et al. 2016).
+from the ‘quench’ level where τdyn = τchem . For HD 209458b,
+τdyn ∼ 105 s for both horizontal and vertical advection
+(Cooper & Showman 2006), whereas in the terminator pho-
+tosphere (P ∼ 10 mbar, T ∼ 1200 K) τchem ∼ 1013 s for NH3 →
+                                                                5.3   Solar vs. Sub-solar H2 O Estimates
+N2 conversion (Zahnle & Marley 2014). If horizontal quench-
+ing dominates, the NH3 abundance would be expected to           Our robust demonstration that the terminator of HD
+follow the chemical equilibrium value characteristic of the     209458b is depleted in H2 O relative to solar values runs
+dayside, where τchem is shorter (Agúndez et al. 2012). If,     contrary to the claim asserted by Sing et al. (2016). By not
+however, vertical quenching dominates, the NH3 abundance        performing a retrieval, explicitly imposing thermochemical
+in the observable photosphere will reflect that of the chemi-   equilibrium, assuming isothermal P-T profiles and consider-
+cal equilibrium abundance at the altitude where τchem ∼ 105 ,   ing only global clouds/hazes their models induce sufficient a
+which occurs around pressures ≈ 1bar (Moses et al. 2011).       priori biases to render their conclusions unreliable. Indeed,
+Our abundance estimate of ≈1 ppm is remarkably consistent       the inadequacy of this forward model approach has already
+with that predicted at the terminator of HD 209458b by          been shown by Barstow et al. (2017), who performed a re-
+vertical quenching models (Moses et al. 2011) using nominal     trieval on the same dataset and found a sub-solar H2 O abun-
+temperature and atmospheric mixing profiles from GCMs           dance (0.01 − 0.02× solar) in excellent agreement with ours
+(Showman et al. 2009) and assuming a solar abundance of ni-     and that of Madhusudhan et al. (2014b). Though our H2 O
+trogen. A wider range of parameters (e.g. mixing strengths,     abundances agree, the retrievals of Barstow et al. (2017)
+N abundance, etc.) beyond those specifically assumed in the     are somewhat limited by the usage of an optimal estimation
+forward models of Moses et al. (2011) could also potentially    algorithm, which explored only a limited volume of param-
+explain the same. This suggests that NH3 abundance con-         eter space (3,600 models vs. our 108 ) on a pre-defined grid
+straints across a wide variety of exoplanets could provide a    of temperature profiles and cloud properties. Furthermore,
+powerful diagnostic of the frequency and strength of non-       the lack of marginalisation over parameters or Bayesian ev-
+equilibrium transport in a general context.                     idence computation afforded by such an algorithm renders
+
+MNRAS 000, 1–20 (2017)
+18     MacDonald & Madhusudhan
+it impractical for parameter estimation or Bayesian model          peratures at these altitudes are less than those at which pho-
+comparison, such as we have conducted here.                        tochemical hazes are expected to form (∼ 1000 − 1100 K, see
+     More sophisticated retrievals have also relied on mak-        Zahnle et al. 2009; Moses 2014), so it is possible that the
+ing a priori model assumptions to break degeneracies be-           cloud deck we infer may be photochemical in origin. This
+tween clouds and composition from transmission spectra.            possibility will require exploration by detailed photochemi-
+Benneke (2015), who also used a nested sampling algorithm          cal models to explore its plausibility.
+like ours, claims a solar H2 O abundance on the terminator              The clear terminator asymmetry in cloud properties on
+of HD 209458b. However, their approach explicitly imposed          HD 209458b naturally raises the possibility of asymmetry
+a vast array of a priori physics: P-T profiles are not retrieved   in other observable properties. For example, Kataria et al.
+(radiative-convective equilibrium is assumed), C-N-O chem-         (2016) predicted that the eastern limb of HD 209458b should
+ical pathways are enforced and clouds, assumed to be com-          be warmer than the western limb by around 200 K and that
+posed of MgSiO3 , MgFeSiO4 and SiC, are constructed using          NH3 could be enhanced by an order of magnitude on the
+a model inspired by that of Ackerman & Marley (2001) and           cooler western limb. The retrievals presented here do not
+are uniform across the terminator. More recently, Line et al.      consider such additional effects, with our present ability to
+(2016) attempted retrieval of the day-side atmospheric prop-       disentangle the influence of clouds and chemistry contingent
+erties of HD 209458b using thermal emission spectra. They          on both a sufficiently long spectral baseline (i.e. optical +
+found a rather broad range in H2 O abundance of 0.06-10 ×          near-infrared data) and the planet itself possessing a par-
+solar, i.e. including substantially sub-solar as well as super-    tially cloudy nature. Ultimately, the constraints derived by
+solar values, at 1-σ confidence, on the day-side. However, as      a retrieval algorithm are specific to the framework of the
+they point out, the inferences are hampered by an anoma-           assumed models, and it remains to be investigated if differ-
+lously high CO2 abundance which is strongly correlated with        ences in limb P-T profiles and chemical abundances can be
+the H2 O abundance. This is a well recognised problem (Heng        extracted using current or near-future transmission spectra.
+& Lyons 2016) in thermal emission retrievals which future               Though future facilities, such as the James Webb Space
+work needs to investigate.                                         Telescope (JWST), will undoubtedly revolutionise our un-
+     More generally, the imposition of a priori assumptions        derstanding of exoplanet atmospheres, so much can still be
+has been used in retrievals of transmission spectra of several     accomplished with currently available high-precision HST
+exoplanets where chemical and/or radiative equilibrium is          spectra. Our results suggest that the key to obtaining pre-
+enforced to derive elemental O and C abundances (e.g., Ben-        cise chemical abundances from cloudy transmission spectra
+neke 2015; Kreidberg et al. 2015). These approaches, more          is rooted in the partially cloudy nature of their terminator;
+akin to forward models, undermine the ability of a retrieval       it is the stellar light transiting through the cloud-free re-
+to accomplish its fundamental goal: to infer the properties of     gion that facilitates breaking many apparent degeneracies
+an atmosphere with an absolute minimal set of assumptions.         between clouds and chemistry. Therefore clouds need not be
+Succinctly put: we have shown that, in addition to clouds          an insurmountable issue for sufficiently high-precision HST
+and hazes, a sub-solar H2 O abundance at the terminator is         transmission spectra. Now, 8 years after the advent of at-
+essential to explain the low-amplitude spectral features of        mospheric retrieval, the time has come to move beyond one-
+HD 209458b.                                                        dimensional models. As we enter the golden age of retrieval,
+                                                                   the future is inherently two-dimensional.
+5.4   Cloud Properties
+Our inference of a partially cloudy atmosphere along HD            ACKNOWLEDGEMENTS
+209458b’s terminator compliments observations of inhomo-
+geneous clouds in both the solar system and brown dwarfs.          RM would like to acknowledge financial support from the
+On Earth and Jupiter, a banded cloud structure arises from         Science and Technology Facilities Council (STFC), UK, to-
+atmospheric convection cells transporting gas parcels verti-       wards his doctoral program. RM thanks Siddharth Gandhi
+cally, where clouds form upon crossing the relevant conden-        for helpful discussions on the forward model. We acknowl-
+sation curve, with the dry air carried to a different latitude     edge David Sing for making their spectral data publicly
+where the formation of clouds is suppressed (de Pater &            available, and the anonymous reviewer for their thoughtful
+Lissauer 2001). A similar mechanism has been postulated to         comments on the manuscript.
+induce latitudinally inhomogeneous clouds in brown dwarfs
+(e.g., Marley et al. 2010), with observational evidence also
+recently emerging (e.g., Buenzli et al. 2012).
+                                                                   REFERENCES
+     Inhomogeneous cloud distributions have similarly been
+predicted to be common across the terminator region of hot         Ackerman A. S., Marley M. S., 2001, Astrophys. J., 556, 872
+Jupiters (Parmentier et al. 2016). The physical mechanism          Agúndez M., Venot O., Iro N., Selsis F., Hersant F., Hébrard E.,
+here is the day-night temperature contrast on tidally locked          Dobrijevic M., 2012, A&A, 548, A73
+                                                                   Barman T., 2007, Astrophys. J. Lett., 661, L191
+planets driving a super-rotating equatorial jet, in turn rais-
+                                                                   Barstow J. K., Aigrain S., Irwin P. G. J., Bowles N., Fletcher
+ing the temperature of the eastern terminator by hundreds
+                                                                      L. N., Lee J.-M., 2013, Mon. Not. R. Astron. Soc., 430, 1188
+of K above that of the cooler western terminator (Showman          Barstow J. K., Aigrain S., Irwin P. G. J., Sing D. K., 2017, ApJ,
+& Guillot 2002), where clouds are then more likely to form.           834, 50
+Interestingly, we infer the properties of our cloudy region to     Benneke B., 2015, preprint (arXiv:1504.07655)
+consist of extremely high-altitude (≈ 0.01 − 0.1 mbar) clouds      Benneke B., Seager S., 2012, Astrophys. J., 753, 100
+with enhanced Rayleigh scattering above the deck. The tem-         Benneke B., Seager S., 2013, Astrophys. J., 778, 153
+
+                                                                                                          MNRAS 000, 1–20 (2017)
+                                                                                               HD 209458b in New Light               19
+Brewer J. M., Fischer D. A., Valenti J. A., Piskunov N., 2016,       Moses J. I., et al., 2011, ApJ, 737, 15
+   ApJS, 225, 32                                                     Öberg K. I., Murray-Clay R., Bergin E. A., 2011, Astrophys. J.
+Buchner J., et al., 2014, Astron. Astrophys., 564, A125                  Lett., 743, L16
+Buenzli E., et al., 2012, ApJ, 760, L31                              Parmentier V., Fortney J. J., Showman A. P., Morley C., Marley
+Charbonneau D., Brown T. M., Latham D. W., Mayor M., 2000,               M. S., 2016, Astrophys. J., 828, 22
+   Astrophys. J. Lett., 529, L45                                     Piso A.-M. A., Pegues J., Öberg K. I., 2016, ApJ, 833, 203
+Charbonneau D., Brown T. M. T., Noyes R. R. W. R., Gilliland         Pont F., Sing D. K., Gibson N. P., Aigrain S., Henry G., Husnoo
+   R. L. R., 2002, Astrophys. J., 568, 377                               N., 2013, Mon. Not. R. Astron. Soc., 432, 2917
+Christiansen J. L., et al., 2010, ApJ, 710, 97                       Richard C., et al., 2012, J. Quant. Spectrosc. Radiat. Transf., 113,
+Cooper C. S., Showman A. P., 2006, ApJ, 649, 1048                        1276
+Crossfield I. J. M., 2015, PASP, 127, 941                            Rocchetto M., Waldmann I. P., Venot O., Lagage P. O., Tinetti
+Cushing M. C., et al., 2008, Astrophys. J., 678, 1372                    G., 2016, Astrophys. J., 833, 120
+Dalgarno A., Williams D., 1962, Astrophys. J., 136, 690              Roellig T. L., et al., 2004, Astrophys. J. Suppl. Ser., 154, 418
+Deming D., et al., 2013, Astrophys. J., 774, 95                      Rothman L. S., et al., 2010, J. Quant. Spectrosc. Radiat. Transf.,
+Ehrenreich D., et al., 2014, Astron. Astrophys., 570, A89                111, 2139
+Ehrenreich D., et al., 2015, Nature, 522, 459                        Sato M., Hansen J. E., 1979, J. Atmos. Sci., 36, 1133
+Feroz F., Hobson M. P., 2008, Mon. Not. R. Astron. Soc., 384,        Saumon D., Marley M. S., Cushing M. C., Leggett S. K., Roellig
+   449                                                                   T. L., Lodders K., Freedman R. S., 2006, Astrophys. J., 647,
+Feroz F., Hobson M. P., Bridges M., 2009, Mon. Not. R. Astron.           552
+   Soc., 398, 1601                                                   Seager S., 2010, Exoplanet Atmospheres: Physical Processes
+Feroz F., Hobson M. P., Cameron E., Pettitt A. N., 2013, preprint,   Seager S., Sasselov D. D., 2000, ApJ, 537, 916
+   p. 28 (arXiv:1306.2144)                                           Selke T., Bayarri J. J., Berger J. O., 2001, Am. Stat., 55, 62
+Fortney J. J., 2005, Mon. Not. R. Astron. Soc., 364, 649             Showman A. P., Guillot T., 2002, Astron. Astrophys., 385, 166
+Haynes K., Mandell A. M., Madhusudhan N., Deming D., Knut-           Showman A. P., Fortney J. J., Lian Y., Marley M. S., Freedman
+   son H., 2015, ApJ, 806, 146                                           R. S., Knutson H. A., Charbonneau D., 2009, ApJ, 699, 564
+Hedges C., Madhusudhan N., 2016, Mon. Not. R. Astron. Soc.,          Sing D. K., et al., 2016, Nature, 529, 59
+   458, 1427                                                         Skilling J., 2004, in Fischer R., Preuss R., Toussaint U., eds,
+Heng K., Lyons J. R., 2016, ApJ, 817, 149                                American Institute of Physics Conference Series Vol. 735, AIP
+Kataria T., Sing D. K., Lewis N. K., Visscher C., Showman A. P.,         Conf. Proc.. AIP, pp 395–405, doi:10.1063/1.1835238
+   Fortney J. J., Marley M. S., 2016, Astrophys. J., 821, 9          Snellen I. A. G., Albrecht S., de Mooij E. J. W., Le Poole R. S.,
+Knutson H. A., Benneke B., Deming D., Homeier D., 2014a, Na-             2008, A&A, 487, 357
+   ture, 505, 66                                                     Snellen I. A. G., de Kok R. J., de Mooij E. J. W., Albrecht S.,
+Knutson H. A., et al., 2014b, Astrophys. J., 794, 155                    2010, Nature, 465, 1049
+Kreidberg L., et al., 2014, Nature, 505, 69                          Stevenson K. B., et al., 2014, Science, 346, 838
+Kreidberg L., et al., 2015, ApJ, 814, 66                             Swain M. R., et al., 2009, Astrophys. J., 704, 1616
+Lavie B., et al., 2016, preprint (arXiv:1610.03216)                  Tennyson J., et al., 2016, J. Mol. Spectrosc., 327, 73
+Lecavelier des Etangs A., Pont F., Vidal-Madjar A., Sing D., 2008,   Trotta R., 2008, Contemp. Phys., 49, 71
+   Astron. Astrophys., 86, 83                                        Tsiaras A., et al., 2016a, Astrophys. J., 820, 99
+Lee J. M., Fletcher L. N., Irwin P. G. J., 2012, Mon. Not. R.        Tsiaras A., Waldmann I. P., Rocchetto M., Varley R., Morello G.,
+   Astron. Soc., 420, 170                                                Damiano M., Tinetti G., 2016b, Astrophys. J., 832, 202
+Lee J.-M., Heng K., Irwin P. G. J., 2013, Astrophys. J., 778, 97     Waldmann I. P., Tinetti G., Rocchetto M., Barton E. J.,
+Line M. R., Parmentier V., 2016, Astrophys. J., 820, 78                  Yurchenko S. N., Tennyson J., 2015a, Astrophys. J., 802, 107
+Line M. R., Zhang X., Vaisht G., Chen P., Natraj V., Chen P.,        Waldmann I. P., Rocchetto M., Tinetti G., Barton E. J.,
+   Yung Y. L., 2012, Astrophys. J., 749, 93                              Yurchenko S. N., Tennyson J., 2015b, Astrophys. J., 813, 13
+Line M. R., et al., 2013, Astrophys. J., 775, 137                    Zahnle K. J., Marley M. S., 2014, ApJ, 797, 41
+Line M. R., Teske J., Burningham B., Fortney J., Marley M.,          Zahnle K., Marley M. S., Fortney J. J., 2009, preprint, p. 29
+   2015, Astrophys. J., 807, 183                                         (arXiv:0911.0728)
+Line M. R., et al., 2016, Astron. J., 152, 203                       de Pater I., Lissauer J. J., 2001, Planetary Sciences
+Lupu R. E., Marley M. S., Lewis N., Line M., Traub W. A., Zahnle
+   K., 2016, Astron. J., 152, 217
+Madhusudhan N., Seager S., 2009, Astrophys. J., 707, 24
+Madhusudhan N., et al., 2011, Nature, 469, 64
+Madhusudhan N., Knutson H., Fortney J., Barman T., 2014a,            APPENDIX A: DERIVATION OF THE
+   Protostars Planets VI, pp pp 739–762                              TWO-DIMENSIONAL TRANSIT DEPTH
+Madhusudhan N., Crouzet N., McCullough P. R., Deming D.,
+   Hedges C., 2014b, Astrophys. J. Lett., 791, L9                    For completeness, here we present a concise derivation of the
+Madhusudhan N., Amin M. A., Kennedy G. M., 2014c, Astrophys.         wavelength-dependant transit depth (Equation 1) for a two-
+   J. Lett., 794, L12                                                dimensional atmosphere. The transit depth is defined as the
+Madhusudhan N., Apai D., Gandhi S., 2016a, preprint                  fractional stellar flux difference induced as a planet transits
+   (arXiv:1612.03174)                                                its parent star
+Madhusudhan N., Bitsch B., Johansen A., Eriksson L., 2016b,
+   preprint, (arXiv:1611.03083)                                             Fλ, out − Fλ, in
+                                                                     ∆λ =                                                          (A1)
+Madhusudhan N., Agúndez M., Moses J. I., Hu Y., 2016c, Space                    Fλ, out
+   Sci. Rev., 205, 285
+Marley M. S., Saumon D., Goldblatt C., 2010, ApJ, 723, L117          where Fλ, out is the spectral flux observed outside of the tran-
+Mordasini C., van Boekel R., Mollière P., Henning T., Benneke       sit and Fλ, in is the spectral flux observed during the transit.
+   B., 2016, ApJ, 832, 41                                            The fluxes are in turn defined as integrals of the intensity
+Moses J. I., 2014, Philos. Trans. R. Soc. A, 372, 20130073           over solid angle, projected in the observer’s line of sight (Sea-
+
+MNRAS 000, 1–20 (2017)
+20      MacDonald & Madhusudhan
+ger 2010)                                                                 Substituting this and Equation A5 into Equation A4 gives
+     ∫
+                                                                                           πIλ,∗ 2
+                                                                                      ∫ 2π      
+Fλ =    Iλ n̂ · k̂ dΩ                                              (A2)             1
+                                                                          Fλ, in =                R∗ − R2p − 2Rp H A − H A
+                                                                                                                         2
+       Ω                                                                           2π 0     D2
+                                                                                                                              (A7)
+where n̂ is a unit vector in the direction of propagation of                                          ∫           R p +H A 
+a beam, k̂ is the unit vector in the direction of the observer                                           +2                  be−τλ (b,φ) db dφ
+                                                                                                              0
+and Ω is the solid angle subtended at the observer.
+                                                                                          ∫ R +H
+     The flux outside of transit is solely due to the star.               Noting that 2 R p A b db = 2Rp H A + H A     2 and splitting the
+From the geometry in Figure 1, we see that n̂ · k̂ = 1 and                                   p
+                                                                          integral in Equation A7 gives
+dΩ = dA/D2 = b dφdb/D2 . Thus we have
+                                                                                             πIλ,∗ 2
+                                                                                       ∫ 2π                    ∫ Rp
+                                                                                     1
+                                                                           Fλ, in =                       2
+                                                                                                    R∗ − Rp + 2       be−τλ (b,φ) db
+          ∫ 2π ∫ R∗                      ∫ 2π         2
+                            b            1              R∗
+Fλ, out =           Iλ, ∗        dbdφ =         πIλ, ∗      dφ                      2π 0       D2                 0
+           0    0           D2          2π 0            D                                               ∫ R p +H A               
+                                                           (A3)                                     +2             b e−τλ (b) − 1 db dφ
+                                                                                                              Rp
+where Iλ, ∗ is the intensity at the stellar photosphere. In car-
+                                                                                                                                                        (A8)
+rying out the radial integral in the second equality, we have
+implicitly assumed the stellar intensity is uniform as a func-                 Finally, the flux during and outside transit can be sub-
+tion of the impact parameter. This is valid as non-uniform                stituted into Equation A1 to determine the transit depth
+stellar disks, due to limb darkening, are accounted for during
+data reduction.                                                                     ∫ 2π
+                                                                                  1
+     The flux during the transit is comprised of three com-               ∆λ =           δλ (φ) dφ                                                      (A9)
+                                                                                 2π 0
+ponents: flux from the planet itself, stellar flux transmitting
+through the planetary atmosphere and stellar flux from the                where δλ (φ) is the ‘one-dimensional’ transmission spectrum
+disk of the host star surrounding the planet                              that would result from assuming an axially symmetric at-
+                                                                          mosphere with the same properties as the two-dimensional
+Fλ, in = Fλ, P + Fλ, A + Fλ, ∗                                            atmosphere possesses at polar angle φ
+                     ∫ 2π ∫ R p                
+                   1                       2πb                                             ∫ R p +H A
+         Fλ, P =
+                                                                                                                                          ∫ Rp
+                                  Iλ, P           db dφ                                                  
+                                                                                                                −τλ (b,φ)
+                                                                                                                             
+                 2π 0        0             D2                                    R2p + 2                b 1−e                    db − 2          be−τλ (b,φ) db
+                     ∫ 2π ∫ R p +H A                                                        Rp                                             0
+                                                                          δλ =
+                                                              
+                  1                                        2πb
+         Fλ, A =                        Iλ,∗ (τλ (b, φ))         db dφ                                               R∗2
+                 2π 0       0                              D2
+                     ∫ 2π ∫ R∗                                                                                                                      (A10)
+                  1                          2πb
+         Fλ, ∗ =                     Iλ,∗           db dφ
+                 2π 0       R p +H A          D2                          As an additional geometric interpretation, we note that this
+                                                                   (A4)   expression for the one-dimensional transit depth is equiva-
+                                                                          lent to taking a perfectly opaque disk of radius Rp + H A and
+The first integral will evaluate to zero, as the thermal in-              subtracting the transmitted stellar light. The transmission
+tensity from the planetary nightside, Iλ, P , is negligible com-          is simply the integral of the relative area of successive annuli
+pared to the stellar flux. Iλ,∗ (τλ (b, φ)) is the attenuated stel-       (compared to that of the disk), each weighted by e−τλ .
+lar intensity at impact parameter b and azimuthal angle φ
+following passage through a region of the atmosphere with                 This paper has been typeset from a TEX/LATEX file prepared by
+optical depth τλ (b, φ). Note that the lower impact parameter             the author.
+limit of the second integral is set to zero to account for the
+possibility of rays of a given wavelength passing through the
+planet below Rp . Where this may occur is dictated by the
+local conditions (particularly clouds) at a given azimuthal
+angle. Regions with low opacity will posses a much deeper
+opaque radius. Accounting for this requires full evaluation
+over all impact parameters, without assuming a common
+lower value for all wavelengths. The third integral is readily
+evaluated:
+                     πIλ,∗  2
+              ∫ 2π
+          1                                  2
+                                               
+Fλ, ∗ =                     R∗ − (R p + H A )    dφ          (A5)
+         2π 0         D2
+To evaluate the second integral, we require an expression
+for Iλ,∗ (τλ (b, φ)). We make use of the fact that, in the case of
+transmission of stellar radiation, there will be no emission or
+scattering into the beam. This renders the solutions of the
+equation of radiative transfer into simple exponential atten-
+uation, given by Beer’s law: Iλ (τλ ) = Iλ (0) e−τλ . Substituting
+this into the second integral in A4 yields
+              ∫ 2π ∫ R p +H A
+           1                   2πIλ,∗  −τλ (b,φ) 
+Fλ, A =                                 be          db dφ    (A6)
+          2π 0        0          D2
+
+                                                                                                                             MNRAS 000, 1–20 (2017)
+

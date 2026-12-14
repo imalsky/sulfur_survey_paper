@@ -1,0 +1,1112 @@
+                                               Astronomy & Astrophysics manuscript no. ms                                                                                              c ESO 2020
+                                               February 21, 2020
+
+
+
+
+                                                         Detection of Na, K, and Hα absorption in the atmosphere of
+                                                                       WASP-52b using ESPRESSO ?
+                                                   G. Chen1 , N. Casasayas-Barris2, 3 , E. Pallé2, 3 , F. Yan4 , M. Stangret2, 3 , H. M. Cegla5, 6 , R. Allart5 , and C. Lovis5
+
+                                                     1
+                                                       Key Laboratory of Planetary Sciences, Purple Mountain Observatory, Chinese Academy of Sciences, Nanjing 210033, China
+                                                       e-mail: guochen@pmo.ac.cn
+                                                     2
+                                                       Instituto de Astrofísica de Canarias, Vía Láctea s/n, E-38205 La Laguna, Tenerife, Spain
+                                                     3
+                                                       Departamento de Astrofísica, Universidad de La Laguna, Spain
+                                                     4
+                                                       Institut für Astrophysik, Georg-August-Universität, Friedrich-Hund-Platz 1, D-37077 Göttingen, Germany
+                                                     5
+                                                       Observatoire Astronomique de l’Université de Genève, chemin des Maillettes 51, 1290 Versoix, Switzerland
+                                                     6
+arXiv:2002.08379v1 [astro-ph.EP] 19 Feb 2020
+
+
+
+
+                                                       CHEOPS Fellow, SNSF NCCR-PlanetS
+
+                                                    Received Month 00, 2019; accepted Month 00, 2019
+
+                                                                                                                   ABSTRACT
+
+                                                    WASP-52b is a low density hot Jupiter orbiting a moderately active K2V star. Previous low-resolution studies have revealed a cloudy
+                                                    atmosphere and found atomic Na above the cloud deck. Here we report the detection of excess absorption at the Na doublet, the Hα
+                                                    line, and the K D1 line. We derived a high-resolution transmission spectrum based on three transits of WASP-52b, observed with the
+                                                    ultra stable, high-resolution spectrograph ESPRESSO at the VLT. We measure a line contrast of 1.09 ± 0.16% for Na D1 , 1.31 ± 0.13%
+                                                    for Na D2 , 0.86 ± 0.13% for Hα, and 0.46 ± 0.13% for K D1 , with a line FWHM range of 11–22 km s−1 . We also find that the velocity
+                                                    shift of these detected lines during the transit is consistent with the planet orbital motion, thus confirming their planetary origin. We do
+                                                    not observe any significant net blueshift or redshift that can be attributed to planetary winds. We use activity indicator lines as control
+                                                    but find no excess absorption. However, we do notice signatures arising from the Center-to-Limb variation (CLV) and the Rossiter-
+                                                    McLaughlin (RM) effect at these control lines. This highlights the importance of the CLV+RM correction in correctly deriving the
+                                                    transmission spectrum, which, if not corrected, could resemble or cancel out planetary absorption in certain cases. WASP-52b is the
+                                                    second non-ultra-hot Jupiter to show excess Hα absorption, after HD 189733b. Future observations targeting non-ultra-hot Jupiters
+                                                    that show Hα could help reveal the relation between stellar activity and the heating processes in the planetary upper atmosphere.
+                                                    Key words. Planetary systems – Planets and satellites: individual: WASP-52b – Planets and satellites: atmospheres – Techniques:
+                                                    spectroscopic
+
+
+                                               1. Introduction                                                             of James Webb space telescope (R ∼ 103 ). The first ground-
+                                                                                                                           based detections of Na i were achieved by high-resolution trans-
+                                               Atomic and ionic species are important diagnostics to charac-               mission spectroscopy in the hot Jupiters HD 189733b (Red-
+                                               terize exoplanet atmospheres. They carry important information              field et al. 2008) and HD 209458b (Snellen et al. 2008). Only
+                                               on the heating and cooling processes, chemistry, and dynamics               until recently has K i been detected by high-resolution spec-
+                                               in the upper atmospheres (e.g., Yelle 2004; Murray-Clay et al.              troscopy (HD 189733b; Keles et al. 2019). However, Casasayas-
+                                               2009; Christie et al. 2013; Lavvas et al. 2014; Koskinen et al.             Barris et al. (2020) found no detectable Na i absorption in HD
+                                               2014; Heng et al. 2015; Huang et al. 2017; Oklopčić & Hirata              209458b based on five transits acquired with the HARPS-N and
+                                               2018). The first detection of an exoplanet atmosphere comes                 CARMENES spectrographs, revealing that the Center-to-Limb
+                                               from a space observation of the atomic Na i line (Charbonneau               variation (CLV) and the Rossiter-McLaughlin (RM; Rossiter
+                                               et al. 2002). Since then, various atoms and ions have been dis-             1924; McLaughlin 1924) effect could strongly affect the search
+                                               covered and Na i is currently the most frequently detected atom             of planetary absorption.
+                                               in giant planets (Madhusudhan 2019).
+                                                    Alkali metal lines, such as Na i and K i, can contribute to                On the other hand, Hα is a sensitive probe of heating be-
+                                               cooling processes in the upper atmosphere. The development of               cause its formation in the planetary atmospheres requires strict
+                                               ground-based high-resolution facilities with resolving power of             local conditions (e.g., local particle densities, temperature, and
+                                               R ∼ 105 has enabled transmission spectroscopy to probe up-                  radiation field; Huang et al. 2017). Hα was first detected in the
+                                               per atmospheres at pressure levels of 10−4 –10−11 bar (Pino et al.          classical hot Jupiter HD 189733b (Jensen et al. 2012; Cauley
+                                               2018). Absorption line profiles of the alkali doublets can be spec-         et al. 2016, 2017a,b), which shows variable absorption depths
+                                               trally resolved to infer the temperatures, number densities, and            that may be due to the variability in the stellar Lyman contin-
+                                               wind patterns at the probed atmospheric layers (e.g., Heng et al.           uum (Cauley et al. 2017a,b; Huang et al. 2017). Recently, the
+                                               2015; Wyttenbach et al. 2015; Seidel et al. 2020), which makes              newly emerged class of exoplanets – ultra-hot Jupiters (UHJs),
+                                               high-resolution spectroscopy highly competitive even in the era             which are gas giants with dayside temperatures typically greater
+                                                                                                                           than 2200 K (Parmentier et al. 2018) – offer a new avenue
+                                                ?                                                                          for the study of Hα absorption. Four UHJs, i.e., KELT-20b
+                                                   Based on observations collected at the European Southern Obser-
+                                               vatory under ESO programmes 0102.C-0493 and 0102.D-0789.                    (Casasayas-Barris et al. 2018, 2019), KELT-9b (Yan & Henning
+                                                                                                                                                                        Article number, page 1 of 12
+                                                      A&A proofs: manuscript no. ms
+
+2018; Cauley et al. 2019; Turner et al. 2020), WASP-12 (Jensen
+                                                                             3000
+et al. 2018), and WASP-121b (Cabot et al. 2020), have been
+
+
+
+
+                                                                       Flux
+found to show Hα absorption, unassociated with stellar variabil-             2000
+ity. This increasing Hα-host sample has different stellar envi-              1000                                                                  Chosen telluric regions
+ronments (e.g., Fossati et al. 2018), but intriguingly, all of them                        6260      6270       6280          6290          6300          6310          6320
+also show excess absorption at Na i doublet, which, together with            4000
+atomic lines like He i 1083 nm (e.g., Nortmann et al. 2018; Allart
+
+
+
+
+                                                                       Flux
+et al. 2018), holds a great opportunity to understand atmospheric            2000
+heating and cooling with multi-tracers.                                           0                                                                Chosen telluric regions
+     Here we report the second non-UHJ planet to show excess                            6870      6880      6890           6900          6910         6920          6930
+Hα absorption. WASP-52b is a low density hot Jupiter orbiting                3000
+a moderately active K2 dwarf (log R0HK = −4.4, Hébrard et al.
+
+
+
+
+                                                                       Flux
+                                                                             2000
+2013; log Lx /Lbol = −4.7, Alam et al. 2018) that has shown oc-
+                                                                             1000                                                                  Chosen telluric regions
+culted starspots (Mancini et al. 2017) and faculae (Kirk et al.
+                                                                                       7180       7190      7200           7210          7220        7230          7240
+2016) in the transit light curves. Chen et al. (2017) found that
+WASP-52b has a cloudy atmosphere, with a detection of a nar-                                             3000                               2000
+                                                                             2000
+
+
+
+
+                                                                       Flux
+row Na core and a tentative detection of the K doublet above                                             2000
+the cloud deck. The Na detection was later confirmed by Hubble                                                                              1000
+                                                                                 0                  Na   1000                        H                                K D1
+space telescope observations (Alam et al. 2018).
+                                                                                 5885 5890 5895 5900                6560      6565                 7695        7700
+
+
+
+
+                                                                       Telluric
+     This paper is organized as follows: we summarize the obser-              1.00                   1.00                                   1.00
+vations in Sect. 2, and detail the methods to derive transmission             0.90                   0.95                                   0.50
+spectrum in Sect. 3. We search for excess absorption at lines of                 5885 5890 5895 5900                6560      6565                 7695        7700
+interest in Sect. 4 and discuss the obtained results in Sect. 5.                      Wavelength [Å]               Wavelength [Å]                    Wavelength [Å]
+Conclusions are given in Sect. 6.                                      Fig. 1. Illustration of telluric correction by molecfit. The top four rows
+                                                                       show the example spectrum before (red line) and after (black line) the
+                                                                       telluric correction. The top three rows present the fifteen telluric regions
+                                                                       (green shaded areas) to fit for the telluric absorption. The fourth row
+2. Observations and data reduction                                     present the correction at the Na, Hα, and K lines. The bottom row shows
+                                                                       the telluric correction applied in the fourth row.
+We observed three transits of the hot Jupiter WASP-52b under
+the ESO programs 0102.C-0493 (PI: G. Chen) and 0102.D-0789
+(PI: H. M. Cegla), using the ultra-stable fibre-fed échelle high-      3. Methods
+resolution spectrograph ESPRESSO (Pepe et al. 2010), installed
+at the incoherent combined Coudé facility of the VLT. We em-           We carried out the following steps to search for absorption sig-
+ployed the High Resolution 1-UT mode and configured the CCD            natures originating in the planetary atmosphere.
+in 2×1 binning and slow readout mode. This gives a spectral re-
+solving power of R∼140 000 and covers a wavelength range of            3.1. Determination of in- or out-of-transit
+380–788 nm. During the observations, fiber A was pointed to the
+target star, while fiber B was pointed to sky for a simultaneous       We calculated the mid-transit times of the three nights based on
+monitoring of the sky emission. All the three transits were ob-        literature ephemeris listed in Table 2, which were further refined
+served in photometric conditions. A summary observing log is           by fitting for the Rossiter-McLaughlin (RM) effect. The fitting
+given in Table 1.                                                      was performed with the EXOFAST (Eastman et al. 2013) param-
+    We reduced the raw spectral images using the ESPRESSO              eterization of the Ohta et al. (2005) formulae, and the details can
+data reduction pipeline (version 1.3.2)1 . The data were corrected     be found in Appendix A. The out-of-transit frames are strictly
+for bias, dark, flat, and bad pixels. The extracted spectra were       defined as the exposures that have zero overlap with the transit
+deblazed, slice-merged, and order-merged. The sky spectra mea-         event. The fully in-transit frames are defined as the exposures
+sured in fiber B were scaled to account for the fiber-to-fiber rela-   that have a fraction more than ∼50% located between the second
+tive efficiency and subtracted from the science spectra measured       and third contacts of the transit event. The remaining frames are
+in fiber A. We further rebinned the ESPRESSO pipeline 1D               assigned as either ingress or egress.
+spectra into wavelength intervals of 0.01 Å using the IDL routine
+rebinw from the PINTofALE package (Drake & Kashyap 2010)               3.2. Removal of telluric absorption
+for flux conservation.
+                                                                       While the use of fiber B on sky has helped remove the telluric
+    We coadded the out-of-transit stellar spectra of WASP-52,
+                                                                       emission lines (e.g., telluric Na), further correction of telluric ab-
+and used the zaspe code (Brahm et al. 2017) to improve the es-
+                                                                       sorption in the stellar spectra is necessary. We used the ESO soft-
+timation of its stellar atmospheric parameters. We obtained an ef-
+                                                                       ware molecfit version 1.5.7 (Smette et al. 2015; Kausch et al.
+fective temperature of T eff = 5014±41 K, a stellar surface gravity
+                                                                       2015) to perform telluric correction, based on a synthetic mod-
+of log g? = 4.48±0.08, a metallicity of [Fe/H] = 0.06±0.03, and
+                                                                       eling of the Earth’s atmospheric transmission with a line-by-line
+a projected rotation velocity of v sin i? = 3.13 ± 0.42 km s−1 . The
+                                                                       radiative transfer model. This approach has been adopted in sev-
+revised parameters are consistent with those of Hébrard et al.
+                                                                       eral recent studies of high-resolution transmission spectroscopy
+(2013), but with smaller uncertainties.
+                                                                       (Allart et al. 2017, 2018, 2019; Nortmann et al. 2018; Salz et al.
+                                                                       2018; Seidel et al. 2019; Casasayas-Barris et al. 2019; Hoeij-
+1
+  See ftp://ftp.eso.org/pub/dfs/pipelines/instruments/                 makers et al. 2019; Alonso-Floriano et al. 2019; Cauley et al.
+espresso/espdr-pipeline-manual-1.3.2.pdf.                              2019; Cabot et al. 2020; Kirk et al. 2020).
+Article number, page 2 of 12
+                             G. Chen et al.: Detection of Na, K, and Hα absorption in the atmosphere of WASP-52b using ESPRESSO
+
+Table 1. Summary of the ESPRESSO observations.
+
+       #        Calendar                 UT obs.              T exp       Nobs (in/out)                Airmassa                         S/Nb                  Telescope    PIDd
+                   Night                 window                [s]                                                       Continuumc      Na core   Hα core
+       1      2018-10-31              00:51-04:37             500          24 (13/11)              1.21–1.20–1.98           34–46          2–7      13–19     VLT-UT3         i
+       2      2018-11-07              00:05-04:24             800           18 (9/9)               1.22–1.20–2.17           38–57         3–10      15–24     VLT-UT3        ii
+       3      2018-11-14              00:23-04:13             800           16 (8/8)               1.20–1.20–2.46           37–61         4–10      15–26     VLT-UT2        ii
+
+Notes. (a) The first and third values refer to the airmass at the beginning and at the end of the observation. The second value gives the minimum
+airmass. (b) The two figures correspond to the minimum and maximum S/N, respectively. (c) The S/N of the continuum was measured at around
+590 nm. (d) PID i and ii refer to ESO programs 0102.D-0789 (PI: H. Cegla) and 0102.C-0493 (PI: G. Chen), respectively.
+
+Table 2. Physical and orbital parameters of the WASP-52 system.                                                   3.3. Removal of stellar lines
+
+ Parameter                                       Symbol [Unit]                            Value                   After telluric correction, we shifted all the spectra to the stel-
+                                                                                                                  lar rest frame to remove the stellar lines, which considered both
+ . . . . . . . . . . . . . . . . . . . . . . . Stellar Parameters . . . . . . . . . . . . . . . . . . . . . . .   BERV and stellar RV. The RV model adopts the best-fit model
+ Stellar mass                                       M? [M ]                      0.87 ± 0.03a                     obtained in Appendix A but without the RM component. It also
+ Stellar radius                                     R? [R ]                      0.79 ± 0.02a                     corrected the systemic velocity in each individual night.
+ Effective temperature                              T eff [K]                      5014 ± 41d                          The removal of stellar lines relied on the out-of-transit mas-
+ Surface gravity                                    log g? [cgs]                 4.48 ± 0.08d                     ter frame (hereafter master-out), and it was performed in each
+ Metallicity                                        [Fe/H] [dex]                 0.06 ± 0.03d                     night individually. We first normalized each out-of-transit spec-
+ Projected rotation velocity                        v sin i? [km s−1 ]           3.13 ± 0.42d                     trum by its median flux and then median-combined them to
+ . . . . . . . . . . . . . . . . . . . . . . . Planet Parameters . . . . . . . . . . . . . . . . . . . . . . .    create a preliminary master-out, which served as a reference
+ Planet mass                                        M p [M J ]                   0.46 ± 0.02a                     to correct possible continuum variation. We corrected the dif-
+ Planet radius                                      R p [R J ]                   1.27 ± 0.03a                     ference between any individual spectrum and the preliminary
+ Equilibrium temperature                            T eq [K]                       1315 ± 35a                     master-out by fitting the individual-to-master-out ratio spectrum
+ Surface gravity                                    log g p [cgs]                2.81 ± 0.03a
+                                                                                                                  with a fourth-order polynomial function. The best-fit polynomial
+ . . . . . . . . . . . . . . . . . . . . . . . System Parameters . . . . . . . . . . . . . . . . . . . . . . .
+                                                                                                                  model was removed from each individual spectrum. Finally, we
+ Transit epoch                                      T 0 [BJDTDB ]             2456862.79776b                      combined the corrected out-of-transit spectra to create the final
+ Orbital period                                     P [d]                        1.74978119b                      master-out, with the inverse square of flux uncertainties as the
+ Planet-to-star radius ratio                        R p /R?                  0.1608 ± 0.0018c
+ Scaled semi-major axis                             a/R?                         7.14 ± 0.12c
+                                                                                                                  weight. We divided each corrected individual spectrum by this
+ Orbital inclination                                i [deg]                     85.06 ± 0.27c                     master-out to remove stellar lines. We further normalized each
+ Transit duration                                   T 14 [d]                         0.07734c                     residual spectrum by the continuum outside of the planetary ab-
+ Fully in-transit duration                          T 23 [d]                         0.04477c                     sorption lines of interest.
+ Eccentricity                                       e                               0 (fixed)a
+ Stellar RV semi-amplitude                          K? [km s−1 ]             0.0843 ± 0.0030a
+  . . . . . . . . . . . . . . . . Rossiter-McLaughlin Parameters . . . . . . . . . . . . . . . .                  3.4. Correction of stellar center-to-limb variation and
+                                                                                                                       Rossiter-McLaughlin effect
+ Systemic velocity #1                               γ [m s−1 ]                −821.16 ± 0.66e
+ Systemic velocity #2                               γ [m s−1 ]                −843.39 ± 0.63e                     The transit of a planet not only potentially imprints planetary ab-
+ Systemic velocity #3                               γ [m s−1 ]                −835.69 ± 0.56e                     sorption signals on the stellar lines, but also reveals stellar line
+ Joint offset of mid-transit                        ∆T C [d]               0.00031 ± 0.00032e                     deformation of different origins that could complicate the search
+ Stellar RV semi-amplitude                          K? [km s−1 ]             0.0828 ± 0.0021e                     of planetary absorption signals. Two important contaminations
+                                                                  −1
+ Projected rotation velocity                        v sin i? [km s ]           2.622 ± 0.074e                     that will introduce deformation to the stellar lines during the
+ Projected spin-orbit angle                         λ [deg]                         1.1 ± 1.1e
+                                                                                                                  transit are the center-to-limb variation (CLV) and the RM effect
+ Limb darkening coefficient u1                                                   0.94 ± 0.06e
+                                                                                                                  (e.g. Yan et al. 2015, 2017; Czesla et al. 2015; Louden & Wheat-
+                                                                                                                  ley 2015; Cegla et al. 2016b). We followed the approach de-
+Notes. (a) Hébrard et al. (2013). (b) Mancini et al. (2017). (c) Chen et al.                                      tailed in Casasayas-Barris et al. (2019) to generate the CLV+RM
+(2017). (d) This work (spectroscopic analysis). (e) This work (Rossiter-
+McLaughlin analysis).
+                                                                                                                  model. This approach uses the Spectroscopy Made Easy tool
+                                                                                                                  (SME; Valenti & Piskunov 1996; Piskunov & Valenti 2017) to
+                                                                                                                  compute the stellar spectra at 21 different angles (µ = cos θ).
+                                                                                                                  The calculation uses the VALD3 (Ryabchikova et al. 2015) line
+    We shifted the pipeline spectra back to the terrestrial rest                                                  lists and Kurucz ATLAS9 models. Local thermodynamic equi-
+frame before the use of molecfit, because they have been cor-                                                     librium (LTE) is adopted. The stellar disk is divided into cells
+rected for the Barycentirc Earth Radial Velocity (BERV). We                                                       of 0.01R? × 0.01R? and each cell has its own spectrum interpo-
+carefully selected fifteen telluric wavelength regions, spreading                                                 lated from the pre-calculated grids based on its projected rotation
+from 6283 Å to 7238 Å, to fit for the telluric absorption. These                                                  velocity and µ value. At a given orbital phase, the spectra of un-
+regions contain only unsaturated and separated strong lines of                                                    obscured cells are integrated to derive the final model spectrum.
+telluric H2 O or O2 , free of stellar lines. The best-fit solution was                                            Consequently, the time-series model spectra contain both CLV
+applied to the whole wavelength range of ESPRESSO. Fig. 1                                                         and RM effects. Due to limited S/N, we assumed the white-color
+shows the selected fifteen telluric wavelength regions and illus-                                                 planet radius Rp as the radius of the obscuring disk, without con-
+trates the telluric correction performed by molecfit.                                                             sidering an additional annulus that could be introduced by the
+                                                                                                                                                          Article number, page 3 of 12
+                                                             A&A proofs: manuscript no. ms
+
+                                                    Planet absorption model          unbinned TS              binned TS
+          2
+                          Na I
+                                 D2
+                                                             Na I
+                                                                    D1                             H                              KID
+                                                                                                                                        1
+
+          1
+1 [%]
+
+
+
+
+          0
+          1
+          2
+              5888                    5892                5896                6560        6562         6564         7696   7698      7700       7702
+          1
+O C [%]
+
+
+
+
+          0
+          1                             10×binned                                          10×binned                         10×binned
+              5888                    5892                5896               6560         6562     6564             7696   7698     7700        7702
+                                                                         Wavelength [Å]
+ Fig. 2. Top row: transmission spectrum of WASP-52b observed by ESPRESSO at the Na doublet, Hα, and K D1 lines. Signatures arising from the
+ center-to-limb variation and Rossiter-McLaughlin effects have been corrected. The gray line shows the unbinned transmission spectrum in grids
+ of 0.01 Å. The black circles are binned into intervals of 0.1 Å (i.e., 10×binned). The red line shows the best-fit planet absorption model. The error
+ bars show the propagated photon noise. Bottom row: the best-fit residuals.
+
+
+ planetary atmosphere at given lines. This CLV+RM model data                  FWHM in units of velocity are 11.5 ± 1.6 km s−1 (Na D1 ), 21.6 ±
+ cube is normalized by the out-of-transit model spectrum that has             1.8 km s−1 (Na D2 ), 15.4 ± 1.8 km s−1 (Hα), 13.7 ± 3.3 km s−1 (K
+ no CLV+RM effects, and then corrected in the residual spectrum               D1 ), respectively. The line contrast ratio ∼1.2 and FWHM of Na
+ matrix obtained in Sect. 3.3.                                                doublet are very similar to those of WASP-49b (hD2 /hD1 ∼ 1.09,
+                                                                              11.1 ± 4.3 km s−1 for D1 , 21.3 ± 4.9 km s−1 for D2 ; Wyttenbach
+                                                                              et al. 2017), which is a hot Jupiter of similar bulk properties
+ 3.5. Creation of transmission spectrum
+                                                                              and equilibrium temperature to WASP-52b, with a cloudy atmo-
+ After the CLV+RM correction, we shifted all the in-transit resid-            sphere as well (Lendl et al. 2016; Cubillos et al. 2017).
+ ual spectra to the planet-rest frame using vp = Kp sin 2πφ, where                 We also calculated the effective planet radius at the line cen-
+ φ is the orbital phase and Kp = K? M? /Mp = 167 ± 11 km s−1 is               ter assuming R2eff /R2p = (δ+h)/δ, where δ = (Rp /R? )2 is obtained
+ the expected planet RV semi-amplitude based on the law of con-               from Table 2 and h is the line contrast. The derived effective ra-
+ servation of momentum. We then weight-combined all the fully                 dius is 1.193 ± 0.026 Rp for Na D1 , 1.228 ± 0.021 Rp for Na D2 ,
+ in-transit spectra and normalized the continuum outside the re-              1.155 ± 0.022 Rp for Hα, and 1.085 ± 0.023 Rp for K D1 .
+ gions of interest to create the final transmission spectrum R̃.
+
+ 4. Results                                                                   4.2. Binned absorption depth
+
+ 4.1. Spectrally resolved Na doublet, Hα, and K D1                            A more general way to evaluate the strength of the excess ab-
+                                                                              sorption at the target line is the so-called binned absorption
+ We have searched ESPRESSO’s full wavelength coverage for
+                                                                              depth, which is widely adopted in both low-to-mid resolution
+ spectral lines that may originate in the planetary atmosphere, and
+                                                                              observations (e.g., Charbonneau et al. 2002; Sing et al. 2008)
+ only found excess absorption at Na doublet, Hα, and K D1 . We
+                                                                              and high resolution observations (e.g., Snellen et al. 2008; Red-
+ were not able to derive reliable transmission spectrum at K D2
+                                                                              field et al. 2008; Wyttenbach et al. 2015). In our case, we derived
+ because it is blended with two strong telluric oxygen lines. We
+                                                                              the binned absorption depth by averaging the final transmission
+ fitted a Gaussian function to each spectral line. The fit was per-
+                                                                              spectrum over a passband centered at the target line, which has
+ formed on the unbinned transmission spectrum. The associated
+                                                                              already been corrected for the CLV+RM effects. We note that the
+ uncertainties were derived using the posterior distribution from
+                                                                              Gaussian fit presented in Sect. 4.1 only works if the passband bin
+ the “prayer-bead” approach (e.g., Southworth 2008), in which,
+                                                                              width is sufficiently narrow to well resolve the line. Therefore,
+ the best-fit residuals were sequentially shifted, added back to the
+                                                                              the binned absorption depth delivers the strength of the excess
+ best-fit model, and then fitted by the Gaussian function again.
+                                                                              absorption within a passband bin at the line center without the
+ We present the parameters of the line profiles, including contrast,
+                                                                              need for resolving the line, which allows a straightforward com-
+ center, and FWHM (full width at half maximum), in Table 3. We
+                                                                              parison between different planets observed at different resolu-
+ show the CLV+RM-corrected transmission spectrum of WASP-
+                                                                              tions.
+ 52b zoomed at Na, Hα, and K D1 in Fig. 2.
+      The measured line centers of these detected lines are con-                  We varied the width of the passband in steps of 0.05 Å and
+ sistent with their rest-frame wavelengths (Na D1 : 5895.924 Å,               found that the absorption depth achieves the best S/N within the
+ Na D2 : 5889.951 Å, Hα: 6562.81 Å, K D1 : 7698.965 Å). The                   0.4 Å band for Na doublet, 0.35 Å band for Hα, and 0.55 Å
+ weighted average of velocity shift is −0.2 ± 0.6 km s−1 , indi-              band for K D1 . We measured 0.90 ± 0.15 % (2×0.4 Å Na band),
+ cating that no net blueshift/redshift is observed. The measured              0.72±0.20 % (0.35 Å Hα band), and 0.30±0.10 % (0.55 Å K D1
+ Article number, page 4 of 12
+                                                G. Chen et al.: Detection of Na, K, and Hα absorption in the atmosphere of WASP-52b using ESPRESSO
+
+     Table 3. Parameters from the Gaussian fit to the line profile.
+
+                                          Line       Contrast                Center               FWHM                      Effective radius          Center offset              FWHM
+                                                        [%]                   [Å]                   [Å]                           [Rp ]                 [km s−1 ]                [km s−1 ]
+                                          Na D1     1.09 ± 0.16         5895.937 ± 0.018       0.226 ± 0.032                 1.193 ± 0.026             +0.6 ± 0.9               11.5 ± 1.6
+                                          Na D2     1.31 ± 0.13         5889.900 ± 0.024       0.424 ± 0.036                 1.228 ± 0.021             −2.6 ± 1.2               21.6 ± 1.8
+                                           Hα       0.86 ± 0.13         6562.821 ± 0.029       0.336 ± 0.039                 1.155 ± 0.022             +0.5 ± 1.3               15.4 ± 1.8
+                                          K D1      0.46 ± 0.13         7698.979 ± 0.050       0.352 ± 0.084                 1.085 ± 0.023             +0.6 ± 1.9               13.7 ± 3.3
+
+     Notes. The last three columns are derived from the parameters in the second to fourth columns.
+
+
+                                 1                                                                                                             in-out               in-in                  out-out
+                                 0                                                                                                        Na I 750                          H    2000                       K I D1
+                                                                                                                  1000
+                                 1                                                                                                                 500
+
+
+
+
+                                                                                                             Counts
+                                                            Na I D1                            Na I D2
+                                                                                                                      500                                                        1000
+                                 1                                                                                                                 250
+
+                                 0                                                                                      0                            0                                 0
+                                                                                                                                1   0      1                 1     0        1              1           0             1
+                                 1                              H                               K I D1                600               Mg I b1 2000             Ca I 6122.217                       Ca I 6162.173
+                                                                                                                                                                                 1000
+
+
+
+                                                                                                              Counts
+                                                                                                                      400
+                                0.5                                                                                                            1000                                  500
+                                                                                                                      200
+                                0.0
+                                                   Mg I 5183.604Å                     Ca I 6122.217Å                    0                            0                                 0
+Relative absorption depth [%]
+
+
+
+
+                                0.5                                                                                         2       0          2         1         0             1             1       0      1
+                                                                                                                                                   Relative absorption depth [%]
+                                0.5                                                                          Fig. 4. Distribution of absorption depths from the empirical Monte
+                                0.0                                                                          Carlo (EMC) simulation at the Na doublet, Hα, and K D1 lines and
+                                0.5                 Na I 6160.747Å                     Ca I 6161.29Å         three control lines (Mg i 5183.604Å, Ca i 6122.217Å, Ca i 6162.173Å).
+                                                                                                             The control lines are sensitive to stellar activity. The absorption depths
+                                0.5                                                                          are measured in two 0.4 Å passbands for Na doublet, a 0.35 Å pass-
+                                                                                                             band for Hα, a 0.55 Å passband for K D1 , and a 0.4 Å passband for the
+                                0.0                                                                          three control lines, respectively. The red, green, and blue distributions
+                                0.5                 Ca I 6162.173Å                     Ca I 6163.76Å         correspond to the “in-out”, “in-in”, and “out-out” scenarios detailed in
+                                                                                                             Sect. 4.3, respectively.
+                                0.5
+                                0.0
+                                                    Ca I 6493.780Å                    Fe I 6494.985Å
+                                                                                                                 Chen et al. (2017) obtained an absorption depth of ∆F/F =
+                                0.5                                                                          0.378 ± 0.068% in a 16 Å band at Na with GTC low-resolution
+                                0.5
+                                                                                                             transmission spectrum, where the Na doublet is unresolved. For
+                                                                                                             comparison, we integrated the ESPRESSO transmission spec-
+                                0.0                                                                          trum over a 16-Å passband centered at the Na doublet (A ≈
+                                0.5                 Fe I 6496.456Å                    Fe I 6498.950Å
+                                                                                                             0.62%), and convolved it with a Gaussian kernel. The kernel has
+                                      0     2          4              6 0      2         4               6   a FWHM of 10 Å (i.e. seeing-limited resolution in the GTC ob-
+                                            Bin width [Å]                      Bin width [Å]                 servations). This would result in an absorption depth of ∼0.385%
+     Fig. 3. Absorption depth as a function of bin width, which is measured
+                                                                                                             in a 16 Å band, which is consistent with the GTC measurement.
+     in a band centered at the target line. Fourteen lines are shown, including
+     the Na doublet, Hα, K D1 lines and ten stellar activity indicator control                               4.3. Empirical Monte Carlo simulation for absorption depth
+     lines. The top two rows have a different y-axis scale from the remaining                                     measurements
+     rows. The dashed line shows the average value for bin widths larger
+     than 4 Å.                                                                                               We employed the empirical Monte Carlo (EMC) approach (e.g.,
+                                                                                                             Redfield et al. 2008) to assess the systematic effects and to en-
+                                                                                                             sure that the excess absorption is only detected when the planet
+     band), respectively. The best S/N bin width is in broad agreement                                       is in transit. We performed the EMC simulation on data from
+     with the FWHM derived in Sect. 4.1.                                                                     the passbands that achieve best S/N, except for the control lines,
+         Fig. 3 presents the growth curve of the binned absorption                                           where we simply chose the 0.4 Å band. The calculation was done
+     depth at the Na, Hα, and K D1 lines, together with a selection                                          on three simulated data sets. For the “in-out” scenario, we ran-
+     of stellar activity indicator lines. The latter serves as a control,                                    domly selected a subset from the real in-transit data as the simu-
+     and will be discussed in Sect. 5.2. The planetary lines and the                                         lated “in”, with the selecting fraction being no less than half, and
+     control lines exhibit different shape of growth curves. While the                                       a subset from the real out-of-transit data as the simulated “out”,
+     planetary lines have a well shaped absorption profile, the control                                      with its number being proportional to the real out-to-in ratio. For
+     lines are approximately consistent with zero, showing that we                                           the “in-in” scenario, we randomly divided the real in-transit data
+     have only detected excess absorption at the Na, Hα, and K D1                                            into two subsets, and the two subsets were assumed as simulated
+     lines.                                                                                                  “in” and “out”, with their number ratio being the same as the real
+                                                                                                                                                                        Article number, page 5 of 12
+                                                                                                                  A&A proofs: manuscript no. ms
+
+
+                                                                   2                                              2                                                   2
+
+             Time from mid-transit [h] Time from mid-transit [h]
+                                                                                                                                                              2.0
+                                                                        Na                              1.0            H                                      1.5           K D1
+                                                                                                                                                                                                   0.5
+                                                                   1                                    0.5       1                                           1.0     1
+
+
+
+
+                                                                                                                                                                                                         Fi /Fout 1 [%]
+                                                                                                        0.0                                                   0.5                                  0.0
+                                                                   0                                        0.5
+                                                                                                                  0                                           0.0     0
+                                                                                                                                                                0.5                                 0.5
+                                                                   1                                        1.0   1                                             1.0   1
+                                                                                                            1.5                                                 1.5                                 1.0
+                                                                   2                                              2                                             2.0   2
+                                                                       100            0           100                 100           0                 100                 100       0       100
+                                                                   2                                    3
+                                                                                                                  2                                                   2
+                                                                        Mg I b1                         2
+                                                                                                                       Ca I 6122.217                          1.0
+                                                                                                                                                                            Ca I 6162.173          1.0
+                                                                   1                                              1                                                   1
+
+
+
+
+                                                                                                                                                                                                         Fi /Fout 1 [%]
+                                                                                                        1                                                     0.5                                  0.5
+                                                                   0                                    0         0                                                   0                            0.0
+                                                                                                                                                              0.0
+                                                                   1                                        1
+                                                                                                                  1                                            0.5
+                                                                                                                                                                      1                             0.5
+                                                                                                            2
+                                                                                                                                                                                                    1.0
+                                                                   2                                              2                                                   2
+                                                                       100          0        100                      100       0        100                              100       0        100
+                                                                             Velocity [km/s]                             Velocity [km/s]                                     Velocity [km/s]
+Fig. 5. Phase-resolved transmission spectrum at the Na, Hα, K D1 lines (top row) and three of the control lines (bottom row). Signatures arising
+from the center-to-limb variation and Rossiter-McLaughlin effects have been corrected. Three nights have been combined and rebinned to the
+phase and velocity grid. Dashed lines mark the first and fourth contacts of the transit. Slanted dotted lines indicate the radial velocity shift induced
+by the planet orbital motion at the expected radial velocity semi-amplitude Kp = 167 km s−1 . The top row shows an excess absorption (traced in
+blue color) with a velocity shift during the transit, which agrees with the expected planet orbital motion, while the bottom row does not exhibit
+any significant excess absorption with a regular velocity shift.
+
+
+                                                                               10 CCF at expected Kp                                                10 CCF at expected Kp
+                                                                       S/N
+
+
+
+
+                                                                                                                                          S/N
+
+
+
+
+                                                                                0                                                                    0
+                                                                                    Na                                                                   H                                  10
+                                                                           400                                              8                   400                                         8
+                                                                                                                            4                                                               6
+                                                                   Kp [km/s]
+
+
+
+
+                                                                                                                                        Kp [km/s]
+
+
+
+
+                                                                                                                                                                                            4
+                                                                                                                                S/N
+
+
+
+
+                                                                           200                                              0                   200                                         2S/N
+                                                                                                                                4                                                           0
+                                                                                                                                                                                              2
+                                                                                0                                               8                    0                                        4
+                                                                                     150         0         150                                            150         0         150
+                                                                                 Planet rest-frame velocity [km/s]                                    Planet rest-frame velocity [km/s]
+
+                                                                                5 CCF at expected Kp                                                20 CCF at expected Kp
+                                                                        S/N
+
+
+
+
+                                                                                                                                          S/N
+
+
+
+
+                                                                                0                                                                    0
+                                                                                    K D1                                    4                            Na + H + K D1                      16
+                                                                           400                                                                  400                                         12
+                                                                                                                            2                                                               8
+                                                                   Kp [km/s]
+
+
+
+
+                                                                                                                                        Kp [km/s]
+                                                                                                                                S/N
+
+
+
+
+                                                                                                                                                                                             S/N
+
+
+
+
+                                                                           200                                                                  200                                         4
+                                                                                                                            0                                                               0
+                                                                                                                                                                                              4
+                                                                                0                                               2                    0
+                                                                                     150         0         150                                            150         0         150
+                                                                                 Planet rest-frame velocity [km/s]                                    Planet rest-frame velocity [km/s]
+
+Fig. 6. Combined cross-correlation function (CCF) calculated at pairs of Kp and velocity for Na (top left), Hα (top right), K D1 (bottom left),
+and Na+Hα+K D1 combined (bottom right). The CCF has been normalized and expressed in the form of S/N. The plus sign marks the maximum
+S/N location. The dotted lines refer to Kp = 167 km s−1 and zero velocity. The sub-panel above the Kp map shows the normalized CCF at
+Kp = 167 km s−1 .
+
+
+Article number, page 6 of 12
+                   G. Chen et al.: Detection of Na, K, and Hα absorption in the atmosphere of WASP-52b using ESPRESSO
+
+in-to-out ratio. The “out-out” scenario is similar to “in-in”, but       consistent with the expected value induced by the planet orbital
+changed its source as the real out-of-transit data. The absorption       motion: Kp = 167 ± 11 km s−1 . Consequently, the detected ex-
+depth is measured on the simulated data sets in the same way             cess absorption at the Na, Hα, and K D1 lines are very likely
+as described in Sect. 4.1. We take the median of “in-out” as the         originated in the atmosphere of the planet.
+best-fit value and the scaled standard deviation of “out-out” as
+the uncertainty. The scaling factor is adopted as the square root
+of the ratio of the number of out-of-transit spectra to the number
+of all the spectra.                                                      5. Discussion
+    Fig. 4 presents the resulting posterior distributions from the
+EMC simulation. The excess absorption signal is only detected            5.1. Stellar activity indicator lines as the control sample
+in the “in-out” scenario of the Na, Hα, and K D1 lines. The dis-
+tributions of “in-in” and “out-out” are centered at zero. We ob-         Both the Hα line (e.g., Pasquini & Pallavicini 1991; Cincunegui
+tained 0.88 ± 0.16 % (2×0.4 Å Na band), 0.70 ± 0.25 % (0.35 Å            et al. 2007) and the Na i D doublet (e.g., Andretta et al. 1997;
+Hα band), and 0.30 ± 0.09 % (0.35 Å K D1 band), which are                Díaz et al. 2007) have been widely used as the stellar chro-
+consistent with what we obtained on the real data, as derived in         mospheric activity indicators for low-mass stars and very active
+Sect. 4.2.                                                               stars. Cauley et al. (2018) performed simulations of stellar active
+                                                                         regions to assess the impact on the high-resolution transmission
+                                                                         spectrum, and found that strong facular emission and large cov-
+4.4. Confirmation of planetary origin for Na, Hα, K D1                   erage fractions can contribute non-negligible contaminations at
+                                                                         the Hα and Na i D lines. Given that WASP-52 is a moderately
+Phase-resolved high-resolution transmission spectrum can trace           active K2 dwarf, we used the ACTIN code (Gomes da Silva et al.
+the planet motion in radial velocity and thus confirm the ori-           2011, 2018) to measure the Ca ii H&K S-index, the Hα index,
+gin of the observed excess absorption (e.g., Snellen et al. 2010;        and the Na i index for every exposure. We obtained range of val-
+Casasayas-Barris et al. 2019). In our case, the stellar line center,     ues 0.476–0.506 for the Ca ii H&K S-index, 0.240–0.245 for the
+where the planet excess absorption is located (expected to shift         Hα index, and 0.154–0.162 for the Na i index, respectively. We
+between −23 km s−1 and +23 km s−1 , i.e., ∼−0.5 Å to ∼+0.5 Å),           did not find any significant correlation between the Ca ii H&K
+is too noisy to exhibit a significant planet trace. Nevertheless,        S-index and the Hα index, nor between the Ca ii H&K S-index
+Fig. 5 presents a Gaussian-convolved plot of the phase-solved            and the Na i index.
+transmission spectrum at the Na, Hα, and K D1 lines, and three
+                                                                              We then examined a few other stellar activity indicator lines
+stellar activity indicator control lines. The velocity shifts of the
+                                                                         as the control experiment. We collected the stellar activity in-
+Na, Hα, and K D1 lines are fully consistent with that induced by
+                                                                         dicator lines from Houdebine (2010) and Yana Galarza et al.
+the planet orbital motion during the transit. However, excess ab-
+                                                                         (2019), including: Mg i b1 5183.604Å, Ca i 6122.217Å, Na i
+sorption still exists after the transit, which might be due to even
+lower S/N because those phase were observed at much higher               6160.747Å, Ca i 6161.29Å, Ca i 6162.173Å, Ca i 6163.76Å, Ca i
+airmass.                                                                 6496.456Å, Fe i 6494.985Å, Fe i 6496.456Å, Fe i 6498.950Å.
+     We further derived the planet RV semi-amplitude Kp from             Among these lines, Mg i b1 5183.604Å, Ca i 6122.217Å, and Ca i
+the Na, Hα, and K D1 lines to quantitatively confirm whether             6162.173Å have served as the control lines in past studies (Wyt-
+or not the signal is planet-correlated. Given the low S/N, it is         tenbach et al. 2017; Žák et al. 2019).
+difficult to directly fit for Kp on the phase-resolved transmission           We performed the binned absorption depth analysis (see
+spectrum. Here we employed the cross-correlation technique to            Fig. 3) and the EMC simulation analysis (see Fig. 4) on these
+combine in-transit signals to derive Kp . The cross-correlation          control lines in the same way as with the planetary lines. We
+technique has been widely used to enhance the absorption sig-            found that none of these control lines present excess absorp-
+nal by taking advantage of line forest if the absorption lines are       tion depth values significantly offset from zero. Only the Na i
+weak (e.g., Snellen et al. 2010; Brogi et al. 2012). We used the         6160.747Å line exhibits an absorption depth growth curve simi-
+best-fit Gaussian function in Sect. 4.1 as the cross-correlation         lar to the planetary originated lines, while some others (e.g., Mg i
+model template, and shifted it from −200 to +200 km s−1 in steps         b1 5183.604Å and Ca i 6161.29Å) present “negative” absorption
+of 1 km s−1 . This velocity shift is denoted as ∆vp . The cross-         depths, which might be due to the imperfect correction of the
+correlation function (CCF) was calculated for each exposure at           CLV+RM effects. We note that we only performed a nominal
+each ∆vp . For a given Kp in the grid of 0–500 km s−1 (in steps          CLV+RM correction assuming LTE and a planetary radius of
+of 1 km s−1 ), the in-transit CCF were shifted to planet-rest frame      1 Rp due to limited S/N. A further visual inspection of the “trans-
+and combined. We normalized the Kp -∆vp map by the standard              mission spectrum” at the Na i 6160.747Å line does not reveal a
+deviation of CCF within the velocity ranges of −200 to −100              well shaped line profile, which is probably just noise.
+km s−1 and +100 to +200 km s−1 . The resulting Kp -∆vp S/N map
+                                                                              Fig. 7 presents the derived transmission spectrum zoomed at
+for the three lines and their combination is shown in Fig. 6.
+                                                                         these control lines. For comparison, Fig. 8 shows the planetary
+     The peak S/N occurred at (Kp , ∆vp ) = (178+76        +3
+                                                   −36 , −1−3 ) km s
+                                                                    −1
+                  +20      +4                              +47     +7
+                                                                         line “transmission spectrum” after removing the best-fit plane-
+for Na, at (173−23 , +1−5 ) km s for Hα, and at (196−63 , −9−6 )
+                                   −1
+                                                                         tary absorption. In both cases, the CLV+RM effects have not
+km s−1 for K D1 . The associated uncertainties correspond to the         been corrected. The control line “transmission spectrum” does
+1σ contour around the peak (e.g. Brogi et al. 2018; Cabot et al.         not show any significant planetary absorption, but it does show
+2019). Since we did not observe any significant blueshift or             evidences of the CLV+RM effects as indicated by the nominal
+redshift when fitting Gaussian function to the line profile (see         model. On the other hand, Fig. 8 confirms that the planetary ab-
+Sect. 4.1), we decided to adopt Kp at zero velocity and derived          sorption at the Na, Hα, and K D1 lines are not significantly af-
+178+75
+     −35 km s
+              −1
+                 for Na, 172+20
+                              −24 km s
+                                      −1
+                                         for Hα, and 255+75
+                                                          −155 km s
+                                                                    −1
+                                                                         fected by the CLV+RM effects. Furthermore, as shown in Fig. 5,
+for K D1 . Na and K D1 have less constrained Kp due to their             these control lines do not exhibit the velocity shift trace that is
+S/N being lower than Hα at the line center. All three values are         consistent with the planet orbital motion during the transit.
+
+                                                                                                                 Article number, page 7 of 12
+                                                                  A&A proofs: manuscript no. ms
+
+
+                                              Stellar spectrum             CLV+RM model             unbinned TS              binned TS
+
+                             b1                          Ca I                  Na ICa I Ca I     Ca I         Ca I   Fe I          Fe I              Fe I
+    1.0                 Mg I
+Fout
+
+
+
+
+    0.5
+
+    0.0
+            5180      5184             6120         6122         6124 6160         6162         6164        6494            6496            6498             6500
+        2
+        1
+1 [%]
+
+
+
+
+        0
+        1
+                   20×binned                      10×binned                     10×binned                                     10×binned
+        2
+            5180       5184            6120        6122     6124 6160             6162        6164          6494            6496       6498                  6500
+                                                                               Wavelength [Å]
+Fig. 7. Top panel shows the master-out stellar spectrum at the stellar activity indicator control lines. Bottom panel shows the corresponding
+“transmission spectrum” (TS), where the center-to-limb variation and Rossiter-McLaughlin (CLV+RM) effects have not been corrected. The gray
+line and black circles refer to the unbinned and binned TS, respectively. The red line shows the CLV+RM model.
+
+
+                             Stellar spectrum              CLV+RM model               unbinned TS w/o planet abs.            binned TS w/o planet abs.
+
+                           Na I
+                                  D2
+                                                                   Na I
+                                                                          D1                            H                                          KID
+                                                                                                                                                         1
+    1.0
+Fout
+
+
+
+
+    0.5
+
+    0.0
+               5888                  5892                        5896               6560        6562        6564       7696               7698      7700            7702
+        2
+                                   Planet abs. removed
+        1
+1 [%]
+
+
+
+
+        0
+        1
+                                         10×binned                                               10×binned                                  10×binned
+        2
+               5888                    5892                      5896              6560         6562     6564          7696               7698     7700             7702
+                                                                               Wavelength [Å]
+Fig. 8. Top panel shows the master-out stellar spectrum at the Na doublet, Hα, and K D1 lines. Bottom panel shows the corresponding “transmission
+spectrum” (TS), where the center-to-limb variation and Rossiter-McLaughlin (CLV+RM) effects have not been corrected and the best-fit planetary
+absorption signals have been removed. The gray line and black circles refer to the unbinned and binned TS, respectively. The red line shows the
+CLV+RM model.
+
+
+5.2. Impact of the CLV and RM effects on transmission                                   Although it does not affect our detections of the Na, Hα, and
+     spectrum                                                                       K D1 lines even without the CLV+RM correction (see Fig. 8), it
+                                                                                    would potentially cancel out the planetary absorption if the sig-
+Casasayas-Barris et al. (2020) has shown that a non-correction                      nal were weak. Therefore, we performed experiments to inves-
+of the CLV+RM effects would potentially introduce artifacts dis-                    tigate how the CLV+RM effects would impact the transmission
+torting the transmission spectrum or result in false positive detec-                spectrum if the planetary system has a different impact param-
+tions of atomic species in planetary atmospheres. In Fig. 9, we                     eter, a different projected stellar rotation velocity, or a different
+present the individual contributions of the CLV-only and RM-                        projected spin-orbit angle.
+only models for WASP-52b. The CLV effect does not show any
+velocity shift feature in the phase-resolved transmission spec-                         First, we started with the same parameters as the WASP-52
+trum matrix in the stellar-rest frame. In contrast, the RM effect                   system (see Table 2), where the impact parameter is b = 0.61.
+introduces an X-shaped feature in the velocity domain, one arm                      We varied the impact parameter to b = 0 and b = 0.82 by chang-
+with positive values in a similar direction to the planetary or-                    ing the orbital inclination to i = 90◦ and i = 83.4◦ , so as to
+bital trace while the other arm with negative values perpendicu-                    investigate the dependence of the CLV+RM effects on the im-
+lar to the trace. The combined CLV+RM effects in the planet-rest                    pact parameter. Then, we went back to the WASP-52 system pa-
+frame resemble bump-like features (see Fig. 7 and Fig. 8).                          rameters and changed the projected stellar rotation velocity to
+Article number, page 8 of 12
+                         G. Chen et al.: Detection of Na, K, and Hα absorption in the atmosphere of WASP-52b using ESPRESSO
+
+
+        0.04   CLV only                                                                                  CLV             RM               CLV+RM            Negative      0       Positive
+                                                                                                 Solid: 2nd-3rd   Dotted: 1st-4th
+                                                                  1.0
+                                                                                                  (a)     b = 0, = 1.1 , vsini = 3.13 km/s     (d)         b = 0.61, = 1.1 , vsini = 23 km/s
+Phase
+
+
+
+        0.00                                                                                      0.04                                         0.04
+                                                                  0.5
+
+
+
+
+                                                                                         Phase
+                                                                                                  0.00                                         0.00
+
+
+
+
+                                                                        Fi /Fout 1 [%]
+        0.04                                                      0.0                             0.04                                         0.04
+               5888       5889        5890        5891   5892
+        0.04   RM only                                             0.5                             0.5                                               2
+
+
+
+
+                                                                                          1 [%]
+                                                                   1.0                             0.0
+                                                                                                                                                     1
+Phase
+
+
+
+
+        0.00
+                                                                   1.5                                                                               0
+                                                                                                   0.5
+        0.04                                                                                             5888 5889 5890 5891 5892                         5888 5889 5890 5891 5892
+                                                                   2.0
+               5888       5889        5890        5891   5892                                     (b)    b = 0.61, = 1.1 , vsini = 3.13 km/s   (e)        b = 0.61, = 178.9 , vsini = 23 km/s
+                                 Wavelength [Å]                                                   0.04                                         0.04
+
+
+
+
+                                                                                         Phase
+                                                                                                  0.00                                         0.00
+Fig. 9. Individual contributions of the center-to-limb variation (CLV)
+                                                                                                  0.04                                         0.04
+and Rossiter-McLaughlin (RM) effects at the Na D2 line for WASP-52b.
+The top and bottom panels show the CLV-only and RM-only models,                                    0.5                                          0.5
+respectively. The horizontal lines mark the first and fourth contacts of
+
+
+
+
+                                                                                          1 [%]
+the transit. The dashed line marks the trace of planet orbital motion.                             0.0                                          0.0
+
+                                                                                                   0.5                                          0.5
+v sin i = 23 km s−1 . Finally, we flipped the projected spin-orbit                                       5888 5889 5890 5891 5892                         5888 5889 5890 5891 5892
+angle to λ = 178.9◦ to investigate the retrograde orbit.                                          (c)    b = 0.82, = 1.1 , vsini = 3.13 km/s   (f)       b = 0.61, = 178.9 , vsini = 3.13 km/s
+     We present the results of the experiments in Fig. 10, using the                     Phase    0.04                                         0.04
+Na D2 line for illustration. When increasing the impact parame-                                   0.00                                         0.00
+ter, the transit duration shrinks, the RM effect becomes sharper,                                 0.04                                         0.04
+while the CLV effect first appears as a bump-like feature (see
+                                                                                                   0.5                                          0.5
+Fig. 10a), and then decreases to an artifact absorption feature
+                                                                                          1 [%]
+
+
+
+
+(see Fig. 10c). The actual case of WASP-52b coincidently has
+                                                                                                   0.0                                          0.0
+a very minimized impact of the CLV effect (see Fig. 10b). This
+changing trend is similar to what is observed in the extensive                                     0.5                                          0.5
+CLV-only experiments of Yan et al. (2017) (see their Fig. 9). On                                         5888 5889 5890 5891 5892                         5888 5889 5890 5891 5892
+the other hand, when the projected stellar rotation velocity is ap-                                             Wavelength [Å]                                   Wavelength [Å]
+proximately v sin i = 23 km s−1 , the positive arm of the X-shaped                       Fig. 10. Artifact transmission spectrum with the center-to-limb varia-
+feature is aligned to the planetary orbital trace. Consequently,                         tion (CLV) and Rossiter-McLaughlin (RM) effects. In each panel, the
+the RM effect is maximized (see Fig. 10d). If the projected spin-                        top sub-panel shows the phase-resolved CLV+RM combined model in
+orbit angle is mirrored to a retrograde orbit, the negative arm                          the stellar-rest frame, where the first and fourth contacts of the transit are
+of the X-shaped feature is approximately aligned to the plane-                           marked by horizontal lines and the planet orbital motion is traced by the
+tary trace (see Fig. 10e), and the resulting transmission spectrum                       dashed line. The bottom sub-panel shows the in-transit combined (be-
+would cause a false positive detection if no CLV+RM correction                           tween the first and fourth contacts, dotted line) and the fully in-transit
+                                                                                         combined (between the second and third contacts, solid line) “trans-
+has been performed. The artifact shape looks less like an absorp-
+                                                                                         mission spectra” in the planet-rest frame. The CLV-only, RM-only, and
+tion feature when the projected rotation velocity decreases back                         CLV+RM combined models are shown in green, blue, and red colors,
+to that of WASP-52’s (see Fig. 10f).                                                     respectively. Panels (a), (b), (c) present experiments with different im-
+     As a brief summary, the CLV+RM effects can introduce a                              pact parameters, where (b) refers to the real case of WASP-52b. Panels
+false positive detection or cancel out a real signal. We also note                       (d), (e), (f) adopt the same impact parameters as WASP-52b, but em-
+that combining the spectra of in-transit (between the first and                          ploying a different v sin i in (d) and (e), or a different λ in (e) and (f).
+fourth contacts) or fully in-transit (between the second and third
+contacts) could also result in different levels of impact. Our ex-
+periments have been conducted in a uniform and fine sampled                              to infrared wavelengths (Chen et al. 2017; Louden et al. 2017;
+grid (0.003 Å in wavelength and 0.001 in phase). However, a                              May et al. 2018; Bruno et al. 2018; Alam et al. 2018). While
+real observation would sample the phase asymmetric to the tran-                          the 1.4 µm water absorption signature has been detected in the
+sit center with overhead gaps. The exposure time could be too                            near infrared (Bruno et al. 2018), the lack of pressure-broadened
+long to sample the phase well. The implementation of weighted                            Na and K absorption line wings in the optical wavelengths im-
+average would add another complexity. A lower spectral reso-                             plies the presence of a cloud deck at high altitude. The moderate
+lution than the wavelength sampling in our experiments could                             stellar activity complicates the interpretation of the transmission
+also smear out sharp features, resulting in Gaussian like features.                      spectra acquired at different epochs, which might account for
+Therefore, the CLV+RM effects have to be examined on each                                the overall offset between the flat transmission spectra obtained
+observation before any claims of detection or non-detection of                           by GTC/OSIRIS (Chen et al. 2017) and HST/STIS (Alam et al.
+certain species (Casasayas-Barris et al. 2020).                                          2018). While Chen et al. (2017) reported a 3.6σ detection of
+                                                                                         Na and a 2.2σ detection of K above the cloud deck, Alam et al.
+                                                                                         (2018) can only confirm the Na detection at 2.3σ without any
+5.3. The atmosphere of WASP-52b
+                                                                                         evidence of K. The lower significance of the HST Na detection
+WASP-52b has been studied at low-resolution by transmission                              and K non-detection might be related to the larger bin size used
+spectroscopy with different instruments, covering from optical                           to derive the transit depth, where it is 35 Å v.s. 16 Å for Na
+                                                                                                                                                         Article number, page 9 of 12
+                                                       A&A proofs: manuscript no. ms
+
+and 75 Å v.s. 16 Å for K. Bruno et al. (2020) performed the              tection of Hα indicates that the probed atmospheric layer must
+atmospheric spectral retrievals on WASP-52b’s full optical to in-        be very hot. Given their relatively low equilibrium temperature,
+frared (0.3–5 µm, HST/STIS+HST/WFC3+Spitzer/IRAC) low-                   high XUV flux is required to heat the upper atmosphere, which
+resolution transmission spectrum, allowing stellar activity to ac-       is likely correlated with stellar activity. Since we have combined
+count for the offset between the HST/STIS and HST/WFC3 mea-              three transits, it is possible that the Hα transit depth is variable
+surements, and found a 0.1–10× solar metallicity, a sub-solar            during our three transits depending on the Lyα intensity (Huang
+C/O ratio, and a solar-like water abundance for the planetary at-        et al. 2017). The combined results might have averaged down the
+mosphere. However, the abundances of Na and K are still not              Hα transit depth, making it shallower than the relatively constant
+well constrained.                                                        Na transit depth. Unfortunately, our current observations, three
+     Our new ESPRESSO transmission spectrum is able to not               transits combined, are already limited by S/N. Future follow-up
+only confirm the presence of Na and K in the upper atmo-                 observations, designed in groups of transits to increase S/N and
+sphere of WASP-52b, but also reveal a new detection of neu-              each group at different stellar activity levels, could help reveal
+tral hydrogen in the form of Hα, demonstrating the great power           the cause of shallower Hα absorption. This non-ultra-hot Jupiter
+of high-resolution transmission spectroscopy, more so in the             population could play a crucial role in understanding the star-
+case of cloudy atmospheres. Assuming an unresolved Na dou-               planet interaction in the era of extremely large telescopes.
+blet, the ESPRESSO Na detection convolved to the resolution
+of the GTC/OSIRIS data shows a consistent excess absorption
+                                                                         6. Conclusions
+depth at the Na line (∼0.385% for ESPRESSO v.s. ∼0.378% for
+GTC/OSIRIS in a 16 Å band). This makes WASP-52b one of                   We observed three transits of the hot Jupiter WASP-52b using
+the very few planets for which the same atomic species has been          the ultra-stable high-resolution spectrograph ESPRESSO at the
+confirmed by both low- and high-resolution observations, e.g.,           VLT. We collected a total of 58 spectra, 28 of which were ac-
+the Na doublet seen in HD 189733b (Huitson et al. 2012; Wyt-             quired during out-of-transit. We corrected telluric contamina-
+tenbach et al. 2015), the He i 1083 nm triplet seen in WASP-107b         tion, stellar center-to-limb variation and Rossiter-McLaughlin
+(Spake et al. 2018; Allart et al. 2019) and HAT-P-11b (Mansfield         effect in the observed stellar spectra, and derived a residual spec-
+et al. 2018; Allart et al. 2018).                                        trum matrix that only contains astrophysical signal of planetary
+     The resolved line profiles of the three species could be linked     origin. With the combined transmission spectrum in the planet-
+to WASP-52b’s atmospheric properties. According to the mea-              rest frame, we spectrally resolved the excess absorption at Na
+sured line contrast, the line cores of Na D1 and D2 probe the at-        doublet, Hα, and K D1 , but did not detect any excess at other
+mospheric layer at ∼1.19–1.23 Rp , the line core of K D1 probes          lines. We fitted Gaussians to the line profiles of detected lines,
+∼1.09 Rp , and the line core of Hα probes ∼1.16 Rp . All of these        but we did not find any significant offset of the line center, in-
+line cores are well below the effective Roche lobe radius, derived       dicating that we have not observed any evidence for planetary
+to be 1.72 ± 0.05 Rp based on the equation (2.5) of Ehrenreich           wind. The measured line contrast is ∼1.09% for Na D1 , ∼1.31%
+(2010). Consequently, we are not observing any atmospheric es-           for Na D2 , ∼0.86% for Hα, and ∼0.46% for K D1 , respectively.
+caping signature at these tracer lines. The offset of the line cen-          We performed the empirical Monte Carlo simulation and
+ter in the planet-rest frame is in general attributed to planetary       confirmed that the excess absorption at Na, Hα, and K D1 can
+wind in the upper atmosphere. The line center of Na D2 shows             only be reproduced if we compare the in-transit to the out-of-
+a marginal net blueshift (−2.6 ± 1.2 km s−1 ). However, the over-        transit data. We further confirm that the excess absorption comes
+all weighted average offset of all the lines, −0.2 ± 0.6 km s−1 , is     from planet atmosphere using the cross-correlation technique,
+well consistent with zero, indicating that we are not observing          given that the signal’s RV shift is fully consistent with the planet
+any planetary wind.                                                      orbital motion. We used stellar activity indicator lines to conduct
+                                                                         the control experiment, and did not repeat any of the detections
+     Given that the difference in the transit radius at the line cores
+                                                                         as obtained at the Na, Hα, and K D1 lines, confirming that the
+of Na D1 and D2 corresponds to ln(2) times of the atmospheric
+                                                                         potential stellar activity does not affect our results.
+scale height (Huang et al. 2017), we can estimate a temperature
+of ∼4630 K if it is dominated by atomic hydrogen (µ = 1.3).              Acknowledgements. G. C. acknowledges the support by the Natural Science
+For Hα, we have measured a line FWHM of 15.4 km s−1 , i.e.,              Foundation of Jiangsu Province (Grant No. BK20190110), the National Natural
+                                                                         Science Foundation of China (Grant No. 11503088, 11573073, 11573075), and
+σ = FWHM/2.355 = 6.5 km s−1 . Assuming that Hα originates                the Minor Planet Foundation of the Purple Mountain Observatory. This work
+in a similar layer to the Na doublet and that its line width is set      is partly financed by the Spanish Ministry of Economics and Competitiveness
+by thermal broadening and the maximum optical depth at line              through project ESP2016-80435-C2-2-R. F. Y. acknowledges the support of the
+center, based on the equations (3) and (4) of Huang et al. (2017),       DFG priority program SPP 1992 “Exploring the Diversity of Extrasolar Planets
+                                                                         (RE 1664/16-1)”. This work has been partly carried out within the frame of the
+we can derive an optical depth of τ0 = exp[σ2 m p /(2kB T )] ∼1.7        National Centre for Competence in Research “PlanetS” supported by the Swiss
+and a number density of n2l = 35 × 104 τ0 ∼ 500 cm−3 for the             National Science Foundation (SNSF). H.M.C. and R.A. acknowledge the finan-
+hydrogen 2l state.                                                       cial support of the SNSF. This work has made use of the VALD database, op-
+                                                                         erated at Uppsala University, the Institute of Astronomy RAS in Moscow, and
+     In addition to WASP-52b, five other planets have simultane-         the University of Vienna. This research has made use of Matplotlib (Hunter
+ous detections of Na and Hα, including HD 189733b (Wytten-               2007), the VizieR catalog access tool, CDS, Strasbourg, France (Ochsenbein
+bach et al. 2015; Jensen et al. 2012; Cauley et al. 2015, 2016;          et al. 2000), and TEPCat (Southworth 2011). The authors thank the anonymous
+                                                                         referee for constructive comments that have improved the manuscript.
+Huang et al. 2017), KELT-20b (Casasayas-Barris et al. 2019),
+KELT-9b (Yan & Henning 2018; Cauley et al. 2019), WASP-
+12b (Jensen et al. 2018). and WASP-121b (Cabot et al. 2020).
+However, WASP-52b is currently the only planet whose Hα ab-              References
+sorption is shallower than that of Na. Furthermore, WASP-52b is
+                                                                         Akinsanmi, B., Oshagh, M., Santos, N. C., & Barros, S. C. C. 2018, A&A, 609,
+the second non-ultra-hot Jupiter to exhibit Hα absorption, only             A21
+second to HD 189733b, which also orbits an active K dwarf                Alam, M. K., Nikolov, N., López-Morales, M., et al. 2018, AJ, 156, 298
+and has a similar equilibrium temperature (∼1200 K). The de-             Albrecht, S., Winn, J. N., Johnson, J. A., et al. 2012, ApJ, 757, 18
+
+Article number, page 10 of 12
+                      G. Chen et al.: Detection of Na, K, and Hα absorption in the atmosphere of WASP-52b using ESPRESSO
+
+Allart, R., Bourrier, V., Lovis, C., et al. 2019, A&A, 623, A58                      Ochsenbein, F., Bauer, P., & Marcout, J. 2000, A&AS, 143, 23
+Allart, R., Bourrier, V., Lovis, C., et al. 2018, Science, 362, 1384                 Ohta, Y., Taruya, A., & Suto, Y. 2005, ApJ, 622, 1118
+Allart, R., Lovis, C., Pino, L., et al. 2017, A&A, 606, A144                         Ohta, Y., Taruya, A., & Suto, Y. 2009, ApJ, 690, 1
+Alonso-Floriano, F. J., Snellen, I. A. G., Czesla, S., et al. 2019, A&A, 629, A110   Oklopčić, A. & Hirata, C. M. 2018, ApJ, 855, L11
+Andretta, V., Doyle, J. G., & Byrne, P. B. 1997, A&A, 322, 266                       Oshagh, M., Boué, G., Figueira, P., Santos, N. C., & Haghighipour, N. 2013,
+Bourrier, V., Cegla, H. M., Lovis, C., & Wyttenbach, A. 2017, A&A, 599, A33             A&A, 558, A65
+Bourrier, V., Ehrenreich, D., Lendl, M., et al. 2020, arXiv e-prints,                Oshagh, M., Triaud, A. H. M. J., Burdanov, A., et al. 2018, A&A, 619, A150
+   arXiv:2001.06836                                                                  Parmentier, V., Line, M. R., Bean, J. L., et al. 2018, A&A, 617, A110
+Bourrier, V., Lovis, C., Beust, H., et al. 2018, Nature, 553, 477                    Pasquini, L. & Pallavicini, R. 1991, A&A, 251, 199
+Brahm, R., Jordán, A., Hartman, J., & Bakos, G. 2017, MNRAS, 467, 971                Pepe, F. A., Cristiani, S., Rebolo Lopez, R., et al. 2010, in Proc. SPIE, Vol. 7735,
+Brogi, M., Giacobbe, P., Guilluy, G., et al. 2018, A&A, 615, A16                        Ground-based and Airborne Instrumentation for Astronomy III, 77350F
+Brogi, M., Snellen, I. A. G., de Kok, R. J., et al. 2012, Nature, 486, 502           Pino, L., Ehrenreich, D., Wyttenbach, A., et al. 2018, A&A, 612, A53
+Brown, D. J. A., Triaud, A. H. M. J., Doyle, A. P., et al. 2017, MNRAS, 464, 810     Piskunov, N. & Valenti, J. A. 2017, A&A, 597, A16
+Bruno, G., Lewis, N. K., Alam, M. K., et al. 2020, MNRAS, 491, 5361                  Redfield, S., Endl, M., Cochran, W. D., & Koesterke, L. 2008, ApJ, 673, L87
+Bruno, G., Lewis, N. K., Stevenson, K. B., et al. 2018, AJ, 156, 124                 Rossiter, R. A. 1924, ApJ, 60, 15
+Cabot, S. H. C., Madhusudhan, N., Hawker, G. A., & Gandhi, S. 2019, MNRAS,           Ryabchikova, T., Piskunov, N., Kurucz, R. L., et al. 2015, Phys. Scr, 90, 054005
+   482, 4422                                                                         Salz, M., Czesla, S., Schneider, P. C., et al. 2018, A&A, 620, A97
+Cabot, S. H. C., Madhusudhan, N., Welbanks, L., Piette, A., & Gandhi, S. 2020,       Seidel, J. V., Ehrenreich, D., Pino, L., et al. 2020, A&A, 633, A86
+   arXiv e-prints, arXiv:2001.07196                                                  Seidel, J. V., Ehrenreich, D., Wyttenbach, A., et al. 2019, A&A, 623, A166
+Casasayas-Barris, N., Pallé, E., Yan, F., et al. 2018, A&A, 616, A151                Shporer, A. & Brown, T. 2011, ApJ, 733, 30
+Casasayas-Barris, N., Pallé, E., Yan, F., et al. 2019, A&A, 628, A9
+                                                                                     Sing, D. K., Vidal-Madjar, A., Désert, J.-M., Lecavelier des Etangs, A., &
+Casasayas-Barris, N., Palle, E., Yan, F., et al. 2020, A&A, submitted (aa37221-
+                                                                                        Ballester, G. 2008, ApJ, 686, 658
+   19)
+                                                                                     Smette, A., Sana, H., Noll, S., et al. 2015, A&A, 576, A77
+Cauley, P. W., Kuckein, C., Redfield, S., et al. 2018, AJ, 156, 189
+                                                                                     Snellen, I. A. G., Albrecht, S., de Mooij, E. J. W., & Le Poole, R. S. 2008, A&A,
+Cauley, P. W., Redfield, S., & Jensen, A. G. 2017a, AJ, 153, 217
+Cauley, P. W., Redfield, S., & Jensen, A. G. 2017b, AJ, 153, 185                        487, 357
+Cauley, P. W., Redfield, S., Jensen, A. G., & Barman, T. 2016, AJ, 152, 20           Snellen, I. A. G., de Kok, R. J., de Mooij, E. J. W., & Albrecht, S. 2010, Nature,
+Cauley, P. W., Redfield, S., Jensen, A. G., et al. 2015, ApJ, 810, 13                   465, 1049
+Cauley, P. W., Shkolnik, E. L., Ilyin, I., et al. 2019, AJ, 157, 69                  Southworth, J. 2008, MNRAS, 386, 1644
+Cegla, H. M., Lovis, C., Bourrier, V., et al. 2016a, A&A, 588, A127                  Southworth, J. 2011, MNRAS, 417, 2166
+Cegla, H. M., Oshagh, M., Watson, C. A., et al. 2016b, ApJ, 819, 67                  Spake, J. J., Sing, D. K., Evans, T. M., et al. 2018, Nature, 557, 68
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland, R. L. 2002, ApJ,           Turner, J. D., de Mooij, E. J. W., Jayawardhana, R., et al. 2020, ApJ, 888, L13
+   568, 377                                                                          Valenti, J. A. & Piskunov, N. 1996, A&AS, 118, 595
+Chen, G., Pallé, E., Nortmann, L., et al. 2017, A&A, 600, L11                        Žák, J., Kabáth, P., Boffin, H. M. J., Ivanov, V. D., & Skarka, M. 2019, AJ, 158,
+Christie, D., Arras, P., & Li, Z.-Y. 2013, ApJ, 772, 144                                120
+Cincunegui, C., Díaz, R. F., & Mauas, P. J. D. 2007, A&A, 469, 309                   Wyttenbach, A., Ehrenreich, D., Lovis, C., Udry, S., & Pepe, F. 2015, A&A, 577,
+Cubillos, P. E., Fossati, L., Erkaev, N. V., et al. 2017, ApJ, 849, 145                 A62
+Czesla, S., Klocová, T., Khalafinejad, S., Wolter, U., & Schmitt, J. H. M. M.        Wyttenbach, A., Lovis, C., Ehrenreich, D., et al. 2017, A&A, 602, A36
+   2015, A&A, 582, A51                                                               Yan, F., Fosbury, R. A. E., Petr-Gotzens, M. G., Zhao, G., & Pallé, E. 2015,
+de Mooij, E. J. W., Watson, C. A., & Kenworthy, M. A. 2017, MNRAS, 472,                 A&A, 574, A94
+   2713                                                                              Yan, F. & Henning, T. 2018, Nature Astronomy, 2, 714
+Díaz, R. F., Cincunegui, C., & Mauas, P. J. D. 2007, MNRAS, 378, 1007                Yan, F., Pallé, E., Fosbury, R. A. E., Petr-Gotzens, M. G., & Henning, T. 2017,
+Drake, J. J. & Kashyap, V. L. 2010, PINTofALE: Package for Interactive Analy-           A&A, 603, A73
+   sis of Line Emission, Astrophysics Source Code Library                            Yana Galarza, J., Meléndez, J., Lorenzo-Oliveira, D., et al. 2019, MNRAS, 490,
+Eastman, J., Gaudi, B. S., & Agol, E. 2013, PASP, 125, 83                               L86
+Ehrenreich, D. 2010, in EAS Publications Series, Vol. 41, EAS Publications Se-       Yelle, R. V. 2004, Icarus, 170, 167
+   ries, ed. T. Montmerle, D. Ehrenreich, & A.-M. Lagrange, 429–440
+Fossati, L., Koskinen, T., Lothringer, J. D., et al. 2018, ApJ, 868, L30
+Gomes da Silva, J., Figueira, P., Santos, N., & Faria, J. 2018, The Journal of
+   Open Source Software, 3, 667
+Gomes da Silva, J., Santos, N. C., Bonfils, X., et al. 2011, A&A, 534, A30
+Hébrard, G., Collier Cameron, A., Brown, D. J. A., et al. 2013, A&A, 549, A134
+Heng, K., Wyttenbach, A., Lavie, B., et al. 2015, ApJ, 803, L9
+Hoeijmakers, H. J., Ehrenreich, D., Kitzmann, D., et al. 2019, A&A, 627, A165
+Houdebine, E. R. 2010, MNRAS, 403, 2157
+Huang, C., Arras, P., Christie, D., & Li, Z.-Y. 2017, ApJ, 851, 150
+Huitson, C. M., Sing, D. K., Vidal-Madjar, A., et al. 2012, MNRAS, 422, 2477
+Hunter, J. D. 2007, Computing in Science and Engineering, 9, 90
+Jensen, A. G., Cauley, P. W., Redfield, S., Cochran, W. D., & Endl, M. 2018, AJ,
+   156, 154
+Jensen, A. G., Redfield, S., Endl, M., et al. 2012, ApJ, 751, 86
+Kausch, W., Noll, S., Smette, A., et al. 2015, A&A, 576, A78
+Keles, E., Mallonn, M., von Essen, C., et al. 2019, MNRAS, 489, L37
+Kirk, J., Alam, M. K., Lopez-Morales, M., & Zeng, L. 2020, arXiv e-prints,
+   arXiv:2001.07667
+Kirk, J., Wheatley, P. J., Louden, T., et al. 2016, MNRAS, 463, 2922
+Koskinen, T. T., Yelle, R. V., Lavvas, P., & Y-K. Cho, J. 2014, ApJ, 796, 16
+Lavvas, P., Koskinen, T., & Yelle, R. V. 2014, ApJ, 796, 15
+Lendl, M., Delrez, L., Gillon, M., et al. 2016, A&A, 587, A67
+Louden, T. & Wheatley, P. J. 2015, ApJ, 814, L24
+Louden, T., Wheatley, P. J., Irwin, P. G. J., Kirk, J., & Skillen, I. 2017, MNRAS,
+   470, 742
+Madhusudhan, N. 2019, ARA&A, 57, 617
+Mancini, L., Southworth, J., Raia, G., et al. 2017, MNRAS, 465, 843
+Mansfield, M., Bean, J. L., Oklopčić, A., et al. 2018, ApJ, 868, L34
+May, E. M., Zhao, M., Haidar, M., Rauscher, E., & Monnier, J. D. 2018, AJ,
+   156, 122
+McLaughlin, D. B. 1924, ApJ, 60, 22
+Murray-Clay, R. A., Chiang, E. I., & Murray, N. 2009, ApJ, 693, 23
+Nortmann, L., Pallé, E., Salz, M., et al. 2018, Science, 362, 1388
+
+                                                                                                                                     Article number, page 11 of 12
+                                                       A&A proofs: manuscript no. ms
+
+Appendix A: Joint fit of the Rossiter-McLaughlin                                        30                                            2018-10-31
+  effect in the radial velocity time series                                                                                           2018-11-07
+                                                                                        20                                            2018-11-14
+
+
+
+
+                                                                         RV [m/s]
+To determine whether any offset exists in the calculated mid-                           10
+transit times based on the literature ephemeris, we jointly fit                          0
+the stellar RV time series of the three nights for the Rossiter-
+McLaughlin effect. We used the EXOFAST (Eastman et al.                                  10
+2013) parameterization of the Ohta et al. (2005) formulae and                           20
+adopted a circular orbit. The free parameters are: offset to ex-                        30
+pected mid-transit time ∆TC , systemic velocity γ, linear limb-                              2      1             0            1             2
+
+
+
+
+                                                                          O - C [m/s]
+darkening coefficient u1 , stellar radial velocity semi-amplitude
+K? , projected stellar surface velocity v sin i? , and projected spin-                  5
+                                                                                        0
+orbit angle λ. The other parameters are fixed to literature values                      5
+listed in Table 2, including orbital period P, orbital inclination
+                                                                                             2      1             0            1             2
+i, scaled semi-major axis a/R? , and planet-to-star radius ratio
+Rp /R? . The three nights were forced to share the same ∆TC ,                                    Time from mid-transit [h]
+which assumed that the change of orbital period is negligible            Fig. A.1. Top panel: measured Rossiter-McLaughlin effect of WASP-
+during the two weeks that cover our three transit observations.          52b in the stellar RV time series. It consists of three nights in different
+     The fitting results do not reveal any significant offset (∆TC =     colors. The solid line is the best-fit Rossiter-McLaughlin model. Bottom
+0.00031 ± 0.00032 days). As shown in Figure A.1, the Rossiter-           panel: the best-fit residuals.
+McLaughlin effect is unambiguously detected at high signifi-
+cance. We obtained systemic velocities of −821.16 ± 0.66 m s−1 ,
+−843.39±0.63 m s−1 , −835.69±0.56 m s−1 for the transits on the
+nights of 31 Oct, 7 and 14 Nov, respectively. We derived a stel-
+lar RV semi-amplitude of 82.8 ± 2.1 m s−1 solely based on the
+Rossiter-McLaughlin analysis, which agrees well with the value
+derived from full-phase RV analysis (K? = 84.3 ± 3.0 m s−1 ;
+Hébrard et al. 2013). We also measured a projected rotation ve-
+locity of 2.62 ± 0.074 km s−1 for the star, which is marginally
+below the value from our spectral analysis on the coaaded
+ESPRESSO spectrum: 3.13 ± 0.42 km s−1 . The discrepancy in
+the v sin i values derived from the Rossiter-McLaughlin effect
+or from the spectral line broadening has been noticed in some
+studies (e.g., Brown et al. 2017; Oshagh et al. 2018), which
+might be caused by underestimated uncertainties from any of
+the two methods (Brown et al. 2017), stellar differential rota-
+tion (Albrecht et al. 2012; Cegla et al. 2016a), stellar convective
+blueshift and granulation (Shporer & Brown 2011; Cegla et al.
+2016b), gravitational microlensing (Oshagh et al. 2013), or exo-
+rings (Ohta et al. 2009; de Mooij et al. 2017; Akinsanmi et al.
+2018). Our measured projected spin-orbit angle is 1.1◦ ± 1.1◦ ,
+which indicates that the projected planetary orbit normal is well-
+aligned with the stellar spin axis.
+     A detailed “reloaded” Rossiter-McLaughlin analysis will be
+presented in another paper (Cegla et al. in preparation), which is
+out of the scope of this paper. The reloaded RM technique (Cegla
+et al. 2016a) uses the planet as a probe to isolate the local CCFs
+from the regions successively occulted during the transit, with
+no particular assumptions about the shape of the intrinsic stellar
+photospheric lines. It scans the RV of the stellar surface along
+the transit chord and allows true 3D obliquity to be inferred. This
+technique has been implemented on several transiting planetary
+systems, including HD 189733 (Cegla et al. 2016a), WASP-8
+(Bourrier et al. 2017), WASP-49 (Wyttenbach et al. 2017), GJ
+436 (Bourrier et al. 2018) and WASP-121 (Bourrier et al. 2020).
+
+
+
+
+Article number, page 12 of 12
+

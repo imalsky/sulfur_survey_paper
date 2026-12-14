@@ -1,0 +1,22 @@
+[chem] config 'data/survey/hatp26b/HATP26b_cap10k.yaml': network /home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/SNCHO_photo_network_2025.txt, atmosphere /home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp26b/atm_HATP26b_Kzz.txt, stellar flux /home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp26b/sflux-MUSCLES-hat-p-26_hatp26b.txt
+Equilibrium seed from /home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo/solar_element_abundances.dat: He/H=0.083791507, C/H=0.00295, N/H=0.000708, O/H=0.00537, S/H=0.000141
+Input stellar spectrum from 2.0 to 700.0
+Photodissociation threshold: 655.5
+Using wavelength bins from 2.0 to 655.5
+The stellar flux is interpolated onto uniform grid of 0.1 (<240.0 nm) and 2.0 (>=240.0 nm) and conserving 101.05 % energy.
+Include molecular diffusion.
+[chem] setup 14.2s; nz=100 ni=93 photo=True
+[chem] elemental mode: exact column ratios to H via repair species [('He',), ('H2O',), ('CO', 'CH4'), ('N2',), ('H2S',)]; baseline C/O = 0.5493
+[chem] diffusion scheme: use_vm_mol=False hybrid=False
+[ckd] bands lying fully inside the requested [1900, 9900] cm^-1 span [1900.014, 9893.332] cm^-1: a band cut by an edge is left out
+[ckd] ExoMolOP: 14 species, 1650 bands over [1900.0,9893.3] cm^-1, ng=16, T 100-3400 K, P 1.0e-05-1.0e+02 bar
+[ckd]   the table's pressure floor is 1.0e-05 bar; RT layers above it reuse that entry (k is Doppler-dominated and pressure-independent there).
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+[rt] ArtTransPure 100 layers, P=[1.0e-08,1.0e+01] bar, chord integration simpson
+Load CIA:  H2-H2
+Load CIA:  H2-He
+[rt] CIA + RT built; total 10.3s
+[rt] H2/He Rayleigh scattering enabled

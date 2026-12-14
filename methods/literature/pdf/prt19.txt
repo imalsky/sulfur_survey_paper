@@ -1,0 +1,2528 @@
+c ESO 2019
+
+Astronomy & Astrophysics manuscript no. main
+July 23, 2019
+
+petitRADTRANS
+a Python radiative transfer package for exoplanet characterization and retrieval
+P. Mollière1,2 , J.P. Wardenier1 , R. van Boekel2 , Th. Henning2 , K. Molaverdikhani2 , and I. A. G. Snellen1
+1
+2
+
+Leiden Observatory, Leiden University, Postbus 9513, 2300 RA Leiden, The Netherlands
+Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany
+
+Received – / Accepted –
+
+arXiv:1904.11504v2 [astro-ph.EP] 21 Jul 2019
+
+ABSTRACT
+
+We present the easy-to-use, publicly available, Python package petitRADTRANS, built for the spectral characterization of exoplanet
+atmospheres. The code is fast, accurate, and versatile; it can calculate both transmission and emission spectra within a few seconds at
+low resolution (λ/∆λ = 1000; correlated-k method) and high resolution (λ/∆λ = 106 ; line-by-line method), using only a few lines of
+input instruction. The somewhat slower, correlated-k method is used at low resolution because it is more accurate than methods such as
+opacity sampling. Clouds can be included and treated using wavelength-dependent power law opacities, or by using optical constants
+of real condensates, specifying either the cloud particle size, or the atmospheric mixing and particle settling strength. Opacities of
+amorphous or crystalline, spherical or irregularly-shaped cloud particles are available. The line opacity database spans temperatures
+between 80 and 3000 K, allowing to model fluxes of objects such as terrestrial planets, super-Earths, Neptunes, or hot Jupiters, if their
+atmospheres are hydrogen-dominated. Higher temperature points and species will be added in the future, allowing to also model the
+class of ultra hot-Jupiters, with equilibrium temperatures T eq & 2000 K. Radiative transfer results were tested by cross-verifying the
+low- and high-resolution implementation of petitRADTRANS, and benchmarked with the petitCODE, which itself is also benchmarked
+to the ATMO and Exo-REM codes. We successfully carried out test retrievals of synthetic JWST emission and transmission spectra
+(for the hot Jupiter TrES-4b, which has a T eq of ∼ 1800 K). The code is publicly available at http://gitlab.com/mauricemolli/
+petitRADTRANS, and its documentation can be found at https://petitradtrans.readthedocs.io.
+Key words. methods: numerical – planets and satellites: atmospheres – radiative transfer
+
+1. Introduction
+The characterization of exoplanets via the interpretation of their
+spectra is an important and fast-developing branch of exoplanet
+science. Especially inferring the actual distribution of the parameters describing the atmospheres, so-called retrieval, is now
+a commonly carried out and described analysis. Parameters
+that are inferred are the atmospheric vertical (and sometimes
+horizontal) temperature and abundance structure, parameters
+defining the exoplanetary clouds, cloud coverage, or even the
+stellar parameters, such as spot or facula coverage (see, e.g.,
+Madhusudhan & Seager 2009; Madhusudhan et al. 2011; Lee
+et al. 2012; Benneke & Seager 2012; Line et al. 2012, 2013;
+Line & Yung 2013; Line et al. 2014; Lee et al. 2014; Benneke
+2015; Line et al. 2015; Waldmann et al. 2015a,b; Greene et al.
+2016; Line et al. 2016; Line & Parmentier 2016; Feng et al.
+2016; Rocchetto et al. 2016; Samland et al. 2017; MacDonald
+& Madhusudhan 2017; Lavie et al. 2017; Pinhas et al. 2018;
+Fisher & Heng 2018; Pinhas et al. 2019, for a non-exhaustive
+list). This analysis method takes root in the characterization efforts of the solar system planets (see, e.g., Irwin et al. 2008, and
+the references therein).
+Retrievals usually consider observations at low resolution,
+with the most reliable data coming from space-based telescopes
+such as Hubble and Spitzer. The work by Brogi et al. (2016);
+Brogi & Line (2018) has recently advertized and demonstrated
+the possibility of carrying out retrieval analyses using groundSend
+offprint
+requests
+to:
+molliere@strw.leidenuniv.nl
+
+Paul
+
+MOLLIERE,
+
+e-mail:
+
+based, high-resolution spectra. This is particularly exciting because high-resolution data allows to infer additional planetary properties, such as wind speeds (e.g., Snellen et al. 2010;
+Flowers et al. 2018), spin rates (e.g., Snellen et al. 2014; Schwarz
+et al. 2016; Bryan et al. 2018), or even atmospheric cloud maps
+(Crossfield et al. 2014). Moreover, detecting and measuring isotopologue abundance ratios in exoplanets may allow to probe
+planet formation and atmospheric evolution processes (Mollière
+& Snellen 2018).
+Consequently, the application cases for retrieval and, more
+general, atmospheric characterization studies are manifold. The
+need for easy-to-use tools for exoplanet spectral synthesis that
+allow the user, observers and theorists alike, to build an intuition
+of the physical processes that shape exoplanet spectra, and to set
+up retrievals, is therefore evident. Ideally, such tools should be as
+versatile as possible, allow us to calculate spectra that are clear
+or cloudy, at high or low resolution, and calculate the planet’s
+transmission or emission spectrum. Combining all of these capabilities in a single tool would be ideal, such that the user does
+not have to go on the hunt for a different code every time her or
+his model requirements change. Moreover, such a code should
+calculate spectra in a reasonable amount of time, to allow playing with the results interactively, and for carrying out retrievals.
+At the same time, the accuracy of the results should be reliable,
+and not sacrificed for computational speed. petitRADTRANS is
+our attempt to fulfill the criteria stated above. It is a code for
+spectral synthesis, to be used in exoplanet retrievals. This means
+that temperature and abundance profiles are required as free parameters, rather than being solved for in radiative-convective and
+1
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+Property
+Temperature
+Abundances
+Scattering
+Cloud options
+Cloud particle size
+Particle size distribution
+Cloud abundance
+Wavelength spacing λ/∆λ
+Validity transmission spectra(a)
+Validity emission spectra(a)
+
+petitRADTRANS (this paper)
+Parametrized, e.g., Guillot (2010)
+Parametrized, e.g., vertically constant
+Included for transmission spectra only
+Power-law & condensation clouds
+fsed and Kzz , or parametrized
+log-normal, width variable
+Parametrized
+1000 (correlated-k), 106 (line-by-line)
+Clear & cloudy cases
+Clear, from NIR wavelengths on (λ > optical)
+
+petitCODE (Mollière et al. 2015, 2017)
+Radiative-convective equilibrium
+Chemical equilibrium, from elemental abundances
+Transmission & emission, also during structure iteration
+Condensation clouds
+fsed and Kzz , or parametrized
+log-normal, width variable
+Ackerman & Marley (2001) or Mollière et al. (2017)
+10, 50, 1000 (correlated-k)
+Clear & cloudy cases
+Clear & cloudy cases
+
+Table 1. Summary and comparison of the general properties of petitRADTRANS, the code presented in this paper, and petitCODE,
+to which petitRADTRANS spectral calculations are compared in Section 4.2. The fsed and Kzz parameters are the mass-averaged
+ratio of the cloud particle settling speed and the mixing velocity, and the atmospheric eddy diffusion coefficient, respectively, as
+described in Ackerman & Marley (2001). (a): petitRADTRANS does not treat scattering for emission spectra, so emission spectra of
+petitRADTRANS where cloud scattering is expected to play an important role should be used with caution.
+
+chemical equilibrium. Consequently, temperature profiles, abundance and cloud parameters are the retrievable quantities. petitRADTRANS is thus different from petitCODE (Mollière et al.
+2015, 2017), which is our model for solving for atmospheric
+structures and spectra self-consistently. Also see Table 1 for the
+differences in modeling philosophy between the two codes, the
+spectra of which will be compared in Section 4.2.
+Before summarizing the capabilities of petitRADTRANS,
+and the corresponding structure of this paper, we give a short
+overview of the tools and codes already publicly available: TauREx (Waldmann et al. 2015a,b) is a Python radiative transfer
+plus retrieval code which, similar to petitRADTRANS, allows to
+calculate emission and transmission spectra, at low or high resolution, including clouds. The code and some documentation are
+available on github1 . The BART code for exoplanet emission or
+transmission spectral retrieval is available from github2 , along
+with a partial documentation, also see Section 2.2 of Blecic
+et al. (2017), and Chapter 5 of Cubillos (2016). Pyrat Bay is
+a Python code for synthesizing emission and transmission spectra, and carrying out retrievals, which is already documented3 ,
+but not yet publicly available. The transmission spectrum part of
+the CHIMERA code (e.g., Line et al. 2013, 2016, but see Brogi &
+Line 2018 for its most recent description) is available on github4 ,
+currently without documentation. HELIOS-R is a retrieval code
+that was used for inferring properties of the HR 8799 planets via
+their emission spectra (Lavie et al. 2017). The code has been advertized to be publicly available at some point5 . PLATON is a
+recently published Python retrieval package that calculates exoplanet transmission spectra (Zhang et al. 2019). It is available
+on github6 , and now also appears to allow for the calculation of
+emission spectra7 . The PLATON code is designed to maximize
+computational speed, such that retrievals of transmission spectra
+can be carried out within minutes on a standard computer. This
+is done at the expense of the accuracy of the results: the opacitysampling employed in PLATON adds white noise, making their
+transit depths accurate to only 100 parts per million (ppm). Due
+to the white-noise nature of the inaccuracies this should in first
+order only affect the width of their retrieved posterior distribu1
+
+https://github.com/ucl-exoplanets/TauREx_public
+https://github.com/exosports/BART
+3
+https://pcubillos.github.io/pyratbay/
+4
+https://github.com/ExoCTK/chimera/
+5
+https://github.com/exoclime/HELIOS-R
+6
+https://github.com/ideasrule/platon
+7
+https://platon.readthedocs.io/en/latest/
+2
+
+2
+
+tions, and for retrievals with data of lower resolution than the
+intrinsic wavelength spacing of the code, opacity sampling inaccuracies are largely averaged out (Zhang et al. 2019). A detailed
+discussion of the effect of opacity sampling, and wavelengthaveraged cross-sections, on the accuracy of spectral calculations,
+can be found in the recent study by Garland & Irwin (2019).
+
+In petitRADTRANS, spectra can be calculated at low (λ/∆λ =
+1000) and high (λ/∆λ = 106 ) resolution, using a correlatedk or line-by-line framework, respectively. The implementation
+of the radiative transfer, including the contribution functions, is
+described in Section 2. The high-resolution part of petitRADTRANS has already been used in Mollière & Snellen (2018).
+The opacity database, including line opacities, cloud opacities
+and gas quasi-continuum opacities, is described in Section 3.
+At low or high resolution, spectra are calculated within a few
+seconds, scaling linearly with the wavelength coverage.8 At low
+resolution, this speed is lower than the fastest publicly available radiative-transfer codes, for example PLATON (Zhang et al.
+2019), which takes a fraction of a second. However, as described above, the opacity sampling employed in their work adds
+white noise. petitRADTRANS would be at least 16 times faster
+(the number of the correlated-k sub-bins is 16) if opacity sampling was employed. Because of the use of correlated-k, petitRADTRANS low and high-resolution spectra agree excellently,
+see Section 4. In this section we also verify petitRADTRANS
+by comparing to our self-consistent petitCODE (Mollière et al.
+2015, 2017), also using models with condensate clouds. This
+verification means that petitRADTRANS is also consistent with
+with the ATMO (Tremblin et al. 2015) and Exo-REM (Baudino
+et al. 2015) codes, because petitCODE has been successfully
+benchmarked against these, see Baudino et al. (2017). petitCODE has also been used to carry out grid retrievals of selfluminous planets and brown dwarfs (Samland et al. 2017), the
+latter comparing well to the CHIMERA results in Line et al.
+(2015). After verification, we test retrievals of synthetic JWST
+emission and transmission spectra with petitRADTRANS, carried
+out on a small cluster (using 30 cores), see Section 5. For computing quantities such as the planet-to-star flux ratio, or stellar
+heterogeneity effects (Rackham et al. 2018), petitRADTRANS
+8
+For the high resolution mode this describes the computational time
+over wavelength ranges typically covered by high resolution observations. We find, for example, 5 seconds for 90,000 wavelength points
+between 2.2 and 2.4 micron.
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+also includes a library of PHOENIX (Husser et al. 2013) and
+ATLAS9 (Kurucz 1979, 1992, 1994) spectra, as described in van
+Boekel et al. (2012). This library returns the stellar spectrum as
+a function of the stellar effective temperature.
+petitRADTRANS is available at http://gitlab.com/
+mauricemolli/petitRADTRANS, and its documentation can
+be found at https://petitradtrans.readthedocs.io. Our
+Python retrieval implementation (see Section 5), using petitRADTRANS and emcee (Foreman-Mackey et al. 2013), can be
+found there as well. petitRADTRANS makes use of the Numpy
+library (Oliphant 2006).
+
+2. Code description
+petitRADTRANS consists of two resolution modes. The
+correlated-k mode (‘c-k’) calculates spectra making use of the
+correlated-k approximation (see below), at a wavelength spacing of λ/∆λ = 1000. The line-by-line mode (‘lbl’) calculates
+the radiative transfer in a line-by-line fashion, that is directly
+in wavelength space. The line-by-line wavelength spacing is
+λ/∆λ = 106 .
+2.1. Emission spectra
+2.1.1. Radiative transfer implementation
+
+For the calculation of the emission spectra we calculate the intensity along rays of different directions. For this we assume a
+plane-parallel atmosphere, that the atmosphere is in LTE, and
+neglect scattering, to speed up retrieval calculations. Neglecting
+scattering will mostly affect the blue part of the spectrum, and
+the near-infrared, if the atmospheres are cloudy, as we show in
+Section 4.2. Scattering is included when calculating transmission spectra, see below. In a discrete-layer representation, the
+arising intensity in a plane-parallel atmosphere can be written as
+NL −1 h
+i
+
+1 X
+I¯top = B̄(T bot )T̄ atmo +
+B̄(T i ) + B̄(T i+1 ) T̄ i − T̄ i+1 , (1)
+2 i=0
+
+see, for example, Section 6.3.1 in Mollière (2017). Here NL is
+the number of atmospheric layers and the bar on top of a symbol
+(e.g., B̄) denotes the wavelength average of that quantity, within
+the correlated-k spectral bin of interest. B denotes the Planck
+function, and here we used that it is roughly constant across one
+of these bins, and replaced it with its mean value within the bin.
+T denotes the atmospheric transmission from a given layer to
+the top of the atmosphere, and T atmo is the transmission from
+the bottom to the top of the atmosphere. Equation 1 is equivalent
+to Equation 13 in Irwin et al. (2008). For the line-by-line calculations at high resolution, this equation is simply evaluated at
+every wavelength step.
+Using the correlated-k assumption, and further making the
+standard assumption that the opacity distribution functions between given molecular species are uncorrelated (e.g., Lacis &
+Oinas 1991; Fu & Liou 1992), we can write the transmission
+from a layer i, at pressure Pi , to the top of the atmosphere, at
+pressure P = 0, as
+ Ng
+ Nspec
+!
+Z Pi
+N
+spec X
+Y
+ Y i
+
+X j κl j
+i
+ exp −
+dP ∆gl  =
+T̄ =
+T̄ j , (2)
+aµ
+0
+j=1
+j=1 l=0
+see, for example, Appendix A.5 in Mollière (2017). Here Nspec
+is the number of species, Ng the number of the Gaussian quadrature points in g-space (where g is the coordinate of the cumulative opacity distribution function), X the mass fraction of a
+
+given species in a given atmospheric layer, a the gravitational
+acceleration within the atmosphere, and κ a given species’ opacity. The angle ϑ between the atmospheric normal and the ray is
+accounted for through the 1/µ = 1/cosϑ in the exponential. In
+particular, from Equation 1 one sees that if emission is the only
+process of interest, and the atmospheric temperature structure
+is known, only the atmospheric transmissions and Planck functions need to be computed. The transmission of given layers i
+to the top of the atmosphere themselves are the products of the
+transmissions T̄ ji of the atmosphere’s individual opacity species
+j. This means that the numerically expensive computation of a
+combined correlated-k opacity table is not necessary. This allows
+for a fast correlated-k application in retrieval calculations.
+For the line-by-line calculations at high resolution we do not
+employ this “product of transmissions” method. Rather, we calculate the total opacity by simply adding opacities of all opacity
+species in every spectral bin, and then calculate the transmission
+of the atmosphere. This conserves the wavelength correlation between the opacities of all species, and is hence not subject to the
+classical correlated-k assumption of uncorrelated opacity distributions.
+We solve the radiative transfer on a three-point Gaussian grid
+for the angle µ = cosϑ between rays and the atmospheric normal,
+for which we found only small differences when comparing to
+the 20-point Gaussian grid used in petitCODE, see Section 4.
+The flux is then calculated as
+F = 2π
+
+Nµ
+X
+
+µk I¯top (µk )∆µk ,
+
+(3)
+
+k=1
+
+R1
+which follows from F = 2π 0 µI(µ)dµ.
+2.1.2. Contribution function implementation
+
+The emission contribution function quantifies the relative importance (contribution) of the emission in a given layer to the total
+atmospheric flux. Using equations 1 and 3, one can see that the
+relative contribution of a given layer, at spatial coordinate i+1/2,
+to the total flux is
+PNµ i+1/2
+(µk )µk ∆µk
+k=1 c
+i+1/2
+Cem = PN h
+,
+i
+P
+µ
+atmo (µ ) + NL −1 c j+1/2 (µ ) µ ∆µ
+l
+l
+l
+l
+j=1
+l=1 2 B̄(T bot )T̄
+(4)
+where
+h
+ih
+i
+ci+1/2 (µk ) = B̄(T i ) + B̄(T i+1 ) T̄ i (µk ) − T̄ i+1 (µk ) . (5)
+These equations are evaluated in petitRADTRANS when the
+emission contribution function is calculated.
+2.2. Transmission spectra
+2.2.1. Radiative transfer implementation
+
+For the calculation of transmission spectra, the input 1-d temperature and abundance structure is assumed to describe the
+atmospheric vertical structure at all longitudes and latitudes.
+The pressure-temperature structure is converted into a radiustemperature structure assuming hydrostatic equilibrium, mapping the pressure Pi of a layer i to the radius ri . For this, a reference radius and planetary gravity at an arbitrary pressure must
+be specified. The optical depth of a ray of light, grazing the atmosphere at impact parameter ri above the planetary center, can
+3
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+r1
+
+𝜌3, 𝜅3
+
+𝜌4, 𝜅4
+
+r2
+
+r3
+
+r2
+
+P2
+
+r3
+
+P3
+
+r4
+
+P4
+
+For a given layer i, the transmission contribution at a given
+wavelength is calculated using
+R2 − R2 (κi = 0)
+h
+i,
+Ctri = PN nom
+L
+2
+2
+j=1 Rnom − R (κ j = 0)
+
+…
+
+𝜌2, 𝜅2
+
+P1
+
+…
+
+𝜌1, 𝜅1
+
+r1
+
+rNL-1
+
+PNL-1
+
+rN L
+
+PNL
+
+Fig. 1. Geometry of the transmission problem using the same
+notation as in Section 2.2. The red line shows a grazing light ray
+as it passes through the planetary atmosphere.
+
+then be written as
+τi =
+
+i−1 
+X
+
+κ j ρ j + κ j+1 ρ j+1
+
+
+q
+q
+r2j − ri2 − r2j+1 − ri2 ,
+
+(6)
+
+(8)
+
+where Rnom is the planet’s nominal transmission radius at a given
+wavelength, and R(κi = 0) is the transmission radius one obtains
+when setting the opacity in the ith layer to zero, and recalculating
+the transmission spectrum. Squared radii are used here, because
+transmission spectra measure the flux decrease of the star as it is
+transited by its planet, which is proportional to the planet’s area.
+Calculating the transmission function in the way presented
+here has the advantage that only those layers which can actually
+change the transmission radius are assigned a large contribution.
+High altitude layers will not contribute strongly, because they
+are optically thin, whereas low altitude layers will be negligible
+because they are hidden from view by the overlying layers.
+
+3. Opacities
+Below we describe the references for the various opacity sources
+available within petitRADTRANS, which encompass molecular
+and atomic line opacities, cloud opacities (absorption and scattering), Rayleigh scattering cross-sections, and quasi-continuum
+opacities (collision induced absorption, H− bound-free (b-f) and
+free-free (f-f) absorption). The opacities are published together
+with the code.
+
+j=1
+
+where ρ j is the mass density of the atmospheric layer at radius r j . The geometry of the transmission problem is sketched
+in Figure 1. The factor 1/2 of the integrand approximation
+(κ j ρ j + κ j+1 ρ j+1 )/2 cancels with the factor 2 in front of the integral, for grazing rays approaching and receding from the point
+of closest approach to the planet’s center.
+The effective area of the planet is calculated as
+A = 2π
+
+Z Rpl
+r (1 − T ) dr,
+
+(7)
+
+0
+
+where T = e−τ again denotes the transmission of light through
+the atmosphere, this time in grazing geometry. As before it is
+possible to write the transmission as the product of the individual species’ transmissions, greatly speeding up the correlated-k
+treatment in the process.
+Again, for the line-by-line calculations at high resolution we
+do not employ this “product of transmissions” method. Rather,
+we calculate the total opacity by simply adding opacities of all
+opacity species in every spectral bin, and then calculate the transmission of the atmosphere.
+In petitRADTRANS, Equation 7 is solved numerically. This
+is done by starting from the bottom of the atmosphere, assuming
+that the planet is opaque at all wavelengths at the lowest altitude.
+2.2.2. Contribution function implementation
+
+Transmission contribution functions can be defined in multiple
+ways, for example by determining the pressure for which a certain optical depth is reached, in transit geometry. We suggest and
+use different method here, which quantitatively measures the importance of a given layer when forming the transmission spectrum.
+4
+
+3.1. Line opacities
+
+petitRADTRANS allows to include the line opacities of Na, K,
+CH4 , C2 H2 , CO, CO2 , H2 S, H2 , HCN, H2 O, NH3 , O3 , OH,
+PH3 , TiO, VO, SiO and FeH. High temperature linelists are
+used when available, see Table 2 for the references. For all
+molecules, except for CO and TiO, only the main isotopologue
+opacities are used in the low-resolution mode. For CO and TiO
+all isotopologues where included, at telluric occurrence rates,
+because here we found that they add a signigcant amount of
+opacity already at low resolution. In the high-resolution mode,
+also secondary isotopologues are available, for example for H2 O,
+CH4 and CO. See the code documentation website at https:
+//petitradtrans.readthedocs.io for the up-to-date list of
+high-resolution species.
+The documentation website also contains a short tutorial of
+the ExoCross code (Yurchenko et al. 2018), and how to convert
+its resulting Exomol opacity calculations for use in petitRADTRANS. This allows the petitRADTRANS user to calculate line
+opacities of additional species, for the low and high resolution
+modes.
+Pressure broadening is included either by using the air broadening coefficients of HITRAN/HITEMP (Rothman et al. 2010,
+2013), or Equation 15 of Sharp & Burrows (2007). Using the air
+broadening coefficients γair may sound like a stretch for the often H2 /He-dominated exoplanet atmospheres. However, GharibNezhad & Line (2018) have shown that the ratio between air
+and H2 /He broadening ranges from values of 1 to 2 (see their
+Table 1). Nonetheless, we plan to include H2 /He broadening in
+future versions of the opacity database. Gharib-Nezhad & Line
+(2018) also showed that care must be taken if the atmospheres
+are strongly enriched: self-broadening of water then becomes
+much stronger than that of H2 /He, or air.
+For all molecules, except for CO2 , a line cutoff is included
+as an exponential line wing decrease, as measured for CH4 when
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+Opacity source
+CH4
+C2 H2
+CO
+CO
+CO2
+H2 S
+H2
+H2
+HCN
+H2 O
+K
+Na
+NH3
+O3
+OH
+PH3
+TiO
+VO
+SiO
+FeH
+
+Spectral range [µm]
+0.83 < λ
+1 < λ < 16.5
+1.18 < λ
+0.112 < λ < 0.43
+1 < λ < 38.76
+0.88 < λ
+0.28 < λ
+0.08 < λ < 0.18
+2.92 < λ
+0.33 < λ
+0.05 < λ
+0.1 < λ
+0.8 < λ
+1.43 < λ
+0.52 < λ
+1<λ
+0.32 < λ
+0.36 < λ < 2.6
+1.6 < λ
+0.67 < λ
+
+Line list
+YT14
+HITRAN
+HITEMP
+K93
+HITEMP
+HITRAN
+HITRAN
+K93
+HT06, BS14
+HITEMP
+PK95
+PK95
+YB11
+HITRAN
+HITEMP
+SA15
+B. Plez(a)
+B. Plez
+BY13
+WR10
+
+Partition function
+F03
+F03
+F03
+F03
+F03
+F03
+F03
+F03
+F03
+F03
+ST84
+ST84
+SH14
+F03
+F03
+F03
+U. Jørgensen(b)
+B. Plez
+BY13
+WR10
+
+Pressure broadening
+Eq. (15), SB07
+γair
+γair
+Eq. (15), SB07
+γair
+γair
+γair
+Eq. (15), SB07
+Eq. (15), SB07
+γair
+N. Allard(a) , SH96
+N. Allard, SH96
+Eq. (15), SB07
+γair
+γair
+Eq. (15), SB07
+Eq. (15), SB07
+Eq. (15), SB07
+Eq. (15), SB07
+Eq. (15), SB07
+
+Line Cutoff
+HB02
+HB02
+HB02
+HB02
+BG69
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+HB02
+
+Table 2. References for the atomic and molecular opacities available for use in petitRADTRANS. Reference codes: HITEMP
+Rothman et al. (2010), HITRAN: Rothman et al. (2013), SB07: Sharp & Burrows (2007), F03: Fischer et al. (2003), ST84:
+Sauval & Tatum (1984), K93: Kurucz (1993), YT14: Yurchenko & Tennyson (2014), YB11: Yurchenko et al. (2011), SH96:
+Schweitzer et al. (1996), SH14: Sousa-Silva et al. (2014), SA15: Sousa-Silva et al. (2015), HT06: Harris et al. (2006), BS14:
+Barber et al. (2014), PK95: Piskunov et al. (1995), HB02: Hartmann et al. (2002), BG69: Burch et al. (1969), BY13: Barton
+et al. (2013), WR10: Wende et al. (2010), (a): priv. comm. (b): partition function retrievable from http://www.astro.ku.dk/
+˜uffegj/scan/scan_tio.pdf. For all molecules, except for CO and TiO, only the main isotopologue opacities are used in the
+low resolution mode. At high resolution also secondary isotopologues are available for some species, see the documentation at
+https://petitradtrans.readthedocs.io for an up-to-date list. The documentation website also contains a short tutorial of
+the ExoCross code (Yurchenko et al. 2018), and how to convert its resulting Exomol opacity calculations for use in petitRADTRANS.
+This allows the petitRADTRANS user to calculate line opacities of additional species, for the low and high resolution modes.
+Quasi-continuum
+H2 –H2 CIA
+H2 –He CIA
+H− bound-free
+H− free-free
+
+Reference
+BR, RG12
+BR, RG12
+Gray (2008)
+Gray (2008)
+
+Clouds
+Al2 O3
+H2 O (ice)
+Fe
+KCl
+MgAl2 O4
+MgSiO3
+Mg2 SiO4
+Na2 S
+SiC
+
+Reference
+Koike et al. (1995)
+Smith et al. (1994)
+Henning & Stognienko (1996)
+Palik (2012)
+Palik (2012)
+Scott & Duley (1996),
+Jaeger et al. (1998)
+Servoin & Piriou (1973)
+Morley et al. (2012)
+Pégourié (1988)
+
+Rayleigh
+H2
+He
+CO
+CO2
+CH4
+H2 O
+
+Reference
+Dalgarno & Williams (1962)
+Chan & Dalgarno (1965)
+Sneep & Ubachs (2005)
+Sneep & Ubachs (2005)
+Sneep & Ubachs (2005)
+Harvey et al. (1998)
+
+O2
+N2
+
+Thalman et al. (2014, 2017)
+Thalman et al. (2014, 2017)
+
+Table 3. Quasi-continuum, Rayleigh and cloud opacities available in petitRADTRANS. References BR stand for: Borysow et al.
+(1988, 1989); Borysow & Frommhold (1989); Borysow et al. (2001); Borysow (2002), while RG12 stands for Richard et al. (2012),
+and the references therein.
+
+broadened by H2 (Hartmann et al. 2002). For CO2 , the line wing
+decrease is modeled using a fit to the CO2 measurements by
+Burch et al. (1969). This fit was obtained from Bruno Bézard
+(private communication).
+The line opacities are calculated from 110 nm to 250 µm, 803000 K, and 10−6 -103 bar. In the high-resolution mode (λ/∆λ =
+106 ), the opacities only range from 0.3 to 28 micron. The pressure and temperature points are spaced equidistantly in log-space
+on a 10×13 point grid. If a P-T structure is defined that goes outside of the P and T range mentioned here, petitRADTRANS will
+use the opacities at the boundary of the grid. Given this upper
+temperature boundary, petitRADTRANS can calculate the fluxes
+of terrestrial planets, super-Earths, Neptunes, and hot Jupiters,
+if their atmospheres are hydrogen-dominated. Higher temperature points and species will be added in the future, increasing
+the temperature resolution and range of the existing grid, and
+
+allowing to also model the class of ultra hot-Jupiters, with equilibrium temperatures T eq & 2000 K (see, e.g., Arcangeli et al.
+2018; Lothringer et al. 2018; Lothringer & Barman 2019). Thus,
+for now, the results of spectral calculations and retrievals of ultra hot Jupiters must be treated very carefully. This is because
+the spectrally active regions can reach temperatures larger than
+3000 K for planets of equilibrium temperatures of about 2000 K
+and above.
+At low resolution, a wavelength binning of λ/∆λ = 1000
+is used. Within the corresponding wavelength bins, a 16-point
+Gaussian quadrature grid is used for the g coordinate of the cumulative opacity distribution function. This g-grid is separated
+into an eight-point grid ranging from g = 0 to g = 0.9 and a
+second eight-point grid ranging from g = 0.9 to g = 1. At high
+resolution the wavelength binning of the line-by-line opacities is
+λ/∆λ = 106 .
+5
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+Clear TrES-4b, petitRADTRANS radiative transfer cross-verification
+petitRADTRANS, high resolution (‘lbl ’ mode)
+petitRADTRANS, high resolution, rebinned to low resolution
+petitRADTRANS, low resolution (‘c-k ’ mode)
+
+Surface flux Fν (10−6 erg cm−2 s−1 Hz−1 )
+
+7
+6
+5
+4
+3
+2
+1
+0
+
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+10
+
+petitRADTRANS low resolution - high resolution (rebinned)
+0
+
+−10
+
+100
+
+101
+
+2.20
+2.15
+Transmission radius (RX )
+
+2.10
+2.05
+2.00
+1.95
+1.90
+petitRADTRANS, high resolution (‘lbl ’ mode)
+petitRADTRANS, high resolution, rebinned to low resolution
+petitRADTRANS, low resolution (‘c-k ’ mode)
+
+1.85
+1.80
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+0.25
+
+petitRADTRANS low resolution - high resolution (rebinned)
+
+0.00
+−0.25
+100
+
+101
+
+Fig. 2. Radiative transfer verification of petitRADTRANS. The uppermost panel shows the comparison between the emission spectra of a clear TrES-4b-like atmosphere, calculated with petitRADTRANS in high-resolution (‘lbl‘) mode (light red), and in lowresolution (‘c-k‘) mode (black, thin line). The red line denotes the re-binned high-resolution spectrum. The panel below shows the
+residuals between the two modes. The second lowest panel shows the comparison between the transmission spectra of the same
+atmosphere, for both modes. The lowest panel shows the residuals between the two modes, for the transmission spectrum.
+3.2. Rayleigh Scattering
+
+3.3. Cloud opacities
+
+petitRADTRANS allows for including clouds in four different
+ways:
+The Rayleigh cross-sections of the following atoms and
+molecules can be included in petitRADTRANS calculations: H2 ,
+He, CO, CO2 , CH4 , H2 O, O2 and N2 . See the right column of
+Table 3 for the references of the respective cross-sections.
+6
+
+1. By defining a gray cloud deck pressure, below which the atmosphere cannot be probed (effectively we add an absorption
+opacity κ = 1099 cm2 /g at all wavelengths, there and below).
+This can also be used to implement a maximum visible pres-
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+sure in transmission spectra, due to atmospheric diffraction,
+see, for example, Equation 15 in Robinson et al. (2017).
+2. By scaling the value of the Rayleigh scattering cross-section
+of the gas
+κ = f · κRayleigh (λ),
+(9)
+where f is the scaling factor and κRayleigh is the Rayleigh
+opacity of the atmospheric gas. In this case the Rayleigh
+scattering opacity will hence be f times larger.
+3. By introducing a scattering cross-section with two free parameters κ0 and γ,
+!γ
+λ
+κ = κ0
+,
+(10)
+λ0
+where κ0 is the opacity at 0.35 µm, in units of cm2 /g. This
+is equivalent to the parametrization used in, for example,
+MacDonald & Madhusudhan (2017).
+4. By including solid Al2 O3 , H2 O, Fe, KCl, MgAl2 O4 ,
+MgSiO3 , Mg2 SiO4 or Na2 S clouds, for which the optical
+constants given in the middle column of Table 3 are used.
+For this mode, the altitude-dependent cloud mass fraction,
+mean radius of the particles, and the width of the log-normal
+particle size distribution, need to be specified. The particle
+radius can also be calculated by specifying the atmospheric
+eddy diffusion coefficient Kzz and settling parameter fsed , as
+described and defined in Ackerman & Marley (2001).
+The four cloud modes described above can be used independently, but also in combination. For emission spectra only the
+absorption component of the cloud options listed above will be
+used, if present (that is, options 1 and 4). It is also possible to test
+for the importance of scattering by adding the scattering opacity
+as an absorption opacity.
+The cloud opacities of the species listed in Table 3 are calculated assuming either homogeneous and spherical, or irregularly
+shaped cloud particles. Comparing spectra using these different
+cloud opacity treatments could allow for the distinction between
+particle shapes. This holds for particles of small enough grain
+sizes (. 1 µm), for which the resonance features of the cloud
+species are most clearly visible (Min et al. 2005).
+The opacity of the irregularly shaped cloud particles is approximated by taking the opacities obtained for a Distribution of
+Hollow Spheres (DHS). For spherical and DHS cloud particles,
+the opacities were calculated with the code of Min et al. (2005),
+which also uses software reported in Toon & Ackerman (1981).
+Spherical particle cross-section are obtained from Mie theory,
+while an extended Mie formulation is assumed in the DHS case.
+For DHS, a porosity of P = 0.25 (as in Woitke et al. 2016) and
+an irregularity parameter fmax = 0.8, as defined in Min et al.
+(2005), are used.
+The opacities were calculated for particles of sizes between
+1 nm and 10 cm. If the petitRADTRANS user requests opacities
+for particles with sizes outside this range, the returned opacity
+for the corresponding cloud species will be zero.9
+3.4. Other continuum opacities
+
+petitRADTRANS allows to include H2 -H2 and H2 -He Collision
+Induced Absorption (CIA) cross-sections, as well as the boundfree and free-free absorption of H – . See the left column of Table
+3 for the references.
+9
+
+It is also possible to request cloud opacities for a log-normal size
+distribution. In this case all size ranges outside of the 1 nm to 10 cm
+interval will not contribute to the total opacity.
+
+4. Code verification
+In Section 4.1 we compare the low-resolution (‘c-k’) mode
+to the high-resolution (‘lbl’) mode of petitRADTRANS. We
+hence verify our correlated-k (at low resolution) and line-byline (at high resolution) implementation, because binned highresolution spectra should be equal to the correlated-k results at
+lower resolution.
+In Section 4.2 we compare the low resolution (‘c-k’) mode
+of petitRADTRANS with the radiative transfer calculations obtained from petitCODE. petitCODE is a 1-d, self-consistent
+atmospheric code, solving for the atmospheric structure in
+radiative-convective and chemical equilibrium (Mollière et al.
+2015, 2017). petitCODE radiative transfer includes scattering,
+and makes use of the correlated-k assumption. In Baudino et al.
+(2017), it has been successfully benchmarked with the ATMO
+(Tremblin et al. 2015) and Exo-REM (Baudino et al. 2015)
+codes. Moreover, petitCODE results have themselves been verified by comparing to line-by-line, high-resolution (λ/∆λ = 106 )
+calculations, which where binned to petitCODE’s wavelength
+sampling (Mollière et al. 2015). See Table 1 for a comparison
+between the modeling approaches in petitRADTRANS and petitCODE.
+For the comparisons presented here, the input atmospheric
+temperature and abundance structures where obtained from a
+self-consistent petitCODE solution, assuming T ∗ = 6295 K,
+R∗ = 1.831 R , d = 0.0516 au, T int = 100 K, MP = 0.494 MX ,
+RP = 1.838 RX . We assumed a planetary metallicity of [Fe/H]
+= 1.1 and a solar C/O ratio (0.55). We assumed a dayside redistribution of the stellar flux. These parameters where taken from
+our TrES-4b model in Mollière et al. (2017).
+4.1. Comparing the high (‘lbl’) and low (‘c-k’) resolution
+modes
+
+Figure 2 shows the comparison between the high (‘lbl’) and low
+(‘c-k’) resolution modes of petitRADTRANS, for the clear TrES4b-like atmosphere. One can see that both emission and transmission spectra agree very well, with the errors scattering around
+zero, and in the low, single-digit percentage range, as usually
+found for correlated-k implementations (see, e.g., Lacis & Oinas
+1991; Fu & Liou 1992; Mollière et al. 2015).
+4.2. Comparing petitRADTRANS to petitCODE
+4.2.1. Clear atmospheres
+
+The upper panel of Figure 3 shows a comparison between petitCODE and petitRADTRANS emission spectra. The petitCODE
+emission spectra are plotted with and without scattering. The
+petitRADTRANS spectra do not include scattering. The differences between petitRADTRANS and petitCODE are small (see
+the second panel from the top), usually on the order of 1 % or
+less. There are regions where deviations are larger, up to 4 %,
+especially at around 2.3 and 4.5 microns, that is at the location
+of the fundamental and first overtone band of CO. These differences vanish in calculations neglecting CO in both petitCODE
+and petitRADTRANS. We checked multiple times and are certain
+that we use the same CO opacities in both codes. Differences in
+the numerical radiative transfer treatment between of petitRADTRANS and petitCODE may be responsible for these small differences, but prove difficult to identify. We note that petitCODE
+uses a 20 point Gaussian quadrature grid for the correlated-k g
+coordinate (Mollière et al. 2015), whereas petitRADTRANS uses
+7
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+Clear TrES-4b, petitRADTRANS –petitCODE comparison
+Surface flux Fν (10−6 erg cm−2 s−1 Hz−1 )
+
+5
+
+petitCODE, with scattering
+petitCODE, without scattering
+petitRADTRANS
+
+4
+
+3
+
+2
+
+1
+
+0
+
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+10
+
+petitRADTRANS - petitCODE
+petitRADTRANS - petitCODE (without scattering)
+
+0
+
+−10
+
+100
+
+101
+
+2.000
+1.975
+
+Transmission radius (RX )
+
+1.950
+1.925
+1.900
+1.875
+1.850
+1.825
+
+petitCODE
+petitRADTRANS, constant gravity
+petitRADTRANS, variable gravity
+
+1.800
+
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+0.25
+
+petitRADTRANS (constant gravity) - petitCODE
+petitRADTRANS (constant gravity) - petitRADTRANS (variable gravity)
+
+0.00
+−0.25
+100
+
+101
+
+Fig. 3. Radiative transfer verification of petitRADTRANS. The uppermost panel shows the comparison between the emission spectra
+of a clear TrES-4b-like atmosphere, calculated with petitRADTRANS (red), petitCODE without scattering (black) and petitCODE
+with scattering (gray). The agreement between petitCODE (with scattering) and petitRADTRANS breaks down for wavelengths
+below 0.5 µm, because Rayleigh scattering becomes important (petitRADTRANS does not include scattering for emission spectra).
+The second lowest panel shows the comparison between the transmission spectra of the same atmosphere, calculated with petitRADTRANS when assuming a constant surface gravity (red), when assuming a variable gravity (purple), and with petitCODE,
+which assumes a constant gravity (black). Here, the constant gravity cases agree well also in the short wavelength range, because
+scattering is included for transmission spectra in petitRADTRANS. The comparison between the constant and variable gravity cases
+of petitRADTRANS highlights the effect of varying gravity on the resulting spectra. The panels below the emission and transmission
+spectra show the relative deviation of the petitRADTRANS calculations, which are shown as red lines in the spectral plots, to the
+other cases.
+16 points (see Section 3.1). However, we have verified in Section
+4.1 that the correlated-k implementation of petitRADTRANS reproduces the line-by-line results very accurately. Moreover, the
+8
+
+differences in solving the radiative transfer equation for emission spectra are not a likely candidate (Feautrier method in petitCODE, Equation 1 in petitRADTRANS), because the same wave-
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+Surface flux Fν (10−6 erg cm−2 s−1 Hz−1 )
+
+Cloudy TrES-4b, petitRADTRANS –petitCODE comparison
+petitCODE, with scattering
+petitCODE, without scattering
+petitRADTRANS
+
+4
+
+3
+
+2
+
+1
+
+0
+
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+10
+
+petitRADTRANS - petitCODE
+petitRADTRANS - petitCODE (without scattering)
+
+0
+
+−10
+
+100
+
+101
+
+2.04
+
+Transmission radius (RX )
+
+2.02
+2.00
+1.98
+1.96
+1.94
+1.92
+petitCODE
+petitRADTRANS, constant gravity
+petitRADTRANS, variable gravity
+
+1.90
+1.88
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+0.25
+
+petitRADTRANS (constant gravity) - petitCODE
+petitRADTRANS (constant gravity) - petitRADTRANS (variable gravity)
+
+0.00
+−0.25
+100
+
+101
+
+Fig. 4. Same as Figure 3, but for the cloudy case.
+lengths show small systematic differences for the transmission
+spectra, see discussion below. These differences could point to a
+somewhat smaller accuracy of the petitCODE opacity treatment,
+when compared with petitRADTRANS. In petitCODE the opacities are combined to yield the correlated-k opacity table for the
+full gas mixture, which is needed for calculating the atmospheric
+temperature structure, and scattering source function. For this
+combination we assume that the individual species’ opacities
+are not correlated in wavelength space. The same mathematical assumption pertains to the “multiplication of transmissions”
+treatment of petitRADTRANS, but it may result in a different behavior, in terms of numerical errors.
+
+Hot Jupiters typically have planet-to-star contrasts between
+10−3 and 10−4 . Flux differences of up to 4 %, as we obtain for
+the petitRADTRANS–petitCODE comparison here, hence lead to
+flux differences between 4 to 40 ppm.
+Because the model considered here is cloud-free, scattering
+does not play an important role for the majority of the spectrum.
+Only for λ < 0.5 µm significant differences between petitCODE
+(with scattering, here leading to reflection of the stellar light)
+and petitRADTRANS (without scattering) start to appear (up to
+∼90 % relative deviation). We note that not much flux is escaping from the planetary atmosphere at such small wavelengths.
+Hence we expect that petitRADTRANS can calculate emission
+9
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+spectra of cloud-free hot Jupiters within the wavelength range of
+the upcoming JWST (Beichman et al. 2014).
+There also appear to be some larger differences in the wings
+of the alkali lines of secondary importance (at ∼0.4 micron),
+which do not occur for the transmission spectrum implementation, see below. Here we again tested for various effects that
+could likely explain this difference. We could rule out, for example, that it is the smaller number of ray angles used for calculating the radiation field (20 in petitCODE compared to 3 in petitRADTRANS), because using as many angles as in petitCODE
+did not change the results.
+In the two lower panels of Figure 3 the comparison of
+the transmission spectra of petitRADTRANS and petitCODE
+is shown. In petitRADTRANS transmission spectra the surface
+gravity is varying as a function of altitude, with an r−2 dependence, where r is the planet’s radial coordinate. In contrast, petitCODE is a code which solves for the atmospheric structure
+assuming a plane-parallel atmosphere, using the pressure as its
+vertical coordinate. For this, the variation of the surface gravity is neglected, also during the calculation of the petitCODE
+transmission spectra. We hence show two different petitRADTRANS calculations when comparing petitCODE and petitRADTRANS spectra: one with varying surface gravity (nominal) and
+one where the surface gravity is constant. The reference pressure for the transmission spectra was chosen to be P0 = 0.01 bar
+for petitCODE and petitRADTRANS, such that r(P0 ) = RP and
+g(r(P0 )) = −GMP /R2P .
+As can be seen, the agreement between petitCODE and petitRADTRANS (with constant gravity) is of similar quality as in
+the emission case. The optical part (λ < 0.5 µm) is reproduced
+better than in the emission case, because photon extinction due
+to scattering is included in the petitRADTRANS calculations for
+transmission spectra.
+The difference of including the effect of varying gravity
+is visible as well, when comparing the constant and variable
+gravity calculations of petitRADTRANS: in wavelength regions
+where the opacity is large, smaller pressures than the reference
+pressure are probed. Here the deviation from the constant surface
+gravity assumption is most visible.
+4.2.2. Cloudy atmospheres
+
+In this section we discuss the comparison between petitRADTRANS and petitCODE, for cloudy atmospheres. We used the
+same atmospheric setup for petitCODE as for the clear case,
+but self-consistently included clouds of Na2 S, KCl, Mg2 SiO4 ,
+and MgAl2 O4 in the atmospheric structure iteration of petitCODE. For this we used Cloud Model 6, as defined in Table 2
+of Mollière et al. (2017), which corresponds to clouds of single
+particles size, with particle radii of 0.08 µm. This particle size
+was chosen because it highlights how small silicate particles can
+lead both to strong (Rayleigh) scattering in the optical, as well as
+silicate resonance features in the mid-infradred. The cloud location in the atmosphere is coupled to equilibrium chemistry, that
+is the clouds can only exist in regions where the condensates
+do not evaporate. The cloud mass fraction is equal to the condensates’ mass fraction in chemical equilibrium, but is capped
+at a maximum value of 3 × 10−4 · ZP , where ZP is the planet’s
+metal mass fraction. This upper value can thus be thought of as
+effectively parametrizing the particle settling strength. The value
+chosen here represents and intermediate choice for the cloud settling strength, also see Table 2 in Mollière et al. (2017). For the
+calculations shown here, irregularly shaped, crystalline particles
+10
+
+were assumed, for which we made use of the DHS opacities (see
+Section 3.3).
+The corresponding spectra for the cloudy case are shown in
+Figure 4. For the emission case we again see a good agreement
+between petitCODE (including scattering) and petitRADTRANS,
+with the difference that scattering (mainly leading to the reflection of stellar light) now already becomes important at larger
+wavelengths (for λ < 0.8 µm), due to the added haze-like scattering of the clouds. It is noteworthy that the agreement at longer
+wavelengths is very good, although the transmission spectrum
+of the planet shows the significant impact of clouds (cf. clear
+transmission spectrum in Figure 3), also the 10-micron feature
+of Mg2 SiO4 (e.g., Wakeford & Sing 2015; Mollière et al. 2017)
+is visible. This difference in the visibility of clouds, when comparing emission and transmission spectra, can be explained by
+the different geometries when probing the atmosphere in transmission (Fortney 2005). For transmission, we again find a good
+agreement between petitCODE and petitRADTRANS.
+For completeness, we also show a comparison to a model
+with even thicker clouds, see Figure A.1 in Appendix A, corresponding to Cloud Model 5 in Mollière et al. (2017). In this
+model the cloud mass fraction is only capped at 10−2 · ZP . While
+we again find a good agreement between the transmission spectra of petitCODE and petitRADTRANS, this is not the case for
+emission spectra, out to wavelengths of 4.5 µm, due to the strong
+scattering of light by cloud particles (resulting in both reflection of stellar light and scattering of light originating within the
+planet atmosphere).
+
+5. Retrieval examples, low resolution (‘c-k’) mode
+In this section we show an exemplary use of petitRADTRANS for
+a retrieval analysis. Here, we focus on simple, clear atmosphere
+scenarios.
+5.1. Retrieval setup
+
+petitRADTRANS is a radiative transfer code for Python. That
+means that the retrieval needs to be implemented by the user,
+with Python tools such as the MCMC implementation emcee
+(Foreman-Mackey et al. 2013), or the nested sampling implementation PyMultiNest (Buchner et al. 2014). In what follows
+below, we will construct a simple retrieval example using emcee. This example setup is also published and documented in
+the manual of petitRADTRANS. Users of petitRADTRANS may
+use this as a starting point for their own retrievals, or construct
+independent setups themselves.
+The model of the retrieval example shown here is defined by
+the parameters listed in Table 4. Not all of these are necessarily
+free parameters. For example, below the retrieval of a transiting
+planet is studied, for which the planetary mass MP , as well as a
+white-light radius Rwl , is known. One can thus fix g = GMP /R2P
+and RP = Rwl , leaving the reference pressure P0 as a free parameter, to be found by the retrieval.
+Here, vertically constant mass fractions are assumed. The
+abundances of H2 and He are assumed to be fixed through calculating
+NX
+metals
+XH and He = 1 −
+Xi ,
+(11)
+i=1
+
+where Nmetals is the number of metal species (all absorbers except
+H2 and He), and using this to calculate
+XH2 = 0.75 · XH and He
+
+(12)
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+Parameter
+Xi
+µ
+P0
+RP
+g
+ξj
+
+Description
+Mass fraction of absorber species i
+Mean molecular weight
+Reference pressure
+Planet radius at P0
+Atmospheric surface gravity at P0
+Free parameters of the T (P) profile
+
+Table 4. Parameters of the retrieval model used in this study. Not
+all parameters are necessarily free parameters, see Section 5.1.
+Abundances
+XCH4
+XCO
+XH2 O
+XH2 S
+XK
+XNH3
+XNa
+XCO2
+
+Value
+7.71 × 10−9
+5.52 × 10−3
+2.46 × 10−3
+2.40 × 10−4
+1.52 × 10−6
+3.80 × 10−8
+2.46 × 10−5
+8.48 × 10−7
+
+Instrument
+NIRISS SOSS
+NIRSpec G395M
+MIRI LRS
+
+Noise floor
+20 ppm
+75 ppm
+40 ppm
+
+Parameter
+P0
+RP
+g
+α (i.e., ξ1 )
+Ptrans (i.e., ξ2 )
+γ (i.e., ξ3 )
+δ (i.e., ξ4 )
+T int (i.e., ξ5 )
+T eq (i.e., ξ6 )
+T∗
+R∗
+K
+ttrans
+fbase
+
+Value
+0.01 bar
+1.84 RX
+380 cm s−2
+0.5
+0.001 bar
+0.4
+10−5 bar−1
+600 K
+1900 K
+6295 K
+1.81 R
+10.33 mag
+3.658 h
+1
+
+Table 5. Parameters for generating the clear TrES-4b-like model
+(top) and synthetic observations (bottom). fbase denotes the ratio
+of the out-of-transit and the in-transit observing time.
+
+and
+
+XHe = 0.25 · XH and He .
+
+(13)
+
+This assumes a gas of approximately primordial composition.
+Molecules such as H2 O are counted to belong to the metals, even
+though they also contain hydrogen.
+The mean molecular weight µ is calculated through
+1
+=
+µ
+
+NX
+species
+i=1
+
+Xi
+,
+µi
+
+(14)
+
+where Nspecies = Nmetals + 2, to account for H2 and He. In this example we hence assume that there are no non-absorbing chemical species that carry a significant amount of mass. We note that
+the mean molecular weight in general should not include condensed species, because they are not sufficiently coupled to the
+atmospheric gas, see Baudino et al. (2017).
+The temperature parametrization is given by
+*
+!+
+α
+T (P) = T Guillot (P) · 1 −
+,
+(15)
+1 + P/Ptrans P
+with
+!
+4
+3T int
+2
+T Guillot (P) =
++ δP +
+4 3
+
+
+
+4 
+√ 
+3T eq
+ γ
+ 2
+1
+1 
+ + √ +  √ − √  e−γδ 3P  , (16)
+4 3 γ 3
+3 γ 3
+which is the Guillot (2010) temperature model. In the Guillot
+(2010) model the optical depth is defined as τ = PκIR /g. We
+defined the new parameter δ = κIR /g, such that τ = δ · P. The hiP
+denotes a boxcar smoothing, carried out over a log(P)-width of
+1.25 dex. The temperature model thus has six free parameters,
+
+Parameter
+log(Xi )
+log(δ)
+log(γ)
+T int
+T eq
+log(Ptrans )
+α
+
+Setup
+U(−10, 0)
+N(−5.5, 2.5)
+N(0, 2)
+U(0, 1500)
+U(0, 4000)
+N(−3, 3)
+N(0.25, 0.4)
+
+Prior
+U(−10, 0)
+N(−5.5, 2.5)
+N(0, 2)
+U(0, 1500)
+U(0, 4000)
+N(−3, 3)
+N(0.25, 0.4)
+
+Additional
+prior
+P
+i Xi ≤ 1
+
+α<1
+
+Table 6. Distributions used to sample the walker positions and
+prior choice. U stands for a uniform distribution, with the two
+parameters being the range boundaries. N stands for a normal
+distribution, with the two parameters being the mean value and
+standard deviation. The unit of δ is bar−1 , the unit of T int and T eq
+is K, and the unit of Ptrans is bar.
+
+namely ξ1 = α, ξ2 = Ptrans , ξ3 = γ, ξ4 = δ, ξ5 = T int , and
+ξ6 = T eq .
+The second term on the RHS of Equation 15 was introduced to allow the upper part of the atmosphere do develop
+a non-isothermal behavior at high altitudes, that is, low pressures. This alleviates that the Guillot (2010) temperature model
+without this additional term will always lead to isothermal atmospheres at high altitudes, because it assumes a (double-)gray
+opacity. This is not the case for non-gray atmospheric models,
+(see, e.g., Mollière et al. 2015, Figure 5). The reason for this is
+discussed in Chapter 6.4.2 of Mollière (2017).
+We have found this temperature model to be sufficiently flexible when fitting it to a diverse set of self-consistent temperature
+profiles (clear, cloudy, with and without inversions), see Figure
+6.2 in Mollière (2017).
+5.2. Retrieval of synthetic spectra generated with
+petitRADTRANS
+
+In this section the results of retrieving an atmospheric structure
+with petitRADTRANS are shown. For the input spectrum to be retrieved, we created synthetic observations of a petitRADTRANS
+spectrum, using parameters motivated by the exoplanet TrES-4b.
+TrES-4b should be an excellent target for JWST, likely being in
+the temperature range to probe the cloud properties of hot condensates species such as silicates (Mollière et al. 2017). For the
+clear atmosphere retrieved here, the input parameters as reported
+in Table 5 (upper part) were used. The resulting effective temperature of the synthetic emission spectrum is 1789 K, which
+is close to equilibrium temperature value of this planet, 1795 K
+(Sozzetti et al. 2015).
+We produced single transit/eclipse synthetic observations of
+JWST’s NIRISS SOSS, NIRSpec G395M, and MIRI LRS modes
+using the PandExo tool (Batalha et al. 2017). For this we used
+the parameters given in the lower part of Table 5. The saturation
+level was assumed to be 80 % of the full well capacity for all instrument modes. For the stellar spectrum necessary for calculating the planet-to-star contrast we used the library of PHOENIX
+(Husser et al. 2013) and ATLAS9 (Kurucz 1979, 1992, 1994)
+spectra that is part of petitRADTRANS. Here, the stellar flux is
+returned as a function of the stellar effective temperature, using
+the model grid from van Boekel et al. (2012).
+5.2.1. Emission spectra
+
+We set the emcee MCMC sampler up with 240 walkers. They
+were initialized using the distributions described in Table 6.
+11
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+3000
+
+(a)
+<latexit sha1_base64="OgmmF/uTRgUZiC88x4RBtPBzJJE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhjLZbtqlm03Y3Qgl9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSK4Nq777RTW1jc2t4rbpZ3dvf2D8uFRS8epoqxJYxGrToCaCS5Z03AjWCdRDKNAsHYwvp357SemNI/lo5kkzI9wKHnIKRorPVTxvF+uuDV3DrJKvJxUIEejX/7qDWKaRkwaKlDrrucmxs9QGU4Fm5Z6qWYJ0jEOWddSiRHTfjY/dUrOrDIgYaxsSUPm6u+JDCOtJ1FgOyM0I73szcT/vG5qwms/4zJJDZN0sShMBTExmf1NBlwxasTEEqSK21sJHaFCamw6JRuCt/zyKmld1Dy35t1fVuo3eRxFOIFTqIIHV1CHO2hAEygM4Rle4c0Rzovz7nwsWgtOPnMMf+B8/gCIq41K</latexit>
+
+2500
+
+(b)
+
+FPlanet/FStar (ppm)
+
+<latexit sha1_base64="nvmtgWEx7qwPdQ+Ek+1IsFecZyE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhrLZTtqlm03Y3Qgl9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSK4Nq777RTW1jc2t4rbpZ3dvf2D8uFRS8epYthksYhVJ6AaBZfYNNwI7CQKaRQIbAfj25nffkKleSwfzSRBP6JDyUPOqLHSQzU475crbs2dg6wSLycVyNHol796g5ilEUrDBNW667mJ8TOqDGcCp6VeqjGhbEyH2LVU0gi1n81PnZIzqwxIGCtb0pC5+nsio5HWkyiwnRE1I73szcT/vG5qwms/4zJJDUq2WBSmgpiYzP4mA66QGTGxhDLF7a2EjaiizNh0SjYEb/nlVdK6qHluzbu/rNRv8jiKcAKnUAUPrqAOd9CAJjAYwjO8wpsjnBfn3flYtBacfOYY/sD5/AGKMI1L</latexit>
+
+2000
+1500
+1000
+500
+0
+Best-fit
+Synthetic observations
+
+500
+
+Residuals
+Residuals
+(flux
+error)
+
+1000
+
+1
+
+10
+
+5
+0
+5
+
+1
+
+10
+
+Wavelength (micron)
+10 6
+
+(d)
+
+10 4
+
+<latexit sha1_base64="bXicP2nGNROAv+trs0HocMOf6AY=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhrLZTNqlm03Y3Qil9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSq4Nq777RTW1jc2t4rbpZ3dvf2D8uFRSyeZYthkiUhUJ6AaBZfYNNwI7KQKaRwIbAej25nffkKleSIfzThFP6YDySPOqLHSQzU875crbs2dg6wSLycVyNHol796YcKyGKVhgmrd9dzU+BOqDGcCp6VepjGlbEQH2LVU0hi1P5mfOiVnVglJlChb0pC5+ntiQmOtx3FgO2NqhnrZm4n/ed3MRNf+hMs0MyjZYlGUCWISMvubhFwhM2JsCWWK21sJG1JFmbHplGwI3vLLq6R1UfPcmnd/Wanf5HEU4QROoQoeXEEd7qABTWAwgGd4hTdHOC/Ou/OxaC04+cwx/IHz+QONOo1N</latexit>
+
+H2 O
+
+0.0
+
+2
+CH4 = -6.37+1.09
+2.39
+
+4
+2.5
+
+CH4
+
+2.5
+
+0.0 4
+
+10 2
+10 1
+
+5.0
+
+100
+101
+
+NH3 = -7.58+1.95
+1.75
+
+2.5
+
+2.5
+
+0.0 4
+
+2
+
+102
+
+7.5 5.0 2.5
+
+103
+500
++0.81
+
+1000
+
+CO2 = -6.08 1.20
+
+2.5
+
+2.5
+
+0.0 4
+
+2
+
+7.5 5.0 2.5
+
+1500
+
+2000
+
+2500
+
+3000
+
+Temperature (K)
+
+7.5 5.0 2.5
+
+5.0
+7.5
+
+H2 S
+
+(c)
+<latexit sha1_base64="wRjF1YNS+iQEo080jDUCrfP6d/Q=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhrLZTtqlm03Y3Qgl9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSK4Nq777RTW1jc2t4rbpZ3dvf2D8uFRS8epYthksYhVJ6AaBZfYNNwI7CQKaRQIbAfj25nffkKleSwfzSRBP6JDyUPOqLHSQ5Wd98sVt+bOQVaJl5MK5Gj0y1+9QczSCKVhgmrd9dzE+BlVhjOB01Iv1ZhQNqZD7FoqaYTaz+anTsmZVQYkjJUtachc/T2R0UjrSRTYzoiakV72ZuJ/Xjc14bWfcZmkBiVbLApTQUxMZn+TAVfIjJhYQpni9lbCRlRRZmw6JRuCt/zyKmld1Dy35t1fVuo3eRxFOIFTqIIHV1CHO2hAExgM4Rle4c0Rzovz7nwsWgtOPnMMf+B8/gCLtY1M</latexit>
+
+5.0
+7.5
+
+CO2
+
+10 3
+
+2
+
+7.5
+
+NH3
+
+Pressure (bar)
+
+H2 O = -2.45+0.61
+0.52
+
+2.5
+
+Input profile
+Probing limit
+5% 95%
+15% 85%
+25% 75%
+35% 65%
+
+10 5
+
+CO = -1.41+0.88
+0.89
+
+H2 S = -6.19+2.26
+2.56
+
+2.5
+
+0.0 4
+
+2
+
+7.5 5.0 2.5
+
+7.5 5.0 2.5
+
+7.5 5.0 2.5
+
+2.5
+
+0.0 4
+
+2
+
+7.5 5.0 2.5
+
+7.5 5.0 2.5
+
+7.5 5.0 2.5
+
+5
+
+0
+
+2.5
+
+0.0 4
+
+2
+
+7.5 5.0 2.5
+
+7.5 5.0 2.5
+
+7.5 5.0 2.5
+
+5
+
+0
+
+-7.2
+-2.8
+CH4
+
+-7.3
+-3.1
+NH3
+
+-7.5
+-3.6
+CO2
+
+5
+
+Na
+
+Na = -3.82+1.87
+3.19
+
+5
+
+K
+
+K = -6.52+2.18
+2.19
+
+5
+
+0
+
+5
+
+-3.5
+
+-1.2
+CO
+
+-3.5
+-1.4
+H2 O
+
+-7.0
+
+-2.3
+H2 S
+
+-7.0
+
+-2.3
+Na
+
+-7.0
+
+-2.3
+K
+
+Fig. 5. Retrieval using mock JWST emission spectra of a TrES-4b-like planet. Panel (a), top: synthetic observations (black circles)
+and best-fit spectrum (red solid line), Panel (a), bottom: residuals between the best-fit spectrum and mock observations, in units of
+the observational errors. Panel (b): emission contribution function, calculated using Equation 4. Pressures higher than 4 bar cannot
+be probed. Panel (c): confidence envelopes of the retrieved P-T profiles (light gray to dark blue) and input P-T profile (red solid
+line). The last 600,000 samples were used for making this plot. The probing limit, inferred from Panel (b), is shown as a horizontal
+black dashed line. Below this altitude the P-T profile cannot be probed, all posterior envelopes are determined by the analytic form
+of the P-T function (Equation 15). Panel (d): 2-d posterior plot of the retrieved log-mass fractions, input values are shown as red
+dashed lines. The last 700,000 samples were used for making this plot.
+
+12
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+For most of the parameters it made sense to retrieve their logarithm, this is indicated in Table 6 as well. Table 6 also describes
+which distributions were used for the priors during the retrieval;
+they are identical to the distributions sampled for the walker
+setup. The parameter values of the temperature profile priors
+were guided by fitting our temperature model (Equation 15) to
+the temperature structures published in Mollière et al. (2017).
+Mollière et al. (2017) contains a selection of self-consistent models (clear and cloudy) for transiting planets.
+We note that we allow maximum values of 4000 K for the T eq
+parameter of the temperature model (Equation 15), even though
+the line opacity database only goes up to 3000 K, after which
+the respective opacities are taken to be constant at their 3000 K
+value. However, in the retrieval example of the hot Jupiter presented in this study (TrES-4b, with T eq ∼ 1800 K), the deepest
+atmospheric layers, which are hotter than 3000 K, are not probed
+by outgoing radiation or the grazing stellar rays (see contribution plots and probing limits in Panels b and c in Figures 5 and
+6 below). In addition, keeping the parameters of the temperature
+model flexible (e.g., T eq up to 4000 K) is useful for letting the
+retrieval find the P-T parameters that best describe the data. If
+the α parameter (see Equation 15) is very large (but less than
+one), for example, it can strongly decrease the atmospheric temperature, even at high T eq values. Lastly, while the line opacities
+are constant for T > 3000 K, the radiative source function, and
+the atmospheric scale height, are not. So if the T eq > 3000 K
+choice may lead to situations where regions hotter than 3000 K
+are sampled by the outgoing flux, this flux will still be high, and
+the transit radius large. Thus, the retrieval may “tell” the user that
+it retrieves temperatures in excess of 3000 K, from which point
+on one would have to be extremely careful in one’s interpretation
+of the retrieval results.
+100,000 samples were drawn for the pre-burn run, then a
+chain was started to draw 1,000,000 samples, with the walker
+positions initialized in a Gauss ball around the best-fit positions
+of the pre-burn. As a second test we reran the retrieval starting
+around the median position of the first chain, and drew 1,000,000
+samples, with the same outcome.
+Figure 5 summarizes the results from retrieving the properties of the TrES-4b-like planet with a mock JWST emission
+spectrum. Panel (a) shows the input synthetic observations and
+the best-fit spectrum. The fit is excellent, this is further corroborated by the residual plot of Panel (a), which shows that the
+residuals scatter about zero, with most values within 2 σ.
+Panel (b) of Figure 5 shows the emission contribution
+function of the best-fit spectrum, which was calculated using
+Equation 4. One can see that pressures larger than 4 bar cannot
+be probed. The temperature distribution at lower altitudes arises
+from the analytic shape of the temperature profile.
+Panel (c) shows the distribution of retrieved temperature profiles and the input profile. It also displays the probing limit
+(4 bar), as derived from Panel (b). Between 10−3 and 4 bar, the
+P-T envelopes closely follow the position and slope of the input profile. This is also where most of the spectrum contributes,
+see Panel (b). At lower pressure the retrieval fails to derive the
+temperatures correctly; here the emission contribution function
+is very small. At larger pressures the temperature appears to be
+well constrained. Because this high pressure region cannot be
+probed, its retrieved temperature is fully determined by the predictions of the temperature model.
+Panel (d) displays the 2-d and 1-d projections of the posterior distribution. The abundances of the major absorbers CO
+and H2 O are retrieved within the 16-84 % percentile boundaries
+of the 1-d posteriors. If the 1-d posteriors were identical to a
+
+Gaussian distribution these percentile boundaries would correspond to the 1-σ error bars.
+For all the other species, that is for CH4 , NH3 , CO2 , H2 S,
+Na and K, only upper limits can be retrieved. The peak value of
+the CO2 mass fraction is almost identical to the input value, but
+there exists a signifiant probability tail toward lower abundances.
+For Na and K quite large upper limits are retrieved for the mass
+fractions, which is possible especially as they can only affect the
+spectrum at the blue end of the spectrum at 0.8 micron, where
+only little flux escapes the planet. Moreover, the strong doublet
+lines of Na and K do not fall within the wavelength range of the
+synthetic JWST observations, and hence they can only affect the
+spectrum by virtue of their line wings.
+5.2.2. Transmission spectra
+
+In this section we describe the results from retrieving the properties of the TrES-4b-like planet with a mock JWST transmission spectrum. We again used 240 walkers, a pre-burn run with
+100,000 samples, and then drew 1,000,000 samples, initializing
+the walkers around the best-fit position of the pre-burn. Figure 6
+summarizes the results of the retrieval.
+In Panel (a) the input synthetic observations are shown and
+the best-fit spectrum of the retrieval. The fit appears to be excellent, just as in the case of the emission spectrum retrieval. The
+residuals scatter about zero again (see lower panel of Panel a),
+with most values within 2 σ.
+Panel (b) of Figure 6 shows the transmission contribution
+function for the best-fit spectrum, calculated using Equation 8.
+One sees that pressures larger than 0.3 bar cannot be probed, and
+that all temperature information at lower altitudes arises from
+the analytic shape of the temperature profile, and the parameter distribution of the temperature profile, which is sensitive to
+pressures smaller than 0.3 bar.
+Panel (c) shows the distribution of retrieved temperature profiles, the input profile, as well as the probing limit (0.3 bar),
+which is derived from Panel (b). The P-T envelopes closely follow the position and slope of the input profile. The largest deviation is at P ∼ 0.01 bar, where the input temperature profile only
+falls within the 15 to 85 % envelope (i.e., still within the “1-σ
+range”).
+Finally, the 2 and 1-d projection of the full posterior is shown
+in Panel (d) of Figure 6, for all other parameters of interest;
+namely the reference pressure P0 , which is retrieved very well,
+and the log-mass fractions of all atmospheric absorbers.
+For the absorbers with high abundance in the input model,
+that is, CO and H2 O, the abundances are correctly retrieved, that
+is the input value falls within the 15 to 85 % percentile values (“1-σ range”) of the retrieved values. This also holds for
+CO2 , Na, and K, although they are of much lower abundance.
+Their 1-d posteriors also show a tail toward lower abundances.
+Yet, the good constraints on especially Na and K are surprising,
+because the spectral range studied here is only sensitive to the
+quasi-continuum absorption of the strong line wings of optical
+doublets of Na and K, the exact shape and strength of which are
+uncertain (see the discussion in, e.g., Sharp & Burrows 2007;
+Baudino et al. 2017). The wing absorption of Na and K at the
+short JWST wavelengths are also likely degenerate with condensate absorption in cloudy atmospheres in retrievals of real observations. Hence the power of the JWST wavelength range for
+inferring Na and K abundances is probably low. For the three
+species with lowest abundance (CH4 , NH3 , and H2 S) only upper
+limits are retrieved.
+13
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+1.20
+
+(a)
+<latexit sha1_base64="OgmmF/uTRgUZiC88x4RBtPBzJJE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhjLZbtqlm03Y3Qgl9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSK4Nq777RTW1jc2t4rbpZ3dvf2D8uFRS8epoqxJYxGrToCaCS5Z03AjWCdRDKNAsHYwvp357SemNI/lo5kkzI9wKHnIKRorPVTxvF+uuDV3DrJKvJxUIEejX/7qDWKaRkwaKlDrrucmxs9QGU4Fm5Z6qWYJ0jEOWddSiRHTfjY/dUrOrDIgYaxsSUPm6u+JDCOtJ1FgOyM0I73szcT/vG5qwms/4zJJDZN0sShMBTExmf1NBlwxasTEEqSK21sJHaFCamw6JRuCt/zyKmld1Dy35t1fVuo3eRxFOIFTqIIHV1CHO2hAEygM4Rle4c0Rzovz7nwsWgtOPnMMf+B8/gCIq41K</latexit>
+
+(b)
+
+Transit depth (%)
+
+1.15
+
+<latexit sha1_base64="nvmtgWEx7qwPdQ+Ek+1IsFecZyE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhrLZTtqlm03Y3Qgl9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSK4Nq777RTW1jc2t4rbpZ3dvf2D8uFRS8epYthksYhVJ6AaBZfYNNwI7CQKaRQIbAfj25nffkKleSwfzSRBP6JDyUPOqLHSQzU475crbs2dg6wSLycVyNHol796g5ilEUrDBNW667mJ8TOqDGcCp6VeqjGhbEyH2LVU0gi1n81PnZIzqwxIGCtb0pC5+nsio5HWkyiwnRE1I73szcT/vG5qwms/4zJJDUq2WBSmgpiYzP4mA66QGTGxhDLF7a2EjaiizNh0SjYEb/nlVdK6qHluzbu/rNRv8jiKcAKnUAUPrqAOd9CAJjAYwjO8wpsjnBfn3flYtBacfOYY/sD5/AGKMI1L</latexit>
+
+1.10
+
+1.05
+
+1.00
+
+Best-fit
+Synthetic observations
+
+Residuals
+
+(flux error)
+Residuals
+
+0.95
+
+1
+
+10
+
+5
+0
+5
+
+1
+
+10
+
+Wavelength (micron)
+
+log(P0 ) = -2.06+0.26
+0.35
+
+10 6
+
+(d)
+CO = -2.19+0.52
+0.55
+
+2
+
+2
+H2 O = -2.59+0.35
+0.28
+
+H2 O
+
+4
+2
+
+CH4
+NH3
+CO2
+
+3
+
+2
+
+14
+
+2
+
+3
+5.0
+
+H2 S
+
+10 4
+
+1
+
+CH4 = -8.22+1.36
+1.20
+
+3
+
+2
+
+14
+
+2
+
+3
+
+10 2
+10 1
+100
+101
+
+NH3 = -8.22+1.60
+1.27
+
+3
+
+2
+
+14
+
+2
+
+3
+
+2
+
+7.5
+
+102
+
+(c)
+
+5.0
+
+<latexit sha1_base64="wRjF1YNS+iQEo080jDUCrfP6d/Q=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhrLZTtqlm03Y3Qgl9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSK4Nq777RTW1jc2t4rbpZ3dvf2D8uFRS8epYthksYhVJ6AaBZfYNNwI7CQKaRQIbAfj25nffkKleSwfzSRBP6JDyUPOqLHSQ5Wd98sVt+bOQVaJl5MK5Gj0y1+9QczSCKVhgmrd9dzE+BlVhjOB01Iv1ZhQNqZD7FoqaYTaz+anTsmZVQYkjJUtachc/T2R0UjrSRTYzoiakV72ZuJ/Xjc14bWfcZmkBiVbLApTQUxMZn+TAVfIjJhYQpni9lbCRlRRZmw6JRuCt/zyKmld1Dy35t1fVuo3eRxFOIFTqIIHV1CHO2hAExgM4Rle4c0Rzovz7nwsWgtOPnMMf+B8/gCLtY1M</latexit>
+
+103
+500
+
+7.5
+5.0
+
+10 3
+
+2
+
+7.5
+
+5.0
+
+Pressure (bar)
+
+CO
+
+3
+
+Input profile
+Probing limit
+5% 95%
+15% 85%
+25% 75%
+35% 65%
+
+10 5
+
+<latexit sha1_base64="bXicP2nGNROAv+trs0HocMOf6AY=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBahXkoigh6LXjxWtB/QhrLZTNqlm03Y3Qil9Cd48aCIV3+RN/+N2zYHbX0w8Hhvhpl5QSq4Nq777RTW1jc2t4rbpZ3dvf2D8uFRSyeZYthkiUhUJ6AaBZfYNNwI7KQKaRwIbAej25nffkKleSIfzThFP6YDySPOqLHSQzU875crbs2dg6wSLycVyNHol796YcKyGKVhgmrd9dzU+BOqDGcCp6VepjGlbEQH2LVU0hi1P5mfOiVnVglJlChb0pC5+ntiQmOtx3FgO2NqhnrZm4n/ed3MRNf+hMs0MyjZYlGUCWISMvubhFwhM2JsCWWK21sJG1JFmbHplGwI3vLLq6R1UfPcmnd/Wanf5HEU4QROoQoeXEEd7qABTWAwgGd4hTdHOC/Ou/OxaC04+cwx/IHz+QONOo1N</latexit>
+
+1000
+
+1500
+
+3
+
+2
+
+14
+
+2
+
+3
+
+2
+
+7.5
+
+5.0
+
+7.5
+
+2000
+
+2500
+
+3000
+
+Temperature (K)
+
+CO2 = -6.41+0.48
+0.64
+
+5.0
+
+7.5
+
+H2 S = -6.77+1.96
+2.08
+
+3
+
+2
+
+14
+
+2
+
+3
+
+2
+
+7.5
+
+5.0
+
+7.5
+
+5.0
+
+7.5
+
+5.0
+
+3
+
+2
+
+14
+
+2
+
+3
+
+2
+
+7.5
+
+5.0
+
+7.5
+
+5.0
+
+7.5
+
+5.0
+
+5
+
+0
+
+3
+
+2
+
+14
+
+2
+
+3
+
+2
+
+7.5
+
+5.0
+
+7.5
+
+5.0
+
+7.5
+
+5.0
+
+5
+
+0
+
+-3.3 -1.1
+CO
+
+-3.2 -2.0
+H2 O
+
+5
+
+Na
+
+Na = -4.23+1.03
+1.96
+
+5
+K = -5.61+0.81
+0.96
+
+K
+
+2.5
+
+5
+
+0
+
+5.0
+7.5
+-2.7 -1.5
+log(P0 )
+
+-8.0 -5.1
+CH4
+
+-7.8 -4.7
+NH3
+
+-7.9 -4.9
+CO2
+
+-7.0 -2.3
+H2 S
+
+-7.0
+
+-2.3
+Na
+
+-7.5
+
+-3.6
+K
+
+Fig. 6. Same as Figure 5, but for the retrieval of the TrES-4b transmission spectrum.
+
+6. Summary
+In this paper, we report on an easy-to-use Python package for
+the synthesis of exoplanet spectra, called petitRADTRANS. petitRADTRANS allows the user to calculate spectra using a multitude of different modes. Two different resolutions are available.
+The low-resolution mode, at λ/∆λ = 1000, makes use of the
+14
+
+correlated-k assumption, and excellently agrees with the results
+of the high-resolution mode (λ/∆λ = 106 ), which produces spectra with line-by-line radiative transfer. The differences in flux are
+usually below 1 %, translating to errors of less than 10 ppm for
+planet-to-star flux contrasts of 10−3 , and less for fainter planets. Both emission and transmission spectra can be calculated.
+Moreover, the code allows to include clouds, using either para-
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+metric descriptions for the wavelength dependence of the cloud
+opacity, or cross-sections derived from optical constants of various condensates. For the latter spherical or irregular particle
+shapes can be assumed, and often cross-sections both for crystalline and amorphous particles are available. The high resolution opacities are often provided for individual isotopologue
+species, see the code documentation website10 for the up-to-date
+list of opacities. The documentation website also contains a short
+tutorial of the ExoCross code (Yurchenko et al. 2018), and how
+to convert its resulting Exomol opacity calculations for use in petitRADTRANS, allowing to calculate line opacities of additional
+species.
+We successfully verify petitRADTRANS by comparing to petitCODE, which is itself a well-tested and benchmarked code
+(Baudino et al. 2017), having been used in the literature for exoplanet characterization, for example via grid retrieval (Samland
+et al. 2017). Differences between petitCODE and petitRADTRANS are usually below 1 %, but can be of order 5 % in regions of appreiable flux. The latter translates to errors of up to 50
+ppm for planet-to-star flux contrasts of 10−3 , and less for fainter
+planets. The error bars of JWST observations, arising from pure
+photon noise, can be on the order of 10 ppm, when stacking multiple observations. However, systematic noise is expected to affect JWST observations, with noise value estimates ranging from
+20 to 50 ppm (see, e.g., Greene et al. 2016). The differences
+between petitCODE and petitRADTRANS are comparable with
+these noise floor values.
+We show two retrieval examples, applying petitRADTRANS
+to synthetic JWST emission and transmission spectra. The retrievals were carried out using cloud-free input models, drawing
+106 samples each, successfully constraining the planetary temperature structure and abundances.
+petitRADTRANS spectra are calculated within a few seconds
+at both low and high resolution. For the high resolution mode,
+this describes the computational time over wavelength ranges
+typically covered by high resolution observations. We decided
+against sacrificing accuracy for computational speed, and employ the correlated-k method at low resolution, rather than opacity sampling. Opacity sampling would make petitRADTRANS at
+least 16 times faster, but leads to white noise at the 100 ppm level
+for the transit depths, see Zhang et al. (2019). The retrievals presented here (calculating 106 spectra each) were carried out on
+30 cores on the Batchelor cluster at the Max Planck Institute for
+Astronomy in Heidelberg, Germany, and finished within a few
+days.
+petitRADTRANS is a radiative transfer package well suited
+for carrying out retrievals. The commented retrieval setups (using emcee, see Foreman-Mackey et al. 2013) are available from
+the petitRADTRANS documentation website. Although the retrieval cases presented here are simple, adding complexity to the
+retrieval model is easily possible, for example by mixing clear
+and cloudy radiative transfer objects for patchy cloud cases, or
+using the PHOENIX spectral library that is part of petitRADTRANS to account for surface inhomogeneities of the host star,
+using Equation 1 of Rackham et al. (2018). Moreover, with
+its high-resolution mode, petitRADTRANS also allows to carry
+out high-resolution retrievals, as recently advertized by Brogi &
+Line (2018).
+The versatility of the petitRADTRANS package makes it an
+ideal and timely tool for exoplanet characterization and retrieval
+studies. We plan to update its capabilities and opacity database
+10
+
+https://petitradtrans.readthedocs.io
+
+frequently, enabling users to do exciting science for the years to
+come.
+Acknowledgements. We thank our anonymous referee for his or her comments,
+which improved the quality of this paper. P.M. thanks M. Rocchetto for insightful discussions about the correlated-k assumption. He also thanks J. Wang for
+helpful comments on this manuscript. P.M. thanks H. Klahr for his continued
+computational hospitality on the Batchelor cluster. P.M. is thankful to K. Chubb
+for an ExoCross tutorial. P.M and I.S. acknowledge support from the European
+Research Council under the European Union’s Horizon 2020 research and innovation program under grant agreement No. 694513.
+
+References
+Ackerman, A. S. & Marley, M. S. 2001, ApJ, 556, 872 1, 1, 4
+Arcangeli, J., Désert, J.-M., Line, M. R., et al. 2018, ApJ, 855, L30 3.1
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS, 437, 1828 2
+Barton, E. J., Yurchenko, S. N., & Tennyson, J. 2013, MNRAS, 434, 1469 2
+Batalha, N. E., Mandell, A., Pontoppidan, K., et al. 2017, PASP, 129, 064501 5.2
+Baudino, J.-L., Bézard, B., Boccaletti, A., et al. 2015, A&A, 582, A83 1, 4
+Baudino, J.-L., Mollière, P., Venot, O., et al. 2017, ApJ, 850, 150 1, 4, 5.1, 5.2.2,
+6
+Beichman, C., Benneke, B., Knutson, H., et al. 2014, PASP, 126, 1134 4.2.1
+Benneke, B. 2015, ArXiv e-prints 1
+Benneke, B. & Seager, S. 2012, ApJ, 753, 100 1
+Blecic, J., Dobbs-Dixon, I., & Greene, T. 2017, ApJ, 848, 127 1
+Borysow, A. 2002, A&A, 390, 779 3
+Borysow, A. & Frommhold, L. 1989, ApJ, 341, 549 3
+Borysow, A., Frommhold, L., & Moraldi, M. 1989, ApJ, 336, 495 3
+Borysow, A., Jorgensen, U. G., & Fu, Y. 2001, J. Quant. Spec. Radiat. Transf.,
+68, 235 3
+Borysow, J., Frommhold, L., & Birnbaum, G. 1988, ApJ, 326, 509 3
+Brogi, M., Line, M., Bean, J., Désert, J.-M., & Schwarz, H. 2016, ArXiv e-prints
+1
+Brogi, M. & Line, M. R. 2018, arXiv e-prints 1, 1, 6
+Bryan, M. L., Benneke, B., Knutson, H. A., Batygin, K., & Bowler, B. P. 2018,
+Nature Astronomy, 2, 138 1
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014, A&A, 564, A125 5.1
+Burch, D. E., Gryvnak, D. A., Patty, R. R., & Bartky, C. E. 1969, J. Opt. Soc.
+Am., 59, 267 2, 3.1
+Chan, Y. M. & Dalgarno, A. 1965, Proceedings of the Physical Society, 85, 227
+2
+Crossfield, I. J. M., Biller, B., Schlieder, J. E., et al. 2014, Nature, 505, 654 1
+Cubillos, P. E. 2016, arXiv e-prints, arXiv:1604.01320 1
+Dalgarno, A. & Williams, D. A. 1962, ApJ, 136, 690 2
+Feng, Y. K., Line, M. R., Fortney, J. J., et al. 2016, ApJ, 829, 52 1
+Fischer, J., Gamache, R. R., Goldman, A., Rothman, L. S., & Perrin, A. 2003,
+J. Quant. Spec. Radiat. Transf., 82, 401 2
+Fisher, C. & Heng, K. 2018, MNRAS, 481, 4698 1
+Flowers, E., Brogi, M., Rauscher, E., M-R Kempton, E., & Chiavassa, A. 2018,
+arXiv e-prints 1
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman, J. 2013, PASP, 125,
+306 1, 5.1, 6
+Fortney, J. J. 2005, MNRAS, 364, 649 4.2.2
+Fu, Q. & Liou, K. N. 1992, Journal of Atmospheric Sciences, 49, 2139 2.1.1,
+4.1
+Garland, R. & Irwin, P. G. J. 2019, arXiv e-prints, arXiv:1903.03997 1
+Gharib-Nezhad, E. & Line, M. R. 2018, ArXiv e-prints 3.1
+Gray, D. F. 2008, The Observation and Analysis of Stellar Photospheres 2
+Greene, T. P., Line, M. R., Montero, C., et al. 2016, ApJ, 817, 17 1, 6
+Guillot, T. 2010, A&A, 520, A27 1, 5.1
+Harris, G. J., Tennyson, J., Kaminsky, B. M., Pavlenko, Y. V., & Jones, H. R. A.
+2006, MNRAS, 367, 400 2
+Hartmann, J.-M., Boulet, C., Brodbeck, C., et al. 2002, J. Quant. Spec. Radiat.
+Transf., 72, 117 2, 3.1
+Harvey, A. H., Gallagher, J. S., & Levelt Sengers, J. M. H. 1998, Journal of
+Physical and Chemical Reference Data, 27, 761 2
+Henning, T. & Stognienko, R. 1996, A&A, 311, 291 2
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013, A&A, 553, A6 1,
+5.2
+Irwin, P. G. J., Teanby, N. A., de Kok, R., et al. 2008,
+J. Quant. Spec. Radiat. Transf., 109, 1136 1, 2.1.1
+Jaeger, C., Molster, F. J., Dorschner, J., et al. 1998, A&A, 339, 904 2
+Koike, C., Kaito, C., Yamamoto, T., et al. 1995, Icarus, 114, 203 2
+Kurucz, R. 1993, SYNTHE Spectrum Synthesis Programs and Line
+Data. Kurucz CD-ROM No. 18. Cambridge, Mass.: Smithsonian
+Astrophysical Observatory, 1993., 18 2
+
+15
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+Kurucz, R. 1994, Solar abundance model atmospheres for 0,1,2,4,8 km/s. Kurucz
+CD-ROM No. 19.
+Cambridge, Mass.: Smithsonian Astrophysical
+Observatory, 1994., 19 1, 5.2
+Kurucz, R. L. 1979, ApJS, 40, 1 1, 5.2
+Kurucz, R. L. 1992, in IAU Symposium, Vol. 149, The Stellar Populations of
+Galaxies, ed. B. Barbuy & A. Renzini, 225 1, 5.2
+Lacis, A. A. & Oinas, V. 1991, J. Geophys. Res., 96, 9027 2.1.1, 4.1
+Lavie, B., Mendonça, J. M., Mordasini, C., et al. 2017, AJ, 154, 91 1, 1
+Lee, J.-M., Fletcher, L. N., & Irwin, P. G. J. 2012, MNRAS, 420, 170 1
+Lee, J.-M., Irwin, P. G. J., Fletcher, L. N., Heng, K., & Barstow, J. K. 2014, ApJ,
+789, 14 1
+Line, M. R., Knutson, H., Wolf, A. S., & Yung, Y. L. 2014, ApJ, 783, 70 1
+Line, M. R., Marley, M. S., Liu, M. C., et al. 2016, ArXiv e-prints 1, 1
+Line, M. R. & Parmentier, V. 2016, ApJ, 820, 78 1
+Line, M. R., Teske, J., Burningham, B., Fortney, J. J., & Marley, M. S. 2015,
+ApJ, 807, 183 1, 1
+Line, M. R., Wolf, A. S., Zhang, X., et al. 2013, ApJ, 775, 137 1, 1
+Line, M. R. & Yung, Y. L. 2013, ApJ, 779, 3 1
+Line, M. R., Zhang, X., Vasisht, G., et al. 2012, ApJ, 749, 93 1
+Lothringer, J. D., Barman, T., & Koskinen, T. 2018, ApJ, 866, 27 3.1
+Lothringer, J. D. & Barman, T. S. 2019, arXiv e-prints 3.1
+MacDonald, R. J. & Madhusudhan, N. 2017, ArXiv e-prints 1, 3
+Madhusudhan, N., Harrington, J., Stevenson, K. B., et al. 2011, Nature, 469, 64
+1
+Madhusudhan, N. & Seager, S. 2009, ApJ, 707, 24 1
+Min, M., Hovenier, J. W., & de Koter, A. 2005, A&A, 432, 909 3.3
+Mollière, P. & Snellen, I. A. G. 2018, ArXiv e-prints 1, 1
+Mollière, P., van Boekel, R., Bouwman, J., et al. 2017, A&A, 600, A10 1, 1, 4,
+4.2.2, 5.2, 5.2.1
+Mollière, P., van Boekel, R., Dullemond, C., Henning, T., & Mordasini, C. 2015,
+ApJ, 813, 47 1, 1, 4, 4.1, 4.2.1, 5.1
+Mollière, P. M. 2017 2.1.1, 2.1.1, 5.1
+Morley, C. V., Fortney, J. J., Marley, M. S., et al. 2012, ApJ, 756, 172 2
+Oliphant, T. 2006, NumPy: A guide to NumPy, USA: Trelgol Publishing,
+[Online; accessed ¡today¿] 1
+Palik, E. 2012, Handbook of Optical Constants of Solids No. Bd. 1 (Elsevier
+Science) 2
+Pégourié, B. 1988, A&A, 194, 335 2
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald, R. 2019, MNRAS,
+482, 1485 1
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D. 2018, MNRAS, 480,
+5314 1
+Piskunov, N. E., Kupka, F., Ryabchikova, T. A., Weiss, W. W., & Jeffery, C. S.
+1995, A&AS, 112, 525 2
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ, 853, 122 1, 6
+Richard, C., Gordon, I. E., Rothman, L. S., et al. 2012,
+J. Quant. Spec. Radiat. Transf., 113, 1276 3
+Robinson, T. D., Fortney, J. J., & Hubbard, W. B. 2017, ApJ, 850, 128 1
+Rocchetto, M., Waldmann, I. P., Venot, O., Lagage, P.-O., & Tinetti, G. 2016,
+ApJ, 833, 120 1
+Rothman, L. S., Gordon, I. E., Babikov, Y., et al. 2013,
+J. Quant. Spec. Radiat. Transf., 130, 4 3.1, 2
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+J. Quant. Spec. Radiat. Transf., 111, 2139 3.1, 2
+Samland, M., Mollière, P., Bonnefoy, M., et al. 2017, A&A, 603, A57 1, 1, 6
+Sauval, A. J. & Tatum, J. B. 1984, ApJS, 56, 193 2
+Schwarz, H., Ginski, C., de Kok, R. J., et al. 2016, A&A, 593, A74 1
+Schweitzer, A., Hauschildt, P. H., Allard, F., & Basri, G. 1996, MNRAS, 283,
+821 2
+Scott, A. & Duley, W. W. 1996, ApJS, 105, 401 2
+Servoin, J. L. & Piriou, B. 1973, Physica Status Solidi B Basic Research, 55, 677
+2
+Sharp, C. M. & Burrows, A. 2007, ApJS, 168, 140 3.1, 2, 5.2.2
+Smith, R. G., Robinson, G., Hyland, A. R., & Carpenter, G. L. 1994, MNRAS,
+271, 481 2
+Sneep, M. & Ubachs, W. 2005, J. Quant. Spec. Radiat. Transf., 92, 293 2
+Snellen, I. A. G., Brandl, B. R., de Kok, R. J., et al. 2014, Nature, 509, 63 1
+Snellen, I. A. G., de Kok, R. J., de Mooij, E. J. W., & Albrecht, S. 2010, Nature,
+465, 1049 1
+Sousa-Silva, C., Al-Refaie, A. F., Tennyson, J., & Yurchenko, S. N. 2015,
+Monthly Notices of the Royal Astronomical Society, 446, 2337 2
+Sousa-Silva, C., Hesketh, N., Yurchenko, S. N., Hill, C., & Tennyson, J. 2014,
+J. Quant. Spec. Radiat. Transf., 142, 66 2
+Sozzetti, A., Bonomo, A. S., Biazzo, K., et al. 2015, A&A, 575, L15 5.2
+Thalman, R., Zarzana, K. J., Tolbert, M. A., & Volkamer, R. 2014,
+J. Quant. Spec. Radiat. Transf., 147, 171 2
+Thalman, R., Zarzana, K. J., Tolbert, M. A., & Volkamer, R. 2017,
+J. Quant. Spec. Radiat. Transf., 189, 281 2
+
+16
+
+Toon, O. B. & Ackerman, T. P. 1981, Appl.Optics, 20, 3657 3.3
+Tremblin, P., Amundsen, D. S., Mourier, P., et al. 2015, ApJ, 804, L17 1, 4
+van Boekel, R., Benneke, B., Heng, K., et al. 2012, in Society of Photo-Optical
+Instrumentation Engineers (SPIE) Conference Series, Vol. 8442, Society of
+Photo-Optical Instrumentation Engineers (SPIE) Conference Series, 1 1, 5.2
+Wakeford, H. R. & Sing, D. K. 2015, A&A, 573, A122 4.2.2
+Waldmann, I. P., Rocchetto, M., Tinetti, G., et al. 2015a, ApJ, 813, 13 1, 1
+Waldmann, I. P., Tinetti, G., Rocchetto, M., et al. 2015b, ApJ, 802, 107 1, 1
+Wende, S., Reiners, A., Seifahrt, A., & Bernath, P. F. 2010, A&A, 523, A58 2
+Woitke, P., Min, M., Pinte, C., et al. 2016, A&A, 586, A103 3.3
+Yurchenko, S. N., Al-Refaie, A. F., & Tennyson, J. 2018, A&A, 614, A131 3.1,
+2, 6
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011, Monthly Notices of the
+Royal Astronomical Society, 413, 1828 2
+Yurchenko, S. N. & Tennyson, J. 2014, MNRAS, 440, 1649 2
+Zhang, M., Chachan, Y., Kempton, E. M.-R., & Knutson, H. A. 2019, PASP, 131,
+034501 1, 6
+
+Appendix A: petitRADTRANS verification: very
+cloudy spectra
+Analogous to Figure 4, Figure A.1 shows the comparison between petitCODE and petitRADTRANS, but for an even cloudier
+hot Jupiter atmosphere, where the mass fraction of the clouds
+are only capped for values larger than 10−2 · ZP . This case is also
+discussed in Section 4.2.2.
+
+P. Mollière et al.: The petitRADTRANS package for exoplanet retrieval
+
+Surface flux Fν (10−6 erg cm−2 s−1 Hz−1 )
+
+Very cloudy TrES-4b, petitRADTRANS –petitCODE comparison
+petitCODE, with scattering
+petitCODE, without scattering
+petitRADTRANS
+
+2.0
+
+1.5
+
+1.0
+
+0.5
+
+0.0
+
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+10
+
+petitRADTRANS - petitCODE
+petitRADTRANS - petitCODE (without scattering)
+
+0
+
+−10
+
+100
+
+101
+
+2.04
+
+Transmission radius (RX )
+
+2.02
+2.00
+1.98
+1.96
+1.94
+1.92
+petitCODE
+petitRADTRANS, constant gravity
+petitRADTRANS, variable gravity
+
+1.90
+1.88
+Relative deviation (%)
+
+100
+
+101
+Wavelength (micron)
+
+0.25
+
+petitRADTRANS (constant gravity) - petitCODE
+petitRADTRANS (constant gravity) - petitRADTRANS (variable gravity)
+
+0.00
+−0.25
+100
+
+101
+
+Fig. A.1. Same as Figure 3, but for the very cloudy case discussed in Section 4.2.2.
+
+17
+
+

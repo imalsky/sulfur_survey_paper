@@ -1,0 +1,21 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+................................F................................        [100%]
+=================================== FAILURES ===================================
+______________ test_the_screen_runs_the_forward_s_cloud_and_mass _______________
+[gw2] linux -- Python 3.12.14 /home/imalsky/VULCAN_Project/.venv/bin/python
+tests/test_validation_gates.py:118: in test_the_screen_runs_the_forward_s_cloud_and_mass
+    d = scripts.loo.deltas_at(pipe, np.array([0.0, 0.0, 0.01, 0.2, -3.0]), ["H2O"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+validation/opacity_leave_one_out.py:100: in deltas_at
+    if pipe.cfg.infer_cloud_fraction:
+       ^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'cfg'
+=========================== short test summary info ============================
+FAILED tests/test_validation_gates.py::test_the_screen_runs_the_forward_s_cloud_and_mass
+1 failed, 352 passed in 73.72s (0:01:13)

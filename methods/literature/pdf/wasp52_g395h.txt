@@ -1,0 +1,2726 @@
+Draft version September 21, 2026
+Typeset using LATEX twocolumn style in AASTeX7.0.2
+
+JWST MEP - A World Under Spotty Starlight: Detection of CO2 and H2 O in the
+Hot Saturn WASP-52b with JWST NIRSpec G395H
+
+arXiv:2609.21810v1 [astro-ph.EP] 18 Sep 2026
+
+Yanbo Pan (潘彦博) ,1, 2, ∗ Ryan J. MacDonald ,3, 2, † Néstor Espinoza ,4, 5 Bibiana Prinoth ,6, 7, ‡
+Zafar Rustamkulov ,8 Luis Welbanks ,9 Daniel Kitzmann ,10, 11 Nicolas Crouzet ,12, 13 Anna Walde ,14, 11
+Diana Powell ,15 Eva-Maria Ahrer ,16 Adam J. Burgasser ,17 Duncan A. Christie ,16 Wolf Cukier ,15
+Carlos Gascón ,18, 19 Måns Holmberg ,4 Thomas Kennedy ,2 Mercedes López-Morales ,4 N. J. Mayne ,20
+Dominic Samra ,21 Arjun B. Savel ,22 Maria E. Steinrueck 15, § And Christopher P. Wirth 15
+JWST GO 3969 Team
+
+1 Department of Astronomy, University of Virginia, 530 McCormick Road, Charlottesville, VA 22904, USA
+2 Department of Astronomy, University of Michigan, 1085 S. University Ave., Ann Arbor, MI 48109, USA
+3 School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+4 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+5 William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+6 European Southern Observatory, Karl-Schwarzschild-Strasse 2, 85748 Garching, Germany
+7 Lund Observatory, Division of Astrophysics, Department of Physics, Lund University, Box 43, 221 00 Lund, Sweden
+8 Department of Earth and Planetary Science, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD 21218, USA
+9 School of Earth and Space Exploration, Arizona State University, 781 Terrace Mall, Tempe, AZ 85287, USA
+10 Space Research and Planetary Sciences, Physics Institute, University of Bern, Gesellschaftsstrasse 6, 3012 Bern, Switzerland
+11 Center for Space and Habitability, University of Bern, Gesellschaftsstrasse 6, 3012 Bern, Switzerland
+12 Kapteyn Astronomical Institute, University of Groningen, P.O. Box 800, 9700 AV Groningen, The Netherlands
+13 Leiden Observatory, Leiden University, P.O. Box 9513, 2300 RA Leiden, The Netherlands
+14 University Observatory Munich, Ludwig Maximilian University, Scheinerstrasse 1, Munich D-81679, Germany
+15 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+16 Max Planck Institute for Astronomy, Königstuhl 17, D-69117 Heidelberg, Germany
+17 UCSD Department of Astronomy & Astrophysics, 9500 Gilman Drive, La Jolla, CA 92093, USA
+18 Center for Astrophysics — Harvard & Smithsonian, 60 Garden Street, Cambridge MA 02138, USA
+19 Institut d’Estudis Espacials de Catalunya (IEEC), 08860 Castelldefels, Barcelona, Spain
+20 Department of Physics and Astronomy, Faculty of Environment Science and Economy, University of Exeter, EX4 4QL, UK.
+21 University of Chicago, William Eckhardt Research Center, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+22 Astronomy Department, University of Maryland, College Park, 4296 Stadium Drive, College Park, MD 207842, USA
+
+ABSTRACT
+Exoplanets orbiting active stars offer distinct challenges for atmospheric characterization with the
+JWST. Among such worlds, the hot Saturn WASP-52b (Teq ∼ 1300 K) orbits an active K-dwarf that
+complicates transmission spectroscopy via stellar contamination. Here, we present the first JWST
+NIRSpec G395H (2.8-5.2 µm) limb-averaged transmission spectrum of WASP-52b obtained through
+the JWST Morning/Evening Program (GO-3969), which aims to measure limb asymmetries across a
+sample of hot giant exoplanets. Our spectrum reveals the first detection of CO2 in WASP-52b’s atmosphere (ln B = 54 / > 10 σ), with a retrieved abundance of log CO2 = −5.09+1.09
+−1.14 , and confirmation
+of H2 O (ln B = 5.9 / ∼ 3–4 σ), with an abundance of log H2 O = −3.41+1.04
+.
+−1.04 We find a steep nearinfrared slope that cannot be explained solely by H2 O absorption, necessitating unocculted starspots
+(ln B = 5.7 / ∼ 3 − 4 σ), though with properties that vary across our data reductions. The shape
+and amplitude of the molecular bands additionally suggest high-altitude (< 10 mbar) inhomogeneous
+clouds covering ≈ 40 ± 20% of the terminator (ln B = 1.9 / ∼ 2.5 σ), which provides evidence for the
+morning-evening terminator differences that are consensus predictions of general circulation models.
+WASP-52b’s atmospheric metallicity can be sub-solar, solar, or super-solar, due to order-of-magnitude
+Email: war8sk@virginia.edu
+
+2
+
+Pan et al.
+uncertainties in the molecular abundances caused by degeneracies between compositions, clouds, and
+starspots. However, chemical equilibrium retrievals provide a similar statistical fit while favoring a
+tighter constraint with a super-solar metallicity (M/H = 14.8+12.1
+−5.9 × solar). These results highlight
+that chemical detections and aerosol properties may still be recovered for planets orbiting active stars
+via transmission spectroscopy.
+
+Keywords: exoplanet astronomy: extrasolar gaseous planets, exoplanet structure: exoplanet atmospheres, stellar physics: starspots, astronomical techniques: transmission spectroscopy
+1. INTRODUCTION
+
+The field of exoplanet atmospheres is undergoing a
+renaissance, largely due to the increasing sample of exoplanet transmission spectra from JWST (see, e.g., N.
+Espinoza & M. D. Perrin 2025, for a review). Transmission spectra (S. Seager & D. D. Sasselov 2000; T. M.
+Brown 2001) probe the terminator region of transiting
+exoplanets, and thus are sensitive to the atmospheric
+properties around the day-night boundary (e.g. E. M. R.
+Kempton et al. 2017; D. Powell et al. 2019; N. Espinoza
+& K. Jones 2021; J. P. Wardenier et al. 2022; R. J.
+MacDonald & N. K. Lewis 2022). However, one important caveat of transmission spectroscopy is that active
+stars—with non-uniform surface features such as cool
+spots—can also imprint spectral signatures of a nonplanetary origin (see B. V. Rackham et al. 2023; S. E.
+Moran et al. 2023, for a review).
+Giant exoplanets are predicted to have significant differences in their temperature profiles, chemical abundances, and aerosol properties between their morning
+and evening terminators, according to 3-dimensional
+general circulation models (GCMs) (e.g. A. P. Showman & T. Guillot 2002; I. Dobbs-Dixon & D. N. C.
+Lin 2008; N. J. Mayne et al. 2017; C. Helling et al.
+2019a,b, 2023). These predictions have manifested in
+early JWST spectra of hot Jupiters. The hot Jupiter
+WASP-39b (Teq ≈ 1200 K; F. Faedi et al. 2011) provided evidence of inhomogeneous (‘patchy’) clouds in
+one of the first JWST transmission spectra (A. D. Feinstein et al. 2023; S. Constantinou et al. 2023), with subsequent analyses showing distinct morning and evening
+terminator spectra (N. Espinoza et al. 2024) which imply a hotter evening terminator with different aerosol
+properties on each limb (M. E. Steinrueck et al. 2025;
+Z. Chen et al. 2025). The comparatively cooler planet
+WASP-107b (Teq ≈ 770 K; D. R. Anderson et al. 2017)
+∗ UVa Provost Fellow
+† NHFP Sagan Fellow
+‡ ESO fellow
+§ 51 Pegasi b fellow
+
+also shows asymmetric terminator spectra (M. M. Murphy et al. 2024) driven by a combination of temperature, aerosol, and CO2 and SO2 abundance differences
+between the morning and evening terminators (G. Fu
+et al. 2025; S. Mukherjee et al. 2025; E.-M. Ahrer et al.
+2025).
+A detailed analysis of the origin and prevalence of
+morning-evening terminator differences requires a sample of JWST transmission spectra for planets predicted
+to exhibit asymmetric terminators. To this end, we
+are conducting the JWST Morning/Evening Program
+(MEP; JWST GO-3969; co-PIs: Espinoza & Powell) to
+provide the first systematic survey aimed at constraining
+inhomogeneous limbs for giant exoplanets. Our survey
+spans planets from 1000–2000 K, including both archival
+planets and new JWST observations of three planets:
+WASP-52b (Teq ≈ 1300 K; G. Hébrard et al. 2013),
+Kepler-12b (Teq ≈ 1500 K; J. J. Fortney et al. 2011),
+and HAT-P-65b (Teq ≈ 1900 K; J. D. Hartman et al.
+2016). We constructed our sample to constrain terminator temperature differences and C/O ratios to roughly
+the same degree across these exoplanets, enabling direct
+tests of predictions from cloud formation models and
+GCMs.
+In this paper, we present the first observation from the
+JWST MEP: the NIRSpec G395H limb-averaged transmission spectrum of WASP-52b. WASP-52b is a hot
+Jupiter (Rp = 1.27RJ , Mp = 0.46MJ , P = 1.7 day;
+G. Hébrard et al. 2013) orbiting an active K-dwarf star
+(Teff = 5008K). With its high temperature (Teq =
+1315 K), large scale height (H ≃700 km), and low surface
+gravity (log gp = 2.81cms−2 ), WASP-52b serves as an
+ideal target with significant transit depth (δ = 2.71%)
+for the transmission spectroscopy technique.
+WASP-52b’s atmosphere has been studied for many
+years using transmission spectroscopy from ground- and
+space-based telescopes. Early low-resolution optical
+spectra of WASP-52b showed a relatively muted transmission spectrum attributed to high-altitude clouds (J.
+Kirk et al. 2016; T. Louden et al. 2017) with Na absorption (G. Chen et al. 2017). The cloudiness of WASP52b was confirmed by Hubble (HST)/STIS optical ob-
+
+WASP-52b with JWST NIRSpec G395H
+servations and Spitzer observations (M. K. Alam et al.
+2018), with subsequent near-infrared HST/WFC3 observations showing muted water vapor features (G. Bruno
+et al. 2018). Subsequent high-resolution ground-based
+transmission spectroscopy with VLT/ESPRESSO confirmed the presence of Na and additionally detected
+K in WASP-52b’s atmosphere (G. Chen et al. 2020).
+Throughout these early analyses, a consistent theme was
+attempts to model and/or correct for the influence of occulted and unocculted stellar active regions of WASP52b’s transmission spectrum (J. Kirk et al. 2016; M. K.
+Alam et al. 2018; G. Bruno et al. 2018, 2020).
+Recently, M. Fournier-Tondreau et al. (2025) presented the first JWST transmission spectrum of WASP52b using the NIRISS/SOSS instrument (0.6 - 2.8 µm).
+These observations revealed significant spectral contamination from both occulted and unocculted stellar active
+regions, atmospheric H2 O (log H2 O ≈ −4 ± 1), escaping
+He, and hints of K, alongside the presence of scattering
+hazes. This study found that a model including unocculted starspots and faculae is preferred at 3.6σ compared to an atmosphere-only model, with unocculted
+starspots/faculae covering ≈ 30 ± 10%/≈ 20 ± 10% of
+the stellar surface, respectively. However, the wavelength coverage of these NIRISS/SOSS observations offered little sensitivity to other near-infrared absorbers,
+such as CO2 , CH4 , HCN, SO2 , and H2 S. The JWST
+NIRSpec/G395H spectrum therefore complements the
+NIRISS/SOSS spectrum by enabling constraints on additional near-infrared chemical trace species. The simultaneous presence of atmospheric absorption, significant
+stellar contamination, and scattering aerosols renders
+WASP-52b an ideal laboratory to assess the influence
+of the transit light source effect (B. V. Rackham et al.
+2018, 2019) for a giant planet orbiting a K-dwarf.
+This paper aims to examine WASP-52b’s NIRSpec/G395H spectrum to characterize its chemical inventory, aerosol properties, and stellar contamination of its host star. Our WASP-52b JWST NIRSpec/G395H (2.8-5.2 µm) transmission spectrum analysis is structured as follows. In Section 2, we describe the JWST transit observation, data reduction
+by transitspectroscopy, FIREFly, and the Default
+JWST pipeline, in addition to the light-curve fitting process. In Section 3, we present our POSEIDON and Aurora retrieval analysis followed by atmospheric/stellar
+interpretation. Finally, we summarize and discuss our
+results in Section 4.
+2. OBSERVATIONS & DATA REDUCTION
+
+A transit of WASP-52b was observed using the G395H
+mode of the NIRSpec instrument as part of the JWST
+
+3
+
+General Observers (GO) program PID: 3969 (PI: Néstor
+Espinoza & Diana Powell). The time series observation
+(TSO) started on Oct 30th , 2023 23:26 UT and spanned
+5.5 hours, ending on Oct 31st , 2023 04:59. This covered the 2-hour transit of WASP-52 b, with a pre-transit
+baseline of 2.5 hours and a post-transit baseline of 1
+hour.
+We reduce the data using three independent pipelines:
+the transitspectroscopy pipeline as described in N.
+Espinoza et al. (2025), the FIREFLy pipeline described in
+Z. Rustamkulov et al. (2023) and a data reduction using
+the JWST notebooks published by STScI on JWebbinar
+2923 which we refer to as the Default JWST data reduction below. A white-light light curve for both NRS1
+and NRS2 detectors using the transitspectroscopy
+pipeline is presented in Figure 1, which showcases the
+exquisite data quality of our observations, on which we
+observe no spot crossing events.
+2.1. transitspecroscopy data reduction
+For the transitspectroscopy data reduction, we follow the same configuration outlined in N. Espinoza et al.
+(2025), except that we use the standard saturation reference file from the JWST Calibration Pipeline (H.
+Bushouse et al. 2022, version 1.10.2). We do perform
+an additional 1/f correction at the rates per integration
+level using the group-scaling technique described in L.
+Albert et al. (2023). In short, this scales the median
+out-of-transit rates per integrations to each individual
+integration, subtracts it, and then the residual image is
+used to estimate the 1/f signal at each column. To this
+end, the median of the 10 pixels closest to the central
+trace on this residual image are used as such estimate,
+and thus subtracted from the original rates per integration.
+Using this reduction, we form a band-integrated,
+“white light” curve for both NRS1 and NRS2 by extracting the spectra with a 3-pixel aperture radius. We
+jointly fit these light curves with juliet (N. Espinoza
+et al. 2019) to obtain updated ephemeris and orbital parameters for WASP-52 b. These are presented in Table
+1. For this fit, we simply fit the light curves with a timedependent slope as our systematics model (N. Espinoza
+et al. 2023, known to be different for NRS1 and NRS2),
+free quadratic limb-darkening using the parametrization
+of D. M. Kipping (2013), and an extra jitter term — all
+different between NRS1 and NRS2. We also fit a different RP /R⋆ for each detector. As can be observed
+in the models and residuals in Figure 1, this model is
+a very good fit to the data, with an overall RMS per
+23 https://www.stsci.edu/jwst/science-execution/jwebbinars
+
+4
+
+Pan et al.
+
+Relative flux
+
+1.00
+
+NRS1 = 329 ppm
+
+0.99
+
+0.99
+
+0.98
+
+0.98
+
+0.97
+
+O-C (ppm)
+
+1.00
+
+250
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2 0.97
+250
+
+0
+250
+
+NRS2 = 548 ppm
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+2
+
+1
+
+0
+
+1
+
+2
+
+0
+3
+
+2
+
+1
+
+0
+
+Time from transit center (hours)
+
+1
+
+2
+
+250
+
+3
+
+Time from transit center (hours)
+
+Figure 1. JWST NIRSpec/G395H white-light transits of WASP-52b by transitspectroscopy. The light curves showcase
+the precision obtained by the light curves captured in the NRS1 and NRS2 detectors. We see no evidence in the residuals of
+spot crossing events up to about 100 ppm levels.
+Table 1. Priors and Posterior Ephemerides and Orbital Parameters for
+WASP-52 b using broad-band “white light” curves. Prior values from (A.
+Kokori et al. 2023)
+Parameter
+
+Prior
+
+Posterior Value
+
+Unit
+
+P
+T0
+a/R⋆
+b
+e
+ω
+Rp /Rs (NRS1)
+Rp /Rs (NRS2)
+
+Fixed: 1.74978117
+N (2460248.625, 0.2)
+N (7.38, 0.5)
+Ntrunc (0.6, 0.1; 0.0, 1.0)
+Fixed: 0.0
+Fixed: 90.0
+U(0.0, 0.2)
+U(0.0, 0.2)
+
+—
+2460248.6240+0.000018
+−0.000018
+7.2190+0.0197
+−0.0199
+0.6007+0.0038
+−0.0039
+—
+—
+0.1667+0.0002
+−0.0003
+0.1659+0.0003
+−0.0003
+
+days
+days
+—
+—
+—
+deg
+—
+—
+
+Note—Priors are shown as distributions: N (µ, σ) for normal, U(a, b) for
+uniform, and Ntrunc (µ, σ; a, b) for truncated normal with mean µ, standard deviation σ, and bounds [a, b]. Fixed parameters were not varied
+during the fit. Posteriors are reported as median with 1σ uncertainties.
+
+point of 329 and 548 ppm for NRS1 and NRS2, respectively. The resulting orbital parameters are then used
+in the wavelength-dependent fits, which are performed
+at the resolution level of the instrument. For this reduction, the wavelength-dependent fits use the same setup,
+but fixing the ephemerids and orbital parameters of the
+system to those of Table 1.
+2.2. FIREFLy data reduction
+The FIREFLy data reduction uses version 3.7 to perform the default Stage 1 from the JWST Calibration
+Pipeline of H. Bushouse et al. (2022), with 1/f noise
+
+removed at the group-level stage, and skipping the
+jump step. To trace the spectra, a gaussian was fitted to each columns, and the centers of those gaussians were all fitted with a low-order polynomial to remove outleirs. To extract the spectrum, and aperture
+radius of 3 pixels was used. For light curve fitting,
+the wavelength-dependent fits were performed similarly
+to the transitspectroscopy reduction, with a linear
+trend fitted to the data, and limb darkening also allowed to freely fit using the same priors and setup as
+with the transitspectroscopy pipeline reduction described above.
+
+WASP-52b with JWST NIRSpec G395H
+2.3. Default JWST data reduction
+This pipeline made use of the notebooks in JWebbinar
+29 with small modifications. In particular, version 1.14.0
+of the JWST Calibration Pipeline is used. Spectral extraction using these notebooks use an aperture radius of
+2 pixels. Then, light curves as a function of wavelength
+are fit similarly to the previous reductions.
+2.4. Transmission Spectrum
+We compare our NIRSpec/G395H transmission
+spectra of WASP-52b from transitspectroscopy,
+FIREFly, and the Default JWST pipelines in Figure 2.
+The spectrum is characterized by two prominent features: (i) a slope with increasing transit depth towards
+short wavelengths (attributable to H2 O and/or unocculted starspots); and (ii) the CO2 absorption band centered on 4.3 µm. Our data are significantly offset from
+the previous Spitzer/IRAC observations (M. K. Alam
+et al. 2018). To investigate this JWST–Spitzer offset, we
+repeated the transitspectroscopy JWST reduction
+using the Spitzer-derived orbital parameters from M. K.
+Alam et al. (2018). This creates a uniform 124 ppm
+offset, which is insufficient to explain the ≈ 950 ppm offset at 3.6 µm and ≈ 700 ppm offset at 4.5 µm between
+the Spitzer and JWST/NIRSpec data (see Section B
+for more details). This suggests the offset arises from
+a changing baseline from stellar variability between the
+epochs of the Spitzer and JWST observations. We now
+turn to our quantitative analysis of WASP-52b’s transmission spectrum.
+3. ATMOSPHERIC RETRIEVAL ANALYSIS
+
+We analyze the NIRSpec G395H transmission spectrum of WASP-52b using two Bayesian atmospheric retrieval frameworks: POSEIDON (R. J. MacDonald &
+N. Madhusudhan 2017; R. J. MacDonald 2023) and Aurora (L. Welbanks & N. Madhusudhan 2021). These two
+codes both consider the spectroscopic signatures of a
+planetary atmosphere as well as an inhomogeneous stellar photosphere. Below we describe each atmospheric
+retrieval approach and their resulting interpretation for
+the nature of WASP-52b.
+3.1. Atmospheric Inference using Poseidon
+We perform retrievals on WASP-52 b’s transmission
+spectrum using the open-source atmospheric retrieval
+codes Poseidon (R. J. MacDonald & N. Madhusudhan
+2017; R. J. MacDonald 2023). All retrievals are conducted with 1,000 MultiNest live points to explore the
+posterior distributions of the multidimensional parameter space smoothly (F. Feroz et al. 2009).
+For Bayesian model comparisons, we provide both
+Bayes factors (B01 ) between two models (e.g. for models
+
+5
+
+with and without CO2 ) and an upper limit on the equivalent ‘detection significance’ using the relation from B.
+Benneke & S. Seager (2013). We note that ongoing
+discussions in the exoplanet literature generally recommend quoting Bayes factors for the more conservative
+statistical preference between two models (D. Kipping
+& B. Benneke 2025; D. P. Thorngren et al. 2026).
+Our Poseidon atmospheric models use a sixparameter pressure-temperature (P-T) profile following
+the N. Madhusudhan & S. Seager (2009) prescription
+with a reference temperature parameter at 10 mbar. We
+assume a hydrogen-helium dominated composition with
+a fixed He/H2 ratio of 0.17. The modeled atmosphere
+extends from 10−7 to 102 bar and is discretized into 100
+layers uniformly spaced in log pressure. Hydrostatic
+equilibrium is anchored at a reference pressure of 10 bar
+as the boundary condition, where the retrieved reference
+radius is located. We also test isothermal P-T profile
+and find retrievals with isothermal profiles give consistent results comparing to those following N. Madhusudhan & S. Seager (2009). Regardless, we marginalize over
+P-T profiles to ensure unbiased results. Aerosols are included using the four-parameter inhomogeneous cloud
+and haze treatment of R. J. MacDonald & N. Madhusudhan (2017).
+We include several trace chemical species that are expected to exist at WASP-52 b’s equilibrium temperature
+(N. Madhusudhan et al. 2016; P. Woitke et al. 2018; S.
+Mukherjee et al. 2024, preprint) and produce prominent
+absorption features within the NIRSpec/G395H wavelength range: H2 O, CH4 , CO, CO2 , H2 S, HCN, SO2 ,
+and K. Our opacities are sourced from the POSEIDON v1.2 release (E. Mullens et al. 2024), incorporating state-of-the-art line lists and pressure broadening parameters from: H2 O (O. L. Polyansky et al. 2018), CH4
+(S. N. Yurchenko et al. 2024), CO (G. Li et al. 2015),
+CO2 (S. N. Yurchenko et al. 2020), H2 S (A. A. A. Azzam et al. 2016), HCN (R. J. Barber et al. 2014), SO2
+(D. S. Underwood et al. 2016), and K (T. Ryabchikova
+et al. 2015). Cross-sections are computed using the
+open-source Cthulhu Python package (A. Agrawal & R.
+MacDonald 2024). Additional opacity sources include
+Rayleigh scattering by H2 (U. Hohm 1994) and collisioninduced absorption from H2 -H2 and H2 -He pairs (T.
+Karman et al. 2019).
+In light of unocculted stellar features identified in
+WASP-52 b’s previous transmission spectra from HST
+(G. Bruno et al. 2020) and JWST (M. FournierTondreau et al. 2025), we also include stellar contamination parameters in our retrievals. We use two
+stellar contamination setups, following M. FournierTondreau et al. (2024, 2025): (i) an atmosphere-only
+
+6
+
+Pan et al.
+
+3.00 ×10
+2.96
+
+2
+
+FIREFLy
+Default JWST
+transitspectroscopy
+Spitzer IRAC1
+Spitzer IRAC2
+
+WASP-52b
+
+Observation
+
+Transit Depth (Rp /R ∗ )2
+
+2.92
+2.88
+2.84
+2.80
+2.76
+2.72
+2.68
+2.64
+2.60
+2.7
+
+3
+
+4
+
+Wavelength ( m)
+
+5
+
+Figure 2. JWST NIRSpec/G395H transmission spectrum of WASP-52b. Three independent data reductions are compared: FIREFly (brown circles), the JWST default pipeline (purple triangles), and transitspectroscopy (blue stars). The
+Spitzer/IRAC data from M. K. Alam et al. (2018) are overplotted for comparison for the 3.6 µm and 4.5 µm filters (orange
+diamonds).
+
+(i.e. stellar contamination-free) model and (ii) a oneheterogeneity (starspots) + atmosphere model. The second one adds three parameters: the stellar photosphere
+temperature, the heterogeneity temperature (less than
+the photosphere for spots, greater than the photosphere
+for faculae), and the heterogeneity coverage fraction.
+We tested retrieving different surface gravities for the
+heterogeneities compared to the photosphere as in M.
+Fournier-Tondreau et al. 2024, but we found this to be
+unnecessary. We also included the faculae contribution
+in our test retrievals, but found it is not statistically
+significant, since faculae have minimal influence on the
+long-wavelength NIRSpec/G395H data. We compute
+the stellar contamination contribution factor by interpolating PHOENIX models (T. O. Husser et al. 2013) using
+the PyMSG package (R. Townsend & A. Lopez 2023).
+We apply both models to the transitspectroscopy,
+FIREFly, and Default JWST reduced transmission spectra shown in Figure 2.
+We calculate model spectra at a resolution of R =
+λ/dλ = 20, 000 from 0.58 to 6.00 µm using the configuration described above. The model spectra are calculated via opacity sampling onto this intermediate resolution wavelength grid from the high-resolution opacities (∆ν = 0.01 cm−1 , equivalent to R = λ/∆λ = 106
+at 1 µm). We additionally include a relative offset parameter, δrel , to account for the vertical offset between
+
+NIRSpec/G395H NRS 1 and NRS 2 spectra. Considering the atmospheric properties, stellar contamination,
+and NRS 2 vs. NRS 1 offset, the POSEIDON retrieval
+models have the following number of free parameters:
+20 for the atmosphere-only model, and 23 for the oneheterogeneity + atmosphere model. We additionally
+tested including an error inflation factor in our retrievals
+(M. R. Line et al. 2015), but found no notable effect
+on our posterior widths so this parameter was excluded
+from our final retrieval configuration. We did not impose
+strong assumptions in our prior configurations. Most
+parameter priors are uniform except for the stellar photosphere temperature, for which we adopt a previous
+constraint from G. Hébrard et al. (2013). We summarize the priors for each parameter in Table 2.
+3.2. Atmospheric Inference using Aurora
+We complement the analysis from Poseidon above
+with a second independent analysis using Aurora L.
+Welbanks & N. Madhusudhan (2021). Briefly, Aurora
+is a tool for the analysis of transmission (e.g., L. Welbanks et al. 2024) and emission (e.g., T. J. Bell et al.
+2023) spectra of exoplanet atmospheres. An atmospheric model with a parametrized chemical composition, aerosol properties, and vertical temperature structure is coupled with a parameter estimation method; in
+this case MultiNest (F. Feroz et al. 2009) through Py-
+
+7
+
+WASP-52b with JWST NIRSpec G395H
+Table 2. Retrieval Priors
+POSEIDON
+
+Aurora
+
+Parameter
+
+Description
+
+Atmosphere
+Only
+
+Atmosphere
++Spots
+
+Atmosphere
+Only
+
+Atmosphere
++Spots
+
+P-T Profile
+Tref (K)
+α1
+α2
+log(P1 /bar)
+log(P2 /bar)
+log(P3 /bar)
+
+Reference temperature
+P-T profile curvature
+P-T profile curvature
+P-T profile region boundary
+P-T profile region boundary
+P-T profile region boundary
+
+U(300, 1600)
+U(0.02, 2.0)
+U(0.02, 2.0)
+U(−7, 2)
+U(−7, 2)
+U(−2, 2)
+
+U(300, 1600)
+U(0.02, 2.0)
+U(0.02, 2.0)
+U(−7, 2)
+U(−7, 2)
+U(−2, 2)
+
+U(800, 1600)
+U(0.02, 2.0)
+U(0.02, 2.0)
+U(−9, 2)
+U(−9, 2)
+U(−2, 2)
+
+U(800, 1600)
+U(0.02, 2.0)
+U(0.02, 2.0)
+U(−9, 2)
+U(−9, 2)
+U(−2, 2)
+
+Chemical Composition
+log(Xi )
+
+Chemical mixing ratios
+
+U(−12, −1)
+
+U(−12, −1)
+
+U(−12, −1)
+
+U(−12, −1)
+
+Aerosols
+log(a)
+γ
+log(Pcloud /bar)
+ϕ
+
+Rayleigh enhancement factor
+Scattering slope
+Cloud top pressure
+Cloud/Haze coverage fraction
+
+U(−4, 8)
+U(−20, 2)
+U(−6, 2)
+U(0, 1)
+
+U(−4, 8)
+U(−20, 2)
+U(−6, 2)
+U(0, 1)
+
+U(−4, 8)
+U(−20, 2)
+U(−9, −2)
+U(0, 1)
+
+U (−4, 8)
+U (−20, 2)
+U(−9, −2)
+U (0, 1)
+
+Stellar
+Tphot (K)
+fhet (K)
+Thet (K)
+
+Photosphere temperature
+Heterogeneity coverage fraction
+Heterogeneity temperature
+
+—
+—
+—
+
+N (5000, 100)
+U(0.0, 0.5)
+U(3500, 6000)
+
+—
+—
+—
+
+N (5000, 100)
+U (0.0, 0.5)
+U(3500, 6000)
+
+Other Parameters
+RP,ref (RJup )
+δrel (ppm)
+
+Reference planet radius
+NIRSpec NRS2 offset
+
+U(0.89, 1.46)
+U(−500, 500)
+
+U(0.89, 1.46)
+U(−500, 500)
+
+U(0.89, 1.46)
+U(−500, 500)
+
+U(0.89, 1.46)
+U(−500, 500)
+
+MultiNest (J. Buchner et al. 2014). The analysis with
+Aurora considers the effects of an inhomogeneous stellar photosphere during the primary transit giving rise
+to the so-called Transit Light Source effect (e.g., B. V.
+Rackham et al. 2018) using the prescription introduced
+in A. Pinhas et al. (2018).
+The model atmosphere closely follows the implementation in Poseidon to enable a close comparison between methodologies and their inferred atmospheric
+properties. The model follows a plane-parallel atmosphere under hydrostatic equilibrium divided in 100
+pressure layers between 100 bar and 10−9 bar, evenly
+spaced in logarithmic space. The spectra are computed
+between 2.5 µm and 5.5 µm at a resolution of R=20,000.
+The model atmosphere assumes constant with height
+abundances for the chemical species being considered:
+H2 O (L. S. Rothman et al. 2010), CH4 (S. N. Yurchenko
+& J. Tennyson 2014), H2 S (A. A. A. Azzam et al. 2016),
+SO2 (D. S. Underwood et al. 2016), HCN (R. J. Barber
+et al. 2014), CO (L. S. Rothman et al. 2010), and CO2
+(L. S. Rothman et al. 2010). The models include H2 -
+
+H2 and H2 -He collision induced absorption (C. Richard
+et al. 2012).
+The vertical temperature structure is parametrized
+following the prescription from N. Madhusudhan & S.
+Seager (2009), although we use an anchor point at the
+top of the atmosphere for the reference temperature
+(10−9 bar) rather than at 10 mbar used in the Poseidon
+analysis (see L. Welbanks & N. Madhusudhan 2022, for
+a discussion of potential differences that can arise from
+the anchor point choice). The presence of aerosols is included by following the inhomogeneous cloud treatment
+from M. R. Line & V. Parmentier (2016), using a cloudfree sector and a sector with a gray cloud deck at a given
+atmospheric pressure and deviations from H2 Rayleighscattering using the prescription from A. Lecavelier Des
+Etangs et al. (2008) as described in L. Welbanks & N.
+Madhusudhan (2021). The model atmosphere has both
+reference points Pref and RP as free parameters (see e.g.,
+L. Welbanks & N. Madhusudhan 2019).
+The analysis with Aurora includes three parameters
+for the effects of an inhomogeneous stellar surface and a
+parameter for instrumental offsets. First, we retrieve for
+
+8
+
+Pan et al.
+
+the photospheric temperature of the star through Tphot ,
+then inhomogeneities at a given temperature Thet are
+included by considering that they cover a fraction fhet
+of the photosphere during transit. We also consider the
+possibility of offsets between both NIRSpec detectors
+using NRS1 as the reference point.
+We adopt the same priors as Poseidon as presented in
+Table 2, but since we place the top of the atmosphere at
+10−9 bar for Aurora (instead of 10−7 bar) we use this for
+the lowest pressure in the priors for the pressure-related
+parameters. We tested two treatments for the prior of
+T0 (the top of atmosphere temperature); we first adopt
+the same prior range as adopted in Poseidon for Tref
+and second we adopt a lower limit of 800 K following the
+approach in L. Welbanks et al. (2019). The later prior
+represents the preferred solution for Aurora as it does
+not allow for unphysically low temperatures at the top
+of the atmosphere.
+3.3. Retrieval results
+WASP-52b’s JWST NIRSpec/G395H transmission
+spectrum reveals significant H2 O and CO2 detections
+alongside evidence for H2 S, with no evidence for
+other chemical species. In addition, we find unocculted starspots on its host star are needed to explain WASP-52b’s NIRSpec/G395H spectrum (3.8σ for
+transitspectroscopy and 3.0σ for FIREFLy). Regardless of which stellar contamination model is used, our results suggest high-altitude clouds or hazes (with partial
+coverage at the terminator), in order to match the observations. In the following sections, we report quantitative details on these atmospheric and stellar inferences
+in Figure 4 and Table 3 and compare our POSEIDON
+and Aurora results in Figure 5. We find consistent retrieval results between the transitspectroscopy and
+FIREFLy pipelines, but we note that several differences
+arise in the results from the default JWST pipeline (e.g.
+in the retrieval starspot properties, see Section 3.3.2 and
+Figure 4). These likely arise from the greater statistical
+scatter in this reduction, with several peaks in the NRS2
+data not seen for transitspectroscopy or FIREFLy (see
+Figure 2, so we consider this reduction lower-quality for
+the purposes of drawing atmospheric and stellar constraints. We therefore adopt the transitspectroscopy
+as our default reduction pipeline and present its atmospheric retrieval results in Section 3.3.1.
+3.3.1. The atmosphere of WASP-52b
+Our retrieval results24 indicate a chemically rich atmosphere on WASP-52b, showing significant detections
+24 Atmosphere+Spots retrieval on transitspectroscopy
+
+of H2 O and CO2 , and evidence for H2 S. We detect
+H2 O with high significance (log H2 O = −3.41+1.04
+−1.04 ; B01 :
+370 [3.9σ]), with the absorption feature tailing the 2.83.5 µm range. The H2 O feature is potentially obscured
+by atmospheric hazes, which have a similar upward
+slope effect on the spectrum. For the first time for
+WASP-52b, the CO2 feature near 4.3 µm is detected
+(log CO2 = −5.09+1.09
+−1.14 ; B01 : 3.6e23 [> 10σ]). These retrieved abundances do not strongly constrain metallicity
+and C/O ratio (C/O=0.07+0.32
+−0.06 ).
+Moreover, we find evidence for H2 S (log H2 S =
+−4.24+0.79
+−1.20 ; B01 : 3.11 [2.1σ]). The H2 S evidence is still
+tentative, as its long posterior tails in Figure 3 suggest.
+Due to the NIRSpec/G395H wavelength range lacking
+sensitivity to the K feature near 0.8 µm, we could not
+find useful constraints on the K abundances with this observation. There is also no evidence of CH4 , NH3 , HCN,
+seen in our WASP-52b NIRSpec G395H spectrum.
+The relatively muted spectral features further suggests the presence of high-altitude clouds (ln B′∞ = 1.9
+/ ∼ 2.5 σ for transitspectroscopy). The cloud deck
+has a cloud-top pressure of log Pcloud = −3.80+1.13
+−1.11 (∼
+0.1 mbar) and covers 45+18
+−15 % of the terminator. The
+inference of clouds is consistent with the previous HST
+study that inferred a cloudy atmosphere for WASP-52b
+(G. Bruno et al. 2018), though our relatively low significance for clouds is driven by the degeneracy between
+stellar contamination and clouds (M. Fournier-Tondreau
+et al. 2024, 2025).
+We find generally good agreement between POSEIDON and Aurora (Figure 5). Both codes identify
+H2 O and CO2 as the main absorbers contributing
+to WASP-52b’s transmission spectrum with consistent
+abundances (log H2 O = −3.41+1.04
+−1.04 [POSEIDON] vs
+log H2 O = −3.03+1.21
+[Aurora];
+log CO2 = −5.09+1.09
+−1.18
+−1.14
+[POSEIDON] vs log CO2 = −5.71+0.84
+−0.93 [Aurora]) and
+find similar tentative evidence for H2 S (log H2 S =
++0.87
+−4.24+0.79
+−1.20 [POSEIDON] vs log H2 S = −4.21−0.87 [Aurora]). Therefore, the small differences in the retrieval
+configurations (e.g. the different temperature parameter
+lower limits and the different top-of-atmosphere pressures) do not affect our conclusions for WASP-52b’s atmospheric composition.
+3.3.2. Unocculted starspots on WASP-52
+Moreover, we have assessed whether unocculted stellar active regions are needed to account for the NIRSpec/G395H spectrum of WASP-52b. The lower sections of Table 3 present a summary of fit quality and
+comparisons between models through metrics such as reduced chi-square χ2ν , log Bayesian evidence ln ZBayesian ,
+Bayes factor B01 , and detection significances. Retrievals
+
+9
+
+WASP-52b with JWST NIRSpec G395H
+
+Table 3. Retrieval results for WASP-52 b’s JWST NIRSpec/G395H transmission spectrum. For the non-detected chemical
+species, we present their 2σ upper limits. Detailed posterior distribution is shown in Figure 4.
+Reduction Pipeline
+
+transitspectroscopy
+
+FIREFly
+
+Default JWST
+
+Retrieval Code
+
+POSEIDON POSEIDON
+
+Parameter
+
+Atmosphere
+Only
+
+Atmosphere
++ Spots
+
+Atmosphere
++ Spots
+
+Atmosphere
+Only
+
+Atmosphere
++ Spots
+
+Atmosphere
+Only
+
+Atmosphere
++ Spots
+
+1021.4+134.8
+−126.7
+
+774.4+138.3
+−118.2
+
+849.1+59.4
+−34.0
+
+1137.0+116.8
+−118.2
+
+892.1+143.3
+−115.0
+
+835.9+124.0
+−90.1
+
+835.1+114.7
+−85.3
+
+α1
+
+1.12+0.53
+−0.54
+
+1.11+0.55
+−0.56
+
+1.62+0.25
+−0.32
+
+1.09+0.57
+−0.56
+
+1.08+0.57
+−0.57
+
+1.12+0.55
+−0.55
+
+1.07+0.55
+−0.52
+
+α2
+
+1.15+0.52
+−0.53
+
+1.13+0.55
+−0.57
+
+1.26+0.46
+−0.55
+
+1.15+0.53
+−0.54
+
+1.08+0.56
+−0.55
+
+1.12+0.53
+−0.52
+
+1.09+0.55
+−0.54
+
+log(P1 /bar)
+
+−3.71+2.35
+−2.03
+
+−3.52+2.43
+−2.18
+
+−2.29+1.85
+−2.31
+
+−3.64+2.32
+−2.12
+
+−3.35+2.35
+−2.24
+
+−3.56+2.28
+−2.07
+
+−3.28+2.20
+−2.26
+
+log(P2 /bar)
+
+−3.30+2.22
+−2.27
+
+−3.43+2.32
+−2.22
+
+−5.83+2.27
+−1.95
+
+−3.33+2.21
+−2.19
+
+−3.47+2.18
+−2.20
+
+−3.59+2.25
+−2.07
+
+−3.49+2.22
+−2.17
+
+log(P3 /bar)
+
+0.45+1.03
+−1.32
+
+0.46+1.04
+−1.32
+
+0.49+0.98
+−1.18
+
+0.39+1.06
+−1.28
+
+0.45+1.02
+−1.30
+
+0.33+1.07
+−1.29
+
+0.41+1.02
+−1.21
+
+log H2 O
+
+−4.53+1.31
+−0.62
+
+−3.41+1.04
+−1.04
+
+−3.03+1.21
+−1.18
+
+−4.91+1.31
+−0.54
+
+−3.64+1.19
+−1.21
+
+−2.39+0.66
+−1.42
+
+−2.42+0.67
+−1.18
+
+log CO2
+
+−7.11+1.11
+−0.50
+
+−5.09+1.09
+−1.14
+
+−5.71+0.84
+−0.93
+
+−7.43+1.11
+−0.43
+
+−5.67+1.18
+−1.23
+
+−5.70+0.65
+−1.24
+
+−5.70+0.66
+−1.04
+
+log H2 S
+
+−8.44+2.25
+−2.21
+
+−4.24+0.79
+−1.20
+
+−4.21+0.87
+−0.87
+
+−7.26+1.70
+−2.84
+
+−4.44+0.93
+−1.02
+
+−3.87+0.67
+−1.26
+
+−3.84+0.64
+−0.97
+
+log CO
+
+< −4.13
+
+< −1.82
+
+< −2.67
+
+< −4.71
+
+< −1.76
+
+< −1.63
+
+< −1.30
+
+Aurora
+
+POSEIDON POSEIDON POSEIDON POSEIDON
+
+P-T Profile
+Tref (K)
+
+Composition
+
+log CH4
+
+< −8.06
+
+< −7.39
+
+< −7.30
+
+< −8.39
+
+< −7.84
+
+< −7.33
+
+< −7.27
+
+log HCN
+
+< −5.11
+
+< −4.03
+
+< −4.86
+
+< −6.34
+
+< −5.74
+
+< −4.12
+
+< −4.21
+
+log SO2
+
+< −7.02
+
+< −6.61
+
+< −6.58
+
+< −7.05
+
+< −6.53
+
+< −6.40
+
+< −6.45
+
+log K
+
+< −1.45
+
+< −0.98
+
+—
+
+< −1.51
+
+< −0.90
+
+< −1.19
+
+< −0.93
+
+log a
+
+3.35+3.57
+−4.71
+
+1.41+3.83
+−3.39
+
+2.88+4.38
+−4.26
+
+2.04+3.97
+−3.85
+
+1.45+3.78
+−3.42
+
+1.62+3.79
+−3.46
+
+1.76+3.66
+−3.47
+
+γ
+
+−7.29+2.74
+−7.69
+
+−9.94+6.25
+−6.10
+
+−9.30+5.81
+−6.50
+
+−9.65+5.28
+−6.46
+
+−9.77+6.34
+−6.32
+
+−10.57+6.05
+−5.76
+
+−10.63+6.30
+−5.68
+
+log Pcloud (bar)
+
+−1.55+1.81
+−1.11
+
+−3.80+1.13
+−1.11
+
+−3.74+2.60
+−2.69
+
+−1.52+1.81
+−1.25
+
+−3.88+1.32
+−1.18
+
+−1.22+1.95
+−1.87
+
+−1.35+2.00
+−1.93
+
+ϕ
+
+0.55+0.30
+−0.25
+
+0.45+0.18
+−0.15
+
+0.28+0.23
+−0.13
+
+0.51+0.32
+−0.30
+
+0.37+0.16
+−0.14
+
+0.39+0.35
+−0.26
+
+0.37+0.35
+−0.23
+
+Tphot (K)
+
+—
+
+5013.1+88.3
+−89.6
+
+5007.4+85.4
+−85.4
+
+—
+
+5006.0+90.2
+−93.3
+
+—
+
+5013.0+84.8
+−85.2
+
+Tspot (K)
+
+—
+
+3736.4+184.6
+−156.4
+
+3825.4+1265.8
+−211.6
+
+—
+
+3804.0+188.2
+−183.5
+
+—
+
+4953.0+354.5
+−321.2
+
+—
+
+0.14+0.03
+−0.03
+
+0.09+0.04
+−0.03
+
+—
+
+0.11+0.04
+−0.03
+
+—
+
+0.15+0.13
+−0.09
+
+1.23+0.01
+−0.01
+
+1.20+0.01
+−0.01
+
+1.31+0.03
+−0.03
+
+1.23+0.01
+−0.01
+
+1.20+0.01
+−0.01
+
+1.24+0.01
+−0.01
+
+1.23+0.01
+−0.01
+
+Aerosols
+
+Stellar
+
+fspot
+Other Parameters
+Rp,ref (RJup )
+δrel (ppm)
+
++47.68
++50.04
++51.07
++45.24
+−307.99+98.07
+−52.28 −187.02−47.38 −196.98−49.85 −174.41−49.60 −79.90−44.76
+
++54.85
+−165.21+53.02
+−55.61 −170.31−53.16
+
+Statistics
+Data points
+
+156
+
+156
+
+156
+
+156
+
+156
+
+165
+
+165
+
+Degrees of freedom
+
+136
+
+133
+
+133
+
+136
+
+133
+
+145
+
+142
+
+χ2ν
+
+1.18
+
+1.16
+
+1.20
+
+1.07
+
+1.05
+
+1.06
+
+1.07
+
+1113.18
+
+1118.83
+
+1113.69
+
+1122.95
+
+1126.10
+
+1135.07
+
+1135.05
+
+ln ZBayesian
+B01
+
+Ref
+
+286
+
+N/A
+
+Ref
+
+232
+
+Ref
+
+0.983
+
+Detection significance
+for star-spots
+
+Ref
+
+3.8σ
+
+N/A
+
+Ref
+
+3.0σ
+
+Ref
+
+N/A
+
+10
+
+Pan et al.
+
+2.94 ×10
+
+2
+
+2.91
+
+Retrieval model comparison (NIRSpec G395H)
+
+WASP-52b
+
+Transit Depth (Rp /R ∗ )2
+
+2.88
+2.85
+
+CO 2
+
+H 2 S?
+
+H2 O
+
+Atmosphere only
+Atmosphere + Spots
+NIRSpec_G395H_NRS1
+NRS2 (Atmosphere only)
+NRS2 (Atmosphere + Spots)
+
+CO?
+
+2.82
+2.79
+2.76
+2.73
+
+Spots
+
+2.70
+2.67
+2.5
+
+3
+
+4
+
+5
+
+Wavelength ( m)
+T phot = 5013 +89
+−89
+
+T spot = 3736 +186
+−156
+
+6
+
+.03
+f spot = 0.14 +0
+−0.03
+
+Stellar
+features
+4000
+
+.31
+log H 2 O = −4.52 +1
+−0.62
+.03
+log H 2 O = −3.41 +1
+−1.04
+
+5000
+
+4000
+
+.11
+log CO 2 = −7.11 +1
+−0.50
+.09
+log CO 2 = −5.09 +1
+−1.13
+
+5000
+
+0.0
+
+4
+
+12
+
+.79
+log CO = −7.69 +1
+−2.58
+.33
+log CO = −4.49 +1
+−2.48
+
+0.2
+
+0.4
+
+8
+
+4
+
+.25
+log H 2 S = −8.44 +2
+−2.21
+.78
+log H 2 S = −4.23 +0
+−1.19
+
+T = 1021 +133
+−126
+T = 775 +138
+−117
+
+Atmosphere
+12
+
+8
+
+4
+
+12
+
+.81
+log P cloud = −1.55 +1
+−1.11
+.13
+log P cloud = −3.80 +1
+−1.11
+
+6
+
+4
+
+2
+
+0
+
+2
+
+0.0
+
+8
+
+4
+
+12
+
+0.4
+
+0.8
+
+0.0
+
+.30
+φcloud = 0.56 +0
+−0.25
+.18
+φcloud = 0.45 +0
+−0.15
+
+8
+
+.03
+C/O = 0.01 +0
+−0.00
+.42
+C/O = 0.15 +0
+−0.13
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+2
+
+.20
+log M/H = −1.26 +1
+−0.69
+.77
+log M/H = 0.67 +0
+−0.88
+
+0
+
+2
+
+800
+
+1200
+
+δrel = −308 +96
+−53
+δrel = −187 +48
+−48
+
+400
+
+200
+
+0
+
+Figure 3. POSEIDON atmospheric and stellar retrieval results for WASP-52b. Top: NIRSpec/G395H transmission spectrum
+from the transitspectroscopy data reduction, with the two models varying stellar parameters overplotted. The unocculted
+starspots introduce an upward spectral slope, indicated by the grey arrow. The NIRSpec/G395H NRS2 data are offset by the
+median retrieved offset from each model. Each model has a median retrieved spectrum (solid line) and the ± 1σ confidence
+interval (shaded contours). Bottom: retrieval models’ posterior distributions with their median values (solid lines) and their ±
+1σ confidence intervals (dashed lines). The stellar contamination parameters are highlighted in the top row, and atmospheric
+parameters are highlighted in the middle and bottom rows (see Table 3 for full retrieval results).
+
+11
+
+WASP-52b with JWST NIRSpec G395H
+T phot = 5006 +89
+−92
+T phot = 5014 +85
+−86
+T phot = 5013 +89
+−89
+
+T spot = 3804 +188
+−182
+T spot = 4953 +354
+−321
+T spot = 3736 +186
+−156
+
+FIREFLy
+Default JWST
+transitspectroscopy
+
+Stellar
+features
+
+4000
+
+.20
+log H 2 O = −3.65 +1
+−1.20
+68
+log H 2 O = −2.43 −+01..18
++1
+log H 2 O = −3.41 −1..03
+04
+
+5000
+
+4000
+
+.18
+log CO 2 = −5.66 +1
+−1.23
+67
+log CO 2 = −5.70 −+01..03
++1
+log CO 2 = −5.09 −1..09
+13
+
+.04
+f spot = 0.11 +0
+−0.03
+.13
+f spot = 0.15 +0
+−0.09
+.03
+f spot = 0.14 +0
+−0.03
+
+5000
+
+0.0
+
+4
+
+12
+
+.68
+log CO = −5.12 +1
+−2.75
+19
+log CO = −5.67 −+23..50
++1
+log CO = −4.49 −2..33
+48
+
+0.2
+
+0.4
+
+8
+
+4
+
+.94
+log H 2 S = −4.45 +0
+−1.01
+64
+log H 2 S = −3.84 −+00..96
++0
+log H 2 S = −4.23 −1..78
+19
+
+T = 891 +144
+−115
+T = 836 +114
+−85
+T = 775 +138
+−117
+
+Atmosphere
+12
+
+6
+
+8
+
+4
+
+12
+
+0
+
+2 0.0
+
+.32
+log P cloud = −3.89 +1
+−1.17
+.98
+log P cloud = −1.34 +1
+−1.95
++1
+log P cloud = −3.80 −1..13
+11
+
+4
+
+2
+
+8
+
+4
+
+12
+
+0.4
+
+0.8
+
+0.0 0.2 0.4 0.6 0.8 1.0
+
+.16
+φcloud = 0.37 +0
+−0.14
+.35
+φcloud = 0.37 +0
+−0.23
++0
+φcloud = 0.45 −0..1815
+
+8
+
+.32
+C/O = 0.07 +0
+−0.06
+.07
+C/O = 0.00 +0
+−0.00
++0
+C/O = 0.15 −0..42
+13
+
+2
+
+800
+
+.01
+log M/H = 0.34 +1
+−1.01
+.60
+log M/H = 1.12 +0
+−0.98
++0
+log M/H = 0.67 −0..77
+88
+
+0
+
+1200
+
+δrel = −80 +45
+−45
+δrel = −171 +55
+−53
+δrel = −187 +48
+−48
+
+2
+
+400
+
+200
+
+0
+
+Figure 4. Retrieval posterior distributions for different data reductions with their median values (solid lines) and their ± 1σ
+confidence intervals (dashed lines). The retrieval results for FIREFly (brown), Default JWST (purple), and transitspectroscopy
+(blue) are shown for the statistically preferred atmosphere + spots model. Top: retrieved stellar contamination parameters for
+the atmosphere + spots model. Middle and bottom: key retrieved atmospheric properties from both models (see Table 3 for
+full retrieval results).
+
+using various stellar contamination models and data reduction pipelines reveal that the atmosphere+starspots
+model is favored over the atmosphere-only model (ln B =
+5.7 / ∼3.8σ for transitspectroscopy and ln B = 3.2 /
+∼3.0σ for FIREFly). Nonetheless, the atmosphere-only
+model (the yellow model spectrum in figure 3) gives a
+reasonable fit to the NIRSpec/G395H data (χ2ν ≈ 1.1),
+and cannot be easily ruled out. The spectral fit’s
+log Bayesian evidence improvement mainly comes from
+adding a spectral slope from starspots. While the atmosphere+spots+faculae model has been shown to be the
+optimal model in the SOSS observations of M. FournierTondreau et al. (2025), we find the additional contribution of faculae is not significant at the longer wavelengths of NIRSpec/G395H. Therefore, we have only
+used the single-heterogeneity (i.e. starspots) in this paper. In this case, we will refer to the atmosphere+spots
+model as the “preferred” model.
+The preferred model indicates the presence
+of unocculted starspots on WASP-52.
+The
+transitspectroscopy reduced spectrum indicates
+starspots covering 14+3
+−3 percent of the visible stellar
+surface, with its temperature ≈ 1250K cooler than
+the photosphere. We find similar results from the
+FIREFly reduced spectrum, showing 11+4
+−3 percent of
+the visible stellar surface is ≈ 1200K cooler than its
+
+photosphere. These inferences indicate the presence of
+unocculted starspots, in agreement with previous HST
+(G. Bruno et al. 2018, 2020) and JWST NIRISS studies
+(M. Fournier-Tondreau et al. 2025).
+We note that our retrieved stellar properties from
+the default JWST pipeline differ somewhat from those
+from transitspectroscopy and FIREFly. The default
+JWST pipeline spectrum instead favors starspots with
+a similar temperature to the photosphere temperature
+(Figure 4), which indicates no significant level of stellar
+contamination. In this case, the lack of stellar contamination is compensated by additional water absorption
+from the higher H2 O abundance (log H2 O =−2.42+0.67
+−1.18 ),
+since the half of the 3 µm H2 O absorption feature
+covered by NIRSpec G395H can compensate for the
+starspots’ upward slope. Therefore, for this reduction
+only, we did not find a preference for the atmosphere +
+spots model over the atmosphere-only model. However,
+the good agreement between transitspectroscopy and
+FIREFly, combined with the strong existing evidence
+of stellar contamination on WASP-52 from JWST (M.
+Fournier-Tondreau et al. 2025) and Hubble (e.g. G.
+Bruno et al. 2020), means we favor the results from
+transitspectroscopy as our default interpretation for
+stellar contamination in WASP-52b’s NIRSpec G395H
+spectrum.
+
+12
+
+Pan et al.
+2.94 ×10
+
+2
+
+2.91
+
+Retrieval Code comparison (NIRSpec G395H)
+
+WASP-52b
+
+Transit Depth (Rp /R ∗ )2
+
+2.88
+2.85
+
+CO 2
+
+H 2 S?
+
+H2 O
+
+Aurora
+POSEIDON
+NIRSpec_G395H_NRS1
+NRS2 (Aurora)
+NRS2 (POSEIDON)
+
+CO?
+
+2.82
+2.79
+2.76
+2.73
+
+Spots
+
+2.70
+2.67
+2.5
+
+3
+
+4
+
+5
+
+Wavelength ( m)
+
+T phot = 5007 +85
+−85
+T phot = 5013 +89
+−89
+
+T spot = 3825 +1266
+−212
+T spot = 3736 +186
+−156
+
+Aurora
+POSEIDON
+
+6
+
+.04
+f spot = 0.09 +0
+−0.03
+.03
+f spot = 0.14 +0
+−0.03
+
+Stellar
+features
+4000
+
+.21
+log H 2 O = −3.03 +1
+−1.18
+.03
+log H 2 O = −3.41 +1
+−1.04
+
+5000
+
+4000
+
+.84
+log CO 2 = −5.71 +0
+−0.93
+.09
+log CO 2 = −5.09 +1
+−1.13
+
+5000
+
+0.0
+
+4
+
+12
+
+.30
+log CO = −7.26 +2
+−2.81
+.33
+log CO = −4.49 +1
+−2.48
+
+0.2
+
+0.4
+
+8
+
+4
+
+T = 849 +59
+−34
+T = 775 +138
+−117
+
+.87
+log H 2 S = −4.21 +0
+−0.87
+.78
+log H 2 S = −4.23 +0
+−1.19
+
+Atmosphere
+12
+
+8
+
+4
+
+.60
+log P cloud = −3.74 +2
+−2.69
+.13
+log P cloud = −3.80 +1
+−1.11
+
+8
+
+4
+
+0
+
+12
+
+0.0
+
+8
+
+4
+
+12
+
+0.4
+
+0.8
+
+4
+
+.23
+φcloud = 0.28 +0
+−0.13
+.18
+φcloud = 0.45 +0
+−0.15
+
+8
+
+.38
+log a = 2.88 +4
+−4.26
+.83
+log a = 1.41 +3
+−3.39
+
+0
+
+4
+
+8
+
+20
+
+800
+
+.81
+γ = −9.30 +5
+−6.50
+.25
+γ = −9.95 +6
+−6.10
+
+10
+
+1200
+
+δrel = −197 +50
+−50
+δrel = −187 +48
+−48
+
+0
+
+400 200
+
+0
+
+1600
+
+200 400
+
+Figure 5. Aurora and POSEIDON retrieval code comparison. Top: NIRSpec/G395H transmission spectrum from the
+transitspectroscopy reduction, with the two models varying retrieval codes overplotted. Bottom: Retrieval posterior distributions with their median values (solid lines) and their ± 1σ confidence intervals (dashed lines). The POSEIDON (blue) and
+Aurora (grey) results are shown for the statistically preferred atmosphere + spots model (see Table 3 for full retrieval results).
+4. DISCUSSION & CONCLUSION
+
+WASP-52b’s Atmosphere
+
+In this paper, we presented and analyzed the JWST
+NIRSpec/G395H limb-averaged transmission spectrum
+of WASP-52b. Our atmospheric retrievals robustly detect H2 O and CO2 , making this the first clear detection of CO2 in WASP-52b. We also find tentative evidence for H2 S. The spectrum exhibits an upward slope
+and partially muted spectral features, which can be attributed to an inhomogeneous aerosol layer with partial terminator coverage and the presence of unocculted
+starspots. Furthermore, we find that including unocculted starspots is statistically preferred over only having atmospheric parameters in the retrieval models. We
+proceed to discuss implications of our analysis.
+
+The tentative evidence for H2 S (B01 ≈ 3) is intriguing, as sulfur-bearing species are tracers for both planet
+formation processes and photochemistry. The recent detection of H2 S in HD 189733b by G. Fu et al. (2024)
+using JWST NIRCam. illustrates that it is possible to
+detect this molecule. However, the reliability of the H2 S
+inference in our case is complicated by degeneracies between unocculted starspots, inhomogeneous clouds, and
+the weak H2 S band near 4 µm.
+We also note that the non-detection of CO in our NIRSpec G395H spectrum hinders our ability to constrain
+the C/O ratio in this analysis. Nevertheless, we observe
+a suggestive peak in the CO abundance posteriors near
+log CO ∼ −4 (e.g. Figure 4), which suggests that addi-
+
+4.1. Additional Trace Species in
+
+WASP-52b with JWST NIRSpec G395H
+tional observations covering the 4.5–5.2 µm region could
+resolve the contribution of CO to WASP-52b’s transmission spectrum and hence constrain its C/O ratio.
+4.2. Evidence of Patchy Hazes
+Our retrieval results suggest WASP-52b to have
+patchy aerosols. This inhomogeneity offers a natural
+explanation for the variability of WASP-52b’s transmission spectrum at different epochs. The patchy cloud
+suggests the cloud deck is not uniform across the terminator, potentially due to the pressure and temperature difference between the morning and evening limbs
+(M. R. Line & V. Parmentier 2016; N. Espinoza & K.
+Jones 2021). Although our current retrieval models assume an atmosphere with a 1D pressure-temperature
+profile with patchy cloud, the inferred patchiness of the
+cloud deck can hint at the difference between the morning and evening terminators. With this key result from
+the JWST MEP, we will also present and analyze the
+asymmetric spectra of the morning and evening limbs
+on WASP-52b in subsequent papers.
+4.3. Time-variable Stellar Contamination in
+WASP-52b Transmission Spectra
+A central challenge in analyzing WASP-52b’s spectrum is the presence of unocculted stellar contamination on its host star. The spectral slope induced by the
+unocculted starspots and faculae is degenerate with the
+absorption tail of the water vapor. This is illustrated
+by our retrieval results: the transitspectroscopy and
+FIREFly reduction favor the spots+atmosphere model,
+inferring a spot coverage fraction and spot temperature
+consistent with the NIRISS analysis by M. FournierTondreau et al. (2025). In contrast, the spectrum reduced by the default JWST pipeline shows little preference for spots, instead compensating with a higher,
+potentially biased, H2 O abundance. Furthermore, the
+combined NIRISS/SOSS and NIRSpec/G395H spectrum (Figure 6) shows the stellar contamination slope
+varies across different epochs and suggests WASP-52’s
+stellar regions are highly active. Due to the time-varying
+nature of stellar contamination for WASP-52b’s transmission spectra, standard atmospheric+stellar retrieval
+approaches are not suitable for the combined JWST
+NIRISS/SOSS + NIRSpec/G395H dataset. We verified this by attempting a combined retrieval of the
+NIRISS/SOSS + NIRSpec/G395H data, which resulted
+in an unphysically high H2 O abundance (≳ 10%; not
+shown). We reserve such exploration of time-varying
+stellar contamination for a future study.
+In this case, small differences in the reduced spectrum,
+as shown in Figure 2, combined with time-dependent
+
+13
+
+stellar variability, can yield statistically significant differences in the inferred stellar properties. Therefore,
+this analysis highlights the importance of data reduction
+comparison and accounting for temporal stellar variability in disentangling stellar and planetary signals, especially for active stars like WASP-52.
+4.4. Future Directions in the JWST Mornings &
+Evenings Program for WASP-52b
+While our tentative inference of inhomogenous
+aerosols in WASP-52b’s atmosphere is promising, in a
+future study we will analyze the separate morning and
+evening spectra to directly probe the differences between
+WASP-52b’s terminators. These analyses are uniquely
+complicated by the prevalence of stellar contamination
+in this system, which also varies with time. Our subsequent morning and evening analysis will also consider techniques to account for the time-varying stellar
+contamination to allow a joint retrieval analysis of the
+NIRISS/SOSS and NIRSpec/G395H spectra (Figure 6).
+A follow-up theory paper, currently in preparation, will
+use GCMs and microphysical cloud models to explore
+forward models of clouds in WASP-52b’s atmosphere.
+It will specifically test whether limb asymmetries can
+explain the patchy cloud fraction retrieved here. WASP52b remains a promising target for probing GCM predictions, as this limb-averaged spectrum analysis and
+future MEP studies continue to reveal its atmosphere
+from the shadow of its spotty star.
+
+ACKNOWLEDGMENTS
+This work is based on observations made with the
+NASA/ESA/CSA JWST. The data were obtained from
+the Mikulski Archive for Space Telescopes at the Space
+Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc.,
+under NASA contract NAS 5-03127 for JWST. These
+observations are associated with program JWST-PID3969. Support for program JWST-PID-3969 was provided by NASA through a grant from the Space Telescope Science Institute. This research has made use of
+NASA’s Astrophysics Data System Bibliographic Services. This research was supported in part through computational resources and services provided by Advanced
+Research Computing at the University of Michigan, Ann
+Arbor. YP acknowledges support from the University
+of Michigan’s Astronomy & Astrophysics undergraduate program and unwavering guidance from RJM. RJM
+acknowledges support from NASA through the NASA
+Hubble Fellowship grant HST-HF2-51513.001, awarded
+by the STScI, which is operated by the Association of
+
+14
+
+Pan et al.
+
+Transit Depth (Rp /R ∗ )2
+
+3.15
+3.10
+3.05
+3.00
+2.95
+2.90
+2.85
+2.80
+2.75
+2.70
+2.65
+
+×10 2
+
+WASP-52b
+
+transitspectroscopy (Median)
+transitspectroscopy (1σ)
+NIRSpec G395H NRS1
+NIRSpec G395H NRS2
+NIRISS SOSS Ord 2 (Offset Applied)
+NIRISS SOSS Ord 1 (Offset Applied)
+
+Variable stellar contamination
+0.6
+
+0.8
+
+1
+
+1.5
+
+2
+
+Wavelength ( m)
+
+2.5
+
+3
+
+4
+
+5
+
+6
+
+Figure 6. The NIRISS/SOSS (M. Fournier-Tondreau et al. 2025) and NIRSpec/G395H combined spectra overplotted with the
+atmosphere+spots spectral model fitted with the NIRSpec/G395H transitspectroscopy data. The varying slope towards
+the short wavelength (≤ 1.5µm) is potentially indicative of the time variability of stellar active regions (starspots and faculae)
+on the host star.
+
+Universities for Research in Astronomy, Inc., for NASA,
+under contract NAS 5-26555. NM acknowledges support
+through a UKRI Future Leaders Fellowship [grant number MR/T040866/1], a Science and Technology Facilities Council Consolidated Grant [ST/R000395/1], and
+a Science and Technology Facilities Council astronomy
+observation and theory small award [ST/Y00261X/1].
+DAC received support from the Max Planck Society.
+D.S. acknowledges funding as part of JWST GO program 3969 (PIs: Espinoza, Powell). BP acknowledges
+financial support from the Walter Gyllenberg Foundation. M.S. was supported by the Heising-Simons Foundation through a 51 Pegasi b fellowship.
+DATA AVAILABILITY
+In this paper, the JWST data presented were obtained
+from the Mikulski Archive for Space Telescopes (MAST)
+at the Space Telescope Science Institute (STScI). The
+transit observations analyzed can be accessed through
+doi: 10.17909/2zfw-ep42.
+
+Data products are available on Zenodo,
+10.5281/zenodo.18734230
+
+doi:
+
+Facilities: JWST (NIRSpec/G395H)
+Software:
+astropy ( Astropy Collaboration
+et al. 2013, 2018, 2022), Poseidon (R. J. MacDonald & N. Madhusudhan 2017; R. J. MacDonald 2023), Aurora (L. Welbanks & N. Madhusudhan
+2021), transitspectroscopy (N. Espinoza et al. 2025),
+FIREFly (Z. Rustamkulov et al. 2023), FASTCHEM 2 (J. W.
+Stock et al. 2022), MultiNest (F. Feroz et al. 2009),
+PyMultiNest (J. Buchner et al. 2014), pandas (T.
+pandas development team 2020), numpy (C. R. Harris et al. 2020), SciPy (P. Virtanen et al. 2020), matplotlib (J. D. Hunter 2007), Numba (S. K. Lam et al.
+2015), mpi4py (M. Rogowski et al. 2023), Conda ( Anaconda, Inc. 2016), Jupyter (T. Kluyver et al. 2016),
+IPython (F. Pérez & B. E. Granger 2007), Python
+(G. Van Rossum & F. L. Drake Jr 2014)
+
+APPENDIX
+
+A. CHEMICAL EQUILIBRIUM RETRIEVAL
+
+Besides our free chemistry retrievals, we also explored retrievals assuming thermochemical equilibrium using POSEIDON. The chemical equilibrium grid uses pre-computed altitude-dependent mixing ratios from FASTCHEM 2 (J. W.
+Stock et al. 2022). An equilibrium retrieval replaces the volume mixing ratios with the atmospheric carbon-to-oxygen
+ratio and log-metallicity as free parameters. We set the priors for C/O and log10 M/H (in solar units) to be U(0.2, 1.5)
+and U (−1, 4), respectively, with the other priors being the same as in Section 3.1.
+
+15
+
+WASP-52b with JWST NIRSpec G395H
+
+We compare the chemical equilibrium retrieval with our free retrieval results (using constant-in-altitude mixing ratios)
+in Figure 7. The chemical equilibrium retrievals find a supersolar metallicity around 15 × solar ([M/H] = 1.17+0.26
+−0.22 ,
+or M/H = 14.8+12.1
+×
+solar),
+with
+a
+3σ
+lower
+limit
+of
+4.3
+×
+solar
+and
+a
+5σ
+lower
+limit
+of
+2.5
+×
+solar.
+These
+tighter
+−5.9
+constraints compared to the free retrieval are driven by the strong assumption of chemical equilibrium. We also find
+only an upper limit on the C/O (though note that the lowest C/O ratio in the equilibrium grid is 0.2).
+
+2.94
+
+C/O < 0.80
+C/O < 0.66
+
+×10 2
+
+2.91
+
+Free Retrieval
+Chem_eq
+NIRSpec_G395H_NRS1
+NRS2 (Isochem)
+NRS2 (Chem Eq)
+
+WASP-52b
+
+Chemistry model comparison (NIRSpec G395H)
+
+Transit Depth (Rp /R ∗ )2
+
+2.88
+2.85
+2.82
+
+0.0 0.2 0.4 0.6 0.8 1.0
+
+2.79
+
+.77
+log M/H = 0.67 +0
+−0.88
+.26
+log M/H = 1.17 +0
+−0.22
+
+2.76
+2.73
+2.70
+2.67
+2.5
+
+3
+
+4
+
+5
+
+Wavelength ( m)
+
+6 1
+
+0
+
+1
+
+2
+
+3
+
+Figure 7. Free and chemical equilibrium retrieval model comparison, similar to Figure 3 and 5. Left: The retrieved spectra
+by models with different atmospheric chemistry treatments (free retrieval with constant-in-altitude mixing ratios in blue and
+chemical equilibrium in pink). Right: The retrieved distribution for C/O and metallicity.
+
+B. JWST DATA SENSITIVITY TO SPITZER-DERIVED ORBITAL PARAMETERS
+
+As mentioned in Section 2.4, we repeated the transitspectroscopy spectrum with the previous Spitzer orbital
+parameters (M. K. Alam et al. 2018). To be more specific, we changed the period from 1.74978117 days to 1.749779800
+days, changed the impact paramter from 0.6007 to 0.6079, and changed a/Rstar from 7.219 to 7.22.
+REFERENCES
+Agrawal, A., & MacDonald, R. 2024, J. Open Source
+Softw., 9, 6894, doi: 10.21105/joss.06894
+Ahrer, E.-M., Gandhi, S., Alderson, L., et al. 2025,
+MNRAS, 540, 2535, doi: 10.1093/mnras/staf819
+Alam, M. K., Nikolov, N., López-Morales, M., et al. 2018,
+AJ, 156, 298, doi: 10.3847/1538-3881/aaee89
+Albert, L., Lafrenière, D., René, D., et al. 2023, PASP, 135,
+075001, doi: 10.1088/1538-3873/acd7a3
+Anaconda, Inc. 2016,, 2-2.4.0 https://anaconda.com
+Anderson, D. R., Collier Cameron, A., Delrez, L., et al.
+2017, A&A, 604, A110,
+doi: 10.1051/0004-6361/201730439
+
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L.,
+et al. 2022, ApJ, 935, 167, doi: 10.3847/1538-4357/ac7c74
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023, Nature,
+623, 709, doi: 10.1038/s41586-023-06687-0
+
+16
+
+Pan et al.
+
+29000
+
+transitspectroscopy
+transitspectroscopy
+
+Spitzer IRAC
+
+Transit depth (ppm)
+
+28500
+
+(this work)
+(Spitzer Orbital Parameters)
+
+28000
+27500
+27000
+
+Residual
+(ppm)
+
+26500
+200
+−200
+
+3.0
+
+3.5
+
+4.0
+
+Wavelength (μm)
+
+4.5
+
+5.0
+
+Figure 8. Sensitivity of our WASP-52b NIRSpec/G395H spectra to orbital parameters. Top: transitspectroscopy spectra
+using orbital parameters derived from the JWST NIRSpec/G395H data (black data) and with orbital parameters fixed to the
+Spitzer analysis from M. K. Alam et al. (2018) (blue data). The Spitzer data are overlaid for comparison (red data). Bottom:
+difference between the NIRSpec/G395H spectra for the two orbital parameter treatments, showing a uniform ∼124 ppm offset.
+Benneke, B., & Seager, S. 2013, ApJ, 778, 153,
+doi: 10.1088/0004-637X/778/2/153
+Brown, T. M. 2001, ApJ, 553, 1006, doi: 10.1086/320950
+Bruno, G., Lewis, N. K., Stevenson, K. B., et al. 2018, AJ,
+156, 124, doi: 10.3847/1538-3881/aac6db
+Bruno, G., Lewis, N. K., Alam, M. K., et al. 2020,
+MNRAS, 491, 5361, doi: 10.1093/mnras/stz3194
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+A&A, 564, A125, doi: 10.1051/0004-6361/201322971
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2022,,
+1.7.0 Zenodo, doi: 10.5281/zenodo.7038885
+Chen, G., Casasayas-Barris, N., Pallé, E., et al. 2020, A&A,
+635, A171, doi: 10.1051/0004-6361/201936986
+Chen, G., Pallé, E., Nortmann, L., et al. 2017, A&A, 600,
+L11, doi: 10.1051/0004-6361/201730736
+Chen, Z., Ji, J., Chen, G., Yan, F., & Tan, X. 2025, AJ,
+169, 294, doi: 10.3847/1538-3881/adc803
+Constantinou, S., Madhusudhan, N., & Gandhi, S. 2023,
+ApJL, 943, L10, doi: 10.3847/2041-8213/acaead
+Dobbs-Dixon, I., & Lin, D. N. C. 2008, ApJ, 673, 513,
+doi: 10.1086/523786
+Espinoza, N., & Jones, K. 2021, AJ, 162, 165,
+doi: 10.3847/1538-3881/ac134d
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019,
+MNRAS, 490, 2262, doi: 10.1093/mnras/stz2688
+
+Espinoza, N., & Perrin, M. D. 2025, arXiv e-prints,
+arXiv:2505.20520, doi: 10.48550/arXiv.2505.20520
+Espinoza, N., Úbeda, L., Birkmann, S. M., et al. 2023,
+PASP, 135, 018002, doi: 10.1088/1538-3873/aca3d3
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Espinoza, N., Allen, N. H., Glidden, A., et al. 2025, ApJL,
+990, L52, doi: 10.3847/2041-8213/adf42e
+Faedi, F., Barros, S. C. C., Anderson, D. R., et al. 2011,
+A&A, 531, A40, doi: 10.1051/0004-6361/201116671
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Fortney, J. J., Demory, B.-O., Désert, J.-M., et al. 2011,
+ApJS, 197, 9, doi: 10.1088/0067-0049/197/1/9
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M.,
+et al. 2024, MNRAS, 528, 3354,
+doi: 10.1093/mnras/stad3813
+Fournier-Tondreau, M., Pan, Y., Morel, K., et al. 2025,
+MNRAS, 539, 422, doi: 10.1093/mnras/staf489
+Fu, G., Welbanks, L., Deming, D., et al. 2024, Nature, 632,
+752, doi: 10.1038/s41586-024-07760-y
+
+WASP-52b with JWST NIRSpec G395H
+Fu, G., Mukherjee, S., Stevenson, K. B., et al. 2025, arXiv
+e-prints, arXiv:2507.15854,
+doi: 10.48550/arXiv.2507.15854
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Hartman, J. D., Bakos, G. Á., Bhatti, W., et al. 2016, AJ,
+152, 182, doi: 10.3847/0004-6256/152/6/182
+Hébrard, G., Collier Cameron, A., Brown, D. J. A., et al.
+2013, A&A, 549, A134,
+doi: 10.1051/0004-6361/201220363
+Helling, C., Gourbin, P., Woitke, P., & Parmentier, V.
+2019a, A&A, 626, A133,
+doi: 10.1051/0004-6361/201834085
+Helling, C., Iro, N., Corrales, L., et al. 2019b, A&A, 631,
+A79, doi: 10.1051/0004-6361/201935771
+Helling, C., Samra, D., Lewis, D., et al. 2023, A&A, 671,
+A122, doi: 10.1051/0004-6361/202243956
+Hohm, U. 1994, Chem. Phys., 179, 533,
+doi: 10.1016/0301-0104(94)87028-4
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+A&A, 553, A6, doi: 10.1051/0004-6361/201219058
+Karman, T., Gordon, I. E., van der Avoird, A., et al. 2019,
+Icarus, 328, 160, doi: 10.1016/j.icarus.2019.02.034
+Kempton, E. M. R., Bean, J. L., & Parmentier, V. 2017,
+ApJL, 845, L20, doi: 10.3847/2041-8213/aa84ac
+Kipping, D., & Benneke, B. 2025, arXiv e-prints,
+arXiv:2506.05392, doi: 10.48550/arXiv.2506.05392
+Kipping, D. M. 2013, MNRAS, 435, 2152,
+doi: 10.1093/mnras/stt1435
+Kirk, J., Wheatley, P. J., Louden, T., et al. 2016, MNRAS,
+463, 2922, doi: 10.1093/mnras/stw2205
+Kluyver, T., Ragan-Kelley, B., Pérez, F., et al. 2016, in IOS
+Press, 87–90, doi: 10.3233/978-1-61499-649-1-87
+Kokori, A., Tsiaras, A., Edwards, B., et al. 2023, ApJS,
+265, 4, doi: 10.3847/1538-4365/ac9da4
+Lam, S. K., Pitrou, A., & Seibert, S. 2015, in Proceedings
+of the Second Workshop on the LLVM Compiler
+Infrastructure in HPC, 1–6
+Lecavelier Des Etangs, A., Pont, F., Vidal-Madjar, A., &
+Sing, D. 2008, A&A, 481, L83,
+doi: 10.1051/0004-6361:200809388
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+Line, M. R., & Parmentier, V. 2016, ApJ, 820, 78,
+doi: 10.3847/0004-637X/820/1/78
+Line, M. R., Teske, J., Burningham, B., Fortney, J. J., &
+Marley, M. S. 2015, ApJ, 807, 183,
+doi: 10.1088/0004-637X/807/2/183
+
+17
+
+Louden, T., Wheatley, P. J., Irwin, P. G. J., Kirk, J., &
+Skillen, I. 2017, MNRAS, 470, 742,
+doi: 10.1093/mnras/stx984
+MacDonald, R. J. 2023, J. Open Source Softw., 8, 4873,
+doi: 10.21105/joss.04873
+MacDonald, R. J., & Lewis, N. K. 2022, ApJ, 929, 20,
+doi: 10.3847/1538-4357/ac47fe
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+Madhusudhan, N., Agúndez, M., Moses, J. I., & Hu, Y.
+2016, SSRv, 205, 285, doi: 10.1007/s11214-016-0254-3
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637X/707/1/24
+Mayne, N. J., Debras, F., Baraffe, I., et al. 2017, A&A, 604,
+A79, doi: 10.1051/0004-6361/201730465
+Moran, S. E., Stevenson, K. B., Sing, D. K., et al. 2023,
+ApJL, 948, L11, doi: 10.3847/2041-8213/accb9c
+Mukherjee, S., Fortney, J. J., Wogan, N. F., Sing, D. K., &
+Ohno, K. 2024, preprint
+https://arxiv.org/abs/2410.17169
+Mukherjee, S., Sing, D. K., Fu, G., et al. 2025, arXiv
+e-prints, arXiv:2505.10910,
+doi: 10.48550/arXiv.2505.10910
+Mullens, E., Lewis, N. K., & MacDonald, R. J. 2024, ApJ,
+977, 105, doi: 10.3847/1538-4357/ad8575
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024,
+Nature Astronomy, 8, 1562,
+doi: 10.1038/s41550-024-02367-9
+pandas development team, T. 2020,, latest Zenodo,
+doi: 10.5281/zenodo.3509134
+Pérez, F., & Granger, B. E. 2007, Computing in Science
+and Engineering, 9, 21, doi: 10.1109/MCSE.2007.53
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, MNRAS, 480, 5314, doi: 10.1093/mnras/sty2209
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, ApJ,
+887, 170, doi: 10.3847/1538-4357/ab55d9
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2019, AJ,
+157, 96, doi: 10.3847/1538-3881/aaf892
+Rackham, B. V., Espinoza, N., Berdyugina, S. V., et al.
+2023, RAS Techniques and Instruments, 2, 148,
+doi: 10.1093/rasti/rzad009
+Richard, C., Gordon, I. E., Rothman, L. S., et al. 2012,
+JQSRT, 113, 1276, doi: 10.1016/j.jqsrt.2011.11.004
+Rogowski, M., Aseeri, S., Keyes, D., & Dalcin, L. 2023,
+IEEE Transactions on Parallel and Distributed Systems,
+34, 611, doi: 10.1109/TPDS.2022.3225481
+
+18
+
+Pan et al.
+
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Ryabchikova, T., Piskunov, N., Kurucz, R. L., et al. 2015,
+PhyS, 90, 054005, doi: 10.1088/0031-8949/90/5/054005
+Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916,
+doi: 10.1086/309088
+Showman, A. P., & Guillot, T. 2002, A&A, 385, 166,
+doi: 10.1051/0004-6361:20020101
+Steinrueck, M. E., Savel, A. B., Christie, D. A., et al. 2025,
+arXiv e-prints, arXiv:2509.21588,
+doi: 10.48550/arXiv.2509.21588
+Stock, J. W., Kitzmann, D., & Patzer, A. B. C. 2022,
+MNRAS, 517, 4070, doi: 10.1093/mnras/stac2623
+Thorngren, D. P., Sing, D. K., & Mukherjee, S. 2026, ApJS,
+283, 10, doi: 10.3847/1538-4365/ae0e71
+Townsend, R., & Lopez, A. 2023, J. Open Source Softw., 8,
+4602, doi: 10.21105/joss.04602
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+Van Rossum, G., & Drake Jr, F. L. 2014, Python Software
+Foundation: Wilmington, DE, USA
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+
+Wardenier, J. P., Parmentier, V., & Lee, E. K. H. 2022,
+MNRAS, 510, 620, doi: 10.1093/mnras/stab3432
+Welbanks, L., & Madhusudhan, N. 2019, AJ, 157, 206,
+doi: 10.3847/1538-3881/ab14de
+Welbanks, L., & Madhusudhan, N. 2021, ApJ, 913, 114,
+doi: 10.3847/1538-4357/abee94
+Welbanks, L., & Madhusudhan, N. 2022, ApJ, 933, 79,
+doi: 10.3847/1538-4357/ac6df1
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+ApJL, 887, L20, doi: 10.3847/2041-8213/ab5a89
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024,
+Nature, 630, 836, doi: 10.1038/s41586-024-07514-w
+Woitke, P., Helling, C., Hunter, G. H., et al. 2018, A&A,
+614, A1, doi: 10.1051/0004-6361/201732193
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, MNRAS, 528, 3719, doi: 10.1093/mnras/stae148
+Yurchenko, S. N., & Tennyson, J. 2014, MNRAS, 440, 1649,
+doi: 10.1093/mnras/stu326
+
+

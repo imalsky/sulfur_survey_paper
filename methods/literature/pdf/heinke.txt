@@ -1,0 +1,1660 @@
+                                              Astronomy & Astrophysics manuscript no. main                                                                                        ©ESO 2026
+                                              April 2, 2026
+
+
+
+
+                                                  Information content of JWST transmission spectroscopy of the
+                                                      exoplanet HAT-P-12b from the optical to the mid-infrared
+                                              L. Heinke1, 2, 3 , M. Min4 , J. Bouwman5 , N. Crouzet6, 7 , T. Konings1 , L. Decin1 , L. B. F. M. Waters8, 4 , P.-O. Lagage9 , T.
+                                              Henning5 , P. I. Palmer2, 3 , B. Edwards4 , J. P. Pye10 , M. Güdel11, 12 , O. Absil13 , D. Barrado14 , C. Cossou15 , A. Glasse16 ,
+                                                                               A. M. Glauser12 , G. Östlin17 , N. Whiteford18 , and T. P. Ray19
+                                                                                                (Affiliations can be found after the references)
+
+                                                                                                           Received ...; accepted ...
+arXiv:2604.01219v1 [astro-ph.EP] 1 Apr 2026
+
+
+
+
+                                                                                                                 ABSTRACT
+
+                                              Context. The James Webb Space Telescope (JWST) provides low- to medium-resolution spectra with unprecedented precision and broad near- to
+                                              mid-infrared wavelength coverage, enabling the detailed characterization of exoplanet atmospheres. Given the complexity of JWST data and the
+                                              diversity of observing modes, it is essential to understand the information content of the resulting spectra to optimize observation strategies and
+                                              assess the limits of atmospheric inference.
+                                              Aims. We present a new JWST NIRISS SOSS transit observation of the warm sub-Saturn HAT-P-12b. Together with complementary NIRSpec
+                                              G395M and MIRI LRS data, this enables a detailed assessment of the information content across JWST instruments over the full accessible
+                                              wavelength range (excluding MIRI MRS).
+                                              Methods. The NIRISS data were reduced, and the impact of specific reduction choices on the resulting transmission spectrum was assessed.
+                                              Atmospheric retrievals were performed for all combinations of JWST data, supplemented by archival HST observations in select cases. The
+                                              analysis further included evaluations of molecular detection significances and assumptions about the atmospheric structure.
+                                              Results. The same four molecules previously reported were significantly detected: H2 O, CO2 , CO, and H2 S. Except for H2 O, all required NIRSpec
+                                              coverage for detection, while H2 S was only detected in multi-instrument retrievals. Abundance constraints obtained using HST WFC3 instead of
+                                              JWST NIRISS SOSS were largely consistent, particularly when combining instruments, but NIRISS SOSS proved essential to establish robust
+                                              evidence for non-gray cloud behavior. A scattering slope of moderate steepness (p < 4) was consistently retrieved, independent of the chosen HST
+                                              STIS reduction.
+                                              Conclusions. Single-instrument retrievals, even when yielding significant detections, tend to overestimate molecular abundances. In contrast,
+                                              retrievals that combine spectra from multiple JWST instruments generally converge toward consistent abundance constraints. The derived C/O
+                                              ratio remains sensitive to subtle differences between NIRSpec reductions, owing to the instrument’s exclusive coverage of the carbon-bearing
+                                              molecules CO2 and CO, so its interpretation requires caution. The results are broadly consistent with information content studies of the benchmark
+                                              target WASP-39b, although differences, including the absence of a preference for non-isothermal T –P profiles, highlight variations in information
+                                              content across exoplanet types.
+                                              Key words. Planets and satellites: atmospheres – Planets and satellites: gaseous planets – Planets and satellites: individual: HAT-P-12b – Eclipses
+                                              – Techniques: spectroscopic – Methods: data analysis
+
+
+                                              1. Introduction                                                            ing the chemical composition of atmospheres, as most molecular
+                                                                                                                         ro-vibrational transitions occur in this region. Performing trans-
+                                              Advances in instrumentation have enabled exoplanet science to              mission spectroscopy from space can mitigate this problem. Be-
+                                              progress from large-scale detection to the early stages of large           fore JWST, the primary instrument used for near-IR transmission
+                                              scale atmospheric characterization. This is exemplified by the             spectroscopy was the Hubble Space Telescope’s (HST) WFC3,
+                                              over 300 planets1 whose atmospheres have been characterized to             mainly utilizing its G141 grism. Its 1.1 µm to 1.7 µm wavelength
+                                              some extent. Because most planets cannot be observed directly,             range enabled the detection of water from two prominent ab-
+                                              their spectral signatures must be disentangled from those of their         sorption bands (e.g. Iyer et al. 2016; Tsiaras et al. 2018) as
+                                              host stars. Arguably the most important technique for doing this           well as the feature-muting effect of clouds (Sing et al. 2016;
+                                              is transmission spectroscopy (Deming et al. 2019), which mea-              Estrela et al. 2022). Additionally, the data were useful for es-
+                                              sures the wavelength dependence of the transit depth that arises           tablishing upper limits on methane abundances (Benneke et al.
+                                              in the presence of an atmosphere. Ground-based low-resolution              2019a; Carone et al. 2021; Edwards et al. 2023b), although the
+                                              transmission spectroscopy is feasible in the optical (e.g. Nikolov         instrument mode’s narrow wavelength range and the overlapping
+                                              et al. 2016) and, to a limited extent, has even been applied up            opacity bands of water and methane led to degeneracies in the re-
+                                              to the long wavelength end of the near-infrared (∼2.4 µm; Cross-           trieved abundances of both molecules (Bézard et al. 2022). The
+                                              field et al. 2013; Danielski et al. 2014). Performing ground-based         direct detection of carbon-bearing molecules, however, remained
+                                              astronomical measurements further into the infrared (IR) is pre-           challenging (Changeat et al. 2020; Edwards et al. 2023a). Mea-
+                                              vented by the obstructing influence of the Earth’s atmosphere.             surements at longer wavelengths were only possible with the
+                                              Probing these wavelengths, however, is crucial for characteriz-            Spitzer Space Telescope and were mostly performed using the
+                                              1                                                                          two photometric channels that remained operational after the
+                                                Exoplanet Atmospheres Database: https://research.iac.es/
+                                                                                                                         end of the cryogenic mission, the IRAC instrument’s 3.6 µm and
+                                              proyecto/exoatmospheres/index.php; accessed on 2 March 2026
+
+                                                                                                                                                                   Article number, page 1 of 21
+                                                   A&A proofs: manuscript no. main
+
+4.5 µm bands (for review see Deming & Knutson 2020). These           yond the range of HST WFC3 and down to the upper wavelength
+were only able to provide tentative hints of possible features of    limit of HST STIS, probing the infrared-to-optical transition
+molecules such as CO2 and CO (Benneke et al. 2019a; Spake            where the onset of the elusive optical slope is expected. Taken
+et al. 2021; Alderson et al. 2022).                                  together with additional observations with NIRSpec BOTS
+     The advent of the James Webb Space Telescope (JWST)             G395M Crouzet et al. (2025) and MIRI LRS (Bouwman et al.,
+marked a significant advance in observational capabilities in the    in prep.), the resulting dataset is part of a smaller subset of plan-
+infrared. Using a combination of instruments, spectra can be ob-     ets for which JWST transmission spectroscopy has been taken
+tained with a continuous wavelength coverage from ∼0.6 µm up         over the entire feasible wavelength range (17 planets up to cy-
+to ∼12 µm with MIRI LRS, and extending to ∼28 µm with MIRI           cle 4, corresponding to about 12 % of targets; Nikolov et al.
+MRS (Gardner et al. 2023). The use of MIRI MRS for transmis-         2022)2 , not counting MIRI MRS, which has thus far only seen
+sion spectroscopy has been limited to date, with only a single       very limited use in the characterization of exoplanet atmospheres
+exoplanet observed during the first four JWST cycles (Deming         (Deming et al. 2024). JWST observations of the planet WASP-
+et al. 2024). However, most of the other suitable JWST modes         39b (Carter et al. 2024) have served as a benchmark dataset for
+have been applied extensively for transmission spectroscopy,         assessing the information content of JWST transmission spec-
+leading to several notable discoveries (see Espinoza & Perrin        tra (e.g. Lueber et al. 2024; Fisher et al. 2024). By evaluating
+2025, for an overview). A number of molecules, previously only       various instrument combinations and testing the capabilities of
+detected at low significance, have now been confirmed with           JWST for a different class of exoplanet, this study contributes to
+greater certainty, while others have been detected for the first     a broader understanding of its capabilities across the full acces-
+time. These include dominant carbon species such as CO2 (Team        sible wavelength range and multiple planetary types. The paper
+et al. 2023; Mayo et al. 2025), CO (Rustamkulov et al. 2023;         is structured as follows: Section 2 provides an overview of the
+Sing et al. 2024), and CH4 (Madhusudhan et al. 2023; Bell et al.     observations used in this study. Section 3 explains how the data
+2023), the important sulfur reservoirs H2 S (Thao et al. 2024) and   reduction of the NIRISS SOSS dataset was conducted. Section 4
+SO2 (Alderson et al. 2023; Gressier et al. 2024), and less com-      describes the used retrieval setup. Results are presented in Sec-
+monly detected molecules such as the nitrogen-bearing molecule       tion 5, followed by a discussion in Section 6, and conclusions in
+ammonia (NH3 ) (Welbanks et al. 2024) and even SiO (Ma et al.        Section 7.
+2025; Gapp et al. 2025). The presence of SO2 in detectable quan-
+tities has been interpreted as the first direct evidence of photo-
+chemistry (Tsai et al. 2023). The broader wavelength coverage        2. Observations
+of JWST enables tighter constraints on cloud-induced spectral        An overview of the observations analyzed in this study is pro-
+slopes, revealing evidence of complex, non-gray cloud behav-         vided in Table 2. All three JWST transit spectra were obtained
+ior (Feinstein et al. 2023; Lueber et al. 2024; Roy-Perez et al.     as part of a Guaranteed Time Observation (GTO) program of the
+2025). In a few cases, features in the mid-IR have even been di-     ExoMIRI subgroup of the MIRI European Consortium (Lagage
+rectly attributed to cloud particles composed of silicates (Grant    & Bouwman 2017). The NIRISS data were obtained in the NIS-
+et al. 2023; Dyrek et al. 2024).                                     RAPID readout pattern applied to the SUBSTRIP256 subarray
+     HAT-P-12b (Hartman et al. 2009) is a warm sub-Saturn            using 15 groups per integration. The total observation time was
+(T eq ∼ 960 K, Rp ∼ 0.95 RJup , Mp ∼ 0.21 MJup Akeson et al.         ∼ 6.2 hours which corresponds to 254 integrations. This covered
+2013, and hereafter) that has been the focus of numerous stud-       the ∼ 2.3 hour transit along with a stellar baseline of ∼ 2.4 hours
+ies since its discovery. Focusing on transmission spectroscopy,      before ingress and ∼ 1.4 hours after egress. No additional expo-
+the combination of the planet’s low density (ρ ∼ 0.3 g cm−3 ), the   sure using the F277W filter was obtained. By restricting the aper-
+large planet-to-star radius ratio (Rp /R⋆ ∼ 0.14) and its bright     ture position angle, any major contaminations could be avoided,
+host star (K4/K5 V; mJ ∼ 10.8) makes HAT-P-12b a highly suit-        rendering such an exposure non-critical. Details on the NIRSpec
+able target for this method, as reflected by its high transmission   and MIRI data and their reductions are provided in Crouzet et al.
+spectroscopy metric (TSM; defined by Kempton et al. 2018) of         (2025) and Bouwman et al. (in prep.). This study primarily uses
+∼ 325 (Nikolov et al. 2022). This led to the detection of H2 O via   the reductions obtained with CASCADe, while the TEATRO re-
+the HST WFC3 observations, tentative hints of a possible CO2         duction of the NIRSpec data is employed for additional robust-
+feature from the Spitzer photometry, and the general feature-        ness tests.
+muting imprint of clouds (Wong et al. 2020). The HST STIS data           In select cases, HST data were also included for further anal-
+were initially interpreted as showing a strong Rayleigh scatter-     ysis. The spatial scanning mode HST WFC3 data first presented
+ing slope (Sing et al. 2016), which was incompatible with pre-       by Tsiaras et al. (2018) was used. As in the other papers of this
+vious ground-based observations indicating a flat optical spec-      series, this study uses the CASCADe reanalysis of the data (see
+trum (Mallonn et al. 2015). Alexoudi et al. (2018) demonstrated      Crouzet et al. 2025 for details). In addition, HST STIS data were
+that a moderate steepness sub-Rayleigh slope could be inferred       used to provide information further into the optical. No reanal-
+for both datasets when performing a consistent reduction. Sub-       ysis of the data were performed. Instead, the impact of the two
+sequently obtained ground-based photometry supported this in-        distinct reductions presented in Sing et al. (2016) and Alexoudi
+terpretation (Yan et al. 2020). The behavior in the optical has,     et al. (2018) were tested.
+however, also been interpreted as showing potential signs of stel-
+lar contamination (Jiang et al. 2021). Crouzet et al. (2025) pre-
+sented the analysis of a JWST NIRSpec G395M transmission
+spectrum which, when combined with shorter-wavelength HST
+WFC3 data, led to significant detections of H2 O, CO2 , and CO,
+a non-detection of CH4 , as well as a tentative detection of H2 S.
+     This study introduces the JWST NIRISS SOSS transmission
+spectrum of HAT-P-12b. This extends the spectral coverage to         2
+                                                                       TrExoLiSTS:         https://www.stsci.edu/~nnikolov/
+the shortest wavelengths accessible with JWST (∼0.6 µm), be-         TrExoLiSTS/JWST/trexolists.html
+
+Article number, page 2 of 21
+                           L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+Table 1. Key properties of the observations and resulting transmission spectra.
+
+                                                          Wavelength      Resolution     Uncertainty
+      Telescope     Instrument     Mode       Grating                                                     Obs. date       PID        Ref.
+                                                            λ [µm]           λ/∆λ         σδ [ppm]
+                    NIRISS         SOSS         –         0.60 – 2.83     125.0 ± 1.4      100+120
+                                                                                              −50         2023-06-20                  [0]
+       JWST         NIRSpec        BOTS       G395M       2.84 – 5.18      143 – 259       140+110
+                                                                                              −60         2023-02-11      1281        [1]
+                    MIRI            LRS         –          4.6 – 12.4       24 – 62        290+740
+                                                                                              −170        2023-06-07                  [2]
+                                              G430L                                                       2012-04-11
+                    STIS                      G430L       0.36 – 1.01          8 – 36       310+424
+                                                                                               −130
+                                                                                                          2012-04-30      12473     [3][4]
+        HST
+                                              G750L                                                       2023-02-04
+                                                                                                          2015-12-12
+                    WFC3             IR        G141       1.12 – 1.64          52 – 71       91+18                        14260       [1]
+                                                                                               −19        2016-08-31
+
+Notes. PID = Program ID. The ranges of the transit depth uncertainties σδ correspond to the central 95 % credible intervals. Data reductions: [0]
+This work, [1] Crouzet et al. (2025), [2] Bouwman et al. (in prep.), [3] Sing et al. (2016), [4] Alexoudi et al. (2018).
+
+
+3. NIRISS data reduction                                                  cessing (SDP) system. These are then processed using version
+                                                                          2.0.0 of the ExoTEDRF pipeline. It leverages the standard
+The reduction of transmission spectroscopy data requires trans-           jwst pipeline for many of the common reduction steps. Version
+forming raw detector readouts into calibrated spectra and fitting         1.12.5 (Bushouse et al. 2023) of the jwst pipeline was used,
+the resulting transit lightcurves to derive the transit spectrum.         which is the version recommended for the used version of Ex-
+Several methodological choices in this process can significantly          oTEDRF. No further refinements were applied to the reference
+affect the inferred atmospheric properties (Mugnai et al. 2024).          files, which were obtained with the Calibration Reference Data
+As the true planetary signal cannot be directly observed, it is of-       System (CRDS) (Greenfield & Miller 2016) using context 1290.
+ten unclear which reduction approach most faithfully recovers it.         The context version was fixed to ensure a consistent compari-
+Even seemingly minor differences in the resulting transmission            son between the different reduction tweaks. Some of the custom
+spectrum can impact the inferred atmospheric composition (e.g.            ExoTEDRF steps do require additional observation-specific ref-
+Crouzet et al. 2025). One commonly adopted approach to test               erence files. While these can be estimated dynamically during
+the robustness of the obtained transmission spectra is to perform         pipeline execution, more accurate results are typically obtained
+multiple independent data reductions using different pipelines            by first running the full pipeline in a first pass and generating
+(e.g. Feinstein et al. 2023; Rustamkulov et al. 2023; Radica et al.       the reference files from the output. This two-pass approach was
+2023). This paper presents an analysis similar to that of Holm-           therefore adopted here. The setup adopted for the standard re-
+berg & Madhusudhan (2023), focusing on the effect of individ-             duction closely follows that of Radica et al. (2023), with one
+ual “tweaks” to the data-reduction. Rather than comparing sets            key difference: The OneOverF step is applied not only at the
+of multiple tweaks, as is effectively done when comparing out-            group level but also at the subsequent integration level. Apply-
+comes of different pipelines, the emphasis here is on isolating           ing the correction at the integration level alone is a commonly
+the impact of specific steps. The following two sections describe         adopted approach in NIRISS reductions with other pipelines
+the choices that define the standard reduction, i.e. the reduction        (e.g. Feinstein et al. 2023). The correction is applied at both
+used in the subsequent retrieval analysis. During the first part of       stages in the standard reduction to account for the possibility of
+the data reduction, the lightcurve extraction, the choices made           residual 1/f noise persisting at the integration level after group-
+mostly followed the default methods of the used pipeline. In the          level correction, and to define a consistent baseline against which
+second part of the reduction, an approach similar to that applied         tweaked reductions, where the correction is applied only at a sin-
+to the other two datasets (Crouzet et al. 2025; Bouwman et al.,           gle stage, can be directly compared. Technical details regarding
+in prep.) was adopted, and simplifying assumptions were made              the pipeline’s implementation can be found in the official doc-
+whenever applicable. The applied tweaks and their impacts are             umentation4 . The ExoTEDRF pipeline can be configured via a
+described and discussed in Appendix B.                                    YAML configuration file. The file used in the standard reduction
+                                                                          is publicly available (see Acknowledgements).
+3.1. Lightcurve extraction                                                     During the first two stages, calibrations and corrections are
+                                                                          applied to the data, first at the group level and then, after fit-
+The ExoTEDRF pipeline3 (formerly known as supreme-                        ting the integration “ramps”, to the resulting integration-level
+SPOON; Radica 2024) was used to obtain spectral lightcurves               images. The NIRISS background consists of at least two dis-
+from the uncalibrated group-level images. The pipeline was ini-           tinct components: the true sky background, primarily composed
+tially developed to deal with the unique peculiarities of the             of dispersed zodiacal light, which enters the detector due to the
+NIRISS SOSS mode. These include the presence of multiple                  slitless design of the spectrograph, and the so-called “1/ f noise”.
+spectral orders and the non-constant background with its distinct         The latter is a form of correlated detector readout noise that af-
+“step” caused by dispersed zodiacal light. It has been used for           fects all JWST NIR detectors to some extent (Schlawin et al.
+NIRISS SOSS transit spectroscopy observations of multiple tar-            2020). Since the 1/ f noise is much weaker than the sky back-
+gets and has also been benchmarked against other pipelines (e.g.          ground, the latter must be removed first. In principle, the 1/ f
+Radica et al. 2023; Feinstein et al. 2023).                               noise also varies from group to group and should therefore be
+     The data reduction starts out from uncalibrated data pro-            removed during the first stage. The sky background on the other
+duced by version 2023_1a of the JWST Science Data Pro-                    hand is best removed later in the second stage close to the spec-
+3                                                                          4
+    https://github.com/radicamc/ExoTEDRF                                       https://exotedrf.readthedocs.io
+
+                                                                                                                    Article number, page 3 of 21
+                                                    A&A proofs: manuscript no. main
+
+tral extraction. In the reduction approach presented in Radica        with the first order, which provides significantly higher through-
+et al. (2023) this is done by temporarily removing an estimate        put (up to a factor of ∼ 500 at 1.27 µm). For these reasons, only
+of the sky background in the first stage to reveal the remain-        a restricted wavelength range of 0.6 µm to 0.85 µm is used for
+ing 1/ f noise. This noise is then estimated on a column-by-          the second order white lightcurve. The resulting lightcurves are
+column basis and removed. The sky background gets re-added            normalized by the mean out-of-transit baseline flux. The first
+and then again estimated and subtracted, this time permanently,       integration was excluded from the baseline normalization and
+in the second stage. The present work modifies this approach          subsequent fitting, as it is clearly identifiable as an outlier (see
+for the standard reduction by introducing an additional subtrac-      Fig. 1); no binning in the temporal domain was applied. Both
+tion of a column-specific noise signal in the second stage. To        lightcurves are fitted simultaneously using a single combined
+estimate the sky background, a background model was scaled            model that shares the same orbital parameters. Either wide un-
+to the flux level of a median stack of all out-of-transit images,     informative priors or Gaussian priors based on previous liter-
+computed either per group or as a single stack at the integration     ature findings were used. The full set of used parameters, in-
+level. The used model background was obtained during commis-          cluding priors and posterior values are listed in Table A. There
+sioning5 (formerly listed on JDox; observation 5 of program ID        are several possible parametrizations of the orbit available (Es-
+1541). The default ExoTEDRF method applied in the standard            pinoza et al. 2019). Here, a parametrization based on the orbital
+reduction determines the scaling factor using a single rectangu-      period P, transit mid-time t0 , scaled semi-major axis a/R⋆ , im-
+lar low-flux region. The default positioning of this region was       pact parameter b, eccentricity e, and argument of periastron ω
+confirmed to be adequate (x1 ∈ [350, 549], y1 ∈ [230, 249]; see       was adopted. The orbital period was fixed to the literature value
+Fig. B.2). To estimate the 1/ f noise, ExoTEDRF provides four         reported by Kokori et al. (2022). We assumed a circular orbit,
+built-in methods. In the standard reduction, the default and sim-     fixing the eccentricity to e = 0 (consistent with the 1σ upper
+plest one, scale-achromatic, was used. It scales the median-          limit e < 0.035 reported by Bonomo et al. 2017). In this case,
+stack images to the estimated flux level of each group or inte-       the argument of periastron is undefined and was therefore ar-
+gration image. As the name suggests, the scaling is performed         bitrarily fixed to ω = 90◦ . The two white lightcurves are con-
+achromatically using a white lightcurve estimate derived from         structed by binning the timeseries of spectra over distinct wave-
+the first pass reduction.                                             length ranges, resulting in variations in transit shape due to the
+    In the third stage, a single step gets executed which extracts    wavelength dependence of both the transit depth and limb dark-
+a timeseries of spectra from the corrected and calibrated integra-    ening. Both effects therefore need to be treated separately for
+tion images. Flux extraction was performed with a simple box          each spectral order. For the former, this implies fitting two inde-
+extraction using the default aperture width of 35 pixels, close to    pendent transit depths δ. Limb darkening is likewise freely fitted
+the “optimal” value of 36 determined by the pipeline’s optimiza-      for to account for known degeneracies with orbital parameters
+tion routine, which selects the aperture width that minimizes         that also influence the transit shape, such as the impact param-
+white lightcurve scatter. For determining the trace positions, the    eter b (Espinoza & Jordán 2015). Specifically, a quadratic law
+optional reference file from the first pass reduction was used.       was adopted. The limb darkening coefficients (LDCs) u1 and u2
+The ExoTEDRF implementation of the spectral extraction step           were permitted to vary freely (hereafter referred to as “free”)
+includes an optional wavelength calibration based on theoretical      within the physically informed reparametrization proposed by
+PHOENIX stellar atmosphere models (Husser et al. 2013). This          Kipping (2013), expressed in terms of the transformed parame-
+                                                       ⋆              ters q1 and q2 . The baseline was assumed to be flat. The juliet
+calibration was applied using stellar parameters (T eff  , log g⋆ ,
+[Fe/H]) taken from Mancini et al. (2018) (see also Table A).          transit lightcurve model also includes several order-specific sys-
+                                                                      tematic parameters, namely the dilution factor D, the relative
+                                                                      out-of-transit flux M, and a jitter term σω . The dilution factor
+3.2. Lightcurve fitting                                               was fixed at 1 (no contamination), while the other two parame-
+Although the ExoTEDRF pipeline (Radica 2024) provides built-          ters were allowed to vary freely within wide uninformative pri-
+in tooling for performing spectral lightcurve fits on its stage 3     ors. Together with these additional systematic parameters, a total
+output, a custom script based on the same underlying exoplanet        of 13 parameters were fitted. The juliet code supports several
+system modeling tool, juliet (Espinoza et al. 2019), was used         different samplers. In this work, the dynesty sampler (Speagle
+instead. This was done to allow for greater flexibility in the        2020), a commonly adopted choice (e.g. Pontoppidan et al. 2022;
+chosen fitting approach. The scripts used to perform the fitting      Fournier-Tondreau et al. 2024), was employed with the number
+are publicly available (see Acknowledgements). Overall, an ap-        of live points set to 5000.
+proach similar to that utilized for the TEATRO reductions of               To obtain the final product of the data reduction, the trans-
+the other two HAT-P-12b JWST datasets (Crouzet et al. 2025;           mission spectrum, the spectral lightcurves first need to be fitted.
+Bouwman et al., in prep.) was adopted in the standard reduction.      Following the approach of Radica et al. (2023), the data were
+    Following well-established methodology (e.g. Stevenson            re-binned to a spectral resolution of R ∼ 125. The bins corre-
+et al. 2014; Kreidberg et al. 2015), the data are first fitted        spond to full pixel ranges without inter-pixel interpolation (or-
+achromatically using so-called white lightcurves. Two white           der 1: 4 – 23 pixels, order 2: 6 – 15 pixels), resulting in slight
+lightcurves are constructed. The first is derived from the full       variations in spectral resolution between bins (see Table 2). The
+wavelength range of the first spectral order (0.85 µm to 2.83 µm).    second spectral order was restricted to the same range as for
+The second white lightcurve is derived from the second spec-          the white lightcurve. As in the case of the white lightcurves,
+tral order, which nominally spans approximately 0.59 µm to            the first integration is discarded and no temporal binning is ap-
+1.41 µm. However, the data at both ends of this range are too         plied. The orbital parameters were fixed to the values from the
+noisy and are therefore excluded from further analysis. In ad-        white lightcurve fit (see Table A). Since the aforementioned
+dition, the longer-wavelength part of the second order overlaps       degeneracy between these parameters and the LDCs is there-
+                                                                      fore resolved, and given the much reduced S/N of the spectral
+5
+  https://stsci.app.box.com/s/                                        lightcurves when compared to the white lightcurves, the LDCs
+9qohomufvzf84tn4gjawnko11oruq2jw                                      were fixed to values predicted by stellar atmosphere models
+Article number, page 4 of 21
+                          L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+(hereafter referred to as “fixed”) instead of freely fitted for. For    Table 2. Priors used in the retrievals conducted in this study.
+this purpose, the ExoTiC-LD Python package (Grant & Wake-
+ford 2024), together with the Stagger model grid (Magic et al.           Name                     Symbol Unit         Prior
+2015), was used with the order-specific throughput data from             Planetary radius           Rp      RJup    U(0.5, 1.5)
+the CRDS NIRISS reference file, evaluated over the wavelength            Temperature point          T p,i     K    U(100, 1500)
+range of each spectral bin. This leaves a total of three parame-         Chemical abundance         XX             L(10−15 , 100 )
+ters (Rp /R⋆ , M, σω ) to be fitted separately for each spectral bin.    Instrumental offset       ∆δ0,Z    ppm U(−1000, +1000)
+Reflecting the reduced model complexity and lower S/N of the                                 Cloud parametrization
+spectral bins, the number of live points was reduced to 500. Fi-         Cloud-top pressure        Pcloud    bar   L(10−10 , 102 )
+nally, the transmission spectrum is obtained by transforming the         Mixing ratio              Xcloud          L(10−15 , 100 )
+marginal posterior of Rp /R⋆ into a posterior of the transit depth       Reference wavelength       λ0       µm    L(10−2 , 102 )
+δ, adopting the posterior median as the nominal value and the            Spectral slope              p               U(0, 6)
+standard deviation as the uncertainty. The resulting transmission
+spectrum is publicly available (see Acknowledgements).                  Notes. U = Uniform, L = Log-Uniform.
+
+4. Retrievals                                                           a simple, homogeneous cloud structure, which effectively fills
+The transmission spectra were fitted using the forward modeling         the atmosphere below a certain upper pressure limit Pcloud with
+and retrieval framework ARCiS6 . It offers a high degree of flex-       cloud particles of constant mixing ratio Xcloud , combined with a
+ibility, supporting a wide range of modeling complexities (Min          parametrized opacity κcloud for the cloud component,
+et al. 2020). The code has been extensively tested and bench-
+marked against other atmospheric retrieval frameworks (Barstow                        κ0
+et al. 2022). The general setup closely follows that of the two         κcloud =       p ,                                                (1)
+companion studies (Crouzet et al. 2025; Bouwman et al., in                         1 + λλ0
+prep.). Values from Mancini et al. (2018) were adopted for the
+                              ⋆                                              which mimics the expected behavior of physical cloud par-
+system parameters (R⋆ , T eff   , d, a, Mp ; see Table A). The ref-
+erence pressure Pref , the pressure level that corresponds to the       ticles by reaching a constant reference opacity κ0 at short wave-
+retrieved planetary radius, was fixed at 10 bar. The atmospheric        lengths λ < λ0 and following a wavelength-dependent power-
+structure was modeled using 100 layers equidistant in log-space,        law of steepness p at longer wavelengths, implying a cloud opac-
+spanning the range of [102 , 10−10 ] bar. The atmospheric structure     ity in the optical that can be at most as steep as in the infrared
+reflects the complexity of JWST data through an N-point pro-            and may flatten toward shorter wavelengths.
+file of five temperature points T p,i , evenly spaced in log-pressure        The retrievals were carried out using the ARCiS interface
+over the full modeled pressure range. A smoothing window, av-           to the MultiNest code (Feroz & Hobson 2008; Feroz et al. 2009,
+eraging over about nine adjacent pressure points (| log(Pi /P j )| ≤    2019). Nested sampling was performed with 2500 live points and
+0.6), yields the final T –P profile. Given the planet’s low density,    an efficiency rate of 0.3. The planetary radius, the five temper-
+a primordial atmosphere was assumed, i.e. one primarily com-            ature points, the chemical abundances of the included species,
+posed of a background gas mixture of hydrogen and helium at             and the parameters of the cloud model were treated as free pa-
+solar-like abundance ratios (H2 /He = 0.85/0.15 ≈ 5.7; cf. ≈ 6.1        rameters. Since the cloud particle mixing ratio Xcloud and refer-
+in Asplund et al. (2021)). The effects of the background gas            ence opacity κ0 are exactly degenerate, only the former was var-
+molecules on the transmission spectrum were included through            ied, while the latter was arbitrarily fixed to 1000 cm2 g−1 . The
+their contributions to Rayleigh scattering and collision-induced        only quantity that can be constrained is the product of these
+absorption (CIA). For the latter, HITRAN data (Karman et al.            two parameters. The retrievals also allowed for a variable off-
+2019) were used, including CIA from H2 -H2 (combined from               set ∆δ0,Z between observations from different instruments. The
+Abel et al. 2011; Fletcher et al. 2018) and H2 -He (Abel et al.         offsets were included as additional free parameters (n − 1 pa-
+2012) collisions. The abundances of all molecular and atomic            rameters for n instruments) sampled within the nested sampling
+trace species are parametrized as logarithmic volume mixing ra-         framework. In general, wide and uninformative priors were cho-
+tios (VMRs), Xx = nx /ntotal , and assumed to be vertically con-        sen (see Table 2). The prior for the spectral slope was specified
+stant throughout the atmosphere (isochemical), a common sim-            to permit shapes ranging from flat to super-Rayleigh.
+plification in atmospheric retrievals (Madhusudhan 2019; Lue-                Using the general setup described above, a number of differ-
+ber et al. 2024, e.g.). Their contribution to the transmission spec-    ent retrievals were performed. First, and forming the core of this
+trum was modeled using opacities from the ExoMol database               study, seven retrievals were conducted using all possible combi-
+(Tennyson & Yurchenko 2012) provided as correlated k-tables             nations of the JWST instruments NIRISS, NIRSpec, and MIRI.
+(Chubb et al. 2021). The used set of molecules included those           To specifically assess the benefits of the NIRISS SOSS mode,
+previously detected for this planet, i.e. H2 O (linelist: Polyan-       four retrievals were performed in which it was replaced by the
+sky et al. 2018), CO2 (Yurchenko et al. 2020), CO (Li et al.            overlapping but narrower and lower signal-to-noise (S/N) HST
+2015), and H2 S (Azzam et al. 2016). Additionally, species that         WFC3 mode. Finally, to test the impact of the JWST data, espe-
+have been identified in JWST transmission spectra of other ex-          cially NIRISS SOSS, on the retrieved slope in the optical, com-
+oplanets (see Sect. 1), namely CH4 (Yurchenko et al. 2024),             bined retrievals with different reductions of the STIS data were
+SO2 (Underwood et al. 2016) and the potential nitrogen reser-           performed. For these retrievals, instrumental transit depth off-
+voirs NH3 (Coles et al. 2019), and HCN (Barber et al. 2014),            sets were optimized separately using a least-squares minimiza-
+were included as well. Finally, the potential impact of clouds          tion, following earlier work in this series (Crouzet et al. 2025),
+was modeled using a non-gray cloud parametrization. It assumes          as including additional offset parameters directly in the nested
+                                                                        sampling for the full STIS+JWST combinations would be com-
+6
+    https://github.com/michielmin/ARCiS                                 putationally prohibitive. Tests for other multi-instrument com-
+                                                                                                                    Article number, page 5 of 21
+                                                     A&A proofs: manuscript no. main
+
+binations showed that this choice results only in minor differ-         5.2.1. JWST instrument combinations
+ences in the resulting posterior (see Appendix C.1). Also, opac-
+ities of the atomic species sodium (Na; Allard et al. 2019) and         Significant detections (> 3σ) are achieved for four molecules:
+potassium (K; Allard et al. 2016) were additionally included. To        H2 O, CO2 , CO, and H2 S (see Fig. 3). These are the same species
+quantify detection significances of the included molecules, ad-         found in Crouzet et al. (2025). Any combination of instruments
+ditional “leave-one-out” retrievals were conducted. Further, re-        involving NIRISS lead to a highly significant detection of H2 O.
+trievals were performed using a gray instead of a non-gray cloud        Even for NIRISS alone the significance is above 12σ. The rea-
+parametrization, and an isothermal in place of the standard N-          son for this is the coverage of numerous dominant and well
+point T –P profile, to assess the impact of these modeling as-          isolated absorption bands. A detection without NIRISS requires
+sumptions. The influence of cloud opacity was also tested by            combining NIRSpec and MIRI. NIRSpec captures only the long-
+fixing the spectral slope parameter to p = 0.                           wavelength tail of the fundamental stretching bands (ν1 and ν3 ),
+                                                                        with the rest of its range dominated by other molecular fea-
+                                                                        tures. In contrast, MIRI is limited by lower S/N, a consequence
+                                                                        of the declining stellar flux in the mid-infrared. This combina-
+5. Results                                                              tion yields a detection significance of ∼ 8σ, which drastically
+                                                                        increases to ∼ 15σ when NIRISS is included as well. A sig-
+5.1. NIRISS data reduction                                              nificant detection of CO2 is only possible when NIRSpec data
+                                                                        is included, yielding very high significances of > 10σ. This is
+The white lightcurve fits of the NIRISS SOSS data (see Fig. 1)          due to the strong and well-isolated asymmetric stretch band ν3
+show generally good agreement between the data and the best-            at ∼4.3 µm falling within NIRSpec’s range. For CO, instrument
+fit model (χ2ν = 1.04, RMS (order 1/order 2) = 114/189 ppm).            combinations that include NIRSpec reach ∼ 5σ, probably due
+A localized deviation is observed in both lightcurves starting ap-      to the fundamental band at ∼4.7 µm. Notably, NIRSpec alone
+proximately 25 minutes after mid-transit and lasting for about          does not enable a significant CO detection, as the retrieval can
+25 minutes (nint ∈ [164, 179]). This feature may be attributable        match the observed opacity using only H2 O and CO2 . However,
+to a spot crossing event. The impact of such events was explic-         as shown by Crouzet et al. (2025), the alternative TEATRO re-
+itly tested using tweaked reductions (see Appendix B.1). Dif-           duction can produce substantially higher detection significances,
+ferences in the resulting transmission spectrum were found to           indicating that the result remains sensitive to the data reduction
+be minor (see Appendix B.2), and therefore the simpler spotless         approach. A significant detection of H2 S is only possible when
+modeling was retained for the standard reduction. While the one-        NIRSpec data are included, due to its symmetric stretch band ν1
+dimensional distribution of standardized residuals closely fol-         near 3.8 µm, which lies in a spectral region where H2 O and CO2
+lows the expected Gaussian shape (p ≫ 0.05 for skewness and             opacity reaches a local minimum. Using NIRSpec alone yields
+kurtosis tests), the time-resolved residuals still exhibit structured   a lower significance of ∼ 3.1σ, while combinations with other
+deviations. The spectral lightcurves also generally show good           instruments generally achieve > 4.9σ. The H2 S opacity in this
+agreement when accounting for the reduced S/N when compared             region could also be mimicked by gray cloud opacity, but added
+to the white lightcurves (χ2ν ∼ 1.2–2.5, RMS ∼ 400–2000 ppm;            constraints from NIRISS and MIRI help break this degeneracy,
+see Fig A.2 for representative example lightcurves). While a di-        enabling a more robust detection. This effect was also observed
+rect comparison between the LDCs freely fitted for in the case          in Crouzet et al. (2025), where H2 S was only detected for the
+of the white lightcurves and the fixed model values adopted for         CASCADe reduction. To test whether the TEATRO reduction
+the spectral lightcurves is limited by their differing wavelength       also yields a detection of H2 S when combined with the other
+ranges, systematic differences are apparent. Specifically, the fit-     JWST data, an additional retrieval was performed. The resulting
+ted LDCs tend to favor higher values of u1 and lower values             detection significance is lower at ∼ 3.7σ, but remains significant.
+of u2 than the corresponding model values. These differences
+were further investigated using additional tweaked reductions                Significant detections correspond to narrow, well-
+(see Appendix B.1 and Fig. B.3). Accounting for an offset of            constrained posteriors, whereas non-detections yield broad
+250 ppm in the transit depth (well within the adopted prior range       distributions with only upper limits and extended tails toward
+of 1000 ppm), which was treated as a free parameter in the              lower abundances (except for H2 O with MIRI; see Fig. 4
+retrievals, brings the NIRISS transmission spectrum into good           and Table C). For molecules with significant detections, the
+agreement with the HST WFC3 spectrum at overlapping wave-               posteriors are mostly consistent within their 1σ intervals.
+lengths (see Fig. A.1).                                                 Combining several instruments often lead to consistent but more
+                                                                        tightly constrained abundances compared to single instruments.
+                                                                        Notable outliers are the abundance constraints for H2 O with
+5.2. Retrievals                                                         NIRISS and CO2 with NIRSpec, both yielding significantly
+                                                                        higher values. This underscores the need for broad wavelength
+To interpret the retrieval results, individual molecular bands          coverage to constrain the atmospheric structure, since retrievals
+were identified using the database by Crovisier (2002). The             based on limited data can yield precise but biased posteriors. For
+corresponding opacity contributions of the different species are        molecules without significant detections, combining instruments
+shown in Figure 2. Frequentist nσ detection significances were          still proves beneficial, typically leading to tighter 95th percentile
+derived from differences in Bayesian log-evidence ∆ ln Z using          upper limits on their abundances. For CH4 , most upper limits
+the method from Sellke et al. (2001); Trotta (2008). While this         cluster around −6 dex, with slightly higher values for the
+approach is commonly used in atmospheric retrieval studies (e.g.        NIRISS and NIRSpec+MIRI retrievals, the latter even showing
+Benneke & Seager 2013; Kreidberg et al. 2015; Edwards et al.            a pronounced peak at the upper bound. For SO2 , the upper limits
+2023b), the obtained detection significances should be treated          fall into distinct tiers. The NIRISS-only retrieval yields the
+with caution (Kipping & Benneke 2025; Welbanks et al. 2025).            weakest constraint at approximately −3.3 dex, approximately
+The results from the three sets of retrievals are discussed sepa-       3 dex higher than all others. This is not surprising since both
+rately in the following sections.                                       NIRSpec and MIRI have regions with dominant SO2 absorption
+Article number, page 6 of 21
+                                                                 L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+
+                                                                                                                 Integration number nint
+                                                             0          50            100        150        200           2500           50             100           150         200           250
+                               Normalized flux [%]   100.0
+                                                      99.5       Order 1                                                         Order 2
+                                                      99.0
+                                                      98.5                                                                                                                                                Baseline
+                                                      98.0                                                                                                                                                Potential
+                                                                                                                                                                                                          spot
+  )/
+
+
+
+
+                    2.5                2.5                         3           2            1     0        1          2              3         2              1       0          1          2
+                    0.0                0.0
+  Std. resid. (
+
+
+
+
+                    2.5                2.5
+                      0.50        0.25 0.00                        3           2            1     0        1          2              3         2              1       0          1          2    0.00    0.25     0.50
+                             Density                                                                      Time from mid-transit t t0 [h]                                                                Density
+
+Fig. 1. White lightcurves created from the first two spectral orders of the NIRISS SOSS data and combined best-fit model. The top panels show the
+observed data and fitted model lightcurves, while the bottom panels show the standardized residuals. The standardized residuals are the residuals
+divided by the uncertainty σpΦ that combines the uncertainties in flux reported by the pipeline σt with the additional jitter term σω fitted by the
+juliet framework (σΦ = σ2t + σ2ω ). The outer bottom panels compare the distribution of the standardized residuals to the shape expected for
+Gaussian noise. Shaded regions indicate the time intervals used for baseline normalization (gray) and a suspected spot crossing event (yellow).
+
+
+                                                         STIS                 NIRISS                                                               NIRSpec                      MIRI
+                    1.950
+                    1.925
+Transit depth [%]
+
+
+
+
+                    1.900
+                    1.875
+                    1.850
+                    1.825
+                    1.800
+                                                 Observations                Best-fit model           3          Clouds
+                    1.775
+                    10 18                        H2 O             CO2              SO2          NH3         Na
+                                                 CH4              CO               H2 S         HCN         K
+                    10 20
+ [cm2 molecule 1]
+
+
+
+
+                    10 22
+                    10 24
+                    10 26
+                    10 28
+                    10 30
+                         0.3                           0.4        0.5    0.6       0.7 0.8 0.9 1          1.25      1.5          2       2.5        3             4         5          6    7     8     9 10 11 12
+                                                                                                                    Wavelength [ m]
+
+Fig. 2. Visualization of the HAT-P-12b transmission spectrum and the underlying opacity contributions. Top: Combined spectra from the three
+JWST instruments and HST STIS (Alexoudi et al. 2020) with 1σ uncertainties, together with the best-fit model with its 3σ credible interval.Model
+spectra including only the opacity of individual contributors (chemical species or non-gray cloud parametrization) are also shown. Bottom: Ab-
+sorption cross sections σ of all tested chemical species; significantly detected species are emphasized with thicker lines.
+
+
+bands while NIRISS does not. Retrievals including only MIRI                                                                can be distinguished. Retrievals that exclude NIRSpec yield
+or NIRISS+MIRI exhibit peaks at the upper limit, but the peak                                                              significantly weaker limits. Including NIRSpec lowers the upper
+disappears when more instruments are included. The most                                                                    limit by more than 2.2 dex, most likely because its wavelength
+stringent limits are obtained when both NIRSpec and MIRI are                                                               range covers both the fundamental C–H stretch ν3 at ∼3.0 µm
+included (either with or without NIRISS), lowering the upper                                                               and the combination band of C–N stretch and the bend mode
+limit by ∼ 0.2 dex compared to other combinations. For NH3 ,                                                               ν1 + ν2 at ∼3.6 µm.
+upper limits again generally tighten as more instruments are
+added. MIRI has the largest impact, probably due to strong,                                                                    In addition to the tests on molecular detection significance,
+broad opacity beyond ∼9 µm from the molecule’s symmetric                                                                   significance tests of key atmospheric assumptions, such as the
+bend “umbrella” mode ν2 , followed by NIRSpec, while NIRISS                                                                choice between sloped non-gray and flat gray cloud opacities,
+contributes the least. For HCN, two groups of constraints                                                                  were also performed (see Fig. 3). A preference for the sloped
+                                                                                                                           model is only significant, at more than ∼ 7.5σ, when the NIRISS
+                                                                                                                                                                                       Article number, page 7 of 21
+                                                                     A&A proofs: manuscript no. main
+
+
+   NIRISS
+                 12.9
+                                NIRSpec       NIRISS
+                                                            51.3
+                                                                        NIRSpec         H2 O                                CH4
+        81.1 76.8                                  -0.8 54.5
+      9.6                        -0.0           -0.2                    50.6
+                                                                                             NIRISS
+                106.0                                        66.6                            NIRSpec
+                                                                                             MIRI
+        10.9    32.2          29.8                  -0.0     64.8     65.2                   NIRISS+NIRSpec
+           91.3                                         -1.4                                 NIRISS+MIRI
+                                                                                             NIRSpec+MIRI
+  H2 O             0.5
+                                              CO2            -0.2                            NIRISS+NIRSpec+MIRI
+                   MIRI                                      MIRI
+   NIRISS                       NIRSpec       NIRISS                    NIRSpec         CO2                                 CO
+                   3.4                                         6.7
+        -0.1 9.8                                   -0.0 12.1
+     -0.1                        0.1            -0.2                     3.3
+                   13.2                                      15.0
+        -0.3    10.7          9.9                   -0.5     5.9      10.4
+            0.1                                         -1.0
+
+    CO             0.9
+                                              H2 S           -0.2
+                   MIRI                                      MIRI
+   NIRISS                       NIRSpec       NIRISS                    NIRSpec         SO2                                 H2 S
+                   0.6                                         0.3
+       25.7 30.6                                  -0.5 0.1
+     -0.0                        -0.2           0.1                      -1.2
+                   40.0                                      -0.1
+        7.1     2.9           0.1                   -0.4    -0.7      -0.3
+           40.4                                         0.2
+                   0.5                                         0.2
+    Non-gray                                   Non-iso-
+      clouds       MIRI                        thermal       MIRI
+       n       2 2.5      3         3.5 4 5 10 15                                       NH3                                 HCN
+                                                       X.X   Replacing NIRISS
+                                                               with WFC3
+     lnZ 1 0 1 2 3 4 5                   10   100
+
+Fig. 3. Venn diagrams of JWST instrument combinations showing de-
+tection significances of the four significantly detected molecules (top)
+and the preference for two modeling assumptions (bottom). Additional
+circles were used to show the significances obtained when replacing
+the JWST NIRISS SOSS with the HST WFC3 instrument data. The
+significances are reported as log-evidence differences ∆ ln Z and visual-
+ized using a custom non-linear color scale. The colorbar also provides a
+conversion to nσ detection significances following the calibration scale                 14 12 10        8      6   4   2 0 14 12 10     8      6   4   2 0
+from Benneke & Seager (2013).                                                                          log(X)                          log(X)
+
+data is included. This is expected, since the effect of the spectral                 Fig. 4. Marginal posterior distributions of the chemical abundances
+slope becomes more pronounced at short wavelengths. Addition-                        for all included molecules, retrieved using different JWST instrument
+                                                                                     combinations. The shown distributions were derived from the samples
+ally, there is a dip in transit spectrum around 2.3 µm between two
+                                                                                     via kernel density estimation (KDE; Gaussian kernel with bandwidth
+H2 O bands which cannot be adequately reproduced by a gray                           h = 0.1). For each distribution, markers indicate either the 1σ credible
+cloud model (see Fig. 2). Such a feature was also observed in                        interval, in cases of well-constrained posteriors, or the 95th percentile
+Feinstein et al. (2023) where it was also interpreted as an indica-                  upper limit (arrows) when only an upper bound can be established.
+tion of a non-gray cloud opacity and in their case even inhomo-
+geneous cloud coverage. Figure 5 shows marginal and joint pos-
+teriors of the cloud parameters for select instrument combina-                       λ0 is limited to be below 2 µm for NIRISS+MIRI and below
+tions. The joint distributions reveal notable correlations between                   1.5 µm for the remaining combinations, matching the shape of
+several parameters. Retrievals using only NIRSpec and MIRI,                          the NIRISS spectrum at short wavelengths. Finally, all NIRISS
+whether individually or combined, yield flat posteriors matching                     retrievals also favor sub-Rayleigh slopes with p < 4, except for
+the priors. In contrast, combinations including NIRISS provide                       NIRISS+NIRSpec, where a super-Rayleigh slope with p > 4 is
+clear constraints. The cloud particle mixing ratio Xcloud is con-                    preferred above the 32nd percentile. No significant preference
+strained to be above −4.4 dex. The cloud-top pressure Pcloud is                      for the more complex N-point profile over the isothermal tem-
+generally constrained to be lower than 10−3.6 bar, requiring the                     perature profile was found. The information content of the data
+cloud to extend into the probed layers. The reference wavelength                     therefore does not justify the added complexity introduced by
+Article number, page 8 of 21
+                                                                 L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+
+                                                               NIRSpec+MIRI                      NIRISS+NIRSpec+MIRI                  distributions, obtained by adding their individual 1σ uncertain-
+                                                               NIRISS               10 10                                             ties in quadrature (dex|σ shorthand is used when values in dex
+                                                               NIRISS+NIRSpec
+                                                               NIRISS+MIRI                                                            and σ are identical). Differences in the retrieved chemical abun-
+                                                               NIRISS+NIRSpec+MIRI 10
+                                                                                        8
+
+                                                               JWST+Sing2016         10 6                                             dances are generally small for multi-instrument combinations
+                                                               JWST+Alexoudi2018                                                      (≲ 0.7 dex|σ; see Fig. C.1), a notable outlier being the CO2
+                                                               [0.5,1,2,3] contours 10 4                             N-point
+                                                                                                                     Isothermal       abundance for WFC3+NIRSpec (1.4 dex, 1.7σ). The difference
+
+
+
+
+                                                                               P [bar]
+                                                                                          10 2
+log(Pcloud/bar)
+
+
+
+
+                                                                                                                                      becomes negligible (0.03 dex, 0.05σ) once MIRI is included as
+         7.5 5.0 2.5 0.0
+
+
+
+
+                                                                                           100                                        well. For single-instrument retrievals, however, the results can
+                                                                                           102                                        be substantially more discrepant. H2 O is the only molecule sig-
+                                                                                                      500         1000         1500
+                                                                                                            Tp [K]
+                                                                                                                                      nificantly detected with WFC3 alone; instead of a narrow, well-
+                                                                                                                                      constrained posterior, a distinctly different (2.5 dex, 1.9σ) bi-
+         1.5 3.0 4.5 6.0 1.6 0.8 0.0 0.8 1.6
+
+
+
+
+                                                                                                                                      modal distribution is retrieved. For most other molecules, ex-
+log( 0/ m)
+
+
+
+
+                                                                                                                                      cept for CO2 and CO (≲ 0.28 dex, ≲ 0.05σ), the upper lim-
+                                                                                                                                      its differ considerably between the single-instrument retrievals
+                                                                                                                                      (≲ 2.8 dex, ≲ 0.6σ). For CH4 , H2 S, NH3 , and HCN, WFC3
+                                                                                                                                      yields lower upper abundance limits than NIRISS, highlighting
+                                                                                                                                      the risk of overconfident interpretations from WFC3 data alone.
+                                                                                                                                          In the case of HAT-P-12b, both WFC3- and NIRISS-only re-
+p
+
+
+
+
+                                                                                                                                      trievals attribute their common spectral features to water. How-
+                                                                                                                                      ever, the WFC3 G141 grism covers only a single full H2 O band,
+                                                                                                                                      making it susceptible to confusion with other molecules, par-
+                                               6
+                                                   4
+                                                       2
+                                                       0
+                                                             7.5
+                                                             5.0
+                                                             2.5
+                                                             0.0
+
+                                                                               1.6
+                                                                               0.8
+                                                                               0.0
+                                                                               0.8
+                                                                               1.6
+
+                                                                                                            1.5
+                                                                                                                  3.0
+                                                                                                                         4.5
+                                                                                                                               6.0
+
+                                               log(Xcloud)   log(Pcloud/bar)             log( 0/ m)                  p                ticularly with CH4 , which has a similar although narrower and
+                                                                                                                                      slightly shifted feature. An example for this confusion is K2-18b
+Fig. 5. Left: Excerpt from corner plot focusing on parameters of the                                                                  (H2 O: Benneke et al. 2019b; Tsiaras et al. 2019; CH4 : Bézard
+cloud parametrization. The joint posterior distributions (off-diagonal                                                                et al. 2022; Madhusudhan et al. 2023).
+panels) are only shown for the retrieval using the data from all JWST                                                                     While differences in molecular detections and abundance
+instruments and are visualized using contour lines smoothed with a                                                                    constraints are mostly negligible when several instruments are
+Gaussian kernel (σ = 1). The marginal posterior distributions (diagonal
+panels) are additionally shown for several exemplary JWST instrument
+                                                                                                                                      combined, NIRISS and WFC3 markedly differ in their ability to
+combinations, as well as the results from the retrievals under the in-                                                                constrain the cloud opacity. With NIRISS, a strong preference
+clusion of the two different HST STIS reductions. The same KDE as in                                                                  for non-gray clouds is found both in the single instrument re-
+Figure 4 was applied. Upper Right: Comparison of T –P profiles derived                                                                trieval and in any combination with other instruments (≳ 7.5σ).
+for more complex N-point and simpler isothermal parametrization for                                                                   In contrast, WFC3 alone does not yield significant evidence.
+the case of the three JWST instrument combination. Lines indicate the                                                                 Only the WFC3+MIRI combination, a combination with a sig-
+median value, while shaded regions are used to highlight the [0.5, 1,2,3]                                                             nificant 3 µm wavelength gap, shows a clear preference (4.2σ),
+σ credible intervals.                                                                                                                 which weakens to tentative levels (2.9σ) once NIRSpec is also
+                                                                                                                                      included.
+a non-isothermal profile. For the combination of all three in-
+struments, the use of a complex profile has negligible impact                                                                         5.2.3. Inclusion of STIS data
+in the pressure range between 1 × 10−5 bar to 1 × 10−3 bar (see
+Fig. 5), which is the region typically probed by transmission                                                                         By combining the disparate STIS spectra from Sing et al. (2016)
+spectroscopy. Outside this range, the median N-point profile de-                                                                      (hereafter “Sing2016”) and Alexoudi et al. (2018) (hereafter
+viates noticeably from the isothermal profile, but remains poorly                                                                     “Alexoudi2018”) in separate, dedicated retrievals with the JWST
+constrained.                                                                                                                          data, especially NIRISS, it can be tested whether the retrieved
+    Overall, these results might give the impression that MIRI                                                                        steepness of the slope is still affected by differences between the
+generally provides little additional benefit compared to NIRISS                                                                       STIS datasets. Given the dominance of the cloud opacity at op-
+and NIRSpec. However, this largely reflects the characteristics                                                                       tical wavelengths, it is unsurprising that the retrieved chemical
+of this particular planet, as it does not exhibit any strong MIRI-                                                                    abundances are only marginally affected (≲ 0.27 dex|σ) by the
+specific features (e.g. SO2 and silicate clouds; Dyrek et al. 2024).                                                                  inclusion of STIS data. Neither with nor without STIS the ad-
+                                                                                                                                      ditionally included atomic species of sodium or potassium get
+                                                                                                                                      detected. For potassium, the retrievals produce very similar pos-
+5.2.2. NIRISS vs. WFC3                                                                                                                teriors, with 95th percentile upper limits around −6.6 ± 0.1 dex.
+                                                                                                                                      Sodium shows slightly higher limits without STIS, peaking near
+The retrievals using HST WFC3 instead of NIRISS SOSS show
+                                                                                                                                      −2.7 dex, and lower limits with STIS around −3.75 ± 0.25 dex.
+that most molecules significantly detected with NIRISS are also
+detected with WFC3 (see Fig. 3). A notable exception is CO,                                                                               The cloud parametrization is more strongly impacted (see
+for which a significant detection only occurs when WFC3 is                                                                            Fig. 5). All parameters, except for the cloud-top pressure Pcloud ,
+combined with NIRSpec and MIRI. This is probably due to                                                                               are significantly affected. In particular, the retrieved spectral
+the limited wavelength coverage of WFC3, which excludes the                                                                           slope p shifts to lower values when STIS data are included
+strongest CO absorption band in the NIRISS range, the first over-                                                                     alongside the JWST observations (JWST+Sing2016: 1.9+0.6        −0.4 ;
+                                                                                                                                                                    +1.2
+tone (∆ν = 2) near 2.3 µm. To quantify changes in the marginal                                                                        JWST+Alexoudi2018: 2.3−0.6 ) compared to the retrieval using
+posterior distributions, we calculate the difference between the                                                                      JWST data alone (3.3+1.4
+                                                                                                                                                            −1.1 ). A preference for sub-Rayleigh slopes
+median values for bounded constraints or the upper 95th per-                                                                          (p < 4), i.e. up to the upper uncertainty bounds, is therefore
+centile for upper limits. These are reported both in dex and in                                                                       only obtained when STIS data are included, while differences
+units of σ, where σ is the combined 1σ uncertainty of the two                                                                         between the two STIS datasets themselves have little impact. It
+                                                                                                                                                                               Article number, page 9 of 21
+                                                    A&A proofs: manuscript no. main
+
+should be noted, however, that the adopted cloud parametriza-                                                         /
+tion does not allow for an optical slope steeper than at longer
+infrared wavelengths. This coupling may limit the ability of the                NIRISS          NIRISS+NIRSpec
+                                                                                NIRSpec         NIRISS+MIRI
+retrievals to reproduce Rayleigh-like scattering behavior in the                MIRI            NIRSpec+MIRI
+optical. Nevertheless, both STIS-inclusive cases show a stronger                TEATRO          NIRISS+NIRSpec+MIRI
+preference for sub-Rayleigh slopes than the JWST-only retrieval.
+
+
+6. Discussion
+6.1. Elemental composition
+Molecular abundances inferred from transmission spectra can be          0.0     0.2       0.4    0.6                  0       1       2      3
+used to estimate elemental abundance ratios, such as the carbon-                          C/O                             [(C+O)/H]
+to-oxygen (C/O) ratio and metallicity. These quantities are of
+particular interest because they can be compared to solar system
+mass–metallicity trends (Thorngren et al. 2016; Welbanks et al.       Fig. 6. Marginal posterior distributions of the C/O ratio and metallicity
+                                                                      ([(C+O)/H]]) derived from the abundances of the included molecular
+2019) and may provide insights into planetary formation and
+                                                                      species for all JWST instrument combinations. An additional retrieval
+migration processes (Öberg et al. 2011; Mordasini et al. 2016;        of all JWST instruments using the NIRSpec TEATRO instead of the
+Thorngren & Fortney 2019; Mollière et al. 2022; Khorshid et al.       standard CASCADe reduction is also shown (labeled TEATRO). The
+2024).                                                                interval markers follow the convention introduced in Figure 4. Solar
+    The weighted retrieval samples were used to derive C/O ra-        (⊙; Asplund et al. 2021) and stellar (⋆; Biazzo et al. 2022) values are
+tios and metallicities for the various JWST instrument combi-         indicated on the top axis. Gray shading marks the uncertainty in the
+nations. All molecules, detected or not, were included in the         stellar values.
+calculation, such that undetected molecules still contributed to
+the overall uncertainty. For the metallicity Z, the ratio of carbon
+and oxygen to hydrogen was used as a proxy, since the other           tentially still reduction- and model-dependent, estimates of ele-
+two atomic species, sulfur and nitrogen, are not as reliably con-     mental abundances.
+strained. All retrievals generally favor super-solar metallicities
+(see Fig. 6). Single instrument retrievals, however, prove less re-
+liable. For NIRISS and NIRSpec, the aforementioned overesti-          6.2. Behavior in the optical
+mation of H2 O or CO2 results in metallicities around ∼ 100×          As discussed in detail in the introduction, there have been dis-
+solar, well above the ∼ 10× solar inferred from most combina-         crepant results regarding the shape of the transmission spectrum
+tion retrievals.                                                      of HAT-P-12b at optical wavelengths. Combining either of the
+    Given the strong influence of the NIRSpec data on the in-         disparate STIS data reductions, with the JWST data from all
+ferred abundances of carbon-bearing species, an additional re-        three instruments, result in a clear preference of a low steepness
+trieval was performed using the full JWST dataset, replacing          slope, which is very different from the results obtained when an-
+the CASCADe NIRSpec reduction with the TEATRO reduc-                  alyzing the STIS data on its own (Alexoudi et al. 2018). As dis-
+tion (Crouzet et al. 2025). The impact on metallicity is min-         cussed in Sections 4 and 5.2.3, the adopted cloud parametriza-
+imal, the C/O ratio, however, is more strongly impacted (val-         tion intrinsically limits the optical cloud opacity to be at most
+ues given below). This can be attributed to shifts in the molec-      as steep as at longer infrared wavelengths. While this physically
+ular abundances. While these all stay within their 1σ uncer-          motivated assumption provides a compact description across the
+tainty intervals, the ratio of H2 O/CO drops by more than             full wavelength range, alternative cloud opacity treatments will
+half, while CO/CO2 nearly doubles. The retrievals based on            be explored for the JWST data in future work (Bouwman et al.,
+CASCADe yield C/O ratios broadly consistent with the stel-            in prep.). The preference for a shallow optical slope may be fur-
+lar value, with a preference for sub-stellar values. In contrast,     ther reinforced by the greater weight of the JWST data in the
+the TEATRO-based retrieval favors a wider range from stel-            retrievals, as their lower uncertainties and larger number of dat-
+lar to solar values, a difference already noted in Crouzet et al.     apoints compared to the STIS data lead the sampling algorithm
+(2025) although using the WFC3+NIRSpec combination instead            to favor them. Given the importance of the NIRISS data when
+of NIRISS+NIRSpec+MIRI.                                               it comes to constraining the shape of the spectral slope, as illus-
+    The values inferred from the retrievals including all JWST        trated by its necessity to obtain a significant preference for the
+instruments are C/O = 0.26+0.17                +11
+                              −0.12 and Z = 11−6 for CASCADe,         non-gray cloud parametrization (see Fig. 3), ensuring its relia-
+                  +0.16            +13
+and C/O = 0.48−0.17 and Z = 15−8 for TEATRO. These results            bility, particularly at its short wavelength end, remains essential.
+are broadly consistent with previous results from Crouzet et al.      Contributing to this as a potential source of bias is stellar con-
+(2025), despite differences in the retrieval setups. Pre-JWST re-     tamination from spots and faculae (Rackham et al. 2018). While
+sults based on HST, Spitzer, and ground-based photometry and          the impact of a potential spot crossing event was tested (see Ap-
+made under the assumption of equilibrium chemistry typically          pendix B.2), no attempt was made to characterize unocculted
+found near-solar C/O ratios, but are still compatible with sub-       stellar heterogeneities. While HAT-P-12 has been characterized
+solar values (Wong et al. 2020; Yan et al. 2020; Panek et al.         as a low activity host star based on a low estimated rotation rate
+2023). Metallicities varied widely, from notably lower values         (Hartman et al. 2009; Mancini et al. 2018) and low variabil-
+(< 10× solar; Yan et al. 2020; Panek et al. 2023) to much higher      ity in photometric measurements (Mancini et al. 2018; Wong
+estimates (> 100× solar; Wong et al. 2020; Jiang et al. 2021).        et al. 2020; Yan et al. 2020) , differences observed in ground-
+These comparisons underscore the importance of JWST’s broad           based optical photometry of HAT-P-12b at two separate visits
+spectral coverage and precision for obtaining robust, though po-      have been interpreted as evidence of unocculted stellar hetero-
+Article number, page 10 of 21
+                          L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+geneities (Jiang et al. 2021). Their impact is not quantified dur-      preference for non-gray cloud behavior for WASP-39b. Con-
+ing the lightcurve fitting, but is instead typically assessed as part   sistent with this study, it was found that HST WFC3 is insuf-
+of the atmospheric retrieval (Pinhas et al. 2018). Although such        ficient to obtain this preference (Fisher et al. 2024). Contrary
+an analysis is beyond the scope of this study, an analysis similar      to HAT-P-12b such a preference could, however, also be ob-
+to the one presented in Fournier-Tondreau et al. (2024) could be        tained for single-instrument retrievals of NIRSpec G395H in the
+conducted in the future.                                                case of WASP-39b. The preference was attributed to the cloud
+                                                                        opacity being able to compensate for molecular opacity from
+                                                                        H2 O at the instrument’s short wavelength end (Lueber et al.
+6.3. Comparison to information content of WASP-39b
+                                                                        2024). The other modeling assumption tested for both planets
+Understanding how results from a single target, such as HAT-P-          is the use of an isothermal or a more complex T –P profile.
+12b, generalize to other exoplanets is key to characterizing the        For WASP-39b a preference for a non-isothermal profile was
+broader information content of JWST transmission spectra. As            obtained for various single-instrument retrievals (Lueber et al.
+mentioned in the introduction, one of the first exoplanets to be        2024; Fisher et al. 2024), while for HAT-P-12b no such pref-
+characterized in detail with most of the applicable near-infrared       erence was found for any of the instrument combinations. This
+JWST modes, including NIRISS SOSS (Feinstein et al. 2023)               could be indicative of differences in the shape of the T –P profile
+and NIRSpec G395H (Alderson et al. 2023), was WASP-39b.                 between the two planets in the pressure range probed by trans-
+Compared to HAT-P-12b, it is hotter (T eq : +(211 ± 11) K), larger      mission spectroscopy. Schleich et al. (2024) used simulated but
+(Rp : (139 ± 6) %), and less dense (ρp : (69 ± 11) %) (Mancini          observation-based NIRSpec PRISM model spectra of WASP-
+et al. 2018). Information content studies conducted on WASP-            39b to show that oversimplified T –P profiles can bias retrieved
+39b considered either only single-instrument retrievals (Lueber         abundances. While it is not possible to compare retrieved to ac-
+et al. 2024; Schleich et al. 2024), or combined retrievals with         tual abundances for real observations, differences are generally
+HST WFC3 (Constantinou et al. 2023) or HST STIS (Fisher                 < 0.3 dex|σ, with most retrievals yielding slightly higher abun-
+et al. 2024). None of these studies included the MIRI LRS data          dances under the N-point profile (see Fig C.2). Exceptions occur
+obtained as part of another program (Powell et al. 2024).               mostly in single-instrument retrievals, especially NIRISS and to
+     Significant molecular detections for single-instrument re-         a lesser extent NIRSpec alone. The largest outlier is the NIRISS
+trievals of matching modes are generally consistent between the         H2 O abundance, which is bimodal under the isothermal profile
+two planets, one notable difference being a detection of potas-         due to degeneracies between planetary radius and cloud param-
+sium with NIRISS SOSS in the case of WASP-39b (Lueber et al.            eters, and overconfidently constrained to the higher abundance
+2024; Fisher et al. 2024). The detection of H2 S for WASP-39b           mode under the N-point profile.
+was found to be sensitive to small differences between data re-
+ductions, but as for HAT-P-12b it was found that combined re-
+trievals with data at other wavelengths can lead to a reduction-        7. Conclusions
+independent detection (Constantinou et al. 2023). In contrast, re-      This study presents a JWST NIRISS SOSS transmission spec-
+trievals using only NIRSpec G395H reveal at most weak and               trum of the warm sub-Saturn HAT-P-12b. Combined with ad-
+model-dependent evidence (Lueber et al. 2024). This suggests            ditional JWST observations obtained with NIRSpec G395M
+more generally that the molecule’s ν1 +ν3 combination band near         (Crouzet et al. 2025) and MIRI LRS (Bouwman et al., in prep.),
+3.9 µm provides sensitivity to its presence, but that a robust de-      the full wavelength range accessible with JWST (excluding
+tection requires complementary wavelength coverage.                     MIRI MRS) is covered. This combined dataset, supplemented
+     When comparing retrieved abundances, differences between           by archival HST data where relevant, was used for a detailed in-
+data reductions in single-instrument retrievals of WASP-39b led         formation content study via atmospheric retrievals. Key findings
+to variations of up to 1 dex (Constantinou et al. 2023). No             from the data reduction and retrieval analysis are:
+equivalent tests were conducted for HAT-P-12b (but see Crouzet
+et al. 2025, for NIRSpec), although single-instrument retrievals        1. Molecular constraints
+yielded abundance differences of ∼ 1 dex or more for select                The retrievals resulted in significant detections of four
+molecules. For both planets, combining multiple instruments                molecules: H2 O, CO2 , CO, and H2 S. All were previously re-
+mitigated these discrepancies, highlighting the risk for overcon-          ported in Crouzet et al. (2025), although H2 S was detected
+fident results from single-instrument retrievals. Consistent with          only tentatively with one of the two NIRSpec reductions. In
+this trend, abundance differences between retrievals of HAT-P-             combined retrievals using all JWST modes, H2 S was signif-
+12b arising from different reductions of individual instruments,           icantly detected for both reductions. Instrument-dependent
+when included in combined retrievals with the other JWST in-               detection significances can be well explained by the pres-
+struments, lead to much smaller differences (NIRISS: ≲ 0.3 dex,            ence or absence of distinct molecular features within the cov-
+≲ 0.11σ except for H2 S ≲ 0.5σ; NIRSpec: ≲ 0.5 dex, ≲ 0.6σ                 ered wavelength range. For all molecules, except H2 O, NIR-
+except for H2 S ≲ 1.1σ). The use of HST WFC3 instead of JWST               Spec was required for detection, but not necessarily suffi-
+NIRISS in single-instrument retrievals leads to less reliable con-         cient (CO, H2 S). The abundances of significantly detected
+straints for both planets (Fisher et al. 2024). While for WASP-            molecules can be highly discrepant in single instrument
+39b, the inclusion of STIS data in NIRISS retrievals led to shifts         retrievals (H2 O: NIRISS, CO2 : NIRSpec), but are mostly
+of up to ∼ 1 dex in the retrieved H2 O abundance (Fisher et al.            consistent in multi-instrument retrievals. For non-detected
+2024), adding STIS to the combined JWST retrievals of HAT-                 molecules (CH4 , SO2 , NH3 , HCN), combined retrievals can
+P-12b produced no discernible change in the derived chemical               lead to improved upper limits.
+abundances. This further highlights the improved consistency            2. NIRISS vs. WFC3
+achieved when jointly fitting multiple JWST datasets.                      Replacing NIRISS with WFC3 reduced molecular detec-
+     Although the specific parametrizations differ, the same two           tion significances, though they generally remained signif-
+modeling assumptions and scenarios were tested for the two                 icant. Abundance estimates were mostly consistent, but
+planets. As for HAT-P-12b, NIRISS SOSS led to a significant                showed discrepancies in single-instrument retrievals (H2 O)
+                                                                                                              Article number, page 11 of 21
+                                                            A&A proofs: manuscript no. main
+
+   and occasionally in two-instrument combinations (CO2 with                    C.O. acknowledge funding support by CNES. J.P.P. acknowledges financial sup-
+   WFC3+NIRSpec). A key limitation of WFC3 is its weaker                        port from the UK Science and Technology Facilities Council, and the UK Space
+                                                                                Agency. For the purpose of open access, the author has applied a Creative Com-
+   ability to constrain the cloud opacity. While NIRISS consis-                 mons Attribution (CC BY) licence to the Author Accepted Manuscript version
+   tently indicated non-gray behavior, WFC3 yielded reliable                    arising from this submission. O.A. is a Senior Research Associate of the Fonds
+   evidence only in the WFC3+MIRI combination.                                  de la Recherche Scientifique – FNRS. O.A. thanks the European Space Agency
+3. Elemental abundance ratios                                                   (ESA) and the Belgian Federal Science Policy Office (BELSPO) for their support
+                                                                                in the framework of the PRODEX Programme. D.B. has been funded by grant
+   Elemental abundance ratios were derived for each instrument                  No. PID2023-150468NB-I00 by the Spain Ministry of Science, Innovation/State
+   combination. The sensitivity of three out of four detected                   Agency of Research MCIN/AEI/ 10.13039/501100011033. Support from SNSA
+   molecules (CO2 , CO & H2 S) to the NIRSpec data strongly                     is acknowledged. N.W. acknowledges support from NSF awards #2238468 and
+   influences the results. Metallicities are discrepant in single-              #1909776, and from NASA award #80NSSC22K0142. T.P.R. acknowledges sup-
+   instrument retrievals, but converge to median values around                  port from the ERC 743029 EASY.
+                                                                                Facilities: This work is based on observations made with the NASA/ESA/CSA
+   11–15× solar in other combinations. Constraining the C/O                     James Webb Space Telescope. The data were obtained from the Mikulski
+   ratio requires the NIRSpec data. A general, though weak,                     Archive for Space Telescopes at the Space Telescope Science Institute, which
+   preference for sub-stellar values disappears when replacing                  is operated by the Association of Universities for Research in Astronomy, Inc.,
+   the NIRSpec CASCADe reduction with TEATRO, highlight-                        under NASA contract NAS 5-03127 for JWST. These observations are associ-
+                                                                                ated with program #1281. This research is based on observations made with the
+   ing the need for caution when interpreting abundance ratios.                 NASA/ESA Hubble Space Telescope obtained from the Space Telescope Sci-
+4. Behavior in the optical                                                      ence Institute, which is operated by the Association of Universities for Research
+   Combining the JWST data with STIS observations yields a                      in Astronomy, Inc., under NASA contract NAS 5–26555. These observations are
+   moderate scattering slope with a steepness below that ex-                    associated with programs 12473 & 14260.
+                                                                                Databases: This research has made use of the NASA Exoplanet Archive, which
+   pected for Rayleigh scattering regardless of the chosen STIS                 is operated by the California Institute of Technology, under contract with the Na-
+   data reduction.                                                              tional Aeronautics and Space Administration under the Exoplanet Exploration
+5. Comparison to Information Content of WASP-39b                                Program. We acknowledge the use of the ExoAtmospheres database during the
+                                                                                preparation of this work.
+   The obtained results were compared to previous informa-                      Software: General analysis made use of NumPy (Harris et al. 2020), Matplotlib
+   tion content studies of the benchmark hot Jupiter WASP-                      (Hunter 2007), corner (Foreman-Mackey 2016), and Astropy (Collaboration
+   39b. Many results were found to be consistent such as the                    et al. 2022). Data reduction employed ExoTEDRF (Radica 2024), jwst (Bushouse
+   necessity of NIRISS data to obtain a preference for the non-                 et al. 2023), juliet (Espinoza et al. 2019), ExoTiC-LD (Grant & Wakeford
+   gray cloud parametrization, and the insufficiency of NIR-                    2024), batman (Kreidberg 2015), spotrod (Béky et al. 2014), and dynesty
+                                                                                (Speagle 2020). Atmospheric retrievals were performed with ARCiS (Min et al.
+   Spec alone for a significant H2 S detection. There are, how-                 2020) coupled to MultiNest (Feroz et al. 2009).
+   ever, notable differences such as the lack of a preference for               Data availability: The configuration files, scripts, and notebooks used for
+   a non-isothermal T –P profile for any of the HAT-P-12b re-                   the standard and tweaked NIRISS data reductions, together with all result-
+   trievals, and the minimal impact of the assumed T –P struc-                  ing transmission spectra, are publicly available via Zenodo (DOI: 10.5281/zen-
+                                                                                odo.19356398). The transmission spectrum from the standard reduction is ad-
+   ture on molecular abundances. These likely reflect genuine                   ditionally available through CDS. The ARCiS input files and posterior samples
+   differences in the atmospheric temperature structures of the                 corresponding to the retrievals performed in this work are archived in the same
+   two planets.                                                                 Zenodo record. The sources of the additional reduced JWST and HST datasets
+                                                                                used in the retrievals are listed in Table 2. All raw JWST and HST observations
+                                                                                analyzed in this work are publicly available from the Mikulski Archive for Space
+     Several aspects remain unexplored in both the data reduc-                  Telescopes (MAST).
+tion and retrieval modeling. These include accounting for po-
+tential limb asymmetries in the transit lightcurves, which could
+provide constraints on atmospheric variations along the termina-
+tor, as well as fitting for unocculted stellar heterogeneities during           References
+the retrievals. Furthermore, all molecular abundances reported in               Abel, M., Frommhold, L., Li, X., & Hunt, K. L. C. 2011, Journal of Physical
+this study were derived without imposing any constraints on the                    Chemistry A, 115, 6805
+underlying chemical and physical processes. A complementary                     Abel, M., Frommhold, L., Li, X., & Hunt, K. L. C. 2012, Journal of Chemical
+analysis assuming equilibrium chemistry and additional, vari-                      Physics, 136, 044319
+ous disequilibrium effects would help assess the robustness of                  Akeson, R. L., Chen, X., Ciardi, D., et al. 2013, Publications of the Astronomical
+                                                                                   Society of the Pacific, 125, 989
+the obtained results. Extending such studies to additional ex-                  Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023, Nature, 614, 664
+oplanets beyond WASP-39b and HAT-P-12b, particularly from                       Alderson, L., Wakeford, H. R., MacDonald, R. J., et al. 2022, Monthly Notices
+different regions of the exoplanet parameter space, is essential                   of the Royal Astronomical Society, 512, 4185
+for building a more general understanding of the information                    Alexoudi, X., Mallonn, M., Keles, E., et al. 2020, Astronomy and Astrophysics,
+content of JWST transmission spectroscopy and obtaining ro-                        640, A134
+                                                                                Alexoudi, X., Mallonn, M., von Essen, C., et al. 2018, Astronomy and Astro-
+bust constraints on their atmospheric properties. The analysis of                  physics, 620, A142
+the JWST data of HAT-P-12b will be continued in Bouwman                         Allard, N. F., Spiegelman, F., & Kielkopf, J. F. 2016, Astronomy and Astro-
+et al. (in prep.), which will present the MIRI LRS data reduction,                 physics, 589, A21
+discuss the spectral features observed (or absent) in that wave-                Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P. 2019, Astronomy and
+length range in comparison to similar targets such as WASP-                        Astrophysics, 628, A120
+                                                                                Asplund, M., Amarsi, A. M., & Grevesse, N. 2021, Astronomy and Astrophysics,
+107b (Dyrek et al. 2024), and explore different cloud treatments.                  653, A141
+Acknowledgements. We thank M. Radica and M. Fournier-Tondreau for valu-         Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., & Naumenko, O. V. 2016,
+able discussions and advice regarding the NIRISS SOSS data reduction. We also      Monthly Notices of the Royal Astronomical Society, 460, 4063
+thank B. Béky for technical assistance with the spotrod code. L.H. and L.D.     Baines, T., Espinoza, N., Filippazzo, J., Volk, K., & Carter, A. 2024, in
+acknowledge funding from the European Union H2020-MSCA-ITN-2019 under              Space Telescopes and Instrumentation 2024: Optical, Infrared, and Millime-
+Grant no. 860470 (CHAMELEON). L.H., T.K., and L.D. acknowledge funding             ter Wave, Vol. 13092, 1309212
+from the KU Leuven Interdisciplinary Grant (IDN/19/028). L.H. acknowledges      Barber, R. J., Strange, J. K., Hill, C., et al. 2014, Monthly Notices of the Royal
+funding from the FWO research grant G0B3823N. L.H. and L.D. acknowledge            Astronomical Society, 437, 1828
+funding from the KU Leuven Methusalem Grant SOUL (METH/24/012). L.D.            Barstow, J. K., Changeat, Q., Chubb, K. L., et al. 2022, Experimental Astronomy,
+acknowledges funding from the FWO research grant G086217N. P.-O.L. and             53, 447
+
+Article number, page 12 of 21
+                                L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+Béky, B., Kipping, D. M., & Holman, M. J. 2014, Monthly Notices of the Royal         Gressier, A., Valenti, J., & Jwst Tst Dreams. 2024, in AASTCS10, Extreme Solar
+   Astronomical Society, 442, 3686                                                      Systems V, Vol. 56, 201.04
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023, Nature, 623, 709               Harris, C. R., Millman, K. J., van der Walt, S. J., et al. 2020, Nature, 585, 357
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019a, Nature Astronomy, 3,      Hartman, J. D., Bakos, G. Á., Torres, G., et al. 2009, The Astrophysical Journal,
+   813                                                                                  706, 785
+Benneke, B. & Seager, S. 2013, The Astrophysical Journal, 778, 153                   Holmberg, M. & Madhusudhan, N. 2023, Monthly Notices of the Royal Astro-
+Benneke, B., Wong, I., Piaulet, C., et al. 2019b, The Astrophysical Journal, 887,       nomical Society, 524 [arXiv:2306.04676]
+   L14                                                                               Hunter, J. D. 2007, Computing in Science and Engineering, 9, 90
+Bézard, B., Charnay, B., & Blain, D. 2022, Nature Astronomy, 6, 537                  Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013, Astronomy and As-
+Biazzo, K., D’Orazi, V., Desidera, S., et al. 2022, Astronomy and Astrophysics,         trophysics, 553, A6
+   664, A161                                                                         Iyer, A. R., Swain, M. R., Zellem, R. T., et al. 2016, The Astrophysical Journal,
+Bonomo, A. S., Desidera, S., Benatti, S., et al. 2017, Astronomy and Astro-             823, 109
+   physics, 602, A107                                                                Jiang, C., Chen, G., Pallé, E., et al. 2021, Astronomy and Astrophysics, 656,
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2023, JWST Calibration               A114
+   Pipeline, Zenodo                                                                  Karman, T., Gordon, I. E., van der Avoird, A., et al. 2019, Icarus, 328, 160
+Carone, L., Mollière, P., Zhou, Y., et al. 2021, Astronomy and Astrophysics, 646,    Kempton, E. M.-R., Bean, J. L., Louie, D. R., et al. 2018, Publications of the
+   A168                                                                                 Astronomical Society of the Pacific, 130, 114401
+Carter, A. L., May, E. M., Espinoza, N., et al. 2024, Nature Astronomy, 8, 1008      Khorshid, N., Min, M., Polman, J., & Waters, L. B. F. M. 2024, Astronomy and
+Changeat, Q., Edwards, B., Al-Refaie, A. F., et al. 2020, The Astronomical Jour-        Astrophysics, 685, A64
+   nal, 160, 260                                                                     Kipping, D. & Benneke, B. 2025
+Chubb, K. L., Rocchetto, M., Yurchenko, S. N., et al. 2021, Astronomy and As-        Kipping, D. M. 2013, Monthly Notices of the Royal Astronomical Society, 435,
+   trophysics, 646, A21                                                                 2152
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019, Monthly Notices of the          Kokori, A., Tsiaras, A., Edwards, B., et al. 2022, The Astrophysical Journal Sup-
+   Royal Astronomical Society, 490, 4638                                                plement Series, 258, 40
+Collaboration, A., Price-Whelan, A. M., Lim, P. L., et al. 2022, The Astrophysi-     Kreidberg, L. 2015, Publications of the Astronomical Society of the Pacific, 127,
+   cal Journal, 935, 167                                                                1161
+Constantinou, S., Madhusudhan, N., & Gandhi, S. 2023, The Astrophysical Jour-        Kreidberg, L., Line, M. R., Bean, J. L., et al. 2015, The Astrophysical Journal,
+   nal, 943, L10                                                                        814, 66
+Coulombe, L.-P., Roy, P.-A., & Benneke, B. 2024, The Astronomical Journal,           Lagage, P.-O. & Bouwman, J. 2017, JWST Proposal. Cycle 1, 1281
+   168, 227                                                                          Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, The Astrophysical Journal
+Crossfield, I. J. M., Barman, T., Hansen, B. M. S., & Howard, A. W. 2013, As-           Supplement Series, 216, 15
+   tronomy and Astrophysics, 559, A33                                                Lueber, A., Novais, A., Fisher, C., & Heng, K. 2024, Astronomy and Astro-
+Crouzet, N., Edwards, B., Konings, T., et al. 2025                                      physics, 687 [arXiv:2405.02656]
+Crovisier, J. 2002, Jaques Crovisier Molecular Data Base                             Ma, S., Saba, A., Faris Al-Refaie, A., et al. 2025
+Danielski, C., Deroo, P., Waldmann, I. P., et al. 2014, The Astrophysical Journal,   Madhusudhan, N. 2019, Annual Review of Astronomy and Astrophysics, 57,
+   785, 35                                                                              617
+Darveau-Bernier, A., Albert, L., Talens, G. J., et al. 2022, Publications of the     Madhusudhan, N., Sarkar, S., Constantinou, S., et al. 2023, The Astrophysical
+   Astronomical Society of the Pacific, 134, 094502                                     Journal, 956, L13
+Deming, D., Fu, G., Bouwman, J., et al. 2024, Publications of the Astronomical       Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015, Astronomy and As-
+   Society of the Pacific, 136, 084402                                                  trophysics, 573, A90
+Deming, D. & Knutson, H. A. 2020, Nature Astronomy, 4, 453                           Mallonn, M., Nascimbeni, V., Weingrill, J., et al. 2015, Astronomy and Astro-
+Deming, D., Louie, D., & Sheets, H. 2019, Publications of the Astronomical              physics, 583, A138
+   Society of the Pacific, 131, 013001                                               Mancini, L., Esposito, M., Covino, E., et al. 2018, Astronomy and Astrophysics,
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 1                              613, A41
+Edwards, B., Changeat, Q., Tsiaras, A., et al. 2023a, The Astronomical Journal,      Mayo, A. W., Fortenbach, C. D., Louie, D. R., et al. 2025, The Astronomical
+   166, 158                                                                             Journal, 170, 50
+Edwards, B., Changeat, Q., Tsiaras, A., et al. 2023b, The Astrophysical Journal      Min, M., Ormel, C. W., Chubb, K., Helling, C., & Kawashima, Y. 2020, Astron-
+   Supplement Series, 269, 31                                                           omy and Astrophysics, 642, A28
+Espinoza, N. & Jordán, A. 2015, Monthly Notices of the Royal Astronomical            Mollière, P., Molyarova, T., Bitsch, B., et al. 2022, The Astrophysical Journal,
+   Society, 450, 1879                                                                   934, 74
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019, Monthly Notices of the Royal        Mordasini, C., van Boekel, R., Mollière, P., Henning, Th., & Benneke, B. 2016,
+   Astronomical Society, 490, 2262                                                      The Astrophysical Journal, 832, 41
+Espinoza, N. & Perrin, M. D. 2025                                                    Mugnai, L. V., Swain, M. R., Estrela, R., & Roudier, G. M. 2024, Monthly No-
+Estrela, R., Swain, M. R., & Roudier, G. M. 2022, The Astrophysical Journal,            tices of the Royal Astronomical Society, 531, 35
+   941, L5                                                                           Nikolov, N., Sing, D. K., Gibson, N. P., et al. 2016, The Astrophysical Journal,
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023, Nature, 614, 670               832, 191
+Feroz, F. & Hobson, M. P. 2008, Monthly Notices of the Royal Astronomical            Nikolov, N. K., Kovacs, A., & Martlin, C. 2022, Research Notes of the American
+   Society, 384, 449                                                                    Astronomical Society, 6, 272
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, Monthly Notices of the Royal           Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, The Astrophysical Journal,
+   Astronomical Society, 398, 1601                                                      743, L16
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N. 2019, The Open Journal       Panek, E., Beaulieu, J.-P., Drossart, P., et al. 2023, Astronomy and Astrophysics,
+   of Astrophysics, 2, 10                                                               677, A51
+Fisher, C., Taylor, J., Parmentier, V., et al. 2024, Monthly Notices of the Royal    Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D. 2018, Monthly No-
+   Astronomical Society, 535 [arXiv:2409.17042]                                         tices of the Royal Astronomical Society, 480, 5314
+Fletcher, L. N., Gustafsson, M., & Orton, G. S. 2018, The Astrophysical Journal      Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al. 2018, Monthly Notices of
+   Supplement Series, 235, 24                                                           the Royal Astronomical Society, 480, 2597
+Foreman-Mackey, D. 2016, The Journal of Open Source Software, 1, 24                  Pontoppidan, K. M., Barrientes, J., Blome, C., et al. 2022, The Astrophysical
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M., et al. 2024, Monthly No-           Journal, 936, L14
+   tices of the Royal Astronomical Society, 528 [arXiv:2310.14950]                   Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024, Nature, 626, 979
+Fournier-Tondreau, M., Pan, Y., Morel, K., et al. 2025, Monthly Notices of the       Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, The Astrophysical Journal,
+   Royal Astronomical Society, 539 [arXiv:2412.17072]                                   853, 122
+Gapp, C., Evans-Soma, T. M., Barstow, J. K., et al. 2025, The Astronomical           Radica, M. 2024, The Journal of Open Source Software, 9, 6898
+   Journal, 169, 341                                                                 Radica, M., Welbanks, L., Espinoza, N., et al. 2023, Monthly Notices of the
+Gardner, J. P., Mather, J. C., Abbott, R., et al. 2023, Publications of the Astro-      Royal Astronomical Society, 524, 835
+   nomical Society of the Pacific, 135, 068001                                       Roy-Perez, J., Pérez-Hoyos, S., Barrado-Izagirre, N., & Chen-Chen, H. 2025,
+Grant, D., Lewis, N. K., Wakeford, H. R., et al. 2023, The Astrophysical Journal,       Astronomy and Astrophysics, 694 [arXiv:2501.17728]
+   956, L32                                                                          Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023, Nature, 614, 659
+Grant, D. & Wakeford, H. 2024, The Journal of Open Source Software, 9, 6816          Schlawin, E., Leisenring, J., Misselt, K., et al. 2020, The Astronomical Journal,
+Greenfield, P. & Miller, T. 2016, Astronomy and Computing, 16, 41                       160, 231
+
+                                                                                                                                    Article number, page 13 of 21
+                                                                A&A proofs: manuscript no. main
+
+                                                                                      17
+Schleich, S., Boro Saikia, S., Changeat, Q., et al. 2024, Astronomy and Astro-           Department of Astronomy, Oskar Klein Centre, Stockholm Univer-
+   physics, 690 [arXiv:2409.09127]                                                       sity, 106 91 Stockholm, Sweden
+Sellke, T., , M. J, B., & and Berger, J. O. 2001, The American Statistician, 55,      18
+                                                                                         Department of Astrophysics, American Museum of Natural History,
+   62                                                                                    New York, NY 10024, USA
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature, 529, 59                19
+                                                                                         School of Cosmic Physics, Dublin Institute for Advanced Studies,
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024, Nature, 630, 831
+Spake, J. J., Sing, D. K., Wakeford, H. R., et al. 2021, Monthly Notices of the
+                                                                                         31 Fitzwilliam Place, Dublin, D02 XF86, Ireland
+   Royal Astronomical Society, 500, 4042
+Speagle, J. S. 2020, Monthly Notices of the Royal Astronomical Society, 493,
+   3132
+Stevenson, K. B., Bean, J. L., Seifahrt, A., et al. 2014, The Astronomical Journal,
+   147, 161
+Team, J. T. E. C. E. R. S., Ahrer, E.-M., Alderson, L., et al. 2023, Nature, 614,
+   649
+Tennyson, J. & Yurchenko, S. N. 2012, Monthly Notices of the Royal Astronom-
+   ical Society, 425, 21
+Thao, P. C., Mann, A. W., Feinstein, A. D., et al. 2024, The Astronomical Journal,
+   168, 297
+Thorngren, D. & Fortney, J. J. 2019, The Astrophysical Journal, 874, L31
+Thorngren, D. P., Fortney, J. J., Murray-Clay, R. A., & Lopez, E. D. 2016, The
+   Astrophysical Journal, 831, 64
+Trotta, R. 2008, Contemporary Physics, 49, 71
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature, 617, 483
+Tsiaras, A., Waldmann, I. P., Tinetti, G., Tennyson, J., & Yurchenko, S. N. 2019,
+   Nature Astronomy, 3, 1086
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, The Astronomical Journal,
+   155, 156
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al. 2016, Monthly Notices
+   of the Royal Astronomical Society, 459, 3890
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, Nature, 630, 836
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019, The Astrophysical
+   Journal, 887, L20
+Welbanks, L., Nixon, M. C., McGill, P., et al. 2025
+Wong, I., Benneke, B., Gao, P., et al. 2020, The Astronomical Journal, 159, 234
+Yan, F., Espinoza, N., Molaverdikhani, K., et al. 2020, Astronomy and Astro-
+   physics, 642, A98
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., & Tennyson, J. 2020, Monthly
+   Notices of the Royal Astronomical Society, 496, 5282
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J. 2024, Monthly Notices
+   of the Royal Astronomical Society, 528, 3719
+
+
+ 1
+   Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, 3001
+   Leuven, Belgium
+ 2
+   School of GeoSciences, University of Edinburgh, Edinburgh, EH9
+   3FF, UK
+ 3
+   Centre for Exoplanet Science, University of Edinburgh, Edinburgh,
+   EH9 3FD, UK
+ 4
+   SRON Space Research Organisation Netherlands, Niels Bohrweg 4,
+   2333 CA Leiden, The Netherlands
+ 5
+   Max-Planck-Institut für Astronomie (MPIA), Königstuhl 17, 69117
+   Heidelberg, Germany
+ 6
+   Leiden Observatory, Leiden University, P.O. Box 9513, 2300 RA
+   Leiden, The Netherlands
+ 7
+   Kapteyn Astronomical Institute, University of Groningen, P.O. Box
+   800, 9700 AV Groningen, The Netherlands
+ 8
+   Department of Astrophysics/IMAPP, Radboud University, P.O. Box
+   9010, 6500 GL Nijmegen, The Netherlands
+ 9
+   Université Paris-Saclay, Université Paris Cité, CEA, CNRS, AIM,
+   F-91191 Gif-sur-Yvette, France
+10
+   School of Physics & Astronomy, Space Park Leicester, University
+   of Leicester, 92 Corporation Road, Leicester, LE4 5SP, UK
+11
+   Department of Astrophysics, University of Vienna, Türkenschanzstr.
+   17, 1180 Vienna, Austria
+12
+   ETH Zürich, Institute for Particle Physics and Astrophysics,
+   Wolfgang-Pauli-Str. 27, 8093 Zürich, Switzerland
+13
+   STAR Institute, Université de Liège, Allée du Six Août 19c, 4000
+   Liège, Belgium
+14
+   Centro de Astrobiología (CAB), CSIC-INTA, ESAC Campus,
+   Camino Bajo del Castillo s/n, 28692 Villanueva de la Cañada,
+   Madrid, Spain
+15
+   Université Paris-Saclay, CEA, IRFU, 91191, Gif-sur-Yvette, France
+16
+   UK Astronomy Technology Centre, Royal Observatory, Blackford
+   Hill, Edinburgh EH9 3HJ, UK
+
+Article number, page 14 of 21
+                                             L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+Appendix A: Standard reduction
+
+Table A.1. Parameters used for the standard reduction and retrievals, with priors and posteriors from the white lightcurve fit.
+
+                    Name                              Symbol              Unit          Order              Prior              Posterior           Note
+                                                                                          Star
+                    Mass                                  M⋆               M⊙                              0.691
+                    Radius                                R⋆               R⊙                              0.679                                 [1], (a)
+                                                           ⋆
+                    Effective temperature                T eff              K                              4665
+                    Surface gravity                     log g⋆         log(g cm−3 )                     4.614 (4.5)                            [1], (a), (b)
+                    Metallicity                        [Fe/H]                                              -0.20                                 [1], (a)
+                    Distance                              d                pc                            142.751
+                                                                                           Orbit
+                    Period                                P               d                            3.21305751                               [2], [A]
+                    Transit mid-time                     t0              BMJD                       60115 + U(0.3, 0.6)   60115.447938(12)    [B], (c), (d)
+                    Semi-major axis                       a               au                             0.03767                                   [1]
+                    Scaled semi-major axis              a/R⋆                                           N(11.9, 0.3)          11.69(3)
+                                                                                                                                              [1], [B], (e)
+                    Impact parameter                      b                                            N(0.19, 0.05)         0.258(11)
+                    Eccentricity                          e                                                 0
+                                                                                                                                               [1], [A], (f)
+                    Argument of periastron               ω                  ◦
+                                                                                                            90
+                                                                                          Planet
+                    Mass                                    Mp            MJup                         0.201                                       [1]
+                                                                                          1                                 0.13794(17)
+                    Radius ratio                       Rp /R⋆                                       U(0.01, 0.9)                                 [A], (d)
+                                                                                          2                                 0.13825(23)
+                                                                                      Limb darkening
+                                                                                          1                                  0.115(11)
+                                                            q1                                       q1 ∈ [0, 1]
+                                                                                          2                                  0.282(17)
+                    Quadratic LDCs                                                                                                            [C], (d), (g)
+                                                                                          1                                   0.57(5)
+                                                            q2                                       q2 ∈ [0, 1]
+                                                                                          2                                   0.59(3)
+                                                                                        Systematic
+                    Dilution factor                         D                            1, 2            1
+                    Relative out-of-transit flux            M                            1, 2        N(0.0, 0.1)             |M| < 10−5            [A]
+                                                                                          1                                    95(5)
+                    Jitter term                             σω            ppm                       L(10−1 , 104 )
+                                                                                          2                                   146(10)
+Notes. Uncertainties are given in parentheses for brevity and correspond to the 1σ errors in the last digits. Priors: U = Uniform, N = Normal, L =
+Log-Uniform; References: [1] Mancini et al. (2018), [2] Kokori et al. (2022); Spectral lightcurves: [A] Same prior used, [B] Fixed to median value
+from white lightcurves, [C] Fixed to values from theoretical models; Minor Remarks: (a) Used for wavelength calibration & calculation of spectral
+lightcurve LDCs, (b) Value of 4.5 used for spectral LDCs due to grid limitations, (c) BMJD = BJD − 2400000.5, (d) Wide uninformative prior, (e)
+Prior calculated from literature values, (f) Assumption of circular orbit (based on Bonomo et al. 2017), (g) Use of Kipping (2013) parametrization.
+
+
+
+
+                    1.96         Order 2              Order 1                                                                                 Instrument
+                                                                                                                                             JWST NIRISS
+                    1.94                                                                                                                     HST WFC3 (+0.025 %)
+Transit depth [%]
+
+
+
+
+                    1.92
+                    1.90
+                    1.88
+                    1.86
+                    1.84
+                    1.82
+                           0.6         0.7     0.8    0.9        1.0            1.2           1.5                  2.0        2.5
+                                                                           Wavelength [ m]
+
+Fig. A.1. Comparison between the JWST NIRISS transmission spectrum from the standard reduction and the HST WFC3 spectrum from the
+CASCADe reduction (Crouzet et al. 2025). A small offset of 0.025 % was added to the HST WFC3 spectrum to allow for a better comparison of
+the spectral shapes.
+
+
+
+
+                                                                                                                                    Article number, page 15 of 21
+                                                                              A&A proofs: manuscript no. main
+
+
+                                     Lightcurves                       Residuals                    Stage 1 & 2                        Stage 3                          Stage 4
+                                                                                                Corrections & calibrations          Spectral extraction               Lightcurve fitting
+                      119
+                                                                      2.815 - 2.829                  1/f correction             0th order contaminants              Treatment of LDCs
+
+                                                                                                 Stage 1+2        μ1/2    ρ        Ignore        μ1/2      ρ       free+fixed      μ1/2     ρ
+                      117
+                                                                                               Stage 1            -3     +0.1    Interpolation    +2      -0.1     fixed+fixed     -125 1.0
+                                                                      2.305 - 2.323
+                                                                                                         Stage 2 -108 +0.5         Extraction method                free+free     +211 -0.3
+                      115
+                                                                                                                                Box extraction μ1/2        ρ
+                                                                      1.887 - 1.902             Background estimation                                                Baseline model
+
+                                                                                               Scaled model μ1/2          ρ        ATOCA         +10 -0.3             Flat         μ1/2     ρ
+                      113                                                                       Differentlially
+                                                                      1.544 - 1.557             scaled model
+                                                                                                                  -4     0.0                                         Slope          +4     -0.2
+                                                                                                Continuously
+                                                                                                                   0     -0.4                                       Parabola       -25     0.0
+                                                                                                scaled model
+                      111
+                                                                      1.264 - 1.275            Sigma clipping     -2     -0.7                                    PCA component -8          -0.1
+Normalized flux [%]
+
+
+
+
+                                                                                                1/f estimation method                                                 Stellar activity
+                      109                                                                        scale-
+                                                                      1.035 - 1.044                       μ
+                                                                                               achromatic 1/2
+                                                                                                                          ρ                                        No spots        μ1/2     ρ
+
+                                                                                                  window          -1     +0.1                                      Single spot     +21 +0.1
+                      107
+                                                                      0.851 - 0.854              chromatic        +4     -0.2                                      Two spots       -165 0.0
+
+
+                            Order 1                                                                solve          -3     -0.2
+
+
+                      104
+                                                                      0.844 - 0.850
+                      102                                                                     Fig. B.1. Schematic overview of the impact of the tested tweaked data
+                                                                      0.708 - 0.713           reductions on the resulting transmission spectrum. Two metrics, com-
+                                                                                              puted from the transit-depth differences relative to the standard reduc-
+                      100                                                                     tion (∆δ), are reported: the weighted median µ1/2 and the Spearman
+                                                                      0.600 - 0.603           rank correlation coefficient ρ, both listed and color-coded following the
+                                                                                              accompanying color bar. Tweaks are grouped by pipeline stage and or-
+                       98
+                            Order 2                                                           dered by execution, with the chosen method given on the left; the stan-
+                                                                                              dard reduction choice is highlighted in bold, and select tweaked trans-
+                                 2          0         2           2           0        2      mission spectra with large differences in trend are color-coded to match
+                                           Time from mid-transit t t0 [h]                     Fig. B.4).
+
+Fig. A.2. Representative spectral lightcurves of the NIRISS SOSS data
+with best-fit models (left) and residuals (right), spanning both spectral                     The default region was used (x2 ∈ [715, 749], y2 ∈ [235, 249];
+orders. Wavelength ranges (µm) are annotated, and integer-percent off-                        see Fig.B.2). The other method applies a continuous scaling to
+sets were applied to separate the bins.                                                       each detector column. The custom scaling factors were derived
+                                                                                              by averaging the flux in a broader region of low target flux lo-
+                                                                                              cated above the third spectral order, followed by fitting a second-
+Appendix B: Reduction tweaks                                                                  order polynomial to the column-averaged values. Specifically,
+                                                                                              all pixels located 40 pixels above the spectral trace were used,
+Figure B.1 provides a schematic overview of all the applied                                   restricting the fit to columns with x < 1000 px. Columns with
+tweaks which will be described in the following section. It also                              x < 230 px were explicitly excluded due to contamination from
+lists quantities derived from the differences in the resulting trans-                         the fourth spectral order (Baines et al. 2024). In addition, a re-
+mission spectra, that were calculated to quantify the impact on                               gion with a width of 30 pixels around the step feature was also
+the spectrum. They will be discussed in detail in the second sub-                             excluded from the fit. The third method derived a background
+section.                                                                                      estimate based solely on the median stack of the HAT-P-12b
+                                                                                              NIRISS observations. This was done by applying iterative sigma
+Appendix B.1: Description of tweaks                                                           clipping (σ = 4) to identify the pixels least affected by target
+                                                                                              flux, which were subsequently again column-averaged. Regions
+The only tweaks that were applied in the first two stages of the                              identified by the procedure as non-background have been high-
+lightcurve extraction were related to the combined sky back-                                  lighted in Figure B.2. This method mirrors the approach used
+ground and 1/ f noise removal. First, the effect of applying the                              in the CASCADe reductions of the NIRSpec and MIRI data
+1/ f noise correction to only the first or the second stage was                               (Crouzet et al. 2025; Bouwman et al., in prep.). Third, the re-
+tested. Second, three alternative methods for estimating the sky                              maining three 1/ f noise estimation methods implemented in Ex-
+background were explored. The first two of these used alterna-                                oTEDRF were tested. The first, scale-achromatic-window,
+tive methods for determining scaling factors for the model back-                              modifies the standard reduction method by restricting the pixels
+ground from the median stack of the out-of-transit images. One                                considered for the 1/ f noise estimation to those within a spe-
+method, which is directly implemented in ExoTEDRF, applies a                                  cific radial range around the spectral traces. The second method
+differential scaling by introducing a second region to account                                scale-chromatic modifies the previous approach by using the
+for areas of the detector affected by dispersed zodiacal light.                               first pass estimate of the spectral instead of the white lightcurves.
+Article number, page 16 of 21
+                          L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+The second, scale-chromatic, follows the same approach                 Appendix B.2: Impact on transmission spectrum
+but uses the first pass spectral lightcurve instead of the white
+lightcurve. The third, solve, determines the scaling of the me-        Given the number of tested tweaks and to allow for a clear and
+dian stack without prior assumptions by simultaneously solving         efficient comparison, the differences in the transmission spec-
+for both the scaling factor and the 1/ f noise amplitude. Further      trum caused by any particular tweak were summarized using
+details are provided in the pipeline documentation7 .                  two statistical metrics. First, the differences between the transit
+                                                                       depths at all wavelengths ∆δ were calculated. From these dif-
+     As noted earlier, no F277W exposure was obtained, pre-            ferences, a weighted median µ1/2 using the inverse of the com-
+venting a direct measurement of contaminants isolated from the         bined uncertainties as weights was calculated to quantify any
+target flux. To still assess the impact of potential background        general offset. Additionally, Spearman’s rank correlation coeffi-
+sources, the data were visually inspected for signatures of con-       cient ρ was computed to assess differences in the overall trend.
+tamination. No dispersed light from non-target sources was iden-       The resulting values are listed in the diagram in Figure B.1.
+tified. Several undispersed “0th order” background sources are
+present, and two potential such contaminants were found to over-            Only a few tweaks lead to offsets µ1/2 > 100 ppm (approx.
+lap with the cores of the target’s first and second spectral orders    mean uncertainty of standard reduction), or yield a Spearman
+(see Fig. B.2). A custom interpolation method was employed to          coefficient |ρ| ≳ 0.2, indicating a strong wavelength-dependent
+reconstruct the affected regions, using Gaussian-weighted aver-        trend. Four exemplary reductions with particularly large corre-
+ages of neighboring pixels on either side of each contaminant          lation coefficients (highlighted in Fig. B.1) are shown in Fig-
+over a range of ∆x = 20, px along the dispersion axis and within       ure B.4. Given that the retrievals freely fit for an offset between
+ry ±20, px around the trace centroid along the spatial axis. The in-   the different instruments, a pure shift in the spectral baseline is
+terpolated values were linearly blended across the contaminated        not expected to influence the retrieval results. Therefore, the dif-
+columns. An additional tweak applied in the first part of the re-      ferences were centered by subtracting the previously calculated
+duction involved the use of the alternative ATOCA extraction           weighted median values. There is a general trend of increased
+algorithm, which models cross-contamination between spectral           discrepancies (≳ 200 ppm) at both of the noisier ends of the
+orders (Darveau-Bernier et al. 2022).                                  spectrum, with the shortest wavelengths of the second order be-
+                                                                       ing affected more strongly. Except for two tweaked reductions
+     For the lightcurve fitting, a number of tweaks affecting the      that exhibit generally higher localized scatter, the centered dif-
+lightcurve shape, but not directly originating from the planet,        ferences remain within the 1σ uncertainty limits of the standard
+were tested. First, the impact of the adopted treatment of the         reduction. Applying the 1/ f noise correction only in the second
+LDCs was assessed by either fixing them to model values already        stage results not only in a large overall offset (∼ 100 ppm), but
+at the white lightcurve level (fixed+fixed) or allowing them to        also in localized differences across the entire wavelength range,
+vary freely within the Kipping (2013) parametrization also at the      with particularly pronounced deviations at its extremes (up to
+spectral lightcurve level (free+free). The differences between fit-    ∼ 400 ppm). In contrast, no such large discrepancies were ob-
+ted and model-based LDC values are shown in Fig. B.3 for both          served when the 1/ f noise correction was only applied in the
+the white and spectral lightcurves. In both cases, clear and sys-      first stage. This highlights the importance of performing the 1/ f
+tematic offsets are present. For the white lightcurves, the fitted     noise correction already at the group level, rather than post-
+values favor higher u1 and lower u2 compared to the model val-         poning this correction to the integration level where the noise
+ues for both spectral orders: order 1 (∆u1 = +0.14 = +9.36σ,           from multiple groups has been combined. For the background
+∆u2 = −0.29 = −9.51σ) and order 2 (∆u1 = +0.11 = +6.21σ,               estimation, the sigma clipping method most strongly affects the
+∆u2 = −0.26 = −8.13σ). A similar behavior is observed for              overall shape of the transmission spectrum; notable differences
+the spectral lightcurves (∆u1 = 0.12+0.05            +1.8
+                                         −0.06 = +1.9−1.1 σ, ∆u2 =     of ρ = −0.4 also arise when using the custom scaling of the
+       +0.09        +1.5
+−0.27−0.08 = −2.9−2.0 σ), where the relative trends between fit-       model background. Both result in a steeper slope at the short-
+ted and model values closely resemble those seen in the white          wavelength end. This region is particularly sensitive due to two
+lightcurves, differing primarily by an overall offset. Second,         complementary factors: Firstly, the second spectral order reaches
+alternative non-flat baseline models at varying levels of com-         its short-wavelength limit in the strongly illuminated right part of
+plexity were tested, namely a simple slope, a parabola and the         the detector (cf. Fig. B.2). Secondly, the flux of the second order
+use of the dominant ExoTEDRF-determined PCA component                  is decreasing towards shorter wavelengths leading to an increas-
+as a regressor. The parameters of the baseline models were al-         ing dominance of the flux from the first order despite increasing
+lowed to vary freely and independently in their respective spec-       trace separation (maximum in flux ratio and ATOCA estimate
+tral lightcurve fits. Third, the impact of stellar contamination       of cross-contamination). Neither tweak introduces a significant
+from spot crossing events was assessed by coupling the spotrod         global offset. The alternative treatments of the LDCs by keep-
+(Béky et al. 2014) code with the juliet framework, following           ing them free or fixed for the white and spectral lightcurves both
+an approach similar to the one presented in Fournier-Tondreau          have significant impacts on offset (|µ1/2 | ≥ 125 ppm) and trend
+et al. (2024, 2025) including the construction of a single com-        (|ρ| ≥ 0.3). This is consistent with the well-established find-
+bined white lightcurve from both spectral orders. Scenarios with       ing that strong degeneracies between LDCs and orbital param-
+one and two spot crossing events were tested. For the spectral         eters, such as the impact parameter b, can introduce significant
+lightcurves, all parameters, except for the spot contrast f , were     biases (Espinoza & Jordán 2015; Alexoudi et al. 2020). These
+fixed to the values obtained from the white lightcurve fit.            can also simply arise from the chosen parametrization itself and
+     The configuration files, scripts, and notebooks used to per-      can cause significant wavelength-dependent biases across JWST
+form the tweaked reductions, as well as the resulting transmis-        modes, including NIRISS SOSS (Coulombe et al. 2024).
+sion spectra, are publicly available (see Acknowledgements).                The choice of the baseline model does not introduce sig-
+                                                                       nificant trends or offsets. Fitting for a linear slope (∆ ln Z =
+                                                                       −2.05 ± 0.18), a quadratic parabola (∆ ln Z = −4.36 ± 0.18),
+7
+  https://exotedrf.readthedocs.io/en/latest/content/                   or the dominant PCA component determined by the ExoTEDRF
+usage.html#a-note-on-1-f-correction-methods                            pipeline (∆ ln Z = −11.97 ± 0.17) all result in lower Bayesian ev-
+                                                                                                              Article number, page 17 of 21
+                                                                          A&A proofs: manuscript no. main
+
+
+                     250
+                                Order 4
+                     200
+
+                                                      Order 3
+        Row y [px]
+
+                     150                                                                                                  Order 2
+                     100        Background estimation
+                                    Single & differential scaling
+                                    Step position
+                      50            Continuous scaling                                                                            Order 1            Contaminant
+                                    Sigma clipping                                                                                                       Oth order
+                       0
+                           0                250                500           750              1000               1250           1500          1750            2000
+                                                                                         Column x [px]                                      Increasing wavelength
+
+Fig. B.2. Overview of the data recorded by the NIRISS detector, based on a stack of out-of-transit integration images. The spectral orders are
+labeled, with a different color scale applied to enhance the visibility of the faint 4th order (gray rectangle). Regions used for scaling the model
+background and the location of the background step are highlighted (red and green). Areas identified via sigma clipping as containing signal (rather
+than background) have been masked (white). The locations of two potential 0th-order contaminants overlapping with the spectral traces are also
+indicated. For better visibility, these regions are shown with a separate color scale and an enlarged box (2 × ∆x) compared to the area that was
+interpolated over.
+
+
+                      White lightcurves                                                                 Spectral lightcurves
+       1.0
+                                                            Order 2                Order 1
+       0.8
+
+       0.6
+  u1
+
+
+
+
+       0.4
+
+       0.2
+
+       0.0
+       0.4
+
+       0.2
+
+       0.0
+u2
+
+
+
+
+       0.2
+
+                                        Fixed LDCs
+       0.4                              Free LDCs                                                                                                                    1 limits
+             0                 10         20          0.6           0.7    0.8     0.9       1.0           1.2            1.5                  2.0              2.5
+                                Density                                                                  Wavelength [ m]
+
+Fig. B.3. Comparison of the quadratic limb darkening coefficients (LDCs) u1 and u2 obtained when fitting them as free parameters (dashed lines)
+or when fixing them to values calculated with the ExoTiC-LD package (Grant & Wakeford 2024) using the Stagger model grid (Magic et al. 2015)
+(solid lines), shown for both the white and spectral lightcurves. Color is used to distinguish between the first (red) and second (blue) spectral
+orders. For the white lightcurves, the full marginal posterior distributions of the LDCs are shown, while for the spectral lightcurves the median
+values (lines) and 1σ limits (gray shading) are displayed. In cases with free LDCs, the Kipping (2013) parametrization (q1 , q2 ) was used, with
+samples transformed to u1 and u2 for visualization. The free LDCs for the spectral lightcurves were obtained using the orbital parameters from the
+white lightcurve fit, in which the LDCs were also fitted freely (free+free).
+
+
+idence, indicating a clear preference for the simpler flat baseline                                tra, however, remains small in both cases (|ρ| ≤ 0.1). Retrievals
+model. In contrast, spot modeling reveals a strong preference for                                  using all JWST data but replacing the NIRISS spectrum with
+the inclusion of a single spot (∆ ln Z = +8.85 ± 0.14), while                                      that from the tweaked reductions yield negligible changes for
+modeling two spots is disfavored (∆ ln Z = −1.73 ± 0.14). While                                    most detected molecules (< 0.07 dex, ≲ 0.11σ) except for H2 S
+there is a larger offset in the two spot case (|µ1/2 | = 165 ppm) it                               (≲ 0.2 dex, ≲ 0.5σ), and only slightly larger yet still minor dif-
+remains very moderate in the single spot case (|µ1/2 | = 21 ppm).                                  ferences (≲ 0.3 dex, < 0.08σ) for non-detected molecules.
+The difference in the shape of the resulting transmission spec-
+
+Article number, page 18 of 21
+                                                L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+1/2 [ppm]
+
+
+                      400         Order 2                 Order 1
+                                                                                                                                               Standard reduction
+                                                                                                                                               1 limits
+                      200
+Centered difference
+
+
+
+
+                        0
+                                                                                                                                               Reduction tweak
+                                                                                                                                               1/f correction
+                      200                                                                                                                      stage 2
+                                                                                                                                               Background estimation
+                                                                                                                                               sigma clipping
+                      400                                                                                                                      LDCs fixed+fixed
+                                                                                                                                               LDCs free+free
+                            0.6          0.7        0.8   0.9       1.0            1.2          1.5               2.0           2.5
+                                                                                Wavelength [ m]
+
+Fig. B.4. Impact of select reduction tweaks, shown as differences between the tweaked and standard-reduction transmission spectra. The differ-
+ences were calculated by subtracting the weighted median µ1/2 from the transit depth differences ∆δ. This centering removes global offsets and
+emphasizes wavelength-dependent trends. For comparison, the 1σ uncertainty range of the standard reduction is indicated via dashed lines.
+
+
+
+Appendix C: Retrievals
+
+
+
+             H2 O                                         CO2                                    SO2                             NH3
+                       NIRISS
+                       WFC3
+                       NIRISS+NIRSpec
+                       WFC3+NIRSpec
+                       NIRISS+MIRI
+                       WFC3+MIRI
+                       NIRISS+NIRSpec+MIRI
+                       WFC3+NIRSpec+MIRI
+
+
+             CH4                                          CO                                     H2 S                            HCN
+
+
+
+
+                  14 12 10           8      6   4    2 0 14 12 10           8      6     4   2 0 14 12 10     8      6   4   2 0 14 12 10      8      6   4   2 0
+                                   log(X)                                 log(X)                            log(X)                           log(X)
+
+Fig. C.1. Same as Fig. 4, but instead of all JWST combinations only the ones that include NIRISS SOSS are shown and compared to the results
+obtained when HST WFC3 is used instead.
+
+
+
+
+                                                                                                                                       Article number, page 19 of 21
+                                                              A&A proofs: manuscript no. main
+
+Table C.1. Retrieved molecular abundances for all possible combinations of JWST instruments.
+
+       Instruments        log(XH2 O )        log(XCH4 )       log(XCO2 )          log(XCO )         log(XSO2 )           log(XH2 S )     log(XNH3 )      log(XHCN )
+       NIRISS             −0.83+0.23
+                               −0.25          < −5.26          < −3.49             < −2.40           < −3.31              < −3.16         < −4.16         < −3.54
+       NIRSpec             < −2.60            < −6.28          0.92+0.16
+                                                                   −0.15           < −2.40           < −6.68             −3.12+0.43
+                                                                                                                              −0.53       < −5.10         < −6.01
+       MIRI               −2.26+0.69
+                               −0.79          < −5.99          < −5.23             < −1.70           < −6.58              < −4.29         < −7.06         < −3.72
+       NIRISS+
+                          −1.82+0.38          < −6.33         −3.65+0.50      −2.61+0.51            < −6.73              −2.58+0.32       < −6.57         < −6.78
+       NIRSpec                 −0.44                               −0.53           −0.55                                      −0.34
+       NIRISS+
+                          −1.71+0.39          < −5.71         < −4.47              < −2.32          < −6.15               < −4.16         < −6.92         < −3.79
+       MIRI                    −0.39
+       NIRSpec+
+                          −1.83+0.27          < −5.68         −3.79+0.42      −2.74+0.48            < −7.13              −2.30+0.26       < −7.37         < −6.46
+       MIRI                    −0.30                               −0.41           −0.49                                      −0.28
+       NIRISS+
+       NIRSpec+           −1.93+0.30
+                               −0.32          < −6.27         −3.97+0.39
+                                                                   −0.38      −2.57+0.38
+                                                                                   −0.41            < −6.91              −2.64+0.27
+                                                                                                                              −0.28       < −7.58         < −6.85
+       MIRI
+Notes. Median values with asymmetric 1σ uncertainties are given for cases where a constrained marginal posterior abundance was obtained;
+otherwise, the upper 95th-percentile limit is reported.
+
+
+                                                               Reference point                                                                    Molecule        2.5
+                      logX = log(XNP) log(Xiso)                       Median                    =      NP + iso
+                                                                                                       2    2                                    H2O          SO2
+       1.0                                                            Upper 95%                                                                  CH4          H2S 2.0
+                                                                                                                                                 CO2          NH3
+                                                                                                                                                 CO           HCN
+                                                                                                                                                                  1.5
+       0.5
+logX
+
+
+
+
+                                                                                                                                                                         logX/
+                                                                                                                                                                    1.0
+       0.0
+                                                                                                                                                                    0.5
+       0.5
+                                                                                                                                                                    0.0
+
+             NIRISS     NIRSpec    MIRI     NIRISS   NIRISS    NIRSpec NIRISS          NIRISS       NIRSpec       MIRI       NIRISS    NIRISS    NIRSpec NIRISS
+                                           NIRSpec    MIRI       MIRI  NIRSpec                                              NIRSpec     MIRI       MIRI  NIRSpec
+                                                                         MIRI                                                                              MIRI
+
+Fig. C.2. Differences in the retrieved chemical abundances between the standard N-point profile (XNP ) and a simpler isothermal profile (Xiso ).
+In the left panel, the differences are shown as absolute differences in the logarithmic VMRs ∆ log X, whereas in the right panel, the differences
+have been scaled by the combined uncertainty σ̄ calculated by adding the individual 1σ interval widths of the VMRs in quadrature. For the cases
+of significant detections the median abundance was used for the comparison, while for non-detections the upper 95th percentile served as the
+reference point.
+
+
+Appendix C.1: Impact of offset treatment
+
+
+       0.6                                                    Reference point                                                                           Molecule
+                                  logX = log(XNS) log(XLS)            Median                                                    =      NS + LS
+                                                                                                                                       2    2                H2O
+                                                                                                                                                                   0.8
+                                                                      Upper 95%                                                                              CH4
+       0.4                                                                                                                                                   CO2
+                                                                                                                                                             CO    0.6
+                                                                                                                                                             SO2
+                                                                                                                                                             H2S
+       0.2
+logX
+
+
+
+
+                                                                                                                                                                         logX/
+
+
+
+
+                                                                                                                                                             NH3   0.4
+                                                                                                                                                             HCN
+       0.0                                                                                                                                                         0.2
+
+                                                                                                                                                                   0.0
+       0.2
+                                                                                                                                                                    0.2
+              NIRISS     NIRISS   NIRSpec NIRISS   WFC3        WFC3       WFC3         NIRISS       NIRISS    NIRSpec NIRISS   WFC3              WFC3     WFC3
+             NIRSpec      MIRI      MIRI  NIRSpec NIRSpec      MIRI      NIRSpec      NIRSpec        MIRI       MIRI  NIRSpec NIRSpec            MIRI    NIRSpec
+                                            MIRI                           MIRI                                         MIRI                               MIRI
+
+Fig. C.3. Same as Fig. C.2, showing the abundance differences between retrievals with instrumental offsets included as free parameters in the
+nested sampling (XNS ) and those optimized separately via least-squares (XLS ). All instrument combinations considered in this work, except those
+including HST STIS data, are shown.
+
+
+Article number, page 20 of 21
+                         L. Heinke et al.: Information Content of JWST Transmission Spectroscopy of HAT-P-12b
+
+While all multi-instrument retrievals conducted in this study in-
+clude instrumental offsets between datasets, two different treat-
+ments were adopted. For all retrievals except those involving
+HST STIS data, the offsets ∆δ0,Z were included as free pa-
+rameters in the nested sampling. For retrievals involving STIS
+data, the offsets were instead determined via a separate least-
+squares optimization outside the nested sampling, following the
+approach also used for other ARCiS retrievals in earlier work
+in this series (Crouzet et al. 2025). Including the offsets di-
+rectly in the nested sampling is, in principle, the more consis-
+tent approach, as it accounts for potential degeneracies with at-
+mospheric parameters such as molecular abundances and cloud
+opacity parameters. Additionally, optimizing the offsets out-
+side the nested sampling can bias the Bayesian evidences, and
+thus the inferred detection significances, since it introduces pa-
+rameters that are not explored within the sampling. However,
+this treatment comes with a significant computational overhead.
+While the increase in the number of model evaluations is typ-
+ically modest (up to a factor of ∼2) for two-instrument combi-
+nations, it can reach a factor of ∼4 for three-instrument com-
+binations (e.g. NIRISS+NIRSpec+MIRI: from ∼4.2 × 106 to
+∼1.8 × 107 model evaluations). This substantial computational
+overhead is the reason why the alternative least-squares offset
+treatment was adopted for the retrievals including the HST STIS
+data. These retrievals involve the largest number of indepen-
+dent datasets (four in total) and are therefore expected to in-
+cur the largest increase in total runtime due to the chosen off-
+set treatment. Combined with the increased per-model evalua-
+tion time due to the larger number of datapoints, this renders
+these retrievals computationally unfeasible within the scope of
+this work.
+    To compensate for this limitation, retrievals using the least-
+squares optimization were also performed for all other instru-
+ment combinations, enabling an assessment of the impact of the
+offset treatment on the retrieved parameters and Bayesian evi-
+dences. Differences in the retrieved parameters and detection sig-
+nificances remain generally minor, with the only notable excep-
+tions being the NIRISS+MIRI combination, and to a much lesser
+extent WFC3+MIRI. These are the only instrument combina-
+tions with a significant wavelength gap (>1.9 µm), compared to
+the otherwise near-continuous coverage (<0.03 µm), with the ex-
+ception of the gap between WFC3 and NIRSpec at ∼1.2 µm. The
+least-squares treatment yields spurious tentative evidence for CO
+in the NIRISS+MIRI combination (2.6σ), and a weak prefer-
+ence of similar significance for the N-point over the isothermal
+T –P profile. As shown in Fig. C.3, this is also the only combina-
+tion for which differences in the marginal chemical abundances
+between the two methods exceed 0.3 dex, with WFC3+MIRI
+showing the next-largest deviations, exceeding those of all re-
+maining combinations by more than 0.1 dex. Scaled by the un-
+certainties of the marginal abundances, however, the differences
+remain small, below 0.2σ in all cases, with the sole notable out-
+lier being H2 O for the NIRISS+MIRI combination at ∼ 0.9σ.
+While this demonstrates that the choice of offset treatment can
+introduce systematic differences, supporting the inclusion of in-
+strumental offsets in the nested sampling, the results also show
+that these differences remain minor in the absence of large wave-
+length gaps. Given the lack of such gaps in the retrievals in-
+volving the STIS data and the negligible impact of the low-
+resolution optical HST STIS data on molecular abundances, both
+in practice and as expected from molecular opacities, this justi-
+fies the adopted trade-off between computational cost and statis-
+tical rigor.
+
+
+                                                                                                          Article number, page 21 of 21
+

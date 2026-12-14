@@ -1,0 +1,20 @@
+[git] vulcan-forward e7f4fad62df7016da698f426384408dc7a06cf07, modified tracked files: ['src/vulcan_forward/_chem_model.py', 'src/vulcan_forward/_rt_opacity.py', 'src/vulcan_forward/_version.py', 'src/vulcan_forward/constants.py', 'src/vulcan_forward/exojax_rt.py', 'src/vulcan_forward/exomolop.py', 'src/vulcan_forward/interp_map.py', 'src/vulcan_forward/vulcan_chem.py', 'tests/test_cloud_deck.py', 'tests/test_contract.py', 'tests/test_converged_y_batch.py', 'tests/test_converged_y_jvp.py', 'tests/test_converged_y_queue.py', 'tests/test_e2e_rt_reference.py', 'tests/test_exomolop.py', 'tests/test_rt_geometry.py', 'tests/test_rt_miniature.py']
+[git] vulcan-retrieval acd44a6ca3f614b400b0c92965bef288dac2a711, modified tracked files: none
+[env] [('JAX_PLATFORMS', 'cpu'), ('XLA_FLAGS', '--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1'), ('XLA_PYTHON_CLIENT_PREALLOCATE', 'false')]
+[jax] 0.6.2 devices [CpuDevice(id=0)]
+[chem] built 5.9s; nz 100, ni 93; p 1.000e-09-10.0 bar
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+[grid] deepest admissible art_pbtm_bar = 10.0 bar (chemistry bottom 10.0)
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/rt_bottom/measure.py", line 213, in <module>
+    main()
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/rt_bottom/measure.py", line 131, in main
+    bins = load_bins()
+           ^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/rt_bottom/measure.py", line 66, in load_bins
+    a = np.concatenate(rows)
+        ^^^^^^^^^^^^^^^^^^^^
+ValueError: all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 7 and the array at index 1 has size 10

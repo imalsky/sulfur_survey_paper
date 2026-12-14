@@ -1,0 +1,1201 @@
+                                               Mon. Not. R. Astron. Soc. 000, 1–12 (2014)       Printed 30 March 2015        (MN LATEX style file v2.2)
+
+
+
+
+                                               WASP-80b has a dayside within the T-dwarf range?
+
+                                               Amaury H. M. J. Triaud1,2,3 †, Michaël Gillon4 , David Ehrenreich5 , Enrique Herrero6 ,
+                                               Monika Lendl4,5 , David R. Anderson7 , Andrew Collier Cameron8 , Laetitia Delrez4 ,
+arXiv:1503.08152v1 [astro-ph.EP] 27 Mar 2015
+
+
+
+
+                                               Brice-Olivier Demory9 , Coel Hellier7 , Kevin Heng10 , Emmanuel Jehin4 , Pierre F. L. Maxted7 ,
+                                               Didier
+                                               1
+                                                      Queloz9 , Ignasi Ribas6 , Barry Smalley7 , Alexis M. S. Smith12 , Stéphane Udry5
+                                                Centre for Planetary Sciences, University of Toronto at Scarborough, 1265 Military Trail, Toronto, ON, M1C 1A4, Canada
+                                               2 Department of Astronomy & Astrophysics, University of Toronto, Toronto, Ontario M5S 3H4, Canada
+                                               3 Kavli Institute for Astrophysics & Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+                                               4 Institut d’Astrophysique et de Géophysique, Université de Liège, Allée du 6 Août 17, Sart Tilman, 4000 Liège 1, Belgium
+                                               5 Observatoire Astronomique de l’Université de Genève, Chemin des Maillettes 51, CH-1290 Sauverny, Switzerland
+                                               6 Institut de Ciències de l’Espai (CSIC-IEEC), Campus UAB, Facultat de Ciències, Torre C5 parell, 2a pl, 08193 Bellaterra, Spain
+                                               7 Astrophysics Group, Keele University, Staffordshire, ST5 5BG, UK
+                                               8 SUPA, School of Physics & Astronomy, University of St. Andrews, North Haugh, KY16 9SS, St. Andrews, Fife, Scotland, UK
+                                               9 Cavendish Laboratory, J J Thomson Avenue, Cambridge CB3 0HE, UK
+                                               10 University of Bern, Center for Space and Habitability, Sidlerstrasse 5, CH-3012, Bern, Switzerland
+                                               11 Department of Physics, University of Warwick, Coventry CV4 7AL, UK
+                                               12 N. Copernicus Astronomical Centre, Polish Academy of Sciences, Bartycka 18, 00-716 Warsaw, Poland
+
+
+
+
+                                               Accepted ?. Received ?; in original form ?
+
+
+
+                                                                                  ABSTRACT
+                                                                                  WASP-80b is a missing link in the study of exo-atmospheres. It falls between the warm
+                                                                                  Neptunes and the hot Jupiters and is amenable for characterisation, thanks to its host
+                                                                                  star’s properties. We observed the planet through transit and during occultation with
+                                                                                  Warm Spitzer. Combining our mid-infrared transits with optical time series, we find
+                                                                                  that the planet presents a transmission spectrum indistinguishable from a horizontal
+                                                                                  line. In emission, WASP-80b is the intrinsically faintest planet whose dayside flux
+                                                                                  has been detected in both the 3.6 and 4.5 µm Spitzer channels. The depths of the
+                                                                                  occultations reveal that WASP-80b is as bright and as red as a T4 dwarf, but that
+                                                                                  its temperature is cooler. If planets go through the equivalent of an L-T transition,
+                                                                                  our results would imply this happens at cooler temperatures than for brown dwarfs.
+                                                                                  Placing WASP-80b’s dayside into a colour-magnitude diagram, it falls exactly at the
+                                                                                  junction between a blackbody model and the T-dwarf sequence; we cannot discern
+                                                                                  which of those two interpretations is the more likely. WASP-80b’s flux density is
+                                                                                  as low as GJ 436b at 3.6 µm; the planet’s dayside is also fainter, but bluer than
+                                                                                  HD 189733Ab’s nightside (in the [3.6] and [4.5] Spitzer bands). Flux measurements on
+                                                                                  other planets with similar equilibrium temperatures are required to establish whether
+                                                                                  irradiated gas giants, like brown dwarfs, transition between two spectral classes. An
+                                                                                  eventual detection of methane absorption in transmission would also help lift that
+                                                                                  degeneracy.
+                                                                                       We obtained a second series of high-resolution spectra during transit, using
+                                                                                  HARPS. We reanalyse the Rossiter-McLaughlin effect. The data now favour an aligned
+                                                                                  orbital solution and a stellar rotation nearly three times slower than stellar line broad-
+                                                                                  ening implies. A contribution to stellar line broadening, maybe macroturbulence, is
+                                                                                  likely to have been underestimated for cool stars, whose rotations have therefore been
+                                                                                  systematically overestimated.
+                                                                                  Key words: planetary systems – planets and satellites: atmospheres – planets and
+                                                                                  satellites: individual: WASP-80b – binaries: eclipsing – brown dwarfs – Hertzsprung–
+                                                                                  Russell and colour–magnitude diagrams
+2     Amaury H. M. J. Triaud et al.
+                                                                 1   INTRODUCTION
+
+                                                                 Orbital migration, disc-driven or dynamical in origin, has
+                                                                 created hot Jupiters (Mayor & Queloz 1995; Lin, Boden-
+                                                                 heimer & Richardson 1996; Rasio & Ford 1996). Having a
+                                                                 high probability to transit, they opened up the opportu-
+                                                                 nity to study the atmospheric content of extrasolar gas gi-
+                                                                 ants without having to spatially resolve them (e.g. Seager &
+                                                                 Deming 2010). In addition, there is hope that the chemical
+                                                                 abundances of these planets carries information about where
+                                                                 they formed (Öberg, Murray-Clay & Bergin 2011). This can
+                                                                 be combined with those systems’ architectures (multiplicity,
+                                                                 eccentricity, orbital inclination) and give a greater appreci-
+                                                                 ation of the processes generating the diversity and width of
+                                                                 parameter space that exoplanets occupy.
+                                                                      Their proximity to their host star influences what we
+                                                                 can know about these gas giants. For instance, water in the
+                                                                 upper atmosphere of the planet will be in the gas phase as a
+                                                                 result of the intense irradiation from the host star; its abun-
+                                                                 dance can be measured. This enables us to infer the oxygen
+                                                                 content, a quantity which is hard to obtain in the case of a
+                                                                 cold planet like Jupiter (Madhusudhan et al. 2014). Then,
+                                                                 the carbon to oxygen abundance ratio can be quantified and
+                                                                 linked to the chemistry of the protoplanetary disc and ul-
+                                                                 timately, to the formation process of the planet (Bolton &
+                                                                 the Juno Science Team 2010).
+                                                                      Proximity also fosters the appearance of a host of exotic
+                                                                 phenomena which remain to be fully investigated. For in-
+                                                                 stance, irradiation causes hot Jupiters to be inflated, whose
+                                                                 exact cause (or causes) continues to be an active area of
+                                                                 research (e.g. Demory & Seager 2011 and references there-
+                                                                 in). The temperatures of the majority of hot Jupiters whose
+                                                                 atmospheres have been studied, are in the range 1,500 to
+                                                                 2,000 K. Their densities are lower than colder planets which
+                                                                 makes them practical targets for transmission spectroscopy,
+                                                                 at transit. Their bloated size and elevated temperature are
+                                                                 also advantages when carrying emission spectroscopy, at oc-
+                                                                 cultation.
+                                                                      Hot Jupiters have sizes and dayside temperatures that
+                                                                 makes them resemble late M-dwarfs and L-type brown
+                                                                 dwarfs. They share a common colour-magnitude space (Tri-
+                                                                 aud 2014). These non-irradiated, self-luminous objects are
+                                                                 covered by dust clouds, produced by the condensation of var-
+                                                                 ious species such as silicates, aluminium and iron bearing
+                                                                 molecules as well as titanium and vanadium oxides (Kirk-
+                                                                 patrick 2005), which become patchy with decreasing tem-
+                                                                 peratures (Ackerman & Marley 2001; Burgasser et al. 2002;
+                                                                 Artigau et al. 2009; Radigan et al. 2012; Gillon et al. 2013;
+                                                                 Buenzli et al. 2014; Crossfield et al. 2014). In the near-
+                                                                 infrared bands Y , J, H, and K, the L-T transition is charac-
+                                                                 terised by a blueward shift where the hotter, deeper parts of
+                                                                 the atmosphere start becoming visible through cloud clear-
+                                                                 ings. In the mid-IR [3.6] and [4.5 µm] bands, that transition
+                                                                 is defined by a redward slope, produced in part by a shift of
+                                                                 the blackbody peak towards cooler temperatures but also,
+                                                                 by an increase in CH4 absorption (and its associated reduc-
+                                                                 tion in CO and CO2 ) (Kirkpatrick 2005).
+                                                                      The presence of clouds and hazes is suspected to hamper
+servatory, Chile: HARPS on the ESO 3.6m (Prog ID 089.C-0151
+& 091.C-0184), the Swiss Euler Telescope, and TRAPPIST. The      the detection of molecules in the transmission spectra of hot
+data is publicly available at the CDS Strasbourg and on demand   Jupiters (e.g. Sing et al. 2011; Jordán et al. 2013; Mandell
+to the main author.                                              et al. 2013; Pont et al. 2013). If the analogy between self
+† E-mail: triaud@mit.edu                                         luminous ultra-cool dwarfs and irradiated gas giants holds,
+                                                                                 The atmosphere of WASP-80b                     3
+then planets with daysides similar to mid to late T-dwarfs             The TRAPPIST observations made use of a Sloan z’
+ought to be mostly cloud free, presenting to our line of sight   filter, with each frame exposed for 13s. The transit observed
+a clear terminator with strong methane absorption. In the        with Euler was acquired through a Gunn-r’ filter, and an
+two Spitzer bands we used, a T-dwarf like planet would have      exposure time of 50s. Observations were set up similarly
+an illuminated face redder than the typical hot Jupiter when     on both telescopes. Notably, we kept the positions of each
+using the two Warm Spitzer channels (Triaud et al. 2014).        star on the CCD chip within a box of a few pixels. This is
+     WASP-80b is a special planet. This gas giant, discov-       achieved using a ‘software guiding’ system which regularly
+ered by the WASP collaboration (Pollacco et al. 2006; Collier    derives an astrometric solution on the science images, and
+Cameron et al. 2007; Hellier et al. 2012), orbits a bright (V    sends pointing corrections to the mount when needed. This
+= 11.9, K = 8.4, W1 = 8.28, W2 = 8.31) late K dwarf/early        improves the photometric precision by reducing the instru-
+M-dwarf. Despite a 3 day orbit, typical of hot Jupiters, it      mental noise due to flat-fielding errors. Table A1 presents a
+has an equilibrium temperature close to only 800 K (Triaud       log of the observations.
+et al. 2013). This is one of the coolest gas giants whose at-          After a standard pre-reduction (bias, dark, flat-field cor-
+mosphere can be studied in transmission and emission using       rection), stellar fluxes were extracted from our images using
+current instrumentation. As such, it is an obvious target to     the IRAF/DAOPHOT1 aperture photometry software (Stetson
+observe to verify how temperature affects planetary spectra      1987). For each transit, several sets of reduction parameters
+and to continue the exploration in colour-magnitude space.       were tested. We kept the set yielding the most precise pho-
+This is one of only a few systems expected to resemble a T-      tometry on the stars having a brightness similar to WASP-
+dwarf (Triaud et al. 2014). In addition, of the other planets    80. After a careful selection of reference stars, differential
+with similar or colder temperatures that have been stud-         photometry was then obtained. The resulting light curves
+ied, all are Neptune-like planets, orbiting M-dwarfs. WASP-      are shown in the appendix (Fig. A3).
+80b fills an empty space between those small, warm Nep-
+tunes, and the more massive and large, hot Jupiters. The
+warm Neptunes mostly have featureless transmission spec-         2.1.2   Spitzer transit and occultation photometry at 3.6
+tra (Kreidberg et al. 2014; Knutson et al. 2014; Ehrenre-                and 4.5 µm
+ich et al. 2014) , with the notable exception of HAT-P-11b
+                                                                 We requested time to observe WASP-80 with Spitzer (PID
+(Fraine et al. 2014). WASP-80b has a larger scale-height,
+                                                                 90159; Triaud) and captured six eclipses of the system with
+more amenable for transmission spectroscopy.
+                                                                 IRAC (Fazio et al. 2004). We obtained data covering one
+     To improve the characterisation of this fascinating
+                                                                 transit and two occultations at 3.6 µm and one transit and
+planet, we observed some of its transits and occultations at
+                                                                 two occultations at 4.5 µm. The scheduling of these observa-
+3.6 and 4.5 µm with Spitzer, and gathered new ground-based
+                                                                 tions was based on the orbital solution presented by Triaud
+transit photometry and spectroscopy. We combine these new
+                                                                 et al. (2013). We used the subarray mode (32 × 32 pixels,
+observations with published high-quality data, and perform
+                                                                 1.2 arcsec/pixel) with exposure times of 0.4s (3.6 µm) and
+a global analysis of the resulting extensive data set. We
+                                                                 2s (4.5 µm). The resulting sets of 64 individual subarray im-
+present here the results of this work. Our paper is simply
+                                                                 ages were calibrated by the Spitzer pipeline version S19.1.0
+organised: we first present our data collection and analysis,
+                                                                 and are available on the Spitzer Heritage Archive Database2 .
+and then discuss our results and conclude.
+                                                                      The data were reduced in the same way for all six time
+                                                                 series. We first converted fluxes from the Spitzer units of
+                                                                 specific intensity (MJy sr−1 ) to photon counts. We then per-
+2     DATA COLLECTION AND ANALYSIS                               formed aperture photometry on each subarray image with
+                                                                 IRAF/DAOPHOT. We tested different aperture radii and back-
+We used the photometric and spectroscopic data presented
+                                                                 ground annuli, and found the best results with an aperture
+in Triaud et al. (2013) as well as the lightcurves collected
+                                                                 radius of 2.5 pixels and a background annulus extending
+and analysed by Mancini et al. (2014) (see Table A1 and
+                                                                 from 11 to 15.5 pixels from the centre of the point-spread
+Fig. A3). To these, we add ground and space-based photom-
+                                                                 function (PSF). We measured the centre and width of the
+etry, described in the first subsection, and new spectroscopic
+                                                                 PSF (FWHM) by fitting a 2D-Gaussian profile on each im-
+information reported in the second subsection.
+                                                                 age. We then inspected at the x-y distribution of the mea-
+                                                                 surements, and discarded the few measurements having a
+                                                                 visually discrepant position relative to the bulk of the data.
+2.1     Broad band photometry at transit and at
+                                                                 For each block of 64 subarray images, we then discarded the
+        occultation
+                                                                 discrepant values for the measurements of flux, background,
+2.1.1    New Sloan-z’ and Gunn-r’ transit photometry with        x and y positions, and PSF widths in the x- and y-direction,
+         TRAPPIST and Euler                                      using a 10-σ median clipping for the six parameters. We av-
+                                                                 eraged the remaining values, taking the errors on the average
+We captured three additional transits during the 2013 sea-       flux measurements as photometric errors. At this stage, we
+son, using TRAPPIST (Jehin et al. 2011). One of these – on
+the night starting on 2013-06-15 – was acquired in tandem
+with the Euler telescope. They are also simultaneous with        1 IRAF is distributed by the National Optical Astronomy Obser-
+the DFOSC and GROND lightcurves presented by Mancini             vatory, which is operated by the Association of Universities for
+et al. (2014), and with the Rossiter-McLaughlin effect de-       Research in Astronomy, Inc., under cooperative agreement with
+scribed in the following subsection. That night, five tele-      the National Science Foundation.
+scopes observed WASP-80b simultaneously from La Silla.           2 http://sha.ipac.caltech.edu/applications/Spitzer/SHA
+4           Amaury H. M. J. Triaud et al.
+                           (a) bin = 2.5 min                                                          (b) bin = 5 min
+ .                                                                      . .                                                                     .
+                                                              0.47 µm
+           1.00                                                                                                                        3.6 µm
+                                                              0.62 µm
+
+
+                                                              0.77 µm            1.000
+           0.98
+                                                               0.8 µm
+
+
+                                                               0.9 µm
+           0.96                                                                  0.999                                                 4.5 µm
+    Flux
+
+
+
+
+                                                                          Flux
+                                                               3.6 µm
+
+
+                                                               4.5 µm
+           0.94
+
+                                                                                 0.998
+
+
+           0.92
+
+
+
+                                                                                 0.997
+
+                   −2      −1              0              1     2                          −2         −1             0             1    2
+                                Hours, from mid−transit                                                    Hours, from mid−orbit
+ .                                                                      . .                                                                     .
+
+
+Figure 1. Photometric timeseries covering the transit (left panel) and occultation (right panel) of WASP-80. For visual convenience,
+the data are presented binned and vertically offset. They are labeled by central wavelength of the broad-band filter used. Un-corrected
+and un-binned data are available in the appendices.
+
+
+
+used a moving median filter in flux on the resulting light                       multiplied by a baseline model, which accounts for other as-
+curves to discard outlier measurements due to cosmic hits,                       trophysical and instrumental effects resulting in photomet-
+for example. The resulting lightcurves can be inspected in                       ric variations. A quadratic limb-darkening law was assumed
+the appendix, in Figs. A1 and A2.                                                for the transits. For each light curve, a baseline model (see
+                                                                                 Table A1) was selected by way of minimising the Bayesian
+                                                                                 Information Criterion (BIC; Schwarz 1978). The radial ve-
+2.2          HARPS observations at transit                                       locities were modelled by a Keplerian orbit for the star com-
+                                                                                 bined to a systemic velocity, and to the spectroscopic transit
+On the night starting on 2013-06-15, simultaneously with
+                                                                                 model of Giménez (2006).
+much of the ground-based photometry, we obtained a series
+                                                                                      For the ground-based light curves, a second-order time
+of 26 spectra with HARPS (Prog.ID 091.C-0184; Triaud) at
+                                                                                 polynomial is systemically assumed for each baseline. It ac-
+a cadence of approximately 10 minutes. These new data are
+                                                                                 counts for a possible low-frequency stellar variability, for a
+of higher quality than the transit spectroscopy presented in
+                                                                                 difference in colour between the target and its comparison
+Triaud et al. (2013) as a result of better weather conditions
+                                                                                 stars, and for their consequent differential extinction. The
+(clear sky, 0.6 arcsecond seeing) and higher cadence. Seven
+                                                                                 modelling of other effects (dependance of fluxes on FWHM,
+additional spectra were obtained on the nights leading to
+                                                                                 on position, meridian flip) were also required for a few light
+and following the transit night. They helped further contain
+                                                                                 curves (see Table A1).
+the orbital parameters.
+                                                                                      For the Spitzer photometry, our baseline models rep-
+     The data were reduced using the standard HARPS re-
+                                                                                 resenting the well-documented ‘ramp’ and ‘phase-pixel’ ef-
+duction software, and the radial velocities were extracted
+                                                                                 fects (e.g Knutson et al. 2008; Lewis et al. 2013), are similar
+by cross-correlating each spectrum with a K5 mask, as was
+                                                                                 to those employed in the analysis of GJ 1214 (Gillon et al.
+done in Triaud et al. (2013).
+                                                                                 2014); we refer the reader to that paper for a detailed de-
+                                                                                 scription.
+                                                                                      The only informative prior probability distribution
+2.3          Global data analysis
+                                                                                 functions assumed in our analysis are for the stellar mass
+Strong constraints on the system parameters can be derived                       M? , effective temperature Teff , metallicity [Fe/H], and
+by performing a global Bayesian analysis of the photometric                      for the limb-darkening coefficients of each bandpass. We
+and radial velocity time series. We constructed the poste-                       assumed normal prior distributions N (0.58, 0.052 ) M ,
+rior probability distributions functions of the global model                     N (4145, 1002 ) K, and (−0.14, 0.16) dex, for M? , Teff , and
+parameters using an adaptive Markov Chain Monte-Carlo                            [Fe/H] respectively (Triaud et al. 2013). Normal prior dis-
+(MCMC) code described in Gillon et al. (2014) (and refer-                        tributions are also assumed for the coefficients u1 and u2
+ences therein).                                                                  of the quadratic limb darkening law. The parameters of
+     Transits and occultations were modelled with the algo-                      our Gaussians were interpolated from the tables of Claret
+rithm written by Mandel & Agol (2002). Each light curve is                       & Bloemen (2011) for each of the bandpasses we observed
+                                                                                 The atmosphere of WASP-80b                     5
+[h]                                                              in, and corresponding to a star with Teff = 4145 ± 100K,
+Table 1. Results of our MCMC fits to the photometric and spec-   log g? = 4.689 ± 0.013 dex, and [Fe/H] = −0.14 ± 0.16 dex
+troscopic data for WASP-80. Errors on the last two digits of     (Triaud et al. 2013). No priors were applied to the Rossiter-
+each parameters, are given in brackets. Asterisks mark param-    McLaughlin effect3 .
+eters which are controlled by priors.                                 A first chain of 10 000 steps was launched. It brought to
+                                                                 our attention the need to rescale our photometric errors in
+ Parameters     Units                    Values                  order to account for an extra-white noise and for some cor-
+                                                                 related noise. We also estimated the amount of stellar noise
+ the star
+                                          (+92)
+                                                                 (“jitter”) in the radial velocities and added this quadrati-
+ Teff           K                     4143(−94)    *             cally to the radial velocity errors (see Gillon et al. 2012 for
+                                          (+15)
+ [Fe/H]         dex                 −0.13(−17)     *             details). The error rescaling factors for the light curves are
+                                          (+15)                  given in Table A1. For the CORALIE radial velocities, the
+ log g?         cgs                  4.663(−16)
+ M?             M
+                                          (+51)
+                                     0.577(−54)    *
+                                                                 deduced jitter noise was 8.1 m s−1 ; the HARPS data re-
+                                          (+17)                  quired none. With errors corrected, we performed our main
+ R?             R                    0.586(−18)
+                                                                 analysis that consisted of two chains composed of 100 000
+                                          (+55)
+ ρ?             ρ                    2.875(−86)                  steps. They converged according to the statistical test of
+                                          (+14)
+ v sin i?       km s−1                1.27(−17)                  Gelman & Rubin (1992). Table 1 collects our derived pa-
+                                                                 rameters and their 1σ confidence region.
+ the planet                                                           The resulting light curves, corrected from systematic
+                                          (+83)
+ P              day             3.06785234(−79)                  effects and and co-added according to wavelength, are dis-
+                                          (+23)
+ T0             BJD        6487.425006(−25)                      played in Fig. 1. The transits (Fig. 1a) have been binned
+ D (3.6 µm)     –
+                                           (+13)
+                                   0.02937(−13)                  in 2.5 minute bins (for visual convenience only), and the
+                                           (+13)                 occultations (Fig. 1b) in 5 minute bins.
+ W              day                0.08878(−14)
+                                           (+20)
+ b              R                     0.215(−22)
+                                          (+3.1)                 2.4   A study of the Rossiter-McLaughlin effect
+ K              m s−1                109.0(−4.4)
+
+                                          (+15)
+                                                                 In the discovery paper, we were unable to distinguish the im-
+ log gp         cgs                  3.145(−16)                  pact parameter from zero, which led the fitting procedure of
+                                          (+08)
+ a/R?           –                    12.63(−13)                  the Rossiter-McLaughlin effect to produce degenerate solu-
+ Mp             MJup
+                                          (+35)
+                                     0.538(−36)                  tions for the projected spin–orbit angle β (e.g. Triaud et al.
+                                          (+30)                  2011; Albrecht et al. 2011). Here we study several possi-
+ Rp (3.6 µm)    RJup                 0.999(−31)
+                                          (+29)
+                                                                 bilities, getting further into some details of the Rossiter-
+ ρp             ρJup                 0.539(−24)                  McLaughlin effect that the global analysis did not touch.
+                                          (+19)
+ Teq            K                      825(−19)                        The Rossiter-McLaughlin effect was modelled using the
+                                                                 prescription of Giménez (2006), in the same manner as in
+                                          (+10)
+ a              AU                  0.0344(−11)                  López-Morales et al. (2014), using priors as input for all the
+ ip             deg
+                                          (+11)
+                                     89.02(−10)                  parameters except those controlling the effect. Both time
+                                          (+15)                  series were adjusted as a single dataset, since no offset was
+ β              deg                     14(−14)
+                                                                 detected between them. As in Triaud et al. (2013), we in-
+                                          (+10)
+ e              –                    0.002(−02)                  vestigated three different propositions:
+                                         (+120)
+ ω              deg                    94(−21)
+                                                                    • using no priors on the projected stellar rotation v sin i? ;
+ star to planet ratio, Rp /R?                                       • using a prior, obtained from spectral line broadening,
+ 0.47 µm         –
+                                          (+77)
+                                   0.17006(−78)                  v sin i? = 3.55 ± 0.33 km s−1 (Triaud et al. 2013);
+                                          (+63)                     • applying a prior on β = 0 ± 10◦ .
+ 0.62 µm        –                  0.17169(−62)
+                                          (+64)
+ 0.77 µm        –                  0.17220(−67)                       The first and third propositions produced similar,
+ 0.80 µm        –
+                                          (+56)
+                                   0.17173(−56)                  aligned, solutions, whereas the second converged on a in-
+                                          (+69)                  clined orbit. Thanks notably to the Spitzer photometry,
+ 0.90 µm        –                  0.17127(−69)
+                                                                 which estimated a non-zero impact parameter, β could be
+                                          (+37)
+ 3.6 µm         –                  0.17137(−39)                  resolved (54 ± 7◦ ). However, this solution yields a poorer fit
+ 4.5 µm         –
+                                          (+40)
+                                   0.17230(−39)                  (∆χ2 = 30.7, for the same number of degrees of freedom)
+                                                                 in part because it remains in 2σ tension with the adopted
+ occultation depths                                              prior, supporting incompatibility between the value mea-
+                                         (+100)
+ 3.6 µm          ppm                  455(−100)                  sured thanks to the Rossiter-McLaughlin effect and that es-
+                                          (+64)
+ 4.5 µm         ppm                    944(−65)                  timated from stellar line broadening. We thus favour the
+                                                                 results from the first proposition (β = 14 ± 14◦ , v sin i? =
+ brightness temperatures                                         1.27 ± 0.14 km s−1 ) and adopt them; they can be found in
+                                          (+68)
+ 3.6 µm         K                      901(−72)
+                                          (+58)
+ 4.5 µm         K                      888(−57)
+                                                                 3 The Rossiter-McLaughlin effect was analysed more in detail
+                                                                 separately from the global analysis. The description is provided
+                                                                 in Sec. 2.4.
+6                                 Amaury H. M. J. Triaud et al.
+.                                                                                                           .
+                             60                                                                                 us to show that the planet is on a coplanar orbit instead
+                                                                                                                of inclined, as we had previously reported. The amplitude
+                             40
+                                                                                                                of the Rossiter-McLaughlin effect implies a slower rotation
+Radial Velocities (m s−1)
+
+
+
+
+                             20                                                                                 for the star than is estimated from stellar line broadening.
+                                                                                                                The values are incompatible at the 7σ level. In Triaud et al.
+                              0
+                                                                                                                (2013), we took this difference as a sign that the planet’s
+                            −20
+                                                                                                                orbital plane was severely inclined (which the poor precision
+                                                                                                                on the impact parameter then allowed), the data are now of
+                            −40                                                                                 sufficient quality to instead favour a coplanar solution. This
+                            −60
+                                                                                                                brings this system more in line with the patterns of spin–
+                                                                                                                orbit alignement with stellar host parameters proposed by
+O−C (m s−1)
+
+
+
+
+                             60
+                             40
+                             20                                                                                 Schlaufman (2010) and Winn et al. (2010).
+                              0
+                            −20
+                            −40
+                            −60                                                                                      We attempted to understand this discrepancy by veri-
+                                        −2           −1                  0                1             2       fying how v sin i? from spectral line broadening is affected
+.
+                                                            Hours, from mid−transit
+                                                                                                            .   by activity, and what the resulting Rossiter-McLaughlin ef-
+                                                                                                                fect would look like. To do this, we used tools developed in
+Figure 2. The Rossiter-McLaughlin effect caused by WASP-80b,                                                    Herrero, Ribas & Jordi (2014).
+as observed by HARPS, its most likely model and its correspond-
+ing residuals. The radial velocities are corrected for the Doppler                                                   The star is chromospherically active (Triaud et al. 2013;
+reflex motion. Additional dark dots in the centre of some data
+                                                                                                                Mancini et al. 2014), and we could also detect, from the
+points indicate the new data.
+                                                                                                                CORALIE spectra, that the Hα equivalent width of WASP-
+                                                                                                                80 has a wider variation epoch to epoch than intra-night
+                                                                                                                measurements show, but presents no periodicity. Despite
+                            0.04
+                                                                                                                these indications of stellar activity, there is no rotational
+                            0.03                                                                                modulation in the photometry (Triaud et al. 2013). Some
+                                                                                          Immaculate
+                                                                                                                spot configurations can lead to weak photometric signal:
+                                                                                            o
+                            0.02                                                          40 pol caps           1) well centred and stable polar spots, 2) a continuously
+                                                                                                                spotted active latitude, or 3) a near homogeneously spotted
+                             0.01
+                                                                                                                surface. Those configurations were simulated, and produced
+                RV (km/s)
+
+
+
+
+                                                                                                                slight differences in the estimation of v sin i? , but the dif-
+                               0
+                                                                                                                ferences are less than 100 m s−1 . Fig. 3 shows a simulated
+                            -0.01                                                                               Rossiter-McLaughlin effect for a spotless star, and one with
+                                                                                                                large polar spots. The difference between both models is of
+                            -0.02                                                                               order 1 m s−1 – well within error bars.
+
+                            -0.03                                                                                    Furthermore, stellar spots outside of the transit chord
+                                                                                                                produce a slope in the transmission spectrum (Jordán et al.
+                            -0.04
+                                             -0.05                     0                        0.05            2013; McCullough et al. 2014). The important coverage nec-
+                                                          Time (days since mid transit)
+                                                                                                                essary to significantly alter the Rossiter-McLaughlin effect
+                                                                                                                would presumably leave a trace that is not detected in the
+Figure 3. Simulation of the Rossiter-McLaughlin effect on a star                                                multi-wavelength photometry presented in Fig. 5.
+similar to WASP-80. Two configurations are tested here. One
+where the star has no spots, and one where it possesses spots                                                        Resolving this v sin i? discrepancy is outside of the
+at the poles covering the upper and lower 40 degrees in latitude.                                               range of topics this paper aimed to study, however we note
+This increases slightly the amplitude of the effect, because the                                                that most laws attempting to replicate macroturbulence in
+fractional contribution to the stellar rotation hidden by the planet                                            stars suggest this phenomenon’s contribution to stellar line
+has gained in importance.
+                                                                                                                broadening decreases with stellar effective temperature, and
+                                                                                                                vanishes for the coolest stars (e.g. Gray 2008). Doyle et al.
+Table 1. Our estimation of v sin i? is thus an independent                                                      (2014) have instead shown that it may plateau to a set value.
+measurement.                                                                                                    Sadly, WASP-80 is too cool and falls out of their revised
+    The most likely fit and the data are displayed in Fig. 2.                                                   calibration. Our issues only highlights how tricky it is to es-
+                                                                                                                timate v sin i? from stellar line broadening. It reminds us of
+                                                                                                                the vigilance we need to keep when including these values as
+                                                                                                                priors in an analysis of the Rossiter-McLaughlin effect. Still,
+3                            DISCUSSION                                                                         the fact remains that WASP-80 has wide lines compared to
+                                                                                                                others stars with a similar B − V (Triaud et al. 2013). If its
+3.1                                 About the Rossiter-McLaughlin effect
+                                                                                                                width is equivalent to v sin i? = 1.3 km s−1 then all other
+Thanks to the quality of our photometric data at transit                                                        late K and early M-dwarfs must be rotating much slower
+and the much reduced influence of limb darkening in the                                                         than they have been thought to do until now. As such, the
+mid-infrared, it was possible to precisely measure the impact                                                   Rossiter-McLaughlin effect may become a means to study
+parameter of WASP-80b. This lifts the degeneracy between                                                        the effect of macroturbulence by providing an independent
+v sin i? and β noted in Triaud et al. (2013), and enables                                                       measurement of v sin i? .
+                                                                                                                                                               The atmosphere of WASP-80b                                 7
+              .                                                                                                     . .                                                                                               .
+
+
+                              8                                                                                                          8
+
+
+ 15                          10                                                                                                         10
+              M[3.6] (mag)
+
+
+
+
+                                                                                                                         M[4.5] (mag)
+                                                                                                                                                                                        HD 189733b (nightside)
+                             12                                                                                                         12
+                                                                                                                                                               WASP−80b
+
+ 10                          14
+                                                      WASP−80b                        HD 189733b (nightside)
+                                                                                                                                        14
+                                                                                                                                                   55 Cnc e
+
+
+
+
+                                            GJ 436b
+
+                             16                                                                                                         16
+
+
+
+  5                          18                                                                                                         18
+
+
+                                                  0                   1                       2                 3                                              0               1              2                  3
+              .                                               [3.6]−[4.5] (mag)                                     . .                                                 [3.6]−[4.5] (mag)                             .
+
+
+  0              M5               M6   M7   M8    M9     L0      L1       L2     L3      L4       L5   L6      L7   L8                  L9    T0   T1     T2       T3   T4   T5    T6   T7    T8    T9     Y0    Y1
+
+
+
+
+      Figure 4. Two colour-magnitude diagrams highlighting the position of the dayside of WASP-80b. Circles represent planets; GJ 436b
+      and the nightside of HD 189733Ab have slightly different symbols to attract attention. Diamonds show the location of ultra-cool dwarfs
+      obtained from Dupuy & Liu (2012), colour-coded as a function of spectral type. Grey symbols indicate no spectral classification. The
+−5    blackline outlines the location of blackbodies with of a size similar to WASP-80b, but with effective temperatures ranging from 4,000K
+      to 400K. The empty diamond on this line show 800 K. WASP-80b has one of the reddest dayside amongst all hot Jupiters, but remains
+      bluer than HD 189733Ab’s nightside.
+
+
+
+
+      Table 2. Predicted magnitudes and occultation depth for various                                                                   3.2    About the colour of WASP-80b
+−10   broad bands, and for two scenarios representing the two alterna-
+                                                                                                                                        Flux-drops during occultation can be combined with the
+              5                                        10
+      tives for WASP-80b: a T4 spectrum, or a blackbody. To compute
+      the magnitude for the T4 type, we used the relations produced
+                                                                                              15                                           20 magnitudes of25
+                                                                                                                                        apparent                   WASP-80, as measured30 by WISE
+      in Dupuy & Liu (2012), with their errors. The uncertainty on                                                                      (Wright et al. 2010) in its W1 & W2 channels (equivalent
+      the distance is propagated to provide a credible range of val-                                                                    to Spitzer’s channels 1 & 2; Triaud et al. 2014) to com-
+      ues. Our detections fall within those boundaries. Those errors are                                                                pute WASP-80b’s dayside apparent magnitudes: m[3.6] =
+      only useful when considering each band in isolation. Occultations                                                                 16.63 ± 0.26 and m[4.5] = 15.872 ± 0.078. This implies a very
+      depth were estimated using stellar visual magnitudes obtained                                                                     red colour for WASP-80b: [3.6]-[4.5] = 0.76±0.27, compared
+      from WISE (Cutri & et al. 2013) and 2MASS (Cutri et al. 2003).                                                                    to the average colour of hot Jupiters of 0.149±0.025 (sample
+                                                                                                                                        taken from Triaud et al. (2014), except for one significantly
+                                    absolute             visual                 occultation                                             updated value on HD 209458b; Zellem et al. 2014).
+       band                        magnitude          magnitude                depth [ppm]                                                   We reproduced the methodology applied in Triaud et al.
+                                   if a T4                                                                                              (2014) and find that the WASP-80 system has a distance
+       J2MASS                       14.3 ± 0.4         17.9 ± 0.5                340 ± 180                                              modulus m − M = 3.55 ± 0.26 (51.3 ± 6.2 pc). The absolute
+       H2MASS                       14.1 ± 0.4         17.7 ± 0.5                210 ± 120                                              magnitudes of WASP-80b’s dayside are therefore: M[3.6] =
+       K2MASS                       14.1 ± 0.4         17.7 ± 0.5                 182 ± 98                                              13.08±0.37 and M[4.5] = 12.32±0.27. This is slightly fainter
+       [3.6]                        12.9 ± 0.3         16.5 ± 0.4                520 ± 210                                              than the nightside of HD 189733Ab; it is also bluer in those
+       [4.5]                        12.3 ± 0.2         15.9 ± 0.3                930 ± 270                                              specific bands (Knutson et al. 2012; Triaud 2014).
+       [5.8]                        12.0 ± 0.3         15.6 ± 0.4               1150 ± 470                                                   The Spitzer occultations correspond to brightness tem-
+                                   if a 900K blackbody                                                                                  peratures of 901+68          +57
+                                                                                                                                                          −72 and 888−58 K for channel 1 and 2 respec-
+       J2MASS                             20.7   24.3 ± 0.25                      1.0 ± 0.2                                             tively, slightly above its equilibrium temperature of 800 K.
+       H2MASS                             17.5   21.1 ± 0.25                      9.2 ± 2.2                                             These values have been computed using the stellar models,
+       K2MASS                             15.5   19.1 ± 0.25                       50 ± 12                                              computed by Kurucz (1993), that were compatible with the
+       [3.6]                              13.0   16.6 ± 0.25                     480 ± 110                                              stellar parameters that we have used for WASP-80. The er-
+       [4.5]                              12.3   15.9 ± 0.25                     930 ± 220                                              ror budget contains the observational uncertainties on the
+       [5.8]                              11.7   15.3 ± 0.26                    1510 ± 370                                              occultations’ depths and on the stellar parameters, as in De-
+                                                                                                                                        mory et al. (2013).
+                                                                                                                                             Dupuy & Liu (2012) present relations between abso-
+                                                                                                                                        lute magnitudes in certain bandpasses, including those we
+8     Amaury H. M. J. Triaud et al.
+observed in, and spectral classification of ultra-cool dwarfs.   et al. (2014)). Predictions are presented in Table 2. Observ-
+The dayside of WASP-80b corresponds to a T4 dwarf, in            ing in the J, H and Ks bands is particularly promising to
+both the [3.6] and [4.5] channels. T4 is the latest type con-    distinguish between both propositions.
+sidered within the L-T transition. The T4 type comprises              The brown dwarf sequences and the blackbody expec-
+effective temperatures ranging between 1100 and 1300 K           tations are furthest apart, over the two Warm Spitzer chan-
+(Stephens et al. 2009). A 200 K increase can be compen-          nels, for planets with equilibrium temperatures intermediate
+sated by a 30% reduction in radius and produce a similar         between WASP-80b and 1,000K (e.g. WASP-8b; Cubillos
+luminosity. According to Baraffe et al. (2003), brown dwarfs     et al. 2013). Observations of additional systems in this range
+can be 0.75 RJup , which would make WASP-80b’s dayside           will help interpret the results for WASP-80b. Those obser-
+fit with a T4’s flux, within uncertainties. Provided that this   vations would also verify the existence of diversifying atmo-
+is indeed the case, our results may imply that for planets,      spheric properties with increasing magnitude, as revealed by
+the L-T transition happens at cooler temperatures than for       an increase in the range of colour occupied by cooler planets
+brown dwarfs4 .                                                  (Triaud et al. 2014).
+     We do not intend here to attach a spectral classification
+to WASP-80b, but only to provide a reference point. These
+relations have been built from –and are therefore only valid     3.3   About the transmission spectrum
+for– ultra-cool dwarfs: self-luminous objects, whose stronger
+gravities impact the structure and type of clouds layers.        The planet-star radius ratio (Rp /R? ) in each of our broad
+While for brown dwarfs, a change in composition leads to         bandpasses can be found at the bottom of Table 1. They
+small variations in the emerging spectrum, planetary spectra     are graphically presented in Fig. 5, and except for the
+can be severely affected. This is particularly relevant since    value at 0.47 µm, are all consistent with each other. The
+planets cover an important range in metal enrichment as          inverse-variance weighted average of these values is Rp /R? =
+seen in the Solar system. For similar composition, irradia-      0.17167 ± 0.00020, which is also plotted on Fig. 5. The data
+tion changes a planet’s spectrum dramatically too (Burrows       agree well with a horizontal line: χ2 = 8.3 ± 4.1, which for
+2014) and different chemistry can be expected between the        six degrees of freedom (seven wavelengths and one free pa-
+night and day sides of a planet, rendering the classification    rameter) makes a reduced χ2r = 1.4 ± 0.7. We see no rea-
+of a planet arduous at best (Cooper & Showman 2006). In-         son to compare our data to more complex models (even
+deed, the phase curve of HD 189733Ab presents evidence           a slope would be too much). Our analysis refines the re-
+that its atmosphere goes through a change in colour similar      sults of Mancini et al. (2014). WASP-80b joins a number
+to a spatial transition between L to T (Triaud 2014).            of hot Jupiters whose spectra are approximately flat within
+     Our values were placed into two colour-magnitude dia-       measurement errors (e.g. Pont et al. 2013; Mancini et al.
+grams (Fig. 4), presenting the same data as in Triaud et al.     2013). Flat transmission spectra have also been observed for
+(2014) (except for HD 209458b; Zellem et al. 2014 and the        warm Neptunes such as GJ 1214b (Berta et al. 2012; Kreid-
+nightside of HD 189733Ab; Triaud 2014). WASP-80b sits            berg et al. 2014), GJ 436b (Knutson et al. 2014), GJ 3470b
+just on the T-dwarf sequence, which confirms our earlier         (Ehrenreich et al. 2014), a result that has been interpreted
+statement about its resemblance to a T4 spectral type. The       as indicating the presence of clouds or as a sign of high
+redward direction of the T-dwarf sequence (in the [3.6]-[4.5]    metal content.
+colour) is characterised by the appearance of strengthening           Fukui et al. (2014) also observed WASP-80b. They find
+CH4 absorption in the 3.6 µm channel ( and a correspond-         Rp /R? = 0.17000 ± 0.00040 (averaged over the J, H and
+ing decrease in CO: see Patten et al. 2006; Zahnle & Marley      Ks bands, who are all consistent with each other) a value
+2014).                                                           similar to the measurement at 0.45 µm (Sloan g’) shown in
+     Two blackbody loci, corresponding to a given size of        Fig. 5. In the visible they measure Rp /R? = 0.1741±0.0010,
+1 RJup , for all effective temperatures between 4,000 and        which is higher than what we find5 . In their analysis, some
+400 K, are also drawn on Fig. 4, with a mark where 800 K         transit parameters were kept fixed which usually results in
+is. WASP-80b coincides with blackbodies of temperatures          underestimated error bars and would make any dispersion
+890+80              +60
+    −60 K and 900−40 K for [3.6] and [4.5 µm] respectively.
+                                                                 appear statistically more significant than it really is. For this
+These temperatures are equivalent to brightness tempera-         reason, we have not included their results in our analysis.
+tures but are estimated differently than the values provided          If the redness of WASP-80b’s dayside is an indication
+in Table 1. In this new approach, we make no assumption          of methane absorption then a corresponding signature is to
+on the shape of the stellar photosphere, but instead are de-     be expected in transmission. Fortney et al. (2010) present
+pendent on the assumed distance. It is reassuring to see         models for planets with equilibrium temperatures of 1000 K
+agreement between these two different methods..                  and 500 K. While the former remains mostly influenced by
+     In the [3.6]-[4.5] colour, the T-dwarf sequence and the     H2 O, Na and K absorption, the latter shows a transition to
+blackbody both slope toward redder colours. This is in con-      an atmosphere dominated by CH4 absorption, closer to what
+trast to the near IR J, H & Ks and mid-IR [5.8 µm]               we expect in the case of WASP-80b. This simple picture can
+bands where the L-T transition is characterised by a blue-       be considerably altered in the presence of an opaque cloud
+ward slope (while the blackbody remains redward; Triaud          cover (possibly assembled from soots, created through via
+                                                                 photochemical reactions with methane (Moses et al. 2011)).
+
+4  that transition is expected to occur around 500K (Zahnle &
+Marley 2014). However their work was carried for self-luminous   5 those values only account for their transit depths, after remov-
+objects only.                                                    ing those of Mancini et al. (2014) which they had included too.
+                                                                                           The atmosphere of WASP-80b                       9
+                .                                                                                               .
+
+
+                          0.176
+
+
+
+                          0.174
+                Rp / Rs
+
+
+
+
+                          0.172
+
+
+
+                          0.170
+
+
+
+                                  0.5                  1.0                    2.                            5.
+                                                                         λ [µm]
+                .                                                                                                              .
+Figure 5. Ratios of the planet to star radii as a function of wavelength. The dotted line is the weighed mean, and the grey area the error
+on that mean. A model atmosphere (H2 : 93% , He: 7%, H2 O: 10−4 , CH4 : 10−4 , CO: 10−4 , Na: 10−6 and K: 10−7 ) is also displayed, with
+two different resolutions, drawn using different shades. This model is not fitted, and is here purely for illustrative purposes. Coloured bars
+correspond to the measurements as expected from the model; their widths illustrate the full width at half maximum of their respective
+filters.
+
+
+     For illustrative purposes, we calculated a model spec-               colours are radically different which can be interpreted as
+trum for WASP-80b, which we display in Fig. 5 (Ehrenre-                   evidence for different chemical compositions (as proposed
+ich et al. 2006, 2014)6 . It was set with the following abun-             in Stevenson et al. (2010); Lanotte et al. (2014)). We note
+dances: H2 : 93% , He: 7%, H2 O: 10−4 , CH4 : 10−4 , CO:                  here that GJ 436b has a radius significantly smaller than
+10−4 , Na: 10−6 and K: 10−7 as in Moses et al. (2011).                    WASP-80b’s; one could wonder if both ought to be com-
+The visible regions are dominated by alkali absorption, with              pared since gravity has an important role to play on the
+some Rayleigh scattering, produced purely from H2 . We note               condensation of chemical species into clouds layers (GJ 436b
+that the bluest measurement is particularly discrepant to                 is 2.3 times denser than WASP-80b). However, we find that
+that model. A visual comparison of that model to our data                 there is some credence to that: a change in radius will cause
+also shows that one of the strongest methane features peaks               a change in absolute magnitude. Correcting GJ 436b’s ra-
+around 3.5 µm. Methane should enhance a planet’s radius at                dius to WASP-80b’s (1 RJup ) amounts to comparing abso-
+[3.6] compared to [4.5], which we do not see in transmission              lute magnitude produced by similar areas. If it were that
+( although we detect an equivalent effect in emission). This              large, GJ 436b would be 2.1 magnitude brighter. Using the
+is the most we can reliably affirm.                                       values presented in Triaud et al. (2014), this would mean a
+                                                                          M[3.6] = 13.13 ± 0.28, on a par with WASP-80b. Both plan-
+                                                                          ets emit a similar flux density at 3.6 µm (while remaining
+4     CONCLUSION                                                          very different at 4.5 µm).
+                                                                               WASP-80b’s atmosphere is ambiguous. While WASP-
+WASP-80b is on an aligned orbit and is the second faintest
+                                                                          80b presents a dayside with a luminosity and a colour rem-
+planet with an emission measured in each of the Warm
+                                                                          iniscent of a mid T-dwarf (who have a patchy cloud cover
+Spitzer channels, after GJ 436b at [3.6] (Lanotte et al. 2014)
+                                                                          and methane absorption), its transmission spectrum appears
+and 55 Cnc e at [4.5] (Demory et al. 2012), which are indi-
+                                                                          featureless (implying overcast, without direct evidence for
+cated in Fig. 4. It is the faintest measured in both bands and
+                                                                          methane). The planet is also entirely compatible with a
+for which a colour can be computed. The planet’s dayside
+                                                                          blackbody. Upfront the current data would fit well with
+is amongst the three reddest daysides of any hot Jupiter.
+                                                                          WASP-80b being a dusty isothermally radiating ball. How-
+HD 189733Ab’s nightside remains the measurement furthest
+                                                                          ever, some brown dwarfs too are compatible with black-
+to the red (Knutson et al. 2012; Triaud 2014).
+                                                                          body colours and would too present a flat transmission. In-
+     GJ 436b and WASP-80b have similar equilibrium tem-
+                                                                          stead, direct spectroscopy shows they are far from resem-
+peratures (Stevenson et al. 2010) and both show a flat spec-
+                                                                          bling blackbodies. We need to keep entertaining the possi-
+trum (Knutson et al. 2014). However, we find that their
+                                                                          bility that neither is WASP-80b.
+                                                                               Is WASP-80b a T4? Likely not. If we have learned
+6   nota bene: this model does not solve to radiative equilibrium         anything about exoplanets, is that they beat our simplest
+10     Amaury H. M. J. Triaud et al.
+explanations. However its current position in the colour-        Chemical transitions very likely differ between brown dwarfs
+magnitude diagram permits us to raise interesting questions.     and planets. Gravity influences the chemical balance be-
+These diagrams become a reading grid. More observations          tween CO and CH4 (Zahnle & Marley 2014). This would
+are dearly needed to first, verify WASP-80b’s colour, espe-      blunt the sharp L-T transition and cause a shallower slope
+cially in the 3.6 µm band where our detection is only at         in the [3.6]-[4.5] colour than for brown dwarfs, making it
+the 4σ level and secondly, to scrutinise the planet’s size as    closer to a blackbody.
+a function of wavelength in the near infrared, in search for          Currently, it remains unclear whether WASP-80b’s at-
+some weak methane absorption. Alternatively, occultation         mosphere contains any methane. Few planets have been ob-
+measurements in the near infrared would confirm whether          served near the L/T transition. Apart from WASP-80b, most
+the planet obeys a T dwarf behaviour, constraint its flux to     are young, directly imaged systems which despite distinctive
+a blackbody, or uncover its own planetary behaviour.             physical parameters, present similar atmospheric character-
+     The methods developed by Snellen et al. (2010) to de-       istics: they are close to blackbodies (in near IR; Triaud et al.
+tect CO and H2 O in absorption and in emission in exoplan-       (2014)), likely cloudy (Marley et al. 2012), and offer methane
+ets (e.g. Rodler, Lopez-Morales & Ribas 2012; Birkby et al.      absorption lower than expected (Konopacky et al. 2013).
+2013) could in principle be used to probe for the presence       As such, deepening the study of WASP-80b will prove im-
+of methane. Observations have been attempted at the VLT          portant. Parallel properties between the massive, far flung
+using CRIRES targeting a region containing a forest of CH4       giants orbiting a young A star, and the light, mildly irra-
+lines, around 2.3 µm. However bad weather and schedul-           diated giant orbiting an M dwarf would inform us about
+ing issues meant that fewer transits were obtained than re-      widely occurring phenomena in exoplanets (be they related
+quested. CRIRES has now been un-mounted from the tele-           to atmospheric physics or to formation processes).
+scope for upgrade.                                                    Doubtless to say, other systems intermediate between
+     Would a transmission spectrum turn out to show no           the general population of hot Jupiters and WASP-80b would
+spectral signatures, we could postulate the following:           be fascinating to observe, in order to study where they land
+                                                                 in colour-magnitude diagrams. Observing the shape of their
+   • WASP-80b is a featureless blackbody, presumably be-
+                                                                 transmitted spectra can bring to the fore a relation between
+cause of a dusty/cloudy atmosphere, that just happened to
+                                                                 colour and chemical composition/clouds presence.
+coincide with the T-dwarf sequence.
+   • WASP-80b is part of a diverse population of warm plan-
+ets enveloped by a greater variety of atmospheres than
+brown dwarfs have, as proposed in Triaud et al. (2014).          NOTA BENE
+WASP-80b’s position at the conjunction between blackbody
+                                                                 Dates are given in the BJD-UTC standard. The radii we
+and T-dwarfs would therefore be a coincidence. If indeed
+                                                                 used for Jupiter and the Sun are the volumetric mean radii.
+the case, it implies that its composition cannot be inferred
+from comparing with ultra-cool dwarfs, such as T-dwarfs,
+whose atmospheric chemistry and optical properties would
+share little in common with planets (e.g. Zahnle & Marley        ACKNOWLEDGMENTS
+(2014)), especially the irradiated kind.
+                                                                 A. H. M. J. Triaud is a Swiss National Science Founda-
+   • WASP-80b’s colour is an integrated view of its dayside
+                                                                 tion (SNSF) fellow under grant number P300P2-147773. M.
+surface which may be in-homogenous (like Kepler-7b; De-
+                                                                 Gillon and E. Jehin are Research Associates at the F.R.S-
+mory et al. 2013). The hottest parts are possibly covered in
+                                                                 FNRS; L. Delrez received the support the support of the
+clouds (like L dwarfs and early type T-dwarfs), while the
+                                                                 F.R.I.A. fund of the FNRS. D.E., K. H., and S.U. acknowl-
+colder zones of the dayside may remain free, clouds having
+                                                                 edge the financial support of the SNSF in the frame of the
+rained out. Equatorial wind could move enough of the clouds
+                                                                 National Centre for Competence in Research PlanetS. E.H.
+to the night side, traversing the terminator and affecting the
+                                                                 and I.R. acknowledge support from the Spanish Ministry of
+resulting transmitted spectrum.
+                                                                 Economy and Competitiveness (MINECO) and the “Fondo
+     To complicate further, the range of colour indices cov-     Europeo de Desarrollo Regiona’l’ (FEDER) through grants
+ered by the colder gas giants may be produced by clouds cov-     AYA2012-39612-C03-01 and ESP2013-48391-C4-1-R.
+ers having distinct optical properties, for instance, if trace        TRAPPIST is a project funded by the Belgian Fund for
+elements specific to some planet react with the surfaces of      Scientific Research (Fond National de la Recherche Scien-
+suspended cloud particles, leading to different albedos and      tifique, F.R.S-FNRS) under grant FRFC 2.5.594.09.F, with
+opacities. In addition, extra diversity can be caused by plan-   the participation of the Swiss National Science Fundation
+ets possessing a different number and alternation of belts and   (SNF). The Euler Swiss telescope is supported by the SNSF.
+zones with contrasting albedos (Jupiter and Saturn are dis-      We are all very grateful to ESO and its La Silla staff for their
+similar).                                                        continuous support.
+     Most of these considerations rely on the fact that brown         This publication makes use of data products from the
+dwarfs and planets can be compared to each others directly.      following projects, whose data was obtained through Sim-
+The exercise is currently useful since the brown dwarfs are      bad and VizieR services hosted at the CDS-Strasbourg: We
+well understood and that the planets are not. Eventually,        gathered the Spitzer Space Telescope data from the Spitzer
+we will come to study each population in isolation once          Heritage Archive. In addition, this publication has made
+planetary-specific behaviour has been identified. Reasons        use of data products from the Wide-field Infrared Survey
+range from the irradiated conditions of hot Jupiters, to be-     Explorer (WISE), which is a joint project of the Univer-
+ing in a different gravity range compared to brown dwarfs.       sity of California, Los Angeles, and the Jet Propulsion Lab-
+                                                                            The atmosphere of WASP-80b                  11
+oratory/California Institute of Technology, funded by the       Gelman A., Rubin D. B., 1992, Statitical Science, 7, 457
+National Aeronautics and Space Administration. We also          Gillon M. et al., 2014, A&A, 563, A21
+collected information from the Two Micron All Sky Survey        —, 2012, A&A, 542, A4
+(2MASS), which is a joint project of the University of Mas-     Gillon M., Triaud A. H. M. J., Jehin E., Delrez L., Opitom
+sachusetts and the Infrared Process- ing and Analysis Cen-       C., Magain P., Lendl M., Queloz D., 2013, A&A, 555, L5
+ter/California Institute of Technology, funded by the Na-       Giménez A., 2006, ApJ, 650, 408
+tional Aeronautics and Space Administration and the Na-         Gray D. F., 2008, The Observation and Analysis of Stellar
+tional Science Foundation.                                       Photospheres, Gray, D. F., ed.
+     References to exoplanetary systems were obtained           Hellier C. et al., 2012, MNRAS, 426, 739
+through the use of the paper repositories, ADS and arXiv,       Herrero E., Ribas I., Jordi C., 2014, Experimental Astron-
+but also through frequent visits to the exoplanet.eu (Schnei-    omy
+der et al. 2011) and exoplanets.org (Wright et al. 2011) web-   Jehin E. et al., 2011, The Messenger, 145, 2
+sites.                                                          Jordán A. et al., 2013, ApJ, 778, 184
+                                                                Kirkpatrick J. D., 2005, ARA&A, 43, 195
+                                                                Knutson H. A., Benneke B., Deming D., Homeier D., 2014,
+                                                                 Nature, 505, 66
+REFERENCES
+                                                                Knutson H. A., Charbonneau D., Allen L. E., Burrows A.,
+ Ackerman A. S., Marley M. S., 2001, ApJ, 556, 872               Megeath S. T., 2008, ApJ, 673, 526
+ Albrecht S. et al., 2011, ApJ, 738, 50                         Knutson H. A. et al., 2012, ApJ, 754, 22
+ Artigau É., Bouchard S., Doyon R., Lafrenière D., 2009,      Konopacky Q. M., Barman T. S., Macintosh B. A., Marois
+  ApJ, 701, 1534                                                 C., 2013, Science, 339, 1398
+ Baraffe I., Chabrier G., Barman T. S., Allard F.,              Kreidberg L. et al., 2014, Nature, 505, 69
+  Hauschildt P. H., 2003, A&A, 402, 701                         Kurucz R., 1993, ATLAS9 Stellar Atmosphere Programs
+ Berta Z. K. et al., 2012, ApJ, 747, 35                          and 2 km/s grid. Kurucz CD-ROM No. 13. Cambridge,
+ Birkby J. L., de Kok R. J., Brogi M., de Mooij E. J. W.,        Mass.: Smithsonian Astrophysical Observatory, 1993., 13
+  Schwarz H., Albrecht S., Snellen I. A. G., 2013, MNRAS,       Lanotte A. A. et al., 2014, A&A, 572, A73
+  436, L35                                                      Lewis N. K. et al., 2013, ApJ, 766, 95
+ Bolton S. J., the Juno Science Team, 2010, in IAU Sympo-       Lin D. N. C., Bodenheimer P., Richardson D. C., 1996,
+  sium, Vol. 269, IAU Symposium, Barbieri C., Chakrabarti        Nature, 380, 606
+  S., Coradini M., Lazzarin M., eds., pp. 92–100                López-Morales M. et al., 2014, ApJL, 792, L31
+ Buenzli E., Apai D., Radigan J., Reid I. N., Flateau D.,       Madhusudhan N., Crouzet N., McCullough P. R., Deming
+  2014, ApJ, 782, 77                                             D., Hedges C., 2014, ApJL, 791, L9
+ Burgasser A. J., Marley M. S., Ackerman A. S., Saumon          Mancini L. et al., 2013, MNRAS, 430, 2932
+  D., Lodders K., Dahn C. C., Harris H. C., Kirkpatrick         —, 2014, A&A, 562, A126
+  J. D., 2002, ApJL, 571, L151                                  Mandel K., Agol E., 2002, ApJL, 580, L171
+ Burrows A. S., 2014, Proceedings of the National Academy       Mandell A. M., Haynes K., Sinukoff E., Madhusudhan N.,
+  of Science, 111, 12601                                         Burrows A., Deming D., 2013, ApJ, 779, 128
+ Claret A., Bloemen S., 2011, A&A, 529, A75                     Marley M. S., Saumon D., Cushing M., Ackerman A. S.,
+ Collier Cameron A. et al., 2007, MNRAS, 375, 951                Fortney J. J., Freedman R., 2012, ApJ, 754, 135
+ Cooper C. S., Showman A. P., 2006, ApJ, 649, 1048              Mayor M., Queloz D., 1995, Nature, 378, 355
+ Crossfield I. J. M. et al., 2014, Nature, 505, 654             McCullough P. R., Crouzet N., Deming D., Madhusudhan
+ Cubillos P. et al., 2013, ApJ, 768, 42                          N., 2014, ApJ, 791, 55
+ Cutri R. M., et al., 2013, VizieR Online Data Catalog, 2328,   Moses J. I. et al., 2011, ApJ, 737, 15
+  0                                                             Öberg K. I., Murray-Clay R., Bergin E. A., 2011, ApJL,
+ Cutri R. M. et al., 2003, VizieR Online Data Catalog, 2246,     743, L16
+  0                                                             Patten B. M. et al., 2006, ApJ, 651, 502
+ Demory B.-O. et al., 2013, ApJL, 776, L25                      Pollacco D. L. et al., 2006, PASP, 118, 1407
+ Demory B.-O., Gillon M., Seager S., Benneke B., Deming         Pont F., Sing D. K., Gibson N. P., Aigrain S., Henry G.,
+  D., Jackson B., 2012, ApJL, 751, L28                           Husnoo N., 2013, MNRAS, 432, 2917
+ Demory B.-O., Seager S., 2011, ApJS, 197, 12                   Radigan J., Jayawardhana R., Lafrenière D., Artigau É.,
+ Doyle A. P., Davies G. R., Smalley B., Chaplin W. J.,           Marley M., Saumon D., 2012, ApJ, 750, 105
+  Elsworth Y., 2014, MNRAS, 444, 3592                           Rasio F. A., Ford E. B., 1996, Science, 274, 954
+ Dupuy T. J., Liu M. C., 2012, ApJS, 201, 19                    Rodler F., Lopez-Morales M., Ribas I., 2012, ApJL, 753,
+ Ehrenreich D. et al., 2014, A&A, 570, A89                       L25
+ Ehrenreich D., Tinetti G., Lecavelier Des Etangs A., Vidal-    Schlaufman K. C., 2010, ApJ, 719, 602
+  Madjar A., Selsis F., 2006, A&A, 448, 379                     Schneider J., Dedieu C., Le Sidaner P., Savalle R., Zolo-
+ Fazio G. G. et al., 2004, ApJS, 154, 10                         tukhin I., 2011, A&A, 532, A79
+ Fortney J. J., Shabram M., Showman A. P., Lian Y., Freed-      Schwarz G., 1978, Annals of Statistics, 6, 461
+  man R. S., Marley M. S., Lewis N. K., 2010, ApJ, 709,         Seager S., Deming D., 2010, ARA&A, 48, 631
+  1396                                                          Sing D. K. et al., 2011, MNRAS, 416, 1443
+ Fraine J. et al., 2014, Nature, 513, 526                       Snellen I. A. G., de Kok R. J., de Mooij E. J. W., Albrecht
+ Fukui A. et al., 2014, ApJ, 790, 108                            S., 2010, Nature, 465, 1049
+12     Amaury H. M. J. Triaud et al.
+ Stephens D. C. et al., 2009, ApJ, 702, 154                    This paper has been typeset from a TEX/ LATEX file prepared
+ Stetson P. B., 1987, PASP, 99, 191                            by the author.
+ Stevenson K. B. et al., 2012, ApJ, 754, 136
+ —, 2010, Nature, 464, 1161
+ Triaud A. H. M. J., 2014, MNRAS, 439, L61
+ Triaud A. H. M. J. et al., 2013, A&A, 551, A80
+ Triaud A. H. M. J., Lanotte A. A., Smalley B., Gillon M.,
+  2014, MNRAS, 444, 711
+ Triaud A. H. M. J. et al., 2011, A&A, 531, A24
+ Winn J. N., Fabrycky D., Albrecht S., Johnson J. A., 2010,
+  ApJL, 718, L145
+ Wright E. L. et al., 2010, AJ, 140, 1868
+ Wright J. T. et al., 2011, PASP, 123, 412
+ Zahnle K. J., Marley M. S., 2014, ApJ, 797, 41
+ Zellem R. T. et al., 2014, ApJ, 790, 53
+
+
+
+APPENDIX A:
+Here are located the graphical representation of each pho-
+tometric time series that has been used in our analysis, in-
+cluding the corrections given to the data. Table A1 contains
+the journal of observations and type of corrections applied
+to the data.
+                                                                                          The atmosphere of WASP-80b                  13
+
+                     Date         Instrument      Filter     Texp   Np              Baseline           CF       Eclipse
+                                                                                    function                     type
+
+                  7 May 2012     TRAPPIST        Sloan z’    10s    728            p(t2 ) + o          2.08     transit
+                  26 Jul 2012       Euler        Gunn r’     60s    208         p(t + f whm2 )
+                                                                                   2
+                                                                                                       1.36     transit
+                  10 sep 2012    TRAPPIST        Sloan z’    10s    705                p(t2 )          1.15     transit
+                  13 Jun 2013    TRAPPIST        Sloan z’    13s    749            p(t2 ) + o          1.20     transit
+                  16 Jun 2013    TRAPPIST        Sloan z’    13s    782         p(t2 + xy 2 ) + o      1.49     transit
+                  16 Jun 2013       Euler        Gunn r’     50s    175                p(t2 )          2.86     transit
+                  16 Jun 2013   2.2m/GROND       Sloan z’    60s    157                p(t2 )          2.64     transit
+                  16 Jun 2013   Danish/DFOSC     Bessell I   60s    200                p(t2 )          1.05     transit
+                  16 Jun 2013   2.2m/GROND       Sloan r’    60s    156                p(t2 )          2.14     transit
+                  16 Jun 2013   2.2m/GROND       Sloan i’    60s    156                p(t2 )          1.05     transit
+                  16 Jun 2013   2.2m/GROND       Sloan g’    60s    162                p(t2 )          0.76     transit
+                   3 Jul 2013       Spitzer      3.6 µm             548       p(xy 2 + l1 ) + BM       1.35   occultation
+                  13 Jul 2013       Spitzer      4.5 µm             123      p(f whm1     2   1
+                                                                                    x + xy + l )       1.06     transit
+                  18 Jul 2013       Spitzer      4.5 µm             121           p(xy 2 + l1 )        0.68   occultation
+                  24 Jul 2013       Spitzer      3.6 µm             569   p(f whm1     2   1
+                                                                                 x + xy + l ) + BM     1.78   occultation
+                  27 Jul 2013       Spitzer      4.5 µm             123      p(f whm1     2   1
+                                                                                    x + xy + l )       1.14   occultation
+                  1 Aug 2013        Spitzer      3.6 µm             579   p(f whm1     2   1
+                                                                                 x + xy + l ) + BM     1.33     transit
+                  1 Aug 2013     TRAPPIST        Sloan z’    13s    512                p(t2 )          1.23     transit
+
+
+
+Table A1. WASP-80 b photometric eclipse time-series used in this work. For each light curve, this table shows the date of acquisition,
+the used instrument and filter, the exposure time Texp , the number of data points, the baseline function selected for our global analysis
+(see Sec. 2.3), the error correction factor CF used in our global analysis, and the nature of the eclipse (transit or occultation) For the
+baseline function, p(N ) denotes, respectively, a N -order polynomial function of time ( = t), the logarithm of time ( = l), x and y
+positions ( = xy), full-width at half-maximum FWHM ( = f whm) and FWHM in the x-direction ( = f whmx ); o denotes an offset
+at the time of a meridian flip of TRAPPIST (see Gillon et al. 2012); BM denotes the use of the BLISS-mapping technique (Stevenson
+et al. 2012) to improve the modeling of the position effects (see Gillon et al. 2014).
+14        Amaury H. M. J. Triaud et al.
+      .                                                                     . .                                                                 .
+          1.02
+
+                                                                                  1.005
+
+          1.01
+                                                                                  1.000
+
+
+          1.00
+       Flux
+
+
+
+
+                                                                              Flux
+                                                                                  0.995
+
+
+                                                                                  0.990
+          0.99
+
+
+                                                                                  0.985
+                                                              Spitzer Ch1                                                         Spitzer Ch2
+          0.98
+
+                                                                                  0.980
+                 −2        −1              0              1        2                      −2   −1              0              1        2
+                                Hours, from mid−orbit                                               Hours, from mid−orbit
+      .                                                                     . .                                                                 .
+      .                                                                     . .                                                                 .
+          1.03
+
+                                                                                  1.005
+          1.02
+
+          1.01                                                                    1.000
+       Flux
+
+
+
+
+                                                                              Flux
+
+
+          1.00
+                                                                                  0.995
+          0.99
+
+          0.98                                                                    0.990
+                                                              Spitzer Ch1                                                         Spitzer Ch2
+          0.97
+                                                                                  0.985
+
+                 −2        −1              0              1        2                      −2   −1              0              1        2
+                                Hours, from mid−orbit                                               Hours, from mid−orbit
+      .                                                                     . .                                                                 .
+
+
+Figure A1. Photometry at occultation, as extracted from the Warm Spitzer frames, in both channels, with the initial ramp removed.
+The full model to the data is shown as a plain line; the residuals are displayed underneath. The corrections, including the variations
+in intra-pixel sensitivity, are isolated and drawn as a dotted line (barely noticeable here due to the weakness of the occupation signal
+compared to the corrections).
+
+
+      .                                                                     . .                                                                 .
+
+                                                                                   1.04
+
+          1.02
+                                                                                   1.03
+
+
+          1.00
+                                                                                   1.02
+       Flux
+
+
+
+
+                                                                              Flux
+
+
+
+
+                                                                                   1.01
+          0.98
+
+
+                                                              Spitzer Ch1          1.00                                           Spitzer Ch2
+          0.96
+
+                 −2        −1              0              1        2                      −2   −1              0              1        2
+                                Hours, from mid−transit                                             Hours, from mid−transit
+      .                                                                     . .                                                                 .
+
+
+Figure A2. Photometry at transit, as extracted from the Warm Spitzer frames, in both channels, with the initial ramp removed. The
+full model to the data is shown as a plain line; the residuals are displayed underneath. The corrections, including the variations in
+intra-pixel sensitivity, are isolated and drawn as a dotted line.
+                                                                                                                            The atmosphere of WASP-80b                                         15
+.                                                             . .                                                                . .                                                                .
+                                                                    1.01                                                               1.01
+
+    1.01                                                            1.00                                                               1.00
+
+
+    1.00                                                                                                                               0.99
+                                                                    0.99
+
+    0.99                                                                                                                               0.98
+                                                                    0.98
+Flux
+
+
+
+
+                                                                Flux
+
+
+
+
+                                                                                                                                   Flux
+    0.98                                                                                                                               0.97
+                                                                    0.97
+
+    0.97                                                                                                                               0.96
+                                                                    0.96
+                                                   GROND g’                                                           Euler r’         0.95                                              Euler r’
+    0.96
+                                                                    0.95
+                                                                                                                                       0.94
+           −2   −1              0              1       2                   −2   −1              0              1        2                     −2   −1              0              1        2
+                     Hours, from mid−transit                                         Hours, from mid−transit                                            Hours, from mid−transit
+.                                                             . .                                                                . .                                                                .
+
+.                                                             . .                                                                . .                                                                .
+                                                                                                                                       1.02
+
+
+    1.01                                                            1.01
+                                                                                                                                       1.00
+    1.00
+                                                                    1.00
+
+    0.99                                                                                                                               0.98
+Flux
+
+
+
+
+                                                                Flux
+
+
+
+
+                                                                                                                                   Flux
+                                                                    0.99
+
+    0.98
+                                                                                                                                                                                      Trappist z’
+                                                                    0.98                                                               0.96
+
+    0.97
+                                                   GROND r’         0.97                                            DFOSC I
+                                                                                                                                       0.94
+    0.96
+                                                                    0.96
+           −2   −1              0              1       2                   −2   −1              0              1        2                     −2   −1              0              1        2
+                     Hours, from mid−transit                                         Hours, from mid−transit                                            Hours, from mid−transit
+.                                                             . .                                                                . .                                                                .
+
+.                                                             . .                                                                . .                                                                .
+
+
+    1.01
+                                                                    1.00                                                               1.00
+
+    1.00
+
+                                                                    0.98
+    0.99                                                                                                                               0.98
+Flux
+
+
+
+
+                                                                Flux
+
+
+
+
+                                                                                                                                   Flux
+
+    0.98
+                                                                    0.96                                           Trappist z’                                                        Trappist z’
+                                                                                                                                       0.96
+    0.97
+                                                   GROND i’         0.94
+    0.96
+                                                                                                                                       0.94
+           −2   −1              0              1       2                   −2   −1              0              1        2                     −2   −1              0              1        2
+                     Hours, from mid−transit                                         Hours, from mid−transit                                            Hours, from mid−transit
+.                                                             . .                                                                . .                                                                .
+
+.                                                             . .                                                                . .                                                                .
+
+
+    1.01
+                                                                    1.00                                                               1.00
+
+    1.00
+
+                                                                                                                                       0.98
+    0.99                                                            0.98
+Flux
+
+
+
+
+                                                                Flux
+
+
+
+
+                                                                                                                                   Flux
+
+
+
+
+    0.98
+                                                                                                                   Trappist z’         0.96                                           Trappist z’
+                                                                    0.96
+    0.97
+                                                   GROND z’
+                                                                                                                                       0.94
+    0.96                                                            0.94
+
+           −2   −1              0              1       2                   −2   −1              0              1        2                     −2   −1              0              1        2
+                     Hours, from mid−transit                                         Hours, from mid−transit                                            Hours, from mid−transit
+.                                                             . .                                                                . .                                                                .
+
+
+
+Figure A3. Photometry at transit, in the visible wavelengths. The full model to the data is shown as a plain line; the residuals are
+displayed underneath. The corrections, for instance airmass, or changes in seeing or pointing, are isolated and drawn as a dotted line.
+

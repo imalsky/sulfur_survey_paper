@@ -1,0 +1,1664 @@
+Draft version December 4, 2023
+Typeset using LATEX twocolumn style in AASTeX631
+
+arXiv:2312.00141v1 [astro-ph.EP] 30 Nov 2023
+
+Atmospheric metallicity and C/O of HD 189733 b from high-resolution spectroscopy
+Luke Finnerty ,1 Jerry W. Xuan ,2 Yinzi Xin ,2 Joshua Liberman ,2, 3 Tobias Schofield,2
+Michael P. Fitzgerald ,1 Shubh Agrawal ,4 Ashley Baker,2 Randall Bartos,5 Geoffrey A. Blake,6
+Benjamin Calvin ,2, 1 Sylvain Cetre,7 Jacques-Robert Delorme ,7, 2 Greg Doppmann,7 Daniel Echeverri,2
+Chih-Chun Hsu ,8 Nemanja Jovanovic ,2 Ronald A. López ,1 Emily C. Martin ,9 Dimitri Mawet,2, 5
+Evan Morris,9 Jacklyn Pezzato,2 Jean-Baptiste Ruffio ,10 Ben Sappey ,10 Andrew Skemer,9
+Taylor Venenciano,11 J. Kent Wallace ,5 Nicole L. Wallack ,12 Jason J. Wang (王劲飞) ,8 and
+Ji Wang (王吉) 13
+1 Department of Physics & Astronomy, 430 Portola Plaza, University of California, Los Angeles, CA 90095, USA
+2 Department of Astronomy, California Institute of Technology, Pasadena, CA 91125, USA
+3 James C. Wyant College of Optical Sciences, University of Arizona, Meinel Building 1630 E. University Blvd., Tucson, AZ 85721, USA
+4 Department of Physics and Astronomy, University of Pennsylvania, Philadelphia, PA 19104, USA
+5 Jet Propulsion Laboratory, California Institute of Technology, 4800 Oak Grove Dr.,Pasadena, CA 91109, USA
+6 Division of Geological & Planetary Sciences, California Institute of Technology, Pasadena, CA 91125, USA
+7 W. M. Keck Observatory, 65-1120 Mamalahoa Hwy, Kamuela, HI 96743, USA
+8 Center for Interdisciplinary Exploration and Research in Astrophysics (CIERA) and Department of Physics and Astronomy,
+
+Northwestern University, Evanston, IL 60208, USA
+9 Department of Astronomy & Astrophysics, University of California, Santa Cruz, CA95064, USA
+10 Center for Astrophysics and Space Sciences, University of California, San Diego, La Jolla, CA 92093
+11 Physics and Astronomy Department, Pomona College, 333 N. College Way, Claremont, CA 91711, USA
+12 Earth and Planets Laboratory, Carnegie Institution for Science, Washington, DC 20015, USA
+13 Department of Astronomy, The Ohio State University, 100 W 18th Ave, Columbus, OH 43210 USA
+
+(Received September 15, 2023; Revised November 18, 2023; Accepted November 28, 2023)
+
+ABSTRACT
+We present high-resolution K-band emission spectra of the quintessential hot Jupiter HD 189733 b
+from the Keck Planet Imager and Characterizer (KPIC). Using a Bayesian retrieval framework, we
+fit the dayside pressure-temperature profile, orbital kinematics, mass-mixing ratios of H2 O, CO, CH4 ,
+NH3 , HCN, and H2 S, and the 13 CO/12 CO ratio. We measure mass fractions of log H2 O = −2.0+0.4
+−0.4 and
++0.5
+log CO = −2.2−0.5 , and place upper limits on the remaining species. Notably, we find log CH4 < −4.5
+at 99% confidence, despite its anticipated presence at the equilibrium temperature of HD 189733 b
+assuming local thermal equilibrium. We make a tentative (∼ 3σ) detection of 13 CO, and the retrieved
+posteriors suggest a 12 C/13 C ratio similar to or substantially less than the local interstellar value.
+The possible 13 C enrichment would be consistent with accretion of fractionated material in ices or in
+the protoplanetary disk midplane. The retrieved abundances correspond to a substantially sub-stellar
+atmospheric C/O = 0.3 ± 0.1, while the carbon and oxygen abundances are stellar to slightly superstellar, consistent with core-accretion models which predict an inverse correlation between C/O and
+metallicity. The specific combination of low C/O and high metallicity suggests significant accretion of
+solid material may have occurred late in the formation process of HD 189733 b.
+
+Keywords: Exoplanet atmospheres (487) — Exoplanet atmospheric composition (2021) — Hot Jupiters
+(753) — High resolution spectroscopy (2096)
+
+Corresponding author: Luke Finnerty
+lfinnerty@astro.ucla.edu
+
+1. INTRODUCTION
+
+2
+
+Finnerty et al.
+
+First discovered in 2005 through both transit and radial velocity observations (Bouchy et al. 2005), the hot
+Jupiter HD 189733 b is a frequent target for characterization studies due to its bright K-type host star
+(Kmag = 5.5, Cutri et al. 2003) and large transit depth
+(∼ 2%). Winn et al. (2006) measured the RossiterMcLaughlin effect for the system, finding the planetary orbit to be well aligned with the stellar rotation
+axis (λ = −1.4◦ ± 1.1◦ ). Deming et al. (2006) detected
+the secondary eclipse in Spitzer observations, eventually
+leading to the first full-disk temperature map for an exoplanet (Knutson et al. 2007) which found the hottest
+part of the planet is offset by 16◦ ± 6◦ east from the
+substellar point due to supersonic winds.
+Early efforts to characterize the chemical composition
+of HD 189733 b were met with mixed results, a selection
+of which we summarize here. Some studies reported detection of H2 O (Tinetti et al. 2007; Grillmair et al. 2008)
+or CO (Désert et al. 2009), while others reported a flat
+transmission spectrum (Grillmair et al. 2007; Pont et al.
+2008; Sing et al. 2009). The flat spectra were found to
+be consistent with the presence of hazes (Pont et al.
+2008; Sing et al. 2009), preventing the clear detection of
+individual molecular species from low-resolution transmission spectra. Subsequent observations suggest this
+haze extends from the optical into the near-infrared H
+band (Gibson et al. 2012).
+High-resolution emission spectroscopy provides a potential pathway to perform atmospheric characterization
+in the presence of clouds or hazes. Since high-resolution
+spectroscopy probes line cores at lower pressures compared to transmission spectroscopy, emission originating
+above the cloud layer can be detected and characterized
+(Gandhi et al. 2020). de Kok et al. (2013) used highresolution transmission spectroscopy to detect CO emission and place an upper limit on the H2 O line contrast.
+Brogi et al. (2016) used transmission spectroscopy to
+measure a rotation rate consistent with tidal locking and
+a blueshift suggesting a ∼2 km s−1 day-to-night wind.
+Water was eventually detected in high-resolution transmission spectroscopy from GIANO (Brogi et al. 2018)
+and has been repeatedly confirmed in both emission and
+transmission spectroscopy (Flowers et al. 2019; Cabot
+et al. 2019; Brogi & Line 2019; Boucher et al. 2021;
+Klein et al. 2023). CO has similarly been confirmed in
+multiple studies (Brogi & Line 2019; Cabot et al. 2019;
+Flowers et al. 2019), while Cabot et al. (2019) also reported tentative evidence for HCN.
+Despite the repeated confirmation of the presence of
+both H2 O and CO, none of these studies were able to
+obtain simultaneously bounded constraints on the abundances of both species. This has prevented robust mea-
+
+surement of the C/O ratio and bulk atmospheric metallicity, potentially key diagnostics to trace the formation
+and evolution of the HD 189733 system. Additionally,
+despite the anticipated presence of CH4 under local thermal equilibrium at the equilibrium temperature of HD
+189733 b, none of these studies made a clear CH4 detection, leaving an important potential tracer of photochemistry effects unconstrained.
+To address these gaps in our knowledge of an important benchmark hot Jupiter system, we observed HD
+189733 b with Keck/KPIC high-resolution K-band spectroscopy. These observations are part of an ongoing survey to characterize a statistically significant number of
+hot Jupiter atmospheres with KPIC and constrain the
+underlying distribution of C/O and metallicity in this
+population.
+Section 2 describes the observations, data reduction
+procedures, and atmospheric retrieval framework, with
+an emphasis on the differences from Finnerty et al.
+(2023a). Section 3 presents the results of the atmospheric retrievals and cross-correlation analysis. Section 4 discusses the retrieved atmospheric properties,
+comparing the measured abundances with expectations
+from chemical equilibrium and photochemical models.
+We summarize our results and draw conclusions in Section 5.
+2. OBSERVATIONS AND DATA REDUCTION
+
+2.1. Observations
+HD 189733 was observed with Keck/KPIC phase II
+(Delorme et al. 2021; Echeverri et al. 2022) on 2022 August 13 (UT) from 8:39 UT to 11:59 UT at an airmass
+of 1.0 to 1.36. KPIC provides a single-mode fiber feed
+into Keck/NIRSPEC (McLean et al. 1998; Martin et al.
+2018; López et al. 2020), enabling stable diffractionlimited high-resolution spectroscopy. The observations
+began approximately 30 minutes after the expected end
+of secondary eclipse, covering orbital phases from 0.5285
+to 0.5898, during which time we expect the star/planet
+relative radial velocity to shift from −27 km s−1 to −82
+km s−1 . Observations were taken with an ABBA nodding pattern between KPIC science fibers 2 and 4 with
+30 second exposures, giving a total of 256 science frames.
+The KPIC real-time throughput calculator (included
+in the KPIC DRP) estimated the 95th-percentile top-ofatmosphere throughput was 3–3.4% at the start of the
+observations, decreasing to ∼ 2.5% in the second half of
+the sequence, roughly consistent with the typical performance measured for KPIC phase II under photometric
+conditions (Echeverri et al. 2022). Weather conditions
+were clear and stable throughout the observations. The
+
+Metallicity and C/O of HD 189733 b
+Property
+
+Value
+
+RA
+Dec
+Spectral Type
+Kmag
+Mass
+Radius
+Teff
+log g
+v sin i
+vrad
+[Fe/H]
+[C/H]
+[O/H]
+C/O
+
+HD 189733
+20:00:43.7
++22:24:39.1
+K2V
+5.54 ± 0.02
+0.82 ± 0.03 M⊙
+0.78 ± 0.01 R⊙
+5005 ± 77 K
+4.49 ± 0.09
+1.8 ± 0.9 km s−1
+−2.3 ± 0.2 km s−1
+0.01 ± 0.03
+−0.12 ± 0.05
+−0.21 ± 0.07
+0.67 ± 0.14
+
+Period
+ttransit
+a
+i
+Kp
+Mass
+Radius
+Teq
+C/O
+[C/H]
+[O/H]
+
+HD 189733 b
+2.21857567 days
+JD 2454279.436714
+0.031 AU
+85.7◦
+153 km s−1
+1.13 ± 0.08 MJup
+1.13 ± 0.01 RJup
+1200 K
+0.3 ± 0.1
++0.4 ± 0.5
++0.8 ± 0.4
+
+Ref.
+Gaia Collaboration (2020)
+Gaia Collaboration (2020)
+Cutri et al. (2003)
+Rosenthal et al. (2021)
+Rosenthal et al. (2021)
+Polanski et al. (2022)
+Polanski et al. (2022)
+Polanski et al. (2022)
+Soubiran et al. (2018)
+Polanski et al. (2022)
+Polanski et al. (2022)
+Polanski et al. (2022)
+Polanski et al. (2022)
+
+ExoFOP (2019)
+ExoFOP (2019)
+Rosenthal et al. (2021)
+Stassun et al. (2017)
+Estimated
+Stassun et al. (2017)
+Stassun et al. (2017)
+Estimated
+This work
+This work
+This work
+
+Table 1. Stellar and planetary properties for the HD 189733 system.
+
+throughput loss is likely a result of an increase in the
+PSF size due to seeing and AO performance changes
+as the airmass increased from 1.0 at the start of the
+observation sequence to 1.36 by the end. The median
+extracted per-pixel signal-to-noise ratio after coadding
+frames in a nodding sequence was approximately 180,
+ranging from ∼ 210 in the bluest order to ∼ 160 in the
+reddest order.
+2.2. Data Reduction
+The data extraction is identical to that described in
+Finnerty et al. (2023a), which differs slightly from the
+current version of the supported KPIC Data Reduction
+Pipeline (DRP)1 . HIP 95771 (spectral type M0.5IIIb)
+1 https://github.com/kpicteam/kpic pipeline/
+
+3
+
+was used for wavelength calibration at the start of the
+night. Of the nine observed NIRSPEC orders, three
+(orders 37-39) are heavily contaminated by telluric CO2
+lines, while two (orders 35 and 36) are almost entirely
+lacking in stellar or telluric lines, preventing an accurate
+wavelength calibration. We therefore use the four reddest orders (orders 31-34) spanning ∼2.2–2.5 µm (with
+significant gaps) for which we have accurate wavelength
+solutions and minimal telluric contamination.
+In order to speed the log-likelihood calculation in the
+retrieval, we coadded the extracted spectra from each
+ABBA sequence after re-interpolating all observations
+onto the science fiber 2 wavelength solution. Each fiber
+has a slightly different line-spread function (LSF) and
+the fiber coupling can vary significantly between frames
+depending on the AO correction, leading to variability
+in the coadded LSF. The final time series consists of
+64 spectra, with a maximum planetary radial velocity
+shift between consecutive spectra of approximately 900
+m s−1 , roughly 10× smaller than the NIRSPEC resolution (R ∼ 35, 000, ∆v ∼ 8.5 km s−1 for the chosen
+instrument settings).
+The data detrending process for one order is shown
+in Figure 1. The extracted spectral time-series for each
+order is first scaled to have a median of 1.0, then divided
+by the time-series median spectrum using a second-order
+polynomial to fit continuum variations. This removes
+most temporally fixed features in the spectrum, leaving time-varying fringing (Finnerty et al. 2022; Finnerty
+et al. 2023b, Xuan et al. submitted), airmass-driven
+telluric variations, and the time-varying planet signal.
+Points differing from the median by more than 6× the
+median absolute deviation (MAD) are then masked, as
+well as the first and last fifty wavelength bins in each
+order.
+The time series for each order is then mean-subtracted
+and the first 4 components of the singular value decomposition (SVD) are projected out. To account for the
+resulting distortion of the planet signal, the dropped
+components are saved and added to the forward model
+during the log-likelihood calculation. A new SVD is then
+performed on the component-injected forward model in
+order to replicate the distortion of the planet signal from
+projecting these components out, similar to Line et al.
+(2021). In contrast with Finnerty et al. (2023a), we do
+not negatively inject the forward model prior to removal
+of the SVD components, which significantly speeds the
+log-likelihood calculation. This choice makes a stronger
+assumption that repeating the SVD on the componentinjected model accurately reproduces the distortion of
+the observed planet signal, but has proven successful
+in previous work (e.g. Line et al. 2021). After the de-
+
+4
+
+Finnerty et al.
+
+Figure 1. Data detrending process for KPIC HD 189733 observations. The top row shows the raw time series, with significant
+frame-to-frame flux variations, tellurics, and blaze function effects. The colorbar for the top frame is the counts in the extracted
+1D spectrum. The second row shows the same data after scaling each exposure by its median and dividing each frame by the
+time-series median, with the colorbar indicating the median-normalized and continuum-subtracted flux level. The blaze and
+telluric signals are almost completely eliminated, but a significant time-varying fringe is clearly present. White pixels indicate
+data that have been masked. In the bottom panel, the fringe has been effectively removed by dropping the first 4 components
+of the SVD decomposition of the time series. The bottom colorbar shows the median-normalized, continuum-subtracted flux
+level after the decomposition.
+
+composition, points varying by more than 4× the MAD
+are masked. Previously, Finnerty et al. (2023a) found
+several orders of KPIC observations continued to show a
+fringing pattern that dominated over the Gaussian noise
+even at this stage of the analysis, which was removed by
+taking a final median division. In these observations,
+we do not see any evidence of similar residual fringing
+above the noise level (for example in the third panel of
+Figure 1), and therefore we omit this step.
+2.3. Atmospheric Retrieval
+The atmospheric retrieval framework is similar to that
+described in Finnerty et al. (2023a), though we have
+implemented several changes to improve the time-series
+detrending. We briefly summarize this framework for
+completeness. The fit parameters, priors, and retrieved
+values are listed in Table 2.
+As in Finnerty et al. (2023a), we use petitRADTRANS
+(Mollière et al. 2019, 2020) for the radiative-transfer
+model of the planetary atmosphere with 80 log-uniform
+spaced pressure layers between 102 and 10−6 bar.
+
+We use the 4-parameter pressure-temperature (P −
+T ) profile model from Guillot (2010), implemented in
+petitRADTRANS. From initial tests using the Madhusudhan & Seager (2009) 6-parameter P −T model previously
+used in Finnerty et al. (2023a), we found that multiple
+parameters were poorly constrained and showed complex degeneracies. The Guillot (2010) parameterization
+is more constraining in its physical assumptions, making it better-suited to the limited wavelength range of
+these observations and enabling looser, physically motivated priors for the P − T parameters. Retrieved
+molecular abundances were generally consistent between
+both parameterizations. At all pressures, we require
+100 K < T < 3000 K for physical consistency and to
+avoid hitting the bounds of our opacity tables. We also
+include a grey cloud deck and use the scattering mode
+of petitRADTRANS.
+We fit for vertically-fixed abundances (not necessarily in chemical equilibrium) of H2 O, 12 CO, CH4 , NH3 ,
+HCN, H2 S, and the 13 CO/12 CO ratio. For H2 O, 12 CO,
+and 13 CO we used the high-temperature opacity tables
+
+Metallicity and C/O of HD 189733 b
+described in Finnerty et al. (2023a). For CH4 , we used
+the opacity table computed in Xuan et al. (2022) from
+the Hargreaves et al. (2020) linelist. For NH3 (linelist:
+Yurchenko et al. 2011), HCN (linelist: Harris et al. 2006;
+Barber et al. 2014), and H2 S (linelist: Rothman et al.
+2013), we used the petitRADTRANS high-resolution opacity tables described in Mollière & Snellen (2019). Collision induced absorption (CIA) from H2 −H2 and H2 −He
+are also included. We fit for the abundance of H2 ,
+though we do not include H2 line opacity. The remaining mass of the atmosphere is assumed to be helium.
+As we do not include H2 line opacity, the retrieved H2
+abundance reflects the best-fit mean-molecular weight
+via the impact on the CIA, rather than strengths of H2
+lines in the planetary spectrum. We use a PHOENIX
+model for the star with Teff = 5000 K, log g = 4.5, and
+[Fe/H] = 0.0, which has been broadened to v sin i = 1.8
+km s−1 (Polanski et al. 2022). While Finnerty et al.
+(2023a) fixed the size of the Gaussian broadening kernel to a value found by varying the kernel size for a
+fixed planet model and maximizing the likelihood, in
+this work we set the kernel width to σ = 1.2 pixels, slightly smaller than the expected value for the instrument, and apply a rotational broadening kernel to
+the atmospheric forward model using the fast technique
+described in Carvalho & Johns-Krull (2023) which accounts for the wavelength-dependence of the rotational
+kernel. The size of this kernel is a free parameter in
+the fit, allowing us to determine the best-fit line width
+accounting for coadd-induced LSF variations and the
+change in projected planetary velocity within a single
+coadd.
+The nested sampling was performed with dynesty
+(Speagle 2020) using 1200 live points, running to a
+∆ log z = 0.01 stopping criteria. The retrieval took approximately four days with 16 Intel E5-2670 CPU cores,
+totaling about 60 days of CPU time. The significant increase in runtime compared with Finnerty et al. (2023a)
+is a result of including scattering in the radiative transfer calculation.
+
+3. RESULTS
+
+Table 2 presents the priors and results from the retrieval, including both the maximum-likelihood and median retrieved values. We discuss the velocity parameters in Section 3.1, the P − T profile and thermal properties in Section 3.2, and the chemical abundances in
+Section 3.3. The full corner plot is included in Appendix
+A.
+
+5
+
+3.1. Velocity and winds
+The vsys − Kp diagram for the maximum-likelihood
+planet model is shown in Figure 2. Note that selfdivision of the planet spectrum results in substantial
+structure far from the planet peak, which prevents an
+accurate estimation of detection significance from dividing by the off-peak standard deviation. This effect
+can also be seen in Figure 6 of Finnerty et al. (2023a),
+and is a general feature of detrending schemes which
+rely on the velocity shift of planet features that is then
+compounded by the explicit dependence of the Brogi &
+Line (2019) log-likelihood function on the forward-model
+variance. As an alternative to estimate the detection
+strength, we use Wilks’ Theorem (Wilks 1938) with 17
+free parameters to estimate the significance of the detection compared with a flat planet model to be ∼ 6σ.
+Alternatively, we note that the off-peak structure is a
+strong function of Kp . Subtracting each column of the
+vsys − Kp by its median, while not statistically robust,
+mostly removes this structure and allows a more reliable
+estimate of the off-peak variance. Using the Kp < 0 values to estimate the standard deviation after this subtraction gives a detection strength of 7.8σ. More rigorously,
+the cross-correlation coefficient depends only indirectly
+on the model variance, and the variance of the crosscorrelation coefficient is therefore a weaker function of
+Kp , though self-division of the model still has some impact at small Kp . Computing the vsys − Kp diagram
+using the cross-correlation coefficient and dividing by
+the standard deviation of the Kp < 0 region gives a
+detection strength of 7.3σ near the retrieved maximumlikelihood velocity parameters.
+The retrieved planet velocity is blueshifted by several
+km s−1 . Based on the orbital phase sampling of the observations, we expect that the previously reported dayto-night wind would appear as a redshift. The apparent
+blueshift is still consistent with values in the literature
+(e.g. Boucher et al. 2021; Klein et al. 2023), but may
+suggest a more complicated circulation pattern than a
+single day-night wind. Alternatively, a number of other
+factors could bias our retrieved velocity, which we discuss in the next section.
+The broadening velocity reported in Table 2 is substantially larger than values previously reported for
+the planetary rotational velocity in the literature (e.g.
+−1
+3.4+1.3
+in Brogi et al. 2016) and is inconsistent
+−2.1 km s
+with the expectation that HD 189733 b be tidally locked,
+which would correspond to a rotational velocity of 2.6
+km s−1 . This is due to several simplifying assumptions
+in our handling of the KPIC LSF which are absorbed
+into a larger broadening velocity. Specifically, we assumed a smaller nominal LSF smaller than Finnerty
+
+6
+
+Finnerty et al.
+Name
+
+Symbol
+
+Prior
+
+Retrieved Max-L
+
+Retrieved Median
+
+log infrared opacity [cm g ]
+log infrared/optical opacity
+Internal temperature [K]
+Equilibrium temperature [K]
+Grey cloud pressure [bar]
+Kp offset [km s−1 ]
+vsys offset [km s−1 ]
+Velocity broadening kernel [km s−1 ]
+log H2 O mass-mixing ratio
+log CO mass-mixing ratio
+log CH4 mass-mixing ratio
+log NH3 mass-mixing ratio
+log HCN mass-mixing ratio
+log H2 S mass-mixing ratio
+log 13 CO/12 CO
+log H2 mass-mixing ratio
+Scale factor
+
+log κ
+log γ
+Tint
+Tequ
+log Pcloud
+∆Kp
+∆vsys
+vbroad
+log H2 O
+log CO
+log CH4
+log NH3
+log HCN
+log H2 S
+log13 COrat
+log H2
+scale
+
+Uniform(-3, 0)
+Uniform(-1.5,-0.3)
+Uniform(50, 300)
+Uniform(400,1500)
+Uniform(-2,1)
+Uniform(-40, 40)
+Uniform(-15, 15)
+Uniform(1,20)
+Uniform(-4, -0.3)
+Uniform(-4, -0.3)
+Uniform(-8,-1)
+Uniform(-8,-2)
+Uniform(-8,-2)
+Uniform(-8,-3)
+Uniform(-3, -0.3)
+Uniform(-0.4, -0.05)
+Uniform(0,5)
+
+-1.0
+-1.4
+140
+800
+-1.0
+6.4
+-7.3
+16.9
+-1.7
+-1.8
+-7.4
+-4.8
+-5.8
+-7.7
+-0.8
+-0.36
+4.9
+
+−1.1+0.4
+−0.4
+−1.3+0.3
+−0.2
+200+100
+−100
+800+100
+−100
+−0.3+0.9
+−0.6
+7.0+7.7
+−8.3
+−6.4+3.4
+−3.6
+16.0+1.0
+−1.0
+−2.0+0.4
+−0.4
++0.5
+−2.2−0.5
++1.0
+−6.7−0.9
++1.1
+−6.5−1.0
++1.4
+−5.4−1.7
++1.7
+−5.6−1.6
++0.4
+−1.0−0.8
+−0.26+0.13
+−0.10
+4.5+0.4
+−0.7
+
+Carbon/oxygen ratio
+Carbon abundance
+Oxygen abundance
+
+C/O
+[C/H]
+[O/H]
+
+Derived Parameters
+-
+
+0.32
+−2.6
+−2.1
+
+0.3 ± 0.1
+−3.1 ± 0.5
+−2.5 ± 0.4
+
+2 −1
+
+Table 2. List of parameters, priors, and results for atmospheric retrievals. The error bars on the retrieved medians
+correspond to the 68%/1σ confidence interval. In addition to these priors, we required both a non-inverted P − T
+profile and that the atmospheric temperature stay below 3000 K at all pressure levels. The full corner plot is included
+in Appendix A.
+
+et al. (2023a), allowing the retrieval to freely determine the best-fit line width. This helps account for LSF
+variations between coadded science spectra that result
+from the slight differences in LSFs between science fibers
+and the varying frame-to-frame coupling efficiency, and
+can also help account for the line smearing due to the
+planet’s motion within a coadd. While this prevents us
+from actually measuring the physical rotational speed of
+HD 189733 b, the tightly constrained posterior suggests
+these data have sufficient sensitivity to the planetary
+line shapes that future analyses will be able to measure
+v sin i for hot Jupiters.
+3.2. Thermal properties
+Figure 3 shows the retrieved P − T profile, emission contribution function, maximum-likelihood spectrum, and opacities of the major species. While several
+of the P −T parameters are poorly constrained in the 1D
+marginalized posteriors, repeated draws from the posterior yield a consistent set of profiles, suggesting the P −T
+profile is over-parameterized for the available data, but
+is well-constrained in the physically significant space.
+
+The retrieved P − T profile is slightly cooler than previous theoretical models for HD 189733 b (e.g. Tsai et al.
+2021). This may contribute to the preference for larger
+values of the overall multiplicative scale factor applied
+to the model planet spectrum, which results in an overall flux level consistent with the expected equilibrium
+temperature for HD 189733 b (Figure 3, middle panel).
+Alternatively, lower cloud pressures could be counteracted by increasing the scale factor in order to maintain the effective strength of the planet lines relative
+to the stellar continuum. Additionally, Finnerty et al.
+(2023a) found in simulations that this retrieval framework prefers larger values of the scale factor, likely due
+to artifacts in the data processing.
+Due to this uncertainty, we ran an additional retrieval
+with a Uniform(0,10) prior on the scale factor. The scale
+factor was again close to the upper bound, and the retrieved P − T profile was even colder. However, the retrieved abundances were consistent at the 1σ level and
+the flux level of the maximum-likelihood planet model
+was consistent to within ∼ 10% for both retrievals. Initial analysis of another hot Jupiter observed with KPIC
+
+7
+
+Metallicity and C/O of HD 189733 b
+
+Figure 2. vsys − Kp diagram for the maximum-likelihood model. The planet is clearly detected, though with a significant
+blueshift compared to the expectation indicated in dashed red. The detrending process suppresses planet features at small Kp ,
+producing the feature centered on Kp = 0, where the planet model is a flat line after detrending. Compared with this null case,
+the maximum-likelihood model is preferred by ∆ log L = 39, equivalent to ∼ 6σ using Wilks’ Theorem (Wilks 1938) with 17
+free parameters. Note that the significant off-peak structure prevents accurate estimation of detection significance from division
+by the standard deviation far from the planet feature.
+
+(Finnerty et al. in prep.) is also showing a similar preference for a higher-than-expected scale factor that is
+countered by a cooler-than-expected P − T profile to
+match the expected continuum level. This strongly suggests our free retrieval framework has limited sensitivity
+to absolute temperature from the K-band data alone,
+but that this uncertainty does not significantly impact
+the retrieved atmospheric composition. Finally, we also
+note that residual continuum slopes or offsets in either
+the data or the model could also result in a spurious preference for a larger scale factor. In this case, the scale
+factor parameter is attempting to replicate the continuum offset, while the P − T profile is shifted in order to
+preserve the correct line strength relative to the scaled
+continuum.
+3.3. Chemical composition
+Of the included species, we obtain bounded constraints only for CO and H2 O. Of the remaining species,
+we obtain upper limits on CH4 , NH3 , and HCN, though
+we note that the marginalized HCN posterior shows
+weak preference for log HCN ∼ −4.8. These species all
+have opacities comparable to that of the 2.3 µm CO
+bandhead in at least one of the observed NIRSPEC orders, suggesting these species would have been detected
+if present in significant abundances. While H2 S is effectively unconstrained, the opacity table used has a gap
+from 2.25−2.35 µm, which may preclude detection. The
+
+retrieved posterior also prefers a very high 13 CO/12 CO
+ratio, peaking at ∼ 10−0.8 , though with a substantial
+tail to lower values. We include detection maps for
+H2 O, CO, CH4 , and 13 CO in Appendix B, as well as
+a discussion of the challenges associated with accurately
+estimating single-molecule detection strength.
+4. DISCUSSION
+
+4.1. Comparison to previous results
+The extensive existing literature on HD 189733 b provides a basis for comparison with our retrieval results.
+To more easily facilitate comparison to other results, we
+note that the median retrieved values values reported
+in Table 2 are equivalent to Kp = 160 ± 8 km s−1 ,
+log COVMR = −3.3±0.5, and log H2 OVMR = −2.9±0.4.
+The remainder of this paper will continue to use massmixing ratios for molecular abundances.
+Klein et al. (2023) analyzed high-resolution infrared
+transmission spectra from CFHT/SPIROU (Donati
+et al. 2020) to perform an atmospheric retrieval of the
+H2 O abundance and P −T profile using the same Guillot
+(2010) parameterization with a grey cloud deck. Klein
+et al. (2023) report Kp , vsys , and Teq in good agreement
+with the values in Table 2, and log H2 O = −2.95+0.75
+−0.53 ,
+slightly smaller than the value in Table 2, while reporting a larger value for the cloud-top pressure log Pcloud =
+0.479+1.02
+−1.06 . We note that the corner plots for both retrievals indicate a degeneracy between the cloud pres-
+
+8
+
+Finnerty et al.
+
+Figure 3. Retrieved P − T profile (top left), maximum-likelihood emission contribution function (top right), maximumlikelihood planet spectrum (middle), and opacities for H2 O, CO, NH3 , and CH4 (bottom). The observed NIRSPEC orders are
+shaded in grey. In addition to the maximum-likelihood and median P − T profiles, the top left also includes the corresponding
+cloud top pressures as dashed horizontal lines and the P − T profiles from 100 draws from the retrieved posterior. While
+several parameters are poorly constrained in the corner plots, the actual P − T -profiles follow a tight distribution. The emission
+contribution function shows the emission mostly arises near 100 mbar, just above the cloud deck, with contribution from higher
+altitudes in the CO line cores. The dashed blue line plotted with the maximum-likelihood spectrum shows the flux from a 1200
+K blackbody, which as expected is comparable to the retrieved planet flux. The slope of the retrieved spectrum differs from a
+blackbody as a result of CO and especially H2 O absorption features at the red end of the K-band. Our retrievals provide only
+upper limits on NH3 and CH4 abundances despite these species’ substantial opacity across the entire observed band, suggesting
+that the limits indicate a real absence of these species.
+
+Metallicity and C/O of HD 189733 b
+sure and molecular abundances, with greater pressures
+corresponding to lower abundances, potentially explaining the minor discrepancy in these parameters.
+The data analyzed in Klein et al. (2023) were originally described in Boucher et al. (2021), who reported a
+somewhat lower H2 O abundance, higher cloud pressure,
+and lower temperature. Their corner plots also show a
+degeneracy between the abundance, cloud-top pressure,
+and temperature which could explain the discrepancy.
+The consistency of this degeneracy, regardless of analysis framework, suggests a need for analyses covering
+a broader wavelength range that can better constrain
+cloud properties.
+Constraints on the atmospheric CO abundance of HD
+189733 b have been more elusive. de Kok et al. (2013)
+reported the first CO detection for HD 189733 b, also
+based on K-band emission spectroscopy, but did not report an abundance due to uncertainties concerning the
+impact of hazes. Brogi & Line (2019) re-analyzed the
+de Kok et al. (2013) observations of HD 189733 b to retrieve CO and H2 O, but obtained only lower and upper
+limits, respectively. The analysis presented in Section
+3 is the first simultaneous determination of CO, CH4 ,
+and H2 O abundances in the atmosphere of HD 189733
+b suitable for constraining the atmospheric C/O ratio.
+Several JWST programs have obtained spectroscopy of
+HD 189733 b in both near and mid infrared wavelengths
+(GO 1633, PI Deming; GO 2001, PI Min; GO 2021, PI
+Kilpatrick & Kataria), which should provide a second,
+independent estimate of the atmospheric metallicity and
+C/O ratio (including the impact of CO2 ) to compare
+with our results.
+
+4.2. Winds and circulation
+Compared with the nominal values in Table 1, the
+retrieved ∆Kp and ∆vsys yield a blueshift of 8 km s−1
+at the start of the observation sequence, increasing to
+10 km s−1 by the end. While wind speeds as high as 8
+km s−1 have been reported for HD 189733 b from transmission observations of sodium lines (Wyttenbach et al.
+2015), other observations in the near-infrared have preferred a windspeed of 2 km s−1 (Brogi et al. 2016), while
+still other infrared transmission analyses have reported
+Kp and vsys values compatible with those reported in
+Table 2 (Boucher et al. 2021; Klein et al. 2023). We
+expect that a day-to-night wind would appear as a redshift in post-eclipse emission observations, rather than a
+blueshift. Similarly, we would expect the hotter dayside
+dominating the overall emission signal of the rotating
+planet to lead to a slight additional redshift. Improved
+orbital phase coverage may be required to directly con-
+
+9
+
+strain the wind speeds and 3D circulation on HD 189733
+b from high-resolution spectroscopy alone.
+Factors other than planetary winds could be contributing to the observed blueshift. The velocity shift
+is too large to be easily explained by an error in the orbital phase, particularly given the precision of the transit
+time for HD 189733 b. Similarly, we expect our wavelength solution to be reliable to ∼ 100 m s−1 , substantially better than the observed shift. Rasmussen et al.
+(2023) demonstrated that the shift in planetary lines
+within a science exposure can produce a blueshift of several km s−1 , though we expect this effect to be minimal
+given the < 1 km s−1 velocity shift between successive
+spectra in the time series. However, we did not attempt to account for the wavelength-dependence or nonGaussian wings of the NIRSPEC line-spread function
+(López et al. 2020), potentially leading to a model mismatch in the line shapes that could bias the retrieved velocities. A laser frequency comb compatible with KPIC
+is scheduled for deployment in late 2023, which, when
+completed, should enable the more robust calibration of
+the line-spread function required to interpret these types
+of velocity offsets as physical wind speeds or 3D effects.
+We note that a similar blueshift was also reported in
+Finnerty et al. (2023a) for WASP-33 b, which may indicate a systematic effect in the retrieval pipeline.
+While we included a rotational broadening kernel in
+our fit, our approach to the instrumental broadening
+makes this effectively a nuisance parameter rather than
+a reliable estimate of the planetary v sin i. As discussed
+above, we ignore both the wavelength-dependence and
+non-Gaussian shape of the line-spread function, as well
+as the impact of line smearing from the change in planet
+velocity within an exposure. To account for this, we
+chose a slightly smaller than expected Gaussian kernel
+for the instrument profile, and allowed a larger rotational kernel to make up the difference based on the
+actual observed line widths after coadding fibers. Future improvements to our retrieval pipeline will include a
+wavelength-dependent instrument profile similar to that
+used by Wang et al. (2021) to measure v sin i for brown
+dwarf companions and directly-imaged planets observed
+with KPIC. Combined with the use of the laser frequency comb to constrain relative changes in the LSF
+across the NIRSPEC detector, this should enable robust
+measurements of v sin i for hot Jupiters in the future
+with KPIC.
+4.3. CH4 and photochemistry
+Similar to Finnerty et al. (2023a), we compare our retrieved abundances with the results of the equilibrium
+chemistry calculator easyCHEM (Mollière et al. 2017, Lei
+
+10
+
+Finnerty et al.
+
+Figure 4. Retrieved molecular abundances (solid lines,
+1σ shaded) compared with the equilibrium abundances estimated from easychem (dashed lines). The equilibrium abundances are consistent with C/O = 0.25 and [M/H] = +0.05,
+both slightly below the values obtained from the gas-phaseonly retrieval. The equilibrium model predicts H2 S and CH4
+abundances substantially greater than the retrieved upper
+limits. These species may be photochemically depleted.
+
+et al. in prep.) for the retrieved P − T profile. Figure 4
+plots the equilibrium vertical abundance profiles with
+the constant vertical abundances from our retrievals.
+The retrieved CO and H2 O abundances are a good
+match to the equilibrium predictions for C/O = 0.25
+and [M/H] = 0.05, suggesting the gas-phase retrieval
+may be slightly overestimating the atmospheric metallicity. Both H2 O and CO abundances are roughly constant
+with height in equilibrium, validating the constant-withaltitude assumption in our retrieval and indicating that
+the potential biases resulting from high-altitude H2 O depletion in ultra-hot Jupiters (Brogi et al. 2023) are not
+a factor for HD 189733 b.
+The cumulative distribution function (CDF) of the retrieved CH4 posterior indicates log CH4 < −4.6 with
+99% confidence. However, Figure 4 indicates that in
+chemical equilibrium for the retrieved P − T profile, the
+CH4 mass fraction should be > 10−4 over nearly the entire pressure range probed by the KPIC observations in
+order to match the retrieved H2 O and CO abundances.
+We caution that the retrieved P − T profile in Figure
+3 is somewhat colder than expected in the upper atmosphere, which may lead to an overprediction of CH4
+when assuming chemical equilibrium. While previous
+attempts at CH4 detection in hot Jupiters have faced
+challenges with linelist accuracy, we use an opacity table based on the recent Hargreaves et al. (2020) linelist
+which has been validated on brown dwarfs of similar ef-
+
+fective temperature (Tannock et al. 2022). This opacity
+table has also previously been used to successfully measure the CH4 abundance in a brown dwarf companion
+from KPIC observations at a mixing ratio comparable
+to that expected in HD 189733 b (Xuan et al. 2022).
+This suggests that the retrieved upper limit on CH4 is
+due to a real absence of the expected CH4 , rather than
+a linelist issue.
+Depletion of CH4 could be due to photochemistry. We
+assessed this possibility using the VULCAN chemical kinetics code (Tsai et al. 2021). We used the default
+P −T /Kzz profile for HD 189733 b included with VULCAN
+and described in Tsai et al. (2021), which is slightly hotter than our retrieved profile in the upper atmosphere,
+the SNCHO photochemistry network, and the C/H and
+O/H set to the retrieved medians. All other settings
+were unchanged from the VULCAN defaults. VULCAN predicts a roughly constant CH4 mass fraction of ∼ 10−5
+from at pressures between approximately 1 and 10−3
+bar. Over the same pressure range, the NH3 mass fraction is predicted to be ∼ 10−4 . The abundance of both
+species rapidly drops above 1 mbar, which may bias
+the abundances obtained from a free retrieval assuming
+constant abundance with pressure towards lower values,
+similar to the impact of water depletion in the upper atmospheres of ultra-hot Jupiters discussed in Brogi et al.
+(2023).
+From the retrieved posterior, we obtain 99% upper
+limits log CH4 < −4.6 and log NH3 < −4.5, suggesting the current KPIC observations are not quite sensitive enough to make a definitive (non)detection at
+the VULCAN-predicted abundances. Both CH4 and NH3
+have significant opacity throughout the NIR. Incorporating additional data such as high-resolution L-band
+observations from KPIC phase III may improve sensitivity to these species and enable tests of photochemical
+models in the future. Additionally, incorporating fluxcalibrated broad-band medium-resolution observations
+from JWST would significantly improve constraints on
+absolute abundances compared with high-resolution observations alone, and also enable constraints on species
+which lack features easy to observe from the ground,
+such as CO2
+4.4. 13 CO enrichment
+While the CO isotopologue ratio is not wellconstrained in the retrieval, comparing the loglikelihood of the maximum-likelihood model with and
+without 13 CO indicates the presence of 13 CO is favored
+at ∼ 3σ. The marginalized posterior shows a clear preference for high levels of 13 CO enrichment compared with
+both the solar system value of 12 C/13 C ∼ 89 and local
+
+Metallicity and C/O of HD 189733 b
+interstellar value of 12 C/13 C ∼ 68 (Woods & Willacy
+2009; Milam et al. 2005), but with a long tail that is still
+consistent with the interstellar value at 1σ. Previously,
+Finnerty et al. (2023a) and Line et al. (2021) reported
+indications of 13 CO enrichment in hot Jupiter atmospheres compared with the local ISM. These estimates
+are substantially less than the 12 CO/13 CO ∼ 10+53
+−6
+median retrieved for HD 189733 b, and were instead
+broadly consistent with the level of isotopic fractionation expected in the midplanes of protoplanetary disks
+(Woods & Willacy 2009).
+Carbon isotopologue constraints have also been obtained for widely separated companions. Zhang et al.
+(2021a) found a roughly solar value for the 12 CO/13 CO
+ratio in a young field brown dwarf and suggested a formation process with minimal preferential accretion of
+13
+CO-enriched material such as direct gravitational collapse. In contrast, 13 CO enrichment has been reported
+for a young accreting super-Jupiter (Zhang et al. 2021b),
+possibly suggesting preferential accretion of 13 C via fractionated ices. The enrichment reported in Zhang et al.
+(2021b) is similar to the values reported in Line et al.
+(2021) for WASP-77Ab and Finnerty et al. (2023a) for
+WASP-33b, still less than the preferred value of ∼ 10
+for HD 189733 b.
+The potential prevalence of 13 CO enrichment in hot
+Jupiters observed to-date suggests a common process in
+the formation or evolution of these planets. Accretion of
+fractionated ices appears to be consistent with the values
+reported by Line et al. (2021) and Finnerty et al. (2023a)
+(Woods & Willacy 2009), but may not be sufficient to
+explain the 12 CO/13 CO ∼ 10 preference seen in our HD
+189733 b retrieval. Additional observational and modeling work is required to constrain the 12 CO/13 CO ratios
+of host stars and understand the general prevalence of
+this 13 CO enrichment, and the potential extreme case of
+HD 189733 b in particular.
+4.5. C/O and metallicity
+The posteriors for C/O, C/H, and O/H derived from
+the retrieval are plotted in Figure 5. As in previous
+high-resolution studies (e.g. Xuan et al. 2022; Finnerty
+et al. 2023a), the ratio of species is better constrained
+than the absolute abundances, giving C/O = 0.3 ± 0.1,
+log C/H = −3.1±0.5, and log O/H = −2.5±0.4. Precise
+abundances for HD 189733 A were previously reported
+in Polanski et al. (2022), enabling a robust comparison
+between the composition of the star and the planetary
+atmosphere. The CDFs of the distributions in Figure 5
+give a sub-stellar C/O at 99.8% confidence, super-stellar
+C/H at 84% confidence, and super-stellar O/H at 99.4%
+confidence. Comparison to equilibrium models suggests
+
+11
+
+Figure 5. Retrieved C/O, C/H, and O/H posteriors. The
+median value is indicated in solid red, with the upper and
+lower bounds of the 68% confidence interval in dotted red.
+Stellar values from Polanski et al. (2022) are shown in dashdot blue. The retrieved C/O ratio is substantially sub-stellar,
+while the carbon and oxygen abundances are both superstellar.
+
+the gas-only retrieval may be slightly overestimating the
+total atmospheric metallicity, but sub-solar metallicities
+are still disfavored. These results indicate the atmosphere of HD 189733 b is compositionally distinct from
+the host star.
+The combination of substellar-C/O and super-stellar
+metallicity was suggested to be an indicator of significant post-formation ice accretion by Öberg et al. (2011).
+Madhusudhan et al. (2014) found that low-C/O, metalenriched atmospheres could be indicative of either core
+accretion followed by disk migration or formation at
+wide separations via gravitational instability followed
+by disk-free migration. Subsequently, Madhusudhan
+et al. (2017) found that such an atmospheric composition could also be the result of core erosion or late
+planetesimal accretion.
+Core accretion should lead to atmospheric metal enrichment in giant planets (Thorngren et al. 2016), including a trend between planet mass and metal enrichment relative to the host star that is consistent with
+our reported values for HD 189733 b (Cridland et al.
+2019). This process is also predicted to produce an inverse correlation between atmospheric metallicity and
+C/O (Espinoza et al. 2017; Cridland et al. 2019; Khorshid et al. 2022), though this trend may not hold in the
+
+12
+
+Finnerty et al.
+
+presence of pebble drift (Booth et al. 2017). These models can predict the observed composition of HD 189733
+b as a result of accreting a significant (∼ 10%) fraction
+of the total planetary mass as solids relatively late in the
+formation process, with radial pebble drift not substantially altering the overall C/O of this material. Such a
+scenario may also be consistent with the extremely high
+13
+CO enrichment suggested by the retrieval, which could
+be explained through late accretion of a large amount of
+highly fractionated ice.
+
+5. SUMMARY AND CONCLUSIONS
+
+We performed a Bayesian retrieval on high-resolution
+K-band observations of HD 189733 b from Keck/KPIC,
+successfully constraining the abundances of CO and
+H2 O and placing upper limits on the atmospheric mass
+fractions of CH4 , NH3 , and HCN. The retrieved abundances yield an atmospheric C/O = 0.3 ± 0.1 for HD
+189733 b, substantially less than the stellar C/O ratio, and a stellar-to-superstellar atmospheric metallicity.
+This composition could be explained by the accretion of
+a large amount of solid material late in the planet formation process, possibly as a result of disk migration,
+which could also produce a well-aligned orbit with respect to the stellar rotation.
+We do not detect CH4 in the atmosphere of HD 189733
+b. While this is incompatible with the retrieved P − T
+profile in chemical equilibrium, the upper limits we obtained may be consistent with models which incorporate
+atmospheric photochemistry. Additional observations
+with a wider wavelength coverage will improve sensitivity to both CH4 and NH3 , enabling direct tests of
+photochemical models, haze formation mechanisms, and
+measurement of the N/O ratio – providing deeper insight
+into the formation and evolution of the HD 189733 planetary system.
+
+We thank the anonymous referee whose detailed and
+insightful comments improved the quality of this paper. L. F. is a member of UAW local 2865. L.F.
+acknowledges the support of the W.M. Keck Foundation, which also supports development of the KPIC facility data reduction pipeline. The contributed Hoffman2 computing node used for this work was supported
+by the Heising-Simons Foundation grant #2020-1821.
+Funding for KPIC has been provided by the California Institute of Technology, the Jet Propulsion Laboratory, the Heising-Simons Foundation (grants #2015-129,
+#2017-318, #2019-1312, #2023-4597, #2023-4598), the
+Simons Foundation (through the Caltech Center for
+Comparative Planetary Evolution), and the NSF under grant AST-1611623. D.E. is supported by a NASA
+Future Investigators in NASA Earth and Space Science and Technology (FINESST) fellowship under award
+#80NSSC19K1423. D.E. also acknowledges support
+from the Keck Visiting Scholars Program (KVSP) to
+install the Phase II upgrades required for KPIC VFN.
+This work used computational and storage services
+associated with the Hoffman2 Shared Cluster provided
+by UCLA Institute for Digital Research and Education’s Research Technology Group. L.F. thanks Briley
+Lewis for her helpful guide to using Hoffman2, and Paul
+Mollière for his assistance in adding additional opacities
+to petitRADTRANS.
+The data presented herein were obtained at the W. M.
+Keck Observatory, which is operated as a scientific partnership among the California Institute of Technology,
+the University of California and the National Aeronautics and Space Administration. The Observatory was
+made possible by the generous financial support of the
+W. M. Keck Foundation. The authors wish to recognize
+and acknowledge the very significant cultural role and
+reverence that the summit of Mauna Kea has always
+had within the indigenous Hawaiian community. We
+are most fortunate to have the opportunity to conduct
+observations from this mountain.
+This research has made use of the NASA Exoplanet
+Archive, which is operated by the California Institute
+of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet
+Exploration Program.
+
+Facilities: Keck:II(NIRSPEC/KPIC)
+Software: astropy (Astropy Collaboration et al.
+2013, 2018), dynesty (Speagle 2020), corner (Foreman-
+
+Metallicity and C/O of HD 189733 b
+
+13
+
+Mackey 2016), VULCAN (Tsai et al. 2021) petitRADTRANS
+(Mollière et al. 2019, 2020)
+APPENDIX
+
+A. CORNER PLOTS
+
+Figure 6 presents the full corner plot from the retrieval for completeness. We discuss the retrievals in Section 3,
+including poorly constrained and degenerate parameters. The units, priors, and retrieved quantity are listed in Table
+2
+B. MOLECULAR DETECTION MAPS
+
+Figure 7 presents vsys −Kp diagrams for each detected species calculated using a leave-one-out approach. As shown in
+Figure 3, strong, broad absorption by CO and H2 O cause significant changes to the overall shape of the planetary SED,
+particularly beyond ∼ 2.35µm. This presents a challenge when using single-molecule templates to assess detection
+strength, as the resulting inaccuracies in the continuum level can make it impossible for a single-molecule template to
+reproduce the observed relative fluxes between lines, particularly if other parameters are held fixed.
+A slightly more reliable approach is to calculate vsys − Kp diagram for the maximum-likelihood model as well as
+the vsys − Kp diagram for a model omitting the molecule of interest. The difference between these two maps is the
+change in the log-likelihood that can be attributed to the presence of the omitted species. This approach will still
+be inaccurate in the case of e.g. H2 O and CO whose omission has a significant impact on the continuum, but should
+provide a more accurate estimate for the detection strength of trace species. Taking the difference of the two maps
+should also largely remove the self-division artifact seen at Kp = 0 in Figure 2, though the resulting map will show
+a bias towards higher values of Kp . This bias arises from self-removal of the planet model during detrending and is
+increased by the explicit dependence of the Brogi & Line (2019) log-likelihood function on the model variance. The
+detrending process used to remove continuum and telluric features reduces the model variance as Kp decreases and the
+self-division effect of the median division and the self-subtraction effect of the SVD remove more of the planet model.
+As a result, we expect that the apparent strength of noise features to increase with increasing Kp when assuming a
+constant variance for the entire map, and that planetary features will show a bias towards higher Kp in difference
+maps compared with computing log L directly.
+These effects can be seen in Figure 7. H2 O is detected at ∼ 3.8σ near the expected velocity, while CO is detected
+at ∼ 5σ but with a shift towards larger Kp . CH4 is not significantly detected, as expected, and a weak (∼ 3σ)
+feature is present in the 13 CO map near the maximum-likelihood velocities, but is not strong enough to constitute
+an independent detection, particularly given the presence of large-amplitude features at high Kp . The H2 O and CO
+detections are weaker than would be expected based off of the all-molecule model, likely due to the impact of these
+species on the planet continuum. However, 13 CO is significantly less abundant and will have a much smaller impact
+on the planetary continuum level. Consistent with this, the 13 CO feature in the vsys − Kp map is similar in strength
+to the expectation from Wilks’ Theorem in Section 4.4.
+Consistent with previous high-resolutions studies of other hot Jupiters (Line et al. 2021; Finnerty et al. 2023a), 13 CO
+is not independently detected in the vsys − Kp space, but the presence of 13 CO is favored by ∼ 3σ over a model without
+13
+CO. As discussed above, estimating the detection strength from the vsys − Kp diagram poses a number of challenges
+that are particularly acute for trace species which do not produce a strong peak to begin with. The repeated tentative
+detection of 13 CO across multiple targets highlights the need for improved techniques to quantitatively estimate
+detection strengths for high-resolution observations.
+
+14
+
+Finnerty et al.
+2 1
+log = -1.1+0.4
+0.4 cm g
+
+1.2
+1.6
+
+log
+
+0.8
+
+0.4
+
+log = -1.3+0.3
+0.2
+
+0
+20
+0
+
+15
+
+0
+
+Tint
+
+25
+
+0
+
+30
+
+0
+
+Tint = 200+100
+100 K
+
+00
+10
+75
+
+0
+
+Tequ
+
+12
+
+50
+
+15
+
+00
+
+10
+
+Tequ = 800+100
+100 K
+
+0.0
+0.6
+1.2
+
+1
+Kp = 7.0+7.6
+8.2 km s
+
+Kp
+
+20
+
+0
+
+20
+
+40 1.8
+
+logPcloud
+
+0.6
+
+50
+
+0
+
+logPcloud = -0.3+0.9
+0.6 bar
+
+0
+6
+
+vsys
+
+6
+
+12
+
+1
+vsys = -6.5+3.4
+3.5 km s
+
+12
+8
+
+logH2O = -2.0+0.4
+0.4 MMR
+
+1.6
+2.4
+3.2
+
+logH2O
+
+0.8
+
+4
+
+vbroad
+
+16
+
+20 12
+
+1
+vbroad = 16.1+0.9
+1.0 km s
+
+1.6
+2.4
+3.2
+
+logCO
+
+0.8
+
+logCO = -2.2+0.5
+0.5 MMR
+
+3.0
+4.5
+6.0
+
+logNH3 = -6.5+1.1
+1.0 MMR
+
+4.5
+6.0
+
+logHCN = -5.4+1.4
+1.7 MMR
+
+4.5
+6.0
+
+logH2S = -5.6+1.7
+1.6 MMR
+
+4.5
+6.0
+
+log13COrat = -1.0+0.4
+0.8
+
+0.6
+1.2
+1.8
+2.4
+
+H2 = -0.26+0.13
+0.1 MMR
+
+0.1
+4
+0.2
+0.3
+
+2
+
+H2
+
+6
+
+0.0
+8
+
+log13COrat
+
+0.0 7.5
+
+logH2S
+
+3.0
+
+7.5
+
+logHCN
+
+3.0
+
+7.5
+
+logNH3
+
+3.0
+
+7.5
+
+logCH4
+
+1.5
+
+logCH4 = -6.7+1.0
+0.9 MMR
+
+3
+2
+
+Tequ
+
+logPcloud
+
+vsys
+
+logH2O
+
+logCO
+
+logCH4
+
+logNH3
+
+logHCN
+
+logH2S
+
+log13COrat
+
+5
+
+4
+
+8
+0.0
+
+3
+
+6
+0.1
+
+2
+
+4
+0.2
+
+H2
+
+1
+
+2
+0.3
+
+1.2
+
+0.6
+0.0
+
+1.8
+
+2.4
+
+3.0
+
+4.5
+
+6.0
+
+7.5
+
+3.0
+
+4.5
+
+6.0
+
+7.5
+
+3.0
+
+4.5
+
+6.0
+
+7.5
+
+1.5
+
+3.0
+
+4.5
+
+6.0
+
+7.5
+
+0.8
+
+1.6
+
+2.4
+
+3.2
+
+0.8
+
+1.6
+
+20
+
+2.4
+
+3.2
+
+8
+
+vbroad
+
+16
+
+4
+
+12
+
+12
+
+6
+
+6
+
+0
+
+12
+
+40
+
+20
+
+0
+
+Kp
+
+20
+
+0.6
+
+1.2
+
+0
+
+0.6
+0.0
+
+0
+
+25
+
+0
+
+20
+
+0.4
+
+0.8
+
+15
+
+Tint
+
+0
+30
+0
+50
+0
+75
+0
+10
+00
+12
+50
+15
+00
+1.8
+
+log
+
+10
+
+1.2
+
+1.6
+
+1.2
+
+log
+
+0.6
+0.0
+
+1.8
+
+2.4
+
+1
+
+scale
+
+4
+
+5
+
+scale = 4.5+0.4
+0.7
+
+scale
+
+Figure 6. Full corner plot for the retrieval presented in Section 3. Red solid lines indicate the medians, while red dashed lines
+indicate the bounds of the marginalized 68% confidence interval. We discuss these results in Section 3.
+
+Metallicity and C/O of HD 189733 b
+
+15
+
+Figure 7. vsys − Kp diagrams for H2 O, CO, CH4 , and 13 CO. Dashed red lines indicate the nominal values of the planetary
+velocity parameters, and the red dot indicates the maximum-likelihood values for the full model. These maps were made by
+subtracting a map omitting each species from a map made using the maximum-likelihood model, in order to better account for
+the impact of other atmospheric species on the continuum. Significance was estimated by dividing each map by the standard
+deviation of the Kp < 0 region. Continuum impacts are still significant, leading to weaker-than-expected detections of H2 O
+and CO and biasing the CO velocity. These effects are less important for lower-abundance species. As expected based on the
+retrieved posteriors, we do not detect CH4 , and 13 CO shows a weak (∼ 3σ) feature near the expected planet velocity. This
+13
+CO feature does not constitute and independent detection, but the inclusion of 13 CO is favored over a 12 CO-only model at
+∼ 3σ, consistent with other results for 13 CO in hot Jupiter atmospheres (Line et al. 2021; Finnerty et al. 2023a)
+
+16
+
+Finnerty et al.
+REFERENCES
+
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Booth, R. A., Clarke, C. J., Madhusudhan, N., & Ilee, J. D.
+2017, MNRAS, 469, 3994, doi: 10.1093/mnras/stx1103
+Boucher, A., Darveau-Bernier, A., Pelletier, S., et al. 2021,
+The Astronomical Journal, 162, 233,
+doi: 10.3847/1538-3881/ac1f8e
+Bouchy, F., Udry, S., Mayor, M., et al. 2005, A&A, 444,
+L15, doi: 10.1051/0004-6361:200500201
+Brogi, M., de Kok, R. J., Albrecht, S., et al. 2016, ApJ,
+817, 106, doi: 10.3847/0004-637X/817/2/106
+Brogi, M., Giacobbe, P., Guilluy, G., et al. 2018, A&A, 615,
+A16, doi: 10.1051/0004-6361/201732189
+Brogi, M., & Line, M. R. 2019, AJ, 157, 114,
+doi: 10.3847/1538-3881/aaffd3
+Brogi, M., Emeka-Okafor, V., Line, M. R., et al. 2023, AJ,
+165, 91, doi: 10.3847/1538-3881/acaf5c
+Cabot, S. H. C., Madhusudhan, N., Hawker, G. A., &
+Gandhi, S. 2019, MNRAS, 482, 4422,
+doi: 10.1093/mnras/sty2994
+Carvalho, A., & Johns-Krull, C. M. 2023, Research Notes of
+the American Astronomical Society, 7, 91,
+doi: 10.3847/2515-5172/acd37e
+Cridland, A. J., van Dishoeck, E. F., Alessi, M., & Pudritz,
+R. E. 2019, A&A, 632, A63,
+doi: 10.1051/0004-6361/201936105
+Cutri, R. M., Skrutskie, M. F., van Dyk, S., et al. 2003,
+VizieR Online Data Catalog, II/246
+de Kok, R. J., Brogi, M., Snellen, I. A. G., et al. 2013,
+A&A, 554, A82, doi: 10.1051/0004-6361/201321381
+Delorme, J.-R., Jovanovic, N., Echeverri, D., et al. 2021,
+Journal of Astronomical Telescopes, Instruments, and
+Systems, 7, 035006, doi: 10.1117/1.JATIS.7.3.035006
+Deming, D., Harrington, J., Seager, S., & Richardson, L. J.
+2006, ApJ, 644, 560, doi: 10.1086/503358
+Désert, J.-M., Lecavelier des Etangs, A., Hébrard, G., et al.
+2009, ApJ, 699, 478, doi: 10.1088/0004-637X/699/1/478
+Donati, J. F., Kouach, D., Moutou, C., et al. 2020,
+MNRAS, 498, 5684, doi: 10.1093/mnras/staa2569
+Echeverri, D., Jovanovic, N., Delorme, J.-R., et al. 2022, in
+Ground-based and Airborne Instrumentation for
+Astronomy IX, ed. C. J. Evans, J. J. Bryant, &
+K. Motohara, Vol. 12184, International Society for Optics
+and Photonics (SPIE), 121841W, doi: 10.1117/12.2630518
+
+Espinoza, N., Fortney, J. J., Miguel, Y., Thorngren, D., &
+Murray-Clay, R. 2017, ApJL, 838, L9,
+doi: 10.3847/2041-8213/aa65ca
+ExoFOP. 2019, Exoplanet Follow-up Observing Program TESS, IPAC, doi: 10.26134/EXOFOP3
+Finnerty, L., Schofield, T., Delorme, J.-R., et al. 2022, in
+Ground-based and Airborne Instrumentation for
+Astronomy IX, ed. C. J. Evans, J. J. Bryant, &
+K. Motohara, Vol. 12184, International Society for Optics
+and Photonics (SPIE), 121844Y, doi: 10.1117/12.2630276
+Finnerty, L., Schofield, T., Sappey, B., et al. 2023a, AJ,
+166, 31, doi: 10.3847/1538-3881/acda91
+Finnerty, L., Horstman, K., Ruffio, J.-B., et al. 2023b, in
+Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 12680, Society of
+Photo-Optical Instrumentation Engineers (SPIE)
+Conference Series, 1268006, doi: 10.1117/12.2677777
+Flowers, E., Brogi, M., Rauscher, E., Kempton, E. M. R., &
+Chiavassa, A. 2019, AJ, 157, 209,
+doi: 10.3847/1538-3881/ab164c
+Foreman-Mackey, D. 2016, The Journal of Open Source
+Software, 1, 24, doi: 10.21105/joss.00024
+Gaia Collaboration. 2020, VizieR Online Data Catalog,
+I/350
+Gandhi, S., Brogi, M., & Webb, R. K. 2020, MNRAS, 498,
+194, doi: 10.1093/mnras/staa2424
+Gibson, N. P., Aigrain, S., Pont, F., et al. 2012, MNRAS,
+422, 753, doi: 10.1111/j.1365-2966.2012.20655.x
+Grillmair, C. J., Charbonneau, D., Burrows, A., et al. 2007,
+ApJL, 658, L115, doi: 10.1086/513741
+Grillmair, C. J., Burrows, A., Charbonneau, D., et al. 2008,
+Nature, 456, 767, doi: 10.1038/nature07574
+Guillot, T. 2010, A&A, 520, A27,
+doi: 10.1051/0004-6361/200913396
+Hargreaves, R. J., Gordon, I. E., Rey, M., et al. 2020,
+ApJS, 247, 55, doi: 10.3847/1538-4365/ab7a1a
+Harris, G. J., Tennyson, J., Kaminsky, B. M., Pavlenko,
+Y. V., & Jones, H. R. A. 2006, MNRAS, 367, 400,
+doi: 10.1111/j.1365-2966.2005.09960.x
+Khorshid, N., Min, M., Désert, J. M., Woitke, P., &
+Dominik, C. 2022, A&A, 667, A147,
+doi: 10.1051/0004-6361/202141455
+Klein, B., Debras, F., Donati, J. F., et al. 2023, arXiv
+e-prints, arXiv:2308.14510.
+https://arxiv.org/abs/2308.14510
+Knutson, H. A., Charbonneau, D., Allen, L. E., et al. 2007,
+Nature, 447, 183, doi: 10.1038/nature05782
+Line, M. R., Brogi, M., Bean, J. L., et al. 2021, Nature,
+598, 580, doi: 10.1038/s41586-021-03912-6
+
+Metallicity and C/O of HD 189733 b
+López, R. A., Hoffman, E. B., Doppmann, G., et al. 2020,
+in Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 11447, Society of
+Photo-Optical Instrumentation Engineers (SPIE)
+Conference Series, 114476B, doi: 10.1117/12.2563075
+Madhusudhan, N., Amin, M. A., & Kennedy, G. M. 2014,
+ApJL, 794, L12, doi: 10.1088/2041-8205/794/1/L12
+Madhusudhan, N., Bitsch, B., Johansen, A., & Eriksson, L.
+2017, MNRAS, 469, 4102, doi: 10.1093/mnras/stx1139
+Madhusudhan, N., & Seager, S. 2009, ApJ, 707, 24,
+doi: 10.1088/0004-637X/707/1/24
+Martin, E. C., Fitzgerald, M. P., McLean, I. S., et al. 2018,
+in Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 10702, Ground-based and
+Airborne Instrumentation for Astronomy VII, ed. C. J.
+Evans, L. Simard, & H. Takami, 107020A,
+doi: 10.1117/12.2312266
+McLean, I. S., Becklin, E. E., Bendiksen, O., et al. 1998, in
+Society of Photo-Optical Instrumentation Engineers
+(SPIE) Conference Series, Vol. 3354, Infrared
+Astronomical Instrumentation, ed. A. M. Fowler,
+566–578, doi: 10.1117/12.317283
+Milam, S. N., Savage, C., Brewster, M. A., Ziurys, L. M., &
+Wyckoff, S. 2005, ApJ, 634, 1126, doi: 10.1086/497123
+Mollière, P., & Snellen, I. A. G. 2019, A&A, 622, A139,
+doi: 10.1051/0004-6361/201834169
+Mollière, P., van Boekel, R., Bouwman, J., et al. 2017,
+A&A, 600, A10, doi: 10.1051/0004-6361/201629800
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+Mollière, P., Stolker, T., Lacour, S., et al. 2020, A&A, 640,
+A131, doi: 10.1051/0004-6361/202038325
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16, doi: 10.1088/2041-8205/743/1/L16
+Polanski, A. S., Crossfield, I. J. M., Howard, A. W.,
+Isaacson, H., & Rice, M. 2022, Research Notes of the
+American Astronomical Society, 6, 155,
+doi: 10.3847/2515-5172/ac8676
+Pont, F., Knutson, H., Gilliland, R. L., Moutou, C., &
+Charbonneau, D. 2008, MNRAS, 385, 109,
+doi: 10.1111/j.1365-2966.2008.12852.x
+Rasmussen, K. C., Currie, M. H., Hagee, C., et al. 2023,
+arXiv e-prints, arXiv:2308.10378,
+doi: 10.48550/arXiv.2308.10378
+
+17
+
+Rosenthal, L. J., Fulton, B. J., Hirsch, L. A., et al. 2021,
+ApJS, 255, 8, doi: 10.3847/1538-4365/abe23c
+Rothman, L. S., Gordon, I. E., Babikov, Y., et al. 2013,
+JQSRT, 130, 4, doi: 10.1016/j.jqsrt.2013.07.002
+Sing, D. K., Désert, J. M., Lecavelier Des Etangs, A., et al.
+2009, A&A, 505, 891, doi: 10.1051/0004-6361/200912776
+Soubiran, C., Jasniewicz, G., Chemin, L., et al. 2018, A&A,
+616, A7, doi: 10.1051/0004-6361/201832795
+Speagle, J. S. 2020, MNRAS, 493, 3132,
+doi: 10.1093/mnras/staa278
+Stassun, K. G., Collins, K. A., & Gaudi, B. S. 2017, AJ,
+153, 136, doi: 10.3847/1538-3881/aa5df3
+Tannock, M. E., Metchev, S., Hood, C. E., et al. 2022,
+MNRAS, 514, 3160, doi: 10.1093/mnras/stac1412
+Thorngren, D. P., Fortney, J. J., Murray-Clay, R. A., &
+Lopez, E. D. 2016, ApJ, 831, 64,
+doi: 10.3847/0004-637X/831/1/64
+Tinetti, G., Vidal-Madjar, A., Liang, M.-C., et al. 2007,
+Nature, 448, 169, doi: 10.1038/nature06002
+Tsai, S.-M., Malik, M., Kitzmann, D., et al. 2021, ApJ, 923,
+264, doi: 10.3847/1538-4357/ac29bc
+Wang, J. J., Ruffio, J.-B., Morris, E., et al. 2021, AJ, 162,
+148, doi: 10.3847/1538-3881/ac1349
+Wilks, S. S. 1938, The Annals of Mathematical Statistics,
+9, 60 , doi: 10.1214/aoms/1177732360
+Winn, J. N., Johnson, J. A., Marcy, G. W., et al. 2006,
+ApJL, 653, L69, doi: 10.1086/510528
+Woods, P. M., & Willacy, K. 2009, ApJ, 693, 1360,
+doi: 10.1088/0004-637X/693/2/1360
+Wyttenbach, A., Ehrenreich, D., Lovis, C., Udry, S., &
+Pepe, F. 2015, A&A, 577, A62,
+doi: 10.1051/0004-6361/201525729
+Xuan, J. W., Wang, J., Ruffio, J.-B., et al. 2022, ApJ, 937,
+54, doi: 10.3847/1538-4357/ac8673
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011,
+MNRAS, 413, 1828,
+doi: 10.1111/j.1365-2966.2011.18261.x
+Zhang, Y., Snellen, I. A. G., & Mollière, P. 2021a, A&A,
+656, A76, doi: 10.1051/0004-6361/202141502
+Zhang, Y., Snellen, I. A. G., Bohn, A. J., et al. 2021b,
+Nature, 595, 370, doi: 10.1038/s41586-021-03616-x
+
+

@@ -1,0 +1,17 @@
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+toi1130b_005 T range 649-788 K on nz 111, p 1e+02 bar
+A runner is traced under an outer jit or vmap, so it cannot raise DtMinFrozenError. Unless the caller already does, call vulcan3.raise_if_frozen on termination_reason right after that call.
+cold {'accept': 2261.0, 'cert': 1.0, 'dt': 100000000000.0, 'longdy': 0.09978082168562073, 'reason': 1.0, 't': 170246996465997.56} 162s
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/start_dependence/r3_100bar.py", line 88, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/start_dependence/r3_100bar.py", line 77, in main
+    tf[:nct] = th_np
+    ~~^^^^^^
+ValueError: assignment destination is read-only
