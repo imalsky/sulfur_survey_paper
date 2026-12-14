@@ -169,11 +169,22 @@ No paper is behind these:
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
 - The model is one column at 83 deg at the terminator. It has no H-.
 - A temperature profile that leaves the opacity tables is rejected, never clipped.
-- A host with its own MUSCLES spectrum uses it. Any other host uses the MUSCLES star nearest in Teff.
 - The Mie material is the one named by the MIRI paper, or MgSiO3.
 - The sampler is nautilus with 1000 live points.
 - Chemistry solves start warm. Each run ends with a cold check: about 200 posterior rows are solved again from
   a cold start, and the run warns above a shift of 0.1 sigma.
+
+### Stellar UV
+
+- Every planet's UV comes from a measured MUSCLES spectrum. There is one rule for all hosts:
+  1. a host with its own MUSCLES spectrum uses it (HAT-P-26 and HAT-P-12);
+  2. any other host uses the MUSCLES star nearest in Teff;
+  3. the spectrum is scaled so its total flux is sigma Teff^4 of the host, with a blackbody tail.
+- The composites in the planets' own papers are not used, because they are proxies too.
+- All 15 hosts obey the rule, and the 13 UV files in use are identical to the rule's output
+  [M, `records/planet_parameters/uv_check.log`].
+- The proxies are within 220 K of the host. The largest gaps are HAT-P-30 (220 K) and WASP-15 (216 K), which use
+  HD 149026.
 
 ## Starspots
 
