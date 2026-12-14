@@ -7,8 +7,8 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 ## Docs
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
-- `methods.md`: the record of every decision and its reason, and the state of the work. Read "Current state"
-  first, then only the section a task needs. A changed decision or a new result goes there in the same commit.
+- `methods.md`: every rule and its reason, and the results so far. Read only the section a task needs. A changed
+  decision or a new result goes there in the same commit. It holds no status list: open work is in `todo.md`.
 - `todo.md`: open work and the decisions waiting for the maintainer. Local, not in git.
 - `code/reduction_pipeline/RECIPE_USED.md`: every reduction setting with its source. It must match the code beside
   it.
