@@ -2,7 +2,9 @@
 # System and stellar parameters: NASA Exoplanet Archive pscomppars.csv
 # (vulcan-retrieval/scratch/survey_decisions/hosts_params). t14_h: pl_trandur of the same archive table.
 # Orbit priors (C): a/R* uniform over 0.6-1.4 x the catalogue value, inclination uniform 75-90 deg,
-# mid-transit time uniform over the span of the data (see RECIPE_USED.md "Shared orbit").
+# mid-transit time uniform over the span of the data less a quarter transit duration at each end.
+# tilt_events: mirror tilt events of a visit, each the first integration it affects (0-based) and the paper
+# that identified it. white_fit.py stops on a trace-width step that is not listed here.
 # sci_bins: the science grid. pub_file: the published spectrum the pass bar compares with; Stage 4-5 are
 # run a second time on its bin edges.
 
@@ -11,8 +13,9 @@ uncal_dir = "uncal"
 ncpu = 32
 exotic_ld_direc = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/reductions/exotic_ld_data"
 nwalkers = 50
-nsteps = 3000
+nsteps = 3000                # walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's
 nburn = 1000
+tilt_events = []
 a_lo_frac = 0.6
 a_hi_frac = 1.4
 inc_lo = 75.0
@@ -55,6 +58,7 @@ rp_rs = 0.1457
 teff = 5485
 logg = 4.453
 feh = 0.01
+tilt_events = [{integration = 270, source = "Alderson et al. 2023 (arXiv:2211.10488): tilt event mid-transit"}]
 pub_label = "Carter et al. 2024 (CM24), G395H R100"
 [WASP-39b.nrs1]
 pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/cm24_wasp39b/G395H_NRS1_R100.csv"

@@ -1,227 +1,191 @@
-"""Joint white-light fit of all detectors of one transit visit: one orbit, one mid-transit time.
+"""White-light fit of each detector of one transit visit, through Eureka! Stage 5.
 
 usage: white_fit.py TARGET
 
-Shared: a/R*, inclination, mid-transit time. Per detector: Rp/R*, c0, c1 (linear baseline in time about the
-detector's mean time, as Eureka!'s polynomial model), scatter_mult (error multiplier). Fixed: period, e = 0,
-quadratic limb darkening from the Stage 4 white-light ExoTiC-LD values. Model and likelihood follow Eureka! 1.4
-(batman_tr x polynomial; Gaussian likelihood with the multiplied errors). Starts from a Powell fit (Eureka!'s
-lsq_first), then emcee. Writes TARGET/orbit.json, which Stage 5 reads.
+Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-transit time, a/R*, inclination,
+Rp/R*, a linear baseline and an error multiplier. Fixed: the period, a circular orbit and the quadratic limb
+darkening of the Stage 4 white-light ExoTiC-LD values. The fit is Eureka!'s own white-light fit (its
+'white_fixed' parameters), run on the Stage 4 science light curves with every spectroscopic channel skipped.
+
+The mirror tilt events of a visit are listed in targets.toml; each is fitted as a flux step at its integration,
+which is removed (Alderson et al. 2023). Two screens stop the target on a step that is not listed: the Stage 3
+trace width before the fit, and the white-light residuals after it. Neither screen fits anything.
+
+Writes TARGET/orbit.json, which the Stage 5 channel fits and compare.py read.
 """
 import glob
 import json
+import os
+import subprocess
 import sys
 
-import batman
-import emcee
 import h5py
 import numpy as np
-from scipy.optimize import minimize
+import pandas as pd
+from astropy.table import Table
 
-from reduce import detectors, load_settings, newest_dir, topdir_of
+from reduce import (DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, chain_over_tau, detectors, lc_file, load_settings,
+                    newest_dir, render_s5, topdir_of)
 
 DAY_PER_HOUR = 1.0 / 24.0
 BJD_MINUS_BMJD = 2400000.5
-BALL_REL = 1e-4  # walker start spread, relative to each parameter's scale
 SEED = 1234
-PRIOR_EDGE_FRAC = 0.01  # a fitted a/R* within this fraction of the prior width from a bound is refused
-STEP_WINDOW = 15  # integrations on each side of a candidate step (running medians)
-# A step this many sigma above the point-to-point noise (a mirror tilt event or an exposure-boundary jump) is
-# fitted. WASP-39b 1366/3 shows one at 55/34 sigma; clean visits (HAT-P-30b, HAT-P-26b) stay at 4 sigma or less.
-STEP_SIGMA = 10.0
-MAX_STEPS = 3  # more than this many steps is not a tilt event or exposure jump: the target fails
-STEP_TIME_WINDOW = 10  # step time prior: +- this many integrations around the searched step
-STEP_MAX = 0.1  # uniform prior bound on the fractional step size
+PRIOR_EDGE_FRAC = 0.01  # a fitted value within this fraction of the prior width from a bound is refused
+SCREEN_WINDOW = 15  # integrations in each running median of the two screens
+# Trace-width step above which a visit stops, in the units of step_sigma. The WASP-39b 1366/3 tilt event gives
+# 12.1 on NRS1 but only 3.3 on NRS2; the largest value on the seven visits with no reported event is 6.2
+# (TOI-1130b NRS2). The width alone therefore does not show that a visit has no event.
+WIDTH_SIGMA = 8.0
+# White-light residual step above which a visit stops. The WASP-39b event gives 36.8 (NRS1) and 22.7 (NRS2) when
+# its step is left out of the model, and 3.4 and 3.9 once it is fitted; HAT-P-12b, with no event, gives 4.3.
+RESIDUAL_SIGMA = 10.0
 
 
-def read_white(topdir, det: str) -> dict:
-    path = glob.glob(str(topdir / newest_dir(topdir, det, "Stage4_sci") / "*" / "S4_*_LCData.h5"))
-    if len(path) != 1:
-        raise FileNotFoundError(f"expected one Stage 4 sci LCData file for {det}, found {path}")
-    with h5py.File(path[0], "r") as f:
+def step_sigma(series: np.ndarray) -> np.ndarray:
+    """Significance of a step in a time series at each integration (nan where the window does not fit).
+
+    With W = SCREEN_WINDOW and M_k the median of the k-th block of W integrations from i (M_-1 ends at i):
+    step(i) = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), so a jump at i keeps its full size and a linear trend
+    cancels. Significance = |step| / (sigma_pt sqrt(5 / W)), sigma_pt the robust point-to-point scatter. The
+    noise term is that of means, so the value is about 1.25 times the true sigma; the two limits are empirical.
+    """
+    w = SCREEN_WINDOW
+    if not np.isfinite(series).all():
+        raise ValueError(f"{int(np.logical_not(np.isfinite(series)).sum())} values of the screened series are not "
+                         f"finite; check Stage 3 and the white-light fit")
+    out = np.full(series.size, np.nan)
+    sigma_pt = 1.4826 * np.median(np.abs(np.diff(series) - np.median(np.diff(series)))) / np.sqrt(2.0)
+    for i in range(2 * w, series.size - 2 * w + 1):
+        mm2, mm1, m0, m1 = (np.median(series[i + k * w:i + (k + 1) * w]) for k in (-2, -1, 0, 1))
+        out[i] = abs(1.5 * (m0 - mm1) - 0.5 * (m1 - mm2)) / (sigma_pt * np.sqrt(5.0 / w))
+    return out
+
+
+def tilt_screen(topdir, det: str, events: list) -> dict:
+    """Largest trace-width step of one detector away from the listed tilt events; raise if it is a new one."""
+    spec = glob.glob(str(topdir / newest_dir(topdir, det, "Stage3") / "*" / "S3_*_SpecData.h5"))
+    if len(spec) != 1:
+        raise FileNotFoundError(f"expected one Stage 3 SpecData file for {det}, found {spec}")
+    with h5py.File(spec[0], "r") as f:
+        sigma = step_sigma(np.asarray(f["centroid_sy"][:], dtype=np.float64))
+    listed = [float(np.nanmax(sigma[max(e["integration"] - SCREEN_WINDOW, 0):e["integration"] + SCREEN_WINDOW]))
+              for e in events]
+    for e in events:  # a listed event raises the statistic wherever a block of the window holds it
+        sigma[max(e["integration"] - 2 * SCREEN_WINDOW, 0):e["integration"] + 2 * SCREEN_WINDOW + 1] = np.nan
+    i = int(np.nanargmax(sigma))
+    if sigma[i] > WIDTH_SIGMA:
+        raise ValueError(f"{det}: the trace width steps by {sigma[i]:.1f} sigma at integration {i} (limit "
+                         f"{WIDTH_SIGMA}), and targets.toml lists no tilt event there. Look at the trace width "
+                         f"and the guide-star data; if it is a tilt event, add it to tilt_events with its source")
+    return {"largest_unlisted_sigma": float(sigma[i]), "integration": i, "listed_event_sigma": listed}
+
+
+def residual_screen(run_dir: str, det: str) -> dict:
+    """Largest step left in one detector's white-light residuals; raise if the fitted model does not explain it."""
+    found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
+    if len(found) != 1:
+        raise FileNotFoundError(f"expected one white-light table for {det}, found {found}")
+    table = Table.read(found[0], format="ascii.ecsv")
+    sigma = step_sigma(np.asarray(table["lcdata"] - table["model"], dtype=np.float64))
+    i = int(np.nanargmax(sigma))
+    t_bmjd = float(table["time"][i])
+    if sigma[i] > RESIDUAL_SIGMA:
+        raise ValueError(f"{det}: the white-light residuals step by {sigma[i]:.1f} sigma at BMJD {t_bmjd:.5f} "
+                         f"(limit {RESIDUAL_SIGMA}). Look at the light curve there; if it is a tilt event, add it "
+                         f"to tilt_events in targets.toml with its source")
+    return {"largest_sigma": float(sigma[i]), "t_bmjd": t_bmjd}
+
+
+def white_start(s: dict, topdir) -> tuple[dict, list]:
+    """Start values and uniform prior bounds of one detector's white-light fit, and its tilt-step start sizes."""
+    with h5py.File(lc_file(topdir, s["detector"], "sci"), "r") as f:
         t = np.asarray(f["time"][:], dtype=np.float64)
         flux = np.asarray(f["flux_white"][:], dtype=np.float64)
-        err = np.asarray(f["err_white"][:], dtype=np.float64)
-        bad = np.asarray(f["mask_white"][:], dtype=bool)
-        ld = np.asarray(f["exotic-ld_quad_white"][0], dtype=np.float64)
-    good = np.logical_not(bad) & np.isfinite(flux) & np.isfinite(err) & np.isfinite(t)
-    t, flux, err = t[good], flux[good], err[good]
-    norm = flux.mean()
-    return {"t": t, "flux": flux / norm, "err": err / norm, "ld": ld, "tmean": t.mean(), "n_masked": int((~good).sum())}
-
-
-def step_search(d: dict, res: np.ndarray) -> dict:
-    """Largest running-median step in one detector's residuals and its significance.
-
-    step(i) = median(res[i:i+W]) - median(res[i-W:i]) with W = STEP_WINDOW integrations; significance
-    = |step| / (sigma_pt * sqrt(2 / W)), sigma_pt the robust point-to-point scatter of the residuals.
-    """
-    w = STEP_WINDOW
-    steps = np.array([np.median(res[i:i + w]) - np.median(res[i - w:i]) for i in range(w, res.size - w + 1)])
-    sigma_pt = 1.4826 * np.median(np.abs(np.diff(res) - np.median(np.diff(res)))) / np.sqrt(2.0)
-    k = int(np.argmax(np.abs(steps)))
-    i = k + w
-    return {"step": float(steps[k]), "sigma": float(abs(steps[k]) / (sigma_pt * np.sqrt(2.0 / w))),
-            "index": i, "t": float(0.5 * (d["t"][i - 1] + d["t"][i])), "sigma_pt": float(sigma_pt)}
-
-
-def run_fit(c: dict, lo0: list, hi0: list, x00: list, rp_rs: float, dets: list, steps: list) -> dict:
-    """Joint fit: Powell start, then emcee.
-
-    steps: one dict per step, {"t": start time, "bounds": (lo, hi), "size": {detector: start size}}.
-    Parameters: t0, a, inc, the step times, then per detector rp, c0, c1, scatter_mult and the step sizes.
-    Each step multiplies the model by (1 + size) from its time on, as Eureka!'s step model.
-    """
-    data = c["data"]
-    ns = len(steps)
-    lo, hi, x0 = list(lo0), list(hi0), list(x00)
-    names = ["t0", "a", "inc"] + [f"step_time{n}" for n in range(ns)]
-    lo += [st["bounds"][0] for st in steps]
-    hi += [st["bounds"][1] for st in steps]
-    x0 += [st["t"] for st in steps]
-    k = len(lo)
-    per = ["rp", "c0", "c1", "scatter_mult"] + [f"step{n}" for n in range(ns)]
-    for d in dets:
-        names += [f"{p}_{d}" for p in per]
-        lo += [0.0, 0.9, -0.1, 0.01] + [-STEP_MAX] * ns
-        hi += [0.5, 1.1, 0.1, 10.0] + [STEP_MAX] * ns
-        x0 += [rp_rs, 1.0, 0.0, 1.0] + [st["size"][d] for st in steps]
-    lo, hi, x0 = np.array(lo), np.array(hi), np.array(x0)
-    n = len(per)
-    models = []
-    for d in data:
-        p = batman.TransitParams()
-        p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w = x0[0], c["period"], rp_rs, x0[1], x0[2], 0.0, 90.0
-        p.limb_dark, p.u = "quadratic", list(d["ld"])
-        models.append((p, batman.TransitModel(p, d["t"])))
-
-    def model_of(x: np.ndarray, j: int) -> np.ndarray:
-        d, (p, m) = data[j], models[j]
-        base = k + n * j
-        p.t0, p.a, p.inc, p.rp = x[0], x[1], x[2], x[base]
-        out = m.light_curve(p) * (x[base + 1] + x[base + 2] * (d["t"] - d["tmean"]))
-        for i in range(ns):
-            out = out * (1.0 + x[base + 4 + i] * (d["t"] >= x[3 + i]))
-        return out
-
-    def lnpost(x: np.ndarray) -> float:
-        if np.any(x < lo) or np.any(x > hi):
-            return -np.inf
-        total = 0.0
-        for j, d in enumerate(data):
-            sig = x[k + n * j + 3] * d["err"]
-            total += -0.5 * np.sum(((d["flux"] - model_of(x, j)) / sig) ** 2 + np.log(2.0 * np.pi * sig**2))
-        return total
-
-    opt = minimize(lambda x: -lnpost(x), x0, method="Powell", bounds=list(zip(lo, hi)),
-                   options={"xtol": 1e-8, "ftol": 1e-10, "maxfev": 200000})
-    if not np.isfinite(-opt.fun):
-        raise RuntimeError(f"least-squares start failed: {opt.message}")
-    ndim = len(x0)
-    nwalkers = max(c["nwalkers"], 2 * ndim + 2)
-    rng = np.random.default_rng(SEED)
-    scale = np.maximum(np.abs(opt.x), 1e-3)
-    start = opt.x + BALL_REL * scale * rng.standard_normal((nwalkers, ndim))
-    start = np.clip(start, lo + 1e-9 * (hi - lo), hi - 1e-9 * (hi - lo))
-    sampler = emcee.EnsembleSampler(nwalkers, ndim, lnpost)
-    sampler.run_mcmc(start, c["nsteps"], progress=False)
-    chain = sampler.get_chain(discard=c["nburn"], flat=True)
-    q16, q50, q84 = np.percentile(chain, [16, 50, 84], axis=0)
-    est = {nm: {"median": float(m), "err_lo": float(m - a), "err_hi": float(b - m)}
-           for nm, a, m, b in zip(names, q16, q50, q84)}
-    res = [data[j]["flux"] - model_of(q50, j) for j in range(len(data))]
-    return {"names": names, "opt": opt, "sampler": sampler, "q16": q16, "q50": q50, "q84": q84, "est": est,
-            "residuals": res, "k_det": k, "n_per": n}
-
-def main() -> None:
-    target = sys.argv[1]
-    topdir = topdir_of(target)
-    dets = detectors(target)
-    s = load_settings(target, dets[0])
-    data = [read_white(topdir, d) for d in dets]
-    tmin = min(d["t"].min() for d in data)
-    tmax = max(d["t"].max() for d in data)
+    tmin, tmax = float(t.min()), float(t.max())
     time_offset = float(np.floor(tmin))
-    for d in data:
-        d["t"] = d["t"] - time_offset
-        d["tmean"] -= time_offset
     t14 = s["t14_h"] * DAY_PER_HOUR
     if s.get("t0_start_bjd", 0.0) > 0:
         t0_start = s["t0_start_bjd"] - BJD_MINUS_BMJD
     else:
         t0_cat = s["t0_bjd"] - BJD_MINUS_BMJD
-        epoch = round((0.5 * (tmin + tmax) - t0_cat) / s["period"])
-        t0_start = t0_cat + epoch * s["period"]
+        t0_start = t0_cat + round((0.5 * (tmin + tmax) - t0_cat) / s["period"]) * s["period"]
     if not tmin + 0.5 * t14 < t0_start < tmax - 0.5 * t14:
-        raise ValueError(f"{target}: start mid-transit {t0_start:.4f} BMJD is not inside the data span "
+        raise ValueError(f"{s['target']}: start mid-transit {t0_start:.4f} BMJD is not inside the data span "
                          f"{tmin:.4f}-{tmax:.4f} with half a transit duration to spare; check the ephemeris")
-    # Mid-transit prior: the data span less a quarter transit duration at each end.
-    t0_lo, t0_hi = tmin - time_offset + 0.25 * t14, tmax - time_offset - 0.25 * t14
-    a_lo, a_hi = s["a_lo_frac"] * s["a_rs"], s["a_hi_frac"] * s["a_rs"]
-    common = {"data": data, "period": s["period"], "nwalkers": s["nwalkers"], "nsteps": s["nsteps"],
-              "nburn": s["nburn"]}
-    lo = [t0_lo, a_lo, s["inc_lo"]]
-    hi = [t0_hi, a_hi, s["inc_hi"]]
-    x0 = [t0_start - time_offset, s["a_rs"], min(s["inc"], s["inc_hi"] - 1e-3)]
-    steps: list[dict] = []
-    while True:
-        fit = run_fit(common, lo, hi, x0, s["rp_rs"], dets, steps)
-        search = {d: step_search(data[j], fit["residuals"][j]) for j, d in enumerate(dets)}
-        if max(v["sigma"] for v in search.values()) <= STEP_SIGMA:
-            break
-        if len(steps) == MAX_STEPS:
-            (topdir / "orbit_failed.json").write_text(json.dumps({"steps": steps, "search": search}, indent=1,
-                                                                 default=float))
-            raise ValueError(f"{target}: a step of {max(v['sigma'] for v in search.values()):.1f} sigma remains "
-                             f"after fitting {MAX_STEPS} steps; the step rule does not cover this visit")
-        best = max(search, key=lambda d: search[d]["sigma"])
-        dt = np.median(np.diff(data[dets.index(best)]["t"]))
-        t_new = search[best]["t"]
-        for i, st in enumerate(steps):  # keep earlier steps at their fitted values as the new start
-            st["t"] = float(fit["q50"][3 + i])
-            st["size"] = {d: float(fit["q50"][fit["k_det"] + fit["n_per"] * j + 4 + i]) for j, d in enumerate(dets)}
-        steps.append({"t": t_new, "bounds": (t_new - STEP_TIME_WINDOW * dt, t_new + STEP_TIME_WINDOW * dt),
-                      "size": {d: search[d]["step"] for d in dets}, "found_by": search})
-    names, opt, sampler, q16, q50, q84, est = (fit[k] for k in ("names", "opt", "sampler", "q16", "q50", "q84", "est"))
-    nwalkers = sampler.nwalkers
-    k_det, n_per = fit["k_det"], fit["n_per"]
-    step_out = [{"t_bmjd": float(q50[3 + i] + time_offset), "t_bjd_tdb": float(q50[3 + i] + time_offset + BJD_MINUS_BMJD),
-                 "t_prior_bmjd": [st["bounds"][0] + time_offset, st["bounds"][1] + time_offset],
-                 "size": {d: est[f"step{i}_{d}"] for d in dets}, "search_that_found_it": st["found_by"]}
-                for i, st in enumerate(steps)]
-    for j, d in enumerate(dets):
-        rp = q50[k_det + n_per * j]
-        if abs(rp / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
-            raise ValueError(f"{target} {d}: white-light Rp/R* {rp:.4f} is not within {s['rp_check_frac']:.0%} of "
-                             f"the catalogue {s['rp_rs']:.4f}: wrong planet or a failed fit")
-    if min(q50[1] - a_lo, a_hi - q50[1]) < PRIOR_EDGE_FRAC * (a_hi - a_lo):
-        raise ValueError(f"{target}: a/R* {q50[1]:.3f} sits at its prior bound [{a_lo:.2f}, {a_hi:.2f}]")
-    if min(q50[0] - t0_lo, t0_hi - q50[0]) < PRIOR_EDGE_FRAC * (t0_hi - t0_lo):
-        raise ValueError(f"{target}: mid-transit time sits at its prior bound")
-    try:
-        tau = emcee.autocorr.integrated_time(sampler.get_chain(discard=s["nburn"]), tol=0).tolist()
-    except emcee.autocorr.AutocorrError as e:
-        tau = str(e)
-    out = {
-        "target": target, "detectors": {}, "time_offset": time_offset,
-        "t0_bmjd": float(q50[0] + time_offset), "t0_bjd_tdb": float(q50[0] + time_offset + BJD_MINUS_BMJD),
-        "a_rs": float(q50[1]), "inc": float(q50[2]), "estimates": est,
-        "start": {"t0_bmjd": float(t0_start), "a_rs": s["a_rs"], "inc": s["inc"], "rp_rs": s["rp_rs"]},
-        "lsq": dict(zip(names, map(float, opt.x))),
-        "steps": step_out, "step_search_final": search,
-        "priors": {"t0_bmjd": [t0_lo + time_offset, t0_hi + time_offset], "a_rs": [a_lo, a_hi],
-                   "inc": [s["inc_lo"], s["inc_hi"]], "rp": [0, 0.5], "c0": [0.9, 1.1], "c1": [-0.1, 0.1],
-                   "scatter_mult": [0.01, 10], "step": [-STEP_MAX, STEP_MAX]},
-        "sampler": {"nwalkers": nwalkers, "nsteps": s["nsteps"], "nburn": s["nburn"], "seed": SEED,
-                    "acceptance_mean": float(np.mean(sampler.acceptance_fraction)), "autocorr_steps": tau},
-    }
-    for j, d in enumerate(dets):
-        out["detectors"][d] = {"rp": float(q50[k_det + n_per * j]), "scatter_mult": float(q50[k_det + n_per * j + 3]),
-                               "steps": [float(q50[k_det + n_per * j + 4 + i]) for i in range(len(steps))],
-                               "n_points": int(data[j]["t"].size), "n_masked": data[j]["n_masked"],
-                               "ld_quad_white": data[j]["ld"].tolist()}
-    (topdir / "orbit.json").write_text(json.dumps(out, indent=1, default=float))
-    print("WHITE_FIT_DONE", json.dumps({k: out[k] for k in ("t0_bjd_tdb", "a_rs", "inc")}), flush=True)
+    w = SCREEN_WINDOW
+    sizes = [float(np.nanmedian(flux[e["integration"] + 1:e["integration"] + 1 + w])
+                   / np.nanmedian(flux[e["integration"] - w:e["integration"]]) - 1.0) for e in s["tilt_events"]]
+    fit = {"orbit_ptype": "'white_fixed'", "time_offset": time_offset, "t0_rel": t0_start - time_offset,
+           # Mid-transit prior: the data span less a quarter transit duration at each end.
+           "t0_lo": tmin - time_offset + 0.25 * t14, "t0_hi": tmax - time_offset - 0.25 * t14,
+           "inc_value": min(s["inc"], s["inc_hi"] - 1e-3), "inc_lo": s["inc_lo"], "inc_hi": s["inc_hi"],
+           "a_value": s["a_rs"], "a_lo": s["a_lo_frac"] * s["a_rs"], "a_hi": s["a_hi_frac"] * s["a_rs"],
+           "rp_start": s["rp_rs"]}
+    return fit, sizes
+
+
+def read_white(s: dict, topdir, fit: dict) -> dict:
+    """One detector's white-light result, checked against the catalogue radius, the prior bounds and the chain."""
+    det = s["detector"]
+    run = glob.glob(str(topdir / det / "Stage5_white" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
+    if len(run) != 1:
+        raise FileNotFoundError(f"expected one white-light result for {det}, found {run}")
+    table = pd.read_csv(run[0]).set_index("Parameter")
+    est = {name: {"median": float(r["50th"]), "err_lo": float(r["50th"] - r["16th"]),
+                  "err_hi": float(r["84th"] - r["50th"])} for name, r in table.iterrows()}
+    rp, a, t0 = (est[k]["median"] for k in ("rp", "a", "t0"))
+    if abs(rp / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
+        raise ValueError(f"{s['target']} {det}: white-light Rp/R* {rp:.4f} is not within {s['rp_check_frac']:.0%} "
+                         f"of the catalogue {s['rp_rs']:.4f}: wrong planet or a failed fit")
+    for name, value, lo, hi in (("a/R*", a, fit["a_lo"], fit["a_hi"]),
+                                ("mid-transit time", t0, fit["t0_lo"], fit["t0_hi"])):
+        if min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
+            raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
+    ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"])
+    if ratio < MIN_CHAIN_OVER_TAU:
+        raise ValueError(f"{s['target']} {det}: the white-light chain is {ratio:.0f} autocorrelation times long, "
+                         f"below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
+    residual = residual_screen(os.path.dirname(run[0]), det)
+    return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
+            "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": est["inc"]["median"], "rp": rp,
+            "scatter_mult": est["scatter_mult"]["median"],
+            "steps": [est[f"step{i}"]["median"] for i in range(len(s["tilt_events"]))],
+            "chain_over_tau": ratio, "residual_step": residual, "estimates": est,
+            "priors": {"t0_bmjd": [fit["t0_lo"] + fit["time_offset"], fit["t0_hi"] + fit["time_offset"]],
+                       "a_rs": [fit["a_lo"], fit["a_hi"]], "inc": [fit["inc_lo"], fit["inc_hi"]]}}
+
+
+def main() -> None:
+    target = sys.argv[1]
+    topdir = topdir_of(target)
+    dets = detectors(target)
+    settings = {d: load_settings(target, d) for d in dets}
+    old = [str(topdir / d / "Stage5_white") for d in dets if (topdir / d / "Stage5_white").exists()]
+    if old:
+        raise FileExistsError(f"earlier white-light output {old} would mix with this run's; move it aside first")
+    screen = {d: tilt_screen(topdir, d, settings[d]["tilt_events"]) for d in dets}
+    (topdir / "logs").mkdir(exist_ok=True)
+    cpus = sorted(os.sched_getaffinity(0))
+    fits, procs = {}, {}
+    for k, d in enumerate(dets):
+        s = settings[d]
+        fits[d], sizes = white_start(s, topdir)
+        nch = len(np.atleast_2d(np.loadtxt(topdir / d / "bins_sci.txt")))
+        ecf_dir = render_s5(s, topdir, "sci", "white", list(range(nch)), fits[d], sizes)
+        with open(topdir / "logs" / f"white_{d}.log", "w") as log:
+            procs[d] = subprocess.Popen(["taskset", "-c", str(cpus[k % len(cpus)]), sys.executable, "-I",
+                                         str(DRIVER / "reduce.py"), "s5chunk", str(ecf_dir), s["label"], str(SEED)],
+                                        stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, **ONE_THREAD))
+    failed = [d for d, p in procs.items() if p.wait() != 0]
+    if failed:
+        raise RuntimeError(f"white-light fit of {failed} failed; see {topdir / 'logs'}")
+    s0 = settings[dets[0]]
+    out = {"target": target, "detectors": {d: read_white(settings[d], topdir, fits[d]) for d in dets},
+           "tilt_events": s0["tilt_events"], "tilt_screen": screen,
+           "sampler": {"nwalkers": s0["nwalkers"], "nsteps": s0["nsteps"], "nburn": s0["nburn"], "seed": SEED}}
+    (topdir / "orbit.json").write_text(json.dumps(out, indent=1))
+    print("WHITE_FIT_DONE", json.dumps({d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp")}
+                                        for d, v in out["detectors"].items()}), flush=True)
 
 
 if __name__ == "__main__":

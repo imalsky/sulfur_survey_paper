@@ -2,7 +2,7 @@
 # Reduce the phase-1 targets in two lanes (run as the systemd user unit "reductions").
 # A download loop fetches the targets in order, at most DL_AHEAD targets ahead of the lanes, and only while home has
 # MIN_DL_FREE_GB free. Each lane takes the next downloaded target and runs Stages 1-3 per detector, deletes the uncal
-# and Stage 1-2 output, then Stage 4 on the science and published grids, the joint white-light fit, Stage 5 on both
+# and Stage 1-2 output, then Stage 4 on the science and published grids, each detector's white-light fit, Stage 5 on both
 # grids and the pass-bar comparison.
 # Status lines: reductions/queue/queue.log. Markers in reductions/queue/markers/: TARGET.downloaded, TARGET.claimed
 # (a lane took it), TARGET.staged (uncal deleted), TARGET.done, TARGET.failed. A failed step stops that target only.
@@ -88,11 +88,20 @@ ok = [r for r in csv.DictReader(open('$R/manifest.csv')) if (r['planet'], r['pro
 sys.exit(0 if len(ok) == 1 else 1)"
 }
 
-# kept_stage3 TARGET DETS: true when every detector still has its Stage 3 output (uncal already deleted)
+# kept_stage3 TARGET DETS: true when every detector's newest Stage 3 run finished (reduce.py wrote STAGE3_COMPLETE
+# into it) and the uncal is already deleted
 kept_stage3() {
-    local det
-    for det in ${2//+/ }; do compgen -G "$R/$1/$det/Stage3/S3_*" > /dev/null || return 1; done
+    local det newest
+    for det in ${2//+/ }; do
+        newest=$(ls -td "$R/$1/$det/Stage3"/S3_* 2>/dev/null | head -1)
+        [ -n "$newest" ] && [ -e "$newest/STAGE3_COMPLETE" ] || return 1
+    done
     [ ! -d "$R/$1/uncal" ]
+}
+
+aside_failed() {
+    say "$1 FAILED: could not move earlier products aside ($2); nothing after Stage 3 was run"
+    echo "move aside failed: $2" > "$M/$1.failed"
 }
 
 finished() { [ -e "$M/$1.done" ] || [ -e "$M/$1.failed" ]; }
@@ -148,14 +157,19 @@ process() {
     wait_for_uv "$t"
     if [ -e "$M/$t.staged" ]; then
         # Resume at Stage 4: earlier Stage 4-5 and white-fit products move aside, so no step reads them.
-        local old=$R/$t/superseded_$(date +%Y%m%d_%H%M%S)
+        local old=$R/$t/superseded_$(date +%Y%m%d_%H%M%S) p
         say "$t resuming at Stage 4; earlier Stage 4-5 products moved to $old"
-        mkdir -p "$old"
         for det in ${dets//+/ }; do
-            mkdir -p "$old/$det"
-            mv "$R/$t/$det"/Stage4_* "$R/$t/$det"/Stage5_* "$R/$t/$det"/bins_*.txt "$old/$det/" 2>/dev/null
+            mkdir -p "$old/$det" || { aside_failed "$t" "mkdir $old/$det"; return 1; }
+            for p in "$R/$t/$det"/Stage4_* "$R/$t/$det"/Stage5_* "$R/$t/$det"/bins_*.txt; do
+                [ -e "$p" ] || continue
+                mv "$p" "$old/$det/" || { aside_failed "$t" "mv $p"; return 1; }
+            done
         done
-        mv "$R/$t/orbit.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum" "$old/" 2>/dev/null
+        for p in "$R/$t/orbit.json" "$R/$t/orbit_failed.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum"; do
+            [ -e "$p" ] || continue
+            mv "$p" "$old/" || { aside_failed "$t" "mv $p"; return 1; }
+        done
     else
         for det in ${dets//+/ }; do
             for st in 1 2 3; do

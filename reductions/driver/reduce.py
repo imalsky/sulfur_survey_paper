@@ -7,8 +7,8 @@ usage:
   reduce.py s5chunk ECF_DIR LABEL SEED         one Stage 5 process (called by the s5 step)
 
 Each step reads the newest output folder of the step before it. Every setting comes from targets.toml; a
-missing key is an error. The orbit (a/R*, inclination, mid-transit time) of Stage 5 comes from orbit.json,
-written by white_fit.py.
+missing key is an error. Stage 5 fixes each detector's orbit (a/R*, inclination, mid-transit time) to that
+detector's white-light fit, which white_fit.py writes to orbit.json.
 """
 import glob
 import importlib
@@ -29,7 +29,13 @@ TEMPLATES = DRIVER / "templates"
 LD_PREFETCH_TIMEOUT_S = 900
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
+# Kept steps per autocorrelation time below which a fit is refused as not sampled. The published chain length
+# (targets.toml) gives 16-33 for the white-light fits and 38-46 for the channel fits of the first visits.
+MIN_CHAIN_OVER_TAU = 10.0
 S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
+STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
+STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
+ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
 STAGE_FUNCS = {
     1: ("eureka.S1_detector_processing.s1_process", "rampfitJWST"),
@@ -87,6 +93,9 @@ def newest_dir(topdir: Path, detector: str, folder: str) -> str:
     runs = sorted(glob.glob(str(topdir / detector / folder / "S*_*")), key=os.path.getmtime)
     if not runs:
         raise FileNotFoundError(f"no output under {topdir / detector / folder}; run that step first")
+    if folder == "Stage3" and not os.path.exists(os.path.join(runs[-1], STAGE3_COMPLETE)):
+        raise FileNotFoundError(f"newest Stage 3 run {runs[-1]} has no {STAGE3_COMPLETE} file: it did not finish. "
+                                f"Move it aside or rerun Stage 3")
     return os.path.relpath(runs[-1], topdir) + "/"
 
 
@@ -190,43 +199,86 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     modname, func = STAGE_FUNCS[stage]
     fn = getattr(importlib.import_module(modname), func)
     rec = {"target": target, "detector": det, "stage": stage, "variant": variant}
+    before = set(glob.glob(str(topdir / det / f"Stage{stage}" / "S*_*")))
     run_with_disk_poll(topdir, lambda: fn(s["label"], ecf_path=str(ecf_dir) + "/"), rec)
+    if stage == 3:
+        new = set(glob.glob(str(topdir / det / "Stage3" / "S*_*"))) - before
+        if len(new) != 1:
+            raise RuntimeError(f"Stage 3 of {target} {det} made {len(new)} new run folders ({sorted(new)}), expected 1")
+        (Path(new.pop()) / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
 
 
-def render_s5_chunk(s: dict, topdir: Path, variant: str, orbit: dict, chunk: int, skip: list[int]) -> Path:
+def lc_file(topdir: Path, det: str, variant: str) -> str:
+    """The Stage 4 light-curve file of one detector and grid."""
+    found = glob.glob(str(topdir / newest_dir(topdir, det, f"Stage4_{variant}") / "*" / "S4_*_LCData.h5"))
+    if len(found) != 1:
+        raise FileNotFoundError(f"expected one Stage 4 {variant} LCData file for {det}, found {found}")
+    return found[0]
+
+
+def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fit: dict, step_sizes: list) -> Path:
+    """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
+
+    fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
+    time_offset, rp_start and the chain length. step_sizes are the start values of the flux step of each tilt
+    event in targets.toml: each event is one step at its integration, and that integration is removed.
+    """
+    import h5py
+
     det = s["detector"]
-    ecf_dir = topdir / "ecf" / det / f"s5_{variant}_chunk{chunk:02d}"
+    ecf_dir = topdir / "ecf" / det / f"s5_{tag}"
     ecf_dir.mkdir(parents=True, exist_ok=True)
-    values = dict(s, topdir=str(topdir) + "/", ncpu_fit=1, inputdir=newest_dir(topdir, det, f"Stage4_{variant}"),
-                  outputdir=f"{det}/Stage5_{variant}/chunk{chunk:02d}/", fit_par="./S5_fit_par.epf",
-                  time_offset=orbit["time_offset"], t0_rel=orbit["t0_bmjd"] - orbit["time_offset"],
-                  a_fixed=orbit["a_rs"], inc_fixed=orbit["inc"], rp_start=orbit["detectors"][det]["rp"],
-                  run_myfuncs="[batman_tr,polynomial,step]" if orbit["steps"] else "[batman_tr,polynomial]")
+    events = s["tilt_events"]
+    if len(step_sizes) != len(events):
+        raise ValueError(f"{det}: {len(step_sizes)} step sizes for {len(events)} tilt events in targets.toml")
+    values = dict(s, **fit, topdir=str(topdir) + "/", ncpu_fit=1, fit_par="./S5_fit_par.epf",
+                  inputdir=newest_dir(topdir, det, f"Stage4_{variant}"), outputdir=f"{det}/Stage5_{tag}/",
+                  run_myfuncs="[batman_tr,polynomial,step]" if events else "[batman_tr,polynomial]",
+                  manual_clip=str([[e["integration"], e["integration"] + 1] for e in events]) if events else "None")
     text = string.Template((TEMPLATES / "S5.ecf").read_text()).substitute(values) + f"\nskip_channels {skip}\n"
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
     epf = string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values)
-    if orbit["steps"]:
-        # Steps found by white_fit.py (tilt events, exposure jumps): each at its white-light time, its size free
-        # per channel. Eureka!'s step time counts from the light curve's first integration.
-        import h5py
-
-        lc = glob.glob(str(topdir / values["inputdir"] / "*" / "S4_*_LCData.h5"))
-        if len(lc) != 1:
-            raise FileNotFoundError(f"expected one Stage 4 {variant} LCData file for {det}, found {lc}")
-        with h5py.File(lc[0], "r") as f:
-            time0 = float(np.asarray(f["time"][0], dtype=np.float64))
-        epf += "\n# Steps (white-light fit)\n"
-        for i, (st, size) in enumerate(zip(orbit["steps"], orbit["detectors"][det]["steps"])):
-            epf += (f"step{i}        {size:.6e}   'free'   -0.1   0.1   U\n"
-                    f"steptime{i}    {st['t_bmjd'] - time0:.8f}   'fixed'   0   10   U\n")
+    if events:
+        with h5py.File(lc_file(topdir, det, variant), "r") as f:
+            t = np.asarray(f["time"][:], dtype=np.float64)
+        epf += "\n# Tilt events (targets.toml): a flux step from the listed integration on, its size free.\n"
+        for i, (e, size) in enumerate(zip(events, step_sizes)):
+            # Eureka!'s step time counts from the light curve's first integration.
+            epf += (f"step{i}        {size:.6e}   'free'   {-STEP_PRIOR}   {STEP_PRIOR}   U\n"
+                    f"steptime{i}    {t[e['integration']] - t[0]:.8f}   'fixed'   0   10   U\n")
     (ecf_dir / "S5_fit_par.epf").write_text(epf)
     return ecf_dir
+
+
+def channel_fit(s: dict, orbit: dict) -> dict:
+    """The parameter-file values of a channel fit: the orbit fixed at this detector's white-light fit."""
+    o = orbit["detectors"][s["detector"]]
+    return {"orbit_ptype": "'fixed'", "time_offset": o["time_offset"], "t0_rel": o["t0_bmjd"] - o["time_offset"],
+            "t0_lo": 0, "t0_hi": 10, "inc_value": o["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": o["a_rs"],
+            "a_lo": 1, "a_hi": 100, "rp_start": o["rp"]}
+
+
+def chain_over_tau(samples_file: str, nwalkers: int) -> float:
+    """Kept steps per walker of a saved Eureka! emcee chain over its longest integrated autocorrelation time."""
+    import emcee
+    import h5py
+
+    with h5py.File(samples_file, "r") as f:
+        flat = np.stack([np.asarray(f[k][:], dtype=np.float64) for k in f if k != "sample"], axis=1)
+    if flat.shape[0] % nwalkers:
+        raise ValueError(f"{samples_file}: {flat.shape[0]} samples is not a multiple of {nwalkers} walkers")
+    chain = flat.reshape(-1, nwalkers, flat.shape[1])  # emcee's flat chain: step by step, walkers within a step
+    return chain.shape[0] / float(np.max(emcee.autocorr.integrated_time(chain, tol=0)))
 
 
 def run_s5(target: str, variant: str) -> None:
     """Fit every spectroscopic channel of every detector, one process per CPU, channels dealt round-robin."""
     topdir = topdir_of(target)
     orbit = json.loads((topdir / "orbit.json").read_text())
+    old = [str(topdir / det / f"Stage5_{variant}") for det in detectors(target)
+           if (topdir / det / f"Stage5_{variant}").exists()]
+    if old:
+        raise FileExistsError(f"earlier Stage 5 output {old} would mix with this run's; move it aside first")
     jobs = []  # (settings, channel)
     for det in detectors(target):
         nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
@@ -246,13 +298,12 @@ def run_s5(target: str, variant: str) -> None:
             s = load_settings(target, det)
             nch = next(n for ss, _, n in jobs if ss["detector"] == det)
             skip = [c for c in range(nch) if c not in chans]
-            ecf_dir = render_s5_chunk(s, topdir, variant, orbit, k, skip)
+            ecf_dir = render_s5(s, topdir, variant, f"{variant}/chunk{k:02d}", skip, channel_fit(s, orbit),
+                                orbit["detectors"][det]["steps"])
             cmds.append(f"{sys.executable} -I {DRIVER / 'reduce.py'} s5chunk {ecf_dir} {s['label']} {1000 + k}")
         log = open(topdir / "logs" / f"s5_{variant}_chunk{k:02d}.log", "w")
-        env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
-                   NUMEXPR_NUM_THREADS="1")
         procs.append((k, subprocess.Popen(["taskset", "-c", str(cpus[k % len(cpus)]), "/bin/bash", "-c", " && ".join(cmds)],
-                                          stdout=log, stderr=subprocess.STDOUT, env=env)))
+                                          stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, **ONE_THREAD))))
     failed = [k for k, p in procs if p.wait() != 0]
     if failed:
         raise RuntimeError(f"Stage 5 {variant}: chunks {failed} failed; see {topdir / 'logs'}")
