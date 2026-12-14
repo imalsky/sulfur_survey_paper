@@ -45,3 +45,19 @@ images (`wavecorr_size.log`): it moves the wavelengths by 0.012 nm at most, whic
 is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that can be measured.
 
 The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.
+
+## HAT-P-30b control files (record 18682265)
+
+In hand since 14 Dec, with records 15430203 (WASP-94Ab), 18864528 (NGTS-2b) and 17092001 (KELT-7b); only the
+HAT-P-30b Eureka! files have been read so far (`extraction_input_files.zip`, Stages 1-5 per detector). Read by hand
+against `code/reduction_pipeline/templates/`:
+
+- The same as the survey: Stage 1 `expand_mask` 10, `jump_rejection_threshold` 10, group-level background with
+  the trace masked; Stage 3 `spec_hw` 4, `bg_hw` 8, `bg_thresh` [5,5], `p3thresh` 5, `p5thresh` 10, `p7thresh` 60,
+  `window_len` 13; Stage 4 `sigma` 5, `box_width` 25, `maxiters` 5.
+- Different from the survey: `skip_wavecorr` False (survey: True); Stage 3 `median_thresh` 3 (survey: 5) and
+  `xwindow` [600,2040] on NRS1 (survey: ending at 2044); Stage 4 `clip_unbinned` True (survey: False); Stage 5
+  `lsq_tol` 1e-6 (survey: 1e-7), Normal priors on rp, c0 and c1 (survey: uniform).
+- The Stage 5 files are the spectroscopic fits (`white_fixed` on t0, inc and a): 100 walkers, 5000 steps, 2000
+  burn-in. The paper's text gives 50 walkers and 3000 steps (1000 burn-in) for the white-light fit and is silent
+  on the spectroscopic fits. The survey uses 50 x 3000 for both.
