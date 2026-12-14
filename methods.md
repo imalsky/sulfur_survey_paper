@@ -38,7 +38,8 @@ recorded first in vulcan-retrieval notes "Runs" and summarised here. Open work i
 - Data: every planet's NIRSpec and NIRCam spectra come from the in-house reduction (the maintainer decided), the
   four BOWIE-ALIGN planets included. A spec stays INTERIM, on published spectra, until its planet's reductions pass
   (todo). Reduced so far [M, `reductions/<Planet>/compare.json`]: HAT-P-26b, WASP-39b (G395H), HAT-P-12b and
-  WASP-166b (G395M) pass the bar; TOI-1130b and WASP-96b (G395H) fail it and are under investigation.
+  WASP-166b (G395M) pass the bar; TOI-1130b and WASP-96b (G395H) failed it against their first references, each
+  for a cause that was found, and the maintainer decided both use the in-house spectra (see "Data").
 - Runs: `hd189733b_all` finished on the interim data (vulcan-retrieval notes "Runs"); `wasp39b_all` runs on the NAS.
   Every planet is run once more, on the final data and sample: the big run. It is not launched.
 
@@ -142,6 +143,21 @@ The maintainer decided:
   Zhang et al. 2025's uncorrected spectrum. A failure stops that planet with a loud error. Its cause is then traced
   with the maintainer, by a test that reproduces the difference or shows which reduction is wrong, and the maintainer
   decides what the planet uses. Until then the planet keeps its INTERIM spec.
+- WASP-96b (the maintainer decided: in-house, compared with the paper's own Eureka! reduction)
+  [M, `reductions/WASP-96b_checks/`]. The paper (arXiv 2604.05049) reduced the visit with exoTEDRF and with Eureka!;
+  the first reference was the exoTEDRF table (Zenodo 17065171). Its Eureka! spectrum is public only as a vector
+  figure, read back here (the same reading returns the exoTEDRF table to 0.0 ppm). Against it: 0.08 / 0.39 sigma and
+  error ratio 1.03 / 1.01 on NRS1 / NRS2 (NRS2 approximate: its bins sit a quarter bin from ours). The paper's own
+  two reductions fail this bar against each other as ours did (error ratio 1.45 / 1.60, 0.55 sigma on NRS2). Open:
+  our depths are 48 / 124 ppm above the exoTEDRF table; the orbits account for -27 ppm and limb darkening for
+  +14 ppm, so the rest is unexplained. The free offset per group absorbs it.
+- TOI-1130b (the maintainer decided: in-house, compared with the published errors times the paper's own inflation)
+  [M, `reductions/TOI-1130b_checks/`]. The tabulated errors of Barat et al. 2026 (arXiv 2605.02036) carry no
+  inflation: ours without the fitted multiplier are 1.02 times theirs on both detectors. Their retrieval has a
+  reduced chi-square of 1.9 on those errors and 1.01 with a fitted inflation, so that term is near sqrt(1.9) = 1.38;
+  our fitted multiplier is 1.38 / 1.45. With their errors times 1.38: 0.46 / 0.44 sigma, error ratio 1.01 / 1.08.
+  Tested and ruled out as the cause: their common-mode method (error ratio 1.04 / 1.01) and fitting at native
+  resolution before binning (1.04 / 1.02). Not tested: their 4 sigma jump threshold and 8-pixel aperture.
 - A replaced published file moves to `superseded_published/` in its data folder; no spec names one.
 - Where two modes overlap, the one with smaller errors over the overlap is kept and the other cut at the handoff
   (keeping both was rejected: mode-to-mode offsets can depend on wavelength). Every fit starts at 1.02 um (a 1.6 um
