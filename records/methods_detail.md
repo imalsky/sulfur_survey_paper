@@ -527,6 +527,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
       this comparison. The 100 K pair did not certify at 100 bar.
     - The hot deep column the WASP-39b fit prefers (log10 kappa -0.38, log10 gamma -2.16), at Tint 100 K: under
       0.5 ppm.
+    - The coldest corner of the prior (log10 kappa -4) is not this column. It was 398-628 ppm wrong at Tint 300 K
+      with Kzz 1e12, and is unmeasured at 100 K.
   - *What a lower floor does to the WASP-39b fit* [M, `records/retrieval_method_checks/starts/cold_rows/summary.txt`]:
     the 200 posterior rows of the run's failed cold check, solved cold again in one batch, and the same rows with
     Tint moved to 175, 150, 125 and 100 K.
@@ -537,13 +539,16 @@ Every planet is fitted with the same model. Its parameters and priors are:
     - For most rows the likelihood hardly changes: the median change is -0.06, -0.08, -0.14 and -0.17. A tail of
       rows loses much more (5th percentile about -12 to -17), because only Tint was moved and nothing was refitted.
     - The run's own profile agrees: the best log likelihood is within 0.4 of the maximum in every Tint bin from 200
-      to 250 K, and falls by 2 at 250-275 K and by 6 at 300-350 K. So the 200 K floor cut the posterior where it was
-      still flat.
+      to 250 K, and falls by 2 at 250-275 K and by 6 at 300-350 K. The best cold log likelihood of the 200 rows is
+      1379.19 at the run's Tint and 1379.27, 1379.36, 1379.35 and 1379.44 at the four lower values. So the fit is
+      flat down to 100 K, and the 200 K floor cut it.
     - The check's worst shift, the 16th percentile of S/O, is -0.54 at the run's Tint, in units of the 200 rows'
       spread. It comes from rows whose cold likelihood is several units below the warm one (5th percentile -8.4).
       The loss of the 48 rows alone moves it by -0.02.
     - The same weighting at the four lower values gives -0.21, -0.14, -0.02 and -0.02. This mixes the Tint change
       with the warm-cold difference, so it is a hint and not a prediction for a run with a 100 K floor.
+    - The 100 K floor does not repair the failed check. Why some cold solves sit several units of log likelihood
+      under the warm ones is open, and it must be explained before the final runs.
   - An earlier WASP-39b fit with a 100 K floor had Tint 180 [127, 243] K.
 - The network has the H2CS (CH2S) path that makes CS2 [M, network file]. This covers sulfur chemistry on cool
   planets with methane.

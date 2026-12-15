@@ -224,6 +224,6 @@ No paper is behind these:
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Only the NIRSpec and NIRCam spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
-- Tint is a deep-temperature parameter of the Guillot profile, not a measurement of interior heat.
-- The 100 bar chemistry bottom is wrong by up to about 150 ppm for a cold deep column with strong mixing. Each
-  result is reported with its posterior weight at T(100 bar) below 1450 K.
+- Tint is a deep-temperature parameter, not a measurement of interior heat. For a cold deep column with strong
+  mixing the 100 bar chemistry bottom is wrong: by 60-150 ppm for the column tested, and by more in the coldest
+  corner of the prior. Each result is reported with its posterior weight at T(100 bar) below 1450 K.
