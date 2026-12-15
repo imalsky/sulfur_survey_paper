@@ -273,8 +273,21 @@ Each setting comes from the first of these sources that states it:
   3. Show the detector images and the light curves past 10 um, with the shadowed region (10.6-11.8 um) marked.
   4. Run an injection-recovery test in the bins past 10 um.
   5. Look for the same drop in HD 209458b and HAT-P-12b. A drop in all three points to the instrument.
-- **Rule.** The bins past 10 um are never cut for one planet only. A cut, if the checks call for one, is one
-  wavelength limit for every planet, and the maintainer decides it.
+- **All three published reductions show the drop.** The weighted mean depth of 10-11 um minus that of 9-10 um is
+  -1105 +- 280 ppm (Eureka!), -1032 +- 246 ppm (SPARTA) and -1117 +- 361 ppm (Tiberius) [M,
+  `records/reduction_checks/miri_red_end/published_drop.log`]. So it does not come from one pipeline, and an
+  in-house Eureka! reduction is expected to show it too. The chi-square difference above comes from the error
+  bars and the coverage, not from the drop being absent in Tiberius.
+- **Red limits in the literature** (the outside audit, `records/reduction_recipe_notes/reviews/field_audit_soss_miri.md`
+  sections 6.3 and 6.4): 12 um (Powell et al. 2024; WASP-17b; HD 209458b), about 10.5 um (WASP-43b) and 10 um
+  (GJ 1214b, Gao et al. 2023, arXiv:2305.05697; a WASP-39b retrieval, arXiv:2607.19579). There is no common
+  limit. Both 10 um papers exist [checked on arXiv]; their sentences on the cut were not re-read here.
+- **The audit's proposal.** Bins wholly inside 5.0-10.0 um for every planet in the fit, with the 5-12 um spectrum
+  still extracted and reported. It keeps the SO2 bands near 7.7 and 8.5 um and gives up the silicate range.
+  It lists ten tests (background, aperture, ramp, groups, EMI, odd and even rows, bin origin, shadowed region,
+  injection, band contrasts) to pass on all three visits before the range is extended.
+- **Rule.** The bins past 10 um are never cut for one planet only. A cut is one wavelength limit for every
+  planet, set by one stated criterion, and the maintainer decides it.
 
 ### Published control files
 
