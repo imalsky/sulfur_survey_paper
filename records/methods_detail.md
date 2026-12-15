@@ -531,7 +531,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     the 200 posterior rows of the run's failed cold check, solved cold again in one batch, and the same rows with
     Tint moved to 175, 150, 125 and 100 K.
     - At the run's own Tint (below 250 K for 184 of the 200 rows), 152 certify cold. The run's own check had 154.
-      All 48 lost rows end at the step cap, and all have Kzz below 7e9 cm^2/s.
+      All 48 lost rows end at the step cap, and all have Kzz below 7e9 cm^2/s. 43 of them have T(100 bar) at or
+      above 3700 K: the lost rows are hot deep columns with weak mixing.
     - At 175, 150, 125 and 100 K, 193, 191, 190 and 188 certify. 43 or 44 of the 48 lost rows are among them.
     - For most rows the likelihood hardly changes: the median change is -0.06, -0.08, -0.14 and -0.17. A tail of
       rows loses much more (5th percentile about -12 to -17), because only Tint was moved and nothing was refitted.
