@@ -82,3 +82,6 @@ images (`wavecorr_size.log`): it moves the wavelengths by 0.012 nm at most, whic
 is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that can be measured.
 
 The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.
+
+`zenodo_search/records_found.md` lists every public reduction record found for each mode, on disk or not,
+with what each holds; `zenodo_search/search.py` and `describe.py` are the queries behind it.
