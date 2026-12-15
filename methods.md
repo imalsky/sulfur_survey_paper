@@ -116,6 +116,8 @@ be added later:
 - All orbits are circular.
 - The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
+- The correlated noise of each light curve is listed, as the ratio of its binned scatter to the white-noise
+  value. No error is inflated for it and no visit stops on it, as in Kirk et al. 2025 and Mayo et al. 2025.
 - The fits use emcee with 50 walkers and 3000 steps, as in the HAT-P-30b paper.
 - Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.

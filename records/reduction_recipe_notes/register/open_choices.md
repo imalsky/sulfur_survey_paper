@@ -4,7 +4,7 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 
 ## G395H
 
-- 333 rows: 61 housekeeping, 19 inactive, 10 open, 20 ours, 223 settled
+- 333 rows: 61 housekeeping, 19 inactive, 9 open, 20 ours, 224 settled
 
 - S2 `slit_y_high`: ours ``, default `50`, recipe `None x6`, other `50 x24`. open: needs a test. Sets the rows of the 2D cut-out.
 - S2 `slit_y_low`: ours ``, default `-1`, recipe `None x6`, other `-1 x24`. open: needs a test. Sets the rows of the 2D cut-out.
@@ -13,13 +13,12 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 - Extraction `Median-frame outlier test (repair of Eureka! 1.4)`: ours `runs on every row`, default ``, recipe `as shipped the test fails on rows with masked pixels; Crouzet et al. 2025 (HAT-P-12b), section 3.1.1, find bad pixels with "a running median along rows"`, other ``. open: needs Astra. The outside review (records/reduction_recipe_notes/reviews/g395_open_choices.md, Q1) verified both defects and keeps both repairs. The repair is on in the driver (5 sigma, window 13, five passes). It is not Eureka!'s default and it changes Stage 3, so Stages 1-3 wait for this row.
 - Light curves `A column beside a dead pixel on the trace`: ours `no rule yet`, default ``, recipe `Mayo et al. 2025 (WASP-166b, App. A.4) mask 10 columns by hand`, other ``. open: maintainer. Rerun from raw data with both repairs: detector columns 1096 and 1097 keep depths of 5116 and 3930 ppm against 3059 +- 275 around them. The gain repair fixed the flux of 1094 and 1095 only. Columns 1095 and 1096 hold a pixel flagged DO_NOT_USE in all 8880 integrations, one row from the trace peak (outlier_bins/static_dq_columns.py). The rule proposed for it is in the mad_sigma row. The mask acts in Stage 4, so the choice does not hold back Stages 1-3.
 - Star `Light from a companion star`: ours `no correction`, default ``, recipe `no paper on these G395 visits corrects for it; WASP-39b: dilution fixed to 1 (Carter et al. 2024)`, other ``. open: maintainer. Every known companion is outside the 1.6 arcsec aperture, except a candidate: Piskorz et al. 2015 (arXiv:1510.08062, section 4.1.2) report a spectroscopic candidate of 4000 K within 54 au of HAT-P-26, not seen in imaging. If real and in the aperture it would dilute 3-5 um depths by about a quarter [E, the review's blackbody estimate]. A correction would act on the fitted depths, so the choice does not hold back Stages 1-3.
-- Fit `Correlated noise`: ours `the binning curve of the residuals is listed per visit; errors are not inflated for it`, default ``, recipe `Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing; Bennett et al. 2025 (arXiv:2508.10579, GJ 1132 b, sections 3.1-3.2, read in downloads/2508.10579.txt) "inflate the calculated error bar for that channel in quadrature with the median correlated noise across all bin sizes" (Pont et al. 2006), in their FIREFLy and Eureka! reductions; Alderson et al. 2023 (Tiberius) fit a GP`, other ``. open: maintainer. The driver does not write the binning curve today (Eureka! draws it only at plot level 3). The review measured white-light ratios of 1.67 (WASP-166b), 1.19 and 1.12 (HAT-P-30b) and proposes to inflate errors by the median ratio and to stop a visit above 1.5.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 - Data `A visit without a complete transit`: ours `no rule yet`, default ``, recipe `Chubb et al. 2026 fix HD 209458b's geometry from outside the MIRI visit`, other ``. open: maintainer. The audit proposes: such a visit never goes through the free-orbit fit.
 
 ## G395M
 
-- 333 rows: 61 housekeeping, 19 inactive, 10 open, 22 ours, 221 settled
+- 333 rows: 61 housekeeping, 19 inactive, 9 open, 22 ours, 222 settled
 
 - S2 `slit_y_high`: ours ``, default `50`, recipe `None x6`, other `50 x2`. open: needs a test. Sets the rows of the 2D cut-out.
 - S2 `slit_y_low`: ours ``, default `-1`, recipe `None x6`, other `-1 x2`. open: needs a test. Sets the rows of the 2D cut-out.
@@ -28,13 +27,12 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 - Extraction `Median-frame outlier test (repair of Eureka! 1.4)`: ours `runs on every row`, default ``, recipe `as shipped the test fails on rows with masked pixels; Crouzet et al. 2025 (HAT-P-12b), section 3.1.1, find bad pixels with "a running median along rows"`, other ``. open: needs Astra. The outside review (records/reduction_recipe_notes/reviews/g395_open_choices.md, Q1) verified both defects and keeps both repairs. The repair is on in the driver (5 sigma, window 13, five passes). It is not Eureka!'s default and it changes Stage 3, so Stages 1-3 wait for this row.
 - Light curves `A column beside a dead pixel on the trace`: ours `no rule yet`, default ``, recipe `Mayo et al. 2025 (WASP-166b, App. A.4) mask 10 columns by hand`, other ``. open: maintainer. Rerun from raw data with both repairs: detector columns 1096 and 1097 keep depths of 5116 and 3930 ppm against 3059 +- 275 around them. The gain repair fixed the flux of 1094 and 1095 only. Columns 1095 and 1096 hold a pixel flagged DO_NOT_USE in all 8880 integrations, one row from the trace peak (outlier_bins/static_dq_columns.py). The rule proposed for it is in the mad_sigma row. The mask acts in Stage 4, so the choice does not hold back Stages 1-3.
 - Star `Light from a companion star`: ours `no correction`, default ``, recipe `no paper on these G395 visits corrects for it; WASP-39b: dilution fixed to 1 (Carter et al. 2024)`, other ``. open: maintainer. Every known companion is outside the 1.6 arcsec aperture, except a candidate: Piskorz et al. 2015 (arXiv:1510.08062, section 4.1.2) report a spectroscopic candidate of 4000 K within 54 au of HAT-P-26, not seen in imaging. If real and in the aperture it would dilute 3-5 um depths by about a quarter [E, the review's blackbody estimate]. A correction would act on the fitted depths, so the choice does not hold back Stages 1-3.
-- Fit `Correlated noise`: ours `the binning curve of the residuals is listed per visit; errors are not inflated for it`, default ``, recipe `Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing; Bennett et al. 2025 (arXiv:2508.10579, GJ 1132 b, sections 3.1-3.2, read in downloads/2508.10579.txt) "inflate the calculated error bar for that channel in quadrature with the median correlated noise across all bin sizes" (Pont et al. 2006), in their FIREFLy and Eureka! reductions; Alderson et al. 2023 (Tiberius) fit a GP`, other ``. open: maintainer. The driver does not write the binning curve today (Eureka! draws it only at plot level 3). The review measured white-light ratios of 1.67 (WASP-166b), 1.19 and 1.12 (HAT-P-30b) and proposes to inflate errors by the median ratio and to stop a visit above 1.5.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 - Data `A visit without a complete transit`: ours `no rule yet`, default ``, recipe `Chubb et al. 2026 fix HD 209458b's geometry from outside the MIRI visit`, other ``. open: maintainer. The audit proposes: such a visit never goes through the free-orbit fit.
 
 ## PRISM
 
-- 325 rows: 58 housekeeping, 240 open, 9 ours, 18 settled
+- 325 rows: 58 housekeeping, 239 open, 9 ours, 19 settled
 
 - 229 control-file settings wait for this mode's template.
 - Data `Integrations trimmed at the start`: ours ``, default ``, recipe `PRISM: Kepler-12b's paper trims 15 minutes; MIRI and NIRCam papers trim a settling ramp`, other ``. open: needs Astra.
@@ -44,14 +42,13 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 - Light curves `Fixed limb darkening in this mode`: ours ``, default ``, recipe `Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them`, other ``. open: needs Astra.
 - Fit `Baseline`: ours `the same rule`, default ``, recipe `PRISM (Kepler-12b), NIRCam and MIRI papers fit exponential ramps`, other ``. open: needs Astra.
 - Fit `Decorrelation against trace position and width`: ours ``, default ``, recipe ``, other ``. open: needs Astra.
-- Fit `Correlated noise`: ours `the binning curve of the residuals is listed per visit; errors are not inflated for it`, default ``, recipe `Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing; Bennett et al. 2025 (arXiv:2508.10579, GJ 1132 b, sections 3.1-3.2, read in downloads/2508.10579.txt) "inflate the calculated error bar for that channel in quadrature with the median correlated noise across all bin sizes" (Pont et al. 2006), in their FIREFLy and Eureka! reductions; Alderson et al. 2023 (Tiberius) fit a GP`, other ``. open: maintainer. The driver does not write the binning curve today (Eureka! draws it only at plot level 3). The review measured white-light ratios of 1.67 (WASP-166b), 1.19 and 1.12 (HAT-P-30b) and proposes to inflate errors by the median ratio and to stop a visit above 1.5.
 - After the fit `Saturated range`: ours `dropped, not recovered`, default ``, recipe `the ERS papers drop or recover it`, other ``. open: needs Astra. The rule for which columns is not written yet.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 - Data `A visit without a complete transit`: ours `no rule yet`, default ``, recipe `Chubb et al. 2026 fix HD 209458b's geometry from outside the MIRI visit`, other ``. open: maintainer. The audit proposes: such a visit never goes through the free-orbit fit.
 
 ## NIRCam
 
-- 333 rows: 58 housekeeping, 248 open, 9 ours, 18 settled
+- 333 rows: 58 housekeeping, 247 open, 9 ours, 19 settled
 
 - 236 control-file settings wait for this mode's template.
 - Data `Integrations trimmed at the start`: ours ``, default ``, recipe `PRISM: Kepler-12b's paper trims 15 minutes; MIRI and NIRCam papers trim a settling ramp`, other ``. open: needs Astra.
@@ -62,14 +59,13 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 - Light curves `Fixed limb darkening in this mode`: ours ``, default ``, recipe `Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them`, other ``. open: needs Astra.
 - Fit `Baseline`: ours `the same rule`, default ``, recipe `PRISM (Kepler-12b), NIRCam and MIRI papers fit exponential ramps`, other ``. open: needs Astra.
 - Fit `Decorrelation against trace position and width`: ours ``, default ``, recipe ``, other ``. open: needs Astra.
-- Fit `Correlated noise`: ours `the binning curve of the residuals is listed per visit; errors are not inflated for it`, default ``, recipe `Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing; Bennett et al. 2025 (arXiv:2508.10579, GJ 1132 b, sections 3.1-3.2, read in downloads/2508.10579.txt) "inflate the calculated error bar for that channel in quadrature with the median correlated noise across all bin sizes" (Pont et al. 2006), in their FIREFLy and Eureka! reductions; Alderson et al. 2023 (Tiberius) fit a GP`, other ``. open: maintainer. The driver does not write the binning curve today (Eureka! draws it only at plot level 3). The review measured white-light ratios of 1.67 (WASP-166b), 1.19 and 1.12 (HAT-P-30b) and proposes to inflate errors by the median ratio and to stop a visit above 1.5.
 - Star `Dilution by the planet's own thermal emission`: ours `no correction`, default ``, recipe `ignored below 5 um; can matter in the mid-infrared for hot planets`, other ``. open: needs Astra.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 - Data `A visit without a complete transit`: ours `no rule yet`, default ``, recipe `Chubb et al. 2026 fix HD 209458b's geometry from outside the MIRI visit`, other ``. open: maintainer. The audit proposes: such a visit never goes through the free-orbit fit.
 
 ## SOSS
 
-- 296 rows: 54 housekeeping, 215 open, 9 ours, 18 settled
+- 296 rows: 54 housekeeping, 214 open, 9 ours, 19 settled
 
 - 203 control-file settings wait for this mode's template.
 - Data `Integrations trimmed at the start`: ours ``, default ``, recipe `PRISM: Kepler-12b's paper trims 15 minutes; MIRI and NIRCam papers trim a settling ramp`, other ``. open: needs Astra.
@@ -80,14 +76,13 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 - Light curves `Fixed limb darkening in this mode`: ours ``, default ``, recipe `Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them`, other ``. open: needs Astra.
 - Fit `Baseline`: ours `the same rule`, default ``, recipe `PRISM (Kepler-12b), NIRCam and MIRI papers fit exponential ramps`, other ``. open: needs Astra.
 - Fit `Decorrelation against trace position and width`: ours ``, default ``, recipe ``, other ``. open: needs Astra.
-- Fit `Correlated noise`: ours `the binning curve of the residuals is listed per visit; errors are not inflated for it`, default ``, recipe `Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing; Bennett et al. 2025 (arXiv:2508.10579, GJ 1132 b, sections 3.1-3.2, read in downloads/2508.10579.txt) "inflate the calculated error bar for that channel in quadrature with the median correlated noise across all bin sizes" (Pont et al. 2006), in their FIREFLy and Eureka! reductions; Alderson et al. 2023 (Tiberius) fit a GP`, other ``. open: maintainer. The driver does not write the binning curve today (Eureka! draws it only at plot level 3). The review measured white-light ratios of 1.67 (WASP-166b), 1.19 and 1.12 (HAT-P-30b) and proposes to inflate errors by the median ratio and to stop a visit above 1.5.
 - Extraction `Order overlap, background step, zeroth-order contaminants`: ours ``, default ``, recipe `exoTEDRF and others treat each`, other ``. open: needs Astra.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 - Data `A visit without a complete transit`: ours `no rule yet`, default ``, recipe `Chubb et al. 2026 fix HD 209458b's geometry from outside the MIRI visit`, other ``. open: maintainer. The audit proposes: such a visit never goes through the free-orbit fit.
 
 ## MIRI
 
-- 319 rows: 58 housekeeping, 234 open, 9 ours, 18 settled
+- 319 rows: 58 housekeeping, 233 open, 9 ours, 19 settled
 
 - 220 control-file settings wait for this mode's template.
 - Data `Integrations trimmed at the start`: ours ``, default ``, recipe `PRISM: Kepler-12b's paper trims 15 minutes; MIRI and NIRCam papers trim a settling ramp`, other ``. open: needs Astra.
@@ -98,7 +93,6 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 - Light curves `Fixed limb darkening in this mode`: ours ``, default ``, recipe `Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them`, other ``. open: needs Astra.
 - Fit `Baseline`: ours `the same rule`, default ``, recipe `PRISM (Kepler-12b), NIRCam and MIRI papers fit exponential ramps`, other ``. open: needs Astra.
 - Fit `Decorrelation against trace position and width`: ours ``, default ``, recipe ``, other ``. open: needs Astra.
-- Fit `Correlated noise`: ours `the binning curve of the residuals is listed per visit; errors are not inflated for it`, default ``, recipe `Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing; Bennett et al. 2025 (arXiv:2508.10579, GJ 1132 b, sections 3.1-3.2, read in downloads/2508.10579.txt) "inflate the calculated error bar for that channel in quadrature with the median correlated noise across all bin sizes" (Pont et al. 2006), in their FIREFLy and Eureka! reductions; Alderson et al. 2023 (Tiberius) fit a GP`, other ``. open: maintainer. The driver does not write the binning curve today (Eureka! draws it only at plot level 3). The review measured white-light ratios of 1.67 (WASP-166b), 1.19 and 1.12 (HAT-P-30b) and proposes to inflate errors by the median ratio and to stop a visit above 1.5.
 - Star `Dilution by the planet's own thermal emission`: ours `no correction`, default ``, recipe `ignored below 5 um; can matter in the mid-infrared for hot planets`, other ``. open: needs Astra.
 - After the fit `Red limit`: ours ``, default ``, recipe `papers adopt limits between 10 and 12 um`, other ``. open: needs Astra.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.

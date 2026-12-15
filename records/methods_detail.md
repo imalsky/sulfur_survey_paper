@@ -429,6 +429,15 @@ Decisions on the G395H recipe (the maintainer accepted the recommendations):
   - Bell et al. 2023 report no crossing in the WASP-80b F322W2 visit.
   - A crossing is an occulted spot, so it does not make a planet fail the spot rule in "Starspots".
 
+- **Correlated noise.** The ratio beta is the scatter of the binned residuals times the square root of the bin
+  size, over the unbinned scatter; the driver takes the median over bins of 2, 5, 10, 15, 20 and 30 minutes (the
+  binning test of Pont et al. 2006, astro-ph/0608597). It is listed and changes no error.
+  - Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing. Bennett et al. 2025
+    (arXiv:2508.10579) inflate each channel's error by it.
+  - White-light values measured: 1.67 on WASP-166b, 1.19 and 1.12 on HAT-P-30b
+    (`records/reduction_checks/red_noise/white_beta.log`).
+  - The maintainer chose to list it, with no inflation and no stop.
+
 ### Tilt events
 
 - A mirror tilt shows as an abrupt change in the width of the spectral trace and a jump in flux.
