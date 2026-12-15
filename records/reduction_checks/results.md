@@ -108,16 +108,27 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     - One pass misses the hot pixel, because larger outliers in its row set the first pass's limits. Five passes
       are what the shipped call asks for.
     - This safety rests on `p7thresh` 60: issue 903 shows flux flips at 10 to 20.
-  - The final driver (both repairs, the four adopted settings), full runs (`bins_before_after.log`,
-    `one_published_bin.log`):
+  - The final driver (both repairs, the four adopted settings), Stage 3 to the comparison, from Stage 2 files
+    made before the wavelength correction was turned on (`bins_before_after.log`, `one_published_bin.log`):
     - HAT-P-12b passes. The 4.160-4.180 um bin is 18684 +- 104 ppm. Median difference 0.42 sigma (was 0.45), no
       bin beyond 2 sigma (was 1 of 115), error ratio 0.84, offset +20 ppm. In the R = 100 science spectrum the bin
       4.170-4.211 um moved from 18585 to 18881 +- 77 ppm (+3.8 sigma); no other of the 58 bins moved by more than
       0.6 sigma.
     - HAT-P-30b passes: 0.094 and 0.174 sigma (base 0.103 and 0.175), error ratios 0.99 and 1.00, offsets +13 and
       +12 ppm. Its science bins move by 3 and 5 ppm (median), 0.3 sigma at most.
-    - WASP-166b is not reduced again yet [I: its bin is the gain cut, since the pair of pixels is the pair that
-      the gain cut repairs in HAT-P-12b].
+    - The committed driver (`0afe0f1`) then ran HAT-P-12b Stages 2 to 4 from the kept Stage 1. Its Stage 3 fluxes
+      equal the run above bit for bit, and the wavelength correction moves a wavelength by 0.03 nm at most. Stage
+      4 accepted the Stage 3 record.
+  - WASP-166b is not settled (`w166.log`, from the Stage 3 made before the repairs; its Stage 2 is gone).
+    - The two pixels at 563 and 591 e- are good pixels on the trace peak (row 15, detector columns 1094 and 1095)
+      that got the gain 0.02 of two dead pixels one row up and one column over (row 16, columns 1095 and 1096).
+      The gain repair restores them [I].
+    - But the depth excess is in the next two columns, and it is there in the box extraction too: detector column
+      1096 has 5106 ppm (optimal) and 4279 ppm (box), column 1097 has 3802 and 3830 ppm, against about 2950 ppm
+      around them, with a column error near 160 ppm. Column 1096 holds one of the dead pixels, one row from the
+      peak; column 1097 is its neighbour and carries no flag.
+    - So neither repair is expected to remove this bin [I]. The same two columns are normal in HAT-P-12b, a
+      fainter star. This is open until WASP-166b is reduced again from raw data.
   - Every reduction made before the repairs is stale. The driver refuses kept Stage 3 output of an older recipe
     (`STAGE3_REVISION` in `reduce.py`), so each visit is reduced again from raw data.
 - **The four settings adopted from the published control files**, each alone on HAT-P-30b 3838/5 against the
