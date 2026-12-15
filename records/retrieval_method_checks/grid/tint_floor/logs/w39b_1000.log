@@ -1,0 +1,46 @@
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+build 15.8s; cfg scratch/tint_floor/configs/w39b_survey_1000bar.yaml; nz 110; p 1000..1e-08 bar; RT 10..1e-08 bar, 2483 bands 1.011-12.100 um; chem_extras ('s_o',); tp params 4; T window 220.0-2980.0 K
+compo_run (93, 5); atom_list ('H', 'O', 'C', 'He', 'N', 'S', 'P', 'Na', 'K', 'Si', 'Fe', 'Ar', 'Ti', 'V', 'Mg', 'Ca', 'e')
+Tint100_lnK+0.00 stage1 674s cert False acc 10001 term 3; T 719-1283 K (bottom 1283 K); window ART/column/chem True/True/True
+Tint100_lnK+0.00 lnZ +0.0 stage2 17s cert True branch 2 acc 266 term 1 longdy 0.0567 finite True ymin 0 atom_rel max 1.01e-04
+Tint100_lnK+6.91 stage1 51s cert True acc 803 term 1; T 719-1283 K (bottom 1283 K); window ART/column/chem True/True/True
+Tint100_lnK+6.91 lnZ +0.0 stage2 10s cert True branch 2 acc 148 term 1 longdy 0.0105 finite True ymin 0 atom_rel max 1.01e-04
+Tint150_lnK+0.00 stage1 127s cert True acc 2133 term 1; T 719-1802 K (bottom 1802 K); window ART/column/chem True/True/True
+Tint150_lnK+0.00 lnZ +0.0 stage2 21s cert True branch 2 acc 368 term 1 longdy 0.0959 finite True ymin 0 atom_rel max 2.64e-05
+Tint150_lnK+6.91 stage1 52s cert True acc 907 term 1; T 719-1802 K (bottom 1802 K); window ART/column/chem True/True/True
+Tint150_lnK+6.91 lnZ +0.0 stage2 11s cert True branch 2 acc 155 term 1 longdy 0.0116 finite True ymin 0 atom_rel max 1.37e-05
+Tint200_lnK+0.00 stage1 110s cert True acc 1847 term 1; T 719-2372 K (bottom 2372 K); window ART/column/chem True/True/True
+Tint200_lnK+0.00 lnZ +0.0 stage2 49s cert True branch 2 acc 854 term 1 longdy 0.093 finite True ymin 0 atom_rel max 2.56e-06
+Tint200_lnK+6.91 stage1 75s cert True acc 1186 term 1; T 719-2372 K (bottom 2372 K); window ART/column/chem True/True/True
+Tint200_lnK+6.91 lnZ +0.0 stage2 46s cert True branch 1 acc 625 term 1 longdy 0.00277 finite True ymin 0 atom_rel max 1.73e-04
+Tint300_lnK+0.00 stage1 117s cert True acc 1934 term 1; T 721-3540 K (bottom 3540 K); window ART/column/chem True/False/True
+Tint300_lnK+0.00 lnZ +0.0 stage2 26s cert True branch 2 acc 375 term 1 longdy 0.095 finite True ymin 0 atom_rel max 6.83e-05
+Tint300_lnK+6.91 stage1 53s cert True acc 899 term 1; T 721-3540 K (bottom 3540 K); window ART/column/chem True/False/True
+Tint300_lnK+6.91 lnZ +0.0 stage2 12s cert True branch 1 acc 181 term 1 longdy 0.00855 finite True ymin 0 atom_rel max 2.03e-04
+Tint100_lnK+0.00_k-0.38_g-2.16 stage1 160s cert True acc 2675 term 1; T 600-3135 K (bottom 3135 K); window ART/column/chem True/False/True
+Tint100_lnK+0.00_k-0.38_g-2.16 lnZ +0.0 stage2 82s cert True branch 2 acc 1191 term 1 longdy 0.0939 finite True ymin 0 atom_rel max 1.07e-08
+Tint200_lnK+0.00_k-0.38_g-2.16 stage1 680s cert False acc 10001 term 3; T 601-6008 K (bottom 6008 K); window ART/column/chem True/False/False
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/tint_floor/run_case.py", line 125, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/tint_floor/run_case.py", line 89, in main
+    y2, cd2 = chem.converged_y(th, warm_y=y1, lnZ_ref=0.0, c_o_ref=0.0, s_o_ref=0.0, return_conv_diag=True,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 530, in converged_y
+    init, atm_T = self.setup.seeded_prep(theta, warm_y, lnZ_ref, c_o_ref, s_o_ref)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 229, in seeded_prep
+    init, atm_T = self._prep(theta, warm_y=warm_y, lnZ_ref=lnZ_ref, c_o_ref=c_o_ref, s_o_ref=s_o_ref)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 161, in _prep
+    y0p = _physical_start(*self.elem.project(y0p, M, lnZ, c_o, s_o))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-forward/src/vulcan_forward/_chem_model.py", line 432, in _physical_start
+    raise ValueError(
+ValueError: the chemistry start column is not physical: every elemental repair factor must be > 0 and every number density finite and >= 0 (smallest elemental repair factor -2.95323, smallest number density -1.37724e+18 cm^-3). Either the warm start holds a negative or non-finite density (pass a certified column), or the composition is outside what the repair species can absorb (move lnZ, c_o or s_o, or the warm reference).

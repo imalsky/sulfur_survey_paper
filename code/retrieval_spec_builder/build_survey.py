@@ -232,7 +232,7 @@ def spec_text(p, f):
     t = setkey(t, "nu_min", f"{f['nu_min']:.1f}                        # cm^-1 ({1e4 / f['nu_min']:.2f} um)")
     t = setkey(t, "prior_Tirr", f"[{0.4 * np.sqrt(2) * f['teq']:.1f}, {1.4 * np.sqrt(2) * f['teq']:.1f}]            # [0.4, 1.4] x sqrt(2) Teq (Teq {f['teq']:.0f} K), as the earlier survey files; inside the ranges of Fu, Mukherjee and Lothringer")
     t = setkey(t, "prior_lnM_sigma", f"{s['mass_frac_err']:.4f}             # the mass's fractional error (the mass is fixed: read by the mass check only)")
-    t = setkey(t, "prior_Tint", "[200.0, 700.0]           # K: the floor of Welbanks et al. 2024's 1D-RCPE grid; the top is the hottest interiors Thorngren et al. 2019 predict (maintainer)")
+    t = setkey(t, "prior_Tint", "[100.0, 700.0]           # K: the WASP-39b fit is flat in likelihood from 250 K down to 100 K, and its cold solves certify there; the top is the hottest interiors Thorngren et al. 2019 predict (maintainer)")
     t = setkey(t, "prior_log10kappa", "[-4.0, 1.0]          # IR opacity, cm^2/g: the top a decade above the ~1 cm^2/g the WASP-39b data prefer")
     t = setkey(t, "prior_log10gamma", "[-3.0, 0.3010299956639812]  # gamma 0.001-2, as the earlier survey files and the WASP-39b case; above 1 a mild upper inversion")
     t = setkey(t, "prior_lnKzz", f"[{LN(1e-2)!r}, {LN(1e3)!r}]  # constant Kzz 1e7-1e12 about 1e9 cm^2/s")

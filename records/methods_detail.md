@@ -489,8 +489,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
 5. **Guillot Tirr:** 0.4-1.4 x sqrt(2) Teq, because 1D limb fits run cooler than Teq. There is no reweighting.
 6. **Guillot log10 kappa_IR (cm^2/g):** -4 to 1. The -4 floor is from Line et al. 2013.
 7. **Guillot log10 gamma:** -3 to log10 2, which allows mild inversions.
-8. **Guillot Tint:** 200-700 K. The floor is that of the grid of Welbanks et al. 2024, and the top is from
-   Thorngren et al. 2019.
+8. **Guillot Tint:** 100-700 K. The top is from Thorngren et al. 2019. The interim runs used a 200 K floor, the
+   grid floor of Welbanks et al. 2024. The reasons for 100 K are under "The Tint floor" below.
 9. **Radius at 1 mbar:** +-20 %, as in Ahrer et al. 2026.
 10. **Power-law cloud** (every planet): log10 kappa from -7 to 1 at 3.5 um, slope 0-6.
 11. **Mie cloud** (fits with MIRI): log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5.
@@ -508,12 +508,42 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - The temperature profile is the Guillot form, because Kzz is read where the chemistry freezes out.
   - A profile that leaves the opacity tables is rejected, never clipped.
   - Between 47 % and 73 % of prior draws survive [M], and each run reports its fraction.
-- The chemistry bottom is 100 bar and Tint is at least 200 K.
+- The chemistry bottom is 100 bar and Tint is at least 100 K.
   - A 10 bar bottom moved the WASP-39b spectrum by up to 583 ppm.
-  - At Tint of 300 K and above, a 1000 bar bottom changes it by at most 10 ppm. At 100 K it changes it by up to
-    388 ppm [M].
-  - Some error is accepted in the cold corner (Tint 200 K, lowest kappa, strong mixing), because the upper
-    atmosphere matters more here.
+  - At Tint of 300 K and above, a 1000 bar bottom changes it by at most 10 ppm.
+  - Some error is accepted for a cold deep column with strong mixing, because the upper atmosphere matters more
+    here.
+- **The Tint floor.** It is 100 K, decided on two tests.
+  - *What the 100 bar bottom costs* [M, `records/retrieval_method_checks/grid/tint_floor/summary.txt`]: 100
+    against 1000 bar on WASP-39b and HAT-P-12b, for a cold deep column (log10 kappa -2, log10 gamma -0.5), at R = 100,
+    with a free offset per band removed. Values are for WASP-39b, then HAT-P-12b.
+    - Kzz 1e12, NIRSpec band (2.8-5.2 um): 74 and 91 ppm at Tint 100 K, 110 and 61 at 150 K, 83 and 146 at 200 K,
+      under 6 at 300 K. The 200 K floor did not protect this band.
+    - Kzz 1e12, SOSS band (1.0-2.8 um): 138 and 111 ppm at 100 K, 29 and 36 at 150 K, 37 and 10 at 200 K.
+    - Kzz 1e12, the SO2 band (3.9-4.2 um): 29 ppm or less at every Tint.
+    - Kzz 1e9, HAT-P-12b: 26 ppm or less at 100 K, 11 or less above.
+    - Kzz 1e9, WASP-39b: the pairs differ by 16-50 ppm at 150-300 K. At 300 K the deep abundances are equal, so that
+      difference (up to 38 ppm) is two certified states of one column, not the bottom. It is the noise floor of
+      this comparison. The 100 K pair did not certify at 100 bar.
+    - The hot deep column the WASP-39b fit prefers (log10 kappa -0.38, log10 gamma -2.16), at Tint 100 K: under
+      0.5 ppm.
+  - *What a lower floor does to the WASP-39b fit* [M, `records/retrieval_method_checks/starts/cold_rows/summary.txt`]:
+    the 200 posterior rows of the run's failed cold check, solved cold again in one batch, and the same rows with
+    Tint moved to 175, 150, 125 and 100 K.
+    - At the run's own Tint (below 250 K for 184 of the 200 rows), 152 certify cold. The run's own check had 154.
+      All 48 lost rows end at the step cap, and all have Kzz below 7e9 cm^2/s.
+    - At 175, 150, 125 and 100 K, 193, 191, 190 and 188 certify. 43 or 44 of the 48 lost rows are among them.
+    - For most rows the likelihood hardly changes: the median change is -0.06, -0.08, -0.14 and -0.17. A tail of
+      rows loses much more (5th percentile about -12 to -17), because only Tint was moved and nothing was refitted.
+    - The run's own profile agrees: the best log likelihood is within 0.4 of the maximum in every Tint bin from 200
+      to 250 K, and falls by 2 at 250-275 K and by 6 at 300-350 K. So the 200 K floor cut the posterior where it was
+      still flat.
+    - The check's worst shift, the 16th percentile of S/O, is -0.54 at the run's Tint, in units of the 200 rows'
+      spread. It comes from rows whose cold likelihood is several units below the warm one (5th percentile -8.4).
+      The loss of the 48 rows alone moves it by -0.02.
+    - The same weighting at the four lower values gives -0.21, -0.14, -0.02 and -0.02. This mixes the Tint change
+      with the warm-cold difference, so it is a hint and not a prediction for a run with a 100 K floor.
+  - An earlier WASP-39b fit with a 100 K floor had Tint 180 [127, 243] K.
 - The network has the H2CS (CH2S) path that makes CS2 [M, network file]. This covers sulfur chemistry on cool
   planets with methane.
 - An unphysical start at high C/O is rejected and counted, so it is never silently wrong.

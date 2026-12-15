@@ -1,0 +1,44 @@
+#!/bin/bash
+#PBS -N VR_COLDROWS
+#PBS -q gpu_long
+#PBS -l select=1:ncpus=72:ngpus=1:mem=400gb:model=gh200
+#PBS -l walltime=01:30:00
+#PBS -j oe
+# The failed spot check's 200 posterior rows of wasp39b_all, solved cold with copies at lower Tint
+# (scratch/cold_rows/cold_rows.py), in the production job's environment. From the vulcan-retrieval root:
+#   qsub -W group_list=<group> -o scratch/cold_rows/cold_rows.log scratch/cold_rows/cold_rows.pbs
+set -euo pipefail
+REPO_DIR="$(cd -- "${PBS_O_WORKDIR:?}" && pwd -P)"
+PROJECT_ROOT="$(dirname "${REPO_DIR}")"
+export PROJECT_ROOT VULCAN_PROJECT_ROOT="${PROJECT_ROOT}"
+echo "Job ${PBS_JOBID:-?} started $(date) on $(hostname)"
+: "${VULCAN_SCRATCH:=/nobackup/${USER}/.vulcan}"
+export JAX_COMPILATION_CACHE_DIR="${JAX_COMPILATION_CACHE_DIR:-${VULCAN_SCRATCH}/cache/jax}"
+export XDG_CACHE_HOME="${VULCAN_SCRATCH}/cache/xdg" MPLCONFIGDIR="${VULCAN_SCRATCH}/cache/mpl"
+export TMPDIR="${VULCAN_SCRATCH}/tmp"
+mkdir -p "${JAX_COMPILATION_CACHE_DIR}" "${XDG_CACHE_HOME}" "${MPLCONFIGDIR}" "${TMPDIR}"
+set +u
+module purge
+module use -a /swbuild/analytix/tools/modulefiles
+module load miniconda3/gh2
+set -u
+# shellcheck disable=SC1091
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "${CONDA_ENV:-pyt2_8_gh}"
+PYVER="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+export PYTHONUSERBASE="${VULCAN_SCRATCH}/userbase-py${PYVER}"
+unset PYTHONNOUSERSITE JAX_PLATFORMS
+export PYTHONUNBUFFERED=1 JAX_ENABLE_X64=1 JAX_PLATFORM_NAME=gpu XLA_PYTHON_CLIENT_PREALLOCATE=true
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+for d in VULCAN-JAX vulcan-forward vulcan-retrieval; do
+  echo "${d}: $(git -C "${PROJECT_ROOT}/${d}" log --oneline -1)"
+done
+NVCC="${NVCC:-/nasa/arm/software/cuda/bin/nvcc}"
+{ env -u JAX_PLATFORM_NAME JAX_PLATFORMS=cpu python -m vulcan3.solver_fast \
+  && env -u JAX_PLATFORM_NAME JAX_PLATFORMS=cpu NVCC="${NVCC}" NVCC_ARCH="${NVCC_ARCH:-sm_90}" \
+       python -m vulcan3.solver_fast --cuda; } || { echo "ERROR: ffi kernel build failed"; exit 1; }
+cd -P "${REPO_DIR}"
+python -u -m retrieval_framework.validate_env "${PROJECT_ROOT}" --require-gpu --spec runs/survey/wasp39b_all.yaml
+python -u scratch/cold_rows/cold_rows.py scratch/cold_rows/wasp39b_all_tint100.yaml \
+  output/survey/wasp39b_all_nautilus scratch/cold_rows/cold_rows.npz
+echo "Job finished $(date)"

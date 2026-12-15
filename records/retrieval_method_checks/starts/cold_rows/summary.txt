@@ -1,0 +1,30 @@
+reject_code: -1 kept, 0 T-P out, 1 at the step cap, 2 stalled, 3 other
+Tint run: certified 152/200  codes {-1: 152, 1: 48}  L_cold-L_run median -0.004 mean -0.971 p5 -8.42 p95 +0.17
+Tint 175: certified 193/200  codes {-1: 193, 1: 7}  L_cold-L_run median -0.083 mean -1.330 p5 -11.85 p95 +0.53
+Tint 150: certified 191/200  codes {-1: 191, 1: 9}  L_cold-L_run median -0.103 mean -2.824 p5 -12.35 p95 +0.57
+Tint 125: certified 190/200  codes {-1: 190, 1: 10}  L_cold-L_run median -0.133 mean -3.969 p5 -12.82 p95 +0.71
+Tint 100: certified 188/200  codes {-1: 188, 1: 12}  L_cold-L_run median -0.156 mean -7.142 p5 -16.62 p95 +0.65
+
+unshifted block, by lnKzz and Tint of the row: lost / rows
+  lnKzz [-4.7,-1): 22/76
+  lnKzz [-1,2): 26/98
+  lnKzz [2,7): 0/26
+  Tint [200,210): 17/70
+  Tint [210,225): 20/74
+  Tint [225,250): 11/40
+  Tint [250,700): 0/16
+  accepted steps of lost rows: median 10001; of kept rows: median 1492
+  s_o of lost rows: median +0.768; of kept rows: +0.695; all: +0.732
+
+shift of s_o quantiles (sigma of the 200 rows) over the rows certified cold:
+  Tint run: reweighted against unweighted q16/50/84 -0.54 -0.15 -0.05 | from the lost rows alone -0.02 -0.09 +0.00 | effective rows 67 of 152
+  Tint 175: reweighted against unweighted q16/50/84 -0.21 -0.14 -0.00 | from the lost rows alone -0.00 -0.01 +0.00 | effective rows 100 of 193
+  Tint 150: reweighted against unweighted q16/50/84 -0.14 -0.06 -0.00 | from the lost rows alone -0.01 -0.10 -0.00 | effective rows 92 of 191
+  Tint 125: reweighted against unweighted q16/50/84 -0.02 -0.07 -0.00 | from the lost rows alone +0.00 -0.09 -0.00 | effective rows 89 of 190
+  Tint 100: reweighted against unweighted q16/50/84 -0.02 -0.05 -0.00 | from the lost rows alone +0.00 -0.09 -0.00 | effective rows 88 of 188
+
+same row at lower Tint against its own cold solve at the run's Tint (rows certified in both):
+  Tint 175: n 150 dL median -0.064 mean -0.591 min -15.52 max +1.20 | lost at the run's Tint, certified here 43/48, their L - L_run median -0.037
+  Tint 150: n 148 dL median -0.081 mean -2.476 min -149.64 max +3.82 | lost at the run's Tint, certified here 43/48, their L - L_run median -0.059
+  Tint 125: n 147 dL median -0.144 mean -3.906 min -237.41 max +1.70 | lost at the run's Tint, certified here 43/48, their L - L_run median -0.075
+  Tint 100: n 144 dL median -0.165 mean -7.946 min -523.48 max +0.77 | lost at the run's Tint, certified here 44/48, their L - L_run median -0.064

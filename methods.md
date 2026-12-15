@@ -172,7 +172,7 @@ No paper is behind these:
 | Guillot Tirr | 0.4-1.4 x sqrt(2) Teq | 1D limb fits run cooler than Teq |
 | Guillot log10 kappa_IR (cm^2/g) | -4 to 1 | The -4 floor of Line et al. 2013 |
 | Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
-| Guillot Tint | 200-700 K | Floor of the grid of Welbanks et al. 2024; top from Thorngren et al. 2019 |
+| Guillot Tint | 100-700 K | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
 | Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet |
 | Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
@@ -224,3 +224,6 @@ No paper is behind these:
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Only the NIRSpec and NIRCam spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
+- Tint is a deep-temperature parameter of the Guillot profile, not a measurement of interior heat.
+- The 100 bar chemistry bottom is wrong by up to about 150 ppm for a cold deep column with strong mixing. Each
+  result is reported with its posterior weight at T(100 bar) below 1450 K.
