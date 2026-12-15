@@ -55,10 +55,13 @@ Logs, saved control files and JSON results written before this layout name the o
   lines are in `data/inhouse_reductions/queue/queue.log`.
 - Markers in `data/inhouse_reductions/queue/markers/`: `.downloaded`, `.claimed` (a lane took it), `.staged` (raw files
   deleted), `.done`, `.failed`. The queue clears every marker except `.done` at startup. To redo a target, delete
-  its markers. A target whose Stage 3 output is kept and marked `STAGE3_COMPLETE` resumes at Stage 4.
+  its markers. A target whose Stage 3 output is kept, and was made at the driver's `STAGE3_REVISION`, resumes at
+  Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise `STAGE3_REVISION` with
+  every change to Stages 1-3.
 - Never edit a file in `code/reduction_pipeline/` while the unit runs: stop the unit first.
-- The queue uses two lanes, CPUs 8-37 and 38-67, which is the whole CPU allowance on daw. Nothing else heavy runs
-  beside it.
+- The queue uses two lanes, CPUs 8-37 and 38-67 (`LANES` and `DL_CPUS` in `queue.sh`), which is the whole CPU
+  allowance on daw. Before a start, check what else runs and move the lanes inside the free CPUs.
+- The queue downloads nothing below 40 GB of free home quota, and one G395M visit of a bright star peaks at 27 GB.
 - MAST downloads fail now and then; the queue retries four times. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Diagnose it and bring the evidence to the
