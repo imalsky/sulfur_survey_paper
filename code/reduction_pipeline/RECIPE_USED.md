@@ -9,6 +9,7 @@ Source key: R = `records/reduction_recipe_notes/recipe.md` (BOWIE-ALIGN HAT-P-30
 D = Eureka! demo template default
 (the template in `templates/` is the Eureka! demo file with only the listed keys changed),
 C = my choice where recipe.md and the demo give no value, P = per-target table (`targets.toml`).
+U = a fix that Eureka! made after release 1.4, applied here to 1.4 by `reduce.py`.
 
 ## Stage 1 (per detector, start from uncal)
 
@@ -45,6 +46,8 @@ C = my choice where recipe.md and the demo give no value, P = per-target table (
 | xwindow | [600, 2044] NRS1, [5, 2044] NRS2 | C (TrES-4b paper: [600,2040], [5,2040]; 2044 skips the last 4 reference columns) |
 | ywindow | [0, 32] both | C (full subarray; the trace crosses 10 rows on NRS1 and 17 on NRS2, so a narrower window leaves no background after straightening) |
 | src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 13, 10, 60, False | D |
+| Gain map | cut at `SUBSTRT_science - SUBSTRT_gain`: `reduce.py` repairs Eureka! 1.4's cut when Stage 3 starts (`repair_gain_map_cut`) | U. Eureka! 1.4 adds 1 to both starts, so the map lands one row and one column off and a good pixel gets its neighbour's gain. Eureka! removed the `+ 1` after 1.4 (its issue 901), and jwst's `reffile_utils.get_subarray_model` uses the plain difference. Evidence: `records/reduction_checks/results.md` "Bad pixels in the extraction" |
+| Median-frame outlier test (`median_thresh` 5, `window_len` 13, five passes) | runs on every row: `reduce.py` repairs Eureka!'s clip call when Stage 3 starts (`repair_median_frame_clip`) | C. As shipped (Eureka! 0.10 to 1.4 and its main branch) the call clips each row with `np.ma.median` and `np.ma.std`; astropy hands them NaN at masked pixels, every NIRSpec row holds a masked pixel, so the test changes no pixel and an unflagged hot pixel stays in the extraction profile. Eureka!'s issue 903 reports the same and proposes this change; its developers keep the shipped statistics as their default. Crouzet et al. 2025 find bad pixels the same way (a running median along rows). Evidence: the same record |
 
 ## Stage 4
 

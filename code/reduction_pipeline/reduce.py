@@ -37,8 +37,12 @@ MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must 
 MIN_CHAIN_OVER_TAU = 20.0
 S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
 STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
+# Raise it with every change to Stages 1-3 (a setting or a repair): kept Stage 3 output of another revision is
+# refused, so no spectrum is built on it. 2 = the gain-map and median-frame repairs, window end at column 2040.
+STAGE3_REVISION = 2
 TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
+EUREKA_VERSION_REPAIRED = "1.4"  # the release the two Stage 3 repairs were checked against
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
 STAGE_FUNCS = {
@@ -97,6 +101,15 @@ def dir_bytes(path: Path) -> int:
     return total
 
 
+def stage3_is_current(run: str) -> bool:
+    """True when a Stage 3 run folder finished under this driver's Stage 1-3 recipe (`STAGE3_REVISION`)."""
+    try:
+        rec = json.loads((Path(run) / STAGE3_COMPLETE).read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return False
+    return isinstance(rec, dict) and rec.get("stage3_revision") == STAGE3_REVISION
+
+
 def newest_dir(topdir: Path, detector: str, folder: str) -> str:
     runs = sorted(glob.glob(str(topdir / detector / folder / "S*_*")), key=os.path.getmtime)
     if not runs:
@@ -104,6 +117,9 @@ def newest_dir(topdir: Path, detector: str, folder: str) -> str:
     if folder == "Stage3" and not os.path.exists(os.path.join(runs[-1], STAGE3_COMPLETE)):
         raise FileNotFoundError(f"newest Stage 3 run {runs[-1]} has no {STAGE3_COMPLETE} file: it did not finish. "
                                 f"Move it aside or rerun Stage 3")
+    if folder == "Stage3" and not stage3_is_current(runs[-1]):
+        raise RuntimeError(f"newest Stage 3 run {runs[-1]} was made under an older Stage 1-3 recipe (this driver is "
+                           f"at revision {STAGE3_REVISION}): reduce the target again from raw data")
     return os.path.relpath(runs[-1], topdir) + "/"
 
 
@@ -195,6 +211,79 @@ def run_with_disk_poll(topdir: Path, func, rec: dict) -> None:
     log_stage(topdir, rec, t0, max(peak[0], dir_bytes(topdir)))
 
 
+def require_repaired_eureka() -> None:
+    import eureka
+
+    if eureka.__version__ != EUREKA_VERSION_REPAIRED:
+        raise RuntimeError(f"Eureka! {eureka.__version__} is installed, and the two Stage 3 repairs in reduce.py are "
+                           f"written against {EUREKA_VERSION_REPAIRED}: check both against the new release")
+
+
+def repair_gain_map_cut() -> None:
+    """Cut the CRDS gain map at the science subarray, as the jwst pipeline does.
+
+    Eureka!'s `dn2electrons` starts the cut at `SUBSTRT_science - SUBSTRT_gain + 1`. Both keywords count from 1, so
+    the map lands one row and one column off and a good pixel gets its neighbour's gain. jwst's
+    `reffile_utils.get_subarray_model` uses the plain difference, and Eureka! does too after 1.4. A gain given as
+    `meta.gain` skips the shipped cut, so the map is cut here and handed over that way.
+    """
+    from astropy.io import fits
+    from eureka.S3_data_reduction import bright2flux
+
+    require_repaired_eureka()
+    shipped = bright2flux.dn2electrons
+    if getattr(shipped, "cuts_gain_map", False):
+        return
+
+    def dn2electrons(data, meta, log):
+        if meta.gain is not None:
+            raise ValueError(f"gain = {meta.gain} is set in the Stage 3 control file; remove it: the gain is the "
+                             "CRDS map")
+        if meta.gainfile is None:
+            meta.gainfile = bright2flux.retrieve_ancil(data.attrs["filename"], "gain")
+        science, gain_header = data.attrs["mhdr"], fits.getheader(meta.gainfile)
+        ny, nx = science["SUBSIZE2"], science["SUBSIZE1"]
+        y0 = science["SUBSTRT2"] - gain_header["SUBSTRT2"]
+        x0 = science["SUBSTRT1"] - gain_header["SUBSTRT1"]
+        gain = fits.getdata(meta.gainfile)[max(y0, 0):y0 + ny, max(x0, 0):x0 + nx]
+        if y0 < 0 or x0 < 0 or gain.shape != (ny, nx):
+            raise ValueError(f"the gain map {meta.gainfile} does not cover the science subarray: start row {y0}, "
+                             f"column {x0}, size {ny} x {nx}, cut {gain.shape}")
+        log.writelog(f"  Gain map {meta.gainfile} cut at row {y0}, column {x0}", mute=(not meta.verbose))
+        meta.gain = gain
+        try:
+            return shipped(data, meta, log)
+        finally:
+            meta.gain = None
+
+    dn2electrons.cuts_gain_map = True
+    bright2flux.dn2electrons = dn2electrons
+
+
+def repair_median_frame_clip() -> None:
+    """Make Eureka!'s median-frame outlier test (`median_thresh`) work on a row that holds a masked pixel.
+
+    `optspex.get_clean` clips each row with `np.ma.median` and `np.ma.std`. astropy passes those an array with NaN
+    at the masked pixels, so the row's bounds are NaN and nothing in it is flagged. Every row of a NIRSpec frame
+    holds a masked pixel, so the test changes no pixel, and a hot or dead pixel stays in the extraction profile,
+    where the extraction cannot reject it. astropy's named statistics ignore NaN, so every row is tested and the
+    call's five passes all act (as shipped, a clipped pixel became NaN and stopped the test after one pass).
+    Checked with the gain map cut right (`repair_gain_map_cut`): a misplaced gain looks like a bad pixel.
+    """
+    from astropy.stats import sigma_clip
+    from eureka.S3_data_reduction import optspex
+
+    require_repaired_eureka()
+    if not hasattr(optspex, "sigma_clip"):
+        raise RuntimeError("eureka's optspex no longer imports sigma_clip: the median-frame repair acts on nothing")
+
+    def nan_aware_clip(data, **kwargs):
+        kwargs.update(cenfunc="median", stdfunc="std")
+        return sigma_clip(data, **kwargs)
+
+    optspex.sigma_clip = nan_aware_clip
+
+
 def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     s = load_settings(target, det)
     topdir = topdir_of(target)
@@ -206,6 +295,9 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     render(s, stage, topdir, ecf_dir, variant)
     modname, func = STAGE_FUNCS[stage]
     fn = getattr(importlib.import_module(modname), func)
+    if stage == 3:
+        repair_gain_map_cut()
+        repair_median_frame_clip()
     rec = {"target": target, "detector": det, "stage": stage, "variant": variant}
     before = set(glob.glob(str(topdir / det / f"Stage{stage}" / "S*_*")))
     run_with_disk_poll(topdir, lambda: fn(s["label"], ecf_path=str(ecf_dir) + "/"), rec)
@@ -213,6 +305,7 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         new = set(glob.glob(str(topdir / det / "Stage3" / "S*_*"))) - before
         if len(new) != 1:
             raise RuntimeError(f"Stage 3 of {target} {det} made {len(new)} new run folders ({sorted(new)}), expected 1")
+        rec["stage3_revision"] = STAGE3_REVISION
         (Path(new.pop()) / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
 
 

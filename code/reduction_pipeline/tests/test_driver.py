@@ -23,7 +23,7 @@ def stage3(topdir, det: str, width: np.ndarray) -> None:
     (run / "ap4_bg8").mkdir(parents=True)
     with h5py.File(run / "ap4_bg8" / "S3_test_SpecData.h5", "w") as f:
         f["centroid_sy"] = width
-    (run / reduce.STAGE3_COMPLETE).write_text("test\n")
+    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": reduce.STAGE3_REVISION}) + "\n")
 
 
 def stage4(topdir, det: str, variant: str, time: np.ndarray, flux: np.ndarray) -> None:
@@ -201,3 +201,66 @@ def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
     os.utime(tmp_path / "orbit.json", (newer, newer))
     with pytest.raises(ValueError, match="older than orbit.json"):
         compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
+
+
+def test_the_median_frame_clip_flags_a_bad_pixel_in_a_row_that_holds_a_masked_pixel(monkeypatch):
+    from types import SimpleNamespace
+
+    from eureka.S3_data_reduction import optspex
+
+    monkeypatch.setattr(optspex, "sigma_clip", optspex.sigma_clip)  # restored after the test
+    rng = np.random.default_rng(0)
+    level, hot = 5000.0, 27000.0
+    frame = np.ma.masked_array(level + 50.0 * rng.normal(size=(3, 200)), mask=np.zeros((3, 200), bool))
+    frame[:, 50] = hot                      # one bad pixel per row
+    frame[1, 10] = np.ma.masked             # row 1 also holds a masked pixel, as every real row does
+    error = np.ma.masked_array(np.full(frame.shape, 70.0), mask=frame.mask)
+    grid = SimpleNamespace(x=np.arange(200), y=np.arange(3))
+    meta = SimpleNamespace(window_len=13, median_thresh=5)
+
+    reduce.repair_median_frame_clip()
+    clean = optspex.get_clean(grid, meta, None, frame, error)
+
+    assert np.all(np.abs(clean[:, 50] - level) < 200.0)
+
+
+def test_the_gain_map_is_cut_where_the_science_subarray_starts(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import xarray as xr
+    from astropy.io import fits
+    from eureka.S3_data_reduction import bright2flux
+
+    monkeypatch.setattr(bright2flux, "dn2electrons", bright2flux.dn2electrons)  # restored after the test
+    rows, cols = np.mgrid[0:40, 0:60]
+    gain_file = tmp_path / "gain.fits"
+    fits.PrimaryHDU((1000.0 * rows + cols), fits.Header({"SUBSTRT1": 1, "SUBSTRT2": 897})).writeto(gain_file)
+    ny, nx = 8, 60
+    ones = np.ones((2, ny, nx))
+    data = xr.Dataset({name: (("time", "y", "x"), ones.copy()) for name in ("flux", "err", "v0")})
+    data.attrs.update(mhdr={"SUBSTRT1": 1, "SUBSTRT2": 907, "SUBSIZE1": nx, "SUBSIZE2": ny}, shdr={"DISPAXIS": 1})
+    meta = SimpleNamespace(gain=None, gainfile=str(gain_file), expand=1, ywindow=[0, ny], xwindow=[0, nx],
+                           verbose=False)
+    log = SimpleNamespace(writelog=lambda *args, **kwargs: None)
+
+    reduce.repair_gain_map_cut()
+    reduce.repair_gain_map_cut()  # a second call must not wrap the repair again
+    data = bright2flux.dn2electrons(data, meta, log)
+
+    # the science subarray starts 10 rows and 0 columns into the map; the shipped cut starts at row 11, column 1
+    assert np.array_equal(data.flux.values[0], (1000.0 * rows + cols)[10:10 + ny, :nx])
+    assert np.array_equal(data.v0.values[0], data.flux.values[0] ** 2)
+    assert meta.gain is None
+
+
+def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
+    stage3(tmp_path, "nrs1", np.ones(N_INT))
+    run = tmp_path / "nrs1" / "Stage3" / "S3_test_run1"
+    assert reduce.newest_dir(tmp_path, "nrs1", "Stage3") == "nrs1/Stage3/S3_test_run1/"
+
+    # the record as written before the Stage 3 repairs: no revision
+    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"target": "x", "detector": "nrs1", "stage": 3}) + "\n")
+
+    assert not reduce.stage3_is_current(str(run))
+    with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
+        reduce.newest_dir(tmp_path, "nrs1", "Stage3")

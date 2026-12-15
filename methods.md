@@ -115,6 +115,10 @@ be added later:
 - Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.
 - The outlier threshold in the extraction (`p7thresh`) is 60, as in the HAT-P-30b control files.
+- The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
+  cuts it, and the outlier test on the median frame runs on every row.
+  - The first is Eureka!'s own later fix. The second is not Eureka!'s default; without it an unflagged hot pixel
+    biases its bin.
 - An outlier bin is listed but never dropped.
 - A saturated PRISM range is dropped, not recovered.
 - A spot crossing is masked in time: HD 189733b F322W2 and WASP-80b F444W.

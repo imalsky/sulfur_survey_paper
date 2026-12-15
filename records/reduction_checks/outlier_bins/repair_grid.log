@@ -1,0 +1,66 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/outlier_bins/repair_grid.py:45: RuntimeWarning: invalid value encountered in divide
+  white = np.nanmedian(base["stdspec"] / np.nanmedian(base["stdspec"], axis=0), axis=1)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/outlier_bins/repair_grid.py:32: RuntimeWarning: All-NaN slice encountered
+  norm = flux / np.nanmedian(flux[out_tr], axis=0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/outlier_bins/repair_grid.py:34: RuntimeWarning: All-NaN slice encountered
+  scatter = MAD_TO_SIGMA * np.nanmedian(np.abs(step - np.nanmedian(step, axis=0)), axis=0) / np.sqrt(2.0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/outlier_bins/repair_grid.py:35: RuntimeWarning: All-NaN slice encountered
+  depth = 1.0 - np.nanmedian(norm[in_tr], axis=0)
+/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
+HAT-P-12b nrs1: 1278 columns, 234 integrations in transit, 539 out
+variant  frame pixels changed  median scatter  noisier  quieter  depth shifted  fully masked  white scatter
+A                          0        4384 ppm        0        0              0             2       158 ppm
+B5                       411        4387 ppm        7        0              1             2       154 ppm
+C                      40895        4347 ppm        5       16              0             1       158 ppm
+D1                     40896        4343 ppm        5       17              0             1       158 ppm
+D5                     40896        4347 ppm        6       17              1             1       156 ppm
+B5: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   92: -1.9, 1.12  184: +0.6, 1.23  452: +1.6, 1.36  624: +1.8, 1.39  722: +10.3, 1.11
+C: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   14: +1.3, 0.98  66: -0.1, 1.05  184: -1.6, 0.98  277: +0.2, 1.05  328: -1.6, 0.71  329: -1.5, 0.62  459: +0.2, 1.05  584: +1.7, 0.80  788: +0.2, 1.06  1017: +0.3, 1.05
+D1: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   14: +1.3, 0.98  66: -0.1, 1.05  184: -1.6, 0.98  277: +0.2, 1.05  328: -1.6, 0.71  329: -1.5, 0.62  459: +0.2, 1.05  584: +1.7, 0.80  788: +0.2, 1.06  1017: +0.3, 1.05
+D5: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   66: -0.1, 1.05  184: -1.6, 0.98  277: +0.2, 1.05  328: -1.6, 0.71  329: -1.5, 0.62  459: +0.2, 1.05  584: +1.7, 0.80  722: +10.1, 1.12  788: +0.2, 1.06
+column  wavelength     A depth/scatter/opt:box    B5 depth/scatter/opt:box     C depth/scatter/opt:box    D1 depth/scatter/opt:box    D5 depth/scatter/opt:box
+   722  4.1782 um        14729    4030  1.000        18791    4454  0.753        14498    4081  1.000        14498    4081  1.000        18729    4511  0.729
+   727  4.1872 um        19591    6383  0.999        19576    6491  1.665        19490    5152  0.996        19490    5152  0.996        19490    5152  0.996
+   328  3.4695 um        20262    4879  1.000        20263    4970  2.036        19513    3445  1.000        19513    3445  1.000        19503    3444  1.000
+    92  3.0448 um        19997    3484  1.000        19350    3902  0.863        19879    3500  1.000        19879    3500  1.000        19879    3500  1.000
+  1008  4.6921 um        20759    6603  1.009        21071    6706  1.000        20606    6736  1.000        20612    6677  1.000        20612    6677  1.000
+   184  3.2104 um        19635    3613  1.000        19844    4446  0.637        19085    3547  1.000        19085    3547  1.000        19085    3547  1.000
+   452  3.6926 um        18886    4062  1.000        19522    5543  0.647        19065    3444  1.000        19065    3444  1.000        19065    3444  1.000
+   624  4.0019 um        19270    4444  1.000        20051    6170  1.349        19176    4100  1.000        19176    4100  1.000        19176    4100  1.000
+    88  3.0376 um        19176    2828  1.000        19166    2837  1.000        19123    2797  1.000        19123    2797  1.000        19123    2797  1.000
+   117  3.0898 um        19822    3433  1.000        19805    3443  1.000        19868    3365  1.000        19868    3365  1.000        19868    3365  1.000
+HAT-P-30b nrs1: 1440 columns, 168 integrations in transit, 653 out
+variant  frame pixels changed  median scatter  noisier  quieter  depth shifted  fully masked  white scatter
+A                          0        3822 ppm        0        0              0             0       131 ppm
+B5                       554        3822 ppm        6        0              1             0       132 ppm
+C                      46079        3826 ppm        8       11              0             0       132 ppm
+D1                     46079        3826 ppm        7       12              0             0       130 ppm
+D5                     46079        3826 ppm        8       12              0             0       130 ppm
+B5: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   27: +0.4, 1.01  328: +1.0, 1.22  352: +0.1, 1.06  404: +2.3, 1.33  416: +0.5, 1.03  553: -0.3, 1.33  768: -1.3, 1.10
+C: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   0: -0.2, 1.05  217: +0.5, 1.07  331: -1.6, 0.88  352: -1.1, 0.97  409: -1.3, 0.76  1036: +0.4, 1.05  1092: -1.2, 1.01  1093: -0.6, 1.06  1292: -0.4, 1.13  1384: +1.7, 0.94
+D1: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   0: -0.2, 1.05  217: +0.5, 1.07  331: -1.6, 0.88  352: -1.1, 0.97  409: -1.3, 0.76  418: -0.1, 1.05  1036: +0.4, 1.05  1092: -1.2, 1.01  1093: -0.6, 1.06  1384: +1.7, 0.94
+D5: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   0: -0.2, 1.05  217: +0.5, 1.07  331: -1.6, 0.88  352: -1.1, 0.97  409: -1.3, 0.76  418: -0.1, 1.05  1036: +0.4, 1.05  1092: -1.2, 1.01  1093: -0.6, 1.06  1384: +1.7, 0.94
+HAT-P-30b nrs2: 2035 columns, 165 integrations in transit, 657 out
+variant  frame pixels changed  median scatter  noisier  quieter  depth shifted  fully masked  white scatter
+A                          0        6851 ppm        0        0              0             0       158 ppm
+B5                      1469        6850 ppm        2        0              0             0       158 ppm
+C                      65120        6852 ppm       10       25              0             0       161 ppm
+D1                     65120        6858 ppm       11       24              0             0       160 ppm
+D5                     65120        6852 ppm       10       23              0             0       160 ppm
+B5: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   624: -0.0, 1.03  1104: +0.3, 1.07  1204: +0.6, 1.05  1400: +0.1, 1.02  1467: +0.6, 1.01  1588: -0.3, 1.02  1884: -0.7, 0.97  2014: -0.5, 1.01
+C: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   426: -0.3, 1.07  445: +0.4, 1.07  524: +1.1, 1.00  542: +0.3, 1.07  1267: -1.2, 1.00  1312: -1.3, 0.99  1678: +1.4, 1.06  1845: -0.3, 1.12  1860: -0.4, 1.06  1944: +1.9, 0.90
+D1: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   426: -0.9, 1.07  542: +0.3, 1.07  1267: -1.2, 1.00  1296: +1.4, 1.04  1312: -1.3, 0.99  1474: -0.3, 1.06  1678: +1.4, 1.02  1845: -0.1, 1.11  1860: -0.4, 1.06  1944: +1.9, 0.91
+D5: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)
+   426: -0.9, 1.07  1267: -1.2, 1.00  1286: +0.0, 1.06  1296: +1.4, 1.04  1312: -1.3, 0.99  1474: -0.2, 1.06  1678: +1.4, 1.02  1845: -0.2, 1.11  1860: -0.4, 1.06  1944: +1.9, 0.91
