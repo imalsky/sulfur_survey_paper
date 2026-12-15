@@ -2,9 +2,12 @@
 
 usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2)
 A downloaded file whose size differs from the MAST product size is an error (a retry fetches it again).
+A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
 import os
 import sys
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -13,6 +16,24 @@ from astroquery.mast import Observations, ObservationsClass
 Observations.TIMEOUT = 120  # s, per MAST request
 MIN_SCIENCE_BYTES = 10**8  # science uncal files are about 1 GB, TA files under 1 MB
 N_PARALLEL = 4  # files fetched at once: one MAST connection delivers about 0.7 MB/s
+STALL_LIMIT_S = 600  # MAST sends data without pause: no new byte for this long is a hung connection
+STALL_POLL_S = 30
+
+
+def exit_on_stall(folder: str, limit_s: float, poll_s: float) -> None:
+    """End the process once the files in `folder` have not grown for `limit_s` seconds."""
+    size, since = -1, time.monotonic()
+    while True:
+        time.sleep(poll_s)
+        now = sum(e.stat().st_size for e in os.scandir(folder) if e.is_file())
+        if now != size:
+            size, since = now, time.monotonic()
+        elif time.monotonic() - since > limit_s:
+            print(f"STALLED: nothing written to {folder} for {limit_s} s, at {size} bytes. Run it again: finished "
+                  "files are kept.", flush=True)
+            os._exit(3)
+
+
 prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
 tag = f"jw0{prog}{obs:03d}"
 t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog,
@@ -32,6 +53,8 @@ for r in sel:
 print("total bytes", sum(int(s) for s in sel["size"]), flush=True)
 if action == "download":
     os.makedirs(outdir, exist_ok=True)
+    threading.Thread(target=exit_on_stall, args=(outdir, STALL_LIMIT_S, STALL_POLL_S), daemon=True).start()
+
     def fetch(i: int) -> None:
         client = ObservationsClass()  # one client, and so one HTTP session, per thread
         client.TIMEOUT = Observations.TIMEOUT
