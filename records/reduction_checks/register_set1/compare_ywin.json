@@ -1,0 +1,74 @@
+{
+ "target": "HAT-P-30b",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "orbit": {
+  "nrs1": {
+   "t0_bjd_tdb": 2460380.639378627,
+   "a_rs": 6.800061665811921,
+   "inc": 82.71297061902882,
+   "rp": 0.1102092119520276,
+   "scatter_mult": 1.5964913719176232,
+   "steps": []
+  },
+  "nrs2": {
+   "t0_bjd_tdb": 2460380.6393567594,
+   "a_rs": 6.789763705856234,
+   "inc": 82.69830016123173,
+   "rp": 0.1099137804524096,
+   "scatter_mult": 1.4550455914535334,
+   "steps": []
+  }
+ },
+ "groups": {
+  "nrs1": {
+   "n_bins": 30,
+   "published_bins_not_compared_um": [],
+   "offset_ppm": 13.910630816566009,
+   "median_abs_resid_sigma": 0.08212025377276622,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 0.9969747751859961,
+   "slope_ppm_per_um": 5.604953140647893,
+   "slope_err_ppm_per_um": 55.07115385542647,
+   "median_scatter_mult": 1.28249521137089,
+   "shortest_chain_over_tau": 43.29263476670002,
+   "checks": {
+    "median_abs_resid_below_0.5": true,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true
+   },
+   "pass": true,
+   "published": "Claringbold et al. 2026 (arXiv:2601.13104), Eureka! R100",
+   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp30b/G395H_NRS1_R100.csv"
+  },
+  "nrs2": {
+   "n_bins": 30,
+   "published_bins_not_compared_um": [
+    [
+     5.153894166,
+     5.205433166
+    ]
+   ],
+   "offset_ppm": 14.121033585533741,
+   "median_abs_resid_sigma": 0.16744656071919323,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 0.9986444086101995,
+   "slope_ppm_per_um": -7.597101046746597,
+   "slope_err_ppm_per_um": 53.28080886049339,
+   "median_scatter_mult": 1.342084604182519,
+   "shortest_chain_over_tau": 44.044739508741024,
+   "checks": {
+    "median_abs_resid_below_0.5": true,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true
+   },
+   "pass": true,
+   "published": "Claringbold et al. 2026 (arXiv:2601.13104), Eureka! R100",
+   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp30b/G395H_NRS2_R100.csv"
+  }
+ },
+ "science_files": [
+  "G395H_NRS1_R100.csv",
+  "G395H_NRS2_R100.csv"
+ ],
+ "pass_all": true
+}
