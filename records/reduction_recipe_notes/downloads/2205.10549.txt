@@ -1,0 +1,5302 @@
+Astronomy & Astrophysics manuscript no. main
+September 14, 2022
+
+©ESO 2022
+
+The GAPS Programme at TNG⋆
+
+arXiv:2205.10549v2 [astro-ph.EP] 13 Sep 2022
+
+XXXVI. Measurement of the Rossiter-McLaughlin effect and revising the physical
+and orbital parameters of the HAT-P-15, HAT-P-17, HAT-P-21, HAT-P-26, HAT-P-29
+eccentric planetary systems
+L. Mancini1, 2, 3 , M. Esposito4 , E. Covino5 , J. Southworth6 , E. Poretti7, 8 , G. Andreuzzi8, 9 , D. Barbato10, 3 , K. Biazzo9 ,
+L. Borsato11, 12 , I. Bruni13 , M. Damasso3 , L. Di Fabrizio8 , D. F. Evans6 , V. Granata12, 11 , A. F. Lanza14 , L.
+Naponiello1, 15 , V. Nascimbeni11 , M. Pinamonti3 , A. Sozzetti3 , J. Tregloan-Reed16 , M. Basilicata1 , A. Bignamini17 ,
+A. S. Bonomo3 , R. Claudi11 , R. Cosentino8 , S. Desidera11 , A. F. M. Fiorenzano8 , P. Giacobbe3 , A. Harutyunyan8 , Th.
+Henning2 , C. Knapic17 , A. Maggio18 , G. Micela18 , E. Molinari19 , I. Pagano14 , M. Pedani8 , and G. Piotto12
+(Affiliations can be found after the references)
+Received ; accepted
+ABSTRACT
+
+Context. The measurement of the spin-orbit alignment of hot Jupiters, with a range of orbital and physical properties, can provide information
+about the evolution of the orbits of this special class of giant planets.
+Aims. We aim to refine the orbital and physical parameters and determine the sky-projected planet orbital obliquity, λ, of five eccentric (e  0.1 −
+0.3) transiting planetary systems: HAT-P-15, HAT-P-17, HAT-P-21, HAT-P-26, and HAT-P-29, whose parent stars have an effective temperature
+between 5100 K < T eff < 6200 K. Each of the systems hosts a hot Jupiter, except for HAT-P-26 that hosts a Neptune-mass planet.
+Methods. We observed transit events of these planets with the HARPS-N spectrograph, obtaining high-precision radial velocity measurements
+that allow us to measure the Rossiter-McLaughlin effect for each of the target systems. We used these new HARPS-N spectra and archival data,
+including those from Gaia, to better characterise the stellar atmospheric parameters. The photometric parameters for four of the hot Jupiters
+were recalculated using 17 new transit light curves, obtained with an array of medium-class telescopes, and data from the TESS space telescope.
+HATNet time-series photometric data were checked for the signatures of rotation periods of the target stars and their spin axis inclination.
+Results. From the analysis of the Rossiter-McLaughlin effect, we derived a sky-projected obliquity of λ = 13◦ ± 6◦ , λ = −26.3◦ ± 6.7◦ , λ =
+−0.7◦ ± 12.5◦ , λ = −26◦ ± 16◦ , for HAT-P-15 b, HAT-P-17 b, HAT-P-21 b and HAT-P-29 b, respectively. Based on theoretical considerations, these
+small values of λ should be of primordial origin, with the possible exception of HAT-P-21. Due to the quality of the data, we were not able to well
+constrain λ for HAT-P-26 b, although a prograde orbit is favoured (λ = 18◦ ± 49◦ ). The stellar activity of HAT-P-21 indicates a rotation period of
+15.88 ± 0.02 days, which allowed us to determine its true misalignment angle ψ = 25◦ ± 16◦ . Our new analysis of the physical parameters of the
+five exoplanetary systems returned values compatible with those existing in the literature. Using TESS and the available transit light curves, we
+reviewed the orbital ephemeris for the five systems and confirmed that the HAT-P-26 system shows transit timing variations, which may tentatively
+be attributed to the presence of a third body.
+Key words. Extrasolar planets – Stars: late-type, fundamental parameters – Techniques: radial velocities, photometric – Stars: individual: HAT-
+
+P-15, HAT-P-17, HAT-P-21, HAT-P-26, HAT-P-29
+
+1. Introduction
+In more than 20 years of exciting research, exoplanetary science
+has given many surprises for viewpoints based on our own Solar
+system. One major surprise came early in the development of this
+field: the small orbital distances and sometimes large orbital eccentricities of the first known exoplanets (e.g. Mayor & Queloz
+1995; Cochran et al. 1997). Since the two giant planets and the
+two ice planets of the Solar system are much further from the
+Sun than the four rocky planets are, we would expect a similar
+situation for exoplanetary systems. This is because the formation
+of a giant planet requires a core of solid material to grow above a
+certain critical size of ≈ 10 M⊕ in order to start accreting hydrogen and helium (see, e.g., Raymond & Morbidelli 2022). This
+⋆
+Based on observations made with the Italian Telescopio Nazionale
+Galileo (TNG) operated by the Fundación Galileo Galilei (FGG) of the
+Istituto Nazionale di Astrofisica (INAF) at the Observatorio del Roque
+de los Muchachos (La Palma, Canary Islands, Spain).
+
+phenomenon happens in proto-planetary disks beyond the snow
+line, where there is a steep increase of the density of solid materials (especially volatile compounds with freezing points more
+than 100 K) that can aggregate to form protoplanets with large
+cores, which then become giant gaseous planets.
+Furthermore, the orbits of these giant planets should be
+roughly circular. This is because the effective frictional force,
+which exists for planets that are orbiting within a massive disk
+of gas and dust, tend to circularize any orbits, even though they
+are initially eccentric (see, e.g, Raymond & Morbidelli 2022).
+Instead, observational results show there are a lot of giant
+planets with eccentric orbits and located very close to their stars.
+These planets, which are known as hot Jupiters, are very easy
+to detect via transit and radial-velocity (RV) methods, and their
+origin has been one of the main topics of discussion in planetary science for the last 20 years. They most likely formed
+at large distances from their star, as did Jupiter in the Solar system, but then, through some physical mechanism, have
+Article number, page 1 of 31
+
+A&A proofs: manuscript no. main
+
+migrated towards the innermost regions. Different mechanisms
+have been proposed that are able to shrink the orbit of a giant
+planet. Among them, the main ones are based on (i) dynamical interactions, through planet-planet scattering (Rasio & Ford
+1996; Davies et al. 2014) or the Kozai mechanism (see, e.g.,
+Wu & Murray 2003), and (ii) disc-planet interaction (Lin et al.
+1996; Ward 1997).
+To determine which of the two theories is the right one, or
+at least the most efficient, one can examine how several parameters are distributed, like the metallicity of the parent stars
+(see, e.g., Dawson & Murray-Clay 2013) or the eccentricity and
+the orientation of the planetary orbits of hot Jupiters (see, e.g.,
+Matsumura et al. 2010). For example, it is expected that scattering encounters among planets should randomize the alignments
+of the orbital planes. Instead, if the existence of hot Jupiters is to
+be primarily ascribed to disc-planet interactions, we should see
+many flat architectures, as this mechanism keeps the planetary
+orbits coplanar throughout the entire migration process. Numerical simulations support these predictions (e.g., Chatterjee et al.
+2008; Marzari & Nelson 2009).
+Whenever a giant planet undergoes orbital migration, the responsible mechanism is expected also to affect the eccentricity, e, and/or the angle, ψ, between the planet’s orbital axis
+and its host star’s spin. Several authors have dealt with this
+question based on the available data (e.g., Bonomo et al. 2017;
+Wang et al. 2021; Rice et al. 2021, 2022), but it is still not clear
+what the degree of correlation between these two parameters is
+and how much tidal interactions intervene to complicate the interpretation, as recently pointed out by Albrecht et al. (2022).
+Therefore, new measurements of the spin-orbit alignments are
+useful for enlarging the sample of exoplanetary systems in order
+to perform robust statistical analyses and shed new light on what
+the real cause of the giant-planet migration process is.
+While ψ is, unfortunately, not easy to determine, its skyprojected value, λ, can be easily measured for systems containing transiting hot Jupiters, via the observation of the RossiterMcLaughlin (RM) effect or from star-spot tracking in consecutive transit light curves. Once λ is known, one can derive the
+true alignment of the projected rotational velocity of the parent
+star, v sin i. If its radius is also known, its rotation period can be
+measured as well.
+The long-term observational programme GAPS (Global Architecture of Planetary Systems) utilises the HARPS-N spectrograph, at the 3.5 m Telescopio Nazionale Galileo (TNG), to execute a study of the spin-orbit alignment of a sample of known
+transiting exoplanetary systems for measuring the RM effect
+(Covino et al. 2013). We took advantage of the high spectral resolution of HARPS-N for targeting faint stars (up to V < 14 mag),
+for which the RM effect is harder to measure at the required level
+of accuracy (Esposito et al. 2014, 2017; Mancini et al. 2015,
+2018).
+Photometric follow-up observations with an array of
+medium-class telescopes support our programme. The aim is to
+obtain high-quality light curves of planetary-transit events to refine the whole set of physical and orbital parameters of the planetary systems in our target list. High-quality light curves also allow us to detect possible features of the transit light curve, which
+can be associated with stellar activity (e.g., Mancini et al. 2017),
+as well as transit timing variations (TTVs).
+In this work, we present new measurements of the RM effect
+for five exoplanetary systems. They have been selected considering the effective temperature of their parent stars, which have
+5100 K < T eff < 6200 K and the eccentricity of the planetary
+orbits, which are 0.1 < e < 0.3. We can divide these systems in
+Article number, page 2 of 31
+
+two groups. Each of the stars of the first group hosts a hot Jupiter
+(HAT-P-15 b, HAT-P-17 b, HAT-P-21 b and HAT-P-29 b), whose
+orbital eccentricity is larger than zero at 3 σ confidence level, as
+estimated by Bonomo et al. (2017). The second group includes
+only one system, in which there is a Neptune-mass planet, HATP-26 b, whose eccentricity was estimated larger than zero at 2 σ
+confidence level by Hartman et al. (2011). For the planets in the
+first group, we were able to measure the orbital obliquity, but we
+do not detected any TTVs. For HAT-P-26, we were not able to
+deduce a precise value for λ, but we detected a TTV.
+The paper is organised as follows. In Sect. 2 we describe
+the systems that are the subject of this study. Spectroscopic and
+photometric observations and data reduction procedures are presented in Sect. 3. Sect. 4 is devoted to the light-curve analysis.
+The results of the analysis of the HATNet time-series photometric data are reported in Sect. 6. An analysis of the stellar parameters, based on archival data, is performed in Sect. 7. The
+stellar atmospheric properties and activity of the stars, based on
+HARPS-N data, and the measurements of the spin-orbit alignment angle for each of the systems are presented in Sect. 8.
+The results of the analysis aimed at refining the physical parameters of the systems are reported in Sect. 9. Finally, Sect. 10
+contains the discussion, while the main results of this work are
+summarised in Sect. 11.
+
+2. Targets properties
+In this section we summarize the main properties of the five planetary systems that are the subject of this study. The values of the
+parameters were taken from the Transiting Extrasolar Planet Catalogue (TEPCat1 ) and are also summarised in Tables D.1, D.2,
+D.3, D.4 and D.5.
+2.1. HAT-P-15
+
+Kovács et al. (2010) reported the discovery of HAT-P-15 b, a giant planet (Mp = 1.946±0.066 MJup; Rp = 1.072±0.043 RJup) on
+an eccentric orbit (e = 0.190 ± 0.019) of period Porb ∼ 10.9 days,
+transiting a G5 V dwarf star (V = 12.16 mag, M⋆ = 1.013 ±
+0.043 M⊙, R⋆ = 1.080 ± 0.039 R⊙, T eff = 5568 ± 90 K).
+• Kovács et al. (2010) gathered 24 high-precision RV measurements with the HIRES@KECK I, over the time interval
+August 2007 to December 2009.
+• Knutson et al. (2014) collected seven additional RV data
+points with HIRES (from August 2010 to September 2012)
+and found no evidence of long-term RV trends, which might
+indicate the presence of outer companions.
+• Ngo et al. (2015) used NIRC2 on Keck II to acquire K-band
+adaptive-optic (AO) images of HAT-P-15 in two epochs,
+finding no bound companions.
+• Lucky images, which were taken with the AstraLux
+Norte at the Calar Alto 2.2 m telescope, show two faint
+objects at separation of 6.2 and 7.1 arcsec, respectively
+(Wöllert & Brandner 2015). Further observations will be
+needed to confirm whether these objects are physically
+associated with HAT-P-15.
+• The Gaia EDR3 catalogue (Gaia Collaboration 2016, 2021)
+also reports two objects at a separation of ∼ 7 arcsec with
+∆g ∼ 7 mag; only one of them has a parallax entry that
+allows us to exclude it as a physical companion.
+1
+TEPCat is available at http://www.astro.keele.ac.uk/jkt/
+tepcat/ (Southworth et al. 2011).
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+
+• Piskorz et al. (2015) analysed NIRSPEC@Keck K-band
+spectra of HAT-P-15 and did not find evidence of a close
+redder stellar companion. Subsequent studies of this system (Bonomo et al. 2017; Stassun et al. 2017) confirmed the
+original estimates of its main physical parameters as reported
+by Kovács et al. (2010).
+2.2. HAT-P-17
+
+HAT-P-17 b is a giant planet (Mp = 0.54 ± 0.02 MJup; Rp =
+1.04 ± 0.02 RJup) on an eccentric orbit (e = 0.3417 ± 0.0036),
+with period Porb ∼ 10.3 d and hosted by a relatively bright
+early K V dwarf star (V = 10.54 mag, M⋆ = 0.88 ± 0.04 M⊙,
+R⋆ = 0.84 ± 0.01 R⊙, T eff = 5322 ± 55 K; Howard et al. 2012).
+• In ∼50 HIRES-RV measurements spanning from October
+2007 to August 2013 Fulton et al. 2013; Knutson et al.
+2014), evidence was found for the presence of another long
+period planetary companion, HAT-P-17 c, with Porb ≈ 10 to
+36 yr, m sin i ≈ 3.4 MJup , and e ≈ 0.4. Fulton et al. (2013)
+also measured the projected obliquity of planet b, finding
+λ = 19+14
+−16 , a value which is consistent with zero.
+• Bonomo et al. (2017) reported an additional 25 RV measurements taken with HARPS-N from October 2012 to November 2015. With a combined fit of the HIRES and HARPS-N
+RV data sets, they put more stringent constraints on the HATP-17 c parameters: Porb = 3972+185
+−146 days; e = 0.295 ± 0.021;
+m sin i = 2.88 ± 0.10 MJup; a = 4.67 ± 0.14 au.
+• K-band AO images, taken with the NIRC2 at Keck II
+(Fulton et al. 2013; Ngo et al. 2015), ruled out the existence
+of companions with ∆K < 7 mag for separations beyond
+0.7 arcsec (65 au according to the Gaia parallax).
+• Wöllert et al. (2015) observed HAT-P-17 with AstraLux
+Norte in the i′ and z′ passbands. They found no close
+companions, and reported 5σ detection limits of ∆z′ = 3.84,
+4.95, 6.29, 7.09 mag at 0.25, 0.5, 1.0, 2.0 arcsec, respectively.
+• Similar detection limits in the Ks band were reported
+by Adams et al. (2013), who used ARIES at the MMT
+telescope.
+• Piskorz et al. (2015) used high-resolution K-band spectra,
+taken with NIRSPEC@KECK, to search for blended lines
+from cool stellar companions. They found that the spectral
+fit is significantly improved by the presence of a 3900+200
+−300 K
+companion in the HAT-P-17 system at a maximum separation of 36 au.
+2.3. HAT-P-21
+
+The exoplanet HAT-P-21 b was discovered by Bakos et al.
+(2011) to be a massive hot Jupiter (Mp = 4.063 ± 0.161 MJup;
+Rp = 1.024 ± 0.092 RJup) moving on a short-period and eccentric orbit (Porb ∼ 4.1 d; e = 0.228 ± 0.016) around a G3 V star
+(V = 11.69 mag, M⋆ = 0.947±0.042 M⊙, R⋆ = 1.105±0.083 R⊙,
+T eff = 5588 ± 80 K).
+• The values of the main physical and orbital parameters of this system reported in the discovery paper are
+in a good agreement with those from subsequent studies
+(Torres et al. 2012; Bonomo et al. 2017; Stassun et al. 2017).
+• For this star, 15 high-precision RV measurements were
+obtained with the HIRES@KECK I (from May 2009 to
+February 2010). K-band images, obtained with the NIRC2
+at Keck II (Ngo et al. 2016), showed no evidence of bound
+
+companions. High-resolution Lucky-Imaging observations
+made with the AstraLux Norte camera also did not reveal
+the presence of any companions (Wöllert et al. 2015).
+• The Gaia EDR3 catalogue reports no objects close to HATP-21 within 10 arcsec.
+2.4. HAT-P-26
+
+The discovery of the HAT-P-26 planetary system was announced
+by Hartman et al. (2011). It consists of a low-density Neptunemass planet (Mp = 0.059 ± 0.007 MJup; Rp = 0.565+0.072
+−0.032 RJup )
+transiting a K1 V dwarf star (V = 11.74 mag, M⋆ = 0.816 ±
+0.033 M⊙, R⋆ = 0.788+0.098
+−0.043 R⊙ , T eff = 5011±55 K) with a period
+of Porb ∼ 4.23 d. The orbit of this planet is also eccentric, with
+e = 0.124 ± 0.060.
+• 12 RV measurements were obtained for this star with the
+HIRES@KECK I between December 2009 and June 2010
+(Hartman et al. 2011). A further 11 were obtained between
+December 2011 and June 2012 (Knutson et al. 2014).
+• High-resolution Lucky-Imaging observations performed
+with the AstraLux Norte camera did not reveal close-in
+bound companions (Wöllert et al. 2015).
+• Indications of TTVs in the system, with an amplitude of
+4 min and a periodicity of 270 epochs, were observed by
+von Essen et al. (2019).
+• Much more precise measurements of the physical parameters for this system have not been obtained by other authors
+(Torres et al. 2012; Mortier et al. 2013; Stassun et al. 2017).
+• Detailed studies of the atmosphere of HAT-P-26 b have been
+conducted via transmission spectroscopy (Stevenson et al.
+2016; Wakeford et al. 2017; MacDonald & Madhusudhan
+2019).
+• The Gaia EDR3 catalogue reports no objects close to HATP-26 within 10 arcsec.
+2.5. HAT-P-29
+
+The HAT-P-29 planetary system is composed of a hot Jupiter
++0.075
+(Mp = 0.767+0.047
+−0.045 MJup ; Rp = 1.064−0.068 RJup ), orbiting an F8 V
++0.063
+star (V = 11.90 mag, M⋆ = 1.199−0.061 M⊙ , R⋆ = 1.237+0.077
+−0.071 R⊙ ,
+T eff = 6115 ± 86 K) every ∼ 5.72 d (Buchhave et al. 2011).
+• 8 RV measurements were obtained for this star with the
+HIRES@KECK I between September and December 2010
+(Buchhave et al. 2011). Joining these measurements with
+four others, which were taken with the same instrument
+between February and August 2012, Knutson et al. (2014)
+found a trend in the RV data and, hence, evidence for a
+companion in this system.
+• Wöllert & Brandner (2015) found a stellar source 3.3′′ away
+from HAT-P-29, using the AstraLux Norte camera.
+• Ngo et al. (2016) confirmed the latter discovery with NIRC2
+and found that this source is consistent with a bound stellar
+companion.
+• With 25 high-precision HARPS-N RVs, Bonomo et al.
+(2017) did not detect any significant trend that can be consistent with the RV drifts found by Knutson et al. (2014), but
+they found a significant (5.8σ) small eccentricity (e ≈ 0.1)
+for the orbit of HAT-P-29 b.
+Article number, page 3 of 31
+
+A&A proofs: manuscript no. main
+
+• The measurement of the orbital period of HAT-P-29 b was
+recalculated thanks to new transit light curves, finding that
+it is ≈ 17.6 s longer than the previous measurement. No
+statistically significant TTVs were found (Wang et al. 2018).
+
+3. Observations and data reduction
+In this section we present new times-series spectroscopic data of
+HAT-P-15, HAT-P-17, HAT-P-21, HAT-P-26 and HAT-P-29, as
+well as new photometric follow-up observations with TESS and
+ground-based telescopes.
+3.1. HARPS-N spectroscopic observations
+
+All the spectra analysed in this work were acquired with the High
+Accuracy Radial velocity Planet Searcher – North (HARPSN; Cosentino et al. 2012) spectrograph at the Italian Telescopio
+Nazionale Galileo (TNG). The log of the HARPS-N observations is given in Table 1.
+HARPS-N provides high resolution spectra (R ∼ 115000)
+spanning almost the entire optical range (λ = 383 −690 nm), and
+was designed to deliver very precise stellar RVs (Cosentino et al.
+2014). HARPS-N is equipped with its own Data Reduction Software (DRS) that, in addition to 1-D wavelength-calibrated spectra, provides RVs, which are calculated by cross-correlating the
+spectra with a numerical mask (Baranne et al. 1996; Pepe et al.
+2002; Lovis & Pepe 2007) and line bisectors. The DRS also
+measures the Mount Wilson S index and, if the stellar B − V
+colour index is lower than 1.2, also the log(R′HK ) chromospheric
+activity index (Lovis et al. 2011). Specifically, we utilised the
+latest version of the DRS available offline at the Italian center
+for Astronomical Archives (IA2) (Smareglia et al. 2014).
+HAT-P-15 was observed on the night of 2015/11/16, during a
+planetary transit. A time series of 33 spectra covered the 5.5
+hours long transit from 0.9 hours before ingress to 1.8 hours after
+egress (see Table 1). With an exposure time of 900 s, the spectra
+have an average signal-to-noise ratio of 30 (S/N per pixel in 1-D
+spectra at 5500 Å). The RV measurements were obtained using
+the G2 numerical mask. They are reported in Table A.1 and plotted in Fig. 1.
+HAT-P-17 was observed on the night of 2013/10/13, during a
+planetary transit. The acquisition series started before nautical
+twilight, while the last spectrum was taken 1.9 hr after the end of
+the transit, when the star was at an airmass of ∼1.7. During the
+night ∼73% of the moon was illuminated and it was at an angular
+separation of ∼41◦ from the target; we checked that no significant light contamination was present by analysing the spectra
+and the CCFs of the second fibre which was pointed at the sky.
+The resulted spectra have an average S/N of 60 (per pixel in 1-D
+spectra at 5500 Å) and a G2 mask was used to measure the RVs.
+They are reported in Table A.2 and plotted in Fig. 2.
+HAT-P-21 was observed on the night of 2014/03/07. A timeseries of 36 spectra, lasting over six hours, bracketed a planetary
+transit from ∼80 minutes before the ingress up to ∼40 minutes
+after the egress. With an exposure time of 600 s, the spectra have
+Article number, page 4 of 31
+
+RV (m/s)
+
+31 770
+
+31 760
+
+31 750
+
+31 740
+
+20
+
+O-C (m/s)
+
+• The Gaia EDR3 catalogue (Gaia Collaboration 2016, 2021)
+reports a faint (G = 17.8 mag) object at a separation of
+3.43 arcsec from HAT-P-29. However, the parallax of this object indicates a distance roughly 30 times greater than that of
+HAT-P-29, excluding the possibility of it being a physical
+companion.
+
+HAT-P-15
+
+10
+0
+-10
+-20
+
+□ □
+□ □ □ □ □□
+□
+□ □□□ □ □ □ □□□□□□ □□ □□□□□ □
+□ □
+□
+0.40
+
+0.45
+
+0.50
+
+0.55
+
+BDJT 
+
+0.60
+
+0.65
+
+0.70
+
+0.75
+
+2457343 (days)
+
+Fig. 1. RV data of the transit of HAT-P-15 b observed with HARPS-N.
+Superimposed are the best-fitting RV-curve models (the red line does
+not include the modelling of the stellar convective blueshift (CB) effect,
+while the green-dashed line does). The corresponding residuals are plotted in the lower panel. For clarity, the error bars are displayed only for
+the model without the CB effect. See the discussion in Sect. 8.2
+
+a typical S/N of 20 (per pixel in 1-D spectra at 5500 Å). However the last two hours of observations were affected by passing
+clouds, so some spectra have much lower S/N and large RV uncertainties. The RV values were obtained using a G2 mask; they
+are reported in Table A.3 and plotted in Fig. 3.
+HAT-P-26 was observed on the night of 2015/03/26. The first
+spectrum was acquired about 15 minutes after the transit ingress,
+when the rising target was at an airmass of 1.6. The time series of
+27 spectra stretched to ∼ 2 hours after the transit egress. The 600
+s long exposures have a typical S/N of 15 (per pixel in 1-D spectra at 5500 Å). The last 6 spectra of the series were affected by
+deteriorating weather conditions. The RV values were obtained
+using a K5 mask; they are reported in Table A.4 and plotted in
+Fig. 4
+HAT-P-29 was observed on the night of 2013/10/16. A series of
+23 spectra spanned the time interval from ∼ 1 hour before transit
+ingress up to ∼ 1 hour after egress. With an exposure time of
+900 s the spectra have an average S/N of 25 (per pixel in 1-D
+spectra at 5500 Å). The sky spectra acquired with the second fibre show no detectable sign of light contamination from the full
+Moon. The RV values were obtained using a G2 mask. They are
+reported in Table A.5 and plotted in Fig. 5
+3.2. Photometric follow-up observations
+
+Except for HAT-P-15, the planetary systems studied in this work
+were monitored with an array of medium-class telescopes with
+the aim of obtaining high-quality transit light curves, which can
+be used for refining the physical parameters of both the star and
+the planet, as well as checking stellar activity. As in our previous
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table 1. Details of the spectroscopic observations of the planetary transits recorded with HARPS-N.
+
+Object
+HAT-P-15
+HAT-P-17
+HAT-P-21
+HAT-P-26
+HAT-P-29
+
+Date(a)
+2015-11-16
+2013-10-13
+2014-03-07
+2015-03-26
+2013-10-16
+
+UT Start
+21:29
+19:29
+22:24
+23:48
+00:15
+
+UT End
+05:59
+01:28
+04:37
+04:30
+06:15
+
+Nobs
+33
+23
+36
+27
+23
+
+T exp [s]
+900
+900
+600
+600
+900
+
+Airmass(b)
+1.62→1.02→1.59
+1.07→1.00→1.67
+1.28→1.02→1.28
+1.60→1.10→1.17
+1.12→1.09→1.72
+
+Moon(c)
+NO
+73%/41◦
+46%/85◦
+NO
+96%/56◦
+
+2nd fibre
+Sky
+Sky
+Sky
+Sky
+Sky
+
+Notes. (a) Dates refer to the beginning of the night. (b) Values at first→meridian→last exposure. (c) Fraction of illumination and angular distance
+from the target.
+
+RV - γ (m/s)
+
+-5
+
+-10
+
+HAT-P-17
+
+■
+■
+
+■
+■■
+■ ■
+■
+■■■
+■ ■■
+■
+■■
+■
+■
+■
+■■
+■
+
+-15
+
+-5
+
+■
+■■
+
+■■ ■
+■■
+
+-20
+
+HARPS-N
+-25
+
+■■ ■■
+■■
+■
+
+-0.195
+
+-0.190
+
+HIRES
+
+10
+
+■
+■○
+○
+■
+5
+■
+■ ■
+■
+■■
+■■ ■ ■
+■
+■
+■
+■ ■ ■■■ ■
+■
+0
+■
+■
+■
+■
+■
+■
+■
+■
+■ ■ ■
+■ ■■
+■ ■■ ■
+■
+-5
+-0.200
+
+■
+
+■■
+■■ ■■
+■■ ■
+■■
+■
+■■
+■
+■
+
+HARPS-N
+
+O-C (m/s)
+
+O-C (m/s)
+
+-15
+
+-25
+
+10
+
+-0.205
+
+-10
+
+■
+○
+■
+■
+○
+■■
+■ ■
+■
+■■■
+■
+■
+■
+■■ ■
+■
+■
+■
+■■
+■
+
+-20
+
+■
+■
+
+HIRES
+
+-0.210
+
+HAT-P-17
+
+0
+
+■
+○
+■
+○
+
+RV - γ (m/s)
+
+■
+■
+
+0
+
+-0.185
+
+Orbital phase
+
+5
+0
+-5
+
+■
+■○
+○
+
+■
+■
+■
+■
+■
+■
+■■
+■
+■■ ■ ■ ■ ■
+■ ■ ■ ■ ■ ■■
+■ ■■
+■
+■■
+■
+■■ ■■ ■ ■ ■
+■ ■
+■ ■
+-0.210
+
+-0.205
+
+-0.200
+
+-0.195
+
+-0.190
+
+-0.185
+
+Orbital phase
+
+Fig. 2. A joint RV-data plot of two different transit events of HAT-P-17 b, fitted with two different models: RV only (left-hand panels) and RM+CB
+(right-hand panels). Left-hand panels: grey squares are the HIRES RVs (Fulton et al. 2013). Note that the two circled data points were considered
+outliers (they showed residuals larger than 4 σ and, therefore, were not considered in the modelling process. Black points are the HARPS-N RVs
+(this work). The best-fitting values of the systemic RVs were subtracted in order to compare the two data sets. The red line represents the bestfitting model of the RM effect; the RV residuals are plotted in the lower panel. Right-hand panels: same as left panels but with the RM effect and
+CB effect modelled simultaneously (green-dashed line).
+
+works based on photometric follow-up observations of transiting exoplanets (e.g., Southworth et al. 2012; Ciceri et al. 2013),
+we autoguided the telescopes and adopted the defocussing technique in all the observations to significantly improve the precision of the photometry. The photometric data thus obtained
+were reduced using a modified version of the DEFOT pipeline
+(Southworth et al. 2014) and the light curves were extracted by
+performing standard aperture photometry. For the same purpose
+as above, we also analysed the light curves obtained by the TESS
+space telescope (Ricker et al. 2015).
+HAT-P-15. Having an orbital period larger than 10 d, complete
+transits of HAT-P-15 b are difficult to catch with ground-based
+facilities. Unfortunately, HAT-P-15 light curves are also not
+available in both the TESS 2 min and 20 s cadence target list2
+for sector 19. In order to check the 30 min cadence TPF files,
+we went to TESScut3 and downloaded the TPFs for the RA and
+2
+3
+
+https://tess.mit.edu/observations/target-lists/
+https://mast.stsci.edu/tesscut/
+
+DEC of HAT-P-15. Having inspected the TPFs, we realised that
+HAT-P-15 was not observed by TESS.
+HAT-P-17. HAT-P-17 b also has an orbital period larger than
+10 d, so the observation of a complete transit is difficult to
+achieve using ground-based telescopes. We observed one incomplete transit of HAT-P-17 b on July 2012 through a Gunn-i filter
+with the BFOSC (Bologna Faint Object Spectrograph & Camera) imager, which is mounted on the Cassini 1.52 m Telescope
+at the Astrophysics and Space Science Observatory of Bologna
+in Loiano (Italy). Another incomplete transit of HAT-P-17 b was
+observed on July 2014 with the Calar Alto (CA) Zeiss 1.23 m
+telescope and using a Cousins-I filter. Details of the instruments
+and telescopes were already reported in our previous works (see,
+e.g., Mancini et al. 2017). Two transits were observed by TESS
+with the 2 min cadence during the monitoring of Sector 15 of its
+primary mission. Continuous observations of the target star were
+obtained from 2019-08-23 to 2019-09-03, for a total of 892 measurements. All the transit light curves of HAT-P-17, which were
+analysed in this work, are plotted in Fig. B.1.
+Article number, page 5 of 31
+
+A&A proofs: manuscript no. main
+
+HAT-P-26
+
+HAT-P-21
+20
+
+RV - γ (m/s)
+
+RV (m/s)
+
+53 150
+
+53 100
+
+53 050
+
+-20
+
+-40
+
+53 000
+
+100
+
+O-C (m/s)
+
+O-C (m/s)
+
+0
+
+50
+0
+-50
+
+0.31
+
+0.32
+
+0.33
+
+0.34
+
+0.35
+
+0.36
+
+0.37
+
+Orbital phase
+Fig. 3. RV data of the transit of HAT-P-21 b observed with HARPS-N
+(this work). Superimposed are the best-fitting RV-curve models (red line
+is without, green-dashed line with the CB effect). The corresponding
+residuals are plotted in the lower panel. For clarity, the error bars are
+displayed only for the model without the CB effect.
+
+HAT-P-21. Two complete transit events of HAT-P-21 b were
+observed on March 2012 with the Cassini 1.52 m and the
+CA 1.23 m telescopes, through a Gunn-r and a Cousins-R filter,
+respectively. The first data set was severely affected by clouds
+(Fig. B.2.). Five transits were observed by TESS with the 2 min
+cadence during the monitoring of Sector 22 of its primary mission. Continuous observations of the target star were obtained
+from 2020-02-22 to 2020-03-14, for a total of 1777 measurements. All the transit light curves of HAT-P-21, which were analysed in this work, are plotted in Fig. B.2.
+HAT-P-26. Four complete and one partial transit events of HATP-26 b were observed with the CA 1.23 m telescope, through a
+Cousins-I filter, between March 2012 and February 2018. They
+are plotted in Fig. B.3. Again, there are no TESS data for this
+target. It is scheduled to be observed in March 2022 in sector 50.
+It was missed last time due to being close to the ecliptic, but for
+the extended mission the orientation of TESS has been changed
+to observe sections of the sky that were missed.
+HAT-P-29. Four transits of HAT-P-29 b were observed with the
+CA 1.23 m telescope, two through a Cousins-R filter and two
+through a Cousins-I filter. The last two were only partially observed because they occurred much later than expected. Another
+two incomplete transits were observed with the Dolores4 instrument, mounted on the TNG, and with the IAC 80 cm telescope,
+through a Johnson-R and Cousins-R filter, respectively. Two
+complete transits were observed with the INAF-OAPd Copernico 1.82 m telescope, which is located at Cima Ekar-Asiago
+(Italy), using the Asiago Faint Object Spectrograph and Camera
+4
+
+Dolores (Device Optimized for the LOw RESolution) is a lowresolution spectrograph and camera installed at the Nasmyth-B focus
+of the Telescopio Nazionale Galileo.
+Article number, page 6 of 31
+
+20
+0
+-20
+-40
+-0.01
+
+0.00
+
+0.01
+
+0.02
+
+0.03
+
+Orbital phase
+Fig. 4. RV data of the transit of HAT-P-26 b observed with HARPS-N
+(this work). Superimposed is the best-fitting RV-curve model without
+the CB effect (red line). The corresponding residuals are plotted in the
+lower panel.
+
+(AFOSC) and a Sloan-r filter within the long-term monitoring
+program of the TASTE project (Nascimbeni et al. 2011). Details
+about the last two telescopes were already reported in our previous works (see, e.g., Covino et al. 2013; Mancini et al. 2015).
+Finally, four transits were observed by TESS. They are plotted
+in Fig. B.4.
+
+4. Light-curve analysis
+The light curves of the transit events of HAT-P-17 b, HAT-P-21 b,
+HAT-P-26 b and HAT-P-29 b, which were presented in the previous section, were individually modelled with the jktebop code
+(Southworth 2013) to make a new determination of the transit
+parameters. This code considers stars and planets as spheres and
+makes use of the Levenberg-Marquardt optimisation algorithm
+in order to fit the parameters of the transit light curves. These
+are the orbital period and inclination (Porb and i), the time of
+transit midpoint (T 0 ), the sum and ratio of the fractional radii,
+i.e. r⋆ = R⋆ /a and rp = Rp /a; R⋆ and Rp are the radii of the
+star and planet, respectively, while a is the semi-major axis of
+the planetary orbit. For modelling the limb darkening (LD) of
+the star, we used a quadratic law and fitted the LD coefficients
+(u⋆ and v⋆ ), taking into account the differences between the atmospheric properties of the four stars as well as the filters that
+were used. We also took into account the eccentric orbit of the
+four planets, as it has a slight effect on the shape of the transit light curves (Kipping 2008). jktebop allows the inclusion
+of the eccentricity, e, and periastron longitude, ω, as fitted parameters constrained by their known values and uncertainties
+(Southworth et al. 2009), which are summarised in Table 2.
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+
+HAT-P-29
+
+40
+
+RV - γ (m/s)
+
+20
+
+0
+
+0
+
+-20
+
+-20
+
+20
+
+20
+
+O-C (m/s)
+
+O-C (m/s)
+
+RV - γ (m/s)
+
+20
+
+10
+0
+-10
+-20
+
+HAT-P-29
+
+40
+
+-0.02
+
+-0.01
+
+0.00
+
+0.01
+
+0.02
+
+10
+0
+-10
+-20
+
+-0.02
+
+-0.01
+
+Orbital phase
+
+0.00
+
+0.01
+
+0.02
+
+Orbital phase
+
+Fig. 5. Left-hand panels: RV data of the transit of HAT-P-29 b observed with HARPS-N (this work). The red line represents the best-fitting model
+of the RM effect; the RV residuals are plotted in the lower panel. Right-hand panels: same as left panels but with the RM effect and CB effect
+modelled simultaneously (green-dashed line).
+Table 2. Summary of the values of two orbital elements of the five systems analysed in this work.
+Planet
+HAT-P-15 b
+HAT-P-17 b
+HAT-P-21 b
+HAT-P-26 b
+HAT-P-29 b
+
+e
+
+ω (deg)
+
+Reference
+
++0.026
+0.200−0.028
+0.3417 ± 0.0036
+0.217 ± 0.010
+0.124 ± 0.060
++0.021
+0.104−0.018
+
++2.4
+262.5−2.9
+200.5 ± 1.3
++2.1
+305.8−1.9
+54 ± 165
+159+20
+−16
+
+Bonomo et al. (2017)
+Bonomo et al. (2017)
+Bonomo et al. (2017)
+Hartman et al. (2011)
+Bonomo et al. (2017)
+
+Finally, to mitigate the correlated (red) noise, which generally affects time-series photometry obtained by the aper routine5,
+we inflated the error bars of the photometric measurements so
+that each transit light curve had a reduced chi-square of χ2ν = 1
+during the best-fitting process. The light curves and the corresponding jktebop best-fitting models are reported in Figs. B.1–
+B.4.
+The uncertainties of the fitted parameters were estimated by
+running both a Monte Carlo and a residual-permutation algorithm. For each of the light curves, we ran 10 000 simulations for
+the Monte Carlo algorithm and the maximum number of simulations (which is one less than the number of data points) for
+the residual-permutation algorithm. We took the largest of the
+two 1 σ values as the uncertainty for each parameter. Finally, for
+each planetary system, the final values of each parameter were
+calculated by taking the weighted average of the values extracted
+from the fit of all the individual light curves; the relative uncertainties were used as weights. These values are shown in the
+Tables reported in Appendix D and are in good agreement with
+those available in the literature.
+5
+
+aper is part of the astrolib subroutine library distributed by NASA.
+
+5. Orbital period determination
+In the modelling of the transit light curves with jktebop, we
+also estimated each transit mid-time and placed them on the
+BJD (TDB) time system. By joining these new measurements
+with those already published, it is possible to review and refine
+the orbital ephemerides for the HAT-P-17, HAT-P-21, HAT-P-26
+and HAT-P-29 planetary systems, as well as search for possible
+TTVs due to variations in the planetary orbital period. The timings that we used for each of the four systems and their residuals
+for a constant period are shown in the Tables reported in Appendix C.
+HAT-P-17. The few transit timings recorded for HAT-P-17 b
+do not allow us to perform any detailed investigations about
+possible TTVs. Besides the timing from the discovery paper
+(Howard et al. 2012), we only have two from partial transit observations and two more from TESS observations. Assuming
+that the orbital period is constant (linear model), we performed
+a weighted linear least-squares fit to the mid-transit times versus
+their cycle number, i.e.
+T mid = T 0 + Porb E ,
+
+(1)
+
+where E is the number of orbital cycles after the reference epoch
+T 0 . The fit returned
+T mid = BJDTDB 2 454 801.16943 (15) + 10.33853781 (60) E, (2)
+with a χ2ν = 0.48 (the quantities in brackets represent the uncertainties in the preceding digits). The residuals of the timings of
+mid-transit are plotted in Fig. C.1.
+HAT-P-21. Also for HAT-P-21 b, few transit mid-times are available and we can not investigate possible TTVs. Of the two transit
+light curves we have obtained, one is of low quality with large
+uncertainties (Fig. B.2) so was excluded from the analysis. This
+Article number, page 7 of 31
+
+A&A proofs: manuscript no. main
+
+left us with only seven timings: one from the discovery paper
+(Bakos et al. 2011), one from our observational program and five
+from TESS. The linear fit gives
+T mid = BJDTDB 2 454 996.41243 (60) + 4.12449009 (90) E, (3)
+with a χ2ν = 1.05. The residuals of the timings of mid-transit are
+plotted in Fig. C.1.
+HAT-P-26. This system is a special case for orbital period determination. Hartman et al. (2011) found a variation in the systemic
+velocity with a detection significance of 2.1σ. Stevenson et al.
+(2016) noted that there appeared to be a curvature in the diagram of the residuals from fitting a linear ephemeris to the
+measured times of minimum light. This was followed up by
+von Essen et al. (2019), who found clear evidence for a sinusoidal variation with a period of 270 epochs (1140 d) and an amplitude of 4 min. They tentatively attributed this to the presence
+of a third body, in agreement with the marginal detection of a
+variable systemic velocity.
+We assembled the times of mid-transit from previous works
+(see the list compiled by von Essen et al. 2019) and augmented
+these with our own measurements. We then fitted four types of
+orbital ephemeris to them: linear, quadratic, cubic, and linear
+plus sinusoid. The last ephemeris was modelled with the equation
+!
+2πE
+T mid = T 0 + Porb E + A sin
+−φ ,
+(4)
+Psine
+where Psine is the period of the sine wave (in units of the orbital
+period), A is the sine amplitude and φ is the phase offset with
+respect to T 0 . We were initially unable to find a good fit, with a
+best value of χ2ν = 2.7. A close inspection of the published timings showed that three of them have implausibly small errorbars
+of 0.000011 to 0.000016 d (1.0 to 1.4 s). These three are based
+on transmission spectroscopy with HST (Wakeford et al. 2017)
+and contain large gaps due to the low-Earth orbit: all fully cover
+the egress but have no observations during ingress.
+We therefore increased the errorbars of all four timings from
+Wakeford et al. (2017) by a factor of ten and refitted the full set
+of timings (a reanalysis of the HST data to obtain improved timings and uncertainties is outside the scope of the current work
+but would be useful in future studies). The factor of ten was
+chosen iteratively and is the factor by which the errorbars from
+Wakeford et al. (2017) must be increased by to get the sum of
+the absolute values of the residuals of these four datapoints to be
+equal to 4 σ (i.e. the multiplicative factor was determined from
+the scatter of the data around the best fit instead of the quoted
+errorbars).
+With these revised error bars, we find decent fits for all four
+types of orbital ephemeris. The sinusoidal model fits the data
+best and is in good agreement with that from von Essen et al.
+(2019) and is also supported by our new transit timings. In
+Table 3 we provide the fitted parameters, uncertainties, and
+Bayesian and Akaike Information Criterion (BIC and AIC) values for the four ephemerides. The sinusoidal variation is confirmed with an amplitude significant at a level of 6σ and much
+better BIC and AIC values. We therefore confirm that the HATP-26 system shows transit timing variations; see Fig. 6.
+Interpreting the oscillating O − C as a light time effect,
+we find a projected semi-major axis of the orbit of the starplanet system around the centre of mass with the third body
+a1 sin i ∼ 0.186 ± 0.030 au and a mass function in solar units
+(a1 sin i)3 /P2cyc = (6.3 ± 4.3) × 10−4 au3 yr−2 , where Pcyc =
+Article number, page 8 of 31
+
+1167 ± 39 days is the O − C modulation period. This corresponds to a minimum mass of the third body MTB ∼ 0.07 M⊙
+assuming MTB ≪ Ms , where Ms is the mass of HAT-P-26. In the
+most favourable conditions, the angular separation of the third
+body from HAT-P-26 is only 14 mas, making its direct detection
+challenging, especially if it is a very faint brown dwarf as expected if it has the same age as estimated for the star. Nevertheless, the third body hypothesis is apparently in conflict with the
+barycentre acceleration of the HAT-P-26 system as measured by
+Hartman et al. (2011) because our model predicts a mean minimum acceleration of |γ̇| ∼ 2.2 m s−1 day−1 along the time interval of 182.69 days covered by their observations, while they
+gave γ̇ = −0.028 ± 0.014 m s−1 day−1 . An alternative hypothesis
+to explain the observed O − C modulation is the perturbation of
+the orbit of HAT-P-26 b by a distant third body as discussed in
+Sect. 4 of Agol et al. (2005). Their model requires an eccentric
+orbit of the third body which is associated with a non-sinusoidal
+shape of the O − C modulation. We find a minimum eccentricity
+e = 0.67 for the minimum third body mass as estimated from the
+mass function. Lower values of the eccentricity require a larger
+third body mass; for example, e = 0.33 requires a mass four
+times the minimum mass. Another kind of TTV model based on
+an exchange of angular momentum between the orbit and the rotation of the planet, as suggested by Lanza (2020), is disfavoured
+by the small moment of inertia of the planet that does not allow
+to store enough angular momentum to account for the amplitude
+of the O − C modulation.
+HAT-P-26 is astrometrically well-behaved according to
+the Gaia EDR3 archive information (Gaia Collaboration 2016,
+2021): both the values of astrometric excess noise (0.10 mas) and
+of renormalized unit weight error (RUWE = 1.04) indicate that a
+single-star solution fits well the available astrometric data. HotJupiter hosts harboring known or likely long-period, massive
+companions typically have RUWE & 1.1 (e.g., Belokurov et al.
+2020), but these are not expected to be the ones responsible for
+the possible TTVs observed in the HAT-P-26 photometry.
+We conclude that what seems to be a cyclic TTV in the
+HAT-P-26 system is worthy of further investigation by collecting more times of mid-transit. This will allow us to look for a
+non-sinusoidal shape of the modulation and to refine its period
+and amplitude before we can draw any sound conclusion on its
+origin.
+HAT-P-29. Photometric follow-up of HAT-P-29 b transit events
+were performed by Wang et al. (2018) and Mallonn et al. (2019).
+In particular, Mallonn et al. (2019) recorded two incomplete
+transit light curves with the Stella 1.2 m telescope at the Izana
+Observatory, while Wang et al. (2018) reported the observations
+of one complete and six incomplete transit light curves with the
+Schmidt telescope at the Xinglong Station; these authors also
+observed a complete light curve with the 1 m telescope operated
+at the Weihai Observatory. All these light curves have point-topoint scatters larger than 2 mmag.
+The two timings reported by Mallonn et al. (2019) are early
+by about 900 s. Since they were both based on transit events in
+which the egress was not observed, their reliability is reduced
+(e.g., Gibson et al. 2009) and we decided to exclude them from
+the analysis.
+We joined our new timings (see Fig B.4) with that from the
+discovery paper (Buchhave et al. 2011) and the eight ones from
+Wang et al. (2018), obtaining a total of 18 mid-transit times. We
+tried to model the data by using both a linear and a quadratic
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table 3. Parameters of the four ephemerides fitted to the measured times of mid-transit in the HAT-P-26 system. Quantities in brackets represent
+the uncertainties in the final digits of the preceding numbers.
+
+Quantity
+T 0 (BJD/TDB)
+Linear term (d)
+Quadratic term (d)
+Cubic term (d)
+Sine period (epochs)
+Sine amplitude (s)
+Sine phase (BJD/TDB)
+χ2ν
+AIC
+BIC
+rms of the residuals (s)
+
+Linear
+2455304.652182 (32)
+4.23450158 (18)
+
+Quadratic
+2455304.652181(32)
+4.2345025 (15)
+(−1.8 ± 2.7) × 10−9
+
+1.67
+73.3
+75.8
+91.0
+
+1.66
+74.6
+78.3
+91.4
+
+300
+
+Residual (s)
+
+200
+100
+0
+-100
+-200
+-300
+0
+
+200
+400
+Cycle number
+
+600
+
+Fig. 6. Plot of the residuals of the timings of mid-transit of HAT-P-26 b
+versus the linear term in the sinusoidal ephemeris. The dotted blue line
+shows the sine curve and the points represent the residuals of the measured transit times versus the linear term in the ephemeris. Filled green
+circles are data from von Essen et al. (2019), black circles are other timings from the literature that are also reported in von Essen et al. (2019),
+and red squares are the new timings from this work. Empty circles refer
+to mid-transit times estimated from incomplete transit light curves. The
+errorbars of the timings coming from incomplete HST light curves were
+increased (see text).
+
+ephemeris, the latter in the form
+T mid = T 0 + Porb E +
+
+1 dPorb 2
+E ,
+2 dE
+
+(5)
+
+where dPdEorb is the change in the orbital period between succeeding transits. The fit of the mid-transit times with a straight line
+gave
+T mid = BJDTDB 2 455 838.59462 (61) + 5.7233746 (32) E,
+
+(6)
+
+with a χ2ν = 6.4 and a root-mean-square deviation (rmsd) scatter
+of 244 s. The residuals are plotted in Fig. C.1. Instead, the bestfitting quadratic ephemeris returned
+T mid = BJDTDB 2 455 838.59442 (59) + 5.7233823 (59) E+
+−(2.4 ± 1.6) × 10−8 E 2 ,
+
+(7)
+
+with a χ2ν = 5.6 and rmsd = 267 s. We also estimated the Akaike
+Information Criterion (AIC) and the Bayesian Information Criterion (BIC). Both these criteria slightly prefer the quadratic model
+
+Cubic
+2455304.652180 (29)
+4.2345179 (43)
+(−6.7 ± 1.7) × 10−8
+(6.7 ± 1.8) × 10−11
+
+1.40
+56.9
+61.7
+83.1
+
+Sinusoidal
+2455304.65234 (35)
+4.23450213 (76)
+275.5 ± 9.1
+93 ± 15
+0.15 ± 0.33
+1.07
+32.5
+35.0
+56.7
+
+over the linear one. The rms is larger for the quadratic ephemeris
+versus the linear one only because it does not depend on the
+errorbars of the measured transit time. As in previous works
+of our series (e.g., Southworth et al. 2012; Mancini et al. 2013)
+such large values of the χν should not be interpreted as a suggestion of TTVs, but as an indication that the uncertainties in
+the various T 0 measurements are too small. As a matter of fact,
+if we exclude from the analysis the five timings measured by
+Wang et al. (2018) from noisy data covering only part of transits, both the fits have a lower and similar reduced chi-square.
+We found χ2ν = 3.9 and rmsd = 249.7 s for the linear model and
+χ2ν = 3.9 and rmsd = 222.0 s for the quadratic model. This time,
+both the AIC and BIC criteria prefer the linear model over the
+quadratic one.
+In conclusion, considering the amount of available data and
+their quality, we did not find a clear indication of the existence of
+TTVs. Further investigation needs more photometric follow-up
+observations of transits by HAT-P-29 b. We stress that the new
+linear ephemeris that we determined (Eq. 6; Fig. C.1) is such
+that the orbital period is 16.3 ± 4.5 seconds longer than that of
+the discovery paper, in good agreement with what was found by
+Wang et al. (2018).
+
+6. Frequency analysis of the time-series light
+curves
+Knowledge of the stellar rotational period Prot is important for
+better characterization of a star-planet system. In particular, by
+combining the value of Prot with those of the stellar radius R⋆
+and projected rotational velocity v sin i⋆ , we can determine the
+inclination of the stellar spin axis i⋆ . In turn, i⋆ , together with the
+projected spin-orbit misalignment angle λ, yields an estimation
+of the true obliquity angle ψ (Winn et al. 2007).
+We have analysed the HATNet photometric data6 to look for
+possible periodic variations induced by activity and modulated
+by stellar rotation. We applied the Trend Filtering Algorithm
+(TFA; Kovács et al. 2005) to the photometric time-series produced by the HATNet pipeline and examined all three data sets
+corresponding to different apertures.
+HAT-P-15 was observed on 106 different nights between
+September 2005 and February 2006. The typical standard deviation of photometric measurements within the same night is
+σ ∼ 9 mmag. Nightly averaged photometric values have very
+6
+The original HATNet lightcurves are publicly available at
+https://hatnet.org/planets/discovery-hatlcs.html
+
+Article number, page 9 of 31
+
+A&A proofs: manuscript no. main
+
+Bessel I [mag]
+
+10.86
+10.88
+10.9
+10.92
+
+Scargle Periodogram
+
+3640
+
+3660
+
+3680
+
+3700
+
+3720
+
+3740
+
+3760
+
+3780
+
+1
+
+1.2
+
+HJD-2450000
+10
+f1
+5
+
+0
+0
+
+0.2
+
+0.4
+
+0.6
+
+Frequency [days
+
+0.8
+-1
+
+]
+
+Fig. 7. Top panel: HATNet photometric time series of HAT-P-15. Grey
+points are the original TFA3 data set, red asterisks are the data binned
+on a nightly base. Bottom panel: Scargle periodogram of the original
+data set.
+
+small dispersion (σ ∼ 2 mmag), indicating that the star had a
+low activity level (see the upper panel in Fig. 7). After removing
+in-transit data points (190 out of 8945), we calculated the Scargle periodogram (see the bottom panel in Fig. 7) and found that
+the highest peak occurs at P1 ≡ 1/ f1 = 9.3 days. By using the
+bootstrap method, we estimated for the peak at P1 a false alarm
+probability (FAP) of 7.6% and concluded that it is not statistically significant.
+HAT-P-17 was monitored by four different telescopes of the
+HAT network from June 2004 to October 2005 for a total of
+∼ 250 nights. Within the same night, photometric measurements
+have an average standard deviation of σ ∼ 6 mmag. We have
+considered first the full dataset and then, independently, the first
+and last longer observing seasons with red asterisks and blue
+circles respectively); in no case does the periodogram analysis
+show significant peaks. The low dispersion (σ = 1.8 mmag) of
+the nightly binned photometry indicates a very low activity level.
+HAT-P-21 was monitored from November 2006 to June 2008,
+for a total of 24633 single measurements. The power spectrum
+of the 288 daily means clearly shows two peaks at f = 0.063 d−1
+and 2 f = 0.126 d−1 (Fig. 8, top panel). Interpreting the signal as due to the stellar rotation, we searched for the best fit
+by fixing simultaneously the frequency f and its harmonic 2 f ,
+thus obtaining Prot = 15.88 ± 0.02 days. The folded light curve
+shows a flat part and a full-amplitude of 7.1 mmag (Fig. 8, bottom panel). Since the noise level in the power spectrum corresponds to 0.28 mmag, the signal has to be considered highly significant (S/N = 12.7).
+HAT-P-26 was observed from January to August 2009, for a total of 12223 measurements. The frequency analysis of the 150
+daily means does not show any significant peak above the noise
+level of 0.21 mmag.
+HAT-P-29 was observed from October 2008 to March 2009, for
+a total of 3128 measurements. The frequency analysis of the 76
+daily means does not show any significant peak above the noise
+level of 0.25 mmag.
+Article number, page 10 of 31
+
+Fig. 8. Detection of the rotational period of HAT-P-21. Top panel: power
+spectrum of the photometric measurements. The first two peaks corresponding to f = 0.063 d−1 and 2 f , while the other peaks are their
+aliases. Bottom panel: photometric measurements (in grey) folded with
+Prot = 15.88 days. The error bars have been suppressed for clarity.
+
+7. Analysis of stellar parameters
+We fit the Spectral Energy Distribution (SED) via the MESA
+Isochrones and Stellar Tracks (MIST) (Dotter 2016; Choi et al.
+2016) through the EXOFASTv2 suite (Eastman et al. 2019). We
+fit the available archival magnitudes imposing gaussian priors
+on T eff and [Fe/H] based on spectroscopic measurements and on
+parallax π based on the Gaia EDR3 astrometric measurement
+(Gaia Collaboration 2016, 2021); this astrometric prior helps
+constraining the stellar radius and improves the precision of the
+stellar parameters resulting from the SED fitting procedure. The
+stellar parameters were simultaneously constrained by the SED
+and the MIST isochrones, as the SED primarily constrains R⋆
+and T eff , and a penalty for straying from the MIST evolutionary
+tracks ensures that the resulting star is physical in nature. The
+results are shown in the Tables reported in Appendix D and they
+were used for the best-modelling fit of the RM effects (Sect. 8.2)
+as well as for reviewing the physical parameters of the systems
+(Sect. 9).
+
+8. HARPS-N spectra analysis
+8.1. Stellar atmospheric parameters
+
+Stellar atmospheric parameters were derived using the weighted
+means of all HARPS-N spectra available for the five targets. We
+therefore measured the equivalent widths (EWs) of iron lines
+taken from the list by Biazzo et al. (2015), and, together with the
+abfind driver of the MOOG code (Sneden 1973, version 2013)
+and the Castelli & Kurucz (2003) grid of model atmospheres,
+we obtained effective temperature (T eff ), surface gravity (log g),
+microturbulence velocity (ξ), and iron abundance ([Fe/H]). In
+particular, we imposed the independence of the iron abundance
+on the line excitation potentials (for T eff ) and EWs (for ξ), and
+the ionization equilibrium between Fe i and Fe ii (for log g). All
+the analysis was performed differentially with respect to the Sun,
+thanks to a mean Vesta spectrum acquired with HARPS-N.
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table 4. Stellar atmospheric parameters determined from HARPS-N
+spectra.
+
+Table 5. Parameters from the best-fitting models of the RM effect for
+the five planetary systems.
+
+Object
+
+T eff
+(K)
+
+log g
+(dex)
+
+ξ
+(km s−1 )
+
+[Fe/H]
+(dex)
+
+v sin i⋆
+(km s−1 )
+
+Object
+
+HAT-P-15
+HAT-P-17
+HAT-P-21
+HAT-P-26
+HAT-P-29
+
+5620 ± 20
+5350 ± 20
+5695 ± 45
+5100 ± 20
+6140 ± 30
+
+4.45 ± 0.15
+4.55 ± 0.20
+4.28 ± 0.15
+4.51 ± 0.13
+4.39 ± 0.14
+
+0.77 ± 0.18
+0.80 ± 0.30
+0.98 ± 0.05
+0.30 ± 0.30
+1.27 ± 0.02
+
++0.24 ± 0.10
++0.02 ± 0.09
++0.04 ± 0.09
++0.05 ± 0.10
++0.25 ± 0.08
+
+2.3 ± 0.5
+0.5 ± 0.5
+3.5 ± 0.5
+1.9 ± 0.4
+4.5 ± 0.8
+
+After fixing the stellar parameters (T eff , log g, ξ, [Fe/H]) at
+the values derived through the iron line EWs, we applied the
+spectral synthesis method to derive the projected rotational velocity (v sin i), as done in Barbato et al. (2019). We therefore
+considered two spectral regions around 6200 and 6700 Å and
+used both the synth driver of the same MOOG code and the
+model atmospheres.
+We refer to the mentioned papers (and references therein) for
+further details on the procedures. The final results of the spectroscopic analysis applied here to determine the stellar atmospheric
+parameters are listed in Table 4.
+8.2. Determination of the spin-orbit alignment
+
+The modelling and fitting of the RV measurements were performed by using a code that we developed within the MATLAB
+software ambient7. A thorough description of the code was already given in Esposito et al. (2017). Practically, we derive the
+best-fitting values for three parameters: the stellar projected rotational velocity v sin i⋆ , the systemic RV γ and the sky-projected
+orbital obliquity angle λ. The other pertinent parameters (see
+Esposito et al. 2017) are kept fixed to the values found in the
+photometric and spectroscopic analysis, while their uncertainties are propagated for determining the error bars of v sin i⋆ , γ
+and λ. We have upgraded the code to include the possibility to
+model and fit the effect of the stellar convective blueshift (CB) on
+the in-transit RV curve; we used a simple one-parameter model
+introduced by Shporer & Brown (2011). The results of the fits
+are summarised in Table 5, while the best-fitting RV models are
+shown in Figs. 1, 2, 3, 4 and 5, superimposed on the data points.
+HAT-P-15. For this target, we only have the RV time-series
+spanning one transit and no photometric follow-up observations.
+Therefore, for many relevant parameters, we had to adopt values from the literature as well as from our analysis of the stellar parameters (see Sect. 7 and Table D.1). The free parameters
+in our fit are λ, v sin i⋆ and γ. Since the uncertainties on the
+ephemerides reported in Kovács et al. (2010) propagated to an
+uncertainty of 10 minutes on the mid-transit time at the epoch
+of our observations, we also included the time of periastron as a
+free parameter.
+We considered both models with and without the CB effect
+and show the results of the fits in Fig. 1. We used the Bayesian
+Information Criterion (BIC) to compare the two models. With
+∆BIC = −0.95, the model with CB is only marginally better.
+The best fit value of CBV = −1.40 ± 0.85 km s−1 is suspiciously
+high for a G5 star (Dravins 1990), and we think it is driven by
+the first three in-transit data points. Therefore we prefer to adopt
+7
+
+MATLAB R2015b, Optimization Toolbox 7.3 and Curve Fitting
+Toolbox 3.5.2, The MathWorks, Inc., Natick, Massachusetts, United
+States.
+
+λ
+(degree)
+
+v sin i⋆
+(km s−1 )
+
+γ
+(km s−1 )
+
+CBV
+(km s−1 )
+
+HAT-P-15
+
+25 ± 23
+13 ± 6
+
+1.58 ± 0.29
+1.53 ± 0.25
+
+31.7627 ± 0.0014
+31.7622 ± 0.0009
+
+−1.40 ± 0.85
+–
+
+HAT-P-17
+
+−27.5 ± 6.7
+−41.1 ± 3.6
+
+0.84 ± 0.07
+1.00 ± 0.09
+
+20.3141 ± 0.0021
+20.3125 ± 0.0021
+
+−0.46 ± 0.11
+–
+
+HAT-P-21
+
+−0.5 ± 12.4
+−0.7 ± 12.5
+
+3.9 ± 0.9
+3.9 ± 0.9
+
+−53.018 ± 0.005
+−53.018 ± 0.005
+
+undetected
+–
+
+HAT-P-26
+
+18 ± 49
+
+–
+
+–
+
+–
+
+HAT-P-29
+
+−21 ± 28
+−26 ± 16
+
+5.1 ± 0.9
+5.2 ± 0.7
+
+−21.6511 ± 0.0020
+−21.6513 ± 0.0019
+
+> −0.58
+–
+
+Notes. Except for the first, the columns contain two values. Those on
+the top are from the fit in which we considered the stellar convective
+blueshift (CB), whereas those on the bottom did not. The preferred values are given in bold font for each target; see the text for details. Due
+to the low quality of the HAT-P-26 data, we were not able to well constrain λ for this system, which was merely estimated by fixing the value
+of v sin i⋆ .
+
+the best fit values of the model without the CB effect, for which
+λ = 13◦ ± 6◦ .
+HAT-P-17 was already observed with the Keck/HIRES for detecting the RM effect, as reported by Fulton et al. (2013). Due to
+−1
+the slow stellar rotational velocity (v sin i⋆ = 0.56+0.12
+−0.14 km s ),
+they estimated the amplitude of the RM effect to be only
+∼7 m s−1 . As a consequence, they remarked on the need to model
+also the effect of the CB in order to derive a correct estimation of λ. Indeed, without the CB effect modelling, they obtained λ = 37 ± 12 deg, whereas with the CB effect they found
+λ = 19+14
+−16 deg, and a CB velocity parameter CBV = −0.65 ±
+0.23 km s−1 .
+First, we used our code to make an independent fit of the
+HIRES RVs. Without modelling the CB effect, we obtained
+λ = −28 deg and v sin i⋆ = 0.8 km s−1 ; accounting for the
+CB effect we derived λ = −17 deg, v sin i⋆ = 0.7 km s−1 , and
+CBV = −0.33 km s−1 . Provided that Fulton et al. (2013) are most
+likely using a different convention for the sign of λ (compare
+their Fig. 3 with our Fig. 2), our results are compatible with
+theirs: considering the CB effect results in a value of λ closer
+to zero. However we obtain a significantly smaller value for
+CBV. Unlike Fulton et al. (2013), we have rejected two of their
+data points as outliers (see Fig. 2) because they showed residuals larger than 4 σ. Correspondingly, we find a value for the
+CBV closer to zero, that is CBV = −0.33 km s−1 . Instead, by including all the data points, our best-fitting value for the CBV is
+−0.58 km s−1 , which is similar to the result found by Fulton et al.
+(2013).
+Next, we analysed our HARPS-N RV data set, by using the
+same approach as for the HIRES data. The best fit values, without the CB effect, are λ = −55 deg and v sin i⋆ = 1.6 km s−1 .
+By modelling also the CB effect, we obtained λ = −37 deg,
+v sin i⋆ = 1.1 km s−1 , and CBV = −0.57 km s−1 . Although with a
+marginal statistical significance, both for HIRES and HARPS-N
+data sets the model including the CB effect is to be preferred, as
+we obtain smaller BIC: ∆BIC = −0.9 and −4.1 for HIRES and
+HARPS-N, respectively.
+Finally, we made a combined fit of the HIRES and HARPSN RVs, and estimated the uncertainties on the best-fit parameters using the bootstrap method. The best-fit RV curve models
+are displayed, together with the RV data sets, in Fig. 2. The
+Article number, page 11 of 31
+
+A&A proofs: manuscript no. main
+
+left panels shows the model considering the RM effect only,
+whereas the model in the right panels accounts also for the CB
+effect. In the first case we derive v sin i⋆ = 1.00 ± 0.09 km s−1 ,
+λ = −41.1 ± 3.6 deg, while in the second case we obtain
+CBV = −0.46 ± 0.11 km s−1 , v sin i⋆ = 0.84 ± 0.07 km s−1 ,
+λ = −27.5 ±6.7 deg. Also for the combined fit, the model that includes the CB effect is to be preferred as we obtain ∆BIC = −6.7.
+We adopt this latter value as our final estimation of λ for HATP-17 b.
+HAT-P-21 For this target, we adopted all the planetary and stellar relevant parameters as obtained from the analysis of the light
+curves and the stellar spectra (see Table D.3). The best-fitting
+values of the parameters determined by the analysis of the intransit RV curve are reported in Table 5. In particular, we obtained λ = −0.7◦ ± 12.5◦.
+The fit using the model which include the CB effect gives a
+value of CBV very close to zero, and correspondingly the other
+fitted parameters have the same values as in the fit without CB.
+We notice that HAT-P-21 b has an impact parameter of b = 0.62,
+i.e. the planet never occults the central part of the stellar disk and
+therefore we expect the RV variations due to the CB effect to be
+small. We conclude that the data do not have the quality needed
+for a solid detection of the CB effect.
+As we know the rotational period of its parent star (see
+Sect. 6), we are able to estimate the quantity i⋆ using the following equation
+Prot ≈
+
+2πR⋆
+sin i⋆ ,
+v sin i⋆
+
+(8)
+
+which resulted to be 62◦ ± 16◦ . Knowing i⋆ , i and λ, we can
+calculate the true misalignment angle via (Winn et al. 2007)
+cos ψ = cos i⋆ cos i + sin i⋆ sin i cos λ.
+
+(9)
+
+The value that we obtained is ψ = 25◦ ± 16◦ .
+HAT-P-26 Based on published ephemerides, the first point of the
+HARPS-N time-series observations was taken ∼ 15 minutes after the transit had already started. Instead, the last points present
+a large scatter due to worsening weather conditions (see Fig. 4).
+Therefore, the fit of the data does not allow to constrain λ at
+the required precision as in the other four cases presented in this
+work. We made a putative estimate of λ by fixing the value of
+v sin i⋆ to that estimated from the spectroscopy (see Table 4) and
+finding λ = 18◦ ± 49◦ , which suggests a a prograde orbit for
+HAT-P-26 b.
+HAT-P-29 We find that the fit of the data using a model which
+includes the CB effect is slightly disfavoured with respect to
+the fit without CB (∆BIC = 3.0); given the relatively large
+value of v sin i⋆ = 5.2 km s−1 , we expected that the CB effect
+can only have a minor impact on the shape of the in-transit RV
+curve. Therefore, for HAT-P-29 we adopt the results of the fit
+without CB, that is λ = −26◦ ± 16◦ . However, the analysis of
+the fit with the CB provides us with a useful 1 σ lower limit
+(> −0.58 km s−1 ) to the value of CBV.
+
+9. Physical parameters
+Considering the new photometric data available for HAT-P-17,
+HAT-P-21, HAT-P-26 and HAT-P-29, we reviewed the physical
+properties of these planetary systems. We followed the Homogeneous Studies approach (Southworth et al. 2012 and references
+therein) and combined the parameters obtained from the light
+Article number, page 12 of 31
+
+curves and spectroscopic observations, placing constraints on
+the properties of the host stars, which we can deduce from theoretical evolutionary models of stars. In particular, we used the
+following spectroscopic properties of the host stars, which we
+obtained from the analysis of the stellar spectra (see Sect. 8):
+the projected rotational velocity v sin i⋆ , the effective temperature T eff , the logarithmic surface gravity log g and the iron abundance.
+Since the HARPS-N data were collected during transit events
+for measuring the RM effect, we do not have new out-of-transit
+RV points for redetermining the velocity amplitude, K⋆ , of the
+RV curves. Therefore, we adopted the values from the literature;
+they are reported in Tables D.1, D.2, D.3, D.4 and D.5, together
+with the other relevant parameters.
+With these input parameters, as in Mancini et al. (2018), we
+made use of the jktabsdim code (Southworth et al. 2009) to make
+new estimates of the main physical properties of the planetary
+systems HAT-P-17, HAT-P-21, HAT-P-26 and HAT-P-29. By iteratively modifying the velocity amplitude of the planet, jktabsdim maximizes the agreement between the measured T eff and
+R⋆ /a and with those predicted by a set of five theoretical models. A wide range of possible ages for each of the host stars was
+considered. The code returned five different estimates for each of
+the output parameters, one for each set of theoretical models, and
+we took the unweighted means as the final values of the parameters. The corresponding systematic uncertainties, caused by the
+use of theoretical models, were calculated considering the maximum deviation between the values of the final parameters and
+the single ones coming from the five theoretical models. Instead,
+statistical uncertainties were propagated from the error bars in
+the values of the input parameters. The final values are reported
+in Tables D.2, D.3, D.4 and D.5, together with values taken from
+the literature, which are shown there for comparison purposes.
+Our estimations of the radii and masses for the stars and planets are all within the error bars of literature determinations, but
+slightly more precise.
+
+10. Discussion
+10.1. On the spin-orbit alignment of hot Jupiters
+
+At present (February 2022), TEPCat lists determinations of λ
+for roughly 170 transiting exoplanets, while ψ has been constrained for only 39. Most of them are hot Jupiters, which represents the only class for which we have a good statistical sample.
+What can be deduced from this collection of λ measurements
+for hot Jupiters is a matter of debate. So far, no convincing correlations have emerged from plotting the projected obliquity versus other parameters, such as planetary radius and mass, orbital
+separation, stellar age, etc. Early studies (e.g., Winn et al. 2010;
+Albrecht et al. 2012; Dawson 2014; Tregloan-Reed et al. 2015),
+which were based on a smaller sample of λ measurements, have
+tentatively identified two populations of more or less aligned hot
+Jupiters based on the effective temperature of their parent stars.
+Considering our new data and those listed in TEPCat, we plotted
+the absolute values of λ of hot Jupiters (0.3 MJup < Mp < 13 MJup
+and a/R⋆ < 25) versus T eff in Fig. 9. Of the more than 130
+planets appearing in the diagram, only 14 have an eccentricity
+e > 0.1; four of them are the planets presented in this study.
+The separation line between the two groups is related to the
+Kraft break (the remarkable decrease in the rotation velocities
+observed in main-sequence stars later than F5, Kraft 1967), and
+falls somewhere between 6090 and 6300 K (see the gray zone in
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+
+Fig. 9); planets orbiting stars with mostly convective (radiative)
+outer envelopes are on the left (right) side of this plot.
+Cooler than radiative stars, the convective stars are supposed
+to have a rapid tidal dissipation as the convective cells produce
+the turbulent cascades that lead to energy loss. Instead, the radiative stars are thought to have much weaker tidal dissipation.
+Consequently, the orbit of hot Jupiters hosted by relatively cool
+stars (T eff < 6100 K) should be much more aligned with the spin
+of their hosts because tides limit possible obliquity on timescales
+much shorter than those related to the orbital decay of hot
+Jupiters. Specifically, the tidal modes responsible for the damping of the obliquity may be different from those producing the
+orbital decay and can act on a remarkably shorter timescale producing a spin-orbit alignment without a significant decrease of
+the orbital semi-major axis (Lai 2012; Valsecchi & Rasio 2014;
+Lanza 2022). As we can see from Fig. 9, although high-obliquity
+hot Jupiters were found regularly above the Kraft break, there are
+several exceptions that challenge this theory.
+In order to have a more general picture of the current situation, we refer the reader to the top panel of Fig. 10, where we
+made a polar plot of the measured sky-projected obliquities of
+all known systems hosting a planet with Mp < 13 MJup and a
+scaled orbital distance a/R∗ from the host star up to 25. Even for
+systems hosting smaller planets, it is difficult to see a correlation
+between λ and T eff .
+Based on the expectations for the rotation velocities of stars
+with effective temperatures between 5900 and 6600 K from
+Louden et al. (2021), Albrecht et al. (2021) calculated the expected ψ for a sample of 57 planetary systems. They found that
+perpendicular orbits (ψ = 80◦ − 125◦) are statistically favoured.
+According to TEPCat, there are now 25 exoplanets for which
+we know their radius and have the measurement of ψ. They
+are shown in another polar plot (bottom panel of Fig. 10), in
+which most of the exoplanets orbiting cool stars have ψ < 30◦ ,
+whereas the four exoplanets orbiting hot stars (T eff ≥ 7650 K)
+have 60◦ < ψ < 135◦. However, since the statistical sample is
+not yet significant, it is hard to make strong assertions.
+10.2. Tidal-alignment timescales for the five systems of our
+study
+
+An estimate of the tidal-alignment timescales in the specific
+cases of our four systems (HAT-P-15, HAT-P-17, HAT-P-21, and
+HAT-P-29), based on an adapted version of the tidal model of
+Leconte et al. (2010) already used in our previous investigations
+(e.g., Esposito et al. 2017), shows that only HAT-P-21 has an efolding timescale for the damping of its obliquity of ∼ 0.3 Gyr,
+shorter than the main-sequence lifetime of the star, when we
+adopt a stellar modified tidal quality factor Q′s = 106 , as expected
+for an efficient dissipation of the obliquity tides as in the model
+by Lai (2012). The age estimated from the observed rotation period of HAT-P-21 using gyrochronology, that is ∼ 1.5 − 2.0 Gyr,
+is in tension with the age estimated from the isochrone fitting
+(∼ 7.8 ± 2.6 Gyr). Its relatively fast rotation could be due to
+the tides produced by the close-by massive planet that tend to
+spin-up HAT-P-21 with a characteristic e-folding timescale of
+∼ 4 Gyr, if we assume a stellar modified tidal quality factor
+Q′s = 107 as suggested, for example, by Jackson et al. (2009).
+The e-folding timescale for the damping of the orbital eccentricity is ∼ 3.3 Gyr, when we adopt modified tidal quality factors
+Q′s = 107 for the star and Q′p = 107 for the planet, respectively.
+The modified tidal quality factor of the planet is obtained by
+scaling the value of Jupiter to the slow rotation of HAT-P-21 b
+assumed to be synchronized with its orbital motion (cf. Ogilvie
+
+2014). These considerations suggest that HAT-P-21 is indeed an
+old star and that the planet could have migrated close to its host
+through an orbit of initially high eccentricity that was significantly reduced by tides during the main-sequence lifetime of the
+system together with any initially large obliquity.
+Considering the other systems, their orbits also show a significant eccentricity. Assuming Q′s = 107 and Q′p = 107 as in
+the case of HAT-P-21 and HAT-P-21b, respectively, the e-folding
+timescale for the damping of the eccentricity, τe , is comparable
+with the estimated age of the system only in the case of HATP-26 (τe ∼ 6 Gyr), while it is longer for the other systems. The
+rotation of the hosts and the obliquity of the planetary orbits were
+not significantly affected by the tides during their main-sequence
+evolution, even assuming a strong interaction with Q′s = 106 .
+In conclusion, these considerations suggest that, with the possible exception of HAT-P-21, the rather small spin-orbit misalignments observed in the other systems are likely to be primordial as
+well as their significant eccentricities. The only possible exception could be the eccentricity of HAT-P-26, which might require
+an excitation by a third body to account for the observed values.
+
+11. Summary
+Within the GAPS programme, we are observing a sample of
+transiting-exoplanet systems, mostly hosting hot Jupiters, with
+the HARPS-N spectrograph, supported by an array of mediumclass telescopes. The aim is to better characterize these planetary
+systems and get information about the degree of orbital alignment of this class of planets, according to the characteristics of
+their parent stars.
+We divided in two groups the five targets under study in
+this work. In the first group there are four hot Jupiters (HAT-P15, HAT-P-17, HAT-P-21, and HAT-P-29), while in the second
+group there is one Neptune-mass planet (HAT-P-26). Details of
+our new observations are reported in Tables 1 and B.1. Thanks
+to new spectroscopic and photometric observations that we collected, and the public data from TESS and Gaia, we were able
+to (i) review their physical and orbital parameters and (ii) reveal
+the RM effect, during transit events, and measure the spin-orbit
+alignment of these systems.
+Our main results are as follows.
+• We revised most of the physical parameters of the five
+planetary systems. Our results are reported in Tables D.1,
+D.2, D.3, D.4 and D.5, and are in good agreement (and,
+in general, slightly more accurate) with those obtained
+previously by other authors.
+• We estimated new mid-transit times for four of the systems
+(HAT-P-17, HAT-P-21, HAT-P-26, and HAT-P-29) and
+augmented them with published values to obtain lists of
+transit times. They are reported in Tables C.1, C.2, C.3 and
+C.4. They were used for updating the orbital periods and
+expected mid-transit times of the systems. We also searched
+for evidence of TTVs. Our analysis shows an indication of
+possible TTVs in the HAT-P-29 planetary system, which
+must be verified with more data. We determined a new linear
+ephemeris with an orbital period 17 ± 4.2 s longer than
+that found by Buchhave et al. (2011). We also confirmed
+the much stronger indication of TTVs that was found by
+von Essen et al. (2019) for the HAT-P-26 system. This
+sinusoidal variation may be caused by a third body in the
+system. More follow-up observations are required to confirm
+its existence.
+Article number, page 13 of 31
+
+A&A proofs: manuscript no. main
+
+Planetary Equilibrium Temperature (K)
+1000
+
+1500
+
+2000
+
+2500
+
+3000
+
+3500
+
+○
+○
+
+150
+
+)
+
+○
+
+| |(
+
+100
+
+50
+○
+
+○
+
+○
+
+○
+
+0
+4000
+
+5000
+
+6000
+
+7000
+
+8000
+
+9000
+
+10 000
+
+( )
+Fig. 9. Absolute values of the sky-projected orbital obliquity angles of close-in exoplanets (with mass 0.3 MJup < Mp < 13 MJup and a/R⋆ < 25),
+as a function of the host star’s effective temperature. The planets are represented by circles, whose sizes is proportional to their mass. The error
+bars have been suppressed for clarity. Colour indicates their equilibrium temperature. The grey zone should discriminate two different populations
+of hot Jupiters, according to several authors (e.g., Winn et al. 2010; Albrecht et al. 2012). The planets surrounded by the green circles are those
+examined in this work, except for HAT-P-26 b. The other data were taken from TEPCat in February 2022.
+
+• The frequency analysis of the HATNet photometric timeseries for HAT-P-21 highlighted a modulation caused by
+stellar activity, allowing us to get a measurement of the
+rotational period of the star of Prot = 15.88 ± 0.02 d. A similar analysis, performed for the HATNet light curves of the
+other four stars, did not unearth out any clear photometric
+modulation.
+• We used the HARPS-N spectrograph to monitor one transit
+for each of the five planets. The RM effect was completely
+covered for HAT-P-15, HAT-P-17, HAT-P-21, HAT-P-29 and
+only partially for HAT-P-26, which also suffered from adverse weather conditions at the end of the observations. We
+successfully measured the sky-projected orbital obliquity for
+four of the systems, obtaining λ = 13◦ ±6◦, λ = −26.3◦ ±6.7◦,
+λ = −0.7◦ ± 12.5◦, λ = −26◦ ± 16◦ , for HAT-P-15 b, HAT-P17 b, HAT-P-21 b and HAT-P-29 b, respectively, all indicating good spin-orbit alignments within the uncertainties. Even
+though we were not able to constrain λ for HAT-P-26 b, the
+modelling of the data returns a value, λ = 18◦ ± 49◦ , that
+also suggests a prograde orbit for this planet; this is also supported by the shape of the RM effect, see Fig. 4. Finally,
+for the HAT-P-21 system, we were able to determine its true
+obliquity, obtaining ψ = 25◦ ± 16◦ .
+Article number, page 14 of 31
+
+We also discuss the case that the sky projected spin-orbit
+misalignment of exoplanets, especially hot Jupiters, can be correlated with the temperature of their parent stars. We confirm that
+hot Jupiters with low-obliquity are regularly found orbiting convective stars, with effective temperature below the Kraft break,
+which have a rapid tidal dissipation when compared with radiative stars. However, the existence of several exceptions makes
+things not so clear. A further effort to enlarge the sample is required in order to shed new light on the matter.
+Finally, we roughy estimated the tidal-alignment timescales
+of the systems under study and made some deductions about
+the origin of their rather small spin-orbit misalignments that we
+measured.
+Acknowledgements. This paper is based on observations collected with the
+following telescopes: the 3.58 m Telescopio Nazionale Galileo (TNG), operated
+on the island of La Palma (Spain) by the Fundación Galileo Galilei of the
+INAF (Istituto Nazionale di Astrofisica) at the Spanish Observatorio del
+Roque de los Muchachos, in the frame of the programme Global Architecture
+of Planetary Systems (GAPS); the Zeiss 1.23 m telescope at the Centro
+Astronómico Hispano Alemán (CAHA) in Calar Alto (Spain); the Cassini
+1.52 m telescope at the Astrophysics and Space Science Observatory of Bologna
+in Loiano (Italy); the Copernico telescope (Asiago, Italy) of the INAF Osservatorio Astronomico di Padova; the 0.82 m IAC 80 Telescope, operated
+on the island of Tenerife by the Instituto de Astrofísica de Canarias in the
+Spanish Observatorio del Teide. The HARPS-N instrument has been built by
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+
+λ
+°
+
+°
+
+°
+
+°
+
+°
+
+°
+
+°
+
+°
+
+°
+
+°
+
+/ ★
+°
+
+°
+
+9000
+8000
+7000
+6000
+5000
+4000
+3000
+
+○
+°
+
+°
+
+°
+°
+
+°
+°
+
+°
+
+°
+
+ψ
+°
+°
+
+°
+
+°
+°
+
+8000
+°
+
+°
+
+7000
+6000
+
+°
+
+°
+
+5000
+4000
+
+°
+
+°
+
+°
+
+( )
+
+Fig. 10. Top panel: Sky-projected orbital obliquity of known exoplanets as a function of their scaled orbital distance a/R∗ from the host star.
+The plot includes all planets with Mp < 13 MJup and a/R⋆ < 25. They are represented by circles, whose sizes is proportional to their mass. The
+planets surrounded by the green circles are those examined in this work, except for HAT-P-26 b. Bottom panel: True orbital obliquity of known
+exoplanets. They are represented by circles, whose size is proportional to their radius. The planet surrounded by the green circle is HAT-P-21 b,
+which was examined in this work. Both panels: The error bars have been suppressed for clarity. Colour indicates the effective temperature of their
+parent stars. The data were taken from TEPCat in February 2022. Figure inspired by similar plots from J. Winn; see also Zhou et al. (2019).
+
+Article number, page 15 of 31
+
+A&A proofs: manuscript no. main
+200
+
+|λ| (deg)
+
+150
+
+100
+
+50
+
+○
+
+○
+○
+0
+
+0.0
+
+○
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+eccentricity
+
+Fig. 11. Sky-projected orbital obliquity of known exoplanets as a function of their orbital eccentricity. Different colours indicate a different
+value of T eff : dark red are for cool hosts (T eff < 6250 K); orange are
+for hot hosts 6250 < T eff < 7000 K; yellow are for very hot hosts
+T eff < 7000 K. Many of the planet with eccentricity equal to zero does
+not have horizontal error bars. The planets surrounded by the green circles are those examined in this work, except for HAT-P-26 b. The other
+data were taken from TEPCat in February 2022
+the HARPS-N Consortium, a collaboration between the Geneva Observatory
+(PI Institute), the Harvard-Smithonian Center for Astrophysics, the University
+of St. Andrews, the University of Edinburgh, the Queen’s University of Belfast,
+and INAF. This research made use of Lightkurve, a Python package for
+Kepler and TESS data analysis (Lightkurve Collaboration, 2018). The other
+reduced light curves presented in this work will be made available at the CDS
+(http://cdsweb.u-strasbg.fr/). This work has made use of data from the European
+Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia),
+processed by the Gaia Data Processing and Analysis Consortium (DPAC,
+https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding
+for the DPAC has been provided by national institutions, in particular the
+institutions participating in the Gaia Multilateral Agreement. We thank Roberto
+Gualandi for his technical assistance at the Cassini telescope. We thank the
+support astronomers of CAHA for their technical assistance at the Zeiss
+telescope. L. M. acknowledges support from the “Fondi di Ricerca Scientifica
+d’Ateneo 2021” of the University of Rome “Tor Vergata”. We acknowledge the
+use of the following internet-based resources: the ESO Digitized Sky Survey;
+the TEPCat catalogue; the SIMBAD database operated at CDS, Strasbourg,
+France; and the arXiv scientific paper preprint service operated by Cornell
+University. ME acknowledges the support of the DFG priority program SPP 992
+“Exploring the Diversity of Extrasolar Planets” (HA 3279/12-1).
+
+References
+Adams, E. R., Dupree, A. K., Kulesa, C., & McCarthy, D. 2013, AJ, 146, 9
+Agol, E., Steffen, J., Sari, R., et al. 2005, MNRAS, 359, 567
+Albrecht, S. H., Winn, J. N., Johnson, J. A., et al. 2012, ApJ, 757, 18
+Albrecht, S. H., Marcussen, M. L., Winn, J. N., et al. 2021, ApJ, 916, L1
+Albrecht, S. H., Dawson, R. I., Winn, J. N. 2022, arXiv:2203.05460
+Bakos, G. Á., Hartman, J. D., Torres, G., et al. 2011, ApJ, 742, 116
+Baranne, A., Queloz, D., Mayor, M., et al. 1996, A&AS, 119, 373
+Barbato, D., Sozzetti, A., Biazzo, K., et al. 2019, A&A, 621, A110
+Belokurov, V., Penoyre, Z., Oh, S., et al. 2020, MNRAS, 496, 1922
+Biazzo, K., Gratton, R., Desidera, S., et al. 2015, A&A, 583, A135
+Bonomo, A. S., Desidera, S., Benatti, S., et al. 2017, A&A, 602, A107
+Buchhave, L. A., Bakos, G. Á., Hartman, J. D., et al. 2011, ApJ, 733, 116
+Castelli, F., & Kurucz, R. L. 2003, in Modelling of Stellar Atmospheres, N.
+Piskunov, W. W. Weiss, D. F. Gray (eds.), Published on behalf of the IAU
+by the Astronomical Society of the Pacific, p. A20
+Chatterjee, S., Ford, E. B., Matsumura, S., Rasio, F. A. 2008, ApJ, 686, 580
+Choi, J., Dotter, A., Conroy, C., et al. 2016, ApJ, 823, 102
+Ciceri, S., Mancini, L., Southworth, J., et al. 2013, A&A, 557, A30
+Cochran, W. D., Hatzes, A. P., Butler, R. P., Marcy, G. W. 1997, ApJ, 483, 457
+Cosentino, R., Lovis, C., Pepe, F., et al. 2012, in Proc. SPIE, 8446, 1
+Cosentino, R., Lovis, C., Pepe, F., et al. 2014, in Proc. SPIE, 9147, 8
+Covino, E., Esposito, M., Barbieri, M., et al. 2013, A&A, 554, A28
+Damasso, M., Biazzo, K., Bonomo, A. S., et al. 2015, A&A, 575, 111
+
+Article number, page 16 of 31
+
+Davies, M. B., Adams, F. C., Armitage, P., et al. 2014, in Protostars and Planets
+VI, Henrik Beuther, Ralf S. Klessen, Cornelis P. Dullemond, and Thomas
+Henning (eds.). University of Arizona Press, Tucson, p. 787
+Dawson, R. I., Murray-Clay, R. A., 2013, ApJ, 767, L24
+Dawson, R. I. 2014, ApJ, 790, 31
+Dotter, A. 2016, ApJS, 222, 8
+Dravins, D., Nordlund, A. 1990, A&A, 228, 184
+Eastman, J. D., Rodriguez, J. E., Agol, E., et al. 2019, arXiv:1907.09480
+Esposito, M., Covino, E., Mancini, L., et al. 2014, A&A, 564, L13
+Esposito, M., Covino, E., Desidera, S., et al. 2017, A&A, 601, A53
+Fulton, B. J., Howard, A. W., Winn, J. N., et al. 2013, ApJ, 772, 80
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016, A&A, 595,
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2021, A&A, 649, A1
+Gibson, N. P., Pollacco, D., Simpson, E. K., et al., 2009, ApJ, 700, 1078
+Hartman, J., Bakos, G. Á., Kipping, D. M., et al. 2011, ApJ, 728, 138
+Howard, A. W., Bakos, G. Á., Hartman, J., et al. 2012, ApJ, 749, 134
+Jackson, B., Barnes, R., Greenberg, R. 2009, ApJ, 698, 1357
+Kipping, D. M. 2008, MNRAS, 389, 1383
+Knutson, H. A., Fulton, B. J., Montet, B. T., et al. 2014, ApJ, 785, 126
+Kovács, G., Bakos, G. Á., Noyes, R. W. 2005, MNRAS, 356, 557
+Kovács, G., Bakos, G. Á., Hartman, J. D., et al. 2010, ApJ, 724, 866
+Kraft, R. P. 1967, ApJ, 150, 551
+Lai, D. 2012, MNRAS, 423, 486
+Lanza, A. F. 2020, MNRAS, 497, 3911
+Lanza, A. F. 2022, A&A, 658, A195
+Leconte, J., Chabrier, G., Baraffe, I., et al. 2010, A&A, 516, A64
+Lin, D. N. C., Bodenheimer, P., Richardson, D. C. 1996, Nature, 380, 606
+Louden, E. M., Winn, J. N., Petigura, E. A., et al. 2021, AJ, 161, 68
+Lovis, C., & Pepe, F. 2007, A&A, 468, 1115
+Lovis, C., Dumusque, X., Santos, N. C., et al. 2011, arXiv:1107.5325
+MacDonald, R. J. & Madhusudhan, N. 2019, MNRAS, 486, 192
+Mayor, M., Queloz, D. 1995, Nature, 378, 355
+Mallonn, M., von Essen, C., Herrero, E., et al. 2019, A&A, 622, A81
+Mancini, L., Southworth, J., Ciceri, S., et al. 2013, A&A, 551, A11
+Mancini, L., Esposito, M., Covino, E., et al. 2015, A&A, 579, A136
+Mancini, L., Southworth, J., Raia, G., et al. 2017, MNRAS, 465, 843
+Mancini, L., Esposito, M., Covino, E., et al. 2018, A&A, 613, A41
+Marzari, F., Nelson, A. F. 2009, ApJ, 705, 1575
+Mortier, A., Santos, N. C., Sousa, S. G., et al. 2013, A&A, 558, A106
+Matsumura, S., Peale, S. J., Rasio, F. A. 2010, ApJ, 725, 1995
+Nascimbeni, V., Piotto, G., Bedin, L. R., Damasso, M. 2011, A&A, 527, A85
+Ngo, H., Knutson, H. A., Hinkley, S., et al., 2015, ApJ, 800, 138
+Ngo, H., Knutson, H. A., Hinkley, S., et al., 2016, ApJ, 827, 8
+Ogilvie, G. I. 2014, ARA&A, 52, 171
+Pepe, F., Mayor, M., Galland, F., et al. 2002, A&A, 388, 632
+Piskorz, D., Knutson, H. A., Ngo, H., et al. 2015, ApJ, 814, 148
+Rasio, F. A., Ford, E. B. 1996, Science, 274, 954
+Raymond, S. N., Morbidelli, A. 2022, in Biazzo K., Bozza V., Mancini L.,
+Sozzetti A. (eds.), Demographics of Exoplanetary Systems. Astrophysics and
+Space Science Library 466, Springer International Publishing, Switzerland,
+p. 3
+Rice, M., Wang, S., Howard, A. W., et al. 2021, AJ, 162, 182
+Rice, M., Wang, S., Laughlin, G. 2022, ApJ, 926, L17
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, J. Astron. Telesc. Instrum.
+Syst., 1, 014003.
+Shporer, A., Brown, Tim. 2011, ApJ, 733, 30
+Smareglia, R., Bignamini, A., Knapic, C., Molinaro, M., & GAPS Collaboration
+2014, in Astronomical Data Analysis Software and Systems XXIII, eds. N.
+Manset, & P. Forshay, ASP Conf. Ser., 485, 435
+Sneden, C. A. 1973, ApJ, 184, 839
+Southworth, J., Hinse, T. C., Dominik, M., et al. 2009, ApJ, 707, 167
+Southworth J. 2011, MNRAS, 417, 2166
+Southworth, J., Bruni, I., Mancini, L., Gregorio, J. 2012, MNRAS, 420, 2580
+Southworth, J. 2013, A&A, 557, A119
+Southworth, J., Hinse, T. C., Burgdorf, M., et al. 2014, MNRAS, 444, 776
+Stassun, K. G., Collins, K. A., Gaudi, B. S. 2017, AJ, 153, 136
+Stassun, K. G. & Torres, G. 2018, ApJ, 862, 61
+Stevenson, K. B., Bean, J. L., Seifahrt, A., et al. 2016, ApJ, 817, 141
+Torres, G., Fischer, D. A., Sozzetti, A., et al. 2012, ApJ, 757,
+Tregloan-Reed, J., Southworth, J., Burgdorf, M., et al. 2015, MNRAS, 450, 1760
+Valsecchi, F., Rasio, F. A. 2014, ApJ, 786, 102
+von Essen, C., Wedemeyer, S., Sosa, M. S., et al. 2019, A&A, 628, A116
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017, Science, 356, 628
+Wang, S., Wang, X.-Y., Wang, Y.-H., et al. 2018, AJ, 156, 181
+Wang, S., Winn, J. N., Addison, B. C., et al. 2021, AJ, 162, 50,
+Ward, W. R. 1997, ApJ, 482, L211
+Winn, J. N., Holman, M. J., Henry, G. W., et al. 2007, AJ, 133, 1828
+Winn, J. N., Fabrycky, D., Albrecht, S., Johnson, J. A. 2010, ApJ, 718, L145
+Wöllert, M., Brandner, W., Bergfors, C., & Henning, T. 2015, A&A, 575, A23
+Wöllert, M. & Brandner, W. 2015, A&A, 579, A129
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Wu, Y., Murray, N. 2003, ApJ, 589, 605
+Zhou, G., Bakos, G. Á., Bayliss, D., et al. 2019, AJ, 157, 31
+
+1
+
+Department of Physics, University of Rome “Tor Vergata”, Via della
+Ricerca Scientifica 1, 00133 – Rome, Italy
+e-mail: lmancini@roma2.infn.it
+2
+Max Planck Institute for Astronomy, Königstuhl 17, 69117 – Heidelberg, Germany
+3
+INAF – Osservatorio Astrofisico di Torino, via Osservatorio 20,
+10025 – Pino Torinese, Italy
+4
+Thüringer Landessternwarte, Tautenburg Sternwarte 5, 07778 –
+Tautenburg, Germany
+5
+INAF – Osservatorio Astronomico di Capodimonte, Salita
+Moiariello 16, 80131 – Naples, Italy
+6
+Astrophysics Group, Keele University, Keele ST5 5BG, UK
+7
+INAF – Osservatorio Astronomico di Brera, Via E. Bianchi 46,
+23807 – Merate (LC), Italy
+8
+Fundación Galileo Galilei - INAF, Rambla José Ana Fernandez
+Pérez 7, 38712 Breña Baja, TF, Spain
+9
+INAF – Osservatorio Astronomico di Roma, Via Frascati 33, 00078
+– Monte Porzio Catone (Roma), Italy
+10
+Observatoire de Genève, Université de Genève, 51 Chemin Pegasi,
+1290 – Sauverny, Switzerland
+11
+INAF – Osservatorio Astronomico di Padova, Vicolo
+dell’Osservatorio 5, 35122 – Padova, Italy
+12
+Dipartimento di Fisica e Astronomia “Galileo Galilei” – Università
+di Padova, Vicolo dell’Osservatorio 2, 35122 – Padova, Italy
+13
+INAF – OAS, Osservatorio di Astrofisica e Scienza dello Spazio di
+Bologna, Via P. Gobetti 93/3, 40129 – Bologna, Italy
+14
+INAF – Osservatorio Astrofisico di Catania, via S. Sofia 78, 95123
+– Catania, Italy
+15
+Department of Physics and Astronomy, University of Florence,
+Largo Enrico Fermi 5, 50125 Firenze
+16
+Instituto de Investigación en Astronomia y Ciencias Planetarias,
+Universidad de Atacama, Copiapó, Atacama, Chile
+17
+INAF – Osservatorio Astronomico di Trieste, via Tiepolo 11, 34143
+– Trieste, Italy
+18
+INAF – Osservatorio Astronomico di Palermo, Piazza del Parlamento, 1, 90134 – Palermo, Italy
+19
+INAF – Osservatorio Astronomico di Cagliari, via della Scienza 5,
+09047 – Selargius (CA), Italy
+
+Article number, page 17 of 31
+
+A&A proofs: manuscript no. main
+
+1.00
+
+Gunn i
+
+Cassini 1.52m
+2012/07/15
+
+1.00
+
+Gunn r
+
+Cassini 1.52m
+2012/03/04
+
+0.98
+Cousins I
+
+CA 1.23m
+2014/07/19
+
+Cousins R
+
+CA 1.23m
+2012/03/07
+
+TESS
+
+0
+
+Normalised Flux
+
+Normalised Flux
+
+
+
+TESS
+
+0.95
+
+0.92
+0.90
+
+0.90
+
+0.88
+-0.03
+
+-0.02
+
+-0.01
+
+0.00
+
+0.01
+
+0.02
+
+0.03
+
+Orbital phase
+Fig. B.1. Phased light curves of HAT-P-17 b transits presented in this
+work. Two incomplete transits were observed with ground-based telescopes. Two complete transits were observed with TESS; they are plotted phased. These light curves are compared with the best jktebop fits.
+The dates, telescopes, and filters related to the observation of each transit event are indicated. Residuals from the fits are plotted at the bottom
+of the figure.
+
+Appendix A: HARPS-N RV measurements
+The RV measurements, which were obtained with HARPS-N
+(this work), are reported in this appendix.
+
+Appendix B: Photometric light curves
+The light curves, which were analysed in this work, are plotted
+in this appendix. A table with the details of the ground-based
+photometric follow-up observations is also reported.
+
+Appendix C: Times of mid-transit
+The tables in this appendix report the value of the mid-transit
+times analysed for reviewing the orbital ephemeris of the HAT-P17, HAT-P-21, HAT-P-26, and HAT-P-29 planetary systems. The
+figures in this appendix contain the corresponding plots of the
+residuals of the timings of mid-transit versus a linear ephemeris.
+Article number, page 18 of 31
+
+-0.06
+
+-0.04
+
+-0.02
+
+0.00
+
+0.02
+
+0.04
+
+0.06
+
+Orbital phase
+Fig. B.2. Phased light curves of HAT-P-21 b transits presented in this
+work. Two transits were observed with ground-based telescopes, and
+five were obtained by TESS. The light curves are compared with the
+best jktebop fits. The dates, telescopes, and filters related to the observation of each transit event are indicated. Residuals from the fits are
+plotted at the bottom of the figure.
+
+Appendix D: Revised physical parameters of the
+planetary systems
+The tables in this appendix report the final values that we obtained for the main physical parameters of the planetary systems
+under study. The values obtained in this work (Sect. 9) are compared with those taken from the literature. Where two error bars
+are given, the first refers to the statistical uncertainties and the
+second to the systematic errors.
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table A.1. HARPS-N RV data for HAT-P-15.
+
+BJD (TDB)
+2 457 343.405902
+2 457 343.416435
+2 457 343.427373
+2 457 343.438021
+2 457 343.448820
+2 457 343.459318
+2 457 343.470117
+2 457 343.481032
+2 457 343.491564
+2 457 343.502213
+2 457 343.512827
+2 457 343.524991
+2 457 343.535397
+2 457 343.546381
+2 457 343.556798
+2 457 343.567423
+2 457 343.578222
+2 457 343.589160
+2 457 343.599773
+2 457 343.610468
+2 457 343.620955
+2 457 343.631846
+2 457 343.642668
+2 457 343.653513
+2 457 343.664069
+2 457 343.674741
+2 457 343.685401
+2 457 343.696188
+2 457 343.706906
+2 457 343.717450
+2 457 343.728029
+2 457 343.739465
+2 457 343.749986
+
+Texp
+[sec]
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+
+RV
+error FWHM Bis. Span Airmass Flag
+[km s−1 ] [km s−1 ] [km s−1 ] [km s−1 ]
+31.7623 0.0040
+7.20
+−0.018
+1.62 o
+31.7730 0.0041
+7.19
+−0.025
+1.52 o
+31.7659 0.0040
+7.20
+−0.012
+1.44 o
+31.7601 0.0034
+7.18
+−0.031
+1.37 o
+31.7675 0.0034
+7.19
+−0.015
+1.30
+i
+31.7639 0.0034
+7.19
+−0.036
+1.25
+i
+31.7646 0.0042
+7.19
+−0.030
+1.21
+i
+31.7661 0.0042
+7.18
+−0.032
+1.17
+i
+31.7729 0.0032
+7.21
+−0.017
+1.13
+i
+31.7681 0.0033
+7.20
+−0.027
+1.11
+i
+31.7708 0.0034
+7.21
+−0.021
+1.08
+i
+31.7655 0.0038
+7.19
+−0.021
+1.06
+i
+31.7650 0.0037
+7.19
+−0.018
+1.05
+i
+31.7629 0.0034
+7.21
+−0.010
+1.03
+i
+31.7546 0.0033
+7.19
+−0.023
+1.02
+i
+31.7481 0.0035
+7.21
+−0.017
+1.02
+i
+31.7522 0.0037
+7.20
+−0.010
+1.02
+i
+31.7487 0.0036
+7.19
+−0.014
+1.02
+i
+31.7468 0.0032
+7.20
+−0.033
+1.02
+i
+31.7397 0.0030
+7.18
+−0.025
+1.03
+i
+31.7385 0.0030
+7.21
+−0.027
+1.04
+i
+31.7378 0.0032
+7.21
+−0.008
+1.06
+i
+31.7397 0.0031
+7.19
+−0.028
+1.08
+i
+31.7355 0.0030
+7.20
+−0.028
+1.10
+i
+31.7428 0.0027
+7.19
+−0.020
+1.13
+i
+31.7517 0.0027
+7.18
+−0.024
+1.16
+i
+31.7448 0.0027
+7.18
+−0.025
+1.19 o
+31.7463 0.0028
+7.20
+−0.016
+1.24 o
+31.7447 0.0027
+7.20
+−0.025
+1.29 o
+31.7408 0.0030
+7.19
+−0.008
+1.35 o
+31.7403 0.0035
+7.19
+−0.023
+1.42 o
+31.7464 0.0034
+7.19
+−0.026
+1.50 o
+31.7417 0.0036
+7.20
+−0.024
+1.59 o
+
+Notes. The columns report: BJD (TDB), the mid-exposure Barycentric Julian Dates in Barycentric Dynamical Time; Texp , the exposure time; RV
+and error are the radial velocity measurement and its estimated uncertainty; FWHM, the Full Width at Half Maximum of the Cross-Correlation
+Function; Bis. Span, the radial velocity bisector span of the CCF; Airmass, the airmass of the star at the beginning of the exposure; Flag, indicating
+wether the spectrum was taken in-transit (i) or off-transit (o).
+
+Article number, page 19 of 31
+
+A&A proofs: manuscript no. main
+Table A.2. HARPS-N RV data for HAT-P-17. Same columns as in Table A.1.
+
+BJD (TDB)
+2 456 579.321287
+2 456 579.333644
+2 456 579.344361
+2 456 579.355070
+2 456 579.365796
+2 456 579.375810
+2 456 579.387239
+2 456 579.397948
+2 456 579.408740
+2 456 579.419453
+2 456 579.430166
+2 456 579.440874
+2 456 579.451587
+2 456 579.462300
+2 456 579.473017
+2 456 579.483726
+2 456 579.494438
+2 456 579.505160
+2 456 579.515868
+2 456 579.526586
+2 456 579.537298
+2 456 579.548011
+2 456 579.560168
+
+Article number, page 20 of 31
+
+Texp
+[sec]
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+
+RV
+error FWHM Bis. Span Airmass Flag
+[km s−1 ] [km s−1 ] [km s−1 ] [km s−1 ]
+20.3041 0.0013
+6.74
+−0.043
+1.07
+i
+20.3097 0.0015
+6.74
+−0.041
+1.04
+i
+20.3111 0.0015
+6.74
+−0.034
+1.03
+i
+20.3122 0.0012
+6.74
+−0.040
+1.02
+i
+20.3140 0.0013
+6.73
+−0.037
+1.01
+i
+20.3115 0.0014
+6.73
+−0.036
+1.00
+i
+20.3065 0.0015
+6.74
+−0.041
+1.00
+i
+20.3047 0.0014
+6.73
+−0.040
+1.00
+i
+20.3018 0.0012
+6.75
+−0.035
+1.01
+i
+20.3010 0.0013
+6.73
+−0.044
+1.02
+i
+20.2960 0.0013
+6.74
+−0.045
+1.03
+i
+20.2920 0.0012
+6.74
+−0.036
+1.04
+i
+20.2912 0.0013
+6.74
+−0.036
+1.06
+i
+20.2893 0.0013
+6.74
+−0.048
+1.09
+i
+20.2968 0.0013
+6.73
+−0.039
+1.12
+i
+20.2965 0.0013
+6.74
+−0.038
+1.15
+i
+20.2970 0.0013
+6.74
+−0.039
+1.20 o
+20.2976 0.0013
+6.74
+−0.038
+1.25 o
+20.2955 0.0013
+6.74
+−0.039
+1.30 o
+20.2946 0.0013
+6.74
+−0.039
+1.37 o
+20.2941 0.0013
+6.74
+−0.042
+1.45 o
+20.2938 0.0013
+6.74
+−0.041
+1.54 o
+20.2962 0.0016
+6.74
+−0.045
+1.67 o
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table A.3. HARPS-N RV data for HAT-P-21. Same columns as in Table A.1.
+
+BJD (TDB)
+2 456 724.442357
+2 456 724.449582
+2 456 724.456804
+2 456 724.464026
+2 456 724.471252
+2 456 724.478478
+2 456 724.485705
+2 456 724.492931
+2 456 724.500144
+2 456 724.507366
+2 456 724.514595
+2 456 724.521825
+2 456 724.529047
+2 456 724.536282
+2 456 724.543512
+2 456 724.550742
+2 456 724.557982
+2 456 724.565212
+2 456 724.572433
+2 456 724.579654
+2 456 724.586872
+2 456 724.594098
+2 456 724.601319
+2 456 724.608540
+2 456 724.615766
+2 456 724.622988
+2 456 724.630200
+2 456 724.637426
+2 456 724.644648
+2 456 724.651878
+2 456 724.659090
+2 456 724.666316
+2 456 724.673543
+2 456 724.680770
+2 456 724.687986
+2 456 724.695247
+
+Texp
+[sec]
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+430
+
+RV
+error FWHM Bis. Span Airmass Flag
+[km s−1 ] [km s−1 ] [km s−1 ] [km s−1 ]
+−52.8637 0.0064
+8.21
+0.021
+1.28 o
+−52.8660 0.0063
+8.26
+0.002
+1.24 o
+−52.8727 0.0060
+8.20
+0.043
+1.21 o
+−52.8741 0.0057
+8.21
+0.025
+1.19 o
+−52.8720 0.0060
+8.22
+0.017
+1.16 o
+−52.8810 0.0069
+8.21
+0.034
+1.14 o
+−52.8845 0.0075
+8.23
+0.042
+1.12 o
+−52.9000 0.0062
+8.21
+0.030
+1.10
+i
+−52.8909 0.0063
+8.20
+0.005
+1.09
+i
+−52.8949 0.0060
+8.22
+0.030
+1.07
+i
+−52.8935 0.0059
+8.21
+0.014
+1.06
+i
+−52.8871 0.0062
+8.20
+0.021
+1.05
+i
+−52.8948 0.0050
+8.18
+0.020
+1.04
+i
+−52.8960 0.0055
+8.20
+0.012
+1.04
+i
+−52.9001 0.0069
+8.20
+0.017
+1.03
+i
+−52.9140 0.0070
+8.23
+0.010
+1.03
+i
+−52.9195 0.0067
+8.23
+0.037
+1.02
+i
+−52.9277 0.0053
+8.23
+0.021
+1.02
+i
+−52.9349 0.0046
+8.24
+0.016
+1.02
+i
+−52.9463 0.0058
+8.22
+0.031
+1.02
+i
+−52.9542 0.0095
+8.26
+0.047
+1.03
+i
+−52.9690 0.0064
+8.24
+0.016
+1.03
+i
+−52.9625 0.0066
+8.23
+0.034
+1.04
+i
+−52.9645 0.0061
+8.21
+0.030
+1.05
+i
+−52.9720 0.0079
+8.22
+0.037
+1.05
+i
+−52.9893 0.0089
+8.17
+0.032
+1.07
+i
+−52.9778 0.0433
+8.29
+0.169
+1.08
+i
+−52.9401 0.0679
+8.32
+0.186
+1.09
+i
+−52.9836 0.0136
+8.23
+0.000
+1.11
+i
+−52.9986 0.0158
+8.21
+0.033
+1.13
+i
+−52.9779 0.0094
+8.18
+0.024
+1.15
+i
+−52.9999 0.0086
+8.19
+0.019
+1.17
+i
+−52.9878 0.0068
+8.23
+0.080
+1.20 o
+−53.0202 0.0093
+8.20
+0.058
+1.22 o
+−53.0051 0.0097
+8.20
+0.050
+1.25 o
+−52.9971 0.0411
+8.20
+0.000
+1.28 o
+
+Article number, page 21 of 31
+
+A&A proofs: manuscript no. main
+Table A.4. HARPS-N RV data for HAT-P-26. Same columns as in Table A.1.
+
+BJD (TDB)
+2 457 108.501404
+2 457 108.508661
+2 457 108.515896
+2 457 108.523127
+2 457 108.530357
+2 457 108.537592
+2 457 108.544827
+2 457 108.552079
+2 457 108.559314
+2 457 108.566541
+2 457 108.573780
+2 457 108.581010
+2 457 108.588255
+2 457 108.595494
+2 457 108.602729
+2 457 108.609973
+2 457 108.617212
+2 457 108.624457
+2 457 108.631683
+2 457 108.638927
+2 457 108.646180
+2 457 108.653455
+2 457 108.660704
+2 457 108.667931
+2 457 108.675161
+2 457 108.682391
+2 457 108.689625
+
+Texp
+[sec]
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+600
+
+RV
+error FWHM Bis. Span Airmass Flag
+[km s−1 ] [km s−1 ] [km s−1 ] [km s−1 ]
+13.8467 0.0049
+6.01
+0.007
+1.60
+i
+13.8524 0.0059
+6.02
+0.015
+1.53
+i
+13.8539 0.0075
+5.99
+0.020
+1.47
+i
+13.8450 0.0057
+6.01
+−0.003
+1.41
+i
+13.8499 0.0052
+6.01
+0.000
+1.37
+i
+13.8450 0.0045
+6.03
+−0.004
+1.32
+i
+13.8477 0.0045
+6.00
+−0.015
+1.29
+i
+13.8400 0.0063
+6.00
+0.016
+1.25
+i
+13.8453 0.0072
+5.98
+0.011
+1.23
+i
+13.8462 0.0070
+6.02
+0.016
+1.20
+i
+13.8351 0.0070
+5.98
+0.001
+1.18
+i
+13.8419 0.0069
+6.00
+0.019
+1.16
+i
+13.8465 0.0056
+6.00
+−0.018
+1.14
+i
+13.8408 0.0049
+6.02
+0.001
+1.13
+i
+13.8487 0.0048
+6.00
+−0.003
+1.12
+i
+13.8466 0.0050
+6.00
+0.008
+1.11
+i
+13.8386 0.0048
+6.00
+−0.010
+1.11 o
+13.8432 0.0050
+5.99
+−0.001
+1.10 o
+13.8432 0.0048
+6.01
+0.023
+1.10 o
+13.8476 0.0062
+6.01
+−0.010
+1.10 o
+13.8526 0.0060
+6.02
+0.017
+1.10 o
+13.8406 0.0090
+5.98
+−0.010
+1.11 o
+13.8463 0.0139
+5.97
+0.024
+1.12 o
+13.8507 0.0129
+6.00
+0.009
+1.13 o
+13.8481 0.0281
+6.01
+−0.028
+1.14 o
+13.8284 0.0170
+5.98
+−0.004
+1.16 o
+13.8211 0.0202
+6.04
+−0.073
+1.17 o
+
+Table A.5. HARPS-N RV data for HAT-P-29. Same columns as in Table A.1.
+
+BJD (TDB)
+2 456 582.520463
+2 456 582.532879
+2 456 582.543602
+2 456 582.554320
+2 456 582.565039
+2 456 582.575761
+2 456 582.586475
+2 456 582.597193
+2 456 582.607902
+2 456 582.618616
+2 456 582.629330
+2 456 582.640048
+2 456 582.650837
+2 456 582.661551
+2 456 582.672260
+2 456 582.682983
+2 456 582.693692
+2 456 582.704406
+2 456 582.715119
+2 456 582.725833
+2 456 582.736547
+2 456 582.747265
+2 456 582.759854
+
+Article number, page 22 of 31
+
+Texp
+[sec]
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+900
+
+RV
+error FWHM Bis. Span Airmass Flag
+[km s−1 ] [km s−1 ] [km s−1 ] [km s−1 ]
+−21.6462 0.0054
+9.14
+0.032
+1.12 o
+−21.6450 0.0053
+9.17
+0.033
+1.10 o
+−21.6329 0.0056
+9.17
+0.034
+1.10 o
+−21.6450 0.0056
+9.15
+0.030
+1.09
+i
+−21.6208 0.0055
+9.10
+0.040
+1.09
+i
+−21.6168 0.0051
+9.15
+0.025
+1.09
+i
+−21.6169 0.0045
+9.11
+0.027
+1.09
+i
+−21.6130 0.0047
+9.14
+0.015
+1.09
+i
+−21.6223 0.0048
+9.16
+0.037
+1.10
+i
+−21.6420 0.0048
+9.18
+0.025
+1.12
+i
+−21.6328 0.0050
+9.17
+0.022
+1.13
+i
+−21.6488 0.0052
+9.17
+0.047
+1.15
+i
+−21.6642 0.0071
+9.17
+0.032
+1.17
+i
+−21.6795 0.0078
+9.16
+0.017
+1.20
+i
+−21.6765 0.0123
+9.12
+0.033
+1.23
+i
+−21.6745 0.0082
+9.11
+0.005
+1.26
+i
+−21.6841 0.0060
+9.11
+0.024
+1.30
+i
+−21.6777 0.0054
+9.13
+0.026
+1.35
+i
+−21.6559 0.0052
+9.13
+0.023
+1.40
+i
+−21.6533 0.0057
+9.14
+0.046
+1.46 o
+−21.6594 0.0062
+9.17
+0.042
+1.53 o
+−21.6641 0.0067
+9.15
+0.002
+1.61 o
+−21.6700 0.0072
+9.17
+0.053
+1.72 o
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table B.1. Details of the photometric follow-up observations presented in this work.
+Telescope
+HAT-P-17:
+Cassini 1.52 m
+CA 1.23 m
+HAT-P-21:
+Cassini 1.52 m
+CA 1.23 m
+HAT-P-26:
+CA 1.23 m
+CA 1.23 m
+CA 1.23 m
+CA 1.23 m
+CA 1.23 m
+HAT-P-29:
+CA 1.23 m
+TNG 3.58 m
+CA 1.23 m
+IAC 80 cm
+Copernico 1.80 m
+Copernico 1.80 m
+CA 1.23 m
+CA 1.23 m
+
+Date of
+first obs
+
+Start time
+(UT)
+
+End time
+(UT)
+
+Nobs
+
+T exp
+(s)
+
+Filter
+
+Scatter
+(mmag)
+
+2012.07.15
+2014.07.20
+
+21:11
+00:55
+
+01:08
+04:05
+
+146
+117
+
+60 − 120
+60 − 100
+
+Gunn i
+Cousins I
+
+0.93
+0.79
+
+2012.03.03
+2012.03.07
+
+21:54
+00:55
+
+00:47
+05:10
+
+211
+145
+
+60
+110 − 120
+
+Gunn r
+Cousins I
+
+4.23
+0.99
+
+2012.03.04
+2014.04.17
+2016.03.14
+2017.04.22
+2018.02.26
+
+01:21
+21:54
+22:14
+20:52
+00:23
+
+05:50
+04:40
+03:07
+04:08
+06:06
+
+67
+209
+190
+171
+282
+
+120
+90 − 120
+110
+120
+45 − 100
+
+Cousins I
+Cousins I
+Cousins I
+Cousins I
+Cousins I
+
+0.69
+0.75
+1.01
+1.70
+0.95
+
+2011.10.03
+2012.10.10
+2012.11.01
+2013.10.16
+2014.10.29
+2016.01.07
+2014.10.23
+2020.10.23
+
+22:13
+01:05
+20:37
+23:21
+17:54
+17:20
+21:52
+21:04
+
+05:07
+05:25
+04:12
+04:53
+00:02
+23:26
+05:19
+05:40
+
+121
+783
+180
+234
+2303
+2062
+254
+564
+
+120
+15
+105 − 180
+60
+7
+7
+95 − 120
+30 − 70
+
+Cousins R
+Johnson R
+Cousins R
+Cousins R
+Sloan r
+Sloan r
+Cousins I
+Cousins I
+
+0.58
+0.33
+1.18
+1.01
+0.67
+0.54
+0.58
+0.95
+
+Notes. Nobs is the number of observations, T exp is the exposure time. Scatter is the rms scatter of the data versus a fitted model.
+
+Article number, page 23 of 31
+
+A&A proofs: manuscript no. main
+Cousins I
+
+CA 1.23m
+1.00
+
+Cousins R
+
+CA 1.23m
+2011/10/03
+
+Johnson R
+
+TNG
+2012/10/10
+
+Cousins R
+
+CA 1.23m
+2012/11/01
+
+Cousins R
+
+IAC 80cm
+2013/10/16
+
+1.00
+2012/03/03
+
+2014/04/17
+
+0.98
+
+0.95
+
+Sloan r
+
+Copernico 1.82m
+2014/10/29
+
+Sloan r
+
+Copernico 1.82m
+2016/01/07
+
+Cousins I
+
+CA 1.23m
+2014/10/23
+
+Cousins I
+
+CA 1.23m
+2020/10/23
+
+Normalised Flux
+
+2017/04/22
+
+
+
+2/02/25
+
+Normalised Flux
+
+2016/05/14
+
+TESS
+
+0.90
+
+0.85
+
+0.92
+-0.05
+
+0.00
+
+0.05
+
+Orbital phase
+
+0.90
+
+-0.04
+
+-0.02
+
+0.00
+
+0.02
+
+0.04
+
+Orbital phase
+Fig. B.3. Phased light curves of HAT-P-26 b transits presented in this
+work. Five transits were observed with the CA 1.23 m telescope. These
+phased light curves are compared with the best jktebop fits. The dates,
+telescopes, and filters related to the observation of each transit event are
+indicated. Residuals from the fits are plotted at the bottom of the figure.
+Table C.1. Times of mid-transit for HAT-P-17 b and their residuals for
+a constant period (Porb = 10.33853781 ± 0.00000060).
+Time of minimum
+BJD(TDB)−2 400 000
+
+Cycle
+no.
+
+54 801.16943 ± 0.00020
+56 124.50251 ± 0.00055
+56 858.53815 ± 0.00055
+58 719.47555 ± 0.00031
+58 729.81360 ± 0.00027
+
+Article number, page 24 of 31
+
+O−C
+(day)
+
+Reference
+
+0 −0.000002 Howard et al. (2012)
+128 0.000239 Cassini (this work)
+199 −0.000306
+CA (this work)
+379 0.000289 TESS (this work)
+380 −0.000199 TESS (this work)
+
+Fig. B.4. Phased light curves of HAT-P-29 b transits presented in this
+work. Two transits were observed with ground-based telescopes. Other
+four with TESS; they are plotted phased. The light curves obtained with
+the Copernico and the TNG telescopes have been also binned. All the
+light curves are compared with the best jktebop fits. The dates, telescopes, and filters related to the observation of each transit event are
+indicated. Residuals from the fits are plotted at the bottom of the figure.
+Table C.2. Times of mid-transit for HAT-P-21 b and their residuals for
+a constant period (Porb = 4.12449009 ± 0.00000090).
+
+Time of minimum
+BJD(TDB)−2 400 000
+
+Cycle
+no.
+
+54 996.41312 ± 0.00069
+55 994.53827 ± 0.00063
+58 902.30440 ± 0.00108
+58 906.43060 ± 0.00120
+58 910.55289 ± 0.00093
+58 918.80358 ± 0.00105
+58 922.92610 ± 0.00115
+
+0
+242
+947
+948
+949
+951
+952
+
+O−C
+(day)
+
+Reference
+
+0.000685 Bakos et al. (2011)
+−0.000767
+CA (this work)
+−0.000152 TESS (this work)
+0.001558 TESS (this work)
+−0.000642 TESS (this work)
+0.001067 TESS (this work)
+−0.000903 TESS (this work)
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+
+Residuals (min)
+
+H-P-17
+2
+1
+
+ !"#$ et al. 2012
+
+0
+
+Cassini (this work)
+
+-1
+
+CA (this work)
+
+-2
+
+0
+
+50
+
+100
+
+150
+
+200
+
+250
+
+300
+
+TESS (this work)
+
+350
+
+C n
+
+Residuals (min)
+
+134-5-21
+6
+4
+2
+0
+-2
+-4
+-6
+
+Bakos et al. 2010
+CA (this work)
+TESS (this work)
+0
+
+200
+
+400
+
+600
+
+800
+
+%&'() *+,-./
+
+Residuals (min)
+
+ABD-E-FG
+
+Buchhave et al. 2011
+
+10
+5
+0
+-5
+-10
+-15
+
+Wang et al. 2018
+CA (this work)
+TESS (this work)
+TNG (this work)
+-100
+
+0
+
+100
+
+200
+
+300
+
+6789: ;<=>?@
+
+400
+
+500
+
+600
+
+IAC 80cm (this work)
+Copernico (this work)
+
+Fig. C.1. Plot of the residuals of the timings of mid-transit of HAT-P-17 b, HAT-P-21 b, and HAT-P-29 b versus a linear ephemeris.
+
+Article number, page 25 of 31
+
+A&A proofs: manuscript no. main
+Table C.3. Times of mid-transit for HAT-P-26 b and their residuals for a
+constant period (Porb = 4.23450213 ± 0.00000076). With the exception
+of the last four values, the others were taken from the compilation made
+by von Essen et al. (2019).
+Time of minimum
+BJD(TDB)−2 400 000
+
+Cycle
+no.
+
+O−C
+(day)
+
+Reference
+
+54 860.02786 ± 0.00147 −105.0 −0.00179 Hartman et al. (2011)
+55 342.76262 ± 0.00041
+9.0 −0.00016 Hartman et al. (2011)
+55 304.65218 ± 0.00025
+0.0 −0.00009 Stevenson et al. (2016)
+56 405.62370 ± 0.00090 260.0 0.00113 Stevenson et al. (2016)
+56 545.36220 ± 0.00030 293.0 0.00110 Stevenson et al. (2016)
+57 129.72248 ± 0.00017 431.0 0.00022 Stevenson et al. (2016)
+57 413.43284 ± 0.00017 498.0 −0.00100 Wakeford et al. (2017)
+57 460.01327 ± 0.00016 509.0 −0.00008 Wakeford et al. (2017)
+57 510.82710 ± 0.00016 521.0 −0.00026 Wakeford et al. (2017)
+57 616.69010 ± 0.00011 546.0 0.00021 Wakeford et al. (2017)
+57 112.78503 ± 0.00058 427.0 0.00077 von Essen et al. (2019)
+57 125.48930 ± 0.00063 430.0 0.00154 von Essen et al. (2019)
+57 129.72283 ± 0.00063 431.0 0.00057 von Essen et al. (2019)
+57 163.59738 ± 0.00040 439.0 −0.00089 von Essen et al. (2019)
+57 180.53670 ± 0.00057 443.0 0.00042 von Essen et al. (2019)
+57 197.47376 ± 0.00046 447.0 −0.00052 von Essen et al. (2019)
+57 523.53041 ± 0.00072 524.0 −0.00046 von Essen et al. (2019)
+57 887.69984 ± 0.00089 610.0 0.00187 von Essen et al. (2019)
+57 904.63796 ± 0.00066 614.0 0.00199 von Essen et al. (2019)
+57 921.57698 ± 0.00078 618.0 0.00301 von Essen et al. (2019)
+58 226.45772 ± 0.00093 690.0 −0.00034 von Essen et al. (2019)
+55 990.64139 ± 0.00078 162.0 −0.00007
+CA (this work)
+56 765.55640 ± 0.00086 345.0 0.00124
+CA (this work)
+57 523.53031 ± 0.00055 524.0 −0.00056
+CA (this work)
+58 175.64477 ± 0.00081 678.0 0.00073
+CA (this work)
+
+Table C.4. Times of mid-transit for HAT-P-29 b and their residuals for
+a constant period (Porb = 5.7233746 ± 0.0000034).
+Time of minimum
+BJD(TDB)−2 400 000
+
+Cycle
+no.
+
+O−C
+(day)
+
+Reference
+
+55 197.57540 ± 0.00181
+55 563.87156 ± 0.00065
+55 586.76257 ± 0.00061
+55 838.59570 ± 0.00050
+56 210.61502 ± 0.00056
+56 233.51031 ± 0.00064
+56 582.63483 ± 0.00120
+56 611.25060 ± 0.00139
+56 634.13560 ± 0.00293
+56 657.03630 ± 0.00109
+56 697.10060 ± 0.00166
+56 954.65758 ± 0.00131
+56 960.37608 ± 0.00036
+56 983.26700 ± 0.00427
+57 029.05882 ± 0.00068
+57 395.35157 ± 0.00033
+58 797.57696 ± 0.00122
+59 146.70788 ± 0.00217
+
+−112
+−48
+−44
+0
+65
+69
+130
+135
+139
+143
+150
+195
+196
+200
+208
+272
+517
+578
+
+−0.001260
+−0.001075
+−0.003564
+0.001084
+0.001054
+0.002846
+0.001514
+0.000411
+−0.008087
+−0.000885
+−0.000208
+0.004915
+0.000040
+−0.002538
+0.002285
+−0.000940
+−0.002329
+0.002740
+
+Buchhave et al. (2011)
+Wang et al. (2018)
+Wang et al. (2018)
+CA (this work)
+TNG (this work)
+CA (this work)
+IAC 80 cm (this work)
+Wang et al. (2018)
+Wang et al. (2018)
+Wang et al. (2018)
+Wang et al. (2018)
+CA (this work)
+Copernico (this work)
+Wang et al. (2018)
+Wang et al. (2018)
+Copernico (this work)
+TESS (this work)
+CA (this work)
+
+Article number, page 26 of 31
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table D.1. Physical parameters of the planetary system HAT-P-15 derived in this work.
+Parameter
+
+Nomen.
+
+Unit
+
+This Work
+
+Source
+
+Kovács et al. (2010)
+
+Effective temperature . . . . . . . . .
+
+T eff
+
+K
+
+5620 ± 20
+5620 ± 20
+
+EXOFASTv2
+HARPS-N
+
+5568 ± 90
+
+Metallicity . . . . . . . . . . . . . . . . . . .
+
+[Fe/H]
+
++0.093
++0.237−0.098
++0.24 ± 0.10
+
+EXOFASTv2
+HARPS-N
+
+0.22 ± 0.08
+
+Projected rotational velocity(a) .
+
+v sin i⋆
+
+km s−1
+
+1.53 ± 0.25
+2.3 ± 0.5
+
+RM fit
+HARPS-N
+
+2.0 ± 0.5
+
+Convective blue-shift velocity(a)
+Luminosity . . . . . . . . . . . . . . . . . .
+Mass . . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . . . .
+Logarithmic surface gravity . . . .
+Equal Evolutionary Phase . . . . .
+V-band extinction . . . . . . . . . . . . .
+SED photometry error scaling . .
+Parallax . . . . . . . . . . . . . . . . . . . . .
+Distance . . . . . . . . . . . . . . . . . . . . .
+Age . . . . . . . . . . . . . . . . . . . . . . . . .
+
+CBV
+L⋆
+M⋆
+R⋆
+ρ⋆
+log g⋆
+EEP
+AV
+σS ED
+̟
+d
+
+km s−1
+L⊙
+M⊙
+R⊙
+ρ⊙
+cgs
+
+mas
+pc
+Gyr
+
+> −1.73 ± 0.85
++0.100
+1.072−0.097
++0.066
+1.020−0.060
++0.049
+1.092−0.050
++0.18
+1.11−0.15
++0.047
+4.371−0.045
+389+26
+−42
++0.12
+1.04−0.13
++2.0
+7.3−1.3
++0.016
+5.185−0.016
++0.61
+192.85−0.60
++3.7
+6.6−3.4
+
+RM fit
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+
+–
+1.00 ± 0.11
+1.013 ± 0.043
+1.080 ± 0.039
+–
+4.38 ± 0.03
+–
+–
+–
+–
+190 ± 8
++2.5
+6.8−1.6
+
+K⋆
+γ
+λ
+
+m s−1
+km s−1
+degree
+
+–
+31.7622 ± 0.0009
+13 ± 6
+
+–
+RM fit
+RM fit
+
+180.6 ± 3.5
+31.7616 ± 0.0014
+–
+
+Stellar parameters
+Spectra class . . . . . . . . . . . . . . . . .
+
+Orbital parameters
+RV-curve semi-amplitude . . . . . .
+Barycentric RV . . . . . . . . . . . . . . .
+Projected spin-orbit angle . . . . .
+
+mag
+
+G5
+
+Article number, page 27 of 31
+
+A&A proofs: manuscript no. main
+Table D.2. Physical parameters of the planetary system HAT-P-17 derived in this work.
+Parameter
+
+Nomen.
+
+Unit
+
+This Work
+
+Source
+
+K
+
+5351+21
+−20
+5350 ± 20
+
+EXOFASTv2
+HARPS-N
+
+5246 ± 80
+
+–
+
++0.082
++0.012−0.080
++0.02 ± 0.09
+
+EXOFASTv2
+HARPS-N
+
+0.00 ± 0.08
+
+–
+
+0.84 ± 0.07
+0.5 ± 0.5
+−0.46 ± 0.11
++0.037
+0.540−0.034
+0.886 ± 0.030 ± 0.024
+0.860 ± 0.023 ± 0.008
+1.39 ± 0.12
+4.516 ± 0.027 ± 0.004
+348+29
+−26
++0.089
+0.250−0.087
++5.6
+23.0−4.0
++0.018
+10.820−0.019
++0.16
+92.42−0.16
++3.4 +1.6
+6.5−2.7
+−2.2
+
+RM fit
+HARPS-N
+RM fit
+EXOFASTv2
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+ABSDIM
+
+0.3 ± 0.5
+
+0.54 ± 0.15
+
+–
+0.48 ± 0.04
+0.857 ± 0.039
+0.838 ± 0.021
+–
+4.52 ± 0.02
+–
+–
+–
+–
+90 ± 3
+7.8 ± 3.3
+
+−0.65 ± 0.23
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+
+0.0503 ± 0.0015
+0.1212 ± 0.0012
+0.27 ± 0.11
+
+JKTEBOP
+JKTEBOP
+JKTEBOP
+
+–
+0.1238 ± 0.0010
++0.045
+0.311−0.067
+
+–
+–
+–
+
+Stellar parameters
+Spectra class . . . . . . . . . . . . . . . .
+
+Fulton et al. (2013)
+
+G0
+
+Effective temperature . . . . . . . .
+
+T eff
+
+Metallicity . . . . . . . . . . . . . . . . . .
+
+[Fe/H]
+
+Projected rotational velocity(a)
+
+v sin i⋆
+
+km s−1
+
+CBV
+L⋆
+M⋆
+R⋆
+ρ⋆
+log g⋆
+EEP
+AV
+σS ED
+̟
+d
+
+km s−1
+
+Convective blue-shift velocity
+Luminosity . . . . . . . . . . . . . . . . .
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Logarithmic surface gravity . .
+Equal Evolutionary Phase . . . .
+V-band extinction . . . . . . . . . . .
+SED photometry error scaling
+Parallax . . . . . . . . . . . . . . . . . . . .
+Distance . . . . . . . . . . . . . . . . . . . .
+Age . . . . . . . . . . . . . . . . . . . . . . . .
+
+Howard et al. (2012)
+
+L⊙
+M⊙
+R⊙
+ρ⊙
+cgs
+mag
+mas
+pc
+Gyr
+
+Transit parameters
+Sum of the fractional radii . . . .
+Ratio of the fractional radii . . .
+Impact parameter . . . . . . . . . . . .
+
+rp + r⋆
+rp /r⋆
+b
+
+Planetary parameters
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Surface gravity . . . . . . . . . . . . . .
+Equilibrium temperature . . . . .
+Safronov number . . . . . . . . . . . .
+
+Mp
+Rp
+ρp
+gp
+T eq
+Θ
+
+MJup
+RJup
+ρJup
+m s−2
+K
+
+0.558 ± 0.015 ± 0.010
+1.015 ± 0.040 ± 0.009
+0.499 ± 0.058 ± 0.004
+13.4 ± 1.0
+800 ± 11
+0.1105 ± 0.0046 ± 0.0010
+
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+
+0.534 ± 0.018
+1.010 ± 0.029
+0.518 ± 0.047
+12.9 ± 0.6
+792 ± 15
+0.109 ± 0.004
+
++0.018
+0.532−0.017
+–
+–
+–
+–
+–
+
+Orbital parameters
+Reference epoch of mid-transit
+Period . . . . . . . . . . . . . . . . . . . . . .
+Inclination . . . . . . . . . . . . . . . . . .
+Semi-major axis . . . . . . . . . . . . .
+RV-curve semi-amplitude . . . .
+Barycentric RV . . . . . . . . . . . . . .
+Projected spin-orbit angle (a) . .
+
+T0
+Porb
+i
+a
+K⋆
+γ
+λ
+
+BJD (TDB)
+days
+degree
+au
+m s−1
+km s−1
+degree
+
+2 454 801.16943 (15)
+10.33853781 (60)
+89.29 ± 0.30
+0.0892 ± 0.0010 ± 0.0008
+–
+20.3141 ± 0.0021
+−27.5 ± 6.7
+
+Timing fit
+Timing fit
+JKTEBOP
+ABSDIM
+–
+RM fit
+RM fit
+
+2 454 801.16943 (20)
+10.338523 (9)
++0.2
+89.2−0.1
+0.0882 ± 0.0014
+58.8 ± 0.9
+20.13 ± 0.21
+–
+
+–
+–
+–
++0.69
+58.58−0.68
+20+27
+−16
+19+14
+−16
+
+Notes. (a) Note that Fulton et al. (2013) used a convention with the opposite sign for λ than ours. Therefore, the two results are fully compatible.
+
+Article number, page 28 of 31
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table D.3. Physical parameters of the planetary system HAT-P-21 derived in this work.
+Parameter
+
+Nomen.
+
+Unit
+
+This Work
+
+Source
+
+Bakos et al. (2011)
+
+Effective temperature . . . . . . . .
+
+T eff
+
+K
+
+5699 ± 44
+5695 ± 45
+
+EXOFASTv2
+HARPS-N
+
+5588 ± 80
+
+Metallicity . . . . . . . . . . . . . . . . . .
+
+[Fe/H]
+
++0.085
++0.046−0.084
++0.04 ± 0.09
+
+EXOFASTv2
+HARPS-N
+
+0.01 ± 0.08
+
+3.9 ± 0.9
++0.11
+1.52−0.10
+0.998 ± 0.035 ± 0.020
+1.248 ± 0.049 ± 0.009
+0.513 ± 0.058
+4.245 ± 0.033 ± 0.003
+428+10
+−18
+0.25 ± 0.12
++1.5
+5.6−1.0
+3.519 ± 0.023
+284.2 ± 1.8
++4.4
+7.8+2.6
+−1.1 −2.6
+15.88 ± 0.02
+
+RM fit
+EXOFASTv2
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+ABSDIM
+TFA
+
+3.5 ± 0.5
++0.20
+1.06−0.16
+0.947 ± 0.042
+1.105 ± 0.083
+–
+4.33 ± 0.06
+–
+–
+–
+–
+254 ± 19
+10.2 ± 2.5
+–
+
+0.1258 ± 0.0064
+0.0931 ± 0.0012
+0.615 ± 0.056
+
+JKTEBOP
+JKTEBOP
+JKTEBOP
+
+–
+0.0950 ± 0.0022
++0.025
+0.631−0.028
+
+4.23 ± 0.15 ± 0.06
+1.130 ± 0.056 ± 0.008
+2.74 ± 0.40 ± 0.02
+82.1 ± 8.1
+1367 ± 27
+0.377 ± 0.021 ± 0.003
+
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+
+4.063 ± 0.161
+1.024 ± 0.092
++1.28
+3.77−0.80
+95 ± 18
+1283 ± 50
+0.413 ± 0.038
+
+JKTEBOP
+JKTEBOP
+JKTEBOP
+ABSDIM
+–
+RM fit
+RM fit
+
+2 454 996.41312 (69)
+4.124481 (07)
+87.2 ± 0.7
+0.0494 ± 0.0007
+548.3 ± 14.2
+−53.190 ± 0.090
+–
+
+Stellar parameters
+Spectra class . . . . . . . . . . . . . . . .
+
+Projected rotational velocity . .
+Luminosity . . . . . . . . . . . . . . . . .
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Logarithmic surface gravity . .
+Equal Evolutionary Phase . . . .
+V-band extinction . . . . . . . . . . .
+SED photometry error scaling
+Parallax . . . . . . . . . . . . . . . . . . . .
+Distance . . . . . . . . . . . . . . . . . . . .
+Age . . . . . . . . . . . . . . . . . . . . . . . .
+Rotational period . . . . . . . . . . . .
+
+v sin i⋆
+L⋆
+M⋆
+R⋆
+ρ⋆
+log g⋆
+EEP
+AV
+σS ED
+̟
+d
+Prot
+
+Transit parameters
+Sum of the fractional radii . . . .
+Ratio of the fractional radii . . .
+Impact parameter . . . . . . . . . . . .
+
+rp + r⋆
+rp /r⋆
+b
+
+Planetary parameters
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Surface gravity . . . . . . . . . . . . . .
+Equilibrium temperature . . . . .
+Safronov number . . . . . . . . . . . .
+
+Mp
+Rp
+ρp
+gp
+T eq
+Θ
+
+Orbital parameters
+Reference epoch of mid-transit
+Period . . . . . . . . . . . . . . . . . . . . . .
+Inclination . . . . . . . . . . . . . . . . . .
+Semi-major axis . . . . . . . . . . . . .
+RV-curve semi-amplitude . . . .
+Barycentric RV . . . . . . . . . . . . . .
+Projected spin-orbit angle . . . .
+
+T0
+Porb
+i
+a
+KA
+γ
+λ
+
+km s−1
+L⊙
+M⊙
+R⊙
+ρ⊙
+cgs
+mag
+mas
+pc
+Gyr
+day
+
+MJup
+RJup
+ρJup
+m s−2
+K
+
+BJD(TDB)
+2 454 996.41243 (60)
+days
+4.12449009 (90)
+degree
+86.47 ± 0.50
+au
+0.05037 ± 0.00058 ± 0.00034
+m s−1
+–
+km s−1
+−53.018 ± 0.005
+degree
+−0.7 ± 12.5
+
+G3
+
+Article number, page 29 of 31
+
+A&A proofs: manuscript no. main
+Table D.4. Physical parameters of the planetary system HAT-P-26 derived in this work.
+Parameter
+
+Nomen.
+
+Unit
+
+This Work
+
+Source
+
+Hartman et al. (2011)
+
+Effective temperature . . . . . . . .
+
+T eff
+
+K
+
+5102+20
+−19
+5100 ± 20
+
+EXOFASTv2
+HARPS-N
+
+5079 ± 88
+
+Metallicity . . . . . . . . . . . . . . . . . .
+
+[Fe/H]
+
++0.091
++0.005−0.088
++0.05 ± 0.10
+
+EXOFASTv2
+HARPS-N
+
+−0.04 ± 0.08
+
+1.9 ± 0.4
++0.021
+0.357−0.012
+0.796 ± 0.015 ± 0.026
+0.916 ± 0.062 ± 0.010
+1.04 ± 0.22
+4.416 ± 0.063 ± 0.005
+338+15
+−29
++0.082
+0.062−0.044
++3.9
+14.8−2.6
+6.999 ± 0.020
++0.42
+142.88−0.40
++4.8
+5.9−3.8
+
+HARPS-N
+EXOFASTv2
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+
+1.8 ± 0.5
++0.16
+0.38−0.06
+0.816 ± 0.033
++0.098
+0.788−0.043
+–
+4.56 ± 0.06
+–
+–
+–
+–
+134+18
+−8
+10.2 ± 2.5
+
++0.0070
+0.0962312−0.0068
+0.0732 ± 0.0011
++0.17
+0.55−0.13
+
+JKTEBOP
+JKTEBOP
+JKTEBOP
+
+–
+0.0737 ± 0.0012
++0.11
+0.30−0.12
+
+Stellar parameters
+Spectra class . . . . . . . . . . . . . . . .
+
+Projected rotational velocity . .
+Luminosity . . . . . . . . . . . . . . . . .
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Logarithmic surface gravity . .
+Equal Evolutionary Phase . . . .
+V-band extinction . . . . . . . . . . .
+SED photometry error scaling
+Parallax . . . . . . . . . . . . . . . . . . . .
+Distance . . . . . . . . . . . . . . . . . . . .
+Age . . . . . . . . . . . . . . . . . . . . . . . .
+
+K1
+
+v sin i⋆
+L⋆
+M⋆
+R⋆
+ρ⋆
+log g⋆
+EEP
+AV
+σS ED
+̟
+d
+
+km s−1
+L⊙
+M⊙
+R⊙
+ρ⊙
+cgs
+mag
+mas
+pc
+Gyr
+
+Transit parameters
+Sum of the fractional radii . . . .
+Ratio of the fractional radii . . .
+Impact parameter . . . . . . . . . . . .
+
+rp + r⋆
+rp /r⋆
+b
+
+Planetary parameters
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Surface gravity . . . . . . . . . . . . . .
+Equilibrium temperature . . . . .
+Safronov number . . . . . . . . . . . .
+
+Mp
+Rp
+ρp
+gp
+T eq
+Θ
+
+MJup
+RJup
+ρJup
+m s−2
+K
+
+0.0577 ± 0.0069 ± 0.0013
+0.652 ± 0.055 ± 0.007
+0.195 ± 0.055 ± 0.002
+3.37 ± 0.69
+1080 ± 39
+0.0106 ± 0.0015 ± 0.0001
+
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+
+0.059 ± 0.007
++0.072
+0.565−0.032
+0.32 ± 0.08
++0.90
+4.47−0.92
+1001+66
+−37
+0.012 ± 0.002
+
+Orbital parameters
+Reference epoch of mid-transit
+Period . . . . . . . . . . . . . . . . . . . . . .
+Inclination . . . . . . . . . . . . . . . . . .
+Semi-major axis . . . . . . . . . . . . .
+RV-curve semi-amplitude . . . .
+Barycentric RV . . . . . . . . . . . . . .
+Projected spin-orbit angle . . . .
+
+T0
+Porb
+i
+a
+KA
+γ
+λ
+
+BJD(TDB)
+days
+degree
+au
+m s−1
+km s−1
+degree
+
+2 455 304.65234 (35)
+4.23450213 (76)
+87.20 ± 0.86
+0.04748 ± 0.00030 ± 0.00052
+–
+Unconstrained
+Unconstrained
+
+Timing fit
+Timing fit
+JKTEBOP
+ABSDIM
+–
+RM fit
+RM fit
+
+2 455 304.65122 (35)
+4.234516 (15)
++0.5
+88.6−0.9
+0.0479 ± 0.0006
+8.5 ± 1.0
+14.72 ± 0.10
+–
+
+Article number, page 30 of 31
+
+L. Mancini et al.: RM effect in 5 HATNet exoplanets
+Table D.5. Physical parameters of the planetary system HAT-P-29 derived in this work.
+Parameter
+
+Nomen.
+
+Unit
+
+This Work
+
+Source
+
+Buchhave et al. (2011)
+
+Effective temperature . . . . . . . .
+
+T eff
+
+K
+
+6140+29
+−30
+6140 ± 30
+
+EXOFASTv2
+HARPS-N
+
+6087 ± 88
+
+Metallicity . . . . . . . . . . . . . . . . . .
+
+[Fe/H]
+
++0.078
++0.240−0.080
++0.25 ± 0.08
+
+EXOFASTv2
+HARPS-N
+
+0.21 ± 0.08
+
+Projected rotational velocity . .
+
+v sin i⋆
+
+km s−1
+
+5.2 ± 0.7
+4.5 ± 0.8
+
+RM fit
+HARPS-N
+
+3.9 ± 0.5
+
+Convective blue-shift velocity
+Luminosity . . . . . . . . . . . . . . . . .
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Logarithmic surface gravity . .
+Equal Evolutionary Phase . . . .
+V-band extinction . . . . . . . . . . .
+SED photometry error scaling
+Parallax . . . . . . . . . . . . . . . . . . . .
+Distance . . . . . . . . . . . . . . . . . . . .
+Age . . . . . . . . . . . . . . . . . . . . . . . .
+
+CBV
+L⋆
+M⋆
+R⋆
+ρ⋆
+log g⋆
+EEP
+AV
+σS ED
+̟
+d
+
+km s−1
+L⊙
+M⊙
+R⊙
+ρ⊙
+cgs
+
+> −0.58
++0.13
+2.05−0.12
++0.011
+1.206+0.048
+−0.052 −0.016
++0.004
+1.272+0.032
+−0.042 −0.006
++0.049
+0.586−0.039
++0.001
+4.311+0.026
+−0.020 −0.002
++41
+347−28
+0.58 ± 0.11
++1.40
+4.87−0.88
++0.020
+3.135−0.019
++1.9
+318.9−2.0
++0.4
+2.5+1.2
+−1.7 −0.4
+
+RM fit
+EXOFASTv2
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+EXOFASTv2
+ABSDIM
+
+–
++0.47
+1.84−0.26
+1.207 ± 0.046
++0.133
+1.224−0.075
+–
+4.34 ± 0.06
+–
+–
+–
+–
+322+35
+−21
+2.2 ± 1.0
+
++0.0030
+0.0964−0.0020
+0.08777 ± 0.00063
+0.37 ± 0.12
+
+JKTEBOP
+JKTEBOP
+JKTEBOP
+
+–
+0.0927 ± 0.0028
++0.062
+0.591−0.094
+
++0.005
+0.773+0.050
+−0.050 −0.007
++0.031
+1.105−0.037 +0.003
+−0.005
++0.002
+0.536+0.056
+−0.053 −0.002
++1.3
+15.7−1.2
+1281+23
+−26
++0.0003
+0.0772+0.0052
+−0.0050 −0.0002
+
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+ABSDIM
+
++0.076
+0.778−0.040
++0.136
+1.107−0.082
+0.54 ± 0.14
+15.84 ± 2.55
+1260+64
+−45
+0.077 ± 0.007
+
+Timing fit
+Timing fit
+JKTEBOP
+ABSDIM
+–
+RM fit
+RM fit
+
+2 455 197.5754 (18)
+5.723186 (49)
++0.5
+87.1−0.7
+0.0667 ± 0.0008
+78.3 ± 5.9
+−21.670 ± 0.08
+–
+
+Stellar parameters
+Spectra class . . . . . . . . . . . . . . . .
+
+G
+
+Transit parameters
+Sum of the fractional radii . . . .
+Ratio of the fractional radii . . .
+Impact parameter . . . . . . . . . . . .
+
+rp + r⋆
+rp /r⋆
+b
+
+Planetary parameters
+Mass . . . . . . . . . . . . . . . . . . . . . . .
+Radius . . . . . . . . . . . . . . . . . . . . .
+Mean density . . . . . . . . . . . . . . .
+Surface gravity . . . . . . . . . . . . . .
+Equilibrium temperature . . . . .
+Safronov number . . . . . . . . . . . .
+
+Mp
+Rp
+ρp
+gp
+T eq
+Θ
+
+Orbital parameters
+Reference epoch of mid-transit
+Period . . . . . . . . . . . . . . . . . . . . . .
+Inclination . . . . . . . . . . . . . . . . . .
+Semi-major axis . . . . . . . . . . . . .
+RV-curve semi-amplitude . . . .
+Barycentric RV . . . . . . . . . . . . . .
+Projected spin-orbit angle . . . .
+
+T0
+Porb
+i
+a
+KA
+γ
+λ
+
+mag
+mas
+pc
+Gyr
+
+MJup
+RJup
+ρJup
+m s−2
+K
+
+BJD(TDB) 2 455 838.59462 (65)
+days
+5.7233746 (34)
+degree
+88.82 ± 0.50
++0.00021
+au
+0.06667+0.00089
+−0.00096 −0.00029
+m s−1
+–
+km s−1
+−21.651 ± 0.002
+degree
+−26 ± 16
+
+Article number, page 31 of 31
+
+

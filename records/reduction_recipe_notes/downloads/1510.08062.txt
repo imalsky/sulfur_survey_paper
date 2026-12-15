@@ -1,0 +1,2513 @@
+Draft version November 30, 2021
+Preprint typeset using LATEX style emulateapj v. 5/2/11
+
+FRIENDS OF HOT JUPITERS III:
+AN INFRARED SPECTROSCOPIC SEARCH FOR LOW-MASS STELLAR COMPANIONS
+Danielle Piskorz1 , Heather A. Knutson1 , Henry Ngo1 , Philip S. Muirhead2 , Konstantin Batygin1 , Justin R.
+Crepp3 , Sasha Hinkley4 , Timothy D. Morton5
+
+arXiv:1510.08062v1 [astro-ph.EP] 27 Oct 2015
+
+Draft version November 30, 2021
+
+ABSTRACT
+Surveys of nearby field stars indicate that stellar binaries are common, yet little is known about the
+effects that these companions may have on planet formation and evolution. The Friends of Hot Jupiters
+project uses three complementary techniques to search for stellar companions to known planet-hosting
+stars: radial velocity monitoring, adaptive optics imaging, and near-infrared spectroscopy. In this
+paper, we examine high-resolution K band infrared spectra of fifty stars hosting gas giant planets
+on short-period orbits. We use spectral fitting to search for blended lines due to the presence of
+cool stellar companions in the spectra of our target stars, where we are sensitive to companions with
+temperatures between 3500-5000 K and projected separations less than 100 AU in most systems.
+We identify eight systems with candidate low-mass companions, including one companion that was
+independently detected in our AO imaging survey. For systems with radial velocity accelerations,
+a spectroscopic non-detection rules out scenarios involving a stellar companion in a high inclination
+orbit. We use these data to place an upper limit on the stellar binary fraction at small projected
+separations, and show that the observed population of candidate companions is consistent with that
+of field stars and also with the population of wide-separation companions detected in our previous
+AO survey. We find no evidence that spectroscopic stellar companions are preferentially located in
+systems with short-period gas giant planets on eccentric and/or misaligned orbits.
+Subject headings: Binaries — Methods: data analysis — Planets and satellites: formation — Techniques: spectroscopic.
+1. INTRODUCTION
+
+Approximately 1% of nearby Sun-like stars host shortperiod gas giant planets, known as “hot Jupiters”
+(Wright et al. 2012). Standard models of planet formation suggest that hot Jupiters are unlikely to have formed
+in situ, but must have formed beyond the ice line and migrated inward (Pollack et al. 1996; Lin et al. 1996). In
+this scenario, proposed migration models include both
+planet-disk (type II) interactions (Goldreich & Tremaine
+1980; Kley & Nelson 2012) and dynamical models including Kozai migration (Malmberg et al. 2007; Fabrycky &
+Tremaine 2007; Naoz et al. 2011), planet-planet scattering (Nagasawa et al. 2008; Beaugé & Nesvorný 2012),
+and secular chaos (Wu & Lithwick 2010). While diskdriven migration is controlled primarily by local interactions, dynamical migration processes can be strongly
+affected by the presence of distant massive companions.
+In particular, the simplest variant of Kozai migration
+requires a perturbing star (Wu & Murray 2003), while
+planet-planet scattering can in principle be triggered by
+external perturbations (Batygin et al. 2011). By studying the present-day properties of hot Jupiter systems, we
+dpiskorz@gps.caltech.edu
+1 Division of Geological and Planetary Sciences, California Institute of Technology, Pasadena, CA
+2 Institute for Astrophysical Research, Boston University,
+Boston, MA
+3 Department of Physics, University of Notre Dame, South
+Bend, IN
+4 Department of Physics and Astronomy, University of Exeter,
+Exeter, UK
+5 Department of Astrophysical Sciences, Princeton University,
+Princeton, NJ
+
+can distinguish between competing formation and migration channels.
+We generally expect that in isolation disk migration
+should produce hot Jupiters on circular and well-aligned
+orbits, while dynamical migration simulations frequently
+result in planets with orbits that are eccentric and/or
+misaligned with respect to the star’s spin axis. Surveys of
+hot Jupiter spin-orbit alignments indicate that approximately half of all hot Jupiter systems are misaligned
+(Winn et al. 2010; Triaud et al. 2010; Albrecht et al.
+2012), suggesting that three-body dynamics may play an
+important role in these systems. On the other hand, the
+apparent paucity of high eccentricity gas giant planets at
+intermediate orbital periods suggest that less than half of
+all hot Jupiters could have migrated via the star-planet
+Kozai-Lidov mechanism (Dawson et al. 2013). Alternatively, the presence of a stellar companion can also tilt
+the protoplanetary disk with respect to the stellar rotation axis, causing spin-orbit misalignments before planets have even formed (Batygin 2012; Spalding & Batygin
+2014). Regardless of whether it is the disk or the planet
+orbit being tilted, both scenarios require the presence of a
+massive outer companion on a non-coplanar orbit (albeit
+in different epochs) in order to explain the present-day
+spin-orbit misalignments observed in a significant fraction of hot Jupiter systems.
+Although a majority of the extrasolar planets detected
+to date appear to orbit single stars, this is somewhat
+surprising as surveys of field stars indicate that approximately half of all Sun-like stars in the solar neighborhood are found in binaries (Duquennoy & Mayor 1991;
+Raghavan et al. 2010). It is unclear exactly what role
+
+2
+
+Piskorz et al.
+
+a binary companion might play in the process of planet
+formation and migration. It has been suggested that
+wide separation binaries may warp or even truncate the
+outer edges of the protoplanetary disk and reduce average
+disk lifetimes (e.g., Terquem & Bertout 1993; Pichardo
+et al. 2005; Kraus et al. 2012; Cheetham et al. 2015).
+Dynamical interactions with a distant companion may
+increase turbulent velocities in the protoplanetary disk,
+thereby preventing materials from condensing (Mayer
+et al. 2005). By searching for stellar companions to
+known planetary systems we can constrain their potential
+effects on these planetary systems, albeit with the caveat
+that close encounters between stars forming in crowded
+cluster environments may have similar effects (e.g., Bonnell et al. 2001; Spurzem et al. 2009; Hao et al. 2013;
+Zheng et al. 2015).
+Previous surveys have identified a number of stellar
+companions in known planetary systems (Eggenberger
+et al. 2007; Raghavan et al. 2010; Wang et al 2014a),
+but only a handful are close binaries with hot Jupiters
+orbiting the primary star. The Kepler mission has detected approximately a dozen circumbinary planets to
+date (e.g., Doyle et al. 2011; Welsh et al. 2012) and
+a number of adaptive optics (AO) surveys have proven
+to be effective at detecting more widely separated stellar companions (Wang et al. 2015; Woellert et al. 2015;
+Woellert & Brandner 2015; see Ngo et al. 2015 for a complete review of surveys prior to 2015). The Friends of Hot
+Jupiters (FOHJ) project systematically tests the validity
+of dynamical models of hot Jupiter migration and performs a dedicated inquest on the stellar multiplicity rate
+of hot Jupiter systems. We focus on a sample of nearby
+transiting hot Jupiters with well-characterized spin-orbit
+alignments and orbital eccentricities, divided into a control group with circular, well-aligned orbits and an experimental group with eccentric and/or misaligned orbits.
+Our approach differs from that of most previous surveys,
+which typically focused on either non-transiting planets
+or transiting planet candidates in the Kepler sample, of
+which the vast majority are too small or too faint to
+detect the Rossiter-McLaughlin effect and measure their
+corresponding spin-orbit misalignments (e.g., Lillo-Box
+2012; Adams et al. 2012).
+In Knutson et al. (2014) we searched for long-term radial velocity accelerations due to distant planetary or
+stellar companions in these systems, and found that
+51±10% of the stars in our sample hosted planetary mass
+companions with orbits between 1-20 AU. In Bechter
+et al. (2014) and Ngo et al. (2015) we performed a complementary K band AO imaging search for stellar companions on relatively wide orbits, and found a binary
+rate of 48±9% for stellar companions with projected
+separations between 50-2000 AU. This rate is approximately twice that of field stars having companions in
+this semi-major axis range (Raghavan et al. 2010), suggesting that stellar companions may play a role in the
+formation of these systems. Although previous imaging studies hinted at a high stellar multiplicity rate for
+transiting planet host stars (see Ngo et al. 2015 for a
+complete review), our study was the first to confirm that
+the imaged companions were gravitationally bound and
+to derive a completeness-corrected multiplicity rate for
+hot Jupiter host stars. In both surveys there was no indication that eccentric or misaligned systems were more
+
+likely to have a massive outer companion than their circular and well-aligned counterparts.
+In this study, we use Keck NIRSPEC (Near InfraRed
+Echelle SPECtrograph; McLean et al. 1998) to search for
+stellar companions that might have gone undetected in
+our AO and radial velocity observations. We use highresolution K band spectroscopy to search for blended
+lines from cool stellar companions, exploiting the deep
+CO molecular absorption features present in cool stars
+and distinct from the lines of the hotter primaries. We
+expect that these companions will have relatively small
+projected separations and/or high orbital inclinations, in
+order to be consistent with our previous radial velocity
+and AO observations of these systems. For systems in
+which we detect companions, we can estimate their effective temperatures and place an upper limit on their
+projected separations from the primary.
+A number of previous studies have used highresolution spectroscopy to locate hidden binary companions. Bardalez Gagliuffi et al. (2014) analyzed a sample
+of 815 M and L dwarf spectra taken with IRTF SpeX
+in order to locate blended stellar companions with relatively low effective temperatures (also see Burgasser et
+al. 2010a). Guenther et al. (2013) used VLT CRIRES to
+identify approximately twenty planet-hosting stars in the
+CoRoT sample with blended spectra from close stellar
+companions. Kolbl et al. (2015) observed planet-hosting
+stars from the Kepler survey with optical Keck HIRES
+spectroscopy in order to search for binary companions
+having relative radial velocities greater than 10 km/s
+such that the secondary absorption lines are Doppler
+shifted. A similar technique is used to probe absorption
+lines in the atmospheres of hot Jupiters, which exhibit
+rapidly varying velocity offsets (Snellen et al. 2010; de
+Mooij et al. 2012; Birkby et al. 2013; Lockwood et al.
+2014). For cases where the hidden companion has a significantly different effective temperature than the target
+star, Kolbl et al. (2015) were also able to detect companions with smaller radial velocity offsets. Of the 1160 Kepler stars with candidate transiting planets, sixty-three
+showed spectroscopic evidence for a companion star. We
+use a similar approach in our survey, but observe in the
+infrared in order to increase our sensitivity to relatively
+cool stellar companions.
+In Section 2 we present a description of our observations and subsequent model fitting, and in Section 3 we
+discuss the resulting spectroscopic detections. In Section
+4 we compare our results to those of the adaptive optics
+and radial velocity portions of the Friends of Hot Jupiters
+survey. In Section 5 we compute the companion fraction
+for our sample.
+2. OBSERVATIONS AND DATA ANALYSIS
+
+We observed fifty short-period transiting gas giant
+planetary systems on four separate nights (UT August
+27 2012, January 28 2013, March 2 2013, and July
+4 2013) using NIRSPEC at the W.M. Keck Observatory on Mauna Kea, which has a resolution R = 30,000
+in the K band (2.0-2.4 microns). See Knutson et al.
+(2014) for details on the sample selection. We extract
+one-dimensional spectra from the raw images using an
+IDL (Interactive Data Language) pipeline that flat fields
+and dark subtracts the images as well as removes any
+bad pixels following the methods described in Boogert
+
+Friends of Hot Jupiters III: NIRSPEC
+1.1
+1.0
+0.9
+0.8
+
+2.360
+
+2.365
+
+1.1
+
+2.370
+2.375
+Wavelength (microns)
+
+2.380
+
+2.385
+
+1.0
+0.9
+
+Relative Flux
+
+0.8
+2.285
+
+2.290
+
+2.295
+2.300
+2.305
+Wavelength (microns)
+
+1.1
+
+2.310
+
+2.315
+
+1.0
+0.9
+0.8
+
+2.220
+
+2.225
+
+1.1
+
+2.230
+2.235
+2.240
+Wavelength (microns)
+
+2.245
+
+2.250
+
+1.0
+0.9
+0.8
+2.095
+
+2.100
+
+2.105
+2.110
+2.115
+Wavelength (microns)
+
+1.1
+
+2.120
+
+2.125
+
+1.0
+0.9
+0.8
+
+2.040
+
+2.045
+
+2.050
+2.055
+Wavelength (microns)
+
+2.060
+
+2.065
+
+Figure 1. Telluric-corrected and wavelength-calibrated K band
+spectrum for WASP-2 taken with NIRSPEC on UT July 4 2013
+shown in black with the best-fit one-star model overplotted with a
+yellow dashed line and the best-fit two-star model overplotted with
+a red solid line. “Chirps” in the data, especially from 2.040-2.065
+µm are due to incomplete telluric removal.
+
+et al. (2002). We correct for telluric absorption by dividing the science target spectrum by that of a calibrator star with an intrinsically flat spectrum, usually
+a nearby rapidly-rotating A-star, at a similar air mass
+on the same night, where we have empirically shifted the
+calibrator spectrum to match the wavelength solution of
+each target star. As an example, the telluric-corrected
+and wavelength-calibrated spectrum for WASP-2 taken
+on UT July 4 2013 is shown in Figure 1.
+2.1. One-Star Model
+
+We fit each K band spectrum with a PHOENIX stellar
+model (Husser et al. 2013) interpolated to match the published effective temperature Teff , surface gravity log(g),
+and metallicity [Fe/H] of the target star. See Table 1 for a
+list of targets and their stellar properties. In accordance
+with Gray (2005), the synthetic spectrum is rotationally
+broadened by convolving it with the following kernel:
+G(∆λ) =
+
+2(1 − ) 1 − ∆λ2
+
+1/2
+
++ 12 π 1 − ∆λ2
+
+
+
+πc 1 − 3
+
+
+(1)
+
+where ∆λ = λvsini
+c , v sin i is the line-of-sight rotational
+velocity as listed in Table 1, and  is the limb darkening
+coefficient of the target taken from Claret (2000).
+2.2. Two-Star Model
+We construct a two-star model by combining the
+rotationally-broadened PHOENIX model appropriate for
+the target star with another PHOENIX model corresponding to a faint cool companion in the system. For
+each target, we create 34 two-star models, each with a
+different companion effective temperature ranging from
+
+3
+
+2300 to 5500 K. We assume all our companion stars have
+log(g) = 5.00. We also assume our companion stars have
+the same radial veolcities as the primary stars because
+companions in short-period orbits would already have
+been detected in our radial velocity observations of the
+primary star. For example, a K-dwarf companion to a
+typical star in our survey with a random orbital orientation must on average be located beyond 10 AU in order
+to avoid creating a detectable RV signal. At this separation, the companion star would have a RV offset of
+6 km/s, corresponding to 0.4 pixels in our NIRSPEC
+observations. This choice represents a departure from
+traditional spectroscopic binary analyses (e.g., Zucker &
+Mazeh 1994), which allow for an arbitrary radial velocity
+offset between the two binary components. Although our
+decision to fix the radial velocity offset between the two
+stars to zero precludes us from detecting chance blends
+with unassociated background or foreground stars, we
+note that such blends would need to have a differential
+magnitude less than 5.0 in order to be detectable and a
+separation of less than 0.4” in order to fall within our
+slit. In our AO survey of these stars we found that all
+candidate stellar companions with a differential K band
+magnitude less than 6.0 located within 5” of the primary
+were in fact bound companions (see Fig. 4 in Ngo et
+al. 2015), and we therefore consider it unlikely that any
+chance blends would occur in our sample that meet the
+above criteria.
+We set [Fe/H] = 0 for our companion stars as the primary stars in these systems all have near-solar or solar
+metallicities. We evaluate the effect of metallicity on our
+models by re-running our fits to the most metal-rich star
+in our sample (HAT-P-13, [Fe/H] = 0.46 ± 0.07), and
+find that our results are indistinguishable from those of
+stellar metallicity models. Since cool stars typically have
+v sin i values less than 5 km/s, instrumental broadening
+will dominate and we fix the rotational broadening to
+zero for our cool star companion models. PHOENIX
+models are given in units of flux per unit surface area,
+and we multiply the spectra of the primary and companion stars by their respective areas in order to convert to
+total flux. We take the value for the radius of the primary star from the published literature, and we calculate
+the radius of the companion as a function of its effective
+temperature using the stellar evolution models of Baraffe
+et al. (2003).
+2.3. Fitting Procedure and Detection Metric
+
+We first fit the one-star model to the calibrated data,
+assuming constant errors at each wavelength bin. The
+wavelength solution (described to third order as λ =
+ax2 + bx + c where x is pixel number and a, b, and c
+are free parameters) and the width of the instrumental
+broadening kernel are left as free parameters when fitting each individual spectrum. We allow the instrumental broadening to vary across all orders and find that it
+remains roughly consistent throughout (full-width halfmaximum ∼ 0.05 cm−1 ). The instrumental broadening
+kernel is assumed to be Gaussian and represents the effect
+of poor seeing and the interaction of the starlight with
+the instrumental apparatus. The instrumental broadening varies from target to target according to the orientation of the telescope and the air mass of the observations.
+
+4
+
+Piskorz et al.
+
+Table 1
+Target List and Stellar Properties
+Target Star
+GJ 436
+HAT-P-2
+HAT-P-4
+HAT-P-6
+HAT-P-7
+HAT-P-8
+HAT-P-10
+HAT-P-11
+HAT-P-12
+HAT-P-13
+HAT-P-14
+HAT-P-15
+HAT-P-16
+HAT-P-17
+HAT-P-18
+HAT-P-20
+HAT-P-22
+HAT-P-24
+HAT-P-26
+HAT-P-29
+HAT-P-30
+HAT-P-31
+HAT-P-32
+HAT-P-33
+HAT-P-34
+HD 149026
+TrES-2
+TrES-3
+TrES-4
+WASP-1
+WASP-2
+WASP-3
+WASP-4
+WASP-7
+WASP-8
+WASP-10
+WASP-14
+WASP-15
+WASP-16
+WASP-17
+WASP-18
+WASP-19
+WASP-22
+WASP-24
+WASP-34
+WASP-38
+XO-2
+XO-3
+XO-4
+XO-5
+
+R (RJ )
+
+Teff (K)
+
+D (pc)
+
+logg
+
+[Fe/H]
+
+v sin i(km/s)
+
+
+
+
+
+0
+log RHK
+
+References
+
+0.45
+1.64
+1.46
+1.46
+1.90
+1.48
+0.79
+0.75
+0.70
+1.76
+1.59
+1.08
+1.24
+0.84
+0.75
+0.70
+1.04
+1.32
+0.79
+1.22
+1.22
+1.36
+1.22
+1.64
+1.56
+1.53
+0.95
+0.83
+1.83
+1.50
+1.06
+1.21
+0.90
+1.32
+1.05
+0.70
+1.67
+1.52
+1.09
+1.58
+1.29
+1.02
+1.22
+1.33
+0.93
+1.35
+0.97
+1.38
+1.56
+1.08
+
+3416
+6411
+6687
+6687
+6259
+6223
+4974
+4792
+4650
+5720
+6671
+5640
+6140
+5345
+4790
+4619
+5367
+6329
+5142
+6086
+6304
+6065
+6207
+6446
+6442
+6103
+5850
+5514
+6200
+6160
+5255
+6375
+5540
+6520
+5570
+4735
+6462
+6405
+5630
+6550
+6368
+5460
+5958
+6107
+5700
+6187
+5377
+6759
+6297
+5370
+
+10.14
+125.3
+293.5
+277.8
+320
+230
+121.7
+38.0
+139.1
+214
+205
+190
+235
+90
+166
+70
+82
+396
+134
+322
+193
+354
+283
+387
+257
+80.8
+220
+258.5
+476
+380
+140
+220
+280.9
+140
+87
+90
+160
+256
+174
+476
+122.6
+250
+300
+332.5
+120
+110
+156.0
+185.7
+308.2
+260
+
+4.83
+4.16
+4.14
+4.22
+4.02
+4.19
+4.56
+4.59
+4.61
+4.13
+4.25
+4.38
+4.34
+4.53
+4.56
+4.64
+4.37
+4.27
+4.56
+4.34
+4.36
+4.26
+4.33
+4.15
+3.98
+4.27
+4.47
+4.57
+4.05
+4.21
+4.52
+4.28
+4.47
+4.32
+4.40
+4.51
+4.29
+4.40
+4.21
+4.14
+4.37
+4.50
+4.50
+4.26
+4.50
+4.25
+4.45
+4.24
+4.17
+4.31
+
+-0.03
+0.14
+0.2
+-0.11
+0.15
+-0.04
+0.25
+0.33
+-0.29
+0.46
+0.07
+0.31
+0.12
+0.06
+0.14
+0.26
+0.29
+-0.21
+0.1
+0.14
+0.13
+0.15
+-0.04
+0.07
+0.21
+0.24
+-0.01
+-0.2
+0.14
+0.14
+0.06
+-0.06
+0
+0
+0.17
+0.05
+-0.13
+0
+0.07
+-0.02
+0.11
+0.05
+0.05
+-0.02
+-0.02
+-0.02
+0.35
+-0.05
+-0.03
+0.05
+
+3.0
+20.8
+5.6
+8.9
+5
+12.6
+1.9
+0.8
+0.5
+3.1
+9.0
+2.1
+3.4
+1.3
+0.8
+2.6
+1.5
+11.4
+1.4
+4.4
+2.2
+0.5
+20.7
+13.7
+24.5
+6.3
+0.8
+1.3
+8.5
+1.7
+1.9
+15.4
+3.4
+18.1
+2.7
+2.9
+3.5
+4.9
+2.5
+9.8
+10.9
+4.5
+4.5
+6.1
+1.4
+8.6
+1.0
+20.3
+8.8
+0.7
+
+0.3063
+0.2828
+0.2697
+0.2556
+0.2900
+0.2917
+0.3613
+0.3789
+0.3932
+0.3117
+0.2714
+0.3229
+0.2958
+0.3349
+0.3789
+0.3932
+0.3349
+0.2871
+0.3478
+0.2982
+0.2882
+0.2992
+0.2927
+0.2812
+0.2814
+0.2975
+0.3114
+0.3229
+0.2928
+0.2947
+0.3478
+0.2850
+0.3229
+0.2783
+0.3114
+0.3789
+0.2810
+0.2836
+0.3233
+0.2763
+0.2853
+0.3349
+0.3041
+0.2973
+0.3114
+0.2936
+0.3349
+0.2664
+0.2882
+0.3349
+
+-5.298
+-4.7
+-5.082
+-4.799
+-5.018
+-4.985
+-4.823
+-4.567
+-5.104
+-5.138
+-4.855
+-4.977
+-4.863
+-5.043
+-4.799
+-4.506
+-4.901
+-4.955
+-5.008
+-5.096
+5.169
+5.169
+-4.641
+-4.87
+-4.931
+-5.03
+-4.949
+-4.549
+-5.104
+-5.114
+-5.054
+-4.872
+-4.85
+-4.8
+-4.709
+-4.704
+-4.923
+-5.286
+-5.048
+-5.331
+-5.43
+-4.66
+-5.065
+-5.139
+-5.163
+-5.158
+-4.988
+-4.595
+-5.292
+-5.147
+
+1, 2, 3, 4
+5, 6
+5, 7, 8
+5, 9
+5, 10, 11
+5, 12, 13
+5, 14
+5,15
+16
+5, 14, 17
+5, 17, 18
+5, 19
+5, 20
+5, 21
+5, 22
+5, 23
+5, 23
+5, 24
+5, 22
+5, 25
+26
+27
+22
+22
+28
+5, 29
+5, 30, 31
+5, 32
+32
+5, 17
+5, 17, 33
+5, 34, 35
+5, 36, 37
+37, 38
+37, 39
+5, 40, 41
+5, 17, 42
+37, 43
+37, 43
+5, 17, 37, 44
+5, 37, 38
+45
+45
+5, 46
+47
+5, 48
+5, 49
+5, 50, 51
+5, 52
+11
+
+References. — (1) Bonfils et al. (2005); (2) Maness et al. (2007); (3) von Braun et al. (2012); (4) Torres (2007); (5) Torres et al. (2012); (6)
+Pál et al. (2010); (7) Winn et al. (2011); (8) Kovacs et al. (2007); (9) Noyes et al. (2008); (10) Van Eylen et al. (2012); (11) Pál et al. (2009); (12)
+Mancini et al. (2013); (13) Latham et al. (2009); (14) Bakos et al. (2009); (15) Bakos et al. (2010); (16) Hartman et al. (2009); (17) Southworth
+(2012); (18) Torres et al. (2010); (19) Kovacs et al. (2010); (20) Buchhave et al. (2010); (21) Howard et al. (2012); (22) Hartman et al. (2011); (23)
+Bakos et al. (2011); (24) Kipping et al. (2010); (25) Buchhave et al. (2011); (26) Johnson et al. (2011); (27) Kipping et al. (2011); (28) Bakos et al.
+(2012); (29) Carter et al. (2009); (30) Barclay et al. (2012); (31) O’Donovan et al. (2006); (32) Sozzetti et al. (2009); (33) Bergfors et al. (2013);
+(34) Miller et al. (2010); (35) Gibson et al. (2008); (36) Wilson et al. (2008); (37) Doyle et al. (2013); (38) Hellier et al. (2009); (39) Queloz et al.
+(2010); (40) Johnson et al. (2009); (41) Christian et al. (2009); (42) Joshi et al. (2009); (43) Southworth et al. (2013); (44) Anderson et al. (2010);
+(45) Anderson et al. (2011); (46) Street et al. (2010); (47) Smalley et al. (2011); (48) Brown et al. (2012); (49) Burke et al. (2007); (50) Winn et al.
+(2008); (51) Johns-Krull et al. (2008); (52) McCullough et al. (2008)
+Note. — Distances estimated from stellar models. All  values from Claret (2000). All logRHK values from Knutson et al. (2010). WASP-12
+was in the original Friends of Hot Jupiter sample, but eliminated from the NIRSPEC survey because of its low elevation at the time of observation.
+
+Friends of Hot Jupiters III: NIRSPEC
+We find the best-fit model by minimizing χ2 and check
+that we have found the correct global minimum by repeating the calculation with different initial guesses in
+the parameter space.
+We then use the best-fit one-star model to determine
+empirical error bars for the data. These error bars are
+calculated as the standard deviation of each residual and
+its twenty nearest neighbors. This method of error calculation allows us to directly estimate the combined error
+due to the calibration, model fit, and photon noise contributions, many of which are difficult to predict a priori.
+We note that these empirically determined error values
+are only an approximation to the true error distribution;
+our use of the χ2 metric implicitly assumes that each
+wavelength measurement is drawn from an independent
+Gaussian distribution with a width σ determined by our
+empirical estimates. This is fundamentally an approximation and we therefore use the χ2 values from our fits
+as a metric of relative goodness-of-fit rather than an absolute measurement of the probability of a given model.
+With these new error bars, we refit the best-fit one-star
+model at the best-fitting grid point. We use the final
+best-fit parameters for the one-star model as the initial
+guess for fitting the two-star model. Although we allow
+the instrumental broadening and wavelength solution to
+vary between the one and two-star models, we find consistent values between the two versions of the fit. We exclude the third order (2.155-2.185 µm) from our analysis,
+where we find that our telluric A star standards have a
+strong Brackett gamma absorption line that propagates
+into our target spectra when applying our telluric correction.
+We plot the reduced chi-squared (χ2red ) value for the
+two-star fit as a function of the stellar companion temperature and look for minima indicating the presence of
+a cool companion. The χ2red for the coolest stellar companions approaches that of the single-star fit, indicating
+that we are not sensitive to companions below a certain
+temperature, as shown in panels A-C of Figure 2.
+We also compare the one- and two-star fits using the
+Bayesian Information Criterion (BIC), which is defined
+as:
+BIC = χ2 + N ln(n)
+(2)
+where χ2 is the canonical chi-squared value, N is the
+number of free parameters, and n is the number of data
+points. For our purposes, N=4 for the one-star model,
+N=5 for the two-star model, and n = 4980. In order to
+be classified as a detection, there must be a significant
+improvement in the χ2red and in the BIC for the two-star
+model, and we must be able to verify the presence of
+absorption lines from the cool companion that are distinct from those of the primary (i.e., the code is not just
+improving the fit to a single star spectrum by overlaying a second nearly identical spectrum and better fitting
+to the measured line profiles). We find that in all cases
+the BIC gives results that are equivalent to the χ2red approach. For the systems where we detect candidate stellar companions, we list the effective temperature of the
+cool companion that produces the largest improvement
+in χ2red over the one-star model. In some cases there is a
+broad minimum in χ2red for the two-star model centered
+on the effective temperature of the primary, which can
+create a slope that extends out to relatively low compan-
+
+5
+
+ion temperatures. We correct for the effect of this slope
+in cases where we detect a candidate stellar companion at
+lower temperatures by interpolating the slope across the
+region spanned by the minimum due to the companion
+and subtracting the interpolated trend. The endpoints
+for this interpolated line are chosen by finding the locations on either side of the local reduced chi-squared
+minimum having slopes equal to within 10%.
+Our wavelength-dependent measurement errors are determined empirically from the data themselves and we
+expect them to be dominated by systematic errors due
+to imperfect corrections for telluric absorption and in our
+stellar models. As a result, there is no formal metric for
+determining whether or not a detection is statistically
+significant, and we therefore rank-order our detections
+from strongest to weakest according to the depth of the
+minimum in χ2red . Fitting our data with this same procedure, but with uniform error bars, gives the same final
+sets of detections and non-detections, with only slight
+variations in detection strengths and companion effective
+temperatures.
+We estimate the uncertainties on the effective temperatures of the candidate stellar companions using two
+methods. We first calculated the range in effective temperature corresponding to a 1σ change in our best-fit χ2
+value, but found that this method produced unrealistically small error bars with a typical size of 120 K. We
+instead adopted a more conservative method in which we
+calculate the range in effective temperature corresponding to a change in χ2red equal to half the total difference
+between the one- and two-star models at the best-fit companion temperature. We find typical uncertainties of 250
+K using this method, as shown in Table 3. Figure 1 shows
+the best-fit one-star and two-star models for WASP-2 in
+yellow and red, respectively.
+2.4. Sensitivity Tests
+We evaluate our sensitivity to cool stellar companions
+in individual systems with non-detections by injecting
+synthetic companions into our data and determining the
+lowest effective temperature for which we can reliably
+detect the injected companion. In doing so, we characterize our dispositive null detections, where our lack of
+detection implies that there is no companion in a specific
+temperature and semi-major axis range in that system.
+We create each synthetic companion spectrum by applying the previously calculated best-fit wavelength solution
+and instrumental broadening to a PHOENIX spectrum
+for a stellar companion at the desired temperature. We
+add this fake spectrum to the target data, scaled to the
+band-integrated flux of the primary star according to
+Rλ
+Rp2 λ12 I(Tp , λ) dλ
+F =
+(3)
+Rλ
+Rc2 λ12 I(Tc , λ) dλ
+
+where Rp is the radius of the primary star, Rs is the radius of the companion star, λ1 is the short-wavelength
+limit of the K band, λ2 is the long-wavelength limit
+of the K band, I(T, λ) is the surface brightness of the
+PHOENIX spectrum for each target star and each synthetic companion, Tp is the effective temperature of the
+primary star, and Tc is the effective temperature of
+the companion star. We run this composite spectrum
+
+6
+
+Piskorz et al.
+HAT-P-16, Teff=6140K
+
+HAT-P-15, Teff=5640K
+
+1.40
+
+1.30
+
+1.25
+
+1.20
+
+1.25
+
+B
+
+1.20
+
+1.25
+
+Reduced Chi-Squared
+
+1.35
+
+Reduced Chi-Squared
+
+Reduced Chi-Squared
+
+A
+
+Fit Results!
+
+WASP-10, Teff=4735K
+
+1.30
+
+1.20
+
+1.15
+
+1.10
+
+C
+
+1.15
+1.10
+1.05
+1.00
+0.95
+
+1.15
+
+1.05
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-16, Teff=6140K, Tcomp=3700K
+
+WASP-10, Teff=4735K, Tcomp=3800K
+
+1.00
+
+1.10
+
+1.05
+
+1.00
+
+F
+Reduced Chi-Squared
+
+1.15
+
+0.9
+
+E
+Reduced Chi-Squared
+
+D
+Reduced Chi-Squared
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-15, Teff=5640K, Tcomp=3900K
+
+1.20
+
+Sensitivity Tests!
+
+0.90
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+0.95
+
+0.90
+
+0.85
+
+0.80
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+0.8
+
+0.7
+
+0.6
+
+0.5
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+Figure 2. Fit results (panels A - C) and sensitivity tests (panels D - F) for HAT-P-16, HAT-P-15, and WASP-10. The solid orange
+and black lines represent the reduced chi-squared value of the one- and two-star models, respectively. The red dotted line represents the
+effective temperature of the host star and the blue dotted lines in panels D-F represent the effective temperature of the injected stellar
+companion. The dotted black line in panel E represents the expected slope of the χ2 trend for a two-star fit in the case where no companion
+was present. These systems are classified as non-detections since there is no reliable reduction in χ2 when a second star having an effective
+temperature distinct from that of the target star is added to the model fit. We are able to inject and succesfully recover signals due to
+3700 K and 3900 K companions in the HAT-P-16 and HAT-P-15 systems (panels D and E, respectively). We cannot recover the 3800 K
+signal injected into the WASP-10 system due to WASP-10’s low effective temperature.
+
+through the fitting procedure described in Sections 2.1 2.3 and calculate a corresponding lower limit on the temperature of the stellar companions that can be detected
+in our data. Note that the properties of the hot Jupiter
+host stars are known in advance from high-resolution optical spectroscopy, which will be minimally affected by
+contamination from an M dwarf companion. This precludes a scenario in which a G+M star spectrum is mistaken for a K star spectrum, as degeneracies are only
+possible when the temperatures of both the primary and
+companion star are allowed to very as free parameters in
+the fits.
+We carry out the procedure described above on the
+targets having Teff ≤ 5700 K and report the dispositive
+null detections in Table 2. For targets having Teff > 5700
+K (which all have chi-squared curves shaped similarly to
+Panel A of Figure 2), we find that the range of effective
+temperatures where the difference in χ2red between the
+one- and two- star models is greater than 0.005 is the
+same as the range of effective temperatures suggested by
+the full injection-and-recovery method. For these targets, we use this threshold in ∆χ2red rather than running
+the full sensitivity test on each individual system, and report the range of companion temperatures corresponding
+to dispositive null detections in Table 2.
+
+3. RESULTS
+
+The results of our analysis are shown in Tables 2 and 3.
+Table 2 lists systems with non-detections as well as the
+range of companion temperatures that can be ruled out
+for systems with non-detections. Table 3 is organized
+according to the strength of the detection, which we define as the improvement in χ2 for the two-star model as
+compared to the one-star model.
+We classify systems with negligible improvements in
+χ2 for the two-star fit as non-detections. An example
+is shown in panel A of Figure 2. As discussed in Section 2.3, for targets having effective temperatures less
+than approximately 5500 K our two-star fit always finds
+a minimum corresponding to a fit where the primary and
+secondary stars have the same effective temperature. In
+practice this means that we are only sensitive to companions with effective temperatures at least 500 K cooler
+than that of the primary as illustrated in panels B and
+C of Figure 2.
+Also shown in Figure 2 are the results of our sensitivity tests. Panels D and E shows the injection and
+recovery of 3700 K and 3900 K spectra in the HAT-P-16
+and HAT-P-15 systems, respectively. There are 31 stars
+in our sample with similar sensitivity, for which we are
+sensitive to companions over the range of temperatures
+
+Friends of Hot Jupiters III: NIRSPEC
+Table 2
+NIRSPEC Sensitivity Limits for Systems with Dispositive Null
+Detections
+Target Star
+HAT-P-2
+HAT-P-6
+HAT-P-7
+HAT-P-8
+HAT-P-14
+HAT-P-15b
+HAT-P-16
+HAT-P-24
+HAT-P-29
+HAT-P-30
+HAT-P-31
+HAT-P-32
+HAT-P-33
+HD 149026
+TrES-2
+TrES-3b
+TrES-4
+WASP-1
+WASP-3
+WASP-4b
+WASP-7
+WASP-14
+WASP-15
+WASP-16b
+WASP-17
+WASP-18
+WASP-24
+WASP-34b
+WASP-38
+XO-3
+XO-4
+
+Teff Range
+(K)
+3900–5500
+3400–5500
+3500–5500
+3600–5500
+3700–5500
+3400–4500
+3600–5500
+3600–5500
+3600–5500
+3800–5500
+3900–5500
+3500–5500
+3800–5500
+3800–5500
+3600–5500
+3600–5500
+4000–5500
+3800–5500
+3800–5500
+3700–4500
+3400–5500
+3500–5500
+3500–5500
+3300–4000
+3600–5500
+3900–5500
+3700–5500
+3300–3900
+3800–5500
+3600–5500
+3600–5500
+
+Max. Sep.)a
+(AU)
+49
+112
+138
+99
+89
+82
+101
+171
+139
+83
+153
+122
+167
+34
+99
+98
+213
+164
+95
+130
+61
+69
+110
+75
+172
+43
+128
+52
+48
+80
+127
+
+a This is the approximate maximum separation probed based on the
+
+size of the NIRSPEC slit (0.4”) and the system’s parallax as given in
+Table 1.
+b These targets have effective temperatures between 5500-5700 K. We
+are only sensitive to companions with effective temperatures at least
+500 K cooler than the primary.
+
+indicated in Table 2. Seven of the coolest stars in our
+sample (WASP-10, GJ436, HAT-P-11, HAT-P-12, HATP-20, WASP-19, and XO-2) have effective temperatures
+between 3400-5500 K. For these seven targets, we are
+unable to detect injected companions at any of the temperatures considered in this study. Panel F of Figure 2
+shows our inability to recover a 3800 K spectrum injected
+into the WASP-10 system.
+There are twelve targets which show a minimum in
+χ2 that appears to be due to the presence of a cooler
+stellar companion. We show the results of the model
+fits for the twelve systems with candidate companions
+in order of detection strength in Figure 3, and list the
+corresponding companion temperatures in Table 3. The
+fit results for these twelve systems are shown in Figure 3
+in order of detection strength. Table 3 gives the bestfit companion effective temperature and an upper limit
+on its projected separation based on the width of the
+NIRSPEC slit. In all cases, we find that the value of the
+BIC for the best-fit two-star model is lower than that of
+the best-fit one-star model for all candidate companions
+listed in Table 3, thereby justifying the addition of the
+extra parameter (the temperature of the companion star)
+to the model.
+We present our results in terms of the reduced chisquared value in order to demonstrate the relative quality
+
+7
+
+Table 3
+Systems with Candidate Companion Detections
+Target Star
+
+∆χ2red
+
+∆BIC
+
+Tcomp
+(K)
+
+Max. Sep.a
+(AU)
+
+3900+200
+−300
+3800+300
+−350
+4000+250
+−400
+4000+200
+−200
+4000+100
+−350
+4000+200
+−200
+3900+300
+−350
+3600+150
+−250
+3700+150
+−300
+3500+250
+−150
+
+36
+56
+33
+49
+54
+66
+86
+103
+120
+104
+
+Detections (∆χ2red ≥0.005b )
+HAT-P-17
+WASP-2c
+HAT-P-22
+HAT-P-10d
+HAT-P-26
+HAT-P-18d
+HAT-P-13
+HAT-P-34
+WASP-22
+XO-5
+
+0.0162
+0.0109
+0.0105
+0.0099
+0.0091
+0.0085
+0.0073
+0.0073
+0.0063
+0.0050
+
+72
+46
+44
+41
+37
+34
+28
+28
+23
+16
+
+Detections below empirical threshold for significance
+(0.005 > ∆χ2red > 0.0036e )
+HAT-P-4
+WASP-8
+
+0.0043
+0.0043
+
+13
+13
+
+3900+450
+−400
+3600+350
+−250
+
+125
+35
+
+a This is the approximate maximum projected separation based on the
+
+size of the NIRSPEC slit and the system’s parallax as given in Table 1.
+b This lower limit was chosen using WASP-2 as a benchmark becasue we independently detect the companion in our AO images. (See
+Section 4.2.1.)
+c This detection is verified by our AO survey (Ngo et al. 2015), as
+discussed in Section 4.2.1.
+d These detections are likely due to star spots rather than the presence
+of a companion, as discussed in Sections 4.1.3 and /refHAT-10.
+e This lower limit was chosen as there is a relatively large gap (0.001 in
+∆χ2red ) in ∆χ2red between this detection and the next non-detection.
+
+of our fits. The reduced chi-squared values are often
+slightly greater than 1 indicating that our errors are likely
+underestimated, despite our use of empirical estimates
+for the measurement errors at each indvidual wavelength
+as described in Section 2.3. In addition, the apparent
+small discontinuity at 5000 K in some of our reduced
+chi-squared plots is due to a change in the λref used to
+calculate the optical depth grid in the PHOENIX models
+(Husser et al. 2013). Differences in the shape of the χ2
+curve for targets having similar effective temperatures
+are likely due to different observing conditions.
+4. DISCUSSION
+4.1. Systems with No AO- or RV-Companion Detections
+
+Here, we list the systems which have a candidate companion detected by the NIRSPEC survey alone.
+4.1.1. HAT-P-17
+
+As shown in Figure 3, the model fit is significantly improved by the presence of a 3900+200
+−300 K companion in
+the HAT-P-17 system. According to the size of the NIRSPEC slit, this companion has a projected separation
+of less than about 36 AU. Our AO survey would only
+have detected a 3900 K companion if it were outside 60
+AU. We also obtained a second spectrum of HAT-P-17
+(Fig. 4) on a different night in order to make sure that
+the candidate companion was reliably detected in both
+data sets. We find consistent results from both nights albeit with varying significance, and report the stronger of
+the two detections in Table 3. If the projected separation
+
+8
+
+Piskorz et al.
+
+HAT-P-17, Teff=5345K, Tcomp=3900K
+
+WASP-2, Teff=5255K, Tcomp=3800K
+
+1.14
+1.13
+1.12
+
+1.13
+1.12
+1.11
+1.10
+1.09
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-10, Teff=4974K, Tcomp=4000K
+
+1.20
+
+1.12
+
+1.10
+
+1.08
+
+HAT-P-18, Teff=4790K, Tcomp=4000K
+
+1.06
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-13, Teff=5720K, Tcomp=3900K
+
+1.21
+
+1.34
+1.33
+1.32
+1.31
+
+XO-5, Teff=5370K, Tcomp=3500K
+
+1.20
+
+1.17
+
+WASP-8, Teff=5570K, Tcomp=3600K
+Reduced Chi-Squared
+
+1.51
+
+1.08
+1.07
+1.06
+1.05
+1.04
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+1.18
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-4, Teff=6687K, Tcomp=3900K
+Reduced Chi-Squared
+
+1.21
+
+1.19
+
+1.16
+
+1.09
+
+1.22
+
+1.20
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+1.25
+
+1.23
+
+1.22
+
+WASP-22, Teff=5958K, Tcomp=3700K
+
+1.30
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+1.24
+
+1.24
+
+1.21
+Reduced Chi-Squared
+
+1.22
+
+1.26
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-34, Teff=6442K, Tcomp=3600K
+Reduced Chi-Squared
+
+1.23
+
+1.28
+
+1.20
+
+1.35
+
+1.24
+
+1.30
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+1.26
+1.25
+
+0.96
+
+1.32
+Reduced Chi-Squared
+
+1.25
+
+0.98
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-26, Teff=5142K, Tcomp=4000K
+Reduced Chi-Squared
+
+Reduced Chi-Squared
+
+1.30
+
+1.00
+
+0.94
+
+1.14
+
+1.35
+
+1.02
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+1.40
+
+Reduced Chi-Squared
+
+1.04
+Reduced Chi-Squared
+
+1.15
+
+1.11
+
+Reduced Chi-Squared
+
+HAT-P-22, Teff=5367K, Tcomp=3900K
+
+1.14
+Reduced Chi-Squared
+
+Reduced Chi-Squared
+
+1.16
+
+1.50
+1.49
+1.48
+1.47
+1.46
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+Figure 3. Twelve systems with cool candidate companions that pass our detection threshold as given in Table 3. See Fig. 2 caption
+for more information. We plot these systems in order of decreasing strength of detection, moving from left to right and top to bottom.
+HAT-P-17, WASP-2, and WASP-22 were observed twice, and we show the stronger of the two detections here (see Fig 4 for comparison).
+We independently resolve the companion to WASP-2 in our AO imaging, as discussed in Section 4.2.1.
+
+Friends of Hot Jupiters III: NIRSPEC
+
+Reduced Chi-Squared
+
+WASP-2, Teff=5255K, Tcomp=3800K
+1.24
+
+1.20
+1.18
+1.16
+1.14
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+HAT-P-17, Teff=5345K, Tcomp=3400K
+Reduced Chi-Squared
+
+4000 K companion injected into its spectrum as shown
+in Fig. 2.
+4.1.3. HAT-P-18
+
+1.22
+
+1.12
+
+1.26
+1.25
+1.24
+
+For the HAT-P-18 system, we detect a candidate companion with an effective temperature of 4000+200
+−200 K and
+projected separation less than about 66 AU. Our AO survey would only have been sensitive to a 4000K companion
+if it were outside 140 AU.
+We note
+ that this star is relatively active with
+0
+log RHK
+=-4.799 (Knutson et al. 2010), and it is therefore likely that the observed minimum is due to spots on
+the visible face of the star. Previous studies (Frasca et al.
+2005; Pont et al. 2008; Sing et al. 2011) have shown that
+these star spots typically have temperatures 500-1000 K
+cooler than that of the primary star, in good agreement
+with the temperature difference observed in this system.
+4.1.4. HAT-P-34
+
+In the HAT-P-34 system, we find a 3600+150
+−250 K candidate companion with a projected separation less than
+about 103 AU. Such a companion would have been undetectable in our AO survey.
+
+1.23
+1.22
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+WASP-22, Teff=5958K, Tcomp=3500K
+2.850
+Reduced Chi-Squared
+
+9
+
+2.845
+2.840
+2.835
+
+2500 3000 3500 4000 4500 5000 5500
+Companion Temperature [K]
+
+Figure 4. A second epoch of data for WASP-2, HAT-P-17, and
+WASP-22 (see fig. 3 caption for more information). For HATP-17 and WASP-22 the blue dotted line represents the effective
+temperature of the best-fit two-star model. For WASP-2, the blue
+dotted line shows the best-fit two-star model effective temperature
+suggested by the analysis of the July 2013 data. The companion
+in this system is resolved in our AO images and has a projected
+separation of 0.73”, thus it will only be detected in cases where the
+slit is effectively parallel to the position angle of the two stars. This
+changing slit orientation may also explain the varying detection
+strengths for HAT-P-17 and WASP-2.
+
+of the companion is comparable to that of the NIRSPEC
+slit width, the strength of the detection will vary depending on the slit orientation relative to the position angle
+of the binary.
+4.1.2. HAT-P-26
+
+For HAT-P-26, we are careful to calculate the improvement in ∆χ2red due to the presence of the cooler companion after subtracting off the residual slope due to the
+primary star, as shown by the dotted line in Figure 3.
+We detect a candidate companion in this system having an effective temperature of 4000+100
+−350 K and a projected separation less than 54 AU. A companion having
+this temperature would not have been detectable by our
+AO survey. The shape of our χ2red curve for this star is
+analogous to that of the non-detection HAT-P-15 with a
+
+4.1.5. XO-5
+
+We detect a candidate companion in the XO-5 system
+having an effective temperature of 3500+250
+−150 K and a projected separation less than about 104 AU. Our AO survey
+was unable to detect such a cool companion.
+4.2. Systems with AO-Detected Companions
+We check to see if any of our spectroscopically detected
+candidate companions are detected independently in the
+AO imaging survey presented in Ngo et al. (2015). We
+obtained our data in parallel with the AO survey, and
+so did not have any prior knowledge of the positions of
+resolved stellar companions in these systems that could
+have been used to determine the optimal slit position angle in the sky. Because NIRSPEC has a slit width of 0.4”,
+we expect that we are only sensitive to companions with
+projected separations smaller than 0.2-0.4” unless they
+happened to be aligned along the slit in our NIRSPEC
+observations. We identify three systems with both resolved AO companions and candidate spectroscopic companions, and discuss them each individually below.
+4.2.1. WASP-2
+
+An AO companion to WASP-2 was detected first
+on July 27 2012 and June 22 2013 with an average
+Teff =3513±28 K and separation of 0.73”±0.0015” (Ngo
+et al. 2015). Although this projected separation is larger
+that the NIRSPEC slit width of 0.4”, we expect the companion would still be detectable if it happened to fall
+along the direction of the slit in our NIRSPEC observations. This appears to be the case, as we detect a
+stellar companion with Teff =3800+300
+−350 K in our UT 27
+August 2012 observation. We also obtained a second
+spectrum of WASP-2 (Fig. 4) on a different night and
+list the stronger of the two detections in Table 3. Since
+the projected separation is known to be greater than the
+size of the NIRSPEC slit, it is likely that varying amounts
+of companion starlight were gathered on the two nights,
+producing model fits of differing qualities.
+
+10
+
+Piskorz et al.
+
+This is the only system in which we independently
+detect the companion using both spectroscopy and AO
+imaging, and we therefore use this system to determine
+an empirical threshold for spectroscopic detections. The
+∆χ2red for the companion in the system is 0.01, and we
+therefore adopt a cutoff of 0.005 for determining our list
+of candidate companions in Table 3.
+4.2.2. HAT-P-10
+
+We detect a bound companion to this star in our
+K band AO imaging with an effective temperature
+of Teff =3494±37 K and a projected separation of
+0.36”±0.0015” (Ngo et al. 2015). Although the projected separation of this companion is smaller than the
+NIRSPEC slit width, we do not detect it in our spectroscopic observations. As shown in Table 2 our injection
+and recovery tests indicate that the companion in this
+system falls below our detection threshold for this technique. Additionally, if the position angle of the binary
+companion was perpendicular to the slit and the primary
+star was located in the middle of the slit, the companion
+may still have fallen outside the slit aperture.
+Although we do not independently recover the AO
+companion in this system, we do find a minimum in our
+two-star fits at an effective temperature of 4000+200
+−200 K.
+Similar to
+HAT-P-18, HAT-P-10 is relatively active with
+
+0
+=-4.82 (Knutson et al. 2010). Therefore, it is
+log RHK
+likely that the observed chi-squared minimum is due to
+spots on the visible face of the star.
+4.2.3. WASP-8
+
+An AO-companion to WASP-8 was detected on July 27
+2012 and August 19 2013 with an average Teff =3591±157
+K and separation of 4.50”±0.0026” (Ngo et al. 2015).
+The separation between WASP-8 and its stellar companion is much larger than the width of the NIRSPEC slit,
+and it is therefore unlikely that this companion would
+contribute to our measured NIRSPEC spectrum. Although we identify a weak minimum in our spectroscopic
+analysis corresponding to a companion with an effective
+temperature of 3600+350
+−250 K, this minimum falls below our
+empirical cutoff for a significant detection.
+4.3. Systems with RV-Detected Companions
+
+Here, we ask whether or not the candidate spectroscopic companions could have caused the RV trends. We
+therefore consider whether or not any of the candidate
+spectroscopic stellar companions detected in this study
+might be responsible for the radial velocity accelerations
+reported in Knutson et al. (2014).
+For the systems where the mass of NIRSPEC candidate companion is consistent with the measured radial
+velocity trend, we calculate the system’s likely angle from
+face-on given by
+γ̇a2c
+sinθ =
+(4)
+GMc
+as in Winn et al. (2009), where γ̇ is the RV trend measured by Knutson et al. (2014), Mc is the mass of the
+NIRSPEC candidate companion calculated from Teff according to Baraffe et al. (2003), and ac is the candidate
+companion’s semi-major axis. This latter value is the
+least well-known and only vaguely constrained by the
+size of the NIRSPEC slit.
+
+4.3.1. HAT-P-22
+
+In Knutson et al. (2014) we reported a radial velocity acceleration due to a companion with M sini between
+0.7-125 MJup and semi-major axis of 3.0-28 AU (1σ constraints), where upper limits on the companion mass and
+orbit were calculated based on the AO non-detection.
+We report a candidate spectroscopic companion in this
+system with an effective temperature of 4000+250
+−400 K, corresponding to a mass of 660+75
+M
+and
+a
+maximum
+Jup
+−175
+projected separation of 33 AU (0.4”). According to equation 4, if this companion has an orbital semi-major axis
+less than 33 AU it must have a face-on orbit in order to
+be consistent with the observed RV trend. It is also possible that the companion is located at larger semi-major
+axes, but was observed at a time when it had a relatively
+small projected separation and/or small radial velocity
+slope.
+4.3.2. HAT-P-10
+
+In Knutson et al. (2014) we detected a long-term radial
+velocity acceleration in the HAT-P-10 system, which was
+consistent with having been caused by a directly imaged
+AO companion reported in Ngo et al. (2015). As discussed in Section 4.2.2, the NIRSPEC detection is likely
+an indication of stellar activity.
+4.3.3. HAT-P-13
+
+HAT-P-13 has two companions detected with RV. The
+first, HAT-P-13c, has an M sini of 14.23-15.18MJup and a
+semi-major axis of 1.24-1.28 AU (1σ constraints). HATP-13d has an M sini of 15-200 MJup and a semi-major
+axis of 12-37 AU (1σ constraints). Our candidate spectroscopic companion has an effective temperature of
++0.086
+3900+300
+−350 K, which corresponds to a mass of 0.602−0.179
++91
+M or 630−187 MJup , and projected separation . 85.6
+AU. If the candidate spectroscopic companion were HATP-13d identified by our RV survey, then it must have an
+inclination within 5◦ of face-on. However, Winn et al.
+(2010) argue that this system is likely coplanar, as otherwise the influence of the outer companions would tend
+to misalign the orbit of the inner transiting hot Jupiter
+with respect to the star’s spin axis. They find that the innermost planet’s orbit is well-aligned with the star’s spin
+axis, suggesting that the M sini values of the outer two
+companions are likely close to their true masses. For the
+same reason we argue here that any outer stellar companion must also be coplanar with the orbits of the planets
+in this system. This constraint might be relaxed if the
+stellar companion was distant enough that Kozai-type
+oscillations would not occur (see Ngo et al. 2015 and references therein), but this would require that the system
+was observed at a time when the projected separation between the companion and the primary was small in order
+to remain consistent with both our spectroscopic detection and our non-detection in AO images of this system.
+If we require the companion to be coplanar with the inner planets, then our radial velocity measurements allow
+us to rule out scenarios where the stellar companion is
+located interior to 40 AU on a high inclination orbit.
+4.3.4. WASP-22
+
+Friends of Hot Jupiters III: NIRSPEC
+We detect a radial velocity acceleration in this system
+corresponding to a companion with M sini between 7500 MJup and a semi-major axis between 6-40 AU. The
+candidate spectroscopic companion in this system has an
+effective temperature of 3700+150
+−300 K, which corresponds
++0.063
+to a mass of 0.523−0.253 M or 548+66
+−266 MJup , and separation . 120 AU. We therefore conclude that our spectroscopic candidate could have caused the radial velocity
+acceleration measured in this system if it is on an orbit
+within 10◦ of face-on. We also obtained a second spectrum of WASP-22 (Fig. 4) on a different night in order to
+make sure that the candidate companion was reliably detecetd in both data sets. We find consistent results from
+both nights albeit with varying significance, and report
+the stronger of the two detections in Table 3.
+4.4. Detections below Empirical Threshold for
+
+Significance
+Here we discuss the results for the systems showing
+marginal detections of a companion star in order to determine the effectiveness of our threshold of ∆χ2red ≥
+0.005.
+4.4.1. HAT-P-4
+
+The radial velocity companion in this system is constrained to have M sini between 1.5-310 MJup and a semimajor axis of 5-60 AU (1σ constraints). We identify a
+marginally significant spectroscopic signal corresponding
+to a stellar companion with an effective temperature of
++0.123
+3900+450
+or 631+129
+−400 K and a mass of 0.602−0.224 M
+−236
+MJup at a projected separation of less than 120 AU. If
+the RV signal is caused by this companion, then it must
+either be located in a short-period orbit within 4◦ of faceon, or on a more distant orbit with a small projected
+separation and/or small radial velocity slope.
+4.4.2. WASP-8
+
+The radial velocity acceleration in this system displays significant curvature, and we are therefore able
+to place relatively tight constraints on the mass and
+orbital separation of the companion responsible for the
+acceleration. In this case we find that the companion
+has M sini between 6.3-10.7 MJup , and we therefore
+conclude that it is most likely a low-mass brown dwarf
+or planetary companion. Our candidate spectroscopic
+companion in this system is a relatively weak detection
+and has an effective temperature of 3600+350
+−250 K and a
+projected separation of less than 35 AU. Therefore, if
+this NIRSPEC companion candidate is in fact a true
+companion, then the NIRSPEC companion is not the
+same as the RV companion. We also detect an AO companion in this system with a temperature of 3590 K and
+a projected separation of 4.50”, which is too large to be
+detected in our NIRSPEC observation. It seems unlikely
+that this system would contain a hot Jupiter, an outer
+planetary or brown dwarf companion, and two stellar
+companions with widely varying orbital separations,
+and we therefore conclude that the NIRSPEC detection
+in this system is unlikely to be real. This would not
+be surprising, as this is the weakest of the candidate
+companion detections listed in Table 3.
+
+11
+
+Given the specious nature of the candidate companion
+in the WASP-8 system, we assert our empirical detection
+theshold of ∆χ2red ≥ 0.005 is a reasonable lower limit for
+identifying candidate companions in these systems.
+5. FALSE DETECTIONS DUE TO STAR SPOTS
+
+We identify the spectroscopic signal of star spots in
+the spectra of HAT-P-18 and HAT-P-10, as discussed in
+sections 4.1.3 and 4.2.2. Converting the area ratio for
+each star and its “candidate companion” suggests that
+the fraction of the stellar surface covered by star spots
+is 39% and 37% for HAT-P-18 and HAT-P-10, respectively. This level of star spot coverage is somewhat high,
+although not unheard of (e.g. Jackson and Jeffries 2013).
+In an attempt to gain more specific information on the
+fraction of these stars covered by star spots, we vary the
+contribution of the cool star spectrum to the two-star
+model. However, we find that there is no clear minimum
+separate from that of the stellar effective temperature.
+This suggests that the temperature of the star spots is
+degenerate with their fractional area over the range of
+effective temperatures considered in our fits.
+We next consider the candidate companions around the
+other stars in our sample. If we attribute these spectroscopic signals to star spots we find that the fractional flux
+contributions of the candidate companions correspond to
+star spot coverage fractions between 9-37%. Although we
+cannot distinguish between star spots and low mass companions on the basis of our spectra alone, we consider it
+unlikely that all of the candidate companions presented
+in this paper are in fact due to stellar activity. HAT-P-18
+and HAT-P-10 are relatively active stars with relatively
+low effective temperatures. As shown in Figure 5, the remaining systems with candidate companions appear
+to
+
+0
+be relatively quiet stars as measured by log RHK
+, with
+the caveat that this index may not be a reliable activity indicator for stars with effective temperatures greater
+than 6000-6200 K (e.g., Knutson et al. 2010). Furthermore, the candidate companion temperatures implied by
+our fits to these quiet stars are much cooler than would
+be expected for star spots. We therefore conclude that
+HAT-P-10 and HAT-P-18 are the only systems in which
+our detection of a candidate companion can plausibly be
+explained as stellar activity.
+6. COMPANION FRACTION
+
+Although our candidate spectroscopic companions still
+require additional confirmation, we can nonetheless calculate an upper limit to the companion fraction in our
+sample corresponding to the case where all candidates are
+confirmed as real. These companions have Teff = 35004000 K and projected separations less than 125 AU. We
+exclude the seven cool stars listed in Section 3 from this
+calculation, as our NIRSPEC observations are not sensitive to low-mass stellar companions in these systems. Of
+the systems with candidate companion detections, we exclude HAT-P-10 and HAT-P-18 as the detections in these
+systems are likely due to stellar activity. We also exclude
+HAT-P-4 and WASP-8 as the detections in these systems
+fall below our empirical threshold for significance, and
+WASP-2 as AO imaging indicates that the companion
+in this system has a projected separation greater than
+0.4”. We find an uncorrected binary fraction of 18% ±
+6% for the full survey sample, 20% ± 9% for the subset of
+
+12
+
+Piskorz et al.
+
+Companion Temperature [K]
+
+4200
+
+Quiet Targets
+Active Targets
+Star Spot Temperatures
+
+4000
+
+3800
+
+3600
+
+3400
+4500 5000 5500 6000 6500
+Stellar Effective Temperature [K]
+Figure 5. Effective temperatures of the twelve
+targets and their
+
+
+0
+candidate companions. Targets having log RHK
+< -4.9 are classified as quiet stars and plotted as black filled triangles. HAT-P-10
+and HAT-P-18 have log(R’) > -4.9 indicating moderate levels of activity, and are shown as red filled circles in this plot. The shaded
+region represents the expected star spot temperatures as a function
+of stellar effective temperature according to Frasca et al. (2005),
+Pont et al. (2008), and Sing et al. (2011).
+
+short period gas giant planets with eccentric and/or misaligned orbits, and 25% ± 9% for the subset of planets
+with apparently well-aligned and circular orbits.
+In order to correct for survey incompleteness we must
+make some assumptions about the properties of the underlying population of stellar companions in our target
+sample. We consider two scenarios, including one where
+the detected companions are all on wide orbits similar
+to those of the companions detected in our previous AO
+survey (Ngo et al. 2015), but happen to be observed at
+a time when they have a small projected separation. We
+also consider a scenario in which the companions are on
+orbits that are too close in to have been detected by our
+AO survey but far enough out to be consistent with a
+non-detection in our radial velocity survey (Knutson et
+al. 2014). For each underlying population, we calculate
+our sensitivity Si for each survey target i to companions
+having effective temperatures within the ranges shown
+in Table 2 and projected separations less than 0.4” at
+the time of observation. We compute the likelihood L of
+obtaining our specific observations as follows:
+L(η) =
+
+N
+Y
+
+(Si η)di (1 − Si η)(1−di )
+
+(5)
+
+i=1
+
+where η is the true/intrinsic companion fraction and
+di =1 for systems with NIRSPEC detections and di = 0
+for systems without NIRSPEC detections.
+6.1. Are these companions drawn from the population of
+
+wide companions detected in previous surveys?
+In this scenario we assume that the observed NIRSPEC
+companions are part of the same population as the wide-
+
+separation companions detected in our AO survey. In
+this case the NIRSPEC companions would be located on
+relatively wide orbits, but happen to be observed at a
+time when they have projected separations of less than
+0.4”. We calculate our sensitivity Si to this population
+for each target star by generating 106 simulated binary
+companions with orbital elements and mass ratio distributions drawn from field star surveys (Raghavan et al.
+2010) and periods between 104 and 107.5 days, as described in Ngo et al. (2015). We then determine the
+fraction of these simulated companions that would have
+been detected by our NIRSPEC observations.
+For this population, we find that our average survey
+sensitivity is 28% with a standard deviation of 9%. If
+we assume an intrinsic companion fraction of 49% ± 9%
+as reported in Ngo et al. (2015), then we would expect
+to detect companions in 13% ± 5% of the systems in our
+NIRSPEC sample. This is entirely consistent with our
+actual raw companion fraction of 18% ± 6%, which is in
+fact an upper limit predicated on the assumption that
+all of the candidate companions are real. We therefore
+conclude that our data do not require these systems to
+have an additional population of close-in stellar companions, but are instead consistent with being drawn from
+the same population of wide-separation companions detected in our previous AO survey.
+Using equation 5 and assuming that the underlying
+population has the same mass ratio and period distribution as the AO sample, we find that the corrected
+companion fraction is ηT = 58% ± 19%, consistent with
+the 49% ± 9% companion fraction from our AO survey. The corrected companion fraction for the subset
+of planets with misaligned and/or eccentric orbits is
+ηM = 51% ± 30%, and for well-aligned planets on circular orbits is ηC = 65% ± 30%. These occurrence rates
+are consistent with one another and suggest that there is
+no obvious preference for misaligned hot Jupiter systems
+to have stellar companions drawn from the AO sample.
+6.2. Are these companions drawn from the population of
+
+intermediate companions detected in field star
+surveys?
+We next consider whether or not the candidate companions detected in this survey might be a field star population of intermediate-period companions located too
+close in to be detectable in AO images and too far out to
+be detected with with radial velocity monitoring. We calculate the sensitivity of our survey to this population by
+simulating 106 binary companions with orbital elements
+and mass ratio distributions drawn from Raghavan et al.
+(2010). We only consider systems with periods less than
+104 days (i.e., interior to our cutoff for the AO survey)
+and those which do not create detectible RV trends. In
+our formulation, a binary system has no detectable RV
+trend if the following criterion is satisfied:
+GMsim sinθ
+< γ̇i + 3σγ̇i
+a2sim
+
+(6)
+
+where Msim and asim are the mass and semi-major axis
+of the simulated binary companion and θ is the angle
+from face-on, as in equation 4. γ̇i is the RV trend slope
+measured for system i in Knutson et al. (2014) and σγ̇i
+is the error on that measurement.
+
+Friends of Hot Jupiters III: NIRSPEC
+For this population, we find that our average survey
+sensitivity is 49% with a standard deviation of 14%.
+This corresponds to a completeness-corrected companion fraction ηT = 34% ± 11% for the total sample,
+ηM = 29% ± 17% for the misaligned sample, and ηC =
+38% ± 17% for the control sample. As before, we conclude that there is no detectable correlation between the
+presence of a stellar companion and the orbital properties
+of the transiting gas giant planet. We find that stellar
+companions that meet these two criterion typically have
+semi-major axes between 0.4 - 12.1 AU. Of field stars
+surveyed by Raghavan et al. (2010), 17% ± 2% had companions in this semi-major axis range. We therefore conclude that, if these companions are drawn from a unique
+imtermediate period sample, our upper limit on the companion fraction for this population is consistent with the
+rates for field stars with comparable separations.
+7. CONCLUSION
+
+We perform a spectroscopic search of fifty hot Jupiter
+host stars in order to search for blended lines due to
+cool stellar companions with projected separations of less
+than 0.4”. We detect eight candidate companions having
+effective temperatures ranging from 3500-4000 K. This
+method is complementary to our previous AO imaging
+survey of these same systems, which was sensitive to companions with projected separations larger than 0.4-0.5”.
+It also allows us to determine whether or not any of the
+radial velocity trends in these systems might be due to
+high inclination stellar binaries as opposed to planetary
+or brown dwarf companions. Our detection sensitivity
+and corrected companion fractions are consistent with
+a scenario in which all of the observed companions are
+located at larger orbital separations consistent with the
+population of companions detected in our previous AO
+survey. Our results are also consistent with a scenario in
+which the observed companions are located at intermediate separations (0.4-12 AU) with a frequency comparable
+to that of field stars.
+Regardless of the underlying population model, we find
+no evidence for a correlation between the presence of a
+spectroscopic stellar companions and the spin-orbit misalignment or orbital eccentricity of the transiting gas giant planets in these systems. Other surveys have suggested that misaligned hot Jupiters preferentially orbit
+stars having Teff > 6200 K (Winn et al. 2010). We note
+that hot stars also have higher intrinsic binary fractions
+(e.g., Duchene & Kraus 2013), which might lead to a spurious correlation between spin-orbit alignment and stellar
+multiplicity if most of our misaligned planets are located
+preferentially around hot stars. We selected our sample
+of well-aligned planets on circular orbits to have approximately the same distribution of stellar masses as our sample of misaligned and/or eccentric planets (see section 2.1
+of Knutson et al. (2014)) in order to ensure that this was
+not an issue. We also note that this study identifies only
+one system with Teff > 6200 K containing a candidate
+companion, providing additional confirmation that our
+results are unaffected by this correlation. Other studies
+have suggested that tides can remove non-zero obliquities
+for planets orbiting stars cooler than 6200 K (Spalding
+& Batygin 2015), although planets orbiting hotter stars
+with less efficient tides should still retain their primordial
+spin-orbit alignments. In Ngo et al. (2015) we addressed
+
+13
+
+this issue by repeating our spin-orbit alignment correlation test for the subset of stars hotter than 6200 K, and
+found no evidence for a correlation between spin-orbit
+alignment and stellar multiplicity. Although we could in
+theory repeat this analysis with our new sample of candidate companions, in practice we are limited in this case
+by the small number of companions detected in this survey. If misaligned orbits are instead the results of a primordial misalignment in the protoplanetary disk (Spalding & Batygin 2014), the stellar companions responsible
+for the misalignment might have been lost to dissolution
+or exchange in the cluster, therefore weakening the observed correlation between spin-orbit misalignment and
+the presence of a stellar companion at the current epoch.
+Finally, there would be no correlation between companion stars and misaligned planets if misalignment were
+caused by magnetic torque (Lai et al. 2011) or turbulent accretion (Bate et al. 2010; Fielding et al. 2014),
+neither of which require the presence of a stellar companion. Although our data appear to be consistent with
+this hypothesis, these models are unable to reproduce the
+observed obliquity distribution for short-period gas giant
+planets (Spalding et al. 2014).
+An independent confirmation of these spectroscopic detections would allow us to reliably calculate the statistical significance of our spectroscopic detections and to
+combine the results of this study with our previous RV
+and AO surveys in order to provide an improved estimate of the stellar multiplicity rate for these systems.
+As shown in Teske et al. (2015), combined direct imaging
+and spectroscopic surveys provide an unparalleled look
+at the properties of stellar companions in these systems.
+In the future we plan to obtain high-contrast imaging
+follow-up observations using angular differential imaging
+on NIRC2 at Keck (Marois et al. 2006) and the Differential Speckle Survey Instrument at Gemini Observatory
+(Horch et al. 2009), which will achieve better constrasts
+at small separations than our previous K band AO images with NIRC2. Because our candidate spectroscopic
+companions have negligible radial velocity offsets from
+the primary and are not typically detected by long-term
+radial velocity monitoring of the host star, we conclude
+that they are unlikely to have very small orbital separations and therefore should be resolvable with improved
+high-contrast imaging. In systems where we are able to
+directly resolve the candidate spectroscopic stellar companions, we will be able to place improved constraints on
+their masses and orbits.
+The authors would like to thank John Johnson for helpful discussions contributing to this paper. The authors
+wish to recognize and acknowledge the very significant
+cultural role and reverence that the summit of Mauna
+Kea has always had within the indigenous Hawaiian community. We are most fortunate to have the opportunity
+to conduct observations from this mountain. The data
+presented herein were obtained at the W.M. Keck Observatory, which is operated as a scientific partnership
+among the California Institute of Technology, the University of California and the National Aeronautics and
+Space Administration. The Observatory was made possible by the generous financial support of the W.M. Keck
+Foundation.
+
+14
+
+Piskorz et al.
+REFERENCES
+
+Adams, E.R., Ciardi, D.R., Dupree, A.K. et al. 2012, AJ, 144, 42
+Albrecht, S., Winn, J. N., Johnson, J. A., et al. 2012b, ApJ, 757,
+18
+Anderson, D. R., Hellier, C., Gillon, M., et al. 2010, ApJ, 709, 159
+Anderson, D. R., Collier Cameron, A., Gillon, M., et al. 2011,
+A&A, 534, A16
+Bakos, G. A.,Pál, A., Torres, G., et al. 2009b, ApJ, 696, 1950
+Bakos, G. A., Torres, G.,Pál, A., et al. 2010, ApJ, 710, 1724
+Bakos, G. Á., J. Hartman, G. Torres, et al. 2011, ApJ, 742, 116
+Bakos, GÁ , JD Hartman, G Torres, et al. 2012, AJ, 144, 19
+Baraffe, I., Chabrier, G., Allard, F., & Hauschildt, P. H. 1998,
+A&A, 337, 403
+Barclay, T., Huber, D., Rowe, J. F., et al. 2012, ApJ, 761, 53
+Bardalez Gagliuffi, D. C., Burgasser, A. J., Gelino, C. R., et al.
+2014, AJ, 794, 143
+Bate, M. R., Lodato, G., & Pringle, J. E. 2010, MNRAS, 401,
+1505
+Batygin, K., Morbidelli, A., & Tsiganis, K. 2011, A&A, 533, A7
+Batygin, K. 2012, Nature, 491, 418
+Beaugé, C., & Nesvorný, D. 2012, ApJ, 751, 119
+Bechter, E. B., Crepp, J. R., & Ngo, H. et al. 2014, ApJ, 788, 2
+Bergfors, C., Brandner, W., Daemgen, S., et al. 2013, MNRAS,
+428, 182
+Birkby, J. L., de Kok, R. J., & Brogi, M. et al. 2013, MNRAS,
+436, L35
+Bodenheimer, P., Hubickyj, O., & Lissauer, J. J. 2000, Icarus,
+143, 2
+Bonfils, X., Delfosse, X., Udry, S., et al. 2005, A&A, 442, 635
+Bonnell, I.A., Smith, K.W., Davies, M.B. et al. 2001, MNRAS,
+322, 859
+Boogert, A. C. A., Blake, G. A., & Tielens, A. G. G. M. 2002,
+ApJ, 577, 271
+Brown, D. J. A., Collier Cameron, A., Diaz, R. F., et al. 2012b,
+ApJ, 760, 139
+Buchhave, L. A., Bakos, G. Á., Hartman, J. D., et al. 2010, ApJ,
+720, 1118
+Buchhave, L. A., Bakos, G. Á, Hartman, J. D., et al. 2011, ApJ,
+733, 116
+Burgasser, A. J., Cruz, K. L., Cushing, M., et al. 2010a, ApJ,
+710, 1142
+Burke, C. J., McCullough, P. R., Valenti, J. A., et al. 2007, ApJ,
+671, 2115
+Carter, J. A., Winn, J. N., Gilliland, R., & Holman, M. J. 2009,
+ApJ, 696, 241
+Cheetham, A.C., Kraus, A.L., Ireland, M.J., et al. 2014,
+ApJ(accepted), arXiv:1509.05217
+Christian, D. J., Gibson, N. P., Simpson, E. K., et al. 2009,
+MNRAS, 392, 1585
+Claret, A . 2010, A&A, 529, A79
+Dawson, R.I., & Murray-Clay, R.A. 2013, ApJ, 767, L24
+de Mooij, E.J.W., Brogi, M., de Kok, R.J., et al. A&A 538, A46
+(2012)
+Doyle, L.R., Carter, J.A., Fabrycky, D.C., et al. 2011, Science,
+333, 1602
+Doyle, A. P., Smalley, B., Maxted, P. F. L., et al. 2013, MNRAS,
+428, 3164
+Duchene, G., & Kraus, A. 2013, ARA&A, 51, 269
+Duquennoy, A., & Mayor, M. 1991, A&A, 248, 485
+Eggenberger, A., Udry, S., Chauvin, G., et al. 2007, A&A, 474,
+273
+Fabrycky, D., & Tremaine, S. 2007, ApJ, 669, 1298
+Fielding, D. B., McKee, C. F., Socrates, A., Cunningham, A. J.,
+& Klein, R. I. 2014, MNRAS, 450, 3
+Frasca, A., K. Biazzo, S. Catalano, et al. 2005, A&A, 432, 2
+Gibson, N. P., Pollacco, D., Simpson, E. K., et al. 2008, A&A,
+492, 603
+Goldreich, P., & Tremaine, S. 1980, ApJ, 241, 425
+Gray, D.F. 2005, The Observation and Analysis of Stellar
+Photospheres. Cambridge University Press, Cambridge, 3
+edition
+Guenther, E.W., Fridlund, M., Alonso, R. et al. 2013, A&A, 556,
+75
+Hao, W., Kouwenhoven, M.B.N., & Spurzem, R. 2013, MNRAS,
+433, 867
+
+Hartman, J. D., Bakos, G. Á., Torres, G., et al. 2009, ApJ, 706,
+785
+Hartman, J. D., Bakos, G. Á., Torres, G., et al. 2011c, ApJ, 742,
+59
+Hellier, C., D. R. Anderson, M. Gillon, et al. ApJ, 690, L89
+Horch, E. P., Veillette, D. R., Galle, R. B., et al. 2009, AK, 137, 6
+Howard, A. W., Bakos, G. Á., Hartman, J., et al. 2012, ApJ, 749,
+134
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013, A&A,
+553, A6
+Jackson, R.J., & Jeffries, R.D. 2008, MRNAS, 431, 2
+Johns-Krull, C. M., McCullough, P. R., Burke, C. J., et al. 2008,
+ApJ, 677, 657
+Johnson, J. A., Winn, J. N., Cabrera, N. E., & Carter, J. A.
+2009b, ApJL, 692, L100
+Johnson, J. A., Winn, J. N., Bakos, G. Á., et al. 2011, ApJ, 735,
+24
+Joshi, Y. C., Pollacco, D., Collier Cameron, A., et al. 2009,
+MNRAS, 392, 1532
+Kipping, D. M., Bakos, G. Á., Hartman, J., et al. 2010, ApJ, 725,
+2017
+Kipping, D. M., Hartman, J., Bakos, G. Á., et al. 2011, AJ, 142,
+95
+Kley, W. & Nelson, R.P. 2012, ARA&A, 50, 211-249
+Knutson, H. A., Howard, A. W., & Isaacson, H. 2010, ApJ, 720,
+1569
+Knutson, H. A., B. J. Fulton, B. T. Montet et al. 2014, ApJ, 785,
+126
+Kolbl, R., G. W. Marcy, H. Isaacson, et al. 2015, AJ, 149, 18
+Kovacs, G., Bakos, G. Á., Torres, G., et al. 2007, ApJL, 670, L41
+Kovacs, G., Bakos, G. Á., Hartman, J. D., et al. 2010, ApJ, 724,
+866
+Kraus, A. L., M. J. Ireland, L. A. Hillenbrand, et al. 2012, ApJ,
+745, 19
+Lai, D., Foucart, F., & Lin, D. N. 2011, MNRAS, 412, 4
+Latham, D. W. , G. Á. Bakos, G. Torres, et al. 2009, ApJ, 704, 2
+Law, N. M., Morton, T., Baranec, C., et al. 2014, ApJ, 791, 35
+Lee, E. J., Chiang, E., Ormel, C.W. 2014, ApJ, 797, 95
+Lillo-Box, J, Barrado, D., Buoy, H. 2012, A&A, 546, 10
+Lin, D. N. C., Bodenheimer, P., & Richardson, D. C. 1996,
+Nature, 380, 606
+Lockwood, A.C., Johnson, J.A., Bender, C.F., et al. 2014, ApJ,
+783, L29
+Malmberg, D., Davies, M. B., & Chambers, J. E. 2007, MNRAS,
+377, L1
+Mancini, L., Southworth, J., Ciceri, S., et al. 2013b, A&A, 551,
+A11
+Maness, H. L., Marcy, G. W., Ford, E. B., et al. 2007, PASP, 119,
+90
+Marois, C., Lafreniere, D., Doyon, R., et al. 2006, ApL, 641, 1
+Mayer, L., J. Wadsley, T. Quinn, et al. 2005, MNRAS, 363, 2
+McCullough, P. R., Burke, C. J., Valenti, J. A., et al. 2008,
+arXiv:0805.2921
+McLean, I. S., Becklin, E. E., Bendiksen, O., et al. 1998, Proc.
+SPIE 3354, 566
+Miller, G. R. M., A. Collier-Cameron, E. K. Simpson, et al. 2010,
+A&A, 523, A52
+Nagasawa, M., Ida, S., & Bessho, T. 2008, ApJ, 678, 498
+Naoz, S., Farr, W. M., Lithwick, Y., Rasio, F. A., &
+Teyssandier,J. 2011, Nature, 473, 187
+Ngo H., H. A. Knutson, S. Hinkley, et al. 2015, ApJ, 800, 138
+Noyes, R. W., Bakos, G. Á., Torres, G., et al. 2008, ApJL, 673,
+L79
+O’Donovan, F. T., D. Charbonneau, G. Mandushev, et al. 2009,
+ApJ, 651, 1
+Pál, A. , Bakos, G. Á., Fernandez, J., et al. 2009, ApJ, 700, 783
+Pál,A. , G. Á. Bakos, G. Torres, et al. 2010, MNRAS, 401, 4
+Pichardo, B., Sparke, L. S., & Aguilar, L. A. 2005, MNRAS, 359,
+521
+Pollack, J. , B., O. Hubickyk, P. Bodenheimer, et al. 1996, Icarus,
+124, 1.
+Pont, F. , H. Knutson, R. L. Gilliland, et al. 2008, MNRAS, 385, 1
+Queloz, D., Anderson, D. R., Collier Cameron, A., et al. 2010,
+A&A, 517, L1
+
+Friends of Hot Jupiters III: NIRSPEC
+Raghavan, D., McAlister, H. A., Henry, T. J., et al. 2010, ApJS,
+190, 1
+Sing, D. K. , F. Pont, S. Aigrain, et al. 2011, MNRAS, 416, 2
+Smalley, B., Anderson, D. R., Collier Cameron, A., et al. 2011,
+A&A, 526, A130
+Snellen, I. A. G., de Kok, R. J., de Mooij, E. J. W., & Albrecht,
+S. 2010, Nature, 465, 1049
+Southworth, J., Mancini, L., Browne, P., et al. 2013, MNRAS,
+434, 1300
+Southworth, J., Hinse, T. C., Dominik, M., et al. 2012b, MNRAS,
+426, 1338
+Sozzetti, A., Torres, G., Charbonneau, D., et al. 2009, ApJ, 691,
+1145
+Spalding, C. & Batygin, K. 2014, ApJ, 790, 1
+Spalding, C., Batygin, K., & Adams, F. C. 2014. ApJL, 797, 2
+Spalding, C. & Batygin, K. 2015, ApJ, accepted
+Spurzem, R., Giersz, M., Heggie, D.C., et al. 2009, ApJ, 697, 458
+Street, R. A., Simpson, E., Barros, S. C. C., et al. 2010, ApJ, 720,
+337
+Terquem, C. & Bertout, C. 1993, A&A, 274, 291
+Teske, J.K., Everett, M.E., Hirsch, L, et al. 2015, accepted to AJ,
+arXiv:1508.06502
+Torres, G., Bakos, G. A., Hartman, J., et al. 2010, ApJ, 715, 458
+Torres, G. 2007, ApJ, 671, 1
+Torres, G., Fischer, D. A., Sozzetti, A., et al. 2012, ApJ, 757, 161
+Triaud, A. H. M. J., Collier Cameron, A., Queloz, D., et al. 2010,
+A&A, 524, A25
+Van Eylen, V., Kjeldsen, H., Christensen-Dalsgaard, J., & Aerts,
+C. 2012, AN, 333, 1088
+
+15
+
+von Braun, K., Boyajian, T. S., Kane, S. R., et al. 2012, ApJ,
+753, 171
+Wang, J., Xie, J.-W., Fischer, D. A., et al. 2014, ApJ, 783, 4
+Wang, J., Fischer, D. A., Xie, J.-W. et al. 2014, ApJ, 791, 111
+Wang, J., Fischer, D.A., Xie, J.-W. et al. 2015, ApJ accepted,
+arXiv:1510.01964
+Welsh, W. F., Orosz, J. A., Carter, et al. 2012, Nature, 481, 475
+Wilson, D. M., Gillon, M., Hellier, C., et al. 2008, ApJL, 675,
+L113
+Winn, J. N., Holman, M. J., Torres, G., et al. 2008a, ApJ, 683,
+1076
+Winn, J. N., Fabrycky, D., Albrecht, S., & Johnson, J. A. 2010a,
+ApJL, 718, L145
+Winn, J. N., Howard, A. W., Johnson, J. A., et al. 2011, AJ, 141,
+63
+Woellert, M., Brandner, W., Bergfors, C., et al. 2015, A&A, 575,
+23
+Woellert, M. & Brandner, W. 2015, A&A, 579, 129
+Wright, J. T., G. W. Marcy, A. W. Howard, et al. 2012, ApJ, 753,
+2
+Wu, Y., & Lithwick, Y. 2010, ApJ, 735, 109
+Wu, Y., & Murray, N. 2003, ApJ, 589, 605
+Zheng et al. 2015, MNRAS, 453, 2759
+Zucker, S., & Mazeh, T. 1994, ApJ, 420, 806
+
+

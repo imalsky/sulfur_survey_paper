@@ -1,0 +1,1688 @@
+Draft version April 15, 2025
+Typeset using LATEX preprint2 style in AASTeX631
+
+Unveiling the atmosphere of the super-Jupiter HAT-P-14 b with JWST NIRISS and NIRSpec
+Rongrong Liu
+
+,1, 2, ∗ Le-Chris Wang
+
+,2, ∗ Zafar Rustamkulov
+
+,3 and David K. Sing
+
+2, 3
+
+1
+
+arXiv:2504.08903v1 [astro-ph.EP] 11 Apr 2025
+
+Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles St,
+Baltimore, MD 21218, USA
+3
+Department of Earth and Planetary Science, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD
+21218, USA
+2
+
+ABSTRACT
+We report the combined JWST NIRSpec/G395H and NIRISS/SOSS transmission spectrum of the transiting super-Jupiter HAT-P-14 b, from 0.60 µm to 5.14 µm. Initial
+analysis of these data reported a near-featureless spectrum at NIRSpec wavelengths
+range (2.87 µm to 5.14 µm) consistent with the small atmospheric scale height of the
+planet and unexplained bumps and wiggles at NIRISS wavelengths range (0.6 µm to 2.8
+µm). Here, we produce a self-consistent spectrum of HAT-P-14 b’s atmosphere with an
+up-to-date reduction. We detect H2 O (3.09 σ) both across NIRISS/SOSS wavelengths
+range and at the bluest end of NIRSpc/G395H as well as a gray cloud deck (1.90 σ). We
+constrain the atmospheric metallicity of HAT-P-14 b to be roughly Solar, with [Fe/H]
+= −0.08+0.89
+−0.98 , consistent with the planet mass-metallicity relationship. The differences
+compared to previous works are likely due to the improved STScI jwst pipeline, which
+highlights the need to reanalyze the early NIRISS/SOSS transiting exoplanet targets
+with the latest methods. As HAT-P-14 b is placed as the 805th best target for transmission spectroscopy according to Transmission Spectroscopy Metrics (TSM), our results
+showcase JWST’s unparalleled photometric precision which can easily characterize a
+thousand exoplanets’ atmospheres through transmission spectroscopy.
+
+Keywords: Exoplanet astronomy (486) — Exoplanet atmospheres (487) — Exoplanets
+(498) — Bayesian statistics (1900) — Exoplanet atmospheric composition
+(2021) — Transmission spectroscopy (2133) — James Webb Space Telescope
+(2291)
+1. INTRODUCTION
+rongrong.liu@cfa.harvard.edu
+lwang178@jhu.edu
+∗
+
+These authors contributed equally to this work.
+
+The unparalleled photometric precision and
+infrared capability of the James Webb Space
+Telescope (JWST) have enabled us to study
+exoplanet atmospheres at wavelengths never
+probed before with unprecedented precision.
+Through transmission spectroscopy, (Seager &
+Sasselov 2000; Brown 2001), JWST has dis-
+
+2
+
+Liu, Wang, Rustamkulov, & Sing
+
+covered a rich repository of chemical species
+in exoplanet atmospheres previously inaccessible (Batalha et al. 2017) and provided insights into planets’ internal structure, formation, and evolution (e.g., JWST Transiting Exoplanet Community Early Release Science Team
+et al. 2023; Ahrer et al. 2023; Rustamkulov
+et al. 2023; Alderson et al. 2023; Feinstein et al.
+2023; Sing et al. 2024; Benneke et al. 2024).
+In particular, the Near Infrared Spectrograph
+(NIRSpec) G395H mode (Birkmann et al. 2022)
+and the Near Infrared Imager and Slitless Spectrograph (NIRISS) Single Object Slitless Spectroscopy (SOSS) mode (Albert et al. 2023) are
+two workhorse modes for exoplanet atmosphere
+observations. NIRSpec/G395H provides highresolution (R ∼ 2700) spectroscopy from 2.87
+µm to 5.14 µm, which enables coverage of multiple carbon species such as CH4 , CO2 , and
+CO as well as photochemical byproducts such
+as SO2 for the first time. NIRISS/SOSS covers 0.6 µm to 2.85 µm at medium resolution
+(R ∼ 700), enabling us to measure multiple
+near-infrared H2 O bands, alkali metals such as
+Na and K, the presence of hazes, and potentially the carbon-bearing species at the reddest
+wavelengths. The synergy of NIRISS/SOSS and
+NIRSpec/G395H provides information-rich insights into exoplanet atmospheres.
+As part of the JWST commissioning program, the transiting exoplanet HAT-P-14 b
+(Torres et al. 2010) was observed by both NIRSpec/G395H (PID 1118; PI: Proffitt; Espinoza
+et al. 2023, E23 hereafter) and NIRISS/SOSS
+(PID 1541; PI: Espinoza; Albert et al. 2023,
+A23 hereafter). It is a dense (3.44 MJ ; 1.42 RJ ),
+short-period (4.6 days) planet around a bright
+(J = 9.09), low-activity F-star (Stassun et al.
+2017). Because it is massive, its scale height
+is relatively small (H ∼ 150 km), which results in only small features (a few tens of ppm)
+in its transmission spectrum. Therefore, this
+planet is an excellent target for commission-
+
+ing purposes, as a relatively featureless spectrum would be expected, and any wavelengthdependent variations are most likely because of
+instrumental effects. Despite this, water features are expected to be present in the transmission spectrum of HAT-P-14 b based on simulations (A23), with amplitudes up to 50 ppm. Initial analysis of both datasets showed some discrepancies. An analysis of the NIRSpec/G395H
+dataset for HAT-P-14 b was presented by E23,
+who concluded that the transmission spectrum
+is featureless. On the other hand, an analysis
+of the NIRISS/SOSS counterpart was presented
+by A23, who reported a transmission spectrum
+that was inconsistent with being flat. In particular, a rising slope towards the bluest wavelengths that deviates from the flat line with amplitudes of at least 100 ppm was present, and a
+”break” at 1.4 µm could not be explained.
+In this work, we reanalyze both NIRSpec/G395H and NIRISS/SOSS datasets for
+HAT-P-14 b with the latest methods to thoroughly investigate whether atmospheric features are present. We combine both datasets
+and present a panchromatic spectrum, which
+we fit with atmospheric models. We describe
+the observations and our data reduction steps
+in Section 2 and detail the light curve analysis
+in Section 3. We present the atmospheric retrieval setup and results in Section 4. We summarize and discuss our findings in Section 5 and
+conclude in Section 6.
+2. OBSERVATIONS AND DATA
+
+REDUCTIONS
+2.1. Observation Outline
+2.1.1. NIRSpec G395H
+The first HAT-P-14 b transit event was observed during the JWST commissioning campaign with NIRSpec/BOTS mode and G395H
+grating on UTC May 30, 2022, from 00:30 to
+07:02 (PID 1118; PI: Proffitt). The 6-hourlong observation includes 1139 integrations with
+
+Combining SOSS and G395H
+20 NRSRAPID groups per integration, covering
+the wavelength range from 2.87 µm to 5.14 µm.
+The S1600A1 aperture and the SUB2048 subarray were used, and data was collected by both
+NRS1 and NRS2 detectors (E23). We downloaded the uncalibrated data of this observation
+from the MAST archive. The dataset DOI is
+10.17909/am3x-rn73.
+2.1.2. NIRISS SOSS
+Observation of HAT-P-14 b with NIRISS
+SOSS was made during commissioning (program ID: 1541, PI. Espinoza). The TSO started
+on UTC June 08, 2022, and observed one transit for 6.1 hours or 572 NISRAPID integrations with 6 groups per integration. A standard GR700XD/CLEAR combination was used,
+together with SUBSTRIP256 to capture the
+diffraction of all three spectral orders. For our
+analysis, we downloaded the publicly available
+uncalibrated data from the MAST archive. The
+dataset DOI is 10.17909/f37r-sp75.
+2.2. Data Reduction
+2.2.1. NIRSpec G395H
+We reduce the NIRSpec G395H dataset using the Fast InfraRed Exoplanet Fitting for
+Lightcurves (FIREFLy) pipeline (Rustamkulov
+et al. 2022, 2023). The data reduction steps of
+Firefly can be divided into two stages.
+Stage 1 performs corrections at the detector level. It is based on Stage 1 of the jwst
+Python calibration pipeline developed by STScI
+(Bushouse et al. 2023) with the TSO configuration. We include a custom 1/f subtraction step
+after the superbias step in the jwst pipeline to
+perform de-striping at the group level. We set
+the rows of top 7 and bottom 6 pixels to be the
+background reference pixels used in the pipeline.
+The dark-current step and the jump step in the
+jwst pipeline are both skipped. For the custom group-level 1/f subtraction step, we create
+a mask for the point spread function (PSF) in
+the image with a threshold flux = 3.6DN/s. We
+
+3
+
+then subtract the column median value of pixels outside the PSF mask from the image and
+repeat this process for all groups in the data.
+In Stage 2 of Firefly, we perform spatial and
+temporal cleaning by replacing bad pixels and
+cosmic rays. The 1/f subtraction step described above is applied again at the integration level to ensure all remaining 2D background
+noise is cleaned. We then calculate a 1D wavelength array by first interpolating the 2D calibration wavelength map to obtain a wavelength
+value for every pixel and then getting the value
+at the trace center for each column. We measure the shift of the spectral trace for both detectors with cross-correlation and shift-stabilize
+the spectrum with flux-conserving cubic spline
+interpolation. The measured positional shifts
+are small (on the order of 10−3 pixels, or 0.1
+mas, for both detectors) and random, showing
+no systematic drifts. Applying this correction
+reduces position-dependent systematics, consistent with previous JWST analyses (Sing et al.
+2024; Rustamkulov et al. 2023).
+This shiftstabilization process is repeated twice to ensure
+that the spectrum’s position-dependent trends
+are fully removed. For both detectors, we extract the 1D time-series data for light curve fitting using an aperture designed to get the best
+spectrophotometric data. We use a constant
+aperture width across all wavelengths with a
+modified box extraction that sums pixel values
+within ±nσ from the trace center and including
+fractional pixels at the aperture edges. Here,
+σ is the median PSF core width determined by
+fitting a Gaussian profile to the trace at each
+wavelength, and the aperture width factor n is
+set to 3.8 for G395H.
+2.2.2. NIRISS SOSS
+We use Fast InfraRed Exoplanet Fitting for
+Lightcurves (FIREFLy) (Rustamkulov et al.
+2022, 2023) for our reduction. While FIREFLy
+was originally written for reducing NIRSpecPRISM and G395H time series observations,
+
+4
+
+Liu, Wang, Rustamkulov, & Sing
+
+we have updated and optimized it to work on
+NIRISS-SOSS dataset with almost the same
+workflow as that for NIRSpec.
+Like our reduction for NIRSpec, the reduction
+for SOSS is composed of three stages. Stage 1
+of FIREFLy mostly follows the STScI pipeline
+(Bushouse et al. 2023) 1 , with the exception of
+1/f subtraction and saturation correction.
+For saturation correction, we find that the default STScI step is insufficient to solve the problem in the HAT-P-14 b observation. The resulting transmission spectra show an excessive and
+unexpected point-to-point scatter in the saturated regions at a magnitude of thousands of
+ppm, an issue that was also observed in Rustamkulov et al. (2023). Indeed, the HAT-P-14
+b observation produced saturation beginning at
+NGROUP = 3 and affect all the pixels between
+0.9 and 1.5 µm of order 1 by NGROUP = 6
+(A23). To correct the saturation problem, we
+manually flag the whole columns corresponding to saturated pixels starting at NGROUP =
+4 and progressively flag more columns as saturated “up-the-ramp”; only the groups before
+the saturation flags are used for slope fitting.
+We avoid flagging saturated pixels at NGROUP
+= 3 to alleviate biases that could be introduced
+in the ramp-fit step due to the first group effect
+(Carter et al. 2024).
+For 1/f correction, FIREFLy treats 1/f noise
+at the group level rather than at the integration
+level as 1/f noise is time-varying and could be
+different from group to group. To correct for
+1/f noise, we take the temporal median through
+a given number of exposures for each group in
+each integration. We then take the column-wise
+median of the difference between each group
+frame and its temporally local median image
+and subtract it from that frame.
+Stage 2 of FIREFLy is composed of bad pixel
+cleaning, background removal, and 1D extrac1
+
+https://jwst-pipeline.readthedocs.io/en/latest/index.html
+
+tion. We clean the pixels with bad-quality flags
+and the remaining hot pixels by median-filtering
+each frame and fixing those bad pixels to the
+median of the neighboring pixels. We then remove cosmic rays by both using the L.A.Cosmic
+algorithm (van Dokkum 2001) and rejecting the
+temporal outliers. We show images of the 72nd
+integration to illustrate the products of each
+step we describe in Figure 1.
+The SOSS background has a unique “jump” in
+flux level at ∼ 2.1 µm (panel (a) of Figure 2) due
+to zodiacal light falling off the JWST “pick-off”
+mirror; this is apparent in Figure 1. The zodiacal light also causes a wavelength-dependent
+variation towards the bluer wavelengths. If
+not handled correctly, the resulting transmission spectra could be heavily diluted (Radica
+et al. 2023). To remove the background, FIREFLy subtracts a model SOSS background created during commissioning which we download
+from jwst-docs2 . We mask out the PSF and
+scale the background to the flux level of the remaining region that is almost unaffected by the
+spectral trace and the zeroth order contamination. We assume the zodiacal background to be
+time-invariant in the 6.1 hours TSO, so we subtract the same scaled background model from
+all the frames. We show a background-removed
+frame in the panel (b) of Figure 2.
+To fully remove 1/f noise, FIREFLy again
+applies the same temporal median method as
+that in stage 1 at the integration level. We then
+mask the stellar point spread function and subtract the median unmasked pixel values of each
+column. This helps remove both the 1/f noise
+and any remaining background. We created the
+point spread function mask carefully so that the
+spectral traces (including most of their wings)
+and prominent zeroth order contaminants are
+included. The product from this step is shown
+in panel (d) of Figure 2.
+2
+
+https://jwst-docs.stsci.edu/
+
+5
+
+Combining SOSS and G395H
+
+Log Flux (DN/s)
+
+4.75
+
+200
+
+4.50
+4.25
+
+100
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(a)
+
+1500
+
+1750
+
+2000
+
+Y-axis (pixels)
+
+Stage 1 Product Integration 72
+
+2
+
+200
+
+0
+
+100
+0
+
+2
+4
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(b)
+
+1500
+
+1750
+
+2000
+
+Y-axis (pixels)
+
+Spatial Bad/Hot Pixels Fixed
+
+2
+
+200
+
+0
+
+100
+0
+
+2
+4
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(c)
+
+1500
+
+1750
+
+2000
+
+Cosmic Rays Fixed
+Y-axis (pixels)
+
+3.75
+
+2
+
+200
+
+0
+
+100
+0
+
+Log Flux (DN/s)
+
+0
+
+Log Flux (DN/s)
+
+0
+
+4.00
+
+Log Flux (DN/s)
+
+Y-axis (pixels)
+
+Uncalibrated Data Integration 72, NGROUP = 6
+
+2
+4
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(d)
+
+1500
+
+1750
+
+2000
+
+Figure 1. Products of FIREFLy reduction for the NIRISS-SOSS HAT-P-14 b dataset at different steps up
+till cosmic rays removal. (a): Raw uncalibrated frame in Data Numbers (DN). (b): After stage 1 calibration.
+(c): After bad and hot pixels correction. (d): After cosmic rays removal.
+
+6
+
+Liu, Wang, Rustamkulov, & Sing
+
+FIREFLy uses cross-correlation to measure
+the positional shift of the spectral traces and
+align all the frames. We obtain the wavelength map jwst-niriss-wavemap-0021.fits
+available from the JWST Calibration Reference
+Data System (CRDS) as our wavelength solution. We extract the spectrophotometry for
+order 1 and order 2 separately with an optimized constant aperture width that minimizes
+the scatter of the off-transit data, similar to how
+we process the NIRSpec G395H data. The aperature width factor n is set to 15.17 for SOSS
+order 1, and 11.65 for SOSS order 2. The
+spectrophotometry extraction for both orders is
+shown in Figure 3.
+
+pariastron ω, and the eccentricity e are fixed to
+the literature values from Bonomo et al. (2017)
+and Stassun et al. (2017) in the white light curve
+fit. Their values are shown in Table 1. In
+the initial fit, we set the scaled semi-major axis
+a/R∗ , the impact parameter b, and the variation
+in mid-transit time, t0 (the difference between
+the actual mid-transit time and the time corresponding to the minimum flux level during transit), to free parameters. Then we jointly fit the
+other 5 parameters: mean flux f0 , scaled planetary radius Rp /R∗ , the linear term lin1, and the
+two quadratic limb darkening coefficients q1 and
+q2 as defined by Equation 1 in Kipping (2013).
+q1 = (u1 + u2 )2
+
+3. LIGHT CURVE ANALYSIS
+
+3.1. NIRSpec G395H
+We integrate the observed stellar light flux
+across the entire wavelength range to obtain the
+white light curve for the two NIRSpec detectors
+NRS1 and NRS2. The data is trimmed in both
+time and wavelength dimensions to exclude the
+effects of known bad images. The first 20 integrations are excluded in the time trimming.
+The wavelength trimming is different for the
+two detectors: for NRS1, the first 575 and last
+8 indices in the wavelength array are trimmed;
+for NRS2, the first 5 and last 18 indices in the
+wavelength array are trimmed.
+After obtaining the white light curve, we use
+its out-of-transit part to determine what systematics to include in the model by running linear regression with different systematics combinations. The best model is chosen based on the
+Bayesian Information Criterion (BIC), which
+balances the model complexity with the goodness of fit. For both detectors, the best systematic model includes only a first-order linear
+term, lin1. We then fit the white light curve using transit model generated by Python batman
+package (Kreidberg 2015) to obtain the orbital
+parameters. The orbital period p, argument of
+
+q2 =
+
+u1
+2(u1 + u2 )
+
+(1)
+
+From the results of the initial white light curve
+fit, the value of a/R∗ is 8.293 ± 0.070 for NRS1
+and 8.065 ± 0.035 for NRS2, and the value of b
+is 1.014 ± 0.004 for NRS1 and 1.022 ± 0.001 for
+NRS2; the best-fit values of a/R∗ and b are calculated by taking the weighted average of the results from both detectors: a/R∗ = 8.111 ± 0.031
+and b = 1.022±0.001. To ensure the consistency
+of best-fit parameters, we then fix the values of
+a/R∗ and b for both detectors and run a second fit to determine the best-fit values of the
+other parameters. The best-fit parameters we
+obtained are shown in Table 1. Those values
+are used as priors in the transmission spectrum
+fitting. We use the Markov Chain Monte Carlo
+sampler (emcee) in the lmfit package to perform the fit, with 1000 total steps, and get the
+posterior probability distribution of the parameters. The fitted white light curves and residuals for both detectors are shown in Figure 4.
+We then binned the residuals in time to show
+the decrease of noise against binning size and to
+investigate the rednoise calculated from the difference between the binned standard deviation
+and the overall standard deviation. The noise
+plot for NRS1 and NRS2 is shown in Figure 3.1.
+
+Combining SOSS and G395H
+
+7
+
+Table 1. Best-fitting white light curve parameters
+Parameter
+P
+ω
+e
+[M/H]
+log g
+Teff
+a/R∗,NIRSpec
+bNIRSpec
+T0,NIRSpec/NRS1
+T0,NIRSpec/NRS2
+T0,NIRISS/Order1
+T0,NIRISS/Order2
+2
+Rp2 /R∗,NIRSpec/NRS1
+
+Value
+Description
+4.62767 (fixed)
+Orbital period (days)
+106.1 (fixed)
+Argument of periastron (◦ )
+0.11 (fixed)
+Eccentricity
+0.110 (fixed)
+Stellar metallicity (dex)
+4.25 (fixed)
+Stellar surface gravity (log10 (cm/s2 ))
+6600
+Stellar effective temperature (K)
+8.111 ± 0.031
+NIRSpec weighted average scaled semi-major axis
+1.014 ± 0.001
+NIRSpec weighted average impact parameter
+59729.706739 ± 0.000051
+NIRSpec NRS1 mid-transit time (days, MJD)
+59729.706665 ± 0.000066
+NIRSpec NRS2 mid-transit time (days, MJD)
+59738.462267 ± 0.000045
+SOSS order 1 mid-transit time (days, MJD)
+59738.462252 ± 0.000085
+SOSS order 2 mid-transit time (days, MJD)
+6639 ± 56
+NIRSpec NRS1 scaled planetary radius (ppm)
+
+Reference
+Stassun et al. (2017)
+Bonomo et al. (2017)
+Bonomo et al. (2017)
+Bonomo et al. (2017)
+Bonomo et al. (2017)
+Bonomo et al. (2017)
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+
+2
+Rp2 /R∗,NIRSpec/NRS2
+
+6675 ± 101
+
+NIRSpec NRS2 scaled planetary radius (ppm)
+
+This work
+
+2
+Rp2 /R∗,NIRISS/Order1
+2
+Rp2 /R∗,NIRISS/Order2
+
+6750 ± 40
+
+SOSS Order 1 scaled planetary radius (ppm)
+
+This work
+
+6714 ± 68
+
+SOSS Order 2 scaled planetary radius (ppm)
+
+This work
+
+q1,NIRSpec/NRS1
+q2,NIRSpec/NRS1
+q1,NIRSpec/NRS2
+q2,NIRSpec/NRS2
+q1,NIRISS/Order1
+q2,NIRISS/Order1
+q1,NIRISS/Order2
+q2,NIRISS/Order2
+
+0.0199 ± 0.0062
+0.0044 ± 0.1059
+0.0226 ± 0.0087
+0.6055 ± 0.2931
+0.2780 ± 0.0157
+0.000 ± 0.000
+0.4319 ± 0.0317
+0.000 ± 0.000
+
+NIRSpec NRS1 first LDC
+NIRSpec NRS1 second LDC
+NIRSpec NRS2 first LDC
+NIRSpec NRS2 second LDC
+SOSS order 1 first LDC
+SOSS order 1 second LDC
+SOSS order 2 first LDC
+SOSS order 2 second LDC
+
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+
+To extract the transmission spectrum, we first
+divide the spectrum into wavelength bins adaptively so that the flux level in each bin is roughly
+the same. Then we use the same strategy to fit
+the free parameters Rp /R∗ , f0 , lin1, q1 , and q2 ,
+while fixing the values of a/R∗ , b, and t0 to the
+values from white light curve fit. By plotting
+the fitted value of Rp /R∗ in wavelength bins,
+we obtain the planet’s transmission spectrum
+in the combined wavelength range of both detectors. From the fit results, we noticed that
+the values of limb-darkening coefficients, q1 and
+q2 , in the NIRSpec wavelength range is close to
+the stellar model value, so it is reasonable to fix
+their values to the model.
+3.2. NIRISS SOSS
+
+We sum the flux in the extraction region in
+Figure 3 for to obtain the white light curve for
+each order. We exclude the first 80 integrations
+because they exhibit a non-linear baseline flux
+trend. We fit the white light curve with batman
+(Kreidberg 2015). To ensure consistency, we
+fix the impact parameter, b, and scaled orbital
+semi-major axis, a/R∗ , to the weighted average
+of the fitted results from NRS1 and NRS2 of the
+NIRSpec dataset; we also fix the orbital period,
+longitude of periastron, and eccentricity to the
+same values used in white light curve fitting in
+NIRSpec. We allow the following parameters
+to vary: the scaled planet radius, Rp /R∗ , mean
+flux, f0 , two parameters of the quadratic limb
+darkening law, q1 and q2 , with parametrization
+
+8
+
+Liu, Wang, Rustamkulov, & Sing
+
+Log Flux (DN/s)
+
+0.8
+
+200
+
+0.7
+
+100
+
+0.6
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(a)
+
+1500
+
+1750
+
+2000
+
+Y-axis (pixels)
+
+Background Model Removed
+
+2
+
+200
+
+0
+
+100
+0
+
+2
+4
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(b)
+
+1500
+
+1750
+
+2000
+
+Y-axis (pixels)
+
+1/f Noise Revealed
+
+1.0
+
+200
+
+0.5
+0.0
+
+100
+0
+
+0.5
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(c)
+
+1500
+
+1750
+
+Y-axis (pixels)
+
+1.0
+
+2000
+
+After 1/f Destriping
+
+2
+
+200
+
+0
+
+100
+0
+
+Log Flux (DN/s)
+
+0
+
+Flux (DN/s)
+
+0
+
+Log Flux (DN/s)
+
+Y-axis (pixels)
+
+SOSS Background Model
+
+2
+4
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+(d)
+
+1500
+
+1750
+
+2000
+
+Figure 2. 1/f noise and background removal steps of FIREFLy. (a): The background model for SOSS
+measured during commissioning; a jump of flux levels due to the zodiacal light can be seen at x ∼ 700. (b):
+The same frame as Figure 1 after background subtraction. (c): The 1/f noise shown in the frame. (d): The
+same frame as (b) after 1/f destripping.
+
+9
+
+Combining SOSS and G395H
+
+Y-axis (pixels)
+
+aperture width order 1: 36.23 pixels
+aperture width order 2: 33.06 pixels
+extraction region
+
+200
+100
+0
+
+0
+
+250
+
+500
+
+750
+
+1000 1250
+X-axis (pixels)
+
+1500
+
+1750
+
+2000
+
+Figure 3. Spectrophotometry extraction step of FIREFLy. We choose aperture widths for each spectral order
+so that the out-of-transit scatter for the transit light curve is minimized. We extract the spectrophotometry
+bounded by the boxed regions.
+
+Figure 4. White light curve fits for detectors NRS1 and NRS2 of NIRSpec, along with the residuals between
+model and observed light curves.
+
+following Kipping (2013), and the best systematics vector suggested by the bayesian information criterion (the first and second order linear
+terms, lin1 and lin2, in the case of order 1 and
+the second order linear term, lin2, in the case
+of order 2). We iteratively use the LevenbergMarquart least-squares minimization algorithm
+to perform initial light curve fits and then use
+Markov Chain Monte Carlo (MCMC) with wide
+uninformative priors to explore the parameter
+space. Additionally, we noticed a correlated
+noise with unknown origin in the residual of our
+initial SOSS order 1 white light curve fit with
+a peak at about 30 min, which is also present
+in the reduction from the commissioning team
+(A23). To remove these systematics in the final
+
+transmission spectrum, we use the Gaussiansmoothed residual from the white light curve
+fit as a common mode detrending vector. The
+self-correction from the common mode would
+cause the residual for the white light curve fit
+to be underestimated, but it would allow us to
+detrend the spectroscopic light curves better if
+such noise is common to all the wavelength bins.
+The fitted white light curves for both orders are
+shown in Figure 6.
+To obtain the transmission spectrum, we perform a joint fit of the light curve and the systematics to each wavelength channel. The systematics vector for order 1 is composed of lin1,
+lin2, and the common mode, comm. It is composed of lin2 for order 2. Because the tran-
+
+10
+
+Liu, Wang, Rustamkulov, & Sing
+
+Figure 5. Plots of the relationship between bin size and residual scatter for detectors NRS1 √
+and NRS2 of
+NIRSpec. The dashed blue line is the theoretical decrease for white noise (proportional to 1/ N ) and the
+horizontal red dashed line is an estimate of the rednoise
+
+sit is extremely grazing (b = 1.014), it is difficult to constrain the limb-darkening coefficients.
+Therefore, consistent with our treatment with
+the NIRSpec data, we fix both q1 and q2 for
+the quadratic limb darkening law to the theoretically derived values from the 3D stellar
+model (Magic et al. 2015). Since HAT-P-14
+is an F-type star, we expect the actual limbdarkening coefficients to be consistent with the
+stellar model’s predictions. We also fix T0 to
+the fitted value from the white light curve fit
+and a/R∗ and b to the fitted values from NIRSpec.
+4. RESULTS
+
+4.1. Observed Transmission Spectrum
+We use the transmission spectra from fitting
+the light curves in the wavelength range covered
+by NIRSpec NRS1 and NRS2 and NIRISS SOSS
+to generate a combined transmission spectrum.
+The combined spectrum is shown in Figure 8.
+We calculated the weighted mean (Rp /R∗ )2 and
+the uncertainty of the three components and
+show them in Table 2. The weighted mean of
+the transit depths from NRS1 and NRS2 are
+consistent, while the same for SOSS is about 250
+ppm lower. This significant offset exists despite
+using the same reduction pipeline, suggesting a
+systematic difference between the instruments,
+possibly due to the variance in their detector
+sensitivity. Therefore, we include an offset term
+for SOSS to account for this difference in the
+retrieval step (4.3).
+
+Detector and Mode
+weighted σ(Rp /R∗ )2 [ppm]
+NIRISS SOSS
+6522.4 ± 9.8
+NIRSpec NRS1 G395H
+6815.7 ± 12.3
+NIRSpec NRS2 G395H
+6780.8 ± 13.8
+Table 2. The statistics of transmission spectra
+as obtained from NIRISS SOSS, NIRSpec NRS1
+G395H, and NIRSpec NRS2
+
+4.2. Binning Test
+We test and compare two different wavelength
+binning methods to calculate the transmission
+spectrum. The first way is to perform the spectral binning of the light curve before fitting the
+transmission spectrum. This “pre-binning” is
+done by setting a minimum number of pixels
+per bin and then dividing the wavelength bin accordingly. The second way is to first fitting the
+transmission spectrum at the native resolution
+of the instrument and then, at the end, taking
+the weighted average of the transit depth in each
+wavelength bin to obtain the binned transmission spectrum (“post-binning”). We compare
+the two methods by calculating the residual
+Root Mean Square (RMS) of the transit depth
+obtained by two binning methods, with different numbers of pixels per bin. If the transmission spectra is a featureless flat line, the transit
+depth RMS would be an empirical measurement
+of the total noise properties in TSO data when
+extracting a transmission spectra.
+From Figure 10, we can see that the residual
+RMS of transit depth is lower if we do the bin-
+
+11
+
+Combining SOSS and G395H
+1.000
+
+1.000
+0.999
+
+0.998
+
+Relative Flux
+
+Relative Flux
+
+0.999
+
+0.997
+0.996
+0.995
+0.994
+
+8.875
+
+8.900
+
+8.925
+
+8.950
+
+8.975
+
+9.000
+
+9.025
+
+8.875
+
+8.900
+
+8.925
+
+8.950
+
+8.975
+
+Barycentric Julian Date (days)
+
+9.000
+
+9.025
+
+Order 2
+= 166 ppm
+
+9.050
++2.45973e6
+
+Residual (ppm)
+
+Residual (ppm)
+
+0.996
+
+0.994
+
+300
+200
+100
+0
+100
+200
+8.850
+
+0.997
+
+0.995
+
+Order 1
+= 94 ppm
+8.850
+
+0.998
+
+8.850
+
+8.875
+
+8.900
+
+8.850
+
+8.875
+
+8.900
+
+8.925
+
+8.950
+
+8.975
+
+9.000
+
+9.025
+
+9.050
++2.45973e6
+
+8.925
+
+8.950
+
+8.975
+
+9.000
+
+9.025
+
+9.050
++2.45973e6
+
+600
+400
+200
+0
+200
+400
+600
+
+9.050
++2.45973e6
+
+Barycentric Julian Date (days)
+
+Figure 6. White light curve fits for both order 1 and order 2. Top: the white light curves for SOSS order 1
+and order 2, respectively shown on the left and right. The reduced χ2 for SOSS order 1 is 1.01 and that for
+SOSS order 2 is 1.02. Bottom: The residuals for the white light curve fits.
+Residual Scatter (ppm)
+
+Residual Scatter (ppm)
+
+1000
+1000
+100
+10
+
+1
+
+10
+
+Bin Size
+
+100
+
+1000
+
+100
+
+10
+1
+
+10
+
+Bin Size
+
+100
+
+Figure 7. The relationship between bin size and residual scatter for a particular spectroscopic bin of order
+1 (left) and the white light curve of order 2 (right). We have chosen not to display the same plot for the
+SOSS order 1 white light curve, as the use of common-mode correction results in an underestimation of√the
+residual scatters. The dashed blue line is the theoretical decrease for white noise (proportional to 1/ N )
+and the horizontal red dashed line is an estimate of the red noise
+
+ning before light curve fit and higher if we do the
+binning in post-processing. The results indicate
+that it is better to do “pre-binning”, i.e. first
+divide the light curve to wavelength bins and
+then perform transmission spectrum extraction
+by fitting the transit depth together with other
+parameters.
+However, we should consider that the existence of an atmosphere could complicate the
+interpretation of our results. If the real transmission spectrum is not a a perfect flat line, the
+residual RMS would not as informative. We encourage this test to be repeated on a more optimal calibration target which has a higher mass
+than HAT-P-14 b and hence a more featureless
+spectrum and in a less grazing transit geometry. Repeating the test for a flat spectrum will
+
+give us a better comparison between different
+binning methods.
+4.3. Atmospheric Retrieval Setup
+We use the open-source Python package PetitRADTRANS (pRT, Mollière et al. (2019)) to
+model the atmosphere of planet HAT-P-14 b.
+pRT is a package designed to generate transmission and emission spectra of exoplanets that
+can work at both high (λ/∆λ = 106 ) and low
+resolution (λ/∆λ = 1000) for clear or cloudy atmospheres. In our study, we use it to generate
+the model transmission spectra of HAT-P-14 b.
+We assume a 1D atmosphere with an isothermal
+temperature profile (Tiso = 1624K, Southworth
+2012). We use a fixed value of surface gravity
+log10 g = 3.6262 calculated from Mp = 3.44MJ ,
+
+12
+
+Liu, Wang, Rustamkulov, & Sing
+
+Figure 8. The observed transmission spectrum and retrieval analysis results. (a) Retrieval results showing
+the contributions of major atmosphere components. We excluded the contributions from CO and CH4 since
+they won’t be visible in the plot. (b) The transmission spectrum of planet HAT-P-14 b, extracted separately
+from fitting the lightcurves observed by NIRISS SOSS, NIRSpec NRS1 G395H, and NIRSpec NRS2 G395H.
+The fitted offset of 237ppm between SOSS and NIRSpec is added to the SOSS part of the spectrum. The
+full model spectrum retrieved by PetitRADTRANS and the flat atmosphere model is also shown. (c) The
+residual spectrum obtained by subtracting the best-fit model from the observed transmission spectrum.
+
+Rp = 1.42RJ (Stassun et al. 2017). We adopt
+the free chemistry model by letting the chemical
+abundances of different gases vary freely within
+boundaries but assuming the abundances to be
+constant vertically in the atmosphere. The default opacity database included in pRT is used
+as input. When defining the model, We include
+the line opacities of CO2 , CO, H2 O, and CH4 .
+The rest of the atmosphere is filled by H2 and He
+in a solar-abundance ratio of 0.766 : 0.234. The
+Rayleigh scattering of H2 and He and the H2 H2 , H2 -He collision-induced absorption (CIA)
+opacities are taken into account. For each line
+species, we use a log-uniform prior between
+
+10−10 and 1. We also include a grey cloud deck
+in the model, parameterized by its base pressure
+PCloud .
+The pRT package uses the correlated-k
+method for computing opacities at model resolution λ/∆λ = 200, and the model spectrum
+is then binned down to the same resolution as
+our observed spectrum. We fit the model with
+the nested sampling algorithm (Skilling (2004))
+using the Python package PyMultiNest (Feroz
+et al. (2009), Buchner et al. (2014)) to determine the posterior abundances of possible gas
+species in the atmosphere. In our initial run
+used for determining the offset between SOSS
+
+Combining SOSS and G395H
+
+Figure 9. The posterior distribution of model atmosphere parameters for HAT-P-14 b, assuming
+isothermal temperature and free chemistry. (both
+Pcloud and the mass fractions of atmosphere components are in log10 scale)
+
+and NIRSpec, there are 7 free parameters in the
+atmosphere retrieval: planet radius (Rp ), gray
+cloud base pressure (Pcloud ), the mass fractions
+of four gas species – CO2 , CO, H2 O, CH4 , and
+the spectrum offset for SOSS. The initial run
+gives an offset of 237ppm between SOSS and
+NIRSpec. For the rest of the retrieval run, we
+first add the offset to SOSS part of the spectrum
+and then run retrieval on the full, pre-offsetted
+transmission spectrum with 6 free parameters.
+We use 2000 live points for each MultiNest sampling process.
+4.4. Atmosphere of HAT-P-14 b
+The retrieved mass fractions of gas species
+are shown in Table 3. The resulting best-fit
+model spectrum and the observed spectrum,
+the residual between the two, and the major
+contributing atmosphere components are shown
+in Figure 8. The corner plot for the posterior distribution of the atmosphere parameters
+
+13
+
+Figure 10. the residual Root Mean Square of transit depth calculated with different numbers of pixels per wavelength bin, from binning before (prebinning) or after (post-binning) the light curve fit.
+The dashed black line is the
+√ theoretical decrease for
+RMS (proportional to 1/ N )
+
+is shown in Figure 9. From the posterior distribution, we can see that the retrieved mass
+fraction of H2 O (log XH2 O = −2.32+1.13
+−1.40 ) are
+better constrained than the mass fractions of
+CO2 (log XCO2 = −6.58+2.18
+−2.20 ), CO(log XCO =
++2.94
+−6.10−2.55 ), and CH4 (log XCH4 = −7.46+1.96
+−1.65 ).
+It can be seen in Figure 8 that the small atmospheric bumps (∼ 100ppm, occurring near
+1.4µm, 1.9µm, 2.6µm in observed transit spectrum aligns with the features of water vapor
+well, suggesting the existence of water vapor is
+likely to be real. Also, the best-fit model gives
+a reduced chi-square value of χν = 0.98 (DOF=
+194) as compared to a flat line χν = 1.10 (DOF
+=199), suggesting that the model with atmosphere provides better fit to the observed data.
+We determine the significance of gas species
+contribution by Bayesian model comparison.
+The comparison is done by repeating the previously mentioned free chemistry retrieval after
+removing each gas species or cloud deck. We
+
+14
+
+Liu, Wang, Rustamkulov, & Sing
+
+compare the marginal evidence of the model
+with one parameter removed (ln Zs ) to the evidence of the full model (ln Zfull to determine
+the significance of each parameter. The results of this model comparison are presented
+in Table 4. We use the ln B10 = |∆ ln Z| values of 1.0, 2.5, 5.0 as the thresholds of evidence
+to be “weak”, “moderate” and “strong” for
+comparing two models M0 versus M1 (Trotta
+2008). Among the 5 parameters, H2 O is moderately favored (+3.09σ) and is the only favored
+gas species; the cloud deck is weakly favored
+(+1.90σ); while CO2 (−1.83σ), CO(−1.75σ)
+and CH4 (−1.96σ) are all weakly disfavored.
+Therefore, we claim possible detection of H2 O
+and non-detection of other gas species. For
+the non-detected species, we constrain its upper
+bound on the mass fraction by taking the 95th
+percentile of its distribution. The obtained upupper
+per bound are respectively log XCO
+= −3.23,
+2
+upper
+upper
+log XCO
+= −1.69, and log XCH
+=
+−4.36.
+4
+We also run a free-temperature retrieval to
+test the accuracy of the atmospheric abundances. The retrieved temperature value, Tiso =
+2324K, is higher than the fixed temperature
+(Tiso =1624K) used in the retrieval. The freetemperature model is weakly favored (+1.49σ)
+compared to the fixed-temperature model, but
+they give consistent estimates for the atmospheric parameters: the mass fractions given by
+the free-temperature retrieval are log XH2 O =
++2.27
+−2.32+1.06
+−1.41 , log XCO2 = −7.00−1.95 , log XCO =
++2.20
+−6.21+2.83
+−2.54 , log XCH4 = −7.14−1.87 .
+4.5. Equilibrium Chemistry Retrieval
+We also run a retrieval with equilibrium chemistry to better constrain the metallicity of the
+atmosphere of HAT-P-14 b. For this retrieval,
+we follow the same model setup with same line
+species and filler species as described in Section
+4.3. Instead of letting the mass fractions of line
+species vary freely, we assume the species are
+in chemical equilibrium. There are 4 free parameters in the retrieval: planet radius (Rp ),
+
+gray cloud base pressure (Pcloud ), metallicity
+([Fe/H]), C to O ratio (C/O) and Pquench , the
+pressure below which the abundances of H2 O,
+CH4 and CO are taken to be constant. The retrieved parameters with equilibrium chemistry
+is shown in Table 5. The retrieved metallicity is [Fe/H] = −0.08+0.89
+−0.98 , and C to O ratio
++0.24
+is C/O = 0.41−0.20 . The equilibrium chemistry
+model gives a tighter constraint on metallicity
+and we found the metallicity to be close to solar value. The measured C/O ratio indicates
+an oxygen-rich atmosphere, which is consistent
+with our detection of H2 O.
+4.6. M-dwarf Companion
+As shown by A23, a companion star bound to
+HAT-P-14 b is seen in the 64 × 64 SOSS acquisition subarray and has the color of an early
+M-type star. This could cause dilution in the region where spectral dispersions are overlapped.
+Moreover, since M-dwarfs harbor water bands,
+the contamination could mimic the water signal in the transmission spectra. To investigate
+whether the water feature is from the companion star, we estimate the maximum degree of dilution that can be caused by the companion star
+by considering the worst-case scenario in which
+the spectral traces from the target star and companion star overlap completely. We normalize
+the throughput-weighted 6600 K (corresponding to the target star) and 3300 K (corresponding to the companion star) PHOENIX models
+to the ∆F480M magnitude (∆F480M ≈ 5 mag)
+seen at acquisition. The dilution-corrected transit depth δ ′ is then estimated by
+δ ′ = δ · (1 + α)
+
+(2)
+
+where δ is the measured transit depth and α
+is the dilution factor from the companion star,
+which is simply the flux ratio between the companion star and the target star returned by the
+normalized PHOENIX models. We find in the
+worst case, the contamination from the companion star does not produce a signal strong
+
+15
+
+Combining SOSS and G395H
+Before Correction
+Dilution Corrected
+
+7200
+
+0.008
+0.007
+0.006
+
+6800
+
+dilution factor
+
+transit depth [ppm]
+
+7000
+6600
+6400
+
+0.005
+0.004
+0.003
+
+6200
+
+0.002
+
+6000
+
+0.001
+
+5800
+
+1.0
+
+1.5
+2.0
+wavelength [ m]
+
+2.5
+
+0.000
+
+0.75
+
+1.00
+
+1.25
+
+1.50
+1.75
+2.00
+wavelength ( m)
+
+2.25
+
+2.50
+
+2.75
+
+Figure 11. Left: Dilution corrected SOSS transmission spectrum overplotted on the original transmission
+spectrum. Right: The maximum possible dilution factor introduced to the transmission spectrum from the
+nearby M-dwarf companion from 0.6 µm to 2.8 µm. The spectrum is generally unaffected by the possible
+dilution; in particular, the water bands are still present in the spectrum after the correction.
+Table 3. Parameter Estimation for Free Chemistry
+Retrievals
+Parameters
+
+Prior
+
+log XH2 O
+log XCO2
+log XCO
+log XCH4
+log(Pcloud ) (bars)
+
+U(−10, 0)
+U(−10, 0)
+U(−10, 0)
+U(−10, 0)
+U(−6, 2)
+
+Posterior
+(1σ uncertainty)
+−2.32+1.13
+−1.40
+−6.58+2.18
+−2.20
++2.94
+−6.10−2.55
++1.96
+−7.46−1.65
++1.78
+−2.02−1.13
+
+enough to mimic the water feature in our observed transmission spectrum. After correcting
+the dilution, the water features at 1.4 µm and
+1.9 µm are still robustly present. Therefore it is
+safe for us to omit the possible dilution from the
+companion star. We show the dilution-corrected
+transmission spectrum and the maximum dilution factor in Figure 11.
+
+Table 4. Model comparison for atmospheric components. ∆ ln Z = ln Zfull − ln Zs , where ln Zfull is the
+marginal evidence for the full free chemistry model and
+ln Zs is the marginal evidence for the model without
+gas species s
+Species ∆ ln Z Significance
+H2 O
+CO2
+CO
+CH4
+Cloud
+
++3.4
+−0.7
+−0.6
+−0.9
++0.8
+
++3.09 σ
+−1.83 σ
+−1.75 σ
+−1.96 σ
++1.90 σ
+
+Inferences
+Moderately favored
+Weakly disfavored
+Weakly disfavored
+Weakly disfavored
+Weakly favored
+
+Table 5. Parameter Estimation for Equilibrium Chemistry Retrievals
+Parameters
+
+Prior
+
+log(Pcloud ) (bars) U(−6.0, 2.0)
+[Fe/H]
+U(−1.5, 1.5)
+[C/O]
+U(0.1, 1.6)
+log(Pquench )
+U(−6.0, 3.0)
+
+Posterior
+(1σ uncertainty)
+−2.02+1.78
+−1.13
+−0.08+0.89
+−0.98
+−0.41+0.24
+−0.20
+−2.84+1.98
+−2.07
+
+5. DISCUSSION
+
+The transmission spectrum presented in this
+work has different implications from the previously published work (A23, E23). In particular,
+the NIRISS/SOSS spectrum from 0.6 µm to 2.8
+µm presented in this work does not exhibit a
+slope at the blue end reported by A23. The
+sudden increase of measured opacity at 1.4 µm
+
+is also not seen. We speculate that two factors
+could be causing these differences:
+1. The spectrum presented by A23 is processed from fitting spectroscopic light
+curves at native levels first and then
+
+16
+
+Liu, Wang, Rustamkulov, & Sing
+binned afterward. This could cause the
+systematics underneath to be poorly constrained due to lower signals at nativeresolution light curves, and thus lead to
+differences in measured transmission spectra (See Schmidt & Tsai et al in prep).
+However, we also do not see the same features in the native-resolution transmission
+spectra, so this factor could be reasonably
+ruled out.
+2. The version of the STScI jwst pipeline
+used in this work is different from A23.
+Many improvements for the jwst pipeline,
+in particular the superbias subtraction
+step for the NIRISS/SOSS, have been
+made since A23. These improvements
+can lead to different transmission spectra compared to those processed from
+older versions of jwst pipeline. For example, the first transmission spectrum of
+WASP-96b with NIRISS/SOSS also features a blueward slope (Radica et al.
+2023) that was not seen by Hubble at the
+same wavelengths. However, later analysis of the same dataset with the latest
+jwst pipeline reported non-detection of
+such slope (Wang et al in prep). This
+highlights the need to reanalyze the early
+NIRISS/SOSS transiting exoplanet targets with the latest methods.
+
+The presence of H2 O in the atmosphere of
+HAT-P-14 b is consistent with the equilibrium
+chemistry for this type of planet. Though a
+flat line can not be completely excluded as it
+fits the transmission spectrum well (χ2ν = 1.10,
+dof = 199), the measured transmission spectrum does not appear to be completely featureless: that the presence of an atmosphere with
+small bumps that line up with H2 O bands improves the fit are indications that they are real
+atmospheric features rather than unconstrained
+systematics. In addition, these water bands
+are seen in data from two independent instru-
+
+ments (both across the SOSS wavelength range
+and in the bluest wavelengths of G395H), which
+adds to the robustness of the detection. Since
+HAT-P-14 b is massive (3.44 MJ ), it would be
+expected to have low metallicity. The nondetection of CO2 is consistent with the massmetallicity relationship (Thorngren et al. 2016).
+We consider the possibility that the detected
+H2 O spectral feature could be caused by stellar
+contamination through the transit light source
+effect (TLSE, Rackham et al. 2018). This effect
+occurs when unocculted stellar spots produce
+spectral features similar to planetary atmospheric features. However, HAT-P-14 is known
+to be an inactive star, as indicated by no detectable emission in the Ca H and K lines (Torres et al. 2010). Spectral modeling has shown
+that F-type stars typically has minimal rotational variability due to stellar spots (Rackham
+et al. 2019). In addition, stellar spots on these
+F-stars do not reach the low temperatures required for showing significant H2 O absorption
+features. Also, the photospheric light curve
+measured by TESS does not exhibit any obvious
+sinusoidal periodicity indicative of rotating stellar spots on HAT-P-14. We therefore conclude
+that the detected H2 O absorption features are
+planetary in nature.
+HAT-P-14 b has a Transmission Spectroscopy
+Metric (TSM, Kempton et al. 2018) of 23.64,
+placing it the 805th best target for atmospheric characterization with transmission spectroscopy. The constrained atmosphere of HATP-14 b with combined NIRISS and NIRSpec
+analysis shown in this work indicates JWST’s
+capability to characterize atmospheres of nearly
+a thousand of exoplanets. It also shows the
+promise of detecting the secondary atmospheres
+of terrestrial planets with JWST, signals with
+amplitudes of tens of ppm like the case of HATP-14 b.
+6. CONCLUSION
+
+Combining SOSS and G395H
+In this work, we present the combined JWST
+NIRISS SOSS and NIRSpec G395H transmission spectroscopy of the super-Jupiter HAT-P14 b, one of the JWST commissioning targets.
+While HAT-P-14 b is placed as the 805th best
+planet for transmission spectroscopy because of
+its small atmospheric scale height and hence featureless expected spectrum, we detect small water features and gray cloud deck in the atmosphere of HAT-P-14 b consistently across the
+two independent JWST instruments. This is
+a completely different interpretation from the
+initial results reported by A23 and E23, and
+
+17
+
+we suspect it is primarily caused by the improved STScI jwst pipeline, as also shown by
+Wang et al. in prep. Therefore, this work highlights the need to reanalyze the early JWST
+NIRISS SOSS transiting exoplanet targets. The
+detection of water is consistent with equilibrium
+chemistry, which predicts water features of tens
+of ppm. That we are able to detect water and
+constrain multiple other species (CO2 , CO, and
+CH4 ) for HAT-P-14 b showcases the unique and
+unparalleled capability of JWST to characterize
+nearly a thousand exoplanets through transmission spectroscopy.
+
+REFERENCES
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M.,
+et al. 2023, Nature, 614, 653,
+doi: 10.1038/s41586-022-05590-4
+Albert, L., Lafrenière, D., René, D., et al. 2023,
+PASP, 135, 075001,
+doi: 10.1088/1538-3873/acd7a3
+Alderson, L., Wakeford, H. R., Alam, M. K., et al.
+2023, Nature, 614, 664,
+doi: 10.1038/s41586-022-05591-3
+Batalha, N. E., Mandell, A., Pontoppidan, K.,
+et al. 2017, PASP, 129, 064501,
+doi: 10.1088/1538-3873/aa65b0
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al.
+2024, arXiv e-prints, arXiv:2403.03325,
+doi: 10.48550/arXiv.2403.03325
+Birkmann, S. M., Ferruit, P., Giardino, G., et al.
+2022, A&A, 661, A83,
+doi: 10.1051/0004-6361/202142592
+Bonomo, A. S., Desidera, S., Benatti, S., et al.
+2017, A&A, 602, A107,
+doi: 10.1051/0004-6361/201629882
+Bonomo, A. S., Desidera, S., Benatti, S., et al.
+2017, A&A, 602, A107,
+doi: 10.1051/0004-6361/201629882
+Brown, T. M. 2001, ApJ, 553, 1006,
+doi: 10.1086/320950
+Buchner, J., Georgakakis, A., Nandra, K., et al.
+2014, A&A, 564, A125,
+doi: 10.1051/0004-6361/201322971
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al.
+2023, JWST Calibration Pipeline, 1.13.1,
+Zenodo, doi: 10.5281/zenodo.6984365
+
+Carter, A. L., May, E. M., Espinoza, N., et al.
+2024, Nature Astronomy,
+doi: 10.1038/s41550-024-02292-x
+Espinoza, N., Úbeda, L., Birkmann, S. M., et al.
+2023, PASP, 135, 018002,
+doi: 10.1088/1538-3873/aca3d3
+Feinstein, A. D., Radica, M., Welbanks, L., et al.
+2023, Nature, 614, 670,
+doi: 10.1038/s41586-022-05674-1
+Feroz, F., Hobson, M. P., & Bridges, M. 2009,
+MNRAS, 398, 1601,
+doi: 10.1111/j.1365-2966.2009.14548.x
+JWST Transiting Exoplanet Community Early
+Release Science Team, Ahrer, E.-M., Alderson,
+L., et al. 2023, Nature, 614, 649,
+doi: 10.1038/s41586-022-05269-w
+Kempton, E. M. R., Bean, J. L., Louie, D. R.,
+et al. 2018, PASP, 130, 114401,
+doi: 10.1088/1538-3873/aadf6f
+Kipping, D. M. 2013, MNRAS, 435, 2152,
+doi: 10.1093/mnras/stt1435
+Kreidberg, L. 2015, PASP, 127, 1161,
+doi: 10.1086/683602
+Magic, Z., Chiavassa, A., Collet, R., & Asplund,
+M. 2015, A&A, 573, A90,
+doi: 10.1051/0004-6361/201423804
+Mollière, P., Wardenier, J. P., van Boekel, R.,
+et al. 2019, A&A, 627, A67,
+doi: 10.1051/0004-6361/201935470
+Rackham, B. V., Apai, D., & Giampapa, M. S.
+2018, ApJ, 853, 122,
+doi: 10.3847/1538-4357/aaa08c
+
+18
+
+Liu, Wang, Rustamkulov, & Sing
+
+—. 2019, AJ, 157, 96,
+doi: 10.3847/1538-3881/aaf892
+Radica, M., Welbanks, L., Espinoza, N., et al.
+2023, MNRAS, 524, 835,
+doi: 10.1093/mnras/stad1762
+Rustamkulov, Z., Sing, D. K., Liu, R., & Wang,
+A. 2022, ApJL, 928, L7,
+doi: 10.3847/2041-8213/ac5b6f
+Rustamkulov, Z., Sing, D. K., Mukherjee, S.,
+et al. 2023, Nature, 614, 659,
+doi: 10.1038/s41586-022-05677-y
+Seager, S., & Sasselov, D. D. 2000, ApJ, 537, 916,
+doi: 10.1086/309088
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P.,
+et al. 2024, Nature, 630, 831,
+doi: 10.1038/s41586-024-07395-z
+Skilling, J. 2004, AIP Conference Proceedings,
+735, 395, doi: 10.1063/1.1835238
+
+Southworth, J. 2012, MNRAS, 426, 1291,
+doi: 10.1111/j.1365-2966.2012.21756.x
+Stassun, K. G., Collins, K. A., & Gaudi, B. S.
+2017, AJ, 153, 136,
+doi: 10.3847/1538-3881/aa5df3
+Thorngren, D. P., Fortney, J. J., Murray-Clay,
+R. A., & Lopez, E. D. 2016, ApJ, 831, 64,
+doi: 10.3847/0004-637X/831/1/64
+Torres, G., Bakos, G. Á., Hartman, J., et al. 2010,
+ApJ, 715, 458,
+doi: 10.1088/0004-637X/715/1/458
+Trotta, R. 2008, Contemporary Physics, 49,
+71–104, doi: 10.1080/00107510802066753
+van Dokkum, P. G. 2001, Publications of the
+Astronomical Society of the Pacific, 113, 1420,
+doi: 10.1086/323894
+
+

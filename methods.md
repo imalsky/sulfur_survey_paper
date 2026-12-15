@@ -237,6 +237,9 @@ No paper is behind these:
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
+- HAT-P-26 has an unconfirmed candidate companion star (Piskorz et al. 2015). No correction is applied, as in
+  every paper on the planet. If it is real, the depths near 4 um are diluted.
+- HD 209458b's MIRI visit holds a partial transit, fitted with a fixed orbit.
 - Tint is a deep-temperature parameter, not a measurement of interior heat. For a cold deep column with strong
   mixing the 100 bar chemistry bottom is wrong: by 60-150 ppm for the column tested, and by more in the coldest
   corner of the prior. Each result is reported with its posterior weight at T(100 bar) below 1450 K.

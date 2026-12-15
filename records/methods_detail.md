@@ -218,6 +218,21 @@ For comparison only, on visits we reduce ourselves:
   - Maguire et al. 2026 date the HD 209458b NIRCam visits of program 1274 to 10 and 16 Nov 2022 (MAST: 10 and
     6 Nov).
 
+- **HAT-P-26, a candidate companion star.** Piskorz et al. 2015 (arXiv:1510.08062, section 4.1.2 and Table 3)
+  report a spectroscopic candidate of 4000 (+100/-350) K inside the 0.4 arcsec slit (under 54 au), just above
+  their detection cut. They do not put it down to spots: the star is quiet (log R'HK -5.008).
+  - It is not confirmed. Lucky imaging finds nothing outside 0.25 arcsec (Woellert & Brandner 2015,
+    arXiv:1507.01938). The 1135-day radial-velocity series has no trend (Knutson et al. 2014, arXiv:1312.2954,
+    Table 7). Gaia DR3 gives RUWE 1.04 and no second source within 15 arcsec
+    (`records/planet_parameters/hatp26_companion/gaia_dr3_cone.csv`; Mancini et al. 2022, arXiv:2205.10549).
+    None of these reaches inside 0.25 arcsec.
+  - No paper with a spectrum of HAT-P-26b corrects for it or names it: Gressier et al. 2025 (JWST G395H,
+    arXiv:2509.16082), Wakeford et al. 2017, MacDonald & Madhusudhan 2019.
+  - The field corrects only a confirmed companion in the aperture, with a dilution factor. For a bound companion
+    of HAT-P-14, Liu et al. 2025 (arXiv:2504.08903, section 4.6) bound the worst case and omit it.
+  - The survey applies no correction. If the star is real and in the aperture, depths near 4 um are diluted by
+    0.3 to 0.45 of their value [E, blackbody ratio]. Stated as a limitation.
+
 ## Reduction
 
 - We reduce every public NIRSpec (G395H, G395M, PRISM) and NIRCam grism transit of the 20 planets with Eureka!,

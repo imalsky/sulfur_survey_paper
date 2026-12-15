@@ -1,0 +1,2307 @@
+Draft version September 22, 2025
+Typeset using LATEX twocolumn style in AASTeX631
+
+arXiv:2509.16082v1 [astro-ph.EP] 19 Sep 2025
+
+JWST-TST DREAMS: Sulfur dioxide in the atmosphere of the Neptune-mass planet HAT-P-26 b
+from NIRSpec G395H transmission spectroscopy
+Amélie Gressier ,1 Natasha E. Batalha ,2 Nicholas Wogan ,2 Lili Alderson ,3 Dominic Doud ,2
+Néstor Espinoza ,1, 4 Ryan J. MacDonald ,5, 6 Hannah R. Wakeford ,7 Jeff A. Valenti ,1
+Nikole K. Lewis ,8 Sara Seager,9, 10, 11 Kevin B. Stevenson ,12 Natalie H. Allen ,4 Caleb I. Cañas ,13
+Ryan C. Challener ,8 Ana Glidden ,14 Jingcheng Huang ,14 Zifan Lin ,14 Dana R. Louie ,15, 13, 16
+Cathal Maguire ,7 Elijah Mullens ,8 Kristin Sotzen ,12 Daniel Valentine ,7 Mark Clampin,17
+Laurent Pueyo,1 Roeland P. van der Marel ,1, 18 and C. Matt Mountain19
+1 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+2 NASA Ames Research Center, MS 245-3, Moffett Field, CA 94035, USA
+3 Department of Astronomy, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+4 William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD 21218, USA
+5 Department of Astronomy, University of Michigan, 1085 S. University Ave., Ann Arbor, MI 48109, USA
+6 School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews, KY16 9SS, UK
+7 University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol, UK
+8 Department of Astronomy and Carl Sagan Institute, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+9 Department of Physics and Kavli Institute for Astrophysics and Space Science, Massachusetts Institute of Technology, 77 Massachusetts
+
+Ave, Cambridge, MA, 02139, USA
+10 Department of Earth, Atmospheric and Planetary Sciences, Massachusetts Institute of Technology, 77 Massachusetts Ave, Cambridge,
+
+MA, 02139, USA
+11 Department of Aeronautics and Astronautics, Massachusetts Institute of Technology, 77 Massachusetts Avenue, Cambridge, MA 02139,
+
+USA
+12 Johns Hopkins University Applied Physics Laboratory, Laurel, MD 20723, USA
+13 Exoplanets and Stellar Astrophysics Laboratory (Code 667), NASA Goddard Space Flight Center, Greenbelt, MD 20771, USA
+14 Department of Earth, Atmospheric and Planetary Sciences, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+15 Catholic University of America, Department of Physics, Washington, DC, 20064, USA
+16 Center for Research and Exploration in Space Science and Technology II, NASA/GSFC, Greenbelt, MD 20771, USA
+17 Science Mission Directorate, Mary W. Jackson NASA Headquarters 300 E Street SW, Washington, DC 20546, USA
+18 Center for Astrophysical Sciences, The William H. Miller III Department of Physics & Astronomy, Johns Hopkins University,
+
+Baltimore, MD 21218, USA
+19 Association of Universities for Research in Astronomy, 1331 Pennsylvania Avenue NW Suite 1475, Washington, DC 20004, USA
+
+(Accepted for publication in the Astronomical Journal, September 16, 2025.)
+
+ABSTRACT
+We present the James Webb Space Telescope (JWST) transmission spectrum of the exoplanet HATP-26 b (18.6 M⊕ , 6.33 R⊕ ), based on a single transit observed with the JWST NIRSpec G395H grating.
+We detect water vapor (ln B=4.1), carbon dioxide (ln B=85.6), and sulfur dioxide (ln B=13.5) with high
+confidence, along with marginal indications for hydrogen sulfide and carbon monoxide (ln B <0.5). The
+detection of SO2 in a warm super-Neptune sized exoplanet (RP ∼6 R⊕ ) bridges the gap between previous detections in hot Jupiters and sub-Neptunes, highlighting the role of disequilibrium photochemistry
+across a broad range of exoplanet atmospheres, including those cooler than 1000 K. Our precise measurements of carbon, oxygen, and sulfur indicate an atmospheric metallicity of ∼10× solar and a
+sub-solar C/O ratio. Retrieved molecular abundances are consistent within 2σ with predictions from
+self-consistent models including photochemistry. The elevated CO2 abundance and possible H2 S signal
+may also reflect sensitivities to the thermal structure, cloud properties, or additional disequilibrium
+processes such as vertical mixing. We compare the SO2 abundance in HAT-P-26 b with that of ten
+other JWST-observed giant exoplanets, and find a correlation with atmospheric metallicity. The trend
+is consistent with the prediction from Crossfield (2023), showing a steep rise in SO2 abundance at low
+metallicities, and a more gradual increase beyond 30× solar. This work is part of a series of studies by
+
+2
+
+A. Gressier, et al.
+our JWST Telescope Scientist Team (JWST-TST), in which we use Guaranteed Time Observations
+to perform Deep Reconnaissance of Exoplanet Atmospheres through Multi-instrument Spectroscopy
+(DREAMS).
+1. INTRODUCTION
+
+In just over three decades, exoplanetary science has
+progressed from the discovery of gas giants to the characterization of smaller, temperate exoplanets. While small
+planets (RP ∼6R⊕ ) are prevalent in our galaxy (Fulton
+et al. 2017; Fulton & Petigura 2018; Eylen et al. 2018),
+their formation remains a key unresolved question. One
+way to investigate this is through atmospheric characterization of transiting exoplanets. The atmospheric composition of exoplanets, traced through the abundances
+of key molecules like carbon and oxygen, provides insight into planet formation in the protoplanetary disk
+(Öberg et al. 2011; Madhusudhan et al. 2014; Mordasini
+et al. 2016). This is where the James Webb Space Telescope (JWST) is particularly revolutionary. In-depth
+spectroscopic studies of sub-Neptune to Neptune-mass
+planets are now feasible with JWST, enabling unprecedented constraints on atmospheric composition, structure, metallicity, C/O ratio, and cloud properties (e.g.
+Madhusudhan et al. 2023; Holmberg & Madhusudhan
+2024; Benneke et al. 2024; Beatty et al. 2024; Davenport
+et al. 2025; Madhusudhan et al. 2025; Hu et al. 2025).
+While these efforts have primarily focused on subNeptunes (<4 R⊕, <10 M⊕), observations of Neptunemass planets remain sparse. To date, only a few such
+planets have been characterized with JWST, including GJ 3470 b in transmission (Beatty et al. 2024) and
+GJ 436 b in emission (Mukherjee et al. 2025), leaving a
+significant gap in our understanding of this mass regime.
+The present study of HAT-P-26 b marks only the second
+JWST atmospheric characterization in transmission of a
+Neptune-mass planet, and the first for a super-Neptune
+in this radius and temperature range, providing a critical
+new benchmark for atmospheric studies in this regime.
+While LTT 9779 b has also been observed with JWST
+(Radica et al. 2024; Coulombe et al. 2025), it lies in the
+Neptune desert and has a mass above ∼30 M⊕ , making
+it substantially more massive, denser, and hotter than
+typical Neptune-mass planets.
+The Hubble Space Telescope (HST) played a central
+role in characterizing the atmosphere of gas giant exoplanets. The Wide Field Camera 3 (WFC3) enabled
+detections of molecular species such as water, while the
+Space Telescope Imaging Spectrograph (STIS) provided
+key constraints in the optical. These early observations, alongside contributions from Spitzer, laid essential
+groundwork for the more detailed characterization now
+possible with JWST’s enhanced spectral coverage and
+
+precision. However, degeneracies between cloud or haze
+coverage and atmospheric metallicity often limited the
+ability to constrain molecular abundances. With JWST,
+these constraints are now possible, as illustrated in the
+review by Espinoza & Perrin (2025).
+Beyond providing access to precise carbon and oxygen
+abundances, JWST has expanded the usual molecular
+inventory to a new chemical regime: sulfur chemistry.
+Sulfur-bearing species, in particular SO2 and H2 S, have
+been detected and their abundances constrained using
+JWST in transmission spectroscopy. These signatures,
+absent in brown dwarfs at similar temperatures, point to
+unique photochemical processes in highly irradiated exoplanets. Observations with NIRSpec and NIRCam in
+the near-infrared (e.g., Rustamkulov et al. 2023; Alderson et al. 2023; Sing et al. 2024; Beatty et al. 2024;
+Fu et al. 2024) have revealed these species in the hot
+Jupiters WASP-39 b, WASP-107 b, and HD 189733 b, as
+well as in the Neptune GJ 3470 b. In particular, the
+∼4.0 µm sulfur dioxide absorption band, covered by the
+G395H grating, has been identified as a key indicator of sulfur chemistry. MIRI LRS observations, above
+5 µm, have also enabled the detection of SO2 for WASP39 b (Powell et al. 2024) and WASP-107 b (Dyrek et al.
+2023). Alongside these detections, theoretical studies
+have shown that H2 S and SO2 are the most likely sulfur species to be detectable with JWST (Polman et al.
+2023), that SO2 in WASP-39 b is robustly explained as
+a photochemical product of H2 S destruction (Tsai et al.
+2023), and that its abundance provides a sensitive probe
+of metallicity and planet formation pathways (Crossfield
+2023). More recent work further highlights multiple distinct chemical pathways to SO2 formation, driven by
+the stellar UV flux at different wavelengths (de Gruijter et al. 2025), emphasizing the role of photochemistry
+and stellar environment in shaping the observed sulfur
+chemistry.
+HAT-P-26 b, with a mass of 18.6 M⊕ and a radius
+of 6.33 R⊕ , is one of the prototypical low-mass giant
+planets showing spectroscopic features in its HST transmission spectrum (Hartman et al. 2011; Wakeford et al.
+2017). Its extended atmosphere, resulting from a warm
+temperature (Teq ∼ 1000 K) and low gravity, made it
+one of the most studied low-mass exoplanets before the
+launch of JWST (e.g. Stevenson et al. 2016; Wakeford
+et al. 2017; Tsiaras et al. 2018; MacDonald & Madhusudhan 2019; Rosado et al. 2025). Its transmission spectrum, compiled from HST, Magellan, and Spitzer obser-
+
+3
+vations, covers a discontinuous wavelength range from
+0.3 to 5 µm. These data enabled the detection of water
+and contributed to the first constraints on the planet’s
+atmospheric metallicity, initially estimated at 4.8+21.5
+−4.0 ×
+solar by Wakeford et al. (2017) and later refined to
+18.1+25.9
+−11.3 × solar in a reanalysis by MacDonald & Madhusudhan (2019). In this work, we present the NIRSpec
+G395H transmission spectrum of HAT-P-26 b, which is
+expected to exhibit strong spectral features of water and
+carbon dioxide based on equilibrium chemistry calculations and constraints from previous studies (Stevenson
+et al. 2016; Wakeford et al. 2017; MacDonald & Madhusudhan 2019). The observations are described in Section 2, while the steps taken to obtain the transmission
+spectrum are detailed in Section 3. The atmospheric interpretation, including forward modeling and retrieval
+techniques, is presented in Section 4. The chemical composition derived from the near-infrared spectrum provides surprising new insights, which are discussed in Section 5, particularly in relation to other JWST analyses.
+This paper is part of a series by the JWST Telescope
+Scientist Team (JWST TST), 1 which uses Guaranteed
+Time Observer (GTO) time awarded by NASA in 2003
+(PI: M. Mountain) for studies in three different subject
+areas: (a) Transiting Exoplanet Spectroscopy (lead: N.
+Lewis); (b) Exoplanet and Debris Disk Coronagraphic
+Imaging (lead: M. Perrin); and (c) Local Group Proper
+Motion Science (lead: R. van der Marel). The present
+paper is part of our work on Transiting Exoplanet Spectroscopy, which focuses on detailed exploration of three
+transiting exoplanets representative of key exoplanet
+classes: Hot Jupiters (WASP-17b, GTO 1353), Warm
+Neptunes (HAT-P-26b, GTO 1312), and Temperate Terrestrials (TRAPPIST-1e, GTO 1331). Complementary
+analyses of the NIRISS SOSS (MacDonald et al., in
+prep.) and full transmission spectrum including NIRISS
+SOSS, NIRSpec G395H, and MIRI LRS (Alderson et al.,
+in prep.) will be presented in forthcoming papers.
+2. OBSERVATIONS
+
+We used the NIRSpec Bright Object Time Series
+(BOTS) mode with the G395H grating and F290LP
+long-pass filter to observe a transit of HAT-P-26 b
+on June 15, 2023, as part of program 1312 (PI: N.
+Lewis). The observation spanned 7 hours and 56 minutes, including the 2-hour and 30-minute transit duration, and a sufficient baseline to account for systematics
+and uncertainties in the mid transit time. The exposure consisted of 481 integrations, each with 48 single1 https://www.stsci.edu/∼marel/jwsttelsciteam.html
+
+frame (NRSRAPID) groups up the ramp. We used the
+SUB2048 subarray, which samples 2048 by 32 pixels
+on each detector that the spectrum is dispersed across
+(NRS1, NRS2).
+3. JWST NIRSPEC G395H DATA ANALYSIS
+
+We performed two different reductions of the data for
+HAT-P-26 b from program 1312. In the following sections, we outline the different steps for each reduction.
+3.1. transitspectroscopy Data Reduction
+The first reduction and data analysis were performed using the open-source Python package
+transitspectroscopy (Espinoza 2022). Specifically,
+we used Stage 1 of transitspectroscopy, which serves
+as a wrapper for the jwst calibration pipeline, version
+1.14.0. Our analysis starts with the ‘uncal’ FITS file
+downloaded from the Mikulski Archive for Space Telescopes (MAST) for both NRS1 and NRS2 detectors. In
+Stage 1, default data calibration corrections were applied. The jump step is replaced by a custom function
+that detects jumps by calculating differences between
+consecutive groups for each pixel. A median-filtered
+difference is used to isolate noise, and significant outliers are flagged as jumps in the ‘groupdq’ extension.
+This process is repeated for each group from the first to
+the second-to-last. Finally, we fit the ramps using the
+default function from the jwst pipeline.
+After applying the initial calibration steps and obtaining the slopes (equivalent to the ‘rateints’), we proceed
+to Stage 2, where the raw integration images are converted into time series light curves. This process is applied consistently to both detectors. For each frame, pixels identified as NaN are replaced with zeros to preserve
+the total variance. We then compute the median frame
+from these integrations to establish a baseline for background estimation. The trace of the spectrum for each
+detector is determined using the trace spectrum function from the transitspectroscopy package, followed
+by smoothing with a spline function. This method uses
+cross-correlation with a Gaussian profile, tracing from
+columns ‘xstart’ to ‘xend’ and identifying the maximum
+of the cross-correlation function and the profile across
+columns. The trace was extracted between 500 and 2042
+x-pixels for NRS1 and between 5 and 2043 x-pixels for
+NRS2 with a 3-pixels radius extraction.
+To assess the background, we start by masking pixels
+in the median rate frame to differentiate between those
+within and outside the spectral trace. Pixels inside the
+trace are set to NaN in the out-of-trace mask, while
+those outside the trace are retained for background estimation. The background is calculated as the median
+
+4
+
+A. Gressier, et al.
+
+Figure 1. Spectroscopic and broadband light curves for the JWST NIRSpec G395H transit observation of HAT-P-26 b. Top:
+Raw spectroscopic light curves for NRS1 and NRS2 from the transitspectroscopy reduction. Middle: De-trended broadband
+light curves with the best-fit transit model shown in black. Bottom: Residuals between the broadband light curves and the
+best-fit model. Data points at full temporal resolution are shown in purple (NRS1) and blue (NRS2) with their associated
+uncertainties. White data points represent time-binned data for clarity.
+
+of the remaining out-of-trace pixels and is subsequently
+subtracted from each integration frame in the time series
+observation.
+For 1/f noise removal (Jakobsen et al. 2022; Birkmann
+et al. 2022) – noise arising from the electronics of the
+readout pattern, which appears as column striping in
+the subarray image – we first subtract the median frame
+from each individual integration frame. We then iterate
+through the spectral trace, masking out pixels within a
+defined inner radius (3 pixels) around the trace center
+and those beyond an outer radius (8 pixels) from the
+trace. The 1/f noise component is estimated as the
+median of the remaining pixels in each column, and
+this estimated noise is subtracted from each individual
+
+frame to correct the data. We use a simple box extraction method with a 3-pixel radius to obtain the stellar
+flux for both NRS1 and NRS2 and outliers exceeding a
+5σ threshold are replaced with a 1D median spectrum.
+We then generate pixel light curves for each column
+of the detectors, as well as broadband light curves by
+integrating the flux over all pixels in each detector.
+We fit the light curves from both detectors using the
+Python package juliet (Espinoza et al. 2019), which
+uses the batman package (Kreidberg 2015) for modeling transits and eclipses. The spectral light curves are
+binned prior to fitting with a 10-pixel bin. Orbital
+parameters—period (P ), mid-transit time (t0 ), scaled
+
+5
+semi-major axis (a/R⋆ ), and impact parameter—are
+fixed to the refined values presented in Table 1. These
+values are derived from a joint radial velocity (RV) and
+transit fit (Valenti et al., in prep.) using all available
+data on HAT-P-26 b. We fit the planet-radius ratio
+(RP /R⋆ ) with uniform priors ranging from 0 to 0.2.
+Limb-darkening coefficients u1 and u2 , for the quadraticlaw, are fitted freely using a uniform prior between -3
+and 3 (Coulombe et al. 2024). The fit also includes a
+mean out-of-transit flux factor (mflux ), modeled with a
+normal distribution (mean 0, standard deviation 0.1),
+and a jitter parameter for white noise (σw ) fitted using
+a log-uniform distribution between 10 and 10000 in ppm.
+Systematic trends are addressed using a Gaussian Process (GP) with a Matérn 3/2 kernel via the celerite
+package (Foreman-Mackey et al. 2017), with log-uniform
+priors for the GP amplitude (GPσ ) and length-scale
+(GPρ ) between 10−5 and 103 . The extracted 10 pixels
+bin transit depths and corresponding errors represent
+the median and variance of the posterior distribution of
+RP /R⋆ squared for each wavelength bin.
+We use a similar setup to fit the broadband light
+curves from NRS1 and NRS2 separately, ensuring that
+the detrending models are independent. The light curve
+fitting setup and posterior parameters for NRS1 and
+NRS2 broadband light curves are detailed in Table 1.
+Figure 1 shows the spectroscopic and broadband light
+curves from the transitspectroscopy reduction used
+to extract the transmission spectrum of HAT-P-26 b.
+
+urated, dead, hot, low quantum efficiency or no gain
+value, as well as any other spatial (>6σ) and temporal (>20σ) outliers using the default window sizes (see
+e.g., Alderson et al. 2024). Any additional remaining
+1/f noise and background were removed by subtracting the median count value of the unilluminated pixels
+in each column. The location of the spectral trace was
+identified and an aperture five times the FWHM was
+used for both NRS1 and NRS2, approximately 8 pixels
+wide from edge to edge. The extracted stellar spectra
+were also cross-correlated to produce x- and y-positional
+shifts to be used to detrend the resulting light curves.
+We fit broadband light curves and spectroscopic light
+curves at a variety of resolving power for both detectors, with the broadband light curves spanning 2.814–
+3.717µm for NRS1 and 3.824–5.111µm for NRS2. For
+both the broadband light and spectroscopic light curves,
+we fitted for RP /R⋆ and t0 , holding a/R⋆ , P , the eccentricity (e) and the system inclination (i) fixed to values
+presented in Valenti et al., in prep. The stellar limb
+darkening coefficients were held fixed to values calculated using ExoTiC-LD (Grant & Wakeford 2024) based
+on stellar [Fe/H]=0.05, T⋆ =5100.0, log(g)=4.416 using
+the Kipping (2013) parameterization of the square-root
+law and the Magic et al. (2015) 3D stellar model grid.
+We simultaneously fit the light curves with a batman
+(Kreidberg 2015) transit model and systematic model
+(S(λ)) using a least squares optimizer. Our systematic
+model took the form
+S(λ) = s0 + (s1 × t) + (s2 × xs |ys |),
+
+3.2. ExoTiC-JEDI Data Reduction
+The second reduction and data analysis was performed using ExoTiC-JEDI (Alderson et al. 2022), treating NRS1 and NRS2 separately. We followed the procedures outlined in previous ExoTiC-JEDI analyses (Alderson et al. 2023; May & MacDonald et al. 2023; Alderson
+et al. 2024). For each relevant step in the reduction, we
+tried a variety of parameter values, determining that
+the default values resulted in the lowest out-of-transit
+scatter in the final broadband light curves.
+Following the standard set-up of ExoTiC-JEDI, we
+began with Stages 1 and 2, performing the jwst calibration pipeline (v.1.14.0, context map jwst 1242.pmap)
+linearity, dark current, and saturation corrections, jump
+detection and ramp fitting, as well as a custom bias
+subtraction and group level 1/f noise destriping. We
+also obtained the 2D wavelength maps to produce wavelength solutions. To go from 2D images to stellar spectra time series, we proceeded with Stage 3, correcting
+for any pixels with data quality flags do not use, sat-
+
+where s0 , s1 , s2 are coefficient terms, xs is the xpositional shift of the spectral trace, |ys | is the absolute
+magnitude of the y-positional shift of the spectral trace
+and t is the time. We removed any outliers greater than
+2.5σ from the median of the residuals, refitting the light
+curves until no such points remained, and removed the
+first 15 integrations (∼ 11 minutes) due to a settling
+ramp at the beginning of the observation. We additionally rescaled the light curves using the beta value
+(Pont et al. 2006), measured from the white and red
+noise values calculated by ExoTiC-JEDI to account for
+any remaining red noise. The fitting results for the
+ExoTiC-JEDI reduction are shown in Table 2
+
+Each extracted transmission spectrum is binned to
+a resolving power of R∼400 for direct comparison
+between reductions (Figure,2); lower-resolution spectra at R∼100 are discussed later.
+Residuals between the transitspectroscopy and ExoTiC-JEDI
+transmission spectra are shown. The two reductions
+
+6
+
+A. Gressier, et al.
+Table 1. Light curve fitting setup and posterior parameters for NRS1 and NRS2 broadband
+light curves from transitspectroscopy data reduction.
+Parameters
+
+Priors
+
+NRS1
+
+NRS2
+
+Planetary Parameters fixed from global fit
+Period (days), P
+fixed
+4.2344923
+Mid-transit time (BJDTDB ), t0
+fixed
+2460110.810782
+Impact parameter, b
+fixed
+0.481
+Scaled semi major axis a/R⋆
+fixed
+12.52
+Eccentricity e
+fixed
+0
+Posterior parameters for JWST NIRSpec G395H transit fit
+Planet-to-star radius ratio, RP /R⋆
+U(0, 0.2)
+0.07207+0.00025
+0.07227+0.00034
+−0.00027
+−0.00031
++0.0676
+Limb-darkening coefficient, u1
+U(−3, 3)
+0.1544−0.0678
+0.1687+0.1230
+−0.1293
+Limb-darkening coefficient, u2
+U(−3, 3)
+0.0619+0.0869
+0.0548+0.1646
+−0.0838
+−0.1590
+Out-of-transit flux mflux
+N (0.0, 0.1)
+0.000051+0.0019
+0.000010+0.00026
+−0.0018
+−0.00021
+White Noise (ppm) σw
+LU(10, 10000)
+171.03+7.39
+351.71+13.00
+−7.11
+−12.73
+GP amplitude GPσ
+LU(10−5 , 1000)
+0.00012+0.0011
+0.0013+0.0058
+−0.0011
+−0.0001
++302.21
+−5
+GP length scale GPρ
+LU(10 , 1000)
+34.45−31.68
+43.09+360.58
+−42.15
+Statistical results for JWST NIRSpec G395H transit fit
+lnZ GP + transit fit
+−
+3398
+3092
+lnZ transit only
+−
+3386
+3089
+lnZ GP only
+−
+3296
+3012
+lnZ linear ramp + transit fit
+−
+3390
+3079
+Note—The fit is performed using the Python package juliet (Espinoza et al. 2019) a
+
+a
+
+https://github.com/nespinoza/juliet
+
+Table 2. Limb darkening coefficients and light curve fit values for NRS1 and NRS2 broadband light
+curves from the ExoTiC-JEDI data reduction.
+Parameters
+
+NRS1
+
+NRS2
+
+Limb darkening coefficient, q1 (fixed)
+Limb darkening coefficient, q2 (fixed)
+Planet-to-star radius ratio, RP /R⋆
+Mid-transit time (BJDTDB ), t0
+Coefficient term, s0
+Coefficient term, s1
+Coefficient term, s2
+
+0.071961
+0.177174
+0.07192 ± 0.00008
+2460110.810717 ± 0.000036
+35.37 ± 5.08
+0.0000089 ± 0.0000053
+−0.00057 ± 0.00008
+
+0.047242
+0.196289
+0.07256 ± 0.00009
+2460110.810684 ± 0.000042
+−10.44 ± 5.95
+0.0000043 ± 0.0000067
+0.00019 ± 0.00009
+
+agree within 1σ and display similar shapes and amplitudes of spectral features. Particularly we can already distinguish from both reductions the SO2 and
+CO2 spectral features centred respectively at 4.05 and
+4.3µm. The transitspectroscopy reduction shows
+larger dispersion and uncertainties, as expected due
+to the use of Gaussian Process detrending and the fit
+of limb-darkening coefficients, which are fixed in the
+
+ExoTiC-JEDI reduction. Despite these different approaches in the light curve fitting, both methods produce robust and consistent results.
+4. ATMOSPHERIC MODELS
+
+We analyzed one transit of HAT-P-26 b obtained
+with NIRSpec G395H and produced two transmission spectra using independent data reduction
+
+7
+
+Figure 2. Two independent reductions of the HAT-P-26 b NIRSpec G395H transit observations. Top: Transmission spectra
+from the transitspectroscopy (magenta) and ExoTiC-JEDI (dark cyan) pipelines, with 1σ uncertainties binned to a resolving
+power of R∼400. Bottom: Residuals (in ppm) between the transitspectroscopy and ExoTiC-JEDI transmission spectra. The
+two data reduction agree at 1σ and show a similar shape. The transitspectroscopy spectrum exhibits larger dispersion and
+uncertainties, due to the use of Gaussian Process detrending in the light curve fits.
+
+pipelines: transitspectroscopy and ExoTiC-JEDI.
+These pipelines adopt different approaches to systematic correction and light curve modeling, resulting in
+slightly different noise properties and uncertainty estimates. To assess the robustness of our atmospheric inferences, of our atmospheric inferences, we analyze both
+spectra using complementary modeling frameworks: the
+free-chemistry retrieval codes TauREx(Al-Refaie et al.
+2021) and POSEIDON (MacDonald & Madhusudhan 2017;
+MacDonald 2023) and the self-consistent forward model
+grid PICASO(Batalha et al. 2019; Mukherjee et al. 2023)
+which also includes photochemistry calculations with
+Photochem package (v0.6.5 Wogan et al. 2024; Wogan
+2025).
+4.1. Free atmospheric retrieval setups
+4.1.1. TauREx retrieval setup
+We perform a free-chemistry atmospheric retrieval using TauREx (Al-Refaie et al. 2021)2 on the spectra ex2 https://taurex3.readthedocs.io/en/latest/
+
+tracted with transitspectroscopy and ExoTiC-JEDI,
+binned to a resolving power of R∼100 for computational
+efficiency. We also tested higher-resolution versions of
+the spectra and found that they yielded consistent constraints. Molecular line lists and continuum data are
+provided by ExoMol (Tennyson et al. 2016; Chubb et al.
+2021; Tennyson et al. 2024), HITEMP (Tennyson &
+Yurchenko 2018; Rothman et al. 2010), and HITRAN
+2020 (Gordon et al. 2022). We include H2 O (Polyansky
+et al. 2018), CO (Li et al. 2015), CO2 (Rothman et al.
+2010), CH4 (Yurchenko et al. 2017), NH3 (Yurchenko
+et al. 2011), H2 S (Azzam et al. 2016), HCN (Barber
+et al. 2014), C2 H2 (Chubb et al. 2020), C2 H4 (Mant
+et al. 2018), and SO2 (Underwood et al. 2016), with
+their abundances (log(XVMR )) fitted using a log-uniform
+prior between −12 and −0.3. H2 and He fill the remainder of the atmosphere and are set to a ratio of 0.17.
+Rayleigh scattering and H2 -H2 , H2 -He collision-induced
+absorption are also included. The temperature-pressure
+profile is isothermal, with the temperature fitted uniformly between 500 and 1500 K. Cloud coverage is modeled as grey clouds with top pressures between 10−3 and
+
+8
+
+A. Gressier, et al.
+
+107 Pa. Stellar parameters are fixed (radius: 0.87 R⊙ ,
+Tstar : 5079 K), and the planetary radius is fitted between 0.3 and 0.9 RJup . The atmosphere is simulated
+with 100 atmospheric layers spanning pressures in log
+scale from 10−3 to 107 Pa (10−8 to 100 bar). We use
+the Multinest algorithm (Feroz et al. 2009; Buchner
+et al. 2014) as the optimizer an evidence tolerance of
+0.5, and 1500 live points for parameter estimation.
+4.1.2. POSEIDON retrieval setup
+We perform free-chemistry retrievals using POSEIDON
+(MacDonald & Madhusudhan 2017; MacDonald 2023),
+adopting a similar modeling setup and prior distributions, and extend the analysis to three different configurations described below. We also use similar convergence
+criteria and number of live points. In POSEIDON, the retrieved planetary radius corresponds to the radius at
+10 bar, whereas in TauREx, it represents the planetary
+radius at the bottom of the atmosphere. We use an
+isothermal temperature profile, as described above, but
+also test a more complex temperature-pressure structure
+using the Madhusudhan & Seager (2009) parametrization (POSEIDONTP ). In this case, we fit for the coefficients α1 and α2 within the range 0.3 to 2.0, the
+temperature at 1 mbar between 300 and 3000 K, and
+the pressure boundaries (in logarithmic space) from
+10−3 to 107 Pa (10−8 to 100 bar). We test for an
+offset between the two detectors by anchoring the transit depth values from NRS1 and allowing the NRS2
+values to vary with an overall offset (POSEIDONoffset ).
+Finally, we address the potential stellar contamination
+in the transmission spectrum, also known as the transit
+light source (TLS) effect. Stellar heterogeneities such
+as faculæ or starspots can affect the observed spectral
+features, as the stellar intensity illuminating the planet
+differs from the baseline stellar intensity (Rackham
+et al. 2018). While this effect has been identified for M
+dwarfs, it could also influence the analysis of transiting exoplanets around K dwarfs — such as HAT-P-26
+(e.g., Sanchis-Ojeda & Winn 2011; Chadney et al. 2017;
+Bruno et al. 2019). In particular, cooler starspots may
+contain H2 O, potentially biasing the retrieved water
+vapour abundance in the planet’s atmosphere. Following the parametrization of stellar contamination from
+(Pinhas et al. (2018); Rathcke et al. (2021) Moran &
+Stevenson et al. 2023), we retrieve the stellar heterogeneity temperature, Thet , using a uniform prior
+between 3500 K and 6094 K; the heterogeneity coverage
+fraction, fhet , with a uniform prior between 0 and 0.5;
+and the stellar photosphere temperature, Tphot with a
+normal prior centred on Tstar and a standard deviation
+of 100 K. The stellar contamination factor is calculated
+
+by interpolating PHOENIX stellar grid models (Allard
+et al. 2012) using the pysynphot package (Team 2013).
+This retrieval, which also includes an offset, is noted as
+POSEIDONTLS .
+We performed atmospheric retrievals on both the
+transitspectroscopy and ExoTiC-JEDI transmission
+spectra using a range of retrieval frameworks, including TauREx, POSEIDON (with and without offsets), and
+POSEIDONTLS . As both reductions yield consistent results, we elect to present the retrievals based on the
+transitspectroscopy spectrum in the main text.
+4.2. Retrieval results
+4.2.1. A note on molecular detection
+In the following discussion, we emphasize that our primary metric for evaluating molecular detections is the
+log Bayes factor –ln B. While it is common practice
+to translate Bayes factors into “sigma” confidence levels for ease of comparison, there is an active debate in
+the literature regarding how such conversions should be
+performed. While we usually use the Benneke & Seager (2013) formalism that follows the Trotta (2008) and
+Sellke et al. (2001) optimistic mapping, more recent discussions –e.g Kipping & Benneke (2025) highlighted the
+limitations of this approach and suggested more conservative alternatives. Depending on the chosen prescription, the same Bayes factor can correspond to a wider
+range of “sigma” equivalents. Throughout this work we
+report log Bayes factors directly, report the equivalent
+sigma significance computed with the Sellke et al. (2001)
+method, and discuss the reliability of these detections.
+We summarize the best-fit atmospheric properties—i.e., the retrieved and derived values from the
+fit with the highest ln Z—in Table 3. This is based
+on the transitspectroscopy spectrum retrieval using
+POSEIDONTLS setup. The full retrieval analysis for both
+reductions and frameworks is presented in Appendix
+Table 5. A comparison of the posterior distributions
+from the four retrieval setups is shown in Appendix Figure A.8 for the transitspectroscopy spectrum. Figure 3 shows the best-fit atmospheric model to the HATP-26 b JWST NIRSpec G395H transmission spectrum
+for both reductions (top), along with the corresponding
+best-fit spectral contributions from molecular absorption and grey clouds (bottom).
+4.2.2. Best-fit results description
+Even though the model including TLS has the highest
+ln Z (459.41), there is no statistical evidence for stellar contamination in the NIRSpec spectrum of HATP-26 b, given the negligible change in log Bayes factor.
+
+9
+
+Figure 3. Top: Best-fit atmospheric retrievals and corresponding 1σ uncertainty ranges from POSEIDONTLS , applied to the
+transmission spectra extracted using the transitspectroscopy (magenta) and ExoTiC-JEDI (dark cyan) pipelines, both binned
+to a resolving power of R∼100. Bottom: Molecular (various colours) and grey-clouds contributions (grey) to the best-fit
+transmission spectrum. The black line represents the best-fit model to the transitspectroscopy reduction (black data points).
+
+When stellar contamination parameters are excluded,
+the model still achieves a ln Z of 459.13, yielding a
+log Bayes factor less than 1 — indicating no statistical
+preference between the models with and without stellar
+contamination. The fraction of heterogeneities (fhet )
+remains unconstrained. The same is true for the detector offset parameter; including an offset slightly improves the ln Z (by less than 3). We note changes in
+the molecular abundances of the main retrieved species
+with or without the offset, which in turn impacts the
+mean molecular weight—though still within one sigma
+(see Table 5). The best-fit mean molecular weight is
+2.55+0.32
+−0.20 g/mol, consistent with Neptune’s atmosphere
+(2.53–2.69 g/mol) and with the value inferred from HST
+observations in the NIR (2.58+0.14
+−0.11 g/mol; MacDonald &
+
+Madhusudhan 2019). We note that the retrieved mean
+molecular weight from JWST data is somewhat less constrained than the value previously inferred from HST,
+despite the increased precision; while we do not have a
+definitive explanation, this may reflect differences in the
+retrieval framework, such as the inclusion of additional
+free parameters related to TLS and the offset between
+instruments.
+4.2.3. Molecular absorptions
+The mean molecular weight is driven by the retrieved
+molecular abundances, which are linked to absorption
+features detected in the NIRSpec spectrum. In particular, we find moderate evidence for H2 O at greater
+than 3σ confidence (Bayes factor ln B = 4.06), and
+
+10
+
+A. Gressier, et al.
+Table 3. Free retrieval best-fit atmospheric and
+stellar properties.
+Parameters
+
+Priors
+
+Values
+
+RP (RJup )
+T(K)
+log(H2 O)
+log(CO)
+log(CO2 )
+log(CH4 )
+log(SO2 )
+log(NH3 )
+log(C2 H2 )
+log(C2 H4 )
+log(H2 S)
+log(HCN)
+log(Pclouds ) (Pa)
+Offsetnrs2 (ppm)
+Thet (K)
+fhet
+Tphot (K)
+MMW (amu)
+log(H2 O/CO2 )
+log(H2 O/CH4 )
+log(CO2 /CH4 )
+O/H (× solar)
+C/H (× solar)
+S/H (× solar)
+C/S (× solar)
+O/S (× solar)
+M/H (× solar)
+C/O (absolute)
+lnZ
+χ2
+DoF
+
+U(0.3, 0.9)
+U(500, 1500)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−12, −0.3)
+U(−3, 7)
+U(−1000, 1000)
+U(3500, 6094)
+U(0, 0.5)
+N (5079, 100)
+derived
+derived
+derived
+derived
+derived
+derived
+derived
+derived
+derived
+derived
+derived
+−
+−
+−
+
+0.55 ± 0.01
+667+64
+−58
+−2.07+0.39
+−0.59
+−5.33+2.40
+−4.12
+−2.91+0.56
+−0.71
+< −5.49⇑
+−4.40+0.35
+−0.40
+< −4.20⇑
+< −5.33⇑
+< −4.66⇑
+−7.14+3.18
+−3.08
+< −4.70⇑
+2.36+0.60
+−0.42
+−114+35
+−35
+4552+436
+−289
+0.26+0.15
+−0.16
+5104+89
+−103
+2.55+0.32
+−0.20
+0.88+0.39
+−0.49
+< 10.2⇑
+< 9.6⇑
+16.6+19.4
+−11.8
+3.8+8.7
+−2.9
+2.6+5.9
+−1.6
+1.29+2.87
+−0.97
+5.39+6.62
+−3.61
+11.4+13.3
+−8.1
+0.14+0.21
+−0.08
+459.41
+61.74
+43
+
+Note—Retrieved parameters are reported as median values with 1σ uncertainties, or as 3σ upper
+limits (⇑). The detection significance is expressed
+as an x-σ value, derived from an ablation test, i.e,
+removing the molecule from the model and comparing the resulting Bayesian evidence (Trotta 2008;
+Benneke & Seager 2012)
+
+very strong evidence for CO2 (ln B = 85.64) and SO2
+(ln B = 13.46) at greater than 5σ confidence. We obtain
+these significance levels using the Sellke et al. (2001)
+method and acknowledge that they could be lower with
+other approaches. However, we emphasize that the CO2
+and SO2 detections are unambiguous in the spectrum,
+
+while the H2 O signal is more challenging but has already been detected with HST and will be confirmed
+strongly using SOSS (MacDonald et al., in prep.). We
+also find marginal evidence (< 2σ) for the presence of
+H2 S and CO, with ln B < 0.5 in both cases. While
+these low detection significances do not constitute formal constraints, the retrieval posteriors exhibit moderately peaked distributions for these molecules, suggesting that the data may contain weak preference for
+their presence depending on the chosen model framework. The posterior distributions on the abundance of
+log(H2 S) is peaked at roughly -3.5 with a tail and a 3σ
+upper limit of -2.67. The abundance of H2 S is correlated
+with the cloud top pressure and the presence of an offset between the instruments – which makes it difficult to
+confirm (see Figure A.8). The free retrieval suggests the
+presence of clouds, with an opaque layer located at approximately 10−2 bar in the atmosphere. The retrieved
+temperature of 667+64
+−58 K is significantly lower than the
+equilibrium temperature (∼ 1000 K), suggesting a cold
+terminator and possibly asymmetric limb conditions.
+Limb asymmetries in temperature and/or cloud coverage have been observed for hot and ultra-hot Jupiters using high-resolution spectroscopy (e.g., Louden & Wheatley 2015; Ehrenreich et al. 2020; Prinoth et al. 2022), but
+also JWST observations at lower resolutions (e.g., Rustamkulov et al. 2023; Espinoza et al. 2024). While modeling of asymmetric limbs has been carried out, it has
+so far focused exclusively on hot and ultra-hot Jupiters
+(e.g., Fortney et al. 2010; Line & Parmentier 2016; Powell et al. 2019; Pluriel et al. 2022), HAT-P-26 b might
+also be subjected to inhomogeneities due to cloud condensation on the night side evaporating on the day side.
+A detailed investigation of potential limb asymmetries is
+currently underway as part of the broader transmission
+spectrum analysis by the JWST TST DREAMS team
+(Maguire et al., in prep). We also tested a more complex
+temperature-pressure profile using the parametrization
+of Madhusudhan & Seager (2009), which yielded similar atmospheric constraints. The retrieved temperature
+structure is close to the isothermal profile at roughly
+700 K (see Appendix Table 5 and Figure A.9), with no
+improvement in the Bayesian evidence (ln Z = 458.8,
+compared to ln Z = 459.4 from the best-fit model see
+also Table 3).
+Water was detected in HAT-P-26 b using HST, and
+carbon dioxide was predicted from equilibrium chemistry (Wakeford et al. 2017; Tsiaras et al. 2018; MacDonald & Madhusudhan 2019). The detection of carbon dioxide in the NIRSpec G395H data is driven by
+two absorption features : 2.7 to 3 µm and the strong 4.2
+to 4.6 µm. We are able to recover the feature at the
+
+11
+edge of the NRS1 detector wavelength range illustrated
+in the molecular opacity contributions seen in the second
+panel of Figure 3. The significance of the H2 O detection
+is only moderate based on the log Bayes factor, likely
+due to degeneracies between H2 O abundance and stellar
+contamination effects like the presence of star-spots impacting the short wavelengths slope. The CO2 feature at
+shorter wavelengths, along with a strong H2 O detection,
+should be more robustly constrained in the forthcoming
+SOSS analysis (MacDonald et al., in prep.).
+4.2.4. Sulfur dioxide detection
+The detection of SO2 as a trace gas in hot Jupiter
+atmospheres was first reported in WASP-39 b (Rustamkulov et al. 2022; Alderson et al. 2023), where it
+was found at an abundance of log10 (SO2 ) < −5. Subsequent detections followed in WASP-107 b—a Saturnlike planet—with a similar abundance (Dyrek et al.
+2023; Sing et al. 2024; Welbanks et al. 2024), and in
+the sub-Neptune GJ 3470 b (Beatty et al. 2024), where
+log10 (SO2 ) < −3. In our study, the SO2 absorption
+features corresponds to a relatively high abundance of
+log10 (SO2 ) = −4.40+0.35
+−0.40 . The detection of SO2 in the
+atmosphere of this prototypical Neptune-like planet is
+significant, as it adds to the growing list of sulfur-bearing
+species detected in the atmospheres of giant exoplanets around different type of stars, here a K-type star.
+Moreover, it extends sulfur chemistry studies to a new
+planetary regime, helping bridge the gap between subNeptunes and Jupiter- and Saturn-like planets. Given
+the strength of the SO2 feature detected in the NIRSpec
+G395H spectrum, we expect that the MIRI data will provide additional constraints on the SO2 abundance and
+associated photochemistry. A detailed analysis of the
+full transmission spectrum, including MIRI, will be presented in Alderson et al. (in prep).
+4.2.5. Metallicity and C/O ratio
+Using the precise abundance of the molecular species
+and in particular of water and carbon dioxide, we are
+able to infer a sub-solar C/O ratio of 0.14+0.21
+−0.08 (Lodders
+2010). The C/O ratio is computed as follows:
+XCO2 + XCO + XCH4 + 2XC2 H2 + 2XC2 H4 + XHCN
+XH2 O + 2XCO2 + XCO + 2XSO2
+(1)
+M/H
+We also infer the atmospheric metallicity ( M/H
+)
+and
+⊙
+the enrichment in oxygen, carbon and sulfur in solar
+units. The metallicity is computed as follows using the
+abundances of the retrieved molecules and expressed in
+solar units by dividing by 8.59×10−4 :
+C/O =
+
+M/H =
+
+O+C +S+N
+H
+
+(2)
+
+The metal enrichment in HAT-P-26 b ranges from 3 to
+25 × solar from the best-fit free chemistry retrieval result. A large uncertainty on the metallicity is not unexpected from the JWST NIRSpec G395H wavelength
+range. This result highlights the need for combined
+NIRISS SOSS and NIRSpec G395H observations to get
+a precise atmospheric metallicity as the SOSS optical
+to near-infrared wavelength range holds multiple water
+absorption bands, enabling a better constraint on the
+abundance of oxygen. Preliminary constraints on carbon and sulfur suggest a possible super-solar enrichment
+in HAT-P-26 b’s atmosphere, though current uncertainties from free-chemistry retrieval remain too large for
+confirmation. We will discuss the implication of these
+values for planetary formation in the next section.
+4.3. Forward Modelling with PICASO
+In addition to the retrieval results, we also compute a
+grid of radiative convective chemical equilibrium models using the open source PICASO code (Batalha et al.
+2019; Mukherjee et al. 2023). Our grid of models is
+self-consistent in temperature and chemistry but does
+not include the radiative effects of clouds. We compute our grid across four parameters: internal temperature (200 K, 300 K, 400 K), heat redistribution (0.4–0.9,
+6 values), metallicity (log [M/H], 0–2, 8 values), and
+carbon-to-oxygen ratio (0.25, 0.5,1,1.5×Solar, where Solar C/O=0.458) for a total of 576 models. For our climate modelling we use the pre-weighted correlated-K
+tables computed by Lupu et al. (2021). The opacity
+sources included in the climate calculations are: C2 H2 ,
+C2 H4 , C2 H6 , CH4 , CO, CO2 , CrH, Fe, FeH, H2 , H3+,
+H2 O, H2 S, HCN, LiCl, LiF, LiH, MgH, N2 , NH3 , OCS,
+PH3 , SiO, TiO, and VO, in addition to alkali metals:
+Li, Na, K, Rb, Cs. The high-resolution opacities used to
+compute these are also available on Zenodo (Lupu et al.
+2022). The chemistry for these molecules were computed with the elemental abundances of Lodders (2010)
+using the chemical equilibrium methodology in Visscher
+et al. (2010) with a modified version of the NASA CEA
+code (Gordon & McBride 1994). With this grid of onedimensional climate and chemistry profiles, we compute
+high resolution spectra from PICASO’s v3 R=15,000 resampled opacity database (Batalha et al. 2025) with the
+opacity sources of H2 -H2 , H2 -He, H2 -CH4 , CH4 (Hargreaves et al. 2020), CO2 (Huang et al. 2014), CO (Li
+et al. 2015), H2 S (Azzam et al. 2016), H2 O (Polyansky
+et al. 2018), SO2 (Underwood et al. 2016). We first use
+the pre-computed spectra to determine the highest likelihood cloud-free spectrum to the data. Specifically, we
+use the ultranest (Buchner 2021) code to derive posterior probability distributions of the grid parameters as
+
+12
+
+A. Gressier, et al.
+
+well as an offset (in parts per million) to account for
+unknown reference pressure (total 5 parameters).
+When clouds are not included, the posterior distribution tends to the highest metallicity, highest C/O ratio,
+and lowest temperature grid point (Tint=200 K, heat
+redis.=0.5, M/H=100×Solar, C/O=1.5×Solar). The
+highest likelihood model (lnZ=−375) also has a relatively high χ/N =1.3, when compared to the retrieval
+results. This likely suggests that the effect of clouds are
+needed to mute spectral features and that our cloud-free
+run is compensating to fit the magnitude of the CO2 feature by finding a low temperature, high metallicity, high
+C/O solution. Therefore, we also aim to include the effect of clouds within the PICASO fitting framework.
+In order to incorporate the effect of clouds, we fit for
+the original four grid parameters and introduce an additional parameter to describe a grey extinction cloud scaling factor. Following the methodology in Rustamkulov
+et al. (2023), the cloud extinction is computed as τcld,i =
+10κ ∗Pi , where κ is a free scaling parameter and Pi is the
+pressure at each layer. In addition, for consistency with
+our free-chemistry retrievals, we allow for two further
+parameters: a radius scaling factor (×Rp , defined at 10bar) and an offset between NRS1 and NRS2. The offset
+accounts for a detector systematic affecting the relative
+flux calibration of the two detectors, and is treated independently of clouds. We add the offset by adjusting
+the model where >3.7µm (region of NRS2) such that a
+negative offset effectively decreases the transit depth in
+the NRS2 region. These results provide an overall better fit to the data (χ/N =1.16, lnZ=−148), when compared to the cloud free grid posteriors (∆ lnZ=227, very
+strongly preferred). The retrieved offset is −90±20ppm,
+consistent with the offset found with the free chemistry
+retrieval, −114 ± 35ppm (see Table 3).
+Lastly, we test for the detection significance of SO2
+by duplicating the scaled cloud retrieval from above but
+adding in a constant-with-altitude SO2 profile. The full
+priors and derived 1σ confidence intervals of this result are shown in Table 4. The SO2 model ultimately,
+provides an overall better fit to the data (χ2 /N =0.97,
+lnZ=−130), when compared to the scaled cloud posteriors (∆ lnZ=18, still strongly preferred). Besides, the
+inferred abundance agrees with the free retrieval method
+(see Tables 3 and 4). All common astrophysical model
+parameters between the with and without SO2 models
+are all consistent within 1σ. The instrumental parameter to account for NRS2 offset is affected by the inclusion
+of SO2 . When SO2 is not included the retrieved offset
+is -20±22 ppm, whereas with SO2 the offset increases to
+-90±20 ppm. Because the presence of SO2 increases the
+transit depth at 4µm, removing the SO2 requires the off-
+
+Figure 4.
+Atmospheric forward model fits from the
+PICASO grid with corresponding 2σ uncertainty ranges, compared to the transmission spectrum extracted with the
+transitspectroscopy pipeline (black points), binned to a
+resolving power of R ∼100. We present the model including SO2 (magenta) and without (blue). The median best-fit
+model from the free-chemistry retrieval is also overplotted in
+dotted black line for comparison.
+
+set parameter to over-compensate. The spectroscopic fit
+results are shown in Figure 4, both with and without the
+inclusion of SO2 , while Figure 5 presents the molecular
+abundance profiles, and the thermal structure is shown
+in Figure A.9.
+
+4.4. Photochemical Modelling with Photochem
+We next test whether the derived SO2 abundance of
+∼ 10−4 from the retrievals and PICASO grid fit is consistent with what is expected from photochemistry. In
+order to do this we use the Photochem package (v0.6.5
+Wogan et al. 2024; Wogan 2025). Photochem solves
+the one-dimensional reaction-advection-diffusion equation that governs photochemistry (e.g., Equation B.1
+in Catling & Kasting 2017), and accounts for photolysis reactions, elementary chemical reactions, and vertical transport from eddy and molecular diffusion. We
+use the chemical network and thermodynamics shipped
+with Photochem, except we remove all chemical species
+and reactions involving chlorine. The modified network
+considered ∼ 600 reversible reactions for ∼ 100 species
+composed of H, He, C, O, N, and S.
+We apply Photochem to the maximum likelihood
+model from PICASO scaled cloud fit with 10× solar
+metallicity, a C/O ratio of 0.21 in absolute (∼ 0.5×
+solar), a heat redistribution factor of 0.4, and a 300 K
+internal temperature. Specifically, we use the PICASO
+pressure-temperature profile, and the PICASO elemental
+abundances of H, N, O, C, S and He. Furthermore, we
+adopt the MUSCLES UV spectrum for HAT-P-26 (Behr
+
+13
+et al. 2023), and assume the eddy diffusion coefficient in
+Equation 2 of Tsai et al. (2023).
+Figure 5 shows that Photochem predicts a peak SO2
+volume mixing ratio of 10−4 at 2×10−5 bar, a value compatible with ∼ 10−4 derived in the retrieval and PICASO
+analyses. By analysing the reaction rates of progress
+(in molecules cm−3 s−1 ) that produce and destroy SO2
+and its photochemical precursors near 10−5 bar, we find
+that SO2 forms via the same pathway as described in
+Tsai et al. (2023). Through a series of six elementary
+reactions, H2 S, upwelled from the hot interior, is oxidized by H2 O to form SO2 and H2 (i.e., the net reaction
+is H2 S + 2 H2 O → SO2 + 3 H2 ).
+Table 4. Grid-fitting best-fit atmospheric properties
+for cloud + SO2 PICASO model.
+Parameters
+
+Priors
+
+Values
+
+Tint (K)
+Heat redistribution
+log M/H (× solar)
+C/O absolute
+log(SO2 )
+κ
+× RP
+NRS2 [ppm]
+
+U(200, 400)
+U(0.4, 0.9)
+U(0, 2)
+U(0.11, 0.69)
+LU(−12, −4)
+LU(−3, 6)
+LU(0.7, 1.3)
+LU(−600, 600)
+
+299+69
+−68
+0.40+0.20
+−0.01
+1.00+0.10
+−0.10
+0.40+0.10
+−0.10
+−4.29+0.18
+−0.26
+1.00+0.10
+−0.20
+0.76+0.01
+−0.01
+−90+20
+−20
+
+Note—Priors are denoted as U(a, b) for uniform and
+LU (a, b) for log-uniform distributions over the interval [a, b].
+
+5. DISCUSSION
+
+5.1. Disequilibrium chemistry in HAT-P-26b
+The detection of SO2 in HAT-P-26 b helps extend the
+regime of sulfur-based chemistry to Neptune-like planets
+(∼20 M⊕ ) and low equilibrium temperatures (<1000 K).
+A comparable detection has been made for GJ 3470 b,
+a low-temperature sub-Neptune (∼10 M⊕ , 600 K) with
+JWST NIRCam transit observations (Beatty et al.
+2024). However, photochemical models predict that SO2
+should be more difficult to detect in lower-mass and
+colder planets. Tsai et al. (2023) showed that for the
+same metallicity and C/O ratio as WASP-39 b, the oxidation reactions required to produce SO from H2 S and
+OH would proceed over an order of magnitude more
+slowly at a temperature around 600 K. The temperature
+retrieved for HAT-P-26 b in the free retrieval is around
+700 K. However, they also show that a large abundance
+
+of H2 O in the atmosphere can compensate for the low
+temperatures via H2 O photolysis.
+Water photolysis is a key source of atomic hydrogen,
+which initiates the chemical pathway leading to SO2 formation. The high water and sulfur dioxide abundances
+detected in GJ 3470 b (log(H2 O) = −1.08+0.43
+−0.52 , log(SO2 )
+= −3.57+0.26
+−0.27 ) support this mechanism. Beatty et al.
+(2024) showed that to produce the observed amount of
+SO2 in GJ 3470 b’s atmosphere requires a metallicity between 10 and 300 times solar and a C/O ratio below
+0.35. This disequilibrium chemistry process could explain the molecular abundances retrieved in the atmosphere of HAT-P-26 b (log(H2 O) = −2.07+0.39
+−0.59 , log(SO2 )
++0.35
+= −4.40−0.40 ), at a lower abundance. The retrieval findings for HAT-P-26 b show a metallicity between 3 and
+25 times solar and a sub-solar C/O ratio of 0.14, which
+is consistent with the formation of a substantial amount
+of SO2 via water photolysis.
+In Figure 5, we compare the results from the PICASO
+grid with those from the free-retrieval atmospheric modeling. The posterior distributions from the free retrievals
+are shown alongside the abundance profiles from the grid
+models as a function of pressure. Solid lines and 2σ
+shaded regions represent the expected compositions under chemical equilibrium, while dotted lines show the
+corresponding photochemical predictions. Although the
+posteriors are plotted near the bottom of the figure for
+clarity, they represent abundances primarily constrained
+at pressures between ∼10−2 and 10−4 bar. Results for
+the carbon-bearing species and water are shown in the
+left panel, while sulfur-bearing species are presented in
+the right panel.
+The free-chemistry retrieval, even if it does not capture the vertical distribution of the molecules, broadly
+agree with self-consistent computations. The retrieved
+water abundance and the upper limits on carbon monoxide and methane are consistent with expectations from
+equilibrium chemistry. Similarly, the sulfur dioxide
+abundance agrees with predictions from photochemical
+models in the upper atmosphere. While we retrieve a
+relatively high abundance of carbon dioxide in the freechemistry retrieval, this result remains consistent within
+2σ of the lower abundance predicted by the PICASO grid.
+This translates to a larger absolute C/O ratio fitted with
+PICASO 0.4±0.1 compared to the derived value from the
+free retrieval 0.14+0.21
+−0.08 . These values, though statistically consistent within 1 or 2σ, highlight degeneracies
+between the C/O ratio, atmospheric temperature, and
+cloud location. The grid model abundances are computed assuming a temperature-pressure profile hotter
+than the 600–700 K isothermal structure retrieved in the
+free retrieval (see Figure A.9). This mismatch in thermal
+
+14
+
+A. Gressier, et al.
+
+structure may contribute to the discrepancies observed
+between the free-chemistry and grid-based abundance
+and cloud top pressure estimates, and could also reflect
+the influence of additional disequilibrium processes.
+We show on the right panel of Figure 5 the upper limit
+on H2 S’s abundance. This panel displays the posterior
+distribution of the H2 S volume mixing ratio (VMR),
+both with an offset between NRS1 and NRS2 applied
+(filled) and without (unfilled). Without the offset, the
+posterior shows a slight uptick near log10 (VMR) = −3.5.
+Identifying H2 S is inherently difficult, as its primary
+absorption band overlaps with that of water between
+2.8 and 3.1 µm, while its secondary feature falls in the
+wavelength gap between the two detectors of NIRSpec
+G395H. Figure 6 illustrates the pressure-dependent contribution functions for H2 S, SO2 , and the total opacity,
+as derived from the free retrieval without applying an
+inter-detector offset. The total contribution is primarily
+dominated by H2 O and CO2 , while both H2 S and SO2
+show opacity contributions at similar pressure levels, extending up to 10−5 bar. According to the Photochem
+models with photochemistry, H2 S starts to be depleted
+at these pressures compared to the equilibrium case.
+The retrieved SO2 abundance aligns with these photochemical predictions. If the presence of H2 S is real, it
+could point to the influence of additional disequilibrium
+processes, such as vertical transport.
+
+vations of HAT-P-26 b from JWST (MacDonald et al.
+in prep, Maguire et al. in prep). The joint SOSS,
+NIRSpec, and MIRI transmission spectra should yield
+tighter constraints on the planet’s metallicity and C/O
+ratio (Alderson et al. in prep). One caveat is that most
+existing formation models have been developed for hot
+Jupiters; this study opens a path toward understanding
+the formation history of Neptune-like planets.
+The sub-solar planetary C/O ratio is broadly consistent with measurements of the stellar C/O for HATP-26. Kolecki & Wang (2022) report a stellar C/O of
+0.89 ± 0.15, whereas Polanski et al. (2022) find C/O
+= 0.41 ± 0.08, the latter being in good agreement with
+the planetary value of 0.41±0.1 reported in Table 4. We
+note, however, that this planetary C/O is derived from
+our grid-fitting analysis, which explores a pre-computed
+set of self-consistent forward models. Because the molecular abundances in the grid are constrained by the model
+parameters (metallicity, C/O, temperature), the formal
+uncertainties on C/O from the grid are inherently small.
+This can explain why the planetary C/O ratio appears
+to have a precision comparable to that of the stellar
+measurement. The free chemistry retrieval yields larger
+uncertainties on C/O, though these also depend on the
+retrieval setup and the specific molecules included.
+
+5.2. Implication for HAT-P-26b’s formation
+
+The increased wavelength coverage of JWST instruments now allows for the detection of sulfur-bearing
+species in the atmospheres of giant exoplanets. In particular, the absorption feature of SO2 at 4.05 µm has
+been identified in a small but growing number of planets,
+ranging from sub-Neptunes to Jupiter-like exoplanets.
+The robust detection of SO2 (ln B = 13.46) in the atmosphere of HAT-P-26 b adds to these key JWST results.
+The recent study by Fu et al. (2025) compiled eight
+transmission spectra of giant exoplanets observed with
+JWST in the 3–5 µm range and analyzed four spectral
+bands that trace key molecules. Their initial populationlevel analysis revealed correlations between the strength
+of the SO2 absorption feature and both planetary mass
+and temperature, indicating that SO2 is more likely to
+be present in low-mass (≲0.3 MJ) and cooler (≲1200 K)
+targets.
+We adopt the same sample of spectra presented in Fu
+et al. (2025) and expand the study by adding HAT-P26 b (this work), GJ 1214 b (Schlawin et al. 2024; Ohno
+et al. 2025), and WASP-80 b (Bell et al. 2023). Our
+goal is to compare the retrieved SO2 abundances to the
+atmospheric metallicities and test the predictions made
+in Crossfield (2023). The dashed line taken from their
+
+Sulfur is a valuable tracer for planetary formation, as
+discussed by Turrini et al. (2021) and Crossfield (2023).
+They suggest that volatile-to-refractory abundance ratios (e.g., C/S, O/S) can be used to constrain both the
+formation location of a planet and the formation process—whether through pebble or planetesimal accretion.
+Pebble accretion, which dominates beyond the evaporation line of FeS (typically >1–2 AU), tends to yield supersolar C/S and O/S ratios—up to 3–20× solar because
+volatile elements accrete more efficiently than refractory
+species like sulfur. In contrast, planetesimal accretion,
+more common at ≲ 1 AU, delivers both volatile and refractory elements more uniformly, resulting in near-solar
+abundance ratios. Current atmospheric constraints for
+HAT-P-26 b (see Table 3 suggest C/S ratios between 0.3
+and 4× solar, and O/S ratios between 2 and 12× solar,
+potentially consistent with pebble accretion at 3–10 AU
+from the host star. However, the uncertainties in these
+parameters remain too large to definitively rule out alternative formation pathways, and the sub-solar C/O
+ratio (0.15–0.35× solar) remains difficult to explain in
+both scenarios. We expect improved constraints from
+the combined analysis of all transit and eclipse obser-
+
+5.3. Sulfur dioxide abundance as a function of
+atmospheric metallicity
+
+15
+
+Figure 5. Comparison of results from the PICASO grid and free-retrieval atmospheric modeling. Colored lines show abundance
+profiles from the PICASO grid as a function of pressure: solid for chemical equilibrium, dotted for models including photochemistry.
+The shaded 2σ regions represent the credible intervals of the vertical mixing ratio profiles from the grid-retrieval across the
+PICASO model grid. Posterior distributions from the free retrievals are shown as histograms; while plotted at the bottom of the
+panels for clarity, they represent average abundances primarily constrained between ∼10−2 and 10−4 bar. The grey horizontal
+line indicates the free retrieval best-fit cloud top pressure. Left: carbon-bearing species and H2 O. Right: sulfur-bearing species.
+For log(H2 S), we show posteriors from models with (filled) and without (unfilled) a fitted NRS1–NRS2 offset.
+
+Figure 6. Opacity contribution functions for H2 S (left), SO2 (middle), and the full atmospheric model (right) derived from the
+free retrieval with no offset on the transitspectroscopy reduction. Each panel shows the wavelength-dependent absorption
+contribution across atmospheric pressure levels.
+
+16
+
+A. Gressier, et al.
+
+study shows how the abundance of SO2 increases as all
+three elements (C, O, and S) are increased in lockstep.
+When SO2 is detected, we use the abundance constraints
+reported in the respective publications – list provided in
+the caption of Figure 7. The same approach is used for
+the metallicity, which is taken from either free retrievals
+or grid-model retrievals. When either of these parameters is not provided, we perform a free retrieval using
+a setup similar to that described in Section 4.1, employing the TauREx framework on the transmission spectra
+published in Fu et al. (2025). We then use the resulting posterior samples to report 3σ upper limits on the
+SO2 volume mixing ratio or the atmospheric metallicity.
+The metallicity is computed as in Equation 2 using the
+abundances of the retrieved molecules. It is expressed
+in solar units by dividing by 8.59×10−4 , and we provide the corresponding 3σ upper limits. The values are
+overplotted in color according to their insolation and
+compared to the prediction in Figure 7. The retrieved
+SO2 abundances and metallicities for the full sample,
+corresponding to the data behind Figure 7, are provided
+in Table 6 in the Appendix.
+The majority of the planets follow the predicted trend
+within approximately 3σ. However, the SO2 volume
+mixing ratio (VMR) for WASP-107 b deviates by more
+than 7σ, showing a lower abundance than predicted for
+a metallicity of 40× solar. We note that this constraint
+is based on a single publication using NIRSpec G395H
+observations (Sing et al. 2024), despite additional constraints being available from NIRCam (Welbanks et al.
+2024), and MIRI (Dyrek et al. 2023). A combined retrieval may therefore be necessary to better assess the
+metallicity and sulfur-bearing species abundances in this
+atmosphere. WASP-121 b is also an outlier, which may
+be attributed to its extreme conditions— equilibrium
+temperature exceeding 2500 K and an insolation level
+around 5000 S⊕ . These conditions place the planet in a
+different chemical regime, and the current free retrieval
+applied to its spectrum may not be adequate. A more
+comprehensive model that includes additional chemical
+species may be required to properly interpret its atmospheric composition. For planets with insolation below
+2000 S⊕ , the current constraint on the SO2 volume mixing ratio (VMR) for gas giants observed with JWST in
+the near-infrared follows the prediction for the complex
+sulfur dioxide formation pathway with a steep increase
+of the VMR for low metallicities and a more shallow
+increase above 30 × solar metallicities.
+6. CONCLUSIONS
+
+We presented a new JWST NIRSpec G395H transit
+observation of the prototypical super-Neptune-sized ex-
+
+oplanet HAT-P-26 b. Two independent data reduction
+pipelines were used, producing consistent transmission
+spectra despite differing choices in data processing and
+light curve fitting. We report the detection of water
+(ln B = 4.06), and the very strong evidence of carbon
+dioxide (ln B = 85.64), and sulfur dioxide (ln B = 13.46).
+It is important to note that our main molecular claims
+are not contingent on the precise choice of sigma conversion. The strongest detections we report, CO2 and SO2 ,
+are unambiguous in the data and readily identifiable by
+eye in the spectrum. The detection of H2 O, while quantitatively weaker, is fully consistent with prior HST results (Wakeford et al. 2017; Tsiaras et al. 2018; MacDonald & Madhusudhan 2019) and will be independently
+confirmed in JWST/SOSS observations (Macdonald and
+the GTO TST DREAMS in prep.). Thus, our interpretation remains robust regardless of the exact statistical
+mapping adopted.
+The detection of sulfur dioxide in HAT-P-26 b—a
+warm Neptune—is particularly significant. SO2 had
+only been robustly detected in a handful of hot Jupiters
+and a single Neptune (GJ 3470 b). This result demonstrates that disequilibrium photochemistry is active in
+the atmospheres of smaller, close-in exoplanets over a
+broader temperature range than previously predicted.
+By re-analyzing a sample of ten JWST near-infrared
+transmission spectra of giant exoplanets, we find that
+SO2 abundance correlates with atmospheric metallicity,
+consistent with the trend predicted by Crossfield (2023):
+a steep increase at low metallicities, followed by a more
+gradual rise at metallicities above ∼ 30× solar.
+Using two different Bayesian retrieval frameworks and
+both free-chemistry and self-consistent (photochemical)
+modeling, we place strong constraints on the atmospheric composition of HAT-P-26 b. We find a metallicity between 3 and 25× solar and a sub-solar C/O ratio
+ranging from 0.06-0.35. The free-chemistry retrievals
+favor a relatively cool, isothermal temperature profile
+between 600 and 700 K —significantly lower than the
+∼1000 K equilibrium temperature——and suggest the
+presence of grey clouds at pressures around 10−2 bar.
+These conclusions are robust across two frameworks, five
+different retrieval setups that include varying temperature parameterizations, stellar contamination models,
+detector offsets, and both independent data reductions.
+The self-consistent grid-based retrievals using a nonisothermal temperature-pressure profile return metallicities and C/O ratios broadly consistent within 1–2σ
+of the free retrievals. The difference in thermal structure likely contributes to small discrepancies in retrieved
+molecular abundances and cloud properties and may reflect limb-averaged effects such as temperature asymme-
+
+17
+
+Figure 7. Predicted average SO2 volume mixing ratio (VMR) at 10−3 ,bar, as a function of increasing elemental abundance in
+log space from Crossfield (2023) (dashed black line), overplotted with JWST measurements from published transmission spectra
+of giant planets. SO2 abundances and metallicities are taken from the literature. When SO2 is not detected, 3σ upper limits
+are shown. When metallicity is not provided, a 3σ upper limit is derived from a free retrieval using TauREx, following a setup
+similar to that described in Table 5. References : GJ 1214 b : Schlawin et al. (2024); Ohno et al. (2025); GJ 3470 b : Beatty et al. (2024);
+HAT-P-26 b : this work; HD 189733 b : Fu et al. (2024); HD 209458 b : Xue et al. (2024); HIP 67522 b : Thao et al. (2024); WASP-107 b :
+Sing et al. (2024); WASP-121 b : Fu et al. (2025) and this work; WASP-127 b : Fu et al. (2025) and this work; WASP-39 b : Alderson et al.
+(2023); WASP-80 b : Bell et al. (2023)
+
+.
+
+tries or inhomogeneous cloud coverage. We also retrieve
+a high abundance of CO2 in the free-chemistry case,
+which, while consistent within 2σ of the CO2 prediction
+from the photochemical grid model, may hint at sensitivity to the thermal structure and possible contributions from disequilibrium chemistry. Finally, we identify
+a marginal signature of H2 S, which appears as a modest
+uptick in the posterior distribution, particularly when no
+offset is applied between NRS1 and NRS2. Confirming
+the presence of H2 S remains challenging due to its spectral overlap with H2 O, the instrumental gap near its absorption band, and its degeneracy with cloud coverage.
+While the constraints on other molecules are robust, the
+tentative H2 S detection at the ∼2σ level is sensitive to
+retrieval assumptions. Nevertheless, its presence at similar pressure levels to SO2 —its expected photochemical
+byproduct—combined with the elevated retrieved abun-
+
+dance, may suggest additional disequilibrium processes,
+such as vertical mixing, that are not accounted for.
+The forthcoming paper based on the NIRISS SOSS
+observation (Macdonald and the GTO TST DREAMS
+in prep.) and the combined analysis of the full JWST
+dataset—including NIRISS, NIRSpec, and MIRI—
+(Alderson and the GTO TST DREAMS, in prep.)
+will provide broader spectral coverage and new constraints on the planet’s atmospheric composition. This
+joint analysis is expected to refine the metallicity
+estimate through improved measurements of oxygenbearing species, confirm the presence of clouds, and offer
+deeper insights into the disequilibrium chemistry processes shaping the atmosphere of HAT-P-26 b.
+ACKNOWLEDGMENTS
+This paper reports work carried out in the context
+of the GTO Science Program (Co-PIs: R. van der
+
+18
+
+A. Gressier, et al.
+
+Marel, M. Perrin, N. Lewis) of the Team (see https:
+//www.stsci.edu/∼marel/jwsttelsciteam.html) ) of the
+JWST Telescope Scientist (M. Mountain). Funding
+is provided to the team by NASA through grant
+80NSSC20K0586. Based on observations with the
+NASA/ESA/CSA JWST, associated with program(s)
+GTO-1312 (PI: N. Lewis), obtained at the Space Telescope Science Institute, which is operated by AURA,
+Inc., under NASA contract NAS 5-03127. LA is supported by Cornell University College of Arts & Sciences Klarman Fellowship. HRW was funded by UK
+Research and Innovation (UKRI) framework under the
+UK government’s Horizon Europe funding guarantee for
+an ERC Starter Grant [grant number EP/Y006313/1].
+RJM is supported by NASA through the NASA Hubble
+Fellowship grant HST-HF2-51513.001, awarded by the
+Space Telescope Science Institute, which is operated by
+the Association of Universities for Research in Astronomy, Inc., for NASA, under contract NAS 5-26555. DRL
+acknowledges support from NASA under award number
+80GSFC24M0006. CIC acknowledges support by NASA
+
+Headquarters through an appointment to the NASA
+Postdoctoral Program at the Goddard Space Flight Center, administered by ORAU through a contract with
+NASA.
+The JWST data presented in this paper were obtained from the Mikulski Archive for Space Telescopes
+(MAST) at the Space Telescope Science Institute. The
+specific observations analyzed can be accessed via DOI:
+10.17909/c23k-dn78.
+
+Facilities: JWST(NIRSpec G395H)
+Software: transitspectroscopy (Espinoza 2022)
+ExoTiC (Alderson et al. 2022)
+TauREx (Al-Refaie et al. 2021)
+POSEIDON (MacDonald & Madhusudhan 2017; MacDonald 2023)
+PICASO (Batalha et al. 2019; Mukherjee et al. 2023)
+Photochem (Wogan et al. 2024; Wogan 2025)
+
+REFERENCES
+Al-Refaie, A. F., Changeat, Q., Waldmann, I. P., & Tinetti,
+
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+
+G. 2021, The Astrophysical Journal, 917, 37,
+
+J. J. 2019, The Astrophysical Journal, 878, 70,
+
+doi: 10.3847/1538-4357/ac0252
+
+doi: 10.3847/1538-4357/ab1b51
+
+Alderson, L., Grant, D., & Wakeford, H. 2022,
+
+Beatty, T. G., Welbanks, L., Schlawin, E., et al. 2024, The
+
+Exo-TiC/ExoTiC-JEDI: v0.1-beta-release, v0.1, Zenodo,
+
+Astrophysical Journal Letters, 970, L10,
+
+doi: 10.5281/zenodo.7185855
+
+doi: 10.3847/2041-8213/ad55e9
+
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664–669, doi: 10.1038/s41586-022-05591-3
+Alderson, L., Batalha, N. E., Wakeford, H. R., et al. 2024,
+JWST COMPASS: NIRSpec/G395H Transmission
+Observations of the Super-Earth TOI-836b.
+https://arxiv.org/abs/2404.00093
+
+Behr, P. R., France, K., Brown, A., et al. 2023, AJ, 166, 35,
+doi: 10.3847/1538-3881/acdb70
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023, Methane
+Throughout the Atmosphere of the Warm Exoplanet
+WASP-80b. https://arxiv.org/abs/2309.04042
+Benneke, B., & Seager, S. 2012, The Astrophysical Journal,
+
+Allard, F., Homeier, D., & Freytag, B. 2012, Philosophical
+
+753, 100, doi: 10.1088/0004-637x/753/2/100
+
+Transactions of the Royal Society A: Mathematical,
+
+—. 2013, The Astrophysical Journal, 778, 153,
+
+Physical and Engineering Sciences, 370, 2765–2777,
+doi: 10.1098/rsta.2011.0269
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+
+doi: 10.1088/0004-637x/778/2/153
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al. 2024,
+JWST Reveals CH4 , CO2 , and H2 O in a Metal-rich
+
+Naumenko, O. V. 2016, Monthly Notices of the Royal
+
+Miscible Atmosphere on a Two-Earth-Radius Exoplanet.
+
+Astronomical Society, 460, 4063–4074,
+
+https://arxiv.org/abs/2403.03325
+
+doi: 10.1093/mnras/stw1133
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, Monthly
+Notices of the Royal Astronomical Society, 437, 1828,
+doi: 10.1093/mnras/stt2011
+Batalha, N., Freedman, R., Gharib-Nezhad, E., & Lupu, R.
+2025, Resampled Opacity Database for PICASO,
+Zenodo, doi: 10.5281/zenodo.14861730
+
+Birkmann, S. M., Ferruit, P., Giardino, G., et al. 2022,
+A&A, 661, A83, doi: 10.1051/0004-6361/202142592
+Bruno, G., Lewis, N. K., Alam, M. K., et al. 2019, Monthly
+Notices of the Royal Astronomical Society, 491,
+5361–5375, doi: 10.1093/mnras/stz3194
+Buchner, J. 2021, The Journal of Open Source Software, 6,
+3001, doi: 10.21105/joss.03001
+
+19
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+Astronomy & Astrophysics, 564, A125,
+doi: 10.1051/0004-6361/201322971
+Catling, D. C., & Kasting, J. F. 2017, Atmospheric
+evolution on inhabited and lifeless worlds (Cambridge
+University Press)
+Chadney, J. M., Koskinen, T. T., Galand, M., Unruh, Y. C.,
+& Sanz-Forcada, J. 2017, Astronomy & Astrophysics,
+608, A75, doi: 10.1051/0004-6361/201731129
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+Monthly Notices of the Royal Astronomical Society, 493,
+1531–1545, doi: 10.1093/mnras/staa229
+Chubb, K. L., Rocchetto, M., Yurchenko, S. N., et al. 2021,
+Astronomy & Astrophysics, 646, A21,
+doi: 10.1051/0004-6361/202038350
+Coulombe, L.-P., Roy, P.-A., & Benneke, B. 2024, Biases in
+Exoplanet Transmission Spectra Introduced by Limb
+Darkening Parametrization.
+https://arxiv.org/abs/2409.03812
+Coulombe, L.-P., Radica, M., Benneke, B., et al. 2025,
+Highly reflective white clouds on the western dayside of
+an exo-Neptune. https://arxiv.org/abs/2501.14016
+Crossfield, I. J. M. 2023, The Astrophysical Journal
+Letters, 952, L18, doi: 10.3847/2041-8213/ace35f
+Davenport, B., Kempton, E. M. R., Nixon, M. C., et al.
+2025, TOI-421 b: A Hot Sub-Neptune with a Haze-Free,
+Low Mean Molecular Weight Atmosphere.
+https://arxiv.org/abs/2501.01498
+de Gruijter, W., Tsai, S.-M., Min, M., et al. 2025,
+Astronomy & Astrophysics, 693, A132,
+doi: 10.1051/0004-6361/202450598
+Dyrek, A., Min, M., Decin, L., et al. 2023, Nature, 625,
+51–54, doi: 10.1038/s41586-023-06849-0
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+580, 597–601, doi: 10.1038/s41586-020-2107-1
+Espinoza, N. 2022, doi: 10.5281/zenodo.6960924
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019, Monthly
+Notices of the Royal Astronomical Society, 490, 2262,
+doi: 10.1093/mnras/stz2688
+Espinoza, N., & Perrin, M. D. 2025, Highlights from
+Exoplanet Observations by the James Webb Space
+Telescope. https://arxiv.org/abs/2505.20520
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Eylen, V. V., Agentoft, C., Lundkvist, M. S., et al. 2018,
+Monthly Notices of the Royal Astronomical Society, 479,
+4786, doi: 10.1093/mnras/sty1783
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, Monthly
+Notices of the Royal Astronomical Society, 398,
+1601–1614, doi: 10.1111/j.1365-2966.2009.14548.x
+
+Foreman-Mackey, D., Agol, E., Ambikasaran, S., & Angus,
+R. 2017, The Astronomical Journal, 154, 220,
+doi: 10.3847/1538-3881/aa9332
+Fortney, J. J., Shabram, M., Showman, A. P., et al. 2010,
+The Astrophysical Journal, 709, 1396–1406,
+doi: 10.1088/0004-637x/709/2/1396
+Fu, G., Welbanks, L., Deming, D., et al. 2024, Nature, 632,
+752–756, doi: 10.1038/s41586-024-07760-y
+Fu, G., Stevenson, K. B., Sing, D. K., et al. 2025,
+Statistical trends in JWST transiting exoplanet
+atmospheres. https://arxiv.org/abs/2501.02081
+Fulton, B., Petigura, E., Howard, A., et al. 2017, The
+Astronomical Journal, 154,
+doi: 10.3847/1538-3881/aa80eb
+Fulton, B. J., & Petigura, E. A. 2018, The Astronomical
+Journal, 156, 264, doi: 10.3847/1538-3881/aae828
+Gordon, I., Rothman, L., Hargreaves, R., et al. 2022,
+Journal of Quantitative Spectroscopy and Radiative
+Transfer, 277, 107949,
+doi: https://doi.org/10.1016/j.jqsrt.2021.107949
+Gordon, S., & McBride, B. J. 1994, Computer program for
+calculation of complex chemical equilibrium compositions
+and applications. Part 1: Analysis, Tech. rep.
+Grant, D., & Wakeford, H. 2024, The Journal of Open
+Source Software, 9, 6816, doi: 10.21105/joss.06816
+Hargreaves, R. J., Gordon, I. E., Rey, M., et al. 2020, The
+Astrophysical Journal Supplement Series, 247, 55,
+doi: 10.3847/1538-4365/ab7a1a
+Hartman, J. D., Bakos, G. A., Kipping, D. M., et al. 2011,
+The Astrophysical Journal, 728, 14,
+doi: 10.1088/0004-637X/728/2/138
+Holmberg, M., & Madhusudhan, N. 2024, A&A, 683, L2,
+doi: 10.1051/0004-6361/202348238
+Hu, R., Bello-Arufe, A., Tokadjian, A., et al. 2025, A
+water-rich interior in the temperate sub-Neptune K2-18 b
+revealed by JWST. https://arxiv.org/abs/2507.12622
+Huang, X., Gamache, R. R., Freedman, R. S., Schwenke,
+D. W., & Lee, T. J. 2014, Journal of Quantitative
+Spectroscopy and Radiative Transfer, 147, 134 ,
+doi: https://doi.org/10.1016/j.jqsrt.2014.05.015
+Jakobsen, P., Ferruit, P., Alves de Oliveira, C., et al. 2022,
+A&A, 661, A80, doi: 10.1051/0004-6361/202142663
+Kipping, D., & Benneke, B. 2025, Exoplaneteers Keep
+Overestimating Sigma Significances.
+https://arxiv.org/abs/2506.05392
+Kipping, D. M. 2013, MNRAS, 435, 2152,
+doi: 10.1093/mnras/stt1435
+Kolecki, J. R., & Wang, J. 2022, The Astronomical Journal,
+164, 87, doi: 10.3847/1538-3881/ac7de3
+
+20
+
+A. Gressier, et al.
+
+Kreidberg, L. 2015, Publications of the Astronomical
+Society of the Pacific, 127, 1161, doi: 10.1086/683602
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, The
+Astrophysical Journal Supplement Series, 216, 15
+Line, M. R., & Parmentier, V. 2016, The Astrophysical
+Journal, 820, 78, doi: 10.3847/0004-637x/820/1/78
+Lodders, K. 2010, Principles and Perspectives in
+Cosmochemistry, 379–417,
+doi: 10.1007/978-3-642-10352-0 8
+Lodders, K. 2010, in Astrophysics and Space Science
+Proceedings, Vol. 16, Principles and Perspectives in
+Cosmochemistry, 379, doi: 10.1007/978-3-642-10352-0 8
+Louden, T., & Wheatley, P. J. 2015, The Astrophysical
+Journal, 814, L24, doi: 10.1088/2041-8205/814/2/l24
+Lupu, R., Freedman, R., Gharib-Nezhad, E., & Molliere, P.
+2022, High resolution opacities for H2/He atmospheres,
+Zenodo, doi: 10.5281/zenodo.6600976
+Lupu, R., Freedman, R., Gharib-Nezhad, E., Visscher, C.,
+& Molliere, P. 2021, Correlated k coefficients for H2-He
+atmospheres; 196 spectral windows and 1460
+pressure-temperature points, Zenodo,
+doi: 10.5281/zenodo.7542068
+MacDonald, R. J. 2023, Journal of Open Source Software,
+8, 4873, doi: 10.21105/joss.04873
+MacDonald, R. J., & Madhusudhan, N. 2017, Monthly
+Notices of the Royal Astronomical Society, 469,
+1979–1996, doi: 10.1093/mnras/stx804
+—. 2019, Monthly Notices of the Royal Astronomical
+Society, 486, 1292–1315, doi: 10.1093/mnras/stz789
+
+Moran, S. E., Stevenson, K. B., Sing, D. K., et al. 2023,
+The Astrophysical Journal Letters, 948, L11,
+doi: 10.3847/2041-8213/accb9c
+Mordasini, C., van Boekel, R., Molliè re, P., Henning, T., &
+Benneke, B. 2016, The Astrophysical Journal, 832, 41,
+doi: 10.3847/0004-637x/832/1/41
+Mukherjee, S., Batalha, N. E., Fortney, J. J., & Marley,
+M. S. 2023, The Astrophysical Journal, 942, 71,
+doi: 10.3847/1538-4357/ac9f48
+Mukherjee, S., Schlawin, E., Bell, T. J., et al. 2025, A
+JWST Panchromatic Thermal Emission Spectrum of the
+Warm Neptune Archetype GJ 436b.
+https://arxiv.org/abs/2502.17418
+Ohno, K., Schlawin, E., Bell, T. J., et al. 2025, A Possible
+Metal-Dominated Atmosphere Below the Thick Aerosols
+of GJ 1214 b Suggested by its JWST Panchromatic
+Transmission Spectrum.
+https://arxiv.org/abs/2410.10186
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2018, Monthly Notices of the Royal Astronomical
+Society, 482, 1485, doi: 10.1093/mnras/sty2544
+Pluriel, W., Leconte, J., Parmentier, V., et al. 2022,
+Astronomy & Astrophysics, 658, A42,
+doi: 10.1051/0004-6361/202141943
+Polanski, A. S., Crossfield, I. J. M., Howard, A. W.,
+Isaacson, H., & Rice, M. 2022, Chemical Abundances for
+25 JWST Exoplanet Host Stars with KeckSpec.
+https://arxiv.org/abs/2207.13662
+
+Madhusudhan, N., Amin, M. A., & Kennedy, G. M. 2014,
+The Astrophysical Journal, 794, L12,
+doi: 10.1088/2041-8205/794/1/l12
+
+Polman, J., Waters, L. B. F. M., Min, M., Miguel, Y., &
+
+Madhusudhan, N., Constantinou, S., Holmberg, M., et al.
+2025, New Constraints on DMS and DMDS in the
+Atmosphere of K2-18 b from JWST MIRI.
+https://arxiv.org/abs/2504.12267
+
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+
+Madhusudhan, N., Sarkar, S., Constantinou, S., et al. 2023,
+The Astrophysical Journal Letters, 956, L13,
+doi: 10.3847/2041-8213/acf577
+Madhusudhan, N., & Seager, S. 2009, The Astrophysical
+Journal, 707, 24–39, doi: 10.1088/0004-637x/707/1/24
+
+Khorshid, N. 2023, Astronomy & Astrophysics, 670,
+A161, doi: 10.1051/0004-6361/202244647
+2018, Monthly Notices of the Royal Astronomical
+Society, 480, 2597–2608, doi: 10.1093/mnras/sty1877
+Pont, F., Zucker, S., & Queloz, D. 2006, MNRAS, 373, 231,
+doi: 10.1111/j.1365-2966.2006.11012.x
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, The
+Astrophysical Journal, 887, 170,
+doi: 10.3847/1538-4357/ab55d9
+
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+Astronomy & Astrophysics, 573, A90
+
+Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024, nat,
+
+Mant, B. P., Yachmenev, A., Tennyson, J., & Yurchenko,
+S. N. 2018, Monthly Notices of the Royal Astronomical
+Society, 478, 3220–3232, doi: 10.1093/mnras/sty1239
+
+Prinoth, B., Hoeijmakers, H. J., Kitzmann, D., et al. 2022,
+
+May, E. M., MacDonald, R. J., Bennett, K. A., et al. 2023,
+The Astrophysical Journal Letters, 959, L9,
+doi: 10.3847/2041-8213/ad054f
+
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, The
+
+626, 979, doi: 10.1038/s41586-024-07040-9
+Nature Astronomy, 6, 449–457,
+doi: 10.1038/s41550-021-01581-z
+Astrophysical Journal, 853, 122,
+doi: 10.3847/1538-4357/aaa08c
+
+21
+Radica, M., Coulombe, L.-P., Taylor, J., et al. 2024, Muted
+Features in the JWST NIRISS Transmission Spectrum of
+Hot-Neptune LTT 9779 b.
+https://arxiv.org/abs/2401.15548
+Rathcke, A. D., MacDonald, R. J., Barstow, J. K., et al.
+2021, HST PanCET Program: A Complete Near-UV to
+Infrared Transmission Spectrum for the Hot Jupiter
+WASP-79b. https://arxiv.org/abs/2104.10688
+Rosado, L. M. R., Sing, D. K., Allen, N. H., et al. 2025,
+HST SHEL: Revealing Haze and Confirming Elevated
+Metallicity in the Warm Neptune HAT-P-26b.
+https://arxiv.org/abs/2503.19290
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+Journal of Quantitative Spectroscopy & Radiative
+Transfer, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Rustamkulov, Z., Sing, D. K., Liu, R., & Wang, A. 2022,
+The Astrophysical Journal Letters, 928, L7,
+doi: 10.3847/2041-8213/ac5b6f
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659–663, doi: 10.1038/s41586-022-05677-y
+Sanchis-Ojeda, R., & Winn, J. N. 2011, The Astrophysical
+Journal, 743, 61, doi: 10.1088/0004-637x/743/1/61
+Schlawin, E., Ohno, K., Bell, T. J., et al. 2024, Possible
+Carbon Dioxide Above the Thick Aerosols of GJ 1214 b.
+https://arxiv.org/abs/2410.10183
+Sellke, T., Bayarri, M. J., & Berger, J. O. 2001, The
+American Statistician, 55, 62.
+http://www.jstor.org/stable/2685531
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831–835, doi: 10.1038/s41586-024-07395-z
+Stevenson, K. B., Bean, J. L., Seifahrt, A., et al. 2016, The
+Astrophysical Journal, 817, 10,
+doi: 10.3847/0004-637X/817/2/141
+Team, S. D. 2013, ASCL, doi: 2013ascl.soft03023S
+Tennyson, J., & Yurchenko, S. 2018, Atoms, 6, 26,
+doi: 10.3390/atoms6020026
+Tennyson, J., Yurchenko, S. N., Al-Refaie, A. F., et al.
+2016, Journal of Molecular Spectroscopy, 327, 73–94,
+doi: 10.1016/j.jms.2016.05.002
+
+Tennyson, J., Yurchenko, S. N., Zhang, J., et al. 2024, The
+2024 release of the ExoMol database: molecular line lists
+for exoplanet and other hot atmospheres.
+https://arxiv.org/abs/2406.06347
+Thao, P. C., Mann, A. W., Feinstein, A. D., et al. 2024,
+The Astronomical Journal, 168, 297,
+doi: 10.3847/1538-3881/ad81d7
+Trotta, R. 2008, Contemporary Physics, 49, 71–104,
+doi: 10.1080/00107510802066753
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483–487, doi: 10.1038/s41586-023-05902-2
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, The
+Astronomical Journal, 155, 156,
+doi: 10.3847/1538-3881/aaaf75
+Turrini, D., Schisano, E., Fonte, S., et al. 2021, The
+Astrophysical Journal, 909, 40,
+doi: 10.3847/1538-4357/abd6e5
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, Monthly Notices of the Royal Astronomical
+Society, 459, 3890–3899, doi: 10.1093/mnras/stw849
+Visscher, C., Lodders, K., & Fegley, B. 2010, The
+Astrophysical Journal, 716, 1060,
+doi: 10.1088/0004-637x/716/2/1060
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017,
+Science, 356, 628, doi: 10.1126/science.aah4668
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, Nature,
+630, 836–840, doi: 10.1038/s41586-024-07514-w
+Wogan, N. 2025, Photochem v0.6.5, v0.6.5, Zenodo,
+doi: 10.5281/zenodo.15233045
+Wogan, N. F., Batalha, N. E., Zahnle, K. J., et al. 2024,
+ApJL, 963, L7, doi: 10.3847/2041-8213/ad2616
+Xue, Q., Bean, J. L., Zhang, M., et al. 2024, The
+Astrophysical Journal Letters, 963, L5,
+doi: 10.3847/2041-8213/ad2682
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., &
+Waldmann, I. P. 2017, Astronomy & Astrophysics, 605,
+A95, doi: 10.1051/0004-6361/201731026
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011,
+Monthly Notices of the Royal Astronomical Society, 413,
+1828–1834, doi: 10.1111/j.1365-2966.2011.18261.x
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, The
+Astrophysical Journal, 743, L16,
+doi: 10.1088/2041-8205/743/1/l16
+
+22
+
+A. Gressier, et al.
+
+Figure A.8. Posterior distributions for the free retrievals of the JWST NIRSpec G395H transmission spectrum of HAT-P26 b, based on the transitspectroscopy reduction. The different colors correspond to the various retrieval setups described in
+Table,5. The retrieved values shown correspond to the best-fitting parameters from the POSEIDONTLS setup (blue).
+
+APPENDIX
+
+A. FREE ATMOSPHERIC RETRIEVALS
+
+This appendix presents additional materials from the free retrieval results from HAT-P-26 b transmission spectrum
+using two Bayesian frameworks: TauREx and POSEIDON.
+
+23
+Table 5. Free retrieval results on HAT-P-26 b JWST NIRSpec G395H transmission spectrum.
+transitspectroscopy
+
+ExoTiC-JEDI
+
+Parameters
+
+Priors
+
+TauREx
+
+POSEIDON
+
+POSEIDONoffset
+
+POSEIDONTP
+
+TauREx
+
+POSEIDON
+
+POSEIDONTLS
+
+RP (RJup )
+T(K)
+Tref (K)
+α1
+α2
+log(P1 ) (Pa)
+log(P1 ) (Pa)
+log(P1 ) (Pa)
+log(H2 O)
+log(CO)
+log(CO2 )
+log(CH4 )
+log(SO2 )
+log(NH3 )
+log(C2 H2 )
+log(C2 H4 )
+log(H2 S)
+log(HCN)
+log(Pclouds ) (Pa)
+Offsetnrs2 (ppm)
+Thet (K)
+fhet
+Tphot (K)
+MMW (amu)
+lnZ
+χ2
+DoF
+
+U(0.3, 0.9)
+U(500, 1500)
+U(300, 3000)
+U(0.3, 2.0)
+U(0.3, 2.0)
+U(−3, 7)(P a)
+U(−3, 7)(P a)
+U(−3, 7)(P a)
+U(−12, −0.3)
+U (−12, −0.3)
+U (−12, −0.3)
+U(−12, −0.3)
+U (−12, −0.3)
+U (−12, −0.3)
+U (−12, −0.3)
+U (−12, −0.3)
+U (−12, −0.3)
+U (−12, −0.3)
+U(−3, 7)
+U (−1000, 1000)
+U(3500, 6094)
+U(0, 0.5)
+N (5079, 100)
+derived
+−
+−
+−
+
+0.54 ± 0.01
+701+61
+−43
+−
+−
+−
+−
+−
+−
+−1.55+0.19
+−0.28
+< −2.23⇑
+−3.08+0.39
+−0.45
+< −4.59⇑
+−4.45+0.32
+−0.33
+< −4.05⇑
+< −5.37⇑
+< −5.11⇑
+−4.43+1.39
+−5.05
+< −4.50⇑
+2.55+2.41
+−0.49
+−
+−
+−
+−
+2.81+0.29
+−0.25
+455.70
+70.05
+47
+
+0.55 ± 0.01
+700+59
+−45
+−
+−
+−
+−
+−
+−
+−1.63+0.24
+−0.37
+< −2.60⇑
+−3.32+0.44
+−0.53
+< −5.07⇑
+−4.86+0.32
+−0.34
+< −4.43⇑
+< −5.49⇑
+< −4.06⇑
+−3.56+0.44
+−3.30
+< −4.92⇑
+4.29+1.80
+−1.72
+−
+−
+−
+−
+2.72+0.35
+−0.27
+457.05
+69.25
+47
+
+0.56 ± 0.01
+682+69
+−50
+−
+−
+−
+−
+−
+−
+−1.83+0.31
+−0.58
+−4.39+1.78
+−4.74
+−2.78+0.50
+−0.76
+< −5.35⇑
+−4.39+0.35
+−0.39
+< −4.03⇑
+< −5.27⇑
+< −4.42⇑
+< −2.57⇑
+< −4.65⇑
+2.62+1.31
+−0.44
+−107+34
+−39
+−
+−
+−
+2.69+0.36
+−0.28
+459.13
+62.43
+46
+
+0.55 ± 0.01
+−
+682+69
+−66
+1.17+0.54
+−0.58
+1.16+0.54
+−0.57
+0.05+2.90
+−2.00
+0.06+2.67
+−2.32
+4.69+1.59
+−2.26
+−2.11+0.42
+−0.63
+−5.47+2.52
+−4.00
+−2.94+0.61
+−0.76
+< −5.39⇑
+−4.41+0.37
+−0.39
+< −4.09⇑
+< −5.33⇑
+< −4.57⇑
+< −2.62⇑
+< −4.61⇑
+2.63+0.58
+−0.44
+−114+35
+−35
+4536+429
+−295
+0.25+0.15
+−0.16
+5101+90
+−100
+2.52+0.30
+−0.18
+458.8
+62.10
+42
+
+0.55 ± 0.01
+696+53
+−44
+−
+−
+−
+−
+−
+−
+−1.30+0.12
+−0.12
+< −2.14⇑
+−2.38+0.29
+−0.26
+< −4.99⇑
+−3.97+0.27
+−0.25
+< −3.85⇑
+< −4.72⇑
+< −5.06⇑
+−4.17+1.09
+−4.99
+< −4.11⇑
+3.05+2.51
+−0.93
+−
+−
+−
+−
+3.33+0.37
+−0.25
+428.2
+70.61
+42
+
+0.55 ± 0.01
+739+98
+−63
+−
+−
+−
+−
+−
+−
+−1.41+0.17
+−0.36
+−4.71+1.83
+−4.33
+−2.80+0.38
+−0.59
+< −5.03⇑
+−4.22+0.28
+−0.27
+< −4.04⇑
+< −4.91⇑
+< −3.62⇑
+−6.46+1.57
+−3.57
+< −4.30⇑
+2.56+2.02
+−0.58
+−
+−
+−
+−
+3.02+0.40
+−0.43
+429.9
+69.21
+42
+
+0.54 ± 0.01
+760+85
+−93
+−
+−
+−
+−
+−
+−
+−2.06+0.55
+−0.68
+−2.94+0.78
+−3.21
+−3.31+0.73
+−0.73
+< 5.18−⇑
+−4.29+0.30
+−0.31
+< −4.17⇑
+< −4.97⇑
+< −3.90⇑
+< −2.85⇑
+< −4.35⇑
+2.61+0.46
+−0.36
+−54+34
+−34
+4631+429
+−362
+0.21+0.16
+−0.13
+5111+86
+−103
+2.60+0.42
+−0.23
+428.6
+65.19
+38
+
+Note—Retrieved parameters are reported as median values with 1σ uncertainties, or as 3σ upper limits (⇑). Parameters that
+are not included in the fit are indicated with a dash (−).
+
+B. SULFUR DIOXIDE ABUNDANCE AS A
+FUNCTION OF ATMOSPHERIC METALLICITY
+
+This appendix presents the retrieved SO2 abundances
+and metallicities for the full sample, corresponding to
+the data behind Figure 7.
+
+24
+
+A. Gressier, et al.
+
+Table 6. Planetary and stellar parameters, together with retrieved SO2 abundances and metallicities ([M/H])
+for a sample of hot and warm exoplanets observed with JWST, corresponding to the data shown in Figure 7.
+Planet
+GJ 1214 b
+GJ 3470 b
+HAT-P-26 b
+HD 189733 b
+HD 209458 b
+HIP 67522 b
+WASP-107 b
+WASP-121 b
+WASP-127 b
+WASP-39 b
+WASP-80 b
+
+R⋆ [R⊙ ]
+0.216
+0.500
+0.860
+0.765
+1.199
+1.380
+0.670
+1.458
+1.347
+1.013
+0.586
+
+T⋆ [K]
+3101
+3600
+5079
+5052
+6026
+5675
+4425
+6776
+5828
+5326
+4143
+
+a [AU]
+0.0151
+0.0355
+0.0479
+0.0310
+0.0463
+0.0748
+0.0550
+0.0260
+0.0484
+0.0484
+0.0344
+
+S [S⊕ ]
+
+log(SO2 )
+
+[M/H]
+
+17.12
+29.85
+192.35
+355.91
+792.01
+316.74
+51.04
+5966.08
+801.76
+318.08
+76.70
+
+⇑
+
+⇓
+
+< −3.64
+−3.57+0.26
+−0.25
+−4.40+0.35
+−0.40
+< −7.00⇑
+< −7.41⇑
+−7.26+0.55
+−0.57
+−5.06+0.14
+−0.15
+< −5.14⇑
+< −3.30⇑
+−5.60 ± 0.10
+< −4.68⇑
+
+> 300
+125+40
+−40
+11+13
+−8
+3.24+0.48
+−0.42
+3.47+3.45
+−1.43
+6.5+3.5
+−3.5
+43+8
+−8
+< 176⇑
+¡65⇑
+6.5+3.5
+−3.5
+6.03+4.99
+−2.72
+
+Mp [MJ ]
+
+Rp [RJ ]
+
+Teq [K]
+
+0.0265
+0.044
+0.058
+1.13
+0.73
+0.047
+0.096
+1.157
+0.165
+0.28
+0.538
+
+0.244
+0.408
+0.565
+1.13
+1.39
+0.891
+0.94
+1.753
+1.311
+1.27
+0.999
+
+567
+600
+1000
+1209
+1459
+1175
+750
+2450
+1427
+1166
+825
+
+Note—References : GJ 1214 b : Schlawin et al. (2024); Ohno et al. (2025); GJ 3470 b : Beatty et al. (2024); HAT-P-26 b : this
+work; HD 189733 b : Fu et al. (2024); HD 209458 b : Xue et al. (2024); HIP 67522 b : Thao et al. (2024); WASP-107 b : Sing
+et al. (2024); WASP-121 b : Fu et al. (2025) and this work; WASP-127 b : Fu et al. (2025) and this work; WASP-39 b : Alderson
+et al. (2023); WASP-80 b : Bell et al. (2023)
+
+25
+
+Figure A.9. Comparison of the temperature–pressure
+structure of HAT-P-26 b from the free retrieval analysis using
+an isothermal (magenta) and Madhusudhan & Seager (2009)
+(orange) parameterization, alongside the self-consistent computation from the PICASO grid (black dotted line).
+
+
