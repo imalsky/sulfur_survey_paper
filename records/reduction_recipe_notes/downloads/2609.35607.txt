@@ -1,0 +1,936 @@
+
+JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System
+Skip to main content
+      Report GitHub Issue
+      ×
+      Title:
+      Content selection saved. Describe the issue below:
+      Description:
+      Submit without GitHub
+      Submit in GitHub
+    Why HTML?
+      Report Issue
+      Back to Abstract
+      Download PDF
+      Contents
+      Reading mode
+      Colour theme
+Abstract
+I Introduction
+II Methods
+II.1 Observations
+II.2 Data Reduction
+II.2.1 transitspectroscopy Reduction
+II.2.2 Eureka! Reduction
+II.3 Light-Curve Fitting
+II.4 Atmospheric Retrievals
+III Results
+III.1 The Transmission Spectra
+III.2 Atmospheric Retrieval Results
+III.2.1 TOI-125 b
+III.2.2 TOI-125 c
+IV Discussion
+IV.1 Implications for Sub-Neptune Atmosphere Trends
+IV.2 Observing Mode Limitations and Potential for Follow-Up
+V Conclusions
+VI Software and third party data repository citations
+Acknowledgements
+Author contributions
+A TOI-125 System Global Fit and TTVs
+B Retrieval Corner Plots
+References
+    License: CC BY 4.0
+arXiv:2609.35607v1 [astro-ph.EP] 28 Sep 2026
+JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 SystemFacilities:  JWST(NIRSpec), TESS, ESO(HARPS)
+JWST Calibration Pipeline [12], transitspectroscopy [18], Eureka! [7], juliet [16], ExoTiC-LD [24], POSEIDON [35], dynesty [52, 30], PandExo [5]
+Yiwei Chai
+Affiliation: William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD 21218, USA
+Email: [
+Néstor Espinoza
+Affiliation: Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+Affiliation: William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD 21218, USA
+Email: nespinoza@stsci.edu
+Chloe Fisher
+Affiliation: Astrophysics, Department of Physics, University of Oxford, Parks Road, Oxford, OX1 3RH, UK
+Email: chloe.fisher@physics.ox.ac.uk
+Erik Meier Valdes
+Affiliation: Astrophysics, Department of Physics, University of Oxford, Parks Road, Oxford, OX1 3RH, UK
+Email: erik.meiervaldes@physics.ox.ac.uk
+Matthew Hooton
+Affiliation: Cavendish Laboratory, JJ Thomson Avenue, Cambridge CB3 0HE, UK
+Email: mh2143@cam.ac.uk
+Brett Morris
+Affiliation: Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+Email: bmorris@stsci.edu
+Natalie H. Allen
+Affiliation: William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD 21218, USA
+Email: nallen19@jhu.edu
+Adam J. Burgasser
+Affiliation: Department of Astronomy & Astrophysics, University of California San Diego, La Jolla, CA 92093, USA
+Email: aburgasser@ucsd.edu
+Brice-Olivier Demory
+Affiliation: Center for Space and Habitability, University of Bern, Bern, Switzerland
+Affiliation: ARTORG Center for Biomedical Engineering Research, University of Bern, Bern, Switzerland
+Affiliation: Space Research and Planetary Sciences, Physics Institute, University of Bern, Bern, Switzerland
+Email: brice-olivier.demory@unibe.ch
+Amélie Gressier
+Affiliation: Department of Physics and Trottier Institute for Research on Exoplanets, Université de Montréal, Montréal, QC, Canada
+Email: amelie.gressier@umontreal.ca
+Kevin Heng
+Affiliation: Faculty of Physics, Ludwig Maximilian University, Scheinerstrasse 1, D-81679, Munich, Bavaria, Germany
+Affiliation: Munich Center for Geoastronomy, Ludwig Maximilian University, Theresienstrasse 41, D-80333, Munich, Bavaria, Germany
+Affiliation: University College London, Department of Physics & Astronomy, Gower St, London, WC1E 6BT, UK
+Email: kevin.heng@physik.lmu.de
+Mercedes López-Morales
+Affiliation: Space Telescope Science Institute, 3700 San Martin Drive, Baltimore, MD 21218, USA
+Email: mlopez-morales@stsci.edu
+Meng Tian
+Affiliation: Faculty of Physics, Ludwig Maximilian University, Scheinerstrasse 1, D-81679, Munich, Bavaria, Germany
+Email: meng.tian@physik.lmu.de
+Abstract
+The James Webb Space Telescope (JWST) has enabled the first in-depth characterisations of sub-Neptune atmospheres, revealing a diversity of chemical compositions and cloud properties that challenge current models. Multi-planet systems provide an opportunity to compare planetary atmospheres while controlling for formation conditions within the same protoplanetary disk. We present JWST NIRSpec G395H 3–5 μ​m observations of two similarly-sized sub-Neptunes orbiting a sun-like star within the TOI-125 system: TOI-125 b (P=4.65 d, Rp=2.7​R⊕, Mp=10​M⊕, Teq=1100 K) and TOI-125 c (P=9.15 d, Rp=2.85​R⊕, Mp=6.8​M⊕, Teq=825 K), comprising of one full transit of TOI-125 b but only 70% of TOI-125 c’s transit due to larger than predicted TTVs. We obtain precise R∼100 transmission spectra for both planets, with median errorbars of 50 ppm for TOI-125 b and 85 ppm for TOI-125 c. Atmospheric retrievals are compatible with a ∼150x solar metallicity atmosphere or clouds above ∼3 mbar for TOI-125 b, and a ∼100x solar metallicity atmosphere or clouds above ∼10 mbar for TOI-125 c. Our results may support recent evidence for metal enrichment in sub-Neptunes, while also further complicating the proposed trend in atmospheric feature size with planet temperature. However, shorter wavelength follow-up observations of both planets are needed to establish whether their spectra are truly muted or feature-rich, with implications for the nature of sub-Neptunes around sun-like stars.
+Keywords: 
+Exoplanets — Transits — Transmission spectroscopy —Exoplanet atmospheres — Mini Neptunes — Hot Neptunes
+show]mchai3@jhu.edu
+I Introduction
+The Kepler mission established that sub-Neptunes (2​R⊕<R<4​R⊕) are the most common type of exoplanet in our local neighbourhood [for planets with P<100 d; see 4, and references therein]. Unlike terrestrial or giant planets, sub-Neptunes have no clear analogue in the Solar System; this poses a challenge to our current planet formation and evolution models and makes their composition and origin key open questions in exoplanet science. Atmospheric studies via transmission spectroscopy have emerged as a powerful method for characterising sub-Neptunes in order to probe their composition, structure and even formation histories. However, such observations are challenging because of the planets’ small relative size compared to their host stars, resulting in small measured differences in transit depth as a function of wavelength.
+Currently, Hubble Space Telescope (HST) and the James Webb Space Telescope (JWST) have driven most detections of individual absorbers in sub-Neptune atmospheres, due to their ability to provide the photon-collecting area and spectrophotometric stability needed to resolve the small (∼10s–100s of ppm), broadband molecular features expected in sub-Neptune transmission spectra. In more recent years, high-resolution ground-based facilities such as CRIRES, CARMENES and WINERED have also sought to place constraints on sub-Neptune atmospheres, particularly regarding signatures of atmospheric escape [45, 59, 54, see, e.g.,], although many have yielded only weak constraints or upper limits on detections of other molecular signatures [13, 46, 44, see, e.g.,].
+From the initial HST studies, sub-Neptunes were revealed to possess a range of feature-rich to muted or featureless spectra, hinting at a diversity of atmospheric conditions [32, 21, 55, 10, 38, e.g.]. JWST, which has enabled significant progress in both sub-Neptune and other exoplanet science [see 17, for a review], has further unveiled a varied molecular inventory amongst planets with feature-rich spectra. Temperate sub-Neptunes TOI-270 d [8, 26, 19] and K2-18 b [37] are dominated by CH4 absorption and show observable features due to CO2 and perhaps CS2 — although, interestingly, LP 791-18 c, which lies between K2-18 b and TOI-270 d in radius, mass and equilibrium temperature (Teq), shows no sign of CO2 and has a spectrum dominated by haze scattering [50]. For GJ 9827 d [47] and TOI-421 b [14], H2O is the dominant absorber, while SO2 absorption, indicative of photochemistry, has been detected in GJ 3470 b [6].
+There is also a substantial fraction of observed sub-Neptunes which exhibit flat or muted transmission spectra, e.g. TOI-836 c [56], GJ 1214 b [32, 51], TOI-776 c [53], HD 15337 c [57]. This has been predicted to be either a result of high mean molecular weight (MMW) atmospheres [39] or obscuration by clouds and hazes [9, 40]. However, for most of these planets, there still remains a degeneracy as to which of these effects dominates. This may be due to the choice of wavelength coverage; many of these planets were observed from 3–5 μ​m with JWST NIRSpec/G395H, an instrument mode popularly used for transmission spectroscopy due to its higher resolution and coverage of a wavelength region containing absorption features from key molecules such as H2O, CH4, CO, CO2 and SO2.
+These data were mostly taken during earlier JWST observing cycles, at a time when there was no actual empirical on-sky data available that could be transferred to the PandExo ETC [5]. This made it more difficult to accurately estimate the noise properties of simulated data and thus the observing requirements to confidently detect particular molecular features in the spectra. ndeed, learned empirical error bars from early on-sky JWST observations revealed that the original PandExo error bars from [5] were slightly underestimated.
+Since then, it has been suggested that shorter wavelength data (e.g. with NIRISS/SOSS) may be useful for breaking the cloud–metallicity degeneracy. [14] highlight that, had they only observed TOI-421 b from 3–5 μ​m, they would have incorrectly concluded that it possessed a featureless spectrum; conversely, their 1–3 μ​m NIRISS/SOSS measurements alone are effective for constraining the planet’s atmospheric water abundance and MMW. This is likely because these wavelengths cover a region of prominent water absorption features, compared to the relatively smaller or more muddled signatures of molecules in the 3–5 μ​m region. Indeed, the usefulness of shorter wavelength observations has even been shown in the high-metallicity regime where features are overall expected to be more muted; [47] find that NIRISS data combined with HST/WFC3 enabled the measurement of water in the warm, high-MMW sub-Neptune GJ 9827 d.
+Naturally, the observed diversity of sub-Neptune spectra has spurred comparative studies in the attempt to interpret its underlying mechanisms. Notably, [11] have suggested a potential parabolic trend in 1.4 μ​m atmospheric feature size with Teq, in which planets in the ∼500–850 K range often exhibit muted or featureless spectra, while those at cooler and hotter temperatures typically show spectral features. This has been attributed to the impact of atmospheric chemistry processes and/or cloud formation: in the ∼500–850 K regime, the dominant carbon-bearing species is thought to be methane, which tends to drive production of photochemical hydrocarbon hazes that in turn obscure spectral features [41, 22]. At temperatures below ∼500 K, rainout may lead to clearer atmospheres [11], whereas at temperatures above ∼850 K, carbon monoxide replaces methane as the dominant carbon-bearing species, resulting in reduced haze production.
+These findings are, however, based on a small sample of sub-Neptunes with Teq<1000 K, the vast majority of which orbit M- and K-dwarfs. Additionally, many of these planets, e.g. K2-18 b and TOI-270 d, may possess relatively high MMW (μ>5 amu) atmospheres, which complicates the low-MMW bulk H2/He model (μ∼2.3 amu) initially theorised from the Kepler population of sub-Neptunes. This may indicate a need for new classifications such as water-worlds [36, 27, i.e. bulk compositions of ∼10% H2O;] or miscible-envelope planets [8, i.e. mixed H2/H2O outer envelopes;] — although see [25], who predict that sub-Neptunes with higher MMWs may be the result of geochemical outgassing, which more strongly affects the atmospheric composition of smaller planets less able to hold onto their primordial H/He envelopes.
+Given that hazes are thought to be dependent on the incident spectrum of the host star [1], it is important to control for host star type when looking for aerosol trends in exoplanet atmospheres. Recognising the need for more data across a broader range of host stars and planetary parameters, recent studies have begun to probe sub-Neptune atmospheres at hotter equilibrium temperature regimes (i.e. >800 K) around sun-like stars. JWST NIRISS SOSS + NIRSpec G395M 1–5 μ​m observations of TOI-421 b [14, P=5.19 d, Rp=2.64​R⊕, Mp=6.7​M⊕, Teq=920 K;] and HST WFC3 + STIS 1.1–1.7 μ​m observations of HD 86266 c [28, P=3.98 d, Rp=2.16​R⊕, Mp=7.25​M⊕, Teq=1310 K;], which both orbit G-type hosts, have sought to test whether sub-Neptunes orbiting sun-like stars follow the temperature-dependent trend in spectral feature size proposed by [11] for sub-Neptunes around M- and K-dwarfs. For TOI-421 b, which falls above the temperature regime at which photochemical hazes are expected to obscure spectral features, [14] report a feature-rich transmission spectrum consistent with a clear, low-MMW atmosphere. This is in keeping with the parabolic trend measured from M-dwarf sub-Neptunes. However, [28] find that HD 86266 c (which has a significantly higher Teq=1300 K), presents a featureless spectrum, with retrieval results ruling out a clear, solar-composition atmosphere. One proposed explanation for HD 86226 c’s lack of spectral features at ∼1.4​μ​m is that the onset of silicate cloud formation, which is thought to occur at Teq>950 K, may be obscuring atmospheric features at these higher temperature regimes.
+Also of note is the recent JWST NIRISS SOSS + NIRSpec G395H 1–5 μ​m observation of TOI-1130 b [3, P=4.07 d, R=3.66​R⊕, M=19.8​M⊕, and Teq=825 K;]. While perhaps closer to Neptune in size and mass than to the typical sub-Neptune, and orbiting a K7-type dwarf, its high Teq places it in a similar temperature regime to TOI-421 b. Interestingly, it too shows a feature-rich spectra dominated by H2O features, but has μ=5.5 amu, similar to that of TOI-270 d and potentially consistent with a miscible envelope scenario.
+Ultimately, the continued observations of spectral diversity in sub-Neptunes around both sun-like stars and M-dwarfs raises questions about whether the atmospheres of objects in different regions of the sub-Neptune parameter space have fundamentally different natures. To this end, we report spectroscopic JWST observations of TOI-125 b and TOI-125 c, two similar sub-Neptunes within a single system orbiting the K0V star TOI-125 [42, Teff=5320±39 K, M=0.859−0.038+0.044​M⊙, R=0.84±0.011​R⊙;]. The inner planet b hasperiod P=4.65±0.00004 d, radius R=2.7±0.03​R⊕, mass Mp=10−0.8+0.9​M⊕ and equilibrium temperature Teq=1100−38+35 K. The outer planet c has period P=9.15±0.00001 d, radius R=2.85±0.04​R⊕, mass Mp=6.8±0.8​M⊕ and equilibrium temperature Teq=825−48+45 K (this work; see Appendix A). Additionally, the system has a third confirmed planet, TOI-125 d, with P=19.98±0.00003 d, R=2.45−12+14​R⊕, M=13.9±1.0​M⊕ and Teq=580−43+35 K (this work), although it was not observed as it was predicted to have a smaller atmospheric scale height and less pronounced spectral features due to its cooler temperature.
+We present the first transmission spectra for planets b and c, obtained from 3–5 μ​m with JWST NIRSpec G395H at R∼2700. In Section II, we describe the JWST NIRSpec observations and our methods for the data reduction, light curve fits, and atmospheric retrievals. In Section III, we present our analysis of the resulting transmission spectrum and retrieved atmospheric properties for each planet. Section IV discusses the implications of our results for both planets in the TOI-125 system and for the wider sub-Neptune population, as well as possibilities for follow-up observations. We summarise our conclusions in Section V.
+II Methods
+II.1 Observations
+We observed TOI-125 b and c using the JWST NIRSpec Bright Object Time Series (BOTS) mode as part of Cycle 2 program #4126 [20]. Observations targeted a single primary transit of each planet, with target acquisition for each visit performed using the host star TOI-125 (mJ=9.466±0.021). TOI-125 b was observed on September 30, 2024 and TOI-125 c was observed on November 27, 2024. Observations for both planets consisted of a single exposure with the G395H/F290LP disperser/filter combination and the SUB2048 subarray in the NRSRAPID readout pattern. This provided wavelength coverage from 2.8–5.14 μ​m across detectors NRS1 and NRS2, excepting a 3.72–3.82 μ​m gap between the two. Each exposure lasted 7.66 hours and used 22 groups/integration for a total of 1328 integrations per exposure. We note that only the first 70% of the transit of TOI-125 c was captured due to larger-than-anticipated transit timing variations (TTVs; see Appendix A for details).
+II.2 Data Reduction
+To test the robustness of our transmission spectra, we perform two independent reductions: one with transitspectroscopy [18] and one with Eureka! [7]. We make use of the spectra produced by both reductions in the following parts of this paper; as such, we provide a description of the reduction steps for each method below. We define columns as the pixels along the wavelength axis of the spectra, and rows as the pixels along the cross-dispersion axis.
+II.2.1 transitspectroscopy Reduction
+The NRS1 and NRS2 data were reduced separately using the transitspectroscopy pipeline version 0.4.1 [18], which in turn makes use of the JWST pipeline version 1.17.1 and CRDS context jwst_1322.pmap. The pipeline begins with the uncalibrated data products for all observations in the form of .uncal files. We perform data quality initialisation, saturation checks, superbias subtraction, reference pixel correction, linearity correction and dark subtraction using the default settings from Stage 1 of the JWST pipeline; however, we do not apply 1/f noise correction at this stage. transitspectroscopy also performs a customised TSO jump detection algorithm as follows: for each integration, we calculate the difference in fluence from groups i to i+1 to obtain a ‘group difference’. A median filter with a window of 10 integrations is then subtracted from this group difference time series, leaving only the noise on the time series. Any values deviating more than 10-σ from this noise are flagged as jumps for that group and assigned a groupdq value of 4. This process is repeated from group i=1 to group Ngroups=i−1. After the custom jump-detection step, we obtain the rates per integration using the default ramp-fitting algorithm from the JWST pipeline. This produces uncalibrated slope images in the form of .rateints files.
+To extract the spectrum from these rates per integration, transitspectroscopy performs cross-correlation with a Gaussian of width 1-pixel at each column to obtain the centre of the trace. The resulting curved trace is then smoothed with a B-spline using 8 equally spaced knots. 1/f noise correction is applied at the ramp-level similar to the method used in [49] by removing the scaled median frame from each ramp, estimating the 1/f noise from the resulting frame, and then removing it from the original frame. Spectral extraction is performed via simple extraction along the centre of the smoothed trace for each integration. We test extraction apertures from 2–12 pixels in size and find that the 2-pixel aperture produces the smallest RMS on the resulting white-light light-curve for both NRS1 and NRS2. As such, we use the 2-pixel aperture when extracting the spectroscopic light curves. Finally, outliers on the spectroscopic light curves are removed by clipping points over a 5-σ threshold from the median absolute deviation of a 15-point wide median filter.
+II.2.2 Eureka! Reduction
+The data were reduced separately for NRS1 and NRS2 using version 1.2 of the Eureka! pipeline [7], which acts as a wrapper around the JWST pipeline; in this case, the JWST pipeline version was 1.18.0 with CRDS context jwst_1364.pmap.
+Figure 1: White-light light-curves from the transitspectroscopy (top) and Eureka! (bottom) reductions. Upper panels for each reduction show the normalised white-light light-curve fits to the NRS1 (blue) and NRS2 (orange) data for TOI-125 b and TOI-125 c.
+Lower panels show residuals between the observed data and the best-fit planet transit model.
+The reduction begins with the uncalibrated data products for all observations in the form of .uncal files. Detector-level calibration follows the same set-up as for the transitspectroscopy reduction, with two exceptions: both 1/f noise correction and jump detection are performed at this stage using the JWST pipeline defaults. Following detector-level calibration, the position of the spectral trace is determined from the output rates per integration by modelling a Gaussian within a half-width of 4 pixels. The frames are trimmed outside of columns 600 and 2043 and rows 1 to 30 for NRS1, and columns 1 and 2044 and rows 1 and 30 for NRS2. Trace curvature is corrected and the background is subtracted column by column at a half-width of 7 pixels. Spectral extraction is performed via optimal extraction using a 3-pixel aperture from the centre of the trace. Finally, to eliminate outliers from the resulting spectroscopic light curves, light curve points over 4-σ from a rolling median with a width of 13 points are clipped.
+II.3 Light-Curve Fitting
+We first fit the white-light light-curves for both planets as part of a global fit on all available data, with the aim of calculating updated parameters for the TOI-125 system. The JWST white-light light-curves for each planet are obtained by dividing the sum of all light-curves across instrument pixel-resolution wavelengths by the median of all such light-curves. Errors on the white-light light-curves were calculated by taking the quadrature sum of the spectroscopic light curve uncertainties at each timestamp.
+Figure 1 shows the NRS1 and NRS2 white-light light-curve data for both planets, the best-fit model from the white-light light-curve fit and the associated residuals for the transitspectroscopy and Eureka! reductions. We find that the transitspectroscopy achieves a smaller root mean scatter of 248 ppm (NRS1) and 494 ppm (NRS2) for TOI-125 b and 247 ppm (NRS1) and 484 ppm (NRS2) for TOI-125 c. In comparison, the Eureka! reduction white-light light curve has RMS of 349 ppm (NRS1) and 883 ppm (NRS2) for TOI-125 b and 312 ppm (NRS1) and 817 ppm (NRS2) for TOI-125 c. This difference may be due to the choice in size of extraction aperture (2 vs 3 pixels respectively); when using a 3-pixel aperture with transitspectroscopy, we find a higher resulting white-light light curve RMS (see Section II).
+In our global fit, we elect to use the NRS1 and NRS2 white-light light-curves for both planets from the transitspectroscopy reduction due to the lower RMS, along with publicly available light-curves from TESS sectors 1, 2, 28, 68, 69 and HARPS radial velocities [42]. The global fit is performed with juliet version 2.2.8 [16] using the dynamic-dynesty Nested Sampler [52, 30] with 3000 live points. Further details for this global fit are provided in Appendix A, along with the posterior distributions of the fitted parameters.
+To obtain the transmission spectrum of each planet, we apply the same method to both data reductions, as follows. The pixel-resolution light curves are binned into 44 wavelength bins of equal size across NRS1 + NRS2, so that the wavelength-dependent spectroscopic light-curve fits are performed on these binned light curves. We fix values for the period (P), time of transit centre (t0), impact parameter (b), normalised semi-major axis (a/R∗), eccentricity (e), and argument of periastron (ω) according to the best-fit values from our global fit. We set a truncated normal prior on the quadratic limb-darkening coefficients, u1 and u2. The mean values for the distribution, μu1 and μu2, are obtained by calculating the expected u1,u2 values for each binned wavelength with ExoTic-LD [24]. We use the MPS-ATLAS-2 stellar grid [31] and input TOI-125 stellar parameters for the effective temperature (Teff=5320 K), surface gravity (log(g)=4.516) and metallicity (−0.2 dex) from [42]. Finally, we include a jitter term, σω, which is added in quadrature to the error-bars for each instrument. Table 1 reports the full list of priors used for the spectroscopic light curve fits. We obtain a transmission spectrum with resolution of R∼100 for both planets by taking the resulting median posterior Rp/R∗ value from each spectroscopic light curve fit (see Figure 2).
+Table 1: Priors on the Spectroscopic Light Curve Fits
+Parameter
+TOI-125 b
+TOI-125 c
+P (d)
+4.65
+9.15
+T0 (BJD)
+2458327.450
+2458325.289
+Rp/R∗
+U⁡(−0.1,0.1)
+U⁡(−0.1,0.1)
+b
+0.39
+0.56
+a/R∗
+13.2
+20.6
+e
+0.19
+0.04
+ω (deg)
+−32.5
+39.6
+u1
+tN⁡(μu1,0.1,−3.0,3.0)
+tN⁡(u1,0.1,−3.0,3.0)
+u2
+tN⁡(μu2,0.1,−3.0,3.0)
+tN⁡(u2,0.1,−3.0,3.0)
+Mflux
+N⁡(0,0.001)
+N⁡(0,0.001)
+σω (ppm)
+logU⁡(1,10000)
+logU⁡(1,10000)
+θ0
+U⁡(−100,100)
+U⁡(−100,100)
+Fixed values are based on median posteriors of the global fit performed in this work (see Appendix A). For the truncated normal prior on the quadratic limb darkening coefficients, mean values μu1 and μu2 are calculated at each binned wavelength using ExoTiC-LD [24] with the MPS-ATLAS-2 stellar grid [31]; inputs are TOI-125 stellar effective temperature Teff=5320 K, surface gravity log(g)=4.516 and metallicity =−0.2 dex from [42].
+II.4 Atmospheric Retrievals
+We interpret the transmission spectrum for each of TOI-125 b and c through atmospheric retrievals. We use a custom code described in [15], which combines the forward modelling capabilities of POSEIDON [35] with the dynamic-dynesty Nested Sampling algorithm [52, 30]. This iteratively samples a set of atmospheric parameter values within a range of priors to generate forward models and calculate a Bayesian log-evidence value, logZ, for the fit of these models to the data.
+We try two different retrieval assumptions: a bulk H2/He-atmosphere with (1) free-chemistry, setting a log-uniform mixing ratio prior for trace molecules and (2) a chemical equilibrium model. We note that, while we do not necessarily expect the atmospheres of TOI-125 b and c to be in thermochemical equilibrium, such models can be helpful for estimating atmospheric conditions from spectra that are largely featureless. To test the robustness of our retrieval results, we also fit each spectrum to a non-physical flat line model which fits only for a reference radius and offset between NRS1 and NRS2.
+Figure 2: Comparison of the transmission spectra resulting from the independent transitspectroscopy (colour) and Eureka! (black) reductions. Top panels show the transmission spectra and lower panels show the residuals between the two reductions. The data and uncertainties included in this figure are available.
+For both atmospheric retrieval setups, we assume an isothermal pressure-temperature (P–T) profile and use a resolution R=10,000 forward model grid from 2.6 to 5.5 μ​m. We set uniform priors for the reference planet radius Rp,ref from 0.85 to 1.15 times the white-light light-curve radius, the log reference pressure Pref from −6 to 2, and the temperature T of the isothermal profile from 400–1600 K. We assume a grey cloud deck model following [34] and set uniform priors on the log cloud-top pressure Pcloud from −6 to 2, haze scale factor log(α) from −4 to 8, and haze scattering slope γ from −20 to 2. We also set a uniform prior between −1000 to 1000 ppm to account for a potential offset between detectors NRS1 and NRS2.
+For the free-chemistry retrievals, we assume a bulk atmospheric composition of H2/He with a He fraction of 0.17 H2. Since TOI-125 b and c lie in a temperature regime for which we have very little observed sub-Neptune atmosphere data, we set log-uniform priors from −12 to 0.3 on the volume mixing ratios for trace species H2O, CO, CH4, CO2, SO2, SiO, H2S, HCN, and NH3. We include the same bulk and trace species in our chemical equilibrium retrievals, but set the C/O ratio and log[M/H] as free parameters with uniform priors from 0.2 to 1.2 and −0.9 to 3.9 respectively. A full summary of all priors is given in Table 2.
+Table 2: Atmospheric Retrieval Priors for TOI-125 b and c
+Parameter
+Free Chemistry
+CEQ
+Teq (K)
+U⁡(400,1600)
+U⁡(400,1600)
+Rp,ref (m)
+U⁡(0.85,1.15)​Rp
+U⁡(0.85,1.15)​Rp
+logPref (bar)
+U⁡(−6,2)
+U⁡(−6,2)
+logXspecies
+logU⁡(−12,0.3)
+-
+C/O
+-
+U⁡(0.2,1.2)
+log[M/H]
+-
+U⁡(−0.9,3.9)
+logα
+U⁡(−4,8)
+U⁡(−4,8)
+γ
+U⁡(−20,2)
+U⁡(−20,2)
+logPcloud (bar)
+U⁡(−6,2)
+U⁡(−6,2)
+Instr. offset (ppm)
+U⁡(−1000,1000)
+U⁡(−1000,1000)
+The same retrieval priors are used for both planets. The flat line model only fits for Rp,ref and instrument offset; in this case, the prior values used are the same as for the atmospheric retrievals. Trace species included are H2O, CO, CH4, CO2, SO2, SiO, H2S, HCN, and NH3.
+III Results
+III.1 The Transmission Spectra
+The transmission spectra resulting from the two different reductions are shown in Figure 2. For TOI-125 b, the transitspectroscopy reduction obtains a median transit depth of 862±27 ppm in NRS1 and 867±58 ppm in NRS2, and the Eureka! reduction a median transit depth of 864±33 ppm in NRS1 and 924±79 ppm in NRS2. For TOI-125 c, the transitspectroscopy reduction obtains a median transit depth of 937±46 ppm in NRS1 and 974±103 ppm in NRS2, and the Eureka! reduction a median transit depth of 965±54 ppm in NRS1 and 1018±136 ppm in NRS2.
+We find that the two reductions are largely consistent for both planets, with an absolute median difference in transit depth of 14 ppm in NRS1 and 58 ppm in NRS2 for TOI-125 b, and 16 ppm in NRS1 and 62 ppm in NRS2 for TOI-125 c. This is within the median 1-σ precisions for both reductions as described above. The larger overall uncertainties in the spectra of TOI-125 c are likely due to the partial transit observation, which affects the degree of constraint on the centre of transit time and thus the degree of constraint on the wavelength-dependent transit depth.
+Interestingly, our original PandExo simulations provide a median TOI-125 b uncertainty of 13 ppm for NRS1 and 17 ppm for NRS2, and a median TOI-125 c uncertainty of 20 ppm for NRS1 and 33 ppm for NRS2. For NRS1, then, the measured precision appears to be largely equivalent to the predicted precision for both planets; however, NRS2 seems to perform ∼2−−3.5× worse.
+We additionally find an offset of ∼50 ppm between the transitspectroscopy and Eureka! reductions longwards of 4.2 μ​m for NRS2. The Eureka! reduction performs spectral extraction with a 3-pixel aperture; however, increasing the aperture from 2 to 3 pixels for the transitspectroscopy reduction does not noticeably change this offset. We note that residual offsets in NRS2 versus NRS1 have been observed to occur between different reductions [33, see]; as we are unable to determine an exact reason for this offset, we perform retrievals on the transmission spectra from each reduction.
+III.2 Atmospheric Retrieval Results
+In the case of largely featureless spectra, rather than providing precise constraints on specific features, retrievals can be used to narrow down a broad range of conditions that are consistent with the observed spectrum. On the whole, we find that the level of uncertainty in the spectra of both planets makes it challenging to detect molecular features and place any strong atmospheric constraints. However, given the interesting parameter space occupied by both planets, as hot sub-Neptunes around a sun-like star for which we currently have very little atmospheric information, it is still worthwhile to consider potential findings based on the retrieval results.
+III.2.1 TOI-125 b
+Figure 3: Best-fit retrieved models for TOI-125 b for both reductions. Free chemistry and CEQ retrieval assumptions return similar results. Lighter and darker shaded regions represent 1-σ and 3-σ credibility bands respectively. The larger offset between NRS1 and NRS2 in the Eureka! spectrum may contribute to the attempt to fit a potential 4-4.5 μ​m feature; however, this only occurs in the CEQ assumption retrieval case.
+We find that the best fit models from the free-chemistry and chemical equilibrium retrievals on TOI-125 b are essentially equivalent with each other as well as a flat line (ΔlogZ∼1 for all). The free chemistry retrieval is unable to place precise constraints on any of the included trace species, with posteriors on the VMRs spanning the entire prior range (see Appendix A for details). We further test our results by simulating a ‘noise spectrum’ by generating Gaussian noise based on the data uncertainties centred on the best-fit (Rp/R∗)2 value from the white-light light-curve fit. After running both retrieval set-ups on the noise spectrum, we find that the posterior distributions between the data and the noise spectrum are for the most part equivalent (see Appendix B). We do note that, in comparison to the free retrieval on noise, the data free retrieval posterior distributions for H2O, CO2 and NH3 tend towards higher values. This may be driven by a potential downward slope/step-function from 3.0–3.5 μ​m for H2O and a potential broad feature from 4.0–4.5 μ​m for CO2. Further observations, however, are required to determine if this is truly an indication of any real molecular signals or simply a (un)fortuitous instance of noise (see Section IV).
+In the chemical equilibrium set-up, retrievals on the data and a pure noise ‘spectrum’ recover essentially similar posteriors (see Figure 3).
+Overall, the retrievals indicate a largely featureless transmission spectrum that may be consistent with a high metallicity atmosphere and/or a high cloud deck. Using rejection contours to narrow down the region of the metallicity-cloud top pressure parameter space consistent with the observed spectra, we find that for TOI-125 b, a clear atmosphere may require a metallicity of at least 150x solar, whereas lower metallicities may require a cloud top pressure of at deepest 3 mbar (see Figure 5). However, we caution that this is only compatible with the data at the 2-σ level; placing stronger constraints on TOI-125 b’s atmosphere will require more data (see Section IV).
+III.2.2 TOI-125 c
+Figure 4: Best-fit retrieved models for both reductions of TOI-125 c. Free chemistry and CEQ retrieval assumptions return similar results. Lighter and darker shaded regions represent 1-σ and 3-σ credibility bands respectively.
+Figure 5: Rejection contours for the log[M/H]–cloud top pressure parameter space for TOI-125 b (left) and c (right), based on free chemistry retrievals for the transitspectroscopy reduction spectrum of each planet. Colours from darkest to lightest indicating 1-σ, 1.5-σ and 2-σ two-dimensional contours corresponding to 39%, 68% and 86% confidence intervals. Horizontal dotted lines mark the deepest allowable pressure for an opaque cloud deck in the case of a lower metallicity atmosphere, whereas vertical black lines indicate the minimum allowable metallicity for the case of a clear atmosphere.
+Atmospheric retrievals on TOI-125 c indicate a largely featureless transmission spectrum from 3–5 μ​m. This is corroborated by Bayesian comparison of retrieval results with a flat model, which find that the preference for an atmospheric versus flat model is roughly equivalent (i.e., Δ​log​Z∼1). As with TOI-125 b, we generate a noise spectrum for TOI-125 c using the data uncertainties centred about the white-light (Rp/R∗)2. We find that the posterior distributions between the data and the noise spectrum are essentially equivalent (see Appendix B), indicating that the data is consistent with a noisy flat line.
+Additionally, although Teq consistently tends towards the lower bound of the prior for both retrieval set-ups, this may be due to the temperature dependency of the scale height, H=k​T/μ​g, where k is the Boltzmann constant, T is the temperature, μ is the MMW and g is the surface gravity of the planet. A featureless spectrum, which corresponds to a small scale height, can be achieved either by increasing the MMW of the atmosphere or decreasing the planet’s equilibrium temperature. As such, we consider it unlikely that the low Teq values suggested for TOI-125 c are physical.
+As with TOI-125 b, a featureless spectrum could indicate a metal-enriched atmosphere and/or clouds high in the atmosphere. We find that 2-σ rejection contours are compatible with either a clear atmosphere with metallicity above 100x solar or an atmospheric metallicity lower than 100x solar with a cloud deck located at deepest at 10 mbar (see Figure 5), although we caution that this does not constitute strong evidence.
+IV Discussion
+TOI-125 b and c add to a growing number of sub-Neptunes observed with JWST which show largely muted or featureless 3–5 μ​m transmission spectra [56, 51, 53, 58, e.g.,]. In the following discussion, we consider the implications of our transmission spectra in relation to the broader population of sub-Neptunes, along with potential avenues for follow-up observations.
+IV.1 Implications for Sub-Neptune Atmosphere Trends
+Atmospheric feature sizes — in particular, comparison of the scale-height normalised amplitude AH at a given wavelength — have emerged as a useful metric for probing sub-Neptune trends in MMW and cloudiness/metallicity. For M-dwarf sub-Neptunes observed with HST, [11] find evidence for a parabolic trend in 1.4 μ​m feature size versus equilibrium temperature, in which planets with Teq<500 K have feature-rich spectra, those with 500<Teq<850 K have muted spectra, and those with Teq>850 K once again have clear spectra. Considering higher temperatures, [2] suggest a potential ‘clear sky corridor’ for sub-Neptunes between 850–1000 K based on analysis of the 1.4 μ​m spectral amplitude in a sample of 8 sub-Neptune and Neptune-sized planets. From aerosol theory, planets cooler than this ‘corridor’ should show suppressed spectral features as their atmospheres begin to contain increasing amounts of methane, a driver of photochemical haze formation [23]. This reverses at even cooler temperatures below 500 K, where rainout allows for atmospheres to once again clear up. At the hotter edge of the corridor, atmospheres above ∼950 K are thought to become suppressed due to silicate condensation, although the extent of suppression may decrease with temperature as silicate clouds begin to sink below atmospheric pressure levels probed by observations [22].
+The feature-rich 1–5 μ​m NIRISS SOSS + NIRSpec G395M spectrum of TOI-421 b (920 K) reported by [14] seems to corroborate evidence for this clear sky corridor, conforming to expectations of a haze-free, low-MMW atmosphere. The featureless HST WFC3 + STIS 1.1–1.7 μ​m spectrum of HD 86266c (1300 K) reported by [28] disrupts the proposed trend from [11], but may indicate that sub-Neptune atmospheres at even hotter temperature regimes are dominated by different process, e.g. the formation of silicate clouds as opposed to hydrocarbon aerosols.
+TOI-125 b and c, then, may lie at two very interesting crossroads in the sub-Neptune temperature parameter space (see Figure 6. At ∼1100 K, TOI-125 b may be located around the temperature regime at which silicate clouds may or may not be observable in the upper atmosphere. If the spectrum of TOI-125 b is indeed muted, this may provide observational evidence for the lower temperature bounds on the onset of silicate cloud formation in sub-Neptune atmospheres. Likewise, at ∼825 K, TOI-125 c lies just below the theoretical cutoff for efficient organic haze production due to the presence of atmospheric methane. As such, a more muted spectrum caused by hazes may still align with expectations based on the existing proposed trend. However, further data are needed before drawing any strong conclusions about the atmospheric conditions of either planet.
+Figure 6: The population of all confirmed sub-Neptunes to date as a function of planet Teq versus host star Teff. Light blue circles indicate planets with feature-rich spectra, grey circles indicate muted/featureless spectra, and empty circles indicate planned or unpublished JWST observations [43]. All sub-Neptunes around sun-like stars with published HST or JWST spectra are labelled, plus TOI-1130 b. The Teq range of the proposed ‘clear sky corridor’ for hot sub-Neptunes from [2] is shown in light blue; the lower bound indicates the temperature below which hydrocarbon hazes are expected to suppress spectral features, whereas the upper bound indicates the temperature above which features are obscured due to the onset of silicate cloud formation. Notably, TOI-125 b and c straddle both sides of the corridor.
+IV.2 Observing Mode Limitations and Potential for Follow-Up
+The NIRSpec/G395H observing mode has been used by many JWST exoplanet atmosphere programs due to its coverage of key carbon-, oxygen- and sulphur-bearing species, as well as its higher level of precision that is key to recovering the smaller relative feature sizes of smaller planets. We find that our limited ability to detect active atmospheric molecules with the NIRSpec/G395H 3–5 μ​m data alone echoes the findings of [14]. As such, we emphasise the need for shorter wavelength observations before drawing definite conclusions about the atmospheres of TOI-125 b and TOI-125 c.
+Figure 7: Scale-height normalised PandExo simulation of a feature-rich NIRISS SOSS spectrum based on a single transit observation of TOI-125 b. The existing NIRSpec G395H spectrum from thetransitspectroscopy reduction and the best-fit model spectrum for TOI-421 b from [14] are shown for comparison.
+To demonstrate the impact of shorter wavelength observations, we use PandExo [5] to simulate NIRISS SOSS 1–3 μ​m data for TOI-125 b for two cases: (1) a flat model and (2) a clear, solar metallicity atmosphere consistent with TOI-421 b. Figure 7 shows a comparison of the existing NIRSpec and mock feature-rich NIRISS SOSS data for TOI-125 b to the best-fit atmospheric model for TOI-421 b. Currently, with the NIRSpec data alone, retrievals are unable to strongly distinguish between an atmosphere and a flat model. However, with the addition of NIRISS SOSS data from a single transit observation, retrievals overwhelmingly prefer the correct input model, with Bayesian log-evidence ratios B∼107 for the atmospheric model case and B∼300 for the flat model case.
+In addition to the high potential information content provided by NIRISS SOSS follow-up, the value of shorter wavelength observations becomes further apparent when considering the unique position both planets occupy in the sub-Neptune parameter space. As previously discussed, we have only just begun to probe the atmospheres of hot sub-Neptunes around sun-like stars. The three data points currently pubished — TOI-421 b, HD 86226 c and TOI-1130 b — have already hinted that the atmospheres of sub-Neptunes in this temperature regime may be different from those of relatively cooler sub-Neptunes around M- and K-dwarfs.
+1–3 μ​m observations of TOI-125 b, and perhaps also c, could offer a prime opportunity to further our understanding of hot sub-Neptune atmospheres. By determining whether the spectra of these two planets are feature-rich, like TOI-421 b and TOI-1130 b, or truly feature-poor, like HD 86226 c, we may be able to place observational constraints on the proposed ‘clear sky corridor’ for sub-Neptunes. We note that, should TOI-125 b display featureless spectra at NIRISS SOSS wavelengths, mid-IR observations targeting the silicate absorption bandhead at 8 μ​m, with e.g. MIRI LRS, may help to determine whether the muting of spectra is due to the onset of silicate cloud formation at temperatures >1100 K, as suggested in [28].
+Finally, compared to other potential hot sub-Neptune targets, the TOI-125 system offers the benefit of being relatively bright (mJ=9.466±0.021); following Equation 1 of [29], this gives TOI-125 b and c transmission spectroscopy metrics of 51 and 64 respectively. TOI-125 is also one of few systems with multiple confirmed sub-Neptunes orbiting a sun-like host — and the only such system to have spectroscopic measurements to date. This shared location within a single system controls for formation within the same protoplanetary disk, enabling truly comparative study. Thus, we consider both TOI-125 b and c to be prime targets for follow-up observations, particularly TOI-125 b at shorter wavelengths with JWST NIRISS SOSS.
+V Conclusions
+In this work, we report the first spectroscopic observations of TOI-125 b and c, two hot sub-Neptunes within a single system orbiting a sun-like star. Both planets lie in a regime of the sub-Neptune parameter space for which there is currently very little atmospheric knowledge. To date, there are only 2 other hot (Teq>800​K) sub-Neptunes around sun-like stars with published spectra. These are already beginning to hint at a diversity of atmospheric properties that challenge previously proposed trends in sub-Neptune feature size with temperature for cooler planets around M- and K-dwarfs. This highlights the need for additional data to better understand the nature of this intriguing class of planets.
+To this end, we observe one transit of each planet with JWST NIRSpec G395H in late 2024. We obtain the full transit of TOI-125 b, but only 70% of the transit of TOI-125 c due to larger than predicted TTVs. To investigate the orbital parameters of the system, we perform a global fit using light curves from JWST along with those from TESS sectors 2, 28, 29, 68 and 69 and HARPS RV data. We fit a linear trend to the TTVs and find variations on the order of 1.5 hours for TOI-125 b, 2.5 hours for TOI-125 c, and 1 hour for TOI-125 d. Although presently outside the scope of this work, photodynamical modelling may be useful for investigating the dynamics of the system in greater detail, including determining whether the larger TTVs indicate the presence of an additional unconfirmed planet(s) within the system as suggested by [48].
+We then present the first 3–5 μ​m R∼100 transmission spectra for both planets, which both appear largely featureless, adding to a growing sample of muted/featureless sub-Neptunes at these wavelengths. Our atmospheric retrievals may be consistent with a ∼150x solar metallicity atmosphere or clouds above ∼3 mbar for TOI-125 b, and a ∼100x solar metallicity atmosphere or clouds above ∼10 mbar for TOI-125 c.
+TOI-125 b and c are uniquely placed to provide information on sub-Neptunes at hotter temperature regimes. At Teq∼1100K and ∼825 K respectively, they straddle the predicted bounds of spectral obscuration due to hydrocarbon haze production (<850 K) and silicate cloud formation (>1000 K). If both planets do possess featureless spectra, this could help place observational constraints on the upper and lower temperature bounds of the proposed ‘clear sky corridor’ for sub-Neptune atmospheres. For TOI-125 b in particular, additional data at shorter wavelengths (e.g. with NIRISS SOSS) will help to determine whether its transmission spectra is truly featureless or instead feature-rich, with implications for the nature of hot sub-Neptune atmospheres around FGK stars.
+VI Software and third party data repository citations
+All the JWST and TESS data used in this paper can be found in MAST: http://dx.doi.org/10.17909/w4dh-3861 (catalog 10.17909/w4dh-3861).
+This work is based [in part] on observations made with the NASA/ESA/CSA James Webb Space Telescope. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-03127 for JWST. These observations are associated with program #4126.
+Support for program #4126 was provided by NASA through a grant from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5-03127.
+EMV acknowledges financial support from the Swiss National Science Foundation (SNSF) Postdoctoral Mobility Fellowship under grant number P500PT_225456/1.
+B.-O. D. acknowledges support from the Swiss State Secretariat for Education, Research and Innovation (SERI) under contract number MB22.00046.
+KH is partially supported by the European Research Council (ERC) Synergy Grant Geoastronomy (grant number: 101166936).
+MLM is supported by individual research time under NASA contracts NAS5-26555 and NAS5-03127 to the Associated Universities for Research in Astronomy for the operation of the Hubble Space Telescope and the James Webb Telescope Science Operations Centers at STScI.
+We also acknowledge the co-investigators of the original observing proposal for Cycle 2 program #4126, which led to the JWST data used in this work: Hannah Diamond-Lowe, Jens Hoeijmakers, Andrea Guzman Mesa, Daniel Kitzmann, Neale Gibson, Lars A. Buchhave, Joao Manuel Mendonca, Alexander Rathcke, Thea Kozakis, Yann Alibert, Mark Fortune, Kathryn Jones, Bibiana Prinoth, Nicholas Borsato, Anna Lueber, and Can Jan Akin.
+Finally, we thank the anonymous referee for their helpful feedback which improved this work.
+Author contributions.
+YC was responsible for leading the writing and submission of the manuscript. NE provided feedback both throughout the analysis and on the final manuscript, including text edits and suggestions for figures. CF provided the observations which gave rise to this work and contributed to the atmospheric retrievals and analysis. EMV led an independent reduction of the data and provided feedback on the manuscript. MH ran a preliminary reduction of the data. BM provided feedback throughout the analysis. NHA, BOD, AG, KH, MLM and MT provided feedback on the manuscript.
+Appendix A TOI-125 System Global Fit and TTVs
+Since the initial TESS discovery and follow-up mass measurements of the TOI-125 system reported by [48] and [42], it has been observed in an additional 3 TESS sectors. We therefore perform a global fit on all existing data for the TOI-125 system in order to obtain updated parameters for all three confirmed planets. We use the juliet library (version 2.2.8) to simultaneously fit the light curves from TESS sectors 1, 2, 28, 68, 69, the JWST NIRSpec G395H NRS1 and NRS2 light curves for planets b and c, and the HARPS radial velocities. We fit for eccentricity, e, and argument of periastron, ω, using the parametrisations e​cos​ω and e​sin​ω. To account for TTVs, we directly fit for the time of transit, T⁡(n)=t0+n​P+δ​tn, where t0 is the centre of transit time, P is the period of the orbit, n is the transit epoch and δ​tn is the variation in transit time due to gravitational perturbation from additional bodies in the system (e.g. other planets). For each transit of TOI-125 b, c and d across all light curve data, we set a uniform prior ±0.03 BJD around an initial guess on the centre of transit time for that particular transit. We also include a fit to a linear model to account for non-physical systematics in the data. Thus the total signal modelled by juliet is described by
+Mi​(t)+LMi​(t)+ϵi​(t)
+(A1)
+where Mi​(t) is the model for the deterministic transit or radial-velocity signals, ϵi​(t) is the model for noise, and LMi​(t) is the linear model defined as
+LMi​(t)=∑n=0pixn,i​(t)​θn,iLM
+(A2)
+Here, xn,i​(t)​θ are the linear regressors at time t for instrument i, and θn,iLM are their coefficients.
+Table 3 summarises the priors used in the global fit, and the resulting posterior or derived parameters for the TOI-125 system. P, t0, e, and ω are output by juliet. All other derived parameters are calculated using the median posteriors of the relevant parameters, or literature values in the case of R∗, plus propagated uncertainties. Equilibrium temperatures Teq=T∗​R∗/2​a assume negligent albedo. Inclination is calculated accounting for eccenticity using cos⁡i=b​(R∗a)​(1+e​sin⁡ω1−e2). Planet mass is Mp​sin⁡i≈M∗2/3​(P​K32​π​G)1/3, where G is the gravitational constant. The results of our global fit are shown in Figure 8 (excepting the fit to the white light JWST/NIRSpec light curves, which are shown in Figure 1).
+Table 3: Global Fit Prior and Posterior Parameters for the TOI-125 System
+Planet Parameters
+Prior
+TOI-125 b
+TOI-125 c
+TOI-125 d
+T⁡(n) (BJD)
+U⁡(Tn−0.03,Tn+0.03)
+*
+*
+*
+P (d)
+-
+4.651734−0.000004+0.000004
+9.15498−0.00001+0.00001
+19.98087−0.00003+0.00003
+t0 (BJD)
+-
+2458327.4507−0.0009+0.0009
+2458325.291−0.002+0.002
+2458342.854−0.003+0.002
+b
+U⁡(0,1)
+0.58−0.06+0.06
+0.62−0.09+0.08
+0.47−0.21+0.15
+e​cos​ω
+U⁡(−1,1)
+0.37−0.04+0.04
+−0.02−0.14+0.14
+0.27−0.09+0.07
+e​sin​ω
+U⁡(−1,1)
+−0.24−0.08+0.10
+−0.160.27+0.21
+0.14−0.23+0.20
+e
+-
+0.20−0.03+0.03
+0.07−0.05+0.13
+0.12−0.04+0.05
+ω (deg)
+-
+−33−11+14
+−82−37+165
+26−42+34
+a/R∗
+U⁡(1,100)
+11.7−0.76+0.78
+20.8−2.23+2.46
+42.1−5.66+5.56
+a (au)
+-
+0.046−0.003+0.003
+0.0820−0.009+0.010
+0.166−0.022+0.022
+Rp/R∗ TESS
+U⁡(0.02,0.04)
+0.0291−0.0007+0.0007
+0.0283−0.0009+0.0010
+0.0265−0.0013+0.0015
+Rp TESS (R⊕)
+-
+2.69−0.07+0.07
+2.62−0.08+0.09
+2.45−0.12+0.14
+Rp/R∗ NRS1
+U⁡(0.02,0.04)
+0.0292−0.0003+0.0003
+0.0308−0.0004+0.0004
+-
+Rp NRS1 (R⊕)
+-
+2.70−0.03+0.03
+2.85−0.04+0.04
+-
+Rp/R∗ NRS2
+U⁡(0.02,0.04)
+0.0297−0.0005+0.0005
+0.0308−0.0007+0.0007
+-
+Rp NRS2 (R⊕)
+-
+2.74−0.05+0.05
+2.85−0.06+0.06
+-
+K (m/s)
+U⁡(0.0,100.0)
+4.33−0.30+0.34
+2.31−0.27+0.25
+3.64−0.25+0.24
+Teq (K)
+-
+1100−38+35
+825−48+45
+580−43+35
+i (deg)
+-
+87.4−0.3+0.3
+88.4−0.3+0.3
+89.4−0.3+0.2
+Mp (M⊕)
+-
+10.0−0.8+0.9
+6.8−0.8+0.8
+13.9−1.0+1.0
+RV Parameters
+Prior
+Value
+RV intercept
+Fixed
+0
+RV slope
+U⁡(−100,100)
+−0.0954−0.0101+0.0101
+RV quadratic term
+U⁡(−100,100)
+−0.00190−0.00022+0.00022
+Instrumental Parameters
+Prior
+Value
+u1 TESS
+U⁡(−3,3)
+1.09−0.357+0.316
+u2 TESS
+U⁡(−3,3)
+−0.539−0.425+0.465
+u1 NRS1
+U⁡(−3,3)
+−0.232−0.356+0.328
+u2 NRS1
+U⁡(−3,3)
+0.497−0.400+0.421
+u1 NRS2
+U⁡(−3,3)
+−0.141−0.558+0.484
+u2 NRS2
+U⁡(−3,3)
+0.374−0.559+0.641
+mdilution TESS
+Fixed
+1.0
+mdilution NRS1
+Fixed
+1.0
+mdilution NRS2
+Fixed
+1.0
+Mflux TESS
+N⁡(0.0,0.1)
+−0.0000415−0.00000310+0.00000306
+Mflux NRS1
+N⁡(0.0,0.1)
+−0.000256−0.00000647+0.00000663
+Mflux NRS2
+N⁡(0.0,0.1)
+−0.000289−0.0000130+0.0000133
+σω TESS (ppm)
+logU⁡(0,10000)
+6.09−4.07+14.37
+σω NRS1 (ppm)
+logU⁡(0,10000)
+217.04−4.04+4.38
+σω NRS2 (ppm)
+logU⁡(0,10000)
+459.94−7.45+7.63
+σω HARPS (m/s)
+logU⁡(0.001,100.0)
+1.70−0.17+0.17
+μ HARPS (m/s)
+U⁡(−100,100)
+0.128−0.252+0.245
+Linear Model Parameters
+Prior
+Value
+θ0 TESS
+U⁡(−10,10)
+−0.000000727−0.00000381+0.00000379
+θ0 NRS1
+U⁡(−10,10)
+−0.000000727−0.00000381+0.00000379
+θ0 NRS2
+U⁡(−10,10)
+0.00000588−0.0000129+0.0000130
+∗ TTVs are accounted for by fitting directly for transit times T⁡(n), using a uniform prior ±0.003 BJD centred on an initial guess for t0 from the data. Since we fit directly for T⁡(n), we do not set priors on period P or centre of transit timing t0; these are derived from the best-fit values to T⁡(n).
+We find that, in general, our derived planet parameters are consistent with those previously reported in the literature by [48] and [42]. The addition of transit epochs from TESS sectors 28, 68, 69 and the JWST observations of TOI-125 b and c decrease uncertainties on the periods of all three planets by a factor of ≳4. We note that, while our radius values for TOI-125 b and c from the TESS light curves are consistent with those given in [48], albeit somewhat smaller in size, our derived radius for TOI-125 d (2.45 R⊕) is smaller than the 2.93±0.17 R⊕ value reported by [42].
+Figure 8: Global fit for the TOI-125 system using light curves from TESS Sectors 1, 2, 28, 68, 69 and JWST/NIRSpec along with HARPS radial velocities. Data is shown in light grey; dark grey points (bin size = 50) for the TESS light curves are shown for ease of comparison to the model shown in black.
+We also use the T⁡(n), P and t0 values from the global fit to calculate updated TTVs for all three planets; we show our results for δ​tn in Figure 9. It becomes apparent that TTV estimates based on only TESS sectors 1 and 2 significantly underestimate the extent of variation in δ​tn for all three planets, thus affecting our ability to accurately predict the ephemerides for TOI-125 c for our observations. We find TTVs up to ±1.30 hours for TOI-125 b, ±2.33 hours for TOI-125 c and ±0.81 hours for TOI-125 d. The larger than anticipated TTVS may indicate the presence of a yet-undetected additional planet in the system; more detailed non-linear modelling is needed to investigate the possibility of a multi-periodic oscillation in time, but is presently outside the scope of this work.
+Figure 9: Updated TTV estimates for the three planets in the TOI-125 system. Blue circles indicate the variation δ​tn in hours for TOI-125 b, which ranges from 1.3 hours earlier to 1.16 hours later than the expected time of transit for a periodic orbit. Orange triangles for TOI-125 c show transit times ranging from 1.0 hour earlier to 2.33 hours later than expected. Purple squares for TOI-125 d show transit times ranging from 37 minutes earlier to 49 minutes later than expected. The data used in this figure is available.
+Appendix B Retrieval Corner Plots
+Here we include the full corner plots from each of our atmospheric retrieval cases to show the posterior distributions for all free parameters.
+As an additional test of whether our retrievals provide any information on the data, we also use the same set-up described in Section II to perform retrievals and a flat line fit on pure noise. We obtain a noise ‘spectrum’ for each planet by generating Gaussian noise at each data wavelength bin, centred on the white-light light-curve Rp/R∗ value with standard deviations corresponding to the data uncertainties.
+In each of the following corner plots, we show the retrieval posteriors for the transmission spectra from both data reductions as well as the noise spectrum.
+Figure 10: Isothermal, free-chemistry retrieval for TOI-125 b, assuming bulk H2/He atmosphere with a log-uniform prior on the mixing ratio of all trace molecular species. Dark blue indicates posterior results from the transitspectroscopy reduction, light blue from the Eureka! reduction, and grey from the noise spectrum.
+Figure 11: POSEIDON isothermal, chemical equilibrium retrieval for TOI-125 b. Dark blue indicates posterior results from the transitspectroscopy reduction, light blue from the Eureka! reduction, and grey from the noise spectrum. 
+Figure 12: Isothermal, free-chemistry retrieval for TOI-125 c, assuming bulk H2/He atmosphere with a log-uniform prior on the mixing ratio of all trace molecular species. Dark orange indicates posterior results from the transitspectroscopy reduction, yellow from the Eureka! reduction, and grey from the noise spectrum.
+Figure 13: POSEIDON isothermal, chemical equilibrium retrieval for TOI-125 c. Dark orange indicates posterior results from the transitspectroscopy reduction, yellow from the Eureka! reduction, and grey from the noise spectrum.
+References
+[1]
+G. N. Arney, V. S. Meadows, S. D. Domagal-Goldman, D. Deming, T. D. Robinson, G. Tovar, E. T. Wolf, and E. Schwieterman (2017)
+Pale Orange Dots: The Impact of Organic Haze on the Habitability and Detectability of Earthlike Exoplanets.
+ApJ 836 (1), pp. 49.
+External Links: Document,
+1702.02994
+Cited by: §I.
+[2]
+R. Ashtari, K. B. Stevenson, D. Sing, M. López-Morales, M. K. Alam, N. K. Nikolov, and T. M. Evans-Soma (2025)
+The Clear Sky Corridor: Insights Towards Aerosol Formation in Exoplanets Using an AI-based Survey of Exoplanet Atmospheres.
+AJ 169 (2), pp. 106.
+External Links: Document,
+2410.06804
+Cited by: Figure 6,
+§IV.1.
+[3]
+S. Barat, T. Fairnington, S. Courreges, C. Huang, A. Vanderburg, C. V. Morley, J. Korth, H. Parviainen, A. Brandeker, G. Zhou, T. M. Evans-Soma, L. Sha, D. N. C. Lin, D. Wright, A. Morrissey, E. Nabbie, K. A. Collins, P. Evans, T. Guillot, K. Horne, D. J. Radford, R. P. Schwarz, A. Shporer, G. Srdoc, and O. Suarez (2026)
+JWST Unveils a High Mean Molecular Weight Atmosphere for Mini-Neptune TOI-1130 b: Evidence for Formation Beyond the Water Ice Line.
+ApJ 1002 (2), pp. L32.
+External Links: Document,
+2605.02036
+Cited by: §I.
+[4]
+N. M. Batalha, J. F. Rowe, S. T. Bryson, T. Barclay, C. J. Burke, D. A. Caldwell, J. L. Christiansen, F. Mullally, S. E. Thompson, T. M. Brown, A. K. Dupree, D. C. Fabrycky, E. B. Ford, J. J. Fortney, R. L. Gilliland, H. Isaacson, D. W. Latham, G. W. Marcy, S. N. Quinn, D. Ragozzine, A. Shporer, W. J. Borucki, D. R. Ciardi, T. N. Gautier, M. R. Haas, J. M. Jenkins, D. G. Koch, J. J. Lissauer, W. Rapin, G. S. Basri, A. P. Boss, L. A. Buchhave, J. A. Carter, D. Charbonneau, J. Christensen-Dalsgaard, B. D. Clarke, W. D. Cochran, B. Demory, J. Desert, E. Devore, L. R. Doyle, G. A. Esquerdo, M. Everett, F. Fressin, J. C. Geary, F. R. Girouard, A. Gould, J. R. Hall, M. J. Holman, A. W. Howard, S. B. Howell, K. A. Ibrahim, K. Kinemuchi, H. Kjeldsen, T. C. Klaus, J. Li, P. W. Lucas, S. Meibom, R. L. Morris, A. Prša, E. Quintana, D. T. Sanderfer, D. Sasselov, S. E. Seader, J. C. Smith, J. H. Steffen, M. Still, M. C. Stumpe, J. C. Tarter, P. Tenenbaum, G. Torres, J. D. Twicken, K. Uddin, J. Van Cleve, L. Walkowicz, and W. F. Welsh (2013)
+Planetary Candidates Observed by Kepler. III. Analysis of the First 16 Months of Data.
+ApJS 204 (2), pp. 24.
+External Links: Document,
+1202.5852
+Cited by: §I.
+[5]
+N. E. Batalha, A. Mandell, K. Pontoppidan, K. B. Stevenson, N. K. Lewis, J. Kalirai, N. Earl, T. Greene, L. Albert, and L. D. Nielsen (2017)
+PandExo: A Community Tool for Transiting Exoplanet Science with JWST & HST.
+PASP 129 (976), pp. 064501.
+External Links: Document,
+1702.01820
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§I,
+§IV.2.
+[6]
+T. G. Beatty, L. Welbanks, E. Schlawin, T. J. Bell, M. R. Line, M. Murphy, I. Edelman, T. P. Greene, J. J. Fortney, G. W. Henry, S. Mukherjee, K. Ohno, V. Parmentier, E. Rauscher, L. S. Wiser, and A. Triantafillides (2024)
+Sulfur Dioxide and Other Molecular Species in the Atmosphere of the Sub-Neptune GJ 3470 b.
+ApJ 970 (1), pp. L10.
+External Links: Document,
+2406.04450
+Cited by: §I.
+[7]
+T. Bell, E. Ahrer, J. Brande, A. Carter, A. Feinstein, G. Caloca, M. Mansfield, S. Zieba, C. Piaulet, B. Benneke, J. Filippazzo, E. May, P. Roy, L. Kreidberg, and K. Stevenson (2022)
+Eureka!: An End-to-End Pipeline for JWST Time-Series Observations.
+The Journal of Open Source Software 7 (79), pp. 4503.
+External Links: Document,
+2207.03585
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.2.2,
+§II.2.
+[8]
+B. Benneke, P. Roy, L. Coulombe, M. Radica, C. Piaulet, E. Ahrer, R. Pierrehumbert, J. Krissansen-Totton, H. E. Schlichting, R. Hu, J. Yang, D. Christie, D. Thorngren, E. D. Young, S. Pelletier, H. A. Knutson, Y. Miguel, T. M. Evans-Soma, C. Dorn, A. Gagnebin, J. J. Fortney, T. Komacek, R. MacDonald, E. Raul, R. Cloutier, L. Acuna, D. Lafrenière, C. Cadieux, R. Doyon, L. Welbanks, and R. Allart (2024)
+JWST Reveals CH4, CO2, and H2O in a Metal-rich Miscible Atmosphere on a Two-Earth-Radius Exoplanet.
+arXiv e-prints, pp. arXiv:2403.03325.
+External Links: Document,
+2403.03325
+Cited by: §I,
+§I.
+[9]
+B. Benneke and S. Seager (2013)
+How to Distinguish between Cloudy Mini-Neptunes and Water/Volatile-dominated Super-Earths.
+ApJ 778 (2), pp. 153.
+External Links: Document,
+1306.6325
+Cited by: §I.
+[10]
+B. Benneke, I. Wong, C. Piaulet, H. A. Knutson, J. Lothringer, C. V. Morley, I. J. M. Crossfield, P. Gao, T. P. Greene, C. Dressing, D. Dragomir, A. W. Howard, P. R. McCullough, E. M. -R. Kempton, J. J. Fortney, and J. Fraine (2019)
+Water Vapor and Clouds on the Habitable-zone Sub-Neptune Exoplanet K2-18b.
+ApJ 887 (1), pp. L14.
+External Links: Document,
+1909.04642
+Cited by: §I.
+[11]
+J. Brande, I. J. M. Crossfield, L. Kreidberg, C. V. Morley, T. Barman, B. Benneke, J. L. Christiansen, D. Dragomir, J. J. Fortney, T. P. Greene, K. K. Hardegree-Ullman, A. W. Howard, H. A. Knutson, J. D. Lothringer, and T. Mikal-Evans (2024)
+Clouds and Clarity: Revisiting Atmospheric Feature Trends in Neptune-size Exoplanets.
+ApJ 961 (1), pp. L23.
+External Links: Document,
+2310.07714
+Cited by: §I,
+§I,
+§IV.1,
+§IV.1.
+[12]
+JWST Calibration Pipeline
+External Links: Document
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System.
+[13]
+S. Dash, M. Brogi, S. Gandhi, M. Lafarga, A. Meech, A. Bello-Arufe, and P. J. Wheatley (2024)
+Constraints on atmospheric water abundance and cloud deck pressure in the warm Neptune GJ 3470 b via CARMENES transmission spectroscopy.
+MNRAS 530 (3), pp. 3100–3116.
+External Links: Document,
+2404.06648
+Cited by: §I.
+[14]
+B. Davenport, E. M. -R. Kempton, M. C. Nixon, J. Ih, D. Deming, G. Fu, E. M. May, J. L. Bean, P. Gao, L. Rogers, and M. Malik (2025)
+TOI-421 b: A Hot Sub-Neptune with a Haze-free, Low Mean Molecular Weight Atmosphere.
+ApJ 984 (2), pp. L44.
+External Links: Document,
+2501.01498
+Cited by: §I,
+§I,
+§I,
+Figure 7,
+§IV.1,
+§IV.2.
+[15]
+N. Espinoza, N. H. Allen, A. Glidden, N. K. Lewis, S. Seager, C. I. Cañas, D. Grant, A. Gressier, S. Courreges, K. B. Stevenson, S. Ranjan, K. Colón, B. M. Morris, R. J. MacDonald, D. Long, H. R. Wakeford, J. A. Valenti, L. Alderson, N. E. Batalha, R. C. Challener, J. Huang, Z. Lin, D. R. Louie, E. Mullens, D. Valentine, C. M. Mountain, L. Pueyo, M. D. Perrin, A. Bellini, J. Kammerer, M. Libralato, I. Rebollido, E. Rickman, S. T. Sohn, and R. P. van der Marel (2025)
+JWST-TST DREAMS: NIRSpec/PRISM Transmission Spectroscopy of the Habitable Zone Planet TRAPPIST-1 e.
+ApJ 990 (2), pp. L52.
+External Links: Document,
+2509.05414
+Cited by: §II.4.
+[16]
+N. Espinoza, D. Kossakowski, and R. Brahm (2019)
+juliet: a versatile modelling tool for transiting and non-transiting exoplanetary systems.
+MNRAS 490 (2), pp. 2262–2283.
+External Links: Document,
+1812.08549
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.3.
+[17]
+N. Espinoza and M. D. Perrin (2025)
+Highlights from Exoplanet Observations by the James Webb Space Telescope.
+arXiv e-prints, pp. arXiv:2505.20520.
+External Links: Document,
+2505.20520
+Cited by: §I.
+[18]
+TransitSpectroscopy
+External Links: Document,
+Link
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.2.1,
+§II.2.
+[19]
+L. Felix, D. Kitzmann, B. -O. Demory, and C. Mordasini (2025)
+Competing chemical signatures in the atmosphere of TOI-270 d: Inference of sulfur and carbon chemistry.
+A&A 701, pp. A296.
+External Links: Document,
+2504.13039
+Cited by: §I.
+[20]
+C. Fisher, C. J. Akin, Y. Alibert, N. Allen, A. Bello-Arufe, N. Borsato, L. A. Buchhave, A. J. Burgasser, B. Demory, H. Diamond-Lowe, N. Espinoza, M. Fortune, N. Gibson, A. Gressier, A. Guzman Mesa, K. Heng, J. Hoeijmakers, M. Hooton, K. Jones, D. Kitzmann, T. Kozakis, M. Lopez-Morales, A. Lueber, E. A. Meier Valdes, J. M. Mendonca, B. M. Morris, B. Prinoth, A. Rathcke, and M. Tian (2023)
+TOI-125: Comparative Atmospheric Chemistry Within One System.
+Note: JWST Proposal. Cycle 2, ID. #4126
+Cited by: §II.1.
+[21]
+J. Fraine, D. Deming, B. Benneke, H. Knutson, A. Jordán, N. Espinoza, N. Madhusudhan, A. Wilkins, and K. Todorov (2014)
+Water vapour absorption in the clear atmosphere of a Neptune-sized exoplanet.
+Nature 513 (7519), pp. 526–529.
+External Links: Document,
+1409.8349
+Cited by: §I.
+[22]
+P. Gao, D. P. Thorngren, E. K. H. Lee, J. J. Fortney, C. V. Morley, H. R. Wakeford, D. K. Powell, K. B. Stevenson, and X. Zhang (2020)
+Aerosol composition of hot giant exoplanets dominated by silicates and hydrocarbon hazes.
+Nature Astronomy 4, pp. 951–956.
+External Links: Document,
+2005.11939
+Cited by: §I,
+§IV.1.
+[23]
+P. Gao, H. R. Wakeford, S. E. Moran, and V. Parmentier (2021)
+Aerosols in Exoplanet Atmospheres.
+Journal of Geophysical Research (Planets) 126 (4), pp. e06655.
+External Links: Document,
+2102.03480
+Cited by: §IV.1.
+[24]
+D. Grant and H. R. Wakeford (2024)
+ExoTiC-ld: thirty seconds to stellar limb-darkening coefficients.
+Journal of Open Source Software 9 (100), pp. 6816.
+External Links: Document,
+Link
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.3,
+Table 1.
+[25]
+K. Heng, J. E. Owen, and M. Tian (2025)
+The Gradient of Mean Molecular Weight across the Radius Valley.
+ApJ 994 (1), pp. 28.
+External Links: Document,
+2504.02499
+Cited by: §I.
+[26]
+M. Holmberg and N. Madhusudhan (2024)
+Possible Hycean conditions in the sub-Neptune TOI-270 d.
+A&A 683, pp. L2.
+External Links: Document,
+2403.03244
+Cited by: §I.
+[27]
+R. Hu, M. Damiano, M. Scheucher, E. Kite, S. Seager, and H. Rauer (2021)
+Unveiling Shrouded Oceans on Temperate sub-Neptunes via Transit Signatures of Solubility Equilibria versus Gas Thermochemistry.
+ApJ 921 (1), pp. L8.
+External Links: Document,
+2108.04745
+Cited by: §I.
+[28]
+K. A. Kahle, J. Blecic, R. Ashtari, L. Kreidberg, Y. Kawashima, P. E. Cubillos, D. Deming, J. S. Jenkins, P. Mollière, S. Redfield, Q. C. Tian, J. I. Vines, D. J. Wilson, L. Acuña, B. Bitsch, J. Brande, K. France, K. B. Stevenson, I. J. M. Crossfield, T. Daylan, I. Dobbs-Dixon, T. M. Evans-Soma, C. Gapp, A. García Muñoz, K. Heng, R. Hu, E. L. Shkolnik, K. G. Stassun, and J. Teske (2025)
+The SPACE Program: I. The featureless spectrum of HD 86226 c challenges sub-Neptune atmosphere trends.
+A&A 701, pp. A184.
+External Links: Document,
+2507.13439
+Cited by: §I,
+§IV.1,
+§IV.2.
+[29]
+E. M.-R. Kempton, J. L. Bean, D. R. Louie, D. Deming, D. D. B. Koll, M. Mansfield, J. L. Christiansen, M. López-Morales, M. R. Swain, R. T. Zellem, S. Ballard, T. Barclay, J. K. Barstow, N. E. Batalha, T. G. Beatty, Z. Berta-Thompson, J. Birkby, L. A. Buchhave, D. Charbonneau, N. B. Cowan, I. Crossfield, M. de Val-Borro, R. Doyon, D. Dragomir, E. Gaidos, K. Heng, R. Hu, S. R. Kane, L. Kreidberg, M. Mallonn, C. V. Morley, N. Narita, V. Nascimbeni, E. Pallé, E. V. Quintana, E. Rauscher, S. Seager, E. L. Shkolnik, D. K. Sing, A. Sozzetti, K. G. Stassun, J. A. Valenti, and C. von Essen (2018)
+A Framework for Prioritizing the TESS Planetary Candidates Most Amenable to Atmospheric Characterization.
+PASP 130 (993), pp. 114401.
+External Links: Document,
+1805.03671
+Cited by: §IV.2.
+[30]
+joshspeagle/dynesty: v3.0.0
+External Links: Document
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.3,
+§II.4.
+[31]
+N. Kostogryz, V. Witzke, A. Shapiro, S. Solanki, P. Maxted, R. Kurucz, and L. Gizon (2022)
+Stellar limb darkening. a new mps-atlas library for kepler, tess, cheops, and plato passbands.
+Astronomy & Astrophysics 666, pp. A60.
+Cited by: §II.3,
+Table 1.
+[32]
+L. Kreidberg, J. L. Bean, J. Désert, B. Benneke, D. Deming, K. B. Stevenson, S. Seager, Z. Berta-Thompson, A. Seifahrt, and D. Homeier (2014)
+Clouds in the atmosphere of the super-Earth exoplanet GJ1214b.
+Nature 505 (7481), pp. 69–72.
+External Links: Document,
+1401.0022
+Cited by: §I,
+§I.
+[33]
+J. D. Lothringer, K. A. Bennett, D. K. Sing, B. Kehoe-Seamons, Z. Rustamkulov, H. Reggiani, K. C. Schlaufman, P. McCreery, S. Norris, P. Hauschildt, C. Cacho-Negrete, A. Gressier, N. Espinoza, C. Gapp, T. M. Evans-Soma, K. B. Stevenson, H. Wakeford, N. Gibson, J. Wilson, and N. Nikolov (2025)
+Refractory and Volatile Species in the UV-to-IR Transmission Spectrum of Ultra-hot Jupiter WASP-178b with HST and JWST.
+AJ 169 (5), pp. 274.
+External Links: Document,
+2503.15472
+Cited by: §III.1.
+[34]
+R. J. MacDonald and N. Madhusudhan (2017)
+HD 209458b in new light: evidence of nitrogen chemistry, patchy clouds and sub-solar water.
+MNRAS 469 (2), pp. 1979–1996.
+External Links: Document,
+1701.01113
+Cited by: §II.4.
+[35]
+R. J. MacDonald (2023)
+POSEIDON: A Multidimensional Atmospheric Retrieval Code for Exoplanet Spectra.
+The Journal of Open Source Software 8, pp. 4873.
+External Links: Document,
+2410.18181
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.4.
+[36]
+N. Madhusudhan, A. A. A. Piette, and S. Constantinou (2021)
+Habitability and Biosignatures of Hycean Worlds.
+ApJ 918 (1), pp. 1.
+External Links: Document,
+2108.10888
+Cited by: §I.
+[37]
+N. Madhusudhan, S. Sarkar, S. Constantinou, M. Holmberg, A. A. A. Piette, and J. I. Moses (2023)
+Carbon-bearing Molecules in a Possible Hycean Atmosphere.
+ApJ 956 (1), pp. L13.
+External Links: Document,
+2309.05566
+Cited by: §I.
+[38]
+T. Mikal-Evans, N. Madhusudhan, J. Dittmann, M. N. Günther, L. Welbanks, V. Van Eylen, I. J. M. Crossfield, T. Daylan, and L. Kreidberg (2023)
+Hubble Space Telescope Transmission Spectroscopy for the Temperate Sub-Neptune TOI-270 d: A Possible Hydrogen-rich Atmosphere Containing Water Vapor.
+AJ 165 (3), pp. 84.
+External Links: Document,
+2211.15576
+Cited by: §I.
+[39]
+E. Miller-Ricci, S. Seager, and D. Sasselov (2009)
+The Atmospheric Signatures of Super-Earths: How to Distinguish Between Hydrogen-Rich and Hydrogen-Poor Atmospheres.
+ApJ 690 (2), pp. 1056–1067.
+External Links: Document,
+0808.1902
+Cited by: §I.
+[40]
+C. V. Morley, J. J. Fortney, E. M.-R. Kempton, M. S. Marley, C. Visscher, and K. Zahnle (2013)
+Quantitatively Assessing the Role of Clouds in the Transmission Spectrum of GJ 1214b.
+ApJ 775 (1), pp. 33.
+External Links: Document,
+1305.4124
+Cited by: §I.
+[41]
+C. V. Morley, J. J. Fortney, M. S. Marley, K. Zahnle, M. Line, E. Kempton, N. Lewis, and K. Cahoy (2015)
+Thermal Emission and Reflected Light Spectra of Super Earths with Flat Transmission Spectra.
+ApJ 815 (2), pp. 110.
+External Links: Document,
+1511.01492
+Cited by: §I.
+[42]
+L. D. Nielsen, D. Gandolfi, D. J. Armstrong, J. S. Jenkins, M. Fridlund, N. C. Santos, F. Dai, V. Adibekyan, R. Luque, J. H. Steffen, M. Esposito, F. Meru, S. Sabotta, E. Bolmont, D. Kossakowski, J. F. Otegi, F. Murgas, M. Stalport, F. Rodler, M. R. Díaz, N. T. Kurtovic, G. Ricker, R. Vanderspek, D. W. Latham, S. Seager, J. N. Winn, J. M. Jenkins, R. Allart, J. M. Almenara, D. Barrado, S. C. C. Barros, D. Bayliss, Z. M. Berdiñas, I. Boisse, F. Bouchy, P. Boyd, D. J. A. Brown, E. M. Bryant, C. Burke, W. D. Cochran, B. F. Cooke, O. D. S. Demangeon, R. F. Díaz, J. Dittman, C. Dorn, X. Dumusque, R. A. García, L. González-Cuesta, S. Grziwa, I. Georgieva, N. Guerrero, A. P. Hatzes, R. Helled, C. E. Henze, S. Hojjatpanah, J. Korth, K. W. F. Lam, J. Lillo-Box, T. A. Lopez, J. Livingston, S. Mathur, O. Mousis, N. Narita, H. P. Osborn, E. Palle, P. A. P. Rojas, C. M. Persson, S. N. Quinn, H. Rauer, S. Redfield, A. Santerne, L. A. dos Santos, J. V. Seidel, S. G. Sousa, E. B. Ting, M. Turbet, S. Udry, A. Vanderburg, V. Van Eylen, J. I. Vines, P. J. Wheatley, and P. A. Wilson (2020)
+Mass determinations of the three mini-Neptunes transiting TOI-125.
+MNRAS 492 (4), pp. 5399–5412.
+External Links: Document,
+2001.08834
+Cited by: Appendix A,
+Appendix A,
+§I,
+§II.3,
+§II.3,
+Table 1.
+[43]
+N. K. Nikolov, A. Kovacs, and C. Martlin (2022)
+TrExoLiSTS: Transiting Exoplanets List of Space Telescope Spectroscopy.
+Research Notes of the American Astronomical Society 6 (12), pp. 272.
+External Links: Document,
+2212.07966
+Cited by: Figure 6.
+[44]
+L. Nortmann, D. Cont, F. Lesjak, A. D. Rains, A. Lavail, L. Boldt-Christmas, E. Nagel, A. Reiners, N. Piskunov, F. Yan, and et al. (2026)
+Cloudy with a chance of metals: Indications of CO2 in the atmosphere of GJ 1214 b from high-resolution K-band spectroscopy.
+A&A 710, pp. A29.
+External Links: Document,
+2604.15292
+Cited by: §I.
+[45]
+J. Orell-Miquel, M. Lampón, M. López-Puertas, M. Mallorquín, F. Murgas, A. Peláez-Torres, E. Pallé, E. Esparza-Borges, J. Sanz-Forcada, H. M. Tabernero, L. Nortmann, E. Nagel, H. Parviainen, M. R. Zapatero Osorio, J. A. Caballero, S. Czesla, C. Cifuentes, G. Morello, A. Quirrenbach, P. J. Amado, A. Fernández-Martín, A. Fukui, Th. Henning, K. Kawauchi, J. P. de Leon, K. Molaverdikhani, D. Montes, N. Narita, A. Reiners, I. Ribas, A. Sánchez-López, A. Schweitzer, M. Stangret, and F. Yan (2023)
+Confirmation of an He I evaporating atmosphere around the 650-Myr-old sub-Neptune HD 235088 b (TOI-1430 b) with CARMENES.
+A&A 677, pp. A56.
+External Links: Document,
+2307.05191
+Cited by: §I.
+[46]
+L. T. Parker, J. M. Mendonça, H. Diamond-Lowe, J. L. Birkby, A. Meech, S. R. Vaughan, M. Brogi, C. Fisher, L. A. Buchhave, A. Bello-Arufe, L. Kreidberg, and J. Dittmann (2025)
+Limits on the atmospheric metallicity and aerosols of the sub-Neptune GJ 3090 b from high-resolution CRIRES+ spectroscopy.
+MNRAS 538 (4), pp. 3263–3283.
+External Links: Document,
+2503.16608
+Cited by: §I.
+[47]
+C. Piaulet-Ghorayeb, B. Benneke, M. Radica, E. Raul, L. Coulombe, E. Ahrer, D. Kubyshkina, W. S. Howard, J. Krissansen-Totton, R. J. MacDonald, P. Roy, A. Louca, D. Christie, M. Fournier-Tondreau, R. Allart, Y. Miguel, H. E. Schlichting, L. Welbanks, C. Cadieux, C. Dorn, T. M. Evans-Soma, J. J. Fortney, R. Pierrehumbert, D. Lafrenière, L. Acuña, T. Komacek, H. Innes, T. G. Beatty, R. Cloutier, R. Doyon, A. Gagnebin, C. Gapp, and H. A. Knutson (2024)
+JWST/NIRISS Reveals the Water-rich “Steam World” Atmosphere of GJ 9827 d.
+ApJ 974 (1), pp. L10.
+External Links: Document,
+2410.03527
+Cited by: §I,
+§I.
+[48]
+S. N. Quinn, J. C. Becker, J. E. Rodriguez, S. Hadden, C. X. Huang, T. D. Morton, F. C. Adams, D. Armstrong, J. D. Eastman, J. Horner, S. R. Kane, J. J. Lissauer, J. D. Twicken, A. Vanderburg, R. Wittenmyer, G. R. Ricker, R. K. Vanderspek, D. W. Latham, S. Seager, J. N. Winn, J. M. Jenkins, E. Agol, K. Barkaoui, C. A. Beichman, F. Bouchy, L. G. Bouma, A. Burdanov, J. Campbell, R. Carlino, S. M. Cartwright, D. Charbonneau, J. L. Christiansen, D. Ciardi, K. A. Collins, K. I. Collins, D. M. Conti, I. J. M. Crossfield, T. Daylan, J. Dittmann, J. Doty, D. Dragomir, E. Ducrot, M. Gillon, A. Glidden, R. F. Goeke, E. J. Gonzales, K. G. Hełminiak, E. P. Horch, S. B. Howell, E. Jehin, E. L. N. Jensen, J. F. Kielkopf, M. H. Kristiansen, N. Law, A. W. Mann, M. Marmier, R. A. Matson, E. Matthews, T. Mazeh, M. Mori, F. Murgas, C. Murray, N. Narita, L. D. Nielsen, G. Ottoni, E. Palle, R. Pawłaszek, F. Pepe, J. Pitogo de Leon, F. J. Pozuelos, H. M. Relles, J. E. Schlieder, D. Sebastian, D. Ségransan, A. Shporer, K. G. Stassun, M. Tamura, S. Udry, I. Waite, J. G. Winters, and C. Ziegler (2019)
+Near-resonance in a System of Sub-Neptunes from TESS.
+AJ 158 (5), pp. 177.
+External Links: Document,
+1901.09092
+Cited by: Appendix A,
+Appendix A,
+§V.
+[49]
+M. Radica, L. Welbanks, N. Espinoza, J. Taylor, L. Coulombe, A. D. Feinstein, J. Goyal, N. Scarsdale, L. Albert, P. Baghel, J. L. Bean, J. Blecic, D. Lafrenière, R. J. MacDonald, M. Zamyatina, R. Allart1, É. Artigau, N. E. Batalha, N. J. Cook, N. B. Cowan, L. Dang, R. Doyon, M. Fournier-Tondreau, D. Johnstone, M. R. Line, S. E. Moran, S. Mukherjee, S. Pelletier, P. Roy, G. J. Talens, J. Filippazzo, K. Pontoppidan, and K. Volk (2023)
+Awesome SOSS: transmission spectroscopy of WASP-96b with NIRISS/SOSS.
+MNRAS 524 (1), pp. 835–856.
+External Links: Document,
+2305.17001
+Cited by: §II.2.1.
+[50]
+P. Roy, B. Benneke, M. Fournier-Tondreau, L. Coulombe, C. Piaulet-Ghorayeb, D. Lafrenière, R. Allart, N. B. Cowan, L. Dang, D. Johnstone, A. B. Langeveld, S. Pelletier, M. Radica, J. Taylor, L. Albert, R. Doyon, L. Flagg, R. Jayawardhana, R. J. MacDonald, and J. D. Turner (2026)
+Diversity in the haziness and chemistry of temperate sub-Neptunes.
+Nature Astronomy 10, pp. 371–384.
+External Links: Document
+Cited by: §I.
+[51]
+E. Schlawin, K. Ohno, T. J. Bell, M. M. Murphy, L. Welbanks, T. G. Beatty, T. P. Greene, J. J. Fortney, V. Parmentier, I. R. Edelman, S. Gill, D. R. Anderson, P. J. Wheatley, G. W. Henry, N. Mehta, L. Kreidberg, and M. J. Rieke (2024)
+Possible Carbon Dioxide above the Thick Aerosols of GJ 1214 b.
+ApJ 974 (2), pp. L33.
+External Links: Document,
+2410.10183
+Cited by: §I,
+§IV.
+[52]
+J. S. Speagle (2020)
+DYNESTY: a dynamic nested sampling package for estimating Bayesian posteriors and evidences.
+MNRAS 493 (3), pp. 3132–3158.
+External Links: Document,
+1904.02180
+Cited by: JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System,
+§II.3,
+§II.4.
+[53]
+J. Teske, N. E. Batalha, N. L. Wallack, J. Kirk, N. F. Wogan, T. A. Gordon, M. K. Alam, A. Aguichine, A. Wolfgang, H. R. Wakeford, N. Scarsdale, J. Adams Redai, S. E. Moran, M. López-Morales, A. Meech, P. Gao, N. M. Batalha, L. Alderson, and A. Gagnebin (2025)
+JWST COMPASS: NIRSpec/G395H Transmission Observations of TOI-776 c, a 2 R⊕ M Dwarf Planet.
+AJ 169 (5), pp. 249.
+External Links: Document,
+2502.20501
+Cited by: §I,
+§IV.
+[54]
+S. Vissapragada, Z. Lin, A. Meech, C. Cherubim, L. A. Dos Santos, A. Householder, K. Kanumalla, M. Lopez-Morales, A. McWilliam, W. Misener, A. Morrissey, M. Saidel, J. J. Spake, J. Teske, and N. L. Wallack (2026)
+WINERED Detects a Strong Atmospheric Outflow on the Sub-Neptune GJ 3090b.
+arXiv e-prints, pp. arXiv:2609.14704.
+External Links: Document,
+2609.14704
+Cited by: §I.
+[55]
+H. R. Wakeford, D. K. Sing, T. Kataria, D. Deming, N. Nikolov, E. D. Lopez, P. Tremblin, D. S. Amundsen, N. K. Lewis, A. M. Mandell, J. J. Fortney, H. Knutson, B. Benneke, and T. M. Evans (2017)
+HAT-P-26b: A Neptune-mass exoplanet with a well-constrained heavy element abundance.
+Science 356 (6338), pp. 628–631.
+External Links: Document,
+1705.04354
+Cited by: §I.
+[56]
+N. L. Wallack, N. E. Batalha, L. Alderson, N. Scarsdale, J. I. Adams Redai, A. Aguichine, M. K. Alam, P. Gao, A. Wolfgang, N. M. Batalha, J. Kirk, M. López-Morales, S. E. Moran, J. Teske, H. R. Wakeford, and N. F. Wogan (2024)
+JWST COMPASS: A NIRSpec/G395H Transmission Spectrum of the Sub-Neptune TOI-836c.
+AJ 168 (2), pp. 77.
+External Links: Document,
+2404.01264
+Cited by: §I,
+§IV.
+[57]
+N. L. Wallack, P. Gao, M. Greklek-McKeon, A. Meech, A. Aguichine, M. K. Alam, L. Alderson, N. E. Batalha, N. M. Batalha, A. Gagnebin, T. A. Gordon, J. Kirk, M. López-Morales, S. E. Moran, J. I. Redai, N. Scarsdale, J. Teske, H. R. Wakeford, N. F. Wogan, and A. Wolfgang (2026)
+JWST COMPASS: NIRSpec/G395H Transmission Observations of the Sub-Neptune HD 15337 c.
+AJ 171 (3), pp. 180.
+External Links: Document,
+2602.22327
+Cited by: §I.
+[58]
+N. L. Wallack, P. Gao, M. Greklek-McKeon, A. Meech, A. Aguichine, M. K. Alam, L. Alderson, N. E. Batalha, N. M. Batalha, A. Gagnebin, T. A. Gordon, J. Kirk, M. López-Morales, S. E. Moran, J. I. Redai, N. Scarsdale, J. Teske, H. R. Wakeford, N. F. Wogan, and A. Wolfgang (2026)
+JWST COMPASS: NIRSpec/G395H Transmission Observations of the Sub-Neptune HD 15337 c.
+AJ 171 (3), pp. 180.
+External Links: Document,
+2602.22327
+Cited by: §IV.
+[59]
+M. Zhang, J. L. Bean, D. Wilson, G. Duvvuri, C. Schneider, H. A. Knutson, F. Dai, K. A. Collins, C. N. Watkins, R. P. Schwarz, and et al. (2025)
+Constraining Atmospheric Composition from the Outflow: Helium Observations Reveal the Fundamental Properties of Two Planets Straddling the Radius Gap.
+AJ 169 (4), pp. 204.
+External Links: Document,
+2409.08318
+Cited by: §I.
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+        L
+        A
+        T
+        E
+      xml
+    .
+    Instructions for reporting errors
+    We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+      Click the "Report Issue" (
+          ) button, located in the page header.
+    Tip: You can select the relevant text first, to include it in your report.
+    Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+    Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)

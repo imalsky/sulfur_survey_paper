@@ -113,6 +113,8 @@ be added later:
 
 - Each detector and each visit is fitted alone, as BOWIE-ALIGN does. Its white-light fit gives the mid-transit
   time, a/R* and inclination, which are fixed in its spectral fits.
+- A visit without a complete transit is kept, with its orbit fixed from outside the visit and not fitted, as
+  every published case does (HD 209458b MIRI: Chubb et al. 2026). It is stated as a limitation.
 - All orbits are circular.
 - The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.

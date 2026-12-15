@@ -1,0 +1,3867 @@
+MNRAS 000, 1–21 (2021)
+
+Preprint 7 March 2022
+
+Compiled using MNRAS LATEX style file v3.0
+
+A Comprehensive Analysis of WASP-17b’s Transmission Spectrum
+from Space-Based Observations
+L. Alderson1★ , H. R. Wakeford1 , R. J. MacDonald2 , N. K. Lewis2 , E. M. May3 ,
+D. Grant1 , D. K. Sing4,5 , K. B. Stevenson3 , J. Fowler6 , J. Goyal7 , N. E. Batalha8 ,
+T.
+Kataria9
+1
+
+arXiv:2203.02434v1 [astro-ph.EP] 4 Mar 2022
+
+School of Physics, University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol BS8 1TL, UK
+
+2 Department of Astronomy and Carl Sagan Institute, Cornell University 122 Sciences Drive, Ithaca, NY, 14853, USA
+3 Johns Hopkins APL, 11100 Johns Hopkins Rd, Laurel, MD 20723, USA
+4 Department of Earth & Planetary Sciences, Johns Hopkins University, Baltimore, MD, USA
+5 Department of Physics & Astronomy, Johns Hopkins University, Baltimore, MD, USA
+6 Department of Astronomy and Astrophysics, University of California, Santa Cruz, CA 95064, USA
+7 School of Earth & Planetary Sciences (SEPS), National Institute of Science Education & Research (NISER), Bhubaneshwar - Odisha 752050, India
+8 NASA Ames Research Center, MS 245-3, Mountain View, CA 94035, USA
+9 NASA Jet Propulsion Laboratory, 4800 Oak Grove Dr, Pasadena, CA 91109, USA
+
+Accepted 2022 March 3. Received 2022 March 3; in original form 2021 December 24
+
+ABSTRACT
+
+Due to its 1770 𝐾 equilibrium temperature, WASP-17b, a 1.99 𝑅Jup , 0.486 𝑀Jup exoplanet,
+sits at the critical juncture between hot and ultra-hot Jupiters. We present its 0.3–5 𝜇m transmission spectrum, with newly obtained with Hubble Space Telescope (HST) Wide Field Camera
+3 (WFC3) measurements, and, taking advantage of improved analysis techniques, reanalysed
+HST Space Telescope Imaging Spectrograph (STIS) and Spitzer Space Telescope Infrared
+Array Camera (IRAC) observations. We achieve a median precision of 132 ppm with a mean
+of 272 ppm across the whole spectrum. We additionally make use of Transiting Exoplanet
+Survey Satellite (TESS) and ground-based transit observations to refine the orbital period
+of WASP-17b. To interpret the observed atmosphere, we make use of free and equilibrium
+chemistry retrievals using the POSEIDON and ATMO retrieval codes respectively. We detect
+absorption due to H2 O at > 7𝜎, and find evidence of absorption due to CO2 at > 3𝜎. We
+see no evidence of previously detected Na i and K i absorption. Across an extensive suite of
+retrieval configurations, we find the data favours a bimodal solution with high or low metallicity modes, as a result of poor constraints in the optical and demonstrate the importance
+of using multiple statistics for model selection. Future James Webb Space Telescope (JWST)
+GTO observations, combined with the presented transmission spectrum, will enable precise
+constraints on WASP-17b’s atmosphere.
+Key words: techniques:spectroscopic – planets and satellites: gaseous planets – planets and
+satellites: atmospheres – planets and satellites: individual: WASP-17b
+
+1
+
+INTRODUCTION
+
+The atmospheres of giant exoplanets encode key information about
+the formation and evolution of these worlds beyond the solar system (e.g., Öberg et al. 2011; Madhusudhan et al. 2014; Mordasini
+et al. 2016; Espinoza et al. 2017; Eistrup et al. 2018). In the past
+decade, the study of atmospheres of close-in gas giant exoplanets in
+transmission has been dominated by observations performed by the
+Hubble Space Telescope (HST, e.g., Charbonneau et al. 2002; Gib-
+
+★ E-mail: lili.alderson@bristol.ac.uk (LA)
+
+© 2021 The Authors
+
+son et al. 2012; Huitson et al. 2012; Mandell et al. 2013; Nikolov
+et al. 2014; Kreidberg 2015; Sing et al. 2015; Sing et al. 2016;
+Evans et al. 2016; Wakeford et al. 2017; Spake et al. 2018; Wakeford et al. 2018; Alam et al. 2020; Lewis et al. 2020; Sheppard et al.
+2021), characterising absorption by chemical species and scattering
+by aerosols. Many of these studies include observations with HST’s
+Wide Field Camera 3 (WFC3), in particular making use of the instrument’s near infra-red (NIR) capabilities via the G141 grism to
+measure prominent H2 O absorption features (e.g., Deming et al.
+2013; Fraine et al. 2014; Kreidberg et al. 2014; Evans et al. 2016;
+Colón et al. 2020). As a result, the 1.4 𝜇m H2 O absorption feature
+
+2
+
+L. Alderson et al.
+
+has formed the backbone of many exoplanet comparative studies
+(e.g., Iyer et al. 2016; Sing et al. 2016; Stevenson 2016; Fu et al.
+2017; Fisher & Heng 2018; Tsiaras et al. 2018; Pinhas et al. 2019;
+Welbanks et al. 2019; Gao et al. 2020; Yu et al. 2021; Dymont et al.
+2021). However, NIR observations cannot alone precisely characterise the atmosphere of exoplanets, as the amplitudes and shapes
+of chemical absorption features are degenerate with the impacts of
+aerosol scattering and absorption towards the optical (e.g., Fisher
+& Heng 2018).
+Accurately measuring the shape of the transmission spectrum
+into the optical towards ultra-violet (UV) wavelengths is therefore a
+vital part of understanding the nature of a planet’s atmosphere (e.g.,
+Sing et al. 2011; McCullough et al. 2014; Pinhas et al. 2019; Bruno
+et al. 2020; Wakeford et al. 2020; Lewis et al. 2020). Such observations, which capture information about absorption from dominant
+optical sources such as Na i, K i, TiO and VO, as well as wavelength dependent scattering towards the blue, can be performed
+by the Space Telescope Imaging Spectrograph (STIS) aboard HST
+(e.g., Nikolov et al. 2015; Alam et al. 2021), although they are also
+frequently made with ground-based telescopes, which provide the
+opportunity for continuous observations not afforded by HST (e.g.,
+Nikolov et al. 2016; Chen et al. 2018; Kirk et al. 2018; May et al.
+2018; Alderson et al. 2020; Sotzen et al. 2020; Wilson et al. 2020;
+Weaver et al. 2021).
+It is only with this combination of both optical and infrared (IR) data that the complexities hidden within exoplanetary atmospheres can begin to be explored, as multiwavelength observations allow for multiple pressure depths and opacity sources to be
+probed. Such panchromatic studies, often complimented by photometry performed by the Spitzer Space Telescope Infrared Array
+Camera (IRAC) at 3.6 and 4.5 𝜇m (e.g., Sing et al. 2013; Wakeford et al. 2018; Alam et al. 2020; Carter et al. 2020; Spake et al.
+2021), have placed constraints on the abundances of key spectroscopically active species such as H2 O, Na and K (Spake et al. 2021),
+determined the role of uniform clouds and wavelength dependent
+scattering (Sing et al. 2013; Alam et al. 2020), and obtained the
+metallicities of atmospheres relative to solar values (Wakeford et al.
+2018; Carter et al. 2020). The future of comprehensive space-based
+exoplanet atmosphere interpretation lies with the James Webb Space
+Telescope (JWST), GTO observations of which seek to obtain the
+0.6–14𝜇m spectrum of WASP-17b (Anderson et al. 2010).
+WASP-17b is a 1.991 𝑅Jup , 0.486 𝑀Jup , hot Jupiter, with a
+density of just 0.08 𝜌Jup (Anderson et al. 2011), orbiting an 11.59
+M𝑉 , F6 type star in retrograde. With a period of 3.735 d (Triaud
+et al. 2010) and a 4.4-hour transit duration, WASP-17b is excellent
+target for transmission spectroscopy, aided by its large 1609 km scale
+height (assuming a mean molecular weight for a H/He dominated
+atmosphere of 2.3). With an equilibrium temperature of 1770 𝐾
+(Anderson et al. 2011), and a day- to night-side temperature range
+spanning 1000-2500 𝐾 (Kataria et al. 2016), WASP-17b is likely
+to play host to a broad range of spectroscopically active chemical
+species such as H2 O, CO2 and CO from the optical to the near-IR
+(e.g., Madhusudhan et al. 2016). At these temperatures, magnesium
+silicates are expected to be the dominant cloud species by both mass
+and opacity (e.g., Visscher et al. 2010; Gao et al. 2020). WASP-17b
+is an excellent probe of the parameter space between hot and ultrahot Jupiters, such that the atmosphere of WASP-17b may be warm
+enough for TiO and VO to have a significant opacities (Fortney et al.
+2008).
+As a result of the range of factors that make WASP-17b an
+excellent target, it was among the early vanguard of exoplanets to be
+probed via spectroscopic transmission observations. Ground-based
+
+high resolution atmospheric studies have found evidence of excess
+absorption caused by Na i (Wood et al. 2011; Zhou & Bayliss 2012;
+Khalafinejad et al. 2018), with transmission photometry detecting
+wavelength dependencies in 𝑅 𝑝 (planetary radius) consistent with
+the potential presence of Na i absorption (Bento et al. 2014). Using
+the FORS2 instrument at the VLT, Sedaghati et al. (2016) were
+unable to confirm the presence of Na i, however, detected the wings
+of the K i absorption feature (but not the line core, see Section 5.2),
+and ruled out a flat “cloudy" spectrum. Analysis of WFC3/G141
+observations by Mandell et al. (2013) detected strong H2 O absorption at 1.4 𝜇m, and found that atmospheric models including a
+haze prescription produced a better fit to the spectrum than those
+without. However, it is important to note that the G141 data did
+not contain post transit information, and were conducted in stare
+mode as opposed to scan mode (see Sections 2.1 and 5.2 for further
+discussion).
+WASP-17b was also analysed as part of the large comparative
+study by Sing et al. (2016) with new HST STIS measurements
+(GO-12473, PI Sing), Spitzer IRAC data (90092, PI Désert), and
+a re-analysis of the WFC3/G141 measurements first analysed by
+Mandell et al. (2013) (GO-12181, PI Deming). Sing et al. (2016)
+concluded that of the 10 planets included in their study, WASP17b had the clearest atmosphere, with prominent H2 O and Na i
+absorption features (although no evidence of K i), and IR transit
+depths higher than that of the optical, indicative of a lack of a strong
+optical slope. Through the strength of the Ca ii H&K emission lines
+as measured by Keck/HIRES, Sing et al. (2016) also found that the
+0
+host star WASP-17 has a log𝑅HK
+value of -5.531, indicative of a
+quiet star, a conclusion also found by Khalafinejad et al. (2018).
+WASP-17b has also been analysed extensively through theoretical and retrieval studies (Barstow et al. 2017; Pinhas et al. 2019;
+Welbanks et al. 2019 using the transmission spectrum of Sing et al.
+2016, and Fisher & Heng 2018 using the transmission spectrum of
+Mandell et al. 2013), with mixed evidence as to whether its transmission spectrum is best fit by cloudy or cloud-free models. Barstow
+et al. (2017) found that the atmosphere is best fit by a Rayleigh scattering aerosol, while Fisher & Heng (2018) and Pinhas et al. (2019)
+found that both cloudy and cloud-free models are statistically comparable in fit. Reported H2 O abundances for WASP-17b have also
+spanned a wide range, with studies reporting sub-solar, solar and
+super-solar values (Barstow et al. 2017; Fisher & Heng 2018; Pinhas
+et al. 2019; Welbanks et al. 2019).
+However, the WFC3/G141 observations on which many of
+these studies critically relied upon were undertaken before the spatial scanning technique became an available mode on HST. Performed in stare mode, the WFC3/G141 measurements, like all stare
+mode observations, were less efficient, more susceptible to systematics and achieved lower photometric precisions than can now be obtained with spatial scan observations. Furthermore, the WFC3/G141
+observations additionally suffered due to a lack of complete transit
+coverage, failing to capture any egress or post-transit information.
+These measurements therefore do not provide as robust of constraints on the planet’s spectrum as could be achieved with new
+observations. To that end, we present analysis of newly obtained
+WFC3/G102 and G141 data of WASP-17b taken in spatial scanning
+mode (GO-14918, PI Wakeford). We also present a comprehensive
+and consistent reanalysis of the STIS and Spitzer observations, taking advantage of the many advances in analysis techniques which
+have occurred since the observations were featured in Sing et al.
+(2016). These analyses allow us to present an extensive retrieval
+analysis of the panchromatic transmission spectrum of WASP-17b
+from 0.3–5 𝜇m.
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+This paper is organised as follows. In Section 2, we present
+our observations and our data reduction process. In Section 3, we
+analyse TESS data and prior orbital ephemerides of WASP-17b,
+and present a new, refined orbital period. Section 4 details the light
+curve fitting for each dataset. In Section 5, we present the results
+of the fitting, and our combined transmission spectrum is compared to previous works. In Section 6, we interpret the atmosphere
+of WASP-17b using results from both free and equilibrium chemistry atmospheric retrievals. Finally we present our conclusions in
+Section 7.
+
+stellar spectra across the full spectrum, as shown in Figure 2. Spectroscopic light curves are produced by dividing the stellar spectra
+into wavelength bins with a minimum width of four pixels, equal to
+two resolution elements, and summing the fluxes of each bin. This
+reduces the effect of correlated noise between wavelength bins2 .
+In total, 15 and 25 spectroscopic light curves were produced for
+the G102 and G141 observations respectively, resulting in spectral
+resolutions of 𝑅 ∼ 90 and 𝑅 ∼ 140 (see Figures A2 & A3).
+
+2.2
+2
+
+OBSERVATIONS & DATA REDUCTION
+
+2.1
+
+HST/WFC3
+
+We observed two transits of WASP-17b with HST WFC3/IR as part
+of GO-14918 (PI Wakeford). HST observed one transit with the
+G102 grating (0.8 – 1.1 𝜇m) on UT 2017 June 16 (program visit
+2), however as this visit suffered from guide star failure which rendered the data unusable, this observation was repeated on UT 2017
+September 25 (program visit 32). A second transit was observed
+with the G141 grating (1.1 – 1.6 𝜇m) on UT 2017 July 23 (program
+visit 1). Both successful visits were conducted in forward spatial
+scan mode, with exposure times of 134.35 s over five HST orbits,
+for a total of 70 exposures. Visits 1 and 32 achieved maximum pixel
+counts of ∼ 39, 000 and ∼ 32, 000 respectively. Both visits were
+read out using the SPARS25 sampling sequence with NSAMP=8.
+To reduce our WFC3/IR observations, we used a custom
+pipeline built for this analysis, designed to work with the Exoplanet
+Timeseries Characterisation - Instrument Systematics Marginalisation light curve fitting package (ExoTiC-ISM, Laginja & Wakeford
+2020). Our pipeline takes the dark and flat-field corrected ima FITS
+products of the CALWF3 pipeline1 for each transit and performs cosmic ray removal, aperture selection, background removal and stellar
+spectra extraction.
+We begin by flagging and removing any cosmic rays incident
+on the detector in the 2D images, replacing > 5𝜎 outliers with the
+median value of that pixel across the time axis of the observations.
+This step is repeated iteratively a total of four times to ensure all
+cosmic rays are found and removed. We then extract the stellar
+spectra by summing the flux in each scan within an optimised aperture, found by minimising the standard deviations of post-transit
+white light curve data measured from a variety of aperture widths
+(see Wakeford et al. 2016). The determined aperture widths were 37
+pixels wide for visit 1, and 30 pixels wide for visit 32. A background
+region is then selected with the same spatial width as the aperture,
+spanning the full image width in the dispersion direction, and the
+median count in this region is calculated and subtracted from each
+pixel. After extracting the spectra (shown in Figure 1), we calibrate
+them in wavelength using target positioning offsets and detector calibration profiles (Kuntschner et al. 2009a,b), before calculating the
+𝑥 sub-pixel shifts of the spectra over time by cross-correlation, for
+use in instrument systematic detrending (e.g., Deming et al. 2013;
+Fraine et al. 2014; Sing et al. 2015).
+We produce white light and spectroscopic light curves for each
+visit, discarding the zeroth orbit and first exposure in each orbit due
+to their significantly different systematics (e.g., Deming et al. 2013;
+Wakeford et al. 2016; Zhou et al. 2017). A band-integrated white
+light curve for each visit is produced by summing the flux of the
+1
+
+http://www.stsci.edu/hst/wfc3/pipeline/
+
+MNRAS 000, 1–21 (2021)
+
+3
+
+HST/STIS
+
+To present a consistent transmission spectrum with wide wavelength
+coverage, and to take advantage of advances in transit light curve
+analysis, we re-reduced and analysed three archival transit observations of WASP-17b from HST STIS as part of GO-12473 (PI D.K.
+Sing). Two transits were observed with the G430L grating (2892
+– 5700 Å) on UT 2012 June 08 (program visit 6) and 2013 March
+18 (program visit 5), each with exposure times of 279 s over five
+HST orbits and a total of 48 exposures and a maximum pixel count
+of ∼24,000. A single transit was observed with the G750L grating
+(5240 – 10270 Å) on UT 2013 March 19 (program visit 19) with
+an exposure time of 259 s over five HST orbits for a total of 48
+exposures, with a maximum pixel count of ∼27,000. To minimise
+slit losses the 52×2” slit was used for both gratings.
+We reduced the STIS observations following the procedures
+outlined in Alam et al. (2018). The raw 2D images for all STIS observations are corrected using the CALSTIS3 pipeline and relevant
+calibration files to account for bias, dark, and flat field corrections.
+We used a custom routine modelled on IRAF’s APALL to extract
+the stellar spectrum from each exposure using the flt science files.
+The G750L dataset was defringed using contemporaneous fringe
+flats (see Nikolov et al. 2014, for details). To identify and remove
+cosmic rays we followed the procedure outlined Section 2.1 with an
+additional spatial search in each frame. Due to the long exposure
+times and short wavelengths of the STIS observations, a large number of cosmic ray hits are expected to be measured. To determine
+the location of these, we took difference images for each frame,
+comparing these to the surrounding frames in time (Nikolov et al.
+2014). We then took a median image of five frames and identified
+cosmic rays using a window of 20 pixels centred on each pixel,
+comparing the value of the central pixel to the median of all pixels
+in the window. Where the pixel value was > 5𝜎 above the median
+level we flagged this as a cosmic ray and replaced the pixel value
+with a median of the column using the adjacent ± 3 pixels.
+We tested a range of extraction aperture widths for each observation and found the lowest scatter with an aperture width of ± 6.5
+pixels around the central trace on all three STIS observations. We
+defined the best aperture by minimising the standard deviation of
+the measured flux in orbit one of each observation. The wavelength
+solutions were computed by using the x1d files from CALSTIS to
+resample all of the extracted spectra (shown in Figure 3) and cross
+correlate them to the common rest frame, taken as the final spectrum. From this we also obtain information on sub-pixel shifts in
+the dispersion direction due to the pointing motion of the telescope
+during the full transit observation. We use the measured shifts in
+
+2
+
+https://hst-docs.stsci.edu/wfc3ihb/chapter-7-ir-imaging-with-wfc3/7-6ir-optical-performance
+3 http://www.stsci.edu/hst/stis/software/analyzing/calibration/pipe_soft_
+hist/intro.html
+
+4
+
+L. Alderson et al.
+1.2
+
+600000
+
+1.0
+
+Total Counts
+
+400000
+200000
+
+0.6
+0.4
+0.2
+
+0
+0
+
+0.0
+0
+
+40
+
+0.98
+
+1000
+
+20
+
+0
+
+40
+
+Residuals (ppm)
+
+0
+
+9000
+
+9500
+
+10000
+
+Wavelength (Å)
+
+10500
+
+0
+
+0.0
+1.02
+
+20
+
+1.00
+
+40
+
+0.98
+
+0
+
+1000
+20
+
+0
+
+40
+
+1000
+8500
+
+0.5
+
+40
+
+Exposure Number
+
+1.00
+
+Flux
+
+Flux
+
+20
+
+Normalised Flux
+
+0
+
+0
+1.02
+
+1.0
+
+20
+
+500000
+
+40
+
+1e6
+
+Normalised Flux
+
+20
+
+Exposure Number
+
+0.8
+
+11000
+
+Residuals (ppm)
+
+Total Counts
+
+1e6
+
+800000
+
+1000
+12000
+
+13000
+
+14000
+
+Wavelength (Å)
+
+15000
+
+16000
+
+Figure 1. 1D stellar spectrum and pixel maps for observations of WASP-17b from WFC3/G102 visit 32 (left, orange) and WFC3/G141 visit 1 (right, red).
+Top: Example stellar spectrum of WASP-17. Vertical bands show the wavelength bins corresponding to each spectroscopic light curve. Upper Middle: Stellar
+spectra from each visit following cosmic ray removal and extraction, but before systematic corrections, with units of total number of photons collected. Lower
+Middle: Same as above, but with stellar spectra normalised by the final spectrum to enhance the contrast of the transit. Bottom: Residuals of each spectroscopic
+light curve after systematic correction.
+
+this cross correlation in our systematic model to account for changes
+induced in the spectra over time.
+Band-integrated white light curves were produced for each
+visit by summing the flux over the whole wavelength range of the
+gratings, as shown in Figure 4 (2892 – 5700 Å for G430L grating,
+5240 – 10270 Å for the G750L grating). Due to previously poor
+constraints on the planet’s period and transit times, each of the STIS
+observations did not capture any post transit egress information on
+the stellar baseline (see Figure 4 and Section 3 for details on the
+orbital period).
+As with the WFC3 observations, the first exposure in each
+orbit is discarded, as they are subject to different systematic effects
+to the subsequent exposures in that orbit. We choose to not discard
+the zeroth orbit of the two G430L observations as they do not
+display significant differences in their systematics to subsequent
+orbits. The inclusion of the zeroth orbits were found to improve
+the transit model fit to the data, likely due to the increases in the
+pre-transit baselines, as the observations are lacking in post-egress
+data. However, the zeroth orbit of the G750L observation did show
+significant differences in the flux compared to subsequent orbits and
+was therefore discarded for this analysis (see Figure 4).
+We create spectroscopic light curves using the wavelength bins
+published by Sing et al. (2016) (see Figures A4 & A5). These bins
+are chosen as they sample the Na i and K i lines covered by the
+G750L grating, while avoiding strong stellar lines and ensuring that
+the flux of the star is evenly sampled.
+
+2.3 Spitzer/IRAC
+Continuing in our updated analysis, we re-reduced two archival
+transits of WASP-17b obtained by Spitzer’s Infrared Array Camera
+(IRAC, Fazio et al. 2004) as a part of Program 90092 (PI: Désert),
+incorporating recent advances in exoplanet data reduction and light
+curve fitting techniques for Spitzer observations. One transit was
+observed with the 3.6 𝜇m channel on UT 2013 May 10, and one
+transit was observed with the 4.5 𝜇m channel on UT 2013 May 14.
+Both observations had a frame time of 2 seconds, for a total of
+14,720 frames in both channels.
+We used the Photometry for Orbits, Eclipses, and Transits
+(POET, Campo et al. 2011; Stevenson et al. 2012; Cubillos et al.
+2013) pipeline, including updates from May & Stevenson (2020)
+which apply a fixed sensitivity map in order to remove the intrapixel
+sensitivity variations at 4.5 𝜇m. The data is extracted using 2D
+Gaussian centroiding, with a fixed aperture size of 2.25 pixels for
+both transits. This aperture was determined by varying the aperture
+in 0.25 pixel increments between 2.00 and 4.00 pixels and selecting
+the size which results in the best signal difference to noise ratio
+(SDNR). We further use a fixed annulus between 7 and 15 pixels
+for background subtraction.
+
+3
+
+UPDATED ORBITAL PERIOD
+
+In preparation for light curve fitting, here we revisit and update
+WASP-17b’s orbital period. After assessing the existing literature
+values for the system parameters, we found that there is a discrepMNRAS 000, 1–21 (2021)
+
+Residuals (ppm) Normalised Flux Normalised Flux
+
+Atmospheric Transmission Spectrum of WASP-17b
+
+G102 Visit 32
+
+1.000
+
+0.995
+
+0.990
+
+0.990
+
+0.985
+Raw Flux
+
+0.980
+
+0.985
+1.000
+
+0.995
+
+0.995
+
+0.985
+
+0.990
+
+Model
+Corrected
+
+Raw Flux
+
+0.980
+
+1.000
+
+0.990
+
+G141 Visit 1
+
+1.000
+
+0.995
+
+0.985
+
+5
+
+Model
+Corrected
+
+500
+
+500
+
+250
+
+0
+
+0
+
+500
+
+250
+500
+0.05 0.04 0.03 0.02 0.01 0.00 0.01 0.02 0.03
+
+Phase
+
+0.05 0.04 0.03 0.02 0.01 0.00 0.01 0.02 0.03
+
+Phase
+
+Figure 2. Transit white light curves of WASP-17b for the two HST WFC3 visits, G102 visit 32 (left) and G141 visit 1 (right). Top: The raw light curves. Data
+points from the zeroth orbit and first exposure in each orbit are plotted to demonstrate their differing systematic properties. Data points joined by lines are
+included in the light curve fitting. Middle: Corrected light curves and best fit model obtained with ExoTiC-ISM. Bottom: Corrected light curve residuals. The
+dashed lines indicate one and three times the standard deviation.
+
+Figure 3. 1D stellar spectrum and pixel maps for observations of WASP-17b from STIS/G430L visit 5 (left, purple) visit 6 (centre, pink) and STIS/G750L
+visit 19 (right, green). For details see Figure 1.
+
+MNRAS 000, 1–21 (2021)
+
+6
+
+L. Alderson et al.
+
+Figure 4. Transit white light curves of WASP-17b for the three HST STIS visits, G430L visit 5 (left), G430L visit 6 (middle) and G750L visit 19 (right). Top:
+The raw light curves. Data points corresponding to the first exposures in each orbit for all three visits, and from the zeroth orbit for G750L, are plotted to
+demonstrate their differing systematic properties. Data points joined by lines are included in the light curve fitting. Middle: Corrected light curves and best fit
+model obtained with a custom ExoTiC-ISM IDL routine. Bottom: Corrected light curve residuals. The dashed lines indicate one and three times the standard
+deviation.
+
+ancy in published periods of WASP-17b, with reported periods
+separated into two distinct groups ∼4 s different from one another.
+As illustrated in Figure 5, several studies report periods within 1𝜎
+of 3.735435 d (e.g., Anderson et al. 2010, 2011; Sedaghati et al.
+2016), while other studies (e.g., Southworth 2012) and initial fitting
+of the HST data obtain periods ∼4 s longer, within 1𝜎 of 3.735485 d.
+While this difference is only 0.001% of the period of WASP-17b,
+accurate transit timings are a key element in observation planning
+and light curve fitting, particularly in the case of HST where there
+are significant gaps in observations during single transit events. Poor
+constraints on a planet’s period and transit timings can lead to observations which miss pre- or post-transit information (e.g., impacting
+the STIS observations as outlined in Section 2.2), an effect which
+will continue to worsen if the orbital ephemerides are not updated.
+
+3.1
+
+TESS
+
+To obtain a longer temporal baseline for our refinement of the orbital
+period of WASP-17b, we made use of transits observed by the
+Transiting Exoplanet Survey Satellite (TESS Ricker et al. 2014).
+During its primary mission, TESS observed 5 transits of
+WASP-17b (TIC 66818296) in sector 12, with a further 7 transits
+observed during the extended mission in sector 38. The 12 total transits observed by TESS substantially increase the baseline available
+
+for transit timing measurements (see Section 3.2). We downloaded
+the WASP-17b data from the MAST data archive4 using the python
+package lightkurve (Lightkurve Collaboration et al. 2018), before stitching the two sectors together, normalising the light curve by
+its median value, and selecting the PDCSAP flux (Smith et al. 2012)
+as the starting point of our analysis. All the data has a cadence of 2
+minutes, and we convert the times from BJTD (Barycentric TESS
+Julian Date) to BJDTDB .
+We initially fit the entire light curve to generate a period estimate, found to be 3.73548578 d, before fixing this value and individually fitting 1-day windows of data centred on each transit,
+with the aim of measuring the mid-transit times. For all of our
+TESS lightcurve fits, we use the python package batman (Kreidberg
+2015) to model the transits, and the fast 1D Gaussian Process (GP)
+code, celerite (Foreman-Mackey et al. 2017; Foreman-Mackey
+2018), to model any systematics. In the transit model, we allow the
+mid-transit time (𝑇0 ), ratio of the planet to stellar radii (𝑅 𝑝 /𝑅𝑠 ),
+ratio of the semi-major axis to stellar radius (𝑎/𝑅𝑠 ), and inclination
+(𝑖) to vary, and set the eccentricity to zero (Southworth 2012). We
+employ a four-parameter non-linear limb-darkening law, with the
+coefficients fixed to values computed using the Exoplanet Characterisation Toolkit (ExoCTK, Bourque et al. 2021). For the systemat-
+
+4
+
+https://archive.stsci.edu/
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+
+7
+
+Table 1. Mid-transit times used in Figure 5 to calculate the period of WASP17b. All times have been converted to BJDTDB .
+
+Triaud+ 2010
+Anderson+ 2011
+Southworth+ 2012
+
+Prior Work + Spitzer & HST
+TESS Only
+Prior Work + Spitzer & HST
++ TESS
+
+17.5
+
+Probability Density
+
+17.5
+15.0 15.0
+12.5 12.5
+10.0
+10.0 7.5
+7.5 5.0
+2.5
+5.0
+0.0
+5.4
+2.5
+
+5.6
+
+5.8
+
+1
+
+2
+
+6.0
+
+6.2
+
+6.4
+
++3.2274e5
+
+0.0
+0
+
+3
+
+Period (s)
+
+4
+
+5
+
+6
+
+Epoch (BJDTDB ) (Days)
+
+Anderson et al. (2010)
+Anderson et al. (2011)
+Southworth (2012)
+Sedaghati et al. (2016)
+Spitzer IRAC Ch1
+Spitzer IRAC Ch2
+HST WFC3 G102 Visit 32
+HST WFC3 G141 Visit 1
+HST STIS G430L Visit 5
+HST STIS G430L Visit 6
+HST STIS G750L Visit 19
+TESS Sector 12 Transit 1
+TESS Sector 12 Transit 2
+TESS Sector 12 Transit 3
+TESS Sector 12 Transit 4
+TESS Sector 12 Transit 5
+TESS Sector 38 Transit 1
+TESS Sector 38 Transit 2
+TESS Sector 38 Transit 3
+TESS Sector 38 Transit 4
+TESS Sector 38 Transit 5
+TESS Sector 38 Transit 6
+TESS Sector 38 Transit 7
+
+2454559.18175 ± 0.000694
+2454577.85879 ± 0.000694
+2454592.802271 ± 0.000694
+2457192.698749 ± 0.000694
+2456423.18973 ± 0.00023
+2456426.9246 ± 0.0003
+2457921.11772783 ± 0.000775
+2457958.473652 ± 0.000775
+2456367.15615529 ± 0.001615
+2456086.99426107 ± 0.001615
+2456370.8921914 ± 0.001499
+2458630.86200815 ± 0.000575
+2458634.59639647 ± 0.000596
+2458638.33169591 ± 0.000569
+2458645.80353243 ± 0.000597
+2458649.53850306 ± 0.000596
+2459336.86789830 ± 0.000514
+2459340.60377057 ± 0.000530
+2459344.33875063 ± 0.000571
+2459348.07425237 ± 0.000592
+2459351.81013867 ± 0.000548
+2459355.54543725 ± 0.000561
+2459359.28138246 ± 0.000563
+
+Fitted Period (Days):
+
+3.73548546 ± 0.00000027
+
+ics model, we use an approximate Matern-3/2 kernel, parameterised
+by a length scale and an amplitude, both of which are marginalised
+over during the fitting. We include one additional free parameter, a
+constant variance term, which is added to the diagonal of the covariance matrix to account for underestimated uncertainties, however
+we find this parameter is constrained to negligible values. Further
+tests were performed to assess the sensitivity of the results to the
+transit model parameterisation, the size of the data window around
+each transit, testing 1 and 2 day windows, and GP kernel type,
+testing a stochastically driven, damped, harmonic oscillator kernel.
+We also test various limb-darkening laws, with both fixed and free
+parameters. In all these tests we find the results are insensitive to
+these choices.
+The fitting is performed using the affine-invariant Markov
+Chain Monte Carlo (MCMC) algorithm, emcee (Foreman-Mackey
+et al. 2013). The resulting mid-transit times from all 12 TESS transits are shown in Table 1, where the uncertainties are the 68%
+credible intervals of the period posterior distributions. These midtransit times are later used to refine the orbital period of WASP-17b,
+as described in Section 3.2. The final fit to all the TESS data using
+our updated orbital period is shown in Figure A1.
+
++3.2274e5
+3.2
+
+Figure 5. Top: Observed transit timings against calculated transit number,
+fitted with a linear relation. Middle: The residuals of this fit, giving the O-C
+diagram for previous mid-transit timings of WASP-17b. For details of the
+observations included, see Table 1. Bottom: Distributions of the periods of
+Triaud et al. (2010), Anderson et al. (2011) and Southworth (2012), along
+with the periods obtained when fitting different combinations of the values
+listed in Table 1. All uncertainties are assumed to be Gaussian.
+
+MNRAS 000, 1–21 (2021)
+
+Observation
+
+Refining WASP-17b’s Orbital Period
+
+We used the mid-transit times of WASP-17b from previous observations and those presented in this work (see Table 1) to produce
+an observed - calculated mid-transit timing (O-C) diagram in order
+to better refine the planet’s orbital period. We converted all available transit times to BJDTDB using the tools and methods outlined
+by Eastman et al. (2010), and fitted a linear relation to the plot of
+observed transit times against the transit number (Agol & Fabrycky
+2018), to obtain an updated period, as shown in Figure 5. The re-
+
+8
+
+L. Alderson et al.
+
+Table 2. Star and Planet parameters held fixed in the light curve fitting.
+Parameter
+
+Value
+
+Reference
+
+[Fe/H] (dex)
+𝑇eff (K)
+log(g)
+𝑎/𝑅∗
+Eccentricity
+
+-0.25
+6550
+4.2
+7.025
+0
+
+Inclination (◦ )
+
+86.9
+
+Period (Days)
+
+3.73548546
+
+Southworth (2012)
+Southworth (2012)
+Southworth (2012)
+Sedaghati et al. (2016)
+Sedaghati et al. (2016)
+Weighted Mean of
+Anderson et al. (2010, 2011)
+& Sedaghati et al. (2016)
+This Work
+
+sulting period is 3.73548546 ± 0.00000027 d, and we henceforth
+adopt this value for this work.
+To visualise the improvement in the orbital period, Figure 5
+shows the probability densities of a selection of periods from previous works (Triaud et al. 2010; Anderson et al. 2011; Southworth
+2012), along with the periods obtained by fitting different combinations of the transit timings of the data presented in Table 1. Assuming
+Gaussian uncertainties, we plot normal distributions centred on the
+periods with standard deviations of the quoted uncertainties. Due to
+the significant increase in transit timings now available, we are able
+to improve upon previous constraints, and thanks to the extended
+baseline provided by TESS, see the best refinement of the period
+uncertainty when considering all available data.
+
+4
+
+LIGHT CURVE FITTING
+
+To extract the 0.3 – 5.0 𝜇m transmission spectrum of WASP-17b,
+we fit our light curves to obtain their respective transit depths and
+relative uncertainties. Our fitting procedure for the HST STIS and
+WFC3 white and spectroscopic light curves is described in Section 4.1. Our fitting procedure, along with Bilinearly Interpolated
+Subpixel Sensitivity (BLISS) mapping and PRF detrending for the
+Spitzer IRAC photometric light curves is described in Section 4.2.
+4.1 Hubble
+To fit the HST light curves and correct them for systematic effects from the telescope and instruments, we use the systematic
+instrument marginalisation method outlined in Wakeford et al.
+(2016). For our WFC3/G102 and G141 light curves, we use the
+ExoTiC-ISM python package developed by Laginja & Wakeford
+(2020). ExoTiC-ISM uses a Levenberg-Marquardt least-squares
+minimisation over a grid of 50 systematic models5 to obtain a set of
+fitted transit parameters for each model, making use of the resulting
+Akaike Information Criterion (AIC, Akaike 1974) to calculate each
+model’s evidence and weight. The weights can then be used to calculate marginalised fit parameters, resulting in robust transit depths
+that do not heavily depend on the choice of an individual systematic
+model, and, as shown in previous work, obtains spectra consistent
+with other approaches (e.g., Wakeford et al. 2016, 2020).
+As ExoTiC-ISM is currently only set up for WFC3 systematics,
+to analyse the STIS light curves we used a custom IDL (Interactive
+Data Language, Landsman 1995) routine to implement the systematic models used in Wakeford et al. (2017). These models account
+5
+
+https://github.com/Exo-TiC/ExoTiC-ISM#the-systematic-model-grid
+
+Table 3. Results of the white light curve fits for all visits and relative
+uncertainties.
+Instrument
+
+Visit
+Number
+
+Transit
+Depth (%)
+
+Error
+(%)
+
+HST WFC3 G102
+HST WFC3 G141
+HST STIS G430L
+HST STIS G430L
+HST STIS G750L
+Spitzer IRAC
+Spitzer IRAC
+TESS Combined
+
+32
+1
+5
+6
+19
+Ch1
+Ch2
+-
+
+1.4778
+1.4899
+1.5081
+1.5708
+1.5023
+1.5177
+1.5679
+1.5103
+
+0.0028
+0.0024
+0.0150
+0.0161
+0.0276
+0.0123
+0.0149
+0.0121
+
+for a linear slope in time (𝜃), HST thermal breathing (𝜙), shifts in
+wavelength position (𝛿𝜆 ), and the x and y positional shifts on the
+detector throughout the observation, required due to the use of the
+slit in STIS spectra. The STIS systematic models take the form
+𝑆(𝑡, 𝜆) = 𝑇1 𝜃 +
+
+4
+∑︁
+
+𝑝 𝑖 𝜙𝑖 + 𝑙1 𝛿𝜆 + 𝑎 1 𝑥 + 𝑎 2 𝑦,
+
+(1)
+
+𝑖=1
+
+where 𝑇1 , 𝑝 𝑖 , 𝑙 1 , 𝑎 1 , and 𝑎 2 are coefficients fixed to zero or free
+parameters in the systematic model being fit. In total we fit 80 systematic models for each STIS light curve, computing the evidence
+for each model based on the AIC. The evidence is then used to
+compute a weighting for each model which is used to marginalise
+the results to obtain the marginalised transit depth and uncertainty
+following the steps outlined in Wakeford et al. (2016) and processed
+using the ExoTiC-ISM framework.
+In both the WFC3 and STIS light curves we account for stellar
+limb darkening using a 4-parameter non-linear limb-darkening law
+(Claret 2000; Sing 2010) and, due to the lack of phase coverage,
+fix the values to those derived from the 3D stellar models presented
+in Magic et al. (2015), using the stellar parameters shown in Table 2. The stellar models can be found in the ExoTiC-ISM python
+package where they can be implemented for both WFC3 and STIS
+spectroscopic instruments.
+4.1.1
+
+White Light Curves
+
+For both WFC3 and STIS, we first fit the white light curves, fitting
+for the mid-transit time, transit depth and baseline stellar flux, and
+holding 𝑎/𝑅∗ , eccentricity and inclination fixed to literature values,
+with the period fixed to the new value (see Section 3, as outlined in
+Table 2). For a more accurate fit, we computed the weighted mean
+of the inclinations presented in Anderson et al. (2010, 2011) and
+Sedaghati et al. (2016), and hold the inclination fixed to this value.
+The raw and resulting best fit WFC3 and STIS white light curves
+are shown in Figures 2 and 4, while the resulting transit depths are
+given in Table 3.
+4.1.2
+
+Spectroscopic Light Curves
+
+We next fit the spectroscopic light curves, following the same procedures as for the white light curve, marginalising over the systematic
+grids for each spectroscopic light curve individually. The residuals
+of these fits are shown in the lower panels of Figures 1 and 3 for
+our WFC3 and STIS observations respectively. The middle panels
+of Figures 1 and 3 also show the pixel maps of the stellar spectra
+once the extraction process is complete. These plots demonstrate
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+Table 4. Results of the wavelength-binned fits for WFC3/G102 and G141
+visits (Figures A2 & A3) and relative uncertainties.
+𝜆
+(𝜇m)
+
+0.81979
+0.83881
+0.85783
+0.87803
+0.89943
+0.92796
+0.95768
+0.97670
+0.99215
+1.01236
+1.03376
+1.05278
+1.07180
+1.09087
+1.11103
+1.13801
+1.15845
+1.17888
+1.19704
+1.21747
+1.23790
+1.25606
+1.28557
+1.31509
+1.33325
+1.35141
+1.37184
+1.39227
+1.41043
+1.43086
+1.45130
+1.46946
+1.48762
+1.50805
+1.52848
+1.54664
+1.56480
+1.58524
+1.60567
+1.62383
+
+Δ𝜆
+(𝜇m)
+
+Transit
+Depth (%)
+
+– G102 –
+0.01902
+1.50766
+0.01902
+1.48501
+0.01902
+1.49152
+0.02140
+1.46812
+0.02140
+1.47618
+0.03566
+1.46501
+0.02377
+1.48400
+0.01426
+1.48733
+0.01664
+1.46927
+0.02377
+1.47548
+0.01902
+1.46933
+0.01902
+1.44943
+0.01902
+1.47691
+0.01902
+1.50017
+0.02140
+1.50330
+– G141 –
+0.01816
+1.51271
+0.02270
+1.49809
+0.01816
+1.47967
+0.01816
+1.47529
+0.02270
+1.48210
+0.01816
+1.47744
+0.01816
+1.45743
+0.04086
+1.47289
+0.01816
+1.49151
+0.01816
+1.49072
+0.01816
+1.51744
+0.02270
+1.50988
+0.01816
+1.52036
+0.01816
+1.52419
+0.02270
+1.51715
+0.01816
+1.51481
+0.01816
+1.53627
+0.01816
+1.52800
+0.02270
+1.51300
+0.01816
+1.50233
+0.01816
+1.49508
+0.01816
+1.45936
+0.02270
+1.46988
+0.01816
+1.47278
+0.01816
+1.44110
+
+Error
+(ppm)
+
+0.0162
+0.0139
+0.0132
+0.0115
+0.0109
+0.0080
+0.0093
+0.0115
+0.0107
+0.0090
+0.0099
+0.0101
+0.0104
+0.0105
+0.0098
+
+4.2 Spitzer Photometry
+The Intrapixel Sensitivity Effect
+
+Intrapixel sensitivity variations as the centroid drifts within a single pixel dominate the sources of Spitzer IRAC systematics at 3.6
+and 4.5 𝜇m. To address this, we use the standard Bilinearly InterpoMNRAS 000, 1–21 (2021)
+
+Table 5. Results of the wavelength-binned fits for STIS/G750L visit 19
+(Figure A5) and relative uncertainties.
+𝜆
+(𝜇m)
+
+Δ𝜆
+(𝜇m)
+
+Transit
+Depth (%)
+
+Error
+(ppm)
+
+0.55000
+0.57940
+0.58930
+0.61240
+0.65250
+0.69000
+0.73800
+0.76840
+0.79540
+0.85000
+0.91000
+0.98500
+
+0.04000
+0.01880
+0.00100
+0.04520
+0.03500
+0.04000
+0.05600
+0.00480
+0.04920
+0.06000
+0.06000
+0.09000
+
+1.44694
+1.48929
+1.55754
+1.52691
+1.46307
+1.51113
+1.50697
+1.50241
+1.54974
+1.47629
+1.43743
+1.47111
+
+0.0629
+0.0621
+0.1999
+0.0422
+0.0448
+0.0429
+0.0401
+0.1365
+0.0789
+0.0660
+0.0692
+0.0853
+
+0.0118
+0.0111
+0.0113
+0.0117
+0.0104
+0.0109
+0.0116
+0.0081
+0.0114
+0.0114
+0.0123
+0.0112
+0.0119
+0.0118
+0.0109
+0.0121
+0.0129
+0.0131
+0.0117
+0.0137
+0.0132
+0.0133
+0.0135
+0.0145
+0.0148
+
+our high quality low noise data and extraction and fitting routines,
+with no obvious bad pixels in the stellar spectra, and no wavelength
+dependent trends in the spectroscopic light curves.
+The measured transit depth values and errors for each spectroscopic channel are shown in Tables 4, 5 and 6. Our final transmission
+spectrum combining the information from all five visits can be seen
+in Figure 8, with the combined transit depth and error of the two
+G430L visits given by their weighted mean, as shown in Table 6.
+
+4.2.1
+
+9
+
+Figure 6. Top: Standard BLISS map best fit for the 3.6 𝜇m transit. Bottom:
+Fixed sensitivity map for the 4.5 𝜇m transit. The centroids for this transit
+overlap entirely with the fixed sensitivity map.
+
+lated Subpixel Sensitivity (BLISS) mapping technique introduced
+by Stevenson et al. (2012) at 3.6 𝜇m, and the fixed sensitivity map
+introduced by May & Stevenson (2020) at 4.5 𝜇m. We use the
+standard BLISS mapping technique at 3.6 𝜇m instead of a fixed
+sensitivity map due to the time variability of the intrapixel effect in
+this channel, as discussed in May & Stevenson (2020).
+The standard BLISS map is defined by (1) an intrapixel spatial
+binning size, optimised by comparing the Bayesian Information
+Criterion (BIC, Liddle 2007) of map fits to those done with a nearest
+neighbour approach to ensure the data is not being overfit; and (2)
+the minimum number of exposure centroids required in a given
+
+L. Alderson et al.
+
+10
+
+Table 6. Results of the wavelength-binned fits for STIS/G430L visits 5 and 6 (Figure A4) and the weighted average transit depths, along with their relative
+uncertainties.
+𝜆
+(𝜇m)
+
+Δ𝜆
+(𝜇m)
+
+Visit 5
+Transit Depth (%)
+
+Error
+(ppm)
+
+Visit 6
+Transit Depth (%)
+
+Error
+(ppm)
+
+Combined
+Transit Depth (%)
+
+Error
+(ppm)
+
+0.34000
+0.40500
+0.42750
+0.44250
+0.46250
+0.47960
+0.48610
+0.49410
+0.50505
+0.51750
+0.53250
+0.54500
+0.55500
+0.56500
+
+0.10000
+0.03000
+0.01500
+0.01500
+0.02500
+0.00920
+0.00400
+0.01200
+0.00990
+0.01500
+0.01500
+0.01000
+0.01000
+0.01000
+
+1.55130
+1.46790
+1.55149
+1.49618
+1.48968
+1.50913
+1.55433
+1.49842
+1.54108
+1.49238
+1.52485
+1.49947
+1.53247
+1.58632
+
+386
+385
+400
+348
+272
+471
+716
+372
+425
+345
+370
+430
+465
+665
+
+1.61964
+1.63700
+1.62705
+1.58308
+1.54781
+1.63180
+1.57314
+1.51725
+1.55753
+1.49490
+1.52233
+1.53033
+1.52748
+1.47848
+
+419
+363
+412
+391
+253
+498
+691
+400
+482
+347
+349
+434
+484
+623
+
+1.58547
+1.55245
+1.58927
+1.53963
+1.51874
+1.57046
+1.56374
+1.50784
+1.54931
+1.49364
+1.52359
+1.51490
+1.52998
+1.53240
+
+285
+265
+288
+262
+186
+343
+498
+273
+321
+244
+255
+305
+335
+456
+
+Raw Flux
+
+Channel 1
+13000
+
+21000
+Raw Flux
+Binned Flux
+
+20000
+
+Normalised Flux
+
+0.96
+
+Residuals (ppm)
+
+Channel 2
+
+0.98
+
+1.00
+
+12500
+
+1.02
+
+Raw Flux
+Binned Flux
+
+0.96
+
+0.98
+
+1.00
+
+1.02
+
+1.04
+
+1.025
+1.000
+
+1.00
+
+0.975
+0.950
+
+Model
+Corrected
+
+0.96
+
+0.98
+
+1.00
+
+1.02
+
+20000
+
+Model
+Corrected
+
+0.95
+0.96
+
+0.98
+
+0.96
+
+0.98
+
+1.00
+
+1.02
+
+1.04
+
+1.00
+
+1.02
+
+1.04
+
+20000
+
+0
+
+0
+
+20000
+
+20000
+0.96
+
+0.98
+
+1.00
+
+Phase
+
+1.02
+
+Phase
+
+Figure 7. Photometric transit light curves of WASP-17b for two Spitzer IRAC observations, Channel 1 (left) and Channel 2 (right). Top: The raw light curves
+along with the flux binned to phase increments of 0.002 (645 𝑠). Middle: Corrected, normalised light curves and best fit model. Bottom: Corrected light curve
+residuals. The dashed lines indicate one and three times the standard deviation.
+
+spatial bin, optimised by comparing the standard deviation of the
+normalised residuals (SDNR) of fits varying this parameter. At
+3.6 𝜇m, which uses this standard BLISS technique, we used a spatial
+binning size of 0.006 pixels with a minimum number of 6 exposures
+in a given spatial bin. Spatial bins with less than 6 exposures are
+ignored in the fit and extrapolated over later.
+The fixed sensitivity map needs only the spatial binning size
+optimised (See Figure 6). Here we selected the spatial binning size
+
+which results in the best BIC using the fixed map. At 4.5 𝜇m, which
+uses the fixed sensitivity map, we used a bin size of 0.018 pixels.
+Because of the way this map is generated, there is no requirement
+on the number of exposures in a given spatial bin. The larger bin
+size at 4.5 𝜇m as compared to 3.6 𝜇m is reflective of the weaker
+intrapixel effect in this channel.
+Figure 6 shows the BLISS maps from each transit on the spatial
+bin size used.
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+4.2.2
+
+PRF Detrending
+
+At 3.6 𝜇m we also removed a functional dependence on the shape of
+the IRAC point-response function (PRF). The PRF stretches away
+from a circle towards an oval as the centroid approaches the edge of
+a pixel, resulting in lost flux when circular photometry is performed.
+There are demonstrated significant improvements in the quality of
+fits by removing this additional source of noise (Lanotte et al. 2014;
+Demory et al. 2016a,b; Gillon et al. 2017; Mendonça et al. 2018).
+We find that a first order function of the PRFs performs best for
+this 3.6 𝜇m data. At 4.5 𝜇m, this effect is encapsulated in the fixed
+sensitivity map.
+
+4.2.3
+
+Astrophysical Source Models
+
+We used the python package batman (Kreidberg 2015) to model the
+Spitzer transit events. The orbital parameters are held fixed to those
+given in Table 2, fitting only for the centre of transit time and transit
+depth. Limb darkening is accounted for using a quadratic law based
+on the parameters given in Table 2, using ExoCTK’s limb darkening
+tool (Bourque et al. 2021). We adopted fixed values of {0.069,0.127}
+at 3.6 𝜇m and {0.074, 0.091} at 4.5 𝜇m. We considered five possible temporal ramps: no ramp, an exponential ramp, a linear ramp,
+a combined exponential + linear ramp, and a quadratic ramp. The
+choice of ramp for each transit is identified by comparing the ΔBIC
+value, with best fits calculated using a Levenberg-Marquardt minimiser. Parameter uncertainties are estimated using POET’s custom
+Differential Evolution Markov Chain algorithm (ter Braak 2006).
+As discussed in Fu et al. (2021), Spitzer transit and eclipse
+depths can vary strongly with the amount of data trimmed from the
+start due to strong initial ramps, and due to temporal ramp modelling choices being degenerate with the standard BLISS map. To
+mitigate this effect, we progressively trim each dataset in 10 minute
+increments from 0 to 120 minutes, trying all 5 ramp options for each
+case. We find that the 3.6 𝜇m transit is not affected by this dependence, with the linear ramp always preferred, and consistent best fit
+transit depths across all trim levels for a linear ramp. We therefore
+select a 40 minute trim based on visually inspecting the data for our
+final fit. Due to separate degeneracies between BLISS mapping and
+PRF detrending that worsen if data are temporally binned (May &
+Stevenson 2020), we do not perform temporal binning.
+Our best model combination at 3.6 𝜇m includes a linear temporal ramp, a first order PRF detrending function, a standard BLISS
+map, and a transit model. At 4.5 𝜇m we find that no ramp is needed,
+and our best model combination includes only the transit model and
+removing the fixed sensitivity map. The raw and resulting best fit
+Spitzer photometric light curves are shown in Figure 7, while the
+resulting transit depths are given in Table 3.
+
+5
+
+THE PANCHROMATIC TRANSMISSION SPECTRUM
+OF WASP-17B
+
+Our 0.3–5.0 𝜇m transmission spectrum of WASP-17b is shown in
+Figure 8, wherein no offsets have been applied between the datasets.
+We take the weighted mean of the two G430L transmission spectra
+to produce the final quoted transmission spectrum between 0.3400.565 𝜇m. The spectrum is characterised by distinct H2 O absorption
+features at 1.15 and 1.4 𝜇m, a weak slope in the blue-optical and
+a lack of evidence for absorption from Na i and K i (see Section
+5.1). In addition, our Spitzer observations show WASP-17b to have
+a deeper transit at 4.5 𝜇m than at 3.6 𝜇m, indicative of absorption
+MNRAS 000, 1–21 (2021)
+
+11
+
+by carbon bearing species such as CO or CO2 /citepFortney2010.
+To ensure that our transmission spectrum is robust regardless of the
+choice of binning scheme, we also test a variety of bin sizes and
+positions across the STIS and WFC3 wavelength ranges, and found
+that in all cases, the resulting transmission spectra are consistent
+within 1 sigma, showing the same shape and structure.
+
+5.1
+
+Search for Sodium and Potassium
+
+We investigate the presence of Na i and K i absorption features in the
+G750L spectrum, as the original analysis of the G750L spectrum
+by Sing et al. (2016) showed evidence of Na i absorption, but not of
+K i. We make use of spectroscopic channels with a range of widths,
+increasing incrementally in steps of 10 Å from 10 to 30 Å , and then
+in steps of 20 Å from 30 to 250 Å with each bin centred on 5893 Å
+for Na i and 7665 Å for K i. If an atmospheric signal is present in
+the planetary spectrum, this binning scheme should show a gradual
+decay in the transit depth with increasing bin width (e.g., Alam et al.
+2018, 2020; Alderson et al. 2020). The results of this analysis are
+shown in Figure 9. Both the Na i and K i tests show a very small
+increased depth in the narrowest bin, but are well within the 1𝜎
+uncertainty of the white light depth, indicating non-detections of
+the respective features.
+
+5.2
+
+Comparison to Previous Work
+
+In addition to our HST+Spitzer transmission spectrum, there
+also exists ground based transmission spectroscopy, presented by
+Sedaghati et al. (2016), the original STIS and Spitzer analysis by
+Sing et al. (2016), and prior WFC3/G141 observations analysed by
+both Mandell et al. (2013) and Sing et al. (2016). We show a comparison between these spectra and that of this work in Figure 10.
+The shape of our transmission spectrum is broadly consistent with
+those of Sedaghati et al. (2016), Sing et al. (2016) and Mandell et al.
+(2013). Although there is an offset between the spectra presented in
+this work and by Sing et al. (2016), this is due to the differences in
+the system parameters used in the analyses (see Table 2 for updated
+and consistent system parameters).
+Notably, our new WFC3/G141 measurements have a greater
+precision compared to previous analyses, which have an average
+uncertainty of 250 ppm over 19 bins in the case of Mandell et al.
+(2013) and 393 ppm over 14 bins for Sing et al. (2016), compared
+to the 120 ppm average uncertainty over 25 bins achieved in this
+work. This marked improvement is driven by the implementation of
+WFC3’s spatial scan mode and the more complete transit coverage.
+The addition of WFC3/G102 data is also beneficial, bridging the
+gap in wavelength coverage bluewards of WFC3/G141. This new
+overlap between WFC3/G102 and the red end of STIS/G750L aides
+in anchoring the STIS data in the wavelength region where fringing is known to have an impact, verifying the depth calibration of
+the transmission spectrum across instruments and allowing for the
+detection of multiple H2 O absorption peaks.
+In the optical regime, we utilise the same binning scheme as
+that of Sing et al. (2016), but have the added advantage of using
+consistent and more robust planetary parameters across all instruments, helping to avoid offsets between the discontinuous datasets
+from each visit. Our non-detection of Na i absorption (see Section
+5.1) matches that of Sedaghati et al. (2016). Additionally, while
+Wood et al. (2011) and Zhou & Bayliss (2012) were able to detect
+an excess transit signal at the wavelength of Na i in narrow 1.5 Å
+bins at 4𝜎 and 4.5𝜎 confidence respectively, Wood et al. (2011)
+
+L. Alderson et al.
+
+12
+
+0.124
+
+6
+
+0.130
+
+Rp/Rs
+
+0.128
+
+0.122
+0.120
+
+Scale Height
+
+0.126
+
+STIS/G430L Visit 5
+STIS/G430L Visit 6
+12
+STIS/G430L Combined
+STIS/G750L
+WFC3/G141
+WFC3/G102
+9
+Spitzer/IRAC
+TESS Combined
+
+0.132
+
+3
+
+0.118
+0.116
+
+3000
+
+4000 5000 6000
+
+8000 10000
+
+15000
+
+20000
+
+Wavelength (Å)
+
+30000
+
+0
+
+40000
+
+Figure 8. Transmission spectrum of WASP-17b measured over five visits with HST WFC3/G102 and G141, and STIS/G430L and G750L modes, and two
+visits with Spitzer IRAC. The two individually analysed STIS/G430L visits are shown in pink and purple, and the transmission spectrum resulting from their
+weighted average is shown by the blue circles, spanning 3400–5650 Å. The transmission spectrum obtained by STIS/G750L from 5500–9850 Å is shown in
+green. The WFC3/G102 spectrum is shown in orange, and covers 8199–11110 Å, while the WFC3 G141 spectrum is shown in red, and covers 11380–16238 Å.
+The photometric observations by Spitzer IRAC Channels 1 and 2 are shown in brown. Also plotted is the transit depth obtained from the joint fit of the transits
+observed by TESS, shown in turquoise. The scale height of WASP-17b was calculated using parameters obtained from Anderson et al. (2011), assuming an
+H/He atmosphere with a mean molecular mass of 𝜇 = 2.3.
+
+0.135
+
+20
+
+0.130
+
+15
+
+Scale Height
+
+Rp/Rs
+
+K - 7655Å
+
+0.125
+
+10
+
+0.120
+
+5
+
+0.115
+0
+
+50
+
+100
+
+150
+
+200
+
+Bin Width (Å)
+Centered at 5893Å
+
+250 0
+
+50
+
+100
+
+150
+
+200
+
+Bin Width (Å)
+Centered at 7655Å
+
+250
+
+0
+
+1.9
+1.8
+
+Transit Depth (%)
+
+Na - 5893Å
+
+0.140
+
+Mandell+ 2013
+Sing+ 2016
+Sedaghati+ 2016
+Transmission Spectrum
+
+1.55
+1.50
+40000
+
+50000
+
+1.7
+1.6
+1.5
+1.4
+1.3
+
+3000
+
+4000
+
+5000 6000
+
+8000
+
+10000
+
+14000
+
+Figure 9. Left: Na i absorption feature at 5893 Å shown in bins of incrementally increasing width from 10–250 Å. Right: K i absorption feature at
+7655 Å, shown in bins of incrementally increasing width from 10–250 Å. In
+both plots, dashed lines indicate the transit depth and one sigma uncertainties of the white light curve from the G750L observations (see Figure 4).
+Both plots show a lack of increased absorption in narrower bins, indicating
+a non-detection of the respective features.
+
+Figure 10. The transmission spectra of WASP-17b as presented by this work
+(black), along with that of Mandell et al. (2013) (blue), Sing et al. (2016)
+(lime green), and Sedaghati et al. (2016) (turquoise).
+
+found no significant detection in bins wider than 4 Å, consistent
+with our result. However, unlike Sedaghati et al. (2016), we also
+find no evidence of K i absorption. This can likely be explained
+by the fact that the ground-based spectroscopy of Sedaghati et al.
+(2016) was unable to probe the line core of K i, so the quoted detection was driven only by potential evidence of the wings of the feature
+which would increase the continuum level of the spectrum. Figure
+9 shows that while the K i absorption signal does appear to drop
+
+away in larger bin sizes, suggestive of wings around the line core,
+the change is fully encompassed by our observational uncertainties.
+Therefore, any detection of K i remains inconclusive.
+To contextualise the amplitude of the 1.4 𝜇m H2 O absorption
+feature in the measured transmission spectrum of WASP-17b, we
+calculated the H2 O – J index (Stevenson 2016) and the H2 O absorption amplitude (Wakeford et al. 2019). Using our transmission
+spectrum as presented in Figure 8, we find a H2 O – J index of
+
+Wavelength (Å)
+
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+Table 7. Uniform prior bounds applied to the POSEIDON retrieval suite.
+POSEIDON Priors
+𝑅p,ref (𝑅 𝐽 )
+𝑇 (K)
+log(𝑋i )
+log(𝑎)
+𝛾
+log(𝑃cloud )
+
+1.5895, 2.1505
+400, 2300
+-12, -1
+-4, 8
+-20, 2
+-6, 2
+
+1.10 ± 0.18. This is a higher amplitude and more precise value than
+obtained in previous works (Stevenson 2016; Fu et al. 2017, using
+the transmission spectrum of Mandell et al. 2013), and is thanks
+to the more precise G141 data provided by our use of spatial scan
+mode observations and improvements in transit light curve analysis
+techniques. The H2 O absorption amplitude is 35.8 ± 3.4 % muted
+compared to that of a clear solar metallicity atmosphere, which
+places WASP-17b firmly within the prediction that H2 O absorption
+features will typically be muted by aerosol opacities to 33 ± 24 %
+(Wakeford et al. 2019).
+
+6
+
+INTERPRETATION OF THE ATMOSPHERE OF
+WASP-17B
+
+To interpret the measured transmission spectrum of WASP-17b, we
+ran a suite of atmospheric retrieval exercises to better understand
+the thermochemical properties and compositions that contribute to
+the atmosphere. Atmospheric retrieval analysis involves the fitting
+of atmospheric models to an observed spectrum via a parameter
+estimation technique in order to obtain robust inferences of the
+uncertainties and trends in the parameters (Madhusudhan & Seager
+2009). Retrieval frameworks can operate using a free chemistry
+model (e.g., POSEIDON MacDonald & Madhusudhan (2017)), in
+which the volume mixing ratios of each chemical species included
+within a model atmosphere are treated as separate free parameters,
+or using a chemical equilibrium model (e.g., ATMO Amundsen et al.
+(2014); Tremblin et al. (2015); Wakeford et al. (2017)), in which
+the abundances of the complete chemical inventory are solved for
+assuming that the chemical processes governing the atmosphere are
+in equilibrium. By utilising multiple retrieval methods, the impacts
+of different modelling choices can be quantified, while comparison
+between them can hint at processes that would be difficult to detect
+with a single method (e.g., Baudino et al. 2017; Barstow et al. 2018;
+Lewis et al. 2020; Rathcke et al. 2021; Barstow et al. 2022). For
+example, comparing the results of free and equilibrium chemistry
+retrievals can help to ascertain whether disequilibrium processes are
+at play (e.g., Baudino et al. 2017; Lewis et al. 2020). We therefore
+employ a suite of free chemistry retrievals which we compare to the
+results of an equilibrium chemistry retrieval (see Section 6.2.2).
+We conducted a comprehensive suite of free chemistry retrievals using the POSEIDON retrieval framework (MacDonald &
+Madhusudhan 2017). POSEIDON couples an exoplanet radiative
+transfer module with a Bayesian sampling algorithm to explore the
+range of atmospheric properties consistent with a given transmission
+spectrum. As POSEIDON operates under free chemistry, we use this
+framework to explore the combination of different chemical species
+and retrieval set-ups, and later compare it to equilibrium chemistry, in which the network of chemical species is fixed (see Section
+6.2.2). We explore the parameter space using PyMultiNest (Feroz
+& Hobson 2008; Feroz et al. 2009; Buchner et al. 2014a; Feroz
+MNRAS 000, 1–21 (2021)
+
+13
+
+et al. 2019), a Bayesian nested sampling algorithm implemented in
+python, using 4,000 live points.
+We investigated a broad range of scenarios to explain our
+WASP-17b transmission spectrum. Across our suite of free retrievals we consider an extensive list of optical and IR opacity
+sources, including: Na, K, Li, H2 O, CH4 , CO, CO2 , TiO, VO, AlO,
+SiO, TiH, CrH, FeH, AlH, CaH, SiH, HCN, and NH3 . Our cross sections are derived from ExoMol (Tennyson et al. 2016) and VALD3
+(Pakhomov et al. 2017) line lists, as detailed in MacDonald (2019).
+We also include continuum opacity from H− (John 1988), H2 -H2
+and H2 -He collision-induced absorption from HITRAN (Karman
+et al. 2019), and Rayleigh scattering. We describe aerosols via a
+cloud deck and a wavelength-dependent scattering haze, both of
+which may be inhomogenous around the terminator (MacDonald
+& Madhusudhan 2017). The scattering is parameterised by log(𝑎),
+the Rayleigh enhancement factor, and 𝛾, the scattering slope. The
+cloud deck is parameterised by log(𝑃cloud ), representing the top
+pressure of a cloud within infinite opacity at all wavelengths (see
+MacDonald & Madhusudhan 2017, for further details). We consider
+both an isothermal, gradient and a parametric pressure-temperature
+(P-T) profile (Madhusudhan & Seager 2009). The impacts of stellar
+contamination (Rackham et al. 2017) on WASP-17b’s transmission
+spectrum are parameterised by the temperature and covering fraction of stellar heterogeneities and the photosphere temperature (see
+Rathcke et al. 2021). All retrievals also fit for the planetary radius
+at the 10 bar reference pressure, 𝑅 𝑝, ref . We compute our model
+spectra from 0.28 to 5.2 𝜇m at 𝑅 = 4,000 before binning down to
+the resolution of the observations.
+Throughout our retrieval analysis, we employ three statistical
+metrics to determine the optimal retrieval, defined by a set of free
+parameters, from which we draw its corresponding best fitting parameters to define the transmission spectrum model. We make use
+of the maximisation of the evidence, ln(𝑍), along with the minimisation of the BIC to define the optimised retrieval parameterisation.
+We also consider a frequentist metric given by the cumulative distribution function (CDF) of the 𝜒2 distribution (see Wilson 2021,
+for a discussion of the 𝜒2 CDF in a model selection context), which
+defines the probability that a better fit to the most likely model in
+that retrieval can be obtained given a random draw of residuals with
+the same uncertainties.
+6.1
+
+Determining Retrieval Model Complexity
+
+We first conduct several exploratory retrievals to assess the necessary model complexity to fit WASP-17b’s transmission spectrum.
+Our initial explorations of the transmission spectrum test three P-T
+profiles, an isotherm, a temperature gradient linear in log-pressure
+space, and the 6-parameter profile from Madhusudhan & Seager
+(2009). The retrievals indicated that the transmitting atmosphere of
+WASP-17b is best modelled by an isothermal P-T profile, with a
+ΔBIC of 16 and 26 compared to the gradient and Madhusudhan &
+Seager (2009) profiles respectively. These ΔBIC values represent
+strong evidence against the need for the more complex P-T profiles.
+We next determined the minimum complexity cloud parameterisation required. We ran a series of retrievals with the same
+chemical species but varying the inclusion of one or both of uniform and wavelength dependent scattering cloud prescriptions. Our
+tests indicate the need to include both a cloud deck and a scattering parmeterisation, with a minimum 15% improvement in the 𝜒2
+CDF compared to those with just one or without either prescription
+considered. We found that inhomogenous ‘patchy’ clouds were disfavoured by the 𝜒2 CDF by 10% and ΔBIC of 11, but did show a
+
+L. Alderson et al.
+
+14
+
+Table 8. Goodness of fit values and major species abundances from the suite of free chemistry retrievals run on the WASP-17b transmission spectrum (see
+Figure 11). The full transmission spectrum consists of 68 data points such that the degrees of freedom represents 68 - the number of free parameters. Each
+retrieval listed includes: three aerosol parameterisations (𝛼, 𝛾, log(𝑃cloud )) and an isothermal temperature profile. Model 19 represents the most basic model.
+Bolded models are those presented in Figure 12.
+Model
+
+Fit chemical species
+
+𝜒2 CDF (%)
+
+BIC
+
+ln(𝑍 )
+
+log(𝑋H2 O )
+
+log(𝑋CO2 )
+-5.80+0.72
+−0.74
+-5.83+0.74
+−0.80
+-5.64+0.89
+−0.81
+-5.55+0.90
+−0.78
+-5.25+1.52
+−0.94
+-5.20+1.88
+−1.06
+-5.22+2.00
+−1.41
+-4.19+1.43
+−1.88
+-4.06+1.30
+−2.06
+-3.85+1.19
+−2.13
+-3.29+0.79
+−1.80
+-3.25+1.63
+−5.00
+-3.25+0.76
+−1.79
+-3.13+0.69
+−1.58
+-2.94+0.58
+−1.06
+-2.80+0.51
+−0.74
+-2.72+0.46
+−0.64
+-2.60+0.42
+−0.53
+
+H2 O, CH4 , CO2
+H2 O, CH4 , CO2 , CO
+H2 O, CH4 , CO2 , Na, K, CO
+H2 O, CH4 , CO2 , TiO
+H2 O, CH4 , CO2 , Na, K, CO, TiO
+H2 O, CH4 , CO2 , Na, K, CO, VO
+H2 O, CH4 , CO2 , H−
+H2 O, CH4 , CO2 , H− , TiO
+H2 O, CH4 , CO2 , H− , VO
+H2 O, CH4 , CO2 , H− , Na, K, CO
+H2 O, CH4 , CO2 , H− , Na, K, TiO
+H2 O, CH4 , CO2 , H− , Na, K, VO
+H2 O, CH4 , CO2 , H− , Na, K, CO, TiO
+H2 O, CH4 , CO2 , H− , Na, K, CO, VO
+H2 O, CH4 , CO2 , H− , Na, K, CO, VO, TiO
+H2 O, CH4 , CO2 , H− , Na, K, CO, VO, CrH, FeH
+H2 O, CH4 , CO2 , H− , Na, K, CO, TiO, VO, CrH, FeH
+H2 O, CH4 , CO2 , H− , Na, K, CO, TiO, VO, CrH, FeH,
+AlO, TiH
+H2 O, CH4 , CO2 , H− , Na, K, CO, TiO, VO, CrH, FeH,
+AlO, TiH, Li, SiO, AlH, CaH, SiH, HCN, SH (No CH4 )
+
+60
+59
+57
+59
+56
+56
+59
+58
+58
+56
+56
+56
+55
+55
+54
+53
+52
+50
+
+73.96
+78.47
+70.15
+73.82
+73.38
+73.38
+60.86
+58.78
+62.80
+60.71
+62.67
+62.67
+66.35
+64.50
+68.04
+72.94
+75.83
+82.04
+
+100.36
+105.24
+108.54
+103.47
+112.79
+112.79
+99.34
+101.94
+103.10
+108.87
+109.43
+109.43
+113.70
+113.15
+117.39
+122.12
+126.27
+134.95
+
+469.17
+469.02
+468.94
+468.56
+468.22
+467.41
+468.63
+468.35
+467.47
+468.80
+468.66
+468.01
+468.60
+468.28
+467.97
+466.55
+466.32
+465.31
+
++0.43
+-4.90−0.27
++0.45
+-4.86−0.29
++0.65
+-4.73−0.32
++0.68
+-4.69−0.35
++1.60
+-4.44−0.48
++1.97
+-4.42−0.55
++1.92
+-4.22−0.91
++1.29
+-3.21−1.62
++1.09
+-2.98−1.85
++1.05
+-2.91−1.83
++0.59
+-2.32−1.77
++0.89
+-2.30−2.82
++0.58
+-2.28−1.69
++0.49
+-2.16−1.49
++0.41
+-1.99−0.98
++0.34
+-1.87−0.59
++0.31
+-1.80−0.49
++0.27
+-1.69−0.36
+
+43
+
+93.76
+
+163.54
+
+465.98
+
++0.26
+-1.68−0.31
+
+-2.59+0.43
+−0.49
+
+A IR-Only
+B IR-Only
+C IR-Only
+
+H2 O, CH4 , CO2 , H− , TiO
+H2 O, CH4 , CO2 , Na, K, CO
+H2 O, CH4 , CO2 , H− , Na, K, CO, VO, TiO
+
+32
+31
+28
+
+96.32
+98.29
+98.22
+
+89.88
+96.32
+104.99
+
+300.89
+300.82
+300.48
+
++0.80
+-2.75−1.24
++0.47
+-2.23−0.87
++1.20
+-3.93−0.68
+
+-3.81+0.98
+−1.43
+-3.22+0.65
+−1.00
+-4.81+1.21
+−0.96
+
+ATMO
+
+Fixed [M/H], Includes opacities from:
+(H2 O, CH4 , CO2 , H− , Na, K, CO, TiO, VO,
+FeH, Li,Rb, Cs, PH3 , H2 S, HCN, C2 H2 , SO2 , Fe, NH3 )
+
+62
+
+77.19
+
+95.27
+
+-
+
++0.22
+-2.10−0.78
+
+-3.93+0.41
+−0.85
+
+19
+18
+17 (B)
+16
+15
+14
+13
+12 (A)
+11
+10
+9
+8
+7
+6
+5 (C)
+4
+3
+2
+1
+
+minimal improvement in the lnZ of < 1, given these statistics and
+the current data quality we do not include these parameterisations
+in further retrieval fits shown in this paper.
+Finally, as stellar activity can mimic the presence of scattering
+slopes (McCullough et al. 2014; Oshagh et al. 2014), we additionally test the impacts of stellar contamination on the transmission
+spectrum from stellar spots and plages. The retrieved heterogeneity temperatures were fully consistent with the stellar photospheric
+temperature of WASP-17, with <10% retrieved covering fractions,
+consistent with 0% within the 2 𝜎 uncertainties. This, combined
+0 value of -5.531 (Sing et al. 2016), and no prior evwith a log𝑅HK
+idence of significant stellar variability, suggests that stellar activity
+does not play a role in the observed transmission spectrum, and we
+therefore do not consider its inclusion further.
+6.2
+
+DOF
+
+Exploring the Chemical Inventory
+
+Due to its 1770 𝐾 equilibrium temperature, WASP-17b lies at a
+critical juncture within the close-in giant planet population, sitting between the ultra-hot and hot Jupiters at the traditional pM/pL
+boundary (Fortney et al. 2008), where atmospheres become warm
+enough for TiO and VO to have a significant opacity. Furthermore,
+P-T profiles by Kataria et al. (2016) show that the range of temperatures from the day- to the night-side of WASP-17b spans 10002500 𝐾, resulting in a wide variety of plausible spectroscopically
+active species. As a result of the potential chemical diversity of
+the atmosphere of WASP-17b, we explored a wide range of species
+
+within our POSEIDON free-retrievals to evaluate the dominant absorbing species influencing WASP-17b’s measured atmosphere.
+Across the suite of retrievals used to analyse the chemical composition we include scattering and uniform cloud parameterisations
+(three additional free parameters, log(𝑎), 𝛾 and log(𝑃cloud )), an
+isothermal P-T profile (one free parameter, 𝑇), and opacities from
+a combination of chemical species, including H− , Na, K, Li, H2 O,
+CH4 , CO, CO2 , TiO, VO, AlO, SiO, TiH, CrH, FeH, AlH, CaH, SiH,
+HCN, and NH3 . We summarise the priors for our free parameters
+in Table 7. Our full exploration resulted in a suite of 19 retrievals
+that include absorption from a minimum of three spectroscopically
+active species (H2 O, CH4 and CO2 ) to a maximum of 20 (see Table
+8). The retrievals are labelled from 1 - 19, with retrieval 19 representing the most basic configuration and 1 the most complex, as
+shown in Figure 11.
+We find that, based on minimising the 𝜒2 CDF, the most statistically favoured model includes opacity sources from H2 O, CO2 ,
+CH4 , H− and TiO, and is shown in Figure 12, labelled as A and
+plotted in green. Despite this retrieval seemingly being preferred,
+the posteriors for many parameters in this retrieval were bimodal
+or spanned a large parameter space, resulting in both high and low
+chemical abundances being possible, as seen in Figures 11 and 12.
+To explore the apparent degeneracies in the retrieval, resulting in a
+bimodal distribution in a number of key factors, we test a large number of other species combinations, to determine if a more physically
+viable solution could be retrieved (see Figure 12).
+Within the suite, the best-fit models from each retrieval are orMNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+
+15
+
+Figure 11. Retrieval statistics, retrieved parameter values and 1 𝜎 uncertainties for the suite of POSEIDON free chemistry retrievals (grey points). Each retrieval
+is labelled 1 - 19 in order of H2 O abundance from high to low values. The retrieval preferred by reducing the 𝜒2 CDF, 12, is shown in green (referred to as
+Model A in the text and Figure 12). The purple (17, B) and blue (5, C) points show retrievals from the low and high abundance modes of H2 O which have the
+best 𝜒2 CDF. Retrievals B and C are used throughout the text and in Figure 12 to highlight the differences between the low and high abundance modes of H2 O,
+the separation between which is shown by the vertical green line in the H2 O panel. Results from the ATMO equilibrium chemistry retrieval are shown by the red
+points. The ln(𝑍 ) for ATMO is not shown as due to the differences in the retrieval two codes, the resulting values are not comparable.
+
+dered from the highest (Model 1) to the lowest (Model 19) retrieved
+H2 O abundance (see Figure 11). We find a continuum of median
+H2 O abundances from -1.68 to -4.9, with multiple retrievals constraining abundances at either end of this range, and a selection
+of retrievals with bimodal distributions in between. As ordered by
+H2 O abundance in Figure 11, our 𝜒2 CDF preferred retrieval A is
+the 12th configuration. To compare the best fitting spectra obtained
+by the high and low abundance modes, we also highlight the retrieval with the best 𝜒2 CDF which obtains a well constrained H2 O
+abundance for each mode. As shown in Figures 11 and 12, these are
+retrieval 17 for the low abundance mode and the retrieval 5 for the
+high abundance mode (henceforth referred to as B and C). The best
+fit models of A, B, and C show broad agreement at optical waveMNRAS 000, 1–21 (2021)
+
+lengths, with small differences due to the range of opacity sources
+included in each retrieval. The three highlighted models diverge the
+most into the IR beyond 1.6 𝜇m, with A and C fitting the downturn
+in the final four WFC3/G141 data points, and B producing a flatter
+spectrum after 1.6 𝜇m due to the difference in the more dominant
+species in each retrieval.
+We see a broad range of trends in the retrieved parameters
+within our suite, with the abundances of CO2 and CH4 following
+the same pattern as that of H2 O. There is also a degeneracy between
+the chemical abundances and aerosol properties of the atmosphere,
+and trends in the inclusion of H− . All retrievals find no evidence
+of Na or K where included. All three of the highlighted retrievals
+obtain consistent best fit values of 𝑇, and posteriors of the C/O
+
+L. Alderson et al.
+
+16
+
+2 : 58.78
+A - BIC: 101.94, CDF
+2 : 70.15
+B - BIC: 108.54, CDF
+2 : 68.04
+C - BIC: 117.39, CDF
+2 : 77.19
+ATMO - BIC: 95.27, CDF
+
+1.75
+1.70
+Transit Depth (%)
+
+1.65
+1.60
+1.55
+1.50
+1.45
+1.40
+0.6
+Normalised Probability
+Density (log(XCO2))
+
+H2 O
+
+6
+
+5
+
+4
+
+3
+
+2
+
+log(XH2O)
+
+1
+
+T
+
+0.003
+0.002
+0.001
+0.000
+
+1000
+
+1500
+
+T (K)
+
+2000
+
+O/H
+
+Normalised Probability
+Density (C/H)
+
+0.8
+0.6
+0.4
+0.2
+0.0
+
+0.8
+
+2
+
+1
+
+0
+
+1
+
+log(O/H) (solar units)
+
+2
+
+0.6
+
+1.0
+1.5
+Wavelength ( m)
+
+2.0
+
+CO2
+
+Normalised Probability
+Density (log(XCH4))
+
+0.5
+
+0.4
+0.2
+0.0
+0.5
+0.4
+
+12
+
+10
+
+8
+
+6
+
+4
+
+log(XCO2)
+
+2
+
+log(a)
+
+Normalised Probability
+Density (log(PCloud))
+
+0.4
+
+0.3
+0.2
+0.1
+0.0
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0.0
+
+4
+
+2
+
+0
+
+2
+
+log(a)
+
+4
+
+6
+
+C/H
+
+12
+
+3.0
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0.0
+0.4
+
+10
+
+8
+
+6
+
+4
+
+log(C/H) (solar units)
+
+2
+
+4.0
+
+CH4
+
+12
+
+10
+
+8
+
+6
+
+4
+
+log(XCH4)
+
+2
+
+log(PCloud)
+
+0.3
+0.2
+0.1
+0.0
+
+Normalised Probability
+Density (C/O)
+
+0.3
+
+Normalised Probability
+Density (log(a)
+
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+
+0.004
+
+Normalised Probability
+Density (O/H)
+
+Normalised Probability
+Density (T)
+
+Normalised Probability
+Density (log(XH2O))
+
+1.35
+
+8
+
+4
+
+2
+
+log(PCloud)
+
+0
+
+2
+
+C/O
+
+A
+B
+C
+ATMO
+
+6
+4
+2
+0
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+(C/O)
+
+0.8
+
+1.0
+
+Figure 12. Top: Retrieved transmission spectra for the three highlighted POSEIDON free chemistry retrievals (Model A in green, Model B in purple and Model C
+in blue), and for the ATMO equilibrium chemistry retrieval (in red). For each model, the 1 and 2𝜎 uncertainties are given by the shaded regions. The transmission
+spectrum of WASP-17b as obtained by HST and Spitzer is shown by the black points. Bottom: Marginalised posterior probability distribution histograms of the
+three highlighted POSEIDON free chemistry retrievals (Model A in green, Model B in purple and Model C in blue) for a selection of retrieved parameters, along
+with the inferred O/H, C/H and C/O ratios (derived from the mixing ratio samples). In the case of retrieved parameters, errorbars show the median retrieved
+values and the 1𝜎 confidence level. Retrieved parameters from ATMO are shown as red errorbars at the top of the relevant histogram plots.
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+
+A: STIS + WFC3 + Spitzer
+A: WFC3 + Spitzer
+
+1.8
+
+Transit Depth (%)
+
+ratios consistent with sub-solar values (see Figure 12). However,
+given the extent of bimodality within our retrieval suite, there is a
+lack of clarity as to the exact chemical composition of the atmosphere. Ordinarily, adding redundant parameters to the retrieval with
+the highest Bayesian evidence should not result in any significant
+changes in the conclusions of that retrieval. Such model instability
+likely speaks to poorly constraining data at key wavelengths, and we
+therefore must investigate the role of the data in these wavelength
+ranges.
+
+17
+
+1.7
+1.6
+1.5
+1.4
+
+6.2.1
+
+Inclusion of Optical Data
+
+To better explore the role of the optical data in the retrieved atmospheric abundances, we ran each of our three highlighted retrieval
+set-ups without the STIS/G430L and G750L optical data. In doing
+this, we are able to assess to what extent our chemical compositions and abundances are driven by the higher precision IR data
+alone, and are better able to understand the importance of the inclusion of optical data when constraining the impacts of uniform and
+wavelength-dependant aerosol scattering.
+In all cases, we find that removing the STIS/G430L and G750L
+optical data from the retrievals results in worse 𝜒2 CDF and leads
+to significantly poorer constraints on all three aerosol scattering
+parameters. Both the full transmission spectrum and IR-only retrievals achieve chemical abundances within ∼ 1𝜎 for the key
+species included in all retrievals (H2 O, CH4 and CO2 ). We also
+obtain consistent abundances and uncertainties for CO and the optical species considered in each retrieval, implying that the poorer
+precision achieved by STIS due to the partial transits observed (see
+Section 2) is a limiting factor in our ability to retrieve a better
+constrained inventory of the optical species present within the atmosphere.
+We show a comparison between the full transmission spectrum
+and the IR-only retrieval for our statistically preferred configuration,
+retrieval A, in Figure 13. This highlights the similarity between
+the best fitting models at IR wavelengths, and also demonstrates
+the disparity at the optical wavelengths which drive constraints on
+aerosol scattering. Additionally, the removal of the optical data
+enables the retrieval to better converge on regions of the phase
+space as opposed to producing bimodal posterior distributions, with
+a ∼ 0.4 dex improved constraint when considering only the IR data
+(see Table 8).
+Although IR-only retrievals can obtain improved constraints on
+the H2 O abundance, we continue to consider the STIS data in our
+analysis of the atmosphere of WASP-17b to gain a more complete
+understanding of the processes and chemistry present, and to aid
+in anchoring the abundance constraints. The increased wavelength
+coverage provided by STIS holds critical information on the role
+of aerosol scattering, which in turn impacts the understanding of
+retrieved abundances (Wakeford et al. 2018), and enables us to
+holistically interpret the atmosphere.
+
+6.2.2
+
+Comparison with Equilibrium Chemistry
+
+To better assess the physical nature of our free-chemistry retrievals,
+we also explore the implications of equilibrium chemistry on the
+atmosphere of WASP-17b. To do so, we utilised the ATMO retrieval
+code (Amundsen et al. 2014; Tremblin et al. 2015; Wakeford et al.
+2017) which has been previously bench-marked against POSEIDON’s
+free chemistry (Lewis et al. 2020; Rathcke et al. 2021). ATMO computes the chemistry for each atmospheric layer and wavelength such
+MNRAS 000, 1–21 (2021)
+
+0.3
+
+0.4 0.5 0.6
+
+0.8 1.0
+
+1.5
+
+Wavelength ( m)
+
+2.0
+
+3.0
+
+4.0
+
+Figure 13. Comparison between the retrieved transmission spectra of a
+POSEIDON free chemistry retrieval of the full 0.3-5 𝜇m transmission spectrum using STIS, WFC3/IR and Spitzer (blue), and the of same retrieval
+without the inclusion of STIS data (orange). Both retrievals use the retrieval
+A configuration as outlined in Table 8. For each model, the 1 and 2𝜎 uncertainties are given by the shaded regions. The transmission spectrum of
+WASP-17b as obtained by WFC3/IR and Spitzer is shown by the black
+points, while the STIS data is shown in grey. The difference in the 𝜎 uncertainties between 0.3-0.8 𝜇m highlights the importance of optical data in
+constraining the scattering slope properties of the atmosphere.
+
+Table 9. Statistics and retrieved parameters for the ATMO equilibrium chemistry retrieval. See Table 8 for the full list of spectrally active species.
+
+Species
+
+175 neutral, 9 ionic, and
+93 condensate species with
+22 spectrally active
+
+Free Parameters
+Degrees of Freedom
+𝜒𝜈2
+BIC
+𝜒2 CDF (%)
+
+6
+62
+1.13
+95.27
+77.19
+
+𝑅 𝑝 (𝑅 𝐽 )†
+𝑇 (𝐾 )
+log(𝑍 /𝑍 )
+log(𝑋H2 O )†
+log(𝑋CH4 )
+log(𝑋CO )†
+log(𝑋CO2 )†
+log(𝑎)
+𝛾
+log(𝑃cloud )
+
+1.895+0.033
+−0.013
++167.7
+1250.3−265.7
++0.24
+1.52−0.57
++0.22
+-2.10−0.78
++2.54
+-9.64−1.13
++0.23
+-1.77−0.57
++0.41
+-3.93−0.85
+ln(𝜎/𝜎0 ) = 6.34+0.75
+−2.01
++0.52
+-4.27−0.38
+ln(𝜎/𝜎0 ) = 1.27+0.96
+−3.89
+
+† Volume mixing ratio at 1 mbar, 𝑅 𝑝 at 1 mbar.
+
+that the opacities are physically self-consistent with the retrieved
+P-T profile and chemical composition for every likelihood evaluation step. The equilibrium chemical network includes abundances
+for 175 neutral, 9 ionic, and 93 condensate species. The retrieval
+considers 22 spectrally active opacity species (see Goyal et al. 2018
+and Goyal et al. 2020 for a full description and Table 8 for a full
+list of species), and rainout chemistry such that condensed materials are removed from the gaseous species in layers above their
+condensation point.
+As with the free-chemistry retrievals, we used an isothermal PT profile and included the effects from both wavelength-dependent
+
+18
+
+L. Alderson et al.
+
+scattering and uniform cloud opacities. In addition, ATMO fits for
+the overall atmospheric metallicity, which can be used to define the
+abundances for each active species when scaled relative to solar. The
+results of this retrieval are detailed in Table 9. To further evaluate the
+derived equilibrium chemistry solution, we additionally ran an ATMO
+retrieval wherein the elemental abundances of carbon and oxygen
+were free parameters along with an overall atmospheric metallicity
+parameter. We find that carbon and oxygen were fully consistent
+with each other, with a C/O ratio consistent with solar.
+We show the retrieved transmission spectrum from the ATMO
+equilibrium chemistry retrieval and its 1 and 2𝜎 uncertainties in
+Figure 12, alongside our highlighted free chemistry retrievals. The
+equilibrium chemistry model is in good agreement with Models A
+and C in the NIR, although ATMO derives a shallower slope in the
+optical spectrum where we see the majority of our degeneracies.
+The equilibrium chemistry retrieval finds similar temperatures and
+H2 O abundances to the free chemistry retrieval high abundance
+mode (Model C), with a more moderate CO2 abundance, a low CH4
+abundance, and a significantly higher CO abundance, resulting in the
+difference in fit at 4.5 𝜇m (See lower panels of Figure 12). Our ATMO
+retrieval finds a 33× solar metallicity atmosphere, in agreement with
+the super-solar atmosphere found under free chemistry POSEIDON
+configurations where a larger number of spectroscopically active
+species were considered.
+While the BIC of the ATMO retrieval indicates a good fit to the
+data, given the low number of free parameters required, the somewhat relatively poorer 𝜒2 CDF demonstrates that equilibrium chemistry is potentially not fully able to explain the measured transmission spectrum of WASP-17b. At the retrieved temperatures, ATMO
+cannot include the opacities of species such as H− , TiO and VO,
+as seen in free chemistry. Under equilibrium, Ti and V should exist predominantly in solid condensates at temperatures . 1200 𝐾
+(Fortney et al. 2008), while the production of significant enough
+quantities of H− would require temperatures & 2500 𝐾 (Kitzmann
+& Heng 2018). To this end, it is therefore necessary to consider the
+potential implications of disequilibrium chemical processes upon
+the measured atmosphere of WASP-17b.
+6.2.3
+
+Disequilibrium Chemistry
+
+In this section, we consider the role of disequilibrium chemistry in
+the interpretation of WASP-17b’s measured transmission spectrum.
+In the context of exoplanetary atmospheres, disequilibrium processes such as photochemistry (Fleury et al. 2019), quenching due
+to vertical and horizontal mixing (Prinn & Barshay 1977; Cooper &
+Showman 2006) and ion chemistry (Lavvas et al. 2008), can allow
+for the production of molecules at abundances that would not be
+plausible if the atmosphere were in thermochemical equilibrium.
+Therefore, the presence or overabundance of certain molecules
+within an observed transmission spectrum can indicate the presence of such processes. Disequilibrium chemistry is likely to play a
+key role in governing the chemical make-up of the atmospheres of
+exoplanets (e.g., Zahnle et al. 2009; Moses et al. 2011, 2013; Fleury
+et al. 2019; Steinrueck et al. 2019; Mollière et al. 2020), and is thus
+an important consideration for WASP-17b.
+Under equilibrium chemistry and solar metallicity conditions,
+CO2 , CO and H2 O are well-mixed throughout the atmosphere
+(Moses et al. 2011). Furthermore, at the temperatures and metallicities retrieved and the pressures probed for our observations of
+the atmosphere of WASP-17b, CO should be the dominant carbonbearing species over CO2 , and CH4 would be disfavoured, as the
+retrieved temperatures would be too high for stable CH4 production
+
+(Lodders & Fegley 2002, see also our ATMO chemical equilibrium
+retrieval, Figure 11). However, across our suite of POSEIDON retrievals, we find that the carbon chemistry is dominated by the
+abundance of CO2 , which, along with H2 O, shows an increasing
+abundance trend with CH4 . On the other hand, CO is consistently
+retrieved to a low abundance, albeit with poor constraints. The
+significant abundance of CO2 compared to CO in the atmosphere
+could be indicative of a high overall metallicity (Heng & Lyons
+2016). However, as the carbon-bearing species in the measured
+transmission spectrum are encapsulated by the two Spitzer photometric points alone, our understanding of the carbon chemistry
+must remain limited to detections rather than precise abundance
+constraints (see Section 6.2.4).
+Our free chemistry retrieval suite results are further at odds
+with equilibrium chemistry due to the potential presence of an overabundance of H− in many retrievals across our suite. Across our
+free chemistry retrieval suite, the increasing abundance of H− is
+driven by the downturn in the final four WFC3/G141 data points, as
+seen for example in retrievals A and C in Figures 11 and 12. Here,
+H− acts like a uniform opacity source in the optical which turns off
+at around 1.6 𝜇m coinciding with these data points. Under equilibrium chemistry conditions, the abundances of H− retrieved in our
+suite would only be possible at temperatures & 2500 𝐾 (Kitzmann
+& Heng 2018). However, the production of appreciable quantities of
+H− could be possible under disequilibrium processes. As described
+by Lewis et al. (2020), enhanced e-, H and H2 mixing ratios (Lavvas et al. 2014) with production of H− by H2 dissociative electron
+attachment and destruction by atomic H collisional detachment, can
+enable mixing ratios of H− which are at the orders of magnitude of
+the retrieved abundances, even for the temperatures expected within
+the atmosphere of WASP-17b. The conditions required for these
+processes are likely for hot Jupiters orbiting F-type stars such as
+WASP-17, making the abundances of H− seen in our retrieval suite
+plausible outside of equilibrium conditions. While the downturn
+at 1.6 𝜇m, which seems to drive the inclusion of H− , could be explained by patchy clouds (e.g., Line & Parmentier 2016; MacDonald
+& Madhusudhan 2017), our explorations of the cloud parameterisation found patchy clouds to be statistically disfavoured for the
+measured transmission spectrum (see Section 6.1). Additional IR
+observations around 1.6 𝜇m which overlap with the existing G141
+data would help to corroborate the shape of the transmission spectrum in this region, shedding light as to whether H− is indeed present
+within the atmosphere of WASP-17b.
+6.2.4
+
+Contextualising Molecular Detections
+
+Table 10 lists the derived sigma significances (e.g., Benneke &
+Seager 2013) for each retrieval highlighted in Figure 12, obtained
+via Bayesian model comparisons (see Trotta 2008). We confirm the
+presence of H2 O in WASP-17b’s atmosphere (to > 7 𝜎 confidence)
+and report evidence of CO2 absorption (> 3 𝜎), and conclude that
+the detection of H2 O and the inference of CO2 is robust across all
+our considered retrievals. We also see tentative evidence of CH4 in
+the A and C retrievals (∼ 2 𝜎).
+Our detection of H2 O is largely driven by the precise
+WFC3/G141 data, as seen for other hot Jupiters with similarly highquality WFC3 spectra (e.g. Deming et al. 2013; Wakeford et al.
+2018). We also benefit from the extended wavelength coverage provided by WFC3/G102, which allows us to probe multiple H2 O
+features, similarly seen in the atmospheres of planets such as HATP-26b (Wakeford et al. 2017), WASP-39b (Wakeford et al. 2018)
+and WASP-107b (Spake et al. 2018). Our evidence of CO2 , meanMNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+Table 10. Sigma confidence levels of detections of H2 O, CO2 , and CH4
+absorption features for the three POSEIDON retrievals presented in Figure
+12. For full details on species considered in each retrieval, see Table 8.
+
+H2 O
+CO2
+CH4
+
+A
+
+B
+
+C
+
+7.90
+3.17
+2.03
+
+8.19
+3.88
+<1.0
+
+8.17
+3.98
+2.30
+
+while, arises from the large offset between the two Spitzer IRAC
+photometric points. WASP-17b therefore joins WASP-127b (Spake
+et al. 2021) as one of the only two exoplanets known to exhibit
+evidence of CO2 absorption. Without the inclusion of optical data
+(see Section 6.2.1) we see no change in the statistical significance of
+the detected molecules, confirming that our detection of H2 O and
+CO2 are driven by the WFC3/IR and Spitzer data.
+While the evidence of carbon species places WASP-17b
+amongst a rare collection of atmospheres, the lack of IR wavelength coverage currently available limits the properties which can
+inferred from this evidence, and in the case of WASP-17b, such evidence is also statistically tentative. In the near future, the GTO-1353
+observations of WASP-17b with JWST will obtain the complete
+transmission spectrum of the atmosphere across 0.6–14 𝜇m, filling
+in the missing IR coverage. Such a transmission spectrum should
+be able to confirm the tentative evidence of carbon species, and will
+likely obtain significantly improved constraints on all atmospheric
+properties, however the specific predictions are beyond the scope of
+this work and will be explored in a future study.
+
+7
+
+CONCLUSIONS
+
+We have presented a consistent and comprehensive analysis of new
+HST WFC3/IR and a reanalysis of existing HST STIS and Spitzer
+IRAC observations of the atmosphere of WASP-17b. We take advantage of the implementation of WFC3’s spatial scanning mode,
+along with the many advances in analysis techniques developed in
+recent years to produce a precise transmission spectrum of WASP17b from 0.3–5 𝜇m. With our spatial scan mode observations, we
+achieve average uncertainties for WFC3/G141 of 120 ppm, a marked
+improvement over previous observations of WASP-17b with this
+instrument. Across our entire spectrum, we achieve an average uncertainty of 272 ppm. We also leverage the long temporal baseline provided by TESS observations in order to refine the orbital
+ephemerides of WASP-17b, resulting in a precise orbital period of
+3.73548546 ± 0.00000027 d.
+We interpret the measured atmosphere of WASP-17b with an
+extensive suite of retrieval analyses under both free and equilibrium
+chemistry using the POSEIDON and ATMO retrieval codes respectively. The data results in bimodal solutions, with high and low
+metallicity modes plausible, demonstrating the importance of utilising multiple statistics for model selection.
+We find that WASP-17b is best fit by an isothermal P-T profile,
+consistent with a ∼ 1200±200𝐾 limb temperature, and requires both
+a uniform cloud deck and wavelength-dependent scattering aerosol
+prescription, with a super-Rayleigh gradient. Stellar activity has
+no discernible impact on the observed transmission spectrum, in
+agreement with prior observations of the host WASP-17 (Sing et al.
+2016; Khalafinejad et al. 2018).
+We detect absorption due to H2 O at > 7 𝜎 and find evidence
+of absorption due to CO2 at > 3 𝜎. We find no evidence of absorpMNRAS 000, 1–21 (2021)
+
+19
+
+tion due to Na i or K i in the atmosphere of WASP-17b, likely as
+a result of the poorer precision achieved by HST STIS, which was
+negatively impacted by the partial transits observed by this instrument. Observations of WASP-17b with WFC3/UVIS which utilise
+the newly refined orbital period could enhance our understanding
+of its atmosphere, as UVIS has been seen to be able to produce
+transmission spectra from 0.2–0.8 𝜇m with superior precision and
+fewer systematics compared to STIS (Wakeford et al. 2020).
+The retrieval with the best 𝜒2 CDF results in bimodal posterior distributions for a host of model parameters, and within our full
+suite of free chemistry retrievals, a wide range of abundances for
+key species such as H2 O, CO2 and CH4 are obtained. Retrievals
+with and without the inclusion of the STIS optical data indicate that
+the current available precision at optical wavelengths prevents the
+retrieval from achieving precise constraints on the abundances of
+optical species such as Na and K. The optical data improves the
+constraints on the aerosol scattering properties towards bluer wavelengths, as both the observed spectrum and our interpretation of the
+data are dependent on these properties. This therefore highlights
+the need for panchromatic observations when accurately interpreting the transmission spectra of exoplanet atmospheres.
+Our free chemistry retrieval results potentially imply the presence of disequilibrium processes within the atmosphere of WASP17b. However, given the quality of the optical data, and the lack
+of coverage in the IR, our limited ability to place constraints on
+the retrieved abundances of detected molecules mean we can only
+infer rather than confirm this. A consistent sub-solar C/O ratio is
+retrieved in all the free chemistry cases, although we are unable
+place non-model dependent constraints on this due to the limited
+measurements which probe carbon species.
+Future planned observations with the James Webb Space Telescope as part of GTO-1353 will characterise the transmission spectrum of WASP-17b from 0.6–14 𝜇m. This additional wavelength
+coverage, higher resolution and precision will dramatically improve
+constraints on the carbon inventory of the atmosphere. When combined with the existing transmission spectrum and understanding
+of the cloud opacity presented in this work, future JWST observations should be able to distinguish between the degenerate solution
+we currently obtain, and will enable constraints to be placed upon
+key atmospheric chemical species that will help to trace the formation and evolution of WASP-17b and the processes shaping its
+atmosphere today.
+
+ACKNOWLEDGEMENTS
+We thank the anonymous referee for their helpful suggestions and
+comments. We also thank T.J. Wilson for useful discussions on the
+statistics of retrieval comparison. This work is based on observations made with the NASA/ESA Hubble Space Telescope, HST-GO14918 and GO-12473, that were obtained at the Space Telescope
+Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc. We thank J-M Desert for use of
+data from their Spitzer program 90092. L. Alderson acknowledges
+funding from STFC grant ST/W507337/1 and from the University of
+Bristol School of Physics PhD Scholarship Fund. N.K.L and R.J.M
+acknowledge support from NASA grant 80NSSC20K0586 issued
+through the James Webb Space Telescope (JWST) Guaranteed Time
+Observer Program to the JWST Telescope Scientist Team.
+Author contributions: L. Alderson led the data analysis, interpretation, and write-up of this study. H.R. Wakeford conducted
+the STIS analysis. E. M. May conducted the analysis of the Spitzer
+
+20
+
+L. Alderson et al.
+
+IRAC data. L. Alderson and D. Grant conducted the analysis on
+the TESS data and fitting of the orbital period with insight from K.
+Stevenson. L. Alderson, R. MacDonald, H.R. Wakeford, and D.K.
+Sing conducted the retrieval analysis. L. Alderson and J. Fowler developed the data extraction pipeline. J. Goyal consulted on the use
+of forward models used in this study. H.R. Wakeford conceived and
+proposed the study along with, N.K. Lewis, D.K. Sing, N.E. Batalha,
+M. Clampin and T. Kataria. H.R. Wakeford and N.K. Lewis advised
+throughout the study. All authors read and approved the manuscript.
+
+DATA AVAILABILITY
+All HST and TESS data are available through MAST6 . WFC3
+G102 and G141 data can be found on MAST as part of HST GO14918 (PI. H.R. Wakeford) visits 1 and 32. Please note the pointing
+failed during visit 2 of this program resulting in unusable data.
+STIS/G430L and G750L data can be found on MAST as part of GO12473 (PI. D.K. Sing) visits 5, 6, and 19. WASP-17 was measured
+with TESS in sector 12 and 38 with corrected light curves available
+through MAST. Spitzer IRAC data is part of program 90092 (PI
+J-M, Desert) and can be found through IPAC.
+
+SOFTWARE USED
+This analysis made use of components of the IDL Astronomy
+Users Library (Landsman 1995) and the Python packages: NumPy
+(Oliphant 2006), SciPy (Virtanen et al. 2019), MatPlotLib (Caswell
+et al. 2019), AstroPy (Astropy Collaboration et al. 2018), and
+Photutils (Bradley et al. 2019), Batman (Kreidberg 2015), exoctk
+(Bourque et al. 2021), lightkurve (Lightkurve Collaboration et al.
+2018), emcee (Foreman-Mackey et al. 2013), celerite (ForemanMackey et al. 2017; Foreman-Mackey 2018), PyMultinest (Buchner
+et al. 2014b). This research made use of ExoTiC-ISM (Laginja &
+Wakeford 2020), a software package for marginalised transit parameters, which was developed based on the work by Wakeford et al.
+(2016).
+
+REFERENCES
+Agol E., Fabrycky D. C., 2018, Transit-Timing and Duration Variations for the Discovery and Characterization of Exoplanets. p. 7,
+doi:10.1007/978-3-319-55333-7_7
+Akaike H., 1974, IEEE Transactions on Automatic Control, 19, 716
+Alam M. K., et al., 2018, AJ, 156, 298
+Alam M. K., et al., 2020, arXiv e-prints, p. arXiv:2011.06424
+Alam M. K., et al., 2021, ApJ, 906, L10
+Alderson L., et al., 2020, MNRAS, 497, 5182
+Amundsen D. S., Baraffe I., Tremblin P., Manners J., Hayek W., Mayne N. J.,
+Acreman D. M., 2014, A&A, 564, A59
+Anderson D. R., et al., 2010, ApJ, 709, 159
+Anderson D. R., et al., 2011, MNRAS, 416, 2108
+Astropy Collaboration et al., 2018, AJ, 156, 123
+Barstow J. K., Aigrain S., Irwin P. G. J., Sing D. K., 2017, ApJ, 834, 50
+Barstow J., Garland R., Line M., Rocchetto M., Waldmann I., 2018, in
+European Planetary Science Congress. pp EPSC2018–467
+Barstow J. K., Changeat Q., Chubb K. L., Cubillos P. E., Edwards B., MacDonald R. J., Min M., Waldmann I. P., 2022, Experimental Astronomy,
+Baudino J.-L., Mollière P., Venot O., Tremblin P., Bézard B., Lagage P.-O.,
+2017, ApJ, 850, 150
+
+6
+
+exo.MAST.STScI/WASP-17b
+
+Benneke B., Seager S., 2013, ApJ, 778, 153
+Bento J., et al., 2014, MNRAS, 437, 1511
+Bourque M., et al., 2021, The Exoplanet Characterization Toolkit (ExoCTK),
+doi:10.5281/zenodo.4556063
+Bradley
+L.,
+et
+al.,
+2019,
+astropy/photutils:
+v0.7.2,
+doi:10.5281/zenodo.3568287,
+https://doi.org/10.5281/
+zenodo.3568287
+Bruno G., et al., 2020, MNRAS, 491, 5361
+Buchner J., et al., 2014a, A&A, 564, A125
+Buchner J., et al., 2014b, A&A, 564, A125
+Campo C. J., et al., 2011, ApJ, 727, 125
+Carter A. L., et al., 2020, MNRAS, 494, 5449
+Caswell T. A., et al., 2019, matplotlib/matplotlib v3.1.0,
+doi:10.5281/zenodo.2893252
+Charbonneau D., Brown T. M., Noyes R. W., Gilliland R. L., 2002, ApJ,
+568, 377
+Chen G., et al., 2018, A&A, 616, A145
+Claret A., 2000, A&A, 363, 1081
+Colón K. D., et al., 2020, AJ, 160, 280
+Cooper C. S., Showman A. P., 2006, ApJ, 649, 1048
+Cubillos P., et al., 2013, ApJ, 768, 42
+Deming D., et al., 2013, ApJ, 774, 95
+Demory B.-O., Gillon M., Madhusudhan N., Queloz D., 2016a, MNRAS,
+455, 2018
+Demory B.-O., et al., 2016b, Nature, 532, 207
+Dymont A. H., Yu X., Ohno K., Zhang X., Fortney J. J., 2021, arXiv e-prints,
+p. arXiv:2112.06173
+Eastman J., Siverd R., Gaudi B. S., 2010, PASP, 122, 935
+Eistrup C., Walsh C., van Dishoeck E. F., 2018, A&A, 613, A14
+Espinoza N., Fortney J. J., Miguel Y., Thorngren D., Murray-Clay R., 2017,
+ApJ, 838, L9
+Evans T. M., et al., 2016, ApJ, 822, L4
+Fazio G. G., et al., 2004, ApJS, 154, 10
+Feroz F., Hobson M. P., 2008, MNRAS, 384, 449
+Feroz F., Hobson M. P., Bridges M., 2009, MNRAS, 398, 1601
+Feroz F., Hobson M. P., Cameron E., Pettitt A. N., 2019, The Open Journal
+of Astrophysics, 2, 10
+Fisher C., Heng K., 2018, MNRAS, 481, 4698
+Fleury B., Gudipati M. S., Henderson B. L., Swain M., 2019, ApJ, 871, 158
+Foreman-Mackey D., 2018, Research Notes of the American Astronomical
+Society, 2, 31
+Foreman-Mackey D., Hogg D. W., Lang D., Goodman J., 2013, PASP, 125,
+306
+Foreman-Mackey D., Agol E., Ambikasaran S., Angus R., 2017, AJ, 154,
+220
+Fortney J. J., Lodders K., Marley M. S., Freedman R. S., 2008, ApJ, 678,
+1419
+Fraine J., et al., 2014, Nature, 513, 526
+Fu G., Deming D., Knutson H., Madhusudhan N., Mandell A., Fraine J.,
+2017, ApJ, 847, L22
+Fu G., et al., 2021, AJ, 162, 108
+Gao P., et al., 2020, Nature Astronomy, 4, 951
+Gibson N. P., et al., 2012, Monthly Notices of the Royal Astronomical
+Society, 422, 753–760
+Gillon M., et al., 2017, A&A, 601, A117
+Goyal J. M., et al., 2018, MNRAS, 474, 5158
+Goyal J. M., et al., 2020, MNRAS, 498, 4680
+Heng K., Lyons J. R., 2016, ApJ, 817, 149
+Huitson C. M., Sing D. K., Vidal-Madjar A., Ballester G. E., Lecavelier des
+Etangs A., Désert J.-M., Pont F., 2012, MNRAS, 422, 2477–2488
+Iyer A. R., Swain M. R., Zellem R. T., Line M. R., Roudier G., Rocha G.,
+Livingston J. H., 2016, ApJ, 823, 109
+John T. L., 1988, A&A, 193, 189
+Karman T., et al., 2019, Icarus, 328, 160
+Kataria T., Sing D. K., Lewis N. K., Visscher C., Showman A. P., Fortney
+J. J., Marley M. S., 2016, ApJ, 821, 9
+Khalafinejad S., et al., 2018, A&A, 618, A98
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+Kirk J., Wheatley P. J., Louden T., Skillen I., King G. W., McCormac J.,
+Irwin P. G., 2018, MNRAS, 474, 876
+Kitzmann D., Heng K., 2018, MNRAS, 475, 94
+Kreidberg L., 2015, PASP, 127, 1161
+Kreidberg L., et al., 2014, Nature, 505, 69–72
+Kuntschner H., Bushouse H., Kümmel M., Walsh J. R., 2009a, WFC3 SMOV
+proposal 11552: Calibration of the G141 grism, Space Telescope WFC
+Instrument Science Report
+Kuntschner H., Bushouse H., Kümmel M., Walsh J. R., 2009b, WFC3 SMOV
+proposal 11552: Calibration of the G102 grism, Space Telescope WFC
+Instrument Science Report
+Laginja I., Wakeford H. R., 2020, Journal of Open Source Software, 5, 2281
+Landsman W. B., 1995, in Shaw R. A., Payne H. E., Hayes J. J. E., eds, Astronomical Society of the Pacific Conference Series Vol. 77, Astronomical
+Data Analysis Software and Systems IV. p. 437
+Lanotte A. A., et al., 2014, A&A, 572, A73
+Lavvas P. P., Coustenis A., Vardavas I. M., 2008, Planet. Space Sci., 56, 27
+Lavvas P., Koskinen T., Yelle R. V., 2014, ApJ, 796, 15
+Lewis N. K., et al., 2020, ApJ, 902, L19
+Liddle A. R., 2007, Mon. Not. R. Astron. Soc., 377, L74
+Lightkurve Collaboration et al., 2018, Lightkurve: Kepler and TESS
+time series analysis in Python, Astrophysics Source Code Library
+(ascl:1812.013)
+Line M. R., Parmentier V., 2016, ApJ, 820, 78
+Lodders K., Fegley B., 2002, Icarus, 155, 393
+MacDonald R. J., 2019, PhD thesis, University of Cambridge,
+doi:10.17863/CAM.44898
+MacDonald R. J., Madhusudhan N., 2017, MNRAS, 469, 1979
+Madhusudhan N., Seager S., 2009, ApJ, 707, 24
+Madhusudhan N., Amin M. A., Kennedy G. M., 2014, ApJ, 794, L12
+Madhusudhan N., Apai D., Gandhi S., 2016, arXiv e-prints, p.
+arXiv:1612.03174
+Magic Z., Chiavassa A., Collet R., Asplund M., 2015, A&A, 573, A90
+Mandell A. M., Haynes K., Sinukoff E., Madhusudhan N., Burrows A.,
+Deming D., 2013, ApJ, 779, 128
+May E. M., Stevenson K. B., 2020, AJ, 160, 140
+May E. M., Gardner T., Rauscher E., Monnier J. D., 2018, arXiv e-prints, p.
+arXiv:1809.10211
+McCullough P. R., Crouzet N., Deming D., Madhusudhan N., 2014, ApJ,
+791
+Mendonça J. M., Malik M., Demory B.-O., Heng K., 2018, AJ, 155, 150
+Mollière P., et al., 2020, A&A, 640, A131
+Mordasini C., van Boekel R., Mollière P., Henning T., Benneke B., 2016,
+ApJ, 832, 41
+Moses J. I., et al., 2011, ApJ, 737, 15
+Moses J. I., Madhusudhan N., Visscher C., Freedman R. S., 2013, ApJ, 763,
+25
+Nikolov N., et al., 2014, MNRAS, 437, 46
+Nikolov N., et al., 2015, MNRAS, 447, 463
+Nikolov N., Sing D. K., Gibson N. P., Fortney J. J., Evans T. M., Barstow
+J. K., Kataria T., Wilson P. A., 2016, ApJ, 832, 191
+Öberg K. I., Murray-Clay R., Bergin E. A., 2011, ApJ, 743, 1
+Oliphant T., 2006, NumPy: A guide to NumPy, USA: Trelgol Publishing,
+http://www.numpy.org/
+Oshagh M., Santos N. C., Ehrenreich D., Haghighipour N., Figueira P.,
+Santerne A., Montalto M., 2014, A&A, 568
+Pakhomov Y., Piskunov N., Ryabchikova T., 2017, in Balega Y. Y., Kudryavtsev D. O., Romanyuk I. I., Yakunin I. A., eds, Astronomical Society of
+the Pacific Conference Series Vol. 510, Stars: From Collapse to Collapse. p. 518 (arXiv:1710.10854)
+Pinhas A., Madhusudhan N., Gandhi S., MacDonald R., 2019, MNRAS,
+482, 1485
+Prinn R. G., Barshay S. S., 1977, Science, 198, 1031
+Rackham B., et al., 2017, The Astrophysical Journal, 834, 151
+Rathcke A. D., et al., 2021, AJ, 162, 138
+Ricker G. R., et al., 2014, Journal of Astronomical Telescopes, Instruments,
+and Systems, 1, 014003
+Sedaghati E., et al., 2016, A&A, 596, A47
+MNRAS 000, 1–21 (2021)
+
+21
+
+Sheppard K. B., et al., 2021, AJ, 161, 51
+Sing D. K., 2010, A&A, 510, A21
+Sing D. K., et al., 2011, MNRAS, 416, 1443
+Sing D. K., et al., 2013, MNRAS, 436, 2956
+Sing D. K., et al., 2015, MNRAS, 446, 2428
+Sing D. K., et al., 2016, Nature, 529, 59
+Smith J. C., et al., 2012, Publications of the Astronomical Society of the
+Pacific, 124, 1000
+Sotzen K. S., et al., 2020, AJ, 159, 5
+Southworth J., 2012, MNRAS, 426, 1291
+Spake J. J., et al., 2018, Nature, 557, 68
+Spake J. J., et al., 2021, MNRAS, 500, 4042
+Steinrueck M. E., Parmentier V., Showman A. P., Lothringer J. D., Lupu
+R. E., 2019, ApJ, 880, 14
+Stevenson K. B., 2016, ApJ, 817, L16
+Stevenson K. B., et al., 2012, ApJ, 754, 136
+Tennyson J., et al., 2016, Journal of Molecular Spectroscopy, 327, 73
+Tremblin P., Amundsen D. S., Mourier P., Baraffe I., Chabrier G., Drummond B., Homeier D., Venot O., 2015, ApJ, 804, L17
+Triaud A. H. M. J., et al., 2010, A&A, 524, A25
+Trotta R., 2008, Contemporary Physics, 49, 71
+Tsiaras A., et al., 2018, AJ, 155, 156
+Virtanen
+P.,
+et
+al.,
+2019,
+scipy/scipy:
+SciPy
+1.2.1,
+doi:10.5281/zenodo.2560881
+Visscher C., Lodders K., Fegley Bruce J., 2010, ApJ, 716, 1060
+Wakeford H. R., Sing D. K., Evans T., Deming D., Mandell A., 2016, ApJ,
+819, 10
+Wakeford H. R., et al., 2017, Science, 356, 628
+Wakeford H. R., et al., 2018, AJ, 155, 29
+Wakeford H. R., Wilson T. J., Stevenson K. B., Lewis N. K., 2019, Research
+Notes of the AAS, 3, 7
+Wakeford H. R., et al., 2020, AJ, 159, 204
+Weaver I. C., et al., 2021, arXiv e-prints, p. arXiv:2104.04101
+Welbanks L., Madhusudhan N., Allard N. F., Hubeny I., Spiegelman F.,
+Leininger T., 2019, ApJ, 887, L20
+Wilson T. J., 2021, Research Notes of the American Astronomical Society,
+1, 1
+Wilson J., et al., 2020, MNRAS, 497, 5155
+Wood P. L., Maxted P. F. L., Smalley B., Iro N., 2011, MNRAS, 412, 2376
+Yu X., et al., 2021, Nature Astronomy, 5, 822
+Zahnle K., Marley M. S., Freedman R. S., Lodders K., Fortney J. J., 2009,
+ApJ, 701, L20–L24
+Zhou G., Bayliss D. D. R., 2012, MNRAS, 426, 2483
+Zhou Y., Apai D., Lew B. W. P., Schneider G., 2017, AJ, 153, 243
+ter Braak C. J. F., 2006, Statistics and Computing, 16, 239
+
+APPENDIX A: ADDITIONAL LIGHT CURVE FIGURES
+In this appendix we show the individual light curves from each of
+our datasets and the associated spectroscopic channels.
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+L. Alderson et al.
+
+22
+
+Sector 12
+
+Sector 38
+
+Normalised Flux
+
+Normalised Flux
+
+1.01
+1.00
+0.99
+0.98
+1.01
+
+1630
+
+1635
+
+1640
+
+1645
+
+1650
+
+2335
+
+2340
+
+1630
+
+1635
+1640
+1645
+Time (BJD - 2457000)
+
+1650
+
+2335
+
+2340
+
+2345
+
+2350
+
+2355
+
+2360
+
+2345
+2350
+2355
+Time (BJD - 2457000)
+
+2360
+
+1.00
+0.99
+0.98
+
+Residuals
+
+Normalised Flux
+
+1.010
+1.005
+1.000
+0.995
+0.990
+0.985
+0.980
+0.005
+0.000
+0.005
+
+0.075
+
+0.050
+
+0.025
+
+0.075
+
+0.050
+
+0.025
+
+0.000
+
+0.025
+
+0.050
+
+0.075
+
+0.000
+
+0.025
+
+0.050
+
+0.075
+
+Phase
+
+Figure A1. Transit light curves of WASP-17b obtained by TESS. Top: Raw light curves for Sector 12 (left) and Sector 38 (right). The unbinned flux is shown
+by the black data points while the binned flux is shown in blue. The systematic model is given by the black line. Middle: Detrended light curves for Sector 12
+(left) and Sector 38 (right). The unbinned flux is shown by the black data points while the binned flux is shown in blue. The transit model is given by the black
+line. Bottom: Phase folded transit light curve of WASP-17b for both Sectors 12 and 38 along with residuals.
+
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+
+1.00
+
+Normalised Flux
+
+0.95
+
+0.90
+
+0.85
+
+0.80
+
+0.025 0.000 0.025
+
+0.025 0.000 0.025
+
+Phase
+
+8197Å
+
+581ppm
+
+8388Å
+
+515ppm
+
+8578Å
+
+479ppm
+
+8780Å
+
+467ppm
+
+8994Å
+
+356ppm
+
+9279Å
+
+387ppm
+
+9576Å
+
+467ppm
+
+9766Å
+
+433ppm
+
+9921Å
+
+440ppm
+
+10123Å
+
+514ppm
+
+10337Å
+
+515ppm
+
+10527Å
+
+444ppm
+
+10717Å
+
+415ppm
+
+10908Å
+
+501ppm
+
+11110Å
+
+415ppm
+
+23
+
+0.025 0.000 0.025
+
+Figure A2. Spectroscopic light curves of WASP-17b from WFC3/G102 visit 32. Left: Raw light curves. Middle: Corrected light curves and best fit model
+obtained with an ExoTiC-ISM routine. Right: Corrected light curve residuals. The central wavelength and standard deviation of the residuals for each wavelength
+bin are shown below the corresponding residuals.
+
+MNRAS 000, 1–21 (2021)
+
+L. Alderson et al.
+
+24
+
+1.00
+
+Normalised Flux
+
+0.95
+
+0.90
+
+0.85
+
+11380Å
+
+414ppm
+
+14104Å
+
+470ppm
+
+11584Å
+
+398ppm
+
+14308Å
+
+400ppm
+
+11788Å
+
+374ppm
+
+14512Å
+
+468ppm
+
+11970Å
+
+442ppm
+
+14694Å
+
+447ppm
+
+12174Å
+
+363ppm
+
+14876Å
+
+420ppm
+
+12379Å
+
+334ppm
+
+15080Å
+
+390ppm
+
+12560Å
+
+324ppm
+
+15284Å
+
+418ppm
+
+12855Å
+
+257ppm
+
+15466Å
+
+472ppm
+
+13150Å
+
+436ppm
+
+15648Å
+
+412ppm
+
+13332Å
+
+391ppm
+
+15852Å
+
+410ppm
+
+13514Å
+
+415ppm
+
+16056Å
+
+502ppm
+
+13718Å
+
+438ppm
+
+16238Å
+
+509ppm
+
+13922Å
+
+452ppm
+
+0.80
+
+0.025 0.000 0.025
+
+0.0250.000 0.025
+
+Phase
+
+0.025 0.000 0.025
+
+0.025 0.000 0.025
+
+0.0250.000 0.025
+
+Phase
+
+0.025 0.000 0.025
+
+Figure A3. Spectroscopic light curves of WASP-17b from WFC3/G141 visit 1. For details see Figure A2.
+
+3400Å
+4050Å
+4275Å
+4425Å
+
+0.95
+
+Normalised Flux
+
+4625Å
+4796Å
+4861Å
+
+0.90
+
+4941Å
+5050Å
+5175Å
+
+0.85
+
+5325Å
+5450Å
+5550Å
+5649Å
+
+0.80
+
+0.05
+
+0.00
+
+0.05
+
+0.00
+
+Phase
+
+0.05
+
+675
+ppm
+1351
+ppm
+657
+ppm
+620
+ppm
+335
+ppm
+611
+ppm
+826
+ppm
+639
+ppm
+462
+ppm
+501
+ppm
+432
+ppm
+640
+ppm
+676
+ppm
+1223
+ppm
+
+0.00
+
+1.00
+
+3400Å
+4050Å
+4275Å
+4425Å
+
+0.95
+
+4625Å
+
+Normalised Flux
+
+1.00
+
+4796Å
+4861Å
+
+0.90
+
+4941Å
+5050Å
+5175Å
+
+0.85
+
+5325Å
+5450Å
+5550Å
+5649Å
+
+0.80
+
+0.05
+
+0.00
+
+0.05
+
+0.00
+
+Phase
+
+0.05
+
+1139
+ppm
+883
+ppm
+702
+ppm
+637
+ppm
+548
+ppm
+860
+ppm
+736
+ppm
+682
+ppm
+692
+ppm
+630
+ppm
+506
+ppm
+760
+ppm
+537
+ppm
+858
+ppm
+
+0.00
+
+Figure A4. Spectroscopic light curves of WASP-17b from STIS/G430L visit 5 (left) and visit 6 (right). For details see Figure A2.
+
+MNRAS 000, 1–21 (2021)
+
+Atmospheric Transmission Spectrum of WASP-17b
+
+1.000
+0.975
+
+Normalised Flux
+
+0.950
+0.925
+0.900
+0.875
+0.850
+0.825
+0.025 0.000
+
+0.025 0.000 0.025
+
+Phase
+
+5500Å
+
+384ppm
+
+5794Å
+
+570ppm
+
+5893Å
+
+1716ppm
+
+6124Å
+
+385ppm
+
+6525Å
+
+283ppm
+
+6899Å
+
+398ppm
+
+7380Å
+
+430ppm
+
+7684Å
+
+940ppm
+
+7954Å
+
+457ppm
+
+8500Å
+
+541ppm
+
+9100Å
+
+542ppm
+
+9850Å
+
+854ppm
+
+0.025 0.000
+
+Figure A5. Spectroscopic light curves of WASP-17b from STIS/G750L visit 19. For details see Figure A2.
+
+MNRAS 000, 1–21 (2021)
+
+25
+
+

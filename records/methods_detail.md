@@ -373,6 +373,19 @@ Decisions on the G395H recipe (the maintainer accepted the recommendations):
 - All orbits are circular.
   - Barat et al. 2026 fix a small eccentricity for TOI-1130b. Other papers were not checked for this.
 
+- **A visit without a complete transit.** HD 209458b MIRI 2667/51 holds the ingress and 19 % of the full transit
+  (Chubb et al. 2026, arXiv:2606.00177, section 2). Published practice, each read in
+  `records/reduction_recipe_notes/downloads/`:
+  - Chubb et al. 2026, section 3.3: period, inclination 86.71 deg, a/R* 8.78 and the mid-transit time
+    2460140.48408 are fixed; the paper names no source for them. Its retrieval uses the spectrum, and needs a
+    "relatively large shift" against NIRCam that it links to the partial transit (section 4.3).
+  - HIP 67522 b (arXiv:2409.16355, no egress): priors on a/R* and inclination from TESS.
+  - TOI-125 c (arXiv:2609.35607, first 70 % of the transit): the orbit fixed from a global fit.
+  - GJ 357 b (arXiv:2505.24462, no ingress): a prior on the mid-transit time from the ephemeris; with wide priors
+    the orbit came out wrong by more than 3 sigma.
+  - WASP-17b with STIS (arXiv:2203.02434, no egress): a/R* and inclination fixed to literature values.
+  - No paper measures the bias of the spectrum from a partial transit.
+
 ### Light curves
 
 - The baseline is a line in time, with an exponential ramp added where the white light curve prefers it by a BIC
