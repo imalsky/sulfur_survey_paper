@@ -21,12 +21,30 @@ Zenodo refuses this machine, so these were downloaded by hand and are kept, untr
 | 15097695 | Meech et al. 2025, TrES-4b (BOWIE-ALIGN) | all six archives; `extraction_input_files/` unpacked | Eureka! Stage 1-6 files, with separate white-light fit files |
 | 8264964 | Bell et al. 2023, WASP-80b NIRCam F322W2 | the 14 control files | Eureka! Stage 1-6 files for the transit and the eclipse |
 | 10161743 | Carter, May et al. 2024, WASP-39b (ERS data synthesis) | the archive; control files unpacked to `control_files/` | Eureka! Stage 4 files per mode and binning, the joint white-light fit (juliet), the time-series spectra and the transmission spectra |
+| 14503925 | Mayo et al. 2025, WASP-166b (G395M and SOSS) | the archive; the readme and `2._Data_Reduction/2.2._NIRSpec/` unpacked | Eureka! Stage 2-6 files of three G395M binnings (R = 100, constant 0.018 um, 2.2 pixel) and their Stage 6 spectrum tables. No light curves and no Stage 1 file: Stage 1 is the MAST rate files. The SOSS part holds Stage 4-6 files only (Stages 1-3 were made with Ahsoka) |
 
 Four more records named by the BOWIE-ALIGN summary paper (arXiv:2612.07154, data availability) are in hand:
 18682265 (HAT-P-30b, Claringbold et al. 2026), 15430203 (WASP-94Ab, Ahrer et al. 2025), 18864528 (NGTS-2b,
 Fairman et al. 2026) and 17092001 (KELT-7b, Ahrer et al. 2025). Only the HAT-P-30b record holds Eureka! control
 files (Stages 1-5 per detector, unpacked to `zenodo_18682265/unpacked/eureka/Eureka_extraction_files/`); the
 archives of the other three hold no `.ecf` or `.epf` file [M, member lists].
+
+The WASP-166b record is the only complete public Eureka! recipe for G395M that covers a survey visit [M, files
+read]. Its constant-width files (`S2_thru_S6_v81`) differ from the BOWIE-ALIGN recipe in these ways:
+
+- Stage 1 is the default jwst pipeline (MAST rate files made with jwst 1.13.3), with no group-level background
+  step.
+- Stage 3: `window_len 1`, so the median frame is not smoothed and its outlier test never runs; `p7thresh 10`,
+  `p3thresh 2.5`, `bg_thresh [10,10]`, `xwindow [668,2047]`, `ywindow [0,31]`.
+- Stage 4: a hand-built column mask, `mask_columns [1084, 1085, 1094, 1095, 1096, 1097, 1098, 1239, 1586, 1587]`
+  (the paper: built from "evidence of bad pixel columns in the 2D light curves"); integrations clipped at 3 sigma
+  in a 5-point box.
+- Stage 5: nested sampling (dynesty, 2000 live points); the orbit fixed (period 5.44354215 d, t0 60325.7213,
+  inclination 88.40 deg, a/R* 11.57); both limb-darkening coefficients free in U(0, 1); a linear baseline plus
+  linear terms in the trace position and width (`ypos`, `ywidth`); the first integration clipped.
+- The paper used Eureka! v0.10. Its Stage 4 has no automatic column-outlier test (`mad_sigma` came later), and
+  its gain-map cut is the same code as in 1.4, with the one-pixel shift [M, v0.10 and commit e8ea1d1c sources,
+  `bright2flux.py`]. Commit e8ea1d1c is the version the WASP-15b and KELT-7b papers name.
 
 `bowie_align_settings.py` prints the HAT-P-30b, WASP-15b and TrES-4b settings beside this survey's templates
 (`bowie_align_settings.log`). What it shows:
