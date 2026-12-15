@@ -31,7 +31,8 @@
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
   between its detectors near 3.7-3.8 um.
 - **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 21 in all.
-- **Published data used** is the NIRISS SOSS and MIRI LRS spectra that go into the fit as published.
+- **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
+  published until our own reduction of that mode passes ("Data").
 - **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
   named person has not published the spectrum.
 
@@ -90,10 +91,14 @@ be added later:
 
 ## Data
 
-- We reduce every published NIRSpec and NIRCam grism transit of the 15 planets with Eureka!, at R = 100, following
-  the BOWIE-ALIGN recipe (Ahrer et al. 2026).
-- NIRISS SOSS and MIRI LRS use their published spectra for now. We will reduce the published MIRI visits in
-  house after NIRSpec and NIRCam, and then test SOSS on one visit (WASP-39b).
+- We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
+  NIRISS SOSS and MIRI LRS, 30 visits in all. The NIRSpec recipe is BOWIE-ALIGN's (Ahrer et al. 2026).
+- The modes are done in this order: G395H and G395M, NIRCam, PRISM, MIRI LRS, NIRISS SOSS. A mode's spectra enter
+  a fit only after its known-answer visit passes. Until then the fit uses the published SOSS and MIRI spectra.
+- Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
+  its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
+- A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
+  for one planet.
 - **Warning: MIRI LRS past 10 um needs great care.** The published WASP-39b spectrum drops abruptly at 10 um.
   Powell et al. 2024 call the drop unexplained, and no model fits it, ours included.
   - An in-house MIRI spectrum is not accepted past 10 um until the checks in `records/methods_detail.md`
@@ -226,7 +231,7 @@ No paper is behind these:
 - The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
 - S/O may be only a limit for the four planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
-- Only the NIRSpec and NIRCam spectra are reduced uniformly.
+- Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
 - Tint is a deep-temperature parameter, not a measurement of interior heat. For a cold deep column with strong
   mixing the 100 bar chemistry bottom is wrong: by 60-150 ppm for the column tested, and by more in the coldest
