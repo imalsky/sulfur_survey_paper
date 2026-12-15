@@ -307,10 +307,35 @@ Decisions on the G395H recipe (the maintainer accepted the recommendations):
 5. `ignore_low` stays unset on NRS2. All six published Stage 1 files have 600 there, which holds the trace mask
    at its column-600 position over the first 600 columns, where NRS2 has light [I, from Eureka!'s
    `group_level.py`; not measured].
-6. Each adopted setting is measured on HAT-P-30b 3838/5 before the templates change: the base run on the
-   current templates, then one change at a time, each compared with the base and with the published Eureka!
-   spectrum. The numbers go to `records/reduction_checks/results.md`.
-7. The six visits reduced before this are reduced again from raw data on the new templates.
+6. Each adopted setting was measured on HAT-P-30b 3838/5 before the templates changed: the base run, then one
+   change at a time, each compared with the base and with the published Eureka! spectrum. The four together move
+   the bins by 1.6 ppm (median) and 0.13 bin errors at most, which is the size of the chain noise (1.7 ppm) [M,
+   `records/reduction_checks/results.md` "The four settings adopted from the published control files"].
+7. The G395M window ends at column 2040 too. No G395M control file is published; 5.17 um falls on that column and
+   the bins end at 5.144 um, so no bin changes [I, from the wavelength map].
+8. The six visits reduced before this are reduced again from raw data on the new templates.
+
+### Two repairs of Eureka! 1.4
+
+- The gain map. Eureka! 1.4 cuts the CRDS gain map one row and one column away from the science subarray. The
+  driver cuts it at the plain difference of the two `SUBSTRT` keywords, as jwst's `reffile_utils` does and as
+  Eureka! does after 1.4 (its issue 901).
+- The median-frame outlier test. Eureka!'s `median_thresh` test changes no pixel of a NIRSpec frame, because the
+  row statistics become NaN in a row that holds a masked pixel, and every row holds one. The driver makes the
+  call use statistics that ignore NaN, so the test runs on every row, with the call's five passes.
+  - This one has no precedent in a published Eureka! reduction. Eureka!'s issue 903 proposes it; its developers
+    keep the shipped statistics as the default and plan to make the statistics a setting. The BOWIE-ALIGN papers
+    mask bad columns by hand instead, and Crouzet et al. 2025 find bad pixels with a running median along rows.
+  - The reason to adopt it: a hot pixel that no data-quality flag marks sat on the HAT-P-12b trace and lowered one
+    published-grid bin by 3.8 sigma. The repair removes it; the gain repair alone does not.
+  - The reason they go together: on the misplaced gain map, the clip alone made several columns 23 to 39 % noisier.
+  - What the safety rests on: `p7thresh` 60. At 10 to 20, a profile that the clip changed can make a column flip
+    between two flux levels (issue 903).
+- `median_thresh` stays 5. The published files have 3 and 5; with the test shipped as it is, neither value acted.
+- Numbers: `records/reduction_checks/results.md` "Bad pixels in the extraction".
+- Every public Eureka! NIRSpec spectrum made with release 1.4 or earlier carries the gain cut, and none ran the
+  outlier test. HAT-P-30b's spectrum moves by 3 to 5 ppm per bin under the repairs, so the known-answer
+  comparison with the BOWIE-ALIGN Eureka! spectra still holds.
 
 - The full list, with each value, is in `records/reduction_recipe_notes/public_control_files/SOURCE.md`.
 

@@ -58,18 +58,85 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - The two detectors agree on the orbit: mid-transit times 2 s apart, a/R* 6.800 and 6.788, inclination 82.71
     and 82.70 degrees.
   - The reddest published NRS2 bin (5.154-5.205 um) is not compared: it lies outside our bins.
-- **Two outlier bins, HAT-P-12b and WASP-166b (G395M)**, come from bad detector columns that the extraction keeps
-  [M, `records/reduction_checks/outlier_bins/`, the reductions before the rerun].
-  - HAT-P-12b, published bin 4.160-4.180 um: ours 18183 +- 101 ppm, Crouzet et al. 2025 18811 +- 133 ppm, -3.8 sigma
-    after the offset. Column 722 (4.1782 um) has 39 % more flux than its neighbours (93594 against a median 67150)
-    and a rough depth of 14757 ppm against 19507 +- 476 ppm for 88 neighbours. Constant extra flux dilutes the
-    transit; one such column in a 12-column bin lowers the bin by about 3 %, which is the size seen.
-  - WASP-166b, published bin 3.465-3.483 um: ours 3304 +- 41 ppm, Mayo et al. 2025 2857 +- 56 ppm, +5.8 sigma.
-    Columns 328 and 329 hold half the flux of their neighbours with 1.3 and 2.1 times their scatter; columns 330
-    and 331 have rough depths of 5096 and 3979 ppm against 2977 +- 216 ppm for 80 neighbours. The R100 science bin
-    3.448-3.483 um is 213 ppm above its neighbours for the same reason.
-  - No pipeline flag marks these columns (no masked integrations). The four settings adopted from the published
-    control files do not act on them, so the rerun is expected to keep both bins [I].
+- **Bad pixels in the extraction: two defects of Eureka! 1.4, both repaired by the driver**
+  [M, `records/reduction_checks/outlier_bins/`; every run below starts from one kept Stage 2 per visit].
+  - The symptom was two bins on the published grids, in the reductions made before the repairs.
+    - HAT-P-12b, 4.160-4.180 um: ours 18183 +- 101 ppm, Crouzet et al. 2025 18811 +- 133 ppm, -3.8 sigma after the
+      offset. Detector column 1488 (4.1782 um) holds a hot pixel on the trace: 27663 e- in the median frame
+      against about 5200 in its neighbours. Its column had a depth of 14729 ppm against about 19500 ppm around it.
+    - WASP-166b, 3.465-3.483 um: ours 3304 +- 41 ppm, Mayo et al. 2025 2857 +- 56 ppm, +5.8 sigma. Detector columns
+      1094 and 1095 held 563 and 591 e- on the trace peak against about 37000 around them.
+  - Defect 1: the gain map is cut one row and one column off (`gain_offset_test.log`). Gain-map pixels more than
+    20 % from the map's median are bad pixels, and the jwst pipeline flags most bad pixels in the science frame.
+    The two sets coincide at zero offset, not at Eureka!'s:
+
+    | Detector | Bad-gain pixels on a flagged pixel, zero offset | Same, Eureka! 1.4's offset (+1, +1) |
+    | --- | --- | --- |
+    | HAT-P-12b NRS1 (G395M) | 433 of 518 | 227 of 488 |
+    | HAT-P-30b NRS1 (G395H) | 437 of 522 | 232 of 490 |
+    | HAT-P-30b NRS2 (G395H) | 393 of 594 | 249 of 548 |
+
+    - A good pixel then gets its neighbour's gain. Where the neighbour is a bad-gain pixel (0.02 or about 3
+      e-/ADU), a trace pixel is scaled wrongly: this is the "dead" pair in WASP-166b's bin.
+    - Eureka! removed the `+ 1` after release 1.4 (its issue 901), and jwst's `reffile_utils.get_subarray_model`
+      uses the plain difference of the two `SUBSTRT` keywords. The repair hands Eureka! 1.4 the map cut that way.
+  - Defect 2: the outlier test on the median frame (`median_thresh`) changes no pixel (`median_clean_test`: 0
+    pixels at thresholds 5 and 3, in a frame where all 32 rows hold a masked pixel). astropy gives the row
+    statistics NaN at a masked pixel. The one-setting run with `median_thresh` 3 was bit-for-bit equal to its base
+    for the same reason. Eureka!'s issue 903 reports it; its developers keep the shipped statistics as default.
+    So an unflagged hot pixel stays in the extraction profile, and the extraction cannot reject it.
+  - The two repairs were measured apart and together (`repair_grid.log`; A = Eureka! 1.4 as shipped; shifts are
+    measured against A):
+
+    | Variant | HAT-P-12b hot-pixel column: depth, scatter | Columns noisier by > 5 %: H12 NRS1, H30 NRS1, H30 NRS2 |
+    | --- | --- | --- |
+    | A, as shipped | 14729 ppm, 4030 ppm | reference |
+    | Clip repair alone, five passes | 18791 ppm, 4454 ppm | 7, 6, 2 |
+    | Gain cut alone | 14498 ppm, 4081 ppm | 5, 8, 10 (and 16, 11, 25 quieter) |
+    | Both, one clip pass | 14498 ppm, 4081 ppm | 5, 7, 11 |
+    | Both, five clip passes (the driver) | 18729 ppm, 4511 ppm | 6, 8, 10 |
+
+    - The clip repair alone does harm: a misplaced gain looks like a bad pixel, the profile loses it, and the
+      extraction then masks a good peak pixel in every integration. HAT-P-12b columns 184, 452 and 624 became 23
+      to 39 % noisier, and column 92 lost 650 ppm of depth. With the gain cut right these columns are as before
+      or quieter (452: 4062 to 3444 ppm; 328: 4879 to 3445 ppm).
+    - With the gain cut right, the clip changes 434, 499 and 1492 pixels of the three median frames
+      (`clean_changes.log`). The optimal-to-box flux ratio moves by more than 1 % in 6, 1 and 10 columns. The
+      change is the same in every integration, so it cancels in a depth: the only column whose depth moves by
+      more than one of its errors is the hot-pixel column, and no column flips between flux states [M, also the
+      independent review's count].
+    - One pass misses the hot pixel, because larger outliers in its row set the first pass's limits. Five passes
+      are what the shipped call asks for.
+    - This safety rests on `p7thresh` 60: issue 903 shows flux flips at 10 to 20.
+  - The final driver (both repairs, the four adopted settings), full runs (`bins_before_after.log`,
+    `one_published_bin.log`):
+    - HAT-P-12b passes. The 4.160-4.180 um bin is 18684 +- 104 ppm. Median difference 0.42 sigma (was 0.45), no
+      bin beyond 2 sigma (was 1 of 115), error ratio 0.84, offset +20 ppm. In the R = 100 science spectrum the bin
+      4.170-4.211 um moved from 18585 to 18881 +- 77 ppm (+3.8 sigma); no other of the 58 bins moved by more than
+      0.6 sigma.
+    - HAT-P-30b passes: 0.094 and 0.174 sigma (base 0.103 and 0.175), error ratios 0.99 and 1.00, offsets +13 and
+      +12 ppm. Its science bins move by 3 and 5 ppm (median), 0.3 sigma at most.
+    - WASP-166b is not reduced again yet [I: its bin is the gain cut, since the pair of pixels is the pair that
+      the gain cut repairs in HAT-P-12b].
+  - Every reduction made before the repairs is stale. The driver refuses kept Stage 3 output of an older recipe
+    (`STAGE3_REVISION` in `reduce.py`), so each visit is reduced again from raw data.
+- **The four settings adopted from the published control files**, each alone on HAT-P-30b 3838/5 against the
+  base run (driver `298d5ff`, before the repairs) [M, runs in `scratch/`, numbers here]. Every run passes against
+  the published spectrum.
+
+  | Change | Median, largest bin change (ppm), NRS1; NRS2 | Largest in bin errors | Median difference from published, NRS1, NRS2 (sigma) |
+  | --- | --- | --- | --- |
+  | Base | | | 0.103, 0.175 |
+  | Least-squares tolerance 1e-6 | 1.6, 3.9; 1.5, 7.4 | 0.10 | 0.103, 0.165 |
+  | Window end at column 2040 | 1.5, 9.8; unchanged | 0.16 | 0.095, 0.175 |
+  | Normal priors | 0.8, 4.8; 1.6, 6.6 | 0.09 | 0.101, 0.166 |
+  | Wavelength correction on | 0 (bit for bit) | 0 | 0.103, 0.175 |
+  | All four | 1.6, 7.7 (both) | 0.13 | 0.100, 0.169 |
+  | Other chain seeds (the noise floor) | 1.3, 2.9; 1.7, 4.3 | 0.06 | 0.108, 0.172 |
+  | Clipping of the unbinned light curves (not adopted) | 3.8, 31.5; 11.2, 26.1 | 0.39 | 0.120, 0.142 |
+
+  - Clipping the unbinned light curves shifts NRS2 by -12 ppm on average and raises the white-light error
+    multipliers from 1.59 and 1.45 to 1.69 and 1.72.
 - **HAT-P-30b** also has an earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
   - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
   - An injected spectrum was recovered without bias.
