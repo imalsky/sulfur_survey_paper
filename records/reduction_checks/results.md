@@ -46,7 +46,19 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     on NRS2).
   - One difference is unexplained: our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the exoTEDRF table. The
     orbit accounts for -27 ppm and limb darkening for +14 ppm. The free offset per group absorbs the rest.
-- **HAT-P-30b** is the earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
+- **HAT-P-30b 3838/5, the known-answer run of the survey driver** (from raw data, driver at `298d5ff`, each
+  detector fitted alone) [M, `records/reduction_checks/HAT-P-30b_checks/survey_driver/compare.json`]. The reference
+  is the published Eureka! R = 100 spectrum of Claringbold et al. 2026.
+  - It passes. The median bin difference is 0.10 sigma (NRS1) and 0.17 sigma (NRS2), and no bin is beyond 2 sigma.
+  - Our errors are 1.00 times the published ones on both detectors.
+  - The constant offset is 13 ppm (NRS1) and 11 ppm (NRS2). The slope of the difference is 6 +/- 55 and -23 +/- 53
+    ppm per um.
+  - The median error multiplier is 1.29 and 1.33. The white-light fits give 1.59 and 1.45.
+  - The shortest channel chain is 43 autocorrelation times long.
+  - The two detectors agree on the orbit: mid-transit times 2 s apart, a/R* 6.800 and 6.788, inclination 82.71
+    and 82.70 degrees.
+  - The reddest published NRS2 bin (5.154-5.205 um) is not compared: it lies outside our bins.
+- **HAT-P-30b** also has an earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
   - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
   - An injected spectrum was recovered without bias.
   - The error multipliers are 1.29 and 1.33.
