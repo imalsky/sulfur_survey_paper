@@ -4,10 +4,8 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 
 ## G395H
 
-- 333 rows: 61 housekeeping, 19 inactive, 13 open, 20 ours, 220 settled
+- 333 rows: 61 housekeeping, 19 inactive, 11 open, 20 ours, 222 settled
 
-- S2 `skip_imprint_subtract`: ours ``, default ``, recipe `True x6`, other `True x24`. open: needs a test.
-- S2 `skip_msa_flagging`: ours ``, default ``, recipe `True x6`, other `True x24`. open: needs a test.
 - S2 `slit_y_high`: ours ``, default `50`, recipe `None x6`, other `50 x24`. open: needs a test. Sets the rows of the 2D cut-out.
 - S2 `slit_y_low`: ours ``, default `-1`, recipe `None x6`, other `-1 x24`. open: needs a test. Sets the rows of the 2D cut-out.
 - S3 `median_thresh`: ours `5`, default `5`, recipe `5 x6; 3 x2`, other `5 x24`. open: needs Astra.
@@ -22,10 +20,8 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 
 ## G395M
 
-- 333 rows: 61 housekeeping, 19 inactive, 13 open, 22 ours, 218 settled
+- 333 rows: 61 housekeeping, 19 inactive, 11 open, 22 ours, 220 settled
 
-- S2 `skip_imprint_subtract`: ours ``, default ``, recipe `True x6`, other `True x2`. open: needs a test.
-- S2 `skip_msa_flagging`: ours ``, default ``, recipe `True x6`, other `True x2`. open: needs a test.
 - S2 `slit_y_high`: ours ``, default `50`, recipe `None x6`, other `50 x2`. open: needs a test. Sets the rows of the 2D cut-out.
 - S2 `slit_y_low`: ours ``, default `-1`, recipe `None x6`, other `-1 x2`. open: needs a test. Sets the rows of the 2D cut-out.
 - S3 `median_thresh`: ours `5`, default `5`, recipe `5 x6; 3 x2`, other `5 x2`. open: needs Astra.

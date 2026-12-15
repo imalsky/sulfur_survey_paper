@@ -11,8 +11,8 @@ G395H+G395M,S1,p3thresh,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), sec
 G395H+G395M,S1,ramp_fit_algorithm,settled: equivalent,Eureka! 1.4 default OLS_C is the jwst default ramp fit; older control files call it 'default' [I],,
 G395H+G395M,S1,ramp_fit_max_cores,housekeeping,,,
 G395H+G395M,S1,skip_saturation,ours: the step runs on both detectors,Eureka! default; the HAT-P-30b NRS2 and TrES-4b NRS1 files skip it,one-setting run on HAT-P-30b from raw data (register test set 1),
-G395H+G395M,S2,skip_imprint_subtract,open: needs a test,Eureka! 1.4 calls this skip_imprint,the Stage 2 log shows whether the imprint step runs on a bright-object exposure,
-G395H+G395M,S2,skip_msa_flagging,open: needs a test,Eureka! 1.4 calls this skip_msaflagopen,the Stage 2 log shows whether the MSA flagging step runs on a bright-object exposure,
+G395H+G395M,S2,skip_imprint_subtract,settled: equivalent,"The step is skipped: the Stage 2 output header of WASP-166b 2062/3 (NRS_BRIGHTOBJ, jwst 2.0.1) has S_IMPRNT and S_MSAFLG = SKIPPED [M]",,
+G395H+G395M,S2,skip_msa_flagging,settled: equivalent,"The step is skipped: the Stage 2 output header of WASP-166b 2062/3 (NRS_BRIGHTOBJ, jwst 2.0.1) has S_IMPRNT and S_MSAFLG = SKIPPED [M]",,
 G395H+G395M,S2,slit_y_high,open: needs a test,ours is the Eureka! 1.4 default (50); every BOWIE-ALIGN file has None,one-setting run on HAT-P-30b from raw data (register test set 1),Sets the rows of the 2D cut-out.
 G395H+G395M,S2,slit_y_low,open: needs a test,ours is the Eureka! 1.4 default (-1); every BOWIE-ALIGN file has None,one-setting run on HAT-P-30b from raw data (register test set 1),Sets the rows of the 2D cut-out.
 G395H+G395M,S3,bg_deg,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), section 3.1: ""constant column-by-column""",,
