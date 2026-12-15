@@ -542,13 +542,18 @@ Every planet is fitted with the same model. Its parameters and priors are:
       to 250 K, and falls by 2 at 250-275 K and by 6 at 300-350 K. The best cold log likelihood of the 200 rows is
       1379.19 at the run's Tint and 1379.27, 1379.36, 1379.35 and 1379.44 at the four lower values. So the fit is
       flat down to 100 K, and the 200 K floor cut it.
-    - The check's worst shift, the 16th percentile of S/O, is -0.54 at the run's Tint, in units of the 200 rows'
-      spread. It comes from rows whose cold likelihood is several units below the warm one (5th percentile -8.4).
-      The loss of the 48 rows alone moves it by -0.02.
+    - Of the 152 rows that certify cold, 110 reproduce the run's log likelihood within 0.1, 17 are more than 1
+      below it, and one is 2.63 above it. These are the two steady states of one column that the retrieval notes
+      already record for about 11 % of the posterior.
+    - The check's worst shift, the 16th percentile of S/O, is -0.54 in units of the 200 rows' spread. It rests on
+      the one row that fits better cold: after the weighting that row carries 9 % of the weight. Without it the
+      shift is 0.00. The loss of the 48 rows alone moves it by -0.02.
+    - A bootstrap over the rows gives this shift a sampling error of 0.22. That is above the check's limit of 0.1,
+      so at 200 rows the check can fail on one row [M, `shift_noise.py`].
     - The same weighting at the four lower values gives -0.21, -0.14, -0.02 and -0.02. This mixes the Tint change
       with the warm-cold difference, so it is a hint and not a prediction for a run with a 100 K floor.
-    - The 100 K floor does not repair the failed check. Why some cold solves sit several units of log likelihood
-      under the warm ones is open, and it must be explained before the final runs.
+    - The 100 K floor does not change this. What the check should do about it is the maintainer's decision, before
+      the final runs.
   - An earlier WASP-39b fit with a 100 K floor had Tint 180 [127, 243] K.
 - The network has the H2CS (CH2S) path that makes CS2 [M, network file]. This covers sulfur chemistry on cool
   planets with methane.
