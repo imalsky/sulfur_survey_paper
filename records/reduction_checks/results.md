@@ -58,6 +58,18 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - The two detectors agree on the orbit: mid-transit times 2 s apart, a/R* 6.800 and 6.788, inclination 82.71
     and 82.70 degrees.
   - The reddest published NRS2 bin (5.154-5.205 um) is not compared: it lies outside our bins.
+- **Two outlier bins, HAT-P-12b and WASP-166b (G395M)**, come from bad detector columns that the extraction keeps
+  [M, `records/reduction_checks/outlier_bins/`, the reductions before the rerun].
+  - HAT-P-12b, published bin 4.160-4.180 um: ours 18183 +- 101 ppm, Crouzet et al. 2025 18811 +- 133 ppm, -3.8 sigma
+    after the offset. Column 722 (4.1782 um) has 39 % more flux than its neighbours (93594 against a median 67150)
+    and a rough depth of 14757 ppm against 19507 +- 476 ppm for 88 neighbours. Constant extra flux dilutes the
+    transit; one such column in a 12-column bin lowers the bin by about 3 %, which is the size seen.
+  - WASP-166b, published bin 3.465-3.483 um: ours 3304 +- 41 ppm, Mayo et al. 2025 2857 +- 56 ppm, +5.8 sigma.
+    Columns 328 and 329 hold half the flux of their neighbours with 1.3 and 2.1 times their scatter; columns 330
+    and 331 have rough depths of 5096 and 3979 ppm against 2977 +- 216 ppm for 80 neighbours. The R100 science bin
+    3.448-3.483 um is 213 ppm above its neighbours for the same reason.
+  - No pipeline flag marks these columns (no masked integrations). The four settings adopted from the published
+    control files do not act on them, so the rerun is expected to keep both bins [I].
 - **HAT-P-30b** also has an earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
   - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
   - An injected spectrum was recovered without bias.
