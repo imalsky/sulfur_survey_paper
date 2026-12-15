@@ -148,6 +148,22 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
 
   - Clipping the unbinned light curves shifts NRS2 by -12 ppm on average and raises the white-light error
     multipliers from 1.59 and 1.45 to 1.69 and 1.72.
+- **Reruns from raw data on the driver with both repairs and the four adopted settings** (commit 4d06b6b)
+  [M, `records/reduction_checks/rerun_4d06b6b/`].
+  - HAT-P-30b passes: median 0.09 sigma (NRS1) and 0.17 sigma (NRS2), no bin beyond 2 sigma, error ratio 0.99
+    and 1.00, offsets 13 and 12 ppm.
+  - WASP-166b passes on 128 bins: median 0.25 sigma, 1 bin beyond 2 sigma, error ratio 0.93, offset 42 ppm.
+  - **WASP-166b's outlier bin is not fixed.** On the published grid, 3.465-3.483 um reads 3346 +- 40 ppm against
+    2857 +- 56 ppm (Mayo et al. 2025). The science bin at 3.465 um is about 270 ppm above its neighbours.
+    - Detector columns 1096 and 1097 give depths of 5116 and 3930 ppm, against 3059 +- 275 ppm for the 80 columns
+      around them. The gain repair restored the flux of 1094 and 1095 only (`outlier_bins/w166_rerun_columns.log`).
+    - Columns 1095 and 1096 hold a pixel flagged DO_NOT_USE in all 8880 integrations, one row from the trace
+      peak (`outlier_bins/static_dq_columns.py`). Column 1097 has no flag.
+    - Mayo et al. 2025 (App. A.4) masked 10 columns by hand. Eureka!'s column test masks 3 columns at 15 sigma
+      and none of these; at its default of 7 sigma it masks 18, with 1095 and 1096.
+  - **Correlated noise in the white light curves** (`red_noise/white_beta.log`): the scatter of binned residuals
+    over the white-noise value has a median of 1.67 on WASP-166b (99th percentile of shuffled residuals 1.21),
+    and 1.19 and 1.12 on HAT-P-30b (1.23).
 - **HAT-P-30b** also has an earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
   - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
   - An injected spectrum was recovered without bias.
