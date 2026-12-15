@@ -20,7 +20,7 @@ G395H,S3,bg_hw,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), section 3.1:
 G395M,S3,bg_hw,"ours: 8, the G395H NRS1 value",,,
 G395H+G395M,S3,bg_method,ours: median on both detectors,"The paper says only ""5-sigma"". HAT-P-30b files: median (NRS1), std (NRS2)",one-setting run on HAT-P-30b from raw data (register test set 1),Eureka! 1.4 uses this key only for the scatter estimate of the background outlier rejection (background.py); with bg_deg 0 the background is the mean of the kept pixels in every case.
 G395H+G395M,S3,bg_thresh,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), section 3.1: ""5-sigma threshold ... along both the time and spatial axes""",,
-G395H+G395M,S3,median_thresh,open: needs Astra,"HAT-P-30b files: 3 (NRS1), 5 (NRS2). The value acts only with the driver's repair of the median-frame test",the bad-pixel decision of step D1,
+G395H+G395M,S3,median_thresh,settled: control files,"5 in six of the eight BOWIE-ALIGN Stage 3 files (HAT-P-30b: 3 on NRS1, 5 on NRS2). The outside review (records/reduction_recipe_notes/reviews/g395_open_choices.md, Q1) rebuilt the test on WASP-166b: at 3 it rejects 393 pixels on the central trace row, at 5 it rejects 45.",,
 G395H+G395M,S3,p3thresh,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), section 3.1: 5 sigma",,
 G395H+G395M,S3,p5thresh,inactive: not used with fittype meddata,"first audit, section 4.2",,
 G395H+G395M,S3,p7thresh,settled: control files,HAT-P-30b control files (Zenodo 18682265): 60 on both detectors,,Maintainer decision.
@@ -43,7 +43,7 @@ G395H+G395M,S4,inst_filter,settled: read from the file header,eureka lib/util.py
 G395H+G395M,S4,logg,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
 G395H+G395M,S4,teff,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
 G395H+G395M,S4,metallicity,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
-G395H+G395M,S4,mad_sigma,open: needs Astra,"Claringbold et al. 2026 (HAT-P-30b), section 3.1: ""mask columns where the count is >15 sigma from a rolling mean of 20 pixels""",Stage 4-5 of WASP-166b and HAT-P-30b at 15/20 and at Eureka!'s default 7/21 (outlier_bins/column_test_thresholds.py lists the masked columns),"Eureka! 1.4 tests the MAD against a rolling median: the nearest setting, not identical. On WASP-166b 15/20 masks 3 of 1274 columns and none in the outlier bin; 7/21 masks 18, with two of that bin's three bad columns. Mayo et al. 2025 (App. A.4) masked 10 columns by hand."
+G395H+G395M,S4,mad_sigma,open: maintainer,"Claringbold et al. 2026, section 3.1.1: ""We further manually mask columns where the count is >15 sigma from a rolling mean of 20 pixels across the frame"". That is a test on counts, done by hand; Eureka!'s key tests the time-series scatter of each column, so 15 does not implement it.",Stage 4-5 of WASP-166b and HAT-P-30b at 15/20 and at Eureka!'s default 7/21 (outlier_bins/column_test_thresholds.py lists the masked columns),"On WASP-166b 15/20 masks 3 of 1274 columns and none in the outlier bin; Eureka!'s default 7/21 masks 18, with two of that bin's three bad columns. The outside review (records/reduction_recipe_notes/reviews/g395_open_choices.md, Q2) proposes 7/21 plus a mask of every column with a permanently flagged pixel within one row of the trace, widened by one column: no paper states that rule."
 G395H+G395M,S4,mad_box_width,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), section 3.1: rolling mean of 20 pixels",,
 G395H+G395M,S4,maxiters,settled: control files,HAT-P-30b control files (Zenodo 18682265): 5,,
 G395H+G395M,S4,minmu,open: needs a test,0.2 is the Eureka! template value; the code default is 0.1; no public file sets it,limb-darkening coefficients and the HAT-P-30b spectrum with 0.1,
@@ -61,7 +61,7 @@ G395H+G395M,S5,exoplanet_first,inactive: the sampler is emcee,template fit_metho
 G395H+G395M,S5,run_nlive,inactive: the sampler is emcee,template fit_method,,
 G395H+G395M,S5,run_tol,inactive: the sampler is emcee,template fit_method,,
 G395H+G395M,S5,fit_par,housekeeping,,,
-G395H+G395M,S5,lsq_first,settled: paper,"Claringbold et al. 2026 (HAT-P-30b), section 3.1 (least-squares fit before emcee); the files have False",,
+G395H+G395M,S5,lsq_first,settled: paper,"Kirk et al. 2025 (WASP-15b, arXiv:2410.08116), section 3.2.2: ""the starting parameter values were set to the results of an initial least-squares fit"". Claringbold et al. do not state it; six of eight files have False.",,
 G395H+G395M,S5,lsq_maxiter,settled: control files,HAT-P-30b control files (Zenodo 18682265): None,,
 G395H+G395M,S5,manual_clip,"settled: per visit, only for a listed tilt event",Alderson et al. 2023 for WASP-39b 1366/3 (targets.toml),,
 G395H+G395M,S5,rescale_err,inactive: Eureka! 1.4 does not read this key,grep of the installed package,,
