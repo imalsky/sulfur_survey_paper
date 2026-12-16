@@ -41,7 +41,8 @@ None open.
     chained resume job.
 11. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 12. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
-13. **Code cleanup: the reduction driver.** The spec builder and the record scripts meet the code standard. The
-    driver has 116 lint findings and waits until the queue ends, since it must not change while it runs. Proof
+13. **Code cleanup: the reduction driver.** The spec builder and the record scripts pass the configured linters: the
+    builder with 10 `Any` and loosely typed public arguments, the records with the rules whose fix would change
+    code switched off (1,247 findings with every rule on). The driver has 116 lint findings and waits until the queue ends, since it must not change while it runs. Proof
     owed with it: the tests, and a Stage 4 rerun on kept Stage 3 output with identical light curves. Then install
     the pre-commit hooks. The shell scripts in `records/` are left as they ran.
