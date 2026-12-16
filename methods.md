@@ -19,9 +19,9 @@
 - No planet needs H- opacity, which the model does not have. WASP-17b is left out because its paper detects H-,
   and the 2000 K ceiling removes the planets where thermal dissociation matters.
 - No planet has a strong measured difference between its two limbs, because the model is one column. One is
-  left out when its own JWST paper measures a morning-evening temperature difference of several hundred kelvin:
-  WASP-94Ab (449 +- 83 K) and Kepler-12b (650 K). The rule is on the size of the difference, not on how firmly
-  it is detected. Its exact limit is being set from a screen of every planet's papers (`todo.md`).
+  left out when a JWST paper on its own data measures a morning-evening temperature difference above 300 K:
+  WASP-94Ab (449 +- 83 K) and Kepler-12b (650 +130/-140 K). WASP-39b (177 +65/-57 K) and HD 209458b (about
+  40 K) stay. The other nine planets have no such measurement and pass by default.
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
@@ -241,7 +241,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ## Limitations to state in the paper
 
 - The model is one 1D limb column. On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M]. Only
-  the planets with a strong measured limb difference are left out ("Cuts").
+  the planets with a strong measured limb difference are left out ("Cuts"). Only four planets have that
+  measurement, and a one-column bias does not follow it: on HD 209458b (about 40 K) Maguire et al. 2026 get
+  C/O 0.12 from one column and 0.39 from two limbs.
 - Kzz is constant with height in every fit. A profile that varies with pressure is not tested.
 - The UV proxies are matched in Teff and ignore activity.
 - HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN

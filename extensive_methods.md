@@ -37,11 +37,31 @@
     morning-evening temperature difference of 449 +- 83 K, with two limbs preferred at 6 sigma
     [I, `records/planet_papers/pdf/mukherjee.txt`]. Kepler-12b: Holmberg et al. 2026 report a 650 K contrast
     between the limbs [I, `records/planet_papers/pdf/kepler12.txt`, abstract].
-  - The rule is on the size of the measured difference, not on its detection significance: a firm detection of
-    a small difference does not bias a one-column fit much, and a rule on significance would remove the planets
-    with the best data.
-  - The limit is not set yet. A screen of every planet's papers for a limb measurement is running; the limit is
-    written here with the screen's table when it is done (`todo.md`).
+  - The limit is 300 K, on the central value of the temperature difference measured in a JWST paper on the
+    planet's own data. Any limit from 200 to 400 K removes the same two planets. At 300 K, WASP-39b (177
+    +65/-57 K, Espinoza et al. 2024) is 1.9 sigma below and WASP-94Ab 1.8 sigma above [I]; Kepler-12b's 95 %
+    lower limit is 408 K [M, `records/planet_papers/pdf/kepler12.txt`].
+  - The screen of the 15 planets' papers: `records/planet_selection/limb_asymmetry/limb.csv`, read by hand,
+    each row with its file and line. Four planets have a measured temperature difference: HD 209458b about
+    40-45 K (Maguire et al. 2026), WASP-39b, WASP-94Ab, Kepler-12b. Five more have another limb test
+    (WASP-96b, WASP-166b, WASP-80b, TOI-1130b, HAT-P-1b: null or inconclusive). Six have none: HAT-P-26b,
+    HD 189733b, HAT-P-12b, WASP-15b, HAT-P-30b, NGTS-2b. A planet with no measurement passes.
+  - The rule is on size and not on detection significance, because a rule on significance removes the planets
+    with the best data: at about 3 sigma it would also remove WASP-39b, whose every limb statistic passes
+    3 sigma.
+  - What the rule does not show (to state in the paper):
+    - The four temperature differences are not like for like (1 mbar against isothermal, free against
+      equilibrium chemistry), and such a number depends on the reduction: WASP-107b gives 68 to 180 K
+      (Murphy et al. 2024).
+    - The published one-column biases do not follow the temperature difference. Kepler-12b (650 K): its
+      limb-averaged and limb-resolved abundances agree. HD 209458b (about 40 K): C/O is 0.12 from one column
+      and 0.39 from two limbs [M, `maguire26_hd209limbs.txt`]. WASP-94Ab: metallicity 170 against 13 x
+      solar (Fairnington et al. 2026). WASP-39b's water-band asymmetry (2.20 +- 0.31 scale heights) is close
+      to WASP-94Ab's (2.83 +- 0.34) (Fu et al. 2025).
+    - Other published rules remove other planets. Fu et al. 2025's water-band index above 5 sigma removes
+      WASP-39b and WASP-94Ab and cannot test Kepler-12b (no SOSS). Their predicted "asymmetry horizon" puts
+      WASP-39b, WASP-15b, HAT-P-30b and NGTS-2b on the asymmetric side with the two removed planets [I, from
+      the sample table's mass, radius and Teq]; the last three are untested.
   - The cut was added on an outside reviewer's advice, after the sample was fixed and before any final fit
     (`notes.md` "Outside reviews").
 

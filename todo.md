@@ -86,7 +86,6 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`; the missing check of the point-to-point
     scatter; the phase guard's time scales. Sort each into a fix or a note.
 16. **Checks from the outside comments** (`notes.md` "Outside reviews: survey design"):
-    - the limb-asymmetry screen of every planet, then the rule's limit in `methods.md` "Cuts";
     - how published retrievals treat the mass, then the simplest established method, as a reviewed change;
     - bin width: no offset at twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit
       refitted at the detector's own resolution and binned down;

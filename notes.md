@@ -34,8 +34,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   is left out when its own JWST paper measures a strong temperature difference between the limbs, since the model
   is one column. WASP-94Ab (449 +- 83 K, two limbs preferred at 6 sigma; Mukherjee et al. 2026) and Kepler-12b
   (650 K; Holmberg et al. 2026) left the sample, which is now 13 planets [I, the saved texts of both papers]. The
-  rule is on the size of the difference, not its significance. The limit, and whether any other planet has a
-  published limb measurement, wait for a screen of every planet's papers. WASP-94Ab's G395H visit stays as a
+  rule is on the size of the difference, not its significance. A screen of the 15 planets' papers
+  (`records/planet_selection/limb_asymmetry/limb.csv`, 51 rows read by hand) found a temperature difference for
+  four: HD 209458b about 40 K, WASP-39b 177 +65/-57 K, WASP-94Ab, Kepler-12b. The limit is set at 300 K; any
+  value from 200 to 400 K removes the same two. Verdict: WORKED as a rule that removes no third planet, but
+  it is not clear cut: six planets are untested, the published one-column biases do not follow the
+  temperature difference, and a rule on significance or on Fu et al. 2025's index would remove WASP-39b
+  (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
 - **A cut on mass precision.** Considered at 15 %. Not adopted: it would remove NGTS-2b. Record:
@@ -1387,7 +1392,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   700 K floor moves is with the maintainer (`todo.md`).
 - Going hotter needs H-. SETTLED: the 2000 K ceiling stays and the model gets no H- (`methods.md` "Cuts").
 - Cut the planets with strong limb asymmetry: WASP-94Ab and Kepler-12b. REAL: both removed; the sample is 13
-  ("Sample selection"). The rule's limit waits for the screen.
+  ("Sample selection"). The limit is 300 K on the measured temperature difference; the screen and what the
+  rule does not show are in `extensive_methods.md` "Cuts".
 - Use published data only. SETTLED: already the rule (`methods.md` "Cuts").
 - Do a uniform re-reduction, with Eureka! or FIREFLy. SETTLED: already the rule (`methods.md` "Data").
 - Ignore MIRI past 10 um, or 9 um to be safe. SETTLED: 5.0-10.0 um stays; the MIRI pilot reports how 9-10 um
