@@ -172,6 +172,37 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     absorbs it.
   - Two bins shifted under a newer pipeline, from one hot pixel per detector. The current reference files flag
     those pixels (CRDS pmap 1535).
+- **WASP-15b baseline, first rung** [M, `records/reduction_checks/baseline_w15/`]: the published Stage 1 images
+  of the BOWIE-ALIGN Eureka! reduction (Kirk et al. 2025, Zenodo 14779026), run through the record's Stage 2-5
+  control files in Eureka! 1.4, reproduce the published R = 100 spectrum.
+  - With one fit recipe on both sets of light curves (`lsq_depths_rung0_R100.log`), ours minus published is
+    +3.7 ppm in the mean with 10.4 ppm scatter on NRS1 (median 0.12 sigma, largest 0.53), and +0.3 ppm with
+    9.6 ppm on NRS2 (0.11, 0.26). The same recipe on the published light curves returns the published depths to
+    2.3 +- 4.3 and 1.1 +- 1.9 ppm.
+  - Per integration the light curves differ by 74 ppm (NRS1) and 71 ppm (NRS2), 0.13 and 0.08 of the published
+    error (`compare_lc_rung0_R100.log`).
+  - **This needs two Stage 4 settings that differ from the record's files.** The published light curves mask the
+    points that a binned clip at 3 sigma with a box of 5 masks: 289 of 304 points on NRS1 and 378 of 409 on NRS2
+    (`mask_rule.log`). The record's files and the paper say 5 sigma, which masks 73 and 104. The record's NRS2
+    file also switches on the unbinned clip (box of 20); the published NRS2 light curves do not show it.
+    - With the record's settings the depths are +24.8 ppm (NRS1) and -48.2 ppm (NRS2) off. The unbinned clip
+      removes 1054 points in the last segment and lowers the level after the transit by 98 +- 11 ppm
+      (`phase_levels.log`). Without it NRS2 is +26.8 ppm off, as NRS1.
+    - On the points that both keep, the two sets of light curves agree before, during and after the transit to
+      3 ppm. The offsets come only from which points are masked.
+  - **The published Stage 1 has no cosmic-ray flags in the last segment** (`jump_flags.log`): no pixel is flagged
+    JUMP_DET in its 165 integrations on either detector, against 0.3 % of pixels in the first two segments. The
+    last segment is the whole baseline after the transit (integrations 535-684). So its light curves hold
+    positive outliers, and the depth depends on the clip: 3 sigma against 5 sigma moves the mean depth by
+    21 to 27 ppm. Cause of the missing flags: not known.
+  - The fits behind the published spectrum (`published_fit_values.log`, from the stored transit models): each
+    detector holds its own white-light orbit (a/R* 7.5263 and 7.5453, inclination 86.1373 and 86.2172 deg);
+    u2 is free on NRS1 and fixed to the ExoTiC-LD value on NRS2, although the paper says it is free in all fits.
+  - Eureka! as shipped is the closest arm. With the gain-map repair the scatter of the depth differences is 13.2
+    and 15.6 ppm; with both repairs 17.3 and 17.5 ppm.
+  - Eureka! 1.4 has a third defect, met here: `background.fitbg` with `bg_deg` below 0 takes the median of the
+    masked pixels, so the background is NaN. The record's NRS2 file uses `bg_deg -1`. The baseline driver restores
+    the intended call. The survey driver uses `bg_deg 0` and is not affected.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,
