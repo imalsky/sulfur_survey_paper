@@ -84,4 +84,6 @@ for spec in arms:
     files = sorted((run / det / f"Stage4_{arm}_{grid}").glob("S4_*/ap*/*LCData.h5"), key=lambda p: p.stat().st_mtime)
     with xr.open_dataset(files[-1], engine="h5netcdf") as ds:
         flux = np.where(ds["mask"].to_numpy().astype(bool), np.nan, ds["data"].to_numpy())
-    report(f"ours, {arm}", det, depths(det, time, flux, limb))
+    ours_depths = depths(det, time, flux, limb)
+    report(f"ours, {arm}", det, ours_depths)
+    np.savetxt(run / f"lsq_depths_{grid}_{det}_{arm}.txt", ours_depths)  # per bin, for recut_compare.py
