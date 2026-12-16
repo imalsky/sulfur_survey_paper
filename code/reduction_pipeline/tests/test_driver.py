@@ -257,6 +257,7 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
     stage3(tmp_path, "nrs1", np.ones(N_INT))
     run = tmp_path / "nrs1" / "Stage3" / "S3_test_run1"
     assert reduce.newest_dir(tmp_path, "nrs1", "Stage3") == "nrs1/Stage3/S3_test_run1/"
+    assert compare.stage3_revision(tmp_path, ["nrs1"]) == reduce.STAGE3_REVISION
 
     # the record as written before the Stage 3 repairs: no revision
     (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"target": "x", "detector": "nrs1", "stage": 3}) + "\n")
@@ -264,3 +265,5 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
     assert not reduce.stage3_is_current(str(run))
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
         reduce.newest_dir(tmp_path, "nrs1", "Stage3")
+    with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
+        compare.stage3_revision(tmp_path, ["nrs1"])

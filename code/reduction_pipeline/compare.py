@@ -10,7 +10,8 @@ removing one constant depth offset (weighted mean of ours - published, weights 1
   pass = median |resid| < 0.5 and fraction |resid| > 2 below 5 % and median(our error / published error)
   inside [0.7, 1.4].
 Also reported: the weighted straight line of (ours - offset - published) against wavelength (ppm/um).
-Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails.
+Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json records
+the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
 """
 import glob
 import json
@@ -23,7 +24,8 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import MIN_CHAIN_OVER_TAU, chain_over_tau, detectors, load_settings, topdir_of  # noqa: E402
+from reduce import (MIN_CHAIN_OVER_TAU, STAGE3_REVISION, chain_over_tau, detectors, load_settings,  # noqa: E402
+                    newest_dir, topdir_of)
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -113,6 +115,13 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dic
             "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid)}
 
 
+def stage3_revision(topdir, dets: list[str]) -> int:
+    """The Stage 1-3 revision of the target's spectra; Stage 3 output of another revision raises."""
+    for det in dets:
+        newest_dir(topdir, det, "Stage3")
+    return STAGE3_REVISION
+
+
 def main() -> None:
     target = sys.argv[1]
     topdir = topdir_of(target)
@@ -121,7 +130,7 @@ def main() -> None:
            "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
                      for d, v in json.loads((topdir / "orbit.json").read_text())["detectors"].items()},
-           "groups": {}, "science_files": []}
+           "stage3_revision": stage3_revision(topdir, dets), "groups": {}, "science_files": []}
     fig, axes = panels(2, len(dets))
     axes = np.asarray(axes).reshape(2, len(dets))
     for col, det in enumerate(dets):
