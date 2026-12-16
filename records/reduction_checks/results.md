@@ -344,6 +344,38 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     recommended u1 fixed and u2 free, with moderate confidence, because the baseline does it
     [`records/reduction_recipe_notes/reviews/limb_darkening_review.md`]. The rule in force is unchanged (both
     fixed) until the maintainer decides.
+- **SOSS pilot with Eureka! 1.4 as shipped (WASP-39b 1366/1, WASP-96b 2734/2)**
+  [M, `records/reduction_checks/soss_pilot/result.json`, scripts and settings beside it]. Both visits were reduced
+  from raw data in orders 1 and 2, with fixed ExoTiC-LD limb darkening and the survey's priors.
+  - Pass bar (median |z| below 0.5, under 5 % beyond 2 sigma, error ratio 0.7-1.4), after one constant offset:
+
+    | Visit, reference | Order | Bins | Offset (ppm) | Median abs z | Error ratio | Pass |
+    |---|---|---|---|---|---|---|
+    | WASP-39b, Carter et al. 2024 R100 | 1 | 108 | +21 | 0.459 | 1.16 | yes |
+    | WASP-39b, Carter et al. 2024 R100 | 2 | 27 | +15 | 0.539 | 1.12 | no |
+    | WASP-39b, Feinstein et al. 2023 | 1 | 266 | -42 | 0.535 | 1.35 | no |
+    | WASP-39b, Feinstein et al. 2023 | 2 | 65 | +8 | 0.510 | 1.41 | no |
+    | WASP-96b, Radica et al. 2026 R300 | 1 | 359 | +82 | 0.490 | 1.21 | yes |
+    | WASP-96b, Radica et al. 2026 R300 | 2 | 91 | +252 | 0.377 | 1.24 | yes |
+    | WASP-96b, the survey's R300 file (order 1 from 1.02 um) | 1 | 305 | +94 | 0.513 | 1.21 | no |
+
+  - Chain noise alone moves the median by 0.03 (0.539 against 0.510 for the same bins at two chain lengths), so
+    five of the seven verdicts are within the noise of the line. Only WASP-39b order 1 against Carter et al. and
+    WASP-96b order 2 are clear of it. The WASP-96b chains are under the survey's floor (17.6 and 19.5
+    autocorrelation times against 20).
+  - WASP-96b order 1 has structure the bar does not see: a slope of +212 +- 34 ppm/um, and +163 +- 32 ppm at
+    1.7-2.8 um after the offset. Refitting with the published orbit leaves it (+235 to +230 ppm before the
+    offset), so the orbit is not the cause. WASP-39b shows no such excess. The cause is not found.
+  - The WASP-96b order 2 offset is our orbit: with the published mid-time, a/R* and inclination the depth
+    difference falls from +206 to +15 ppm (0.6-0.75 um) and from +268 to +92 ppm (0.75-0.9 um). The order 2
+    white-light fit constrains the orbit weakly (a/R* 8.742 against 8.989).
+  - Our errors are 1.1 to 1.4 times the published ones.
+  - What the published SOSS reductions do and Eureka! 1.4 cannot [I, from its source]: a group-level 1/f
+    correction with a scaled trace, scaling of the SOSS background model, masking of zeroth-order contaminants,
+    and the decontamination of the two orders.
+  - The gain-map defect (`errors_found.md` item 5) acts on this subarray too; its effect on depth was not measured.
+  - Verdict: not a pass. By the rule in `methods.md`, the SOSS visits go through exoTEDRF for Stages 1-3, with
+    our own light-curve fits.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

@@ -1,0 +1,657 @@
+{
+ "criterion": "after one weighted constant offset: median |z| < 0.5, fraction |z| > 2 below 0.05, median error ratio (ours / published) in [0.7, 1.4]; z uses the quadrature sum of errors",
+ "eureka": "1.4 as shipped (no survey repairs); jwst 2.0.1; CRDS jwst_1535.pmap",
+ "visits": {
+  "w39b": {
+   "orbits": {
+    "1": {
+     "t0_bmjd": 59787.05673687763,
+     "a_rs": 11.42693239460321,
+     "inc": 87.77759609484431,
+     "rp": 0.1456790501389017,
+     "scatter_mult": 3.411849185344884
+    },
+    "2": {
+     "t0_bmjd": 59787.05671704667,
+     "a_rs": 11.466735651190422,
+     "inc": 87.81511717489317,
+     "rp": 0.1449534467561529,
+     "scatter_mult": 2.6888849022324752
+    }
+   },
+   "comparisons": {
+    "w39b_cm24": {
+     "reference": "Carter et al. 2024 fixed-LD R100 (ERS data synthesis, Zenodo 10161743): pass-bar reference",
+     "orders": {
+      "1": {
+       "visit": "w39b",
+       "grid": "cm24",
+       "order": 1,
+       "variant": "",
+       "n_bins": 108,
+       "n_bins_not_finite": 0,
+       "offset_ppm": 21.38011398395674,
+       "median_abs_z": 0.4586600441009261,
+       "fraction_beyond_2sigma": 0.009259259259259259,
+       "median_error_ratio_ours_over_published": 1.1568697975435929,
+       "checks": {
+        "median_abs_z_below_0.5": true,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": true
+       },
+       "slope_ppm_per_um": 9.828552658558602,
+       "slope_err_ppm_per_um": 25.616878821567877,
+       "median_scatter_mult": 1.6185404678114743,
+       "windows": {
+        "0.85-1.0_order_overlap_edge": {
+         "n": 13,
+         "median_z": -0.04811063362077449,
+         "median_abs_z": 0.6872577846265514,
+         "weighted_mean_diff_ppm": -10.463687983476515,
+         "weighted_mean_diff_err_ppm": 25.48656915742272,
+         "frac_beyond_2": 0.0
+        },
+        "1.0-1.7": {
+         "n": 50,
+         "median_z": 0.20532503994411527,
+         "median_abs_z": 0.4080105150842982,
+         "weighted_mean_diff_ppm": 5.344715541659989,
+         "weighted_mean_diff_err_ppm": 10.252652798734523,
+         "frac_beyond_2": 0.0
+        },
+        "1.7-2.8_1f_sensitive": {
+         "n": 45,
+         "median_z": -0.14787777603269475,
+         "median_abs_z": 0.5865095044628095,
+         "weighted_mean_diff_ppm": -17.632137792350523,
+         "weighted_mean_diff_err_ppm": 22.529847370933457,
+         "frac_beyond_2": 0.022222222222222223
+        },
+        "1.95-2.10_w96_zeroth_order": {
+         "n": 6,
+         "median_z": 0.11287849645822205,
+         "median_abs_z": 0.2462389177157217,
+         "weighted_mean_diff_ppm": 25.757296176109303,
+         "weighted_mean_diff_err_ppm": 57.27373229775486,
+         "frac_beyond_2": 0.0
+        },
+        "2.40-2.60_field_star": {
+         "n": 7,
+         "median_z": -0.38613120391644296,
+         "median_abs_z": 0.38613120391644296,
+         "weighted_mean_diff_ppm": -96.38598355019742,
+         "weighted_mean_diff_err_ppm": 92.00130689335641,
+         "frac_beyond_2": 0.0
+        }
+       },
+       "bins_beyond_2sigma_um": [
+        [
+         2.1263085088921034,
+         2.147945717866997,
+         -2.1023181191572187
+        ]
+       ],
+       "shortest_chain_over_tau": 42.614564447716575,
+       "pass": true,
+       "white_health": {
+        "n_points": 537,
+        "cadence_min": 0.9154280461370945,
+        "rms_ppm": 149.20760832868706,
+        "stage4_expected_ppm": 43.65426902596674,
+        "rms_over_stage4_expected": 3.4179385351736014,
+        "median_lcerr_ppm_includes_scatter_mult": 149.88299503000613,
+        "binned_rms_over_white_expectation": {
+         "2_min": 1.0184293784271437,
+         "5_min": 1.0281184732590043,
+         "10_min": 0.9726689462378012,
+         "15_min": 0.9125955798463896,
+         "20_min": 0.8052780352349183,
+         "30_min": 0.8715226803266649
+        },
+        "table": "/scratch/imalsky/soss_pilot/w39b/Stage5_white_o1/S5_2026-12-15_w39b_run1/ap17_bg22/S5_w39b_ap17_bg22_Table_Save_white.txt"
+       }
+      },
+      "2": {
+       "visit": "w39b",
+       "grid": "cm24",
+       "order": 2,
+       "variant": "",
+       "n_bins": 27,
+       "n_bins_not_finite": 0,
+       "offset_ppm": 15.287519370248901,
+       "median_abs_z": 0.5390328155059989,
+       "fraction_beyond_2sigma": 0.0,
+       "median_error_ratio_ours_over_published": 1.1166415066795319,
+       "checks": {
+        "median_abs_z_below_0.5": false,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": true
+       },
+       "slope_ppm_per_um": 720.8949571782582,
+       "slope_err_ppm_per_um": 394.4517667775596,
+       "median_scatter_mult": 1.7322062525926571,
+       "windows": {
+        "below_0.85": {
+         "n": 27,
+         "median_z": 0.21221157186116585,
+         "median_abs_z": 0.5390328155059989,
+         "weighted_mean_diff_ppm": -4.545946154081282e-13,
+         "weighted_mean_diff_err_ppm": 22.734899359749516,
+         "frac_beyond_2": 0.0
+        }
+       },
+       "bins_beyond_2sigma_um": [],
+       "shortest_chain_over_tau": 43.189764470243574,
+       "pass": false,
+       "white_health": {
+        "n_points": 537,
+        "cadence_min": 0.9154280461370945,
+        "rms_ppm": 268.1664943250845,
+        "stage4_expected_ppm": 99.69805364921785,
+        "rms_over_stage4_expected": 2.6897866559021666,
+        "median_lcerr_ppm_includes_scatter_mult": 269.745240629946,
+        "binned_rms_over_white_expectation": {
+         "2_min": 0.9852633727065232,
+         "5_min": 1.0486029362410625,
+         "10_min": 0.948539894799874,
+         "15_min": 0.8821417889669524,
+         "20_min": 0.9443116086145092,
+         "30_min": 0.9169036015991237
+        },
+        "table": "/scratch/imalsky/soss_pilot/w39b/Stage5_white_o2/S5_2026-12-15_w39b_run1/ap17_bg22/S5_w39b_ap17_bg22_Table_Save_white.txt"
+       }
+      }
+     }
+    },
+    "w39b_cm24_short": {
+     "reference": "Carter et al. 2024 fixed-LD R100 (ERS data synthesis, Zenodo 10161743): pass-bar reference",
+     "orders": {
+      "2": {
+       "visit": "w39b",
+       "grid": "cm24",
+       "order": 2,
+       "variant": "_short",
+       "n_bins": 27,
+       "n_bins_not_finite": 0,
+       "offset_ppm": 16.06026368867175,
+       "median_abs_z": 0.5100516591295329,
+       "fraction_beyond_2sigma": 0.0,
+       "median_error_ratio_ours_over_published": 1.104104376109198,
+       "checks": {
+        "median_abs_z_below_0.5": false,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": true
+       },
+       "slope_ppm_per_um": 696.4654081469815,
+       "slope_err_ppm_per_um": 393.75750213562446,
+       "median_scatter_mult": 1.7362415767410782,
+       "windows": {
+        "below_0.85": {
+         "n": 27,
+         "median_z": 0.21043849455170383,
+         "median_abs_z": 0.5100516591295329,
+         "weighted_mean_diff_ppm": -6.67536050084524e-13,
+         "frac_beyond_2": 0.0
+        }
+       },
+       "bins_beyond_2sigma_um": [],
+       "shortest_chain_over_tau": 25.605920506858688,
+       "pass": false,
+       "white_health": {
+        "n_points": 537,
+        "cadence_min": 0.9154280461370945,
+        "rms_ppm": 268.1664943250845,
+        "stage4_expected_ppm": 99.69805364921785,
+        "rms_over_stage4_expected": 2.6897866559021666,
+        "median_lcerr_ppm_includes_scatter_mult": 269.745240629946,
+        "binned_rms_over_white_expectation": {
+         "2_min": 0.9852633727065232,
+         "5_min": 1.0486029362410625,
+         "10_min": 0.948539894799874,
+         "15_min": 0.8821417889669524,
+         "20_min": 0.9443116086145092,
+         "30_min": 0.9169036015991237
+        },
+        "table": "/scratch/imalsky/soss_pilot/w39b/Stage5_white_o2/S5_2026-12-15_w39b_run1/ap17_bg22/S5_w39b_ap17_bg22_Table_Save_white.txt"
+       }
+      }
+     }
+    },
+    "w39b_f23": {
+     "reference": "Feinstein et al. 2023 (NASA archive 5078_1), edges inferred: secondary",
+     "orders": {
+      "1": {
+       "visit": "w39b",
+       "grid": "f23",
+       "order": 1,
+       "variant": "",
+       "n_bins": 266,
+       "n_bins_not_finite": 0,
+       "offset_ppm": -42.493016540641875,
+       "median_abs_z": 0.5348844768202266,
+       "fraction_beyond_2sigma": 0.03759398496240601,
+       "median_error_ratio_ours_over_published": 1.3504700764324284,
+       "checks": {
+        "median_abs_z_below_0.5": false,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": true
+       },
+       "slope_ppm_per_um": 52.64771653638116,
+       "slope_err_ppm_per_um": 21.846966119619452,
+       "median_scatter_mult": 1.4659649768827852,
+       "windows": {
+        "0.85-1.0_order_overlap_edge": {
+         "n": 28,
+         "median_z": -0.34380070506339966,
+         "median_abs_z": 0.6088316788497443,
+         "weighted_mean_diff_ppm": -62.7252218940443,
+         "weighted_mean_diff_err_ppm": 20.762573638263,
+         "frac_beyond_2": 0.07142857142857142
+        },
+        "1.0-1.7": {
+         "n": 120,
+         "median_z": 0.10794906816750427,
+         "median_abs_z": 0.5551673925826629,
+         "weighted_mean_diff_ppm": 4.928787951352553,
+         "weighted_mean_diff_err_ppm": 8.561069050966017,
+         "frac_beyond_2": 0.058333333333333334
+        },
+        "1.7-2.8_1f_sensitive": {
+         "n": 118,
+         "median_z": 0.2036508439486761,
+         "median_abs_z": 0.5348844768202266,
+         "weighted_mean_diff_ppm": 31.83245820235268,
+         "weighted_mean_diff_err_ppm": 20.168507196549317,
+         "frac_beyond_2": 0.00847457627118644
+        },
+        "1.95-2.10_w96_zeroth_order": {
+         "n": 17,
+         "median_z": 0.4328650057299423,
+         "median_abs_z": 0.5650761436973564,
+         "weighted_mean_diff_ppm": 77.70132718920131,
+         "weighted_mean_diff_err_ppm": 49.412776642874206,
+         "frac_beyond_2": 0.058823529411764705
+        },
+        "2.40-2.60_field_star": {
+         "n": 17,
+         "median_z": -0.19388083422779676,
+         "median_abs_z": 0.4973541145924296,
+         "weighted_mean_diff_ppm": -66.01147080626892,
+         "weighted_mean_diff_err_ppm": 83.98635842164484,
+         "frac_beyond_2": 0.0
+        }
+       },
+       "bins_beyond_2sigma_um": [
+        [
+         0.98121,
+         0.98671,
+         -2.4272111253365125
+        ],
+        [
+         0.98675,
+         0.99133,
+         -3.165101431806065
+        ],
+        [
+         1.13752,
+         1.14318,
+         2.206731032145658
+        ],
+        [
+         1.14884,
+         1.1545,
+         -2.3277094155730174
+        ],
+        [
+         1.28779,
+         1.29355,
+         -2.308912228551684
+        ],
+        [
+         1.29365,
+         1.29941,
+         2.5350510636300627
+        ],
+        [
+         1.32817,
+         1.33395,
+         -2.005884185177737
+        ],
+        [
+         1.38029,
+         1.3860899999999998,
+         -2.1631274962148206
+        ],
+        [
+         1.58567,
+         1.59251,
+         2.2791736433214607
+        ],
+        [
+         1.99119,
+         1.99905,
+         -2.247458054015429
+        ]
+       ],
+       "shortest_chain_over_tau": 24.390411722150304,
+       "pass": false,
+       "white_health": {
+        "n_points": 537,
+        "cadence_min": 0.9154280461370945,
+        "rms_ppm": 149.20760832868706,
+        "stage4_expected_ppm": 43.65426902596674,
+        "rms_over_stage4_expected": 3.4179385351736014,
+        "median_lcerr_ppm_includes_scatter_mult": 149.88299503000613,
+        "binned_rms_over_white_expectation": {
+         "2_min": 1.0184293784271437,
+         "5_min": 1.0281184732590043,
+         "10_min": 0.9726689462378012,
+         "15_min": 0.9125955798463896,
+         "20_min": 0.8052780352349183,
+         "30_min": 0.8715226803266649
+        },
+        "table": "/scratch/imalsky/soss_pilot/w39b/Stage5_white_o1/S5_2026-12-15_w39b_run1/ap17_bg22/S5_w39b_ap17_bg22_Table_Save_white.txt"
+       }
+      },
+      "2": {
+       "visit": "w39b",
+       "grid": "f23",
+       "order": 2,
+       "variant": "",
+       "n_bins": 65,
+       "n_bins_not_finite": 0,
+       "offset_ppm": 7.677537002275928,
+       "median_abs_z": 0.510113324339558,
+       "fraction_beyond_2sigma": 0.03076923076923077,
+       "median_error_ratio_ours_over_published": 1.4074027564855411,
+       "checks": {
+        "median_abs_z_below_0.5": false,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": false
+       },
+       "slope_ppm_per_um": -264.1665719368916,
+       "slope_err_ppm_per_um": 352.9650261636936,
+       "median_scatter_mult": 1.624634766420448,
+       "windows": {
+        "below_0.85": {
+         "n": 65,
+         "median_z": 0.03483168360346906,
+         "median_abs_z": 0.510113324339558,
+         "weighted_mean_diff_ppm": -1.0237313107455118e-12,
+         "weighted_mean_diff_err_ppm": 19.399365515774505,
+         "frac_beyond_2": 0.03076923076923077
+        }
+       },
+       "bins_beyond_2sigma_um": [
+        [
+         0.7139,
+         0.7267600000000001,
+         -2.894969632432288
+        ],
+        [
+         0.80725,
+         0.81047,
+         2.0766901831678624
+        ]
+       ],
+       "shortest_chain_over_tau": 23.97759844693524,
+       "pass": false,
+       "white_health": {
+        "n_points": 537,
+        "cadence_min": 0.9154280461370945,
+        "rms_ppm": 268.1664943250845,
+        "stage4_expected_ppm": 99.69805364921785,
+        "rms_over_stage4_expected": 2.6897866559021666,
+        "median_lcerr_ppm_includes_scatter_mult": 269.745240629946,
+        "binned_rms_over_white_expectation": {
+         "2_min": 0.9852633727065232,
+         "5_min": 1.0486029362410625,
+         "10_min": 0.948539894799874,
+         "15_min": 0.8821417889669524,
+         "20_min": 0.9443116086145092,
+         "30_min": 0.9169036015991237
+        },
+        "table": "/scratch/imalsky/soss_pilot/w39b/Stage5_white_o2/S5_2026-12-15_w39b_run1/ap17_bg22/S5_w39b_ap17_bg22_Table_Save_white.txt"
+       }
+      }
+     }
+    }
+   }
+  },
+  "w96b": {
+   "orbits": {
+    "1": {
+     "t0_bmjd": 59751.32465609478,
+     "a_rs": 8.930647298988813,
+     "inc": 85.29255465337606,
+     "rp": 0.1191859722557722,
+     "scatter_mult": 3.937836987281077
+    },
+    "2": {
+     "t0_bmjd": 59751.324611780634,
+     "a_rs": 8.74198952952268,
+     "inc": 85.10580391040068,
+     "rp": 0.1199834421330901,
+     "scatter_mult": 3.270519611398585
+    }
+   },
+   "comparisons": {
+    "w96b_r26": {
+     "reference": "Radica et al. 2026 exoTEDRF R300 prior-LD slope (Zenodo 17065171): pass-bar reference",
+     "orders": {
+      "1": {
+       "visit": "w96b",
+       "grid": "r26",
+       "order": 1,
+       "variant": "",
+       "n_bins": 359,
+       "n_bins_not_finite": 0,
+       "offset_ppm": 81.76030194505572,
+       "median_abs_z": 0.489682670119954,
+       "fraction_beyond_2sigma": 0.013927576601671309,
+       "median_error_ratio_ours_over_published": 1.2052559520204342,
+       "checks": {
+        "median_abs_z_below_0.5": true,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": true
+       },
+       "slope_ppm_per_um": 211.61365071785275,
+       "slope_err_ppm_per_um": 33.78915780395591,
+       "median_scatter_mult": 1.4534562144914214,
+       "windows": {
+        "0.85-1.0_order_overlap_edge": {
+         "n": 48,
+         "median_z": -0.1923144452198216,
+         "median_abs_z": 0.39870641997277667,
+         "weighted_mean_diff_ppm": -52.76941146266096,
+         "weighted_mean_diff_err_ppm": 33.18234247281448,
+         "frac_beyond_2": 0.0
+        },
+        "1.0-1.7": {
+         "n": 160,
+         "median_z": -0.1106462040727172,
+         "median_abs_z": 0.41823830843424303,
+         "weighted_mean_diff_ppm": -25.850637375158584,
+         "weighted_mean_diff_err_ppm": 14.929116185348677,
+         "frac_beyond_2": 0.00625
+        },
+        "1.7-2.8_1f_sensitive": {
+         "n": 151,
+         "median_z": 0.489682670119954,
+         "median_abs_z": 0.6759472864386871,
+         "weighted_mean_diff_ppm": 162.9607406397824,
+         "weighted_mean_diff_err_ppm": 31.530978589612676,
+         "frac_beyond_2": 0.026490066225165563
+        },
+        "1.95-2.10_w96_zeroth_order": {
+         "n": 22,
+         "median_z": 0.2885681599866789,
+         "median_abs_z": 0.6032354151835977,
+         "weighted_mean_diff_ppm": 113.29618994779001,
+         "weighted_mean_diff_err_ppm": 79.8826136842605,
+         "frac_beyond_2": 0.045454545454545456
+        },
+        "2.40-2.60_field_star": {
+         "n": 24,
+         "median_z": 0.685503135492862,
+         "median_abs_z": 0.9354017627382802,
+         "weighted_mean_diff_ppm": 294.2279723328088,
+         "weighted_mean_diff_err_ppm": 113.09721014734652,
+         "frac_beyond_2": 0.0
+        }
+       },
+       "bins_beyond_2sigma_um": [
+        [
+         1.393963659892845,
+         1.398617962596995,
+         -2.042676581365046
+        ],
+        [
+         2.038372295298776,
+         2.0451782128122944,
+         -2.081514263055477
+        ],
+        [
+         2.1286435978773506,
+         2.135750922077275,
+         2.538598145402208
+        ],
+        [
+         2.222912653019589,
+         2.230334731994613,
+         2.3950783704552077
+        ],
+        [
+         2.6970318517840552,
+         2.706036966481164,
+         -2.1006356445955006
+        ]
+       ],
+       "shortest_chain_over_tau": 17.640547451108635,
+       "pass": true,
+       "white_health": {
+        "n_points": 280,
+        "cadence_min": 1.3732139859348536,
+        "rms_ppm": 182.99675930436655,
+        "stage4_expected_ppm": 46.14346811139026,
+        "rms_over_stage4_expected": 3.96582152998584,
+        "median_lcerr_ppm_includes_scatter_mult": 182.43906374544224,
+        "binned_rms_over_white_expectation": {
+         "2_min": 0.9982126884730385,
+         "5_min": 0.9749343200143881,
+         "10_min": 1.0221764341833892,
+         "15_min": 0.9508562765456721,
+         "20_min": 0.9598099747862358,
+         "30_min": 0.9939088476968144
+        },
+        "table": "/scratch/imalsky/soss_pilot/w96b/Stage5_white_o1/S5_2026-12-15_w96b_run1/ap17_bg22/S5_w96b_ap17_bg22_Table_Save_white.txt"
+       }
+      },
+      "2": {
+       "visit": "w96b",
+       "grid": "r26",
+       "order": 2,
+       "variant": "",
+       "n_bins": 91,
+       "n_bins_not_finite": 0,
+       "offset_ppm": 252.49925905643929,
+       "median_abs_z": 0.3772681477214753,
+       "fraction_beyond_2sigma": 0.01098901098901099,
+       "median_error_ratio_ours_over_published": 1.243833264887174,
+       "checks": {
+        "median_abs_z_below_0.5": true,
+        "fraction_beyond_2_below_0.05": true,
+        "error_ratio_in_0.7_1.4": true
+       },
+       "slope_ppm_per_um": 635.0868536952538,
+       "slope_err_ppm_per_um": 574.0381664611947,
+       "median_scatter_mult": 1.620710797237794,
+       "windows": {
+        "below_0.85": {
+         "n": 91,
+         "median_z": -0.08607723391127002,
+         "median_abs_z": 0.3772681477214753,
+         "weighted_mean_diff_ppm": -5.384337732763297e-13,
+         "weighted_mean_diff_err_ppm": 31.566177421560738,
+         "frac_beyond_2": 0.01098901098901099
+        }
+       },
+       "bins_beyond_2sigma_um": [
+        [
+         0.846107845576767,
+         0.8489329135085757,
+         2.3525994829852284
+        ]
+       ],
+       "shortest_chain_over_tau": 19.467825956590502,
+       "pass": true,
+       "white_health": {
+        "n_points": 280,
+        "cadence_min": 1.3732139859348536,
+        "rms_ppm": 332.0463516396182,
+        "stage4_expected_ppm": 101.3637198010044,
+        "rms_over_stage4_expected": 3.2757909071557973,
+        "median_lcerr_ppm_includes_scatter_mult": 332.778324817015,
+        "binned_rms_over_white_expectation": {
+         "2_min": 0.9982126884730385,
+         "5_min": 0.960348861203036,
+         "10_min": 0.982389227409703,
+         "15_min": 0.7204148022686866,
+         "20_min": 0.8099474271418261,
+         "30_min": 0.5884800265594256
+        },
+        "table": "/scratch/imalsky/soss_pilot/w96b/Stage5_white_o2/S5_2026-12-15_w96b_run1/ap17_bg22/S5_w96b_ap17_bg22_Table_Save_white.txt"
+       }
+      }
+     }
+    }
+   },
+   "geometry_test": {
+    "note": "channel subset refit with Radica et al. 2026 T0, a/R*, i fixed (1000 steps, 300 burn); medians of depth differences in ppm, before the constant offset",
+    "order_1": {
+     "1.0-1.7um": {
+      "n": 40,
+      "pubgeom_minus_main": -19.6,
+      "main_minus_pub": 90.1,
+      "pubgeom_minus_pub": 74.3
+     },
+     "1.7-2.9um": {
+      "n": 38,
+      "pubgeom_minus_main": -8.5,
+      "main_minus_pub": 234.5,
+      "pubgeom_minus_pub": 229.9
+     }
+    },
+    "order_2": {
+     "0.6-0.75um": {
+      "n": 27,
+      "pubgeom_minus_main": -183.3,
+      "main_minus_pub": 206.2,
+      "pubgeom_minus_pub": 14.9
+     },
+     "0.75-0.9um": {
+      "n": 19,
+      "pubgeom_minus_main": -164.1,
+      "main_minus_pub": 267.8,
+      "pubgeom_minus_pub": 91.6
+     }
+    }
+   }
+  }
+ },
+ "subsets": {
+  "w96b_r26_o1_subset_1.02_2.83": {
+   "name": "w96b_r26_o1",
+   "wave_range_um": [
+    1.02,
+    2.83
+   ],
+   "n_bins": 305,
+   "offset_ppm": 94.25238914769345,
+   "median_abs_z": 0.51349274383561,
+   "fraction_beyond_2sigma": 0.01639344262295082,
+   "median_error_ratio_ours_over_published": 1.2091347059037216,
+   "pass": false
+  }
+ }
+}

@@ -132,6 +132,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Reduction: comparison with published spectra
 
+- **NIRISS SOSS with Eureka! 1.4 alone (pilot on WASP-39b and WASP-96b).** Two of seven comparisons pass clear of
+  the bar, five sit within chain noise of it or fail, and WASP-96b order 1 is 163 +- 32 ppm too deep past 1.7 um
+  for a reason not found [M]. Eureka! 1.4 has no group-level 1/f correction for SOSS, no scaled background model
+  and no order decontamination [I]. Failed as the SOSS pipeline: Stages 1-3 go to exoTEDRF. Record:
+  `records/reduction_checks/soss_pilot/`, `results.md` "SOSS pilot".
 - **TOI-1130b against the tabulated errors.** Failed the error ratio (1.40 and 1.49). The tabulated errors carry no
   inflation; with the paper's own factor (about 1.38) it passes, 0.46 and 0.44 sigma [M]. The common-mode method and
   native-then-bin fitting are ruled out as causes [M]. Record: `records/reduction_checks/TOI-1130b_checks/`.

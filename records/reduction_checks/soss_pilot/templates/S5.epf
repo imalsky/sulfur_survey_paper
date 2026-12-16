@@ -1,0 +1,16 @@
+# Stage 5 fit parameters, from the Eureka! 1.4 demo S5_fit_par_template.epf (changes in settings_changed.csv).
+# Name       Value         Free?          PriorPar1    PriorPar2    PriorType
+time_offset  $time_offset   'independent'
+rp           $rp_start      'free'          $rp_rs       0.01         N
+per          $period        'fixed'         $period      1e-5         N
+t0           $t0_rel        $orbit_ptype    $t0_lo       $t0_hi       U
+inc          $inc_value     $orbit_ptype    $inc_lo      $inc_hi      U
+a            $a_value       $orbit_ptype    $a_lo        $a_hi        U
+ecc          0.0            'fixed'         0            1            U
+w            90.            'fixed'         0            180          U
+limb_dark   'quadratic'     'independent'
+u1          0.2             'fixed'         0           1           U
+u2          0.2             'fixed'         0           1           U
+c0          1.0             'free'          1           0.05        N
+c1          0               'free'          0           0.01        N
+scatter_mult 1.1            'free'          1.1         1           N

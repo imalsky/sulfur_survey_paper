@@ -1,0 +1,45 @@
+stage,key,value,source
+S1,maximum_cores,'4',machine rule: CPUs 60-63 only ('half' would start 64 workers); not a science setting
+S1,ncpu,4,machine rule; unused with grouplevel_bg False
+S1,grouplevel_bg,False,field_audit_soss_miri.md 7.1 and 8.1 (Mukherjee et al. 2025 omit it; the generic NIRx group background is not the published SOSS scaled-template 1/f correction); survey S1 template comment: not supported for NIRISS
+S1,masktrace,False,field_audit_soss_miri.md 8.1: inactive with grouplevel_bg False
+S3,ncpu,4,machine rule; not a science setting
+S3,p7thresh,60,field_audit_soss_miri.md 8.1; methods.md Light curves (survey value from the HAT-P-30b control files)
+S4,nspecchan,None,bins come from wave_input (published edges)
+S4,s4_order,$order,one Stage 4 run per order (Stevenson et al. 2025; Carter et al. 2024)
+S4,wave_min,$wave_min,lowest edge of the published grid of this order
+S4,wave_max,$wave_max,highest edge of the published grid of this order
+S4,wave_input,$wave_input,"published bin edges, so the comparison is bin for bin"
+S4,mad_sigma,15,field_audit_soss_miri.md 8.1 (survey value)
+S4,mad_box_width,20,field_audit_soss_miri.md 8.1 (survey value)
+S4,recordDrift,True,field_audit_soss_miri.md 8.1; Carter et al. 2024 public R100 Stage 4 control file
+S4,sigma,5,field_audit_soss_miri.md 8.1; Carter et al. 2024 public R100 Stage 4 control file
+S4,box_width,10,field_audit_soss_miri.md 8.1; Carter et al. 2024 public R100 Stage 4 control file
+S4,compute_ld,False,"field_audit_soss_miri.md 8.4: Eureka! 1.4 generate_LD builds each bin from wave_low[i] to wave_low[i+1], wrong for grids with gaps (CM24 order 1 has 10 gaps, order 2 one, Feinstein grid many); ld.py computes ExoTiC-LD on the exact edges instead"
+S4,metallicity,$feh,"host [Fe/H], targets.toml (unused with compute_ld False; kept for the record)"
+S4,teff,$teff,"host Teff, targets.toml"
+S4,logg,$logg,"host logg, targets.toml"
+S4,exotic_ld_direc,/scratch/imalsky/soss_pilot/exotic_ld_data/,copy of the survey Stagger grid plus the SOSS throughputs
+S5,ncpu,1,"one process per chunk of channels, 4 chunks on CPUs 60-63; not a science setting"
+S5,manual_clip,None,field_audit_soss_miri.md 8.4: no universal initial trim (survey convention)
+S5,fit_par,$fit_par,the rendered parameter file
+S5,fit_method,[emcee],"survey driver; methods.md Light curves (BOWIE-ALIGN, Claringbold et al. 2026)"
+S5,use_generate_ld,None,"limb darkening read from ld_file (ld.py, ExoTiC-LD Stagger on exact edges)"
+S5,ld_file,$ld_file,"ld.py output, one row (u1 u2) per channel"
+S5,ld_file_white,$ld_file_white,ld.py output for the white-light range
+S5,lsq_tol,1e-6,survey driver S5 template
+S5,run_nsteps,$nsteps,survey driver: 3000 (or shorter where stated)
+S5,run_nwalkers,$nwalkers,survey driver: 50
+S5,run_nburn,$nburn,survey driver: 1000 (or shorter where stated)
+S5,isplots_S5,1,"fewer figures, to save time; not a science setting"
+S5,skip_channels,$skip_channels,"channels split over 4 processes, as the survey driver does"
+EPF,rp,"free, N(catalogue Rp/R*, 0.01), start at the white value",survey driver S5.epf
+EPF,per,fixed at the catalogue period,field_audit_soss_miri.md 8.4; survey driver
+EPF,t0,"white: free, U(data span less T14/4 at each end); channels: fixed at the white value",field_audit_soss_miri.md 8.4; survey driver
+EPF,inc,"white: free, U(75, 90) deg; channels: fixed at the white value",field_audit_soss_miri.md 8.4; survey driver
+EPF,a,"white: free, U(0.6, 1.4) x catalogue a/R*; channels: fixed at the white value",field_audit_soss_miri.md 8.4; survey driver
+EPF,limb_dark,quadratic,field_audit_soss_miri.md 8.4; survey driver
+EPF,u1 u2,"fixed (ExoTiC-LD Stagger, ld.py)",field_audit_soss_miri.md 8.4; methods.md: limb darkening fixed from 3D models
+EPF,c0,"free, N(1, 0.05)",demo value; survey driver
+EPF,c1,"free, N(0, 0.01)",demo value; survey driver
+EPF,scatter_mult,"free, N(1.1, 1)","survey driver S5.epf (demo: U(0.8, 10))"
