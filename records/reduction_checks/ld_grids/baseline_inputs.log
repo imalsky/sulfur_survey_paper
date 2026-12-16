@@ -1,0 +1,19 @@
+# baseline (Zenodo 25105532) LD tables against MPS2 at the baseline LRS S4 inputs and at the catalogue star
+# command: taskset -c 38 python -E -s -c <<
+import numpy as np, bias, coeffs
+star = (4143.0, 4.663, -0.13)
+for m, lo, hi, n in coeffs.NATIVE:
+    e = np.linspace(lo, hi, n + 1)
+    b = bias.baseline_coeffs(m + "_native")
+    for at in [(3800.0, 4.04, 0.04), (4143.0, 4.663, -0.13)]:
+        u = coeffs.coefficients(star, m, e, "mps2", at)[:-1]
+        d = b - u
+        print(m, "mps2 at Teff, logg, M/H =", at, ": baseline minus grid du1 %+.4f (rms %.4f) du2 %+.4f (rms %.4f)"
+              % (d[:, 0].mean(), d[:, 0].std(), d[:, 1].mean(), d[:, 1].std()))
+# >>
+F322W2 mps2 at Teff, logg, M/H = (3800.0, 4.04, 0.04) : baseline minus grid du1 -0.0613 (rms 0.0263) du2 -0.0296 (rms 0.0221)
+F322W2 mps2 at Teff, logg, M/H = (4143.0, 4.663, -0.13) : baseline minus grid du1 -0.0128 (rms 0.0020) du2 -0.0285 (rms 0.0031)
+F444W mps2 at Teff, logg, M/H = (3800.0, 4.04, 0.04) : baseline minus grid du1 -0.0234 (rms 0.0079) du2 -0.0195 (rms 0.0129)
+F444W mps2 at Teff, logg, M/H = (4143.0, 4.663, -0.13) : baseline minus grid du1 -0.0073 (rms 0.0014) du2 -0.0167 (rms 0.0035)
+MIRI mps2 at Teff, logg, M/H = (3800.0, 4.04, 0.04) : baseline minus grid du1 -0.0251 (rms 0.0067) du2 +0.0075 (rms 0.0133)
+MIRI mps2 at Teff, logg, M/H = (4143.0, 4.663, -0.13) : baseline minus grid du1 -0.0075 (rms 0.0040) du2 -0.0152 (rms 0.0074)

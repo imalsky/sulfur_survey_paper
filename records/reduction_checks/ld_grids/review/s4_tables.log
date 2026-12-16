@@ -1,0 +1,132 @@
+MPS rows 9.5-21 um: [ 9.5   9.54  9.58  9.62  9.66  9.7   9.74  9.78  9.82  9.86  9.9   9.94
+  9.98 10.02 20.  ]
+MPS step changes (um, new step): [(0.999, 0.0035), (1.003, 0.005), (1.453, 0.0045), (1.457, 0.005), (1.462, 0.0055), (1.468, 0.005), (1.598, 0.0075), (1.605, 0.01), (3.195, 0.015), (3.21, 0.02), (6.39, 0.03), (6.42, 0.04), (10.02, 9.98), (20.0, 20.0)]
+
+visit-modes in bias.csv: 36
+
+nearest-node error of MPS1 (mps1 nearest vs mps1 trilinear), study table:
+    planet   mode  mean_bias_ppm  tilt_ppm  max_bin_bias_ppm  bin_err_ppm  max_over_err
+  WASP-39b F322W2          0.907    -0.427             1.357       85.210         0.016
+  WASP-39b  G395H          0.915     0.043             1.474       71.088         0.021
+  WASP-39b  PRISM          1.308    -1.401             2.449       85.013         0.029
+  WASP-39b  SOSS1          1.296    -0.938             1.932       61.055         0.032
+  WASP-39b  SOSS2          1.896    -0.482             2.555       83.457         0.031
+  WASP-39b   MIRI          0.634    -0.556             1.081      168.150         0.006
+ WASP-94Ab  G395H          1.768    -0.840             2.674       36.709         0.073
+ WASP-94Ab  SOSS1          4.102    -2.710             7.153       37.361         0.191
+ WASP-94Ab  SOSS2          7.482    -2.268             9.506          NaN           NaN
+HD 209458b F322W2          0.398    -0.172             0.587       31.281         0.019
+HD 209458b  F444W          0.388     0.141             0.552       36.410         0.015
+HD 209458b   MIRI          0.295    -0.148             0.415       52.954         0.008
+ HAT-P-26b  G395H          0.666    -0.572             1.036       53.473         0.019
+HD 189733b F322W2          0.069     0.085             1.422       23.971         0.059
+HD 189733b  F444W         -0.255    -0.237            -0.674       19.432        -0.035
+ HAT-P-12b  G395M         -5.120     5.965            -8.901       69.800        -0.128
+ HAT-P-12b  SOSS1        -12.112     6.646           -19.013       68.579        -0.277
+ HAT-P-12b  SOSS2        -24.098    13.768           -31.956       94.542        -0.338
+ HAT-P-12b   MIRI         -4.871    -1.458            -6.987      131.441        -0.053
+  WASP-15b  G395H         -0.148    -0.137            -0.292       50.754        -0.006
+ HAT-P-30b  G395H          1.586    -1.432             2.725       60.798         0.045
+ WASP-166b  G395M         -0.445     0.119            -0.633       33.786        -0.019
+ WASP-166b  SOSS1         -1.125     0.645            -1.812       33.677        -0.054
+ WASP-166b  SOSS2         -1.984     0.646            -2.549          NaN           NaN
+  WASP-96b  G395H         -0.064    -0.826            -1.027      147.357        -0.007
+  WASP-96b  SOSS1          4.266    -3.847             8.387       95.440         0.088
+  WASP-96b  SOSS2          9.703    -3.597            12.024      104.155         0.115
+Kepler-12b  PRISM         -6.989    12.860           -15.891          NaN           NaN
+ TOI-1130b  G395H          0.090    -0.145             0.188       36.625         0.005
+ TOI-1130b  SOSS1          0.037    -0.349            -0.642       47.339        -0.014
+ TOI-1130b  SOSS2          0.316     0.168             0.497          NaN           NaN
+   NGTS-2b  G395H          0.730    -0.031             1.128       54.457         0.021
+  HAT-P-1b  G395H         -0.208    -0.320            -0.709          NaN           NaN
+  WASP-80b F322W2         27.096     7.043            40.132       46.917         0.855
+  WASP-80b  F444W         24.683   -26.287            39.989       56.492         0.708
+  WASP-80b   MIRI          1.898   -17.103            13.116      108.842         0.121
+mps1 vs mps1_tri: n 36 median|mean| 1.2 max|mean| 27.1 (WASP-80b F322W2) max|tilt| 26.3 (WASP-80b F444W) max|bin| 40.1 (WASP-80b F322W2); max over err 0.85
+stagger vs mps1_tri: n 36 median|mean| 13.9 max|mean| 74.9 (WASP-80b F444W) max|tilt| 102.1 (WASP-80b F322W2) max|bin| 165.5 (HAT-P-12b SOSS2); max over err 2.44
+mps2_tri vs mps1_tri: n 36 median|mean| 1.3 max|mean| 17.2 (WASP-80b F444W) max|tilt| 22.0 (Kepler-12b PRISM) max|bin| 28.4 (WASP-80b F444W); max over err 0.50
+mps2 vs mps1_tri: n 36 median|mean| 1.8 max|mean| 28.0 (WASP-80b F322W2) max|tilt| 35.7 (Kepler-12b PRISM) max|bin| 35.8 (Kepler-12b PRISM); max over err 0.71
+kurucz_tri vs mps1_tri: n 36 median|mean| 5.4 max|mean| 137.6 (WASP-80b F322W2) max|tilt| 100.0 (WASP-80b F322W2) max|bin| 245.7 (WASP-80b F322W2); max over err 5.24
+kurucz vs mps1_tri: n 36 median|mean| 5.9 max|mean| 93.8 (WASP-80b F444W) max|tilt| 107.2 (WASP-80b MIRI) max|bin| 134.7 (WASP-80b F444W); max over err 2.38
+stagger vs mps1_at_stagger_node: n 36 median|mean| 11.3 max|mean| 60.4 (HAT-P-12b SOSS2) max|tilt| 79.0 (WASP-80b F444W) max|bin| 116.4 (Kepler-12b PRISM); max over err 1.91
+mps1 vs stagger: n 36 median|mean| 11.8 max|mean| 99.4 (WASP-80b F444W) max|tilt| 109.0 (WASP-80b F322W2) max|bin| 171.3 (Kepler-12b PRISM); max over err 2.71
+mps1_at_stagger_node vs mps1_tri: n 36 median|mean| 2.3 max|mean| 126.3 (HAT-P-12b SOSS2) max|tilt| 98.2 (WASP-80b F322W2) max|bin| 169.0 (HAT-P-12b SOSS2); max over err 2.15
+
+Kurucz trilinear vs MPS1 trilinear (two 1D grids, both at the star):
+    planet   mode  mean_bias_ppm  tilt_ppm  max_bin_bias_ppm
+  WASP-39b F322W2          0.431     9.470            -5.344
+  WASP-39b  G395H          3.908     7.205            15.717
+  WASP-39b  PRISM         -0.825    11.222           -26.857
+  WASP-39b  SOSS1         -2.663    40.598           -41.151
+  WASP-39b  SOSS2         -2.502     3.003            10.482
+  WASP-39b   MIRI          1.797    -6.515             6.747
+ WASP-94Ab  G395H        -10.367    14.682           -21.000
+ WASP-94Ab  SOSS1        -20.331   -33.045           -25.619
+ WASP-94Ab  SOSS2        -28.321    16.136           -33.707
+HD 209458b F322W2         -1.969     9.268            -7.482
+HD 209458b  F444W          1.680    -0.779             2.583
+HD 209458b   MIRI          0.808    -1.980             1.639
+ HAT-P-26b  G395H         -1.087     3.921             3.553
+HD 189733b F322W2         11.765     1.155            14.692
+HD 189733b  F444W         12.719     2.254            21.404
+ HAT-P-12b  G395M         -8.050   -11.022           -27.020
+ HAT-P-12b  SOSS1        -10.265    10.497           -21.659
+ HAT-P-12b  SOSS2          6.823     0.287            49.110
+ HAT-P-12b   MIRI         -0.173    14.971           -15.741
+  WASP-15b  G395H          0.105     3.506            -2.816
+ HAT-P-30b  G395H         15.325   -19.453            28.447
+ WASP-166b  G395M         -0.728     1.361            -1.754
+ WASP-166b  SOSS1         -2.249    -3.732            -2.965
+ WASP-166b  SOSS2         -3.156     2.623            -4.088
+  WASP-96b  G395H          9.647    -3.761            13.470
+  WASP-96b  SOSS1         11.529    11.032            16.283
+  WASP-96b  SOSS2         17.240   -10.167            21.394
+Kepler-12b  PRISM        -19.442    37.454           -41.806
+ TOI-1130b  G395H          0.825    -1.157             1.575
+ TOI-1130b  SOSS1          0.632     1.424             1.832
+ TOI-1130b  SOSS2         -0.334    -0.564            -0.925
+   NGTS-2b  G395H         -7.611    10.116           -14.423
+  HAT-P-1b  G395H         12.194   -13.002            20.525
+  WASP-80b F322W2        137.614  -100.023           245.700
+  WASP-80b  F444W        -21.304   -68.618           -87.239
+  WASP-80b   MIRI         48.718    69.897            83.502
+
+G395H/G395M: change of the fixed-LD depth, MPS1 nearest minus Stagger, per detector (study bias_bins.csv, R = 100 in-house bins)
+  WASP-39b   G395H NRS1: n 30 mean  -19.5 ppm; shape after own mean removed: rms   2.8, max |.|   8.0, end-to-end  +11.4, slope   +8.5 ppm/um, bin-to-bin rms  1.8; in-house err median 61 ppm; max |shape|/(sqrt2 err) 0.08, rms 0.03; s0=0.6: median|r| 0.407->0.407, frac>2 0.0010->0.0010; s0=0.7: median|r| 0.476->0.477, frac>2 0.0043->0.0044
+  WASP-39b   G395H NRS2: n 30 mean  -12.3 ppm; shape after own mean removed: rms   4.4, max |.|  15.8, end-to-end   +6.6, slope   +8.6 ppm/um, bin-to-bin rms  2.6; in-house err median 91 ppm; max |shape|/(sqrt2 err) 0.16, rms 0.04; s0=0.6: median|r| 0.408->0.408, frac>2 0.0010->0.0010; s0=0.7: median|r| 0.475->0.476, frac>2 0.0043->0.0044
+  WASP-94Ab  G395H NRS1: n 30 mean  -12.8 ppm; shape after own mean removed: rms   5.6, max |.|  14.7, end-to-end  -12.5, slope  -15.0 ppm/um, bin-to-bin rms  3.8
+  WASP-94Ab  G395H NRS2: n 30 mean  -17.7 ppm; shape after own mean removed: rms   4.9, max |.|  10.4, end-to-end  +10.8, slope   +9.4 ppm/um, bin-to-bin rms  2.6
+  HAT-P-26b  G395H NRS1: n 30 mean   -0.1 ppm; shape after own mean removed: rms   0.9, max |.|   2.2, end-to-end   +0.6, slope   -1.3 ppm/um, bin-to-bin rms  0.9; in-house err median 49 ppm; max |shape|/(sqrt2 err) 0.03, rms 0.01; s0=0.6: median|r| 0.410->0.410, frac>2 0.0009->0.0009; s0=0.7: median|r| 0.477->0.477, frac>2 0.0040->0.0040
+  HAT-P-26b  G395H NRS2: n 30 mean   -0.3 ppm; shape after own mean removed: rms   1.8, max |.|   7.1, end-to-end   +2.5, slope   +2.6 ppm/um, bin-to-bin rms  1.5; in-house err median 73 ppm; max |shape|/(sqrt2 err) 0.10, rms 0.02; s0=0.6: median|r| 0.405->0.406, frac>2 0.0009->0.0009; s0=0.7: median|r| 0.475->0.475, frac>2 0.0044->0.0044
+  HAT-P-12b  G395M NRS1: n 58 mean   +9.2 ppm; shape after own mean removed: rms  14.6, max |.|  37.6, end-to-end   +4.6, slope   +6.9 ppm/um, bin-to-bin rms  5.2; in-house err median 70 ppm; max |shape|/(sqrt2 err) 0.37, rms 0.14; s0=0.6: median|r| 0.405->0.416, frac>2 0.0008->0.0012; s0=0.7: median|r| 0.475->0.485, frac>2 0.0042->0.0051
+  WASP-15b   G395H NRS1: n 30 mean  -19.5 ppm; shape after own mean removed: rms   1.4, max |.|   4.2, end-to-end   +3.5, slope   +3.7 ppm/um, bin-to-bin rms  1.0; in-house err median 45 ppm; max |shape|/(sqrt2 err) 0.06, rms 0.02; s0=0.6: median|r| 0.407->0.407, frac>2 0.0008->0.0008; s0=0.7: median|r| 0.475->0.475, frac>2 0.0041->0.0041
+  WASP-15b   G395H NRS2: n 30 mean   -9.1 ppm; shape after own mean removed: rms   6.0, max |.|   9.8, end-to-end  +13.4, slope  +14.0 ppm/um, bin-to-bin rms  1.0; in-house err median 64 ppm; max |shape|/(sqrt2 err) 0.15, rms 0.07; s0=0.6: median|r| 0.411->0.414, frac>2 0.0009->0.0010; s0=0.7: median|r| 0.477->0.481, frac>2 0.0046->0.0049
+  HAT-P-30b  G395H NRS1: n 30 mean  +48.6 ppm; shape after own mean removed: rms   3.7, max |.|   9.2, end-to-end   +9.4, slope   +9.5 ppm/um, bin-to-bin rms  2.7; in-house err median 54 ppm; max |shape|/(sqrt2 err) 0.12, rms 0.04; s0=0.6: median|r| 0.410->0.411, frac>2 0.0008->0.0008; s0=0.7: median|r| 0.476->0.478, frac>2 0.0041->0.0043
+  HAT-P-30b  G395H NRS2: n 30 mean  +46.8 ppm; shape after own mean removed: rms   7.5, max |.|  12.0, end-to-end  -14.0, slope  -15.5 ppm/um, bin-to-bin rms  2.8; in-house err median 77 ppm; max |shape|/(sqrt2 err) 0.13, rms 0.08; s0=0.6: median|r| 0.409->0.412, frac>2 0.0008->0.0009; s0=0.7: median|r| 0.475->0.479, frac>2 0.0044->0.0046
+  WASP-166b  G395M NRS1: n 58 mean   -4.5 ppm; shape after own mean removed: rms   1.1, max |.|   2.1, end-to-end   +1.8, slope   +1.3 ppm/um, bin-to-bin rms  0.3; in-house err median 31 ppm; max |shape|/(sqrt2 err) 0.04, rms 0.02; s0=0.6: median|r| 0.407->0.407, frac>2 0.0009->0.0009; s0=0.7: median|r| 0.475->0.475, frac>2 0.0043->0.0043
+  WASP-96b   G395H NRS1: n 30 mean   -9.6 ppm; shape after own mean removed: rms   4.0, max |.|   8.9, end-to-end  +14.9, slope  +14.1 ppm/um, bin-to-bin rms  0.7; in-house err median 130 ppm; max |shape|/(sqrt2 err) 0.04, rms 0.02; s0=0.6: median|r| 0.410->0.410, frac>2 0.0009->0.0009; s0=0.7: median|r| 0.476->0.476, frac>2 0.0043->0.0043
+  WASP-96b   G395H NRS2: n 30 mean   -3.3 ppm; shape after own mean removed: rms   2.3, max |.|   5.3, end-to-end   -0.3, slope   +0.2 ppm/um, bin-to-bin rms  1.7; in-house err median 187 ppm; max |shape|/(sqrt2 err) 0.03, rms 0.01; s0=0.6: median|r| 0.408->0.408, frac>2 0.0009->0.0009; s0=0.7: median|r| 0.475->0.474, frac>2 0.0043->0.0043
+  TOI-1130b  G395H NRS1: n 30 mean   -0.6 ppm; shape after own mean removed: rms   0.3, max |.|   0.6, end-to-end   +1.2, slope   +1.0 ppm/um, bin-to-bin rms  0.2; in-house err median 32 ppm; max |shape|/(sqrt2 err) 0.01, rms 0.01; s0=0.6: median|r| 0.408->0.408, frac>2 0.0010->0.0010; s0=0.7: median|r| 0.477->0.477, frac>2 0.0043->0.0043
+  TOI-1130b  G395H NRS2: n 30 mean   +0.3 ppm; shape after own mean removed: rms   0.3, max |.|   0.8, end-to-end   +0.4, slope   +0.4 ppm/um, bin-to-bin rms  0.2; in-house err median 49 ppm; max |shape|/(sqrt2 err) 0.01, rms 0.01; s0=0.6: median|r| 0.408->0.408, frac>2 0.0008->0.0008; s0=0.7: median|r| 0.478->0.478, frac>2 0.0044->0.0045
+  NGTS-2b    G395H NRS1: n 30 mean  -27.8 ppm; shape after own mean removed: rms   3.1, max |.|   8.9, end-to-end   -7.5, slope   -6.9 ppm/um, bin-to-bin rms  2.5
+  NGTS-2b    G395H NRS2: n 30 mean  -28.6 ppm; shape after own mean removed: rms   3.5, max |.|   5.9, end-to-end   +9.5, slope   +7.6 ppm/um, bin-to-bin rms  1.0
+  HAT-P-1b   G395H NRS1: n 30 mean   +8.1 ppm; shape after own mean removed: rms   5.2, max |.|   9.6, end-to-end  +15.9, slope  +17.7 ppm/um, bin-to-bin rms  1.8
+  HAT-P-1b   G395H NRS2: n 30 mean  +18.8 ppm; shape after own mean removed: rms   1.9, max |.|   5.9, end-to-end   -0.5, slope   -0.7 ppm/um, bin-to-bin rms  1.9
+
+current pass-bar state (compare.json), G395 visits:
+  HAT-P-12b  nrs1: n 114 offset    -1.2 median|r| 0.383 frac>2 0.000 slope -7.604889516157852 pass True
+  HAT-P-26b  nrs1: n 112 offset    +7.7 median|r| 0.349 frac>2 0.000 slope -48.1551678088935 pass True
+  HAT-P-26b  nrs2: n 115 offset   +24.9 median|r| 0.359 frac>2 0.000 slope -10.284619974767152 pass True
+  HAT-P-30b  nrs1: n 30 offset   +15.4 median|r| 0.096 frac>2 0.000 slope 5.852930821271652 pass True
+  HAT-P-30b  nrs2: n 30 offset   +15.8 median|r| 0.102 frac>2 0.000 slope -9.006025151795136 pass True
+  TOI-1130b  nrs1: n 28 offset   +20.7 median|r| 0.526 frac>2 0.000 slope -37.70000729973335 pass False
+  TOI-1130b  nrs2: n 39 offset    +9.9 median|r| 0.503 frac>2 0.000 slope 42.21167611259407 pass False
+  WASP-127b  nrs1: n 23 offset  +141.6 median|r| 0.487 frac>2 0.000 slope -142.55330117814796 pass True
+  WASP-127b  nrs2: n 33 offset  +146.4 median|r| 0.728 frac>2 0.061 slope 201.7241570454698 pass False
+  WASP-15b   nrs1: n 30 offset   -59.4 median|r| 0.297 frac>2 0.000 slope 2.935574038648698 pass True
+  WASP-15b   nrs2: n 30 offset   -55.1 median|r| 0.287 frac>2 0.000 slope -53.06487313364362 pass True
+  WASP-166b  nrs1: n 128 offset   +35.8 median|r| 0.251 frac>2 0.000 slope 21.92919649669254 pass True
+  WASP-39b   nrs1: n 29 offset   -19.4 median|r| 0.237 frac>2 0.000 slope -8.04759548620723 pass True
+  WASP-39b   nrs2: n 29 offset   -14.7 median|r| 0.202 frac>2 0.000 slope -13.462041642768312 pass True
+  WASP-96b   nrs1: n 86 offset   +47.9 median|r| 0.333 frac>2 0.000 slope -25.248457171129544 pass False
+  WASP-96b   nrs2: n 91 offset  +124.0 median|r| 0.518 frac>2 0.000 slope 28.79507002188829 pass False

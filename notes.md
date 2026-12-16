@@ -142,6 +142,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   asked by the audit, is not done. Record: `git show 580ea58^:docs/reviews/field_audit_g395.md`, "My numerical
   eccentricity and exposure checks".
 
+- **Stagger limb darkening at the nearest grid node, for every host.** The node is 357 K from WASP-80 and
+  140 K from TOI-1130, and the grid has no node above [M/H] 0; against a grid that covers the star the bias
+  reaches 2.4 bin errors (WASP-80b NIRCam) and 1.8 (HAT-P-12b SOSS order 2) [M]. Failed for the cool and
+  metal-rich hosts: MPS-ATLAS set 1 for every planet. Record: "Reduction checks: results", "Limb-darkening
+  grid"; `records/reduction_checks/ld_grids/`.
+
 ## Reduction: comparison with published spectra
 
 - **NIRISS SOSS with Eureka! 1.4 alone (pilot on WASP-39b and WASP-96b).** Two of seven comparisons pass clear of
@@ -801,6 +807,52 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   are not compared (2.84-2.88 and 5.16-5.18 um). The former outlier bin (4.16-4.18 um) reads 18640 +- 108 ppm
   against the published 18811 +- 133 (-1.3 sigma after the offset); before the bad-column rule and the repairs
   it read 18183 +- 101 (-3.8 sigma). The science spectrum has 58 bins.
+- **WASP-166b (G395M, 2062/3) from raw data at Stage 3 revision 4: pass** against Mayo et al. 2025 (0.018 um
+  bins, 128 bins) [M, `data/inhouse_reductions/WASP-166b/compare.json`]: offset +35.8 ppm, median 0.251 sigma,
+  no bin beyond 2 sigma, error ratio 0.938, slope +21.9 +- 10.8 ppm/um (2.0 sigma), median error multiplier 1.51,
+  shortest chain 43 autocorrelation times. The former outlier bin at 3.474 um reads 2827 +- 48 ppm against the
+  published 2857 +- 56 (-0.39 sigma after the offset); the largest residual is 1.07 sigma (4.966 um). The
+  science spectrum has 58 bins. The +35.8 ppm offset is not explained (`errors_found.md` "Not explained yet").
+- **HAT-P-30b (G395H, 3838/5) from raw data at Stage 3 revision 4: pass** against Claringbold et al. 2026
+  (Eureka!, R = 100, 30 bins a detector) [M, `data/inhouse_reductions/HAT-P-30b/compare.json`]: offsets +15.4
+  and +15.8 ppm, median 0.096 and 0.102 sigma, no bin beyond 2 sigma, error ratios 1.013 and 1.000, slopes
+  +5.9 +- 55.6 and -9.0 +- 53.1 ppm/um, shortest chains 44 and 43 autocorrelation times.
+- **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
+  `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
+  logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
+  - The measure: a noise-free light curve made with reference coefficients is fitted with the candidate's
+    coefficients fixed, and the depth bias is read per bin. It is the difference between two coefficient sets,
+    not an error against the star. It does not depend on the cadence (10, 30, 120 s agree to 0.2 ppm).
+  - Eureka! 1.4 with ExoTiC-LD 3.2.1 always takes the nearest grid node: it passes no `interpolate_type`.
+  - Coverage: the nearest Stagger node is 357 K hotter than WASP-80 (4500 K for 4143 K) and 140 K hotter than
+    TOI-1130, and Stagger has no node above [M/H] 0. MPS-ATLAS sets 1 and 2 have a node within 50 K, 0.05 dex in
+    log g and 0.02 dex in [M/H] of every host [`coverage.csv`].
+  - Stagger against MPS-ATLAS set 1 interpolated to the star, as mean / tilt / largest bin in ppm
+    [`bias.csv`]: WASP-80b F322W2 +36 / -102 / +114 (2.4 bin errors); WASP-80b F444W -75 / -33 / -133 (2.4);
+    HAT-P-12b SOSS order 2 -66 / +46 / -166 (1.8); HAT-P-12b SOSS order 1 -43 / +23 / -90 (1.3). The median
+    absolute mean is 14 ppm.
+  - G395 visits, set 1 at its nearest node minus Stagger, mean depth: HAT-P-30b +48, NGTS-2b -28, WASP-39b -16,
+    WASP-94Ab -15, WASP-15b -14, HAT-P-1b +13, HAT-P-12b +9, WASP-96b -6, WASP-166b -4, HAT-P-26b and
+    TOI-1130b 0 ppm. The pass bar's offset absorbs the mean. The shape left inside a detector is at most 16 ppm
+    for G395H and 37.6 ppm (0.37 of the combined error) for HAT-P-12b G395M; no visit moves toward failing
+    [`review/s6_shapes.log`].
+  - Nearest node against interpolation inside set 1: median absolute mean 1.2 ppm. The exceptions are WASP-80b
+    (F322W2 +27 mean, +40 largest bin, 0.85 bin errors; F444W +25 mean) and HAT-P-12b SOSS order 2 (-24 mean,
+    -32 largest bin, 0.34). WASP-80 sits 7 K, 0.013 dex and 0.005 dex from the points where the nearest node
+    flips, and its 8 surrounding nodes span -35 to +27 ppm in the F322W2 mean [`review/s1_kurucz.log`].
+  - The MPS-ATLAS and Kurucz files have no wavelength row between 10.02 and 20 um. ExoTiC-LD then returns the
+    10.02 um coefficients for every bin past 10 um, with no warning. Size, measured inside Stagger by freezing
+    its 9.75-10.0 um coefficients: -2 ppm at 10.1 um growing to -15 ppm (WASP-39b), -48 ppm (HAT-P-12b) and
+    -71 ppm (WASP-80b) at 11.9 um [`review/s5_hole_jitter.log`]. The 5-10 um range of a fit is not touched.
+  - Terms this measure does not see [`review/s2_spot.log`, `review/s8_misc.log`]: the fixed quadratic law
+    against the same model's own profile, 6-34 ppm of either sign; `minmu` 0.1 against 0.2, +18 to +32 ppm in
+    the mean; the model itself: two 1D grids evaluated at WASP-80 differ by 138 ppm in the F322W2 mean (Kurucz
+    against MPS-ATLAS set 1).
+  - The WASP-80b baseline record's tables are MPS-ATLAS set 2 with an empirical shift. Every fixed grid gives
+    depths 36-235 ppm below them (F322W2: Stagger -65 to -221, set 1 -145 to -235) [`reviewer_tilt.log`,
+    `baseline_inputs.log`], so no fixed grid reproduces that spectrum.
+  - Verdict: MPS-ATLAS set 1 replaces Stagger for every planet (decided). Open: nearest node or interpolation
+    (`todo.md`). Not yet in the driver.
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
   `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
   **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
@@ -1028,6 +1080,33 @@ Contents from each record's page or description only [I].
   measurement: four cuts give mean depths within 1.6 ppm and bins within 0.06 sigma with the repairs on [M,
   records/reduction_checks/baseline_w15/recut_compare.log, recut_repair_arm.log].
 - Decisive test with injected charge steps and 3-6 group truncations. Not recorded (the re-cut ran; no injection).
+
+#### Limb-darkening grid change (independent review of the study in `records/reduction_checks/ld_grids/`)
+
+Verdict: sound with changes; the study's arithmetic is right (5 visit-modes recomputed by a separate route agree
+to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/review/`.
+
+- The MPS-ATLAS files have no row between 10.02 and 20 um, so MIRI bins past 10 um get the 10.02 um
+  coefficients, and the study's range guard does not see it [M]. REAL: recorded in "Reduction checks: results";
+  the fit range ends at 10 um. A guard on rows inside each bin is owed with the driver change (`todo.md`).
+- The nearest node is a knife-edge for WASP-80 and costs up to 40 ppm (0.85 bin errors) there; interpolation
+  removes it, and Eureka! 1.4 has no setting for it [M]. OPEN: a decision (`todo.md`).
+- "Removes the largest term measured" holds only against MPS-ATLAS set 1 itself: the spread between stellar
+  models at the cool end is as large as the node error [M]. REAL: the entry in "Reduction checks: results" says
+  what the measure does not see. For the hosts that Stagger covers well the switch is a 10-20 ppm change of
+  model, not a measured improvement.
+- The Kurucz outlier (+138 ppm interpolated, +9 at the nearest node, WASP-80b F322W2) is the grid, not the code:
+  its 8 surrounding nodes give +9 to +393 ppm, and the nearest node is a cancellation [M]. SETTLED: Kurucz is
+  not used.
+- Set 1 or set 2: at most 17 ppm in mean and 22 ppm in tilt between them; set 1 is ExoTiC-LD's default and is
+  used in Grant et al. 2023, Ahrer et al. 2025 and Holmberg et al. 2026 [I, the saved texts]. The physical
+  difference between the sets was not read from the grid paper. OPEN: read it before the paper states it.
+- Published fits that free the coefficients need offsets from any grid, of differing sign (Holmberg et al.
+  2026, Heinke et al. 2026, Schmidt et al. 2026) [I]. OPEN: `todo.md` item 9 (limb-darkening errors); the rule
+  that a paper's differing choice is run once covers a free-coefficient run per mode.
+- Eureka! compares angstroms with microns at `generate_LD.py:111-112` and `:132-133`, so it always uses its
+  extended throughput for F444W and G395H; a G395M bin wholly below 2.87 um raises for any grid [M, code read by
+  the review; not re-read]. Not recorded elsewhere; it changes no survey bin.
 
 #### Limb-darkening rule (review saved `480ec6d`)
 
@@ -1469,7 +1548,7 @@ MIRI LRS (OPEN under todo item 2 unless marked):
   jump 15, background columns 12-22 and 50-68, box of 9; leaf L3 masks both groups, drops 2,000, line plus
   exponential. Zenodo 20089901 `hd209_ExoTiC_tree_four_leaf_spectra.txt`: columns 1, 6, 7, depths as fractions [I].
 - Public timing controls on WASP-39b and HAT-P-12b MIRI (arXiv:2610.19328, repository TTV_JWST_paper): last group
-  masked, RSCD, dark and flat skipped, jump 8, `bg_hw` 11, `spec_hw` 5, `p7thresh` 10, trim 50, 4 sigma 20-point
+  masked, RSCD, dark and flat run (`skip_dark_current False`, `skip_flat_field False` in their files [M]), jump 8, `bg_hw` 11, `spec_hw` 5, `p7thresh` 10, trim 50, 4 sigma 20-point
   clip, line plus exponential plus position and width [I]. HAT-P-12b's MIRI reduction is unpublished (Bouwman).
 - Groups: the audit starts with first and last masked, reset on, RSCD off; with 7 groups HD 209458b cannot lose 5.
   EMI: `emicorr` (390 Hz, 10 Hz) exists since jwst 1.13, after Powell; never with `remove_390hz` too [I]: OPEN, no
@@ -1507,8 +1586,10 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
   -75 ppm at 3.8 um and -189 ppm in F444W (errors 24-31 ppm). Zhang et al. 2025 is the reference.
 - Fixed limb darkening on WASP-80b: the Stagger grid has no dwarf below 4500 K, so the node used is 357 K too
   hot. A noise-free calculation against the baseline's own tables gives depths lower by 87-217 ppm, with a tilt
-  of 130 ppm across F322W2 and 83 ppm across F444W (bin errors 69 and 97 ppm). Xue et al. 2024 report a
-  mismatch of 3D-model coefficients on HD 209458b, with no size. To be measured before WASP-80b.
+  of 130 ppm across F322W2 and 83 ppm across F444W (bin errors 69 and 97 ppm). That size is not the Stagger
+  gap: every fixed grid sits as far below the baseline's shifted tables [M]. The Stagger gap itself is +36 ppm
+  in mean and -102 ppm in tilt on F322W2. MEASURED: "Reduction checks: results", "Limb-darkening grid". Xue et
+  al. 2024 report a mismatch of 3D-model coefficients on HD 209458b, with no size.
 - `minimum_sigclip_groups 10` (the baseline's value) changes the cosmic-ray method for all of WASP-39b F322W2:
   its four files hold 91-92 integrations; every other NIRCam visit has 106 or more per file.
 - WASP-80b F444W: the baseline's three fixed spots overlap the planet from about 0.04 h to 0.93 h after

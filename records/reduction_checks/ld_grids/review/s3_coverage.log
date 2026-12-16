@@ -1,0 +1,79 @@
+mps1: 114 files; first wl 0.0091-0.0091 um; last wl 160.000-160.000 um; rows 1221-1221; mu points {24}; files with non-increasing wl 0
+mps2: 111 files; first wl 0.0091-0.0091 um; last wl 160.000-160.000 um; rows 1221-1221; mu points {24}; files with non-increasing wl 0
+kurucz: 80 files; first wl 0.0091-0.0091 um; last wl 160.000-160.000 um; rows 1221-1221; mu points {17}; files with non-increasing wl 0
+stagger: 8 files; first wl 0.1010-0.1010 um; last wl 19.996-19.996 um; rows 105767-105767; mu points {10}; files with non-increasing wl 0
+MPS mu >= 0.1: [1.   0.9  0.8  0.7  0.6  0.5  0.4  0.35 0.3  0.25 0.22 0.2  0.17 0.15
+ 0.12 0.1 ]  Stagger mu >= 0.1: [1.  0.9 0.8 0.7 0.5 0.3 0.2 0.1]
+
+wavelength step of the model files (um):
+  at  0.63 um: MPS step 0.0020, R=100 bin width 0.0063 -> 3.1 MPS rows per bin; Stagger step 0.000031
+  at  0.85 um: MPS step 0.0020, R=100 bin width 0.0085 -> 4.2 MPS rows per bin; Stagger step 0.000042
+  at  1.50 um: MPS step 0.0050, R=100 bin width 0.0150 -> 3.0 MPS rows per bin; Stagger step 0.000075
+  at  2.80 um: MPS step 0.0100, R=100 bin width 0.0280 -> 2.8 MPS rows per bin; Stagger step 0.000140
+  at  3.50 um: MPS step 0.0200, R=100 bin width 0.0350 -> 1.7 MPS rows per bin; Stagger step 0.000175
+  at  4.50 um: MPS step 0.0200, R=100 bin width 0.0450 -> 2.2 MPS rows per bin; Stagger step 0.000225
+  at  5.20 um: MPS step 0.0200, R=100 bin width 0.0520 -> 2.6 MPS rows per bin; Stagger step 0.000260
+  at  7.50 um: MPS step 0.0400, R=100 bin width 0.0750 -> 1.9 MPS rows per bin; Stagger step 0.000374
+  at 10.00 um: MPS step 0.0400, R=100 bin width 0.1000 -> 2.5 MPS rows per bin; Stagger step 0.000500
+  at 12.00 um: MPS step 0.0400, R=100 bin width 0.1200 -> 3.0 MPS rows per bin; Stagger step 0.000600
+mps1 4100: rows in 0.6-12 um 731; nonpositive I(mu=1) rows 0; nonfinite 0; any mu col nonpositive 0
+stagger 4500: rows in 0.6-12 um 59916; nonpositive I(mu=1) rows 0; nonfinite 0; any mu col nonpositive 0
+
+model rows strictly inside a bin (ExoTiC-LD uses one nearest row as a constant when fewer than 2):
+  SOSS2 0.63-0.85                  30 bins; MPS rows/bin min 3 median 4 max 5; bins with 0 rows 0, 1 row 0; integrated fraction of bin (>=2 rows) median 0.74 min 0.52; Stagger rows/bin min 199
+  SOSS1 0.85-2.81                 120 bins; MPS rows/bin min 1 median 2 max 5; bins with 0 rows 0, 1 row 5; integrated fraction of bin (>=2 rows) median 0.60 min 0.35; Stagger rows/bin min 199
+  PRISM 0.6-5.3                   218 bins; MPS rows/bin min 1 median 3 max 5; bins with 0 rows 0, 1 row 10; integrated fraction of bin (>=2 rows) median 0.62 min 0.35; Stagger rows/bin min 199
+  F322W2 2.45-3.95                 48 bins; MPS rows/bin min 1 median 2 max 3; bins with 0 rows 0, 1 row 5; integrated fraction of bin (>=2 rows) median 0.62 min 0.36; Stagger rows/bin min 199
+  F444W 3.89-5.045                 26 bins; MPS rows/bin min 2 median 2 max 3; bins with 0 rows 0, 1 row 0; integrated fraction of bin (>=2 rows) median 0.47 min 0.40; Stagger rows/bin min 200
+  G395 2.76-5.17                   63 bins; MPS rows/bin min 1 median 2 max 3; bins with 0 rows 0, 1 row 4; integrated fraction of bin (>=2 rows) median 0.55 min 0.35; Stagger rows/bin min 199
+  MIRI 5-12 (0.25 um)              28 bins; MPS rows/bin min 0 median 6 max 13; bins with 0 rows 7, 1 row 1; integrated fraction of bin (>=2 rows) median 0.82 min 0.80; Stagger rows/bin min 421
+  HAT-P-26b pub NRS1 (R~400)      113 bins; MPS rows/bin min 0 median 1 max 3; bins with 0 rows 43, 1 row 69; integrated fraction of bin (>=2 rows) median 0.67 min 0.67; Stagger rows/bin min 43
+  HAT-P-26b pub NRS2 (R~400)      116 bins; MPS rows/bin min 0 median 1 max 3; bins with 0 rows 49, 1 row 66; integrated fraction of bin (>=2 rows) median 0.65 min 0.65; Stagger rows/bin min 50
+  WASP-166b pub G395M 0.018 um    132 bins; MPS rows/bin min 0 median 1 max 2; bins with 0 rows 11, 1 row 103; integrated fraction of bin (>=2 rows) median 0.56 min 0.56; Stagger rows/bin min 69
+
+edge runs (ExoTiC-LD 3.2.1):
+  mps1 MIRI last bin to 12: 11.75-12.0 um JWST_MIRI_LRS: u1 +0.0536 u2 +0.0887
+  mps1 MIRI inside: 9.75-10.0 um JWST_MIRI_LRS: u1 +0.0528 u2 +0.0895
+  mps1 MIRI straddles throughput end 13.863: 13.75-14.0 um JWST_MIRI_LRS: u1 +0.0536 u2 +0.0887
+  mps1 MIRI wholly beyond throughput: 14.0-14.25 um JWST_MIRI_LRS: ValueError: Wavelength range 140000.0-142500.0 A has no overlap with instrument mode JWST_MIRI_LRS's range 50000.0-138632.60727113928 A.
+  mps1 MIRI straddles blue throughput edge 5.0: 4.9-5.1 um JWST_MIRI_LRS: u1 +0.0612 u2 +0.1332
+  mps1 MIRI 5.0-5.1 for comparison: 5.0-5.1 um JWST_MIRI_LRS: u1 +0.0612 u2 +0.1337
+  mps1 SOSS2 first bin from 0.63: 0.63-0.6363 um JWST_NIRISS_SOSSo2: u1 +0.4955 u2 +0.2335
+  mps1 SOSS2 straddles blue edge: 0.625-0.635 um JWST_NIRISS_SOSSo2: u1 +0.5004 u2 +0.2318
+  mps1 SOSS2 wholly below 0.63: 0.6-0.629 um JWST_NIRISS_SOSSo2: ValueError: Wavelength range 6000.0-6290.0 A has no overlap with instrument mode JWST_NIRISS_SOSSo2's range 6300.0-12600.0 A.
+  mps1 SOSS1 last bin to 2.81: 2.782-2.81 um JWST_NIRISS_SOSSo1: u1 +0.1132 u2 +0.2437
+  mps1 PRISM first bin 0.6-0.606: 0.6-0.606 um JWST_NIRSpec_prism: u1 +0.5378 u2 +0.2190
+  mps1 PRISM last bin to 5.3: 5.247-5.3 um JWST_NIRSpec_prism: u1 +0.0601 u2 +0.1331
+  mps1 G395M below throughput start 2.87 (no Eureka extension): 2.84-2.868 um JWST_NIRSpec_G395M: ValueError: Wavelength range 28400.0-28680.0 A has no overlap with instrument mode JWST_NIRSpec_G395M's range 28700.0-51772.4 A.
+  mps1 G395M straddles 2.87: 2.85-2.89 um JWST_NIRSpec_G395M: u1 +0.1063 u2 +0.2441
+  mps1 G395M 2.87-2.90: 2.87-2.9 um JWST_NIRSpec_G395M: u1 +0.1061 u2 +0.2438
+  mps1 F444W beyond file end 4.998 (no extension): 5.0-5.045 um JWST_NIRCam_F444: ValueError: Wavelength range 50000.0-50450.0 A has no overlap with instrument mode JWST_NIRCam_F444's range 37253.5-49984.24999999999 A.
+  mps1 flat custom throughput 19.5-20.5 (Stagger ends 19.996): 19.5-20.5 um custom: u1 +0.0336 u2 +0.0560
+  mps1 flat custom throughput 19.5-19.99: 19.5-19.99 um custom: u1 +0.0336 u2 +0.0560
+  mps1 flat custom throughput 20.5-21: 20.5-21.0 um custom: u1 +0.0336 u2 +0.0560
+  mps1 narrow bin 4.003-4.008 (0 MPS rows): 4.003-4.008 um JWST_NIRSpec_G395H: u1 +0.0657 u2 +0.1734
+  mps1 narrow bin 4.003-4.018 (1 MPS row?): 4.003-4.018 um JWST_NIRSpec_G395H: u1 +0.0657 u2 +0.1734
+  mps1 bin 4.003-4.043: 4.003-4.043 um JWST_NIRSpec_G395H: u1 +0.0657 u2 +0.1718
+  stagger MIRI last bin to 12: 11.75-12.0 um JWST_MIRI_LRS: u1 +0.0482 u2 +0.0752
+  stagger MIRI inside: 9.75-10.0 um JWST_MIRI_LRS: u1 +0.0529 u2 +0.0912
+  stagger MIRI straddles throughput end 13.863: 13.75-14.0 um JWST_MIRI_LRS: u1 +0.0446 u2 +0.0658
+  stagger MIRI wholly beyond throughput: 14.0-14.25 um JWST_MIRI_LRS: ValueError: Wavelength range 140000.0-142500.0 A has no overlap with instrument mode JWST_MIRI_LRS's range 50000.0-138632.60727113928 A.
+  stagger MIRI straddles blue throughput edge 5.0: 4.9-5.1 um JWST_MIRI_LRS: u1 +0.0815 u2 +0.1310
+  stagger MIRI 5.0-5.1 for comparison: 5.0-5.1 um JWST_MIRI_LRS: u1 +0.0817 u2 +0.1305
+  stagger SOSS2 first bin from 0.63: 0.63-0.6363 um JWST_NIRISS_SOSSo2: u1 +0.6084 u2 +0.1407
+  stagger SOSS2 straddles blue edge: 0.625-0.635 um JWST_NIRISS_SOSSo2: u1 +0.6143 u2 +0.1378
+  stagger SOSS2 wholly below 0.63: 0.6-0.629 um JWST_NIRISS_SOSSo2: ValueError: Wavelength range 6000.0-6290.0 A has no overlap with instrument mode JWST_NIRISS_SOSSo2's range 6300.0-12600.0 A.
+  stagger SOSS1 last bin to 2.81: 2.782-2.81 um JWST_NIRISS_SOSSo1: u1 +0.1138 u2 +0.2273
+  stagger PRISM first bin 0.6-0.606: 0.6-0.606 um JWST_NIRSpec_prism: u1 +0.6435 u2 +0.1321
+  stagger PRISM last bin to 5.3: 5.247-5.3 um JWST_NIRSpec_prism: u1 +0.0793 u2 +0.1296
+  stagger G395M below throughput start 2.87 (no Eureka extension): 2.84-2.868 um JWST_NIRSpec_G395M: ValueError: Wavelength range 28400.0-28680.0 A has no overlap with instrument mode JWST_NIRSpec_G395M's range 28700.0-51772.4 A.
+  stagger G395M straddles 2.87: 2.85-2.89 um JWST_NIRSpec_G395M: u1 +0.1073 u2 +0.2186
+  stagger G395M 2.87-2.90: 2.87-2.9 um JWST_NIRSpec_G395M: u1 +0.1073 u2 +0.2182
+  stagger F444W beyond file end 4.998 (no extension): 5.0-5.045 um JWST_NIRCam_F444: ValueError: Wavelength range 50000.0-50450.0 A has no overlap with instrument mode JWST_NIRCam_F444's range 37253.5-49984.24999999999 A.
+  stagger flat custom throughput 19.5-20.5 (Stagger ends 19.996): 19.5-20.5 um custom: u1 +0.0354 u2 +0.0470
+  stagger flat custom throughput 19.5-19.99: 19.5-19.99 um custom: u1 +0.0354 u2 +0.0471
+  stagger flat custom throughput 20.5-21: 20.5-21.0 um custom: ValueError: Wavelength range 205000.0-210000.0 A has no overlap with stellar spectra's range 1010.0-199960.15625 A.
+  stagger narrow bin 4.003-4.008 (0 MPS rows): 4.003-4.008 um JWST_NIRSpec_G395H: u1 +0.0898 u2 +0.1682
+  stagger narrow bin 4.003-4.018 (1 MPS row?): 4.003-4.018 um JWST_NIRSpec_G395H: u1 +0.0888 u2 +0.1643
+  stagger bin 4.003-4.043: 4.003-4.043 um JWST_NIRSpec_G395H: u1 +0.0899 u2 +0.1633
+MPS rows near 4.0 um: [3.99000056 4.01000056 4.03000056]

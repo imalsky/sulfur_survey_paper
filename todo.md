@@ -5,7 +5,18 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **Limb-asymmetry cut.** An external collaborator advises dropping planets with strong limb asymmetry. Their
+   papers give 449 +- 83 K between the limbs for WASP-94Ab and 650 K for Kepler-12b. Drop both (13 planets),
+   and by which one rule? A rule on detection significance may also remove WASP-39b.
+2. **Mass:** a Gaussian prior at the measured mass, in place of a fixed mass (same collaborator; our own test
+   moved CO2 by 3.9 sigma for +1 sigma in mass on WASP-39b).
+3. **MIRI red cut:** 10 um (now) or 9 um (the collaborator's advice).
+4. **Limb darkening:** MPS-ATLAS set 1 is decided. Open: nearest node, or interpolation to the star with our own
+   step feeding Eureka! a coefficient file. The nearest node costs WASP-80b up to 40 ppm (0.85 bin errors).
+5. **Sensitivity runs on the pilots:** Kzz that varies with pressure, and a scaled stellar UV.
+6. **A hierarchical model for a population trend,** and a collaborator for it.
+   Also from the same comments, as tests with no decision needed: bin the finer published-bin fits down to
+   R = 100 and compare; check the literature for an eccentric orbit of each of the 15 planets.
 
 ## Work
 
@@ -19,7 +30,9 @@ None open.
    The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
    reviewed; the driver changes wait for the queue. Owed before the visits they touch:
    - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it);
-   - WASP-80b limb darkening: measure fixed Stagger coefficients against a grid that covers 4140 K;
+   - limb darkening from MPS-ATLAS set 1 in the driver: the template, the prefetch, a guard that refuses a bin
+     with no grid row inside it, and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening
+     grid");
    - the PRISM time baseline (line, ramp, quadratic) on the record's light curves, with an outside review;
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
@@ -63,4 +76,7 @@ None open.
     `targets.toml` and `reduce.py` that name removed pages. For this run, each product is checked by hand first.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
     open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen
-    limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Sort each into a fix or a note.
+    limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` items 14 and
+    18: the read-noise variance scaling, the background-row asymmetry and the stcal 1.22.1 fix; `.downloaded`
+    set before `.staged`; the missing check of the point-to-point scatter; the phase guard's time scales.
+    Sort each into a fix or a note.
