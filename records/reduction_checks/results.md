@@ -161,6 +161,9 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
       peak (`outlier_bins/static_dq_columns.py`). Column 1097 has no flag.
     - Mayo et al. 2025 (App. A.4) masked 10 columns by hand. Eureka!'s column test masks 3 columns at 15 sigma
       and none of these; at its default of 7 sigma it masks 18, with 1095 and 1096.
+    - With the 10 columns of Mayo et al. masked and nothing else changed, the bin reads 2874 +- 52 ppm
+      (`outlier_bins/column_rule.log`). With the 7 sigma test and the columns beside a flagged pixel masked, it
+      reads 2861 +- 49 ppm.
   - **Correlated noise in the white light curves** (`red_noise/white_beta.log`): the scatter of binned residuals
     over the white-noise value has a median of 1.67 on WASP-166b (99th percentile of shuffled residuals 1.21),
     and 1.19 and 1.12 on HAT-P-30b (1.23).
@@ -190,6 +193,11 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
       (`phase_levels.log`). Without it NRS2 is +26.8 ppm off, as NRS1.
     - On the points that both keep, the two sets of light curves agree before, during and after the transit to
       3 ppm. The offsets come only from which points are masked.
+    - The 3 sigma clip is particular to this visit: the published HAT-P-30b light curves of the same
+      collaboration mask 1 point of 56,425, as a 5 sigma clip does (`published_mask_counts.log`).
+    - The depths above come from a least-squares fit of every bin with the published orbit, not from Eureka!'s
+      Stage 5. The white-light fit of Stage 5 on NRS2 agrees with the published one: radius ratio 0.093788 +-
+      0.000078 against 0.093759, a/R* 7.5455 against 7.5453, inclination 86.220 against 86.217 deg.
   - **The published Stage 1 has no cosmic-ray flags in the last segment** (`jump_flags.log`): no pixel is flagged
     JUMP_DET in its 165 integrations on either detector, against 0.3 % of pixels in the first two segments. The
     last segment is the whole baseline after the transit (integrations 535-684). So its light curves hold
