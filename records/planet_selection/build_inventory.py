@@ -1,4 +1,4 @@
-"""Combine obs_all.csv, products_all/extra.csv and meta_all.csv into inventory.csv and inventory.md."""
+"""Combine obs_all.csv, products_all/extra.csv and meta_all.csv into inventory.csv and docs/records/jwst_inventory.md."""
 
 import csv, re, collections
 from astropy.time import Time
@@ -236,5 +236,5 @@ sm = min(b3838, key=lambda r: r["bytes_uncal"])
 L += ["", "Smallest in program 3838: **%s** (%.2f GB uncal)." % (sm["target"], sm["bytes_uncal"] / GB)]
 sm2 = min(bow, key=lambda r: r["bytes_uncal"])
 L += ["Smallest of all seven names asked: **%s** (%.2f GB uncal)." % (sm2["target"], sm2["bytes_uncal"] / GB)]
-open("inventory.md", "w").write("\n".join(L) + "\n")
+open("../../docs/records/jwst_inventory.md", "w").write("\n".join(L) + "\n")  # run from this folder
 print("\n".join(L))
