@@ -99,13 +99,17 @@ be added later:
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
   for one planet.
-- **Warning: MIRI LRS past 10 um needs great care.** The published WASP-39b spectrum drops abruptly at 10 um.
-  Powell et al. 2024 call the drop unexplained, and no model fits it, ours included.
-  - An in-house MIRI spectrum is not accepted past 10 um until the checks in `records/methods_detail.md`
-    "MIRI LRS past 10 um" are done.
-  - The bins past 10 um are never cut for one planet only.
-- Each setting comes from the paper on that visit, then that paper's control file, then the HAT-P-30b paper,
-  then the Eureka! template. They are listed in `code/reduction_pipeline/RECIPE_USED.md`.
+- **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
+  abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
+  fits it, ours included.
+  - The 5-12 um spectrum is still extracted and shown.
+  - The range is extended only for every planet at once, after the checks in `records/methods_detail.md`
+    "MIRI LRS past 10 um".
+- **The NIRSpec recipe is one published reduction: the BOWIE-ALIGN Eureka! reduction of WASP-15b** (Kirk et al.
+  2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
+  then differs from it only where a test shows that its value is defective, or where the paper on a visit
+  identifies an event in that visit. WASP-166b (Mayo et al. 2025) is the G395M known answer. The settings are
+  listed in `code/reduction_pipeline/RECIPE_USED.md`.
 - Three public visits of these planets are left out: WASP-39b 8017/1 and 8017/2 (unpublished, and modes no
   other planet has) and HAT-P-12b 6219/1 (a band already covered).
 
@@ -124,6 +128,10 @@ be added later:
 - Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.
 - The outlier threshold in the extraction (`p7thresh`) is 60, as in the HAT-P-30b control files.
+- Binned light curves are clipped at 5 sigma, for every visit.
+- Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
+  (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and
+  the column on each side of it.
 - The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
   cuts it, and the outlier test on the median frame runs on every row.
   - The first is Eureka!'s own later fix. The second is not Eureka!'s default; without it an unflagged hot pixel

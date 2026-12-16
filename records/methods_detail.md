@@ -244,15 +244,21 @@ For comparison only, on visits we reduce ourselves:
 
 ### Where a setting comes from
 
-Each setting comes from the first of these sources that states it:
-
-1. the text of the spectroscopic paper on that visit;
-2. that paper's published Eureka! control file;
-3. for NIRSpec, the text of the HAT-P-30b paper, which is the BOWIE-ALIGN recipe we copy;
-4. a value on which every BOWIE-ALIGN control file agrees;
-5. the official Eureka! template.
-
-- A control file is the reducer's last saved state, so the paper's text wins where the two differ.
+- **The baseline rule (decided by the maintainer).** The NIRSpec recipe is one fully published reduction: the
+  BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025, Zenodo 14779026), for G395H and G395M. That record
+  holds the control files of Stages 1-5, the Stage 1 images, the light curves and the spectra.
+  - Our pipeline first reproduces its published spectrum from its own files
+    (`records/reduction_checks/results.md` "WASP-15b baseline, first rung").
+  - Each setting where ours differs is then measured as one step away from it. Ours stays only where a test shows
+    that the baseline's value is defective.
+  - The record's files are not always the ones behind its published products. Where they differ, the published
+    product is what a test is compared with, and the difference is recorded.
+  - WASP-166b (Mayo et al. 2025, Zenodo 14503925) is the G395M known answer. Its own recipe is not copied: it
+    differs from the baseline in choices that do not depend on the grating.
+- A setting the baseline does not state comes from the first of these that states it: the paper on that visit,
+  that paper's control file, a value on which every BOWIE-ALIGN control file agrees, the Eureka! template.
+- The templates in `code/reduction_pipeline/templates/` are brought to this rule in one reviewed change, after
+  the baseline's rungs are measured. Until then `RECIPE_USED.md` lists the earlier source of each setting.
 - Four numbers are ours, with no paper behind them:
   - the two tilt-screen limits;
   - the chain floor;
@@ -301,8 +307,9 @@ Each setting comes from the first of these sources that states it:
   still extracted and reported. It keeps the SO2 bands near 7.7 and 8.5 um and gives up the silicate range.
   It lists ten tests (background, aperture, ramp, groups, EMI, odd and even rows, bin origin, shadowed region,
   injection, band contrasts) to pass on all three visits before the range is extended.
-- **Rule.** The bins past 10 um are never cut for one planet only. A cut is one wavelength limit for every
-  planet, set by one stated criterion, and the maintainer decides it.
+- **Rule (decided by the maintainer).** MIRI LRS bins enter a fit only if they lie wholly inside 5.0-10.0 um, for
+  every planet. The 5-12 um spectrum is still extracted and reported. The range is extended only for every planet
+  at once, after the audit's ten tests pass on all three visits.
 
 ### Published control files
 
@@ -465,6 +472,19 @@ Decisions on the G395H recipe (the maintainer accepted the recommendations):
   - White-light values measured: 1.67 on WASP-166b, 1.19 and 1.12 on HAT-P-30b
     (`records/reduction_checks/red_noise/white_beta.log`).
   - The maintainer chose to list it, with no inflation and no stop.
+
+- **Clip of binned light curves: 5 sigma for every visit (decided by the maintainer).** The published WASP-15b
+  light curves mask the points of a 3 sigma clip (box of 5), which neither the paper nor the record's files state.
+  That visit's published Stage 1 flagged no cosmic rays in the baseline after the transit, and the clip moves the
+  mean depth by 21 to 27 ppm there. The published HAT-P-30b light curves mask 1 point of 56,425, as 5 sigma does
+  [M, `records/reduction_checks/baseline_w15/mask_rule.log`, `published_mask_counts.log`].
+- **Bad detector columns: one automatic rule (decided by the maintainer).** Eureka!'s column test at its default
+  (7 sigma on the scatter of each column, box of 21), plus each column that holds a pixel flagged DO_NOT_USE in
+  every integration within one row of the trace, and the column on each side of it. No column is masked by hand.
+  - The baseline's Eureka! version has no column test, and the baseline's value fails: on WASP-166b the bin at
+    3.465-3.483 um reads 3346 +- 40 ppm without a column mask, against the published 2857 +- 56 ppm.
+  - With the rule it reads 2861 +- 49 ppm, and with the 10 columns Mayo et al. 2025 masked by hand 2874 +- 52 ppm.
+    HAT-P-30b still passes with the rule [M, `records/reduction_checks/outlier_bins/column_rule.log`].
 
 ### Tilt events
 
