@@ -1,15 +1,15 @@
 """Run one Eureka! stage of WASP-15b with the published BOWIE-ALIGN control files (Zenodo record 14779026).
 
 usage: run_baseline.py RUN_DIR DET STAGE ARM [GRID]
-  RUN_DIR  holds DET/Stage1/ with the Stage 1 images to start from (the published ones, or ours)
+  RUN_DIR  holds DET/Stage1/ with the published Stage 1 images, or DET/uncal/ with the raw files for Stage 1
   DET      nrs1 or nrs2
-  STAGE    2, 3, 4 or 5
+  STAGE    1, 2, 3, 4 or 5
   ARM      shipped (Eureka! 1.4 as released), gain (the gain-map cut repaired) or both (and the median-frame
-           test repaired); Stage 2 has no arm and takes "shipped"
+           test repaired); Stages 1 and 2 have no arm and take "shipped"
   GRID     R100 or R400, for Stages 4 and 5: the bins of the published spectrum of that name
 
 Each published control file is used as it is. Only the keys in the tables below are changed, and each change is
-printed. Outputs: RUN_DIR/DET/Stage2, Stage3_ARM, Stage4_ARM_GRID, Stage5_ARM_GRID.
+printed. Outputs: RUN_DIR/DET/Stage1 (when Stage 1 is run), Stage2, Stage3_ARM, Stage4_ARM_GRID, Stage5_ARM_GRID.
 """
 import importlib
 import os
@@ -22,12 +22,13 @@ import numpy as np
 PAPER = pathlib.Path(__file__).resolve().parents[3]
 RECORD = PAPER / "data" / "published_spectra" / "raw" / "zenodo_14779026"
 CONTROL = RECORD / "extraction_input_files" / "Eureka_r1" / "Eureka_WASP-15b_control_files"
-SPECTRA = PAPER / "scratch" / "baseline_w15" / "published" / "transmission_spectra" / "Eureka_r1"
+SPECTRA = RECORD / "transmission_spectra" / "Eureka_r1"
 SPECTRUM = {"R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
             "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat"}
 LD_DATA = PAPER / "data" / "reduction_reference_files" / "exotic_ld_data"
 DRIVER = PAPER / "code" / "reduction_pipeline"
-STAGES = {2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
+STAGES = {1: ("eureka.S1_detector_processing.s1_process", "rampfitJWST"),
+          2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
           3: ("eureka.S3_data_reduction.s3_reduce", "reduce"),
           4: ("eureka.S4_generate_lightcurves.s4_genLC", "genlc"),
           5: ("eureka.S5_lightcurve_fitting.s5_fit", "fitlc")}
@@ -36,9 +37,13 @@ RENAMED = {"custom_bin_file": ("wave_input", {}),
            "compute_ld": ("compute_ld", {"True": "exotic-ld"}),
            "exotic_ld_grid": ("exotic_ld_grid", {"3D": "stagger"})}
 # Keys that change no number: plots and CPU counts
-NO_EFFECT = {"hide_plots": "True", "isplots_S3": "1", "isplots_S4": "1", "isplots_S5": "1"}
+NO_EFFECT = {"hide_plots": "True", "isplots_S1": "1", "isplots_S3": "1", "isplots_S4": "1", "isplots_S5": "1"}
 # The paper's Eureka! (commit e8ea1d1c) has no column-outlier test at Stage 4; 1.4 runs one unless it is switched off.
 ADDED = {4: {"mad_sigma": "None"}}
+# The published light curves mask the points of a binned clip at 3 sigma with a box of 5, on both detectors, and show
+# no unbinned clip (mask_rule.py, compare_lc.py). The record's files say 5 sigma, and on NRS2 a box of 20 and an
+# unbinned clip. The values that reproduce the published light curves are used.
+PUBLISHED_PRODUCT = {4: {"clip_unbinned": "False", "clip_binned": "True", "sigma": "3", "box_width": "5"}}
 
 
 def newest_run(folder: pathlib.Path) -> pathlib.Path:
@@ -62,10 +67,15 @@ def bins_file(run: pathlib.Path, det: str, grid: str) -> tuple[pathlib.Path, flo
 def write_control_file(run: pathlib.Path, det: str, stage: int, arm: str, grid: str, ncpu: int) -> tuple[str, str]:
     label = f"nirspec_WASP-15_{det}"
     source = CONTROL / f"S{stage}_{label}.ecf"
-    tag = {2: "", 3: f"_{arm}", 4: f"_{arm}_{grid}", 5: f"_{arm}_{grid}"}[stage]
+    tag = {1: "", 2: "", 3: f"_{arm}", 4: f"_{arm}_{grid}", 5: f"_{arm}_{grid}"}[stage]
     changes = dict(NO_EFFECT, topdir=str(run) + "/", ncpu=str(ncpu), outputdir=f"{det}/Stage{stage}{tag}/")
-    if stage == 2:
-        changes["inputdir"] = f"{det}/Stage1/"
+    changes.update(PUBLISHED_PRODUCT.get(stage, {}))
+    if stage == 1:
+        # "half" would take half of the machine, not half of the CPUs this process may use
+        changes.update(inputdir=f"{det}/uncal/", maximum_cores=f"'{ncpu}'")
+    elif stage == 2:
+        made_here = sorted((run / det / "Stage1").glob("S1_*"))
+        changes["inputdir"] = (str(made_here[-1].relative_to(run)) if made_here else f"{det}/Stage1") + "/"
     elif stage == 3:
         changes["inputdir"] = str(newest_run(run / det / "Stage2").relative_to(run)) + "/"
     elif stage == 4:
