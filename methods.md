@@ -1,6 +1,7 @@
 # JWST sulfur survey: methods
 
-- This file holds the rules. The numbers, sources and single-visit notes are in `records/methods_detail.md`.
+- This file holds the main rules. The smaller rules, the numbers, the sources and the single-visit notes are in
+  `records/methods_detail.md`, under the same headings.
 - [M] is measured, [E] estimated. A visit is written program/observation.
 
 ## Sample
@@ -17,12 +18,8 @@
 - No planet needs H- opacity, which the model does not have. WASP-17b is left out because its paper detects H-,
   and the 2000 K ceiling removes the planets where thermal dissociation matters.
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
-- The 0.05 MJ floor has no recorded derivation. It sits just below HAT-P-26b (0.059 MJ) and Neptune (0.054 MJ).
-- Teq is Teff / sqrt(2 a/R*), for zero albedo and full redistribution.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
-- Only transits of the named planet count.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
-- The planets that pass were ranked by expected sulfur information, mass precision and wavelength coverage.
 - The sample was fixed before any sulfur result was seen. A planet with only an S/O limit stays in.
 
 ### The 15 planets
@@ -80,7 +77,7 @@ be added later:
 
 1. the 4 um visits of the five planets above;
 2. the ten NIRISS SOSS and MIRI LRS data sets in bold in the table;
-3. WASP-39b G140H 8017/1 and G235H 8017/2.
+3. WASP-39b G140H 8017/1 and G235H 8017/2. (HAT-P-12b MIRI slit 6219/1 is also left out: its band is covered.)
 
 ### Planets left out
 
@@ -92,7 +89,7 @@ be added later:
 ## Data
 
 - We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
-  NIRISS SOSS and MIRI LRS, 30 visits in all. The NIRSpec recipe is BOWIE-ALIGN's (Ahrer et al. 2026).
+  NIRISS SOSS and MIRI LRS, 30 visits in all.
 - The modes are done in this order: G395H and G395M, NIRCam, PRISM, MIRI LRS, NIRISS SOSS. A mode's spectra enter
   a fit only after its known-answer visit passes. Until then the fit uses the published SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
@@ -112,48 +109,26 @@ be added later:
   then differs from it only where a test shows that its value is defective, or where the paper on a visit
   identifies an event in that visit. WASP-166b (Mayo et al. 2025) is the G395M known answer. The settings are
   listed in `code/reduction_pipeline/RECIPE_USED.md`.
-- Three public visits of these planets are left out: WASP-39b 8017/1 and 8017/2 (unpublished, and modes no
-  other planet has) and HAT-P-12b 6219/1 (a band already covered).
 
 ### Light curves
 
 - Each detector and each visit is fitted alone, as BOWIE-ALIGN does. Its white-light fit gives the mid-transit
   time, a/R* and inclination, which are fixed in its spectral fits.
-- A visit without a complete transit is kept, with its orbit fixed from outside the visit and not fitted, as
-  every published case does (HD 209458b MIRI: Chubb et al. 2026). It is stated as a limitation.
 - All orbits are circular.
 - The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
-- The correlated noise of each light curve is listed, as the ratio of its binned scatter to the white-noise
-  value. No error is inflated for it and no visit stops on it, as in Kirk et al. 2025 and Mayo et al. 2025.
-- The fits use emcee with 50 walkers and 3000 steps, as in the HAT-P-30b paper.
 - Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.
-- The outlier threshold in the extraction (`p7thresh`) is 60, as in the HAT-P-30b control files.
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and
   the column on each side of it.
 - The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
   cuts it, and the outlier test on the median frame runs on every row.
-  - The first is Eureka!'s own later fix. The second is not Eureka!'s default; without it an unflagged hot pixel
-    biases its bin.
 - An outlier bin is listed but never dropped.
-- A saturated PRISM range is dropped, not recovered.
 - A spot crossing is masked in time: HD 189733b F322W2 and WASP-80b F444W.
-- A mirror tilt gets a constant flux offset, and the affected integrations are removed, as in Alderson et al.
-  2023. WASP-39b 1366/3 has the only one so far (integrations 270-272).
-
-### Choices that are ours
-
-No paper is behind these:
-
-1. a BIC difference of 10 to add the ramp;
-2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 10);
-3. a floor of 20 autocorrelation times on a chain, under which a visit stops;
-4. masking the WASP-80b crossing in the spectral fits, where the paper fits a spot;
-5. four settings where the BOWIE-ALIGN files agree and we differ: the Stage 2 wavelength correction, the Stage 3
-   window, the least-squares tolerance and the prior shape.
+- A mirror tilt gets a constant flux offset, and the affected integrations are removed, only where a paper
+  identified the event.
 
 ### Accepting a spectrum
 
@@ -170,17 +145,6 @@ No paper is behind these:
 
 - Each visit and detector is its own offset group, with a free shift of +-600 ppm.
 - Where two modes overlap, the one with smaller errors is kept.
-- The blue edge is 1.02 um. Published spectra are not rebinned.
-- The planet mass and a/R* are the most precise Archive measurement.
-
-### Results so far
-
-- Four of six visits pass: HAT-P-26b, WASP-39b, HAT-P-12b and WASP-166b.
-- TOI-1130b failed because the published errors carry no inflation. With the paper's own factor of 1.38 it
-  passes.
-- WASP-96b failed against the paper's exoTEDRF table and passes against the paper's own Eureka! reduction.
-- Both use our spectrum. All six are rerun with each detector fitted alone.
-- The numbers are in `records/reduction_checks/results.md`.
 
 ## Atmospheric model and retrieval
 
@@ -205,11 +169,9 @@ No paper is behind these:
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
 - The model is one column at 83 deg at the terminator. It has no H-.
-- A temperature profile that leaves the opacity tables is rejected, never clipped.
-- The Mie material is the one named by the MIRI paper, or MgSiO3.
-- The sampler is nautilus with 1000 live points.
-- Chemistry solves start warm. Each run ends with a cold check: about 200 posterior rows are solved again from
-  a cold start, and the run warns above a shift of 0.1 sigma.
+- The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
+- Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
+  from a cold start, and the run fails above a shift of 0.1 sigma.
 
 ### Stellar UV
 
@@ -218,18 +180,12 @@ No paper is behind these:
   2. any other host uses the MUSCLES star nearest in Teff;
   3. the spectrum is scaled so its total flux is sigma Teff^4 of the host, with a blackbody tail.
 - The composites in the planets' own papers are not used, because they are proxies too.
-- All 15 hosts obey the rule, and the 13 UV files in use are identical to the rule's output
-  [M, `records/planet_parameters/uv_check.log`].
-- The proxies are within 220 K of the host. The largest gaps are HAT-P-30 (220 K) and WASP-15 (216 K), which use
-  HD 149026.
 
 ## Starspots
 
 - The model has no spot term. The free offsets absorb the grey part of a spot signal.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
 - No paper on the 15 planets shows such a preference, but 8 of them never tested for it.
-- HD 189733b is the most exposed: at typical spot coverage its H2S band shifts by -20 ppm, against a band error
-  of 6 ppm [E].
 
 ## Reporting
 

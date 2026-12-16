@@ -7,10 +7,10 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 ## Docs
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
-- `methods.md`: the rules, in about 2000 words. Keep it that short: a changed rule is edited in place, in the
+- `methods.md`: the main rules, in about 2000 words. Keep it that short: a changed rule is edited in place, in the
   same commit as the change. It holds no status list: open work is in `todo.md`.
-- `records/methods_detail.md`: the numbers, sources and single-visit notes behind each rule, under the same
-  headings. A new measurement or note goes there, or in the records file its heading names, never into
+- `records/methods_detail.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
+  rule, under the same headings. A new measurement or note goes there, or in the records file its heading names, never into
   `methods.md`.
 - `todo.md`: open work and the decisions waiting for the maintainer. Local, not in git.
 - `code/reduction_pipeline/RECIPE_USED.md`: every reduction setting with its source. It must match the code beside

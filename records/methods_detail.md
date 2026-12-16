@@ -259,6 +259,15 @@ For comparison only, on visits we reduce ourselves:
   that paper's control file, a value on which every BOWIE-ALIGN control file agrees, the Eureka! template.
 - The templates in `code/reduction_pipeline/templates/` are brought to this rule in one reviewed change, after
   the baseline's rungs are measured. Until then `RECIPE_USED.md` lists the earlier source of each setting.
+- **Choices that are ours.** No paper is behind these:
+
+  1. a BIC difference of 10 to add the ramp;
+  2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 10);
+  3. a floor of 20 autocorrelation times on a chain, under which a visit stops;
+  4. masking the WASP-80b crossing in the spectral fits, where the paper fits a spot;
+  5. four settings where the BOWIE-ALIGN files agree and we differ: the Stage 2 wavelength correction, the Stage 3
+     window, the least-squares tolerance and the prior shape.
+     Under the baseline rule these four are measured again, as steps away from the WASP-15b files.
 - Four numbers are ours, with no paper behind them:
   - the two tilt-screen limits;
   - the chain floor;
@@ -668,6 +677,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - Any other host uses the MUSCLES star nearest in Teff, scaled to sigma Teff^4 with a blackbody tail.
 - The published composites are not used, because they are proxies too: Tsai et al. 2023 for WASP-39, and Moses
   et al. 2011 for HD 189733 (eps Eri's UV with solar/10 above).
+- All 15 hosts obey the rule, and the 13 UV files in use are identical to the rule's output
+  [M, `records/planet_parameters/uv_check.log`].
+- The proxies are within 220 K of the host. The largest gaps are HAT-P-30 (220 K) and WASP-15 (216 K), which use
+  HD 149026.
 
 ### Clouds
 
@@ -692,12 +705,14 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - A chemistry solve starts warm, from the nearest certified column, so the likelihood can depend on the order
   of the solves.
   - Two certified steady states, 39-69 ppm apart, appeared in 4 of 41 WASP-39b exploration draws [M].
-- Each run ends with a cold check: about 200 weighted posterior rows are solved again from a cold start, and
-  the run warns when a parameter shifts by more than 0.1 sigma.
+- Each run ends with a cold check: one full batch of weighted posterior rows (about 1484 on a production run,
+  never fewer than 200) is solved again from a cold start. The run ends with an error, after its files are
+  written, when a parameter shifts by more than 0.1 sigma.
   - This is the only per-planet evidence against bias from the starting state.
   - On HD 189733b the cold check cost 2.2 % of the wall time (1187 s of 14.4 h), 197 of 200 rows certified
     cold, and the worst shift was 0.009 sigma [M].
-  - The check warns and does not abort, because it scatters by about 0.07 sigma itself (WASP-107b rechecks).
+  - With 200 rows the check scattered by 0.07 to 0.22 sigma itself (WASP-107b rechecks; WASP-39b), which is why
+    it now fills a batch. No run has been through the larger check yet.
   - There is no launch gate for the whole campaign.
 
 ## Starspots
