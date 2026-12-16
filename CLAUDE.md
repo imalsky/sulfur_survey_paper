@@ -34,7 +34,7 @@ Rules:
 - A script writes a table (CSV) or a log, never Markdown.
 - An outside review is not saved as a page. Its findings go into `notes.md` "Outside reviews", each with a verdict
   (real, settled, wrong or open) and what was done.
-- The pages removed under this rule are in git history: `git show c101fec:<old path>` (`docs/records/`,
+- The pages removed under this rule are in git history: `git show 580ea58^:<old path>` (`docs/records/`,
   `docs/reviews/`, `code/docs/`, `README.md`).
 - Every Markdown file is in git and pushed, `todo.md` included: here this replaces the workspace rule that
   `todo.md` is a local file. A changed `.md` file is committed and pushed in the same pass.
@@ -99,7 +99,11 @@ Logs, saved control files and JSON results written before this layout name the o
 
 - Driver steps, run by hand from `code/reduction_pipeline/` with the Eureka! Python `-E -s`: `reduce.py T DET stage
   {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `compare.py T`;
-  `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]`; `manifest.py MAST_TIMESERIES_CSV`.
+  `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]` (exit 3: stalled); `manifest.py MAST_TIMESERIES_CSV`;
+  `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE` (ExoTiC-LD grid and throughput); pass-bar references of a BOWIE-ALIGN
+  spectrum: `records/reduction_checks/bowie_align_references/make_reference.py OUT_DIR WIDTH DEPTH_UNIT TABLE...`.
+- Machine-dependent paths: the paper folder, Eureka! Python and CRDS cache in `queue.sh`; the ExoTiC-LD folder in
+  `targets.toml`.
 - `reduce.py` refuses any Eureka! release other than `EUREKA_VERSION_REPAIRED`. Stage 5 splits bins over the fixed
   `S5_NCHUNK` processes with fixed seeds, so results do not depend on the lane's CPUs.
 - `targets.toml` tables merge `[defaults]`, `[defaults.<grating>.<det>]`, `[<Planet>]`, `[<Planet>.<det>]`, later

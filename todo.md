@@ -23,7 +23,9 @@ None open.
    - the PRISM time baseline (line, ramp, quadratic) on the record's light curves, with an outside review;
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
-   - SOSS: the replica of the HAT-P-12b record on its own software.
+   - SOSS: the replica of the HAT-P-12b record on its own software; a trace-width series and trace check per
+     visit, since exoTEDRF Stages 1-3 give the width screen nothing to read;
+   - an explicit review before accepting Kepler-12b, HD 189733b F322W2 and WASP-80b F444W.
 3. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 4. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
@@ -40,9 +42,9 @@ None open.
 8. **Injection tests of S/O** (three truths on WASP-39b, then a hot G395H-only and a cool methane-rich case),
     after the in-house spectra pass. One NAS job of about 46 h each.
     They also fix the thresholds of the S/O classes, before any final run.
-9. **The review's should-fix list:** orbit and limb-darkening errors, a pass bar that knows the two reductions
-    share photons, the S/H corner, UV and mass sensitivity; and the report line for S/O
-    without the Mie cloud.
+9. **The review's should-fix list:** orbit and limb-darkening errors, the S/H corner, UV and mass sensitivity, the
+    report line for S/O without the Mie cloud; a pass bar that knows the two reductions share photons, with the
+    audits' absolute, shape, band (SO2, CO2), science-grid and column, group and amplifier checks.
     Detail: `notes.md` "Outside reviews".
 10. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b go through the whole final path
     first (own spectra, rebuilt spec, NAS run, cold check, report). Then the other 12. Hard planets need a
