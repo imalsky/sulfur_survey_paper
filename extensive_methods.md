@@ -694,7 +694,13 @@ measured; the HAT-P-30b file has 10).
   3D grid until the queue ends, and every finished visit is then refitted).
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `notes.md` "Limb-darkening grid"].
-  - Open: the nearest node, as Eureka! 1.4 does, or interpolation to the star (`todo.md`).
+  - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
+    `interpolate_type`, so it takes the nearest node; ExoTiC-LD's own `trilinear` setting does the
+    interpolation [M, `exotic_ld/ld_computation.py` of the reduction environment]. Our step calls ExoTiC-LD
+    with that setting and gives Eureka! the coefficients as a file. The nearest node costs WASP-80b up to
+    40 ppm (0.85 bin errors) and changes the other hosts by a median of 1.2 ppm [M, `notes.md`
+    "Limb-darkening grid"].
+  - The step refuses a bin with no grid row inside it: the grid has none between 10.02 and 20 um.
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `notes.md` "Reduction checks: results" "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided

@@ -36,9 +36,9 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
    The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
    reviewed; the driver changes wait for the queue. Owed before the visits they touch:
    - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it);
-   - limb darkening from MPS-ATLAS set 1 in the driver: the template, the prefetch, a guard that refuses a bin
-     with no grid row inside it, and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening
-     grid");
+   - limb darkening from MPS-ATLAS set 1, interpolated to each host by ExoTiC-LD (`trilinear`), in the driver:
+     a coefficient file per visit for Eureka!, a guard that refuses a bin with no grid row inside it, a review,
+     and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening grid");
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
    - SOSS: the replica of the HAT-P-12b record on its own software; a trace-width series and trace check per

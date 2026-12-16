@@ -1221,7 +1221,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   coefficients, and the study's range guard does not see it [M]. REAL: recorded in "Reduction checks: results";
   the fit range ends at 10 um. A guard on rows inside each bin is owed with the driver change (`todo.md`).
 - The nearest node is a knife-edge for WASP-80 and costs up to 40 ppm (0.85 bin errors) there; interpolation
-  removes it, and Eureka! 1.4 has no setting for it [M]. OPEN: a decision (`todo.md`).
+  removes it, and Eureka! 1.4 has no setting for it [M]. REAL: the maintainer decided to interpolate, with
+  ExoTiC-LD's own `trilinear` setting; the driver change is owed (`todo.md` item 2).
 - "Removes the largest term measured" holds only against MPS-ATLAS set 1 itself: the spread between stellar
   models at the cool end is as large as the node error [M]. REAL: the entry in "Reduction checks: results" says
   what the measure does not see. For the hosts that Stagger covers well the switch is a 10-20 ppm change of
