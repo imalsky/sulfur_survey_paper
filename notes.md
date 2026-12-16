@@ -17,8 +17,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   15: what it flags depends on the length of each file (`errors_found.md` item 8). One rule for the survey is open.
 - Errors found in published reductions, in Eureka! and in our work are listed in `errors_found.md`.
 - Retrieval: interim specs on published spectra. The HD 189733b fit finished; the WASP-39b fit stopped unfinished and
-  failed its cold check. No run has been through the full-batch cold check, and a review finds that check still
-  too noisy on a WASP-39b-like posterior. The final runs wait for the in-house spectra.
+  failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
+  fails its lost-rows limit (19-21 % against 15 %), so a final WASP-39b run would stop on it; open in `todo.md`.
+  The final runs wait for the in-house spectra.
 
 ## Sample selection
 
@@ -203,10 +204,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   nearest physical anchor. Record: same.
 - **A post-run warm-against-cold check, then 200 rows at the run's end.** At 200 rows the WASP-39b check failed on one
   two-state row; its own sampling error is 0.22 sigma against the 0.1 limit [M]. Replaced by a full batch of rows
-  (about 1484) with a 15 % lost-weight limit. Not yet run. A simulation on the WASP-39b posterior with no real bias
-  gives a worst shift of 0.13 sigma (median) and a pass chance of 0.22, set by the rare rows that fit better cold
-  [E, `records/retrieval_method_checks/pre_final_review/spot_sim_dups.out`]. Open. Record: `records/retrieval_method_checks/starts/
-  cold_rows/`; VR notes "Warm starts".
+  (about 1484) with a 15 % lost-weight limit, judged on the shift of the mean at 0.125 sigma. Run twice on the
+  saved WASP-39b posterior (two cold batches): the mean shift passes both times (worst Kzz +0.077 and +0.091
+  sigma; S/O -0.039 and -0.050), and 21.3 % and 19.2 % of the rows do not certify cold, over the 15 % limit [M].
+  The lost rows, and the 7 % of rows that fit more than 3 worse cold, sit low in Kzz; the same row gives the same
+  cold result in both batches (157 of 159 shared rows). Counting the lost rows as wrong would move Kzz by +0.2
+  sigma and S/O by -0.08. Verdict: the shift limit works; the lost-rows limit is open. Record:
+  `records/retrieval_method_checks/starts/cold_check/` and `cold_rows/`; VR notes "Runs" and "Warm starts".
 - **Solving every rejected draw cold.** Moved percentiles by up to 0.52 sigma on HD 189733b, mostly the lower Kzz
   edge; lnZ, C/O and S/O by 0.07 or less [M]. Not adopted per run: the rejected draws are a stated limit. Record: VR
   notes "Warm starts".

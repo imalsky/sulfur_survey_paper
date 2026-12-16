@@ -904,6 +904,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
     "Warm starts"].
   - Why 15 %: the first campaign's cold re-solves lost 4.3-8.6 % of the rows, and 15 % is about 3 sigma of
     200-draw binomial noise above the worst [E, same entry].
+  - On the saved WASP-39b posterior (200 K Tint floor), two full cold batches give a worst mean shift of +0.077
+    and +0.091 sigma (Kzz), under the limit, and lose 21.3 % and 19.2 % of the rows, over the 15 % limit [M,
+    `records/retrieval_method_checks/starts/cold_check/`]. The lost rows sit low in Kzz, and the same row is
+    lost in both batches. What the survey does about the lost-rows limit is open (`todo.md`).
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.
