@@ -12,7 +12,7 @@
 
 [defaults]
 uncal_dir = "uncal"
-ncpu = 32
+ncpu = 18                    # CPUs of one queue lane (LANES in queue.sh)
 exotic_ld_direc = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/reduction_reference_files/exotic_ld_data"
 nwalkers = 50
 nsteps = 3000                # walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's
@@ -223,6 +223,45 @@ pub_label = "Kirk et al. 2025 (MNRAS 537, 3027), Eureka! R100"
 pub_file = "data/published_spectra/pass_bar_references/WASP-15b/G395H_NRS1_R100.csv"
 [WASP-15b.nrs2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-15b/G395H_NRS2_R100.csv"
+
+[WASP-94Ab]
+program = "3154"
+obs = 1
+grating = "G395H"
+period = 3.95019
+t0_bjd = 2458300.64763
+t14_h = 4.488
+a_rs = 8.44
+inc = 88.7
+rp_rs = 0.1094
+teff = 6170
+logg = 4.27
+feh = 0.26
+pub_label = "Ahrer et al. 2025 (BOWIE-ALIGN), Eureka! R100"
+[WASP-94Ab.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS1_R100.csv"
+[WASP-94Ab.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS2_R100.csv"
+
+# The record holds no Eureka! spectrum of this visit: the reference is the Tiberius reduction.
+[NGTS-2b]
+program = "3838"
+obs = 3
+grating = "G395H"
+period = 4.511164
+t0_bjd = 2457759.1261
+t14_h = 4.651
+a_rs = 7.714
+inc = 88.5
+rp_rs = 0.09619
+teff = 6478
+logg = 4.197
+feh = -0.06
+pub_label = "Fairman et al. 2026 (BOWIE-ALIGN), Tiberius R100"
+[NGTS-2b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS1_R100.csv"
+[NGTS-2b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS2_R100.csv"
 
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 [[excluded]]

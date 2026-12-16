@@ -11,9 +11,9 @@ P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 R=$P/data/inhouse_reductions
 D=$P/code/reduction_pipeline
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
-TARGETS=(WASP-15b WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WASP-96b)
-LANES=(8-37 38-67)           # one CPU set per lane: 60 CPUs, the cap on daw
-DL_CPUS=8-67
+TARGETS=(WASP-15b WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WASP-96b WASP-94Ab NGTS-2b)
+LANES=(8-19,44-49 50-67)     # one CPU set per lane, 18 CPUs each: set them inside the free CPUs before a start
+DL_CPUS=8-19,44-67
 DL_AHEAD=2                   # downloaded targets whose uncal is still on disk, at most
 MIN_FREE_GB=25               # a lane takes no new target below this much free home quota (GiB)
 MIN_DL_FREE_GB=40            # the download loop waits below this much free home quota (GiB); uncal is 3-9 GB a target
@@ -24,7 +24,7 @@ DL_ATTEMPTS=4
 DL_TIMEOUT=3h                # per download attempt
 DL_RETRY_WAIT_S=120
 export CRDS_PATH=/scratch/imalsky/crds_cache CRDS_SERVER_URL=https://jwst-crds.stsci.edu CRDS_CONTEXT=jwst_1535.pmap
-export OMP_NUM_THREADS=30 MKL_NUM_THREADS=30 OPENBLAS_NUM_THREADS=30 NUMEXPR_NUM_THREADS=30
+export OMP_NUM_THREADS=18 MKL_NUM_THREADS=18 OPENBLAS_NUM_THREADS=18 NUMEXPR_NUM_THREADS=18  # CPUs of one lane
 export MPLBACKEND=Agg TMPDIR=/home/imalsky/tmp
 Q=$R/queue
 M=$Q/markers
