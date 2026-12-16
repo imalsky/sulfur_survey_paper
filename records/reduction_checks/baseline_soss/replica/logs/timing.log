@@ -1,0 +1,2257 @@
+=== prepare start 2026-12-16T13:15:08-08:00
+2026-12-16 13:15:09,965 wrote sample inputs to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs
+2026-12-16 13:15:09,967 ACTION_prepare_COMPLETE
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml prepare"
+	User time (seconds): 1.46
+	System time (seconds): 0.37
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1208084
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 43368
+	Voluntary context switches: 3
+	Involuntary context switches: 20
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 98416
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== prepare end 2026-12-16T13:15:10-08:00
+=== stage1a start 2026-12-16T13:15:10-08:00
+2026-12-16 13:15:13,068 opened /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/uncal/jw01281003001_04101_00001-seg001_nis_uncal.fits as RampModel, SCI float32 (12, 15, 256, 2048)
+2026-12-16 13:15:13,068 - stpipe - INFO - opened /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/uncal/jw01281003001_04101_00001-seg001_nis_uncal.fits as RampModel, SCI float32 (12, 15, 256, 2048)
+2026-12-16 13:15:13,068 opened /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/uncal/jw01281003001_04101_00001-seg001_nis_uncal.fits as RampModel, SCI float32 (12, 15, 256, 2048)
+2026-12-16 13:15:13,068 opened /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/uncal/jw01281003001_04101_00001-seg002_nis_uncal.fits as RampModel, SCI float32 (12, 15, 256, 2048)
+2026-12-16 13:15:13,068 - stpipe - INFO - opened /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/uncal/jw01281003001_04101_00001-seg002_nis_uncal.fits as RampModel, SCI float32 (12, 15, 256, 2048)
+2026-12-16 13:15:13,068 opened /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/uncal/jw01281003001_04101_00001-seg002_nis_uncal.fits as RampModel, SCI float32 (12, 15, 256, 2048)
+2026-12-16 13:15:13,341 - stpipe.DQInitStep - INFO - DQInitStep instance created.
+2026-12-16 13:15:13.339 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:15:13.339 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:15:13,341 DQInitStep instance created.
+2026-12-16 13:15:16,025 - stpipe.DQInitStep - INFO - DQInitStep instance created.
+2026-12-16 13:15:16,025 DQInitStep instance created.
+2026-12-16 13:15:16,086 - stpipe.DQInitStep - INFO - Step DQInitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:16,086 Step DQInitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:16,087 - stpipe.DQInitStep - INFO - Step DQInitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:16,087 Step DQInitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:16,104 - stpipe.DQInitStep - INFO - Using MASK reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits
+2026-12-16 13:15:16,104 Using MASK reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits
+2026-12-16 13:15:16,414 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:16,414 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:16,415 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:16,415 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:16,415 Extracting mask subarray to match science data
+2026-12-16 13:15:16,415 - stpipe.DQInitStep - INFO - Extracting mask subarray to match science data
+2026-12-16 13:15:16,415 Extracting mask subarray to match science data
+2026-12-16 13:15:16,415 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:16,415 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:16,559 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:16,559 - stpipe.DQInitStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:16,559 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:16,559 - stpipe.DQInitStep - INFO - Step DQInitStep done
+2026-12-16 13:15:16,559 Step DQInitStep done
+2026-12-16 13:15:16,560 - stpipe.DQInitStep - INFO - DQInitStep instance created.
+2026-12-16 13:15:16,560 DQInitStep instance created.
+2026-12-16 13:15:16,569 - stpipe.DQInitStep - INFO - DQInitStep instance created.
+2026-12-16 13:15:16,569 DQInitStep instance created.
+2026-12-16 13:15:16,630 - stpipe.DQInitStep - INFO - Step DQInitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:16,630 Step DQInitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:16,631 - stpipe.DQInitStep - INFO - Step DQInitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:16,631 Step DQInitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:16,647 - stpipe.DQInitStep - INFO - Using MASK reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits
+2026-12-16 13:15:16,647 Using MASK reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits
+2026-12-16 13:15:16,984 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:16,984 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:16,984 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:16,984 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:16,984 Extracting mask subarray to match science data
+2026-12-16 13:15:16,984 - stpipe.DQInitStep - INFO - Extracting mask subarray to match science data
+2026-12-16 13:15:16,984 Extracting mask subarray to match science data
+2026-12-16 13:15:16,985 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:16,985 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:17,128 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:17,128 - stpipe.DQInitStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:17,128 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:17,129 - stpipe.DQInitStep - INFO - Step DQInitStep done
+2026-12-16 13:15:17,129 Step DQInitStep done
+2026-12-16 13:15:17,129 TIMING group DQInitStep: 3.8 s
+2026-12-16 13:15:17,129 - stpipe - INFO - TIMING group DQInitStep: 3.8 s
+2026-12-16 13:15:17,129 TIMING group DQInitStep: 3.8 s
+2026-12-16 13:15:17,130 - stpipe.SaturationStep - INFO - SaturationStep instance created.
+2026-12-16 13:15:17.129 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:15:17.129 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:15:17,130 SaturationStep instance created.
+2026-12-16 13:15:17,139 - stpipe.SaturationStep - INFO - SaturationStep instance created.
+2026-12-16 13:15:17,139 SaturationStep instance created.
+2026-12-16 13:15:17,202 - stpipe.SaturationStep - INFO - Step SaturationStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:17,202 Step SaturationStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:17,203 - stpipe.SaturationStep - INFO - Step SaturationStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  n_pix_grow_sat: 1
+2026-12-16 13:15:17,203 Step SaturationStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  n_pix_grow_sat: 1
+2026-12-16 13:15:17,219 - stpipe.SaturationStep - INFO - Using SATURATION reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits
+2026-12-16 13:15:17,219 Using SATURATION reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits
+2026-12-16 13:15:17,260 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,260 - stpipe.SaturationStep - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,260 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,260 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,260 - stpipe.SaturationStep - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,260 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,269 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,269 - stpipe.SaturationStep - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,269 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:17,463 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:17,463 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:17,464 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:17,464 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:17,464 Extracting reference file subarray to match science data
+2026-12-16 13:15:17,464 - stpipe.SaturationStep - INFO - Extracting reference file subarray to match science data
+2026-12-16 13:15:17,464 Extracting reference file subarray to match science data
+2026-12-16 13:15:17,464 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:17,464 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:19,674 Detected 386 saturated pixels
+2026-12-16 13:15:19,674 - stpipe.SaturationStep - INFO - Detected 386 saturated pixels
+2026-12-16 13:15:19,674 Detected 386 saturated pixels
+2026-12-16 13:15:19,706 Detected 0 A/D floor pixels
+2026-12-16 13:15:19,706 - stpipe.SaturationStep - INFO - Detected 0 A/D floor pixels
+2026-12-16 13:15:19,706 Detected 0 A/D floor pixels
+2026-12-16 13:15:19,713 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:19,713 - stpipe.SaturationStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:19,713 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:19,713 - stpipe.SaturationStep - INFO - Step SaturationStep done
+2026-12-16 13:15:19,713 Step SaturationStep done
+2026-12-16 13:15:19,714 - stpipe.SaturationStep - INFO - SaturationStep instance created.
+2026-12-16 13:15:19,714 SaturationStep instance created.
+2026-12-16 13:15:19,724 - stpipe.SaturationStep - INFO - SaturationStep instance created.
+2026-12-16 13:15:19,724 SaturationStep instance created.
+2026-12-16 13:15:19,787 - stpipe.SaturationStep - INFO - Step SaturationStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:19,787 Step SaturationStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:19,789 - stpipe.SaturationStep - INFO - Step SaturationStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  n_pix_grow_sat: 1
+2026-12-16 13:15:19,789 Step SaturationStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  n_pix_grow_sat: 1
+2026-12-16 13:15:19,805 - stpipe.SaturationStep - INFO - Using SATURATION reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits
+2026-12-16 13:15:19,805 Using SATURATION reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits
+2026-12-16 13:15:19,841 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,841 - stpipe.SaturationStep - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,841 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,841 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,841 - stpipe.SaturationStep - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,841 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,846 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,846 - stpipe.SaturationStep - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:19,846 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:15:20,040 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:20,040 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:15:20,040 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:20,040 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:20,040 Extracting reference file subarray to match science data
+2026-12-16 13:15:20,040 - stpipe.SaturationStep - INFO - Extracting reference file subarray to match science data
+2026-12-16 13:15:20,040 Extracting reference file subarray to match science data
+2026-12-16 13:15:20,041 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:20,041 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:15:22,085 Detected 327 saturated pixels
+2026-12-16 13:15:22,085 - stpipe.SaturationStep - INFO - Detected 327 saturated pixels
+2026-12-16 13:15:22,085 Detected 327 saturated pixels
+2026-12-16 13:15:22,117 Detected 0 A/D floor pixels
+2026-12-16 13:15:22,117 - stpipe.SaturationStep - INFO - Detected 0 A/D floor pixels
+2026-12-16 13:15:22,117 Detected 0 A/D floor pixels
+2026-12-16 13:15:22,125 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,125 - stpipe.SaturationStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,125 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,125 - stpipe.SaturationStep - INFO - Step SaturationStep done
+2026-12-16 13:15:22,125 Step SaturationStep done
+2026-12-16 13:15:22,130 TIMING group SaturationStep: 5.0 s
+2026-12-16 13:15:22,130 - stpipe - INFO - TIMING group SaturationStep: 5.0 s
+2026-12-16 13:15:22,130 TIMING group SaturationStep: 5.0 s
+2026-12-16 13:15:22,138 - stpipe.SuperBiasStep - INFO - SuperBiasStep instance created.
+2026-12-16 13:15:22.130 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:15:22.130 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:15:22,138 SuperBiasStep instance created.
+2026-12-16 13:15:22,148 - stpipe.SuperBiasStep - INFO - SuperBiasStep instance created.
+2026-12-16 13:15:22,148 SuperBiasStep instance created.
+2026-12-16 13:15:22,214 - stpipe.SuperBiasStep - INFO - Step SuperBiasStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:22,214 Step SuperBiasStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:22,215 - stpipe.SuperBiasStep - INFO - Step SuperBiasStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:22,215 Step SuperBiasStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:22,231 - stpipe.SuperBiasStep - INFO - Using SUPERBIAS reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+2026-12-16 13:15:22,231 Using SUPERBIAS reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+2026-12-16 13:15:22,266 ref substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,266 ref substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,266 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,266 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,521 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,521 - stpipe.SuperBiasStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,521 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,521 - stpipe.SuperBiasStep - INFO - Step SuperBiasStep done
+2026-12-16 13:15:22,521 Step SuperBiasStep done
+2026-12-16 13:15:22,522 - stpipe.SuperBiasStep - INFO - SuperBiasStep instance created.
+2026-12-16 13:15:22,522 SuperBiasStep instance created.
+2026-12-16 13:15:22,531 - stpipe.SuperBiasStep - INFO - SuperBiasStep instance created.
+2026-12-16 13:15:22,531 SuperBiasStep instance created.
+2026-12-16 13:15:22,595 - stpipe.SuperBiasStep - INFO - Step SuperBiasStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:22,595 Step SuperBiasStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:22,596 - stpipe.SuperBiasStep - INFO - Step SuperBiasStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:22,596 Step SuperBiasStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:15:22,612 - stpipe.SuperBiasStep - INFO - Using SUPERBIAS reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+2026-12-16 13:15:22,612 Using SUPERBIAS reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+2026-12-16 13:15:22,646 ref substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,646 ref substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,646 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,646 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:15:22,898 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,898 - stpipe.SuperBiasStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,898 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:15:22,899 - stpipe.SuperBiasStep - INFO - Step SuperBiasStep done
+2026-12-16 13:15:22,899 Step SuperBiasStep done
+2026-12-16 13:15:22.899 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:15:23,192 TIMING group SuperBiasStep: 1.1 s
+2026-12-16 13:15:23,192 - stpipe - INFO - TIMING group SuperBiasStep: 1.1 s
+2026-12-16 13:15:23,192 TIMING group SuperBiasStep: 1.1 s
+2026-12-16 13:15:23,193 - stpipe.RefPixStep - INFO - RefPixStep instance created.
+2026-12-16 13:15:23.192 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:15:23.192 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:15:23,193 RefPixStep instance created.
+2026-12-16 13:15:23,203 - stpipe.RefPixStep - INFO - RefPixStep instance created.
+2026-12-16 13:15:23,203 RefPixStep instance created.
+2026-12-16 13:15:23,270 - stpipe.RefPixStep - INFO - Step RefPixStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:23,270 Step RefPixStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:15:23,272 - stpipe.RefPixStep - INFO - Step RefPixStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  odd_even_columns: True
+  use_side_ref_pixels: True
+  side_smoothing_length: 11
+  side_gain: 1.0
+  odd_even_rows: True
+  ovr_corr_mitigation_ftr: 3.0
+2026-12-16 13:15:23,272 Step RefPixStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  odd_even_columns: True
+  use_side_ref_pixels: True
+  side_smoothing_length: 11
+  side_gain: 1.0
+  odd_even_rows: True
+  ovr_corr_mitigation_ftr: 3.0
+2026-12-16 13:15:23,471 Input exposure is a subarray readout
+2026-12-16 13:15:23,471 Input exposure is a subarray readout
+2026-12-16 13:15:23,471 Input exposure is a subarray readout
+2026-12-16 13:15:23,471 Input exposure is a subarray readout
+2026-12-16 13:15:23,473 NIR subarray data
+2026-12-16 13:15:23,473 - stpipe.RefPixStep - INFO - NIR subarray data
+2026-12-16 13:15:23,473 NIR subarray data
+2026-12-16 13:15:23,473 Ref sections for top & A: (2044, 2048, 0, 512)
+2026-12-16 13:15:23,473 Ref sections for top & A: (2044, 2048, 0, 512)
+2026-12-16 13:15:23,474 For top & A: 1020
+2026-12-16 13:15:23,474 For top & A: 1020
+2026-12-16 13:15:23,474 Ref sections for top & B: (2044, 2048, 512, 1024)
+2026-12-16 13:15:23,474 Ref sections for top & B: (2044, 2048, 512, 1024)
+2026-12-16 13:15:23,474 For top & B: 0
+2026-12-16 13:15:23,474 For top & B: 0
+2026-12-16 13:15:23,474 Ref sections for top & C: (2044, 2048, 1024, 1536)
+2026-12-16 13:15:23,474 Ref sections for top & C: (2044, 2048, 1024, 1536)
+2026-12-16 13:15:23,474 For top & C: 0
+2026-12-16 13:15:23,474 For top & C: 0
+2026-12-16 13:15:23,474 Ref sections for top & D: (2044, 2048, 1536, 2048)
+2026-12-16 13:15:23,474 Ref sections for top & D: (2044, 2048, 1536, 2048)
+2026-12-16 13:15:23,474 For top & D: 0
+2026-12-16 13:15:23,474 For top & D: 0
+2026-12-16 13:15:23,474 Ref sections for bottom & A: (0, 4, 0, 512)
+2026-12-16 13:15:23,474 Ref sections for bottom & A: (0, 4, 0, 512)
+2026-12-16 13:15:23,474 For bottom & A: 765
+2026-12-16 13:15:23,474 For bottom & A: 765
+2026-12-16 13:15:23,474 Ref sections for bottom & B: (0, 4, 512, 1024)
+2026-12-16 13:15:23,474 Ref sections for bottom & B: (0, 4, 512, 1024)
+2026-12-16 13:15:23,474 For bottom & B: 0
+2026-12-16 13:15:23,474 For bottom & B: 0
+2026-12-16 13:15:23,474 Ref sections for bottom & C: (0, 4, 1024, 1536)
+2026-12-16 13:15:23,474 Ref sections for bottom & C: (0, 4, 1024, 1536)
+2026-12-16 13:15:23,474 For bottom & C: 0
+2026-12-16 13:15:23,474 For bottom & C: 0
+2026-12-16 13:15:23,474 Ref sections for bottom & D: (0, 4, 1536, 2048)
+2026-12-16 13:15:23,474 Ref sections for bottom & D: (0, 4, 1536, 2048)
+2026-12-16 13:15:23,474 For bottom & D: 0
+2026-12-16 13:15:23,474 For bottom & D: 0
+2026-12-16 13:15:23,477 Single readout amplifier used
+2026-12-16 13:15:23,477 - stpipe.RefPixStep - INFO - Single readout amplifier used
+2026-12-16 13:15:23,477 Single readout amplifier used
+2026-12-16 13:15:23,477 The following parameter is valid for this mode:
+2026-12-16 13:15:23,477 - stpipe.RefPixStep - INFO - The following parameter is valid for this mode:
+2026-12-16 13:15:23,477 The following parameter is valid for this mode:
+2026-12-16 13:15:23,478 odd_even_columns = True
+2026-12-16 13:15:23,478 - stpipe.RefPixStep - INFO - odd_even_columns = True
+2026-12-16 13:15:23,478 odd_even_columns = True
+2026-12-16 13:15:23,478 The following parameters are not applicable and are ignored:
+2026-12-16 13:15:23,478 - stpipe.RefPixStep - INFO - The following parameters are not applicable and are ignored:
+2026-12-16 13:15:23,478 The following parameters are not applicable and are ignored:
+2026-12-16 13:15:23,478 use_side_ref_pixels = True
+2026-12-16 13:15:23,478 - stpipe.RefPixStep - INFO - use_side_ref_pixels = True
+2026-12-16 13:15:23,478 use_side_ref_pixels = True
+2026-12-16 13:15:23,478 side_smoothing_length = 11
+2026-12-16 13:15:23,478 - stpipe.RefPixStep - INFO - side_smoothing_length = 11
+2026-12-16 13:15:23,478 side_smoothing_length = 11
+2026-12-16 13:15:23,478 side_gain = 1.0
+2026-12-16 13:15:23,478 - stpipe.RefPixStep - INFO - side_gain = 1.0
+2026-12-16 13:15:23,478 side_gain = 1.0
+2026-12-16 13:15:23,478 odd_even_rows = False
+2026-12-16 13:15:23,478 - stpipe.RefPixStep - INFO - odd_even_rows = False
+2026-12-16 13:15:23,478 odd_even_rows = False
+2026-12-16 13:15:24,031 - stpipe.RefPixStep - INFO - Step RefPixStep done
+2026-12-16 13:15:24,031 Step RefPixStep done
+2026-12-16 13:15:24,032 - stpipe.RefPixStep - INFO - RefPixStep instance created.
+2026-12-16 13:15:24,032 RefPixStep instance created.
+2026-12-16 13:15:24,042 - stpipe.RefPixStep - INFO - RefPixStep instance created.
+2026-12-16 13:15:24,042 RefPixStep instance created.
+2026-12-16 13:15:24,108 - stpipe.RefPixStep - INFO - Step RefPixStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:24,108 Step RefPixStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:15:24,109 - stpipe.RefPixStep - INFO - Step RefPixStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  odd_even_columns: True
+  use_side_ref_pixels: True
+  side_smoothing_length: 11
+  side_gain: 1.0
+  odd_even_rows: True
+  ovr_corr_mitigation_ftr: 3.0
+2026-12-16 13:15:24,109 Step RefPixStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  odd_even_columns: True
+  use_side_ref_pixels: True
+  side_smoothing_length: 11
+  side_gain: 1.0
+  odd_even_rows: True
+  ovr_corr_mitigation_ftr: 3.0
+2026-12-16 13:15:24,309 Input exposure is a subarray readout
+2026-12-16 13:15:24,309 Input exposure is a subarray readout
+2026-12-16 13:15:24,309 Input exposure is a subarray readout
+2026-12-16 13:15:24,309 Input exposure is a subarray readout
+2026-12-16 13:15:24,313 NIR subarray data
+2026-12-16 13:15:24,313 - stpipe.RefPixStep - INFO - NIR subarray data
+2026-12-16 13:15:24,313 NIR subarray data
+2026-12-16 13:15:24,316 Single readout amplifier used
+2026-12-16 13:15:24,316 - stpipe.RefPixStep - INFO - Single readout amplifier used
+2026-12-16 13:15:24,316 Single readout amplifier used
+2026-12-16 13:15:24,316 The following parameter is valid for this mode:
+2026-12-16 13:15:24,316 - stpipe.RefPixStep - INFO - The following parameter is valid for this mode:
+2026-12-16 13:15:24,316 The following parameter is valid for this mode:
+2026-12-16 13:15:24,316 odd_even_columns = True
+2026-12-16 13:15:24,316 - stpipe.RefPixStep - INFO - odd_even_columns = True
+2026-12-16 13:15:24,316 odd_even_columns = True
+2026-12-16 13:15:24,316 The following parameters are not applicable and are ignored:
+2026-12-16 13:15:24,316 - stpipe.RefPixStep - INFO - The following parameters are not applicable and are ignored:
+2026-12-16 13:15:24,316 The following parameters are not applicable and are ignored:
+2026-12-16 13:15:24,316 use_side_ref_pixels = True
+2026-12-16 13:15:24,316 - stpipe.RefPixStep - INFO - use_side_ref_pixels = True
+2026-12-16 13:15:24,316 use_side_ref_pixels = True
+2026-12-16 13:15:24,316 side_smoothing_length = 11
+2026-12-16 13:15:24,316 - stpipe.RefPixStep - INFO - side_smoothing_length = 11
+2026-12-16 13:15:24,316 side_smoothing_length = 11
+2026-12-16 13:15:24,317 side_gain = 1.0
+2026-12-16 13:15:24,317 - stpipe.RefPixStep - INFO - side_gain = 1.0
+2026-12-16 13:15:24,317 side_gain = 1.0
+2026-12-16 13:15:24,317 odd_even_rows = False
+2026-12-16 13:15:24,317 - stpipe.RefPixStep - INFO - odd_even_rows = False
+2026-12-16 13:15:24,317 odd_even_rows = False
+2026-12-16 13:15:24,874 - stpipe.RefPixStep - INFO - Step RefPixStep done
+2026-12-16 13:15:24,874 Step RefPixStep done
+2026-12-16 13:15:24,879 TIMING group RefPixStep: 1.7 s
+2026-12-16 13:15:24,879 - stpipe - INFO - TIMING group RefPixStep: 1.7 s
+2026-12-16 13:15:24,879 TIMING group RefPixStep: 1.7 s
+2026-12-16 13:15:24,879 group ['DarkCurrentStep']: skipped by the yaml
+2026-12-16 13:15:24,879 - stpipe - INFO - group ['DarkCurrentStep']: skipped by the yaml
+2026-12-16 13:15:24,879 group ['DarkCurrentStep']: skipped by the yaml
+/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+2026-12-16 13:15:24.879 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:15:24.879 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:15:24.879 - exoTEDRF - INFO - Reading background model file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy...
+2026-12-16 13:15:24.880 - exoTEDRF - INFO - BackgroundStep instance created.
+2026-12-16 13:15:24.880 - exoTEDRF - INFO - Starting background subtraction step.
+2026-12-16 13:15:25.043 - exoTEDRF - INFO - Generating a median stack using baseline integrations.
+2026-12-16 13:15:25.651 - exoTEDRF - INFO - Calculating background model scaling.
+2026-12-16 13:15:25.657 - exoTEDRF - INFO - Using background scale factor: 0.00000, and shift: 25.51072
+2026-12-16 13:15:25.659 - exoTEDRF - INFO - Using background scale factor: 0.00000, and shift: 13.87891
+2026-12-16 13:15:25.660 - exoTEDRF - INFO - Using background scale factor: 0.00065, and shift: 2.05367
+2026-12-16 13:15:25.662 - exoTEDRF - INFO - Using background scale factor: 2.18456, and shift: 0.00000
+2026-12-16 13:15:25.663 - exoTEDRF - INFO - Using background scale factor: 4.81957, and shift: 0.00000
+2026-12-16 13:15:25.664 - exoTEDRF - INFO - Using background scale factor: 7.11027, and shift: 0.00000
+2026-12-16 13:15:25.665 - exoTEDRF - INFO - Using background scale factor: 9.66131, and shift: 0.00000
+2026-12-16 13:15:25.666 - exoTEDRF - INFO - Using background scale factor: 11.98915, and shift: 0.00000
+2026-12-16 13:15:25.667 - exoTEDRF - INFO - Using background scale factor: 14.08948, and shift: 0.00000
+2026-12-16 13:15:25.668 - exoTEDRF - INFO - Using background scale factor: 17.12943, and shift: 0.00000
+2026-12-16 13:15:25.669 - exoTEDRF - INFO - Using background scale factor: 19.83622, and shift: 0.00000
+2026-12-16 13:15:25.670 - exoTEDRF - INFO - Using background scale factor: 22.66862, and shift: 0.00000
+2026-12-16 13:15:25.671 - exoTEDRF - INFO - Using background scale factor: 24.91777, and shift: 0.00000
+2026-12-16 13:15:25.672 - exoTEDRF - INFO - Using background scale factor: 27.28296, and shift: 0.00000
+2026-12-16 13:15:25.673 - exoTEDRF - INFO - Using background scale factor: 29.62153, and shift: 0.00000
+2026-12-16 13:15:26.232 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:15:26.683 - exoTEDRF - INFO - Step BackgroundStep done.
+2026-12-16 13:15:26.683 - exoTEDRF - INFO - Reading centroids file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/first_run/jw01281003001_04101_00001_nis_centroids.csv...
+2026-12-16 13:15:26.685 - exoTEDRF - INFO - Reading timeseries file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/white_lcurve_order1.npy...
+2026-12-16 13:15:26.686 - exoTEDRF - INFO - Reading pixel mask file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/pixelflags_seg001.fits...
+2026-12-16 13:15:26.698 - exoTEDRF - INFO - Reading pixel mask file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/pixelflags_seg002.fits...
+2026-12-16 13:15:26.718 - exoTEDRF - INFO - OneOverFStep instance created.
+2026-12-16 13:15:26.718 - exoTEDRF - INFO - Starting 1/f correction step using the scale-achromatic method.
+2026-12-16 13:15:26.880 - exoTEDRF - INFO - Generating a deep stack for each group using baseline integrations.
+2026-12-16 13:15:27.488 - exoTEDRF - INFO - Unpacking centroids.
+2026-12-16 13:15:27.488 - exoTEDRF - INFO - Constructing outlier map.
+2026-12-16 13:15:27.499 - exoTEDRF - INFO - Constructing trace mask.
+2026-12-16 13:15:27.531 - exoTEDRF - INFO - Flagging additional outliers.
+2026-12-16 13:15:30.185 - exoTEDRF - INFO - Starting full frame correction.
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|▍         | 1/24 [00:00<00:03,  5.91it/s]  8%|▊         | 2/24 [00:00<00:03,  5.85it/s] 12%|█▎        | 3/24 [00:00<00:03,  5.82it/s] 17%|█▋        | 4/24 [00:00<00:03,  5.83it/s] 21%|██        | 5/24 [00:00<00:03,  5.81it/s] 25%|██▌       | 6/24 [00:01<00:03,  5.82it/s] 29%|██▉       | 7/24 [00:01<00:02,  5.82it/s] 33%|███▎      | 8/24 [00:01<00:02,  5.83it/s] 38%|███▊      | 9/24 [00:01<00:02,  5.82it/s] 42%|████▏     | 10/24 [00:01<00:02,  5.83it/s] 46%|████▌     | 11/24 [00:01<00:02,  5.82it/s] 50%|█████     | 12/24 [00:02<00:02,  5.82it/s] 54%|█████▍    | 13/24 [00:02<00:01,  5.81it/s] 58%|█████▊    | 14/24 [00:02<00:01,  5.82it/s] 62%|██████▎   | 15/24 [00:02<00:01,  5.81it/s] 67%|██████▋   | 16/24 [00:02<00:01,  5.81it/s] 71%|███████   | 17/24 [00:02<00:01,  5.80it/s] 75%|███████▌  | 18/24 [00:03<00:01,  5.81it/s] 79%|███████▉  | 19/24 [00:03<00:00,  5.79it/s] 83%|████████▎ | 20/24 [00:03<00:00,  5.80it/s] 88%|████████▊ | 21/24 [00:03<00:00,  5.79it/s] 92%|█████████▏| 22/24 [00:03<00:00,  5.80it/s] 96%|█████████▌| 23/24 [00:03<00:00,  5.79it/s]100%|██████████| 24/24 [00:04<00:00,  5.80it/s]100%|██████████| 24/24 [00:04<00:00,  5.81it/s]
+2026-12-16 13:15:34.771 - exoTEDRF - INFO - Doing diagnostic plot 1.
+2026-12-16 13:15:35.643 - exoTEDRF - INFO - Doing diagnostic plot 2.
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:03<01:12,  3.01s/it]  8%|▊         | 2/25 [00:06<01:09,  3.01s/it] 12%|█▏        | 3/25 [00:09<01:06,  3.01s/it] 16%|█▌        | 4/25 [00:12<01:03,  3.02s/it] 20%|██        | 5/25 [00:15<01:00,  3.03s/it] 24%|██▍       | 6/25 [00:18<00:58,  3.05s/it] 28%|██▊       | 7/25 [00:21<00:54,  3.05s/it] 32%|███▏      | 8/25 [00:24<00:51,  3.03s/it] 36%|███▌      | 9/25 [00:27<00:48,  3.02s/it] 40%|████      | 10/25 [00:30<00:45,  3.01s/it] 44%|████▍     | 11/25 [00:33<00:42,  3.02s/it] 48%|████▊     | 12/25 [00:36<00:39,  3.03s/it] 52%|█████▏    | 13/25 [00:39<00:36,  3.03s/it] 56%|█████▌    | 14/25 [00:42<00:33,  3.03s/it] 60%|██████    | 15/25 [00:45<00:30,  3.04s/it] 64%|██████▍   | 16/25 [00:48<00:27,  3.03s/it] 68%|██████▊   | 17/25 [00:51<00:24,  3.04s/it] 72%|███████▏  | 18/25 [00:54<00:21,  3.05s/it] 76%|███████▌  | 19/25 [00:57<00:18,  3.04s/it] 80%|████████  | 20/25 [01:00<00:15,  3.03s/it] 84%|████████▍ | 21/25 [01:03<00:12,  3.02s/it] 88%|████████▊ | 22/25 [01:06<00:09,  3.03s/it] 92%|█████████▏| 23/25 [01:09<00:06,  3.03s/it] 96%|█████████▌| 24/25 [01:12<00:03,  3.02s/it]100%|██████████| 25/25 [01:15<00:00,  3.01s/it]100%|██████████| 25/25 [01:15<00:00,  3.03s/it]
+2026-12-16 13:16:56.432 - exoTEDRF - INFO - Step OneOverFStep done.
+2026-12-16 13:16:56,444 TIMING group OneOverFStep: 91.6 s
+2026-12-16 13:16:56,444 - stpipe - INFO - TIMING group OneOverFStep: 91.6 s
+2026-12-16 13:16:56,444 TIMING group OneOverFStep: 91.6 s
+2026-12-16 13:16:56,454 - stpipe.LinearityStep - INFO - LinearityStep instance created.
+2026-12-16 13:16:56.444 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:16:56.444 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:16:56,454 LinearityStep instance created.
+2026-12-16 13:16:56,464 - stpipe.LinearityStep - INFO - LinearityStep instance created.
+2026-12-16 13:16:56,464 LinearityStep instance created.
+2026-12-16 13:16:56,574 - stpipe.LinearityStep - INFO - Step LinearityStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:16:56,574 Step LinearityStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_uncal.fits>,).
+2026-12-16 13:16:56,575 - stpipe.LinearityStep - INFO - Step LinearityStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:16:56,575 Step LinearityStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:16:56,592 - stpipe.LinearityStep - INFO - Using Linearity reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits
+2026-12-16 13:16:56,592 Using Linearity reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits
+2026-12-16 13:16:56,690 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,690 - stpipe.LinearityStep - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,690 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,690 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,690 - stpipe.LinearityStep - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,690 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,695 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,695 - stpipe.LinearityStep - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,695 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:56,894 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:16:56,894 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:16:56,894 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:16:56,894 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:16:56,894 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:16:56,894 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:16:57,444 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:16:57,444 - stpipe.LinearityStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:16:57,444 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:16:57,444 - stpipe.LinearityStep - INFO - Step LinearityStep done
+2026-12-16 13:16:57,444 Step LinearityStep done
+2026-12-16 13:16:57,445 - stpipe.LinearityStep - INFO - LinearityStep instance created.
+2026-12-16 13:16:57,445 LinearityStep instance created.
+2026-12-16 13:16:57,454 - stpipe.LinearityStep - INFO - LinearityStep instance created.
+2026-12-16 13:16:57,454 LinearityStep instance created.
+2026-12-16 13:16:57,517 - stpipe.LinearityStep - INFO - Step LinearityStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:16:57,517 Step LinearityStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_uncal.fits>,).
+2026-12-16 13:16:57,518 - stpipe.LinearityStep - INFO - Step LinearityStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:16:57,518 Step LinearityStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:16:57,535 - stpipe.LinearityStep - INFO - Using Linearity reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits
+2026-12-16 13:16:57,535 Using Linearity reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits
+2026-12-16 13:16:57,627 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,627 - stpipe.LinearityStep - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,627 Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,627 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,627 - stpipe.LinearityStep - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,627 Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,634 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,634 - stpipe.LinearityStep - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,634 Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-16 13:16:57,833 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:16:57,833 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:16:57,833 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:16:57,833 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:16:57,833 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:16:57,833 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:16:58,381 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:16:58,381 - stpipe.LinearityStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:16:58,381 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:16:58,382 - stpipe.LinearityStep - INFO - Step LinearityStep done
+2026-12-16 13:16:58,382 Step LinearityStep done
+2026-12-16 13:16:58.382 - exoTEDRF - INFO - Doing diagnostic plot 1.
+2026-12-16 13:16:59.031 - exoTEDRF - INFO - Doing diagnostic plot 2.
+2026-12-16 13:16:59,574 TIMING group LinearityStep: 3.1 s
+2026-12-16 13:16:59,574 - stpipe - INFO - TIMING group LinearityStep: 3.1 s
+2026-12-16 13:16:59,574 TIMING group LinearityStep: 3.1 s
+2026-12-16 13:16:59.574 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:16:59.574 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:16:59.590 - exoTEDRF - INFO - Starting time-domain jump detection step.
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:04<00:59,  4.27s/it] 13%|█▎        | 2/15 [00:08<00:55,  4.25s/it] 20%|██        | 3/15 [00:12<00:50,  4.24s/it] 27%|██▋       | 4/15 [00:16<00:46,  4.24s/it] 33%|███▎      | 5/15 [00:21<00:42,  4.24s/it] 40%|████      | 6/15 [00:25<00:38,  4.23s/it] 47%|████▋     | 7/15 [00:29<00:33,  4.24s/it] 53%|█████▎    | 8/15 [00:33<00:29,  4.26s/it] 60%|██████    | 9/15 [00:38<00:25,  4.25s/it] 67%|██████▋   | 10/15 [00:42<00:21,  4.25s/it] 73%|███████▎  | 11/15 [00:46<00:16,  4.24s/it] 80%|████████  | 12/15 [00:50<00:12,  4.23s/it] 87%|████████▋ | 13/15 [00:55<00:08,  4.23s/it] 93%|█████████▎| 14/15 [00:59<00:04,  4.22s/it]100%|██████████| 15/15 [01:03<00:00,  4.22s/it]100%|██████████| 15/15 [01:03<00:00,  4.24s/it]
+2026-12-16 13:18:03.145 - exoTEDRF - INFO - 166717 jumps flagged
+2026-12-16 13:18:03.145 - exoTEDRF - INFO - and 0 interpolated
+2026-12-16 13:18:03.148 - exoTEDRF - INFO - Done
+2026-12-16 13:18:03.159 - exoTEDRF - INFO - Starting time-domain jump detection step.
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:04<00:58,  4.19s/it] 13%|█▎        | 2/15 [00:08<00:54,  4.19s/it] 20%|██        | 3/15 [00:12<00:50,  4.20s/it] 27%|██▋       | 4/15 [00:16<00:46,  4.19s/it] 33%|███▎      | 5/15 [00:20<00:41,  4.19s/it] 40%|████      | 6/15 [00:25<00:37,  4.20s/it] 47%|████▋     | 7/15 [00:29<00:33,  4.19s/it] 53%|█████▎    | 8/15 [00:33<00:29,  4.19s/it] 60%|██████    | 9/15 [00:37<00:25,  4.18s/it] 67%|██████▋   | 10/15 [00:41<00:20,  4.18s/it] 73%|███████▎  | 11/15 [00:46<00:16,  4.17s/it] 80%|████████  | 12/15 [00:50<00:12,  4.16s/it] 87%|████████▋ | 13/15 [00:54<00:08,  4.15s/it] 93%|█████████▎| 14/15 [00:58<00:04,  4.15s/it]100%|██████████| 15/15 [01:02<00:00,  4.15s/it]100%|██████████| 15/15 [01:02<00:00,  4.17s/it]
+2026-12-16 13:19:05.759 - exoTEDRF - INFO - 184043 jumps flagged
+2026-12-16 13:19:05.759 - exoTEDRF - INFO - and 0 interpolated
+2026-12-16 13:19:05.762 - exoTEDRF - INFO - Done
+2026-12-16 13:19:05.763 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:19:32.639 - exoTEDRF - INFO - Step JumpStep done.
+2026-12-16 13:19:32,640 TIMING group JumpStep: 153.1 s
+2026-12-16 13:19:32,640 - stpipe - INFO - TIMING group JumpStep: 153.1 s
+2026-12-16 13:19:32,640 TIMING group JumpStep: 153.1 s
+2026-12-16 13:19:33,233 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage1/jw01281003001_04101_00001-seg001_nis_jump.fits
+2026-12-16 13:19:33,233 - stpipe - INFO - saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage1/jw01281003001_04101_00001-seg001_nis_jump.fits
+2026-12-16 13:19:33,233 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage1/jw01281003001_04101_00001-seg001_nis_jump.fits
+2026-12-16 13:19:33,839 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage1/jw01281003001_04101_00001-seg002_nis_jump.fits
+2026-12-16 13:19:33,839 - stpipe - INFO - saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage1/jw01281003001_04101_00001-seg002_nis_jump.fits
+2026-12-16 13:19:33,839 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage1/jw01281003001_04101_00001-seg002_nis_jump.fits
+2026-12-16 13:19:33,844 ACTION_stage1a_COMPLETE
+2026-12-16 13:19:33,844 - stpipe - INFO - ACTION_stage1a_COMPLETE
+2026-12-16 13:19:33,844 ACTION_stage1a_COMPLETE
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml stage1a"
+	User time (seconds): 253.98
+	System time (seconds): 8.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:24.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9866748
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 563489
+	Voluntary context switches: 2077
+	Involuntary context switches: 2333
+	Swaps: 0
+	File system inputs: 112
+	File system outputs: 3329376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== stage1a end 2026-12-16T13:19:34-08:00
+=== rampfit --segments seg001 seg002 --dest both start 2026-12-16T13:19:34-08:00
+2026-12-16 13:19:37,135 - stpipe.RampFitStep - INFO - RampFitStep instance created.
+2026-12-16 13:19:36.083 - exoTEDRF - INFO - **Starting exoTEDRF Stage 1**
+2026-12-16 13:19:36.083 - exoTEDRF - INFO - Detector level processing
+2026-12-16 13:19:37,135 RampFitStep instance created.
+2026-12-16 13:19:39,163 - stpipe.RampFitStep - INFO - RampFitStep instance created.
+2026-12-16 13:19:39,163 RampFitStep instance created.
+2026-12-16 13:19:39,226 - stpipe.RampFitStep - INFO - Step RampFitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_jump.fits>,).
+2026-12-16 13:19:39,226 Step RampFitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg001_nis_jump.fits>,).
+2026-12-16 13:19:39,228 - stpipe.RampFitStep - INFO - Step RampFitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  int_name: ''
+  save_opt: False
+  opt_name: ''
+  suppress_one_group: True
+  maximum_cores: quarter
+2026-12-16 13:19:39,228 Step RampFitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  int_name: ''
+  save_opt: False
+  opt_name: ''
+  suppress_one_group: True
+  maximum_cores: quarter
+2026-12-16 13:19:39,253 Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-16 13:19:39,253 - stpipe.RampFitStep - INFO - Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-16 13:19:39,253 Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-16 13:19:39,253 Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-16 13:19:39,253 - stpipe.RampFitStep - INFO - Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-16 13:19:39,253 Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-16 13:19:39,311 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:19:39,311 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:19:39,311 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:19:39,311 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:19:39,311 Extracting gain subarray to match science data
+2026-12-16 13:19:39,311 - stpipe.RampFitStep - INFO - Extracting gain subarray to match science data
+2026-12-16 13:19:39,311 Extracting gain subarray to match science data
+2026-12-16 13:19:39,311 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:19:39,311 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:19:39,311 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:19:39,311 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:19:39,311 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:19:39,311 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:19:39,311 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:19:39,311 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:19:39,311 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:19:39,311 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:19:39,312 Extracting readnoise subarray to match science data
+2026-12-16 13:19:39,312 - stpipe.RampFitStep - INFO - Extracting readnoise subarray to match science data
+2026-12-16 13:19:39,312 Extracting readnoise subarray to match science data
+2026-12-16 13:19:39,312 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:19:39,312 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:19:39,312 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:19:39,312 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:19:39,312 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:19:39,312 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:19:39,312 Using algorithm = ols
+2026-12-16 13:19:39,312 - stpipe.RampFitStep - INFO - Using algorithm = ols
+2026-12-16 13:19:39,312 Using algorithm = ols
+2026-12-16 13:19:39,312 Using weighting = optimal
+2026-12-16 13:19:39,312 - stpipe.RampFitStep - INFO - Using weighting = optimal
+2026-12-16 13:19:39,312 Using weighting = optimal
+2026-12-16 13:20:56,395 Missing keyword DRPFRMS1, so setting to default value of 0
+2026-12-16 13:20:56,395 Missing keyword DRPFRMS1, so setting to default value of 0
+2026-12-16 13:20:56,777 The number of pixels having insufficient data
+2026-12-16 13:20:56,777 The number of pixels having insufficient data
+2026-12-16 13:20:56,777 due to excessive CRs or saturation 0:
+2026-12-16 13:20:56,777 due to excessive CRs or saturation 0:
+2026-12-16 13:20:56,778 Count rates - min, mean, max, std: nan, nan, nan, nan
+2026-12-16 13:20:56,778 Count rates - min, mean, max, std: nan, nan, nan, nan
+2026-12-16 13:20:56,778 Instrument: NIRISS
+2026-12-16 13:20:56,778 Instrument: NIRISS
+2026-12-16 13:20:56,778 Number of pixels in 2D array: 524288
+2026-12-16 13:20:56,778 Number of pixels in 2D array: 524288
+2026-12-16 13:20:56,778 Shape of 2D image: (256, 2048)
+2026-12-16 13:20:56,778 Shape of 2D image: (256, 2048)
+2026-12-16 13:20:56,778 Shape of data cube: (15, 256, 2048)
+2026-12-16 13:20:56,778 Shape of data cube: (15, 256, 2048)
+2026-12-16 13:20:56,778 Buffer size (bytes): 307200000
+2026-12-16 13:20:56,778 Buffer size (bytes): 307200000
+2026-12-16 13:20:56,778 Number of rows per buffer: 256
+2026-12-16 13:20:56,778 Number of rows per buffer: 256
+2026-12-16 13:20:56,778 Number of groups per integration: 15
+2026-12-16 13:20:56,778 - stpipe.RampFitStep - INFO - Number of groups per integration: 15
+2026-12-16 13:20:56,778 Number of groups per integration: 15
+2026-12-16 13:20:56,778 Number of integrations: 12
+2026-12-16 13:20:56,778 - stpipe.RampFitStep - INFO - Number of integrations: 12
+2026-12-16 13:20:56,778 Number of integrations: 12
+2026-12-16 13:20:56,778 The execution time in seconds: 76.839990
+2026-12-16 13:20:56,778 The execution time in seconds: 76.839990
+2026-12-16 13:20:57,298 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:20:57,298 - stpipe.RampFitStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:20:57,298 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:20:57,303 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:20:57,303 - stpipe.RampFitStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:20:57,303 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:20:57,303 - stpipe.RampFitStep - INFO - Step RampFitStep done
+2026-12-16 13:20:57,303 Step RampFitStep done
+2026-12-16 13:21:01,512 - stpipe.RampFitStep - INFO - RampFitStep instance created.
+2026-12-16 13:20:57.304 - exoTEDRF - INFO - Doing cosmetic NaN interpolation.
+2026-12-16 13:21:01,512 RampFitStep instance created.
+2026-12-16 13:21:01,522 - stpipe.RampFitStep - INFO - RampFitStep instance created.
+2026-12-16 13:21:01,522 RampFitStep instance created.
+2026-12-16 13:21:01,591 - stpipe.RampFitStep - INFO - Step RampFitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_jump.fits>,).
+2026-12-16 13:21:01,591 Step RampFitStep running with args (<RampModel(12, 15, 256, 2048) from jw01281003001_04101_00001-seg002_nis_jump.fits>,).
+2026-12-16 13:21:01,592 - stpipe.RampFitStep - INFO - Step RampFitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  int_name: ''
+  save_opt: False
+  opt_name: ''
+  suppress_one_group: True
+  maximum_cores: quarter
+2026-12-16 13:21:01,592 Step RampFitStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  int_name: ''
+  save_opt: False
+  opt_name: ''
+  suppress_one_group: True
+  maximum_cores: quarter
+2026-12-16 13:21:01,617 Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-16 13:21:01,617 - stpipe.RampFitStep - INFO - Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-16 13:21:01,617 Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-16 13:21:01,617 Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-16 13:21:01,617 - stpipe.RampFitStep - INFO - Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-16 13:21:01,617 Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-16 13:21:01,664 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:21:01,664 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:21:01,665 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:21:01,665 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:21:01,665 Extracting gain subarray to match science data
+2026-12-16 13:21:01,665 - stpipe.RampFitStep - INFO - Extracting gain subarray to match science data
+2026-12-16 13:21:01,665 Extracting gain subarray to match science data
+2026-12-16 13:21:01,665 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:21:01,665 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:21:01,665 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:21:01,665 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:21:01,665 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:21:01,665 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:21:01,665 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:21:01,665 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:21:01,665 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:21:01,665 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:21:01,665 Extracting readnoise subarray to match science data
+2026-12-16 13:21:01,665 - stpipe.RampFitStep - INFO - Extracting readnoise subarray to match science data
+2026-12-16 13:21:01,665 Extracting readnoise subarray to match science data
+2026-12-16 13:21:01,665 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:21:01,665 science xstart=1, xsize=2048, ystart=1793, ysize=256
+2026-12-16 13:21:01,665 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:21:01,665 reference xstart=1, xsize=2048, ystart=1, ysize=2048
+2026-12-16 13:21:01,665 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:21:01,665 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:21:01,665 Using algorithm = ols
+2026-12-16 13:21:01,665 - stpipe.RampFitStep - INFO - Using algorithm = ols
+2026-12-16 13:21:01,665 Using algorithm = ols
+2026-12-16 13:21:01,665 Using weighting = optimal
+2026-12-16 13:21:01,665 - stpipe.RampFitStep - INFO - Using weighting = optimal
+2026-12-16 13:21:01,665 Using weighting = optimal
+2026-12-16 13:22:18,670 Missing keyword DRPFRMS1, so setting to default value of 0
+2026-12-16 13:22:18,670 Missing keyword DRPFRMS1, so setting to default value of 0
+2026-12-16 13:22:19,046 The number of pixels having insufficient data
+2026-12-16 13:22:19,046 The number of pixels having insufficient data
+2026-12-16 13:22:19,046 due to excessive CRs or saturation 0:
+2026-12-16 13:22:19,046 due to excessive CRs or saturation 0:
+2026-12-16 13:22:19,047 Count rates - min, mean, max, std: nan, nan, nan, nan
+2026-12-16 13:22:19,047 Count rates - min, mean, max, std: nan, nan, nan, nan
+2026-12-16 13:22:19,047 Instrument: NIRISS
+2026-12-16 13:22:19,047 Instrument: NIRISS
+2026-12-16 13:22:19,047 Number of pixels in 2D array: 524288
+2026-12-16 13:22:19,047 Number of pixels in 2D array: 524288
+2026-12-16 13:22:19,047 Shape of 2D image: (256, 2048)
+2026-12-16 13:22:19,047 Shape of 2D image: (256, 2048)
+2026-12-16 13:22:19,047 Shape of data cube: (15, 256, 2048)
+2026-12-16 13:22:19,047 Shape of data cube: (15, 256, 2048)
+2026-12-16 13:22:19,047 Buffer size (bytes): 307200000
+2026-12-16 13:22:19,047 Buffer size (bytes): 307200000
+2026-12-16 13:22:19,047 Number of rows per buffer: 256
+2026-12-16 13:22:19,047 Number of rows per buffer: 256
+2026-12-16 13:22:19,047 Number of groups per integration: 15
+2026-12-16 13:22:19,047 - stpipe.RampFitStep - INFO - Number of groups per integration: 15
+2026-12-16 13:22:19,047 Number of groups per integration: 15
+2026-12-16 13:22:19,047 Number of integrations: 12
+2026-12-16 13:22:19,047 - stpipe.RampFitStep - INFO - Number of integrations: 12
+2026-12-16 13:22:19,047 Number of integrations: 12
+2026-12-16 13:22:19,047 The execution time in seconds: 76.828632
+2026-12-16 13:22:19,047 The execution time in seconds: 76.828632
+2026-12-16 13:22:19,564 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:19,564 - stpipe.RampFitStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:19,564 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:19,568 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:19,568 - stpipe.RampFitStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:19,568 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:19,568 - stpipe.RampFitStep - INFO - Step RampFitStep done
+2026-12-16 13:22:19,568 Step RampFitStep done
+2026-12-16 13:22:23,813 - stpipe.GainScaleStep - INFO - GainScaleStep instance created.
+2026-12-16 13:22:19.569 - exoTEDRF - INFO - Doing cosmetic NaN interpolation.
+2026-12-16 13:22:23.806 - exoTEDRF - INFO - Step RampFitStep really done.
+2026-12-16 13:22:23,813 GainScaleStep instance created.
+2026-12-16 13:22:23,821 - stpipe.GainScaleStep - INFO - GainScaleStep instance created.
+2026-12-16 13:22:23,821 GainScaleStep instance created.
+2026-12-16 13:22:23,891 - stpipe.GainScaleStep - INFO - Step GainScaleStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_jump.fits>,).
+2026-12-16 13:22:23,891 Step GainScaleStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_jump.fits>,).
+2026-12-16 13:22:23,892 - stpipe.GainScaleStep - INFO - Step GainScaleStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:22:23,892 Step GainScaleStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:22:23,931 - stpipe.GainScaleStep - INFO - GAINFACT not found in gain reference file
+2026-12-16 13:22:23,931 GAINFACT not found in gain reference file
+2026-12-16 13:22:23,931 - stpipe.GainScaleStep - INFO - Step will be skipped
+2026-12-16 13:22:23,931 Step will be skipped
+2026-12-16 13:22:23,935 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:23,935 - stpipe.GainScaleStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:23,935 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:23,935 - stpipe.GainScaleStep - INFO - Step GainScaleStep done
+2026-12-16 13:22:23,935 Step GainScaleStep done
+2026-12-16 13:22:23,936 - stpipe.GainScaleStep - INFO - GainScaleStep instance created.
+2026-12-16 13:22:23,936 GainScaleStep instance created.
+2026-12-16 13:22:23,944 - stpipe.GainScaleStep - INFO - GainScaleStep instance created.
+2026-12-16 13:22:23,944 GainScaleStep instance created.
+2026-12-16 13:22:24,015 - stpipe.GainScaleStep - INFO - Step GainScaleStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_jump.fits>,).
+2026-12-16 13:22:24,015 Step GainScaleStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_jump.fits>,).
+2026-12-16 13:22:24,016 - stpipe.GainScaleStep - INFO - Step GainScaleStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:22:24,016 Step GainScaleStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage1/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+2026-12-16 13:22:24,054 - stpipe.GainScaleStep - INFO - GAINFACT not found in gain reference file
+2026-12-16 13:22:24,054 GAINFACT not found in gain reference file
+2026-12-16 13:22:24,054 - stpipe.GainScaleStep - INFO - Step will be skipped
+2026-12-16 13:22:24,054 Step will be skipped
+2026-12-16 13:22:24,059 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:24,059 - stpipe.GainScaleStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:24,059 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:24,059 - stpipe.GainScaleStep - INFO - Step GainScaleStep done
+2026-12-16 13:22:24,059 Step GainScaleStep done
+2026-12-16 13:22:24,059 TIMING group RampFitStep+GainScaleStep: 168.0 s
+2026-12-16 13:22:24,059 - stpipe - INFO - TIMING group RampFitStep+GainScaleStep: 168.0 s
+2026-12-16 13:22:24,059 TIMING group RampFitStep+GainScaleStep: 168.0 s
+2026-12-16 13:22:24,465 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/both/jw01281003001_04101_00001-seg001_nis_gainscalestep.fits
+2026-12-16 13:22:24,465 - stpipe - INFO - saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/both/jw01281003001_04101_00001-seg001_nis_gainscalestep.fits
+2026-12-16 13:22:24,465 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/both/jw01281003001_04101_00001-seg001_nis_gainscalestep.fits
+2026-12-16 13:22:24,595 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/both/jw01281003001_04101_00001-seg002_nis_gainscalestep.fits
+2026-12-16 13:22:24,595 - stpipe - INFO - saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/both/jw01281003001_04101_00001-seg002_nis_gainscalestep.fits
+2026-12-16 13:22:24,595 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/both/jw01281003001_04101_00001-seg002_nis_gainscalestep.fits
+2026-12-16 13:22:24,599 ACTION_rampfit_COMPLETE
+2026-12-16 13:22:24,599 - stpipe - INFO - ACTION_rampfit_COMPLETE
+2026-12-16 13:22:24,599 ACTION_rampfit_COMPLETE
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml rampfit --segments seg001 seg002 --dest both"
+	User time (seconds): 151.10
+	System time (seconds): 16.82
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:50.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5354776
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4128142
+	Voluntary context switches: 60
+	Involuntary context switches: 481
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 494792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== rampfit --segments seg001 seg002 --dest both end 2026-12-16T13:22:24-08:00
+=== compare start 2026-12-16T13:22:24-08:00
+2026-12-16 13:22:25,853 split test SCI: shape (12, 256, 2048) dtype >f4 bitwise equal True
+2026-12-16 13:22:25,884 split test ERR: shape (12, 256, 2048) dtype >f4 bitwise equal True
+2026-12-16 13:22:25,933 split test DQ: shape (12, 256, 2048) dtype uint32 bitwise equal True
+2026-12-16 13:22:25,964 split test VAR_POISSON: shape (12, 256, 2048) dtype >f4 bitwise equal True
+2026-12-16 13:22:25,994 split test VAR_RNOISE: shape (12, 256, 2048) dtype >f4 bitwise equal True
+2026-12-16 13:22:25,994 SPLIT_TEST_PASSED: seg001 alone equals seg001 of the two-segment run in ['SCI', 'ERR', 'DQ', 'VAR_POISSON', 'VAR_RNOISE']
+2026-12-16 13:22:26,003 ACTION_compare_COMPLETE
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml compare"
+	User time (seconds): 1.03
+	System time (seconds): 0.24
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 512564
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 97895
+	Voluntary context switches: 1
+	Involuntary context switches: 18
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== compare end 2026-12-16T13:22:26-08:00
+=== stage2 start 2026-12-16T13:22:26-08:00
+2026-12-16 13:22:28,179 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:22:27.527 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:22:27.527 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:22:28,179 AssignWcsStep instance created.
+2026-12-16 13:22:29,078 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:22:29,078 AssignWcsStep instance created.
+2026-12-16 13:22:29,145 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,145 Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,147 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:22:29,147 Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:22:29,262 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:22:29,262 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:22:29,263 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:22:29,263 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:22:29,295 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:22:29,295 - stpipe.AssignWcsStep - INFO - Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:22:29,295 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:22:29,373 COMPLETED assign_wcs
+2026-12-16 13:22:29,373 - stpipe.AssignWcsStep - INFO - COMPLETED assign_wcs
+2026-12-16 13:22:29,373 COMPLETED assign_wcs
+2026-12-16 13:22:29,387 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:29,387 - stpipe.AssignWcsStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:29,387 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:29,387 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep done
+2026-12-16 13:22:29,387 Step AssignWcsStep done
+2026-12-16 13:22:29,388 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:22:29,388 AssignWcsStep instance created.
+2026-12-16 13:22:29,396 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:22:29,396 AssignWcsStep instance created.
+2026-12-16 13:22:29,471 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,471 Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,473 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:22:29,473 Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:22:29,587 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:22:29,587 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:22:29,589 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:22:29,589 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:22:29,617 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:22:29,617 - stpipe.AssignWcsStep - INFO - Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:22:29,617 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:22:29,691 COMPLETED assign_wcs
+2026-12-16 13:22:29,691 - stpipe.AssignWcsStep - INFO - COMPLETED assign_wcs
+2026-12-16 13:22:29,691 COMPLETED assign_wcs
+2026-12-16 13:22:29,704 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:29,704 - stpipe.AssignWcsStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:29,704 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:29,704 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep done
+2026-12-16 13:22:29,704 Step AssignWcsStep done
+2026-12-16 13:22:29,705 TIMING group AssignWCSStep: 2.2 s
+2026-12-16 13:22:29,705 - stpipe - INFO - TIMING group AssignWCSStep: 2.2 s
+2026-12-16 13:22:29,705 TIMING group AssignWCSStep: 2.2 s
+2026-12-16 13:22:29,705 group ['Extract2DStep']: skipped by the yaml
+2026-12-16 13:22:29,705 - stpipe - INFO - group ['Extract2DStep']: skipped by the yaml
+2026-12-16 13:22:29,705 group ['Extract2DStep']: skipped by the yaml
+2026-12-16 13:22:29,706 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:22:29.705 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:22:29.705 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:22:29,706 SourceTypeStep instance created.
+2026-12-16 13:22:29,714 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:22:29,714 SourceTypeStep instance created.
+2026-12-16 13:22:29,779 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,779 Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,780 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:22:29,780 Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:22:29,786 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:22:29,786 - stpipe.SourceTypeStep - INFO - Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:22:29,786 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:22:29,786 Input SRCTYAPT = POINT
+2026-12-16 13:22:29,786 - stpipe.SourceTypeStep - INFO - Input SRCTYAPT = POINT
+2026-12-16 13:22:29,786 Input SRCTYAPT = POINT
+2026-12-16 13:22:29,786 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:22:29,786 - stpipe.SourceTypeStep - INFO - Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:22:29,786 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:22:29,789 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep done
+2026-12-16 13:22:29,789 Step SourceTypeStep done
+2026-12-16 13:22:29,790 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:22:29,790 SourceTypeStep instance created.
+2026-12-16 13:22:29,798 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:22:29,798 SourceTypeStep instance created.
+2026-12-16 13:22:29,860 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,860 Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,861 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:22:29,861 Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:22:29,868 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:22:29,868 - stpipe.SourceTypeStep - INFO - Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:22:29,868 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:22:29,868 Input SRCTYAPT = POINT
+2026-12-16 13:22:29,868 - stpipe.SourceTypeStep - INFO - Input SRCTYAPT = POINT
+2026-12-16 13:22:29,868 Input SRCTYAPT = POINT
+2026-12-16 13:22:29,868 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:22:29,868 - stpipe.SourceTypeStep - INFO - Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:22:29,868 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:22:29,871 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep done
+2026-12-16 13:22:29,871 Step SourceTypeStep done
+2026-12-16 13:22:29,871 TIMING group SourceTypeStep: 0.2 s
+2026-12-16 13:22:29,871 - stpipe - INFO - TIMING group SourceTypeStep: 0.2 s
+2026-12-16 13:22:29,871 TIMING group SourceTypeStep: 0.2 s
+2026-12-16 13:22:29,871 group ['WaveCorrStep']: skipped by the yaml
+2026-12-16 13:22:29,871 - stpipe - INFO - group ['WaveCorrStep']: skipped by the yaml
+2026-12-16 13:22:29,871 group ['WaveCorrStep']: skipped by the yaml
+2026-12-16 13:22:29,872 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:22:29.871 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:22:29.871 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:22:29,872 FlatFieldStep instance created.
+2026-12-16 13:22:29,880 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:22:29,880 FlatFieldStep instance created.
+2026-12-16 13:22:29,940 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,940 Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:22:29,941 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:22:29,941 Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:22:29,948 Input is CubeModel of exposure type NIS_SOSS
+2026-12-16 13:22:30,048 - stpipe.FlatFieldStep - INFO - Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:22:30,048 Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:22:30,048 - stpipe.FlatFieldStep - INFO - No reference found for type FFLAT
+2026-12-16 13:22:30,048 No reference found for type FFLAT
+2026-12-16 13:22:30,048 - stpipe.FlatFieldStep - INFO - No reference found for type SFLAT
+2026-12-16 13:22:30,048 No reference found for type SFLAT
+2026-12-16 13:22:30,048 - stpipe.FlatFieldStep - INFO - No reference found for type DFLAT
+2026-12-16 13:22:30,048 No reference found for type DFLAT
+2026-12-16 13:22:30,079 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:22:30,079 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:22:30,079 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:22:30,079 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:22:30,079 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:22:30,079 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:22:30,079 Extracting matching subarray from flat
+2026-12-16 13:22:30,079 - stpipe.FlatFieldStep - INFO - Extracting matching subarray from flat
+2026-12-16 13:22:30,079 Extracting matching subarray from flat
+2026-12-16 13:22:30,079 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:22:30,079 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:22:30,172 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:30,172 - stpipe.FlatFieldStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:30,172 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:30,172 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep done
+2026-12-16 13:22:30,172 Step FlatFieldStep done
+2026-12-16 13:22:30,173 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:22:30,173 FlatFieldStep instance created.
+2026-12-16 13:22:30,181 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:22:30,181 FlatFieldStep instance created.
+2026-12-16 13:22:30,250 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:22:30,250 Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:22:30,252 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:22:30,252 Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:22:30,258 Input is CubeModel of exposure type NIS_SOSS
+2026-12-16 13:22:30,352 - stpipe.FlatFieldStep - INFO - Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:22:30,352 Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:22:30,352 - stpipe.FlatFieldStep - INFO - No reference found for type FFLAT
+2026-12-16 13:22:30,352 No reference found for type FFLAT
+2026-12-16 13:22:30,352 - stpipe.FlatFieldStep - INFO - No reference found for type SFLAT
+2026-12-16 13:22:30,352 No reference found for type SFLAT
+2026-12-16 13:22:30,352 - stpipe.FlatFieldStep - INFO - No reference found for type DFLAT
+2026-12-16 13:22:30,352 No reference found for type DFLAT
+2026-12-16 13:22:30,395 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:22:30,395 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:22:30,396 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:22:30,396 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:22:30,396 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:22:30,396 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:22:30,396 Extracting matching subarray from flat
+2026-12-16 13:22:30,396 - stpipe.FlatFieldStep - INFO - Extracting matching subarray from flat
+2026-12-16 13:22:30,396 Extracting matching subarray from flat
+2026-12-16 13:22:30,396 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:22:30,396 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:22:30,487 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:30,487 - stpipe.FlatFieldStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:30,487 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:22:30,488 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep done
+2026-12-16 13:22:30,488 Step FlatFieldStep done
+2026-12-16 13:22:30,488 TIMING group FlatFieldStep: 0.6 s
+2026-12-16 13:22:30,488 - stpipe - INFO - TIMING group FlatFieldStep: 0.6 s
+2026-12-16 13:22:30,488 TIMING group FlatFieldStep: 0.6 s
+2026-12-16 13:22:30.488 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:22:30.488 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:22:30.488 - exoTEDRF - INFO - Reading background model file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy...
+2026-12-16 13:22:30.489 - exoTEDRF - INFO - BackgroundStep instance created.
+2026-12-16 13:22:30.489 - exoTEDRF - INFO - Starting background subtraction step.
+2026-12-16 13:22:30.496 - exoTEDRF - INFO - Generating a median stack using baseline integrations.
+2026-12-16 13:22:30.535 - exoTEDRF - INFO - Calculating background model scaling.
+2026-12-16 13:22:30.536 - exoTEDRF - INFO - Using background scale factor: 0.43547, and shift: 0.00000
+2026-12-16 13:22:30.605 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:22:30.991 - exoTEDRF - INFO - Step BackgroundStep done.
+2026-12-16 13:22:30,991 TIMING group BackgroundStep: 0.5 s
+2026-12-16 13:22:30,991 - stpipe - INFO - TIMING group BackgroundStep: 0.5 s
+2026-12-16 13:22:30,991 TIMING group BackgroundStep: 0.5 s
+2026-12-16 13:22:30.992 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:22:30.992 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:22:30.992 - exoTEDRF - INFO - Reading centroids file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/first_run/jw01281003001_04101_00001_nis_centroids.csv...
+2026-12-16 13:22:30.993 - exoTEDRF - INFO - Reading timeseries file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/white_lcurve_order1.npy...
+2026-12-16 13:22:30.994 - exoTEDRF - INFO - Reading pixel mask file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/pixelflags_seg001.fits...
+2026-12-16 13:22:31.004 - exoTEDRF - INFO - Reading pixel mask file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/pixelflags_seg002.fits...
+2026-12-16 13:22:31.021 - exoTEDRF - INFO - OneOverFStep instance created.
+2026-12-16 13:22:31.021 - exoTEDRF - INFO - Starting 1/f correction step using the scale-achromatic method.
+2026-12-16 13:22:31.024 - exoTEDRF - INFO - Generating a deep stack for each group using baseline integrations.
+2026-12-16 13:22:31.063 - exoTEDRF - INFO - Unpacking centroids.
+2026-12-16 13:22:31.063 - exoTEDRF - INFO - Constructing outlier map.
+2026-12-16 13:22:31.070 - exoTEDRF - INFO - Constructing trace mask.
+2026-12-16 13:22:31,074 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,074 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,075 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,075 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,075 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,078 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,078 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,078 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,078 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,078 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31,078 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:22:31.099 - exoTEDRF - INFO - Flagging additional outliers.
+2026-12-16 13:22:34.030 - exoTEDRF - INFO - Starting full frame correction.
+  0%|          | 0/24 [00:00<?, ?it/s] 54%|█████▍    | 13/24 [00:00<00:00, 125.77it/s]100%|██████████| 24/24 [00:00<00:00, 125.78it/s]
+2026-12-16 13:22:34.323 - exoTEDRF - INFO - Doing diagnostic plot 1.
+2026-12-16 13:22:34.460 - exoTEDRF - INFO - Doing diagnostic plot 2.
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:02<01:11,  2.98s/it]  8%|▊         | 2/25 [00:06<01:09,  3.04s/it] 12%|█▏        | 3/25 [00:09<01:06,  3.03s/it] 16%|█▌        | 4/25 [00:12<01:03,  3.02s/it] 20%|██        | 5/25 [00:15<01:00,  3.01s/it] 24%|██▍       | 6/25 [00:18<00:57,  3.03s/it] 28%|██▊       | 7/25 [00:21<00:54,  3.04s/it] 32%|███▏      | 8/25 [00:24<00:51,  3.03s/it] 36%|███▌      | 9/25 [00:27<00:48,  3.03s/it] 40%|████      | 10/25 [00:30<00:45,  3.04s/it] 44%|████▍     | 11/25 [00:33<00:42,  3.02s/it] 48%|████▊     | 12/25 [00:36<00:39,  3.02s/it] 52%|█████▏    | 13/25 [00:39<00:36,  3.01s/it] 56%|█████▌    | 14/25 [00:42<00:33,  3.01s/it] 60%|██████    | 15/25 [00:45<00:30,  3.01s/it] 64%|██████▍   | 16/25 [00:48<00:27,  3.03s/it] 68%|██████▊   | 17/25 [00:51<00:24,  3.02s/it] 72%|███████▏  | 18/25 [00:54<00:21,  3.02s/it] 76%|███████▌  | 19/25 [00:57<00:18,  3.01s/it] 80%|████████  | 20/25 [01:00<00:15,  3.01s/it] 84%|████████▍ | 21/25 [01:03<00:12,  3.01s/it] 88%|████████▊ | 22/25 [01:06<00:09,  3.01s/it] 92%|█████████▏| 23/25 [01:09<00:06,  3.03s/it] 96%|█████████▌| 24/25 [01:12<00:03,  3.04s/it]100%|██████████| 25/25 [01:15<00:00,  3.04s/it]100%|██████████| 25/25 [01:15<00:00,  3.02s/it]
+2026-12-16 13:23:50.402 - exoTEDRF - INFO - Step OneOverFStep done.
+2026-12-16 13:23:50,404 TIMING group OneOverFStep: 79.4 s
+2026-12-16 13:23:50,404 - stpipe - INFO - TIMING group OneOverFStep: 79.4 s
+2026-12-16 13:23:50,404 TIMING group OneOverFStep: 79.4 s
+2026-12-16 13:23:50.404 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:23:50.404 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:23:50.412 - exoTEDRF - INFO - BadPixStep instance created.
+2026-12-16 13:23:50.412 - exoTEDRF - INFO - Starting outlier pixel interpolation step.
+2026-12-16 13:23:50.433 - exoTEDRF - INFO - Starting spatial outlier flagging...
+  0%|          | 0/2038 [00:00<?, ?it/s]  1%|          | 12/2038 [00:00<00:17, 116.69it/s]  1%|          | 24/2038 [00:00<00:17, 117.13it/s]  2%|▏         | 36/2038 [00:00<00:17, 115.23it/s]  2%|▏         | 48/2038 [00:00<00:17, 113.88it/s]  3%|▎         | 60/2038 [00:00<00:17, 112.93it/s]  4%|▎         | 72/2038 [00:00<00:17, 113.10it/s]  4%|▍         | 84/2038 [00:00<00:17, 113.18it/s]  5%|▍         | 96/2038 [00:00<00:17, 113.56it/s]  5%|▌         | 108/2038 [00:00<00:16, 113.66it/s]  6%|▌         | 120/2038 [00:01<00:16, 113.09it/s]  6%|▋         | 132/2038 [00:01<00:16, 113.27it/s]  7%|▋         | 144/2038 [00:01<00:16, 113.12it/s]  8%|▊         | 156/2038 [00:01<00:16, 113.07it/s]  8%|▊         | 168/2038 [00:01<00:16, 113.05it/s]  9%|▉         | 180/2038 [00:01<00:16, 113.26it/s]  9%|▉         | 192/2038 [00:01<00:16, 112.77it/s] 10%|█         | 204/2038 [00:01<00:16, 112.71it/s] 11%|█         | 216/2038 [00:01<00:16, 112.82it/s] 11%|█         | 228/2038 [00:02<00:16, 112.51it/s] 12%|█▏        | 240/2038 [00:02<00:15, 112.52it/s] 12%|█▏        | 252/2038 [00:02<00:15, 112.01it/s] 13%|█▎        | 264/2038 [00:02<00:15, 112.18it/s] 14%|█▎        | 276/2038 [00:02<00:15, 112.51it/s] 14%|█▍        | 288/2038 [00:02<00:15, 112.70it/s] 15%|█▍        | 300/2038 [00:02<00:15, 112.83it/s] 15%|█▌        | 312/2038 [00:02<00:15, 112.65it/s] 16%|█▌        | 324/2038 [00:02<00:15, 112.90it/s] 16%|█▋        | 336/2038 [00:02<00:15, 113.17it/s] 17%|█▋        | 348/2038 [00:03<00:14, 114.33it/s] 18%|█▊        | 360/2038 [00:03<00:14, 113.40it/s] 18%|█▊        | 372/2038 [00:03<00:14, 113.10it/s] 19%|█▉        | 384/2038 [00:03<00:14, 112.97it/s] 19%|█▉        | 396/2038 [00:03<00:14, 112.97it/s] 20%|██        | 408/2038 [00:03<00:14, 112.26it/s] 21%|██        | 420/2038 [00:03<00:14, 112.48it/s] 21%|██        | 432/2038 [00:03<00:14, 113.41it/s] 22%|██▏       | 444/2038 [00:03<00:14, 111.92it/s] 22%|██▏       | 456/2038 [00:04<00:14, 112.20it/s] 23%|██▎       | 468/2038 [00:04<00:13, 112.45it/s] 24%|██▎       | 480/2038 [00:04<00:13, 112.78it/s] 24%|██▍       | 492/2038 [00:04<00:13, 112.82it/s] 25%|██▍       | 504/2038 [00:04<00:13, 113.29it/s] 25%|██▌       | 516/2038 [00:04<00:13, 113.09it/s] 26%|██▌       | 528/2038 [00:04<00:13, 113.31it/s] 26%|██▋       | 540/2038 [00:04<00:13, 113.30it/s] 27%|██▋       | 552/2038 [00:04<00:13, 113.47it/s] 28%|██▊       | 564/2038 [00:04<00:13, 113.27it/s] 28%|██▊       | 576/2038 [00:05<00:12, 113.79it/s] 29%|██▉       | 588/2038 [00:05<00:12, 114.19it/s] 29%|██▉       | 600/2038 [00:05<00:12, 113.91it/s] 30%|███       | 612/2038 [00:05<00:12, 113.45it/s] 31%|███       | 624/2038 [00:05<00:12, 112.94it/s] 31%|███       | 636/2038 [00:05<00:12, 112.93it/s] 32%|███▏      | 648/2038 [00:05<00:12, 114.22it/s] 32%|███▏      | 660/2038 [00:05<00:11, 115.41it/s] 33%|███▎      | 672/2038 [00:05<00:11, 115.34it/s] 34%|███▎      | 684/2038 [00:06<00:11, 115.87it/s] 34%|███▍      | 696/2038 [00:06<00:11, 116.33it/s] 35%|███▍      | 708/2038 [00:06<00:11, 116.50it/s] 35%|███▌      | 720/2038 [00:06<00:11, 116.43it/s] 36%|███▌      | 732/2038 [00:06<00:11, 116.85it/s] 37%|███▋      | 744/2038 [00:06<00:11, 117.00it/s] 37%|███▋      | 756/2038 [00:06<00:10, 117.89it/s] 38%|███▊      | 768/2038 [00:06<00:10, 117.78it/s] 38%|███▊      | 780/2038 [00:06<00:10, 118.06it/s] 39%|███▉      | 792/2038 [00:06<00:10, 118.16it/s] 39%|███▉      | 804/2038 [00:07<00:10, 117.47it/s] 40%|████      | 816/2038 [00:07<00:10, 117.52it/s] 41%|████      | 828/2038 [00:07<00:10, 117.57it/s] 41%|████      | 840/2038 [00:07<00:10, 117.52it/s] 42%|████▏     | 852/2038 [00:07<00:10, 117.51it/s] 42%|████▏     | 864/2038 [00:07<00:09, 117.51it/s] 43%|████▎     | 876/2038 [00:07<00:09, 117.72it/s] 44%|████▎     | 888/2038 [00:07<00:09, 117.82it/s] 44%|████▍     | 900/2038 [00:07<00:09, 117.80it/s] 45%|████▍     | 912/2038 [00:07<00:09, 117.94it/s] 45%|████▌     | 924/2038 [00:08<00:09, 117.93it/s] 46%|████▌     | 936/2038 [00:08<00:09, 118.09it/s] 47%|████▋     | 948/2038 [00:08<00:09, 118.19it/s] 47%|████▋     | 960/2038 [00:08<00:09, 118.08it/s] 48%|████▊     | 972/2038 [00:08<00:09, 117.50it/s] 48%|████▊     | 984/2038 [00:08<00:08, 117.60it/s] 49%|████▉     | 996/2038 [00:08<00:08, 117.71it/s] 49%|████▉     | 1008/2038 [00:08<00:08, 117.96it/s] 50%|█████     | 1020/2038 [00:08<00:08, 118.07it/s] 51%|█████     | 1032/2038 [00:08<00:08, 118.09it/s] 51%|█████     | 1044/2038 [00:09<00:08, 118.08it/s] 52%|█████▏    | 1056/2038 [00:09<00:08, 118.21it/s] 52%|█████▏    | 1068/2038 [00:09<00:08, 118.07it/s] 53%|█████▎    | 1080/2038 [00:09<00:08, 118.01it/s] 54%|█████▎    | 1092/2038 [00:09<00:08, 117.92it/s] 54%|█████▍    | 1104/2038 [00:09<00:07, 117.83it/s] 55%|█████▍    | 1116/2038 [00:09<00:07, 118.02it/s] 55%|█████▌    | 1128/2038 [00:09<00:07, 117.92it/s] 56%|█████▌    | 1140/2038 [00:09<00:07, 117.89it/s] 57%|█████▋    | 1152/2038 [00:10<00:07, 118.00it/s] 57%|█████▋    | 1164/2038 [00:10<00:07, 118.10it/s] 58%|█████▊    | 1176/2038 [00:10<00:07, 118.07it/s] 58%|█████▊    | 1188/2038 [00:10<00:07, 118.06it/s] 59%|█████▉    | 1200/2038 [00:10<00:07, 117.83it/s] 59%|█████▉    | 1212/2038 [00:10<00:07, 117.94it/s] 60%|██████    | 1224/2038 [00:10<00:06, 117.86it/s] 61%|██████    | 1236/2038 [00:10<00:06, 117.90it/s] 61%|██████    | 1248/2038 [00:10<00:06, 117.82it/s] 62%|██████▏   | 1260/2038 [00:10<00:06, 118.00it/s] 62%|██████▏   | 1272/2038 [00:11<00:06, 117.99it/s] 63%|██████▎   | 1284/2038 [00:11<00:06, 117.94it/s] 64%|██████▎   | 1296/2038 [00:11<00:06, 117.85it/s] 64%|██████▍   | 1308/2038 [00:11<00:06, 117.11it/s] 65%|██████▍   | 1320/2038 [00:11<00:06, 117.25it/s] 65%|██████▌   | 1332/2038 [00:11<00:06, 117.45it/s] 66%|██████▌   | 1344/2038 [00:11<00:05, 117.77it/s] 67%|██████▋   | 1356/2038 [00:11<00:05, 118.01it/s] 67%|██████▋   | 1368/2038 [00:11<00:05, 117.90it/s] 68%|██████▊   | 1380/2038 [00:11<00:05, 118.05it/s] 68%|██████▊   | 1392/2038 [00:12<00:05, 118.02it/s] 69%|██████▉   | 1404/2038 [00:12<00:05, 118.09it/s] 69%|██████▉   | 1416/2038 [00:12<00:05, 117.98it/s] 70%|███████   | 1428/2038 [00:12<00:05, 118.04it/s] 71%|███████   | 1440/2038 [00:12<00:05, 118.21it/s] 71%|███████   | 1452/2038 [00:12<00:04, 118.45it/s] 72%|███████▏  | 1464/2038 [00:12<00:04, 118.38it/s] 72%|███████▏  | 1476/2038 [00:12<00:04, 118.25it/s] 73%|███████▎  | 1488/2038 [00:12<00:04, 118.53it/s] 74%|███████▎  | 1500/2038 [00:12<00:04, 118.37it/s] 74%|███████▍  | 1512/2038 [00:13<00:04, 118.07it/s] 75%|███████▍  | 1524/2038 [00:13<00:04, 117.87it/s] 75%|███████▌  | 1536/2038 [00:13<00:04, 117.34it/s] 76%|███████▌  | 1548/2038 [00:13<00:04, 117.74it/s] 77%|███████▋  | 1560/2038 [00:13<00:04, 117.48it/s] 77%|███████▋  | 1572/2038 [00:13<00:03, 117.33it/s] 78%|███████▊  | 1584/2038 [00:13<00:03, 117.16it/s] 78%|███████▊  | 1596/2038 [00:13<00:03, 117.29it/s] 79%|███████▉  | 1608/2038 [00:13<00:03, 117.50it/s] 79%|███████▉  | 1620/2038 [00:13<00:03, 117.64it/s] 80%|████████  | 1632/2038 [00:14<00:03, 117.66it/s] 81%|████████  | 1644/2038 [00:14<00:03, 117.39it/s] 81%|████████▏ | 1656/2038 [00:14<00:03, 117.19it/s] 82%|████████▏ | 1668/2038 [00:14<00:03, 117.36it/s] 82%|████████▏ | 1680/2038 [00:14<00:03, 117.52it/s] 83%|████████▎ | 1692/2038 [00:14<00:02, 117.57it/s] 84%|████████▎ | 1704/2038 [00:14<00:02, 117.67it/s] 84%|████████▍ | 1716/2038 [00:14<00:02, 117.72it/s] 85%|████████▍ | 1728/2038 [00:14<00:02, 118.06it/s] 85%|████████▌ | 1740/2038 [00:14<00:02, 118.04it/s] 86%|████████▌ | 1752/2038 [00:15<00:02, 117.98it/s] 87%|████████▋ | 1764/2038 [00:15<00:02, 117.89it/s] 87%|████████▋ | 1776/2038 [00:15<00:02, 117.87it/s] 88%|████████▊ | 1788/2038 [00:15<00:02, 117.90it/s] 88%|████████▊ | 1800/2038 [00:15<00:02, 117.82it/s] 89%|████████▉ | 1812/2038 [00:15<00:01, 117.88it/s] 89%|████████▉ | 1824/2038 [00:15<00:01, 118.13it/s] 90%|█████████ | 1836/2038 [00:15<00:01, 118.06it/s] 91%|█████████ | 1848/2038 [00:15<00:01, 118.08it/s] 91%|█████████▏| 1860/2038 [00:16<00:01, 118.33it/s] 92%|█████████▏| 1872/2038 [00:16<00:01, 118.37it/s] 92%|█████████▏| 1884/2038 [00:16<00:01, 118.32it/s] 93%|█████████▎| 1896/2038 [00:16<00:01, 118.27it/s] 94%|█████████▎| 1908/2038 [00:16<00:01, 118.11it/s] 94%|█████████▍| 1920/2038 [00:16<00:00, 118.20it/s] 95%|█████████▍| 1932/2038 [00:16<00:00, 118.03it/s] 95%|█████████▌| 1944/2038 [00:16<00:00, 118.29it/s] 96%|█████████▌| 1956/2038 [00:16<00:00, 118.38it/s] 97%|█████████▋| 1968/2038 [00:16<00:00, 118.22it/s] 97%|█████████▋| 1980/2038 [00:17<00:00, 118.19it/s] 98%|█████████▊| 1992/2038 [00:17<00:00, 118.19it/s] 98%|█████████▊| 2004/2038 [00:17<00:00, 118.13it/s] 99%|█████████▉| 2016/2038 [00:17<00:00, 118.18it/s]100%|█████████▉| 2028/2038 [00:17<00:00, 118.25it/s]100%|██████████| 2038/2038 [00:17<00:00, 116.35it/s]
+2026-12-16 13:24:08.266 - exoTEDRF - INFO - 3760 hot, 0 nan, and 299 deviant pixels identified.
+2026-12-16 13:24:08.267 - exoTEDRF - INFO - Doing pixel replacement...
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|▍         | 1/24 [00:00<00:04,  5.58it/s]  8%|▊         | 2/24 [00:00<00:03,  5.61it/s] 12%|█▎        | 3/24 [00:00<00:03,  5.62it/s] 17%|█▋        | 4/24 [00:00<00:03,  5.60it/s] 21%|██        | 5/24 [00:00<00:03,  5.61it/s] 25%|██▌       | 6/24 [00:01<00:03,  5.60it/s] 29%|██▉       | 7/24 [00:01<00:03,  5.60it/s] 33%|███▎      | 8/24 [00:01<00:02,  5.57it/s] 38%|███▊      | 9/24 [00:01<00:02,  5.56it/s] 42%|████▏     | 10/24 [00:01<00:02,  5.55it/s] 46%|████▌     | 11/24 [00:01<00:02,  5.56it/s] 50%|█████     | 12/24 [00:02<00:02,  5.56it/s] 54%|█████▍    | 13/24 [00:02<00:01,  5.56it/s] 58%|█████▊    | 14/24 [00:02<00:01,  5.61it/s] 62%|██████▎   | 15/24 [00:02<00:01,  5.60it/s] 67%|██████▋   | 16/24 [00:02<00:01,  5.59it/s] 71%|███████   | 17/24 [00:03<00:01,  5.55it/s] 75%|███████▌  | 18/24 [00:03<00:01,  5.58it/s] 79%|███████▉  | 19/24 [00:03<00:00,  5.58it/s] 83%|████████▎ | 20/24 [00:03<00:00,  5.58it/s] 88%|████████▊ | 21/24 [00:03<00:00,  5.58it/s] 92%|█████████▏| 22/24 [00:03<00:00,  5.58it/s] 96%|█████████▌| 23/24 [00:04<00:00,  5.58it/s]100%|██████████| 24/24 [00:04<00:00,  5.60it/s]100%|██████████| 24/24 [00:04<00:00,  5.58it/s]
+2026-12-16 13:24:21,005 - stpipe.Extract1dStep - INFO - Extract1dStep instance created.
+2026-12-16 13:24:12.565 - exoTEDRF - INFO - Starting temporal outlier flagging...
+2026-12-16 13:24:15.025 - exoTEDRF - INFO - 19577 outliers detected.
+2026-12-16 13:24:15.025 - exoTEDRF - INFO - Doing pixel replacement...
+2026-12-16 13:24:15.197 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:24:20.835 - exoTEDRF - INFO - Step BadPixStep done.
+2026-12-16 13:24:20.842 - exoTEDRF - INFO - TracingStep instance created.
+2026-12-16 13:24:20.842 - exoTEDRF - INFO - Starting Tracing Step.
+2026-12-16 13:24:20.997 - exoTEDRF - INFO - Finding trace centroids.
+2026-12-16 13:24:21,005 Extract1dStep instance created.
+2026-12-16 13:24:21.306 - exoTEDRF - INFO - Calculating trace stability using the PCA method...
+2026-12-16 13:24:21.459 - exoTEDRF - INFO - Plotting PCA outputs.
+2026-12-16 13:24:22.870 - exoTEDRF - INFO - Plot saved to ./pipeline_outputs_directory/Stage2/stability_pca.png
+2026-12-16 13:24:22.873 - exoTEDRF - INFO - Generating a smoothed light curve
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py", line 136, in <module>
+    main()
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py", line 131, in main
+    run(args.action, sample_config(config), args.segments, args.dest)
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py", line 85, in run
+    res = run_groups(2, GROUPS["2"], files(OUT / "both", "gainscalestep.fits", list(SAMPLE)),
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_replica.py", line 270, in run_groups
+    results = fn(results, **{**kwargs, "skip_steps": [s for s in every if s not in group or s in yaml_skips]})
+  File "/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage2.py", line 1728, in run_stage2
+    step.run(pca_components=pca_components, pixel_flags=pixel_masks,
+  File "/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage2.py", line 753, in run
+    step_results = tracingstep(self.datafiles, self.deepframe,
+  File "/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage2.py", line 1400, in tracingstep
+    smoothed_lc = median_filter(timeseries, smoothing_scale)
+  File "/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/scipy/ndimage/_filters.py", line 1399, in median_filter
+    return _rank_filter(input, 0, size, footprint, output, mode, cval,
+  File "/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/scipy/ndimage/_filters.py", line 1265, in _rank_filter
+    raise RuntimeError('filter footprint array has incorrect shape.')
+RuntimeError: filter footprint array has incorrect shape.
+Command exited with non-zero status 1
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml stage2"
+	User time (seconds): 115.66
+	System time (seconds): 0.69
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:57.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1677036
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 216202
+	Voluntary context switches: 1135
+	Involuntary context switches: 1289
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+=== stage2 start 2026-12-16T13:24:52-08:00
+2026-12-16 13:24:55,458 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:24:54.669 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:24:54.669 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:24:55,458 AssignWcsStep instance created.
+2026-12-16 13:24:56,385 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:24:56,385 AssignWcsStep instance created.
+2026-12-16 13:24:56,453 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:24:56,453 Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:24:56,455 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:24:56,455 Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:24:56,602 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:24:56,602 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:24:56,605 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:24:56,605 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:24:56,642 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:24:56,642 - stpipe.AssignWcsStep - INFO - Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:24:56,642 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:24:56,734 COMPLETED assign_wcs
+2026-12-16 13:24:56,734 - stpipe.AssignWcsStep - INFO - COMPLETED assign_wcs
+2026-12-16 13:24:56,734 COMPLETED assign_wcs
+2026-12-16 13:24:56,751 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:56,751 - stpipe.AssignWcsStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:56,751 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:56,751 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep done
+2026-12-16 13:24:56,751 Step AssignWcsStep done
+2026-12-16 13:24:56,753 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:24:56,753 AssignWcsStep instance created.
+2026-12-16 13:24:56,763 - stpipe.AssignWcsStep - INFO - AssignWcsStep instance created.
+2026-12-16 13:24:56,763 AssignWcsStep instance created.
+2026-12-16 13:24:56,833 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:24:56,833 Step AssignWcsStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:24:56,835 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:24:56,835 Step AssignWcsStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  sip_approx: True
+  sip_max_pix_error: 0.1
+  sip_degree: None
+  sip_max_inv_pix_error: 0.1
+  sip_inv_degree: None
+  sip_npoints: 12
+  slit_y_low: -0.55
+  slit_y_high: 0.55
+2026-12-16 13:24:56,983 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:24:56,983 reference files used in assign_wcs: {'distortion': 'N/A', 'filteroffset': 'N/A', 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': 'N/A', 'wavelengthrange': 'N/A', 'camera': 'N/A', 'collimator': 'N/A', 'disperser': 'N/A', 'fore': 'N/A', 'fpa': 'N/A', 'msa': 'N/A', 'ote': 'N/A', 'ifupost': 'N/A', 'ifufore': 'N/A', 'ifuslicer': 'N/A'}
+2026-12-16 13:24:56,985 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:24:56,985 reference files used in NIRISS WCS pipeline: {'distortion': None, 'filteroffset': None, 'specwcs': '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_specwcs_0002.asdf', 'regions': None, 'wavelengthrange': None, 'camera': None, 'collimator': None, 'disperser': None, 'fore': None, 'fpa': None, 'msa': None, 'ote': None, 'ifupost': None, 'ifufore': None, 'ifuslicer': None}
+2026-12-16 13:24:57,019 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:24:57,019 - stpipe.AssignWcsStep - INFO - Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:24:57,019 Applied Barycentric velocity correction: 0.9999381196175082
+2026-12-16 13:24:57,108 COMPLETED assign_wcs
+2026-12-16 13:24:57,108 - stpipe.AssignWcsStep - INFO - COMPLETED assign_wcs
+2026-12-16 13:24:57,108 COMPLETED assign_wcs
+2026-12-16 13:24:57,126 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:57,126 - stpipe.AssignWcsStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:57,126 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:57,126 - stpipe.AssignWcsStep - INFO - Step AssignWcsStep done
+2026-12-16 13:24:57,126 Step AssignWcsStep done
+2026-12-16 13:24:57,127 TIMING group AssignWCSStep: 2.5 s
+2026-12-16 13:24:57,127 - stpipe - INFO - TIMING group AssignWCSStep: 2.5 s
+2026-12-16 13:24:57,127 TIMING group AssignWCSStep: 2.5 s
+2026-12-16 13:24:57,127 group ['Extract2DStep']: skipped by the yaml
+2026-12-16 13:24:57,127 - stpipe - INFO - group ['Extract2DStep']: skipped by the yaml
+2026-12-16 13:24:57,127 group ['Extract2DStep']: skipped by the yaml
+2026-12-16 13:24:57,128 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:24:57.127 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:24:57.127 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:24:57,128 SourceTypeStep instance created.
+2026-12-16 13:24:57,139 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:24:57,139 SourceTypeStep instance created.
+2026-12-16 13:24:57,207 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,207 Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,208 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:24:57,208 Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:24:57,217 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:24:57,217 - stpipe.SourceTypeStep - INFO - Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:24:57,217 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:24:57,217 Input SRCTYAPT = POINT
+2026-12-16 13:24:57,217 - stpipe.SourceTypeStep - INFO - Input SRCTYAPT = POINT
+2026-12-16 13:24:57,217 Input SRCTYAPT = POINT
+2026-12-16 13:24:57,217 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:24:57,217 - stpipe.SourceTypeStep - INFO - Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:24:57,217 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:24:57,221 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep done
+2026-12-16 13:24:57,221 Step SourceTypeStep done
+2026-12-16 13:24:57,221 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:24:57,221 SourceTypeStep instance created.
+2026-12-16 13:24:57,231 - stpipe.SourceTypeStep - INFO - SourceTypeStep instance created.
+2026-12-16 13:24:57,231 SourceTypeStep instance created.
+2026-12-16 13:24:57,291 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,291 Step SourceTypeStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,292 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:24:57,292 Step SourceTypeStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  source_type: None
+2026-12-16 13:24:57,301 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:24:57,301 - stpipe.SourceTypeStep - INFO - Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:24:57,301 Input EXP_TYPE is NIS_SOSS
+2026-12-16 13:24:57,301 Input SRCTYAPT = POINT
+2026-12-16 13:24:57,301 - stpipe.SourceTypeStep - INFO - Input SRCTYAPT = POINT
+2026-12-16 13:24:57,301 Input SRCTYAPT = POINT
+2026-12-16 13:24:57,301 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:24:57,301 - stpipe.SourceTypeStep - INFO - Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:24:57,301 Input is a TSO exposure; setting SRCTYPE = POINT
+2026-12-16 13:24:57,305 - stpipe.SourceTypeStep - INFO - Step SourceTypeStep done
+2026-12-16 13:24:57,305 Step SourceTypeStep done
+2026-12-16 13:24:57,305 TIMING group SourceTypeStep: 0.2 s
+2026-12-16 13:24:57,305 - stpipe - INFO - TIMING group SourceTypeStep: 0.2 s
+2026-12-16 13:24:57,305 TIMING group SourceTypeStep: 0.2 s
+2026-12-16 13:24:57,305 group ['WaveCorrStep']: skipped by the yaml
+2026-12-16 13:24:57,305 - stpipe - INFO - group ['WaveCorrStep']: skipped by the yaml
+2026-12-16 13:24:57,305 group ['WaveCorrStep']: skipped by the yaml
+2026-12-16 13:24:57,306 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:24:57.306 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:24:57.306 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:24:57,306 FlatFieldStep instance created.
+2026-12-16 13:24:57,317 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:24:57,317 FlatFieldStep instance created.
+2026-12-16 13:24:57,376 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,376 Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg001_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,378 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:24:57,378 Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:24:57,386 Input is CubeModel of exposure type NIS_SOSS
+2026-12-16 13:24:57,515 - stpipe.FlatFieldStep - INFO - Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:24:57,515 Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:24:57,515 - stpipe.FlatFieldStep - INFO - No reference found for type FFLAT
+2026-12-16 13:24:57,515 No reference found for type FFLAT
+2026-12-16 13:24:57,515 - stpipe.FlatFieldStep - INFO - No reference found for type SFLAT
+2026-12-16 13:24:57,515 No reference found for type SFLAT
+2026-12-16 13:24:57,515 - stpipe.FlatFieldStep - INFO - No reference found for type DFLAT
+2026-12-16 13:24:57,515 No reference found for type DFLAT
+2026-12-16 13:24:57,553 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:24:57,553 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:24:57,553 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:24:57,553 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:24:57,553 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:24:57,553 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:24:57,553 Extracting matching subarray from flat
+2026-12-16 13:24:57,553 - stpipe.FlatFieldStep - INFO - Extracting matching subarray from flat
+2026-12-16 13:24:57,553 Extracting matching subarray from flat
+2026-12-16 13:24:57,553 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:24:57,553 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:24:57,667 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:57,667 - stpipe.FlatFieldStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:57,667 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:57,668 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep done
+2026-12-16 13:24:57,668 Step FlatFieldStep done
+2026-12-16 13:24:57,669 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:24:57,669 FlatFieldStep instance created.
+2026-12-16 13:24:57,680 - stpipe.FlatFieldStep - INFO - FlatFieldStep instance created.
+2026-12-16 13:24:57,680 FlatFieldStep instance created.
+2026-12-16 13:24:57,763 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,763 Step FlatFieldStep running with args (<CubeModel(12, 256, 2048) from jw01281003001_04101_00001-seg002_nis_gainscalestep.fits>,).
+2026-12-16 13:24:57,765 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:24:57,765 Step FlatFieldStep parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: ./pipeline_outputs_directory/Stage2/
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: False
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_interpolated_flat: False
+  user_supplied_flat: None
+  inverse: False
+2026-12-16 13:24:57,774 Input is CubeModel of exposure type NIS_SOSS
+2026-12-16 13:24:57,894 - stpipe.FlatFieldStep - INFO - Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:24:57,894 Using FLAT reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits
+2026-12-16 13:24:57,894 - stpipe.FlatFieldStep - INFO - No reference found for type FFLAT
+2026-12-16 13:24:57,894 No reference found for type FFLAT
+2026-12-16 13:24:57,894 - stpipe.FlatFieldStep - INFO - No reference found for type SFLAT
+2026-12-16 13:24:57,894 No reference found for type SFLAT
+2026-12-16 13:24:57,894 - stpipe.FlatFieldStep - INFO - No reference found for type DFLAT
+2026-12-16 13:24:57,894 No reference found for type DFLAT
+2026-12-16 13:24:57,944 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:24:57,944 Flat field correction for non-NIRSpec modes.
+2026-12-16 13:24:57,944 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:24:57,944 ref substrt1=1, subsize1=2048, substrt2=1, subsize2=2048
+2026-12-16 13:24:57,944 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:24:57,944 sci substrt1=1, subsize1=2048, substrt2=1793, subsize2=256
+2026-12-16 13:24:57,944 Extracting matching subarray from flat
+2026-12-16 13:24:57,944 - stpipe.FlatFieldStep - INFO - Extracting matching subarray from flat
+2026-12-16 13:24:57,944 Extracting matching subarray from flat
+2026-12-16 13:24:57,944 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:24:57,944 slice xstart=0, xstop=2048, ystart=1792, ystop=2048
+2026-12-16 13:24:58,061 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:58,061 - stpipe.FlatFieldStep - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:58,061 Results used CRDS context: jwst_1293.pmap
+2026-12-16 13:24:58,061 - stpipe.FlatFieldStep - INFO - Step FlatFieldStep done
+2026-12-16 13:24:58,061 Step FlatFieldStep done
+2026-12-16 13:24:58,062 TIMING group FlatFieldStep: 0.8 s
+2026-12-16 13:24:58,062 - stpipe - INFO - TIMING group FlatFieldStep: 0.8 s
+2026-12-16 13:24:58,062 TIMING group FlatFieldStep: 0.8 s
+2026-12-16 13:24:58.062 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:24:58.062 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:24:58.062 - exoTEDRF - INFO - Reading background model file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy...
+2026-12-16 13:24:58.063 - exoTEDRF - INFO - BackgroundStep instance created.
+2026-12-16 13:24:58.063 - exoTEDRF - INFO - Starting background subtraction step.
+2026-12-16 13:24:58.070 - exoTEDRF - INFO - Generating a median stack using baseline integrations.
+2026-12-16 13:24:58.121 - exoTEDRF - INFO - Calculating background model scaling.
+2026-12-16 13:24:58.122 - exoTEDRF - INFO - Using background scale factor: 0.43547, and shift: 0.00000
+2026-12-16 13:24:58.205 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:24:58.668 - exoTEDRF - INFO - Step BackgroundStep done.
+2026-12-16 13:24:58,668 TIMING group BackgroundStep: 0.6 s
+2026-12-16 13:24:58,668 - stpipe - INFO - TIMING group BackgroundStep: 0.6 s
+2026-12-16 13:24:58,668 TIMING group BackgroundStep: 0.6 s
+2026-12-16 13:24:58.668 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:24:58.668 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:24:58.668 - exoTEDRF - INFO - Reading centroids file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/first_run/jw01281003001_04101_00001_nis_centroids.csv...
+2026-12-16 13:24:58.670 - exoTEDRF - INFO - Reading timeseries file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/white_lcurve_order1.npy...
+2026-12-16 13:24:58.670 - exoTEDRF - INFO - Reading pixel mask file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/pixelflags_seg001.fits...
+2026-12-16 13:24:58.681 - exoTEDRF - INFO - Reading pixel mask file: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/inputs/pixelflags_seg002.fits...
+2026-12-16 13:24:58.698 - exoTEDRF - INFO - OneOverFStep instance created.
+2026-12-16 13:24:58.699 - exoTEDRF - INFO - Starting 1/f correction step using the scale-achromatic method.
+2026-12-16 13:24:58.702 - exoTEDRF - INFO - Generating a deep stack for each group using baseline integrations.
+2026-12-16 13:24:58.741 - exoTEDRF - INFO - Unpacking centroids.
+2026-12-16 13:24:58.741 - exoTEDRF - INFO - Constructing outlier map.
+2026-12-16 13:24:58.747 - exoTEDRF - INFO - Constructing trace mask.
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1717: RuntimeWarning: invalid value encountered in cast
+  y2 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1719: RuntimeWarning: invalid value encountered in cast
+  y2 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1721: RuntimeWarning: invalid value encountered in cast
+  y2 - outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,752 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1723: RuntimeWarning: invalid value encountered in cast
+  y2 + outer_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,755 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,755 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,755 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1730: RuntimeWarning: invalid value encountered in cast
+  y3 - inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,756 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,756 - stpipe - WARNING - /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58,756 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/lib/python3.10/site-packages/exotedrf/stage1.py:1732: RuntimeWarning: invalid value encountered in cast
+  y3 + inner_mask_width / 2], axis=0).astype(int)
+
+2026-12-16 13:24:58.777 - exoTEDRF - INFO - Flagging additional outliers.
+2026-12-16 13:25:01.281 - exoTEDRF - INFO - Starting full frame correction.
+  0%|          | 0/24 [00:00<?, ?it/s] 54%|█████▍    | 13/24 [00:00<00:00, 121.84it/s]100%|██████████| 24/24 [00:00<00:00, 122.19it/s]
+2026-12-16 13:25:01.580 - exoTEDRF - INFO - Doing diagnostic plot 1.
+2026-12-16 13:25:01.715 - exoTEDRF - INFO - Doing diagnostic plot 2.
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:03<01:13,  3.06s/it]  8%|▊         | 2/25 [00:06<01:09,  3.02s/it] 12%|█▏        | 3/25 [00:09<01:06,  3.02s/it] 16%|█▌        | 4/25 [00:12<01:04,  3.05s/it] 20%|██        | 5/25 [00:15<01:00,  3.05s/it] 24%|██▍       | 6/25 [00:18<00:57,  3.05s/it] 28%|██▊       | 7/25 [00:21<00:54,  3.05s/it] 32%|███▏      | 8/25 [00:24<00:51,  3.05s/it] 36%|███▌      | 9/25 [00:27<00:48,  3.04s/it] 40%|████      | 10/25 [00:30<00:45,  3.04s/it] 44%|████▍     | 11/25 [00:33<00:42,  3.05s/it] 48%|████▊     | 12/25 [00:36<00:39,  3.06s/it] 52%|█████▏    | 13/25 [00:39<00:36,  3.04s/it] 56%|█████▌    | 14/25 [00:42<00:33,  3.05s/it] 60%|██████    | 15/25 [00:45<00:30,  3.05s/it] 64%|██████▍   | 16/25 [00:48<00:27,  3.06s/it] 68%|██████▊   | 17/25 [00:51<00:24,  3.04s/it] 72%|███████▏  | 18/25 [00:54<00:21,  3.04s/it] 76%|███████▌  | 19/25 [00:57<00:18,  3.04s/it] 80%|████████  | 20/25 [01:00<00:15,  3.03s/it] 84%|████████▍ | 21/25 [01:03<00:12,  3.04s/it] 88%|████████▊ | 22/25 [01:06<00:09,  3.05s/it] 92%|█████████▏| 23/25 [01:09<00:06,  3.04s/it] 96%|█████████▌| 24/25 [01:12<00:03,  3.02s/it]100%|██████████| 25/25 [01:15<00:00,  3.02s/it]100%|██████████| 25/25 [01:15<00:00,  3.04s/it]
+2026-12-16 13:26:18.016 - exoTEDRF - INFO - Step OneOverFStep done.
+2026-12-16 13:26:18,018 TIMING group OneOverFStep: 79.3 s
+2026-12-16 13:26:18,018 - stpipe - INFO - TIMING group OneOverFStep: 79.3 s
+2026-12-16 13:26:18,018 TIMING group OneOverFStep: 79.3 s
+2026-12-16 13:26:18.018 - exoTEDRF - INFO - **Starting exoTEDRF Stage 2**
+2026-12-16 13:26:18.018 - exoTEDRF - INFO - Spectroscopic processing
+2026-12-16 13:26:18.026 - exoTEDRF - INFO - BadPixStep instance created.
+2026-12-16 13:26:18.026 - exoTEDRF - INFO - Starting outlier pixel interpolation step.
+2026-12-16 13:26:18.048 - exoTEDRF - INFO - Starting spatial outlier flagging...
+  0%|          | 0/2038 [00:00<?, ?it/s]  1%|          | 12/2038 [00:00<00:17, 114.21it/s]  1%|          | 24/2038 [00:00<00:17, 113.06it/s]  2%|▏         | 36/2038 [00:00<00:17, 111.76it/s]  2%|▏         | 48/2038 [00:00<00:17, 111.84it/s]  3%|▎         | 60/2038 [00:00<00:17, 111.62it/s]  4%|▎         | 72/2038 [00:00<00:17, 112.99it/s]  4%|▍         | 84/2038 [00:00<00:17, 113.69it/s]  5%|▍         | 96/2038 [00:00<00:17, 114.20it/s]  5%|▌         | 108/2038 [00:00<00:16, 114.60it/s]  6%|▌         | 120/2038 [00:01<00:16, 114.88it/s]  6%|▋         | 132/2038 [00:01<00:16, 115.03it/s]  7%|▋         | 144/2038 [00:01<00:16, 115.11it/s]  8%|▊         | 156/2038 [00:01<00:16, 115.36it/s]  8%|▊         | 168/2038 [00:01<00:16, 115.45it/s]  9%|▉         | 180/2038 [00:01<00:16, 115.50it/s]  9%|▉         | 192/2038 [00:01<00:15, 115.46it/s] 10%|█         | 204/2038 [00:01<00:15, 115.37it/s] 11%|█         | 216/2038 [00:01<00:15, 115.37it/s] 11%|█         | 228/2038 [00:01<00:15, 115.27it/s] 12%|█▏        | 240/2038 [00:02<00:15, 115.22it/s] 12%|█▏        | 252/2038 [00:02<00:15, 115.37it/s] 13%|█▎        | 264/2038 [00:02<00:15, 114.90it/s] 14%|█▎        | 276/2038 [00:02<00:15, 115.08it/s] 14%|█▍        | 288/2038 [00:02<00:15, 115.08it/s] 15%|█▍        | 300/2038 [00:02<00:15, 115.17it/s] 15%|█▌        | 312/2038 [00:02<00:14, 115.28it/s] 16%|█▌        | 324/2038 [00:02<00:14, 115.33it/s] 16%|█▋        | 336/2038 [00:02<00:14, 115.37it/s] 17%|█▋        | 348/2038 [00:03<00:14, 115.32it/s] 18%|█▊        | 360/2038 [00:03<00:14, 115.18it/s] 18%|█▊        | 372/2038 [00:03<00:14, 115.34it/s] 19%|█▉        | 384/2038 [00:03<00:14, 115.43it/s] 19%|█▉        | 396/2038 [00:03<00:14, 115.61it/s] 20%|██        | 408/2038 [00:03<00:14, 115.56it/s] 21%|██        | 420/2038 [00:03<00:13, 115.74it/s] 21%|██        | 432/2038 [00:03<00:13, 115.87it/s] 22%|██▏       | 444/2038 [00:03<00:13, 115.88it/s] 22%|██▏       | 456/2038 [00:03<00:13, 115.64it/s] 23%|██▎       | 468/2038 [00:04<00:13, 115.15it/s] 24%|██▎       | 480/2038 [00:04<00:13, 114.97it/s] 24%|██▍       | 492/2038 [00:04<00:13, 115.07it/s] 25%|██▍       | 504/2038 [00:04<00:13, 115.03it/s] 25%|██▌       | 516/2038 [00:04<00:13, 114.90it/s] 26%|██▌       | 528/2038 [00:04<00:13, 115.22it/s] 26%|██▋       | 540/2038 [00:04<00:12, 115.41it/s] 27%|██▋       | 552/2038 [00:04<00:12, 115.53it/s] 28%|██▊       | 564/2038 [00:04<00:12, 115.55it/s] 28%|██▊       | 576/2038 [00:05<00:12, 115.52it/s] 29%|██▉       | 588/2038 [00:05<00:12, 115.54it/s] 29%|██▉       | 600/2038 [00:05<00:12, 115.52it/s] 30%|███       | 612/2038 [00:05<00:12, 115.43it/s] 31%|███       | 624/2038 [00:05<00:12, 115.23it/s] 31%|███       | 636/2038 [00:05<00:12, 114.86it/s] 32%|███▏      | 648/2038 [00:05<00:12, 111.34it/s] 32%|███▏      | 660/2038 [00:05<00:13, 104.92it/s] 33%|███▎      | 671/2038 [00:05<00:13, 105.09it/s] 34%|███▎      | 683/2038 [00:05<00:12, 107.82it/s] 34%|███▍      | 695/2038 [00:06<00:12, 109.65it/s] 35%|███▍      | 707/2038 [00:06<00:11, 111.21it/s] 35%|███▌      | 719/2038 [00:06<00:11, 112.32it/s] 36%|███▌      | 731/2038 [00:06<00:11, 113.04it/s] 36%|███▋      | 743/2038 [00:06<00:11, 113.85it/s] 37%|███▋      | 755/2038 [00:06<00:11, 114.52it/s] 38%|███▊      | 767/2038 [00:06<00:11, 114.71it/s] 38%|███▊      | 779/2038 [00:06<00:10, 114.88it/s] 39%|███▉      | 791/2038 [00:06<00:10, 114.92it/s] 39%|███▉      | 803/2038 [00:07<00:10, 115.04it/s] 40%|███▉      | 815/2038 [00:07<00:10, 115.00it/s] 41%|████      | 827/2038 [00:07<00:10, 115.13it/s] 41%|████      | 839/2038 [00:07<00:10, 115.00it/s] 42%|████▏     | 851/2038 [00:07<00:10, 115.10it/s] 42%|████▏     | 863/2038 [00:07<00:10, 115.12it/s] 43%|████▎     | 875/2038 [00:07<00:10, 115.20it/s] 44%|████▎     | 887/2038 [00:07<00:09, 115.20it/s] 44%|████▍     | 899/2038 [00:07<00:09, 115.29it/s] 45%|████▍     | 911/2038 [00:07<00:09, 115.26it/s] 45%|████▌     | 923/2038 [00:08<00:09, 114.52it/s] 46%|████▌     | 935/2038 [00:08<00:09, 114.27it/s] 46%|████▋     | 947/2038 [00:08<00:09, 114.63it/s] 47%|████▋     | 959/2038 [00:08<00:09, 114.67it/s] 48%|████▊     | 971/2038 [00:08<00:09, 114.70it/s] 48%|████▊     | 983/2038 [00:08<00:09, 114.83it/s] 49%|████▉     | 995/2038 [00:08<00:09, 114.82it/s] 49%|████▉     | 1007/2038 [00:08<00:08, 114.71it/s] 50%|█████     | 1019/2038 [00:08<00:08, 114.71it/s] 51%|█████     | 1031/2038 [00:09<00:08, 114.65it/s] 51%|█████     | 1043/2038 [00:09<00:08, 114.86it/s] 52%|█████▏    | 1055/2038 [00:09<00:08, 115.03it/s] 52%|█████▏    | 1067/2038 [00:09<00:08, 115.01it/s] 53%|█████▎    | 1079/2038 [00:09<00:08, 115.05it/s] 54%|█████▎    | 1091/2038 [00:09<00:08, 115.13it/s] 54%|█████▍    | 1103/2038 [00:09<00:08, 115.10it/s] 55%|█████▍    | 1115/2038 [00:09<00:08, 115.31it/s] 55%|█████▌    | 1127/2038 [00:09<00:07, 115.28it/s] 56%|█████▌    | 1139/2038 [00:09<00:07, 115.33it/s] 56%|█████▋    | 1151/2038 [00:10<00:07, 115.53it/s] 57%|█████▋    | 1163/2038 [00:10<00:07, 115.57it/s] 58%|█████▊    | 1175/2038 [00:10<00:07, 115.50it/s] 58%|█████▊    | 1187/2038 [00:10<00:07, 115.35it/s] 59%|█████▉    | 1199/2038 [00:10<00:07, 115.39it/s] 59%|█████▉    | 1211/2038 [00:10<00:07, 115.47it/s] 60%|██████    | 1223/2038 [00:10<00:07, 115.31it/s] 61%|██████    | 1235/2038 [00:10<00:06, 115.41it/s] 61%|██████    | 1247/2038 [00:10<00:06, 115.20it/s] 62%|██████▏   | 1259/2038 [00:10<00:06, 115.36it/s] 62%|██████▏   | 1271/2038 [00:11<00:06, 115.26it/s] 63%|██████▎   | 1283/2038 [00:11<00:06, 115.10it/s] 64%|██████▎   | 1295/2038 [00:11<00:06, 115.01it/s] 64%|██████▍   | 1307/2038 [00:11<00:06, 115.00it/s] 65%|██████▍   | 1319/2038 [00:11<00:06, 114.98it/s] 65%|██████▌   | 1331/2038 [00:11<00:06, 115.12it/s] 66%|██████▌   | 1343/2038 [00:11<00:06, 115.31it/s] 66%|██████▋   | 1355/2038 [00:11<00:05, 115.61it/s] 67%|██████▋   | 1367/2038 [00:11<00:05, 115.20it/s] 68%|██████▊   | 1379/2038 [00:12<00:05, 115.15it/s] 68%|██████▊   | 1391/2038 [00:12<00:05, 115.07it/s] 69%|██████▉   | 1403/2038 [00:12<00:05, 115.18it/s] 69%|██████▉   | 1415/2038 [00:12<00:05, 115.02it/s] 70%|███████   | 1427/2038 [00:12<00:05, 114.98it/s] 71%|███████   | 1439/2038 [00:12<00:05, 115.28it/s] 71%|███████   | 1451/2038 [00:12<00:05, 115.41it/s] 72%|███████▏  | 1463/2038 [00:12<00:04, 115.28it/s] 72%|███████▏  | 1475/2038 [00:12<00:04, 115.10it/s] 73%|███████▎  | 1487/2038 [00:12<00:04, 115.09it/s] 74%|███████▎  | 1499/2038 [00:13<00:04, 115.17it/s] 74%|███████▍  | 1511/2038 [00:13<00:04, 115.13it/s] 75%|███████▍  | 1523/2038 [00:13<00:04, 115.03it/s] 75%|███████▌  | 1535/2038 [00:13<00:04, 115.06it/s] 76%|███████▌  | 1547/2038 [00:13<00:04, 115.13it/s] 76%|███████▋  | 1559/2038 [00:13<00:04, 115.14it/s] 77%|███████▋  | 1571/2038 [00:13<00:04, 115.36it/s] 78%|███████▊  | 1583/2038 [00:13<00:03, 115.37it/s] 78%|███████▊  | 1595/2038 [00:13<00:03, 115.30it/s] 79%|███████▉  | 1607/2038 [00:14<00:03, 115.34it/s] 79%|███████▉  | 1619/2038 [00:14<00:03, 115.19it/s] 80%|████████  | 1631/2038 [00:14<00:03, 115.00it/s] 81%|████████  | 1643/2038 [00:14<00:03, 115.10it/s] 81%|████████  | 1655/2038 [00:14<00:03, 114.95it/s] 82%|████████▏ | 1667/2038 [00:14<00:03, 114.99it/s] 82%|████████▏ | 1679/2038 [00:14<00:03, 114.86it/s] 83%|████████▎ | 1691/2038 [00:14<00:03, 114.78it/s] 84%|████████▎ | 1703/2038 [00:14<00:02, 114.90it/s] 84%|████████▍ | 1715/2038 [00:14<00:02, 114.96it/s] 85%|████████▍ | 1727/2038 [00:15<00:02, 115.21it/s] 85%|████████▌ | 1739/2038 [00:15<00:02, 115.10it/s] 86%|████████▌ | 1751/2038 [00:15<00:02, 115.05it/s] 87%|████████▋ | 1763/2038 [00:15<00:02, 115.18it/s] 87%|████████▋ | 1775/2038 [00:15<00:02, 115.08it/s] 88%|████████▊ | 1787/2038 [00:15<00:02, 115.19it/s] 88%|████████▊ | 1799/2038 [00:15<00:02, 115.23it/s] 89%|████████▉ | 1811/2038 [00:15<00:01, 115.07it/s] 89%|████████▉ | 1823/2038 [00:15<00:01, 115.18it/s] 90%|█████████ | 1835/2038 [00:15<00:01, 114.98it/s] 91%|█████████ | 1847/2038 [00:16<00:01, 114.80it/s] 91%|█████████ | 1859/2038 [00:16<00:01, 114.75it/s] 92%|█████████▏| 1871/2038 [00:16<00:01, 114.90it/s] 92%|█████████▏| 1883/2038 [00:16<00:01, 114.60it/s] 93%|█████████▎| 1895/2038 [00:16<00:01, 114.99it/s] 94%|█████████▎| 1907/2038 [00:16<00:01, 115.24it/s] 94%|█████████▍| 1919/2038 [00:16<00:01, 115.32it/s] 95%|█████████▍| 1931/2038 [00:16<00:00, 115.34it/s] 95%|█████████▌| 1943/2038 [00:16<00:00, 115.58it/s] 96%|█████████▌| 1955/2038 [00:17<00:00, 115.50it/s] 97%|█████████▋| 1967/2038 [00:17<00:00, 115.32it/s] 97%|█████████▋| 1979/2038 [00:17<00:00, 115.45it/s] 98%|█████████▊| 1991/2038 [00:17<00:00, 115.64it/s] 98%|█████████▊| 2003/2038 [00:17<00:00, 115.53it/s] 99%|█████████▉| 2015/2038 [00:17<00:00, 115.82it/s] 99%|█████████▉| 2027/2038 [00:17<00:00, 115.89it/s]100%|██████████| 2038/2038 [00:17<00:00, 114.83it/s]
+2026-12-16 13:26:36.112 - exoTEDRF - INFO - 3760 hot, 0 nan, and 299 deviant pixels identified.
+2026-12-16 13:26:36.112 - exoTEDRF - INFO - Doing pixel replacement...
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|▍         | 1/24 [00:00<00:04,  5.51it/s]  8%|▊         | 2/24 [00:00<00:03,  5.55it/s] 12%|█▎        | 3/24 [00:00<00:03,  5.55it/s] 17%|█▋        | 4/24 [00:00<00:03,  5.55it/s] 21%|██        | 5/24 [00:00<00:03,  5.53it/s] 25%|██▌       | 6/24 [00:01<00:03,  5.53it/s] 29%|██▉       | 7/24 [00:01<00:03,  5.52it/s] 33%|███▎      | 8/24 [00:01<00:02,  5.53it/s] 38%|███▊      | 9/24 [00:01<00:02,  5.51it/s] 42%|████▏     | 10/24 [00:01<00:02,  5.53it/s] 46%|████▌     | 11/24 [00:01<00:02,  5.54it/s] 50%|█████     | 12/24 [00:02<00:02,  5.54it/s] 54%|█████▍    | 13/24 [00:02<00:01,  5.54it/s] 58%|█████▊    | 14/24 [00:02<00:01,  5.54it/s] 62%|██████▎   | 15/24 [00:02<00:01,  5.55it/s] 67%|██████▋   | 16/24 [00:02<00:01,  5.56it/s] 71%|███████   | 17/24 [00:03<00:01,  5.55it/s] 75%|███████▌  | 18/24 [00:03<00:01,  5.56it/s] 79%|███████▉  | 19/24 [00:03<00:00,  5.55it/s] 83%|████████▎ | 20/24 [00:03<00:00,  5.53it/s] 88%|████████▊ | 21/24 [00:03<00:00,  5.54it/s] 92%|█████████▏| 22/24 [00:03<00:00,  5.54it/s] 96%|█████████▌| 23/24 [00:04<00:00,  5.55it/s]100%|██████████| 24/24 [00:04<00:00,  5.47it/s]100%|██████████| 24/24 [00:04<00:00,  5.53it/s]
+2026-12-16 13:26:49,039 - stpipe.Extract1dStep - INFO - Extract1dStep instance created.
+2026-12-16 13:26:40.453 - exoTEDRF - INFO - Starting temporal outlier flagging...
+2026-12-16 13:26:42.918 - exoTEDRF - INFO - 19577 outliers detected.
+2026-12-16 13:26:42.918 - exoTEDRF - INFO - Doing pixel replacement...
+2026-12-16 13:26:43.083 - exoTEDRF - INFO - Doing diagnostic plot.
+2026-12-16 13:26:48.868 - exoTEDRF - INFO - Step BadPixStep done.
+2026-12-16 13:26:48.875 - exoTEDRF - INFO - TracingStep instance created.
+2026-12-16 13:26:48.875 - exoTEDRF - INFO - Starting Tracing Step.
+2026-12-16 13:26:49.031 - exoTEDRF - INFO - Finding trace centroids.
+2026-12-16 13:26:49,039 Extract1dStep instance created.
+2026-12-16 13:26:49.347 - exoTEDRF - INFO - Calculating trace stability using the PCA method...
+2026-12-16 13:26:49.499 - exoTEDRF - INFO - Plotting PCA outputs.
+2026-12-16 13:26:50.909 - exoTEDRF - INFO - Plot saved to ./pipeline_outputs_directory/Stage2/stability_pca.png
+2026-12-16 13:26:50.910 - exoTEDRF - INFO - Generating a smoothed light curve
+2026-12-16 13:26:50.911 - exoTEDRF - INFO - Step TracingStep done.
+2026-12-16 13:26:50,911 TIMING group BadPixStep+TracingStep: 32.9 s
+2026-12-16 13:26:50,911 - stpipe - INFO - TIMING group BadPixStep+TracingStep: 32.9 s
+2026-12-16 13:26:50,911 TIMING group BadPixStep+TracingStep: 32.9 s
+2026-12-16 13:26:51,169 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage2/jw01281003001_04101_00001-seg001_nis_badpixstep.fits
+2026-12-16 13:26:51,169 - stpipe - INFO - saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage2/jw01281003001_04101_00001-seg001_nis_badpixstep.fits
+2026-12-16 13:26:51,169 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage2/jw01281003001_04101_00001-seg001_nis_badpixstep.fits
+2026-12-16 13:26:51,422 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage2/jw01281003001_04101_00001-seg002_nis_badpixstep.fits
+2026-12-16 13:26:51,422 - stpipe - INFO - saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage2/jw01281003001_04101_00001-seg002_nis_badpixstep.fits
+2026-12-16 13:26:51,422 saved /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/timing/out/pipeline_outputs_directory/Stage2/jw01281003001_04101_00001-seg002_nis_badpixstep.fits
+2026-12-16 13:26:51,423 ACTION_stage2_COMPLETE
+2026-12-16 13:26:51,423 - stpipe - INFO - ACTION_stage2_COMPLETE
+2026-12-16 13:26:51,423 ACTION_stage2_COMPLETE
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml stage2"
+	User time (seconds): 117.25
+	System time (seconds): 0.83
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:58.85
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1676980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 196204
+	Voluntary context switches: 1185
+	Involuntary context switches: 1264
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 726424
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== stage2 end 2026-12-16T13:26:51-08:00
+=== stage3 start 2026-12-16T13:26:51-08:00
+WebbPSF not installed. Profile simulation not available.
+2026-12-16 13:26:53.183 - exoTEDRF - INFO - **Starting exoTEDRF Stage 3**
+2026-12-16 13:26:53.183 - exoTEDRF - INFO - 1D spectral extraction...
+2026-12-16 13:26:53.993 - exoTEDRF - INFO - Starting 1D extraction using the box method.
+2026-12-16 13:26:54.021 - exoTEDRF - INFO - Performing simple aperture extraction.
+2026-12-16 13:26:54.021 - exoTEDRF - INFO - Extracting Order 1
+  0%|          | 0/24 [00:00<?, ?it/s] 21%|██        | 5/24 [00:00<00:00, 43.51it/s] 42%|████▏     | 10/24 [00:00<00:00, 43.61it/s] 62%|██████▎   | 15/24 [00:00<00:00, 43.61it/s] 83%|████████▎ | 20/24 [00:00<00:00, 43.66it/s]100%|██████████| 24/24 [00:00<00:00, 43.58it/s]
+2026-12-16 13:26:54.572 - exoTEDRF - INFO - Extracting Order 2
+  0%|          | 0/24 [00:00<?, ?it/s] 21%|██        | 5/24 [00:00<00:00, 49.35it/s] 42%|████▏     | 10/24 [00:00<00:00, 49.14it/s] 62%|██████▎   | 15/24 [00:00<00:00, 49.09it/s] 83%|████████▎ | 20/24 [00:00<00:00, 48.91it/s]100%|██████████| 24/24 [00:00<00:00, 49.02it/s]
+2026-12-16 13:26:55,065 - stpipe.Extract1dStep - INFO - Extract1dStep instance created.
+2026-12-16 13:26:55,065 Extract1dStep instance created.
+2026-12-16 13:26:56,210 - stpipe.Extract1dStep - INFO - Extract1dStep instance created.
+2026-12-16 13:26:56,210 Extract1dStep instance created.
+2026-12-16 13:26:56.219 - exoTEDRF - INFO - Formatting extracted 1d spectra.
+2026-12-16 13:26:56.219 - exoTEDRF - INFO - Refining the wavelength calibration.
+2026-12-16 13:26:56.219 - exoTEDRF - INFO - Downloading file WAVE_PHOENIX-ACES-AGSS-COND-2011.fits.
+2026-12-16 13:27:05.140 - exoTEDRF - INFO - Downloading file lte04600-4.50-1.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:11.180 - exoTEDRF - INFO - Downloading file lte04600-4.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:17.153 - exoTEDRF - INFO - Downloading file lte04600-5.00-1.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:25.150 - exoTEDRF - INFO - Downloading file lte04600-5.00-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:30.813 - exoTEDRF - INFO - Downloading file lte04700-4.50-1.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:43.340 - exoTEDRF - INFO - Downloading file lte04700-4.50-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:54.046 - exoTEDRF - INFO - Downloading file lte04700-5.00-1.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:27:59.272 - exoTEDRF - INFO - Downloading file lte04700-5.00-0.0.PHOENIX-ACES-AGSS-COND-2011-HiRes.fits.
+2026-12-16 13:28:09.924 - exoTEDRF - INFO - Found a wavelength shift of 0.0001901901901901898um
+2026-12-16 13:28:09.934 - exoTEDRF - INFO - 93 pixels clipped (0.189%)
+2026-12-16 13:28:09.944 - exoTEDRF - INFO - 94 pixels clipped (0.191%)
+2026-12-16 13:28:09.948 - exoTEDRF - INFO - Spectra saved to ./pipeline_outputs_directory/Stage3/GSC 03033-00706_box_spectra_fullres.fits
+2026-12-16 13:28:09,957 TIMING group Stage3: 76.8 s
+2026-12-16 13:28:09,957 - stpipe - INFO - TIMING group Stage3: 76.8 s
+2026-12-16 13:28:09,957 TIMING group Stage3: 76.8 s
+2026-12-16 13:28:09,957 ACTION_stage3_COMPLETE
+2026-12-16 13:28:09,957 - stpipe - INFO - ACTION_stage3_COMPLETE
+2026-12-16 13:28:09,957 ACTION_stage3_COMPLETE
+	Command being timed: "taskset -c 35 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/time_steps.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/run_DMS_replica.yaml stage3"
+	User time (seconds): 8.17
+	System time (seconds): 0.76
+	Percent of CPU this job got: 11%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:18.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 851276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 109111
+	Voluntary context switches: 7193
+	Involuntary context switches: 52
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 131184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== stage3 end 2026-12-16T13:28:10-08:00

@@ -23,7 +23,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 12 | Eureka! 1.4 with the Stagger grid | Limb darkening always from the nearest grid node, which is far from several hosts | Up to 166 ppm in one bin, a 102 ppm tilt | Ours: yes for WASP-80b and HAT-P-12b SOSS if kept; open |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Ours: no (current masks). Theirs: possibly one bin of error 2 [I] |
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Not measured | Not known; open |
-| 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run | Not measured | Not yet: the SOSS replica has not run |
+| 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Under 2e-4 of the flux of one integration where measured; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
@@ -197,7 +197,10 @@ the authors; the replicas follow the files.
 - **HAT-P-12b SOSS, Heinke et al. 2026 (Zenodo 19356398):** the text says CRDS context 1290
   (`records/planet_papers/pdf/heinke.txt:175`); the record's run script
   (`data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/run_DMS.py:23`) forces `jwst_1293.pmap` [M].
-  The replica follows the code (`scratch/baseline_soss/report.md`, not yet in the records).
+  The replica follows the code. CRDS now marks context 1290 as invalid, and with that set aside both
+  contexts resolve to the same file for every reference type the reduction uses, so the mismatch changes
+  no number [M, `records/reduction_checks/baseline_soss/replica/logs/crds_context_jwst_1290.log` and
+  `crds_context_jwst_1293.log`].
 - **WASP-39b PRISM, the baseline record (Zenodo 17295045):** its Stage 3 background rejection (`p3thresh 5`,
   `S3_wasp39b_nirspec_prism.ecf:27`) can never reject a pixel. Its Eureka! takes a plain standard deviation of
   the fit residuals (`background.py:264` of that release, saved in
@@ -282,13 +285,38 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
 
 - **exoTEDRF 2.5.0, `OneOverFStep_int : 'run'` cannot run:** `run_stage2` passes `f277w=` to `OneOverFStep.run`
   (`stage2.py:1634-1638`), which hands it to `oneoverfstep_scale`, which has no such parameter
-  (`stage1.py:2079-2082`): a TypeError [M, the saved 2.5.0 source read, not executed;
-  `scratch/mode_recipes/SOSS/review.md`; not yet in the records]. The 2.0.0 call has no `f277w`. Our SOSS
-  replica is set up on 2.0.0 and has not run yet.
+  (`stage1.py:2079-2082`): a TypeError [M, the source of the 2.5.0 release read, not executed]. The 2.0.0
+  call has no `f277w`. The survey's SOSS runs use 2.0.0.
 - **exoTEDRF 2.0.0, a failed stellar-model download counts as done:** Stage 3 fetches each model with
   `wget -q -O` and skips any file that exists (`utils.py` `download_stellar_spectra`), so a failed fetch leaves an
-  empty file that a rerun takes as downloaded [M, code read, `scratch/baseline_soss/report.md`]. Worked around: the
-  replica's runner fails Stage 3 on an empty model file.
+  empty file that a rerun takes as downloaded [M, code read]. Worked around: the replica's runner fails
+  Stage 3 on an empty model file (`records/reduction_checks/baseline_soss/replica/run_replica.py`,
+  `check_phoenix`).
+- **exoTEDRF 2.0.0 to 2.5.0, the reset artefact is not masked in the last integration of a file:** NIRISS
+  shows a band of bright rows that moves down one row per integration over the first 256 integrations.
+  exoTEDRF masks it in a loop over `range(int_start, int_end)` on 1-based integration numbers, where `int_end`
+  is the file's last integration, so that integration is skipped [M, code read: 2.0.0 `stage1.py:1032-1044`
+  for the saved pixel flags and `:1254-1266` for the time-domain jump step; the same loop in `utils.py`
+  `mask_reset_artifact` at upstream commit 5193e47, version 2.5.0].
+  - Seen in the flags: about 8,000 pixels (4 rows) are missing at 0-based integrations 85 and 169 of our run
+    and 93 and 187 of the published HAT-P-12b record, the last of each file [M,
+    `records/reduction_checks/baseline_soss/replica/logs/flags_vs_record_firstpass.csv`].
+  - Size in this visit: at those four integrations only one of the two runs skips the mask in its jump step.
+    The median flux difference there is 1.5e-4 at one of them in order 2 and under 4e-7 at the others, against
+    1e-7 to 5e-7 everywhere else [M, `logs/stage3_vs_record_where.csv` in the same folder]. This bounds the
+    jump-step site only: both runs read the same flag files in the 1/f step. The effect on a depth is not
+    measured.
+  - State: in the published record and in our replica alike; not reported upstream; not patched.
+- **exoTEDRF 2.0.0 with jwst 1.12.5 (the software of the HAT-P-12b record) stops on the raw files MAST serves
+  now:** exoTEDRF opens each file with `datamodels.open`, which returns the raw 16-bit model
+  (`DATAMODL = Level1bModel`), and the superbias step then fails on an in-place subtraction (`UFuncTypeError`,
+  float32 into uint16) [M, `records/reduction_checks/baseline_soss/replica/logs/probe_dtype.log`: the visit's
+  third file and a sample, with results saved and not saved].
+  - Every package of our environment has the record's version; only Python differs, 3.10.12 against 3.10.4
+    (`records/reduction_checks/baseline_soss/env_baseline/pins_vs_record.csv`). So why the record's run did
+    not stop is not known. Its raw files were an older archive product [I].
+  - Worked around: the runner opens each file as a ramp model (float32, exact for 16-bit counts), as the jwst
+    pipeline itself does (`calwebb_detector1.py:75` of jwst 1.12.5). Every SOSS run of the survey inherits this.
 - **exoTEDRF 2.4.2** fixed an optimal-extraction error swap and zero flux when the aperture leaves the detector
   [I, the change log as the search read it]. The published HAT-P-12b record ran 2.0.0, before it.
 - **The public exoTEDRF-to-Eureka! converter** of a timing paper (repository TTV_JWST_paper) averages two

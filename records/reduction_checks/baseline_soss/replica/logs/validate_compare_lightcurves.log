@@ -1,0 +1,23 @@
+== record Stage3 vs itself, bins vs bins_standard.csv, first-run rule on first_run spectra
+order 1 bins: 151 here, 151 in bins_standard.csv; edges equal: True
+order 2 bins: 44 here, 44 in bins_standard.csv; edges equal: True
+order 1: 151 bins here, 151 in reference, identical grids: True
+order 1 white: max 56.92 ppm, median 10.35 ppm
+order 1 binned: worst bin max 1128.26 ppm, median of bin medians 17.43 ppm
+order 2: 44 bins here, 44 in reference, identical grids: True
+order 2 white: max 92.46 ppm, median 22.45 ppm
+order 2 binned: worst bin max 1868.55 ppm, median of bin medians 38.19 ppm
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/compare_lightcurves.py:105: RuntimeWarning: invalid value encountered in divide
+  return flux / np.nanmean(flux[baseline_mask()], axis=0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/baseline_soss/compare_lightcurves.py:122: RuntimeWarning: All-NaN slice encountered
+  return np.nanmax(diff, axis=0), np.nanmedian(diff, axis=0)
+first pass, unbinned order 1: worst column max 0.0 ppm, median of column medians 0.0 ppm
+first pass, unbinned order 2: worst column max 0.0 ppm, median of column medians 0.0 ppm
+first pass, white order 1 (all columns): max 0.00 ppm, median 0.00 ppm
+== record Stage3 vs itself
+order 1: 151 bins here, 151 in reference, identical grids: True
+order 1 white: max 0.00 ppm, median 0.00 ppm
+order 1 binned: worst bin max 0.00 ppm, median of bin medians 0.00 ppm
+order 2: 44 bins here, 44 in reference, identical grids: True
+order 2 white: max 0.00 ppm, median 0.00 ppm
+order 2 binned: worst bin max 0.00 ppm, median of bin medians 0.00 ppm

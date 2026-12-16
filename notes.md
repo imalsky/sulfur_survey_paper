@@ -12,8 +12,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run. At Stage 3 revision 4, five visits pass their bars: WASP-15b,
   HAT-P-12b, WASP-166b (offset +38 to +42 ppm, unexplained), HAT-P-30b and WASP-39b. The products of the other
-  visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: not run. PRISM is dropped
-  ("PRISM baseline form").
+  visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS
+  baseline record is reproduced ("SOSS replica"). PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
   removes a constant offset (NRS2; NRS1 is being redone). The cause is the jwst cosmic-ray step at threshold
@@ -846,6 +846,48 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     fit, so sampling noise is not separated from the smallest differences (7 to 12 ppm rms).
   - The record's settings are tabled in `settings_standard.csv` (147 rows) and `bins_standard.csv`; the draft
     exoTEDRF configuration is compared with the record's key by key in `draft_vs_record.csv`.
+- **SOSS replica: the HAT-P-12b record rerun from raw data on its own software** (Zenodo 19356398, Heinke
+  et al. 2026, 1281/3; exoTEDRF 2.0.0, jwst 1.12.5, CRDS context 1293) [M,
+  `records/reduction_checks/baseline_soss/replica/`: scripts, configuration and `logs/`]. Verdict: worked for
+  the second pass; the first pass is not tested.
+  - Scope: the record's standard configuration, fed the record's own first-pass products (pixel flags, white
+    light curve, trace centroids). The first-pass configuration is not in the archive, so nothing here tests a
+    first pass, and every survey visit needs one.
+  - Stage 3 spectra against the record's (`logs/stage3_vs_record.log`): wavelengths and NaN pattern identical.
+    Median fractional difference: flux 1.1e-7 (order 1) and 5.4e-7 (order 2), flux error 7.9e-4 and 1.1e-3.
+    Worst single point: flux 0.025 and 0.20, flux error a factor 3.3.
+  - For scale, the record's own first pass against its standard run (`logs/validate_compare_stage3.log`):
+    flux median 7.0e-5 and 4.0e-4, worst 0.019 and 0.20. Our medians are 600 times closer; our worst order-1
+    point is not closer.
+  - Light curves at the record's 151 + 44 bins (`logs/lightcurves_vs_record.log`): white curve, median
+    difference 2.5 and 9.7 ppm, largest 48 and 54 ppm; binned curves, median of the bin medians 2.1 and
+    2.4 ppm, largest point of the worst bin 1522 and 1391 ppm.
+  - Depths, both Stage 3 products through one least-squares fit (`fit_lightcurves.py`,
+    `logs/fit_replica_vs_record_lsq.log`): white 19032 against 19029 ppm (error 47) and 19119 against 19116
+    (error 62). Bins: median |difference| 3.3 and 4.2 ppm; largest 51 ppm (0.63 sigma, at 0.967 um) and 35 ppm
+    (0.24 sigma). The fit is not the record's sampler: on the record's own Stage 3 it returns the published
+    depths to a median of 3.0 and 5.2 ppm, at most 14 and 25 ppm (`logs/fit_record_stage3.log`).
+  - The raw files are not the record's. MAST now serves the visit in files of 86, 84 and 84 integrations
+    (written 2026-10-02); the record's flag files hold 94, 94 and 66. What the new split does:
+    - Flux errors differ in five blocks set by the two splits, from -0.59 % to +0.49 % [M,
+      `logs/stage3_vs_record_location.log`]. Mechanism [I]: the ramp fit takes its Poisson variance from a
+      median rate over the whole file, so a file with more in-transit integrations gets smaller errors. The
+      white flux predicts every block's sign, and 1.3 times its size (`logs/check_error_blocks.log`).
+    - 13 % (order 1) and 14 % (order 2) of the summed squared flux difference lies within 2 integrations of a
+      file end (8 % of the integrations). The rest is not attributed.
+  - Fitting the ramps of one file alone gives bitwise the same slopes as fitting it beside another
+    (`logs/timing.log`, a 24-integration sample), so Stage 1 can run one process per file after the jump step.
+  - Departures from the record's run, all in the runner (`run_replica.py`): raw files are opened as ramp
+    models (the record's path stops on today's files, `errors_found.md` item 15); intermediate files are not
+    saved; Stage 1 is split at the jump step; the ramp fit runs one process per file with no worker pool. That
+    the record's pool of workers gives the same numbers is inferred [I].
+  - Cost on one CPU (`logs/part_*.log`): Stage 1 44.5 min, of which the time-domain jump step 25.5 min, peak
+    memory 100 GB; Stage 2 4.1 min; Stage 3 1.2 min; 24 GB of disk, 18 GB of it the files between the two
+    halves of Stage 1.
+  - CRDS: the paper names context 1290 and the code forces 1293; both resolve to the same reference files for
+    this visit (`errors_found.md` item 11).
+  - The scripts in the records take the work folder as an argument; the run of record had it fixed. After that
+    edit, a dry run of each part and the input search of every part were repeated; the stages were not rerun.
 - **PRISM replica, first rung: the record's own Stage 4 and Stage 5 files on its own Stage 3 spectra**
   (Zenodo 17295045, Schleich et al. 2025, WASP-39b 1366/4; 293 detector columns from 2.2 to 5.3 um, 21,500
   integrations) [M, `records/reduction_checks/baseline_prism/`].

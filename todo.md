@@ -40,8 +40,10 @@ planets are deleted.
      and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening grid");
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
-   - SOSS: the replica of the HAT-P-12b record on its own software; a trace-width series and trace check per
-     visit, since exoTEDRF Stages 1-3 give the width screen nothing to read;
+   - SOSS: the baseline record is reproduced for its second pass (`notes.md` "SOSS replica"). Owed: both
+     passes of HAT-P-12b from raw data, checked against the record's first-pass files (its first-pass
+     settings are not published); a trace-width series and trace check per visit, since exoTEDRF
+     Stages 1-3 give the width screen nothing to read;
    - an explicit review before accepting HD 189733b F322W2 and WASP-80b F444W.
 3. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 4. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b

@@ -329,6 +329,13 @@
     `notes.md` "Outside reviews: field audits" "NIRISS SOSS and MIRI LRS audit"].
   - No survey SOSS visit has a public Eureka! recipe. The nearest is KELT-7b (Zenodo 20419021), not a survey
     planet [M, `notes.md` "Published records on disk"].
+  - The baseline record (Heinke et al. 2026, HAT-P-12b) is reproduced from raw data on its own software:
+    every bin's depth within 0.63 sigma of the record's, fitted the same way [M, `notes.md` "Reduction
+    checks: results" "SOSS replica"]. That run was fed the record's first-pass products (pixel flags,
+    white light curve, trace centroids). The record's first-pass settings are not published, so the first
+    pass of a survey visit is not yet tested.
+  - Every SOSS run opens the raw files as ramp models. This departs from the record's own path, which
+    stops on the files MAST serves now (`errors_found.md` item 15).
 - **Cosmic rays (NIRSpec).** The jwst jump step runs as released, at threshold 6: sigma clipping across the
   integrations of a file of 100 integrations or more, the two-point method below that. The WASP-15b recipe's
   own thresholds (15 and 10) are defective on short files (`errors_found.md` item 8). A test with the visit cut
