@@ -717,9 +717,19 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
 ## Starspots
 
-- The model has no spot term and no cloud fraction.
+- The main fit has no spot term and no cloud fraction.
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
+- Every planet gets a spot sensitivity test beside its main fit (the maintainer decided, on an outside review:
+  `records/retrieval_method_checks/spots/starspot_term_review.md`).
+  - The review advised against one spot parameter in every main fit: the G395-only planets cannot constrain
+    it, the 1.02 um blue cut removes most of the leverage, and the prior would set the answer.
+  - The form the review proposes, not yet adopted or built: one covering fraction per visit; the photosphere
+    fixed at Teff; the spot temperature 0.418 Teff + 1620 K (Rackham et al. 2019, equation 1); a half-normal
+    prior of scale 0.03 cut at 0.20, repeated at twice the scale.
+  - Owed before it runs: the choice between a second run and a reweighting of the main posterior, an
+    injection test with a pass criterion, and the residual estimate for HAT-P-1b and WASP-80b.
+  - The drop rule below is unchanged: a planet whose own paper prefers spots does not return on this test.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more on the data
   we fit.
 - Three planets are out by this rule:

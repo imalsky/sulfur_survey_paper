@@ -183,7 +183,9 @@ be added later:
 
 ## Starspots
 
-- The model has no spot term. The free offsets absorb the grey part of a spot signal.
+- The main fit has no spot term. The free offsets absorb the grey part of a spot signal.
+- Every planet also gets a sensitivity test: its fit is repeated with a spot term, and the change in each
+  result is reported. The main result stays the fit with no spot term.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
 - No paper on the 15 planets shows such a preference, but 8 of them never tested for it.
 
