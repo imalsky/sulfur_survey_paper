@@ -203,20 +203,20 @@ the authors; the replicas follow the files.
   `crds_context_jwst_1293.log`].
 - **WASP-39b PRISM, the baseline record (Zenodo 17295045):** its Stage 3 background rejection (`p3thresh 5`,
   `S3_wasp39b_nirspec_prism.ecf:27`) can never reject a pixel. Its Eureka! takes a plain standard deviation of
-  the fit residuals (`background.py:264` of that release, saved in
-  `scratch/mode_recipes/PRISM/_build/eureka_old/3c10926_S3_data_reduction_background.py`), and with 11 to 13
+  the fit residuals (`src/eureka/S3_data_reduction/background.py:264` at Eureka! commit 3c10926, the build
+  the paper names), and with 11 to 13
   background pixels a column the largest possible deviation is 3.2 to 3.5 of it (Samuelson's bound, the square
   root of n - 1) [M, code read and arithmetic; `notes.md` "Outside reviews: draft recipes of the other modes",
   NIRSpec PRISM]. The record's hand pixel mask covered for it. Its Stage 4 file also sets keys its comments mark
   as local additions (`clip_white`, `sigma_whitelc`, `whitelc_mask`, `S4_wasp39b_nirspec_prism.ecf:38-40`),
-  which Eureka! 1.4 does not read [M, source searched]; the paper names a development build of Eureka! 0.10 [I,
-  `scratch/mode_recipes/PRISM/report.md`; not yet in the records].
+  which Eureka! 1.4 does not read [M, source searched]; the paper names a development build, Eureka! 0.10.dev0+g3c10926
+  [M, `records/planet_papers/pdf/schleich25_w39prism.txt:1157`].
 - **TrES-4b, Zenodo 15097695:** both spectroscopic fit files hold the planet radius under a prior N(0.09, 0.01)
   (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record (Zenodo 14779026);
   its own white-light files start the radius at 0.10452 [M]. The pull on the depths is not measured.
 - **WASP-80b MIRI, Triantafillides et al. 2026 (arXiv:2604.13168):** the text gives the MIRI date as
   24 September 2023 in one place and UT 2022 September 24 in the methods
-  (`scratch/mode_recipes/MIRI/texts/triantafillides_2604.13168.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24
+  (`records/planet_papers/pdf/triantafillides26_w80.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24
   (`records/planet_selection/all_jwst_visits.csv`) [M]. A typing error.
 
 ## 12. Limb darkening: Eureka! 1.4 always takes the nearest grid node, and the Stagger grid is far from several hosts
@@ -377,7 +377,7 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
 - **PRISM replica, Stage 5:** 5 of 12 channels of the short emcee run stopped in Eureka!'s least-squares start,
   when batman's non-linear limb-darkening model raised "convergence failure in calculation of scale factor".
   Channel 75 started at ln probability 59,828 there and at 70,952 in the every-channel run, where it converged
-  [M, `scratch/baseline_prism/rung0/logs/s5_short_chunk03.log`, `s5_lsq_chunk03.log`; not yet in the records].
+  [M, `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`].
   The cause given, that Eureka! hands one channel's parameters to the next, is not traced in the code [I,
   `notes.md` "PRISM replica"]. The survey's driver deals channels to fixed chunks, so its order repeats.
 - **NIRCam replica, Stage 4:** the summary "Stage 4 MAD" line reads 4093 ppm ours against 3636 ppm published,

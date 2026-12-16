@@ -1,0 +1,1355 @@
+                                              Astronomy & Astrophysics manuscript no. main                                                                                          ©ESO 2025
+                                              November 11, 2025
+
+
+
+
+                                                        Knobs and dials of retrieving JWST transmission spectra
+                                                               II. Impacts of pipeline-level differences on retrieval posteriors
+                                                                 S. Schleich1 , S. Boro Saikia1 , Q. Changeat2, 3 , M. Güdel1 , A. Voigt4 , and I. Waldmann3
+
+                                                    1
+                                                      Department of Astrophysics, University of Vienna, Türkenschanzstrasse 17, 1180 Vienna, Austria
+                                                      e-mail: simon.schleich@univie.ac.at
+                                                    2
+                                                      Kapteyn Astronomical Institute, University of Groningen, PO Box 800, 9700 AV Groningen, The Netherlands
+                                                    3
+                                                      Department of Physics and Astronomy, University College London, Gower Street, WC1E 6BT London, United Kingdom
+arXiv:2511.05652v1 [astro-ph.EP] 7 Nov 2025
+
+
+
+
+                                                    4
+                                                      Department of Meteorology and Geophysics, University of Vienna, Josef-Holaubek-Platz 2, Vienna, Austria
+                                                    Received –; Accepted –
+
+                                                                                                                 ABSTRACT
+
+                                                    Context. Since the launch of the James Webb Space Telescope (JWST), observations of exoplanetary atmospheres have experienced
+                                                    a revolution in data quality. As atmospheric parameter inferences heavily depend on the underlying data set, a re-evaluation of current
+                                                    methodologies is warranted to assess the reliability of these results.
+                                                    Aims. We investigate the impact of variations in input spectra on atmospheric retrievals for the hot Jupiter WASP-39 b using JWST
+                                                    transit data. Specifically, we analyse the reliability of parameter estimation results from random perturbations of the underlying
+                                                    spectrum, and their sensitivity to the use of three transmission spectra derived from the same observational data.
+                                                    Methods. Using the NIRSpec PRISM observation from a single transit of WASP-39 b, we perform retrievals with the TauREx frame-
+                                                    work. As an input baseline, we use a transmission spectrum derived in our work using the Eureka! data reduction pipeline. To
+                                                    investigate the reliability of these retrieval results, we analyse the behaviour of parameter posterior distributions under deviations of
+                                                    this spectrum. To mimic random noise, we perform a set of retrievals on scattered instances of the spectrum produced in this work.
+                                                    We compare this to differences resulting from retrievals based on existing spectra reduced from the same raw observation.
+                                                    Results. Our analysis identifies three types of parameter posterior distributions: (1) Stable, Gaussian distributions for species con-
+                                                    strained across the entire spectrum (e.g. H2 O, CO2 ); (2) Uniform posteriors with upper bounds for species with weak constraints (e.g.
+                                                    CO, CH4 ); and (3) Unstable, heavy-tailed posteriors for species constrained only by minor spectrum features (e.g. SO2 , C2 H2 ). We
+                                                    find that other parameters, like the planetary radius and pressure-temperature profile, are stable under spectral perturbations.
+                                                    Conclusions. Parameter posterior distributions are different for atmospheric retrievals performed on independently reduced transmis-
+                                                    sion spectra derived from the same raw data. This makes robust interpretation difficult, particularly for skewed distributions. Based
+                                                    on this, we advocate for careful assessment and selection of credible interval sizes to reflect this.
+                                                    Key words. Methods: statistical – Planets and satellites: atmospheres – Planets and satellites: composition – Techniques: spectro-
+                                                    scopic
+
+
+                                              1. Introduction                                                             2024), marking one of the early milestones in exoplanetary sci-
+                                                                                                                          ences achieved with JWST. However, putting precise constraints
+                                              With the launch of the James Webb Space Telescope (JWST,                    on identified atmospheric characteristics has proven to be diffi-
+                                              Gardner et al. 2023), the frontier of exoplanetary sciences has             cult, as the results of characterisation techniques are sensitive to
+                                              been pushed forward significantly. Among the many advances                  model setup assumptions and the steps taken in the data reduc-
+                                              JWST has brought are observations of exoplanetary atmospheres               tion process (e.g. Constantinou et al. 2023; Lueber et al. 2024).
+                                              of a quality far beyond previously available observatories. To-             The jump in data quality with JWST also poses new challenges,
+                                              gether with the ever increasing inventory of known exoplan-                 which need to be addressed to appropriately adjust the method-
+                                              ets, these advancements are starting to enable the inference of             ology used to infer the atmospheric properties of exoplanets.
+                                              population-level planetary parameters (Fu et al. 2025), as well                 The most prevalent technique used to characterise exoplan-
+                                              as detailed studies of the atmospheres of individual exoplanets.            etary atmospheres is called atmospheric retrieval. This method
+                                                   One of the most deeply studied exoplanets with JWST is                 has been used to infer atmospheric properties from data of dif-
+                                              WASP-39 b (Faedi et al. 2011), a Saturn-mass hot Jupiter se-                ferent observational methods, including transmission, emission,
+                                              lected for the early release science (ERS) programme for tran-              and phase curve spectroscopy, as well as direct imaging. We re-
+                                              siting exoplanets. WASP-39 b has been observed will all four                fer to, for instance, Madhusudhan (2019) or Barstow & Heng
+                                              instruments of JWST, which has lead to the detection of several             (2020) for comprehensive reviews on this topic. With the in-
+                                              atmospheric trace species, such as CO2 , H2 O, Na, and K (e.g.              creased spectral resolution, precision, and wavelength coverage
+                                              Ahrer et al. 2023; Alderson et al. 2023; Rustamkulov et al. 2023;           of JWST, the assumptions and approaches used in atmospheric
+                                              Feinstein et al. 2023). It has also lead to the first detection of SO2      retrievals need to be adjusted in a manner that reflects the in-
+                                              in the atmosphere of an exoplanet, a product of photochemical               creased information content in these state-of-the-art observa-
+                                              processes (Alderson et al. 2023; Tsai et al. 2023; Powell et al.            tions.
+                                                                                                                                                                     Article number, page 1 of 20
+                                                   A&A proofs: manuscript no. main
+
+    Atmospheric retrieval is a data-driven inverse modelling         Table 1. System parameters for WASP-39.
+technique, and the parameters inferred from it depend on two
+main factors. One of these is the forward model used to rep-             Parameter                  Value                 Assoc. unit
+resent the atmospheric observation. In atmospheric retrievals,
+these models are commonly constructed as one-dimensional ver-                                    WASP-39
+tical slices of the probed atmospheric region, possibly under-              M˚                 0.918 ˘ 0.047                 Md
+representing the inherent three-dimensional nature of a plane-              R˚                 1.013 ˘ 0.022                 Rd
+tary atmosphere (Blecic et al. 2017; Caldas et al. 2019; Espinoza           T eff                5485 ˘ 50                    K
+& Jones 2021; Pluriel et al. 2022). Adjusting forward models              rFe{Hs                0.01 ˘ 0.09                   -
+to properly reflect the information contained in current observa-         log10 g               4.41 ˘ 0.15                 cm s´2
+tional data is a key factor to avoid characterisation biases from
+oversimplified assumptions (e.g. Changeat et al. 2019; Al-Refaie                                WASP-39 b
+et al. 2022; Schleich et al. 2024).                                          Mp                0.281 ˘ 0.032                  MJ
+                                                                             Rp                1.279 ˘ 0.040                  RJ
+                                                                             P            4.0552941 ˘ 3.4 ˆ 10´6              d
+     The other factor is the underlying observational data, on
+which the parameter estimates of the atmospheric forward model
+are optimised. Assumptions and techniques applied at different       Notes. Stellar and planetary parameters are taken from Mancini et al.
+                                                                     (2018).
+stages of the data reduction process can influence the result-
+ing atmospheric spectrum, propagating into the results of atmo-
+spheric characterisation efforts. At the highest level, combining    2. Observational data
+atmospheric spectra from multiple instruments introduces the
+problem of agreement between mean transit depths. Treatment          WASP-39 b is a Saturn-mass hot Jupiter (Mp “ 0.281 MJ and
+of these potential offsets between spectra of the same planet can    Rp “ 1.279 RJ ) orbiting a late G-type star at a period of approxi-
+propagate into different conclusions about its atmospheric nature    mately 4 d (Faedi et al. 2011). It is part of the JWST early release
+(Madhusudhan et al. 2023; Edwards et al. 2024). When only con-       science (ERS) programme for transiting exoplanets (PID: 1366,
+sidering individual instruments, assumptions such as temporal        PI: N. Batalha, Co-PIs: J. Bean and K. Stevenson) as a target
+and chromatic binning (Morello et al. 2022; Davey et al. 2025),      for transmission spectroscopy. The JWST panchromatic trans-
+as well as the characterisation of stellar limb-darkening (Morello   mission spectroscopy observations of this target include transits
+et al. 2017; Keers et al. 2024) act as another source of bias in-    observed with all near-infrared (NIR) instruments of JWST. A
+fluencing the reliability of atmospheric characterisation results.   follow-up observation stipulated by the identification of SO2 in
+At the lowest level, individual data reduction pipelines and tech-   the atmosphere of WASP-39 b (Alderson et al. 2023; Tsai et al.
+niques could introduce disagreements into derived atmospheric        2023) also added a mid-infrared (MIR) transmission spectrum
+spectra, which propagates into atmospheric characterisation re-      (Powell et al. 2024). This makes the panchromatic transmission
+sults through discrepancies in estimated parameter values (e.g.      spectrum of WASP-39 b one of the most extensive ones pro-
+Mugnai et al. 2024). Being aware of, and accounting for, all these   duced by JWST so far.
+sources of biases will be imperative when maximising the poten-          The data set we analyse in this work is the singular tran-
+tial for atmospheric characterisation that JWST is providing to      sit NIRSpec PRISM observation of WASP-39 b, taken on 10
+us.                                                                  July 2022 (14:05 – 23:38 UT). The raw observational data (non-
+                                                                     calibrated Stage 1b, or .uncal-files) were queried from the
+    Our goal in this work is to investigate how random and sys-      Mikulski Archive for Space Telescopes (MAST).
+tematic differences in instances of a transmission spectrum prop-
+agate into the results of atmospheric retrievals. Firstly, we per-   2.1. Data reduction
+form end-to-end data reduction of NIRSpec PRISM observation
+of the hot Jupiter WASP-39 b using the open-source pipeline          We use the open-source pipeline Eureka! (Bell et al. 2022)
+Eureka! (Bell et al. 2022) to derive a transmission spectrum. We     to perform end-to-end data reduction on the raw JWST data
+perform forward model tuning on the basis of this spectrum, and      products. Eureka! acts both as a wrapper for the official jwst
+investigate the impact of random data perturbations by applying      pipeline (Bushouse et al. 2024) in its first stages, and as a frame-
+standardised atmospheric retrievals to scattered instances of this   work to perform light-curve fitting. Eureka! is highly modular,
+spectrum. We also analyse the results of the atmospheric retrieval   supporting the fine-tuning of data reduction steps to ensure op-
+achieved on two more transmission spectra of WASP-39 b. These        timal precision in the produced data products. We refer to Ap-
+spectra were derived from the same underlying data used in our       pendix D for a detailed description of the data reduction steps
+work, a single-transit observation with the NIRSpec PRISM in-        taken in this work, and summarise the individual stages below.
+strument configuration. Next to the spectrum produced in this            The first three stages of Eureka! are concerned with
+work, we consider the Eureka!-derived transmission spectrum          detector-level data processing, as well as calibration and reduc-
+presented in Rustamkulov et al. (2023), the first reported trans-    tion. These stages transform the raw observational data into re-
+mission spectrum considering the full wavelength range of NIR-       duced dynamic light-curves. We perform stages 1 and 2 with
+Spec PRISM and treating partial saturation. Additionally, we         mainly default assumptions. For the jump_rejection step in
+use the transmission spectrum presented in Carter & May et al.       stage 1, we choose a threshold of 10 σ to counteract excessive
+(2024), which was produced in an effort to homogenise the anal-      pixel flagging connected to the low number of groups in each
+ysis of all available near-infrared observations of WASP-39 b.       integration (Rustamkulov et al. 2023). To mitigate the effects
+We note that Carter & May et al. (2024) adopted the spectral         of 1{ f -noise, we perform group-level background subtraction
+time series data from Rustamkulov et al. (2023) which was re-        (GLBS) in this stage. The refpix step is omitted in this stage,
+duced with the FIREFLy pipeline.                                     as there are no reference pixels on the subarray used for this ob-
+Article number, page 2 of 20
+                                S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+servation (Birkmann et al. 2022). We also omit the flat_field           respectively. We attach the existing transit depth uncertainties,
+step in stage 2, which did not work as intended at the time of data     σtd,λ , to this new transit depth values to create scattered instances
+reduction (e.g. Alderson et al. 2023; Sarkar et al. 2024). In stage     of SP-TW. While this method is not sensitive to possible corre-
+3, we restrict the extracted detector region to x ą 160 based on a      lated noise, it provides insight into the stability of the posterior
+conservative saturation threshold of 60%. We perform the spec-          distributions under deviations following a normal distribution.
+tral extraction with a combination of p6, 9q for the pixel-width of     Considering perturbations from data reduction assumptions, we
+the aperture and background, respectively.                              interpret these scattered instances as deviations following ran-
+     The final three stages of Eureka! process the dynamic light-       dom noise. These spectra are used as input data for the standard-
+curve data, and perform light-curve fitting to extract a transmis-      ised atmospheric retrieval analysis described in Sect. 4.2.
+sion spectrum. In stage 4, we extract the spectroscopic light-
+curves at a detector-pixel level. We flag individual channels with      2.3. Existing transmission spectra
+a noise level higher than a factor of 1.75 compared to noise-
+budget simulations as deviations, excluding them from further           While we present our own data reduction results for the trans-
+analysis. The light-curve fitting in stage 5 is done using the          mission spectrum of WASP-39 b from a NIRSpec PRISM ob-
+batman Python package (Kreidberg 2015). We fit a combined               servation, previous analyses of the same data exist as well.
+astrophysical and systematics model to each spectroscopic, as           Using Bayesian inference to estimate model parameters is in-
+well as the integrated white light-curve. We use pre-calculated         herently dependent on the underlying data set. As recently
+limb-darkening coefficients from the ExoTiC-LD Python pack-             shown by Mugnai et al. (2024) and Edwards et al. (2024), data-
+age (Grant & Wakeford 2022). Lastly, we bin the transmission            reduction based variations in transmission spectra from Hubble
+spectrum into fixed groups of 3 pixels. This accounts for the typ-      Space Telescope (HST) observations can affect the derived ex-
+ical instrument resolution element size of 2.2 pixels for NIRSpec       oplanet atmospheric properties. This leads to diverging conclu-
+(Jakobsen et al. 2022). We show the final transmission spectrum         sions about individual-, as well as population-level characteri-
+produced in this work in Fig. 1. For clarity, we refer to the trans-    sation results. We are conscious of this potential biasing effect
+mission spectrum produced in this work as SP-TW (‘Spectrum -            when only considering the transmission spectrum produced in
+This work’) from here onwards.                                          this work. We therefore investigate the results of applying the
+                                                                        atmospheric retrieval setup described above to existing trans-
+                                                                        mission spectra derived from the same underlying observational
+2.2. Panchromatic perturbation of the spectrum                          data.
+The results of atmospheric retrievals are anchored to the underly-          Rustamkulov et al. (2023) presented a reduction of the NIR-
+ing data set used in the inference process. As these data guide the     Spec PRISM observation of WASP-39 b with a specific focus
+parameter estimation, in a Bayesian inference framework they            on recovering the signal in the saturated region of the detector.
+are assumed to be the ‘true’ state. However, the parameter esti-        Out of the four different pipeline results presented in their work,
+mates derived from a forward model have a non-uniform depen-            we use the Eureka!-based data reduction (referred to as RU-
+dence on the data points of a transmission spectrum.                    23 from here onwards)1 . Compared to the data reduction per-
+                                                                        formed in this work (as described in Appendix D), RU-23 was
+    One method used to judge the importance of individual spec-
+                                                                        derived with several different assumptions. A detailed descrip-
+tral data points in the parameter estimation process is a leave-
+                                                                        tion of these data reduction steps can be found in the ‘Methods’
+one-out cross-validation (LOO-CV) technique computing the
+                                                                        section of Rustamkulov et al. (2023), but the main differences
+expected log pointwise predictive density (elpdLOO ). LOO-CV
+                                                                        are listed in Table D.2.
+works by fitting a given model to a data set with one data point
+removed (Gelman et al. 2014). In the analysis of pre-JWST data,             Additionally, a recent study by Carter & May et al. (2024)
+this method requires on the order of several tens of retrievals,        reanalysed the full range of observations taken with the near-
+each time performing an atmospheric retrieval while excluding           infrared instruments of JWST as part of the ERS programme.
+an individual spectral data point. However, for current state-of-       From the results presented in their work, we use the NIRSpec
+the-art data, this requirement would be increased by several or-        PRISM transmission spectrum at native instrument resolution,
+ders of magnitude, accounting for the increased resolution and          derived with fixed limb-darkening coefficients (referred to as
+wavelength coverage of JWST. Current applications of LOO-               CA-24 from here onwards)2 . We note that they base their re-
+CV make use of the PSIS approximation (Vehtari et al. 2017)             reduction on the spectroscopic time series from the ‘baseline’
+to avoid this computational boundary (e.g. Welbanks et al. 2023;        reduction result presented in Rustamkulov et al. (2023), which
+Murphy et al. 2025).                                                    was derived with the FIREFLy data reduction pipeline.
+                                                                            We show a comparison between the three spectra used in this
+    Additionally, atmospheric absorbers produce correlated sig-         work in Fig. 1. In its original form, both RU-23 and CA-24 cover
+nals within an atmospheric spectrum. A comprehensive investi-           the full wavelength range available to NIRSpec PRISM by treat-
+gation of the posterior dependence on the underlying spectrum           ing the saturated part of the spectrum. We constrain RU-23 and
+would also require a validation analysis under all possible com-        CA-24 to the non-saturated wavelength range recovered in our
+binations of excluded data points. This would be computation-           work (approximately 2.2 to 5.3 µm for SP-TW). All three spec-
+ally extremely expensive when considering data sets as provided         tra show a closely comparable wavelength-dependent behaviour
+by JWST, with hundreds or thousands of individual data points.          of the transit depth (left panel of Fig. 1). Two absorption peaks,
+    As an initial test of the stability of our retrieval results to     a broad feature centred at approximately 2.7 µm, and a narrower
+perturbations of the underlying data, we therefore opt to pro-          feature centred at approximately 4.4 µm are identifiable in all
+duce fully scattered instances of SP-TW (shown in Fig. 1, which         three cases. We note that the wavelength maps for all three spec-
+we consider to be ‘true’). We successively create randomised in-        tra do not fully coincide. In all three cases, we are comparing
+stances of SP-TW by drawing new transit depth values using
+a normal distribution Npµtd,λ , σ2td,λ q, where µtd,λ and σtd,λ rep-    1
+                                                                            https://zenodo.org/records/7388032
+                                                                        2
+resent the baseline transit depth mean and standard deviation,              https://zenodo.org/records/10161743
+
+                                                                                                                 Article number, page 3 of 20
+                                                            A&A proofs: manuscript no. main
+
+
+                        SP-TW (This work)                                                                                                             0.4
+                 2.30                                                                                                   (b)                  RU
+
+
+                        RU-23 (Rustamkulov et al. 2023)                                                     (a)                              CA
+                                                                                                                                             (0, 1)
+                        CA-24 (Carter et al. 2024)                                                                                                    0.3
+
+
+
+
+                                                                                                                                                        Density
+                 2.25                                                                                                                                 0.2
+                                                                                                                                                      0.1
+(Rp/R * )2 [%]
+
+
+
+
+                 2.20
+                                                                                                                         RU-23                  1.0
+                                                                                                                                              (c)
+                                                                                                                          Dn = 0.36
+                 2.15                                                                                                     x = -1.1
+                                                                                                                          p = 1.7e-11           0.8
+                                                                                                                                                0.6
+
+
+
+
+                                                                                                                                                        eCDF
+                 2.10                                                                                                                           0.4
+                                                                                                                                     CA-24 0.2
+                                                                                                                                      D = 0.15
+                                                                                                                                         n
+                                                                                                                                      x = 1.2
+                                                                                                                                      p = 0.019
+                                                                                                                                                0.0
+                          2.5           3.0           3.5             4.0           4.5            5.0                 5         0            5
+                                                               [ m]                                                      (Rp/R*)2 [ SP TW]
+   Fig. 1. Comparison of transmission spectra used in this work. Data associated with the spectrum produced in this work (SP-TW) are shown
+   in black, while data associated with Rustamkulov et al. (2023) (RU-23) and Carter & May et al. (2024) (CA-24) are shown in red and blue,
+   respectively. (a) Transmission spectra, showing wavelength (in µm) on the x-axis and transit depth (in %) on the y-axis. (b) Residual distribution
+   of RU-23 and CA-24, normalised to the transit depth uncertainty of SP-TW. For display purposes, the residuals are binned in steps of 0.5 σSP´TW .
+   (c) Empirical cumulative distribution functions (eCDF) for the residuals of RU-23 and CA-24. The values of a one-sample K-S test for a standard
+   normal distribution are given in the legend of the figure. In (b) and (c), the black dashed line represents the PDF and CDF of Np0, 1q, respectively.
+
+
+   transmission spectra not at the native resolution of the detector           specifically TauREx3.1 (Al-Refaie et al. 2022). TauREx has
+   (pixel-level), but at a resolution binned to account for the reso-          been used to perform atmospheric retrievals on a variety of exo-
+   lution element size connected to the dispersion element. Differ-            atmospheric spectra, ranging from hot Jupiters to terrestrial plan-
+   ences in the binning will therefore result in slightly offset wave-         ets, and encompassing transmission, emission, and phase curve
+   length bin centres. To evaluate the differences between the indi-           spectroscopy (e.g. Tsiaras et al. 2018; Changeat et al. 2021; Ed-
+   vidual spectra, we calculate the point-wise residuals by linearly           wards et al. 2021; Saba et al. 2022; Edwards & Changeat 2024;
+   interpolating RU-23 and CA-24 onto the wavelength map of SP-                Voyer et al. 2025).
+   TW. The resulting residual distributions are shown in the right                 To perform parameter estimation with TauREx, we use
+   panels of Fig. 1. Applying a one-sample Kolmogorov-Smirnov                  nested sampling implemented through MultiNest (Feroz et al.
+   (K-S) test to the normalised residual distributions shows that nei-         2009; Buchner et al. 2014). In all retrieval cases, we use ho-
+   ther of them are consistent with a standard normal distribution.            mogenised values of 700 live points and an error tolerance of 0.5
+   The p-value of the K-S test applied to the residuals of RU-23 can           for the natural logarithm of the evidence.
+   reject the hypothesis of a standard normal distribution at more
+   than 3 σ. This can also clearly be seen in the distribution itself,
+   which has a visible offset from 0, and in the associated empir-             3.1. Atmospheric retrieval
+   ical cumulative distribution function (eCDF), which is clearly
+                                                                               We define the extent of the atmospheric pressure domain in
+   shifted from the CDF of a standard normal distribution (panel c
+                                                                               our retrievals through 110 layers uniformly distributed within
+   of Fig. 1). In the transmission spectrum, this is visible from 2.8
+                                                                               log10 pp rbarsq P r1; ´9s, using H2 and He as background gases
+   to 3.9 µm, where RU-23 shows smaller transit depth values than
+                                                                               (in a ratio He{H2 “ 0.13). We represent the vertical chemi-
+   both CA-24 and SP-TW. The same test shows that the residuals
+                                                                               cal profiles of molecular species through homogeneous volume-
+   of CA-24 are non-Gaussian distributed up to a level of 2 σ. In
+                                                                               mixing ratios (VMRs). As shown in Schleich et al. (2024), in
+   the eCDF of the CA-24 residuals, this is visible through tails of
+                                                                               atmospheric retrievals of transmission spectra with a data qual-
+   larger residuals.
+                                                                               ity of this observation, using pressure-temperature (p-T) profiles
+       This implies that both spectra show systematic differences              with too few points can introduce a bias in the associated molec-
+   compared to the spectrum derived in our work. We note that                  ular abundances. We therefore choose the p-T profile in our re-
+   the differences in transmission spectra are most pronounced at              trievals as a heuristic multipoint profile with four fixed pres-
+   shorter wavelengths. This is a result of the smaller transit depth          sure nodes. These pressure nodes are placed at log10 pp rbarsq P
+   errors in these regions. In general, the differences in transit depth       t1, ´3, ´7, ´9u.
+   vanish toward longer wavelengths, as the error-bar size for all
+   spectra increases significantly with wavelength.                                In the radiative transfer calculations of our forward model,
+                                                                               we consider absorption cross-sections from the Exomol project
+                                                                               (Tennyson et al. 2020; Chubb et al. 2021), as well as the HI-
+   3. Methods                                                                  TRAN (Gordon et al. 2022) and HITEMP (Rothman et al. 2010)
+                                                                               archives. We include collision-induced absorption (CIA) from
+   To generate atmospheric forward models, and perform param-                  H2 – H2 and H2 – He pairs, as well as Rayleigh scattering as in-
+   eter estimations, we use the fully-Bayesian inference frame-                cluded in TauREx (Cox 2015). We refer to Table A.1 for indi-
+   work TauREx (Waldmann et al. 2015; Al-Refaie et al. 2021),                  vidual references of the opacity sources. We consider clouds in
+   Article number, page 4 of 20
+                                   S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+Table 2. Priors for atmospheric retrievals performed in this work.           Table 3. Threshold values for evaluating the Bayes factor.
+
+
+ Parameter            Prior type       Prior range        Assoc. unit         ln Bm0                Posterior odds       Evidence for model m
+ Rp                  Uniform            r1.0; 1.5s            RJ              1–3                   3 – 20                      Positive
+ XVMR               LogUniform         r´12; ´0.1s             -              3–5                   20 – 150                     Strong
+ Ti                  Uniform           r300; 3000s             K              >5                    > 150                      Very strong
+ pcloud             LogUniform           r1; ´9s              bar
+                                                                             Notes. Threshold values of ln Bm0 correspond to the formalism sug-
+Notes. T i refers to the temperature nodes within the 4-point p-T profile    gested by Kass & Raftery (1995). We note that | ln Bm0 | ă 1 presents
+used in the retrievals, where T 0 is equivalent to the bottom of the atmo-   an inconclusive statement about model preference, and that ln Bm0 ă 0
+spheric domain. The VMRs for atmospheric trace gases are associated          correspond to evidence in favour of the baseline model.
+with constant vertical profiles.
+
+                                                                             rameter space against reduced combinations. For a discussion of
+our atmospheric forward model through a flat-opacity layer at a              this method, and drawbacks associated with it, we refer to Ap-
+specific pressure, log10 ppcloud q.                                          pendix B.
+    During atmospheric retrievals, we perform parameter esti-
+mations for the planetary reference radius, Rp , individual molec-
+ular VMRs, XVMR , temperature values at individual pressure                  3.3. Parameter estimation results
+nodes, T i , and the cloud-top pressure, pcloud . These parameters,          To evaluate the parameter estimation results from TauREx, we
+together with their associated priors used in the inference pro-             use the weighted trace values inferred by MultiNest. Com-
+cess, are listed in Table 2.                                                 monly, parameter estimation results from Bayesian inference
+                                                                             networks are reported as credible intervals of sizes equivalent
+3.2. Model tuning                                                            to frequentist confidence intervals. More specifically, this means
+                                                                             that, for example, a ‘1 σ’ credible interval will contain approx-
+We tune our atmospheric forward model by looking for ad-                     imately 68% of the posterior samples. This correlation between
+ditional molecules as opacity contributions. To do this, we                  the frequentist and Bayesian result statistics holds if the posterior
+evaluate the performance of a baseline model (containing                     distributions are close to normal distributions. However, poste-
+CO2 , CO, H2 O, and CH4 ) against an atmospheric forward model               rior distributions produced in Bayesian inference processes can
+extended by an additional molecular opacity source. We judge                 often be asymmetric, or far from normal distributions in other
+model performance and preference on several metrics. These are               ways, making the relation between ‘σ’-equivalent intervals more
+described in more detail in Appendix B, but their application is             difficult. Credible intervals from asymmetric posterior distribu-
+summarised below.                                                            tions also do not allow a simple scaling when derived using
+     We judge model preference on the Bayes factor, Bm0 , be-                ‘1 σ’ edges. In these cases, considering intervals of the equiv-
+tween the extended model (indexed with m) and the baseline                   alent width of 1 σ can induce false confidence in the parame-
+(indexed with ‘0’). Based on the formalism suggested by Kass                 ter estimation results. This compounds with limitations on pa-
+& Raftery (1995), we consider threshold values of the natural                rameter estimation accuracy stemming from current stellar and
+logarithm of the Bayes factor as given in Table 3. Specifically,             planetary models used in the characterisation of exoplanet atmo-
+we consider a molecular contribution as significantly preferred              spheres (e.g. Rackham et al. 2018; MacDonald et al. 2020) and
+if ln Bm0 ą 3 (corresponding to a posterior odds ratio of 20:1 in            from current opacity models (e.g. Niraula et al. 2022, 2023), as
+favour of the extended model to the baseline). We then create an             well as from inherent model uncertainties (Barstow et al. 2020;
+atmospheric forward model containing all molecules that fulfill              Nixon et al. 2024).
+this Bayes factor criterion. We also run retrievals of intermedi-                 For the retrievals performed here, we report credible inter-
+ately constructed models, covering all unique combinations of                vals encompassing 95% of the weighted marginalised posterior
+molecules indicated as preferred in the initial step.                        samples, centred on the posterior distribution median. We refer
+     While the Bayes factor evaluates the marginalised likeli-               to this as ‘CCI95 ’ (centred credible interval) henceforth.
+hood of each model, we also assess model performance based
+on point-estimates to provide comparative metrics. Firstly, we
+use the corrected Akaike information criterion (cAIC, hence-                 4. Results and discussion
+forth referred to as Ψ) for all models run in the tuning pro-
+cess, which is calculated from the maximised likelihood of each              We perform iterative atmospheric forward model tuning on the
+model. Within a set of competing models, Ψ is used to determine              transmission spectrum produced in this work (SP-TW). Our
+a relative model preference metric, ∆m “ Ψmin ´ Ψ. Follow-                   baseline model contains molecular absorption cross-sections
+ing the prescription of Burnham & Anderson (2004), we assume                 for H2 O, CO2 , CO, and CH4 . These species are chosen as major
+that models with ∆m ă 2 show considerable support compared                   spectrally active C- and O-bearing species in H2 – He dominated
+to the model defining Ψmin . Secondly, we calculate the reduced              atmospheres (e.g. Mollière et al. 2022). We then search for addi-
+χ-square metric, χ̄2ν , connected to each model. Similarly to Ψ, χ̄2ν        tional molecular absorption by individually adding the species
+is calculated from a point-estimate of the posterior distribution.           listed in Table A.1 to the forward model, and calculating the
+In this case, we use the median solution.                                    Bayes’ factor relative to the baseline model. As additional met-
+     We point out that, in contrast to the description in Ben-               rics to analyse model preference, we also consider the corrected
+neke & Seager (2013), we build the molecular parameter space                 Akaike Information criterion (cAIC), and the reduced χ2 value.
+of our model from the bottom up. After identifying initially                 We provide a detailed description of the model-tuning process in
+favoured additional contributions, we then analyse the full pa-              Appendix B, but summarise the final result below.
+                                                                                                                       Article number, page 5 of 20
+                                                      A&A proofs: manuscript no. main
+
+
+
+
+Fig. 2. Retrieval results of the fiducial model applied to SP-TW (the spectrum produced in our work), showing the posterior distributions of the
+molecular mixing ratios. Marginalised posterior distributions (main diagonal) show the parameter estimate median (points) and CCI95 (error bar).
+The inset plot on the top right shows the median retrieved p-T profile (dashed line) and CCI95 (shaded region).
+
+
+    We find strong preference (i.e. ln Bm0 ą 5.0, or a poste-            sidering all three model preference metrics used in this work,
+rior probability of more than 150:1) for models that individu-           we see that the model containing tH2 S, SO2 , HCN, C2 H2 u, and
+ally include H2 S, SO2 , HCN, and C2 H2 . For an extended model          the model containing tH2 S, SO2 , C2 H2 u perform on an equiv-
+containing all four of these molecules as additional sources of          alent level. They show, respectively, a Bayes factor of 23.58
+absorption, we find a Bayes’ factor of ln Bm0 “ 23.58. We                and 24.03 and a χ̄2 value of 2.66 and 2.63. The value of
+also analyse intermediate model iterations based on all com-             ∆m between them is 2.70 (in favour of the model contain-
+binations of these four molecules. A full list of all associ-            ing tH2 S, SO2 , C2 H2 u). For this work, we adopt the fully ex-
+ated model metrics is given in Table B.1. Models contain-                tended model containing molecular absorption contributions
+ing H2 S produce the biggest increase in posterior probabil-             from tCO2 , CO, H2 O, CH4 , H2 S, SO2 , HCN, C2 H2 u as the fidu-
+ity compared to the baseline model. Including H2 S also pro-             cial model.
+duces the biggest improvement in the value of χ̄2 . When con-
+
+Article number, page 6 of 20
+                                S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+    We emphasise that we do not make any claims on the detec-           upper edge. In these cases, calculating a CCI of width ‘1 σ’
+tion or detection significance of atmospheric constituents from         would provide a wrong sense of confidence in the parameter
+our model selection process beyond the posterior probability            estimation. In the example of SO2 , the equivalent ‘1 σ’ CCI
+associated with the Bayes factor. Using σ-values derived from           (expressed in commonly used point estimate and uncertainty
+model comparison Bayes factors to report the detection of at-           values) is log10 pXSO2 q “ ´4.66`0.37
+                                                                                                        ´0.85 . This would scale the actual
+mospheric constituents runs the risk of misrepresenting the rel-        lower boundary of the CCI95 to almost ‘7 σ’, rather than ‘2 σ’,
+ative nature of ln Bm0 (Schmidt et al. 2025; Welbanks et al.            highlighting the importance of properly calculating parameter
+2025). In this work, we analyse the impact of transmission spec-        estimation ranges, rather than scaling apparent ‘σ’ values.
+trum perturbations on parameter posterior distributions derived
+from atmospheric retrievals. The inclusion of HCN provides an               To contextualise these parameter estimates, we compare the
+additional point of comparison when performing atmospheric              results reported in our work to previously published analyses.
+retrievals on the existing transmission spectra of WASP-39 b,           We note that the previous works we compare our results to here
+which is the reason we choose the fully extended model over the         have all reported retrievals performed with a ‘free’ chemistry ap-
+one not containing HCN.                                                 proach, enabling a clear comparison of the parameter estimates.
+                                                                        Before the launch of JWST, one of the main atmospheric species
+                                                                        accessible to transmission spectroscopy performed with HST
+4.1. Atmospheric retrieval of SP-TW                                     (the previous state-of-the-art) was H2 O. Tsiaras et al. (2018)
+                                                                        used two transits of WASP-39 b from HST WFC3 to infer an
+In Fig. 2, we show the parameter posterior distributions of the         H2 O mixing ratio of log10 pXH2 O q “ ´5.94 ˘ 0.61. In con-
+molecular mixing ratios of our fiducial model, as well as the re-       trast to that, Wakeford et al. (2018) combined HST STIS and
+trieved p-T profile. Figure 3 illustrates the resulting model and       WFC3 measurements with Spitzer IRAC and VLT FORS2 data
+uncertainty, as well as the individual opacity contributions based
+on the finalised model setup. A detailed list of the parameter es-      to derive log10 pXH2 O q “ ´1.37`0.05
+                                                                                                            ´0.13 . Analysing the same data
+timates for all model parameters is given in Table 4.                   set, Welbanks et al. (2019) report a prior-dependent value of
+    The main molecules contributing to the transmission spec-           log10 pXH2 O q “ ´0.65`0.14
+                                                                                                ´1.83 . The H2 O mixing ratio reported from
+trum are H2 O, CO2 , and H2 S. H2 O shows a broad absorption            our retrievals is in agreement with the latter two, but the range of
+feature from 2.3 to 3.5 µm, with an inferred mixing ratio of            retrieved abundances from these analyses cover 5 orders of mag-
+log10 pXH2 O q P r´1.04, ´0.75s. Similarly, CO2 shows a promi-          nitude, indicating a poor overall agreement on the constraints of
+nent absorption feature centred at 4.4 µm, and a secondary one          the H2 O mixing ratio from HST-era observations.
+centred at 2.8 µm. We find log10 pXCO2 q P r´2.23, ´1.86s. In               With the advent of JWST, a significantly larger portion
+addition to these two constituents, we find a contribution from         of possible atmospheric constituents have become accessible
+H2 S, with log10 pXH2 S q P r´2.97, ´2.05s. In the spectrum, H2 S       through absorption signatures in the near- and mid-infrared.
+produces a broad feature from 3.5 to 4.5 µm, and a more nar-            Constantinou et al. (2023) performed atmospheric retrievals on
+row feature centred at 2.6 µm. All three of these species are con-      the cut-off NIRSpec PRISM spectrum of WASP-39 b (JWST
+strained within 0.5 dex (for H2 O and CO2 ) and 1 dex (for H2 S)        Transiting Exoplanet Community Early Release Science Team
+in the CCI95 , indicating that the underlying spectrum provides         et al. 2023). From a spectrum derived with Eureka!, they in-
+a significant amount of information to confidently constrain the        fer a H2 O mixing ratio of ´3.29`0.59
+                                                                                                           ´0.56 . Additionally, they report
+molecular mixing ratios.                                                precise posterior constraints on CO2 , SO2 , CO, and H2 S. Com-
+    We only find upper limits for the mixing ratios of CO and           pared to these, the results reported from our retrieval are gener-
+CH4 . This is represented in Fig. 2 by their flat posterior distribu-   ally higher by two to three orders of magnitude in the cases of
+tions with sharp edges at the estimated upper limits. CO has no         H2 O, CO2 , and H2 S. However, we note that the results reported
+significant absorption signature in the wavelength range of SP-         by Constantinou et al. (2023) also show a variation of approxi-
+TW. Consequently, the corresponding upper limit of the CCI95            mately 1 dex when considering spectra from different pipelines.
+plog10 pXCO q ă ´2.74q is a very broad constraint, encompassing         The values of SO2 and CO fall within the broad constraints re-
+most of the prior range. In contrast to this, CH4 has a well-known      ported from our retrievals. Lueber et al. (2024) studied the in-
+absorption feature centred at 3.4 µm, within the range of SP-TW.        formation content in the panchromatic transmission spectrum
+Therefore, the posterior distribution shows a more constraining         of WASP-39 b. While using the full-range NIRSpec PRISM
+upper limit of log10 pXCH4 q ă ´5.28 in its mixing ratio, given the     transmission spectrum presented in Rustamkulov et al. (2023),
+lack of this feature.                                                   they find a (cloud-model dependent) value of log10 pXH2 O q “
+    Our fiducial model also includes SO2 , C2 H2 , and HCN.             ´3.10`0.20
+The corresponding parameter estimates are log10 pXSO2 q P                      ´0.19 . Similar to Constantinou et al. (2023), they report a
+                                                                        much more precise posterior constraint on CO and SO2 than our
+r´10.46, ´3.96s, log10 pXC2 H2 q       P      r´9.99, ´4.30s, and
+                                                                        results suggest, with values of ´2.85`0.17                 `0.31
+                                                                                                                  ´0.28 and ´5.68´0.62 , re-
+log10 pXHCN q P r´11.75, ´4.48s, respectively. All three of
+these posterior CCIs are very wide (approximately 5.5 to                spectively, which fall within the broad constraints reported from
+7.0 dex), implying that none of these mixing ratios are well            our retrievals. Values for the mixing ratios of CO2 and H2 S are
+constrained beyond upper limits. However, we point out the              smaller by two orders of magnitude compared to our results.
+difference in the shapes of their respective posterior distri-              We note that all constraints shown here to contextualise
+butions (shown in Fig. 2). Equivalent to CO and CH4 , the               our results were reported as point-estimates with ‘uncertainties’
+posterior distribution of HCN represents an upper limit with            equivalent to a 1 σ CCI. While we cannot feasibly reproduce the
+log10 pXHCN q ă ´4.48, indicated by a distribution that is close        corresponding posterior distributions to derive CCI95 values for
+to uniform in shape up to this boundary. In contrast to that,           a direct comparison, we point out that, especially in cases where
+the posteriors of SO2 and C2 H2 appear to be close to normal            the reported uncertainties are asymmetric (such as the H2 O mix-
+distributions. This is reflected by the fact that the median            ing ratio from Welbanks et al. 2019), calculating CCI boundaries
+values of log10 pXSO2 q “ ´4.66 and log10 pXC2 H2 q “ ´4.86             would be necessary rather than scaling the reported uncertain-
+are not centred in the CCI95 , but rather skewed toward their           ties. This would potentially result in closer agreement between
+
+                                                                                                                 Article number, page 7 of 20
+                                                       A&A proofs: manuscript no. main
+
+
+               2.30   Median
+                      CCI95
+                      Data
+
+               2.25
+(Rp/R*)2 [%]
+
+
+
+
+               2.20
+
+               2.15
+
+               2.10
+
+               2.30   Clouds
+                      H2 O
+                                     H2 S
+                                     SO2
+                                            CO
+                                            C2 H2
+                      CO2            CH4    HCN
+               2.25
+
+               2.20
+(Rp/R*)2 [%]
+
+
+
+
+               2.15
+
+               2.10
+
+               2.05
+                               2.5            3.0                3.5                 4.0                 4.5                 5.0
+                                                                            [ m]
+Fig. 3. Transmission spectrum with model fit solution from model tuning process. Both panels show wavelength (in µm) on the x-axis against
+transit depth (in %) on the y-axis, as well as the data points and error bars (grey) from the spectrum produced in this work (SP-TW). (Top) Median
+model solution (solid black line) and corresponding 95% CCI (shaded area). (Bottom) Contributions of individual molecular opacity sources
+(colour-coded by molecule) and the flat-opacity cloud deck (dashed grey line).
+
+
+the here listed results and the parameter estimates from our re-          strained to log10 ppcloud rbarsq ă ´3.29. Consequently, the lower
+trievals.                                                                 region of the atmosphere is not accessible in the transmission
+                                                                          spectrum of WASP-39 b, resulting in an unconstrained posterior
+     Lastly, Fig. 2 also illustrates the retrieved p-T profile, repre-    for this temperature node.
+sented by the median profile (dashed line) and corresponding
+CCI95 envelope (shaded area). The temperature values in the
+middle of the atmospheric pressure domain (given as T p1 and              4.2. Sensitivity to random scatter
+T p2 in Table 4) are constrained within approximately 500 K and
+indicate a close-to isothermal behaviour in this region of the at-        As shown in Fig. 2, the posterior distributions of the SO2 and
+mosphere. In contrast to that, the temperature nodes at the bot-          C2 H2 mixing ratios have ‘tails’ towards low abundances. As the
+tom and top of the atmosphere (T p0 and T p3 in Table 4) are less         parameter inference process in a Bayesian framework is guided
+well constrained. The temperature at the top-most pressure node           by the underlying data set, this could indicate that the abun-
+(p “ 10´9 bar) has a CCI width of 1500 K (half the prior space).          dances of these molecules are estimated over only few data
+The atmosphere is fully transparent at this pressure level, indi-         points. To test the robustness of the reported parameter estimates
+cating that there is little information to constrain the temperature      to perturbations of the underlying spectrum, we conduct the
+of this region. While the thermospheres of hot Jupiters are ex-           same homogenised atmospheric retrievals on 10 self-scattered
+pected to be heated by the absorption of XUV radiation (Fortney           instances of SP-TW. We find that the resulting posterior dis-
+et al. 2021), the retrieval model setup indicates that this temper-       tributions and derived parameter estimates can be categorised
+ature increase could be a model degeneracy with the simplified            into three types – (1) stable and well constrained, (2) stable and
+vertical chemical structure (Schleich et al. 2024). The tempera-          unconstrained, and (3) unstable and skewed. A selection of of
+ture at the bottom-most pressure node (p0 “ 10 bar) is even less          these are illustrated in Fig. 4. We show a full overview of all
+constrained with a CCI width if 2400 K encompassing almost the            marginalised posterior distributions in Fig. C.1. We also list the
+entire prior range. The top of the flat-opacity cloud deck is con-        results from a two-sample K-S test in Table C.1, which compares
+Article number, page 8 of 20
+                                      S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+                                                                              of CH4 . While in its initial instance, the inferred mixing ratio of
+                                                                              CH4 is interpreted as an upper limit, we find several instances
+                                                                              where the CCI95 resembles the tailed cases we have found for
+                                                                              SO2 and C2 H2 . As CH4 has an absorption feature at 3.4 µm, these
+                                                                              instances represent cases where the scattering induces a clearer
+                                                                              identification of this feature.
+                                                                                   Results from a two-sample K-S test on these distributions in-
+                                                                              dicates that none of the marginalised posteriors share an under-
+                                                                              lying distribution with the marginalised posteriors from the re-
+Weighted counts
+
+
+
+
+                  3           2        1        10           5                trieval performed on the unperturbed SP-TW (Table C.1). How-
+                        log10(CO2)                   log10(CO)                ever, performing a statistical test on the marginalised posterior
+                                                                              distributions neglects information contained in the covariances
+                                                      Marg. posterior         of these parameters. In reporting atmospheric retrieval results,
+                                                      CCI95                   parameter estimates derived from posterior distributions are the
+                                                      SP-TW
+                                                                              more pertinent conclusions. We find that, even in the unstable
+                                                  Scattered instances         cases of SO2 , C2 H2 , and CH4 , all CCI95 values agree with the
+                                                       S0          S5         initial results from SP-TW (Fig. C.1). While random perturba-
+                                                       S1          S6         tions of the input data do not produce disagreement in parameter
+                                                       S2          S7         estimation results, the associated parameter constraints could be
+                                                       S3          S8
+                                                       S4          S9         overconfidently small. We therefore argue that the assignment of
+                      10          5                                           specific VMR values for atmospheric trace species should be in-
+                        log10(SO2)                                            terpreted with caution, especially when the credible interval of
+                                                                              the parameter posterior is heavily skewed.
+ Fig. 4. Posterior distributions of select forward model parameters for at-
+ mospheric retrievals on scattered instances of SP-TW, showing inferred       4.3. Homogenised atmospheric retrievals on existing
+ parameter values (x-axis) against weighted counts (y-axis) in all pan-            transmission spectra
+ els. The parameter posterior distributions are the VMRs of CO2 (top
+ left), CO (top right), and SO2 (bottom right). Marginalised posteriors       As shown in Fig. 1, the three transmission spectra of WASP-
+ and CCIs from the initial instance of SP-TW are shown in black, while        39 b considered in this work show systematic differences. While
+ the results from the scattered instances of SP-TW are colour-coded.          a random perturbation of SP-TW did not produce disagreement
+                                                                              in the resulting atmospheric retrieval results, we now investigate
+                                                                              the impact of systematic differences stemming from variations
+ the marginalised posterior distributions of the scattered instances          in data reduction assumptions.
+ with the ones from the original instance of SP-TW.                                As these three spectra were derived from the same under-
+      For posterior distributions previously identified as ‘well con-         lying raw observation, we assume that they should contain the
+ strained’, we find that the parameter estimates are stable against           same information on the nature of the atmosphere of WASP-
+ the perturbations of the spectrum. This is shown in the top left             39 b. Under this assumption, we do not perform additional model
+ panel of Fig. 4 by the posterior distribution of log10 pXCO2 q. In all       tuning on RU-23 and CA-24 (we show a comparison of the val-
+ cases, the shape of the posterior distribution remains close to be-          ues of ln Bm0 derived from retrievals based on each of the three
+ ing Gaussian, and the CCIs agree with the parameter estimation               spectra considered in our work in Fig. B.1). Instead, we perform
+ results retrieved from the baseline instance of SP-TW. This can              atmospheric retrievals on RU-23 and CA-24 with a homogenised
+ be explained by the fact that for all stable, well-constrained cases         setup from the model tuning on SP-TW. Figure 5 shows a com-
+ (H2 O, CO2 , and H2 S), the spectral features are mapped onto a              parison between the parameter posteriors of the molecular mix-
+ broad wavelength range (as can be seen in Fig. 3).                           ing ratios and cloud-top pressure for all three retrieval cases, as
+      Parameter estimation results identified as upper or lower lim-          well as the associated p-T profiles. A comprehensive list of all
+ its are similarly stable against these perturbations. This is illus-         parameter estimates is given Table 4.
+ trated in the top right panel of Fig. 4 for CO. As it has no sig-                 Generally, all three retrieval cases produce results that agree
+ nificant absorption features in the wavelength range of SP-TW,               within the CCI95 values. The mixing ratios of H2 O and CO2 are
+ perturbing the spectrum will have no significant influence on the            well constrained, with posterior distributions that are close to
+ parameter inference of log10 pXCO q.                                         Gaussian and a parameter estimation range that spans 0.5 to
+      Finally, we find posterior distributions and parameter esti-            1 dex. Similarly, the mixing ratios of CO, CH4 , and HCN are
+ mates that are unstable under perturbations of the spectrum. This            constrained to upper limits based on the retrieval performed on
+ is shown for SO2 in the bottom left panel of Fig. 4. The mix-                all three spectra. We note that in the case of RU-23, the upper
+ ing ratio parameter estimates of SO2 and C2 H2 depend on small               limit on CH4 is approximately one order of magnitude smaller
+ regions of the transmission spectrum. Subsequently, scattered                than in the other two cases. When comparing all three spectra
+ instances that influence these regions specifically will produce             in Fig. 1, RU-23 shows lower transit depths in the region of the
+ strong variations in the extent of the associated parameter es-              methane absorption feature at 3.4 µm, which could explain this
+ timation result. In addition to the tailed posterior distributions           reduced upper limit. Additionally, the posterior distribution of
+ described before, in the case of SO2 and C2 H2 , we find several             CO derived from RU-23 shows a stronger peak toward the upper
+ instances with narrow parameter estimates, mirroring the ‘well               edge of the parameter estimation range, indicated by the posi-
+ constrained’ mixing ratios of H2 O, CO2 , and H2 S. We also find             tively shifted median of the posterior distribution.
+ several instances representing upper limits, with broad ranges for                We find the biggest differences in the molecular mix-
+ the CCI95 and a centred median. We point out that this behaviour             ing ratios previously categorised as unstable, skewed cases
+ can also, to a lesser extend, be seen in the posterior distributions         (SO2 and C2 H2 ). In the case of C2 H2 , the tailed posterior from
+                                                                                                                       Article number, page 9 of 20
+                                                              A&A proofs: manuscript no. main
+
+
+                                               Median             CCI95             SP-TW            RU-23          CA-24
+
+
+                                                                                                                                                          8
+
+
+
+                  2          1        0   3          2        1      10               5                                                                   6
+                       log10(H2O)              log10(CO2)                     log10(H2S)
+Weighted counts
+
+
+
+
+                                                                                                                                                          log10 (p[bar])
+                                                                                                                                             Median
+                                                                                                                                             CCI95        4
+
+
+                      10          5           10          5                   10                 5
+                       log10(SO2)             log10(C2H2)                     log10(CH4)                                                                  2
+
+
+
+
+                                                                                                                                                      0
+
+                      10         5            10          5                      5           0        500    1000     1500 2000       2500      3000
+                        log10(CO)              log10(HCN)                 log10(pclouds [bar])                          T [K]
+  Fig. 5. Results of atmospheric retrieval performed on three transmission spectra derived from the same observation. Results achieved with SP-TW
+  (the spectrum produced in our work), as well as with RU-23 and CA-24 are shown in black, red, and blue, respectively. (Left) The grid of smaller
+  panels shows the marginalised posterior distributions of the molecular mixing ratios and cloud-top pressure (Right) Retrieved 4-point pressure
+  temperature profiles, where dashed lines indicate the posterior median, and shaded area the corresponding CCI95 .
+
+
+  SP-TW is contrasted by two uniform posterior distributions de-                      The retrieval of CA-24 has a broader posterior of the tempera-
+  noting upper limits of log10 pXC2 H2 q ă ´5.89 and log10 pXC2 H2 q ă                ture at the top of the atmosphere, being consistent with both an
+  ´5.36 in the case of RU-23 and CA-24, respectively. In the                          isothermal behaviour, as well as an increasing temperature pro-
+  case of SO2 , we see the largest variety in posterior behaviour.                    file. The retrieved cloud-top pressure is in close agreement for
+  The skewed posterior distribution from SP-TW is contrasted                          all three retrievals, which as a flat-opacity layer masks regions
+  by an unconstrained mixing ratio in the case of CA-24 (with                         below the value of pcloud as inaccessible for all three spectra.
+  log10 pXSO2 q ă ´4.38), and a much narrower constraint from
+  RU-23 (with log10 pXSO2 q P r´5.48, ´4.57s). For both C2 H2 and
+  SO2 , all three retrieved parameter estimates are still in agree-
+                                                                                      4.4. Limitations
+  ment in this case, but the behaviour of the associated posterior
+  distributions mirrors the unstable and skewed case identified in
+  the retrievals of the scattered instances of SP-TW (bottom left                     The range of reported mixing ratios for the atmospheric con-
+  panel of Fig. 4).                                                                   stituents of WASP-39 b is very large. An immediate compari-
+                                                                                      son between our results and previous analyses of the NIRSpec
+      We also find one case of a disagreement in the parameter esti-
+                                                                                      PRISM data set shows higher mixing ratios of the dominant at-
+  mation results, which is the mixing ratio of H2 S. For both RU-23
+                                                                                      mospheric trace species from our retrievals („ 14% H2 O and
+  and CA-24, a narrow posterior on its mixing ratio is replaced by
+                                                                                      „ 1% CO2 ). Accounting for previous analyses of HST obser-
+  a skewed distribution with with log10 pXH2 S q P r´9.77, ´3.15s
+                                                                                      vations, as well as of observations by the other instruments of
+  and with log10 pXH2 S q P r´9.25, ´2.28s, respectively. The pa-
+                                                                                      JWST shows instrument- and model-dependent discrepancies as
+  rameter estimate of H2 S from RU-23 does not overlap with the
+                                                                                      large as 5 orders of magnitude for these main trace species (e.g.
+  posterior constraints from SP-TW, although the disagreement is
+                                                                                      Tsiaras et al. 2018; Wakeford et al. 2018; Lueber et al. 2024). Ex-
+  smaller than 0.2 dex.
+                                                                                      oplanet atmospheres are inherently more complex than retrieval
+      Finally, the retrieved p-T profiles agree between all three                     models usually account for, reducing a multi-dimensional prob-
+  cases. The close-to isothermal structure in the middle of the at-                   lem into a one-dimensional atmospheric slice. In our work, we
+  mospheric domain is preserved, and all cases struggle to con-                       address the differences in characterisation results stemming from
+  strain the temperature values at the top and bottom of the atmo-                    the underlying data set through a relative result comparison from
+  sphere. We point out that the retrievals of SP-TW and RU-23 in-                     homogenised atmospheric retrievals. As such, we circumvent the
+  dicate a thermal inversion in the upper layers of the atmosphere.                   problem of disagreeing results by applying the same model setup
+  Article number, page 10 of 20
+                                S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+to data derived from the same underlying observation. We leave          1. Well constrained posteriors that are close to Gaussian dis-
+the solution to addressing this tension in results to future work.         tributions (H2 O, CO2 , and H2 S), resulting in parameter esti-
+    We do note that using homogenised atmospheric retrievals               mates which are stable under the perturbations characterised
+on all three spectra overlooks the model-tuning possibility with           by the selection of spectra we use.
+respect to RU-23 and CA-24. All transmission spectra consid-            2. Posteriors constrained by upper limits (CO and HCN), which
+ered in this work were derived from the same raw data. We there-           result in parameter estimates that are also stable under these
+fore make the assumption that the model tuning process is inde-            perturbations.
+pendent of the underlying transmission spectrum. This will not          3. Skewed posterior distributions with heavy tails
+necessarily be the case, as the model-tuning process is guided             (SO2 , C2 H2 , and CH4 ), which produce unstable parame-
+by the data. As shown in Fig. 1, the spectra show systematic               ter estimates under the cases considered in our work.
+differences, which might propagate into the molecule selection
+process. While a full comparison to a flexible model-tuning ap-             When compared to our reference of performing retrievals on
+proach is beyond the scope of this work, we note that individu-         the spectrum produced in our work (SP-TW), we find general
+alised model setups for SP-TW, RU-23, and CA-24 could pro-              agreement between the inferred parameter values of atmospheric
+duce a smaller range of overlapping molecular constituents. An          retrievals performed on different instances of the transmission
+example of this is the unconstrained nature of the C2 H2 posterior      spectrum of WASP-39 b. However, we emphasise the impact of
+distribution in both the case of the RU-23 and CA-24 retrieval.         unstable posterior distributions on the interpretation of these pa-
+                                                                        rameter constraints. Heavily skewed parameter posteriors, from
+    We also note that our work does not address the importance
+                                                                        which small credible intervals (CIs), such as a ‘1 σ’-equivalent,
+of individual data reduction steps on the results of atmospheric
+                                                                        are derived can provide a misleading sense of accuracy in the
+retrievals. Previous work has reported on the impact of using dif-
+                                                                        inferred values. Directly calculating CIs can reveal these tails
+ferent data reduction pipelines (e.g. Mugnai et al. 2024; Powell
+                                                                        clearly, and help identify unstable forward model parameters.
+et al. 2024; Davenport et al. 2025). Our work highlights the dif-
+ferences in parameter estimates from spectra independently de-
+rived using the same pipeline. Follow-up investigations into the        Data and software statement
+importance of individual steps during data reduction could pro-
+vide even more insights into the stability of atmospheric retrieval     An online repository with all data products produced and used
+posteriors.                                                             in this work, as well as supplementary plots, can be found
+    Finally, as the parameter estimation ‘uncertainty’ represents       at https://doi.org/10.5281/zenodo.15697940). We also
+a subjective choice of the credible interval size, we caution           gratefully acknowledge the use of open-source packages for
+against over-interpreting disagreements on the level of ‘1 σ’. As       the Python programming language: corner (Foreman-Mackey
+illustrated in Sect. 4.1, skewed posterior distributions will result    2016), matplotlib (Hunter 2007), numpy (Harris et al. 2020),
+in much broader directly calculated ‘σ-equivalent’ CCIs, com-           scipy (Virtanen et al. 2020).
+pared to values scaled from ‘1 σ’.                                      Acknowledgements. We would like to thank the anonymous referee for their in-
+                                                                        sightful comments and feedback. S. Schleich thanks J. Davey for an insightful
+                                                                        discussion on error bar asymmetries in atmospheric retrievals, and K. H. Yip for
+                                                                        insights on distributions distance metrics. This project was funded by the FGGA
+5. Conclusion                                                           Emerging Field Grant 2021. We acknowledge financial support by the Univer-
+                                                                        sity of Vienna and Österreichische Forschungsgemeinschaft (ÖFG). This work
+Parameter estimation processes in Bayesian inference networks           is based in part on observations made with the NASA/ESA/CSA James Webb
+are guided by observational data. In this work, we investigated         Space Telescope. The data were obtained from the Mikulski Archive for Space
+the impact of data perturbations on the retrieval posteriors of at-     Telescopes at the Space Telescope Science Institute, which is operated by the
+                                                                        Association of Universities for Research in Astronomy, Inc., under NASA con-
+mospheric parameters from the transmission spectrum of the hot          tract NAS 5-03127 for JWST. These observations are associated with program
+Jupiter WASP-39 b.                                                      #1366. The authors acknowledge the Transiting Exoplanet Community Early Re-
+    We produced a transmission spectrum from a NIRSpec                  lease Science Program team for developing their observing program with a zero-
+PRISM observation of WASP-39 b, and selected an atmospheric             exclusive-access period. The computational results have been achieved in part
+                                                                        using the Austrian Scientific Computing (ASC) infrastructure.
+forward model based on this data set. From a baseline model
+containing absorption contributions of H2 O, CO2 , CO, and CH4 ,
+we construct a fiducial model with additional contributions from
+H2 S, SO2 , C2 H2 , and HCN. To investigate the reliability of the      References
+reported parameter posteriors, we performed homogenised at-
+                                                                        Abel, M., Frommhold, L., Li, X., & Hunt, K. L. C. 2011, J. Phys. Chem. A, 115,
+mospheric retrievals on several additional transmission spectra            6805
+of WASP-39 b. We performed these retrievals on self-scattered           Abel, M., Frommhold, L., Li, X., & Hunt, K. L. C. 2012, The Journal of Chemi-
+instances of the transmission spectrum produced in our work,               cal Physics, 136, 044319
+which mimics potentially random variations caused by assump-            Adam, A. Y., Yachmenev, A., Yurchenko, S. N., & Jensen, P. 2019, J. Phys.
+                                                                           Chem. A, 123, 4755
+tions made during data reduction. We also used two previously           Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023, Nature, 614, 653
+published transmission spectra of WASP-39 b, which were de-             Al-Refaie, A. F., Changeat, Q., Venot, O., Waldmann, I. P., & Tinetti, G. 2022,
+rived from the same underlying observation. We find that sev-              ApJ, 932, 123
+eral forward model parameters (the planetary reference radius,          Al-Refaie, A. F., Changeat, Q., Waldmann, I. P., & Tinetti, G. 2021, ApJ, 917,
+                                                                           37
+cloud-top pressure, and p-T profile) show no significant varia-         Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023, Nature, 614, 664
+tions under the perturbations of the transmission spectrum. The         August, P. C., Bean, J. L., Zhang, M., et al. 2023, ApJL, 953, L24
+p-T profile is well constrained in the probed region of the atmo-       Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., & Naumenko, O. V. 2016,
+sphere. The retrieved temperature values at the top and bottom             MNRAS, 460, 4063
+of the atmospheric domain are unconstrained.                            Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS, 437, 1828
+                                                                        Barstow, J. K., Changeat, Q., Garland, R., et al. 2020, MNRAS, 493, 4884
+    In the parameter posteriors of the molecular mixing ratios,         Barstow, J. K. & Heng, K. 2020, Space Sci. Rev., 216, 82
+we identify three types of behaviour:                                   Bell, T. J., Ahrer, E.-M., Brande, J., et al. 2022, JOSS, 7, 4503
+
+                                                                                                                      Article number, page 11 of 20
+                                                               A&A proofs: manuscript no. main
+
+Table 4. Estimated parameters for atmospheric retrievals performed on the spectra used in this work.
+
+
+                                                                                       Input spectrum
+ Parameter           Unit
+                                              SP-TW                                         RU-23                                         CA-24
+                                  95% CCI                 Median               95% CCI                 Median                95% CCI                 Median
+ Rp                  RJ         r1.21, 1.29s       1.26                       r1.19, 1.28s      1.24                       r1.22, 1.30s                1.26
+ log10 pCO2 q        -        r´2.23, ´1.86s      ´2.05                     r´2.51, ´1.99s      ´2.26                    r´2.60, ´1.78s               ´2.24
+ log10 pCOq          -        r´11.74, ´2.74s     ´7.24                     r´11.63, ´2.46s     ´5.68                    r´11.63, ´2.68s              ´7.11
+ log10 pH2 Oq        -        r´1.04, ´0.75s      ´0.87                     r´1.34, ´0.95s      ´1.15                    r´1.04, ´0.69s               ´0.87
+ log10 pCH4 q        -        r´11.78, ´5.28s     ´8.40                     r´11.84, ´6.66s     ´9.43                    r´11.69, ´5.69s              ´8.81
+ log10 pH2 Sq        -        r´2.97, ´2.05s      ´2.49                     r´9.77, ´3.15s      ´3.79                    r´9.25, ´2.28s               ´2.95
+ log10 pSO2 q        -        r´10.46, ´3.96s     ´4.66                     r´5.48, ´4.57s      ´5.03                    r´11.55, ´4.38s              ´6.85
+ log10 pHCNq         -        r´11.75, ´4.48s     ´8.39                     r´11.74, ´4.42s     ´7.93                    r´11.51, ´3.55s              ´7.09
+ log10 pC2 H2 q      -        r´9.99, ´4.30s      ´4.86                     r´11.76, ´5.89s     ´8.71                    r´11.76, ´5.36s              ´8.73
+ log10 ppcloud q     bar       r´3.27, 0.88s      ´1.18                      r´3.65, 0.88s      ´1.28                     r´3.20, 0.86s               ´1.09
+ T p0                K        r366.33, 2841.23s 1407.14                     r571.13, 2901.82s 1874.77                    r481.25, 2805.83s           1615.97
+ T p1                K        r711.31, 1296.84s  912.26                     r607.68, 895.15s   729.77                    r446.74, 1088.07s            732.90
+ T p2                K        r440.38, 909.23s   700.23                     r321.21, 650.24s   450.71                    r497.63, 1128.41s            789.30
+ T p3                K        r1554.85, 2965.68s 2402.63                    r1427.31, 2962.16s 2382.54                   r486.12, 2617.69s           1462.25
+
+Notes. SP-TW, RU-23, and CA-24 refer to the transmission spectra presented in this work, Rustamkulov et al. (2023), and Carter & May et al.
+(2024), respectively. The reported values for individual parameters are given as a 95% centred credible interval, followed by the median value.
+The pressure nodes associated with the four temperature values are located at log10 pp rbarsq “ t1, ´3, ´7, ´9u.
+
+
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023, Nature, 623, 709              Horne, K. 1986, PASP, 98, 609
+Benneke, B. & Seager, S. 2013, The Astrophysical Journal, 778, 153                  Hunter, J. D. 2007, Computing in Science & Engineering, 9, 90
+Birkmann, S. M., Ferruit, P., Giardino, G., et al. 2022, A&A, 661, A83              Jakobsen, P., Ferruit, P., de Oliveira, C. A., et al. 2022, A&A, 661, A80
+Blecic, J., Dobbs-Dixon, I., & Greene, T. 2017, ApJ, 848, 127                       JWST Transiting Exoplanet Community Early Release Science Team, Ahrer, E.-
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014, A&A, 564, A125                  M., Alderson, L., et al. 2023, Nature, 614, 649
+Burnham, K. P. & Anderson, D. R. 2004, Sociological Methods & Research, 33,         Kass, R. E. & Raftery, A. E. 1995, Journal of the American Statistical Associa-
+   261                                                                                 tion, 90, 773
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2024, JWST Calibration           Keers, R. E., Shapiro, A. I., Kostogryz, N. M., et al. 2024, ApJL, 977, L7
+   Pipeline, Zenodo                                                                 Kempton, E. M.-R., Zhang, M., Bean, J. L., et al. 2023, Nature, 620, 67
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, A&A, 623, A161                    Kreidberg, L. 2015, PASP, 127, 1161
+Carter, A. L., May, E. M., Espinoza, N., et al. 2024, Nat Astron, 8, 1008           Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS, 216, 15
+Changeat, Q., Al-Refaie, A. F., Edwards, B., Waldmann, I. P., & Tinetti, G. 2021,   Lueber, A., Novais, A., Fisher, C., & Heng, K. 2024, A&A, 687, A110
+   ApJ, 913, 73                                                                     Lustig-Yaeger, J., Fu, G., May, E. M., et al. 2023, Nature Astronomy, 1
+Changeat, Q., Edwards, B., Waldmann, I. P., & Tinetti, G. 2019, ApJ, 886, 39        MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020, ApJ, 893, L43
+Chubb, K. L., Rocchetto, M., Yurchenko, S. N., et al. 2021, A&A, 646, A21           Madhusudhan, N. 2019, ARA&A, 57, 617
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020, MNRAS, 493, 1531               Madhusudhan, N., Sarkar, S., Constantinou, S., et al. 2023, ApJL, 956, L13
+Claret, A. 2000, A&A, 363, 1081                                                     Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015, A&A, 573, A90
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019, MNRAS, 490, 4638               Mancini, L., Esposito, M., Covino, E., et al. 2018, A&A, 613, A41
+Constantinou, S., Madhusudhan, N., & Gandhi, S. 2023, ApJ, 943, L10                 Mant, B. P., Yachmenev, A., Tennyson, J., & Yurchenko, S. N. 2018, MNRAS,
+Cox, A. N. 2015, Allen’s Astrophyiscal Quantities (Springer)                           478, 3220
+Davenport, B., Kempton, E. M.-R., Nixon, M. C., et al. 2025, The Astrophysical      Mollière, P., Molyarova, T., Bitsch, B., et al. 2022, ApJ, 934, 74
+   Journal Letters, 984, L44                                                        Moran, S. E., Stevenson, K. B., Sing, D. K., et al. 2023, ApJL, 948, L11
+Davey, J. J., Yip, K. H., Al-Refaie, A. F., & Waldmann, I. P. 2025, MNRAS, 536,     Morello, G., Dyrek, A., & Changeat, Q. 2022, MNRAS, 517, 2151
+   2618                                                                             Morello, G., Tsiaras, A., Howarth, I. D., & Homeier, D. 2017, AJ, 154, 111
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51                         Mugnai, L. V., Swain, M. R., Estrela, R., & Roudier, G. M. 2024, MNRAS, 531,
+Edwards, B. & Changeat, Q. 2024, ApJL, 962, L30                                        35
+Edwards, B., Changeat, Q., Mori, M., et al. 2021, AJ, 161, 44                       Murphy, M. M., Beatty, T. G., Welbanks, L., & Fu, G. 2025, AJ, 169, 286
+Edwards, B., Tsiaras, A., Changeat, Q., & Yip, K. H. 2024, RAS Techniques and       Niraula, P., de Wit, J., Gordon, I. E., Hargreaves, R. J., & Sousa-Silva, C. 2023,
+   Instruments, 3, 415                                                                 ApJL, 950, L17
+Espinoza, N. & Jones, K. 2021, AJ, 162, 165                                         Niraula, P., de Wit, J., Gordon, I. E., et al. 2022, Nat Astron, 6, 1287
+Faedi, F., Barros, S. C. C., Anderson, D. R., et al. 2011, A&A, 531, A40            Nixon, M. C., Welbanks, L., McGill, P., & Kempton, E. M.-R. 2024, ApJ, 966,
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023, Nature, 614, 670              156
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS, 398, 1601                      Pluriel, W., Leconte, J., Parmentier, V., et al. 2022, A&A, 658, A42
+Fletcher, L. N., Gustafsson, M., & Orton, G. S. 2018, ApJS, 235, 24                 Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al. 2018, MNRAS, 480, 2597
+Foreman-Mackey, D. 2016, JOSS, 1, 24                                                Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024, Nature, 626, 979
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman, J. 2013, PASP, 125,           Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ, 853, 122
+   306                                                                              Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010, JQSRT, 111, 2139
+Fortney, J. J., Dawson, R. I., & Komacek, T. D. 2021, JGR Planets, 126,             Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023, Nature, 614, 659
+   e2020JE006629                                                                    Saba, A., Tsiaras, A., Morvan, M., et al. 2022, AJ, 164, 2
+Fu, G., Stevenson, K. B., Sing, D. K., et al. 2025, ApJ, 986, 1                     Sarkar, S. & Madhusudhan, N. 2021, MNRAS, 508, 433
+Gardner, J. P., Mather, J. C., Abbott, R., et al. 2023, PASP, 135, 068001           Sarkar, S., Madhusudhan, N., Constantinou, S., & Holmberg, M. 2024, MNRAS,
+Gelman, A., Hwang, J., & Vehtari, A. 2014, Stat Comput, 24, 997                        531, 2731
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al. 2022, JQSRT, 277, 107949   Schleich, S., Boro Saikia, S., Changeat, Q., et al. 2024, A&A, 690, A336
+Grant, D. & Wakeford, H. R. 2022, Zenodo                                            Schmidt, S. P., MacDonald, R. J., Tsai, S.-M., et al. 2025 [arXiv:2501.18477]
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. 2020, Nature, 585, 357   Tennyson, J., Yurchenko, S. N., Al-Refaie, A. F., et al. 2020, JQSRT, 255, 107228
+
+Article number, page 12 of 20
+                                    S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature, 617, 483
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, AJ, 155, 156
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al. 2016, MNRAS, 459,
+   3890
+Vehtari, A., Gelman, A., & Gabry, J. 2017, Stat Comput, 27, 1413
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020, Nat Methods, 17, 261
+Voyer, M., Changeat, Q., Lagage, P.-O., et al. 2025, ApJL, 982, L38
+Wakeford, H. R., Sing, D. K., Deming, D., et al. 2018, AJ, 155, 29
+Waldmann, I. P., Tinetti, G., Rocchetto, M., et al. 2015, ApJ, 802, 107
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019, ApJL, 887, L20
+Welbanks, L., McGill, P., Line, M., & Madhusudhan, N. 2023, AJ, 165, 112
+Welbanks, L., Nixon, M. C., McGill, P., et al. 2025 [arXiv:2504.21788]
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., & Waldmann, I. P. 2017,
+   A&A, 605, A95
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., & Tennyson, J. 2020, MNRAS,
+   496, 5282
+
+
+
+
+                                                                                                                     Article number, page 13 of 20
+                                                        A&A proofs: manuscript no. main
+
+Appendix A: Opacity sources                                                the standard AIC for small sample sizes (n ă 40K, Burnham &
+                                                                           Anderson 2004). Like the Bayes factor, the Ψ is a relative met-
+Table A.1. References for opacity data used in this work.
+                                                                           ric, but uses a point-estimate (the maximised likelihood) rather
+                                                                           then the marginalised likelihood value of each model. In our
+                                                                           model ensemble, we evaluate ∆m “ Ψmin ´ Ψi , where Ψmin is the
+    Name                             Reference                             minium cAIC value within the ensemble, and Ψm the cAIC value
+                        Molecular cross-sections                           for the model Mm . Following the prescription of Burnham & An-
+                                                                           derson (2004), we judge that models with values of ∆m ă 2 have
+    CH3                         Adam et al. (2019)                         considerable support compared to the model with Ψmin (translat-
+    CH4                       Yurchenko et al. (2017)                      ing into a likelihood ratio of approximately 1:3).
+    C2 H2                       Chubb et al. (2020)                             Lastly, we calculate the reduced χ-square metric, χ̄2ν , con-
+    C2 H4                       Mant et al. (2018)                         nected to each model. As with Ψ, χ̄2ν represents a model per-
+    CO                            Li et al. (2015)                         formance metric judged on a point-estimate as a result of the
+    CO2                       Yurchenko et al. (2020)                      inference process. In our case, we calculate χ̄2ν for the median
+    HCN                         Barber et al. (2014)                       model,
+    H2 O                      Polyansky et al. (2018)
+                                                                                       n
+    H2 S                       Azzam et al. (2016)                                  1 ÿ pOi ´ M̄i q2
+    NH3                         Coles et al. (2019)                        χ̄2ν “    ¨               ,                                     (B.3)
+                                                                                    ν i“1   σ2i
+    SO2                       Underwood et al. (2016)
+                   Collision-induced absorption (CIA)                      where pOi , M̄i , σ2i q represent the measurement, median model
+                                                                           value, and variance associated with data point i, n represents the
+    H2 – H2           Abel et al. (2011); Fletcher et al. (2018)           sample size, and ν “ n ´ K the degrees of freedom of a model
+    H2 – He                       Abel et al. (2012)                       with K free parameters. Compared to the other two metrics, χ̄2ν is
+                                                                           an absolute metric measuring the weighted sum of square devi-
+                                                                           ations normalised to the number of degrees of freedom for each
+                                                                           model. A summary of the individual model tuning metric values
+Appendix B: Model tuning process and metrics                               used in our work is provided in Table B.1. In total, we run 23
+The baseline for our atmospheric forward model contains                    retrievals during the model tuning.
+opacity contributions from CIA of H2 – H2 and H2 – He pairs,                    We point out that a bottom-up model parameter space se-
+Rayleigh scattering of all molecules, a flat-opacity cloud deck,           lection stands in contrast to the top-down model tuning process
+and molecular absorption from H2 O, CO2 , CO, and CH4 . We as-             described in Benneke & Seager (2013). Adding contributions to
+sign the index ‘0’ to the baseline model, M0 . This model is               a small baseline model can exacerbate the value of the Bayes
+extended through an investigation into model preference under              factor and lead to the spurious identification of molecules (Wel-
+variations of the considered molecular species.                            banks et al. 2025). Our model tuning process starts from a con-
+    We evaluate the preference of individual models using mul-             strained set of molecules based on prior analyses of WASP-39 b
+tiple metrics. Firstly, we consider the Bayes factor, Bm0 , be-            (e.g. Tsiaras et al. 2018, Wakeford et al. 2018, JTERS23). We
+tween forward models including new molecules, and the base-                then evaluate necessary changes to the small baseline model.
+line model,                                                                This model extension process does indeed lead to large changes
+                                                                           in the Bayes factor (Table B.1). However, we supplement our ini-
+            Em
+Bm0 “          .                                                   (B.1)   tial selection by an analysis of the model performance containing
+            E0                                                             all iterations of the molecules selected in the first step. With this,
+In this equation, E0 and Em represent the Bayesian evidence of             we confirm that a step-by-step extended model is still preferred
+the baseline model, and the extended model, respectively. We               over the initial baseline to a sufficiently large degree. Addition-
+evaluate the natural logarithm of the Bayes factor, ln Bm0 , based         ally, the Bayes factor is also a purely relative metric. The values
+on the formalism suggested in Kass & Raftery (1995), which                 of ln Bm0 for models 18, 19, 20, and 21 can be compared with
+compares the posterior odds of two models under the assumption             model 22 to look at this selection from a top-down view.
+of equal prior odds of the models. The threshold values associ-                 The tuning process we perform in our work is also anchored
+ated with this are given in Table 3. If an extended forward model          to the data set it is performed on. In Fig. B.1, we show the val-
+shows ln Bm0 ą 3 (corresponding to a posterior odds ratio of               ues of ln Bm0 for model cases run on RU-23 and CA-24. We find
+more than 20:1), we consider it as significant in our selection            that, while the relative behaviour of all three Bayes factor cases
+process and therefore include it in our finalised model setup.             shows similar increases for the same models, the absolute values
+    Secondly, we compare the corrected Akaike Information Cri-             of ln Bm0 are significantly smaller for the retrievals performed
+terion (cAIC, henceforth referred to as Ψ) values for all models,          on CA-24. The overlapping favoured model setup cases based
+                                                                           on each of the input spectra share the inclusion of H2 S and SO2 .
+                              2KpK ` 1q                                    Only model comparisons based on SP-TW and RU-23 addition-
+Ψ “ ´2 logpL̂q ` 2K `                   ,                          (B.2)
+                              n´K´1                                        ally favour the inclusion of C2 H2 and HCN. However, as all three
+                                                                           spectra considered in our work are based on the same underlying
+where n is the sample size (number of transmission spectrum
+                                                                           observation, we assume that they contain the same information
+data points in our case), K is the number of free parameters (be-
+                                                                           about the nature of the atmosphere of WASP-39 b. Therefore, we
+tween 9 and 14 for the models we consider), and L̂ the max-                use the model setup selected from the model tuning performed
+imised log-likelihood3 . Ψ provides a second-order correction to           on SP-TW (model M22 ) homogeneously in the comparison with
+3
+   We note that multinest reports the maximised log-likelihood             retrievals performed on RU-23 and CA-24. A comprehensive list
+values as part of the sampling run summary statistics in                   of all values for the evidence of each model, ln E, can be found
+[root]summary.txt (Feroz et al. 2009; Buchner et al. 2014).                in the associated online repository.
+Article number, page 14 of 20
+                                    S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+ Table B.1. Model evaluation metrics for the model tuning process based on the SP-TW data set.
+
+
+   ID                     Model description                 ln E            ln Bm0          Ψ            ∆m              # FP            χ̄2ν
+                                                                   Initial opacity search
+   0              Baseline (CO, CO2 , CH4 , H2 O)           642.02          –               -1306.02     55.00           10              3.26
+   1                      Removed CO                        634.52          -7.50           -1304.88     56.14           9               3.26
+   2                      Removed H2 O                      515.48          -126.54         -1063.76     297.26          9               6.00
+   3                      Removed CH4                       642.73          0.71            -1309.45     51.57           9               3.21
+   4                      Removed CO2                       193.96          -448.06         -423.07      937.95          9               13.28
+   5                        Added SO2                       647.65          5.63            -1323.51     37.51           11              3.06
+   6                        Added H2 S                      661.40          19.38           -1350.08     10.95           11              2.75
+   7                       Added HCN                        647.20          5.18            -1322.10     38.92           11              3.08
+   8                       Added C2 H2                      648.95          6.92            -1321.43     39.60           11              3.09
+   9                       Added C2 H4                      640.31          -1.72           -1303.85     57.17           11              3.29
+   10                      Added CH3                        641.84          -0.18           -1303.80     57.22           11              3.29
+   11                      Added NH3                        641.02          -1.00           -1303.70     57.32           11              3.29
+                                                     Combinations of {C2 H2 , H2 S, HCN, SO2 }
+   12                 Added {H2 S, HCN}                     663.67          21.65           -1348.69     12.33           12              2.77
+   13                  Added {H2 S, SO2 }                   662.52          20.49           -1353.36     7.66            12              2.72
+   14                 Added {HCN, SO2 }                     651.16          9.14            -1329.87     31.15           12              2.99
+   15                 Added {C2 H2 , SO2 }                  656.27          14.24           -1345.07     15.95           12              2.81
+   16                 Added {C2 H2 , HCN}                   649.54          7.52            -1327.72     33.30           12              3.02
+   17                 Added {C2 H2 , H2 S}                  663.65          21.63           -1354.81     6.21            12              2.70
+   18               Added {H2 S, SO2 , HCN}                 664.08          22.06           -1351.26     9.76            13              2.74
+   19               Added {C2 H2 , HCN, SO2 }               657.63          15.60           -1344.19     16.83           13              2.83
+   20               Added {C2 H2 , H2 S, SO2 }              666.06          24.03           -1361.02     –               13              2.63
+   21               Added {C2 H2 , H2 S, HCN}               664.01          21.99           -1352.96     8.06            13              2.72
+   22             Added {C2 H2 , H2 S, HCN, SO2 }           665.88          23.85           -1358.32     2.70            14              2.66
+
+ Notes. The columns show the ID and corresponding molecular inventory of the forward models used for model tuning. The Bayesian evidence
+ (ln E) is used to calculate the Bayes factor (ln Bm0 ) in reference to the baseline model (M0 ). The cAIC (Ψ) is used to calculate the relative metric
+ ∆m “ Ψmin ´ Ψm (where Ψmin corresponds to M20 ). The last two columns indicate the number of free parameters in the model, as well as the
+ reduced χ-square metric (χ̄2ν ) of the median model.
+
+
+        25    SP-TW
+              RU-23
+        20    CA-24
+        15
+lnBm0
+
+
+
+
+        10
+         5
+         0
+              0    1     2     3     4     5     6      7     8       9 10 11 12 13 14 15 16 17 18 19 20 21 22
+                                                                        Case number
+ Fig. B.1. Values of the Bayes factor, ln Bm0 , for all model setups considered in this work based on the data set SP-TW (black), RU-23 (red),
+ and CA-24 (blue). All Bayes factors are computed in reference to the baseline model (M0 , see also Table B.1). Values of ln Bm0 are cut off for
+ readability, and dotted lines are inserted as visual guides. The grey areas marked in the figure denote, in decreasing opacity, the Bayes factor
+ threshold values given in Table 3.
+
+
+
+
+                                                                                                                        Article number, page 15 of 20
+                                                                            A&A proofs: manuscript no. main
+
+    Appendix C: Comparison of marginalised posteriors from scattered instances of SP-TW
+
+
+
+
+                         1.2        1.3           3              2            1     10           5             1.5        1.0     0.5                     10.0 7.5 5.0
+                               Rp                          log10(CO2)                    log10(CO)                     log10(H2O)                            log10(CH4)
+Weighted counts
+
+
+
+
+                     6           4        2           10                5           10           5                   10.0 7.5 5.0                  0       2         4              6
+                           log10(H2S)                      log10(SO2)                    log10(HCN)                    log10(C2H2)                     log10(pclouds [Pa])
+                                                                                                                                                               Marg. posterior
+                                                                                                                                                               CCI95
+                                                                                                                                                               SP-TW
+
+                                                                                                                                                           Scattered instances
+                                                                                                                                                                S0          S5
+                                                                                                                                                                S1          S6
+                                                                                                                                                                S2          S7
+                                                                                                                                                                S3          S8
+                                                                                                                                                                S4          S9
+                      1000       2000     3000         1000         2000           500       1000       1500         1000     2000          3000
+                               Tp0                            Tp1                            Tp2                            Tp3
+    Fig. C.1. Same as Fig. 4, but for the marginalised posterior distributions of all parameters.
+
+    Table C.1. p-value of the K-S statistic for all marginalised posterior distributions from retrievals of scattered instances of SP-TW.
+
+
+                                                                                         log10 ppKS q
+                      Rp         CO2       CO         H2 O      CH4         H2 S     SO2        HCN        C2 H2       pcloud        T p0          T p1         T p2         T p3
+           0         -45.1          –     -76.0        –       -138.9         –     -144.0      -59.4          –       -1.5      -16.9             -23.5          –         -10.3
+           1         -40.0          –     -75.5        –       -141.2         –     -145.4      -55.0          –       -1.9      -16.9             -24.5          –          -9.6
+           2         -41.3          –     -77.8        –       -141.1         –     -140.3      -51.5          –       -1.5      -17.1             -25.0          –          -9.8
+           3         -41.4          –     -76.0        –       -142.0         –     -141.0      -54.0          –       -2.7      -16.2             -22.6          –         -10.0
+           4         -44.1          –     -78.1        –       -140.2         –     -142.2      -57.2          –       -2.2      -16.1             -24.1          –         -10.3
+           5         -42.6          –     -75.1        –       -141.5         –     -144.1      -52.9          –       -1.7      -20.1             -23.3          –         -10.5
+           6         -43.0          –     -75.2        –       -141.0         –     -143.3      -53.6          –       -1.7      -18.9             -24.2          –          -9.7
+           7         -43.7          –     -76.6        –       -140.5         –     -140.7      -54.9          –       -1.5      -19.3             -23.1          –         -10.4
+           8         -39.2          –     -74.7        –       -140.7         –     -144.5      -54.4          –       -1.2      -20.4             -22.1          –         -10.3
+           9         -43.1          –     -77.3        –       -144.2         –     -139.6      -54.3          –       -1.8      -16.6             -22.4          –         -10.4
+
+    Notes. Two-sample K-S statistics are calculated between the marginalised posteriors of the original instance of SP-TW, and of the scattered
+    instances for each parameter. We have used the resample_equal() method as implemented in the nestle Python package to resample the
+    samples to have equal weightsa . Values reported in the table are the base-10 logarithm of the p-value associated with the K-S statistic, where
+    empty entries correspond to values of pKS “ 0.
+      a
+                  https://github.com/kbarbary/nestle
+
+
+
+
+    Article number, page 16 of 20
+                                S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+Appendix D: Data reduction
+                                                                                             60     Full-well
+To perform end-to-end data reduction, we use the open-source                                        60%                                 Group 1
+data reduction pipeline Eureka!4 (Bell et al. 2022). Eureka!                                 40
+acts as both a wrapper for the official jwst pipeline (Bushouse
+                                                                                             20
+
+
+
+
+                                                                        Countrate [103 DN]
+et al. 2024), as well as a framework to perform light-curve fit-
+ting. It has been used to successfully perform data reduction and                             0
+spectra extraction on several JWST observations, including the
+observations conducted during the ERS programme (e.g. Ahrer                                  60
+                                                                                                                                        Group 5
+et al. 2023; Alderson et al. 2023; Feinstein et al. 2023; Rus-                               40
+tamkulov et al. 2023), and multiple other exoplanets (e.g. August
+et al. 2023; Bell et al. 2023; Kempton et al. 2023; Lustig-Yaeger                            20
+et al. 2023; Moran et al. 2023; Dyrek et al. 2024). Eureka! is
+also highly modular, supporting the fine-tuning of data reduction                             0 0          100   200       300       400          500
+steps to ensure optimal precision in the reduced data products.                                                  Detector x [px]
+     Stage 1 of Eureka! acts mostly as a wrapper for steps from
+the official jwst pipeline, which performs ramp-to-slope fitting.       Fig. D.1. Median signal for row 16, showing dispersion-direction pixel
+Unless otherwise stated, we use the standard steps recommended          position on the x-axis, and received signal in DN on the y-axis, for the
+for this stage, with the version jwst=1.8.2. We deviate from it         first (top panel) and fifth (bottom panel) group. The solid black line de-
+by using a 10 σ threshold for the jump_rejection step, instead          notes the full-well value, while the dashed black line marks the 60 %
+of the more constraining default threshold of 4 σ. As pointed by        saturation threshold. The blue shaded area indicates the range in disper-
+JWST Transiting Exoplanet Community Early Release Science               sion direction that falls above the 60 % saturation threshold.
+Team et al. (2023) (referred to as JTERS23 from here onwards)
+and Rustamkulov et al. (2023), a threshold this small, combined
+with the small number of groups for this observation, leads to
+                                                                        tion of column 162, which oscillates around our limit and was
+excessive fractions of detector pixels being flagged as outliers.
+                                                                        included in our accepted range for consistency). We perform a
+We therefore choose the larger threshold of 10 σ. Additionally,
+                                                                        double-iteration outlier-rejection step along the time axis with
+we perform the group-level background subtraction (GLBS) step
+                                                                        a threshold of 5 σ, and follow the optimal spectral extraction
+introduced in Eureka! v0.7, to account for 1/f-noise introduced
+                                                                        routine included in Eureka!. For this, we use an aperture with
+during the detector read-out (JTERS23). We mask several pixel
+                                                                        a half-width of 6 pixels, centred at row 16, and a background
+coordinates by hand that have, in this step and at time of data
+                                                                        half-width of 9 pixels. We find to be the best combination in an
+reduction, not yet been flagged as bad pixels5 . The background
+                                                                        effort to keep the spectral aperture half-width as large as possi-
+region for this step is defined as being outside of y P r5; 22s. For
+                                                                        ble (Horne 1986), while maximising the overall precision of the
+the background, we fit a second-order polynomial, with an out-
+                                                                        spectrum. We construct the spatial profile through the median
+lier rejection threshold of 5 σ. We skip the refpix step, as there
+                                                                        frame, and perform outlier rejection with thresholds of 10 σ dur-
+are no reference pixels in this sub-array of the detector (Birk-
+                                                                        ing the construction of the spatial profile, and a 60 σ during the
+mann et al. 2022), as well as the gain_scale step, as the rel-
+                                                                        optimal spectral extraction.
+ative flux-measurements of interest here do not necessitate flux
+calibration.
+     Similarly to stage 1, stage 2 of Eureka! is primarily a
+                                                                        Appendix D.1: Extraction of spectroscopic LCs
+wrapper for the underlying jwst pipeline, which performs ad-
+ditional calibration and unit conversion steps. Notably, we skip
+the flat_field step, which at the time of our data reduction did        In stage 4, we restrict the data to wavelengths below 5.3 µm,
+not properly work due to incomplete reference files (e.g. Alder-        as the throughput becomes negligible beyond this wavelength
+son et al. 2023; Sarkar et al. 2024) We also skip the photom            regime (Jakobsen et al. 2022). We perform a final round of
+(count-rate to flux-density conversion) and extract_1d steps            outlier-rejection in the temporal direction in this stage, using a
+(1D signal extraction), which are not necessary for our purposes.       rolling median from a box-car filter with a width of 100 data
+     In stage 3, we constrain the spectral data in the dispersion       points and a rejection threshold of 5 σ, using a maximum of 10
+direction within the range x P r160; 512s. We do this to exclude        iterations. To identify outliers in the expected precision of the
+the saturated lower end of the spectrum. Saturation in the wave-        spectroscopic light-curves, we compare the median absolute de-
+length region was intentionally achieved to increase the signal-        viation (MAD) value for each individual light-curve extracted
+to-noise ratio (S/N) for longer wavelengths (JTERS23). We de-           by Eureka! to simulations performed with the JWST Exoplanet
+fine the saturation threshold conservatively as 60% of the full-        Simulator (JexoSim, Sarkar & Madhusudhan 2021). We per-
+well capacity, to avoid potentially strong influences of the de-        form a noise-budget simulation including all noise-sources con-
+tector non-linearity. This is illustrated in Fig. D.1, which shows      sidered in JexoSim and 10 realisations. We use a simulation
+the mean count-rate after the first and fifth group the observation     setup according the actual observational parameters, including
+for detector row 16, which receives the majority of the signal.         NIRSpec PRISM instrument setup with 5 groups per integra-
+As visible in this figure, the median signal over all integrations      tion and a fixed-bin size of one pixel. System parameters are
+indicates that the columns below y “ 160 are above this thresh-         queried within JexoSim. We then compare the calculated spec-
+old, which is where we set the lower limit (we note the excep-          troscopic precision for our data reduction with the noise-budget
+                                                                        from JexoSim, and flag individual detector-column positions ex-
+4
+   Version 0.10.dev0+g3c10926.d20230426                                 ceeding a threshold of 1.75 times the photon-noise as deviations.
+5
+   We refer to the online repository for this publication for           These detector-level channels are excluded from further analy-
+the corresponding pixel map: https://doi.org/10.5281/zenodo.            sis. We show this in Fig. D.2. The integrated white-light curve is
+15697941                                                                constructed by excluding these flagged detector columns, and
+                                                                                                                          Article number, page 17 of 20
+                                                        A&A proofs: manuscript no. main
+
+                                                                           Table D.1. Light-curve fitting parameters
+
+
+                                                                            Parameter       Unit        Prior / Value             Application
+                                                                                                   Astrophysical model
+                                                                            Rp              RJ      Np0.148, 0.0152 q                   all
+                                                                            t0               d      Up59770.81, 59770.86q             white
+                                                                            i               deg      Np87.83, 0.252 q                 white
+                                                                            a               R˚        Np11.4, 12 q                    white
+                                                                            P                d         4.0552765                      fixed
+                                                                            e                –              0                         fixed
+                                                                            ω                –             90                         fixed
+                                                                                                    Systematics model
+Fig. D.2. Spectroscopic light-curve precision, showing wavelength (in       c0               –          Np1, 0.052 q                   all
+µm) on the x-axis, and the median-absolute deviation (MAD, in ppm)          c1               –          Np0, 0.012 q                   all
+on the y-axis. The MAD-values from our data reduction (blue points)         c2               –          Np0, 0.012 q                   all
+are compared to the photon-noise contribution (grey solid line) from
+a JexoSim simulation. The black solid line shows the corresponding         Notes. For the application of our combined model parameters, ‘all’
+full noise-budget, and the grey dashed line represents twice the photon-   refers to the parameter being free in both the fitting routines for the
+noise contribution. Individual channels deviation by a factor of 1.75      spectroscopic and white light-curves; ‘white’ refers to the parameter
+from the photon-noise contribution (red crosses) are not considered in     being free in the integrated white light-curve fit, and then fixed in the
+further analysis.                                                          spectroscopic light-curve fit; ‘fixed’ denotes parameters that are fixed in
+                                                                           all cases. For Gaussian priors, we list the mean and standard deviation,
+                                                                           Npµ, σ2 q. For uniform priors, we list the upper and lower boundaries of
+performing an additional time-series outlier rejection, using a            the prior space, Upa, bq. Gaussian-prior parameters in the astrophysical
+rolling median with an outlier rejection threshold of 3 σ.                 model are taken from the values of Mancini et al. (2018).
+    To calculate the limb-darkening coefficients corresponding
+to each spectroscopic, as well as the white-light curve, we use
+the ExoTiC-LD Python package (Grant & Wakeford 2022) in-
+corporated in Eureka!. We use the stellar parameters given in                   As a model for instrument-dependent systematics, we fit a
+Table 1, and the Stagger grid of stellar models (Magic et al.              quadratic global trend with three polynomial coefficients (c0 ,
+2015).                                                                     c1 , c2 ) in time to the median-normalised spectroscopic and in-
+                                                                           tegrated white-light curves to produce a combined model. We
+                                                                           fit for a total of seven free parameters in the case of the inte-
+Appendix D.2: Light-curve fitting                                          grated white-light curve. For the spectroscopic light-curves, we
+We use a combined astrophysical and systematics model to fit               fit four free parameters, assuming that the inclination, i, time
+both the pixel-resolution spectroscopic light-curves, and the in-          of inferior conjunction, t0 , and scaled semi-major axis, a{R˚
+tegrated white light-curve resulting from stage 4 of Eureka!.              are wavelength-independent. These parameters, as well as their
+The Python-package batman (Kreidberg 2015) is used within                  associated priors, and the fixed parameters of the astrophysical
+Eureka! to calculate transit light-curves, based on a set of astro-        model are given in Table D.1.
+physical parameters for the star-planet system through the frac-
+                                                                               To fit the combined model to each light-curve, we use
+tion of blocked stellar flux by the transiting planet. The area of
+                                                                           the Markov chain Monte Carlo (MCMC) sampling algorithm
+the stellar disk obscured by the transiting planet is determined
+                                                                           emcee (Foreman-Mackey et al. 2013). In all cases, we run the
+by the planet radius in units of the host star radius (Rp {R˚ ). The
+                                                                           MCMC chain with 5000 steps using a burn-in phase of 500 steps
+amount of missing flux depends on the projected location of the
+                                                                           and 20 walkers. We show the mean auto-correlation time for
+planet on the stellar disk, and is determined through the time of
+                                                                           each spectroscopic channel in Fig. D.3, and find a mean auto-
+inferior conjunction (t0 ), the orbital period (P), the semi-major
+                                                                           correlation time of approximately 60 steps for the white-light
+axis in units of the host star radius (a{R˚ ), as well as the orbital
+                                                                           curve fit, which we judge as sufficient for convergence of our
+eccentricity (e) and longitude of periastron (w).
+                                                                           MCMC chains (Foreman-Mackey et al. 2013). A summary of
+     An additional influencing factor in the astrophysical transit         the light-curve fitting is shown in Fig. D.4, comparing the two-
+model is the limb-darkening description. Stellar limb-darkening            dimensional, pixel-resolution light-curve data to the model fit
+characterises the intensity-gradient of the sky-projected stellar          results and associated fit residuals. Individual columns of in-
+disk. In the case of our fitting routine, we use pre-calculated            creased noise can be seen in the figure, which are flagged as
+limb-darkening coefficients from the ExoTiC-LD framework                   excessively noisy and excluded from the final transmission spec-
+(Grant & Wakeford 2022) corresponding to a 4-parameter non-                trum.
+linear limb-darkening law (Claret 2000). We choose the 4-
+parameter limb-darkening prescription over the commonly em-
+ployed quadratic limb-darkening law, which has been shown to
+introduce biases in the retrieved transit depth (e.g. Morello et al.       Appendix D.3: Transmission spectrum binning
+2017; Keers et al. 2024). Limb-darkening parameters are calcu-
+lated for the integrated white-light curve, as well as for the indi-       To produce the finalised transmission spectrum, we bin the pixel-
+vidual spectroscopic light-curves based on the stellar parameters          resolution transit depth values from our spectroscopic light-
+listed in Table 1.                                                         curve fits using a weighted arithmetic mean (WAM) with a fixed
+Article number, page 18 of 20
+                                       S. Schleich et al.: Knobs and dials of retrieving JWST transmission spectra II
+
+
+
+                   50
+Mean ACT [steps]
+
+
+
+
+                   45
+
+                   40
+                        0   50   100      150    200        250       300
+                                       Channel #
+
+Fig. D.3. Convergence of the MCMC chains for each spectroscopic
+light-curve fit, showing the channel number on the x-axis, and mean
+auto-correlation time (in number of steps) on the y-axis. We point out
+that the associated mean auto-correlation time for the white light-curve
+fit is 60 steps.
+
+
+bin size of three,
+     ř2
+           wi δi
+δ̄ “ ři“0
+        2
+                 ,                                                    (D.1)
+        i“0 wi
+
+where δ̄ represents the binned transit depth value, with is de-
+rived from pixel-resolution transit depth values, δi . The corre-
+sponding weights, wi , are defined through the inverse of the as-
+sociated variance, σ2i . We note that the light-curve fitting deter-
+mines the transit depth value (as all other parameters in the tran-
+sit model) through Bayesian inference using MCMC sampling.
+The reported error bars on δi are defined as median-centred cred-
+ible intervals, which are not necessarily symmetric. To calculate
+the weights, we therefore determine the arithmetic mean of the
+positive and negative error bars for each transit depth point.
+    A constant bin size of three pixels accounts for the typi-
+cally assumed resolution element size of 2.2 pixels for NIRSpec
+(Jakobsen et al. 2022). We show the finalised transmission spec-
+trum in Fig. D.5, together with the underlying values on a pixel-
+resolution basis, where flagged pixel-columns (see also Fig. D.2)
+are marked as red data points, and excluded from the binning
+process.
+
+
+
+
+                                                                               Fig. D.4. Data reduction results from Eureka!, showing integration
+                                                                               number (equivalent to time) on the x-axis, and wavelength (in µm)
+                                                                               on the y-axis. Top: Dynamic light-curve as resulting from stage 4 of
+                                                                               Eureka!, with the colour-bar indicating mean-normalised signal. Mid-
+                                                                               dle: Combined systematic and astrophysical light-curve fits from stage
+                                                                               5 of Eureka!, with the colour-map representing the same parameters as
+                                                                               in the left panel. Bottom: Fit residuals, normalised to the measurement-
+                                                                               associated uncertainty.
+
+                                                                                                                        Article number, page 19 of 20
+                                                            A&A proofs: manuscript no. main
+
+
+                  2.30                                                                                                                     Binned
+                                                                                                                                           Masked
+                                                                                                                                           Native
+                  2.25
+ (Rp/R * )2 [%]
+
+
+
+
+                  2.20
+
+                  2.15
+
+                  2.10
+                          2.5                 3.0                   3.5                   4.0              4.5                  5.0
+                                                                               [ m]
+
+Fig. D.5. Transmission spectrum of WASP-39 b produced in this work, showing wavelength (in µm) on the x-axis against transit depth (in %) on
+the y-axis. Grey data points represent the transit depth values extracted at pixel-resolution level. Black data points show the finalised transmission
+spectrum, binned in 3-pixel intervals. Data points marked in red are excluded from this based on Fig. D.2.
+
+
+Appendix D.4: Comparison with existing reductions
+Table D.2 lists the differences between the data reduction steps applied in this work to derive SP-TW, the Eureka!-ExoTEP data
+reduction presented in Rustamkulov et al. (2023) to derive RU-23, and the FIREFLy-based data reduction presented in Carter &
+May et al. (2024) to derive CA-24. Steps not listed are performed with equal assumptions in all three cases.
+
+Table D.2. Main data reduction differences between SP-TW, RU-23, and CA-24.
+
+  Step                                          SP-TW                                     RU-23                               CA-24
+  jwst pipeline version                             1.8.2                                  1.6.0                               1.6.2
+                                                                    Stage 1 and 2
+  Bias subtraction                 jwst_nirspec_superbias_0299          Custom                                               Custom
+  Dark current subtraction                    Yes                         Yes                                                   No
+  Reference pixel correction                   No                 Top / bottom 6 px                                     Top / bottom 6 px
+  Jump rejection                              10 σ                        No                                                    No
+  GLBS                                2nd order polynomial     Median (top / bottom 6 px)                              Yes, but unspecified
+                                                                          Stage 3
+  Spectral half-width                            6 px                                      4 px                              Variable
+  Time series outliers                   100 px box-car (5 σ)                       20 px box-car (3 σ)                     unspecified
+                                                                 Light-curve fitting
+  Systematic trend                            Quadratic                                  Linear                              Linear
+  Limb-darkening                          4-parameter (fixed)                        Quadratic (fitted)                 Quadratic (fitted)
+  Error bar inflation                             No                                  Yes (χ̄2ν to 1)                      unspecified
+  Pre-fit binning                           No (pixel-level)                         No (pixel-level)                 Instrument resolution
+
+Notes. We note that the CRDS context jwst_1202.pmap was used to derive SP-TW.
+
+
+
+
+Article number, page 20 of 20
+
