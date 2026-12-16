@@ -28,7 +28,7 @@
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
   between its detectors near 3.7-3.8 um.
 - **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 21 in all.
-- **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
+- **Published data used** is the NIRISS SOSS and MIRI LRS spectra, ten visits. They go into the fit as
   published until our own reduction of that mode passes ("Data").
 - **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
   named person has not published the spectrum.
@@ -49,7 +49,7 @@
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | 1.05-5.13 | G395H 3385/2 | SOSS 3385/4 (Barat et al. 2026) |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.18 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | about 2.8-5.2 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | about 2.4-5.0 | F322W2 1185/2; F444W 1185/103 |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)**; **MIRI 1177/1, figure only (email Triantafillides)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | about 2.4-10.0 | F322W2 1185/2; F444W 1185/103 | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Planets that could still be added
 
@@ -89,7 +89,7 @@ be added later:
 ## Data
 
 - We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
-  NIRISS SOSS and MIRI LRS, 30 visits in all.
+  NIRISS SOSS and MIRI LRS, 31 visits in all.
 - The modes are done in this order: G395H and G395M, NIRCam, PRISM, MIRI LRS, NIRISS SOSS. A mode's spectra enter
   a fit only after its known-answer visit passes. Until then the fit uses the published SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
@@ -198,7 +198,8 @@ be added later:
 
 - The model is one 1D limb column. On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M].
 - The UV proxies are matched in Teff and ignore activity.
-- HSO has no line list. CS2 is in no fit: its only line data are for room temperature.
+- HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN
+  lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for
   9 of the 15 stars, and the sources disagree by more than our S/O error.
 - The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.

@@ -73,7 +73,7 @@
   [M, `records/planet_selection/candidates.csv`].
 - **In house** is the NIRSpec and NIRCam visits, which hold the 4 um sulfur band, 21 in all. The paper in
   brackets has the published spectrum that ours is compared with.
-- **Published data used** is the NIRISS SOSS and MIRI LRS spectra that their authors released, nine visits. They
+- **Published data used** is the NIRISS SOSS and MIRI LRS spectra that their authors released, ten visits. They
   go into the fit as published until our own reduction of that mode passes ("Reduction").
 - **Non-public data** is the NIRISS SOSS and MIRI LRS data with no public spectrum, so they are not in the fit.
   - For the bold entries the raw data are public and only the spectrum is not. The named person could send it.
@@ -97,7 +97,7 @@
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (a figure only, Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)**; **MIRI 1177/1, figure only (email Triantafillides)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Planets that could still be added
 
@@ -160,10 +160,12 @@
 - Data with no paper by their own team are not used, and no author is emailed. They are listed so that they can
   be added later [I, `records/planet_selection/literature_status.md`]:
   - the 4 um visits of the five planets that could still be added;
-  - the ten NIRISS SOSS and MIRI LRS data sets in bold in "The 15 planets";
+  - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 15 planets";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
-- Two of these have a spectrum as a figure only: WASP-80b MIRI 1177/1 (arXiv:2604.13168, data promised at final
-  submission) and WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). For WASP-80b SOSS 5924/3 only the
+- One of these has a spectrum as a figure only: WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). The
+  WASP-80b MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins
+  from 5 to 12 um, with the control files (Zenodo 25105532) [M, the file on disk]. It is in the fit as published,
+  cut to 5-10 um like every MIRI spectrum. Its paper fits three spot crossings in this visit. For WASP-80b SOSS 5924/3 only the
   morning and evening limb spectra are public (Fu et al. 2025).
 
 ### Notes on single visits
@@ -226,8 +228,8 @@
 
 ## Reduction
 
-- We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: 30 visits, 21 of
-  NIRSpec (G395H, G395M, PRISM) and NIRCam grism, 6 of NIRISS SOSS and 3 of MIRI LRS [M, the table in "The 15
+- We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: 31 visits, 21 of
+  NIRSpec (G395H, G395M, PRISM) and NIRCam grism, 6 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 15
   planets"].
 - The NIRSpec recipe is the BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025) ("Where a setting comes
   from").
@@ -362,7 +364,7 @@
   injection, band contrasts) to pass on all three visits before the range is extended.
 - **Rule (decided by the maintainer).** MIRI LRS bins enter a fit only if they lie wholly inside 5.0-10.0 um, for
   every planet. The 5-12 um spectrum is still extracted and reported. The range is extended only for every planet
-  at once, after the audit's ten tests pass on all three visits.
+  at once, after the audit's ten tests pass on every MIRI visit.
 
 ### Published control files
 
@@ -713,14 +715,16 @@ Every planet is fitted with the same model. Its parameters and priors are:
     Kzz. On `wasp39b_all`, 7.1 % of warm draws ran to the 10000 cap [M, vulcan-retrieval notes "Design records",
     the chemistry bottom].
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
-  tables for 14 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, H2S, NH3, OCS, SH, SO, H2CO and CS [M, the
-  `molecules` list of every survey spec in vulcan-retrieval `runs/survey/`, and
-  `code/retrieval_spec_builder/spec_template.yaml`].
+  tables for 15 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, H2S, NH3, OCS, SH, SO, H2CO, CS and CS2 [M,
+  `code/retrieval_spec_builder/spec_template.yaml`; the interim specs in vulcan-retrieval `runs/survey/` still
+  list 14, without CS2].
   - H2CO and CS were added for every planet after a leave-one-out screen on six planets (gate min(5 ppm,
     0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M, vulcan-retrieval
     notes "Design records", absorber screen].
-  - A CS2 table exists (vulcan-retrieval `data/exomolop/CS2.ktable.h5`), but no survey spec lists CS2, so it is
-    in no fit [M]. The absorber screen owed on the final spectra decides whether it enters ("Checks").
+  - CS2 is in every fit (decided by the maintainer), because the WASP-80b paper detects it at 4.6 and 6.5 um
+    (ln B 17.89, arXiv:2604.13168) and one absorber list serves every planet. Its table (vulcan-retrieval
+    `data/exomolop/CS2.ktable.h5`) is built from HITRAN lines, the same source the paper used; no hot line list
+    exists [I, outside review `reviews/methods_pass_review.md`]. A spec with CS2 loads and validates [M].
 - The model has one column at 83 deg at the terminator, with `f_diurnal` 1.0, for every planet.
 - The model has no H-, which is far too rare to matter below about 1800 K [E, Saha].
 - The temperature profile is the Guillot form, because Kzz is read where the chemistry freezes out.
@@ -954,12 +958,12 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - Every likelihood entry comes from a chemistry solve that VULCAN certifies as converged at the stated rtol
     and step cap.
   - Every run ends with the cold check.
-  - The CS2 table is on daw and the NAS with matching md5 sums [M]. No fit uses it yet.
+  - The CS2 table is on daw and the NAS with matching md5 sums [M]. The final specs list it; no run has used it yet.
   - The RT resolution ladders pass the 25 ppm gate on all 14 interim cases, on the current grid [M,
     vulcan-retrieval notes "Design records"]. 100 against 150 layers moves the binned depth by at most 8.94 ppm
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
   - The leave-one-out absorber screen ran on six planets and added H2CO and CS ("Chemistry, radiative transfer,
-    temperature"). The screen on the final spectra over the full band, with CS2 and C2H4, has not been run.
+    temperature"). The screen on the final spectra over the full band, with C2H4, has not been run.
   - The RT test to 12 um and the injection tests (three truths on WASP-39b) have not been run.
 
 ## Reporting
@@ -985,8 +989,9 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The HD 189733 proxy (HAT-P-26) has 0.15-0.26 x the published flux below 200 nm.
   - The WASP-39 proxy (TOI-193) has 2.4 x at 10-121 nm and about 0.65 x at Lyman alpha and 122-200 nm [M].
 - HSO has no line list. It reached 2.4e-4 in a withdrawn WASP-39b fit.
-- CS2 is in no fit. Its table uses 296 K HITRAN lines with air broadening, so it would be a lower bound at
-  800-2000 K. The absorber screen on the final spectra decides whether CS2 enters ("Checks").
+- CS2 is in every fit, but its table uses 296 K HITRAN lines with air broadening and has no hot bands. Its
+  opacity at 800-2000 K is therefore incomplete, and a CS2 abundance is less certain than the others. The
+  change in S/O when CS2 is left out is reported for WASP-80b.
   - The run report's 1e-4 check for unmodelled species is too loose for CS2: a mixing ratio of 1e-5 adds about
     420 ppm at 4.5-4.7 um [M, vulcan-forward].
 - The UV cross sections are for room temperature.
