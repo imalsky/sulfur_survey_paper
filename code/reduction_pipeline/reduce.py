@@ -210,6 +210,10 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
         raise ValueError(f"{s['detector']} {variant}: no bin is covered by the extracted spectrum")
     # the guard below reads the edges as Eureka! will: rounded as in the file
     lo, hi = np.round(lo[keep], BIN_EDGE_DECIMALS), np.round(hi[keep], BIN_EDGE_DECIMALS)
+    if variant == "sci":
+        # a grid read as centre and width can miss a shared edge by one rounding step: the next lower edge is taken
+        step = 10.0**-BIN_EDGE_DECIMALS
+        hi[:-1] = np.where(np.abs(lo[1:] - hi[:-1]) < 1.5 * step, lo[1:], hi[:-1])
     # Eureka! 1.4 takes the limb-darkening band of a bin from its lower edge to the next bin's lower edge
     if variant == "sci" and np.any(lo[1:] != hi[:-1]):
         raise ValueError(f"{s['detector']}: the science bins {s['sci_bins']} leave a gap after the coverage cut, "

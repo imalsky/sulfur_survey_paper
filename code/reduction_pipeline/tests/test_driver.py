@@ -345,3 +345,9 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     np.savetxt(gapped, [[3.25, 0.1], [3.35, 0.1], [3.55, 0.1]])
     with pytest.raises(ValueError, match="leave a gap"):
         reduce.write_bins({"detector": "nrs1", "sci_bins": str(gapped)}, tmp_path, "sci", [])
+    # centres and widths that miss a shared edge by one rounding step are one contiguous grid
+    touching = tmp_path / "touching.txt"
+    np.savetxt(touching, [[3.2500004, 0.1], [3.35, 0.1000008], [3.45, 0.1]], fmt="%.7f")
+    path, _, _ = reduce.write_bins({"detector": "nrs1", "sci_bins": str(touching)}, tmp_path, "sci", [])
+    written = np.loadtxt(path)
+    assert np.array_equal(written[1:, 0], written[:-1, 1])
