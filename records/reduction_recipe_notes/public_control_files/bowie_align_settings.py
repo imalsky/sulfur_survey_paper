@@ -2,7 +2,7 @@
 
 The files are those of Zenodo records 14779026 (WASP-15b, two Eureka! reductions), 15097695 (TrES-4b) and
 18682265 (HAT-P-30b), unpacked under data/published_spectra/raw/. One line per setting and stage; the mark says
-whether the published files agree with each other and with the survey. See docs/records/public_control_files_source.md
+whether the published files agree with each other and with the survey. See docs/records/published_records.md
 for the records.
 """
 
@@ -86,7 +86,7 @@ def main() -> None:
         if not record.is_dir():
             sys.exit(
                 f"missing {record}: unpack the record's extraction_input_files archive there "
-                "(docs/records/public_control_files_source.md)"
+                "(docs/records/published_records.md)"
             )
     print("mark: '=' published files agree and the survey matches; '*' they agree and the survey differs;")
     print("      '?' they disagree with each other. '-' means the file does not set the key.")

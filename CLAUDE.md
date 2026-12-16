@@ -7,11 +7,11 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 ## Docs
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
-- `docs/methods.md`: the main rules, in at most 5000 words: a changed rule is edited in place, in the
+- `methods.md`: the main rules, in at most 5000 words: a changed rule is edited in place, in the
   same commit as the change. It holds no status list: open work is in `todo.md`.
-- `docs/extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
+- `extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
   rule, under the same headings. A new measurement or note goes there, or in the records file its heading names, never into
-  `docs/methods.md`.
+  `methods.md`.
 - `docs/errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
   size, and whether it changes a result. A new one is added when it is measured.
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
@@ -19,19 +19,23 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 - `todo.md`: open work and the decisions waiting for the maintainer, as a short numbered list (one to three lines
   an item).
 - `README.md`: the front page: what the folder is, its layout, and how to run the tests and the reductions.
-- `docs/architecture.md`, `docs/api.md`, `docs/settings.md`: how the code is built, its commands and functions,
-  and where each setting is assigned.
-- `docs/RECIPE_USED.md`: every reduction setting with its source. It must match the code in
+- `code/docs/code.md`: how the code is built, its commands and functions, and where each setting is assigned.
+- `code/docs/RECIPE_USED.md`: every reduction setting with its source. It must match the code in
   `code/reduction_pipeline/`.
-- `docs/records/`: the result tables and source notes behind the rules (`reduction_check_results.md` first).
-  `docs/reviews/`: each outside review with its brief, left as written.
+- `docs/records/`: the result tables and source notes behind the rules: `reduction_check_results.md` (first),
+  `recipe_notes.md`, `literature.md`, `published_records.md`, and two pages that scripts write
+  (`open_choices.md`, `jwst_inventory.md`).
+- `docs/reviews/`: each outside review with its brief, left as written: one page per field audit,
+  `reduction_reviews.md` and `retrieval_reviews.md`.
 
 Every Markdown file of this project is in git and pushed, `todo.md` included: here this replaces the workspace
 rule that `todo.md` is a local file. A new or changed `.md` file is committed and pushed in the same pass.
 
-Every Markdown file lives in `docs/`, except the five at the top (`CLAUDE.md`, `oracle.md`, `notes.md`,
-`todo.md`, `README.md`). None goes into `code/`, `data/` or `records/`: a script there writes a table or a log,
-and its notes go to a page under `docs/`. The only others are readme files that came inside a third-party
+Keep the number of Markdown files small: add to an existing page before making a new one. Seven are at the top
+(`CLAUDE.md`, `oracle.md`, `notes.md`, `todo.md`, `README.md`, `methods.md`, `extensive_methods.md`), by the
+maintainer's choice for this project. Pages about the code are in `code/docs/`; every other page is in `docs/`.
+None goes into `data/` or `records/`: a script there writes a table or a log, and its notes go to a page under
+`docs/`. A new outside review is added to the reviews page of its subject, with its brief after it. The only others are readme files that came inside a third-party
 download or clone (under `records/reduction_recipe_notes/public_control_files/`, `records/planet_parameters/
 downloads/`, `data/published_spectra/raw/`) and throwaway files in `scratch/`.
 
@@ -85,7 +89,7 @@ Logs, saved control files and JSON results written before this layout name the o
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Diagnose it and bring the evidence to the
   maintainer; never loosen the bar or swap the reference unasked.
-- A change to a reduction setting is a numerics change: its source goes in `docs/RECIPE_USED.md`, it gets one
+- A change to a reduction setting is a numerics change: its source goes in `code/docs/RECIPE_USED.md`, it gets one
   independent review, and the affected visits are rerun.
 - Untrusted downloads (archives, papers) are unpacked in their own folder and read with `python -I`.
 
@@ -99,4 +103,4 @@ Logs, saved control files and JSON results written before this layout name the o
   `runs/survey/` and `data/survey/`. Never point a spec at this folder.
 - No file over 50 MB is committed.
 - MIRI LRS past 10 um: the published WASP-39b spectrum drops there and nobody can explain it. Before any MIRI
-  reduction work, read `docs/methods.md` "Data" and `docs/extensive_methods.md` "MIRI LRS past 10 um".
+  reduction work, read `methods.md` "Data" and `extensive_methods.md` "MIRI LRS past 10 um".

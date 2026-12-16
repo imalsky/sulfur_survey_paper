@@ -1,9 +1,87 @@
-# Inventory of downloaded Zenodo records of JWST transit reductions
+# Published reduction records
 
-Scope: the 18 records under `data/published_spectra/raw/` that `docs/records/public_control_files_source.md` does not describe one by one.
+The public records of JWST transit reductions: which exist for each mode, what each downloaded one holds, and the public control files copied into this repository.
+
+## Public reduction records, by mode
+
+- The search for full public reductions that a survey mode can be matched against, made on 2026-12-15.
+- Method: `search.py` (DataCite queries on "Eureka control files", each survey planet, each mode), the Zenodo
+  ids named in the saved papers, and each record's page for its file list.
+- A full recipe needs four things: (A) the visit is a survey visit, (B) the reduction uses Eureka!, (C) control
+  files with the fit priors, (D) stage products for a stage-by-stage match. Each row says which it has.
+- For a record not on disk, only its page was read: the contents of an archive are unknown until it is
+  on disk.
+- Zenodo ids come in pairs (all versions, one version). The id given is the one whose page lists the files.
+
+### What each mode has
+
+| Mode | Baseline record (on disk) | A | B | C | D | Gap |
+|---|---|---|---|---|---|---|
+| G395H | 14779026, WASP-15b | yes | yes | yes | yes | none |
+| G395M | 14503925, WASP-166b | yes | yes | yes | spectra only | no light curves; Stage 1 is the archive's own |
+| PRISM | 17295045, WASP-39b | yes | yes | yes | Stages 1-6, two masks | none; 7388032 holds the ERS light curves and spectra |
+| NIRCam F322W2, F444W | 25105532, WASP-80b | yes | yes | yes | spectra only | light curves exist for HD 209458b (22896242, no control files) and WASP-39b (10161743) |
+| MIRI LRS | 10055845, WASP-39b | yes | yes | yes | light curves and spectra of three pipelines | this is the reduction with the unexplained drop past 10 um; 25105532 has a second set of control files (WASP-80b) |
+| NIRISS SOSS | 20419021, KELT-7b | no | yes | yes | spectra only | not a survey planet; 7709712 (WASP-39b) has light curves and spectra of several pipelines, with a nirHiss notebook and no Eureka! files |
+
+### Records not on disk
+
+| Record | Paper, planet | Mode | A | B | C | D | Size |
+|---|---|---|---|---|---|---|---|
+| 10002089 | May et al. 2023, GJ 1132b | G395H | no | yes | yes | Stage 3 output | 2.2 GB |
+| 14735689 | Schmidt et al. 2025, K2-18b | G395H, SOSS | no | yes (G395H) | yes (G395H) | Stage 3 output; SOSS spectra | 448 MB |
+
+Found and not opened: 24296970 (GEMS PRISM light curves and spectra, no control files in its description),
+7101283 (ERS NIRCam, no control files in its description), 13146949 and 11168833 (eclipse sets), and the COMPASS
+G395H records 14720056, 13136894, 18747984, 15742733, 14841601, 19957166 and 10658637.
+
+### On disk already
+
+- Each record is in `data/published_spectra/raw/zenodo_<record>_<name>/`, with its archives tested and unpacked
+  in `unpacked/` (contents read on 2026-12-15). The first group came earlier: 8264964, 10161743, 14503925,
+  14779026, 15097695, 15430203, 17065171, 17092001, 18682265, 18864528, 23244472 (`docs/records/published_records.md` says what each
+  holds).
+
+| Record | Paper, planet | Mode | What it holds |
+|---|---|---|---|
+| 17295045 | Schleich et al. 2025, WASP-39b | PRISM | Eureka! files for Stages 1-6 with the fit priors; products of Stages 1-6; a bad-pixel mask used in Stage 1; the list of detector columns left out in Stage 4. Only the control files, logs and Stage 6 are unpacked (the stage archives are 17 GB) |
+| 7388032 | Rustamkulov et al. 2023, WASP-39b | PRISM | normalised light curves (4 files), spectra (5), no control files |
+| 25105532 | Triantafillides et al. 2026, WASP-80b | F322W2, F444W, MIRI | Eureka! files for Stages 1-6 per mode with the fit priors (the F444W one with spots), limb-darkening tables, three spectra |
+| 22896242 | Maguire & Ahrer 2026, HD 209458b | F322W2, F444W | Eureka! spectroscopic light curves of both filters, one spectrum file, no control files |
+| 11459715 | Fu et al. 2024, HD 189733b | F322W2, F444W | spectrum, white light curve, models; no control files |
+| 10055845 | Powell et al. 2024, WASP-39b | MIRI | Eureka! files for Stages 1-6 with the fit priors; white and spectroscopic light curves of Eureka!, Tiberius and SPARTA; spectra; background models |
+| 20089901 | Chubb & Grant et al. 2026, HD 209458b | MIRI | ExoTiC-MIRI spectrum with light curves, and four more spectra; no Eureka! files |
+| 8360121 | Grant et al. 2023, WASP-17b | MIRI | Eureka! control files (6) and fits at three binnings; ExoTiC-MIRI products |
+| 10525170 | Bell et al. 2024, WASP-43b (phase curve) | MIRI | Eureka! control files (10), light curves, spectra |
+| 20419021 | Schmidt et al. 2026, KELT-7b | SOSS | Eureka! files for Stages 1-5 with the fit priors; Eureka! and FIREFLy spectra |
+| 7709712 | Feinstein et al. 2023, WASP-39b | SOSS | a nirHiss reduction notebook, white and spectroscopic light curves, spectra of several pipelines |
+| 14193061 | Louie et al. (record of 2024), WASP-17b | SOSS | Ahsoka (Eureka! Stages 4-6 files, 16), one exoTEDRF spectrum, transitspectroscopy files |
+| 10780449 | Welbanks et al. 2024, WASP-107b | F322W2, F444W, MIRI | Eureka! control files per mode, spectra |
+| 10779292 | Beatty et al. 2024, GJ 3470b | F322W2, F444W | Eureka! control files |
+| 12765422 | Murphy et al. 2024, WASP-107b | F322W2 | Eureka! files for Stages 1-3 |
+| 10572758 | Kirk et al. 2024, GJ 341b | F444W | Eureka! and Tiberius control files, light curves of three pipelines, spectra |
+| 13787956 | Schlawin et al. 2024, GJ 1214b | G395H, MIRI | Eureka! control files per detector and for MIRI, spectra |
+| 13363863 | Scarsdale et al. 2024, L 98-59c | G395H | Eureka! files for Stages 1-4, two spectra (the light-curve archive was not fetched) |
+
+- 10161743 (the ERS data synthesis for WASP-39b) has Stage 4 control files and spectroscopic light curves for
+  PRISM, NIRCam F322W2, SOSS orders 1 and 2, and G395H.
+- `TTV_JWST_paper/` has Stage 1 to 5 Eureka! control files for these survey visits: HAT-P-12b G395M and MIRI,
+  Kepler-12b PRISM (both visits), WASP-39b NIRCam, G395H and MIRI, HD 189733b NIRCam (both), WASP-80b NIRCam
+  (both), WASP-166b G395M. They were made for white-light transit times: Stage 4 makes one band, and no spectrum
+  was published from them. So they are a second source for Stages 1 to 3, with no known answer.
+
+### Not found
+
+- No record for HAT-P-12b, TOI-1130b, Kepler-12b, HAT-P-1b, WASP-94Ab, NGTS-2b or HAT-P-30b beyond those on disk.
+- No second G395M reduction with a published spectrum.
+- No Eureka! SOSS reduction of a survey visit.
+
+## Inventory of downloaded Zenodo records of JWST transit reductions
+
+Scope: the 18 records under `data/published_spectra/raw/` that `docs/records/published_records.md` does not describe one by one.
 Everything below was read from the files on disk.
 
-## How this was read
+### How this was read
 
 - Archive member lists were read with `zipfile` and `tarfile`. Every `.ecf`, `.epf`, readme and
   `run_eureka.py` member of every archive already exists, under the same file name, in that record's
@@ -20,7 +98,7 @@ Everything below was read from the files on disk.
 - A paper is named here only if a readme or a data file names it. A paper named only in a folder or file
   name is marked "folder name only".
 
-## Verdict rule
+### Verdict rule
 
 One of four phrases, with a short qualifier.
 
@@ -34,7 +112,7 @@ Light curves compared as a replica target mean the binned light curves with mode
 or 5 level). A final spectrum alone does not test a replica below Stage 6.
 
 
-## 10055845: WASP-39b, MIRI LRS
+### 10055845: WASP-39b, MIRI LRS
 
 Folder: `zenodo_10055845_WASP-39b_MIRI_Powell`
 
@@ -63,7 +141,7 @@ Folder: `zenodo_10055845_WASP-39b_MIRI_Powell`
 [Eureka!_ECF_files/S5_wasp39b_transit_lrs.ecf] rescale_err=False; fit_par=./S5_wasp39b_transit_lrs_fitpar.epf; use_generate_ld=None; ld_file=./WASP39b_KippingLD_spectra.txt; fit_method=[nuts]; run_myfuncs=[starry, expramp, polynomial, ypos, ywidth]; manual_clip=[[None,9]]; tune=10000; draws=4000; chains=2; target_accept=0.85; absent: run_nsteps, run_nwalkers, run_nburn, run_nlive
 ```
 
-## 10525170: WASP-43b, MIRI LRS (phase curve)
+### 10525170: WASP-43b, MIRI LRS (phase curve)
 
 Folder: `zenodo_10525170_WASP-43b_MIRI`
 
@@ -93,7 +171,7 @@ Folder: `zenodo_10525170_WASP-43b_MIRI`
 [Eureka_v1/S5_WASP-43b_white.ecf] rescale_err=False; fit_method=[exoplanet, nuts]; run_myfuncs=[starry, sinusoid_pc, polynomial, expramp, ypos, ywidth]; fit_par=./S5_WASP-43b_fitpar_starry_white.epf; manual_clip=[[None,779]]; use_generate_ld=None; ld_file=None; ld_file_white=None; tune=6000; draws=6000; chains=3; target_accept=0.95; absent: run_nsteps, run_nwalkers, run_nburn, run_nlive
 ```
 
-## 10572758: GJ 341 b, NIRCam F444W
+### 10572758: GJ 341 b, NIRCam F444W
 
 Folder: `zenodo_10572758_GJ341b_NIRCam`
 
@@ -122,7 +200,7 @@ Folder: `zenodo_10572758_GJ341b_NIRCam`
 [visit1/S5_gj341_t1.ecf] rescale_err=False; fit_par=./S5_fit_par_t1_spec.epf; fit_method=[emcee]; run_myfuncs=[batman_tr,polynomial,expramp]; manual_clip=[[0,300]]; use_generate_ld=exotic-ld; ld_file=None; ld_file_white=None; lsq_first=False; run_nsteps=10000; run_nwalkers=50; run_nburn=1000; run_nlive=1024; run_bound='multi'; run_sample='auto'; run_tol=0.1; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'
 ```
 
-## 10779292: GJ 3470 b, NIRCam
+### 10779292: GJ 3470 b, NIRCam
 
 Folder: `zenodo_10779292_GJ3470b_NIRCam`
 
@@ -157,7 +235,7 @@ Reduced products: none. The record is one zip of 24 small control files (21 KB).
 [F444W/S5_GJ3470b_transit_F444W.ecf] rescale_err=False; fit_method=[nuts]; run_myfuncs=[starry, polynomial, ypos, ywidth]; fit_par=./S5_GJ3470b_transit_F444W_fitpar.epf; use_generate_ld=None; ld_file=./LDCoeffs_ATLAS_F444W_nl72.txt; ld_file_white=None; manual_clip=[[0,150]]; tune=4000; draws=3000; chains=2; target_accept=0.85; absent: run_nsteps, run_nwalkers, run_nburn, run_nlive
 ```
 
-## 10780449: WASP-107 b, NIRCam F322W2 and F444W, MIRI LRS
+### 10780449: WASP-107 b, NIRCam F322W2 and F444W, MIRI LRS
 
 Folder: `zenodo_10780449_WASP-107b_NIRCam_MIRI`
 
@@ -191,7 +269,7 @@ Folder: `zenodo_10780449_WASP-107b_NIRCam_MIRI`
 [NIRCam_F444W_ECFs/S5_WASP107b_transit_F444W.ecf] rescale_err=False; fit_method=[nuts]; run_myfuncs=[starry, polynomial, ypos, ywidth]; fit_par=./S5_WASP107b_transit_F444W_fitpar.epf; use_generate_ld=None; ld_file=./LDCoeffs_ATLAS_F444W_nl77.txt; ld_file_white=None; manual_clip=[[475,490]]; tune=4000; draws=3000; chains=2; target_accept=0.85; absent: run_nsteps, run_nwalkers, run_nburn, run_nlive
 ```
 
-## 11459715: HD 189733 b, NIRCam F322W2 and F444W
+### 11459715: HD 189733 b, NIRCam F322W2 and F444W
 
 Folder: `zenodo_11459715_HD189733b_NIRCam_Fu2024`
 
@@ -211,7 +289,7 @@ Folder: `zenodo_11459715_HD189733b_NIRCam_Fu2024`
 
 6. Settings: no control file, so not found.
 
-## 12765422: WASP-107 b, NIRCam F322W2
+### 12765422: WASP-107 b, NIRCam F322W2
 
 Folder: `zenodo_12765422_WASP-107b_F322W2`
 
@@ -234,7 +312,7 @@ None. The zip is 2.6 KB.
 [FinalECFs_Murphy2024/S3_WASP107b_transit_F322W2.ecf] ywindow=[5, 64]; xwindow=[15, 1709]; ff_outlier=False; bg_thresh=[5,5]; bg_hw=14; bg_deg=1; p3thresh=7; spec_hw=9; fittype=meddata; median_thresh=5; window_len=13; p5thresh=10; p7thresh=10; absent: bg_method, dqmask, expand
 ```
 
-## 13363863: L 98-59 c, NIRSpec G395H
+### 13363863: L 98-59 c, NIRSpec G395H
 
 Folder: `zenodo_13363863_L98-59c_G395H`
 
@@ -259,7 +337,7 @@ Folder: `zenodo_13363863_L98-59c_G395H`
 [zenodo_13363863_L98-59c_G395H/S4_l98_59c.ecf] nspecchan=42; wave_min=2.8627040; wave_max=3.7143560; correctDrift=False; clip_unbinned=False; clip_binned=True; sigma=10; box_width=10; maxiters=5; compute_ld=True; absent: mask_columns
 ```
 
-## 13787956: GJ 1214 b, NIRSpec G395H and MIRI LRS (phase curves)
+### 13787956: GJ 1214 b, NIRSpec G395H and MIRI LRS (phase curves)
 
 Folder: `zenodo_13787956_GJ1214b_G395H_MIRI`
 
@@ -293,7 +371,7 @@ Folder: `zenodo_13787956_GJ1214b_G395H_MIRI`
 [NRS2_ECFs/S5_gj1214b_NIRSpec_nrs2.ecf] rescale_err=False; fit_method=[dynesty]; run_myfuncs=[batman_tr, polynomial, ypos, ywidth, GP]; fit_par=./S5_gj1214b_NIRSpec_nrs2_fitpar.epf; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'; manual_clip=[[None,20]]; use_generate_ld=exotic-ld; ld_file=None; ld_file_white=None; run_nlive=121; run_bound=multi; run_sample=rwalk; run_tol=0.01; absent: run_nsteps, run_nwalkers, run_nburn
 ```
 
-## 14193061: WASP-17 b, NIRISS SOSS
+### 14193061: WASP-17 b, NIRISS SOSS
 
 Folder: `zenodo_14193061_WASP-17b_SOSS`
 
@@ -324,7 +402,7 @@ Folder: `zenodo_14193061_WASP-17b_SOSS`
 [WhiteLightCurve_Fits/S5_wasp17_230320_nirissO2.ecf] rescale_err=False; fit_par=./S5_fit_par_wasp17_230320_nirissO2.epf; fit_method=[emcee]; run_myfuncs=[batman_tr,polynomial]; manual_clip=None; use_generate_ld=exotic-ld; ld_file=None; ld_file_white=None; lsq_first=True; run_nsteps=1000; run_nwalkers=200; run_nburn=500; run_nlive=1024; run_bound='multi'; run_sample='auto'; run_tol=0.1; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'
 ```
 
-## 17295045: WASP-39 b, NIRSpec PRISM
+### 17295045: WASP-39 b, NIRSpec PRISM
 
 Folder: `zenodo_17295045_WASP-39b_PRISM_Schleich2025`
 
@@ -355,7 +433,7 @@ Folder: `zenodo_17295045_WASP-39b_PRISM_Schleich2025`
 [control_files_Stage5/S5_wasp39b_nirspec_prism.ecf] rescale_err=False; fit_par=./S5_fit_par_wasp39b_nirspec_prism.epf; fit_method=[emcee]; run_myfuncs=[batman_tr,polynomial]; manual_clip=None; use_generate_ld=exotic-ld; ld_file=None; ld_file_white=None; lsq_first=True; run_nsteps=5000; run_nwalkers=20; run_nburn=500; run_nlive=200; run_bound='single'; run_sample='auto'; run_tol=0.5; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'
 ```
 
-## 20089901: HD 209458 b, MIRI LRS
+### 20089901: HD 209458 b, MIRI LRS
 
 Folder: `zenodo_20089901_HD209458b_MIRI_ChubbGrant`
 
@@ -374,7 +452,7 @@ Folder: `zenodo_20089901_HD209458b_MIRI_ChubbGrant`
 
 6. Settings: no control file, so not found.
 
-## 20419021: KELT-7 b, NIRISS SOSS (and HST UVIS)
+### 20419021: KELT-7 b, NIRISS SOSS (and HST UVIS)
 
 Folder: `zenodo_20419021_KELT-7b_SOSS`
 
@@ -400,7 +478,7 @@ Folder: `zenodo_20419021_KELT-7b_SOSS`
 [zenodo_20419021_KELT-7b_SOSS/S5_kelt7b.ecf] manual_clip=None; fit_par=./S5_fit_par_kelt7b.epf; fit_method=[emcee]; run_myfuncs=[batman_tr,polynomial]; use_generate_ld=exotic-ld; ld_file=None; ld_file_white=None; lsq_first=False; run_nsteps=2000; run_nwalkers=250; run_nburn=500; run_nlive=100; run_bound='multi'; run_sample='auto'; run_tol=0.1; tune=3000; draws=1500; chains=3; target_accept=0.85; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'
 ```
 
-## 22896242: HD 209458 b, NIRCam
+### 22896242: HD 209458 b, NIRCam
 
 Folder: `zenodo_22896242_HD209458b_NIRCam`
 
@@ -419,7 +497,7 @@ Folder: `zenodo_22896242_HD209458b_NIRCam`
 
 6. Settings: no control file, so not found.
 
-## 25105532: WASP-80 b, NIRCam F322W2, F444W and MIRI LRS
+### 25105532: WASP-80 b, NIRCam F322W2, F444W and MIRI LRS
 
 Folder: `zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf`
 
@@ -457,7 +535,7 @@ Folder: `zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf`
 [LRS_ECFs/S5_wasp80b_transit.ecf] fit_method=[dynesty]; run_myfuncs=[fleck_tr, polynomial, expramp, ypos, ywidth, GP]; fit_par=./S5_wasp80b_transit_white_fitpar.epf; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'; use_generate_ld=None; ld_file=<path>/LRS_PolyShiftedOnlyq1_MPS2_Kipping2013_dl025.txt; ld_file_white=None; manual_clip=[[None,800]]; run_nlive='min'; run_bound=multi; run_sample=rwalk; run_tol=0.01; absent: run_nsteps, run_nwalkers, run_nburn
 ```
 
-## 7388032: WASP-39 b, NIRSpec PRISM (ERS)
+### 7388032: WASP-39 b, NIRSpec PRISM (ERS)
 
 Folder: `zenodo_7388032_WASP-39b_PRISM_ERS`
 
@@ -478,7 +556,7 @@ Folder: `zenodo_7388032_WASP-39b_PRISM_ERS`
 
 6. Settings: no control file, so not found.
 
-## 7709712: WASP-39 b, NIRISS SOSS (ERS)
+### 7709712: WASP-39 b, NIRISS SOSS (ERS)
 
 Folder: `zenodo_7709712_WASP-39b_SOSS_ERS`
 
@@ -496,7 +574,7 @@ Folder: `zenodo_7709712_WASP-39b_SOSS_ERS`
 
 6. Settings: no control file, so not found.
 
-## 8360121: WASP-17 b, MIRI LRS
+### 8360121: WASP-17 b, MIRI LRS
 
 Folder: `zenodo_8360121_WASP-17b_MIRI`
 
@@ -523,7 +601,7 @@ Folder: `zenodo_8360121_WASP-17b_MIRI`
 [Eureka_Control_Files/S5_wasp17_miri_transit.ecf] rescale_err=False; fit_par=./S5_fit_par_wasp17_miri_transit.epf; fit_method=[emcee]; run_myfuncs=[batman_tr, polynomial, expramp, ypos, ywidth]; manual_clip=[[0,65]]; use_generate_ld=None; ld_file=None; ld_file_white=None; lsq_first=False; run_nsteps=3000; run_nwalkers=200; run_nburn=1500; run_nlive=1024; run_bound='multi'; run_sample='auto'; run_tol=0.1; kernel_inputs=['time']; kernel_class=['Matern32']; GP_package='celerite'
 ```
 
-## Summary table
+### Summary table
 
 | record | planet | mode | Eureka! stages with control files | products to compare with | verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -545,3 +623,108 @@ Folder: `zenodo_8360121_WASP-17b_MIRI`
 | 7388032 | WASP-39 b | NIRSpec PRISM | none | Eureka, Tiberius, FIREFLy, tshirt spectra and normalized spectrophotometry (.h5) | spectra only |
 | 7709712 | WASP-39 b | NIRISS SOSS | none | light curves, spectra of six other pipelines | no Eureka! |
 | 8360121 | WASP-17 b | MIRI LRS | S1-S5 + S5 .epf (no S6) | Stage 5 fit tables (csv), final spectra (.nc, 3 binnings) | control files only (plus Stage 5 fit tables and spectra) |
+
+## Public Eureka! control files
+
+Copied unchanged, control files only (`.ecf`, `.epf`), with each repository's README and MIT licence.
+
+| Folder | Source | Commit | What it is |
+| --- | --- | --- | --- |
+| `TTV_JWST_paper/` | https://github.com/bluecloud135/TTV_JWST_paper | e628cc3978b3c237932b3e0a7b890768a285554e | Eureka! Stage 1-5 files for the white light curves of 37 systems (a transit-timing study); no spectroscopic fits |
+| `ERS_NIRCam/` | https://github.com/meganmansfield/ERS_NIRCam | 5c94c42efa634a8fe07ae6cf1ba66bf60ffa7035 | The Eureka! reduction of WASP-39b NIRCam F322W2 (program 1366) of Ahrer et al. 2023, Stages 1-6 |
+
+`compare_settings.py` prints their Stage 1 and Stage 3 settings by mode beside this survey's templates
+(`compare_settings.log`).
+
+### Control files from Zenodo records
+
+Zenodo refuses this machine, so these were downloaded by hand and are kept, untracked, under
+`data/published_spectra/raw/zenodo_<record>/`. Their licences were not read.
+
+| Record | Paper | Kept | What it is |
+| --- | --- | --- | --- |
+| 14779026 | Kirk et al. 2025, WASP-15b (BOWIE-ALIGN) | all nine archives; `extraction_input_files/` unpacked | Eureka! Stage 1-6 files of two independent reductions (`Eureka_r1`, `Eureka_r2`), the Tiberius inputs, the Stage 1 images and the light curves. The summary record's WASP-15b Eureka! R100 file equals the `Eureka_r1` spectrum |
+| 15097695 | Meech et al. 2025, TrES-4b (BOWIE-ALIGN) | all six archives; `extraction_input_files/` unpacked | Eureka! Stage 1-6 files, with separate white-light fit files |
+| 8264964 | Bell et al. 2023, WASP-80b NIRCam F322W2 | the 14 control files | Eureka! Stage 1-6 files for the transit and the eclipse |
+| 10161743 | Carter, May et al. 2024, WASP-39b (ERS data synthesis) | the archive; control files unpacked to `control_files/` | Eureka! Stage 4 files per mode and binning, the joint white-light fit (juliet), the time-series spectra and the transmission spectra |
+| 14503925 | Mayo et al. 2025, WASP-166b (G395M and SOSS) | the archive; the readme and `2._Data_Reduction/2.2._NIRSpec/` unpacked | Eureka! Stage 2-6 files of three G395M binnings (R = 100, constant 0.018 um, 2.2 pixel) and their Stage 6 spectrum tables. No light curves and no Stage 1 file: Stage 1 is the MAST rate files. The SOSS part holds Stage 4-6 files only (Stages 1-3 were made with Ahsoka) |
+
+Four more records named by the BOWIE-ALIGN summary paper (arXiv:2612.07154, data availability) are in hand:
+18682265 (HAT-P-30b, Claringbold et al. 2026), 15430203 (WASP-94Ab, Ahrer et al. 2025), 18864528 (NGTS-2b,
+Fairman et al. 2026) and 17092001 (KELT-7b, Ahrer et al. 2025). Only the HAT-P-30b record holds Eureka! control
+files (Stages 1-5 per detector, unpacked to `zenodo_18682265/unpacked/eureka/Eureka_extraction_files/`); the
+archives of the other three hold no `.ecf` or `.epf` file [M, member lists].
+
+The WASP-166b record is the only complete public Eureka! recipe for G395M that covers a survey visit [M, files
+read]. Its constant-width files (`S2_thru_S6_v81`) differ from the BOWIE-ALIGN recipe in these ways:
+
+- Stage 1 is the default jwst pipeline (MAST rate files made with jwst 1.13.3), with no group-level background
+  step.
+- Stage 3: `window_len 1`, so the median frame is not smoothed and its outlier test never runs; `p7thresh 10`,
+  `p3thresh 2.5`, `bg_thresh [10,10]`, `xwindow [668,2047]`, `ywindow [0,31]`.
+- Stage 4: a hand-built column mask, `mask_columns [1084, 1085, 1094, 1095, 1096, 1097, 1098, 1239, 1586, 1587]`
+  (the paper: built from "evidence of bad pixel columns in the 2D light curves"); integrations clipped at 3 sigma
+  in a 5-point box.
+- Stage 5: nested sampling (dynesty, 2000 live points); the orbit fixed (period 5.44354215 d, t0 60325.7213,
+  inclination 88.40 deg, a/R* 11.57); both limb-darkening coefficients free in U(0, 1); a linear baseline plus
+  linear terms in the trace position and width (`ypos`, `ywidth`); the first integration clipped.
+- The paper used Eureka! v0.10. Its Stage 4 has no automatic column-outlier test (`mad_sigma` came later), and
+  its gain-map cut is the same code as in 1.4, with the one-pixel shift [M, v0.10 and commit e8ea1d1c sources,
+  `bright2flux.py`]. Commit e8ea1d1c is the version the WASP-15b and KELT-7b papers name.
+
+`bowie_align_settings.py` prints the HAT-P-30b, WASP-15b and TrES-4b settings beside this survey's templates
+(`bowie_align_settings.log`). What it shows:
+
+- The published files are not one recipe. The four reductions disagree on the Stage 3 outlier thresholds
+  (`p7thresh` 60, 60, 60 and 5; `p5thresh` 10 and 5; `bg_thresh` 5, 10 and 7), the background half-width (5 to
+  10), the Stage 4 clipping (`clip_unbinned` on in four files and off in four; box 5 to 25), the limb-darkening
+  treatment (fixed; u2 free; both free), `lsq_first` (off in six files, on in two) and the chains (50 to 4500
+  walkers, 1000 to 20000 steps).
+- The two detector files of one reduction also differ. HAT-P-30b NRS1 and NRS2: `expand_mask` 10 and 8, Stage 1
+  `p3thresh` 3 and 4, `skip_saturation` False and True, `bg_hw` 8 and 10, `bg_method` median and std,
+  `median_thresh` 3 and 5, `run_nwalkers` 100 and 50. The paper's text gives the `bg_hw` pair and no other.
+  So a control file is the last saved state of one detector's run, not a recipe for both.
+- Where the files of a reduction disagree, the survey has the NRS1 value or the Eureka! default: `expand_mask`
+  10, `skip_saturation` False, `bg_method` median, `median_thresh` 5, `clip_unbinned` False.
+- Chains: the HAT-P-30b files have 5000 steps with 2000 burn-in, and 100 (NRS1) or 50 (NRS2) walkers. The
+  paper's text gives 50 walkers and 3000 steps with 1000 burn-in. The text outranks the file, so the survey
+  keeps 50 x 3000.
+- All published files agree, and the survey differs, on four things:
+  1. `skip_wavecorr` False (survey: True, the Eureka! 1.4 default);
+  2. the Stage 3 window ends at column 2040 (one file: 2042; survey: 2044);
+  3. `lsq_tol` 1e-6 (survey: 1e-7, the Eureka! default);
+  4. Normal priors in the channel fits: rp N(a rounded catalogue value, 0.01), c0 N(1, 0.05), c1 N(0, 0.01),
+     `scatter_mult` N(1.1, 1) (survey: uniform). The TrES-4b files centre rp on 0.09, the WASP-15b value, for a
+     planet with rp 0.105, so the published centre is not a careful choice.
+- All six published Stage 1 files have `ignore_low` 600, on NRS2 too. The survey has none on NRS2, where the
+  trace starts at column 0. With 600 there, Eureka! holds the trace mask at its column-600 position for the
+  first 600 columns [I, from `group_level.py`; not measured].
+- `exotic_ld_grid` is `3D` in every file and `stagger` in the survey: the same grid under its newer name. `bg_y1`
+  and `bg_y2` also differ, but Eureka! overrides both when `masktrace` is on.
+- Every published fit-parameter file has `scatter_mult` free, as the survey does.
+
+`wavecorr_size.py` measures what the Stage 2 wavelength correction does, on the published WASP-15b Stage 1
+images (`wavecorr_size.log`): it moves the wavelengths by 0.012 nm at most, which is 0.02 pixel; an R = 100 bin
+is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that can be measured.
+
+The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.
+
+`docs/records/published_records.md` lists every public reduction record found for each mode, on disk or not,
+with what each holds; `zenodo_search/search.py` and `describe.py` are the queries behind it.
+
+### The other downloaded records, and the baseline of each mode
+
+`docs/records/published_records.md` lists 18 more records: per record, the pipelines, the Eureka! stages with
+control files, the products a replica can be compared with, and the main Stage 1, 3, 4 and 5 settings as
+written (`extract_keys.py` prints them). No record states its Eureka! version. The most complete published
+Eureka! reduction of each mode [M, file lists; settings not yet compared with our templates]:
+
+| Mode | Record | What it holds | What it lacks |
+| --- | --- | --- | --- |
+| G395H | 14779026 (WASP-15b) | Stages 1-6, Stage 1 images, light curves, fit tables | - |
+| G395M | 14503925 (WASP-166b) | Stages 2-6, spectra | Stage 1 (the archive's rate files), light curves |
+| PRISM | 17295045 (WASP-39b, Schleich et al. 2025) | Stages 1-6 with the products of every stage, chains and logs | the code of three local keys |
+| NIRCam F322W2 | 10780449 (WASP-107b); 8264964 and 25105532 (WASP-80b, a survey planet) | Stages 1-6 and spectra | light curves |
+| NIRCam F444W | 10572758 (GJ 341b) | Stages 1-6 for visit 1, Stage 3 spectra, light curves | control files of visits 2 and 3 |
+| MIRI LRS | 10055845 (WASP-39b, Powell et al. 2024) | Stages 1-6, white and spectroscopic light curves, spectrum | Stage 3 spectra, chains |
+| NIRISS SOSS | none complete: 20419021 (KELT-7b) has Stages 1-5 and a spectrum; 14193061 (WASP-17b) has Stages 4-6 on another pipeline's extraction | | light curves; a survey planet |

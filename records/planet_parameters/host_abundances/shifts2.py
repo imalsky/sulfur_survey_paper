@@ -1,4 +1,7 @@
-"""Host-relative shifts with propagated host errors (dex). Values typed from primary papers (host_abundances.md)."""
+"""Host-relative shifts with propagated host errors (dex).
+
+Values typed from primary papers (docs/records/literature.md).
+"""
 
 import math
 

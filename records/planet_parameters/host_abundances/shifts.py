@@ -1,6 +1,6 @@
 """Shift (dex) of O/H, S/O and C/O when quoted relative to the host instead of the Sun.
 
-Host [X/H] values are typed in from the primary papers (see host_abundances.md).
+Host [X/H] values are typed in from the primary papers (see docs/records/literature.md).
 Shift = -(host offset): O/H -> -[O/H]; S/O -> -([S/H]-[O/H]); C/O -> -([C/H]-[O/H]).
 """
 

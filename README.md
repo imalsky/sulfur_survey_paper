@@ -4,7 +4,7 @@ The working folder of a survey of sulfur in exoplanet atmospheres with JWST tran
 selection, the in-house reductions of the JWST visits with their checks, and the builder of the retrieval inputs.
 The retrievals themselves run in the `vulcan-retrieval` repository, on `vulcan3` and `vulcan-forward`.
 
-The goal and what counts as success are in `oracle.md`. The rules of the survey are in `docs/methods.md`.
+The goal and what counts as success are in `oracle.md`. The rules of the survey are in `methods.md`.
 
 ## Layout
 
@@ -15,15 +15,16 @@ The goal and what counts as success are in `oracle.md`. The rules of the survey 
 | `data/inhouse_reductions/` | One folder per planet: spectrum, orbit, comparison with the published spectrum |
 | `data/published_spectra/` | Published spectra and the pass-bar reference tables |
 | `records/` | How each choice was made: a script beside the table or log it wrote |
-| `docs/` | Every Markdown page: methods, recipe, results, reviews |
+| `code/docs/` | The pages on the code: how it is built, and every reduction setting with its source |
+| `docs/` | Errors found, result tables and source notes (`records/`), outside reviews (`reviews/`) |
 | `tools/` | The size-limit check used by pre-commit |
 
 ## Documents
 
-- `docs/methods.md`: the rules. `docs/extensive_methods.md`: the numbers and sources behind them.
-- `docs/RECIPE_USED.md`: every reduction setting with its source.
+- `methods.md`: the rules. `extensive_methods.md`: the numbers and sources behind them.
+- `code/docs/RECIPE_USED.md`: every reduction setting with its source.
 - `docs/errors_found.md`: errors found in published reductions, in Eureka! and in this work.
-- `docs/architecture.md`, `docs/api.md`, `docs/settings.md`: how the code is built, its commands, its settings.
+- `code/docs/code.md`: how the code is built, its commands, its settings.
 - `docs/records/`: result tables (`reduction_check_results.md` first). `docs/reviews/`: outside reviews.
 - `notes.md`: the methods tried. `todo.md`: open work.
 
@@ -35,7 +36,7 @@ This folder is not an installable package. It runs inside the workspace it belon
 - the workspace `.venv` for the spec builder, with a `vulcan-retrieval` checkout beside this folder;
 - a CRDS cache, and the ExoTiC-LD grids under `data/reduction_reference_files/`.
 
-The paths of these are set in `code/reduction_pipeline/queue.sh` and `targets.toml` (`docs/settings.md`).
+The paths of these are set in `code/reduction_pipeline/queue.sh` and `targets.toml` (`code/docs/code.md`).
 
 ## Quickstart
 

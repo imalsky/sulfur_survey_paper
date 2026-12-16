@@ -149,7 +149,7 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   - **The rule taken:** the jwst step as it is released (sigma clipping across integrations for a file of 100
     integrations or more, the two-point method below that), at threshold 6 for NIRSpec. At 6 the smallest hit
     flagged is 6.0 to 7.5 times the noise for every file length; at 10 it is 19 at 137 integrations and 100
-    at 100. The outside review recommended the same rule (`docs/reviews/jump_rule_review.md`).
+    at 100. The outside review recommended the same rule (`docs/reviews/reduction_reviews.md`).
   - The other modes take their threshold with their own baseline.
 
 ## 9. Our first six reductions: two outlier bins
@@ -193,7 +193,7 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   for the bin and the gap. The driver refuses a science grid with a gap, so no science spectrum is touched. The
   comparison pass on published bins can have gaps (WASP-96b: 75 of 86 bins). An outside review measured it on
   TOI-1130b: one NRS2 bin's band is 7.8 % too wide, and the depth moves by at most 0.02 ppm (NRS1) and 0.43 ppm
-  (NRS2) [`docs/reviews/fix_commits_review.md`]. It changes no result.
+  (NRS2) [`docs/reviews/reduction_reviews.md`]. It changes no result.
 - **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per
   core, and two rules act within a slice only (read in stcal 1.22.0 by an outside review, which made a synthetic
   ramp flag 0 or 384 pixels at 32 or 18 slices). On real data it has made no difference so far: all 14 arrays of

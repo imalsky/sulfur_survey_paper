@@ -1,14 +1,14 @@
 """The survey's planet table: each case's archive name, data products and condensate.
 
-A product is (group, visit, file written in the case folder, source). The visits are those of docs/methods.md "The 15
+A product is (group, visit, file written in the case folder, source). The visits are those of methods.md "The 15
 planets". Sources:
   ("inhouse", "<Planet>/<stem>")      our reduction: data/inhouse_reductions/<Planet>/spectrum/<stem>_R100.csv. The
                                       stems of modes the reduction driver does not write yet are set here, and the
                                       driver follows them
   ("tbl" | "chubb" | "radica" | "bell", path under RAW, lo, hi, keep)   a published NIRISS SOSS or MIRI LRS spectrum,
-                                      used as published until our reduction of that mode passes (docs/methods.md "Data")
+                                      used as published until our reduction of that mode passes (methods.md "Data")
   ("csv", repo path)                  a published spectrum already in the product format
-System numbers, masses and UV files come from the tables in records/planet_parameters, by the rules in docs/methods.md.
+System numbers, masses and UV files come from the tables in records/planet_parameters, by the rules in methods.md.
 """
 
 from pathlib import Path
