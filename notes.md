@@ -908,7 +908,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the rule's white-light test works; how the ramp is then fitted per channel was left open (emcee, a
     fresh start per channel, or the ramp time scale held at its white-light value). The maintainer then dropped
     the mode: it was one visit, WASP-39b 1366/4, whose band SOSS, F322W2 and G395H cover (`methods.md`
-    "Data"). No full 293-channel run was made. Bringing PRISM back needs this rule first.
+    "Data"). No full 293-channel run was made. The per-channel question is not PRISM's alone: the ramp rule is
+    for every mode, so it stays open for MIRI and NIRCam (`todo.md` item 2).
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
@@ -1550,7 +1551,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Additions to the pass-bar report: residuals against detector column, group count and amplifier; agreement
   before and after the offset; the change with the start trim and with the limb darkening. OPEN: todo item 9.
 
-PRISM (all OPEN under todo item 2 unless marked; the baseline record supplies what the instrument forces):
+PRISM (the mode was dropped later; OPEN then under todo item 2 unless marked; the baseline record supplies what
+the instrument forces):
 
 - Wavelengths: check the current pipeline's WCS against stellar features, extrapolate nothing past the detector
   edge, and record whether `wavecorr` ran (the audit's recipe keeps it on, as Sarkar et al. 2024 sec. 4.2.3).

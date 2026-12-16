@@ -26,9 +26,10 @@
   - The 700 K floor stays (decided by the maintainer, after an outside review asked whether the sample
     brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
     all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
-    stated in the paper. The coolest planets that pass the mass and host cuts are WASP-107b (734 K, out for
-    spots) and HATS-72b (740 K, no paper yet) [M, `records/planet_selection/candidates.csv`]. Which planets
-    a lower floor would add was not searched: that table starts at 700 K.
+    stated in the paper. Among the candidates with a public 4 um transit, the ones cooler than the sample are
+    HAT-P-11b (805 K, a reserve), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, out for spots) [M,
+    `records/planet_selection/candidates.csv`]. Which planets a lower floor would add was not searched: that
+    table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
   - a/R* is the Archive composite value, or a / R* when that is missing.
 - The host is hotter than 4000 K, because M dwarfs have a different UV field and stronger spots.
@@ -49,8 +50,10 @@
     lower limit is 408 K [M, `records/planet_papers/pdf/kepler12.txt`].
   - The screen of the 15 planets' papers: `records/planet_selection/limb_asymmetry/limb.csv`, read by hand,
     each row with its file and line. Four planets have a measured temperature difference: HD 209458b about
-    40-45 K (Maguire et al. 2026), WASP-39b, WASP-94Ab, Kepler-12b. Five more have another limb test
-    (WASP-96b, WASP-166b, WASP-80b, TOI-1130b, HAT-P-1b: null or inconclusive). Six have none: HAT-P-26b,
+    40-45 K (Maguire et al. 2026), WASP-39b, WASP-94Ab, Kepler-12b. Five more have another limb test:
+    WASP-166b, WASP-80b, TOI-1130b and HAT-P-1b null or inconclusive; WASP-96b a symmetric light curve
+    preferred, with a water-band index at 2.6 sigma and a tentative timing offset (Radica et al. 2026; Wang et
+    al. 2026). Six have none: HAT-P-26b,
     HD 189733b, HAT-P-12b, WASP-15b, HAT-P-30b, NGTS-2b. A planet with no measurement passes.
   - The rule is on size and not on detection significance, because a rule on significance removes the planets
     with the best data: at about 3 sigma it would also remove WASP-39b, whose every limb statistic passes
@@ -731,7 +734,9 @@ measured; the HAT-P-30b file has 10).
     with that setting and gives Eureka! the coefficients as a file. The nearest node costs WASP-80b up to
     40 ppm (0.85 bin errors) and changes the other hosts by a median of 1.2 ppm [M, `notes.md`
     "Limb-darkening grid"].
-  - The step refuses a bin with no grid row inside it: the grid has none between 10.02 and 20 um.
+  - The step refuses a bin with no grid row inside it: the grid has none between 10.02 and 20 um. It also
+    refuses a host for which ExoTiC-LD cannot interpolate: without the 8 surrounding nodes ExoTiC-LD falls
+    back to the nearest node [M, `records/reduction_checks/ld_grids/coverage.py`].
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `notes.md` "Reduction checks: results" "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
@@ -753,14 +758,16 @@ measured; the HAT-P-30b file has 10).
 - NIRSpec PRISM is not used (decided by the maintainer).
   - It was one visit after Kepler-12b left the sample: WASP-39b 1366/4. SOSS (0.6-2.8 um), F322W2 (2.4-4.0 um)
     and G395H (2.8-5.2 um) cover its band at higher resolution.
-  - It needed two rules that no other mode needs: the partly saturated 0.63-2.06 um range (Carter, May et al.
-    2024), and a ramp fitted in every channel, which least squares does not pin down (`notes.md` "PRISM
-    baseline form").
+  - It needed a rule that no other mode needs, for the partly saturated 0.63-2.06 um range (Carter, May et al.
+    2024).
+  - The baseline-form test on its light curves also found that a ramp left free in every channel is not
+    pinned down by least squares (`notes.md` "PRISM baseline form"). That is a question for the survey's
+    ramp rule in every mode, not for PRISM alone, and it stays open (`todo.md` item 2).
   - The replica of the published PRISM reduction and the baseline-form test stay as records
     (`records/reduction_checks/baseline_prism/`). The test script's counted fallback for a batman failure is
     part of that record and runs in no survey reduction.
   - HATS-72b, WASP-6b, TOI-4010c and HAT-P-65b have only PRISM. Adding one of them means bringing the mode
-    back, with those two rules written and reviewed first.
+    back, with its saturation rule written and reviewed first.
 - Where the planet crosses a spot, the affected times are masked.
   - This cleans the light curve. It is not a spot model, and no starspot correction is applied anywhere.
   - HD 189733b F322W2 is masked as in Fu et al. 2024 and Zhang et al. 2025.
@@ -1025,6 +1032,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
 ### Stellar UV
 
+- The MUSCLES file of HAT-P-26 is not all measured: its X-ray and far-UV part is the proxy star HD 40307
+  [M, Behr et al. 2023, `records/planet_parameters/downloads/arxiv/2306.05322.txt`].
 - A host with its own MUSCLES spectrum uses it.
 - Any other host uses the MUSCLES star nearest in Teff, scaled to sigma Teff^4 with a blackbody tail.
 - The published composites are not used, because they are proxies too: Tsai et al. 2023 for WASP-39, and Moses

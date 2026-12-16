@@ -21,7 +21,7 @@
 - No planet has a strong measured difference between its two limbs, because the model is one column. One is
   left out when a JWST paper on its own data measures a morning-evening temperature difference above 300 K:
   WASP-94Ab (449 +- 83 K) and Kepler-12b (650 +130/-140 K). WASP-39b (177 +65/-57 K) and HD 209458b (about
-  40 K) stay. The other nine planets have no such measurement and pass by default.
+  40 K) stay. The other eleven planets have no such measurement and pass by default.
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
@@ -105,8 +105,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: NIRSpec G395H and
   G395M, NIRCam, NIRISS SOSS and MIRI LRS, 26 visits in all.
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
-  its band at higher resolution, and the mode needs rules that no other mode needs (saturated columns, a ramp
-  fitted in every channel).
+  its band at higher resolution, and its saturated columns need a rule that no other mode needs.
 - A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
   SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
@@ -219,7 +218,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 - Every planet's UV comes from a measured MUSCLES spectrum. There is one rule for all hosts:
   1. a host with its own MUSCLES spectrum uses it (HAT-P-26 and HAT-P-12; the HAT-P-26 file takes its X-ray
-     and far-UV part from HD 40307);
+     and far-UV part from HD 40307, Behr et al. 2023);
   2. any other host uses the MUSCLES star nearest in Teff;
   3. the spectrum is scaled so its total flux is sigma Teff^4 of the host, with a blackbody tail.
 - The composites in the planets' own papers are not used, because they are proxies too.

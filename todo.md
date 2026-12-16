@@ -32,7 +32,9 @@ planets are deleted.
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
    The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
    reviewed; the driver changes wait for the queue. Owed before the visits they touch:
-   - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it);
+   - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it), and
+     how the ramp is fitted per channel: left free in every channel, least squares does not pin it down
+     (`notes.md` "PRISM baseline form"). It needs a rule and an outside review;
    - limb darkening from MPS-ATLAS set 1, interpolated to each host by ExoTiC-LD (`trilinear`), in the driver:
      a coefficient file per visit for Eureka!, a guard that refuses a bin with no grid row inside it, a review,
      and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening grid");
