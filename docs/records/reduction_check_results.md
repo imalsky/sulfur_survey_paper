@@ -349,6 +349,20 @@ The numbers behind docs/methods.md "Results so far". Paths are from the paper fo
     (`docs/reviews/driver_baseline_review.md`): the trace filter repeated an edge
     column, so a flagged trace pixel there could be missed (the lists of this visit are the same with the fix),
     and `compare.json` could record the new revision for fits of an older Stage 3 run. The revision is now 4.
+- **WASP-15b through the driver again, at Stage 1-3 revision 4 and 18 cores (the first visit of the queue)** [M,
+  `data/inhouse_reductions/WASP-15b/compare.json`].
+  - Pass on both detectors: median 0.30 and 0.29 sigma, no bin beyond 2 sigma of 30 and 30, error ratio 0.93 and
+    0.94, offset -59 and -55 ppm. The shortest chain is 42 autocorrelation times. The run took 52 minutes.
+  - Stages 1 to 4 repeat exactly. All 14 arrays of the NRS1 Stage 3 spectra are identical to the revision 3 run
+    at 32 cores. The light curves of both detectors and both bin sets are identical, flux, error and mask; only
+    the 11 joined upper edges of the science bins moved, by 1e-6 um. So the edge join changed no column, and the
+    core count changed no flag on this visit (`docs/errors_found.md` "Not explained yet").
+  - The bin files equal the edges inside the light-curve files.
+  - **Stage 5 does not repeat exactly, with the same seed.** The white-light orbits differ in the fifth digit
+    (a/R* 7.54851 against 7.54825 on NRS1), and the science depths by at most 4.2 ppm (NRS1) and 5.6 ppm (NRS2),
+    0.08 of a bin error at most; the mean moves by 0.1 and 0.6 ppm. The control files are the same. The seed
+    sets only the walkers' start positions [I: emcee draws its moves from its own generator, which the driver
+    does not seed]. This is the run-to-run repeat of this visit; a seed that covers the moves is in `todo.md`.
 - **Limb darkening, second coefficient free or fixed (WASP-15b)**
   [M, `records/reduction_checks/baseline_w15/limb_step.py`, `limb_step.log`; least squares on the R = 100 light
   curves of the setting-steps base, fixed minus free, in the published bin errors].

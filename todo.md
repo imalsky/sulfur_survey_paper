@@ -51,4 +51,4 @@ None open.
 14. **Driver hardening from the review of the fix commits** (`docs/reviews/fix_commits_review.md`), after the
     queue ends: a fixed core count for the cosmic-ray step; no raw-file delete after a failed detector lookup; a
     `.done` marker that is checked against the revision; one queue at a time; a chain statistic that is not
-    finite fails; a test of the edge join that can fail. For this run, each product is checked by hand first.
+    finite fails; a test of the edge join that can fail; a seed that also covers emcee's moves, so a fit repeats. For this run, each product is checked by hand first.
