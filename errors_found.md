@@ -136,10 +136,21 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   SOSS (92-96). Three more are under 150: WASP-39b SOSS (134), HAT-P-12b MIRI (116) and WASP-80b F444W (106).
   So with the pipeline's defaults the survey would mix two methods, and at threshold 10 the smallest hit
   flagged would differ by visit.
-- **Being settled:** WASP-15b is reduced with its 685 integrations cut into files four ways (230/230/225,
-  343/342, five of 137, nine of 76), under sigma clipping at 6 and 10 and the two-point method at 10. The rule
-  whose depths do not depend on the cut is taken (`todo.md`). An outside review is saved in
-  `records/reduction_recipe_notes/reviews/jump_rule_review.md`.
+- **Settled:** WASP-15b was reduced with its 685 integrations cut into files four ways (230/230/225, 343/342,
+  five of 137, nine of 76), under sigma clipping at 6 and 10 and the two-point method at 10
+  [M, `records/reduction_checks/baseline_w15/recut_compare.log`, `recut_flags.log`, `recut_repair_arm.log`].
+  - With Eureka! as shipped, two NRS1 bins moved with the cut: 2.861 um by +59 ppm (1.1 sigma; sigma clipping
+    at 6, nine files) and 2.977 um by -122 ppm (2.6 sigma; two-point, two files). Both sit on unflagged hot
+    pixels. With the survey's two repairs (errors 5 and 6) they move by -2 and -2 ppm, and no bin moves by more
+    than 0.06 sigma. So the cut dependence was error 6, not the cosmic-ray rule.
+  - Every other bin of every rule and cut agrees with the archive's cut within 0.16 sigma. The mean depth
+    agrees within 1.6 ppm, but for the case that holds the 2.977 um bin (-4.5 ppm). The three rules give the
+    same mean depth within 1 ppm.
+  - **The rule taken:** the jwst step as it is released (sigma clipping across integrations for a file of 100
+    integrations or more, the two-point method below that), at threshold 6 for NIRSpec. At 6 the smallest hit
+    flagged is 6.0 to 7.5 times the noise for every file length; at 10 it is 19 at 137 integrations and 100
+    at 100. The outside review recommended the same rule (`records/reduction_recipe_notes/reviews/jump_rule_review.md`).
+  - The other modes take their threshold with their own baseline.
 
 ## 9. Our first six reductions: two outlier bins
 
@@ -170,5 +181,9 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 - **WASP-96b:** our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the published exoTEDRF table. The paper's
   own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
 - **WASP-166b:** +38 ppm against Mayo et al. 2025. Two replica runs are in hand.
+- **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
+  steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray
+  rule (WASP-15b, Eureka! as shipped) [M, `recut_compare.log`]. The mean depth moves by under 2 ppm. The stage
+  that makes them is not found.
 - **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! takes each band from successive lower bin
   edges. Found by an outside review; its size is not measured.

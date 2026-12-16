@@ -245,6 +245,13 @@
     `records/reduction_recipe_notes/reviews/field_audit_soss_miri.md` "Executive conclusions"].
   - No survey SOSS visit has a public Eureka! recipe. The nearest is KELT-7b (Zenodo 20419021), not a survey
     planet [M, `records/reduction_recipe_notes/public_control_files/zenodo_search/records_found.md`].
+- **Cosmic rays (NIRSpec).** The jwst jump step runs as released, at threshold 6: sigma clipping across the
+  integrations of a file of 100 integrations or more, the two-point method below that. The WASP-15b recipe's
+  own thresholds (15 and 10) are defective on short files (`errors_found.md` item 8). A test with the visit cut
+  into files four ways found no dependence on the cut once the two Eureka! repairs are on, and the same depths
+  for clipping at 6, clipping at 10 and two-point at 10 within 1 ppm in the mean [M,
+  `records/reduction_checks/results.md`]. The driver's template still holds 10: it changes with the other
+  baseline settings, in one reviewed commit.
 - Every setting, with its source, is in `code/reduction_pipeline/RECIPE_USED.md`.
 
 ### Where a setting comes from

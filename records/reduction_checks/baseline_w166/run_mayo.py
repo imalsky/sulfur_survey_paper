@@ -1,10 +1,12 @@
 """Run one Eureka! stage of WASP-166b with the control files published by Mayo et al. 2025 (Zenodo record 14503925).
 
-usage: run_mayo.py RUN_DIR STAGE ARM
+usage: run_mayo.py RUN_DIR STAGE ARM [lsq]
   RUN_DIR  holds Stage1/ (for Stage 2) or Stage2/ (for Stage 3): the images to start from
   STAGE    2, 3, 4 or 5
   ARM      shipped (Eureka! 1.4 as released) or both (its two Stage 3 defects repaired, as the survey driver
            does); Stage 2 has no arm and takes "shipped"
+  lsq      Stage 5 only: least squares in place of the published nested sampling, which takes about 40 minutes
+           a channel here (2000 live points, 132 channels). Output goes to Stage5_ARM_lsq.
 
 The files are those of the constant-width reduction (v81), used as they are. Only the keys in CHANGES below are
 changed, and each change is printed. Outputs: RUN_DIR/Stage2, Stage3_ARM, Stage4_ARM, Stage5_ARM.
@@ -37,13 +39,17 @@ def newest_run(folder: pathlib.Path) -> pathlib.Path:
     return runs[-1]
 
 
-def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int) -> str:
+def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: bool) -> str:
     tag = "" if stage == 2 else f"_{arm}"
     before = {2: "Stage1", 3: "Stage2", 4: f"Stage3_{arm}", 5: f"Stage4_{arm}"}[stage]
+    if lsq:
+        tag += "_lsq"
     changes = dict(NO_EFFECT, topdir=str(run) + "/", outputdir=f"Stage{stage}{tag}/",
                    inputdir=before + "/" if stage == 2 else str(newest_run(run / before).relative_to(run)) + "/")
     if stage in (3, 5):
         changes["ncpu"] = str(ncpu)
+    if lsq:
+        changes["fit_method"] = "[lsq]"
     out_dir = run / "ecf" / f"s{stage}{tag}"
     out_dir.mkdir(parents=True, exist_ok=True)
     lines = []
@@ -66,10 +72,13 @@ def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int) -> st
 
 
 def main() -> None:
-    if len(sys.argv) != 4 or sys.argv[3] not in ("shipped", "both"):
+    lsq = sys.argv[4:] == ["lsq"]
+    if len(sys.argv) not in (4, 5) or sys.argv[3] not in ("shipped", "both") or (len(sys.argv) == 5 and not lsq):
         raise SystemExit(__doc__)
     run, stage, arm = pathlib.Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
-    ecf_dir = write_control_file(run, stage, arm, len(os.sched_getaffinity(0)))
+    if lsq and stage != 5:
+        raise SystemExit("lsq applies to Stage 5 only")
+    ecf_dir = write_control_file(run, stage, arm, len(os.sched_getaffinity(0)), lsq)
     if stage == 3 and arm == "both":
         sys.path.insert(0, str(DRIVER))
         import reduce

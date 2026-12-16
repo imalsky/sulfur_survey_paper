@@ -269,6 +269,20 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     0.51, error ratio 0.99) and NRS2 is -2.7 ppm (0.12, 0.25, 1.00).
   - The defect is not general: the published Stage 1 of TrES-4b (Meech et al. 2025, Zenodo 15097695) has
     0.0062 to 0.0064 of pixels flagged in all six files (`jump_flags_tres4b.log`).
+- **Cosmic-ray rule, re-cut test (WASP-15b).** Four cuts of the visit (A 230/230/225, B 343/342, C five of 137,
+  D nine of 76) under sigma clipping at 6 and 10 and the two-point method at 10; depths by one least-squares
+  recipe; each cut against cut A [M, `baseline_w15/recut_compare.log`, `recut_depths.log`, `recut_flags.log`].
+  - Pixels flagged: 0.0043 to 0.0050 (clipping at 6; 0.0059 to 0.0069 on cut D, where the step switches to
+    two-point), 0.0036 to 0.0040 (clipping at 10), 0.0057 to 0.0059 (two-point at 10, the same for every cut).
+  - Eureka! as shipped, 5 sigma binned clip: mean depth within 1.6 ppm of cut A (0.17 sigma of the mean) for
+    every rule and cut but one (two-point, cut B, NRS1: -4.5 ppm). Largest bin change 0.16 sigma, but for
+    2.861 um (+59 ppm, clipping at 6, cut D) and 2.977 um (-122 ppm, two-point, cut B). SO2 band contrast
+    within 2.4 ppm (0.07 sigma).
+  - With both repairs on, those two bins move by -2.2 and -1.5 ppm, and the largest bin change is 0.06 sigma
+    [M, `baseline_w15/recut_repair_arm.log`; NRS1, the two cases only].
+  - Against the published table the three rules agree: NRS1 -31.1, -30.9, -30.5 ppm; NRS2 -71.4, -72.4, -71.6.
+  - File boundaries leave steps of 6 to 27 ppm in the summed light curve, under every rule (`errors_found.md`).
+  - Taken: the released step at threshold 6. The two-point run of cut D is not finished.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,
