@@ -766,6 +766,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     [M for the numbers, I for the cause]. Not rerun: the 7 channels answer the question.
   - Owed: Stage 3 from the record's Stage 2 files, then raw data. The record covers only 2.2 to 5.3 um; the blue
     half of the band has no replica yet.
+- **Bin width: fits at about R = 200 binned down, against the direct R = 100 fits** [M,
+  `records/reduction_checks/r100_binning/`]. The published-bin fits of the two G395M visits are 2 to 2.2 times
+  finer than the science bins and come from the same Stage 3 spectra.
+  - WASP-166b (128 fine bins, 58 compared): binned minus direct has mean +0.3 ppm and slope +1.2 +- 3.1 ppm/um;
+    the binned error is 0.99 of the direct one.
+  - HAT-P-12b (114 fine bins, 58 compared): mean +0.4 ppm, slope +1.3 +- 6.4 ppm/um; error ratio 1.00.
+  - Per bin the two differ by 0.45 and 0.39 of a bin error (rms). The fine bins do not tile the science bins,
+    so a shared fine bin brings in light from the neighbouring science bin [I for the cause].
+  - Verdict: no offset or tilt from fitting at R = 100 at this factor of two. Inconclusive for fits at the
+    detector's own resolution, which an outside review asked about: that needs one visit refitted on much finer
+    bins (`todo.md`). The four G395H visits have published bins equal to the science bins and test nothing.
 - **PRISM baseline form: line, ramp or quadratic on the record's light curves** (Zenodo 17295045, WASP-39b
   1366/4; least squares only) [M, `records/reduction_checks/baseline_prism/steps/`].
   - White light curve, 20,594 points (`bic_white.log`): BIC(line) - BIC(line + ramp) is 546 with the record's
