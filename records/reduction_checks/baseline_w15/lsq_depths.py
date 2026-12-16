@@ -52,7 +52,7 @@ rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 print(f"{'light curves':22s} det   minus the published table: mean ppm   rms ppm  median |diff|/err   max")
 fitted_published = {}
 with h5py.File(RECORD / "light_curves_and_models" / "Eureka_r1" / f"Eureka_WASP-15_{grid}_lightcurves.h5") as h:
-    for det in ("nrs1", "nrs2"):
+    for det in sorted({spec.split(":")[0] for spec in arms}):
         time = np.array(h[f"{det.upper()}_time"])
         index, good = np.arange(time.size), np.isfinite(time)
         time = np.interp(index, index[good], time[good])  # the published time is NaN where an integration was masked
@@ -68,7 +68,7 @@ def report(label: str, det: str, d: np.ndarray) -> None:
     print(f"{label:22s} {det}  {diff.mean() * PPM:35.1f} {diff.std() * PPM:9.1f} {np.median(z):18.3f} {z.max():5.2f}")
 
 
-for det in ("nrs1", "nrs2"):
+for det in fitted_published:
     report("published", det, fitted_published[det][2])
 for spec in arms:
     det, arm = spec.split(":")

@@ -1,0 +1,12 @@
+# Hybrid test: rung 1's Stage 1, but the third file (integrations 460-684) processed with the jump step skipped.
+# The published Stage 1 has no jump flags in integrations 520-684, so integrations 460-519 (in transit) differ by design.
+light curves           det   minus the published table: mean ppm   rms ppm  median |diff|/err   max
+published              nrs2                                  1.1       1.9              0.017  0.05
+ours, shipped          nrs2                                -11.5      32.6              0.347  1.24
+arm      det   bins  ints  rms(ours-published), ppm: median, max   in published errors: median, max   sum of bins: ppm, in errors
+shipped  nrs2    31   666     280.5    772.9               0.337  0.405             52.6  0.351 (n 407)
+  before the transit    206 integrations:     0.0 +-  0.0   (by thirds of the detector: [0.0, 0.0, 0.0])
+  in transit            329 integrations:    27.1 +-  5.1   (by thirds of the detector: [19.2, 33.7, 29.0])
+  after, segment 2     no integrations
+  after, segment 3      150 integrations:     8.2 +-  7.7   (by thirds of the detector: [0.3, 23.4, 1.8])
+  points masked in segment 3: ours 316, published 331; in segments 1-2: ours 181, published 78

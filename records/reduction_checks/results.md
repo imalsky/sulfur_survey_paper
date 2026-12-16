@@ -218,6 +218,31 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - Eureka! 1.4 has a third defect, met here: `background.fitbg` with `bg_deg` below 0 takes the median of the
     masked pixels, so the background is NaN. The record's NRS2 file uses `bg_deg -1`. The baseline driver restores
     the intended call. The survey driver uses `bg_deg 0` and is not affected.
+- **WASP-15b baseline, second rung: our Stage 1 from the raw files, NRS2** [M, `records/reduction_checks/baseline_w15/`;
+  jwst 2.0.1, `jwst_1535.pmap`, the record's Stage 1 file, then its Stage 2-5 files as in the first rung].
+  NRS1 is not in yet.
+  - Our jump step flags the whole visit evenly: 0.0039 of pixels in integrations 0-519 and 0.0039 in 520-684
+    (`rung1_nrs2.log`). The published Stage 1 has none in 520-684.
+  - **From raw data our NRS2 depths are 72 to 76 ppm below the published table** (scatter 44 to 46 ppm; median
+    0.9 to 1.0 of the published error, largest 2.0 to 2.3). So the 10 ppm agreement of the first rung holds only
+    on the published Stage 1 images.
+  - The 3 and 5 sigma clips now agree: -75.8 against -72.4 ppm. With cosmic rays flagged, the 5 sigma clip masks
+    1 point after the transit and 8 before it; the published light curves mask 331 and 78.
+  - The whole difference sits after the transit. Against the level before the transit, ours over published is
+    -3 +- 5 ppm in transit and -148 +- 15 ppm after it, growing to the red (-92, -124, -235 ppm by thirds of the
+    detector).
+  - **Cause: cosmic rays that the published Stage 1 did not flag** (`jump_flux.log`). Over integrations 535-684
+    the published images hold 1574 ppm more flux in the aperture than ours, and 1565 ppm of it is in the 0.39 %
+    of pixels that our jump step flags. The other pixels differ by 9 ppm. The extraction removes most of it and
+    148 ppm stays in the light curves.
+  - Confirmed by a test (`rung1_nojump3.log`, `rung1_nojump3.sh`): with the jump step skipped for our third
+    file (integrations 460-684), the level after the transit is +8 +- 8 ppm against published, and the depths
+    are -11.5 ppm in the mean (scatter 32.6 ppm, median 0.35 of the published error, largest 1.24). The level in
+    transit is then +27 ppm, as expected: 60 of the 329 integrations in transit lose their flags in ours and not
+    in the published images.
+  - So the published NRS2 spectrum is too deep by about 70 ppm: its baseline after the transit is 148 ppm too
+    bright, and the fitted baseline carries part of that into the transit. A reduction with one processing for
+    the whole visit will sit about 1 published error below it on NRS2.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

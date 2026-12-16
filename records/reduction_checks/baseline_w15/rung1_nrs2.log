@@ -1,0 +1,18 @@
+# Rung 1, NRS2: our Stage 1 from the raw files (jwst 2.0.1, jwst_1535.pmap), the published Stage 2-5 files.
+# Arm 'shipped' clips binned light curves at 3 sigma (box 5); 'shippedsig5' at 5 sigma.
+rung1/nrs2/Stage1/S1_2026-12-15_nirspec_WASP-15_nrs2_run1: 685 integrations; 0-519: 0.00391; 520-684: 0.00392
+light curves           det   minus the published table: mean ppm   rms ppm  median |diff|/err   max
+published              nrs2                                  1.1       1.9              0.017  0.05
+ours, shipped          nrs2                                -75.8      46.2              1.022  2.25
+ours, shippedsig5      nrs2                                -72.4      44.2              0.906  2.02
+arm      det   bins  ints  rms(ours-published), ppm: median, max   in published errors: median, max   sum of bins: ppm, in errors
+shipped  nrs2    31   670     333.1    851.1               0.410  0.487             50.5  0.338 (n 444)
+shippedsig5 nrs2    31   671     333.1    957.6               0.411  0.494             50.6  0.339 (n 471)
+  after, segment 3      150 integrations:  -148.2 +- 14.6   (by thirds of the detector: [-91.7, -123.7, -234.8])
+  points masked in segment 3: ours 24, published 331; in segments 1-2: ours 82, published 78
+nrs2 shippedsig5: transit covers integrations 206-534; ours/published - 1, relative to the level before the transit (ppm, mean over bins +- error)
+  before the transit    206 integrations:     0.0 +-  0.0   (by thirds of the detector: [0.0, 0.0, 0.0])
+  in transit            329 integrations:    -3.3 +-  4.9   (by thirds of the detector: [-7.8, 4.5, -6.1])
+  after, segment 2     no integrations
+  after, segment 3      150 integrations:  -147.3 +- 14.4   (by thirds of the detector: [-91.6, -124.4, -231.4])
+  points masked in segment 3: ours 1, published 331; in segments 1-2: ours 8, published 78
