@@ -1,8 +1,8 @@
 """Build every survey case: product spectra, vulcan3 config, atmosphere and UV files, and the run spec.
 
 Run from this folder: python build_survey.py [case ...]. The planet table is planets.py; every rule applied here is in
-the survey methodology document (scratch/survey_plan). A case whose in-house spectra are not reduced yet is refused by
-name and skipped; the summary lists them.
+methods.md and extensive_methods.md "Building the fit input". A case with an in-house spectrum that is not reduced yet
+is refused by name and nothing is written for it; the summary lists them.
 """
 import csv
 import re
@@ -24,7 +24,8 @@ RSUN, MJUP, AU = 6.957e10, 1.89813e30, 1.495978707e13
 HEADER = ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih\n"
 
 WL_LO, WL_HI = 1.02, 5.25  # um: the fit window of every group but MIRI
-WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0  # um: MIRI LRS bins enter a fit only here (methods.md "Data")
+WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0  # um: a MIRI LRS bin enters a fit only if it lies wholly inside (methods.md "Data")
+EDGE_TOL = 1e-6  # um: rounding allowed on a bin edge that sits on a window limit
 OUTLIER_SIGMA = 5.0  # a bin this many of its own errors from the median of its six neighbours is listed
 OUTLIER_HALF_WINDOW = 3  # neighbours on each side
 LN = np.log
@@ -40,8 +41,8 @@ def read_tbl(path):
     return wl, bw, dep, err
 
 
-def read_zenodo(path):
-    d = np.loadtxt(path)
+def read_bell(path):
+    d = np.loadtxt(path, skiprows=1)
     return d[:, 0], d[:, 1], d[:, 2], d[:, 3]
 
 
@@ -56,7 +57,7 @@ def read_radica(path):
     return d[:, 0], 2 * d[:, 1], d[:, 2] * 1e-6, d[:, 3] * 1e-6
 
 
-READERS = {"tbl": read_tbl, "zenodo": read_zenodo, "chubb": read_chubb, "radica": read_radica}
+READERS = {"tbl": read_tbl, "bell": read_bell, "chubb": read_chubb, "radica": read_radica}
 
 
 def edges(wl, bw):
@@ -75,31 +76,27 @@ def edges(wl, bw):
 def load(src):
     """Return wl, lo, hi, depth, depth error of one source, sorted; None if an in-house spectrum is not reduced."""
     kind = src[0]
-    if kind == "csv":
-        d = np.loadtxt(REPO / src[1], delimiter=",", skiprows=1)
-        return d[:, 1], d[:, 2], d[:, 3], d[:, 4] ** 2, 2 * d[:, 4] * d[:, 5]
-    if kind == "inhouse":
-        path = REDUCED / src[1].split("/")[0] / "spectra" / f"{src[1].split('/')[1]}.txt"
-        if not path.exists():
-            return None
-        wl, bw, dep, err = read_zenodo(path)
-        keep = None
-    elif kind == "zenodo":
-        wl, bw, dep, err = read_zenodo(RAW / src[1])
-        keep = None
+    if kind in ("csv", "inhouse"):  # the product format: Rp/Rs with a lower and an upper error
+        if kind == "csv":
+            path = REPO / src[1]
+        else:
+            planet, stem = src[1].split("/")
+            path = REDUCED / planet / "spectrum" / f"{stem}_R100.csv"
+            if not path.exists():
+                return None
+        d = np.loadtxt(path, delimiter=",", skiprows=1)
+        d = d[np.argsort(d[:, 1])]
+        r, e = d[:, 4], 0.5 * (d[:, 5] + d[:, 6])  # the two errors averaged, as the retrieval reads them
+        out = d[:, 1], d[:, 2], d[:, 3], r**2, 2 * r * e
     else:
         wl, bw, dep, err = READERS[kind](RAW / src[1])
         sel = (wl >= src[2]) & (wl <= src[3])
-        keep = src[4]
-        wl, bw, dep, err = wl[sel], bw[sel], dep[sel], err[sel]
-    o = np.argsort(wl)
-    wl, bw, dep, err = wl[o], bw[o], dep[o], err[o]
-    if keep is not None:
-        wl, bw, dep, err = wl[:keep], bw[:keep], dep[:keep], err[:keep]
-    lo, hi = edges(wl, bw)
-    if not np.all((dep > 0) & (err > 0)):
+        o = np.argsort(wl[sel])
+        wl, bw, dep, err = (x[sel][o][: src[4]] for x in (wl, bw, dep, err))
+        out = wl, *edges(wl, bw), dep, err
+    if not np.all((out[3] > 0) & (out[4] > 0)):
         raise ValueError(f"{src}: non-positive depth or error")
-    return wl, lo, hi, dep, err
+    return out
 
 
 def list_outliers(group, d):
@@ -226,7 +223,7 @@ def spec_text(p, f):
     t = setkey(t, "obs_dir", f["case_dir"])
     t = setkey(t, "obs_products", prod)
     t = setkey(t, "combo", f"[{', '.join(f['products'])}]")
-    t = setkey(t, "offset_reference", f"{f['ref']}                 # the bluest group of the homogeneous Eureka! reduction")
+    t = setkey(t, "offset_reference", f"{f['ref']}                 # the bluest group")
     t = setkey(t, "obs_wl_lo", f"{WL_LO:.2f}                        # um: the blue edge of every survey fit")
     t = setkey(t, "obs_wl_hi", f"{f['wl_hi']:.2f}")
     t = setkey(t, "nu_min", f"{f['nu_min']:.1f}                        # cm^-1 ({1e4 / f['nu_min']:.2f} um)")
@@ -261,10 +258,6 @@ def system(p, comp, mass, ars):
                 mp_mj=float(m["mass_mjup"]), mass_frac_err=float(m["frac_err"]), mass_ref=m["reference"])
 
 
-# The data keys an interim spec keeps from the planet's published-data spec until its in-house reduction exists
-DATA_KEYS = ("obs_dir", "obs_products", "combo", "offset_reference", "obs_wl_lo", "obs_wl_hi", "nu_min", "obs_max_bin_R")
-
-
 def write_case(p, s, rp_cm, uvt):
     """Write the planet's atmosphere, UV and vulcan3 files by the survey's rules; return (case_dir, cfg_rel, g, teq)."""
     case_dir = f"data/survey/{p['case']}"
@@ -286,67 +279,38 @@ def write_case(p, s, rp_cm, uvt):
     return case_dir, cfg_rel, g, teq
 
 
-def build_interim(p, comp, mass, ars, uvt):
-    """Rebuild a planet whose in-house spectra are missing: the survey's model and chemistry on its published data."""
-    old_path = REPO / f"runs/survey/{p['spec']}.yaml"
-    if not old_path.exists():
-        return False
-    old = old_path.read_text()
-    keep = {}
-    for key in DATA_KEYS:
-        m = re.search(rf"^  {key}: .*$", old, flags=re.M)
-        if m is None:
-            raise ValueError(f"{old_path.name}: data key {key} not found")
-        keep[key] = m.group(0)
-    s = system(p, comp, mass, ars)
-    rstar_cm = s["rstar"] * RSUN
-    old_rp = float(re.search(r"^  rp_cm: (\S+)", old, flags=re.M).group(1))
-    old_rs = float(re.search(r"^  rstar_cm: (\S+)", old, flags=re.M).group(1))
-    rp_cm = old_rp / old_rs * rstar_cm  # the published Rp/Rs on the survey's stellar radius
-    case_dir, cfg_rel, g, teq = write_case(p, s, rp_cm, uvt)
-    header = [f"{p['label']}: INTERIM, on its published spectra until the homogeneous in-house reduction exists; the survey's "
-              "model, priors and chemistry.", "Generated by the survey builder; the rules are in the survey methodology document."]
-    f = dict(header=header, products={"X": ["x.csv"]}, sys=s, cfg_rel=cfg_rel, rp_cm=rp_cm, rstar_cm=rstar_cm, g=g,
-             case_dir=case_dir, ref="X", wl_hi=WL_HI, nu_min=1900.0, teq=teq)
-    t = spec_text(p, f)
-    for key, line in keep.items():
-        t, n = re.subn(rf"^  {key}: .*$", lambda _m, line=line: line, t, count=1, flags=re.M)
-        if n != 1:
-            raise ValueError(f"spec template key not found: {key}")
-    t = setkey(t, "rp_cm", f"{rp_cm:.6e}                # the published spec's Rp/Rs {old_rp / old_rs:.5f} on the survey's R*")
-    old_path.write_text(t)
-    print(f"{p['spec']}: INTERIM (published data), Teq {teq:.0f} K")
-    return True
-
-
 def build(p, comp, mass, ars, uvt):
-    data, missing, outliers = [], [], []
+    data, missing, outliers, empty = [], [], [], []
     for group, visit, name, src in p["products"]:
         d = load(src)
         if d is None:
             missing.append(f"{p['label']} {group} ({src[1]})")
             continue
-        wl = d[0]
-        lo_cut, hi_cut = (WL_LO_MIRI, WL_HI_MIRI) if mode_of(group) == "MIRI" else (WL_LO, WL_HI)
-        d = tuple(x[(wl >= lo_cut) & (wl <= hi_cut)] for x in d)
+        wl, lo, hi = d[:3]
+        if mode_of(group) == "MIRI":
+            sel = (lo >= WL_LO_MIRI - EDGE_TOL) & (hi <= WL_HI_MIRI + EDGE_TOL)
+        else:
+            sel = (wl >= WL_LO) & (wl <= WL_HI)
+        if not sel.any():
+            empty.append(f"{name} has no bin inside the fit window and is not used")
+            continue
+        d = tuple(x[sel] for x in d)
         outliers += list_outliers(group, d)
-        data.append([group, visit, d, name, src[0]])
+        data.append([group, visit, d, name])
     if missing:
-        return [] if build_interim(p, comp, mass, ars, uvt) else missing
-    cuts = outliers + overlap_rule(data)
+        return missing
+    cuts = empty + outliers + overlap_rule(data)
+    data = [d for d in data if d[2][0].size]
     s = system(p, comp, mass, ars)
     case_dir = f"data/survey/{p['case']}"
     out = REPO / case_dir
     out.mkdir(parents=True, exist_ok=True)
     products, visits = {}, {}
-    for group, visit, (wl, lo, hi, dep, err), name, _ in data:
-        if wl.size == 0:
-            continue
+    for group, visit, (wl, lo, hi, dep, err), name in data:
         write_csv(out / name, wl, lo, hi, dep, err)
         products.setdefault(group, []).append(name)
         visits.setdefault(visit, set()).add(group)
-    homog = [d for d in data if d[4] in ("inhouse", "zenodo") and d[2][0].size]
-    ref = min(homog, key=lambda d: d[2][0].min())[0]
+    ref = min(data, key=lambda d: d[2][0].min())[0]
     wl_all = np.concatenate([d[2][0] for d in data])
     dep_all = np.concatenate([d[2][3] for d in data])
     rstar_cm = s["rstar"] * RSUN
@@ -355,8 +319,8 @@ def build(p, comp, mass, ars, uvt):
     miri = "MIRI" in products
     header = [f"{p['label']}: groups {', '.join(products)}, {wl_all.min():.2f}-{wl_all.max():.2f} um, under the power-law cloud"
               + (f" plus {p['mie'][0]} Mie." if p["mie"] else "."),
-              "NIRSpec and NIRCam from the homogeneous Eureka! R100 reduction; NIRISS SOSS and MIRI LRS as published.",
-              *cuts, "Generated by the survey builder; the rules are in the survey methodology document."]
+              "NIRSpec and NIRCam from the in-house Eureka! R100 reduction; NIRISS SOSS and MIRI LRS as published.",
+              *cuts, "Generated by the survey builder; the rules are in the survey's methods.md."]
     f = dict(header=header, products=products, sys=s, cfg_rel=cfg_rel, rp_cm=rp_cm, rstar_cm=rstar_cm, g=g,
              case_dir=case_dir, ref=ref, wl_hi=WL_HI_MIRI if miri else WL_HI, nu_min=826.0 if miri else 1900.0, teq=teq)
     (REPO / f"runs/survey/{p['spec']}.yaml").write_text(spec_text(p, f))
