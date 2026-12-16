@@ -303,7 +303,7 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - Stage 1 `p3thresh` 3 against 5 (NRS2; the NRS1 file has 3): 21 ppm rms (0.67 sigma at most); scatter 1.3 %
     lower with 3.
   - Stage 3 `bg_deg` 0 against -1 (NRS2; the NRS1 file has 0): 19 ppm rms (0.50 sigma at most); scatter 2.9 %
-    lower with 0, and lower in 22 of 31 bins.
+    lower with 0, and lower in 25 of 31 bins.
   - Taken: the baseline's `expand_mask` 8, `window_len` 20, `box_width` 5, `maxiters` 10 and `bg_y` 16, 16;
     and one value for both detectors where the record's two files differ, the NRS1 file's, which is also the
     less noisy: Stage 1 `p3thresh` 3, Stage 3 `bg_deg` 0 and `p3thresh` 5.
