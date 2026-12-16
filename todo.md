@@ -5,19 +5,12 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **Planet mass: keep it fixed, or sample it with a Gaussian prior.** Published retrievals are split: of 43
-   JWST papers, 22 fix it and 14 sample it, among them papers on WASP-15b, HAT-P-30b, WASP-166b, NGTS-2b and
-   WASP-39b. It is fixed now. The ready switch samples it in the spectrum only; the chemistry keeps the fixed
-   mass (`extensive_methods.md` "Limitations to state in the paper").
-2. **The limb-asymmetry limit, 300 K, is not clear cut.** It removes exactly WASP-94Ab and Kepler-12b. But only
-   4 planets have a measured difference, published one-column biases do not follow it, and a rule on detection
-   significance would also remove WASP-39b (`extensive_methods.md` "Cuts"). Confirm, or choose another rule.
-3. **Stellar UV rule:** an external collaborator doubts it; the maintainer has asked for the alternative and
-   for the line of the comments that was cut off.
+None open.
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
 limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;
-Kzz stays constant, as a limitation; no H-; no hierarchical model for now. The retrieval files of the removed
+Kzz stays constant, as a limitation; no H-; no hierarchical model for now; the planet mass stays fixed; the
+limb-asymmetry limit is 300 K; the stellar UV rule stays as it is. The retrieval files of the removed
 planets are deleted.
 
 ## Work

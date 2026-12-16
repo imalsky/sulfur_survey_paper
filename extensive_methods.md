@@ -336,6 +336,9 @@
     pass of a survey visit is not yet tested.
   - Every SOSS run opens the raw files as ramp models. This departs from the record's own path, which
     stops on the files MAST serves now (`errors_found.md` item 15).
+  - exoTEDRF runs as released, with its unmasked reset artefact in the last integration of each file, as
+    in the published reductions (`errors_found.md` item 15). The size is not separated; an upper limit is
+    1.5e-4 of one integration's flux.
 - **Cosmic rays (NIRSpec).** The jwst jump step runs as released, at threshold 6: sigma clipping across the
   integrations of a file of 100 integrations or more, the two-point method below that. The WASP-15b recipe's
   own thresholds (15 and 10) are defective on short files (`errors_found.md` item 8). A test with the visit cut

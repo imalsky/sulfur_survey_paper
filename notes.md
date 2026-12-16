@@ -38,8 +38,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   rule is on the size of the difference, not its significance. A screen of the 15 planets' papers
   (`records/planet_selection/limb_asymmetry/limb.csv`, 51 rows read by hand) found a temperature difference for
   four: HD 209458b about 40 K, WASP-39b 177 +65/-57 K, WASP-94Ab, Kepler-12b. The limit is set at 300 K; any
-  value from 200 to 400 K removes the same two. Verdict: WORKED as a rule that removes no third planet, but
-  it is not clear cut: six planets are untested, the published one-column biases do not follow the
+  value from 200 to 400 K removes the same two. Verdict: WORKED as a rule that removes no third planet, and
+  the maintainer confirmed the 300 K limit. Its weaknesses stay stated: six planets are untested, the published one-column biases do not follow the
   temperature difference, and a rule on significance or on Fu et al. 2025's index would remove WASP-39b
   (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
@@ -250,7 +250,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   [M, `records/retrieval_method_checks/mass_treatment/`]. The code's `infer_lnM` does this in the radiative
   transfer only; the chemistry keeps the fixed mass. Verdict: INCONCLUSIVE as a count (fixed leads 22 to 14
   overall, sampling leads 14 to 10 among papers that state it). The mass stays fixed, the simplest
-  established method, until the maintainer decides (`todo.md`). Not measured: the posterior shift with a
+  established method (decided by the maintainer). Not measured: the posterior shift with a
   sampled mass. One finding on a published prior: Fairman et al. 2026's N(2.858, 0.026) on log g for NGTS-2b
   matches the radius error alone; with the 17 % mass error it would be about 0.078 dex [I].
 
@@ -855,7 +855,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     first pass, and every survey visit needs one.
   - Stage 3 spectra against the record's (`logs/stage3_vs_record.log`): wavelengths and NaN pattern identical.
     Median fractional difference: flux 1.1e-7 (order 1) and 5.4e-7 (order 2), flux error 7.9e-4 and 1.1e-3.
-    Worst single point: flux 0.025 and 0.20, flux error a factor 3.3.
+    Worst single point, as a fractional difference: flux 0.025 and 0.20, flux error 3.3 in both orders.
   - For scale, the record's own first pass against its standard run (`logs/validate_compare_stage3.log`):
     flux median 7.0e-5 and 4.0e-4, worst 0.019 and 0.20. Our medians are 600 times closer; our worst order-1
     point is not closer.
@@ -871,8 +871,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (written 2026-10-02); the record's flag files hold 94, 94 and 66. What the new split does:
     - Flux errors differ in five blocks set by the two splits, from -0.59 % to +0.49 % [M,
       `logs/stage3_vs_record_location.log`]. Mechanism [I]: the ramp fit takes its Poisson variance from a
-      median rate over the whole file, so a file with more in-transit integrations gets smaller errors. The
-      white flux predicts every block's sign, and 1.3 times its size (`logs/check_error_blocks.log`).
+      median rate over the whole file, so a file with more in-transit integrations gets smaller errors. For
+      the four blocks above 1e-4 the white flux predicts the sign, and 1.3 times the size
+      (`logs/check_error_blocks.log`).
     - 13 % (order 1) and 14 % (order 2) of the summed squared flux difference lies within 2 integrations of a
       file end (8 % of the integrations). The rest is not attributed.
   - Fitting the ramps of one file alone gives bitwise the same slopes as fitting it beside another
@@ -1475,15 +1476,15 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   at the detector's own resolution is owed after the queue (`todo.md` item 16).
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
   sources (`methods.md` "Limitations to state in the paper").
-- Do not fix the mass, least of all where it is poorly known. OPEN: published retrievals are split (22 fix,
-  14 sample, of 43); the mass stays fixed until the maintainer decides ("Retrieval: model and priors",
-  `todo.md`).
+- Do not fix the mass, least of all where it is poorly known. SETTLED: published retrievals are split (22
+  fix, 14 sample, of 43); the mass stays fixed, decided by the maintainer ("Retrieval: model and priors").
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
 - Test the effect of spots in the retrievals. SETTLED: already a sensitivity test for every planet
   (`methods.md` "Starspots").
-- Doubt about the stellar UV rule as a whole. OPEN: the maintainer has asked for the alternative.
+- Doubt about the stellar UV rule as a whole. SETTLED: the rule stays as it is (decided by the maintainer);
+  no alternative was named.
 - A hierarchical model if a trend is searched for. Not adopted for now.
-- One line of the comments was cut off. OPEN: asked.
+- One line of the comments was cut off. Not pursued.
 
 ### Outside reviews: findings of our own work that are still open
 

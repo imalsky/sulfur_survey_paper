@@ -23,7 +23,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 12 | Eureka! 1.4 with the Stagger grid | Limb darkening always from the nearest grid node, which is far from several hosts | Up to 166 ppm in one bin, a 102 ppm tilt | Ours: yes for WASP-80b and HAT-P-12b SOSS if kept; open |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Ours: no (current masks). Theirs: possibly one bin of error 2 [I] |
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Not measured | Not known; open |
-| 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Under 2e-4 of the flux of one integration where measured; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
+| 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
@@ -285,8 +285,8 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
 
 - **exoTEDRF 2.5.0, `OneOverFStep_int : 'run'` cannot run:** `run_stage2` passes `f277w=` to `OneOverFStep.run`
   (`stage2.py:1634-1638`), which hands it to `oneoverfstep_scale`, which has no such parameter
-  (`stage1.py:2079-2082`): a TypeError [M, the source of the 2.5.0 release read, not executed]. The 2.0.0
-  call has no `f277w`. The survey's SOSS runs use 2.0.0.
+  (`stage1.py:2079-2082`; `run` forwards its extra keywords there, `:867-877`): a TypeError [M, the source of
+  the 2.5.0 release read, not executed]. The 2.0.0 call has no `f277w`. The survey's SOSS runs use 2.0.0.
 - **exoTEDRF 2.0.0, a failed stellar-model download counts as done:** Stage 3 fetches each model with
   `wget -q -O` and skips any file that exists (`utils.py` `download_stellar_spectra`), so a failed fetch leaves an
   empty file that a rerun takes as downloaded [M, code read]. Worked around: the replica's runner fails
@@ -298,15 +298,20 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
   is the file's last integration, so that integration is skipped [M, code read: 2.0.0 `stage1.py:1032-1044`
   for the saved pixel flags and `:1254-1266` for the time-domain jump step; the same loop in `utils.py`
   `mask_reset_artifact` at upstream commit 5193e47, version 2.5.0].
-  - Seen in the flags: about 8,000 pixels (4 rows) are missing at 0-based integrations 85 and 169 of our run
-    and 93 and 187 of the published HAT-P-12b record, the last of each file [M,
-    `records/reduction_checks/baseline_soss/replica/logs/flags_vs_record_firstpass.csv`].
-  - Size in this visit: at those four integrations only one of the two runs skips the mask in its jump step.
-    The median flux difference there is 1.5e-4 at one of them in order 2 and under 4e-7 at the others, against
-    1e-7 to 5e-7 everywhere else [M, `logs/stage3_vs_record_where.csv` in the same folder]. This bounds the
-    jump-step site only: both runs read the same flag files in the 1/f step. The effect on a depth is not
-    measured.
-  - State: in the published record and in our replica alike; not reported upstream; not patched.
+  - Seen in the published record's flag files: about 7,300 to 8,000 fewer pixels are flagged at 0-based
+    integrations 93, 187 and 253, the last of each of its files, than at their neighbours [M,
+    `records/reduction_checks/baseline_soss/replica/logs/flags_vs_record_firstpass.csv`, column
+    `flagged_record`]. Our own flags in that table are built with the same loop, so they show the code and
+    are not a second measurement.
+  - Size: not separated. Our jump step skips the mask at integrations 85 and 169 and the record's at 93 and
+    187 [I, from the code and the file ends]. The median flux difference between the two runs at 85, 93
+    and 187 is at the floor of the whole comparison. At 169 it is 1.5e-4 in order 2, but 169 is a file end
+    of our run, and its neighbours 168 and 170, where no mask is skipped, hold the comparison's worst
+    points [M, `logs/stage3_vs_record_where.csv` in the same folder]. So 1.5e-4 of one integration's flux
+    is an upper limit, mixed with the jump step's file-end effect. Both runs read the same flag files in
+    the 1/f step, so that site is not tested. The effect on a depth is not measured.
+  - State: in the published record and in our replica alike; not reported upstream. The survey runs
+    exoTEDRF as released, as the published reductions did.
 - **exoTEDRF 2.0.0 with jwst 1.12.5 (the software of the HAT-P-12b record) stops on the raw files MAST serves
   now:** exoTEDRF opens each file with `datamodels.open`, which returns the raw 16-bit model
   (`DATAMODL = Level1bModel`), and the superbias step then fails on an in-place subtraction (`UFuncTypeError`,
