@@ -105,6 +105,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Bad columns: the automatic rule** (7 sigma, box 21, plus columns beside a permanently flagged pixel). WASP-166b
   bin 2861 +- 49 ppm; HAT-P-30b still passes [M]. Worked: adopted. Record: `records/reduction_checks/outlier_bins/
   column_rule.log`.
+- **A check of every planet's literature for an eccentric orbit** (asked by an outside review). TOI-1130b is the
+  only planet with a measured eccentricity (0.052); HAT-P-26b has an unclaimed hint (0.124 +- 0.060); the other
+  eleven are circular or have upper limits [M, `records/reduction_checks/eccentricity/ecc.csv`]. A circular fit
+  of a noise-free eccentric transit changes the depth by at most 0.30 ppm over every published value and
+  orientation; the eccentricity goes into a/R* and the inclination [M, `ecc_bias.log`, rerun with the same
+  table]. The test has no noise, baseline or free limb darkening. Worked: circular orbits stay. Record:
+  `extensive_methods.md` "Orbit".
 - **A trace-position and width baseline on WASP-166b** (as Mayo et al. 2025 fit). Changed one channel by 0.46 sigma,
   most much less [M, outside review]. Not adopted: a line in time is the baseline's model. Record:
   `notes.md` "Outside reviews: reductions" "G395H and G395M recipe".
@@ -1304,8 +1311,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Ignore MIRI past 10 um, or 9 um to be safe. SETTLED: 5.0-10.0 um stays; the MIRI pilot reports how 9-10 um
   behaves.
 - The wider the wavelength range, the better. SETTLED: every published mode of a planet is in its fit.
-- Check whether the literature prefers an eccentric orbit for any planet. OPEN: the check is running
-  (`todo.md`).
+- Check whether the literature prefers an eccentric orbit for any planet. SETTLED: only TOI-1130b is
+  eccentric, and a circular fit changes its depths by 0.013 ppm ("Reduction: light curves and fits").
 - Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. OPEN: a test from the finer
   published-bin fits against the direct R = 100 fits is owed (`todo.md`).
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation (`methods.md`

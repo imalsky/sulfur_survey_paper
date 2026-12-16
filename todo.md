@@ -88,7 +88,6 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
     Sort each into a fix or a note.
 16. **Checks from the outside comments** (`notes.md` "Outside reviews: survey design"):
     - the limb-asymmetry screen of every planet, then the rule's limit in `methods.md` "Cuts";
-    - the literature check for an eccentric orbit of each of the 13 planets;
     - how published retrievals treat the mass, then the simplest established method, as a reviewed change;
     - bin width: no offset at twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit
       refitted at the detector's own resolution and binned down;

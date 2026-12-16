@@ -615,8 +615,23 @@ measured; the HAT-P-30b file has 10).
     white-light fits; on WASP-80b Triantafillides et al. 2026 fit a broadband joint transit model [I, the PRISM
     and NIRCam audit].
 - All orbits are circular.
-  - Barat et al. 2026 fix a small eccentricity for TOI-1130b. Xue et al. 2024 fix e = 0 on HD 209458b [M, the
-    same saved text]. Other papers were not checked for this.
+  - The literature on each of the 13 planets was checked [M, `records/reduction_checks/eccentricity/ecc.csv`].
+    Ten are circular or have only an upper limit. Bonomo et al. 2017 give 2 sigma limits from 0.011 to 0.20 for
+    nine of them, and Hellier et al. 2019 and Raynard et al. 2018 adopt e = 0 for WASP-166b and NGTS-2b.
+  - TOI-1130b is eccentric: e = 0.052 (Borsato et al. 2024; Korth et al. 2023 give 0.0541 +- 0.0015). Its
+    JWST paper fixes the eccentricity from Borsato et al.
+  - HAT-P-26b has a hint that its authors do not claim: e = 0.124 +- 0.060, 95 % limit 0.22 (Hartman et al.
+    2011). Its JWST paper fixes e = 0.
+  - A circular fit of a noise-free eccentric transit, for every published non-zero value: the depth changes
+    by at most 0.20 ppm in white light, and 0.30 ppm at HAT-P-26b's 95 % limit; a spectral bin moves against
+    white light by under 0.1 ppm [M, `records/reduction_checks/eccentricity/ecc_bias.log`]. For TOI-1130b it
+    is 0.013 ppm.
+  - The circular fit absorbs the eccentricity into a/R* and the inclination (+3.4 % and +0.17 deg for
+    TOI-1130b; +10.8 % and +0.27 deg for HAT-P-26b at e = 0.124). So for these two planets the fitted a/R* is
+    not the physical one [I]. Each stays inside the white-light prior of 0.6 to 1.4 times the catalogue
+    value.
+  - So no planet gets an eccentric orbit, and the rule stays one for every planet.
+  - Xue et al. 2024 fix e = 0 on HD 209458b [M, the same saved text].
 - The white-light priors are ours [M, `code/reduction_pipeline/targets.toml`]: a/R* uniform over 0.6-1.4 times
   the catalogue value; inclination uniform over 75-90 deg; the mid-transit time uniform over the data span, less a
   quarter of the transit duration at each end. The period is fixed to the Archive value.
