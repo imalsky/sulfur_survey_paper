@@ -501,6 +501,20 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     Tiberius. The cause is not known. These bins enter no fit.
   - The 5 sigma clip masks no channel point beyond the record's own 4 sigma masks.
   - Not done: sampling (the errors of our fit are untested), and every stage before the light curves.
+- **HAT-P-12b (G395M, 1281/2) at the current driver, from raw data: pass** [M,
+  `data/inhouse_reductions/HAT-P-12b/compare.json`, Stage 3 revision 4] against Crouzet et al. 2025 (CASCADe),
+  114 bins of 0.02 um: offset -1.2 ppm, median 0.38 sigma, no bin beyond 2 sigma, error ratio 0.86, slope
+  -8 +- 26 ppm/um, shortest chain 43 autocorrelation times, median error multiplier 1.26. Three published bins
+  are not compared (2.84-2.88 and 5.16-5.18 um). The former outlier bin (4.16-4.18 um) reads 18640 +- 108 ppm
+  against the published 18811 +- 133 (-1.3 sigma after the offset); before the bad-column rule and the repairs
+  it read 18183 +- 101 (-3.8 sigma). The science spectrum has 58 bins.
+- **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
+  `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
+  **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
+  contact at .41853, mid-transit at .48253 and last contact at .54653, so it holds the ingress and the first
+  0.87 h of a 3.07 h transit, with no egress and no baseline after it. TOI-1130b SOSS 3385/4 holds a full
+  transit only with the measured mid-time. Raw sizes are 2.8 to 13.3 GB a visit (144.6 GB in all; the NIRCam
+  short-wave and NRS2 companion files add 138.6 GB). Four SOSS visits have a short second science exposure.
 - The driver handles G395H and G395M so far. It has no ramp term yet: the rule in `methods.md` is not coded.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `docs/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

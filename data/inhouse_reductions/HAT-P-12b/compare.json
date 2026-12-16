@@ -2,13 +2,19 @@
  "target": "HAT-P-12b",
  "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
  "orbit": {
-  "t0_bjd_tdb": 2459987.425601829,
-  "a_rs": 11.722781804565114,
-  "inc": 88.95340901704054
+  "nrs1": {
+   "t0_bjd_tdb": 2459987.425597755,
+   "a_rs": 11.72000554616364,
+   "inc": 88.964270620718,
+   "rp": 0.1370747840450417,
+   "scatter_mult": 1.5063449247223153,
+   "steps": []
+  }
  },
+ "stage3_revision": 4,
  "groups": {
   "nrs1": {
-   "n_bins": 115,
+   "n_bins": 114,
    "published_bins_not_compared_um": [
     [
      2.84,
@@ -17,15 +23,20 @@
     [
      2.86,
      2.88
+    ],
+    [
+     5.16,
+     5.18
     ]
    ],
-   "offset_ppm": 12.130135019896816,
-   "median_abs_resid_sigma": 0.45315275877899397,
-   "fraction_beyond_2sigma": 0.008695652173913044,
-   "median_error_ratio_ours_over_published": 0.8410168869220344,
-   "slope_ppm_per_um": -15.808775373973901,
-   "slope_err_ppm_per_um": 25.809316108617747,
-   "median_scatter_mult": 1.2672033123632358,
+   "offset_ppm": -1.1663171731926996,
+   "median_abs_resid_sigma": 0.38305960021010854,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 0.8561992767940656,
+   "slope_ppm_per_um": -7.604889516157852,
+   "slope_err_ppm_per_um": 25.976904015616494,
+   "median_scatter_mult": 1.2587805523543811,
+   "shortest_chain_over_tau": 42.84370382225676,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
@@ -33,7 +44,7 @@
    },
    "pass": true,
    "published": "Crouzet et al. 2025, CASCADe",
-   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp12b/G395M_CASCADe.csv"
+   "published_file": "data/published_spectra/pass_bar_references/HAT-P-12b/G395M_CASCADe.csv"
   }
  },
  "science_files": [
