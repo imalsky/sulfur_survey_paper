@@ -325,6 +325,25 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - So of the +38 ppm between our reduction and the published table, about 26 ppm is explained (orbit 18.5,
     Stage 1 4.8, replica 2.4). The other 12 ppm is not broken down: we hold limb darkening to the model
     where they fit both coefficients, and they decorrelate against trace position and width.
+- **Limb darkening, second coefficient free or fixed (WASP-15b)**
+  [M, `records/reduction_checks/baseline_w15/limb_step.py`, `limb_step.log`; least squares on the R = 100 light
+  curves of the setting-steps base, fixed minus free, in the published bin errors].
+  - The survey holds both quadratic coefficients at the model. The baseline's NRS1 file holds u1 and leaves u2
+    free; its NRS2 products hold both.
+  - NRS1: mean -18.0 ppm, scatter 20.3 ppm, largest bin -57.6 ppm (1.30 sigma, 3.561 um); the fitted u2 is
+    0.030 below the model (median; range -0.128 to +0.021).
+  - NRS2: mean +0.2 ppm, scatter 27.1 ppm, largest bin -50.4 ppm (0.71 sigma, 4.643 um); fitted u2 +0.008
+    (range -0.085 to +0.193).
+  - What a free offset per detector cannot absorb is small: the slope of the change is -2.3 +- 34.9 ppm/um
+    (NRS1) and -7.0 +- 33.3 ppm/um (NRS2), and the SO2 band (3.95-4.15 um) moves by -1.9 ppm (0.06 sigma)
+    against the bins beside it.
+  - A free u2 raises the depth error by 6 % (median, both detectors).
+  - Limits: unweighted least squares with the orbit held, not the full fit; one visit, one star (6400 K).
+  - An outside review found both rules in published work (fixed both: HAT-P-30b, HAT-P-12b, Carter & May et al.
+    2024 across four modes; u1 fixed and u2 free: WASP-15b in Eureka!, HD 189733b; both fitted: WASP-166b) and
+    recommended u1 fixed and u2 free, with moderate confidence, because the baseline does it
+    [`records/reduction_recipe_notes/reviews/limb_darkening_review.md`]. The rule in force is unchanged (both
+    fixed) until the maintainer decides.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

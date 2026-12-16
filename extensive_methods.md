@@ -550,6 +550,10 @@ templates keep them until each value that differs from the WASP-15b files is mea
     `code/reduction_pipeline/RECIPE_USED.md` "G395M (NRS1 only)"].
   - A bin that is less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.
+  - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
+    SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `records/reduction_checks/results.md` "Limb
+    darkening, second coefficient free or fixed"]. Published reductions use both rules. Whether u2 is freed is
+    an open decision (`todo.md`).
   - The law is quadratic, with both coefficients fixed, from ExoTiC-LD on the Stagger 3D grid, at the nearest grid
     point with no interpolation. The stellar numbers are from the Archive composite table [M,
     `code/reduction_pipeline/RECIPE_USED.md`; `register/outside_choices.csv`].
