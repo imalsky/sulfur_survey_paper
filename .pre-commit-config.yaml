@@ -67,8 +67,10 @@ repos:
       - id: check-size-limits
         name: size limits
         language: system
-        entry: python3 tools/check_size_limits.py
+        # Python 3.12: some scripts use its f-string syntax. The POSEIDON copies are kept as downloaded.
+        entry: uv run --no-project --python 3.12 python tools/check_size_limits.py
         types_or: [python, pyi]
+        exclude: ^records/planet_papers/src/
       - id: no-sys-path-edits
         name: no sys.path edits
         language: pygrep

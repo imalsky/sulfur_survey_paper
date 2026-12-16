@@ -36,6 +36,7 @@ for seed in seeds:
             (work / name).symlink_to(run / name)
 
     def cold_log_l(z, saved=saved):
+        """Return the saved cold log-likelihoods and frozen flags in place of a solve, after checking the rows match."""
         n = len(saved["posterior_index"])
         assert np.allclose(z[n:], saved["rejected_z"], rtol=0, atol=1e-12), "the rejected rows drawn differ"
         return (

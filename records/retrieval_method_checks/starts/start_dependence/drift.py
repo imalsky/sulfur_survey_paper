@@ -13,11 +13,13 @@ import numpy as np
 
 
 def level(y, k, i):
+    """Return the mean over the layers k of log10 of the mixing ratio of species i."""
     x = y / y.sum(-1, keepdims=True)
     return np.log10(x[..., k, i]).mean(-1)
 
 
 def main():
+    """Print and save the level, rate and fit of deep NH3 for each group of continued columns."""
     out, groups = sys.argv[1], sys.argv[2:]
     lines = []
     for g in groups:

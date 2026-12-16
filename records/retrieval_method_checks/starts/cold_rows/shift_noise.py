@@ -17,12 +17,14 @@ sd = th.std(axis=0)
 
 
 def wquant(x, w, q=(0.16, 0.5, 0.84)):
+    """Return the weighted quantiles q of x with weights w."""
     o = np.argsort(x)
     c = np.cumsum(w[o]) - 0.5 * w[o]
     return np.interp(q, c / w.sum(), x[o])
 
 
 def shifts(rows, dlog, j):
+    """Return the shifts, in sigma, of the 16th, 50th and 84th percentiles of parameter j reweighted by dlog."""
     w = np.exp(dlog - dlog.max())
     return (wquant(rows[:, j], w) - wquant(rows[:, j], np.ones(len(rows)))) / sd[j]
 
@@ -38,7 +40,8 @@ print(
 )
 w = np.exp(dl - dl.max())
 print(
-    f"effective rows {w.sum() ** 2 / (w**2).sum():.0f} of {len(dl)}; weight share of the top row {w.max() / w.sum():.2f}, top 3 {np.sort(w)[-3:].sum() / w.sum():.2f}"
+    f"effective rows {w.sum() ** 2 / (w**2).sum():.0f} of {len(dl)}; "
+    f"weight share of the top row {w.max() / w.sum():.2f}, top 3 {np.sort(w)[-3:].sum() / w.sum():.2f}"
 )
 rng = np.random.default_rng(0)
 for name in ("s_o", "lnZ", "c_o", "lnKzz", "Tint"):
@@ -51,5 +54,6 @@ for name in ("s_o", "lnZ", "c_o", "lnKzz", "Tint"):
     clip = shifts(th[ok], np.minimum(dl, 0.0), j)
     boot = np.array([shifts(th[ok][i], dl[i], j) for i in (rng.integers(0, len(dl), len(dl)) for _ in range(2000))])
     print(
-        f"{name:6s} q16/50/84 shift {np.round(full, 2)} | without the top row {np.round(notop, 2)} | gains capped at 0 {np.round(clip, 2)} | bootstrap sd {np.round(boot.std(axis=0), 2)}"
+        f"{name:6s} q16/50/84 shift {np.round(full, 2)} | without the top row {np.round(notop, 2)} | "
+        f"gains capped at 0 {np.round(clip, 2)} | bootstrap sd {np.round(boot.std(axis=0), 2)}"
     )

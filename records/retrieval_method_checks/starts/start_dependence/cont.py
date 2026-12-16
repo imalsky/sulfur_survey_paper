@@ -21,7 +21,9 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 TRACK = ("NH3", "HCN", "CH4", "N2", "H2O", "CO", "CO2", "H2S", "SO2")
 
 
+# size-limit-ok: a one-off record script, kept whole as it ran
 def main():
+    """Continue the column of one task along the chosen route, save the result to OUT, and return 0."""
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("vcfg")
@@ -152,7 +154,8 @@ def main():
     print(
         f"wall {wall:.0f}s accept {int(r['accept'])} t {float(r['t']):.3e} dt {float(r['dt']):.2e} longdy "
         f"{float(r['longdy']):.3g} longdydt {float(r['longdydt']):.3g} slope_min {float(r['slope_min']):.3g} cert "
-        f"{bool(r['cert'])} branch {int(r['branch'])} reason {int(r['reason'])} start max rel dev (y>1) {start_dev:.2e}",
+        f"{bool(r['cert'])} branch {int(r['branch'])} reason {int(r['reason'])} "
+        f"start max rel dev (y>1) {start_dev:.2e}",
         flush=True,
     )
     print(

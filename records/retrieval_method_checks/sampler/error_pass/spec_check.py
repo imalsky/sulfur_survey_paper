@@ -1,3 +1,9 @@
+"""Compare the planet and star numbers in each survey run spec with values recomputed from the archive tables.
+
+Recomputes stellar radius, planet radius (from the median depth), gravity, equilibrium and irradiation temperatures and
+the mass uncertainty, and prints them beside the values in runs/survey/<case>.yaml of vulcan-retrieval.
+"""
+
 import numpy as np, yaml, glob, csv, html, re
 
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/"

@@ -19,6 +19,7 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def main():
+    """Solve the cold rows for each seed given on the command line and save them; return 0."""
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("run_dir", type=Path)
@@ -84,7 +85,8 @@ def main():
         ok = np.isfinite(l_cold)
         print(
             f"seed {seed}: cold batch {time.time() - t0:.0f} s; certified cold {int(ok.sum())} of {len(idx)}; "
-            f"frozen {int(frozen[: len(idx)].sum())}; median L_cold - L_run {np.median((l_cold - log_l[idx])[ok]):+.3f}",
+            f"frozen {int(frozen[: len(idx)].sum())}; "
+            f"median L_cold - L_run {np.median((l_cold - log_l[idx])[ok]):+.3f}",
             flush=True,
         )
         np.savez(

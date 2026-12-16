@@ -1,3 +1,9 @@
+"""Rebuild the survey spectra with the survey builder and compare them with the files in data/survey.
+
+Applies the wavelength cuts and the overlap rule to each product of the six survey cases, and prints whether bin
+count, wavelength, depth and error match the saved csv file. Uses the survey builder of vulcan-retrieval.
+"""
+
 import sys, numpy as np
 
 sys.dont_write_bytecode = True

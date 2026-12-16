@@ -22,6 +22,7 @@ cert = dl0[np.isfinite(dl0)]
 
 
 def wquant(x, wt):
+    """Return the weighted 16th, 50th and 84th percentiles of x."""
     o = np.argsort(x)
     c = np.cumsum(wt[o])
     c = (c - 0.5 * wt[o]) / c[-1]
@@ -29,6 +30,7 @@ def wquant(x, wt):
 
 
 def worst(t, dl):
+    """Return the largest percentile shift, in posterior sigmas, of any parameter when rows are reweighted by dl."""
     ok = np.isfinite(dl)
     rew = np.exp(dl[ok] - dl[ok].max())
     one = np.ones(ok.sum())
@@ -53,7 +55,8 @@ for label, pool in (("empirical dL incl. lost (24% lost)", dl0), ("certified dL 
         out.append(worst(th_all[idx], dl))
     out = np.array(out)
     print(
-        f"null with duplicates, {label}: worst-of-39 shift median {np.median(out):.3f} (16-84%: {np.percentile(out, 16):.3f}-{np.percentile(out, 84):.3f}); P(<=0.1) {np.mean(out <= 0.1):.3f}"
+        f"null with duplicates, {label}: worst-of-39 shift median {np.median(out):.3f} "
+        f"(16-84%: {np.percentile(out, 16):.3f}-{np.percentile(out, 84):.3f}); P(<=0.1) {np.mean(out <= 0.1):.3f}"
     )
 # rate of the rows that drive it
 print(
@@ -77,7 +80,8 @@ for rate_rows in (0, 1, 3):
         out.append(worst(th_all[idx], pool[rng.integers(0, len(pool), len(uq))][inv]))
     out = np.array(out)
     print(
-        f"  tail rate {rate_rows}/{len(pool)} rows at +2.63: median {np.median(out):.3f}, P(<=0.1) {np.mean(out <= 0.1):.3f}"
+        f"  tail rate {rate_rows}/{len(pool)} rows at +2.63: "
+        f"median {np.median(out):.3f}, P(<=0.1) {np.mean(out <= 0.1):.3f}"
     )
 
 # lost share under a 100 K floor: a posterior flat in Tint over 100-250 K (the fit is flat there; the prior is uniform)
@@ -87,10 +91,12 @@ lo = tint < 250
 f_run = lost0[lo].mean()
 f_low = np.mean([np.mean(np.logical_not(np.isfinite(d["log_l_cold"][d["block"] == k]))) for k in (1, 2, 3, 4)])
 print(
-    f"lost share: rows at the run's Tint < 250 K {lost0[lo].sum()}/{lo.sum()} = {f_run:.3f}; Tint moved to 175-100 K mean {f_low:.3f}"
+    f"lost share: rows at the run's Tint < 250 K {lost0[lo].sum()}/{lo.sum()} = {f_run:.3f}; "
+    f"Tint moved to 175-100 K mean {f_low:.3f}"
 )
 for top in (230, 250, 260):
     share_hi = (top - 200) / (top - 100)
     print(
-        f"  posterior flat over 100-{top} K: predicted lost share {share_hi * f_run + (1 - share_hi) * f_low:.3f} (limit 0.15)"
+        f"  posterior flat over 100-{top} K: "
+        f"predicted lost share {share_hi * f_run + (1 - share_hi) * f_low:.3f} (limit 0.15)"
     )

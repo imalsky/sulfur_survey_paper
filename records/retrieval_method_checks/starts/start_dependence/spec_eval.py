@@ -16,6 +16,7 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def main():
+    """Print and save the R100 depth and log L of each continued column against the two-stage column; return 0."""
     spec_path, out_txt, files = sys.argv[1], sys.argv[2], sys.argv[3:]
     from retrieval_framework.run_setup import export_runtime, load_spec
 

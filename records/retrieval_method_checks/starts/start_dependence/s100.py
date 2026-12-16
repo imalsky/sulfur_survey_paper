@@ -23,6 +23,7 @@ LNR0_GRID = 5
 
 
 def build(spec_path, vcfg=None):
+    """Build the single-thread pipeline of the spec, optionally with another vulcan3 config, and load the data."""
     from retrieval_framework.run_setup import export_runtime, load_spec
 
     spec = load_spec(spec_path)
@@ -38,6 +39,7 @@ def build(spec_path, vcfg=None):
 
 
 def draw(pipe, spec_path, idx):
+    """Return the spec's name and the theta of prior draw idx, with clouds at the bottom of their priors."""
     import jax
     import jax.numpy as jnp
 
@@ -54,10 +56,12 @@ def draw(pipe, spec_path, idx):
 
 
 def tag(name, idx, route):
+    """Return the output file name of one draw and route."""
     return f"{OUT}/{name}_{idx}_{route}.npz"
 
 
 def diag(m, final):
+    """Return the convergence diagnostics of a final solver state as a dict."""
     cd = m.conv_diag(final)
     return {
         "cert": cd.conv_normal,
@@ -72,6 +76,7 @@ def diag(m, final):
 
 
 def do_chem(spec_path, idx, route):
+    """Solve the chemistry of draw idx by the two-stage or cold route and save the column."""
     pipe = build(spec_path)
     import jax
     import jax.numpy as jnp
@@ -117,6 +122,7 @@ def do_chem(spec_path, idx, route):
 
 
 def do_rt(spec_path, idx):
+    """Compute the spectra and log L of the two saved columns of draw idx, with lnR0 fitted on the two-stage one."""
     pipe = build(spec_path)
     import jax.numpy as jnp
 
@@ -159,6 +165,7 @@ def do_rt(spec_path, idx):
 
 
 def do_cont(spec_path, idx, route, vcfg):
+    """Continue the saved column of draw idx and route with zero composition increments, and save it."""
     pipe = build(spec_path, vcfg)
     import jax
     import jax.numpy as jnp

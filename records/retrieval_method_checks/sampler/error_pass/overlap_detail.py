@@ -1,3 +1,9 @@
+"""Print the NIRISS and NRS1 bins of WASP-17b and WASP-94Ab that lie in their shared wavelength range.
+
+Also prints the last NIRISS and first NRS1 wavelengths, to see the bins near the overlap edge.
+Uses the survey builder of vulcan-retrieval.
+"""
+
 import sys, numpy as np
 
 sys.dont_write_bytecode = True

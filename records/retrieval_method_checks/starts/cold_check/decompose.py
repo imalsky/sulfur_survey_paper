@@ -25,6 +25,7 @@ saved = {s: dict(np.load(rows_dir / f"rows_seed{s}.npz")) for s in seeds}
 
 
 def fmt(v):
+    """Format the values of v for the judged parameters as one line."""
     return "  ".join(f"{names[j]} {v[j]:+.3f}" for j in judged)
 
 
@@ -71,7 +72,8 @@ print(
     f"in the file {len(w)} (effective {1 / (w**2).sum():.0f})"
 )
 print(
-    f"   rows in both: certified in both {int((fa & fb).sum())}, lost in both {int((np.logical_not(fa) & np.logical_not(fb)).sum())}, "
+    f"   rows in both: certified in both {int((fa & fb).sum())}, "
+    f"lost in both {int((np.logical_not(fa) & np.logical_not(fb)).sum())}, "
     f"certified in one only {int((fa ^ fb).sum())}; largest log L difference where both certified "
     f"{np.max(np.abs(la[fa & fb] - lb[fa & fb])):.2e}"
 )

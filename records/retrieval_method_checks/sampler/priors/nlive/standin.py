@@ -6,7 +6,8 @@ Target on the unit box (uniform prior), a mixture density L(x) = sum_k w_k p_k(x
   - dims 3-4: a banana (unit-Jacobian shear x4 -> x4 + b ((x3-0.5)^2 - s^2)) on both modes;
   - dim 5: mass piled on the lower edge (half-normal, sd 0.05) for both modes (a Kzz-like floor);
   - a hole: L = 0 where x6 + x7 > 1 + 1.8 sd (a T-P-window-like rejection), about 3-4% of the mass.
-Z_true is the mass inside the box and outside the hole, from 2e7 exact draws. Usage: standin.py D n_live seed out.json sd_narrow
+Z_true is the mass inside the box and outside the hole, from 2e7 exact draws.
+Usage: standin.py D n_live seed out.json sd_narrow
 """
 
 import json
@@ -53,6 +54,7 @@ def _gauss_logpdf(y, mu, cov):
 
 
 def log_like(x):
+    """Return the log-likelihood of the stand-in target at the points x [n, D]; -inf inside the hole."""
     x = np.atleast_2d(x)
     y = x.copy()
     y[:, 4] = x[:, 4] - BANANA_B * ((x[:, 3] - 0.5) ** 2 - s3**2)  # inverse shear
@@ -70,6 +72,7 @@ def log_like(x):
 
 
 def draw(n, rng):
+    """Draw n exact samples of the target, ignoring the box and the hole; return them and a narrow-mode flag."""
     keep = np.arange(D) != 5
     nar = rng.uniform(size=n) < W_NARROW
     x = np.empty((n, D))
@@ -83,11 +86,13 @@ def draw(n, rng):
 
 
 def in_narrow(x):
+    """Return a mask of the points x that belong to the narrow mode."""
     # In narrow-mode sd units the main mode sits about 12 sd away in dims 0-2, so the split is clean.
     return np.linalg.norm(x[:, :3] - mu_nar[:3], axis=1) < 6 * SD_NARROW
 
 
 def truth():
+    """Return the true log evidence, narrow-mode weight and posterior mean, from exact draws."""
     rng = np.random.default_rng(999 + D)
     inside = nar_in = n_tot = 0
     xsum = np.zeros(D)

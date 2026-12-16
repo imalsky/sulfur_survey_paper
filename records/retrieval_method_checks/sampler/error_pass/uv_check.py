@@ -1,3 +1,9 @@
+"""Check the stellar flux and atmosphere files of each survey case.
+
+For the flux file: wavelength monotonic, integrated flux against sigma Teff^4, flux at 121.6 and 300 nm.
+For the atmosphere file: pressure, temperature and Kzz ranges. Reads data/survey/<case>/ of vulcan-retrieval.
+"""
+
 import numpy as np, glob, yaml
 
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/"

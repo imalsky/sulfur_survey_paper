@@ -1,3 +1,9 @@
+"""List survey-spectrum bins that stand out from their neighbours, and print the first and last bins of some spectra.
+
+A bin is listed when its depth differs by more than 5 of its own sigma from the median of its six nearest neighbours.
+Reads data/survey/<case>/*.csv of vulcan-retrieval.
+"""
+
 import numpy as np, glob, os
 
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/"
@@ -7,7 +13,8 @@ for c in ["w17b", "wasp94ab", "ngts2b", "hatp30b", "wasp15b", "tres4b"]:
         wl = d[:, 1]
         dep = d[:, 4] ** 2
         err = 2 * d[:, 4] * d[:, 5]
-        # local outlier score: vs median of 4 nearest neighbours (excluding self), in sigma of own error combined with neighbour scatter
+        # local outlier score: vs median of 4 nearest neighbours (excluding self),
+        # in sigma of own error combined with neighbour scatter
         out = []
         for i in range(len(wl)):
             nb = [j for j in range(max(0, i - 3), min(len(wl), i + 4)) if j != i]

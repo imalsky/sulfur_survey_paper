@@ -30,11 +30,13 @@ sd = np.sqrt(w @ (th_all - mu) ** 2)
 m = (d["block"] == 0) & np.isfinite(d["log_l_cold"])
 pool = d["log_l_cold"][m] - d["log_l_run"][m]
 print(
-    f"dL pool: {len(pool)} certified rows; median |dL| {np.median(np.abs(pool)):.3f}, max {pool.max():+.2f}, min {pool.min():+.2f}; lost share {LOST}"
+    f"dL pool: {len(pool)} certified rows; median |dL| {np.median(np.abs(pool)):.3f}, "
+    f"max {pool.max():+.2f}, min {pool.min():+.2f}; lost share {LOST}"
 )
 
 
 def wquant(x, wt):
+    """Return the weighted 16th, 50th and 84th percentiles of x."""
     o = np.argsort(x)
     c = np.cumsum(wt[o])
     c = (c - 0.5 * wt[o]) / c[-1]
@@ -42,6 +44,7 @@ def wquant(x, wt):
 
 
 def stats(t, dl):
+    """Return the four cold-check statistics (quantile, mean4, so_end, ess) for parameters t and differences dl."""
     ok = np.isfinite(dl)
     t, dl = t[ok], dl[ok]
     rew = np.exp(dl - dl.max())

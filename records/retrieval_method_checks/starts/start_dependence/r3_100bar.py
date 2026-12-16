@@ -17,6 +17,7 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def main():
+    """Solve one draw by the chosen route, compute its spectrum and log L, save them to OUT, and return 0."""
     task, route, out = int(sys.argv[1]), sys.argv[2], sys.argv[3]
     from retrieval_framework.run_setup import export_runtime, load_spec
 

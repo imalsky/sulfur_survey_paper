@@ -1,6 +1,6 @@
 """Two-stage against cold on the current 100 bar TOI-1130b model, at an fb draw's theta.
 
-python scratch/start_dependence/r3_100bar.py TASK ROUTE OUT
+python scratch/start_dependence/r3b_100bar.py TASK ROUTE OUT
 ROUTE: s1s2 (stage 1 at baseline composition from its equilibrium start, then stage 2 to the draw) or cold.
 Uses runs/survey/toi1130b_all.yaml as it stands (vulcan3 config toi1130b_survey.yaml) and the live engine.
 """
@@ -17,6 +17,7 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def main():
+    """Solve one draw by the chosen route, compute its spectrum and log L, save them to OUT, and return 0."""
     task, route, out = int(sys.argv[1]), sys.argv[2], sys.argv[3]
     from retrieval_framework.run_setup import export_runtime, load_spec
 

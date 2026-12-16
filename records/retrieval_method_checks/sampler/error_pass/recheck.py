@@ -1,3 +1,9 @@
+"""Print the most precise archive values for the host and planet parameters of the six survey planets.
+
+For each planet, lists the four most precise a/Rs rows and mass rows of the saved NASA Exoplanet Archive tables, with
+their references, and the composite row.
+"""
+
 import csv, html, re, numpy as np
 
 H = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_decisions/hosts_params/"
@@ -5,6 +11,7 @@ names = ["WASP-17 b", "WASP-94 A b", "NGTS-2 b", "HAT-P-30 b", "WASP-15 b", "TrE
 
 
 def ref(s):
+    """Return a reference string with HTML tags removed."""
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 

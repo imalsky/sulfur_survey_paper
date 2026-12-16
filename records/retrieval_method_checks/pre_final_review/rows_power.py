@@ -39,7 +39,8 @@ for n_rows in (1484, 2968, 4452, 5936):
         res[tilt] = out
     lim1 = np.percentile(res[0.0], 99)
     line = "  ".join(
-        f"limit {lim:.3f}: false {np.mean(res[0.0] > lim):.3f}, found -0.1/+0.1 {np.mean(res[-0.1] > lim):.2f}/{np.mean(res[0.1] > lim):.2f}"
+        f"limit {lim:.3f}: false {np.mean(res[0.0] > lim):.3f}, "
+        f"found -0.1/+0.1 {np.mean(res[-0.1] > lim):.2f}/{np.mean(res[0.1] > lim):.2f}"
         for lim in (0.125, 0.1, lim1)
     )
     print(f"rows {n_rows} ({len(np.unique(rng.choice(len(w), size=n_rows, p=w)))} distinct): {line}", flush=True)

@@ -17,6 +17,7 @@ SP = ("NH3", "HCN", "CH4", "CO", "H2O", "CO2", "SO2", "H2S")
 
 
 def mix(y):
+    """Return the mixing ratios of the column y."""
     return y / y.sum(-1, keepdims=True)
 
 
@@ -33,12 +34,14 @@ def gaps(ya, yb, sidx, p):
 
 
 def r100(wl, depth):
+    """Return the depth averaged in bins of resolving power 100 from 1 to 5 um."""
     edges = 1.01 ** np.arange(int(np.log(5.0) / np.log(1.01)) + 1)
     w = np.digitize(wl, edges) - 1
     return np.array([depth[w == k].mean() if np.any(w == k) else np.nan for k in range(len(edges) - 1)])
 
 
 def main():
+    """Print and save the comparison table of every draw that has both routes saved."""
     lines = []
     for fa in sorted(glob.glob(f"{D}/*_s1s2.npz")):
         stem = fa.removesuffix("_s1s2.npz")

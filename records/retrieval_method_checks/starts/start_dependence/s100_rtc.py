@@ -14,6 +14,7 @@ import s100
 
 
 def main():
+    """Compute and save the spectral distances between the routes of one draw, and print them."""
     spec_path, idx = sys.argv[1], int(sys.argv[2])
     pipe = s100.build(spec_path)
     import jax.numpy as jnp

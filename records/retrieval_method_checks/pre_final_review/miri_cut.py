@@ -14,13 +14,15 @@ wl, dep, mu, sig, grp = r["wl"], r["dep"], r["mu"], r["sig"], r["grp"]
 
 
 def fit(m, label, free_offset=True):
+    """Print chi-square and outlier counts of the bins in mask m, optionally refitting the offset; return residuals."""
     w = 1 / sig[m] ** 2
     off = np.sum(w * (dep[m] - mu[m])) / np.sum(w) if free_offset else 0.0
     y = (dep[m] - mu[m] - off) / sig[m]
     c = np.sum(y**2)
     dof = m.sum() - (1 if free_offset else 0)
     print(
-        f"{label:34s} n {m.sum():3d} offset change {off / PPM:+7.1f} ppm chi2 {c:6.1f} p(n) {chi2d.sf(c, m.sum()):.4f} p(n-1) {chi2d.sf(c, dof):.4f} "
+        f"{label:34s} n {m.sum():3d} offset change {off / PPM:+7.1f} ppm chi2 {c:6.1f} "
+        f"p(n) {chi2d.sf(c, m.sum()):.4f} p(n-1) {chi2d.sf(c, dof):.4f} "
         f"|r|>2: {np.sum(np.abs(y) > 2)} |r|>3: {np.sum(np.abs(y) > 3)} median sigma {np.median(sig[m]) / PPM:.0f} ppm"
     )
     return y

@@ -1,9 +1,16 @@
+"""Print the depth step across each instrument boundary of the WASP-17b and WASP-94Ab survey spectra.
+
+The step is the error-weighted mean of the first 5 bins of the redder instrument minus that of the last 5 bins of the
+bluer one, in ppm. Reads data/survey/<case>/*.csv of vulcan-retrieval.
+"""
+
 import numpy as np
 
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/"
 
 
 def ld(c, f):
+    """Return wavelength, depth and depth error of one survey csv file."""
     d = np.loadtxt(R + f"{c}/{f}", delimiter=",", skiprows=1)
     return d[:, 1], d[:, 4] ** 2, 2 * d[:, 4] * d[:, 5]
 

@@ -1,3 +1,11 @@
+"""Check that the cloud parameters of the retrieval reach the radiative transfer in the right place.
+
+For each combination of cloud model, H-minus, stellar contamination and nuisance setting, builds the configuration,
+checks that the cloud parameters form one contiguous block, and passes a labelled cloud vector through
+RetrievalForward.rt_depth to a stub radiative-transfer function, printing the keyword arguments it receives.
+Reads the test configuration of vulcan-retrieval.
+"""
+
 import os, sys, itertools
 
 os.environ["JAX_PLATFORMS"] = "cpu"
@@ -45,6 +53,7 @@ for cm, hm, st, integ, frac in itertools.product(
     seen = {}
 
     def depth_r(vmr, vh2, T, mm, lnR0, vmr_he=None, **kw):
+        """Record the keyword arguments and return a depth that is 1 if a cloud argument was passed, else 0."""
         seen[len(seen)] = {k: (None if v is None else np.asarray(v).tolist()) for k, v in kw.items()}
         return jnp.zeros(2) + (1.0 if "cloud" in kw or "aerosol" in kw or "deck" in kw else 0.0)
 
@@ -61,5 +70,6 @@ for cm, hm, st, integ, frac in itertools.product(
     got_cloudy = seen[0]
     got_clear = seen[1] if 1 in seen else None
     print(
-        f"{cm:13s} hm={hm!s:5} star={st!s:5} integ={integ!s:5} block={block} contiguous={contiguous} phi_pos={phi_pos} out_phi={float(d[0]):.0f} cloudy_kw={got_cloudy} clear_kw={got_clear}"
+        f"{cm:13s} hm={hm!s:5} star={st!s:5} integ={integ!s:5} block={block} contiguous={contiguous} "
+        f"phi_pos={phi_pos} out_phi={float(d[0]):.0f} cloudy_kw={got_cloudy} clear_kw={got_clear}"
     )

@@ -1,8 +1,9 @@
 """Spectra and log L of the continued columns against the two certified ones, one planet per process.
 
-python scratch/start_dependence/spec_eval.py SPEC OUT_TXT NPZ [NPZ ...]
+python scratch/start_dependence/spec_eval_eager.py SPEC OUT_TXT NPZ [NPZ ...]
 Each NPZ is a cont.py output; columns of one fb task share its theta and the fb run's fitted lnR0.
 Prints, per column: R100 depth at 3.0 um, max |d| over 1-5 um and d ln L, all against the two-stage column.
+As spec_eval.py, but without jit.
 """
 
 import glob
@@ -16,6 +17,7 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def main():
+    """Print and save the R100 depth and log L of each continued column against the two-stage column; return 0."""
     spec_path, out_txt, files = sys.argv[1], sys.argv[2], sys.argv[3:]
     from retrieval_framework.run_setup import export_runtime, load_spec
 

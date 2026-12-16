@@ -1,3 +1,8 @@
+"""Print the observation groups, bin counts per group and wavelength ranges of each survey run spec.
+
+Usage (from the vulcan-retrieval root): python -I <this file>
+"""
+
 import os, sys
 
 os.environ["JAX_PLATFORMS"] = "cpu"

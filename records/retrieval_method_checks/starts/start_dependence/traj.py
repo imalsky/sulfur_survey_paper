@@ -14,6 +14,7 @@ SP = ("NH3", "HCN", "CH4", "N2", "CO", "SO2")
 
 
 def deep_mean(y, sidx, p):
+    """Return the mean log10 mixing ratio of each tracked species for p >= 1 bar and for 1e-4 to 1e-2 bar."""
     x = y / y.sum(-1, keepdims=True)
     k = p >= 1.0
     return {s: float(np.log10(x[k, sidx[s]]).mean()) for s in SP}, {
@@ -22,6 +23,7 @@ def deep_mean(y, sidx, p):
 
 
 def main():
+    """Print and save the trajectories of each continued column, and the s2 - cold gaps of matching pairs."""
     out_txt, files = sys.argv[1], sys.argv[2:]
     lines = []
     finals = {}
@@ -31,8 +33,10 @@ def main():
         t = json.loads(str(d["task"]))
         tag = f.split("/")[-1].removesuffix(".npz")
         lines.append(
-            f"{tag}: {t['col']} lnZ {t['lnZ']:+.2f} route {d['route']}; exit accept {int(d['accept'])} t {float(d['t']):.3e} s "
-            f"dt {float(d['dt']):.2e} longdy {float(d['longdy']):.3g} cert-at-exit {bool(d['cert'])} reason {int(d['reason'])} "
+            f"{tag}: {t['col']} lnZ {t['lnZ']:+.2f} route {d['route']}; "
+            f"exit accept {int(d['accept'])} t {float(d['t']):.3e} s "
+            f"dt {float(d['dt']):.2e} longdy {float(d['longdy']):.3g} "
+            f"cert-at-exit {bool(d['cert'])} reason {int(d['reason'])} "
             f"wall {float(d['wall_s']):.0f} s; elem final {np.array2string(d['elem_final'], precision=6)}"
         )
         snaps = [("start", 0.0, d["y_warm"])] + [

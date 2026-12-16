@@ -32,6 +32,7 @@ def layer_ratio(y, n_o, cmask, omask):
     return oo / oc
 
 
+# size-limit-ok: a one-off record script, kept whole as it ran
 def main():
     """Solve stage-1 columns for T-P draws of one spec and write the b_z bound of each to a JSON file."""
     ap = argparse.ArgumentParser()

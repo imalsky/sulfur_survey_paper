@@ -1,3 +1,10 @@
+"""Check each survey spectrum file for the six survey cases.
+
+Prints, per file: bin count, wavelength and edge range, monotonic wavelengths, touching bin edges, resolving power,
+Rp/Rs range, median depth error, symmetric errors, NaNs and non-positive errors.
+Reads data/survey/<case>/*.csv of vulcan-retrieval.
+"""
+
 import numpy as np, glob, os
 
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/"

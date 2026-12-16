@@ -1,3 +1,10 @@
+"""Check the exp_uniform prior on C/O of the retrieval.
+
+Maps uniform draws through the prior transform and tests them against a uniform distribution in C/O (KS test),
+evaluates the transform at the endpoints, checks that the log prior density integrates to 1 and matches a histogram of
+the mapped draws, and repeats the endpoint test in float32.
+"""
+
 import os, sys
 
 os.environ["JAX_PLATFORMS"] = "cpu"

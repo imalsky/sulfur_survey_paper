@@ -20,6 +20,7 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def main():
+    """Solve the spot-check rows cold at the run's Tint and at each lower Tint, save them, and return 0."""
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("run_dir", type=Path)
@@ -112,7 +113,8 @@ def main():
         ok = np.isfinite(np.where(rej.dead | frozen, -np.inf, L)[s])
         d = (L[s] - log_l[idx])[ok]
         print(
-            f"Tint {'run' if t is None else t}: certified cold {int(ok.sum())} of {len(idx)}; frozen {int(frozen[s].sum())}; "
+            f"Tint {'run' if t is None else t}: certified cold {int(ok.sum())} of {len(idx)}; "
+            f"frozen {int(frozen[s].sum())}; "
             f"median L_cold - L_run {np.median(d) if d.size else float('nan'):+.3f}",
             flush=True,
         )
