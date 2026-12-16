@@ -125,7 +125,7 @@ be added later:
   the column on each side of it.
 - The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
   cuts it, and the outlier test on the median frame runs on every row.
-- An outlier bin is listed but never dropped.
+- An outlier bin is listed but never dropped, in the reduction and in the fit.
 - A spot crossing is masked in time: HD 189733b F322W2 and WASP-80b F444W.
 - A mirror tilt gets a constant flux offset, and the affected integrations are removed, only where a paper
   identified the event.
@@ -198,8 +198,9 @@ be added later:
 
 - The model is one 1D limb column. On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M].
 - The UV proxies are matched in Teff and ignore activity.
-- HSO has no line list. The CS2 table is a lower bound at 800-2000 K.
-- The elemental ratios are solar, not the host's.
+- HSO has no line list. CS2 is in no fit: its only line data are for room temperature.
+- Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for
+  9 of the 15 stars, and the sources disagree by more than our S/O error.
 - The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
 - S/O may be only a limit for the four planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
