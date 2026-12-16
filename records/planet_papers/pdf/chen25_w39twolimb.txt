@@ -1,0 +1,1677 @@
+Draft version April 2, 2025
+Typeset using LATEX twocolumn style in AASTeX631
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval of WASP-39 b Inferring from JWST
+Data
+Zixin Chen,1, 2 Jianghui Ji,1, 2, 3 Guo Chen,1, 3 Fei Yan,4 and Xianyu Tan5, 6
+1 CAS Key Laboratory of Planetary Sciences, Purple Mountain Observatory, Chinese Academy of Sciences, Nanjing 210023, People’s
+
+Republic of China
+
+arXiv:2504.00419v1 [astro-ph.EP] 1 Apr 2025
+
+2 School of Astronomy and Space Science, University of Science and Technology of China, Hefei 230026, People’s Republic of China
+3 CAS Center for Excellence in Comparative Planetology, Hefei 230026, People’s Republic of China
+4 Department of Astronomy, University of Science and Technology of China, Hefei 230026, People’s Republic of China
+5 Tsung-Dao Lee Institute, Shanghai Jiao Tong University, 520 Shengrong Road, Shanghai 200127, People’s Republic of China
+6 School of Physics and Astronomy, Shanghai Jiao Tong University, 800 Dongchuan Road, Shanghai 200240, People’s Republic of China
+
+ABSTRACT
+Transmission spectroscopy has provided unprecedented insight into the makeup of exoplanet atmospheres. A transmission spectrum contains contributions from a planet’s morning and evening
+limbs, which can differ in temperature, composition and aerosol properties due to atmospheric circulation. While high-resolution ground-based observations have identified limb asymmetry in several
+ultra-hot/hot exoplanets, space-based studies of limb asymmetry are still in their early stages. The
+prevalence of limb asymmetry across a broad range of exoplanets remains largely unexplored. We conduct a comparative analysis of retrievals on transmission spectra, including traditional 1D approaches
+and four 2D models that account for limb asymmetry. Two of these 2D models include our newly proposed dynamical constraints derived from shallow-water simulations to provide physically-motivated
+temperature differences between limbs. Our analysis of WASP-39 b using JWST observations and
+previous combined datasets (HST, VLT, and Spitzer) strongly favors 2D retrievals over traditional
+1D approaches, confirming significant limb asymmetry in this hot Jupiter. Within our 2D framework,
+unconstrained models recover larger temperature contrasts than dynamically-constrained models, with
+improved fits to specific spectral features, although Bayesian evidence cannot definitively distinguish
+between these 2D approaches. Our results support the presence of homogeneous C/O in both the
+morning and evening atmospheres, but with temperature differences leading to variations in clouds
+and hazes. Using this treatment, we can study a larger sample of hot Jupiters to gain insights into
+atmospheric limb asymmetries on these planets.
+
+Keywords: Unified Astronomy Thesaurus concepts: Exoplanets (498); Exoplanet astronomy (486);
+Transmission spectroscopy (2133); Exoplanet atmospheres (487); Exoplanet atmospheric
+composition (2021)
+1. INTRODUCTION
+
+Transmission spectroscopy is a valuable tool for gaining insights into exoplanet atmospheres. A transmission
+spectrum describes the absorption and scattering of photons from a star as they pass through the planet’s atmosphere in the terminator region. This portion of the
+atmosphere is often assumed to be homogeneous, with
+Corresponding author: Jianghui Ji
+jijh@pmo.ac.cn
+
+uniform physical and chemical properties at any given
+pressure levels across different longitudes and latitudes
+of the terminator. Using this simple yet effective onedimensional (1D) assumption, significant breakthroughs
+in understanding exoplanet atmospheric composition
+have been made through observations over the past two
+decades (Charbonneau et al. 2002; Vidal-Madjar et al.
+2003; Sing et al. 2016).
+However, the transmission region is composed of both
+the morning and evening limbs, which may differ in temperature and composition, as suggested by 3D circulation models of hot giants (Showman & Guillot 2002;
+
+2
+
+Zixin Chen et al.
+
+Cooper & Showman 2005; Showman et al. 2009; Menou
+& Rauscher 2009; Rauscher & Menou 2012; Mayne et al.
+2013; Perez-Becker & Showman 2013; Amundsen et al.
+2016; Mayne et al. 2017; Drummond et al. 2020). Hot
+giants are believed to be tidally locked, with one side
+permanently facing their star, leading to a strong daynight contrast due to stellar radiation. In addition to
+this initial heat distribution, the dynamical circulationdriven redistribution, including east-west(morning and
+evening) differences, breaks the terminator area’s homogeneity assumption.
+Research about atmosphere dynamics has predicted
+that there would be a superrotation equatorial jet on
+a tidally locked hot giant, which transports and significantly redistributes energy and heat (Perez-Becker &
+Showman 2013; Parmentier et al. 2021; Roman et al.
+2021). The evening limb is downstream of the heat
+flow, while the morning limb is upstream (Knutson et al.
+2007; Stevenson et al. 2014; Bell et al. 2024). Meanwhile,
+the hotspot on the hot giant is shifted to the east from
+the substellar point, making the hot region closer to the
+evening limb than the morning one. Therefore, temperatures are expected to be higher in the evening than in
+the morning, and the atmospheric composition will more
+closely resemble that of the dayside. This contrasts with
+the morning limb, which retains more residual products
+from the nightside atmospheric processes.
+Several studies have combined 3D modelling results
+with observational effect (Fortney et al. 2010; DobbsDixon et al. 2012). Others focus on the influence of
+inhomogeneous clouds (Line & Parmentier 2016; Kempton et al. 2017; Powell et al. 2019). Currently, Roth
+et al. (2024) conducted a large grid of non-grey global
+circulation models on highly irradiated hot gas giants,
+exploring the a-prior scatter in the population created
+by the different responses of atmospheric circulation to
+planetary parameters. They find the temperature contrast between the limbs due to the combined effect of
+phase shift and hot redistribution and predict the largest
+limb-to-limb temperature differences for planets with
+Teq ≈ 2000 K.
+While high-resolution ground-based observations have
+identified limb asymmetry in several gas giants (Ehrenreich et al. 2020; Cont et al. 2024; Nortmann et al. 2024;
+Yang et al. 2024), space-based studies of limb asymmetry in gas giants are still in their early stages.
+To make the best use of JWST’s strengths, there are
+approaches to mimic the transit curve with a non-circle
+plane to consider the inhomogeneous atmosphere and
+even get the individual transmission spectra of each limb
+instead of an averaged spectrum from the simplest circle assumption (Espinoza & Jones 2021; Jones & Es-
+
+pinoza 2022). To date, the evidence of limb asymmetry has been seen in two gas giant’s transmission spectra, WASP-107 b (Teq = 770 K) (Murphy et al. 2024)
+and WASP-39 b (Teq = 1200 K) (Espinoza et al. 2024).
+Both are quite tempered compared to those ultra-hot
+giants (> 2000 K) regarded to have significant limb-tolimb temperature contrast.
+Despite extracting individual spectra, the traditional
+spectral interpretation using averaged spectra will remain the dominant approach for the foreseeable future
+due to limited observational resources. Our objective is
+to improve the retrieval of averaged transmission spectra by incorporating dynamic atmospheric knowledge
+into the process. Atmospheric temperature is a key factor in transmission spectrum models, as it directly influences scale height and the composition derived from
+equilibrium chemistry. We propose that it is possible
+to estimate the temperature difference at the planetary
+limb using a shallow water model and incorporate this
+as an additional dynamical constraint to account for the
+morning and evening limb temperature differences during retrieval.
+We choose WASP-39 b as a demonstration case for
+our method. WASP-39 b is a hot Saturn with a mass
+of 0.28 MJup and its radius R = 1.27 RJup (Faedi et al.
+2011). This gas-giant orbits around its star in 4.05528
+days which implies that it is likely to be tidally locked.
+The very short period and low-density features made
+WASP-39 b a good target for transmission spectroscopic
+observation. Transmission spectra obtained by groundbased (Nikolov et al. 2016) and space-based telescopes
+(Fischer et al. 2016; Sing et al. 2016; Wakeford et al.
+2017) have been interpreted using different models assumption of thermal structure, chemical equilibrium and
+aerosol treatments (Tsiaras et al. 2018; Pinhas et al.
+2018, 2019; Kirk et al. 2019; Welbanks & Madhusudhan
+2019; Kawashima & Min 2021), but have failed to reach
+relatively consistent conclusions regarding water abundance and metallicity. Retrieval analysis accounting for
+stellar activity shows that stellar activity plays a negligible role in the transmission spectrum of WASP-39
+b (Kirk et al. 2019). The JWST Transiting Exoplanet
+Community Early Release Science Program (ERS Program 1366) applied all three instruments in near-IR using four observation modes (Alderson et al. 2023; Ahrer
+et al. 2023; Feinstein et al. 2023; Rustamkulov et al.
+2023). And a following observation was made by MIRI
+to further confirm the SO2 absorption (Powell et al.
+2024). JWST has detected various molecular species, including CO2 , H2 O, and CO (Alderson et al. 2023; Ahrer
+et al. 2023; Feinstein et al. 2023; Rustamkulov et al.
+2023), as well as alkali metals such as sodium (Rus-
+
+3
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+tamkulov et al. 2023) and potassium (Feinstein et al.
+2023). Additionally, a tentative detection of SO2 (Rustamkulov et al. 2023; Powell et al. 2024), a photochemical byproduct, indicates active atmospheric photochemistry (Tsai et al. 2023).
+In this work, we employed a dynamical module to precompute a fixed morning-to-evening temperature difference, which was subsequently used as input for the 2D
+retrieval framework. This approach enhances the accuracy of temperature characterization and mitigates the
+overestimation of temperature differences that can arise
+in unconstrained retrievals. Specifically, we applied our
+retrieval method to WASP-39 b using the latest JWST
+data along with previous combined datasets. In Section 2, we provide a detailed description of our retrieval
+method. Section 3 outlines the application of empirical observations to our retrieval methodology. In Section 4, we present a comparative analysis of the results
+for WASP-39 b across different models and datasets.
+This analysis focuses on three key aspects: temperature
+, atmospheric composition (metallicity and C/O ratio),
+and aerosols (clouds and hazes) on each limb. In final,
+we summarize our results and key lessons, where we discuss the limitation and the prospects for future investigation of inhomogeneous limbs in exoplanetary transmission spectra.
+
+et al. (2019). The clouds are described as an optically
+thick cloud deck with a cloud-top pressure of Pc . The
+hazes are parameterized to have a Rayleigh-like scattering with a slope of γ at an amplitude of A. We prescribe
+uniform or log-uniform priors for all free parameters (see
+Table 1).
+As a default, PLATON assumes an isothermal 1D atmosphere with uniform clouds (hereafter 1D cloudy). The
+forward model consists of seven basic free parameters:
+Rp,1bar , log Z, T , C/O, log Pc , γ and log A.
+Table 1. Free parameters of PLATON used in this work
+Parameters
+
+Description(unit)
+
+Prior
+
+Rp,1bar
+T
+log Z
+C/O
+log Pc
+γ
+log A
+Φ
+
+Reference radius at 1 bar (RJup )
+Limbs temperature(K)
+Log metallicity(solar)
+Carbon-to-oxygen ratio
+Log cloud-top pressure(bar)
+Rayleigh-like scattering slope
+Log scattering enhancement factor
+Patchy cloud cover factor
+
+N [1.28, 0.12]
+U[700,1500]
+U[-1,3]
+U[0.05,2]
+U[-6,2]
+U[-20,2]
+U[-4,12]
+U[0,1]
+
+2. METHOD
+
+2.1. Calculate 1D Radiative Transfer with PLATON
+
+2.2. Linear combination of 1D models
+
+We configure PLATON (version 5.3) (Zhang et al. 2019,
+2020) to implement forward modeling in the subsequent
+retrieval analyses, which conducts 1D radiative transfer to calculate the transmission spectrum of a planeparallel atmosphere with hydrostatic equilibrium. The
+atmosphere is assumed to have an isothermal temperature of T , which is divided into 50 layers, Log-equally
+spaced from 103 to 10−9 bar, with the reference planet
+radius (Rp,1bar ) set at 1 bar. The gas absorption, collisional absorption (H2 – H2 and H2 – He) (Richard et al.
+2012; Karman et al. 2019), and scattering absorption
+are taken into account. The gas abundances are obtained from the equilibrium chemistry abundance grid
+pre-calculated by GGChem (Woitke et al. 2018), which
+is a function of species name, temperature, pressure,
+metallicity (Z), and C/O ratio. A total of 30 atomic
+and molecular species are considered, including: H, He,
+C, N, O, Na, Fe, Ca, Ti, Ni, K, H2 , H2 O, CH4 , CO,
+CO2 , NH3 , N2 , O2 , O3 , NO, NO2 , H2 S, HCN,OH, PH3 ,
+SiO, SO2 , TiO, and VO (Allard et al. 2016; Tennyson
+& Yurchenko 2018; Allard et al. 2019). The radiative
+transfer modeling is based on the opacity line list with
+a resolution of λ/∆λ = 10000 as suggested by Zhang
+
+Accounting for atmospheric inhomogeneity in the
+transmission region such as variations in temperature
+structure, chemistry, and cloud coverage due to atmospheric circulation predicted by GCMs can result in distinct spectral features in transmission spectra (Fortney
+et al. 2010). To address this, several studies have explored the use of linear combinations of multiple 1D atmospheric models (Line & Parmentier 2016; Kempton
+et al. 2017; MacDonald & Madhusudhan 2017; Welbanks
+& Madhusudhan 2021, 2022; Li et al. 2023).
+A straightforward improvement for considering limb
+inhomogeneity involves considering cloud coverage, introducing an additional free parameter, the cloud coverage factor ϕ, into the 1D cloudy model. This approach,
+referred to as the 1D patchy cloudy model, represents
+the planetary atmosphere as a linear combination of a
+clear sector and a cloudy sector. The cloudy sector is
+described by the seven free parameters of the 1D cloudy
+model, while the clear sector shares the same parameter values except for log Pc , which is set to infinity to
+indicate no clouds. Consequently, the 1D patchy cloudy
+model includes a total of eight free parameters: Rp,1bar ,
+log Z, T , C/O, log Pc , γ, log A and ϕ.
+
+4
+
+Zixin Chen et al.
+
+The 2D models employ similar configurations to describe the morning and evening limbs. In contrast to
+the 1D patchy cloudy model, the 2D models consist of
+two equal-weight sectors representing the two limbs, enabling a more detailed parameterization of each limb’s
+properties. Parameters with the subscripts ’morn’ and
+’even’ refer to the morning and evening limbs, respectively, while parameters without subscripts are assumed
+to be identical for both limbs. Here we configure four 2D
+models to investigate the impact of fixing the temperature difference and reducing the number of parameters
+related to composition and aerosol properties.
+In the temperature retrieval process, a formal approach involves allowing two temperature parameters,
+Tmorn and Teven , to vary independently. This approach
+is referred to as the ’2Dfree’ method. For the alternative
+’2Dfixed’ method, we adopt a predefined temperature
+difference ∆T = 150 K between morning and evening
+derived from the SWAMPE model (see Section 3.2 for
+justification). In this case, only Tmorn is treated as a
+free parameter. The evening temperature, Teven , is then
+computed automatically as Teven = Tmorn + ∆T .
+Beyond temperature, we also investigate whether the
+assumption of homogeneous composition introduces biases in retrievals. GCMs predicted that for planet
+with equilibrium temperature below 1800 K, global mixing homogenizes mean molecular weight, but intermittent cloud coverage can drive localized C/O variations
+(Helling et al. 2023). Therefore, the metallicity is assumed to be the same for both limbs across all 2D models, and C/O ratio is allow for test. In Model A, the C/O
+ratios of the morning and evening limbs are assumed to
+be identical. In contrast, Model B allows for variability, treating the C/O ratios of the morning and evening
+limbs as independent parameters, denoted as C/Omorn
+and C/Oeven , respectively.
+2.3. Calculate Temperature Difference with SWAMPE
+The addition of dynamical module represents a vital
+innovation and modification to the traditional 1D approach and the original PLATON code. This module aims
+to simulate global atmospheric circulation on the planet,
+with a primary objective of estimating the temperature
+difference ∆T between the morning and evening terminators resulting from atmospheric dynamics.
+Previous studies have explored atmospheric circulation using high-complexity 3D atmospheric circulation
+models, particularly those addressing the diverse chemical and physical processes across the parameter space of
+hot Jupiters (Roth et al. 2024). While such models provide valuable insights, they are computationally expensive and time-intensive, making them impractical for re-
+
+trieval studies, which typically require the computation
+of thousands of forward models. Conversely, simpler 1D
+models often fail to capture the inherently 3D nature of
+atmospheric processes, highlighting the need for intermediate approaches that balance complexity and computational efficiency (MacDonald & Lewis 2022).
+For these reasons, a shallow water model is employed
+in this work to study planetary atmospheric circulation.
+While more simplified than 3D models, 2D shallow water models effectively capture key dynamical processes.
+These models simulate the behavior of a thin fluid layer
+of constant density and variable thickness, governed by
+the shallow water equations. These equations constitute
+a coupled system that governs the conservation of horizontal momentum and mass. They control the evolution
+of the longitudinal and meridional velocity components,
+as well as the thickness of the layer. Typically, the equations are solved numerically across longitude, latitude,
+and time.
+We adopt SWAMPE , a Python package designed for
+modeling exoplanetary atmospheric dynamics (Landgren & Nadeau 2022), to perform the shallow water
+model calculations. Landgren et al. (2023) demonstrated the use of SWAMPE to simulate global atmospheric circulation in sub-Neptune exoplanets, focusing
+on the effects of planetary rotation rates and radiative
+timescales across diverse stellar insolation regimes.
+In our SWAMPE calculations, we adopted the system
+parameters of WASP-39 b, which has a planetary radius of a = 1.27 RJ . Assuming the planet is tidally
+locked, its rotation period equals its orbital period,
+Ω = 1.793 × 10−5 rad/s. The reference geopotential
+height is defined as Φ = gH, where g = 4.07 m/s2
+and H = 1037 km. Computational parameters include
+a time step dt = 30 s and a common spectral truncation used in global climate models, 42-wave triangular
+truncation (T42), corresponding to a spatial resolution
+of 128 × 64 in longitude and latitude, with a grid cell
+size of 2.81◦ .
+To represent the strong irradiation contrast between
+the dayside and nightside of this hot Saturn-like planet,
+we set the relative radiative forcing amplitude to
+∆Φ/Φ̄ = 1, following Perez-Becker & Showman (2013).
+Both the radiative timescale τrad and the advective
+timescale τadv are set to be 1 day.
+Fig 1 shows the simulated atmospheric temperature
+pattern of WASP-39 b. Using the geopotential height
+distribution generated by SWAMPE , we derive the corresponding temperature spatial distribution as a preparatory step for subsequent analyses. The underlying
+physics of this mapping relies on the relationship between atmospheric heating and geopotential changes:
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+180° 120°W 60°W
+
+0°
+
+60°E 120°E
+
+180°
+
+60°N
+
+60°N
+
+30°N
+
+30°N
+
+0°
+
+0°
+
+30°S
+
+30°S
+60°S
+
+60°S
+180° 120°W 60°W
+
+6.0 × 102 8.0 × 102
+
+0°
+
+60°E 120°E
+
+1.0 × 103
+1.2 × 103
+Temperature[K]
+
+180°
+
+1.4 × 103
+
+5
+
+that best balances explanatory power with complexity
+(Trotta 2008). We follow the classification criteria outlined by Trotta (2008): when | ln B| < 1, both models
+are considered to explain the data equally well. For
+| ln B| ≥ 2.5, the model with higher Bayesian evidence
+is moderately favored, while for | ln B| ≥ 5, it is strongly
+favored.
+3. RETRIEVALS WITH EXISTING
+
+OBSERVATIONS
+1.6 × 103
+
+Figure 1. Temperature mapping from shallow water simulation of WASP-39 b.
+
+heating increases the geopotential Φ, while cooling decreases it. Thus, qualitative variations in Φ can be
+interpreted as changes in temperature, with a thicker
+upper atmospheric layer corresponding to higher temperatures. We apply the idealized relationship Φ ≈ RT ,
+where R is the specific gas constant, to relate the geopotential height to temperature (Holton 1992; Landgren
+et al. 2023). For hot Jupiters, the mean molecular
+weight of the atmosphere is approximately 2.4 times the
+mass of a hydrogen atom, corresponding to a R value of
+3464 J kg−1 K−1 . We estimated an appropriate opening
+angle of approximately 40 degrees based on Wardenier
+et al. (2022). This corresponds to 14 longitude cells in
+our SWAMPE grid (covering 39.4 degrees) centered on
+each terminator. The average temperature in each region was calculated as the mean of all grid points within
+this angular range. By subtracting the average temperature of the morning limb (1110 K) from that of the
+evening limb (1260 K) , we calculate a temperature difference of 150 K between the terminators in the case of
+WASP-39 b.
+2.4. Retrieval algorithm and model evidence
+The atmospheric retrievals are performed using a
+nested sampling algorithm, assuming uniform or loguniform priors for all free parameters. The total
+log-likelihood is computed as the sum of the loglikelihood contributions from each observation. We use
+PyMultiNest (Buchner et al. 2014) for the retrievals,
+setting 250 live points and a sampling efficiency of 0.8.
+For each retrieval model, the marginalised likelihood
+(also referred to as the Bayesian evidence) is calculated.
+The ratio of Bayesian evidences between two models,
+known as the ’Bayes factor’ B, provides a quantitative
+means of model comparison. It helps identify the model
+
+WASP-39 b was previously observed using the Space
+Telescope Imaging Spectrograph (STIS) onboard Hubble, which covered the wavelength range of 0.29 −
+1.025µm (Fischer et al. 2016). Later, the other instrument on Hubble, the Wide Field Camera 3 (WFC3) was
+used to make defined detection of water with the wavelength covering 0.8 − 1.7µm. The JWST Transiting
+Exoplanet ERS program (Stevenson et al. 2016; Bean
+et al. 2018; JWST Transiting Exoplanet Community
+Early Release Science Team et al. 2023) has measured
+the transmission spectra of WASP-39b using several instrument modes of JWST, including NIRCam (Ahrer
+et al. 2023), NIRISS (Feinstein et al. 2023), NIRSpec
+G395H (Alderson et al. 2023), and NIRSpec PRISM
+(Rustamkulov et al. 2023).
+The JWST NIRSpec PRISM spectra of WASP-39b
+collectively cover a wavelength range of 0.5 − 5.5µm,
+which reveals the spectral features of H2 O, CO, CO2 ,
+SO2 , as well as that of Na (Rustamkulov et al. 2023).
+We use the data from Rustamkulov et al. (2023) observed by the NIRSpec PRISM instrument and reduced
+by FIREFLy pipeline. We noted that the PRISM spectrum has relatively longer wavelength coverage, spanning more chemical species than others. This broader
+spectral range helps reduce degeneracy between molecular absorption features and enables a more comprehensive characterization of atmospheric composition and
+the exploration of limb-specific chemical, aerosols and
+thermal properties.
+
+Table 2 presents retrieved results from JWST NIRSpec/PRISM observations for an exoplanet’s atmosphere under different hypotheses and models, which include 1D cloudy, 1D patchy cloud, Fixed model A/B,
+and Free model A/B. The parameters shown include
+physical, chemical, and atmospheric properties derived
+with statistical uncertainties.
+The reference radius Rp,1bar presents the radius of
+WASP-39 b’s atmosphere. The retrieved values of
+Rp,1bar across models range from 1.186 to 1.2 RJup with
+small uncertainties. Models are in good agreement with
+
+6
+
+Zixin Chen et al.
+Table 2. Retrieved results of JWST NIRSpec/PRISM observations using different hypotheses
+
+Rp,1bar (RJ )
+log Z(Z⊙ )
+T (K)
+Tmorn
+Teven
+log Pc (bar)
+log Pc,morn
+log Pc,even
+γ
+γmorn
+γeven
+log A
+log Amorn
+log Aeven
+C/O
+C/Omorn
+C/Oeven
+ϕ
+ln Z
+χ2 /N
+
+1D Cloudy
+
+1D Patchy Cloudy
+
+2D Fixed modelA
+
+2D Fixed modelB
+
+2D Free modelA
+
+2D Free modelB
+
+1.200+0.005
+−0.005
+2.140+0.050
+−0.060
+1280+35
+−50
+
+1.195+0.004
+−0.006
+2.125+0.055
+−0.065
+1260+40
+−45
+
+1.186+0.0042
+−0.0039
+1.948+0.073
+−0.072
+
+1.186+0.0043
+−0.0040
+1.970+0.073
+−0.071
+
+1.191+0.0037
+−0.0039
+1.846+0.086
+−0.083
+
+1066+39
+−25
+1216∗
+−4.294+0.151
+−0.210
+−0.762+1.854
+−1.766
+−9.463+2.151
+−1.859
+1.626+0.271
+−2.591
+3.712+0.445
+−0.459
+2.335+0.221
+−2.629
+0.456+0.099
+−0.091
+1335.52 ± 0.32
+3.37
+
+1091+47
+−40
+1241∗
+−4.499+0.237
+−0.210
+−2.546+2.438
+−0.251
+−9.629+1.938
+−1.674
+−1.307+3.072
+−10.050
+3.529+0.440
+−0.504
+−0.776+3.154
+−2.356
+0.365+0.129
+−0.127
+0.606+0.063
+−0.146
+1334.83 ± 0.32
+3.37
+
+1.189+0.0038
+−0.0038
+1.899+0.084
+−0.088
+917+126
+−113
+1305+33
+−44
+−4.424+0.252
+−0.167
+−2.737+0.102
+−0.105
+−11.24+1.831
+−1.916
+−5.594+5.264
+−7.422
+3.105+0.424
+−0.443
+−2.068+1.897
+−1.267
+0.375+0.148
+−0.150
+0.649+0.032
+−0.040
+1334.56 ± 0.32
+3.38
+
+−3.408+0.193
+−0.161
+−9.942+0.985
+−1.143
+1.589+0.234
+−0.265
+0.677+0.024
+−0.041
+1317.2 ± 0.30
+3.60
+
+−3.553+0.158
+−0.366
+−10.500+1.138
+−1.306
+1.567+0.229
+−0.267
+0.651+0.035
+−0.104
+0.92+0.06
+−0.09
+1315.47 ± 0.30
+3.60
+
+874+125
+−97
+1288+36
+−46
+−4.175+0.264
+−0.232
+−2.731+0.099
+−0.104
+−11.62+1.786
+−1.831
+−5.525+5.301
+−7.191
+2.897+0.475
+−0.491
+−2.115+2.034
+−1.231
+0.62+0.032
+−0.051
+1335.13 ± 0.31
+3.39
+
+Note—Free and Fixed models differ in their treatment of limb temperature differences: Free models treat the temperature
+difference as a free parameter, while Fixed models constrain it using the shallow water model assumption of a 150 K contrast.
+In Fixed models, the evening limb temperature (denoted by ∗ ) is calculated by adding the retrieved morning limb temperature
+to the fixed temperature difference, rather than being an independently retrieved parameter as in Free models. Model A and
+Model B differ in their treatment of C/O: Model A assumes a homogeneous C/O ratio across both limbs, while Model B allows
+for a distinct C/O ratio in each limb.
+
+this parameter, indicating consistent radius retrieval regardless of the hypothesis. log Z represents the atmospheric metallicity relative to solar values. 1D cloudy
+and patchy models exhibit slightly higher metallicity
+(2.1 dex) compared to 2D models (ranging from ∼ 1.86
+to 1.91 dex), suggesting that differences in atmospheric
+assumptions influence this parameter.
+The temperatures from the 1D model are 1280 K and
+1260 K for the cloudy and patchy cloudy models, respectively, indicating a higher global temperature compared
+to the equilibrium temperature of 1116 K. The 2D fixed
+models show lower temperatures in both limbs. In contrast, the free models allow for limb-specific retrievals,
+revealing significant differences, with the morning limb
+being colder and the evening limb warmer than those in
+the corresponding fixed models.
+The 1D models and 2D free model A show super-solar
+values for the global C/O ratio, whereas the 2D fixed
++0.099
+model A results in a sub-solar value of 0.456−0.091
+. The
+fixed and free model B can describe a diverse C/O ratio
+
+across the two limbs. In the fixed model B, the C/O ratio for the morning side is C/Omorn = 0.365+0.129
+−0.127 , while
+for the evening side it is C/Oeven = 0.606+0.063
+−0.146 . Although these median values differ, there is a statistical
+possibility that they could be the same when considering the dispersion of C/Oi (i = morn, even), which is
+consistent with the sub-solar value obtained from fixed
+model A. However, the free model B predicts a more
+diverse C/O ratio across the limbs, with 0.375+0.148
+−0.150 for
+morning and 0.649+0.032
+−0.040 for evening.
+The retrieved Bayesian evidence (ln Z) values for the
+various atmospheric models reveal a clear hierarchy in
+their ability to explain the JWST NIRSpec/PRISM observations. Fixed Model A achieves the highest evidence (ln Z = 1335.52 ± 0.32) and serves as the benchmark for comparison. Models such as Fixed Model B
+(∆ ln Z = −0.69), Free Model A (∆ ln Z = −0.39), and
+Free Model B (∆ ln Z = −0.96) exhibit negligible differences in Bayesian evidence (∆ ln Z < 1), indicating
+that they are statistically indistinguishable from Fixed
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+Model A in their explanatory power. In contrast, the
+simpler 1D Cloudy (∆ ln Z = −18.32) and 1D Patchy
+Cloudy (∆ ln Z = −20.05) models are strongly disfavored (∆ ln Z ≥ 5), suggesting that they fail to capture the necessary atmospheric complexity. The comparison of reduced chi-squared values demonstrates distinct advantages for 2D atmospheric models. While
+1D models yield a significantly higher value of 3.60,
+their 2D counterparts show substantially improved fits
+(3.37 ≤ χ2 /N ≤ 3.39)1 . Among these 2D models, the
+chi-squared values are nearly identical, with no model
+showing statistical preference over others, suggesting
+flexibility in model choice depending on the scientific
+objectives. This analysis highlights the importance of
+incorporating limb-specific atmospheric dynamics for accurate retrievals of exoplanetary atmospheres.
+Fig 2 displays retrieved transmission spectra for four
+2D atmospheric models (2D Fixed Model A, 2D Fixed
+Model B, 2D Free Model A, and 2D Free Model B) derived from JWST NIRSpec/PRISM observations.
+The top row of each panel shows the binned model
+points, best-fit model spectrum, and observed JWSTNIRSpec data points (yellow dots) with their observational error. Across all models, the fits align closely with
+the observed spectrum, reproducing prominent spectral
+features such as water absorption bands around 1.4 µm
+and 2.7 µm, and CO2 near 4.3 µm. While the differences
+between models appear subtle in this plot, further insights can be gained from the residuals and limb-specific
+contributions.
+The second row highlights the residuals normalized by
+the noise for each wavelength bin. For all models, the
+normalized residuals are generally distributed around
+zero, with most points falling within ±2σ. This indicates good statistical agreement between the models and
+the data. However, a few notable outliers, particularly
+between 0.7−1.9 µm, may be attributed to detector saturation effects (Rustamkulov et al. 2023; Carter et al.
+2024).
+The third row illustrates the individual contributions
+of the morning (blue) and evening (red) limbs to the
+total transmission spectrum. A consistent trend across
+all models reveals that the evening limb spectra exhibit
+stronger absorption features, indicative of a clearer atmosphere. In contrast, the morning limb spectra appear more muted and flattened, with a steep slope at
+shorter wavelengths, suggesting strong haze scattering.
+Therefore, all four models predict significant differences
+1 The relatively high χ2 values arise because part of the data suffer
+
+from detector saturation. Inflating the errors of these data points
+by a factor of 1000 reduces the reduced χ2 to 2.7.
+
+7
+
+in transmission depths between the morning and evening
+limbs in the visible band. However, the models diverge
+at specific absorption bands, such as CO2 at 4.3 µm and
+H2 O at 2.9 µm, where the free models predict larger differences compared to the fixed models.
+The bottom row directly quantifies the limb difference
+(∆D = Deven − Dmorn ) as a function of wavelength. All
+models show significant variations in ∆D, reaching up
+to ∼ 1000 ppm in several regions, with pronounced differences near 2.9 µm and 4.3 µm. These results highlight
+the critical role of limb-specific dynamics in accurately
+interpreting the transmission spectrum.
+To facilitate comparison with the canonical method,
+we also apply our retrievals to the previously published
+dataset, which combines HST, VLT, and Spitzer observations presented in Wakeford et al. (2017) (hereafter
+referred to as the pre-JWST dataset). This dataset
+has been widely used to investigate both the properties
+of the WASP-39 system and atmospheric models (Kirk
+et al. 2019; Fairman et al. 2024).
+As aforementioned, the full JWST NIRSpec/PRISM
+data is affected by saturation at 0.9 − 2.3 µm. Rustamkulov et al. (2023) attempted to recover these data;
+however, Carter et al. (2024) and Espinoza et al. (2024)
+used only the portion of the spectrum with wavelengths
+longer than 2 µm. Here we also use this truncated spectrum for our retrievals, which we refer to as the JWST
+cutoff.
+4. COMPARISON AMONG DATASETS AND
+
+MODELS
+Here we further compare our findings with previous
+retrieval analyses of WASP-39b, investigate the impact
+of accounting for differences in temperature, composition, and cloud-haze properties between the morning
+and evening limbs, and discuss the limitations of our
+retrieval models.
+4.1. Temperature
+Temperature differences are widely regarded as the
+primary factor driving variations between the morning and evening transmission spectra in studies of limb
+asymmetry (Powell et al. 2019; Caldas et al. 2019;
+Ehrenreich et al. 2020). However, evidence of limb
+asymmetry in low-resolution transmission spectroscopy
+of hot Jupiters has been observed simply for WASP-39b
+and WASP-107b. Until Espinoza et al. (2024) extracted
+individual spectra for each limb, no direct measurements
+of morning and evening limb temperatures had been reported for WASP-39b.
+To address this, we analyze the temperatures obtained
+from our retrievals, focusing on both the global tem-
+
+8
+
+Zixin Chen et al.
+Total depth (ppm)
+
+21000
+
+binned model
+Be)t fit model
+JWST-NIRSpec
+
+22000
+
+21000
+
+12000
+
+σ/N
+
+5
+0
+/5
+
+-D (ppm) Limb depth (ppm)
+
+ΔD (((m) Limb de(th (((m)
+
+2D Fixed ModelB
+
+22000
+
+σ/N
+
+Total de(th (((m)
+
+2D Fi-ed ModelA
+binned model
+Best it model
+JWST-NIRS(ec
+
+Mo)nning model
+Evening model
+
+11000
+10000
+0
+
+/1000
+
+5
+0
+−5
+
+12000
+
+Mo(nnin model
+Evenin model
+
+11000
+10000
+0
+
+−1000
+
+1
+
+2
+
+3
+4
+Wavelength (μm)
+
+5
+
+1
+
+2
+
+Total depth (ppm)
+
+22000
+
+21000
+
+4
+
+5
+
+22000
+
+21000
+
+σ/N
+ΔD (ppm) Limb depth (ppm)
+
+-D (((m) Limb de(th (((m)
+
+5
+
+binned model
+Be)t fit model
+JWST-NIRSpec
+
+5
+0
+−5
+
+12000
+
+4
+
+2D F(ee ModelB
+
+binned model
+Best it model
+JWST-NIRS(ec
+
+σ/N
+
+Total de(th (((m)
+
+2D F)ee ModelA
+
+3
+Wavelen th (μm)
+
+5
+0
+-5
+
+12000
+
+Mo)nning model
+Evening model
+
+11000
+
+Mo(nnin model
+Evenin model
+
+11000
+
+10000
+
+10000
+
+500
+0
+−500
+1
+
+2
+
+3
+Wavelength (μm)
+
+4
+
+5
+
+500
+0
+-500
+1
+
+2
+
+3
+Wavelen th (μm)
+
+Figure 2. The retrieved transmission spectra for four 2D atmospheric models (2D Fixed Model A, 2D Fixed Model B, 2D Free
+Model A, and 2D Free Model B) derived from JWST NIRSpec/PRISM observations. Each panel represents the results for one
+of the models, divided into four subplots illustrating: (1) the total observed transit depth; (2) the normalized residuals; (3) the
+limb-specific (morning and evening) contributions to the transmission spectrum; and (4) the difference between morning and
+evening limb depths ∆D.
+
+perature and the temperature differences between the
+morning and evening limbs.
+On the global scale, many previous works and 1D retrievals are available for comparison, as summarized in
+Figure 3. The top panel presents the absolute values of
+global temperatures retrieved under different hypotheses, shown as green dots with error bars. For 2D models, we calculate the average of the morning and evening
+
+limb temperatures to represent the global atmospheric
+state. These values are compared against three theoretical benchmarks from Welbanks & Madhusudhan (2022),
+represented by horizontal grey lines: the equilibrium
+h
+2 i 14
+star
+temperature (dotted, Teq = f (1 − AB ) R2a
+) assuming no bond albedo (AB = 0) and full energy redistribution; the skin temperature (dash-dot) given by
+
+9
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+1500
+1400
+
+Temperature [K]
+
+1300
+1200
+Tret = 1208K
+Teq = 1116K
+Tskin = 942K
+Teven = 1068+43
+55K
+Tmorn = 889+54
+65K
+JWST full
+JWST cutoff
+Pre-JWST
+Te m = 177+65
+57 K
+
+1100
+1000
+900
+800
+
+T [K]
+
+600
+400
+200
+0
+
+1D cloudy
+
+1D patchy cloud
+
+fixed_modelA
+fixed_modelB
+Models
+
+free_modelA
+
+free_modelB
+
+Figure 3. Comparison retrieved temperature of WASP-39 b of six hypotheses, arranged from left to right: 1D homogeneous
+clouds, 1D patchy clouds; 2D fixed 150 K temperature difference with homogeneous C/O and inhomogeneous cloud haze, both
+C/O and aerosol are inhomogeneous; 2D free temperature difference with homogeneous C/O and inhomogeneous cloud haze,
+both C/O and aerosol are inhomogeneous. Each hypothesis is marked using different symbols corresponding to the datasets
+used: circles represent the JWST/PRISM full dataset, while JWST cutoff dataset and the pre-JWST dataset are shown in
+squares and triangles respectively. The upper panel describes the retrieved temperature parameter, a global temperature(in
+green) for 1D hypotheses, while morning temperature(in blue), evening temperature(in red) and the averaged temperature(in
+green) for 2D hypotheses. And the bottom shows the temperature difference correspondingly. Three grey dotted, dashdot
+and dashed line present the reference retrieved temperature, equilibrium temperature and skin temperature from Welbanks &
+Madhusudhan (2022) respectively. The red, blue and purple solid line with shaded areas present the retrieved median and 1σ
+confidence intervals result from Espinoza et al. (2024).
+
+Tskin = 2−1/4 Teq which represents the temperature at
+the outer atmospheric layer where the optical depth is
+low, making it transparent to incoming stellar radiation
+while being heated primarily by the planet’s outgoing
+thermal radiation in a gray atmosphere model; and the
+retrieved limb temperature (dashed) at pressure of 100
+mbar from Welbanks & Madhusudhan (2019).
+In 1D tests, we find that the JWST full dataset is
+less sensitive to variations in cloud coverage, while the
+pre-JWST dataset retrieves significantly lower temperatures when considering a patchy cloud model. This
+indicates that the treatment of cloud coverage significantly affects temperature in 1D retrievals which imply
+inhomogeneous clouds treatment.
+For 2D cases, the retrieved global temperatures remained consistently close to WASP-39 b’s equilibrium
+temperature (1116 K) across the datasets, except for the
+JWST cutoff dataset. The temperatures retrieved from
+pre-JWST dataset were consistently yields lower temperatures than those from the other two datasets. This
+discrepancy might be related to the different wavelength
+
+coverage between pre-JWST and JWST observations,
+though the specific mechanism requires further investigation. Different wavelength ranges could probe different atmospheric layers or be influenced by different
+opacity sources, potentially affecting the temperature
+retrievals.
+Among the tested hypotheses, Fixed Model A demonstrates the most consistent temperature retrievals across
+all datasets. This suggests that Fixed Model A effectively balances the representation of cloud and temperature variations while maintaining stable global temperature estimates.
+In our model, the temperatures of both the morning
+and evening limbs are retrieved, providing valuable insights into the physical and chemical processes occurring in the atmospheres of distant exoplanets. Both the
+absolute temperatures and the temperature differences
+between these limbs are important for understanding atmospheric dynamics and energy distribution.
+To date, only one study by Espinoza et al. (2024) reported limb-specific retrieved temperatures for WASP-
+
+10
+
+Zixin Chen et al.
+
+4.2. Metallicity and C/O ratio
+The atmospheric composition of WASP-39b is characterized by two primary parameters: metallicity (log Z)
+and the C/O ratio. In all models, metallicity is treated
+as uniform across the atmosphere, while the C/O ratio
+varies between homogeneous (in Model A) and inhomogeneous (in Model B) assumptions.
+For the JWST full dataset, both Fixed Model A and
+B suggest that the C/O ratios of WASP-39 b’s morning
+
+1.4
+1.2
+
+upper limit
+C/O,2D fixed
+C/Omorn
+C/Oeven
+C/O, 2D free
+C/Omorn
+C/Oeven
+
+2.2
+
+Metallicity logZ
+
+1.6
+
+C/O
+
+39 b. Fig 3 illustrates their results, showing the
+median temperature and 1σ uncertainty for both the
+morning (Tmorn = 889+54
+−65 K ) and evening limbs
+(Teven = 1068+43
+K),
+as
+well
+as the temperature differ−55
++65
+ence (∆Te-m = 177−57 K). These values are represented
+with solid lines and shaded regions in blue, red, and
+purple, respectively. This work offers a benchmark for
+limb-specific temperature retrievals.
+The JWST cutoff dataset and the reference data from
+Espinoza et al. (2024) are identical, both using the
+> 2 µm part of the JWST NIRSpec/PRISM observations. However, the retrieved temperatures from the
+JWST cutoff dataset exhibit the largest deviation from
+the reference values. In contrast, the pre-JWST results show slightly closer agreement with the observations compared to those obtained from the full JWST
+dataset.
+Among the four 2D models, Fixed Model A demonstrates greater robustness across different datasets,
+though it consistently overestimates temperatures by
+approximately 150 K relative to the observations. On
+the other hand, Fixed/Free Model B exhibits higher sensitivity to the choice of dataset, likely due to the inclusion of one more C/O ratio as a free parameter. This
+added complexity increases the model’s reliance on the
+quality of the data.
+Our shallow-water model predicts a temperature difference of approximately 150 K between morning and
+evening terminators. While this difference aligns with
+the findings of Espinoza et al. (2024), we note that our
+absolute temperatures differ from their results. Free
+models that allow independent variation of morning
+and evening limb temperatures recover larger temperature differences (approximately 388 K and 414 K)
+and provide better fits to specific spectral features like
+CO2. While allowing both limb temperatures to vary
+freely can introduce additional parameter degeneracies,
+the improved spectral fits suggest these larger temperature contrasts may reflect actual atmospheric conditions. These findings highlight the importance of considering both constrained and unconstrained approaches
+when interpreting atmospheric retrievals.
+
+1.0
+0.8
+0.6
+
+1.8
+1.6
+
+0.4
+0.2
+JWST full
+
+2.0
+
+1.4
+JWST cutoff
+
+pre-JWST
+
+JWST full
+
+2D fixed model A
+2D fixed model B
+2D free model A
+2D free model B
+JWST cutoff
+
+pre-JWST
+
+Figure 4. The retrieved results of composition parameters
+of three datasets and four models. The C/O upper limit of
+0.7 is reported by (Rustamkulov et al. 2023) through the full
+JWST NIRSpec/PRISM observation.
+
+and evening limbs are consistent with each other. Fixed
+Model A yields a C/O ratio of 0.46+0.10
+−0.09 and Fixed Model
+B provides limb-specific value of C/Omorn = 0.37+0.13
+−0.33
+and C/Oeven = 0.60+0.06
+−0.15 . These results align with the
+previous findings, including Rustamkulov et al. (2023),
+who reported C/O≈ 0.3−0.5 and (Espinoza et al. 2024),
++0.13
+who found C/Omorn = 0.57+0.17
+−0.23 , C/Oeven = 0.58−0.16 .
+In contrast, the Free Models retrieved more divergent
+results. Free Model A suggest a super-solar C/O ratio
+of 0.62+0.03
+−0.04 while Free Model B indicates a higher C/O
+in the evening limb (C/Oeven = 0.65+0.03
+−0.04 ) compared to
++0.16
+the morning limb (C/Omorn = 0.36−0.13 ).
+The discrepancies become more pronounced when analyzing the JWST cutoff dataset using Model B. Both
+fixed and free versions of Model B result in C/Oeven ≈
+0.77 exceeding the upper limit of 0.7 reported in Rustamkulov et al. (2023).
+For the pre-JWST dataset, Fixed Model B retrieves
+a very high median C/Oeven ratio; however, the error
+ranges for both Fixed Model A and B overlap around
+the solar value, supporting the possibility of a homogeneous atmospheric composition. In contrast, the Free
+Models do not favor this possibility. Moveover, Free
+Model A yields a relatively low C/O ratio of 0.26+0.21
+−0.12 ,
+closely aligning with the value of 0.31+0.08
+retrieved
+by
+−0.05
+the ATMO model (Wakeford et al. 2017).
+These results show the variability introduced by model
+selection and dataset. Across all cases, the data favor a
+homogeneous atmospheric composition for WASP-39b’s
+morning and evening limbs. While theoretically capable
+of describing inhomogeneous composition, Model B introduces interpretative challenges due to its reliance on
+two free C/O parameters. This can lead to degenerate
+or contradictory results, as evidenced by the retrievals
+from the JWST cutoff and pre-JWST datasets. We ar-
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+gue that the use of Model A, which assumes homogeneity, is more robust and reliable, especially when working
+with datasets of limited quality.
+With respect to atmospheric composition, a further
+limitation of the work on WASP-39 b in this paper is
+the inadequate description of SO2 . Excess SO2 absorption was detected on WASP-39 b, which provided the
+first evidence of photochemically induced chemical disequilibrium on an exoplanet (Tsai et al. 2023; Powell
+et al. 2024). We used only the chemical equilibrium
+model to retrieve the observations and did not take into
+account the additional injection of SO2 or non-chemical
+equilibrium, as that would introduce more parameters.
+4.3. Aerosol Properties
+We find that the distribution of clouds and haze on
+the morning and evening limbs of WASP-39 b exhibits
+significant asymmetry. Previous GCM studies have often suggested that such inhomogeneous distributions are
+primarily expected for hot gas-giants with equilibrium
+temperatures exceeding 1600 K (Powell & Zhang 2024).
+However, our results demonstrate that even at lower
+temperatures, WASP-39 b shows remarkable differences
+in its cloud and haze properties between the two limbs.
+These differences have important implications for the
+planet’s transmission spectrum: the deeper cloud distribution on the evening limb corresponds to clearer atmospheric conditions, allowing for enhanced absorption
+features in the spectrum, while the stronger scattering
+on the morning limb produces a steeper Rayleigh-like
+scattering slope, indicating the presence of smaller haze
+particles or higher-altitude aerosols.
+The differences between datasets are highlighted by
+three parameters presented in Figure 5: cloud top pressure (log Pc ), scattering slope (γ), and the logarithmic
+scattering enhancement factor (log A).
+In the left panel (log Pc ), the JWST full dataset provides tighter constraints on cloud top pressures due to
+its broader and more continuous wavelength coverage.
+This dataset reveals that clouds are located deeper in
+the atmosphere on the evening limb, supporting the
+hypothesis of clearer atmospheric conditions than the
+morning limb. In contrast, the JWST cutoff dataset,
+which excludes wavelengths below 2 µm, does not distinguish the height difference between clouds on the morning and evening limbs effectively. This strongly suggests that the 0.6 − 2 µm range contributes critically to
+resolving the asymmetry. While in pre-JWST dataset
+which has relatively dense sampling in the 0.3 − 1.6 µm,
+shows hints of the asymmetry despite large uncertainties. This suggests the atmospheric structure difference
+was potentially encoded in these wavelengths in early
+
+11
+
+observations, though insufficient for robust characterization without additional longer wavelength coverage.
+Generally, additional optical wavelength coverage
+(0.3 − 1.1 µm) does not significantly improve constraints on cloud-top pressure (log Pc ) for most exoplanets(Fairman et al. 2024). This is because many exoplanet spectra only yield upper limits corresponding
+to non-detection of optically thick cloud decks. However, Fairman et al. (2024) specifically identify WASP39b as a notable exception to this trend, demonstrating that optical wavelengths can substantially enhance
+cloud deck constraints when high-altitude, gray clouds
+are present. We extends their findings in a crucial
+way by identifying that these high-altitude gray clouds
+show a specific morning-evening asymmetry - with highaltitude clouds predominantly present on the morning
+terminator while largely absent on the evening side.
+Our analysis not only confirms this exceptional case
+but extends their findings in a crucial way by revealing that these high-altitude gray clouds exhibit a pronounced morning-evening asymmetry—predominantly
+present on the morning terminator while largely absent on the evening side. This asymmetric distribution
+explains the enhanced diagnostic power of optical and
+short-wavelength near-IR observations in our dataset,
+as these wavelengths are particularly sensitive to the altitude contrast between the cloud-dominated morning
+and the relatively cloud-free evening terminators.
+In the middle panel (γ), the JWST full dataset suggests that haze particles on the morning limb produce
+a steeper Rayleigh-like scattering slope compared to the
+evening limb. However, this conclusion contrasts with
+the findings of the JWST cutoff and pre-JWST datasets,
+which indicate the opposite trend. These discrepancies are likely caused by parameter degeneracies and
+the under-constrained nature of the models in the latter datasets. We favor the conclusions drawn from the
+JWST full dataset due to its inclusion of critical data
+near 1 µm, which is absent in the JWST cutoff dataset,
+and the higher density and continuity of its data compared to the sparse pre-JWST measurements.
+In the right panel (log A), all three datasets display
+a consistent trend, indicating stronger scattering on the
+morning limb and weaker haze scattering on the evening
+limb. This agreement reinforces the conclusion that the
+morning limb is characterized by a more optically active
+haze layer.
+Despite the simplified parameterizations used in our
+model, these results are in good agreement with the
+asymmetry laws proposed by Powell & Zhang (2024).
+The observed differences in cloud and haze properties
+between the morning and evening limbs support the hy-
+
+12
+
+Zixin Chen et al.
+logPc
+1
+
+logA
+
+2.5
+0.0
+
+10
+
+0
+
+2.5
+
+8
+
+1
+
+5.0
+
+6
+
+7.5
+
+4
+
+2
+
+10.0
+
+2
+
+3
+
+12.5
+
+0
+
+4
+
+15.0
+
+2
+
+17.5
+JWST
+
+JWST cutoff
+pre-JWST
+valmorn, 2D fixed
+
+JWST
+valeven, 2D fixed
+
+JWST cutoff
+valmorn, 2D free
+
+4
+pre-JWST
+JWST
+valeven, 2D free
+
+JWST cutoff
+
+pre-JWST
+
+Figure 5. Comparison of retrieved results: cloud top pressure (log Pc [bar]), Rayleigh-like scattering slope (γ), and logarithmic
+scattering enhancement factor (log A) across JWST full, JWST cutoff, and Pre-JWST datasets. Results are shown for valmorn
+(blue) and valeven (red), under fixed (dark) and free (light) models. Error bars represent uncertainties for each parameter.
+
+pothesis that atmospheric temperature gradients and
+stellar radiation can drive asymmetric distributions of
+clouds and haze, even for exoplanets with equilibrium
+temperatures below 1600 K.
+5. CONCLUSION
+
+This study investigates the temperature, composition,
+and cloud-haze asymmetries between the morning and
+evening atmospheres of the hot Saturn WASP-39 b. We
+introduce a new fixed temperature difference 2D retrieved model and evaluated the necessity, applicability,
+and robustness of four 2D models (2D Fixed Model A/B
+and 2D Free Model A/B) retrievals under simplified atmospheric assumptions:
+• Fixed Model A: Implements a pre-calculated
+morning-evening temperature difference of 150 K
+from shallow water model calculations, with a homogeneous C/O ratio across both limbs
+• Fixed Model B: Maintains the fixed 150 K temperature difference while allowing distinct C/O ratios
+for each limb
+• Free Model A: Treats the morning-evening temperature difference as a free parameter, with a homogeneous C/O ratio
+• Free Model B: Combines free temperature difference with distinct C/O ratios for each limb
+Our key findings demonstrate that the shallow water
+model effectively predicts a morning-to-evening temperature difference of 150 K, consistent with observations
+(Espinoza et al. 2024).The results from the 2D models
+show that under the assumption of a uniform metallicity
+across the limbs, there is no statistical evidence for inhomogeneity in the C/O ratio between the limbs. However, the morning limb features higher-altitude clouds
+
+and stronger haze scattering, while the evening limb is
+relatively clear, corresponding to deeper clouds.
+Bayesian evidence strongly supports the necessity of
+2D models when interpreting JWST transmission spectra, confirming that 1D models fail to capture the atmospheric asymmetries. Among the four 2D models
+tested, Bayesian evidence could not distinguish their
+performance based on the total transmission spectrum,
+indicating that both fixed and free approaches remain
+statistically viable. The 2D Free Models recover larger
+morning-to-evening temperature differences than our
+SWAMPE model predicts, while offering improved fits
+to certain spectral features. The 2D Fixed Model A,
+constrained by the 150 K temperature contrast from our
+shallow-water model, provides consistent results across
+different datasets. However, we note that both approaches yield similar results for most atmospheric parameters as shown in Figures 4 and 5, suggesting that
+the choice between fixed and free models represents a
+trade-off between prior constraints and data-driven flexibility.
+The findings of this study demonstrate that atmospheric asymmetries, such as those observed on WASP39 b, are not limited to ultra-hot Jupiters with equilibrium temperatures above 1600 K. Significant morningevening variations in temperature, clouds, and haze can
+also occur on moderately warm planets, broadening our
+understanding of atmospheric dynamics across a wider
+range of tidally locked planets.
+For exoplanets where independent morning and
+evening limb spectra are not currently accessible due
+to observational constraints, models such as the shallow water model used here or more advanced 3D GCMs
+can predict limb temperature contrasts. By combining
+these predictions with high-precision transmission spectra, such as those obtained from JWST, we can effectively probe atmospheric asymmetries indirectly.
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+Extending this approach to a larger sample of exoplanets will allow for systematic exploration of atmospheric
+inhomogeneities across diverse planetary types and conditions. Such work can shed light on the physical processes driving cloud and haze distributions and enhance
+our understanding of exoplanet climate dynamics.
+While this work advances our understanding of atmospheric asymmetries on WASP-39 b, the models remain simplified. We assumed isothermal temperature
+profiles, chemical equilibrium, and parameterized cloud
+and haze properties. The choice of temperature profile
+parameterization, particularly the isothermal assumption, can introduce systematic biases in atmospheric retrievals (Welbanks & Madhusudhan 2022), which represents a key limitation of our approach. In the Fixed
+Models, the temperature difference of 150 K was applied,
+without accounting for potential variations in limb temperature based on retrieval results.
+Future studies should aim to address the fixed temperature difference used in Fixed Model by developing
+a dynamic function to allow for variable limb temperature differences, rather than allowing them to vary independently as in Free Model. This could involve creating relationships between equilibrium temperature and
+limb temperature differences derived from GCM studies. Additionally, independent observational evidence
+for limb spectral differences, particularly at visible wavelengths and near strong absorption bands, will be crucial
+for further distinguishing between competing 2D models
+and confirming the correct interpretation of atmospheric
+asymmetries.
+We note that a method for extracting morning and
+evening independent spectra in light-variation curves
+was recently proposed (Espinoza & Jones 2021) and ap-
+
+13
+
+plied to WASP-107 b (Murphy et al. 2024) and WASP39 b (Espinoza et al. 2024). This method begins to account for the effect of limb inhomogeneities at an early
+stage, starting with the processing of light curves into
+spectra; however, this approach requires highly precise
+transit timing, meaning that the planet’s orbital parameters must be well-constrained. In the future, for larger
+samples of planetary targets to be studied, further determination of three-dimensional orbits of the planets
+through the astrometry mission (Ji et al. 2022, 2024) is
+pending in addition to the current inception methods
+to provide more information for such work. Until that
+time, our work can help address the challenge of more
+plausibly interpreting the synthetic spectra of transiting planets within the framework of the limb asymmetry
+model.
+ACKNOWLEDGEMENTS
+We thank the anonymous reviewer for their insightful comments that improved the quality of this
+work. The JWST data presented in this article were
+obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute. The specific observations analyzed can be accessed
+via doi:10.17909/yqe4-fe42. This work is financially
+supported by the National Natural Science Foundation
+of China (grant Nos. 12033010 and 11773081), the
+Strategic Priority Research Program on Space Science
+of the Chinese Academy of Sciences (grant No. XDA
+15020800), and the Foundation of Minor Planets of the
+Purple Mountain Observatory.
+
+Software: astropy (The Astropy Collaboration et al.
+2013, 2018), SWAMPE (Landgren et al. 2023), PLATON
+(Zhang et al. 2019, 2020)
+
+APPENDIX
+
+A. ADDITIONAL TABLES AND FIGURES
+
+In this Appendix, we present the more detailed retrieved limb-specific spectra for four 2D atmospheric models
+(Fig. 6). The best-fit spectra are derived from the full JWST NIRSpec/PRISM observations, with wavelengths shorter
+than 2 µm removed when plotting to facilitate a direct comparison with the observational limb spectra reported by
+Espinoza et al. (2024), which uses cutoff data from JWST NIRSpec/PRISM observations. In Fig. 6, the red curves
+represent the evening-side spectra, while the blue curves represent the morning-side spectra. Solid lines with shaded
+regions show the model retrieval results, with the shaded areas indicating uncertainties. Observational data points,
+displayed with error bars, correspond to the limb spectra obtained at high (semi-transparent points) and low (opaque
+points) spectral resolutions (Espinoza et al. 2024). The four 2D models generally agree with the observational data
+across most wavelengths, except at the CO2 absorption feature around 4.3 µm. Observations reveal a limb difference
+of up to 2000 ppm at this wavelength. The condensate cloud models, photochemical haze treatments, and equilibrium
+chemistry with transport-induced disequilibrium used by Espinoza et al. (2024) fail to fit this feature. In our 2D Free
+
+14
+
+Zixin Chen et al.
+2D Fixed Model A
+
+2D Fixed Model B
+
+2D Free Model A
+
+2D Free Model B
+
+Figure 6. Supplement to Fig. 2. Retrieved limb-specific spectra for four 2D atmospheric models derived from JWST NIRSpec/PRISM observations, with wavelengths less than 2 µm removed. This allows a direct comparison with the observational
+limb spectra reported by Espinoza et al. (2024).
+
+model, the retrieval indicates a significantly higher evening-limb temperature to match this strong signal. Rather than
+necessarily representing an overestimation, this larger temperature difference may be capturing actual atmospheric
+properties not fully accounted for in our shallow-water model, particularly given the improved fit to CO2 features
+shown in Fig. 6.
+REFERENCES
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023,
+
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024, Nature
+
+Nature, 614, 653, doi: 10.1038/s41586-022-05590-4
+
+Astronomy, 8, 879, doi: 10.1038/s41550-024-02230-x
+
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+
+Nature, 614, 664
+Allard, N. F., Spiegelman, F., & Kielkopf, J. F. 2016,
+Astronomy & Astrophysics, 589, A21,
+doi: 10.1051/0004-6361/201628270
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, Astronomy & Astrophysics, 628, A120,
+doi: 10.1051/0004-6361/201935593
+Amundsen, D. S., Mayne, N. J., Baraffe, I., et al. 2016,
+Astronomy and Astrophysics,
+doi: 10.1051/0004-6361/201629183
+Bean, J. L., Stevenson, K. B., Batalha, N. M., et al. 2018,
+
+Astronomy & Astrophysics, 564, A125,
+doi: 10.1051/0004-6361/201322971
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, Astronomy &
+Astrophysics, 623, A161,
+doi: 10.1051/0004-6361/201834384
+Carter, A. L., May, E. M., Espinoza, N., et al. 2024, Nature
+Astronomy, 1, doi: 10.1038/s41550-024-02292-x
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, The Astrophysical Journal, 568, 377,
+doi: 10.1086/338770
+Cont, D., Nortmann, L., Yan, F., et al. 2024, Astronomy &
+
+Publications of the Astronomical Society of the Pacific,
+
+Astrophysics, 688, A206,
+
+130, 114402, doi: 10.1088/1538-3873/aadbf3
+
+doi: 10.1051/0004-6361/202450064
+
+Asymmetry and Dynamical Constraints in 2-Limbs Retrieval for WASP-39 b
+Cooper, C. S., & Showman, A. P. 2005, The Astrophysical
+Journal, 629, L45, doi: 10.1086/444354
+Dobbs-Dixon, I., Agol, E., & Burrows, A. 2012, The
+Astrophysical Journal, 751, 87,
+doi: 10.1088/0004-637X/751/2/87
+Drummond, B., Hébrard, E., Mayne, N. J., et al. 2020,
+Astronomy and Astrophysics,
+doi: 10.1051/0004-6361/201937153
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+580, 597, doi: 10.1038/s41586-020-2107-1
+Espinoza, N., & Jones, K. 2021, The Astronomical Journal,
+162, 165, doi: 10.3847/1538-3881/ac134d
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, doi: 10.1038/s41586-024-07768-4
+Faedi, F., Barros, S. C., Anderson, D. R., et al. 2011,
+Astronomy & Astrophysics, 531, A40
+Fairman, C., Wakeford, H. R., & MacDonald, R. J. 2024,
+The Astronomical Journal, 167, 240.
+https://arxiv.org/abs/2403.07801
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670
+Fischer, P. D., Knutson, H. A., Sing, D. K., et al. 2016, The
+Astrophysical Journal, 827, 19
+Fortney, J. J., Shabram, M., Showman, A. P., et al. 2010,
+The Astrophysical Journal, 709, 1396,
+doi: 10.1088/0004-637X/709/2/1396
+Helling, C., Samra, D., Lewis, D., et al. 2023, A&A, 671,
+A122, doi: 10.1051/0004-6361/202243956
+Holton, J. R. 1992, An Introduction to Dynamic
+Meteorology
+Ji, J., Li, H., Zhang, J., et al. 2024, Chinese Journal of
+Space Science, 44, 193, doi: 10.11728/cjss2024.02.yg03
+Ji, J.-H., Li, H.-T., Zhang, J.-B., et al. 2022, Research in
+Astronomy and Astrophysics, 22, 072003,
+doi: 10.1088/1674-4527/ac77e4
+Jones, K., & Espinoza, N. 2022, Journal of Open Source
+Software, 7, 2382, doi: 10.21105/joss.02382
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Nature, 614, 649, doi: 10.1038/s41586-022-05269-w
+Karman, T., Gordon, I. E., Van Der Avoird, A., et al. 2019,
+Icarus, 328, 160, doi: 10.1016/j.icarus.2019.02.034
+Kawashima, Y., & Min, M. 2021, Astronomy &
+Astrophysics, doi: 10.1051/0004-6361/202141548
+Kempton, E. M.-R., Bean, J. L., & Parmentier, V. 2017,
+The Astrophysical Journal Letters, 845, L20,
+doi: 10.3847/2041-8213/aa84ac
+Kirk, J., López-Morales, M., Wheatley, P. J., et al. 2019,
+The Astronomical Journal, 158, 144
+
+15
+
+Knutson, H. A., Charbonneau, D., Allen, L. E., et al. 2007,
+Nature, 447, 183, doi: 10.1038/nature05782
+Landgren, E., & Nadeau, A. 2022, Journal of Open Source
+Software, 7, 4872, doi: 10.21105/joss.04872
+Landgren, E., Nadeau, A., Lewis, N., Kataria, T., &
+Hitchcock, P. 2023, The Planetary Science Journal, 4,
+106, doi: 10.3847/PSJ/acd551
+Li, X.-K., Chen, G., Zhao, H.-B., & Wang, H.-C. 2023,
+Research in Astronomy and Astrophysics, 23, 025018,
+doi: 10.1088/1674-4527/acae71
+Line, M. R., & Parmentier, V. 2016, The Astrophysical
+Journal, 820, 78, doi: 10.3847/0004-637X/820/1/78
+MacDonald, R. J., & Lewis, N. K. 2022, ApJ, 929, 20,
+doi: 10.3847/1538-4357/ac47fe
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+Mayne, N. J., Baraffe, I., Acreman, D. M., et al. 2013,
+Astronomy and Astrophysics,
+doi: 10.1051/0004-6361/201322174
+Mayne, N. J., Debras, F., Baraffe, I., et al. 2017, Astronomy
+and Astrophysics, doi: 10.1051/0004-6361/201730465
+Menou, K., & Rauscher, E. 2009, The Astrophysical
+Journal, doi: 10.1088/0004-637x/700/1/887
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024,
+Nature Astronomy. https://arxiv.org/abs/2406.09863
+Nikolov, N., Sing, D. K., Gibson, N. P., et al. 2016, The
+Astrophysical Journal, 832, 191,
+doi: 10.3847/0004-637X/832/2/191
+Nortmann, L., Lesjak, F., Yan, F., et al. 2024, arXiv.
+https://arxiv.org/abs/2404.12363
+Parmentier, V., Showman, A. P., & Fortney, J. J. 2021,
+501, 78, doi: 10.1093/mnras/staa3418
+Perez-Becker, D., & Showman, A. P. 2013, The
+Astrophysical Journal, 776, 134,
+doi: 10.1088/0004-637X/776/2/134
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2019, Monthly Notices of the Royal Astronomical
+Society, 482, 1485
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D.
+2018, Monthly Notices of the Royal Astronomical
+Society, 480, 5314
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, The
+Astrophysical Journal, 887, 170,
+doi: 10.3847/1538-4357/ab55d9
+Powell, D., & Zhang, X. 2024, The Astrophysical Journal,
+969, 5, doi: 10.3847/1538-4357/ad3de4
+Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024,
+Nature, 626, 979, doi: 10.1038/s41586-024-07040-9
+Rauscher, E., & Menou, K. 2012, The Astrophysical
+Journal, doi: 10.1088/0004-637x/750/2/96
+
+16
+
+Zixin Chen et al.
+
+Richard, C., Gordon, I., Rothman, L., et al. 2012, Journal
+of Quantitative Spectroscopy and Radiative Transfer,
+113, 1276, doi: 10.1016/j.jqsrt.2011.11.004
+Roman, M. T., Kempton, E. M. R., Rauscher, E., et al.
+2021, 908, 101, doi: 10.3847/1538-4357/abd549
+Roth, A., Parmentier, V., & Hammond, M. 2024, Monthly
+Notices of the Royal Astronomical Society, stae984,
+doi: 10.1093/mnras/stae984
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 1, doi: 10.1038/s41586-022-05677-y
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, The
+Astrophysical Journal, 699, 564,
+doi: 10.1088/0004-637X/699/1/564
+Showman, A. P., & Guillot, T. 2002, Astronomy &
+Astrophysics, 385, 166, doi: 10.1051/0004-6361:20020101
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016,
+NATURE, 529, 59, doi: 10.1038/nature16068
+Stevenson, K. B., Désert, J.-M., Line, M. R., et al. 2014,
+Science, 346, 838, doi: 10.1126/science.1256758
+Stevenson, K. B., Lewis, N. K., Bean, J. L., et al. 2016,
+Publications of the Astronomical Society of the Pacific,
+128, 094401, doi: 10.1088/1538-3873/128/967/094401
+Tennyson, J., & Yurchenko, S. N. 2018, Atoms, 6, 26
+The Astropy Collaboration, Robitaille, T. P., Tollerud,
+E. J., et al. 2013, Astronomy & Astrophysics, 558, A33,
+doi: 10.1051/0004-6361/201322068
+The Astropy Collaboration, Price-Whelan, A. M., Sipőcz,
+B. M., et al. 2018, The Astronomical Journal, 156, 123,
+doi: 10.3847/1538-3881/aabc4f
+Trotta, R. 2008, Contemporary Physics, 49, 71,
+doi: 10.1080/00107510802066753
+
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+Tsiaras, A., Waldmann, IP., Zingales, T., et al. 2018, The
+Astronomical Journal, 155, 156
+Vidal-Madjar, A., des Etangs, A. L., Désert, J.-M., et al.
+2003, Nature, 422, 143, doi: 10.1038/nature01448
+Wakeford, H. R., Sing, D. K., Deming, D., et al. 2017, The
+Astronomical Journal, 155, 29,
+doi: 10.3847/1538-3881/aa9e4e
+Wardenier, J. P., Parmentier, V., & Lee, E. K. H. 2022,
+MNRAS, 510, 620, doi: 10.1093/mnras/stab3432
+Welbanks, L., & Madhusudhan, N. 2019, The Astronomical
+Journal, 157, 206
+—. 2021, The Astrophysical Journal, 913, 114,
+doi: 10.3847/1538-4357/abee94
+—. 2022, The Astrophysical Journal, 933, 79,
+doi: 10.3847/1538-4357/ac6df1
+Woitke, P., Helling, Ch., Hunter, G. H., et al. 2018,
+Astronomy & Astrophysics, 614, A1,
+doi: 10.1051/0004-6361/201732193
+Yang, Y., Chen, G., Wang, S., & Yan, F. 2024, The
+Astronomical Journal, 167, 36,
+doi: 10.3847/1538-3881/ad10a3
+Zhang, M., Chachan, Y., Kempton, E. M.-R., & Knutson,
+H. A. 2019, Publications of the Astronomical Society of
+the Pacific, 131, 034501, doi: 10.1088/1538-3873/aaf5ad
+Zhang, M., Chachan, Y., Kempton, E. M.-R., Knutson,
+H. A., & Chang, W. H. 2020, The Astrophysical Journal,
+899, 27, doi: 10.3847/1538-4357/aba1e6
+
+

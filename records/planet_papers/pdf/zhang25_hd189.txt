@@ -1,0 +1,1976 @@
+Draft version October 31, 2024
+Typeset using LATEX twocolumn style in AASTeX62
+
+Retrievals on NIRCam transmission and emission spectra of HD 189733b with PLATON 6, a GPU code for the
+JWST era
+Michael Zhang,1 Kimberly Paragas,2 Jacob L. Bean,1 Joseph Yeung,1 Yayaati Chachan,3, 4 Thomas P. Greene,5
+Jonathan Lunine,6 and Drake Deming7
+1 Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL 60637
+
+arXiv:2410.22398v1 [astro-ph.EP] 29 Oct 2024
+
+2 Division of Geological and Planetary Sciences, California Institute of Technology
+3 Department of Physics and Trottier Space Institute, McGill University, 3600 rue University, H3A 2T8 Montreal QC, Canada
+4 Trottier Institute for Research on Exoplanets (iREx), Université de Montréal, Canada
+5 Space Science and Astrobiology Division, NASA Ames Research Center
+6 Cornell University
+7 University of Maryland
+
+ABSTRACT
+We present the 2.4–5.0 µm JWST/NIRCam emission spectrum of HD 189733b, along with an independent re-reduction of the previously published transmission spectrum at the same wavelengths.
+We use an upgraded version of PLanetary Atmospheric Tool for Observer Noobs (PLATON) to retrieve atmospheric parameters from both geometries. In transit, we obtain [M/H]=0.53+0.13
+−0.12 and
+C/O=0.41+0.13
+,
+assuming
+a
+power-law
+haze
+and
+equilibrium
+chemistry
+with
+methane
+depletion.
+In
+−0.12
++0.15
+eclipse, we obtain [M/H]=0.68−0.11
+and C/O=0.43+0.06
+,
+assuming
+a
+clear
+atmosphere
+and
+equilibrium
+−0.05
+chemistry without methane depletion. These results are consistent with each other, and with a rerun of our previously published joint retrieval of HST and Spitzer transmission and emission spectra.
+Accounting for methane depletion decreases the C/O ratio by 0.14/0.04 (transmission/emission), but
+changing the limb cloud parameterization does not affect the C/O ratio by more than 0.06. We detect
+H2 O, CO2 , CO, and H2 S in both the NIRCam transmission and emission spectra, find that methane
+is depleted on the terminator, and confirm with VULCAN that photochemistry is a potential cause of
+this depletion. We also find tentative (1.8σ) evidence of a dayside thermal inversion at millibar pressures. Finally, we take this opportunity to introduce a new version of PLATON. PLATON 6 supports
+GPU computation, speeding up the code up to 10x. It also supports free retrievals using both volume
+mixing ratio and centered-log ratio priors; emission from planetary surfaces of different compositions;
+updated opacities at improved resolution; and Pareto smoothed importance sampling leave-one-out
+cross validation (PSIS-LOO).
+1. INTRODUCTION
+
+HD 189733b (Bouchy et al. 2005), the closest transiting hot Jupiter, has been extensively studied by both
+observers and theorists since its discovery in 2005. Owing to its early discovery date and exceptional observational favorability, it has accumulated extensive transmission and emission spectroscopy data from multiple
+space telescopes, including HST/STIS (Sing et al. 2011;
+Evans et al. 2013), HST/WFC3 (Gibson et al. 2012; McCullough et al. 2014; Crouzet et al. 2014), Spitzer in all
+four IRAC bands (Tinetti et al. 2007; Beaulieu et al.
+2008; Agol et al. 2010; Désert et al. 2011; Morello et al.
+Corresponding author: Michael Zhang
+mzzhang2014@gmail.com
+
+2014; Knutson et al. 2007; Charbonneau et al. 2008; Agol
+et al. 2010; Knutson et al. 2012), and Spitzer/MIPS at
+24 µm (Knutson et al. 2009). The first ever phase curve
+observation was of HD 189733b (Knutson et al. 2007),
+as was the first ever detection of an exoplanet transit in
+X-rays (Poppenhaeger et al. 2013; King 2019).
+On the modelling side, extensive work has been done
+on the planet’s non-equilibrium chemistry (e.g. Moses
+et al. 2013; Tsai et al. 2021), cloud patterns (e.g. Lee
+et al. 2015; Lines et al. 2018), atmospheric escape (e.g.
+Lampón et al. 2021), and 3D circulation (e.g. Flowers
+et al. 2019), among other aspects. The large signal sizes
+permit precise tests of model predictions. For example,
+the hotspot offset was predicted before any phase curve
+had been observed of any exoplanet. Repeat Spitzer
+eclipse observations constrained the planet’s emission
+
+2
+variability to less than 1.6% at 4–5 µm. The abundance
+of transit and eclipse observations is ideal for retrieving
+atmospheric properties. In Zhang et al. (2020), we performed a comprehensive retrieval on all published HST
+and Spitzer transmission and emission spectra, obtaining a [M/H] of 1.08 ± 0.23 and a C/O ratio of 0.66+0.05
+−0.09 –
+among the smallest uncertainties reported for an exoplanet in the pre-JWST era. The retrieval found a terminator dominated by nanometer-sized grains, consistent with the prediction by Ohno & Kawashima (2020)
+that photochemical hazes can generate super-Rayleigh
+scattering slopes at equilibrium temperatures of 10001500 K.
+Since 2022, JWST has been revolutionizing exoplanet
+atmospheric observations. JWST has expanded both
+the precision of transmission and emission spectra and
+their wavelength coverage manyfold, leading to a flood
+of new discoveries. HD 189733b has been observed by
+JWST in transit or eclipse ten times by four separate
+programs (GTO 1185 by PI Greene, GTO 1274 by PI
+Lunine, GO 1633 by PI Deming, GO 2001 by PI Min,
+GO 2021 by PIs Kilpatrick and Kataria), using NIRCam, MIRI/LRS, and MIRI/MRS. The NIRCam transmission spectrum from GO 1633 has already been published (Fu et al. 2024), revealing features from H2 O,
+CO2 , CO, and H2 S, but not from CH4 , which they find
+is heavily depleted from its equilibrium abundance.
+A large number of exoplanet atmospheres will need to
+be observed in order to find patterns predicted by formation models–for example involving trapping of solids at
+ice lines (Öberg et al. 2011)–to be tested. Leaving aside
+the many processes other than condensation that determine disk composition, such as vertical temperature gradients, thermal and photochemical processes, and migration, it is logical to ask how well JWST data can measure metallicity and C/O ratio in the first place. Certainly high SNR, high quality JWST data is no guarantee of precise constraints, or even of any meaningful constraints, as the Early Release Science MIRI/LRS phase
+curve of WASP-43b showed (Bell et al. 2024). However, not every wavelength range is as information-poor
+as MIRI/LRS, and since our retrieval on pre-JWST HD
+189733b transmission and emission data already yielded
+precise constraints, one might wonder how much more
+constraining JWST data would be.
+To find out, we re-reduce the NIRCam 2.4–5.0 µm
+transit data with our own pipeline, Simple Planetary
+Atmosphere Reduction Tool for Anyone (SPARTA), and
+retrieve atmospheric properties with PLanetary Atmospheric Tool for Observer Noobs (PLATON). We also
+reduce the new NIRCam 2.4–5.0 µm eclipse data from
+GTO 1185 and 1274, run a retrieval on the resulting
+
+spectrum, and compare it to the transmission retrieval,
+our pre-JWST (HST + Spitzer) retrieval, and retrieval
+results in the literature. Just as Zhang et al. (2020) both
+introduced a major PLATON update and performed a
+retrieval on HD 189733b to demonstrate its new capabilities, this paper will both introduce the updates that
+make PLATON suitable for the JWST era, and use the
+new code to retrieve on JWST data of HD 189733b.
+Section 2 introduces the NIRCam observations, Section 3 discusses the data reduction, Section 4 introduces
+the new features of PLATON, Section 5 uses the new
+PLATON to retrieve on the NIRCam transmission and
+emission spectra, and Section 6 compares the results to
+literature values while commenting on the robustness of
+atmospheric retrievals.
+2. OBSERVATIONS
+
+The NIRCam Grism Time Series observations we analyze consist of one transit and one eclipse in each of
+the F322W2 (2.4–3.95 µm) and F444W (3.90–5.00 µm)
+bandpasses, for a total of four visits. Note the small 0.05
+µm overlap between our conservatively defined bandpasses. The observations come from three programs:
+GO 1633 (PI: Drake Deming), which observed both
+transits; GTO 1274 (PI: Jonathan Lunine), which observed the F322W2 eclipse; and GTO 1185 (PI: Thomas
+Greene), which observed the F444W eclipse. The transits have been previously published in Fu et al. (2024).
+All four visits use the SUBGRISM64 subarray, the
+GRISMR pupil, and the NRCALONG detector, as is
+standard for grism time series observations of bright
+stars.
+Their durations, read patterns, number of
+groups/integration, and dates of observation are listed
+in Table 1. The transit/eclipse duration is 1.84 ± 0.04
+h (Addison et al. 2019), so all observations have ample baseline on both sides. All observations were taken
+within a month of each other, and all except the F444W
+eclipse were taken within 4 days. The gap between the
+two transits–4.4 days, or 2 orbital periods–is 37% of the
+stellar rotation period (Henry & Winn 2008), meaning
+that the side of the star facing the Earth, and therefore the pattern of spots and faculae, is expected to be
+very different. All four visits include short-wavelength
+photometry at 2.1 µm, but we did not analyze this data
+because previous work has found it to be anomalous.
+For example, Fu et al. (2024) excluded it because the
+SW transit depth is inconsistent with the spectroscopic
+transit depths measured by the grism, and Xue et al.
+(2024) excluded it because of the extremely high scatter
+(∼ 10× photon noise).
+All the JWST/NIRCam data used in this paper can
+be found in MAST: 10.17909/d77d-tt16.
+
+3
+Table 1. NIRCam transit and eclipse observations of HD 189733b
+Type
+Transit
+Transit
+Eclipse
+Eclipse
+
+Filter
+F322W2
+F444W
+F322W2
+F444W
+
+Date
+2022-08-29
+2022-08-25
+2022-08-26
+2022-09-28
+
+3. DATA REDUCTION
+
+We reduced the NIRCam data using Simple Planetary
+Atmosphere Reduction Tool for Anyone (SPARTA),
+first introduced in Kempton et al. (2023) to analyze
+MIRI/LRS data of GJ 1214b, and first used to analyze NIRCam data of HD 149026b (Bean et al. 2023)
+and 209458b (Xue et al. 2024). SPARTA is fully independent of every other pipeline, including the official
+JWST pipeline. We briefly describe the pipeline here,
+and refer the reader to these papers for more details.
+We start with the uncalibrated files, and apply the
+standard calibration procedures: superbias subtraction,
+reference pixel subtraction, non-linearity correction,
+dark subtraction, multiplication by the gain (to convert DN to electrons), and ramp fitting. The median
+residuals from the ramp fitting step across all integrations (an array with dimensions Ngrp × Nrows × Ncols )
+are computed and subtracted from the raw uncalibrated
+data, and the ramp fitting step is repeated, this time
+with > 14σ outliers being rejected. This two-step ramp
+fitting procedure removes the uncorrected non-linearity
+(due mostly to the brighter-fatter effect–Plazas et al.
+2018), which enables better cosmic ray detection and
+rejection.
+After ramp fitting, we remove the background. We
+first remove 1/f noise as much as possible by subtracting
+the median of the unilluminated columns for each row
+(columns 1894–2044 for F322W2, 4–600 for F444W).
+This does not perfectly remove 1/f noise because the
+noise varies rapidly along each row, and because each
+row is spanned by four amplifiers while the unilluminated pixels cover only one (1.16 for F444W). We then
+remove wavelength-dependent background by subtracting the median of the background rows (defined as 4-11
+and 57-64) for each column.
+After background fitting, we create a median image
+by taking the pixel-wise median of all integrations. We
+use this image as a template to determine the trace
+x and y positions for each integration. In addition,
+we use the image as the profile for optimal extraction,
+which we perform with a window half-height of 5 pixels while iteratively rejecting > 5σ outliers. The perintegration spectra thus obtained are combined with the
+per-integration x and y positions into a single file, which
+serves as the input data file for the MCMC fits.
+
+Read Pattern
+BRIGHT1
+BRIGHT1
+BRIGHT2
+BRIGHT2
+
+Groups
+3
+4
+2
+4
+
+Dur. (h)
+5.9
+6.0
+5.6
+5.6
+
+The MCMC fits in question begin with a fit to the
+white light curve for all four visits. The systematics
+model consists of an exponential ramp and a linear function of x, y, and time:
+S = F∗ (1 + A exp (−t/τ ) + cy y + cx x + m(t − t)), (1)
+The free transit parameters are the transit time, transit depth, a/R∗ , b, and quadratic limb darkening parameters. For the F322W2 transit, we mask the starspot
+crossing (defined as phases -0.000519 to +0.00695). After fitting the two white light curves, we find that the
+time of transit they imply are different by 7.5 ± 1.1 s
+when propagated to the same epoch. This cannot be
+due to the period uncertainty, which contributes only 25
+milliseconds. We assume the discrepancy is due to correlated noise in NIRCam and average the two transit times
+to obtain a more accurate time, which we adopt for fitting the spectroscopic light curves. We obtain fully consistent a/R∗ (8.882±0.014 and 8.886±0.015 for F322W2
+and F444), as well as fully consistent b (0.6660 ± 0.0016
+and 0.6671±0.0019). We average the two values of a/R∗
+and b to obtain the values that we adopt for the spectroscopic light curves in both transit and eclipse.
+The free eclipse parameters are the eclipse time and
+eclipse depth. From the two white light curves, we
+infer eclipse time offsets of −43 ± 19 s and 47 ± 8 s
+from phase 0.5, offsets which are discrepant at 4.3σ.
+It is not impossible that some part of this discrepancy is astrophysical–a negative e cos ω combined with
+a wavelength-dependent hot spot offset could conceivably explain the discrepancy. However, the hot spot
+offset measured by Spitzer is larger at 3.6 µm than at
+4.5 µm Knutson et al. (2012). In addition, when we
+allow the eclipse time offset to be free while fitting the
+spectroscopic light curves, the offsets do not agree in the
+4.0 µm overlap region: they continue to be negative for
+F322W2 and positive for F444W. For these reasons, we
+assume that the discrepancy is due to correlated noise
+and set the offset to 0 while fitting the spectroscopic
+light curves.
+The two eclipse white light curves are shown in Figure
+1, and Figure 2 shows the corresponding Allan deviance
+plots for both the transit and eclipse visits. As can be
+seen, the F322W2 eclipse is plagued by substantial cor-
+
+4
+
+Figure 1. Binned white light curve of the eclipse observation in the F322W2 filter (left) and the F444W filter (right), with
+the best fit systematics model divided out, the best fit eclipse model plotted on top, and the residuals at the bottom. Note the
+significantly worse correlated noise in the bluer band.
+
+Figure 2. Allan deviance of the two transit and two eclipse
+white light curves. The F322W2 eclipse, the only visit that
+uses two groups, has substantially higher RMS than all other
+visits at high bin sizes. However, this visit uses a read pattern
+of BRIGHT2, so the 2 groups consist of 2 averaged reads
+each; whereas the F322W2 transit uses 3 groups with the
+BRIGHT1 pattern, for a total of only 3 reads.
+
+related noise, including a 150 ppm bump right before the
+end of eclipse. This shows up in the Allan deviance plot
+as a flattening of the curve at ∼50 ppm. The F444W
+eclipse light curve, on the other hand, is remarkably
+clean: not only is there no sign of correlated noise in
+the white light residuals, the RMS comes very close to
+decreasing as the square root of the bin size, even at a
+bin size of 1000. This is all the more remarkable because
+a bin size of 1000 corresponds to 0.85 h for the redder
+band, compared to only 0.47 h for the bluer band. In
+the retrievals, we will account for the lower reliability of
+
+the F322W2 eclipse depths by fitting for an instrumental
+offset that applies to the blue band only, while assuming
+that the F444W depths do not need adjustment. Figure 2 also shows that the F322W2 transit exhibits much
+lower RMS than the F322W2 eclipse. Perhaps not coincidentally, the F322W2 eclipse is the only visit of the
+four to use two groups. We recommend caution in interpreting NIRCam data taken with only two groups.
+After obtaining the transit parameters (Rp /R∗ , a/R∗ ,
+b, transit time, eclipse time) from the white light fits, we
+fix them to the best fit values while fitting the spectroscopic light curves, which were binned to 50 nm. The
+MCMC fits to the spectroscopic light curves have the
+same systematics model with the same priors as the fits
+to the white light curves. For the spectroscopic transit
+light curves, the limb darkening coefficients are handled
+the same way as in Fu et al. (2024): we fix the first
+quadratic coefficient to the values given by ExoTiC-LD
+using the 3D stagger grid (Magic et al. 2015), while the
+second quadratic coefficient is free and has a flat prior.
+Unlike in Fu et al. (2024), we do not attempt to correct for the transit light source effect or nightside pollution. Their Extended Data Figure 6 shows that while
+nightside pollution is a minor effect, stellar inhomogeneity correction brings the F444W transit depths down by
+∼120 ppm relative to the F3222W2 depths. Instead of
+attempting these corrections by assuming a nightside
+spectrum, a stellar spot/facula coverage fraction, and a
+spot/facula spectrum, we will fit for an offset between
+the two transit spectra during our retrievals, which removes the vast majority of the impact of nightside pollution and time-varying stellar inhomogeneity.
+
+5
+
+Figure 3. Comparison of the fiducial transmission spectrum
+adopted by (Fu et al. 2024) to that adopted by the present
+paper (dark colors).
+
+nm in some regions of both the F322W2 and F444W
+bandpasses prior to a calibration update in September
+2023 (private communication, JWST Help Desk).
+We noticed one peculiarity in the spectroscopic eclipse
+depths: in the overlap region of 3.9–4.0 µm, the two visits do not agree with each other (see Figure 4). While
+the discrepancy is only 2.5σ in the 3.90–3.95 µm bin
+(1755 ± 24 vs. 1836 ± 20 ppm in the bluer and redder
+filters respectively), it grows to 4.3σ in the 3.95–4.00 µm
+bin (1753 ± 26 ppm vs. 1894 ± 20 ppm). Disturbingly,
+visual examination of the four spectroscopic light curves
+and their residuals reveals nothing anomalous. Nevertheless, we believe that the F444W filter is more reliable
+for the 3.95–4.00 µm bin. This bin spans the very edge
+of the F322W2 bandpass, where the spectral response
+decreases steeply with wavelength, while the spectral response is much flatter for the F444W filter. The RMS of
+the residuals is also higher for the F322W2 light curve.
+Finally, as we saw in Figure 2, the F322W2 visit in general is plagued by much higher correlated noise. We
+therefore exclude the F322W2 3.95–4.00 µm bin from
+the emission–and out of caution, we exclude it from the
+transmission spectrum as well.
+3.1. Comparison with Spitzer/IRAC photometry
+
+Figure 4. Comparison of the eclipse depths in the overlap region between the two filters. The curves indicate the
+system throughput for the two filters. Note the large discrepancy for the reddest bin, and the sharp dropoff of the
+F322W2 throughput at that wavelength.
+
+Figure 3 compares the fiducial transmission spectrum
+in Fu et al. (2024) to the one we obtained. Just as in Fu
+et al. (2024), SPARTA and G.Fu’s custom pipeline give
+consistent spectra, but the SPARTA spectrum is slightly
+higher at the shorter wavelengths (2.4–3.0 µm). Our
+spectrum differs from SPARTA spectrum in Fu et al.
+(2024) in two main ways: we adopt a high bin size of
+50 nm to mitigate the impact of non-line-by-line opacity
+resolution in the retrievals; and we correct a major bug
+in the wavelength solution. The bug arose in STScI’s
+NIRCam wavelength calibration, which was off by ∼30
+
+Over more than a decade, Spitzer Space Telescope’s
+IRAC instrument has measured the channel 1 (3.2–3.9
+µm) and channel 2 (4.0–5.0 µm) transit and eclipse
+depths for hundreds of exoplanets. The comprehensive uniform re-analysis of Deming et al. (2023) contains no fewer than 457 eclipses from 122 exoplanets.
+HD 189733b was one of the most extensively observed
+planets, with seven published eclipses in channel 2 (Kilpatrick et al. 2020) and 9 in channel 1 (all homogenously
+analyzed in Deming et al. 2023), five channel 1 transits
+(Ehrenreich et al. 2007; Beaulieu et al. 2008; Désert et al.
+2009; Désert et al. 2011; Knutson et al. 2012), and two
+channel 2 transits (Désert et al. 2009; Knutson et al.
+2012). Given Spitzer’s strong, percent-level intrapixel
+sensitivity variations, the reliability of Spitzer measurements has long been an open question.
+To compare our depth measurements to Spitzer’s
+IRAC channel 1 and channel 2 depth measurements, we
+take the weighted average of the JWST spectroscopic
+transit/eclipse depths to derive an IRAC-equivalent
+broadband depth. At each wavelength, the weight is
+the product of the stellar spectrum (converted from an
+energy flux to a photon flux) and the corresponding
+IRAC channel’s spectral response. If we assume the
+spectroscopic depths are independent, we can calculate
+the error on the weighted average mathematically, obtaining 5–7 ppm for all four combinations of geometry
+
+6
+and IRAC channel. However, since the spectroscopic
+depths are by no means independent–the noise is highly
+correlated from wavelength to wavelength–such a calculation severely underestimates the true error. We
+instead perform a MCMC fit to the white light curve
+with the wavelength boundary adjusted to the IRAC
+channel’s bandpass (3.20–3.87 µm for channel 1, 4.00–
+5.00 µm for channel 2), and adopt the error from the fit
+as a more realistic estimate.
+In emission, we obtain an IRAC-equivalent broadband
+depth of 1302 ± 16 ppm for channel 1 and 1792 ± 16 ppm
+for channel 2. The weighted average depth of the Spitzer
+eclipses is 1432 ± 34 in channel 1 (Deming et al. 2023)
+and 1849 ± 28 in channel 2 (calculated by D. Deming
+based on the catalog in Deming et al. 2023). Using the
+same seven channel 2 eclipses, Kilpatrick et al. (2020) report a depth of 1827 ± 22 ppm. While the redder band
+is consistent between the two telescopes (to 1.8σ and
+1.3σ for the former and latter analyses), the NIRCam
+IRAC-equivalent depth for channel 1 is 3.5σ lower than
+the Spitzer measurement. The discrepancy expands to
+4.5σ if one accounts for the -40 ppm offset favored by
+our retrieval (Section 5) for F322W2 eclipse depths. The
+much larger discrepancy between JWST and Spitzer in
+channel 1 supports the long-standing conventional wisdom that channel 1 is less reliable for exoplanet observations. This is likely due to its much larger intrapixel
+sensitivity variations–according to Spitzer documentation, it is 8.1% across the central pixel for channel 1,
+and only 2.1% for channel 2 1 . Another possibility is
+that Spitzer’s channel 1 eclipse depth is closer to the
+truth: Figure 2 shows that the F322W2 eclipse exhibits
+significant correlated noise while the F322W2 transit is
+much cleaner, possibly because the former was taken
+with only two groups while the latter was taken with
+three. (As a caveat, the former’s two groups consist of
+four reads because of the BRIGHT2 read pattern, while
+the latter’s three groups consist of only three reads because of the BRIGHT1 read pattern.)
+In transmission, we obtain an IRAC-equivalent broadband depth of 24, 179+110
+−96 ± 90 ppm in channel 1 and
+24, 402+89
+−110 ppm in channel 2. The much larger error
+bars compared to emission are largely due to the degeneracy between the transit depth and the limb darkening parameters. Another factor hampering the intertelescope comparison is that we are not aware of any
+homogeneous analysis of all the Spitzer transits using
+state-of-the-art methods. We instead compare to Pont
+et al. (2013), which averaged three of the five chan1
+https://irsa.ipac.caltech.edu/data/SPITZER/docs/irac/
+calibrationfiles/pixelphase/
+
+nel 1 measurements (Désert et al. 2009; Désert et al.
+2011; Knutson et al. 2012) and both channel 2 measurements (Désert et al. 2009; Knutson et al. 2012) to
+obtain 24, 047 ± 84 ppm and 24, 155 ± 109 ppm respectively. Although these are consistent with our NIRCam
+results to 2σ, this comparison is not as revealing as the
+eclipse depth comparison because variability in stellar
+flux, spot/facula crossings, and the uncertainty in the
+limb darkening parameters all impact the broadband
+transit depth. Combined, they can easily explain discrepancies of the order of 100 ppm.
+Previous eclipse depth comparisons between JWST
+and Spitzer for WASP-121b (Morello et al. 2023) and
+WASP-77Ab (August et al. 2023) reported depths consistent at 2σ for both bands. However, neither paper
+took into account the different spectral responses of
+Spitzer and the JWST instrument. Morello et al. (2023)
+compared NRS1 to IRAC channel 1 and NRS2 to IRAC
+channel 2, but the bandpasses are not exactly the same.
+The uncertainties on the Spitzer eclipse depths are 80–90
+ppm for WASP-121b and 60–80 ppm for WASP-77Ab,
+far above the uncertainties on the combined HD 189733b
+eclipses, making these comparisons less stringent than
+ours. Comparisons between JWST and Spitzer were also
+performed for HD 140926b Bean et al. (2023), finding
+2σ consistency with the two channel 2 Spitzer measurements and one of the two channel 1 Spitzer measurements. On the other hand, the channel 1 depth from
+Zhang et al. (2018) is inconsistent with the JWST data
+at 4.4σ. Perhaps not coincidentally, just as with our HD
+189733b data, the statistical error bars for the channel
+1 HD 149026b data are very small (20–30 ppm).
+4. PLATON 6
+
+In Zhang et al. (2020), we presented our last major update to PLATON, which, among other improvements, added support for emission spectroscopy and updated opacities. In the four years since 2020, JWST has
+launched and begun collecting exquisite spectra of exoplanet atmospheres. The unprecedented precision of
+these measurements, which open up rocky planets to
+observational analysis, require model improvements in
+many areas. For example, higher resolution opacities are
+necessary for gas giants in order for the model error induced by the limited resolution to be smaller than observational error. This, in turn, means that the code needs
+to be faster in order for retrievals to finish in a reasonable time. For rocky planets–super-Earths and smaller–
+the atmosphere is unlikely to be hydrogen/helium dominated, necessitating free retrievals where the background
+gas does not need to be specified a-priori. These rocky
+planets may also have thin atmospheres or no atmo-
+
+7
+sphere at all, making the surface emission important to
+calculate. We discuss these and other updates in turn.
+As with previous versions of PLATON, the new version
+is available on GitHub.2
+4.1. Opacity update and GPU support
+Earlier PLATON releases downloaded R=1k opacities
+by default, although R=10k opacities were also available
+for manual download. Due to the much higher precision
+of JWST data, PLATON now defaults to R=20k opacities. The user can adopt even higher resolutions (higher
+than R=100k for λ < 10 µm) by downloading the appropriate opacities from the DACE opacity database3 ,
+converting the cross sections to absorption coefficients
+(in m−1 ), and interpolating them to PLATON’s temperature, pressure, and wavelength grid. We provide
+0.51–12 µm R=80k opacities online 4 , where the molecular opacities are interpolated from DACE files and the
+alkali opacities are calculated using a combination of
+Allard, N. F. et al. (2016); Allard et al. (2019) and
+the NIST database. As with the previous release, we
+computed most of the default opacities with ExoCross
+(Yurchenko et al. 2018) using the latest line lists. The
+exceptions are Na, K, CH4 and VO. The alkalis have
+very strong non-Lorentzian line wings, which we compute using code from Allard, N. F. et al. (2016); Allard
+et al. (2019); while CH4 and VO opacities were computed with HELIOS-K (Grimm et al. 2021) because of
+the enormous number of transitions. We tabulate the
+line lists we use to generate all opacities in Table 2, and
+indicate whether each has been updated since Zhang
+et al. (2020). In addition to updating the line lists, we
+added opacities for several species (FeH and several metals), and expanded the range of the opacity files in wavelength and temperature to 0.2 µm and 4000 K respectively. These changes are meant to improve PLATON’s
+ability to model ultra-hot Jupiters, especially those with
+HST/WFC3 UVIS data in the 200–300 nm range.
+The drastic increase in opacity resolution leads to a
+drastic increase in the number of computations required
+for each forward model. To keep run time low, we use
+cupy to add GPU support. cupy is intended to be a
+drop-in replacement for numpy. Since PLATON was
+designed to use numpy array operations as much as possible for optimization purposes, in theory, changing all
+instances of numpy to cupy should be enough to convert PLATON to a GPU code. In practice, cupy does
+not have all the functionality of numpy, and operations
+2 https://github.com/ideasrule/platon
+3 https://dace.unige.ch/opacityDatabase/
+4 https://astro.uchicago.edu/∼mz/absorption.html
+
+that are fast on the CPU may be unacceptably slow
+on the GPU, requiring us to make minor code changes.
+With these changes, PLATON now runs on a GPU when
+cupy is installed, falling back on the CPU if cupy is not
+found. Forward models are ∼ 10x faster with R=10k
+opacities, with even greater speedups at higher resolutions. In Zhang et al. (2020), our combined retrieval of
+the transit and eclipse spectrum of HD 189733b, spanning 0.32 µm to 25 µm, took 3 weeks on a Core i9 9900k
+(the top-end consumer CPU of the time). With the new
+version of PLATON and a Core i9 13900k (the top-end
+consumer CPU of today) combined with the RTX 4090
+(the top-tier gaming GPU), the same retrieval takes 2
+days, despite a doubling of the opacity resolution.
+Species
+C2 H2
+CH4
+CO
+CO2
+H2 S
+H2 O
+HCN
+NH3
+NO
+NO2
+OH
+O2
+O3
+OCS
+PH3
+SiH
+SiO
+SO2
+TiO
+VO
+FeH
+Na
+K
+Ca
+Ti
+Fe
+Ni
+
+Source
+ExoMol–aCeTY
+ExoMol–MM
+ExoMol–Li2015
+ExoMol–UCL-4000
+ExoMol–AYT2
+ExoMol–POKAZATEL
+ExoMol–Harris
+ExoMol–CoYuTe
+ExoMol–XABC
+HITRAN 2020
+ExoMol–MoLLIST
+HITRAN 2020
+HITRAN 2020
+ExoMol–OYT8
+ExoMol–SAlTY
+ExoMol–SiGHTLY
+ExoMol–SiOUVenIR
+ExoMol–ExoAmes
+ExoMol–ToTo
+ExoMol–HyVO
+ExoMol–MoLLIST
+Allard+19
+Allard+16
+NIST
+NIST
+NIST
+NIST
+
+Updated?
+New1
+Yes2
+No
+Yes3
+No
+No
+No
+No
+Yes4
+Yes5
+No
+Yes5
+Yes5
+Yes6
+No
+No
+Yes7
+No
+No
+Yes8
+New9
+New10
+New11
+New12
+New12
+New12
+New12
+
+Table 2. Line lists used to generate opacity files. References
+for new or updated line lists: 1) Chubb et al. 2020, Yurchenko
+et al. 2024, 3) Yurchenko et al. 2020, 4) Qu et al. 2021, 5)
+Gordon et al. 2022, 6) Owens et al. 2024, 7) Yurchenko et al.
+2022, 8) Bowesman et al. 2024, 9) Bernath 2020, 10) Allard
+et al. 2019, 11)Allard, N. F. et al. 2016, 12) NIST Atomic
+Spectra Database
+
+8
+4.2. Free retrieval with VMR and CLR priors
+The next major addition to PLATON is free retrieval
+capability. Because PLATON was written with simplicity in mind, it has always been easy to hack in this capability, and many users have done so (e.g. Ih & Kempton
+2021; August et al. 2023). With PLATON 6, we make
+this capability official and support two different priors:
+log volume mixing ratio (log VMR) and centered-logratio (CLR). In the former, all gases in the atmosphere
+except one (the “filler gas”) have a log-uniform prior
+on their mixing ratio, while the filler gas’ mixing ratio is
+calculated so that the sum is 1. The implicit prior on the
+filler gas is strongly biased toward higher mixing ratios.
+To see this, imagine that we have two non-filler gases
+with log-uniform mixing ratio priors between 10−12 and
+1. With these priors, the mixing ratio of both gases is
+lower than 0.01 with high probability; therefore, the sum
+of the mixing ratios is lower than 0.02 with high probability. The mixing ratio of the filler gas would then
+be greater than 0.98 with high probability. For atmospheres where the filler gas is known to dominate the
+composition (e.g. hot Jupiters), this prior is acceptable,
+even desirable; for atmospheres where the dominant gas
+is unknown, such as super-Earths, we would like a prior
+that treats all gases equally.
+Centered-log-ratio (CLR) priors are designed to treat
+all gases equally. This prior formulation has a long history in geology (e.g. Aitchison 1982), and was first applied to exoplanet atmospheres by Benneke & Seager
+(2012). The CLR ξi of gas i in a mixture of n gases is
+defined as:
+
+remaining gas is at an abundance close to 1. The equations above then give the CLR of the remaining gas,
+which is very close to − ln g: ξmax ≈ − n−1
+n ln Xmin . The
+minimum CLR is achieved when one gas is at Xmin and
+the remaining n-1 gases have abundances close to 1/(n1), thus dragging ln g as high as possible. The equations above give the CLR of the minimum-abundance
+gas: ξmin ≈ n−1
+n (ln Xmin + ln (n − 1)). By adopting
+uniform priors between these two limits and setting the
+likelihood of samples where any gas ratio is less than
+Xmin to -inf, we guarantee two desirable properties: (1)
+all gases have the same prior, and (2) at low mixing ratio, the prior reduces to a uniform prior on log(VMR).
+4.3. Modelling surface emission
+Aside from adopting an appropriate prior, another important step in enabling rocky planet retrievals is modelling the surface flux, which will be visible if the atmosphere is thin or non-existent. We model the surface
+flux, prior to absorption by the atmosphere, as a sum of
+reflection and emission:
+Fsurf = (1 − Ag,λ )πBλ (λ, Ts ) + Ag,λ F∗,λ (R∗ /a)2 , (4)
+The wavelength-dependent albedos are inferred from
+hemispherical reflectance data of different rocky materials that we measured in the lab, which will be described
+in detail in Paragas et al. (in prep). Surface emission
+functionality should be considered in beta until Paragas
+et al. (in prep) is accepted.
+4.4. Bayesian leave-one-out cross validation
+
+ξi = ln Xi − ln g,
+
+(2)
+
+where
+g = exp
+
+n
+1 X
+
+n j=1
+
+
+ln Xi ,
+
+(3)
+
+where Xi is the mixing ratio of gas i. We adopt uniP
+form priors on ξ1 , ξ2 , ..., ξn−1 . Since
+ξi = 0, ξn is
+calculated
+as negative the sum of the other CLRs.
+P
+P
+P Since
+Xi = g eξi = 1, we can calculate g = 1/ ξi , after
+which we calculate individual mixing ratios as Xi = geξi .
+The remaining crucial step is to reject all samples where
+any Xi is below a lower threshold, which we adopt as
+10−12 .
+When using nested sampling, it is not possible to have
+a uniform prior with infinite bounds. We therefore have
+to determine the minimum and maximum possible CLR.
+The maximum CLR is achieved when all gases are at
+Xmin , dragging ln g as negative as possible, while the
+
+In the updated PLATON, every retrieval will report the expected log probability density for every data
+point (elpdLOO ) using a Bayesian leave-one-out crossvalidation method, namely Pareto Smoothed Importance Sampling (PSIS). This metric was first used for
+exoplanet retrievals by Welbanks et al. (2023), although
+it has a long history in other fields (e.g. Vehtari & Ojanen 2012). The most correct way to calculate elpdLOO
+would be to leave each data point out in turn, re-run the
+retrieval, and see how well the left-out data point is predicted, but this would be prohibitively expensive. PSIS
+is a method of estimating elpdLOO solely from the log
+likelihood contributed by each data point during each
+sample of the nested sampling or MCMC run. In PLATON, we use the Python implementation of PSIS-LOO
+by Vehtari et al. (2015) (https://github.com/avehtari/
+PSIS).
+Intuitively, elpdLOO is how well the retrieved model
+would predict a given data point if that point was left
+out of the retrieval. It therefore reflects (but is not
+
+9
+equivalent to) how much a given data point affects
+the retrieval: if a given point has high elpd, including it would generally not change the retrieval result
+very much, while if it has low elpd, it may substantially
+change the result once included. However, it is possible
+that a point with low elpd may not change the result
+at all because it is such an outlier that no model comes
+close to predicting it.
+One way to use elpd, shown in Welbanks et al. (2023),
+is to compute the ∆elpd between two retrievals, say
+a reference retrieval with CO2 and an alternative one
+without. elpdref - elpdnoCO2 would then be a measure
+of how much better each data point can be predicted
+from the other data points once CO2 is included. More
+loosely, points with a high ∆elpd are the ones primarily
+driving the CO2 detection.
+4.5. Miscellaneous changes
+Previous versions of PLATON generated their equilibrium abundance grids using GGchem (Woitke et al.
+2018). In this version of PLATON, we switch to
+FastChem (Kitzmann et al. 2024) because of its speed
+and robustness. Additionally, we make two slight
+changes to our definition of metallicity and C/O ratio:
+we update our solar abundances from Asplund et al.
+(2009) to Asplund et al. (2021), and we scale both C
+and O abundances so that their sum, instead of the O
+abundance alone, respects the specified metallicity.
+Previous versions of PLATON used dynesty (Speagle 2020) for nested sampling. However, while running HD 189733b retrievals for this paper, we noticed
+that dynesty posteriors were sometimes substantially
+different from run to run, even when we used 1000 live
+points. This problem has also been seen with another
+retrieval code, SCARLET (private communication, C.
+Piaulet). We therefore added support for an alternative
+nested sampling package, pymultinest, a Python wrapper around MultiNest (Feroz et al. 2009, 2019). We
+previously avoided pymultinest because it was difficult
+to install, but the ubiquity of anaconda has made installation trivial: conda install -c conda-forge pymultinest.
+In our experience, pymultinest is faster than dynesty
+when the same number of live points is used. This is especially the case for our HD 189733b transmission spectrum retrievals, for which dynesty made several times
+more likelihood calls than pymultinest. We leave detailed investigation of the performance and robustness
+of different nested sampling methods to future work.
+Previous versions of PLATON used collisionally induced absorption (CIA) data inherited from ExoTransmit (Kempton et al. 2017), which in turn was
+based on HITRAN. HITRAN has CIA data for many
+
+molecule pairs, but the temperature range is extremely
+limited and extremely cold for all pairs except H2 -H2
+and H2 -He. For example, H2 -CH4 only has data in the
+40–400 K range, and O2 -O2 only has data at 293 K
+or 296 K for the 7450–14898 cm−1 wavenumber range.
+The previous PLATON CIA data was therefore based
+on very speculative extrapolation from very cold temperatures. In this version of PLATON, we remove all
+molecule pairs from the CIA data except H2 –H2 , which
+has data from 200–3000 K, and H2 –He, which has data
+from 200-9900 K.
+PLATON supports Mie scattering hazes with a constant user-specific complex refractive index, or with
+wavelength-dependent refractive indices corresponding
+to real materials. In this version of PLATON, we expand the inventory of supported haze compositions from
+three (solid MgSiO3 , amorphous SiO2 , and TiO2 ) to all
+condensates with data in LX-MIE (Kitzmann & Heng
+2018), except Fe2 SiO4 and MgAl2 O4 . These two were
+excluded because they do not have data down to 0.2 µm.
+Finally, we add plotting scripts to PLATON to plot
+a variety of useful quantities, such as the contribution
+function, optical depths, the temperature/pressure profile, and abundance profiles. It has always been possible
+for users to plot these quantities themselves, but the
+scripts decrease the learning curve and guide the user to
+the useful atmospheric parameters output by PLATON.
+5. RETRIEVALS ON HD 189733B
+
+Using our updated version of PLATON, we perform
+retrievals on the transmission and emission spectra of
+HD 189733b. We perform 6 different retrievals: one
+on each of the visits individually, one on the combined
+transmission spectrum, and one on the combined emission spectrum. We then compare the results to our comprehensive pre-JWST retrieval on this planet (Zhang
+et al. 2020) (hereafter Z20), which incorporated all of
+the most up-to-date HST and Spitzer transmission and
+emission spectra. The pre-JWST retrieval was re-run
+with the updated opacities and FastChem abundances
+of the newest version of PLATON. All retrievals were
+run with pymultinest with 1000 live points and importance sampling enabled.
+In our retrievals, we assume that the atmosphere is
+in chemical equilibrium, and parameterize it with log
+metallicity ([M/H]) and C/O ratio. Equilibrium condensation is taken into account, so that no species is supersaturated, and the metallicity and C/O ratio include
+atoms in condensates. The transit retrievals have as free
+parameters the planet radius, [M/H], C/O, limb temperature, offset between the two transits, aerosol parameters, and error inflation factor (a constant which multi-
+
+10
+plies all error bars). We adopt parameterized Rayleigh
+scattering (σλ = A(λ/λ0 )−p ) plus an opaque cloud deck
+as our fiducial aerosol model, with three free parameters:
+log(A), the log of the scattering cross section (relative to
+Rayeigh scattering at 3 µm); p, the spectral slope; and
+log cloud-top pressure of the opaque cloud deck. All parameters were given uniform priors, with the following
+bounds: 1.11–1.13 RJ for radius; -1–3 for [M/H]; 0.2–
+2 for C/O; 500–1300 K for limb temperature; -200–200
+ppm for the offset; -1–10 for the log of the scattering
+factor; 3–12 for the scattering slope; -1–8 for the log
+cloudtop pressure (in Pa); and 1–2 for the error multiple. The upper limit of 12 on the scattering slope is
+somewhat arbitrary, as the NIRCam transmission spectrum is consistent with slopes at least as high as 25.
+However, since HST/STIS optical transmission spectra
+are consistent with a Rayleigh-like slope of 4 (Pont et al.
+2013; Zhang et al. 2020), we considered a slope above 12
+to be highly implausible. Widening the prior does not
+change either [M/H] or C/O by more than ∼0.05.
+The emission retrieval fixes the planet radius to that
+found by Z20. The free parameters are [M/H], C/O,
+an offset for the F322W2 eclipse depths, an error inflation factor, and the same five temperature-pressure profile parameters from the parameterization of Line et al.
+(2013) that we fit for in Z20: log κth , log γ, log γ2 , α, β.
+As in Z20, we assume a clear atmosphere because the
+hot day side is less conducive to cloud formation than
+the colder limb, and because the observed emission is
+inherently weighted toward the hotter and less cloudy
+portions of the day side.
+5.1. Metallicity and C/O: full equilibrium
+Figure 5 (left) shows the metallicity and C/O ratios inferred from the transmission and emission spectra, compared to the posterior distribution inferred from preJWST (HST + Spitzer) data in Zhang et al. (2020).
+Numerical values for metallicity and C/O are in Table
+3. Both JWST-inferred posteriors are 2σ consistent with
+the pre-JWST posteriors, and all three are 1σ consistent
+with a metallicity of several times solar. The C/O ratios
+are also consistent with each other to 2σ. While the preJWST data prefers solar or super-solar C/O ratios, the
+NIRCam transit spectrum puts only loose constraints
+on C/O at the 3σ level, and the emission spectrum has
+a slight preference for sub-solar C/O.
+To gain insight into the constraining power of the
+two NIRCam bands individually, we perform separate
+retrievals for each band in each geometry. The posteriors are plotted in Figure 5 (right), and numerical
+values are given in Table 3. The F444W transit and
+eclipse both prefer slightly higher (0.2–0.6 dex) metal-
+
+licities than their F322W2 counterparts, but the wide
+posteriors mean that all values are consistent to 2σ. All
+C/O ratio posteriors are very broad except the one produced by the F322W2 transit, which prefers higher ratios. Despite this preference, all C/O posteriors are consistent with each other. The F444W transit posterior is
+bimodal, with a second mode at 200x solar metallicity
+(hence the highly asymmetric [M/H] error bars in Table
+3).
+It is not clear why the F322W2 transit prefers higher
+C/O ratios than the other datasets. This visit is likely
+the one most susceptible to stellar contamination–the
+eclipses are minimally affected by starspots and faculae,
+while the other transit is at a redder wavelength, where
+inhomgeneity-induced contrasts are lower. In addition,
+a large starspot crossing was seen in the F322W2 transit data and the impacted data was removed (following
+Fu et al. 2024). The excised data compromised 22% of
+the transit, raising concerns about whether unocculted
+starspots or less obvious occulted starspots could still
+be contaminating the transit spectrum. The F322W2
+transit is also more susceptible to clouds and hazes than
+the other visits–the eclipses probe the hotter and probably less cloudy dayside, while the F444W transit is less
+impacted because Mie extinction cross sections decrease
+with wavelength for particles smaller than ∼ λ/(2π). It
+is possible that a combination of stellar inhomogeneity
+and imperfectly modelled clouds are responsible for the
+high C/O ratio.
+The metallicity values in Table 3 (top half) span 4.7–
+15x solar, while the C/O ratios span 0.35–0.64. Naively
+taking the mean values of the F322W2 + F444W NIRCam transit retrieval and the F322W2 + F444W NIRCam eclipse retrieval, we obtain a metallicity of 5x solar
+([M/H]=0.70) and C/O=0.49. Both the metallicity and
+the C/O are slightly (≲ 2σ) lower than in the pre-JWST
+retrieval.
+5.2. Metallicity and C/O: methane depletion
+The equilibrium chemistry retrievals on the transmission spectrum revealed that methane depletion is preferred at a Bayes ratio of exp(465.2-463.2)=7. Methane
+depletion would not be surprising, not only because
+Fu et al. (2024) inferred methane depletion using the
+same data, but because methane depletion has been observed time and again in exoplanet atmospheres (Stevenson et al. 2010; Kreidberg et al. 2018; Fu et al. 2022;
+Bell et al. 2024; Dyrek et al. 2024). To determine how
+methane depletion would affect our metallicity and C/O
+ratio inferences, we reran all retrievals plotted in Figure
+5 with a methane multiple parameter r. This parameter multiplies the equilibrium methane abundances. We
+
+11
+
+Figure 5. Posterior distributions inferred from full equilibrium chemistry retrievals. Left: Metallicity and C/O ratio inferred
+from the NIRCam transmission spectrum (purple), the NIRCam emission spectrum (brown), and the combined pre-JWST
+transmission and emission spectra (black). Right: posterior distributions inferred from the F322W2 transmission spectrum
+(blue), F444W transmission spectrum (orange), F322W2 emission spectrum (green), and F444 emission spectrum (red). In
+both subplots, 1σ and 2σ contours are plotted. Note that the F444W transit posterior has a second mode at very high
+metallicity (∼200x), which is outside the range of this plot.
+
+impose a uniform prior on log(r), with boundaries of -6
+and +3.
+Figure 6 shows how our posteriors change when
+methane depletion is taken into account. On the left,
+the NIRCam transit and eclipse posteriors both shift
+to slightly lower metallicity and C/O ratio, with the
+former moving more than the latter. The pre-JWST
+posterior broadens but does not shift significantly, making it slightly less consistent with the NIRCam posteriors. On the right, the most dramatic change occurs
+for the F322W2 posteriors, which dramatically broaden,
+especially in emission. The F322W2 transit posterior
+moves to slightly lower metallicity and C/O ratio; this,
+combined with its larger width, completely eliminates
+the tension with the other three retrievals.
+Accounting for methane depletion decreases the inferred log metallicity by 0.19/0.09 and the C/O ratio
+by 0.14/0.04 (transmission/emission), as shown in Table 3. In transmission, the inferred methane multiple is
+consistent with the lower end of the prior (10−6 , i.e. depletion by a factor of a million), and its 2σ upper limit
+is 10−1.6 . However, the multiple is also consistent with
+no depletion at 3σ. In emission, the inferred methane
+multiple is 2σ consistent with both the lower end of the
+prior (10−6 ) and with 1. The Bayesian evidence favors
+the inclusion of the methane depletion factor for trans-
+
+mission (∆ln(z)=2.0), but does not strongly favor either
+for emission (∆ln(z)=0.3). We therefore adopt as fiducial the transmission retrievals with methane depletion
+and the emission retrievals without.
+With methane depletion enabled, we explored the effect of differing aerosol parameterizations on the transit
+spectrum retrieval. Aside from the fiducial approach
+of a power law extinction cross section plus an opaque
+cloud deck, we adopted a clear atmosphere, an opaque
+cloud deck on its own, Mie scattering with spherical particles from a log-normal radius distribution (as adopted
+in Z20), and Mie scattering with parameters fixed to
+the best fit values from Z20. All approaches resulted in
+similar values for [M/H] and C/O, as shown in Table
+4. The fiducial approach results in the lowest χ2 and
+highest Bayesian evidence, which is why we adopted it
+as the fiducial approach.
+5.3. Molecular detections
+An equilibrium retrieval does not automatically answer the question of which molecules are present in the
+atmosphere. To answer this question, we use one of
+the features introduced in the new version of PLATON:
+an opacity zeroer, which makes a user-specified list of
+molecules completely transparent to light. First, we
+take the best fit transit/eclipse spectrum from the full
+
+12
+Data
+HST+Spitzer transit+eclipse
+F322W2+F444W transit
+F322W2+F444W eclipse
+F322W2 transit
+F444W transit
+F322W2 eclipse
+F444W eclipse
+HST+Spitzer transit+eclipse
+F322W2+F444W transit
+F322W2+F444W eclipse
+F322W2 transit
+F444W transit
+F322W2 eclipse
+F444W eclipse
+
+[M/H]
+1.14+0.25
+−0.17
+0.72+0.12
+−0.11
+0.68+0.15
+−0.11
+1.19+0.19
+−0.22
+0.67+1.69
+−0.19
+1.10+0.42
+−0.33
+0.74+0.23
+−0.18
+1.14+0.23
+−0.17
+0.53+0.13
+−0.12
+0.59+0.12
+−0.10
+0.61+0.37
+−0.56
+0.71+1.66
+−0.21
+0.74+0.48
+−0.49
+0.73+0.21
+−0.16
+
+C/O
+0.64+0.04
+−0.07
+0.55+0.09
+−0.15
+0.43+0.06
+−0.05
+0.64+0.04
+−0.08
+0.37+0.15
+−0.11
+0.35+0.11
+−0.09
+0.43 ± 0.11
+0.64+0.04
+−0.07
+0.41+0.13
+−0.12
+0.39 ± 0.05
+0.60+0.07
+−0.11
+0.39+0.15
+−0.12
+0.41 ± 0.12
+0.41+0.11
+−0.10
+
+ln(z)
+693.4
+463.2
+460.5
+269.1
+191.5
+273.7
+182.7
+693.3
+465.2
+460.8
+271.0
+191.4
+274.8
+182.7
+
+Table 3. Metallicities and C/O ratios inferred from our equilibrium retrievals, along with the log Bayesian evidence of each
+retrieval. The top half report retrievals that neglect methane depletion, while the retrievals in the bottom half account for
+methane depletion by fitting for an abundance multiplier. In bold are the retrievals we adopt, namely the methane-depleted
+runs if transit data are included and the full equilibrium runs if only eclipse data are included. We consider methane depletion
+because zeroing the methane opacity improves the fit to our transmission spectrum (Table 5), and because methane depletion
+is commonly observed in other exoplanet atmospheres (see Subsection 5.2).
+Cloud
+Mie
+Fixed Mie
+Clear
+Power law
+Opaque
+
+[M/H]
+0.42+0.11
+−0.10
+0.44+0.12
+−0.11
+0.42+0.12
+−0.11
+0.53+0.13
+−0.12
+0.46+0.12
+−0.11
+
+C/O
+0.35+0.15
+−0.10
+0.38+0.16
+−0.11
+0.36+0.15
+−0.11
+0.41+0.13
+−0.12
+0.36+0.14
+−0.10
+
+ln(z)
+463.8
+463.7
+463.7
+465.2
+463.8
+
+χ2
+58.0
+63.1
+63.5
+47.5
+57.8
+
+Table 4. Comparison of different cloud parameterizations
+for the transmission spectrum retrieval including methane
+depletion. ln(z) is the natural log of the Bayesian evidence.
+The “power law” parameterization also includes an opaque
+cloud deck.
+
+equilibrium retrieval and remove opacity from different
+molecules to probe their effect on the spectrum, keeping
+all other parameters the same. If the removal of a certain molecule appreciably changes the model spectrum
+such that it is no longer consistent with the data, we run
+a retrieval with that molecule’s opacity zeroed to see if
+an alternate set of atmospheric parameters can explain
+the observations equally well. If so, the molecule cannot be considered detected; if not, and if the Bayesian
+evidence strongly disfavors the retrieval with the zeroed
+opacity, we can claim a molecular detection.
+Even though we include 11 species in our retrievals
+(C2 H2 , CH4 , CO2 , CO, H2 O, H2 S, HCN, K, Na, NH3 ,
+SO2 ), not all contribute significant opacity in our best fit
+model. In the transmission spectrum, only H2 O, CO2 ,
+CO, H2 S, and CH4 contribute significant opacity: zeroing all other molecular opacities changes χ2 by less than
+0.01 from its fiducial value of 50.9. In order of decreasing
+
+impact on χ2 , the most important opacity sources are
+H2 O, CO2 , the haze, H2 S, CO, and CH4 . It is intriguing that removing CH4 improves the quality of the fit by
+∆χ2 = 3.3, while removing any of other absorbers dramatically worsens the fit. Figure 7 shows the impact on
+the best fit transit spectrum of removing each absorber.
+H2 O and CO2 show extremely strong and obvious absorption peaks, so their existence in the atmosphere is
+not in doubt. CO raises the transit spectrum redward
+of 4.4 µm. H2 S turns what would otherwise be a dip
+in the transit spectrum from 3.5–4.1 µm into a plateau.
+In comparison, CH4 only has a very subtle effect on the
+spectrum, slightly raising the transit depths around 3.4
+µm.
+In our transmission retrievals where the opacity of
+one species was zeroed, we find that the Bayesian evidence significantly decreased (∆ log z < −6.1) unless
+that species was CH4 , in which case it increased by
+∆ log z = 2.8 (see Table 5). We thus confirm the results of Fu et al. (2024): our transit retrievals strongly
+favor the existence of H2 O, CO2 , CO, and H2 S, while
+indicating that methane is depleted from equilibrium
+abundances.
+The emission spectrum corroborates the detection of
+H2 O, CO2 , CO, and H2 S in the transmission spectrum.
+It is consistent with both an equilibrium-level methane
+abundance, and with no methane at all.
+
+5.4. The effect of photochemistry
+
+13
+
+Figure 6. Same as Figure 5, except that a methane multiple is now a free parameter in all retrievals in order to account for
+possible methane depletion. For the joint pre-JWST transit and eclipse retrieval (left, black), we only applied the methane
+multiple to the transmission spectrum. Just as for Figure 5, the F444W transit posterior has a second mode at very high
+metallicity (∼200x), which is outside the range of this plot.
+
+Figure 7. Best fit transmission (left) and emission (right) spectra of HD 189733b, from four NIRCam transit observations.
+The black line indicates the best fit model from PLATON retrievals, while the colored lines indicate the effect of removing a
+single opacity source (e.g. the opacity of a single molecule) from the best fit model.
+
+One possible physical cause of methane depletion
+is quenching: movement of air from hotter and less
+methane-rich regions to the terminator’s transmission
+photosphere. Another possible cause is photochemistry,
+which begins with the breakdown of molecules such as
+CH4 and H2 S into their constituent atoms. These atoms
+proceed to form hydrocarbon hazes, SO2, and other photochemical products.
+
+To explore the effect of photochemistry on our HD
+189733b retrievals, we run the open-source 1D photochemical kinetics code VULCAN (Tsai et al. 2021) to
+obtain molecular abundance profiles with and without
+photochemistry. VULCAN comes with an example configuration file for HD 189733b, which was used by Tsai
+et al. (2021) in their study. The temperature-pressure
+profile and Kzz profile that the example file adopts are
+
+14
+Geometry
+Transit
+Transit
+Transit
+Transit
+Transit
+Transit
+Transit
+Eclipse
+Eclipse
+Eclipse
+Eclipse
+Eclipse
+Eclipse
+
+Model
+Fiducial
+No haze
+No H2 O
+No CO2
+No CO
+No H2 S
+No CH4
+Fiducial
+No H2 O
+No CO2
+No CO
+No H2 S
+No CH4
+
+ln z
+463.2
+456.8
+428.5
+423.2
+457.1
+456.0
+466.0
+460.5
+388.5
+397.3
+428.2
+458.7
+460.5
+
+Table 5. The impact of zeroing the opacity of different
+molecules on the fit quality, setting all parameters to the
+best fit values. To see how strongly a certain molecule is
+detected, compare the corresponding log Bayesian evidence
+ln(z) column with the ln(z) of the fiducial retrieval.
+
+from GCMs run by Moses et al. (2011). We make four
+modifications to the file: we add sulfur to the list of
+atoms, which by default includes only H, O, C, and N;
+we use the SNCHO photochemistry network instead of
+the NCHO photochemistry network; we adopt the highenergy stellar spectrum from Bourrier et al. (2020) instead of Moses et al. (2011) (both spectra are included
+with VULCAN); we change the metallicity from solar to
+6x solar; and we change the solar abundances from the
+default Lodders et al. (2009) to the newer and slightly
+different Asplund et al. (2021).
+
+Figure 8 shows the effects of photochemistry on the
+abundances of selected species. H2 O and CO have such
+high abundance that photochemistry has a negligible effect. CO2 becomes slightly more abundant at low pressures due to photochemistry. SO2 becomes significantly
+more abundant, rising from 1 ppb to 1 ppm at 0.1 mbar.
+CH4 and H2 S virtually disappear from the atmosphere
+at pressures lower than 1 mbar, but are minimally affected deeper in the atmosphere.
+To crudely mimic the effects of photochemistry in our
+retrieval, we zero out the abundance of both H2 S and
+CH4 at pressures below 1 mbar while assuming equilibrium abundances at all other pressures. After doing so,
+the log metallicity of the transmission spectrum retrieval
+falls to 0.51 ± 0.12, and the C/O ratio falls to 0.40+0.13
+−0.12
+(compare to the “F322W2+F444W transit” results in
+the top half of Table 3). The C/O posterior is wide,
+with a 2σ range of 0.30 to 0.75. The log metallicity of
+the emission retrievals falls to 0.76+0.15
+−0.14 and the C/O
+ratio to 0.34+0.08
+(compare
+to
+the
+“F322W2+F444W”
+−0.06
+values in the top half of Table 3). The transmission retrieval results are strikingly similar to what we obtained
+in Subsection 5.2 by adding a free parameter to model
+methane depletion. They suggest that for HD 189733b,
+photochemistry is an important cause of methane depletion.
+The effect of photochemistry depends on the temperaturepressure profile, chemical composition, Kzz, and XUV
+spectrum, among other factors. Kzz and the XUV
+spectrum have especially large uncertainties. This subsection should not be considered a definitive study of
+HD 189733b’s photochemistry, but a qualitative orderof-magnitude spot test of the importance of photochemistry and its impact on retrievals.
+5.5. The temperature-pressure profile and its
+degeneracy with C/O ratio
+
+Figure 8. Abundances of selected molecules as predicted by
+VULCAN, with photochemistry (dashed lines) and without
+(solid lines).
+
+The reason that emission spectra show any features at
+all is because the dayside atmosphere is non-isothermal.
+The emission spectrum is therefore sensitive to the
+temperature-pressure profile of the atmosphere. Figure
+9 shows the inferred T/P profile from the NIRCam emission spectrum, compared to that inferred from the preJWST (HST+Spitzer) retrieval in Zhang et al. (2020).
+The profiles are consistent to 2-3σ at all pressures, but
+the NIRCam data has a 1.8σ preference for a thermal
+inversion around 2 mbar, reflected by the posterior distribution of log(γ2 ) favoring values above 0. Whether
+a thermal inversion is physically plausible at 2 mbar is
+an open question. One might argue that thermal inversions are implausible because they have not been seen
+on HD 189733b despite extensive observational data at
+
+15
+
+Figure 9. Left: temperature-pressure profile of HD 189733b inferred from NIRCam emission spectra (red), compared with that
+inferred from HST and Spitzer emission spectra (black). Right: the emission spectrum used to infer the T/P profile, converted
+to brightness temperature. The gray bands indicate the bandpasses of Spitzer/IRAC channels 1 and 2, which overlap with the
+NIRCam data. At a given wavelength, the brightness temperature is roughly the temperature of the photosphere. It can be
+compared to 1540 K, the temperature of a zero albedo, zero heat redistribution blackbody at HD 189733b’s semimajor axis.
+
+both low and high resolution; because thermal inversions
+are not theoretically expected for planets with Teq below
+1500-2000 K (c.f. Gandhi & Madhusudhan 2019 and its
+references); and because thermal inversions have proven
+observationally elusive for planets below Teq =2000 K
+(Baxter et al. 2020; Mansfield et al. 2021; Changeat et al.
+2022). However, all of these arguments have weaknesses.
+The lack of a thermal inversion spanning the photosphere is immediately obvious in emission spectra–such
+an inversion would turn absorption features into emission features–but as our retrieval shows, this does not
+mean that there is no thermal inversion higher in the atmosphere. Theoretical understanding of thermal inversions is still poor, and although the theory has tended
+to over-predict the prevalence of inversions, there are
+plausible mechanisms for generating inversions in planets colder than ultra-hot Jupiters at very low pressures
+(e.g. atomic sodium, as proposed by Sing et al. 2008).
+In our emission retrievals, we see a degeneracy between γ2 and C/O: inverted atmospheres (log(γ2 ) > 0)
+prefer lower C/O ratios than non-inverted atmospheres.
+We also see a degeneracy between γ2 and [M/H]: inverted atmospheres prefer lower metallicities. We experimented with running an emission spectroscopy retrieval
+that disallows thermal inversions by forcing log(γ) < 1
+and log(γ2 ) < 1 and obtained [M/H]=0.98 ± 0.10 and
+C/O=0.53 ± 0.04, which are higher than the fiducial retrieval’s values by 0.30 and 0.10 respectively.
+5.6. Free retrievals
+In addition to the equilibrium retrievals, we performed
+free retrievals on the transmission and emission spectra.
+
+These retrievals have the same setup as their equilibrium
+chemistry counterparts, except that [M/H] and C/O are
+switched out for the log VMRs of CH4 , CO2 , CO, H2 O,
+and H2 S: the five molecules with a non-negligible effect
+on the spectrum in our equilibrium best fit solution. The
+log VMR parameters were given flat priors from -12 to
+-0.5, and the mixing ratio left over after summing the
+VMRs is attributed to a mixture of H2 and He.
+For each sample in the equally weighted posterior, we
+compute a metallicity from the free retrievals by summing up the number of metal atoms (C, O, S), dividing
+it by the number of H atoms (including those found
+in CH4 , H2 O, and H2 S), and comparing it to the solar value of (C+O+S)/H=8.6×10−4 . The C/O ratio is
+found simply by dividing the number of C atoms by the
+number of O atoms. These numbers are still not directly
+comparable to the equilibrium retrievals because they
+are gas-phase metallicity and C/O, whereas the equilibrium metallicity and C/O include condensates; and
+less importantly, because they do not include metals in
+other molecules. To address these problems, we sample from the equilibrium retrieval chains, compute the
+atmospheric mixing ratios at the approximate location
+of the photosphere (1 mbar in transit, 20 mbar in emission), and convert these mixing ratios to an adjusted
+metallicity and C/O with the exact same approach as
+we use for the free retrievals.
+Figure 10 compares the adjusted gas-phase metallicity
+and C/O inferred from the free retrievals to those inferred from the equilibrium retrievals. Consistent with
+the findings of Fu et al. (2024), the transmission free retrieval is fully consistent with the equilibrium retrieval,
+
+16
+
+Figure 10. Comparison between the adjusted gas-phase metallicity and C/O inferred from the equilibrium retrieval (black)
+and the free retrieval (red), for transit (left) and eclipse (right).
+
+but with extremely broad posteriors in both parameters. The emission retrieval prefers extremely high
+metallicites, but the posterior has a very long 2σ tail
+that encompasses the peak of the equilibrium posterior.
+We conclude that for NIRCam transit and eclipse spectra, free retrievals have too many degrees of freedom
+to give robust results. These degrees of freedom result
+in extremely broad posteriors even if the results can be
+trusted, limiting the usefulness of free retrievals for these
+datasets.
+6. DISCUSSION
+
+HD 189733b is one of the most extensively studied
+exoplanets, and its chemical composition has been constrained at both low and high resolution, in both transmission and emission. In the previous section, we compared our JWST retrieval results to our pre-JWST retrieval results. Here, we compare to the results obtained
+by other teams, summarized in Table 6.
+Fu et al. (2024) used the same NIRCam transit data
+as we did, but their fiducial analysis used a different reduction package (written by G. Fu) and their retrievals
+were not performed with PLATON. First, they performed a 1D radiative-convective-photochemical equilibrium grid retrieval by coupling the Sc-CHIMERA RCE
+solver with the VULCAN photochemical kinetics solver
+(Tsai et al. 2017). As is common with grid retrievals,
+they obtained very narrow posteriors for both metallic+0.05
+ity ([M/H] = 0.57−0.04
+) and C/O (C/O < 0.2 at 5σ).
+
+Our result is consistent with theirs when we account
+for either methane depletion or photochemistry, because
+our C/O posteriors have a long tail toward low C/O. In
+addition to the 1D radiative-convective-photochemicalequilibrium (RCPE) grid retrieval, Fu et al. (2024) also
+performed a free retrieval using CHIMERA (Line et al.
+2013). Unlike us, they adopt a non-isothermal T/P profile and a parameterization of inhomogeneous clouds.
+The mixing ratio posteriors imply C/O=0.27+0.10
+−0.09 and a
+poorly constrained metallicity of −0.37+0.80
+,
+−0.47 consistent
+with their grid retrieval. We obtain similarly poorly constrained posteriors with our transmission free retrieval.
+HD 189733b has been observed with high-resolution
+spectroscopy in both transit and eclipse. Blain et al.
+(2024) used CARMENES transmission spectra to derive a water mixing ratio 0.6 dex higher than our transmission equilibrium retrieval’s inferred abundance at 1
+mbar (roughly the location of the photosphere in transit), consistent with 10x solar metallicity and solar C/O.
+However, their non-detection of CH4 , CO, H2 S, HCN,
+and NH3 is consistent only with sub-solar metallicity.
+Alternatively, it is consistent with a very low C/O ratio of 0.1. Klein et al. (2024) used SPIRou transmission
+spectra to measure a water abundance 0.9 dex lower
+than, but consistent with, our result. Klein et al. (2024)
+was a re-analysis of the data first published by Boucher
+et al. (2021), who obtained a substantially lower abundance of log(H2 O)=−4.4 ± 0.4. Klein et al. (2024) used
+a new open-source pipeline that they developed, but it
+
+17
+Geometry
+Transit
+Transit
+Transit
+Transit
+Transit
+Transit
+Transit
+Transit
+Eclipse
+Eclipse
+
+Instrument
+NIRCam
+NIRCam
+NIRCam
+CARMENES
+SPIRou
+SPIRou
+Manyc
+Manyd
+NIRCam
+KPIC
+
+λ (µm)
+2.7–5.3
+2.7–5.3
+2.7–5.3
+0.96–1.71
+0.9–2.5a
+0.9–2.5a
+0.3–5.0a
+0.3–24
+2.7–5.3
+2.2–2.5a
+
+Type
+Equilib
+1D RCPE
+Free
+Free
+Free
+Free
+Free
+Free
+Equilib
+Free
+
+Eclipse
+Combined
+Combined
+
+Manye
+Manyf
+Manyf
+
+1.45–24
+0.3–26
+0.3–26
+
+Free
+Equilib
+Equilib
+
+[M/H]
+0.53+0.12
+−0.13
+0.57+0.05
+−0.04
+−0.37+0.80
+−0.47
+1?
+
+0.68+0.15
+−0.11
+[C/H] = 0.4 ± 0.5
+[O/H] = 0.8 ± 0.4
+1.08+0.22
+−0.23
+1.07+0.23
+−0.18
+
+C/O
+0.41+0.12
+−0.13
+< 0.2(5σ)
+0.27+0.10
+−0.09
+0.5?
+
+0.43+0.06
+−0.05
+0.3 ± 0.1
+0.45 − 1.0
+0.66+0.05
+−0.09
+0.64+0.05
+−0.08
+
+log(H2O)
+−2.97+0.19
+−0.21
+
+log(CO)
+−2.98+0.22
+−0.19
+
+−3.69+0.76
+−0.46
+−2.39+0.16
+−0.12
+b
+−3.84+0.75
+−0.53
+−4.4 ± 0.4
+−5.04+0.46
+−0.30
+> −5.7, < −2.7
+−2.67 ± 0.14
+−2.9 ± 0.4b
+
+−4.13+0.88
+−0.56
+< −3.71
+
+> −4.0, < −2.3
+
+−6.9+3.0
+−3.3
+−2.50+0.20
+−0.27
+−3.3 ± 0.5b
+
+Ref
+Z24
+F24
+F24
+B24
+K24
+B21
+P19
+L14
+Z24
+Fi24
+L12
+Z20
+Z24
+
+Table 6. Published retrievals on HD 189733b transmission or emission spectra from 2012 or later, compared to the fiducial
+results of this work, which include methane depletion for transit but not eclipse. ? B24 find that their water mixing ratio is
+consistent with 10x solar metallicity and C/O=0.5, but also with 3x solar metallicity and C/O=0.1, and with a wide range of
+other combinations
+a
+
+Not continuous. b Converted from mass mixing ratio by assuming µ = 2.3. c STIS, ACIS, WFC3, IRAC. d
+STIS,ACS,NICMOS,WFC3,IRAC,MIPS e NICMOS,IRS,IRAC,MIPS f STIS,WFC3,IRAC,MIPS. References: Z24=this work;
+F24=Fu et al. (2024); B24=Blain et al. (2024); K24=Klein et al. (2024); B21=Boucher et al. (2021); P19=Pinhas et al. (2019);
+L14=Lee et al. (2014); Fi24=Finnerty et al. (2024); L12=Lee et al. (2012)
+
+is not clear which of the differences with Boucher et al.
+(2021) are responsible for the different abundance.
+Emission spectroscopy retrievals of HD 189733b are
+not as numerous. The most recent low-resolution retrievals are the one in this work and our pre-JWST retrieval on HST and Spitzer data. Finnerty et al. (2024)
+observed high-resolution emission spectra of the planet
+in K band using the Keck Planet Imager and Characterizer (KPIC) and obtained a log10 volume mixing ratio
+of −2.9 ± 0.4 for water and −3.3 ± 0.5 for CO, with
+all other species undetected. The water mixing ratio is
+fully consistent with our equilibrium result, and the CO
+mixing ratio is lower by 0.8 dex, which is consistent to
+2σ. They derive [C/H]=0.4 ± 0.5 and [O/H]=0.8 ± 0.4,
+both fully consistent with our retrieved metallicity.
+A few older low-resolution retrievals exist in the literature. These include Pinhas et al. (2019), which combined STIS, ACS, WFC3, and IRAC transmission data
+to obtain a subsolar H2 O VMR of log(H2 O)=−5.04+0.46
+−0.30 .
+An earlier transmission retrieval, which additionally included NICMOS and MIPS data (Lee et al. 2014),
+found that depending on the assumed aerosol properties, log(H2 O) could range from -5.7 to -2.7. In emission, Lee et al. (2012) performed a retrieval on spectra from HST/NICMOS, Spitzer/IRS, Spitzer/IRAC,
+and Spitzer/MIPS to obtain −4.0 < log(H2 O) < −2.3,
+−3.5 < log(CO2 ) < −1.8, and log(CH4) < −4.4. These
+together imply C/O=0.45–1.0. Both ACS and NICMOS
+
+are no longer commonly used for exoplanet atmospheric
+research, having been made obsolete by WFC3. In
+particular, the reliability of spectroscopic NICMOS observations of HD 189733b has been called into question
+(Gibson et al. 2011; Deming & Seager 2017).
+We summarize these transmission and emission retrieval results in Table 6. We chose not to include results earlier than 2012 due to the substantial advances
+in detector technology, data reduction techniques, line
+lists, and Bayesian inference methods that have occurred
+since then. Examining the results we did include, we see
+that the water abundance is consistent with a metallicity of several times solar in the vast majority of the
+retrievals. This is especially true for results published
+after 2021. HD 189733b joins a number of other gas giants whose JWST spectra indicate a metallicity around
+10x solar, including WASP-39b (Tsai et al. 2023), HD
+209458b (Xue et al. 2024), and WASP-107b (Welbanks
+et al. 2024).
+If the metallicity is relatively robust, the C/O ratio
+is less so. Our own transmission spectrum retrievals favor a wide range of C/O ratios, ranging from sub-solar
+to super-solar, and adding a methane depletion factor
+makes C/O ratios less than ∼0.2 consistent with the
+transit data (although not the eclipse data). Not accounting for methane depletion pushes up the C/O ratio,
+as does neglecting condensates and only counting C and
+O atoms in gas phase. Literature C/O values include
+
+18
+supersolar or near-solar ratios (Zhang et al. 2020; Lee
+et al. 2012), somewhat subsolar ratios (∼ 0.3; Finnerty
+et al. 2024; Fu et al. 2024) and extremely subsolar ratios
+(< 0.1; Fu et al. 2024). The lack of robustness in C/O
+ratio constraints bodes poorly for the exoplanet field’s
+long-standing goal of using this ratio to constrain planet
+formation and migration.
+6.1. Comparison with WASP-39b and HD 209458b
+Two other hot Jupiters of roughly similar equilibrium
+temperature have so far been observed in transmission
+with JWST in the same wavelength range: WASP-39b
+and HD 209458b. Figure 11 compares their transmission
+spectra, normalized by their respective scale heights. We
+obtained the WASP-39b PRISM spectrum from Rustamkulov et al. (2023) and the HD 209458b NIRCam
+spectrum from Xue et al. (2024).
+
+Figure 11. JWST transmission spectra of HD 189733b compared to that of two other hot Jupiters, all normalized by
+scale height. HD 209458b and 189733b data are from NIRCam, while WASP-39b data is from PRISM.
+
+One striking difference between the planets is the relative height of their water and carbon dioxide peaks.
+While WASP-39b’s sharp CO2 peak rises almost 2 scale
+heights above the water peak, HD 209458b and 189733b
+both have carbon dioxide peaks slightly below the water
+peak. Since the relative height is most strongly affected
+by the relative abundance of the two species, and since
+high metallicity favors CO2 more than it favors water,
+one might suspect that WASP-39b has a higher metallicity than the other two planets. However, retrievals on
+all three planets obtain metallicities of ∼several times
+solar. The retrieval by Xue et al. (2024) finds that the
+difference in relative peak height is instead explained by
+HD 209458b’s low C/O ratio of ∼0.1.
+
+To see why the HD 209458b data favors a low
+C/O ratio instead of a low metallicity, it is useful to calculate the equilibrium abundances of several species at 1200 K and 1 mbar, roughly the
+conditions at the photosphere.
+In a [M/H]=0.5,
+C/O=0.1 atmosphere at this pressure and temperature,
+VMR(CO2 )/VMR(H2 O) = 3×10−4 . The same abundance ratio is found in a [M/H]=-0.05, C/O=0.5 atmosphere under the same conditions. Sure enough, PLATON forward models of these two atmospheres show
+a very similar relative height between the two molecular peaks. However, the models do not look similar
+redward of the CO2 peak. While the higher-metallicity
+C/O=0.1 atmosphere has VMR(CO)/VMR(CO2 ) =
+400, the lower-metallicity C/O=0.5 atmosphere has
+VMR(CO)/VMR(CO2 )=5000, more than an order of
+magnitude higher. This raises the transmission spectrum redward of 4.5 µm (see Figure 7 for intuition),
+which turns the CO2 peak into more of a plateau. Also,
+VMR(H2 S)/VMR(H2 O) = 0.025 for the former scenario, compared to 0.086 for the latter scenario. The
+increased importance of H2 S fills in the opacity window
+around 3.5–4.0 µm. Thus, it is the relative lack of CO
+and H2 S absorption in the HD 209458b spectrum that
+favors a low C/O ratio over a low metallicity.
+HD 189733b also has a low CO2 peak relative to its
+water peak. Why does the retrieval not favor a low C/O
+ratio, as it did for HD 209458b? The simplest explanation is that the retrieval believes that it sees H2 S and
+CO in the spectrum. To get some insight into why this
+is, we use the Bayesian leave-one-out cross-validation
+method of estimating the expected log pointwise predictive density (elpdLOO ), which was recently implemented
+in PLATON. Specifically, we run a retrieval with the
+C/O fixed to 0.1, and calculate elpdref - elpdC/O=0.1
+for every data point. We then compare to elpdref elpdno H2S and elpdref - elpdno CO .
+Figure 12 shows these ∆elpd values. These is a strong
+resemblance between elpdref - elpdC/O=0.1 and elpdref elpdno CO , indicating that the detection of CO in part
+explains why the reference retrieval disfavors ultra-low
+C/O ratios. This cannot be the whole story, however,
+because methane must play a role: our transmission retrieval with methane depletion is more consistent with
+very low C/O ratios (Figure 6). In addition, both the
+elpdref - elpdno CO and elpdref - elpdno H2S plots are not
+satisfying because they do not intuitively explain why
+PLATON believes it sees CO/H2 S, only that the detection depends on many data points. ∆elpd plots are
+not always so inscrutable. For example, the lower right
+panel of Figure 12 shows elpdref - elpdno CO2 , which tells
+a very clear and intuitive story: the CO2 detection de-
+
+19
+
+Figure 12. Difference in expected log predicted density between the reference retrieval on HD 189733b (with a power law haze
+and no methane depletion) and an alternate retrieval. The alternate retrievals have C/O fixed to 0.1 (upper left), or the opacity
+of one molecule zeroed out (upper right: CO; lower left: H2 S; lower right: CO2 ).
+
+pends almost exclusively on the points in the CO2 peak.
+Coming up with a similarly simple and compelling story
+to explain which features of a transmission spectrum
+imply a certain metallicity and C/O ratio appears to be
+much more difficult.
+7. CONCLUSION
+
+In this paper, we presented a new and improved version of PLATON suitable for the JWST era. We used
+this code to retrieve on the JWST/NIRCam 2.4–5.0 µm
+transmission and emission spectrum of HD 189733b,
+which we obtained from our own SPARTA reduction.
+The retrievals indicate a metallicity of 2.6–6.8 times solar and a C/O around 0.42. The transmission spectrum
+C/O posterior is broad, asymmetric, and 3σ consistent
+with very low values (<0.2); the emission spectrum posterior is narrower and inconsistent with very low values.
+We find strong evidence of H2 O, CO2 , CO, and H2 S in
+
+both transit and eclipse, but no evidence of CH4 ; instead, we find that methane is depleted on the terminator from equilibrium abundances. We find very tentative (1.8σ) evidence of a millibar thermal inversion on
+the dayside. Better understanding of the mechanisms
+behind methane depletion (e.g. transport and photochemistry), of condensation, and of the correlated noise
+in NIRCam spectra is necessary for more precise constraints.
+Retrievals on JWST-quality data are potentially affected by a large number of factors, including the cloud
+parameterization, non-equilibrium chemistry, the definition of metallicity and C/O, line list choice, and opacity
+resolution. We explored some of these factors in the
+present paper using a single retrieval code, PLATON,
+but a comprehensive exploration of the robustness of
+retrieval inferences, while badly needed, is beyond our
+scope. Such an exploration is being carried out by the
+
+20
+Early Release Science team on all the JWST transmission spectra obtained so far for WASP-39b, spanning
+from 0.52 µm to 12 µm (Welbanks et al, in prep.) We
+eagerly await their results.
+
+lier versions of PLATON. MZ thanks the Heising-Simons
+Foundation for funding his 51 Pegasi b fellowship. Computation for this project was performed on University of
+Chicago’s Midway 3 cluster and Caltech’s High Performance Computing (HPC) cluster.
+
+8. ACKNOWLEDGMENTS
+
+We thank Heather Knutson and Eliza Kempton for
+valuable discussions, and for their contributions to earAPPENDIX
+A. CORNER PLOTS
+
+Figures 13 and 14 show the 2D posteriors (“corner plots”) for the fiducial NIRCam transit and eclipse retrievals.
+REFERENCES
+Addison, B., Wright, D. J., Wittenmyer, R. A., et al. 2019,
+PASP, 131, 115003
+Agol, E., Cowan, N. B., Knutson, H. A., et al. 2010, ApJ,
+721, 1861
+Aitchison, J. 1982, Journal of the Royal Statistical Society.
+Series B (Methodological), 44, 139.
+http://www.jstor.org/stable/2345821
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, A&A, 628, A120
+Allard, N. F., Spiegelman, F., & Kielkopf, J. F. 2016, A&A,
+589, A21. https://doi.org/10.1051/0004-6361/201628270
+Asplund, M., Amarsi, A. M., & Grevesse, N. 2021, A&A,
+653, A141
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+ARA&A, 47, 481
+August, P. C., Bean, J. L., Zhang, M., et al. 2023, The
+Astrophysical Journal Letters, 953, L24.
+https://dx.doi.org/10.3847/2041-8213/ace828
+Baxter, C., Désert, J.-M., Parmentier, V., et al. 2020,
+A&A, 639, A36
+Bean, J. L., Xue, Q., August, P. C., et al. 2023, Nature,
+618, 43
+Beaulieu, J. P., Carey, S., Ribas, I., & Tinetti, G. 2008,
+ApJ, 677, 1343
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024, Nature
+Astronomy, arXiv:2401.13027
+Benneke, B., & Seager, S. 2012, ApJ, 753, 100
+Bernath, P. F. 2020, JQSRT, 240, 106687
+Blain, D., Sánchez-López, A., & Mollière, P. 2024, The
+Astronomical Journal, 167, 179.
+https://dx.doi.org/10.3847/1538-3881/ad2c8b
+Boucher, A., Darveau-Bernier, A., Pelletier, S., et al. 2021,
+AJ, 162, 233
+Bouchy, F., Udry, S., Mayor, M., et al. 2005, A&A, 444,
+L15
+
+Bourrier, V., Wheatley, P. J., Lecavelier des Etangs, A.,
+et al. 2020, MNRAS, 493, 559
+Bowesman, C. A., Qu, Q., McKemmish, L. K., Yurchenko,
+S. N., & Tennyson, J. 2024, Monthly Notices of the Royal
+Astronomical Society, 529, 1321.
+https://doi.org/10.1093/mnras/stae542
+Changeat, Q., Edwards, B., Al-Refaie, A. F., et al. 2022,
+The Astrophysical Journal Supplement Series, 260, 3.
+https://dx.doi.org/10.3847/1538-4365/ac5cc2
+Charbonneau, D., Knutson, H. A., Barman, T., et al. 2008,
+ApJ, 686, 1341
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+MNRAS, 493, 1531
+Crouzet, N., McCullough, P. R., Deming, D., &
+Madhusudhan, N. 2014, ApJ, 795, 166
+Deming, D., Line, M. R., Knutson, H. A., et al. 2023, AJ,
+165, 104
+Deming, L. D., & Seager, S. 2017, Journal of Geophysical
+Research (Planets), 122, 53
+Désert, J. M., Sing, D., Vidal-Madjar, A., et al. 2011, A&A,
+526, A12
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51
+Désert, J.-M., des Etangs, A. L., Hébrard, G., et al. 2009,
+The Astrophysical Journal, 699, 478.
+https://dx.doi.org/10.1088/0004-637X/699/1/478
+Ehrenreich, D., Hébrard, G., des Etangs, A. L., et al. 2007,
+The Astrophysical Journal, 668, L179.
+https://dx.doi.org/10.1086/522792
+Evans, T. M., Pont, F., Sing, D. K., et al. 2013, ApJL, 772,
+L16
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2019, The Open Journal of Astrophysics, 2, 10
+
+21
+
+Figure 13. Posteriors for the fiducial NIRCam transmission spectrum retrieval, which assumes equilibrium chemistry with
+methane depletion.
+Finnerty, L., Xuan, J. W., Xin, Y., et al. 2024, The
+Astronomical Journal, 167, 43.
+https://dx.doi.org/10.3847/1538-3881/ad1180
+
+Fu, G., Welbanks, L., Deming, D., et al. 2024, Nature,
+doi:10.1038/s41586-024-07760-y.
+https://doi.org/10.1038/s41586-024-07760-y
+
+Flowers, E., Brogi, M., Rauscher, E., Kempton, E. M.-R.,
+
+Gandhi, S., & Madhusudhan, N. 2019, MNRAS, 485, 5817
+
+& Chiavassa, A. 2019, The Astronomical Journal, 157,
+
+Gibson, N. P., Pont, F., & Aigrain, S. 2011, MNRAS, 411,
+
+209. https://dx.doi.org/10.3847/1538-3881/ab164c
+Fu, G., Espinoza, N., Sing, D. K., et al. 2022, ApJL, 940,
+L35
+
+2199
+Gibson, N. P., Aigrain, S., Pont, F., et al. 2012, MNRAS,
+422, 753
+
+22
+
+Figure 14. Posteriors for the fiducial NIRCam emission spectrum retrieval, which assumes equilibrium chemistry without
+methane depletion.
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al.
+2022, JQSRT, 277, 107949
+Grimm, S. L., Malik, M., Kitzmann, D., et al. 2021, ApJS,
+253, 30
+Henry, G. W., & Winn, J. N. 2008, AJ, 135, 68
+Ih, J., & Kempton, E. M.-R. 2021, The Astronomical
+Journal, 162, 237.
+https://dx.doi.org/10.3847/1538-3881/ac173b
+
+Kempton, E. M.-R., Lupu, R., Owusu-Asare, A., Slough,
+P., & Cale, B. 2017, PASP, 129, 044402
+Kempton, E. M. R., Zhang, M., Bean, J. L., et al. 2023,
+Nature, 620, 67
+Kilpatrick, B. M., Kataria, T., Lewis, N. K., et al. 2020,
+AJ, 159, 51
+King, G. W. 2019, unpublished.
+http://webcat.warwick.ac.uk/record=b3490502∼S15
+
+23
+Kitzmann, D., & Heng, K. 2018, MNRAS, 475, 94
+Kitzmann, D., Stock, J. W., & Patzer, A. B. C. 2024,
+MNRAS, 527, 7263
+Klein, B., Debras, F., Donati, J.-F., et al. 2024, MNRAS,
+527, 544
+Knutson, H. A., Charbonneau, D., Noyes, R. W., Brown,
+T. M., & Gilliland, R. L. 2007, ApJ, 655, 564
+Knutson, H. A., Charbonneau, D., Cowan, N. B., et al.
+2009, ApJ, 690, 822
+
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald,
+R. 2019, MNRAS, 482, 1485
+Plazas, A. A., Shapiro, C., Smith, R., Huff, E., & Rhodes,
+J. 2018, PASP, 130, 065004
+Pont, F., Sing, D. K., Gibson, N. P., et al. 2013, MNRAS,
+432, 2917
+Poppenhaeger, K., Schmitt, J. H. M. M., & Wolk, S. J.
+2013, ApJ, 773, 62
+
+Knutson, H. A., Lewis, N., Fortney, J. J., et al. 2012, ApJ,
+754, 22
+
+Qu, Q., Yurchenko, S. N., & Tennyson, J. 2021, Monthly
+Notices of the Royal Astronomical Society, 504, 5768.
+https://doi.org/10.1093/mnras/stab1154
+
+Kreidberg, L., Line, M. R., Thorngren, D., Morley, C. V.,
+& Stevenson, K. B. 2018, ApJL, 858, L6
+
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659
+
+Lampón, M., López-Puertas, M., Sanz-Forcada, J., et al.
+2021, A&A, 647, A129
+
+Sing, D. K., Vidal-Madjar, A., Lecavelier des Etangs, A.,
+et al. 2008, ApJ, 686, 667
+
+Lee, G., Helling, C., Dobbs-Dixon, I., & Juncher, D. 2015,
+A&A, 580, A12
+
+Sing, D. K., Pont, F., Aigrain, S., et al. 2011, MNRAS, 416,
+1443
+
+Lee, J. M., Fletcher, L. N., & Irwin, P. G. J. 2012,
+MNRAS, 420, 170
+
+Speagle, J. S. 2020, Monthly Notices of the Royal
+Astronomical Society, 493, 3132.
+https://doi.org/10.1093/mnras/staa278
+
+Lee, J.-M., Irwin, P. G. J., Fletcher, L. N., Heng, K., &
+Barstow, J. K. 2014, The Astrophysical Journal, 789, 14.
+https:
+//doi.org/10.1088%2F0004-637x%2F789%2F1%2F14
+Line, M. R., Wolf, A. S., Zhang, X., et al. 2013, ApJ, 775,
+137
+
+Stevenson, K. B., Harrington, J., Nymeyer, S., et al. 2010,
+Nature, 464, 1161
+Tinetti, G., Vidal-Madjar, A., Liang, M.-C., et al. 2007,
+Nature, 448, 169
+
+Lines, S., Mayne, N. J., Boutle, I. A., et al. 2018, A&A,
+615, A97
+
+Tsai, S.-M., Lyons, J. R., Grosheintz, L., et al. 2017, The
+Astrophysical Journal Supplement Series, 228, 20.
+https://dx.doi.org/10.3847/1538-4365/228/2/20
+
+Lodders, K., Palme, H., & Gail, H. P. 2009, Landolt
+B&ouml;rnstein, 4B, 712
+
+Tsai, S.-M., Malik, M., Kitzmann, D., et al. 2021, ApJ, 923,
+264
+
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+Astronomy & Astrophysics, 573, A90
+
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483
+
+Mansfield, M., Line, M. R., Bean, J. L., et al. 2021, Nature
+Astronomy, 5, 1224
+
+Vehtari, A., Gelman, A., & Gabry, J. 2015, arXiv e-prints,
+arXiv:1507.04544
+
+McCullough, P. R., Crouzet, N., Deming, D., &
+Madhusudhan, N. 2014, ApJ, 791, 55
+
+Vehtari, A., & Ojanen, J. 2012, STATISTICS SURVEYS,
+142
+
+Morello, G., Changeat, Q., Dyrek, A., Lagage, P. O., &
+Tan, J. C. 2023, A&A, 676, A54
+
+Welbanks, L., McGill, P., Line, M., & Madhusudhan, N.
+2023, AJ, 165, 112
+
+Morello, G., Waldmann, I. P., Tinetti, G., et al. 2014, ApJ,
+786, 22
+
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, arXiv
+e-prints, arXiv:2405.11018
+
+Moses, J. I., Madhusudhan, N., Visscher, C., & Freedman,
+R. S. 2013, ApJ, 763, 25
+
+Woitke, P., Helling, C., Hunter, G. H., et al. 2018, A&A,
+614, A1
+
+Moses, J. I., Visscher, C., Fortney, J. J., et al. 2011, ApJ,
+737, 15
+
+Xue, Q., Bean, J. L., Zhang, M., et al. 2024, ApJL, 963, L5
+
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16
+
+Yurchenko, S. N., Al-Refaie, A. F., & Tennyson, J. 2018,
+A&A, 614, A131
+
+Ohno, K., & Kawashima, Y. 2020, ApJL, 895, L47
+
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282
+
+Owens, A., Yurchenko, S. N., & Tennyson, J. 2024,
+Monthly Notices of the Royal Astronomical Society, 530,
+4004. https://doi.org/10.1093/mnras/stae1110
+
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, Monthly Notices of the Royal Astronomical Society,
+528, 3719. https://doi.org/10.1093/mnras/stae148
+
+24
+Yurchenko, S. N., Tennyson, J., Syme, A.-M., et al. 2022,
+MNRAS, 510, 903
+
+Zhang, M., Chachan, Y., Kempton, E. M. R., Knutson,
+H. A., & Chang, W. H. 2020, ApJ, 899, 27
+Zhang, M., Knutson, H. A., Kataria, T., et al. 2018, AJ,
+155, 83
+
+

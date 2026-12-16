@@ -1,0 +1,2321 @@
+Draft version September 16, 2026
+Typeset using LATEX twocolumn style in AASTeX7.0.1
+
+The asymmetric limbs of HD 209458 b observed with JWST NIRCam F322W2/F444W
+Cathal Maguire ,1, ∗ Eva-Maria Ahrer ,2, ∗ Charlotte Fairman ,1 Hannah R. Wakeford ,1
+Duncan A. Christie ,2, 3 James Kirk ,4 Elspeth K.H. Lee ,5 Evert Nasedkin ,6 and Michael Radica
+
+7
+
+1 University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol, UK
+2 Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+
+arXiv:2609.16834v1 [astro-ph.EP] 15 Sep 2026
+
+3 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+4 Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, UK
+5 Center for Space and Habitability, University of Bern, Gesellschaftsstrasse 6, 3012 Bern, Switzerland
+6 School of Physics, Trinity College Dublin, The University of Dublin, Dublin 2, Ireland
+7 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+
+ABSTRACT
+We present a reanalysis of JWST NIRCam F322W2/F444W transit observations of the hot Jupiter
+HD 209458 b to extract morning and evening transmission spectra. To determine whether asymmetries in the transit light curves arise from atmospheric structure, we refine the HD 209458 system
+parameters through a reanalysis of archival transit and radial velocity data. We then extract limbresolved spectra using two independent light curve modelling frameworks, Harmonica and catwoman,
+which yield consistent results. We interpret the transmission spectra using both 1D and 1.5D (i.e.,
+retrievals in which each limb of the planet is modelled independently) atmospheric retrievals. From
+our 1.5D free-chemistry retrievals, we find a strong preference (∆ ln Z = 2.81 ± 0.49) for a model in
+which the morning and evening limbs are retrieved independently over one in which they share atmospheric parameters, despite the additional free parameters this requires. This asymmetry is most
+pronounced in the retrieved cloud properties, consistent with 3D atmospheric circulation models that
+predict longitudinally varying cloud distributions, and to a lesser extent in the CH4 and CO abundances. In contrast, the H2 O and CO2 abundances and the isothermal temperature structure remain
+largely consistent between limbs. Similarly, our 1.5D equilibrium chemistry retrieval reveals a uniform
+composition between the limbs, alongside a marginally hotter evening limb relative to the morning
+limb. While the retrieved temperatures, chemical abundances, metallicities and carbon-to-oxygen ratios (C/O) are uniform across both limbs, they exhibit significant differences from our 1D retrieval
+results, highlighting the importance of multidimensional modelling in mitigating 1D retrieval biases.
+
+Keywords: Exoplanet atmospheres (487) — Exoplanet atmospheric composition (2021) — Exoplanet
+atmospheric structure (2310) — Transmission spectroscopy (2133)
+1. INTRODUCTION
+
+Since the foundational detection of sodium absorption in its atmosphere (D. Charbonneau et al. 2002),
+HD 209458 b has become one of the most extensively
+observed exoplanets to date. As the archetypal hot
+Jupiter, it also often serves as the template to which theoretical models are benchmarked (e.g., A. P. Showman
+et al. 2009; E. Rauscher & K. Menou 2013; N. J. Mayne
+et al. 2014). Owing to its relatively large planet-to-star
+Email: cathal.maguire@bristol.ac.uk, ahrer@mpia.de
+∗ These authors contributed equally to this work.
+
+radius ratio, bright host star (mV = 7.63), low density, and large atmospheric scale height, HD 209458 b is
+also among the most amenable exoplanets discovered for
+characterisation via transmission spectroscopy (E. M.R. Kempton et al. 2018).
+Multiple transit observations have since studied the
+atmospheric terminator of HD 209458 b in great detail.
+T. Barman (2007) first proposed the existence of water vapour in the atmosphere of HD 209458 b to explain
+the excess absorption near 1 µm seen in observations
+taken with the Space Telescope Imaging Spectrograph
+(STIS) aboard the Hubble Space Telescope (HST; H. A.
+Knutson et al. 2007). J. P. Beaulieu et al. (2010) also
+
+2
+detected excess absorption in each of the four photometric channels of the Spitzer InfraRed Array Camera
+(IRAC), which was again attributed to water vapour.
+However, a reanalysis of the Spitzer IRAC data presented in J. P. Beaulieu et al. (2010), among others, by
+T. M. Evans et al. (2015) found no evidence for water
+absorption beyond 3.6 µm. Furthermore, the extent of
+this absorption feature, as well as the feature presented
+in T. Barman (2007), was at odds with the amplitude
+of the water band resolved by D. Deming et al. (2013)
+using HST Wide Field Camera 3 (WFC3). D. Deming et al. (2013) concluded that a gray opacity source
+such as a cloud deck was required in order to match
+the observed water absorption at 1.4 µm, whilst dampening the water feature at 1.15 µm. This conclusion
+was in agreement with that of D. Charbonneau et al.
+(2002), who found the amplitude of the sodium absorption to be significantly weaker than predicted by clearatmosphere models, providing the earliest evidence that
+high-altitude clouds or hazes can mute spectral features
+in exoplanet atmospheres.
+An atmospheric retrieval analysis of the combined
+HST STIS, HST WFC3, and Spitzer IRAC spectra of
+HD 209458 b also showed evidence of a low altitude gray
+cloud (J. K. Barstow et al. 2017), with further analysis
+unveiling a fractional cloud coverage of 33+6
+−5 %, with
+a relatively flat short-wavelength scattering slope indicating the presence of large condensate particles (J. K.
+Barstow 2020). Additional atmospheric retrieval analysis of the HST STIS and HST WFC3 data also showed
+asymmetric cloud coverage across the planet’s terminator, with fractional cloud coverage of 57+7
+−12 %, and evidence for a high-altitude cloud deck (∼ 0.01 − 0.1 mbar;
+R. J. MacDonald & N. Madhusudhan 2017; C. Fairman
+et al. 2024a). R. J. MacDonald & N. Madhusudhan
+2017 also detect nitrogen-bearing species as a source of
+additional opacity between 1.45–1.7 µm.
+Q. Xue et al. (2024) presented the first transit observations of HD 209458 b with the James Webb Space Telescope (JWST), observing one transit each with the NIRCam F322W2 and F444W filters. They detected both
+H2 O and CO2 , with evidence of a fractional gray cloud
+coverage of 68+19
+−20 % along the limbs of the planet. Their
+chemical equilibrium atmospheric retrieval resulted in a
+3× solar metallicity ([M/H]) and a sub-solar carbon-tooxygen ratio (C/O), which they hypothesise is caused
+by planetesimal enrichment during planetary migration
+(K. I. Öberg et al. 2011). N. Bachmann et al. (2025)
+confirmed this sub-solar C/O, however found an approximately solar metallicity, by joint-fitting archival
+HST WFC3 observations alongside the NIRCam data.
+This sub-solar C/O ratio could be explained by an in-
+
+correct inference of the H2 O and CO2 abundance from
+analysing infrared data alone. A. Verma et al. (2025)
+found a solar C/O and [M/H] from equilibrium retrievals of combined optical and infrared observations,
+including the aforementioned HST STIS data in their
+analysis. They show that the inclusion of the optical STIS data alongside WFC3 and NIRCam observations requires comparatively lower abundances of CO2
+and H2 O, and thus a greater C/O, when compared to
+analysing the infared data alone. However, with the inclusion of JWST MIRI/LRS data, K. L. Chubb et al.
+(2026) analysed the full 0.6–12 µm transmission spectrum of HD 209458 b, and directly detected a magnesium
+silicate cloud feature. The inclusion of both optical and
+mid-infrared data allowed for a continuum cloud opacity which truncates the molecular features in the nearinfrared, whilst simultaneously aligning their retrieved
+sub-solar C/O with previous literature values.
+The potential presence of inhomogeneous cloud coverage and muted spectral features along the terminator region, combined with the high cadence and sensitivity of
+JWST NIRCam observations, motivates a limb asymmetry analysis of HD 209458 b. Limb asymmetries describe
+differences in atmospheric scale height, and thus measured transit depths, between the cooler western (morning) limb and the hotter eastern (evening) limb. This
+asymmetry is caused by the temperature imbalance in
+tidally-locked planets between the permanently irradiated dayside and the cooler nightside. This imbalance
+drives a thermodynamically induced eastward equatorial jet, transporting heat from the dayside to the nightside across the evening limb. Such asymmetries, as well
+as the eastward equatorial jet, have long been predicted
+by theoretical General Circulation Models (GCMs; A. P.
+Showman & T. Guillot 2002; C. S. Cooper & A. P. Showman 2005; V. Parmentier et al. 2016). JWST transmission spectroscopy has revealed limb asymmetries in several exoplanet atmospheres to date (N. Espinoza et al.
+2024; M. M. Murphy et al. 2024b, 2025; S. Mukherjee
+et al. 2025; G. Fu et al. 2025), spanning equilibrium
+temperatures of ∼ 770 − 1540 K and exhibiting morning–evening temperature contrasts of 177−448 K. These
+studies also show a trend of increasing limb temperature
+contrast with increasing equilibrium temperature. With
+Teq = 1450 K, HD 209458 b lies within this temperature
+range and squarely within the silicate-dominated cloud
+regime (P. Gao et al. 2020), making it a compelling target for investigating limb asymmetries and their connection to cloud formation across the nightside of hot
+Jupiters.
+This study is structured as follows; in Section 2 we
+outline our methods to reanalyse the JWST observations
+
+3
+and revise the system parameters. In Sections 3 & 4 we
+present the light curve fitting using asymmetric transit
+models followed by the interpretation of the morning
+and evening spectra using atmospheric retrievals. We
+then discuss our results in Section 5. We conclude our
+study in Section 6. Supplementary material is included
+in the Appendix.
+2. METHODS
+
+2.1. Analysis of JWST NIRCam data
+We reanalysed two transits of HD 209458 b taken with
+JWST NIRCam on November 10 and 16, 2022 (JWST
+program GTO 1274, PI: J. Lunine). The grism mode
+time-series mode was used in both cases, with the first
+transit using the F444W (3.9–5.0 µm) filter and the
+second using F322W2 (2.5–4.0 µm) filter for the longwavelength (LW) channel. The short wavelength (SW)
+channel setup in both cases was taken with the F212N
+filter. The analysis and the resulting transmission spectrum was published by Q. Xue et al. 2024. For our
+reanalysis we used two independent reduction pipelines,
+Eureka! and Tiberius.
+2.1.1. Eureka!
+We use Eureka! v1.2.1 (T. J. Bell et al. 2022) for
+our first reduction. For both transits in LW channels
+F322W2 and F444W, we start with running the first
+two stages of Eureka! which are wrapped around the
+first two stages of the jwst pipeline (H. Bushouse et al.
+2024) using the default steps. We only adapt the argument for the rejection threshold in the jump step which
+we increased to 10.0 and skipped the photom step. We
+used the jwst 1364.pmap CRDS context map for both
+transit observations. We do not include any group-level
+background subtraction in our fiducial reduction, but
+we investigate the effect of group-level row-by-row background subtraction (masking the trace) to mitigate potential effects due to 1/f noise. This is particularly challenging for NIRCam data as the readout is in the direction of the trace and thus, 1/f noise manifests in wavelength. We find that including this row-by-row subtraction does not significantly improve the residuals and in
+fact, minor striping in wavelength remains in the residuals after light curve fitting. We further tested whether
+including this group-level row-by-row background subtraction affected the final morning/evening transmission
+spectra, however, we found the results to be consistent
+(see Figure A1). In addition, while noted in another
+NIRCam data set with similar brightness (HD189733b,
+G. Fu et al. 2024), we do not see the residual 1/f striping
+change in the amplifier regions, of which NIRCam has
+four.
+
+In Stage 3 of Eureka! we extract the time series stellar spectra. We correct for the curvature of the trace
+(approximately 3 pixels over the full wavelength range)
+by aligning the centre of the trace to the closest integer. We perform weighted average column-by-column
+background subtraction using the pixels that are > 8
+pixels from the centre of the trace. Afterwards, we use
+an aperture half width of 3 pixels and optimal spectral
+extraction (K. Horne 1986) to extract the spectrum.
+For the two spectroscopic time-series, we use two different binning schemes to be used by the uniform limb
+fitting versus for the limb asymmetry analysis as the latter requires broader binning to achieve sufficient signalto-noise. For F322W2 we use 50 and 25 bins equally
+split across 2.405 — 4.051 µm for the two cases, respectively. Similarly for F444W we employ 40 and 20 bins in
+the 3.857 — 5.056 µm wavelength range for the uniform
+and limb asymmetric fits, respectively.
+We further reduce the two NIRCam SW using
+Eureka! (T. J. Bell et al. 2022). Similarly to the LW
+analysis we use the first two stages of the jwst pipeline
+(H. Bushouse et al. 2024) using the default steps with
+the exception of the increase of the jump step rejection threshold to 10.0 and skipping the photom step.
+In Stage 3 of Eureka! we now extract the photometric
+light curve. We conduct a row-by-row median subtraction. For the aperture extraction method we use the
+POET pipeline code originally developed for Spitzer photometry (C. J. Campo et al. 2011; K. B. Stevenson et al.
+2012) implemented within Eureka!. In short, it flags
+bad pixels, calculates the centre from a 2D Gaussian fit
+and applies aperture photometry. We adopt 35 pixels
+for the aperture size, and a 20 pixel sky annulus at a
+distance of 60 pixels from the centre of the trace.
+2.1.2. Tiberius
+For a second reduction, we used Tiberius (J. Kirk
+et al. 2017, 2021) which has been used in multiple JWST
+studies, including for the reduction of NIRCam data
+(J. Kirk et al. 2024). We began by processing the
+uncal.fits files through stage 1 of the jwst pipeline
+(v1.8.2) using the jwst 1464.pmap CRDS context map.
+This resulted in gainscalestep.fits files which we
+then process through Tiberius’s cosmic ray correction
+algorithm which flags 5σ outliers within each pixel’s time
+series and replaces these with the median value for that
+pixel. We then use the DQ mask generated by the jwst
+pipeline to replace any pixel with a non-zero flag with
+the median of the nearest, non-flagged, pixels in the
+cross-dispersion direction. With the cleaned images in
+hand, we then trace the stellar spectra using Gaussians
+fitted to every column in the cross-dispersion direction
+
+4
+
+Figure 1. (left) The phase-folded radial velocities for the different spectroscopic instruments used in this work. The best-fit
+Keplerian model for a circular orbit from our juliet fit is shown as a solid black curve, with 1σ intervals shaded in grey. The
+uncertainties shown account for the jitter term, σw . Systemic velocity offsets were applied to bring all RV datasets to a common
+zero-point, marked by a horizontal dashed linea . (right) The phase-folded transit light curves for the different instrument used
+in this work. The best-fit model for a circular orbit from our juliet fit is shown as a solid black curve. SC corresponds to
+the short-cadence mode of TESS. NC corresponds to JWST NIRCam. The two short-wavelength NIRCam F212N light curves
+are denoted as F3 and F4 to signify their simultaneous acquisition alongside the adjacent long-wavelength F322W2 and F444W
+observations, respectively
+a The offsets and original datasets are available at https://dace.unige.ch/radialVelocities/?pattern=hd%20209458.
+
+and fit a fourth order polynomial to the means of these
+Gaussians. We then sum the flux within an 8-pixel-wide
+aperture after subtracting the background calculated as
+the median of each column after masking 48 pixels centered on the stellar trace to extract the spectrum. We
+bin our spectroscopic light curves following the wavelength grid described in the Eureka! reduction above.
+2.2. Revision of System Parameters
+Uncertainties in the transit ephemeris, orbital period,
+or orbital architecture (e.g., inclination, eccentricity)
+can potentially mimic the effects of limb asymmetries
+(I. Dobbs-Dixon et al. 2011; M. R. Line & V. Parmentier 2016; N. Espinoza et al. 2024; M. M. Murphy et al.
+2024a). Therefore, attributing any asymmetries seen
+during ingress or egress to variations in the atmosphere
+relies on accurately known system parameters. We perform a simultaneous fit of archival transit and radial
+velocity (RV) data of the HD 209458 system, spanning
+more than 25 years, using the juliet fitting package (N.
+Espinoza et al. 2019). These include transit observations
+taken with the Transiting Exoplanet Survey Satellite
+(TESS) and the JWST NIRCam F322W2/F444W white
+light curve data. We also include the simultaneous NIR-
+
+Cam short wavelength (SW) channel observations taken
+with the F212N filter. The RV data was taken with the
+CORALIE, ELODIE, ESPRESSO, HARPS, and HIRES
+spectrographs (D. Naef et al. 2004; R. A. Wittenmyer
+et al. 2005; G. Laughlin et al. 2005; L. J. Rosenthal et al.
+2021; N. Casasayas-Barris et al. 2021; M. Barbieri 2023),
+and was acquired using The Data & Analysis Center for
+Exoplanets (DACE) database1 .
+We analyse a total of 15 individual TESS light curves,
+comprising 7 transits from Sector 56 and 8 from Sector
+82, each observed at the short cadence (SC) of 20 s. Each
+TESS light curve was trimmed such that they include a
+baseline of one full transit duration (t14 = 3.072 hours)
+pre- and post-transit (see Figure 1). The NIRCam data
+reduction is outlined in Section 2.1.1. For each instrument, we calculated and held fixed the four parameter
+non-linear limb-darkening coefficients (A. Claret 2000)
+with ExoTiC-LD (D. Grant & H. R. Wakeford 2024) using the three-dimensional Stagger stellar model grid (Z.
+Magic et al. 2015).
+To avoid any potential contamination by the Rossiter1 https://dace.unige.ch
+
+5
+Table 1. Prior and posterior values for the orbital parameters from the juliet fit of
+HD 209458 b assuming a circular orbit.
+Parameter
+
+Prior
+
+Posterior
+
+Units
+
+Transit parameters
+P
+t0 (BJDTDB − 2450000)
+a/R⋆
+b
+i
+e
+ω
+TESS S56 (SC)
+Rp
+TESS S82 (SC)
+Rp
+RpNIRCam F322W2
+NIRCam F322W2 (SW)
+Rp
+RpNIRCam F444W
+NIRCam F444W (SW)
+Rp
+
+N (3.52474859, 10−6 )
+N (9893.75125, 10−4 )
+U(8.5, 9.0)
+U(0, 1)
+— (derived)
+0 (fixed)
+90 (fixed)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+
+3.52474890 ± 0.00000014
+9893.751196 ± 0.000010
+8.803 ± 0.011
+0.5101 ± 0.0018
+86.678 ± 0.012
+—
+—
+0.12103 ± 0.00005
+0.12106 ± 0.00006
+0.12106 ± 0.00004
+0.12125 ± 0.00011
+0.12082 ± 0.00005
+0.12031 ± 0.00020
+
+days
+days
+—
+—
+deg
+—
+deg
+R⋆
+R⋆
+R⋆
+R⋆
+R⋆
+R⋆
+
+N (83.5, 5)
+U(−10−2 , 10−2 )
+0 (fixed)
+
+82.9 ± 0.4
+−0.0002 ± 0.0004
+—
+
+m s−1
+m s−1 day−1
+m s−1
+
+RV parameters
+Kp
+m
+c
+
+McLaughlin effect, in-transit radial velocity measurements were flagged and removed from our fitting routine. In August 2004, the HIRES spectrograph underwent a significant upgrade (R. P. Butler et al. 2017).
+Consequently, radial velocity measurements obtained
+prior to August 2004 (pre 2004) and after August 2004
+(post 2004) were treated as independent datasets, each
+with its own RV offset (µ) and jitter term (σw ). We
+fix the y-intercept of the long-term linear trend in the
+radial velocities, c, to 0, to prevent degeneracy with the
+instrument-specific RV offsets. An overview of all fixed
+and fitted parameters used in the joint transit and RV
+fit, as well as their prior and posterior values, is provided in Tables 1 and A2. We typically adopt uniform
+priors for each free parameters, however for the orbital
+period, P , and transit ephemeris, t0 , we use Gaussian
+priors informed by the posterior distributions reported
+in Q. Xue et al. (2024).
+The best-fit models for the light curves and phasefolded RVs are shown in Figure 1, respectively. Although we initially modelled a circular orbit, we specifically investigated the impact of eccentricity given its
+potential to mimic limb asymmetries (N. Espinoza et al.
+2024). Our eccentric fit found e = 0.0112 ± 0.0028 and
+◦
+ω = 62.1+10.7
+, where e is the orbital eccentricity and
+−7.5
+ω is the argument of periastron. To test the robustness
+
+of our results, we repeated the spectroscopic light curve
+fits (Section 3.1) using these eccentric parameters (see
+Table A1), however increasing the eccentricity by 3σ,
+where σ is the standard deviation of 0.0028. We found
+the recovered morning/evening spectra to be consistent
+with those obtained using the system parameters from
+our circular fit. Furthermore, we verified that our orbital solutions, particularly the circular case, are consistent with the Spitzer secondary eclipse times from T. M.
+Evans et al. (2015). Therefore, we opt to keep our system parameters fixed to the circular fit values shown in
+Table 1 for the remainder of the study.
+
+3. SPECTROSCOPIC LIGHT CURVE FITTING
+
+To test the robustness of our extracted limb spectra,
+as well as compare two commonly used asymmetric light
+curve fitting algorithms in the literature, we opt to fit
+our spectroscopic light curves with both the Harmonica
+(D. Grant & H. R. Wakeford 2023) and catwoman (K.
+Jones & N. Espinoza 2021; N. Espinoza et al. 2024) packages. Harmonica models the asymmetric terminator as a
+“transmission string”, whose effective radius, Rp , varies
+as a function of limb angle, and is defined by a Fourier
+series of harmonic order Nc . In contrast, catwoman parameterises the asymmetric terminator as two back-to-
+
+6
+back semicircles, each defined by a distinct radius (RpEve
+and RpMorn ).
+
+The NIRCam F322W2/F444W spectroscopic light
+curves were first modelled using Harmonica. This allows
+the planet’s effective radius to vary as a function of limb
+angle, θ, relative to the morning equator. In order to
+directly compare Harmonica to the back-to-back semicircle approach of catwoman (Section 3.2), we restrict
+the Fourier series to the first harmonic order (Nc = 1).
+Furthermore, we set the amplitude of the sine term (b1 )
+to 0, such that
+
+evening terminator side. Similar to Harmonica, we
+model the observed light curve as the product of a transit signal, T (t, Θ), and the linear systematics component, S(ts ), see Equation (2). This time, T (t, Θ) is computed using catwoman, which consists of the two semicircles described by RpEve /R⋆ and RpMorn /R⋆ , the evening
+and morning planet to stellar radius ratio, respectively.
+We also allow our flux uncertainties to be inflated by a
+factor β. The limb-darkening is described by the four parameter non-linear law, using the same generated coefficients as Harmonica. Thus, for every spectroscopic light
+curve we fit six free parameters (t0 , RpEve /R⋆ , RpMorn /R⋆ ,
+c0 , c1 , and β).
+
+Rp (θ) = a0 + a1 cos(θ)
+
+4. ATMOSPHERIC RETRIEVALS
+
+3.1. Spectroscopic light curve fitting with Harmonica
+
+(1)
+
+where a0 is the base planetary radius and a1 is the amplitude of the cosine term of the first harmonic order.
+This reparameterisation ensures the transmission string
+is symmetric about the equator, and any variation in the
+effective radius arises solely from differences between the
+morning and evening limbs (see Figure 2 of D. Grant &
+H. R. Wakeford 2023).
+We model the observed light curve as the product of a
+transit signal, T (t, Θ), computed using Harmonica, and
+a linear systematics component, S(ts ), such that
+M (t) = T (t, Θ) × S(ts )
+
+(2)
+
+where Θ denotes the parameter vector describing the
+transit model, and ts represents the time relative to the
+observation start time. Due to a degeneracy between the
+central transit time, t0 , and a1 , we choose to marginalise
+over both parameters in our light curve fitting. We also
+fit for a0 , as well as a linear systematics model given by
+S(ts ) = c0 + c1 ts
+
+(3)
+
+where c0 and c1 are constants to be fit. We also allow
+our flux uncertainties to be inflated by a factor β. As
+before, for each wavelength bin we calculated and held
+fixed the four parameter non-linear limb-darkening coefficients (A. Claret 2000) with ExoTiC-LD (D. Grant &
+H. R. Wakeford 2024) using the three-dimensional Stagger stellar model grid (Z. Magic et al. 2015).
+3.2. Spectroscopic light curve fitting with catwoman
+To extract the morning and evening spectra of
+HD 209458 b from the spectroscopic light curves we also
+employ the catwoman package. catwoman assumes that
+the exoplanet is split into two semi-circles, with the angle ϕ describing the angle of rotation of the top semicircle with regard to the orbit direction, i.e., we set
+ϕ = 90◦ such that the top semi-circle is equal to the
+
+We perform two independent atmospheric retrieval
+analysis to determine which atmospheric parameters
+(composition and/or clouds) may explain the differences
+in the morning and evening spectra. We describe the setups for both below.
+4.1. Atmospheric Retrievals with Exo Skryer
+We used the atmospheric modelling and retrieval code
+Exo Skryer (E. K. H. Lee 2026) to infer the atmospheric
+properties of both the morning and evening limbs of
+HD 209458 b. We built a 1.5D atmospheric model in
+which the transmission spectra of both limbs were modelled and retrieved simultaneously. This 1.5D modelling
+approach allows the limbs to share certain parameters
+whilst allowing others to remain independent, as outlined below. We compared each of our models to a 1D atmospheric model, whose parameters were inferred from
+transit depths obtained from a uniform (i.e., Nc = 0)
+light curve fit. We used the nested sampling algorithm
+dynesty (J. S. Speagle 2020) to sample the parameter
+space, adopting 1500 live points. A standard Gaussian
+log-likelihood was used to compare each forward model
+to its corresponding observed transmission spectrum.
+The atmospheric retrievals were performed on both the
+Harmonica and catwoman spectra.
+The forward model consisted of 99 pressure layers
+equally distributed in log space from 10−8 to 102 bar,
+with an isothermal vertical temperature-pressure (T –P )
+profile. We employed both a free-chemistry and equilibrium chemistry scheme, outlined below. A gray (i.e.,
+wavelength-independent) cloud profile was used, whose
+opacity κcld decays exponentially with decreasing pressure above the cloud base. The vertical cloud structure
+is parameterised by a base cloud pressure, Pbase , and a
+decay parameter, αcld . We also included Rayleigh scattering from H2 (K. L. Bell 1980) and He (K. L. Bell et al.
+1982) as well as collision-induced absorption (CIA) from
+
+7
+
+Figure 2. The morning (left) and evening (right) transmission spectra obtained for each of our light curve fitting routines
+(detailed in Sections 3.1 & 3.2). The light curves were reduced with Eureka! (see Section 2.1.1). The transit depths obtained
+from the Harmonica fit are shown as unfilled diamonds, whereas the transit depths obtained from the catwoman fit are shown
+as filled squares. Horizontal black arrows highlight the wavelength coverage of the NIRCam F322W2 and F444W filters. The
+best-fit offset value from our 1.5D fiducial free-chemistry atmospheric retrieval has been applied to the F444W values for clarity.
+
+both H2 -H2 and H2 -He (C. Richard et al. 2012). For
+our 1.5D retrievals, we treated the parameters governing the global geometry and deep atmospheric structure
+as shared between both limbs—specifically the planetary
+radius (Rp ), surface gravity (g) and reference pressure
+(Pref ), similarly to the 1.5D modelling approach outlined in S. Mukherjee et al. (2025). See Tables A3 & A4
+for an overview of the atmospheric parameters and their
+associated priors used in each of our 1.5D Exo Skryer
+atmospheric retrievals.
+4.1.1. Free-chemistry retrievals
+To infer the presence of any molecular species in our
+morning/evening spectra, we initially allowed a constant molecular volume mixing ratio (VMR) with altitude. We included molecular opacities from H2 O (O. L.
+Polyansky et al. 2018), CO2 (S. N. Yurchenko et al.
+2020), CH4 (S. N. Yurchenko et al. 2024), and CO (G.
+Li et al. 2015), utilising correlated-k tables (R = 250)
+for the cross-sections. For our free-chemistry retrievals,
+we compared two distinct model setups. In the first run,
+the temperatures were fit completely independently between the morning and evening limbs. In the second
+run, the limb temperatures were linked via:
+Morn
+Eve
+Morn
+Tiso
+= Tiso
+− ∆Tiso
+
+(4)
+
+Morn
+where ∆Tiso
+is a temperature offset parameter whose
+prior distribution was a uniform distribution bounded
+between 0 K and 500 K. This ensured the morning limb
+temperature did not exceed the evening limb temperature, akin to the modelling approach presented in S.
+Mukherjee et al. (2025).
+
+4.1.2. Equilibrium chemistry retrievals
+We also performed chemical equilibrium retrievals on
+the morning and evening transmission spectra to infer the atmospheric carbon-to-oxygen ratio (C/O) and
+metallicity ([M/H]) of each limb. We use the same set of
+gaseous species as in our free-chemistry retrievals. For
+these retrievals, the chemical equilibrium abundances
+were calculated using FastChem (J. W. Stock et al.
+2018), adopting solar elemental abundances from M. Asplund et al. (2021). The metallicity is parameterised as
+a uniform scaling of all elements heavier than helium relative to the adopted solar composition, with [M/H] representing the logarithmic ratio of the atmospheric metallicity to the solar value. The C/O ratio is then adjusted
+by modifying the carbon abundance while keeping oxygen fixed at its metallicity-scaled value. Similarly to the
+free-chemistry retrievals outlined above, we performed
+two runs, one with a shared C/O and [M/H] across the
+limbs, and one where C/O and [M/H] were allowed to
+vary independently between the limbs.
+4.2. Atmospheric Retrievals with petitRADTRANS
+using equilibrium chemistry
+We ran additional 1.5D chemical equilibrium retrievals using the open-source radiative transfer code
+petitRADTRANS v3.1 (P. Mollière et al. 2019; D. Blain
+et al. 2024; E. Nasedkin et al. 2024) to validate the
+Exo Skryer results. We also ran a 1D retrieval with
+our Eureka! data combined with the available HST
+data sets. The gaps in time-series HST observations do
+not allow the cadence and continuous phase coverage required for limb-asymmetry analyses, and, by extension,
+1.5D retrievals. We describe the petitRADTRANS setup
+
+8
+in the following paragraphs, while the individual 1.5D
+and 1D retrieval details are described in the subsections.
+In both cases, we used the MultiNest implementation (F. Feroz et al. 2009; J. Buchner et al. 2014), using 1000 live points for the JWST-only 1.5D retrievals,
+and 1300 live points for the JWST+HST 1D retrieval.
+We assumed equilibrium chemistry using the implemented pre-calculated chemistry table from easyCHEM
+(E. Lei & P. Mollière 2025), first described by P. Mollière
+et al. (2017). In contrast to FastChem (Section 4.1.2),
+easyCHEM adjusts the C/O ratio by modifying the oxygen abundance after scaling all elements heavier than
+hydrogen and helium according to the metallicity.
+We set our reference pressure to 0.1 bar and used
+100 atmospheric layers equally distributed in log space
+from 10−8 to 102 bar. We assumed a separate isothermal T –P profile for each limb. For the opacities, we
+use petitRADTRANS’s correlated-k opacity tables at R =
+1, 000. We included H2 O (O. L. Polyansky et al. 2018),
+CO2 (S. N. Yurchenko et al. 2020), CO (L. S. Rothman
+et al. 2010), CH4 (R. J. Hargreaves et al. 2020), HCN
+(R. J. Barber et al. 2014), H2 S (A. A. Azzam et al.
+2016), and C2 H2 (K. L. Chubb et al. 2020). We further
+considered H2 – H2 and H2 – He collision-induced absorption (C. Richard et al. 2012). We fitted for an opaque
+layer at a cloud deck pressure log Pcloud and fractional
+cloud factor ϕ. Additional scattering parameters and
+opacities are added for the 1D retrieval and described
+in Section 4.2.2. We assumed a stellar radius of 1.2 R⊙ .
+All prior distributions together with the posterior median values and their respective uncertainties are shown
+in Table A5.
+4.2.1. 1.5D equilibrium chemistry retrieval
+We built an atmospheric model similar to Exo Skryer
+to investigate potential differences and/or biases between the atmospheric retrieval codes. We shared the
+planet parameters (planetary mass and radius) between
+morning and evening, as well as the chemistry parameterised by the C/O ratio and [M/H] of the atmosphere. We also fitted for an offset between F322W2
+and F444W. The differences in the limb spectra are then
+Morn
+Eve
+based on the temperature (Tiso
+, Tiso
+) and cloud-top
+Morn
+Eve
+pressure (log Pcloud , log Pcloud ).
+4.2.2. Uniform 1D retrieval JWST + HST
+We performed a retrieval analysis using the uniform
+1D spectrum of our reanalysed JWST spectrum combined with the HST spectra from D. K. Sing et al.
+(2016). This provided a comparison to the retrieval results from N. Bachmann et al. (2025); A. Verma et al.
+(2025); K. L. Chubb et al. (2026) which used the JWST
+spectrum from Q. Xue et al. (2024) and the HST data.
+
+As the wavelength range extends into the optical, we
+included the absorption features of broadened Na (N. F.
+Allard et al. 2019) and K (N. F. Allard et al. 2016), as
+well as scattering opacity in our model. We parameterised the latter in the form of a power-law such that
+the following is added to the scattering cross-section:
+ γ
+λ
+κ = κ0
+(5)
+λ0
+where κ0 is the opacity at wavelength 0.35 µm in units
+of cm2 /g, and γ describes the wavelength dependence
+(with a Rayleigh-like scattering at γ = −4).
+The best-fit model together with the opacity contributions and the JWST + HST data sets are shown in
+Figure 5.
+5. DISCUSSION
+
+5.1. Spectroscopic light curve fitting
+The NIRCam F322W2/F444W spectroscopic light
+curves were modelled using two separate light curve fitting routines, Harmonica and catwoman. The details of
+each fitting routine are outlined in Sections 3.1 & 3.2,
+respectively.
+For the catwoman fits, the morning and evening transit depths, and their uncertainties, were computed directly from these morning and evening radii posterior
+samples. To calculate the morning and evening transit
+depths from the Harmonica fits, we generated a transmission string for each posterior sample and computed
+the median radius over the angular ranges corresponding to the morning and evening limbs (i.e., 0–90◦ and
+270–360◦ for the morning limb, and 90–270◦ for the
+evening limb). The associated uncertainties were calculated from the standard deviation of these radii across
+the posterior samples. We find that this approach yields
+transit depth uncertainties consistent with those recovered from the catwoman fit, in contrast to computing
+the radii/uncertainties solely at 0◦ and 180◦ for the
+morning and evening limbs, respectively. The resulting morning and evening transmission spectra for both
+the Harmonica and catwoman fitting routines, for the
+Eureka! reduced light curves, are shown in Figure 2.
+Despite the differences in parameterisation and transit
+depth calculation, we see excellent agreement between
+both light curve fitting routines. These spectra are also
+robust to reduction choice (see Figure A2). The individual morning and evening spectra for each fitting routine
+are also plotted in Figure A3.
+By restricting Harmonica to the first harmonic order and setting the amplitude of the sine term to zero,
+any east–west asymmetry is modelled as a global shift
+along the equator. This inevitably links the morning and
+
+9
+
+Figure 3. Results of the fiducial 1.5D Exo Skryer free-chemistry retrieval (see Section 4.1.1) applied to the Harmonica transmission spectra. The top panels display the median model transmission spectra and 1σ confidence intervals derived from 10,000
+posterior samples, with the morning and evening spectra shown on the left and right, respectively. For reference, the evening
+and morning median models are also shown with a lower opacity on the left and right, respectively. The bottom panels present
+the marginal posterior distributions for the corresponding limb parameters, with the morning and evening posteriors highlighted
+in blue and orange, respectively. For comparison, the marginal posteriors from our 1D NIRCam-only atmospheric retrieval are
+plotted in purple.
+
+evening radii, meaning any decrease in the morning radius must result in an increase in the evening radius, and
+vice versa. This can be seen in the slight anti-correlation
+between the Harmonica morning/evening transit depths
+in Figure A3. A similar anti-correlation can also be seen
+in the catwoman morning/evening spectra.
+To investigate the impact of this anti-correlation on
+our 1.5D retrievals, we incorporated the covariance between the morning and evening transit depths into our
+likelihood, following the approach adopted in previous
+limb-asymmetry retrieval analyses (N. Espinoza et al.
+2024). However, we found that the correlated likelihood
+did not produce stable, physically meaningful retrievals.
+We therefore adopt independent likelihoods for our 1.5D
+retrievals, neglecting the covariance between the morning and evening transit depths, in order to recover meaningful variations in the retrieved parameters.
+
+5.2. Excess absorption on the evening limb at 3.5 µm
+We report an excess absorption feature between
+3.4 − 3.6 µm on the evening limb spectrum of
+HD 209458 b (see Figures 2 & A3), which may indicate the presence of an unmodelled atmospheric species.
+However, we note a slight anti-correlation with this potential feature on the morning limb across this wavelength range, and thus do not rule out potential systematics as the cause of the increase in apparent radius. As shown in Figures 3 & 4, this potential feature is not fit by any gaseous species in our atmospheric
+models. This spectral window contains many prominent absorption features, most notably C−H vibrational
+stretching modes characteristic of complex hydrocarbons (P. Niraula et al. 2025). A preferential excess of
+complex hydrocarbons on the evening limb is intriguing, as we would expect photochemical production of
+hydrocarbon hazes due to intense stellar irradiation on
+
+10
+
+Figure 4. Results of the fiducial 1.5D Exo Skryer equilibrium chemistry retrieval (see Section 4.1.2) applied to the Harmonica
+transmission spectra. The top panels display the median model transmission spectra and 1σ confidence intervals derived from
+10,000 posterior samples, with the morning and evening spectra shown on the left and right, respectively. For reference, the
+evening and morning median models are also shown with a lower opacity on the left and right, respectively. The bottom panels
+present the marginal posterior distributions for the corresponding limb parameters, with the morning and evening posteriors
+highlighted in blue and orange, respectively. For comparison, the marginal posteriors from our 1D NIRCam-only atmospheric
+retrieval are plotted in purple. Similarly for the [M/H] and C/O posteriors, the marginal posteriors from a 1.5D atmospheric
+retrieval assuming shared chemistry between the limbs are plotted in green.
+
+the dayside, followed by day–night advection. Simulations of photochemical haze transport in the atmosphere of HD 209458 b have shown that these haze particles preferentially accumulate instead over the morning
+limb (M. T. Mak et al. 2025). L. J. Richardson et al.
+(2007) reported a tentative feature at 7.78 µm in the
+Spitzer InfraRed Spectrograph (IRS) emission spectrum
+of HD 209458 b, which they noted could be consistent
+with the C−C stretching resonance of polycyclic aromatic hydrocarbons (PAHs). PAHs also exhibit a prominent absorption feature near 3.3 µm (D. Dubey et al.
+2023), which also makes the presence excess absorption
+near 3.45 µm in our evening transmission spectrum intriguing. Recent modelling work by K. Ohno (2024) has
+also shown that hydrogenated diamond haze produces a
+distinct peak at 3.53 µm, however a detailed exploration
+of the existence of these more complex carbon-bearing
+molecules on the evening limb of HD 209458 b is beyond
+the scope of this study.
+
+5.3. Atmospheric limb retrievals
+5.3.1. Free-chemistry retrievals
+We used the Exo Skryer atmospheric modelling and
+retrieval code to perform 1.5D atmospheric retrievals on
+our morning/evening spectra simultaneously (see Section 4.1 for details). We first performed free-chemistry
+retrievals with two model setups. The first allowed the
+temperatures to vary independently between the limbs,
+whereas the second run linked the morning and evening
+temperatures via Equation (4). We find decisive evidence (∆ ln Z = 4.85 ± 0.52; H. Jeffreys 1935) for the
+Morn
+Eve
+model which enforces Tiso
+≤ Tiso
+. We find that if we
+don’t enforce the morning temperature to not exceed the
+evening temperature via Equation (4), the independentlimb temperature model yields a higher morning tem+128
+Morn
+Eve
+perature (Tiso
+= 1946+121
+−101 K > Tiso = 1816−111 K).
+This is a well-known artifact of the scale-height degeneracy (B. Benneke & S. Seager 2013; M. R. Line & V.
+
+11
+Parmentier 2016; K. Heng & D. Kitzmann 2017; L. Welbanks & N. Madhusudhan 2019), where the retrieved
+temperature can compensate for changes in molecular
+abundances, mean molecular weight, and reference radius, among others, through their combined influence on
+the atmospheric scale height and resulting transmission
+spectrum. Therefore, we adopt the linked-temperature
+model as our fiducial free-chemistry retrieval as we do
+not expect the morning limb to be hotter than the
+evening limb due to eastward heat advection by an equatorial superrotating jet (A. P. Showman et al. 2009; T.
+Kataria et al. 2016). We also find a strong preference
+(∆ ln Z = 2.81 ± 0.49) for our 1.5D models versus a symmetric model in which all parameters are shared between
+the limbs. The results of our fiducial 1.5D free-chemistry
+retrieval are shown in Figure 3.
+We find that H2 O and CO2 exhibit consistent retrieved abundances between the two limbs (see Figure 3 and Table A3), disfavouring strong chemical
+asymmetries in these species.
+However, the H2 O
+abundances derived from our 1.5D retrieval are lower
+than our 1D retrieval and the constraints from the
+NIRCam-only retrieval presented by Q. Xue et al.
+(2024). These lower H2 O abundances (log10 H2 OEve =
+Morn
+−3.98+0.30
+= −4.09+0.27
+−0.28 and log10 H2 O
+−0.32 ) are consistent with previous retrievals across a broader wavelength
+range, in which they also included HST STIS+WFC3
+data (A. Verma et al. 2025), as well as JWST MIRI/LRS
+observations (K. L. Chubb et al. 2026). In contrast,
+CH4 shows a significant abundance asymmetry between
+the two limbs, with the morning limb favouring a
+= −8.67+1.23
+higher abundance (log10 CHMorn
+4
+−1.32 ) than the
+Eve
+evening limb (log10 CH4 = −11.30+0.68
+−0.50 ). CO shows
+a similar, although weaker, trend (log10 COMorn =
+Eve
+−7.27+1.39
+= −9.73+1.99
+−1.43 and log10 CO
+−1.47 ), with the
+evening posterior again extending toward the prior
+bound. It is worth noting that neither CO nor CH4 were
+confidently detected in the original 1D retrieval analysis
+of this dataset by Q. Xue et al. (2024).
+The thermal profiles show a marginally hotter evening
+Eve
+limb (Tiso
+= 1897+106
+−104 K) with a small temperature offMorn
+set of ∆Tiso
+= 45+40
+−29 K. The cloud structures, however, show a more pronounced asymmetry. The evening
+cloud forms at higher altitude, with a retrieved cloudEve
+base pressure of log10 (Pbase
+/bar) = −3.86+0.30
+−0.27 , comMorn
+pared to log10 (Pbase /bar) = −2.51+0.83
+−0.66 for the morning
+limb, with minimal overlap between the two posteriors.
+The retrieved cloud base pressures are broadly consistent with previous studies that infer high-altitude cloud
+decks at pressures of ∼ 0.01–0.1 mbar (R. J. MacDonald
+& N. Madhusudhan 2017; C. Fairman et al. 2024b). The
+evening cloud also falls off more rapidly with increas-
+
+ing altitude above its base, as reflected in its steeper
+Eve
+retrieved slope parameter (log10 αcld
+= 1.29+0.42
+−0.45 vs.
++0.56
+Morn
+log10 αcld = 0.65−0.62 ). Physically, this describes an
+evening cloud that is thin and vertically confined near its
+base, in contrast to a deeper, more vertically extended
+morning cloud. The retrieved temperature and cloud
+properties for the fiducial 1.5D free-chemistry retrieval
+are summarised in Table 2. The difference in cloud properties between the morning and evening limbs is also
+consistent with the fractional cloud coverage inferred by
+previous retrieval studies (e.g., J. K. Barstow et al. 2017;
+R. J. MacDonald & N. Madhusudhan 2017; C. Fairman
+et al. 2024b; Q. Xue et al. 2024), as well as our 1D
+retrieval (Table A5). These results show that the asymmetric model is statistically favoured over a symmetric model despite the additional free parameters, driven
+primarily by the cloud properties, which show the clearest morning–evening separation of any retrieved parameter. The gas chemistry and thermal structure exhibit
+comparatively weaker asymmetries, with H2 O and CO2
+abundances and the isothermal temperatures remaining
+consistent between limbs within their marginal posteriors. This suggests that, despite HD 209458 b being
+a highly favourable target for limb asymmetry studies,
+large chemical and thermal contrasts are not ubiquitous
+and may require more extreme atmospheric conditions
+to become detectable at these wavelengths. The limited
+wavelength coverage and lack of sensitivity to continuum
+opacity between 3–5 µm may also limit our ability to
+robustly constrain cloud asymmetries, which have been
+shown to cause prominent variations between morning
+and evening transmission spectra at shorter wavelengths
+(S. Mukherjee et al. 2025; M. M. Murphy et al. 2025).
+Although modest, the sign of this temperature asymmetry is consistent with three-dimensional GCMs,
+which predict that eastward equatorial jets transport
+hotter dayside material across the evening limb, while
+cooler nightside gas is transported across the morning
+terminator (e.g., A. P. Showman & T. Guillot 2002;
+V. Parmentier et al. 2016). The relatively small magnitude of the retrieved temperature contrast suggests
+efficient heat redistribution across the terminators at
+the pressures probed by our observations. The lack of
+significant differences in H2 O and CO2 abundances between the morning and evening limbs also suggests that
+atmospheric transport is sufficient to maintain a relatively homogeneous terminator composition for these
+species. The detected asymmetry in the retrieved cloud
+properties is also consistent with theoretical predictions,
+in which clouds are expected to be enhanced on the
+morning limb as cooler nightside material is transported
+across the terminator (V. Parmentier et al. 2016).
+
+12
+
+1.54
+
+Na
+K
+CO2
+CO
+H2 O
+
+Transit Depth (%)
+
+1.52
+1.50
+
+Scattering
+Cloud-deck
+Best-fit model
+
+HST STIS G430
+HST STIS G750
+HST WFC3 G141
+JWST NIRCam F322W2
+JWST NIRCam F444W
+
+1.48
+1.46
+1.44
+1.42
+0.3
+
+0.4
+
+0.5 0.6 0.7 0.80.9 1
+Wavelength ( m)
+
+2
+
+3
+
+4
+
+5
+
+Figure 5. Transmission spectrum of HD 209458 b with the best-fit model (gray line) and opacity contributions (coloured) for
+the 1D atmospheric retrieval using petitRADTRANS. The green data points are the HST STIS+WFC3 measurements from D. K.
+Sing et al. (2016) while the purple ones are the two transits observed by JWST NIRCam using our uniform (limb-averaged)
+Eureka! reduction.
+Table 2. Posterior values of the temperature and cloud parameters from
+the 1.5D Exo Skryer retrievals of HD 209458 b.
+Free-chemistry
+
+Tiso [K]
+log10 Pbase [bar]
+log10 αcld
+log10 κcld [cm2 g−1 ]
+
+Equilibrium Chemistry
+
+Morning
+
+Evening
+
+Morning
+
+Evening
+
+1847+101
+−100
+−2.51+0.83
+−0.66
+0.65+0.56
+−0.62
+−0.50+0.22
+−0.27
+
+1897+106
+−104
+−3.86+0.30
+−0.27
+1.29+0.42
+−0.45
+−0.24+0.24
+−0.28
+
+1689+93
+−75
+−2.21+2.40
+−1.62
+0.81+0.55
+−0.77
+0.40+0.23
+−0.24
+
+1731+93
+−81
+−3.07+2.50
+−1.47
+1.02+0.55
+−0.81
+0.40+0.16
+−0.19
+
+Table 3. Posterior values of the carbon-to-oxygen (C/O) ratio and metallicity ([M/H]) from the chemical
+equilibrium retrievals of HD 209458 b for various retrieval setups and wavelength coverages. ES and pRT
+denote Exo Skryer and petitRADTRANS retrievals, respectively.
+1.5D Retrieval (NIRCam)
+
+[M/H]
+C/O
+
+1D Retrieval
+
+Morning (ES)
+
+Evening (ES)
+
+Shared Chem. (ES)
+
+NIRCam (ES)
+
+NIRCam+HST (pRT)
+
+0.34+0.25
+−0.35
+0.26+0.18
+−0.10
+
+0.57+0.26
+−0.23
+0.28+0.18
+−0.12
+
+0.68+0.15
+−0.24
+0.39+0.14
+−0.13
+
+0.66+0.16
+−0.14
+0.12+0.04
+−0.02
+
+0.24 ± 0.14
+0.14+0.06
+−0.03
+
+13
+For our 1.5D retrievals, both free and equilibrium
+chemistry, we consistently find higher inferred temperatures on our limbs when compared to that inferred from
+our 1D retrieval (see Figures 3 & 4), and the photospheric temperatures inferred from previous 1D atmospheric retrieval studies of HD 209458 b (Q. Xue et al.
+2024; A. Verma et al. 2025; N. Bachmann et al. 2025;
+K. L. Chubb et al. 2026). This is consistent with the
+findings of R. J. MacDonald et al. (2020), in which they
+demonstrate that 1D retrievals of transmission spectra
+erroneously infer cooler temperature profiles when applied to datasets in which multidimensional effects are
+present. This erroneous inference of a cooler temperature by our 1D retrieval may also cause an artificial
+increase in the H2 O abundance relative to our 1.5D retrievals, as highlighted above, in order to match the extent of the H2 O feature.
+5.3.2. Equilibrium chemistry retrievals
+We also performed equilibrium chemistry retrievals on
+our morning/evening spectra with two distinct model
+setups. The first shared both C/O and [M/H] between
+the limbs, whereas the second allowed C/O and [M/H]
+to vary independently on each limb. For both modelling
+setups, the retrieved C/O and [M/H] values converge to
+similar constraints along the terminator (see Figure 4).
+The morning and evening limbs both retrieve super-solar
+metallicities and sub-solar carbon-to-oxygen ratios (see
+Table 3). These independent limb constraints, as well as
+our shared chemistry retrieval, agree closely with both
+the stellar C/O (C/O = 0.42 ± 0.08, A. S. Polanski et al.
+2022) and the combined NIRCam+WFC3 equilibrium
+constraints from Q. Xue et al. (2024). This chemical
+homogeneity across the limbs reinforces the conclusion
+drawn from our free-chemistry retrieval, in which the
+atmosphere of HD 209458 b does not exhibit a chemical
+asymmetry for the most prominent species investigated
+across the observed wavelength range. The shared chemistry C/O constraints obtained from our Exo Skryer
+1.5D retrieval are also consistent with those derived from
+the independent 1.5D petitRADTRANS retrieval (see Table A5). As the limb-independent chemical equilibrium
+retrieval finds a uniform composition, the variation in
+scale height seen in Figure 2 between the morning and
+evening limbs is driven primarily by slight variations in
+the thermal properties. We retrieve an evening limb that
+Eve
+is marginally hotter (Tiso
+= 1731+93
+−81 K), contrasted
+Morn
+against a slightly cooler (Tiso = 1689+93
+−75 K) morning
+limb, corresponding to a temperature contrast of approximately 40 K. We also find no significant variation in
+cloud properties, in contrast to our 1.5D free-chemistry
+retrieval. The retrieved temperature and cloud prop-
+
+erties for the 1.5D free and equilibrium retrievals are
+summarised in Table 2.
+In contrast to our 1.5D retrievals, our 1D NIRCamonly equilibrium chemistry retrieval finds a highly subsolar carbon-to-oxygen ratio (C/O = 0.12+0.04
+−0.02 ) and a
+super-solar metallicity ([M/H] = 0.67 ± 0.15; see Table 3 & Figure 4). While these C/O constraints are in
+agreement with the 1D NIRCam-only constraints presented by Q. Xue et al. (2024), they diverge significantly from the findings of our 1.5D retrievals. This
+is in alignment with the decrease in the retrieved H2 O
+abundance seen as we go from 1D to 1.5D retrievals,
+while the other chemical abundances remain consistent
+(see Figure 3). When we include optical data in our
+petitRADTRANS 1D NIRCam+HST equilibrium chemistry retrieval (see Table 3 & Figure 5), we now find
+only a slightly super-solar metallicity and a sub-solar
+C/O ratio. Recent studies have also incorporated both
+optical HST STIS (A. Verma et al. 2025) and midinfrared JWST MIRI/LRS (K. L. Chubb et al. 2026)
+data in their 1D retrievals alongside the JWST NIRCam data reanalysed as part of this study. The inclusion of optical data has resulted in lower inferred H2 O
+and CO2 abundances, which introduces a shift in the
+derived C/O and [M/H] values compared to analysing
+near-infrared data alone. Both studies retrieve significantly lower metallicities ([M/H] ≈ 0.1–0.2) compared
+to near-infrared only analyses, consistent with our findings. However, A. Verma et al. (2025) retrieve a solar C/O ratio (C/O = 0.56+0.10
+−0.12 ), whereas K. L. Chubb
+et al. (2026) analysed the full 0.6–12 µm transmission
+spectrum of HD 209458 b, and directly detected magnesium silicate cloud absorption whilst retrieving a subsolar carbon-to-oxygen ratio (C/O = 0.16+0.06
+−0.04 ). The inclusion of both optical and mid-infrared data allows for
+a continuum cloud opacity which truncates the nearinfrared molecular features, and aligns the C/O with
+both previous literature values as well as the 1D NIRCam+HST C/O constraints presented in this work. Figure A4 shows a comprehensive comparison of retrieved
+[M/H] and C/O from this study as well as previous literature values. As the JWST MIRI/LRS observations
+only captured a partial transit of HD 209458 b, and consequently missed the transit egress, they are not conducive to limb asymmetry analysis and thus were not
+analysed as part of this study.
+In each of our 1.5D atmospheric retrievals, we consistently find isothermal temperatures which are larger
+than Teq = 1450 K. This is due to the inherent limitation
+of assuming a vertically isothermal temperature profile
+when the true atmosphere likely possesses an altitudedependent thermal gradient. The isothermal temper-
+
+14
+ature profile acts as a pressure-weighted average of the
+true temperature gradient along the slant path. Because
+transmission spectroscopy is primarily sensitive to the
+low-pressure, high-altitude limbs, the model is biased toward the temperatures of these upper layers. Secondly,
+transmission observations observe the terminator, which
+is subject to stellar irradiation and day-night transport.
+It has been shown that 1D T –P profiles cannot resolve
+this longitudinal day-night temperature gradient, biasing inferred temperatures to higher temperatures than
+the true terminator temperature (A. Caldas et al. 2019).
+Finally, we are also subject to the aforementioned scaleheight degeneracy, where the retrieval can force an artificially high temperatures to compensate for aerosolinduced spectral slopes or variations in absolute molecular abundances that are unknown due to our narrow
+wavelength range.
+While our equilibrium chemistry retrievals indicate
+a terminator region which has a cooler morning limb
+and a marginally hotter evening limb, in agreement
+with theoretical predictions, we caution against the
+over-interpretation of inferred chemical, temperature,
+or cloud properties derived from atmospheric retrievals
+over narrow wavelength ranges. Our morning and
+evening spectra are particularly limited by a lack of a
+sufficient continuum opacity between 3–5 µm. As shown
+by previous works at this wavelength range (e.g., C.
+Fairman et al. 2026), this limitation, compounded in
+our study by transit depth uncertainties that are significantly larger than those of a uniform light curve model,
+allows for a wide range of degenerate solutions, making
+it difficult to ascertain constraints on the variation of
+atmospheric parameters between the limbs.
+6. CONCLUSIONS
+
+In this study, we presented the first limb asymmetry analysis of the canonical hot Jupiter HD 209458 b,
+a compelling target for limb asymmetry due to its
+brightness, large atmospheric scale height and temperature. We independently reduced and reanalysed archival
+JWST NIRCam F322W2 & F444W transit observations
+first presented in Q. Xue et al. 2024 to conduct our
+study. Our findings are summarised below:
+• In order to ensure any observed limb asymmetries arise due to atmospheric inhomogeneity, as
+opposed to uncertainties in transit timing or orbital configuration, we refined the HD 209458 system parameters via a simultaneous fit to transit
+and RV data, spanning more than 25 years, using
+the juliet fitting package. This fit improved the
+precision on the system parameters by a factor of
+∼2–3 relative to previous literature values.
+
+• We utilised two light curve fitting routines,
+Harmonica and catwoman, to search for limb asymmetries in transit. We find the extracted morning
+and evening transmission spectra to be in excellent
+agreement between both fitting routines.
+• We performed 1.5D atmospheric retrievals on our
+extracted limb spectra, using the Exo Skryer retrieval code. Our free-chemistry retrievals strongly
+prefer an asymmetric atmosphere over a symmetric atmosphere, with the clearest morning–evening
+asymmetry found in the retrieved cloud properties, and a weaker asymmetry in the CH4 and CO
+abundances. In contrast, the H2 O and CO2 abundances and the isothermal temperature structure
+are largely consistent between limbs. These results
+demonstrate that even for a highly favourable target, strong chemical and thermal limb asymmetries may not be readily detectable, particularly
+over a narrow wavelength range with limited continuum opacity. We also find limb temperatures,
+H2 O abundances, and cloud opacity constraints
+which diverge significantly from those obtained
+from our 1D retrievals.
+• Our 1.5D equilibrium chemistry retrievals also find
+an atmosphere which has uniform chemical composition across the limbs, however we find an
+evening limb which is marginally hotter, compared
+to a cooler morning limb. We find a sub-solar C/O
+ratio from our 1.5D retrievals for both the morning and evening limbs, aligning with the host star
+C/O. We also find a super-solar metallicity, consistent with our 1D retrieval and previous works
+across this wavelength range. Similarly to our
+1.5D free-chemistry retrievals, we find higher temperatures and cloud opacities, as well as differing
+C/O, relative to our 1D retrievals. These results
+highlight the importance of considering multidimensional effects in order to mitigate known 1D
+retrieval biases.
+• We also perform 1D retrievals using the
+petitRADTRANS
+retrieval
+code,
+including
+HST STIS & WFC3 observations alongside the
+NIRCam data. We find the inclusion of optical data shifts the retrieved metallicity towards
+lower, slightly super-solar values, consistent with
+previous optical and infrared retrieval studies
+of HD 209458 b (A. Verma et al. 2025; K. L.
+Chubb et al. 2026). We retrieve sub-solar carbonto-oxygen ratios, consistent with our 1.5D retrievals, as well as with previous retrieval studies
+
+15
+of HD 209458 b (Q. Xue et al. 2024; N. Bachmann
+et al. 2025; K. L. Chubb et al. 2026).
+
+ACKNOWLEDGMENTS
+This work is based on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The
+data were obtained from the Mikulski Archive for Space
+Telescopes at the Space Telescope Science Institute,
+which is operated by the Association of Universities for
+Research in Astronomy, Inc., under NASA contract NAS
+5-03127 for JWST. These observations are associated
+with program #1274.
+CM and HRW were funded by UK Research and Innovation (UKRI) framework under the UK government’s
+Horizon Europe funding guarantee for an ERC Starter
+Grant [grant number EP/Y006313/1]. CM thanks Sid-
+
+dharth Gandhi for a helpful discussion on reparameterising 1.5D retrievals.
+
+Facilities: CORALIE (D. Queloz et al. 2000),
+ELODIE (A. Baranne et al. 1996), ESPRESSO (F. Pepe
+et al. 2021), HARPS (M. Mayor et al. 2003), HIRES
+(S. S. Vogt et al. 1994), HST STIS (B. E. Woodgate
+et al. 1997; R. A. Kimble et al. 1998), HST WFC3 (J.
+MacKenty et al. 2010), JWST NIRCam (M. J. Rieke
+et al. 2005, 2023), TESS (G. R. Ricker et al. 2015).
+Software: NumPy (C. R. Harris et al. 2020), SciPy
+(P. Virtanen et al. 2020), astropy ( Astropy Collaboration et al. 2022), iPython (F. Pérez & B. E. Granger
+2007), Matplotlib (J. D. Hunter 2007), Eureka! (T. J. Bell
+et al. 2022), Tiberius (J. Kirk et al. 2017, 2021), juliet (N.
+Espinoza et al. 2019), corner (D. Foreman-Mackey 2016),
+Exo Skryer (E. K. H. Lee 2026), petitRADTRANS (P.
+Mollière et al. 2019; E. Nasedkin et al. 2024; D. Blain
+et al. 2024).
+
+APPENDIX
+
+Figure A1. Morning and evening transmission spectra obtained from Harmonica light curve fitting to two different Eureka!
+reductions, outlined in Section 2.1.1. The white diamonds show the spectra obtained from our fiducial reduction, whereas the
+white squares include a group-level row-by-row background subtraction step to mitigate potential 1/f noise.
+
+16
+Table A1. Prior and posterior values for the orbital parameters from the juliet fit of
+HD 209458 b assuming an eccentric orbit.
+Parameter
+
+Prior
+
+Posterior
+
+Units
+
+Transit parameters
+P
+t0 (BJDTDB − 2450000)
+a/R⋆
+b
+e
+ω
+TESS S56 (SC)
+Rp
+TESS S82 (SC)
+Rp
+RpNIRCam F322W2
+NIRCam F322W2 (SW)
+Rp
+RpNIRCam F444W
+NIRCam F444W (SW)
+Rp
+
+N (3.52474859, 10−6 )
+N (9893.75125, 10−4 )
+U(8.5, 9.0)
+U(0, 1)
+N[0,1] (0.01, 0.011)
+U(0, 360)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+U(0.1195, 0.122)
+
+3.52474893 ± 0.00000014
+9893.751205 ± 0.000010
+8.718 ± 0.029
+0.5101 ± 0.0018
+0.0112 ± 0.0028
+62.1+10.7
+−7.5
+0.12103 ± 0.00005
+0.12106 ± 0.00006
+0.12105 ± 0.00004
+0.12126 ± 0.00011
+0.12082 ± 0.00005
+0.12030 ± 0.00020
+
+days
+days
+—
+—
+—
+deg
+R⋆
+R⋆
+R⋆
+R⋆
+R⋆
+R⋆
+
+N (83.5, 5)
+U(−10−2 , 10−2 )
+0 (fixed)
+
+83.4 ± 0.4
+−0.0002 ± 0.0004
+—
+
+m s−1
+m s−1 day−1
+m s−1
+
+RV parameters
+Kp
+m
+c
+
+N[a,b] (µ, σ) denotes a normal distribution of mean µ and standard deviation σ, truncated
+within the bounds [a, b].
+
+Figure A2. The morning (left) and evening (right) transmission spectra obtained for each of our reduction pipelines (detailed
+in Sections 2.1.1 & 2.1.2). The light curves were fit with Harmonica (see Section 3.1). The transit depths obtained from the
+Tiberius reduction are shown as filled squares, whereas the transit depths obtained from the Eureka! reduction are shown as
+unfilled diamonds. Horizontal black arrows highlight the wavelength coverage of the NIRCam F322W2 and F444W filters. No
+offset has been applied to the F444W values.
+
+17
+
+Figure A3. (left) A comparison of the morning (cyan) and evening (orange) transmission spectra obtained from our catwoman
+fit (see Section 3.2). (right) A comparison of the morning (blue) and evening (red) transmission spectra obtained from our
+Harmonica fit (see Section 3.1). The spectra shown here were reduced with Eureka!. The best-fit offset value from our fiducial
+1.5D free-chemistry atmospheric retrieval has been applied to the F444W values for clarity.
+
+Figure A4. The atmospheric metallicity, [M/H], and carbon-to-oxygen ratio, C/O, derived from various atmospheric retrievals
+of HD 209458 b. The opaque markers are the results presented in this study, whereas markers with a lower opacity are from
+previous literature values (e.g., Q. Xue et al. 2024; N. Bachmann et al. 2025; A. Verma et al. 2025; K. L. Chubb et al. 2026).
+Filled squares highlight studies which included optical data in their retrievals, which typically results in a lower retrieved [M/H]
+compared to analysing infrared data alone (unfilled squares). The vertical and horizontal grey dashed lines and shaded regions
+represent the solar values and their respective 1σ uncertainties (M. Asplund et al. 2009, 2021). The vertical and horizontal orange
+dotted lines and shaded regions represent the stellar values and their respective 1σ uncertainties (A. S. Polanski et al. 2022).
+Symmetric uncertainties should be interpreted with caution, as they may be derived from non-Gaussian posterior distributions.
+
+18
+Table A2. Prior and posterior values for the instrumental
+parameters from the joint fit of HD 209458 b assuming a circular orbit. This includes flux offsets (M ) and white-noise
+jitter terms (σw ) for TESS and JWST, as well as RV offsets
+(µ) and jitter (σw ).
+Parameter
+Transit parameters
+D inst
+M TESS S56 (SC)
+M TESS S82 (SC)
+M NIRCam F322W2
+M NIRCam F322W2 (SW)
+M NIRCam F444W
+M NIRCam F444W (SW)
+TESS S56 (SC)
+σw
+TESS S82 (SC)
+σw
+NIRCam F322W2
+σw
+NIRCam F322W2 (SW)
+σw
+NIRCam F444W
+σw
+NIRCam F444W (SW)
+σw
+
+Prior
+
+Posterior
+
+Units
+
+1 (fixed)
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+J (10, 103 )
+J (10, 103 )
+J (10−6 , 10)
+J (10−6 , 10)
+J (10−6 , 10)
+J (10−6 , 10)
+
+—
+3.8 ± 6.1
+−7.1 ± 6.8
+−9.0 ± 5.4
+4.2 ± 15.6
+5.1 ± 7.3
+−38.1 ± 25.9
+286.1 ± 7.4
+364.1 ± 7.0
+< 0.9
+< 0.7
+< 0.7
+< 0.9
+
+—
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+ppm
+
+RV parameters
+µCORALIE
+µELODIE
+µESPRESSO
+µHARPS
+µHIRES (pre 2004)
+µHIRES (post 2004)
+CORALIE
+σw
+ELODIE
+σw
+ESPRESSO
+σw
+HARPS
+σw
+HIRES (pre 2004)
+σw
+HIRES (post 2004)
+σw
+
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+N (0, 102 )
+J (10−1 , 102 )
+J (10−1 , 102 )
+J (10−1 , 102 )
+J (10−1 , 102 )
+J (10−1 , 102 )
+J (10−1 , 102 )
+
+3.9 ± 3.1
+0.2 ± 3.0
+−1.25 ± 0.19
+−40.9 ± 2.7
+8.8 ± 2.6
+5.5 ± 1.5
+12.8 ± 1.3
+7.1 ± 2.1
+1.47 ± 0.13
+9.1 ± 1.5
+5.5 ± 0.6
+4.7 ± 0.6
+
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+m s−1
+
+Systemic velocity offsets were applied to bring all radial-velocity
+datasets to a common zero-point. The offsets and original datasets are
+available at
+https://dace.unige.ch/radialVelocities/?pattern=hd%20209458.
+
+Table A3. Prior and posterior values for the atmospheric
+parameters from the 1.5D Exo Skryer free-chemistry retrieval
+of HD 209458 b.
+Parameter
+Shared
+log10 Pref
+
+Prior
+
+Posterior
+
+Units
+
+U (−2, 2)
+
+1.45+0.31
+−0.32
+
+bar
+
+log10 g
+
+U (2.5, 3.5)
+
+2.535+0.026
+−0.022
+
+cm s−2
+
+F444Woffset
+
+U (−200, 200)
+
+32.2+19.0
+−18.6
+
+ppm
+
+Morning
+∆Tiso
+
+U (0, 500)
+
+45+40
+−29
+
+K
+
+log10 H2 O
+
+U (−12, −2)
+
+−4.09+0.27
+−0.32
+
+—
+
+log10 CO2
+
+U (−12, −2)
+
+−6.41+0.34
+−0.37
+
+—
+
+log10 CO
+
+U (−12, −2)
+
+−7.27+1.39
+−1.43
+
+—
+
+log10 CH4
+
+U (−12, −2)
+
+−8.67+1.23
+−1.32
+
+—
+
+log10 Pbase
+
+U (−6, 2)
+
+−2.51+0.83
+−0.66
+
+bar
+
+log10 αcld
+
+U (−2, 2)
+
+0.65+0.56
+−0.62
+
+—
+
+log10 κcld
+
+U (−6, 6)
+
+−0.50+0.22
+−0.27
+
+cm2 g−1
+
+log10 qc
+
+−1 (fixed)
+
+—
+
+g g−1
+
+Evening
+Tiso
+
+U (500, 3000)
+
+1897+106
+−104
+
+K
+
+log10 H2 O
+
+U (−12, −2)
+
+−3.98+0.30
+−0.28
+
+—
+
+log10 CO2
+
+U (−12, −2)
+
+−6.52+0.42
+−0.51
+
+—
+
+log10 CO
+
+U (−12, −2)
+
+−9.73+1.99
+−1.47
+
+—
+
+log10 CH4
+
+U (−12, −2)
+
+−11.30+0.68
+−0.50
+
+—
+
+log10 Pbase
+
+U (−6, 2)
+
+−3.86+0.30
+−0.27
+
+bar
+
+log10 αcld
+
+U (−2, 2)
+
+1.29+0.42
+−0.45
+
+—
+
+log10 κcld
+
+U (−6, 6)
+
+−0.24+0.24
+−0.28
+
+cm2 g−1
+
+log10 qc
+
+−1 (fixed)
+
+—
+
+g g−1
+
+19
+Table A4. Prior and posterior values for the atmospheric
+parameters from the 1.5D Exo Skryer equilibrium chemistry
+retrieval of HD 209458 b.
+Parameter
+Shared
+log10 Pref
+
+U (−8, 2)
+
+1.46+0.35
+−0.41
+
+bar
+
+log10 g
+
+U (2.5, 3.5)
+
+2.524+0.027
+−0.016
+
+cm s−2
+
+F444Woffset
+
+U (−200, 200)
+
+−11.5+24.3
+−20.9
+
+ppm
+
+Morning
+Tiso
+
+Prior
+
+Posterior
+
+Units
+
+Table A5. Prior and posterior values for the atmospheric
+parameters from the 1.5D and 1D petitRADTRANS equilibrium
+chemistry retrieval of HD 209458 b. Note that for planetary
+mass and radius we use priors that were ±5% and ±20% from
+the literature value, respectively, exact values are listed below.
+Parameter
+1.5D retrieval
+Shared
+Mass
+
+Prior
+
+Posterior
+
+Units
+
+U (0.6935, 0.7665)
+
+0.742+0.018
+−0.025
+
+Mjup
+
+U (1.112, 1.668)
+U (0.1, 2)
+
+1.3929 ± 0.0012
+0.240+0.15
+−0.091
+
+Rjup
+—
+
+−0.31+0.24
+−0.20
+
+—
+
+U (500, 3000)
+
+1689+93
+−75
+
+K
+
+Radius
+C/O
+
+[M/H]
+
+U (−2, 3)
+
+—
+
+[M/H]
+
+U (−2, 3)
+
+C/O
+
+U (0.1, 2)
+
+log10 Pbase
+
+U (−6, 2)
+
+log10 αcld
+
+U (−2, 2)
+
+—
+
+Morning
+Tiso
+
+U (500, 3000)
+
+K
+
+U (−6, 6)
+
+cm2 g−1
+
+902+46
+−60
+
+log10 κcld
+
+0.34+0.25
+−0.35
+0.26+0.18
+−0.10
+−2.21+2.40
+−1.62
+0.81+0.55
+−0.77
+0.40+0.23
+−0.24
+
+log10 Pcloud
+
+U (−6, 2)
+
+bar
+
+log10 qc
+
+−1 (fixed)
+
+—
+
+g g−1
+
+−2.6+3.1
+−3.4
+
+Evening
+Tiso
+
+—
+bar
+
+Evening
+Tiso
+U (500, 3000)
+
+1731+93
+−81
+
+K
+—
+
+U (500, 3000)
+
+1031+54
+−70
+
+K
+
+log10 Pcloud
+
+U (−6, 2)
+
+−3.1+3.5
+−3.1
+
+bar
+
+1D retrieval
+Mass
+
+[M/H]
+
+U (−2, 3)
+
+0.57+0.26
+−0.23
+
+C/O
+
+U (0.1, 2)
+
+0.28+0.18
+−0.12
+
+—
+
+log10 Pbase
+
+U (−6, 2)
+
+−3.07+2.50
+−1.47
+
+bar
+
+log10 αcld
+
+U (−2, 2)
+
+1.02+0.55
+−0.81
+
+—
+
+U (0.6935, 0.7665)
+
+0.726+0.025
+−0.023
+
+Mjup
+
+log10 κcld
+
+U (−6, 6)
+
+0.40+0.16
+−0.19
+
+cm2 g−1
+
+Radius
+
+U (1.112, 1.668)
+
+1.3654+0.0049
+−0.0047
+
+Rjup
+
+log10 qc
+
+−1 (fixed)
+
+—
+
+g g−1
+
+F444Woffset
+
+U (−200, 200)
+
+4.57+8.6
+−23
+
+ppm
+
+STIS G430offset
+
+U (−500, 500)
+
+68+51
+−53
+
+ppm
+
+STIS G750offset
+
+U (−500, 500)
+
+103+100
+−50
+
+ppm
+
+WFC3 G141offset
+
+U (−500, 500)
+
+−2+125
+−22
+
+ppm
+
+C/O
+
+U (0.1, 1.5)
+
+0.143+0.060
+−0.032
+
+—
+
+[M/H]
+Tiso
+log10 Pcloud
+κ0
+
+U (−1, 2)
+U (500, 3000)
+U (−8, 2)
+U (−20, 2)
+
+0.24 ± 0.14
+1216 ± 64
+−1.6 ± 2.4
+14.6+3.8
+−5.4
+
+—
+K
+bar
+cgs
+
+γ
+
+U (−20, 2)
+
+−1.85+0.25
+−2.8
+
+—
+
+ϕ
+
+U (0, 1)
+
+0.706+0.087
+−0.042
+
+—
+
+20
+REFERENCES
+Allard, N. F., Spiegelman, F., & Kielkopf, J. F. 2016,
+Astronomy & Astrophysics, 589, A21,
+doi: 10.1051/0004-6361/201628270
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, Astronomy & Astrophysics, 628, A120,
+doi: 10.1051/0004-6361/201935593
+Asplund, M., Amarsi, A. M., & Grevesse, N. 2021, A&A,
+653, A141, doi: 10.1051/0004-6361/202140445
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+Annual Review of Astronomy and Astrophysics, 47, 481,
+doi: 10.1146/annurev.astro.46.060407.145222
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L.,
+et al. 2022, ApJ, 935, 167, doi: 10.3847/1538-4357/ac7c74
+Azzam, A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, Monthly Notices of the Royal
+Astronomical Society, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Bachmann, N., Kreidberg, L., Mollière, P., Deming, D., &
+Tsai, S.-M. 2025, Astronomy & Astrophysics, 700, A105,
+doi: 10.1051/0004-6361/202555577
+Baranne, A., Queloz, D., Mayor, M., et al. 1996, A&AS,
+119, 373
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, Monthly
+Notices of the Royal Astronomical Society, 437, 1828,
+doi: 10.1093/mnras/stt2011
+Barbieri, M. 2023, ESO/HARPS Radial Velocities Catalog,
+https://arxiv.org/abs/2312.06586
+Barman, T. 2007, ApJL, 661, L191, doi: 10.1086/518736
+Barstow, J. K. 2020, Monthly Notices of the Royal
+Astronomical Society, 497, 4183–4195,
+doi: 10.1093/mnras/staa2219
+Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K.
+2017, ApJ, 834, 50, doi: 10.3847/1538-4357/834/1/50
+Beaulieu, J. P., Kipping, D. M., Batista, V., et al. 2010,
+MNRAS, 409, 963, doi: 10.1111/j.1365-2966.2010.16516.x
+Bell, K. L. 1980, Journal of Physics B Atomic Molecular
+Physics, 13, 1859, doi: 10.1088/0022-3700/13/9/016
+Bell, K. L., Berrington, K. A., & Croskery, J. P. 1982,
+Journal of Physics B Atomic Molecular Physics, 15, 977,
+doi: 10.1088/0022-3700/15/6/022
+Bell, T. J., Ahrer, E.-M., Brande, J., et al. 2022, JOSS, 7,
+4503
+Benneke, B., & Seager, S. 2013, Astrophysical Journal, 778,
+doi: 10.1088/0004-637x/778/2/153
+Blain, D., Mollière, P., Nasedkin, E., et al. 2024, JOSS, 9,
+7028, doi: 10.21105/joss.07028
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+Astronomy and Astrophysics, 564,
+doi: 10.1051/0004-6361/201322971
+
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2024,
+Zenodo, doi: 10.5281/zenodo.10870758
+Butler, R. P., Vogt, S. S., Laughlin, G., et al. 2017, AJ,
+153, 208, doi: 10.3847/1538-3881/aa66ca
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, Astronomy &
+Astrophysics, 623, A161,
+doi: 10.1051/0004-6361/201834384
+Campo, C. J., Harrington, J., Hardy, R. A., et al. 2011,
+ApJ, 727, 125, doi: 10.1088/0004-637X/727/2/125
+Casasayas-Barris, N., Palle, E., Stangret, M., et al. 2021,
+Astronomy & Astrophysics, 647, A26,
+doi: 10.1051/0004-6361/202039539
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, The Astrophysical Journal, Volume 568, Issue
+1, pp. 377-384., 568, 377, doi: 10.1086/338770
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+Monthly Notices of the Royal Astronomical Society, 493,
+1531, doi: 10.1093/mnras/staa229
+Chubb, K. L., Grant, D., Wakeford, H. R., et al. 2026,
+Magnesium Silicate Clouds in the Atmosphere of HD
+209458b from a Rule-Based Tree-Structured Data
+Reduction, https://arxiv.org/abs/2606.00177
+Claret, A. 2000, A&A, 363, 1081
+Cooper, C. S., & Showman, A. P. 2005, ApJL, 629, L45,
+doi: 10.1086/444354
+Deming, D., Wilkins, A., McCullough, P., et al. 2013, ApJ,
+774, 95, doi: 10.1088/0004-637X/774/2/95
+Dobbs-Dixon, I., Agol, E., & Burrows, A. 2011, The
+Astrophysical Journal, 751, 87,
+doi: 10.1088/0004-637x/751/2/87
+Dubey, D., Grübel, F., Arenales-Lope, R., et al. 2023,
+Astronomy & Astrophysics, 678, A53,
+doi: 10.1051/0004-6361/202346958
+Espinoza, N., Kossakowski, D., & Brahm, R. 2019,
+MNRAS, 490, 2262, doi: 10.1093/mnras/stz2688
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Evans, T. M., Aigrain, S., Gibson, N., et al. 2015, MNRAS,
+451, 680, doi: 10.1093/mnras/stv910
+Evans, T. M., Aigrain, S., Gibson, N., et al. 2015, Monthly
+Notices of the Royal Astronomical Society, 451, 680,
+doi: 10.1093/mnras/stv910
+Fairman, C., Wakeford, H. R., & MacDonald, R. J. 2024a,
+The Astronomical Journal, 167, 240,
+doi: 10.3847/1538-3881/ad3454
+
+21
+Fairman, C., Wakeford, H. R., & MacDonald, R. J. 2024b,
+The Importance of Optical Wavelength Data on
+Atmospheric Retrievals of Exoplanet Transmission
+Spectra, https://arxiv.org/abs/2403.07801
+
+Kirk, J., Rackham, B. V., MacDonald, R. J., et al. 2021,
+The Astronomical Journal, 162, 34,
+doi: 10.3847/1538-3881/abfcd2
+
+Fairman, C., Wakeford, H. R., Claringbold, A. B., et al.
+2026, MNRAS, stag528, doi: 10.1093/mnras/stag528
+
+Kirk, J., Stevenson, K. B., Fu, G., et al. 2024, The
+Astronomical Journal, 167, 90,
+doi: 10.3847/1538-3881/ad19df
+
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, Monthly
+Notices of the Royal Astronomical Society, 398, 1601,
+doi: 10.1111/j.1365-2966.2009.14548.x
+
+Knutson, H. A., Charbonneau, D., Noyes, R. W., Brown,
+T. M., & Gilliland, R. L. 2007, ApJ, 655, 564,
+doi: 10.1086/510111
+
+Foreman-Mackey, D. 2016, The Journal of Open Source
+Software, 1, 24, doi: 10.21105/joss.00024
+
+Laughlin, G., Marcy, G. W., Vogt, S. S., Fischer, D. A., &
+Butler, R. P. 2005, ApJL, 629, L121, doi: 10.1086/444558
+
+Fu, G., Welbanks, L., Deming, D., et al. 2024, Nature, 632,
+752, doi: 10.1038/s41586-024-07760-y
+
+Lee, E. K. H. 2026, Exo Skryer: A JAX-accelerated
+sub-stellar atmospheric retrieval framework,
+https://arxiv.org/abs/2602.19687
+
+Fu, G., Mukherjee, S., Stevenson, K. B., et al. 2025,
+Overcast mornings and clear evenings in hot Jupiter
+exoplanet atmospheres, https://arxiv.org/abs/2507.15854
+
+Lei, E., & Mollière, P. 2025, The Journal of Open Source
+Software, 10, 7712, doi: 10.21105/joss.07712
+
+Gao, P., Thorngren, D. P., Lee, E. K. H., et al. 2020, Nature
+Astronomy, 4, 951–956, doi: 10.1038/s41550-020-1114-3
+
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+
+Grant, D., & Wakeford, H. R. 2023, Monthly Notices of the
+Royal Astronomical Society, 519, 5114
+
+Line, M. R., & Parmentier, V. 2016, The Astrophysical
+Journal, 820, 78, doi: 10.3847/0004-637x/820/1/78
+
+Grant, D., & Wakeford, H. R. 2024, Journal of Open
+Source Software, 9, 6816, doi: 10.21105/joss.06816
+
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020, The
+Astrophysical Journal, 893, L43,
+doi: 10.3847/2041-8213/ab8238
+
+Hargreaves, R. J., Gordon, I. E., Rey, M., et al. 2020, The
+Astrophysical Journal Supplement Series, 247, 55,
+doi: 10.3847/1538-4365/ab7a1a
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Heng, K., & Kitzmann, D. 2017, Monthly Notices of the
+Royal Astronomical Society, 470, 2972,
+doi: 10.1093/mnras/stx1453
+Horne, K. 1986, Publications of the Astronomical Society of
+the Pacific, Vol. 98, p. 609-617 (1986), 98, 609,
+doi: 10.1086/131801
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+Jeffreys, H. 1935, Mathematical Proceedings of the
+Cambridge Philosophical Society, 31, 203–222,
+doi: 10.1017/S030500410001330X
+
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+MacDonald, R. J., & Madhusudhan, N. 2017, Monthly
+Notices of the Royal Astronomical Society, 469, 1979,
+doi: 10.1093/mnras/stx804
+MacKenty, J., Kimble, R., connell, R., & Townsend, J.
+2010, Proceedings of SPIE - The International Society for
+Optical Engineering, 7731, doi: 10.1117/12.857533
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+Astronomy & Astrophysics, 573, A90
+Mak, M. T., Sergeev, D. E., Mayne, N. J., et al. 2025,
+Monthly Notices of the Royal Astronomical Society, 542,
+1873, doi: 10.1093/mnras/staf1250
+Mayne, N. J., Baraffe, I., Acreman, D. M., et al. 2014,
+Astronomy & Astrophysics, 561, A1
+
+Jones, K., & Espinoza, N. 2021, JOSS, 5, 2382,
+doi: 10.21105/joss.02382
+
+Mayor, M., Pepe, F., Queloz, D., et al. 2003, The
+Messenger, 114, 20
+
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, ApJ,
+821, 9, doi: 10.3847/0004-637x/821/1/9
+
+Mollière, P., Boekel, R. V., Bouwman, J., et al. 2017,
+Astronomy and Astrophysics, 600, A10,
+doi: 10.1051/0004-6361/201629800
+
+Kempton, E. M.-R., Bean, J. L., Louie, D. R., et al. 2018,
+PASP, 130, 114401, doi: 10.1088/1538-3873/aadf6f
+Kimble, R. A., Woodgate, B. E., Bowers, C. W., et al.
+1998, ApJL, 492, L83, doi: 10.1086/311102
+
+Mollière, P., Wardenier, J. P., Boekel, R. V., et al. 2019,
+Astronomy and Astrophysics, 627, A67,
+doi: 10.1051/0004-6361/201935470
+
+Kirk, J., Wheatley, P. J., Louden, T., et al. 2017, Monthly
+Notices of the Royal Astronomical Society, 468, 3907,
+doi: 10.1093/mnras/stx752
+
+Mukherjee, S., Sing, D. K., Fu, G., et al. 2025, Cloudy
+mornings and clear evenings on a giant extrasolar world,
+https://arxiv.org/abs/2505.10910
+
+22
+Murphy, M. M., Beatty, T. G., & Apai, D. 2024a, The
+Astrophysical Journal, 974, 179,
+doi: 10.3847/1538-4357/ad7114
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024b,
+Nature Astronomy, 8, 1562–1574,
+doi: 10.1038/s41550-024-02367-9
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2025,
+The Astronomical Journal, 170, 61,
+doi: 10.3847/1538-3881/addf38
+Naef, D., Mayor, M., Beuzit, J. L., et al. 2004, A&A, 414,
+351, doi: 10.1051/0004-6361:20034091
+Nasedkin, E., Mollière, P., & Blain, D. 2024, Journal of
+Open Source Software, 9, 5875, doi: 10.21105/joss.05875
+Niraula, P., de Wit, J., Hargreaves, R. J., Gordon, I. E., &
+Sousa-Silva, C. 2025, The Astrophysical Journal Letters,
+995, L66, doi: 10.3847/2041-8213/ae27c2
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16, doi: 10.1088/2041-8205/743/1/L16
+Ohno, K. 2024, The Astrophysical Journal, 977, 188,
+doi: 10.3847/1538-4357/ad8e67
+Parmentier, V., Fortney, J. J., Showman, A. P., Morley, C.,
+& Marley, M. S. 2016, The Astrophysical Journal, 828,
+22, doi: 10.3847/0004-637x/828/1/22
+Pepe, F., Cristiani, S., Rebolo, R., et al. 2021, A&A, 645,
+A96, doi: 10.1051/0004-6361/202038306
+Pérez, F., & Granger, B. E. 2007, Computing in Science &
+Engineering, 9, 21, doi: 10.1109/MCSE.2007.53
+Polanski, A. S., Crossfield, I. J. M., Howard, A. W.,
+Isaacson, H., & Rice, M. 2022, Research Notes of the
+AAS, 6, 155, doi: 10.3847/2515-5172/ac8676
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, Monthly Notices of the Royal Astronomical
+Society, 480, doi: 10.1093/mnras/sty1877
+Queloz, D., Mayor, M., Weber, L., et al. 2000, A&A, 354, 99
+Rauscher, E., & Menou, K. 2013, The Astrophysical
+Journal, 764, 103, doi: 10.1088/0004-637x/764/1/103
+Richard, C., Gordon, I. E., Rothman, L. S., et al. 2012,
+Journal of Quantitative Spectroscopy and Radiative
+Transfer, 113, doi: 10.1016/j.jqsrt.2011.11.004
+Richardson, L. J., Deming, D., Horning, K., Seager, S., &
+Harrington, J. 2007, Nature, 445, 892–895,
+doi: 10.1038/nature05636
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015,
+Journal of Astronomical Telescopes, Instruments, and
+Systems, Volume 1, id. 014003 (2015)., 1, 014003,
+doi: 10.1117/1.jatis.1.1.014003
+
+Rieke, M. J., Kelly, D., & Horner, S. 2005, Cryogenic
+Optical Systems and Instruments XI, 5904, 590401,
+doi: 10.1117/12.615554
+Rieke, M. J., Kelly, D. M., Misselt, K., et al. 2023,
+Publications of the Astronomical Society of the Pacific,
+135, 028001, doi: 10.1088/1538-3873/acac53
+Rosenthal, L. J., Fulton, B. J., Hirsch, L. A., et al. 2021,
+ApJS, 255, 8, doi: 10.3847/1538-4365/abe23c
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, The
+Astrophysical Journal, 699, 564–584,
+doi: 10.1088/0004-637x/699/1/564
+Showman, A. P., & Guillot, T. 2002, Astronomy and
+Astrophysics, 385, 166, doi: 10.1051/0004-6361:20020101
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068
+Speagle, J. S. 2020, Monthly Notices of the Royal
+Astronomical Society, 493, 3132,
+doi: 10.1093/mnras/staa278
+Stevenson, K. B., Harrington, J., Fortney, J. J., et al. 2012,
+ApJ, 754, 136, doi: 10.1088/0004-637X/754/2/136
+Stock, J. W., Kitzmann, D., Patzer, A. B. C., & Sedlmayr,
+E. 2018, MNRAS, 479, 865, doi: 10.1093/mnras/sty1531
+Verma, A., Goyal, J., Avarsekar, S., & Shukla, G. 2025,
+The Astronomical Journal, 170, 69,
+doi: 10.3847/1538-3881/addc5c
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Vogt, S. S., et al. 1994, Proc. SPIE Int. Soc. Opt. Eng.,
+2198, 362, doi: 10.1117/12.176725
+Welbanks, L., & Madhusudhan, N. 2019, The Astronomical
+Journal, 157, 206, doi: 10.3847/1538-3881/ab14de
+Wittenmyer, R. A., Welsh, W. F., Orosz, J. A., et al. 2005,
+ApJ, 632, 1157, doi: 10.1086/433176
+Woodgate, B. E., Kimble, R. A., Bowers, C. W., et al.
+1997, in Imaging Spectrometry III, ed. M. R. Descour &
+S. S. Shen, Vol. 3118, International Society for Optics
+and Photonics (SPIE), 2 – 12, doi: 10.1117/12.283820
+Xue, Q., Bean, J. L., Zhang, M., et al. 2024, The
+Astrophysical Journal Letters, 963, L5,
+doi: 10.3847/2041-8213/ad2682
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, Monthly Notices of the Royal
+Astronomical Society, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, Monthly Notices of the Royal Astronomical
+Society, 528, 3719, doi: 10.1093/mnras/stae148
+
+

@@ -1,0 +1,1791 @@
+Draft version December 2, 2026
+Typeset using LATEX twocolumn style in AASTeX7.0.1
+
+Recovering the Morning and Evening Limbs of WASP-94Ab from Its Limb-Averaged JWST
+Transmission Spectrum
+Tyler R. Fairnington ,1 Michael Radica ,1, ∗ Michael Zhang ,1 Eliza M.-R. Kempton ,1
+Jacob L. Bean ,1 Eva-Maria Ahrer ,2 Arjun B. Savel ,3, 4 and Pascal S. D’Andrea 5, 1
+1 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+
+arXiv:2609.20923v2 [astro-ph.EP] 30 Nov 2026
+
+2 Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+3 Astronomy Department, University of Maryland, College Park, 4296 Stadium Dr., College Park, MD 20742 USA
+4 Department of Astronomy, California Institute of Technology, 1200 E. California Blvd., Pasadena, CA 91125, USA
+5 Institute for Particle Physics and Astrophysics, ETH Zurich, CH-8093 Zurich, Switzerland
+
+ABSTRACT
+Recent JWST observations have revealed that the morning and evening limbs of the hot Jupiter
+WASP-94Ab have very different transmission spectra. An analysis of these resolved limb spectra
+yielded a metallicity more than an order of magnitude below that obtained from the limb-averaged
+spectrum, which calls into question the accuracy of traditional retrievals for heterogenous planets.
+Here we analyze the limb-averaged JWST NIRISS and NIRSpec transmission spectra of WASP-94Ab
+using both a standard one-temperature-profile (1-TP) retrieval with patchy clouds, and a new twotemperature-profile (2-TP) retrieval. The 2-TP retrieval assumes a linear combination of two atmospheric components that share the same bulk elemental composition but have independent thermal
+structures, chemistries, and aerosol properties. This model is implemented in PLATON 7.0, a JAXaccelerated code that is over 100 times faster than its predecessor, which is key to making the retrieval
+computationally tractable. The 2-TP model is favored over the 1-TP model (K ≃ 1.4 × 105 ) and
++30
+yields Zatm /Z⊙ = 13+10
+−5 , compared with 170−24 for the 1-TP model. This is broadly consistent with
+the 2.9+3.7
+−1.6 × solar that S. Mukherjee et al. (2026b) derived from NIRISS/SOSS limb spectra alone.
+The remaining offset likely reflects the additional constraints on carbon-bearing species from our NIRSpec/G395H data. The 2-TP retrieval predicts two, equally weighted components that reproduce the
+limb-resolved spectra across both instruments without prior knowledge of them. This work demonstrates that compositional information survives limb averaging for WASP-94Ab, suggesting that 2-TP
+retrievals can be used to identify limb-asymmetry and extend metallicity studies beyond the small set
+of planets amenable to limb-resolved spectroscopy.
+
+Keywords: Exoplanet atmospheres (487) — Transmission spectroscopy (2133) — Hot Jupiters (753)
+— Bayesian statistics (1900)
+1. INTRODUCTION
+
+Most transmission spectroscopy retrievals fit the spectrum of an exoplanet’s terminator with one atmospheric
+column (N. Madhusudhan 2018). Yet general circulation
+models of tidally locked giant planets predict substantial
+temperature differences and circulation across their atmospheres (e.g., A. P. Showman et al. 2009; E. Rauscher
+& K. Menou 2012; N. J. Mayne et al. 2017). Simulations
+Corresponding author: Tyler R. Fairnington
+tfairnington@uchicago.edu
+∗ NSERC Postdoctoral Fellow
+
+that include cloud formation additionally predict spatial
+variations in aerosol opacity (V. Parmentier et al. 2016;
+S. Lines et al. 2018; D. Powell et al. 2019; M. T. Roman et al. 2021), while coupled chemical and dynamical calculations demonstrate composition gradients and
+transport-driven disequilibrium (J. M. Mendonça et al.
+2018; M. Zamyatina et al. 2024). These gradients in atmospheric properties are predicted to occur along multiple spatial axes, e.g., from pole to equator, day to
+night, or east to west. The latter, in particular, has
+come to the fore in the JWST era, with multiple planets showing clear signatures of east-west (or “morningevening”) spectral differences through specialized time-
+
+2
+
+Fairnington et al.
+
+resolved transit analyses (N. Espinoza et al. 2024; M. M.
+Murphy et al. 2024; E.-M. Ahrer et al. 2025; G. Fu et al.
+2025; S. Mukherjee et al. 2026b).
+If significant spatial inhomogeneities exist, a single
+thermal profile, composition, and aerosol prescription
+cannot reliably represent the entire terminator. Standard 1-D single profile (1-TP) retrievals can consequently return biased atmospheric properties despite
+statistically acceptable fits, as multiple forward modeling studies showed in the lead-up to JWST (e.g., M. R.
+Line & V. Parmentier 2016; A. Caldas et al. 2019; R. J.
+MacDonald et al. 2020; M. C. Nixon & N. Madhusudhan 2022; W. Pluriel et al. 2022; L. Welbanks & N.
+Madhusudhan 2022). The remedies to this 1-D biasing
+problem proposed by the aforementioned studies have
+not yet been widely applied, likely due to the significant computational cost of retrieving simultaneously on
+a multi-component terminator. A notable exception is
+the M. R. Line & V. Parmentier (2016) patchy-cloud formulation, which is commonly used to fit for a simplified
+two-component atmosphere with clear and cloudy regions that share global temperature–pressure (TP) and
+abundance profiles.
+Instead of more complex retrievals, the emerging gold
+standard with JWST has been to make use of the shape
+of transit light curves to spatially resolve the distinct
+morning and evening terminators (e.g., N. Espinoza
+et al. 2024; M. M. Murphy et al. 2024, 2025; E.-M.
+Ahrer et al. 2025; G. Fu et al. 2025; S. Mukherjee et al.
+2026b). The hot Jupiter WASP-94Ab provides a particularly poignant example of the benefits of this approach.
+From a limb-resolved analysis of NIRISS/SOSS data, S.
+Mukherjee et al. (2026b, hereafter M26) inferred a colder
+morning limb almost completely muted by aerosols and
+a hotter evening limb rich in molecular features. Retrievals performed on the individual planetary limbs
+clearly demonstrate the 1-TP bias: their evening-limb
+retrieval returned a metallicity roughly 1.6 dex lower
+than that inferred from their traditional 1-TP retrieval
+of the limb-averaged spectrum.
+The M26 study poses a major challenge for transmission spectroscopy studies of exoplanet atmospheres.
+If the correct atmospheric metallicity can only be recovered from limb-resolved analyses for WASP-94Ab,
+then this is likely also true for other planets as well.
+Yet only a small subset of the highest S/N targets are
+amenable to such analyses because they require high
+precision sampling of the brief ingress and egress transit phases. A potential solution is found in the work
+of Z. Chen et al. (2025) who demonstrated that for a
+different planet, WASP-39b, the limb-averaged data retain distinct limb signals matching phase-resolved ob-
+
+servations when a two-component retrieval is performed
+(R. J. MacDonald et al. 2020; L. Welbanks & N. Madhusudhan 2022).
+In what follows, we extend the work of Z. Chen et al.
+(2025) and show that we are able to directly recover
+WASP-94Ab’s morning and evening limb spectra from
+its limb-averaged spectrum. Our “two-temperatureprofile” (2-TP) retrieval approach allows us to fit independently for the aerosol and thermal structure on
+two disparate regions of the planet, while enforcing a
+global set of underlying elemental abundances and deep
+atmosphere conditions. This highly multi-dimensional
+retrieval is enabled by a new JAX-optimized implementation of the PLATON retrieval code that is more than two
+orders of magnitude faster than its legacy implementation (M. Zhang et al. 2026).
+
+2. OBSERVATIONS AND DATA ANALYSIS
+
+2.1. Observations and Reduction
+We measured the limb-averaged transmission spectrum of WASP-94Ab by reanalyzing the NIRSpec/G395H transit observed on 2024 June 7 as part
+of GO 3154 (PI: E.-M. Ahrer) and the NIRISS/SOSS
+transit observed on 2024 October 11 in GO 5924 (PI:
+D. Sing). These observations were originally published
+in E.-M. Ahrer et al. (2025, hereafter A25) and M26,
+respectively.
+We re-reduced the uncalibrated detector products
+with exoTEDRF (M. Radica et al. 2023; A. D. Feinstein
+et al. 2023; M. Radica 2024), closely following the procedures of M. Radica et al. (2026). Crucially, instead
+of manually tuning many of the reduction parameters,
+we make use of an automated coordinate-descent optimization wrapper for exoTEDRF. The optimizer will be
+elaborated upon in full detail in Fairnington et al. (in
+prep.), but in short, it proceeds sequentially though reduction parameters, varying each in turn over a userdefined grid to determine the values that minimize the
+point-to-point scatter of the spectroscopic light curves.
+For the optimizable parameters, we select the jump detection threshold, trace and background mask widths
+during 1/f -correction, spatial and temporal outlier rejection thresholds during the bad pixel interpolation,
+and the extraction aperture width. The NIRSpec NRS1
+and NRS2 detectors are optimized independently. We
+use the scale-achromatic and median methods for the
+correction of 1/f noise in the NIRISS and NIRSpec observations respectively, and the time-domain cosmic rayflagging routine (M. Radica et al. 2024). We perform a
+box extraction with an aperture width of 32 pixels for
+NIRISS and 8 pixels for NIRSpec.
+
+Two Limbs from a Limb-averaged Spectrum
+Several zeroth-order sources and dispersed field-star
+traces contaminate the NIRISS detector. We use the
+accompanying F277W exposure to identify the zerothorder sources (e.g., M. Radica et al. 2023; M. FournierTondreau et al. 2024) and mask the affected regions following M26. Only a narrow interval of the second SOSS
+order remains uncontaminated, so we exclude that order
+altogether. The retained SOSS first order and G395H
+spectra span approximately 0.85–5.0 µm.
+2.2. Light Curve Analysis
+For each dataset, we first construct white-light curves
+to constrain the transit geometry. We model the planet
+with jaxoplanet (S. Hattori et al. 2025) and adopt the
+power-2 limb-darkening law, as it has been shown to produce superior fit quality over all other two-parameter
+laws, including the typically used quadratic variant
+(P. F. L. Maxted 2018; G. Morello et al. 2017). Priors on the limb-darkening coefficients are generated with
+ExoTiC-LD (D. Grant & H. Wakeford 2024) and the
+three-dimensional Stagger stellar-atmosphere grid (Z.
+Magic et al. 2015). We sample Teff , log g⋆ , and [Fe/H]⋆
+over their 5σ ranges and likelihood-weight the resulting coefficient distributions, thereby propagating stellarparameter uncertainties into the transit depths.
+The white-light fits include the mid-transit time t0 ,
+impact parameter b, total duration T14 , radius ratio
+Rp /R⋆ , two limb-darkening coefficients, the transit zero
+point, a linear trend with time, as well as a jitter term
+added in quadrature to the flux errors. We fix the orbital period to 3.9502001 days (A. Kokori et al. 2023).
+The spectroscopic fits hold (t0 , b, T14 ) at the white-light
+posterior medians and independently infer Rp /R⋆ and
+limb darkening parameters, as well as the zero point,
+slope in time, and jitter in each channel. The posteriors
+are sampled with the Hamiltonian Monte Carlo No-UTurn Sampler (M. D. Hoffman & A. Gelman 2014) implemented in NumPyro (D. Phan et al. 2019) using four
+chains with 1,500 tuning steps and 1,500 retained draws
+per chain.
+We bin both datasets to match the variable resolution
+of NIRSpec/PRISM (corresponding to a resolution of
+∼ 100 for NIRISS and ∼ 300–500 for NIRSpec) and fit
+the spectroscopic light curves directly at that resolution.
+This retains the broad molecular information while providing a consistent basis for future comparisons among
+instruments and targets.
+3. ATMOSPHERIC RETRIEVALS
+
+3.1. Atmospheric models
+We fit the limb-averaged spectrum with two models, a
+1-TP model with inhomogeneous aerosol treatment, and
+
+3
+
+a 2-TP model to model distinctly different planet terminators. The 1-TP model combines a clear and cloudy
+component that share a single TP profile, with their
+transit depths linearly combined with a relative contribution set by a fitted cloud-covering fraction (M. R. Line
+& V. Parmentier 2016). The 2-TP model instead gives
+each component its own TP profile and aerosol properties and combines their transit depths with a fitted
+weight (R. J. MacDonald et al. 2020; L. Welbanks & N.
+Madhusudhan 2022). Both approaches retain a shared
+metallicity and carbon-to-oxygen (C/O) ratio between
+component. In this study, we opt for modified chemical
+equilibrium retrievals (as described below), since freechemistry retrievals can result in biased abundances and
+thus biased metallicity constraints due to non-detections
+of potentially dominant species (e.g., CO), resulting in
+prior-dominated posteriors that can be orders of magnitude lower than their expected values (M. R. Line et al.
+2013; A. B. Savel et al. 2026; M. Radica et al. 2026).
+At each likelihood evaluation in the retrievals,
+FastChem (J. W. Stock et al. 2022) computes equilibrium abundances from the fitted metallicity and C/O
+ratio using the solar composition of M. Asplund et al.
+(2021). We independently fit a vertically constant SO2
+abundance, since it is a non-equilibrium photochemical
+product, in addition to the equilibrium chemistry parameters. We note that although SO2 is not a prominent opacity source in WASP-94Ab, its inclusion naturally extends our framework for use with colder planets
+where it not only may be present, but also be detectably
+different between terminators (e.g., WASP-39b; S.-M.
+Tsai et al. 2023).
+The full opacity set includes H2 O, CO2 , CO, CH4 , Na,
+K, H2 S, HCN, NH3 , and SO2 , together with H2 –H2 /H2 –
+He collision-induced absorption and Rayleigh scattering
+(O. L. Polyansky et al. 2018; S. N. Yurchenko et al. 2020;
+G. Li et al. 2015; S. N. Yurchenko et al. 2024; N. F.
+Allard et al. 2019, 2016; A. A. A. Azzam et al. 2016;
+R. J. Barber et al. 2014; P. A. Coles et al. 2019; D. S.
+Underwood et al. 2016; M. Zhang et al. 2025). Crosssections are sampled at R = 20,000 before integration
+over the observed bins. The transmission calculation follows spherical slant paths through 100 layers uniformly
+spaced in log P from 10−9 to 103 bar, with the planetary
+radius defined at 1 bar.
+Each atmospheric column adopts the irradiated
+pressure–temperature profile of T. Guillot (2010), for
+which we fit the limb temperature (Tirr ), visible-toinfrared opacity ratio (γ), internal temperature (Tint )
+and thermal opacity (κth ). Clouds and hazes enter
+through a cloud-top pressure (Pcloud ), scattering amplitude (Ascatt ) and scattering slope (s). We additionally
+
+4
+
+Fairnington et al.
+Table 1. Retrieval Priors
+Parameter
+
+Prior
+
+Model
+
+Mp /MJ
+Rp
+log10 (Zatm /Z⊙ )
+C/O
+Detector offset (ppm)
+log10 XSO2
+Tint (K)
+log10 [κth /(cm2 g−1 )]
+Tirr (K)
+log10 γ
+log10 (Pcloud /bar)
+log10 Ascatt
+s
+fcloud
+fcold
+
+N (0.456, 0.035)
+U (0.85, 1.15) × 1.58RJ
+U (−1, 3)
+U (0.1, 2.0)
+U (−1000, 1000)
+U (−12, −1)
+U (30, 630)
+U (−2, 0.5)
+U (300, 3000)
+U (−2, 0.5)
+U (−6, 3)
+U (−4, 8)
+U (−2, 15)
+U (0, 1)
+U (0, 1)
+
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+Both
+1-TP
+2-TP
+
+Note. N and U denote normal and uniform priors.
+
+fit the planet mass (Mp ), 1-bar radius (Rp ), metallicity,
+C/O and detector offsets.
+The 1-TP model adds a cloud covering fraction
+(fcloud ), linearly combining clear and cloudy spectra
+computed from a single thermal profile (M. R. Line &
+V. Parmentier 2016). The 2-TP model instead fits Tirr ,
+γ, the cloud and haze parameters, and an SO2 abundance for each limb, while sharing Tint and κth ; the
+two spectra are combined with a cold contribution fraction (fcold = 1 − fhot ). Sharing the deep-atmosphere
+parameters, which transmission spectroscopy scarcely
+probes, provides a physically motivated anchor, while
+the separate irradiation parameters let the columns diverge across the radiative pressures sampled by the data;
+their common elemental composition then yields different local equilibrium abundance profiles. We emphasize
+that these weights describe only the spectral mixture,
+and cannot constrain the latitudes and longitudes from
+which each component originates. We provide the priors
+in Table 1.
+We define SOSS as the reference transit-depth level
+and fit two additive offsets that place NRS1 and NRS2
+relative to it, each with a uniform ±1000 ppm prior. Because the NIRISS and NIRSpec visits were obtained four
+months apart, their joint interpretation assumes that the
+terminator’s spectral morphology remained stable between epochs. We also test a transit light source (TLS)
+contamination model (B. V. Rackham et al. 2018).
+These fits provide no evidence for stellar heterogeneity—
+consistent with the previous analyses—and including
+TLS contamination does not materially change the planetary inference. We therefore adopt the homogeneousphotosphere retrievals.
+
+Each atmospheric model is sampled with
+PyMultiNest (J. Buchner et al. 2014), using 1000
+live points (J. Skilling 2006; F. Feroz et al. 2009).
+We report the preference for 2-TP through the logevidence difference (∆ ln Z = ln Z2−TP − ln Z1−TP )
+and the Bayes factor (K = exp(∆ ln Z)). Finally, we
+performed 1-TP and 2-TP retrievals with a modified
+version of petitRADTRANS to test whether the metallicity shift depends on the radiative-transfer framework
+(Appendix A), but find that our conclusions remain
+unchanged.
+3.2. Accelerated retrieval implementation
+Both our 1-TP and 2-TP retrievals are implemented
+in PLATON 7.0, which replaces the NumPy calculations in
+PLATON 6.0 with a JAX implementation of the forward
+model and likelihood, enabling compilation and GPU
+execution (M. Zhang et al. 2026; J. Bradbury et al.
+2018). Moreover, we default to 32-bit floating point precision. Appendix B presents the numerical implementation and forward model parity tests. The speedups exceed a factor of 100 in every configuration benchmarked
+for this work, and they rise to several hundred in the
+fastest cases. The accelerated implementation is available in the public version of PLATON6 .
+This acceleration is especially consequential for the 2TP retrievals, where nested sampling repeatedly evaluates both atmospheric columns across a large parameter space. The broad-wavelength, 21-parameter retrieval completes in one day on an NVIDIA A100 GPU;
+applying the measured PLATON 6.0 evaluation time to
+the same likelihood count gives an estimated runtime
+with the NumPy version of 187 days. A consumer-grade
+RTX 5070 Ti completes the accelerated retrieval approximately 25% slower.
+4. RESULTS
+
+4.1. A 2-TP model is statistically favored over 1-TP
+The standard 1-TP retrieval fits the limb-averaged
+spectrum reasonably well (Figure 1a), but it returns a
++30
+metallicity of log10 (Zatm /Z⊙ ) = 2.23+0.07
+−0.07 , or 170−24 ×
+solar, which is difficult to reconcile with the planet’s interior structure. A metallicity this high would require
+an atmosphere more enriched in metals than the bulk
+interior, a configuration disfavored by interior-structure
+modeling (D. Thorngren & J. J. Fortney 2019). The
+2-TP retrieval relieves this tension: it is favored over
+the 1-TP model by ∆ ln Z ≃ 11.84, a Bayes factor
+of K ≃ 1.4 × 105 (1.4 × 105 : 1 odds) despite its
+6 https://github.com/ideasrule/platon/
+
+5
+
+600
+
+a
+
+b
+
+1-D (Z/Z 170)
+1.5-D (Z/Z 12.8)
+Limb-averaged spectrum
+
+5
+
+400
+
+4
+
+200
+
+3
+
+0
+
+2
+
+200
+
+1
+
+400
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength ( m)
+
+4.0
+
+4.5
+
+5.0
+
+Clearer component
+
+500
+0
+500
+1.0
+
+1.5
+
+2.0
+
+1
+
+0
+
+2
+
+log10 (Zatm/Z )
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength ( m)
+
+4.0
+
+4.5
+
+d
+
+Relative transit depth (ppm)
+
+1.5-D prediction
+Mukherjee et al.: NIRISS/SOSS
+Ahrer et al.: NIRSpec/G395H
+
+1000
+
+1000
+
+0
+
+Cloudier component
+
+c
+
+Relative transit depth (ppm)
+
+1-D
+1.5-D
+
+Posterior density
+
+Relative transit depth (ppm)
+
+Two Limbs from a Limb-averaged Spectrum
+
+5.0
+
+1.5-D prediction
+Mukherjee et al.: NIRISS/SOSS
+Ahrer et al.: NIRSpec/G395H
+
+1000
+500
+0
+500
+1000
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength ( m)
+
+4.0
+
+4.5
+
+5.0
+
+Figure 1. The limb-averaged analysis and its comparison with independently published reductions. Panel (a) shows the
+limb-averaged 0.85–5.0 µm NIRISS/SOSS and NIRSpec/G395H spectrum with the best-fitting 1-TP and 2-TP models. Panel
+(b) shows the corresponding atmospheric metallicity posteriors relative to the Sun. Panels (c) and (d) compare the clearer
+and cloudier components predicted by the limb-averaged 2-TP retrieval with the published NIRISS/SOSS limb spectra of M26
+(circles) and NIRSpec/G395H limb spectra of A25 (squares). We note that the limb-resolved spectra presented in panels c and
+d are not used in our retrievals, i.e., the red and blue models are not fits to the data shown in these panels, but rather the two
+components extracted directly from the spectrum plotted in panel a.
+
+six additional parameters, and it lowers the metallicity by more than an order of magnitude to 1.11+0.25
+−0.20 ,
+or 13+10
+×
+solar.
+We
+found
+the
+results
+are
+robust
+to
+−5
+the use of isothermal profiles instead of Guillot profiles, and when the two 2-TP components have separate
+thermal opacities, which both return unconstrained values; these tests and results are reported quantitatively
+in Appendix D. We show the joint posterior plots for
+both the 1-TP and 2-TP retrievals in Appendix Figures C1 and C2. The clear component’s temperature is
+well constrained, Thot = 1090+90
+−70 K at 1 mbar, whereas
+the aerosol-obscured component’s temperature only has
+an upper limit, which depends on the prior parameterization (Section 4.3). Because the metallicity and C/O
+
+are set by the clear component’s molecular features, this
+does not affect the inferred composition.
+A better fit and a more physically plausible value do
+not, on their own, establish that the 2-TP metallicity is correct, so we compare it against an independent
+benchmark. M26 retrieved on the NIRISS/SOSS spectra of the morning and evening limbs jointly and obtained [M/H] = 0.46 ± 0.36, or 2.9+3.7
+−1.6 × solar. Because
+that retrieval fits each limb’s absolute transit depth,
+we take it as the more reliable estimate of the planet’s
+true metallicity. Our 2-TP value lies within ∼ 1.6σ of
+this benchmark, while the 1-TP value differs by 4.8σ
+(Figure 2). The remaining offset between our 2-TP result and M26 is likely driven by our inclusion of NIR-
+
+6
+
+Fairnington et al.
+
+Spec/G395H alongside NIRISS/SOSS, which adds constraints on the carbon-bearing species (N. E. Batalha &
+M. R. Line 2017; L. Heinke et al. 2026).
+More fundamentally, only the low-metallicity solution is compatible with the limb-resolved data at all
+because a 1-TP atmosphere produces a single transmission spectrum by construction, and cannot simultaneously reproduce two limbs with different aerosol
+and thermal structure, whereas the two components of
+the 2-TP retrieval—obtained without any limb-resolved
+information—independently reproduce both limbs, as
+we show next.
+4.2. The 2-TP model components reproduce the
+limb-resolved spectra
+The 2-TP retrieval of the limb-averaged spectrum
+identifies a clearer component and a aerosol-muted component, with a scattering amplitude ∼3.3 dex larger
+than that of the warmer component. The two contribute
+in nearly equal measure, with fcold = 0.49+0.04
+−0.05 , consistent with one component arising from each terminator
+hemisphere.
+We next compare the two spectral components of our
+2-TP model to the published limb-resolved measurements from M26 and A25. For the comparison, we
+normalize each limb spectrum by removing the inversevariance-weighted mean (separately for NIRISS and
+NIRSpec) thereby preserving the spectral shape while
+removing any offset in the absolute transit depth. The
+clearer component reproduces the feature-rich evening
+limb across the full 0.85–5.0 µm range, including the
+H2 O bands measured with NIRISS and the CO2 and
+candidate CO absorption measured with G395H (χ2ν =
+1.10; Figure 1(c)). The cloudier component similarly
+reproduces the aerosol-muted morning limb across both
+instruments (χ2ν = 0.79; Figure 1(d)). Combined across
+both limbs and instruments, the predicted components
+fit the full limb-resolved dataset with χ2ν = 0.94.
+
+square of the density, is negligible; removing CIA leaves
+the spectrum unchanged. For the haze and gas opacities, an isothermal column has (A. Lecavelier des Etangs
+et al. 2008),
+dR(λ)
+,
+(1)
+d ln λ
+where R(λ) is the transit radius, H = kB T /(µmH g) and
+µ ≈ 2.6 is fixed by the shared composition. The slope
+therefore constrains only sH (K. Heng 2016), and s is
+a fitted parameter because condensates do not need to
+scatter with the Rayleigh slope (D. Kitzmann & K. Heng
+2018). The continuum level trades against Ascatt and the
+shared 1-bar radius Rp , and a larger Ascatt mutes any
+residual bands. The posterior show these degeneracies
+(Figure E1), where Tcold rises from ≲ 400 to ≳ 900 K at
+1 mbar, scold falls roughly as 1/T , Ascatt,cold rises by an
+order of magnitude, and Rp shrinks.
+The posterior disfavors warmer solutions once these
+degeneracies are driven to the edge of their priors. A
+warmer column has a larger scale height and therefore
+larger residual bands, so it needs a larger haze amplitude to stay featureless, and the shared Rp must shrink
+to hold the continuum level. Once the prior bounds
+are met, we obtain a 2σ upper limit of Tcold < 670 K
+at 1 mbar (Figure E1a). With Thot set by the molecular bands, the corresponding 2σ lower limit on the limb
+temperature contrast is ∆T > 390 K. There is no lower
+limit on Tcold , and the posterior median (≈ 450 K) reflects the 300 K lower bound of the Tirr prior. These
+limits are conditional on the haze parameterization and
+its priors. The limits on Tcold and ∆T are therefore covariant with the aerosol assumptions. We leave a treatment with physically motivated aeosol models to future
+work. The composition is unaffected as the metallicity
+and C/O are set by the clearer component’s bands and
+are uncorrelated with Tcold (Spearman ρ = −0.08 and
+−0.07).
+sH ≃
+
+5. DISCUSSION
+
+4.3. Constraints on the cloudier component’s
+properties
+
+5.1. Why one atmospheric column biases the
+composition
+
+Because the cloudier component is nearly featureless,
+it is worth asking whether our model connects it to a
+temperature at all. Its continuum and slope are produced by the parameteric haze, whose cross section is
+Ascatt times the Rayleigh cross section at λ0 = 1 µm,
+scaled as (λ/λ0 )−s . This also means the continuum and
+slope are not produced by collision-induced absorption
+(CIA) or the Rayleigh scattering from the gas. The haze
+cross section exceeds the gas Rayleigh cross section by
+∼ 106 and places the cloudier component’s slant photosphere near 1 µbar, where CIA, which scales with the
+
+Our retrieval results identify the driving factors behind the metallicity discrepancy between 1-TP and
+2-TP interpretations. Clouds transported through a
+hot Jupiter’s circulation can preferentially form or persist along the cooler limb, raise its effective continuum,
+and evaporate as material reaches warmer longitudes (V.
+Parmentier et al. 2016; M. Roman & E. Rauscher 2019;
+S. Lines et al. 2019; D. Powell et al. 2019; M. T. Roman et al. 2021; S. Mukherjee et al. 2026b). In WASP94Ab, the aerosol-muted component supplies the elevated, weakly structured continuum while the clearer
+
+7
+
+Two Limbs from a Limb-averaged Spectrum
+
+1-TP
+
+2.5 a
+
+2-TP cloudier
+
+2-TP clearer
+
+b
+
+2-TP shared
+
+c
+
+d
+
+[M/H]
+
+2
+1.5
+1
+0.5
+0.05
+6
+
+3
+
+0
+
+log10 (Pcloud/bar)
+
+3
+
+4
+
+0
+
+4
+
+log10 Ascatt
+
+8
+
+0.1
+
+0.3
+
+C/O
+
+0.5
+
+0.7 1.50
+
+1.55
+
+1.60
+
+Rp, 1 bar (RJ)
+
+1.65
+
+Figure 2. Joint posterior constraints from the limb-averaged spectrum. From (a) to (d), the panels show the opaque cloud-top
+pressure, haze-scattering amplitude, C/O, and 1-bar radius against metallicity. (a) and (b) compare the 1-TP model with the
+independently retrieved hot and cold components of the 2-TP model. The cold component requires substantially stronger haze
+scattering, whereas its gray cloud-top pressure remains weakly constrained because the haze already mutes the spectrum; a
+large Pcloud places the gray deck deep in the atmosphere and makes it spectrally irrelevant. C/O, radius, and metallicity are
+shared between the two components of the 2-TP model. Contours enclose 39.3% and 86.5% of the posterior probability. The
+dashed line in panel (d) represents the white-light planet radius.
+
+component contributes most of the molecular modulation. A 1-TP atmosphere must reproduce both signatures with one temperature-pressure profile and one
+cloud prescription, driving the solution toward a high
+mean molecular weight that reduces the scale height together with compensating shifts in radius and aerosol
+properties. This general pattern appears in the joint
+posteriors of both retrievals (Figure 2) Once the two
+chords are allowed with independent thermal and aerosol
+structures, the continuum and molecular bands can instead arise from different atmospheric regions—as shown
+by the pressure ranges probed by each component in
+Figure 3—and which provides an improved fit overall.
+Critically, WASP-94Ab is one of the few planets
+for which morning–evening asymmetry is independently
+confirmed via limb-resolved observations (S. Mukherjee
+et al. 2026b; E.-M. Ahrer et al. 2025). Because that
+asymmetry is already established as a ground truth, we
+can assert that the 2-TP retrieval’s preference for two
+atmospheric columns reflects a genuine physical feature
+of the planet, rather than a statistical artifact of the
+additional retrieval freedom.
+5.2. Limb-averaged spectra as predictors of limb
+asymmetry
+The limb-averaged retrieval constrains the shared
+composition and relative contributions of (any) two
+strongly contrasting atmospheric components.
+For
+tidally locked hot Jupiters, this is consistent with predictions that morning–evening asymmetries remain encoded in limb-averaged spectra (R. J. MacDonald et al.
+2020; L. Welbanks & N. Madhusudhan 2022). How-
+
+ever, recovering two distinct spectral components does
+not necessarily mean that they arise from morning and
+evening limbs (as opposed to, e.g., pole and equator).
+Furthermore, exchanging the locations of these components around the terminator leaves the limb-averaged
+spectrum unchanged.
+It is only through ingress- and egress-resolved analyses that the geometric information is added by breaking
+the degeneracy between the morning and evening limbs
+and measuring the absolute, wavelength-dependent radius contrast between them (N. Espinoza & K. Jones
+2021; K. Jones & N. Espinoza 2022; D. Grant & H. R.
+Wakeford 2023). Together, the two approaches (time
+resolved spectroscopy vs. the 2-TP retrievals developed
+in this work) point toward a practical observing strategy. Broad, limb-averaged spectra can first constrain
+composition and flag systems with statistical evidence
+for terminator asymmetry. Targeted ingress- and egressresolved analyses on high S/N data sets can then be used
+to assign the inferred components to individual limbs
+and test the predicted spectra directly.
+While this Letter was under review, S. Mukherjee
+et al. (2026a) published a complementary analysis of
+WASP-94Ab that incorporates the transit time-shift
+spectrum alongside the transmission spectrum. Consistent with our results, they find preference for two distinct limbs—one cloudier and one clearer. They infer
+a metallicity 0.8 dex lower than our 2-TP value, likely
+reflecting differences in retrieval setup (specifically, free
+chemistry versus our chemical-equilibrium framework;
+Section 3).
+
+8
+
+Fairnington et al.
+
+10 7
+
+(b)
+
+2-TP (cloudier)
+
+10 7
+10 5
+0.1
+
+10 3
+
+Below cloud top
+
+10 1
+
+10 5
+
+101
+10 9
+10 3
+
+0.01
+
+(c)
+
+2-TP (clearer)
+0.001
+
+10 7
+
+Pressure (bar)
+
+Pressure (bar)
+
+10 9
+
+1-TP
+2-TP (cloudier)
+2-TP (clearer)
+
+10 1
+
+10 5
+
+Normalized transmission contribution
+
+(a)
+
+Pressure (bar)
+
+10 9
+
+0.0001
+
+10 3
+10 1
+
+101
+
+500
+
+1000
+
+1500
+
+2000
+
+Temperature (K)
+
+2500
+
+101
+
+1
+
+Below cloud top
+2
+3
+4
+
+Wavelength ( m)
+
+5
+
+Figure 3. Thermal structures and pressure regions probed by the retrieved models. Panel (a) compares the posterior median
+pressure–temperature profiles of the 1-TP model and the cloudier and clearer components of the 2-TP model; shaded regions
+enclose the 68% credible intervals. Panels (b) and (c) show transmission contribution functions evaluated at the best-fitting
+2-TP solution. The upper boundary of each hatched region marks the component’s cloud top. White vertical strips mark gaps
+between the observed wavelength ranges.
+
+5.3. Implications for the transiting exoplanet
+population
+Most transmission spectroscopy studies fit a single,
+limb-averaged atmospheric column—the 1-TP retrieval.
+If morning–evening asymmetry is common among closein giant planets, as circulation models predict, then the
+metallicity, temperature, and cloud properties inferred
+from such fits could be biased for essentially any transiting planet. Here we show that our 2-TP retrievals can
+test for, and alleviate this bias in the benchmark case of
+WASP-94Ab. If this behavior generalizes, we argue for
+routinely testing 1-TP against 2-TP retrievals wherever
+accurate compositions are needed.
+The factor-of-13.1+8.4
+−5.9 abundance shift between 1-TP
+and 2-TP analyses is already large enough to change
+the formation context assigned to WASP-94Ab. Using
+[Fe/H]⋆ = 0.37±0.01 (S. G. Sousa et al. 2021) as a proxy
+for the host enrichment gives 5.6+4.6
+−2.2 × stellar in 2-TP
+and 73+15
+×
+stellar
+in
+1-TP.
+A
+log-linear
+fit to the Solar
+−12
+System giant-planet C/H enrichments compiled by S. K.
+Atreya et al. (2022) predicts approximately 5.7× stellar
+for WASP-94Ab (Mp = 0.456 ± 0.035 MJ ; Figure 4).
+The 2-TP result lies on that expectation, whereas the
+
+1-TP value is approximately 12.7 times higher, in clear
+tension with the solar system trend.
+The LExACoM compilation of JWST transmission
+spectra analyzed with 1-TP techniques (J. D. Lothringer
+et al. 2026) also contains several metallicity measurements that lie far from the Solar System relation. Our
+work demonstrates that at least some of the apparently
+metal-rich outliers may result partly from fitting an
+asymmetric terminator with a single atmospheric column. This does not imply that multidimensional retrievals will move every planet toward the solar system mass-metallicity relation, or even bias every atmosphere in the same direction. If terminator asymmetry varies systematically with temperature, gravity, or
+cloud regime, however, retrieval dimensionality could affect both the slope and scatter inferred for atmospheric
+mass–metallicity relations (R. J. MacDonald et al. 2020;
+L. Welbanks & N. Madhusudhan 2022). Comparative 1-TP and 2-TP reanalyses of the broad-wavelength
+JWST sample can test that possibility.
+
+Two Limbs from a Limb-averaged Spectrum
+6. CONCLUSIONS
+
+Our analysis of the 0.85–5.0 µm limb-averaged spectrum of WASP-94Ab leads to three main conclusions:
+• The limb-averaged spectrum favors the 2-TP retrieval over the 1-TP retrieval with a Bayes Factor
+of K = 1.4 × 105 , and lowers the inferred metallicity by over an order of magnitude from 170+30
+−24
+to 13+10
+−5 × solar. The 2-TP value resolves inconsistencies with bulk metallicity constraints from
+interior structure models (e.g., D. Thorngren &
+J. J. Fortney 2019) and also broadly agrees with
+the NIRISS-only limb-resolved result of M26.
+
+Atmospheric enrichment (Zatm/Z ⋆ )
+
+• Without using any limb-resolved data products,
+the 2-TP retrieval separates a clearer component from a cloudier component and reproduces
+the published evening- and morning-limb spectra
+across both NIRISS and NIRSpec (S. Mukherjee et al. 2026b; E.-M. Ahrer et al. 2025), with
+χ2ν = 1.10 and 0.79, respectively. The retrieval
+also constrains the cloudier component’s effective
+contribution to fcold = 0.49+0.04
+−0.05 , indicating that
+each component is consistent with representing a
+single hemisphere. The clearer component’s temperature is 1090+90
+−70 K at 1 mbar, but the aerosol-
+
+100
+
+U
+
+N
+
+10
+S
+
+1
+
+0.1
+
+J
+
+Solar System CH4 fit
+Solar System planets
+LExACoM: JWST transmission
+WASP-94Ab: PLATON 1-TP
+WASP-94Ab: PLATON 2-TP
+
+0.05
+
+0.1
+
+0.2
+
+0.5
+
+1
+
+9
+
+muted component is only bounded as an upper
+limit (< 670 K at 2σ, so ∆T > 390 K), which is
+conditional on the haze parameterizations and its
+prior ranges. The strong agreement between 2-TP
+and limb-resolved analyses demonstrates that the
+spectral signatures of terminator asymmetry can
+be recovered from the limb-averaged spectrum.
+• Our results demonstrate that it is possible to recover debiased metallicities that account for distinct two-limb spectra without requiring a phaseresolved analysis. This opens the door to metallicity studies of a much broader range of planets than the subset amenable to limb-resolved
+spectroscopy, ultimately enabling population-level
+studies.
+These calculations are made practical by PLATON 7.0,
+whose JAX-accelerated implementation reduces the fiducial 2-TP retrieval from an estimated 187 days to one
+day (on an NVIDIA A100 GPU). For WASP-94Ab, both
+the cloudy and clear components, as well as the lower
+metallicity first revealed by limb-resolved spectroscopy
+were present in the limb-averaged spectrum all along.
+DATA AND CODE AVAILABILITY
+The JWST observations are publicly available from
+the Mikulski Archive for Space Telescopes under programs GO 3154 and GO 5924. The data reduction
+pipeline can be found at https://github.com/radicamc/
+exoTEDRF. The accelerated 2-TP implementation of
+PLATON is available at https://github.com/ideasrule/
+platon/. The light-curve models use jaxoplanet, available at https://github.com/exoplanet-dev/jaxoplanet.
+Any further code is available upon reasonable request
+to the corresponding author. The reduced spectra, posterior samples used in this Letter and retrieval setup
+is available in a Zenodo repository https://zenodo.org/
+records/23247451.
+
+2
+
+Planet mass (MJ)
+
+Figure 4. Mass–metallicity context for WASP-94Ab and
+the current JWST transmission sample. Open circles show
+the Solar System CH4 -based C/H metallicities compiled by
+S. K. Atreya et al. (2022), with the black curve showing
+the fitted relation. Gray diamonds show individual JWST
+metallicity constraints from the LExACoM database (J. D.
+Lothringer et al. 2026), normalized by the corresponding
+host-star metallicity. Multiple entries for the same planet
+represent separate literature analyses. The empty and filled
+circle show the fiducial PLATON 1-TP and 2-TP interpretations of WASP-94Ab.
+
+ACKNOWLEDGMENTS
+This analysis was based on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The
+data were obtained from the Mikulski Archive for Space
+Telescopes at the Space Telescope Science Institute,
+which is operated by the Association of Universities
+for Research in Astronomy, Inc., under NASA contract
+NAS 5-03127. These observations are associated with
+programs GO 3154 and GO 5924.
+M.R. acknowledges support from a Natural Sciences
+and Engineering Research Council of Canada Postdoctoral Fellowship. T.R.F and E.M.-R.K. acknowledge
+
+10
+
+Fairnington et al.
+
+support from JWST program 5275, provided by NASA
+through a grant from the Space Telescope Science Institute.
+T.R.F thanks Evert Nasedkin for helpful conversations
+regarding the usage of petitRADTRANS.
+The data presented in this article were obtained from
+the Mikulski Archive for Space Telescopes (MAST)
+at the Space Telescope Science Institute.
+The
+specific observations analyzed can be accessed via
+doi:10.17909/1yms-w890.
+This work used Delta at the University of Illinois Urbana-Champaign through allocation PHY260183
+from the Advanced Cyberinfrastructure Coordination
+Ecosystem: Services & Support (ACCESS) program,
+which is supported by National Science Foundation grants 2138259, 2138286, 2138307, 2137603, and
+2138296 (T. J. Boerner et al. 2023).
+This work was completed in part with resources provided by the University of Chicago’s Research Computing Center.
+We acknowledge the use of A.I. tools (ChatGPT,
+Claude) for assistance in coding and refinement of ideas.
+The authors take all responsibility for the content presented in the paper and all text was human-written.
+AUTHOR CONTRIBUTIONS
+T.R.F. led the data analysis, including the reduction
+stages, the light curve fitting, the development of the
+2-TP retrieval configuration in PLATON 7.0, interpreta-
+
+tion of results, and manuscript development. M.R. assisted T.R.F. during the initial reductions of the data,
+including the use of the optimizer, provided guidance
+in light curve fitting, and contributed significantly to
+both the interpretation of the results and the subsequent
+manuscript. M.Z. led the development of PLATON 7.0,
+which is used as the backbone of the research conducted.
+E.M.-R.K. & J.L.B. supervised T.R.F. during the data
+analysis stages, assisted in the development of the 2TP configuration and interpretation of results, and contributed significantly to the writing of the manuscript.
+E.-M.A. modeled the independent limb-resolved spectra
+and provided feedback on the interpretation of the results. A.S. assisted in the retrieval configurations and
+contributed to the interpretation of asymmetries. P.S.D.
+led the initial development of the reduction optimizer
+framework. All authors read and approved the final
+manuscript.
+
+Software: astropy ( Astropy Collaboration et al.
+2013, 2018), exoTEDRF (M. Radica et al. 2023; A. D. Feinstein et al. 2023; M. Radica 2024), PLATON (M. Zhang
+et al. 2020, 2025; T. R. Fairnington et al. 2026), FastChem
+(J. W. Stock et al. 2022), jaxoplanet (S. Hattori et al.
+2025), jwst (H. Bushouse et al. 2023), matplotlib (J. D.
+Hunter 2007), numpy (C. R. Harris et al. 2020), NumPyro
+(D. Phan et al. 2019), PyMultiNest (J. Buchner et al.
+2014), scipy (P. Virtanen et al. 2020), Claude.ai Fable
+5 ( Anthropic 2026), ChatGPT 5.6 Sol ( OpenAI 2026)
+
+REFERENCES
+Ahrer, E.-M., Gandhi, S., Alderson, L., et al. 2025,
+MNRAS, 540, 2535, doi: 10.1093/mnras/staf819
+
+Atreya, S. K., Crida, A., Guillot, T., et al. 2022, arXiv
+e-prints, doi: 10.48550/arXiv.2205.06914
+
+Ahrer, E.-M., Gandhi, S., Alderson, L., et al. 2025,
+Monthly Notices of the Royal Astronomical Society, 540,
+2535, doi: 10.1093/mnras/staf819
+
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+
+Allard, N. F., Spiegelman, F., & Kielkopf, J. F. 2016, A&A,
+589, A21, doi: 10.1051/0004-6361/201628270
+
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+
+Allard, N. F., Spiegelman, F., Leininger, T., & Molliere, P.
+2019, A&A, 628, A120,
+doi: 10.1051/0004-6361/201935593
+
+Batalha, N. E., & Line, M. R. 2017, AJ, 153, 151,
+doi: 10.3847/1538-3881/aa5faa
+
+Anthropic. 2026, Claude (Claude Fable 5 version), Fable 5
+Anthropic. https://claude.ai
+Asplund, M., Amarsi, A. M., & Grevesse, N. 2021, A&A,
+653, A141, doi: 10.1051/0004-6361/202140445
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,
+et al. 2013, A&A, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Astropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M.,
+et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+
+Blain, D., Mollière, P., & Nasedkin, E. 2024, The Journal of
+Open Source Software, 9, 7028, doi: 10.21105/joss.07028
+Boerner, T. J., Deems, S., Furlani, T. R., Knuth, S. L., &
+Towns, J. 2023, ACCESS: Advancing Innovation: NSF’s
+Advanced Cyberinfrastructure Coordination Ecosystem:
+Services & Support,, In Practice and Experience in
+Advanced Research Computing 2023: Computing for the
+Common Good, 173–176 (Association for Computing
+Machinery, New York) New York, NY, USA: Association
+for Computing Machinery, doi: 10.1145/3569951.3597559
+
+Two Limbs from a Limb-averaged Spectrum
+Bradbury, J., Frostig, R., Hawkins, P., et al. 2018, JAX:
+composable transformations of Python+NumPy
+programs, 0.3.13 http://github.com/jax-ml/jax
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014,
+A&A, 564, A125, doi: 10.1051/0004-6361/201322971
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2023,
+JWST Calibration Pipeline, 1.12.3 Zenodo,
+doi: 10.5281/zenodo.8404029
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, A&A, 623,
+A161, doi: 10.1051/0004-6361/201834384
+Chen, Z., Ji, J., Chen, G., Yan, F., & Tan, X. 2025, The
+Astronomical Journal, 169, 294,
+doi: 10.3847/1538-3881/adc803
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 4638, doi: 10.1093/mnras/stz2778
+Espinoza, N., & Jones, K. 2021, AJ, 162, 165,
+doi: 10.3847/1538-3881/ac134d
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Fairnington, T. R., et al. 2026,
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M.,
+et al. 2024, Monthly Notices of the Royal Astronomical
+Society, 528, 3354, doi: 10.1093/mnras/stad3813
+Fu, G., Mukherjee, S., Stevenson, K. B., et al. 2025, The
+Astrophysical Journal Letters, 989, L17,
+doi: 10.3847/2041-8213/adf20f
+Grant, D., & Wakeford, H. 2024, The Journal of Open
+Source Software, 9, 6816, doi: 10.21105/joss.06816
+Grant, D., & Wakeford, H. R. 2023, MNRAS, 519, 5114,
+doi: 10.1093/mnras/stac3632
+Guillot, T. 2010, A&A, 520, A27,
+doi: 10.1051/0004-6361/200913396
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2
+Hattori, S., Garcia, L., Murray, C., et al. 2025,
+exoplanet-dev/jaxoplanet: Astronomical time series
+analysis with JAX, Zenodo,
+doi: 10.5281/zenodo.10736936
+Heinke, L., Min, M., Bouwman, J., et al. 2026, A&A, 710,
+A305, doi: 10.1051/0004-6361/202557839
+Heng, K. 2016, ApJL, 826, L16,
+doi: 10.3847/2041-8205/826/1/L16
+Hoffman, M. D., & Gelman, A. 2014, Journal of Machine
+Learning Research, 15, 1593
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+
+11
+
+Jones, K., & Espinoza, N. 2022, The Journal of Open
+Source Software, 7, 2382, doi: 10.21105/joss.02382
+Kitzmann, D., & Heng, K. 2018, MNRAS, 475, 94,
+doi: 10.1093/mnras/stx3141
+Kokori, A., et al. 2023, ApJS, 265, 4,
+doi: 10.3847/1538-4365/ac9da4
+Lecavelier des Etangs, A., Pont, F., Vidal-Madjar, A., &
+Sing, D. 2008, Astronomy & Astrophysics, 481, L83,
+doi: 10.1051/0004-6361:200809388
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+Line, M. R., & Parmentier, V. 2016, The Astrophysical
+Journal, 820, 78, doi: 10.3847/0004-637X/820/1/78
+Line, M. R., Wolf, A. S., Zhang, X., et al. 2013, ApJ, 775,
+137, doi: 10.1088/0004-637X/775/2/137
+Lines, S., Mayne, N. J., Manners, J., et al. 2019, MNRAS,
+488, 1332, doi: 10.1093/mnras/stz1788
+Lines, S., Manners, J., Mayne, N. J., et al. 2018, MNRAS,
+481, 194, doi: 10.1093/mnras/sty2275
+Lothringer, J. D., Lowson, N., & Fu, G. 2026, AJ, 171, 31,
+doi: 10.3847/1538-3881/ae1b8e
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020,
+ApJL, 893, L43, doi: 10.3847/2041-8213/ab8238
+Madhusudhan, N. 2018, in Handbook of Exoplanets, ed.
+H. J. Deeg & J. A. Belmonte, 104,
+doi: 10.1007/978-3-319-55333-7 104
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+A&A, 573, A90, doi: 10.1051/0004-6361/201423804
+Maxted, P. F. L. 2018, A&A, 616, A39,
+doi: 10.1051/0004-6361/201832944
+Mayne, N. J., Debras, F., Baraffe, I., et al. 2017, A&A, 604,
+A79, doi: 10.1051/0004-6361/201730465
+Mendonça, J. M., Tsai, S.-m., Malik, M., Grimm, S. L., &
+Heng, K. 2018, ApJ, 869, 107,
+doi: 10.3847/1538-4357/aaed23
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+Morello, G., Tsiaras, A., Howarth, I. D., & Homeier, D.
+2017, AJ, 154, 111, doi: 10.3847/1538-3881/aa8405
+Mukherjee, S., Welbanks, L., Fu, G., Sing, D. K., & Line,
+M. R. 2026a, The Astrophysical Journal Letters, 1011,
+L40, doi: 10.3847/2041-8213/aeb6af
+Mukherjee, S., Sing, D. K., Fu, G., et al. 2026b, Science,
+392, 858, doi: 10.1126/science.adx5903
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024,
+Nature Astronomy, 8, 1562,
+doi: 10.1038/s41550-024-02367-9
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2025,
+The Astronomical Journal, 170, 61,
+doi: 10.3847/1538-3881/addf38
+
+12
+
+Fairnington et al.
+
+Nasedkin, E., Mollière, P., & Blain, D. 2024, Journal of
+Open Source Software, 9, 5875, doi: 10.21105/joss.05875
+Nixon, M. C., & Madhusudhan, N. 2022, ApJ, 935, 73,
+doi: 10.3847/1538-4357/ac7c09
+OpenAI. 2026, ChatGPT (ChatGPT 5.6 Sol version), 5.6
+Sol OpenAI. https://chatgpt.com
+Parmentier, V., Fortney, J. J., Showman, A. P., Morley,
+C. V., & Marley, M. S. 2016, ApJ, 828, 22,
+doi: 10.3847/0004-637X/828/1/22
+Phan, D., Pradhan, N., & Jankowiak, M. 2019, arXiv
+e-prints, arXiv:1912.11554,
+doi: 10.48550/arXiv.1912.11554
+Pluriel, W., Zingales, T., Leconte, J., & Parmentier, V.
+2022, A&A, 658, A42, doi: 10.1051/0004-6361/202141943
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, ApJ,
+887, 170, doi: 10.3847/1538-4357/ab55d9
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+Radica, M. 2024, The Journal of Open Source Software, 9,
+6898, doi: 10.21105/joss.06898
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023,
+Monthly Notices of the Royal Astronomical Society, 524,
+835, doi: 10.1093/mnras/stad1762
+Radica, M., Coulombe, L.-P., Taylor, J., et al. 2024, The
+Astrophysical Journal Letters, 962, L20,
+doi: 10.3847/2041-8213/ad20e4
+Radica, M., Taylor, J., Rotman, Y., et al. 2026, The
+Astronomical Journal, 171, 314,
+doi: 10.3847/1538-3881/ae5b9f
+Rauscher, E., & Menou, K. 2012, ApJ, 750, 96,
+doi: 10.1088/0004-637X/750/2/96
+Roman, M., & Rauscher, E. 2019, The Astrophysical
+Journal, 872, 1, doi: 10.3847/1538-4357/aafdb5
+Roman, M. T., Kempton, E. M.-R., Rauscher, E., et al.
+2021, The Astrophysical Journal, 908, 101,
+doi: 10.3847/1538-4357/abd549
+
+Savel, A. B., Kempton, E. M. R., May, E. M., et al. 2026,
+Precise Determination of the Metallicity and C/O of
+WASP-39 b From a Single JWST Instrument Mode with
+Phase-Resolved Cross-Correlation Retrievals,
+https://arxiv.org/abs/2607.18409
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, The
+Astrophysical Journal, 699, 564,
+doi: 10.1088/0004-637X/699/1/564
+Skilling, J. 2006, Bayesian Analysis, 1, 833 ,
+doi: 10.1214/06-BA127
+Sousa, S. G., Adibekyan, V., Delgado-Mena, E., et al. 2021,
+A&A, 656, A53, doi: 10.1051/0004-6361/202141584
+Stock, J. W., Kitzmann, D., & Patzer, A. B. C. 2022,
+MNRAS, 517, 4070, doi: 10.1093/mnras/stac2623
+Thorngren, D., & Fortney, J. J. 2019, The Astrophysical
+Journal, 874, L31, doi: 10.3847/2041-8213/ab1137
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Welbanks, L., & Madhusudhan, N. 2022, ApJ, 933, 79,
+doi: 10.3847/1538-4357/ac6df1
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, Monthly Notices of the Royal Astronomical
+Society, 528, 3719, doi: 10.1093/mnras/stae148
+Zamyatina, M., Christie, D. A., Hébrard, E., et al. 2024,
+Monthly Notices of the Royal Astronomical Society, 529,
+1776, doi: 10.1093/mnras/stae600
+Zhang, M., Chachan, Y., Kempton, E. M.-R., Knutson,
+H. A., & Chang, W. H. 2020, ApJ, 899, 27,
+doi: 10.3847/1538-4357/aba1e6
+Zhang, M., Fairnington, T., Chachan, Y., et al. 2026,
+PLATON 7: An ultra-fast exoplanet atmospheric
+retrieval code, https://arxiv.org/abs/2611.26680
+Zhang, M., Paragas, K., Bean, J. L., et al. 2025, AJ, 169,
+38, doi: 10.3847/1538-3881/ad8cd2
+
+13
+
+Two Limbs from a Limb-averaged Spectrum
+APPENDIX
+
+A. CROSS-CODE RADIATIVE-TRANSFER CHECK
+
+600
+
+a
+
+400
+
+b
+
+PLATON 1-TP
+PLATON 2-TP
+pRT 1-TP
+pRT 2-TP
+Full-transit data
+
+PLATON 1-TP
+PLATON 2-TP
+pRT 1-TP
+pRT 2-TP
+
+5
+4
+
+Posterior density
+
+Relative transit depth (ppm)
+
+We repeated the full-spectrum retrievals with a modified branch of the petitRADTRANS (pRT) radiative transfer
+code (P. Mollière et al. 2019; D. Blain et al. 2024; E. Nasedkin et al. 2024). This check uses the same limb-averaged
+spectrum, 1- and 2-TP structures, equilibrium-chemistry assumption, and fitted species, as well as the same 1–layer
+pressure grid (10−9 –103 bar), 1-bar reference radius, and 1/r2 gravity. We use the line-by-line opacity cross-sections
+at R = 20,000 to match the PLATON implementation. Both codes compute the transit radius from slant optical depths
+through spherical shells, treating scattering as pure extinction. They differ in their equilibrium-chemistry solver,
+opacity tables, and aerosol–opacity parameterizations, and in three numerical details: the hydrostatic integration, the
+quadrature of the annulus area, and how the opaque cloud deck is placed on the pressure grid. The comparison is
++10
+therefore a test of robustness across codes. The pRT solution gives Zatm /Z⊙ = 6.8+3.6
+−2.0 , compared with 13−5 from
++30
++18
+PLATON; both are far below their respective 1-TP values of 170−24 for PLATON and 112−16 for pRT (Figure A1). The
+best fit has χ2 = 482.8, modestly worse than χ2 = 479.1 for PLATON. The cross-code calculation thus supports the the
+conclusions of this paper preferring the low metallicity solution.
+
+200
+
+3
+
+0
+
+2
+
+200
+
+1
+
+400
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Wavelength ( m)
+
+4.0
+
+4.5
+
+5.0
+
+0
+
+1
+
+2
+
+0
+
+log10 (Zatm/Z )
+
+Figure A1. Cross-code robustness check. Panel (a) compares the best-fitting 2-TP transmission spectra from PLATON and pRT
+for the same retained limb-averaged data. Panel (b) compares their atmospheric-metallicity posteriors with the 1-TP PLATON
+and pRT posteriors shown as the dashed curves. Both 2-TP radiative-transfer calculations strongly prefer the low metallicity of
+the 2-TP solution.
+
+B. NUMERICAL VALIDATION OF PLATON 7.0
+
+We evaluate the legacy PLATON 6.0 and 32-bit JAX calculations at identical parameter states from the fiducial WASP94Ab two-component retrieval. At the saved best fit, the two spectra differ by an RMS of 0.0022 ppm and a maximum
+of 0.0066 ppm across the 316 wavelength bins. The largest discrepancy is 3 × 10−4 of the measurement uncertainty in
+the same bin (Figure B1).
+We test the inference itself by selecting 1000 evenly spaced draws from the equal-weight PLATON 7.0 posterior and
+reevaluating every draw with the legacy likelihood. All selected states are valid in both implementations. We assign
+each draw an importance weight proportional to exp(ln L6.0 − ln L7.0 ), yielding the metallicity posterior expected
+from the legacy calculation without repeating the nested-sampling run. The reweighted posterior retains an effectivesample fraction within 1 × 10−4 of 1 and shifts the metallicity mean by only 3.08 × 10−5 posterior standard deviations.
+Numerical precision therefore has a negligible effect on either the spectrum or the inferred metallicity.
+
+14
+
+Fairnington et al.
+
+a
+
+Relative transit depth (ppm)
+
+600
+
+PLATON 6.0
+PLATON 7.0
+Full-transit data
+
+400
+200
+0
+200
+400
+
+6.0 7.0
+(ppm)
+
+0.005 b
+0.000
+RMS = 0.0022 ppm, max| | = 0.0066 ppm
+
+0.005
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+
+Figure B1. Numerical validation of PLATON 7.0 for the fiducial WASP-94Ab two-component retrieval. The upper panel
+compares the measured limb-averaged spectrum with the PLATON 6.0 and 7.0 calculations evaluated at identical saved best-fitting
+parameters. The lower panel shows their wavelength-dependent difference and reports its RMS and maximum absolute value.
+
+log10 (Z/Z ) = 2.23+0.07
+0.07
+
+log10 (Z/Z ) = 1.11+0.25
+0.20
+
+C/O = 0.11+0.01
+0.01
+
+0.4
+
+5
+
+35
+
+Tcloudier < 670 K (2 )
+
+00
+
+00
+
+80
+0
+60
+0
+
+Tclearer = 1090+90
+70 K
+
+14
+
+00
+
+12
+
+10
+
+50
+
+35
+
+T1 mbar (K)
+
+12
+00
+
+log10 (Z/Z )
+
+C/O
+
+Tcloudier (K)
+
+14
+00
+
+12
+00
+
+10
+00
+
+80
+0
+
+60
+0
+
+40
+0
+
+5
+0.4
+
+0
+0.3
+
+5
+0.1
+
+1.6
+
+1.2
+
+0.8
+
+10
+00
+
+Figure C1. Posteriors of the metallicity, C/O, and
+temperature for the fiducial 1-TP retrieval. The temperature is evaluated at 0.1 mbar from the Guillot
+profile of each posterior sample. The panel titles
+provide the median and 68% credible intervals, with
+dashed lines marking the 16th, 50th and 84th percentiles, and the contours enclosing 39.3% and 86.5%
+probabilities.
+
+Tclearer (K)
+
+14
+00
+
+C/O
+
+0.1
+
+20
+
+0.1
+
+05
+
+0.1
+
+0
+2.4
+
+0.1
+
+5
+2.2
+
+0
+2.1
+
+log10 (Z/Z )
+
+40
+0
+
+Tcloudier (K)
+
+00
+
+10
+
+00
+
+12
+
+T1 mbar (K)
+
+14
+
+00
+
+0.1
+
+5
+
+0.1
+
+05
+
+T1 mbar = 1000+90
+80 K
+
+0.3
+
+0
+
+0.1
+
+20
+
+C/O
+
+0.1
+
+C/O
+
+0.1
+
+50
+
+C/O = 0.26+0.11
+0.10
+
+Tclearer (K)
+
+Figure C2. Same as Figure C1 but for the 2-TP retrieval.
+
+15
+
+Two Limbs from a Limb-averaged Spectrum
+Table D1. Sensitivity Tests
+2-TP retrieval
+Guillot, shared κth (fiducial)
+
+∆ ln Z
+
+log10 (Zatm /Z⊙ )
+
+C/O
+
+Thot (K)
+
+Tcold (K)
+
+fcold
+
+0
+
+1.11+0.25
+−0.20
+1.12+0.26
+−0.22
+0.98+0.29
+−0.20
+
+0.26+0.11
+−0.10
+0.25+0.11
+−0.09
+0.29+0.10
+−0.10
+
+1090+90
+−70
+1080+100
+−80
+1110+90
+−60
+
+< 670
+
+0.49+0.04
+−0.05
+
+< 710
+
+0.49+0.05
+−0.05
+
+< 780
+
+0.47+0.05
+−0.05
+
+Guillot, separate κth
+
++0.17 ± 0.25
+
+Isothermal
+
+−0.79 ± 0.25
+
+Note. Values are posterior medians with 68% credible intervals, except for Tcold , which is the 2σ upper limit. Temperatures are evaluated
+at 1 mbar, and ∆ ln Z is relative to the fiducial retrieval.
+
+C. JOINT POSTERIOR DISTRIBUTIONS
+
+Figures C1 and C2 show the posteriors of the metallicity, C/O, and temperature for the fiducial 1-TP and 2-TP
+retrieval. Because the full posteriors have high dimensionality, we provide the full plots of every fitted parameter as
+vector PDFs in the Zenodo repository (https://zenodo.org/records/23247451).
+D. SENSITIVITY TESTS
+
+We test two choices in the TP structure of the 2-TP model: sharing the thermal opacity between the components,
+and the Guillot profile itself. Table D1 compares these tests with the fiducial results.
+Tint should naturally be shared as it sets the deep atmosphere common to both limbs, whereas sharing κth is less
+clearly justified. We performed the analysis with a per-limb κth . The cloudier component’s opacity spans nearly its
+entire prior (−1.9 < log10 κth < 0.3 at 2σ, against a prior of −2 to 0.5), and the clearer component’s is only weakly
+constrained (−1.9 to 0), as is when it is shared (−1.9 to −0.2). The metallicity, C/O, temperatures of each limb and
+other parameters are all unchanged, and the evidence does not favor the additional parameter, so we retain a single
+shared κth .
+Another question is whether the choice in temperature profile drastically changes our inference. To this extent, we
+also tested isothermal profiles, which gives a slightly warmer clear component temperature (Thot = 1110+90
+−60 K) and
++0.29
+the metallicity slightly lower ([M/H] = 0.98−0.20
+), both within 1σ of the fiducial values. The Guillot model is only
+preferred by ∆ ln Z ≈ 1, but we retain it as the fiducial model since it ties both limbs to a common deep atmosphere
+and can include a quench pressure where CH4 is depleted. The 1-TP retrieval is also insensitive to the profile, with an
+isothermal giving [M/H] = 2.23 ± 0.06 and C/O= 0.11 ± 0.01, and the isothermal 2-TP model heavily favored. The
+metallicity bias therefore does not depend on the choice of profile.
+The quantity most sensitive to these choices is the cloudier component’s temperature upper limit, which goes from
+Tcold < 670 K in the fiducial run to < 710 K with separate opacities and < 780 K with isothermal profiles (2σ). This
+is expected given the limit is set by model assumptions (Section 4.3).
+E. CLOUDIER-COMPONENT TEMPERATURE
+
+Figure E1 compares the posterior of the cloudier component’s 1-mbar temperature with its prior, and shows how
+the haze and radius parameters move with that temperature in the fiducial 2-TP posterior (Section 4.3).
+
+16
+
+1.0
+
+(a)
+2 upper
+limit (670 K)
+
+0.5
+0.0
+4 (b)
+
+scloudier
+
+Posterior density
+
+Fairnington et al.
+
+Constant sH
+
+2
+
+log10 Ascatt, cloudier
+
+0 gray haze (s = 0)
+8
+
+(c)
+
+prior edge
+
+7
+6
+
+Rp (RJ)
+
+5
+1.600 (d)
+1.575
+1.550
+300 400 500 600 700 800 900 1000
+
+Cloudier-component temperature at 1 mbar (K)
+Figure E1. The cloudier component’s temperature in the fiducial 2-TP retrieval. (a) Posterior of Tcold at 1mbar (solid) with
+the 2σ upper limit (dash-dotted). (b–d) Posterior median and 1σ intervals of scold , log10 Ascatt,cold and Rp in 100 K bins of Tcold .
+The dotted curve in (b) keeps sH fixed (s ∝ 1/T ); dashed lines mark a gray haze in (b) and the upper bound of the amplitude
+prior in (c).
+
+

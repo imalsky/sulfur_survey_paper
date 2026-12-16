@@ -1,0 +1,5694 @@
+Draft version April 22, 2025
+Typeset using LATEX twocolumn style in AASTeX631
+
+Detection of H2 O and CO2 in the Atmosphere of the Hot Super-Neptune WASP-166b with JWST
+Andrew W. Mayo,1 Charles D. Fortenbach,1 Dana R. Louie,2, 3, 4 Courtney D. Dressing,5
+Emma V. Turtelboom,5 Steven Giacalone,6, ∗ and Caleb K. Harada5, †
+1 Department of Physics and Astronomy, San Francisco State University, San Francisco, CA 94132, USA
+2 Catholic University of America, Department of Physics, Washington, DC, 20064, USA
+
+arXiv:2501.00609v2 [astro-ph.EP] 18 Apr 2025
+
+3 Exoplanets and Stellar Astrophysics Laboratory (Code 667), NASA Goddard Space Flight Center, Greenbelt, MD 20771, USA
+4 Center for Research and Exploration in Space Science and Technology II, NASA/GSFC, Greenbelt, MD 20771, USA
+5 Department of Astronomy, University of California, Berkeley, Berkeley, CA 94720, USA
+6 Department of Astronomy, California Institute of Technology, Pasadena, CA 91125, USA
+
+ABSTRACT
+We characterize the atmosphere of the hot super-Neptune WASP-166b (P = 5.44 d, Rp = 6.9 ± 0.3
+R⊕ , Mp = 32.1 ± 1.6 M⊕ , Teq = 1270 ± 30 K) orbiting an F9V star using JWST transmission
+spectroscopy with NIRISS and NIRSpec (0.85 − 5.17 µm). With this broad wavelength range, NIRISS
+provides strong constraints on H2 O and clouds (where NIRSpec performs poorly) while NIRSpec
+captures CO2 and NH3 (where NIRISS performs poorly). Our POSEIDON free chemistry retrievals
+confirm the detection of H2 O (15.2σ significance) and detect CO2 (14.7σ) for the first time. We
+also find a possible hint of NH3 (2.3σ) and an intermediate pressure cloud deck (2.6σ). Finally,
+we report inconclusive support for the presence of SO2 , CO, and Na, as well as non-detections of
+CH4 , C2 H2 , HCN, H2 S, and K. We verify our results using a TauREx free chemistry retrieval. We
+also measure with POSEIDON equilibrium chemistry retrievals a superstellar planetary atmospheric
++18
++0.078
+metallicity (log(Z) = 1.57+0.17
+−0.18 , Z = 37−13 ) and planetary C/O ratio (C/O = 0.282−0.053 ) consistent
+with the stellar C/O ratio (C/O∗ = 0.41 ± 0.08). These results are compatible with various planetary
+formation pathways, especially those that include planetesimal accretion followed by core erosion or
+photoevaporation. WASP-166b also resides near the edge of the Hot Neptune Desert, a scarcity
+of intermediate-sized planets at high insolation fluxes; thus, these results and further atmospheric
+observations of Hot Neptunes will help determine the driving processes in the formation of the Hot
+Neptune Desert.
+
+Keywords: Exoplanets, Exoplanet Astronomy, Transmission Spectroscopy, James Webb Space Telescope, Exoplanet Atmospheric Composition, Hot Neptunes
+1. INTRODUCTION
+
+Although more than 5000 exoplanets have been detected to date, only a small fraction have had any constituents of their atmospheres measured. According to
+the NASA Exoplanet Archive (accessed 2025 Mar 24),
+less than 5% of known exoplanets have an observed planetary spectrum of 5 or more points. And yet, exoplanet
+atmospheres are quickly becoming one of the most fruitful areas of study for understanding planet formation
+and evolution.
+∗ NSF Astronomy and Astrophysics Postdoctoral Fellow
+† NSF Graduate Research Fellow
+
+Conducting transmission spectroscopy with JWST
+has opened the door to placing firm atmospheric constraints on the smallest observed planets to date, including a rare class of planets called Hot Neptunes. Hot
+Neptunes, as their name would suggest, are planets of
+intermediate radii (∼ 1.5 − 7.5 R⊕ ) found at high insolation fluxes (≳ 400 S⊕ ). Hot Neptunes, even those
+with similar bulk properties, can exhibit a wide variety
+of atmospheric features and compositions. (We discuss
+other Hot Neptunes and planets similar to WASP-166b
+in Sections 5.2 and 5.3 and present a list of key planetary
+parameters and atmospheric properties in Table 10.)
+
+2
+
+Mayo et al.
+
+Figure 1. Insolation flux versus planet mass, with the Hot
+Neptune Desert (Mazeh et al. 2016) labeled on the left. Small
+black dots are confirmed exoplanets; large dots colored by
+planet radius are confirmed planets with mass (or Msin(i))
+and radius uncertainties < 10% and bright host stars (J < 9).
+A rough outline of the Hot Neptune Desert is designated by
+the gray triangular region (to guide the eye only, not to serve
+as a sharp delineation). WASP-166b (large and labeled “W”)
+is on the edge of the desert. LTT 9779b (“L”) is deep within
+the desert and labeled for comparison; see Section 5.2 for
+further discussion.
+
+In this paper we present the results of an atmospheric
+analysis of WASP-166b, a.k.a. Catalineta1 , a hot, puffy
+super-Neptune (P = 5.44 d, Rp = 6.9 ± 0.3 R⊕ , Mp =
+32.1±1.6 M⊕ ; Hellier et al. 2019; Doyle et al. 2022). This
+planet orbits the F9V star WASP-166 (M∗ = 1.19±0.06
+M⊙ , R∗ = 1.22 ± 0.06 R⊙ , Teff = 6050 ± 50 K; Hellier
+et al. 2019), a.k.a. Filetdor1 . WASP-166b is located at
+the edge of the Hot Neptune Desert (Mazeh et al. 2016),
+a region of parameter space at high insolation flux and
+intermediate planet radii that is very sparsely populated
+(see Figure 1).
+WASP-166b was originally detected in transit photometry collected by the Wide Angle Search for Planets
+(WASP) survey over 2006-2012. It was then followed up
+with a radial velocity (RV) mass measurement and confirmation from CORALIE and HARPS over 2014-2018
+(Hellier et al. 2019; see Table 1). Bryant et al. (2020)
+analyzed additional transits of WASP-166b collected in
+February 2019 with the Next Generation Transit Survey
+(NGTS) and the Transiting Exoplanet Survey Satellite
+(TESS) in order to further refine the transit ephemeris
+and planet radius.
+1 https://wasp-planets.net/2023/06/25/
+
+the-iau-names-more-wasp-exoplanets/
+
+The first report of an atmospheric constituent
+for WASP-166b came from Seidel et al. (2020),
+who reported a tentative (3.4σ) detection of neutral
+sodium through ground-based HARPS transmission
+spectroscopy. This result was subsequently confirmed
+(7.3σ) with additional ground-based transmission spectroscopy from ESPRESSO (Seidel et al. 2022), helping
+demonstrate the planet’s suitability for additional atmospheric characterization. Both studies focused on the Na
+I doublet at 588.9950 and 589.5924 nm. The prominence
+of this doublet is extremely sensitive to even small quantities of sodium, and thus all prior sodium detections
+have been accomplished through observations of the Na
+I doublet (Charbonneau et al. 2002; Redfield et al. 2008;
+Nikolov et al. 2016; Sing et al. 2016; Casasayas-Barris
+et al. 2017, 2019; Wyttenbach et al. 2017; Chen et al.
+2018, 2020; Jensen et al. 2018; Deibert et al. 2019; Hoeijmakers et al. 2019; Seidel et al. 2019; Cabot et al.
+2020). Those same ESPRESSO observations were used
+by Doyle et al. (2022) to employ the reloaded Rossiter
+McLaughlin technique (Cegla et al. 2016) to measure
+the sky-projected star-planet obliquity; they found the
+planet orbit to be well aligned with the stellar spin axis
+(λ = −15.52+2.85
+−2.76 degrees). Further analysis of the same
+ESPRESSO observations led to a tentative detection of
+water vapor, with Lafarga et al. (2023) finding that models with intermediate water vapor abundances and cloud
+deck pressures were preferred at 4σ significance or better.
+We present here the first observations of WASP-166b
+with JWST, a near infrared (NIR) transmission spectrum that we reduce and analyze with the goal of constraining molecular abundances, detecting atmospheric
+features, and estimating the atmospheric metallicity and
+C/O ratio. This is the first publication providing a thorough description of the NIRSpec G395M transmission
+spectroscopy data reduction process, and demonstrating the combination of NIRSpec G395M with NIRISS
+SOSS. Our analysis of these data allows us to investigate the formation pathway of WASP-166b and explore
+the origins of planets inside or near the boundary of the
+Hot Neptune Desert.
+In Section 2, we present our observations of WASP166b. In Section 3, we summarize our data reduction
+procedure, reserving full descriptions for Appendices A
+(NIRSpec) and B (NIRISS). We then discuss our atmospheric modeling and retrievals in Section 4. We verify
+our results and explore various aspects of our analysis
+with additional retrievals, which we present and discuss
+in Appendix C for free chemistry and Appendix D for
+equilibrium chemistry. Then, we discuss how our results compare to prior observations of WASP-166b and
+
+3
+
+WASP-166b
+Table 1. System parameters used in this paper. (1) Hellier et al. (2019), (2) Doyle et al. (2022).
+Parameter
+WASP-166
+M∗ (M⊙ )
+R∗ (R⊙ )
+Teff (K)
+log g∗ (log10 (cm/s2 ))
+[Fe/H]
+Distance (pc)
+WASP-166b
+P (days)
+t0 (BJD-2457000)
+a/R∗
+i (deg)
+Rp (RJup )
+Mp (MJup )
+Teq (K)a
+e
+ω (◦ )
+
+a
+
+Value
+
+Reference
+
+1.19 ± 0.06
+1.22 ± 0.06
+6050 ± 50
+4.5 ± 0.1
+0.19 ± 0.05
+113 ± 1
+
+(1)
+(1)
+(1)
+(1)
+(1)
+(1)
+
+5.44354215+0.00000307
+−0.00000297
+1524.40869201+0.00030021
+−0.00029559
+11.83+0.29
+−0.68
+88.85+0.74
+−0.94
+0.6155+0.0306
+−0.0307
+0.101 ± 0.005
+1270 ± 30
+0
+90
+
+(2)
+(2)
+(2)
+(2)
+(2)
+(1)
+(1)
+(1)
+(1)
+
+Equilibrium temperature (Teq ) calculated assuming zero
+albedo and efficient heat redistribution
+
+other Hot Neptunes in Section 5. Finally, we present
+our overall summary and conclusions in Section 6.
+2. OBSERVATIONS
+
+We observed two transits of WASP-166b as part of
+JWST Cycle 1 General Observer (GO) program 2062
+(PI: Mayo, Co-PI: Dressing). The first observation
+was obtained on 31 Dec 2023 at 03:59 - 12:54 UTC
+with the Near Infrared Imager and Slitless Spectrograph
+(NIRISS; Albert et al. 2023; Doyon et al. 2023). It was
+collected in Single Object Slitless Spectroscopy (SOSS)
+mode covering a wavelength range of 0.85 to 2.81 µm
+across Order 1 at a native Spectral Resolving Power (R)
+of ∼ 650 at 1.25 µm.
+The NIRISS SOSS science observation employed the
+GR700XD grism combined with the clear filter, making
+use of the SUBSTRIP96 subarray (2048 columns by 96
+rows). Use of the larger SUBSTRIP256 subarray was
+not feasible for our observations because the brightness
+of the host star, WASP-166, would saturate the detector in this configuration. Instead, we used the SUBSTRIP96 subarray in the NISRAPID read mode. This
+subarray does not adequately capture the shorter wavelength, Order 2 spectral trace, so our observations were
+limited to the Order 1 wavelength range. The transit
+observation comprised 4836 integrations, with 2 groups
+per integration. Our effective exposure time during the
+observational window was 21413.808 s, yielding an effec-
+
+tive integration time of 4.428 s (21413.808/4836). We
+added a recommended GR700XD/F277W exposure following our science exposure,2 which included a total of
+20 integrations, with 2 groups per integration.
+The second observation was obtained on 16 Jan 2024
+at 12:06 - 21:01 UTC with the Near Infrared Spectrograph (NIRSpec; Jakobsen et al. 2022; Birkmann et al.
+2022; Böker et al. 2023; Espinoza et al. 2023). It was collected in the Bright Object Time Series (BOTS) mode
+using the G395M grating and F290LP filter, covering a
+wavelength range from 2.80 to 5.17 µm with R ∼ 1000
+at 3.95 µm.
+The NIRSpec data were taken using the 1.6” square
+aperture (S1600A1) with the SUB2048 subarray (2048
+pixel columns by 32 rows on the NRS1 detector), and
+NRSRAPID readout pattern. The spectra were dispersed across approximately 1320-pixel columns of the
+subarray, with moderate curvature (central row of the
+raw spectral image shifts along the columns) of the trace.
+The observation comprised a total of 8880 integrations
+taken in a single exposure, roughly centered around the
+3.6 h transit. Our effective exposure time during the observational window was 24029.28 s, yielding an effective
+integration time of 2.706 s (24029.28/8880). The obser2 See
+
+NIRISS SOSS recommended strategies at https://jwstdocs.stsci.edu/
+
+4
+
+Mayo et al.
+
+vation was set up for maximum efficiency while remaining below an 80% full-well threshold to avoid detector
+non-linearity. Due to the brightness of WASP-166 we
+used 3 groups per integration to avoid saturation.
+Our choice of the medium-resolution NIRSpec G395M
+mode rather than the high resolution G395H mode was
+driven by several considerations. First, the nominal
+R ∼ 1000 resolving power of the M mode is sufficient
+for our science goals. In general, we are not trying
+to discriminate between very closely packed or overlapping features. Secondly, the M mode has slightly higher
+throughput, and does not have a complicating detector
+gap at 3.72 to 3.82 µm. Third, an information content
+analysis by Guzmán-Mesa et al. (2020) revealed that
+improving the spectral resolution from the intermediate
+value of R ∼ 1000 covered by G395M to the higher value
+of R ∼ 2700 accorded by G395H results in negligible improvement in abundance constraints.
+3. OBSERVATIONAL DATA ANALYSIS
+
+For both the NIRSpec G395M and NIRISS SOSS observations, we generated a planetary transmission spectrum by following a specific sequence of processing steps.
+In Section 3.1, we describe our application of
+the JWST Science Calibration Pipeline (Bushouse
+et al. 2023), and portions of the Eureka! pipeline (Bell
+et al. 2022) to the NIRSpec G395M observational data;
+likewise in Section 3.2, we describe our application of the
+tested Ahsoka pipeline (Louie et al. 2025; Gressier et al.
+2025, Macdonald et al., in prep), and again portions of
+the Eureka! pipeline to the NIRISS SOSS observational
+data.
+Throughout the data reduction process, our goal was
+to properly calibrate the data and minimize correlated
+or systematic noise without degrading or introducing
+bias into the “true” signal.
+The final output transmission spectra for both instruments have been reduced (pre-binned) in three forms:
+(1) a constant (∼ 0.01797 µm) bin width, (2) R = 100
+binning, and (3) 2.2-pixel bins for NIRSpec G395M and
+1-pixel bins for NIRISS SOSS. A more detailed explanation of the binning rationale for each instrument is provided in Sections A.4 and B.4 for NIRSpec and NIRISS,
+respectively.
+All data reduction control files to reproduce these results and the reduced data are available on Zenodo.3
+3.1. NIRSpec Data Reduction
+Our NIRSpec G395M data reduction uses the default
+JWST Science Calibration Pipeline for Stage 1,
+3 https://doi.org/10.5281/zenodo.14503925
+
+which starts with 2-D uncalibrated data image frames
+(uncal.fits data), calibrates the raw data and produces
+rateints.fits files, and then makes use of Eureka! (v0.10),
+for Stages 2 through 6. The Eureka! pipeline has been
+used on many JWST atmospheric analyses and has
+produced reliable results (JWST Transiting Exoplanet
+Community Early Release Science Team et al. 2023;
+Lustig-Yaeger et al. 2023; Ahrer et al. 2023; Alderson
+et al. 2023; Moran et al. 2023; Rustamkulov et al. 2023).
+Appendix A presents in detail our application of
+the JWST Science Calibration Pipeline and the
+Eureka! pipeline to our WASP-166b NIRSpec G395M
+data. In Section A.1 we detail our use of the JWST
+Science Calibration Pipeline to do the initial Stage
+1 detector processing and calibration. We then move on
+to Stage 2 with Eureka! for further calibrations, wavelength mapping, etc., described in A.2. In A.3 we describe the Eureka! Stage 3 background subtraction, optimal spectral extraction, and generation of a time series
+of 1D spectra. We then use Eureka! to generate spectroscopic light curves, fit light curves, and produce the
+transmission spectrum (Stages 4, 5, and 6). The processing details of these stages are discussed in A.4 and
+A.5. A sample of the spectroscopic light curve fits from
+Eureka! Stage 5 are shown for NIRSpec in Figure 2.
+3.2. NIRISS SOSS Data Reduction
+We used the Ahsoka pipeline (Louie et al. 2025;
+Gressier et al. 2025, Macdonald et al., in prep) in our
+NIRISS SOSS analysis. The Ahsoka pipeline is comprised of six separate stages, and combines software
+modules from the JWST Science Calibration Pipeline,
+exoTEDRF (formerly known as supreme-SPOON; Feinstein
+et al. 2023; Radica et al. 2023; Radica 2024), nirHiss
+(Feinstein et al. 2023), and Eureka! pipelines.
+Appendix B describes in detail our application of
+Ahsoka to our WASP-166b NIRISS SOSS data. In
+Sections B.1, B.2, and B.3 we describe our application of Ahsoka detector-level processing, spectroscopic
+processing, and spectral extraction, respectively, to the
+WASP-166b NIRISS SOSS data. The output product
+from Ahsoka Stage 3 is a time series of 1D (flux versus wavelength) stellar spectra. Ahsoka exclusively employs Eureka! to generate spectroscopic light curves, fit
+light curves, and produce the transmission spectrum
+(Eureka! Stages 4, 5, and 6). We describe our application of Eureka! to NIRISS SOSS stellar spectra in
+Section B.4. In Figure 3, we show a sample of our
+Eureka! Stage 5 spectroscopic light curves spaced across
+the NIRISS SOSS bandpass, overplotted with the corresponding fits.
+4. ATMOSPHERIC MODELING AND RETRIEVALS
+
+WASP-166b
+
+5
+
+Figure 2. Examples of the Eureka! (Bell et al. 2022) Stage 5 spectroscopic light curves and dynesty (Speagle 2020) fits for
+the NIRSpec G395M constant (∼ 0.01797 µm) bin-width data reduction. Left: Data corrected with polynomial systematics
+models (colored points), and overplotted with the best fit transit models (black curves). Wavelengths for each spectral channel
+are shown above the corresponding transit light curve. Right: Residuals for the corresponding data, with RMS scatter in black
+text. Data and best fit transit curves are offset for each spectral channel for clarity.
+
+After reducing the NIRISS and NIRSpec data as described in Section 3, we used the resulting spectra to explore the atmospheric composition of WASP-166b with
+forward modeling and retrievals. To ensure that our results were robust, we used a variety of modeling assumptions and three different analysis packages: POSEIDON
+v1.2.1 (MacDonald & Madhusudhan 2017; MacDonald 2023), PLATON v5.3 (Zhang et al. 2019, 2020), and
+TauREx v3 (Al-Refaie et al. 2021). These packages, of
+course, have differences. One of the more significant
+ones is that they draw on slightly different absorption
+(opacity) line lists, which could potentially induce minor changes in the spectra generated for the same atmospheric conditions. Table 2 summarizes the line lists
+used by each of the modeling packages.
+
+We initially used POSEIDON with the combined
+(NIRISS and NIRSpec) instrument data using the ∼
+0.01797 µm bin width data reduction. As discussed in
+Section A.4, the motivation for constant bin widths was
+to provide a consistent set of data from both instruments, and balance the need for high enough resolution
+to capture the important spectral features, with reasonable computation time. We also retrieved the systematic
+transit depth offset (δrel ) between the two instruments as
+part of our analysis for POSEIDON (as well as for PLATON,
+as discussed in Appendix D).
+Our final reported parameters for the atmospheric
+composition of WASP-166b come from POSEIDON modeling and retrievals (namely B1, E1, and the R1 sequence);
+we used the other two packages to verify our results. See
+Table 3 to associate the reference ID assigned to each
+
+6
+
+Mayo et al.
+
+Figure 3. Examples of our Eureka! (Bell et al. 2022) Stage 5 spectroscopic light curve emcee (Foreman-Mackey et al. 2013)
+fits to the NIRISS SOSS Ahsoka data reduction for constant (∼ 0.01797 µm) bin-widths. Left: Data corrected with polynomial
+systematics models (colored points), and overplotted with the best fit transit models (black curves). Wavelengths for each
+spectral channel are shown above the corresponding transit light curve. Right: Residuals for the corresponding data, with RMS
+scatter in black text. Data and best fit transit curves are offset for each spectral channel for clarity.
+
+retrieval case with the defining parameters (e.g., Instrument, Code, Chemistry, Binning, etc.).
+In Section 4.1, we first describe the assumptions and
+procedures used for our retrievals with POSEIDON. We
+then present our use of POSEIDON (including settings
+and results) to investigate the atmospheric composition
+of WASP-166b using both free chemistry (Section 4.2)
+and equilibrium chemistry (Section 4.3).
+To confirm the results of our retrievals, we conducted
+additional retrievals of the atmosphere of WASP-166b
+using different assumptions and modeling packages. We
+present these modeling approaches in Appendix C for
+free chemistry (with POSEIDON and TauREx) and Appendix D for equilibrium chemistry (with POSEIDON and
+PLATON). In both appendices, we explore retrievals using
+the combined NIRSpec and NIRISS data, the NIRSpec
+
+data alone, and the NIRISS data alone, with both fixed
+(0.01797 µm) bins as well as at constant (R = 100)
+spectral resolution. All retrieval inputs and results are
+available on Zenodo.4
+4.1. Settings and Assumptions for Atmospheric
+Modeling and Retrievals
+For our retrievals, we configured POSEIDON to model
+clear and cloudy 1-D atmospheres (i.e., variation in only
+the radial direction). While POSEIDON has the ability
+to model 2-D and 3-D atmospheres, we restricted ourselves to the 1-D case. POSEIDON models an atmosphere
+using a grid of pressure and temperature. We used a
+4 https://doi.org/10.5281/zenodo.14503925
+
+7
+
+WASP-166b
+Table 2. Opacity Data for Retrievals
+
+Moleculea
+C2
+C2 H2
+C2 H4
+
+POSEIDON (v1.2.1)
+Opacity Reference
+Yurchenko et al. (2018c)
+Chubb et al. (2020)
+Gordon et al. (2022)
+
+CH4
+CO
+CO2
+CaH
+CrH
+FeH
+H2 O
+
+Yurchenko et al. (2024)
+Li et al. (2015)
+Yurchenko et al. (2020)
+Owens et al. (2022)
+Bernath (2020)
+Bernath (2020)
+Polyansky et al. (2018)
+
+H2 S
+
+Azzam et al. (2016)
+
+HCN
+
+Barber et al. (2014)
+
+K
+MgH
+
+Ryabchikova et al. (2015)
+Owens et al. (2022)
+
+NH3
+NO
+NO2
+Na
+O2
+O3
+
+Coles et al. (2019)
+Qu et al. (2021)
+Hargreaves et al. (2019)
+Ryabchikova et al. (2015)
+Gordon et al. (2022)
+Gordon et al. (2022),
+Serdyuchenko et al. (2014)
+Owens et al. (2024)
+Bernath (2020)
+Sousa-Silva et al. (2015)
+Gorman et al. (2019)
+Brady et al. (2024)
+Yurchenko et al. (2018b)
+Yurchenko et al. (2022)
+Underwood et al. (2016)
+Bernath (2020)
+McKemmish et al. (2019)
+McKemmish et al. (2016)
+
+OCS
+OH
+PH3
+SH
+SO
+SiH
+SiO
+SO2
+TiH
+TiO
+VO
+a
+
+Molecule
+
+PLATON (v5.3)
+Opacity Reference
+
+C2 H2
+C2 H4
+C2 H6
+CH4
+CO
+CO2
+
+Gordon et al. (2017)
+Mant et al. (2018)
+Gordon et al. (2017)
+Rey et al. (2017)
+Li et al. (2015)
+Tashkun & Perevalov (2011)
+
+CO2
+
+Rothman et al. (2010)
+
+H2 O
+
+Polyansky et al. (2018)
+
+H2 O
+
+Polyansky et al. (2018),
+Barton et al. (2017)
+
+H2 S
+H2 CO
+HCl
+HCN
+HF
+K
+MgH
+N2
+NH3
+NO
+NO2
+Na
+O2
+O3
+
+Azzam et al. (2016)
+Al-Refaie et al. (2015)
+Li et al. (2013)
+Barber et al. (2014)
+Gordon et al. (2017)
+Kramida et al. (2013)
+GharibNezhad et al. (2013)
+Gordon et al. (2017)
+Coles et al. (2019)
+Wong et al. (2017)
+Gordon et al. (2017)
+Kramida et al. (2013)
+Gordon et al. (2017)
+Gordon et al. (2017)
+
+OCS
+OH
+PH3
+SH
+
+Gordon et al. (2017)
+Brooke et al. (2016)
+Sousa-Silva et al. (2014)
+Yurchenko et al. (2018a)
+
+1
+1
+2
+1
+
+SiH
+SiO
+SO2
+
+Yurchenko et al. (2018b)
+Barton et al. (2013)
+Underwood et al. (2016)
+
+2
+1
+2
+
+TiO
+VO
+
+McKemmish et al. (2019)
+McKemmish et al. (2016)
+
+2
+2
+
+The POSEIDON and PLATON molecular constituents are those
+used during our equilibrium chemistry retrievals. Only molecules
+shown in bold are used in free chemistry retrievals and forward
+models.
+b
+(1) PLATON and POSEIDON equilibrium chemistry sources are different; (2) PLATON and POSEIDON equilibrium chemistry sources
+are the same; and (a) POSEIDON and TauREx free chemistry sources
+are different.
+
+Molecule
+
+TauREx (v3)
+Opacity Reference
+
+Noteb
+1
+1
+1
+2
+1a
+
+2a
+2
+
+2
+1
+1
+NH3
+
+Yurchenko et al. (2011)
+
+2a
+1
+1
+1
+1
+1
+
+8
+
+Mayo et al.
+Table 3. Retrieval Cases
+
+a
+
+ID
+R1
+R1a
+R1b
+R1c
+R1d
+R1e
+R1f
+R1g
+R1h
+R1i
+R1j
+
+Instrument
+Combined
+Combined
+Combined
+Combined
+Combined
+Combined
+Combined
+Combined
+Combined
+Combined
+Combined
+
+Binning
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+
+Code
+POS
+POS
+POS
+POS
+POS
+POS
+POS
+POS
+POS
+POS
+POS
+
+Chem
+Free
+Free
+Free
+Free
+Free
+Free
+Free
+Free
+Free
+Free
+Free
+
+P-T model
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+
+Clouds
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’cloud-free’
+
+Constituentsa
+Ref1b
+Ref1 - H2 O
+Ref1 - CO2
+Ref1 - NH3
+Ref1 - SO2
+Ref1 - CO
+Ref1 - C2 H2
+Ref1 - H2 S
+Ref1 - CH4
+Ref1 - HCN
+Ref1 - Clouds
+
+B1
+B2
+B3
+B4
+B5
+B6
+B7
+
+Combined
+Combined
+NIRISS
+NIRSpec
+Combined
+Combined
+Combined
+
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+R = 100
+0.01797 µm
+0.01797 µm
+
+POS
+POS
+POS
+POS
+POS
+TRx
+POS
+
+Free
+Free
+Free
+Free
+Free
+Free
+Free
+
+’isotherm’
+’gradient’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck-haze’
+
+Baselinec
+Baseline
+Baseline
+Baseline
+Baseline
+Baseline
+Baseline+hazed
+
+R2
+R2a
+R2b
+
+Combined
+Combined
+Combined
+
+0.01797 µm
+0.01797 µm
+0.01797 µm
+
+POS
+POS
+POS
+
+Free
+Free
+Free
+
+’isotherm’
+’isotherm’
+’isotherm’
+
+’deck’
+’deck’
+’deck’
+
+Ref2e
+Ref2 - Na
+Ref2 - K
+
+R3
+
+Combined
+
+0.01797 µm
+
+POS
+
+Free
+
+’isotherm’
+
+’deck’
+
+Ref3f
+
+E1
+E2
+E3
+E4
+E5
+E6
+
+Combined
+Combined
+NIRISS
+NIRSpec
+Combined
+Combined
+
+0.01797 µm
+0.01797 µm
+0.01797 µm
+0.01797 µm
+R = 100
+0.01797 µm
+
+POS
+PLA
+PLA
+PLA
+PLA
+PLA
+
+Eq
+Eq
+Eq
+Eq
+Eq
+Eq
+
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+’isotherm’
+
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+’deck’
+
+POS Eq Chem
+PLA Eq Chem
+PLA Eq Chem
+PLA Eq Chem
+PLA Eq Chem
+PLA Eq Chemg
+
+For POSEIDON and TauREx retrievals, the bulk gases, H2 and He,
+are present at an assumed primordial solar ratio of XHe /XH2 =
+0.17. The remainder of the atmosphere not made up of trace
+gases is filled by the bulk gases.
+b
+Free parameters: log vmr of H2 O, CO2 , NH3 , SO2 , CO, C2 H2 ,
+H2 S, CH4 , HCN, and log cloud top pressure
+c
+Free parameters: log vmr of H2 O, CO2 , NH3 , and log cloud
+top pressure. This is the same as the R3 sequence case with CO
++ SO2 removed.
+d
+Free parameters: log vmr of H2 O, CO2 , NH3 , log a, gamma,
+and log cloud top pressure
+e
+Free parameters: log vmr of H2 O, CO2 , NH3 , Na, K, and
+log cloud top pressure
+f
+Free parameters: log vmr of H2 O, CO2 , NH3 , SO2 , CO, and
+log cloud top pressure
+g
+Same as E2 except metallicity (log(Z)) is fixed to the B1 retrieval value.
+
+9
+
+WASP-166b
+100-layer grid, spaced uniformly in log10 pressure space,
+with a maximum pressure of 100 bar and a minimum
+pressure of 10−9 bar for free chemistry and 10−7 bar for
+equilibrium chemistry. We used a relatively low minimum pressure to avoid clipping strong line cores and
+distorting our results.5
+POSEIDON (like TauREx and PLATON, which we present
+in Appendices C and D, respectively) incorporates
+Rayleigh scattering and absorption from pair processes,
+collision-induced absorption (CIA), and free-free absorption consistent with the fill gases (i.e., the dominant
+atmospheric constituents) present and other molecules
+specified in each model atmosphere considered (including for the complex equilibrium chemistry situation).
+For cloudy POSEIDON retrievals, we used the simple
+“MacMad17” 1-D cloud model (MacDonald & Madhusudhan 2017) that is characterized by a fixed cloud
+‘type’ (e.g., opaque cloud deck) and a free cloud top
+pressure parameter (log P cloud). For the comparative
+free chemistry retrievals with TauREx and equilibrium
+chemistry retrievals with PLATON, we used similar cloud
+models as discussed in Appendices C and D, respectively. We tested the effects of our cloud assumptions by
+also exploring a deck haze cloud model with POSEIDON,
+which we present in Section C.7.
+Past work (Greene et al. 2016; Guzmán-Mesa et al.
+2020; Howe et al. 2017, e.g.,) has shown that an isothermal profile is a reasonable assumption when analyzing
+transmission spectroscopy. Accordingly, our retrievals
+assumed an isothermal pressure-temperature (P-T) profile. However, in some cases even small shifts in temperature in the pressure range probed by transmission spectroscopy can have a significant effect on retrieved abundances (MacDonald & Madhusudhan 2017). In order to
+verify that our retrieved abundances are robust to small
+variations in temperature, we break our assumption of
+an isothermal atmosphere and explore a two-parameter
+“gradient” P-T profile in Section C.3.
+In the transmission spectrum fitting process,
+POSEIDON uses MultiNest (Feroz et al. 2009, 2013) to
+sample the Bayesian evidence, and determine posterior
+distributions. MultiNest is used through its Python
+implementation PyMultiNest (Buchner 2016). As suggested by the POSEIDON documentation, we used 400
+live points (which determines how finely the parameter
+space will be sampled) for our exploratory retrievals,
+and for our final published work we used 2000 live
+points.
+5 See POSEIDON High-Resolution Spectroscopy at https://poseidon-
+
+retrievals.readthedocs.io
+
+POSEIDON generates output parameters to assess the
+quality of the model fits, including χ2 , reduced χ2 , and
+the natural log of the Bayesian evidence (ln (Z)). We
+will discuss how the Bayesian evidence can be used in
+Bayesian model comparisons in Section 4.2.2.
+4.2. Free Chemistry
+To determine an initial starting point for more rigorous analysis of the atmospheric composition of WASP166b, we began by running a series of POSEIDON free
+chemistry retrievals testing various scenarios. For these
+exploratory retrievals, we fixed system parameters (R∗ ,
+log g∗ , [F e/H]∗ , Teff , and Teq ) to those shown in Table 1
+and fit the free atmospheric model parameters presented
+in Table 4. We also used forward modeling to examine
+the essential shape and character of spectral features resulting from various trace gases, and cloud models. By
+considering spectra for these gases individually, we could
+identify candidate molecules to include (or exclude) in
+further analysis. This was more of a qualitative exercise than a detailed analytical comparison of a grid of
+models to the observational data.
+Based on these studies we constructed a “Reference” model assuming an isothermal atmosphere
+and considering a broad set of trace molecular constituents (H2 O, CO2 , CO, NH3 , SO2 , CH4 , H2 S, HCN,
+and C2 H2 ) as well as a 1-D, opaque, cloud deck
+(POSEIDON:‘MacMad17’). The remainder of the atmosphere was composed of the fill gases He and H2 in a
+primordial solar ratio (XHe /XH2 = 0.17), an appropriate
+assumption for this class of planet (i.e., planets ranging
+from Neptune to Jupiter in mass and radius, with equilibrium temperature less than 2000 K; D’Angelo et al.
+2010; Heng 2017; D’Angelo & Lissauer 2018; MacDonald & Lewis 2022). Next, using this model, we ran our
+primary Reference retrieval case (denoted as “R1;” see
+Table 3) using the fixed 0.01797 µm bin instrument data.
+The median abundances and 1σ bounds for the atmospheric constituents of the R1 retrieval are shown in
+Table 5. It is evident that H2 O and CO2 show very
+high abundance (> 4500 ppm) compared to the other
+constituents (< 100 ppm). The full posterior distributions of all free parameters are shown in the corner plot,
+Figure 4. This emphasizes the well constrained distributions for H2 O, CO2 , NH3 , and cloud top pressure compared to the very poorly constrained distributions for
+the other constituents.
+In Section 4.2.1, we use spectral decomposition to assess and display the spectral feature strength of each
+constituent as a function of wavelength. Guided by
+those results, in Section 4.2.2 we describe a Bayesian
+model comparison procedure to determine the detec-
+
+10
+
+Mayo et al.
+Table 4. Model Parameters and Prior Bounds Used in the Atmospheric Retrievals of WASP-166b
+Parameter
+Free Chemistry (POSEIDON)
+Planet radiusb at 1 bar reference pressure (RJ )
+Planet massc (MJ )
+Temp (K); “isotherm”
+Temp, min pressure (K); “gradient”
+Temp, max pressure (K); “gradient”
+log10 (vmrX )d
+log10 (Pcloud ) (log10 (bar))
+Dataset offset (ppm)
+Free Chemistry (TauREx)
+Planet radius at 1 bar reference pressure (RJ )
+Planet mass (MJ )
+Temp (K); “isotherm”
+log10 (vmrX )
+log10 (Pcloud )e (log10 (bar))
+Equilibrium Chemistry (POSEIDON)
+Planet radiusb at 1 bar reference pressure (RJ )
+Planet massc (MJ )
+Temp (K); ‘isotherm’
+Carbon/Oxygen ratio
+log10 (metallicity)f
+log10 (Pcloud ) (log10 (bar))
+Dataset offset (ppm)
+Equilibrium Chemistry (PLATON)
+Stellar radiusb (R∗ )
+Planet radiusb at 1 bar reference pressure (RJ )
+Planet massc (MJ )
+Temp (K)
+Carbon/Oxygen ratio
+log10 (metallicity)
+log10 (Pcloud )e (log10 (bar))
+log10 (scattering)
+Error multiple
+Dataset offset (ppm)
+
+Symbola
+
+Prior
+
+R p ref
+Mp
+T iso
+T high
+T deep
+log X
+log P cloud
+delta rel
+
+U (0.50, 0.70)
+N (0.101, 0.005)
+U (400, 1800)
+U (400, 1400)
+U (400, 1400)
+U (−10, −0.5)
+U (−9, 2)
+U (−250, 250)
+
+R p ref
+Mp
+T iso
+log X
+log10 (clouds pressure)
+
+U (0.50, 0.70)
+N (0.101, 0.005)
+U (400, 1800)
+U (−7, −1)
+U (−6, 0)
+
+R p ref
+Mp
+T iso
+C to O
+log Met
+log P cloud
+delta rel
+
+U (0.50, 0.70)
+N (0.101, 0.005)
+U (400, 1800)
+U (0.2, 1.2)
+U (−1, 3)
+U (−7, 2)
+U (−250, 250)
+
+Rs
+Rp
+Mp
+T
+CO ratio
+logZ
+log cloudtop P
+log scatt factor
+error multiple
+wfc3 offset transitg
+
+N (1.22, 0.06)
+U (0.50, 0.70)
+N (0.101, 0.005)
+U (600, 1600)
+U (0.05, 2)
+U (0.5, 3)
+U (−5, 3)
+U (0, 4)
+U (0.5, 4)
+U (−60, 60)
+
+Note: U (a,b) is the uniform distribution between values a and b (inclusive), and N (µ, σ) is the normal distribution with mean
+µ and standard deviation σ. X are the volume mixing ratios of the various molecular species being considered (e.g., H2 O). The
+POSEIDON, PLATON, and TauREx reference pressure is 1 bar (i.e., 100 kPa). Teq is the planetary equilibrium temperature (1270
+K), assuming zero albedo and efficient heat redistribution. Rp is the broadband planetary radius (0.6155 RJ , from Table 1).
+a
+
+Parameter names used in corresponding model packages.
+The underlying package expresses this parameter in meters.
+c
+The underlying package expresses this parameter in kilograms.
+d
+vmrx is the volume mixing ratio of the constituent species, x.
+e
+The underlying package expresses this parameter in Pascals.
+f
+Metallicity measured relative to Solar.
+g
+To offset our NIRISS SOSS data correctly, the WFC3 wavelength limits were overwritten to the NIRISS SOSS wavelength
+range for this parameter.
+b
+
+11
+
+WASP-166b
+
+.006
+R p, ref = 0.602 +0
+−0.010
+
+Mp
+
+0
+0
+0
+88 .096 .104 .112
+
+.00
+Mp = 0.10 +0
+−0.00
+
+2.4
+
+1.6
+
+21
+log H 2 O = −1.30 −+00..23
+
+3.2
+
+log H 2 O
+
+T
+
+0.8 600 800 1000 1200
+
+0.0
+
+T = 772 +166
+−98
+
+3
+4
+
+.34
+log CH 4 = −7.93 +1
+−1.37
+
+6.0
+7.5
+9.0
+
+log CH 4
+
+4.5 5
+
+log CO 2
+
+2
+
+31
+log CO 2 = −2.23 −+00..37
+
+4
+6
+8
+
+log CO
+
+2
+
+.35
+log CO = −6.36 +2
+−2.40
+
+6.0
+7.5
+9.0
+
+log C 2 H 2
+
+4.5
+
+.53
+log C 2 H 2 = −7.81 +1
+−1.44
+
+6
+8
+
+log HCN
+
+4
+
+.59
+log HCN = −7.72 +1
+−1.52
+
+6
+8
+
+log NH 3
+
+4
+
+33
+log NH 3 = −4.00 −+00..79
+
+6
+8
+
+log SO 2
+
+4
+
+37
+log SO 2 = −5.69 −+12..77
+
+6
+8
+
+log H 2 S
+
+4
+
+96
+log H 2 S = −7.27 −+11..82
+
+1.5 0.0
+3.0
+
+log P cloud
+
+1.5
+
+.670
+log P cloud = −2.345 +0
+−0.740
+
+25
+
+log H 2 O
+
+log CO 2
+
+log CH 4
+
+log CO
+
+log C 2 H 2
+
+log HCN
+
+log NH 3
+
+log SO 2
+
+log H 2 S
+
+log P cloud
+
+Figure 4. Posterior distributions of free parameters (corner plot) for POSEIDON Reference retrieval case, R1.
+
+δrel
+
+50
+
+0
+
+25
+
+1.5
+
+0.0
+
+1.5
+
+3.0
+
+4
+
+6
+
+8
+
+4
+
+6
+
+8
+
+4
+
+6
+
+8
+
+4
+
+6
+
+8
+
+4.5
+
+6.0
+
+7.5
+
+2
+
+9.0
+
+4
+
+6
+
+8
+
+4.5
+
+6.0
+
+7.5
+
+9.0
+
+2
+
+3
+
+4
+
+0.8
+5
+
+1.6
+
+2.4
+
+00
+
+3.2
+
+0
+
+00
+
+T
+
+12
+
+0
+
+80
+
+10
+
+12
+
+60
+
+04
+
+96
+
+Mp
+
+0.1
+
+88
+
+0.1
+
+15
+
+0.0
+
+00
+
+0.0
+
+85
+
+R p, ref
+
+0.6
+
+0.6
+
+0.5
+
+0.5
+
+70
+
+0
+
+δrel
+
+50
+
+δrel = 14 +11
+−9
+
+12
+
+Mayo et al.
+Table 5. Free Parameter Posteriors from POSEIDON Reference Retrieval (R1)
+Parameter
+Planet reference radiusa
+Planet mass
+Planet isothermal temperature
+XH2 O b
+XCO2
+XCH4
+XCO
+XC2 H2
+XHCN
+XNH3
+XSO2
+XH2 S
+log10 (Pcloud )
+Instrumental offset
+
+a
+b
+
+POSEIDON Symbol
+R p ref
+Mp
+T
+log H2O
+log CO2
+log CH4
+log CO
+log C2H2
+log HCN
+log NH3
+log SO2
+log H2S
+log P clouds
+δrel
+
+Units
+RJ
+MJ
+K
+log10 (bar)
+ppm
+
+Value
+0.60+0.01
+−0.01
+0.101+0.005
+−0.005
+772+166
+−98
+−1.30+0.21
+−0.23
+−2.23+0.31
+−0.37
+−7.93+1.34
+−1.37
+−6.36+2.35
+−2.40
+−7.81+1.53
+−1.44
+−7.72+1.59
+−1.52
+−4.00+0.33
+−0.79
+−5.69+1.37
+−2.77
+−7.27+1.96
+−1.82
+−2.34+0.67
+−0.74
+14.4+10.7
+−8.9
+
+At reference pressure of 1 bar.
+All abundance parameters (X) are log10 volume mixing ratios.
+
+tion significance of each atmospheric component. In
+Section 4.2.3, we then present our Baseline retrieval
+(B1) using only the atmospheric constituents for which
+Bayesian model comparison suggests at least weak support (see Table 7).
+4.2.1. POSEIDON Spectral Decomposition of Reference Case
+(R1)
+
+In order to gain insight into how the various absorption features combined to produce the observed spectrum, we took advantage of the Spectral Decomposition
+function within POSEIDON v1.2.1 (Mullens et al. 2024).
+Based on the median values of the retrieved posteriors
+for the Reference (R1) case (see Table 5), we generated a
+plot (Figure 5) that shows the combined forward model
+as well as the forward models of the individual spectral contributions of the various absorbers (fill and trace
+gases, and the effects of clouds) included in the primary
+Reference spectrum (R1).
+It is clear from Figure 5 that H2 O and CO2 dominate the spectrum. The water features are the main
+drivers in the 0.85 to 3.0 µm range; however, the effects
+of the cloud deck are apparent in clipping the lower extent (transit depth) of the water features from 0.85 to
+1.8 µm. CO2 combined with H2 O drive the peak at
+∼ 2.8 µm, while CO2 is responsible for the very strong
+feature at ∼ 4.4 µm. The effects of NH3 are more subtle, but it appears to have the most significant impact
+on the shape of the combined spectrum at ∼ 2.3 µm,
+and possibly at ∼ 3.9 µm.
+
+We noticed hints of a small absorption feature around
+4.1 µm (see the primary Reference case (R1) fit to the
+data in Figure 5). We were aware that a more prominent
+(likely SO2 ) feature had been observed for WASP-39b
+(Tsai et al. 2023), and that we might be observing a similar, but more subtle effect. The presence of SO2 could
+potentially be shaping our combined spectrum at this
+wavelength, although the spectrum is heavily dominated
+by CO2 and H2 O in this region. The primary Reference
+case (R1) shows an abundance for SO2 of −5.69+1.96
+−2.77
+log10 (vmr) (very small and poorly constrained; see Figure 4 and Table 5), with a detection significance of 1.5σ
+(inconclusive) as shown in Table 6. We explore this issue
+further in Section C.2.
+4.2.2. Bayesian Model Comparison
+In order to determine the detection significance of possible atmospheric constituents of WASP-166b, we performed a Bayesian model comparison (Benneke & Seager 2013) using free chemistry with the combined instruments.
+We started with the primary Reference retrieval case
+(R1) that included an extensive set of potential constituent trace molecules (H2 O, CO2 , CO, NH3 , SO2 ,
+CH4 , H2 S, HCN, and C2 H2 ), and a 1-D, opaque, clouddeck model (POSEIDON: ‘MacMad17’). We assumed an
+isothermal atmosphere for this retrieval. See Table 4 for
+a listing of the free parameter priors for this case. The
+results of this retrieval included, among other things,
+the Bayesian evidence.
+
+13
+
+WASP-166b
+
+Table 6. Results of Bayesian Model Comparisons for Observations of WASP-166b
+
+a
+
+b
+
+IDa
+
+Retrieval Modelb
+Reference (1)e
+H2 O removed
+CO2 removed
+NH3 removed
+SO2 removed
+CO removed
+C2 H2 removed
+H2 S removed
+CH4 removed
+HCN removed
+Clouds removed
+
+Evidencec
+(ln Zi )
+2019.89
+1907.56
+1915.36
+2018.43
+2019.60
+2019.85
+2020.30
+2020.33
+2020.42
+2020.46
+2017.67
+
+Best fit
+(χ2 )
+224
+454
+431
+230
+226
+225
+224
+224
+225
+225
+231
+
+R1
+R1a
+R1b
+R1c
+R1d
+R1e
+R1f
+R1g
+R1h
+R1i
+R1j
+R2
+R2a
+R2b
+
+Reference (2)f
+Na removed
+K removed
+
+2021.83
+2021.30
+2021.93
+
+225
+226
+225
+
+Ref (2)
+BNa = 1.70 (1.7σ)
+BK = 0.90 (ND)
+
+R3
+B1
+
+Reference (3)g
+CO + SO2 removed
+
+2021.73
+2021.39
+
+224
+225
+
+Ref (3)
+BCO+SO2 = 1.40 (1.5σ)
+
+See Table 3 for retrieval case definitions. Results are based
+on POSEIDON retrievals using Free chemistry with a Multinest
+sampling parameter of 2000 live points. The bulk gases, H2 and
+He, are present in all cases at an assumed primordial ratio of
+XHe /XH2 = 0.17. The remainder of the atmosphere not made
+up of trace gases is filled by the bulk gases. Four additional free
+parameters: Rp,ref , Mp , T , and the data offset between instruments (δrel ), are included in all cases. We are using an isothermal P-T profile, and a simple, 1-D, opaque cloud-deck model
+(‘MacMad17’). We are also using data reduced with constant
+(0.01797 µm) wavelength bins.
+
+Summary constituent configuration. Except for R1, R2, and
+R3, each model corresponds to an individual molecule or feature
+that was removed from the Reference space.
+c
+Bayesian evidence with constituent removed (Zi ); Bayesian evidence of Ref. case (Z0 )
+d
+Bayes factor (Bi ) and associated detection significance (σ).
+Detection is considered inconclusive for Bi < 2.9. For situations where Bi < 1, we follow the documentation for POSEIDON
+(MacDonald 2023) and categorize it as a non-detection condition
+(ND).
+e
+Free parameters: volume mixing ratios of H2 O, CO2 , NH3 ,
+SO2 , CO, C2 H2 , H2 S, CH4 , HCN, and cloud top pressure.
+f Free parameters: volume mixing ratios of H O, CO , NH ,
+2
+2
+3
+Na, K, and cloud top pressure.
+g Free parameters: volume mixing ratios of H O, CO , NH ,
+2
+2
+3
+SO2 , CO, and cloud top pressure.
+
+Bayes Factord
+(Bi = Z0 /Zi )
+Ref (1)
+B H2 O = 6.09e48 (15.2σ)
+B CO2 = 2.49e45 (14.7σ)
+B NH3 = 4.30 (2.3σ)
+BSO2 = 1.34 (1.5σ)
+BCO = 1.04 (1.1σ)
+BC2 H2 = 0.66 (ND)
+BH2 S = 0.64 (ND)
+BCH4 = 0.59 (ND)
+BHCN = 0.57 (ND)
+B Clouds = 9.21 (2.6σ)
+
+14
+
+Mayo et al.
+
+Transit Depth (ppm)
+
+3200
+
+3000
+
+2800
+
+2600
+
+2400
+
+Full Spectrum
+H2O
+CO2
+NH3
+
+1
+
+2
+
+CH4
+CO
+C2H2
+HCN
+
+3
+
+SO2
+H2S
+Total Clouds
+
+Bulk Species
+NIRISS
+NIRSpec
+
+4
+
+5
+
+Wavelength (µm)
+
+Figure 5. The spectral decomposition of the Reference retrieval (R1) of WASP-166b with the absorption contributions of the
+key atmospheric constituents shown. Our reduced NIRISS and NIRSpec observational data (fixed 0.01797 µm bins) are plotted
+as grey circles and “x” markers, respectively. Post-retrieval, we have subtracted the median transit depth offset value (14.4
+ppm) for the plotted NIRISS SOSS data (the NIRSpec data is the relative zero anchor). Spectra are plotted at R = 100 for
+clarity. The combined forward model, shown as a heavy black line, is the median Reference retrieval (R1) result (see Table 5).
+The colored lines correspond to the individual opacity/absorption contributions (including Rayleigh scattering and collision
+absorption) of the various constituent molecules and clouds at specific wavelengths. (H2 S is plotted but is not distinguishable
+from the bulk species line.) The transmission spectrum is dominated by contributions from H2 O (15.2σ), and CO2 (14.7σ).
+The more subtle effects of NH3 (2.3σ) may be apparent at ∼ 2.3 µm, and possibly at ∼ 3.9 µm. The effects of the cloud deck
+(dashed grey line at a transit depth of ∼ 2740 ppm) are apparent in clipping the troughs of the water features from 0.85 to
+1.7 µm.
+
+15
+
+WASP-166b
+We then removed one component/molecule (e.g.,
+H2 O) from the list of constituents and ran a new retrieval (i.e., R1a) with otherwise the same settings as
+the original R1 case. Now, given the Bayesian evidence
+for this case and for the R1 case, we could determine
+the detection significance of the removed constituent.
+As previously mentioned, a by-product of the
+POSEIDON/MultiNest, nested sampling process is the
+natural log of the Bayesian evidence (Z). This parameter is similar to other parameters (e.g., chi-squared) that
+help gauge the goodness of fit between the observational
+data and our retrieval model. From the ln Z0 of the
+Reference case (R1) and the ln Zi of the cases with one
+component removed (e.g., R1a), one can compute the
+Bayes factor (Bi = exp(ln Z0 - ln Zi )). From the Bayes
+factor one can then compute the detection significance
+for the removed component, which can be put on a relative interpretation scale, in equivalent σ (see Table 7
+adopted from Gordon & Trotta 2007). The POSEIDON
+package has the appropriate functions for making these
+transformations.
+This process was repeated for the entire sequence of
+retrievals (R1a through R1j), removing one constituent
+at a time from the full Reference (R1) constituent list.
+The detection significance of all of the atmospheric constituents (molecules and cloud model) are summarized
+in Table 6.
+We find that H2 O and CO2 show robust detections
+(15.2 and 14.7σ, respectively), while NH3 shows weak
+support (2.3σ). We also show weak support for an
+opaque cloud deck (2.6σ) at an intermediate pressure.
+All other constituents show detection as inconclusive
+(< 2.1σ), or show no detection at all (Bi < 1).
+4.2.3. Baseline Free Chemistry Retrieval
+The atmospheric constituents that showed weak support (2.1σ) or better in the Bayesian model comparison
+(of R1 to R1a-R1j models) were included in our “Baseline” case (B1). From Table 6, these constituents are
+H2 O, CO2 , NH3 , and an opaque cloud deck. Like the
+R1 series of retrievals, the B1 retrieval used POSEIDON
+to fit an isothermal atmosphere with free chemistry to
+the combined NIRISS and NIRSpec dataset with fixed
+(0.01797 µm) bins.
+As described in Appendix C, we verified that the results from our B1 analysis were robust by running additional retrievals (denoted B2 - B7). With these retrievals, we explored the effects of using a P-T gradient rather than an isothermal atmosphere (B2; see
+Section C.3), fitting each instrument separately (B3 for
+NIRISS and B4 for NIRSpec; see Section C.4), using
+fixed spectral resolution rather than fixed wavelength
+
+bins (B5; see Section C.5), using a different analysis
+framework (TauREX; B6; see Section C.6), and incorporating hazes (B7; see Section C.7). With the exception
+of B6, we used POSEIDON for all of these retrievals. For
+additional details about the B2-B7 retrievals and a thorough comparison of their results to the Baseline (B1)
+results, see Appendix C.
+For B1, we present the retrieved spectrum and reduced
+observational data in Figure 6. The free parameter posteriors for B1 are compiled in Table 8 and shown in corner plot form in Figure 7. Comparing the posteriors for
+the R1 (Figure 4) and B1 (Figure 6) retrievals, there are
+small differences in the retrieved posterior abundances of
+H2 O, CO2 , and NH3 and the cloud deck pressure. In the
+R1 retrieval, the very small, poorly constrained abundances shown for some of the constituents with < 2.1σ
+detection significance have a non-zero (but small) effect
+on the overall model fit.
+For the B1 case, our results show a retrieved terminator temperature of 697+101
+−59 K (see Table 8), significantly
+below the simple equilibrium temperature benchmark
+of 1270 K (from Table 1). This benchmark equilibrium
+temperature value assumes zero albedo and efficient heat
+redistribution across the atmosphere. These may not be
+particularly good assumptions for WASP-166b. Given
+the lack of constraints on WASP-166b’s albedo, we cannot evaluate the accuracy of the zero albedo assumption.
+However, the planet is likely tidally locked, which could
+potentially reduce the efficiency of heat redistribution
+(Wordsworth 2015; Koll 2022). In addition, MacDonald
+et al. (2020) suggest that “most retrieved temperatures
+are far colder than expected,” and they also suggest that
+“erroneously cold temperatures result when 1-D atmospheric models are applied to spectra of planets with differing morning–evening terminator compositions.” Future studies may consider 2-D, or even 3-D atmospheric
+modeling, but are beyond the scope of this work.
+4.3. Equilibrium Chemistry
+The simplifying assumption of equilibrium chemistry
+can be useful for assessing the chemical composition of
+hot (> 2000K) and relatively massive exoplanets (Moses
+et al. 2011; Madhusudhan et al. 2016). However, equilibrium chemistry is a big assumption and it is not at
+all clear that the atmosphere of WASP-166b is in chemical equilibrium, particularly at the pressures probed by
+transmission spectroscopy. Therefore, we primarily relied on free chemistry models when assessing the atmospheric composition of WASP-166b. However, we also
+fit models using equilibrium chemistry for completeness
+and to estimate the C/O ratio and metallicity of the
+atmosphere.
+
+16
+
+Mayo et al.
+Table 7. Translation from Bayes Factor to Detection Significance (sigma)
+B
+2.5
+2.9
+8.0
+12
+21
+53
+150
+43000
+
+ln B
+0.9
+1.0
+2.1
+2.5
+3.0
+4.0
+5.0
+11
+
+sigma (σ)
+2.0
+2.1
+2.6
+2.7
+3.0
+3.3
+3.6
+5.0
+
+Category
+’weak’ at best
+’moderate’ at best
+
+’strong’ at best
+
+Notes: Adopted from Gordon & Trotta (2007). A Bayes factor (B) of 12, for example, can be considered a “moderate”
+detection, corresponding to approximately 2.7σ significance. A Bayes factor of 2.9 (or 2.1σ), is considered ”weak” support at
+best. Detection is considered inconclusive for ln B < 1. For situations where B < 1, we follow the documentation for POSEIDON
+(MacDonald 2023) and categorize it as a non-detection condition.
+
+Figure 6. WASP-166b transmission spectrum from POSEIDON Baseline free chemistry retrieval (B1). Top: observational data
+shown for NIRISS SOSS (orange circles) and NIRSpec G395M (blue squares), for the case of fixed (0.01797 µm) bins. The
+retrieval is using an isothermal P-T profile with an opaque cloud deck. Fill gases (H2 and He) are present at the primordial
+solar ratio. The trace gases H2 O, CO2 , and NH3 are included in the model. The plotted NIRISS data have been adjusted down
+(post-retrieval) by a small retrieved instrument offset (see plotted δrel value). The median retrieved spectrum for this case is
+shown as a fine black line with the 1σ and 2σ confidence intervals shown in dark and light grey shading respectively. Bottom:
+residuals between observational data and retrieval model from Top panel plot. Bottom Right: histogram of residuals for each
+instrument wavelength range, with orange for NIRISS data and blue for NIRSpec data.
+
+17
+
+WASP-166b
+
+Table 8. Free Parameter Posteriors from Free Chemistry Retrievals
+IDa
+
+Rp,ref b
+RJ
+
+Mp
+MJ
+
+Tiso c
+K
+
+B1
+
+0.6066+0.0039
+−0.0067
+
+0.1013+0.0049
+−0.0049
+
+697+101
+−59
+
+-
+
+-
+
+Thigh f
+K
+
+Tdeep
+K
+
+XH2 O d
+-
+
+XCO2
+-
+
+XNH3
+-
+
+log10 (Pcloud )
+log10 (bar)
+
+δrel e
+ppm
+
+−1.42+0.20
+−0.24
+
+−2.13+0.27
+−0.39
+
+−4.02+0.28
+−0.34
+
+−1.88+0.71
+−0.63
+
+8.4+7.8
+−7.6
+
+B2
+
+0.603+0.010
+−0.025
+
+0.1012+0.0049
+−0.0048
+
+-
+
+700+101
+−91
+
+780+820
+−320
+
+−1.48+0.29
+−0.70
+
+−2.28+0.39
+−0.93
+
+−4.09+0.36
+−0.76
+
+−2.09+1.74
+−0.66
+
+11.1+9.4
+−8.8
+
+B3
+
+0.5980+0.0079
+−0.0093
+
+0.1021+0.0041
+−0.0044
+
+990+140
+−130
+
+-
+
+-
+
+−0.96+0.24
+−0.43
+
+−3.2+1.3
+−4.6
+
+−6.5+1.9
+−2.1
+
+−3.05+0.75
+−0.53
+
+-
+
+B4
+
+0.6034+0.0044
+−0.0048
+
+0.1015+0.0047
+−0.0048
+
+682+52
+−50
+
+-
+
+−1.77+0.27
+−0.45
+
+−2.33+0.34
+−0.46
+
+−3.58+0.44
+−0.49
+
+−0.2+1.2
+−1.3
+
+-
+
+B5
+
+0.6097+0.0036
+−0.0047
+
+0.1012+0.0048
+−0.0049
+
+697+78
+−56
+
+-
+
+-
+
+−1.40+0.20
+−0.22
+
+−1.86+0.23
+−0.28
+
+−4.29+0.36
+−0.74
+
+−1.70+0.71
+−0.50
+
+2.8+7.6
+−7.3
+
+B6
+
++0.0035
+0.6056−0.0049
+
+0.1011+0.0047
+−0.0048
+
+708+76
+−58
+
+-
+
+-
+
+−1.37+0.17
+−0.22
+
+−2.09+0.27
+−0.34
+
+−4.11+0.26
+−0.36
+
+−1.99+0.50
+−0.50
+
+-
+
+log(a)
+
+gamma
+
+B7
+
+0.6069+0.0036
+−0.0052
+
+0.1010+0.0047
+−0.0045
+
+693+85
+−55
+
+0.7+2.8
+−2.9
+
+−9.8+7.1
+−7.0
+
+−1.41+0.19
+−0.22
+
+−2.12+0.26
+−0.33
+
+−3.98+0.26
+−0.32
+
+−1.64+2.14
+−0.70
+
+7.2+8.2
+−7.4
+
+XNa
+
+XK
+
+R2
+
+0.1010+0.0048
+−0.0048
+0.1011+0.0048
+−0.0048
+0.1010+0.0048
+−0.0050
+
+694+84
+−53
+697+101
+−57
+691+87
+−54
+
+−5.3+3.2
+−3.2
+
+−7.0+1.9
+−2.0
+
+−1.44+0.20
+−0.23
+
+−2.13+0.27
+−0.34
+
+−4.00+0.26
+−0.31
+
+−1.62+2.20
+−0.76
+
+8.0+7.7
+−7.2
+
+-
+
+−6.9+1.9
+−2.1
+
+−1.40+0.20
+−0.22
+
+−2.11+0.26
+−0.38
+
+−3.99+0.27
+−0.34
+
+−1.81+1.74
+−0.68
+
+8.4+8.0
+−7.6
+
+R2b
+
+0.6075+0.0032
+−0.0058
+0.6068+0.0037
+−0.0066
+0.6077+0.0032
+−0.0061
+
+−5.0+3.1
+−3.4
+
+-
+
+−1.47+0.22
+−0.25
+
+−2.15+0.28
+−0.36
+
+−4.05+0.28
+−0.32
+
+−1.68+2.02
+−0.69
+
+7.7+7.6
+−7.4
+
+XCO
+
+XSO2
+
+R3
+
+0.6041+0.0052
+−0.0092
+
+0.1011+0.0048
+−0.0048
+
+732+158
+−75
+
+−6.5+2.4
+−2.3
+
+−6.1+1.5
+−2.5
+
+−1.36+0.21
+−0.24
+
+−2.21+0.31
+−0.41
+
+−3.99+0.30
+−0.42
+
+−2.12+0.65
+−0.77
+
+11.4+9.9
+−8.3
+
+R2a
+
+-
+
+a
+
+See Table 3 for retrieval case definitions.
+We retrieve Rp,ref , the planet radius at the reference pressure
+of 1 bar, for POSEIDON, and TauREx.
+c
+We retrieve the isothermal temperature (Tiso ) in all cases but
+one (B2, the ’gradient’ P-T case).
+d
+This and all other abundance parameters (X) are log10 volume
+mixing ratios. The bulk gases, H2 and He, are present in all cases
+at an assumed primordial solar ratio of XHe /XH2 = 0.17.
+
+b
+
+e
+
+We retrieve the data offset (δrel ) between instruments for the
+combined instrument cases. Since TauREx does not directly retrieve an instrument offset, the actual data has been adjusted in
+the TRx case, pre-retrieval (B6; all NIRISS transit depth values
+were reduced by ∼ 8.4 ppm to account for the Baseline offset).
+
+f
+
+For the ‘gradient’ P-T profile case (B2) we retrieve the temperatures Thigh and Tdeep , associated with the pressures 10−5 bar
+and 10 bar, respectively.
+
+18
+
+Mayo et al.
+.004
+R p, ref = 0.607 +0
+−0.007
+
+Mp
+
+0
+0
+0
+88 .096 .104 .112
+
+00
+Mp = 0.10 −+00..00
+
+60
+
+T
+
+8 10 12
+0 00 00 00
+
+0.0
+
+T = 697 +102
+−60
+
+2
+3
+4
+
+log H 2 O
+
+1
+
+.20
+log H 2 O = −1.42 +0
+−0.24
+
+3.0
+4.5
+6.0
+
+log CO 2
+
+1.5
+
+.27
+log CO 2 = −2.13 +0
+−0.39
+
+6
+8
+
+.700
+log P cloud = −1.884 +0
+−0.635
+
+1.5 0.0
+3.0
+
+log P cloud
+
+1.5
+
+log NH 3
+
+4
+
+.28
+log NH 3 = −4.02 +0
+−0.35
+
+R p, ref
+
+Mp
+
+T
+
+log H 2 O
+
+log CO 2
+
+log NH 3
+
+40
+
+0
+
+log P cloud
+
+20
+
+20
+
+1.5
+
+0.0
+
+1.5
+
+3.0
+
+4
+
+6
+
+8
+
+1.5
+
+3.0
+
+4.5
+
+1
+
+6.0
+
+2
+
+3
+
+4
+
+00
+
+12
+
+0
+00
+10
+
+0
+
+80
+
+60
+
+0
+0.6
+0.0 2
+88
+0.0
+96
+0.1
+04
+0.1
+12
+
+8
+
+0.6
+
+0.5
+
+0.5
+
+6
+
+20
+
+0
+
+20
+
+δrel
+
+40
+
+δrel = 8 +8
+−8
+
+δrel
+
+Figure 7. Posterior distributions of free parameters (corner plot) for POSEIDON Baseline retrieval case, B1.
+
+In this section, we describe equilibrium chemistry
+modeling with POSEIDON. As we did for the free chemistry modeling in Section 4.2, we fit the combined
+NIRISS and NIRSpec data using fixed (0.01797 µm) bin
+widths assuming a 1-D atmosphere with an isothermal
+P-T profile and opaque “MacMad17” clouds. For compatibility with the various grids used in POSEIDON equilibrium retrievals, we used a slightly higher minimum
+pressure for the atmosphere grid of 10−7 bar (versus
+
+the 10−9 bar minimum pressure used for free chemistry
+retrievals). To model the complex equilibrium atmospheric chemistry we used the POSEIDON implementation
+of the FastChem code (Kitzmann & Stock 2018) with all
+31 constituent species included. As with free chemistry,
+we assumed that the bulk atmosphere was composed
+of the fill gases He and H2 in a primordial solar ratio
+(XHe /XH2 = 0.17).
+
+WASP-166b
+
+19
+
+Figure 8. WASP-166b transmission spectrum from POSEIDON equilibrium chemistry retrieval (E1). Top: observational data
+shown for NIRISS SOSS (orange circles) and NIRSpec G395M (blue squares), for the case of fixed (0.01797 µm) bins. The
+retrieval is using an isothermal P-T profile with an opaque cloud deck. The 31 molecular species that are included in our POSEIDON
+equilibrium chemistry model are shown in Table 2. The plotted NIRISS data have been adjusted down (post-retrieval) by a small
+retrieved instrument offset (see plotted δrel value). The median retrieved spectrum for this case is shown as a fine black line with
+the 1σ and 2σ confidence intervals shown in dark and light grey shading respectively. Bottom: residuals between observational
+data and retrieval model from Top panel plot. Bottom Right: histogram of residuals for each instrument wavelength range,
+with orange for NIRISS data and blue for NIRSpec data.
+
+We denote our primary equilibrium chemistry retrieval as E1. We provide the priors used in this analysis in Table 4 and present the resulting posteriors in
+Table 9. We also display the retrieved spectrum for this
+case in Figure 8, and the posterior distributions of free
+parameters (corner plot) in Figure 9. The equilibrium
+chemistry retrieval delivers results for the C/O ratio and
+metallicity of the planet’s atmosphere, in addition to the
+abundances of specific molecular constituents provided
+by the free chemistry approach. For the E1 retrieval case
+the C/O median value of 0.282 is lower than the host
+star C/O∗ of 0.41 ± 0.08 (Polanski et al. 2022) while the
+metallicity at a median value of log(Z) ∼ 1.57 (∼ 37x
+Solar) is higher than the host star metallicity of 1.5x Solar (inferred from the stellar [Fe/H] ∼ 0.19; Hellier et al.
+2019).
+Comparing the results of the Baseline free chemistry
+retrieval (B1; see Section 4.2) and the primary equilibrium chemistry retrieval (E1), we see some similarities
+and some differences. The retrieved median reference
+radius (Rp,ref ) in the equilibrium case has come down
+
+somewhat (∼ 0.03 RJ ), while the median retrieved mass
+(Mp ) is about the same as for the free chemistry case.
+The median isothermal temperature (Tiso ) for the equilibrium case has increased significantly from 697+101
+−59 K
+for free chemistry to 1117+44
+K
+for
+equilibrium.
+There
+−39
+is also a significant difference in the median retrieved
+cloud pressure (log10 (Pcloud )). It has gone down substantially from −1.88 log10 (bar) with free chemistry to
+−3.44 log10 (bar) for equilibrium chemistry. It is not altogether surprising that we see these differences. The
+equilibrium chemistry approach to atmospheric characterization is very different than using free chemistry.
+To verify our equilibrium chemistry results, we conducted a variety of equilibrium chemistry retrievals that
+are described in Appendix D. First, in Section D.1, we
+present an equilibrium chemistry retrieval (E2) on the
+combined, fixed bin-width NIRISS and NIRSpec data
+using PLATON. In Section D.2, we again apply PLATON to
+fixed 0.01797 µm bins but we explore retrievals on each
+instrument separately (E3 for NIRISS and E4 for NIRSpec). Finally, in Section D.3 we use PLATON to con-
+
+20
+
+Mayo et al.
+.004
+R p, ref = 0.572 +0
+−0.004
+
+0.0
+
+96
+
+Mp
+
+0.1
+
+04
+
+0.1
+
+12
+
+.00
+Mp = 0.10 +0
+−0.00
+
+.08
+C / O = 0.28 +0
+−0.05
+
+0.3 0.4 0.5 0.6
+
+T
+C/O
+
+10
+
+00
+
+12
+
+00
+
+14
+
+00
+
+0.0
+
+88
+
+T = 1117 +44
+−39
+
+1.6
+1.2
+
+.151
+log P cloud = −3.444 +0
+−0.153
+
+3.0
+3.5
+4.0
+
+log P cloud
+
+2.5 0.8
+
+log Met
+
+2.0
+
+.17
+log Met = 1.57 +0
+−0.18
+
+δrel
+
+R p, ref
+
+Mp
+
+T
+
+C/O
+
+log Met
+
+log P cloud
+
+60
+
+45
+
+30
+
+15
+
+2.5
+
+3.0
+
+3.5
+
+4.0
+
+2.0
+
+1.6
+
+1.2
+
+0.8
+
+0.6
+
+0.5
+
+0.4
+
+0.3
+
+8
+0.5
+0.0 9
+88
+0.0
+96
+0.1
+04
+0.1
+12
+10
+00
+12
+00
+14
+00
+
+7
+
+0.5
+
+0.5
+
+0.5
+
+6
+
+15
+
+30
+
+45
+
+60
+
+δrel = 36 +6
+−6
+
+δrel
+
+Figure 9. Posterior distributions of free parameters (corner plot) for POSEIDON equilibrium chemistry case, E1.
+
+duct a retrieval (E5) using the combined NIRISS and
+NIRSpec data reduced to a constant spectral resolution
+(R = 100). All equilibrium chemistry retrieval inputs
+and results are available on Zenodo.6
+5. DISCUSSION
+
+6 https://doi.org/10.5281/zenodo.14503925
+
+Analysis of our JWST transmission spectroscopy observations of WASP-166b yielded detections of H2 O
+(15.2σ) and CO2 (14.7σ) in the planet’s atmosphere. We
+also found weak support for NH3 (2.3σ) and an opaque
+cloud deck (2.6σ) at a pressure of −1.88+0.70
+−0.64 log10 (bar).
+From our POSEIDON (E1) equilibrium chemistry retrieval we estimate a planetary C/O ratio of C/O =
+0.282+0.078
+−0.053 . By comparison, the host star WASP-166
+
+21
+
+WASP-166b
+Table 9. Free Parameter Posteriors from Equilibrium Chemistry Retrievals
+IDa
+
+a
+
+E1
+
+Rp,ref b
+RJ
+0.5721+0.0041
+−0.0042
+
+Mp
+MJ
+0.0991+0.0044
+−0.0039
+
+Tiso
+K
+1117+44
+−39
+
+E2
+
+0.6077+0.0029
+−0.0056
+
+0.0988+0.0047
+−0.0052
+
+E3
+
+0.6092+0.0030
+−0.0049
+
+E4
+
+C/O
+0.282+0.078
+−0.053
+
+log(Z)
+log10 (xSolar)
+1.57+0.17
+−0.18
+
+log10 (Pcloud )
+log10 (bar)
+−3.44+0.15
+−0.15
+
+δrel
+ppm
+35.9+6.3
+−6.2
+
+973+137
+−86
+
+0.38+0.15
+−0.11
+
+2.475+0.088
+−0.100
+
+−0.3+2.1
+−1.8
+
+19+10
+−10
+
+0.1011+0.0050
+−0.0048
+
+1030+150
+−130
+
+0.35+0.22
+−0.19
+
+2.50+0.12
+−0.16
+
+−0.3+2.1
+−1.9
+
+-
+
+0.6049+0.0055
+−0.0115
+
+0.0986+0.0049
+−0.0049
+
+1030+320
+−150
+
+0.39+0.16
+−0.13
+
+2.47+0.10
+−0.11
+
+−0.4+2.3
+−2.2
+
+-
+
+E5
+
+0.6058+0.0044
+−0.0100
+
+0.0989+0.0053
+−0.0050
+
+980+230
+−120
+
+0.34+0.22
+−0.11
+
+2.437+0.089
+−0.126
+
+−0.6+2.4
+−1.9
+
+16+14
+−12
+
+E6
+
+0.5983+0.0020
+−0.0026
+
+0.1110+0.0049
+−0.0057
+
+811+41
+−32
+
+0.37+0.13
+−0.14
+
+1.57c
+
+−2.42+1.82
+−0.32
+
+24+15
+−15
+
+See Table 3 for retrieval case definitions. Results shown here
+are based on POSEIDON and PLATON retrievals using equilibrium
+chemistry. For all retrieval cases listed, we are including a 1D, opaque, cloud deck model. For POSEIDON retrievals, the bulk
+gases, H2 and He, are present at an assumed primordial solar
+ratio of XHe /XH2 = 0.17.
+
+b
+
+We retrieve the Rp,ref , the planet radius at the reference pressure (1 bar for POSEIDON, and PLATON).
+c
+This metallicity (log(Z)) preset to E1 retrieval value.
+
+has a stellar C/O ratio of C/O∗ = 0.41 ± 0.08 (Polanski
+et al. 2022). Thus, the C/O ratio of WASP-166b is significantly lower than the Sun (0.55; Asplund et al. 2009)
+and may also be substellar (low by 1.15σ compared to
+its host star). Additional observations may be needed to
+fully distinguish the planetary C/O ratio as either substellar or stellar. Further, from POSEIDON (E1) we also
+find that WASP-166b has a high atmospheric metallicity
++18
+(log(Z) = 1.57+0.17
+−0.18 , Z = 37−13 ) relative to Solar.
+In this section, we compare these results to prior analyses of WASP-166b, explain the broader context of similar hot Neptunes, and investigate how the atmospheric
+composition of WASP-166b informs our understanding
+of the planet’s formation pathway and history.
+5.1. Comparison to Prior Atmospheric Observations of
+WASP-166b
+Our results are not the first constraints on the atmospheric properties of WASP-166b. To start, sodium
+has been previously detected in the planet’s atmosphere
+at 3.4σ confidence (Seidel et al. 2020, 2022). Our observations, collected with the JWST NIRISS and NIRSpec instruments, provide wavelength coverage across
+0.85 − 5.17 µm and are thus insensitive to the core of
+the sodium absorption line at 0.6 µm. However, we explore our sensitivity to the pressure broadened wings of
+sodium and potassium more fully in Section C.1 and
+find that they also have a negligible impact on our observations even at the shortest wavelengths that we can
+access.
+
+Our results are consistent with that of Seidel et al.
+(2020) and Seidel et al. (2022) in that all three analyses point away from a flat transmission spectrum and
+towards an intermediate pressure cloud deck. The same
+ESPRESSO transmission spectroscopy observations (2
+transits from 2020 Dec and 2021 Feb) used to confirm
+the sodium detection by Seidel et al. (2020) were also
+subsequently used to investigate the presence of water vapor and clouds in the atmosphere of WASP-166b
+(Lafarga et al. 2023). They were able to strongly exclude scenarios with both high water content and high
+pressure (low altitude) clouds which would yield the
+strongest water absorption signals; they were also able
+to moderately exclude scenarios with low water content
+and low pressure (high altitude) clouds that would yield
+non-detections. They found good fits to intermediate
+absorption signal models with either low water content
+and high cloud pressure or high water content with low
+cloud pressure. Our results are consistent in that we
+make a strong detection of H2 O (15.2σ) as well as show
+weak support for an intermediate pressure cloud deck
+(2.6σ) dampening H2 O absorption signals.
+5.2. Comparison to Hot Neptune LTT 9779b
+In contrast to WASP-166b on the edge of the Hot
+Neptune Desert, there is a similar planet deep in the
+desert that already has atmospheric characterization
+with JWST : LTT 9779b (P = 0.792 d, Rp = 4.72 ± 0.23
+R⊕ , Mp = 29.32 ± 0.8 M⊕ ; Jenkins et al. 2020). LTT
+9779b is also the most irradiated Neptune planet known
+
+22
+
+Mayo et al.
+
+to date. The location of both LTT 9779b and WASP166b in and near the edge of the Hot Neptune Desert can
+be seen in Fig 1 and their properties can be compared
+in Table 10. Radica et al. (2024) collected and analyzed a full phase curve and transit of LTT 9779b with
+the NIRISS SOSS instrument (0.6 − 2.85 µm) but found
+only muted spectral features. Although their findings
+were discrepant from a flat transmission spectrum, they
+could not fully break the degeneracy between metallicity and cloud top pressure. By applying additional constraints on planetary metallicity through interior structure modeling, Radica et al. (2024) found that millibar
+pressure clouds in a H2 O or CH4 dominated atmosphere
+was the most likely scenario. Radica et al. (2025) determined from HST eclipse observations that LTT 9779b
+has a high geometric albedo consistent with atmospheric
+silicate condensates. Not only must the atmosphere of
+LTT 9779b withstand much more irradiation than that
+of WASP-166b (2500 S⊕ versus 440 S⊕ ), the planet is
+also far smaller than WASP-166b (4.72 ± 0.23 R⊕ versus 6.9 ± 0.3 R⊕ ) despite similar planet masses and stellar radii, resulting in a smaller scale height and smaller
+spectral features. It is possible that LTT 9779b has
+only retained a thick atmosphere via the presence of a
+cloud deck that reduces the efficiency of atmospheric loss
+(Radica et al. 2024); meanwhile, the (still high but) relatively lower stellar irradiation for WASP-166b may allow for a puffier atmosphere with fewer or deeper clouds
+without extreme atmospheric mass loss.
+5.3. Comparison to Other Similar Planets
+While LTT 9779b is an interesting planet for comparison at an extremely high insolation flux, there are
+several additional planets that provide valuable context
+for the atmospheric results of WASP-166b, which can
+be seen in Table 10. (This table also tracks which instrument made the detection, allowing the reader to
+partially disentangle instrument sensitivity to a given
+molecule from its underlying presence in the atmosphere.)
+The most similar planet to WASP-166b in mass and
+radius with atmospheric characterization is HD 89345b
+(Guilluy et al. 2023), which was observed with GIANOB on the TNG and resulted in upper limits on the presence of helium.
+WASP-107b (P = 5.7215 d, Rp = 10.54 R⊕ , Mp =
+38.14 M⊕ ; Welbanks et al. 2024) is especially comparable to WASP-166b given the atmospheric features detected by Welbanks et al. (2024) and Dyrek et al. (2024):
+CH4 , SO2 , CO, NH3 , H2 O, CO2 , and a cloud deck, the
+latter four of which we also found evidence for in the
+atmosphere of WASP-166b. Additionally, they deter-
+
+mined a planet metallicity of 10 − 18x Solar ([M/H] =
++0.06
+1.09+0.17
+−0.07 ) and a C/O ratio of 0.33−0.05 . WASP-107b
+has a metal-rich atmosphere within 2σ of the metallicity
+uncertainty of WASP-166b derived here, and a substellar C/O ratio within 1σ that of WASP-166b. Welbanks
+et al. (2024) and Sing et al. (2024) observe that tidal
+heating likely played an important role in the evolution
+of WASP-107b and may contribute to the inflated radius
+of the planet, while disequilibrium chemistry can result
+from interactions between the planet atmosphere and
+core. These lessons can be similarly applied to WASP166b, as this planet too has evidence of disequilibrium
+processes and an inflated radius, resulting in a planetary density (0.54 g cm−3 ) puffier than 94% of other
+Neptunes (1.5 R⊕ < Rp < 7.5 R⊕ ), according to the
+NASA Exoplanet Archive (accessed 2025 Mar 24).
+Besides WASP-107b, there is only one other hot Neptune thus far known to have atmospheric ammonia:
+Basilicata et al. (2024) detected ammonia in the atmosphere of HAT-P-11b as well as H2 O and evidence
+for CH4 and CO2 . Additionally, there are several other
+planets similar to WASP-166b not only in bulk characteristics but also in atmospheric composition. H2 O
+has been detected in the atmospheres of HD 106315c
+(Guilluy et al. 2021; Kreidberg et al. 2022), TOI-674b
+(Brande et al. 2022), and HAT-P-26b (Wakeford et al.
+2017; MacDonald & Madhusudhan 2019)). Further, just
+like WASP-107b and WASP-166b, both H2 O and CO2
+have been detected in the atmospheres of HD 3167c
+(Guilluy et al. 2021), GJ 3470b (Benneke et al. 2019;
+Beatty et al. 2024), and HIP 67522b (Thao et al. 2024).
+Lastly, there is only one known hot Neptune with evidence of CO2 but no detection at all of H2 O: GJ 1214b
+(Schlawin et al. 2024) has a 3.3σ detection of atmospheric CO2 .
+Considering all these atmospheric detections (and
+more, as listed in Table 10), we can draw some very basic inferences about this planetary subset. Most of the
+Hot Neptunes and planets similar to WASP-166b that
+we have considered here have reported atmospheric H2 O
+detections, and a majority (though fewer) have reported
+CO2 detections as well. Molecules like CH4 , SO2 , CO,
+and NH3 have fewer reported detections, and nearly all
+of those correspond, as we might expect, to observations
+collected with JWST.
+5.4. The Formation of WASP-166b and the Hot
+Neptune Desert
+Our POSEIDON equilibrium chemistry retrieval indicated that WASP-166b has a high atmospheric metal+18
+licity (log(Z) = 1.57+0.17
+∼ 25x
+−0.18 , Z = 37−13 ), about
+more metal-rich than the host WASP-166 (inferred from
+
+23
+
+WASP-166b
+
+Table 10. Planets Similar to WASP-166b in Bulk Properties or Atmospheric Detections. Detections are indicated with
+their detection significance or with a ‘Y’ (where no detection significance is listed), non-detections (and inconclusive results)
+are indicated using ‘ND’, upper limits are indicated using ‘<’, and features excluded from a given atmospheric retrieval are
+indicated using ‘-’.
+Name
+
+Period
+(d)
+
+Insolation
+Flux (S⊕ )
+
+Radius
+(R⊕ )
+
+Mass
+(M⊕ )
+
+GJ 1214b
+HD 3167c
+GJ 3470b
+
+1.580
+29.838
+3.337
+
+17
+17
+36
+
+2.74
+2.86
+4.35
+
+8.19
+9.79
+13.89
+
+HD 106315c
+
+21.057
+
+103
+
+4.35
+
+15.19
+
+HAT-P-11b
+
+4.888
+
+98
+
+4.36
+
+23.39
+
+LTT 9779b
+TOI-674b
+HAT-P-26b
+
+0.792
+1.977
+4.235
+
+2500
+38
+160
+
+4.72
+5.26
+6.39
+
+29.32
+23.49
+18.59
+
+HD 89345b
+WASP-166b
+HIP 67522b
+WASP-107b
+
+11.814
+5.444
+6.960
+5.721
+
+234
+440
+306
+51
+
+6.86
+6.90
+10.05
+10.54
+
+35.69
+32.1
+13.79
+38.14
+
+CH4
+
+SO2
+
+Detections
+CO
+NH3
+
+H2 O
+
+CO2
+
+HCN
+
+Clouds
+
+2.0σ
+<
+ND
+3.8σ
+<
+ND
+2.6σ
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+5σ
+
+ND
+4.0σ
+1.5σ
+1.8σ
+9σ
+
+ND
+ND
+ND
+1.5σ
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+1.1σ
+3.5σ
+7σ
+
+ND
+3.17σ
+5.2σ
+6.3σ
+5.68σ
+ND
+3.4σ
+5.1σ
+ND
+2.9σ
+8.8σ
+7.2σ
+15.2σ
+7σ
+21σ
+
+2.4σ
+3.28σ
+ND
+7.3σ
+ND
+ND
+3.2σ
+ND
+ND
+ND
+<
+ND
+14.7σ
+11σ
+29σ
+
+ND
+ND
+ND
+ND
+ND
+ND
+-
+
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+ND
+2.2σ
+Y
+ND
+ND
+2.6σ
+ND
+26σ
+
+ND
+<
+ND
+ND
+1.97σ
+5σ
+ND
+ND
+ND
+2.3σ
+ND
+6σ
+
+Instrument
+
+Ref.
+
+[g]
+[b,d]
+[b,c,d]
+[b,d,e]
+[b]
+[b,d,i]
+[a]
+[b,d,i]
+[h]
+[b,d]
+[b,c,d]
+[b,c,d,j]
+[a]
+[g,h]
+[g]
+[b,e,f]
+
+[1]
+[2]
+[3]
+[4]
+[2]
+[5]
+[6]
+[7]
+[8]
+[9]
+[10]
+[11]
+[12]
+[0]
+[13]
+[14]
+
+Instruments: [a] TNG/GIANO-B, [b] HST/WFC3, [c] HST/STIS, [d] Spitzer/IRAC, [e] JWST/NIRCam, [f] JWST/MIRI, [g] JWST/NIRSpec, [h]
+JWST/NIRISS SOSS, [i] Kepler/K2, [j] Magellan/LDSS-3C,.
+References: [0] This Work, [1] Schlawin et al. (2024), [2] Guilluy et al. (2021), [3] Benneke et al. (2019), [4] Beatty et al. (2024), [5] Kreidberg
+et al. (2022), [6] Basilicata et al. (2024), [7] Fraine et al. (2014), [8] Radica et al. (2024), [9] Brande et al. (2022), [10] Wakeford et al. (2017), [11]
+MacDonald & Madhusudhan (2019), [12] Guilluy et al. (2023), [13] Thao et al. (2024), [14] Welbanks et al. (2024)
+
+a stellar [Fe/H] of 0.19). Our retrievals also yielded
+a substellar planetary atmospheric C/O ratio (C/O =
+0.282+0.078
+−0.053 ) still consistent (1.1σ) with the host star
+(C/O∗ = 0.41 ± 0.08), which allows us to place some
+constraints on the formation pathways for this planet.
+For example, a discrepancy between stellar C/O and
+planetary C/O can be explained by planetary formation at a larger orbital separation, beyond one or several snow lines (e.g. H2 O, CO2 , CO) where the relative
+abundances of key molecules in gas or ice phase (and the
+corresponding C/O ratio) are distinct from the environment close to the host star. Planet formation beyond a
+given snow line can create a primordial C/O ratio that
+persists in the planet’s atmosphere even following later
+mixing, modification, or inward migration across that
+snow line (Madhusudhan 2019).
+On the other hand, as discussed by Öberg et al. (2011),
+in situ planet formation and formation through gravitational instability should yield a stellar C/O ratio as
+the planet forms with the same chemical inventory as
+the host star; a higher metallicity and lower C/O ratio
+(as seen for WASP-166b) is indicative of “pollution” by
+planetesimal accretion modifying the C/O ratio away
+from its primordial value (regardless of formation pathway). Thiabaud et al. (2015) similarly find that planetary accretion or mixing of accreted solids with the
+envelope can keep the C/O ratio substellar or stellar.
+Madhusudhan et al. (2017) echoed this result by finding
+
+that planetary core erosion can yield very high planetary metallicities and stellar or substellar C/O ratios,
+although photoevaporation could also play a role. Taking these results together, while it is still hard to clarify
+the exact formation pathway, WASP-166b fits the mold
+of a planet that attained a stellar or substellar C/O ratio
+and high metallicity through a combination of planetesimal accretion, core erosion, or photoevaporation.
+As WASP-166b is a planet residing at the edge of
+the Hot Neptune Desert, direct theories of how the
+planet formed necessarily also shed light on the formation mechanisms involved in the origin of the desert more
+broadly. Although the extent and paucity of the desert
+have been well documented, its origins and mechanisms
+are less clear. Hot Neptune Desert origin theories generally invoke either planet migration or in situ formation. Mazeh et al. (2016) proposed that the desert upper boundary is an inner migration limit due to either
+photoevaporation (atmospheric loss) at high insolation
+fluxes or a gap in the inner protoplanetary disk during
+early planetary formation. Matsakos & Königl (2016)
+theorized that the desert forms as planets undergo higheccentricity migration followed by tidal circularization
+near their Roche limit. As for in situ theories, the lower
+desert boundary could be the result of planet cores forming after protoplanetary disk gas has dispersed (Lee &
+Chiang 2016; Rogers et al. 2011; Helled et al. 2016).
+Batygin et al. (2016) suggested that in situ hot super-
+
+24
+
+Mayo et al.
+
+Earth formation can lead to runaway gas accretion and
+create hot Jupiters, with hot Neptunes only forming under fine-tuned accretion conditions.
+Our constraints on the formation mechanisms for
+WASP-166b do not clearly reveal how much migration
+the planet underwent. However, our findings are consistent with planetesimal accretion followed by some degree
+of core erosion and/or photoevaporation. We cannot exclude any formation mechanisms for the Hot Neptune
+Desert through the analysis of a single planet, but theories that invoke photoevaporation (Mazeh et al. 2016)
+or can otherwise explain a low C/O ratio with a high
+planetary metallicity are certainly worth exploring more
+thoroughly.
+
+thereby providing insight into the formation process
+and evolution of this low-density hot super-Neptune.
+The high planetary metallicity (log(Z) = 1.57+0.17
+−0.18 ,
+Z = 37+18
+)
+and
+slightly
+substellar
+C/O
+ratio
+(C/O
+=
+−13
++0.078
+0.282−0.053 ) of WASP-166b can be explained through
+planetesimal accretion followed by core erosion or photoevaporation. This in turn provides evidence that photoevaporation, or other mechanisms that allow for stellar or substellar C/O ratios and superstellar metallicities, are plausible pathways for the formation of the Hot
+Neptune Desert. Collecting further atmospheric observations of similar hot planets at intermediate radii will
+give us the insights necessary to better discriminate between the various formation models for the origin and
+nature of the Hot Neptune Desert.
+
+6. CONCLUSION
+
+We present our atmospheric characterization of
+WASP-166b, a.k.a. Catalineta, a low-density superNeptune (P = 5.44 d, Rp = 6.9 ± 0.3 R⊕ , Mp =
+32.1 ± 1.6 M⊕ ) located at the edge of the Hot Neptune Desert. We collected two transit observations
+of the planet with JWST, one transit with NIRSpec
+BOTS G395M/F290LP (2.80 − 5.17 µm) and one transit with NIRISS SOSS Order-1 (0.85 − 2.81 µm). This
+is the first publication thoroughly describing the NIRSpec G395M transmission spectroscopy data reduction
+process as well as demonstrating NIRSpec G395M and
+NIRISS SOSS used in combination. We found that the
+broader wavelength range of both instruments used in
+combination provides much greater sensitivity to the atmospheric composition that is otherwise lost to ambiguity and degeneracies in our single instrument retrievals,
+with NIRISS providing strong constraints on the H2 O
+abundance and cloud features (where NIRSpec performs
+poorly) and NIRSpec capturing the CO2 and NH3 features (where NIRISS performs poorly).
+We reduced these observations to planetary transmission spectra and conducted forward modeling and retrievals on the combined planetary spectrum in order to
+constrain the planet’s atmospheric constituents. We find
+the planet’s atmosphere contains H2 O with 15.2σ significance (log10 (vmr) = −1.42+0.20
+−0.24 ), and CO2 with 14.7σ
++0.27
+significance (log10 (vmr) = −2.13−0.39
+). We also show
+weak support (2.3σ) for NH3 (log10 (vmr) = −4.02+0.28
+−0.34 ),
+and weak support (2.6σ) for the cloud deck pressure
+(log10 (Pcloud )) = −1.88+0.71
+−0.63 log10 (bar)). Detections of
+CO, SO2 , and Na are inconclusive; and finally, we show
+non-detections of CH4 , C2 H2 , HCN, H2 S, and K.
+Puffy planets like WASP-166b are prime targets for
+detailed atmospheric analysis. Our transmission spectroscopy of WASP-166b yields meaningful constraints
+on molecular abundances, metallicity, and C/O ratio,
+
+ACKNOWLEDGMENTS
+The authors wish to thank the referee for their useful and enlightening feedback. The authors would also
+like to thank Taylor Bell for his helpful comments and
+suggestions related to the intricacies of Eureka!. Also,
+we would like to thank Ryan MacDonald for his quick
+responses and clear explanations to questions about
+POSEIDON. AWM acknowledges John Brewer’s many useful discussions and feedback on the work and appreciates
+conversations with Munazza Alam about system observations. AWM would also like to thank the thesis committee that reviewed this work as a PhD thesis chapter,
+including Eugene Chiang and Josh Bloom.
+This work is based on observations made with the
+NASA/ESA/CSA JWST. The data were obtained from
+the Mikulski Archive for Space Telescopes at the Space
+Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc.,
+under NASA contract NAS 5-03127 for JWST. These
+observations are associated with program #GO-2062.
+Support for program #GO-2062 was provided by NASA
+through grant JWST-GO-02062.002-A from the Space
+Telescope Science Institute, which is operated by the
+Association of Universities for Research in Astronomy,
+Inc., under NASA contract NAS 5-03127.
+This research has made use of the NASA Exoplanet
+Archive, which is operated by the California Institute
+of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet
+Exploration Program.
+DRL acknowledges support by NASA Headquarters
+through an appointment to the NASA Postdoctoral Program at the Goddard Space Flight Center, administered
+by ORAU through a contract with NASA. Additionally,
+DRL acknowledges support from the GSFC Sellers Exoplanet Environments Collaboration (SEEC), which is
+
+WASP-166b
+supported by NASA’s Planetary Science Division’s Research Program, as well as support from NASA under
+award number 80GSFC24M0006.
+CKH acknowledges support from the National Science
+Foundation Graduate Research Fellowship Program under Grant No. DGE 2146752. AWM acknowledges
+support from the National Science Foundation Graduate Research Fellowship Program under Grant No.
+DGE 1752814.
+
+Data availability: The specific observations analyzed can be accessed via the STScI MAST archive
+at 10.17909/8gbq-gp71. All data products and models from our analyses are available at 10.5281/zenodo.14503925.
+Facilities: JWST (NIRISS and NIRSpec)
+Software: Ahsoka (Louie et al. 2025), batman
+(Kreidberg 2015), dynesty (Speagle 2020), emcee
+(Foreman-Mackey et al. 2013; Goodman & Weare
+2010), Eureka! (Bell et al. 2022), exoTEDRF (formerly,
+supreme-SPOON; Feinstein et al. 2023; Radica et al.
+2023; Radica 2024), ExoTiC-LD (Grant & Wakeford
+2022), ExoTransmit (Kempton et al. 2017), FastChem
+(Kitzmann & Stock 2018), GGChem (Woitke et al. 2018;
+Woitke & Helling 2021), JWST Science Calibration
+Pipeline (Bushouse et al. 2023), MultiNest (Feroz
+et al. 2009, 2013), nirHiss (Feinstein et al. 2023),
+PandExo (Batalha et al. 2017), PASTASOSS (Baines et al.
+2023a,b), PLATON (Zhang et al. 2019, 2020), POSEIDON
+(MacDonald & Madhusudhan 2017; MacDonald 2023),
+PyMultiNest (Buchner 2016), TauREx (Al-Refaie et al.
+2021), transitspectroscopy (Espinoza 2022).
+
+25
+
+26
+
+Mayo et al.
+APPENDIX
+
+A. NIRSPEC BOTS G395M DATA REDUCTION DETAILS
+
+A.1. JWST Pipeline Stage 1: Detector-level processing
+Our analysis begins with the rateints.fits files (i.e., ramp-fitting calibrated flux values) downloaded from the Mikulski
+Archive for Space Telescopes (MAST).7 The rateints.fits files are output products of Stage 1 of the JWST Science
+Calibration Pipeline (version 1.13.3),8 and the JWST Science Data Processing (SDP) subsystem (version 2023 4a).
+Stage 1 applies detector-level corrections to raw non-destructively read “ramps” from the uncalibrated (uncal.fits)
+data in order to produce 2-dimensional count rate (slope) images per exposure. The corrections made in this stage
+include detector dark current subtraction, identifying known bad pixels using the Calibration Reference Data System
+map (CRDS v11.17.14),9 adjustments for detector non-linearity, removing effects of cosmic ray hits, and other effects.10
+We refer the reader to the footnotes in this section for a more detailed description of the definitions and processes in
+this stage.
+One module of the JWST Science Calibration Pipeline Stage 1 is the jump step, which identifies outliers such
+as cosmic ray hits. Kirk et al. (2024) had suggested that the default jump detection step could be unreliable for small
+group numbers. Indeed, the jump step will automatically skip execution if the input data contain less than 3 groups
+per integration.11 As our NIRSpec observation only used 3 groups per integration, we conducted a test case feeding
+the uncalibrated uncal.fits data through Eureka! Stage 1 (essentially a wrapper for Stage 1 of the JWST Science
+Calibration Pipeline) while skipping the jump step. We detected no significant differences between this test case
+and the default JWST Pipeline Stage 1 output rateints.fits files, and saw no evidence of systematics or large scatter
+in the resultant transmission spectrum with the default jump step included. Having demonstrated that the default
+JWST Pipeline Stage 1 was working properly, and to save local processing time, and avoid other unknowns, we chose
+to accept these output files and move forward. The remaining reduction stages for the NIRSpec observations after
+Stage 1 are processed through the Eureka! pipeline as described below.
+A.2. Eureka! Stage 2: Spectroscopic processing
+Starting with the rateints.fits files from MAST, we used Eureka! for Stage 2 processing. This stage continues the
+calibration process initiated in Stage 1, with Eureka! serving again as a wrapper for the JWST Science Calibration
+Pipeline (calwebb spec2) Stage 2 steps.12 The outputs of Stage 2 for Time Series Observations (TSOs) are calibrated
+data (calints.fits files) still on the native detector pixel grid where integrations remain distinct to capture the time-series
+information.
+There are 16 processing steps in Eureka! (v0.10) Stage 2. For our instrument/mode (i.e., NIRSpec Fixed Slit, and
+TSO) 10 of these steps are skipped by default. Three of the remaining 6 steps: extract 2d, wavecorr, and srctype
+are performed by default.
+First, the extract 2d13 step extracts 2D arrays from spectral images and computes an array of wavelengths to
+attach to the data. Next, the wavecorr14 step adjusts the wavelength map for fixed slit sources not centered (in the
+dispersion direction) in the slit. Finally, the srctype15 step addresses the question of whether a spectroscopic target
+is an extended object or a point source. This is then used in later processing to apply corrections dependent on the
+source type.
+Additionally, based upon the Early Release Science (ERS) program literature (see Section 3.1), we skipped the last
+3 steps that would otherwise be run by default. Eureka! Stage 2 typically performs flat-fielding and unit conversions;
+7 The data described here may be obtained from the MAST archive
+
+at https://doi.org/10.17909/8gbq-gp71.
+8 https://jwst-pipeline.readthedocs.io/en/latest/jwst/
+
+user documentation/introduction.html
+9 https://jwst-crds.stsci.edu/
+10 https://jwst-pipeline.readthedocs.io/en/latest/jwst/pipeline/
+
+calwebb detector1.html
+11 https://jwst-pipeline.readthedocs.io/en/latest/jwst/jump/
+
+description.html
+12 https://jwst-pipeline.readthedocs.io/en/stable/jwst/pipeline/
+
+calwebb spec2.html
+13 https://jwst-pipeline.readthedocs.io/en/stable/jwst/extract 2d/
+
+main.html
+14 https://jwst-pipeline.readthedocs.io/en/latest/jwst/wavecorr/
+
+index.html
+15 https://jwst-pipeline.readthedocs.io/en/stable/jwst/srctype/
+
+27
+
+WASP-166b
+Table 11. NIRSpec Eureka! Stage 3 Background Subtraction and Spectral Extraction Parametric Analysis
+Parameter
+bg hw
+
+Description
+background half-width (pixels from middle row)
+
+Trial Values
+6, 8, 9
+
+Final
+8
+
+bg thresh
+
+background threshold for temporal outliers
+
+[3,3], [10,10]
+
+[10,10]
+
+p3thresh
+
+background spatial outlier rejection threshold
+
+2.5, 3.0
+
+2.5
+
+spec hw
+
+spectral extraction half-width
+
+1, 2, 4, 5
+
+4
+
+p7thresh
+
+spectral extraction spatial outlier rejection threshold
+
+10, 15
+
+10
+
+sigma
+
+rolling median outlier threshold
+
+3, 4
+
+3
+
+Note: All parameters are those for Eureka! Stage 3, except for ‘sigma’, which is a Stage 4 parameter.
+
+however, we skipped the flat field,16 and photom17 steps as they result in a conversion to physical flux units that is
+not needed for our relative flux measurements. If included, these steps could potentially add noise depending on the
+accuracy of the latest detector flat fields provided by the CRDS. In addition, the small detector region that is affected
+by these steps can reduce the precision on background removal (May et al. 2023). None of the data-reduction pipelines
+used on the NIRSpec ERS program data described by Alderson et al. (2023), including Eureka! , performed a flat-field
+correction. As they explain: “the available flat fields were of poor quality and unexpectedly removed portions of the
+spectral trace.”
+Finally, we skipped the extract 1d18 step (Rustamkulov et al. 2023) since we are using Eureka! to perform an
+Optimal spectral extraction (Horne 1986) in the next stage.
+A.3. Eureka! Stage 3: Spectral extraction
+The key steps of Eureka! Stage 3 are to correct the curvature of the spectral trace, perform column-by-column
+background subtraction, and to perform an Optimal spectral extraction (Horne 1986). The main output products
+of Stage 3 are time series tables of 1-D stellar spectra (2-D light curves), first by pixel column, and then with the
+wavelength calibration applied.
+The relative position of the spectral trace on the detector is shown in Figure 10. Eureka! Stage 3 aligns the spectral
+trace by determining the effective center of light in each detector column with a Gaussian fit and integer-shifting along
+each column in order to bring this effective peak to the central row of the subarray field.
+Setting the various aperture limits and sigma clipping thresholds in Stages 3 and 4 is a process of trial and error.
+In setting the parameters in these stages, we considered the following five sources: (1) guidance from the Eureka!
+readthedocs Quickstart guide and tutorials,19 (2) notes and presentation materials from the 2023 Sagan Summer Workshop on Characterizing Exoplanet Atmospheres,20 (3) data reduction procedure descriptions from the ERS WASP-39b
+papers (JWST Transiting Exoplanet Community Early Release Science Team et al. 2023; Ahrer et al. 2023; Alderson
+et al. 2023; Rustamkulov et al. 2023), (4) direct conversations with the Eureka! developers, and finally (5) our own
+parametric study of the relevant settings/parameters affecting the white light curve residuals.
+For both the background subtraction and Optimal extraction steps, we performed a parametric analysis to optimize
+the values of the relevant Eureka! Stage 3 control parameters, which are listed in Table 11. For each parameter, the
+table provides the name, description, trial values examined, and value used in our final analysis. We tested various
+combinations of these background and extraction parameters with the goal of determining the combination that would
+minimize the median absolute deviation (MAD) of the un-binned white light curve residuals along the time axis, as
+generated in Eureka! Stage 4 (Section A.4). The MAD of the residuals in our parametric study ranged between 196 and
+203 ppm. We selected the parameter configuration resulting in a MAD of 196 ppm. We next describe our application
+of background subtraction and Optimal spectral extraction using the final parameter values given in Table 11.
+16 https://jwst-pipeline.readthedocs.io/en/latest/jwst/flatfield/
+
+index.html
+17 https://jwst-pipeline.readthedocs.io/en/latest/jwst/photom/
+
+index.html
+18 https://jwst-pipeline.readthedocs.io/en/latest/jwst/extract 1d/
+
+index.html
+19 https://eurekadocs.readthedocs.io/en/stable/quickstart.html
+20 https://nexsci.caltech.edu/workshop/2023/handson.shtml
+
+28
+
+Mayo et al.
+
+Figure 10. Trace Curvature. The measured (blue points), smoothed (yellow line), and integer-rounded (green points) relative
+position of the spectral trace on the NIRSpec G395M (NRS1) detector determined with the Eureka! data reduction and analysis
+pipeline (Bell et al. 2022). The majority of the measured (blue) data agree closely with the smoothed (yellow) line. Significant
+curvature is evident; however, the aspect ratio of the plot is significantly compressed along the horizontal/column axis.
+
+We used the frames corrected for curvature as inputs to the column-by-column background subtraction step. Here,
+we subtracted a median value from each column of these frames, with the background region (bg hw = 8 pixels) shown
+in Figure 11. We also applied a two-step outlier removal process in both time and space, with a 10σ double-iteration
+rejection threshold for temporal outliers and a 2.5σ threshold for spatial outliers to eliminate the effects of cosmic ray
+events and prevent distortion from bad pixels in the background correction.
+We constructed the median frame for Optimal spectral extraction using an outlier rejection threshold of 5σ
+(median thresh, default). Our spectral extraction half-width (spec hw) was 4 pixels on each side of the central
+pixel, for a total extraction width of 9 pixels. Figure 11 shows the aligned spectral trace and residual background,
+with the boundaries outlined. Following step 7 of Optimal spectral extraction described in Horne (1986), we used a
+spatial outlier rejection threshold (p7thresh) of 10σ (Table 11). No spectral smoothing was applied to the Optimal
+extraction profile. Figure 12 shows an optimally extracted stellar spectrum for an arbitrary single integration.
+
+A.4. Eureka! Stage 4: Spectroscopic light curves
+Using outputs from the previous stage, Eureka! Stage 4 produces spectroscopic light curves by binning the time
+series of 1D spectra by wavelength. In addition, Eureka! generates a broadband (“white”) light curve.
+
+WASP-166b
+
+29
+
+Figure 11. The aligned spectral trace and residual background are shown as part of the Eureka! Stage 3 reduction of the
+NIRSpec dataset. The background region is outside the bg8 lines (solid orange), and the spectral extraction aperture is inside
+the ap4 lines (dashed green). Outlier pixels can be seen with certain bad pixels identified via the CRDS shown in black. The
+color bar on the far right is a one-to-one mapping of the flux value (x-axis) in the right panel.
+
+Based on careful consideration of the flux level for each pixel across the spectral trace, and, in particular, evidence
+of bad pixel columns in the 2D light curves generated in Stage 3, we manually constructed a pixel column mask for
+those situations where the existing CRDS Data Quality (bad pixel) mask or other unmasked outlier pixels could have
+significantly impacted the fit and level of the inferred peak flux along a column. The final mask included 10 columns
+(∼ 0.8% of active columns). Our goal in building this mask was to improve the results for the affected wavelength
+channels, while avoiding biases that could distort the final transmission spectrum.
+The Eureka! package also performs sigma clipping of outlier integrations for each light curve at this stage. For
+example, in the case of a fixed spectral resolving power (R = 100), we extracted the flux from 2.80 to 5.17 µm,
+splitting the light into 62 spectroscopic channels with bin width increasing in step with wavelength for equal resolution
+bins. For each light curve, we applied a box-car filter of 5 integrations in length (box width, default) and clipped any
+3σ outliers (sigma, see Table 11). We performed 20 iterations of sigma clipping (maxiters, default) in this manner.
+This procedure removed less than 0.5% of integrations for any given light curve.
+We ran three full (pre-binned) data reduction cases for each instrument. First, we fixed the bin size for NIRSpec to
+10 pixels (corresponding to 18.6 pixel bins for NIRISS) and a bin width ∼ 0.01797 µm, for 132 bins, and R ∼ 221 at
+3.95 µm. The purpose of this case was to provide a consistent set of data matched to a similarly binned (in wavelength)
+case for NIRISS to move forward into our atmospheric analysis phase. Second, we ran a full reduction for R = 100,
+which resulted in a total of 62 bins with bin size varying with wavelength. Finally, we ran a data reduction case with
+a fixed bin size of ∼ 2.2 pixels (bin width ∼ 0.003954 µm), for 600 bins, and R ∼ 1000 at 3.95 µm. ∼ 2.2 pixels
+is the Nyquist sampling limit for NIRSpec G395M (Jakobsen et al. 2022) and thus the minimum spectral resolution
+element21 .
+Because we binned to the highest instrument resolution (i.e., the Nyquist limit), going to a smaller bin width (e.g.,
+1 pixel) would not provide meaningful higher resolution information. However, for our NIRISS reduction we chose to
+go down to the 1 pixel level. Although this was beyond the ∼ 2 pixel Nyquist limit for NIRISS (Albert et al. 2023), we
+21 https://jwst-docs.stsci.edu/jwst-near-infrared-spectrograph/
+
+nirspec-instrumentation/nirspec-dispersers-and-filters
+
+30
+
+Mayo et al.
+
+Figure 12. 1-D spectrum, with flux versus absolute pixel position for an arbitrarily chosen early integration (in this case
+Integration 4) in our NIRSpec dataset. We use the “Optimal” spectrum (Horne 1986) shown in green, although it is almost an
+exact match to the Standard spectrum, shown in orange. The vertical spikes along the spectral profile indicate suspect pixel
+columns that were, in some cases, masked in Stage 4.
+
+felt that this would leave no doubt that we had captured all of the available information in the signal. (See Section B.4
+for more information about the NIRISS binning scheme.)
+May et al. (2023) have argued that using pre-binned data at the working resolution of the transmission spectral
+analysis is the best approach, rather than using the high-resolution data and separately binning it down to the working
+resolution (i.e., post-binning). We chose to adopt this approach and use the pre-binned constant-wavelength-bin
+(∼ 0.01797 µm) spectra for nearly all our downstream analysis.
+
+A.5. Eureka! Stages 5 and 6: Light curve fitting and transmission spectrum plotting
+Stage 5 of Eureka! is generally concerned with fitting light curves, both broadband and narrowband (spectroscopic).
+The focus is on determining the value of the transit depth with errors, across the usable wavelength range.
+The orbital parameters of WASP-166b (see Table 1), period (P ), inclination (ip ), semi-major axis (a/R∗ ), eccentricity
+(e), and argument of periapsis (ω), taken from recent literature were calculated from a very high-quality dataset based
+on multiple transits, with multiple instruments, both ground- and space-based (Hellier et al. 2019; Doyle et al. 2022).
+Throughout our analysis of the white-light and spectroscopic light curves, we fit for the coefficients of our limb
+darkening model (u1 , u2 ), following the guidance of Espinoza & Jordán (2016). We chose the Eureka! implementation
+
+WASP-166b
+
+31
+
+Figure 13. Broadband (white) light curve from our NIRSpec observation of WASP-166b, showing the fitted central transit
+time (t0 ), and showing the exposure-long downward linear trend in normalized flux (-137 ppm/hr). We saw no other indication
+of unusual events or trends in the light curve.
+
+of the widely used quadratic limb darkening model first described by Kopal (1950) and further discussed by Espinoza
+& Jordán (2015).
+For all light curve fits, we kept the following as additional free parameters: the planet-star radius ratio (Rp /R∗ ), a
+constant and linear photometric polynomial coefficient (c0 , c1 ), the centroid decorrelation parameters (coefficients for
+linear decorrelation against drift/jitter and PSF width in the spatial direction, ypos, ywidth), and the scatter multiple
+(scatter mult), a multiplier to rescale errors and produce a reduced chi-squared value of ∼ 1.0. Values for the fixed
+parameters, and prior bounds for the free parameters are shown in Table 12.
+We used batman (Kreidberg 2015) within the Eureka! framework to model the transit light curves (see Table 12).
+We fit the white light curve of our NIRSpec observation to determine the central transit time (see Figure 13). The
++0.00004
+result was 60325.72130−0.00003
+BMJD TDB (note uncertainty of < 4 seconds) which we fixed to the median value for
+the analysis of our spectroscopic light curves.
+We also fit the white-light curve to refine the values for ip and a/R∗ (see Table 12). The 1σ bounds of these
+parameters from our fit fell within the 1σ bounds of the values determined by Hellier et al. (2019) and Doyle et al.
+(2022), but were more tightly constrained. Again, we fixed the parameters ip and a/R∗ to the new fit median values
+for the analysis of our spectroscopic light curves.
+In our inspection of the 2-D light curves generated in Stages 3 and 4, we did not see any evidence of failed or
+degraded integrations, saturated wavelength regions, disruptions caused by high gain antennae moves, mirror tilt, or
+
+32
+
+Mayo et al.
+Table 12. WASP-166b Light Curve Fitting Parameter Information.
+
+NIRISS SOSS White Light Curve (WLC)
+Parametersa
+
+NIRSpec G395M WLC
+
+Default WLC Priorb
+d
+0.05177+0.00063
+−0.00035
+5.44354215 (fixed)d
+
+Default
+
+Default
+
+Default
+
+Default
+
+···
+
+N (60309.39, 0.05)
+
+N (60325.7213, 4.0×10−4 )
+
+60325.72130+4.0×10
+−3.0×10−5
+
+i (degrees)
+
+d
+88.85+0.74
+−0.94
+
+60309.390933+3.5×10
+−3.5×10−5
+
+N (Default, 3.0)
+
+87.78+0.13
+−0.12
+
+N (Default, 0.94)
+
+88.39+0.16
+−0.15
+
+a/R⋆
+
+11.83+0.29
+−0.68
+
+N (Default, 2.1)
+
+11.07+0.12
+−0.11
+
+N (Default, 0.68)
+
+11.57+0.12
+−0.11
+
+Default
+Default
+
+Default
+Default
+
+Default
+Default
+
+Default
+Default
+
+Default
+
+0.149+0.030
+−0.030
+
+Default
+
+0.044+0.026
+−0.024
+
+Default
+
+0.209+0.046
+−0.046
+
+Default
+
+0.204+0.038
+−0.041
+
+N (1.0, 0.01)
+
+1.0010994+2.8×10
+−2.8×10−6
+
+N (1.0, 0.01)
+
+1.0011134+3.0×10
+−2.9×10−6
+
+N (0.0, 0.01)
+
++2.1×10
+−0.000355−2.1×10
+−5
+
+N (0.0, 0.01)
+
+−0.003297+2.2×10
+−2.1×10−5
+
+Rp /R⋆
+P (days)
+t0 (BMJDTDB )
+
+e
+ω (degrees)
+
+d
+e
+0 (fixed)
+90 (fixed)e
+
+Prior
+
+Fitc
+
+Prior
+
+Fitc
+
+N (Default, 0.005)
+
++9.5×10−5
+0.053303−9.8×10
+−5
+
+N (Default, 0.01)
+
+0.053691+7.2×10
+−7.1×10−5
+
+−5
+
+−5
+
+−5
+
+Quadratic Limb Darkening Coefficients
+u1
+u2
+
+U (0, 1)
+U (0, 1)
+
+Systematic Polynomial Coefficients
+c0
+c1
+
+···
+···
+
+−6
+
+−5
+
+−6
+
+−5
+
+Centroid Decorrelation Parameters
+−3
+
+ypos
+
+···
+
+···
+
+···
+
+N (0.0, 0.10)
+
+−0.0029+1.0×10
+−1.0×10−3
+
+ywidth
+
+···
+
+···
+
+···
+
+N (0.0, 10.0)
+
+−0.0015+2.0×10
+−2.0×10−3
+
+···
+
+N (1.1, 1.0)
+
+0.3636+0.0037
+−0.0037
+
+N (1.4, 0.4)
+
+1.737+0.013
+−0.013
+
+−3
+
+White Noise Parameter
+scatter mult
+
+a Parameter definitions: R /R = planet radius in units of stellar radii; P = orbital period; t = time of transit center, where
+p
+⋆
+0
+BMJDTDB = BJDTDB - 2400000.5; i = inclination; a/R⋆ = semi-major axis in units of stellar radii; e = eccentricity; ω =
+argument of periastron; u1 and u2 = quadratic limb darkening coefficients; c0 and c1 = systematics polynomial coefficients
+(constant and linear, respectively); ypos and ywidth = linear decorrelation coefficients against the drift/jitter and against
+changes in the PSF width, respectively, for spatial direction of spectroscopic trace; scatter mult = white noise parameter, a
+multiplier to the expected noise from Stage 3.
+b For our prior distributions, N (µ, σ) represents a normal distribution with mean µ and standard deviation σ; U(a, b)
+represents a uniform distribution between a and b. In specifying priors for NIRISS and NIRSpec, the word Default refers to
+either the default median value, fixed value, or prior specified in this column.
+c We note the median WLC fit values for t , i, and a/R were set as fixed values for the spectroscopic light curve fits.
+0
+
+⋆
+
+However, for NIRSpec G395M, the median value for i was rounded to 88.4 deg. All other parameters used the same prior
+bounds used in the WLC fits with the exception of the scatter mult parameter for NIRSpec, which used a prior distribution of
+N (1.74, 0.75). Also, NIRISS did not use the Centroid Decorrelation Parameters.
+d Doyle et al. (2022) values.
+e Hellier et al. (2019) values.
+
+any other large excursions in drift and jitter. As a result, we did not manually clip any integrations from the analysis
+in this stage.
+Model fits were performed by the dynamic nested sampling package, dynesty (Speagle 2020) within the Eureka!
+pipeline framework and were run until convergence (using 2000 live points and a ∆lnZ evidence tolerance of 0.001).
+Figure 2 depicts a sample of spectroscopic light curves spaced across the NIRSpec bandpass, overplotted with the
+corresponding dynesty fits.
+
+WASP-166b
+
+33
+
+We saw an indication of correlated noise in the spectroscopic light curves, but it is only significant in two channels
+(4.166 to 4.184 µm, and 4.427 to 4.490 µm) for our fixed (0.01797 µm) bin width reduction.22 It may be a result of
+1/f noise, the modeling of systematics, or some other unidentified source, but further investigation would be needed
+to isolate the root cause (a similar situation with NIRSpec Prism was described by Sarkar et al. 2024).
+We saw evidence of an exposure-long slope (−137±1 ppm per hour) in the normalized transit light curves (Figure 13).
+This is very similar behavior to what was seen with the NRS1 detector during the NIRSpec commissioning campaign
+reported by Espinoza et al. (2023). Evidence points to this being a detector-level effect. As of this writing, STScI
+has not determined the source of this trend, and is continuing to investigate. This slope is removed/flattened in the
+calibration process of Stage 5 and does not appear to affect our results.
+We note the possible presence of periodic behavior at approximately P = 0.035 d, which we identified visually in
+the NIRSpec white light curve. We did not see evidence of this behavior in the NIRISS SOSS white light curve.
+We constructed a Lomb-Scargle periodogram that confirmed the most substantial sub-day periodicity is around 0.035
+d, but this behavior falls well short of even a 10% false alarm probability, the lowest FAP threshold we explored,
+suggesting that this periodicity is likely due to random statistical noise.
+One final possible source of concern for the reliability of our reduction is the “transit light source effect”. The
+stellar surface along the transit chord that the planet passes through may have a different abundance and arrangement
+of starspots than the full stellar disk; therefore, using the disk-integrated stellar spectrum as a baseline to subtract
+from the spectra collected during transit can introduce biases into the inferred planetary transmission spectrum
+(Rackham et al. 2018). However, this effect is most pronounced for M dwarfs and becomes less significant with larger
+stellar mass. Rackham et al. (2019) found that for an F-type star such as WASP-166, the expected spot covering
+fraction is only ∼ 0.1%. They further noted that because the transit light source effect becomes more pronounced at
+shorter wavelengths, there is a concern with F dwarfs that unocculted faculae can cause stellar contamination in the
+transmission spectrum at UV wavelengths. Fortunately, our JWST observations did not cover UV wavelengths. UV
+transit observations of WASP-166 and WASP-166b have recently been collected with HST as part of the HUSTLE
+treasury program (ID 17183, Alam et al. in prep) which may be able to detect and better constrain the presence of
+any stellar contamination and its impact on transmission spectroscopy.
+In spite of the various systematic effects and noise sources that have been discussed here, we still showed excellent
+spectral precision with our reduced NIRSpec data. For the case of a constant 10 pixel bin size, we measured transit
+depth errors from 36 to 111 ppm over the wavelength range. A simulation using PandExo (Batalha et al. 2017) with
+this binning shows from 3% to 12% better performance than we show; however, according to Espinoza et al. (2023),
+PandExo likely is underestimating the actual errors by as much as 20%. Our realized precision exceeds the adjusted
+PandExo results.
+Stage 6, the final stage of Eureka! , creates and displays the planet transmission spectrum in figure and table form
+using results from Stage 5.
+B. NIRISS SOSS DATA REDUCTION DETAILS
+
+B.1. Ahsoka Stage 1: Detector-level processing
+We began by downloading the uncal.fits (uncalibrated, pixel-level data) files from MAST, and then performed the following JWST Science Calibration Pipeline23 Stage 1 detector-level24 steps: dq init, saturation, superbias,
+and refpix. For this initial stage of the NIRISS data reduction we used the JWST Science Calibration Pipeline
+(version 1.11.4) and the JWST Science Data Processing (SDP) subsystem (version 2023 3b).
+We next applied the exoTEDRF (formerly, supreme-SPOON) group-level background subtraction and 1/f noise removal
+steps (Radica et al. 2023; Radica 2024). The 1/f noise (see, e.g., Rauscher et al. 2014; Schlawin et al. 2020) is introduced
+during detector readout. As explained by Albert et al. (2023) and Radica et al. (2023), 1/f noise is one of the last
+noise sources affecting JWST near infrared (NIR) detector data, and should therefore be one of the first noise sources
+removed, which in turn requires removal at the group level. During the 1/f noise removal step, sources of flux that could
+22 This assessment is based on inspection of Allan deviation plots,
+
+a diagnostic tool generated by Eureka! that shows the level of
+RMS error in the spectroscopic light curves for increasing time
+averaging
+p bins (N ). They show the deviation from white (ran1/N noise and give an indication of whether (or not)
+dom)
+correlated noise is present.
+23 https://jwst-pipeline.readthedocs.io/en/latest/jwst/
+user documentation/introduction.html
+24 calwebb detector1, see https://jwst-pipeline.readthedocs.io/
+en/stable/jwst/pipeline/calwebb detector1.html
+
+34
+
+Mayo et al.
+
+Figure 14. Median image of our NIRISS SOSS F277W integrations. The F277W filter blocks those wavelengths ≲2.6 µm, and
+thus allows only the longest wavelengths of the order 1 spectrum to be dispersed upon the subarray. These longest wavelengths
+are visible left of column 500. The F277W exposure may be used to find the locations of any order 0 field star contaminants,
+which would appear as bright chevron shapes if present. Our observations have no significant order 0 contaminants.
+
+bias our results must be masked or removed, which include field star contaminants, target star flux, and Zodiacal light.
+The location of field star contaminants can be masked using the F277W exposure, while target star flux is masked by
+using the spectral trace.25
+The exoTEDRF background subtraction step operates by scaling the STScI background model26 to group-level median
+frames of our observations. The 2 median frames (one for each group) are created from the out-of-transit integrations
+for each of the 2 groups (Radica et al. 2023; Radica 2024). Scaling was performed in a small region in the lower left
+of our median frames unaffected by other flux sources, located at pixel locations: x ∈ [5,401], y ∈ [5,21]. In applying
+this step to our data, we found that Zodiacal light subtraction was unnecessary in the Stage 1 group-level integrations.
+(The exoTEDRF background subtraction step yielded a scale factor of 0 for both group-level median frames.) In other
+words, our bright (J∼8.35 mag) target star WASP-166 overwhelms any contributing background sources.
+We next applied the exoTEDRF (formerly, supreme-SPOON) group-level 1/f noise subtraction algorithm, masking any
+field star contaminants (negligible for our data, see Figure 14) and spectral traces. Here, the noise-weighted average of
+each column in the group-level median frames is computed, and this is subtracted from each column of the raw image
+frames for each group. The final step in the 1/f noise subtraction algorithm is to add the background noise back into
+the image frames to ensure that additional steps in the Ahsoka pipeline are applied to the as-observed astrophysical
+images.27
+The F277W filter blocks those wavelengths ≲2.6 µm, and thus allows only the longest wavelengths of the order 1
+spectrum to be dispersed upon the subarray. Additionally, the F277W exposure may be used to find the locations
+of any order 0 field star contaminants, since order 0 field star contaminants only appear at column pixel indices
+higher than ∼700 (Albert et al. 2023). The median image of our F277W integrations in Figure 14 indicates that our
+observations have no significant order 0 contaminants.
+The Ahsoka detector-level reduction concludes with the following jwst pipeline steps: linearity, jump,
+ramp fitting, and gain scale. Since our NIRISS SOSS data only included 2 groups, the jump step was automatically skipped, as discussed in Section A.1.
+B.2. Ahsoka Stage 2: Spectroscopic processing
+We next applied Stage 2 spectroscopic processing28 to our Stage 1 output files, which are similar to the rateints.fits
+files used as inputs to our NIRSpec Stage 2 processing (see Section A.2). We began with the following jwst pipeline
+steps: assign wcs, srctype, and flat field. We then again employed the exoTEDRF background subtraction
+algorithm, using the same procedures and scaling region as with the detector-level process, except that only one
+median frame need be constructed during Stage 2. (Here, the computed background scaling factor was 0.76582.)
+25 See Section B.3 for a description of our procedures determining
+
+spectral trace location and width.
+SOSS Background Observations at https://jwstdocs.stsci.edu.
+27 Refer to Radica et al. (2023) for additional details.
+28 calwebb spec2,
+see https://jwst-pipeline.readthedocs.io/en/
+latest/jwst/pipeline/calwebb spec2.html
+26 See
+
+35
+
+WASP-166b
+100
+
+80
+
+60
+
+60
+
+40
+
+40
+Order 1, CRDS
+Order 2, CRDS
+Order 1 pastasoss computed trace position
+Order 2 pastasoss computed trace position
+Order 1 SHIFTED (10pix) pastasoss trace position
+Order 2 SHIFTED (10pix) pastasoss trace position
+
+20
+
+0
+
+0
+
+250
+
+500
+
+750
+
+Counts (DN/s)
+
+Row Pixel Index y
+
+80
+
+20
+
+1000
+
+1250
+
+Column Pixel Index x
+
+1500
+
+1750
+
+2000
+
+0
+
+Figure 15. Comparison of the NIRISS SOSS CRDS spectral trace, the PASTASOSS-derived spectral trace, and the PASTASOSS
+trace shifted by 10 pixels, all overplotted on our BadPix output frame from integration 0. A portion of Order 2 is visible near
+the top center of SUBSTRIP96. The PASTASOSS trace shifted vertically by 10 pixels aligns best with our data.
+
+We concluded Stage 2 with the exoTEDRF (formerly, supreme-SPOON) BadPix custom cleaning step to flag and correct
+outlying/hot pixels (Radica et al. 2023; Radica 2024). The BadPix step first creates a median frame using the outof-transit integrations from the background subtraction step. Then, each pixel of the median frame is compared to
+surrounding pixels. Any pixel with a NaN or negative value, or that differs from surrounding pixels by more than 5σ,
+is flagged. A mask records the locations of the flagged pixels on the NIRISS SOSS subarray, and flagged pixels are
+then replaced by the median value of surrounding pixels. Finally, the outlying/hot pixels (indicated by the mask) in
+each integration frame from the Stage 2 background subtraction step are replaced by the corresponding pixel values
+on the corrected median frame, which is scaled to the transit white light curve.
+B.3. Ahsoka Stage 3: Spectral extraction
+The Ahsoka pipeline described by Louie et al. (2025) produces a time series of 1D (flux versus wavelength) stellar
+spectra by applying the box extraction algorithm from nirHiss to the BadPix step output frames derived in Stage
+2. Ahsoka employs the STScI-developed PASTASOSS package29 (Baines et al. 2023a,b) to determine the spectral trace
+position and wavelength solution. During observations, both the NIRISS SOSS spectral trace and wavelength solution
+are known to vary by a few pixels depending upon the precise position of the pupil wheel, which aligns the GR700XD
+grism with the optical path. The PASTASOSS package takes the pupil wheel position into account to determine the
+order 1 spectral trace position and wavelength solution to sub-pixel level accuracy.
+Direct application of both the PASTASOSS package and nirHiss box extraction algorithm to our SUBSTRIP96 data
+was problematic. Below, we describe in turn how we overcame problems encountered with these two algorithms.
+The PASTASOSS package was developed and tested on the SUBSTRIP256 subarray. We found that the PASTASOSSderived trace was not centered upon the spectral trace of our SUBSTRIP96 data. Upon further investigation, we
+discovered that the order 1 spectrum for SUBSTRIP96 is shifted 10 pixels vertically from the trace on SUBSTRIP256,
+as described by Albert et al. (2023). Figure 15 compares the CRDS spectral trace, the PASTASOSS-derived spectral
+trace, and the PASTASOSS trace shifted by 10 pixels, all overplotted on our BadPix output frame from integration 0.
+The PASTASOSS trace shifted by 10 pixels (as documented in Albert et al. 2023) aligns best with our data, and we used
+that trace moving forward.
+29 https://github.com/spacetelescope/pastasoss
+
+36
+
+Mayo et al.
+
+1.004 WASP-166b NIRISS SOSS, Raw White Light Curve, Boxwidth 30
+
+Raw White Light Curve Corrected for 5 Outliers
+
+Relative flux
+
+1.002
+1.000
+0.998
+0.996
+0.994
+
+MAD=186.16 ppm (OOT points)
+
+0
+
+1000
+
+2000
+
+MAD=159.13 ppm (OOT points)
+
+3000
+
+Integration number
+
+4000
+
+0
+
+1000
+
+2000
+
+3000
+
+Integration number
+
+4000
+
+Figure 16. NIRISS SOSS raw white light curve for the 30 pixel width nirHiss box extraction before (left) and after (right)
+correcting the stellar spectra for 5σ outliers. We normalized the flux for each integration by the median flux of the out-of-transit
+integrations. For this computation, we used integration indices [0,1750] and [4000,4835] as the out-of-transit points.
+
+To apply the nirHiss box extraction algorithm to our data, we tested a variety of spectral extraction widths varying
+between 24 and 36 pixels, ultimately choosing a width of 30 pixels. To select the best extraction width, we computed
+the median absolute deviation for out-of-transit points in the raw white light curve produced from our data. We
+created the raw white light curve by summing the flux within the extraction width for all wavelengths, computing
+total flux for each of the 4836 integrations. We then normalized the flux for each integration by the median flux
+of the out-of-transit integrations. For this computation, we used integration indices [0,1750] and [4000,4835] as the
+out-of-transit points. Our extraction width of 30 pixels minimized out-of-transit median absolute deviation. Figure 16
+(left panel) shows the raw white light curve for the 30 pixel width box extraction.
+Once the extraction width is determined, the nirHiss box extraction algorithm creates one stellar spectrum for
+each integration by summing the flux across the extraction width in each column. This provides a time series of 1D
+stellar spectra (flux versus wavelength). The extracted stellar spectra for all integrations are overplotted in Figure 17
+(top spectra). Examination of the plot reveals an excessive number of outliers in our stellar spectra. These outliers
+would normally be flagged during the JWST pipeline jump step, which was automatically skipped for our data since
+we only have 2 groups.
+To correct our stellar spectra, we removed 5σ outliers using a technique demonstrated by Feinstein et al. (2023),
+Coulombe et al. (2023), and Gressier et al. (2025) in their application of the transitspectroscopy pipeline (Espinoza
+2022). We began by following two steps to produce a median master spectrum. First, for each integration, the stellar
+spectrum is normalized by the median flux value across all wavelengths (all columns) for that integration. Then,
+the median master spectrum is created by setting the flux value at each wavelength (in each column) equal to the
+normalized median flux value for that wavelength across all normalized stellar spectra (i.e., across all integrations).
+For each integration, the normalized stellar spectrum is then compared to this median master spectrum to identify
+5σ outliers. Any identified 5σ outlier value is replaced by the corresponding median master spectrum value at the
+corresponding wavelength (or column), which is re-scaled in the final corrected stellar spectrum by multiplying by the
+median flux value across all wavelengths (all columns) for that integration. Note that we used the median absolute
+deviation at each wavelength multiplied by a statistical scale factor to estimate the associated standard deviation σ
+for each column.
+In Figure 17, we compare the corrected stellar spectra for all integrations (bottom spectra) to the uncorrected box
+extraction (top, offset spectra). Figure 16, right panel, shows the white light curve derived from the corrected stellar
+spectra. Eureka! Stages 4, 5, and 6 are then applied to the corrected time series of 1D stellar spectra, as described in
+the next section.
+
+WASP-166b
+
+37
+
+Figure 17. Comparison of NIRISS SOSS 1D stellar spectra (flux versus wavelength) before (top) and after (bottom) correcting
+for 5σ outliers. Stellar spectra for all integrations are overplotted, with each individual stellar spectrum plotted in partially
+transparent color, such that the most opaque region corresponds to the expected stellar spectrum, while the more transparent
+regions indicate outlying values of flux. An excessive number of outliers were evident in the stellar spectra from our initial box
+extraction (top). These outliers are no longer visible after our correction (bottom).
+
+B.4. Ahsoka Stages 4, 5, 6: Eureka! application
+Our application of the Eureka! pipeline (v0.10, Bell et al. 2022) to NIRISS SOSS is similar to that described for
+NIRSpec G395M Stages 4, 5, and 6 (see Section A.4 and Section A.5). In this section, we highlight the differences in
+our NIRISS SOSS analysis compared to NIRSpec.
+We applied Eureka! Stage 4 to extract both white light and spectroscopic light curves from the NIRISS SOSS time
+series of 1D stellar spectra. We used three binning schemes across the NIRISS SOSS bandpass (0.85 to 2.81 µm) for
+the spectroscopic light curves. First, we created 109 constant 0.01797 µm width bins, which match the constant bin
+width used for NIRSpec G395M. Next, we created a constant R = 100 spectrum with 119 channels. For each light
+curve, we applied a box-car filter of 10 integrations in length and masked any 5σ outliers, performing 5 iterations of
+sigma clipping, masking no more than 0.2% of all integrations for any one light curve. During Eureka! Stage 4, we
+exercised the option to compute quadratic limb darkening coefficients for each spectral channel using the ExoTiC-LD
+package30 (Grant & Wakeford 2022), making use of the Magic et al. (2015) 3D stellar models. Finally, we ran a final
+full resolution data reduction case, where we fit light curves at the pixel-level (i.e., one fit per column on the detector).
+We used Eureka! Stage 5 to fit both white light and spectroscopic light curves. Like our NIRSpec Stage 5 analysis,
+we modeled the transit light curves using the batman package (Kreidberg 2015), used a polynomial model with constant
+(c0 ) and linear (c1 ) coefficients to model systematics, and employed a scatter multiplier to model white noise. Period
+(P ), eccentricity (e), and argument of periapsis (ω) were fixed to the values shown in Table 12 throughout our
+analysis. We used the ExoTiC-LD coefficients computed in Stage 4 as prior limb darkening values for both white light
+and spectroscopic light curves. We used the emcee (Foreman-Mackey et al. 2013) affine invariant Markov Chain Monte
+Carlo package (Goodman & Weare 2010) within the Eureka! pipeline for NIRISS SOSS Stage 5 light curve fitting. As
+with the NIRSpec analysis, we did not manually clip any integrations, since we saw no evidence of failed or degraded
+integrations in the Stage 4 2D light curves.
+For white light curves, we fit for the planet radius (Rp /R∗ ), time of transit center (t0 ), inclination (i), and semimajor axis (a/R∗ ), as well as quadratic limb darkening coefficients u1 and u2 , systematic polynomial coefficients c0
+and c1 , and the white noise parameter using the prior distributions listed in Table 12. For our emcee fit, we ran 20000
+steps, discarding the first 15000 as burn-in, using 500 walkers. From the white light curve we saw no unusual events
+30 https://exotic-ld.readthedocs.io/en/latest/
+
+38
+
+Mayo et al.
+
+1.0005
+
+Normalized Flux
+
+1.0000
+0.9995
+0.9990
+0.9985
+0.9980
+
+Best Fit Model
+
+Order 1 Data
+
+0.9975
+0.9970
+
+Residuals
+(ppm)
+
+0.9965
+
+RMS = 146 ppm
+
+500
+0
+
+-500
+
+Counts
+
+1000
+800
+600
+400
+200
+0-4
+
+-4
+
+-2
+
+0
+
+Time From Transit Center (hrs)
+
+2
+
+Order 1
+
+-2
+
+0
+
+Residuals ( )
+
+2
+
+4
+
+Figure 18. Eureka! (Bell et al. 2022) Stage 5 white light curve emcee (Foreman-Mackey et al. 2013) fit to the NIRISS SOSS
+Ahsoka data reduction. The Top panel shows the Order 1 data corrected with the polynomial systematics model (blue points),
+and overplotted with the best fit transit model (black curve). The Center panel indicates residuals with RMS scatter in black
+text. Mean error bars in the top and center plots are 146 ppm. The Bottom panel shows the histogram distribution of residuals
+in terms of number of standard deviations σ overplotted with a Gaussian curve of the same mean and standard deviation as the
+residuals. The Gaussian trend of our distribution indicates the systematics are well managed.
+
+or substantial systematic trends (e.g., saturation, mirror tilt, High Gain Antenna move disturbance, etc.). As can be
+computed from the c1 fit in Table 12, the polynomial systematics model shows a minor slope of -15 ppm/hr across the
+transit. This effect was somewhat similar to what was seen with the NIRSpec G395M response, however an order of
+magnitude smaller. The source of this behavior is unknown at the time of this writing. Figure 18 shows the NIRISS
+SOSS white light curve overplotted with the emcee fit.
+
+WASP-166b
+
+39
+
+For spectroscopic light curves, we fit for Rp /R∗ on a normal distribution using as priors the median value from the
+white light curve fit, with a width of 0.005. We fit for quadratic limb darkening coefficients, systematic polynomial
+coefficients, and the white noise parameter using the same prior distributions as for our white light curve fits. We fixed
+t0 , i, and a/R∗ to the median values from our white light curve fits (Table 12). For each of our emcee spectroscopic fits,
+we ran 7500 steps, discarding the first 1500 as burn-in, using 200 walkers. Figure 3 depicts a sample of spectroscopic
+light curves spaced across the NIRISS SOSS bandpass, overplotted with the corresponding emcee fits.
+The key output product of Eureka! Stage 6 is a transmission spectrum, which can be displayed as a plot of transit
+depths with errors across wavelength, where wavelengths correspond to those covered by each spectral channel. Eureka!
+Stage 6 computes transit depths and corresponding errors using output values of Rp /R⋆ from Stage 5.
+C. ADDITIONAL COMPARATIVE ATMOSPHERIC RETRIEVALS WITH FREE CHEMISTRY
+
+We present our primary Reference free chemistry retrieval (R1) and our Baseline free chemistry retrieval (B1) in
+Section 4.2. In this section, we explore several different approaches to analyzing the data to ensure the robustness of
+our free chemistry analysis. Unless otherwise stated, these retrievals also assume isothermal atmospheres and employ
+POSEIDON to analyze the combined NIRISS and NIRSpec data binned to equal bin widths (0.01797 µm).
+First, in Section C.1, we discuss another Reference case (R2) that added Na and K to the constituents used in the B1
+case. Then, we describe a Bayesian model comparison removing Na (R2a) and K (R2b) in turn. Next, in Section C.2,
+we present another Reference case (R3) that added SO2 and CO to the B1 constituents. This allows us to make a
+Bayesian model comparison between the B1 case and the R3 case (with the combined SO2 +CO constituents). For
+both the Na and K study, and the SO2 +CO study, we find non-detections or inconclusive support for the presence of
+the constituents.
+The remaining sections present additional retrievals using the same atmospheric constituents as B1 (i.e., no CO,
+SO2 , Na, or K). In Section C.3, we discuss B2, which relaxes the assumption of an isothermal atmosphere and instead
+uses a gradient P-T profile. In Section C.4, we return to an isothermal atmosphere and analyze the NIRISS and
+NIRSpec data independently. These retrievals are denoted as B3 (Section C.4.1) and B4 (Section C.4.2), respectively.
+In Section C.5, we then assess the possible ramifications of our chosen binning by analyzing the full NIRISS and
+NIRSpec data set binned to a fixed resolution (R = 100) rather than fixed-width bins (B5). Next, in Section C.6, we
+check for any dependence on our specific analysis framework by using the TauREx retrieval code instead of POSEIDON
+to complete retrieval B6. Finally, in Section C.7, we perform retrieval B7, which tests the effects of using a more
+sophisticated cloud model that incorporates the effects of hazes as well as clouds.
+C.1. POSEIDON Na and K Models and Bayesian Model Comparison
+In the region between 0.85 and 1.2 µm the extended, pressure broadened wings of the spectral features of both sodium
+(Na) and potassium (K) could potentially form part of the continuum underlying the water absorption features that we
+see (Welbanks et al. 2019; Figure 1). However, given the cooler temperatures (< 1000 K), and lower pressures (∼ 10−3
+bar) consistent with our transmission spectroscopy of WASP-166b, the opacity cross-sections and related absorption
+feature strengths are likely to be very small; cross-sections at 0.85 µm are ∼ 9 and ∼ 12 orders of magnitude below
+core line peak values for K and Na, respectively (Welbanks et al. 2019; Figure 1).
+To explore whether or not the pressure broadened wings of Na and/or K are contributing to our observed spectrum,
+we conducted another Reference retrieval sequence. First, we ran a Reference retrieval (R2) that added Na and K to
+the Baseline (B1) constituents. The posterior distribution (see corner plot, Figure 19) from this retrieval showed hints
+of Na, but its abundance was very poorly constrained. Then we ran a retrieval (R2a) that only removed Na from the
+constituent list. Finally, we ran a retrieval (R2b) that only removed K. The results of this Bayesian model comparison
+are listed in Table 6. They show an inconclusive detection (1.7σ) of Na and a non-detection (0.9σ) of K.
+C.2. POSEIDON CO and SO2 Models and Bayesian Model Comparison
+In our R1 retrieval (Section 4.2), the abundance of CO is very poorly constrained (see Figure 4 and Table 5), with a
++1.37
+very small median value (−6.36+2.35
+−2.40 log10 (vmr)). Likewise, the measured abundance of SO2 is very small (−5.69−2.77
+log10 (vmr)) and poorly constrained. The detection significance (see Table 6) of CO alone is only 1.1σ, and the detection
+significance of SO2 alone is 1.5σ; both are inconclusive detections.
+To test whether adding CO+SO2 in combination would show a higher detection significance, we ran another Reference
+retrieval case (R3), adding CO+SO2 together to the Baseline (B1) case (see Figure 20 and Table 8). The R3 free
+
+40
+
+Mayo et al.
+.003
+R p, ref = 0.608 +0
+−0.006
+
+0
+0.1
+0.0
+
+9
+
+Mp
+
+0.1
+
+1
+
+0.1
+2
+
+.00
+Mp = 0.10 +0
+−0.00
+
+60
+
+0
+
+80
+
+0
+
+T
+
+10
+
+1
+00 200
+
+T = 694 +84
+−54
+
+2
+3
+
+.27
+log CO 2 = −2.13 +0
+−0.34
+
+3.0
+4.5
+
+.26
+log NH 3 = −4.01 +0
+−0.31
+
+6
+8
+
+log NH 3
+
+4
+
+6.0
+
+log CO 2
+
+1.5 4
+
+log H 2 O
+
+1
+
+.20
+log H 2 O = −1.44 +0
+−0.23
+
+4
+6
+8
+
+log Na
+
+2
+
+17
+log Na = −5.29 −+33..19
+
+6
+8
+
+log K
+
+4
+
+2
+
+.91
+log K = −6.98 +1
+−2.00
+
+1.5 0.0
+3.0
+
+log P cloud
+
+1.5
+
+.190
+log P cloud = −1.625 +2
+−0.755
+
+20
+
+R p, ref
+
+Mp
+
+T
+
+log H 2 O
+
+log CO 2
+
+log NH 3
+
+log Na
+
+log K
+
+log P cloud
+
+40
+
+0
+
+20
+
+20
+
+1.5
+
+0.0
+
+1.5
+
+2
+
+3.0
+
+4
+
+6
+
+8
+
+2
+
+4
+
+6
+
+8
+
+4
+
+6
+
+8
+
+1.5
+
+3.0
+
+4.5
+
+1
+6.0
+
+2
+
+3
+
+4
+
+0.1
+0
+0.1
+1
+0.1
+2
+60
+0
+80
+0
+10
+00
+12
+00
+
+0.5
+6
+0.5
+8
+0.6
+0
+0.6
+2
+0.0
+9
+
+20
+
+0
+
+δrel
+
+40
+
+δrel = 8 +8
+−7
+
+δrel
+
+Figure 19. Posterior distributions of free parameters (corner plot) for POSEIDON Reference retrieval case, R2, with Na and K
+added to the Baseline model. We see some faint hints of Na, but it is very poorly constrained.
+
+WASP-166b
+
+41
+
+parameter posteriors showed very minor changes from the Baseline. Abundances for CO and SO2 were both still poorly
+constrained and showed median values below 1 ppm (log10 (vmr)). We compared this R3 case to the Baseline, effectively
+removing CO+SO2 . The result was 1.5σ (inconclusive) support for CO+SO2 combined. There was no substantial
+difference in this detection significance value and the result using the primary R1 retrieval sequence (Table 6).
+C.3. POSEIDON (Non-isothermal Model) Retrieval
+For nearly all of our forward modeling and retrieval analyses, we have made the assumption that the atmosphere is
+isothermal over the full pressure range. Here we considered the case (B2) of a non-isothermal atmosphere using the
+simple 2-parameter POSEIDON “gradient” P-T model. The pressures associated with the high (Thigh ) and deep (Tdeep )
+temperature points are Phigh = 10−5 bar and Pdeep = 10 bar, respectively (POSEIDON default). These points serve
+as anchors outside the pressure range probed by low-resolution transmission spectroscopy. Figure 21 shows the P-T
+profile for the full atmosphere grid from 10−9 bar to 102 bar. POSEIDON smooths each profile, avoiding discontinuities
+in the temperature gradient at Phigh and Pdeep (MacDonald & Lewis 2022). We set a broad prior range for both the
+deep atmosphere (high pressure) and high altitude (low pressure) temperature parameters (see prior ranges in Table 4).
+Otherwise this retrieval was the same as the Baseline case (B1) described in Section 4.2. The retrieved temperatures
+and other free parameter posteriors can be easily compared to the B1 values in Table 8.
+As shown in our retrieved P-T profile (Figure 21) the median line is not far from isothermal, particularly in the
+pressure region probed by transmission spectroscopy. This region is generally considered to be in the range from ∼ 0.01
+to 100 mbar (e.g., Kempton et al. 2014; MacDonald & Madhusudhan 2017; Fortney 2005; Sing et al. 2016)
+The pressure region above 1 mbar has a median temp of ∼ 740 K which is consistent (0.43σ) with the B1 isothermal temperature (697+101
+−59 K). At lower pressures the temperature trends back to the same level as B1. In general,
+the temperature is very poorly constrained, particularly in the deep atmosphere; this region is not probed by transmission spectroscopy. Further characterization of WASP-166b’s P-T profile may await future emission spectroscopy
+observations.
+C.4. POSEIDON Single Instrument Retrievals
+To assess the quality of our retrievals, and investigate which molecular features and planetary properties are primarily
+constrained by NIRSpec observations versus NIRISS observations, we conducted retrievals with POSEIDON on each of
+the two instrument datasets separately. Overall, the results of the single instrument retrievals are generally consistent
+with expectations, but the broader wavelength range of the full data set provides much greater sensitivity to the
+atmospheric composition. Specifically, the shorter wavelength NIRISS data provide valuable constraints on the H2 O
+abundance and cloud features but tend to miss CO2 and NH3 , while the longer wavelength NIRSpec data capture the
+CO2 and NH3 but show a lower abundance for H2 O and appear to miss the cloud features entirely. Without the broad
+spectrum coverage of the combined instruments we would have a very different view of the makeup of the atmosphere
+of WASP-166b.
+C.4.1. NIRISS SOSS Only
+First, we ran a free chemistry retrieval B3, considering only NIRISS SOSS data. The data and the retrieved spectrum
+are shown in Figure 22. POSEIDON extends the retrieval modeling for the full 0.85 to 5.17 µm wavelength range, out
+beyond the range of the single-instrument data.
+The free parameter posterior results from this retrieval case are shown in Table 8, and can be compared directly with
+the B1 retrieval. It is apparent that the main H2 O and cloud features are captured within the NIRISS SOSS Order-1
+bandpass (0.85 to 2.81 µm), while the CO2 and NH3 features are not as well covered, or are missed altogether. The
+largest absorption feature in the combined instrument spectrum is due to CO2 at ∼ 4.4 µm. This feature is outside the
+NIRISS bandpass, which (in this single instrument case) results in a lower and much less precise, but still consistent
++0.27
+abundance estimate for CO2 . Specifically, B3 returns XCO2 = −3.2+1.3
+−4.6 versus XCO2 = −2.13−0.39 for B1.
+Compared to B1, the NIRISS only retrieval indicates somewhat more water (XH2 O = −0.96+0.24
+−0.43 for B3 versus
+XH2 O = −1.42+0.20
+for
+B1).
+This
+may
+be
+due
+to
+the
+lower
+signal
+from
+CO
+changing
+the
+relative
+mixing ratios. The
+2
+−0.24
+subtle NH3 feature within the NIRISS bandpass at ∼ 2.3 µm does not seem to have an impact. The other very subtle
+feature of NH3 at ∼ 3.9 µm is outside the NIRISS bandpass. Similar to the impact on CO2 , the net effect is a lower
++0.28
+and much less precise but still consistent NH3 abundance (XNH3 = −6.5+1.9
+−2.1 for B3 versus XNH3 = −4.02−0.34 for B1).
+The retrieved cloud pressure is lower for the NIRISS alone case. This may be due to subtle effects being missed on
+the red side of the 2.81 µm limit.
+
+42
+
+Mayo et al.
+.005
+R p, ref = 0.604 +0
+−0.009
+
+Mp
+
+0 0 0
+88 .096 .104 .112
+
+.00
+Mp = 0.10 +0
+−0.00
+
+00
+75
+
+0
+
+10
+
+T
+
+12
+
+50
+
+0.0
+
+T = 732 +158
+−74
+
+2
+3
+4
+
+log H 2 O
+
+5
+1 00
+
+.21
+log H 2 O = −1.35 +0
+−0.24
+
+3.0
+4.5
+6.0
+
+log CO 2
+
+1.5
+
+.31
+log CO 2 = −2.20 +0
+−0.41
+
+6
+8
+
+43
+log CO = −6.52 −+22..33
+
+4
+6
+8
+
+log CO
+
+2
+
+log NH 3
+
+4
+
+.30
+log NH 3 = −3.99 +0
+−0.43
+
+6
+8
+
+.652
+log P cloud = −2.116 +0
+−0.767
+
+1.5 0.0
+3.0
+
+log P cloud
+
+1.5
+
+log SO 2
+
+4
+
+.52
+log SO 2 = −6.15 +1
+−2.53
+
+25
+
+R p, ref
+
+Mp
+
+T
+
+log H 2 O
+
+log CO 2
+
+log NH 3
+
+log CO
+
+log SO 2
+
+log P cloud
+
+50
+
+0
+
+25
+
+1.5
+25
+
+0.0
+
+1.5
+
+3.0
+
+4
+
+6
+
+8
+
+2
+
+4
+
+6
+
+8
+
+4
+
+6
+
+8
+
+1.5
+
+3.0
+
+4.5
+
+1
+
+6.0
+
+2
+
+3
+
+4
+
+10
+00
+12
+50
+
+50
+0
+75
+0
+
+0.0
+88
+0.0
+96
+0.1
+04
+0.1
+12
+
+0.5
+6
+0.5
+8
+0.6
+0
+
+25
+
+0
+
+δrel
+
+50
+
+δrel = 11 +10
+−8
+
+δrel
+
+Figure 20. Posterior distributions of free parameters (corner plot) for POSEIDON Reference retrieval case, R3, with CO and
+SO2 added to the Baseline model. We see some hints of SO2 , but it is very poorly constrained.
+
+WASP-166b
+
+43
+
+Figure 21. Retrieved P-T profile for the atmosphere of WASP-166b using the POSEIDON 2-parameter ’gradient’ model (B2).
+The observational data for this case has been reduced to fixed 0.01797 µm bins. As with the Baseline (B1) case, the fill gases,
+H2 and He are present at the primordial solar ratio. Trace gas abundances for H2 O, CO2 , and NH3 , as well as cloud top
+pressure are free parameters in the retrieval. There is a retrieved transit depth offset between the instruments of ∼ 11 ppm.
+The median temperature (dark purple line) is consistent with the Baseline isothermal temperature of 697 K (white dashed line)
+at low pressures, but there is a small increase in temperature at pressures above ∼ 0.01 mbar. The temperature is very poorly
+constrained in the deep atmosphere.
+
+C.4.2. NIRSpec G395M Only
+Next, we ran a free chemistry retrieval B4 considering only NIRspec data. The data and the retrieved spectrum
+are shown in Figure 22. As in the NIRISS only case, the retrieval modeling for the full 0.85 to 5.17 µm wavelength
+range, is displayed. The free parameter posterior results from this retrieval case are also shown in Table 8, and can
+be compared directly with the B1 retrieval. The retrieved isothermal temperature for B4 is very consistent with B1
+(slightly cooler than the B1 value by ∼ 15 K).
+The effect on the spectrum due to clouds, clipping the lower extent of the features in the 0.85 to 1.5 µm region
+as seen in Figure 5 is not seen with this instrument alone, leading to essentially an unconstrained, and much higher
+result for the cloud deck pressure. Unlike the NIRISS data, the NIRSpec data does not sample strong water features.
+B4 does have some sensitivity to water because of the broad water feature between 2.3 to 3.5 µm,but this broad
+feature provides less stringent constraints than the more pronounced water peaks detectable in the NIRISS data (see
+Figure 5.). Accordingly, B4 finds a lower water abundance than B3 or B1.
+The wavelength range probed by NIRSpec includes a subtle NH3 feature at ∼ 3.9 µm and a strong CO2 feature at ∼
+4.4 µm. Compared to B1, B4 measures a NH3 abundance that is slightly higher but still consistent (XNH3 = −3.58+0.44
+−0.49
++0.34
+for B4 versus XNH3 = −4.02+0.28
+−0.34 for B1). The inferred CO2 abundance is very near the B1 value (XCO2 = −2.33−0.46
++0.27
+for B4 versus XCO2 = −2.13−0.39
+for B1).
+C.5. POSEIDON Combined Instrument Retrieval, with R = 100 Binning
+In order to test whether the binning approach with our data reduction led to significant differences in our retrieval
+results, we performed a free chemistry retrieval (B5) using the reduced instrument dataset holding a constant R = 100
+
+44
+
+Mayo et al.
+
+Figure 22. WASP-166b transmission spectra from POSEIDON free chemistry retrievals, based on the NIRISS SOSS dataset
+alone (B3; Top panels) and based on the NIRSpec dataset alone (B4; Bottom panels). Top: observational data shown for
+NIRISS SOSS (orange circles) for the case of fixed (0.01797 µm) bins. The retrieval is using an isothermal P-T profile with an
+opaque cloud deck. Fill gases (H2 and He) are present at the primordial solar ratio. The trace gases H2 O, CO2 , and NH3 are
+included in the model. The median retrieved spectrum for this case is shown as a fine black line with the 1σ and 2σ confidence
+intervals shown in dark and light grey shading respectively. Below the primary top panel is a smaller panel with residuals
+between observational data and retrieval model, with an orange histogram of NIRISS residuals on the right. Retrieval results
+are as expected; they show that the water abundance and cloud top pressure are similar to the Baseline (B1) values, but that the
+CO2 abundance is understated, and NH3 is missed altogether. Bottom: Same as top, but the observational data shown is for
+NIRSpec G395M (blue squares) for the case of fixed (0.01797 µm) bins. Retrieval results are as expected. Water is seen but at
+a lower abundance than the Baseline (B1). Since we are missing the shorter wavelength data, the cloud effects are not captured,
+leaving the cloud top pressure essentially unconstrained. The CO2 is reasonably well captured, and NH3 appears slightly higher
+in abundance than the Baseline. Again, below the primary bottom panel is a smaller panel with residuals between observational
+data and retrieval model, with a blue histogram of NIRSpec residuals on the right.
+
+WASP-166b
+
+45
+
+Figure 23. WASP-166b transmission spectrum from POSEIDON free chemistry retrieval; the observational data are for the case
+of constant R = 100 binning (B5). Top: observational data shown for NIRISS SOSS (orange circles) and NIRSpec G395M
+(blue squares). The retrieval is using an isothermal P-T profile with an opaque cloud deck. Fill gases (H2 and He) are present at
+the primordial solar ratio. The trace gases H2 O, CO2 , and NH3 are included in the model. The plotted NIRISS data have been
+adjusted down (post-retrieval) by a small retrieved instrument offset (see plotted δrel value). The median retrieved spectrum for
+this case is shown as a fine black line with the 1σ and 2σ confidence intervals shown in dark and light grey shading respectively.
+Bottom: residuals between observational data and retrieval model from Top panel plot. Bottom Right: histogram of residuals
+for each instrument wavelength range, with orange for NIRISS data and blue for NIRSpec data.
+
+value (pre-binned) for both instruments. The reduced data and the retrieved spectrum are shown plotted in Figure 23,
+with retrieval results included in Table 8. Only very minor differences are apparent between this and our Baseline
+(B1) case, with fixed (0.01797 µm) bins.
+The median isothermal temperatures are within 1 K (0.01σ) of each other. We also see differences between the
+median log10 (vmr) of only 0.02 (0.07σ) for H2 O, 0.28 (0.71σ) for CO2 , and 0.27 (0.54σ) for NH3 . The median cloudtop pressure log10 (Pcloud ) is within 0.18 (0.21σ), in units of log10 (bar). These differences are all well within the 1σ
+error bounds.
+
+C.6. TauREx Retrieval
+As an independent check on the validity of our POSEIDON Baseline (B1) results, we ran a free chemistry retrieval
+(case B6) with another well-known retrieval code, TauREx (Al-Refaie et al. 2021). We used the same system parameters
+and the same priors (Table 4) as were used in the POSEIDON Baseline case. The observed NIRISS transit depth values
+were shifted down by the retrieved offset (δrel ∼ 8.4 ppm) from the POSEIDON Baseline, since unlike POSEIDON and
+PLATON, TauREx does not retrieve an offset parameter.
+The combined instrument data and the retrieved spectrum are shown in Figure 24. The results (free parameter
+posteriors) shown in Table 8 are consistent with the POSEIDON Baseline results. The median isothermal temperatures
+are within 11 K of each other, well within the error bounds. We also see negligible differences between the median
+volume mixing ratios (log10 (vmr)): only 0.05 (0.17σ) for H2 O, 0.04 (0.09σ) for CO2 , 0.09 (0.21σ) for NH3 , and 0.11
+(0.13σ) for the cloud-top pressure log10 (Pcloud ) (in log10 (bar)). In summary, these differences are well within the 1σ
+
+46
+
+Mayo et al.
+
+Figure 24. WASP-166b transmission spectrum from TauREx free chemistry retrieval (B6). We used the same free parameter
+priors (see Table 4) here as in the POSEIDON Baseline retrieval case (B1). Top: observational data shown for NIRISS SOSS
+(orange circles) and NIRSpec G395M (blue squares), for the case of fixed (0.01797 µm) bins. The retrieval is using the native
+TauREx “isothermal” P-T profile with the TauREx opaque cloud deck model. Fill gases (H2 and He) are present at the primordial
+solar ratio (same ratio as used by POSEIDON, XHe /XH2 = 0.17). The trace gases H2 O, CO2 , and NH3 are included in the model.
+Since TauREx does not directly retrieve an instrument offset, the actual data was adjusted here (all NIRISS transit depth values
+had the estimated B1 retrieval offset of ∼ 8.4 ppm subtracted). Posteriors of the free parameters for this case are compiled in
+Table 8. The median retrieved spectrum for this case is shown as a fine black line with the 1σ confidence interval shown in
+dark grey shading. Bottom: residuals between observational data and retrieval model from Top panel plot. Bottom Right:
+histogram of residuals for each instrument wavelength range, with orange for NIRISS data and blue for NIRSpec data.
+
+error bounds of each respective parameter. Clearly, POSEIDON and TauREx are delivering consistent retrieval results
+for the key atmospheric parameters of WASP-166b.
+C.7. POSEIDON Cloud Deck Haze Retrieval
+So far our retrievals have employed a simple (single free parameter, opaque deck) cloud model. This approach
+does not allow for spectral variation in the cloud scattering/absorption properties. Clouds with a variable scattering
+slope could potentially alter our conclusions. We conducted a free chemistry retrieval (B7) with the Baseline (B1)
+constituents, and a 3-parameter, ‘deck haze’ cloud model (an extension of the single parameter, POSEIDON ‘MacMad17’
+model). This ‘deck haze’ model includes a ‘log a’ parameter (Rayleigh enhancement factor of a power-law haze), and
+‘gamma’ (scattering slope of a power-law haze). This model still includes the ‘log P cloud’ parameter for the opaque
+deck pressure.
+As shown in Table 8, the B7 results are very near the B1 results with differences in the spectral fit nearly imperceptible. We show that the log P cloud posterior has shifted from the B1 value of −1.88+0.70
+−0.64 log10 (bar) to a slightly
+higher (but consistent) pressure of −1.64+2.14
+log
+(bar).
+Both
+the
+log
+a
+and
+gamma
+values
+are poorly constrained,
+10
+−0.71
+which is another indication that Rayleigh scattering may not be a particularly significant factor in the wavelength
+range that we can access. The retrieved log a of 0.70+2.78
+−2.94 could indicate that the Rayleigh scattering inflection point
+is pushed far to the blue end of the spectrum (probably to lower wavelengths than our cut-off of 0.85 µm); while the
+retrieved gamma of −9.91+7.19
+−6.94 could indicate a moderately steep slope.
+
+WASP-166b
+
+47
+
+The net result of testing this more complex cloud/haze model is that our simple (single free parameter) opaque cloud
+deck model seems to be doing a reasonable job of representing the WASP-166b cloud situation, at least to first order.
+The more complex ‘deck haze’ model does not appear to alter our conclusions to any significant degree. Future work
+could include consideration of more sophisticated cloud/haze models, but this may need to wait for new observations
+that deliver high quality data at shorter wavelengths. For example, in 2023 the HUSTLE HST treasury program
+(Wakeford et al. 2022) collected UV transit observations of WASP-166b that may provide insights into the planet’s
+clouds.
+D. ADDITIONAL COMPARATIVE ATMOSPHERIC RETRIEVALS WITH EQUILIBRIUM CHEMISTRY
+
+As discussed in Section 4.3, we conducted our primary equilibrium chemistry retrieval (E1) with POSEIDON. In order
+to corroborate the POSEIDON equilibrium chemistry results we used the Python package PLATON v5.3 (Zhang et al. 2019,
+2020), based on the well-known atmospheric modeling code, ExoTransmit (Kempton et al. 2017). While POSEIDON
+allows the flexibility of including or excluding equilibrium chemistry, PLATON v5.3 operates on the assumption of
+equilibrium chemistry. PLATON models an atmosphere using a grid of pressure and temperature. We use a 250-layer
+grid, spaced uniformly in log10 pressure space, with a maximum pressure of 1000 bar, a minimum pressure of 10−9
+bar, and a reference pressure (at the reference radius) of 1 bar. PLATON includes an opaque cloud deck model and
+parameterizes clouds through a cloud-top pressure (log cloudtop P), a scattering slope, and an amplitude parameter
+(log scatt factor). We also retrieved a systematic transit depth offset (δrel ) when modeling the combined data from
+both instruments. We fixed the scattering slope to 4 corresponding to pure Rayleigh scattering (test retrievals that
+left scattering slope free could not place any constraints on the parameter). With this arrangement, the scattering
+factor multiplies the scattering absorption coefficient by the same factor across all wavelengths. Priors for the PLATON
+free parameters are listed in Table 4.
+In this section, we present the results of a series of retrievals with PLATON. Unless otherwise stated, the retrievals
+consider both the NIRISS and NIRSpec data using bins with a uniform width of 0.01797 µm. In Section D.1, we
+describe retrieval E2, which is the PLATON equivalent of our primary POSEIDON equilibrium chemistry retrieval E1 (see
+Section 4.3). This section also includes a retrieval (E6) that explores a metallicity discrepancy between E1 and E2.
+Next, in Section D.2, we apply PLATON to the NIRISS and NIRSpec data individually; the NIRISS retrieval E3 is
+discussed in Section D.2.1 and the NIRSpec retrieval E4 is discussed in Section D.2.2. Finally, in Section D.3, we use
+PLATON to perform an equilibrium chemistry retrieval (E5) on the combined NIRISS and NIRSpec data using a fixed
+spectral resolution (R = 100) rather than a fixed bin width.
+It should be noted that the basic equilibrium chemistry codes, FastChem 2 (Stock et al. 2022) used by POSEIDON
+v1.2.1, and GGChem (Woitke et al. 2018; Woitke & Helling 2021) used by PLATON v5.3, do not model the photochemical
+formation pathway for SO2 (see Stock et al. 2022). There are various add-on codes available, e.g., VULCAN (Tsai
+et al. 2017, 2021), that can give FastChem the ability to model disequilibrium photochemical processes; but the
+implementation of this or any other ancillary code was beyond the scope of our work in this paper.
+Without including this photochemical formation mechanism for SO2 , our equilibrium chemistry estimates for the
+abundance of SO2 may be understated. This could change our assessment of the overall atmospheric metallicity and
+C/O ratio. However, our free chemistry abundance estimates for SO2 and H2 S, while only relevant in the lower pressure
+and temperature regime (above the cloud deck and in the region probed by transmission spectroscopy), would suggest
+that these constituents only exist (if at all) at very low abundances.
+D.1. PLATON Equilibrium Chemistry Retrieval
+Running PLATON on both instruments (case E2) yielded good agreement with the primary equilibrium chemistry
+case E1 across most parameters. We present the retrieved spectrum for the E2 case in Figure 25. The E2 posterior
+values are shown in table form in Table 9 and in corner plot form in Figure 26.
+We find excellent agreement between the retrieved E1 and E2 values for the planet mass Mp (0.05σ) and the carbonto-oxygen ratio C/O (0.73σ), as well as reasonable agreement for the planetary isothermal temperature T (1.01σ), the
+cloud deck pressure log10 (Pcloud ) (1.7σ), and the instrumental offset δrel (1.4σ).
+There is however a noticeable mismatch between PLATON and POSEIDON for the reference radius Rp,ref (5.1σ) and
+metallicity log(Z) (4.6σ). Degeneracies between several exoplanet parameters in transmission spectroscopy have been
+well documented and discussed (Welbanks & Madhusudhan 2019), especially between planet radius, reference pressure,
+cloud-top pressure, and metallicity. It is possible that POSEIDON settled on a low-metallicity, low-radius, intermediate-
+
+48
+
+Mayo et al.
+
+Figure 25. WASP-166b transmission spectrum from PLATON equilibrium chemistry retrieval (E2). Top: observational data
+shown for NIRISS SOSS (orange circles) and NIRSpec G395M (blue squares), for the case of fixed (0.01797 µm) bins. The
+retrieval is using an isothermal P-T profile with an opaque cloud deck, and 31 molecular species (Zhang et al. 2020). The
+plotted NIRISS data have been adjusted down (post-retrieval) by a small retrieved instrument offset (see plotted δrel value).
+The median retrieved spectrum for this case is shown as a fine black line with the 1σ confidence interval shown in dark grey
+shading. Bottom: residuals between observational data and retrieval model from Top panel plot. Bottom Right: histogram
+of residuals for each instrument wavelength range, with orange for NIRISS data and blue for NIRSpec data.
+
+pressure cloud deck solution to this degeneracy while PLATON settled instead on a high-metallicity, high-radius, highpressure (and poorly constrained) cloud deck solution.
+Furthermore, the differences in the reference radius and metallicity could be due to discrepancies in the equilibrium
+chemistry assumptions between POSEIDON and PLATON such as a difference in the opacity line lists (see Section 4.2) or
+the radiative transfer calculations. In addition, while POSEIDON and PLATON consider very similar sets of molecules,
+there are some differences. For instance, PLATON includes HF, N2 , H2 CO, and HCl, while POSEIDON does not; similarly,
+POSEIDON includes C2 , CaH, CrH, FeH, SO, and TiH while PLATON does not. Also, as discussed in Section 4 and as
+shown in Table 2, the various packages use absorption line lists from different combinations of sources.
+We explored the planet radius and metallicity discrepancy by performing an additional PLATON retrieval (E6) with
+metallicity fixed to the lower value determined by the POSEIDON (E1) retrieval (log(Z) = 1.57+0.17
+−0.18 ). This adjustment
++0.0020
+to PLATON resulted in forcing the planet radius down from Rp,ref = 0.6077+0.0029
+R
+(E2)
+to
+0.5983
+J
+−0.0056
+−0.0026 RJ (closer
++0.0041
+to the POSEIDON E1 value of Rp,ref = 0.5721−0.0042 RJ ). Planet mass also increased to Mp = 0.1110+0.0049
+−0.0057 M⊕ .
+Decreased planet radius and increased planet mass both contribute to increased surface gravity, cooling the isothermal
+temperature significantly down to 811+41
+−32 K, and pushing the high pressure and poorly constrained cloud deck from
+E2 (log10 (Pcloud )) = −0.3+2.1
+log
+(bar))
+down to lower pressures and a tighter constraint (−2.4+1.8
+10
+−1.8
+−0.3 log10 (bar)).
+The results of our fixed metallicity fit are consistent with the work of Kempton et al. (2017), who found that the
+strength of transmission features tends to peak around 5x Solar metallicity. Accordingly, forcibly decreasing metallicity
+from Z ∼ 300x Solar to Z ∼ 40x Solar would increase the strength of spectral features. Increasing surface gravity,
+decreasing temperature, and raising the cloud deck to higher altitudes (lower pressures) all serve to suppress spectral
+features, so these parameter shifts all appear to be counterbalancing the stronger features that would result from the
+lower metallicity.
+
+WASP-166b
+
+49
+
+Figure 26. Posterior distributions of free parameters (corner plot) for PLATON Equilibrium Chemistry Case, E2. (Note:
+the ’wfc offset transit’ parameter is equivalent to δrel in our POSEIDON retrievals; we adjust the wavelength range for
+’wfc offset transit’ from 1 − 1.7 µm (for HST WFC3) to 0.8 − 2.8 µm (for NIRISS SOSS).)
+
+We encourage further investigation of this issue. We also stress that regardless of the solution to this discrepancy,
+our conclusion holds that WASP-166b is quite metal-rich compared to its host star.
+D.2. PLATON Single Instrument Retrievals
+In order to assess the quality of our retrievals as well as investigate which molecular features and planetary properties
+are primarily constrained by NIRSpec observations versus NIRISS SOSS observations, we conducted equilibrium
+chemistry retrievals with PLATON on each of the two instrument data sets separately. We performed the same procedure
+
+50
+
+Mayo et al.
+
+with POSEIDON assuming free chemistry in Section C.4. In all cases, we found that the results from single-instrument
+analyses are consistent but much less precise than those from analyses of the joint NIRISS and NIRSpec data set.
+D.2.1. NIRISS SOSS Alone
+Running PLATON on NIRISS SOSS alone (case E3) yielded good agreement across all parameters against the benchmark PLATON equilibrium retrieval E2. Free parameter priors are given in Table 4, and posterior results from this
+retrieval case (and the combined instrument retrieval case) are shown in Table 9. All parameters agree to within 1σ
+except the error multiple parameter (a scaling parameter used to account for over- or underestimation of transit depth
+error bars by the user).
+Although the NIRISS SOSS alone retrieval agrees with the results from both instruments, we still find greatly
+improved precision using both instruments. We find that key parameters are more tightly constrained when both
+instruments are included. Uncertainties on C/O ratio and planetary metallicity are 56% and 48% larger respectively
+when retrieved with just NIRISS SOSS compared to both instrument data sets.
+D.2.2. NIRSpec G395M Alone
+Similar to NIRISS SOSS, running PLATON on NIRSpec alone (case E4) yielded good agreement with E2 across all
+parameters. Free parameter priors are given in Table 4, and posterior results from this retrieval case (and the combined
+instrument retrieval case) are shown in Table 9. Again, all parameters agree to within 1σ except the error multiple
+parameter.
+Although the NIRSpec alone retrieval agrees with the results from both instruments, we still find greatly improved
+precision with both instruments. We find that key parameters are more tightly constrained when both instruments
+are included. Uncertainties on C/O ratio, metallicity, and the isothermal temperature are 11%, 11%, and 110% larger,
+respectively, when retrieved with just NIRSpec compared to the combined instrument data sets.
+D.3. PLATON Combined Instrument Retrieval, with R = 100 Binning
+Next, we ran PLATON on the same R = 100 spectrum we analyzed with POSEIDON in Section C.5. The fixed resolution
+PLATON analysis (case E5) is consistent with E2. All parameters agree to within 1σ. In other words, our choice of
+equal wavelength binning (0.01797 µm bins) over equal resolution binning (R = 100) has a negligible impact on our
+retrieved results.
+REFERENCES
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023,
+Nature, 614, 653, doi: 10.1038/s41586-022-05590-4
+Al-Refaie, A. F., Changeat, Q., Waldmann, I. P., & Tinetti,
+G. 2021, ApJ, 917, 37, doi: 10.3847/1538-4357/ac0252
+Al-Refaie, A. F., Yachmenev, A., Tennyson, J., &
+Yurchenko, S. N. 2015, MNRAS, 448, 1704,
+doi: 10.1093/mnras/stv091
+Albert, L., Lafrenière, D., René, D., et al. 2023, PASP, 135,
+075001, doi: 10.1088/1538-3873/acd7a3
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664, doi: 10.1038/s41586-022-05591-3
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+ARA&A, 47, 481,
+doi: 10.1146/annurev.astro.46.060407.145222
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+
+Baines, T., Espinoza, N., Filippazzo, J., & Volk, K. 2023a,
+arXiv e-prints, arXiv:2311.07769,
+doi: 10.48550/arXiv.2311.07769
+—. 2023b, Characterization of the visit-to-visit Stability of
+the GR700XD Wavelength Calibration for NIRISS/SOSS
+Observations, Technical Report JWST-STScI-008571, 12
+pages
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Barton, E. J., Hill, C., Yurchenko, S. N., et al. 2017,
+JQSRT, 187, 453, doi: 10.1016/j.jqsrt.2016.10.024
+Barton, E. J., Yurchenko, S. N., & Tennyson, J. 2013,
+MNRAS, 434, 1469, doi: 10.1093/mnras/stt1105
+Basilicata, M., Giacobbe, P., Bonomo, A. S., et al. 2024,
+A&A, 686, A127, doi: 10.1051/0004-6361/202347659
+Batalha, N. E., Mandell, A., Pontoppidan, K., et al. 2017,
+PASP, 129, 064501, doi: 10.1088/1538-3873/aa65b0
+Batygin, K., Bodenheimer, P. H., & Laughlin, G. P. 2016,
+ApJ, 829, 114, doi: 10.3847/0004-637X/829/2/114
+
+WASP-166b
+Beatty, T. G., Welbanks, L., Schlawin, E., et al. 2024,
+ApJL, 970, L10, doi: 10.3847/2041-8213/ad55e9
+Bell, T. J., Ahrer, E.-M., Brande, J., et al. 2022, Journal of
+Open Source Software, 7, 4503, doi: 10.21105/joss.04503
+Benneke, B., & Seager, S. 2013, ApJ, 778, 153,
+doi: 10.1088/0004-637X/778/2/153
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019,
+Nature Astronomy, 3, 813,
+doi: 10.1038/s41550-019-0800-5
+Bernath, P. F. 2020, JQSRT, 240, 106687,
+doi: 10.1016/j.jqsrt.2019.106687
+Birkmann, S. M., Ferruit, P., Giardino, G., et al. 2022,
+A&A, 661, A83, doi: 10.1051/0004-6361/202142592
+Böker, T., Beck, T. L., Birkmann, S. M., et al. 2023, PASP,
+135, 038001, doi: 10.1088/1538-3873/acb846
+Brady, R. P., Yurchenko, S. N., Tennyson, J., & Kim, G.-S.
+2024, MNRAS, 527, 6675, doi: 10.1093/mnras/stad3508
+Brande, J., Crossfield, I. J. M., Kreidberg, L., et al. 2022,
+AJ, 164, 197, doi: 10.3847/1538-3881/ac8b7e
+Brooke, J. S. A., Bernath, P. F., Western, C. M., et al.
+2016, JQSRT, 168, 142, doi: 10.1016/j.jqsrt.2015.07.021
+Bryant, E. M., Bayliss, D., McCormac, J., et al. 2020,
+MNRAS, 494, 5872, doi: 10.1093/mnras/staa1075
+Buchner, J. 2016, PyMultiNest: Python interface for
+MultiNest, Astrophysics Source Code Library, record
+ascl:1606.005
+Bushouse, H., Eisenhamer, J., Dencheva, N., et al. 2023,
+JWST Calibration Pipeline, 1.12.0, Zenodo, Zenodo,
+doi: 10.5281/zenodo.6984365
+Cabot, S. H. C., Madhusudhan, N., Welbanks, L., Piette,
+A., & Gandhi, S. 2020, MNRAS, 494, 363,
+doi: 10.1093/mnras/staa748
+Casasayas-Barris, N., Palle, E., Nowak, G., et al. 2017,
+A&A, 608, A135, doi: 10.1051/0004-6361/201731956
+Casasayas-Barris, N., Pallé, E., Yan, F., et al. 2019, A&A,
+628, A9, doi: 10.1051/0004-6361/201935623
+Cegla, H. M., Lovis, C., Bourrier, V., et al. 2016, A&A,
+588, A127, doi: 10.1051/0004-6361/201527794
+Charbonneau, D., Brown, T. M., Noyes, R. W., & Gilliland,
+R. L. 2002, ApJ, 568, 377, doi: 10.1086/338770
+Chen, G., Casasayas-Barris, N., Pallé, E., et al. 2020, A&A,
+642, A54, doi: 10.1051/0004-6361/202038661
+Chen, G., Pallé, E., Welbanks, L., et al. 2018, A&A, 616,
+A145, doi: 10.1051/0004-6361/201833033
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+MNRAS, 493, 1531, doi: 10.1093/mnras/staa229
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 4638, doi: 10.1093/mnras/stz2778
+Coulombe, L.-P., Benneke, B., Challener, R., et al. 2023,
+Nature, 620, 292, doi: 10.1038/s41586-023-06230-1
+
+51
+
+D’Angelo, G., Durisen, R. H., & Lissauer, J. J. 2010, in
+Exoplanets, ed. S. Seager, 319–346,
+doi: 10.48550/arXiv.1006.5486
+D’Angelo, G., & Lissauer, J. J. 2018, in Handbook of
+Exoplanets, ed. H. J. Deeg & J. A. Belmonte, 140,
+doi: 10.1007/978-3-319-55333-7 140
+Deibert, E. K., de Mooij, E. J. W., Jayawardhana, R., et al.
+2019, AJ, 157, 58, doi: 10.3847/1538-3881/aaf56b
+Doyle, L., Cegla, H. M., Bryant, E., et al. 2022, MNRAS,
+516, 298, doi: 10.1093/mnras/stac2178
+Doyon, R., Willott, C. J., Hutchings, J. B., et al. 2023,
+PASP, 135, 098001, doi: 10.1088/1538-3873/acd41b
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51,
+doi: 10.1038/s41586-023-06849-0
+Espinoza, N. 2022, TransitSpectroscopy, 0.3.11, Zenodo,
+doi: 10.5281/zenodo.6960924
+Espinoza, N., & Jordán, A. 2015, MNRAS, 450, 1879,
+doi: 10.1093/mnras/stv744
+—. 2016, MNRAS, 457, 3573, doi: 10.1093/mnras/stw224
+Espinoza, N., Úbeda, L., Birkmann, S. M., et al. 2023,
+PASP, 135, 018002, doi: 10.1088/1538-3873/aca3d3
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS,
+398, 1601, doi: 10.1111/j.1365-2966.2009.14548.x
+Feroz, F., Hobson, M. P., Cameron, E., & Pettitt, A. N.
+2013, ArXiv e-prints. https://arxiv.org/abs/1306.2144
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, PASP, 125, 306, doi: 10.1086/670067
+Fortney, J. J. 2005, MNRAS, 364, 649,
+doi: 10.1111/j.1365-2966.2005.09587.x
+Fraine, J., Deming, D., Benneke, B., et al. 2014, Natur,
+513, 526, doi: 10.1038/nature13785
+GharibNezhad, E., Shayesteh, A., & Bernath, P. F. 2013,
+MNRAS, 432, 2043, doi: 10.1093/mnras/stt510
+Goodman, J., & Weare, J. 2010, Communications in
+Applied Mathematics and Computational Science, 5, 65,
+doi: 10.2140/camcos.2010.5.65
+Gordon, C., & Trotta, R. 2007, MNRAS, 382, 1859,
+doi: 10.1111/j.1365-2966.2007.12707.x
+Gordon, I. E., Rothman, L. S., Hill, C., et al. 2017, JQSRT,
+203, 3, doi: 10.1016/j.jqsrt.2017.06.038
+Gordon, I. E., Rothman, L. S., Hargreaves, R. J., et al.
+2022, JQSRT, 277, 107949,
+doi: 10.1016/j.jqsrt.2021.107949
+Gorman, M. N., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 1652, doi: 10.1093/mnras/stz2517
+Grant, D., & Wakeford, H. R. 2022, Exo-TiC/ExoTiC-LD:
+ExoTiC-LD v3.0.0, v3.0.0, Zenodo,
+doi: 10.5281/zenodo.7437681
+
+52
+
+Mayo et al.
+
+Greene, T. P., Line, M. R., Montero, C., et al. 2016, ApJ,
+817, 17, doi: 10.3847/0004-637X/817/1/17
+Gressier, A., MacDonald, R. J., Espinoza, N., et al. 2025,
+AJ, 169, 57, doi: 10.3847/1538-3881/ad97bf
+Guilluy, G., Gressier, A., Wright, S., et al. 2021, AJ, 161,
+19, doi: 10.3847/1538-3881/abc3c8
+Guilluy, G., Bourrier, V., Jaziri, Y., et al. 2023, A&A, 676,
+A130, doi: 10.1051/0004-6361/202346419
+Guzmán-Mesa, A., Kitzmann, D., Fisher, C., et al. 2020,
+AJ, 160, 15, doi: 10.3847/1538-3881/ab9176
+Hargreaves, R. J., Gordon, I. E., Rothman, L. S., et al.
+2019, JQSRT, 232, 35, doi: 10.1016/j.jqsrt.2019.04.040
+Helled, R., Lozovsky, M., & Zucker, S. 2016, MNRAS, 455,
+L96, doi: 10.1093/mnrasl/slv158
+Hellier, C., Anderson, D. R., Triaud, A. H. M. J., et al.
+2019, MNRAS, 488, 3067, doi: 10.1093/mnras/stz1903
+Heng, K. 2017, Exoplanetary Atmospheres: Theoretical
+Concepts and Foundations
+Hoeijmakers, H. J., Ehrenreich, D., Kitzmann, D., et al.
+2019, A&A, 627, A165,
+doi: 10.1051/0004-6361/201935089
+Horne, K. 1986, PASP, 98, 609, doi: 10.1086/131801
+Howe, A. R., Burrows, A., & Deming, D. 2017, ApJ, 835,
+96, doi: 10.3847/1538-4357/835/1/96
+Jakobsen, P., Ferruit, P., Alves de Oliveira, C., et al. 2022,
+A&A, 661, A80, doi: 10.1051/0004-6361/202142663
+Jenkins, J. S., Dı́az, M. R., Kurtovic, N. T., et al. 2020,
+Nature Astronomy, 4, 1148,
+doi: 10.1038/s41550-020-1142-z
+Jensen, A. G., Cauley, P. W., Redfield, S., Cochran, W. D.,
+& Endl, M. 2018, AJ, 156, 154,
+doi: 10.3847/1538-3881/aadca7
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Nature, 614, 649, doi: 10.1038/s41586-022-05269-w
+Kempton, E. M. R., Lupu, R., Owusu-Asare, A., Slough,
+P., & Cale, B. 2017, PASP, 129, 044402,
+doi: 10.1088/1538-3873/aa61ef
+Kempton, E. M. R., Perna, R., & Heng, K. 2014, ApJ, 795,
+24, doi: 10.1088/0004-637X/795/1/24
+Kirk, J., Stevenson, K. B., Fu, G., et al. 2024, AJ, 167, 90,
+doi: 10.3847/1538-3881/ad19df
+Kitzmann, D., & Stock, J. 2018, FastChem: An ultra-fast
+equilibrium chemistry, Astrophysics Source Code
+Library, record ascl:1804.025
+Koll, D. D. B. 2022, ApJ, 924, 134,
+doi: 10.3847/1538-4357/ac3b48
+Kopal, Z. 1950, Harvard College Observatory Circular, 454,
+1
+
+Kramida, A., Ralchenko, Y., & Reader, J. 2013, Atomic
+Spectra Database.
+http://www.nist.gov/pml/data/asd.cfm
+Kreidberg, L. 2015, PASP, 127, 1161, doi: 10.1086/683602
+Kreidberg, L., Mollière, P., Crossfield, I. J. M., et al. 2022,
+AJ, 164, 124, doi: 10.3847/1538-3881/ac85be
+Lafarga, M., Brogi, M., Gandhi, S., et al. 2023, MNRAS,
+521, 1233, doi: 10.1093/mnras/stad480
+Lee, E. J., & Chiang, E. 2016, ApJ, 817, 90,
+doi: 10.3847/0004-637X/817/2/90
+Li, G., Gordon, I. E., Le Roy, R. J., et al. 2013, JQSRT,
+121, 78, doi: 10.1016/j.jqsrt.2013.02.005
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+Louie, D. R., Mullens, E., Alderson, L., et al. 2025, AJ,
+169, 86, doi: 10.3847/1538-3881/ad9688
+Lustig-Yaeger, J., Fu, G., May, E. M., et al. 2023, Nature
+Astronomy, 7, 1317, doi: 10.1038/s41550-023-02064-z
+MacDonald, R. J. 2023, The Journal of Open Source
+Software, 8, 4873, doi: 10.21105/joss.04873
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020,
+ApJL, 893, L43, doi: 10.3847/2041-8213/ab8238
+MacDonald, R. J., & Lewis, N. K. 2022, ApJ, 929, 20,
+doi: 10.3847/1538-4357/ac47fe
+MacDonald, R. J., & Madhusudhan, N. 2017, MNRAS, 469,
+1979, doi: 10.1093/mnras/stx804
+—. 2019, MNRAS, 486, 1292, doi: 10.1093/mnras/stz789
+Madhusudhan, N. 2019, ARA&A, 57, 617,
+doi: 10.1146/annurev-astro-081817-051846
+Madhusudhan, N., Agúndez, M., Moses, J. I., & Hu, Y.
+2016, SSRv, 205, 285, doi: 10.1007/s11214-016-0254-3
+Madhusudhan, N., Bitsch, B., Johansen, A., & Eriksson, L.
+2017, MNRAS, 469, 4102, doi: 10.1093/mnras/stx1139
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+Astronomy & Astrophysics, 573, A90
+Mant, B. P., Yachmenev, A., Tennyson, J., & Yurchenko,
+S. N. 2018, MNRAS, 478, 3220,
+doi: 10.1093/mnras/sty1239
+Matsakos, T., & Königl, A. 2016, ApJL, 820, L8,
+doi: 10.3847/2041-8205/820/1/L8
+May, E. M., MacDonald, R. J., Bennett, K. A., et al. 2023,
+ApJL, 959, L9, doi: 10.3847/2041-8213/ad054f
+Mazeh, T., Holczer, T., & Faigler, S. 2016, A&A, 589, A75,
+doi: 10.1051/0004-6361/201528065
+McKemmish, L. K., Masseron, T., Hoeijmakers, H. J., et al.
+2019, MNRAS, 488, 2836, doi: 10.1093/mnras/stz1818
+McKemmish, L. K., Yurchenko, S. N., & Tennyson, J. 2016,
+MNRAS, 463, 771, doi: 10.1093/mnras/stw1969
+Moran, S. E., Stevenson, K. B., Sing, D. K., et al. 2023,
+ApJL, 948, L11, doi: 10.3847/2041-8213/accb9c
+
+WASP-166b
+Moses, J. I., Visscher, C., Fortney, J. J., et al. 2011, ApJ,
+737, 15, doi: 10.1088/0004-637X/737/1/15
+Mullens, E., Lewis, N. K., & MacDonald, R. J. 2024, ApJ,
+977, 105, doi: 10.3847/1538-4357/ad8575
+Nikolov, N., Sing, D. K., Gibson, N. P., et al. 2016, ApJ,
+832, 191, doi: 10.3847/0004-637X/832/2/191
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJL,
+743, L16, doi: 10.1088/2041-8205/743/1/L16
+Owens, A., Dooley, S., McLaughlin, L., et al. 2022,
+MNRAS, 511, 5448, doi: 10.1093/mnras/stac371
+Owens, A., Yurchenko, S. N., & Tennyson, J. 2024,
+MNRAS, 530, 4004, doi: 10.1093/mnras/stae1110
+Polanski, A. S., Crossfield, I. J. M., Howard, A. W.,
+Isaacson, H., & Rice, M. 2022, Research Notes of the
+American Astronomical Society, 6, 155,
+doi: 10.3847/2515-5172/ac8676
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Qu, Q., Yurchenko, S. N., & Tennyson, J. 2021, MNRAS,
+504, 5768, doi: 10.1093/mnras/stab1154
+Rackham, B. V., Apai, D., & Giampapa, M. S. 2018, ApJ,
+853, 122, doi: 10.3847/1538-4357/aaa08c
+—. 2019, AJ, 157, 96, doi: 10.3847/1538-3881/aaf892
+Radica, M. 2024, The Journal of Open Source Software, 9,
+6898, doi: 10.21105/joss.06898
+Radica, M., Taylor, J., Wakeford, H. R., et al. 2025,
+MNRAS, 538, 1853, doi: 10.1093/mnras/staf402
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023,
+MNRAS, 524, 835, doi: 10.1093/mnras/stad1762
+Radica, M., Coulombe, L.-P., Taylor, J., et al. 2024, ApJL,
+962, L20, doi: 10.3847/2041-8213/ad20e4
+Rauscher, B. J., Boehm, N., Cagiano, S., et al. 2014, PASP,
+126, 739, doi: 10.1086/677681
+Redfield, S., Endl, M., Cochran, W. D., & Koesterke, L.
+2008, ApJL, 673, L87, doi: 10.1086/527475
+Rey, M., Nikitin, A. V., & Tyuterev, V. G. 2017, ApJ, 847,
+105, doi: 10.3847/1538-4357/aa8909
+Rogers, L. A., Bodenheimer, P., Lissauer, J. J., & Seager,
+S. 2011, ApJ, 738, 59, doi: 10.1088/0004-637X/738/1/59
+Rothman, L. S., Gordon, I. E., Barber, R. J., et al. 2010,
+JQSRT, 111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Ryabchikova, T., Piskunov, N., Kurucz, R. L., et al. 2015,
+PhyS, 90, 054005, doi: 10.1088/0031-8949/90/5/054005
+Sarkar, S., Madhusudhan, N., Constantinou, S., &
+Holmberg, M. 2024, MNRAS, 531, 2731,
+doi: 10.1093/mnras/stae1230
+Schlawin, E., Leisenring, J., Misselt, K., et al. 2020, AJ,
+160, 231, doi: 10.3847/1538-3881/abb811
+
+53
+
+Schlawin, E., Ohno, K., Bell, T. J., et al. 2024, ApJL, 974,
+L33, doi: 10.3847/2041-8213/ad7fef
+Seidel, J. V., Ehrenreich, D., Wyttenbach, A., et al. 2019,
+A&A, 623, A166, doi: 10.1051/0004-6361/201834776
+Seidel, J. V., Ehrenreich, D., Bourrier, V., et al. 2020,
+A&A, 641, L7, doi: 10.1051/0004-6361/202038497
+Seidel, J. V., Cegla, H. M., Doyle, L., et al. 2022, MNRAS,
+513, L15, doi: 10.1093/mnrasl/slac027
+Serdyuchenko, A., Gorshelev, V., Weber, M., Chehade, W.,
+& Burrows, J. P. 2014, Atmospheric Measurement
+Techniques, 7, 625,
+doi: 10.5194/amt-7-625-201410.5194/amtd-6-6613-2013
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature,
+529, 59, doi: 10.1038/nature16068
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831, doi: 10.1038/s41586-024-07395-z
+Sousa-Silva, C., Al-Refaie, A. F., Tennyson, J., &
+Yurchenko, S. N. 2015, MNRAS, 446, 2337,
+doi: 10.1093/mnras/stu2246
+Sousa-Silva, C., Hesketh, N., Yurchenko, S. N., Hill, C., &
+Tennyson, J. 2014, JQSRT, 142, 66,
+doi: 10.1016/j.jqsrt.2014.03.012
+Speagle, J. S. 2020, MNRAS, 493, 3132,
+doi: 10.1093/mnras/staa278
+Stock, J. W., Kitzmann, D., & Patzer, A. B. C. 2022,
+MNRAS, 517, 4070, doi: 10.1093/mnras/stac2623
+Tashkun, S. A., & Perevalov, V. I. 2011, JQSRT, 112, 1403,
+doi: 10.1016/j.jqsrt.2011.03.005
+Thao, P. C., Mann, A. W., Feinstein, A. D., et al. 2024, AJ,
+168, 297, doi: 10.3847/1538-3881/ad81d7
+Thiabaud, A., Marboeuf, U., Alibert, Y., Leya, I., &
+Mezger, K. 2015, A&A, 574, A138,
+doi: 10.1051/0004-6361/201424868
+Tsai, S.-M., Lyons, J. R., Grosheintz, L., et al. 2017, ApJS,
+228, 20, doi: 10.3847/1538-4365/228/2/20
+Tsai, S.-M., Malik, M., Kitzmann, D., et al. 2021, ApJ, 923,
+264, doi: 10.3847/1538-4357/ac29bc
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, MNRAS, 459, 3890, doi: 10.1093/mnras/stw849
+Wakeford, H., Alderson, L., Batalha, N., et al. 2022,
+Hubble Ultraviolet-optical Survey of Transiting Legacy
+Exoplanets (HUSTLE) treasury program, HST Proposal.
+Cycle 30, ID. #17183
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017,
+Science, 356, 628, doi: 10.1126/science.aah4668
+Welbanks, L., & Madhusudhan, N. 2019, AJ, 157, 206,
+doi: 10.3847/1538-3881/ab14de
+
+54
+
+Mayo et al.
+
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+ApJL, 887, L20, doi: 10.3847/2041-8213/ab5a89
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024,
+Nature, 630, 836, doi: 10.1038/s41586-024-07514-w
+Woitke, P., & Helling, C. 2021, GGchem: Fast
+thermo-chemical equilibrium code, Astrophysics Source
+Code Library, record ascl:2104.018
+Woitke, P., Helling, C., Hunter, G. H., et al. 2018, A&A,
+614, A1, doi: 10.1051/0004-6361/201732193
+Wong, A., Yurchenko, S. N., Bernath, P., et al. 2017,
+MNRAS, 470, 882, doi: 10.1093/mnras/stx1211
+Wordsworth, R. 2015, ApJ, 806, 180,
+doi: 10.1088/0004-637X/806/2/180
+Wyttenbach, A., Lovis, C., Ehrenreich, D., et al. 2017,
+A&A, 602, A36, doi: 10.1051/0004-6361/201630063
+Yurchenko, S. N., Barber, R. J., & Tennyson, J. 2011,
+MNRAS, 413, 1828,
+doi: 10.1111/j.1365-2966.2011.18261.x
+
+Yurchenko, S. N., Bond, W., Gorman, M. N., et al. 2018a,
+MNRAS, 478, 270, doi: 10.1093/mnras/sty939
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024, MNRAS, 528, 3719, doi: 10.1093/mnras/stae148
+Yurchenko, S. N., Sinden, F., Lodi, L., et al. 2018b,
+MNRAS, 473, 5324, doi: 10.1093/mnras/stx2738
+Yurchenko, S. N., Szabó, I., Pyatenko, E., & Tennyson, J.
+2018c, MNRAS, 480, 3397, doi: 10.1093/mnras/sty2050
+Yurchenko, S. N., Tennyson, J., Syme, A.-M., et al. 2022,
+MNRAS, 510, 903, doi: 10.1093/mnras/stab3267
+Zhang, M., Chachan, Y., Kempton, E. M. R., & Knutson,
+H. A. 2019, PASP, 131, 034501,
+doi: 10.1088/1538-3873/aaf5ad
+Zhang, M., Chachan, Y., Kempton, E. M. R., Knutson,
+H. A., & Chang, W. H. 2020, ApJ, 899, 27,
+doi: 10.3847/1538-4357/aba1e6
+
+

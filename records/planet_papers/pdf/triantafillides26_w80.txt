@@ -1,0 +1,476 @@
+ The Identification of CS2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere Skip to main content Report GitHub Issue × Title: Content selection saved. Describe 
+the issue below: Description: Submit without GitHub Submit in GitHub Why HTML? Report Issue Back to Abstract Download PDF Contents Reading mode Colour theme Abstract 1 Results 2 Discussion 3 Methods 
+3.1 Observations and Reduction 3.2 NIRCam/F322W2 and F444W Reduction 3.2.1 NIRCam Pegasus Reduction 3.2.2 NIRCam Eureka! Reduction 3.2.3 NIRCam tshirt reduction 3.3 NIRCam F210M Shortwave photometry 
+3.4 MIRI Reduction 3.4.1 MIRI Eureka! Reduction 3.4.2 MIRI tshirt Reduction 3.5 Spot Treatment 3.6 Joint Broadband Fit 3.7 NIRCam Spectroscopic Fits 3.7.1 Pegasus NIRCam Spectroscopic Fits 3.7.2 
+Eureka! NIRCam Spectroscopic Fits 3.7.3 tshirt NIRCam Spectroscopic Fits 3.8 MIRI Spectroscopic Fits 3.8.1 Eureka! MIRI Spectroscopic Fits 3.8.2 tshirt MIRI Spectroscopic Fits 4 Determining the age 
+of the host star WASP-80 4.1 Measuring the Stellar Rotation Period From TESS 4.2 Gyrochronological Age and Independent Age Indicators 5 Atmospheric retrievals 5.1 Testing The Significance of the CS 2 
+Feature near 4.6 m 6 Tables 7 Figures 8 Author contributions 9 Acknowledgments References License: arXiv.org perpetual non-exclusive license arXiv:2604.13168v3 [astro-ph.EP] 25 Aug 2026 The 
+Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere Anastasia Triantafillides Email: kearnold5@wisc.edu Affiliation: Department of Astronomy, 
+University of Wisconsin–Madison, Madison, WI 53703, USA Thomas G. Beatty Affiliation: Department of Astronomy, University of Wisconsin–Madison, Madison, WI 53703, USA Matthew C. Nixon 
+Affiliation: School of Earth & Space Exploration, Arizona State University, Tempe, AZ 85287, USA Taylor J. Bell Affiliation: AURA for the European Space Agency (ESA), Space Telescope Science 
+Institute, 3700 San Martin Drive, Baltimore, MD 21218 Everett Schlawin Affiliation: Astrophysics & Space Center, Schmidt Sciences, New York, NY 10011, USA Luis Welbanks Affiliation: School of Earth & 
+Space Exploration, Arizona State University, Tempe, AZ 85287, USA Thomas P. Greene Affiliation: California Institute of Technology/IPAC, 1200 E. California Blvd, MC 100-22. Pasadena, CA 91125, USA 
+Melinda Soares-Furtado Affiliation: Department of Astronomy, University of Wisconsin–Madison, Madison, WI 53703, USA Jonathan J. Fortney Affiliation: Department of Astronomy and Astrophysics, 
+University of California Santa Cruz, Santa Cruz, CA 95064, USA Michael R. Line Affiliation: School of Earth & Space Exploration, Arizona State University, Tempe, AZ 85287, USA Nishil Mehta 
+Affiliation: Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, France Sagnick Mukherjee Affiliation: School of Earth & Space Exploration, Arizona State 
+University, Tempe, AZ 85287, USA Matthew M. Murphy Affiliation: Department of Physics and Astronomy, Michigan State University, East Lansing, MI 48824, USA Kazumasa Ohno Affiliation: Division of 
+Science, National Astronomical Observatory of Japan, Tokyo, Japan Vivien Parmentier Affiliation: Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, France Yoav 
+Rotman Affiliation: School of Earth & Space Exploration, Arizona State University, Tempe, AZ 85287, USA Lindsey S. Wiser Affiliation: School of Earth & Space Exploration, Arizona State University, 
+Tempe, AZ 85287, USA Abstract Transmission spectroscopy with the James Webb Space Telescope (JWST) is revealing growing chemical complexity in giant exoplanet atmospheres. Of particular interest is 
+sulfur, which had essentially no observational constraints before JWST. Recent work has shown that a planet’s atmospheric sulfur content traces its refractory budget and is therefore a sensitive 
+indicator of formation pathways. But despite the growing library of JWST data, the sulfur inventory of giant exoplanets remains poorly constrained: sulfur-bearing species are governed by 
+disequilibrium chemistry and by kinetic networks that are still being revised. Here we present a transmission spectrum of the warm giant planet WASP-80 b obtained with JWST/NIRCam and MIRI over 2.4 
+m–10 m in three transits. We uniquely identify CS 2 in our transmission spectrum using the combination of the two absorption features in NIRCam and MIRI at a significance of ( ). Our grid-based 
+retrievals yield and which result in abundances of . The latest carbon-sulfur kinetics networks produce substantially greater amounts of CS 2 than past works, enabling good fits ( ) to the data 
+without invoking extreme abundance patterns. These results identify CS 2 as an observable tracer of sulfur disequilibrium chemistry and provide observational support for theoretically predicted 
+carbon-sulfur chemical coupling in giant exoplanet atmospheres. Transmission spectroscopy has turned giant exoplanet atmospheres into chemical laboratories in which elemental inventories, vertical 
+mixing, and photochemistry can be inferred from trace molecular absorption features. Sulfur-bearing molecules are particularly useful because they are sensitive to all of these processes, making them 
+diagnostic probes of atmospheric physics that are otherwise hard to observe ( Tsai et al., 2023 ) . The prevalence of sulfur-bearing molecules in an atmosphere is also expected to depend strongly on 
+its overall refractory content ( Crossfield et al., 2025 ) , which links to planetary formation pathways ( Crossfield, 2023 ; Turrini et al., 2021 ; Pacetti et al., 2022 ; Nakazawa and Ohno, 2026 ) . 
+Until the last several years, however, sulfur chemistry in exoplanet atmospheres remained much less explored than that of the dominant C/H/O/N species. This has changed with JWST. SO 2 has been 
+identified in the transmission spectra of WASP-39 b ( Tsai et al., 2023 ; Powell et al., 2024 ) , WASP-107 b ( Dyrek et al., 2024 ; Welbanks et al., 2024 ; Sing et al., 2024 ) , GJ 3470 b ( Beatty et 
+al., 2024 ) , HAT-P-26 b ( Gressier et al., 2025 ) , and HIP 67522 b ( Thao et al., 2024 ) demonstrating that sulfur chemistry can be observed directly in hydrogen-rich atmospheres and that 
+sulfur-bearing species may trace more than just thermochemical equilibrium. There is also tentative evidence for CS 2 and OCS – in addition to SO 2 – in the temperate sub-Neptune TOI-270 d, 
+suggesting that carbon-sulfur species may be observable beyond the SO 2 -dominated cases identified so far ( Holmberg and Madhusudhan, 2024 ; Constantinou et al., 2026 ) . These measurements have 
+established sulfur as a diagnostic of atmospheric disequilibrium, but they have also exposed the problem that interpreting sulfur-bearing molecules depends strongly on the adopted kinetic network, 
+and sulfur chemistry in exoplanet models has historically been much less mature than C/H/O/N chemistry ( Hobbs et al., 2021 ; Polman et al., 2023 ; Veillet et al., 2026 ) . This chemical uncertainty 
+is especially acute for CS 2 . In warm, methane-bearing giant planet atmospheres, earlier studies of sulfur chemistry networks generally predicted very low CS 2 abundances, with sulfur partitioned 
+primarily into H 2 S and, under irradiation, into oxidized products such as SO 2 ( Tsai et al., 2023 ) . This picture has been refined by recent work that showed that in cooler giant planets ( K) the 
+dominant photochemical sulfur product should switch from SO 2 to CS 2 Mukherjee et al. (2025) . Further development of sulfur photochemical models using an enlarged C/H/O/N/S network predicted CH 4 
+should react to form CS 2 , with CH 2 S as the key intermediate product. Indeed, the inclusion of CH 2 S into photochemical networks is predicted to enable efficient carbon-sulfur coupling – and 
+hence greatly enhanced CS 2 production ( Veillet et al., 2026 ; Moses et al., 2024 ; Moses et al., 2011 ) . The giant exoplanet WASP-80 b provides a test of this proposed CH 2 S carbon-sulfur 
+coupling framework. Its atmosphere is already known to be relatively rich in CH 4 ( Bell et al., 2023 ; Wiser et al., 2025 ) , placing it in a chemical regime where CH 2 S carbon-sulfur chemistry 
+should be especially important. This is in contrast to WASP-39 b, WASP-107 b, HIP 67522 b, and HAT-P-26 b – the four other giant exoplanets with observed atmospheric sulfur chemistry – which have 
+CH 4 abundances more than three orders of magnitude less than WASP-80 ( Tsai et al., 2023 ; Welbanks et al., 2024 ; Sing et al., 2024 ; Thao et al., 2024 ; Gressier et al., 2025 ) . WASP-80 b also 
+has an equilibrium temperature of K, in the middle of the temperature range where the new photochemical networks predict abundant CS 2 . Observationally, CS 2 has been tentatively reported in TOI-270 
+d Benneke et al. (2024) and while this paper was under review, was identified in the atmospheres of V1298 Tau e and TOI-6894 b Dai et al. (2026) ; Yang et al. (2026) . In both these latter cases the 
+presence of CS 2 was inferred based on its prominent absorption feature near 4.6 m. Here we present JWST/NIRCam and MIRI transmission spectroscopy of WASP-80 b and uniquely identify the presence of 
+CS 2 based on absorption features at 4.6 m and 6.5 m. Using a grid of self-consistent forward models, we show that the retrieved CS 2 abundance is consistent with the new CH 2 S carbon-sulfur 
+coupling pathways, making WASP-80 b an observational validation of CH 2 S carbon-sulfur chemistry in giant exoplanet atmospheres. 1 Results We observed two new transits of WASP-80 b on 06 October 
+2023 and 24 September 2023 using the NIRCam and MIRI instruments on JWST as part of the GTO programs 1185 and 1177 respectively. The NIRCam observations used the F444W filter in time-series 
+spectroscopy mode and the MIRI observations used the LRS slitless mode. As a part of the NIRCam observations we also obtained a simultaneous broadband photometric lightcurve of the transit using the 
+F210M filter on NIRCam’s shortwave detector. JWST has previously observed the transit of WASP-80 b using NIRCam/F322W2 ( Bell et al., 2023 ) , and we included these archival data in our analysis. 
+In total the combined NIRCam and MIRI transmission spectrum spans wavelengths from 2.45–10.0 m. We binned the NIRCam data into 178 spectroscopic channels (giving a spectral resolution of ) and the 
+MIRI data into 28 spectroscopic channels (giving a spectral resolution of ). We first performed a simultaneous fit to broadband JWST transit lightcurves to refine the general orbital and planetary 
+parameters of the WASP-80 system. Our results from this joint fit to the broadband photometry (Extended Data Table 1 ) are shown in Figure 1 and were generally consistent with previous measurements, 
+with the exception that we refined the scaled semi-major axis and inclination with respect to previously published orbital parameters ( Triaud et al., 2015a ) . Figure 1: Top row: Broadband 
+lightcurves from NIRCam/F322W2, NIRCam/F444W, and MIRI/LRS with best fit transit models plotted overtop and residuals below. Bottom row: Photometric observations taken simultaneously with the 
+NIRCam/F322W2 and F444W observations. Each colored transit model corresponds to observations that were taken at the same time; i.e., orange for NIRCam/F322W2, light blue for NIRCam/F444W, and purple 
+for MIRI/LRS. We measured the spectroscopic transit depths of WASP-80 b using the NIRCam and MIRI data. For these fits, we fixed all of the transit properties except for the planet-to-star radius 
+ratio to the values determined from the joint broadband fit. To ensure the reproducibility of our results, we performed three separate analyses of the NIRCam data using Pegasus 1 1 1 
+https://github.com/TGBeatty/PegasusProject , Eureka! ( Bell et al., 2022 ) , and tshirt ( Schlawin and Glidic, 2025 ) reduction pipelines (Figure 2 ). Using the same system parameters, limb-darkening 
+coefficients, and freely-fit the out-of-transit baseline, we find strong agreement between all three spectra. Figure 2 , shows a plot of all three reductions, with an offset applied to Eureka! and 
+tshirt to match the average depth of Pegasus . To calculate the offset, we took a weighted average of all three reductions and applied the difference between Pegasus versus Eureka! and Pegasus versus 
+tshirt to each respectively. We find that all three reductions give the same shape for the transmission spectra with approximately similar uncertainties. A comparison between the three reductions 
+finds that the spectra differ by for Pegasus versus Eureka! and for Pegasus versus tshirt . In addition, we also performed a Bayesian comparison of all three spectra around the 4.6 m CS 2 feature 
+using a Gaussian window check. To do so, we recalculated the best fit transmission spectrum from the retrieval analysis with the CS 2 abundance set to zero, subtracted this from all three spectra, 
+and then fit a four-parameter Gaussian feature to all three reductions in the neighborhood of the 4.6 m feature. The difference in the resulting Bayes factor between Pegasus and Eureka! is , between 
+Pegasus and tshirt is and between Eureka! , and tshirt is . This demonstrates that the reductions are mildly, but not significantly, different around the CS 2 feature. In Figure 10 we plot all three 
+residual features and their corresponding Gaussian fit. We chose the Pegasus results as our fiducial NIRCam spectrum for our atmospheric analysis. Figure 2: The three separate reductions of the 
+NIRCam/F322W2 and NIRCam/F444W grism data. A comparison between the three reductions shows that all three are statistically consistent with each other. A more focused comparison between all three 
+spectra near the 4.6 m CS 2 feature also shows no significant differences via a Bayes factor comparison. In addition to the new JWST data, we also performed an analysis of the TESS lightcurves of the 
+system to identify a possible stellar rotation signal and thus better estimate the system’s age using gyrochronology. The existing literature on WASP-80 disagrees on the age of the system, with 
+estimates ranging from Myr ( Triaud et al., 2013 ) to Myr ( Gallet, 2020 ) . None of this previous work has had access to, or analyzed, the TESS lightcurves for the system. The TESS photometry shows 
+a strong periodicity at days. Using this rotation period, we estimate a gyrochronological age of Myr (68% confidence) using the gyro-interp software tool ( Bouma et al., 2023 ) (see Section 4 ). 
+Because the posterior probability remains high toward the youngest ages and does not exhibit a well-defined lower bound, we report a one-sided upper limit. This places the system at the lower end of 
+the age ranges previously reported in the literature and provides evidence that WASP-80 likely has a high UV flux further driving the C-S photochemistry on WASP-80 b. To interpret the observed 
+spectrum, we use the “gridtrieval” framework Bell et al. (2023) ; Welbanks et al. (2024) ; Wiser et al. (2025) whereby a pre-computed grid of 1D self-consistent radiative-convective-photochemical 
+equilibrium (1D-RCPE) model atmospheres are post-processed on the fly within a transmission spectrum nested sampling framework. To account for the newly proposed sulfur chemistry observed in WASP-80 
+b’s transmission spectrum, we use the most recent reaction list on the VULCAN github page ( Tsai et al., 2023 ) (converted to the PHOTOCHEM format), which accounts for the updated sulfur chemistry 
+pathways ( Veillet et al., 2026 ) . Figure 3 shows the best fit to the data along with the major contributing opacity sources. The nominal best fitting solution results in a of 1.2, suggesting that 
+this modeling framework adequately captures the spectral shape, including the two prominent CS 2 features at 4.6 m and 6.5 m. The resultant log metallicity and C/O are and , respectively (see Table 2 
+). These constraints are consistent with those from the dayside emission spectrum Wiser et al. (2025) . We note that a CS 2 abundance was not reported in the emission spectrum of WASP-80 b ( Wiser et 
+al., 2025 ) since that analysis did not include CS 2 in their atmospheric model. The general outcome of this analysis is that the self-consistent framework including the latest sulfur kinetic 
+pathways can explain the two CS 2 features. The panchromatic transmission spectrum shows prominent absorption features due to H 2 O (2.5–3.2 m), NH 3 (2.8–3.1 m), CH 4 (3.2–3.5 m and 7.5–8.0 
+m), CO 2 (4.2–4.5 m), and CS 2 (4.6–4.8 m and 6.3–6.8 m) (Figure 3 ). From this, the nominal retrieval yields a CS 2 abundance of (see Figure 4 ). What makes our detection of CS 2 stand out is 
+that it is driven by two absorption features; the one near 4.6 m in NIRCam and a second near 6.5 m in MIRI. If we include both NIRCam and MIRI in the fit, the models including CS 2 are significantly 
+preferred over those without at and . The detection significance of CS 2 with only the NIRCam data is and , and the significance using only the MIRI data is and . Thus while CS 2 is significantly 
+detected in our NIRCam data, it is the combination of the two absorption features in NIRCam and MIRI that allow us to uniquely identify CS 2 as the molecule responsible. This is in comparison to the 
+other CS 2 detections in the literature, all of which are less significant at and which need to infer the presence of CS 2 based on the single feature at 4.6 m. Compared to the previously published 
+NIRCam/F322W2 only spectrum ( Bell et al., 2023 ) , this new data set spans a wider wavelength range allowing us to better constrain the presence of the major carbon-, oxygen, and hydrogen-bearing 
+absorbers; H 2 O, CH 4 , CO 2 , and NH 3 in addition to the new detection of CS 2 . Figure 3: The best fit transmission spectrum using the results from the grid retrieval plotted as a black line, 
+along with the transmission data from NIRCam/F322W2, F444W, and MIRI LRS plotted as black dots with 1 sigma error bars. Contributing absorption is plotted in various colors to show where gas species 
+contribute the transmission spectrum. Based on the two absorption features at 4.6 m and 6.5 m these data uniquely identify CS 2 as the molecule responsible for these two features. Figure 4: Random 
+draws from the grid retrievals plotting various VMR’s of major carbon-, oxygen-, hydrogen-, and sulfur-bearing species as a function of pressure. In black are the temperature-pressure profiles for 
+each of the random draws. Note the high CS 2 abundance in conjunction with a very large CH 4 at probable pressures probed by NIRCam and MIRI transmission spectroscopy ( bar. 2 Discussion The high 
+inferred abundance of CS 2 on WASP-80 b is in tension with older sulfur photochemistry networks, which generally predict very little CS 2 , but is in agreement with recent theoretical work that 
+incorporates carbon-sulfur coupling into photochemical models. Earlier sulfur networks ( Tsai et al., 2023 ) predict a negligible CS 2 abundance of , while a newer network that incorporated a CH 4 to 
+CS 2 formation pathway by the inclusion of CH 2 S ( Veillet et al., 2026 ) predicts a high enough VMR to be observed in transit. This indicates that the inclusion of the CH 4 to CS 2 formation 
+pathway is necessary to replicate the order-of-magnitude CS 2 abundance we observe in WASP-80 b’s atmosphere. This result mirrors more general studies of the effects of including carbon-sulfur 
+coupling ( Veillet et al., 2026 ) , which found that a fully coupled C/H/O/N/S network raises CS 2 abundances by one to several orders of magnitude relative to previous chemical models in 
+methane-bearing atmospheres, while the dominant sulfur molecular reservoirs in hotter, more oxidizing cases remain H 2 S and SO 2 . The physical origin of this difference is the coupling between 
+reduced carbon (a carbon molecule with a low oxidation state) and sulfur chemistry. In the newly proposed coupled C/H/O/N/S networks ( Veillet et al., 2026 ) , CS 2 can be produced through a 
+methane-fed pathway in which carbon from CH 4 passes through an intermediate reaction involving CH 2 S before forming CS 2 . The net reaction to produce CS 2 is CH 4 + S 2 CS 2 + 2H 2 ( Veillet et 
+al., 2026 ) . This pathway, with the inclusion of CH 2 S, is absent from the previous sulfur chemistry networks ( Tsai et al., 2023 ) , which effectively decouples sulfur from the methane-rich carbon 
+network and therefore under predicts CS 2 in a WASP-80 b-like atmosphere. Our detection provides direct observational evidence that this specific carbon-sulfur coupling must be included in models of 
+warm giant exoplanet atmospheres. In addition, based on the net reaction described above, this also indicates that CH 4 is a prerequisite for substantial CS 2 production. Without a large reservoir of 
+reduced carbon, the CH 2 S-mediated pathway cannot operate efficiently Veillet et al. (2026) , and sulfur chemistry should instead remain dominated by H 2 S, SO 2 , and sulfur allotropes. CS 2 on 
+WASP-80 b is therefore a tracer of the interaction between methane chemistry and sulfur photochemistry in warm, H 2 -rich atmospheres. More broadly, the evidence for CS 2 combined with the lack of 
+evidence for SO 2 provide a joint constraint suggesting that sulfur chemistry in warm giant atmospheres is shaped not only by the temperature-metallicity boundary captured by the suggested SO 2 
+“shoreline” ( Crossfield et al., 2025 ) , but also by the availability of reduced carbon. As an example, both WASP-39 b and WASP-107 b show SO 2 features and no CS 2 . This is likely because 
+their measured CH 4 abundances ( Tsai et al., 2023 ; Welbanks et al., 2024 ; Sing et al., 2024 ) are at least three orders of magnitude lower than that of WASP-80 b – indicating that even when 
+sulfur photochemistry is active, a lack of abundant methane suppresses the CH 2 S carbon-sulfur coupling pathway needed to produce an observable CS 2 feature. The SO 2 “shoreline” may therefore 
+be better understood as a multi-dimensional boundary. The temperature and metallicity all help determine whether sulfur chemistry is significant, but the CH 4 abundance can determine whether that 
+chemistry appears primarily in oxidized species (SO 2 ) or also includes reduced carbon-sulfur species (CS 2 ). Two caveats are worth noting. First, existing CS 2 opacity databases are still limited 
+for exoplanet applications. Current analyses rely primarily on room-temperature Ames/HITRAN cross-sections rather than a dedicated hot line list optimized for warm giant atmospheres ( Gordon et al., 
+2022 ; Huang et al., 2024 ) . Second, although the CH 2 S-mediated pathway ( Veillet et al., 2026 ) explains the high CS 2 abundance we measure, the possible oxidation reactions of CS 2 in an H 2 
+atmosphere remain less secure, and further experimental and theoretical work on sulfur kinetics in H 2 -rich atmospheres is needed ( Veillet et al., 2026 ) . The identification of CS 2 in a 
+methane-bearing giant atmosphere adds a new tracer to the growing set of molecules that can diagnose atmospheric metallicity, redox state, and disequilibrium chemistry. Observations of CS 2 through 
+the use of two features (4.6 m in NIRCam and 6.5 m in MIRI) in the K temperature range will be necessary to establish how prevalent CS 2 is at these temperatures, while improved opacities and sulfur 
+networks will be needed to turn such detections into rigorous constraints on the chemical and formation histories of warm giant exoplanets. 3 Methods 3.1 Observations and Reduction We observed two 
+new transits of WASP-80 b using the F444W filter and grism of the Near Infrared Camera (NIRCam) and the slitless mode of the Low-Resolution Spectrometer (LRS) of the Mid-Infrared Instrument (MIRI) 
+aboard the James Webb Space Telescope (JWST) ( Kendrew et al., 2015 ; Rieke et al., 2023 ) . Additionally, we perform a reanalysis of the transit observations that were taken with NIRCam’s F322W2 
+filter and grism ( Bell et al., 2023 ; Greene et al., 2017 ) . In addition to both longwave spectroscopic observations (F322W2 and F444W), NIRCam collected simultaneous photometric data with the 
+shortwave detector (F210M filter). We observed the NIRCam/F322W2 data on UT 2022 October 30 and consists of 1,227 integrations with 6 groups per integration, resulting in a total exposure time of 
+5.97 hours. We observed the NIRCam/F444W data on UT 2023 October 06 and consists of 639 integrations with 12 groups per integration, resulting in a total exposure time of 5.98 hours. We observed the 
+MIRI/LRS observations on UT 2022 September 24 and consist of 4506 integrations with 29 groups per integration resulting in a total exposure time of 5.97 hours. The broadband and spectroscopic 
+lightcurves from all three observations collectively span 2.4–10 m. In the following subsections, we describe how we generated the broadband and spectroscopic light curves using our three separate 
+reductions and then briefly compare the results between the pipelines. 3.2 NIRCam/F322W2 and F444W Reduction To ensure our results are robust, we used three separate analyses of the NIRCam/F322W2 and 
+NIRCam/F444W using Pegasus , Eureka! , and tshirt reduction pipelines. In Figure 2 we show the results of each reduction for comparison. Our choice for the fiducial transmission spectra was the 
+Pegasus reduction pipeline. We now explain each of our reduction pipelines below. 3.2.1 NIRCam Pegasus Reduction As part of our analysis we re-reduced the NIRCam/F322W2 ( Bell et al., 2023 ) , in 
+addition to reducing the new NIRCam/F444W observations with a custom-built reduction. We used stage 1 of the JWST pipeline for basic calibration to go from the uncal to rateint images, using CRDS 
+version 12.0.5 and jwst_1303.pmap for F322W2 and CRDS version 11.17.15 and jwst_1210.pmap for F444W. The NIRCam detector contains four separate amplifiers; therefore, we fit the background to each 
+amplifier region separately. For each rateints integration, we perform a general background subtraction step by fitting a two-dimensional, second-order spline to each amplifier region on the detector 
+and then repeated this process for every integration in time. To fit the background spline, we first mask out image rows 5 to 70 in F444W and rows 12 to 52 in F322W2 to avoid self-subtracting light 
+from WASP-80. Additionally, we masked image rows 180 to 200 in F444W and 200 to 220 in the F322W2 to mask a nearby background star. We then perform a round of clipping on the unmasked portions of the 
+image. We extrapolate the combined background spline for the whole image over the masked portions near WASP-80 and subtract it from the original image. Next, we extract the broadband and 
+spectroscopic light curves by performing optimal spectral extraction ( Horne, 1986 ) using the median frame in time as a spatial profile. We determined the pixel bounds for our target wavelength 
+ranges of 2.45–3.95 m for F322W2 and 3.89–5.06 m for F444W using the equation from tshirt linked in the footnote 2 2 2 link to tshirt pixel bounds equation . Finally, we evenly binned wavelengths 
+in increments of 0.015 m with a 250-integration wide aperture and mask 4 temporal outliers in each spectral bin. We account for partial pixel effects by multiplying the edge pixels by their 
+respective fractional coverage. This results in a spectral resolution (R) of for F322W2 and for F444W. 3.2.2 NIRCam Eureka! Reduction Our Eureka! reduction of the NIRCam/F322W2 data began with the 
+Stage 3 outputs from ref. Bell et al. (2023) . For both the F322W2 and F444W data, our Stages 1 and 2 processing largely followed the defaults, with the exception of having increased the Stage 1’s 
+jump step rejection threshold to 6.0 (reducing the number of false-positives) and having turned off the Stage 2 photom and extract_1d steps, which aren’t needed for time-series observations. In 
+Stage 3, both NIRCam datasets were cropped to the regions of interest, background-subtracted using a per-column linear fit to the pixels 14 ( 15) away from the center of the spectral trace for F322W2 
+(F444W), and extracted using optimal spectral extraction ( Horne, 1986 ) using pixels within 9 ( 5) pixels of the center of the spectral trace for F322W2 (F444W) and using the median integration to 
+compute the spatial profile. For each integration, we computed a 1-dimensional spatial position and width of the stellar PSF by fitting a Gaussian to the 1D profile produced by taking the median over 
+the wavelength axis. We then manually masked a small number of individual wavelength elements in our unbinned spectroscopic lightcurves to remove wavelength elements with anomalously high noise 
+levels compared to adjacent pixels. Next, we spectrally binned our data into 0.015 m bins and then masked 4 temporal outliers in each spectral bin compared to a 20-integration wide boxcar filter. For 
+the F444W data, we also trimmed the first 75 and last 75 integrations which exhibited otherwise poorly-fit temporal trends. 3.2.3 NIRCam tshirt reduction We use the tshirt pipeline in a similar 
+manner as previous JWST NIRCam ( Ahrer et al., 2023 ; Wiser et al., 2025 ; Schlawin et al., 2024 ; Beatty et al., 2024 ) to produce count-rate images and extract spectra. We begin with the 
+_uncal.fits data products and run the JWST pipeline calwebb_detector1 stage version 1.13.4 on these uncalibrated data with CRDS version 11.17.15 and CRDS context jwst_1230.pmap uniformly on the 
+transmission data for both NIRCam/F322W2 and NIRCam/F444W. We manually set the jump threshold to 6 for the NIRCam data. We skip the dark current correction step and apply a custom 1/f subtraction 
+step instead of the refpix step in calwebb_detector1 . The applied custom 1/f step, ( Schlawin et al., 2020 , ROEBA) , uses sky pixels from X=4 to X=637 for the F444W filter and X=1846 to X=2044 for 
+the F322W2 filter. For the rest of the NIRCam steps in the Detector 1 stage, the default calwebb_detector1 steps are applied with jwst_1230.pmap . The Detector 1 stage includes a linearity correction 
+after the reference pixel correction step. For the spectral extractions, we trace the spectrum, rounding to the nearest pixel and use a full aperture width of 10 pixels (i.e. half width of 5 pixels) 
+in NIRCam. We subtract the background column-by-column in NIRCam for all pixels more than 7 pixels away from the source within the range Y=5 to Y=64 and with a robust line fit for the range X=10 to 
+X=70. We weight the pixels using covariance weighting ( Schlawin et al., 2020 ) , assuming a correlation coefficient of 0.08. The resulting extracted pixels are then binned to a wavelength grid 
+spaced at 0.015 m for NIRCam, rounded to the nearest pixel. 3.3 NIRCam F210M Shortwave photometry For the NIRCam F210M shortwave data we used tshirt ’s reduction pipeline to reduce both shortwave 
+observations that were taken simultaneously as a part of the F322W2 and F444W observations. This process is similar to the tshirt reduction of the F322W2 and F444W data, with a few exceptions. We use 
+all sky pixels more than 100 pixels from the center of the source for ROEBA corrections. We centered the aperture at X=1794.27, Y=161.54 for the F444W observation 103 and center the aperture at 
+X=1060.7,Y=165.9. In both cases, we use a source aperture radius of 79 pixels and a background annulus from 79 to 100 pixels. 3.4 MIRI Reduction To ensure our results are robust, we used two separate 
+analyses of the MIRI/LRS using the Eureka! , and tshirt reduction pipelines. Our choice for the fiducial transmission spectra was the Eureka! reduction pipeline. We will now explain both of our 
+reduction pipelines below. 3.4.1 MIRI Eureka! Reduction Our fiducial reduction of the MIRI/LRS slitless data used the open-source Eureka! package ( Bell et al., 2022 ) with version 
+0.11.dev585+g8c288e84.d20240827, version 1.15.1 of the jwst package, and CRDS version 11.18.1 with CRDS context jwst_1274.pmap . The Eureka! control and parameter files we used are available for 
+download 3 3 3 Zenodo link to be created on final submission . Our analysis closely followed the Eureka_v1 methods of ref. ( Bell et al., 2024 ) and the MIRI/LRS methods of ref. ( Wiser et al., 2025 
+) . Our analysis began with the _uncal.fits files. In Eureka! ’s Stage 1, we made the following changes to the default parameter settings: we increased the jump rejection threshold to 7 , ran 
+Eureka! ’s custom step to remove the previously documented 390 Hz noise source ( Welbanks et al., 2024 , e.g.,) , and ran the firstframe and lastframe steps to remove the first and last frames from 
+each integration. In Eureka! ’s Stage 2, we turned off the photom and extract_1d steps. In Stage 3, we first masked 5 spatial-outliers in the background region and then subtracted the mean 
+background level per-integration, per-row using pixels separated by 9 or more pixels from the center of the spectral trace. We then used optimal spectral extraction ( Horne, 1986 ) using the median 
+integration to construct a spatial profile, and also measured the spatial position and width of the spectral trace for each integration to later use as covariates when fitting. In Stage 4, we masked 
+10 spectral elements which exhibited substantially higher noise levels compared to adjacent spectral elements. We then spectrally binned the data into 0.25 m bins spanning 5–12 m. Finally, we 
+masked 6 outliers in each channel compared to a 400-integration wide boxcar filter to remove any remaining temporal outliers. 3.4.2 MIRI tshirt Reduction For the tshirt MIRI/LRS reduction we use the 
+same process as the NIRCam reduction with a few exceptions. Similarly to NIRCam, we began with the _uncal.fits data products and ran the JWST pipeline calwebb_detector1 stage version 1.13.4 on these 
+uncalibrated data with CRDS version 11.17.15 and CRDS context jwst_1230.pmap . We manually set the jump threshold to 7 . For the spectral extractions, we trace the spectrum, rounding to the nearest 
+pixel and use a full aperture width of 8 pixels. We weight the pixels using covariance weighting ( Schlawin et al., 2020 ) , assuming a correlation coefficient of 0.08. The resulting extracted pixels 
+are then binned to a wavelength grid spaced at 0.25 m and rounded to the nearest pixel. 3.5 Spot Treatment The NIRCam/F444W and simultaneous shortwave (F210M) observations show the signature of an 
+occulted star-spot just before egress. Additionally, the MIRI/LRS broadband lightcurve also shows the signature of occulted star-spots just before egress. In the broadband joint transit model, we 
+mask the occulted starspots in these lightcurves. However, for the NIRCam spectral lightcurves we fit a Gaussian shape to the signal of the occulted spots in lightcurve space and for MIRI we used the 
+fleck transit model that includes starspot crossings. We do this to avoid biasing the orbital parameters in the broadband fit while also accurately characterizing the wavelength-dependent effect the 
+occulted starspots may have on the transmission spectrum. We estimated the location and width of the spot-crossing events in the F444W data using its associated F210M light curve. We did so because 
+the F210M observation has the greatest SNR for the occulted spot. For this fit we add three parameters corresponding to a Gaussian shape (spot center time, width, and height). Shown in Figure 5 is 
+the fit of the Gaussian spot to the broadband F210M observation as well as the broadband MIRI/LRS spots. The best-fit center time and width of the occulted spot from the F210M lightcurve were then 
+fixed in the F444W spectroscopic light curve fits and we fit a single parameter for the height of the spot with uniform priors. In Figure 6 we plot the retrieved Gaussian spot heights from the F444W 
+spectroscopic lightcurve fits. For our retrievals, we adopt the Gaussian spot-modeled transmission spectrum for NIRCam (as the spot’s effect on the spectrum is a wavelength-independent offset) and 
+the fleck spot model for MIRI. 3.6 Joint Broadband Fit Before measuring the transmission spectra of WASP-80 b, we start by simultaneously fitting a joint transit model using the broadband lightcurves 
+from the NIRCam (F322W2, F444W, and F210M) and MIRI/LRS observations to constrain the planetary orbital parameters of the system. Assuming a circular orbit ( Triaud et al., 2015b ) , we fit a single 
+set of orbital parameters for all five lightcurves and individual values for the radius ratio ( ) for each filter. We use Gaussian priors on the period (P), time of conjunction (T c ), cosine of the 
+inclination ( ), and the log of the scaled semi-major axis ( ) based on the reference values from Table 1 . Additionally, we fit uniform priors on the scaled radius of the planet ( ), parameters for 
+a linear trend in time (e.g., a slope and y-intercept), as well as the limb-darkening coefficients ( ) for each individual broadband light curve. For the MIRI/LRS broadband data, we remove the first 
+200 integrations to remove the worst of the initial settling behavior and include additional parameters for an exponential ramp at the beginning of the lightcurve as has been seen in other MIRI/LRS 
+datasets ( Bell et al., 2024 , e.g.,) . In addition to the long-wavelength data, we include the simultaneous short-wavelength observations using the F210M filter for both the F322W2 and F444W visits. 
+For the F210M data in the joint transit fit, we use similar Gaussian priors for the orbital parameters; however, for these F210M data we fit a quadratic trend in time, adding one extra parameter to 
+our fit to the short-wavelength data. We sampled the posteriors using the emcee ( Foreman-Mackey et al., 2013 ) Python package with 10 walkers, 4 chains, and a 10,000-step run with 2000-step burn-in. 
+We confirmed that the fit had converged by ensuring the Gelman-Rubin statistic was below 1.1 for all parameters and by visually inspecting the four chains. The best-fit orbital parameters are 
+reported in Table 1 , and Figure 1 shows the best fit model and residuals to each broadband lightcurve. 3.7 NIRCam Spectroscopic Fits Next, we performed the spectroscopic fits to the NIRCam/F322W2 
+and NIRCam/F444W data using three separate analysis pipelines ( Pegasus , Eureka! , tshirt ). To do so we fixed the transit center time, period, scaled semi-major axis, and the cosine of the 
+inclination to the best fit values from the joint fit in Table 1 . For the limb-darkening we fixed the limb-darkening coefficients to a polynomial-offset MPS2 model. Below, we describe our three 
+separate analysis pipelines for fitting the NIRCam data. For an initial estimate of the spectroscopic limb-darkening coefficients, we freely fit the Eureka! NIRCam/F322W2 and NIRCam/F444W 
+spectroscopic light curves with the reparameterized quadratic coefficients ( Kipping, 2013 ) and compared the fitted limb-darkening spectra to different modeled limb-darkening spectra computed by 
+ExoTiC-LD ( Grant and Wakeford, 2024 ) . The stellar parameters we used to compute the limb-darkening model from the MPS2 grid are T , , and ( Triaud et al., 2015b ) . We found that applying a cubic 
+polynomial offset (as a function of wavelength) to the coefficient from the MPS2 model ( Kostogryz et al., 2022 ) provided the best fit to the overall shape and spectral features of the freely-fit 
+limb-darkening coefficients. Meanwhile, the coefficient was insufficiently constrained to warrant an offset compared to the model. Such offsets in the observed limb-darkening coefficient compared to 
+model predictions have been seen in many previous publications ( JWST Transiting Exoplanet Community Early Release Science Team et al., 2023 ; Ahrer et al., 2023 ; Rustamkulov et al., 2023 ; 
+Feinstein et al., 2023 , e.g.,) . 3.7.1 Pegasus NIRCam Spectroscopic Fits To generate the transmission spectrum, we fix the orbital parameters to the best-fit values from our joint broadband fit. We 
+then fit the scaled planetary radius with a linear trend in time. We use the Python package BATMAN to model the lightcurves. Similar to the broadband fit, we sampled the posteriors using the emcee 
+Python package with 10 walkers and a 10,000-step production run for each spectral channel with 2,000 step burn-in. During our fiducial spectroscopic fits we fixed the limb-darkening coefficients to 
+the polynomial-offset MPS2 model described above. Once we finished the spectroscopic fits, we then applied an offset correction between NIRCam/F322W2 and NIRCam/F444W. We do this by calculating the 
+weighted average of the three points that overlap in wavelength and subtract the difference between them. Prior to running the atmospheric retrievals, this offset was applied to the NIRCam/F322W2 
+data. The offsets between modes was also a free fitting parameter in the model (see Table 2 for parameter estimates). For our data reduction and extraction, we used two additional analysis pipelines 
+to fit the F322W2 and F444W transmission spectra as a check for self-consistency. We used the data reduction and light curve fitting from both Eureka! and tshirt to check our fiducial spectroscopic 
+fitting, and we now describe those independent reductions. 3.7.2 Eureka! NIRCam Spectroscopic Fits For NIRCam/F322W2, our astrophysical model was a BATMAN transit model ( Kreidberg, 2015 ) with the 
+orbital parameters fixed to the best-fit values from our joint broadband fit. However, for NIRCam/F444W there was clear evidence for starspot crossing events during the transit, so we used the fleck 
+transit model ( Morris, 2020 ) to model occulted starspots. Because starspot locations and sizes are largely wavelength-independent, we jointly fit the NIRCam/F444W broadband data with the 
+simultaneous F210M shortwave photometry to get better constraints on the starspot locations. We found that the F444W and simultaneous F210M data were best-fit by a 3-spot model, with the three 
+occulted spots lying within or near the transit chord (which is offset from the sub-observer point on the star by degrees and has a half-width of degrees). For each spot, the inferred contrast, 
+latitude, and radius of the spot were substantially correlated with each other at the precision of our data. To try to constrain the problem, we imposed the following priors: spot contrast, based on 
+the expectation for K for K; spot radius ratio, ; latitudinal offset compared to the center of the transit chord, degrees; and spot longitudes of degrees, degrees, and degrees based on initial fits 
+that indicated these approximate spot longitudes and where 0 ∘ is the sub-observer stellar longitude and positive offsets are eastward and result in spot crossings that occur after mid-transit. Our 
+three fitted spots were located at longitudes of degrees east, degrees east, and degrees east of the sub-observer point. Our fitted spot contrast for F210M was and for the broadband F444W data was ; 
+note that Eureka! ’s fleck implementation assumes that all starspots have the same spot contrast for any given wavelength. We found that these spot contrasts could be fit with a K PHOENIX model 
+(linearly interpolating between grid points) or similar temperature blackbody model. For our NIRCam/F444W spectroscopic fits, we chose to impose a Normal prior on the spot contrast with standard 
+deviation and a mean centered on the predictions from our K PHOENIX model, and we fixed the spot radii and locations to the maximum log-probability values from the broadband fit. For our 
+spectroscopic fits, we fixed the limb-darkening coefficients to the polynomial-offset MPS2 model described above. Our systematic model for both NIRCam/F322W2 and F444W was comprised of a linear trend 
+in time and a linear decorrelation against the temporal changes in the spatial position and width of the stellar PSF computed in Stage 3. We also included a white-noise error inflation term to 
+capture any additional white noise beyond the photon limit. We used the dynesty dynamic nested sampling algorithm to sample our model parameters, using an initial lives points of (where is 6 for 
+F322W2 and 7 for F444W, and indicates integer division), ‘multi’ bounds, the ‘rwalk’ sampling algorithm, and an initial convergence criterion of where is the computed Bayesian evidence; 
+batches of additional live points were then added with pfrac=0.9 (favoring a precise posterior distribution over a precise Bayesian evidence) until the automated stopping criterion was reached. We 
+then adopted the median of the samples as our best-fit value and used the 16th and 84th percentiles of the samples to estimate our 1 uncertainty intervals. 3.7.3 tshirt NIRCam Spectroscopic Fits We 
+fit all spectroscopic bins individually in two iterations of the treatment of limb darkening. In the first iteration, we fit the uninformative-prior limb darkening coefficients ( Kipping, 2013 ) . In 
+the second iteration, we scaled an ExoTiC-LD limb darkening model ( Grant and Wakeford, 2024 ) to best fit the first iteration and then held the limb darkening coefficients fixed for our second fit. 
+We fit all lightcurves using a constant ephemeris (P=3.06785192079346,t 0 =2456487.42500202, =88.985, = 12.65 and =0). We assumed a baseline consisting of a constant plus a linear term with time and 
+a linear coefficient with the Focal Plane Array Housing (FPAH) temperature ( Schlawin et al., 2024 ) , and we masked points that were 5 from the model to remove cosmic rays. We also bin the time-axis 
+to 300 points for faster evaluation. 3.8 MIRI Spectroscopic Fits For the MIRI/LRS data we performed the spectroscopic fits using the Eureka! and tshirt analysis pipelines. Similar to the NIRCam fits, 
+we fixed the transit center time, period, scaled semi-major axis, and cosine of the inclination to the best-fit values from the joint fit in Table 1 . Additionally, we fixed the limb-darkening 
+parameters and used the same poly-shifted MPS2 model that we had used for the NIRCam data. Below we describe the Eureka! and tshirt analysis for fitting the MIRI/LRS data. 3.8.1 Eureka! MIRI 
+Spectroscopic Fits Similar to the NIRCam/F444W data, our initial MIRI/LRS fits indicated that there were multiple starspot crossings; as a result, we used a fleck transit model that included starspot 
+crossings. The systematics model for the LRS data was comprised of a linear trend in time, an exponentially decaying ramp in time, a linear decorrelation against the changes in the spatial position 
+and width of the spectral trace, and finally a Gaussian process using a Matérn-3/2 kernel as a function of time computed using the celerite2 package ( Foreman-Mackey, 2018 ) . We also included a 
+white-noise error inflation term to capture any additional white noise beyond the photon limit. We then used the same dynesty dynamic nested sampling setup as for our Eureka! NIRCam fitting (where is 
+11). Our MIRI fits including starspots followed the same general methodology as those for the F444W+F210M fits. We again found that three occulted starspots were favored. Our fitted spot contrast was 
+( K) and the three spots were located at longitudes of degrees west, degrees east, and degrees east of the sub-observer point. As with our F444W spectroscopic fits, our LRS spectroscopic fits imposed 
+a Normal prior on the spot contrast with a standard deviation of and a mean centered on the predictions from our K blackbody model (since PHOENIX only extends to 5.5 m), and we fixed the spot radii 
+and locations to the maximum log-probability values from the broadband fit. 3.8.2 tshirt MIRI Spectroscopic Fits For our fits of MIRI/LRS with tshirt we performed the spectroscopic fits using the 
+same limb darkening treatment we used for the NIRCam fits with tshirt . Again, we fit all lightcurves using a constant ephemeris and assume a baseline that is a constant plus a linear coefficient 
+with time and a linear coefficient with the Focal Plane Array Housing (FPAH) temperature ( Schlawin et al., 2024 ) . We also bin the time-axis to 300 points for faster evaluation. For MIRI, we also 
+include an exponential settling component of the baseline with a log normal prior on the settling time centered on 70 minutes and a geometric width of 1. 4 Determining the age of the host star 
+WASP-80 4.1 Measuring the Stellar Rotation Period From TESS To determine a more accurate age for WASP-80, we searched for signs of stellar rotation in the TESS light curves of WASP-80. TESS observed 
+WASP-80 in Sectors 54 and 81. To conduct our search we used the measured PDC_SAPFLUX in the Sector 54 TESS data produced from the SPOC pipeline. TESS observed this sector from UT 2022 July 9 to UT 
+2022 August 9. For simplicity, we removed from this light curve all the points that were observed during a transit of WASP-80 b. We then used a Lomb-Scargle (L-S) periodogam ( Lomb, 1976 ; Scargle, 
+1982 ) to search for possible stellar rotation signals. We set the maximum allowed period to 20 days and the minimum period to 0.1 day. Figure 7 shows the results of this analysis. The L-S search 
+identified a strong peak at days, with a power noise threshold of corresponding to a false alarm probability (middle panel of Figure 7 ). Using this period, the phase-folded light curve shows a 
+roughly sinusoidal signal (bottom panel of Figure 7 ), consistent with starspot-induced modulation. We therefore conclude that the star WASP-80 has a rotation period of days. 4.2 Gyrochronological 
+Age and Independent Age Indicators Our primary age constraint comes from gyrochronology. Using the gyro-interp software tool ( Bouma et al., 2023 ) with our reported rotation period of WASP-80 ( d), 
+we estimate a 1 upper limit on the stellar age of Myr (68% confidence). The posterior probability distribution corresponding to this estimate is shown in Figure 8 . Since the posterior remains high 
+toward the youngest ages and does not exhibit a well-defined lower bound, we report a one-sided upper limit. While several comoving companions have measured rotation periods from TESS photometry, 
+most are M dwarfs that fall outside the effective temperature bounds where gyrochronological calibrations provide useful constraints. The two comoving K-type stars that do fall within the valid range 
+yield consistent individual age estimates. A joint probability distribution analysis of these three stars results in an age constraint of Myr. However, we adopt the individual age upper limit of Myr 
+described above for WASP-80 given the uncertainty in whether all kinematically identified companions are truly coeval and the improved rotation period precision available for WASP-80. Independent age 
+indicators for WASP-80 corroborate the star’s young age. Using the BAFFLES software tool ( Stanford-Moore et al., 2020 ) with archival HARPS photometry and the measurement ( Mancini et al., 2014 ) 
+, we estimate a chromospheric age with a median of 153 Myr (68% CI: 44–850 Myr). Further, WASP-80’s X-ray luminosity ( erg s -1 , ( King et al., 2018 ) ) places the target in the saturated 
+regime, characteristic of early K-type stars younger than 300 Myr. It is worth noting that while the original discovery paper ( Triaud et al., 2013 ) reports an equivalent width upper limit of mÅ, 
+this measurement does not lend itself to providing a useful age constraint as late K-type dwarfs deplete photospheric lithium within 100 Myr. No lithium equivalent width measurements were found for 
+the comoving companions. A previous age estimate for WASP-80 of Myr, derived using the TATOO tool ( Gallet, 2020 ) , was adopted to calculate the bulk metallicity of WASP-80 b through a joint 
+interior-atmospheric retrieval combining mass, age, and panchromatic JWST spectra ( Acuña-Aguirre et al., 2025 ) . That analysis yielded a high metallicity in their transmission-free retrievals, 
+suggesting high internal temperatures inconsistent with the older age. Our younger age estimate of Myr (68% confidence) provides valuable context for understanding the orbital architecture and 
+atmospheric composition of WASP-80 b. The system’s youth supports scenarios involving early-stage migration and dynamical evolution, informing interpretations of this gas giant’s formation and 
+migration history. 5 Atmospheric retrievals For the 1D-RCPE atmosphere grid, we coupled the ScCHIMERA radiative-equilibrium solver ( Piskorz et al., 2018 ; Wiser et al., 2024 ; Wiser et al., 2025 ; 
+Iyer et al., 2023 ) with the Photochem chemical kinetics/photochemical solver ( Wogan et al., 2025 ) . The two codes were iterated until the maximum deviation in the temperature profile changed less 
+than 10%. We used the most recent reaction list on the VULCAN github page ( Tsai et al., 2023 ) (converted to the Photochem format), which accounts for the updated sulfur chemistry pathways proposed 
+by ( Veillet et al., 2026 ) . We used the MUSCLES Wilson et al. (2025) GJ 676 UV-spectrum as a proxy for WASP-80 and fixed the eddy diffusivity to and internal temperature to 150 K. We scaled the 
+spectrum of GJ 676 so that it matched the measured XUV luminosity of WASP-80b, following the procedure described in Fossati et al. (2022) . The grid was generated as a function of atmospheric 
+metallicity ([M/H], uniformly scaling solar abundances Lodders et al. (2009) ) ranging from 0 ( ) - 2.0 ( ) dex in steps of 0.125, C/O (0.1 - 0.8 in steps of 0.1), and effective irradiation 
+temperature (750 - 950 K, in steps of 25 K). To fit the spectrum, the model atmospheres (temperature and gas mixing ratios as a function of pressure) were first packaged into an array as a function 
+of [M/H], C/O, and . Within the pymultinest sampler, we then interpolated the model atmospheres over the sampled grid-dimensions to then generate a transmission spectrum. Into this spectrum we also 
+injected a gray cloud opacity, accounting for patchy clouds (two limbs), reference radius scaling, and offsets in the F322W2 and MIRI LRS datasets–for a total of 8 free parameters. The clouds were 
+modeled as a vertically uniform gray cloud opacity (effectively an abundance weighted gray cross-section). We also experimented with power-law hazes and stellar heterogeneity, but these had virtually 
+no impact on the nominal solutions, unsurprising as our data cover relatively long ( m) wavelengths where these effects are minimal. The opacity sources within the fitting procedure are previously 
+described in ( Welbanks et al., 2024 ; Wiser et al., 2025 ) , with the inclusion of CS 2 opacity generated from the latest HITRAN ( Gordon et al., 2026 ) . 5.1 Testing The Significance of the CS 2 
+Feature near 4.6 m In addition to the detection significance provided by our retrieval analysis, we also wished to test the significance of the CS 2 feature near 4.6 m in a model-agnostic way. We did 
+so following a method used previously to test the significance of the CO 2 in WASP-39b’s atmosphere ( JWST Transiting Exoplanet Community Early Release Science Team et al., 2023 ) . Specifically, 
+we recalculated the best fit transmission spectrum from the retrieval analysis with the CS 2 abundance set to zero, and then subtracted this from the observed data to create a residual spectrum in 
+the neighborhood of the 4.6 m feature (Figure 9 ). We then fit this residual spectrum using a Gaussian model, and with a constant flat line model, and compared the Bayesian evidence to estimate which 
+model was preferred by the data. We found that the Gaussian model was preferred at , indicating that the 4.6 m feature is significantly present in the data itself. 6 Tables Orbital parameters for 
+WASP-80b Posteriors P (days) 3.067851917 0.000000007 T C (BJD) 2456487.4250142 0.000008 1.10114 0.0001 0.01867 0.00012 (F322W2) 0.17201 0.00003 (F210M - simultaneous with F322W2) 0.17201 0.00005 
+(F444W) 0.17147 0.00004 (F210M - simultaneous with F444W) 0.17203 0.00003 (LRS) 0.17093 0.00004 Table 1: The priors and the resulting posteriors of the orbital parameters from the joint broadband 
+fit. The priors we use for the orbital parameters were taken from previous RV measurements ( Triaud et al., 2015b ) . Both F210M observations were taken simultaneously with the NIRCam spectroscopic 
+observations and so we note which filter corresponds to which observation for their respective value. Parameter Estimate Prior (low, high) Redistribution (0.704, 1.304) (0.0, 2.0) C/O (0.1, 0.8) 
+(-35, -20) (0, 1) (0.5, 1.5) (-300, 300) (-300, 300) (0, 0.5) (2600, 4100) Table 2: The parameters are the log metallicity relative to solar ( ), carbon-to-oxygen ratio (C/O), log cloud opacity in ( 
+), the terminator cloud fraction ( ), the offsets between modes (in ppm), and the starspot covering fraction ( , and the spot temperature ( ). 7 Figures Figure 5: Top panels: Zoomed-in views of the 
+occulted starspots in the simultaneous F210M shortwave observations (left) and in the MIRI LRS broadband observation (right). Bottom panels: Residuals between the lightcurve model and the data, with 
+Gaussian starspot model individually fit to both lightcurves plotted in red. Figure 6: Retrieved heights in ppm of the Gaussian fit to the occulted starspot in the spectroscopic lightcurves. Figure 
+7: Top panel: phase-folded masked transit of WASP-80 b from TESS observations taken between UT 2022 July 9 to UT 2022 August 9. Middle panel: The Lomb-Scargle periodogram of the TESS data with the 
+masked transit. Bottom panel: The masked TESS data phase-folded to the best period found by the Lomb-Scargle periodogram. Figure 8: Posterior probability distribution for stellar age derived from 
+gyrochronology for WASP-80 using gyro-interp , given a rotation period of d and effective temperature of K. Figure 9: Residual data (black data points) after subtracting the best-fit forward model 
+excluding the CS 2 contribution. In red is the best fit four-parameter Gaussian to the residual feature and in blue is the best fit single-parameter flat line to the residual feature. Figure 10: 
+Residuals of all three data reductions after subtracting the best-fit forward model excluding the CS 2 contribution. The data in blue is Pegasus, in orange is Eureka!, and in green is tshirt. The 
+solid lines are the best fit four-parameter Gaussian to each reductions residual feature. 8 Author contributions A.T. led the data analysis effort, the Pegasus analyses, verified the observing 
+parameters, and led the writing of the paper. T.G.B. helped to plan the initial observations, contributed to the Pegasus analyses, led the photochemical modeling, and contributed to the text. M.R.L. 
+led the grid retrievals, contributed to the analysis and interpretation of the spectra, and contributed to the text. M.N. led the free retrievals, contributed to the analysis and interpretation of 
+the spectra, and contributed to the text. T.J.B. contributed the Eureka! data analysis and the Eureka! stellar contamination analysis. E.S. contributed to observing specifications before the JWST 
+launch and the tshirt data analysis. L.W. contributed to the text, conceptual direction of the paper, modeling analysis, and interpretation of the spectra. T.P.G. contributed to the scientific case 
+for making the observations, led the observation planning and contributed to focusing the scientific content of the paper. M.S.F. led the gyrochronology and verified the stellar age estimate. J.J.F. 
+helped to plan the initial observations and provided comments. M.R.L. contributed to the conceptual direction of the paper and interpretation of the spectra. K.O. helped to interpret the results and 
+contributed to the text of the paper. N.M. ran the GCM models for the planet to provide physically consistent structure and spectra. S.M. used the PICASO atmospheric model to perform model fitting 
+analysis on early versions of the spectra. M.M. provided insight in fitting the spectrum and gave comments on the paper. K.O. provided insight for interpreting the photochemical models and gave 
+comments on the paper. V.P. helped with the physical interpretation of the spectrum and interpreting the photochemical models. Y.R. contributed text to the draft, provided interpretations of the 
+modeled spectrum, and contributed to the conceptual direction of the paper. L.S.W. provided the results of the emission spectrum and conceptual direction of the paper. 9 Acknowledgments We thank 
+Marcia Rieke for providing time from the NIRCam GTO allocation to make the NIRCam observations presented and analyzed here (from JWST GTO program 1185). T.P.G. acknowledges funding support from the 
+Next Generation Space Telescope Flight Investigations program (now JWST) via NASA WBSs 411672.07.04.01.02 and 411672.07.05.05.03.02. This research has made use of the Astrophysics Data System, funded 
+by NASA under Cooperative Agreement 80NSSC21M00561. This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the 
+National Aeronautics and Space Administration under the Exoplanet Exploration Program. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, 
+which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-03127 for JWST. References Acuña-Aguirre et al. (2025) L. Acuña-Aguirre, L. 
+Kreidberg, P. Mollière, and N. Bachmann The bulk metal content of wasp-80 b from joint interior-atmosphere retrievals: breaking degeneracies and exploring biases with panchromatic spectra . arXiv 
+preprint arXiv:2511.13483 . Cited by: §4.2 . Ahrer et al. (2023) E. Ahrer, K. B. Stevenson, M. Mansfield, S. E. Moran, J. Brande, G. Morello, C. A. Murray, N. K. Nikolov, D. J. M. Petit dit de la 
+Roche, E. Schlawin, P. J. Wheatley, S. Zieba, N. E. Batalha, M. Damiano, J. M. Goyal, M. Lendl, J. D. Lothringer, S. Mukherjee, K. Ohno, N. M. Batalha, M. P. Battley, J. L. Bean, T. G. Beatty, B. 
+Benneke, Z. K. Berta-Thompson, A. L. Carter, P. E. Cubillos, T. Daylan, N. Espinoza, P. Gao, N. P. Gibson, S. Gill, J. Harrington, R. Hu, L. Kreidberg, N. K. Lewis, M. R. Line, M. López-Morales, V. 
+Parmentier, D. K. Powell, D. K. Sing, S. Tsai, H. R. Wakeford, L. Welbanks, M. K. Alam, L. Alderson, N. H. Allen, D. R. Anderson, J. K. Barstow, D. Bayliss, T. J. Bell, J. Blecic, E. M. Bryant, M. R. 
+Burleigh, L. Carone, S. L. Casewell, Q. Changeat, K. L. Chubb, I. J. M. Crossfield, N. Crouzet, L. Decin, J. Désert, A. D. Feinstein, L. Flagg, J. J. Fortney, J. E. Gizis, K. Heng, N. Iro, E. M.-R. 
+Kempton, S. Kendrew, J. Kirk, H. A. Knutson, T. D. Komacek, P. Lagage, J. Leconte, J. Lustig-Yaeger, R. J. MacDonald, L. Mancini, E. M. May, N. J. Mayne, Y. Miguel, T. Mikal-Evans, K. Molaverdikhani, 
+E. Palle, C. Piaulet, B. V. Rackham, S. Redfield, L. K. Rogers, P. Roy, Z. Rustamkulov, E. L. Shkolnik, K. S. Sotzen, J. Taylor, P. Tremblin, G. S. Tucker, J. D. Turner, M. de Val-Borro, O. Venot, 
+and X. Zhang Early Release Science of the exoplanet WASP-39b with JWST NIRCam . Nature 614 ( 7949 ), pp. 653–658 . External Links: Document , 2211.10489 Cited by: §3.2.3 , §3.7 . Beatty et al. 
+(2024) T. G. Beatty, L. Welbanks, E. Schlawin, T. J. Bell, M. R. Line, M. Murphy, I. Edelman, T. P. Greene, J. J. Fortney, G. W. Henry, et al. Sulfur dioxide and other molecular species in the 
+atmosphere of the sub-neptune gj 3470 b . The Astrophysical Journal Letters 970 ( 1 ), pp. L10 . Cited by: §3.2.3 , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a 
+Warm Giant Exoplanet Atmosphere . Bell et al. (2022) T. Bell, E. Ahrer, J. Brande, A. Carter, A. Feinstein, G. Caloca, M. Mansfield, S. Zieba, C. Piaulet, B. Benneke, J. Filippazzo, E. May, P. Roy, 
+L. Kreidberg, and K. Stevenson Eureka!: An End-to-End Pipeline for JWST Time-Series Observations . The Journal of Open Source Software 7 ( 79 ), pp. 4503 . External Links: Document , 2207.03585 Cited 
+by: §1 , §3.4.1 . Bell et al. (2023) T. J. Bell, L. Welbanks, E. Schlawin, M. R. Line, J. J. Fortney, T. P. Greene, K. Ohno, V. Parmentier, E. Rauscher, T. G. Beatty, et al. Methane throughout the 
+atmosphere of the warm exoplanet wasp-80b . Nature 623 ( 7988 ), pp. 709–712 . Cited by: §1 , §1 , §1 , §3.1 , §3.2.1 , §3.2.2 , The Identification of CS 2 and Evidence for Carbon-Sulfur 
+Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Bell et al. (2024) T. J. Bell, N. Crouzet, P. E. Cubillos, L. Kreidberg, A. A. A. Piette, M. T. Roman, J. K. Barstow, J. Blecic, L. Carone, L. 
+Coulombe, E. Ducrot, M. Hammond, J. M. Mendonça, J. I. Moses, V. Parmentier, K. B. Stevenson, L. Teinturier, M. Zhang, N. M. Batalha, J. L. Bean, B. Benneke, B. Charnay, K. L. Chubb, B. Demory, P. 
+Gao, E. K. H. Lee, M. López-Morales, G. Morello, E. Rauscher, D. K. Sing, X. Tan, O. Venot, H. R. Wakeford, K. Aggarwal, E. Ahrer, M. K. Alam, R. Baeyens, D. Barrado, C. Caceres, A. L. Carter, S. L. 
+Casewell, R. C. Challener, I. J. M. Crossfield, L. Decin, J. Désert, I. Dobbs-Dixon, A. Dyrek, N. Espinoza, A. D. Feinstein, N. P. Gibson, J. Harrington, C. Helling, R. Hu, N. Iro, E. M. -R. 
+Kempton, S. Kendrew, T. D. Komacek, J. Krick, P. Lagage, J. Leconte, M. Lendl, N. T. Lewis, J. D. Lothringer, I. Malsky, L. Mancini, M. Mansfield, N. J. Mayne, T. M. Evans-Soma, K. Molaverdikhani, N. 
+K. Nikolov, M. C. Nixon, E. Palle, D. J. M. Petit dit de la Roche, C. Piaulet, D. Powell, B. V. Rackham, A. D. Schneider, M. E. Steinrueck, J. Taylor, L. Welbanks, S. N. Yurchenko, X. Zhang, and S. 
+Zieba Nightside clouds and disequilibrium chemistry on the hot Jupiter WASP-43b . Nature Astronomy 8 , pp. 879–898 . External Links: Document , 2401.13027 Cited by: §3.4.1 , §3.6 . Benneke et al. 
+(2024) B. Benneke, P. Roy, L. Coulombe, M. Radica, C. Piaulet, E. Ahrer, R. Pierrehumbert, J. Krissansen-Totton, H. E. Schlichting, R. Hu, et al. JWST reveals ch , co , and h o in a metal-rich 
+miscible atmosphere on a two-earth-radius exoplanet . arXiv preprint arXiv:2403.03325 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet 
+Atmosphere . Bouma et al. (2023) L. G. Bouma, E. K. Palumbo, and L. A. Hillenbrand The Empirical Limits of Gyrochronology . ApJ 947 ( 1 ), pp. L3 . External Links: Document , 2303.08830 Cited by: §1 
+, §4.2 . Constantinou et al. (2026) S. Constantinou, N. Madhusudhan, and M. Holmberg The atmospheric composition of TOI-270 d . A&A 705 , pp. A25 . External Links: Document , 2511.13830 Cited by: 
+The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Crossfield et al. (2025) I. J. Crossfield, E. Ahrer, J. Brande, L. Kreidberg, J. 
+Lothringer, C. Piaulet-Ghorayeb, J. Polman, L. Welbanks, J. Kirk, D. Powell, et al. Mapping the so2 shoreline in gas giant exoplanets . The Astrophysical Journal 994 ( 2 ), pp. 184 . Cited by: §2 , 
+The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Crossfield (2023) I. J. Crossfield Volatile-to-sulfur ratios can recover a gas 
+giant’s accretion history . The Astrophysical Journal Letters 952 ( 1 ), pp. L18 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet 
+Atmosphere . Dai et al. (2026) F. Dai, E. Petigura, J. Livingston, N. Wogan, S. Mukherjee, Z. Hu, I. J. Crossfield, J. Owen, and K. Masuda Photochemical cs gas detected on a 20-myr-old exoplanet . 
+arXiv preprinPhotochemical Production of CS2 in Temperate-to-Warm Gas Giant Exoplanet Atmospheret arXiv:2606.00974 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical 
+Coupling in a Warm Giant Exoplanet Atmosphere . Dyrek et al. (2024) A. Dyrek, M. Min, L. Decin, J. Bouwman, N. Crouzet, P. Mollière, P. Lagage, T. Konings, P. Tremblin, M. Güdel, et al. SO2, 
+silicate clouds, but no ch4 detected in a warm neptune . Nature 625 ( 7993 ), pp. 51–54 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant 
+Exoplanet Atmosphere . Feinstein et al. (2023) A. D. Feinstein, M. Radica, L. Welbanks, C. A. Murray, K. Ohno, L. Coulombe, N. Espinoza, J. L. Bean, J. K. Teske, B. Benneke, M. R. Line, Z. 
+Rustamkulov, A. Saba, A. Tsiaras, J. K. Barstow, J. J. Fortney, P. Gao, H. A. Knutson, R. J. MacDonald, T. Mikal-Evans, B. V. Rackham, J. Taylor, V. Parmentier, N. M. Batalha, Z. K. Berta-Thompson, 
+A. L. Carter, Q. Changeat, L. A. dos Santos, N. P. Gibson, J. M. Goyal, L. Kreidberg, M. López-Morales, J. D. Lothringer, Y. Miguel, K. Molaverdikhani, S. E. Moran, G. Morello, S. Mukherjee, D. K. 
+Sing, K. B. Stevenson, H. R. Wakeford, E. Ahrer, M. K. Alam, L. Alderson, N. H. Allen, N. E. Batalha, T. J. Bell, J. Blecic, J. Brande, C. Caceres, S. L. Casewell, K. L. Chubb, I. J. M. Crossfield, 
+N. Crouzet, P. E. Cubillos, L. Decin, J. Désert, J. Harrington, K. Heng, T. Henning, N. Iro, E. M.-R. Kempton, S. Kendrew, J. Kirk, J. Krick, P. Lagage, M. Lendl, L. Mancini, M. Mansfield, E. M. 
+May, N. J. Mayne, N. K. Nikolov, E. Palle, D. J. M. Petit dit de la Roche, C. Piaulet, D. Powell, S. Redfield, L. K. Rogers, M. T. Roman, P. Roy, M. C. Nixon, E. Schlawin, X. Tan, P. Tremblin, J. D. 
+Turner, O. Venot, W. C. Waalkes, P. J. Wheatley, and X. Zhang Early Release Science of the exoplanet WASP-39b with JWST NIRISS . Nature 614 ( 7949 ), pp. 670–675 . External Links: Document , 
+2211.10493 Cited by: §3.7 . Foreman-Mackey (2018) D. Foreman-Mackey Scalable Backpropagation for Gaussian Processes using Celerite . Research Notes of the American Astronomical Society 2 ( 1 ), pp. 
+31 . External Links: Document Cited by: §3.8.1 . Foreman-Mackey et al. (2013) D. Foreman-Mackey, D. W. Hogg, D. Lang, and J. Goodman Emcee: the mcmc hammer . Publications of the Astronomical Society 
+of the Pacific 125 ( 925 ), pp. 306 . Cited by: §3.6 . Fossati et al. (2022) L. Fossati, G. Guilluy, I. F. Shaikhislamov, I. Carleo, F. Borsa, A. S. Bonomo, P. Giacobbe, M. Rainer, C. 
+Cecchi-Pestellini, M. L. Khodachenko, M. A. Efimov, M. S. Rumenskikh, I. B. Miroshnichenko, A. G. Berezutsky, V. Nascimbeni, M. Brogi, A. F. Lanza, L. Mancini, L. Affer, S. Benatti, K. Biazzo, A. 
+Bignamini, D. Carosati, R. Claudi, R. Cosentino, E. Covino, S. Desidera, A. Fiorenzano, A. Harutyunyan, A. Maggio, L. Malavolta, J. Maldonado, G. Micela, E. Molinari, I. Pagano, M. Pedani, G. Piotto, 
+E. Poretti, G. Scandariato, A. Sozzetti, and H. Stoev The GAPS Programme at TNG. XXXII. The revealing non-detection of metastable He I in the atmosphere of the hot Jupiter WASP-80b . A&A 658 , pp. 
+A136 . External Links: Document , 2112.11179 Cited by: §5 . Gallet (2020) F. Gallet TATOO: tidal-chronology standalone tool to estimate the age of massive close-in planetary systems . Astronomy & 
+Astrophysics 641 , pp. A38 . Cited by: §1 , §4.2 . Gordon et al. (2022) I. E. Gordon, L. S. Rothman, R. J. Hargreaves, R. Hashemi, E. V. Karlovets, F. M. Skinner, E. K. Conway, C. Hill, R. V. 
+Kochanov, Y. Tan, P. Wcisło, A. A. Finenko, K. Nelson, P. F. Bernath, M. Birk, V. Boudon, A. Campargue, K. V. Chance, A. Coustenis, B. J. Drouin, J.-M. Flaud, R. R. Gamache, J. T. Hodges, D. 
+Jacquemart, E. J. Mlawer, A. V. Nikitin, V. I. Perevalov, M. Rotger, J. Tennyson, G. C. Toon, H. Tran, V. G. Tyuterev, E. M. Adkins, A. Baker, A. Barbe, E. Canè, A. G. Császár, A. Dudaryonok, O. 
+Egorov, A. J. Fleisher, H. Fleurbaey, A. Foltynowicz, T. Furtenbacher, J. J. Harrison, J.-M. Hartmann, V.-M. Horneman, X. Huang, T. Karman, J. Karns, S. Kassi, I. Kleiner, V. Kofman, F. 
+Kwabia-Tchana, N. N. Lavrentieva, T. J. Lee, D. A. Long, A. A. Lukashevskaya, O. M. Lyulin, V. Yu. Makhnev, W. Matt, S. T. Massie, M. Melosso, S. N. Mikhailenko, D. Mondelain, H. S. P. Müller, O. V. 
+Naumenko, A. Perrin, O. L. Polyansky, E. Raddaoui, P. L. Raston, Z. D. Reed, M. Rey, C. Richard, R. Tóbiás, I. Sadiek, D. W. Schwenke, E. Starikova, K. Sung, F. Tamassia, S. A. Tashkun, J. Vander 
+Auwera, I. A. Vasilenko, A. A. Vigasin, G. L. Villanueva, B. Vispoel, G. Wagner, A. Yachmenev, and S. N. Yurchenko The HITRAN2020 molecular spectroscopic database . J. Quant. Spec. Radiat. Transf. 
+277 , pp. 107949 . External Links: Document Cited by: §2 . Gordon et al. (2026) I. Gordon, L. Rothman, R. Hargreaves, F. Gomez, T. Bertin, C. Hill, R. Kochanov, Y. Tan, P. Wcisło, V. Y. Makhnev, et 
+al. The hitran2024 molecular spectroscopic database . Journal of Quantitative Spectroscopy and Radiative Transfer , pp. 109807 . Cited by: §5 . Grant and Wakeford (2024) D. Grant and H. Wakeford 
+ExoTiC-LD: thirty seconds to stellar limb-darkening coefficients . The Journal of Open Source Software 9 ( 100 ), pp. 6816 . External Links: Document , 2408.10341 Cited by: §3.7.3 , §3.7 . Greene 
+et al. (2017) T. P. Greene, D. M. Kelly, J. Stansberry, J. Leisenring, E. Egami, E. Schlawin, L. Chu, K. W. Hodapp, and M. Rieke = 2.4 to 5 m spectroscopy with the james webb space telescope nircam 
+instrument . Journal of astronomical telescopes, instruments, and systems 3 ( 3 ), pp. 035001–035001 . Cited by: §3.1 . Gressier et al. (2025) A. Gressier, N. E. Batalha, N. Wogan, L. Alderson, D. 
+Doud, N. Espinoza, R. J. MacDonald, H. R. Wakeford, J. A. Valenti, N. K. Lewis, S. Seager, K. B. Stevenson, N. H. Allen, C. I. Cañas, R. C. Challener, A. Glidden, J. Huang, Z. Lin, D. R. Louie, C. 
+Maguire, E. Mullens, K. Sotzen, D. Valentine, M. Clampin, L. Pueyo, R. P. van der Marel, and C. M. Mountain JWST-TST DREAMS: Sulfur Dioxide in the Atmosphere of the Neptune-mass Planet HAT-P-26 b 
+from NIRSpec G395H Transmission Spectroscopy . AJ 170 ( 5 ), pp. 292 . External Links: Document , 2509.16082 Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a 
+Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Hobbs et al. (2021) R. Hobbs, P. B. Rimmer, O. 
+Shorttle, and N. Madhusudhan Sulfur chemistry in the atmospheres of warm and hot jupiters . Monthly Notices of the Royal Astronomical Society 506 ( 3 ), pp. 3186–3204 . Cited by: The Identification 
+of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Holmberg and Madhusudhan (2024) M. Holmberg and N. Madhusudhan Possible Hycean conditions in the 
+sub-Neptune TOI-270 d . A&A 683 , pp. L2 . External Links: Document Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Horne 
+(1986) K. Horne An optimal extraction algorithm for ccd spectroscopy. . Publications of the Astronomical Society of the Pacific 98 ( 604 ), pp. 609 . Cited by: §3.2.1 , §3.2.2 , §3.4.1 . Huang et 
+al. (2024) X. Huang, I. E. Gordon, S. A. Tashkun, D. W. Schwenke, and T. J. Lee Accurate infrared line lists for 20 isotopologues of cs2 at room temperature . The Astrophysical Journal Supplement 
+Series 272 ( 1 ), pp. 17 . Cited by: §2 . Iyer et al. (2023) A. R. Iyer, M. R. Line, P. S. Muirhead, J. J. Fortney, and E. Gharib-Nezhad The sphinx m-dwarf spectral grid. i. benchmarking new model 
+atmospheres to derive fundamental m-dwarf properties . The Astrophysical Journal 944 ( 1 ), pp. 41 . Cited by: §5 . JWST Transiting Exoplanet Community Early Release Science Team et al. (2023) JWST 
+Transiting Exoplanet Community Early Release Science Team, E. Ahrer, L. Alderson, N. M. Batalha, N. E. Batalha, J. L. Bean, T. G. Beatty, T. J. Bell, B. Benneke, Z. K. Berta-Thompson, A. L. Carter, 
+I. J. M. Crossfield, N. Espinoza, A. D. Feinstein, J. J. Fortney, N. P. Gibson, J. M. Goyal, E. M.-R. Kempton, J. Kirk, L. Kreidberg, M. López-Morales, M. R. Line, J. D. Lothringer, S. E. Moran, S. 
+Mukherjee, K. Ohno, V. Parmentier, C. Piaulet, Z. Rustamkulov, E. Schlawin, D. K. Sing, K. B. Stevenson, H. R. Wakeford, N. H. Allen, S. M. Birkmann, J. Brande, N. Crouzet, P. E. Cubillos, M. 
+Damiano, J. Désert, P. Gao, J. Harrington, R. Hu, S. Kendrew, H. A. Knutson, P. Lagage, J. Leconte, M. Lendl, R. J. MacDonald, E. M. May, Y. Miguel, K. Molaverdikhani, J. I. Moses, C. A. Murray, M. 
+Nehring, N. K. Nikolov, D. J. M. Petit dit de la Roche, M. Radica, P. Roy, K. G. Stassun, J. Taylor, W. C. Waalkes, P. Wachiraphan, L. Welbanks, P. J. Wheatley, K. Aggarwal, M. K. Alam, A. Banerjee, 
+J. K. Barstow, J. Blecic, S. L. Casewell, Q. Changeat, K. L. Chubb, K. D. Colón, L. Coulombe, T. Daylan, M. de Val-Borro, L. Decin, L. A. Dos Santos, L. Flagg, K. France, G. Fu, A. García Muñoz, 
+J. E. Gizis, A. Glidden, D. Grant, K. Heng, T. Henning, Y. Hong, J. Inglis, N. Iro, T. Kataria, T. D. Komacek, J. E. Krick, E. K. H. Lee, N. K. Lewis, J. Lillo-Box, J. Lustig-Yaeger, L. Mancini, A. 
+M. Mandell, M. Mansfield, M. S. Marley, T. Mikal-Evans, G. Morello, M. C. Nixon, K. Ortiz Ceballos, A. A. A. Piette, D. Powell, B. V. Rackham, L. Ramos-Rosado, E. Rauscher, S. Redfield, L. K. Rogers, 
+M. T. Roman, G. M. Roudier, N. Scarsdale, E. L. Shkolnik, J. Southworth, J. J. Spake, M. E. Steinrueck, X. Tan, J. K. Teske, P. Tremblin, S. Tsai, G. S. Tucker, J. D. Turner, J. A. Valenti, O. Venot, 
+I. P. Waldmann, N. L. Wallack, X. Zhang, and S. Zieba Identification of carbon dioxide in an exoplanet atmosphere . Nature 614 ( 7949 ), pp. 649–652 . External Links: Document Cited by: §3.7 , 
+§5.1 . Kendrew et al. (2015) S. Kendrew, S. Scheithauer, P. Bouchet, J. Amiaux, R. Azzollini, J. Bouwman, C. Chen, D. Dubreuil, S. Fischer, A. Glasse, et al. The mid-infrared instrument for the 
+james webb space telescope, iv: the low-resolution spectrometer . Publications of the Astronomical Society of the Pacific 127 ( 953 ), pp. 623 . Cited by: §3.1 . King et al. (2018) G. W. King, P. J. 
+Wheatley, M. Salz, V. Bourrier, S. Czesla, D. Ehrenreich, J. Kirk, A. Lecavelier des Etangs, T. Louden, J. Schmitt, and P. C. Schneider The XUV environments of exoplanets from Jupiter-size to 
+super-Earth . MNRAS 478 ( 1 ), pp. 1193–1208 . External Links: Document , 1804.11124 Cited by: §4.2 . Kipping (2013) D. M. Kipping Efficient, uninformative sampling of limb darkening coefficients 
+for two-parameter laws . MNRAS 435 ( 3 ), pp. 2152–2160 . External Links: Document , 1308.0009 Cited by: §3.7.3 , §3.7 . Kostogryz et al. (2022) N. M. Kostogryz, V. Witzke, A. I. Shapiro, S. K. 
+Solanki, P. F. L. Maxted, R. L. Kurucz, and L. Gizon Stellar limb darkening. A new MPS-ATLAS library for Kepler, TESS, CHEOPS, and PLATO passbands . A&A 666 , pp. A60 . External Links: Document , 
+2206.06641 Cited by: §3.7 . Kreidberg (2015) L. Kreidberg batman: BAsic Transit Model cAlculatioN in Python . PASP 127 ( 957 ), pp. 1161 . Cited by: §3.7.2 . Lodders et al. (2009) K. Lodders, H. 
+Palme, and H. Gail 4.4 abundances of the elements in the solar system . Solar system , pp. 712–770 . Cited by: §5 . Lomb (1976) N. R. Lomb Least-squares frequency analysis of unequally spaced data 
+. Astrophysics and space science 39 ( 2 ), pp. 447–462 . Cited by: §4.1 . Mancini et al. (2014) L. Mancini, J. Southworth, S. Ciceri, M. Dominik, Th. Henning, U. G. Jørgensen, A. F. Lanza, M. 
+Rabus, C. Snodgrass, C. Vilela, K. A. Alsubai, V. Bozza, D. M. Bramich, S. Calchi Novati, G. D’Ago, R. Figuera Jaimes, P. Galianni, S. -H. Gu, K. Harpsøe, T. Hinse, M. Hundertmark, D. Juncher, N. 
+Kains, H. Korhonen, A. Popovas, S. Rahvar, J. Skottfelt, R. Street, J. Surdej, Y. Tsapras, X. -B. Wang, and O. Wertz Physical properties and transmission spectrum of the WASP-80 planetary system from 
+multi-colour photometry . A&A 562 , pp. A126 . External Links: Document , 1312.4982 Cited by: §4.2 . Morris (2020) B. Morris fleck: Fast approximate light curves for starspot rotational modulation . 
+The Journal of Open Source Software 5 ( 47 ), pp. 2103 . External Links: Document Cited by: §3.7.2 . Moses et al. (2011) J. I. Moses, C. Visscher, J. J. Fortney, A. P. Showman, N. K. Lewis, C. A. 
+Griffith, S. J. Klippenstein, M. Shabram, A. J. Friedson, M. S. Marley, et al. Disequilibrium carbon, oxygen, and nitrogen chemistry in the atmospheres of hd 189733b and hd 209458b . The 
+Astrophysical Journal 737 ( 1 ), pp. 15 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Moses et al. (2024) J. Moses, S. 
+Tsai, J. Fortney, S. Constantinou, N. Madhusudhan, C. Visscher, X. Yu, J. Plane, J. Yang, K. Zahnle, et al. Sulfur photochemistry on warm sub-neptune and neptune-class exoplanets . 56 , pp. 308–06 
+. Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Mukherjee et al. (2025) S. Mukherjee, J. J. Fortney, N. F. Wogan, D. K. 
+Sing, and K. Ohno Effects of Planetary Parameters on Disequilibrium Chemistry in Irradiated Planetary Atmospheres: From Gas Giants to Sub-Neptunes . ApJ 985 ( 2 ), pp. 209 . External Links: Document 
+, 2410.17169 Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Nakazawa and Ohno (2026) K. Nakazawa and K. Ohno Sulfur 
+enrichment in close-in exoplanet atmospheres induced by pebble drift across the salt line . The Astrophysical Journal 999 ( 1 ), pp. 130 . Cited by: The Identification of CS 2 and Evidence for 
+Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Pacetti et al. (2022) E. Pacetti, D. Turrini, E. Schisano, S. Molinari, S. Fonte, R. Politi, P. Hennebelle, R. Klessen, L. 
+Testi, and U. Lebreuilly Chemical diversity in protoplanetary disks and its impact on the formation history of giant planets . The Astrophysical Journal 937 ( 1 ), pp. 36 . Cited by: The 
+Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Piskorz et al. (2018) D. Piskorz, C. Buzard, M. R. Line, H. A. Knutson, B. Benneke, N. 
+R. Crockett, A. C. Lockwood, G. A. Blake, T. S. Barman, C. F. Bender, et al. Ground-and space-based detection of the thermal emission spectrum of the transiting hot jupiter kelt-2ab . The 
+Astronomical Journal 156 ( 3 ), pp. 133 . Cited by: §5 . Polman et al. (2023) J. Polman, L. Waters, M. Min, Y. Miguel, and N. Khorshid H2S and so2 detectability in hot jupiters-sulphur species as 
+indicators of metallicity and c/o ratio . Astronomy & Astrophysics 670 , pp. A161 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet 
+Atmosphere . Powell et al. (2024) D. Powell, A. D. Feinstein, E. K. Lee, M. Zhang, S. Tsai, J. Taylor, J. Kirk, T. Bell, J. K. Barstow, P. Gao, et al. Sulfur dioxide in the mid-infrared transmission 
+spectrum of wasp-39b . Nature 626 ( 8001 ), pp. 979–983 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Rieke et al. 
+(2023) M. J. Rieke, D. M. Kelly, K. Misselt, J. Stansberry, M. Boyer, T. Beatty, E. Egami, M. Florian, T. P. Greene, K. Hainline, et al. Performance of nircam on jwst in flight . Publications of the 
+Astronomical Society of the Pacific 135 ( 1044 ), pp. 028001 . Cited by: §3.1 . Rustamkulov et al. (2023) Z. Rustamkulov, D. K. Sing, S. Mukherjee, E. M. May, J. Kirk, E. Schlawin, M. R. Line, C. 
+Piaulet, A. L. Carter, N. E. Batalha, J. M. Goyal, M. López-Morales, J. D. Lothringer, R. J. MacDonald, S. E. Moran, K. B. Stevenson, H. R. Wakeford, N. Espinoza, J. L. Bean, N. M. Batalha, B. 
+Benneke, Z. K. Berta-Thompson, I. J. M. Crossfield, P. Gao, L. Kreidberg, D. K. Powell, P. E. Cubillos, N. P. Gibson, J. Leconte, K. Molaverdikhani, N. K. Nikolov, V. Parmentier, P. Roy, J. Taylor, 
+J. D. Turner, P. J. Wheatley, K. Aggarwal, E. Ahrer, M. K. Alam, L. Alderson, N. H. Allen, A. Banerjee, S. Barat, D. Barrado, J. K. Barstow, T. J. Bell, J. Blecic, J. Brande, S. Casewell, Q. 
+Changeat, K. L. Chubb, N. Crouzet, T. Daylan, L. Decin, J. Désert, T. Mikal-Evans, A. D. Feinstein, L. Flagg, J. J. Fortney, J. Harrington, K. Heng, Y. Hong, R. Hu, N. Iro, T. Kataria, E. M.-R. 
+Kempton, J. Krick, M. Lendl, J. Lillo-Box, A. Louca, J. Lustig-Yaeger, L. Mancini, M. Mansfield, N. J. Mayne, Y. Miguel, G. Morello, K. Ohno, E. Palle, D. J. M. Petit dit de la Roche, B. V. Rackham, 
+M. Radica, L. Ramos-Rosado, S. Redfield, L. K. Rogers, E. L. Shkolnik, J. Southworth, J. Teske, P. Tremblin, G. S. Tucker, O. Venot, W. C. Waalkes, L. Welbanks, X. Zhang, and S. Zieba Early Release 
+Science of the exoplanet WASP-39b with JWST NIRSpec PRISM . Nature 614 ( 7949 ), pp. 659–663 . External Links: Document , 2211.10487 Cited by: §3.7 . Scargle (1982) J. D. Scargle Studies in 
+astronomical time series analysis. ii-statistical aspects of spectral analysis of unevenly spaced data . Astrophysical Journal, Part 1, vol. 263, Dec. 15, 1982, p. 835-853. 263 , pp. 835–853 . 
+Cited by: §4.1 . Schlawin and Glidic (2025) E. Schlawin and K. Glidic Tshirt: time series helper and integration reduction tool . Astrophysics Source Code Library , pp. ascl–2501 . Cited by: §1 . 
+Schlawin et al. (2020) E. Schlawin, J. Leisenring, K. Misselt, T. P. Greene, M. W. McElwain, T. Beatty, and M. Rieke JWST Noise Floor. I. Random Error Sources in JWST NIRCam Time Series . AJ 160 ( 5 
+), pp. 231 . External Links: Document , 2010.03564 Cited by: §3.2.3 , §3.2.3 , §3.4.2 . Schlawin et al. (2024) E. Schlawin, S. Mukherjee, K. Ohno, T. J. Bell, T. G. Beatty, T. P. Greene, M. Line, 
+R. C. Challener, V. Parmentier, J. J. Fortney, et al. Multiple clues for dayside aerosols and temperature gradients in wasp-69 b from a panchromatic jwst emission spectrum . The Astronomical Journal 
+168 ( 3 ), pp. 104 . Cited by: §3.2.3 , §3.7.3 , §3.8.2 . Sing et al. (2024) D. K. Sing, Z. Rustamkulov, D. P. Thorngren, J. K. Barstow, P. Tremblin, C. Alves de Oliveira, T. L. Beck, S. M. 
+Birkmann, R. C. Challener, N. Crouzet, et al. A warm neptune’s methane reveals core mass and vigorous atmospheric mixing . Nature 630 ( 8018 ), pp. 831–835 . Cited by: §2 , The Identification of 
+CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet 
+Atmosphere . Stanford-Moore et al. (2020) S. A. Stanford-Moore, E. L. Nielsen, R. J. De Rosa, B. Macintosh, and I. Czekala BAFFLES: Bayesian Ages for Field Lower-mass Stars . ApJ 898 ( 1 ), pp. 27 . 
+External Links: Document , 2006.04811 Cited by: §4.2 . Thao et al. (2024) P. C. Thao, A. W. Mann, A. D. Feinstein, P. Gao, D. Thorngren, Y. Rotman, L. Welbanks, A. Brown, G. M. Duvvuri, K. France, 
+et al. The featherweight giant: unraveling the atmosphere of a 17 myr planet with jwst . The Astronomical Journal 168 ( 6 ), pp. 297 . Cited by: The Identification of CS 2 and Evidence for 
+Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Triaud et al. 
+(2013) A. H. M. J. Triaud, D. R. Anderson, A. Collier Cameron, A. P. Doyle, A. Fumel, M. Gillon, C. Hellier, E. Jehin, M. Lendl, C. Lovis, P. F. L. Maxted, F. Pepe, D. Pollacco, D. Queloz, D. 
+Ségransan, B. Smalley, A. M. S. Smith, S. Udry, R. G. West, and P. J. Wheatley WASP-80b: a gas giant transiting a cool dwarf . A&A 551 , pp. A80 . External Links: Document , 1303.0254 Cited by: §1 
+, §4.2 . Triaud et al. (2015a) A. H. M. J. Triaud, M. Gillon, D. Ehrenreich, E. Herrero, M. Lendl, D. R. Anderson, A. Collier Cameron, L. Delrez, B. Demory, C. Hellier, K. Heng, E. Jehin, P. F. L. 
+Maxted, D. Pollacco, D. Queloz, I. Ribas, B. Smalley, A. M. S. Smith, and S. Udry WASP-80b has a dayside within the T-dwarf range . MNRAS 450 ( 3 ), pp. 2279–2290 . External Links: Document , 
+1503.08152 Cited by: §1 . Triaud et al. (2015b) A. H. Triaud, M. Gillon, D. Ehrenreich, E. Herrero, M. Lendl, D. R. Anderson, A. Collier Cameron, L. Delrez, B. Demory, C. Hellier, et al. WASP-80b 
+has a dayside within the t-dwarf range . Monthly Notices of the Royal Astronomical Society 450 ( 3 ), pp. 2279–2290 . Cited by: §3.6 , §3.7 , Table 1 . Tsai et al. (2023) S. Tsai, E. K. Lee, D. 
+Powell, P. Gao, X. Zhang, J. Moses, E. Hébrard, O. Venot, V. Parmentier, S. Jordan, et al. Photochemically produced so2 in the atmosphere of wasp-39b . Nature 617 ( 7961 ), pp. 483–487 . Cited by: 
+§1 , §2 , §2 , §2 , §5 , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for 
+Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The 
+Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Turrini et al. (2021) D. Turrini, E. Schisano, S. Fonte, S. Molinari, R. Politi, D. 
+Fedele, O. Panić, M. Kama, Q. Changeat, and G. Tinetti Tracing the formation history of giant planets in protoplanetary disks with carbon, oxygen, nitrogen, and sulfur . The Astrophysical Journal 
+909 ( 1 ), pp. 40 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Veillet et al. (2026) R. Veillet, O. Venot, B. 
+Sirjean, F. Citrangolo Destro, R. Fournet, A. Al-Refaie, E. Hébrard, P.-A. Glaude, and R. Bounaceur Development of a C/H/O/N/S chemical network: Experimental benchmark, application to exoplanets, 
+and identification of key C/S coupling pathways . A&A 706 , pp. A260 . External Links: Document , 2505.12152 Cited by: §1 , §2 , §2 , §2 , §2 , §5 , The Identification of CS 2 and Evidence for 
+Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Welbanks et 
+al. (2024) L. Welbanks, T. J. Bell, T. G. Beatty, M. R. Line, K. Ohno, J. J. Fortney, E. Schlawin, T. P. Greene, E. Rauscher, P. McGill, M. Murphy, V. Parmentier, Y. Tang, I. Edelman, S. Mukherjee, 
+L. S. Wiser, P. Lagage, A. Dyrek, and K. E. Arnold A high internal heat flux and large core in a warm Neptune exoplanet . Nature 630 ( 8018 ), pp. 836–840 . External Links: Document , 2405.11018 
+Cited by: §1 , §2 , §3.4.1 , §5 , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere , The Identification of CS 2 and Evidence for 
+Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Wilson et al. (2025) D. J. Wilson, C. S. Froning, G. M. Duvvuri, A. Youngblood, K. France, A. Brown, P. C. Schneider, Z. 
+Berta-Thompson, A. P. Buccino, J. Linsky, et al. The mega-muscles treasury survey: x-ray to infrared spectral energy distributions of a representative sample of m dwarfs . The Astrophysical Journal 
+978 ( 1 ), pp. 85 . Cited by: §5 . Wiser et al. (2025) L. S. Wiser, T. J. Bell, M. R. Line, E. Schlawin, T. G. Beatty, L. Welbanks, T. P. Greene, V. Parmentier, M. M. Murphy, J. J. Fortney, et al. A 
+precise metallicity and carbon-to-oxygen ratio for a warm giant exoplanet from its panchromatic jwst emission spectrum . Proceedings of the National Academy of Sciences 122 ( 39 ), pp. e2416193122 . 
+Cited by: §1 , §3.2.3 , §3.4.1 , §5 , The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . Wiser et al. (2024) L. S. Wiser, M. R. 
+Line, L. Welbanks, M. Mansfield, V. Parmentier, J. L. Bean, and J. J. Fortney Lessons from hubble and spitzer: 1d self-consistent model grids for 19 hot jupiter emission spectra . The Astrophysical 
+Journal 971 ( 1 ), pp. 33 . Cited by: §5 . Wogan et al. (2025) N. F. Wogan, N. E. Batalha, K. Zahnle, J. Krissansen-Totton, D. C. Catling, E. T. Wolf, T. D. Robinson, V. Meadows, G. Arney, and S. 
+Domagal-Goldman The open-source photochem code: a general chemical and climate model for interpreting (exo) planet observations . The Planetary Science Journal 6 ( 11 ), pp. 256 . Cited by: §5 . 
+Yang et al. (2026) J. Yang, V. Nagpal, M. Zhang, Q. Xue, E. M. Kempton, J. L. Bean, M. R. Line, J. J. Fortney, P. Gao, M. C. Nixon, et al. Photochemical production of cs2 in temperate-to-warm gas 
+giant exoplanet atmospheres . arXiv preprint arXiv:2606.23820 . Cited by: The Identification of CS 2 and Evidence for Carbon-Sulfur Chemical Coupling in a Warm Giant Exoplanet Atmosphere . 
+Experimental support, please view the build logs for errors. Generated by L A T E xml . Instructions for reporting errors We are continuing to improve HTML versions of papers, and your feedback helps 
+enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below: Click the "Report Issue" ( ) button, 
+located in the page header. Tip: You can select the relevant text first, to include it in your report. Our team has already identified the following issues . We appreciate your time reviewing and 
+reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you 
+for your continued support in championing open access for all. Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need 
+conversion , and welcome developer contributions . We gratefully acknowledge support from our major funders , member institutions , , and all contributors. About · Help · Contact · Subscribe · 
+Copyright · Privacy · Accessibility · Operational Status (opens in new tab) 

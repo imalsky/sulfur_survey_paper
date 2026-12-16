@@ -1,0 +1,2394 @@
+Astronomy & Astrophysics manuscript no. main
+December 17, 2025
+
+©ESO 2025
+
+Detection of CO2 , CO, and H2 O in the atmosphere of the warm
+sub-Saturn HAT-P-12 b
+
+arXiv:2507.18722v2 [astro-ph.EP] 16 Dec 2025
+
+N. Crouzet1, 2 , B. Edwards3 , T. Konings4 , J. Bouwman5 , M. Min3 , P.-O. Lagage6 , L. B. F. M. Waters7, 3 , J. P. Pye8 ,
+L. Heinke4, 9, 10 , M. Guedel11, 12 , Th. Henning5 , B. Vandenbussche4 , O. Absil13 , I. Argyriou4 , D. Barrado14 ,
+A. Boccaletti15 , C. Cossou16 , A. Coulais17 , L. Decin4 , R. Gastaud16 , A. Glasse18 , A. M. Glauser12 , F. Lahuis19 ,
+G. Olofsson20 , P. Patapis12 , D. Rouan15 , P. Royer4 , N. Whiteford21 , L. Colina22 , G. Östlin23 , T. P. Ray24 , and
+E. F. van Dishoeck1
+(Affiliations can be found after the references)
+Received ...; accepted ...
+ABSTRACT
+Context. The chemical composition of warm gas giant exoplanet atmospheres (with T eq < 1000 K) is not well known due to the lack of observational constraints.
+Aims. HAT-P-12 b is a warm, sub-Saturn-mass transiting exoplanet that is ideal for transmission spectroscopy. We aim to characterise its atmosphere and probe the presence of carbonaceous species using near-infrared observations.
+Methods. One transit of HAT-P-12 b was observed in spectroscopy with JWST NIRSpec in the 2.87–5.10 µm range with a resolving power of
+∼1000. The JWST data are combined with archival observations from HST WFC3 covering the 1.1–1.7 µm range. The data were analysed using
+two data reduction pipelines and two atmospheric retrieval tools. Atmospheric simulations using chemical forward models were performed to
+interpret the spectra.
+Results. CO2 , CO, and H2 O are detected at 12.2, 4.1, and 6.0 σ confidence, respectively. Their volume mixing ratios are consistent with an
+atmosphere of ∼10× solar metallicity and production of CO2 by photochemistry. CH4 is not detected and seems to be lacking, which could be
+due to a high intrinsic temperature with strong vertical mixing or other phenomena. SO2 is also not detected and its production seems limited by
+low upper atmosphere temperatures (∼500 K at P ≲ 10−3 bar derived from one-dimensional retrievals), insufficient to produce it in detectable
+quantities (≳ 800 K required according to photochemical models). H2 S is marginally detected using one data analysis method, but not by the other.
+Retrievals indicate the presence of clouds between 2 and 11 mbar using one data analysis method, and between 5 and 269 mbar using the other.
+The derived C/O ratio is below unity, but is not well constrained.
+Conclusions. This study points towards an atmosphere for HAT-P-12 b that could be enriched in carbon and oxygen with respect to its host star, a
+possibly cold upper atmosphere that may explain the non-detection of SO2 , and a CH4 depletion that is yet to be fully understood. When including
+the production of CO2 via photochemistry, an atmospheric metallicity that is close to Saturn’s can explain the observations. Metallicities inferred
+for other gas giant exoplanets based on their CO2 mixing ratios may need to account for its photochemical production pathways. This may impact
+studies on mass-metallicity trends and links between exoplanet atmospheres, interiors, and formation history.
+Key words. methods: observational – techniques: spectroscopic – eclipses – planets and satellites: atmospheres – planets and satellites: gaseous
+
+planets – planets and satellites: individual: HAT-P-12 b
+
+1. Introduction
+Carbon-bearing species are thought to be ubiquitous in the
+atmospheres of gas giant exoplanets; they are key contributors to chemical processes and provide clues to understanding their formation in protoplanetary disks (e.g. Öberg
+et al. 2011; Fortney et al. 2013; Madhusudhan et al. 2014;
+Madhusudhan 2019; Mordasini et al. 2016; Henning et al.
+2024). Before the launch of the JWST, carbon monoxide
+had been detected in giant exoplanets using ground-based
+high-resolution spectroscopy (e.g. HD 209458 b, τ Boötis b,
+HD 189733 b, β Pictoris b, TYC 8998-760-1 b; Snellen et al.
+2010; Brogi et al. 2012; de Kok et al. 2013; Snellen et al.
+2014; Zhang et al. 2021) and integral field medium-resolution
+spectroscopy (HR 8799 c, Konopacky et al. 2013). Methane had
+been detected in giant exoplanets using ground-based highresolution spectroscopy (HD 102195 b; Guilluy et al. 2019) and
+spectral differential imaging (GJ 504 b; Janson et al. 2013);
+weak methane absorption had been reported using integral
+field medium-resolution spectroscopy (HR 8799 b; Barman et al.
+
+2011); and possible hints of methane had been found in Neptune and sub-Neptune-sized exoplanets observed in photometry
+with Spitzer and low-resolution spectroscopy with the Hubble
+Space Telescope (HST) during their transits (GJ 436 b, K2-18 b;
+Beaulieu et al. 2011; Bézard et al. 2022). Constraining the presence and abundances of several carbon-bearing molecules for the
+same exoplanet remained challenging with these observations,
+and carbon dioxide remained out of reach.
+A new era began with the JWST. Carbon dioxide has been
+found in the atmospheres of close-in gas giant exoplanets such
+as WASP-39 b, HD 149026 b, HD 209458 b, and WASP-107 b;
+WASP-39 b and WASP-107 b also show CO (JWST Transiting Exoplanet Community Early Release Science Team et al.
+2023; Rustamkulov et al. 2023; Alderson et al. 2023; Bean et al.
+2023; Xue et al. 2024; Sing et al. 2024; Welbanks et al. 2024).
+Methane has been detected in the warm gas giants WASP-80 b
+and WASP-107 b, and on the nightside of the ultra-hot gas giant WASP-121 b (Bell et al. 2023; Sing et al. 2024; Welbanks
+et al. 2024; Evans-Soma et al. 2025). Methane depletion inferred
+from its low abundance or non-detection has been reported for
+Article number, page 1 of 22
+
+A&A proofs: manuscript no. main
+
+gas giants including at atmospheric temperatures below 1000 K,
+which is puzzling since chemistry drives carbon into CH4 at
+these low temperatures (WASP-107 b, WASP-39 b, WASP-43 b;
+Dyrek et al. 2024; Sing et al. 2024; Welbanks et al. 2024; Ahrer
+et al. 2023; Bell et al. 2024). A hot interior, low C/O ratio, disequilibrium chemistry, or the presence of clouds are possible explanations for this methane depletion (Dyrek et al. 2024; Sing
+et al. 2024; Welbanks et al. 2024; Ahrer et al. 2023; Bell et al.
+2024; Molaverdikhani et al. 2019a,b, 2020). Both CO2 and CH4
+have been identified in the atmospheres of several sub-Neptunes
+(K2-18 b, TOI-270 d, TOI-732 c; Madhusudhan et al. 2023; Benneke et al. 2024; Cabot et al. 2024). JWST has also been used to
+link the chemical properties and structure of protoplanetary disks
+to the formation of exoplanets (Henning et al. 2024).
+Photochemistry in exoplanet atmospheres has been studied
+theoretically and compared to observations (e.g. Line et al. 2010;
+Moses et al. 2011; Tsai et al. 2021; Hobbs et al. 2021; Polman
+et al. 2023). Evidence for photochemistry in an exoplanet atmosphere has been reported by Tsai et al. (2023) with the detection
+of a SO2 feature in the near-infrared spectrum of the hot Jupiter
+WASP-39 b (Alderson et al. 2023; Rustamkulov et al. 2023).
+Dyrek et al. (2024) detected SO2 in the atmosphere of the warm
+Neptune WASP-107 b in the mid-infrared with the JWST MidInfrared Instrument (MIRI, Rieke et al. 2015; Wright et al. 2015)
+in low-resolution spectroscopy (LRS, Kendrew et al. 2015), extending the range of atmospheric temperatures at which photochemistry has been found to occur and alter chemical equilibrium. The presence of SO2 was also confirmed for WASP-39 b
+in the mid-infrared (Powell et al. 2024) and for WASP-107 b in
+the near-infrared (Sing et al. 2024; Welbanks et al. 2024). These
+detections show that photochemistry driven by ultraviolet (UV)
+radiation is key in the atmospheres of close-in gas giant exoplanets; SO2 is the only molecule detected to date that evidences such
+processes. The detection of hazes in gas giants may also provide hints for photochemistry, although condensation chemistry
+seems generally favoured as the general source of such hazes
+(e.g. Sing et al. 2016).
+HAT-P-12 b (Hartman et al. 2009) is a low-density, warm
+sub-Saturn-mass transiting exoplanet (Mp ≈ 0.2 MJup , Rp ≈
+0.92 RJup , ρp ≈ 0.32 g cm−3 , T eq ≈ 955 K) in a 3.21-day period
+orbit around a K5 dwarf (T eff ≈ 4665 K; Mancini et al. 2018). Its
+low density and large scale height combined with the brightness
+of its host star (K-magnitude of 10.1) make it an excellent object
+for transmission spectroscopy. A Rayleigh scattering slope due
+to clouds and hazes was detected with the HST Space Telescope
+Imaging Spectrograph (STIS) by Sing et al. (2016). Observations
+with the HST Wide Field Camera 3 (WFC3) in stare mode resulted in a non-detection of water vapour, which was attributed to
+a cloudy or hazy atmosphere (Line et al. 2013; Sing et al. 2016).
+After implementation of WFC3 spatial scans (McCullough &
+MacKenty 2012), a muted water vapour feature attenuated by
+clouds was detected at 1.4 µm, the presence of photochemical
+hazes composed of small particles such as soot or tholins in the
+upper atmosphere was inferred from HST STIS, and a metallicity higher than 60 times solar and a solar or subsolar C/O ratio were found after including Spitzer Infrared Array Camera
+(IRAC) photometric measurements at 3.6 and 4.5 µm; the difference between the 3.6 and 4.5 µm photometric fluxes points
+towards a possible CO2 absorption feature (Wong et al. 2020).
+In contrast, ground-based spectrophotometric observations ruled
+out the presence of a Rayleigh slope extending over the entire
+optical wavelength range and suggested that grey absorption by
+a cloud layer could explain the flat transmission spectrum (Mallonn et al. 2015). A reanalysis of the HST STIS and groundArticle number, page 2 of 22
+
+based observations revealed a much weaker Rayleigh slope than
+previously reported (Alexoudi et al. 2018). Ground-based optical observations with the Large Binocular Telescope (LBT)
+also pointed to a relatively flat spectrum and found a supersolar
+metallicity, a C/O ratio close to solar, and confirmed the presence
+of high-altitude clouds (Yan et al. 2020). Another study from
+ground-based observations with the Gran Telescopio Canarias
+(GTC) found evidence for stellar contamination that can explain
+the blueward slope observed with HST STIS, no strong evidence
+for a cloudy or hazy atmosphere, and reported a high C/O ratio
+(Jiang et al. 2021). Potassium and sodium have been tentatively
+detected with HST STIS and with high-resolution spectroscopy
+at the Subaru telescope, respectively (Sing et al. 2016; Alexoudi
+et al. 2018; Deibert et al. 2019). HAT-P-12 b has also been included in numerous population studies (e.g. Barstow et al. 2017;
+Fisher & Heng 2018; Tsiaras et al. 2018; Pinhas et al. 2018,
+2019; Edwards et al. 2023) and has been used in a general circulation model (GCM) study of a hot Jupiter sample (Kataria et al.
+2016). The orbit of HAT-P-12 b is misaligned with respect to the
+rotation axis of its host star, with a projected spin–orbit angle of
+approximately −54◦ (Mancini et al. 2018). The HAT-P-12 system is similar to WASP-107 (Anderson et al. 2017). HAT-P-12 b
+and WASP-107 b both have very low densities, equilibrium temperatures (i.e. the equivalent blackbody temperature of the planet
+if heated only by its host star) below 1000 K, and close-in misaligned orbits around a K5 or K6 star, and thus they provide an
+interesting comparison. HAT-P-12 b is 1.7 times more massive
+than WASP-107 b.
+Discrepancies between different reductions and retrievals of
+the same observations have often been reported in transiting exoplanet spectroscopy (e.g. Edwards & Changeat 2024; Constantinou et al. 2023). Assumptions and methods vary between analysis tools and the cause of these discrepancies is not always understood. To mitigate them and better assess the results, it has
+become common to use redundant tools in a single study, especially when using new instruments and exploring new spectral
+domains (e.g. JWST Transiting Exoplanet Community Early Release Science Team et al. 2023).
+HAT-P-12 b is part of the sample of exoplanets and brown
+dwarfs observed by the ExoMIRI program of the JWST MIRI
+European Consortium Guaranteed Time Observations. Three
+transits have been observed with the Near Infrared Imager
+and Slitless Spectrograph (NIRISS) single object slitless spectroscopy (SOSS) mode (Doyon et al. 2012; Albert et al. 2023),
+the Near Infrared Spectrograph (NIRSpec) with the G395M grating (Birkmann et al. 2022; Jakobsen et al. 2022), and MIRI LRS,
+covering a wavelength range from 0.6 to 12 µm in total. This paper presents the analysis of the NIRSpec observation. Here we
+use two data reduction pipelines and two retrieval codes, and
+perform retrievals on the spectra obtained from both reductions.
+Section 2 summarises the observation, Sect. 3 describes the data
+reduction, and Sect. 4 defines the atmospheric modelling. The
+results are reported in Sect. 5 and are discussed in Sect. 6. Our
+conclusions are given in Sect. 7.
+
+2. Observations
+One transit of HAT-P-12 b was observed with JWST NIRSpec
+between 11 February 18:33 and 12 February 00:53, 2023 UTC
+(59986.7729 to 59987.0370 MJD) through the Guaranteed Time
+Observations of the MIRI European Consortium (GTO program 1281, PI: P.-O. Lagage). The observation was done in
+the bright object time-series (BOTS) mode with the mediumresolution grating G395M and filter F290LP, that covers the
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+2.87–5.10 µm wavelength range with a resolving power of
+∼1000. The medium-resolution gratings have the advantage of
+having all the light falling onto a single detector, NRS1. Target
+acquisition was done using the wide aperture target acquisition
+(WATA) method on the science target. The science observations
+used the 1.6" × 1.6" wide aperture S1600A1, the 2048 × 32 pixels subarray SUB2048, and the NRSRAPID readout pattern. The
+pixel size on the sky is 0.1 arcsec/pixel and the full spectral resolution is 0.0018 µm/pixel. The observations were taken in one
+exposure of total duration 22834 s (6.34 h) for an effective exposure time of 22081 s (6.13 h). We used 30 groups per integration, one frame per group, and a total of 816 integrations. The
+effective integration time is 27.06 s per integration and the time
+between consecutive frames is 0.902 s. NIRSpec in-flight performance can be found in Espinoza et al. (2023) and Böker et al.
+(2023).
+
+3. Data reduction
+The JWST data were reduced independently with two data reduction pipelines: the Transiting Exoplanet Atmosphere Tool for
+Reduction of Observations1 (TEATRO) and CASCADe2 (Bouwman et al. 2023). The procedures described below are standard for these pipelines and both have been benchmarked with
+other pipelines using JWST MIRI data (Bell et al. 2024; Bouwman et al. 2023; Dyrek et al. 2024). Previous spectroscopic
+data from HST were also reduced with CASCADe and used in
+the analysis. The data described here may be obtained from
+http://dx.doi.org/10.17909/58r8-2762.
+3.1. JWST NIRSpec reduction
+3.1.1. TEATRO reduction
+
+We processed the data using the jwst calibration software package version 1.10.2, Calibration Reference Data System (CRDS)
+version 11.16.19, and CRDS contexts 1097, 1100, and 1170 for
+stages 1, 2, and 3 respectively (JWST calibration pipeline developers 2022; CRDS developers 2022). We started from the ‘uncal’ files. For stage 1, we used the Detector1 pipeline, set a
+jump rejection threshold of six, turned off the ‘flag_4_neighbors’
+parameter, and used the default values for all other parameters.
+For stage 2, we ran only the ‘AssignWcsStep’, ‘Extract2dStep’,
+‘SourceTypeStep’, and ‘WavecorrStep’ steps of the Spec2 spectroscopy pipeline. We did not use the ‘FlatFieldStep’ in order to preserve suitable background regions around the twodimensional (2D) spectrum. No photometric calibration was applied. To identify bad pixels, we used a running median along
+rows and searched for outliers. They were corrected for in each
+integration together with missing pixels by a rescaled bilinear
+interpolation, and the data quality (DQ) array was reset to 0 for
+all pixels.
+In NIRSpec fixed-slit data, the 2D spectrum is tilted and
+bent along the dispersion direction, so a rectangular flux extraction aperture is not adequate. Instead, we computed the centre
+of the spectral trace in each column (cross-dispersion direction)
+by fitting a Gaussian function and finding the location of its
+maximum. These maxima were fitted with a third-order polynomial. This polynomial defines the centre of the aperture at
+each column and has the coefficients 18.3201, −1.0968 × 10−2 ,
+4.2911 × 10−6 , and −1.2842 × 10−10 from zeroth to third or1
+2
+
+https://github.com/ncrouzet/TEATRO
+https://gitlab.com/jbouwman/CASCADe
+
+der, respectively. We computed the background for each column
+and each integration using regions above and below the aperture;
+their limits were defined using the same polynomial translated up
+or down and by the edges of the subarray. That method also mitigates the 1/ f -noise. We set the flux extraction aperture width to 5
+pixels (0.5") with 2.5 pixels on each side from the centre, and the
+background region limits 2.5 pixels further away from the aperture. The corresponding polynomial coefficients were entered in
+the ‘extract1d’ reference file, the background fit method was set
+to ‘median’, and the flux was extracted using the ‘Extract1dStep’
+with ‘use_source_posn’ and ‘apply_apcorr’ set to ‘False’. The
+white light flux was then computed with the ‘WhiteLightStep’.
+For the spectroscopic analysis, we binned the spectra in 117
+wavelength bins with central wavelengths from 2.85 to 5.17 µm
+and a width of 0.02 µm (∼11 pixels). At native pixel resolution, adjacent spectral bins would be strongly correlated because
+the point spread function full width half maximum (FWHM) is
+about 2-pixel wide. In addition, this coarser spectral binning increases the signal-to-noise ratio in each bin and thus the precision of each data point in the light curves, which improves the
+light curve fits. We normalised each light curve by the out-oftransit stellar flux, measured on data points with orbital phases
+lower than −0.016 or greater than 0.016 (the mid-transit is at
+phase 0). For each light curve, we computed a running median
+filter using a 31-point window size, subtracted it, computed the
+standard deviation σ of the residuals, and rejected points with
+residuals exceeding 3 σ; that rejection was iterated five times.
+This outlier rejection corrects for artefacts (such as cosmic rays)
+that were not well corrected in previous steps; we find generally
+fewer than ten outliers in each spectroscopic light curve. The
+same procedure was applied to the white light curve but only a
+few points deviated by more than 3 σ and they were all within
+4 σ (which is expected if the distribution was purely Gaussian),
+so we kept all the points. These cleaned light curves were used
+for the transit fits.
+3.1.2. CASCADe reduction
+
+We processed the data using the jwst calibration software package version 1.13.4 with the CRDS context 1188. We started
+from the ‘uncal’ files and ran the ‘DQInitStep’, ‘SaturationStep’,
+‘SuperBiasStep’ ,‘RefPixStep’, and ‘LinearityStep’ Detector1
+pipeline steps with the parameters and required calibration files
+defined by that CRDS context. To remove the observed 1/ f noise (see also Rustamkulov et al. 2022; Espinoza et al. 2023),
+we opted to insert a correction in both the Detector1 and the
+Spec2 pipelines. First, we used the median value in time of all
+pairwise differences of the linearised detector ramps to create
+an estimate of the median spectroscopic signal. Next, using the
+CASCADe-jitter3 package version 0.9.5, we determined the
+spectral trace from the median image, and defined the source
+region as a 21-pixel-width aperture centred on the fitted trace
+position, starting from detector row 600. After that, we used all
+detector pixels outside of the source region to determine first a
+median background signal per detector column (cross-dispersion
+direction) and, after subtraction, a median background along the
+detector rows. We did this for each detector frame and subtracted
+that background from the linearised data product to correct for
+the 1/ f -noise. Finally, we applied the ‘JumpStep’ and ‘RampFitStep’ pipeline steps to produce the ‘rateints’ data files.
+For stage 2, we ran only the ‘AssignWcsStep’, ‘Extract2dStep’, and ‘SourceTypeStep’ steps of the Spec2 pipeline;
+3
+
+https://gitlab.com/jbouwman/CASCADe-jitter
+Article number, page 3 of 22
+
+A&A proofs: manuscript no. main
+
+no photometric or flatfield calibration was applied. In the ‘Extract2dStep’, we used a slightly modified wavelength range
+of 2.5 to 5.27 µm to define a slightly larger region of
+interest compared to the default values. Then, using the
+CASCADe-filtering4 package version 1.0.2, we identified any
+bad pixels or cosmic ray hits not identified by the Detector1
+pipeline, and cleaned all pixels flagged as ‘do not use’. We
+determined again the spectral trace for each integration from
+these cleaned images with the CASCADe-jitter package. The
+time-averaged polynomial coefficients of the spectral trace are
+20.7340, −1.2729 × 10−2 , 4.3257 × 10−6 , and −1.1599 × 10−10
+from zeroth to third order, respectively. Employing an identical
+procedure as used during the Detector1 stage, we subtracted
+again a median background per detector row and column, per
+integration, to remove any remaining 1/ f -noise and the general infrared background emission. Finally, we extracted the onedimensional (1D) spectral time series from the spectral images
+using the ‘Extract1dStep’ pipeline step. In this step, we used
+a 6-pixel-width extraction aperture centred on the wavelengthdependent source position defined by the polynomial above.
+We checked the wavelength solution of our spectral data by
+cross-correlating the observed stellar spectrum against a stellar
+model of HAT-P-12, using a custom spectral response function.
+The latter was derived from NIRSpec observations of the A5IIIm
+star 2MASS J17430448+6655015 observed by the JWST calibration program 1536 (PI: K. Gordon) and corresponding stellar model (see Gordon et al. 2022, for further details on this
+program). We used the exact same calibration and spectral extraction procedures as for our HAT-P-12 observations. We find
+no evidence for any wavelength shift in the observations of
+HAT-P-12 to a precision well below a tenth of a resolution element.
+3.2. JWST NIRSpec light curve fits
+3.2.1. TEATRO light curve fits
+
+We fitted the light curves obtained in Sect. 3.1.1 with a transit
+model and an instrument systematics model. The transit model
+was a quadratically limb-darkened transit light curve computed
+with the exoplanet package (Foreman-Mackey et al. 2021;
+Foreman-Mackey et al. 2021). We used a circular orbit (Bonomo
+et al. 2017) with orbital period and mid-transit time from Kokori
+et al. (2022), and a stellar mass, stellar radius, planet radius, inclination, and semi-major axis from Mancini et al. (2018). We
+computed the limb-darkening coefficients with the ExoTETHyS
+package (Morello et al. 2020a,b) using a quadratic law, the
+STAGGER 2018 stellar atmosphere model grid (Chiavassa et al.
+2018), and a stellar effective temperature, logg, and metallicity from Mancini et al. (2018) as listed in Table A. The instrument systematics model was a linear trend. Various systematics models have been used for previous exoplanet observations with NIRSpec (Espinoza et al. 2023; JWST Transiting Exoplanet Community Early Release Science Team et al. 2023;
+Rustamkulov et al. 2023; Alderson et al. 2023). Here using a
+higher order polynomial or an exponential did not improve the
+fits. The data quality and instrument stability were excellent and
+the light curves are nearly devoid of systematics (Sect. 5.1). We
+fitted that model to the data using a Markov chain Monte Carlo
+(MCMC) procedure based on the PyMC3 package (Salvatier et al.
+2016) and gradient-based inference methods as implemented in
+the exoplanet package.
+4
+
+https://gitlab.com/jbouwman/CASCADe-filtering
+
+Article number, page 4 of 22
+
+First, we fitted the white light curve with the mid-transit time,
+planet-to-star radius ratio, impact parameter, limb-darkening coefficients, and the two coefficients of the linear trend as free parameters. We used wide priors centred on the values given in
+the references above and to those obtained from an initial leastsquares fit to the out-of-transit data points for the linear trend.
+The orbital period, stellar mass, and stellar radius were fixed.
+Then, we fitted the spectroscopic light curves by fixing the midtransit time and impact parameter to the values derived from
+the white light curve fit, and the wavelength-dependent limbdarkening coefficients to the values obtained with ExoTETHyS.
+Only the planet-to-star radius ratio and the linear trend coefficients were allowed to vary. We set normal priors for the linear
+trend coefficients centred on the values obtained from an initial
+least-squares fit, a uniform prior for the radius ratio centred on
+the value derived from the white light curve fit, and allowed for
+wide search ranges.
+We ran two MCMC chains with 10 000 tune steps and
+100 000 draws. Convergence was obtained for all parameters.
+We merged the posterior distributions of both chains and used
+their median and standard deviation to obtain final values for the
+parameters and uncertainties. We also verified that the values obtained from both chains were consistent. We computed the transit
+depth uncertainty in two ways: from the standard deviation of its
+posterior distribution (i.e. the square of the radius ratio distribution) and by summing quadratically the standard deviations of
+the residuals of the in- and out-of-transit parts of the lightcurve
+divided respectively by the square root of their number of points.
+We kept the maximum of the two.
+3.2.2. CASCADe light curve fits
+
+We fitted the spectral light curves obtained in Sect. 3.1.2 using
+the CASCADe package (see Carone et al. 2021; Bouwman et al.
+2023; Dyrek et al. 2024, for the details of the CASCADe methodology and application). Before fitting, we binned the spectra to
+the same wavelength grid as TEATRO. We also extracted spectra at full resolution and with a 0.0099 µm bin width; the final
+exoplanet spectra are consistent with the adopted 0.02 µm bin
+width. In the CASCADe analysis, we left out the first five integrations of the time series as they show a band-averaged response
+drift of about 0.06 %, which is about four times larger than the
+maximal response drift seen in the rest of the light curve. For
+the systematics model (see Carone et al. 2021, for details), we
+used as additional regression parameters the observing time (as
+a second order polynomial) and the median FWHM and median
+row position of the spectral trace (as linear functions). The limbdarkening coefficients were calculated for each spectral channel
+in the same way as in Sect. 3.2.1. We used the mid-transit time
+from the TEATRO white light curve fit, adopted a circular orbit
+with a semi-major axis of 0.037 au, and an orbital inclination of
+88.9◦ . These values are within 1 σ of those reported by Mancini
+et al. (2018). The uncertainties on the transit spectrum and bandaveraged depth were determined by performing a bootstrap analysis.
+3.3. HST WFC3 data reduction and light curve fits
+
+Two transits of HAT-P-12 b were observed on 12 December 2015
+and 31 August 2016 with the WFC3 instrument on board HST
+using the 1.41 µm grism (G141). The data were obtained as part
+of the General Observer program 14260 (PI: D. Deming). We
+refer to Tsiaras et al. (2018) and Panek et al. (2023) for de-
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+tails on the observations and the initial data analysis. We performed an independent calibration and light curve fitting of the
+HST data using the CASCADe package. Regarding details on the
+use of CASCADe on HST data, see Carone et al. (2021). We ran
+CASCADe using the same orbital and stellar parameters as used
+for the analysis of the JWST NIRSpec light curves (Table A),
+except for the ephemeris. We used the mid-transit time values
+2457368.783199 and 2457632.254063 BJD, respectively. After
+subtracting the best-fit light curve model, these mid-transit times
+resulted in residuals consistent with white noise.
+Before fitting the spectral light curves, we binned the original
+spectral resolution of the HST WFC3 data to a uniform wavelength grid with a bin width of 0.0095 µm, to have independent
+bins and increase the signal-to-noise ratio of the light curves. For
+the first HST orbit, the first five spatial scans were not used in our
+analysis as they show a response drift two to three times stronger
+than the maximal response drifts seen during the other orbits.
+For the systematics model (see Carone et al. 2021, for details),
+the additional regression parameters were the time variable and
+the trace position. The uncertainties on the transit spectrum and
+band-averaged depth were estimated by performing a bootstrap
+analysis. For the retrieval analysis, we binned the spectrum to a
+slightly lower resolution, with a bin width of about 0.02 µm, to
+further increase the signal-to-noise ratio per spectral channel and
+ensure that each spectral bin was independent.
+
+4. Atmospheric modelling
+4.1. Retrieval models
+
+We fitted the JWST NIRSpec and HST WFC3 spectra using the ARtful modelling Code for exoplanet Science (ARCiS,
+Min et al. 2020). We assumed that HAT-P-12 b possesses a
+primordial atmosphere with a solar helium-to-hydrogen ratio
+(He/H2 = 0.1765). The atmosphere was modelled between P ∈
+[10−10 , 102 ] bar using 100 plane-parallel layers uniformly partitioned in log-space. For all our retrievals, we employed an
+isothermal pressure-temperature (P − T ) profile, setting bounds
+of T ∈ [100, 1500] K. The temperature in the retrieval is constrained from its influence on the scale height (and thus on the
+amplitude of the transit spectral features) and the spectral shape
+of the molecular bands. We also looked at non-isothermal P − T
+profiles but they did not change the inferences about the atmosphere. We assumed a simple grey-cloud model, where the only
+fitting parameter was the cloud pressure (CP) that had bounds
+of CP ∈ [10−10 , 102 ] bar. For molecular absorption, we included
+H2 O (Polyansky et al. 2018), CH4 (Yurchenko et al. 2017), CO
+(Li et al. 2015), CO2 (Yurchenko et al. 2020), H2 S (Azzam et al.
+2016) and SO2 (Underwood et al. 2016). NH3 and PH3 can also
+have contributions in this wavelength range but they were not
+detected in the first retrievals we performed (Bayes factors below 0.3 with both the CASCADe and TEATRO reductions) and the
+spectra can be fitted without them, so they were not included
+in further retrievals. We also included collision-induced absorption from H2 -H2 (Abel et al. 2011; Fletcher et al. 2018) and
+H2 -He (Abel et al. 2012) as well as Rayleigh scattering for all
+molecules. For each molecule, we set bounds on the volume mixing ratio (VMR) of log10 (VMR) ∈ [−15, 0], assuming a constant
+abundance with altitude. We used correlated k-tables to compute the opacities and all opacities were taken from the ExoMol database5 (Chubb et al. 2021). The star and planet parameters (stellar radius, planet radius, planet mass) were those from
+5
+
+https://www.exomol.com/data/molecules/
+
+Mancini et al. (2018). We explored the parameter space using
+the nested sampling algorithm MultiNest (Feroz et al. 2009;
+Buchner et al. 2014) with 2500 live points and an evidence tolerance of 0.5, which is the value recommended in the documentation.6 To compute the detection significance of each molecule,
+we ran additional retrievals in which each molecule was iteratively removed, computed the preference for their presence using
+the difference in the Bayesian evidence, and converted the Bayes
+factors into sigma significance using the formalism presented in
+Benneke & Seager (2013).
+We performed atmospheric retrievals on both the TEATRO
+and CASCADe spectra. These were conducted with the NIRSpec
+G395M data alone and with the addition of the HST WFC3 G141
+data to allow us to compare the inferences from these different
+datasets and reductions. As recovering absolute transit depths
+is difficult, particularly with HST WFC3 (e.g. Edwards et al.
+2023), we mitigated for this by fitting for an offset (e.g. Yip et al.
+2021). In our retrievals, we allowed the HST WFC3 spectrum to
+be shifted relative to the JWST NIRSpec spectrum due to the
+stronger systematics seen in that data. For each forward model
+sampled, ARCiS finds the HST offset that minimises the reduced
+chi-squared of the fit using a linear least-squares procedure.
+As an additional comparison, we also performed a retrieval
+using the Tau Retrieval for Exoplanets (TauREx) 3.1 (Al-Refaie
+et al. 2021) on the NIRSpec G395M (TEATRO) and HST WFC3
+G141 spectra. In this case, we used cross-sections instead of
+correlated k-tables, but these were also obtained from the ExoMol database. In TauREx, the offset α was a free parameter. The bounds for α were set to be extremely broad, with
+α ∈ [−500, +500] ppm. Other assumptions and priors were identical to the retrievals using ARCiS.
+4.2. Forward models
+
+We investigated the physical and chemical processes that could
+lead to the retrieved volume mixing ratios by computing a set
+of forward models. Since the forward models including photochemistry are too computationally expensive to use in a full
+statistical retrieval framework, we adopted an approximate forward modelling approach to arrive at estimates of the planet
+parameters that are consistent with the data and performed a
+moderate parameter study around these values. For the estimate
+of the parameters, we used a forward modelling approach that
+does not include photochemistry. We used the chemical relaxation method implemented in ARCiS (Kawashima & Min 2021)
+in combination with computations of the radiative-convective
+equilibrium (see Appendix B of Chubb & Min 2022, for benchmarks of the ARCiS radiative-convective solver). This allows
+self-consistent iteration of the P − T structure of the atmosphere
+using only the irradiation at the top of the atmosphere and the
+intrinsic temperature T int (i.e. the temperature that corresponds
+to the flux from the planet’s interior; see e.g. Guillot & Showman 2002; Guillot 2010; Fortney 2018) as input parameters. For
+the irradiation at the top of the atmosphere, we assumed that
+the radiation from the central star is isotropic at the top and is
+a scaled version of the stellar irradiation at the substellar point
+(with scaling parameter β). The value of β at the limb of the
+planet is expected to range from 0 for the case of no heat redistribution to 0.25 for full heat redistribution from dayside to
+nightside. Next, we used a simple chi-square optimiser to find
+the optimal parameter set for the combined HST and NIRSpec
+6
+https://github.com/JohannesBuchner/MultiNest/blob/
+master/README
+
+Article number, page 5 of 22
+
+A&A proofs: manuscript no. main
+
+(TEATRO) spectra. Because the molecular abundances and the
+P − T structure are computed from physics and chemistry, the
+resulting set of parameters is limited: planet radius, β, intrinsic
+temperature, C/O ratio, metallicity, and the eddy diffusion coefficient Kzz . This last parameter determines the vertical mixing
+of molecules in the chemical relaxation scheme. Note that this
+modelling scheme does not include photochemical production
+or destruction of any molecules. Also, the optimisation procedure does not produce uncertainties, only the optimal values for
+the parameters. Therefore, the resulting best-fit values have to be
+interpreted with caution. It should also be noted that the models
+we used are 1D, which may lead to underestimating the atmospheric terminator temperature derived from transmission spectra (Sect. 5.4.1).
+Then, we performed chemical kinetics simulations that include photochemistry using the open-source chemistry code
+VULCAN (Tsai et al. 2017). We used a chemical network
+(SNCHO_PHOTO_NETWORK) that includes 89 species composed of H, C, O, N, and S, coupled by 1030 forward and backward thermochemical reactions. Vertical mixing was included by
+the diffusion equation with accompanying eddy diffusion coefficient Kzz ; we used a constant Kzz -profile for all models. We
+used the pressure-temperature profile and Kzz value obtained
+from the optimisation procedure described above as inputs. Photochemistry was included by adopting 60 photodissociation reactions for the main UV-absorbing species in H2 -dominated atmospheres. We used the spectral energy distribution of HAT-P-12
+as constructed by the MUSCLES survey extension (Behr et al.
+2023). To initialise VULCAN, we used 150 log-spaced vertical layers between 10 and 10−7 bar to ensure convergence throughout
+the atmosphere. The elemental mixture was adjusted based on
+the input metallicity and carbon-to-oxygen ratio, and molecular abundances were computed from chemical equilibrium before the simulation started. We did not include processes such as
+condensation, ion chemistry, or atmospheric escape.
+We created synthetic spectra with petitRADTRANS (Mollière et al. 2019) using this P − T structure and the abundances
+obtained from VULCAN, with the addition of a simple grey cloud
+deck. We included line absorption opacities of SO2 , SO, H2 S,
+C2 H2 , CO2 , CO, OH, HCN, NH3 , CH4 , and H2 O, Rayleigh
+scattering opacity of H2 and He, and continuum opacity from
+collision-induced absorption by H2 – H2 and H2 – He. In these
+models, we adopted a host star radius of 0.7 R⊙ , a planet radius of 0.95 RJup , and a planet mass of 0.21 MJup . Both ARCiS
+and petitRADTRANS have been benchmarked with a third code,
+PYRAT BAY, and produce similar outputs (Cubillos & Blecic
+2021a,b; Barstow et al. 2022).
+
+5. Results
+5.1. JWST NIRSpec light curves
+
+The white light curve obtained with TEATRO is shown in Fig. 1.
+The cadence is 28 s and the standard deviation σ computed
+from the out-of-transit points before the fit is 306 ppm. Systematics are extremely small: the linear trend is only −16 ppm
+per hour. The variations of the position of the spectral trace in
+the spatial direction and of the FWHM have both a standard
+deviation of 0.003 pixels, which shows the extreme stability
+of the instrument. After fitting for the transit and systematics,
+the standard deviation of the residuals is 301 ppm. The system parameters derived from the white light curve fits are reported in Table A. The differences between those derived from
+TEATRO and from CASCADe are due to the fact that a/R⋆ is fixed
+Article number, page 6 of 22
+
+Fig. 1. Transit white light curve of HAT-P-12 b obtained with JWST
+NIRSpec G395M (black points) and best-fit model (orange line). The
+residuals are shown in the bottom panel.
+
+for TEATRO but is free for CASCADe. When a/R⋆ is free for
+TEATRO, the derived parameters are fully consistent with those
+from CASCADe. The band-averaged transit depth derived with
+CASCADe is 18850 ± 16 ppm. The spectroscopic light curves
+also have very small systematics: with TEATRO, these are well
+modelled by a linear trend with a slope that is between −80 and
++50 ppm per hour depending on the spectroscopic channel. After
+fitting, the standard deviation of the residuals varies from 1000
+to 3000 ppm from the shortest- to the longest-wavelength channels. A sample of these light curves is shown in Fig. 2.
+5.2. JWST NIRSpec transmission spectrum
+
+The two transmission spectra obtained from our independent reductions and light curve fits are shown in Fig. 3 and given in
+Table B. Visually, the spectra are highly similar. We computed
+their difference at each wavelength in terms of the number of
+standard deviations as
+∆δ(λ) = q
+
+δ2 (λ) − δ1 (λ)
+
+,
+σ21 (λ) + σ22 (λ)
+
+(1)
+
+1
+2
+
+where δ is the transit depth, λ is the wavelength, and indices 1
+and 2 refer to TEATRO and CASCADe, respectively. The denominator is the quadratic mean of the 1 σ uncertainties of the data
+points of both spectra at a given wavelength; its mean value over
+all wavelengths is 137 ppm and the mean values of σ1 and σ2
+are 133 and 139 ppm respectively. These differences and their
+distribution are shown in Fig. 4. We find that 69% of the points
+agree within 1 σ, 95% within 2 σ, and they all agree within 3 σ,
+which is expected if they would be normally distributed. We
+fitted this distribution with a Gaussian using non-linear leastsquares: the best fit has a mean of 0.09 ± 0.11 and a standard
+deviation of 1.00 ± 0.11, which indicates that both reductions
+are consistent within their uncertainties, ignoring any correlation with wavelength. We also investigated a possible trend by
+performing a linear regression of ∆δ(λ) with wavelength: the
+slope is −0.29 ± 0.13 µm−1 , the Pearson correlation coefficient
+is −0.21, and the p-value for a hypothesis test whose null hypothesis is that the slope is zero is 0.024. Thus there is a weak
+linear correlation with wavelength with an amplitude of −0.66
+(about −91 ppm) over the full wavelength range, which remains
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+Fig. 4. Left panel: Transit depth difference between the CASCADe and
+TEATRO data reductions expressed in number of standard deviations σ
+as computed from Eq. (1), and best linear fit. Right panel: Histogram of
+that distribution, and best Gaussian fit.
+
+the treatment of systematics in the light curves: CASCADe uses
+a common mode analysis based on information available at all
+wavelengths whereas TEATRO removes trends only on individual
+light curves. These differences have an impact on the inference
+on the species, in particular on the presence of H2 S.
+Fig. 2. Sample of ten light curves out of 117 distributed over the
+2.85 − 5.17 µm wavelength range. Each light curve covers a 0.02 µm
+wavelength bin. Left: Transit light curves (coloured points) and best-fit
+models (black lines). Right: Residuals. The central wavelength of each
+bin is indicated on the right. Systematic trends have not been removed in
+the left panel and are extremely small. These light curves were obtained
+with the TEATRO reduction. The light curves are offset for clarity.
+
+5.3. HST WFC3 transmission spectrum
+
+The transit spectrum obtained from HST WFC3 G141 is shown
+in Fig. 5. We find a band-averaged transit depth of 18565 ±
+69 ppm, which is about 4 σ lower than the band-averaged transit
+depth obtained from JWST NIRSpec using CASCADe. A comparison of the HST spectrum derived using CASCADe with the
+previous published spectrum from Tsiaras et al. (2018) shows
+that both spectra are in excellent agreement (Fig. 5). The bandaveraged transit depth of Tsiaras et al. (2018) is 150 ppm (less
+than 2 σ) larger than the averaged depth we derive. This difference is consistent with the quoted uncertainties and can be explained by the large systematics and sparse time sampling of the
+HST data, in combination with the different methods used to fit
+the baselines of the spectral light curves.
+5.4. Comparison with models
+5.4.1. Retrieval outcomes
+
+Fig. 3. Transmission spectrum of HAT-P-12 b obtained with JWST
+NIRSpec G395M from our reductions with TEATRO (black) and
+CASCADe (purple). No vertical offset has been applied to the spectra.
+
+below the 1 σ level. The linear trend computed directly from the
+difference between both spectra δ2 (λ) − δ1 (λ) gives similar results, with a slope of −41 ± 18 ppm µm−1 and an amplitude of
+−95 ppm over the full wavelength range. Notably, 19 consecutive CASCADe points are higher than TEATRO in the 3.55 − 3.9 µm
+range at the location of a potential H2 S feature, including five
+consecutive points higher by 100 to 200 ppm (one to two σ) in
+the 3.6 − 3.7 µm range. The cause of these differences has not
+been identified but may be related to the parameters used or to
+
+The best-fit model from the ARCiS retrieval on the combined
+HST WFC3 G141 and JWST NIRSpec G395M (TEATRO) spectra is presented in Fig. 6, with the contributions of different
+molecules also given. Our atmospheric modelling finds strong
+evidence for three species: CO2 , CO, and H2 O. The probability
+distributions for these and the other species (CH4 , SO2 , and H2 S)
+are shown in Figs. 7 and C.1; the latter also shows the planet radius at 10 bar, the atmospheric temperature, and the cloud pressure. The reduced chi-square between the data and best-fit model
+spectrum is 0.90 ± 0.12, which indicates that the model is an accurate representation of the data (Appendix D). The retrieved
+abundances and detection significances are given in Table E.
+We find that CO2 , CO, and H2 O are detected at 12.2, 4.1, and
+6.0 σ, respectively. From the TauREx cross-section retrieval, we
+find similar values (12.0, 3.7, and 5.9 σ, respectively), and these
+two retrievals are in excellent agreement overall. For the ARCiS
+retrieval, but with the CASCADe reduction of the NIRSpec data
+Article number, page 7 of 22
+
+A&A proofs: manuscript no. main
+
+planet’s equilibrium temperature and also lower than the terminator temperatures computed from GCMs (e.g. Skaf et al. 2020;
+Tsai et al. 2023; Constantinou et al. 2023). For HAT-P-12 b, a
+GCM simulation by Kataria et al. (2016) that assumed a cloudless and solar metallicity atmosphere predicts east- and westterminator-averaged temperatures around 800 and 600 K respectively at the pressures probed here. These differences may arise
+from a bias introduced by 1D models compared to GCMs (e.g.
+Caldas et al. 2019; MacDonald et al. 2020; Pluriel et al. 2020).
+The planets’ albedos might also play a role. Disentangling the
+morning and evening terminator transmission spectra could help
+us understand the 1D retrieval outcomes, and has been done on
+NIRSpec data of WASP-39 b (Espinoza et al. 2024). The retrieved planet radius at 10 bar is 0.89+0.01
+−0.01 RJup . The presence
+of clouds is preferred at 4.6 σ with a cloud pressure range comprised between 2 and 11 mbar (1 σ bounds). With CASCADe, the
+presence of clouds is less significant (2.3 σ) and their pressure
+range is a bit higher (5–269 mbar).
+Fig. 5. Transmission spectrum of HAT-P-12 b obtained with HST
+WFC3 G141 using our CASCADe reduction. The top panel shows the
+spectra for the two observed transits (blue squares) and the combined
+spectrum binned to a uniform spectral resolution of 0.02 µm (black
+dots). The bottom panel shows a comparison of the spectrum derived
+in this study (blue dots) and the one derived by Tsiaras et al. (2018)
+(orange squares). In both panels, the band-averaged transit depth is indicated by the dashed horizontal line, and the shaded area represents its
+95% confidence interval. The spectrum from Tsiaras et al. (2018) has
+been shifted downwards by 150 ppm to the same mean transit depth
+as found by CASCADe, for better comparison. The y-axis on the right
+is in units of planetary atmospheric scale height assuming a hydrogendominated atmosphere and an equilibrium temperature of ∼500 K as
+derived from the ARCiS retrieval.
+
+combined with the HST WFC3 spectrum, we find similar abundances of these three molecules although their detection significances are slightly lower. The reduced chi-square between the
+data and best-fit model spectrum is 1.01 ± 0.12, so the model is
+also an accurate representation of the data. However, the fit to
+the HST WFC3 and NIRSpec (CASCADe) spectrum also prefers
+the presence of H2 S to 3.2 σ (Fig. 8). For the TEATRO reduction,
+there is no evidence for H2 S and that part of the spectrum is fitted
+by clouds at lower pressures.
+For the retrievals on the NIRSpec data alone, we find that
+the constraints on CO2 , CO, and H2 O are far less robust, as evidenced by the varying constraints on the abundances and the
+large uncertainties (Figs. 7 and F.1). The CO2 and CO posterior
+distributions from retrievals using NIRSpec alone are bimodal.
+This bimodality and the differences in the retrieved VMRs arise
+from a degeneracy between the abundances of CO and CO2 (i.e.
+the metallicity) and the presence of clouds. Indeed, the degeneracy disappears when clouds are removed from the models. It
+also disappears when the additional water band from HST is included.
+Using our base retrieval (HST + NIRSpec TEATRO spectra
+and ARCiS retrieval), we find an atmospheric temperature of
+490+75
+−60 K in the terminator region at the pressures probed by
+these observations (P ∈ [4 × 10−8 , 4 × 10−3 ] bar, Fig. G.1). This
+temperature is similar to those derived from previous observa+70
+tions, for example 570+86
+−78 and 456−40 K found by Jiang et al.
+(2021) and Pinhas et al. (2019), respectively. This points towards
+a relatively cold upper atmosphere for HAT-P-12 b. However,
+transmission spectrum retrievals using 1D models commonly
+find terminator temperatures that are significantly lower than the
+Article number, page 8 of 22
+
+5.4.2. Forward model outcomes
+
+The initial optimisation procedure described in Sect. 4.2 leads
+to an atmosphere with high intrinsic temperature, quasi-solar
+carbon-to-oxygen ratio, high metallicity, and a moderate to
+strong vertical mixing coefficient (Table 1).
+The derived T int is 800 K and reaches the upper bound of the
+allowed range. It is driven by the lack of a methane feature in the
+spectrum and is a way for our models to decrease the methane
+abundance. It is very high compared to model predictions for hot
+Jupiters: ∼190 K would be expected for HAT-P-12 b from Eq. (3)
+of Thorngren et al. (2020, 2019). Such frameworks consider stellar irradiation as the main heat source, and other processes such
+as tidal heating or delayed cooling can add additional heat to the
+interior, so that the actual T int can deviate from model predictions (e.g. Jermyn et al. 2017; Sainsbury-Martinez et al. 2019;
+Fortney et al. 2021; Komacek et al. 2020; Sarkis et al. 2021;
+Thorngren et al. 2021). To compute the additional energy dissipated by the tides, we used Eq. (23) of Leconte et al. (2010)
+with the star and planet parameters from Table A, an eccentricity of 0.026 (Knutson et al. 2014), the same ratio of Love number k2 to tidal quality factor Q as Saturn (k2 = 0.39 ± 0.024,
+k2 /Q = (1.59 ± 0.74) × 10−4 , Lainey et al. 2017), and assumed
+that this energy is dissipated close to the surface of the planet.
+We find that T int would reach 380 − 490 K. Adding delayed cooling with the favourable assumption that it contributes to half the
+energy budget, T int would reach 460 − 580 K. Thus, it appears
+very difficult for these models to explain a T int of 800 K. Other
+methane depletion mechanisms not included in our models may
+also be at play (Sect. 6.4).
+With the VULCAN models, we explored variations of the
+metallicity and C/O ratio as our initial optimisation did not take
+into account (photo)chemical kinetics, which can impact the resulting atmospheric composition. We used metallicities of 1, 10
+(retrieved value, Fig. 9), and 60 (optimisation, Table 1) times
+solar. Given the differences in retrieval results between different datasets and reductions and the resulting spread in carbonto-oxygen ratios (Figs. 7 and 9), we adopted C/O ratios of 0.25,
+0.5, and 0.75. Finally, we computed the models with and without
+photochemistry, to highlight its effect on the atmospheric composition. The VULCAN simulations show that a model with 10
+times solar metallicity, solar or subsolar C/O, a T int of at least
+800 K, and photochemistry can explain most of the observed
+spectral features and the retrieved VMRs (Figs. 10 and 11). In
+that framework, part of the CO2 is produced by photochemistry
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+Fig. 6. Best-fit model from the ARCiS retrieval to the TEATRO reduction of the JWST NIRSpec G395M data and the CASCADe reduction of the HST
+WFC3 G141 data. Contributions from individual species are shown, as well as the reduced chi-square between the data and the best-fit model.
+
+Fig. 7. Probability distributions for different molecules for each retrieval conducted here. One-sigma constraints are also shown and arrows indicate
+1 σ upper bounds on the presence of a species.
+
+Article number, page 9 of 22
+
+A&A proofs: manuscript no. main
+
+Fig. 8. Best-fit models to each NIRSpec data reduction. The presence
+of H2 S is preferred for the CASCADe reduction and the contribution of
+this molecule inferred from the retrieval analysis is shown. The reduced
+chi-squares between the data and the best-fit model are given.
+Table 1. Best-fit parameters obtained from our forward model optimisation procedure.
+
+Parameter
+
+Unit
+
+Range allowed
+
+Value
+
+Rp
+β
+T int
+C/O
+Metallicity
+Kzz
+
+RJup
+
+0.5 - 1.4
+0 - 0.25
+50 - 800
+0.2 - 0.9
+1 - 100
+103 - 1015
+
+0.87
+0.05
+800
+0.58
+63
+1.6 × 108
+
+K
+Z⊙
+cm2 s−1
+
+Notes. Z⊙ is the solar metallicity.
+
+in the upper atmosphere. The production of SO2 is hampered
+by a relatively cold upper atmosphere; a higher temperature or
+higher metallicity would be required to produce an observable
+feature. Methane is largely destroyed via the hot intrinsic temperature and quenched by strong vertical mixing. Altogether,
+these findings provide physical insights to understand the observed spectrum, and are discussed in detail in Sect. 6. It should
+be noted that the parameters used in our VULCAN simulations,
+while obtained from an initial optimisation or set to values that
+are consistent with the retrievals, were not optimised to best fit
+the observed spectrum for each simulation. Thus, the comparison between the VMRs obtained from the retrievals and from
+VULCAN is meant to be informative but should be interpreted with
+caution.
+
+6. Discussion
+6.1. Derived elemental ratios
+
+We used our retrieved molecular abundances to derive three elemental ratios: C/O, C/H, and O/H. For these calculations, we
+used only the abundances of CO2 , CO, and H2 O as these are the
+only species which are confidently constrained. We performed
+this calculation for our ARCiS retrieval on the combined HST
+WFC3 G141 and JWST NIRSpec G395M (TEATRO) spectra. In
+Fig. 9, we compare our derived abundance ratios to those of
+the host star, HAT-P-12, which were reported in Biazzo et al.
+(2022). We acquired these from the Hypatia catalogue (Hinkel
+et al. 2014) and normalised them to the solar abundances from
+Article number, page 10 of 22
+
+Fig. 9. Elemental ratios derived in this work for HAT-P-12 b in comparison to solar values and to those of the host star. The C/H, O/H, and
+(C+O)/H ratios are relative to solar.
+
+Asplund et al. (2009). Hence, our results suggest that the abundances of carbon and oxygen in the atmosphere of the planet
+HAT-P-12 b could be enriched with respect to the prevalence of
+the same species in the host star (i.e. the planet has a superstellar
+metallicity).
+From the TEATRO reduction, the derived C/O ratio is also
+larger than the stellar value and is close to solar. However, using the CASCADe reduction, the retrieved abundances are slightly
+different and the derived C/O ratio in this case is lower (the
+VMRs have 1 σ uncertainties of about one order of magnitude
+so small differences in VMRs have a strong impact on the derived C/O). Given the strong correlations between these ratios,
+and thus the large uncertainties in their values, they should be
+interpreted with caution. Additionally, these data only probe a
+small part of the planet’s atmosphere and therefore the derived
+values may not be representative of the bulk elemental ratios.
+Specifically, the elemental abundances in the upper part of
+the atmosphere are known to be impacted by selective rainout into cloud species. In Fig. 12, we show the condensation
+curves of several potential cloud species together with the P − T
+profile derived from the radiative-convective equilibrium model
+(Sect. 4.2). This plot suggests that at the cloud pressure levels
+inferred from the retrievals, these would be dominated by Na2 S,
+ZnS, and/or NaCl particles. Many more refractory species, such
+as silicates and several oxides, are expected to rain out below
+the observable atmosphere. Indeed, post-processing the model
+with cloud formation according to the concept from Ormel &
+Min (2019) extended for multiple species using the formalism
+of Huang et al. (2024), without taking the radiative feedback of
+the clouds into account, we find that the upper clouds are composed of these three cloud species. It should be stressed that the
+radiative feedback of the clouds themselves might significantly
+alter the P−T profile and by that the condensation pressure of the
+cloud species. Therefore, all interpretations based on the ratios
+derived here should be done cautiously.
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+Fig. 10. VULCAN chemistry results for HAT-P-12 b. The top left panel shows the P − T profile with high intrinsic temperature that results from
+the optimisation procedure described in Sect. 4.2. The other panels show the VMRs of different molecules detected or expected in the NIRSpec
+spectrum, for different metallicities, carbon-to-oxygen ratios, and with or without photochemistry. From dark to light grey, the shaded areas indicate
+respectively the 1, 2, and 3 σ uncertainty intervals of the retrieved atmospheric temperature and of the VMRs for detected species, and the 1, 2,
+and 3 σ upper limits of the VMRs for non-detected species (inferred from the HST + NIRSpec TEATRO spectra and ARCiS retrieval).
+
+6.2. Abundances of CO2 , CO, and H2 O
+
+The P − T profile and resulting VMRs obtained with VULCAN
+are shown in Fig. 10. Models with solar metallicity produce too
+little CO2 by 2 σ and 3 σ with and without photochemistry, respectively, and too little CO and H2 O by 1 σ. With a 10× solar
+metallicity and no photochemistry, the CO and H2 O VMRs are
+well reproduced but the CO2 VMR is too low by 1 σ. Adding
+photochemistry increases the amount of CO2 by one order of
+magnitude in atmospheric layers probed by the observations
+and brings it in line with the retrieved value. This is predominantly due to its photochemical production via the reaction OH +
+CO −−−→ CO2 + H, where OH radicals originate from water pho+ν
+tolysis H2 O −−−→ OH + H and thermolysis H2 O + H −−−→ OH +
+H2 (the relative importance of these two reactions depends on
+the pressure layer). Photochemistry affects only marginally the
+CO and H2 O VMRs for pressures above 10−7 bar.
+Another way to increase the CO2 VMR to fit within 1 σ is to
+turn off photochemistry and increase the metallicity to 60× solar.
+However, with a C/O of 0.25 or 0.50, these simulations yield too
+much CO and/or H2 O by 1 to 2 σ. Increasing the C/O ratio to
+0.75 decreases the H2 O VMR enough to match the observation,
+and also decreases the CO2 VMR; however, the CO VMR is too
+high by 2 σ. Thus, even with a supersolar C/O, such a metallicity as high as 60× solar is not preferred. This shows that the high
+metallicity found by our initial optimisation procedure (Table 1)
+is a direct consequence of not taking into account photochemical
+production of CO2 . We note that the C/O retrieved from TEATRO
+is consistent with 0.5 and 0.75 and that retrieved from CASCADe
+is lower and consistent with 0.25; however, they have large uncertainties. Overall, an atmosphere with a 10× solar metallicity,
+which is close to that of Saturn (Guillot et al. 2023), and produc-
+
+tion of CO2 by photochemistry can best explain our observed
+abundances of CO2 , CO, and H2 O.
+CO2 has been detected in the atmospheres of other gas giant
+exoplanets with JWST (Sect. 1) and its abundance has been used
+to constrain their atmospheric metallicities. However, to what
+extent the CO2 abundance is related to that of other compounds
+and to the overall atmospheric metallicity depends on the assumptions regarding atmospheric chemistry. This study shows
+that the photochemical production of CO2 can increase its abundance significantly and may need to be considered when deriving
+atmospheric metallicities.
+6.3. Sulphur-bearing species
+
+Several studies have found evidence for SO2 , a product of photochemistry, in gas giant exoplanet atmospheres (Sect. 1). In this
+work, we do not see evidence for this molecule. Instead, the retrievals can fit the data without SO2 spectral features, and tentatively with H2 S spectral features. Photolysis can form SO2 by
+destroying H2 S, so in the absence of SO2 , H2 S should remain
+in the atmosphere and should be the dominant sulphur reservoir (e.g. Polman et al. 2023; Tsai et al. 2023). However, H2 S
+is difficult to observe in the NIRSpec spectral range under the
+conditions of HAT-P-12 b, as shown by the synthetic spectra in
+Fig. 11.
+The VULCAN simulations show that the production of SO2
+depends on the temperature in the upper layers, the metallicity,
+the C/O ratio, and the surface gravity when comparing different
+planets. The dominant factor to explain the non-detection of SO2
+for HAT-P-12 b in the NIRSpec range (around 4 µm, Fig. 11)
+seems to be the upper atmosphere temperature. Based on the
+chemical pathways of sulphur species described in Tsai et al.
+Article number, page 11 of 22
+
+A&A proofs: manuscript no. main
+
+Fig. 12. Condensation curves of several potential cloud-forming species
+(thin coloured lines) overplotted on the P − T profile from the radiativeconvective equilibrium model (thick blue line). The condensation
+curves assume a gas with 10× solar metallicity. The shaded areas are
+the cloud pressure one-sigma ranges derived from the retrievals using
+the TEATRO reduction (pink) and the CASCADe reduction (blue).
+
+Fig. 11. Synthetic spectra with grey clouds based on VULCAN chemistry
+models for HAT-P-12 b. From top to bottom, the metallicity is 1, 10, and
+60 times solar. Models with carbon-to-oxygen ratios of 0.25 (orange),
+0.50 (black), and 0.75 (green) with photochemistry (solid lines) and
+without photochemistry (dotted lines) are shown. An offset has been
+applied to the reference radius-pressure points of the model spectra to
+match the observed NIRSpec transit depths, and an offset of 0.09 %
+has been added for visual purposes. The JWST NIRSpec G395M data
+(TEATRO reduction) and the HST WFC3 G141 data are shown in light
+grey. The coloured regions correspond to the contribution of individual
+species to the model spectrum with C/O of 0.50 and photochemistry,
+which is also superimposed on the data.
+
+(2023), we investigated different reactions that lead to SO2 formation. Consistent with the findings of Tsai et al. (2023), we
+find that the reaction that converts H2 O into OH radicals via
+thermal dissociation (H2 O + H ←−−→ OH + H2 ) is slower by
+one to four orders of magnitude at our retrieved temperature of
+500 K compared to simulations with warmer upper layers of 600
+to 800 K. This puts a significant constraint on the OH availability
+for subsequent SO2 formation (Fig. H.1). On the other hand, we
+find that H2 O photodissociation is efficient over a broader pressure range in the 500 K atmosphere model compared to those
+at 700 − 800 K, up to pressures of 10−3 and 10−5 bar respectively (for models with a 10× solar metallicity, a C/O of 0.5, with
+photochemistry), because the UV radiation penetrates to higher
+pressures and there is more H2 O available. In the 500 K atmosphere model, the main OH source is H2 O photolysis at pressures below 10−5 bar, H2 O thermolysis slightly dominates over
+photolysis at pressures between 10−5 and 10−3 bar (although it
+varies with pressure), and thermolysis dominates at pressures
+above 10−3 bar. Some of the OH that is freed by H2 O photolysis reacts with H2 to form H2 O again. We find that SO2 is produced from OH and H2 S but not in a quantity that is enough to
+Article number, page 12 of 22
+
+be detected. A warmer temperature would increase the amount
+of available OH to form SO2 . Considering the potential bias in
+1D models (Sect. 5.4.1), upper atmospheric temperatures higher
+by 200 or 300 K (i.e. 700 or 800 K) would increase the SO2
+VMR and bring it close to its 1.5 or 2 σ detection limit, respectively (Figs. H.1 and 10), thus these higher temperatures are also
+marginally consistent with the non-detection of SO2 . According
+to these models, a temperature above ∼800 K would be required
+to be able to detect SO2 at 4 µm.
+Regarding metallicity, simulations including photochemistry
+show that a solar or 10× solar metallicity does not produce a significant SO2 feature. A higher metallicity (e.g. 60× solar) and a
+solar or subsolar C/O ratio are required to have enough available
+oxygen to potentially produce a detectable SO2 feature, with a
+VMR around its retrieved 3 σ upper limit (Fig. 10 and 11). The
+fact that SO2 is not detected in the observed spectrum might be
+another indication that a 60× solar metallicity is too high, although a high C/O ratio (e.g. 0.75) is also a possible explanation
+as it suppresses the SO2 feature even with a 60× solar metallicity.
+At such a high C/O, most oxygen is locked up in CO, which reduces its availability for SO2 . However, this combination of high
+metallicity and high C/O conflicts with retrieved abundances for
+CO and CH4 . These results differ from WASP-107 b where SO2
+was prominent at 10× solar metallicity (Dyrek et al. 2024), but
+the retrieved temperature was in the range 720 − 850 K and its
+surface gravity is 1.8 times lower (which increases the amplitudes of spectral features observed in transmission, but also decreases the pressures at which the UV radiation can penetrate,
+see Baeyens et al. 2022b).
+In our synthetic spectra in Fig. 11, H2 S does not contribute
+strongly to the NIRSpec spectrum (even without photochemistry), and the different inference on H2 S from both data reductions precludes from providing a strong constraint on this
+species. In these models, the H2 S feature around 3.8 µm starts
+being noticeable at high metallicities (at least 10× solar). Further
+data with MIRI LRS, which probes spectral regions that contain
+stronger H2 S and SO2 features (Polman et al. 2023; Dyrek et al.
+2024) should provide stricter constraints on the presence of these
+species (Bouwman et al. in prep.).
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+6.4. Absence of methane
+
+Across all our atmospheric retrievals, no evidence is found for
+CH4 . Instead, each places an upper bound on the abundance of
+this molecule. For our standard retrieval, the 3 σ upper bound of
+the abundance of methane is log10 (VMR) = −5.73 and the other
+joint HST and JWST retrievals give similar values (Fig. 7, Table E). Given the planet’s equilibrium temperature and its apparent supersolar metallicity (Sect. 6.1), one would expect methane
+to be prevalent throughout the atmosphere. If the planet’s atmosphere were in chemical equilibrium, the methane abundance
+could be diminished by a low metallicity, a high temperature
+in the upper layers, or a low C/O ratio. A low metallicity or a
+high temperature would contrast with the results of our retrievals
+(Figs. 9 and C.1). The retrieved upper atmospheric temperature
+(∼500 K) would have to be severely underestimated (Sect. 5.4.1)
+if the actual temperature were high enough (≳ 1000 K) to explain the low methane abundance. Therefore, the non-detection
+of methane may be suggestive of disequilibrium chemistry in
+the atmospheric layers probed by these data. The retrievals find
+a wide range of possible C/O ratios, thus a potentially low value
+(e.g. 0.25 or even lower as found by the retrieval from CASCADe)
+could also play a role.
+In the VULCAN simulations, we adopted a moderate to high
+eddy diffusion coefficient Kzz and a P − T structure with high
+intrinsic temperature to lower the available methane in the
+quenched atmosphere (Fortney et al. 2020; Dyrek et al. 2024).
+We find that CH4 is photochemically destroyed in the high atmosphere by reacting with hydrogen (H + CH4 −−−→ CH3 +
+H2 ). Nevertheless, a methane feature remains in the simulated
+spectra (Fig. 11) and its abundance is on the high end of the retrieval results: for C/O ratios of 0.25 and 0.5, its VMR is around
+the 2 σ and 3 σ upper limit obtained from the retrievals, respectively, and for a C/O of 0.75 it is higher than the 3 σ upper
+limit (Fig. 10). A lower T int (Sect. 5.4.2) would increase the
+methane abundance. On the other hand, unfavourable noise may
+hinder its detection. Overall, methane seems to be lacking. As
+a comparison, methane was detected in other warm gas giants:
+WASP-107 b with a VMR of 10−6 that is close to the 3 σ upper limit we find for HAT-P-12 b, and WASP-80 b with a larger
+VMR of 10−4 (Sing et al. 2024; Welbanks et al. 2024; Bell et al.
+2023).
+Mechanisms not included in our VULCAN simulations seem
+necessary to explain the apparent depletion of methane. The
+Kzz parametrisation assumes that atmospheric mixing mimics
+diffusion. In our VULCAN models, CH4 is quenched at pressures around one bar. High intrinsic temperatures can push the
+radiative-convective boundary to such low pressures (e.g. Thorngren et al. 2019) and convective mixing could quench CH4 even
+deeper in the atmosphere. Including convective mixing in future models would help us determine the causes of the CH4
+depletion; a first step could be to increase Kzz at the radiativeconvective boundary. Horizontal mixing from the equatorial jet
+stream could also push CH4 towards the dayside, where higher
+temperatures would facilitate its elimination. This mechanism
+has been invoked to explain the lack of methane on the nightside
+of WASP-43 b (Bell et al. 2024). Our models are 1D and do not
+include horizontal mixing. The spectrum shown here probes the
+terminator regions, both morning and evening, and HAT-P-12 b
+has a lower T eq than WASP-43 b (∼955 K and ∼1400 K, respectively). Simulations by Baeyens et al. (2021, 2022a) based on a
+large grid of GCMs and pseudo-2D chemical kinetics show that
+such horizontal mixing has little impact on the overall CH4 abundance for planets below T eff ∼ 1400 K, whereas a reduction of
+
+CH4 occurs above that T eff . Thus, we expect horizontal mixing
+to be a secondary effect for HAT-P-12 b. Our results can be compared to those obtained for WASP-107 b, where the low methane
+abundance points to a high interior temperature in combination
+with strong vertical mixing (Dyrek et al. 2024; Sing et al. 2024;
+Welbanks et al. 2024). For WASP-107 b, the 1D approach is
+also justified because the day−night temperature gradient and
+resulting jet stream for T eff ∼ 750 K planets are expected to be
+small. These hot interior temperatures could also contribute to a
+planet’s inflation (e.g. Sainsbury-Martinez et al. 2019; Komacek
+et al. 2020; Sarkis et al. 2021).
+Our retrievals indicate the presence of clouds at low pressures. In their study on the role of clouds on the depletion of methane in the atmospheres of irradiated exoplanets,
+Molaverdikhani et al. (2020) found that methane is depleted
+rather than obscured by clouds. This depletion is caused by excess heating by clouds that releases oxygen from condensates
+and accelerates the formation of water instead of methane, the
+carbon being captured to form CO2 and CO. In their cloudy and
+cold atmosphere models (T = 800 K), methane vanishes at relatively low C/O ratios (≲ 0.6). For a solar metallicity, this requires a low sedimentation factor ( fsed ≲ 1), which is consistent
+with the log( fsed ) = −0.98+0.22
+−0.30 reported by Yan et al. (2020) for
+HAT-P-12 b. This heating is also more efficient when the metallicity is high. Given the tentative close-to-solar C/O ratio and supersolar metallicity inferred for the atmosphere of HAT-P-12 b,
+this process may play a role in the non-detection of methane,
+and potentially in that of WASP-107 b where silicate clouds have
+been detected (Dyrek et al. 2024).
+The NIRISS SOSS wavelength range (0.6–2.8 µm) contains
+several potential CH4 bands, so the HAT-P-12 b NIRISS spectrum should provide further constraints on the abundance of this
+species (Heinke et al. in prep.).
+
+6.5. Formation of HAT-P-12 b
+
+Comparing the metallicity and C/O ratio of planets and exoplanets to those of their host star provides clues to constrain their
+formation in the protoplanetary disk (e.g. Öberg et al. 2011; Fortney et al. 2013; Madhusudhan et al. 2017; Mollière et al. 2022).
+The tentative superstellar metallicity of HAT-P-12 b may indicate that the accretion was dominated by solids, which should
+yield a substellar C/O ratio (e.g. Öberg et al. 2011; Madhusudhan et al. 2014, 2017; Mordasini et al. 2016). Alternatively, pebble drift and evaporation can lead to superstellar enrichment
+of the gas, and to C/O ratios that can be superstellar (Booth
+et al. 2017; Schneider & Bitsch 2021a,b; Mollière et al. 2022).
+As noted in Mollière et al. (2022), superstellar enrichment and
+superstellar C/O ratio are difficult to explain without considering pebble evaporation. A superstellar metallicity and superstellar C/O ratio for HAT-P-12 b (as retrieved from TEATRO but
+not from CASCADe) would indicate that pebble evaporation may
+have played a role during its formation. The composition and
+transport of cold planetesimals in the protosolar nebula have
+also been extensively studied to explain the supersolar metallicity of Jupiter and Saturn, and formation scenarios that result
+in supersolar C/O ratios have been developed (Sect. 4 of Cavalié et al. 2024, and references therein). Tighter measurements
+of the metallicity and C/O ratio of HAT-P-12 b are necessary to
+investigate which mechanisms may have been dominant in its
+formation.
+Article number, page 13 of 22
+
+A&A proofs: manuscript no. main
+
+6.6. Information content of NIRSpec G395M
+
+Our retrievals based solely on the JWST NIRSpec G395M spectrum suggest that data from this instrument and grating alone
+are not sufficient to robustly determine the chemical composition of HAT-P-12 b. While the CO2 feature is clearly visible by
+eye, the retrievals on the TEATRO and CASCADe reductions do not
+properly constrain the abundances and the results greatly differ
+between them (Figs. 7 and F.1). Previous studies have shown the
+presence of H2 O in the atmosphere of HAT-P-12 b (e.g. Wong
+et al. 2020; Tsiaras et al. 2018; Edwards et al. 2023). Both CO
+and H2 O are strongly detected and their abundances are consistent once the HST spectrum is included in the retrieval. On the
+other hand, the H2 S discrepancy remains. These results suggest
+that having spectral data at shorter wavelengths, in addition to
+NIRSpec G395M data, is crucial to constrain the chemical composition in the presence of clouds or other opacities (e.g. H2 S)
+which can attenuate the retrieved H2 O feature at 3.5–4.0 µm (see
+also Constantinou et al. 2023). Nevertheless, in other cases, HST
+WFC3 data can have a less drastic impact on the retrieved water
+abundance (e.g. Edwards & Changeat 2024).
+
+7. Conclusion
+This study presents the near-infrared transmission spectrum
+of HAT-P-12 b obtained with JWST NIRSpec G395M. By
+analysing it in combination with the HST WFC3 G141 spectrum, we found strong evidence for three species: CO2 , CO,
+and H2 O. We placed constraints on their abundances and interpreted them in the light of chemical model simulations. Our
+analysis suggests that HAT-P-12 b has elemental abundances of
+C and O greater than the stellar values, while the C/O ratio is not
+well constrained. When including photochemistry in the chemical models, the amount of CO2 increases by one order of magnitude in the pressure range probed by these observations, and
+a 10× solar metallicity is enough to explain its mixing ratio;
+a very high metallicity (e.g. 60× solar) is no longer necessary.
+This shows that metallicities derived from near-infrared spectra
+showing CO2 may need to account for its photochemical production pathways. This may impact further studies exploring massmetallicity trends, linking exoplanet atmospheres to their interior
+properties, and to their formation history (Mordasini et al. 2016;
+Mollière et al. 2022; Bean et al. 2023; Edwards et al. 2023).
+The two reductions of the NIRSpec data led to differing results for H2 S. Atmospheric modelling on one reduction tentatively suggests the presence of this species, while the other does
+not. In both cases the best-fit model is an accurate representation
+of the data, with a reduced chi-square close to unity. The cause of
+this discrepancy has not yet been identified and is left for further
+investigation. Methane was not detected and all retrievals rule
+out high abundances of this molecule, which could be due to
+a hot interior temperature and strong vertical mixing, although
+the required internal heat would be difficult to explain. A low
+C/O ratio (e.g. < 0.25) could also decrease the abundance of
+methane. Photolysis as modelled by VULCAN seems insufficient.
+Overall, additional mechanisms could be necessary to fully explain the methane depletion. SO2 was not detected, and we find
+that a low upper atmosphere temperature limits the production of
+this species (although the low temperature found by the 1D retrievals should be taken with caution). Other factors could reduce
+the amount of SO2 , such as a low metallicity, no photochemistry
+(both of which are not favoured by our analysis), or a high C/O
+ratio (which would make the methane depletion even harder to
+explain). The presence of clouds is inferred at pressures from a
+Article number, page 14 of 22
+
+few to a few hundred millibars depending on the data reduction
+employed; these clouds could be dominated by Na2 S, ZnS, or
+NaCl particles. Clouds may also play a role in the non-detection
+of methane.
+This study will be continued after including the upcoming
+JWST MIRI and NIRISS transmission spectra of HAT-P-12 b:
+MIRI LRS should provide tighter constraints on the presence of
+SO2 and H2 S, and NIRISS SOSS on the presence of methane,
+water, and clouds (Bouwman et al. in prep., Heinke et al. in
+prep.). Extracting the morning and evening terminator transmission spectra from the NIRSpec data would show how the atmospheric properties vary between the two limbs, and may shed
+light on the 1D retrieval results obtained here. Altogether, these
+spectra should provide tighter constraints on the metallicity, elemental abundances, C/O ratio, and chemical processes at play
+in the atmosphere of HAT-P-12 b, and would help us understand
+the formation mechanisms of the planet.
+Acknowledgements. TK acknowledges funding from the KU Leuven Interdisciplinary Grant (IDN/19/028). P.-O.L., A.B., C.C., A.C., R.G., and D.R. acknowledge funding support from CNES. JPP acknowledges financial support
+from the UK Science and Technology Facilities Council, and the UK Space
+Agency. This project has received funding from the European Union’s Horizon
+2020 research and innovation programme under the Marie Sklodowska-Curie
+grant agreement no. 860470 (MC-ITN CHAMELEON). MPIA acknowledges
+support from the Federal Ministry of Economy (BMWi) through the German
+Space Agency (DLR) and the Max Planck Society. BV, OA, IA, and PR thank
+the European Space Agency (ESA) and the Belgian Federal Science Policy Office (BELSPO) for their support in the framework of the PRODEX Programme.
+OA is a Senior Research Associate of the Fonds de la Recherche Scientifique
+– FNRS. DB is supported by Spanish MCIN/AEI/10.13039/501100011033
+grant PID2019-107061GB-C61 and No. MDM-2017-0737. LD acknowledges
+funding from the KU Leuven Interdisciplinary Grant (IDN/19/028), the European Union H2020-MSCA-ITN-2019 under Grant no. 860470 (CHAMELEON)
+and the FWO research grant G086217N. GO acknowledges support from the
+Swedish National Space Board and the Knut and Alice Wallenberg Foundation. PP thanks the Swiss National Science Foundation (SNSF) for financial
+support under grant number 200020_200399. LC acknowledges support by
+grant PIB2021-127718NB-100 from the Spanish Ministry of Science and Innovation/State Agency of Research MCIN/AEI/10.13039/501100011033. Support from SNSA is acknowledged. TPR acknowledges support from the ERC
+through grant no. 743029 EASY. EvD acknowledges support from A-ERC grant
+101019751 MOLDISK. This work is based on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The data were obtained from
+the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-03127 for JWST. These observations are associated with program #1281. This research is based on observations
+made with the NASA/ESA Hubble Space Telescope obtained from the Space
+Telescope Science Institute, which is operated by the Association of Universities
+for Research in Astronomy, Inc., under NASA contract NAS 5–26555. These
+observations are associated with program 14260.
+
+References
+Abel, M., Frommhold, L., Li, X., & Hunt, K. L. 2011, The Journal of Physical
+Chemistry A, 115, 6805
+Abel, M., Frommhold, L., Li, X., & Hunt, K. L. 2012, The Journal of chemical
+physics, 136, 044319
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023, Nature, 614, 653
+Al-Refaie, A. F., Changeat, Q., Waldmann, I. P., & Tinetti, G. 2021, ApJ, 917,
+37
+Albert, L., Lafrenière, D., René, D., et al. 2023, PASP, 135, 075001
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023, Nature, 614, 664
+Alexoudi, X., Mallonn, M., von Essen, C., et al. 2018, A&A, 620, A142
+Anderson, D. R., Collier Cameron, A., Delrez, L., et al. 2017, A&A, 604, A110
+Andrae, R., Schulze-Hartung, T., & Melchior, P. 2010, arXiv e-prints,
+arXiv:1012.3754
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009, ARA&A, 47, 481
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., & Naumenko, O. V. 2016,
+MNRAS, 460, 4063
+Baeyens, R., Decin, L., Carone, L., et al. 2021, MNRAS, 505, 5603
+Baeyens, R., Decin, L., Carone, L., et al. 2022a, MNRAS, 515, 1839
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+Baeyens, R., Konings, T., Venot, O., Carone, L., & Decin, L. 2022b, MNRAS,
+512, 4877
+Barman, T. S., Macintosh, B., Konopacky, Q. M., & Marois, C. 2011, ApJ, 733,
+65
+Barstow, J. K., Aigrain, S., Irwin, P. G. J., & Sing, D. K. 2017, ApJ, 834, 50
+Barstow, J. K., Changeat, Q., Chubb, K. L., et al. 2022, Experimental Astronomy,
+53, 447
+Bean, J. L., Xue, Q., August, P. C., et al. 2023, Nature, 618, 43
+Beaulieu, J. P., Tinetti, G., Kipping, D. M., et al. 2011, ApJ, 731, 16
+Behr, P. R., France, K., Brown, A., et al. 2023, AJ, 166, 35
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024, Nature Astronomy, 8, 879
+Bell, T. J., Welbanks, L., Schlawin, E., et al. 2023, Nature, 623, 709
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al. 2024, arXiv e-prints,
+arXiv:2403.03325
+Benneke, B. & Seager, S. 2013, ApJ, 778, 153
+Bézard, B., Charnay, B., & Blain, D. 2022, Nature Astronomy, 6, 537
+Biazzo, K., D’Orazi, V., Desidera, S., et al. 2022, A&A, 664, A161
+Birkmann, S. M., Ferruit, P., Giardino, G., et al. 2022, A&A, 661, A83
+Böker, T., Beck, T. L., Birkmann, S. M., et al. 2023, PASP, 135, 038001
+Bonomo, A. S., Desidera, S., Benatti, S., et al. 2017, A&A, 602, A107
+Booth, R. A., Clarke, C. J., Madhusudhan, N., & Ilee, J. D. 2017, MNRAS, 469,
+3994
+Bouwman, J., Kendrew, S., Greene, T. P., et al. 2023, PASP, 135, 038002
+Brogi, M., Snellen, I. A. G., de Kok, R. J., et al. 2012, Nature, 486, 502
+Buchner, J., Georgakakis, A., Nandra, K., et al. 2014, A&A, 564, A125
+Cabot, S. H. C., Madhusudhan, N., Constantinou, S., et al. 2024, ApJ, 966, L10
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, A&A, 623, A161
+Carone, L., Mollière, P., Zhou, Y., et al. 2021, A&A, 646, A168
+Cavalié, T., Lunine, J., Mousis, O., & Hueso, R. 2024, Space Sci. Rev., 220, 8
+Chiavassa, A., Casagrande, L., Collet, R., et al. 2018, A&A, 611, A11
+Chubb, K. L. & Min, M. 2022, A&A, 665, A2
+Chubb, K. L., Rocchetto, M., Yurchenko, S. N., et al. 2021, A&A, 646, A21
+Constantinou, S., Madhusudhan, N., & Gandhi, S. 2023, ApJ, 943, L10
+CRDS developers. 2022, CRDS: Calibration Reference Data System for HST
+and JWST
+Cubillos, P. & Blecic, J. 2021a, Pyrat Bay: Python Radiative Transfer
+in a Bayesian framework, Astrophysics Source Code Library, record
+ascl:2105.017
+Cubillos, P. E. & Blecic, J. 2021b, MNRAS, 505, 2675
+Cutri, R. M., Skrutskie, M. F., van Dyk, S., et al. 2003, VizieR Online Data
+Catalog, II/246
+de Kok, R. J., Brogi, M., Snellen, I. A. G., et al. 2013, A&A, 554, A82
+Deibert, E. K., de Mooij, E. J. W., Jayawardhana, R., et al. 2019, AJ, 157, 58
+Doyon, R., Hutchings, J. B., Beaulieu, M., et al. 2012, in Society of PhotoOptical Instrumentation Engineers (SPIE) Conference Series, Vol. 8442,
+Space Telescopes and Instrumentation 2012: Optical, Infrared, and Millimeter Wave, ed. M. C. Clampin, G. G. Fazio, H. A. MacEwen, & J. Oschmann,
+Jacobus M., 84422R
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51
+Edwards, B. & Changeat, Q. 2024, ApJ, 962, L30
+Edwards, B., Changeat, Q., Tsiaras, A., et al. 2023, ApJS, 269, 31
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024, Nature, 632, 1017
+Espinoza, N., Úbeda, L., Birkmann, S. M., et al. 2023, PASP, 135, 018002
+Evans-Soma, T. M., Sing, D. K., Barstow, J. K., et al. 2025, Nature Astronomy,
+9, 845
+Feroz, F., Hobson, M. P., & Bridges, M. 2009, MNRAS, 398, 1601
+Fisher, C. & Heng, K. 2018, MNRAS, 481, 4698
+Fletcher, L. N., Gustafsson, M., & Orton, G. S. 2018, The Astrophysical Journal
+Supplement Series, 235, 24
+Foreman-Mackey, D., Luger, R., Agol, E., et al. 2021, The Journal of Open
+Source Software, 6, 3285
+Foreman-Mackey, D., Savel, A., Luger, R., et al. 2021, exoplanet-dev/exoplanet
+v0.5.1
+Fortney, J. J. 2018, Modeling Exoplanetary Atmospheres: An Overview, ed.
+V. Bozza, L. Mancini, & A. Sozzetti (Cham: Springer International Publishing), 51–88
+Fortney, J. J., Dawson, R. I., & Komacek, T. D. 2021, Journal of Geophysical
+Research (Planets), 126, e06629
+Fortney, J. J., Mordasini, C., Nettelmann, N., et al. 2013, ApJ, 775, 80
+Fortney, J. J., Visscher, C., Marley, M. S., et al. 2020, AJ, 160, 288
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016, A&A, 595, A1
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2023, A&A, 674, A1
+Gordon, K. D., Bohlin, R., Sloan, G. C., et al. 2022, The Astronomical Journal,
+163, 267
+Guillot, T. 2010, A&A, 520, A27
+Guillot, T., Fletcher, L. N., Helled, R., et al. 2023, in Astronomical Society of
+the Pacific Conference Series, Vol. 534, Protostars and Planets VII, ed. S. Inutsuka, Y. Aikawa, T. Muto, K. Tomida, & M. Tamura, 947
+Guillot, T. & Showman, A. P. 2002, A&A, 385, 156
+Guilluy, G., Sozzetti, A., Brogi, M., et al. 2019, A&A, 625, A107
+
+Hartman, J. D., Bakos, G. Á., Torres, G., et al. 2009, ApJ, 706, 785
+Henning, T., Kamp, I., Samland, M., et al. 2024, PASP, 136, 054302
+Hinkel, N. R., Timmes, F. X., Young, P. A., Pagano, M. D., & Turnbull, M. C.
+2014, AJ, 148, 54
+Hobbs, R., Rimmer, P. B., Shorttle, O., & Madhusudhan, N. 2021, MNRAS, 506,
+3186
+Huang, H., Ormel, C. W., & Min, M. 2024, A&A, 691, A291
+Jakobsen, P., Ferruit, P., Alves de Oliveira, C., et al. 2022, A&A, 661, A80
+Janson, M., Brandt, T. D., Kuzuhara, M., et al. 2013, ApJ, 778, L4
+Jermyn, A. S., Tout, C. A., & Ogilvie, G. I. 2017, MNRAS, 469, 1768
+Jiang, C., Chen, G., Pallé, E., et al. 2021, A&A, 656, A114
+JWST calibration pipeline developers. 2022, jwst: Python library for science observations from the James Webb Space Telescope
+JWST Transiting Exoplanet Community Early Release Science Team, Ahrer, E.M., Alderson, L., et al. 2023, Nature, 614, 649
+Kataria, T., Sing, D. K., Lewis, N. K., et al. 2016, ApJ, 821, 9
+Kawashima, Y. & Min, M. 2021, A&A, 656, A90
+Kendrew, S., Scheithauer, S., Bouchet, P., et al. 2015, PASP, 127, 623
+Knutson, H. A., Fulton, B. J., Montet, B. T., et al. 2014, ApJ, 785, 126
+Kokori, A., Tsiaras, A., Edwards, B., et al. 2022, ApJS, 258, 40
+Komacek, T. D., Thorngren, D. P., Lopez, E. D., & Ginzburg, S. 2020, ApJ, 893,
+36
+Konopacky, Q. M., Barman, T. S., Macintosh, B. A., & Marois, C. 2013, Science,
+339, 1398
+Lainey, V., Jacobson, R. A., Tajeddine, R., et al. 2017, Icarus, 281, 286
+Leconte, J., Chabrier, G., Baraffe, I., & Levrard, B. 2010, A&A, 516, A64
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, The Astrophysical Journal
+Supplement Series, 216, 15
+Line, M. R., Knutson, H., Deming, D., Wilkins, A., & Desert, J.-M. 2013, ApJ,
+778, 183
+Line, M. R., Liang, M. C., & Yung, Y. L. 2010, ApJ, 717, 496
+MacDonald, R. J., Goyal, J. M., & Lewis, N. K. 2020, ApJ, 893, L43
+Madhusudhan, N. 2019, ARA&A, 57, 617
+Madhusudhan, N., Amin, M. A., & Kennedy, G. M. 2014, ApJ, 794, L12
+Madhusudhan, N., Bitsch, B., Johansen, A., & Eriksson, L. 2017, MNRAS, 469,
+4102
+Madhusudhan, N., Sarkar, S., Constantinou, S., et al. 2023, ApJ, 956, L13
+Mallonn, M., Nascimbeni, V., Weingrill, J., et al. 2015, A&A, 583, A138
+Mancini, L., Esposito, M., Covino, E., et al. 2018, A&A, 613, A41
+McCullough, P. & MacKenty, J. 2012, Considerations for using Spatial Scans
+with WFC3, Instrument Science Report WFC3 2012-08, 17 pages
+Min, M., Ormel, C. W., Chubb, K., Helling, C., & Kawashima, Y. 2020, A&A,
+642, A28
+Molaverdikhani, K., Henning, T., & Mollière, P. 2019a, ApJ, 883, 194
+Molaverdikhani, K., Henning, T., & Mollière, P. 2019b, ApJ, 873, 32
+Molaverdikhani, K., Henning, T., & Mollière, P. 2020, ApJ, 899, 53
+Mollière, P., Molyarova, T., Bitsch, B., et al. 2022, ApJ, 934, 74
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019, A&A, 627, A67
+Mordasini, C., van Boekel, R., Mollière, P., Henning, T., & Benneke, B. 2016,
+ApJ, 832, 41
+Morello, G., Claret, A., Martin-Lagarde, M., et al. 2020a, The Journal of Open
+Source Software, 5, 1834
+Morello, G., Claret, A., Martin-Lagarde, M., et al. 2020b, AJ, 159, 75
+Moses, J. I., Visscher, C., Fortney, J. J., et al. 2011, ApJ, 737, 15
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJ, 743, L16
+Ormel, C. W. & Min, M. 2019, A&A, 622, A121
+Panek, E., Beaulieu, J. P., Drossart, P., et al. 2023, A&A, 677, A51
+Pinhas, A., Madhusudhan, N., Gandhi, S., & MacDonald, R. 2019, MNRAS,
+482, 1485
+Pinhas, A., Rackham, B. V., Madhusudhan, N., & Apai, D. 2018, MNRAS, 480,
+5314
+Pluriel, W., Zingales, T., Leconte, J., & Parmentier, V. 2020, A&A, 636, A66
+Polman, J., Waters, L. B. F. M., Min, M., Miguel, Y., & Khorshid, N. 2023, A&A,
+670, A161
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al. 2018, Monthly Notices of
+the Royal Astronomical Society, 480, 2597
+Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024, Nature, 626, 979
+Rieke, G. H., Wright, G. S., Böker, T., et al. 2015, PASP, 127, 584
+Rustamkulov, Z., Sing, D. K., Liu, R., & Wang, A. 2022, The Astrophysical
+Journal Letters, 928, L7
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023, Nature, 614, 659
+Sainsbury-Martinez, F., Wang, P., Fromang, S., et al. 2019, A&A, 632, A114
+Salvatier, J., Wiecki, T. V., & Fonnesbeck, C. 2016, PeerJ Comput. Sci., 2:e55
+Sarkis, P., Mordasini, C., Henning, T., Marleau, G. D., & Mollière, P. 2021,
+A&A, 645, A79
+Schneider, A. D. & Bitsch, B. 2021a, A&A, 654, A71
+Schneider, A. D. & Bitsch, B. 2021b, A&A, 654, A72
+Sing, D. K., Fortney, J. J., Nikolov, N., et al. 2016, Nature, 529, 59
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024, Nature, 630, 831
+Skaf, N., Bieger, M. F., Edwards, B., et al. 2020, AJ, 160, 109
+
+Article number, page 15 of 22
+
+A&A proofs: manuscript no. main
+Snellen, I. A. G., Brandl, B. R., de Kok, R. J., et al. 2014, Nature, 509, 63
+Snellen, I. A. G., de Kok, R. J., de Mooij, E. J. W., & Albrecht, S. 2010, Nature,
+465, 1049
+Thorngren, D., Gao, P., & Fortney, J. J. 2019, ApJ, 884, L6
+Thorngren, D., Gao, P., & Fortney, J. J. 2020, ApJ, 889, L39
+Thorngren, D. P., Fortney, J. J., Lopez, E. D., Berger, T. A., & Huber, D. 2021,
+ApJ, 909, L16
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023, Nature, 617, 483
+Tsai, S.-M., Lyons, J. R., Grosheintz, L., et al. 2017, ApJS, 228, 20
+Tsai, S.-M., Malik, M., Kitzmann, D., et al. 2021, ApJ, 923, 264
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, AJ, 155, 156
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al. 2016, MNRAS, 459,
+3890
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, Nature, 630, 836
+Wong, I., Benneke, B., Gao, P., et al. 2020, AJ, 159, 234
+Wright, G. S., Wright, D., Goodson, G. B., et al. 2015, PASP, 127, 595
+Xue, Q., Bean, J. L., Zhang, M., et al. 2024, ApJ, 963, L5
+Yan, F., Espinoza, N., Molaverdikhani, K., et al. 2020, A&A, 642, A98
+Yip, K. H., Changeat, Q., Edwards, B., et al. 2021, AJ, 161, 4
+Yurchenko, S. N., Amundsen, D. S., Tennyson, J., & Waldmann, I. P. 2017,
+A&A, 605, A95
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., & Tennyson, J. 2020, MNRAS, 496, 5282
+Zhang, Y., Snellen, I. A. G., Bohn, A. J., et al. 2021, Nature, 595, 370
+1
+
+Leiden Observatory, Leiden University, P.O. Box 9513, 2300 RA
+Leiden, The Netherlands
+e-mail: crouzet@strw.leidenuniv.nl
+2
+Kapteyn Astronomical Institute, University of Groningen, P.O. Box
+800, 9700 AV Groningen, The Netherlands
+3
+SRON Netherlands Institute for Space Research, Niels Bohrweg 4,
+2333 CA Leiden, The Netherlands
+4
+Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, 3001
+Leuven, Belgium
+5
+Max-Planck-Institut für Astronomie (MPIA), Königstuhl 17, 69117
+Heidelberg, Germany
+6
+Université Paris-Saclay, Université Paris Cité, CEA, CNRS, AIM,
+F-91191 Gif-sur-Yvette, France
+7
+Department of Astrophysics/IMAPP, Radboud University, PO Box
+9010, 6500 GL Nijmegen, The Netherlands
+8
+School of Physics & Astronomy, Space Park Leicester, University
+of Leicester, 92 Corporation Road, Leicester, LE4 5SP, UK
+9
+School of GeoSciences, University of Edinburgh, Edinburgh, EH9
+3FF, UK
+10
+Centre for Exoplanet Science, University of Edinburgh, Edinburgh,
+EH9 3FD, UK
+11
+Department of Astrophysics, University of Vienna, Türkenschanzstr.
+17, 1180 Vienna, Austria
+12
+ETH Zürich, Institute for Particle Physics and Astrophysics,
+Wolfgang-Pauli-Str. 27, 8093 Zürich, Switzerland
+13
+STAR Institute, Université de Liège, Allée du Six Août 19c, 4000
+Liège, Belgium
+14
+Centro de Astrobiología (CAB), CSIC-INTA, ESAC Campus,
+Camino Bajo del Castillo s/n, 28692 Villanueva de la Cañada,
+Madrid, Spain
+15
+LESIA, Observatoire de Paris, Université PSL, CNRS, Sorbonne
+Université, Université de Paris Cité, 5 place Jules Janssen, 92195
+Meudon, France
+16
+Université Paris-Saclay, CEA, IRFU, 91191, Gif-sur-Yvette, France
+17
+LERMA, Observatoire de Paris, Université PSL, CNRS, Sorbonne
+Université, Paris, France
+18
+UK Astronomy Technology Centre, Royal Observatory Edinburgh,
+Blackford Hill, Edinburgh EH9 3HJ, UK
+19
+SRON Netherlands Institute for Space Research, PO Box 800, 9700
+AV, Groningen, The Netherlands
+20
+Department of Astronomy, Stockholm University, AlbaNova University Center, 106 91 Stockholm, Sweden
+21
+Department of Astrophysics, American Museum of Natural History,
+New York, NY 10024, USA
+22
+Centro de Astrobiología (CAB, CSIC-INTA), Carretera de Ajalvir,
+8850 Torrejón de Ardoz, Madrid, Spain
+23
+Department of Astronomy, Oskar Klein Centre, Stockholm University, 106 91 Stockholm, Sweden
+24
+School of Cosmic Physics, Dublin Institute for Advanced Studies,
+31 Fitzwilliam Place, Dublin, D02 XF86, Ireland
+Article number, page 16 of 22
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+Appendix A: System parameters
+Table A.1. Parameters of the HAT-P-12 system obtained from the literature and from the white light curve fits with both reduction methods.
+
+Parameter
+Star
+Gaia DR3 source ID
+RA
+Dec
+d
+K mag
+T eff
+log g⋆
+[Fe/H]
+M⋆
+R⋆
+u1
+u2
+Planet
+P
+T0
+a/R⋆
+Rp /R⋆
+a
+Rp
+b
+i
+Mp
+T eq
+
+Unit
+
+J2016.0
+J2016.0
+pc
+K
+[g cm−2 ]
+dex
+M⊙
+R⊙
+
+day
+BJD (TDB)
+
+au
+RJup
+deg
+MJup
+K
+
+Value
+
+Ref.
+
+1499514786891168640
+13:57:33.269
++43:29:35.894
+141.1859
+10.108 ± 0.016
+4665 ± 45
+4.614 ± 0.012
+−0.20 ± 0.09
+0.691 ± 0.032
+0.679 ± 0.012
+0.123 ± 0.023
+0.179 ± 0.050
+
+1, 2
+1, 2
+1, 2
+1, 2
+3
+4
+4
+4
+4
+4
+5
+5
+
+TEATRO
+CASCADe
+3.21305751
+3.21305992
+2459987.425609 ± 0.000023
+–
+11.93
+11.72
+0.13657 ± 0.00022
+0.13730 ± 0.00006
+0.03767
+0.037
+0.9024 ± 0.0014
+0.9072 ± 0.0004
+0.082 ± 0.022
+0.225
+89.62 ± 0.10
+88.9
+0.201 ± 0.011
+955 ± 11
+
+6, 4
+4, 7
+4, 7
+
+4
+4
+
+Notes. 1. Gaia Collaboration et al. (2016) 2. Gaia Collaboration et al. (2023) 3. Cutri et al. (2003) 4. Mancini et al. (2018) 5. This work (TEATRO)
+6. Kokori et al. (2022) 7. This work (CASCADe). d is the distance. The limb-darkening coefficients u1 , u2 are in the NIRSpec G395M bandpass. b
+is the impact parameter. a/R⋆ was fixed to the value from Mancini et al. (2018) for TEATRO and was a free parameter for CASCADe, which causes
+some differences in the derived parameters. The uncertainties reported for TEATRO and CASCADe are only those from our fits, they do not take into
+account the uncertainties of the fixed parameters. The parameters from CASCADe were obtained from an optimisation process that does not provide
+uncertainties (except for the transit depth), but are consistent with Mancini et al. (2018). The CASCADe fit used the mid-transit time from TEATRO.
+
+Article number, page 17 of 22
+
+A&A proofs: manuscript no. main
+
+Appendix B: Transmission spectrum
+Table B.1. Transmission spectrum of HAT-P-12 b in the 2.84–5.18 µm range extracted with both reduction methods.
+
+Wavelength
+[µm]
+
+Depth
+[%]
+
+TEATRO
+Uncertainty
+[%]
+
+2.85
+2.87
+2.89
+2.91
+2.93
+2.95
+2.97
+2.99
+3.01
+3.03
+3.05
+3.07
+3.09
+3.11
+3.13
+3.15
+3.17
+3.19
+3.21
+3.23
+3.25
+3.27
+3.29
+3.31
+3.33
+3.35
+3.37
+3.39
+3.41
+3.43
+3.45
+3.47
+3.49
+3.51
+3.53
+3.55
+3.57
+3.59
+3.61
+3.63
+3.65
+3.67
+3.69
+3.71
+3.73
+3.75
+3.77
+3.79
+3.81
+3.83
+3.85
+3.87
+3.89
+3.91
+3.93
+3.95
+3.97
+3.99
+
+1.8837
+1.8934
+1.8648
+1.8799
+1.8973
+1.8871
+1.8836
+1.8747
+1.88
+1.8719
+1.8792
+1.8714
+1.8756
+1.872
+1.8676
+1.8716
+1.8645
+1.8646
+1.8825
+1.8721
+1.8775
+1.8639
+1.8615
+1.867
+1.8777
+1.8692
+1.8704
+1.8844
+1.8643
+1.8699
+1.8789
+1.8558
+1.8654
+1.8549
+1.8731
+1.8637
+1.8583
+1.8815
+1.8552
+1.8673
+1.8615
+1.8592
+1.8881
+1.8779
+1.8615
+1.8415
+1.8846
+1.8677
+1.8758
+1.8753
+1.8695
+1.8624
+1.8613
+1.878
+1.8682
+1.8588
+1.8623
+1.8828
+
+0.013
+0.0093
+0.0095
+0.0099
+0.0088
+0.0081
+0.008
+0.008
+0.0081
+0.0083
+0.0088
+0.0087
+0.0087
+0.0079
+0.0083
+0.0084
+0.008
+0.0089
+0.0091
+0.0083
+0.0083
+0.0083
+0.0097
+0.0087
+0.0081
+0.0082
+0.0088
+0.0085
+0.0084
+0.0092
+0.0089
+0.0101
+0.0087
+0.0089
+0.0093
+0.0086
+0.0095
+0.0096
+0.009
+0.0095
+0.0105
+0.0094
+0.0109
+0.0101
+0.0093
+0.0105
+0.0111
+0.0112
+0.0099
+0.0108
+0.0104
+0.0103
+0.0109
+0.0116
+0.0115
+0.0117
+0.0109
+0.0113
+
+CASCADe
+Depth Uncertainty
+[%]
+[%]
+1.9112
+1.9011
+1.8783
+1.8763
+1.9105
+1.8822
+1.8861
+1.873
+1.8778
+1.8736
+1.8752
+1.8724
+1.885
+1.868
+1.8758
+1.8638
+1.876
+1.8771
+1.8726
+1.8662
+1.8785
+1.8652
+1.8642
+1.8857
+1.877
+1.8629
+1.8695
+1.8799
+1.8593
+1.8643
+1.8691
+1.8531
+1.857
+1.8583
+1.8666
+1.8658
+1.863
+1.8919
+1.8676
+1.8881
+1.8757
+1.8744
+1.8915
+1.8915
+1.8632
+1.8485
+1.8905
+1.8688
+1.8871
+1.8757
+1.8697
+1.8656
+1.8715
+1.8934
+1.8638
+1.8721
+1.8691
+1.8705
+
+0.0112
+0.0107
+0.0105
+0.0107
+0.0094
+0.0095
+0.0091
+0.0102
+0.0097
+0.009
+0.0092
+0.0085
+0.0087
+0.0081
+0.0081
+0.0085
+0.0083
+0.0091
+0.009
+0.0083
+0.0086
+0.0086
+0.0092
+0.0092
+0.0085
+0.0087
+0.0088
+0.0091
+0.0085
+0.0084
+0.009
+0.0094
+0.0085
+0.0091
+0.0092
+0.0095
+0.0087
+0.0097
+0.0101
+0.0098
+0.0098
+0.0103
+0.0104
+0.0114
+0.0101
+0.0111
+0.01
+0.011
+0.0108
+0.0112
+0.011
+0.0111
+0.012
+0.013
+0.0119
+0.0122
+0.0122
+0.0127
+
+Wavelength
+[µm]
+
+Depth
+[%]
+
+TEATRO
+Uncertainty
+[%]
+
+4.01
+4.03
+4.05
+4.07
+4.09
+4.11
+4.13
+4.15
+4.17
+4.19
+4.21
+4.23
+4.25
+4.27
+4.29
+4.31
+4.33
+4.35
+4.37
+4.39
+4.41
+4.43
+4.45
+4.47
+4.49
+4.51
+4.53
+4.55
+4.57
+4.59
+4.61
+4.63
+4.65
+4.67
+4.69
+4.71
+4.73
+4.75
+4.77
+4.79
+4.81
+4.83
+4.85
+4.87
+4.89
+4.91
+4.93
+4.95
+4.97
+4.99
+5.01
+5.03
+5.05
+5.07
+5.09
+5.11
+5.13
+5.15
+5.17
+
+1.8754
+1.8532
+1.8599
+1.863
+1.8519
+1.8801
+1.8865
+1.8768
+1.8729
+1.885
+1.8954
+1.9149
+1.908
+1.9303
+1.9265
+1.9348
+1.9426
+1.9602
+1.9075
+1.9121
+1.9151
+1.9095
+1.884
+1.8873
+1.8984
+1.8902
+1.8546
+1.9002
+1.8956
+1.8785
+1.8941
+1.9041
+1.879
+1.8866
+1.9101
+1.9118
+1.8845
+1.8628
+1.9053
+1.8754
+1.8986
+1.9225
+1.9085
+1.9154
+1.8833
+1.8996
+1.91
+1.9017
+1.8978
+1.8716
+1.8561
+1.8872
+1.8649
+1.9117
+1.864
+1.8776
+1.8681
+1.856
+1.877
+
+0.0111
+0.0111
+0.0112
+0.0124
+0.0123
+0.0126
+0.013
+0.0121
+0.0121
+0.0127
+0.0138
+0.0123
+0.0133
+0.0131
+0.0131
+0.0136
+0.0132
+0.0148
+0.0145
+0.0138
+0.0156
+0.0141
+0.0152
+0.0153
+0.0143
+0.016
+0.016
+0.0174
+0.0164
+0.0169
+0.0172
+0.0187
+0.0175
+0.0175
+0.0178
+0.0186
+0.0195
+0.0195
+0.0196
+0.0179
+0.02
+0.0185
+0.0201
+0.0198
+0.0215
+0.0225
+0.0215
+0.0238
+0.0219
+0.0219
+0.0222
+0.0211
+0.0207
+0.0219
+0.0219
+0.0217
+0.0222
+0.0244
+0.0276
+
+Notes. The bin size is 0.02 µm and the wavelengths are the central wavelengths of each bin.
+
+Article number, page 18 of 22
+
+CASCADe
+Depth Uncertainty
+[%]
+[%]
+1.8651
+1.8529
+1.8831
+1.8753
+1.8617
+1.8908
+1.8982
+1.8709
+1.8811
+1.8914
+1.9104
+1.908
+1.9122
+1.9238
+1.9316
+1.925
+1.9248
+1.9498
+1.9149
+1.9117
+1.9053
+1.9086
+1.8829
+1.9048
+1.8813
+1.8904
+1.87
+1.8872
+1.8865
+1.8839
+1.8788
+1.8667
+1.9289
+1.8898
+1.9194
+1.9207
+1.9253
+1.8823
+1.8687
+1.8853
+1.8768
+1.92
+1.9163
+1.8781
+1.882
+1.8951
+1.8934
+1.8855
+1.8699
+1.8734
+1.83
+1.8733
+1.8776
+1.9019
+1.868
+1.8707
+1.8382
+1.8749
+1.8898
+
+0.0125
+0.0141
+0.0125
+0.0123
+0.0126
+0.0126
+0.0131
+0.0133
+0.0133
+0.014
+0.0138
+0.0129
+0.0143
+0.0134
+0.0135
+0.0134
+0.0133
+0.0138
+0.0138
+0.014
+0.0155
+0.014
+0.0148
+0.0146
+0.0146
+0.0161
+0.0157
+0.016
+0.016
+0.0162
+0.016
+0.0167
+0.0175
+0.017
+0.0182
+0.0183
+0.018
+0.0183
+0.0196
+0.0188
+0.0191
+0.0226
+0.0227
+0.0215
+0.022
+0.0245
+0.0235
+0.0239
+0.0232
+0.0225
+0.0243
+0.0246
+0.0237
+0.0245
+0.0249
+0.0264
+0.025
+0.025
+0.0414
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+Appendix C: Retrieval posterior distributions from HST & NIRSpec
+
+Fig. C.1. Posterior distributions for the ARCiS retrieval on the combined HST WFC3 G141 and JWST NIRSpec G395M (TEATRO) spectra. The
+molecular abundances are in volume mixing ratio, the planet radius is in RJup and is at 10 bar, the temperature is in Kelvin, and the cloud pressure
+is in bar. The steps in the cloud pressure posterior distribution reflect the atmospheric pressure sampling used in the retrievals.
+
+Article number, page 19 of 22
+
+A&A proofs: manuscript no. main
+
+Appendix D: Reduced chi-square uncertainty
+√
+We estimated the reduced chi-square uncertainty by 2/N, where the number of data
+√ points N is 142. As mentioned in Sect. 3
+of Andrae et al. (2010), the reduced chi-square uncertainty can be approximated by 2/N only for the true model having the true
+parameter values and when N is large. In our fits, the true model and true parameters are unknown but the reduced chi-square shows
+that the best-fit model is a good fit to the data, and N is large enough
+to approximate the chi-square distribution by a Gaussian,
+√
+following Eq. (14) and Fig. 2 of Andrae et al. (2010). So we used 2/N (i.e. 0.12) as a rough estimation of the reduced chi-square
+uncertainty, although it is not strictly valid.
+
+Appendix E: Abundances and detection significance
+Table E.1. Retrieved abundances and detection significance for all species considered here, obtained from the combined HST WFC3 and JWST
+NIRSpec spectra.
+
+Molecule
+CO2
+CO
+H2 O
+H2 S
+SO2
+CH4
+
+Clouds
+
+HST & TEATRO (ARCiS)
+log10 (VMR) ∆ln(E) Sigma
+
+HST & CASCADe (ARCiS)
+log10 (VMR) ∆ln(E) Sigma
+
+HST & TEATRO (TauREx)
+log10 (VMR) ∆ln(E) Sigma
+
+-3.79+0.96
+−1.04
+-2.51+0.63
+−0.93
+-2.69+0.69
+−0.85
+< −2.94
+< −5.33
+< −5.73
+
+71.3
+6.7
+16.0
+0.2
+-0.2
+-0.2
+
+12.2
+4.1
+6.0
+-
+
+-3.05+1.47
+−2.11
+-3.19+0.97
+−2.19
+-2.09+0.58
+−1.61
+-2.98+0.59
+−1.33
+< −5.35
+< −5.55
+
+51.4
+2.5
+13.0
+3.6
+-0.4
+-0.3
+
+10.4
+2.8
+5.4
+3.2
+-
+
+-3.39+1.00
+−1.21
+-2.11+0.53
+−0.99
+-2.46+0.57
+−0.91
+< −2.96
+< −5.38
+< −5.85
+
+69.8
+5.4
+15.4
+0.3
+-0.2
+-0.3
+
+12.0
+3.7
+5.9
+-
+
+log10 (P) [bar]
+
+∆ln(E)
+
+Sigma
+
+log10 (P) [bar]
+
+∆ln(E)
+
+Sigma
+
+log10 (P) [bar]
+
+∆ln(E)
+
+Sigma
+
+-2.39+0.42
+−0.30
+
+8.8
+
+4.6
+
+-1.71+1.14
+−0.58
+
+1.5
+
+2.3
+
+-2.32+0.38
+−0.29
+
+8.4
+
+4.5
+
+Notes. The retrieved cloud pressure is also given. The uncertainties are the 1 σ uncertainties. Where the abundance was not constrained, the 3 σ
+upper limit is given.
+
+Article number, page 20 of 22
+
+N. Crouzet et al.: CO2 , CO, and H2 O in the atmosphere of HAT-P-12 b
+
+Appendix F: Retrieval posterior distributions from NIRSpec only
+
+Fig. F.1. Posterior distributions for the ARCiS retrieval on only the JWST NIRSpec G395M (TEATRO) spectrum. The molecular abundances are in
+volume mixing ratio, the planet radius is in RJup and is at 10 bar, the temperature is in Kelvin, and the cloud pressure is in bar.
+
+Article number, page 21 of 22
+
+A&A proofs: manuscript no. main
+
+Appendix G: Contribution of atmospheric regions to the transit spectrum
+The two-dimensional contribution function in Fig. G.1 shows which regions of the atmosphere contribute to the observed transit
+spectrum. These contributions are obtained by computing the difference in the transit spectrum created by clearing a single pressure
+layer in the model from all opacity sources. At each wavelength, it shows at which heights in the atmosphere the transit spectrum is
+created. At the spectral location of the CO2 feature, the transit spectrum is influenced by the upper layers of the atmosphere, while
+a large part of the NIRSpec spectrum is mostly created at the cloud top level.
+
+Fig. G.1. Contribution function of the median probability model that results from the ARCiS retrieval on the combined HST & NIRSpec (TEATRO)
+spectra.
+
+Appendix H: Temperature dependence of SO2 production
+
+Fig. H.1. Volume mixing ratios of SO2 that result from VULCAN simulations with different P − T structures for HAT-P-12 b. The nominal model
+corresponds to the P − T profile used throughout this study, a 10× solar metallicity, a C/O ratio of 0.50, with photochemistry. For each subsequent
+model, the temperature is increased by steps of 100 K; the other parameters are unchanged.
+
+Article number, page 22 of 22
+
+

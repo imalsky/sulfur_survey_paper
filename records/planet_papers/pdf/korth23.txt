@@ -1,0 +1,2740 @@
+Astronomy & Astrophysics manuscript no. aanda
+May 26, 2023
+
+©ESO 2023
+
+arXiv:2305.15565v1 [astro-ph.EP] 24 May 2023
+
+TOI-1130: A photodynamical analysis of a hot Jupiter in resonance
+with an inner low-mass planet ⋆
+J. Korth1, 2, , D. Gandolfi3 , J. Šubjak4, 5, 6, 7 , S. Howard8 , S. Ataiee9 , K. A. Collins7 , S. N. Quinn7 , A. J. Mustill2 ,
+T. Guillot8 , N. Lodieu10, 11 , A. M. S. Smith12 , M. Esposito13 , F. Rodler14 , A. Muresan1 , L. Abe8 , S. H. Albrecht15 ,
+A. Alqasim16 , K. Barkaoui17, 18, 10 , P. G. Beck19, 10 , C. J. Burke20 , R. P. Butler21 , D. M. Conti22 , K. I. Collins23 ,
+J. D. Crane24 , F. Dai25 , H. J. Deeg10, 11 , P. Evans26 , S. Grziwa27 , A. P. Hatzes13 , T. Hirano28, 29 , K. Horne30 ,
+C. X. Huang31 , J. M. Jenkins32 , P. Kabáth4 , J. F. Kielkopf33 , E. Knudstrup15 , D. W. Latham7 , J. Livingston28, 29, 34 ,
+R. Luque35 , S. Mathur10, 11 , F. Murgas10, 11 , H. L. M. Osborne16 , E. Palle10, 11 , C M. Persson36 , J. E. Rodriguez37 ,
+M. Rose32 , P. Rowden38 , R. P. Schwarz7 , S. Seager20, 18, 40 , L. M. Serrano3 , L. Sha41 , S. A. Shectman24 , A. Shporer20 ,
+G. Srdoc42 , C. Stockdale43 , T.-G. Tan44 , J. K. Teske21 , V. Van Eylen16 , A. Vanderburg20 , R. Vanderspek20 ,
+S. X. Wang45 , and J. N. Winn46
+(Affiliations can be found after the references)
+Received September 15, 1996; accepted March 16, 1997
+ABSTRACT
+
+The TOI-1130 is a known planetary system around a K-dwarf consisting of a gas giant planet, TOI-1130 c, on an 8.4-day orbit, accompanied
+by an inner Neptune-sized planet, TOI-1130 b, with an orbital period of 4.1 days. We collected precise radial velocity (RV) measurements of
+TOI-1130 with the HARPS and PFS spectrographs as part of our ongoing RV follow-up program. We perform a photodynamical modeling of
+the HARPS and PFS RVs, and transit photometry from the Transiting Exoplanet Survey Satellite (TESS) and the TESS Follow-up Observing
+Program. We determine the planet masses and radii of TOI-1130 b and TOI-1130 c to be Mb = 19.28 ± 0.97 M⊕ and Rb = 3.56 ± 0.13 R⊕ , and
+Mc = 325.59 ± 5.59 M⊕ and Rc = 13.32+1.55
+−1.41 R⊕ , respectively. We spectroscopically confirm TOI-1130 b that was previously only validated. We
+find that the two planets orbit with small eccentricities in a 2:1 resonant configuration. This is the first known system with a hot Jupiter and an
+inner lower mass planet locked in a mean-motion resonance. TOI-1130 belongs to the small yet increasing population of hot Jupiters with an inner
+low-mass planet that challenges the pathway for hot Jupiter formation. We also detect a linear RV trend possibly due to the presence of an outer
+massive companion.
+Key words. Planetary systems – Planets and satellites: individual: TOI-1130 – Techniques: photometric – Techniques: radial velocity
+
+1. Introduction
+The diversity within the exoplanet “jungle” is one of the astonishing outcomes in exoplanet research over the last 30 years.
+Exoplanets are found to survive in hostile environments in orbits with very short orbital periods. The first exoplanet detected
+around the solar-like star 51 Peg (Mayor & Queloz 1995), represents one of these new types of planets, a gas giant on a shortperiod orbit (Porb < 10 day), also known as a hot Jupiter. Even
+27 years after this discovery, there is no clear picture of their
+formation, whether they formed in situ or further out beyond the
+ice line and migrated inwards (see Fortney et al. (2021) and references therein).
+The in situ formation mechanism is proposed to happen at
+the present-day close-in orbit when a core accretes gas from the
+gaseous protoplanetary disks (Boley et al. 2016; Bailey & Batygin 2018). If sufficient material is available close to the star to
+build up a ∼ 10 M⊕ core (Rafikov 2006), and the other conditions, such as planetesimal accretion luminosity and gas opacity,
+are right (Lee et al. 2014), the core will accrete gas as long as
+Send offprint requests to: judith.korth@fysik.lu.se
+⋆
+Based on observations made with ESO 3.6-m telescope at La Silla
+Observatory under programme IDs 1102.C-0923 and 60.A-9709. This
+paper includes data gathered with the 6.5 meter Magellan Telescopes
+located at Las Campanas Observatory, Chile.
+
+the gaseous protoplanetary disk is not dissipated, and form a gas
+giant (Dawson & Johnson 2018). In the migration theory, it is
+assumed that all gas giants form beyond the ice-line (DodsonRobinson et al. 2009), and some of them migrate close to the host
+star to become hot Jupiters (Dawson & Johnson 2018). This migration is thought to happen either through the interaction with
+the gas disk during the formation period (Lin et al. 1996; Nelson
+& Papaloizou 2004; Kley & Nelson 2012; Bitsch et al. 2019),
+or via high-eccentricity migration (HEM; Rasio & Ford 1996;
+Mustill et al. 2015) at a later stage. In the HEM scenario the eccentricities are either excited by planet–planet scattering (Rasio
+& Ford 1996; Chatterjee et al. 2008), by the Kozai–Lidov cycles
+(Wu & Murray 2003), or by interactions with a companion (Wu
+& Lithwick 2011; Petrovich 2015). Recent discoveries suggest
+that HEM is the dominant mechanism (Vick et al. 2019, 2023;
+Jackson et al. 2023).
+Hot Jupiters are often accompanied by gas giants on wider
+orbits (Knutson et al. 2014) but rarely accompanied by aligned
+nearby planets (Steffen et al. 2012; Huang et al. 2016; Hord et al.
+2021; Ivshina & Winn 2022). The absence of low-mass planets
+in systems containing a hot Jupiter is one of the key arguments
+in support of HEM over the in situ formation.
+However, systems have been detected in which a hot gas giant is accompanied by an inner low-mass planet. The first example is WASP-47 (Hellier et al. 2012; Becker et al. 2015; Bryant &
+Article number, page 1 of 19
+
+A&A proofs: manuscript no. aanda
+
+Bayliss 2022; Nascimbeni et al. 2023). Since then, more systems
+have been detected: Kepler-730 (Zhu et al. 2018; Cañas et al.
+2019), TOI-2000 (Sha et al. 2022), WASP-132 (Hellier et al.
+2017; Hord et al. 2022), and TOI-1130 (Huang et al. 2020a), that
+we discuss here in more detail. Moreover, there is some indication from transit timing variation (TTV; Agol et al. 2005) measurements that non-aligned nearby companions to hot Jupiters
+may be more common than previously thought, although more
+work is needed to expand the sample size (Wu et al. 2023). Those
+systems rule out HEM, which allows the formation of outer companions and prohibits the formation of inner companions. Instead, those systems could have formed through disk migration
+(Mandell & Sigurdsson 2003; Fogg & Nelson 2005, 2007; Ogihara et al. 2014) or in situ (Poon et al. 2021), since both scenarios allow the formation of terrestrial planets inside the orbit of
+a hot Jupiter. Compared to the other systems that contain a hot
+Jupiter and an inner low-mass planet, TOI-1130 shows a unique
+orbital configuration: their orbital periods are close to a 2:1 period commensurability indicating that this system could be in a
+first-order mean motion resonance (MMR). If confirmed TOI1130 would have formed most likely via disk migration (Mustill
+& Wyatt 2011; Pichierri et al. 2018) and not via in situ formation.
+Thus, we can distinguish between different formation scenarios
+by knowing the system’s architecture. In situ formation permits
+the formation of nearby planets, disk migration permits the formation of nearby planets in resonant orbits, and HEM permits
+the formation of outer planets.
+In this article, we present a study of the architecture of TOI1130, a system that contains a gas giant (TOI-1130 c) and a lower
+mass planet (TOI-1130 b) detected by Huang et al. (2020a). We
+carried out spectroscopic ground-based follow-up of TOI-1130
+to determine the planetary and orbital parameters, especially for
+the inner planet TOI-1130 b, which had previously only been
+validated. Since the orbital period ratio of the two planets is
+close to a 2:1 period commensurability, we expect to measure
+large TTVs as already reported in Huang et al. (2020a). Thus,
+we acquired photometric follow-up to have a good phase coverage of the expected TTV signal. The ground-based photometry
+is modeled photodynamically together with the Transiting Exoplanet Survey Satellite (TESS) and radial velocity (RV) data to
+determine precisely the orbital and planetary parameters.
+
+2. Observation and data reduction
+We here provide a brief description of the TOI-1130 observations and time-series data used in the subsequent analysis:
+the space-based TESS photometry (Sect. 2.1), the ground-based
+photometry (Sect. 2.2), and the high-resolution spectroscopy
+(Sect. 2.3).
+2.1. TESS photometry
+
+TOI-1130 was observed by TESS in Sectors 13 and 27 in the
+southern ecliptic hemisphere. Sector 13 was observed between
+2019 Jul 18 and 19, covering six transits of TOI-1130 b and three
+transits of TOI-1130 c. Sector 27 was observed between 2020 Jul
+5 and 30 spanning six transits of TOI-1130 b and three transits
+of TOI-1130 c. While TOI-1130 was observed in the 30-min cadence mode in Sector 13 (Camera 2, CCD 1), it was observed in
+Sector 27 with a higher cadence rates of 2-min and 20 s (Camera
+1, CCD 1).
+We used in the subsequent analysis the publicly available
+KSPSAP_FLUX light curves produced by the MIT Quick-LookPipeline (QLP; Huang et al. 2020b, 2020c; Kunimoto et al. 2021)
+Article number, page 2 of 19
+
+and the Presearch Data Conditioning (PDC) light curves (Smith
+et al. 2012; Stumpe et al. 2014) produced by the Science Processing Operations Center (SPOC; Jenkins et al. 2016) at NASA
+Ames Research Center downloaded from the Mikulski Archive
+for Space Telescopes1 for Sector 13 and Sector 27, respectively.
+We note that Huang et al. (2020a) based their study on their own
+photometry created for Sector 13.
+2.2. Ground-based photometry
+
+We acquired ground-based time-series photometry of TOI-1130
+as part of the TESS Follow-up Observing Program (TFOP;
+Collins et al. 2018; Collins 2019)2 . In addition to the photometry published in Huang et al. (2020a), we observed five transits
+of TOI-1130 b and 13 of TOI-1130 c as listed in Table 1. We
+used the TESS Transit Finder, which is a customized version of the Tapir software package (Jensen 2013), to schedule
+our transit observations.
+We observed 16 transits using the Las Cumbres Observatory
+Global Telescope (LCOGT; Brown et al. 2013) 1.0-m network.
+The telescopes are equipped with 4096 × 4096 Sinistro cameras having an image scale of 0′′. 389 per pixel, resulting in a
+26′ × 26′ field of view. The images were calibrated by the standard LCOGT BANZAI pipeline (McCully et al. 2018), and photometric data were extracted using AstroImageJ (Collins et al.
+2017).
+We observed two transits from the Perth Exoplanet Survey
+Telescope (PEST) near Perth, Australia. The 0.3-m telescope is
+equipped with a 1530 × 1020 SBIG ST-8XME camera with an
+image scale of 1′′. 2 pixel−1 , resulting in a 31′ × 21′ field of view.
+A custom pipeline based on C-Munipack3 was used to calibrate
+the images and extract the differential photometry.
+We observed one transit from the Evans 0.36-m telescope
+at El Sauce Observatory in Coquimbo Province, Chile. The telescope is equipped with a 1536×1024 SBIG STT-1603-3 camera.
+The image scale is 1′′. 47 pixel−1 with in-camera binning 2 × 2,
+resulting in an 18.8′ × 12.5′ field of view. The images were calibrated and photometric data were extracted using AstroImageJ.
+The Antarctica Search for Transiting ExoPlanets (ASTEP)
+program on the East Antarctic plateau (Guillot et al. 2015;
+Mékarnia et al. 2016) also observed one transit. The 0.4-m telescope is equipped with an FLI Proline science camera with a
+KAF-16801E, 4096 × 4096 front-illuminated CCD. The camera
+has an image scale of 0′′. 93 pixel−1 resulting in a 1◦ ×1◦ corrected
+field of view. The data were processed using an automated IDLbased pipeline described in Abe et al. (2013).
+2.3. High-resolution spectroscopy
+
+We acquired 49 high-resolution (R ≈ 115 000) spectra using the
+High Accuracy Radial velocity Planet Searcher (HARPS; Mayor
+et al. 2003) spectrograph mounted at the 3.6-m telescope of the
+European Southern Observatory (ESO), La Silla, Chile. The observations were performed between 2019 Sep 18 and 19 as part
+of ESO programs 1102.C-0923 (PI: Gandolfi), and 60.A-9709
+(technical night). In total, we observed the target on 41 individual nights with exposure times of 35 minutes. We reduced the
+data using the HARPS data reduction software (DRS; Lovis &
+Pepe 2007) and extracted the radial velocity by cross-correlating
+the HARPS spectra with a K5 numerical mask (Baranne et al.
+1
+
+https://mast.stsci.edu.
+https://tess.mit.edu/followup.
+3
+http://c-munipack.sourceforge.net.
+2
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+Table 1. Ground-based light curve observations of TOI-1130 b and TOI-1130 c.
+Observatory
+LCOGT-SSO
+PEST
+LCOGT-SSO
+LCOGT-SSO
+LCOGT-SAAO
+LCOGT-SAAO
+LCOGT-SSO
+El Sauce Observatory
+PEST
+LCOGT-SAAO
+LCOGT-SAAO
+LCOGT-CTIO
+LCOGT-CTIO
+LCOGT-CTIO
+LCOGT-SSO
+LCOGT-SAAO
+LCOGT-CTIO
+LCOGT-SAAO
+LCOGT-CTIO
+ASTEP
+
+Aperture [m]
+1.0
+0.31
+1.0
+1.0
+1.0
+1.0
+1.0
+0.36
+0.31
+1.0
+1.0
+1.0
+1.0
+1.0
+1.0
+1.0
+1.0
+1.0
+1.0
+0.4
+
+Location
+
+UTC Date
+
+Filter
+
+Planet
+
+Transit number
+
+Siding Spring, Australia
+Perth, Australia
+Siding Spring, Australia
+Siding Spring, Australia
+Sutherland, South Africa
+Sutherland, South Africa
+Siding Spring, Australia
+Coquimbo Province, Chile
+Perth, Australia
+Sutherland, South Africa
+Sutherland, South Africa
+Cerro Tololo, Chile
+Cerro Tololo, Chile
+Cerro Tololo, Chile
+Siding Spring, Australia
+Sutherland, South Africa
+Cerro Tololo, Chile
+Sutherland, South Africa
+Cerro Tololo, Chile
+East Antarctic plateau
+
+2019-09-05
+2019-10-01
+2020-05-05
+2020-05-05
+2020-06-07
+2020-06-07
+2020-08-05
+2020-08-22
+2020-08-30
+2021-04-12
+2021-06-10
+2021-06-19
+2021-06-26
+2021-06-27
+2021-07-30
+2021-08-02
+2021-08-06
+2021-08-07
+2021-08-10
+2021-08-24
+
+Pan-STARRS z-short
+Rc
+Pan-STARRS z-short
+B
+Pan-STARRS z-short
+Pan-STARRS z-short
+Pan-STARRS z-short
+Rc
+Rc
+Pan-STARRS z-short
+Sloan i′
+Sloan i′
+Sloan i′
+Sloan i′
+Sloan i′
+Sloan i′
+Sloan i′
+Sloan i′
+Sloan i′
+Similar to Rc
+
+b
+c
+c
+c
+c
+c
+c
+c
+c
+c
+b
+b
+c
+c
+c
+b
+b
+c
+b
+c
+
+19a
+13a
+39
+39
+43
+43
+50
+52
+53
+80
+177
+179
+88
+88
+93
+190
+191
+94
+192
+96
+
+Notes. (a) Published in Huang et al. (2020a).
+
+1996; Pepe et al. 2002) and achieved a mean precision of
+1.1 m s−1 . We also used the DRS to measure the Ca ii H & K
+lines and to calculate the S-index, and extracted the full width at
+half maximum (FWHM) and the bisector inverse slope (BIS) of
+the cross-correlation function (CCF). These values are listed in
+Table A.1.
+We also observed TOI-1130 with the Planet Finder Spectrograph (PFS; Crane et al. 2006, 2008, 2010), which is mounted
+on the 6.5-m Magellan II (Clay) Telescope at Las Campanas Observatory in Chile. PFS is a slit-fed echelle spectrograph with a
+wavelength coverage of 3910–7340 Å. We used a 0.3′′ slit and
+1 × 2 binning, which yields a resolving power of R ≈ 133 000.
+Wavelength calibration is achieved via an iodine gas cell, which
+also allows the characterization of the instrumental profile. We
+obtained 20 spectra, observed through iodine, between 2019 Sep
+12 and Oct 12, leading to six individual observation nights with
+typical exposure times of 20 minutes for each exposure. The last
+observations covered nine spectra and were meant to encompass the transit of TOI-1130 b to detect the Rossiter–McLaughlin
+(RM) effect, but the observations missed the transit window due
+to TTVs. We also obtained an iodine-free template observation
+with an 80-minute exposure time. The radial velocities were
+extracted using a custom IDL pipeline following the prescriptions of Marcy & Butler (1992) and Butler & Marcy (1996), and
+achieved a mean precision of 1.4 m s−1 . The velocities are presented in Table A.2. Following the prescription of Butler et al.
+(2017), we also calculated the S-index, measured from the core
+emission of the Ca ii H & K lines, and the H-index, which measures the chromospheric emission component in the Hα line.
+These values are also reported in Table A.2.
+
+3. Data analysis
+The analysis is done in steps. First, we carry out stellar modeling of the spectra (Sect. 3.1 and 3.2). We take advantage of the
+high-resolution and high signal-to-noise ratio (S/N) of the coadded HARPS spectra to independently derive the fundamental
+stellar parameters. Second, we perform a periodogram analysis
+
+of the radial velocities (Sect. 3.3) to identify which signals are
+present in the RV time series. Third, we modeled the photometry
+(Sect. 3.4) to uncover the TTVs and extract the transit times used
+in the photodynamical analysis. Each previous step is required to
+carry out the photodynamical modeling of the photometry and
+RV measurements (Sect. 3.5) to determine the planet and orbital
+parameters.
+3.1. Stellar modeling with iSpec
+
+We used the co-added high-resolution HARPS spectrum
+(S/N ≈ 300 per pixel at 5500 Å) to determine the spectroscopic
+parameters of TOI-1130 using the iSpec framework (BlancoCuaresma et al. 2014; Blanco-Cuaresma 2019). Specifically,
+we used the Spectroscopy Made Easy radiative transfer code
+(SME; Valenti & Piskunov 1996; Piskunov & Valenti 2017),
+the MARCS atmospheres models (Gustafsson et al. 2008), and
+the version 5 of the GES atomic line list (Heiter et al. 2015),
+embedded in the iSpec framework. The models allow for fitting the effective temperature T eff between 2500–8000 K, surface gravity log g between 0.00–5.00 dex, and metallicity [Fe/H]
+between −5.00–1.00 dex. iSpec uses a nonlinear least-squares
+(Levenberg-Marquardt) fitting algorithm (Markwardt 2009) to
+minimize the χ2 value between the observed spectra and the
+computed synthetic ones based on these models. We fitted simultaneously for an effective temperature, surface gravity, metallicity, and the projected stellar equatorial velocity in the region between 480 and 680 nm. We used the empirical relations for the
+microturbulence and macroturbulence velocities (Vmic , Vmac ) included in the iSpec framework to reduce the number of free
+parameters in our analysis. The spectral resolution was taken
+from spectrograph specifications. The effective temperature and
+metallicity derived in the iSpec analysis together with the Gaia
+eDR3 parallax and 2MASS J, H, K magnitudes were then put
+into the Bayesian parameter estimation code PARAM 1.54 (da
+Silva et al. 2006; Rodrigues et al. 2014, 2017). PARAM 1.5 uses
+4
+
+http://stev.oapd.inaf.it/cgi-bin/param.
+Article number, page 3 of 19
+
+A&A proofs: manuscript no. aanda
+Table 2. Stellar parameters of TOI-1130.
+
+Parameter
+
+Reference
+
+◦
+
+RA [ ]
+Dec [◦ ]
+Spectral type
+B [mag]
+V [mag]
+TESS [mag]
+Gaia [mag]
+J [mag]
+H [mag]
+K [mag]
+WISE 3.4 um [mag]
+WISE 4.6 um [mag]
+WISE 12 um [mag]
+WISE 22 um [mag]
+RUWE
+Distance [pc]
+Age [Gyr]
+Parameter
+
+286.376006
+-41.43764
+K6–K7
+12.42 ± 0.26
+11.59 ± 0.16
+10.1429 ± 0.0061
+10.8989 ± 0.0028
+9.055 ± 0.023
+8.493 ± 0.059
+8.351 ± 0.033
+8.266 ± 0.022
+8.339 ± 0.019
+8.244 ± 0.024
+8.472 ± 0.361
+1.14
+58.41 ± 0.07
+3.2–5
+
+1
+1
+2
+3
+3
+4
+1
+5
+5
+5
+6
+6
+6
+6
+1
+1
+this work
+
+iSpec & PARAM 1.5
+
+VOSA
+
+4350 ± 60
+0.30 ± 0.06
+4.62 ± 0.04
+≤3
+0.71 ± 0.02
+0.68 ± 0.02
+-
+
+4300–4400
+0.0–0.5
+4–5
+0.66–0.74a
+0.148–0.154
+
+T eff [K]
+[Fe/H][dex]
+log g [cm s−2 ]
+vrot sin i⋆ [km s−1 ]
+M⋆ [M⊙ ]
+R⋆ [R⊙ ]
+L⋆ [L⊙ ]
+
+Notes. (a) Derived via Stefan–Boltzmann law.
+References. (1) Gaia eDR3 (Gaia Collaboration et al. 2016; Gaia Collaboration et al. 2022; Babusiaux, C. et al. 2022); (2) Empirical spectral
+type-colour sequence (Pecaut & Mamajek 2013); (3) Tycho-2 catalogue
+(Høg et al. 2000); (4) TIC v8.2 (Paegert et al. 2022); (5) 2MASS (Cutri
+et al. 2003); (6) WISE (Cutri et al. 2021).
+
+the PARSEC isochrones (Bressan et al. 2012) to estimate stellar
+parameters, such as stellar mass, radius, age, and surface gravity. We found good agreement between surface gravity derived in
+iSpec, but with reduced uncertainty. PARAM 1.5 computes relative uncertainties assuming that the theoretical models represent
+reliable descriptions of stars. The whole procedure is described
+in da Silva et al. (2006).
+3.2. SED analysis with VOSA
+
+As a reality check, we also analyzed the spectral energy distribution (SED) with the Virtual Observatory SED Analyser (VOSA;
+Bayo et al. 2008)5 . We compared the results from five different models: BT-NextGen GNS93 (Grevesse et al. 1993; Barber
+et al. 2006; Allard et al. 2012), BT-NextGen AGSS2009 (Barber
+et al. 2006; Asplund et al. 2009; Allard et al. 2012), BT-SettlAGSS2009 (Barber et al. 2006; Asplund et al. 2009; Allard et al.
+2012), BT-Settl-CIFIST (Barber et al. 2006; Caffau et al. 2011;
+Allard et al. 2012), and Coelho Synthetic stellar library (Coelho
+2014) to estimate T eff , log g, [Fe/H], and the interstellar extinction Av . We use coordinates and distances from Gaia eDR3 and
+set limits in our analysis to T eff = 3000–6000 K, and log g = 4.0–
+5.0 dex based on the parameters derived in Section 3.1. We set
+5
+
+http://svo2.cab.inta-csic.es/theory/vosa/.
+
+Article number, page 4 of 19
+
+the limit for [Fe/H] between −0.5 and 0.5 dex if possible; however, the BT-NextGen GNS93 enables metallicity only up to 0.3,
+the Coelho Synthetic stellar library up to 0.2, and the BT-SettlCIFIST are available only for the solar metallicity. For our SED
+fitting, we use the Tycho (Høg et al. 2000), Gaia DR2 (Gaia
+Collaboration et al. 2018), Gaia eDR3 (Gaia Collaboration et al.
+2021), 2MASS (Cutri et al. 2003), and WISE (Cutri et al. 2021)
+photometry.
+VOSA performs the χ2 minimization procedure to compare
+theoretical models with the observed photometry. For each
+model, we take three results with the lowest χ2 . The lowest and
+highest value of each parameter from these results is used to create the final intervals. Additionally, the stellar radius is derived
+via the Stefan–Boltzmann law.
+We report the derived stellar parameters from the co-added
+HARPS spectra in Table 2.
+3.3. Periodogram analysis of the HARPS data
+
+We searched the radial velocity data for the Doppler reflex motions induced by the two transiting planets. To this end, we performed a periodogram analysis of the HARPS and PFS data as
+well as the activity indicators (Sect. 2.3), which also allowed us
+to search for the stellar rotational period and for possible additional Doppler signals that might be induced by the presence of
+other orbiting objects.
+The results of the maximum likelihood periodogram (MPL)
+as implemented in EXOSTRIKER (Trifonov 2019) are shown
+in Fig. 1. The HARPS and PFS RVs display a significant
+peak at the transit frequency of the outer giant planet TOI1130 c ( fc ≈ 0.120 days−1 ; Fig. 1, upper panel).We subtracted the
+Doppler signal induced by TOI-1130 c by fitting the RV time series, assuming that the planet has a circular Keplerian orbit. The
+MPL periodogram of the RV residuals (second panel in Fig. 1)
+shows a significant excess of power at frequencies lower than
+∼ 0.014 days−1 , the spectral resolution6 of our RV data, indicating the presence of a long-term trend in our Doppler measurements (red arrow in Fig. 1, second panel). This peak has no
+counterpart in any of the periodograms of the activity indicators, suggesting that it could potentially be produced by an additional outer orbiting companion (see Sect. 4). After subtracting the previously detected signals, the residuals shown in the
+third panel of Fig. 1 show a significant peak at the transit frequency of the inner planet TOI-1130 b ( fb ≈ 0.245 days−1 ). This
+peak is not significantly detected in any of the activity indicators,
+namely the CCF FWHM and BIS, and the S-index (Fig. 1, fifth,
+sixth, and seventh panel), spectroscopically confirming that the
+transit signal detected by TESS is due to planet b. The RV residuals following the subtraction of the Doppler motion induced
+by the two transiting planets and the linear trend (Fig. 1, fourth
+panel), display a peak at ∼ 0.041 days−1 (i.e., ∼ 24.4 days) with
+a false alarm probability of FAP ≈ 1 %. Although the RV residuals’ peak is insignificant, we note that this peak and the peak
+in the CCF FWHM (∼ 0.0.037 days−1 ; Fig. 1, fifth panel) with
+a FAP of ≈ 0.1 % are virtually indistinguishable. Their difference of 0.004 days−1 is 3.5 times smaller than the spectral resolution of our RV time-series (0.014 days−1 ). Given the K6-K7
+spectral type of TOI-1130 (Table 2), the signal at ∼ 27 days is
+very likely due to the presence of photospheric active regions
+carried around by stellar rotation. As such, we interpret the signal at Prot ≈ 27 days as the star’s rotation period. The S-index
+6
+Defined as the inverse of the baseline, i.e., 1/70 = 0.014 days−1 , where
+70 days is the baseline of our RV follow-up.
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+
+frot
+
+fc
+
+RV
+
+fb
+
+RV – planet c
+
+RV – planet c – linear trend
+
+RV – planet b & c – linear trend
+
+CCF FWHM
+
+CCF BIS
+
+S-index
+
+Fig. 1. Maximum likelihood periodograms of the HARPS+PSF RV
+measurements and HARPS activity indicators. The blue and salmon
+vertical dashed lines mark the orbital frequencies of the two transiting
+planets, and the green vertical dashed line marks the rotation period of
+the star, while the horizontal dashed lines mark the 10 %, 1 % and 0.1 %
+false alarm probability. From top to bottom: RV data; RV residuals after
+subtracting the signal of TOI-1130 c; RV residuals after subtracting the
+signal of TOI-1130 c and a linear trend; RV residuals after subtracting
+the signals of TOI-1130 b & c and a linear trend; FWHM and BIS of
+the CCF; S-index. The red arrow in the third panel marks the excess of
+power at low frequencies significantly detected in the HARPS RVs.
+
+shows a peak close to the orbital frequency of planet c, but with
+a FAP of 1 % it is not significant.
+3.4. Photometric modeling
+
+We fit the previously observed TESS and ground-based transits
+reported in Huang et al. (2020a) together with the new observations from TESS and the additional ground-based observations reported here using the Python Tool for Transit Variation
+(PyTTV; Korth 2020). This fit was done to first test whether the
+system shows TTVs and then to extract the transit center times
+for the photodynamical analysis. Other quantities were of no interest in this step.
+PyTTV can search for and identify transit variations in light
+curves, and fit transits accounting for possible variations in the
+orbital period. By this method, the transits from both planets are modeled simultaneously using the quadratic Mandel
+& Agol (2002) transit model with the Taylor-series expansion
+
+from Parviainen & Korth (2020) as implemented in PyTransit
+(Parviainen 2015). For the 30-min cadence data from Sector 13,
+the transit model is super-sampled as suggested by Kipping
+(2010) to ensure a robust transit fit. The fit uses the orbital period P, the epoch T 0 , the planet radius relative to stellar radius
+Rp /R⋆ ≡ k, the transit center times T c , and impact parameter b for
+each planet as free parameters. Shared parameters during the fit
+are the quadratic limb darkening parameters q1 , q2 as introduced
+in Kipping (2013), and the stellar density ρ⋆ . We give each passband the same limb-darkening coefficients because limb darkening has little effect on the center time estimates. To account
+for stellar activity, we modeled the baseline as a Gaussian Process (GP) with a Matérn 3/2 kernel as implemented in celerite
+(Foreman-Mackey et al. 2017). We set wide normal priors on the
+orbital periods, the epochs, and the transit depths, where the prior
+means correspond to the values reported in ExoFOP-TESS7 .
+These priors are only weakly informative and do not constrain
+the posteriors in any significant way. They only aid the global
+optimizer. For the other parameters, we used uniform priors. We
+estimated the parameter posteriors using Markov Chain Monte
+Carlo (MCMC) sampling as implemented in emcee (ForemanMackey et al. 2013).
+3.5. Photodynamical modeling
+
+Since the planets strongly interact gravitationally with each other
+to produce significant TTVs as shown by the photometric modeling in the previous section (Fig. 2), we decided to model the
+RVs and the photometry simultaneously using a photodynamical model to determine the final planetary and orbital parameters.
+A photodynamical model combines a photometric transit model
+with N-body simulations whereby it produces a light curve that
+can be compared with observed light curves. The advantage of
+a photodynamical model is that it models the transit light curves
+taking into account the gravitational interaction between the bodies in the system. It models the transits simultaneously and includes also the transit shapes rather than only individual center
+times compared to traditional TTV analysis. This results in more
+robustly determined parameters as pointed out by several authors
+(e.g., Almenara et al. 2018). The disadvantage, however, is the
+high computational cost a photodynamical model needs. Here,
+we used the photodynamical model as implemented in PyTTV
+assuming a two-planet model, a sinusoidal RV signal to account
+for the stellar rotation, and a linear RV trend following the results
+from the periodogram analysis in Sect. 3.3. We briefly summarize the main parts of the photodynamical model.
+The model uses the transit model with quadratic limbdarkening law described in Parviainen (2015) with the fast orbit computation introduced in Parviainen & Korth (2020), and
+the numerical N-body code Rebound with the IAS15 integrator (Rein & Liu 2012; Rein & Spiegel 2015) and the library
+Reboundx (Tamayo et al. 2020), to fit all the parameters without approximations. The transit model is super-sampled with ten
+samples per exposure for the long cadence observations (30min), while short cadence observations (2-min) are calculated
+with one sample. We decided to fit the 2-min cadence instead of
+the 20-sec cadence because the 20-sec cadence would not lead
+to better time precision due to the relatively low S/N of the individual transits. The photodynamical model is parameterized by
+the stellar mass M⋆ and radius R⋆ , the logarithms of the planet
+masses, planet radii relative to stellar radius Rp /R⋆ ≡ k, the im7
+https://exofop.ipac.caltech.edu/tess/target.php?id=
+254113311
+
+Article number, page 5 of 19
+
+A&A proofs: manuscript no. aanda
+
+TOI-1130 b
+
+1.13
+
+96
+
+1.12
+1.11
+
+192
+
+LCO
+
+191
+
+LCO
+
+190
+
+1.10
+
+Normalized flux
+
+1.07
+1.06
+
+TESS
+
+98
+
+TESS
+
+97
+
+TESS
+
+94
+19
+
+LCO
+6
+
+CDK14
+
+50
+
+LCO
+
+49
+
+TESS
+
+48
+
+TESS
+
+47
+
+TESS
+
+43
+
+LCO
+
+4
+
+1.01
+1.00
+2
+
+1.10
+
+1.05
+
+2
+
+TESS
+
+1
+
+TESS
+
+4
+
+1.15
+
+PEST
+
+3
+
+TESS
+
+2
+
+TESS
+
+1
+
+TESS
+
+TESS
+
+0
+2
+Time-Tc [h]
+
+1.20
+
+LCO
+
+13
+
+TESS
+3
+
+4
+
+39
+
+TESS
+
+1.25
+
+LCO
+
+52
+
+TESS
+5
+
+6
+
+LCO
+
+PEST
+
+TESS
+
+1.02
+
+LCO
+
+1.30
+
+53
+
+TESS
+
+1.03
+
+93
+
+80
+
+LCO
+
+99
+
+1.04
+
+LCO
+
+LCO
+
+96
+
+1.05
+
+94
+
+89
+
+177
+
+1.08
+
+ASTEP
+
+LCO
+
+179
+
+1.09
+
+0.99
+
+1.35
+
+TOI-1130 c
+
+Normalized flux
+
+1.14
+
+6
+
+4
+
+3
+
+2
+
+1 0
+1
+Time-Tc [h]
+
+2
+
+3
+
+1.00
+
+4
+
+0.95
+
+Fig. 2. Detrended TESS and ground-based light curves for TOI-1130 b (left) and for TOI-1130 c (right). The light curves are shifted in phase
+according to the derived linear mean orbital period of each planet and shifted arbitrarily vertically for visibility. The corresponding transit number
+is shown on the left of each transit. For more details see Table 1. All light curves are binned to 10-min, except for the 30-min TESS light curves.
+The best-fit PyTTV transit model (see Sect. 3.4) is overplotted (TOI-1130 b: salmon and TOI-1130 c: blue). Note the different y-scales.
+
+pact parameters b, the quadratic limb darkening parameters q1 ,
+q2 defined in Kipping (2013), and the orbital elements (transit
+center time T 0 , orbital period P, eccentricity e, argument of peArticle number, page 6 of 19
+
+riastron ω where
+√
+√ e and ω are mapped from sampling parameters
+e cos ω and e sin ω, longitude of the ascending node Ω) at
+a reference time. The RV part adds further parameters, a lin-
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+Table 3. Parameters of the TOI-1130 system. The values and the 1σ uncertainties for planets in the TOI-1130 system are estimated through the
+photodynamical modeling using PyTTV. The reported osculating orbital elements are valid for the reference time T 0 = 2458657.
+TOI-1130
+Fitted stellar parameters
+
+Prior
+
+Posterior
+
+R⋆ [R⊙ ]
+M⋆ [M⊙ ]
+q1
+q2
+RV slope [m s−1 days−1 ]
+γHARPS [m s−1 ]
+γPFS [m s−1 ]
+RV-jitterHARPS [m s−1 ]
+RV-jitterPFS [m s−1 ]
+Prot [days]
+
+N(0.68, 0.02)
+N(0.71, 0.02)
+U(0, 1)
+U(0, 1)
+N(0, 1)
+N(−7959, 90)
+N(32, 90)
+N(0, 0.5)
+N(0, 0.5)
+N(27, 2)
+
+0.695 ± 0.015
+0.712 ± 0.017
+0.65 ± 0.27
+0.31 ± 0.21
+0.495 ± 0.021
+-7968.35 ± 0.37
+93.79 ± 0.78
+0.15 ± 0.16
+0.37 ± 0.10
+25.6 ± 1.2
+
+-
+
+2.98 ± 0.18
+
+Derived stellar parameters
+ρ⋆ [g cm−3 ]
+TOI-1130 b
+Fitted planet parameters
+P [days]
+T 0 [BJD]
+log10 Mp [log10 M⊙ ]
+R√p /R⋆
+√e cos ω
+e sin ω
+b
+Ω [rad]
+
+TOI-1130 c
+
+Prior
+
+Posterior
+
+Prior
+
+Posterior
+
+N(4.07, 0.02)
+N(2458658.738, 0.003)
+U(−5.5, −3.5)
+U(0.03, 0.06)
+U(−0.5, 0.5)
+U(−0.5, 0.5)
+U(−1, 1)
+π
+
+4.07445 ± 0.00046
+2458658.7405 ± 0.0013
+-4.237 ± 0.022
+0.0470 ± 0.0011
+0.1358 ± 0.0021
+-0.1889 ± 0.0037
+-0.518 ± 0.054
+π
+
+N(8.35, 0.02)
+N(2458657.798, 0.003)
+U(−4, −2)
+U(0.09, 0.25)
+U(−0.5, 0.5)
+U(−0.5, 0.5)
+U(−1, 1)
+U(0.5π, 1.5π)
+
+8.350231 ± 0.000098
+2458657.90322 ± 0.00030
+-3.0096 ± 0.0074
+0.175+0.018
+−0.016
+-0.010 ± 0.022
+-0.2124 ± 0.0040
+-0.941+0.030
+−0.032
+3.1232 ± 0.0066
+
+Derived parameters
+Mp [M⊕ ]
+Rp [R⊕ ]
+ρp [g cm−3 ]
+e
+ω [◦ ]
+i [◦ ]a
+a/R⋆
+a [AU]
+T eq b [K]
+Fp [F⊕ ]
+
+N(0, 0.083)
+
+19.28 ± 0.97
+3.56 ± 0.13
+2.34 ± 0.26
+0.0541 ± 0.0015
+144.24 ± 0.72
+92.14 ± 0.26
+13.77 ± 0.27
+0.04457 ± 0.00036
+632.17 ± 12.60
+78.10 ± 5.55
+
+N(0, 0.083)
+
+325.69 ± 5.59
+13.32+1.55
+−1.41
+0.75+0.31
+−0.21
+0.0457 ± 0.0016
+175.23 ± 4.24
+92.44 ± 0.14
+22.22 ± 0.44
+0.07191 ± 0.00058
+497.70 ± 9.92
+30.00 ± 2.13
+
+Notes. (a) Note the degeneracy in orbit inclination. (b) Calculated following equation (2) from Charbonneau et al. (2005) with f = 1 and bond albedo
+of 0.3.
+
+ear trend, one offset for each telescope, three parameters for the
+sinusoidal function modeling the stellar activity (amplitude, period, and phase), and an RV-jitter term for each RV-data set.. The
+photometric variability is again modeled as a GP with a Matérn
+3/2 kernel using celerite. The estimation of physical quantities is carried out via a global optimization followed by MCMC
+sampling using emcee to obtain samples from the posterior.
+We fitted the TESS photometry from both sectors, the transit
+center times for the ground-based transits estimated in Sect. 3.4,
+and the RVs simultaneously with the photodynamical model.
+We decided to fit only for the ground-based transit center times
+rather than the full transits to simplify the process.8 We did not
+include the RV observed with CHIRON published in Huang et al.
+(2020a) since the RV uncertainties are 10 times larger for CHI8
+
+Fitting each ground-based transit with the photodynamical model
+complicates the analysis due to the different band-passes, noise properties, and exposure times.
+
+RON than for HARPS or PFS (20 m s−1 vs. 2 m s−1 ). The photodynamical model was initialized with the values reported in
+Table 3 and has in total 28 free parameters: stellar mass and
+radius, six orbital elements, one mass and one radius ratio for
+each planet, two limb darkening coefficients, an RV trend, one
+RV offset for each telescope, amplitude, period and phase of
+the sinusoidal function, and two RV-jitter terms. We included an
+RV trend in the modeling to account for the Doppler signal induced by the potential outer companion detected in the HARPS
+data (Sect. 3.3). We decided to model this third signal as a trend
+given the relatively short baseline of our RV follow-up. The periodogram analysis (Sect. 3.3) also revealed the stellar rotational
+period. We thus decided to account for the stellar rotation signal
+in the RVs by including a sinusoidal function in the RV model.
+The period of the signal was loosely constrained by a normal
+prior (see Table 3), while its phase and amplitude were given
+non-constraining uniform priors.
+Article number, page 7 of 19
+
+A&A proofs: manuscript no. aanda
+
+Fig. 3. Gaia BP − RP colour vs. rotation period diagram for TOI-1130
+(cyan star) and members of well-studied clusters. Lines represent the
+empirical relation calibrated on the Praesepe cluster from Angus et al.
+(2019).
+
+The photodynamical modeling allows us to constrain the mutual inclination between the planets which is calculated via:
+I = cos−1 (cos ib cos ic + sin ib sin ic cos (Ωb − Ωc )).
+
+(1)
+
+Even if both planets were detected significantly in the RVs,
+we studied the effect of each observation method separately.
+Thus, we ran two additional photodynamical models where we
+used either only the RV measurements or the photometric observations to determine the system parameters.
+
+4. Results
+The values derived from iSpec and PARAM 1.5 agree with those
+inferred from VOSA and are adopted as the final stellar parameters.
+We found that the light of TOI-1130 suffers a negligible reddening, as expected given the proximity of TOI-1130 to the Sun
+(d = 58.41 ± 0.07 pc, Table 2). The V-band interstellar extinction
+Av ranges between 0 and 0.05, depending on the atmospheric
+model used to fit the spectral energy distribution. As a reality
+check we modeled the SED following the method described in
+Gandolfi et al. (2008) and found an Av = 0.03 ± 0.03, in agreement with the VOSA results.
+The derived stellar parameters agree within 1σ with the ones
+reported in Huang et al. (2020a) derived from SED fitting. Huang
+et al. (2020a) estimated a vrot sin i⋆ = 4.0 ± 0.5 km s−1 from the
+light curve while our vrot sin i⋆ < 3 km s−1 estimated from iSpec
+is lower.
+Our conservative stellar age determination of 4.86+3.38
+−4.26 Gyr
+from stellar isochrones agrees within 1σ with the lower end of
+the age 8.2+3.8
+−4.9 Gyr derived by Huang et al. (2020a). Nevertheless, the age determination using isochrones of K dwarfs such as
+TOI-1130 is not reliable, since the star has already reached the
+main sequence. The periodogram analysis in Sect. 3.3 indicates
+a stellar rotational period of ≈ 27 days, which was confirmed
+in the photodynamical analysis to be 25.6 ± 1.2 days. To better constrain the system’s age, we compared the rotation period
+of TOI-1130 with the gyrochronology empirical relation from
+Angus et al. (2019) calibrated on the Praesepe cluster and the
+members of well-studied clusters studied in Godoy-Rivera et al.
+2021: Pleiades cluster (∼120 Myr), M37 cluster (∼400 Myr),
+Praesepe cluster (∼650 Myr), NGC 6811 cluster (∼1 Gyr), together with the Ruprecht 147 + NGC 6819 clusters (∼2.5 Gyr)
+Article number, page 8 of 19
+
+studied in Curtis et al. 2020 and the M67 cluster (∼4 Gyr) studied in Dungee et al. 2022. Each cluster was corrected for an interstellar extinction using the dustmaps code (Green 2018) and
+three-dimensional Bayestar dust maps (Green et al. 2019). We
+can see in Fig. 3 that the system’s age is consistent with the M67
+cluster. Hence, we adopted the final age as an age of M67 from
+the literature. The age 3.2–5 Gyr is in agreement with the age
+derived by isochrones fitting.
+We show the phase-folded transits from Sector 13 and 27
+separately in Fig. 4 and the ground-based transits observed with
+the different facilities in Fig. 2 along with the phase-folded bestfit model from PyTTV (see Sect. 3.4). As seen from Fig. 2, both
+planets show significant TTVs as already suspected in Huang
+et al. (2020a). The newly observed TESS and ground-based transits confirm their expected TTV amplitude of at least two hours
+for planet b.
+The orbital and planetary parameters are derived from the
+photodynamical modeling that fits the RV, the TESS photometry, and the additional ground-based transit times simultaneously
+(Sect. 3.5) and reported in Table. 3. The RV model derived from
+the photodynamical fit to the HARPS and PFS RVs, the TESS
+photometry, as well as the ground-based transit center times, is
+shown in the upper panel of Fig. 5, while the TTV model is
+shown in the lower panels of Fig. 5. We show the individual photodynamical transit models to the TESS photometry in Fig. B.1.
+We show the eccentricity–mass contour plot of the photodynamical model fitting only the RVs, the TTVs, and the RVs and
+TTVs simultaneously in Fig. 6, to understand the contribution of
+both spectroscopic and photometric observations. The posterior
+using only the photometric data lies far from the posteriors fitting
+only the RVs and RV and TTV simultaneously. This difference
+is caused by insufficient coverage of the TTV phase. The planetary masses and orbital eccentricities cannot be derived from the
+current photometric data due to known mass-eccentricity degeneracy. The photometric solution fits a different posterior mode.
+Fitting only the RVs constrains the planetary masses tightly but
+leaves the eccentricity for the inner planet unconstrained. The
+photodynamical model that fits both the RVs and TTVs simultaneously allows us instead to put tight constraints on both the
+orbital eccentricities and planet masses of both planets.
+The RV time series in the upper panel in Fig. 5 shows a significant linear trend (black arrow) likely due to the existence
+of an outer companion as uncovered by the frequency analysis
+(Sect. 3.3). To identify potential wide co-moving companion(s),
+we queried the Gaia DR3 catalog through CDS/Vizier within
+a radius of one degree around TOI-1130. We used a radius of
+1 mas and 5 mas in parallax and in each proper motion direction (right ascension and declination), respectively, to account
+for potential differences at large distances. This search did not return any companion. Following the procedure described in Smith
+et al. (2017), we constrained the properties of the outer planet
+Md ad −2 = 2.62 MJup AU−2 . If we assume a circular orbit for the
+outer companion and take our 70-day RV baseline, we find an
+orbital period of ∼ 140 days corresponding to a semi-major axis
+of ad = 0.47 AU. This leads to a planet mass of 0.58 MJup . The
+maximal orbital distance assuming that the signal is planetary in
+nature (Md = 13 MJup ) is 2.23 AU. The Gaia DR3 release indicates a low RUWE of 1.137 and a null value for the non-single
+star table entry. However, TOI-1130 has a large sepsi parameter
+of 16.29, which indicates a significant excess in the astrometric
+noise (Lindegren et al. 2018). This excess might be related to the
+long linear trend seen in the RV time series.
+The results derived here using the photodynamical model
+could change when considering a third planet in the system.
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+
+1.007
+
+TOI-1130 b
+Normalized flux
+
+1.005
+1.000
+0.995
+0.990
+0.002
+0.000
+0.002
+
+0.2
+
+0.1
+
+0.0
+
+Time-Tc [BJD]
+
+0.1
+
+Residuals
+
+Residuals
+
+Normalized flux
+
+1.010
+
+0.2
+
+TOI-1130 c
+
+1.000
+0.993
+0.986
+0.979
+0.002
+0.000
+0.002
+
+0.2
+
+0.1
+
+0.0
+
+Time-Tc [BJD]
+
+0.1
+
+0.2
+
+Fig. 4. Phase-folded TESS transit light curves for TOI-1130 b (left) and for TOI 1130 c (right) accounting for the transit timing variations. The
+best-fit PyTTV transit model (see Sect. 3.4) is overplotted for both TOI-1130 b and TOI-1130 c color-coded in salmon and blue, respectively. The
+upper panels show the light curves from Sector 13 observed in the 30-min cadence mode (black points) and the lower panels show the light curves
+from Sector 27 observed in the 20-s cadence mode (grey points) with a binning of 20-min (black points). Residuals are shown beneath each plot.
+
+However, since the third planet is to our best knowledge at the
+moment, further out, we expect no strong interactions with TOI1130 b and TOI-1130 c and we can treat our result as valid.
+We find planetary masses for TOI-1130 b and TOI-1130 c of
+Mb = 19.28 ± 0.97 M⊕ and Mc = 325.69 ± 5.59 M⊕ , and radii
+of Rb = 3.56 ± 0.13 R⊕ and Rc = 13.32+1.55
+−1.41 R⊕ , respectively.
+TOI-1130 c’s planetary mass and orbital parameters were previously determined by Huang et al. (2020a) based on RV measurements only. Our planetary mass and radius agree within 1 σ with
++13.67
+their values9 of Mc = 309.56−13.98
+M⊕ and Rc = 16.81+3.03
+−2.47 R⊕ .
+We reach a precision of 2% and 11% in planet mass and radius,
+−3
+which translates into a precision of 34%(ρc = 0.75+0.31
+−0.21 cm )
+in the mean density of TOI-1130 c. We refine the orbital eccentricity to ec = 0.0457 ± 0.0016. TOI-1130 b was only validated in Huang et al. (2020a). We spectroscopically confirm
+the inner planet and measure its mass with a precision of 5%.
+We find that TOI-1130 b orbits the star on a slightly eccentric
+orbit with eb = 0.0541 ± 0.0015. Our radius measurement of
+Rb = 3.56 ± 0.13 R⊕ agrees within 1 σ with Rb = 3.65 ± 0.10 R⊕
+determined by Huang et al. (2020a). We reach a precision of
+4% in the planet radius, which leads to a planetary density of
+ρb = 2.34 ± 0.26 g cm−3 with a precision of 11%. We find a
+small mutual inclination of I = 1.11 ± 0.39◦ assuming Ωb = π.
+
+Converted from their original values of Mc = 0.974+0.043
+−0.044 MJup and
+Rc = 1.50+0.27
+R
+.
+Jup
+−0.22
+9
+
+5. Discussion
+We use the new system parameters derived in the previous sections to make inferences about the system’s dynamics and formations (Sect. 5.1), as well as the planet’s interiors (Sect. 5.2).
+5.1. Dynamics and formation
+
+We performed a numerical stability analysis of the posterior
+from the photodynamical modeling to see if the planetary system lies in a stable configuration. The numerical simulations
+were carried out with the Rebound N-Body code with the IAS15
+integrator. The system was simulated for 107 years by drawing
+randomly 600 parameter combinations from the posterior in Table. 3. The posterior is found to lie in a stable configuration.
+Since the system is close to a 2:1 period commensurability,
+we calculated the normalized distance to a j : j − 1 MMR as
+defined in Lithwick et al. (2012):
+∆=
+
+Pc j − 1
+− 1,
+Pb j
+
+(2)
+
+where Pb and Pc are the orbital periods of the inner and outer
+planets. Using our 600 samples, we find ∆ = 0.02554 ±
+0.00009, meaning that the two planets lie wide of their 2:1 resonance. To determine whether the planets are locked in resonance
+or not, we monitored the long-term evolution of the resonant angles during our stability simulation. For the 2:1 MMR, the resoArticle number, page 9 of 19
+
+Residuals [m/s]
+
+RV [m/s]
+
+A&A proofs: manuscript no. aanda
+
+200
+150
+100
+50
+0
+50
+100
+150
+200
+10
+5
+0
+5
+10
+1730
+5.0
+
+TTV [h]
+
+2.5
+
+PFS
+
+HARPS
+
+1740
+
+1750
+
+1760
+
+1770
+1780
+Time-2457000 [BJD]
+
+1790
+
+1800
+
+1810
+
+2000
+
+2200
+
+2400
+2600
+Time-2457000 [BJD]
+
+2800
+
+3000
+
+3200
+
+TOI-1130 b
+
+0.0
+2.5
+5.0
+0.50
+
+TTV [h]
+
+0.25
+
+TOI-1130 c
+
+0.00
+0.25
+0.50
+1600
+
+1800
+
+Fig. 5. RV time series (upper panel) for TOI-1130 where the open circles and filled squares mark the data from HARPS and PFS, respectively.
+The best-fit PyTTV model (see Sect. 3.5) is overplotted in black. The data show a clear linear trend which is marked by the black arrow. RV
+residuals are shown in the second panel. Posterior TTV model (lower panels) from the photodynamical modeling of TOI-1130 b (third panel) and
+TOI-1130 c (fourth panel) with PyTTV (see Sect. 3.5). The solid salmon and blue colored lines mark the median of the posterior pdf while the
+shaded areas in grey and in light blue and pink show the 1 σ and 3 σ ranges for TOI-1130 b and TOI-1130 c, respectively. The TTVs with their
+individual uncertainties measured by fitting each transit center as an independent free parameter with PyTTV (Sect. 3.4) are shown in grey for
+comparison. The dashed lines mark the subtracted mean orbital period of 4.079±0.022 days with an ephemeris of 2458658.66924 ± 0.00020 days,
+and of 8.3495±0.0027 days with an ephemeris of 2458657.910329 ± 0.000046 days, respectively for TOI-1130 b and c.
+
+nant angles are defined as
+Θ1 = 2λc − λb − ϖb ,
+Θ2 = 2λc − λb − ϖc ,
+
+(3)
+(4)
+
+where λi = Mi + ϖi is the mean longitude, Mi is the mean
+anomaly and ϖi = ωi + Ωi is the longitude of periapse (see
+Murray & Dermott 1999). Figure 7 shows the the results from
+the simulation: the evolution of the semi-major axis, eccentricities, inclinations, the resonant angles Θ1 and Θ2 , and the orbital period ratio of TOI-1130 b and TOI-1130 c for 30 years.
+Article number, page 10 of 19
+
+The resonant angle Θ1 shows a libration around 0◦ with a period
+of 4.5 ± 0.3 years, while the amplitude is not constrained. The
+second resonant angle Θ2 shows no libration and its amplitude is
+thus always π. Figure 8 shows the evolution of the trajectories of
+the resonant angles Θ1 and Θ2 . There is a libration visible supporting that the system is in a 2:1 MMR. A study by Millholland
+et al. (2018) reports that the libration amplitudes of the resonant
+angles in the GJ 876 system seem to decrease with the amount
+of data used to characterize the system. Whether the libration
+amplitude of TOI-1130’s resonant angle will become detectable
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+
+TOI-1130b
+
+0.14
+
+tricity of the inner planet considerably increases while the eccentricity of the outer planet remains similar to the equal-mass
+model. In addition, in their Fig. 10, they presented the results of
+a model identical to Fig 4 but with an additional third planet.
+In this model, the eccentricity of the second planet increased
+greatly compared to the two-planet model as the result of gravitational interaction with the third planet. However, for the case
+of massive planets in MMR, the eccentricity damping/excitation
+could be complicated and needs a more detailed study (e.g. Kley
+et al. 2005; Cimerman et al. 2018). Another mechanism suggested by Debras et al. 2021 needs the giant planet to be located
+at the appropriate position inside a disk inner cavity such that the
+Lindblad resonances which damp the planet’s eccentricity reside
+inside the cavity while those that excite the planet’s eccentricity
+lie in the disk, where the surface density is higher.
+If the eccentricity of the hot Jupiter is a relic of formation,
+rather than ongoing planet–planet dynamics, it cannot have been
+damped by tidal interactions acting between the planet and the
+star over the system’s lifetime. For systems such as this, eccentricity decay is driven mainly by the tidal distortion of the planet
+by the star. We estimate the decay timescale for a constant-Q
+tidal model using equation 1 of (Jackson et al. 2008):
+
+0.10
+
+R5pl
+
+ė
+63 
+3 1/2
+=−
+GM⋆
+a−13/2 ,
+e
+4
+Qpl Mpl
+
+0.10
+0.08
+
+e
+
+0.06
+0.04
+0.02
+
+e
+
+0.0010
+0.18
+
+20
+
+30
+
+40
+
+50
+
+60
+
+TOI-1130c
+
+70
+
+80
+
+90
+
+0.06
+0.02100
+
+150
+
+200
+250
+Mass [M ]
+
+300
+
+350
+
+Fig. 6. Eccentricity-mass-contour plot of the posteriors from the photodynamical model fitting RVs (blue) and TTVs (green) separately and
+simultaneously (red).
+
+when more data are used or not, will be seen in the future when
+more data (RV and photometry) become available.
+A planetary system in MMR needs either to be assembled
+during the gas phase of the disk when the planets can undergo
+convergent migration and find their stable resonant configuration while their eccentricities and inclinations are damped by the
+gas disk or via modest tidal migration (Delisle et al. 2014). In
+addition, a resonant system needs to survive the chaotic era after
+disk dispersal. Hence, multi-planet systems that are in MMR are
+well-preserved fossils from their formation era in the gas disk.
+Investigating their formation scenarios can provide clues to their
+natal disk properties (Hühn et al. 2021; Huang & Ormel 2022).
+The gravitational interaction between two planets in MMR can
+excite the planet’s eccentricity while gas disk-planet interaction
+damps them. The final eccentricities of planets’ are determined
+by which MMR the planets are in and how much damping from
+the disk is applied on the planets (e.g. Snellgrove et al. 2001; Lee
+& Peale 2002; Kley & Nelson 2012). Because the outer planet
+TOI-1130 c is much more massive than the inner one, it can give
+enough eccentricity to the inner planet to match our observations
+while it is difficult for TOI-1130 c to become eccentric unless an
+additional mechanism interferes. For example comparing Fig. 4,
+and 5 of Ataiee & Kley (2021) clearly shows that when the mass
+of the outer planet doubles in a two-planet system, the eccen-
+
+(5)
+
+where Qpl is the tidal quality factor of the planet. We find a decay timescale of 5 Gyr occurs for a quality factor Qpl ≈ 5 × 105 ;
+for comparison, our Solar System’s Jupiter has a quality factor
+around 105 (Lainey et al. 2009) but a large spread of values is
+possible depending on the planet’s internal structure and the frequencies of the tidal forcing. It is therefore not possible to rule
+out a primordial origin of the eccentricity in this system, but tidal
+forces may well be significant in the long-term orbital dynamics.
+5.2. Interior modeling
+
+Knowing the radii and masses of several planets in the same system is extremely useful because one can remove the age uncertainty when comparing the planets to each other, thereby providing important constraints for formation models (Havel et al.
+2011). Here we use CEPAM (Guillot & Morel 1995) and a nongrey atmosphere (Parmentier et al. 2015) to model the evolution
+of both planets in the system. We assume simple structures consisting of a central dense core and a surrounding hydrogen and
+helium envelope of solar composition. The core is assumed to be
+made with 50% of ices and 50% of rocks.
+Figure 9 shows the resulting evolution models and observational constraints for both planets in the system. For guidance,
+we compare them to similarly simple models of Jupiter and Neptune (which have very similar masses as TOI-1130 c and TOI1130 b, respectively), knowing that the ensemble of possibilities
+regarding their structure and composition is much wider (Helled
+& Fortney 2020). TOI-1130 c is found to have a small enrichment in heavy elements, with a core of less than 8 M⊕ . This
+is lower to what was obtained for our simple model of Jupiter.
+We point out however that Jupiter’s enrichment corresponds to
+a much wider range of possibilities, i.e. 8 - 46 M⊕ (Guillot et al.
+2022). TOI-1130 b is slightly more massive than Neptune but is
+found to contain less hydrogen and helium, assuming a similar
+composition core. With the same hypotheses, as shown in Fig. 9,
+the envelope of TOI-1130 b must be smaller than 0.5 M⊕ (i.e.,
+less than 3% of the mass of TOI-1130 b compared to about 10%
+of the mass of Neptune).
+Article number, page 11 of 19
+
+A&A proofs: manuscript no. aanda
+
+Fig. 7. Evolution of TOI-1130’s orbital parameters reported in Table 3 for 30 years. Top panels: Evolution of the planetary semi-major axes, orbital
+eccentricities, and inclinations of TOI-1130 b (left) and TOI-1130 c (right). Lower panels: Evolution of the resonant angles Θ1 and Θ2 , and the
+period ratio of TOI-1130 b and TOI-1130 c. The color shade represents the probability of the quantity having a certain value at a given time, with
+a darker shade indicating a higher probability. These probabilities were calculated based on the 600 dynamical simulations discussed in the text.
+
+Determining atmospheric abundances and possibly ice-torock ratios in TOI-1130 b and TOI-1130 c will be key to understanding the structure of ice and gas giants and the formation of
+these planetary systems (Guillot et al. 2022).
+
+6. Conclusions
+We present a photodynamical analysis of the TOI-1130 planetary system that models consistently the TESS photometry, the
+HARPS and PFS RV measurements, and the ground-based photometry, accounting for the gravitational interaction between
+the bodies. The outer planet, TOI-1130 c, is a hot Jupiter that
+was previously detected and confirmed in Huang et al. (2020a),
+while the inner Neptune-sized planet, TOI-1130 b, was only validated. Here, both planets are confirmed and precisely characterized in terms of orbital parameters and planetary masses
+(Mb = 19.28 ± 0.97 M⊕ and Mc = 325.69 ± 5.59 M⊕ ) down to
+a precision of 5 % and 2 %, respectively. Due to the high impact
+parameter of the transit of TOI-1130 c, we can only determine
+its radius with a precision of 34 % (Rc = 13.32+1.80
+−1.21 R⊕ ) and its
+−3
+density with a precision of 35 % (ρc = 0.75+0.31
+−0.21 g cm ). We
+find the radius of TOI-1130 b to be Rb = 3.56 ± 0.13 R⊕ (4%),
+which translates into a precision of 11 % for its mean density
+(ρb = 2.34 ± 0.26 g cm−3 ). The RV follow-up observations we
+Article number, page 12 of 19
+
+carried out with the HARPS and PFS spectrographs unveiled a
+significant acceleration very likely induced by a massive outer
+companion.
+Our mass estimates are mainly driven by the RVs and less
+by the photometry (Fig. 6). TOI-1130 should be monitored to allow for an independent mass measurement via photometry alone.
+TESS will re-observe TOI-1130 in Sector 67, until then further
+transit follow-up observations from the ground or from space,
+e.g., with the CHaracterising ExOPlanets Satellite (CHEOPS),
+are recommended to get an improved phase coverage of the
+TTVs. Furthermore, additional observations can confirm or reject the presence of the potential third planet.
+TOI-1130 joins the small sub-sample of hot Jupiters with
+a nearby inner companion like WASP-47, Kepler-730, WASP132, and TOI-2000. Our results show that TOI-1130 b and TOI1130 c are most likely in 2:1 MMR which puts TOI-1130 in a
+unique position in this sample. Although it is not the first giant
+planet system found to be in a 2:1 resonant configuration, it is
+the first known system with a close-in gas giant and an inner
+low-mass planet locked in a 2:1 MMR. Other giant planet systems which are known to lie in such a resonant configuration
+consist of only warm giant planets ( e.g., HD 82943 (Tan et al.
+2013), TOI-216 (Kipping et al. 2019: Dawson et al. 2019, 2021),
+TIC 279401253 (Bozhilov et al. 2023)). However, several giant
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+
+Fig. 8. Evolution of the trajectories of the secular apsidal angle and resonant angles. The color shade is the same as in Fig. 7.
+
+planet systems with and without low-mass planets are known to
+
+Fig. 9. Evolution models of TOI-1130 b and TOI-1130 c compared to
+Neptune and Jupiter, respectively. All models assume a central ice-rock
+core overlain by a solar composition hydrogen-helium envelope. Mcore
+corresponds to the mass of the core while Menv corresponds to the mass
+of the envelope. The range of envelope mass compatible with the observational constraints is shown for TOI-1130 b and compared to a similarly simple model of Neptune. For TOI-1130 c, only an upper limit on
+the core mass can be derived. For all cases, additional uncertainties on
+the core and envelope masses arise due to the unknown interior composition, temperature structure, and equation of state uncertainties. The
+black error bars correspond to observational constraints on the age and
+the radius of TOI-1130 b and TOI-1130 c.
+
+lie near but not in a 2:1 resonance (e.g., Kepler-30 (Fabrycky
+et al. 2012; Panichi et al. 2018; Wu et al. 2018, Jontof-Hutter
+et al. 2022), Kepler-56 (Steffen et al. 2013; Huber et al. 2013;
+Otor et al. 2016), Kepler-88 (Nesvorný et al. 2013; Barros et al.
+2014), Kepler-89 (Masuda et al. 2013; Weiss et al. 2013; Battley
+et al. 2021; Jontof-Hutter et al. 2022), TOI-2202 (Trifonov et al.
+2021), TOI-2525 (Trifonov et al. 2023)).
+Discoveries like TOI-1130 provide an important window
+into planetary formation. Such a system contradicts the formation pathway for hot Jupiters via HEM, which prohibits the formation of planets inside the orbit of the hot Jupiter. Formation
+via disk migration or in situ instead allows the existence of lowmass planets inside the orbit of a hot Jupiter. While planets that
+formed in situ show a wide range of period ratios, planets on
+near-resonant orbits seem to be more likely an outcome of disk
+migration or modest tidal migration. Therefore, it is more probable that this system is formed via migration than in situ. We
+note that even if the MMR favors the formation via disk migration, the observed low eccentricities are also consistent with the
+in situ formation. Therefore, further monitoring of this system is
+needed to distinguish between the two scenarios.
+Atmospheric characterization of this system with the James
+Webb Space Telescope could help to distinguish between the formation models. Specifically, measuring the C/O abundances ratio could reveal whether the planets formed in situ or beyond the
+snow line (Öberg et al. 2011; Madhusudhan et al. 2014; 2017;
+Booth et al. 2017). We expect the planets to have different atmospheric compositions if they formed far away from each other,
+while the compositions should be similar if they formed close
+to each other. Furthermore, the C/O ratio gives us clues about
+where in the disk the planets have formed. However, measuring
+the C/O ratio is challenging since it requires precise measureArticle number, page 13 of 19
+
+A&A proofs: manuscript no. aanda
+
+ments of C and O-bearing molecules which account for around
+70% of the absorbers such as H2 O, CO, CO2 , and CH4 and
+a good understanding of the underlying chemistry (Line et al.
+2021; Fonte et al. 2023; Boucher et al. 2023).
+Acknowledgements. This work was supported by the KESPRINT collaboration, an international consortium devoted to the characterization and research
+of exoplanets discovered with space-based missions (https://kesprint.
+science/). Based on observations carried out with the HARPS spectrograph
+mounted at the ESO 3.6-m telescope at La Silla Observatory under programme
+IDs 1102.C-0923 and 60.A-9709. This work makes use of observations from the
+Las Cumbres Observatory global telescope network. This work makes use of observations from the ASTEP telescope. ASTEP benefited from the support of the
+French and Italian polar agencies IPEV and PNRA in the framework of the Concordia station program, from Idex UCAJEDI (ANR-15-IDEX-01), OCA, ESA
+and the University of Birmingham. This paper includes data collected with the
+TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA’s
+Science Mission Directorate. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5–26555. This
+research has made use of the Exoplanet Follow-up Observation Program website, which is operated by the California Institute of Technology, under contract
+with the National Aeronautics and Space Administration under the Exoplanet
+Exploration Program. We acknowledge the use of public TESS Alert data from
+pipelines at the TESS Science Office and at the TESS Science Processing Operations Center. Resources supporting this work were provided by the NASA
+High-End Computing (HEC) Program through the NASA Advanced Supercomputing (NAS) Division at Ames Research Center for the production of the SPOC
+data products. This work has made use of data from the European Space Agency
+(ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by
+the Gaia Data Processing and Analysis Consortium (DPAC, https://www.
+cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has
+been provided by national institutions, in particular the institutions participating
+in the Gaia Multilateral Agreement. This research has made use of the VizieR
+catalogue access tool, CDS, Strasbourg, France. This publication makes use of
+data products from the Two Micron All Sky Survey, which is a joint project
+of the University of Massachusetts and the Infrared Processing and Analysis
+Center/California Institute of Technology, funded by the National Aeronautics
+and Space Administration and the National Science Foundation. This publication makes use of data products from the Wide-field Infrared Survey Explorer,
+which is a joint project of the University of California, Los Angeles, and the
+Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration. We are extremely grateful to the
+ESO staff members for their unique and superb support during the observations,
+and to François Bouchy and Xavier Dumusque for coordinating the HARPS time
+sharing agreement. J. K. gratefully acknowledges the support of the Swedish National Space Agency (SNSA; DNR 2020-00104) and of the Swedish Research
+Council (VR: Etableringsbidrag 2017-04945). A. M. and C. M. P. gratefully acknowledge the support of the Swedish National Space Agency (SNSA; DNR
+2020-00104, 177/19, 174/18, and 65/19). M. E. acknowledges the support of the
+DFG priority program SPP 1992 “Exploring the Diversity of Extrasolar Planets” (HA 3279/12-1). J. S. and P. K. acknowledge support from the MSMT grant
+LTT-20015. J. S. would like to acknowledge support from the Grant Agency of
+Charles University: GAUK No. 314421. R. L. acknowledges funding from University of La Laguna through the Margarita Salas Fellowship from the Spanish
+Ministry of Universities ref. UNI/551/2021-May 26, and under the EU Next Generation funds. S. M. acknowledges support by the Spanish Ministry of Science
+and Innovation with the Ramon y Cajal fellowship number RYC-2015-17697 and
+the grant number PID2019-107187GB-I00. N. L. acknowledges support from the
+Agencia Estatal de Investigación del Ministerio de Ciencia e Innovación (AEIMCINN) under grant PID2019-109522GB-C53. This work is partly supported
+by JSPS KAKENHI Grant Numbers JP19K14783 and JP21H00035. A. J. M. acknowledges support from the Swedish National Space Agency (grant 120/19C)
+and the Swedish Research Council (grant 2017-04945).
+
+References
+Abe, L., Gonçalves, I., Agabi, A., et al. 2013, A&A, 553, A49 2
+Agol, E., Steffen, J., Sari, R., & Clarkson, W. 2005, MNRAS, 359, 567 2
+Allard, F., Homeier, D., & Freytag, B. 2012, RSTPA, 370, 2765 4
+Almenara, J. M., Díaz, R. F., Dorn, C., Bonfils, X., & Udry, S. 2018, MNRAS,
+478, 460 5
+Angus, R., Morton, T., & Foreman-Mackey, D. 2019, JOSS, 4, 1469 8
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009, ARA&A, 47, 481 4
+Ataiee, S. & Kley, W. 2021, A&A, 648, A69 11
+Babusiaux, C., Fabricius, C., Khanna, S., et al. 2022, A&A 4
+
+Article number, page 14 of 19
+
+Bailey, E. & Batygin, K. 2018, ApJ, 866, L2 1
+Baranne, A., Queloz, D., Mayor, M., et al. 1996, A&AS, 119, 373 2
+Barber, R. J., Tennyson, J., Harris, G. J., & Tolchenov, R. N. 2006, MNRAS,
+368, 1087 4
+Barros, S. C. C., Díaz, R. F., Santerne, A., et al. 2014, A&A, 561, L1 13
+Battley, M. P., Kunimoto, M., Armstrong, D. J., & Pollacco, D. 2021, MNRAS,
+503, 4092 13
+Bayo, A., Rodrigo, C., Barrado Y Navascués, D., et al. 2008, A&A, 492, 277 4
+Becker, J. C., Vanderburg, A., Adams, F. C., Rappaport, S. A., & Schwengeler,
+H. M. 2015, ApJ, 812, L18 1
+Bitsch, B., Izidoro, A., Johansen, A., et al. 2019, A&A, 623, A88 1
+Blanco-Cuaresma, S. 2019, MNRAS, 486, 2075 3
+Blanco-Cuaresma, S., Soubiran, C., Heiter, U., & Jofré, P. 2014, A&A, 569,
+A111 3
+Boley, A. C., Granados Contreras, A. P., & Gladman, B. 2016, ApJ, 817, L17 1
+Booth, R. A., Clarke, C. J., Madhusudhan, N., & Ilee, J. D. 2017, MNRAS, 469,
+3994 13
+Boucher, A., Lafreniére, D., Pelletier, S., et al. 2023, MNRAS[arXiv:2303.03232] 14
+Bozhilov, V., Antonova, D., Hobson, M. J., et al. 2023, ApJ, 946, L36 12
+Bressan, A., Marigo, P., Girardi, L., et al. 2012, MNRAS, 427, 127 4
+Brown, T. M., Baliber, N., Bianco, F. B., et al. 2013, PASP, 125, 1031 2
+Bryant, E. M. & Bayliss, D. 2022, AJ, 163, 197 1
+Butler, R. P. & Marcy, G. W. 1996, ApJ, 464, L153 3
+Butler, R. P., Vogt, S. S., Laughlin, G., et al. 2017, AJ, 153, 208 3
+Cañas, C. I., Wang, S., Mahadevan, S., et al. 2019, ApJ, 870, L17 2
+Caffau, E., Ludwig, H. G., Steffen, M., Freytag, B., & Bonifacio, P. 2011,
+Sol. Phys., 268, 255 4
+Charbonneau, D., Allen, L. E., Megeath, S. T., et al. 2005, ApJ, 626, 523 7
+Chatterjee, S., Ford, E. B., Matsumura, S., & Rasio, F. A. 2008, ApJ, 686, 580 1
+Cimerman, N. P., Kley, W., & Kuiper, R. 2018, A&A, 618, A169 11
+Coelho, P. R. T. 2014, MNRAS, 440, 1027 4
+Collins, K. 2019, in American Astronomical Society Meeting Abstracts, Vol.
+233, American Astronomical Society Meeting Abstracts #233, 140.05 2
+Collins, K., Quinn, S. N., Latham, D. W., et al. 2018, in American Astronomical
+Society Meeting Abstracts, Vol. 231, American Astronomical Society Meeting Abstracts #231, 439.08 2
+Collins, K. A., Kielkopf, J. F., Stassun, K. G., & Hessman, F. V. 2017, AJ, 153,
+77 2
+Crane, J. D., Shectman, S. A., & Butler, R. P. 2006, in Proc. SPIE, Vol. 6269, Society of Photo-Optical Instrumentation Engineers (SPIE) Conference Series,
+ed. I. S. McLean & M. Iye, 626931 3
+Crane, J. D., Shectman, S. A., Butler, R. P., et al. 2010, in Proc. SPIE, Vol.
+7735, Ground-based and Airborne Instrumentation for Astronomy III, ed. I. S.
+McLean, S. K. Ramsay, & H. Takami, 773553 3
+Crane, J. D., Shectman, S. A., Butler, R. P., Thompson, I. B., & Burley, G. S.
+2008, in Proc. SPIE, Vol. 7014, Ground-based and Airborne Instrumentation
+for Astronomy II, ed. I. S. McLean & M. M. Casali, 701479 3
+Curtis, J. L., Agüeros, M. A., Matt, S. P., et al. 2020, ApJ, 904, 140 8
+Cutri, R. M., Skrutskie, M. F., van Dyk, S., et al. 2003, VizieR Online Data
+Catalog, II/246 4
+Cutri, R. M., Wright, E. L., Conrow, T., et al. 2021, VizieR Online Data Catalog,
+II/328 4
+da Silva, L., Girardi, L., Pasquini, L., et al. 2006, A&A, 458, 609 3, 4
+Dawson, R. I., Huang, C. X., Brahm, R., et al. 2021, AJ, 161, 161 12
+Dawson, R. I., Huang, C. X., Lissauer, J. J., et al. 2019, AJ, 158, 65 12
+Dawson, R. I. & Johnson, J. A. 2018, ARA&A, 56, 175 1
+Debras, F., Baruteau, C., & Donati, J.-F. 2021, MNRAS, 500, 1621 11
+Delisle, J. B., Laskar, J., & Correia, A. C. M. 2014, A&A, 566, A137 11
+Dodson-Robinson, S. E., Willacy, K., Bodenheimer, P., Turner, N. J., & Beichman, C. A. 2009, Icarus, 200, 672 1
+Dungee, R., van Saders, J., Gaidos, E., et al. 2022, ApJ, 938, 118 8
+Fabrycky, D. C., Ford, E. B., Steffen, J. H., et al. 2012, ApJ, 750, 114 13
+Fogg, M. J. & Nelson, R. P. 2005, A&A, 441, 791 2
+Fogg, M. J. & Nelson, R. P. 2007, A&A, 472, 1003 2
+Fonte, S., Turrini, D., Pacetti, E., et al. 2023, MNRAS, 520, 4683 14
+Foreman-Mackey, D., Agol, E., Ambikasaran, S., & Angus, R. 2017, AJ, 154,
+220 5
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman, J. 2013, PASP, 125,
+306 5
+Fortney, J. J., Dawson, R. I., & Komacek, T. D. 2021, J. Geophys. Res., 126,
+e06629 1
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2018, A&A, 616, A1 4
+Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2021, A&A, 649, A1 4
+Gaia Collaboration, Prusti, T., de Bruijne, J. H. J., et al. 2016, A&A, 595, A1 4
+Gaia Collaboration, Vallenari, A., Brown, A.G.A., Prusti, T., & et al. 2022, A&A
+4
+Gandolfi, D., Alcalá, J. M., Leccia, S., et al. 2008, ApJ, 687, 1303 8
+Godoy-Rivera, D., Pinsonneault, M. H., & Rebull, L. M. 2021, ApJS, 257, 46 8
+Green, G. M. 2018, JOSS, 3, 695 8
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+Green, G. M., Schlafly, E., Zucker, C., Speagle, J. S., & Finkbeiner, D. 2019,
+ApJ, 887, 93 8
+Grevesse, N., Noels, A., & Sauval, A. J. 1993, A&A, 271, 587 4
+Guillot, T., Abe, L., Agabi, A., et al. 2015, Astron. Nachr., 336, 638 2
+Guillot, T., Fletcher, L. N., Helled, R., et al. 2022, arXiv e-prints,
+arXiv:2205.04100 11, 12
+Guillot, T. & Morel, P. 1995, A&AS, 109, 109 11
+Gustafsson, B., Edvardsson, B., Eriksson, K., et al. 2008, A&A, 486, 951 3
+Havel, M., Guillot, T., Valencia, D., & Crida, A. 2011, A&A, 531, A3 11
+Heiter, U., Lind, K., Asplund, M., et al. 2015, Phys. Scr, 90, 054010 3
+Helled, R. & Fortney, J. J. 2020, RSTPA, 378, 20190474 11
+Hellier, C., Anderson, D. R., Collier Cameron, A., et al. 2017, MNRAS, 465,
+3693 2
+Hellier, C., Anderson, D. R., Collier Cameron, A., et al. 2012, MNRAS, 426,
+739 1
+Høg, E., Fabricius, C., Makarov, V. V., et al. 2000, A&A, 355, L27 4
+Hord, B. J., Colón, K. D., Berger, T. A., et al. 2022, AJ, 164, 13 2
+Hord, B. J., Colón, K. D., Kostov, V., et al. 2021, AJ, 162, 263 1
+Huang, C., Wu, Y., & Triaud, A. H. M. J. 2016, ApJ, 825, 98 1
+Huang, C. X., Quinn, S. N., Vanderburg, A., et al. 2020a, ApJ, 892, L7 2, 3, 5,
+7, 8, 9, 12
+Huang, C. X., Vanderburg, A., Pál, A., et al. 2020b, RNAAS, 4, 204 2
+Huang, C. X., Vanderburg, A., Pál, A., et al. 2020c, RNAAS, 4, 206 2
+Huang, S. & Ormel, C. W. 2022, MNRAS, 511, 3814 11
+Huber, D., Carter, J. A., Barbieri, M., et al. 2013, Science, 342, 331 13
+Hühn, L. A., Pichierri, G., Bitsch, B., & Batygin, K. 2021, A&A, 656, A115 11
+Ivshina, E. S. & Winn, J. N. 2022, ApJS, 259, 62 1
+Jackson, B., Greenberg, R., & Barnes, R. 2008, ApJ, 678, 1396 11
+Jackson, J. M., Dawson, R. I., Quarles, B., & Dong, J. 2023, AJ, 165, 82 1
+Jenkins, J. M., Twicken, J. D., McCauliff, S., et al. 2016, in Proc. SPIE, Vol.
+9913, Software and Cyberinfrastructure for Astronomy IV, 99133E 2
+Jensen, E. 2013, Tapir: A web interface for transit/eclipse observability, Astrophysics Source Code Library 2
+Jontof-Hutter, D., Dalba, P. A., & Livingston, J. H. 2022, AJ, 164, 42 13
+Kipping, D., Nesvorný, D., Hartman, J., et al. 2019, MNRAS, 486, 4980 12
+Kipping, D. M. 2010, MNRAS, 408, 1758 5
+Kipping, D. M. 2013, MNRAS, 435, 2152 5, 6
+Kley, W., Lee, M. H., Murray, N., & Peale, S. J. 2005, A&A, 437, 727 11
+Kley, W. & Nelson, R. P. 2012, ARA&A, 50, 211 1, 11
+Knutson, H. A., Fulton, B. J., Montet, B. T., et al. 2014, ApJ, 785, 126 1
+Korth, J. 2020, PhD thesis, Universität zu Köln 5
+Kunimoto, M., Huang, C., Tey, E., et al. 2021, RNAAS, 5, 234 2
+Lainey, V., Arlot, J.-E., Karatekin, Ö., & van Hoolst, T. 2009, Nature, 459, 957
+11
+Lee, E. J., Chiang, E., & Ormel, C. W. 2014, ApJ, 797, 95 1
+Lee, M. H. & Peale, S. J. 2002, ApJ, 567, 596 11
+Lin, D. N. C., Bodenheimer, P., & Richardson, D. C. 1996, Nature, 380, 606 1
+Lindegren, L., Hernández, J., Bombrun, A., et al. 2018, A&A, 616, A2 8
+Line, M. R., Brogi, M., Bean, J. L., et al. 2021, Nature, 598, 580 14
+Lithwick, Y., Xie, J., & Wu, Y. 2012, ApJ, 761, 122 9
+Lovis, C. & Pepe, F. 2007, A&A, 468, 1115 2
+Madhusudhan, N., Amin, M. A., & Kennedy, G. M. 2014, ApJ, 794, L12 13
+Madhusudhan, N., Bitsch, B., Johansen, A., & Eriksson, L. 2017, MNRAS, 469,
+4102 13
+Mandel, K. & Agol, E. 2002, ApJ, 580, L171 5
+Mandell, A. M. & Sigurdsson, S. 2003, ApJ, 599, L111 2
+Marcy, G. W. & Butler, R. P. 1992, PASP, 104, 270 3
+Markwardt, C. B. 2009, in Astronomical Society of the Pacific Conference Series, Vol. 411, Astronomical Data Analysis Software and Systems XVIII, ed.
+D. A. Bohlender, D. Durand, & P. Dowler, 251 3
+Masuda, K., Hirano, T., Taruya, A., Nagasawa, M., & Suto, Y. 2013, ApJ, 778,
+185 13
+Mayor, M., Pepe, F., Queloz, D., et al. 2003, The Messenger, 114, 20 2
+Mayor, M. & Queloz, D. 1995, Nature, 378, 355 1
+McCully, C., Volgenau, N. H., Harbeck, D.-R., et al. 2018, in Proc. SPIE, Vol.
+10707, Software and Cyberinfrastructure for Astronomy V, 107070K 2
+Mékarnia, D., Guillot, T., Rivet, J. P., et al. 2016, MNRAS, 463, 45 2
+Millholland, S., Laughlin, G., Teske, J., et al. 2018, AJ, 155, 106 10
+Murray, C. D. & Dermott, S. F. 1999, Solar system dynamics (Cambridge, UK:
+Cambridge University Press) 10
+Mustill, A. J., Davies, M. B., & Johansen, A. 2015, ApJ, 808, 14 1
+Mustill, A. J. & Wyatt, M. C. 2011, MNRAS, 413, 554 2
+Nascimbeni, V., Borsato, L., Zingales, T., et al. 2023, A&A, 673, A42 2
+Nelson, R. P. & Papaloizou, J. C. B. 2004, MNRAS, 350, 849 1
+Nesvorný, D., Kipping, D., Terrell, D., et al. 2013, ApJ, 777, 3 13
+Öberg, K. I., Murray-Clay, R., & Bergin, E. A. 2011, ApJ, 743, L16 13
+Ogihara, M., Kobayashi, H., & Inutsuka, S.-i. 2014, ApJ, 787, 172 2
+Otor, O. J., Montet, B. T., Johnson, J. A., et al. 2016, AJ, 152, 165 13
+Paegert, M., Stassun, K. G., Collins, K. A., et al. 2022, VizieR Online Data Catalog, IV/39 4
+
+Panichi, F., Goździewski, K., Migaszewski, C., & Szuszkiewicz, E. 2018, MNRAS, 478, 2480 13
+Parmentier, V., Guillot, T., Fortney, J. J., & Marley, M. S. 2015, A&A, 574, A35
+11
+Parviainen, H. 2015, MNRAS, 450, 3233 5
+Parviainen, H. & Korth, J. 2020, MNRAS, 499, 3356 5
+Pecaut, M. J. & Mamajek, E. E. 2013, ApJS, 208, 9 4
+Pepe, F., Mayor, M., Galland, F., et al. 2002, A&A, 388, 632 3
+Petrovich, C. 2015, ApJ, 805, 75 1
+Pichierri, G., Morbidelli, A., & Crida, A. 2018, Celest. Mech. Dyn. Astron., 130,
+54 2
+Piskunov, N. & Valenti, J. A. 2017, A&A, 597, A16 3
+Poon, S. T. S., Nelson, R. P., & Coleman, G. A. L. 2021, MNRAS, 505, 2500 2
+Rafikov, R. R. 2006, ApJ, 648, 666 1
+Rasio, F. A. & Ford, E. B. 1996, Science, 274, 954 1
+Rein, H. & Liu, S. F. 2012, A&A, 537, A128 5
+Rein, H. & Spiegel, D. S. 2015, MNRAS, 446, 1424 5
+Rodrigues, T. S., Bossini, D., Miglio, A., et al. 2017, MNRAS, 467, 1433 3
+Rodrigues, T. S., Girardi, L., Miglio, A., et al. 2014, MNRAS, 445, 2758 3
+Sha, L., Vanderburg, A. M., Huang, C. X., et al. 2022, arXiv e-prints,
+arXiv:2209.14396 2
+Smith, A. M. S., Gandolfi, D., Barragán, O., et al. 2017, MNRAS, 464, 2708 8
+Smith, J. C., Stumpe, M. C., Van Cleve, J. E., et al. 2012, PASP, 124, 1000 2
+Snellgrove, M. D., Papaloizou, J. C. B., & Nelson, R. P. 2001, A&A, 374, 1092
+11
+Steffen, J. H., Fabrycky, D. C., Agol, E., et al. 2013, MNRAS, 428, 1077 13
+Steffen, J. H., Ragozzine, D., Fabrycky, D. C., et al. 2012, PNAS, 109, 7982 1
+Stumpe, M. C., Smith, J. C., Catanzarite, J. H., et al. 2014, PASP, 126, 100 2
+Tamayo, D., Rein, H., Shi, P., & Hernandez, D. M. 2020, MNRAS, 491, 2885 5
+Tan, X., Payne, M. J., Lee, M. H., et al. 2013, ApJ, 777, 101 12
+Trifonov, T. 2019, The Exo-Striker: Transit and radial velocity interactive fitting
+tool for orbital analysis and N-body simulations, Astrophysics Source Code
+Library, record ascl:1906.004 4
+Trifonov, T., Brahm, R., Espinoza, N., et al. 2021, AJ, 162, 283 13
+Trifonov, T., Brahm, R., Jordán, A., et al. 2023, AJ, 165, 179 13
+Valenti, J. A. & Piskunov, N. 1996, A&AS, 118, 595 3
+Vick, M., Lai, D., & Anderson, K. R. 2019, MNRAS, 484, 5645 1
+Vick, M., Su, Y., & Lai, D. 2023, ApJ, 943, L13 1
+Weiss, L. M., Marcy, G. W., Rowe, J. F., et al. 2013, ApJ, 768, 14 13
+Wu, D.-H., Rice, M., & Wang, S. 2023, AJ, 165, 171 2
+Wu, D.-H., Wang, S., Zhou, J.-L., Steffen, J. H., & Laughlin, G. 2018, AJ, 156,
+96 13
+Wu, Y. & Lithwick, Y. 2011, ApJ, 735, 109 1
+Wu, Y. & Murray, N. 2003, ApJ, 589, 605 1
+Zhu, W., Dai, F., & Masuda, K. 2018, RNAAS, 2, 160 2
+
+1
+
+Department of Space, Earth and Environment, Astronomy and
+Plasma Physics, Chalmers University of Technology, Chalmersplatsen 4, 412 96 Gothenburg, Sweden
+2
+Lund Observatory, Division of Astrophysics, Department of
+Physics, Lund University, Box 43, 22100 Lund, Sweden
+3
+Dipartimento di Fisica, Università degli Studi di Torino, via Pietro
+Giuria 1, I-10125, Torino, Italy
+4
+Astronomical Institute of the Czech Academy of Sciences, Fričova
+298, 25165, Ondřejov, Czech Republic
+5
+Astronomical Institute of Charles University, V Holešovičkách 2,
+180 00, Prague, Czech Republic
+6
+ESO, Karl-Schwarzschild-Straße 2, 85748 Garching bei München,
+Germany
+7
+Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street,
+Cambridge, MA 02138, USA
+8
+Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS,
+Laboratoire Lagrange, Bd de l’Observatoire, CS 34229, 06304 Nice
+cedex 4, France
+9
+Department of Physics, Faculty of Sciences, Ferdowsi University of
+Mashhad, Mashhad, 91775-1436, Iran
+10
+Instituto de Astrofísica de Canarias (IAC), E-38200 La Laguna,
+Tenerife, Spain
+11
+Universidad de La Laguna (ULL), Departamento de Astrofísica, E38206 La Laguna, Tenerife, Spain
+12
+Institute for Planetary Research, German Aerospace Center (DLR),
+Rutherfordstr. 2, 12489 Berlin, Germany
+13
+Thüringer Landessternwarte Tautenburg, Sternwarte 5, D-07778
+Tautenburg, Germany
+Article number, page 15 of 19
+
+A&A proofs: manuscript no. aanda
+14
+
+European Southern Observatory, Alonso de Cordova 3107, Vitacura,
+Santiago de Chile, Chile
+15
+Stellar Astrophysics Centre, Department of Physics and Astronomy,
+Aarhus University, Ny Munkegade 120, DK-8000 Aarhus C, Denmark
+16
+Mullard Space Science Laboratory, University College London,
+Holmbury St Mary, Dorking, Surrey RH5 6NT, UK
+17
+Astrobiology Research Unit, Université de Liège, Allée du 6 Août
+19C, B-4000 Liège, Belgium
+18
+Department of Earth, Atmospheric and Planetary Science, Massachusetts Institute of Technology, 77 Massachusetts Avenue, Cambridge, MA 02139, USA
+19
+Institut für Physik, Karl-Franzens Universität Graz, Universitätsplatz 5/II, NAWI Graz, 8010 Graz, Austria
+20
+Department of Physics and Kavli Institute for Astrophysics and
+Space Research, Massachusetts Institute of Technology, Cambridge,
+MA 02139, USA
+21
+Carnegie Earth and Planets Laboratory, 5241 Broad Branch Road
+NW, Washington, DC 20015, USA
+22
+American Association of Variable Star Observers, 49 Bay State
+Road, Cambridge, MA 02138, USA
+23
+George Mason University, 4400 University Drive, Fairfax, VA,
+22030 USA
+24
+The Observatories of the Carnegie Institution for Science, 813 Santa
+Barbara St., Pasadena, CA 91101, USA
+25
+Division of Geological and Planetary Sciences, 1200 E California
+Blvd, Pasadena, CA, 91125, USA
+26
+El Sauce Observatory, Coquimbo Province, Chile
+27
+Rheinisches Institut für Umweltforschung, Abt. Planetenforschung,
+an der Universität zu Köln, 50931 Cologne, Germany
+28
+Astrobiology Center, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+29
+National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+30
+SUPA School of Physics & Astronomy, North Haugh, University of
+St Andrews, St Andrews KY16 9SS, Scotland, UK
+31
+University of Southern Queensland, Centre for Astrophysics, West
+Street, Toowoomba, QLD 4350 Australia
+32
+NASA Ames Research Center, Moffett Field, CA 94035, USA
+33
+Department of Physics and Astronomy, University of Louisville,
+Louisville, KY 40292, USA
+34
+Department of Astronomy, The Graduate University for Advanced
+Studies (SOKENDAI), 2-21-1 Osawa, Mitaka, Tokyo, Japan
+35
+Department of Astronomy & Astrophysics, University of Chicago,
+Chicago, IL 60637, USA
+
+Article number, page 16 of 19
+
+36
+
+Department of Space, Earth and Environment, Chalmers University
+of Technology, Onsala Space Observatory, SE-439 92 Onsala, Sweden.
+37
+Center for Data Intensive and Time Domain Astronomy, Department
+of Physics and Astronomy, Michigan State University, East Lansing,
+MI 48824, USA
+38
+Royal Astronomical Society, Burlington House, Piccadilly, London
+W1J 0BQ
+39
+Patashnick Voorheesville Observatory, Voorheesville, NY 12186,
+USA
+40
+Department of Aeronautics and Astronautics, MIT, 77 Massachusetts Avenue, Cambridge, MA 02139, USA
+41
+Department of Astronomy, University of Wisconsin–Madison, 475
+N Charter St, Madison, WI 53706, USA
+42
+Kotizarovci Observatory, Sarsoni 90, 51216 Viskovo, Croatia
+43
+Hazelwood Observatory, Australia
+44
+Perth Exoplanet Survey Telescope, Perth, Western Australia
+45
+Department of Astronomy, Tsinghua University, Beijing 100084,
+People’s Republic of China
+46
+Department of Astrophysical Sciences, Princeton University,
+Princeton, NJ 08544, USA
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+
+Appendix A: Radial velocities
+Appendix B: Additional figures
+
+Article number, page 17 of 19
+
+A&A proofs: manuscript no. aanda
+Table A.1. Radial velocity measurements and spectroscopic activity indicators for TOI-1130 from HARPS spectra
+BJDTDB
+-2457000
+
+RV
+[m s−1 ]
+
+σRV
+[m s−1 ]
+
+BIS
+[m s−1 ]
+
+FWHM
+[m s−1 ]
+
+S-index
+-
+
+σS-index
+-
+
+S/N
+@ 550 nm
+
+texp
+[s]
+
+1744.516586
+1745.491812
+1746.506986
+1747.534521
+1748.495349
+1752.548748
+1753.514551
+1754.513913
+1755.513265
+1755.596208
+1756.508322
+1756.574080
+1757.502187
+1757.581857
+1759.567931
+1761.551634
+1761.601212
+1762.558170
+1762.622204
+1763.534758
+1764.563457
+1766.527451
+1766.581646
+1768.521916
+1768.547573
+1773.512029
+1774.564408
+1775.507737
+1777.535606
+1781.551841
+1782.543742
+1783.520045
+1784.520593
+1785.515228
+1791.499671
+1792.517829
+1793.533452
+1794.524991
+1794.568008
+1795.526473
+1796.518281
+1797.519454
+1798.538403
+1799.528154
+1802.518128
+1803.515728
+1804.527948
+1805.517277
+1806.515287
+
+-8071.84
+-7981.02
+-7887.07
+-7847.40
+-7884.41
+-8091.47
+-8009.94
+-7911.19
+-7849.18
+-7845.92
+-7864.35
+-7871.85
+-7936.45
+-7941.94
+-8082.26
+-8032.14
+-8026.75
+-7924.98
+-7923.65
+-7849.78
+-7848.33
+-7980.54
+-7989.46
+-8098.51
+-8099.68
+-7875.94
+-7954.29
+-8026.29
+-8084.98
+-7860.85
+-7922.02
+-7998.14
+-8070.87
+-8089.91
+-7962.54
+-8043.12
+-8097.38
+-8052.72
+-8054.37
+-7949.96
+-7861.47
+-7832.17
+-7864.31
+-7934.69
+-8081.30
+-7987.21
+-7879.48
+-7831.15
+-7846.64
+
+7.19
+2.15
+1.76
+1.84
+1.86
+1.88
+1.46
+1.69
+1.45
+1.55
+2.02
+2.31
+2.22
+2.35
+3.49
+1.77
+1.73
+1.56
+1.94
+1.50
+1.96
+1.35
+1.47
+1.44
+1.50
+3.65
+2.92
+2.43
+4.77
+1.54
+1.91
+1.44
+2.35
+2.58
+4.61
+1.63
+2.04
+1.69
+2.26
+2.15
+1.52
+2.03
+2.22
+2.44
+1.68
+1.69
+1.96
+2.36
+2.09
+
+53.17
+51.91
+52.82
+50.74
+47.21
+49.45
+46.58
+53.57
+53.29
+43.68
+49.33
+41.50
+44.92
+51.72
+54.33
+36.48
+47.81
+49.49
+45.11
+52.98
+46.44
+55.60
+53.24
+48.83
+47.68
+34.78
+57.44
+44.21
+60.32
+49.56
+50.68
+50.81
+54.33
+45.32
+76.81
+54.64
+61.37
+55.51
+48.31
+46.31
+49.39
+54.43
+54.98
+48.59
+41.05
+54.63
+48.16
+45.07
+40.90
+
+6394.96
+6307.82
+6313.49
+6308.11
+6296.11
+6313.41
+6314.93
+6317.25
+6323.09
+6318.08
+6310.58
+6324.93
+6313.49
+6319.50
+6322.03
+6323.26
+6329.05
+6326.84
+6331.03
+6323.12
+6321.45
+6332.03
+6332.32
+6319.00
+6323.98
+6327.09
+6327.46
+6316.48
+6300.79
+6313.50
+6310.09
+6322.14
+6312.80
+6327.29
+6267.20
+6336.37
+6336.75
+6332.86
+6334.79
+6318.66
+6318.77
+6316.68
+6311.97
+6291.12
+6319.98
+6318.04
+6309.01
+6307.73
+6302.85
+
+0.799
+0.699
+0.749
+0.732
+0.741
+0.762
+0.743
+0.750
+0.736
+0.747
+0.745
+0.759
+0.800
+0.806
+0.853
+0.754
+0.815
+0.729
+0.793
+0.793
+0.779
+0.805
+0.773
+0.792
+0.776
+0.711
+0.764
+0.772
+0.757
+0.749
+0.797
+0.897
+0.804
+0.812
+0.645
+0.859
+0.826
+0.805
+0.774
+0.815
+0.792
+0.749
+0.657
+0.775
+0.751
+0.794
+0.834
+0.766
+0.718
+
+0.133
+0.025
+0.020
+0.023
+0.020
+0.018
+0.014
+0.016
+0.013
+0.019
+0.022
+0.029
+0.025
+0.029
+0.043
+0.022
+0.023
+0.017
+0.025
+0.015
+0.021
+0.015
+0.017
+0.015
+0.016
+0.054
+0.042
+0.032
+0.084
+0.019
+0.021
+0.013
+0.029
+0.029
+0.039
+0.019
+0.026
+0.019
+0.029
+0.022
+0.018
+0.022
+0.026
+0.027
+0.020
+0.024
+0.028
+0.030
+0.028
+
+18.0
+43.7
+51.6
+50.1
+49.0
+45.5
+57.5
+50.0
+57.6
+55.8
+43.3
+39.2
+40.1
+38.6
+28.1
+49.4
+51.1
+55.1
+46.2
+56.8
+44.8
+63.6
+59.2
+59.5
+57.3
+29.6
+35.2
+40.3
+24.3
+56.2
+45.8
+58.1
+38.7
+35.5
+23.9
+53.6
+44.0
+51.7
+40.8
+41.2
+57.3
+43.8
+43.2
+37.8
+52.1
+52.4
+45.7
+38.9
+43.3
+
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+2100
+
+Article number, page 18 of 19
+
+J. Korth et al.: TOI-1130: A photodynamical analysis of a hot Jupiter in resonance with an inner low-mass planet
+Table A.2. Radial velocity measurements and spectroscopic activity indicators for TOI-1130 from PFS spectra. 5% fractional uncertainty is
+assumed for the S-index and the Hα-index.
+BJDTDB
+-2457000
+
+RV
+[m s−1 ]
+
+σRV
+[m s−1 ]
+
+S-index
+-
+
+σS-index
+-
+
+Hα-index
+-
+
+σHα-index
+-
+
+texp
+[s]
+
+1738.530612
+1738.545340
+1739.523756
+1739.537905
+1741.595996
+1741.612304
+1761.520197
+1761.534865
+1767.524532
+1767.539261
+1767.553969
+1768.520979
+1768.534587
+1768.549296
+1768.563915
+1768.577673
+1768.608230
+1768.623109
+1768.638098
+1768.652626
+
+195.71
+196.86
+207.47
+206.97
+46.13
+46.22
+29.52
+27.71
+-0.34
+0.00
+1.45
+-35.39
+-33.59
+-34.44
+-39.56
+-38.01
+-32.8
+-42.27
+-34.79
+-34.61
+
+1.40
+1.51
+1.14
+1.27
+1.16
+1.16
+1.10
+1.37
+1.33
+1.14
+1.57
+1.43
+1.06
+1.16
+1.15
+1.40
+1.71
+1.84
+1.88
+1.65
+
+0.766
+0.870
+0.775
+0.824
+0.803
+0.778
+0.727
+0.804
+0.829
+0.808
+0.898
+0.856
+0.839
+0.846
+0.808
+0.869
+0.903
+0.873
+0.907
+0.876
+
+0.038
+0.043
+0.039
+0.041
+0.040
+0.039
+0.036
+0.040
+0.041
+0.040
+0.045
+0.043
+0.042
+0.042
+0.040
+0.043
+0.045
+0.044
+0.045
+0.044
+
+0.0478
+0.0479
+0.0475
+0.0473
+0.0470
+0.0476
+0.0476
+0.0455
+0.0478
+0.0475
+0.0474
+0.0455
+0.0475
+0.0475
+0.0480
+0.0478
+0.0479
+0.0480
+0.0468
+0.0475
+
+0.0024
+0.0024
+0.0034
+0.0024
+0.0024
+0.0024
+0.0024
+0.0023
+0.0024
+0.0024
+0.0024
+0.0023
+0.0024
+0.0024
+0.0024
+0.0024
+0.0024
+0.0024
+0.0023
+0.0024
+
+1200
+1200
+1200
+1200
+1200
+1401
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+1200
+
+Fig. B.1. TESS transits of TOI-1130 b (upper two panels) and TOI-1130 c (lower panel) as used in the photodynamical modeling. Each transit is
+centred around the individual transit center times. The median PyTTV photodynamical model (see Sect. 3.5) is overplotted for both TOI-1130 b
+and TOI-1130 c color-coded in salmon and blue, respectively. The light curves from Sector 27 are binned to 20-min (black points). Residuals are
+shown beneath each plot.
+
+Article number, page 19 of 19
+
+

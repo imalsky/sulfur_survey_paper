@@ -1,0 +1,3066 @@
+Accepted at ApJ
+Preprint typeset using LATEX style emulateapj v. 12/16/11
+
+VERTICAL TRACER MIXING IN HOT JUPITER ATMOSPHERES
+Thaddeus D. Komacek1 , Adam P. Showman2,3 , and Vivien Parmentier4
+1 Department of the Geophysical Sciences, The University of Chicago, Chicago, IL, 60637
+
+2 Department of Atmospheric and Oceanic Sciences, School of Physics, Peking University, Beijing, 100871, China
+3 Lunar and Planetary Laboratory and Department of Planetary Sciences, University of Arizona, Tucson, AZ, 85721
+4 Department of Physics, Oxford University, OX1 2JD, United Kingdom
+
+arXiv:1904.09676v3 [astro-ph.EP] 11 Aug 2021
+
+tkomacek@uchicago.edu
+Accepted at ApJ
+
+ABSTRACT
+Aerosols appear to be ubiquitous in close-in gas giant atmospheres, and disequilibrium chemistry
+likely impacts the emergent spectra of these planets. Lofted aerosols and disequilibrium chemistry
+are caused by vigorous vertical transport in these heavily irradiated atmospheres. Here we numerically and analytically investigate how vertical transport should change over the parameter space of
+spin-synchronized gas giants. In order to understand how tracer transport depends on planetary
+parameters, we develop an analytic theory to predict vertical velocities and mixing rates (Kzz ) and
+compare the results to our numerical experiments. We find that both our theory and numerical simulations predict that, if the vertical mixing rate is described by an eddy diffusivity, then this eddy
+diffusivity Kzz should increase with increasing equilibrium temperature, decreasing frictional drag
+strength, and increasing chemical loss timescales. We find that the transition in our numerical simulations between circulation dominated by a superrotating jet and that with solely day-to-night flow
+causes a marked change in the vertical velocity structure and tracer distribution. The mixing ratio of
+passive tracers is greatest for intermediate drag strengths that corresponds to this transition between
+a superrotating jet with columnar vertical velocity structure and day-to-night flow with upwelling
+on the dayside and downwelling on the nightside. Lastly, we present analytic solutions for Kzz as a
+function of planetary effective temperature, chemical loss timescales, and other parameters, for use as
+input to one-dimensional chemistry models of spin-synchronized gas giant atmospheres.
+Subject headings: hydrodynamics - methods: analytical - methods: numerical - planets and satellites:
+gaseous planets - planets and satellites: atmospheres
+1. INTRODUCTION
+1.1. Aerosols appear to be ubiquitous in hot Jupiter
+
+atmospheres
+Close-in extrasolar giant planets (colloquially known
+as “hot Jupiters”) are intensely irradiated, with equilibrium temperatures in excess of 1000 K. Even though
+the atmospheres of these planets are extremely hot, it
+is clear from transit observations that their spectra are
+affected by extra opacity sources beyond pure molecular
+absorption. This was hinted at by the first atmospheric
+detection of a hot Jupiter via sodium absorption in visible light observations of HD 209458b (Charbonneau et al.
+2002). Charbonneau et al. found that the transit depth
+was not as large as expected from the clear atmosphere
+models of Seager & Sasselov (2000). One explanation for
+this lowered transit depth is a cloud deck forming at high
+altitudes in the atmosphere of the planet and reducing
+the amplitude of absorption features. A decade later, it
+was found through Hubble and Spitzer observations that
+HD 189733b also does not show evidence for molecular
+features from the ultraviolet to infrared, pointing toward
+the presence of aerosols in its atmosphere (Désert et al.
+2011, Gibson et al. 2011, Pont et al. 2013). In the absence of atmospheric dynamics and the resulting vertical transport, aerosols would settle to layers below the
+photosphere. As a result, knowledge of the large-scale
+vertical transport potentially constrains the presence of
+observable aerosols in hot Jupiter atmospheres.
+The state of the art of transit observations of
+
+hot Jupiters includes a large sample of planets with
+both near-infrared HST-WFC3 spectrophotometry and
+Spitzer mid-infrared photometry (summarized in Sing
+et al. 2016). Sing et al. showed that the measured amplitude of water-vapor absorption features from WFC3
+correlated with the altitude difference between the nearto-mid IR continuum in a manner that was best matched
+by models with either a Rayleigh-scattering haze opacity
+or a grey cloud1 opacity. Analyzing the results of Sing
+et al. (2016) and complementary data, Heng (2016) and
+Stevenson (2016) found that the cloudiness of this sample of planets may decrease with increasing incident stellar flux. This potential observational trend of decreasing
+cloudiness with increasing temperature motivates further
+analysis of how the cloud distribution of hot Jupiters
+changes with planetary parameters.
+Though infrared observations in transmission show
+strong evidence for the presence of clouds in hot Jupiter
+atmospheres, they only give insight on the cloud distribution at the terminator of the planet. Beginning with
+observations of Kepler-7b (Demory et al. 2013), Kepler
+visible-light phase curves have enabled inferences of the
+distribution of clouds across longitude. To date, there are
+eleven hot Jupiters with visible light phase curve observations (Angerhausen et al. 2015, Esteves et al. 2015, Shporer & Hu 2015). These observations have shown that
+1 From here onward we use “cloud” to refer to an equilibrium
+condensate and “haze” to refer to a solid or liquid photochemical
+or disequilibrium chemical product.
+
+2
+
+Komacek, Showman, & Parmentier
+
+the offset of the maximum of the phase curve correlates
+with incident stellar flux (Esteves et al. 2015, Parmentier
+et al. 2016) such that the cooler planets have westward
+offsets and the two hottest planets in the sample have
+eastward offsets. The theoretical work of Showman &
+Polvani (2011) predicts that hot Jupiters should have a
+superrotating (eastward) jet at the equator. This eastward jet results in eastward offsets of the infrared hot
+spot, which have been predicted by numerical simulations (Showman & Guillot 2002, Showman et al. 2008)
+and found in observed phase curves (Knutson et al. 2007,
+2009b,a, Cowan et al. 2012, Knutson et al. 2012, Stevenson et al. 2014, Zellem et al. 2014, Wong et al. 2015,
+2016).
+The reason why that many Kepler observations show
+westward phase curve offsets is explained by the models
+of Hu et al. (2015) and Parmentier et al. (2016). The
+nightside of hot Jupiters are cold, which promotes cloud
+formation. As hot Jupiters have a superrotating equatorial jet, winds transport cold and cloudy air from the
+nightside towards the region of the dayside west of the
+substellar point. Thus, clouds form on the dayside west
+of the substellar point. As these winds cross eastward
+over the dayside while absorbing starlight, the temperature rises – with the peak temperatures typically occurring east of the substellar point – and the cloud sublimates. Hence, the regions east of the substellar point
+are more likely to be cloud free. In summary, one would
+expect more cloud formation westward of the substellar
+point, with a corresponding greater albedo in the visible
+westward of the substellar point. Conversely, thermal
+emission is more important eastward of the substellar
+point, and if the planet becomes hot enough this can
+start to dominate over the cloud albedo affect in the
+visible (Hu et al. 2015, Parmentier et al. 2016). This
+basic scenario explains the transition in the sign of the
+visible-wavelength offset with increasing planetary effective temperature.
+Most recently, the visible phase curve offset of HAT-P7b has been found to be strongly time-variable (Armstrong et al. 2016), flipping from east to west over a
+timescale of tens to hundreds of days. There is yet no
+detailed explanation for what causes these extreme variations in the phase curve of HAT-P-7b, but it is likely
+tied to clouds (Armstrong et al. 2016), magnetohydrodynamic effects (Rogers 2017), or a combination of the
+two.
+Secondary eclipse observations of hot Jupiters measure
+the flux from only the dayside of the planet and hence
+provide a constraint on the planetary albedo. If the observation is taken at visible wavelengths where the planetary emission is small relative to the incident stellar flux
+these observations constrain the geometric albedo, giving
+a measure of how reflective the planet is. A few notable
+hot Jupiters have been found to exhibit high geometric albedos, including HD 189733b (Evans et al. 2013)
+and Kepler-7b (Demory et al. 2013). The high geometric albedos observed for many hot Jupiters in the optical
+(reaching 0.43 for HD 209458b, 0.37 for HD 189733b, and
+0.34 for Kepler-7b at wavelengths ≤ 0.8 µm, Schwartz &
+Cowan 2015) points toward the presence of aerosols on
+their daysides. However, the bulk of hot Jupiters observed have low geometric albedos, in many cases lower
+than the bond albedos of planets with similar equilibrium
+
+temperatures (Esteves et al. 2013, Schwartz & Cowan
+2015). This may be due to cold trapping of silicates for
+planets with equilibrium temperatures . 1600 K preventing vertical lofting of silicate aerosols (Parmentier
+et al. 2016) or an optical absorber reducing the albedo
+(Schwartz & Cowan 2015).
+Though there is convincing evidence that aerosols are
+present in most observed atmospheres of close-in extrasolar giant planets, a detailed understanding of these particles (e.g. their chemical composition, particle size, and
+three-dimensional distribution) is lacking. Based on the
+modeled temperature-pressure profiles of hot Jupiters,
+it is expected that the key potential condensates are
+(magnesium) silicates, iron and iron oxides, calciumaluminum bearing minerals (e.g. CaTiO3 ), and magnesium sulfides and oxides (Sing et al. 2016, Helling
+et al. 2016, Parmentier et al. 2016, Wakeford et al. 2017).
+These cloud species would easily settle out of the atmosphere were there no vertical transport keeping them
+aloft (Ackerman & Marley 2001, Parmentier et al. 2013,
+Gao et al. 2018). As a result, determining the strength
+of vertical transport of aerosol particles in hot Jupiter
+atmospheres is a key component for any framework to
+understand cloud formation in their atmospheres.
+The current state of the art for cloud modeling of exoplanets is to couple a cloud model to a dynamical general circulation model (GCM). As a first step, Parmentier
+et al. (2013) coupled passive aerosol tracers which mimicked clouds that did not radiatively interact with the circulation. The radiative effect of clouds has been modeled
+in two ways, with increasing complexity. Both Lee et al.
+(2015) and Parmentier et al. (2016) post-processed a dynamical model with a model to calculate the cloud composition and how clouds affect observed properties of the
+planet. However, they utilized different GCMs, as Lee
+et al. (2015) used the fully compressible Navier-Stokes
+model of Dobbs-Dixon & Agol (2013) with a simplified
+form of line-by-line radiative transfer while Parmentier
+et al. (2016) used the primitive equation model of Showman et al. (2009) (see also Lewis et al. 2010, Kataria et al.
+2016) with a more realistic correlated-k radiative transfer scheme. Additionally, they utilized different cloud
+models, where Lee et al. (2015) applied the microphysical cloud model of Woitke & Helling (2003) and Woitke
+& Helling (2004), and Parmentier et al. (2016) used an
+equilibrium cloud scheme assuming that the particle radius is constant and the mixing ratio of the cloud material is constant with altitude. Notably, because their
+dynamical models covered a wide range of incident stellar fluxes, Parmentier et al. (2016) determined that the
+cloud composition must change with equilibrium temperature, hinting toward the presence of a deep cold-trap.
+Improving upon the model of Lee et al. (2015), Lee
+et al. (2016) and Lines et al. (2018) directly coupled the
+radiative effects from cloud tracer particles with the dynamical cores of Dobbs-Dixon & Agol (2013) and Mayne
+et al. (2014), respectively. Additionally, note that such
+coupling has also been done for super-Earths by Charnay et al. (2015) using an equilibrium cloud framework.
+In this work, we study passive (i.e., non-radiatively interacting) aerosol tracers with a range of fixed particle radii.
+We do so because simplifying the microphysics is crucial
+for obtaining a deep physical, mechanism-based, and analytical understanding of the transport process. This
+
+Vertical Mixing in Hot Jupiter Atmospheres
+also allows us to cover a wide parameter space, studying
+the transport of aerosol particles of a wide range of sizes
+(from 0.01 − 10 µm) in atmospheres covering a three orders of magnitude range in incident stellar flux and more
+than four orders of magnitude in large-scale drag.
+1.2. Further impacts of vertical mixing: disequilibrium
+
+chemistry
+In the absence of dynamics, the atmospheric chemistry
+is expected to be determined solely by its pressure, temperature, and elemental abundances. However, in the
+presence of dynamics, the interaction of dynamics and
+chemistry can lead to additional disequilibrium effects.
+That is, dynamics can mix chemical species faster than
+they can react toward equilibrium, resulting in species
+that are in disequilibrium. Understanding the nature of
+chemical disequilibrium hence requires an understanding
+of tracer transport.
+Several methods have been adopted to study this interaction between dynamics and chemistry. Most prominent are one-dimensional chemical models that solve a
+vertical diffusion equation, where the dynamical mixing that would occur in a real atmosphere is parameterized as a diffusive process. Given this simplified dynamical framework, these models self-consistently solve
+for the abundances of given chemical species using a
+thermo/photochemical model (Moses et al. 2011, Visscher & Moses 2011, Venot et al. 2012, Moses et al. 2013).
+These studies have shown that disequilibrium chemistry
+has an impact on the chemical abundances and hence
+emergent spectra of hot Jupiters.
+Disequilibrium effects have also been modeled in
+GCMs by coupling simplified chemical tracers that relax toward chemical equilibrium over a chemical relaxation timescale (Cooper & Showman 2006, Drummond
+et al. 2018a,b, Mendonça et al. 2018b, Zhang & Showman
+2018b), or by prescribing species in chemical disequilibrium (Steinrueck et al. 2018). These GCM studies have
+found that horizontal transport is also important alongside vertical transport for determining the abundance of
+disequilibrium species. Notably, the strong horizontal
+transport in hot Jupiter atmospheres can cause molecules
+such as CO and H2 O to have near-uniform abundances
+along the equatorial regions (Cooper & Showman 2006,
+Mendonça et al. 2018b). This horizontal transport can
+strongly affect the emergent spectrum of hot Jupiters
+as a function of orbital phase (Mendonça et al. 2018b,
+Steinrueck et al. 2018). Additionally, disequilibrium effects can be important to determine atmospheric chemical abundances of brown dwarfs and directly-imaged giant planets (Line & Yung 2013, Bordwell et al. 2018).
+Even simpler models without any explicit representation of mixing often simply use a “quench approximation” in the vertical direction. The quench appproximation assumes that the atmosphere is in chemical equilibrium where the chemical reaction timescales
+are much shorter than the dynamical timescale (i.e., the
+vertical mixing timescale), and the chemical abundances
+are in disequilibrium where the dynamical timescale
+is shorter than the chemical inter-conversion timescale
+(Smith 1998). This simple timescale comparison allows
+one to approximately identify the quench level, below
+which the abundances are close to equilibrium and above
+which the species are quenched (or at least strongly af-
+
+3
+
+fected by dynamics). These one-dimensional models lack
+dynamics and so parameterize the vertical mixing rate
+that sets the quenching level as a one-dimensional diffusion coefficient, which is characterized by a vertical eddy
+diffusivity Kzz . This implies a diffusion (or dynamical)
+timescale τdyn ∼ H 2 /Kzz , where H is the atmospheric
+scale height2 . In this work, we develop a theoretical prediction for Kzz that can be utilized in both quench approximation and thermo/photochemical kinetics models.
+1.3. The utility of an analytic theory for vertical mixing
+
+rates
+It is clear from the above discussion that understanding vertical transport is necessary to predict the impact
+of aerosols and disequilibrium chemistry on observations
+of hot gas giants. However, there is a lack of predictive
+theory for the vertical mixing rate and how it should
+vary with properties of the planet, e.g. incident stellar flux, rotation rate, surface gravity, and composition.
+Though estimates of Kzz from mixing length theory have
+been used as input for cloud models (Ackerman & Marley
+2001, Gao et al. 2018), these estimates only directly apply
+in the convective interior of the planet. As hot Jupiters
+have deep radiative (stably stratified) envelopes (due to
+the strong stellar irradiation of their atmospheres), estimates of Kzz from mixing-length theory do not apply
+to the atmospheres of hot Jupiters. Instead, a dynamical model developed from first principles is necessary to
+estimate global-scale vertical velocities and hence mixing rates, while an understanding of waves and smallscale phenomena is required to understand local mixing
+(Fromang et al. 2016, Menou 2019). Many sophisticated
+GCMs have been applied to study the circulation of hot
+Jupiter atmospheres (Showman & Guillot 2002, Cooper
+& Showman 2005, Menou & Rauscher 2009, Showman
+et al. 2009, 2010, Rauscher & Menou 2010, Thrastarson & Cho 2010, Heng et al. 2011b, Showman & Polvani
+2011, Perna et al. 2012, Rauscher & Menou 2012, DobbsDixon & Agol 2013, Mayne et al. 2014, Kataria et al.
+2016, Komacek et al. 2017, Drummond et al. 2018b, Mendonça et al. 2018a), but as yet there are only a handful
+that include tracers to understand the mixing of chemical
+and/or cloud species (Cooper & Showman 2006, Parmentier et al. 2013, Lee et al. 2016, Drummond et al. 2018b,
+Mendonça et al. 2018b, Zhang & Showman 2018b).
+In a series of two papers, Zhang & Showman (2018a,b)
+provided an analytic theory of vertical transport in the
+atmospheres of tidally-locked planets and explored how
+vertical transport should behave over a wide parameter
+space. Zhang & Showman developed an analytic theory for the vertical transport of tracers that were assumed to react chemically following an idealized relaxation scheme, which attempts to relax the chemical abundance toward a prescribed, spatially varying chemicalequilibrium abundance. They derived theory for the separate cases of tracers whose chemical equilibrium abundances are constant horizontally but vary with height,
+and chemical tracers whose equilibrium abundance is
+large on the dayside and small on the nightside (representing photochemical production on the daysides of hot
+Jupiters, for example). Zhang & Showman found that
+2 See Bordwell et al. 2018 for a more rigorous treatment of the
+relevant chemical length scale.
+
+4
+
+Komacek, Showman, & Parmentier
+
+the analytic theory provided a good match to a large
+suite of circulation models with passive tracers, including
+both simplified two-dimensional models of planets with
+a prescribed mass streamfunction and three-dimensional
+GCMs of tidally-locked planets where the day-night thermal forcing is driven by an idealized Newtonian heating/cooling scheme.
+The actual three-dimensional dynamics of hot Jupiters
+is not diffusive, instead transporting chemical tracers vertically through vertical advection associated with a variety of different dynamical processes, including largescale overturning circulations and wave breaking. Even
+though the circulation is not diffusive, it is practically
+useful to parameterize the mixing rate using a vertical
+diffusivity Kzz , which is the diffusivity that would be
+needed for a one-dimensional diffusive model with the
+same vertical profile of horizontal-mean tracer abundance
+to transport the same tracer flux as a three-dimensional
+model transports through dynamical motions. This Kzz
+is valid for tracers that are mixed from the bottom upward, for instance clouds that condense deep in the atmosphere and are transported to higher altitudes. Zhang
+& Showman (2018b) utilized the predictions for the wind
+speeds of tidally-locked gas giants from Komacek &
+Showman (2016) and Zhang & Showman (2017) to predict such effective diffusivities (Kzz ) from first principles.
+Zhang & Showman (2018b) found reasonably good agreement between this first-principles analytic theory and the
+actual dynamical mixing rates diagnosed from a suite of
+GCM experiments.
+Here we set out to build upon Zhang & Showman
+(2018a,b) to determine from first principles how vertical transport in the atmospheres of spin-synchronized
+gas giants should scale with relevant parameters, including their incident stellar flux, atmospheric pressure
+level, rotation rate, and potential strength of macroscopic frictional drag. Our model uses the same conceptual framework as Zhang & Showman (2018a,b), but
+we improve upon their work in a variety of ways. First,
+our model is more sophisticated, as we use double-grey
+radiative transfer (and include some models with more
+complex correlated-k radiative transfer) rather than an
+idealized Newtonian heating/cooling scheme to drive the
+day-night temperature differences (and the resulting circulation). Second, we not only explore the behavior of
+a simple chemical relaxation scheme, where the chemical
+tracers relax toward a prescribed chemical equilibrium
+abundance over time, but also explore a scheme where
+the tracer represents particles that settle vertically. Finally, we explore the behavior over a much wider range
+of planetary parameters that affect the circulation, exploring the effects of varying incident stellar flux and
+frictional drag strength over many orders of magnitude.
+This macroscopic frictional drag may be due to Lorentz
+forces (Perna et al. 2010, Batygin et al. 2013, Rauscher
+& Menou 2013, Rogers & Showman 2014, Rogers & Komacek 2014) or shear instabilities and macroscopic turbulence (Li & Goodman 2010, Youdin & Mitchell 2010,
+Fromang et al. 2016). Note that double-diffusive shear
+instabilities can enhance vertical transport in hot Jupiter
+atmospheres (Menou 2019), but we do not incorporate
+this effect in our simulations. Additionally, in this work
+we apply the theory of Komacek & Showman (2016) and
+its extension by Zhang & Showman (2017) to understand
+
+our results. This theory has been shown to match well
+the characteristic horizontal and vertical wind speeds
+from GCMs. We then relate these wind speeds to vertical mixing rates using a similar approach to Zhang &
+Showman (2018b).
+In this paper, we explore vertical transport in hot
+Jupiter atmospheres by coupling passive tracers (subject
+to appropriate sources/sinks) to dynamics in order to
+understand in detail how vertical transport varies with
+incident stellar flux, drag strength, particle size, and
+chemical interconversion timescales. We vary the incident stellar flux and drag strength because these parameters have the largest effect on the global circulation, as
+weak irradiation and strong drag both greatly damp atmospheric winds (Komacek et al. 2017, Koll & Komacek
+2018). However, note that we use a simplified Rayleigh
+drag parameterization that crudely represents magnetic
+effects and/or large-scale instabilities which lead to turbulence. We do not vary the planetary surface gravity
+in this work. However, note that aerosol tracer transport would be greatly affected by varying gravity, as the
+terminal velocity of aerosol particles scales directly with
+gravity. As a result, vertical transport of aerosol tracers
+is expected to be weaker on higher-gravity planets.
+We explore vertical transport in both analytic theory
+and numerical GCM experiments, and compare the two,
+showing that the derived trends for the vertical mixing
+rate with varying incident stellar flux and drag strength
+are similar. Specifically, we use the method of Parmentier
+et al. (2013) to calculate the effective globally-averaged
+Kzz from these simulations, finding as in Zhang & Showman (2018a) that Kzz does not have a monotonic dependence on the chemical timescale. For our analytic theory,
+we apply the model of Holton (1986), developed for mixing in Earth’s stratosphere, to estimate Kzz from our
+predicted vertical wind speeds. We find good agreement
+between the Kzz calculated from our GCM experiments
+and our theoretical predictions. As a result, this prediction for Kzz can be used as input for future cloud and
+chemistry models of hot Jupiter atmospheres.
+This paper is organized as follows. In Section 2, we
+present results from our double-grey GCM showing how
+the calculated vertical velocities, tracer mixing ratios,
+and the Kzz we calculate from our GCM vary with the incident stellar flux, drag strength, particle size, and chemical timescale. In Section 3 we describe our theory for
+the vertical mixing rate and compare our predictions for
+vertical velocities and Kzz with those calculated from
+our suite of GCM experiments. In Section 4 we discuss
+potential applications of our theory to one-dimensional
+models of spin-synchronized gas giant atmospheres along
+with the limitations of such an application. Section 4.1.1
+describes how to use our analytic theory to estimate vertical mixing rates. Lastly, we delineate our conclusions
+in Section 5.
+2. DOUBLE-GREY GENERAL CIRCULATION MODELS
+WITH PASSIVE TRACERS
+
+2.1. Model setup
+2.1.1. Dynamics and radiative transfer
+
+The GCM experiments in this work use the same basic numerical setup (dynamical core, radiative transfer,
+and planet properties) as in Komacek et al. (2017). This
+
+Vertical Mixing in Hot Jupiter Atmospheres
+includes solving the equations of fluid motion using the
+MITgcm (Adcroft et al. 2004) as a dynamical core, along
+with double-grey radiative transfer adapted from the
+TWOSTR mode of DISORT (Stamnes et al. 1988, Kylling
+et al. 1995). For the dynamics, we solve the hydrostatic primitive equations (Equations 1-5 in Komacek
+& Showman 2016) in three dimensions. We incorporate
+a Rayleigh drag using the setup of Komacek & Showman (2016), where the drag strength (characterized in
+our simulations by a drag timescale, which is the inverse
+of the drag strength) in the free atmosphere is set to be
+constant with height. We also incorporate the basal drag
+scheme developed by Liu & Showman (2013), which couples the atmosphere to the deeper interior and helps to
+ensure that the results of our simulations are insensitive
+to initial conditions. The basal drag scheme is set at
+pressures greater than 10 bars and has a timescale of 10
+days at the bottom of the domain, increasing to infinity (corresponding to no drag) at pressures less than 10
+bars (see Figure 2 of Komacek & Showman 2016). As
+in Komacek et al. (2017), we vary the spatially constant
+drag in the atmosphere by varying the characteristic drag
+timescale in the atmosphere τdrag from 103 s−∞ in orderof magnitude intervals (up to 107 s, and including ∞,
+corresponding to no drag).
+The radiative forcing in our GCM experiments considers a planet in synchronous rotation, with a permanent irradiated dayside and a nightside in permanent
+darkness. This instellation pattern causes strong heating variations from the dayside to the nightside, which
+drives atmospheric circulation. We use a double-grey
+radiative transfer scheme that uses the plane-parallel
+two stream approximation of radiative transfer with the
+hemispheric closure, which ensures energy conservation
+(Pierrehumbert 2010). We utilize only two grey absorption coefficients, one in the visible and one in the
+infrared, with the same values as in Komacek et al.
+(2017). The visible absorption coefficient is set to a constant (κv = 4 × 10−4 m2 kg−1 ), while the infrared absorption coefficient is taken to be power-law in pressure
+(κth = 2.28×10−6 m2 kg−1 (p/1Pa)0.53 ) in order to mimic
+the effects of collision-induced absorption (Arras & Bildsten 2006, Heng et al. 2011a, Rauscher & Menou 2012),
+and scattering is neglected. The opacities are chosen
+to match the analytic solutions of Parmentier & Guillot
+(2014), Parmentier et al. (2015) for HD 209458b. We use
+the same opacity setup across the suite of simulations, in
+order to isolate the effect of varying planetary parameters
+on mixing. As a result, these simulations are not meant
+to be representations of individual hot Jupiters. As in
+Komacek et al. (2017), we vary the incident stellar flux
+at the substellar point such that the equilibrium temper1/4
+ature Teq = [F? /(4σ)] , where F? is the incident stellar
+flux and σ is the Stefan-Boltzmann constant, varies from
+500 to 3000 K in intervals of 500 K. Including the combined parameter space of equilibrium temperature and
+drag strength, this results in a grid of 36 GCM simulations, with temperature and wind maps shown in Figure
+5 of Komacek et al. (2017).
+2.1.2. Tracer parameterization
+
+In order to diagnose vertical tracer transport, we incorporate passive tracers into our GCM. We use a non-linear
+
+5
+
+second-order flux limiter method to advect the passive
+tracers. This flux limiter method is used to improve the
+stability of the tracer scheme and the accuracy of the
+resulting tracer transport. We use a Shapiro filter to remove small scale grid noise without affecting large-scale
+physical structures. This filter is applied to the passive
+tracer field, potential temperature, and winds.
+We utilize two separate types of tracer. The first of
+these tracers (the “chemical relaxation tracer”) represents chemical species that react over a given reaction
+timescale τchem . This tracer setup can be considered to
+mimic the mixing of species that react due to chemical
+reactions over a given timescale τchem , and hence can
+be utilized to understand the impacts of vertical transport in hot Jupiter atmospheres on potential disequilibrium chemistry. This is implemented similarly to Cooper
+& Showman (2006), who applied this scheme to mimic
+the specific case of CO/CH4 interconversion in order to
+determine the effects of three-dimensional quenching on
+the relative abundances of CO and CH4 . This scheme
+is also similar to that used in the simulations of Zhang
+& Showman (2018a) for tracers with uniform chemical
+timescale and chemical equilibrium mixing ratio. Recently, Tsai et al. (2018) found that though predictions
+with such a chemical relaxation scheme are limited by
+the assumption of a single rate-limiting step, this simplified scheme is in agreement with more detailed chemicalkinetic schemes at the order-of-magnitude level.
+In this scheme, the source/sink of tracer abundance
+is set to relax to a specified equilibrium source over a
+chemical timescale as
+dq
+q − qeq
+=−
+.
+(1)
+dt
+τchem
+In Equation (1), q is the tracer abundance and the material derivative is d/dt = ∂/∂t + v · ∇ + ω∂/∂p, where
+v is the horizontal velocity, ∇ is the horizontal gradient
+on isobars, ω = dp/dt is the vertical velocity in pressure
+coordinates, and p is pressure. The equilibrium tracer
+profile is taken to be a simple function in which qeq decreases smoothly with decreasing pressure from a fixed
+abundance, qbot , at a reference pressure pbot :
+(
+
+ζ
+p
+qbot pbot
+p < pbot ,
+qeq =
+(2)
+qbot
+p ≥ pbot .
+We take qbot = 10−5 to be fixed, pbot to be
+400 mbar (which as we will show lies near the bottom of the region with fast vertical velocities), and
+ζ = ln(qtop /qbot )/ln(ptop /pbot ), where qtop is set to be
+small (10−12 ) and ptop = 10−2 mbar. We expect that
+the values of Kzz should not depend sensitively on the
+exact values of qbot and qtop , as long as they are significantly different from each other; the main purpose is to
+produce a background vertical gradient that can be advected by the flow.
+In this work, we vary τchem (which is taken to be a
+constant in space) from 104 − 106 s, evenly spaced in
+the base-10 logarithm (i.e. resulting in τchem values of
+104 , 104.4 , 104.8 , 105.2 , 105.6 , 106 s). Although chemical
+timescales usually vary strongly with height, and likewise
+could vary strongly from dayside to nightside on a planet
+with a large day-night temperature difference, here for
+
+6
+
+Komacek, Showman, & Parmentier
+
+simplicity we assume that, in any given model, τchem is
+constant both horizontally and vertically. However, in a
+real atmosphere the chemical timescale for CO/CH4 interconversion would increase by orders of magnitude with
+decreasing pressure, from ∼ 105 s at 10 bars to ∼ 1012 s
+at 10 mbar for a planet with Teq = 1500 K (Cooper &
+Showman 2006, Tsai et al. 2018). As a result, species
+are more likely to be in disequilibrium at lower pressures
+due to the increasing chemical timescale with decreasing
+pressure.
+In this work, we use a uniform chemical timescale that
+represents the deep timescale. We do so because the deep
+chemical timescale represents the chemical timescale at
+the quench level. The chemical timescale above the
+quench level does not greatly affect the tracer abundance, as the chemistry is quenched there. As we use
+a fixed chemical timescale with height, the mixing ratios
+of chemical species are closer to chemical equilibrium at
+lower pressures than they would be when including the
+effect of varying chemical timescale with pressure. This
+assumption of a uniform chemical timescale allows us
+to more readily characterize how the mixing properties
+scale with τchem . Additionally, this uniform chemical
+timescale promotes an easier comparison with analytic
+theory, which is more straightforward to develop for the
+case with τchem taken to be a constant.
+The second type of tracer we implement (the “aerosol
+tracer”) represents particles that in the absence of dynamics settle at their terminal velocity through the atmosphere. This is exactly the same as the tracer scheme
+of Parmentier et al. (2013), except here we take into account settling at all longitudes, while they only allowed
+settling on the nightside. Similarly to Parmentier et al.
+(2013), we assume that settling happens only at pressures less than or equal to 1 bar, as we are interested in
+the transport of aerosols in observable regions of the atmosphere and to aid with numerical convergence of our
+simulations. We also use a Newtonian source/sink term
+with a relaxation timescale τrelax = 106 s to keep the
+deep abundance at pressures 1 bar close to a prescribed
+value qeq,deep which is equal to unity, as follows:
+dq
+q − qeq,deep
+=−
+dt
+τrelax
+
+(p > 1 bar).
+
+(3)
+
+This settling scheme mimics well the vertical transport of
+aerosols, though it does not take into account growth of
+particles. Instead, we use a fixed particle radius, and vary
+its value from 10−2 − 10µm (specifically, we use spherical
+particles of radius 0.01, 0.1, 0.5, 1, 2.5, 5, 10 µm, similar to
+Parmentier et al. 2013). All particles are assumed to have
+the same density of 4500 kg m−3 , which lies between the
+densities of silicates and iron and titanium oxides.
+Formally, the source/sink of tracer due to settling in
+this model is
+dq
+1 ∂ (ρqVterm )
+=
+dt
+ρ
+∂z
+
+(p ≤ 1 bar),
+
+(4)
+
+where ρ is the density of the surrounding air, z is height,
+and Vterm is the terminal velocity of the particles, given
+by
+Vterm =
+
+2βr2 g(ρp − ρ)
+,
+9η
+
+(5)
+
+where r and ρp are the particle radius and density, respectively. β is the Cunningham factor, which becomes
+important when the Knudsen number, Kn = λ/r, where
+λ is the mean free path in the atmosphere, becomes
+large. We use the same parameterization for the Cunningham factor as Spiegel et al. (2009) and Parmentier
+et al. (2013):
+
+
+(6)
+β = 1 + Kn 1.256 + 0.4e−1.1/Kn .
+Lastly, we assume the same parameterization of the viscosity of hydrogen from Rosner (2000) as Ackerman &
+Marley (2001) and Parmentier et al. (2013)
+√
+0.16
+5 πmkB T (kB T /)
+η=
+,
+(7)
+16πd2
+1.22
+where d = 2.827 × 10−10 m is the molecular diameter of
+H2 , m = 3.34×10−27 kg is the molecular mass of H2 , and
+ = 59.7kB K is the depth of the Lennard-Jones potential
+well for H2 . Note that the parameterization used for
+η is valid at temperatures below 3000 K and pressures
+below 100 bars. However, at temperatures above 3000 K
+hydrogen becomes partially ionized, making viscosity less
+dependent on temperature. Note we do extrapolate this
+formulation for our hottest runs, which have equilibrium
+temperatures of 2500 and 3000 K and hence can have
+local temperatures greater than 3000 K.
+2.1.3. Numerical details
+
+We adopt planetary parameters relevant for HD
+209458b for the vast majority of our simulations3 , the
+same as in Komacek & Showman (2016) and Komacek
+et al. (2017). In Section 3.3.2, we will explore the effects of consistently varying rotation rate and equilibrium
+temperature on vertical mixing rates. We solve the equations of motion on the full sphere with a cubed sphere
+grid. As in Komacek & Showman (2016) and Komacek
+et al. (2017), we use a horizontal resolution of C32 (which
+roughly corresponds to a global resolution of 128 × 64
+in longitude and latitude, respectively) and 40 vertical
+pressure levels, with the bottom 39 spaced evenly in logpressure between 200 bars (the bottom of the domain)
+and 0.2 mbars, with a top layer that extends to zero
+pressure. We integrate our models to 2, 000 Earth days.
+All simulations except the weakly forced simulations
+with Teq = 500 K and weakly damped simulations with
+τdrag = ∞ reach a steady-state in domain-integrated kinetic energy by 2,000 days of model time. All results that
+are shown below are time-averaged over the last 100 days
+of model time.
+2.2. Vertical velocities
+
+Before analyzing the mixing of passive tracers, we first
+examine the nature of the vertical flow in our simulated
+hot Jupiter atmospheres. Figure 1 shows maps of vertical velocity at 1 mbar pressure from our grid of 36 GCM
+experiments, while Figure 2 shows equatorial slices of the
+vertical velocity for each of these models. Note that here
+3 Specifically, we take the specific heat c = 1.3 × 104 Jkg−1 K−1 ,
+p
+specific gas constant R = 3700 Jkg−1 K−1 , planetary radius a =
+9.437 × 107 m, gravity g = 9.36 ms−2 , and rotation rate Ω =
+2.078 × 10−5 s−1 .
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+7
+
+Fig. 1.— Maps of vertical velocity (colors, in ms−1 ) and winds (arrows, lengths represent wind speed) at 1 mbar pressure. Results are from
+36 separate GCM simulations varying the incident stellar flux (corresponding to global-mean equilibrium temperatures of 500−3000 K) and
+drag timescale (from 103 s − ∞). Each column shares a color scale, with redder (bluer) colors corresponding to faster upward (downard)
+vertical velocities. The longitude and latitude scales are identical on each of the 36 panels, but for clarity are only displayed on the lowerright panel. The substellar point lies in the middle of each panel, i.e., at a longitude and latitude of zero. Note the transition in the flow
+between the chevron-like patterns associated with a superrotating jet at weak drag (τdrag ≥ 107 s) to day-to-night flow at τdrag ≤ 106 s.
+
+we plot the vertical velocity in log-pressure coordinates,
+w = −Hdlnp/dt, where H(p) = RT (p)/g is the atmospheric scale height that varies with pressure p.
+Examining Figure 1, one can see that our simulations
+with weak drag (τdrag ≥ 107 s) have a superrotating jet at
+the equator and resulting localized regions with strongly
+positive and strongly negative vertical velocity at locations where this superrotating jet abruptly increases or
+decreases in speed. These features are most prominent
+near the western limb of the planet, and manifest as a
+chevron-like pattern in the vertical velocity. Meanwhile,
+if drag is relatively strong (τdrag ≤ 106 s), there is no
+superrotating jet and the vertical velocity is positive everywhere on the dayside and negative throughout much
+of the nightside.
+The effects of the characteristic transition in the flow
+from superrotating to day-night flow (as found previously in Showman et al. 2013) on the vertical velocity is clearer when examining Figure 2. In the superrotating regime, the features where there is convergence/divergence driven by the equatorial jet changing
+in speed manifest as columns of vertical velocity which
+are coherent between pressures of ∼ 0.1 − 10 bar. This
+general character of the flow when drag is weak agrees
+well with that studied in Parmentier et al. (2013), who
+
+examined vertical transport for the specific case of HD
+209458b (see their Figure 3). However, we have found
+that when including the effects of drag, the lack of an
+eastward equatorial jet leads to a drastically different
+character of the vertical flow. Instead of being columnar, the flow is from day-to-night, with corresponding
+upwelling everywhere on the dayside and downwelling
+over much of the nightside. As we will see in Section 2.3,
+this change in the character of the flow from superrotating to day-night greatly affects vertical transport.
+2.3. Tracer mixing ratios
+2.3.1. Chemical relaxation tracers
+
+To show how the transition in the character of the
+flow from superrotating to day-to-night discussed in Section 2.2 affects tracer mixing, we examine chemical tracers (with a source/sink prescribed by Equation 1). We
+focus here on describing the results from one intermediate chemical timescale (1.6 × 105 s). Figure 3 shows
+the resulting tracer maps at a pressure of 1 mbar with
+varying equilibrium temperature and drag strength. The
+transition from superrotation to day-to-night flow as the
+drag timescale decreases from 107 s to 106 s causes a
+large increase in the tracer mixing ratio, by two to three
+orders of magnitude. Then, when drag becomes even
+
+8
+
+Komacek, Showman, & Parmentier
+
+Fig. 2.— Equatorial slices of vertical velocity (colors, in ms−1 ) from 36 separate GCM simulations varying the incident stellar flux
+(parameterized by equilibrium temperature) and frictional drag timescale. Each column shares a color scale, with redder (bluer) colors
+corresponding to faster upward (downard) vertical velocities. The longitude and pressure scales are identical on each of the 36 panels, but
+for clarity are only displayed on the lower-right panel. When drag is weak, with characteristic τdrag ≥ 107 s, the vertical velocities exhibit
+a columnar structure, with the fastest vertical velocities at places where the superrotating jet increases or decreases in speed. There is a
+transition with stronger drag (τdrag ≤ 106 s) to a flow that is instead characterized by upwelling everywhere on the dayside and downwelling
+throughout the nightside.
+
+stronger in the day-to-night flow regime (τdrag . 104 s),
+the flow is damped enough such that the tracer mixing
+ratios again become small. Note that we also find this
+maximum in tracer abundance at intermediate τdrag for
+all the values of τchem that we explored, and for the mixing of aerosol tracers. The behavior of decreasing tracer
+mixing ratio with increasing drag strength seen in the
+bottom half of Figure 3 is expected, because increasing
+the drag strength damps the circulation and causes the
+wind speeds to decrease, particularly when τdrag . 104 s.
+The circulation therefore advects the tracer more slowly,
+and thus – for a given τchem – it is easier for the chemistry to relax the tracer abundance to a value closer to
+equilibrium when the drag timescale is shorter. In contrast, the local maximum of large tracer abundance at
+intermediate drag strength and hot equilibrium temperatures is puzzling and requires deeper investigation.
+To understand the peak in tracer mixing ratio at intermediate τdrag , we turn back to the pattern of vertical velocity shown in Figure 2. As discussed earlier, in
+the superrotating regime there are neighboring columns
+of upward/downward vertical velocity, while in the dayto-night flow regime the entire dayside is upwelling and
+most of the nightside is downwelling. If one envisions
+
+a particle released on the dayside in the middle of the
+superrotating jet, it will on short timescales be advected
+eastward through the “chimneys” of upward and downward velocities shown in Figures 1-2 (which are quasisteady in their spatial positions). Due to the quickly
+varying vertical velocity from positive to negative as the
+particle travels eastward it would only have small excursions from its initial pressure. Moreover, as the air parcel
+travels eastward across any given “chimney” of high vertical velocity, the vertical displacement from some reference pressure will essentially be an integral of the vertical
+velocity following the air parcel. Because it takes time
+for the parcel to move vertically by finite displacements,
+the minima/maxima of the air parcel’s vertical displacement will be phase shifted to the east relative to the
+minima/maxima of the velocity field itself. Given a background vertical gradient in tracer abundance, the tracer
+anomalies on an isobar should correlate spatially with
+the displacement field (as long as τchem is not so long
+as to allow the mixing to destroy the background vertical tracer gradient). Therefore, the minima/maxima
+of tracer abundance should be shifted eastward of the
+vertical velocity field in the situation with a strong superrotating jet. This leads to a correlation between the
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+9
+
+Fig. 3.— Maps of tracer abundance (colors, normalized to the maximum abundance in the entire set of models) from 36 separate GCM
+simulations including a passive chemical tracer with τchem = 1.6 × 105 s. The results are shown at 1 mbar pressure as a function of incident
+stellar flux (parameterized by equilibrium temperature) and drag timescale. The longitude and latitude scales are identical on each of the
+36 panels, but for clarity are only displayed on the lower-right panel. In the absence of drag, tracer abundance increases monotonically
+with increasing incident stellar flux. However, there is a local maximum in tracer abundance as a function of drag timescale for models
+with significant incident stellar flux, with orders-of-magnitude larger tracer abundance at intermediate drag strength (τdrag ∼ 105 − 106 s)
+than models with either weaker or stronger drag. This is due to the transition of the flow from dominated by a superrotating jet (which is
+relatively poor at vertical transport) with long τdrag ≥ 107 s to day-to-night flow with shorter τdrag ≤ 106 s.
+
+tracer field and the vertical velocity field that is substantially less than 14 . It is this relatively weak correlation
+coefficient between the horizontal pattern of vertical velocity and tracer abundance in the superrotating regime
+that leads to relatively weak vertical mixing rates and
+therefore a smaller tracer abundance at the longest drag
+timescales in Figure 3 (relative to τdrag ∼ 105 − 106 s).
+4 One could formally define such a correlation coefficient, for
+example, as C = hqwi/(qrms wrms ), where qrms and wrms are the
+root-mean-square values of tracer anomaly (that is, the deviation
+of the tracer from its horizontal average) and of the vertical velocity on a given isobar, calculated over the globe. This correlation
+coefficient would be close to 1 when the spatial variations of q and
+w on an isobar are perfectly correlated and 0 when they are uncorrelated.
+
+In contrast, if a particle is released on the dayside in
+the day-to-night flow regime, it would continually move
+upward as it is travels horizontally, as it does not encounter downwelling regions until it reaches the nightside. More importantly, because the zonal-mean zonal
+wind is weak, there exists a much stronger correlation
+between the (horizontal variations of the) tracer field and
+the vertical velocity field for all values of τdrag . 106 s.
+In general, for given approximate amplitudes of vertical velocity and tracer anomalies on isobars, it is much
+more efficient to mix species when the vertical velocity is spatially well correlated with the the deviation of
+tracer abundance on isobars. For example, mixing is
+more efficient if motions are upward where there is a rel-
+
+10
+
+Komacek, Showman, & Parmentier
+
+atively high tracer abundance and downward where there
+is a relatively low tracer abundance (Zhang & Showman
+2018a).
+This coherence between vertical velocity and tracer
+abundance is best in our simulations of hot Jupiters with
+strong τdrag ≤ 106 s, leading to large effective vertical mixing rates. This explains why the tracer abundances increase with increasing drag strength between
+τdrag = ∞ (no drag) and τdrag ∼ 105 s for Teq & 1000 K.
+For further increases in drag strength (moving downard
+on Figure 3), the coherence between tracer abundance
+and vertical velocity pattern remains high, but the drag
+becomes so strong that it starts to significantly damp the
+wind speeds, which lessens the mixing rate and therefore
+lessens the tracer abundance at high altitude. Together,
+these explain the maximum in tracer abundance as a
+function of τdrag in Figure 3. Essentially, the local maximum in tracer abundance occurs because of a happy
+medium where the amplitudes of vertical velocities and
+tracer anomalies are high and also are well correlated; at
+higher or lower τdrag , at least one of the conditions for
+this happy medium are not satisfied.
+Our result from Figure 3 that chemical tracer abundance reaches a local maximum at intermediate τdrag
+holds well over a broad range of pressures. Figure 4
+shows the equatorial tracer abundance as a function of
+pressure and longitude from the same set of simulations
+as shown in Figure 3. Comparing the tracer abundances
+from Figure 4 with the vertical velocities from Figure 2,
+one can see that the peak in tracer abundance at intermediate 104 s . τdrag . 106 s is associated with a horizontal coherence between upwelling motions and tracer
+abundance. We find that the increase in tracer abundance with intermediate τdrag continues up to very low
+pressures, ∼ 0.1 mbar. Meanwhile, at both larger and
+smaller τdrag there is a slight increase in the tracer abundance at lower pressures, but the vertical transport is not
+strong enough to mix species to low pressures.
+In our simulations with intermediate τdrag , the tracer
+abundance is largest on the dayside of the planet, as
+vertical velocities are upward throughout the dayside.
+When drag is strong, the maximum in tracer abundance
+in longitude occurs at the substellar longitude of zero
+and the overall pattern is nearly symmetric in longitude
+about this substellar longitude (Figure 4, bottom two
+rows). On the other hand, when drag is weak and a superrotating jet exists, the maxima in tracer are shifted
+away from the substellar longitude (Figure 4, top rows).
+Next we turn to the dependence of tracer mixing ratio
+on the tracer relaxation timescale, τchem . Figure 5 shows
+how the tracer abundance varies with Teq and chemical
+relaxation timescale for simulations with no drag in the
+free atmosphere5 . Essentially, Figure 5 shows how the
+tracer abundance changes for the 3D dynamical flows
+depicted in the top row of Figure 3, but when different
+values of τchem are used. As shown in Figure 3, the tracer
+abundance increases with increasing equilibrium temperature. Additionally, we show in Figure 5 that the tracer
+abundance increases with increasing chemical timescale.
+That is, tracers with longer relaxation timescales take
+longer to return to their chemical equilibrium abundance,
+5 Note that all simulations contain a frictional drag scheme near
+the base of the model at pressures greater than 10 bars.
+
+and as a result the circulation has more time over which
+it can act to mix the species vertically. Note that near the
+top of the model the difference between the abundance
+of two tracers, one with a long chemical timescale and
+and one with a short chemical timescale, increases with
+increasing equilibrium temperature. Aloft, the tracer
+abundance is only similar to the deep tracer abundance
+in chemical equilibrium (q = 10−5 ) at the hottest equilibrium temperatures (Teq = 3000 K) and longest chemical
+timescales (τchem = 106 s) considered in our model grid.
+This is because simulations with larger incident stellar
+flux have faster vertical winds and faster vertical mixing
+rates. For all other simulations, there is significant (up to
+5 orders of magnitude) depletion in the tracer abundance
+due to chemical relaxation.
+2.3.2. Aerosol tracers
+
+Now we analyze the structure of passive aerosol tracers,
+relevant for understanding cloud and haze distributions
+in hot Jupiter atmospheres. Previously, Parmentier et al.
+(2013) used the same tracer parameterization as we applied in this work, except that they only allowed settling
+to occur on the nightside, whereas here we allow settling
+to occur at all longitudes. Parmentier et al. found that
+tracers with smaller particle sizes were more efficiently
+mixed. However, because they only studied the vertical
+transport in the atmosphere of one specific hot Jupiter
+(HD 209458b), they did not analyze how the mixing of
+aerosol tracers depends on the incident stellar flux. Note
+that we find a similar local maximum in tracer abundance at intermediate τdrag ∼ 106 s in our simulations
+with an aerosol tracer and particle sizes ≥ 1 µm as in our
+simulations with a chemical relaxation tracer. Presumably, the same transition from superrotation at longer
+τdrag to day-to-night flow at shorter τdrag that causes a
+local maximum in tracer mixing ratio for our chemical
+relaxation tracers also leads to this local maximum with
+varying τdrag for our aerosol tracers. We will return to
+the local maximum in vertical transport with varying
+drag timescale in Section 2.4. In this section, we focus
+on the dependence of tracer mixing ratio on particle size
+and incident stellar flux.
+Figure 6 shows how the aerosol tracer abundance depends on the particle size and incident stellar flux. We
+show results at a pressure of 1 mbar for simulations with
+no applied drag (above the basal drag layer) and varying
+Teq = 1000 − 3000 K and particle size r = 0.01 − 10 µm.
+We do not show simulations with Teq = 500 K because
+they only loft extremely small particle sizes (. 0.1 µm)
+to low pressures. This is similar to Figure 6 of Parmentier et al. (2013), but here we analyze how the mixing
+depends on both particle size and incident stellar flux,
+rather than simply particle size.
+We find that the tracer mixing ratio strongly increases
+with increasing incident stellar flux. This is because at
+larger values of incident stellar flux, the wind speeds are
+correspondingly stronger (see Figure 2). The tracer mixing ratio also increases with decreasing particle size, as
+smaller particles have a lower terminal velocity and hence
+are more easily lofted upward by the circulation.
+We find a depletion of tracer at the equatorial regions,
+most evident in our simulations with Teq ≤ 2000 K and
+particle sizes ≥ 0.1 µm. This equatorial depletion was
+also seen in the simulations of Parmentier et al. (2013).
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+11
+
+Fig. 4.— Contours of tracer abundance at the equator (colors, showing the log10 of absolute tracer abundance) as a function of pressure
+(ordinate) and longitude (abcissa). The tracer chemical relaxation timescale is τchem = 1.6 × 105 s, and results are shown for simulations
+varying the incident stellar flux (parameterized by equilibrium temperature) and drag timescale. The longitude and pressure scales are
+identical on each of the 36 panels, but for clarity are only displayed on the lower-right panel. Lighter colors correspond to larger tracer
+abundances, and white regions above black regions correspond to levels where q < 10−10 . We only show these maps at pressures less
+than 4 × 104 Pa, as the equilibrium tracer abundance is set to a large fixed value at greater pressures. As shown in Figure 3, the tracer
+abundance at low pressures is largest for simulations with intermediate 104 s . τdrag . 106 s. Additionally, the tracer abundance is largest
+on the dayside, with advection onto the nightside occurring at low pressures where horizontal winds are strongest.
+
+As in Parmentier et al. (2013), we find that this equatorial depletion is not as strong for small particle sizes
+(≤ 0.1 µm). Moreover, this equatorial depletion does not
+occur at T=1000 K if the particle size exceeds ∼ 1 µm,
+and we additionally find that this equatorial depletion
+does not occur for simulations with hot Teq ≥ 2500 K.
+Additionally, the equatorial depletion was found by Lines
+et al. (2018) using active cloud particles. Note that we
+also find a noticeable equatorial depletion in our runs
+with a chemical relaxation tracer that have long chemical timescales (see Figure 5), so the equatorial depletion
+is not an artifact of our aerosol tracer scheme.
+2.4. Vertical mixing rates
+2.4.1. Calculation of Kzz
+
+Now we examine how the vertical mixing rates (here
+parameterized as an effective diffusivity Kzz ) vary with
+the tracer sources/sinks, equilibrium temperature, and
+drag strength. This calculation does not depend on the
+method used for the tracers – whether it be relaxation
+of the tracer toward a prescribed chemical equilibrium,
+or settling as would occur with falling particles – we can
+use the same method to estimate Kzz from the simulations. We calculate Kzz from our GCM experiments as
+
+in Parmentier et al. (2013),
+Kzz = −
+
+hρqwi
+,
+∂q
+hρ ∂z
+i
+
+(8)
+
+where brackets represent an average on isobars across the
+entire planet. Equation (8) can be derived from the fluxgradient relationship (Plumb & Mahlman 1987), and is
+generally applicable to situations with modest horizontal tracer anomalies relative to the vertical variations in
+tracer, such that there exists a well-defined vertical gradient of the background tracer field. Note that Equation (8) is applicable regardless of the signs of both the
+flux and the gradient of tracer, whether positive or negative. Equation (8) allows one to calculate the vertical diffusivity that, in the context of a 1D model, would cause
+the same diffusive vertical flux as occurs via dynamical
+mixing in the 3D model (supposing such a 1D model had
+the same vertical gradient of horizontal-mean tracer as
+exists in the GCM). Using this approach, we hence derive
+an effective diffusive vertical mixing rate from an inherently non-diffusive GCM. In the following, we show that
+Kzz depends both on the circulation and the strength of
+the chemical source/sink (either the chemical timescale
+for our chemical relaxation scheme, or the particle size
+
+12
+
+Komacek, Showman, & Parmentier
+
+Fig. 5.— Maps of tracer abundance (colors, here showing the log10 of absolute tracer abundance) using a passive chemical relaxation
+tracer with varying τchem and incident stellar flux (parameterized by equilibrium temperature). Results are shown at 1 mbar pressure from
+GCM simulations with no applied drag at pressures less than 10 bar. The longitude and latitude scales are identical on each of the 36
+panels, but for clarity are only displayed on the lower-right panel. In general, the tracer abundances at 1 mbar increase with increasing
+incident stellar flux and increasing chemical relaxation timescale. This increase in tracer abundance can be as large as a factor of ∼ 103
+when varying the chemical relaxation timescale from 104 s to 106 s. Models that receive more incident stellar flux show a larger change in
+the tracer abundance with varying chemical timescale, as hotter planets have more vigorous atmospheric vertical transport.
+
+and hence settling velocity for the aerosol tracer scheme).
+2.4.2. Chemical relaxation tracers
+
+Figure 7 shows the Kzz calculated from our models
+with chemical relaxation tracers, calculated at individual
+timesteps and then time-averaged over the last 100 days
+of model time. The three columns in Figure 7 can be
+viewed as different 2D slices through a single 3D parameter space of Kzz as a function of Teq , τdrag , and τchem .
+We show results as a function of varying equilibrium
+temperature and drag timescale (for our models with
+fixed τchem = 1.6 × 105 s), varying chemical timescale
+and equilibrium temperature (for our models with drag
+only at the bottom of the domain), and varying chemical timescale and drag timescale (for our models with
+Teq = 1500 K). As one might naively expect, Kzz generally increases with increasing equilibrium temperature
+and increasing drag timescale, with both of the trends
+due to faster winds.
+However, we find a local maximum in Kzz at intermediate drag timescales of ∼ 106 s (Figure 7, left). In this
+case, the local maximum of tracer abundance from our
+GCM experiments at intermediate τdrag and high Teq as
+shown in Figure 3 manifests itself in Figure 7 as an increased Kzz . Note that the result of a local maximum in
+Kzz with increasing τdrag is independent of the assumed
+value of τchem , as it naturally results from the transition
+
+between day-to-night flow and superrotation discussed
+in Section 2.2. That is, in the superrotating regime, the
+tracer is horizontally transported between upwelling and
+downwelling columns on short timescales. This results in
+a weakened spatial correlation between tracer anomalies
+and vertical velocities on an isobar, and therefore weakened net vertical transport compared to when the circulation is dominated by day-to-night flow. In the case
+of pure day-to-night flow, vertical transport is upward
+everywhere on the dayside and the tracer anomalies are
+better correlated to vertical velocities, enabling particles
+to be vertically mixed much more efficiently.
+Over much of parameter space, Kzz increases with increasing τchem , as species have more time to mix before
+they relax back to equilibrium. However, there are also
+are local minima and maxima in Kzz with increasing
+τchem , for example in the middle panels of Figure 7 when
+τchem ∼ 5 × 105 s and the at a similar value of τchem
+in the right-hand panels of Figure 7. A similar nonmonotonic dependence in Kzz with chemical timescale
+was also found by Zhang & Showman (2018a,b). These
+local minima/maxima can lead to an order-of-magnitude
+change in Kzz with only a factor of ∼ 2 change in τchem .
+Future work is required to understand the mechanism
+driving the location of local minima and maxima in Kzz
+with varying chemical relaxation timescale.
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+13
+
+Fig. 6.— Maps of tracer abundance (colors, normalized to the deep abundance) from GCM simulations that adopt a passive aerosol
+tracer with varying particle radius from 0.01 − 10 µm. The tracer abundance is shown at a pressure of 1 mbar from simulations varying
+particle size and varying incident stellar flux (parameterized by equilibrium temperature), with τdrag = ∞. Generally, simulations with
+a larger incident stellar flux are more efficient at lofting passive aerosol tracers vertically. Additionally, tracers with smaller particle sizes
+are more efficiently lofted. As seen in Parmentier et al. (2013) and Lines et al. (2018), aerosol tracers are most depleted in the equatorial
+regions, with the strongest equatorial depletion occurring for cooler planets (Teq ≤ 2000 K) and particle sizes of 0.1 − 5 microns, depending
+on the exact effective temperature.
+
+2.4.3. Aerosol tracers
+
+We now turn to examine how Kzz varies with particle size, equilibrium temperature, and drag strength for
+our aerosol tracers that settle with a source/sink given
+by Equation (4). Figure 8 shows our numerical results
+for how Kzz depends on these parameters. Note that
+we cannot calculate a Kzz from our simulations with
+weak irradiation (Teq = 500 − 1000 K) and large particles (1 − 10 µm) at a pressure of 1 mbar because the
+tracers settle out of the atmosphere extremely rapidly
+(the settling timescale is much shorter than the dynamical timescale).
+The left-hand panels of Figure 8 show how Kzz depends on drag timescale and equilibrium temperature
+from simulations with a fixed particle size of 1 µm. As
+in Figure 7, we find that there is a maximum in Kzz at
+intermediate τdrag ∼ 106 s. This maximum occurs at the
+transition from superrotation for longer drag timescales
+to day-to-night flow with shorter drag timescales. This
+result implies that the increase in Kzz in the day-to-night
+flow regime does not depend on the tracer scheme considered, as it occurs for both our chemical relaxation and
+aerosol tracers. The reason is the same — the vertical velocity and tracer variations (on isobars) tend to be
+well correlated in the day-night flow regime and less well
+correlated in the superrotating regime, promoting larger
+Kzz in the former case. And yet, if the drag is too strong
+
+in the day-night regime, the wind speeds and therefore
+mixing and Kzz become weak. Therefore, maximal Kzz
+occurs at the “happy medium” where drag is just strong
+enough to damp the equatorial jet but not stronger; in
+other words, right at the transition from superrotating
+to day-night flow as a function of τdrag .
+The center panels of Figure 8 show the dependence of
+Kzz on particle size and equilibrium temperature. Similarly to Parmentier et al. (2013), we find that Kzz is relatively insensitive to particle size, with variations nominally less than an order of magnitude in Kzz over a
+three order of magnitude range in particle radius. This
+is because, even though varying the particle size affects
+both the flux of tracer (hρqwi) and its vertical gradient
+(hρ∂q/∂zi), it causes similar changes in their magnitude.
+Essentially, when the particle size is large, the efficiency
+of particle settling leads to a large vertical gradient in
+tracer abundance, and the vertical advection of this large
+gradient (upward in ascending regions and downward in
+descending regions) leads to large horizontal variations
+of tracer on isobars and therefore a large vertical tracer
+flux hρqwi. On the other hand, when the particle size is
+small, the tracers become more homogenized vertically,
+leading to a small vertical gradient in tracer abundance.
+The vertical advection of this weak background gradient
+leads to only small variations of tracer on an isobar, and
+therefore a small vertical tracer flux hρqwi. In this way,
+the interaction of dynamics with tracer mixing naturally
+
+14
+
+Komacek, Showman, & Parmentier
+⌧chem = 1.6 ⇥ 105 s
+
+107
+
+1 mbar
+
+⌧drag = 1
+
+106
+
+6.6
+6.0
+
+Teq = 1500 K
+
+106
+
+5.4
+
+<latexit sha1_base64="5H4dtSpH33GIb22kcV4m7INUFAE=">AAAB+nicbVDLSgMxFL1TX7W+prp0EyyCqzIjgi6LblxWsA9oh5JJM21okhmSjFLGfoobF4q49Uvc+Tdm2llo64HA4Zx7uScnTDjTxvO+ndLa+sbmVnm7srO7t3/gVg/bOk4VoS0S81h1Q6wpZ5K2DDOcdhNFsQg57YSTm9zvPFClWSzvzTShgcAjySJGsLHSwK36qI/6ApuxEpkIsZoN3JpX9+ZAq8QvSA0KNAfuV38Yk1RQaQjHWvd8LzFBhpVhhNNZpZ9qmmAywSPas1RiQXWQzaPP0KlVhiiKlX3SoLn6eyPDQuupCO1kHlIve7n4n9dLTXQVZEwmqaGSLA5FKUcmRnkPaMgUJYZPLcFEMZsVkTFWmBjbVsWW4C9/eZW0z+u+V/fvLmqN66KOMhzDCZyBD5fQgFtoQgsIPMIzvMKb8+S8OO/Ox2K05BQ7R/AHzucPrzaToQ==</latexit>
+
+0
+
+⌧chem[s]
+
+6.6
+
+105
+
+7.2
+
+4.8
+
+7
+6.
+
+7.8
+
+500
+
+10
+
+7
+
+10
+
+6
+
+3000
+
+10
+10
+
+4
+
+500
+
+1000 1500 2000 2500
+Equilibrium Temperature [K]
+
+6
+
+3000
+
+10
+
+4
+
+103
+106
+
+6.6
+
+104
+
+105
+⌧drag [s]
+
+106
+
+4
+
+107
+4.8
+
+10 mbars
+
+1000 1500 2000 2500
+Equilibrium Temperature [K]
+
+5
+
+5.4
+
+3
+
+6
+6.6
+
+104
+
+10
+
+105
+6.0
+
+4.2
+
+7.2
+
+log10(Kzz )[m2s 1]
+
+3.6
+
+5.4
+
+⌧chem[s]
+
+5.4
+6.0
+
+4.2
+4.8
+
+6.6
+
+7.2
+
+105
+
+8.4
+
+⌧drag [s]
+
+8
+7.8
+
+10
+
+6
+
+<latexit sha1_base64="usGATC9ShsRebfeb8D+8raOM78Q=">AAAB/HicbVDLSgMxFL3js9ZXtUs3wSK4KjMi6LLoxmUF+4DOUDJppg1NMkOSEYah/oobF4q49UPc+Tdm2llo64HA4Zx7uScnTDjTxnW/nbX1jc2t7cpOdXdv/+CwdnTc1XGqCO2QmMeqH2JNOZO0Y5jhtJ8oikXIaS+c3hZ+75EqzWL5YLKEBgKPJYsYwcZKw1rdc5GPfIHNRIlchFjp2bDWcJvuHGiVeCVpQIn2sPblj2KSCioN4VjrgecmJsixMoxwOqv6qaYJJlM8pgNLJRZUB/k8/AydWWWEoljZJw2aq783ciy0zkRoJ4uUetkrxP+8QWqi6yBnMkkNlWRxKEo5MjEqmkAjpigxPLMEE8VsVkQmWGFibF9VW4K3/OVV0r1oem7Tu79stG7KOipwAqdwDh5cQQvuoA0dIJDBM7zCm/PkvDjvzsdidM0pd+rwB87nD/o8lFg=</latexit>
+
+⌧chem[s]
+
+5.4
+
+4.8
+
+4.2
+
+105
+6.0
+
+6.6
+
+105
+
+7.2
+6.0
+
+⌧chem[s]
+
+6.6
+
+6.6
+
+1000
+1500
+2000
+2500
+Equilibrium Temperature [K]
+
+3000
+
+104
+500
+
+6
+5
+
+104
+
+103
+500
+
+0
+
+6.0
+
+6.
+
+105
+
+7
+
+6.0
+
+5.4
+
+⌧drag [s]
+
+7.2
+
+log10(Kzz )[m2s 1]
+
+8.4
+
+7.8
+
+5.4
+4.8
+4.2
+
+3.6
+
+8
+
+7.2
+
+1000
+1500
+2000
+2500
+Equilibrium Temperature [K]
+
+3000
+
+104 3
+10
+
+104
+
+105
+⌧drag [s]
+
+4
+106
+
+107
+
+3
+
+Fig. 7.— Vertical diffusivity Kzz at 1 and 10 mbar pressure calculated from our suite of GCM experiments using a chemical relaxation
+tracer. The figure shows three cuts through a 3D parameter space of Kzz as a function of Teq , τdrag , and τchem . Respectively, the left,
+middle, and right plots show Kzz as a function of drag timescale and equilibrium temperature (with fixed τchem = 1.6 × 105 s), chemical
+timescale and equilibrium temperature (with fixed τdrag = ∞), and chemical timescale and drag timescale (with fixed Teq = 1500 K).
+The top row of plots shows Kzz at a pressure of 1 mbar, and the bottom row of plots shows Kzz at 10 mbars. Note that the left and
+middle plots can be viewed as Kzz versions of Figures 3 and 5, respectively. Brighter colors correspond to larger Kzz , and contours show
+log10 Kzz in m2 s−1 . As expected, Kzz generally increases with increasing equilibrium temperature and increasing drag timescale. However,
+in agreement with our findings for the tracer mixing ratio itself, we find that Kzz does not show purely monotonic behavior with varying
+drag timescale. Additionally, there is non-monotonic behavior when varying the chemical loss timescale; note the local minimum in the
+middle figure when τchem ∼ 5 × 105 s and the local maximum in the right-hand figure at a similar value of τchem and with τdrag = 107 s.
+
+causes the tracer flux and the vertical tracer gradient to
+respond in a similar way to variations in particle radius.
+Since Kzz is the ratio of these quantities (Equation 8),
+this effect leads to a Kzz that does not depend strongly
+on particle size, despite the fact that the tracer abundance itself does depend strongly on particle size (Figure
+6). This explanation helps to resolve the puzzle raised by
+Parmentier et al. (2013) that the derived Kzz was nearly
+independent of particle size in their GCM experiments.
+The right hand panels of Figure 8 show that there is a
+strong local maximum in Kzz with increasing particle size
+in the limit of weak drag, as is the case for our chemical
+relaxation tracers as shown in Figure 7. This local maximum occurs at a particle size of 0.5µm. Particles with
+this size have a settling timescale (see Figure 2 of Parmentier et al. 2013) that is similar to the chemical relaxation timescale (∼ 5×105 s) at which we found local minima/maxima in Figure 7. Potentially, the same mechanism could be driving the local minima/maxima in Kzz
+with varying chemical relaxation and settling timescales.
+3. A PREDICTIVE THEORY FOR VERTICAL MIXING
+RATES
+
+3.1. Vertical wind speed
+
+In hot Jupiter atmospheres, strong winds are driven
+by the large difference in received stellar flux between
+
+the dayside and nightside of the planet. In Komacek &
+Showman (2016), we derived analytic expressions for the
+dayside-nightside temperature differences in hot Jupiter
+atmospheres, which in turn enables a prediction of the
+characteristic horizontal and vertical wind speeds. We
+presented these analytic solutions for wind speeds considering different possible force-balances, with the daysideto-nightside pressure gradient (which is determined by
+the day-to-night temperature gradient) balanced by either the Coriolis force, advective terms, or frictional drag
+(see Equation 32 of Komacek & Showman 2016). Zhang
+& Showman (2017) improved on this theory by solving for the dayside-to-nightside temperature difference
+and characteristic horizontal wind speeds considering the
+combined effects of Coriolis, advection, and drag forces
+(see their Appendix A)6 . Zhang & Showman (2017) also
+showed that the characteristic horizontal wind speeds
+6 The theory in Zhang & Showman (2017) is essentially the same
+as in Komacek & Showman (2016), in that the predictions for daynight temperature differences and wind speeds between the two
+studies are identical for any given force balance between pressuregradient forces and either Coriolis, advective, or drag forces. However, Zhang & Showman (2017) provided a more convenient analytical representation of the transitions between the regimes such
+that all possible regimes can be incorporated into a single analytical expression, given (in the case of horizontal wind speed) by
+Equation (9).
+
+Vertical Mixing in Hot Jupiter Atmospheres
+⌧drag = 1
+
+101
+
+7.2
+
+Teq = 1500 K
+
+101
+
+6.6
+7.8
+
+8.4
+
+3.0
+3.6
+
+6.6
+
+r[µm]
+
+r[µm]
+
+⌧drag [s]
+
+103
+500
+107
+
+4
+
+6.6
+
+6.0
+
+6
+5
+
+10 1
+
+3.6
+
+10 1
+
+4.8
+
+6.0
+
+4.2
+4.2
+
+7.2
+
+105
+
+8
+7
+
+100
+
+7.2
+
+100
+
+8.4
+
+5.4
+
+7.8
+
+6.0
+
+7.2
+
+106 4.8
+
+104
+
+7.2
+
+6.6
+
+<latexit sha1_base64="5H4dtSpH33GIb22kcV4m7INUFAE=">AAAB+nicbVDLSgMxFL1TX7W+prp0EyyCqzIjgi6LblxWsA9oh5JJM21okhmSjFLGfoobF4q49Uvc+Tdm2llo64HA4Zx7uScnTDjTxvO+ndLa+sbmVnm7srO7t3/gVg/bOk4VoS0S81h1Q6wpZ5K2DDOcdhNFsQg57YSTm9zvPFClWSzvzTShgcAjySJGsLHSwK36qI/6ApuxEpkIsZoN3JpX9+ZAq8QvSA0KNAfuV38Yk1RQaQjHWvd8LzFBhpVhhNNZpZ9qmmAywSPas1RiQXWQzaPP0KlVhiiKlX3SoLn6eyPDQuupCO1kHlIve7n4n9dLTXQVZEwmqaGSLA5FKUcmRnkPaMgUJYZPLcFEMZsVkTFWmBjbVsWW4C9/eZW0z+u+V/fvLmqN66KOMhzDCZyBD5fQgFtoQgsIPMIzvMKb8+S8OO/Ox2K05BQ7R/AHzucPrzaToQ==</latexit>
+
+log10(Kzz )[m2s 1]
+
+1 mbar
+
+r = 1µm
+5.4
+
+4.8
+
+107
+
+15
+
+3
+
+1000
+1500
+2000
+2500
+Equilibrium Temperature [K]
+
+3000
+
+10 2
+500
+101
+
+1000
+1500
+2000
+2500
+Equilibrium Temperature [K]
+
+3000
+
+2
+
+10 2 3
+10
+101
+
+104
+
+105
+⌧drag [s]
+
+106
+
+4.8
+
+8.4
+7.8
+
+7.2
+
+10 mbars
+
+107
+
+<latexit sha1_base64="usGATC9ShsRebfeb8D+8raOM78Q=">AAAB/HicbVDLSgMxFL3js9ZXtUs3wSK4KjMi6LLoxmUF+4DOUDJppg1NMkOSEYah/oobF4q49UPc+Tdm2llo64HA4Zx7uScnTDjTxnW/nbX1jc2t7cpOdXdv/+CwdnTc1XGqCO2QmMeqH2JNOZO0Y5jhtJ8oikXIaS+c3hZ+75EqzWL5YLKEBgKPJYsYwcZKw1rdc5GPfIHNRIlchFjp2bDWcJvuHGiVeCVpQIn2sPblj2KSCioN4VjrgecmJsixMoxwOqv6qaYJJlM8pgNLJRZUB/k8/AydWWWEoljZJw2aq783ciy0zkRoJ4uUetkrxP+8QWqi6yBnMkkNlWRxKEo5MjEqmkAjpigxPLMEE8VsVkQmWGFibF9VW4K3/OVV0r1oem7Tu79stG7KOipwAqdwDh5cQQvuoA0dIJDBM7zCm/PkvDjvzsdidM0pd+rwB87nD/o8lFg=</latexit>
+
+9
+log10(Kzz )[m2s 1]
+
+3.0
+
+8
+7
+
+r[µm]
+
+r[µm]
+
+⌧drag [s]
+
+5.4
+6.0
+
+6.6
+
+6.6
+
+10 1
+10
+
+6.0
+
+7.2
+
+100
+
+6.6
+
+105
+
+3.6
+
+5.4
+4.8
+
+100
+
+6.0
+
+6.6
+
+4.2
+
+5.4 6.0
+
+9.0
+8.4
+7.8
+
+106
+
+6
+5
+
+10 1
+
+4
+
+4
+
+3
+103
+500
+
+1000
+1500
+2000
+2500
+Equilibrium Temperature [K]
+
+3000
+
+10 2
+500
+
+1000
+1500
+2000
+2500
+Equilibrium Temperature [K]
+
+3000
+
+10 2 3
+10
+
+2
+104
+
+105
+⌧drag [s]
+
+106
+
+107
+
+Fig. 8.— Vertical diffusivity Kzz at 1 and 10 mbar pressure calculated from our suite of GCM experiments using an aerosol tracer that
+settles vertically. The figure depicts three 2D cuts through a 3D parameter space of Kzz as a function of Teq , τdrag , and particle size.
+Specifically, from left to right, the panels show Kzz as a function of drag timescale and equilibrium temperature (with fixed particle size of
+1 µm), particle radius and equilibrium temperature (with fixed τdrag = ∞), and particle size and drag timescale (with fixed Teq = 1500 K).
+The top row of plots shows Kzz at a pressure of 1 mbar, and the bottom row of plots shows Kzz at 10 mbars. The top middle panel can be
+considered as a Kzz version of Figure 6. Brighter colors correspond to larger Kzz , and contours show log10 Kzz in m2 s−1 . As we found for
+chemical relaxation tracers, with a fixed particle size (left panel) there is a maximum in the Kzz at intermediate drag timescales ∼ 106 s.
+As previously found by the GCM investigation of Parmentier et al. (2013), Kzz is relatively weakly dependent on the particle size compared
+to other parameters (middle and right panels). Note that we cannot calculate a Kzz from our simulations with weak irradiation, strong
+drag, and/or large particle sizes because the settling timescale is very short relative to the dynamical timescale.
+
+predicted by this theory generally matches well the rootmean-square (RMS) horizontal wind speeds calculated
+from general circulation models (see their Figure 11).
+Here we utilize the solution of Zhang & Showman
+(2017) for horizontal wind speeds to estimate the characteristic global vertical wind speeds in hot Jupiter atmospheres. Their solution for the characteristic horizontal
+wind speed is (see their Equation A.3)
+U∼
+
+2γU
+p eq
+,
+α + α2 + 4γ 2
+
+where, as in Komacek et al. (2017),
+
+
+−1
+2
+Ω + τdrag
+τwave
+α=1+
+,
+τrad ∆lnp
+and
+γ=
+
+2
+τwave
+
+τrad τadv,eq ∆lnp
+
+.
+
+(9)
+
+the scaled version of the continuity equation derived in
+Komacek & Showman (2016):
+W
+U
+∼
+.
+a
+H
+
+(12)
+
+Using Equation (12), we find our final expression for vertical wind speeds:
+!
+H
+2γUeq
+p
+W∼
+.
+(13)
+a α + α2 + 4γ 2
+Note that the expression in Equation (13) is always positive, and is intended to represent the characteristic magnitude of vertical wind speed as a function of height –
+
+(10)
+
+(11)
+
+All variables in Equations (9)-(11) have the same meaning as in Komacek et al. (2017)7 . To relate the horizontal wind speed to the vertical wind speed, we utilize
+7 The characteristic horizontal wind speed is U , the rotation rate
+is Ω, the characteristic drag timescale is τdrag , the (Kelvin) wave
+
+propagation timescale across a hemisphere is τwave = a/(N H).
+Here, a is the radius of the planet, N is the Brunt-Väisälä frequency, and H = RT /g is the scale height, where R is the specific
+gas constant, T is temperature and g is gravitational acceleration.
+The radiative timescale is τrad . ∆lnp is the number of scale heights
+from the pressure of interest to the deep level at which the daysidenightside temperature difference goes to zero,
+passumed as in Komacek et al. (2017) to be 10 bars. τadv,eq = a 2/ (R∆Teq ∆lnp) is
+the advective timescale that a cyclostrophic wind induced by the
+day-night temperature difference in radiative equilibrium would
+have, where ∆Teq is the day-night temperature difference in radiative equilibrium. The speed of this maximum cyclostrophic wind
+is Ueq = a/τadv,eq .
+
+16
+
+Komacek, Showman, & Parmentier
+
+corresponding to upward on the dayside and downward
+on the nightside. Importantly, our theory predicts that
+the vertical velocity is vertically coherent in the sense
+that, at a given location (whether day or night), it has
+the same sign vertically over many scale heights.
+As an example, we use parameters of the typical
+hot Jupiter HD 209458b and assume no atmospheric
+drag, an equilibrium day-night temperature contrast
+equal to the equilibrium temperature of the planet
+(∆Teq ∼ Teq ), and a radiative timescale that scales as
+τrad = 105 s (p/100 mbar) (Komacek et al. 2017). Doing so, Equation (13) predicts a characteristic vertical
+wind speed of ∼ 4 m s−1 at a pressure of 0.1 bars, rising to ∼ 20 m s−1 at 10 mbars. Note that our predicted wind speeds are also dependent on rotation rate
+– if we change the rotation rate of the planet to be similar to that of WASP-43b (which, assuming that it is
+spin-synchronized, has a very short rotation period of
+≈ 0.81 days), we predict a wind speed at 10 mbars of
+∼ 12 m s−1 , substantially smaller than the ∼ 20 m s−1 at
+10 mbars predicted for a planet with the rotation period
+of HD 209458b (≈ 3.5 days). In general, our theory predicts that vertical velocities will increase with increasing
+incident stellar flux but decrease with increasing rotation
+rate, surface gravity, and frictional drag strength.
+3.2. Predicting Kzz
+
+Though the theory of Komacek & Showman (2016)
+directly predicts the vertical wind speeds, this must be
+augmented in order to estimate an effective vertical diffusivity (i.e. Kzz ) similar to those used in one-dimensional
+chemical models of hot Jupiter atmospheres. Many
+previous models of hot Jupiter atmospheres have used
+mixing-length theory to estimate Kzz (Marley & Robinson 2014), where Kzz ∼ wl is an effective turbulent diffusivity that is related to the mixing length l (assumed
+to be of order the scale height) and vertical wind speed
+w. Given a (convective) heat flux, one can then estimate
+the vertical wind speed and hence Kzz . However, such
+mixing-length theory scalings only apply in the convective zone, while observable regions of hot Jupiter atmospheres are well above the radiative-convective boundary
+(RCB). The RCB can be as deep as thousands of bars,
+though it is potentially much shallower (∼ 10 − 100 bars)
+on the cooler nightside and poles (Rauscher & Showman
+2014). As a result, standard mixing-length theory is not
+an appropriate way to model the circulation in the observable parts of the atmospheres of hot Jupiters, as they
+are not convectively mixed.
+There has been no prior analytic theory for mixing
+and hence Kzz in the stably stratified regions of hot
+Jupiters. In this section, we seek such a self-consistent
+predictive theory for the specific case of our chemical
+relaxation tracers, whose source/sink is more amenable
+to an analytical treatment. Previous estimates of Kzz
+in hot Jupiter atmospheres have relied upon calculating
+Kzz from general circulation models (Cooper & Showman 2006, Lewis et al. 2010, Heng et al. 2011a, Moses
+et al. 2011, Venot et al. 2012), often assuming that Kzz
+is the product of a vertical velocity and vertical length
+scale, similar to mixing-length theory. However, Parmentier et al. (2013) showed that this approach greatly overestimates the more realistic calculation of mixing rates
+
+through including passive tracers in a GCM. Moreover,
+this is simply a numerical estimate that can only be performed with a numerical simulation of the flow, and such
+a calculation provides no fundamental understanding of
+how the mixing (and Kzz ) should scale with planetary
+parameters.
+In this section, we aim to obtain an analytical solution
+for Kzz that is relevant to the radiative zone of extrasolar giant planets. As a result, here we apply a modified
+version of the transport parameterization developed by
+Holton (1986) for Earth’s stratosphere (which like hot
+Jupiter atmospheres is stably stratified) to hot Jupiters
+in order to calculate analytic estimates for Kzz in a dynamically consistent fashion. This theory is similar to
+that developed by Zhang & Showman (2018a) for shortlived tracers in a diffusive regime. This theoretical approach assumes a Newtonian relaxation source/sink, relevant to the chemical relaxation tracers in our GCM. To
+this end, in the following we confine our theory-GCM
+comparisons to those GCM simulations that adopt the
+same type of chemical source/sink forcing, and do not
+compare our theory to the tracers with cloud settling
+forcing.
+3.2.1. General formalism
+
+We consider a system where passive tracers are advected by the flow but do not influence the dynamics.
+The tracers will be mixed vertically by atmospheric circulation if there is a local correlation between tracer abundance and vertical velocity. For example, if tracer abundances are high where the vertical velocities are upward,
+then tracer is mixed upward (and the reverse is also true).
+In sum, vertical transport depends strongly on the horizontal distribution of tracer and the correlation between
+this distribution and the vertical velocity field. Note that
+if there is a vertical gradient of the mean tracer abundance, vertical motions will produce tracer perturbations
+on isobars that are correlated with the vertical velocity
+field. However, horizontal mixing and chemical losses can
+act to damp the horizontal tracer perturbations on isobars. As a result, the amplitude of tracer variations on
+isobars, and hence the vertical flux of tracer transported
+by the circulation, will depend on a balance between vertical advection, horizontal mixing, and chemical loss.
+This qualitative understanding was quantified by
+Holton (1986) for the case of a global-scale meridional
+overturning circulation. Here we modify this model in
+order to apply it to study the two-dimensional circulation (in height and longitude) in the equatorial regions
+of a spin-synchronized gas giant. In this specific case,
+the circulation at large scales should dominate mixing,
+since the circulation is driven by the extreme day-tonight irradiation difference (Showman & Guillot 2002,
+Perna et al. 2012, Parmentier et al. 2013, Komacek &
+Showman 2016).
+First, let X be the mixing ratio of tracer. We can
+decompose X into a Fourier series as
+X(x, z ? ) =
+
+∞
+X
+n=0
+
+Xn (z ? )cos
+
+ nx 
+a
+
+,
+
+(14)
+
+where x is the eastward distance, z ? ≡ −ln(p/p0 ) is the
+log-pressure coordinate with p0 a reference pressure, a is
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+17
+
+the planetary radius, and n is the dimensionless planetary zonal wavenumber, that is, the integer number
+of wavelengths that fit around the circumference of the
+planet. As in Holton (1986), the time-evolution of tracer
+abundance is
+dX
+= S,
+(15)
+dt
+
+Lastly, we can subtract Equation (23) from Equation (22)
+to find
+
+ −z? ?
+w χ − w? χ
+∂χ ∂ (uχ)
+? ∂X0
+z? ∂ e
++e
+= s.
++
++w
+∂t
+∂x
+∂z ?
+∂z ?
+(24)
+
+where d/dt = ∂/∂t + u∂/∂x + w? ∂/∂z ? is the advective
+derivative in log-pressure coordinates where u is the horizontal velocity, w? ≡ dz ? /dt is the vertical velocity in
+units of scale heights per second, and S represents the net
+source/sink of tracer. We further decompose the tracer
+abundance and source into a reference state that only
+depends on height and time, along with deviations from
+that reference state as
+
+We now use assumptions similar to those of Holton
+(1986) and Zhang & Showman (2018a) in order to
+translate Equation (24) into a diffusion equation for the
+mean tracer abundanceX0 . First, we neglect the term
+?
+?
+ez ∂ e−z w? χ − w? χ /∂z ? , as it corresponds to the
+vertical advection of the tracer perturbation χ by the
+flow and we assume that this is small compared to
+the vertical advection of X0 by the flow, w? ∂X0 /∂z ? .
+This approximation
+should 
+be valid, as we can estimate
+
+?
+?
+that ez ∂ e−z w? χ − w? χ /∂z ? scales as the larger of
+w? ∆χ/H and χ∆w? /H, where ∆ represents the characteristic variation over a scale height. Comparing this to
+the magnitude of w? ∂X0 /∂z ? , which is w? ∆X0 /H, and
+noting that ∆w? ∼ w? , we find that neglect of this term
+is valid if χ  ∆X0 .
+Secondly, we assume that the horizontal gradient of
+the horizontal eddy flux term ∂(uχ)/∂x can be approximated as a horizontal eddy diffusion term, −D∂ 2 χ/∂x2 ,
+where D is the horizontal diffusivity. Applying these two
+assumptions, Equation (24) becomes
+
+X(x, z ? , t) = X0 (z ? , t) + χ(x, z ? , t),
+
+(16)
+
+S(x, z ? , t) = S0 (z ? , t) + s(x, z ? , t).
+
+(17)
+
+Note that the deviations from the reference state are defined such that their zonal averages are zero, i.e. χ = 0
+and s = 0, where the overbar denotes a zonal average.
+Inserting our decompositions (Equations 16 and 17)
+into Equation (15), we find
+∂(X0 + χ)
+∂χ
+∂(X0 + χ)
++u
++ w?
+= S0 + s.
+∂t
+∂x
+∂z ?
+
+(18)
+
+3.2.2. Diffusion equation and effective Kzz
+
+∂χ
+∂2χ
+? ∂X0
++
+w
+=
+D
++ s,
+(25)
+The continuity equation in the two-dimensional primitive
+∂t
+∂z ?
+∂x2
+equations in log-pressure coordinates is (Andrews et al.
+which is equivalent to Equation (7) of Holton (1986).
+1987)
+To further manipulate Equation (25), we assume that
+
+?
+−z
+w?
+∂u
+(as might be expected for an overturning circulation)
+z? ∂ e
++e
+= 0.
+(19)
+the vertical velocity has a sinusoidal dependence, i.e.
+∂x
+∂z ?
+w? (x, z ? ) = ŵ? (z ? )einx/a , where ŵ? is the amplitude of
+Note that since χ times Equation (19) simply equals zero
+the assumed sinusoidal variation of w? with longitude.
+we can add their product to Equation (18) to find
+Then we need to only consider the projection of tracer
+
+onto this mode, that is, χ(x, z ? ) = χ̂(z ? )einx/a , where
+?
+−z
+w? χ̂, which is a function of height, is the amplitude of
+∂χ
+∂u
+∂(X0 + χ)
+? ∂(X0 + χ)
+z? ∂ e
++u
++w
++χ
++ χe
+∂t
+∂x
+∂z ?
+∂x
+∂z ?
+the variation of χ with longitude. Additionally, as in
+our GCM we parameterize the source/sink of tracer as
+= S0 + s.
+s = −χ/τchem . Inserting these into Equation (25) and
+(20)
+simplifying, we find
+One can use the product rule to show that
+
+
+
+
+∂ χ̂
+−D
+χ̂
+1
+1
+? ∂X0
+−z ? ?
+−z ? ?
+w χ
+w
+? ∂ e
+? ∂ e
++ ŵ
+= 2 χ̂ −
+= −χ̂
++
+,
+∂χ
+∂t
+∂z ?
+a
+τchem
+τchem
+τdiff
+χez
+= ez
+− w? ? , (21)
+∂z ?
+∂z ?
+∂z
+(26)
+where
+we
+have
+defined
+a
+horizontal
+diffusion
+time
+τ
+=
+diff
+which when inserted into Equation (20) yields
+a2 /D. Equation (26) is the hot Jupiter equivalent to
+
+−z ? ?
+Equation (11) of Holton (1986).
+w χ
+∂(X0 + χ) ∂(uχ)
+? ∂X0
+z? ∂ e
++
++w
++e
+=
+S
++s.
+Now, assuming steady state (∂ χ̂/∂t → 0), we can solve
+0
+∂t
+∂x
+∂z ?
+∂z ?
+for χ̂:
+(22)
+0
+w? ∂X
+We can now manipulate this expression to find equations
+∂z ?
+.
+χ̂ = − 
+(27)
+that govern the tracer abundance. First, we zonally av1
+1
++
+τchem
+τdiff
+erage Equation (22). Note that because X0 is indepen?
+?
+?
+?
+dent of x, the quantity w ∂X0 /∂z = w ∂X0 /∂z , where
+Plugging Equation (27) into the zonal-mean tracer evow? = 0 from continuity (Equation 19). Additionally,
+lution expression (Equation 23) yields our desired expression (analogous to Equation 13 of Holton 1986), a
+∂(uχ)/∂x = 0 since the solution is longitudinally peridiffusion equation for X0 :
+odic. Through performing this zonal average, we find
+
+
+
+∂X0
+−z ?
+−z ? ?
+∂
+e
+K̂
+?
+zz
+w χ
+? ∂ e
+?
+∂z
+∂X0
+∂X0
++ ez
+= S0 .
+(23)
+− ez
+= S0 .
+(28)
+∂t
+∂z ?
+∂t
+∂z ?
+
+18
+
+Komacek, Showman, & Parmentier
+utilize the same assumptions as in Komacek et al. (2017),
+that is:
+
+In Equation (28),
+? 2
+
+(ŵ )
+
+K̂zz =
+2
+
+
+
+1
+1
+τchem + τdiff
+
+
+
+(29)
+
+is the vertical diffusivity in log-pressure coordinates,
+which has units of scale heights squared per second.
+Under our assumptions, we find that the large-scale
+vertical motions in hot Jupiter atmospheres mix the
+tracer in a diffusive manner. The effective diffusivity of
+these motions depends on the vertical velocity, the chemical loss timescale, and the horizontal diffusion timescale.
+It is clear from Equation (29) that faster vertical velocities should increase the eddy diffusivity while faster
+chemical loss and faster horizontal mixing timescales decrease the eddy diffusivity. Note that in the limit of infinitely fast horizontal mixing and/or chemical loss, the
+tracer would be constant on isobars and hence Kzz would
+be zero regardless of the vertical velocities. As a result,
+if mixing in the horizontal direction is the dominant process (with a short τdiff ), we predict that Kzz will be small.
+A key point to stress (see also Zhang & Showman 2018a)
+is that Kzz will be different for different chemical species
+(which have different values of τchem ), even within a single atmosphere. Therefore, in general it is not correct to
+use a single Kzz profile for all chemical species in a 1D
+chemical model.
+To relate the expression for Kzz from Equation (29) to
+our analytically predicted vertical velocities from Equation (13), we utilize our analytic theory for the RMS vertical velocity. To zeroth order, ignoring the effects of
+small-scale turbulent mixing, the large-scale horizontal
+diffusivity is D ∼ aU. Using Equation (12) to relate
+the vertical and horizontal wind speeds, we can estimate τdiff ∼ H/W. Additionally, note that we can relate
+ŵ? H ≈ W. Plugging these scalings into Equation (29),
+we can estimate Kzz :
+Kzz ∼
+
+W2
+
+.
+−1
+(τchem
++W
+H)
+
+(30)
+
+Here Kzz has absorbed a factor of H 2 from the relationship between ŵ? and W and now has its standard dimensions of length2 time−1 . Equation (30) is equivalent
+to Equation (13) of Zhang & Showman (2018a). Note
+that in the limit of infinitely long chemical timescales,
+Equation (30) simplifies to the basic result predicted by
+mixing-length theory, Kzz ∼ HW. However, if chemical timescales are comparable to or shorter than the dynamical timescale H/W, Kzz requires knowledge of the
+chemical timescale to calculate. Next, we compare the
+predictions of our theory to the GCM results that were
+presented in Section 2 in order to test our predictions for
+the vertical velocity and vertical mixing rates.
+3.3. Comparison between analytic theory and general
+
+circulation models
+3.3.1. Vertical velocities
+
+To establish the basic validity of the theory from Komacek & Showman (2016), we first examine how our
+characteristic vertical wind speeds from Equation (13)
+compare with the global root-mean-square (RMS) vertical velocities from our double-grey GCM. To do so, we
+
+1. ∆Teq ∼ Teq , as in radiative equilibrium the nightside should be extremely cold relative to the dayside.
+2. We take the radiative timescale as a power-law
+−3
+τrad ∝ pTeq
+as in Showman & Guillot (2002) and
+Ginzburg & Sari (2016), setting τrad = 105 s for
+p = 100 mbar and Teq = 1800 K.
+We calculate the RMS vertical velocities on isobars
+from our GCM experiments as in Komacek & Showman
+(2016),
+s
+R 4πa2
+w2 dA
+0
+Wrms (p) =
+,
+(31)
+A
+where the integral is taken over the globe, with A the
+horizontal area of the globe and w the vertical velocity
+at a given pressure level.
+Figure 9 shows the comparison between our theoretical
+predictions and GCM results for how the vertical velocity
+varies with equilibrium temperature and drag timescale
+at a pressure of 1 mbar. The theory and GCM results
+show that vertical velocity increases with both increasing
+equilibrium temperature and increasing τdrag . The theory broadly matches the magnitude of vertical velocities.
+The theory also correctly predicts the transition where
+drag no longer strongly influences the vertical velocity,
+which occurs between τdrag = 104 − 105 s where drag becomes weaker than the Coriolis force. Note that the theory also predicts that the vertical velocity will decrease
+with increasing pressure, due to the reduced dayside-tonightside forcing amplitude (Komacek & Showman 2016,
+Zhang & Showman 2017). In the next section, we will
+use our theoretical prediction of vertical velocities to estimate Kzz over a range of equilibrium temperature, drag
+strengths, rotation rates, and pressure levels. We do so
+because we are interested in a first-principles understanding of how Kzz depends on planetary parameters, rather
+than a calculation that requires detailed GCM simulations. The broad agreement between the scaling of vertical velocities with drag and equilibrium temperature predicted by our theory and calculated in our GCM gives us
+confidence in applying the formalism developed in Section 3.2 to predict Kzz using our analytic theory.
+3.3.2. Vertical mixing rates
+
+Using the vertical velocity from Equation (13), we can
+estimate Kzz using Equation (30). Figure 10 shows
+a comparison between our theoretical predictions and
+GCM results for how Kzz varies with equilibrium temperature and drag timescale at a pressure of 1 mbar.
+Similar to the predicted vertical velocities, our analytic
+theory matches the general trends of increasing Kzz with
+increasing equilibrium temperature and drag strength.
+The theory also predicts to order-of-magnitude the quantitative value of Kzz . However, it does not predict the
+local maximum in Kzz seen in our simulations. This is
+because the theory does not incorporate the superrotating jet itself. Instead, the theory simply assumes that
+all flow is from day-to-night, driven by the day-to-night
+temperature difference. As a result, as found in Zhang &
+
+6.6
+
+7.2
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+0.0
+
+2.0
+
+106
+
+Theory
+
+107
+
+2.0
+1.5
+
+106
+
+log10(Wrms)[m s−1]
+
+GCM
+
+107
+
+19
+
+τdrag [s]
+
+0.8
+
+1.0
+105-0.4
+
+0.4
+
+1.2
+
+105
+
+1.6
+
+2.0
+
+1.6
+
+0.5
+104
+
+1.2
+
+104
+
+0.0
+
+0.8
+
+0.4
+
+0.0
+
+103
+500
+
+1000 1500 2000 2500
+Equilibrium Temperature [K]
+
+103
+3000 500
+
+1000 1500 2000 2500 3000
+Equilibrium Temperature [K]
+
+−0.5
+
+Fig. 9.— Theoretical predictions for the characteristic vertical wind speeds from Equation (13) as a function of drag timescale and
+equilibrium temperature compared to RMS vertical velocity from our GCM experiments presented in Section 2. Brighter colors correspond
+to larger vertical wind speeds, and contours show log10 W in ms−1 . The dashed contour corresponds to a negative value of log10 W . This
+comparison is done at a pressure of 1 mbar. As in Komacek & Showman (2016), the theory matches well the general trends in vertical
+velocity, and correctly predicts the transition in drag timescale (∼ 105 s) where vertical velocities no longer depend on the drag strength.
+
+GCM
+
+107
+
+Theory
+
+107
+
+τdrag [s]
+
+4.2
+4.8
+5.4
+6.
+0
+
+105
+
+6.6
+
+8.4
+
+7.8
+
+106
+
+7.2
+
+104
+
+106
+
+7
+
+105
+
+6
+7.8
+
+104
+
+1000 1500 2000 2500 3000
+Equilibrium Temperature [K]
+
+5
+
+7.2
+
+5.4
+4.8
+
+103
+500
+
+log10(Kzz )[m2s−1]
+
+8
+
+103
+500
+
+6.0
+
+6.6
+
+4
+
+1000 1500 2000 2500 3000
+Equilibrium Temperature [K]
+
+Fig. 10.— Vertical diffusivity Kzz from GCM experiments with τchem = 1.6 × 105 s compared to theoretical predictions for Kzz as a
+function of drag timescale and equilibrium temperature. Brighter colors correspond to larger Kzz , and contours show log10 Kzz in m2 s−1 .
+This comparison is performed at a pressure of 1 mbar. The theory broadly captures the trends in Kzz calculated by our GCM, but does
+not encapsulate the reduction of Kzz at long drag timescales. This is because the flow becomes governed by a superrotating jet, while the
+theoretical predictions assume that the circulation is dominated by day-to-night flow. Additionally, note that the GCM predictions are
+qualitatively similar regardless of the chemical timescale or particle size assumed, as all have a decrease in Kzz with increasing τdrag from
+106 s − ∞.
+
+Showman (2018a,b) the theory over-predicts Kzz when
+drag is weak (τdrag ≥ 107 s). This is also similar to
+the finding of Parmentier et al. (2013) that Kzz is overpredicted by a factor of ∼ 10 − 100 by mixing length
+theory compared to simulations that do not include atmospheric drag. This is because in the weak-drag limit
+−1
+W/H  τchem
+for any of our assumed τchem , and as a
+result Equation (30) simplifies to Kzz ∼ WH, extremely
+similar to the relation predicted by mixing-length theory
+but with W found from first-principles.
+
+Our analytic theory predicts that the vertical
+wind speed should increase with decreasing pressure and
+increasing equilibrium temperature due to the increasing dayside-to-nightside forcing amplitude. Because Kzz
+scales with the vertical wind speed squared, we expect
+that Kzz should also increase with decreasing pressure
+and increasing equilibrium temperature. Figure 11 compares our theoretical predictions for Kzz with varying
+pressure and equilibrium temperature to our GCM experiments. In this comparison, we assume τdrag = ∞
+
+20
+
+Komacek, Showman, & Parmentier
+
+GCM
+
+Theory
+
+4.8
+
+6
+
+10−3
+
+5
+
+4
+
+7.2
+5.
+
+10−2
+
+6.6
+
+10−2
+
+6.0
+
+6.0
+
+100
+500
+
+3.
+
+0
+1000
+1500 2000 2500
+Equilibrium Temperature [K]
+
+3000
+
+100
+500
+
+5.4
+
+4.8
+
+4.2
+
+3.6
+
+2
+3.0
+
+6.6
+1.2
+1.8
+2.4
+
+3.0
+
+4
+3
+
+10−1
+3.6
+
+10−1
+
+1.2
+1.8 2.4
+
+Pressure [Bar]
+
+4.2
+
+10−3
+
+7.8
+
+7.2
+
+log10(Kzz )(m2s−1)
+
+6.0
+
+3.6
+
+1000 1500 2000 2500
+Equilibrium Temperature [K]
+
+1
+3000
+
+Fig. 11.— Vertical diffusivity Kzz from GCM experiments with τchem = 1.6 × 105 s compared to theoretical predictions for Kzz as a
+function of pressure and equilibrium temperature. Brighter colors correspond to larger Kzz , and contours show log10 Kzz in m2 s−1 . This
+comparison is performed at a drag timescale τdrag = ∞. The theory broadly captures the increase in Kzz with decreasing pressure and
+increasing equilibrium temperature found in our GCM simulations. However, note that high in the atmosphere (p ∼ 1 mbar) and at high
+equilibrium temperatures Teq & 2500 K there is a large increase in Kzz in our GCM simulations, not captured in the analytic theory.
+
+500
+
+Equilibrium temperature [K]
+1000
+1500 2000 25003000
+104 s
+104.4 s
+104.8 s
+105.2 s
+105.6 s
+106 s
+Theory, fixed Ω
+Theory, varying Ω
+
+107
+log10(Kzz )(m2s−1)
+
+and τchem = 1.6 × 105 s. We find that the Kzz predicted by the GCM generally increases with increasing
+equilibrium temperature and decreasing pressure, in accordance with the analytic expectations. However, there
+is a marked increase in Kzz at high equilibrium temperatures & 2500 K and low pressures p ∼ 1 mbar, not
+expected from our analytic theory. This is likely because
+our analytic theory does not incorporate changes in the
+structure of the atmospheric circulation with changing
+equilibrium temperature or pressure, instead simply assuming day-to-night flow throughout the atmosphere.
+We also analyze our predictions for vertical mixing
+rate with consistently varying rotation rate and equilibrium temperature. To do so, we use a suite of simulations
+with varying equilibrium temperature from 500-3000 K
+for a planet orbiting a host star fixed to have the properties of HD 189733 (see Section 3.5 of Komacek et al.
+2017 for more details). The simulations have no applied drag at pressures below 10 bar, with τdrag = ∞.
+We include the effects of consistently increasing rotation rate with equilibrium temperature according to Kepler’s laws, leading to rotation rates that increase from
+2.37 × 10−6 s−1 at Teq = 500 K to 5.19 × 10−4 s−1 at
+Teq = 3000 K. Figure 12 shows our results for Kzz with
+varying chemical timescale from this additional suite of
+simulations. We find that Kzz increases with increasing equilibrium temperature and rotation rate, largely
+due to the strong effect of increasing incident stellar flux
+leading to more vigorous atmospheric circulation. We
+also plot our theoretical predictions for Kzz with fixed
+τchem = 105.2 s solely including the effect of varying equilibrium temperature (dashed line, using a fixed rotation
+rate equal to that of the Teq = 1500 K simulation) and
+including both the effects of varying rotation rate and
+equilibrium temperature (dotted line). We find that the
+theory over-predicts Kzz at intermediate and fast rotation rates, similar to the over-prediction of Kzz with weak
+drag in Figure 10. However, our theory including rota-
+
+106
+105
+104
+10−5
+10−4
+Rotation rate [s−1]
+
+Fig. 12.— Vertical diffusivity Kzz from GCM experiments with
+consistently varying rotation rate and equilibrium temperature
+compared to our theoretical scaling. The solid lines show results
+from our GCM experiments at a pressure of 1 mbar, with dots representing individual simulations. We vary the equilibrium temperature from 500 to 3000 K for a planet around a star with properties of
+HD 189733, leading to rotation rates varying from 2.37 × 10−6 s−1
+to 5.19 × 10−4 s−1 . We show results for Kzz with varying chemical
+relaxation tracer timescale from 104 − 106 s, with darker colors
+representing longer timescales. We overplot a modified theoretical
+scaling for Kzz assuming τchem = 105.2 s both ignoring (dashed
+line) and including (dotted line) the effects of rotation on the vertical mixing rate. As predicted by our analytic theory, the slope
+of Kzz with rotation rate appears to flatten for rotation periods
+. 1 day (corresponding to rotation rates & 6 × 10−5 s).
+
+tion (dotted lines in Figure 12) does correctly predict
+that the slope of Kzz with rotation rate flattens for fast
+rotation rates & 6 × 10−5 s (corresponding to rotation
+periods . 1 day).
+In principle, it could be possible to incorporate the superrotating jet in a theoretical estimate for Kzz . To do
+so, one must develop an understanding for why the correlation between vertical velocities and tracer abundance
+becomes weak in the superrotating regime relative to the
+day-night flow regime. Presumably there is a correlation
+
+Vertical Mixing in Hot Jupiter Atmospheres
+factor between vertical velocities and tracer abundance
+that is high in the day-night regime and small in the superrotating regime. Understanding quantitatively how
+this correlation factor changes with planetary parameters is necessary to understand vertical transport in the
+superrotating regime in greater detail. Additionally, it
+would be useful to have a theory for the equilibrated wind
+speed of the superrotating jet, which does not currently
+exist (see the discussion in Komacek et al. 2017). We
+stress that our analytic theory predicts the broad trends
+in Kzz with varying planetary parameters and hence has
+utility for understanding vertical transport in hot Jupiter
+atmospheres.
+4. DISCUSSION
+4.1. Application of theory to one-dimensional models of
+
+spin-synchronized gas giants
+4.1.1. Estimating vertical mixing rates
+
+The theory outlined in Section 3 predicts how vertical mixing rates in the atmospheres of spin-synchronized
+gas giants should vary with incident stellar flux, rotation
+rate, atmospheric pressure level, and potential frictional
+drag strength. As a result, this theory provides scaling
+relations for how vertical mixing rates should vary with
+planetary parameters. Our theory can be utilized to understand the vertical quenching of species in hot Jupiter
+atmospheres, including CO and CH4 . Our prediction for
+Kzz from Equation (30) from can be applied to 1D chemical models to constrain the quench level, which occurs
+when the dynamical timescale τdyn ∼ H 2 /Kzz is shorter
+than the chemical timescale. One can use our theory to
+estimate Kzz by the following method. First, estimate
+the global-mean vertical wind speed for given planetary
+parameters (e.g., radius, equilibrium temperature, surface gravity, rotation rate) using Equation (13). Then,
+calculate the relevant chemical relaxation timescale for
+the species of interest. Lastly, plug in the estimated vertical wind speed, chemical timescale, and scale height into
+Equation (30) to estimate the global Kzz . Note that one
+could use the global-average vertical wind speed from a
+GCM calculation of a given planet rather than our theoretical prediction from Equation (13) for a potentially
+more accurate prediction of Kzz .
+When the dynamical timescale and chemical timescale
+are comparable, our prediction for Kzz depends on the
+chemical timescale itself. As a result, our prediction for
+Kzz depends on the chemical species considered, along
+with planetary parameters that determine the atmospheric wind speeds and scale height. The chemical
+timescale should change by many orders of magnitude
+with varying temperature (Cooper & Showman 2006),
+and as shown by Zhang & Showman (2018a,b) may
+greatly vary between different chemical species. As a
+result, we stress that calculating Kzz requires knowledge
+of the specific chemical reaction being considered, which
+must be taken into account when using this theory to
+predict how disequilibrium chemical processes should be
+affected by the incident stellar flux, rotation rate, and
+atmospheric frictional drag.
+4.1.2. Limitations
+
+Our analytic theory does not take into account the
+specific character of the atmospheric circulation, instead
+
+21
+
+implicitly assuming that the circulation is dominated by
+day-to-night flow that acts to erase day-to-night pressure gradients. It should be utilized with caution in the
+limit of weak drag and large incident stellar flux, as it
+likely over-predicts the vertical diffusivity by an order of
+magnitude in this regime. Regardless, given that there
+is no analytic theory for what determines the strength of
+the superrotating jet itself, this theory is the sole analytic prediction for how vertical mixing rates should
+vary throughout parameter space. Additionally, the theory presented in this work applies only in the regime of
+chemical species whose chemical equilibrium abundance
+is the same on the dayside and nightside. When the background tracer abundance is not uniform, for instance in
+the case of a photochemically produced tracer on the dayside of the planet, the mixing does not act in a purely
+diffusive manner. As a result, this theory is not directly
+applicable to photochemical products in hot Jupiter atmospheres.
+Another example of a potentially non-diffusive tracer
+is cloud particles, which have a qualitatively different behavior compared to the chemical relaxation tracers used
+in this theory. Our theory is only for the chemical relaxation scheme, and we lack a theory for the aerosol
+case. Cloud models predict that clouds form preferentially in colder regions (for instance on the western limb
+and nightside of hot Jupiters), and hence the background
+distribution of cloud tracers is non-uniform. As shown
+by Zhang & Showman (2018a), assuming diffusion for a
+tracer with a non-uniform background mixing ratio can
+lead to an un-physically negative Kzz . It is not yet clear
+if the vertical transport of cloud particles behaves diffusively, as it does for the chemical relaxation scheme considered in our theory. For the case of a tracer with a nonuniform background mixing ratio one needs to consider
+further non-diffusive effects to predict Kzz from first principles. As a result, we do not apply our analytic theory to
+predict the vertical mixing rates of aerosol tracers. Developing a theory for how aerosol settling in hot Jupiter
+atmospheres behaves (i.e., diffusively or non-diffusively)
+that predicts Kzz and how it would vary with particle
+size is an area for future research.
+4.2. Application to observations
+We have developed a theory that is useful for understanding how vertical mixing rates vary over wide swaths
+of parameter space and shown that it agrees with numerical simulations of vertical tracer transport over a similarly large parameter space. To apply our theory to individual planets, the key unknowns are the tracer chemical lifetime, atmospheric composition, and frictional drag
+strength (if any). Using the theory presented here, one
+can estimate wind speeds and Kzz over orders of magnitude in parameter space. Our analytic theory can be
+used to predict Kzz for an individual planet, given a reasonable assumption for the values of τdrag and τchem .
+In this work, we have shown that the assumed frictional
+drag timescale can greatly affect atmospheric vertical
+mixing rates. Specifically, we found that including nonnegligible frictional drag with a characteristic timescale
+of 104 − 106 s can lead to an increase in the vertical mixing rates for hot planets with equilibrium temperatures
+in excess of 1500 K. This is the first such study of the effect of frictional drag on vertical transport, as nominally
+
+22
+
+Komacek, Showman, & Parmentier
+
+it is assumed in GCMs of spin-synchronized gas giants
+which include passive tracers that there is no macroscopic
+drag in the observable regions of the atmosphere. As a
+result, we emphasize that future investigations of vertical transport in hot Jupiter atmospheres should consider
+this potential effect, as it can change their calculated
+Kzz by two or more orders of magnitude. Here drag represents additional forces, for example the Lorentz force
+associated with partial ionization in the atmospheres of
+ultra hot Jupiters or large-scale shear instabilities. Our
+work suggests that vertical mixing rates could be high in
+the situation where drag is relatively strong, but not so
+strong that it greatly reduces the strength of the atmospheric circulation.
+Recently, Sing et al. (2016) showed that cloud coverage
+varies greatly over an array of hot Jupiters with different planetary parameters. In general, we find that drag
+greatly affects vertical transport, which could lead to a
+large diversity in cloud coverage over the sample of hot
+Jupiters, as there are multiple possible drag mechanisms
+(e.g., Lorentz forces and shear instabilities) at play. Even
+for two planets with the same equilibrium temperature
+and rotation period, if they have different drag strengths
+(due to, for example, varied atmospheric compositions or
+internal field strengths) the vertical mixing rates in their
+atmospheres can differ by orders of magnitude.
+We also find from our numerical GCM simulations
+and theory that vertical transport is strongly dependent on the incident stellar flux, the aerosol particle
+size (for our aerosol tracers), and the chemical relaxation
+timescale (for our chemical relaxation tracers). For cool
+hot Jupiters with an incident stellar flux similar to HD
+189733b, we find that aerosols of size . 1 µm can be
+lofted to ∼ mbar pressures. The lofting of aerosols to
+low pressures could explain the lack of molecular features in the near-IR observed for HD 189733b (Gibson
+et al. 2011, 2012, Pont et al. 2013, Sing et al. 2016), and
+our results are broadly in agreement with the particle
+size suggested from Rayleigh scattering at visible wavelengths (Etangs et al. 2008).
+In general, we find that planets that receive greater
+amounts of incident stellar radiation can more efficiently
+mix both chemical relaxation and aerosol tracers vertically. This is especially true for aerosol tracers, for which
+we find equatorial depletion in our GCM experiments
+with Teq ≤ 2000 K. However, in our hotter simulations with Teq ≥ 2500 K, aerosol tracers are well-mixed
+latitudinally and longitudinally. We also find that the
+mixing ratios of chemical relaxation tracers at low pressures increases with increasing incident stellar flux. As
+a result, given a fixed chemical timescale, the relative
+abundance of species out of chemical equilibrium (e.g.,
+CO/CH4 ) would increase with increasing incident stellar flux. However, because chemical timescales decrease
+strongly with temperature, the atmospheres of ultra-hot
+Jupiters should be near chemical equilibrium (Kitzmann
+et al. 2018, Lothringer et al. 2018).
+Though in our suite of numerical GCM experiments
+we considered a broad range of incident stellar flux, frictional drag strength, aerosol tracer particle size, and
+chemical tracer relaxation timescales, future work could
+improve our understanding of vertical transport across
+planetary parameter space. The GCM utilized in this
+work has a simplified double-grey radiative transfer
+
+scheme, so studying vertical transport with a GCM that
+has more realistic radiative transfer would provide an improved understanding of vertical transport. Additionally,
+in this work we did not consider varying gravity, which
+would affect the mixing of aerosol tracers that would settle faster in the atmospheres of higher-gravity planets.
+We did not include the dependence of chemical relaxation timescales on temperature, which would cause the
+atmospheres of hotter planets to be closer to chemical
+equilibrium. Lastly, the analytic theory for vertical velocity and Kzz derived in this work only applies to chemical relaxation tracers. Future work could determine the
+non-diffusive effects arising from aerosol tracers and incorporate them into a theory for the vertical transport
+of aerosols in hot Jupiter atmospheres.
+5. CONCLUSIONS
+
+In this work, we conducted a large suite of GCM experiments of hot Jupiter atmospheres including passive
+tracers to model chemical relaxation and the settling
+of aerosols. We studied how the mixing of these passive tracers depends on the incident stellar flux, drag
+strength, chemical timescale, and particle size. To understand these experiments, we developed analytic theory
+that predicts vertical wind speeds and vertical mixing
+rates as a function of planetary parameters. We compared this theory to our GCM experiments, finding good
+agreement over a wide range of parameter space. From
+this work, we draw the following key conclusions:
+1. Vertical transport in hot Jupiter atmospheres is
+characterized by three distinct regimes, divided
+by the amount of frictional drag on the atmospheric flow. When there is little frictional drag
+(τdrag & 107 s) and hence a strong superrotating
+jet, the vertical velocities have a columnar structure, with strong vertical transport occurring primarily in local regions where the vertical velocities
+are high. When frictional drag is moderate (with
+106 s & τdrag & 105 s), the circulation is characterized by day-to-night flow, with upwelling everywhere on the dayside and downwelling on the
+nightside. When frictional drag is strong (with
+τdrag . 104 s), this day-to-night circulation is
+greatly damped due to the drag. We find that vertical transport is strongest in the moderate-drag
+regime, as there is a coherence between vertical velocity and tracer abundance, and yet the vertical
+velocity amplitudes are still relatively large – in effect, a “happy medium” in which particle mixing
+is at its greatest.
+2. For both chemical relaxation and aerosol tracers,
+we find that tracer mixing ratios aloft increase
+with increasing equilibrium temperature (or equivalently, incident stellar flux). This is because vertical wind speeds increase with increasing equilibrium temperature, leading to stronger vertical
+transport of passive tracers. For our chemical
+relaxation tracers, we find that the tracer mixing ratio aloft increases with increasing chemical timescale. The increased tracer mixing with
+increased chemical timescale occurs because long
+chemical relaxation timescales make it harder for
+
+Vertical Mixing in Hot Jupiter Atmospheres
+
+find broad agreement between the Kzz estimated by
+our theory and that calculated in a suite of GCM
+experiments, though the theory over-predicts Kzz
+by an order of magnitude at high equilibrium temperatures (≥ 2000 K) when frictional drag is weak
+(τdrag ≥ 107 s). Given that we analytically predict the scaling of Kzz with equilibrium temperature and drag strength, this theory can be used
+to estimate the dependence of Kzz on planetary
+parameters for one-dimensional models of spinsynchronized gas giant atmospheres. We describe
+how to estimate Kzz using our analytic theory in
+Section 4.1.1.
+
+the chemistry to relax back to equilibrium when
+vertical motions transport chemical species from
+below; therefore, chemical disequilibrium (i.e.,
+strong deviations from chemical equilibrium) are
+much greater when the chemical timescales are
+longer. For our aerosol tracers, we find that the
+tracer mixing ratio aloft increases with decreasing
+particle size. This is because smaller particles have
+a lower terminal velocity, and as a result are more
+easily vertically lofted by winds.
+3. We calculate the vertical diffusivity Kzz from our
+simulations with both chemical relaxation and
+aerosol tracers, finding that Kzz increases with increasing equilibrium temperature. For chemical relaxation tracers, Kzz generally increases with increasing chemical timescale, but there are deviations to this trend when the chemical timescale
+is comparable to or shorter than the dynamical
+timescale. For aerosol tracers, we find that Kzz
+is relatively independent of particle size, similar to
+the results of Parmentier et al. (2013). The insensitivity of Kzz on particle size is due to the interaction of dynamics with aerosol mixing causing the
+ratio of the tracer flux and vertical tracer gradient
+to be approximately constant with changing particle size.
+4. From both analytic theory and numerical simulations, we find that vertical velocities increase with
+increasing equilibrium temperature and increasing atmospheric frictional drag timescale (until the
+drag timescale is longer than the rotation period of
+the planet, at which point the effect of drag weakens). Additionally, the theory of Komacek & Showman (2016) and Zhang & Showman (2017) matches
+quantitatively to a factor of ∼ 2 the vertical velocities predicted from our suite of double-grey GCM
+experiments over more than four orders of magnitude in parameter space.
+5. Modifying the Earth-based theory of Holton (1986)
+to apply in spin-synchronized gas giant atmospheres, we used our analytically predicted vertical
+velocities to derive a first-principles, analytic prediction for the effective vertical diffusivity Kzz . We
+
+23
+
+6. Our results have implications for current and future
+observations of aerosols and disequilibrium chemistry in hot Jupiter atmospheres. We find that the
+vertical transport of aerosol settling tracers is much
+stronger for smaller particle sizes. For cooler hot
+Jupiters with Teq . 2000 K, aerosols . 1 µm in
+size can be mixed to mbar pressures. As a result,
+mixing of aerosols with small particle sizes provides
+an explanation for the absence of molecular absorption features in many hot Jupiter atmospheres. We
+also find that the vertical transport of chemical
+relaxation tracers is strongly dependent on their
+chemical relaxation timescale, incident stellar flux,
+and frictional drag strength. Future observations of
+hot Jupiter atmospheres with JWST can probe the
+transition from cooler atmospheres with CO and
+CH4 in chemical disequilibrium to hotter planets
+that have short chemical timescales relative to the
+dynamical timescale and as a result will be near
+chemical equilibrium.
+
+We thank Xianyu Tan and Xi Zhang for helpful comments on an early draft of this manuscript, and the
+anonymous referee for helpful comments that significantly improved the manuscript. T.D.K. and A.P.S. acknowledge support from the Technology and Research
+Initiative Fund (TRIF) at the University of Arizona.
+T.D.K. acknowledges funding from the 51 Pegasi b
+Fellowship in Planetary Astronomy sponsored by the
+Heising-Simons Foundation.
+
+REFERENCES
+Ackerman, A. S. & Marley, M. S. 2001, The Astrophysical
+Journal, 556, 872
+Adcroft, A., Hill, C., Campin, J., Marshall, J., & Heimbach, P.
+2004, Monthly Weather Review, 132, 2845
+Andrews, D., Holton, J., & Leovy, C. 1987, International
+Geophysics Series, Vol. 40, Middle Atmosphere Dynamics, ed.
+R. Dmowska & J. Holton (Academic Press)
+Angerhausen, D., DeLarme, E., & Morse, J. a. 2015, Publications
+of the Astronomical Society of the Pacific, 127, 1113
+Armstrong, D., de Mooij, E., Barstow, J., Osborn, H. P., Blake,
+J., & Fereshteh Saniee, N. 2016, Nature Astronomy, 1, 4
+Arras, P. & Bildsten, L. 2006, The Astrophysical Journal, 650, 394
+Batygin, K., Stanley, S., & Stevenson, D. 2013, The Astrophysical
+Journal, 776, 53
+Bordwell, B., Brown, B., & Oishi, J. 2018, The Astrophysical
+Journal, 854, 8
+Charbonneau, D., Brown, T., Noyes, R., & Gilliland, R. 2002,
+The Astrophysical Journal, 568, 377
+
+Charnay, B., Meadows, V., Misra, A., Leconte, J., & Arney, G.
+2015, The Astrophysical Journal Letters, 813, L1
+Cooper, C. & Showman, A. 2005, The Astrophysical Journal
+Letters, 629, L45
+—. 2006, The Astrophysical Journal, 649, 1048
+Cowan, N., Machalek, P., Croll, B., Shekhtman, L., Burrows, A.,
+Deming, D., Greene, T., & Hora, J. 2012, The Astrophysical
+Journal, 747, 82
+Demory, B., Wit, J. D., Lewis, N., Fortney, J., Zsom, A., Seager,
+S., Knutson, H., Heng, K., Madhusudhan, N., Gillon, M.,
+Barclay, T., Desert, J., Parmentier, V., & Cowan, N. 2013, The
+Astrophysical Journal Letters, 776, L25
+Désert, J., Sing, D., Vidal-Madjar, A., Hébrard, G., Ehrenreich,
+D., Etangs, A. L. D., Parmentier, V., Ferlet, R., & Henry, G.
+2011, Astronomy & Astrophysics, 526, A12
+Dobbs-Dixon, I. & Agol, E. 2013, Monthly Notices of the Royal
+Astronomical Society, 435, 3159
+Drummond, B., Mayne, N., Manners, J., & Baraffe, I. 2018a, The
+Astrophysical Journal, 869, 28
+
+24
+
+Komacek, Showman, & Parmentier
+
+Drummond, B., Mayne, N., Manners, J., Carter, A., Boutle, I.,
+Baraffe, I., Hebrard, E., Tremblin, P., Sing, D., Amundsen, D.,
+& Acreman, D. 2018b, The Astrophysical Journal Letters, 855,
+L31
+Esteves, L., de Mooij, E., & Jayawardhana, R. 2013, The
+Astrophysical Journal, 772, 51E
+—. 2015, The Astrophysical Journal, 804, 150
+Etangs, A. L. D., Pont, F., Vidal-Madjar, A., & Sing, D. 2008,
+Astronomy & Astrophysics, 86, 83
+Evans, T., Pont, F., Sing, D., Aigrain, S., Barstow, J., Désert, J.,
+Gibson, N., Heng, K., Knutson, H., & des Etangs, A. L. 2013,
+The Astrophysical Journal Letters, 772, L16
+Fromang, S., Leconte, J., & Heng, K. 2016, Astronomy and
+Astrophysics, 591, A144
+Gao, P., Marley, M., & Ackerman, A. 2018, The Astrophysical
+Journal, 855, 86
+Gibson, N., Aigrain, S., Pont, F., Sing, D., Désert, J., Evans, T.,
+Henry, G., Hunsoo, N., & Knutson, H. 2012, Monthly Notices
+of the Royal Astronomical Society, 422, 753
+Gibson, N., Pont, F., & Aigrain, S. 2011, Monthly Notices of the
+Royal Astronomical Society, 411, 2199
+Ginzburg, S. & Sari, R. 2016, The Astrophysical Journal, 819, 116
+Helling, C., Lee, G.; Dobbs-Dixon, I., Mayne, N., Amundsen,
+D. S., Khaimova, J., Unger, A. A., Manners, J., Acreman, D.,
+& Smith, C. 2016, Monthly Notices of the Royal Astronomical
+Society, 460, 855
+Heng, K. 2016, The Astrophysical Journal Letters, 826, L16
+Heng, K., Frierson, D., & Phillips, P. 2011a, Monthly Notices of
+the Royal Astronomical Society, 418, 2669
+Heng, K., Menou, K., & Phillips, P. 2011b, Monthly Notices of
+the Royal Astronomical Society, 413, 2380
+Holton, J. 1986, Journal of Geophysical Research, 91, 2681
+Hu, R., Demory, B., Seager, S., Lewis, N., & Showman, A. 2015,
+The Astrophysical Journal, 802, 51
+Kataria, T., Sing, D., Lewis, N., Visscher, C., Showman, A.,
+Fortney, J., & Marley, M. 2016, The Astrophysical Journal,
+821, 9
+Kitzmann, D., Heng, K., Rimmer, P., Hoeijmakers, H., Tsai, S.,
+Malik, M., Lendl, M., Deitrick, R., & Demory, B. 2018, The
+Astrophysical Journal, 863, 183
+Knutson, H., Charbonneau, D., Allen, L., Fortney, J., Agol, E.,
+Cowan, N., Showman, A., Cooper, C., & Megeath, S. 2007,
+Nature, 447, 183
+Knutson, H., Charbonneau, D., Cowan, N., Fortney, J.,
+Showman, A., Agol, E., & Henry, G. 2009a, The Astrophysical
+Journal, 703, 769
+Knutson, H., Charbonneau, D., Cowan, N., Fortney, J.,
+Showman, A., Agol, E., Henry, G., Everett, M., & Allen, L.
+2009b, The Astrophysical Journal, 690, 822
+Knutson, H., Lewis, N., Fortney, J., Burrows, A., Showman, A.,
+Cowan, N., Agol, E., Aigrain, S., Charbonneau, D., Deming,
+D., Desert, J., Henry, G., Langton, J., & Laughlin, G. 2012,
+The Astrophysical Journal, 754, 22
+Koll, D. & Komacek, T. 2018, The Astrophysical Journal, 853,
+133
+Komacek, T. & Showman, A. 2016, The Astrophysical Journal,
+821, 16
+Komacek, T., Showman, A., & Tan, X. 2017, The Astrophysical
+Journal, 835, 198
+Kylling, A., Stamnes, K., & Tsay, S. 1995, Journal of
+Atmospheric Chemistry, 21, 115
+Lee, G., Dobbs-Dixon, I., Helling, C., Bognar, K., & Woitke, P.
+2016, Astronomy and Astrophysics, 594, A48
+Lee, G., Helling, C., Dobbs-Dixon, I., & Juncher, D. 2015,
+Astronomy and Astrophysics, 580, A12
+Lewis, N., Showman, A., Fortney, J., Marley, M., Freedman, R.,
+& Lodders, K. 2010, The Astrophysical Journal, 720, 344
+Li, J. & Goodman, J. 2010, The Astrophysical Journal, 725, 1146
+Line, M. & Yung, Y. 2013, The Astrophysical Journal, 779, 3
+Lines, S., Mayne, N., Boutle, I., Manners, J., Lee, G., Helling, C.,
+Drummond, B., Amundsen, D., Goyal, J., Acreman, D.,
+Tremblin, P., & Kerslake, M. 2018, Astronomy & Astrophysics,
+615, A97
+Liu, B. & Showman, A. 2013, The Astrophysical Journal, 770, 42
+Lothringer, J., Barman, T., & Koskinen, T. 2018, The
+Astrophysical Journal, 866, 27
+
+Marley, M. & Robinson, T. 2014, Annual Reviews in Astronomy
+and Astrophysics
+Mayne, N., Baraffe, I., Acreman, D., Smith, C., Browning, M.,
+Amundsen, D., Wood, N., Thuburn, J., & Jackson, D. 2014,
+Astronomy and Astrophysics, 561, A1
+Mendonça, J., Malik, M., Demory, B., & Heng, K. 2018a, The
+Astronomical Journal, 155, 150
+Mendonça, J., Tsai, S., Malik, M., Grimm, S., & Heng, K. 2018b,
+The Astrophysical Journal, 869, 107
+Menou, K. 2019, Monthly Notices of the Royal Astronomical
+Society, 485, L98
+Menou, K. & Rauscher, E. 2009, The Astrophysical Journal, 700,
+887
+Moses, J., Visscher, C., Fortney, J., Showman, A., Lewis, N.,
+Griffith, C., Klippenstein, S., Shabram, M., Friedson, A.,
+Marley, M., & Freedman, R. 2011, The Astrophysical Journal,
+737, 15
+Moses, J. I., Madhusudhan, N., Visscher, C., & Freedman, R. S.
+2013, The Astrophysical Journal, 763, 25
+Parmentier, V., Fortney, J., Showman, A., Morley, C., & Marley,
+M. 2016, The Astrophysical Journal, 828, 22
+Parmentier, V. & Guillot, T. 2014, Astronomy and Astrophysics,
+562, A133
+Parmentier, V., Guillot, T., Fortney, J., & Marley, M. 2015,
+Astronomy and Astrophysics, 475, A35
+Parmentier, V., Showman, A., & Lian, Y. 2013, Astronomy and
+Astrophysics, 558, A91
+Perna, R., Heng, K., & Pont, F. 2012, The Astrophysical Journal,
+751, 59
+Perna, R., Menou, K., & Rauscher, E. 2010, The Astrophysical
+Journal, 719, 1421
+Pierrehumbert, R. 2010, Principles of Planetary Climate
+(Cambridge: Cambridge University Press)
+Plumb, R. & Mahlman, J. 1987, Journal of the Atmospheric
+Sciences, 44, 298
+Pont, F., Sing, D., Gibson, N., Aigrain, S., Henry, G., & Husnoo,
+N. 2013, Monthly Notices of the Royal Astronomical Society,
+432, 2917
+Rauscher, E. & Menou, K. 2010, The Astrophysical Journal, 714,
+1334
+—. 2012, The Astrophysical Journal, 750, 96
+—. 2013, The Astrophysical Journal, 764, 103
+Rauscher, E. & Showman, A. 2014, The Astrophysical Journal,
+784, 160
+Rogers, T. 2017, Nature Astronomy, 1
+Rogers, T. & Komacek, T. 2014, The Astrophysical Journal, 794,
+132
+Rogers, T. & Showman, A. 2014, The Astrophysical Journal
+Letters, 782, L4
+Rosner, D. 2000, Transport processes in chemically reacting flow
+systems (Mineola: Dover)
+Schwartz, J. & Cowan, N. 2015, Monthly Notices of the Royal
+Astronomical Society, 449, 4192
+Seager, S. & Sasselov, D. D. 2000, Astrophysical Journal, 537, 916
+Showman, A., Cho, J., & Menou, K. Exoplanets, ed. S. Seager
+(Tucson, AZ: University of Arizona Press)
+Showman, A., Cooper, C., Fortney, J., & Marley, M. 2008, The
+Astrophysical Journal, 682, 559
+Showman, A., Fortney, J., Lewis, N., & Shabram, M. 2013, The
+Astrophysical Journal, 762, 24
+Showman, A., Fortney, J., Lian, Y., Marley, M., Freedman, R.,
+Knutson, H., & Charbonneau, D. 2009, The Astrophysical
+Journal, 699, 564
+Showman, A. & Guillot, T. 2002, Astronomy and Astrophysics,
+385, 166
+Showman, A. & Polvani, L. 2011, The Astrophysical Journal, 738,
+71
+Shporer, A. & Hu, R. 2015, Astronomical Journal, 150, 112
+Sing, D. K., Fortney, J. J., Nikolov, N., Wakeford, H. R., Kataria,
+T., Evans, T. M., Aigrain, S., Ballester, G. E., Burrows, A. S.,
+Deming, D., Désert, J.-M., Gibson, N. P., Henry, G. W.,
+Huitson, C. M., Knutson, H. A., Etangs, A. L. d., Pont, F.,
+Showman, A. P., Vidal-Madjar, A., Williamson, M. H., &
+Wilson, P. A. 2016, Nature, 529, 59
+Smith, M. 1998, Icarus, 132, 176
+Spiegel, D., Silverio, K., & Burrows, A. 2009, The Astrophysical
+Journal, 699, 1487
+
+Vertical Mixing in Hot Jupiter Atmospheres
+Stamnes, K., Tsay, S., Wiscombe, W., & Jayaweera, K. 1988,
+Applied Optics, 27, 2502
+Steinrueck, M., Parmentier, V., Showman, A., Lothringer, J., &
+Lupu, R. 2018, arXiv e-prints:1808.02011
+Stevenson, K. 2016, The Astrophysical Journal Letters, 817, L16
+Stevenson, K., Desert, J., Line, M., Bean, J., Fortney, J.,
+Showman, A., Kataria, T., Kriedberg, L., McCullough, P.,
+Henry, G., Charbonneau, D., Burrows, A., Seager, S.,
+Madhusudhan, N., Williamson, M., & Homeier, D. 2014,
+Science, 346, 838
+Thrastarson, H. & Cho, J. 2010, The Astrophysical Journal, 716,
+144
+Tsai, S., Kitzmann, D., Lyons, J., Mendonca, J., Grimm, S., &
+Heng, K. 2018, The Astrophysical Journal, 862, 31
+Venot, O., Hebrard, E., Agundez, M., Dobrijevic, M., Selsis, F.,
+Hersant, F., Iro, N., & Bounaceur, R. 2012, Astronomy and
+Astrophysics, 546, A43
+Visscher, C. & Moses, J. 2011, The Astrophysical Journal, 738, 72
+Wakeford, H. R., Visscher, C., Lewis, N. K., Kataria, T., Marley,
+M. S., Fortney, J. J., & Mandell, A. M. 2017, Monthly Notices
+of the Royal Astronomical Society, 464, 4247
+Woitke & Helling. 2003, Astronomy and Astrophysics, 399, 297
+Woitke, P. & Helling, C. 2004, Astronomy & Astrophysics, 414,
+335
+
+25
+
+Wong, I., Knutson, H., Lewis, N., Burrows, A., Agol, E., Cowan,
+N., Deming, D., Desert, J., Fortney, J., Fulton, B., Howard, A.,
+Kataria, T., Langton, J., Laughlin, G., Schwartz, J., Showman,
+A., & Todorov, K. 2015, The Astrophysical Journal, 811, 122
+Wong, I., Knutson, H., Lewis, N., Kataria, T., Burrows, A.,
+Fortney, J., Schwartz, J., Shporer, A., Agol, E., Cowan, N.,
+Deming, D., Desert, J., Fulton, B., Howard, A., Langton, J.,
+Laughlin, G., Showman, A., & Todorov, K. 2016, The
+Astrophysical Journal, 823, 122
+Youdin, A. & Mitchell, J. 2010, The Astrophysical Journal, 721,
+1113
+Zellem, R., Lewis, N., Knutson, H., Griffith, C., Showman, A.,
+Fortney, J., Cowan, N., Agol, E., Burrows, A., Charbonneau,
+D., Deming, D., Laughlin, G., & Langton, J. 2014, The
+Astrophysical Journal, 790, 53
+Zhang, X. & Showman, A. 2017, The Astrophysical Journal, 836,
+73
+—. 2018a, The Astrophysical Journal, 866, 1
+—. 2018b, The Astrophysical Journal, 866, 2
+
+

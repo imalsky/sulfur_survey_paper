@@ -1,0 +1,1474 @@
+Draft version September 25, 2025
+Typeset using LATEX twocolumn style in AASTeX62
+
+Mapping the SO2 shoreline in gas giant exoplanets
+1, 2
+
+Ian J. M. Crossfield,
+Eva-Maria Ahrer,2 Jonathan Brande,1 Laura Kreidberg,2 Joshua Lothringer,3
+Caroline Piaulet-Ghorayeb,4, ∗ Jesse Polman,5 Luis Welbanks,6 James Kirk,7 Diana Powell,8 and
+Niloofar Khorshid9
+1 Department of Physics and Astronomy, University of Kansas, Lawrence, KS, USA
+
+arXiv:2509.14318v2 [astro-ph.EP] 23 Sep 2025
+
+2 Max-Planck-Institut für Astronomie, Königstuhl 17, D-69117 Heidelberg, Germany
+3 Space Telescope Science Institute, Baltimore, MD 21218, USA
+4 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+5 Division of Space Research and Planetary Sciences, Physics Institute, University of Bern, Gesellschaftsstrasse 6, 3012 Bern, Switzerland
+6 School of Earth and Space Exploration, Arizona State University, Tempe, AZ, USA
+7 Department of Physics, Imperial College London, Prince Consort Road, London SW7 2AZ, UK
+8 Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL 60637, USA
+9 Department of Space, Earth and Environment, Chalmers University of Technology, Gothenburg, 412 96, Sweden
+
+ABSTRACT
+JWST has revealed sulfur chemistry in giant exoplanet atmospheres, where molecules such as SO2
+trace photochemistry, metallicity, and formation and migration. To ascertain the conditions that
+determine whether (or how much) SO2 , H2 S, and other sulfur-bearing species are present in exoplanet
+atmospheres, we present a grid of planetary atmospheres covering metallicities from 0.3–1000× Solar
+and temperatures from 250–2050 K. These models map out the ‘SO2 shoreline,’ the region of metallicity
+and irradiation for which SO2 may be sufficiently abundant to be detectable. SO2 is a sensitive
+indicator of metallicity; expected SO2 abundances also depend strongly on overall temperature and
+C/O ratio; the SO2 abundance depends surprisingly weakly on XUV irradiation, also weakly on Kzz
+(for Teq ≳ 600 K), and is essentially independent of internal temperature. Despite its detection in a
+growing number of giant planets, SO2 is never the dominant sulfur-bearing molecule: depending on
+temperature and metallicity, H2 S, S2 , NS, SO, SH, and even S8 or atomic S are frequently as common
+(or more so) as SO2 . Nonetheless SO2 remains the most easily detectable sulfur-bearing species,
+followed by H2 S, though perhaps SO and SH could be detectable in some gas giants. Aside from a
+pressing need for additional observational constraints on sulfur, we also identify the need for future
+work to account for the effects of clouds and hazes, fully self-consistent atmospheric models, 2D and
+3D models, a wider range of planetary masses and radii, and studies to measure and refine reaction
+rates and molecular opacities of sulfur-bearing species.
+photons that convert dissociate parent species to ulti1. INTRODUCTION
+mately form SO2 (Tsai et al. 2023c; Polman et al. 2023;
+The unexpected presence of sulfur dioxide (SO2 ) has
+de
+Gruijter et al. 2025; Veillet et al. 2025). This excitbeen one of the biggest surprises to emerge from JWST’s
+ing
+new absorber has since been seen in planets with
+early spectroscopy of gas giants. This molecule burst
+sizes
+from 0.4–1.6 RJ and temperature from 600-1700 K
+onto the scene with the Early Release Science transmis(Beatty et al. 2024; Dyrek et al. 2024). Its triatomic
+sion spectroscopy of WASP-39b (Alderson et al. 2023;
+structure makes it a sensitive metallicity tracer, and its
+Rustamkulov et al. 2023). SO2 was soon found to result
+photochemical origin means it may also diagnose vertifrom at least two separate disequilibrium photochemcal mixing (e.g., via the eddy diffusion coefficient Kzz ),
+istry pathways at high altitude in hydrogen-rich atmointernal
+heat (Tint ), UV-induced photochemistry, atmospheres, catalyzed by high-energy (λ < 230 nm) stellar
+spheric dynamics, and planet formation history (Tsai
+et al. 2023c; Crossfield 2023; Khorshid et al. 2024; ConCorresponding author: Ian J. M. Crossfield
+stantinou et al. 2023). However, many mysteries remain.
+ianc@ku.edu
+To date SO2 has been detected in only four exoplan∗ E. Margaret Burbridge Postdoctoral Fellow
+ets. Though first observed at its 4.1 µm (ν1 + ν3 ) combination band (Alderson et al. 2023; Tsai et al. 2023c;
+
+2
+
+Crossfield, et al.
+
+SO2-rich
+TOI270d
+
+GJ3090b
+
+TOI-421b
+K2-18b
+
+GJ3470b
+
+HATP26b
+HIP67522b
+WASP166b
+
+WASP107b
+WASP39b
+WASP94Ab
+
+WASP17b
+TrES4b
+
+HD209458b
+WASP15b
+HD189733b
+
+SO2-poor
+
+Figure 1. SO2 abundance averaged from 1–100 µbar for our nominal model grid (color map), with the 1 ppm volume mixing
+ratio indicated by the dashed line. We term this the “SO2 shoreline,” below which SO2 is unlikely to be detectable. Markers show
+the shoreline in the context of exoplanets observed by JWST in transit with RP ≥ 1.8R⊕ . Empty symbols indicate unpublished
+observations; white hexagons show SO2 nondetections while blue hexagons show SO2 detections. All four non-detections within
+the SO2 -rich region still allow for the presence of significant levels of SO2 .
+
+Rustamkulov et al. 2023), SO2 and the physical conditions it diagnoses also reveal themselves at the longerwavelength 7–9 µm ν1 and ν3 stretch vibration bands
+(Powell et al. 2024). While SO2 is seen in hot Jupiters
+WASP-39b and WASP-107b, and in the smaller HATP-26b, at both 4.1 µm and 7–9 µm (Powell et al. 2024;
+Alderson et al. 2023; Welbanks et al. 2024; Sing et al.
+2024; Dyrek et al. 2024; Valenti et al. 2025; Gressier et al.
+2025, Alderson et al. in prep.), the only other planet
+with detected SO2 , warm Neptune GJ 3470b, exhibits
+it in the weaker 4.1 µm band but lacks longer-wavelength
+data (Beatty et al. 2024).
+Beyond SO2 , H2 S (with no associated SO2 ) has been
+seen in the canonical hot Jupiter HD 189733b (Fu et al.
+2024; Inglis et al. 2024; Zhang et al. 2025). There have
+been a number of other tentative hints of sulfur chemistry in exoplanet atmospheres (e.g., Banerjee et al.
+2024; Benneke et al. 2024; Ahrer et al. 2025a; Meech
+et al. 2025; Davenport et al. 2025; Felix et al. 2025; Mayo
+
+et al. 2024), but the number of confident detections of
+such species remains low.
+Precisely measuring an exoplanet’s sulfur content allows us to finally move beyond the hoary old C/O ratio,
+which has degenerate implications for planetary formation conditions; (e.g., Mordasini et al. 2016; Mollière
+et al. 2022; Feinstein et al. 2025). Unlike volatiles
+such as C or O, sulfur has a much higher condensation/vaporization temperature (Lodders 2003) and so
+it traces an exoplanet’s refractory budget. S is particularly useful because it is the most volatile of the
+major refractory constituents. Rock and metal tracers
+like Fe, Mg, and Si are only observable in the hottest
+of planets (>2000 K; Lothringer et al. 2021), because
+they condense out of the atmosphere for the vast majority of giant planets. Unfortunately, these ultra-hot
+planets are rare and also suffer from complications like
+molecular dissociation and ionization (Arcangeli et al.
+2018; Lothringer et al. 2018), which make robust ele-
+
+3
+
+The SO2 Shoreline
+Table 1. Model Parameters:
+Name
+
+Units
+
+Description
+
+System parameters:
+R∗
+R⊙
+Stellar radius
+Teff
+K
+Stellar effective temperature
+RP
+R⊕
+Planetary radius
+MP
+M⊕
+Planetary mass
+gP
+m s−2
+Planetary surface gravity
+Modeling parameters: constant values
+He/H
+–
+Solar volume mixing ratio
+C/H
+–
+Solar volume mixing ratio
+N/H
+–
+Solar volume mixing ratio
+O/H
+–
+Solar volume mixing ratio
+S/H
+–
+Solar volume mixing ratio
+P
+bar
+Pressure range
+P0
+bar
+Reference pressure
+z
+deg
+Zenith angle
+Modeling parameters: varied values
+M/H
+–
+Metallicity relative to Solar
+Teq
+K
+Equilibrium temperature
+a
+
+AU
+
+Semimajor axis
+
+Tint
+FXUV
+Kzz
+C/O
+
+K
+–
+cm2 s−1
+–
+
+Internal temperature
+Relative XUV irradiation
+Vertical diffusion coefficient
+C/O ratio
+
+Value
+
+Source
+
+0.79
+5062
+6.33
+18.73
+4.58
+
+(Wakeford et al. 2017)
+(Wakeford et al. 2017)
+(Wakeford et al. 2017)
+(Wakeford et al. 2017)
+(Wakeford et al. 2017)
+
+8.38 × 10−2
+2.95 × 10−4
+7.08 × 10−5
+5.37 × 10−4
+1.41 × 10−5
+1000–10−7
+0.01
+83
+
+Lodders (2020)
+Lodders (2020)
+Lodders (2020)
+Lodders (2020)
+Lodders (2020)
+
+0.3, 1, 3, 10, 30, 100, 30, 1000
+250, 400, 550, 700, 850, 1000, 1150,
+1300, 1450, 1600, 1750, 1900, 2050
+0.753, 0.294, 0.156, 0.0960, 0.0651, 0.0471, 0.0356,
+0.0278, 0.0224, 0.0184, 0.0154, 0.0130, 0.0112
+100, 300, 500
+0.03, 1.0, 30
+105 , 107 , 109
+0.3, 0.55, 0.8
+
+Entries in bold indicate the values used for the nominal model.
+All temperature profiles, chemical profiles, and synthetic spectra are available electronically at https://doi.org/10.5281/zenodo.17101615
+
+mental abundances challenging. Thus, measuring sulfur in our targets represents the best chance at tracing the accretion of refractory material in giant planets
+(Crossfield 2023). Specifically, the volatile-to-refractory
+C/S and O/S ratios may be the key to distinguishing
+between pebble- or planetesimal-dominated accretion
+(Turrini et al. 2021; Schneider & Bitsch 2021; Pacetti
+et al. 2022) in a way that the oft-studied C/O ratio cannot (Crossfield 2023).
+Furthermore, sulfur as a refractory tracer informs us
+about other solids accreted onto the planet. For example, carbon fractionation in the disk: C in disk PAHs is
+released into the gas phase at the so-called soot line of
+protoplanetary disks (Kress et al. 2010). Based on solar
+system meteorites, ∼50% of the disk carbon is found in
+the solid phase (Bergin et al. 2015), and so ice phase
+carbon alone cannot provide an accurate estimate of
+the C budget in a disk. Ignoring the refractory carbon can result in inaccurate predictions for the planet
+formation based on its atomic composition. For regions
+where the temperature reaches 1200 K for a few hundred
+years, solid phase C will be released into the gas phase;
+this location is typically ∼0.3–3 AU (Binkert & Birnstiel
+2023). Simulations predict a direct connection between
+
+the amount of solid-phase C and the planet’s total C
+and S abundances (e.g., Feinstein et al. 2025, and references therein). Even though the chemical history and
+complex carbon chemistry can both cause uncertainties
+in the carbon fractionation inferred from sulfur abundances, only observational data can provide the tightest
+possible C & S constraints – which are essential to best
+reveal the history of planets and their natal disks.
+By observing large numbers of planets and enabling
+the identification of SO2 and H2 S in exoplanetary spectra (see Fig. 1, JWST opens a new window into the
+elemental makeup and disequilibrium processes that influence giant planet compositions. In equilibrium chemistry SO2 is not the main bearer of atmospheric sulfur
+— that is H2 S (Polman et al. 2023). SO2 ’s photochemical origin makes SO2 a distinct tracer of disequilibrium
+chemistry processes, being sensitive to UV flux, Kzz ,
+Tint , and global circulation (Tsai et al. 2023c,a; Crossfield 2023; Mukherjee et al. 2024; de Gruijter et al. 2025).
+SO2 in giant planet atmospheres also traces enhanced
+atmospheric metallicity (Tsai et al. 2023c; Crossfield
+2023). The SO2 absorption in the 7.4 µm and 8.7 µm
+bands are much more sensitive metallicity tracers than
+those at 4.1 µm, which saturate at lower metallicity
+
+4
+
+Crossfield, et al.
+10 7
+
+300× Solar, Tint = 500 K
+300× Solar, Tint = 100 K
+10× Solar, Tint = 500 K
+10× Solar, Tint = 100 K
+
+Pressure [bar]
+
+10 5
+10 3
+10 1
+101
+103 0
+
+500
+
+1000
+
+1500
+
+2000
+
+2500
+
+Temperature [K]
+
+3000
+
+3500
+
+4000
+
+Figure 2. Representative temperature profiles of our models, showing two metallicities and two Tint for equilibrium
+temperatures of 250, 700, 1150, 1600, and 2050 K. Changing Tint affects the temperature profile at P ≳ 1 mbar, at
+altitudes below where transmission spectra probe and where
+SO2 is produced.
+
+(Tsai et al. 2023c; Crossfield 2023). Thus longerwavelength measurements of SO2 are crucial to precisely
+measure the S content (and for the total oxygen abundance, as SO2 locks oxygen away from CO, CO2 and
+H2 O).
+In this paper we calculate and present a series of atmospheric models to better elucidate the location of the
+exoplanetary “SO2 shoreline” — the boundary between
+regions of gas giant parameter space where SO2 is abundance enough to be detected, and regions where it may
+go unseen. We also explore more generally the sulfur chemistry of these H2 /He-dominated atmospheres.
+Sec. 2 presents our modeling approach. Sec. 3 discusses
+these results to determine which parameters have a particularly strong or weak influence on the expected atmospheric SO2 abundance. Sec. 4 then discusses the
+overall sulfur budget and the dominant sulfur-carrying
+molecules expected in exoplanet atmospheres, before
+concluding in Sec. 5.
+
+2. MODELING
+
+To map the exoplanetary SO2 shoreline, we generated
+a suite of model atmospheres and corresponding synthetic spectra largely following the same approach as
+Crossfield (2023). Our modeling parameters are summarized in Table 1. In brief: we use HELIOS (Malik et al. 2017) to generate vertical temperature pro-
+
+files in radiative-convective (but not thermochemical)
+equilibrium for a given bulk metallicity (M/H), semimajor axis (a, or equivalently equilibrium temperature
+Teq ), internal temperature (Tint ), and related system
+parameters (Mukherjee et al. 2024 showed that fully
+self-consistent equilibrium profiles change temperatures
+by <10%). Fig. 2 shows a subset of the resulting temperature profiles; for all models we used a single heatrecirculation efficiency of 0.5, on a scale from 0.25 to 1.0.
+We then use VULCAN (Tsai et al. 2017) with its SNCHO
+chemical network to calculate vertical chemical profiles
+for each HELIOS temperature profile for a range of XUV
+irradiation, C/O ratio, and vertical diffusion (Kzz ). Finally, we use petitRADTRANS (Mollière et al. 2019) to
+calculate synthetic transmission spectra of the planets;
+the spectra include molecular opacity from H2 O, CO,
+CO2 , OH, SO2 , SO, CH4 , HCN, H2 S, NH3 , CH3 , C2 H2 ,
+C2 H4 , CN, CH, SH, CS, H2 CO, H2 O2 , N2 O, NH, NO,
+and NS as well as atomic Na and K at each specified
+metallicity level. Fig. 3 shows the typical cross-sections
+of some of the key sulfur-bearing species, vertical mixing ratios for sulfur-bearing species, and a representative
+model transmission spectrum. References for our opacities are listed in the Appendix.
+Since Na and K are not treated in VULCAN’s chemical
+network, to calculate our transmission spectra we simply scaled the abundances of these elements relative to
+the solar values in the same way as for C, N, O, and
+S. Any species including other elements beyond those
+listed above are not included in the atmospheric chemistry or resulting spectra. Note that our analysis also
+does not account for phase changes; particularly for our
+coolest models, H2 O condensation may result in significant changes to the atmospheric thermal structure and
+chemistry compared to the results we present here.
+Since SO2 has been detected in a wide range of planets, from the smallish warm Neptunes GJ 3470b to HATP-26b to the hot Jupiters WASP-107b and WASP-39b
+(Beatty et al. 2024; Alderson et al. 2023; Sing et al.
+2024; Welbanks et al. 2024; Valenti et al. 2025, Alderson et al. in prep., Gressier et al. in prep.), in our models
+we adopt the properties of the intermediate-size planet
+HAT-P-26b. The physical system parameters we take
+from Wakeford et al. (2017). Our nominal stellar spectrum for the VULCAN photochemistry calculations is from
+the MUSCLES Extension program (France et al. 2016;
+Behr et al. 2023), which includes observed STIS spectra of HAT-P-26, with X-ray and FUV data taken from
+HD 40307 (Youngblood et al. 2016). Our models with
+semimajor axis 0.0471 AU (1000 K) correspond most
+closely to the actual planet HAT-P-26b, while the re-
+
+5
+
+Cross Section [cm2]
+
+The SO2 Shoreline
+
+10 16
+
+SO2
+
+SO
+
+H2S
+
+SH
+
+NS
+
+OCS
+
+10 20
+10 22
+10 24
+10 26
+10 28
+0.3
+
+0.4 0.5 0.6
+
+0.8
+
+1
+
+2
+
+3
+
+8000
+
+10 1
+101
+10103 15
+
+S
+S2
+S4
+H2S
+NS
+SH
+SO2
+SO
+CS
+COS
+10 13
+
+Transit Depth [ppm]
+
+10 5
+10 3
+
+4
+
+Wavelength [micron]
+8500
+
+Pressure [bar]
+
+CS
+
+10 18
+
+5
+
+10 9
+
+10 7
+
+Volume Mixing Ratio
+
+10 5
+
+10 3
+
+8
+
+10
+
+20
+
+Teq = 1000 K, Tint = 100 K, M/H = 30 × ,
+XUV = 1 × , Kzz = 107
+
+7500
+7000
+6500
+6000
+5500
+5000
+
+10 11
+
+6
+
+1.25
+
+2
+
+3
+
+Full model
+H2O
+4 5 6
+
+8
+
+Wavelength [micron]
+
+CO2
+SO2
+10
+
+CO
+H2S
+20
+
+Figure 3. Top: Cross-sections of sulfur-bearing species, calculated at 1000 K and 10 mbar. The data have been smoothed for
+clarity. Bottom left: Abundance profiles for Teq =1000 K, Tint =100 K, 30× Solar metallicity, and nominal high-energy irradiation
+and C/O ratio. Bottom right: Full synthetic transmission spectrum (black line) together with model spectra including only one
+molecular absorber at a time (colored lines). Molecules not listed contribute negligibly to this spectrum.
+
+maining models span the rest of irradiation parameter
+space.
+The final result is several grids of model atmospheres
+and spectra. Our nominal grid spans 13 semimajor axes
+(corresponding to Teq from 250 K to 2050 K) and 8
+metallicities (from 0.3× to 1000× the Solar level) for an
+initial total of 104 models. We also calculate numerous
+grids in which a single parameter is changed: Tint of
+300 K or 500 K (vs. a nominal value of 100 K); XUV
+irradiation at either 0.03× or 30× the nominal value;
+constant-with-altitude Kzz of 105 or 109 (nominal value
+107 ), or an elemental C/O ratio of 0.30 or 0.80 instead
+of the nominal, Solar value of 0.55. Table 1 lists all
+these parameters, with the nominal parameters in bold.
+Again, note that the lack of condensation treatment in
+our models may significantly impact the accuracy of the
+coolest set of models. All temperature profiles, chemi-
+
+cal profiles, and synthetic spectra are available electronically online1 .
+3. RESULTS: TRACING THE SO2 SHORELINE
+
+Figure 1 shows the exoplanetary “SO2 shoreline,” regions of temperature and metallicity where SO2 is predicted to be abundant. The color shading indicates the
+predicted amount of SO2 (averaged from 1–100 µbar) in
+the atmospheres of these planets assuming Tint =100 K,
+Kzz =107 cm2 s−1 , and C/O=0.55. The dashed line at a
+volume mixing ratio of 10−6 roughly indicates the minimum abundance that we might hope to detect (cf. Powell et al. 2024; Sing et al. 2024).
+The SO2 shoreline is a steep function of planet temperature and metallicity (Polman et al. 2023; Tsai et al.
+2023c; Crossfield 2023). Below ∼600 K the SO2 abun1 Zenodo link, to be uploaded and linked upon publication.
+
+6
+
+Crossfield, et al.
+
+dance is extremely low for M/H ≲ 300× Solar, but for
+higher irradiation levels SO2 is considerably more abundant and may be detectable at metallicities as low as
+∼3× Solar. We next consider how the shoreline advances or retreats as various parameters are adjusted.
+
+Internal Temperature Atmospheric SO2 is particularly insensitive to Tint . Fig. 2 shows that increasing
+Tint from 100 K to 500 K only marginally changes the
+temperature profile in the upper atmosphere where SO2
+is produced. Thus, we find that the SO2 shoreline in
+our nominal model (Tint =100 K) is almost indistinguishable from the shoreline predicted when Tint =500 K. This
+result indicates that Tint is unlikely to be a confounding factor when interpreting measured SO2 abundances,
+confirming the results of Mukherjee et al. (2024).
+Incident XUV Flux: Surprisingly, we also find a relatively weak dependence of SO2 abundance on the incident high-energy flux. Fig. 4 reveals that changing the
+λ < 230 nm flux by a factor of 30 negligibly shifts the
+SO2 shoreline for Teq ≳1000 K, with somewhat larger
+effects at cooler temperatures. At a given temperature
+and metallicity, significantly increasing the high-energy
+flux generally decreases the amount of atmospheric SO2 .
+The result is surprising considering the stronger dependence of SO2 on incident XUV flux reported by previous
+studies (Dyrek et al. 2024; de Gruijter et al. 2025), but is
+consistent with that found by Mukherjee et al. (2024).
+Since high-energy stellar flux is largely or entirely unmeasured for most systems where SO2 H2 S, and other
+sulfur-bearing species are sought, this result implies that
+this uncertainty in stellar flux may have at most a modest impact on interpreting these SO2 detections.
+Vertical Mixing: The impact of Kzz is more striking.
+Fig. 5 reveals that varying Kzz by four orders of magnitude results in negligible changes to the SO2 shoreline
+for Teq ≳ 600 K. However, at cooler temperatures a
+stark change emerges: below 600 K, a lower Kzz dramatically decreases the SO2 abundance in the upper atmosphere at a given temperature and metallicity. This
+effect is most likely to be detectable for high-metallicity
+(≳ 100× Solar) planets with Kzz ≳ 107 cm2 s−1 and
+Teq ≲ 600 K. Fig. 5 also hints that for Teq ≳ 1200 K the
+trend may reverse, with higher Kzz implying lower SO2
+abundance; however, this effect seems weak at best and
+so it may be more difficult to observationally confirm.
+At equilibrium temperatures ≲ 600 K SO2 is not favored to form in significant amounts. The cause of the
+Kzz dependence at those low temperatures seems to
+involve sufficiently strong vertical mixing that dredges
+
+SO2 up from deeper regions of the atmosphere (below 1 bar) where it is more plentiful than it is in
+the atmospheric regions probed by transmission spectroscopy. There may also be an aspect that some of
+the photochemically-produced SO2 is mixed downward
+to layers where it is less easily destroyed by processes in
+the thin upper atmosphere. The details of this dependence on vertical mixing will be the subject of a future
+study.
+C/O Ratio: Finally, Fig. 6 shows that the often-sought
+atmospheric C/O ratio has the strongest effect on the
+SO2 shoreline and overall SO2 abundance. As the C/O
+ratio is increased from 0.30 to 0.80, the SO2 abundance
+steadily decreases (as seen in previous studies, e.g. Polman et al. 2023; Crossfield 2023; Beatty et al. 2024;
+Mukherjee et al. 2024). Notably, the C/O ratio is the
+only effect we explored that shifts the SO2 shoreline by
+roughly equal amounts at all planet temperatures. We
+also note that the shape of the shoreline appears to qualitatively change at the higher C/O ratio of 0.8; future
+studies may be in order to determine the cause of this
+change.
+Regardless, the detection of SO2 is therefore a strong
+sign of either a C/O ratio ≲ the Solar value, and/or
+a high overall metallicity. If most giant planets have
+C/O comparable to their host stars, then their C/O will
+be on average slightly supersolar (because the average
+stellar C/O is supersolar; Fortney 2012) and the planets’
+expected SO2 abundances will be somewhat decreased
+relative to our nominal conditions (because higher C/O
+tends to imply lower SO2 abundances; cf. Fig. 6).
+Finally, we note that C/O is not the only elemental
+ratio relevant for predicting atmospheric sulfur abundances. Ratios such as C/S or O/S (perhaps proxies for
+the volatile-to-refractory ratios; Lothringer et al. 2021)
+are also relevant for determining the atmospheric abundances of sulfur-bearing species (Khorshid et al. 2024;
+Crossfield 2023).
+4. WHERE HAS ALL THE SULFUR GONE?
+
+Fig. 7 shows the overall atmospheric sulfur budget
+of H2 /He-dominated atmospheres across a wide range
+of temperatures and metallicities, as predicted by our
+atmospheric models. Despite the considerable attention recently directed at SO2 , in only a small subset
+of cases is SO2 one of the most abundant sulfur-bearing
+molecules. H2 S, S2 , NS, SO, SH, and even S8 are frequently as common (or more so) as SO2 depending on
+the overall temperature and heavy element enrichment
+level. Contrary to Mukherjee et al. (2024), we do not
+find that CS and CS2 ever carry a substantial fraction of
+the atmospheric S. Note however that this is likely be-
+
+7
+
+The SO2 Shoreline
+
+300.0
+100.0
+
+2
+3
+
+7500
+
+4
+
+7250
+
+5
+
+30.0
+
+6
+10.0
+
+7
+
+3.0
+
+8
+
+1.0
+0.3250
+
+Transit Depth [ppm]
+
+XUV Flux: 30×
+Nominal model
+XUV Flux: 0.03×
+
+Average SO2 Abundance
+
+Metal Abundance [× Solar]
+
+1000.0
+
+550
+
+850
+
+1150
+
+1450
+
+1750
+
+2050
+
+7000
+6750
+6500
+6250
+6000
+
+9
+
+Planet Irradiation Temperature [K]
+
+0.03× XUV
+nominal XUV
+30× XUV
+
+Teq = 850 K, Tint = 100 K,
+M/H = 10 × , Kzz = 107
+
+5750
+
+10
+
+1.25
+
+2
+
+3
+
+4
+
+5
+
+6
+
+8
+
+Wavelength [micron]
+
+SO2
+CH4
+H2 O
+CO2
+10
+
+20
+
+Figure 4. Left: Same as Fig. 1, but here showing the impact of varying the incident XUV irradiation. Significantly higher or
+lower levels of XUV flux can somewhat shift the SO2 shoreline for temperatures ≲1400 K. Right: representative spectra showing
+that dramatically increasing the level of incident XUV results in lower levels of SO2 (as well as CH4 ).
+
+300.0
+
+2
+
+4
+
+100.0
+
+5
+
+30.0
+
+6
+10.0
+
+7
+
+3.0
+
+8
+
+1.0
+0.3250
+
+6600
+
+3
+
+9
+550
+
+850
+
+1150
+
+1450
+
+1750
+
+Planet Irradiation Temperature [K]
+
+2050
+
+10
+
+Transit Depth [ppm]
+
+log10 Kzz = 5.0
+Nominal model
+log10 Kzz = 9.0
+
+Average SO2 Abundance
+
+Metal Abundance [× Solar]
+
+1000.0
+
+Kzz = 105
+Kzz = 107
+Kzz = 109
+
+Teq = 550 K, Tint = 100 K, M/H = 300 × ,
+XUV=1×, C/O=0.55
+
+6500
+6400
+6300
+6200
+1.25
+
+2
+
+3
+
+4
+
+5
+
+6
+
+8
+
+Wavelength [micron]
+
+SO2
+CH4
+H2 O
+CO2
+10
+
+20
+
+Figure 5. Same as Fig. 4, but here showing the impact of varying the vertical diffusion coefficient, Kzz . Varying Kzz over
+four orders of magnitude hardly budges the SO2 shoreline for temperatures ≳600 K; at lower temperatures, sufficiently high
+Kzz may result in measurable SO2 for sufficiently high metallicities. Representative spectra showing that increasing Kzz over
+this range results in a slightly more detectable SO2 signature at 7.4 µm. Note also the prominent ethylene (C2 H4 ) feature at
+10.5 µm.
+
+cause VULCAN’s chemical network currently lacks some
+reactions involving a subset of C-S bonded species (cf.
+Moses et al. 2024; Veillet et al. 2025). However, we do
+find that at lower metallicities and intermediate equilibrium temperatures (400–600 K) the sulfur that is
+in SO2 at higher temperatures becomes sequestered in
+CS2 , OCS, and S2 . At the lowest temperatures in our
+model grid, at low-to-moderate metallicities the sulfur
+is increasingly in higher-order allotropes such as S8.
+Fig. 3 demonstrates the relative detectability of many
+of these sulfur-bearing species. Consistent with previ-
+
+ous work (e.g., Polman et al. 2023; Tsai et al. 2023c),
+we find SO2 to be the most readily discerned such
+molecule: its opacity is greatest at 7.4 µm band (and,
+to a lesser extent, at 8.7 µm), but observational S/N
+is typically greater at the 4.1 µm band. H2 S is often
+more abundant than SO2 but strong detection of H2 S
+is much more challenging than for SO2 in transmission;
+the best prospect may be to catch a glimpse of its broad
+3.7 µm band in between the typically-stronger bands of
+H2 O and/or CH4 below, and SO2 and/or CO2 above
+— as done for HD 189733b in transmission (Fu et al.
+
+8
+
+Crossfield, et al.
+
+300.0
+
+2
+
+4
+
+100.0
+
+5
+
+30.0
+
+6
+10.0
+
+7
+
+3.0
+
+8
+
+1.0
+0.3250
+
+8000
+
+3
+
+Transit Depth [ppm]
+
+C/O=0.80
+Nominal model
+C/O=0.30
+
+Average SO2 Abundance
+
+Metal Abundance [× Solar]
+
+1000.0
+
+7500
+7000
+6500
+6000
+
+9
+550
+
+850
+
+1150
+
+1450
+
+1750
+
+Planet Irradiation Temperature [K]
+
+2050
+
+10
+
+C/O=0.30
+C/O=0.55
+C/O=0.80
+
+Teq = 1300 K, Tint = 100 K, M/H = 30 × ,
+XUV=1×, Kzz = 107
+
+5500
+1.25
+
+2
+
+3
+
+4
+
+5
+
+6
+
+8
+
+Wavelength [micron]
+
+SO2
+H2 O
+CO2
+10
+
+20
+
+Figure 6. Left: Same as Fig. 1, but here showing the impact of varying the atmospheric C/O ratio. Increasing or decreasing
+the C/O ratio can significantly shift the SO2 shoreline up or down, respectively. Right: Representative spectra showing how
+decreasing the C/O ratio can significantly increase the atmospheric SO2 signature, especially at 7.4 µm.
+
+2024). Unfortunately, half of this H2 S signature lies in
+an unobserved detector gap when using JWST’s NIRSpec/G395H mode, both partially obscuring the signal
+and potentially inducing systematic transit-depth offsets between the two NIRSpec detectors (cf. Ahrer et al.
+2025b). Alternatively, H2 S is also detectable in emission
+spectra from 7–8 µm (Inglis et al. 2024). Finally, SO
+achieves appreciable abundances at higher metallicities
+and temperatures, and may be visible from 0.8–1.2 µm.
+5. CONCLUSION
+
+5.1. Summary of Results
+Sulfur chemistry remains elusive in exoplanet atmospheres. To date SO2 has been detected in only four exoplanets. Though first observed at its 4.1 µm (ν1 + ν3 )
+combination band (Alderson et al. 2023; Tsai et al.
+2023c; Rustamkulov et al. 2023), SO2 and the physical conditions it diagnoses also reveal themselves at the
+longer-wavelength 7–9 µm ν1 and ν3 stretch vibration
+bands (Powell et al. 2024). H2 S has been seen confidently only via emission spectroscopy, also at 7–8 µm
+(Fu et al. 2024; Inglis et al. 2024).
+With only a handful of planets having detections of
+sulfur-bearing species, more observatoinal data are urgently needed. JWST will remain the superlative facility
+for studying SO2 in exoplanet atmospheres. ESA’s Ariel
+(scheduled for launch in 2029) will also observe SO2
+in transiting exoplanet atmospheres via AIRS Channel 1, which will provide low-resolution spectra from
+3.9–7.8 µm. These data should easily measure SO2 at
+4.1 µm, and the longest-wavelength data (≳7 µm) may
+also be sufficient to see SO2 . These facilities, and per-
+
+haps also ground-based telescopes, could also descry SO
+and/or SH at wavelengths below ≲1.2 µm.
+Our modeling maps the expected location of the SO2
+shoreline, the boundary between atmospheres with or
+without detectable SO2 . Under our nominal model
+assumptions (Table 1) SO2 should be detectable for
+Teq ≳600 K and metallicities ≳10× Solar. the location
+of the shoreline is insensitive to Tint , depends weakly
+on Kzz and XUV irradiation, and varies particularly
+strongly when the C/O ratio is adjusted. Fig. 1 compares our nominal SO2 shoreline to the properties of
+transiting planets being observed by JWST and finds
+decent agreement; however, data on more intermediatemetallicity planets (and higher-S/N data on the smallest, highest-metallicity planets) is needed to fully validate our predictions.
+5.2. Discussion
+Indeed, further observations of a large number of planets are the best hope for determining the true boundary
+of our proposed SO2 shoreline. Fig. 1 shows the SO2
+shoreline in the context of all planets being observed by
+JWST in transit through Cycle 4. In this figure planet
+mass is mapped to metallicity assuming the C/H massmetallicity relation of Welbanks et al. (2019).
+Of the four planets with clear SO2 detections, three —
+HAT-P-26b, WASP-107b, and WASP-39b — sit within
+or near to the nominal SO2 shoreline (Beatty et al. 2024;
+Tsai et al. 2023c; Powell et al. 2024; Welbanks et al.
+2024; Sing et al. 2024). While the previously-studied
+WASP-39b and WASP-107b sit comfortably within or
+near the shoreline, GJ 3470b sits right on the edge. The
+possible discrepancy could be resolved if GJ 3470b’s at-
+
+The SO2 Shoreline
+
+9
+
+Figure 7. Each chart shows the fractional contribution of the indicated species to the overall atmospheric sulfur budget at the
+noted temperature and metallicity. The calculation indicates an average from 10−5 to 10−2 bar.
+
+mospheric C/O is substantially non-solar and/or if it
+does not follow the putative mass-metallicity trend assumed in Fig. 1.
+The lower-mass planets with non-detections of SO2
+are perhaps more intriguing (Fig. 1). All four lie above
+the SO2 shoreline, and all show tentative hints of SO2
+just short of a significant detection. These include
+the 32 M⊕ WASP-166b (VMR∼10 ppm) (Mayo et al.
+2024), the 14 M⊕ HIP 67522b (VMR ≲1 ppm Thao
+et al. 2024), the 7.2 M⊕ TOI-421b (1–10 ppm) (Davenport et al. 2025), and the low-mass (3.3 M⊕ ) GJ 3090b
+(1-100 ppm; Ahrer et al. 2025a). In all cases the precision of the reported SO2 abundances are broad enough
+
+that the atmospheric compositions may still be generally consistent with our model predictions, but higher
+signal-to-noise data are needed to test our models.
+Finally, the large number of massive hot Jupiters (e.g.,
+Kirk et al. 2024; Ahrer et al. 2025a) lacking definitive
+SO2 detections seems consistent with the model outlined
+in Fig. 1. If this population of large, massive planets is
+consistently low-metallicity then we may expect little or
+no detectable SO2 in many of the largest, highest-S/N
+exoplanetary targets.
+Besides comparing to individual planets, our models
+here will also support research efforts on other exoplanetary fronts. Our grid provides 72 model atmospheres
+
+10
+
+Crossfield, et al.
+
+and corresponding spectra at Teq =1000 K, appropriate for interpreting upcoming JWST spectroscopy of the
+wide range of planets marked in Fig. 1. Our total grid
+includes 936 models, which may be a sufficiently large
+set to enable testing of machine-learning approaches on
+exoplanetary chemistry and spectra across a wide range
+of parameter space.
+5.3. Future Work and Caveats
+Beyond these results, our work leaves room for improvement on several fronts.
+First, our models include no clouds or hazes; such
+materials can significantly impact a planet’s resulting
+transmission spectrum, as well as sequestering elements
+out of the gas phase into solids. The most likely sulfur bearing condensate clouds are ZnS, MnS, and Na2 S
+(although there are also good reasons to think that the
+latter two do not form). The formation of such condensates is limited by the abundance of the trace metals Zn, Mn, and Na; the process will typically deplete
+≲10% of the bulk sulfur, but not typically enough to
+significantly alter the atmospheric SO2 abundance (Tsai
+et al. 2023c; Mukherjee et al. 2024). Sulfur polymerized
+into the S8 molecule can form hazes for Teq ≲700 K,
+at least at near-Solar metallicities (Gao et al. 2017);
+though by itself not enough to appreciably change a
+planet’s atmospheric sulfur budget, condensation of this
+allotrope might even result in significant reduction in
+sulfur-species abundances above the haze layer.
+Phase changes of H2 O were also not inclued in our
+current analysis, even though Fig. 2 shows that for our
+coolest models, atmospheric temperatures drop below
+the condensation temperature of H2 O. Such phenomena are likely to have a significant impact on both the
+thermal structure and chemistry of these atmospheres,
+and so this set of models and their associated chemistry
+and spectra may differ substantially from the results of
+a more complete and self-consistent analysis.
+In a related direction, our use of VULCAN’s SNCHO
+chemical network restricts the applicability of our results in regions of parameter space where reactions with
+other elements are important. Thus the silicate-bearing
+clouds inferred for a growing number of hot Jupiters
+(Dyrek et al. 2024; Inglis et al. 2024) remain unacounted
+for in our analysis. Recent claims of silicon-bearing
+gas-phase chemistry in H2 -dominated atmospheres (Ma
+et al. 2025) are untested with our current framework,
+as are the effects of TiO and other molecules bearing heavier atoms (cf. Prinoth et al. 2022). Furthermore, VULCAN’s chemical network currently lacks some
+C-S bonded species, which may result in an overestimate
+of SO2 at cooler temperatures where C-S species could
+
+take up a larger fraction of the sulfur (Veillet et al. 2025;
+Mukherjee et al. 2024). The details of the SO2 shoreline
+may change somewhat when considering those relevant
+reactions.
+Furthermore, our approach is not fully self-consistent
+inasmuch as each model’s chemistry is computed assuming a fixed, input thermal profile. In reality the
+thermal profile and atmospheric composition necessarily
+evolve together: when one changes, the other changes as
+well. As Mukherjee et al. (2024) point out, the effects of
+this choice are not fatal when considering transmission
+spectra and overall trends in exoplanetary atmospheric
+abundances.
+Our treatment of atmospheric chemistry with onedimensional models is overly simplistic since planets
+are, of course, three-dimensional. Models linking atmospheric dynamics to chemistry indicate that atmospheric abundances can change significantly between the
+morning and evening terminator, to say nothing of differences seen at other longitudes (Lee et al. 2023; Tsai
+et al. 2024). Similar studies could also test current models by simulating the time-dependent atmospheric chemistry expected in planets on eccentric orbits (e.g., Lewis
+et al. 2013; Tsai et al. 2023b).
+Analyses such as ours should also be extended to a
+wider range of planet surface gravities than the single,
+HAT-P-26b-like, case explored here (or the WASP-39blike gravity used in the model grids of Crossfield 2023;
+Mukherjee et al. 2024). Lower surface gravity can itself
+result in the formation of additional SO2 , since in such
+atmospheres the physically thicker atmosphere can provide additional shielding against SO2 photodissociation
+(de Gruijter et al. 2025).
+Uncertainties also remain as to the exact photochemical pathways setting the observable sulfur species. de
+Gruijter et al. (2025) only recently identified a new pathway for SO2 formation beyond that initially reported
+(Polman et al. 2023; Tsai et al. 2023c). Additional explorations in this direction, whether for SO2 or other
+species, could be fruitful.
+There is also the need for considerably more labaroratory and theoretical calculations, since our model spectra still lack several key opacity sources and/or reaction rates. Opacity data exist for H2 CS, but it is not
+present in VULCAN’s SNCHO chemical network. Many
+more molecules are in the network but lack opacity data
+in public databases such as ExoMol or DACE: S2 , S3 ,
+S4 , S8 , HS2 , HCS, HSO, HSO3 , H2 SO4 , CH3 S, CH3 SH,
+S2 O. And other sulfur-bearing molecules, such as sulfanes and hydropolysulfide (H2 Sn ) may also be relevant
+Zahnle et al. (2009) in some regions of planetary parameter space. Obtaining such reaction-rate and opacity data
+
+The SO2 Shoreline
+
+11
+
+Table 2. Opacity sources:
+Molecule
+
+Reference
+
+CH
+CH3
+CH4
+C2 H2
+C2 H4
+CN
+CO
+CO2
+CS
+HCN
+H2 CO
+H2 O
+H2 O2
+H2 S
+NH
+NH3
+NO
+N2 O
+NS
+OH
+SH
+SO
+SO2
+
+Masseron et al. (2014)
+Adam et al. (2019)
+Yurchenko & Tennyson (2014)
+Chubb et al. (2020)
+Mant et al. (2018)
+Brooke et al. (2014)
+Li et al. (2015)
+Yurchenko et al. (2020)
+Paulose et al. (2015)
+Barber et al. (2014)
+Al-Refaie et al. (2015)
+Polyansky et al. (2018)
+Al-Refaie et al. (2016)
+Azzam et al. (2016)
+Brooke et al. (2014; 2015)
+Coles et al. (2019)
+Rothman et al. (2010)
+Yurchenko et al. (2024a)
+Yurchenko et al. (2018)
+Brooke et al. (2016)
+Yurchenko et al. (2018)
+Brady et al. (2024)
+Underwood et al. (2016)
+
+in a format compatible with public modeling tools will
+be essential to determine the relative importance and
+detectability of all sulfur-bearing species.
+We thank the anonymous referee, as well as Dr. J.
+Moses, for useful comments and suggestions that significantly improved the final manuscript. We also thank
+Drs. L. Alderson, Th. Beatty, and J. Valenti for useful
+discussions at the 2025 ExoClimes conference.
+
+J.P. acknowledges the financial support of the SNSF
+under grant 51NF40 205606.
+C.P.-G. acknowledges support from the E. Margaret
+Burbidge Prize Postdoctoral Fellowship from the Brinson Foundation.
+Facilities: JWST, ARIEL
+Software: VULCAN (Tsai et al. 2017), petitRADTRANS
+(Mollière et al. 2019), HELIOS (Malik et al. 2017)
+
+APPENDIX
+Table 2 lists the sources used for our molecular opacities. Most of these were taken from the ExoMol project (Chubb
+et al. 2020), with a smaller number from MoLLIST (Bernath 2020) and one (NO) from HITEMP (Rothman et al.
+2010).
+While tabulating these opacity sources we identified several line lists with more up-to-date line lists or opacity
+sources recommended for use by the ExoMol project. These are: CH4 (recommended: Yurchenko et al. 2024b), CN
+(recommended: Syme & McKemmish 2020; Brooke et al. 2014), NO (recommended: Qu et al. 2021), OH (recommended:
+Mitev et al. 2025), and SH (recommended: Gorman et al. 2019).
+APPENDIX
+The work presented here is similar in nature to that presented recently by Mukherjee et al. (2024). Both efforts
+use grids of forward models to explore the dependence of atmospheric chemistry in H2 /He-dominated atmospheres on
+various parameters. Here we list some of the more salient differences in the two studies’ modeling approaches.
+• Modeled system: we use HAT-P-26b as our fiducial model, while they use WASP-39b.
+• Temperature range: we span from 250–2050 K, while they span a narrower range of 400–1600 K.
+• Internal temperature: we test only three values (100 K, 300 K, 500 K), while they test five values from 30–500 K.
+
+12
+
+Crossfield, et al.
+• Temperature profiles: we calculate our profiles at a range of metallicities, from 0.3–1000× Solar abundances;
+they generate their profiles assuming the same abundance in all cases, namely 10× Solar.
+• Vertical diffusion (Kzz ): We explore just three values of Kzz : 105 , 107 , and 109 cm2 s−1 , with the middle value
+our nominal case; in contrast, they explore eight values even separated in log-space from 106 to 1013 cm2 s−1
+and use 109 cm2 s−1 as the nominal, base case.
+• Photochemistry: we run our photochemical models to steady state throughout the entire modeled atmosphere;
+they use a hybrid modeling approach assuming deep chemical equilibrium but with photochemistry dominating
+at higher altitudes.
+• XUV flux: we explore a range of high-energy irradiation with three stellar spectra spanning three orders of
+magnitude in XUV flux, and that flux is further scaled based on the modeled semimajor axis; Mukherjee et al.
+(2024) assume a single stellar XUV spectrum and do not scale the XUV flux incident on the planet with semimajor
+axis.
+• Both studies also use different, independent modeling toolkits. We use HELIOS (Malik et al. 2017) for our
+temperature profiles, VULCAN (Tsai et al. 2017) for our photochemistry, and petitRADTRANS (Mollière et al.
+2019) to generate synthetic spectra; Mukherjee et al. (2024) use PICASO (Batalha et al. 2019), PhotoChem
+(Wogan 2023), and PICASO, respectively for those tasks.
+• Finally, that study is broader in scope, while here we provide a deeper exploration focused specifically on
+atmospheric sulfur chemistry.
+
+REFERENCES
+Adam, A. Y., Yachmenev, A., Yurchenko, S. N., & Jensen,
+P. 2019, Journal of Physical Chemistry A, 123, 4755,
+doi: 10.1021/acs.jpca.9b02919
+Ahrer, E.-M., Radica, M., Piaulet-Ghorayeb, C., et al.
+2025a, arXiv e-prints, arXiv:2504.20428,
+doi: 10.48550/arXiv.2504.20428
+Ahrer, E.-M., Gandhi, S., Alderson, L., et al. 2025b,
+MNRAS, doi: 10.1093/mnras/staf819
+Al-Refaie, A. F., Polyansky, O. L., Ovsyannikov, R. I.,
+Tennyson, J., & Yurchenko, S. N. 2016, MNRAS, 461,
+1012, doi: 10.1093/mnras/stw1295
+Al-Refaie, A. F., Yachmenev, A., Tennyson, J., &
+Yurchenko, S. N. 2015, MNRAS, 448, 1704,
+doi: 10.1093/mnras/stv091
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664, doi: 10.1038/s41586-022-05591-3
+Arcangeli, J., Désert, J.-M., Line, M. R., et al. 2018, ApJL,
+855, L30, doi: 10.3847/2041-8213/aab272
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Banerjee, A., Barstow, J. K., Gressier, A., et al. 2024,
+ApJL, 975, L11, doi: 10.3847/2041-8213/ad73d0
+Barber, R. J., Strange, J. K., Hill, C., et al. 2014, MNRAS,
+437, 1828, doi: 10.1093/mnras/stt2011
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+J. J. 2019, ApJ, 878, 70, doi: 10.3847/1538-4357/ab1b51
+Beatty, T. G., Welbanks, L., Schlawin, E., et al. 2024,
+ApJL, 970, L10, doi: 10.3847/2041-8213/ad55e9
+
+Behr, P. R., France, K., Brown, A., et al. 2023, AJ, 166, 35,
+doi: 10.3847/1538-3881/acdb70
+Benneke, B., Roy, P.-A., Coulombe, L.-P., et al. 2024,
+arXiv e-prints, arXiv:2403.03325,
+doi: 10.48550/arXiv.2403.03325
+Bergin, E. A., Blake, G. A., Ciesla, F., Hirschmann, M. M.,
+& Li, J. 2015, Proceedings of the National Academy of
+Science, 112, 8965, doi: 10.1073/pnas.1500954112
+Bernath, P. F. 2020, JQSRT, 240, 106687,
+doi: 10.1016/j.jqsrt.2019.106687
+Binkert, F., & Birnstiel, T. 2023, MNRAS, 520, 2055,
+doi: 10.1093/mnras/stad182
+Brady, R. P., Yurchenko, S. N., Tennyson, J., & Kim, G.-S.
+2024, MNRAS, 527, 6675, doi: 10.1093/mnras/stad3508
+Brooke, J. S., Bernath, P. F., Western, C. M., et al. 2016,
+Journal of Quantitative Spectroscopy and Radiative
+Transfer, 168, 142,
+doi: https://doi.org/10.1016/j.jqsrt.2015.07.021
+Brooke, J. S. A., Bernath, P. F., & Western, C. M. 2015,
+JChPh, 143, 026101, doi: 10.1063/1.4923422
+Brooke, J. S. A., Bernath, P. F., Western, C. M., van
+Hemert, M. C., & Groenenboom, G. C. 2014, The Journal
+of Chemical Physics, 141, 054310, doi: 10.1063/1.4891468
+Brooke, J. S. A., Ram, R. S., Western, C. M., et al. 2014,
+ApJS, 210, 23, doi: 10.1088/0067-0049/210/2/23
+Chubb, K. L., Tennyson, J., & Yurchenko, S. N. 2020,
+MNRAS, 493, 1531, doi: 10.1093/mnras/staa229
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 4638, doi: 10.1093/mnras/stz2778
+
+The SO2 Shoreline
+Constantinou, S., Madhusudhan, N., & Gandhi, S. 2023,
+ApJL, 943, L10, doi: 10.3847/2041-8213/acaead
+Crossfield, I. J. M. 2023, ApJL, 952, L18,
+doi: 10.3847/2041-8213/ace35f
+Davenport, B., Kempton, E. M. R., Nixon, M. C., et al.
+2025, ApJL, 984, L44, doi: 10.3847/2041-8213/adcd76
+de Gruijter, W., Tsai, S.-M., Min, M., et al. 2025, A&A,
+693, A132, doi: 10.1051/0004-6361/202450598
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature, 625, 51,
+doi: 10.1038/s41586-023-06849-0
+Feinstein, A. D., Booth, R. A., Bergner, J. B., et al. 2025,
+arXiv e-prints, arXiv:2506.00669,
+doi: 10.48550/arXiv.2506.00669
+Felix, L., Kitzmann, D., Demory, B.-O., & Mordasini, C.
+2025, arXiv e-prints, arXiv:2504.13039,
+doi: 10.48550/arXiv.2504.13039
+Fortney, J. J. 2012, ApJL, 747, L27,
+doi: 10.1088/2041-8205/747/2/L27
+France, K., Parke Loyd, R. O., Youngblood, A., et al. 2016,
+ApJ, 820, 89, doi: 10.3847/0004-637X/820/2/89
+Fu, G., Welbanks, L., Deming, D., et al. 2024, Nature, 632,
+752, doi: 10.1038/s41586-024-07760-y
+Gao, P., Marley, M. S., Zahnle, K., Robinson, T. D., &
+Lewis, N. K. 2017, AJ, 153, 139,
+doi: 10.3847/1538-3881/aa5fab
+Gorman, M. N., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 1652, doi: 10.1093/mnras/stz2517
+Gressier, A., Batalha, N. E., Wogan, N., et al. 2025, AJ,
+arXiv:2509.16082. https://arxiv.org/abs/2509.16082
+Inglis, J., Batalha, N. E., Lewis, N. K., et al. 2024, ApJL,
+973, L41, doi: 10.3847/2041-8213/ad725e
+Khorshid, N., Min, M., Polman, J., & Waters, L. B. F. M.
+2024, A&A, 685, A64, doi: 10.1051/0004-6361/202347124
+Kirk, J., Ahrer, E.-M., Claringbold, A. B., et al. 2024,
+arXiv e-prints, arXiv:2410.08116.
+https://arxiv.org/abs/2410.08116
+Kress, M. E., Tielens, A. G. G. M., & Frenklach, M. 2010,
+Advances in Space Research, 46, 44,
+doi: 10.1016/j.asr.2010.02.004
+Lee, E. K. H., Tsai, S.-M., Hammond, M., & Tan, X. 2023,
+A&A, 672, A110, doi: 10.1051/0004-6361/202245473
+Lewis, N. K., Knutson, H. A., Showman, A. P., et al. 2013,
+ArXiv e-prints. https://arxiv.org/abs/1302.5084
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, The
+Astrophysical Journal Supplement Series, 216, 15.
+http://stacks.iop.org/0067-0049/216/i=1/a=15
+Lodders, K. 2003, ApJ, 591, 1220, doi: 10.1086/375492
+—. 2020, Oxford Research Enc. of Pl. Sci.,
+doi: 10.1093/acrefore/9780190647926.013.145
+
+13
+
+Lothringer, J. D., Barman, T., & Koskinen, T. 2018, ApJ,
+866, 27, doi: 10.3847/1538-4357/aadd9e
+Lothringer, J. D., Rustamkulov, Z., Sing, D. K., et al. 2021,
+ApJ, 914, 12, doi: 10.3847/1538-4357/abf8a9
+Ma, S., Saba, A., Faris Al-Refaie, A., et al. 2025, arXiv
+e-prints, arXiv:2504.07823,
+doi: 10.48550/arXiv.2504.07823
+Malik, M., Grosheintz, L., Mendonça, J. M., et al. 2017,
+AJ, 153, 56, doi: 10.3847/1538-3881/153/2/56
+Mant, B. P., Yachmenev, A., Tennyson, J., & Yurchenko,
+S. N. 2018, MNRAS, 478, 3220,
+doi: 10.1093/mnras/sty1239
+Masseron, T., Plez, B., Van Eck, S., et al. 2014, A&A, 571,
+A47, doi: 10.1051/0004-6361/201423956
+Mayo, A. W., Fortenbach, C. D., Louie, D. R., et al. 2024,
+arXiv e-prints, arXiv:2501.00609,
+doi: 10.48550/arXiv.2501.00609
+Meech, A., Claringbold, A. B., Ahrer, E.-M., et al. 2025,
+MNRAS, 539, 1381, doi: 10.1093/mnras/staf530
+Mitev, G. B., Bowesman, C. A., Zhang, J., Yurchenko,
+S. N., & Tennyson, J. 2025, MNRAS, 536, 3401,
+doi: 10.1093/mnras/stae2803
+Mollière, P., Wardenier, J. P., van Boekel, R., et al. 2019,
+A&A, 627, A67, doi: 10.1051/0004-6361/201935470
+Mollière, P., Molyarova, T., Bitsch, B., et al. 2022, ApJ,
+934, 74, doi: 10.3847/1538-4357/ac6a56
+Mordasini, C., van Boekel, R., Mollière, P., Henning, T., &
+Benneke, B. 2016, ApJ, 832, 41,
+doi: 10.3847/0004-637X/832/1/41
+Moses, J., Tsai, S.-M., Fortney, J., et al. 2024, in
+AAS/Division for Planetary Sciences Meeting Abstracts,
+Vol. 56, 56th Annual Meeting of the Division for
+Planetary Sciences, 308.06
+Mukherjee, S., Fortney, J. J., Wogan, N. F., Sing, D. K., &
+Ohno, K. 2024, arXiv e-prints, arXiv:2410.17169,
+doi: 10.48550/arXiv.2410.17169
+Pacetti, E., Turrini, D., Schisano, E., et al. 2022, ApJ, 937,
+36, doi: 10.3847/1538-4357/ac8b11
+Paulose, G., Barton, E. J., Yurchenko, S. N., & Tennyson,
+J. 2015, MNRAS, 454, 1931, doi: 10.1093/mnras/stv1543
+Polman, J., Waters, L. B. F. M., Min, M., Miguel, Y., &
+Khorshid, N. 2023, A&A, 670, A161,
+doi: 10.1051/0004-6361/202244647
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024,
+Nature, 626, 979, doi: 10.1038/s41586-024-07040-9
+Prinoth, B., Hoeijmakers, H. J., Kitzmann, D., et al. 2022,
+Nature Astronomy, 6, 449,
+doi: 10.1038/s41550-021-01581-z
+
+14
+
+Crossfield, et al.
+
+Qu, Q., Yurchenko, S. N., & Tennyson, J. 2021, MNRAS,
+504, 5768, doi: 10.1093/mnras/stab1154
+Rothman, L., Gordon, I., Barber, R., et al. 2010, JQSRT,
+111, 2139, doi: 10.1016/j.jqsrt.2010.05.001
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+Schneider, A. D., & Bitsch, B. 2021, A&A, 654, A72,
+doi: 10.1051/0004-6361/202141096
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+arXiv e-prints, arXiv:2405.11027,
+doi: 10.48550/arXiv.2405.11027
+Syme, A.-M., & McKemmish, L. K. 2020, MNRAS, 499, 25,
+doi: 10.1093/mnras/staa2791
+Thao, P. C., Mann, A. W., Feinstein, A. D., et al. 2024,
+arXiv e-prints, arXiv:2409.16355,
+doi: 10.48550/arXiv.2409.16355
+Tsai, S.-M., Lyons, J. R., Grosheintz, L., et al. 2017, ApJS,
+228, 20, doi: 10.3847/1538-4365/228/2/20
+Tsai, S.-M., Moses, J. I., Powell, D., & Lee, E. K. H. 2023a,
+ApJL, 959, L30, doi: 10.3847/2041-8213/ad1405
+Tsai, S.-M., Steinrueck, M., Parmentier, V., Lewis, N., &
+Pierrehumbert, R. 2023b, MNRAS, 520, 3867,
+doi: 10.1093/mnras/stad214
+Tsai, S.-M., Lee, E. K. H., Powell, D., et al. 2023c, Nature,
+617, 483, doi: 10.1038/s41586-023-05902-2
+Tsai, S.-M., Parmentier, V., Mendonça, J. M., et al. 2024,
+ApJ, 963, 41, doi: 10.3847/1538-4357/ad1600
+Turrini, D., Schisano, E., Fonte, S., et al. 2021, ApJ, 909,
+40, doi: 10.3847/1538-4357/abd6e5
+
+Underwood, D. S., Tennyson, J., Yurchenko, S. N., et al.
+2016, Monthly Notices of the Royal Astronomical
+Society, 459, 3890, doi: 10.1093/mnras/stw849
+Valenti, J., Lewis, N., Gressier, A., et al. 2025, in
+ExoClimes, Vol. 1, ExoClimes VII, Poster 9
+Veillet, R., Venot, O., Sirjean, B., et al. 2025, arXiv
+e-prints, arXiv:2505.12152,
+doi: 10.48550/arXiv.2505.12152
+Wakeford, H. R., Sing, D. K., Kataria, T., et al. 2017,
+Science, 356, 628, doi: 10.1126/science.aah4668
+Welbanks, L., Madhusudhan, N., Allard, N. F., et al. 2019,
+ApJL, 887, L20, doi: 10.3847/2041-8213/ab5a89
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024,
+Nature, 630, 836, doi: 10.1038/s41586-024-07514-w
+Wogan, N. 2023, PhotochemPy: 1-D photochemical model
+of rocky planet atmospheres, Astrophysics Source Code
+Library, record ascl:2312.011
+Youngblood, A., France, K., Loyd, R. O. P., et al. 2016,
+ApJ, 824, 101, doi: 10.3847/0004-637X/824/2/101
+Yurchenko, S. N., Bond, W., Gorman, M. N., et al. 2018,
+MNRAS, 478, 270, doi: 10.1093/mnras/sty939
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+Yurchenko, S. N., Mellor, T. M., & Tennyson, J. 2024a,
+MNRAS, 534, 1364, doi: 10.1093/mnras/stae2201
+Yurchenko, S. N., Owens, A., Kefala, K., & Tennyson, J.
+2024b, MNRAS, 528, 3719, doi: 10.1093/mnras/stae148
+Yurchenko, S. N., & Tennyson, J. 2014, MNRAS, 440, 1649,
+doi: 10.1093/mnras/stu326
+Zahnle, K., Marley, M. S., & Fortney, J. J. 2009, ArXiv
+e-prints. https://arxiv.org/abs/0911.0728
+Zhang, M., Paragas, K., Bean, J. L., et al. 2025, AJ, 169,
+38, doi: 10.3847/1538-3881/ad8cd2
+
+

@@ -1,0 +1,1537 @@
+MNRAS 000, 1–13 (2025)
+
+Preprint 8 July 2026
+
+Compiled using MNRAS LATEX style file v3.3
+
+A parameterised approach to disequilibrium retrievals in the JWST era:
+Application to NIRCam observations of HD 189733b
+Jake Taylor1⋆ , Shang-Min Tsai2,3 , Vivien Parmentier4 , Chloe Fisher1 & Michael Line5
+
+1 Department of Physics, University of Oxford, Parks Rd, Oxford, OX1 3PU, UK
+
+2 Department of Earth and Planetary Sciences, University of California, Riverside, CA, USA
+3 Institute of Astronomy & Astrophysics, Academia Sinica (ASIAA), Taipei, Taiwan
+4 Université Côte d’Azur, Observatoire de la Côte d’Azur, CNRS, Laboratoire Lagrange, French Riviera, France
+5 School of Earth and Space Exploration, Arizona State University, 781 South Terrace Road, Tempe, AZ 85281, USA
+
+Accepted XXX. Received YYY; in original form ZZZ
+
+arXiv:2607.06491v1 [astro-ph.EP] 7 Jul 2026
+
+ABSTRACT
+
+Atmospheric retrievals are a widely used technique for inferring the physical and chemical properties of exoplanetary atmospheres
+from observed spectra. A common simplifying assumption in such analyses is that the atmosphere is in thermochemical
+equilibrium, which allows the use of precomputed chemical abundance grids as a function of pressure, temperature, metallicity
+([M/H]), and carbon-to-oxygen ratio (C/O). However, exoplanet atmospheres often deviate from equilibrium, particularly at lower
+temperatures or in the presence of strong vertical mixing. In this work, we investigate the impact of disequilibrium chemistry
+on retrieval outcomes by generating synthetic James Webb Space Telescope (JWST) observations of HD 189733 b with varying
+strengths of vertical mixing. We demonstrate that assuming thermochemical equilibrium can lead to significant biases in the
+retrieved atmospheric parameters, including incorrect estimates of C/O and [M/H]. To address this, we incorporate transportinduced quenching of carbon and nitrogen-bearing species into the retrieval framework by allowing the quench pressures to be
+free parameters. We show that this approach recovers the correct bulk atmospheric properties in most cases. Finally, we apply
+our disequilibrium retrieval model to published JWST/NIRCam transmission observations of HD 189733 b and find tentative
+evidence for quenching. We also find tentative evidence for the photochemically active region of the atmosphere via a newly
+developed H2 S parameterisation, this is the first time this has been constrained in a hot Jupiter atmosphere.
+Key words: planets and satellites: atmospheres – techniques: spectroscopic – planets and satellites: individual: HD 189733 b
+
+1 INTRODUCTION
+Exoplanet spectra can teach us a lot about the chemical composition
+and the thermal structure of exoplanet atmospheres (e.g. Stevenson
+et al. 2014; Parmentier et al. 2026). However, extracting accurate information from spectra is a complex, often degenerate process (e.g.
+Welbanks & Madhusudhan 2019). The inverse problem is typically
+solved using Bayesian inference methods, which explore the parameter space by iteratively evaluating a forward model to constrain the
+range of atmospheric properties consistent with the observations. As
+such, all parameter inferences depend fundamentally on the forward
+model used and, particularly, how the thermo-chemical structure of
+the atmosphere is parameterised (e.g. Line et al. 2013). As of now,
+three main families of models are used in the current literature for
+atmospheric retrieval.
+The first family of models are called the "free-chemistry" models,
+whereby both chemical abundances and thermal profiles are free
+to vary independently. Because of the large number of parameters,
+this approach often assumes that chemical abundances are constant
+with height in the atmosphere. Their advantage is that the relative
+chemical abundances are not tied to any pre-conception we might
+
+⋆
+
+E-mail: jake.taylor@physics.ox.ac.uk
+
+© 2025 The Authors
+
+have about chemistry in planetary atmospheres and can therefore
+extract information we may not have anticipated. One example of
+this is from the detection of SO2 in the atmosphere of WASP-39b
+(Powell et al. 2024; Tsai et al. 2023). However, given their large
+number of free parameters, these free chemistry methods are prone
+to overfitting, leading to possible biased atmospheric detections.
+A second family of models similarly considers the thermal profile
+as a set of free parameters, but assumes that the atmosphere is in
+chemical equilibrium, meaning that only a few parameters, such as
+the metallicity ([M/H]) and the carbon-to-oxygen ratio (C/O) can
+be used to parameterise the chemistry instead of a large number of
+individual molecules. Typically, this is through coupling a chemicalkinetics code with a radiative transfer framework (Al-Refaie et al.
+2022; Taylor et al. 2023) In such a framework, the molecular abundances become directly tied to the thermal structure and can vary
+significantly with altitude. However, whereas chemical equilibrium
+is likely a good approximation for hot Jupiters and similarly irradiated exoplanets (Venot & Agúndez 2015), it would likely lead to
+biased conclusions for cooler objects where disequilibrium chemistry
+becomes important (Miles et al. 2020).
+A last family of models are models that calculate the thermal profile
+of the atmosphere through radiative/convective equilibrium models
+coupled to kinetic models for the chemistry (e.g. Mang et al. 2026).
+These models are the most consistent, as both chemistry and tem-
+
+2
+
+Taylor et al
+
+perature are solved together. A key point of these models is that they
+are using our knowledge of physics and chemistry to link the observable atmosphere to the deep, usually unobservable, thermochemical
+structure of the planet. Indeed, vertical mixing, often parameterised
+with the diffusion coefficient, can quench chemical species to their
+values in the deep atmospheric layers, where chemical equilibrium
+holds true. As a consequence, atmospheric retrievals through a grid
+of radiative-convective-disequilibrium chemistry models can provide
+insights into the deep thermal structure of the atmosphere that free
+retrievals would be incapable of doing (Welbanks et al. 2024; Sing
+et al. 2024). However, despite the much lower number of possible
+free parameters, these models require more time to converge and
+must rely on a pre-computed grid of models that are then interpolated during the retrieval process (Kreidberg et al. 2015; Fu et al.
+2024). Furthermore, they assume that the thermal profile is determined by the radiative/convective equilibrium, an assumption that
+can be erroneous when atmospheric dynamics can transport energy
+from the dayside to the nightside of the planet (Wiser et al. 2026).
+In this study, we present an alternative framework that tries to
+solve the shortcomings of the three previously described approaches.
+We focus on modelling transport-induced quenching, an effect more
+readily incorporated into retrieval frameworks. Specifically, we examine how atmospheric mixing processes, such as eddy diffusion
+and global-scale advection, can drive chemical abundances out of
+equilibrium (Cooper & Showman 2006; Moses et al. 2011; Parmentier et al. 2013; Drummond et al. 2020; Tsai et al. 2017; Zamyatina
+et al. 2023; Tsai et al. 2024; Zhang Z et al. 2025). These processes
+can lead to the vertical homogenisation of species. In our framework,
+we retain the flexibility of the thermal profile parameterisation while
+parameterising the possible effects of disequilibrium chemistry with
+a parameterised quenching approach. This allows us to explore a
+wide variety of possible planetary thermal structures, like in free or
+chemical equilibrium retrievals, while retaining the important link
+between thermal structure, transport, and chemistry.
+The layout of this paper is as follows: in Section 2, we present our
+model and new parameterisation that can account for disequilibrium
+chemistry from vertical mixing. In Section 3, we present the results
+from a range of synthetic observations, where we compare chemical
+equilibrium retrievals to our disequilibrium retrievals. In Section 4,
+we apply our disequilibrium framework to published JWST observations, and finally, we present our conclusions in Section 5.
+
+2 METHODS
+In this section, we outline our model and the synthetic datasets generated to assess the robustness of our model.
+2.1 Model setup
+NEMESIS is a radiative transfer and retrieval tool originally developed
+to study planetary atmospheres within the solar system (Irwin et al.
+2008), but extensively adapted to study exoplanet atmospheres (e.g.
+Barstow et al. 2017; Taylor et al. 2023). The framework is now fully
+Pythonised, and we use this version of the code for this analysis
+(called NemesisPy from here on out Yang et al. 2024). NemesisPy
+uses the correlated-k method to compute the molecular and atomic
+opacities (Lacis & Oinas 1991) and nested sampling, specifically
+PyMultiNest to sample the parameter-space (Buchner et al. 2014;
+Feroz et al. 2009). For our simulations, we consider the following
+opacity sources: H2 O (Polyansky et al. 2018), CO (Li et al. 2015),
+CO2 (Yurchenko et al. 2020), CH4 (Yurchenko et al. 2017), NH3
+MNRAS 000, 1–13 (2025)
+
+(Coles et al. 2019), SO2 (Underwood et al. 2016), H2 S (Azzam et al.
+2016), HCN (Barber et al. 2014) and C2 H2 (Chubb et al. 2020) 1 . We
+also model the collisional induced absorption from H2 -H2 and H2 He (Borysow & Frommhold 1989; Borysow et al. 1989; Borysow &
+Frommhold 1990; Borysow et al. 1997, 2001; Borysow 2002). The
+gas opacities are computed using k-tables with resolution R=1000,
+obtained from the ExoMol database (Chubb et al. 2021), before being
+channel averaged to the resolution of the observations. We model
+chemical equilibrium calculations by using the FastChem (Kitzmann
+et al. 2024) package, which has been coupled to NemesisPy to obtain
+metallicity and C/O values from JWST observations (Banerjee et al.
+2024).
+We adopt the pressure–temperature (P–T) profile from Moses et al.
+(2011) and use VULCAN (Tsai et al. 2017, 2021) to generate chemical
+abundance profiles for HD 189733 b under varying strengths of vertical mixing, parameterised by Kzz . This allows us to explore how
+transport-induced disequilibrium can alter atmospheric composition.
+Photochemistry is not included in this study. We employ the VULCAN
+NCHO chemical network2 to simulate the full N–C–H–O chemistry,
+but restrict our analysis to the following species: H2 O, CH4 , CO,
+CO2 , HCN, NH3 , and C2 H2 . We restrict to these molecules as they
+have the largest VMRs and spectral impact over the wavelengths
+considered.
+The chemical abundance profiles from VULCAN are post-processed
+with NemesisPy to produce transmission spectra, which are shown in
+Fig. 1. All models assume solar C/O and metallicity, following Lodders et al. (2009). We consider four values of Kzz = 106 , 108 , 1010 ,
+and 1012 cm2 s−1 , spanning a range of plausible mixing strengths for
+hot Jupiters (Parmentier et al. 2013; Komacek et al. 2019; Moses
+et al. 2022).
+The left panel of Fig. 1 shows the full transmission spectra used to
+generate the synthetic observations for this study. Notably, even at the
+lowest mixing strength, the CH4 feature at ∼3.3µm deviates by more
+than 100 ppm from the equilibrium model. The right panel presents
+the contribution of individual molecular species to the spectra, highlighting which molecules are most affected by vertical mixing and
+identifying the spectral regions where these differences are most
+apparent.
+In Fig. 2, we present the vertical volume mixing ratios (VMRs)
+for key molecular species that significantly affect the transmission
+spectrum. These profiles illustrate how the atmospheric composition varies with the assumed strength of vertical mixing. The
+dominant carbon- and oxygen-bearing species in the atmosphere of
+HD 189733 b, H2 O, CO, and CO2 , exhibit nearly identical vertical
+profiles between 103 and 10−3 bar across all but the most extreme
+case of vertical mixing (Kzz = 1012 cm2 s−1 ), where deviations
+become apparent. The profiles in Fig. 2 demonstrate that, for hot
+Jupiters, H2 O, CO, and CO2 are largely unaffected by vertical mixing
+within the pressure range most relevant to transmission spectroscopy.
+Consequently, their spectral features show minimal variation between
+models, as also evident in Fig. 1.
+The equilibrium abundances of CH4 , NH3 , and HCN exhibit a
+strong pressure dependence as a function of Kzz, indicating a high
+sensitivity to vertical mixing. These species are particularly affected
+by quenching, with their abundances becoming fixed at pressures
+where the vertical transport timescale becomes shorter than the
+chemical timescale. We do not apply our quenching framework to
+
+1
+
+For the quenching retrievals, no sulfur chemistry is used
+https://github.com/exoclime/VULCAN/blob/master/thermo/
+NCHO_photo_network.txt
+2
+
+Disequilibrium assumption in retrieval
+
+NIRISS/SOSS
+
+NIRSpec/G395H
+
+3
+
+MIRI/LRS
+
+NIRISS/SOSS
+
+NIRSpec/G395H
+
+MIRI/LRS
+
+Figure 1. Left: Model transmission spectra of a hot Jupiter with system parameters corresponding to HD 189733b. The spectra were generated by post-processing
+chemical abundance profiles from VULCAN using NemesisPy. Five atmospheric models are shown: one assuming chemical equilibrium, and four incorporating
+varying strengths of vertical mixing, parameterised by different eddy diffusion coefficients (Kzz ). The lower panel shows the spectral residuals between the
+equilibrium model and each non-equilibrium case. Horizontal dashed lines mark deviations of 100, 250, and 500 ppm for reference. Right: Contribution of
+individual molecular species to the transmission spectrum as a function of Kzz , illustrating how vertical mixing affects the spectral signatures of key absorbers.
+We have indicated the approximate wavelength coverage for NIRISS/SOSS, NIRSpec/G395H, and MIRI/LRS at the bottom of each plot.
+
+HCN, as its abundance is primarily influenced by photochemical
+pathways rather than thermochemical equilibrium. As such, it is not
+amenable to the simplified quenching approximation employed in
+this study (Tsai et al. 2021). For all species, the weakest mixing case
+(Kzz = 106 cm2 s−1 ) results in a characteristic exponential decline in
+VMRs at pressures lower than 10−3 bar, where chemical equilibrium
+begins to dominate due to slower dynamical transport.
+We consider three different JWST observing configurations: a single transit with NIRISS/SOSS and NIRSpec/G395H individually,
+and a combined NIRISS/SOSS and NIRSpec/G395H observation.
+These are typical observing configurations used to maximise the inference about the atmospheres of exoplanets. We omit MIRI/LRS
+due to the low precision. Synthetic observations for each mode are
+generated using PandExo 2.0 (Batalha et al. 2017, 2022). We assume a noise floor of 10 ppm and a resolution of R=100. We note
+that HD 189733 is too bright for these observing modes, and these
+simulations serve as a "JWST-like" case. In fact, it has been shown
+that PandExo estimates the uncertainty on the observations to be
+more precise than seen in observations (Alderson et al. 2025). The
+average uncertainty on the NIRISS/SOSS data is around 18 ppm,
+and the average uncertainty on the NIRSpec/G395H observations is
+around 25ppm. For each observing configuration, we construct five
+synthetic datasets: one based on the chemical equilibrium assumption, and four based on the varying vertical mixing strengths (Kzz ).
+Each dataset is then analysed using three retrieval approaches: one
+assuming thermochemical equilibrium, and the others allowing for
+disequilibrium chemistry by fitting for quench pressures (elemental
+and molecular). In total, this results in 15 retrievals per observing
+configuration.
+To compute the atmospheric temperature structure, we adopt the
+parameterisation described by Madhusudhan & Seager (2009) (referred to as MS09). This approach divides the atmosphere into three
+layers: an upper region where temperature inversions are not permitted, a middle region where an inversion is allowed, and a deep layer
+that is assumed to be isothermal. The parameterisation introduces six
+
+free parameters in total. The prior distributions for all free parameters
+are listed in Table 1. Furthermore, we perform another set of simulations that assumes a temperature structure described by Parmentier
+& Guillot (2014) (referred to as PG14), which is a semi-analytical
+model governed by five free parameters.
+To explore the parameter space, we couple our parametric forward
+model with the Bayesian nested sampling algorithm PyMultiNest
+(Feroz et al. 2009; Buchner et al. 2014). We adopt 500 live points
+for all simulations and set the evidence tolerance to 0.5, which is the
+default value in PyMultiNest and ensures robust convergence of the
+retrievals.
+
+2.2 Disequilibrium parametrisation
+To incorporate disequilibrium chemistry into our framework, we
+manipulate the vertical chemical abundance profiles output from
+FastChem 3.0 by introducing free parameters which fit the quenching pressure in the atmosphere. We do this in two ways: "elemental",
+where we quench molecules with similar elemental constituents, and
+"molecular", where we quench the individual molecules. These parameters represent the pressure levels at which the abundances of
+relevant species are assumed to become vertically homogenised due
+to transport-induced quenching.
+This "elemental" approach is motivated by the dominant chemical
+pathways in carbon and nitrogen chemistry. The primary carbonbearing species are CH4 and CO, linked through the net reaction:
+CH4 + H2 O → CO + 3H2 ,
+
+(1)
+
+and therefore, H2 O is also quenched at the same pressure as the
+carbon species.
+Similarly, the dominant nitrogen-bearing species are NH3 and N2 ,
+connected via the net reaction:
+2NH3 ↔ N2 + 3H2 .
+
+(2)
+MNRAS 000, 1–13 (2025)
+
+Taylor et al
+
+H2 O
+
+1000
+
+Temperature [K]
+
+2000
+
+10 5
+
+1000
+
+2000
+
+10 5
+10 4
+
+10 3
+
+10 3
+
+10 3
+
+10 2
+10 1
+
+ChemEQ
+Kzz = 106
+Kzz = 108
+Kzz = 1010
+Kzz = 1012
+
+101
+102 9
+10
+
+10 7
+
+10 5
+
+Mixing Ratio
+
+Pressure [bar]
+
+10 4
+
+100
+
+10 2
+10 1
+
+101
+
+101
+
+10 5
+
+10 5
+
+Mixing Ratio
+
+102 9
+10
+
+10 3
+
+NH3
+
+Temperature [K]
+
+1000
+
+10 7
+
+10 5
+
+1000
+
+10 5
+10 4
+
+10 3
+
+10 3
+
+10 3
+
+Pressure [bar]
+
+10 4
+
+10 1
+
+10 2
+10 1
+
+100
+
+101
+
+101
+
+101
+
+10 5
+
+Mixing Ratio
+
+10 3
+
+102 9
+10
+
+10 7
+
+10 5
+
+Mixing Ratio
+
+10 3
+
+1000
+
+2000
+
+10 1
+
+100
+
+10 7
+
+Mixing Ratio
+
+10 3
+
+10 2
+
+100
+
+102 9
+10
+
+10 5
+
+Temperature [K]
+
+2000
+
+10 4
+
+10 2
+
+10 7
+
+HCN
+
+Temperature [K]
+
+2000
+
+2000
+
+10 1
+100
+
+102 9
+10
+
+10 3
+
+1000
+
+10 2
+
+100
+
+CH4
+
+Pressure [bar]
+
+Temperature [K]
+
+10 4
+
+Pressure [bar]
+
+Pressure [bar]
+
+10 5
+
+CO2
+
+CO
+
+Temperature [K]
+
+Pressure [bar]
+
+4
+
+102 9
+10
+
+10 7
+
+10 5
+
+Mixing Ratio
+
+10 3
+
+Figure 2. The volume mixing ratios of the key species investigated in this study. Each panel shows the volume mixing ratio for a given molecule and multiple
+Kzz values. We plot the input TP profile with a dashed purple line. The metallicity and C/O ratios assumed in these models are solar.
+
+MNRAS 000, 1–13 (2025)
+
+Disequilibrium assumption in retrieval
+We do not include opacity from N2 in our simulations, as it lacks
+significant spectral features in the wavelength ranges considered.
+Therefore, the molecular species governed by the quenching parameterisation are H2 O, CO, CO2 , CH4 , and NH3 .
+We treat carbon and nitrogen-bearing species separately, allowing
+for independent quench pressures (log Pq,C and log Pq,N ), as these
+groups typically quench at different pressure levels (Moses 2014;
+Tsai et al. 2018). For a given species, the vertical volume mixing
+ratio is modified such that the abundance is fixed to its equilibrium
+value at the specified quench pressure. This can be expressed as:
+
+(
+
+Xeq (P ),
+
+X(P ) =
+
+P > Pquench
+
+
+
+Xeq Pquench ,
+
+(3)
+P ≤ Pquench
+
+where X(P ) is the volume mixing ratio at pressure P , Xeq (P ) is
+the equilibrium volume mixing ratio computed from FastChem 3.0,
+and Pquench is the retrieved quench pressure for the relevant species.
+That is, above the quench pressure (i.e., at lower pressures), the
+abundance is held constant at the value computed at Pquench , while
+deeper in the atmosphere (at higher pressures), the abundance follows
+thermochemical equilibrium. This method can be applied to any set
+of chemical profiles, whether generated via precomputed grids or
+on-the-fly computations.
+We extend this framework by quenching individual molecules,
+rather than grouping them by their elements. We therefore quench
+CH4 and NH3 following the same technique as shown in Eq. 3.
+We want to explore if a targeted molecular quenching framework
+can perform similarly to, or outperform, the elemental quenching
+framework, where we quench carbon species and nitrogen species
+together.
+We note that quench pressure parameterisations have been employed in previous studies (e.g. Morley et al. 2017; Mollière et al.
+2020; Benneke et al. 2024); however, these typically assumed a
+single quench pressure for all species. Other approaches have attempted to retrieve the eddy diffusion coefficient Kzz directly (e.g.
+Kawashima & Min 2021; Al-Refaie et al. 2022). While such methods
+are grounded in chemical kinetics, they also propagate uncertainties
+associated with reaction rate data and timescale assumptions. By
+contrast, our quench pressure framework is model-independent and
+agnostic to chemical kinetics, providing a flexible and computationally efficient means of accounting for disequilibrium chemistry. We
+also note that Wogan et al. (2025) showed the vertical profile of CO2
+is quenched twice; however, this would be relevant for colder objects,
+whereas this study focuses purely on the impact of transport-induced
+quenching in hot Jupiter atmospheres (Tsai et al. 2018).
+
+3 RESULTS
+In this section, we present the results of our retrieval simulations.
+We examine the performance of individual JWST instrument modes
+in retrieving bulk atmospheric properties under three different assumptions: (i) chemical equilibrium, (ii) our elemental quenching
+framework, and (iii) our molecular quenching framework. We then
+explore how the retrieval outcomes are affected when multiple instrument modes are combined.
+3.1 Individual Instruments
+We begin by examining the atmospheric constraints achievable using individual JWST instrument modes: NIRISS/SOSS and NIR-
+
+Parameter
+
+Unit
+
+Prior Distribution
+
+5
+
+Limits
+
+Madhusudhan & Seager (2009) TP profile
+T0
+log(P1 )
+log(P2 )
+log(P3 )
+a1
+a2
+
+K
+bar
+bar
+bar
+–
+–
+
+[400, 2000]
+[−6, 2]
+[−6, 2]
+[−2, 2]
+[0.02, 2]
+[0.02, 2]
+
+Uniform
+Log-uniform
+Log-uniform
+Log-uniform
+Uniform
+Uniform
+
+Parmentier & Guillot (2014) TP profile
+log(κIR )
+log(γ1 )
+log(γ2 )
+Tirr
+α
+
+–
+–
+–
+K
+–
+
+[−4, 0]
+[−4, 4]
+[−4, 4]
+[500, 2000]
+[0, 1]
+
+Uniform
+Uniform
+Uniform
+Uniform
+Uniform
+
+Atmospheric composition and radius
+log(Met)
+C/O
+xRp
+
+–
+–
+–
+
+[−1, 2]
+[0, 1]
+[0.8, 1.2]
+
+Log-uniform
+Uniform
+Uniform
+
+Quench pressure parameters
+log Pq,C
+log Pq,N
+
+bar
+bar
+
+Log-uniform
+Log-uniform
+
+[−5.5, 2]
+[−5.5, 2]
+
+Table 1. Prior distributions for all possible model parameters for NemesisPy.
+
+Spec/G395H. Each instrument has distinct strengths and limitations,
+driven by differences in spectral coverage and resolving power.
+NIRISS/SOSS covers wavelengths from 0.6 to 2.8 µm with a
+resolving power of R ∼ 700. This range is well-suited to probing
+the optical and near-infrared spectrum, enabling the detection of
+alkali metals such as Na and K, as well as molecules including
+H2 O and CH4 (e.g. Fu et al. 2022; Radica et al. 2023; Holmberg &
+Madhusudhan 2023). NIRSpec/G395H spans 2.8 to 5.2 µm with a
+higher resolving power of R ∼ 2700. It complements the shorter
+wavelength by covering more carbon-bearing features, as well as
+sulfur-bearing species (Alderson et al. 2023; August et al. 2023;
+Moran et al. 2023).
+We present a goodness-of-fit heatmap in Figure 3 to demonstrate
+how well each model assumption fits the data. It can be seen that
+as soon as we introduce quenching into our observations, the fit
+by the chemical equilibrium framework begins to get worse with
+increasing Kzz . In contrast, the elemental and molecular quenching
+frameworks provide reasonable fits to the observations for all mixing
+strengths. We can conclude that traditional chemical equilibrium
+modelling cannot adequately explain observations of hot Jupiters
+that have detectable vertical mixing.
+In Figures 4 and 5, we present the retrieved values of C/O and
+[M/H] for each instrument mode, respectively. The horizontal dashed
+lines indicate the true (input) values used to generate the synthetic
+observations. Retrieval results are shown as violin plots, which illustrate the full posterior distributions. The median value is marked
+with a point, and the associated 1σ uncertainty is shown as an error
+bar. The top row of panels is the result when assuming an MS09 TP
+profile, and the bottom row of panels is the result when assuming a
+PG14 TP profile.
+We display in purple the disequilibrium retrievals using the elemental quenching framework (quenching carbon species and nitrogen species), red for the disequilibrium retrievals using the molecular
+quenching framework (quenching individual molecules), and blue for
+MNRAS 000, 1–13 (2025)
+
+6
+
+Taylor et al
+Madhusudhan & Seager (2009)
+
+Parmentier & Guillot (2014)
+
+Figure 3. Heatmap of the reduced χ2 values for all of the simulations described in Section 2.1. We label each panel with the value of the reduced χ2 and
+colour-code with the corresponding colour-bar for easier visual inspection. We have split into two heatmaps, one for each TP parameterisation assumed.
+
+MNRAS 000, 1–13 (2025)
+
+Disequilibrium assumption in retrieval
+the chemical equilibrium retrievals. Each panel corresponds to a different atmospheric mixing scenario, ranging from equilibrium to a
+highly mixed atmosphere with Kzz = 1012 cm2 s−1 .
+We first focus on the left-most panels in Figures 4 and 5, which
+are the results of the chemical equilibrium retrievals. A similar trend
+is seen regardless of the assumed TP profile. We can see that, for
+NIRISS/SOSS alone, we constrain a C/O ratio and [M/H] that is
+smaller than the input. We attribute this to the retrieval only being able
+to use the H2 O bands to determine the overall C/O and [M/H], as CH4
+is negligible in the equilibrium setup. The H2 O bands in themselves
+can be degenerate for a wide range of C/O and [M/H] values in the
+absence of other absorbers (Feinstein et al. 2023). In contrast, we can
+recover the input C/O and [M/H] for the NIRSpec/G395H simulation.
+It can be seen that we can recover the same results for the chemical
+equilibrium and disequilibrium models, demonstrating that if there
+is no detectable vertical mixing, the model will correctly recover the
+chemical equilibrium case.
+We now analyse the retrieval results for atmospheres that include
+vertical mixing. Once again, a similar trend is seen regardless of
+the TP profile assumed, with few exceptions. The chemical equilibrium retrievals (blue violin plots) struggle to recover the true input values of C/O and [M/H] as the mixing strength increases. For
+NIRISS/SOSS, there are no cases in the MS09 assumption where the
+input C/O is correctly recovered to 1-σ. For the PG14 assumption,
+only the C/O value of the Kzz = 108 is recovered correctly. The
+metallicity is only correctly recovered for the lowest mixing strength
+in the MS09 models (Kzz = 106 cm2 s−1 ), but deviates significantly for stronger mixing. In no case is the metallicity recovered
+for the PG14 models. For NIRSpec/G395H, the chemical equilibrium retrieval fails to recover the input C/O and [M/H] for the MS09
+models. This is the same as the C/O ratios recovered for the PG14
+models; however, the metallicity is correctly recovered for the mixing
+strengths Kzz = 106 and 108 cm2 s−1 . We therefore highlight the
+breakdown of the chemical equilibrium assumption when vertical
+mixing is present.
+The disequilibrium retrievals (purple and red violin plots) perform
+significantly better in recovering the input C/O and [M/H] values.
+Both MS09 and PG14 obtain similar constraints. For NIRISS/SOSS,
+the retrieved values are consistent with the true values for most cases.
+The molecular quenching has C/O values that deviate from the input
+for the mixing values of Kzz = 106 and 108 cm2 s−1 , and [M/H]
+for Kzz = 1012 . The elemental quenching deviates from the [M/H]
+in the Kzz = 1012 case. Similar to NIRISS/SOSS, the retrieved
+values for NIRSpec/G395H are consistent with the true values for
+most cases. With only one deviation from the input value, which
+is seen by the molecular quench simulation for Kzz = 1012 . We
+can conclude that the elemental or molecular quenching frameworks
+provide a more accurate representation of the bulk properties in the
+atmosphere compared to the chemical equilibrium assumption.
+3.2 Combining Instrument Modes
+A typical observation setup is to combine NIRISS/SOSS observations with NIRSpec/G395H observations, in order to probe a wide
+range of molecular features. We explore how our results change when
+doing this. The retrieved C/O and [M/H] values for these combined
+cases are presented as violin plots in Fig. 4 and 5 respectively.
+We find a significantly tighter posterior distribution compared to
+the individual cases, as well as consistency between MS09 and PG14,
+although agreement with the true values is not always improved.
+Firstly, the chemical equilibrium results are similar to those of the
+individual cases, with the recovered values having significant varia-
+
+7
+
+tions from the input values. For the elemental quenching retrievals,
+the violin plots encapsulate the input values in nearly all cases. The
+exceptions are the [M/H] value for Kzz = 106 and the C/O value for
+Kzz = 1012 . The molecular quenching struggles more, recovering
+systematically lower C/O ratios in all cases, potentially driven by the
+preference for low C/O values for the NIRISS/SOSS data. The [M/H]
+is recovered for all cases apart from Kzz = 1012 .
+3.3 Retrieved Quenching Pressures
+Allowing the quenching pressures to vary as free parameters in the
+retrieval provides a means of inferring the vertical mixing strength
+present in the atmosphere. To assess the effectiveness of this approach, we compare the retrieved quenching pressures with the approximate values obtained from the VULCAN models, as shown in
+Fig. 6. The retrieved quenching pressures for elemental nitrogen and
+carbon are shown in purple and blue. The retrieved quenching pressures for molecular ammonia and methane are shown in red and
+yellow. As with the C/O and [M/H] retrievals, we use violin plots
+to represent the posterior distributions, with horizontal dashed lines
+indicating the true values. The approximate values for the carbon
+quenching are denoted with a triangle, and the approximate value
+for the nitrogen quenching is denoted with a star. To determine the
+quench pressure, we compute the variation of the volume mixing
+ratio between two layers, and if the difference is sufficiently small,
+we conclude that it is quenched. We determine this value with the
+following equation:
+a>
+
+Xz+1 − Xz
+Xz
+
+(4)
+
+where Xz is the volume mixing ratio in layer z, and a is the value
+we consider the layer difference to be quenched. For carbon species,
+we assume a = 0.25, and for nitrogen species, we use a = 0.1. We
+require different values for a because the vertical equilibrium profile
+of NH3 varies less compared to CH4 .
+We find that nitrogen chemistry quenches at deeper atmospheric
+levels than carbon chemistry, consistent with theoretical expectations
+as nitrogen conversion proceeds more slowly than carbon (Moses
+et al. 2011). This is why it is important to fit the quench pressure
+of nitrogen and carbon species individually. We find that the quench
+pressures are recovered in most cases. However, the carbon quenching
+pressure is recovered at higher pressures in the atmosphere compared
+to the true values. We note that for vertical mixing of Kzz = 1010
+and Kzz = 1012 , nitrogen is quenching around 100 bar, which is the
+bottom of the atmosphere in our retrieval model. These simulations
+demonstrate that, if vertical mixing is present, we are able to recover
+the approximate pressure levels at which quenching is occurring,
+which tells us about the chemistry deeper in the atmosphere. We find
+a consistent trend between MS09 and PG14, although the posterior
+distributions for PG14 are much wider. The broader posteriors likely
+reflect stronger degeneracies between the PG14 temperature-profile
+parameters, which propagate into the retrieved chemical parameters.
+
+4 APPLICATION TO JWST OBSERVATIONS OF
+HD 189733 B
+In this section, we apply our quenching retrieval framework to recent
+JWST transmission observations of HD 189733 b. This planet was
+observed as part of the Guaranteed Time Observations (GTO) programme 1633, using the NIRCam grism mode with the F444W and
+F322W2 filters. These observations cover the spectral range from
+MNRAS 000, 1–13 (2025)
+
+8
+
+Taylor et al
+Madhusudhan & Seager (2009)
+Parmentier & Guillot (2014)
+
+Figure 4. Violin plots of the retrieved C/O values for the different instrument modes. The top panel shows the retrieved C/O values when assuming a Madhusudhan
+& Seager (2009) TP profile, the bottom panel shows the retrieved C/O values when assuming a Parmentier & Guillot (2014) TP profile. The horizontal dashed
+lines represent the true value of C/O. The error bars represent the 1-σ uncertainties. The colours represent the model assumption: purple for elemental quenching,
+red for molecular quenching, and blue for chemical equilibrium.
+
+Madhusudhan & Seager (2009)
+Parmentier & Guillot (2014)
+
+Figure 5. Violin plots of the retrieved [M/H] values for the different instrument modes. The top panel shows the retrieved [M/H] values when assuming a
+Madhusudhan & Seager (2009) TP profile, the bottom panel shows the retrieved C/O values when assuming a Parmentier & Guillot (2014) TP profile. The
+horizontal dashed lines represent the true value of C/O. The error bars represent the 1-σ uncertainties. The colours represent the model assumption: purple for
+elemental quenching, red for molecular quenching, and blue for chemical equilibrium.
+
+2.4 to 5.2 µm, which is broadly similar to the range probed by NIRSpec/G395H. However, the NIRCam configuration extends further
+into the shorter-wavelength portion of the H2 O absorption band.
+
+retrievals were performed with CHIMERA under a free-chemistry approach in which the volume mixing ratio of each molecule is assumed
+to be constant with altitude and fitted independently.
+
+The JWST observations were analysed by Fu et al. (2024), who
+performed four independent data reductions, each yielding consistent transmission spectra. Owing to this consistency, they conducted
+their atmospheric retrievals using one of the reduced datasets. Their
+
+They employed a non-isothermal temperature structure following
+the parameterisation of Parmentier & Guillot (2014), and included
+inhomogeneous cloud coverage in the model. The atmospheric composition was assumed to be H2 -dominated, with the following species
+
+MNRAS 000, 1–13 (2025)
+
+Disequilibrium assumption in retrieval
+
+9
+
+Madhusudhan & Seager (2009)
+Parmentier & Guillot (2014)
+
+Figure 6. The retrieved quenching pressures from the elemental and molecular quenching simulations. The colour of the violin plots corresponds to the quench
+parameter being retrieved, with purple, blue, red, and yellow being the elemental carbon, elemental nitrogen, CH4 , and NH3 , respectively. The horizontal dashed
+lines represent the true values of the quenching pressures, with the triangle for the approximate carbon quenching pressure and the star for the approximate
+nitrogen quenching pressure. Within the violin plot, we represent the median value with error bars representing the 1-σ uncertainties. The top set of panels are
+the simulations assuming the Madhusudhan & Seager (2009) TP profile, and the bottom panel assume the Parmentier & Guillot (2014) TP profile.
+
+considered: H2 O, CO, CO2 , NH3 , HCN, SO2 , C2 H2 , and H2 S. From
+their retrieval, they constrained the abundances of H2 O, CO, CO2 ,
+and H2 S, while the remaining species were unconstrained, most notably CH4 , which appeared to be depleted relative to expectations
+from chemical equilibrium.
+A second set of retrievals was performed by Fu et al. (2024) using a
+grid of 1D radiative-convective photo-equilibrium (1D-RCPE) models, generated with the CHIMERA forward model coupled to VULCAN
+to incorporate photochemical processes. From their 1D-RCPE modelling, they concluded that the atmosphere of HD 189733b has a C/O
+ratio between 0.1 and 0.14, and a super-stellar metallicity of approximately 3–5× solar. These results are primarily driven by the retrieved
+abundances of H2 O and CO2 , and the non-detection of SO2 .
+Their modelling favours a 1D-RCPE profile with an internal temperature (Tint ) of 500 K as providing the best fit to the data (see Fig. 2
+of Fu et al. 2024). Interestingly, they find that the abundance of H2 S
+required to best match the observed spectrum is roughly 10× solar,
+significantly higher than expected given the metallicity constraints
+inferred from the relative feature strengths of H2 O and CO2 .
+Although Bayes factors and statistical confidence levels were not
+reported for the free-chemistry retrievals, they were calculated for the
+1D-RCPE analysis. In this framework, H2 O and CO2 are detected at
+greater than 10σ confidence, CO at 5σ, and H2 S at 4.5σ, representing
+the first reported detection of H2 S in an exoplanet atmosphere.
+An independent analysis of the observations was conducted by
+Zhang et al. (2025), who performed a separate reduction of the
+JWST transmission data, incorporated JWST emission observations,
+and extended the study to include all available pre-JWST measurements. Their analysis of the JWST transmission and eclipse spectra
+is broadly consistent with that of Fu et al. (2024), concluding that
+methane depletion is required to explain the observed features. However, they did not explicitly model disequilibrium chemistry, noting
+
+in their conclusions that it may play an important role in interpreting
+JWST observations.
+4.1 Retrieval and H2 S Parameterisation
+We pose the following question: can our quenching framework provide a physical explanation for the observed depletion of CH4 , and the
+observed sulfur constraints, seen in the atmosphere of HD 189733 b?
+To investigate this, we take the transmission spectrum published by
+Fu et al. (2024) and perform a suite of retrievals.
+Across the models, all models include an inflation term for each
+dataset (as described in Burningham et al. (2017)), as well as a cloud
+top pressure, a Rayleigh enhancement factor, and a scattering slope,
+as defined in (Taylor et al. 2023).
+We note that our quenching framework ("DisEq“) does not take
+into account sulfur chemistry, specifically the interaction between
+H2 S and SO2 due to photochemistry. To account for this, we develop
+a model that parameterises the VMR of H2 S with a deep abundance
+and a single break pressure, above which the abundance follows a
+monotonic power-law decline. Specifically, the vertical profile is:
+
+
+XH2 S,deep ,
+
+XH2 S (P ) =
+P
+XH S,deep
+2
+
+Pbreak
+
+P ≥ Pbreak ,
+
+αH2 S
+
+,
+
+P < Pbreak ,
+
+where XH2 S,deep denotes the deep, well-mixed mole fraction, Pbreak
+marks the pressure at which photochemical depletion begins, and
+αH2 S is a free power-law slope that governs the rate of depletion
+at lower pressures. We model the SO2 VMR with a constant with
+pressure profile, given the non-detection of SO2 in Fu et al. (2024),
+we are not anticipating this to significantly impact our results.
+We therefore run five retrievals with the following assumptions:
+MNRAS 000, 1–13 (2025)
+
+10
+
+Taylor et al
+
+(i) Chemical equilibrium following the same setup as seen in
+Section 2.1.
+(ii) Same as above, plus the H2 S parameterisation.
+(iii) Elemental quenching following the same setup as seen in
+Section 2.1.
+(iv) Same as above, plus the H2 S parameterisation.
+(v) A free chemistry retrieval,
+and present the results of the disequilibrium and chemical equilibrium models in Table 2, and the results of the free chemistry retrieval
+in Table 1. We plot the best-fitting spectra in Figure 7 and the retrieved
+molecular volume mixing ratios in Figure 8.
+We find that the model setup that best describes the data (the
+largest Bayesian Evidence) is one which assumes disequilibrium
+chemistry with a ln(Z) = 571.8 ± 0.036. Comparing this to the
+chemical equilibrium retrieval, which has a ln(Z) = 564.5 ± 0.108,
+we find a log Bayes factor of ∆ ln(Z) = 7.3 in favour of quenching of
+carbon-bearing molecules. We note that the quenching parameter for
+nitrogen-bearing molecules is unconstrained. The quenching is found
+to be deep in the atmosphere, with a log Pq,C (bar) = 1.711+0.193
+−0.281
+compared to a chemical equilibrium model with the H2 S, this would
+suggest strong vertical mixing in the atmosphere.
+If we now compare our models with and without the H2 S parameterisation, we find in the chemical equilibrium regime, there
+is a Bayes factor of 5 in favour of the model with the H2 S parameterisation. Though the same evidence is not seen between the
+disequilibrium models. Given that the disequilibrium model and the
+chemical equilibrium model are indistinguishable within the error of
+the observations (see Figure 7), and produce similar Bayesian evidence, we can say that these two assumptions produce two plausible
+descriptions of the atmosphere. The degeneracy can be broken by
+observations with NIRISS/SOSS. We show in Figure 7 that these
+two models deviate by over 50 ppm in this region. The new bright
+mode of NIRISS/SOSS should be able to observe HD 189733b.
+We demonstrate that we can begin to constrain the photochemically
+active regions of exoplanet atmospheres with JWST. We find that
+the photochemically active region of HD 189733b is log(Pbreak )
+= -3.25+0.42
+−0.51 , consistent with predictions of photochemical models
+(Tsai et al. 2021).
+The retrieved photochemical depletion level of H2 S provides insights into the vertical structure of the atmosphere. First, it offers the
+first tentative constraint on the vertical gradient of an atmospheric
+gas in a hot Jupiter atmosphere 3 . Second, Pbreak marks the pressure
+level at which the atmospheric composition begins to be heavily influenced by photochemistry. Based on model predictions, sulfur in
+this region primarily exists in atomic form (Tsai et al. 2021, 2023;
+de Gruijter et al. 2025). However, since the electronic transitions of
+atomic sulfur occur in the UV and visible, rather than the infrared,
+the location of Pbreak provides an indirect way of inferring atomic
+sulfur. Finally, our preliminary tests show that for atmospheres with
+spectral constraints on H2 S and SO2 , our parameterisation can potentially probe the transition layer between the vertically quenched
+region and the photochemical region, where sulfur is converted from
+H2 S into S, SH, SO2 , etc.
+Our analysis finds the logVMR(H2 S) = −3.21+0.18
+−0.15 below the
+Pbreak , whereas our free-chemistry retrieval finds the logVMR(H2 S)
+= −3.71+0.31
+−0.55 , which is just outside of the 1-σ upper limit of our
+deep abundance. We can conclude that the free-chemistry retrieval
+is biased by the vertical gradient of H2 S above Pbreak , and the
+3
+
+We note this has been done for ultra hot Jupiters, determining the pressure
+levels where the dissociation of H2 O occurs (Evans-Soma et al. 2025)
+MNRAS 000, 1–13 (2025)
+
+H2 S parameterisation provides a better constraint to the bulk sulfur
+inventory in the deep layers.
+We compare the retrieved TP profiles and VMRs for three cases
+in Figure 8: the disequilibrium retrieval, chemical equilibrium retrieval that includes our H2 S parameterisation, and the free retrieval
+analysis. This helps to explain the difference in inferred metallicity
+between the chemical equilibrium assumption and our disequilibrium parameterisation. The retrieved VMRs from the free retrieval
+agree, to 1-σ, with the chemical equilibrium retrieval. Whereas the
+VMRs of CO, CO2, and H2O are larger in the disequilibrium retrieval, with a significant increase in CO that is incompatible with
+the free retrieval. The disequilibrium model needs to increase the
+temperature in the deep atmosphere to ensure the metallicity is high
+enough to match the H2 S abundance (which is only in chemical equilibrium), which therefore requires the quenching of CH4 deep in the
+atmosphere to ensure it is depleted, as there is no evidence of CH4 in
+the observation. This deep quenching results in the elevated VMRs
+of CO2 , CO, and H2 O.
+
+5 CONCLUSIONS
+In this study, we have investigated how disequilibrium retrievals
+can be implemented and interpreted in the era of JWST. Using the
+photochemical model VULCAN, we modelled five atmospheric compositions for the hot Jupiter HD 189733 b: one assuming chemical
+equilibrium, and four assuming varying strengths of vertical mixing
+with Kzz = 106 , 108 , 1010 , and 1012 cm2 s−1 , respectively. These
+models were used to generate synthetic JWST transmission spectra for two commonly used instrument modes: NIRISS/SOSS and
+NIRSpec/G395H.
+We developed a retrieval technique in which the quench pressures
+of carbon- and nitrogen-bearing species are treated as free parameters. This approach allows the chemical equilibrium abundances
+computed by FastChem 3.0 to be truncated at the quench pressure, yielding vertically uniform abundances at lower pressures and
+thereby simulating the effects of transport-induced disequilibrium.
+We applied our disequilibrium retrieval framework to synthetic
+JWST observations and found that, in the majority of cases, it outperforms the standard chemical equilibrium assumption when vertical mixing is present. With the inclusion of just two additional free
+parameters, the quench pressures for carbon- and nitrogen-bearing
+species, our approach enables accurate characterisation of the atmospheric composition of hot Jupiters that depart from thermochemical
+equilibrium. We extend this to individual molecules and demonstrate comparable retrieval performance compared to the elemental
+quenching.
+We demonstrate that the quench pressures of carbon- and nitrogenbearing species must be retrieved independently, as these species
+quench at different pressure levels. Our retrieval framework is capable
+of correctly recovering the input quenching pressure for each species,
+enabling more detailed probing of the underlying chemical processes
+occurring in exoplanetary atmospheres.
+Finally, we applied our retrieval framework to recently published
+JWST observations of HD 189733 b and find that the atmosphere is
+best described by our disequilibrium framework, or a chemical equilibrium model, similar to those adopted by Fu et al. (2024) and Zhang
+et al. (2025). Our best-fitting model is slightly different, however, as
+it incorporates a new parameterisation for the vertical profile of H2 S.
+Our retrieval yields a carbon-to-oxygen ratio of C/O = 0.345+0.107
+−0.102 ,
+which is bounded and does not tend to the lower limit. This is in
+contrast to the results of Fu et al. (2024), which find from their grid
+
+Disequilibrium assumption in retrieval
+
+Transit Depth (%)
+
+2.44
+
+11
+
+DisEq
+ChemEq (with H2S)
+
+2.42
+2.40
+
+Difference (ppm)
+
+2.38
+50
+0
+50
+0.6
+
+0.8
+
+1
+
+1.5
+2
+Wavelength ( m)
+
+3
+
+4
+
+5
+
+Figure 7. Comparison of the two models that best describe the observations. In red, we present the model where we have used our disequilibrium parameterisation
+described in Section 2.2, and in purple, we show the model where we have assumed chemical equilibrium and used the H2 S parameterisation as described in
+Section 4.1. The bottom panel shows the difference between the models.
+
+Parameter
+
+DisEq (with H2 S)
+
+DisEq
+
+ChemEq (with H2 S)
+
+ChemEq
+
+C/O
+[M/H]
+log Pq,C [bar]
+log Pq,N [bar]
+log XH2 S,deep
+log Pbreak,H2 S [bar]
+log (Ptop ) (bar)
+
+0.407+0.114
+−0.116
+1.088+0.190
+−0.486
+−0.719+0.864
+−3.665
+−1.918+2.360
+−2.485
+−3.202+0.130
+−0.136
+−4.172+0.887
+−1.033
+0.033+1.191
+−1.218
+
+0.252+0.082
+−0.061
+1.631+0.086
+−0.088
+1.711+0.193
+−0.281
+−1.106+2.176
+−3.028
+0.167+1.157
+−1.335
+
+0.345+0.107
+−0.102
+0.607+0.084
+−0.063
+−3.211+0.177
+−0.145
+−3.250+0.417
+−0.507
+−0.062+1.262
+−1.327
+
+0.204+0.214
+−0.185
+0.726+0.717
+−0.136
+−2.203+2.251
+−0.130
+
+χ2ν
+ln Z
+
+1.038
+569.4 ± 0.061
+
+1.023
+571.8 ± 0.036
+
+1.046
+569.5 ± 0.036
+
+1.181
+564.5 ± 0.108
+
+Table 2. Summary of retrieved results of the NIRCam observations of HD 189733b (Fu et al. 2024). We compare our disequilibrium parameterisation as
+described in Section 2.2 to the chemical equilibrium assumption. The simulations that have "with H2 S" include the H2 S parameterisation described in Section
+4.1
+
+retrieval a C/O = 0.12+0.02
+−0.01 . We do obtain a similar C/O ratio when
+we do not parameterise the H2 S abundance. We find a [M/H] =
+0.607+0.084
+−0.063 , translating to 2-3.5× solar, which is consistent with Fu
+et al. (2024). We demonstrate that by parameterising the VMR of H2 S
+with a pressure break and slope, it is possible to probe the photochemically active region of the atmosphere. We tentatively find evidence
+for this, leading to the first tentative evidence of the constraint on the
+photochemically active region in an exoplanet atmosphere.
+
+We recommend that future retrieval studies of exoplanet atmospheres that assume chemical equilibrium consider including quench
+pressure parameters for key molecular species. This addition enables
+a more physically motivated characterisation of atmospheric compo-
+
+sition and provides a means to account for the unknown strength of
+vertical mixing processes.
+
+ACKNOWLEDGEMENTS
+The authors thank Dr Erik Meier Valdes for feedback that improved
+the manuscript. We thank the anonymous reviewer for their time and
+feedback; their comments enabled a deeper analysis and a clearer presentation of the results. J.T. was supported by the Glasstone Benefaction, University of Oxford (Violette and Samuel Glasstone Research
+Fellowships in Science 2024).
+This work used the DiRAC Data Intensive service (DIaL2 / DIaL
+MNRAS 000, 1–13 (2025)
+
+Taylor et al
+
+12
+
+ChemEq (with H2S)
+
+DisEq
+10 6
+
+TP structure
+
+10 5
+10 4
+
+Pressure (bar)
+
+10 3
+
+10 2
+
+10 2
+
+10 2
+
+100
+
+100
+
+100
+
+102 8
+
+5
+
+log10 (VMR)
+H2 O
+
+10 6
+
+6
+
+102 10
+
+4
+
+log10 (VMR)
+CO2
+
+10 6
+
+10 4
+
+10 4
+
+10 4
+
+10 2
+
+10 2
+
+10 2
+
+100
+
+100
+
+100
+
+102 1000 2000 3000 4000 102 4
+
+Temperature (K)
+
+10
+
+3
+
+log10 (VMR)
+
+2
+
+102
+
+6
+
+NH3
+
+10 6
+10 4
+
+10 6
+
+101
+
+H2 S
+
+10 4
+
+10 2
+
+100
+
+10 6
+
+10 4
+
+102
+
+10 1
+
+CH4
+
+10 6
+
+Free Chemistry
+
+log10 (VMR)
+
+5
+
+102 4
+
+8
+
+6
+
+log10 (VMR)
+CO
+
+3
+
+log10 (VMR)
+
+4
+
+2
+
+Figure 8. Panels showing the TP profiles and volume mixing ratios of the molecules modelled in the disequilibrium (blue), chemical equilibrium with H2 S
+parameterisation, and free chemistry (red) analyses. Each profile has a 1-σ envelope.
+
+[*]) at the University of Leicester, managed by the University of Leicester Research Computing Service on behalf of the STFC DiRAC
+HPC Facility (www.dirac.ac.uk). The DiRAC service at Leicester
+was funded by BEIS, UKRI and STFC capital funding and STFC
+operations grants. DiRAC is part of the UKRI Digital Research Infrastructure.
+
+DATA AVAILABILITY
+The data generated in this study are available on request.
+
+REFERENCES
+Al-Refaie A. F., Venot O., Changeat Q., Edwards B., 2022, arXiv e-prints, p.
+arXiv:2209.11203
+Alderson L., et al., 2023, Nature, 614, 664
+Alderson L., et al., 2025, AJ, 169, 142
+August P. C., Bean J. L., Zhang M., Lunine J., Xue Q., Line M., Smith P.
+C. B., 2023, ApJ, 953, L24
+Azzam A. A. A., Tennyson J., Yurchenko S. N., Naumenko O. V., 2016,
+MNRAS, 460, 4063
+Banerjee A., et al., 2024, ApJ, 975, L11
+Barber R. J., Strange J. K., Hill C., Polyansky O. L., Mellau G. C., Yurchenko
+S. N., Tennyson J., 2014, MNRAS, 437, 1828
+Barstow J. K., Aigrain S., Irwin P. G. J., Sing D. K., 2017, ApJ, 834, 50
+Batalha N. E., et al., 2017, PASP, 129, 064501
+Batalha N., et al., 2022, natashabatalha/PandExo: Release 2.0,
+doi:10.5281/zenodo.7473939
+Benneke B., et al., 2024, arXiv e-prints, p. arXiv:2403.03325
+MNRAS 000, 1–13 (2025)
+
+Borysow A., 2002, A&A, 390, 779
+Borysow A., Frommhold L., 1989, ApJ, 341, 549
+Borysow A., Frommhold L., 1990, ApJ, 348, L41
+Borysow A., Frommhold L., Moraldi M., 1989, ApJ, 336, 495
+Borysow A., Jorgensen U. G., Zheng C., 1997, A&A, 324, 185
+Borysow A., Jorgensen U. G., Fu Y., 2001, J. Quant. Spectrosc. Radiative
+Transfer, 68, 235
+Buchner J., et al., 2014, Astronomy and Astrophysics, 564, A125
+Burningham B., Marley M. S., Line M. R., Lupu R., Visscher C., Morley
+C. V., Saumon D., Freedman R., 2017, MNRAS, 470, 1177
+Chubb K. L., Tennyson J., Yurchenko S. N., 2020, MNRAS, 493, 1531
+Chubb K. L., et al., 2021, A&A, 646, A21
+Coles P. A., Yurchenko S. N., Tennyson J., 2019, MNRAS, 490, 4638
+Cooper C. S., Showman A. P., 2006, ApJ, 649, 1048
+Drummond B., et al., 2020, A&A, 636, A68
+Evans-Soma T. M., et al., 2025, Nature Astronomy, 9, 845
+Feinstein A. D., et al., 2023, Nature, 614, 670
+Feroz F., Hobson M. P., Bridges M., 2009, MNRAS, 398, 1601
+Fu G., et al., 2022, ApJ, 940, L35
+Fu G., et al., 2024, Nature, 632, 752
+Holmberg M., Madhusudhan N., 2023, MNRAS, 524, 377
+Irwin P. G. J., et al., 2008, J. Quant. Spectrosc. Radiative Transfer, 109, 1136
+Kawashima Y., Min M., 2021, A&A, 656, A90
+Kitzmann D., Stock J. W., Patzer A. B. C., 2024, MNRAS, 527, 7263
+Komacek T. D., Showman A. P., Parmentier V., 2019, ApJ, 881, 152
+Kreidberg L., et al., 2015, ApJ, 814, 66
+Lacis A. A., Oinas V., 1991, Journal of Geophysical Research: Atmospheres,
+96, 9027
+Li G., Gordon I. E., Rothman L. S., Tan Y., Hu S.-M., Kassi S., Campargue
+A., Medvedev E. S., 2015, ApJS, 216, 15
+Line M. R., et al., 2013, ApJ, 775, 137
+Lodders K., Palme H., Gail H. P., 2009, Landolt Börnstein, 4B, 712
+
+Disequilibrium assumption in retrieval
+Madhusudhan N., Seager S., 2009, ApJ, 707, 24
+Mang J., et al., 2026, ApJ, 1000, 98
+Miles B. E., et al., 2020, AJ, 160, 63
+Mollière P., et al., 2020, A&A, 640, A131
+Moran S. E., et al., 2023, ApJ, 948, L11
+Morley C. V., Knutson H., Line M., Fortney J. J., Thorngren D., Marley M. S.,
+Teal D., Lupu R., 2017, AJ, 153, 86
+Moses J. I., 2014, Philosophical Transactions of the Royal Society of London
+Series A, 372, 20130073
+Moses J. I., et al., 2011, ApJ, 737, 15
+Moses J. I., Tremblin P., Venot O., Miguel Y., 2022, Experimental Astronomy,
+53, 279
+Parmentier V., Guillot T., 2014, A&A, 562, A133
+Parmentier V., Showman A. P., Lian Y., 2013, A&A, 558, A91
+Parmentier V., et al., 2026, Nature Astronomy,
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Lodi L., 2018, MNRAS, 480, 2597
+Powell D., et al., 2024, Nature, 626, 979
+Radica M., et al., 2023, MNRAS, 524, 835
+Sing D. K., et al., 2024, Nature, 630, 831
+Stevenson K. B., et al., 2014, Science, 346, 838
+Taylor J., et al., 2023, MNRAS, 524, 817
+Tsai S.-M., Lyons J. R., Grosheintz L., Rimmer P. B., Kitzmann D., Heng K.,
+2017, ApJS, 228, 20
+Tsai S.-M., Kitzmann D., Lyons J. R., Mendonça J., Grimm S. L., Heng K.,
+2018, ApJ, 862, 31
+Tsai S.-M., Malik M., Kitzmann D., Lyons J. R., Fateev A., Lee E., Heng K.,
+2021, ApJ, 923, 264
+Tsai S.-M., et al., 2023, Nature, 617, 483
+Tsai S.-M., et al., 2024, ApJ, 963, 41
+Underwood D. S., Tennyson J., Yurchenko S. N., Huang X., Schwenke D. W.,
+Lee T. J., Clausen S., Fateev A., 2016, MNRAS, 459, 3890
+Venot O., Agúndez M., 2015, Experimental Astronomy, 40, 469
+Welbanks L., Madhusudhan N., 2019, AJ, 157, 206
+Welbanks L., et al., 2024, Nature, 630, 836
+Wiser L. S., Roth A., Parmentier V., Line M. R., 2026, ApJ, 997, 365
+Wogan N. F., et al., 2025, Research Notes of the American Astronomical
+Society, 9, 108
+Yang J., Alday J., Irwin P., 2024, The Journal of Open Source Software, 9,
+6874
+Yurchenko S. N., Amundsen D. S., Tennyson J., Waldmann I. P., 2017, A&A,
+605, A95
+Yurchenko S. N., Mellor T. M., Freedman R. S., Tennyson J., 2020, MNRAS,
+496, 5282
+Zamyatina M., et al., 2023, MNRAS, 519, 3129
+Zhang Z T., Zhong W., Wang W., Guo J., Tan X., Ma B., Wei R., Yu C., 2025,
+arXiv e-prints, p. arXiv:2510.21543
+Zhang M., Paragas K., Bean J. L., Yeung J., Chachan Y., Greene T. P., Lunine
+J., Deming D., 2025, AJ, 169, 38
+de Gruijter W., Tsai S.-M., Min M., Waters R., Konings T., Decin L., 2025,
+A&A, 693, A132
+
+13
+
+Value (median ±1σ)
+
+Parameter
+log Z (evidence)
+Global reduced χ2
+
+567.58 ± 0.04
+0.981
+
+Retrieved Molecular Abundances
+−2.66+0.40
+−0.75
+−5.32+0.37
+−0.66
+−3.16+0.51
+−0.84
+−9.88+1.35
+−1.31
+−7.94+1.32
+−2.46
+−6.35+0.80
+−3.11
+−9.21+1.67
+−1.70
+−3.71+0.31
+−0.55
+
+H2 O
+CO2
+CO
+CH4
+HCN
+NH3
+SO2
+H2 S
+
+TP Profile Parameters
+log κIR
+log γ1
+log γ2
+Tirr (K)
+α
+
+−3.36+0.45
+−0.39
+−2.09+1.18
+−1.17
+−2.03+1.20
+−1.17
+1021.31+62.29
+−54.70
+0.48+0.31
+−0.30
+
+Cloud and Scaling Parameters
+log Ptop
+Haze
+Power
+Rscale
+
+0.27+1.01
+−1.08
+−0.69+2.98
+−2.69
+5.50+2.75
+−2.90
++0.0020
+0.9863−0.0027
+
+Table 1. Retrieved parameters for the free-chemistry retrieval.
+
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+MNRAS 000, 1–13 (2025)
+
+

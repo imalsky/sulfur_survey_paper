@@ -1,0 +1,5534 @@
+MNRAS 000, 1–16 (2026)
+
+Preprint 20 March 2026
+
+Compiled using MNRAS LATEX style file v3.3
+
+arXiv:2603.18332v1 [astro-ph.EP] 18 Mar 2026
+
+BOWIE-ALIGN: Exploring degeneracies in the muted transmission
+spectrum of the aligned hot Jupiter NGTS-2b with NIRSpec/G395H.
+Charlotte Fairman, 1★, Hannah R. Wakeford, 1 , Alastair B. Claringbold2,3 , James Kirk 4 ,
+Eva-Maria Ahrer 5 , Daniel Thorngren 6 , Shang-Min Tsai 7 , R. A. Booth 8 , Anna B. T. Penzlin 9 ,
+Lili Alderson 10 , Duncan A. Christie 5 , M. López-Morales 11 , N. J. Mayne 12 , Annabella Meech 13 ,
+James E. Owen 4 , Vatsal Panwar 14 , Daniel Valentine 1 , Peter J. Wheatley 2,3 , Maria Zamyatina 12
+1 University of Bristol, School of Physics, HH Wills Physics Laboratory, Tyndall Avenue, Bristol, BS8 1TL
+2 Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+3 Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK
+4 Department of Physics, Imperial College London, Prince Consort Road, SW7 2AZ, London, UK
+5 Max Planck Institute for Astronomy (MPIA), Königstuhl 17, 69117 Heidelberg, Germany
+6 William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, 3400 N Charles St, Baltimore, MD 21218, USA
+7 Institute of Astronomy & Astrophysics, Academia Sinica, Taipei 10617, Taiwan
+8 School of Physics and Astronomy, University of Leeds, Leeds LS2 9JT, UK
+9 Ludwig-Maximilians-Universität München, Universitäts-Sternwarte, Scheinerstr. 1, 81679 München, Germany
+10 Department of Astronomy, Cornell University, 122 Sciences Drive, Ithaca, NY 14853, USA
+11 Space Telescope Science Institute, 3700 San Martin Drive, Baltimore MD 21218, USA
+12 Department of Physics and Astronomy, Faculty of Environment, Science and Economy, University of Exeter, Exeter EX4 4QL, UK
+13 Center for Astrophysics | Harvard & Smithsonian, 60 Garden St, Cambridge, MA 02138, USA
+14 School of Physics and Astronomy, University of Birmingham, Edgbaston, Birmingham B15 2TT, UK
+
+Accepted XXX. Received YYY; in original form ZZZ
+
+ABSTRACT
+
+We present the first atmospheric observation and characterisation of the aligned, 1468 K hot Jupiter, NGTS-2b, with one JWST
+NIRSpec/G395H transit. These observations complete the GO 3838 observing campaign of the BOWIE-ALIGN program, which
+aims to investigate the link between hot Jupiter atmospheric composition and formation history through the atmospheric analysis
+of planets orbiting F stars that are aligned and misaligned with the host stellar spin axis. The 2.84–5.18 µm spectrum shows weak
+absorption features attributed to H2 O and CO2 absorption, which our free chemistry retrievals fit with posteriors that converge
+on high mean molecular weight solutions attained through significant H2 O mixing ratios. By comparing our results to interior
+modelling, we show that some of these solutions exceed the 43.5× solar upper limit we obtained from our interior structure
+models. Such solutions are likely due to cloud-metallicity degeneracies and insufficient wavelength coverage to resolve them. We
+show that, in the case of our observations, the likelihood distribution of H2 O abundances is flat and uninformative, such that our
+retrievals are biased by the prior. Additionally, our statistically favoured atmospheric solution contains absorption from SO. The
+chemical abundances retrieved with this model are likely not astrophysically feasible and we demonstrate that the presence of
+SO is driven by only two data points. Our equilibrium chemistry retrievals hint at a subsolar C/O ratio and supersolar metallicity;
+however, we find wide posterior distributions that extend to solar values.
+Key words: exoplanets - planets and satellites: gaseous planets, atmospheres, composition - methods: observational
+
+1 INTRODUCTION
+An open question in the study of exoplanet atmospheres is how observations of present-day atmospheric composition can be used to infer
+formation history. Hot Jupiters, due to their large radii and strong
+irradiation from their host stars, provide the best opportunity for ro-
+
+★
+
+E-mail: charlotte.fairman@bristol.ac.uk
+
+© 2026 The Authors
+
+bust atmospheric characterisation through transmission spectroscopy
+(e.g., Sing et al. 2016; Kempton et al. 2017, 2018). It is unlikely that
+such planets could have formed in situ through either gravitational
+instability or core accretion (e.g., Dawson & Johnson 2018), so they
+are expected to have migrated through the disc to their present day
+location. As such, their formation location and migration history
+should impart signatures within their bulk and atmospheric compo-
+
+2
+
+C. Fairman et al.
+
+sition (e.g., Öberg et al. 2011; Madhusudhan et al. 2014; Schneider
+& Bitsch 2021; Penzlin et al. 2024).
+At first-order, a planet’s formation location relative to ice lines
+of oxygen- and carbon-rich species in its protoplanetary disc will
+affect the C/O and C/H ratios of its gaseous envelope (e.g. Öberg
+et al. 2011). However, there are higher order factors that introduce
+additional complexity to this picture, making the direct inference
+of formation history from bulk envelope composition challenging
+(e.g., Notsu et al. 2020; Mollière et al. 2022; Feinstein et al. 2025).
+Compositional changes over a protoplanetary disc’s lifetime will
+influence planetary C/O ratio, such as through the evolution of ice
+lines (Morbidelli & Raymond 2016; Eistrup et al. 2018; Owen 2020),
+inward pebble drift (Öberg & Bergin 2016; Booth et al. 2017; Bosman
+et al. 2018), and gas-phase and grain-surface reactions (Eistrup et al.
+2018; Mollière et al. 2022). Similarly, additional aspects of planet
+evolution can contribute to the final composition of the planetary
+atmosphere such as hydrodynamic escape and atmospheric mass loss
+(e.g., Malsky et al. 2023); however, hot Jupiters are massive enough
+that escape cannot alter their primordial composition (e.g., Owen &
+Wu 2016; Owen & Adams 2016).
+On inferring the composition of exoplanetary atmospheres through
+transmission spectroscopy, an additional uncertainty in linking such
+measurements to planet formation lies in whether the underlying atmospheric composition is representative of bulk composition (e.g.
+Feinstein et al. 2025). Interior modelling of giant exoplanets often assumes exoplanets to host fully convective interiors, leading to
+well mixed atmospheres (e.g., Miller & Fortney 2011; Miguel et al.
+2016; Thorngren et al. 2016). However, there is evidence that giant exoplanets may contain deep radiative zones which can inhibit
+interior-atmosphere mixing, leading to stably stratified atmospheres
+and compositional gradients (Knierim & Helled 2024a).
+Due to the complexity of planet formation processes, directly inferring formation history from the atmospheric composition of a
+single planet is not predictive. However, measuring relative trends
+between populations is less challenging and provides a more testable
+hypothesis of planet formation (Kirk et al. 2024a). (Penzlin et al.
+2024) showed the relative differences in atmospheric composition
+between populations of aligned and misaligned planets can be distinguishable, despite these complexities. This framework motivates
+the BOWIE-ALIGN survey (GO-3838, PIs Kirk & Ahrer) outlined
+in Kirk et al. (2024a), which aims to analyse a sample of eight hot
+Jupiters, half of which are aligned with their host stellar spin axis
+(| 𝜆 |< 30◦ ), whilst the other four are misaligned (| 𝜆 |> 45◦ ). The
+underlying hypothesis is that aligned planets have migrated through
+the protoplanetary disc, accreting material throughout the disc as the
+planet’s orbit shrinks (e.g., Dawson et al. 2016). Conversely, misaligned planets are thought to have formed further from their host
+star and reached their current location via high eccentricity migration
+after disc dispersal (e.g., Wu & Murray 2003; Muñoz et al. 2016).
+The sample specifically contains hot Jupiters orbiting F stars above
+the Kraft break (𝑇eff ⪆ 6200 K, Kraft 1967), marking the effective
+temperature boundary below which stellar rotation rates dramatically
+decrease (e.g., Winn et al. 2010; Albrecht et al. 2012). This means
+that the sample of planets in BOWIE-ALIGN should not be strongly
+impacted by tidal realignment as the forces are smaller for these stars
+(Dawson 2014), making the migration history between aligned and
+misaligned targets correspond to distinct migration scenarios, and
+thus differing C/O and C/H ratios.
+To date, the BOWIE-ALIGN program has presented the transmission spectrum of four planets, two aligned and two misaligned. A
+super-solar metallicity and C/O ratio consistent with solar was found
+for the misaligned planet, WASP-15b (Kirk et al. 2025), with tenMNRAS 000, 1–16 (2026)
+
+tative evidence for the presence of sulphur-based species. Aligned
+and misaligned respectively, TrES-4b (Meech et al. 2025) and HATP-30b (Claringbold et al. 2026) were both found to host sub-solar
+metallicities and C/O ratios, a composition more easily explained
+through oxygen-rich gas accretion. Finally, the transmission spectrum of the aligned planet, KELT-7b (Ahrer et al. 2025a), showed
+muted features, suggesting either a metal depleted atmosphere or the
+presence of clouds. Solar to supersolar metallicities were preferred
+for KELT-7b from equilibrium retrievals; however, C/O ratios were
+poorly constrained, making inferences to potential formation histories challenging. In this work, we complete the GO 3838 observing
+campaign with the JWST NIRSpec/G395H transmission spectrum
+of NGTS-2b. In future work (Ahrer et. al. in prep., Kirk et. al. in
+prep.), we will fold in the archival observations of the misaligned
+WASP-94Ab (Ahrer et al. 2025b) and WASP-17b (Lewis et. al. in
+prep.), and the aligned HD 149026b (Bean et al. 2023) to complete
+the eight planet BOWIE-ALIGN sample.
++0.047
+NGTS-2b is a 0.74+0.13
+−0.12 𝑀J , 1.595 −0.045 𝑅J planet with an equi+45
+librium temperature of 1468−42 K (Raynard et al. 2018), independently discovered by both Raynard et al. (2018) and Anderson et al.
+(2018, as WASP-179b). Orbiting an F5V host star (1.64+0.19
+−0.22 𝑀 ⊙ ;
++94
+1.702+0.047
+𝑅
+,
+𝑇
+=
+6478
+K,
+Raynard
+et
+al.
+2018),
+NGTS⊙
+eff
+−0.044
+−89
+2b falls into the aligned sample of planets, with a measured stellar
+obliquity through line profile tomography of 𝜆 = −11 ± 5◦ (Anderson et al. 2018). Here we present the first spectroscopic observations
+and atmospheric characterisation of NGTS-2b. In Section 2 we outline our observations and two data reduction pipelines applied to
+the measurements. In Section 3 we discuss the implications of interior structure modelling for this planet. Section 4 details our retrieval
+frameworks and their results, with the median retrieved values and
+full posterior distributions presented in Appendix B and Appendix
+C respectively. We discuss the implications of our results on the atmosphere of NGTS-2b in Section 5. Finally, in Section 6 we present
+our conclusions from this study.
+
+2 OBSERVATION AND DATA REDUCTION
+We observed one transit of NGTS-2b with the JWST NIRSpec/G395H grating on the 10th July 2024 between 03:03:47 and
+13:17:08 UT. This observation provides spectroscopy between 2.84–
+5.14µm (with a gap between the NRS1 and NRS2 detectors, spanning
+3.72–3.82µm) at an average spectral resolution of 𝑅 ∼ 2700. We carried out the observation using the Bright Object Time Series (BOTS)
+mode, using the F290LP filter, SUB2048 subarray, and NRSRAPID
+readout pattern. The observation lasted 10.22 hours, with a total of
+706 integrations and 48 groups per integration.
+We used two data reduction pipelines (ExoTiC-JEDI and
+Tiberius) to assess our data quality and test how robust the resultant planetary transmission spectrum was to decisions made in
+the analysis of the data. We detail each of these processes below and
+discuss their comparative spectra in section 2.3.
+2.1 ExoTiC-JEDI reduction
+To produce integration images from our raw uncal files, we employ
+Stage 1 of the ExoTiC-JEDI pipeline (Alderson et al. 2022), which
+wraps features of the jwst pipeline (v1.15.1) with custom functions
+and has been used in a number of previous datasets (e.g., May &
+MacDonald et al. 2023; Alderson et al. 2023, 2024; Scarsdale et al.
+2024; Ahrer et al. 2025a). We first apply a custom bias subtraction over the default jwst pipeline bias correction. This generates a
+
+BOWIE-ALIGN: NGTS-2b
+
+3
+
+Table 1. Fitted system parameters of NGTS-2b from the NIRSpec/G395H NRS1 and NRS2 white light curves. We present the results
+from two independent reductions with ExoTiC-JEDI and Tiberius.
+
+Literature Value
+
+𝑅 𝑝 /𝑅∗
+
+𝑎/𝑅∗
+
+𝑇0 (BJD)
+
+𝑖 (◦ )
+
+∗
+0.09619+0.00114
+−0.00088
+
+8.0 ± 0.4†
+
+-
+
+†
+88.5+1.0
+−1.2
+
+ExoTiC-JEDI
+
+NRS1
+NRS2
+Weighted Mean
+
+0.099300 ± 0.000064
+0.098894 ± 0.000077
+0.099136 ± 0.000070
+
+7.718 ± 0.029
+7.708 ± 0.036
+7.714 ± 0.033
+
+60501.389230 ± 0.000035
+60501.389199 ± 0.000043
+60501.389218 ± 0.000039
+
+87.321 ± 0.079
+87.290 ± 0.096
+87.308 ± 0.088
+
+Tiberius
+
+NRS1
+NRS2
+Weighted Mean
+
+0.099446 ± 0.000059
+0.099030 ± 0.000077
+0.099292 ± 0.000047
+
+7.721 ± 0.028
+7.689 ± 0.036
+7.709 ± 0.022
+
+60501.389237 ± 0.000033
+60501.389218 ± 0.000043
+60501.389230 ± 0.000026
+
+87.311 ± 0.075
+87.220 ± 0.095
+87.276 ± 0.059
+
+* Values from Raynard et al. (2018)
+
+† Values from Kokori et al. (2023)
+
+pseudo bias image, representing the median pixel value of the first
+group across all integrations. This image is then subtracted from all
+groups in the observation. Default jwst routines are implemented
+to perform the linearity, dark current, and saturation corrections. To
+identify any persisting nonlinearity in the group level ramps due to
+offsets between subsequent groups, we apply a jump step threshold
+of 15𝜎.
+Before fitting the ramps, we perform a custom group level 1/ 𝑓
+noise correction. To isolate the trace, a mask spanning 15 𝜎 from the
+expected trace position is created. For each cross-dispersion column
+in a group image, the median of the remaining background region is
+evaluated and subtracted. A standard linear ramp is then fit to each
+integration using least-squares minimization, from which the mean
+count rate for each integration is evaluated. We obtain the DQ flag
+array and 2D wavelength map from the jwst pipeline for use in the
+data cleaning and light curve extraction of ExoTiC-JEDI Stage 2,
+described below.
+An initial trimming of the data along the dispersion direction is
+performed to isolate the trace on each detector; the first 500 and 5
+columns are removed from NRS1 and NRS2, respectively. We replace pixels flagged as do not use, dead, hot, low quantum efficiency
+and no gain value by the jwst pipeline with the median of a 4-pixel
+window on either side along the dispersion direction. Pixels that are
+not flagged by the DQ array or picked up in later cleaning that we
+identify as contaminants are added to the DQ array for replacement.
+For NRS1, we flag a single pixel at (1500, 27) and for NRS2, three
+hot pixels with no DQ flag ((87, 15), (845,17), (1203,21)) are identified and replaced during cleaning. However, residual contamination
+within the surrounding pixels still remains, so we mask these pixels
+along with their immediate vertical and horizontal neighbours.
+Next, to identify temporal outliers, we search through the time
+domain with a window size of 10 pixels, identifying outlying pixels
+greater than an 𝑛-𝜎 threshold to replace with the median window
+value. To distinguish between the stellar signal and background noise,
+we optimized the sigma significance at which we clean temporal
+outliers by identifying where the standard deviation at which the
+number of outliers found by the 𝑛-𝜎 threshold deviates from a linear
+least squares fit by 0.05 𝜎, on five points spanning thresholds of 25
+to 16 𝜎. This led to the adoption of thresholds of 12 and 15 𝜎 for
+NRS1 and NRS2 respectively, representing 0.080% and 0.085% of
+the total pixels on each detector.
+Subsequent cleaning of spatial outliers along the dispersion direction was then performed. A fourth order polynomial was fit across a
+search window of 60 pixels with any pixels falling outside 6𝜎 flagged
+
+as outliers. The identified pixels were replaced with the median value
+calculated from 4-pixel windows adjacent to each point. This polynomial fitting is repeated until no more outlying pixels are flagged.
+In total, 14587 pixels (0.042%) were identified as outliers in NRS1
+and 37595 pixels (0.108%) in NRS2.
+With the cleaned data cube, we locate the centre of the spectral
+trace by fitting each spatial column with a Gaussian. For later spectral
+extraction, the aperture of the trace is optimised to 3.5 FWHM (an
+average of 4.96 pixels in NRS1 and 5.52 pixels in NRS2) to maximise
+the post transit precision of the raw light curve. The trace width is
+smoothed with a median filter window of 5 pixels before the trace
+position and trace width are fit with fourth-order polynomials to
+define the extraction aperture. An additional 1/f noise destriping
+is implemented at this stage, isolating the background with aperture
+buffers 7.5 and 5.5 pixels above below the upper and lower extraction
+boundaries for NRS1 (7 and 5 pixels for NRS2). The median of this
+background region is subtracted from the signal in each column.
+We perform an intrapixel extraction to obtain our 1D stellar spectra. These spectra are cross-correlated with the median unshifted
+spectrum to determine the x- and y-pixel positional shifts on the
+detector as a function of time.
+We produce broadband light curves for NRS1 and NRS2 spanning
+wavelengths of 2.814–3.717µm and 3.814–5.111µm, to which we
+fit a two-component astrophysical and noise model. The astrophysical component utilizes the batman light curve package (Kreidberg
+2015), where we fit for the system parameters: the ratio of the planet
+radius to stellar radius (𝑅 𝑝 /𝑅∗ ), orbital semi-major axis (𝑎), inclination (𝑖), and mid transit time (𝑡0 ). We fix the period to 4.511123 days
+(Kokori et al. 2023) and adopt zero eccentricity based on the transit
+fitting of Raynard et al. (2018). Our systematic model takes the form
+𝑆(𝜆) = 𝑠0 + (𝑠1 𝑥 𝑠 |𝑦 𝑠 |) + (𝑠2 𝑡),
+where 𝑥 𝑠 is the shift of the trace position in the dispersion direction
+and |𝑦 𝑠 | is the absolute positional shift of the trace in the cross dispersion direction. The coefficients 𝑠0 , 𝑠1 and 𝑠2 are fitted coefficients.
+A number of additional systematic models were tested, with limited impact on the out of transit residuals and resultant transmission
+spectrum. We use a fixed 4-parameter nonlinear limb-darkening law
+calculated by the ExoTiC-LD package (Grant & Wakeford 2024). The
+stellar parameters log 𝑔, [Fe/H] and 𝑇eff are adopted from the nearest
+grid point of the Stagger 3D stellar models (Magic et al. 2015) to the
+metallicity ([Fe/H] = −0.06 ), effective temperature (𝑇eff = 6478 K)
+and surface gravity (log 𝑔 = 4.197) found in Raynard et al. (2018).
+The best fit parameters are determined using (LevenbergMNRAS 000, 1–16 (2026)
+
+C. Fairman et al.
+
+1.0000
+
+500
+
+0.9975
+
+0
+
+Residuals (ppm)
+
+Normalised flux
+
+4
+
+0.9950
+0.9925
+0.9900
+0.9875
+
+model
+NRS2
+NRS1
+
+500
+1000
+1500
+
+0.1
+0.2
+0.3
+Planetary phase
+
+0.1
+0.2
+0.3
+Planetary phase
+
+Figure 1. NGTS-2b broadband transit light curves (left) and residuals (right) from NRS1 and NRS2 using the ExoTiC-JEDI reduction. Data from the different
+detectors are offset for clarity.
+
+Relative RMS
+
+1
+
+0.1
+
+NRS1
+NRS2
+Spectroscopic light curves
+expected noise
+1
+
+10
+
+N bins
+
+50
+
+Figure 2. Binned residual plot for our ExoTiC-JEDI reduction across all spectroscopic light curves (grey) and broad band light curves for NRS1 (green)
+and NRS2 (blue). The dashed yellow line shows the expected noise properties
+as the residuals are binned down. This demonstrates that our data aligns with
+the expectation and is not impacted by unaccounted for red noise in the data.
+
+Marquadt) L-M least-squares minimisation (Virtanen et al. 2020).
+This fitting is performed twice: initially to produce error inflation
+values such that the best fit model has a 𝜒𝜈2 = 1, and then again on
+the rescaled flux uncertainty errors. The fitted broadband light curve
+parameters are presented in Table 1 and the broadband light curves
+and their residuals are shown in Figure 1.
+For the spectroscopic light curves, we bin the data at resolutions
+of 𝑅 = 100 and 𝑅 = 400. We fit for 𝑅 𝑝 /𝑅∗ whilst fixing 𝑎, 𝑖 and 𝑡 0 to
+the broadband light curve values, using the same method and error
+inflation as above. Figure 2 shows that each of our light curves bin
+down to the expected noise level, thus indicating that we do not
+have any remaining uncorrelated (‘red’) noise in our data. The final
+transmission spectra for each resolution are plotted in Figure 3.
+
+2.2 Tiberius reduction
+For a second reduction of the data, we used the Tiberius data
+reduction package (Kirk et al. 2017, 2021) which has been used in a
+MNRAS 000, 1–16 (2026)
+
+number of studies of JWST data to date (e.g., Esparza-Borges et al.
+2023; Kirk et al. 2024b; Powell et al. 2024). Our reduction of the
+NGTS-2b data proceeded in an identical way to that of the other
+BOWIE-ALIGN targets (e.g., WASP-15b Kirk et al. 2025). We did
+this to ensure one uniform reduction approach threading throughout
+all BOWIE-ALIGN analyses.
+A detailed description of this process is given in Kirk et al.
+(2025). In brief, we run stage 1 of the jwst pipeline (v1.8.2) on the
+gainscalestep.fits files, skip the jump_step, and perform our
+own 1/f noise correction. We then create our own bad pixel mask and
+flag and replace outliers in the pixel time-series. Finally, we extract
+the stellar spectra between rows 608–2044 (zero indexed) for NRS1
+and rows 3–2043 for NRS2, using standard aperture photometry with
+a fixed aperture full width of 8 pixels.
+With the stellar spectra in hand, we create the spectroscopic light
+curves using two different binning schemes at spectral resolutions of
+𝑅 = 100 and 𝑅 = 400. These are the same bins as used in our other
+BOWIE-ALIGN analyses.
+To fit our transit light curves, we adopt the same approach as
+for our other BOWIE-ALIGN analyses. Specifically, our transit light
+curve models comprise a quadratically limb-darkened analytic transit
+model (implemented through batman, Kreidberg 2015) multiplied
+by a linear-in-time polynomial to capture systematic noise in the data.
+We chose this approach to be consistent our other analyses with the
+goal of mitigating biases when we come to compare the spectra from
+each of our targets.
+For the white light curves, the free parameters of our model were
+the planet’s time of mid-transit 𝑇0 , inclination 𝑖, scaled semi-major
+axis 𝑎/𝑅★, ratio of planet-to-star radii 𝑅 𝑃 /𝑅★, and the two parameters
+of our linear polynomial 𝑐 1 , 𝑐 2 . We held the planet’s orbital period
+fixed to 4.5111230 d (Kokori et al. 2023) and its eccentricity to 0
+(Raynard et al. 2018). Similar to our other Tiberius analyses of
+BOWIE-ALIGN targets, we also fixed both quadratic limb darkening
+coefficients, 𝑢 1 and 𝑢 2 , to values derived from ExoTiC-LD (Grant &
+Wakeford 2024) using the 3D Stagger grid (Magic et al. 2015) and
+the same stellar parameters as in our ExoTiC-JEDI reduction.
+We used a L-M algorithm implemented through scipy (Virtanen
+et al. 2020) to determine the best-fitting parameters and associated
+1𝜎 uncertainties. We did this in two iterations. The first iteration was
+used to rescale the photometric uncertainties to give 𝜒𝜈2 = 1. The
+second iteration was used to determine our final parameter values
+and uncertainties. Following the white light curve fits, we fitted our
+spectroscopic light curves following the same approach. However, we
+
+BOWIE-ALIGN: NGTS-2b
+×10−2
+
+×10−2
+
+1.02
+
+1.04
+1.02
+
+1.00
+
+1.00
+0.98
+
+0.98
+
+0.96
+0.96
+0.94
+
+Transit Depth
+JEDI - Tiberius (σ)
+
+Transit Depth (Rp/R * )2
+
+5
+
+0.94
+0.92
+
+Tiberius
+Exo-TiC JEDI
+3.0
+
+3.5
+
+0.90
+4.0
+
+4.5
+
+5.0
+
+1
+
+Tiberius
+ExoTiC JEDI
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+3.0
+
+3.5
+4.0
+4.5
+Wavelength (μm)
+
+5.0
+
+1
+
+0
+
+0
+−1
+
+−1
+3.0
+
+3.5
+4.0
+4.5
+Wavelength (μm)
+
+5.0
+
+Figure 3. NGTS-2b transmission spectra from JWST NIRSpec/G395H at 𝑅 = 100 (left) and 𝑅 = 400 (right) using two different reduction pipelines (ExoTiC-JEDI
+in green and Tiberius in purple). Bottom plots show the residuals between the two pipelines are in very good agreement within the 1𝜎 bounds, which are
+shown by the dashed lines.
+
+fixed the system parameters (𝑇0 , 𝑖 and 𝑎/𝑅★) to the weighted mean
+values from the NRS1 and NRS2 white light curve fits. These values
+are given in Table 1. Upon the completion of these fits we obtained
+the planet’s transmission spectrum which is plotted in Figure 3.
+
+2.3 The transmission spectrum
+We show a comparison of our two reductions in Figure 3. Overall, our
+results are well within one-sigma of each other, with small differences
+in the 𝑅 = 100 spectra between 4.2–4.8 µm, where the ExoTiC-JEDI
+datapoints consistently sit at higher transit depths than the Tiberius
+ata. All of our tests at the reduction level demonstrate that the data are
+robust to the reduction method used. However, as with the previous
+BOWIE-ALIGN targets, we test our models in the following sections
+on each reduction to assess the implications on the interpretation of
+this planet’s atmosphere.
+
+3 INTERIOR STRUCTURE MODELS
+To contextualize and constrain the atmospheric models, we first
+model the interior of the planet. In the first BOWIE-ALIGN paper,
+retrievals were drawn to high mean molecular weights, and interior
+structure models were implemented to provide more informed priors. We utilise the same approach here. A priori, we would expect a
+planet of this mass and equilibrium temperature to comprise roughly
+20% metals by mass (Thorngren et al. 2016) and possess a radius of
+1.33 𝑅J (via Thorngren et al. 2021). The planet is substantially larger
+than this (𝑅p ∼ 1.6 𝑅J ), suggesting that the planet either has a hotter
+or more metal poor interior than comparable planets.
+Using the Bayesian retrieval method of Thorngren & Fortney
+(2019), we fit interior structure models to NGTS-2b’s observed mass,
+radius, and age, accounting for observational uncertainties and fixing incident stellar flux (1.69 × 109 erg s−1 cm−2 ), calculated from
+𝑅 = 400 reduction. The resulting posterior is shown in Figure 4. The
+
+Figure 4. The posterior distribution of our interior structure modelling parameters: mass (𝑀J ), metallicity, log heating efficiency, and age. The parameters used in the model are listed in the figure. We infer a metallicity of
+𝑍p = 0.15 ± 0.04, below average for this mass but well within the natural
+dispersion seen in (Thorngren et al. 2016). Converting this to a number ratio
+and assuming the limiting fully-mixed case, we obtain an upper-limit on the
+atmospheric metallicity of 43.5 ×Solar.
+
+additional parameter 𝜖 accounts for the anomalous hot Jupiter heating as the base-10 log of the fraction of incident flux injected into
+the interior of the planet, following (Thorngren & Fortney 2018) – it
+must be a parameter to account for the uncertainty in the flux-heating
+relationship.
+MNRAS 000, 1–16 (2026)
+
+6
+
+C. Fairman et al.
+
+We find that the planet is likely slightly more metal poor than
+comparable planets at 𝑍p = 0.15±0.04. Note that these uncertainties
+account only for observational error, not possible modelling error.
+An upper limit on the atmospheric metallicity may be derived from
+this as the limiting case of a fully mixed planet (Thorngren & Fortney
+2019), shown in the top right of Figure 4 as a number ratio (× solar).
+This yields a 95% upper limit on the atmospheric metallicity of
+43.5 × solar, where our solar value is defined as the number ratio for
+metals to hydrogen of 0.104%.
+
+4 RETRIEVAL MODELLING
+Taking the ExoTiC-JEDI 𝑅 = 400 reduction as our primary spectrum for analysis, we conduct a retrieval exploration of the chemical inventory and pressure-temperature (P-T) structure of NGTS-2b.
+We use v1.2 of the retrieval package POSEIDON (MacDonald &
+Madhusudhan 2017; MacDonald 2023) to run a suite of model setups with both free and equilibrium chemistry and evaluate the most
+favoured frameworks based on the data. We compare these results
+to the ExoTiC-JEDI 𝑅 = 100 spectra, and Tiberius 𝑅 = 400 and
+𝑅 = 100 spectra to assess the robustness of our solutions between
+data reductions and resolutions. We obtain an additional set of retrievals using petitRADTRANS (Mollière et al. 2019), to assess the
+robustness of the inferred atmospheric properties to modelling assumptions.
+4.1 POSEIDON set up
+We initiate a H/He dominated atmosphere with a fixed He/H volume ratio of 0.17, comprised of 100 pressure levels distributed uniformly in log space, spanning 102 –10−8 bar. The abundances of
+trace gases are assumed to be uniform in height, measured by their
+log10 𝑋 volume mixing ratios (VMRs). Our base inventory of chemical species consists of: H2 O (Polyansky et al. 2018), CO (Li et al.
+2015), CO2 (Yurchenko et al. 2020), CH4 (Yurchenko et al. 2024),
+NH3 (Coles et al. 2019) HCN (Barber et al. 2014), H2 S (Azzam
+et al. 2016), SO2 (Underwood et al. 2016), and SO (Brady et al.
+2024). To compute the radiative transfer in POSEIDON, we define
+a model wavelength grid spanning 2.6–5.2 µm at a resolution of
+𝑅 = 30 000, from which models are binned to the resolution of the
+observations and convolved with the NIRSpec/G395H transmission
+function. The parameter space is evaluated using the nested sampling
+package PyMultiNest (Buchner et al. 2014) at a resolution of 1000
+live points to obtain marginalized posterior distributions and evaluate
+model goodness-of-fit.
+The stellar and planetary parameters are fixed to the values presented in Table 2 except for log 𝑔, which is allowed to vary according
+to a Gaussian prior with a standard deviation equivalent to the measured error. The reference pressure is set at 10 bar, from which
+the radius at the reference pressure (𝑅P, ref ) is allowed to vary as a
+free parameter. Prior distributions for each model parameter are also
+specified in Table 2.
+To evaluate model complexity, we test a series of cloud
+parametrizations and P-T profiles, given the evidence indicating
+pressure-temperature profile complexity can counteract biases in atmospheric retrievals (e.g., Lueber et al. 2024; Schleich et al. 2024).
+We test (i) an isothermal, cloud-free atmosphere, (ii) an isothermal atmosphere with a homogeneous grey cloud deck, and (iii) a
+4-parameter Guillot P-T profile (Guillot 2010) with a homogeneous
+grey cloud deck. For each of the parameterisations outlined, we test
+models with and without a detector offset where NRS2 is fixed and
+MNRAS 000, 1–16 (2026)
+
+Table 2. Fixed stellar and planetary parameters, alongside prior ranges of free
+parameters used in our POSEIDON and petitRADTRANS retrieval modelling. U
+indicates a uniform prior range and N indicates a Gaussian prior, where we specify the mean and standard deviation. Note that the parameter species abundances
+in POSEIDON are defined as volume mixing ratios, whereas petitRADTRANS
+specifies mass fractions.
+Parameter
+(Fixed Parameters)
+
+POSEIDON
+
+petitRADTRANS
+
+(Raynard et al. 2018)
+
+𝑅∗ (𝑅⊙ )
+T∗ (K)
+log 𝑔∗ (cgs)
+[Fe/H] ∗
+𝑀P (𝑀J )
+𝑅P (𝑅J )
+
+1.702
+6478
+4.197
+-0.06
+0.74
+1.595
+
+(Priors)
+𝑅Pref (𝑅P )
+log 𝑔
+𝑇 (K)
+log Pcloud (bar)
+
+U(0.85, 1.15)
+N(2.858, 0.026)𝑎
+U(400, 2300)
+U(-7, 2)
+
+U(0.8, 2.2)
+N(2.858, 0.026)𝑎
+U(500, 3000)
+U(-6, 2)
+
+𝛿rel (ppm)
+
+U(-1000, 1000)
+
+U(-200, 200)
+
+[M/H]
+C/O
+
+U(-1, 1.7)𝑏
+U (0.2, 1.2)
+
+U(-2, 3)
+U (0.1, 1.5)
+
+(Free Chemistry)
+log 𝑋
+
+VMR
+U(-12, -1)
+
+Mass Fraction
+U(-12, -0.5)
+
+(Equilibrium Chemistry)
+
+𝑎 log 𝑔 and log 𝑔
+err are calculated from the 𝑀P and 𝑅P fixed parameter values.
+𝑏 A prior range of U(-1, 3) is initially explored. Due to the presence of a high
+
+metallicity mode, the upper prior limit is restricted to 50× solar ([M/H] = 1.7).
+
+NRS1 is allowed to vary with a uniform prior. From our retrievals,
+we find the inclusion of SO opacity critically changes the retrieved
+atmosphere (see section 4.3), so these tests are performed on models
+both including and excluding SO as a trace species.
+Of these six model variations, for atmospheres with and without
+SO, the greatest difference in the log evidence between models is 2.25
+and 1.06 respectively. For models with only one difference in parameterisation (e.g. a different P-T profile), the difference generally falls
+close to, but below one, such that no model is statistically favoured
+over any other (Trotta 2008). From these permutations, we default
+to the highest evidence model as our base model for the atmosphere
+with SO (Model I); this is an isothermal cloud-free atmosphere with
+offsets. For the atmosphere without SO (Model II), we select an
+isothermal atmosphere with grey cloud opacity and an offset. Despite the cloud-free model providing a marginally higher evidence of
+fit, when including a cloud deck, the cloud pressure posteriors remain
+unconstrained. Therefore, we cannot state that this is a cloud-free atmosphere based on these data alone and consequently, we include a
+grey cloud deck to show the degeneracy and limits of cloud detection
+with this wavelength coverage. We note that the retrieved Guillot profiles retrieve consistent temperatures with isothermal profiles within
+the regions probed by transmission spectroscopy and therefore use
+the isothermal profile to reduce the number of fit parameters. The
+retrieved transmission spectra and posterior distributions of Models
+I and II are displayed in Figure 5.
+To apply equilibrium retrievals, we modify the free retrieval setup
+by reducing the minimum pressure of the atmosphere grid to 10−7
+
+BOWIE-ALIGN: NGTS-2b
+
+Transit Depth (RP/Rs)2
+
+1.04 ×10
+
+2
+
+POSEIDON
+Model I (with SO)
+logZ = 1802.12, 2 = 1.18
+Model II (without SO)
+logZ = 1799.20, 2 = 1.20
+Model II ( <3)
+logZ = 1797.72, 2 = 1.23
+
+1.02
+1.00
+0.98
+
+petitRADTRANS
+Model A (With SO)
+logZ = 1801.1, 2 = 1.15
+Model B (Without SO)
+logZ = 1800.5, 2 = 1.39
+
+0.96
+0.94
+
+3.0
+
+3.5
+
+1000
+
+2000
+
+10
+
+log HCN
+
+5
+
+5
+
+10
+
+log H2S
+
+10
+
+5
+
+4.0
+
+4.5
+
+log CO
+
+log CO2
+
+Wavelength ( m)
+
+log H2O
+
+T (K)
+
+10
+
+7
+
+5
+
+10
+
+log SO2
+
+10
+
+5
+
+5.0
+
+5
+
+log SO
+
+10
+
+5
+
+log CH4
+
+10
+
+log NH3
+
+5
+
+10
+
+log Pcloud
+
+5
+
+5
+rel
+
+0
+
+100
+
+0
+
+100
+
+Figure 5. Free chemistry retrievals on the ExoTiC-JEDI 𝑅 = 400 spectrum for the three models tested with POSEIDON (Models I–III) and two models tested
+with petitRADTRANS (Models A and B). Model I and Model A including SO opacity (purple and pink). Model II and Model B excluding SO opacity (blue
+and orange). Model II excluding SO opacity and limiting the mean molecular weight to µ < 3 (light green). While Model I statistically favoured (Δ log 𝑍 = 5)
+over Model II (µ < 3), we discuss the astrophysical likelihood of the retrieved abundance of SO in Section 5.1, and the role of the mean molecular weight
+in Section 5.2. We note that due to POSEIDON and petitRADTRANS retrieving offsets for NRS1 and NRS2 respectively, the petitRADTRANS offset has been
+inverted to directly compare to the POSEIDON retrieved value.
+
+bar (the minimum pressure of the Fastchem (Stock et al. 2018,
+2022) equilibrium chemistry grid implemented within POSEIDON).
+We include the trace species H2 O, CO, CO2 , CH4 , NH3 , HCN, H2 S
+and SO2 . SO is not included as it is not present in the Fastchem
+grid. Metallicity and C/O are allowed to vary as free parameters (see
+Table 2 for prior ranges) where the C/H ratio is derived from the O/H
+and C/O ratios. We find no evidence to support the inclusion of a P-T
+profile more complex than isothermal, leading to a seven parameter
+retrieval with a grey cloud deck and offset between NRS1 and NRS2.
+
+4.2 petitRADTRANS set up
+Following the analysis method outlined for the BOWIE-ALIGN survey (Kirk et al. 2024a), we perform an additional set of independent
+retrievals using the petitRADTRANS (v3.1.3, Mollière et al. 2019;
+Nasedkin et al. 2024; Blain et al. 2024) package, with a setup similar
+to that used for other BOWIE-ALIGN targets including WASP-15b
+(Kirk et al. 2025) and TrES-4b (Meech et al. 2025). petitRADTRANS
+uses Bayesian nested sampling from pyMultiNest (Buchner et al.
+2014) to explore the parameter space of model transmission spectra.
+We use free, equilibrium, and hybrid chemistry retrieval set-ups on
+
+both the ExoTiC-JEDI and Tiberius data reductions at 𝑅 = 100
+and 𝑅 = 400.
+For the radiative transfer calculations of model transmission spectra, we use 𝑅 = 1,000 correlated-𝑘 line opacities from CO (Rothman
+et al. 2010), H2S (Azzam et al. 2016), SO2 (Underwood et al. 2016),
+CH4 (Yurchenko et al. 2024), H2O (Polyansky et al. 2018), NH3
+(Coles et al. 2019), CO2 (Yurchenko et al. 2020), HCN (Barber et al.
+2014), and SO (Brady et al. 2024), plus Rayleigh scattering from
+H2 and He, and collisionally-induced absorption from H2 H2 and
+H2 He (Borysow et al. 1988, 2001; Borysow 2002). We perform the
+calculation over 100 equally log-spaced pressure layers from 10−6 to
+102 bar, with the stellar radius fixed to 1.702 𝑅 ⊙ from Raynard et al.
+(2018), and the reference radius set at a pressure of 1 mbar.
+We use an isothermal temperature-pressure profile with a wide
+uniform prior on isotherm temperature of 500–3000 K, a uniform
+prior on reference radius of 0.8–2.2 𝑅J , and a Gaussian prior on the
+gravity calculated from the mass and radius presented in Raynard
+et al. (2018). We use a grey cloud deck with a log-uniform prior on
+cloud-top pressure from 10−6 to 102 bar (any altitude in the modelled
+atmosphere) to parametrize the impact of aerosols. We permit for an
+offset between the detectors in our retrievals, with a uniform prior of
+MNRAS 000, 1–16 (2026)
+
+Tiberius R=100
+
+Tiberius R=400 ExoTiC-JEDI R=100 ExoTiC-JEDI R=400
+
+8
+
+C. Fairman et al.
+
+43.5 Z
+
+4
+
+Model I (SO)
+Model II
+Model II ( <3)
+
+2
+0
+2
+log[M/H]
+43.5 Z
+
+2
+
+2
+
+4
+
+0
+2
+log[M/H]
+43.5 Z
+
+6
+
+4
+
+8
+
+6
+
+Table 3. Detection significances of H2 O, CO, CO2 , and SO on the
+ExoTiC-JEDI R=400 reduction. We report the Bayes factor as log10 B1,2 ,
+where a value between 1-2 indicates strong evidence, and values > 2 indicate
+decisive evidence in favour models including the given species following the
+categorisation in Kass & Rafferty (1995). Corresponding sigma significances
+are computed using equation 9 of Thorngren et al. (2025). No other species
+tested show detection significances greater than 1𝜎. Given the lack of physical plausibility of Models I and II, and the strict prior imposed on Model II
+(𝜇 < 3), we caution the reader against quoting these significances without
+appropriate context.
+Retrieval
+H2 O
+POSEIDON 𝑅=400 B1,2
+
+𝜎
+
+CO
+B1,2
+
+𝜎
+
+CO2
+B1,2
+
+𝜎
+
+SO
+B1,2
+
+𝜎
+
+Model I (SO)
+Model II
+Model II (𝜇 < 3)
+
+2.3
+2.8
+4.0
+
+0.02
+0.30
+0.53
+
+0.7
+1.8
+1.2
+
+1.19
+5.59
+5.80
+
+1.9
+5.4
+4.8
+
+1.32
+-
+
+2.0
+-
+
+1.61
+1.15
+4.16
+
+4.3 Free chemistry results
+
+2
+
+2
+
+0
+log[M/H]
+43.5 Z
+
+2
+
+0
+log[M/H]
+
+2
+
+3
+
+4
+
+5
+
+3
+4
+mean molecular weight,
+
+Figure 6. Probability density histograms comparing each of our three free
+chemistry POSEIDON models by retrieved metallicity and mean molecular
+weight across our two resolutions and two reductions. Across both resolutions
+and reductions we find similar results in each of our models, with the exception
+of ExoTiC-JEDI 𝑅 = 400 which shows a multi-modal solution for Model II
+in both metallicity and µ.
+
+up to 200 ppm in either direction. Our full retrieval priors are outlined
+in Table 2.
+In our free chemistry retrievals, the abundances of CH4, H2O, CO,
+CO2, H2S, SO2, and SO, are free parameters (Model A), with a wide
+log-uniform prior on mass fraction from 10−12 to 10−0.5 , and the remaining atmosphere assumed to be a solar mixture of H2 and He. We
+also include retrievals without SO on the 𝑅 = 400 spectra (Model B).
+In our equilibrium chemistry retrievals, the atmospheric abundances
+of H2, He, CH4, H2O, CO2, CO, NH3, H2S, and HCN are set by
+equilibrium chemistry calculated given the temperature, C/O ratio,
+and metallicity in each pressure layer. The C/O ratio and metallicity
+are free parameters with wide, log-uniform priors of 0.1–1.5, and
+10−2 to 103 × solar respectively. The equilibrium parameterisation
+used by petitRADTRANS fixes the C/H ratio based on the metallicity, relative to solar (Asplund et al. 2009), with the O/H ratio set by
+the C/H ratio divided by the C/O ratio. Our hybrid chemistry set-up
+combines these two approaches, using equilibrium chemistry for all
+non-sulphur-bearing species, while the abundances of H2S, SO2, and
+SO are free parameters. This permits a broadly equilibrium chemistry interpretation, while also allowing the sulphur species to freely
+vary, potentially capturing the effects of photochemical creation of
+SO2 and SO and depletion of H2S, or primordial enhancement or
+depletion of the O/S ratio.
+MNRAS 000, 1–16 (2026)
+
+Model I: For our POSEIDON models including SO opacity, we
+find weak evidence of absorption from H2 O, CO2 and SO (Figure 5). We retrieve an extremely sulphur-enriched atmosphere,
+with a median retrieved abundance from the 𝑅 = 400 retrieval of
+log 𝑋SO = −2.73+0.57
+−0.77 , despite finding no evidence for SO2 opacity (see Discussion 5.1). Comparatively, the median abundances
+of log 𝑋H2 O = −3.51+0.73
+and log 𝑋CO2 = −7.38+0.94
+−0.81 , align more
+−0.67
+closely with solar equilibrium expectations. The retrieved temperature of 𝑇 = 633+93
+K is significantly lower than the planetary equi−65
+librium temperature of 1468 K (we discuss this further in Section
+5.1), marking a cold, sulphur-rich atmosphere with a metallicity of
+3.16+8.86
+× solar. Comparing the Bayesian evidence between Model
+−2.59
+I and II (with and without SO), we find the presence of SO is statistically favoured at a significance of 2.0𝜎, with a 𝜒𝜈2 of 1.18 (Tables 3,
+B2). This does not indicate a robust detection, and it is important to
+interpret the results of free chemistry retrievals, which lack underlying physical motivation, with caution. To this effect, we interrogate
+why such an atmosphere can provide a good fit to the data, and the
+plausibility of a sulphur enriched, low temperature atmosphere in
+section 5.1.
+Across the remaining reductions (ExoTiC-JEDI 𝑅 = 100,
+Tiberius 𝑅 = 400 and 𝑅 = 100), the retrieved parameters are consistent to within 1𝜎 (Tables B2 and B1), although the Tiberius
+𝑅 = 400 spectrum finds a high abundance H2 O and CO2 mode. Similarly, the petitRADTRANS retrievals (e.g., Model A, Figure 5) on
+all four reductions converge on the same high SO abundance, low
+temperature solution, with no evidence for cloud opacity, with a 2𝜎
+upper limit of 10 mbar.
+Model II: Removing SO from the POSEIDON retrieval set-up leads
+to a high mean molecular weight atmosphere, driven by high abun+2.09
+dance modes of log 𝑋H2 O = −1.33+0.25
+−1.39 and log 𝑋CO2 = −3.15 −1.33
+which converge on the upper prior bounds. This leads to a median
+metallicity of 65+219
+−49 × solar with 72% of the posterior distribution
+falling above the 95% upper metallicity limit of 43.5× solar from our
+interior structure models (see Figure 6). A temperature of 916+236
+−131 K is
+retrieved with no constraints found for the cloud pressure, and the retrieved offset shows a bimodality with peaks around 60 and 110 ppm,
+where the high mean molecular weight is more pronounced within
+the 110 ppm mode (see Figure C2). This peak occurs where CO2 replaces H2 O as the species responsible for reducing the atmospheric
+scale height through the mean molecular weight. Whilst still hosting
+
+9
+
+BOWIE-ALIGN: NGTS-2b
+T R=100
+T R=400
+J R=100
+J R=400
+
+0
+
+[M/H]
+
+1
+
+2
+
+0.2
+
+0.4
+
+0.6
+
+C/O
+
+0.8
+
+1000 1250 1500 1750 2000
+
+T (K)
+
+4
+
+2
+
+logPcloud
+
+0
+
+Probability Density
+1
+
+1.0
+
+T R=100
+T R=400
+J R=100
+J R=400
+
+Probability Density
+
+1
+
+T R=100
+T R=400
+J R=100
+J R=400
+
+Solar
+
+2
+
+(a) POSEIDON
+
+0
+
+[M/H]
+
+1
+
+2
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+C/O
+
+1.0
+
+T R=100
+T R=400
+J R=100
+J R=400
+
+Probability Density
+
+Probability Density
+
+Solar
+
+1000
+
+1500
+
+T (K)
+
+2000
+
+4
+
+2
+
+logPcloud
+
+0
+
+2
+
+(b) petitRADTRANS
+
+Figure 7. Probability density histograms for our Equilibrium POSEIDON retrievals (left) and petitRADTRANS retrievals (right) on each reduction and resolution
+of the data. For our POSEIDON retrievals, We find that all models point to a solar to super-solar metallicity and C/O abundances skewed towards low values
+(with the expection of the ExoTiC-JEDI 𝑅 = 400 reduction), and a relatively high cloud deck. For our petitRADTRANS retrievals, the metallicity spans solar
+to supersolar values with subsolar C/O ratios favoured and no constraints on the pressure level of the cloud deck.
+
+a high mean molecular weight solution due to a high H2 O abundance, the 60 ppm mode finds a CO2 log VMR of ∼ −4, producing
+an atmosphere similar to one retrieved with no offset.
+Like the ExoTiC-JEDI 𝑅 = 400 reduction, the ExoTiC-JEDI
+𝑅 = 100, and Tiberius 𝑅 = 100 and 𝑅 = 400 reductions all converge towards high mean molecular weight modes through the H2 O
+abundance, but lack the high CO2 mode that drives the larger offset
+between NRS1 and NRS2. The Tiberius 𝑅 = 400 reduction shows
+the strongest preference for a cloud deck with a median cloud pressure level of log 𝑃cloud = −2.5+1.9
+−0.7 bar. Remaining differences between retrieved parameters are minimal. This solution of a high H2 O
+abundance is also supported within the petitRADTRANS retrievals,
+where the retrieved H2 O mass fraction is equivalent to a mixing ratio
+of ∼ 4% and a total mean molecular weight of 4.4. The CO2 abundance is consistent with the POSEIDON 60 ppm offset mode, with an
+equivalent mixing ratio of log 𝑋CO2 = −4.90+0.71
+−0.87 , temperature of
++1.11 .
+914+174
+K,
+and
+cloud
+deck
+at
+log
+𝑃
+=
+−2.43
+cloud
+−0.72
+−145
+Such a preference for high abundance modes of trace gases develops by reducing the scale height of the atmosphere to fit spectral
+features via the mean molecular weight. Given the expected upper
+metallicity limit of the atmosphere from interior structure modelling,
+we restrict the allowed mean molecular weight of models within our
+retrieval to values of 𝜇 < 3 to investigate whether alternative solutions emerge.
+Model II (𝜇 < 3) - restricting the mean molecular weight:
+With an upper mean molecular weight limit of 3 placed on the
+retrieval prior, we report abundances of log 𝑋H2 O = −2.75+0.74
+,
+−1.63
++0.74 , where the inlog 𝑋CO = −3.69+1.22
+and
+log
+𝑋
+=
+−5.07
+CO2
+−3.07
+−1.73
+clusion of H2 O and CO2 are supported at significances of 4.0𝜎
+and 4.8𝜎, respectively. The retrieved isothermal temperature is
+poorly constrained, yet consistent with the equilibrium temperature
+
+at 1507+379
+−349 K and a cloud deck emerges at a median log-pressure of
+−3.63+2.72
+−0.92 . However, under this prior restriction, a bimodality exists
+in the retrieved atmosphere, driven by the presence of or lack of
+cloud in the observed spectrum. The median atmosphere is characterised by the cloudy solution, however, a cloud-free, low metallicity
+atmosphere is also allowed.
+In contrast with the additional reductions, only the ExoTiC-JEDI
+𝑅 = 400 reduction finds this bimodality between clouds and metallicity. The remaining reductions only support a high metallicity atmosphere and span a range of median temperatures, between 850–
+1000 K. Only the ExoTiC-JEDI reductions favour a high CO abundance and all reductions support the presence of cloud opacity, with
+median cloud pressure levels spanning from 10−3.6 –10−1.8 bar. Comparing the metallicity distribution of all reductions (Figure 6), only
+the ExoTiC-JEDI 𝑅 = 400 reduction appears to decay at high metallicities, although this may be an artifact of enhanced CO abundance
+replacing H2 O at high mean molecular weights. All other reductions
+can easily be seen as truncated distributions of Model II.
+Given that our abundances remained skewed towards the upper
+prior bound, our retrievals are unable to find an alternative, high
+likelihood solution from restricting the parameter space by mean
+molecular weight. Median retrieved parameters with 1𝜎 errors are
+reported for Model I and Model II (for both the unrestricted and
+restricted mean molecular weight retrievals) in Tables B1 and B2,
+along with marginalised posterior distributions in Appendix C. Detection significances, calculated using equation 9 of Thorngren et al.
+(2025), are given in Table 3. We caution the reader against quoting
+these values and detection significances outside of the context of the
+priors placed on these parameters, and plausibility of the retrieved
+solutions.
+MNRAS 000, 1–16 (2026)
+
+C. Fairman et al.
+
+Transit Depth (RP/Rs)2
+
+1.06 ×10
+1.04
+1.02
+
+2
+H2O
+CO
+CO2
+
+CH4
+HCN
+H2S
+
+Total Clouds
+Full model
+ExoTiC-JEDI, R=400
+
+1.06
+
+Transit Depth (RP/Rs)2
+
+10
+
+1.00
+0.98
+0.96
+0.94
+0.92
+0.90
+
+3.0
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+
+1.04
+
+×10 2
+
+H2O
+CO
+CO2
+
+CH4
+HCN
+H2S
+
+cloud
+Full model
+ExoTiC-JEDI, R=400
+
+1.02
+1.00
+0.98
+0.96
+0.94
+0.92
+0.90
+
+3.0
+
+(a) POSEIDON
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+
+(b) petitRADTRANS
+
+Figure 8. Spectral contributions of the median retrieved atmospheres from the POSEIDON (left) and petitRADTRANS (right) retrievals on the ExoTiC-JEDI
+𝑅=400 reduction. Although weak constraints are found from our equilibrium chemistry retrievals, the contributions show how the muting of the H2 O and CO2
+spectral features is being driven by cloud opacity in POSEIDON and H2 S opacity in petitRADTRANS.
+
+4.4 Equilibrium chemistry results
+For the POSEIDON equilibrium chemistry retrievals, we initially adopt
+wide, uninformative priors on the metallicity of U (−1, 3). However,
+this leads to a bimodal solution with a dominant, high metallicity
+mode at ∼ 200× solar for the ExoTiC-JEDI 𝑅 = 400 spectrum, where
+a wide range of cloud pressure levels are possible. However, lower
+cloud pressures (< 10−2 bar) are necessary to fit the spectrum at
+lower metallicities. This high metallicity mode is also present, albeit
+weakly, in the Tiberius 𝑅 = 400 and 𝑅 = 100 spectra. From our interior
+structure modelling, we expect the 95% upper limit on atmospheric
+metallicity to be 43.5× solar. Therefore, we adjust our prior upper
+limit to 50× solar U (−1, 1.7) to account for this.
+When applying the metallicity limited prior, our POSEIDON retrievals support a range of metallicities and C/O ratios (Figure 7),
+with the median retrieved [M/H] spanning from 3.4×–12.9× solar,
+and C/O spanning 0.38–0.61 between reductions. Despite this, all
+retrievals overlap at the 1𝜎 level due to weak constraints on the atmospheric parameters. Overall, the retrievals support the presence of
+a super-solar metallicity atmosphere, with the Tiberius reductions
+finding lower metallicities than ExoTiC-JEDI. With the exception of
+the ExoTiC-JEDI 𝑅 = 400 reduction, the remaining reductions skew
+towards lower C/O ratios, although solar C/O cannot be ruled out at
+the 1𝜎 level. The ExoTiC-JEDI 𝑅 = 400 reduction is also the highest metallicity case, marked by a higher retrieved temperature than
+the remaining reductions at 1340+191
+−219 K (compared to the Tiberius
+𝑅 = 400 reduction at 1058+175
+K).
+All reductions support the need for
+−80
+a high altitude cloud deck, with the 1𝜎 limits across retrievals spanning pressures of 10−4.15 –10−1.40 bar, to reduce the size of spectral
+features.
+Our petitRADTRANS equilibrium chemistry results are consistent between reductions, demonstrating a temperature of ∼ 1000 K,
+and the same 56 ± 20 ppm offset found in the free retrieval. Unlike
+the POSEIDON results, poor constraints are retrieved on the cloud
+deck altitude. The C/O ratio is consistently sub-solar, at 0.36+0.18
+in
+−0.16
+the ExoTiC-JEDI 𝑅 = 400 reduction and 0.29+0.17
+−0.13 in the Tiberius
+𝑅 = 400 reduction, while the metallicity varies somewhat, with the
+lowest value of [M/H] = 0.23+0.55
+−0.39 in the Tiberius 𝑅= 400 reduction and the highest value of [M/H] = 0.69+0.59
+in the ExoTiC-JEDI
+−0.46
+𝑅 = 400 reduction. This amounts to a difference of the ExoTiC-JEDI
+reduction possessing about twice the median oxygen and triple the
+MNRAS 000, 1–16 (2026)
+
+median carbon content as that suggested by the Tiberius reductions. The hybrid retrieval results closely follow their equilibrium
+counterparts, with no evidence favouring the inclusion of any of the
+three considered sulphur species of H2S, SO, or SO2.
+Figure 8 breaks down the opacity contribution of gaseous species
+and clouds in the median retrieved POSEIDON and petitRADTRANS
+spectra for the ExoTiC-JEDI 𝑅 = 400 observation. This highlights
+how the cloud deck is responsible for significant muting between
+the H2 O and CO2 features in the POSEIDON spectrum whereas
+H2 S provides opacity that creates this same muting effect in the
+petitRADTRANS spectrum.
+Finally, in Figure 9, we plot the median retrieved equilibrium mixing ratios and 1𝜎 confidence intervals from the combined POSEIDON
+posteriors of all four reductions. Overlaid are the 3𝜎 upper limits
+on the mixing ratios of chemical species without detections across
+all three POSEIDON free chemistry models (Model I, Model II and
+Model II (𝜇 < 3). For H2 O and CO2 , both of which have detection
+significances > 3𝜎 in at least one of the models (Table 3), the median
+mixing ratio and 1𝜎 errors are shown. Additionally, the 3𝜎 bounds
+are displayed for the H2 O and CO2 abundances without > 3𝜎 significances. For Model I (containing SO, circles), although the H2 O
+mixing ratio is in agreement with equilibrium chemistry within its
+1𝜎 errors, the 1𝜎 limits of CO2 are depleted relative to the retrieved
+equilibrium expectations. In contrast, CO2 is enhanced relative to
+equilibrium in Model II (triangles). The median H2 O abundance is
+also enhanced despite the 1𝜎 tail of the distribution falling within
+equilibrium expectations. The 3𝜎 bounds of the H2 O abundance
+show an unconstrained tail to the distribution, spanning the entire
+prior space. When imposing a mean molecular weight limit (Model
+II (𝜇 < 3)), H2 O and CO2 both fall within the retrieved equilibrium
+abundances although the 1𝜎 constraints span abundances beyond the
+retrieved equilibrium limits.
+
+5 DISCUSSION
+5.1 Sulphur abundance expectations
+Our SO abundance from the POSEIDON 𝑅 = 400 Model I retrieval is
+found to be log 𝑋SO = −2.73+0.57
+−0.77 , a result that is consistent across all
+reductions as well as in our pRT Model A run (see Figure 5). Given
+that it is unlikely for SO abundances to be so high (around two orders
+
+BOWIE-ALIGN: NGTS-2b
+
+10 7
+
+H2 O
+CO
+
+CO2
+CH4
+
+NH3
+H2 S
+
+10 7
+
+Pressure (bar)
+
+Pressure (bar)
+
+CO2
+CH4
+
+NH3
+H2 S
+
+SO2
+SO
+
+10 5
+
+10 5
+
+10 3
+
+10 1
+
+10 3
+
+10 1
+
+101
+
+101
+10 12
+
+H2 O
+CO
+
+11
+
+10 10
+
+10 8
+
+10 6
+logXi
+
+10 4
+
+10 2
+
+Figure 9. Chemical abundance plot showing the dominant retrieved species
+in NGTS-2b’s atmosphere. Abundances from our equilibrium retrievals are
+calculated under equilibrium chemistry assumption using Fastchem, where
+we plot the median and 1𝜎 volume mixing ratios of our retrieved species
+across the POSEIDON retrievals on all reductions. The 3𝜎 upper limits for
+CO, CH4 , NH3 and H2 S for all three POSEIDON models, retrieved on the
+ExoTiC-JEDI 𝑅 = 400 reduction, are overlaid. For species where at least one
+of the models has a detection significance > 3𝜎 (Table 3), the median mixing
+ratio and 1𝜎 errors are plotted. For Models where the species has a detection
+significance > 3𝜎, the median marker is filled yellow, for models below the
+detection significance threshold, the full 3𝜎 bounds are also overlaid. Each of
+our free chemistry models are denoted as follows: circles = Model I, triangles
+= Model II, diamonds = Model II (µ < 3).
+
+of magnitude greater than solar abundances, assuming all sulphur is
+present in SO), or for the retrieved atmospheric temperature to drop
+as low as ∼630 K, we explore why we do not expect to see significant
+SO opacity and why this model provides the best free-chemistry fit
+to the data.
+Whilst the corresponding median metallicity of 3.16+8.86
+× solar
+−2.59
+falls well within our interior structure expectations, the [S/H] is retrieved at 1.91+0.58
+−0.77 , suggesting an atmosphere that is highly sulphur
+enhanced, without significant enrichment of other species. SO is photochemically produced through the oxidation of atomic sulphur by
+OH radicals and is an intermediary species in the formation pathway
+of SO2 (Tsai et al. 2023; Zahnle et al. 2009). As such, SO and SO2
+abundances are linked. At 1000 K, abundances of the two species
+are comparable, yet as temperature increases, the relative abundance
+of SO2 to SO decreases (Tsai et al. 2021; Hobbs et al. 2021; Polman
+et al. 2022). Although quantitatively estimating this relative abundance would require photochemical modelling, with the equilibrium
+temperature range of 1000-1800 K, SO2 abundance is expected to
+follow well within two orders of magnitude of SO (Tsai et al. 2023;
+Hobbs et al. 2021). Given the retrieved VMR of SO, SO2 should
+therefore be present at observable abundances. The non-detection of
+SO2 , with a 2𝜎 upper limit of -7.49 dex, provides additional evidence
+against this atmospheric solution.
+
+10 12
+
+10 10
+
+10 8
+
+10 6
+logXi
+
+10 4
+
+10 2
+
+Figure 10. Same as Figure 9 but for steady-state abundances simulated using
+the photochemical model VULCAN. Abundances are calculated based on the
+retrieved isothermal temperature profile of 640 K from Model I. We use the
+median 3.16x solar metallicity for the corresponding median volume mixing
+ratios and 1𝜎 range of metallicity (3.16+8.86
+× solar) for the shaded region.
+−2.59
+Overlaid are our retrieved VMRs for our ExoTiC-JEDI 𝑅=400, POSEIDON
+Model I retrieval.
+
+To investigate the plausibility of the retrieved SO, we performed
+additional photochemical simulations using VULCAN (Tsai et al.
+2021). We adopted the isothermal temperature profile from Model
+I and assumed a uniform eddy diffusion coefficient of 𝐾 𝑧𝑧 =
+108 𝑐𝑚 2 𝑠 −1 for vertical mixing. As a proxy for NGTS-2, we used a
+semi-empirical stellar spectrum with 𝑇eff = 6500 K from Rugheimer
+et al. (2013). As shown in Figure 10, we find that as the temperature
+decreases below approximately 700 K to the retrieved temperature
+of Model I, SO2 starts to decline due to the lack of OH radicals
+(Tsai et al. 2023; Crossfield et al. 2025). Instead, SO becomes more
+abundant than SO2 . However, the abundance of SO remains below
+roughly 10−6 , lower than the detection limit and our retrieved SO
+abundance. Therefore, the retrieved temperature and SO abundances
+in Model I are likely not physically consistent. A full exploration
+of sulphur photochemistry expectations of NGTS-2b, along with the
+full BOWIE-ALIGN sample, will be undertaken in a follow-up paper.
+We additionally assess why our observations support this atmospheric solution, we perform a leave-one-out cross validation analysis
+on POSEIDON Model I (with SO) and Model II (without SO). The
+analysis is described in Appendix A, following the methods outlined
+in Welbanks et al. (2023). Figure A1 shows our cross validation results on the POSEIDON 𝑅 = 100 spectrum, where the two data points
+at 4.29 and 4.33 µm are responsible for the high SO abundance due
+to their low transit depths on the blue edge of the CO2 feature. These
+points are consistent between both reductions, therefore the detection is unlikely to be due to reduction level choices. Decomposing
+the retrieved spectrum of Model I (Figure A1) shows how the 4–5µm
+spectral feature is fit by the combined opacity of SO at the blue edge,
+and CO2 at the red edge. Fitting the spectral feature in this way can
+only be accomplished with a relatively low abundance of CO2 to a
+MNRAS 000, 1–16 (2026)
+
+C. Fairman et al.
+
+5.1.1 Excess absorption at 4.8 µm
+We note that a rise in the transmission spectrum occurs between
+4.8 – 4.9µm, which may be indicative of an absorption signature.
+Compared to the models we have tested, this rise in transit depths
+remains as excess absorption, which is not fit by the gaseous species
+within the models. WASP-15b showed a similar feature at 4.9 µm
+(Kirk et al. 2025), for which OCS was considered to be a leading
+candidate, with a number of caveats: the width of the OCS feature was
+broader than the observed transmission signature, chemical networks
+do not expect significant abundances of OCS at the pressures probed
+in transmission, and OCS is photochemically depleted (Tsai et al.
+2021, 2023), such that its presence is unlikely to be observed in the
+atmospheres of hot Jupiters around F type stars. The spectra from
+both NGTS-2b and WASP-15b are binned to the same wavelength
+grid, showing that, from the 𝑅 = 100 spectrum, the excess absorption
+is centred on adjacent wavelength points (4.83 µm for NGTS-2b
+and 4.88 µm for WASP-15b). We run an additional retrieval on
+the POSEIDON 𝑅 = 400 spectrum, where the model parameters are
+identical to Model II with the inclusion of OCS. From this retrieval,
+we do not find that absorption of OCS is statistically favoured (ln 𝑍 =
+1798.73). The abundance of OCS is retrieved unconstrained, with a
+3𝜎 VMR upper limit of -2.99 dex.
+
+R = 400
+
+1830
+
+(yobs| , i)
+
+high abundance of SO, but most critically, with low atmospheric temperatures. Increasing the temperature from 630 K to 1500 K quickly
+leads to the CO2 opacity dominating the SO opacity, with both spectral features becoming broader, such that their combined opacity does
+not fit the data. Given that such low limb temperatures are not expected for hot Jupiters with equilibrium temperatures around 1500
+K (e.g. Kataria et al. 2016), even if significant quantities of SO are
+present in the atmosphere of NGTS-2b, it is unlikely that SO opacity
+would be observable in the NIRSpec/G395H bandpass.
+
+1820
+1810
+7
+
+6
+
+5
+
+4
+
+3
+
+2
+
+1
+
+R = 100
+
+(yobs| , i)
+
+12
+
+500
+490
+ExoTiC-JEDI: Model II ( < 3)
+ExoTic-JEDI: Model II
+
+480
+7
+
+6
+
+5
+
+Tiberius: Model II ( < 3)
+Tiberius: Model II
+
+4
+
+logXH2O
+
+3
+
+2
+
+1
+
+Figure 11. Likelihood samples for POSEIDON Model II and II (𝜇 < 3) demonstrating the effect of the prior volume on the resultant posterior distribution.
+When we restrict the upper mean molecular weight limit to 3, the distribution
+is equally flat but truncated by the prior volume. This indicates that in both
+model set-ups the results are uninformed by the data.
+
+At high VMRs, changing the H2 O abundance has a smaller impact
+on the transit depth than at lower VMRs. As such, the total prior volume within this region is larger, leading to the oversampling of this
+region of parameter space, despite the use of the same uniform lognormal abundance priors. This leads to two main conclusions from
+our free chemistry retrievals. First, the NIRSpec/G395H observations, through a combination of precision, wavelength coverage and
+random scatter, are not sufficiently informative to confidently constrain the atmosphere. Second, we cannot rule out low probability
+solutions from our Model II retrieval results.
+
+5.2.1 Cloud-Metallicity degeneracy
+5.2 High mean molecular weight modes
+The high mean molecular weights due to high H2 O VMRs found
+in POSEIDON Model II across the reductions are not uncommon in
+retrieval analyses of hot Jupiter atmospheres (Wakeford et al. 2018;
+Lueber et al. 2024; Kirk et al. 2025), and the impact of mean molecular weight (or by proxy, metallicity) on scale height is well established
+(e.g., Goyal et al. 2019). When performing atmospheric inference
+with retrievals, the set of parameters that make up our model atmosphere ultimately influence the transit depth of the model spectrum.
+For the case of species abundances (in particular, H2 O, due to its
+high abundance and dominant spectral features in hot Jupiter atmospheres), the effect on transit depth is twofold. At low VMRs, the
+dominant effect is the strength of the absorption feature whereas at
+high VMRs, muting across all wavelengths occurs due to the mean
+molecular weight. We see that high mean molecular weights dominate our posterior distributions in Model II (Figure 6). However,
+by definition from Bayes theorem, where the posterior is the product of the likelihood and prior normalized to the evidence, we must
+consider the contribution of both the model likelihood and prior.
+When discussing the prior, we refer to the full phase space being explored by all variable parameters, which ultimately control the transit
+depth, as the total prior volume. In plotting the likelihood of samples against H2 O abundance (Figure 11), we see a flat distribution,
+indicating a more degenerate parameter space than is implied by the
+posteriors. Therefore, it must be the prior volume that is biasing the
+retrieved H2 O and CO2 abundance, given the data are uninformative.
+MNRAS 000, 1–16 (2026)
+
+Our equilibrium chemistry retrievals suggest that a lower metallicity than that inferred from free chemistry can fit the observations
+when a grey cloud opacity is present. The cloud-mean molecular
+weight degeneracy is well documented in the literature (e.g., Benneke & Seager 2013; Knutson et al. 2014), and Line & Parmentier
+(2016) showed analytically, how cloud-free, high mean molecular
+weight atmospheres can mimic solar composition atmospheres with
+inhomogeneous cloud cover. There have been many studies investigating biases in one-dimensional retrievals of synthetic multidimensional atmospheres, showing that temperature contrasts (e.g., Caldas
+et al. 2019; Pluriel et al. 2020) and aerosol coverage (e.g., Lacy
+& Burrows 2020; MacDonald et al. 2020) can bias the retrieved
+solution. Recent observational evidence of asymmetric terminators
+with cooler, cloudy morning limbs and hotter, cloud free evening
+limbs has emerged (e.g., Espinoza et al. 2024; Murphy et al. 2024,
+2025; Mukherjee et al. 2025), whereby biased metallicity from the
+terminator averaged spectrum has been inferred by NIRISS/SOSS
+observations of WASP-94Ab (Mukherjee et al. 2025). The exploration of potential asymmetries biasing our retrieval results through
+the extraction of morning and evening spectra will be covered in a
+follow up study on the full BOWIE-ALIGN sample. However, we
+do explore the effect of inhomogeneous cloud opacity by performing an additional test on Model II, adding a patchy cloud parameter,
+𝜙cloud , that encodes the fraction of the terminator where cloud opacity is present (MacDonald & Madhusudhan 2017; MacDonald et al.
+2020).
+
+BOWIE-ALIGN: NGTS-2b
+
+ExoTiC-JEDI
+R=100
+
+ExoTiC-JEDI
+R=400
+
+patchy clouds
+
+Tiberius
+R=400
+
+From our presented measurements it is clear that the H2 O abundance and cloud opacity cannot be well constrained together from
+NIRSpec/G395H alone. Whilst NIRSpec/G395H is crucial in understanding the carbon content of atmospheres (e.g, Alderson et al.
+2023), the 3–5 µm range is least impacted by cloud opacity and provides coverage of only half an H2 O absorption feature. As such, in the
+absence of strong absorption signatures, additional wavelength coverage is often necessary to confidently constrain the atmospheric composition (e.g., Verma et al. 2025) and break such cloud-abundance
+degeneracies.
+NGTS-2b has since been observed with NIRISS/SOSS in Cycle
+3 (GO 5924, PI: Sing), and from 0.38–0.7 µm with the groundbased NTT/EFOSC2 instrument (PI Ahrer). These observations
+can provide additional constraints on the H2 O abundance, with
+NIRISS/SOSS covering multiple absorption bands (Fisher et al.
+2024), and NTT data (e.g., Ahrer et al. 2022, 2023) proving additional short wavelength information crucial in constraining cloud
+opacity (Fairman et al. 2024).
+
+Model II
+
+Tiberius
+R=100
+
+We run an inhomogeneous cloud test with POSEIDON on all
+four reductions. For the Tiberius reductions and ExoTiC-JEDI
+𝑅=400 reduction, adding patchy clouds leads to H2 O and mean
+molecular weights consistent with Model II, although constraints
+on the cloud pressure level worsen (Figure 12). In contrast, the
+ExoTiC-JEDI 𝑅=400 reduction retrieves a high altitude cloud deck
++0.35
+(log 𝑃cloud = −4.42+2.56
+−1.28 ) with a coverage fraction of 0.54 −0.45 . With
+this cloud state, a lower H2 O abundance of log H2 O = −2.24+1.07
+−1.22 ,
+although a high mean molecular weight mode is still retrieved.
+These solutions have a marginally higher evidence than Model II
+for the ExoTiC-JEDI reductions and lower evidence for Tiberius.
+From this, there is insufficient evidence to support the presence of
+patchy clouds, and even in the ExoTiC-JEDI 𝑅=400 retrieval, the
+coverage fraction is poorly constrained.
+
+13
+
+4
+
+2
+
+logH2O
+
+3
+
+4
+
+mmw,
+
+5
+
+5
+
+0
+
+logPcloud
+
+0.0 0.5 1.0
+cloud
+
+Figure 12. Probability density histograms comparing the inclusion of patchy
+clouds on the Model II POSEIDON retrievals across our two resolutions and
+two reductions. The inclusion of patchy clouds only affects the retrieved
+H2 O volume mixing ratio for the ExoTiC-JEDI 𝑅=400 reduction and is not
+statistically favoured over homogeneous cloud coverage.
+
+arguments together with larger samples of planetary compositions,
+e.g., as in the BOWIE-ALIGN programme (Kirk et al. 2024a).
+5.3 Implications for planet formation
+In our analysis, we find evidence for a stellar to super-stellar atmospheric metallicity and a weak constraint of the C/O ratio of the
+planet’s atmosphere between 0.2 and 0.8. The planet’s composition
+is therefore naturally reproduced by a wide range of formation scenarios (and locations) in which the envelope is enriched by solids.
+These solids could have been, e.g., delivered during formation by
+planetesimals or pebbles (Mordasini et al. 2016; Booth et al. 2017;
+Madhusudhan et al. 2017; Penzlin et al. 2024), mixed out from the
+core (Knierim & Helled 2024b), or delivered late, e.g., by comets
+(Sainsbury-Martinez & Walsh 2024). Since sub-stellar metalliticies
+are disfavoured, we can rule out formation scenarios in which NGTS2 b’s envelope composition is dominated by gas accreted in a disc
+with sub-solar metallicity gas (e.g., some of the scenarios discussed
+in Penzlin et al. 2024). Such sub-stellar gas metallicities are frequently inferred from ALMA observations of the outer regions of
+protoplanetary discs (specifically, C/H is often depleted by a factor
+10 together with C/O ≳ 1, as discussed in Bergin et al. 2024) and
+slightly sub-solar gas metallicities are common in planet formation
+models that are based on Öberg et al. (2011). However, models with
+efficient pebble drift could explain the high metallicity of NGTS2b via the accretion of gas enriched by volatiles sublimating off of
+drifting pebbles interior to the regions constrained by ALMA (e.g.,
+Booth et al. 2017; Schneider & Bitsch 2021; Danti et al. 2023), thus
+enrichment by solids is possible but not essential. Even with these
+relatively weak constraints, the results can help strengthen statistical
+
+6 CONCLUSIONS
+This study presents the first atmospheric observations and characterisation of NGTS-2b. Using JWST NIRSpec/G395H, we measure
+the transmission from 2.84–5.18 µm using two different reduction
+pipelines, ExoTiC-JEDI and Tiberius. These pipelines produce
+consistent results well within one-sigma for both R = 100 and R = 400
+reductions. To interpret the NGTS-2b transmission spectrum, we use
+the POSEIDON and petitRADTRANS retrieval suites, finding generally
+consistent results across model frameworks, given the uncertainty in
+our retrieved parameters.
+We find that the atmosphere shows absorption features that predominantly correspond to H2 O and CO2 , however, we are unable
+to place meaningful constraints on their abundances, likely due to
+known cloud-metallicity degeneracies that cannot be resolved in this
+wavelength range given the SNR of our data. Our results converge
+on high mean molecular weight solutions, where absorption features
+are fit with high H2 O abundances influencing the scale height of
+the atmosphere. We show that such solutions are not predicated on
+higher likelihood regions of the parameter space and are therefore
+mainly influenced by the prior. In cases such as NGTS-2b, where the
+observations are generally uninformative, it is therefore important to
+exercise caution when interpreting retrieved posterior distributions.
+Whilst present across all reductions and retrievals, this high mean
+molecular weight result is amplified in the POSEIDON retrieval on
+MNRAS 000, 1–16 (2026)
+
+14
+
+C. Fairman et al.
+
+the ExoTiC-JEDI 𝑅 = 400 reduction, likely a combination of both
+reduction choices and retrieval parameterisation.
+Using interior structure models, we find that atmospheres with
+metallicities greater than 43.5× solar are not expected. Placing a restriction on the mean molecular weight of our retrieval, we find more
+astrophysically plausible solutions. Nevertheless, we are still limited
+in our interpretation of the planet beyond H2 O and CO2 identification due to our priors restricting the posterior distributions, which
+maintain the same underlying distribution as when no restriction is
+placed on the mean molecular weight.
+The data shows hints of favouring solutions with the presence of
+SO at a significance of 2𝜎. However, we show that the abundances
+retrieved are likely not physically feasible, given the recovered metallicity and temperature of the atmosphere. We demonstrate that the
+presence of SO is driven by two datapoints in the blue end of the
+CO2 feature through leave-one-our cross validation, and that this fit
+can only be recovered at implausibly low atmospheric temperatures.
+We are unable to place strong constraints on the atmospheric metallicity and C/O ratio through our equilibrium chemistry retrievals.
+Although all retrievals support a supersolar atmosphere, solar metallicity cannot be ruled out by the petitRADTRANS retrievals. With the
+exception of the POSEIDON retrieval on the ExoTiC-JEDI 𝑅 = 400
+spectrum, our results show a weak preference for lower C/O ratios. Furthermore, our POSEIDON retrievals support the presence of
+a high altitude cloud deck despite petitRADTRANS producing unconstrained posteriors. Therefore, our equilibrium retrievals do not
+allow us to further interpret the role of cloud opacity in the NIRSpec/G395H spectrum of NGTS-2b. With the majority of retrievals
+ruling out sub-solar metallicity, our results disfavour gas accretion
+formation scenarios from a metal depleted disc.
+Future studies as part of BOWIE-ALIGN looking at the role of photochemistry and limb-asymmetries may further elucidate our findings
+for the atmosphere of NGTS-2b. In addition, observations expanding
+the wavelength coverage explored in the atmosphere may also aid in
+future interpretation. These observations represent one of four planets
+in the BOWIE-ALIGN sample for aligned planetary systems. While
+the large uncertainties in NGTS-2 b’s composition mean that the
+constraints on its formation are weak, the results can help strengthen
+statistical arguments about the origins of the hot Jupiter population
+more generally, as will be explored in the upcoming BOWIE-ALIGN
+population papers.
+
+ACKNOWLEDGEMENTS
+We thank Ryan MacDonald for helpful discussions on the POSEIDON
+retrieval framework. This work is based on observations made with
+the NASA/ESA/CSA JWST. The data were obtained from the Mikulski Archive for Space Telescopes at the Space Telescope Science
+Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-03127 for
+JWST. These observations are associated with program #3838. This
+work was inspired by collaboration through the UK-led BOWIE+
+collaboration. Support for program JWST-GO-3838 was provided by
+NASA through a grant from the Space Telescope Science Institute,
+which is operated by the Association of Universities for Research in
+Astronomy, Inc., under NASA contract NAS 5-03127.
+C.F is funded by the University of Bristol PhD scholarship fund.
+H.R.W was funded by UK Research and Innovation (UKRI) under
+the UK government’s Horizon Europe funding guarantee as part of an
+ERC Starter Grant [grant number EP/Y006313/1]. J.K acknowledges
+financial support from Imperial College London through an Imperial
+MNRAS 000, 1–16 (2026)
+
+College Research Fellowship grant. R.A.B thanks the Royal Society
+for their support through a University Research Fellowship and the
+SFTC via award UKRI1191. N.J.M. and M.Z. acknowledge support
+from a UKRI Future Leaders Fellowship [Grant MR/T040866/1], a
+Science and Technology Facilities Funding Council Nucleus Award
+[Grant ST/T000082/1], and the Leverhulme Trust through a research
+project grant [RPG-2020-82]. P.J.W. acknowledges support from the
+UK Science and Technology Facilities Council (STFC) through consolidated grant ST/X001121/1.
+
+DATA AVAILABILITY
+The raw data are available on the Mikulski Archive for Space Telescopes at the Space Telescope Science Institute, under program number #3838. The data products associated with this manuscript, including spectra and retrieval outputs are available on Zenodo, via
+https://doi.org/10.5281/zenodo.18864528.
+
+REFERENCES
+Ahrer E., Wheatley P. J., Kirk J., Gandhi S., King G. W., Louden T., 2022,
+MNRAS, 510, 4857
+Ahrer E., Wheatley P. J., Gandhi S., Kirk J., King G. W., Louden T., Welbanks
+L., 2023, MNRAS, 521, 5636
+Ahrer E.-M., et al., 2025a, arXiv e-prints, p. arXiv:2509.12479
+Ahrer E.-M., et al., 2025b, MNRAS, 540, 2535
+Albrecht S., et al., 2012, ApJ, 757, 18
+Alderson L., Grant D., Wakeford H., 2022, Exo-TiC/ExoTiC-JEDI: v0.1-betarelease, doi:10.5281/zenodo.7185855
+Alderson L., et al., 2023, Nature, 614, 664
+Alderson L., et al., 2024, AJ, 167, 216
+Anderson D. R., et al., 2018, arXiv e-prints, p. arXiv:1809.07709
+Asplund M., Grevesse N., Sauval A. J., Scott P., 2009, ARA&A, 47, 481
+Azzam A. A. A., Tennyson J., Yurchenko S. N., Naumenko O. V., 2016,
+MNRAS, 460, 4063
+Barber R. J., Strange J. K., Hill C., Polyansky O. L., Mellau G. C., Yurchenko
+S. N., Tennyson J., 2014, MNRAS, 437, 1828
+Bean J. L., et al., 2023, Nature, 618, 43
+Benneke B., Seager S., 2013, ApJ, 778, 153
+Bergin E. A., Booth R. A., Colmenares M. J., Ilee J. D., 2024, ApJ, 969, L21
+Blain D., Mollière P., Nasedkin E., 2024, The Journal of Open Source Software, 9, 7028
+Booth R. A., Clarke C. J., Madhusudhan N., Ilee J. D., 2017, MNRAS, 469,
+3994
+Borysow A., 2002, Astronomy & Astrophysics, 390, 779
+Borysow J., Frommhold L., Birnbaum G., 1988, Astrophysical Journal, Part
+1 (ISSN 0004-637X), vol. 326, March 1, 1988, p. 509-515. NASAsupported research., 326, 509
+Borysow A., Jørgensen U. G., Fu Y., 2001, Journal of Quantitative Spectroscopy and Radiative Transfer, 68, 235
+Bosman A. D., Tielens A. G. G. M., van Dishoeck E. F., 2018, A&A, 611,
+A80
+Brady R. P., Yurchenko S. N., Tennyson J., Kim G.-S., 2024, MNRAS, 527,
+6675
+Buchner J., et al., 2014, A&A, 564, A125
+Caldas A., Leconte J., Selsis F., Waldmann I. P., Bordé P., Rocchetto M.,
+Charnay B., 2019, A&A, 623, A161
+Claringbold A. B., et al., 2026, MNRAS, 546, stag143
+Coles P. A., Yurchenko S. N., Tennyson J., 2019, MNRAS, 490, 4638
+Crossfield I. J. M., et al., 2025, ApJ, 994, 184
+Danti C., Bitsch B., Mah J., 2023, A&A, 679, L7
+Dawson R. I., 2014, ApJ, 790, L31
+Dawson R. I., Johnson J. A., 2018, ARA&A, 56, 175
+Dawson R. I., Lee E. J., Chiang E., 2016, ApJ, 822, 54
+
+15
+
+BOWIE-ALIGN: NGTS-2b
+Eistrup C., Walsh C., van Dishoeck E. F., 2018, A&A, 613, A14
+Esparza-Borges E., et al., 2023, ApJ, 955, L19
+Espinoza N., et al., 2024, Nature, 632, 1017
+Fairman C., Wakeford H. R., MacDonald R. J., 2024, AJ, 167, 240
+Feinstein A. D., et al., 2025, arXiv e-prints, p. arXiv:2506.00669
+Fisher C., et al., 2024, MNRAS, 535, 27
+Goyal J. M., Wakeford H. R., Mayne N. J., Lewis N. K., Drummond B., Sing
+D. K., 2019, MNRAS, 482, 4503
+Grant D., Wakeford H., 2024, The Journal of Open Source Software, 9, 6816
+Guillot T., 2010, A&A, 520, A27
+Hobbs R., Rimmer P. B., Shorttle O., Madhusudhan N., 2021, MNRAS, 506,
+3186
+Kass R., Rafferty A., 1995, Journal of American Statistical Association, 90,
+773
+Kataria T., Sing D. K., Lewis N. K., Visscher C., Showman A. P., Fortney
+J. J., Marley M. S., 2016, ApJ, 821, 9
+Kempton E. M. R., Lupu R., Owusu-Asare A., Slough P., Cale B., 2017,
+PASP, 129, 044402
+Kempton E. M. R., et al., 2018, PASP, 130, 114401
+Kirk J., Wheatley P. J., Louden T., Doyle A. P., Skillen I., McCormac J., Irwin
+P. G. J., Karjalainen R., 2017, MNRAS, 468, 3907
+Kirk J., et al., 2021, AJ, 162, 34
+Kirk J., et al., 2024a, RAS Techniques and Instruments, 3, 691
+Kirk J., et al., 2024b, AJ, 167, 90
+Kirk J., et al., 2025, MNRAS, 537, 3027
+Knierim H., Helled R., 2024a, ApJ, 977, 227
+Knierim H., Helled R., 2024b, ApJ, 977, 227
+Knutson H. A., Benneke B., Deming D., Homeier D., 2014, Nature, 505, 66
+Kokori A., et al., 2023, ApJS, 265, 4
+Kraft R. P., 1967, ApJ, 150, 551
+Kreidberg L., 2015, PASP, 127, 1161
+Lacy B. I., Burrows A., 2020, ApJ, 905, 131
+Li G., Gordon I. E., Rothman L. S., Tan Y., Hu S.-M., Kassi S., Campargue
+A., Medvedev E. S., 2015, ApJS, 216, 15
+Line M. R., Parmentier V., 2016, ApJ, 820, 78
+Lueber A., Novais A., Fisher C., Heng K., 2024, A&A, 687, A110
+MacDonald R. J., 2023, The Journal of Open Source Software, 8, 4873
+MacDonald R. J., Madhusudhan N., 2017, MNRAS, 469, 1979
+MacDonald R. J., Goyal J. M., Lewis N. K., 2020, ApJ, 893, L43
+Madhusudhan N., Amin M. A., Kennedy G. M., 2014, ApJ, 794, L12
+Madhusudhan N., Bitsch B., Johansen A., Eriksson L., 2017, MNRAS, 469,
+4102
+Magic Z., Chiavassa A., Collet R., Asplund M., 2015, A&A, 573, A90
+Malsky I., Rogers L., Kempton E. M. R., Marounina N., 2023, Nature Astronomy, 7, 57
+May E. M., et al., 2023, ApJ, 959, L9
+Meech A., et al., 2025, MNRAS, 539, 1381
+Miguel Y., Guillot T., Fayon L., 2016, A&A, 596, A114
+Miller N., Fortney J. J., 2011, ApJ, 736, L29
+Mollière P., Wardenier J. P., van Boekel R., Henning T., Molaverdikhani K.,
+Snellen I. A. G., 2019, A&A, 627, A67
+Mollière P., et al., 2022, ApJ, 934, 74
+Morbidelli A., Raymond S. N., 2016, Journal of Geophysical Research (Planets), 121, 1962
+Mordasini C., van Boekel R., Mollière P., Henning T., Benneke B., 2016,
+ApJ, 832, 41
+Muñoz D. J., Lai D., Liu B., 2016, MNRAS, 460, 1086
+Mukherjee S., et al., 2025, arXiv e-prints, p. arXiv:2505.10910
+Murphy M. M., et al., 2024, Nature Astronomy, 8, 1562
+Murphy M. M., et al., 2025, AJ, 170, 61
+Nasedkin E., Mollière P., Blain D., 2024, Journal of Open Source Software,
+9, 5875
+Notsu S., Eistrup C., Walsh C., Nomura H., 2020, MNRAS, 499, 2229
+Öberg K. I., Bergin E. A., 2016, ApJ, 831, L19
+Öberg K. I., Murray-Clay R., Bergin E. A., 2011, ApJ, 743, L16
+Owen J. E., 2020, MNRAS, 498, 5030
+Owen J. E., Adams F. C., 2016, MNRAS, 456, 3053
+Owen J. E., Wu Y., 2016, ApJ, 817, 107
+
+Penzlin A. B. T., et al., 2024, MNRAS, 535, 171
+Pluriel W., Zingales T., Leconte J., Parmentier V., 2020, A&A, 636, A66
+Polman J., Waters L. b. f. m., Min M., Miguel Y., Khorshid N., 2022, in 44th
+COSPAR Scientific Assembly. Held 16-24 July. p. 595
+Polyansky O. L., Kyuberis A. A., Zobov N. F., Tennyson J., Yurchenko S. N.,
+Lodi L., 2018, MNRAS, 480, 2597
+Powell D., et al., 2024, Nature, 626, 979
+Raynard L., et al., 2018, MNRAS, 481, 4960
+Rothman L. S., et al., 2010, J. Quant. Spectrosc. Radiative Transfer, 111,
+2139
+Rugheimer S., Kaltenegger L., Zsom A., Segura A., Sasselov D., 2013, Astrobiology, 13, 251
+Sainsbury-Martinez F., Walsh C., 2024, ApJ, 966, 39
+Scarsdale N., et al., 2024, AJ, 168, 276
+Schleich S., Boro Saikia S., Changeat Q., Güdel M., Voigt A., Waldmann I.,
+2024, A&A, 690, A336
+Schneider A. D., Bitsch B., 2021, A&A, 654, A72
+Sing D. K., et al., 2016, Nature, 529, 59
+Stock J. W., Kitzmann D., Patzer A. B. C., Sedlmayr E., 2018, MNRAS, 479,
+865
+Stock J. W., Kitzmann D., Patzer A. B. C., 2022, MNRAS, 517, 4070
+Thorngren D. P., Fortney J. J., 2018, AJ, 155, 214
+Thorngren D., Fortney J. J., 2019, ApJ, 874, L31
+Thorngren D. P., Fortney J. J., Murray-Clay R. A., Lopez E. D., 2016, ApJ,
+831, 64
+Thorngren D. P., Fortney J. J., Lopez E. D., Berger T. A., Huber D., 2021,
+ApJ, 909, L16
+Thorngren D. P., Sing D. K., Mukherjee S., 2025, arXiv e-prints, p.
+arXiv:2510.00169
+Trotta R., 2008, Contemporary Physics, 49, 71
+Tsai S.-M., Malik M., Kitzmann D., Lyons J. R., Fateev A., Lee E., Heng K.,
+2021, ApJ, 923, 264
+Tsai S.-M., et al., 2023, Nature, 617, 483
+Underwood D. S., Tennyson J., Yurchenko S. N., Huang X., Schwenke D. W.,
+Lee T. J., Clausen S., Fateev A., 2016, MNRAS, 459, 3890
+Vehtari A., Gelman A., Gabry J., 2016, Statistics and Computing, 27,
+1413–1432
+Verma A., Goyal J., Avarsekar S., Shukla G., 2025, AJ, 170, 69
+Virtanen P., et al., 2020, Nature Methods, 17, 261
+Wakeford H. R., et al., 2018, AJ, 155, 29
+Welbanks L., McGill P., Line M., Madhusudhan N., 2023, AJ, 165, 112
+Winn J. N., Fabrycky D., Albrecht S., Johnson J. A., 2010, The Astrophysical
+Journal Letters, 718, L145
+Wu Y., Murray N., 2003, ApJ, 589, 605
+Yurchenko S. N., Mellor T. M., Freedman R. S., Tennyson J., 2020, MNRAS,
+496, 5282
+Yurchenko S. N., Owens A., Kefala K., Tennyson J., 2024, MNRAS, 528,
+3719
+Zahnle K., Marley M. S., Freedman R. S., Lodders K., Fortney J. J., 2009,
+ApJ, 701, L20
+
+APPENDIX A: LEAVE-ONE-OUT CROSS VALIDATION
+To assess the influence of individual data point contribution on the
+retrieved SO abundance, we perform a leave-one-out cross validation analysis as described in (Welbanks et al. 2023). This method
+calculates the expected log posterior predictive density for the 𝑖 𝑡 ℎ
+datapoint in a transmission spectrum,
+𝑒𝑙 𝑝𝑑𝑙𝑜𝑜,𝑖, M = log 𝑝(𝐷 𝑖 |𝐷 −𝑖 , M)
+
+(A1)
+
+quantifying how well the the dataset minus the 𝑖 𝑡 ℎ datapoint, 𝐷 −𝑖 ,
+can predict the missing data. To reduce the computation to a single
+retrieval for each model, we implement the Pareto Smoothed Importance Sampling (PSIS) approximation (Vehtari et al. 2016) on
+MNRAS 000, 1–16 (2026)
+
+16
+
+C. Fairman et al.
+×10 2
+
+Transit Depth (RP/Rs)2
+
+elpdi, reference elpdi, no SO
+
+Transit Depth (Rp/R * )2
+
+1.01
+1.00
+0.99
+0.98
+0.97
+0.96
+
+Transit Depth (RP/Rs)2
+
+1.52
+1.26
+1.01
+0.76
+0.51
+0.25
+0.00
+-0.25
+-0.51
+-0.76
+
+Model I (SO) retrieved spectrum
+Model II (no SO) retrieved spectrum
+
+1.02
+
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+5.0
+
+2
+1.02 ×10
+
+H2O
+CO2
+SO
+Model
+
+1.00
+0.98
+0.96
+
+3.0
+
+1.02 ×10
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+
+2
+
+1.00
+
+H2O
+CO2
+Model
+
+0.98
+0.96
+3.0
+
+3.5
+
+4.0
+
+Wavelength ( m)
+
+4.5
+
+5.0
+
+Figure A1. Leave-one-out cross-validation transmission spectral analysis on
+the ExoTiC-JEDI 𝑅 = 400 spectrum of NGTS-2b. Bolder colours represent
+larger contributions to the comparative spectral models (with and without SO).
+This shows that the inclusion of SO in the model is driven predominantly by
+two/three datapoints on the left side of the CO2 feature at around 4.25 µm.
+The middle figure shows the spectral contributions for each of the main
+species considered in Model I (including SO) where the position of the
+’shoulder’ between the CO2 and SO absorption features meet corresponds to
+the datapoints driving the fit statistics. The bottom figure shows the spectral
+contributions for H2 O and CO2 for Model II, no other species or cloud opacity
+show significant contributions to the spectrum.
+
+Model I (with SO) and Model II (without SO), for the ExoTiC-JEDI
+𝑅 = 100 reduction, with Model I acting as the fiducial model. Our
+Pareto-𝑘 values are all < 0.7, the empirical limit at which the PSIS
+approximation is likely to be reliable (Vehtari et al. 2016; Welbanks
+et al. 2023). Figure A1 shows the pointwise difference in 𝑒𝑙 𝑝𝑑𝑙𝑜𝑜,𝑖, M
+between Model I and II, where higher values indicate datapoints that
+are better predicted by atmospheres including SO opacity than atmospheres excluding SO opacity.
+
+APPENDIX B: RETRIEVAL RESULTS
+APPENDIX C: RETRIEVAL CORNER PLOTS
+
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+MNRAS 000, 1–16 (2026)
+
+17
+
+BOWIE-ALIGN: NGTS-2b
+
+Table B1. Atmospheric retrieval results: The retrieved median species abundances and 1𝜎 errors for our POSEIDON and petitRADTRANS free chemistry
+retrievals. All values are displayed are volume mixing ratios (VMRs), where the petitRADTRANS abundances have been converted from mass fractions using
+the median mean molecular weight for each model. For the models with SO (Model A), these values are 3.33 (ExoTiC-JEDI 𝑅=400), 3.15 (ExoTiC-JEDI
+𝑅=100), 3.37 (Tiberius 𝑅=400), and 3.62 (Tiberius 𝑅=100). For the models without SO (Model B), these values are 2.81 (ExoTiC-JEDI 𝑅=400) and 2.95
+(Tiberius 𝑅=400).
+Observation + Retrieval
+
+log 𝑋H2 O
+
+log 𝑋CO
+
+log 𝑋CO2
+
+log 𝑋CH4
+
+log 𝑋NH3
+
+log 𝑋HCN
+
+log 𝑋H2 S
+
+log 𝑋SO2
+
+log 𝑋SO
+
+ExoTiC-JEDI 𝑅=400
+POSEIDON: free - Model I (SO)
+
++2.40
+−3.51+0.73
+−8.06+2.51
+−7.38+0.94
+−9.83+1.58
+−9.23+1.92
+−9.30+1.77
+−1.82 −8.70 −2.19
+−0.81
+−0.67
+−2.66
+−1.50
+−1.86
+
+−9.88+1.52
+−1.41
+
+−2.73+0.57
+−0.77
+
+POSEIDON: free - Model II
+POSEIDON: free - Model II (𝜇 < 3)
+
+−1.17+0.11
+−0.23
+−1.86+0.36
+−0.73
+
+−8.97+1.88
+−1.86
+−8.81+2.01
+−1.93
+
+–
+
+pRT: free - Model A (SO)
+pRT: free - Model B
+
+−7.71+2.45
+−2.66
+−8.57+2.50
+−2.17
+
+−8.27+2.06
+−2.21
+−8.54+2.12
+−2.12
+
+−3.30+0.91
+−7.81+3.03
+−7.04+1.29
+−9.89+1.83
+−0.91
+−1.94
+−0.76
+−3.51
+
+–
+
+–
+
+−8.80+2.80
+−10.34+1.97
+−2.90+0.72
+−2.84
+−1.97
+−0.98
+
+−2.23+0.61
+−0.93
+
+–
+
+–
+
+−8.46+3.04
+−2.96
+
+−9.62+2.60
+−2.36
+
+–
+
+–
+
+−8.11+3.15
+−3.20
+
+−9.60+2.50
+−2.40
+
+−6.51+3.23
+−4.30
+
+POSEIDON: free - Model I (SO)
+
+−3.71+0.84
+−8.34+2.42
+−7.18+1.06
+−9.90+1.50
+−9.36+1.92
+−9.24+1.92
+−8.65+2.38
+−0.80
+−1.42
+−1.78
+−2.50
+−0.75
+−1.86
+−2.25
+
+−9.74+1.59
+−1.51
+
+−2.91+0.67
+−0.91
+
+POSEIDON: free - Model II
+
+−1.28+0.21
+−4.93+2.46
+−3.85+0.75
+−9.01+1.95
+−8.22+2.54
+−8.08+2.38
+−7.55+2.87
+−0.78
+−4.38
+−0.91
+−1.88
+−2.42
+−2.82
+−2.46
+
+−8.76+1.94
+−2.00
+
+–
+
+POSEIDON: free - Model II (𝜇 < 3)
+
+−2.30+0.65
+−1.16
+
+−8.91+1.99
+−1.95
+
+–
+
+pRT: free - Model A (SO)
+
+−3.23+0.82
+−8.29+2.87
+−6.67+1.06
+−9.44+1.88
+−0.94
+−3.00
+−0.89
+−2.26
+
+pRT: hybrid
+
+–
+
+−6.23+2.63
+−3.43
+−6.15+2.37
+−3.47
+
+−3.50+1.45
+−5.08
+–
+
+−4.32+0.33
+−0.46
+−4.78+0.42
+−0.66
+
+−4.90+0.72
+−0.89
+–
+
+−7.32+1.83
+−3.07
+−7.04+1.80
+−2.88
+
+−9.34+2.23
+−2.22
+–
+
+–
+
+−7.32+2.73
+−2.82
+−7.02+2.84
+−3.10
+
+–
+
+ExoTiC-JEDI 𝑅=100
+
+−3.87+1.36
+−3.76
+
+−4.92+0.69
+−1.11
+
+−9.09+1.90
+−1.83
+
+−8.73+2.20
+−2.06
+
+−8.81+2.20
+−2.06
+
+–
+
+–
+
+−8.70+2.86
+−10.21+2.06
+−2.90+0.75
+−2.81
+−2.04
+−1.04
+
+–
+
+–
+
+−8.42+3.44
+−3.08
+
+−9.57+2.45
+−2.49
+
+−5.46+2.56
+−4.99
+
+POSEIDON: free - Model I (SO)
+
+−2.54+1.25
+−8.22+2.80
+−6.63+2.06
+−8.91+1.75
+−8.88+2.14
+−8.86+1.95
+−7.84+2.79
+−1.41
+−2.49
+−1.31
+−2.02
+−2.01
+−2.74
+−2.05
+
+−9.47+1.76
+−1.68
+
+−3.48+1.02
+−2.49
+
+POSEIDON: free - Model II
+POSEIDON: free - Model II (𝜇 < 3)
+
+−1.55+0.36
+−0.76
+−1.93+0.37
+−0.66
+
+−8.91+2.06
+−1.88
+−8.89+2.04
+−1.96
+
+–
+
+pRT: free - Model A (SO)
+
++1.88
+−3.02+0.78
+−8.66+2.75
+−7.35+1.14
+−1.33 −9.44 −2.26
+−0.79
+−2.96
+
+pRT: free - Model II
+
+−2.12+0.56
+−0.87
+
+pRT: hybrid
+
+–
+
+–
+
+–
+
+–
+
+−7.87+2.83
+−2.62
+
+Tiberius 𝑅=400
+
+pRT: hybrid
+
+−8.63+2.43
+−2.18
+−8.66+2.25
+−2.10
+
+−8.73+2.07
+−2.12
+−8.96+2.09
+−1.97
+
+–
+
+–
+
+−8.97+2.71
+−10.36+1.94
+−2.85+0.70
+−1.98
+−2.75
+−0.85
+
+–
+
+–
+
+−8.76+3.19
+−2.86
+
+−9.76+2.46
+−2.32
+
+–
+
+–
+
+−8.56+3.02
+−3.01
+
+−9.55+2.47
+−2.53
+
+−6.61+2.81
+−4.41
+
++1.97
++1.93
++1.06
++1.62
++2.51
+−3.28+0.86
+−8.59+2.47
+−2.27 −7.18 −1.00 −9.66 −1.59 −9.06 −1.97 −8.96 −1.99 −8.46 −2.42
+−0.83
+
+−9.62+1.61
+−1.56
+
+−2.89+0.65
+−0.92
+
+–
+
+−6.81+3.45
+−3.32
+−6.16+2.89
+−3.70
+
+−4.48+2.09
+−5.19
+–
+
+−4.67+0.54
+−0.73
+−5.01+0.51
+−0.67
+
+−5.07+0.71
+−0.87
+–
+
+−8.33+2.07
+−2.36
+−7.97+1.77
+−2.55
+
+−8.49+2.09
+−2.71
+–
+
+–
+
+−7.75+2.80
+−2.70
+−7.92+2.86
+−2.59
+
+–
+
+Tiberius 𝑅=100
+POSEIDON: free - Model I (SO)
+POSEIDON: free - Model II
+
++2.32
++2.75
+−1.53+0.35
+−6.63+2.88
+−4.73+0.66
+−9.10+1.92
+−8.40+2.27
+−2.24 −8.50 −2.16 −7.71 −2.69
+−1.09
+−3.42
+−1.12
+−1.85
+
+−9.03+1.91
+−1.91
+
+–
+
+POSEIDON: free - Model II (𝜇 < 3)
+
++2.68
+−2.05+0.48
+−6.26+2.67
+−5.21+0.63
+−9.05+1.90
+−8.63+2.22
+−8.72+2.12
+−2.03 −7.78 −2.63
+−1.00
+−0.99
+−2.15
+−3.57
+−1.85
+
+−9.05+1.82
+−1.86
+
+–
+
+pRT: free - Model A (SO)
+
+−2.91+0.77
+−8.81+2.80
+−6.91+0.96
+−9.74+1.82
+−1.09
+−1.87
+−0.75
+−2.62
+
+pRT: hybrid
+
+–
+
+–
+
+–
+
+–
+
+–
+
+–
+
+−8.87+2.82
+−10.11+1.94
+−2.67+0.66
+−2.67
+−2.05
+−0.86
+
+–
+
+–
+
+−8.64+3.07
+−2.93
+
+−9.67+2.52
+−2.44
+
+−5.20+2.21
+−5.13
+
+MNRAS 000, 1–16 (2026)
+
+18
+
+C. Fairman et al.
+
+Table B2. Atmospheric retrieval results continued: Retrieved parameters and statistics for our POSEIDON and petitRADTRANS free and equilibrium chemistry
+retrievals. For model comparison, we include the model evidence ln Z, 𝜒𝜈2 and degrees of freedom (dof).
+Observation + Retrieval
+ExoTiC-JEDI 𝑅=400
+POSEIDON: free - Model I (SO)
+POSEIDON: free - Model II
+POSEIDON: free - Model II (𝜇 < 3)
+POSEIDON: equilibrium
+pRT: free - Model I (SO)
+pRT: free - Model II
+pRT: hybrid
+pRT: equilibrium
+
+ln Z
+
+𝜒𝜈2
+
+dof
+
+60+20
+−21
+84+42
+−41
+72+24
+−23
+73+18
+−19
+
+1802.12
+1799.04
+1799.20
+1802.97
+
+1.18
+1.20
+1.20
+1.17
+
+226
+226
+226
+232
+
+−0.09+1.40
+−1.45
+−2.61+0.96
+−0.78
+−2.26+2.12
+−0.63
+−0.74+1.80
+−1.84
+
+58 ± 20
+56 ± 22
+59 ± 22
+49 ± 22
+
+1801.1 1.15
+1800.5 1.39
+1809.7 1.27
+1804.6 1.23
+
+227
+228
+229
+233
+
+694+119
+−79
+880+158
+−126
+1004+367
+−206
+1119+215
+−128
+
+−1.45+2.21
+−1.38
+−2.38+2.18
+−1.17
+−2.77+1.61
+−0.83
+
+64+22
+−23
+54+27
+−23
+61+24
+−24
+64+21
+−22
+
+479.25 1.69 48
+479.25 1.69 48
+478.47 1.70 48
+482.17 1.52 54
+
+−0.02+1.31
+−1.29
+−2.14+2.41
+−0.73
+−0.64+1.79
+−1.68
+
+57 ± 22
+50 ± 21
+42 ± 22
+
+476.0
+476.3
+477.5
+
+1.37 49
+1.39 51
+1.40 54
+
+1.25
+1.26
+1.26
+1.24
+
+𝑀/𝐻 (× solar)
+
+C/O
+
+𝑅Pref
+
+log 𝑔
+
+𝑇 (K)
+
+12.88+26.30
+−5.25
+
+0.61+0.18
+−0.23
+
+1.615+0.004
+−0.005
+1.600+0.010
+−0.030
+1.530+0.040
+−0.050
+1.55+0.02
+−0.02
+
+2.85+0.02
+−0.02
+2.87+0.02
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+
+632+93
+−65
+916+236
+−131
+1507+379
+−350
+1340+191
+−219
+
+−1.11+1.84
+−1.97
+−3.63+2.72
+−0.92
+−3.53+0.83
+−0.62
+
+-
+
+0.35+0.18
+−0.15
+0.36+0.18
+−0.16
+
+1.697 ± 0.008 2.81 ± 0.07 637+189
+−89
+1.677 ± 0.012 2.89+0.05
+1021+193
+−0.06
+−155
+1.682 ± 0.006 2.87+0.06
+987+113
+−0.07
+−71
+1.678 ± 0.008 2.90+0.05
+1076+181
+−0.07
+−103
+1.612+0.004
+−0.006
+1.600+0.010
+−0.020
+1.580+0.020
+−0.040
+1.57+0.02
+−0.02
+
+5.13+22.41
+−3.62
+4.90+14.16
+−3.20
+
+log Pcloud (bar) 𝛿rel (ppm)
+
+ExoTiC-JEDI 𝑅=100
+POSEIDON: free - Model I (SO)
+POSEIDON: free - Model II
+POSEIDON: free - Model II (𝜇 < 3)
+POSEIDON: equilibrium
+
+6.31+15.49
+−2.95
+
+0.48+0.22
+−0.19
+
+pRT: free - Model I (SO)
+pRT: hybrid
+pRT: equilibrium
+
+3.72+11.77
+−2.43
+3.63+8.67
+−2.08
+
+1.695 ± 0.008 2.82 ± 0.08 682+184
+−111
+0.34+0.18
+1.680 ± 0.007 2.87+0.06
+1016+137
+−0.07
+−82
+−0.15
+0.37+0.17
+1.680 ± 0.007 2.88+0.05
+1063+137
+−0.17
+−82
+−0.06
+
+Tiberius 𝑅=400
+POSEIDON: free - Model I (SO)
+POSEIDON: free - Model II
+POSEIDON: free - Model II (𝜇 < 3)
+POSEIDON: equilibrium
+
+3.39+8.51
+−1.70
+
+0.37+0.20
+−0.12
+
+1.610+0.010
+−0.010
+1.590+0.010
+−0.020
+1.580+0.020
+−0.020
+1.57+0.01
+−0.02
+
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+
+723+138
+−96
+935+128
+−137
+964+146
+−141
+1058+175
+−80
+
+−2.51+1.95
+−0.72
+−2.70+0.84
+−0.65
+−2.47+1.07
+−0.83
+
+48+22
+−22
+44+20
+−19
+46+20
+−20
+62+21
+−22
+
+1814.79
+1813.92
+1813.48
+1815.85
+
+pRT: free - Model I (SO)
+pRT: free - Model II
+pRT: hybrid
+pRT: equilibrium
+
+2.04+5.90
+−1.25
+1.70+4.33
+−1.01
+
+0.30+0.19
+−0.13
+0.29+0.17
+−0.13
+
+1.695 ± 0.006
+1.679 ± 0.010
+1.682 ± 0.006
+1.683 ± 0.006
+
+2.83+0.05
+−0.06
+2.88+0.06
+−0.07
+2.87+0.06
+−0.07
+2.87+0.06
+−0.07
+
+602+110
+−67
+914+174
+−145
+987+113
+−71
+997+124
+−71
+
+0.11+1.26
+−1.27
+−2.43+1.11
+−0.72
+−2.26+2.12
+−0.63
+−1.26+2.18
+−1.44
+
+56 ± 20
+57 ± 20
+59 ± 22
+49 ± 24
+
+1809.5 1.29 229
+1807.5 1.28 230
+1809.7 1.27 231
+1810.4 1.28 234
+
+Tiberius 𝑅=100
+POSEIDON: free - Model I (SO)
+POSEIDON: free - Model II
+POSEIDON: free - Model II (𝜇 < 3)
+POSEIDON: equilibrium
+
+3.63+9.55
+−1.70
+
+0.38+0.21
+−0.13
+
+1.612+0.004
+−0.005
+1.600+0.010
+−0.010
+1.590+0.010
+−0.030
+1.57+0.01
+−0.02
+
+2.85+0.03
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+
+650+102
+−73
+813+145
+−113
+850+250
+−147
+1085+204
+−98
+
+−1.18+1.94
+−1.30
+−1.80+2.23
+−1.29
+−2.57+1.66
+−0.91
+
+62+23
+−23
+46+21
+−20
+49+21
+−21
+61+22
+−23
+
+492.44 1.20 48
+489.11 1.37 48
+488.46 1.38 48
+490.80 1.24 54
+
+pRT: free - Model I (SO)
+pRT: hybrid
+pRT: equilibrium
+
+2.14+5.81
+−1.40
+1.82+3.55
+−1.10
+
+1.695 ± 0.006 2.83 ± 0.06 610+113
+−70
++0.19
+0.31 −0.14 1.680 ± 0.008 2.86+0.06
+1014+159
+−0.08
+−90
+0.31+0.18
+1.680 ± 0.007 2.88+0.06
+1022+141
+−82
+−0.14
+−0.07
+
+0.13+1.18
+−1.21
+−2.46+1.98
+−0.70
+−1.30+2.17
+−1.51
+
+63 ± 21
+59 ± 23
+48 ± 23
+
+488.0
+487.7
+488.6
+
+MNRAS 000, 1–16 (2026)
+
+-
+
+2.85+0.02
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+2.86+0.02
+−0.02
+
+228
+228
+228
+234
+
+1.18 49
+1.22 51
+1.27 54
+
+19
+
+BOWIE-ALIGN: NGTS-2b
+Rp, ref = 1.615+0.004
+0.005
+Rp, ref = 1.612+0.004
+0.006
+Rp, ref = 1.607+0.006
+0.009
+Rp, ref = 1.612+0.004
+0.005
+
+Tiberius, R=100
+Tiberius, R=400
+JEDI, R=100
+JEDI, R=400
+
+T
+
+10
+
+00
+
+12
+
+50
+
+15
+
+00
+
+T = 633+93
+65
+T = 694+119
+79
+T = 723+138
+96
+T = 650+102
+73
+
+8
+2.8
+4
+
+log H2O = 3.51+0.73
+0.67
+log H2O = 3.71+0.84
+0.80
+log H2O = 2.54+1.25
+1.41
+log H2O = 3.28+0.86
+0.83
+
+5.0
+7.5
+
+log CO =
+log CO =
+log CO =
+log CO =
+
+8.06+2.51
+2.66
+8.34+2.43
+2.50
+8.22+2.80
+2.49
+8.59+2.47
+2.27
+
+5.0
+7.5
+
+log CO2 =
+log CO2 =
+log CO2 =
+log CO2 =
+
+7.38+0.94
+0.81
+7.18+1.06
+0.75
+6.63+2.06
+1.31
+7.18+1.06
+1.00
+
+5.0
+7.5
+
+log CH4 = 9.83+1.58
+1.49
+log CH4 = 9.90+1.50
+1.42
+log CH4 = 8.91+1.75
+2.02
+log CH4 = 9.66+1.62
+1.59
+
+6
+8
+
+log NH3 = 9.23+1.92
+1.86
+log NH3 = 9.36+1.92
+1.78
+log NH3 = 8.88+2.14
+2.05
+log NH3 = 9.05+1.97
+1.97
+
+5.0
+7.5
+
+log HCN = 9.30+1.77
+1.82
+log HCN = 9.24+1.92
+1.86
+log HCN = 8.86+1.95
+2.01
+log HCN = 8.96+1.93
+1.99
+
+6
+8
+
+log H2S = 8.70+2.40
+2.19
+log H2S = 8.65+2.38
+2.25
+log H2S = 7.84+2.79
+2.74
+log H2S = 8.46+2.51
+2.42
+
+5.0
+7.5
+
+log SO2 = 9.88+1.52
+1.41
+log SO2 = 9.74+1.59
+1.51
+log SO2 = 9.47+1.76
+1.68
+log SO2 = 9.62+1.61
+1.56
+
+6
+8
+
+log SO = 2.73+0.57
+0.77
+log SO = 2.91+0.67
+0.91
+log SO = 3.48+1.02
+2.49
+log SO = 2.89+0.65
+0.92
+
+5.0
+7.5
+
+rel = 60+20
+21
+rel = 64+22
+23
+rel = 48+22
+22
+rel = 62+23
+23
+
+12
+
+T
+
+log H2O
+
+log CO
+
+log CO2
+
+log CH4
+
+log NH3
+
+log HCN
+
+log H2S
+
+log SO2
+
+log SO
+
+0
+
+0
+
+12
+
+18
+
+0
+
+60
+
+60
+
+2.5
+
+5.0
+
+7.5
+
+4
+
+.0
+10
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+4
+
+.0
+10
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+4
+
+.0
+10
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+.0
+7.5
+
+2.5
+
+10
+
+5.0
+
+.0
+7.5
+
+2.5
+
+10
+
+5.0
+
+7.5
+
+6
+
+.0
+10
+
+2
+
+8
+
+log g
+
+2.9
+
+4
+
+2.9
+
+0
+
+2.8
+
+2.8
+
+2.8
+
+0
+
+2
+50
+0
+75
+0
+10
+00
+12
+50
+15
+00
+
+8
+
+Rp, ref
+
+1.6
+
+6
+
+1.6
+
+1.5
+
+1.5
+
+1.5
+
+4
+
+60
+
+0
+
+60
+
+rel
+
+0
+
+18
+
+0
+
+10
+
+.0
+
+log SO
+
+2.5
+
+10
+
+log SO2
+
+4
+
+10
+.0
+
+log H2S
+
+2.5
+
+10
+
+log HCN
+
+4
+
+10
+.0
+
+log NH3
+
+2.5
+
+10
+
+log CH4
+
+4
+
+10
+.0
+
+log CO2
+
+2.5
+
+10
+
+.0
+
+log CO
+
+2.5
+
+10
+
+.0
+
+log H2O
+
+2.5
+
+2.8
+
+0
+
+2.8
+
+log g
+
+2.9
+
+2
+
+2.9 50
+6 0
+
+75
+
+0
+
+log g = 2.85+0.02
+0.02
+log g = 2.85+0.02
+0.02
+log g = 2.86+0.02
+0.02
+log g = 2.85+0.03
+0.02
+
+rel
+
+Figure C1. Retrieved posterior distribution for the POSEIDON free chemistry retrievals for model I (including SO opacity). The species abundances are
+parameterised as volume mixing ratios.
+
+MNRAS 000, 1–16 (2026)
+
+20
+
+C. Fairman et al.
+Rp, ref = 1.60+0.01
+0.03
+Rp, ref = 1.60+0.01
+0.02
+Rp, ref = 1.59+0.01
+0.02
+Rp, ref = 1.60+0.01
+0.01
+
+Tiberius, R=100
+Tiberius, R=400
+JEDI, R=100
+JEDI, R=400
+
+00
+
+T
+
+16
+
+00
+
+20
+
+00
+
+T = 916+236
+131
+T = 880+158
+126
+T = 935+128
+137
+T = 813+145
+113
+
+8
+2.8
+4
+
+log H2O = 1.33+0.25
+1.39
+log H2O = 1.28+0.21
+0.78
+log H2O = 1.55+0.36
+0.76
+log H2O = 1.53+0.35
+1.09
+
+5.0
+7.5
+
+log CO =
+log CO =
+log CO =
+log CO =
+
+5.25+2.88
+3.96
+4.93+2.46
+4.38
+6.81+3.45
+3.32
+6.63+2.88
+3.42
+
+5.0
+7.5
+
+log CO2 = 3.15+2.09
+1.33
+log CO2 = 3.85+0.75
+0.91
+log CO2 = 4.67+0.54
+0.73
+log CO2 = 4.73+0.66
+1.11
+
+5.0
+7.5
+
+log CH4 = 8.83+1.94
+1.91
+log CH4 = 9.01+1.95
+1.88
+log CH4 = 8.33+2.07
+2.36
+log CH4 = 9.10+1.92
+1.85
+
+6
+8
+
+log NH3 = 7.25+2.86
+3.00
+log NH3 = 8.22+2.54
+2.46
+log NH3 = 8.63+2.43
+2.18
+log NH3 = 8.40+2.27
+2.24
+
+5.0
+7.5
+
+log HCN = 8.17+2.32
+2.31
+log HCN = 8.08+2.38
+2.42
+log HCN = 8.73+2.07
+2.12
+log HCN = 8.50+2.32
+2.16
+
+6
+8
+
+log H2S = 7.83+2.81
+2.52
+log H2S = 7.55+2.87
+2.82
+log H2S = 7.75+2.80
+2.70
+log H2S = 7.71+2.75
+2.69
+
+5.0
+7.5
+
+log SO2 = 8.76+1.95
+1.93
+log SO2 = 8.76+1.94
+2.00
+log SO2 = 8.91+2.06
+1.88
+log SO2 = 9.03+1.91
+1.91
+
+6
+8
+
+log Pcloud =
+log Pcloud =
+log Pcloud =
+log Pcloud =
+
+1.105+1.836
+1.966
+1.452+2.207
+1.380
+2.506+1.945
+0.717
+1.179+1.938
+1.305
+
+0.0
+1.5
+3.0
+
+rel = 84+42
+41
+rel = 54+27
+23
+rel = 44+20
+19
+rel = 46+21
+20
+
+80
+
+log H2O
+
+log CO
+
+log CO2
+
+log CH4
+
+log NH3
+
+log HCN
+
+log H2S
+
+log SO2
+
+log Pcloud
+
+0
+16
+
+0
+
+80
+
+80
+
+1.5
+
+3.0
+
+1.5
+0.0
+
+4
+
+4.5
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+4
+
+.0
+10
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+4
+
+.0
+10
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+.0
+7.5
+
+2.5
+
+10
+
+5.0
+
+.0
+7.5
+
+2.5
+
+10
+
+5.0
+
+7.5
+
+6
+
+.0
+10
+
+2
+
+8
+
+log g
+
+2.9
+
+2.9
+
+4
+
+0
+
+2.8
+
+2.8
+
+00
+20
+
+T
+
+2.8
+
+00
+16
+
+0
+
+00
+12
+
+0
+
+80
+
+6
+
+2
+
+Rp, ref
+
+1.6
+
+1.5
+
+1.5
+
+1.4
+
+8
+
+80
+
+0
+
+rel
+
+16
+
+0
+
+4.5
+
+log Pcloud
+
+1.5
+
+10
+
+log SO2
+
+4
+
+10
+.0
+
+log H2S
+
+2.5
+
+10
+
+log HCN
+
+4
+
+10
+.0
+
+log NH3
+
+2.5
+
+10
+
+log CH4
+
+4
+
+10
+.0
+
+log CO2
+
+2.5
+
+10
+
+.0
+
+log CO
+
+2.5
+
+10
+
+.0
+
+log H2O
+
+2.5
+
+2.8
+
+0
+
+2.8
+
+log g
+
+2.9
+
+2
+
+2.9
+
+6
+
+80
+
+0
+
+12
+
+log g = 2.87+0.02
+0.02
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
+
+rel
+
+Figure C2. Retrieved posterior distribution for the POSEIDON free chemistry retrievals for model II. The species abundances are parameterised as volume
+mixing ratios.
+
+MNRAS 000, 1–16 (2026)
+
+21
+
+BOWIE-ALIGN: NGTS-2b
+Rp, ref = 1.53+0.04
+0.05
+Rp, ref = 1.58+0.02
+0.04
+Rp, ref = 1.58+0.02
+0.02
+Rp, ref = 1.59+0.01
+0.03
+
+Tiberius, R=100
+Tiberius, R=400
+JEDI, R=100
+JEDI, R=400
+
+00
+
+T
+
+16
+
+00
+
+20
+
+00
+
+T = 1507+379
+349
++367
+T = 1005+147
+206
+T = 964 141
+T = 850+250
+147
+
+8
+2.8
+4
+
+log H2O = 2.75+0.74
+1.63
+log H2O = 2.30+0.65
+1.16
+log H2O = 1.93+0.37
+0.66
+log H2O = 2.05+0.48
+1.00
+
+5.0
+7.5
+
+log CO =
+log CO =
+log CO =
+log CO =
+
+3.69+1.22
+3.07
+3.87+1.37
+3.76
+6.16+2.89
+3.70
+6.26+2.67
+3.57
+
+5.0
+7.5
+
+log CO2 = 5.07+0.74
+1.73
+log CO2 = 4.92+0.69
+1.11
+log CO2 = 5.01+0.51
+0.67
+log CO2 = 5.21+0.63
+0.99
+
+5.0
+7.5
+
+log CH4 = 9.15+2.24
+1.81
+log CH4 = 9.09+1.90
+1.83
+log CH4 = 7.97+1.77
+2.56
+log CH4 = 9.04+1.90
+1.85
+
+6
+8
+
+log NH3 = 8.45+2.46
+2.22
+log NH3 = 8.73+2.20
+2.06
+log NH3 = 8.66+2.25
+2.10
+log NH3 = 8.62+2.22
+2.15
+
+6
+8
+
+log HCN = 9.01+2.30
+1.85
+log HCN = 8.81+2.20
+2.06
+log HCN = 8.96+2.09
+1.97
+log HCN = 8.72+2.12
+2.03
+
+6
+8
+
+log H2S = 7.84+2.89
+2.56
+log H2S = 7.87+2.83
+2.62
+log H2S = 7.92+2.86
+2.60
+log H2S = 7.78+2.68
+2.63
+
+6
+8
+
+log SO2 =
+log SO2 =
+log SO2 =
+log SO2 =
+
+8.85+2.30
+1.96
+8.91+1.99
+1.95
+8.89+2.04
+1.96
+9.05+1.82
+1.86
+
+6
+8
+
+log Pcloud = 3.634+2.715
+0.924
+log Pcloud = 2.384+2.183
+1.169
+log Pcloud = 2.698+0.840
+0.654
+log Pcloud = 1.796+2.234
+1.295
+
+0
+2
+
+rel = 72+24
+23
+rel = 61+24
+24
+rel = 46+20
+20
+rel = 49+21
+21
+
+rel
+
+T
+
+log g
+
+log H2O
+
+log CO
+
+log CO2
+
+log CH4
+
+log NH3
+
+log HCN
+
+log H2S
+
+log SO2
+
+log Pcloud
+
+0
+
+0
+18
+
+0
+
+12
+
+60
+
+60
+
+2
+
+0
+
+4
+
+4
+
+6
+
+8
+
+10
+
+4
+
+6
+
+8
+
+4
+
+10
+
+6
+
+8
+
+10
+
+4
+
+6
+
+8
+
+4
+
+10
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+.0
+
+7.5
+
+2.5
+
+10
+
+.0
+
+5.0
+
+7.5
+
+2.5
+
+10
+
+5.0
+
+.0
+
+7.5
+
+10
+
+2
+
+8
+
+4
+
+2.9
+
+0
+
+2.8
+
+2.8
+
+00
+
+2.8
+
+20
+
+0
+
+00
+
+00
+
+16
+
+12
+
+0
+
+80
+
+6
+
+2
+
+Rp, ref
+
+1.6
+
+8
+
+1.5
+
+1.5
+
+1.4
+
+1.4
+
+4
+
+60
+
+0
+
+60
+
+12
+
+0
+
+18
+
+0
+
+4
+
+log Pcloud
+
+10
+
+log SO2
+
+4
+
+10
+
+log H2S
+
+4
+
+10
+
+log HCN
+
+4
+
+10
+
+log NH3
+
+4
+
+10
+
+log CH4
+
+4
+
+10
+.0
+
+log CO2
+
+2.5
+
+10
+
+.0
+
+log CO
+
+2.5
+
+10
+
+.0
+
+log H2O
+
+2.5
+
+2.8
+
+0
+
+2.8
+
+log g
+
+2.9
+
+2
+
+80
+
+0
+
+12
+
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
+
+rel
+
+Figure C3. Retrieved posterior distribution for the POSEIDON free chemistry retrievals for model II (𝜇 < 3). The species abundances are parameterised as
+volume mixing ratios.
+
+MNRAS 000, 1–16 (2026)
+
+22
+
+C. Fairman et al.
+Rp, ref = 1.55+0.02
+0.02
+Rp, ref = 1.57+0.02
+0.02
+Rp, ref = 1.57+0.01
+0.02
+Rp, ref = 1.57+0.01
+0.02
+
+Tiberius, R=100
+Tiberius, R=400
+ExoTiC-JEDI, R=100
+ExoTiC-JEDI, R=400
+
+00
+
+15
+
+T
+
+18
+
+00
+
+21
+
+00
+
+T = 1340+191
+219
+T = 1120+215
+128
+T = 1058+175
+80
+T = 1085+204
+98
+
+8
+2.8
+4
+
+log Met = 1.11+0.31
+0.39
+log Met = 0.80+0.39
+0.33
+log Met = 0.53+0.40
+0.30
+log Met = 0.56+0.42
+0.33
+
+1.2
+0.6
+0.0
+
+C /O = 0.61+0.18
+0.23
+C /O = 0.48+0.22
+0.19
+C /O = 0.37+0.20
+0.12
+C /O = 0.38+0.21
+0.13
+
+0
+
+0.7
+0.6
+
+log Pcloud = 3.528+0.833
+0.619
+log Pcloud = 2.765+1.606
+0.827
+log Pcloud = 2.475+1.073
+0.827
+log Pcloud = 2.567+1.659
+0.906
+
+0.0
+1.5
+3.0
+
+rel = 73+18
+19
+rel = 64+21
+22
+rel = 62+21
+22
+rel = 61+22
+23
+
+Rp, ref
+
+T
+
+log Met
+
+C /O
+
+log Pcloud
+
+0
+
+0
+
+15
+
+10
+
+0
+
+50
+
+1.5
+
+1.5
+0.0
+
+3.0
+
+0
+4.5
+
+5
+
+0.9
+
+0
+
+0.7
+
+5
+
+0.6
+
+0
+
+0.4
+
+0.3
+
+1.2
+
+0.6
+
+0.6
+0.0
+
+2
+
+8
+
+log g
+
+2.9
+
+4
+
+2.8
+
+0
+
+2.8
+
+2.8
+
+6
+1.5
+9
+90
+0
+12
+00
+15
+00
+18
+00
+21
+00
+
+3
+
+1.5
+
+0
+
+1.5
+
+1.5
+
+1.4
+
+7
+
+0
+
+50
+
+10
+0
+
+rel
+
+15
+0
+
+4.5
+
+log Pcloud
+
+1.5
+
+0.3
+
+0
+
+0.4
+
+5
+
+C /O
+
+5
+
+0.9
+
+0
+
+0.6
+
+log Met
+
+2.8
+
+0
+
+2.8
+
+log g
+
+2.9
+
+2
+
+90
+
+0
+
+12
+
+00
+
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
+log g = 2.86+0.02
+0.02
++0.02
+log g = 2.86 0.02
+
+rel
+
+Figure C4. Retrieved posterior distribution for the POSEIDON equilibrium chemistry retrievals with an upper metallicity prior limit of 50x solar ([M/H] =
+1.7).
+
+MNRAS 000, 1–16 (2026)
+
+23
+
+BOWIE-ALIGN: NGTS-2b
+log g = 2.81+0.07
+0.07
+log g = 2.82+0.08
+0.08
+log g = 2.83+0.05
+0.06
+log g = 2.83+0.06
+0.06
+
+Tiberius, R=100
+Tiberius, R=400
+ExoTiC-JEDI, R=100
+ExoTiC-JEDI, R=400
+
+1.6
+
+4
+
+Temperature = 637+192
+89
+Temperature = 682+185
+112
+Temperature = 602+110
+67
+Temperature = 610+113
+70
+
+90 120 150
+0
+0
+0
+
+Temperature
+
+1.6
+
+0
+
+1.6
+
+2
+
+Rp
+
+1.6
+
+6
+
+1.6
+
+8
+
+Rp = 1.66+0.01
+0.01
+Rp = 1.66+0.01
+0.01
+Rp = 1.66+0.01
+0.01
+Rp = 1.66+0.01
+0.01
+
+0.0
+3.0
+
+1.5
+
+offset =
+offset =
+offset =
+offset =
+
+58.39+20.45
+20.42
+56.27+21.81
+22.34
+55.99+19.45
+19.84
+62.40+21.33
+20.60
+
+40
+
+CH4 = 9.09+1.83
+1.95
+CH4 = 9.31+1.83
+1.75
+CH4 = 8.59+1.88
+2.27
+CH4 = 9.08+1.82
+1.88
+
+8
+
+H2O = 2.45+0.92
+0.76
+H2O = 2.47+0.82
+0.94
+H2O = 2.11+0.78
+0.79
++0.77
+H2O = 2.20 0.76
+
+3
+
+CO = 6.77+3.03
+3.53
+CO = 7.33+2.90
+3.01
+CO = 7.56+2.76
+2.96
++2.82
+CO = 7.91 2.63
+
+5.0
+
+CO2 = 5.81+1.29
+0.91
+CO2 = 5.52+1.06
+0.90
+CO2 = 6.06+1.14
+1.33
++0.96
+CO2 = 5.81 1.09
+
+5.0
+7.5
+
+H2 S =
+H2 S =
+H2 S =
+H2 S =
+
+7.68+2.81
+2.86
+7.66+2.87
+2.82
+7.81+2.72
+2.76
+7.89+2.83
+2.67
+
+5.0
+7.5
+
+SO2 =
+SO2 =
+SO2 =
+SO2 =
+
+8.94+1.99
+2.00
+8.90+2.06
+2.06
+8.91+1.95
+1.99
+8.85+1.95
+2.06
+
+8
+
+SO = 1.63+0.72
+0.99
+SO = 1.71+0.76
+1.04
+SO = 1.64+0.70
+0.86
+SO = 1.54+0.66
+0.86
+
+5.0
+
+Temperature
+
+log Pcloud
+
+offset
+
+CH4
+
+H2 O
+
+CO
+
+CO2
+
+H2 S
+
+SO2
+
+2.5
+
+5.0
+
+7.5
+
+4
+
+10
+.0
+
+6
+
+8
+
+10
+
+2.5
+
+5.0
+
+7.5
+
+2.5
+
+10
+.0
+
+5.0
+
+7.5
+
+10
+.0
+
+2.5
+
+5.0
+
+7.5
+
+1
+
+10
+.0
+
+2
+
+3
+
+4
+
+5
+
+6
+
+8
+
+10
+
+0
+
+40
+
+80
+
+1.5
+12
+0
+
+1.5
+0.0
+
+3.0
+
+4.5
+
+15
+00
+
+Rp
+
+90
+0
+12
+00
+
+log g
+
+3.0
+0
+1.6
+0
+1.6
+2
+1.6
+4
+1.6
+6
+1.6
+8
+60
+0
+
+2.8
+5
+
+2.7
+0
+
+2.5
+5
+
+10
+.0
+
+7.5
+
+SO
+
+2.5
+
+10
+
+SO2
+
+6
+
+4
+
+10
+
+.0
+
+H2 S
+
+2.5
+
+10
+
+.0
+
+CO2
+
+2.5
+
+10
+
+.0
+
+7.5
+
+CO
+
+2.5
+
+5
+
+4
+
+H2 O
+
+2
+
+1
+
+10
+
+CH4
+
+6
+
+12
+
+0
+
+80
+
+offset
+
+0
+
+4.5
+
+log Pcloud
+
+1.5 600
+
+log Pcloud = 0.094+1.410
+1.451
+log Pcloud = 0.023+1.317
+1.290
+log Pcloud = 0.109+1.261
+1.270
+log Pcloud = 0.135+1.185
+1.220
+
+SO
+
+Figure C5. Retrieved posterior distribution for the petitRADTRANS free chemistry retrievals for model I (including SO opacity). The species abundances are
+parameterised as mass fractions.
+
+MNRAS 000, 1–16 (2026)
+
+24
+
+C. Fairman et al.
+log g = 2.90+0.05
+0.07
+log g = 2.88+0.05
+0.06
+log g = 2.87+0.06
+0.07
+log g = 2.88+0.06
+0.07
+
+Tiberius, R=100
+Tiberius, R=400
+ExoTiC-JEDI, R=100
+ExoTiC-JEDI, R=400
+
+35
+
+Temperature = 1076+181
+104
+Temperature = 1063+151
+98
++125
+Temperature = 997 72
+Temperature = 1022+141
+82
+
+90 120 150 180
+0
+0
+0
+0
+
+Temperature
+
+1.6
+
+05
+
+1.6
+
+20
+
+1.6
+
+Rp
+
+1.6
+
+50
+
+Rp = 1.64+0.01
+0.01
+Rp = 1.64+0.01
+0.01
+Rp = 1.65+0.00
+0.01
+Rp = 1.65+0.00
+0.01
+
+0.0
+1.5
+
+C/O = 0.36+0.18
+0.16
+C/O = 0.37+0.17
+0.17
+C/O = 0.29+0.17
+0.13
+C/O = 0.31+0.18
+0.14
+
+0.6
+
+[M/H] = 0.69+0.60
+0.47
+[M/H] = 0.56+0.53
+0.37
+[M/H] = 0.23+0.55
+0.39
+[M/H] = 0.26+0.48
+0.40
+
+49.82+21.95
+21.49
+41.92+21.54
+23.02
+49.42+25.06
+22.08
+48.09+23.99
+21.57
+
+40
+
+40
+
+Temperature
+
+log Pcloud
+
+C/O
+
+[M/H]
+
+Figure C6. Retrieved posterior distribution for the petitRADTRANS equilibrium chemistry retrievals.
+
+MNRAS 000, 1–16 (2026)
+
+0
+
+80
+
+12
+
+1.6
+
+0.8
+
+0.8
+
+0.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+1.5
+
+1.5
+0.0
+
+3.0
+
+00
+
+00
+
+18
+
+15
+
+0
+
+00
+
+90
+
+12
+
+50
+
+35
+
+Rp
+
+1.6
+
+20
+
+1.6
+
+05
+
+1.6
+
+0
+
+log g
+
+1.6
+
+5
+
+3.0
+
+2.8
+
+2.7
+
+0
+
+12
+
+0
+
+80
+
+offset
+
+0
+
+offset =
+offset =
+offset =
+offset =
+
+0
+
+0.8
+0.8
+
+0.0
+
+[M/H]
+
+1.6
+
+0.2
+
+0.4
+
+C/O
+
+0.8
+
+3.0
+
+log Pcloud
+
+1.5
+
+log Pcloud = 0.743+1.805
+1.850
+log Pcloud = 0.643+1.795
+1.687
+log Pcloud = 1.262+2.184
+1.454
+log Pcloud = 1.295+2.172
+1.511
+
+offset
+
+

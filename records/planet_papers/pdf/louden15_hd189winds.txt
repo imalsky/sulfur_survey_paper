@@ -1,0 +1,626 @@
+Draft version January 1, 2018
+Preprint typeset using LATEX style emulateapj v. 5/2/11
+
+SPATIALLY RESOLVED EASTWARD WINDS AND ROTATION OF HD 189733b
+Tom Louden1 and Peter J. Wheatley1
+
+arXiv:1511.03689v2 [astro-ph.EP] 25 Nov 2015
+
+Draft version January 1, 2018
+
+ABSTRACT
+We measure wind velocities on opposite sides of the hot Jupiter HD 189733b by modeling sodium
+absorption in high-resolution HARPS transmission spectra. Our model implicitly accounts for the
+Rossiter-McLaughlin effect, which we show can explain the high wind velocities suggested by previous
+studies. Our results reveal a strong eastward motion of the atmosphere of HD 189733b, with a redshift
+−1
+−1
+of 2.3+1.3
+on the leading limb of the planet and a blueshift of 5.3+1.0
+on the trailing
+−1.5 km s
+−1.4 km s
+limb. These velocities can be understood as a combination of tidally locked planetary rotation and
+an eastward equatorial jet; closely matching the predictions of atmospheric circulation models. Our
+results show that the sodium absorption of HD 189733b is intrinsically velocity broadened and so
+previous studies of the average transmission spectrum are likely to have overestimated the role of
+pressure and thermal broadening.
+Subject headings: planets and satellites: individual (HD 189733b)—stars: individual (HD 189733)—
+techniques:
+spectroscopic—planets and satellites:
+atmospheres—celestial
+mechanics—atmospheric effects
+1. INTRODUCTION
+
+Detections of exoplanetary winds to date have used
+high-resolution transmission spectra constructed from
+entire planetary transits to measure the average Doppler
+shift of atmospheric absorption around the planetary
+limb. In the hot Jupiter HD 209458b a study with
+the CRyogenic high-resolution InfraRed Echelle Spectrograph (CRIRES) revealed a blue-shift of 2 ± 1 km s−1
+in the average line profile of carbon monoxide absorption (Snellen et al. 2010). While in HD 189733b a highresolution optical study with the High Accuracy Radial
+Velocity Planet Searcher (HARPS) found a blue-shift of
+8 ± 2 km s−1 in the atomic sodium doublet (Wyttenbach
+et al. 2015) (although in this paper we show this value is
+too high). Blue-shifted absorption in the average transmission spectra indicates net wind flows from the dayside
+to the night side of the planets.
+Measurements of the average Doppler shift, however, cannot test atmospheric circulation models of hot
+Jupiters, which predict very different velocities on either
+side of the planet. A combination of tidally locked planetary rotation and an eastward equatorial jet (Showman
+& Guillot 2002; Rauscher & Menou 2010; Perna et al.
+2010) are expected to result in red-shifted absorption on
+the leading limb of the planet and blue-shifted absorption on the trailing limb (Showman et al. 2013; MillerRicci Kempton & Rauscher 2012). The equatorial jet
+is believed to arise from planetary scale Rossby waves
+interacting with the mean atmospheric flow (Showman
+& Polvani 2011), and it is likely to be a common feature of heavily irradiated close-in planets (Showman et
+al. 2015), controlling the redistribution of heat from the
+permanent dayside to the night side of the planet. While
+not detected directly, the existence of an eastward jet is
+supported by the observation that the hottest point of
+t.m.louden@warwick.ac.uk
+1 Department of Physics, University of Warwick, Coventry,
+CV4 7AL, UK
+
+the atmosphere of HD 189733b is offset east of the substellar point by 30◦ (Knutson et al. 2007, 2008).
+In this paper we spatially resolve the rotation of the
+planetary atmosphere using a time resolved model of
+sodium absorption during the planet transit.
+2. OBSERVATIONS
+
+We analysed data from a transit observation of
+HD 189733b made with the HARPS instrument (Mayor
+et al. 2003) mounted on the European Southern Observatory’s 3.6m telescope at La Silla, Chile. We used data
+from ESO programme 079.C-0127(A) taken on the night
+of 28 August 2007, for which the planetary sodium lines
+have been shown to be free of systematic contamination
+by Wyttenbach et al. (2015) (false-alarm probability of
+< 0.01%). HD 189733 was observed for a period of 4
+hours, with 40 spectra taken in total, covering the twohour transit with an additional one hour on either side
+for baseline comparison. We accessed the reduced spectra and data products through the ESO Archive and extracted the order from the echelle spectrum that contains
+the sodium feature (585.0 - 591.6 nm). The set-up of
+the HARPS spectrograph yields a resolution of 115,000
+(Mayor et al. 2003). As well as the sodium absorption
+(Wyttenbach et al. 2015), these data have been used previously to measure the stellar rotation (Collier Cameron
+et al. 2010), the Rossiter-McLaughlin effect (Triaud et al.
+2009) and to detect Rayleigh scattering in the planetary
+atmosphere (Di Gloria et al. 2015).
+The spectra were aligned in a common velocity reference frame by removing both the barycentric velocity at
+the time of each spectrum as recorded by the HARPS
+pipeline, and the line-of-sight velocity of the star using
+the system orbital parameters (Triaud et al. 2009). This
+ensured that misalignment of the stellar line profiles did
+not introduce spurious features to the transmission spectra.
+Interstellar sodium absorption is tends to be negligible
+for stars within 50 pc (Welsh et al. 1994) and we did
+
+Relative flux level
+
+2
+
+0.35
+0.30
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+−0.02
+
+−0.01
+
+0.00
+Phase
+
+0.01
+
+0.02
+
+Fig. 1.— Top Panel: A scale diagram of the star-planet geometry,
+with the thickness of the planetary atmosphere doubled for clarity.
+The planet moves from left to right as it transits the star, with the
+leading limb coloured red and the trailing limb coloured blue. Bottom Panel: Our model illustrates how the background illumination
+of the planetary limb changes during transit, allowing absorption
+by different parts of the planetary atmosphere to be separated.
+The red/blue lines represent the stellar flux available for sodium
+absorption at the planetary equator on the leading/trailing limbs
+(the model accounts for stellar rotation and limb darkening, and
+the planetary orbit). The asymmetry in illumination is strongest
+during ingress and egress, where absorption is also most heavily
+weighted (due to the relative Doppler shifts of the planetary and
+stellar sodium lines).
+
+not detect an interstellar component for HD 189733b,
+which is a relatively nearby star at only 19.5 pc. However, weak absorption features in the Earth’s atmosphere
+were apparent in the raw spectra, and we took steps to
+remove the time varying component of the telluric absorption. All the science frames were combined into a
+single very high signal to noise spectrum, and this master spectrum was then subtracted from each individual
+frame, exposing the sources of variability. We created a
+model telluric spectrum from a detailed line list in the
+region surrounding the sodium doublet, which includes
+the relative strengths of all lines (Lundstrom et al. 1991).
+The telluric template spectrum was then fitted to each
+difference spectrum, with the FWHM, velocity offset and
+absolute strength of the spectrum as the free parameters.
+It was found that the quality of the fit could be improved
+by allowing atmospheric water lines to have a separate
+scaling factor. This model was then subtracted from the
+science frames, removing the variability in the telluric
+lines.
+The sodium absorption features in the Earth’s atmosphere are weak in comparison to water features, and are
+offset from the stellar spectrum by the barycentric velocity of 9 km s−1 during the observation window. They are
+therefore unable to mimic a planetary transmission signal in our data.
+Finally, the individual spectra were normalised in order
+to remove the absolute depth of the planetary transit,
+leaving only the relative transmission as a function of
+wavelength.
+3. TRANSIT MODEL
+
+We search for differences in the Doppler shift of absorption from opposite sides of the planet by modeling the
+
+planetary absorption line profiles as a function of time
+through the transit. The power of our model to distinguish between atmospheric velocities at different points
+on the planetary limb is illustrated in Figure 1 where we
+compare the stellar flux available for absorption by atmospheric sodium on opposite sides of the planet. At each
+phase the stellar flux was sampled at the wavelengths
+corresponding to the sodium lines at the orbital velocity
+of the planet. During the transit, the orbital velocity of
+the planet causes the planetary lines to shift from blue
+to red by ± 16 km s−1 , while the rotational velocity of
+the star as sampled by the planet varies from blue to red
+by ± 3 km s−1 . The planetary sodium lines overtake the
+stellar lines at mid-transit, accounting for the relatively
+low weighting of this phase in Figure 1 (when the planetary and stellar velocity align there is little stellar flux
+for the planetary atmosphere to absorb). It is apparent
+from Figure 1 that with sufficiently high signal-to-noise
+data it is possible to model variations in the planetary
+absorption line profile to spatially resolve velocities in
+the planetary atmosphere.
+The star-planet system was simulated on a 2D pixel
+grid, which implicitly accounts for both the atmospheric absorption and the Rossiter-McLaughlin effect.
+A quadratic limb darkening profile was used to give each
+pixel on the star a relative intensity (Claret & Bloemen 2011). We adopted a stellar rotational velocity
+of 3.10 ± 0.03 km s−1 , which was measured using Doppler
+tomography from the same set of HARPS observations
+(Collier Cameron et al. 2010). Solid body rotation of the
+star was assumed in order to derive the rotation speed,
+but if this assumption is not correct the rotation velocity
+of the transit chord will not be affected.
+The absorption by the planet is modeled as an opaque
+occulting disk with the white light radius ratio of
+HD 189733b. The atmospheric absorption is represented
+as an additional layer with absorption of the sodium doublet modeled by Voigt profiles. The atmospheric dynamics are parameterized by the equatorial velocities on the
+leading and trailing limbs of the planet together with the
+assumption of constant angular velocity (rigid body rotation). This allows continuous values of velocity to be
+defined at all grid points representing the planetary atmosphere with just two free parameters, while allowing
+higher velocities at the equator than the poles. This parameterization was selected in order to allow a reasonable
+approximation to the predictions of planetary rotation
+and an equatorial jet (Showman et al. 2013; Miller-Ricci
+Kempton & Rauscher 2012). The orbital velocity of the
+planet has been measured precisely from water (Birkby
+et al. 2013) and carbon monoxide (de Kok et al. 2013;
+Rodler et al. 2013) absorption lines in the dayside spectrum of the planet, so the orbital velocity in the model
+is fixed at the measured value of 154 ± 4 km s−1 . During
+transit the line-of-sight component of this orbital velocity
+is relatively small, varying from -16 to 16 km s−1 , because
+the planet is moving almost perpendicular to our line of
+sight.
+The stellar line profile observed with HARPS is integrated over the entire disk of the star, and the natural
+line profile is broadened by macroturbulence and the rotational velocity of the star. The light blocked by the
+planet and its atmosphere as it transits the star will not
+
+4. RESULTS
+
+Normalised flux
+
+1.000
+0.996
+0.992
+
+a.
+
+0.988
+−50
+
+0
+
+50
+
+−50
+
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+1.000
+
+0
+
+50
+
+b.
+
+0.996
+0.992
+Fractional transit depth
+
+be broadened by rotation, and this could potentially affect the transmission signal. To test for the importance
+of this effect, we attempted to recover the natural line
+profile of the sodium doublet through stellar atmosphere
+modeling. The Python package iSpec (Blanco-Cuaresma
+et al. 2011) was used to find a best fitting model for the
+stellar sodium absorption line. As the broadening parameters can be degenerate, we fixed the rotation velocity at the value of 3.10 ± 0.03 km s−1 (Collier Cameron et
+al. 2010). The model was then fit for effective temperature, microturbulence, macroturbulence, surface gravity
+and limb darkening parameter. The best fitting model
+parameters were then used to synthesise a stellar profile
+that does not have the rotational broadening applied. In
+practice, we found that our final velocity measurements
+are not sensitive to the difference between this synthetic
+line profile and the integrated stellar line profile.
+Yan et al. (2015) find that the Fraunhofer lines of
+the Sun display a centre-to-limb variation which is not
+currently accounted for in our model, and Czesla et al.
+(2015) detect a similar variation in spectra of HD 189733.
+Since the effect is primarily to alter the strength of the
+stellar lines, and the line variations will be symmetric on
+either side of the transit, we believe it is unlikely that this
+effect could lead to the asymmetric velocities we report
+in Section 4. However, further modelling of this effect
+will be the subject of future work.
+Other effects that might distort the stellar line profile
+include convective blueshift, which has been noted to impact the Rossiter-McLaughlin effect (Shporer & Brown
+2011). However, the surface convective velocity for a K
+type star is only ∼200 m s−1 , which causes an anomaly
+in the Rossiter-McLaughlin effect at the ∼1 m s−1 level.
+Similarly, spots on the stellar surface are capable of mimicking spectral features in transmission spectra (McCullough et al. 2014), however, since the rotational velocity
+of the star is only 3.10 km s−1 , and a typical spot will
+not obscure more than a few percent of the surface, the
+effect on measured velocities should be no greater than a
+few 10s of m s−1 . The velocities for both convective blue
+shift and unocculted spots are substantially lower than
+the ones we report in Section 4.
+We evaluate our model at the epoch of each HARPS
+spectrum using the position of the planet on the disk
+of the star calculated from the system parameters. The
+unbroadened stellar spectrum is Doppler shifted to the
+velocity of each of the grid points occulted by the planet.
+Planetary sodium absorption is calculated individually
+for each grid point after correcting for the orbital velocity and the modeled velocity of the planet atmosphere.
+The simulated absorption spectrum of the planet is normalised by a simulated out-of-transit spectrum to model
+the relative transmission. Our model accounts implicitly
+for the Rossiter-McLaughlin effect.
+We attempted to spatially resolve the atmospheric
+velocities by applying our model simultaneously to all
+twenty in-transit spectra. We use a bootstrap analysis
+to assess the significance of the velocity measurements.
+By resampling with replacement from the set of twenty
+in-transit spectra many hundreds of times the analysis
+is robust to sources of systematic noise and individual
+outlier spectra.
+
+Fractional transit depth
+
+3
+
+0.988
+
+ingress
+
+c.
+
+mid-transit
+
+d.
+
+egress
+
+e.
+
+1.000
+0.996
+0.992
+0.988
+1.000
+0.996
+0.992
+0.988
+
+−50
+
+0
+50
+Velocity (km/s)
+
+−50
+
+0
+50
+Velocity (km/s)
+
+Fig. 2.— Planetary absorption line profiles. (a), the average
+sodium transmission spectrum of HD 189733b calculated in the
+frame of the planet (binned by a factor of 10 for clarity) with
+the average of our time-dependent model overlaid. The asymmetric double-peaked line profile is caused by poor cancelation of the
+Rossiter-McLaughlin effect in the frame of the planet (accounted
+for implicitly in our model). (b), the stellar sodium line profile
+in the frame of the star. (c-e), our modeled planetary absorption
+line profiles in the stellar frame at ingress, mid-transit and egress
+respectively (with the Rossiter-McLaughlin effect removed for clarity). The contributions from the trailing (blue) and leading (red)
+hemispheres can be compared.
+
+Our average transmission spectrum and best fitting
+model is plotted in Figure 2, together with the stellar
+line profile and example planetary absorption line profiles at different transit phases showing the contributions
+of the opposite sides of the planet. The average transmission spectrum displays an asymmetric double peaked
+structure which is an artefact of the Rossiter-McLaughlin
+effect (accounted for in our model and discussed in Section 5).
+Our bootstrap distributions of atmospheric velocities
+are plotted in Figure 3, revealing a significant difference in the equatorial velocities on opposite sides of
+the planet. At the leading limb we measure a red−1
+shift of 2.3+1.3
+and at the trailing limb we find
+−1.5 km s
++1.0
+a blue shift of 5.3−1.4 km s−1 . The two velocities differ
+−1
+by 7.6+2.0
+and the bootstrap distributions differ
+−2.6 km s
+with more than 99.7% confidence. For the first time we
+have spatially resolved the atmospheric dynamics of an
+exoplanet.
+
+Number
+
+4
+160
+140
+120
+100
+80
+60
+40
+20
+0
+-10
+
+-5
+
+0
+
+5
+
+-10
+
+-5
+
+0
+VP (km s−1 )
+
+5
+
+-10
+
+-5
+
+0
+
+5
+
+Fig. 3.— The posterior distributions of atmospheric velocities from our bootstrap analysis. On the leading limb of the planet (left) a
++1.3
+−1 (right). The average velocity (middle) is found to
+km s−1 is found. The trailing limb is blue shifted by 5.3+1.0
+red shift of 2.3−1.5
+−1.4 km s
++0.7
+−1
+be blue shifted with a velocity of 1.9−0.6 km s . The strength and direction of the velocity offsets are consistent with a combination of
+tidally locked rotation and an eastward equatorial jet that is seen crossing from the dayside to the night side of the planet on the trailing
+limb.
+
+Fractional transit depth
+
+1.004
+1.000
+0.996
+1.004
+
+−50
+
+0
+
+50
+
+−50
+
+0
+
+−50
+
+0
+50
+Velocity (km/s)
+
+−50
+
+0
+50
+Velocity (km/s)
+
+50
+
+1.000
+0.996
+
+Fig. 4.— Model calculations of transmission profile around the
+sodium doublet for a planet without an atmosphere to highlight
+the Rossiter-McLaughlin effect. Top Panel: The transit spectra
+are aligned in the reference frame of the star. Here the RossiterMcLaughlin effect is symmetric, and cancels except for a small
+residual caused by uneven phase coverage. Bottom Panel: In this
+case the spectra are aligned in the planetary reference frame. This
+breaks the symmetry of the Rossiter-McLaughlin effect and leads
+to a spurious signal.
+
+Assuming the rotation period of HD 189733b is locked
+to its 2.22 day orbit we would expect symmetric red
+and blue shifts of 2.9 km s−1 on the opposite equators.
+Subtracting these expected rotational velocities from our
+measured equatorial velocities we find the velocity of the
+leading limb is consistent with tidally locked rotation
++1.3
+(super-rotation of −0.6−1.5
+km s−1 ), but that the trail−1
+ing limb has an eastward excess velocity of 2.4+1.0
+−1.4 km s
+(68% confidence errors). The bootstrap posterior distributions are not Gaussian, and we find that this superrotation at the trailing limb is significant with 95% confidence.
+5. DISCUSSION AND CONCLUSIONS
+
+Our results show that the atmosphere of HD 189733b
+has a strong eastward motion that is the same direction
+and has a similar amplitude to that expected from tidally
+locked planetary rotation. For a close-in planet such as
+HD 189733b it is almost inevitable that tidal forces will
+
+synchronise the rotation to the orbital period in just a
+few million years (Guillot et al. 1996).
+The super-rotating material we see absorbing at the
+trailing limb of HD 189733b is separated by a longitude
+of only 60◦ from the atmospheric hotspot observed to be
+offset eastward from the substellar point with Spitzer
+(Knutson et al. 2007, 2008). It is likely, therefore, that
+our measured velocity excess is a direct detection of the
+eastward equatorial jet that is predicted in atmospheric
+circulation models (Showman & Guillot 2002) and has
+been invoked to explain the offset of the atmospheric
+hotspot in HD 189733b. The observed jet velocity and
+the lower velocity on the leading limb of the planet are
+remarkably consistent with predictions from state-of-theart circulation models for HD 189733b (Showman et al.
+2013).
+Our detection of this excess velocity is in line with the
+previous detections of net blue shift in the average transmission spectra of HD 209458b (Snellen et al. 2010) and
+HD 189733b (Wyttenbach et al. 2015). However, by spatially resolving the atmospheric dynamics we have been
+able to locate the excess blue shift to the trailing limb of
+the planet. For comparison with the unresolved studies,
+−1
+our limb-averaged velocity offset is 1.9+0.7
+(Fig−0.6 km s
+ure 3), which is consistent with the average velocity offset
+of carbon monoxide absorption measured for HD 209458b
+(Snellen et al. 2010), but significantly smaller than the
+value of 8 ± 2 km s−1 found for sodium in HD 189733b
+(Wyttenbach et al. 2015). We believe this discrepancy
+is due to the Rossiter-McLaughlin effect, which is accounted for implicitly in our time-resolved model.
+The Rossiter-McLaughlin effect is usually assumed to
+be symmetric and to cancel out in average transmission
+spectra. This is true when transmission spectra are constructed in the frame of the star, however, in the frame
+of the planet the symmetry is broken and the RossiterMcLaughlin effect causes a spurious signal. This is illustrated in Figure 4, where the effect on transmission
+spectra when analysed in both the reference frame of the
+star and of the planet is shown. In the stellar frame the
+Rossiter-McLaughlin effect cancels except for residuals
+caused by slightly uneven phase coverage in our data. In
+
+5
+the planetary reference frame the effect no longer cancels and there is a strong artefact, even with ideal phase
+coverage. This is accounted for implicitly in our model
+and is apparent in the asymmetric double-peaked line
+profile of our best-fitting model in Figure 2. Fitting this
+asymmetric line profile with a symmetric model recovers
+the larger (spurious) velocity offset found by Wyttenbach
+et al. (2015), who analyse their spectra in the reference
+frame of the planet. We note that even in the stellar
+frame the Rossiter-McLaughlin effect only cancels if the
+phase coverage is symmetric, otherwise leading to large
+systematics that likely account for the very high blue
+shifted velocity of 37 km s−1 reported by Redfield et al.
+(2008) and Jensen et al. (2011) for sodium absorption in
+HD 189733b. Since our model is evaluated at the specific
+epochs of the individual HARPS spectra, the phase coverage is accounted for implicitly and does not affect our
+fitted velocities.
+We note further that Brogi et al. (submitted) have
+analysed high resolution infra-red spectroscopy of CO
+and H2 O absorption in HD 189733b and find a global
+−1
+blue shift of −1.7+1.1
+which is consistent with our
+−1.2 km s
+
+disc averaged measurement.
+Our spatially resolved velocities show that absorption by the planetary atmosphere is intrinsically velocity
+broadened, suggesting that previous attempts to model
+the line profiles in terms of atmospheric temperature and
+pressure are likely to have over-estimated the role of thermal Doppler broadening (Huitson et al. 2012; Wyttenbach et al. 2015; Heng et al. 2015). Similarly, the extent
+of the planetary atmosphere inferred from the depth of
+the average line will tend to have been under-estimated
+(Redfield et al. 2008; Jensen et al. 2011; Huitson et al.
+2012; Wyttenbach et al. 2015).
+As can be seen in Figure 1, the asymmetry in background illumination extends across the planetary limb.
+With sufficiently high signal-to-noise observations it
+should be possible to extend our model to recover wind
+maps at higher spatial resolution.
+T.L. is supported by a STFC studentship. P.W. is supported by a STFC consolidated grant (ST/L000733/1).
+Based on data products from observations made with
+ESO Telescopes at the La Silla Paranal Observatory under programme ID 079.C-0127(A).
+
+REFERENCES
+Baraffe, I., Chabrier, G., Barman, T. 2010, Reports Prog. Phys.
+73, 016901
+Birkby, J. L., de Kok, R. J., Brogi, M., et al. 2013, MNRAS, 436,
+L35
+Brogi, M., et al. submitted, ApJ
+Blanco-Cuaresma, S., Soubiran, C., Heiter, U. & Jofre, P. 2013,
+MNRAS, 436, L35
+Claret, A. & Bloeman, S. 2011, A&A, 529, A75
+Collier Cameron, A., Bruce, V. A., Miller, G. R. M., 2010,
+MNRAS, 403, 151
+Czesla, S., Klocová, T., Khalafinejad, S. et al. 2015 A&A, 582,
+A51
+Di Gloria, E., Snellen, I. A. G. & Albrecht, S. 2015, A&A, 580,
+A84
+Guillot, T., Burrows, A., Hubbard, W. B.,Lunine, J. I., &
+Saumon, D. 2006, ApJ, 459, L35
+Guillot, T., Showman, A. P. 2002, A&A, 385, 156
+Heng, K., Wyttenbach, A., Lavie, B., et al. 2015, ApJ, 803, L9
+Huitson, C., Sing, D., Vidal-Madjar, A., Ballester, G., et al. 2012,
+MNRAS, 422, 2477
+Jensen, A., Redfield, S., Endl, M., Cochran, W., Koesterke, L.,
+Barman, T., 2011, ApJ, 743, 203
+Knutson, H. A., Charbonneau, D., Allen, L. E., et al. 2007,
+Nature, 447, 183
+Knutson, H. A., Charbonneau, D., Cowan, N. B., et al. 2008,
+ApJ, 690, 822
+de Kok, R. J., Snellen, I. A., Birkby, J., Albrecht, S., & de Mooij,
+E. J. 2013, A&A, 554, A82
+
+Lundstrom, I., Ardeberg, A., Maurice, E., Lindgren, H. 1991,
+A&AS, 91, 199-208
+Mayor, M., Pepe, F., Queloz, D., Bouchy, F., et al. 2003, The
+Messenger 114, 20
+McCullough, P. R., Crouzet, N., Deming, D., & Madhusudhan, N.
+2014, ApJ, 791, 55
+Miller-Ricci Kempton, E., Rauscher 2012, ApJ, 751, 117
+Perna, R., Menou, K., Rauscher, E. 2010, ApJ, 719, 1421
+Rauscher, E. & Menou, K. 2010, ApJ, 714, 1334
+Redfield, S., Endl, M., Cochran, W. D., & Koesterke, L. 2008,
+ApJL, 673, L87
+Rodler, F., Kürster, M., & Barnes, J. R. 2013, MNRAS 432, 1980
+Showman, A. P., & Guillot, T. 2002, A&A, 385, 166
+Showman, A. P., & Polvani, L. M. 2011, ApJ, 738, 71
+Showman, A. P., Fortney, J. J., Lewis, N. K., et al. 2013, ApJ,
+762, 24
+Showman, A. P., Lewis, N. K., Fortney, J. J., 2015, ApJ, 801, 95
+Shporer, A., & Brown, T. 2011, ApJ, 733, 30
+Snellen, I. A., de Kok, R. J., de Mooij, E. J. & Albrecht, S. 2010,
+Nature, 465, 1049
+Triaud, A., Queloz, D., Bouchy, F., Moutou, C., et al. 2009,
+A&A, 506, 377
+Welsh, B. Y., Craig, N., Vedder, P. W., & Vallerga, J. V. 1994,
+ApJ, 437, 638
+Wyttenbach, A., Ehrenreich, D., Lovis, D., et al. 2015, A&A, 577,
+A62
+Yan, F., Fosbury, R. A. E., Petr-Gotzens, M. G., et al. 2015,
+A&A, 574, A94
+
+

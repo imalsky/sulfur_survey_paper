@@ -1,0 +1,1489 @@
+Draft version September 13, 2025
+Typeset using LATEX twocolumn style in AASTeX7
+
+Overcast mornings and clear evenings in hot Jupiter exoplanet atmospheres
+Guangwei Fu,1 Sagnick Mukherjee,2, 3 Kevin B. Stevenson,4 David K. Sing,1 Reza Ashtari,4 Nathan Mayne,5
+Joshua D. Lothringer,6 Maria Zamyatina,5 Stephen P. Schmidt,1, ∗ Carlos Gascón,7, 8 Natalie H. Allen,1
+Katherine A. Bennett,9 and Mercedes López-Morales6, 7
+1 Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD, USA
+2 Department of Astronomy and Astrophysics, University of California, Santa Cruz, CA 95064, USA
+
+arXiv:2507.15854v1 [astro-ph.EP] 21 Jul 2025
+
+3 Department of Physics and Astronomy, Johns Hopkins University, Baltimore, MD, USA
+4 JHU Applied Physics Laboratory, 11100 Johns Hopkins Rd, Laurel, MD 20723, USA
+5 Department of Physics and Astronomy, Faculty of Environment Science and Economy, University of Exeter, EX4 4QL, UK
+6 Space Telescope Science Institute, Baltimore, MD
+7 Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+8 Institut d’Estudis Espacials de Catalunya (IEEC), 08860 Castelldefels, Barcelona, Spain
+9 Department of Earth and Planetary Sciences, Johns Hopkins University, Baltimore, MD, USA
+
+ABSTRACT
+Aerosols is an old topic in the young field of exoplanet atmospheres. Understanding what they are,
+how they form, and where they go has long provided a fertile playground for theorists. For observers,
+however, aerosols have been a multi-decade migraine, as their chronic presence hides atmospheric
+features. For hot Jupiters, the large day-night temperature contrast drives inhomogeneous thermal
+structures and aerosol distribution, leading to different limb properties probed by transit spectra. We
+present JWST NIRISS/SOSS spectra of morning and evening limbs for nine gas giants with equilibrium
+temperatures of ∼800–1700 K. By measuring feature size of the 1.4µm water band for both limbs, we
+found three planets (WASP-39 b, WASP-94 Ab, and WASP-17 b) show prominent (>5σ) limb-limb
+atmospheric opacity difference with muted morning and clear evening limbs. The heavily muted water
+features on morning limbs indicate high-altitude (0.1 to 0.01 mbar) aerosols. To simultaneously have
+clear evening limbs requires processes with timescales (∼day) comparable to advection to remove
+these lofted grains, and we found that both downwelling flow and dayside cloud evaporation could be
+plausible mechanisms. We hypothesize an empirical boundary—termed the “asymmetry horizon”—in
+temperature–gravity space that marks the transition where inhomogeneous aerosol coverage begins
+to emerge. Heterogeneous aerosol coverage is common among hot Jupiters. If unrecognized, limb
+averaging suppresses spectral features, mimicking high-mean-molecular-weight atmospheres, inflating
+inferred metallicity by up to 2 dex, and underestimating limb temperatures by as much as half. Finally,
+we introduce the Limb Spectroscopy Metric (LSM) to predict limb spectral feature size based on planet
+parameters.
+
+Keywords: planets and satellites: atmospheres - techniques: spectroscopic
+1. INTRODUCTION
+
+In nature, symmetry provides elegance, and asymmetry leads to complexity. The transit light curve of an
+exoplanet is mostly symmetric, primarily determined by
+the relative size of two spherical objects, the planet and
+the star, shaped by gravity. Second-order effects, such
+as stellar heterogeneity, eccentricity, oblateness, atmo∗ NSF Graduate Research Fellow
+
+spheres, natural satellites, and telescope systematics,
+bring in complexity and introduce asymmetry.
+One of the complex phenomena in exoplanet atmospheres is aerosols. The phase transition between gas
+and solid is a fundamental process in any planetary atmosphere. The presence of condensate clouds and photochemical hazes on exoplanets has been detected numerous times (D. K. Sing et al. 2011; L. Kreidberg et al.
+2014; A. Brandeker et al. 2022; G. Fu et al. 2017; D.
+Grant et al. 2023; J. Inglis et al. 2024), but our under-
+
+2
+standing of them has remained limited (P. Gao et al.
+2021). The large parameter space of aerosols physics
+(C. Helling 2022) and often multiple orders of magnitude of uncertainties on cloud microphysics models parameters (D. Powell et al. 2019) often lead to highly
+degenerate interpretations of the observations. This is
+compounded by uncertainties in the spatial transport of
+aerosols as predicted by atmospheric general circulation
+models (GCM) (M. E. Steinrueck et al. 2021).
+The era of JWST has brought a leap in measured precision that enables us to detect ever smaller signals that
+arise from second-order effects. One such effect is atmospheric limb-limb asymmetry (N. Espinoza et al. 2024;
+M. M. Murphy et al. 2024; Sagnick Mukherjee et al.
+2025 submitted). Limb-limb atmospheric differences in
+hot Jupiter atmospheres have been long predicted by
+GCMs (A. P. Showman et al. 2009; V. Parmentier & T.
+Guillot 2014; D. A. Christie et al. 2021; J. J. Fortney
+et al. 2010). The tidal locking induces day and night
+temperature differences that lead to eastward ∼km/s
+jets and a few hundred Kelvin temperature difference
+between morning and evening limbs. The temperature
+difference can then lead to differences in atmospheric
+scale height (N. Espinoza et al. 2024) and chemistry
+(A. Y. Kesseli et al. 2022; A. B. Savel et al. 2023). Another key resulting difference is the presence of aerosols,
+which is affected by both vertical and horizontal transport (E. M.-R. Kempton et al. 2017). A comparative
+study of cloud signatures on each limb for the same
+planet is a unique way to advance our understanding
+of cloud formation processes and spatially locate them
+in the atmosphere (D. Powell et al. 2019).
+Here we present the morning and evening limb transit
+spectra for nine different hot Jupiters with equilibrium
+temperatures spanning 770 to 1740 K and planetary surface gravities spanning 2.45 to 3.2 logg (cgs). All spectra
+use previously published archival JWST NIRISS/SOSS
+datasets. By uniformly analyzing and comparing them
+on a population level, we aim to search for first-order
+effects that govern the formation and dissipation of
+aerosols within hot Jupiter atmospheres.
+2. METHODS
+
+2.1. Definition of morning and evening limbs
+Hot Jupiters are typically assumed to be tidally locked
+due to their short orbital periods, and the atmospheric
+jet direction is expected to align with their orbital motion (A. P. Showman & L. M. Polvani 2011). Based
+on these conventionally accepted assumptions, the leading limb, which enters during ingress, is expected to be
+cooler as it receives air from the planet’s nightside. In
+contrast, the trailing limb, which exits last during egress,
+
+Figure 1. Diagram illustrating the transit geometry with
+corresponding morning (blue), evening (red), and combined
+(grey) limb signals in the transit light curve.
+
+is anticipated to be warmer due to air circulation from
+the hotter dayside. Based on this paradigm, the leading and trailing limbs are described as the morning and
+evening limbs, respectively (Figure 1) (N. Espinoza et al.
+2024; N. Espinoza & K. Jones 2021).
+2.2. Sample and instrument mode selection
+We collected all published JWST transmission spectra of giant exoplanets observed using NIRISS/SOSS.
+The focus on giant planets is due to the high signal-tonoise ratio (SNR) required to detect the subtle effects of
+limb-limb asymmetry. The number of light-curve points
+within the ingress and egress that contain the asymmetry information is roughly an order of magnitude less
+than the total number of points in transit; thus the limb
+spectral precision is approximately three times worse
+than the normal limb-averaged spectrum. This level
+of spectral quality degradation precludes our ability to
+meaningfully measure limb spectra for lower SNR targets, such as sub-Neptunes or planets around faint host
+stars.
+We focus on NIRISS/SOSS, which covers approximately 0.8–2.8 µm, due to its enhanced sensitivity to
+aerosols at shorter wavelengths, where gas to aerosol
+opacity ratio is relatively lower.
+2.2.1. Photometric bands selection
+Within the SOSS wavelength coverage, we select two
+photometric bands 0.9-1.3µm and 1.35-1.5µm. The
+1.4µm water band has long been used to probe the presence of clouds using HST (K. B. Stevenson 2016; G. Fu
+
+3
+
+Figure 2. The morning (blue) and evening (red) limb spectra for the nine-planet sample used in this study. We normalize
+the spectra by their corresponding atmospheric scale heights (H) and apply a 13 H offset between planets, which are sorted by
+temperature. The water opacity is shown at the bottom. The vertical gray (0.9-1.3 µm) and light blue (1.35-1.5 µm) shaded
+areas represent the baseline and 1.4 µm water band regions, respectively. To eliminate spectral overlap between planets, the
+morning limb spectra are offset to be one scale height above the evening limb spectra based on the averaged inside of the water
+band transit depth values. We first measured the band average for both blue and gray regions for both limbs for each planet,
+and then calculated the relative differences between them (AH ).
+
+4
+et al. 2017; J. Brande et al. 2024). By comparing the relative absorption strength from inside this strong water
+band versus the outside baseline, we are able to quantify
+the strength of the aerosol muting effect, which can be
+indicative of the cloud deck pressure and particle size.
+The SOSS covers multiple water bands, including
+more around 1.9 and 2.5 µm. We choose to focus on
+the 1.4 µm band for two reasons: (1) It has the highest
+SNR and thus is less vulnerable to systematic noises.
+(2) It is the most sensitive to aerosol muting effects.
+2.3. Data reduction
+2.3.1. Limb spectra fitting
+The data reduction steps are broadly similar for each
+dataset as outlined in previous studies using SOSS
+(G. Fu et al. 2022a; B. Davenport et al. 2025). All
+datasets are downloaded from MAST starting from the
+uncal.fits files. We first use the default jwst pipeline
+to run stage1 to the dark current step. Then we
+performed group-level background subtraction on the
+dark current.fits file. Next, we processed the data
+through the jump step and ramp fit step to obtain
+the rampfitstep.fits files. Time and corresponding
+integration are then all saved for each observation. For
+each integration, we first clean out any leftover individual bad pixels by comparing them to the median image
+of the entire observation. Next, we find the first-order
+SOSS spectral trace by cross-correlating the SOSS psf
+for each column and find the maximum location in the
+vertical direction as a function of spectral dispersion in
+the horizontal direction. Then the spectrum is extracted
+using a 30-pixel wide aperture centered at the trace location. Each spectroscopic light curve is then cleaned
+for outliers temporally with a rolling median. The final
+cleaned light curves are then passed for the next steps
+of light curve fitting.
+The white light curve, which comes from summed
+spectroscopic light curves, is first used to fit common
+system parameters. We used Catwoman (K. Jones & N.
+Espinoza 2020; N. Espinoza & K. Jones 2021) combined
+with emcee (D. Foreman-Mackey et al. 2013) for the fitting. A total of nine free parameters are used, including
+visit-long slope, constant, mid-transit time, Rp, ∆Rp,
+inclination, a/Rstar , and two quadratic limb darkening
+parameters. The default Catwoman Rp1 and Rp2 parameters are reparameterized to Rp and ∆Rp through
+Rp1 = Rp - ∆Rp/2 and Rp2 = Rp + ∆Rp/2. The purpose of this reparameterization is to improve the mcmc
+sampling efficiency by alleviating the strong degeneracy
+between Rp1 and Rp2. Since we use emcee, an affineinvariant ensemble sampler, designed to effectively sample correlated parameter spaces, our reparameterization
+
+does not change the final results. However, this could
+be beneficial when using different parameter estimation
+methods.
+The best fit white-light mid-transit time, inclination,
+and a/Rstar are then fixed for the spectroscopic channel fits. There are four free-fitting parameters including visit-long slope, constant, Rp, and ∆Rp. The two
+quadratic limb darkening parameters are fixed to the
+stagger (Z. Magic et al. 2015) 3D stellar grid values.
+The best fit spectroscopic Rp and ∆Rp are then converted back to rp1 (Evening) and rp2 (Morning). The
+transit depth, (Rp/Rs)2 , of each limb is then normalized by the corresponding atmospheric scale height of
+each planet (G. Fu et al. 2024) and shown in Figure 2.
+The planet parameters assumed in the scale height calculation are shown in Table 2, with a mean molecular
+weight of 2.3 amu and the same equilibrium temperature for each limb assumed for all planets. The limb
+water index (AH ) is calculated by measuring the mean
+transit depth between the in (0.9-1.3µm) and out (1.351.5µm) of the 1.4 µm water band in scale heights. The
+errors of the two bands are calculated by propagating
+the uncertainties of individual points, and then added
+in quadrature to get the total error for AH .
+2.3.2. Empirical visualization of limb-limb asymmetry
+The limb spectra are products of light curves fitting using a combination of instrument systematics and
+Catwoman model, which approximates the planet as two
+semicircles with different radii. While those assumptions are reasonable (N. Espinoza et al. 2024), it is difficult to visualize the exact source of the limb asymmetry
+signals from the light curves. To better illustrate the
+asymmetric nature of light curves and independently
+check the robustness of the light curve fits, we overplotted and measured the residuals for the binned spectroscopic light curves in and out of the 1.4µm water
+bands for all nine planets (Figure 3). This simple light
+curve comparison between the two bands bypasses all
+the degenerate wavelength-independent orbital parameters (eccentricity and mid-transit time) and focuses on
+the wavelength-dependent asymmetry signals.
+The dominant features in the residuals are the different transit depths and limb-darkening-induced ingress
+and egress shapes from the two bands. However, the
+residuals from both these differences are expected to be
+symmetric around the mid-transit time. Therefore, any
+asymmetric residual will be caused by atmospheric opacity difference in the morning and evening limbs between
+these two wavelength bands. We can see in the three
+planets (WASP 39 b, WASP 94 Ab, and WASP 17 b)
+where morning and evening spectra differ the most (Fig-
+
+5
+
+Figure 3. Transit light curves from inside the 1.4 µm water band versus the outside baseline are shown in the top panels for
+each of the nine planets. The differences between the two light curves are shown in the middle panels. This direct empirical
+comparison visualizes the wavelength-dependent asymmetric signals in the transit light curves. Residuals (Red) between two
+bands should be symmetric around ingress and egress if the planet has the same morning and evening limb spectral shapes
+regardless of limb darkening, mid-transit time, and eccentricity. The spot crossings are removed from the light curves. The
+best-fit one-circle (Teal) and two semi-circle (Black) transit models are overplotted in the middle panels. The mid-transit times
+are both fixed to the white-light mid-transit times. The respective residuals for both fits are shown in the bottom panels. The
+two semi-circle models can better fit ingress and egress for especially three planets, WASP 39 b, WASP 94 Ab, and WASP 17
+b where we see strong morning and evening limb spectra difference in Figure 2.
+
+6
+
+Figure 4. Comparison between morning and evening spectra for WASP-39 b using NIRISS/SOSS (This work) versus
+NIRSpec PRISM (This work) (Top panel). Comparison between NIRSpec PRISM (This work) evening (middle panel)
+and morning (bottom panel) limbs spectra to three reductions in Extended Figure 1 from N. Espinoza et al. (2024),
+where the labels (NE, MM, and tiberius) are kept consistent
+from N. Espinoza et al. (2024) representing the three reductions. Beyond the constant vertical offsets introduced by
+T0 uncertainties, both NIRISS/SOSS and NIRSpec PRISM
+show consistent wavelength-dependent spectral shapes with
+muted morning limbs and clear evening limbs. This shows
+that the observed limb-limb spectral shape difference is not
+introduced by any SOSS instrument-specific systematics.
+
+ure 3), their egress residuals are significantly lower than
+their ingress residuals with asymmetric shapes beyond
+the level of photometric scatter in the baseline. Among
+the other five planets, the residuals are more symmetric relative to the photometric scatter levels. This is
+consistent with the limb spectra shown in Figure 2.
+Asymmetric stellar heterogeneity can produce light
+curve asymmetry on the limbs via hotspots or faculae. However, such asymmetry would be randomly distributed between ingress and egress, where the data preferentially show lower egress than ingress residuals (Figure 3). Additionally, stellar heterogeneity will not introduce clear water features in the limb spectra (Figure 2)
+since the FGK host stars in the sample are too hot to
+have water present in their photosphere.
+
+Figure 5. The absolute transit depth for the morning and
+evening limbs is sensitive to the exact T0 value used for the
+spectroscopic light curve fits. However, the relative shapes
+of the spectra remain consistent. We demonstrated this with
+the WASP 39 b SOSS dataset by varying the T0 by one σ
+before and after the best-fit white light T0 . The corresponding AH value is insensitive to the T0 variation.
+
+2.3.3. Comparing NIRISS SOSS with NIRSpec PRISM
+To ensure the limb spectra differences are not introduced by SOSS-specific instrument systematics, such as
+detector readout properties, we also analyzed the NIRSpec PRISM dataset from Carter & May et al. for
+WASP 39 b. We downloaded the spectroscopic light
+curves from Zenodo with bins scale1 spectral resolution.
+The light curve fitting steps are the same as described
+previously for SOSS. The morning and evening limb
+spectra are shown in Figure 4. Compared to the WASP
+39 b SOSS spectrum, the PRISM spectrum shows consistent water features in the evening limb with more
+muted features in the morning limb, confirming the limb
+spectral shape differences to be instrument-independent.
+We also compared our NIRSpec PRISM limb spectra
+to the different reductions from Extended Data Fig. 1
+in N. Espinoza et al. (2024), which used the light curves
+
+7
+
+Figure 6. The top row shows the measured AH for the morning and evening limbs for each planet versus planet equilibrium
+temperature (left) and surface gravity (right). The bottom row shows the evening-morning difference (δAH ) for each planet.
+Neither planet temperature nor gravity appears to exhibit a simple relationship with AH or δAH .
+
+from Z. Rustamkulov et al. (2023). Both limbs show
+similar features compared to the three reductions (NE,
+MM, and Tiberius). Our error bars are significantly
+smaller than those of NE, but are close to Tiberius and
+MM. This is likely due to the different choices of free
+or fixed fitting parameters and the spectroscopic light
+curves used. As described in the methods section of N.
+Espinoza et al. (2024), the MM fit used the same four
+free parameters as in this work, and the NE fit used two
+more limb darkening coefficients and one jitter term.
+2.3.4. Mid-transit time uncertainties vs. limb spectra
+Given the finite time sampling (typically ∼10-20 seconds using SOSS) resolution and photometric precision
+of observed light curves, the mid-transit time (T0 ) uncertainties are typically on the order of ∼10s seconds.
+This level of precision is sufficient for measuring a typical limb-averaged transit spectrum, which is mostly
+constrained by the bottom of the light curve when the
+planet is entirely in the transit (T0 -insensitive). However, as the limb spectral signals are mostly determined
+by the points during ingress and egress, the absolute
+transit depth of each limb spectra becomes highly sen-
+
+sitive to the exact T0 used. Fortunately, the relative
+shapes and differences between bands between morning
+and evening spectra remain insensitive to T0 values. We
+demonstrated this by changing the T0 value from the
+best fit white-light value to plus and minus one sigma
+and then fixing it for the spectroscopic channel fits (Figure 5). Then we measured the relative difference in transit depth between in and out of the water bands for both
+limbs. The consistent relative values show that changing
+T0 only translates into a wavelength-independent offset
+between the morning and evening limb spectra.
+2.4. Empirical trends
+Relative measurements are always easier to make
+than absolute measurements in astrophysics. To bypass the absolute transit depth uncertainties induced
+by T0 , we measure the relative in (1.35-1.5 µm) versus
+out (0.9-1.3 µm) of water band transit depth for morning and evening limbs for all nine planets, with each
+being normalized by their corresponding atmospheric
+scale heights (AH ). As water vapor is expected to be
+present in all of these hot Jupiter atmospheres, lower
+AH would imply the spectra are muted by aerosols, and
+
+8
+z
+(1)
+1 + e−k(m·Teq −logg+c)
+Teq is the equilibrium temperature in Kelvin, and logg
+is the log10 of planet surface gravity in cm/s2 . We fitted
+the other four parameters (m, c, z, and k) using emcee
+(D. Foreman-Mackey et al. 2013) with the following median and 1σ uncertainty values: m = 0.0009+0.0003
+−0.0002 ,
++0.1647
++290.56
+c = 1.6417+0.2381
+,
+z
+=
+2.0337
+,
+k
+=
+579.21
+−0.3415
+−0.1665
+−307.23 .
+Based on the fitted values, we plotted the contour line
+where the function reaches half of its maximum value in
+Figure 7.
+We propose an empirically derived ”asymmetry horizon” in the Teq and logg parameter space. This line
+marks the transition where hot Jupiter atmospheres are
+expected to shift from homogeneous aerosol coverage to
+having clearer evening limbs than morning limbs.
+δAH =
+
+Figure 7. The measured δAH for each planet in planet equilibrium temperature versus surface gravity space. Planets
+with high δAH appear to cluster around the bottom right
+of the parameter space. We propose the asymmetry horizon (grey line), which outlines the transition region where
+aerosol-induced limb-limb asymmetry is expected to appear
+in the hot Jupiter atmosphere population. The line is empirically derived by fitting a 2D sigmoid function to the data
+and represents the contour where the function reaches half
+of its maximum value. The shaded gray area represents the
+1, 2, and 3 σ regions of uncertainties.
+
+higher AH would indicate more prominent water features and clearer atmospheres. In addition, we calculated the difference of AH between limbs, δAH , where
+we have subtracted the morning limb from the evening
+limb. δAH = 0 means a similar spectral shape between
+the two limbs, positive δAH would indicate a relatively
+clear evening and muted morning limb, and negative
+δAH would represent the opposite.
+We plotted AH and δAH against both planetary equilibrium temperature and surface gravity to search for
+any empirical trends (Figure 6). While there are no clear
+linear correlations, there are a couple of notable features.
+(1) The morning limbs are generally more muted than
+the evening limbs. (2) The tentative double peak in δAH
+at WASP 39 b and WASP 94 Ab, with a valley around
+WASP 52 b.
+2.4.1. Asymmetry horizon
+We also plotted planetary equilibrium temperature
+versus surface gravity with δAH values color-coded (Figure 7). All three planets that show prominent limb-limb
+spectral differences cluster around the bottom right part
+of the figure in the parameter space, meaning inhomogeneous aerosol-induced limb-limb asymmetry could be
+a function of both equilibrium temperature and surface
+gravity. To further quantify this transition empirically,
+we fitted a 2-dimensional sigmoid function to the data:
+
+2.5. 1D PICASO model grid
+To better interpret the observed empirical trends,
+we used the publicly available PICASO exoplanet atmospheric modeling code (N. E. Batalha et al. 2019; S.
+Mukherjee et al. 2023) and the VIRGA cloud modeling
+code (C. M. Rooney et al. 2022; A. S. Ackerman & M. S.
+Marley 2001). We constructed a parametric 1.5D atmospheric model to simultaneously generate transmission
+spectra for the morning and evening limbs. To model
+the T (P ) profile, we used the Guillot parametrization
+(T. Guillot 2010) for each planet limb. We assumed the
+same values of log(γ)=-0.5, log(κIR )=-1.5, and Tint =200
+K for generating T (P ) profiles. The same value of Tint
+ensured that the T (P ) profiles for both planet limbs converge together at deeper pressures, even though they
+may differ significantly in the upper atmosphere. We
+let a difference of δ(Teq ) between the T (P ) profiles of
+the limbs to account for the limb-to-limb temperature
+difference. We assume thermochemical equilibrium for
+calculating the chemical abundance of each planet limb.
+We use VIRGA to simulate the clouds in each planet
+limb, with the PICASO T (P ) profiles as inputs. We include three common cloud species in our calculations–
+Na2 S, MnS, and MgSiO3 . There are many more proposed cloud species for hot Jupiter atmospheres and an
+extensive exploration with model grids is beyond the
+scope of this study. We use optical constants from D. R.
+Huffman & R. L. Wild (1967); H. Khachai et al. (2009);
+A. Montaner et al. (1979); A. Scott & W. W. Duley
+(1996) for these minerals. The mass mixing ratios of
+these cloud species are fixed to solar composition values. The vertical distribution of clouds and the cloud
+particle sizes are controlled by two parameters in the
+VIRGA cloud model– the cloud sedimentation efficiency
+(fsed ) and the eddy diffusion coefficient Kzz . The fsed
+
+9
+
+Figure 8. The top row shows the measured AH for the morning and evening limbs for each planet versus planet equilibrium
+temperature with best-fit picaso model tracks overplotted (See Figure 14 for full spectra). The top left includes Na2 S, MnS,
+and MgSiO3 clouds, and the top right only includes MgSiO3 clouds. The bottom row shows temperature-pressure (TP) profiles
+for the evening limb for each planet, the morning limb TP profiles have the same parameterization except Teq is 350K lower.
+The cloud condensation lines are overplotted in dashed lines. The water band averaged peak contribution function pressure
+levels are shown in dotted lines for both limbs.
+
+parameter is a ratio of the rate of sedimentation of cloud
+particles and their convective velocity. A smaller fsed
+produces vertically lofted cloud decks, while a higher
+fsed produces more vertically compact cloud decks. The
+Kzz parameter influences both the cloud particle sizes
+and the vertical extent of clouds significantly. A higher
+Kzz value allows bigger cloud particles to remain aloft.
+In our models, we fix the Kzz to 1010 cm2 /s, and as a result, the vertical cloud distribution profile is determined
+by the fsed parameter.
+With this model setup, we generate a grid of transmission spectra for a generic planet (Rp =1RJ , Mp =0.3MJ )
+around a Sun-like star (Teff =5500K, Rs =1Rsolar ) at
+a spectral resolution of R∼15,000. All model transit
+spectra are normalized by the atmospheric scale height,
+assuming the same equilibrium temperatures for both
+limbs. This allows us to compare the model grid to the
+measured limb water indices (AH ) across our nine-planet
+sample with the same normalization. The following
+model parameters are fixed: atmospheric metallicity (3x
+solar), C/O (solar), Tint (200K), TP profile uses a Guil-
+
+lot profile (log(γ)=-0.5 and log(κIR )=-1.5) (T. Guillot
+2010), evening limb temperature (Teq ), the vertical eddy
+diffusion coefficient (Kzz = 1010 cm2 /s), and the included cloud species (Na2 S, MnS, and MgSiO3 ). Since
+the limb temperature difference δ(Teq ) is expected to
+increase with Teq , we parameterized it as a linear function of Teq (δ(Teq )=slope×(Teq -500K)) with the minimal value set to 0K when Teq is less than 500K. We then
+grid search through the following parameters: slope between Teq and δ(Teq ), log10 (fsed ) and temperature to
+turn off MgSiO3 condensation (Toff ).
+We included the Tof f parameter to check whether the
+limb-asymmetry trends somewhat reflect the L/T transition observed in brown dwarfs, where the photosphere
+very rapidly loses clouds near Teff ∼1300 K within a very
+small Teff window of ∼100-200 K. At Teq below Toff , we
+remove all MgSiO3 condensation from our model atmosphere. Through the grid search, we found the bestfitting parameters are slope=0.66, log10 (fsed )=-2.6, and
+Toff =1200 K. The morning limb temperature is then
+determined as Tmorning =Teq - 0.66×(Teq -500K). The
+
+10
+best-fitting model tracks are plotted in the top left panel
+of Figure 8. The full spectra of the track are shown in
+Figure 14. We then only included the MgSiO3 cloud
+for all temperatures using the same best fit δ(Teq ) and
+log10 (fsed ) to generate the top right panel tracks. The
+corresponding T (P ) profiles of the evening limb with
+peak averaged water band (1.35-1.5 µm) contribution
+function and cloud condensation lines are shown in the
+bottom two panels.
+
+varying muting effects of inhomogeneous aerosols coverages.
+
+3. DISCUSSION
+
+3.1. Clear evenings and muted mornings
+Based on the limb water index (AH ), the morning
+limbs are generally muted relative to the evening limbs
+(Figure 6). All morning limbs have AH within 2 σ of
+zero, indicating predominantly featureless spectra from
+0.9 - 1.5 µm. The evening limbs are much less uniform,
+with WASP 39 b, WASP 94 Ab, and WASP 17 b showing
+strong water features, while the other five planets do not.
+The relative Evening-Morning difference (δAH ) shows
+that WASP 39 b, WASP 94 Ab, and WASP 17 b all
+have relatively clear evening limbs and overcast morning
+limbs. WASP 107 b, WASP 80 b, HAT-P-18 b, and
+WASP 52 b have relatively muted water features on both
+limbs shortward of ∼1.5µm. WASP 96 b and WASP 166
+b are inconclusive due to their large error bars. Overall,
+evening limbs show stronger water molecular absorption
+features than morning limbs.
+
+Figure 9. Calculated total fall time from 0.01 to 1 mbar as a
+function of particle size based on V. Parmentier et al. (2013)
+for two temperatures and surface gravity. The effect of stellar
+radiation pressure is estimated by scaling up the gravity term
+based on β as a function of grain size. To qualitatively match
+the observed muted morning and clear evening limbs, the
+total fall time should be comparable to or shorter than the
+advection timescale (∼days). For large particles (>∼ 10µm),
+gravitational settling alone is sufficient. For small grains
+(<∼ 1µm), settling is not enough, additional mechanisms
+such as evaporation and vertical flow are needed.
+
+3.2. Temperature difference between limbs
+The HJ day-night temperature differences introduces
+non-uniform limb temperatures, and morning limbs are
+expected to be colder than the evening limbs. This temperature gradient can lead to (1) chemical composition
+and (2) feature size differences between the limbs (A.
+Roth et al. 2024; K. E. Arnold et al. 2025; M. Zamyatina et al. 2022; D. Powell et al. 2019). For (1), since
+water is expected to be the main absorber in the SOSS
+wavelength and have uniform abundance between limbs
+at this temperature range, AH is insensitive to chemical
+composition difference between the limbs. For (2), the
+hotter temperatures increases the absolute feature sizes
+on the evening limbs to the first order, and less affect
+the relative water feature amplitudes. As discussed previously, since the absolute transit depth for each limb is
+highly sensitive to the T0 , we can not reliably constrain
+the limb temperatures from the absolute transit depth.
+Fortunately, AH is a relative measurement of the water
+feature amplitude, and changing temperature can not
+remove or create water features. Our AH measurement
+is designed to circumvent the effects from temperature
+differences between limbs, and focuses on capturing the
+
+3.3. Possible mechanisms
+To generate the large morning and evening limb spectral shape differences on the order of a few atmospheric
+scale heights, aerosols need to be lofted to high altitudes (∼1e-4 to 1e-6 bars) on the morning terminator
+and evaporate or settle to low altitudes (∼1e-3 to 1e-2
+bars) by the evening terminator. There are three main
+competing processes: gravitational settling, atmospheric
+flow, and condensation/evaporation cycles.
+3.3.1. Gravitational settling and stellar radiation pressure
+What goes up must come down. Gravity pulls on everything in the atmosphere, and the velocity can be approximated with the terminal fall speed. Assuming silicate grains in H2 -dominated atmospheres, we used the
+formula as outlined in V. Parmentier et al. (2013) to calculate the total time it takes for a particle to fall from
+0.01 to 1 mbars as a function of grain size. We calculated for four cases where the atmospheric temperatures
+are at 1000 and 2000 K with surface gravity at 5 and 10
+m/s2 (Fig 9). This is a representative range for planets
+in this study. For the gravitational settling process to
+
+11
+be the main driver for muted morning and clear evening
+limbs, the particles need to be large (∼>10µm). Small
+(∼<1µm) particles are expected to stay lofted for much
+longer and would require atmospheric vertical flow or
+dayside evaporation to remove them.
+Stellar radiation pressure could be another factor that
+accelerates the settling of grains in the dayside atmosphere (Owen & Murray-Clay 2025 submitted). It acts
+as an additional force to gravity that can push the grains
+downward towards deeper atmospheric layers. To the
+first order, the ratio between radiation pressure and
+gravity can be expressed as:
+πr2 Qpr F⋆
+3 Qpr F⋆
+c
+.
+(2)
+=
+4 3
+4rρcg
+πr ρg
+3
+The r is particle radius, Qpr is the radiation-pressure
+efficiency factor, F⋆ is the stellar flux, c is the speed of
+light, ρ is grain density, and g is planet gravity. Assuming 0.5 micron sized silicate grains (ρ=3000 kg/m3 )
+in the atmosphere of a typical hot Jupiter (g=10 m/s2 )
+around a sun-like star (F⋆ =1.5e6 Wm−2 at 0.03 AU),
+the Qpr can be approximated to around 1 (N. Pawellek
+et al. 2019). The calculated β is 0.25, meaning radiation pressure can have comparable effects as gravity to
+around the same order of magnitude.
+Based on the assumption above, we multiplied the
+gravity term by 1+β in the terminal fall velocity calculations as a function of particle size. The modified total
+fall time from 0.01 to 1 mbars is shown in the dotted line
+for the T=2000 K and g=10 m/s2 case (Figure 9). We
+assumed Qpr =1 for all particle sizes. While this assumption is true for large particles (> 1µm), Qpr is expected
+to drop off for small particles (< 0.1µm) where Rayleigh
+scattering is dominant. Our estimation here is therefore
+an upper limit on the effect of radiation pressure on
+small particles. While radiation pressure can shorten
+the time needed for grains to settle in the atmosphere,
+it mostly affects smaller grains (∼< 0.1µm). The shortened timescales are still on the order of a year, much
+higher than the typical hot Jupiter advection timescale
+of days. For larger particles, this effect is negligible and
+gravity dominates.
+Frad
+β =
+=
+Fg
+
+3.3.2. Atmospheric vertical flow
+The difference in received stellar flux between the
+day and night sides of hot Jupiter atmospheres drives
+the temperature gradient and large-scale flows. These
+flows can horizontally and vertically transport gas and
+aerosols (A. P. Showman et al. 2009). The vertical flows
+can transport aerosols upwards on the morning limb and
+downwards on the evening limb from the upwelling and
+
+Figure 10. Day-night temperature difference is the main
+driver for large-scale flows on hot Jupiter atmospheres. We
+assumed two empirically motivated (T. D. Komacek et al.
+2017) day-night ∆T versus Teq correlation (top panel) and
+then derived the expected vertical wind speeds (second
+panel) (T. D. Komacek et al. 2019) and the time needed to
+cross 1 scale height (H) vertically (third panel). Then we calculated the number of H downwelling flows can travel in half
+of the planet’s period (P/2) time (bottom panel) with planet-specific estimates (gray) and compared to measured δAH
+values. Downwelling flows can remove aerosols on a similar
+timescale as day-night flow, leading to clearer evening than
+morning limb spectra.
+
+12
+downwelling flows at the terminators (M. E. Steinrueck
+et al. 2021), qualitatively matching the observed muted
+morning and clear evening limb spectra (Figure 2). To
+fully simulate the detailed atmospheric circulation with
+coupled cloud microphysics models is complex (T. D.
+Komacek et al. 2022) and beyond the scope of this work,
+but we can make order-of-magnitude estimates on the
+vertical transport timescales for typical hot Jupiters.
+Based on the day-night temperature difference, we can
+determine the characteristic horizontal wind speed and
+relate that to the expected vertical wind speed (See
+equations 9 to 13 from T. D. Komacek et al. (2019))
+(Figure 10). Then we can calculate the time it takes to
+travel across one atmospheric scale height as a function
+of planet equilibrium temperatures (Bottom panel Figure 10). For the vertical flow to effectively loft and sink
+aerosols to produce muted morning and clear evening
+limbs, the vertical transport timescale needs to be comparable to the horizontal advection timescale (∼day).
+As the planets increase in equilibrium temperatures, the
+vertical wind speeds are expected to increase, leading to
+shorter vertical transport timescales and more effective
+downwell flows that can sink aerosols. From vertical
+transport timescales, we can then calculate the number of scale heights downwelling flows can cross on the
+timescale of half the orbital period (P/2). This downwell
+distance in P/2 increases with larger day-night temperature gradients and longer orbital periods.
+To the first order, measured δAH (lower panels of
+Figure 6) traces the lower limits of how much aerosols
+need to travel vertically during the time it flows from
+the morning to evening limb. We can compare δAH to
+the predicted downwell distances based on each planet’s
+equilibrium temperature, period, surface gravity, and radius (Figure 10 gray points). While the analytical prediction does not fully capture the variation in the data,
+it broadly agrees with the general trend of hotter planets
+showing higher δAH .
+3.3.3. Condensation and evaporation
+Condensate clouds form and evaporate quickly
+(∼mins) as the planet’s temperature profiles cross the
+condensation curves (V. Parmentier et al. 2016). The
+large day-night temperature differences on hot Jupiters
+therefore provide the ideal environment for cloud cycling between nightside formation and dayside evaporation. To have a clear evening and cloudy morning,
+the clouds needs to form on the cooler planet’s nightside and dissipate on the planet’s dayside. To the first
+order, the planet’s dayside and nightside temperatures
+need to straddle a cloud condensation line for this mechanism to take place. As the hotter evening limb moves
+
+right past the condensation line with clouds dissipating,
+the cooler morning limb still lags behind and stays on
+the left of the condensation line, continuously forming
+clouds. Since the cloud condensation line for a given
+cloud species is fixed in temperature and only weakly
+changes with metallicity (C. Visscher et al. 2010), only
+one peak of evening limb AH can be created with one
+cloud species. Indeed, when only MgSiO3 cloud is included, we see one divergence between the morning and
+evening limb AH around 1600K (top right panel, Figure
+8).
+However, one divergence could not explain the clear
+evening limb of WASP-39 b, indicating the need for
+more model complexity beyond just the condensation/evaporation cloud cycling of MgSiO3 . One way to
+better fit the clear evening limb of WASP 39 b is to
+create another divergence at cooler temperatures. To
+achieve that, we added Na2 S and MnS clouds (top left
+panel, Figure 8). This shows that when assuming cloud
+condensation/evaporation as the main mechanism for
+observed limb spectra, the data support the presence of
+at least two distinct cloud populations in hot Jupiter
+atmospheres. There are many other dimensions to increase aerosol modeling complexity that could potentially explain the data (S. Kiefer et al. 2024; M. Zamyatina et al. 2022; M. E. Steinrueck et al. 2021), and a
+comprehensive exploration of different and more complex modeling approaches is beyond the scope of this
+paper.
+Besides adding a second population of clouds (Na2 S
+and MnS) at cooler temperatures, MgSiO3 cloud needs
+to dissipate between 1200 K and 1400 K. Otherwise,
+all models cooler than the condensation temperature of
+MgSiO3 will remain cloudy (V. Parmentier et al. 2016).
+In the previously mentioned 1D grid model, this dissipation process is determined by Tof f where the MgSiO3
+cloud opacity is turned off. The exact dissipation mechanism of MgSiO3 clouds below ∼1300 K is currently
+unknown with possible explanations including nightside
+rainout (T. D. Komacek et al. 2022) and horizontal
+transport (T. J. Bell et al. 2024; T. D. Komacek et al.
+2017; N. T. Lewis & M. Hammond 2022). This seemly
+sudden clearing up of the atmosphere around 1300 K
+has also been observed in the L/T transition of the
+brown dwarfs (G. Suárez & S. Metchev 2022). Processes including sedimentation (D. C. Stephens et al.
+2009), patchy clouds (M. S. Marley et al. 2010), vertical
+mixing (A. S. Ackerman & M. S. Marley 2001), and
+thermo-chemical instability (P. Tremblin et al. 2016)
+have been proposed to explain the L/T transition, but
+current brown dwarf models still struggle to fit spectra
+around the L/T transition with cloud treatment as a
+
+13
+Planet
+WASP 107 b
+WASP 80 b
+HAT-P-18 b
+WASP 39 b
+WASP 96 b
+WASP 166 b
+WASP 52 b
+WASP 94 Ab
+WASP 17 b
+
+Program ID
+GTO 1201
+GO 5924
+COM 2734
+ERS 1366
+COM 2734
+GO 2062
+GTO 1201
+GO 5924
+GTO 1353
+
+Publications
+M. M. Murphy et al. (2025), (V. Krishnamurthy et al. 2025)
+Gascon in prep
+G. Fu et al. (2022b), M. Fournier-Tondreau et al. (2023)
+A. D. Feinstein et al. (2023)
+M. Radica et al. (2023), J. Taylor et al. (2023)
+A. W. Mayo et al. (2024)
+M. Fournier-Tondreau et al. (2024)
+S. Mukherjee et al. (2025)
+D. R. Louie et al. (2024)
+
+Table 1. JWST dataset information for each planet used for this study.
+
+major uncertainty (B. E. Miles et al. 2023; K. L. Luhman et al. 2023; E. Manjavacas et al. 2024).
+Transiting hot Jupiters typically have much lower surface gravity than brown dwarfs and are tidally locked
+with a permanent nightside. However, the dissipation
+of MgSiO3 clouds around 1300 K seems to be common
+between the two classes of objects, potentially hinting
+at common silicate cloud dissipation mechanisms.
+3.3.4. Downwell flow or Evaporation?
+We discussed two primary mechanisms that could explain the observed muted morning and clearer evening
+limbs. While both downwelling flow and dayside evaporation depend on temperature, they are expected to
+scale differently. Downwelling flow is linked to vertical
+wind speed, which is driven by the day–night temperature gradient. As a result, hotter planets are expected
+to exhibit stronger downwelling, leading to a rather
+monotonic increase in limb asymmetry with temperature (Figure 10). In contrast, evaporation is governed by
+the crossing of condensation curves, resulting in a more
+sawtooth-like, non-monotonic relationship with temperature (Figure 8). If one of the two processes is the dominant driver of inhomogeneous aerosol between the two
+limbs, more HJs with precise limb spectra across a wide
+temperature range will be the key to observationally differentiate them.
+3.3.5. Cloud or haze?
+The general observational trend of muted morning
+limbs and clear evening limbs among hotter ∼> 1000K
+planets favors the presence of condensate clouds more
+than photochemical haze on the morning limb. Since
+these planets are all tidally locked, photochemically generated hazes are likely to originate on the planet’s dayside, which will then be carried by the eastward jet to the
+planet’s evening limb (E. M.-R. Kempton et al. 2017).
+The relatively clearer planet evening limbs disfavor this
+mechanism. However, with more model complexity, very
+
+small (∼nm) haze particles can still be transported to
+the morning limb (M. E. Steinrueck et al. 2021).
+Among the cooler ∼800 K planets, we observed muted
+features among both morning and evening limbs on
+WASP 107 b, WASP 80 b, and HAT-P-18 b. Multiple
+mechanisms could explain the uniformly muted limbs:
+(1) The dayside is too cold to evaporate condensate
+clouds. (2) Dayside haze formation becomes favored and
+mutes the evening limb. (3) Lower vertical wind speed
+can no longer effectively remove aerosols from high altitudes.
+To differentiate these mechanisms and definitively determine if the aerosols are cloud or haze, we need broad
+wavelength coverage of the limb spectra from the UV
+to mid-infrared. The UV/optical spectrum can constrain the particle size and pressure levels (D. K. Sing
+et al. 2008). The mid-infrared can spectroscopically resolve the silicate features around 8-10 µm, enabling the
+identification of condensate silicate cloud species versus
+photochemically generated hazes (M. C. Cushing et al.
+2006).
+3.3.6. Caveats
+The simplified timescale calculations and parameterized 1D modeling efforts in this work help us to identify
+the main physical and chemical drivers for the observed
+differences in limb spectra across the wide ∼1000K temperature range. Compared to more complex GCM
+and microphysics cloud models, our 1D atmospheric
+model has a few main caveats and limitations. We assumed the same TP profile shapes, equilibrium chemical composition, Kzz, and cloud condensation lines for
+all planets. These parameters are likely to be different
+among the planet samples and can bias the condensation/evaporation interpretation in various ways (M. Zamyatina et al. 2022). The treatment of clouds is fully
+parameterized to best fit the data and does not fully capture their underlying formation mechanisms from nucleation to coagulation (D. Powell et al. 2019; S. Kiefer
+et al. 2024). We also did not include photochemical
+
+14
+Planet
+WASP 107 b
+WASP 80 b
+HAT-P-18 b
+WASP 39 b
+WASP 96 b
+WASP 166 b
+WASP 52 b
+WASP 94 Ab
+WASP 17 b
+
+Teq
+
+Radius
+
+Mass
+
+log g
+
+(K)
+
+(RJ )
+
+(MJ )
+
+(cgs)
+
+770
+825
+848
+1166
+1286
+1272
+1301
+1543
+1740
+
+0.94
+0.95
+1.00
+1.28
+1.20
+0.63
+1.27
+1.58
+1.99
+
+0.10
+0.54
+0.20
+0.28
+0.48
+0.10
+0.46
+0.50
+0.51
+
+2.45
+3.17
+2.69
+2.63
+2.92
+2.8
+2.85
+2.7
+2.51
+
+Morning
+(H)
+0.27 ± 0.09
+0.03 ± 0.34
+-0.11 ± 0.32
+-0.21 ± 0.22
+0.25 ± 1.02
+1.28 ± 0.90
+0.40 ± 0.29
+-0.53 ± 0.24
+0.33 ± 0.17
+
+Evening
+(H)
+0.28 ± 0.10
+0.68 ± 0.36
+0.16 ± 0.32
+1.99 ± 0.22
+1.15 ± 1.07
+1.08 ± 0.88
+-0.22 ± 0.29
+2.30 ± 0.24
+1.83 ± 0.17
+
+Eve. - Morn.
+(H)
+0.02 ± 0.13
+0.64 ± 0.49
+0.27 ± 0.45
+2.20 ± 0.31
+0.91 ± 1.48
+-0.20 ± 1.26
+-0.62 ± 0.41
+2.83 ± 0.34
+1.50 ± 0.25
+
+Table 2. Planet parameters and calculated morning and evening AH values.
+
+haze production (M. E. Steinrueck et al. 2019). The
+grid and data comparison also focuses on the high SNR
+1.4µm water feature rather than fitting the full SOSS
+spectra. The longer wavelength 1.8µm and 2.5µm water features could be affected differently depending on
+the aerosol optical properties, which are not fully captured by the simplified cloud treatments in the forward
+model grid. Despite these caveats, our 1D model grid
+fit serves as a useful illustration of how cloud condensation/evaporation could be a dominant process in driving
+observed limb spectral differences.
+The vertical flow timescale and distance estimates are
+based on analytical approximations (T. D. Komacek
+et al. 2019). It demonstrates how downwell flow can
+effectively remove aerosols on the advection timescales
+and contribute to observed limb asymmetries.
+To fully explore the effects of all processes at play
+here, we would need GCM models with fully coupled
+self-consistent aerosol treatments, which are beyond the
+scope of this paper.
+4. BIASING ATMOSPHERIC COMPOSITION
+
+INFERENCE
+Typically, atmospheric retrievals assume a uniform
+limb-averaged spectrum. Way back in 2016, M. R. Line
+& V. Parmentier (2016) pointed out how nonuniform
+cloud cover can mimic high mean molecular weight atmospheres and bias retrieval results. With the limited
+precision from HST WFC3 at the time, we could not observationally confirm this effect. However, with JWST,
+we show definitive evidence for highly nonuniform cloud
+coverages between the morning and evening limbs for
+at least three out of the nine hot Jupiters. Analytically, the wavelength-dependent transit spectra with
+patchy clouds can be approximated with equation 10
+from (M. R. Line & V. Parmentier 2016):
+dαλ
+2Rp d ln(σλ,H2 O )
+= (1 − f ) 2 H
+dλ
+Rstar
+dλ
+
+(3)
+
+Parameter f , the terminator cloud fraction, is degenerate with the scale height (H), which determines all atmospheric molecular feature sizes. There are two main
+knobs we turn in the scale height equation when performing atmospheric properties inference, mean molecλ
+ular weight µ, and temperature. If dα
+dλ gets reduced by
+half from averaging the featureless morning limb with
+molecular features in the evening limb, the true f should
+be 1/2. However, when it is neglected (equivalent to
+f=0), H will then be reduced by half to compensate.
+Thus, µ and temperature become biased. Since temperature is the numerator and µ is the denominator of
+the scale height equation, they suffer from similar but inverse biases. Specifically, µ will be biased towards higher
+values while temperature will be biased towards lower
+values.
+To demonstrate this, we first calculated the mean
+molecular weight as a function of atmospheric metallicity assuming solar composition (Top panel, Figure
+11). Next, based on a range of µ values, we calculated
+the true metallicity and biased metallicity by multiplying the µ values by 1/(1-f ). For a planet with a true
+abundance of 10× enhanced metallicity (Z), its inferred
+metallicity under uniform limbs assumption could be biased upward by ∼ 2 dex if it has featureless morning and
+clear evening limbs. Next, we show the opposite biasing effect on temperature. We plotted a range of true
+temperatures and biased temperatures with a multiplier
+of 1 − f in the bottom panel of Figure 11. Depending
+on the f factor, the true planet temperature could be
+biased to lower temperatures by up to half.
+Compared to limb temperatures, metallicity is often
+the parameter of greater interest in atmospheric studies,
+and this information is mainly embedded in two ways in
+the observed transit spectra: (1) the absolute amplitude
+of all molecular features. (2) the relative amplitudes between different molecules (e.g., H2 O vs CO2 ). While
+the former relies on measuring the absolute elemental
+
+15
+
+Figure 11. The muted morning and clear evening limbs
+can mimic a higher metallicity and/or cooler uniform limb.
+Based on equation 10 from (M. R. Line & V. Parmentier
+2016), we calculated the biased metallicity and temperature
+as functions of their respective true values in 5 cases. In the
+limit where the morning limb is completely featureless and
+the evening limb is clear (f=1/2), metallicity can be biased
+upward by ∼2 dex, or temperature can be biased downward
+by half.
+
+abundances, the latter leverages elemental ratios information from chemistry. (1) is more important in free
+retrieval frameworks, and (2) is a stronger constraint
+in grid retrievals, often assuming equilibrium chemistry.
+When H is reduced, it affects (1) more than (2). Therefore, if the goal is to accurately measure metallicity, grid
+retrievals with the dataset covering H2 O vs CO2 are recommended.
+Among the three planets showing such strong limb
+asymmetries, we can see these effects in the reported
+
+metallicity and temperatures. The WASP-94 Ab study
+with NIRSpec G395H reported ∼2x solar metallicity
+(E.-M. Ahrer et al. 2025), consistent with the SOSS
+study, which retrieves the two limbs separately (S.
+Mukherjee et al. 2025). However, E.-M. Ahrer et al.
+(2025) reported lower temperature ranges (∼700-1000K)
+compared to ∼1500K from S. Mukherjee et al. (2025).
+Given the Teq ∼1550K of WASP-94 Ab, temperatures
+retrieved in E.-M. Ahrer et al. (2025) are likely biased
+by reduced H from unaccounted limb asymmetries. Despite the biased lower temperature, the relative H2 O
+to CO2 features ensured the metallicity from the grid
+retrieval with the equilibrium chemistry assumption remains largely robust. However, the free retrieval struggles more in comparison. The reported log10 H2 O=-1.60
+(E.-M. Ahrer et al. 2025) corresponds to ∼40x solar H2 O
+abundance. The study of WASP-17 b SOSS transit spectrum reported a retrieved temperature of 1272 K, which
+is also low relative to its equilibrium temperature of 1755
+K (D. R. Louie et al. 2024). Retrievals of WASP-39 b
+also suffer the similar issues, with SOSS being the most
+affected due to relatively stronger muting effects from
+aerosols. In A. Lueber et al. (2024), the reported water
+abundance (log10 H2 O=-1.13) is ∼2 dex higher than the
+PRISM (log10 H2 O=-3.1), and ∼1 dex higher in metallicity than reported in N. Espinoza et al. (2024), which
+used grid retrieval to fit the two limbs separately.
+Multiple studies have explored the biasing effects of
+day-night temperature gradients (A. Caldas et al. 2019;
+W. Pluriel et al. 2020) and aerosols heterogeneous (B. I.
+Lacy & A. Burrows 2020; L. Welbanks & N. Madhusudhan 2022) on retrieving limb-averaged spectra with 1D
+models. However, it is yet to be demonstrated that more
+complex retrieval setups can fully account for these biasing effects (S. Mukherjee et al. 2025; Z. Chen et al.
+2025). We have shown that aerosol heterogeneity is common but not universal in hot Jupiters, and how they can
+directly reduce the scale heights in limb-averaged spectra and bias temperature and/or metallicity inferences
+in existing literature. Given that we can now directly
+resolve the two limb spectra, further studies to benchmark the robustness of retrieving limb-averaged versus
+limb-resolved spectra are needed.
+Most transiting exoplanets, including sub-Neptunes
+and terrestrial planets, have short orbital periods and
+are expected to be tidally locked. Clouds are also expected to form in low-mass planets with temperate atmospheres from Trappist-1 e to K2-18 b (B. Charnay
+et al. 2021; E. F. L. Barrier & N. Madhusudhan 2025).
+A similar mechanism of different temperatures on the
+two terminators straddling cloud condensation lines and
+causing cloudy evenings and clear evenings can also take
+
+16
+place. The expected prevalence of photochemical haze
+(E. M.-R. Kempton et al. 2023; P. Gao et al. 2023) on
+the dayside can further complicate the picture by muting evening limbs as well.
+5. LIMB SPECTROSCOPY METRIC (LSM)
+
+To quantify the limb-limb asymmetry signal size and
+guide future observations, we developed the Limb Spectroscopy Metric (LSM). It is similar to TSM (E. M.R. Kempton et al. 2018) and Exo.MAST observability SNR metric (S. E. Mullally et al. 2019), but takes
+ingress/egress and impact parameters into account. We
+first calculated the ingress/egress duration τ using the
+following equation from (N. Espinoza & K. Jones 2021):
+ 
+  
+P
+Rp
+1
+R∗
+√
+τ=
+(4)
+π
+R∗
+a
+1 − b2
+The parameters are defined in the same way as in N.
+Espinoza & K. Jones (2021) with P as planet orbital
+period, b as the impact parameter, Rp as planet radius,
+R∗ as stellar radius and a as semi-major axis.
+Next, we define the one-scale-height spectral feature
+size δ the same way as in (S. E. Mullally et al. 2019):
+δ=
+
+2HRp
+R∗2
+
+1
+(9)
+0.27 ∗ LSM −1.46
+LSMempirical = 1 would then correspond to a measured δAH err of 1H and LSMempirical is inverse to
+δAH err:
+LSMempirical =
+
+dAH err (H) =
+
+1
+LSMempirical
+
+(10)
+
+(5)
+
+The atmospheric scale height (H) is defined as the
+following:
+KTeq
+H=
+(6)
+µg
+where K is the Boltzmann constant, Teq is the
+planet equilibrium temperature, µ is the mean molecular weight assuming hydrogen-dominated atmosphere
+(µ=2.3 amu), and g is the planetary surface gravity.
+
+p
+r
+δ
+τ
+LSM =
+10−0.4(J−Jref )
+(7)
+δref
+τref
+The LSM is defined using WASP 94 Ab as the reference planet with δref =234.6ppm, Jref =9.159 mag,
+and τref =25.22 minutes. They are calculated based
+on the following parameters: Rp =1.58RJ , R∗ =1.48Rs ,
+Teq =1543K, Mp =0.5MJ , g = 4.96m/s2 , P =
+3.95019 days and a = 0.055 au.
+We also added two terms to account for multiple number of transit visits (N ) and different observatories with
+different aperture diameters (D). The two terms are
+simple scaling assuming Poisson photo noise.
+√
+
+D
+(8)
+6.5m
+For the LSM to better reflect expected JWST observation, we measured LSM for all SOSS datasets and fitted a power law to LSM versus measured δAH error bar
+LSMN,telescope ∝
+
+(δAH err) sizes (Figure 12). Based on this empirically determined relationship, we rescale LSM to LSMempirical :
+
+N
+
+Figure 12. We fitted a power law function to the measured
+δAH error and calculated LSM values based on the nine planets in this work. Then we defined LSMempirical so it scales
+inversely to δAH error.
+
+LSMempirical is an empirically-derived index based on
+the JWST SOSS datasets and data analysis routines described in this paper. It scales inversely to δAH err.
+It serves as an approximate guiding metric for future
+JWST observations. A planet with LSMempirical =1 is
+expected to have the precision to distinguish between
+the morning and evening limb spectral shape differences
+in and out of the 1.4µm water to 1 atmospheric scale
+height (H) precision. There are ∼105 targets from the
+NASA exoplanet archive to date with LSMempirical >1
+(Figure 13).
+6. CONCLUSION
+
+We present the limb spectra for nine transiting planets
+observed with NIRISS/SOSS. Among the nine planets,
+three show prominent limb-to-limb spectral differences.
+To quantify the observed limb spectra at a population
+level, we adopted a limb water index (AH ) measuring the
+relative in versus out of the 1.4 µm water band transit
+depth normalized in atmospheric scale heights. Then we
+correlated them with planetary equilibrium temperature
+
+17
+
+Figure 13. All known transiting exoplanets (grey) to date
+and the 105 planets (color) with LSMempirical >1.
+
+and surface gravity. Based on the observed AH and
+δAH , we have the following key findings:
+(1) Observed muted morning limbs and clear evening
+limbs require atmospheric processes that can remove
+high-altitude aerosols on a timescale comparable to the
+advection timescale (∼day). Both the downwelling of
+the vertical flow and dayside evaporation could be plausible mechanisms. Gravitational settling can remove
+large grains, but is ineffective for smaller particles, even
+with added stellar radiation pressure.
+(2) The simplest explanation for the morning aerosol
+composition is nightside condensate clouds. Dayside
+photochemically generated haze is expected to be circulated to the evening limb first, and the relatively clear
+evening limbs disfavor a significant presence of dayside
+haze.
+(3) While morning limbs stay muted for all planets,
+the evening limbs clear up at around 1200 K and 1600
+K, forming a double peak feature versus planetary equilibrium temperature with a valley at around 1300 K.
+By comparing to 1D picaso forward model grid, we
+found that a single cloud species like MgSiO3 can only
+produce one morning-evening limbs difference at around
+1600 K, and a second cloud population (Na2 S and MnS)
+is needed to produce the other limb-limb spectra difference in WASP 39 b. The MgSiO3 needs to dissipate
+at around 1300 K for the evening limb of WASP 39 b
+to clear up. This is analogous to the L/T transition in
+brown dwarf atmospheres, where silicate cloud features
+disappear in the spectra faster than model predictions.
+(4) We hypothesize an empirically derived transition
+line, ”asymmetry horizon”, which marks where planets are expected to start exhibiting muted morning and
+clearer evening limbs from aerosols heterogeneity. This
+transition line goes across in temperature and surface
+
+gravity parameter space. It will be easily testable with
+future observations.
+(5) The inhomogeneous limb aerosol coverage, as
+shown by large δAH values, can mimic limb-averaged
+spectra with smaller scale heights. If left uncorrected, it
+can bias retrieval towards higher inferred metallicity or
+lower temperature. The common large δAH in the nineplanet sample requires future hot Jupiter atmospheric
+composition measurements to take this effect into account.
+(6) The Limb Spectroscopy Metric (LSM) is defined
+to better estimate the expected signal-to-noise ratio of
+the limb spectra by taking ingress/egress duration and
+impact parameter into account. We also empirically derived LSMempirical based on the measured δAH error bar
+sizes from SOSS datasets, so it scales more intuitively
+to the observation.
+Ground-based high-resolution spectroscopy has been
+sensitive to the presence of individual chemical species
+between the morning and evening limbs (D. Ehrenreich et al. 2020; A. Y. Kesseli et al. 2022), but the interpretations are often challenging due to degeneracies
+between chemical gradients or clouds (A. B. Savel et al.
+2023). We show here that JWST has the unique capability to definitively spectroscopically detect the presence
+of clouds on the limbs. This opens up new synergies
+with ground-based observations to better constrain the
+morning-to-evening limb atmospheric chemistry difference.
+All of these findings are falsifiable and will be tested
+as more planets are observed by JWST with published
+morning/evening limb spectra. The implications for
+smaller planets, such as sub-Neptunes and rocky planets, are currently unknown. Such planets are usually
+cooler (<1000 K) but still expected to be tidally locked.
+Similar mechanisms of morning and evening limbs straddling cloud condensation lines lead to cloudy mornings
+and clear evenings can also take place. However, it is
+challenging to detect their limb-to-limb asymmetry signals due to their much smaller atmospheric feature sizes.
+
+G.F. thanks Thaddeus Komacek for the insightful discussions on the ski slopes during the conference at the
+Aspen Center for Physics. We thank the anonymous
+referee for the thorough and useful comments and suggestions.
+This work is based on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The
+data presented in this article were obtained from the
+Mikulski Archive for Space Telescopes (MAST) at the
+Space Telescope Science Institute, which is operated
+
+18
+by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-03127 for
+JWST. These observations are associated with program
+#5924. Support for program #5924 was provided by
+NASA through a grant from the Space Telescope Science
+Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA
+contract NAS 5-03127. The specific observations analyzed can be accessed via DOI: 10.17909/j0vy-by23.
+Spectra from Figure 2 are available to download via
+DOI:10.5281/zenodo.16276983.
+7. APPENDIX A
+PICASO 1D FORWARD MODEL GRID
+
+To interpret the observed AH between the morning
+and evening limbs across different temperature ranges,
+we generated 1D forward models with picaso as described in the section 2.5 and shown in Figure 8. Here
+we show the forward models (Figure 14) used to create
+the model tracks in Figure 8 for both limbs sampled at
+every 100K. Both limb model spectra are normalized by
+the same scale height, assuming equilibrium temperatures to ensure consistent comparison with the observed
+spectra, which are also normalized by the planet’s equilibrium temperatures.
+
+Figure 14. The scale height normalized 1D forward model
+grid for morning and evening limbs as shown in the top left
+panel of Figure 8. The plotted spectra sample the temperature range by every 100 K from 700 to 1900K.
+
+19
+REFERENCES
+
+REFERENCES
+Ackerman, A. S., & Marley, M. S. 2001, The Astrophysical
+Journal, 556, 872, doi: 10.1086/321540
+Ahrer, E.-M., Gandhi, S., Alderson, L., et al. 2025,
+Monthly Notices of the Royal Astronomical Society, 540,
+2535, doi: 10.1093/mnras/staf819
+Arnold, K. E., Savel, A. B., Kempton, E. M.-R., et al. 2025,
+arXiv, doi: 10.48550/arXiv.2504.14060
+Barrier, E. F. L., & Madhusudhan, N. 2025, arXiv,
+doi: 10.48550/arXiv.2502.12234
+Batalha, N. E., Marley, M. S., Lewis, N. K., & Fortney,
+J. J. 2019, The Astrophysical Journal, 878, 70,
+doi: 10.3847/1538-4357/ab1b51
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024, Nature
+Astronomy, 8, 879, doi: 10.1038/s41550-024-02230-x
+Brande, J., Crossfield, I. J. M., Kreidberg, L., et al. 2024,
+The Astrophysical Journal Letters, 961, L23,
+doi: 10.3847/2041-8213/ad1b5c
+Brandeker, A., Heng, K., Lendl, M., et al. 2022,
+arXiv:2202.11516 [astro-ph].
+http://arxiv.org/abs/2202.11516
+Caldas, A., Leconte, J., Selsis, F., et al. 2019, Astronomy &
+Astrophysics, 623, A161,
+doi: 10.1051/0004-6361/201834384
+Carter, A. L., May, E. M., Espinoza, N., et al. 2024, Nature
+Astronomy, doi: 10.1038/s41550-024-02292-x
+Charnay, B., Blain, D., Bézard, B., et al. 2021, Astronomy
+& Astrophysics, 646, A171,
+doi: 10.1051/0004-6361/202039525
+Chen, Z., Ji, J., Chen, G., Yan, F., & Tan, X. 2025, The
+Astronomical Journal, 169, 294,
+doi: 10.3847/1538-3881/adc803
+Christie, D. A., Mayne, N. J., Lines, S., et al. 2021,
+Monthly Notices of the Royal Astronomical Society, 506,
+4500, doi: 10.1093/mnras/stab2027
+Cushing, M. C., Roellig, T. L., Marley, M. S., et al. 2006,
+The Astrophysical Journal, 648, 614, doi: 10.1086/505637
+Davenport, B., Kempton, E. M.-R., Nixon, M. C., et al.
+2025, arXiv, doi: 10.48550/arXiv.2501.01498
+Ehrenreich, D., Lovis, C., Allart, R., et al. 2020, Nature,
+580, 597, doi: 10.1038/s41586-020-2107-1
+Espinoza, N., & Jones, K. 2021, The Astronomical Journal,
+162, 165, doi: 10.3847/1538-3881/ac134d
+Espinoza, N., Steinrueck, M. E., Kirk, J., et al. 2024,
+Nature, 632, 1017, doi: 10.1038/s41586-024-07768-4
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, 614, 670, doi: 10.1038/s41586-022-05674-1
+
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, Publications of the Astronomical Society of the
+Pacific, 125, 306, doi: 10.1086/670067
+Fortney, J. J., Shabram, M., Showman, A. P., et al. 2010,
+ApJ, 709, 1396, doi: 10.1088/0004-637X/709/2/1396
+Fournier-Tondreau, M., MacDonald, R. J., Radica, M.,
+et al. 2023, arXiv. http://arxiv.org/abs/2310.14950
+Fournier-Tondreau, M., Pan, Y., Morel, K., et al. 2024,
+arXiv, doi: 10.48550/arXiv.2412.17072
+Fu, G., Deming, D., Knutson, H., et al. 2017, The
+Astrophysical Journal Letters, 847, L22,
+doi: 10.3847/2041-8213/aa8e40
+Fu, G., Espinoza, N., Sing, D. K., et al. 2022a, The
+Astrophysical Journal Letters, 940, L35,
+doi: 10.3847/2041-8213/ac9977
+Fu, G., Sing, D. K., Lothringer, J. D., et al. 2022b, The
+Astrophysical Journal Letters, 925, L3,
+doi: 10.3847/2041-8213/ac4968
+Fu, G., Stevenson, K. B., Sing, D. K., et al. 2024, The
+Astrophysical Journal
+Gao, P., Wakeford, H. R., Moran, S. E., & Parmentier, V.
+2021, Journal of Geophysical Research: Planets, 126,
+doi: 10.1029/2020JE006655
+Gao, P., Piette, A. A. A., Steinrueck, M. E., et al. 2023,
+The Astrophysical Journal, 951, 96,
+doi: 10.3847/1538-4357/acd16f
+Grant, D., Lewis, N. K., Wakeford, H. R., et al. 2023,
+arXiv. http://arxiv.org/abs/2310.08637
+Guillot, T. 2010, Astronomy and Astrophysics, 520, A27,
+doi: 10.1051/0004-6361/200913396
+Helling, C. 2022, arXiv. http://arxiv.org/abs/2205.00454
+Huffman, D. R., & Wild, R. L. 1967, Physical Review, 156,
+989, doi: 10.1103/PhysRev.156.989
+Inglis, J., Batalha, N. E., Lewis, N. K., et al. 2024, The
+Astrophysical Journal Letters, 973, L41,
+doi: 10.3847/2041-8213/ad725e
+Jones, K., & Espinoza, N. 2020, Journal of Open Source
+Software, 7, 2382, doi: 10.21105/joss.02382
+Kempton, E. M.-R., Bean, J. L., & Parmentier, V. 2017,
+The Astrophysical Journal, 845, L20,
+doi: 10.3847/2041-8213/aa84ac
+Kempton, E. M.-R., Bean, J. L., Louie, D. R., et al. 2018,
+Publications of the Astronomical Society of the Pacific,
+130, 114401, doi: 10.1088/1538-3873/aadf6f
+Kempton, E. M.-R., Zhang, M., Bean, J. L., et al. 2023,
+Nature, 620, 67, doi: 10.1038/s41586-023-06159-5
+
+20
+Kesseli, A. Y., Snellen, I. A. G., Casasayas-Barris, N.,
+Mollière, P., & Sánchez-López, A. 2022, The
+Astronomical Journal, 163, 107,
+doi: 10.3847/1538-3881/ac4336
+Khachai, H., Khenata, R., Bouhemadou, A., et al. 2009,
+Journal of Physics Condensed Matter, 21, 095404,
+doi: 10.1088/0953-8984/21/9/095404
+Kiefer, S., Lecoq-Molinos, H., Helling, C., Bangera, N., &
+Decin, L. 2024, Astronomy & Astrophysics, 682, A150,
+doi: 10.1051/0004-6361/202347441
+Komacek, T. D., Showman, A. P., & Parmentier, V. 2019,
+The Astrophysical Journal, 881, 152,
+doi: 10.3847/1538-4357/ab338b
+Komacek, T. D., Showman, A. P., & Tan, X. 2017, The
+Astrophysical Journal, 835, 198,
+doi: 10.3847/1538-4357/835/2/198
+Komacek, T. D., Tan, X., Gao, P., & Lee, E. K. H. 2022,
+The Astrophysical Journal, 934, 79,
+doi: 10.3847/1538-4357/ac7723
+Kreidberg, L., Bean, J. L., Désert, J.-M., et al. 2014,
+Nature, 505, 69, doi: 10.1038/nature12888
+Krishnamurthy, V., Carteret, Y., Piaulet-Ghorayeb, C.,
+et al. 2025, arXiv, doi: 10.48550/arXiv.2505.20588
+Lacy, B. I., & Burrows, A. 2020, The Astrophysical
+Journal, 905, 131, doi: 10.3847/1538-4357/abc01c
+Lewis, N. T., & Hammond, M. 2022, The Astrophysical
+Journal, 941, 171, doi: 10.3847/1538-4357/ac8fed
+Line, M. R., & Parmentier, V. 2016, The Astrophysical
+Journal, 820, 78, doi: 10.3847/0004-637X/820/1/78
+Louie, D. R., Mullens, E., Alderson, L., et al. 2024, arXiv,
+doi: 10.48550/arXiv.2412.03675
+Lueber, A., Novais, A., Fisher, C., & Heng, K. 2024,
+Astronomy & Astrophysics, 687, A110,
+doi: 10.1051/0004-6361/202348802
+Luhman, K. L., Tremblin, P., Birkmann, S. M., et al. 2023,
+The Astrophysical Journal, 949, L36,
+doi: 10.3847/2041-8213/acd635
+Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+Astronomy & Astrophysics, 573, A90,
+doi: 10.1051/0004-6361/201423804
+
+Miles, B. E., Biller, B. A., Patapis, P., et al. 2023, The
+Astrophysical Journal Letters, 946, L6,
+doi: 10.3847/2041-8213/acb04a
+Montaner, A., Galtier, M., Benoit, C., & Bill, H. 1979,
+Physica Status Solidi Applied Research, 52, 597,
+doi: 10.1002/pssa.2210520228
+Mukherjee, S., Batalha, N. E., Fortney, J. J., & Marley,
+M. S. 2023, The Astrophysical Journal, 942, 71,
+doi: 10.3847/1538-4357/ac9f48
+Mukherjee, S., Sing, D. K., Fu, G., et al. 2025, arXiv,
+doi: 10.48550/arXiv.2505.10910
+Mullally, S. E., Rodriguez, D. R., Stevenson, K. B., &
+Wakeford, H. R. 2019, Research Notes of the AAS, 3,
+193, doi: 10.3847/2515-5172/ab62a1
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2024,
+Nature Astronomy, 8, 1562,
+doi: 10.1038/s41550-024-02367-9
+Murphy, M. M., Beatty, T. G., Schlawin, E., et al. 2025,
+arXiv, doi: 10.48550/arXiv.2505.13602
+Parmentier, V., Fortney, J. J., Showman, A. P., Morley, C.,
+& Marley, M. S. 2016, The Astrophysical Journal, 828,
+22, doi: 10.3847/0004-637X/828/1/22
+Parmentier, V., & Guillot, T. 2014, Astronomy &
+Astrophysics, 562, A133,
+doi: 10.1051/0004-6361/201322342
+Parmentier, V., Showman, A. P., & Lian, Y. 2013,
+Astronomy & Astrophysics, 558, A91,
+doi: 10.1051/0004-6361/201321132
+Pawellek, N., Moór, A., Pascucci, I., & Krivov, A. V. 2019,
+Monthly Notices of the Royal Astronomical Society, 487,
+5874, doi: 10.1093/mnras/stz1682
+Pluriel, W., Zingales, T., Leconte, J., & Parmentier, V.
+2020, Astronomy & Astrophysics, 636, A66,
+doi: 10.1051/0004-6361/202037678
+Powell, D., Louden, T., Kreidberg, L., et al. 2019, The
+Astrophysical Journal, 887, 170,
+doi: 10.3847/1538-4357/ab55d9
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023, arXiv.
+http://arxiv.org/abs/2305.17001
+Rooney, C. M., Batalha, N. E., Gao, P., & Marley, M. S.
+2022, ApJ, 925, 33, doi: 10.3847/1538-4357/ac307a
+
+Manjavacas, E., Tremblin, P., Birkmann, S., et al. 2024,
+The Astronomical Journal, 167, 168,
+doi: 10.3847/1538-3881/ad2938
+
+Roth, A., Parmentier, V., & Hammond, M. 2024, Monthly
+Notices of the Royal Astronomical Society, 531, 1056,
+doi: 10.1093/mnras/stae984
+
+Marley, M. S., Saumon, D., & Goldblatt, C. 2010, The
+Astrophysical Journal Letters, 723, L117,
+doi: 10.1088/2041-8205/723/1/L117
+
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, 614, 659, doi: 10.1038/s41586-022-05677-y
+
+Mayo, A. W., Fortenbach, C. D., Louie, D. R., et al. 2024,
+arXiv, doi: 10.48550/arXiv.2501.00609
+
+Savel, A. B., Kempton, E. M.-R., Rauscher, E., et al. 2023,
+The Astrophysical Journal, 944, 99,
+doi: 10.3847/1538-4357/acb141
+
+21
+Scott, A., & Duley, W. W. 1996, ApJS, 105, 401,
+doi: 10.1086/192321
+Showman, A. P., Fortney, J. J., Lian, Y., et al. 2009, The
+Astrophysical Journal, 699, 564,
+doi: 10.1088/0004-637X/699/1/564
+Showman, A. P., & Polvani, L. M. 2011, The Astrophysical
+Journal, 738, 71, doi: 10.1088/0004-637X/738/1/71
+Sing, D. K., Vidal-Madjar, A., Desert, J.-M., Etangs, A.
+L. d., & Ballester, G. 2008, The Astrophysical Journal,
+686, 658, doi: 10.1086/590075
+Sing, D. K., Pont, F., Aigrain, S., et al. 2011, Monthly
+Notices of the Royal Astronomical Society, 416, 1443,
+doi: 10.1111/j.1365-2966.2011.19142.x
+Steinrueck, M. E., Parmentier, V., Showman, A. P.,
+Lothringer, J. D., & Lupu, R. E. 2019, The Astrophysical
+Journal, 880, 14, doi: 10.3847/1538-4357/ab2598
+Steinrueck, M. E., Showman, A. P., Lavvas, P., et al. 2021,
+Monthly Notices of the Royal Astronomical Society, 504,
+2783, doi: 10.1093/mnras/stab1053
+Stephens, D. C., Leggett, S. K., Cushing, M. C., et al. 2009,
+The Astrophysical Journal, 702, 154,
+doi: 10.1088/0004-637X/702/1/154
+
+Stevenson, K. B. 2016, The Astrophysical Journal, 817,
+L16, doi: 10.3847/2041-8205/817/2/L16
+Suárez, G., & Metchev, S. 2022, Monthly Notices of the
+Royal Astronomical Society, 513, 5701,
+doi: 10.1093/mnras/stac1205
+Taylor, J., Radica, M., Welbanks, L., et al. 2023, Monthly
+Notices of the Royal Astronomical Society, 524, 817,
+doi: 10.1093/mnras/stad1547
+Tremblin, P., Amundsen, D. S., Chabrier, G., et al. 2016,
+The Astrophysical Journal, 817, L19,
+doi: 10.3847/2041-8205/817/2/L19
+Visscher, C., Lodders, K., & Fegley Jr, B. 2010, The
+Astrophysical Journal, 716, 1060,
+doi: 10.1088/0004-637X/716/2/1060
+Welbanks, L., & Madhusudhan, N. 2022, The Astrophysical
+Journal, 933, 79, doi: 10.3847/1538-4357/ac6df1
+Zamyatina, M., Hébrard, E., Drummond, B., et al. 2022,
+Monthly Notices of the Royal Astronomical Society, 519,
+3129, doi: 10.1093/mnras/stac3432
+
+

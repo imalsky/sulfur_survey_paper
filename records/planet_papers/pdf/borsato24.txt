@@ -1,0 +1,3393 @@
+Astronomy & Astrophysics manuscript no. main
+July 9, 2024
+
+©ESO 2024
+
+arXiv:2407.06097v1 [astro-ph.EP] 8 Jul 2024
+
+Characterisation of the Warm-Jupiter TOI-1130 system with
+CHEOPS and photo-dynamical approach ⋆
+L. Borsato1 , D. Degen2 , A. Leleu3, 4 , M.J. Hooton5 , J.A. Egger4 , A. Bekkelien3 , A. Brandeker6 ,
+A. Collier Cameron7 , M.N. Günther8 , V. Nascimbeni1 , C.M. Persson9 , A. Bonfanti10 , T.G. Wilson11 ,
+A.C.M. Correia12 , T. Zingales13, 1 , T. Guillot14 , A.H.M.J. Triaud15 , G. Piotto1, 13 , D. Gandolfi16 ,
+L. Abe14 , Y. Alibert17, 4 , R. Alonso18, 19 , T. Bárczy20 , D. Barrado Navascues21 , S.C.C. Barros22, 23 ,
+W. Baumjohann10 , T. Beck4 , P. Bendjoya14 , W. Benz4, 17 , N. Billot3 , C. Broeg4, 17 , M.-D. Busch24 ,
+Sz. Csizmadia25 , P.E. Cubillos10, 26 , M.B. Davies27 , M. Deleuil28 , A. Deline3 , L. Delrez29, 30, 31 ,
+O.D.S. Demangeon22, 23 , B.-O. Demory17, 4 , A. Derekas32 , B. Edwards33 , D. Ehrenreich3, 34 , A. Erikson25 ,
+A. Fortier4, 17 , L. Fossati10 , M. Fridlund35, 9 , K. Gazeas36 , M. Gillon29 , M. Güdel37 , A. Heitzmann3 ,
+Ch. Helling10, 38 , S. Hoyer28 , K.G. Isaak8 , L.L. Kiss39, 40 , J. Korth41 , K.W.F. Lam25 , J. Laskar42 ,
+A. Lecavelier des Etangs43 , M. Lendl3 , D. Magrin1 , L. Marafatto1 , P.F.L. Maxted44 , M. Mecina37 ,
+D. Mékarnia14 , C. Mordasini4, 17 , D. Mura45, 46 , G. Olofsson6 , R. Ottensamer37 , I. Pagano47 , E. Pallé18, 19 ,
+G. Peter48 , D. Pollacco11 , D. Queloz2, 5 , R. Ragazzoni1, 13 , N. Rando8 , F. Ratti8 , H. Rauer25, 49 , I. Ribas50, 51
+, S. Salmon3 , N.C. Santos22, 23 , G. Scandariato47 , D. Ségransan3 , A.E. Simon4, 17 , A.M.S. Smith25 ,
+S.G. Sousa22 , M. Stalport30, 29 , O. Suarez14 , S. Sulis28 , Gy.M. Szabó32, 52 , S. Udry3 , V. Van Grootel30 ,
+J. Venturini3 , E. Villaver18, 19 , N.A. Walton53 , and D. Wolter25
+(Affiliations can be found after the references)
+Received June 03, 2024; accepted July 06, 2024
+ABSTRACT
+Context. Among the thousands of exoplanets discovered to date, approximately a few hundred gas giants on short-period orbits are classified as
+"lonely" and only a few are in a multi-planet system with a smaller companion on a close orbit. The processes that formed multi-planet systems
+hosting gas giants on close orbits are poorly understood, and only a few examples of this kind of system have been observed and well characterised.
+Aims. Within the contest of multi-planet system hosting gas-giant on short orbits, we characterise TOI-1130 system by measuring masses and
+orbital parameters. This is a 2-transiting planet system with a Jupiter-like planet (c) on a 8.35 days orbit and a Neptune-like planet (b) on an inner
+(4.07 days) orbit. Both planets show strong anti-correlated transit timing variations (TTVs). Furthermore, radial velocity (RV) analysis showed an
+additional linear trend, a possible hint of a non-transiting candidate planet on a far outer orbit.
+Methods. Since 2019, extensive transit and radial velocity observations of the TOI-1130 have been acquired using TESS and various ground-based
+facilities. We present a new photo-dynamical analysis of all available transit and RV data, with the addition of new CHEOPS and ASTEP+ data
+that achieve the best precision to date on the planetary radii and masses and on the timings of each transit.
+Results. We were able to model interior structure of planet b constraining the presence of a gaseous envelope of H/He, while it was not possible
+to assess the possible water content. Furthermore, we analysed the resonant state of the two transiting planets, and we found that they lie just
+outside the resonant region. This could be the result of the tidal evolution that the system underwent. We obtained both masses of the planets with
+a precision less than 1.5%, and radii with a precision of about 1% and 3% for planet b and c, respectively.
+Key words. stars: TOI-1130 – CHEOPS – photometry – radial velocity – TTV – photo-dynamical
+
+1. Introduction
+
+⋆
+This study uses CHEOPS data observed as part of the Guaranteed
+Time Observation (GTO) programmes CH_PR00015, CH_PR00031
+and CH_PR00053. Photometry of TESS, CHEOPS, and ASTEP+, and
+transit times prediction are only available in electronic form at the
+CDS via anonymous ftp to cdsarc.u-strasbg.fr (130.79.128.5) or via
+http://cdsweb.u-strasbg.fr/cgi-bin/qcat?J/A+A/.
+
+Among the more of 5 5001 confirmed exoplanets, about 500 are
+classified as "lonely" hot Jupiters (HJs, Latham et al. 2011; Steffen et al. 2012; Huang et al. 2016; Schlaufman & Winn 2016),
+gas giants on short orbital periods . Of those only a few are part
+of multi-planet systems hosting smaller companions on close
+(inner) orbits, e.g. WASP-47 (Hellier et al. 2012; Becker et al.
+2015; Bryant & Bayliss 2022; Nascimbeni et al. 2023), Kepler1
+
+NASA Exoplanet Archive at 2024-04-22.
+Article number, page 1 of 22
+
+A&A proofs: manuscript no. main
+
+730 (Zhu et al. 2018; Cañas et al. 2019), TOI-5398 (Mantovan et al. 2022, 2023), and, the subject of this work, TOI-1130
+(Huang et al. 2020a; Korth et al. 2023). However the definition of HJ is not so strict, and it sometimes overlap with warm
+Jupiter (WJ) exoplanets, gas giants with periods of ∼ 8 − 200 d
+(Huang et al. 2016). These WJs show different orbital configurations compared with HJs, as Huang et al. (2016) found that about
+50% of the Kepler sample of WJs are in multi-planet systems.
+This lead to infer that the formation and evolution processes (Wu
+et al. 2018; Kley 2019) of WJ and HJ are different. The characterisation of gas-giant systems will enable us to ascertain which
+migration process the system underwent: disk-driven migration
+(Lin et al. 1996; Baruteau et al. 2016) or high-eccentricity migration (HEM, Rasio & Ford 1996; Chatterjee et al. 2008; Nagasawa et al. 2008). It has been suggested by Vick et al. (2019,
+2023) and Jackson et al. (2023) that the main process to form HJs
+is the HEM, while there is no clear hint for a dominant mechanism to form WJ systems (Borsato et al. 2021).
+We decided to observe TOI-1130 (Huang et al. 2020a; Korth
+et al. 2023) a 2-transiting planet system hosting a gas giant TOI1130 c on 8 d period-orbit, and a lower-mass planet, TOI-1130
+b, on a inner orbit (Pb ∼ 4 d), and a linear trend in the radial
+velocity data could be a hint of an additional candidate planet on
+far outer orbit. We collected (see Sec. 2) published transit and
+radial velocity (RV) data and new transit observations with the
+CHaracterising ExOPlanet Satellite (CHEOPS, Benz et al. 2021)
+and ASTEP+ (Schmider et al. 2022), and an additional sector of
+the Transiting Exoplanet Survey Satellite (TESS; Ricker et al.
+2015). We updated the stellar parameters (Sec. 3) and we improved the radii measurement, masses and the architecture of
+the planets through the analysis of transit time variation (TTV)
+signals (Agol et al. 2005; Holman & Murray 2005; Steffen et al.
+2012) with a photo-dynamical approach (Sec. 4) on a data-set almost two years longer than Korth et al. (2023). We finally present
+the results in Sec. 5 and in Sec. 6 we compare them with Korth
+et al. (2023) work and draw our conclusions.
+
+2. Observations
+2.1. Photometry
+2.1.1. CHEOPS
+
+TOI-1130 has been observed with CHEOPS within three GTO
+programs for a total of 17 light curves (see Table 1 for the full
+list of the CHEOPS observations). In particular, planet b has
+been observed in 11 visits, initially within the program CHESS2
+and later in the program System Architecture3 . We collected six
+CHEOPS visits of TOI-1130 c, that was part of the GTO program Companion to Warm Jupiter planets TTV 4 (Borsato et al.
+2021) and also of the System Architecture program. For each
+visit we extracted the aperture photometry with default aperture
+of 25 pixels provided by the DRP 14.1 (Hoyer et al. 2020). After each observation we analysed as single-visit the data with
+pycheops (Maxted et al. 2022), with priors on the transit parameters based on the discovery paper (Huang et al. 2020a) and we
+determined the detrending parameters using the Bayes Factor, as
+described in Maxted et al. (2022). This allowed us to update our
+linear ephemeris improving our prediction of the transit times
+and constraining the observations with CHEOPS. However, due
+to the large transit time variation (TTV) of both planets, in the
+2
+
+CHEOPS GTO PR-100031, M. Hooton
+CHEOPS GTO PR-120053, A. Leleu
+4
+CHEOPS GTO PR-100015, G. Piotto & L. Borsato
+3
+
+Article number, page 2 of 22
+
+visit of planet c of the 2022-06-21 (CHEOPS visit num. 14 in
+Tab. 1) the post-transit show an additional transit-like feature
+that, after many attempts on correcting it, we attributed to planet
+b.
+2.1.2. TESS
+
+TOI-1130 has been observed by the Transiting Exoplanet Survey
+Satellite (TESS; Ricker et al. 2015) in three sectors: 13, 27, and
+67 (see Table 1). For sector 13 (S13), we used the already flattened KSPSAP_FLUX light curve from the Quick Look Pipeline
+(QLP; Huang et al. 2020b), while for sectors 27 (S27) and 67
+(S67), we used the Presearch Data Conditioned Simple Aperture
+Photometry (PDCSAP) light curves (in the 20 s fast mode), as
+processed by the Science Processing Operation Center (SPOC;
+Jenkins et al. 2016).
+2.1.3. Ground-based photometry
+
+The ground-based observations used in our analysis were taken
+by six ground-based telescopes, namely ASTEP5 , CDK146 ,
+PEST7 , and LCO-CTIO8 , LCO-SSO9 , and LCO-SAAO10 from
+the Las Cumbras Observatory (LCO). The observations we used
+are largely the same as those used by Korth et al. (2023) with
+four differences that will be discussed here. Firstly, we decided
+to include the observations of ASTEP (0.4 m) and PEST (0.3 m)
+in addition to the observation of LCO-SSO (1 m) of the same
+transit of planet c on 5 August 2020. Secondly, we fit for transits
+of both planet b and planet c in the observation of LCO-CTIO on
+the 26th of June 2021, while Korth et al. (2023) do not report to
+have used the transit of planet b from this observation. Thirdly,
+we did not take into account the observation of planet b from
+LCOGT-SAAO on 7 October 2021, as this transit was observed
+simultaneously by CHEOPS. Given that the CHEOPS photometric precision is far greater than that of LCOGT-SAAO, and the
+fact that all contact points of this transit were well constrained by
+CHEOPS’ observation, the inclusion of this data would unnecessarily complicate the analysis. Lastly, we did not use LCOGTCTIO’s observation of planet b on 8 October 2021, as it contained more red noise than any other ground-based observation
+and was the only data set for which no cotrending basis vectors
+were provided at the time of analysis. In summary, we used 19
+ground-based telescope observations, encompassing 6 transits of
+planet b and 10 transits of planet c. A more detailed description
+of the data selection and processing is given in Degen (2022).
+We also obtained photometric observation with ASTEP+
+(Guillot et al. 2015), taking advantage of the new camera system with simultaneous observations in two bands, ASTEP+B between 400 and 700nm, and ASTEP+R between 700 and 1000nm
+(see Schmider et al. 2022). We observed two transits of planet b
+and three of planet c (see observation log in Table 1), for a total
+of 10 light curves. The data analysis was performed using aperture photometry, as described in Mékarnia et al. (2016). For each
+light curve we also have some diagnostics, i.e., X −Y coordinates
+on the CCD, FWHM, the sky background, and the airmass.
+5
+
+Antarctic Search for Transiting ExoPlanets
+El Sauce Observatory in Chile
+7
+Perth Exoplanet Survey Telescope, backyard observatory in western
+Australia
+8
+Cerro Tololo Interamerican Observatory in Chile
+9
+South at Siding Spring Observatory in eastern Australia
+10
+South African Astronomical Observatory
+6
+
+Borsato et al.: TOI-1130 with CHEOPS.
+Table 1. Log of TOI-1130 observations.
+
+#
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+
+DATA ID
+
+TESS
+TESS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+ASTEP+
+ASTEP+
+ASTEP+
+ASTEP+
+TESS
+ASTEP+
+ASTEP+
+ASTEP+
+ASTEP+
+ASTEP+
+ASTEP+
+
+s0013-0000000254113311
+s0027-0000000254113311-0189-a_fast
+CH_PR100031_TG040601_V0200
+CH_PR100015_TG018001_V0200
+CH_PR100031_TG040801_V0200
+CH_PR100031_TG040802_V0200
+CH_PR100015_TG018101_V0200
+CH_PR100031_TG042201_V0200
+CH_PR100015_TG018201_V0200
+CH_PR100031_TG044601_V0200
+CH_PR100031_TG044602_V0200
+CH_PR100015_TG018301_V0200
+CH_PR100031_TG052801_V0200
+CH_PR100015_TG022801_V0200
+CH_PR100031_TG052901_V0200
+CH_PR120053_TG004701_V0200
+CH_PR120053_TG004601_V0200
+CH_PR120053_TG004602_V0200
+CH_PR120053_TG005101_V0200
+TOI-1130.02_20230602_B
+TOI-1130.02_20230602_R
+TOI-1130.01_20230623_B
+TOI-1130.01_20230623_R
+s0067-0000000254113311-0261-a_fast
+TOI-1130.01_20230709_B
+TOI-1130.01_20230709_R
+TOI-1130.01_20230718_B
+TOI-1130.01_20230718_R
+TOI-1130.02_20230721_B
+TOI-1130.02_20230721_R
+
+Start date
+(UTC)
+2019-06-19T09:55
+2020-07-05T18:31
+2021-05-29T14:06
+2021-06-10T07:11
+2021-06-14T20:58
+2021-06-23T00:44
+2021-07-13T17:09
+2021-07-25T14:39
+2021-08-07T18:59
+2021-08-15T01:27
+2021-08-27T08:08
+2021-09-01T20:00
+2022-05-23T12:13
+2022-05-26T22:46
+2022-05-27T14:17
+2022-06-21T01:51
+2022-07-03T08:57
+2022-07-11T12:50
+2022-09-02T11:59
+2023-06-02T20:24
+2023-06-02T20:24
+2023-06-23T12:18
+2023-06-23T12:13
+2023-07-01T03:30
+2023-07-10T06:07
+2023-07-10T05:25
+2023-07-18T09:23
+2023-07-18T09:23
+2023-07-21T13:30
+2023-07-21T13:30
+
+2.2. Radial velocities
+
+We collected all the radial velocities (RVs) available in literature,
+21 RVs with CHIRON (Tokovinin et al. 2013) from the discovery paper by Huang et al. (2020a), 49 RVs from HARPS (Mayor
+et al. 2003) and 20 from PFS (Crane et al. 2006, 2008, 2010)
+published by Korth et al. (2023).
+
+3. Stellar parameters
+We utilised our co-added high-resolution HARPS spectra (R =
+115 000) to perform spectroscopic modelling of TOI-1130. We
+began by running the empirical SpecMatch-Emp (Yee et al.
+2017) software which compares a library of well-characterised
+stars to our observations. The results indicate that the star is a
+K6 V star. We compared the outcome with Spectroscopy Made
+Easy11 (SME; Valenti & Piskunov 1996; Piskunov & Valenti
+2017) which fits observations to compute synthetic spectra from
+stellar atmosphere grids and atomic and molecular line data from
+VALD (Ryabchikova et al. 2015). For modelling of TOI-1130,
+11
+
+http://www.stsci.edu/~valenti/sme.html
+
+Duration
+(h)
+
+Frames
+
+exp. time
+(s)
+
+Efficiency
+(%)
+
+Planet(s)
+
+8.7
+8.1
+8.9
+8.6
+8.0
+9.2
+8.1
+8.7
+9.2
+7.5
+8.7
+11.6
+9.1
+5.8
+7.2
+7.0
+6.9
+6.2
+6.4
+5.3
+5.4
+4.0
+4.7
+10.7
+10.8
+8.1
+8.2
+
+260
+243
+309
+291
+237
+271
+246
+291
+308
+239
+275
+344
+247
+209
+240
+236
+222
+248
+785
+135
+685
+162
+593
+390
+1292
+349
+1016
+
+1800
+20
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+60
+20
+60
+20
+20
+60
+20
+60
+20
+60
+20
+
+50
+50
+58
+56
+49
+49
+51
+56
+56
+53
+53
+50
+45
+60
+55
+56
+54
+-
+
+b,c
+b,c
+b
+c
+b
+b
+c
+b
+c
+b
+b
+c
+b
+c
+b
+b,c
+b
+b
+b
+b
+b
+c
+c
+b,c
+c
+c
+c
+c
+b
+b
+
+we chose the MARCS model atmosphere (Gustafsson et al.
+2008), and verified the results with the Atlas12 atmosphere grid
+(Kurucz 2013). We fixed the micro- and macro-turbulent velocities, Vmic and Vmac , to 0.1 km s−1 and 1.0 km s−1 (Gray 2008).
+The modelling steps are described in Persson et al. (2018).
+Even though mid-K stars and later are often challenging to
+model with spectral synthesis software, the results of the final
+SME model are in very good agreement with Specmatch-emp.
+The results from both models are listed in Table 2. We started
+from both these two sets of outcomes to derive the isochronal
+parameters of the star (see below) and we found that the SMEbased data enable us to compute a more precise stellar mass.
+Therefore, we assumed the SME-based spectroscopic parameters as the reference values of this work.
+To determine the stellar radius of TOI-1130 we used an
+MCMC modified infrared flux method (Blackwell & Shallis
+1977; Schanche et al. 2020). Using spectral energy distributions
+(SEDs) built from stellar atmospheric models (Castelli & Kurucz 2003) with priors coming from our spectral analysis, we
+computed synthetic photometry that we compared to observed
+broadband photometry in the following band-passes: Gaia G,
+Article number, page 3 of 22
+
+A&A proofs: manuscript no. main
+Table 2. Results from the spectroscopic stellar modelling of TOI-1130.
+This Work
+SpecMatch-Emp
+SME
+T eff (K)
+log g⋆ (cgs)
+[Fe/H] (dex)
+[Si/H] (dex)
+[Mg/H] (dex)
+V sin i (km s−1 )
+M⋆ (M⊙ )
+R⋆ (R⊙ )
+ρ⋆ (ρ⊙ )
+t⋆ (Gyr)
+
+4256 ± 70
+4.65 ± 0.12
+0.17 ± 0.09
+...
+...
+...
+...
+...
+...
+...
+
+4360 ± 108
+4.55 ± 0.07
+0.11 ± 0.10
+0.12 ± 0.11
+0.13 ± 0.12
+2.5 ± 0.9
+0.722+0.042
+−0.037
+0.697 ± 0.011
+2.13 ± 0.16
+5.4+5.7
+−4.9
+
+H20(a)
+
+K23(b)
+
+4250 ± 67
+4.60 ± 0.02
+> 0.2
+...
+...
+4.0 ± 0.5
+0.684+0.016
+−0.017
+0.687 ± 0.015
+2.11 ± 0.15
+8.2+3.8
+−4.9
+
+4350 ± 60
+4.62 ± 0.04
+0.30 ± 0.06
+...
+...
+≤3
+0.71 ± 0.02
+0.68 ± 0.02
+2.12 ± 0.15
+3.2–5
+
+Notes. (a) Huang et al. (2020a); (b) Korth et al. (2023).
+
+GBP , and GRP , 2MASS J, H, and K, and WISE W1 and W2
+(Skrutskie et al. 2006; Wright et al. 2010; Gaia Collaboration
+et al. 2022). Using the derived stellar bolometric flux and known
+physical relations, we determined the effective temperature and
+angular diameter of TOI-1130 that we translated into stellar radius using the offset-corrected Gaia parallax (Lindegren et al.
+2021) to R⋆ = 0.697 ± 0.011 R⊙ .
+We used T eff , [Fe/H], and R⋆ along with their uncertainties
+as the basic set of input parameters to then derive the isochronal
+mass M⋆ and age t⋆ by employing two different sets of stellar evolutionary models. In detail, we computed a first pair of
+mass and age estimates via the CLES code (Code Liègeois
+d’Évolution Stellaire; Scuflaire et al. 2008), which generates the
+best stellar evolutionary track ’on-the-fly’ accounting for the input parameters and following the Levenberg-Marquadt minimisation scheme (Salmon et al. 2021). For the second pair of estimates, instead, we utilised the isochrone placement algorithm
+(Bonfanti et al. 2015, 2016), which interpolates the input values
+within pre-computed grids of PARSEC12 v1.2S (Marigo et al.
+2017) isochrones and tracks. As the isochrone placement implements also the gyrochronological relation by Barnes (2010) to
+work in synergy with isochrone fitting (see Bonfanti et al. 2016),
+we further inputted v sin i to improve convergence. We finally
+checked the mutual consistence of the two respective pairs of
+outcomes via the χ2 -based criterion outlined in Bonfanti et al.
+(2021) and combined the results obtaining M⋆ = 0.722+0.042
+−0.037 M⊙
+and t⋆ = 5.4+5.7
+Gyr,
+and
+a
+stellar
+density
+of
+ρ
+=
+2.13
+±
+0.16 ρ⊙ .
+⋆
+−4.9
+
+4. Data analysis and modelling
+For each TESS sector we discarded data-points with QUALITY
+factor greater than 0 and with flux 10-σ above the median flux.
+We then selected a portion of the light curve around each transit
+of both planets, taking into account the transit duration and at
+least the equivalent of three CHEOPS orbits (about 98.77 minutes each). We sought the transits through the linear ephemeris
+and transit parameter by Huang et al. (2020a), and we visually
+checked if the transit was missed due to the predicted transit timing variation (TTV) and we adjusted the centre of the portion if
+needed. In one case we had to join a planet b and c transit because the two portions were too close to keep them separated.
+We repeated the same procedure and portioned S67 with updated
+linear ephemeris from Korth et al. (2023) and CHEOPS data.
+12
+
+PAdova and TR ieste Stellar Evolutionary Code: http://stev.oapd.
+inaf.it/cgi-bin/cmd
+Article number, page 4 of 22
+
+As the results of the shallow transit of b and of the gaps in
+the CHEOPS visits, during the preliminary single-visit analysis we found that the planetary parameters did not agree visitby-visit. Given the high number13 of parameters needed to perform an MCMC analysis of a simultaneous fit of the transits and
+the detrending parameters for each light curve, we decided to
+inspect which are the common diagnostics across all the light
+curves. Plotting as function of the roll angle (ϕ) the different diagnostics, we found that the position on the CCD (x − y offset), and its second derivative, could be treated as common parameters across all the visits. We also modelled the roll angle
+with a common sinusoidal with six harmonics. While a flux
+constant, a linear and quadratic term in time, the background,
+and the ramp effect (see Maxted et al. 2022) were defined visitby-visit. We masked all the portions of the transits in the light
+curves, we performed a pycheops detrending-like least-squares14
+fit of all the visits simultaneously. We also extract the “PSF
+imagette photometric extraction” (PIPE) package15 photometry,
+that is less prone to contamination and background effects (Morris et al. 2021; Brandeker et al. 2022). We apply the same fulldetrending, after masking the transits. We repeated this analysis with and without the last CHEOPS visit with planet c and
+b (hereafter V14). We found that V14 cannot be detrendend in
+such way, so we kept the analysis without it. We also found that
+the PIPE photometry provided a median out-of-transit standard
+deviation σphot,PIPE = 552 ± 23 ppm, lower than DPR case with
+σphot,DRP = 659 ± 58 ppm. For this reason, in following analysis
+we decided to use 16 pre-detrended visits from PIPE photometry
+out of 17, and the V14 from PIPE without pre-detrending.
+4.1. Ground based
+
+Ground-based observations generally exhibit higher levels of
+both white and red noise than space telescopes, mainly due to
+atmospheric turbulences. Reducing the effect of these systematic errors requires the introduction of detrending parameters,
+thereby increasing the dimension of the parameter space. The
+increase in dimensionality not only increases the computational
+complexity but also makes statistical inference challenging, e.g.
+by slowing convergence and introducing degeneracies, thus limiting the comprehensive exploration of the parameter space and,
+therefore, the reliable extraction of meaningful information. For
+these reasons, we decided to prioritise precision over quantity
+and split the analysis into two phases: first, a photometric analysis of the ground-based telescope data to extract the transit times
+of the planets, and then a photo-dynamic analysis of the space
+telescope data. In this way, we are able to incorporate the transit times obtained from the ground-based telescope data into the
+photo-dynamic analysis without inflating the dimension of the
+parameter space of the main analysis by more than 100 parameters that were identified as useful for detrending the groundbased telescope data by the Bayesian information criterion. In
+the following subsection we give a brief overview of the analysis of the ground-based telescope data, which is described in
+more detail in Degen (2022).
+13
+
+When detrending 17 CHEOPS light curves, more than 90 parameters are required, with approximately 11 common parameters and 5 per
+visit. Taking into account all the photometries, radial velocity datasets,
+stellar parameters, and orbital parameters we could have more than 250
+parameters.
+14
+Levenberg-Marquardt algorithm of MINPACK (Moré et al. 1980)
+implemented in scipy.optimize.leastsq
+15
+https://github.com/alphapsa/PIPE
+
+Borsato et al.: TOI-1130 with CHEOPS.
+
+We performed two photometric analyses, each combining the
+ground-based observations with data from TESS sectors 13 and
+27. The difference between the two analyses lay in the strictness
+with which we discarded flux measurement points as outliers,
+which was done on the basis on their absolute deviation from
+the local median with a width size of 11. The two TESS sectors were included to constrain nuisance parameters, in particular the planetary radii, and, thus, reduce the uncertainty in the
+extracted transit times. The analyses were performed using the
+python package exoplanet (Foreman-Mackey et al. 2021a,b) and
+its dependencies (Agol et al. 2020; Kumar et al. 2019; Collaboration et al. 2013, 2018; Luger et al. 2019; Salvatier et al. 2015;
+Team et al. 2016). PyMC3 (Salvatier et al. 2015) served as the inference engine, employing the No U-Turn Sampler (NUTS) for
+efficient posterior exploration. Convergence was assessed using
+Gelman-Rubin diagnostics, trace plots, and corner plots.
+We restricted our analyses from small to moderate eccentricities (< 0.2), so we should remain unaffected from the divergent
+errors that the modified Newton-Raphson method used by this
+package has been shown to have at large eccentricities (Tommasini & Olivieri 2021). The eccentricity
+and argument
+of pe√
+√
+riapsis were parameterised using e p cos(ω p ) and e p sin(ω p )
+for enhanced efficiency. Informative Gaussian priors were chosen for stellar mass and radius as well as the quadratic limb darkening coefficients of TESS. For the latter, we fitted a Gaussian to
+the coefficient estimates from Atlas and PHOENIX provided by
+Claret (2017), such that all coefficients with T eff ∈ [4000, 4500],
+[Fe/H] ∈ [0, 0.2], log g ∈ [0, 0.2] lie in the R(f5 % ) region of highest density of the prior, defined as R( fα ) = x : P[x] > fα such
+that P[x ∈ R( fα )] = 1 − α. The quadratic limb darkening coefficients for the filters of the ground-based telescopes were sampled uniformly according to the sampling scheme of Kipping
+(2013). Weakly informative Gaussian priors were chosen for the
+transit times. Gaussian processes were used to model the stellar variability and instrumental trends in the TESS data. We also
+included a photometric jitter term for each ground-based observation and each TESS sector, which was added in quadrature to
+the respective flux uncertainties. Each of these jitter terms was
+sampled from a log-normal distribution, with a mean given by
+the standard deviation of the out-of-transit flux of the respective
+observation and a standard deviation of two.
+The two different outlier removal strategies had little effect
+on the transit times inferred from the TESS data, but resulted
+in slight discrepancies between the posterior transit times of
+ground-based telescopes for three transits of planet b and one
+transit of planet c. In these cases, the posterior means of the two
+models were separated by more than one standard deviation of
+either distribution, resulting in differences up to 5.12 minutes
+for planet b and 1.3 minutes for planet c. We, thus, find that, at
+least in these cases, our posterior uncertainties underestimate the
+uncertainties that would arise if one were to marginalise across
+different strategies to remove outliers. Although marginalising
+over different outlier removal strategies would be desirable, it is
+computationally too expensive. Accordingly, we decided to use
+the mean and standard deviation of the stricter outlier removal
+strategy, i.e. the strategy in which more points were rejected as
+outliers, given that its the posterior transit time distributions had
+larger standard deviations in the discrepant cases.
+4.2. Transit modelling and transit timing variations
+
+We used a two-step approach to determine the initial parameters
+for the photo-dynamical analysis of the following Section 4.3.
+
+Firstly, we analysed, simultaneously, pre-detrended
+CHEOPS photometry, portioned TESS light curves, and
+new ASTEP+ photometry16 with PyORBIT (Malavolta et al.
+2016, 2018). We used stellar parameters from Section 3 as
+Gaussian priors, and we computed quadratic limb-darkening
+(LD) with PyLDTk (Husser et al. 2013; Parviainen & Aigrain
+2015) for CHEOPS and TESS, while we decided to use
+Gaussian priors on quadratic LD coefficients u1 = 0.37 ± 0.1
+and u2 = 0.25 ± 0.1 for ASTEP+, both B and R filters. We
+assumed fixed periods from previous incremental analysis (that
+is periods used to schedule CHEOPS visits) and circular orbits.
+We included CHEOPS V14 with pycheops-like detrending of
+x − y offset as d f /dx, d2 f /dx2 , d f /dy, d2 f /dy2 , d2 f /dxdy, background (d f /dbg), three harmonics of the satellite roll angle (ϕ)
+as d f /d cos ϕ, d f /d sin ϕ, d f /d cos 2ϕ, d f /d sin 2ϕ, d f /d cos 3ϕ,
+d f /d sin 3ϕ, a flux constant ( f14 ), and a linear term in time
+(d f /dt). We detrended each ASTEP+ light curves for each filter
+taking into account a flux constant ( f ), a quadratic term (d f /dt,
+d2 f /dt2 ), the CCD position (d f /dx, d f /dy), FWHM value
+(d f /d f whm), and sky background (d f /dsky). The transits have
+been modelled with the batman package (Kreidberg 2015), and
+for the TESS Sector 13 we used a super-sampling factor of 30.
+The planetary and transit parameters of each planet have been
+shared across all the light curves, filters, and telescopes. We let
+free all the transit times (T 0 s) for each transit light curve.
+We decided to run PyORBIT combining the quasi-global
+optimiser PyDE (Storn & Price 1997; Parviainen et al. 2016)
+with a population17 of 328 for 50 000 generations and the emcee
+package (Foreman-Mackey et al. 2013, 2019) with 328 walkers for 2 000 000 steps. We removed the first 1 200 000 steps
+as burn-in, after checking the convergence of the chains by the
+Gelman-Rubin (Gelman & Rubin 1992) R̂ < 1.01 and the autocorrelation function (Foreman-Mackey et al. 2019), and we applied a thinning factor of 1 000 to reduce CPU and memory load.
+We take as best-fit parameters the maximum a posteriori (MAP)
+set, and we extract the T 0 s (see Table 3 and 4) of each light curve
+and planet. We fitted new linear ephemeris (see Table 3 and 4 for
+planet b and c, respectively) and we created the observed minus
+calculated (O-C) diagrams (see Fig 1) to assess the TTV signals.
+Then, we run a dynamical analysis with TRADES18 (Borsato et al. 2014, 2019, 2021) using as observable the T 0 s and the
+boundaries for some parameters from the PyORBIT analysis. We
+let run TRADES with PyDE with a population of 96 parameter
+set for 90 000 generations. Differently from previous analysis,
+we let vary also the eccentricities, e (and associated argument of
+pericenter, ω), and held fix the radii
+of the
+√ and the inclination
+√
+planets. Fitting parameters (e.g. e cos ω and e sin ω), boundaries, and priors were defined as in Nascimbeni et al. (2023). At
+the end of the analysis we extracted the best-fit solution and computed the masses and physical parameters, that we used, jointly
+with PyORBIT results, as initial parameters for the successive
+photo-dynamical approach.
+
+16
+
+These transits have been observed after last TESS sector and after
+the analysis of the older ground-based observations, so we decided to
+analyse them with the photo-dynamical approach.
+17
+In a Differential-Evolution optimiser the population is the number of
+configurations set (or orbital configurations) for each iteration (or generation). The population evolves with each iteration until the stopping
+criterion is reached.
+18
+https://github.com/lucaborsato/trades
+Article number, page 5 of 22
+
+A&A proofs: manuscript no. main
+
+Fig. 1. Observed minus Calculated (O-C) diagram of TOI-1130 b (top) and TOI-1130 c (bottom). The Calculated T 0 s were determined from
+the linear ephemeris: T lin,b,N = 2392.81470 ± 0.00021 (0.01260) + N × 4.078668 ± 0.000002 (0.000097) BTJDTDB , and T lin,c,N = 2392.66995 ±
+0.00007 (0.00218) + N × 8.349560 ± 0.000002 (0.000023) BTJDTDB , with formal (thin-black area) and bootstrap (between round brackets, gray
+area) uncertainty. Ground-based T 0 s presented in Sec. 2.1.3 and analysed in Sec. 4.1 are reported as ground. T ref is the reference time of the linear
+ephemeris plotted as dashed-gray vertical line. All the times are in BTJD, that is BJDTDB − 2 457 000.
+
+4.3. Photo-dynamical modelling
+
+The photo-dynamical approach allows us to simultaneously fit
+the transit photometry (with detrending), transit times, and radial velocities, during the dynamical integration of the full system. An upgraded version of TRADES (photoTRADES) models
+transits with the PyTransit package19 (Parviainen 2015). The
+code integrates the orbits of the planets and computes all the
+possible transit times with associated Keplerian elements. Then,
+it automatically (and blindly) select the transit times and orbital
+elements of all the planets for each photometric portions, allowing us to model more planets for the same light curve portions,
+and pass them to PyTransit. It does not take into account for
+planet-planet (mutual) occultation. However, to reduce the computational time and the number of parameters, we decided to use
+the photometry (with detrending when needed) as in the PyORBIT analysis (see Sec. 4.2), and only the T 0 s for the transit from
+ground-based facilities analysed in Sec. 4.1. For each radial ve19
+
+https://github.com/hpparvi/PyTransit
+
+Article number, page 6 of 22
+
+locity data-set we included an offset (γ) and jitter term (in log2 ),
+and a common linear trend in time (as in Korth et al. 2023) to
+take into account the possible influence of an additional planet
+on far outer orbit. See all 116 fitted parameters with boundaries
+and priors in Table 5.
+We run photoTRADES with emcee with 232 walkers for
+2 000 000 steps with a thinning factor of 100. We discard the
+first 696 000 steps as burn-in after checking the convergence of
+the chains through visual inspection and with Gelman-Rubin (R̂),
+Geweke (Geweke 1991), and ACF statistics. As representative of
+the best-fit solution we took the maximum a posteriori (MAP),
+the parameter set that maximise the log-probability . Due to the
+high complexity of the problem, some MAP parameters (fitted
+or physical) are outside of the 1σ uncertainty defined as the high
+density interval (HDI) at the 68.27%. In this case, we computed
+and reported the HDI at the 95.44% as 2σ equivalent. See the
+full report of the fitted and physical parameters in Table 5. See
+O − C diagram of the ground-based T 0 s in Fig. 2, RV plot in
+
+Borsato et al.: TOI-1130 with CHEOPS.
+
+Fig. 3, and photometry in Fig. 4 (with photometric residuals in
+Fig. 5).
+We searched for additional signals in the Doppler data
+computing the generalised Lomb-Scargle20 periodogram (GLS,
+Zechmeister & Kürster 2009) of the HARPS and PFS RV residuals. We found no significant signals in the power spectrum, with
+the highest peak in the GLS periodogram having a relatively high
+false alarm probability (FAP) of ∼10%, as derived using a bootstrap randomisation approach with 10 000 repetitions (Hatzes
+2019).
+
+Table 3. Transit times (T 0 s) of TOI-1130 b from the photometric analysis with PyORBIT and as described in Sec. 4.1.
+
+TOI-1130 b
+T ref = 2392.8147 ± 0.0002(0.0126) BTJDTDB
+Plin = 4.078668 ± 0.000002(0.000097) days
+T0
+1658.73999
+1662.81104
+1666.88336
+1670.95086
+1675.01606
+1679.07242
+1731.94194
+2037.94623
+2042.00827
+2046.07458
+2050.14405
+2054.21920
+2058.29358
+2364.28998
+2376.50951
+2380.58414
+2384.66071
+2388.73347
+2392.81083
+2421.37739
+2429.54946
+2433.63585
+2441.80478
+2454.05512
+2723.21209
+2727.30096
+2751.78779
+2764.01177
+2772.15663
+2825.10022
+3098.48272
+3098.60441
+3126.92521
+3130.99262
+3135.05644
+3143.19552
+3147.26878
+3147.26951
+3147.27052
+
+σT 0
+0.00710
+0.00306
+0.00576
+0.00478
+0.00486
+0.00529
+0.00091
+0.00303
+0.00157
+0.00191
+0.00333
+0.00178
+0.00342
+0.00177
+0.00078
+0.00589
+0.00081
+0.00086
+0.00194
+0.00395
+0.00092
+0.00075
+0.00052
+0.00204
+0.00068
+0.00636
+0.00109
+0.00097
+0.00057
+0.00068
+0.00147
+0.00935
+0.00192
+0.00143
+0.00261
+0.00168
+0.00374
+0.00093
+0.00204
+
+source
+TESS-S13
+TESS-S13
+TESS-S13
+TESS-S13
+TESS-S13
+TESS-S13
+LCO-SSO
+TESS-S27
+TESS-S27
+TESS-S27
+TESS-S27
+TESS-S27
+TESS-S27
+CHEOPS
+LCO-SAAO
+CHEOPS
+LCO-CTIO
+CHEOPS
+LCO-CTIO
+CHEOPS
+LCO-SAAO
+LCO-CTIO
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+CHEOPS
+ASTEP+ R
+ASTEP+ B
+TESS-S67
+TESS-S67
+TESS-S67
+TESS-S67
+ASTEP+ R
+TESS-S67
+ASTEP+ B
+
+20
+
+Implemented in Julia version available at http://juliaastro.org/
+LombScargle.jl/stable/.
+Article number, page 7 of 22
+
+res. (min)
+
+O-C (min)
+
+res. (hours)
+
+O-C (hours)
+
+A&A proofs: manuscript no. main
+
+planet b
+sim
+model
+
+2
+0
+
+1σ
+
+obs. ground
+obs. TESS-S13
+obs. TESS-S27
+obs. TESS-S67
+obs. CHEOPS
+
+2
+0.25
+0.00
+
+planet c
+sim
+model
+
+10
+0
+
+1σ
+
+obs. ground
+obs. TESS-S13
+obs. TESS-S27
+obs. TESS-S67
+obs. CHEOPS
+
+10
+2.5
+0.0
+2.5
+1600 1800 2000 2200 2400 2600 2800 3000 3200
+
+BTJD
+
+Fig. 2. Observed minus Calculated (O − C) diagram of TOI-1130 b (top) and TOI-1130 c (bottom) from the photo-dynamical fit with TRADES
+of the ground-based T 0 s (orange-black circles, simulated ones as open-orange circles) of photometry described in Sec. 4.1. The O − C has been
+computed with the linear ephemeris in Table 3 and 4. Observed transit times of TESS and CHEOPS, not used in the fit, have been over-plotted (as
+colour-coded squares) on the O − C and residual panels,
+
+full MAP model as black line with 1σ gray-shaded area, that is almost invisible because the model is very well constrained. Times
+in BTJD = BJDTDB − 2 457 000.
+
+Article number, page 8 of 22
+
+Borsato et al.: TOI-1130 with CHEOPS.
+
+RV (m/s) −γ
+
+150
+100
+50
+
+model
+
+0
+
+1σ
+
+CHIRON
+HARPS
+PFS
+
+res (m/s)
+
+res (m/s)
+
+50
+100
+0
+10
+0
+10
+1730 1740 1750 1760 1770 1780 1790 1800 1810
+
+BTJD
+
+Fig. 3. Radial velocity (subtracted RV offset, γ) plot in top panel with different marker and colour for each data-set. Observations as filled-markers
+and corresponding simulations as open-markers; full MAP model as black line with 1σ gray-shaded area. Residuals in mid-panel with all data-sets.
+Residuals without the CHIRON dataset in bottom-panel. Times in BTJD = BJDTDB − 2 457 000.
+
+Article number, page 9 of 22
+
+A&A proofs: manuscript no. main
+
+1.000
+0.975
+1657.8
+
+1658.0
+
+1658.6
+
+1658.8
+
+1662.7
+
+1662.8
+
+1662.9
+
+1666.1
+
+1666.2
+
+1666.3
+
+1674.5
+
+1674.6
+
+1674.7
+
+1674.9
+
+1675.0
+
+1675.1
+
+2038.0
+
+2041.9
+
+2042.0
+
+2054.3
+
+2058.2
+
+1.000
+0.975
+1666.8
+
+1667.0 1670.8
+
+1671.0
+
+1.000
+0.975
+1679.0
+
+1679.2
+
+2037.8
+
+2042.1
+
+2046.0
+
+2046.2
+
+1.000
+0.975
+2050.0
+
+2050.5
+
+2054.1
+
+2054.2
+
+2058.4
+
+2058.6
+
+2058.8
+
+1.000
+0.975
+2364.2
+
+2364.4
+
+2375.8
+
+2376.0
+
+2380.50
+
+2380.75
+
+2388.6
+
+2388.8
+
+1.000
+
+Normalised flux
+
+0.975
+2409.3
+
+2409.4
+
+2409.5
+
+2421.25
+
+2421.50
+
+2434.4
+
+2434.6
+
+2441.6
+
+2441.8
+
+2726.50
+
+2726.75
+
+1.000
+0.975
+2454.0
+
+2454.2
+
+2459.4
+
+2459.6
+
+2723.0
+
+2723.2
+
+1.000
+0.975
+2727.25
+
+2727.50 2751.6
+
+2751.8
+
+2763.9
+
+2764.0
+
+2764.1
+
+2772.1
+
+2772.2
+
+2772.3
+
+1.000
+0.975
+2825.0
+
+2825.2
+
+3098.4
+
+3098.6
+
+3098.4
+
+3098.6 3119.0
+
+3119.2
+
+1.000
+0.975
+3119.1
+
+3119.2
+
+3126.8
+
+3127.0
+
+3127.3
+
+3127.4
+
+3127.5
+
+3130.9
+
+3131.0
+
+3131.1
+
+1.000
+0.975
+3135.0
+
+3135.2
+
+3135.7
+
+3135.8
+
+3135.9
+
+3135.8
+
+3135.9
+
+3135.8
+
+3135.9
+
+CHEOPS
+TESS
+ASTEP+B
+
+ASTEP+R
+model
+
+1.000
+0.975
+3143.1
+
+3143.2
+
+3143.3
+
+3144.00
+
+3144.25
+
+3144.00
+
+3144.25
+
+1.000
+
+3144.0
+
+3144.2
+
+1σ
+
+0.975
+3147.2
+
+3147.4
+
+3147.2
+
+3147.4
+
+BTJD
+
+3147.2
+
+3147.4
+
+Fig. 4. Photometry of each light curve used in the photo-dynamical analysis. Each panel has the data (filled markers, different marker and colour
+based on the facilities, see legend) with error-bars, and the over-plotted (over-sampled) full model (black line, transit and detrending) computed
+with the MAP parameter set from TRADES. Model uncertainties plotted as gray-shaded area at 1σ, but barely visible. Times in BTJD = BJDTDB −
+2 457 000.
+Article number, page 10 of 22
+
+Borsato et al.: TOI-1130 with CHEOPS.
+10000
+0
+10000
+
+σres = 488 ppm
+
+10000
+0
+10000
+
+σres = 417 ppm
+
+10000
+0
+10000
+
+σres = 605 ppm
+
+10000
+0
+10000
+
+σres = 2519 ppm
+
+1657.8
+
+1658.0
+
+2050.5
+
+σres = 583 ppm
+
+10000
+0
+10000
+
+σres = 563 ppm
+
+10000
+0
+10000
+
+σres = 573 ppm
+
+10000
+0
+10000
+
+σres = 556 ppm
+
+Residuals (ppm)
+
+2364.4
+
+2409.4
+
+10000
+0
+10000
+10000
+0
+10000
+
+σres = 2879 ppm
+
+2459.6
+
+3143.1
+
+3127.0
+
+3135.2
+
+3135.7
+
+3135.8
+
+3143.3
+
+3144.00
+
+3144.25
+
+3147.4
+
+2441.6
+
+2726.50
+
+2764.0
+
+2764.1
+
+2441.8
+
+2726.75
+
+2772.1
+
+2772.2
+
+2772.3
+
+σres = 1571 ppm
+
+3098.4
+
+3098.6 3119.0
+
+3119.2
+
+σres = 2479 ppm
+
+3127.4
+
+3127.5
+
+3130.9
+
+3131.0
+
+3131.1
+
+σres = 1905 ppm
+
+3135.8
+
+3135.9
+
+σres = 2000 ppm
+
+σres = 1670 ppm
+
+3147.2
+
+2763.9
+
+3135.9
+
+2388.8
+
+σres = 581 ppm
+
+σres = 3794 ppm
+
+σres = 1877 ppm
+
+3143.2
+
+2723.2
+
+3127.3
+
+2388.6
+
+σres = 553 ppm
+
+σres = 2500 ppm
+
+σres = 2629 ppm
+
+3135.0
+
+2434.6
+
+σres = 3142 ppm
+
+3126.8
+
+2058.8
+
+σres = 540 ppm
+
+2723.0
+
+3098.6
+
+2046.2
+
+2058.6
+
+2380.75
+
+σres = 692 ppm
+
+3098.4
+
+1675.1
+
+σres = 580 ppm
+
+2434.4
+
+2751.8
+
+1675.0
+
+2046.0
+
+2058.4
+
+σres = 608 ppm
+
+2459.4
+
+1666.3
+
+σres = 2633 ppm
+
+2380.50
+
+2421.50
+
+1666.2
+
+1674.9
+
+2042.1
+
+σres = 584 ppm
+
+σres = 2477 ppm
+
+3119.2
+
+2042.0
+
+2058.2
+
+2376.0
+
+2727.50 2751.6
+
+3119.1
+
+1674.7
+
+σres = 565 ppm
+
+2421.25
+
+2825.2
+
+σres = 2548 ppm
+
+2054.3
+
+σres = 2537 ppm
+
+2825.0
+
+σres = 2482 ppm
+
+2054.2
+
+1666.1
+
+σres = 2664 ppm
+
+2041.9
+
+σres = 556 ppm
+
+2727.25
+
+1674.6
+
+σres = 2721 ppm
+
+σres = 555 ppm
+
+2454.2
+
+1662.9
+
+σres = 364 ppm
+
+1674.5
+
+2038.0
+
+2375.8
+
+2409.5
+
+2454.0
+
+10000
+0
+10000
+
+2037.8
+
+2054.1
+
+1662.8
+
+σres = 2588 ppm
+
+σres = 571 ppm
+
+2409.3
+
+10000
+0
+10000
+
+1671.0
+
+σres = 581 ppm
+
+2364.2
+
+σres = 1759 ppm
+
+1662.7
+
+σres = 2516 ppm
+
+2050.0
+
+σres = 471 ppm
+
+σres = 273 ppm
+
+σres = 2447 ppm
+
+1679.2
+
+10000
+0
+10000
+
+1658.8
+
+1667.0 1670.8
+
+1679.0
+
+10000
+0
+10000
+
+1658.6
+σres = 431 ppm
+
+1666.8
+
+σres = 619 ppm
+
+σres = 259 ppm
+
+σres = 470 ppm
+
+3144.00
+
+3135.8
+
+3135.9
+
+σres = 2492 ppm
+
+3144.25
+
+3144.0
+
+3144.2
+
+σres = 2575 ppm
+
+3147.2
+
+3147.4
+
+BTJD
+
+3147.2
+
+3147.4
+
+Fig. 5. As in Fig. 4, but for the residuals (in ppm) between the observed photometry and the MAP full model. Each panel shows in the upper-left
+corner the standard deviation of the residuals in ppm.
+
+Article number, page 11 of 22
+
+A&A proofs: manuscript no. main
+Table 4. Transit times (T 0 s) of TOI-1130 c as in Table 3.
+
+TOI-1130 c
+T ref = 2392.66995 ± 0.00007(0.00218) BTJDTDB
+Plin = 8.349560 ± 0.000002(0.000023) days
+T0
+1657.90383
+1666.25464
+1674.60532
+1758.10894
+1975.18610
+2008.58978
+2041.99674
+2050.34671
+2058.69699
+2067.04526
+2083.74135
+2092.08823
+2317.51746
+2375.97590
+2392.67431
+2409.37117
+2426.06660
+2434.41375
+2451.10989
+2459.45902
+2726.65265
+2751.69770
+3119.08278
+3119.08399
+3127.43479
+3135.78403
+3135.78607
+3135.78661
+3144.13645
+3144.13705
+3144.13902
+
+σT 0
+0.00103
+0.00086
+0.00094
+0.00090
+0.00037
+0.00054
+0.00062
+0.00035
+0.00076
+0.00029
+0.00064
+0.00059
+0.00052
+0.00026
+0.00028
+0.00029
+0.00037
+0.00021
+0.00047
+0.00018
+0.00025
+0.00021
+0.00035
+0.00148
+0.00059
+0.00138
+0.00070
+0.00233
+0.00043
+0.00041
+0.00112
+
+Article number, page 12 of 22
+
+source
+TESS-S13
+TESS-S13
+TESS-S13
+PEST
+LCO-SSO
+LCO-SAAO
+TESS-S27
+TESS-S27
+TESS-S27
+ASTEP, LCO-SSO, PEST
+CDK14
+PEST
+LCO-SAAO
+CHEOPS
+LCO-CTIO
+CHEOPS
+LCO-SSO
+CHEOPS
+ASTEP
+CHEOPS
+CHEOPS
+CHEOPS
+ASTEP+ R
+ASTEP+ B
+TESS-S67
+ASTEP+ R
+TESS-S67
+ASTEP+ B
+TESS-S67
+ASTEP+ R
+ASTEP+ B
+
+Borsato et al.: TOI-1130 with CHEOPS.
+
+5. Discussions
+
+angle [deg]
+
+5.1. Mean-Motion Resonance analysis
+
+1
+2
+
+100
+0
+100
+0
+
+4
+6
+time [year]
+
+8
+
+10
+
+2
+
+4
+6
+time [year]
+
+8
+
+10
+
+1
+2
+
+100
+j [deg]
+
+2
+
+0
+100
+0
+
+Fig. 6. Example of evolution of the angles for a sample of the posterior.
+The top panel shows the resonant angles ϕ1 = λ1 − 2λ2 + ϖ1 and ϕ2 =
+λ1 − 2λ2 + ϖ2 , where 1 refers to planet b and 2 to planet c, λ is the mean
+longitude and ϖ the longitude of periastron of the planets. The bottom
+panel shows the evolution of the longitude of periastron.
+
+fix points
+separatrices
+TOI-1130
+
+6
+4
+
+X
+
+2
+0
+2
+4
+6
+2
+
+0
+
+2
+
+4
+
+6
+
+Fig. 7. 1-degree of freedom model of the 2:1 MMR (Henrard &
+Lemaitre 1983; Deck et al. 2013). X and Γ are function of the orbital
+elements and masses of the system. Γ represent how deep the system is
+in the resonance, while X parameterise the position of the fix points and
+separatrices. The blue dots represent the intersection of 300 randomlyselected samples of the posterior with the X-Γ plane.
+
+For a pair of planets close enough to a first order meanmotion resonance (MMR), the expected TTVs is made of two
+terms: the evolution of the resonant angle (ϕ), whose period is
+roughly proportional to (m/m⋆ )−2/3 Porb , where m is comparable
+to the mass of the planets, and a slower term linked to the evolution of the eccentricities and longitude of periastron (Nesvorný
+& Vokrouhlický 2016). The relation between these two periods
+depend on the position of the system with respect to the exact
+resonance. Often, and in particular for smaller planets, an observation baseline of a few years only allow to observe the effect of
+the resonant angle, resulting in a mostly sinusoidal TTV signal.
+However, in the case of TOI-1130, the period of the two terms
+appear to be very close, with the period of precession of the inner
+orbit only slightly slower than the evolution of the resonant angle
+ϕ1 , see Fig. 6. Adding up these two terms with similar period results in a TTV signal that appears to be modulated in amplitude,
+see Fig. 10.
+The good constraints that we get for the resonant term of
+the TTVs allows us to constrain the resonant part of the architecture, as can be seen in Fig. 7. In that figure, we can see that
+the system lies outside the formal resonant domain (red area in
+the figure), unlike, for example, TOI-216 (Nesvorný et al. 2022).
+Observing the resonant term on its own does not allow to constrain the non-resonant part of the eccentricities, often resulting
+in a highly degenerated posterior for the eccentricities and longitudes of periastron (Leleu et al. 2021b, 2022, 2023). However,
+for TOI-1130, we can see the effect of the evolution of the periastron and the eccentricities on the TTVs, resulting in good
+constraints on these parameters.
+Assuming that the pair was initially captured into the 2:1 due
+to a convergent migration in the proto-planetary disc (e.g. Weidenschilling & Davis 1985; Terquem & Papaloizou 2007), the
+observed architecture of the system enables in-depth study of
+its long term tidal evolution. Indeed, for planets whose orbital
+period is typically below 10 days, tides are expected to be an
+efficient mechanism to damp the eccentricity of the planet, effectively pushing the planets outside of the exact resonance (e.g.
+Novak et al. 2003; Lee et al. 2013; Delisle & Laskar 2014).
+5.2. Internal Structure Modelling
+
+We modelled the interior structure of TOI-1130 b using a
+Bayesian inference scheme, following the method introduced
+in Leleu et al. (2021a), which is based on Dorn et al. (2017).
+The forward model used is an early version of Haldemann et al.
+(2024) and uses equations of state from Hakim et al. (2018),
+Sotin et al. (2007) and Haldemann et al. (2020) to model each
+planet as a spherically symmetric structure made up of an inner
+iron core with up to 19% of sulphur, a silicate mantle made up
+of oxidised Si, Mg and Fe and a condensed water layer. On top
+of each such structure, a H/He envelope is modelled separately
+following Lopez & Fortney (2014). The elemental Si/Mg/Fe ratios are assumed to be stellar, following Thiabaud et al. (2015).
+While other studies find that at least for rocky planets this correlation might not be 1:1 (Adibekyan et al. 2021), the low density
+of TOI-1130 b, which means that it likely hosts a thick atmosphere, renders this assumption more reliable.
+For the Bayesian inference, we use a uniform prior for the
+mass fractions of the inner core, mantle and water layer (on
+the simplex on which they add up to 1), with an upper limit of
+0.5 for the water mass fraction (Thiabaud et al. 2014; Marboeuf
+et al. 2014). The mass of the H/He layer is sampled from a loguniform prior. As the problem of modelling the internal structure
+Article number, page 13 of 22
+
+A&A proofs: manuscript no. main
+
+= 0.12+0.15
+0.10
+
+log Mgas Fecore Mgmantle Simantle fmwater
+0.7 0.5 0.2 0.0 0.8 0.8 0.9 0.9 0.1 0.3 0.4 0.6 0.3 0.4 0.4 0.4 0 0 0 0
+5 0 5 0 4 8 2 6
+5 0 5 0 6 0 4 8 .1 .2 .3 .4
+
+= 0.23+0.24
+0.20
+= 0.41+0.08
+0.07
+= 0.42+0.15
+0.16
+= 0.90+0.09
+0.08
+
+fmcore
+
+0.1
+0.2
+0.3
+0.4
+0.3
+0.46
+0.40
+0.44
+8
+0.1
+0.35
+0.40
+0.65
+0
+0.8
+0.84
+0.98
+0.92
+6
+0.7
+0.55
+0.20
+0.05
+0
+
+0.1
+0.35
+0.40
+5
+
+= 0.21+0.23
+0.30
+
+fmwater
+
+Simantle Mgmantle
+
+Fecore
+
+log Mgas
+
+Fig. 8. Inferred interior structure parameters of TOI-1130 b, with the
+values and errors above each histogram corresponding to the median
+and 5th and 95th percentile of each posterior distribution. The shown
+parameters are the mass fractions of the inner core and water layer (with
+respect to the solid part of the planet, they add up to 1 together with the
+mantle mass fraction), the elemental molar fractions of Si and Mg in
+the mantle and Fe in the inner core and the logarithm of the total H/He
+mass in Earth masses.
+
+of a planet is highly degenerate, the results of our analysis do depend to a certain extent on the chosen priors.
+The resulting constraints on the internal structure of TOI1130 b are summarised in Figure 8. According to our model, the
+planet hosts a H/He envelope with a mass of Mgas = 0.62+0.43
+−0.31
+M⊕ and a thickness of Rgas = 1.26+0.27
+−0.25 R⊕ , where the values and
+errors correspond to the median and 5th and 95th percentiles of
+the posterior distributions. The presence and mass of a potential
+water layer remains fully unconstrained. However, these results
+are affected by our model only considering water in condensed
+form and modelling the H/He envelope independently from the
+rest of the planet, thereby neglecting any pressure and temperature effects it has on the rest of the planet.
+
+6. Conclusions
+In this work we improved our knowledge on the multi-planet
+system TOI-1130 by re-analysing the whole transits and radial
+velocities presented in Korth et al. (2023) and with an additional
+TESS sector, six ground-based ASTEP+ transits, and 17 new
+high-precision photometric data observed with the CHEOPS
+satellite.
+From the full photo-dynamical model with TRADES we obtained stellar parameters, R⋆ , ρ⋆ , and M⋆ , within 1σ of our priors, but only R⋆ is consistent with the value derived by Korth
+et al. (2023). This could be due to (1) different priors used (parameters determined with different methods and codes), (2) different parameterisation (we fitted R⋆ and ρ⋆ instead of R⋆ and
+M⋆ ), (3) and longer baseline (∼ 2 yr) of additional photometric
+data with very-high precision CHEOPS light curves.
+Article number, page 14 of 22
+
+We found that Mb = 19.8+0.2
+−0.3 M⊕ , both radii (Rb =
++0.4
++0.01
+3.66+0.03
+R
+,
+R
+=
+13.0
+R
+)
+and
+densities (ρb = 0.41−0.01
+ρ⊕ ,
+c
+−0.04 ⊕
+−0.4 ⊕
++0.01
+ρc = 0.15−0.02 ρ⊕ ) agree with Korth et al. (2023) within 1σ, while
+Mc = 336+2
+−5 M⊕ is consistent only at 2σ. Thanks to CHEOPS
+light curves with very high photometric precision, and with additional ASTEP+ data, the determined precision of each parameter is higher than Korth et al. (2023), in particular σ Mb ≲ 1.5%,
+σRb ≲ 1.1%, σ Mc ≲ 1.5%, σRc ≲ 3%. Those values imply a
+precision of ∼ 3% and ∼ 11% on the densities of planet b and
+c, respectively. A comparison with Korth et al. (2023) values
+and other similar systems can be seen in the mass-radius relation
+√ in Fig. 9.
+√ We fitted eccentricities with flat-uniform priors in
+( e cos ω, e sin ω) form and we also found that both planets
+have slightly eccentric orbits as suggested by Korth et al. (2023),
+but eb is consistent within 2σ, while we found a lower ec consistent with their value only at 4σ.
+Although we were unable to fit for an additional outer planet
+due to the current data, we were able to tentatively estimate the
+minimum mass (Md sin i) and semi-major axis (ad ) of candidate
+planet d from the linear trend in the radial velocities. The period Pd was assumed to be 161.762 days, which is twice the
+total time spanned by the RV observations. Asymmetric Gaussian was generated for the stellar mass (M⋆ ) and RV linear
+trend from the photo-dynamical posterior. The expected linear
+RVs were computed for each generated RV linear trend, and
+the semi-amplitude KRV was estimated as the difference between the maximum and minimum values. Inverting the equation KRV ≈ (Md sin i) n a/M⋆ , with the mean motion n = 2π/Pd ,
+and a3 = GM⋆ /n2 , we found ad = 0.527 ± 0.002 au and
+Md sin i = 0.866+0.025
+−0.032 MJup . However, these values strongly depend on the assumption that the period of this candidate is approximately twice the time elapsed during RV observations. Observing only a linear trend in the RV, it is possible that the period
+is longer, resulting in a higher mass. The GLS analysis of RV
+residuals of PFS and HARPS does not exhibit a significant signal (FAP∼ 10%). Further radial velocity measurements would
+increase the temporal baseline needed to detect the correct period of the outer candidate.
+The lower relative errors we obtained in the orbital parameters allows us to predict the future transit times (see the O-C
+diagram in Fig. 10), until 202821 , with a very high precision
+(σT0 ,max = 2.6 min and 20 s for planet b and c, respectively).
+This is very important because the precise knowledge of when
+both planets transit is of fundamental importance for the upcoming transmission spectroscopy observations with JWST (Gardner
+et al. 2023) and Ariel (Tinetti et al. 2018). In fact, TOI-1130 c is
+one of the planets with the highest Transmission Spectroscopic
+Metric (TSM, Kempton et al. 2018), and both planets are part of
+a JWST proposal22 . JWST and Ariel observations will allow us
+to characterise atmospheric abundances which are, as suggested
+by Korth et al. (2023), crucial to understand the formation process that the system underwent.
+Acknowledgements. CHEOPS is an ESA mission in partnership with Switzerland with important contributions to the payload and the ground segment from
+Austria, Belgium, France, Germany, Hungary, Italy, Portugal, Spain, Sweden,
+and the United Kingdom. The CHEOPS Consortium would like to gratefully
+acknowledge the support received by all the agencies, offices, universities,
+and industries involved. Their flexibility and willingness to explore new approaches were essential to the success of this mission. CHEOPS data analysed in this article will be made available in the CHEOPS mission archive
+(https://cheops.unige.ch/archive_browser/). LBo, GBr, VNa, IPa, GPi, RRa,
+21
+
+We will provide the predicted transits with uncertainties as electronic
+form through CDS.
+22
+JWST Proposal GO 3385, P.I. Chelsea Huang (Huang et al. 2023).
+
+Borsato et al.: TOI-1130 with CHEOPS.
+
+e-H
+
+pur
+
+J
+
+S
+
+UN
+
+)
+00K
+2 (700K)
+H
+K)
++5%H2 (5000K) 0K)
+(700
+0
+2
++5%H2 (1 20 (70
+%H
++2%ure-H
++ 50
+p
+h
+t
+r
+Ea
+50% -RockRocky
+e
+e
+purrth-lik
+Ea
+e
+e-F
+
+pur
+
+Fig. 9. Mass-Radius relation plot with data from NASA Exoplanet archive for exoplanets with mass and radius precision lower than 20%.
+Models (plotted as color-coded lines) from Zeng et al. (2019) and https://lweb.cfa.harvard.edu/~lzeng/planetmodels.html#mrrelation. We plotted
+TOI-1130 b as square, white-fill blue-stroke from Korth et al. (2023) and full-blue from this work; TOI-1130 c as circle, same colour-code of
+TOI-1130 b. Over-plotted as darkgray circles the multi-planet systems and a sample of TOI-1130-like systems with different colours (based on
+host-name and with black outer stroke) and markers (based on planet type, circle for giants, triangle for Rp ≤ 2 R⊕ , and square in between):
+TOI-5398 (Mantovan et al. 2023), WASP-47 (Nascimbeni et al. 2023), TOI-2000 (Sha et al. 2023), WASP-132 (Hellier et al. 2017; Hord et al.
+2022), and WASP-84 (Maciejewski et al. 2023). Over-plotted, also, Neptune (N), Uranus (U), Saturn (S), and Jupiter (J).
+
+GSc, VSi, and TZi acknowledge support from CHEOPS ASI-INAF agreement
+n. 2019-29-HH.0. This work has been carried out within the framework of
+the NCCR PlanetS supported by the Swiss National Science Foundation under grants 51NF40_182901 and 51NF40_205606. AL acknowledges support of
+the Swiss National Science Foundation under grant number TMSGI2_211697.
+This work has been carried out within the framework of the NCCR PlanetS supported by the Swiss National Science Foundation under grants 51NF40_182901
+and 51NF40_205606. This work uses data obtained with the ASTEP+ telescope, at Concordia Station in Antarctica. ASTEP+ benefited from the support
+of the French and Italian polar agencies IPEV and PNRA in the framework
+of the Concordia station program, from OCA, INSU, Idex UCAJEDI (ANR15-IDEX-01) and ESA through the Science Faculty of the European Space
+Research and Technology Centre (ESTEC). The Birmingham contribution to
+ASTEP+ is supported by the European Union’s Horizon 2020 research and innovation programme (grant’s agreement no. 803193/BEBOP), and from the Science and Technology Facilities Council (STFC; grant no. ST/S00193X/1, and
+ST/W002582/1). ABr was supported by the SNSA. ACC acknowledges support from STFC consolidated grant number ST/V000861/1, and UKSA grant
+number ST/X002217/1. MNG is the ESA CHEOPS Project Scientist and Mission Representative, and as such also responsible for the Guest Observers (GO)
+Programme. MNG does not relay proprietary information between the GO
+and Guaranteed Time Observation (GTO) Programmes, and does not decide
+on the definition and target selection of the GTO Programme. TWi acknowledges support from the UKSA and the University of Warwick. TZi acknowledges NVIDIA Academic Hardware Grant Program for the use of the Titan V
+GPU card and the Italian MUR Departments of Excellence grant 2023-2027
+"Quantum Frontiers". DG gratefully acknowledges the financial support from
+the grant for internationalization (GAND_GFI_23_01) provided by the University of Turin (Italy). YAl acknowledges support from the Swiss National Sci-
+
+ence Foundation (SNSF) under grant 200020_192038. We acknowledge financial support from the Agencia Estatal de Investigación of the Ministerio de
+Ciencia e Innovación MCIN/AEI/10.13039/501100011033 and the ERDF "A
+way of making Europe" through projects PID2019-107061GB-C61, PID2019107061GB-C66, PID2021-125627OB-C31, and PID2021-125627OB-C32, from
+the Centre of Excellence "Severo Ochoa" award to the Instituto de Astrofísica
+de Canarias (CEX2019-000920-S), from the Centre of Excellence "María de
+Maeztu" award to the Institut de Ciències de l’Espai (CEX2020-001058-M),
+and from the Generalitat de Catalunya/CERCA programme. We acknowledge
+financial support from the Agencia Estatal de Investigación of the Ministerio
+de Ciencia e Innovación MCIN/AEI/10.13039/501100011033 and the ERDF "A
+way of making Europe" through projects PID2019-107061GB-C61, PID2019107061GB-C66, PID2021-125627OB-C31, and PID2021-125627OB-C32, from
+the Centre of Excellence "Severo Ochoa" award to the Instituto de Astrofísica
+de Canarias (CEX2019-000920-S), from the Centre of Excellence "María de
+Maeztu" award to the Institut de Ciències de l’Espai (CEX2020-001058-M), and
+from the Generalitat de Catalunya/CERCA programme. S.C.C.B. acknowledges
+support from FCT through FCT contracts nr. IF/01312/2014/CP1215/CT0004.
+C.B. acknowledges support from the Swiss Space Office through the ESA
+PRODEX program. P.E.C. is funded by the Austrian Science Fund (FWF) Erwin Schroedinger Fellowship, program J4595-N. This project was supported
+by the CNES. The Belgian participation to CHEOPS has been supported by
+the Belgian Federal Science Policy Office (BELSPO) in the framework of the
+PRODEX Program, and by the University of Liège through an ARC grant
+for Concerted Research Actions financed by the Wallonia-Brussels Federation.
+L.D. thanks the Belgian Federal Science Policy Office (BELSPO) for the provision of financial support in the framework of the PRODEX Programme of
+the European Space Agency (ESA) under contract number 4000142531. This
+work was supported by FCT - Fundação para a Ciência e a Tecnologia through
+
+Article number, page 15 of 22
+
+A&A proofs: manuscript no. main
+
+O-C (hours)
+
+planet b
+
+2
+0
+2
+planet c
+
+O-C (min)
+
+10
+
+Data Availability
+
+0
+
+Data will be available at CDS. Data type: Observed-Fitted transit
+times in ascii file. ASTEP+ and CHEOPS-PIPE data and best-fit
+model in ascii file. Predicted transit times from 2024 to 2028 in
+ascii file.
+
+10
+3250 3500 3750 4000 4250 4500 4750
+
+BTJD
+
+Fig. 10. O-C diagram of the synthetic T 0 s predicted with the MAP orbital solution (black dots connected by black line) from photo-TRADES
+analysis. Uncertainty plotted as 3σ in dark-blue, 2σ in light-blue, and
+1σ whitish-blue. The x-axis in BTJD = BJDTDB −2 457 000 ranges from
+2024 until 2028.
+national funds and by FEDER through COMPETE2020 through the research
+grants UIDB/04434/2020, UIDP/04434/2020, 2022.06962.PTDC. O.D.S.D. is
+supported in the form of work contract (DL 57/2016/CP1364/CT0004) funded
+by national funds through FCT. B.-O. D. acknowledges support from the Swiss
+State Secretariat for Education, Research and Innovation (SERI) under contract number MB22.00046. This project has received funding from the Swiss
+National Science Foundation for project 200021_200726. It has also been carried out within the framework of the National Centre of Competence in Research PlanetS supported by the Swiss National Science Foundation under grant
+51NF40_205606. The authors acknowledge the financial support of the SNSF.
+MF and CMP gratefully acknowledge the support of the Swedish National Space
+Agency (DNR 65/19, 174/18). M.G. is an F.R.S.-FNRS Senior Research Associate. CHe acknowledges support from the European Union H2020-MSCA-ITN2019 under Grant Agreement no. 860470 (CHAMELEON). SH gratefully acknowledges CNES funding through the grant 837319. KGI is the ESA CHEOPS
+Project Scientist and is responsible for the ESA CHEOPS Guest Observers Programme. She does not participate in, or contribute to, the definition of the Guaranteed Time Programme of the CHEOPS mission through which observations
+described in this paper have been taken, nor to any aspect of target selection
+for the programme. J.K. acknowledges the Swedish Research Council (VR:
+Etableringsbidrag 2017-04945), and the common acknowledgment A.C., A.D.,
+B.E., K.G., and J.K. acknowledge their role as ESA-appointed CHEOPS Science Team Members. K.W.F.L. was supported by Deutsche Forschungsgemeinschaft grants RA714/14-1 within the DFG Schwerpunkt SPP 1992, Exploring
+the Diversity of Extrasolar Planets. This work was granted access to the HPC
+resources of MesoPSL financed by the Region Ile de France and the project
+Equip@Meso (reference ANR-10-EQPX-29-01) of the programme Investissements d’Avenir supervised by the Agence Nationale pour la Recherche. ML
+acknowledges support of the Swiss National Science Foundation under grant
+number PCEFP2_194576. PM acknowledges support from STFC research grant
+number ST/R000638/1. This work was also partially supported by a grant from
+the Simons Foundation (PI Queloz, grant number 327127). NCSa acknowledges
+funding by the European Union (ERC, FIERCE, 101052347). Views and opinions expressed are however those of the author(s) only and do not necessarily
+reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible
+for them. A. S. acknowledges support from the Swiss Space Office through
+the ESA PRODEX program. S.G.S. acknowledge support from FCT through
+FCT contract nr. CEECIND/00826/2018 and POPH/FSE (EC). The Portuguese
+team thanks the Portuguese Space Agency for the provision of financial support
+in the framework of the PRODEX Programme of the European Space Agency
+(ESA) under contract number 4000142255. GyMSz acknowledges the support
+
+Article number, page 16 of 22
+
+of the Hungarian National Research, Development and Innovation Office (NKFIH) grant K-125015, a a PRODEX Experiment Agreement No. 4000137122,
+the Lendület LP2018-7/2021 grant of the Hungarian Academy of Science and the
+support of the city of Szombathely. V.V.G. is an F.R.S-FNRS Research Associate.
+JV acknowledges support from the Swiss National Science Foundation (SNSF)
+under grant PZ00P2_208945. NAW acknowledges UKSA grant ST/R004838/1.
+A.H.M.J.T acknowledges receiving funding from the Science and Technology
+Facilities Council (STFC; grant n◦ ST/S00193X/1). ACMC ackowledges support from the FCT, Portugal, through the CFisUC projects UIDB/04564/2020
+and UIDP/04564/2020, with DOI identifiers 10.54499/UIDB/04564/2020 and
+10.54499/UIDP/04564/2020, respectively.
+Software. The following software and packages have been used in this work:
+numpy (Harris et al. 2020), matplotlib (Hunter 2007), scipy (Virtanen et al. 2020),
+h5py, and Julia23 (Bezanson et al. 2017).
+
+References
+Adibekyan, V., Dorn, C., Sousa, S. G., et al. 2021, Science, 374, 330
+Agol, E., Luger, R., & Foreman-Mackey, D. 2020, AJ, 159, 123
+Agol, E., Steffen, J., Sari, R., & Clarkson, W. 2005, MNRAS, 359, 567
+Barnes, S. A. 2010, ApJ, 722, 222
+Baruteau, C., Bai, X., Mordasini, C., & Mollière, P. 2016, Space Sci. Rev., 205,
+77
+Becker, J. C., Vanderburg, A., Adams, F. C., Rappaport, S. A., & Schwengeler,
+H. M. 2015, ApJ, 812, L18
+Benz, W., Broeg, C., Fortier, A., et al. 2021, Experimental Astronomy, 51, 109
+Bezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. 2017, SIAM review, 59,
+65
+Blackwell, D. E. & Shallis, M. J. 1977, MNRAS, 180, 177
+Bonfanti, A., Delrez, L., Hooton, M. J., et al. 2021, arXiv e-prints,
+arXiv:2101.00663
+Bonfanti, A., Ortolani, S., & Nascimbeni, V. 2016, A&A, 585, A5
+Bonfanti, A., Ortolani, S., Piotto, G., & Nascimbeni, V. 2015, A&A, 575, A18
+Borsato, L., Malavolta, L., Piotto, G., et al. 2019, MNRAS, 484, 3233
+Borsato, L., Marzari, F., Nascimbeni, V., et al. 2014, A&A, 571, A38
+Borsato, L., Piotto, G., Gandolfi, D., et al. 2021, MNRAS, 506, 3810
+Brandeker, A., Heng, K., Lendl, M., et al. 2022, A&A, 659, L4
+Bryant, E. M. & Bayliss, D. 2022, AJ, 163, 197
+Cañas, C. I., Wang, S., Mahadevan, S., et al. 2019, ApJ, 870, L17
+Castelli, F. & Kurucz, R. L. 2003, in IAU Symposium, Vol. 210, Modelling of
+Stellar Atmospheres, ed. N. Piskunov, W. W. Weiss, & D. F. Gray, A20
+Chatterjee, S., Ford, E. B., Matsumura, S., & Rasio, F. A. 2008, ApJ, 686, 580
+Claret, A. 2017, Astronomy & Astrophysics, 600, A30
+Collaboration, A., Price-Whelan, A. M., Sipőcz, B. M., et al. 2018, AJ, 156, 123
+Collaboration, A., Robitaille, T. P., Tollerud, E. J., et al. 2013, A&A, 558, A33
+Crane, J. D., Shectman, S. A., & Butler, R. P. 2006, in Society of Photo-Optical
+Instrumentation Engineers (SPIE) Conference Series, Vol. 6269, Society of
+Photo-Optical Instrumentation Engineers (SPIE) Conference Series, ed. I. S.
+McLean & M. Iye, 626931
+Crane, J. D., Shectman, S. A., Butler, R. P., et al. 2010, in Society of PhotoOptical Instrumentation Engineers (SPIE) Conference Series, Vol. 7735,
+Ground-based and Airborne Instrumentation for Astronomy III, ed. I. S.
+McLean, S. K. Ramsay, & H. Takami, 773553
+Crane, J. D., Shectman, S. A., Butler, R. P., Thompson, I. B., & Burley, G. S.
+2008, in Society of Photo-Optical Instrumentation Engineers (SPIE) Conference Series, Vol. 7014, Ground-based and Airborne Instrumentation for Astronomy II, ed. I. S. McLean & M. M. Casali, 701479
+Deck, K. M., Payne, M., & Holman, M. J. 2013, ApJ, 774, 129
+Degen, D. 2022, Master’s thesis, Eidgenössische Technische Hochschule Zürich
+(ETHZ)
+Delisle, J. B. & Laskar, J. 2014, A&A, 570, L7
+Dorn, C., Venturini, J., Khan, A., et al. 2017, A&A, 597, A37
+Foreman-Mackey, D., Farr, W., Sinha, M., et al. 2019, The Journal of Open
+Source Software, 4, 1864
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman, J. 2013, PASP, 125,
+306
+23
+
+https://julialang.org/
+
+Borsato et al.: TOI-1130 with CHEOPS.
+Foreman-Mackey, D., Luger, R., Agol, E., et al. 2021a, The Journal of Open
+Source Software, 6, 3285
+Foreman-Mackey, D., Savel, A., Luger, R., et al. 2021b, exoplanet-dev/exoplanet
+v0.5.1
+Gaia Collaboration, Vallenari, A., Brown, A. G. A., et al. 2022, arXiv e-prints,
+arXiv:2208.00211
+Gardner, J. P., Mather, J. C., Abbott, R., et al. 2023, PASP, 135, 068001
+Gelman, A. & Rubin, D. B. 1992, Statistical Science, 7, 457
+Geweke, J. F. 1991, Evaluating the accuracy of sampling-based approaches to the
+calculation of posterior moments, Staff Report 148, Federal Reserve Bank of
+Minneapolis
+Gray, D. F. 2008, The Observation and Analysis of Stellar Photospheres (Cambridge University Press)
+Guillot, T., Abe, L., Agabi, A., et al. 2015, Astronomische Nachrichten, 336, 638
+Gustafsson, B., Edvardsson, B., Eriksson, K., et al. 2008, A&A, 486, 951
+Hakim, K., Rivoldini, A., Van Hoolst, T., et al. 2018, Icarus, 313, 61
+Haldemann, J., Alibert, Y., Mordasini, C., & Benz, W. 2020, A&A, 643, A105
+Haldemann, J., Dorn, C., Venturini, J., Alibert, Y., & Benz, W. 2024, A&A, 681,
+A96
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. 2020, Nature, 585,
+357–362
+Hatzes, A. P. 2019, The Doppler Method for the Detection of Exoplanets, 25143433 (IOP Publishing)
+Hellier, C., Anderson, D. R., Collier Cameron, A., et al. 2017, MNRAS, 465,
+3693
+Hellier, C., Anderson, D. R., Collier Cameron, A., et al. 2012, MNRAS, 426,
+739
+Henrard, J. & Lemaitre, A. 1983, Celestial Mechanics, 30, 197
+Holman, M. J. & Murray, N. W. 2005, Science, 307, 1288
+Hord, B. J., Colón, K. D., Berger, T. A., et al. 2022, AJ, 164, 13
+Hoyer, S., Guterman, P., Demangeon, O., et al. 2020, A&A, 635, A24
+Huang, C., Vanderburg, A., Korth, J., et al. 2023, The first comparative atmospheric study of a Jovian planet and a sub-Neptune in the TOI-1130 system,
+JWST Proposal. Cycle 2, ID. #3385
+Huang, C., Wu, Y., & Triaud, A. H. M. J. 2016, ApJ, 825, 98
+Huang, C. X., Quinn, S. N., Vanderburg, A., et al. 2020a, ApJ, 892, L7
+Huang, C. X., Vanderburg, A., Pál, A., et al. 2020b, Research Notes of the American Astronomical Society, 4, 204
+Hunter, J. D. 2007, Computing in science & engineering, 9, 90
+Husser, T.-O., Wende-von Berg, S., Dreizler, S., et al. 2013, A&A, 553, A6
+Jackson, J. M., Dawson, R. I., Quarles, B., & Dong, J. 2023, AJ, 165, 82
+Jenkins, J. M., Twicken, J. D., McCauliff, S., et al. 2016, in Society of PhotoOptical Instrumentation Engineers (SPIE) Conference Series, Vol. 9913, Software and Cyberinfrastructure for Astronomy IV, 99133E
+Kempton, E. M. R., Bean, J. L., Louie, D. R., et al. 2018, PASP, 130, 114401
+Kipping, D. M. 2013, MNRAS, 435, 2152
+Kley, W. 2019, Planet Formation and Disk-Planet Interactions, ed. M. Audard,
+M. R. Meyer, & Y. Alibert (Berlin, Heidelberg: Springer Berlin Heidelberg),
+151–260
+Korth, J., Gandolfi, D., Šubjak, J., et al. 2023, A&A, 675, A115
+Kreidberg, L. 2015, PASP, 127, 1161
+Kumar, R., Carroll, C., Hartikainen, A., & Martin, O. 2019, The Journal of Open
+Source Software, 4, 1143
+Kurucz, R. L. 2013, ATLAS12: Opacity sampling model atmosphere program,
+Astrophysics Source Code Library
+Latham, D. W., Rowe, J. F., Quinn, S. N., et al. 2011, ApJ, 732, L24
+Lee, M. H., Fabrycky, D., & Lin, D. N. C. 2013, ApJ, 774, 52
+Leleu, A., Alibert, Y., Hara, N. C., et al. 2021a, A&A, 649, A26
+Leleu, A., Chatel, G., Udry, S., et al. 2021b, A&A, 655, A66
+Leleu, A., Delisle, J. B., Mardling, R., et al. 2022, A&A, 661, A141
+Leleu, A., Delisle, J. B., Udry, S., et al. 2023, A&A, 669, A117
+Lin, D. N. C., Bodenheimer, P., & Richardson, D. C. 1996, Nature, 380, 606
+Lindegren, L., Bastian, U., Biermann, M., et al. 2021, A&A, 649, A4
+Lopez, E. D. & Fortney, J. J. 2014, ApJ, 792, 1
+Luger, R., Agol, E., Foreman-Mackey, D., et al. 2019, AJ, 157, 64
+Maciejewski, G., Golonka, J., Łoboda, W., et al. 2023, MNRAS, 525, L43
+Malavolta, L., Mayo, A. W., Louden, T., et al. 2018, AJ, 155, 107
+Malavolta, L., Nascimbeni, V., Piotto, G., et al. 2016, A&A, 588, A118
+Mantovan, G., Malavolta, L., Desidera, S., et al. 2023, arXiv e-prints,
+arXiv:2310.16888
+Mantovan, G., Montalto, M., Piotto, G., et al. 2022, MNRAS, 516, 4432
+Marboeuf, U., Thiabaud, A., Alibert, Y., Cabral, N., & Benz, W. 2014, A&A,
+570, A36
+Marigo, P., Girardi, L., Bressan, A., et al. 2017, ApJ, 835, 77
+Maxted, P. F. L., Ehrenreich, D., Wilson, T. G., et al. 2022, MNRAS, 514, 77
+Mayor, M., Pepe, F., Queloz, D., et al. 2003, The Messenger, 114, 20
+Mékarnia, D., Guillot, T., Rivet, J. P., et al. 2016, MNRAS, 463, 45
+Moré, J. J., Garbow, B. S., & Hillstrom, K. E. 1980, User guide for MINPACK-1,
+Tech. Rep. ANL-80-74, Argonne Nat. Lab., Argonne, IL
+Morris, B. M., Delrez, L., Brandeker, A., et al. 2021, A&A, 653, A173
+
+Nagasawa, M., Ida, S., & Bessho, T. 2008, ApJ, 678, 498
+Nascimbeni, V., Borsato, L., Zingales, T., et al. 2023, A&A, 673, A42
+Nesvorný, D., Chrenko, O., & Flock, M. 2022, ApJ, 925, 38
+Nesvorný, D. & Vokrouhlický, D. 2016, ApJ, 823, 72
+Novak, G. S., Lai, D., & Lin, D. N. C. 2003, in Astronomical Society of the
+Pacific Conference Series, Vol. 294, Scientific Frontiers in Research on Extrasolar Planets, ed. D. Deming & S. Seager, 177–180
+Parviainen, H. 2015, MNRAS, 450, 3233
+Parviainen, H. & Aigrain, S. 2015, MNRAS, 453, 3821
+Parviainen, H., Pallé, E., Nortmann, L., et al. 2016, A&A, 585, A114
+Persson, C. M., Fridlund, M., Barragán, O., et al. 2018, A&A, 618, A33
+Piskunov, N. & Valenti, J. A. 2017, A&A, 597, A16
+Rasio, F. A. & Ford, E. B. 1996, Science, 274, 954
+Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, Journal of Astronomical
+Telescopes, Instruments, and Systems, 1, 014003
+Ryabchikova, T., Piskunov, N., Kurucz, R. L., et al. 2015, Phys. Scr, 90, 054005
+Salmon, S. J. A. J., Van Grootel, V., Buldgen, G., Dupret, M. A., & Eggenberger,
+P. 2021, A&A, 646, A7
+Salvatier, J., Wiecki, T., & Fonnesbeck, C. 2015, arXiv e-prints,
+arXiv:1507.08050
+Schanche, N., Hébrard, G., Collier Cameron, A., et al. 2020, MNRAS, 499, 428
+Schlaufman, K. C. & Winn, J. N. 2016, ApJ, 825, 62
+Schmider, F.-X., Abe, L., Agabi, A., et al. 2022, in Society of Photo-Optical
+Instrumentation Engineers (SPIE) Conference Series, Vol. 12182, Groundbased and Airborne Telescopes IX, ed. H. K. Marshall, J. Spyromilio, &
+T. Usuda, 121822O
+Scuflaire, R., Théado, S., Montalbán, J., et al. 2008, Ap&SS, 316, 83
+Sha, L., Vanderburg, A. M., Huang, C. X., et al. 2023, MNRAS, 524, 1113
+Skrutskie, M. F., Cutri, R. M., Stiening, R., et al. 2006, AJ, 131, 1163
+Sotin, C., Grasset, O., & Mocquet, A. 2007, Icarus, 191, 337
+Steffen, J. H., Ragozzine, D., Fabrycky, D. C., et al. 2012, Proceedings of the
+National Academy of Science, 109, 7982
+Storn, R. & Price, K. V. 1997, J. Glob. Optim., 11, 341
+Team, T. T. D., Al-Rfou, R., Alain, G., et al. 2016, arXiv e-prints,
+arXiv:1605.02688
+Terquem, C. & Papaloizou, J. C. B. 2007, ApJ, 654, 1110
+Thiabaud, A., Marboeuf, U., Alibert, Y., et al. 2014, A&A, 562, A27
+Thiabaud, A., Marboeuf, U., Alibert, Y., Leya, I., & Mezger, K. 2015, A&A,
+574, A138
+Tinetti, G., Drossart, P., Eccleston, P., et al. 2018, Experimental Astronomy, 46,
+135
+Tokovinin, A., Fischer, D. A., Bonati, M., et al. 2013, PASP, 125, 1336
+Tommasini, D. & Olivieri, D. N. 2021, MNRAS, 506, 1889
+Valenti, J. A. & Piskunov, N. 1996, A&AS, 118, 595
+Vick, M., Lai, D., & Anderson, K. R. 2019, MNRAS, 484, 5645
+Vick, M., Su, Y., & Lai, D. 2023, ApJ, 943, L13
+Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020, Nature Methods, 17, 261
+Weidenschilling, S. J. & Davis, D. R. 1985, Icarus, 62, 16
+Wright, E. L., Eisenhardt, P. R. M., Mainzer, A. K., et al. 2010, AJ, 140, 1868
+Wu, D.-H., Wang, S., Zhou, J.-L., Steffen, J. H., & Laughlin, G. 2018, AJ, 156,
+96
+Yee, S. W., Petigura, E. A., & von Braun, K. 2017, ApJ, 836, 77
+Zechmeister, M. & Kürster, M. 2009, A&A, 496, 577
+Zeng, L., Jacobsen, S. B., Sasselov, D. D., et al. 2019, Proceedings of the National Academy of Science, 116, 9723
+Zhu, W., Dai, F., & Masuda, K. 2018, Research Notes of the American Astronomical Society, 2, 160
+
+1
+
+INAF, Osservatorio Astronomico di Padova, Vicolo
+dell’Osservatorio 5, 35122 Padova, Italy
+2
+ETH Zurich, Department of Physics, Wolfgang-Pauli-Strasse 2,
+CH-8093 Zurich, Switzerland
+3
+Observatoire astronomique de l’Université de Genève, Chemin Pegasi 51, 1290 Versoix, Switzerland
+4
+Weltraumforschung und Planetologie, Physikalisches Institut, University of Bern, Gesellschaftsstrasse 6, 3012 Bern, Switzerland
+5
+Cavendish Laboratory, JJ Thomson Avenue, Cambridge CB3 0HE,
+UK
+6
+Department of Astronomy, Stockholm University, AlbaNova University Center, 10691 Stockholm, Sweden
+7
+Centre for Exoplanet Science, SUPA School of Physics and Astronomy, University of St Andrews, North Haugh, St Andrews KY16
+9SS, UK
+8
+European Space Agency (ESA), European Space Research and
+Technology Centre (ESTEC), Keplerlaan 1, 2201 AZ Noordwijk,
+The Netherlands
+Article number, page 17 of 22
+
+A&A proofs: manuscript no. main
+9
+
+Department of Space, Earth and Environment, Chalmers University
+of Technology, Onsala Space Observatory, 439 92 Onsala, Sweden
+10
+Space Research Institute, Austrian Academy of Sciences,
+Schmiedlstrasse 6, A-8042 Graz, Austria
+11
+Department of Physics, University of Warwick, Gibbet Hill Road,
+Coventry CV4 7AL, United Kingdom
+12
+CFisUC, Departamento de Física, Universidade de Coimbra, 3004516 Coimbra, Portugal
+13
+Dipartimento di Fisica, Università degli Studi di Torino, via Pietro
+Giuria 1, I-10125, Torino, Italy
+14
+Dipartimento di Fisica e Astronomia "Galileo Galilei", Università
+degli Studi di Padova, Vicolo dell’Osservatorio 3, 35122 Padova,
+Italy
+15
+Laboratoire Lagrange, UMR7293, Observatoire de la Côte d’Azur,
+Université Côte d’Azur, Boulevard de l’Observatoire CS 34229
+06304 Nice Cedex , France
+16
+School of Physics and Astronomy, University of Birmingham, Edgbaston, Birmingham B15 2TT, UK
+17
+Center for Space and Habitability, University of Bern,
+Gesellschaftsstrasse 6, 3012 Bern, Switzerland
+18
+Instituto de Astrofísica de Canarias, Vía Láctea s/n, 38200 La Laguna, Tenerife, Spain
+19
+Departamento de Astrofísica, Universidad de La Laguna, Astrofísico Francisco Sanchez s/n, 38206 La Laguna, Tenerife, Spain
+20
+Admatis, 5. Kandó Kálmán Street, 3534 Miskolc, Hungary
+21
+Depto. de Astrofísica, Centro de Astrobiología (CSIC-INTA),
+ESAC campus, 28692 Villanueva de la Cañada (Madrid), Spain
+22
+Instituto de Astrofisica e Ciencias do Espaco, Universidade do
+Porto, CAUP, Rua das Estrelas, 4150-762 Porto, Portugal
+23
+Departamento de Fisica e Astronomia, Faculdade de Ciencias, Universidade do Porto, Rua do Campo Alegre, 4169-007 Porto, Portugal
+24
+University of Bern, Sidlerstrasse 5, 3012 Bern
+25
+Institute of Planetary Research, German Aerospace Center (DLR),
+Rutherfordstrasse 2, 12489 Berlin, Germany
+26
+INAF, Osservatorio Astrofisico di Torino, Via Osservatorio, 20, I10025 Pino Torinese To, Italy
+27
+Centre for Mathematical Sciences, Lund University, Box 118, 221
+00 Lund, Sweden
+28
+Aix Marseille Univ, CNRS, CNES, LAM, 38 rue Frédéric JoliotCurie, 13388 Marseille, France
+29
+Astrobiology Research Unit, Université de Liège, Allée du 6 Août
+19C, B-4000 Liège, Belgium
+30
+Space sciences, Technologies and Astrophysics Research (STAR)
+Institute, Université de Liège, Allée du 6 Août 19C, 4000 Liège,
+Belgium
+31
+Institute of Astronomy, KU Leuven, Celestijnenlaan 200D, 3001
+Leuven, Belgium
+32
+ELTE Gothard Astrophysical Observatory, 9700 Szombathely,
+Szent Imre h. u. 112, Hungary
+33
+SRON Netherlands Institute for Space Research, Niels Bohrweg 4,
+2333 CA Leiden, Netherlands
+34
+Centre Vie dans l’Univers, Faculté des sciences, Université de
+Genève, Quai Ernest-Ansermet 30, 1211 Genève 4, Switzerland
+35
+Leiden Observatory, University of Leiden, PO Box 9513, 2300 RA
+Leiden, The Netherlands
+36
+National and Kapodistrian University of Athens, Department of
+Physics, University Campus, Zografos GR-157 84, Athens, Greece
+37
+Department of Astrophysics, University of Vienna, Türkenschanzstrasse 17, 1180 Vienna, Austria
+38
+Institute for Theoretical Physics and Computational Physics, Graz
+University of Technology, Petersgasse 16, 8010 Graz, Austria
+39
+Konkoly Observatory, Research Centre for Astronomy and Earth
+Sciences, 1121 Budapest, Konkoly Thege Miklós út 15-17, Hungary
+40
+ELTE Eötvös Loránd University, Institute of Physics, Pázmány
+Péter sétány 1/A, 1117 Budapest, Hungary
+41
+Lund Observatory, Division of Astrophysics, Department of
+Physics, Lund University, Box 118, 22100 Lund, Sweden
+42
+IMCCE, UMR8028 CNRS, Observatoire de Paris, PSL Univ., Sorbonne Univ., 77 av. Denfert-Rochereau, 75014 Paris, France
+Article number, page 18 of 22
+
+43
+
+Institut d’astrophysique de Paris, UMR7095 CNRS, Université
+Pierre & Marie Curie, 98bis blvd. Arago, 75014 Paris, France
+44
+Astrophysics Group, Lennard Jones Building, Keele University,
+Staffordshire, ST5 5BG, United Kingdom
+45
+Istituto di Scienze Polari del Consiglio Nazionale delle Ricerche
+(CNR-ISP), via Torino 155, 30172 Venezia-Mestre, Italy
+46
+Programma Nazionale di Ricerche in Antartide (PNRA), Lungotevere Grande Ammiraglio Thaon di Revel 76, 00196 Rome, Italy
+47
+INAF, Osservatorio Astrofisico di Catania, Via S. Sofia 78, 95123
+Catania, Italy
+48
+Institute of Optical Sensor Systems, German Aerospace Center
+(DLR), Rutherfordstrasse 2, 12489 Berlin, Germany
+49
+Institut fuer Geologische Wissenschaften, Freie Universitaet Berlin,
+Maltheserstrasse 74-100,12249 Berlin, Germany
+50
+Institut de Ciencies de l’Espai (ICE, CSIC), Campus UAB, Can
+Magrans s/n, 08193 Bellaterra, Spain
+51
+Institut d’Estudis Espacials de Catalunya (IEEC), 08860 Castelldefels (Barcelona), Spain
+52
+HUN-REN-ELTE Exoplanet Research Group, Szent Imre h. u. 112.,
+Szombathely, H-9700, Hungary
+53
+Institute of Astronomy, University of Cambridge, Madingley Road,
+Cambridge, CB3 0HA, United Kingdom
+
+Borsato et al.: TOI-1130 with CHEOPS.
+Table 5. Fitted and physical parameters from the photo-dynamical model with TRADES. Parameters as Maximum a Posteriori (MAP) and error as
+High Density Interval (HDI) at 68.27%, if the MAP is out-of HDI 68.27% the HDI at 95.44% is reported and indicated as 2σ. Last column shows
+the high-precision values of the principal parameters required for a precise N-body integration of the orbits. Osculating parameters at reference
+time tepoch = 2 458 657 BJDTDB .
+
+parameters
+stellar parameters
+fitted
+R⋆ (R⊙ )
+ρ⋆ (ρ⊙ )
+LD q1,CHEOPS
+LD q2,CHEOPS
+LD q1,TESS
+LD q2,TESS
+LD q1,ASTEP+B
+LD q2,ASTEP+B
+LD q1,ASTEP+R
+LD q2,ASTEP+R
+physical
+M⋆ (M⊙ )
+LD u1,CHEOPS
+LD u2,CHEOPS
+LD u1,TESS
+LD u2,TESS
+LD u1,ASTEP+B
+LD u2,ASTEP+B
+LD u1,ASTEP+R
+LD u2,ASTEP+R
+planet b
+fitted
+log10 (Mb /M⋆ )
+Rb /R⋆
+Pb (days)
+√
+e cos ωb
+√
+e sin ωb
+λb (◦ )24
+ib (◦ )
+physical
+Mb (M⊕ )
+Kb (m s−1 )
+Rb (R⊕ )
+ρb (ρ⊕ )
+ρb (g cm−3 )
+ab (au)
+eb
+ωb (◦ )
+Mb (◦ )
+Ωb (◦ )
+T eq,1,b 25 (K)
+
+24
+25
+
+prior
+
+MAP (HDI 68.27%)
+
+High-precision parameters
+
+G(0.697, 0.011)
+G(2.13, 0.16)
+U(0, 1)
+U(0, 1)
+U(0, 1)
+U(0, 1)
+U(0, 1)
+U(0, 1)
+U(0, 1)
+U(0, 1)
+
+0.697+0.005
+−0.004
+2.20+0.04
+−0.04
+0.50+0.07
+−0.03
+0.21+0.06
+−0.11
+0.50+0.05
+−0.07
+0.27+0.12
+−0.09
+0.38+0.06
+−0.05
+0.7+0.1
+−0.2
+0.1959+0.0859
+−0.0010
+0.8+0.1
+−0.5 (2σ)
+
+0.697
+
+G(0.53, 0.04)
+G(0.12, 0.07)
+G(0.66, 0.05)
+G(0.06, 0.09)
+G(0.37, 0.10)
+G(0.25, 0.10)
+G(0.37, 0.10)
+G(0.25, 0.10)
+
+0.745+0.007
+−0.009
+0.30+0.08
+−0.13
+0.41+0.17
+−0.09
+0.4+0.2
+−0.1
+0.3+0.1
+−0.2
+0.8+0.2
+−0.1
+−0.2+0.2
+−0.2
+0.70+0.01
+−0.27
+−0.3+0.5
+−0.1 (2σ)
+
+0.745
+
+U(−6.1, −3.1)
+U(0.00048, 1.71394)
+U(3.074, 5.074)
+U(−0.5, 0.5)
+U(−0.5, 0.5)
+U(0, 360)
+U(70, 120)
+
+−4.097+0.002
+−0.003
+0.0480+0.0002
+−0.0003
+4.074554+0.000001
+−0.000441 (2σ)
+−0.17777+0.00003
+−0.00259 (2σ)
+0.1434+0.0005
+−0.0003
+120.81+0.13
+−0.04 (2σ)
+87.49+0.02
+−0.08
+
+U(0, 0.25)
+180 fixed
+-
+
+19.8+0.2
+−0.3
+9.67+0.05
+−0.08
+3.66+0.03
+−0.04
+0.41+0.01
+−0.01
+2.23+0.06
+−0.06
+0.0453+0.0001
+−0.0002
+0.052162+0.000956
+−0.000002 (2σ)
+141.11+0.47
+−0.09 (2σ)
+159.7+0.1
+−0.4 (2σ)
+825+23
+−23
+
+4.074554
+
+87.494901
+19.833346
+3.657
+
+0.045262
+0.052162
+141.111127
+159.696701
+
+λ is the mean longitude, given by the sum of argument of periastron ω, mean anomaly M, and longitude of ascending node Ω.
+Equilibrium Temperature with T eq with AB = 0 and f = 1.
+Article number, page 19 of 22
+
+A&A proofs: manuscript no. main
+Table 5. continued.
+
+parameters
+TSM1,b 26
+T eq,2,b 27 (K)
+TSM2,b 28
+planet c
+fitted
+log10 (Mc /M⋆ )
+Rc /R⋆
+Pc (days)
+√
+e cos ωc
+√
+e sin ωc
+λc (◦ )
+ic (◦ )
+Ωc (◦ )
+physical
+Mc (M⊕ )
+Kc (m s−1 )
+Rc (R⊕ )
+ρc (ρ⊕ )
+ρc (g cm−3 )
+ac (au)
+ec
+ωc (◦ )
+Mc (◦ )
+T eq,1,c (K)
+TSM1,c
+T eq,2,c (K)
+TSM2,c
+radial velocities
+fitted
+γCHIRON (m s−1 )
+γHARPS (m s−1 )
+γPFS (m s−1 )
+log2 σjitter,CHIRON
+log2 σjitter,HARPS
+log2 σjitter,PFS
+RV linear trend (m s−1 /d)
+physical
+σjitter,CHIRON (m s−1 )
+σjitter,HARPS (m s−1 )
+σjitter,PFS (m s−1 )
+CHEOPS photometry
+fitted
+f14 const.29
+d f14 /dt
+d f14 /dx
+
+prior
+-
+
+MAP (HDI 68.27%)
+83+5
+−5
+982+28
+−27
+98+6
+−6
+
+U(−4.87, −1.87)
+U(0.00048, 1.71394)
+U(7.35, 9.35)
+U(−0.5, 0.5)
+U(−0.5, 0.5)
+U(0, 360)
+U(70, 120)
+U(0, 360)
+
+−2.8687+0.0002
+−0.0025 (2σ)
+0.171+0.005
+−0.005
+8.3501898+0.0000938
+−0.0000010 (2σ)
+−0.1992+0.0004
+−0.0022 (2σ)
+−0.009+0.002
+−0.001
+235.56+0.04
+−0.04
+87.61+0.04
+−0.04
+179.99+0.03
+−0.10 (2σ)
+
+U(0, 0.25)
+-
+
+336+2
+−5
+128.59+0.01
+−0.80
+13.0+0.4
+−0.4
+0.15+0.01
+−0.02
+0.84+0.08
+−0.09
+0.0731+0.0002
+−0.0003
+0.0398+0.0009
+−0.0002 (2σ)
+182.5+0.4
+−0.5
+233.1+0.5
+−0.3
+650+18
+−18
+135+18
+−17
+773+22
+−21
+160+21
+−20
+
+U(−10567, −8567)
+U(−9023, −7023)
+U(−960, −1040)
+U(−13.29, 6.64)
+U(−13.29, 6.64)
+U(−13.29, 6.64)
+U(−1, 1)
+
+−9568+4
+−4
+−8023+3
+−1
+39.8+2.7
+−0.9
+0.1+0.2
+−10.3
+1.3+0.2
+−0.2
+1.31+0.38
+−0.05
+0.486+0.009
+−0.026
+
+-
+
+1+6
+−1 (2σ)
+2.5+0.3
+−0.3
+2.5+0.7
+−0.1
+
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+
+1.0043+0.0005
+−0.0024 (2σ)
+−0.0015+0.0004
+−0.0004
+0.0008+0.0001
+−0.0003 (2σ)
+
+High-precision parameters
+
+8.3501898
+
+87.613475
+179.993043
+335.603435
+12.983016
+
+0.073056
+0.039773
+182.502357
+233.068994
+
+Transmission Spectroscopic Metric from Kempton et al. (2018) with T eq with Bond albedo AB = 0 and f = 1.
+Equilibrium Temperature T eq with AB = 0 and f = 2.
+28
+Transmission Spectroscopic Metric (TSM) from Kempton et al. (2018) with T eq with AB = 0 and f = 2.
+29
+f stands for the normalised flux.
+26
+
+27
+
+Article number, page 20 of 22
+
+Borsato et al.: TOI-1130 with CHEOPS.
+Table 5. continued.
+
+parameters
+d2 f14 /dx2
+d f14 /dy
+d2 f14 /dy2
+d2 f14 /dxdy
+d f14 /dbg
+d f14 /d cos ϕ30
+d f14 /d sin ϕ
+d f14 /d cos 2ϕ
+d f14 /d sin 2ϕ
+d f14 /d cos 3ϕ
+d f14 /d sin 3ϕ
+ASTEP+ B photometry
+fitted
+f1 const.
+d f1 /dt
+d2 f1 /dt2
+d f1 /dx
+d f1 /dy
+d f1 /d f whm
+d f1 /dsky
+f2 const.
+d f2 /dt
+d2 f2 /dt2
+d f2 /dx
+d f2 /dy
+d f2 /d f whm
+d f2 /dsky
+f3 const.
+d f3 /dt
+d2 f3 /dt2
+d f3 /dx
+d f3 /dy
+d f3 /d f whm
+d f3 /dsky
+f4 const.
+d f4 /dt
+d2 f4 /dt2
+d f4 /dx
+d f4 /dy
+d f4 /d f whm
+d f4 /dsky
+f5 const.
+d f5 /dt
+d2 f5 /dt2
+d f5 /dx
+d f5 /dy
+d f5 /d f whm
+30
+
+prior
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+
+MAP (HDI 68.27%)
+0.00070+0.00001
+−0.00034
+−0.0005+0.0001
+−0.0001
+0.00034+0.00001
+−0.00027
+−0.0005+0.0003
+−0.0002
+−0.00086+0.00072
+−0.00006
+0.0035+0.0008
+−0.0036 (2σ)
+−0.0014+0.0015
+−0.0004 (2σ)
+0.0016+0.0003
+−0.0016 (2σ)
+−0.0016+0.0016
+−0.0004 (2σ)
+0.000233+0.000004
+−0.000239
+−0.0007+0.0007
+−0.0002 (2σ)
+
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+
+1.0066+0.0002
+−0.0008
+−0.062+0.011
+−0.003
+0.161+0.009
+−0.039
+−0.00015+0.00006
+−0.00007
+0.0003+0.0001
+−0.0002
+0.00033+0.00022
+−0.00003
+0.00013+0.00004
+−0.00014
+1.0036+0.0002
+−0.0007
+0.019+0.015
+−0.004
+−0.13+0.01
+−0.07
+−0.000449+0.000002
+−0.000078
+−0.00031+0.00007
+−0.00003
+−0.00032+0.00005
+−0.00008
+0.0011+0.0001
+−0.0002
+1.0004+0.0002
+−0.0002
+−0.009+0.001
+−0.002
+0.037+0.004
+−0.002
+−0.00049+0.00012
+−0.00001
+−0.00101+0.00004
+−0.00010
+0.00022+0.00003
+−0.00007
+−0.00007+0.00007
+−0.00005
+0.9993+0.0002
+−0.0003
+0.012+0.007
+−0.005
+−0.01+0.03
+−0.03
+0.00047+0.00003
+−0.00015
+0.000011+0.000008
+−0.000165
+0.00011+0.00003
+−0.00021
+−0.0011+0.0002
+−0.0003
+0.9998+0.0004
+−0.0001 (2σ)
+0.003+0.002
+−0.009 (2σ)
+0.003+0.029
+−0.008 (2σ)
+0.00014+0.00005
+−0.00003
+−0.00002+0.00003
+−0.00013 (2σ)
+0.000367+0.000067
+−0.000008
+
+High-precision parameters
+
+ϕ is the CHEOPS roll angle.
+Article number, page 21 of 22
+
+A&A proofs: manuscript no. main
+Table 5. continued.
+
+parameters
+d f5 /dsky
+ASTEP+ R photometry
+fitted
+f1 const.
+d f1 /dt
+d2 f1 /dt2
+d f1 /dx
+d f1 /dy
+d f1 /d f whm
+d f1 /dsky
+f2 const.
+d f2 /dt
+d2 f2 /dt2
+d f2 /dx
+d f2 /dy
+d f2 /d f whm
+d f2 /dsky
+f3 const.
+d f3 /dt
+d2 f3 /dt2
+d f3 /dx
+d f3 /dy
+d f3 /d f whm
+d f3 /dsky
+f4 const.
+d f4 /dt
+d2 f4 /dt2
+d f4 /dx
+d f4 /dy
+d f4 /d f whm
+d f4 /dsky
+f5 const.
+d f5 /dt
+d2 f5 /dt2
+d f5 /dx
+d f5 /dy
+d f5 /d f whm
+d f5 /dsky
+
+Article number, page 22 of 22
+
+prior
+U(−1, 1)
+
+MAP (HDI 68.27%)
+−0.00057+0.00007
+−0.00030 (2σ)
+
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(0.5, 1.5)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+U(−1, 1)
+
+1.0053+0.0003
+−0.0001
+−0.036+0.002
+−0.005
+0.15+0.01
+−0.01
+0.000213+0.000010
+−0.000064
+0.000146+0.000077
+−0.000007
+0.00064+0.00005
+−0.00020 (2σ)
+−0.000080+0.000007
+−0.000134
+1.0069+0.0002
+−0.0005
+−0.028+0.011
+−0.004
+−0.00+0.02
+−0.05
+−0.00010+0.00004
+−0.00007
+−0.000080+0.000114
+−0.000007
+0.000233+0.000007
+−0.000147
+−0.00090+0.00007
+−0.00023
+0.9949+0.0001
+−0.0001
+0.058+0.001
+−0.001
+−0.101+0.002
+−0.003
+−0.00038+0.00007
+−0.00001
+0.00046+0.00005
+−0.00004
+0.00017+0.00005
+−0.00001
+0.000138+0.000059
+−0.000004
+0.9985+0.0007
+−0.0002 (2σ)
+0.048+0.005
+−0.016 (2σ)
+−0.183+0.041
+−0.001
+−0.00016+0.00023
+−0.00002 (2σ)
+−0.00025+0.00011
+−0.00004
+0.00001+0.00001
+−0.00009
+0.0001+0.0001
+−0.0002
+0.99852+0.00006
+−0.00037
+0.022+0.005
+−0.002
+−0.045+0.008
+−0.014
+0.00019+0.00005
+−0.00020 (2σ)
+−0.00011+0.00002
+−0.00015
+−0.00022+0.00007
+−0.00003
+0.00044+0.00014
+−0.00002
+
+High-precision parameters
+
+
