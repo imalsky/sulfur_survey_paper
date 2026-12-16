@@ -1476,13 +1476,19 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   at the detector's own resolution is owed after the queue (`todo.md` item 16).
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
   sources (`methods.md` "Limitations to state in the paper").
-- Do not fix the mass, least of all where it is poorly known. SETTLED: published retrievals are split (22
-  fix, 14 sample, of 43); the mass stays fixed, decided by the maintainer ("Retrieval: model and priors").
+- Do not fix the mass, least of all where it is poorly known. Published retrievals are split (22 fix, 14
+  sample, of 43); the mass stays fixed, decided by the maintainer ("Retrieval: model and priors"). The
+  reviewer later gave a test: sample the mass, with a Gaussian prior, if its error moves the spectrum as
+  much as the retrieved chemical and thermal uncertainties do, judged with forward models and Fisher
+  information. OPEN: the test (`todo.md` item 17). Mass errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %,
+  NGTS-2b 16.9 %, the other ten 1.3 to 6.6 % [M, `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
 - Test the effect of spots in the retrievals. SETTLED: already a sensitivity test for every planet
   (`methods.md` "Starspots").
-- Doubt about the stellar UV rule as a whole. SETTLED: the rule stays as it is (decided by the maintainer);
-  no alternative was named.
+- Doubt about the stellar UV rule as a whole. SETTLED: the rule stays as it is (decided by the maintainer).
+  The reviewer later named two options: the MUSCLES spectrum where the host has one and the nearest MUSCLES
+  star where it has none, which is the survey's rule (`methods.md` "Stellar UV"); or that spectrum with a
+  fitted perturbation, which is not adopted.
 - A hierarchical model if a trend is searched for. Not adopted for now.
 - One line of the comments was cut off. Not pursued.
 

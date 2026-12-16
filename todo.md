@@ -82,3 +82,6 @@ planets are deleted.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
+17. **Mass test (asked by an outside review):** a Fisher test with forward models of what a 1 sigma mass
+    error does to S/O and the other results, WASP-39b first, then HD 189733b, HAT-P-26b and NGTS-2b. If the
+    shift is not small against the posterior width, the fixed mass comes back to the maintainer.
