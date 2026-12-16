@@ -5,7 +5,7 @@ G395H+G395M,S1,bg_y2,inactive: masktrace True replaces the fixed rows,eureka S1 
 G395H+G395M,S1,expand_mask,settled: baseline,WASP-15b baseline control files (Zenodo 14779026): 8 on both detectors,"records/reduction_checks/results.md ""Setting steps on WASP-15b""",10 (the HAT-P-30b paper's text) moves NRS2 bins by 26 ppm rms and raises the scatter by 1 %.
 G395H,S1,ignore_low,ours: NRS2 only,NRS1 600: every BOWIE-ALIGN file. NRS2 None: ours,one-setting run on HAT-P-30b from raw data (register test set 1),"Every file has 600 on NRS2 too, which holds the trace centre flat below column 600 although the NRS2 trace is lit from column 0."
 G395M,S1,ignore_low,"ours: 766, the first column with light",jwst 2.0.1 WCS of 1281/2,,
-G395H+G395M,S1,jump_rejection_threshold,"ours: 6.0, kept with a test",the released jwst jump step at threshold 6; the baseline's files have 15 (NRS1) and 10 (NRS2),"records/reduction_checks/results.md ""WASP-15b baseline""; errors_found.md",The baseline's images lack cosmic-ray flags in the last 165 integrations.
+G395H+G395M,S1,jump_rejection_threshold,"ours: 6.0, kept with a test",the released jwst jump step at threshold 6; the baseline's files have 15 (NRS1) and 10 (NRS2),"records/reduction_checks/results.md ""WASP-15b baseline""; docs/errors_found.md",The baseline's images lack cosmic-ray flags in the last 165 integrations.
 G395H+G395M,S1,mask_file,inactive: custom_mask is False,template,,
 G395H+G395M,S1,p3thresh,settled: baseline,WASP-15b baseline control files (Zenodo 14779026): 3 in the NRS1 file (5 in the NRS2 file),"records/reduction_checks/results.md ""Setting steps on WASP-15b""",The NRS1 value is used for both detectors.
 G395H+G395M,S1,ramp_fit_algorithm,settled: equivalent,Eureka! 1.4 default OLS_C is the jwst default ramp fit; older control files call it 'default' [I],,
@@ -44,14 +44,14 @@ G395H+G395M,S4,mask_columns,settled: maintainer,"the column rule: each column wi
 G395H+G395M,S4,maxiters,settled: baseline,WASP-15b baseline control files (Zenodo 14779026): 10,"records/reduction_checks/results.md ""Setting steps on WASP-15b""",5 masks the same points.
 G395H+G395M,S4,metallicity,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
 G395H+G395M,S4,minmu,settled: baseline,"the baseline's files leave the key out: the code default, 0.1","records/reduction_checks/register_set1/set1_table.log, arm minmu",With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one.
-G395H+G395M,S4,nspecchan,settled: bins come through wave_input,methods.md Data: R = 100,,
+G395H+G395M,S4,nspecchan,settled: bins come through wave_input,docs/methods.md Data: R = 100,,
 G395H+G395M,S4,recordDrift,settled: control files,HAT-P-30b control files (Zenodo 18682265): False,,
 G395H+G395M,S4,sigma,settled: maintainer,"Claringbold et al. 2026 (HAT-P-30b), section 3.1: 5 sigma",,"The published WASP-15b light curves show a 3 sigma clip that its paper and files do not state; HAT-P-30b's show 5 sigma. 5 sigma for every visit (records/reduction_checks/results.md, WASP-15b baseline, first rung)."
 G395H+G395M,S4,spam_file,inactive: compute_ld is exotic-ld,template,,
 G395H+G395M,S4,sub_continuum,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395H+G395M,S4,sub_mean,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395H+G395M,S4,teff,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
-G395H+G395M,S4,wave_input,settled: the survey's R = 100 grid,methods.md Data,,
+G395H+G395M,S4,wave_input,settled: the survey's R = 100 grid,docs/methods.md Data,,
 G395H+G395M,S4,wave_max,ours: the white band is the outer edges of the bins,,,
 G395H+G395M,S4,wave_min,ours: the white band is the outer edges of the bins,,,
 G395H+G395M,S5,chains,inactive: the sampler is emcee,template fit_method,,

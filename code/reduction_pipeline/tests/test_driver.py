@@ -339,3 +339,9 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
                                                              & (np.linspace(3.0, 3.99, 100) < 3.2 * reduce.CONSTANT_R_RATIO))]
     with pytest.raises(ValueError, match="masks every column"):
         reduce.write_bins(s, tmp_path, "sci", inside_first_bin)
+
+    # a science grid with a gap: Eureka! would stretch the limb-darkening band of the bin before it
+    gapped = tmp_path / "gapped.txt"
+    np.savetxt(gapped, [[3.25, 0.1], [3.35, 0.1], [3.55, 0.1]])
+    with pytest.raises(ValueError, match="leave a gap"):
+        reduce.write_bins({"detector": "nrs1", "sci_bins": str(gapped)}, tmp_path, "sci", [])
