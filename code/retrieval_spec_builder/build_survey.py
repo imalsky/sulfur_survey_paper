@@ -23,8 +23,9 @@ REDUCED = PAPER / "data/inhouse_reductions"
 RSUN, MJUP, AU = 6.957e10, 1.89813e30, 1.495978707e13
 HEADER = ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih\n"
 
-WL_LO, WL_HI_MIRI, WL_HI = 1.02, 12.05, 5.25  # um: the fit window (blue edge for all; red edge by the RT band)
-OUTLIER_SIGMA = 5.0  # a bin this many of its own errors from the median of its six neighbours is dropped
+WL_LO, WL_HI = 1.02, 5.25  # um: the fit window of every group but MIRI
+WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0  # um: MIRI LRS bins enter a fit only here (methods.md "Data")
+OUTLIER_SIGMA = 5.0  # a bin this many of its own errors from the median of its six neighbours is listed
 OUTLIER_HALF_WINDOW = 3  # neighbours on each side
 LN = np.log
 
@@ -101,16 +102,15 @@ def load(src):
     return wl, lo, hi, dep, err
 
 
-def drop_outliers(group, d):
-    """Drop single bins far from their neighbours: no R~100 feature is one bin wide at many sigma."""
-    wl, lo, hi, dep, err = d
-    keep = np.ones(wl.size, bool)
+def list_outliers(group, d):
+    """Name the single bins far from their neighbours. They stay in the fit: an outlier bin is never dropped."""
+    wl, _, _, dep, err = d
+    notes = []
     for i in range(wl.size):
         nb = [j for j in range(max(0, i - OUTLIER_HALF_WINDOW), min(wl.size, i + OUTLIER_HALF_WINDOW + 1)) if j != i]
-        keep[i] = abs(dep[i] - np.median(dep[nb])) <= OUTLIER_SIGMA * err[i]
-    notes = [f"{group} bin at {w:.4f} um dropped: more than {OUTLIER_SIGMA:.0f} sigma from its neighbours"
-             for w in wl[np.logical_not(keep)]]
-    return tuple(x[keep] for x in d), notes
+        if abs(dep[i] - np.median(dep[nb])) > OUTLIER_SIGMA * err[i]:
+            notes.append(f"{group} bin at {wl[i]:.4f} um is more than {OUTLIER_SIGMA:.0f} sigma from its neighbours (kept)")
+    return notes
 
 
 def mode_of(group):
@@ -327,10 +327,9 @@ def build(p, comp, mass, ars, uvt):
             missing.append(f"{p['label']} {group} ({src[1]})")
             continue
         wl = d[0]
-        hi_cut = WL_HI_MIRI if any(g == "MIRI" for g, *_ in p["products"]) else WL_HI
-        sel = (wl >= WL_LO) & (wl <= hi_cut)
-        d, notes = drop_outliers(group, tuple(x[sel] for x in d))
-        outliers += notes
+        lo_cut, hi_cut = (WL_LO_MIRI, WL_HI_MIRI) if mode_of(group) == "MIRI" else (WL_LO, WL_HI)
+        d = tuple(x[(wl >= lo_cut) & (wl <= hi_cut)] for x in d)
+        outliers += list_outliers(group, d)
         data.append([group, visit, d, name, src[0]])
     if missing:
         return [] if build_interim(p, comp, mass, ars, uvt) else missing
