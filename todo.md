@@ -82,10 +82,10 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
     `targets.toml` and `reduce.py` that name removed pages. For this run, each product is checked by hand first.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
     open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen
-    limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` items 14 and
-    18: the read-noise variance scaling, the background-row asymmetry and the stcal 1.22.1 fix; `.downloaded`
-    set before `.staged`; the missing check of the point-to-point scatter; the phase guard's time scales.
-    Sort each into a fix or a note.
+    limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
+    `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
+    and the stcal 1.22.1 fix; `.downloaded` set before `.staged`; the missing check of the point-to-point
+    scatter; the phase guard's time scales. Sort each into a fix or a note.
 16. **Checks from the outside comments** (`notes.md` "Outside reviews: survey design"):
     - the limb-asymmetry screen of every planet, then the rule's limit in `methods.md` "Cuts";
     - how published retrievals treat the mass, then the simplest established method, as a reviewed change;

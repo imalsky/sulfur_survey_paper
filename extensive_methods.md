@@ -973,7 +973,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
     - The same weighting at the four lower values gives -0.21, -0.14, -0.02 and -0.02. This mixes the Tint change
       with the warm-cold difference, so it is a hint and not a prediction for a run with a 100 K floor.
     - The 100 K floor does not change this. The check now solves a full batch ("Sampler and warm starts"). Whether
-      that is quiet enough on WASP-39b is open (`errors_found.md` item 10).
+      that is quiet enough on WASP-39b is open (`notes.md` "Defects found in our own work").
   - An earlier WASP-39b fit with a 100 K floor had Tint 180 [127, 243] K.
 - The network has the H2CS (CH2S) path that makes CS2 [M, network file]. This covers sulfur chemistry on cool
   planets with methane.

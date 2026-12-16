@@ -10,12 +10,13 @@ omega follows batman (and the radial-velocity convention): omega = 90 deg puts p
 Each case is run at its quoted omega and over an omega scan (0-330 deg, step 30), since omega is poorly
 known (HAT-P-26b) or precesses (TOI-1130b).
 
-usage: python -E -s ecc_bias.py OUT_CSV   (Eureka! environment: batman, scipy, h5py)
+usage: python -E -s ecc_bias.py PAPER_DIR OUT_CSV   (Eureka! environment: batman, scipy, h5py)
+PAPER_DIR is the sulfur_survey_paper folder.
 """
 
 import csv
 import glob
-import pathlib
+import os
 import sys
 
 import batman
@@ -23,13 +24,12 @@ import h5py
 import numpy as np
 from scipy.optimize import least_squares
 
-PAPER = str(pathlib.Path(__file__).resolve().parents[3])
-PARAMS = f"{PAPER}/records/planet_parameters/reduction_params.csv"
-LCDATA = f"{PAPER}/data/inhouse_reductions/{{}}/{{}}/Stage4_sci/*/*/*LCData.h5"
+PARAMS = "records/planet_parameters/reduction_params.csv"
+LCDATA = "data/inhouse_reductions/{}/{}/Stage4_sci/*/*/*LCData.h5"
 OMEGA_SCAN = np.arange(0.0, 360.0, 30.0)
 
-# (planet, label, e, omega_deg, source). Values as given in the NASA Exoplanet Archive "ps" rows, the
-# Hartman, Borsato and Bonomo values also read in the papers themselves (see notes.md).
+# (planet, label, e, omega_deg, source). Values as given in the NASA Exoplanet Archive "ps" rows or in the
+# papers (see notes.md). Where a paper gives no omega, 90 deg is entered and the omega scan stands in.
 CASES = [
     ("HAT-P-26 b", "null test", 0.0, 90.0, "e = 0: the fit must return the truth"),
     ("HAT-P-26 b", "Hartman11", 0.124, 54.0, "Hartman et al. 2011 Table 5, adopted solution"),
@@ -40,17 +40,45 @@ CASES = [
     ("HD 189733 b", "Rosenthal21", 0.027, 20.0, "Rosenthal et al. 2021, Archive row"),
     ("HD 189733 b", "Paredes21", 0.028, 136.42, "Paredes et al. 2021, Archive row"),
     ("HD 209458 b", "Rosenthal21", 0.010, 0.0, "Rosenthal et al. 2021, Archive row"),
+    (
+        "HD 209458 b",
+        "Maguire26",
+        0.0112,
+        62.1,
+        "Maguire et al. 2026 (maguire26_hd209.txt 374-379), eccentric test fit, not adopted",
+    ),
+    (
+        "HD 209458 b",
+        "Maguire26+3s",
+        0.0196,
+        62.1,
+        "Maguire et al. 2026 (maguire26_hd209.txt 383-386), their e + 3 sigma test",
+    ),
     ("HAT-P-12 b", "Knutson14", 0.026, 97.0, "Knutson et al. 2014, Archive row"),
     ("WASP-15 b", "Knutson14", 0.038, 240.0, "Knutson et al. 2014, Archive row"),
     ("HAT-P-30 b", "Johnson11", 0.035, 252.0, "Johnson et al. 2011, Archive row (tested by Claringbold et al. 2026)"),
     ("HAT-P-30 b", "Knutson14", 0.020, 114.0, "Knutson et al. 2014, Archive row"),
     ("WASP-80 b", "Triaud15", 0.002, 94.0, "Triaud et al. 2015, Archive row"),
+    (
+        "WASP-166 b",
+        "Hellier19",
+        0.03,
+        90.0,
+        "Hellier et al. 2019 (hellier19_wasp166.txt 488-494), free fit, not adopted; no omega",
+    ),
+    (
+        "NGTS-2 b",
+        "Raynard18",
+        0.035,
+        90.0,
+        "Raynard et al. 2018 (raynard18_ngts2.txt 1013-1032), free fit, not adopted; no omega",
+    ),
 ]
 
 # Planets with no in-house reduction yet borrow the limb darkening of the reduced host nearest in Teff
 # (HD 189733 5052 K -> HAT-P-26 5079 K; HD 209458 6091 K -> HAT-P-30 6304 K; WASP-80 4143 K -> TOI-1130
-# 4360 K), with a 60 s cadence and a window of three transit durations.
-PROXY = {"HD 189733 b": "HAT-P-26 b", "HD 209458 b": "HAT-P-30 b", "WASP-80 b": "TOI-1130 b"}
+# 4360 K; NGTS-2 6478 K -> HAT-P-30 6304 K), with a 60 s cadence and a window of three transit durations.
+PROXY = {"HD 189733 b": "HAT-P-26 b", "HD 209458 b": "HAT-P-30 b", "WASP-80 b": "TOI-1130 b", "NGTS-2 b": "HAT-P-30 b"}
 PROXY_CADENCE_S = 60.0
 
 
@@ -118,8 +146,9 @@ def fit_case(row, ecc, w, white, edge, cadence, span):
     }
 
 
-def main(out_csv):
-    """Run every case and its omega scan; print one line per case and write the table."""
+def main(paper, out_csv):
+    """Run every case and its omega scan from the paper folder; print one line per case and write the table."""
+    os.chdir(paper)
     with open(PARAMS) as fh:
         cat = {r["pl_name"]: r for r in csv.DictReader(fh)}
     rows = []
@@ -163,7 +192,7 @@ def main(out_csv):
         out["edge_minus_white_ppm_worst_omega"] = round(worst_edge, 4)
         rows.append(out)
         print(
-            f"{planet:12s} {label:11s} e={ecc:<8g} w={w:<7g} dDepth={quoted['d_depth_white_ppm']:+8.3f} ppm "
+            f"{planet:12s} {label:12s} e={ecc:<8g} w={w:<7g} dDepth={quoted['d_depth_white_ppm']:+8.3f} ppm "
             f"edge-white={quoted['d_depth_edge_ppm'] - quoted['d_depth_white_ppm']:+7.3f} ppm "
             f"da/R*={quoted['d_aRs']:+.4f} ({quoted['d_aRs_frac']:+.4%}, expected "
             f"{quoted['expected_aRs_frac']:+.4%}) di={quoted['d_inc_deg']:+.4f} deg "
@@ -180,4 +209,4 @@ def main(out_csv):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

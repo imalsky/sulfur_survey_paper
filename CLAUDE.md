@@ -16,8 +16,10 @@ maintainer's rule):
   under the same headings. Its section "Reduction settings and their sources" lists every reduction setting with
   its source and must match the code in `code/reduction_pipeline/`. "What the papers on each planet did" holds
   the literature facts a choice rests on. A new measurement or note goes here, never into `methods.md`.
-- `errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
-  size, and whether it changes a result. A new one is added when it is measured.
+- `errors_found.md`: every error found in published or public work (a published reduction or record, Eureka!
+  and other public software, an archive): what it is, its size, and whether it changes a result. A new one is
+  added when it is measured. A defect of our own work never goes here: it goes to `notes.md` "Defects found in
+  our own work".
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
   record is. Search it before trying a method; correct an entry in place. It also holds "Reduction checks:
   results" (each measured check, the first place to look for a number), "Published records on disk" and
