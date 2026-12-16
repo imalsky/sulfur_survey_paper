@@ -981,7 +981,9 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - S/O is classed as measured, a limit, or unconstrained.
   - The class comes from how much the posterior narrows against the prior (variance contraction), read together
     with the posterior weight near each prior edge.
-  - The classes are defined in the paper, not by thresholds set before the runs.
+  - The thresholds are fixed from the injection tests, before any final run (decided by the maintainer, on an
+    outside review). They were to be defined in the paper, after the runs; a class set after seeing the
+    results can be tuned to them.
 - Population trends reweight each posterior over its sampling prior.
 - Abundances describe the gas in the photosphere, so oxygen locked in deeper clouds is not in them.
 - Population claims apply to this sample.

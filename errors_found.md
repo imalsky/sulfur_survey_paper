@@ -120,15 +120,26 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   boundary. With the step's other method (each ramp tested alone; 44 groups a ramp) it flags 0.0051 in the first
   file and 0.0051 in the last, as often on the trace as off it [M, `jump_method.log`]. At threshold 10 (NRS2)
   the three files agree at 0.0039 [M].
-- **How big:** being measured: WASP-15b with the other method on every file is running. Until it ends, our
-  NRS1 numbers from raw data carry this defect.
+- **How big:** on WASP-15b the other method on every file moves the mean NRS1 depth by 6 ppm (threshold 15:
+  -26.6 against -32.8 ppm from the published spectrum) and the mean NRS2 depth by 0.3 ppm (threshold 10: -75.8
+  against -76.1), with one fit recipe on both [M, `rung1_depths.log`, `rung1_twopoint_depths.log`]. So at
+  threshold 10 and files of 225 integrations or more the two methods agree; the defect at 15 is worth 6 ppm.
 - **Who else:** of the 60 published Stage 1 control files on disk, three set 15 (WASP-15b NRS1, and two for
   WASP-17b MIRI); the rest set 4 to 10 or skip the step [M]. TrES-4b and HAT-P-30b, from the same team, set 10
   and are flagged evenly, as the limit predicts [M]. The same call is in jwst 1.12.2 and 2.0.1 [M, code read].
 - **Changes a result?** Theirs: it is the cause of error 1. Ours: no survey reduction is final. Our template
   sets 10, where the defect is small for files of 165 integrations or more and grows below that. The survey
-  needs one rule that does not depend on the file length: a decision (`todo.md`), with an outside review
-  running.
+  needs one rule that does not depend on the file length.
+- **The survey's files:** they hold from 76 to 5827 integrations each [M, the archive's keywords,
+  `records/reduction_checks/nints_per_file/nints_per_file.csv`]. Four visits have files under 100, where the
+  step uses its other method: WASP-39b F322W2 (92), HAT-P-12b SOSS (84-86), WASP-96b G395H (76) and WASP-96b
+  SOSS (92-96). Three more are under 150: WASP-39b SOSS (134), HAT-P-12b MIRI (116) and WASP-80b F444W (106).
+  So with the pipeline's defaults the survey would mix two methods, and at threshold 10 the smallest hit
+  flagged would differ by visit.
+- **Being settled:** WASP-15b is reduced with its 685 integrations cut into files four ways (230/230/225,
+  343/342, five of 137, nine of 76), under sigma clipping at 6 and 10 and the two-point method at 10. The rule
+  whose depths do not depend on the cut is taken (`todo.md`). An outside review is saved in
+  `records/reduction_recipe_notes/reviews/jump_rule_review.md`.
 
 ## 9. Our first six reductions: two outlier bins
 

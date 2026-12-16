@@ -194,6 +194,8 @@ be added later:
 
 - Each planet's report gives its abundances, the cold-check numbers and chi-square by instrument.
 - S/O is classed as measured, a limit or unconstrained, from how much the posterior narrows against the prior.
+  The thresholds are fixed from the injection tests, before any final run.
+- Three pilots run the whole final path before the other planets: WASP-39b, WASP-80b and WASP-15b.
 
 ## Limitations to state in the paper
 
