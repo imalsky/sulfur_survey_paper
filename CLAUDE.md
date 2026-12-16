@@ -14,6 +14,8 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
   `methods.md`.
 - `errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
   size, and whether it changes a result. A new one is added when it is measured.
+- `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
+  record is. Search it before trying a method; correct an entry in place.
 - `todo.md`: open work and the decisions waiting for the maintainer, as a short numbered list (one to three lines
   an item). Local, not in git.
 - `code/reduction_pipeline/RECIPE_USED.md`: every reduction setting with its source. It must match the code beside

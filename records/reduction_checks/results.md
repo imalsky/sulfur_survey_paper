@@ -241,8 +241,23 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     transit is then +27 ppm, as expected: 60 of the 329 integrations in transit lose their flags in ours and not
     in the published images.
   - So the published NRS2 spectrum is too deep by about 70 ppm: its baseline after the transit is 148 ppm too
-    bright, and the fitted baseline carries part of that into the transit. A reduction with one processing for
-    the whole visit will sit about 1 published error below it on NRS2.
+    bright, and the fitted baseline carries part of that into the transit.
+  - **It still passes the bar** (`rung1_depths.log`). The bar removes one constant offset per detector and
+    divides by both errors in quadrature. The full Eureka! fit of our NRS2 light curves gives an offset of
+    -60.9 ppm, a median residual of 0.31 (limit 0.5), no bin beyond 2 sigma and an error ratio of 0.96. Before
+    the offset is removed the mean is -72.0 ppm and the median is 0.97 of the published error.
+  - NRS1 from raw data, least-squares depths: -26.6 ppm in the mean (scatter 26.4 ppm, median 0.60 of the
+    published error, largest 1.21); in the bar's form 0.20, with a slope of +10.6 ppm/um. Its level after the
+    transit is -52.7 +- 4.4 ppm against published. Its full fit is not in yet.
+  - **Open, in our own Stage 1:** our NRS1 flags drop at the last file's first integration (460): 0.0023 of
+    pixels in the first two files, 0.0014 in the third, even across rows. NRS2 is even (0.0037 to 0.0042). The
+    published images show no drop before their own last file. A test with the jump step's other method is
+    running (`scratch/baseline_w15/jump_method`).
+  - The first rung is now confirmed by the full Eureka! fit, not only least squares: from the published
+    images with the 3 sigma clip, NRS1 is +0.1 ppm in the mean (median 0.10 of the published error, largest
+    0.51, error ratio 0.99) and NRS2 is -2.7 ppm (0.12, 0.25, 1.00).
+  - The defect is not general: the published Stage 1 of TrES-4b (Meech et al. 2025, Zenodo 15097695) has
+    0.0062 to 0.0064 of pixels flagged in all six files (`jump_flags_tres4b.log`).
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

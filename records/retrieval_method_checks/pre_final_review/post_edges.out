@@ -1,0 +1,69 @@
+n_eff (Kish) 3538.2329983151567 points 159984 finite logL 144384
+param                               prior     q2.5      q16      q50      q84    q97.5 | unit-interval q16/q50/q84 | weight in lowest/highest 10% of prior | sd/prior-sd
+lnZ                [   -4.605,    3.401]   -0.671   -0.515   -0.324   -0.068    0.368 | 0.51 0.53 0.57 | 0.000 0.000 | 0.12
+c_o                [   -3.089,    0.243]   -1.122   -0.783   -0.500   -0.246   -0.046 | 0.69 0.78 0.85 | 0.000 0.042 | 0.29
+lnKzz              [   -4.605,    6.908]   -3.081   -2.119   -0.318    1.985    3.533 | 0.22 0.37 0.57 | 0.009 0.002 | 0.57
+s_o                [   -4.605,    4.605]   -0.967    0.118    0.669    1.033    1.317 | 0.51 0.57 0.61 | 0.000 0.000 | 0.22
+Tirr               [  650.100, 2275.300]  941.493  971.332 1006.833 1046.950 1091.263 | 0.20 0.22 0.24 | 0.000 0.000 | 0.08
+log10kappa         [   -4.000,    1.000]   -0.801   -0.564   -0.384   -0.232   -0.086 | 0.69 0.72 0.75 | 0.000 0.000 | 0.14
+log10gamma         [   -3.000,    0.301]   -2.713   -2.523   -2.160   -1.792   -1.387 | 0.14 0.25 0.37 | 0.045 0.000 | 0.37
+Tint               [  200.000,  700.000]  200.675  204.246  215.175  236.515  274.101 | 0.01 0.03 0.07 | 0.920 0.000 | 0.18
+lnR0               [   -0.223,    0.182]   -0.007   -0.005   -0.003   -0.002   -0.001 | 0.54 0.54 0.55 | 0.000 0.000 | 0.01
+log10kappa_cloud   [   -7.000,    1.000]   -3.952   -3.437   -3.184   -2.980   -2.774 | 0.45 0.48 0.50 | 0.000 0.000 | 0.12
+cloud_alpha        [    0.000,    6.000]    0.989    1.224    1.529    1.925    2.822 | 0.20 0.25 0.32 | 0.000 0.000 | 0.26
+log10X_mie         [  -11.000,    0.000]  -10.861  -10.170   -8.491   -6.746   -5.781 | 0.08 0.23 0.39 | 0.213 0.000 | 0.47
+log10r_mie         [   -3.000,    1.000]   -2.884   -2.279   -0.738    0.519    0.930 | 0.18 0.57 0.88 | 0.088 0.133 | 1.04
+C/O q16/50/84 [0.25099285 0.33306225 0.42947834] prior 0.025-0.70; weight above 0.6: 0.004553053938457981
+
+correlation with s_o: {'lnZ': -0.81, 'c_o': 0.52, 'lnKzz': -0.37, 's_o': 1.0, 'Tirr': -0.12, 'log10kappa': 0.19, 'log10gamma': -0.07, 'Tint': -0.34, 'lnR0': 0.81, 'log10kappa_cloud': -0.11, 'cloud_alpha': -0.04, 'log10X_mie': -0.22, 'log10r_mie': -0.13}
+largest |corr| pairs:
+  cloud_alpha        log10kappa_cloud   -0.94
+  s_o                lnZ                -0.81
+  lnR0               s_o                +0.81
+  lnR0               lnZ                -0.64
+  Tint               log10kappa         -0.61
+  s_o                c_o                +0.52
+  lnR0               lnKzz              -0.46
+  lnKzz              lnZ                +0.41
+  log10X_mie         cloud_alpha        +0.38
+  s_o                lnKzz              -0.37
+
+S/O (x baseline) by log10X_mie bin: weight, S/O q16/50/84, best logL in bin
+  [-11,-9) weight 0.391  S/O [1.22 2.03 2.89]  best logL 1380.43
+  [-9,-7) weight 0.405  S/O [1.22 2.03 2.83]  best logL 1380.28
+  [-7,-5) weight 0.204  S/O [0.73 1.55 2.42]  best logL 1380.14
+  [-5,-4) weight 0.000  S/O [0.05 0.16 0.25]  best logL 1370.43
+  [-4,-3) weight 0.00000 best logL 1339.05
+  [-3,-2) weight 0.00000 best logL 1295.34
+  [-2,0) weight 0.00000 best logL 1234.52
+best logL overall 1380.4292137999028
+log10 kappa_cloud by bin: weight, best logL
+  [-7,-5) weight 0.0005 best logL 1370.69
+  [-5,-4) weight 0.0167 best logL 1377.09
+  [-4,-3) weight 0.7956 best logL 1380.43
+  [-3,-2) weight 0.1872 best logL 1379.24
+  [-2,1) weight 0.0000 best logL 1359.46
+  alpha [0,0.5) weight 0.0001 best logL 1365.88
+  alpha [0.5,1) weight 0.0279 best logL 1376.89
+  alpha [1,2) weight 0.8446 best logL 1380.43
+  alpha [2,3) weight 0.1110 best logL 1379.84
+  alpha [3,4) weight 0.0137 best logL 1375.94
+  alpha [4,6) weight 0.0027 best logL 1373.80
+T(0.0001 bar) q16/50/84 [603. 625. 649.]  max over weight>0: 814
+T(0.001 bar) q16/50/84 [721. 760. 807.]  max over weight>0: 1075
+T(0.01 bar) q16/50/84 [1093. 1187. 1286.]  max over weight>0: 1668
+T(0.1 bar) q16/50/84 [1596. 1820. 2004.]  max over weight>0: 2411
+T(1 bar) q16/50/84 [1734. 2081. 2495.]  max over weight>0: 2856
+T(10 bar) q16/50/84 [2233. 2475. 2762.]  max over weight>0: 2980
+T(100 bar) q16/50/84 [3496. 3786. 4048.]  max over weight>0: 5290
+weight with T(10 bar) > 2800 K (within 180 K of the 2980 K window): 0.12038093980689814 ; > 2900: 0.0510904911457669
+weight with T(100 bar) < 1450 K: 1.0609441549323158e-08 ; >= 3700: 0.6221469610344671 ; >= 3700 & lnKzz<2: 0.48329135887029895
+weight in log10gamma lowest 20% of prior (< -2.34): 0.3371675740207623
+  Tint [200,205) weight 0.185 density per K 0.0371
+  Tint [205,210) weight 0.171 density per K 0.0342
+  Tint [210,220) weight 0.249 density per K 0.0249
+  Tint [220,230) weight 0.164 density per K 0.0164
+  Tint [230,240) weight 0.099 density per K 0.0099
+  Tint [240,260) weight 0.080 density per K 0.0040
+  Tint [260,300) weight 0.042 density per K 0.0011
+  Tint [300,700) weight 0.010 density per K 0.0000

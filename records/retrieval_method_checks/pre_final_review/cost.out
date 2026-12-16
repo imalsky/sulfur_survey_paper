@@ -1,0 +1,18 @@
+  c /= stddev[:, None]
+  c /= stddev[None, :]
+== wasp39b_all first job: 181 log rows, 286704 draws, 46.35 h of batch time; modes {'warm': 180, 'cold': 1}; sizes (array([1584]), array([181]))
+== wasp39b_all with resume: 187 log rows, 296208 draws, 48.00 h of batch time; modes {'warm': 186, 'cold': 1}; sizes (array([1584]), array([187]))
+log rows up to 277200 calls: 175 | seconds 160812.97 = 44.67026944444444 h; rows after: 6
+warm draws 275616: steps total 5.007e+08; zero-step (T-P out or no start) 0.024; at cap 0.0691; 5001-10000 0.0207
+share of accepted steps: cap rows 0.380; rows 5001-10000 0.078; certified rows <=5000 0.542
+kept rows steps: median 918 mean 1241 p90 2355 p99 6773
+
+warm batches: seconds median 913 (min 667, max 1249); greedy makespan median 12878 steps; ideal (sum/lanes) median 5597; lane use = ideal/makespan median 0.432
+fit seconds = -1144 + 0.1601 x makespan (corr 0.95); against sum/lanes corr 0.97; against the batch max nan
+mean seconds per warm batch 913; implied floor (intercept) share -1.25
+
+sum of warm makespans (lane-steps of wall): now 2.235e+06; ideal 9.483e+05 (0.42); no cap rows 1.908e+06 (0.85); cap at 5000 1.368e+06 (0.61); batches of 3168 1.596e+06 (0.71); of 6336 1.276e+06 (0.57)
+exploration: batches 74, hours 18.89, s/batch 919, cap share of rows 0.067, zero-step 0.025, cap rows' share of steps 0.381
+sampling: batches 101, hours 25.78, s/batch 919, cap share of rows 0.071, zero-step 0.027, cap rows' share of steps 0.382
+first cold batch seconds 2035.22 | time of 10 slowest warm batches [1085.54 1092.2  1093.21 1101.43 1111.23 1130.07 1163.57 1190.22 1193.28
+ 1249.34]

@@ -1,0 +1,22 @@
+Pre-final review of wasp39b_all: key numbers (each from the .out file named; scripts beside them)
+
+spot_sim.out      full-batch cold check simulated from scratch/cold_rows/cold_rows.npz (block 0, 152 of 200 certified):
+                  null (dL independent of theta), 1484 rows: worst-of-39 shift median 0.120 sigma, P(<=0.1) 0.275;
+                  no lost rows: 0.105, P 0.435; top row (dL +2.63) neutral: 0.050, P 0.991; easy-planet dL: 0.003, P 1.0;
+                  paired bootstrap of the 200 rows: 0.543, P 0.000; lost share 0.240 at the run's Tint, 0.035-0.060 at 175-100 K.
+post_edges.out    Tint 92% in lowest tenth; log10gamma 4.5% in lowest tenth (34% below -2.34); log10X_mie upper limit
+                  (97.5% at -5.78), log10r_mie sd/prior sd 1.04; lnR0 sd 0.01 of prior sd; T(10 bar) > 2800 K weight 0.12;
+                  T(100 bar) >= 3700 K and lnKzz < 2 weight 0.483; S/O 1.55 in log10X_mie [-7,-5) (weight 0.20) against 2.03.
+cost.out          175 batches to the stop, 44.67 h of batch time; cap rows 6.9% of warm draws and 38.0% of accepted steps;
+                  greedy lane use 0.43; makespan with batches of 3168: 0.71, of 6336: 0.57; exploration 18.9 h, sampling 25.8 h.
+refill (stdout)   n_eff after the post-exploration refill (56 batches, 205,920 calls, about 33.2 h) 868; HD 189733b 6398.
+                  n_eff 3000 near 262,800 calls, about 43.6 h [E, 26.7 calls per effective sample after the refill].
+reject_bias.out   1/(1-r) reweight, all rejected draws put back: worst shift -0.048 sigma (lnKzz q84), S/O unchanged.
+miri_cut.out      best-fit row: MIRI 47.1/28; 5-10 um with offset refit 25.5/20 (p 0.18); bins past 10 um need -860 ppm.
+                  NIRISS 135.9/93, sqrt(chi2/n) 1.21. Builder outlier rule drops 0 bins of this data.
+planet_window_floor.out  Guillot only: kept prior with T(100 bar) < 1450 K 8-28% at a 100 K floor (6-24% at 200 K);
+                  WASP-39b-like shape: T(100 bar) at the floor 1877-3063 K (3389-3796 K at 200 K); Tint cap at 10 bar 0 K
+                  (HAT-P-30b), 189 K (NGTS-2b, WASP-15b).
+untabled_species.out  best-fit column, 1e-5 to 1e-2 bar mean VMR: S 1.2e-4, S2 6.6e-5, HSO 5.9e-6 (max 2.2e-5), SO2 4.9e-6.
+bound_quality_*.out, leak_zone.out  share of a shell's points under its own threshold 0.72-0.89 (HD 189733b 0.34-0.66);
+                  -inf share in the inner shells 0.10-0.18 (0.02-0.05); high-L points > 3 nats above neighbours 2.6% (0.3%).

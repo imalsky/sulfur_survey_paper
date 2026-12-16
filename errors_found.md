@@ -15,7 +15,7 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 | 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
 | 8 | Our Stage 1, WASP-15b NRS1 | The last file gets 40 % fewer cosmic-ray flags | Not measured yet | Open |
 | 9 | Our first six reductions | Two outlier bins, from errors 5 and 6 | 3.8 and 5.8 sigma | Yes: all six are reduced again |
-| 10 | Our retrieval check | The cold spot-check used too few rows | Its noise was 0.22 sigma against a 0.1 limit | It failed one run for no reason; fixed |
+| 10 | Our retrieval check | The cold spot-check used too few rows | Its noise was 0.22 sigma against a 0.1 limit | It failed one run for no reason. Larger now, but a review finds it still too noisy on WASP-39b: open |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -124,6 +124,11 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   valid chemistry states moved the S/O bound by 0.5 sigma and failed the run; without it the shift was 0.00.
   The check's own noise was 0.22 sigma against its 0.1 limit [M, vulcan-retrieval notes "Survey: wasp39b_all"].
 - **Changes a result?** No reported number. The check now solves a full batch, about 1484 rows.
+- **Not closed:** a simulation on the WASP-39b posterior with no real bias gives a worst shift of 0.13 sigma
+  (median) and a pass chance of 0.22 at the 0.1 limit [E,
+  `records/retrieval_method_checks/pre_final_review/spot_sim_dups.out`]. It rests on one row in 152 that fits
+  much better cold. So a final run of a hard planet may stop on the check's own noise. A full-batch check of
+  the saved posterior would measure this.
 
 ## Not explained yet (not known to be errors)
 
