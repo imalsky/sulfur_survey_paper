@@ -414,6 +414,25 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - The gain-map defect (`docs/errors_found.md` item 5) acts on this subarray too; its effect on depth was not measured.
   - Verdict: not a pass. By the rule in `methods.md`, the SOSS visits go through exoTEDRF for Stages 1-3, with
     our own light-curve fits.
+- **PRISM replica, first rung: the record's own Stage 4 and Stage 5 files on its own Stage 3 spectra**
+  (Zenodo 17295045, Schleich et al. 2025, WASP-39b 1366/4; 293 detector columns from 2.2 to 5.3 um, 21,500
+  integrations) [M, `records/reduction_checks/baseline_prism/`].
+  - Stage 4 under Eureka! 1.4: all 293 spectroscopic light curves are identical to the published ones (6,297,069
+    finite points; errors agree to 1.5e-16) (`compare_lc_rung0.log`). Changes to the control file, all printed:
+    two renamed limb-darkening keys, `filter PRISM` and `mad_sigma None` added, ExoTiC-LD's own throughput file
+    in place of the authors' copy.
+  - The white light curve differs: -1.27 % in flux, and 906 points are masked only in the published file. The
+    record's Eureka! is modified: it drops five hand-picked columns from the white light curve
+    (`whitelc_mask`) and clips it at 3 sigma (`clip_white`, `sigma_whitelc`); Eureka! 1.4 has neither key.
+  - Stage 5, least squares, every channel, with the orbit held at the record's white-light values: our depth
+    minus the record's has mean +0.3 ppm, rms 23 ppm, median 0.05 and largest 0.91 of the record's emcee error
+    (median error 180 ppm) (`compare_fit_rung0_lsq.log`).
+  - Cause of the 23 ppm scatter: where the Powell minimiser stops, not the inputs. The limb-darkening tables of
+    the two Stage 4 files agree to 1.5e-4 (median 6e-7), and the depth difference follows the difference of the
+    baseline terms (correlation +0.93 with c0, +0.85 with c1, -0.80 with c2)
+    (`fit_difference_cause_rung0.log`) [M for the numbers, I for the cause].
+  - Owed: the emcee comparison on 12 channels (running), then Stage 3 from the record's Stage 2 files, then raw
+    data. The record covers only 2.2 to 5.3 um; the blue half of the band has no replica yet.
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
