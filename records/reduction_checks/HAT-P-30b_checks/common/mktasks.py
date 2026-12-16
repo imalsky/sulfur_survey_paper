@@ -20,6 +20,7 @@ NCH = {"nrs1": 30, "nrs2": 31}
 
 
 def main() -> None:
+    """Write the white-light and chunk task files for the test and detector named on the command line."""
     testdir, prefix, det, scatter, seed, prio, s4 = sys.argv[1:8]
     nchunk = int(sys.argv[8]) if len(sys.argv) > 8 else 6
     epf_orig = sys.argv[9] if len(sys.argv) > 9 else ORIG_EPF.format(det=det)

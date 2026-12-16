@@ -1,3 +1,8 @@
+"""Recompute the quadratic limb darkening of each bin with three minimum-mu cutoffs and compare it with the saved table.
+
+Reads `ld_<det>.npy` and the bin edges; writes `ld_mu01_<det>.npy` (the mu_min = 0.1 coefficients).
+"""
+
 import numpy as np, warnings
 
 warnings.filterwarnings("ignore")

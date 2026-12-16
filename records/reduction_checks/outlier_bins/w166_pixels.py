@@ -1,4 +1,7 @@
-"""Gain under both cuts and the old median frame around WASP-166b's suspect columns. usage: w166_pixels.py SPECDATA GAIN"""
+"""Gain under both cuts and the old median frame around WASP-166b's suspect columns.
+
+usage: w166_pixels.py SPECDATA GAIN
+"""
 
 import sys
 

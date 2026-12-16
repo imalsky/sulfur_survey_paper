@@ -28,6 +28,7 @@ TIME_TOL_D = 1e-6  # 0.09 s: the two time axes must name the same integrations
 
 
 def ours(arm: str, det: str):
+    """Return time, bin centres and masked flux of the newest Stage 4 light curves of one arm and detector."""
     files = sorted((run / det / f"Stage4_{arm}_{grid}").glob("S4_*/ap*/*LCData.h5"), key=lambda p: p.stat().st_mtime)
     with xr.open_dataset(files[-1], engine="h5netcdf") as ds:
         flux = np.where(ds["mask"].to_numpy().astype(bool), np.nan, ds["data"].to_numpy())
@@ -35,14 +36,15 @@ def ours(arm: str, det: str):
 
 
 def scatter(a: np.ndarray, b: np.ndarray, err: np.ndarray) -> tuple[float, float, int]:
+    """Return the scatter of the normalised difference a - b in ppm and in units of err, and the points used."""
     ok = np.isfinite(a) & np.isfinite(b) & (b > 0)  # the published files hold 0 where a point was clipped
     d = a[ok] / a[ok].mean() - b[ok] / b[ok].mean()
     return float(d.std() * PPM), float(d.std() / np.median(err[ok] / b[ok].mean())), int(ok.sum())
 
 
 print(
-    f"{'arm':8s} {'det':5s} {'bins':>4s} {'ints':>5s}  rms(ours-published), ppm: median, max   in published errors: median, max"
-    "   sum of bins: ppm, in errors"
+    f"{'arm':8s} {'det':5s} {'bins':>4s} {'ints':>5s}  rms(ours-published), ppm: median, max   "
+    "in published errors: median, max   sum of bins: ppm, in errors"
 )
 with h5py.File(PUBLISHED / f"Eureka_WASP-15_{grid}_lightcurves.h5", "r") as pub:
     for spec in arms:  # ARM, or DET:ARM for an arm made on one detector only

@@ -25,6 +25,7 @@ TINY = 1e-300
 
 
 def mix(d, key):
+    """Return the gas-phase mixing ratios of array `key` in `d`, normalised to sum to 1 in each layer."""
     y = d[key] * d["gas_mask"][None, :]
     return y / y.sum(axis=1, keepdims=True)
 
@@ -37,6 +38,7 @@ def quench_p(p, ratio, ratio_eq):
 
 
 def binned(wl, depth):
+    """Return the bin centres and the mean transit depth in each log-spaced wavelength bin of resolution R_BIN."""
     edges = np.exp(np.arange(np.log(WL_LO), np.log(WL_HI) + 1.0 / R_BIN, 1.0 / R_BIN))
     idx = np.digitize(wl, edges) - 1
     out = np.array([depth[idx == i].mean() if np.any(idx == i) else np.nan for i in range(len(edges) - 1)])
@@ -44,6 +46,7 @@ def binned(wl, depth):
 
 
 def column_state(d):
+    """Return the quench levels, bottom-layer equilibrium state and solver health of one saved column."""
     sp = list(d["species"])
     x, xe = mix(d, "y"), mix(d, "y_eq")
     q = quench_p(
@@ -113,6 +116,7 @@ def pair(a, b):
 
 
 def main():
+    """Compare the paired columns, write summary2.json and summary2.txt and print the text."""
     files = {f.stem: f for f in sorted((R2 / "res").glob("*.npz")) if not f.stem.startswith("diag_")}
     state = {k: column_state(np.load(f)) for k, f in files.items()}
     rows = []
@@ -166,7 +170,8 @@ def main():
             f"{r['R100_rms_ddepth_ppm'] or float('nan'):6.1f}  "
             + " ".join(f"{dl[x]:5.2f}" if dl[x] is not None else "    -" for x in SPECIES)
             + f"   {int(s['certified'])}/{int(d['certified'])}    {fq(s):>8s}|{fq(d):<8s}  "
-            f"{s['bottom_max_dex_from_eq']:5.2f}({s['bottom_worst_species']:4s})|{d['bottom_max_dex_from_eq']:5.2f}({d['bottom_worst_species']:4s})"
+            f"{s['bottom_max_dex_from_eq']:5.2f}({s['bottom_worst_species']:4s})|"
+            f"{d['bottom_max_dex_from_eq']:5.2f}({d['bottom_worst_species']:4s})"
             f"  {s['T_bottom_K']:5.0f}/{d['T_bottom_K']:5.0f}"
         )
     out.append("")
@@ -202,7 +207,8 @@ def main():
         if not c["finite"] or c["n_negative"]:
             flags.append("BAD-DENSITY")
         out.append(
-            f"{k:34s} {c['T_bottom_K']:7.0f} {c['T_art_max_K']:7.0f} {int(c['in_window_art']):3d} {int(c['certified']):4d} "
+            f"{k:34s} {c['T_bottom_K']:7.0f} {c['T_art_max_K']:7.0f} {int(c['in_window_art']):3d} "
+            f"{int(c['certified']):4d} "
             f"{c['conv_branch']:2d} {c['accept']:5d} {c['term']:4d} {c['longdy']:9.3g}  "
             f"{int(c['stage1_certified']):5d} {c['stage1_accept']:5d} {c['stage1_term']:4d}  {int(c['finite']):3d} "
             f"{c['n_negative']:3d} {c['atom_rel_max']:8.1e} {c['solve_s']:7.0f} {' '.join(flags)}"

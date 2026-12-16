@@ -1,4 +1,4 @@
-"""Make a copy of the original Stage 4 folder whose quadratic limb-darkening coefficients come from ExoTiC-LD at another mu_min.
+"""Copy the original Stage 4 folder with quadratic limb-darkening coefficients recomputed at another mu_min.
 
 usage: mkld.py DET MU_MIN OUTDIR
 Calls Eureka! 1.4's own generate_LD.exotic_ld with the Stage 4 settings of the original run and only minmu changed.
@@ -31,6 +31,7 @@ class _Log:
 
 
 def quad(h: h5py.File, mu_min: float, white: bool) -> np.ndarray:
+    """Return the quadratic limb-darkening coefficients of the bins (or the white band) of a Stage 4 file at mu_min."""
     lo, hi = h["wave_low"][:], h["wave_hi"][:]
     meta = SimpleNamespace(
         exotic_ld_file=None,
@@ -52,6 +53,7 @@ def quad(h: h5py.File, mu_min: float, white: bool) -> np.ndarray:
 
 
 def main() -> None:
+    """Write the Stage 4 copy with the new coefficients for the detector, mu_min and folder on the command line."""
     det, mu_min, outdir = sys.argv[1], float(sys.argv[2]), Path(sys.argv[3])
     ap = APERTURE_DIR[det]
     src = Path(glob.glob(str(R / det / "Stage4" / "S4_*"))[0])

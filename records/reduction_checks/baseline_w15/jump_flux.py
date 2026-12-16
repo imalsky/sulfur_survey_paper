@@ -1,8 +1,10 @@
-"""Where the published Stage 1 images of WASP-15b exceed ours after the transit: in the pixels our jump step flags, or everywhere.
+"""Where the published Stage 1 images of WASP-15b exceed ours after the transit.
+
+The question is whether the excess is in the pixels our jump step flags, or everywhere.
 
 usage: jump_flux.py PUBLISHED_STAGE1_DIR OUR_STAGE1_DIR
 Integrations 535-684 (the baseline after the transit) are read from the last file of each set. The published
-files cut the visit at 260 and 520, today's archive files at 230 and 460. The aperture is 4 rows each side of the
+files cut the visit at 260 and 520, the archive files at 230 and 460. The aperture is 4 rows each side of the
 brightest row of each column, on our median image.
 """
 
@@ -18,6 +20,7 @@ FIRST, LAST = 535, 685
 
 
 def last_file(folder: str, key: str) -> tuple[np.ndarray, np.ndarray]:
+    """Return the images and data-quality flags of integrations FIRST to LAST from the last file of a Stage 1 set."""
     path = sorted(pathlib.Path(folder).glob("*seg003*rateints.fits"))[-1]
     with fits.open(path) as hdul:
         rows = slice(FIRST - START[key], LAST - START[key])
@@ -38,11 +41,13 @@ clean = good & np.logical_not(flagged)
 total = ours[good].sum()
 diff = published - ours
 print(
-    f"integrations {FIRST}-{LAST - 1}, aperture pixels {int(use.sum())}, flagged share of pixel-integrations {flagged.sum() / good.sum():.5f}"
+    f"integrations {FIRST}-{LAST - 1}, aperture pixels {int(use.sum())}, "
+    f"flagged share of pixel-integrations {flagged.sum() / good.sum():.5f}"
 )
 print(f"published minus ours, all pixels: {diff[good].sum() / total * PPM:8.1f} ppm of the aperture flux")
 print(f"  from pixels our jump step flagged:  {diff[flagged].sum() / total * PPM:8.1f} ppm")
 print(f"  from pixels it did not flag:        {diff[clean].sum() / total * PPM:8.1f} ppm")
 print(
-    f"mean of (published - ours) / ours per pixel: flagged {np.mean(diff[flagged] / ours[flagged]) * PPM:9.1f} ppm, not flagged {np.mean(diff[clean] / ours[clean]) * PPM:9.1f} ppm"
+    f"mean of (published - ours) / ours per pixel: flagged {np.mean(diff[flagged] / ours[flagged]) * PPM:9.1f} ppm, "
+    f"not flagged {np.mean(diff[clean] / ours[clean]) * PPM:9.1f} ppm"
 )

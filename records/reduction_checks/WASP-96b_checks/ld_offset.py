@@ -21,6 +21,7 @@ time_d = np.linspace(-2.45, 2.45, 152) / 24
 
 
 def model(rp, law, u):
+    """Return the transit light curve on the visit's time grid for a radius ratio and limb-darkening law."""
     p = batman.TransitParams()
     p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w, p.limb_dark, p.u = (
         0.0,
@@ -53,5 +54,6 @@ for det, (mode, lo, hi) in BANDS_UM.items():
     )
     print(
         f"{det}: quadratic {np.round(u2, 4).tolist()}, 4-parameter {np.round(u4, 4).tolist()}; depth with ours minus "
-        f"depth with the published law {1e6 * (fit.x[0] ** 2 - TRUE_DEPTH):+.0f} ppm (fit residual rms {1e6 * np.std(fit.fun):.0f} ppm)"
+        f"depth with the published law {1e6 * (fit.x[0] ** 2 - TRUE_DEPTH):+.0f} ppm "
+        f"(fit residual rms {1e6 * np.std(fit.fun):.0f} ppm)"
     )

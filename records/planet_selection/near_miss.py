@@ -1,9 +1,10 @@
-"""For MAST timeseries rows not matched to cuts-1-4 planets, find archive planets (any) within 0.01 deg and show why they fail the cuts."""
+"""For MAST timeseries rows not matched to a cuts-1-4 planet, list archive planets within 0.01 deg and why they fail."""
 
 import csv, glob, math
 
 
 def f(x):
+    """Return x as a float, or None if it is empty or not a number."""
     try:
         return float(x)
     except (ValueError, TypeError):

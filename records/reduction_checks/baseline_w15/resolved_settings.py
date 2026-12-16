@@ -74,6 +74,7 @@ NOT_A_SETTING = {
 
 
 def resolved(cls, method, folder, name, det, changes):
+    """Return the settings of one control file after Eureka! has applied its defaults, without NOT_A_SETTING keys."""
     meta = cls(folder=str(folder), file=name)
     for key, value in changes.items():
         setattr(meta, key, value)

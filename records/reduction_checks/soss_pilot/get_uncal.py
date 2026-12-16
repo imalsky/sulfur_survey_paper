@@ -38,10 +38,12 @@ if action == "download":
     os.makedirs(outdir, exist_ok=True)
 
     def ok(r) -> bool:
+        """Say whether the file is on disk with the size MAST lists."""
         path = os.path.join(outdir, str(r["productFilename"]))
         return os.path.exists(path) and os.path.getsize(path) == int(r["size"])
 
     def fetch(i: int) -> str:
+        """Download file i, up to N_TRIES times, and return a one-line status."""
         r = sel[i]
         for attempt in range(1, N_TRIES + 1):
             if ok(r):

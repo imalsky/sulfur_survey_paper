@@ -34,6 +34,7 @@ for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in (
         mean, mean_err = np.sum(weight * diff) / weight.sum(), 1 / np.sqrt(weight.sum())
         worst = int(np.argmax(np.abs(diff / err)))
         print(
-            f"{folder.name:7s} {det}  {mean * PPM:+7.1f} {mean / mean_err:+6.2f}          {diff.std() * PPM:6.1f}          "
+            f"{folder.name:7s} {det}  {mean * PPM:+7.1f} {mean / mean_err:+6.2f}"
+            f"          {diff.std() * PPM:6.1f}          "
             f"{diff[worst] * PPM:+7.1f} {diff[worst] / err[worst]:+5.2f} {wl[worst]:.3f}"
         )

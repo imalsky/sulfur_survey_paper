@@ -26,6 +26,7 @@ FLAGS = (
 
 
 def main() -> None:
+    """Search DataCite for each query given on the command line and print one line per new record."""
     seen = set()
     for query in sys.argv[1:]:
         request = urllib.request.Request(API + urllib.parse.quote(query), headers={"User-Agent": "datacite-search/1.0"})

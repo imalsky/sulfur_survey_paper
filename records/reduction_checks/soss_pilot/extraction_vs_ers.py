@@ -25,6 +25,7 @@ SECONDS_TOL_DAY = 1.0 / 86400.0
 
 
 def main() -> None:
+    """Estimate the extraction-only depth difference per published bin and compare it with the fitted difference."""
     order = int(sys.argv[1])
     spec = glob.glob(str(DATA / "w39b/Stage3/*/*/S3_*_SpecData.h5"))[0]
     with h5py.File(spec, "r") as f:
@@ -34,7 +35,8 @@ def main() -> None:
         ers, ew, te = f["optspec"][:], f["wave_1d"][:], np.asarray(f["time"][:], dtype=np.float64)
     dt = np.median(t - te) if abs(np.median(t - te)) < 1 else np.median(t - (te - 2400000.5))
     print(
-        f"time arrays: {t.size} and {te.size} points; median offset ours - ERS {dt * 86400:.2f} s (after any BJD/BMJD shift)"
+        f"time arrays: {t.size} and {te.size} points; "
+        f"median offset ours - ERS {dt * 86400:.2f} s (after any BJD/BMJD shift)"
     )
     o = json.loads((DATA / f"w39b/orbit_o{order}.json").read_text())
     p = batman.TransitParams()
@@ -75,18 +77,22 @@ def main() -> None:
     cc = np.corrcoef(x.ddepth_extraction_ppm, x.ddepth_fit_ppm)[0, 1]
     xm, fm = x.ddepth_extraction_ppm - x.ddepth_extraction_ppm.median(), x.ddepth_fit_ppm - x.ddepth_fit_ppm.median()
     print(
-        f"order {order}: {len(x)} bins; extraction-only depth difference median {x.ddepth_extraction_ppm.median():+.0f} ppm "
-        f"(typical error {x.ddepth_extraction_err_ppm.median():.0f}); fitted difference median {x.ddepth_fit_ppm.median():+.0f} ppm"
+        f"order {order}: {len(x)} bins; "
+        f"extraction-only depth difference median {x.ddepth_extraction_ppm.median():+.0f} ppm "
+        f"(typical error {x.ddepth_extraction_err_ppm.median():.0f}); "
+        f"fitted difference median {x.ddepth_fit_ppm.median():+.0f} ppm"
     )
     print(
-        f"  correlation of the two per bin: {cc:.2f}; rms after medians: extraction {xm.std():.0f} ppm, fit {fm.std():.0f} ppm, "
+        f"  correlation of the two per bin: {cc:.2f}; "
+        f"rms after medians: extraction {xm.std():.0f} ppm, fit {fm.std():.0f} ppm, "
         f"fit minus extraction {(fm - xm).std():.0f} ppm"
     )
     for a, b2 in ((0.6, 0.75), (0.75, 0.86), (0.86, 1.0), (1.0, 1.7), (1.7, 2.9)):
         s = x[(x.wave_low >= a) & (x.wave_low < b2)]
         if len(s):
             print(
-                f"  {a}-{b2} um: n={len(s)} extraction median {s.ddepth_extraction_ppm.median() - x.ddepth_extraction_ppm.median():+.0f} ppm, "
+                f"  {a}-{b2} um: n={len(s)} extraction median "
+                f"{s.ddepth_extraction_ppm.median() - x.ddepth_extraction_ppm.median():+.0f} ppm, "
                 f"fit median {s.ddepth_fit_ppm.median() - x.ddepth_fit_ppm.median():+.0f} ppm (relative to all bins)"
             )
 

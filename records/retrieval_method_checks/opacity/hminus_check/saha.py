@@ -14,10 +14,12 @@ HE_H = 0.0851 * 2  # He per H2 for a fully molecular gas (He/H 0.0851)
 
 
 def nq(m, T):
+    """Return the quantum concentration (cm^-3) of particles of mass m (g) at temperature T (K)."""
     return (2 * np.pi * m * k * T / h**2) ** 1.5
 
 
 def x_hminus(T, p_bar, Z):
+    """Return the equilibrium H- number fraction at T (K), pressure p_bar (bar) and metallicity Z (x solar)."""
     n = p_bar * 1e6 / (k * T)
     mH = 1.00784 * amu
     kd = (2 * nq(mH, T)) ** 2 / (nq(2 * mH, T) * (T / (2 * TH_ROT)) / (1 - np.exp(-TH_VIB / T))) * np.exp(-D0 / (k * T))

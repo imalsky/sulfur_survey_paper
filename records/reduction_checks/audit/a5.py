@@ -1,3 +1,9 @@
+"""Compare the published spectrum bins with ours and measure the pixel-level scatter of the Stage 3 spectra.
+
+Checks that the bin edges match, how many pixels fall in each bin and how much of it the spectrum covers, then fits a
+line to each pixel before ingress and compares the residual scatter with the quoted error.
+"""
+
 import numpy as np, glob
 import astraeus.xarrayIO as xrio
 

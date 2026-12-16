@@ -16,6 +16,7 @@ PRIMARY = {
 
 
 def main() -> None:
+    """Gather the comparison results, orbits and geometry-test medians into result.json and print one line per case."""
     out = {
         "criterion": "after one weighted constant offset: median |z| < 0.5, fraction |z| > 2 below 0.05, "
         "median error ratio (ours / published) in [0.7, 1.4]; z uses the quadrature sum of errors",

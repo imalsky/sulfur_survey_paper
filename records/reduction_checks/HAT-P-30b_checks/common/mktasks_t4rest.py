@@ -1,4 +1,7 @@
-"""Queue Stage 2 (jwst 1.12.2 env) and Stages 3-4 (Eureka! 1.4 env, driver copy in test4/driver) of test 4. usage: mktasks_t4rest.py"""
+"""Queue Stage 2 (jwst 1.12.2 env) and Stages 3-4 (Eureka! 1.4 env, driver copy in test4/driver) of test 4.
+
+usage: mktasks_t4rest.py
+"""
 
 import json
 from pathlib import Path

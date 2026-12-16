@@ -1,4 +1,4 @@
-"""Build a synthetic Stage 4 folder: the real time grid, errors and masks, with injected transit depths and real-residual noise.
+"""Build a synthetic Stage 4 folder: the real time grid, errors and masks, with injected depths and real residuals.
 
 usage: inject.py DET SHIFT OUTDIR
 SHIFT is an integer (the same shift for every channel) or "indep:SEED" (an independent shift per channel, drawn with
@@ -25,7 +25,10 @@ import numpy as np
 from astropy.io import ascii as ascii_io
 
 R = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/HAT-P-30b")
-PUB = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_{det}.txt"
+PUB = (
+    "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/"
+    "HAT-P-30b_Eureka_R100_{det}.txt"
+)
 PERIOD_D = 2.8106
 SINE_AMPLITUDE = 100e-6  # depth units
 SINE_PERIOD_UM = 0.4
@@ -34,6 +37,7 @@ APERTURE_DIR = {"nrs1": "ap4_bg8", "nrs2": "ap4_bg10"}  # ap{spec_hw}_bg{bg_hw} 
 
 
 def main() -> None:
+    """Write the synthetic Stage 4 folder and its truth file for the detector, shift and folder on the command line."""
     det, shift_arg, outdir = sys.argv[1], sys.argv[2], Path(sys.argv[3])
     ap = APERTURE_DIR[det]
     src = Path(glob.glob(str(R / det / "Stage4" / "S4_*"))[0])

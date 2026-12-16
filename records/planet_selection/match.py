@@ -52,6 +52,7 @@ print("MAST rows", len(rows))
 
 
 def obsnum(obs_id):
+    """Return the observation number (three digits) from a JWST obs_id, or "?" if it does not match."""
     m = re.match(r"jw(\d{5})(\d{3})(\d{3})", obs_id)
     if m:
         return m.group(2)

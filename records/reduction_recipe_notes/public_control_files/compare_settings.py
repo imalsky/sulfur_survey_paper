@@ -1,7 +1,8 @@
 """Tabulate the Stage 1 and Stage 3 settings of the public Eureka! control files by observing mode.
 
 For each setting, print the values the public files use (with the number of visits) beside this survey's
-template value. Run from anywhere: paths are relative to this file. See docs/records/public_control_files_source.md for where the files come from.
+template value. Run from anywhere: paths are relative to this file. See docs/records/public_control_files_source.md
+for where the files come from.
 """
 
 import collections
@@ -48,6 +49,7 @@ def read_ecf(path: pathlib.Path) -> dict[str, str]:
 
 
 def mode_of(visit: str, files: list[pathlib.Path]) -> str:
+    """Return the observing mode of a public visit from its folder name and its detector folders."""
     if visit.endswith("NIRCam"):
         return "NIRCam grism"
     if visit.endswith("MIRI") or visit.endswith("NIRISS"):
@@ -58,6 +60,7 @@ def mode_of(visit: str, files: list[pathlib.Path]) -> str:
 
 
 def main() -> None:
+    """Print the Stage 1 and 3 settings of the public files by mode beside the survey template, then the ERS files."""
     data = HERE / "TTV_JWST_paper" / "LC" / "data"
     by_mode: dict[str, dict[str, dict[str, collections.Counter]]] = collections.defaultdict(
         lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter))

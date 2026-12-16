@@ -26,6 +26,7 @@ SHIFTED_BIN = 1.3e-3
 
 
 def scale(v, ticks):
+    """Convert figure coordinates to data values by the line through two tick marks."""
     (a, fa), (b, fb) = ticks
     return fa + (v - a) / (b - a) * (fb - fa)
 
@@ -66,6 +67,7 @@ def bar(wave, d_a, e_a, d_b, e_b) -> str:
 
 
 def ours_on_published_bins(reduction: str, det: str) -> pd.DataFrame:
+    """Read this reduction's fitted depth and error (ppm) per published bin of one detector."""
     edges = np.atleast_2d(np.loadtxt(f"{reduction}/{det}/bins_pub.txt"))
     rows = []
     for f in glob.glob(f"{reduction}/{det}/Stage5_pub/chunk*/S5_*/*/S5_emcee_fitparams_ch*.csv"):
@@ -89,6 +91,7 @@ def matched(a: pd.DataFrame, b: pd.DataFrame, tol: float = SAME_BIN):
 
 
 def main() -> None:
+    """Recover the published spectra from the figure, write them, and print the bin-for-bin comparisons."""
     svg, zenodo, reduction, out_dir = sys.argv[1:5]
     fig = read_figure(svg)
     for name, t in fig.items():
@@ -110,17 +113,20 @@ def main() -> None:
         ours = ours_on_published_bins(reduction, det)
         a, b = matched(ours, table)
         print(
-            f"  ours against the exoTEDRF table:        {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
+            "  ours against the exoTEDRF table:        "
+            f"{bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
         )
         for name, t in fig.items():
             a, b = matched(ours, t, SHIFTED_BIN)
             print(
-                f"  ours against the figure's {name:8s}:    {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
+                f"  ours against the figure's {name:8s}:    "
+                f"{bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
             )
         e, x = (t[(t["wave"] > lo) & (t["wave"] < hi)] for t in (fig["eureka"], fig["exotedrf"]))
         a, b = matched(e, x, SHIFTED_BIN)
         print(
-            f"  figure's Eureka! against its exoTEDRF:  {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
+            "  figure's Eureka! against its exoTEDRF:  "
+            f"{bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
         )
 
 

@@ -33,9 +33,19 @@ touching = np.delete(gap, first_nrs2 - 1)
 if gap[first_nrs2 - 1] < DETECTOR_GAP_UM or np.abs(touching).max() > EDGE_TOLERANCE_UM:
     sys.exit(f"bins do not touch (largest mismatch {np.abs(touching).max():.2e} um): check WIDTH={width_kind}")
 radius = np.sqrt(depth)
-table = pd.DataFrame({"wave": centre, "wave_low": low, "wave_hig": high, "rp/rs": radius,
-                      "rp/rs_err_low": err_lo / (2 * radius), "rp/rs_err_hih": err_hi / (2 * radius)})
+table = pd.DataFrame(
+    {
+        "wave": centre,
+        "wave_low": low,
+        "wave_hig": high,
+        "rp/rs": radius,
+        "rp/rs_err_low": err_lo / (2 * radius),
+        "rp/rs_err_hih": err_hi / (2 * radius),
+    }
+)
 for det, part in (("NRS1", table.iloc[:first_nrs2]), ("NRS2", table.iloc[first_nrs2:])):
     part.reset_index(drop=True).to_csv(out / f"G395H_{det}_R100.csv", float_format="%.10g")
-    print(f"{det}: {len(part)} bins, {part['wave_low'].min():.4f}-{part['wave_hig'].max():.4f} um, "
-          f"median depth error {np.median(2 * part['rp/rs'] * part['rp/rs_err_low']) / PPM:.0f} ppm")
+    print(
+        f"{det}: {len(part)} bins, {part['wave_low'].min():.4f}-{part['wave_hig'].max():.4f} um, "
+        f"median depth error {np.median(2 * part['rp/rs'] * part['rp/rs_err_low']) / PPM:.0f} ppm"
+    )

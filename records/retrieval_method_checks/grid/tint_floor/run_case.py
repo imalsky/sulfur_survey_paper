@@ -27,6 +27,7 @@ T_CHEM_MAX_K = 6000.0  # top of the NASA-9 upper segment
 
 
 def main():
+    """Solve the cases of one planet at a 100 or 1000 bar bottom and save the clear-sky spectrum of each."""
     ap = argparse.ArgumentParser()
     ap.add_argument("planet", choices=sorted(PLANETS))
     ap.add_argument("bottom", type=int, choices=[100, 1000])

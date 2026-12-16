@@ -6,6 +6,7 @@ rows = list(csv.DictReader(open("pscomppars_transiting.csv")))
 
 
 def f(x):
+    """Return x as a float, or None if it is empty or not a number."""
     try:
         return float(x)
     except (ValueError, TypeError):

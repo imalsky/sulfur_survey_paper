@@ -16,6 +16,7 @@ PPM = 1e6
 
 
 def scatter(tag: str, det: str) -> tuple[np.ndarray, np.ndarray]:
+    """Return the point-to-point scatter in ppm and the wavelength of each bin of one step and detector."""
     files = sorted((root / tag / det / "Stage4_both_R100").glob("S4_*/ap*/*LCData.h5"), key=lambda p: p.stat().st_mtime)
     with xr.open_dataset(files[-1], engine="h5netcdf") as ds:
         flux = np.where(ds["mask"].to_numpy().astype(bool), np.nan, ds["data"].to_numpy())

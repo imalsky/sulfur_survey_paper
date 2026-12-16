@@ -16,6 +16,7 @@ PPM = 1e6
 
 
 def spectra(folder: pathlib.Path, pattern: str):
+    """Return column index, optimal spectrum and optimal mask of the newest Stage 3 file matching pattern."""
     files = sorted(folder.glob(pattern), key=lambda p: p.stat().st_mtime)
     with h5py.File(files[-1]) as f:
         return np.asarray(f["x"]), np.asarray(f["optspec"], float), np.asarray(f["optmask"]).astype(bool)

@@ -17,6 +17,7 @@ KB = 1.380649e-16  # erg/K
 
 
 def main():
+    """Print the element sums and repair factors of one saved stage-1 column against its cold start."""
     planet, bottom, case = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     from retrieval_framework import config_schema as C
     from retrieval_framework.run_setup import export_runtime, load_spec

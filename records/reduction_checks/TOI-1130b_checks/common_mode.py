@@ -24,6 +24,7 @@ orbit = json.load(open(f"{reduction}/orbit.json"))
 
 
 def transit(time, rp, u):
+    """Return the quadratic limb-darkened transit light curve at the given times, radius ratio and coefficients."""
     p = batman.TransitParams()
     p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w = orbit["t0_bmjd"], period_d, rp, orbit["a_rs"], orbit["inc"], 0.0, 90.0
     p.limb_dark, p.u = "quadratic", list(u)

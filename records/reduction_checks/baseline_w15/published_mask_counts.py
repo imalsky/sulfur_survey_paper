@@ -16,6 +16,7 @@ for name in sys.argv[1:]:
             bad = np.logical_not(np.isfinite(flux) & (flux > 0))
             thirds = [f"{b.mean() * 100:.3f}" for b in np.array_split(bad, 3, axis=1)]
             print(
-                f"{name.split('/')[-1]} {det}: {flux.shape[0]} bins x {flux.shape[1]} integrations, {int(bad.sum())} masked"
+                f"{name.split('/')[-1]} {det}: {flux.shape[0]} bins x {flux.shape[1]} integrations, "
+                f"{int(bad.sum())} masked"
                 f" ({bad.mean() * 100:.3f} %); by thirds of the visit, %: {', '.join(thirds)}"
             )

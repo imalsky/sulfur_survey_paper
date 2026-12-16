@@ -19,6 +19,7 @@ GRIDS = ((67, 7.0), (101, 7.0), (67, 10.0), (101, 10.0))
 
 
 def stats(label: str, d: np.ndarray, bins: dict[str, np.ndarray]) -> None:
+    """Print the largest, median and mean difference d (depth units) in ppm and in units of the bin error."""
     ppm, z = 1e6 * d, d / bins["sigma"]
     i, j = int(np.argmax(np.abs(ppm))), int(np.argmax(np.abs(z)))
     print(
@@ -29,6 +30,7 @@ def stats(label: str, d: np.ndarray, bins: dict[str, np.ndarray]) -> None:
 
 
 def main() -> None:
+    """Run the four layer-count and bottom grids on the real and the uniform column and write rt_bottom_layers.npz."""
     t0 = time.time()
     col = np.load(m.HERE / "column.npz")
     chem = m.vc.build_chem_model(m.PROFILE, chem_extras=("s_o",))  # for sidx and masses; no solve

@@ -54,6 +54,7 @@ COLUMNS = [
 
 
 def fetch_ps_rows() -> str:
+    """Return the Archive PS rows of the survey planets as CSV text; stop if the request fails."""
     names = ",".join("'" + n + "'" for n in PLANETS)
     adql = f"select {','.join(COLUMNS)} from ps where pl_name in ({names}) order by pl_name"
     data = urllib.parse.urlencode({"query": adql, "format": "csv"}).encode()
@@ -68,23 +69,28 @@ def fetch_ps_rows() -> str:
 
 
 def to_float(s: str) -> float | None:
+    """Return s as a float, or None if it is blank."""
     return float(s) if s.strip() else None
 
 
 def ref_text(refname: str) -> str:
+    """Return the reference text of an Archive refname field with its HTML tags removed."""
     return html.unescape(re.sub(r"<[^>]+>", "", refname)).strip()
 
 
 def pub_date(row: dict) -> str:
+    """Return the publication date of a PS row, falling back to the discovery date."""
     return row["pl_pubdate"] or row["disc_pubdate"]
 
 
 def frac_err(row: dict) -> float:
+    """Return the mean fractional error of the mass of a PS row."""
     m, e1, e2 = (float(row[k]) for k in ("pl_bmassj", "pl_bmassjerr1", "pl_bmassjerr2"))
     return (e1 - e2) / 2 / m
 
 
 def passes(row: dict) -> bool:
+    """Return True if the row holds a measured, positive mass with both errors."""
     if row["pl_bmassprov"] != "Mass" or row["pl_bmassjlim"].strip() not in ("0", "0.0"):
         return False
     if any(to_float(row[k]) is None for k in ("pl_bmassj", "pl_bmassjerr1", "pl_bmassjerr2")):
@@ -93,6 +99,7 @@ def passes(row: dict) -> bool:
 
 
 def main() -> None:
+    """Fetch the PS rows, pick the most precise mass of each planet and write mass_most_precise.csv."""
     text = fetch_ps_rows()
     (HERE / "mass_ps_rows.csv").write_text(text)
     rows = list(csv.DictReader(text.splitlines()))

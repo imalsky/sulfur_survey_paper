@@ -25,6 +25,7 @@ R = [
 
 
 def diff(a, b):
+    """Return -(a - b) with the two errors added in quadrature, or None if either value is missing."""
     if a is None or b is None:
         return None
     s = None if (a[1] is None or b[1] is None) else math.hypot(a[1], b[1])
@@ -32,6 +33,7 @@ def diff(a, b):
 
 
 def f(x):
+    """Format a shift with its error, or a dash if it is not available."""
     if x is None:
         return "     --      "
     return f"{x[0]:+.2f}" + ("" if x[1] is None else f" +- {x[1]:.2f}")

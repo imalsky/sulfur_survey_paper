@@ -1,7 +1,7 @@
 """Fraction of pixels flagged JUMP_DET in the Stage 1 files of WASP-15b, per file and per range of integrations.
 
 usage: jump_flags.py STAGE1_DIR [STAGE1_DIR ...]
-The published files cut the visit at integrations 260 and 520; today's archive files cut it at 230 and 460. So the
+The published files cut the visit at integrations 260 and 520; the archive files cut it at 230 and 460. So the
 ranges are counted over the whole visit: 0-519, and 520-684 (the baseline after the transit).
 """
 
@@ -21,8 +21,10 @@ for folder in sys.argv[1:]:
             flagged = (dq & JUMP_DET) > 0
             per_integration.append(flagged.mean(axis=(1, 2)))
             print(
-                f"{f.name}: {dq.shape[0]} integrations, S_JUMP {head.get('S_JUMP')}, jwst {head.get('CAL_VER')}, {head.get('CRDS_CTX')};"
-                f" pixels flagged JUMP_DET {flagged.mean():.5f}; integrations with any flag {int(flagged.any(axis=(1, 2)).sum())}"
+                f"{f.name}: {dq.shape[0]} integrations, S_JUMP {head.get('S_JUMP')}, "
+                f"jwst {head.get('CAL_VER')}, {head.get('CRDS_CTX')};"
+                f" pixels flagged JUMP_DET {flagged.mean():.5f}; "
+                f"integrations with any flag {int(flagged.any(axis=(1, 2)).sum())}"
             )
     visit = np.concatenate(per_integration)
     print(

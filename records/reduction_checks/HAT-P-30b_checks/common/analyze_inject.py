@@ -23,6 +23,7 @@ SINE_PERIOD_UM = 0.4
 
 
 def stats(delta_ppm: np.ndarray, err_ppm: np.ndarray, wave: np.ndarray) -> dict:
+    """Return the pull, offset, trend and injected-sinusoid statistics of one realisation."""
     w = 1 / err_ppm**2
     off = np.sum(w * delta_ppm) / np.sum(w)
     pull, pull0 = delta_ppm / err_ppm, (delta_ppm - off) / err_ppm
@@ -47,6 +48,7 @@ def stats(delta_ppm: np.ndarray, err_ppm: np.ndarray, wave: np.ndarray) -> dict:
 
 
 def main() -> None:
+    """Analyse every realisation of the test folder given on the command line and write the JSON summary."""
     testdir, out_json = Path(sys.argv[1]), sys.argv[2]
     out = {}
     for det in ("nrs1", "nrs2"):

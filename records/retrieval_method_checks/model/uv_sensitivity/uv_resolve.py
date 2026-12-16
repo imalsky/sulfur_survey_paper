@@ -17,6 +17,7 @@ import e2e_check as E  # noqa: E402
 
 
 def main():
+    """Re-solve one slice of the weighted posterior rows cold under the spec and save the results to an npz."""
     spec_path, run, n, sl, out = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
     t0 = time.time()
     from retrieval_framework.run_setup import load_spec, set_observations

@@ -54,6 +54,7 @@ PUBLISHED_PRODUCT = {4: {"clip_unbinned": "False", "clip_binned": "True", "sigma
 
 
 def newest_run(folder: pathlib.Path) -> pathlib.Path:
+    """Return the newest stage run folder under folder."""
     runs = sorted(folder.glob("S[0-9]_*"), key=lambda p: p.stat().st_mtime)
     if not runs:
         raise FileNotFoundError(f"no stage run folder under {folder}")
@@ -72,6 +73,7 @@ def bins_file(run: pathlib.Path, det: str, grid: str) -> tuple[pathlib.Path, flo
 
 
 def write_control_file(run: pathlib.Path, det: str, stage: int, arm: str, grid: str, ncpu: int) -> tuple[str, str]:
+    """Write the published control file of a stage with the listed changes; return the event label and the folder."""
     label = f"nirspec_WASP-15_{det}"
     source = CONTROL / f"S{stage}_{label}.ecf"
     tag = {1: "", 2: "", 3: f"_{arm}", 4: f"_{arm}_{grid}", 5: f"_{arm}_{grid}"}[stage]
@@ -140,6 +142,7 @@ def restore_whole_frame_background() -> None:
 
 
 def main() -> None:
+    """Run the stage named on the command line."""
     run, det, stage, arm = pathlib.Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), sys.argv[4]
     grid = sys.argv[5] if len(sys.argv) > 5 else ""
     if arm not in ("shipped", "gain", "both") or (stage >= 4 and grid not in SPECTRUM):

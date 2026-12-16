@@ -11,6 +11,7 @@ import run_baseline
 
 
 def main() -> None:
+    """Check that each changed key is in the published control file, then run the stage through run_baseline."""
     stage = int(sys.argv[3])
     changes = dict(setting.split("=", 1) for setting in sys.argv[6:])
     source = (run_baseline.CONTROL / f"S{stage}_nirspec_WASP-15_{sys.argv[2]}.ecf").read_text().splitlines()

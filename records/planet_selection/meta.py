@@ -1,5 +1,6 @@
 """Per-file instrument keywords (ngroups, nints, subarray, date) from the MAST JWST keyword service.
-Writes meta_all.csv for every *ints, rate or cal file (the keyword service holds no uncal rows; the keywords are the same) of the chosen program/observation pairs.
+Writes meta_all.csv for every *ints, rate or cal file of the chosen program/observation pairs (the keyword service
+holds no uncal rows; the keywords are the same).
 """
 
 import csv, json, requests

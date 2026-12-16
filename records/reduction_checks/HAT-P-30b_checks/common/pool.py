@@ -27,11 +27,13 @@ ENV_DEFAULT = {
 
 
 def nlive_active() -> bool:
+    """Return whether the nlive-calib unit, which owns the extra CPUs, is running."""
     r = subprocess.run(["systemctl", "--user", "is-active", "nlive-calib"], capture_output=True, text=True, timeout=30)
     return r.stdout.strip() != "inactive"
 
 
 def main() -> None:
+    """Poll the queue forever, starting each ready task on free CPUs and recording the exit status of finished ones."""
     running: dict[str, tuple[subprocess.Popen, list[int]]] = {}
     while True:
         for tid, (proc, cpus) in list(running.items()):

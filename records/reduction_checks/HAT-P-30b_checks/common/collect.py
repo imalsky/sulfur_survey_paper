@@ -1,11 +1,11 @@
 """Collect the Stage 5 spectra of one test and compare them with the published spectrum and the original run.
 
 usage: collect.py TESTDIR OUT_JSON [OTHER_TESTDIR ...]
-Reads TESTDIR/DET/{white,chunk*}/S5_*/ap4_bg*/S5_emcee_fitparams_*.csv. Arithmetic as driver/compare.py: depth = rp^2 (rp = 50th
-percentile), depth error = 2 rp (84th-16th)/2, weighted mean offset (weights 1/published error^2) removed per
-detector, residuals in published sigma. Also reports the depth change against the original run (HAT-P-30b/) in ppm and
-in units of the original run's error, and any scatter_mult values. Extra TESTDIRs give the change against those runs too
-(for the sampler-noise comparison).
+Reads TESTDIR/DET/{white,chunk*}/S5_*/ap4_bg*/S5_emcee_fitparams_*.csv. Arithmetic as driver/compare.py:
+depth = rp^2 (rp = 50th percentile), depth error = 2 rp (84th-16th)/2, weighted mean offset (weights 1/published
+error^2) removed per detector, residuals in published sigma. Also reports the depth change against the original
+run (HAT-P-30b/) in ppm and in units of the original run's error, and any scatter_mult values. Extra TESTDIRs give
+the change against those runs too (for the sampler-noise comparison).
 """
 
 import glob
@@ -17,7 +17,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PUB = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_{det}.txt"
+PUB = (
+    "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/"
+    "HAT-P-30b_Eureka_R100_{det}.txt"
+)
 ORIG = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/HAT-P-30b/{det}/Stage5/S5_*/ap4_bg*"
 PPM = 1e6
 
@@ -37,10 +40,12 @@ def read_channels(pattern_dirs: list[str], nch: int) -> dict:
 
 
 def run_dirs(testdir: str, det: str) -> list[str]:
+    """Return the sorted Stage 5 result folders of one detector in a test folder."""
     return sorted(glob.glob(f"{testdir}/{det}/chunk*/S5_*/ap4_bg*"))
 
 
 def main() -> None:
+    """Collect the spectra of the test folder given on the command line and write the JSON comparison."""
     testdir, out_json, others = sys.argv[1], sys.argv[2], sys.argv[3:]
     out = {"testdir": testdir}
     for det in ("nrs1", "nrs2"):

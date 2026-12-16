@@ -14,10 +14,12 @@ PLANETS = ("toi1130b", "wasp107b", "wasp39b", "hd209458b", "wasp17b", "tres4b")
 
 
 def co_max(b):
+    """Return the largest C/O allowed by the bound b (a log offset from the baseline C/O)."""
     return CO_BASE * math.exp(b)
 
 
 def main():
+    """Print the bound tables of every planet and the summary of the random prior draws."""
     allmin = []
     rand_rows = []
     for pl in PLANETS:
@@ -85,7 +87,8 @@ def main():
             m = (kz >= lo) & (kz < hi)
             if m.any():
                 print(
-                    f"  lnKzz [{lo},{hi}): n={m.sum()} min {np.nanmin(bs[m]):+.3f} frac<0.24 {np.mean(bs[m] < 0.24):.2f}"
+                    f"  lnKzz [{lo},{hi}): n={m.sum()} min {np.nanmin(bs[m]):+.3f} "
+                    f"frac<0.24 {np.mean(bs[m] < 0.24):.2f}"
                 )
         cert = np.array([r["certified"] for _, r in rand_rows])
         ph = np.array([(r["converged"] or {}).get("bound_photosphere", np.nan) for _, r in rand_rows])

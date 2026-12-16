@@ -17,6 +17,7 @@ VMR_MIN = 1e-12  # the comparison's floor (compare_vul.py)
 
 
 def load(path):
+    """Return the pressure (bar), species names and mixing ratios of a saved steady-state column."""
     with open(path, "rb") as f:
         d = pickle.load(f)
     return np.asarray(d["atm"]["pco"]) / 1e6, list(d["variable"]["species"]), np.asarray(d["variable"]["ymix"])

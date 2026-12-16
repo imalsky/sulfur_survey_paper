@@ -28,6 +28,7 @@ DAY_OFFSET = 2400000.5  # BJD - BMJD
 
 
 def main() -> None:
+    """Compare the target given on the command line with its published spectrum and write the JSON and figure."""
     target = sys.argv[1]
     with open(DRIVER / "targets.toml", "rb") as f:
         table = tomllib.load(f)[target]

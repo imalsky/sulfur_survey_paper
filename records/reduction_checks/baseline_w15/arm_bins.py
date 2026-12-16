@@ -1,4 +1,7 @@
-"""Per-bin depth of each arm minus the published one, from lsq_depths' recipe. usage: arm_bins.py RUN DET ARM [ARM ...]"""
+"""Per-bin depth of each arm minus the published one, from the recipe of lsq_depths.py.
+
+usage: arm_bins.py RUN DET ARM [ARM ...]
+"""
 
 import pathlib, sys, runpy
 import numpy as np

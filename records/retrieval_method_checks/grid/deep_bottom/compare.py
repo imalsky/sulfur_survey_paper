@@ -19,6 +19,7 @@ WL_LO, WL_HI = 1.0, 12.0  # um
 
 
 def mix(d, key):
+    """Return the gas-phase mixing ratios of array `key` in `d`, normalised to sum to 1 in each layer."""
     y = d[key] * d["gas_mask"][None, :]
     return y / y.sum(axis=1, keepdims=True)
 
@@ -31,6 +32,7 @@ def quench_p(p, ratio, ratio_eq):
 
 
 def binned(wl, depth):
+    """Return the bin centres and the mean transit depth in each log-spaced wavelength bin of resolution R_BIN."""
     edges = np.exp(np.arange(np.log(WL_LO), np.log(WL_HI) + 1.0 / R_BIN, 1.0 / R_BIN))
     idx = np.digitize(wl, edges) - 1
     out = np.array([depth[idx == i].mean() if np.any(idx == i) else np.nan for i in range(len(edges) - 1)])
@@ -38,6 +40,7 @@ def binned(wl, depth):
 
 
 def main():
+    """Compare each 10-bar case with its 100-bar partner, write summary.json and print the table."""
     rows = []
     for f10 in sorted((HERE / "res").glob("*_10_*.npz")):
         f100 = Path(str(f10).replace("_10_", "_100_"))
@@ -119,7 +122,8 @@ def main():
 
         print(
             f"{r['case']:34s} {int(r['certified_10'])}/{int(r['certified_100'])}     "
-            f"{r['max_dlog10X_all']:.2f} ({worst:4s}) [{dl[worst_big]:.2f} {worst_big:4s}]  {r['R100_max_abs_ddepth_ppm']:7.2f} ({r['R100_max_at_um']:5.2f})"
+            f"{r['max_dlog10X_all']:.2f} ({worst:4s}) [{dl[worst_big]:.2f} {worst_big:4s}]  "
+            f"{r['R100_max_abs_ddepth_ppm']:7.2f} ({r['R100_max_at_um']:5.2f})"
             f"  {r['R100_rms_ddepth_ppm']:6.2f} {r['native_max_abs_ddepth_ppm']:7.2f}  "
             f"{r['T_10bar_K']:5.0f}/{r['T_100bar_K']:5.0f}  {fq(q['CH4/CO_10']):>7s}|{fq(q['CH4/CO_100']):<7s}"
             f"      {fq(q['NH3_10']):>7s}|{fq(q['NH3_100']):<7s}"

@@ -1,4 +1,5 @@
-"""Queue Stages 1-4 of test 4, second attempt (jwst 1.12.2 with Eureka! v1.0 for Stages 1-2; Eureka! 1.4 for Stages 3-4).
+"""Queue Stages 1-4 of test 4 with Eureka! v1.0 for Stages 1-2 (jwst 1.12.2) and Eureka! 1.4 for Stages 3-4.
+
 usage: mktasks_t4v10.py
 """
 

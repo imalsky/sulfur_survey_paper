@@ -16,11 +16,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PUB = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_{det}.txt"
+PUB = (
+    "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_data/raw/zenodo_23244472/transmission_spectra/"
+    "HAT-P-30b_Eureka_R100_{det}.txt"
+)
 PPM = 1e6
 
 
 def depths(vdir: str, det: str, n: int) -> np.ndarray:
+    """Return the transit depth rp^2 of each of the n channels of one variant and detector."""
     rp = np.full(n, np.nan)
     for f in glob.glob(f"{vdir}/{det}/S5_*/ap4_bg*/S5_*_fitparams_ch*.csv"):
         i = int(re.search(r"_ch(\d+)\.csv", f).group(1))
@@ -32,6 +36,7 @@ def depths(vdir: str, det: str, n: int) -> np.ndarray:
 
 
 def main() -> None:
+    """Write the offset statistics of the variant folders given on the command line to JSON and print a table."""
     out_json, vdirs = sys.argv[1], sys.argv[2:]
     out = {}
     for det in ("nrs1", "nrs2"):
@@ -54,12 +59,14 @@ def main() -> None:
             }
     Path(out_json).write_text(json.dumps(out, indent=1))
     print(
-        f"{'variant':28s} {'det':5s} {'offset_w':>9s} {'offset_m':>9s} {'slope':>8s} {'rms_sig':>8s} {'d_vs_ref':>9s} {'sd_vs_ref':>9s}"
+        f"{'variant':28s} {'det':5s} {'offset_w':>9s} {'offset_m':>9s} {'slope':>8s} "
+        f"{'rms_sig':>8s} {'d_vs_ref':>9s} {'sd_vs_ref':>9s}"
     )
     for v, dd in out.items():
         for det, x in dd.items():
             print(
-                f"{v:28s} {det:5s} {x['offset_weighted_ppm']:9.1f} {x['offset_mean_ppm']:9.1f} {x['slope_ppm_per_um']:8.1f}"
+                f"{v:28s} {det:5s} {x['offset_weighted_ppm']:9.1f} {x['offset_mean_ppm']:9.1f} "
+                f"{x['slope_ppm_per_um']:8.1f}"
                 f" {x['resid_rms_sigma']:8.3f} {x['change_vs_ref_mean_ppm']:9.1f} {x['change_vs_ref_rms_ppm']:9.1f}"
             )
 

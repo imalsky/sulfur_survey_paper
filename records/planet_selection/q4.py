@@ -1,3 +1,5 @@
+"""List the JWST observations of program 3838 from MAST."""
+
 from astroquery.mast import Observations
 
 Observations.TIMEOUT = 60

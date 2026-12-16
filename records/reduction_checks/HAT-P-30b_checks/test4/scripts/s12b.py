@@ -18,6 +18,7 @@ TOP = T4 / "HAT-P-30b"
 
 
 def fill(text: str, **kv: str) -> str:
+    """Set each given key of an ECF text to its value, requiring exactly one matching line per key."""
     for key, val in kv.items():
         text, n = re.subn(rf"^{key}\s+\S+", f"{key} {val}", text, flags=re.M)
         if n != 1:
@@ -26,6 +27,7 @@ def fill(text: str, **kv: str) -> str:
 
 
 def main() -> None:
+    """Write the Stage 1 or Stage 2 control file named on the command line and run that stage."""
     det, stage = sys.argv[1], int(sys.argv[2])
     ecfdir = TOP / "ecf" / det
     ecfdir.mkdir(parents=True, exist_ok=True)

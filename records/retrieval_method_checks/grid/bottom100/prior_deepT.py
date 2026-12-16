@@ -12,6 +12,7 @@ F = 0.25
 
 
 def guillot(p_bar, g, kappa, gamma, Tint, Tirr):
+    """Return the Guillot temperature (K) at pressure p_bar (bar) for the given gravity, opacity and temperatures."""
     tau = p_bar * 1e6 * kappa / g
     s3 = np.sqrt(3.0)
     fac = 2.0 / 3.0 + 1.0 / (gamma * s3) + (gamma / s3 - 1.0 / (gamma * s3)) * np.exp(-gamma * tau * s3)

@@ -10,6 +10,7 @@ import numpy as np
 
 
 def read(path):
+    """Read one archive spectra table into an array of its first five columns, with nulls as NaN."""
     rows = []
     for line in open(path):
         if line.startswith(("\\", "|")) or not line.strip():
@@ -19,6 +20,7 @@ def read(path):
 
 
 def mean(depth, err, sel):
+    """Return the inverse-variance weighted mean of the selected depths and its error."""
     w = 1.0 / err[sel] ** 2
     return np.sum(w * depth[sel]) / np.sum(w), np.sqrt(1.0 / np.sum(w))
 

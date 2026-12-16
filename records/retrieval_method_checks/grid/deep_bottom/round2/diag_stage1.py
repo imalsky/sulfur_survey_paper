@@ -15,6 +15,7 @@ import run_case2 as RC  # noqa: E402
 
 
 def main():
+    """Run stage 1 of one column, print where it ended and which cells are negative, and save its exit state."""
     planet, bottom, case = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     from retrieval_framework import config_schema as C
     from retrieval_framework.run_setup import export_runtime, load_spec

@@ -15,6 +15,7 @@ PROFILE_CHANGE = 0.01  # a column whose optimal-to-box flux ratio moves by more 
 
 
 def load(name):
+    """Read the optimal and box spectra and the median frame of one variant's Stage 3 file."""
     hits = glob.glob(f"{grid}/{name}/data/inhouse_reductions/{target}/{det}/Stage3/S3_*/ap*/*SpecData.h5")
     if len(hits) != 1:
         raise SystemExit(f"{name}: expected one SpecData file, found {len(hits)}")

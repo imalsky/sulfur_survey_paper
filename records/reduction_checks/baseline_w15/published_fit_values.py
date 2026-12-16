@@ -26,6 +26,7 @@ SCALE = [1e-3, 1e-2, 1e-2, 1e-4, 1e-2, 1e-2]
 
 
 def transit(p, time):
+    """Return the batman light curve at times time for parameters p = (rp, a/R*, inclination, t0, u1, u2)."""
     q = batman.TransitParams()
     q.rp, q.a, q.inc, q.t0, u1, u2 = p
     q.per, q.ecc, q.w, q.limb_dark, q.u = PERIOD, 0.0, 90.0, "quadratic", [u1, u2]
@@ -67,15 +68,19 @@ with h5py.File(RECORD / "light_curves_and_models" / "Eureka_r1" / f"Eureka_WASP-
         d = (rp**2 - published) * PPM
         print(f"{det} {grid}: {rp.size} bins; worst misfit of a recovered model {misfit.max() * PPM:.3f} ppm")
         print(
-            f"  depth from the stored models minus the published table: mean {d.mean():.2f} ppm, largest {np.abs(d).max():.2f} ppm"
+            f"  depth from the stored models minus the published table: mean {d.mean():.2f} ppm, "
+            f"largest {np.abs(d).max():.2f} ppm"
             f" ({np.abs(d / (error * PPM)).max():.3f} of the published error)"
         )
         print(
-            f"  a/R* {a.min():.4f} to {a.max():.4f}; inclination {inc.min():.4f} to {inc.max():.4f}; t0 {t0.min():.6f} to {t0.max():.6f}"
+            f"  a/R* {a.min():.4f} to {a.max():.4f}; inclination {inc.min():.4f} to {inc.max():.4f}; "
+            f"t0 {t0.min():.6f} to {t0.max():.6f}"
         )
         print(
-            f"  u1 minus our ExoTiC-LD u1: median {np.median(u1 - limb[:, 0]):+.4f}, largest {np.abs(u1 - limb[:, 0]).max():.4f}"
+            f"  u1 minus our ExoTiC-LD u1: median {np.median(u1 - limb[:, 0]):+.4f}, "
+            f"largest {np.abs(u1 - limb[:, 0]).max():.4f}"
         )
         print(
-            f"  u2 minus our ExoTiC-LD u2: median {np.median(u2 - limb[:, 1]):+.4f}, largest {np.abs(u2 - limb[:, 1]).max():.4f}, scatter {np.std(u2 - limb[:, 1]):.4f}"
+            f"  u2 minus our ExoTiC-LD u2: median {np.median(u2 - limb[:, 1]):+.4f}, "
+            f"largest {np.abs(u2 - limb[:, 1]).max():.4f}, scatter {np.std(u2 - limb[:, 1]):.4f}"
         )

@@ -10,6 +10,7 @@ for n in sorted({r["pl_name"] for r in rows}):
     rs = [r for r in rows if r["pl_name"] == n and r["pl_ratdor"] and r["pl_ratdorerr1"] and r["pl_ratdorerr2"]]
 
     def frac(r):
+        """Return the mean fractional error of a/R* of a PS row."""
         return 0.5 * (float(r["pl_ratdorerr1"]) - float(r["pl_ratdorerr2"])) / float(r["pl_ratdor"])
 
     rs.sort(key=lambda r: r["pl_pubdate"], reverse=True)

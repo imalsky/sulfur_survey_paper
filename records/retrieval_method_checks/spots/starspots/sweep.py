@@ -3,7 +3,10 @@
 import re
 import sys
 
-TERMS = r"[Ss]pot|[Ff]acul|heterogeneit|[Ss]tellar[- ]contam|contaminat\w+ (from|by|of) (the )?(star|stellar|unocculted|host)|TLS|[Ss]tellar activ|active region|activity|Rackham et|unocculted"
+TERMS = (
+    r"[Ss]pot|[Ff]acul|heterogeneit|[Ss]tellar[- ]contam|contaminat\w+ (from|by|of) (the )?"
+    r"(star|stellar|unocculted|host)|TLS|[Ss]tellar activ|active region|activity|Rackham et|unocculted"
+)
 text = re.sub(r"\s+", " ", open(sys.argv[1], errors="replace").read())
 window = int(sys.argv[2]) if len(sys.argv) > 2 else 280
 print(f"# {sys.argv[1]}: {len(text)} chars")

@@ -21,6 +21,7 @@ watch = [int(c) for c in sys.argv[4:]]
 
 
 def load(name):
+    """Read the spectra, masks and median frame of one variant's Stage 3 file."""
     hits = glob.glob(f"{grid}/{name}/data/inhouse_reductions/{target}/{det}/Stage3/S3_*/ap*/*SpecData.h5")
     if len(hits) != 1:
         raise SystemExit(f"{name}: expected one SpecData file, found {len(hits)}")
@@ -29,6 +30,7 @@ def load(name):
 
 
 def columns(d, in_tr, out_tr):
+    """Per column: scatter, depth, depth error, optimal-to-box flux ratio and whether the column is fully masked."""
     flux = np.where(d["optmask"].astype(bool), np.nan, d["optspec"].astype(float))
     norm = flux / np.nanmedian(flux[out_tr], axis=0)
     step = np.diff(norm[out_tr], axis=0)

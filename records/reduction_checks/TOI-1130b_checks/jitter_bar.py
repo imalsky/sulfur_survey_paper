@@ -37,7 +37,8 @@ for det, pub_file in zip(("nrs1", "nrs2"), sys.argv[2:4]):
     d_pub = rp_pub**2
     e_pub = rp_pub * (pub["rp/rs_err_low"] + pub["rp/rs_err_hih"]).to_numpy()[idx]
     print(
-        f"{det}: our errors without the fitted multiplier over the tabulated errors: median {np.median(e_ours / mult / e_pub):.2f}"
+        f"{det}: our errors without the fitted multiplier over the tabulated errors: "
+        f"median {np.median(e_ours / mult / e_pub):.2f}"
     )
     for label, scale in (("as tabulated", 1.0), (f"x sqrt({PUBLISHED_REDUCED_CHI2})", np.sqrt(PUBLISHED_REDUCED_CHI2))):
         sigma = np.hypot(e_ours, scale * e_pub)

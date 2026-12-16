@@ -1,4 +1,6 @@
-"""WASP-15b, Stages 4 and 5 with the binned clip that reproduces the published masks (3 sigma, box of 5, no unbinned clip).
+"""WASP-15b, Stages 4 and 5 with the binned clip that reproduces the published masks.
+
+The clip is 3 sigma with a box of 5, and there is no unbinned clip.
 
 usage: sig3.py RUN_DIR {4|5} DET
 The record's Stage 4 files say 5 sigma (and an unbinned clip with a box of 20 on NRS2); the published light curves
@@ -15,6 +17,7 @@ LABEL = f"nirspec_WASP-15_{det}"
 
 
 def copy_with(changes: dict[str, str]) -> str:
+    """Copy the shipped control files of the stage with the given keys changed; return the new folder."""
     source = run / "ecf" / det / f"s{stage}_shipped_R100"
     target = run / "ecf" / det / f"s{stage}_sig3_R100"
     target.mkdir(parents=True, exist_ok=True)

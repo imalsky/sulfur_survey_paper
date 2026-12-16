@@ -62,7 +62,10 @@ VISITS = [
 
 
 def query(instrument: str, program: int, obs: int) -> list[dict]:
-    """Rows of the MAST keyword service for one program and observation; each program/obs is zero-padded as MAST stores it."""
+    """Rows of the MAST keyword service for one program and observation.
+
+    Each program and observation number is tried zero-padded, as MAST stores it, and as a plain number.
+    """
     params = {
         "columns": COLUMNS,
         "filters": [
@@ -112,6 +115,7 @@ def segment_table(data: list[dict], instrument: str) -> dict[tuple[str, str], di
 
 
 def main() -> None:
+    """Query every visit and write nints_per_file.csv beside this script; `probe` lists product types instead."""
     probe = len(sys.argv) > 1 and sys.argv[1] == "probe"
     rows_out = []
     for planet, prog, obs, inst, mode in VISITS:

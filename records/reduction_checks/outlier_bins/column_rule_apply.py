@@ -1,6 +1,6 @@
 """Change the Stage 4 column masking of one driver copy: m7 (Eureka! default test) or m7dq (that, plus DQ columns).
 
-usage: apply.py DRIVER_DIR m7|m7dq [DQ_LIST XLO XHI]
+usage: column_rule_apply.py DRIVER_DIR m7|m7dq [DQ_LIST XLO XHI]
 DQ_LIST is the output of static_dq_columns.py; its columns inside [XLO, XHI) are widened by one column each side.
 """
 
@@ -14,6 +14,7 @@ text = path.read_text()
 
 
 def sub(old: str, new: str) -> None:
+    """Replace the one occurrence of a string in the control file text, or stop if it is not found once."""
     global text
     if text.count(old) != 1:
         raise SystemExit(f"{path}: expected one {old!r}, found {text.count(old)}")

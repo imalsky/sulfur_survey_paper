@@ -16,6 +16,7 @@ from vulcan_forward import constants, exojax_rt, interp_map
 
 
 def main() -> None:
+    """Compare the 67-layer and 68-layer RT grids on the saved column and write rt_bottom_control.npz."""
     t0 = time.time()
     col = np.load(m.HERE / "column.npz")
     chem = m.vc.build_chem_model(m.PROFILE, chem_extras=("s_o",))  # for sidx and masses; no solve

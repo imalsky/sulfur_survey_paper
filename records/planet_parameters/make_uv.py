@@ -1,3 +1,11 @@
+"""Assign each host star the MUSCLES spectrum with the nearest effective temperature.
+
+Reads `downloads/muscles/urls.txt` and `pscomppars.csv` in the hosts_params folder of the vulcan-retrieval scratch
+(set by `D`). Writes `muscles_stars.csv` (the MUSCLES stars with their Teff and source) and `uv_assignment.csv`
+(each host's chosen star, the runner-up and the margin in K) there. A host that is itself in the MUSCLES list
+keeps its own spectrum.
+"""
+
 import csv, os
 
 D = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_decisions/hosts_params"
@@ -79,6 +87,7 @@ out.writerow(
 
 
 def nearest(T, key):
+    """Return the MUSCLES stars sorted by the distance of their key value from the temperature T."""
     r = sorted(S, key=lambda x: abs(key(x) - T))
     return r
 
@@ -122,5 +131,7 @@ for r in rows:
         if lit[0] != a[0]:
             flag += f" [lit-Teff nearest: {lit[0]}]"
     print(
-        f"{host:10s} {T:6.0f} -> {a[0]:18s} {a[3]:5d} {kind:8s} d={a[3] - T:+6.0f}  runner-up {ru[0] if kind == 'nearest' else '':14s} {ru[3] - T if kind == 'nearest' else 0:+6.0f} margin={m if m != '' else ''}{flag}"
+        f"{host:10s} {T:6.0f} -> {a[0]:18s} {a[3]:5d} {kind:8s} d={a[3] - T:+6.0f}  "
+        f"runner-up {ru[0] if kind == 'nearest' else '':14s} "
+        f"{ru[3] - T if kind == 'nearest' else 0:+6.0f} margin={m if m != '' else ''}{flag}"
     )

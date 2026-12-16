@@ -18,5 +18,6 @@ t = pd.read_csv(sorted(found)[-1]).set_index("Parameter")
 rp = float(t.loc["rp", "50th"])
 err = 0.5 * (float(t.loc["rp", "84th"]) - float(t.loc["rp", "16th"]))
 print(
-    f"bin {edges[k, 0]:.4f}-{edges[k, 1]:.4f} um: {rp**2 * 1e6:.0f} +- {2 * rp * err * 1e6:.0f} ppm ({len(found)} fit file)"
+    f"bin {edges[k, 0]:.4f}-{edges[k, 1]:.4f} um: {rp**2 * 1e6:.0f} +- {2 * rp * err * 1e6:.0f} ppm "
+    f"({len(found)} fit file)"
 )

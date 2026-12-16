@@ -15,6 +15,7 @@ SKIP = ("WFC3", "Photometry", "photometric", "MIRI", "NIRCam", "NIRISS")
 
 
 def defaults(root: pathlib.Path, stage: int) -> dict[str, str]:
+    """Return the getattr defaults of the non-excluded functions of one stage's meta file, as source text."""
     out: dict[str, str] = {}
     tree = ast.parse((root / META[stage]).read_text())
     for func in (n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)):

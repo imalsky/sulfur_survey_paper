@@ -39,6 +39,7 @@ T_CHEM_MAX_K = 6000.0  # top of the NASA-9 upper segment
 
 
 def main():
+    """Solve the cases of one planet at the chosen chemistry bottom and save one npz per case."""
     ap = argparse.ArgumentParser()
     ap.add_argument("planet", choices=sorted(PLANETS))
     ap.add_argument("bottom", type=int, choices=[10, 100, 1000])

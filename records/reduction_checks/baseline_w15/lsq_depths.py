@@ -28,6 +28,7 @@ FREE_U2 = {"nrs1": True, "nrs2": False}
 
 
 def depths(det: str, time: np.ndarray, flux: np.ndarray, limb: np.ndarray) -> np.ndarray:
+    """Return the depth of every light curve in flux from the least-squares fit recipe for detector det."""
     a, inc, t0 = ORBIT[det]
     out = []
     for lc, (u1, u2) in zip(flux, limb):
@@ -67,6 +68,7 @@ with h5py.File(RECORD / "light_curves_and_models" / "Eureka_r1" / f"Eureka_WASP-
 
 
 def report(label: str, det: str, d: np.ndarray) -> None:
+    """Print how depths d differ from the published table: mean, rms, |diff|/err, and the pass-bar form."""
     error = 0.5 * (err_lo[rows[det]] + err_hi[rows[det]])
     diff = d - depth[rows[det]]
     z = np.abs(diff / error)
@@ -78,7 +80,8 @@ def report(label: str, det: str, d: np.ndarray) -> None:
     bar = np.abs(left) / (np.sqrt(2) * error)
     slope = np.polyfit(centre[rows[det]], left, 1, w=1 / error)[0]
     print(
-        f"{'':22s}       after one constant offset: median |resid| {np.median(bar):.3f}, beyond 2: {np.mean(bar > 2):.2f},"
+        f"{'':22s}       after one constant offset: median |resid| {np.median(bar):.3f}, "
+        f"beyond 2: {np.mean(bar > 2):.2f},"
         f" slope {slope * PPM:+.1f} ppm/um"
     )
 

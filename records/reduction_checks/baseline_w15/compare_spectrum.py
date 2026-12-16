@@ -32,6 +32,7 @@ published = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 
 
 def ours(det: str, arm: str) -> tuple[np.ndarray, np.ndarray]:
+    """Return the fitted depth and its error of every bin, from the newest Stage 5 run of one arm and detector."""
     folder = sorted((run / det / f"Stage5_{arm}_{grid}").glob("S5_*/ap*"), key=lambda p: p.stat().st_mtime)[-1]
     depths, errors = [], []
     for f in sorted(folder.glob("S5_emcee_fitparams_ch*.csv")):
@@ -53,7 +54,8 @@ for spec in arms:
             raise SystemExit(f"{arm} {det}: {d.size} fitted bins, {pd_.size} published")
         z = (d - pd_) / pe
         print(
-            f"{arm:9s} {det:5s} {d.size:4d}  {np.mean(d - pd_) * PPM:13.1f}   {np.median(np.abs(z)):18.3f} {np.abs(z).max():5.2f}"
+            f"{arm:9s} {det:5s} {d.size:4d}  {np.mean(d - pd_) * PPM:13.1f}   "
+            f"{np.median(np.abs(z)):18.3f} {np.abs(z).max():5.2f}"
             f"   {np.mean(np.abs(z) > 1):14.2f}   {np.median(e / pe):19.3f}"
         )
         # the survey's pass bar: one constant offset removed, both errors in quadrature
@@ -62,6 +64,7 @@ for spec in arms:
         offset = np.sum(weight * (d - pd_)) / np.sum(weight)
         resid = np.abs(d - offset - pd_) / sigma
         print(
-            f"{'':15s} pass-bar form: offset {offset * PPM:+.1f} ppm, median |resid| {np.median(resid):.3f} (limit 0.5),"
+            f"{'':15s} pass-bar form: offset {offset * PPM:+.1f} ppm, "
+            f"median |resid| {np.median(resid):.3f} (limit 0.5),"
             f" beyond 2 sigma {np.mean(resid > 2):.2f} (limit 0.05), error ratio {np.median(e / pe):.3f} (0.7 to 1.4)"
         )

@@ -1,3 +1,8 @@
+"""Select the needed columns, and every `*_reflink` column, of the Archive PS composite table.
+
+Reads `downloads/nasa/all.csv`, writes `pscomppars.csv`, and prints the requested columns that are missing.
+"""
+
 import csv
 
 src = "downloads/nasa/all.csv"

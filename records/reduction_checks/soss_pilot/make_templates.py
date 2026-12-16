@@ -112,6 +112,7 @@ EPF_ROWS = [
 
 
 def edit(text: str, changes: list) -> str:
+    """Set each changed key (and the path keys) in a demo control file's text, appending keys it lacks."""
     lines = text.splitlines()
     for key, value, _ in changes + [(k, v, "") for k, v in PATHS.items()]:
         hit = [i for i, line in enumerate(lines) if line.split() and line.split()[0] == key]
@@ -127,6 +128,7 @@ def edit(text: str, changes: list) -> str:
 
 
 def main() -> None:
+    """Write one edited control template per stage and the settings_changed.csv table."""
     OUT.mkdir(exist_ok=True)
     rows = []
     for (stage, demo), changes in CHANGES.items():

@@ -55,6 +55,7 @@ cache = {}
 
 
 def products_for(obsids):
+    """Return the MAST product-list rows of the given observation ids, queried 20 at a time."""
     res = []
     ids = [str(i) for i in obsids]
     for i in range(0, len(ids), 20):
@@ -63,6 +64,7 @@ def products_for(obsids):
 
 
 def want(name):
+    """Return True if the file name is an uncal, rateints or calints product."""
     return name.endswith(("_uncal.fits", "_rateints.fits", "_calints.fits"))
 
 

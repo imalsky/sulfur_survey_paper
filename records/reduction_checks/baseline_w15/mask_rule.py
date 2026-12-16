@@ -14,6 +14,7 @@ REC = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra"
 
 
 def clip_outliers(data, mask, sigma, box_width, maxiters=10):
+    """Return the outlier mask of a binned clip: points beyond sigma from a box-smoothed curve, repeated."""
     data = np.ma.masked_where(mask, np.ma.masked_invalid(np.ma.copy(data)))
     kernel = Box1DKernel(box_width)
     outliers = np.zeros(data.shape, dtype=bool)
@@ -36,8 +37,11 @@ with h5py.File(REC / "light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_ligh
 pub = np.logical_not(fp > 0)
 whole = pub.all(axis=0)
 print(
-    f"{det}: published masks {pub.sum()} points; {whole.sum()} integrations are masked in every bin (time is NaN at {np.isnan(time).sum()});"
-    f" outside those: {pub[:, np.logical_not(whole)].sum()} points, {pub[:, :520][:, np.logical_not(whole[:520])].sum()} in segments 1-2 and {pub[:, 520:][:, np.logical_not(whole[520:])].sum()} in segment 3"
+    f"{det}: published masks {pub.sum()} points; "
+    f"{whole.sum()} integrations are masked in every bin (time is NaN at {np.isnan(time).sum()});"
+    f" outside those: {pub[:, np.logical_not(whole)].sum()} points, "
+    f"{pub[:, :520][:, np.logical_not(whole[:520])].sum()} in segments 1-2 and "
+    f"{pub[:, 520:][:, np.logical_not(whole[520:])].sum()} in segment 3"
 )
 print("  whole integrations masked:", np.flatnonzero(whole).tolist())
 f = sorted((run / det / f"Stage3_{arm}").glob("S3_*/ap*/*SpecData.h5"), key=lambda p: p.stat().st_mtime)[-1]
@@ -52,6 +56,8 @@ for sigma, box in ((5, 5), (5, 20), (4, 5), (3.5, 5), (3, 5), (3, 20), (2.5, 5))
     ours = np.array([clip_outliers(lc.data, np.ma.getmaskarray(lc), sigma, box) for lc in lcs])
     both = (ours & pub)[:, keep].sum()
     print(
-        f"  sigma {sigma:3.1f} box {box:2d}: we mask {ours[:, keep].sum():4d} ({ours[:, :520][:, keep[:520]].sum():3d} + {ours[:, 520:][:, keep[520:]].sum():3d});"
-        f" in common with published {both:4d}; only ours {(ours & np.logical_not(pub))[:, keep].sum():4d}; only published {(pub & np.logical_not(ours))[:, keep].sum():4d}"
+        f"  sigma {sigma:3.1f} box {box:2d}: we mask {ours[:, keep].sum():4d} "
+        f"({ours[:, :520][:, keep[:520]].sum():3d} + {ours[:, 520:][:, keep[520:]].sum():3d});"
+        f" in common with published {both:4d}; only ours {(ours & np.logical_not(pub))[:, keep].sum():4d}; "
+        f"only published {(pub & np.logical_not(ours))[:, keep].sum():4d}"
     )

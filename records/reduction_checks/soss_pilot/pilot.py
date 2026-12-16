@@ -77,6 +77,7 @@ STAGE_FUNCS = {
 
 
 def newest(topdir: Path, folder: str) -> str:
+    """Return the newest Eureka! output folder under topdir/folder, relative to topdir, with a trailing slash."""
     runs = sorted(glob.glob(str(topdir / folder / "S*_*")), key=os.path.getmtime)
     if not runs:
         raise FileNotFoundError(f"no output under {topdir / folder}")
@@ -84,15 +85,18 @@ def newest(topdir: Path, folder: str) -> str:
 
 
 def render(name: str, values: dict, out: Path) -> None:
+    """Fill the $name fields of a template with the given values and write the result to out."""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(string.Template((TEMPLATES / name).read_text()).substitute(values))
 
 
 def grid_file(visit: str, grid: str, order: int) -> Path:
+    """Return the path of the bin-edge file of a published grid."""
     return PUB / f"{visit}_{grid}_o{order}_bins.txt"
 
 
 def run_eureka(stage: int, label: str, ecf_dir: Path) -> None:
+    """Run one Eureka! stage on the control files in ecf_dir and print its wall time."""
     import importlib
 
     mod, func = STAGE_FUNCS[stage]
@@ -102,6 +106,7 @@ def run_eureka(stage: int, label: str, ecf_dir: Path) -> None:
 
 
 def stage(visit: str, n: int) -> None:
+    """Render the control file of Stage n for a visit and run it."""
     topdir = DATA / visit
     inputdir = "uncal/" if n == 1 else newest(topdir, f"Stage{n - 1}")
     ecf_dir = HERE / "ecf" / visit / f"s{n}"
@@ -114,6 +119,7 @@ def stage(visit: str, n: int) -> None:
 
 
 def s4(visit: str, grid: str, order: int) -> None:
+    """Render the Stage 4 control file for one grid and order, and run it."""
     v, topdir = VISITS[visit], DATA / visit
     edges = np.loadtxt(grid_file(visit, grid, order))
     ecf_dir = HERE / "ecf" / visit / f"s4_{grid}_o{order}"
@@ -164,6 +170,7 @@ def ld(visit: str, grid: str, order: int) -> None:
 
 
 def lc_file(topdir: Path, grid: str, order: int) -> str:
+    """Return the path of the one Stage 4 light-curve file of the newest run for a grid and order."""
     found = glob.glob(str(topdir / newest(topdir, f"Stage4_{grid}_o{order}") / "*" / "S4_*_LCData.h5"))
     if len(found) != 1:
         raise FileNotFoundError(f"expected one LCData file, found {found}")
@@ -171,6 +178,7 @@ def lc_file(topdir: Path, grid: str, order: int) -> str:
 
 
 def render_s5(visit: str, grid: str, order: int, tag: str, skip: list, fit: dict, nsteps: int, nburn: int) -> Path:
+    """Render the Stage 5 control and fit-parameter files for one process and return their folder."""
     v, topdir = VISITS[visit], DATA / visit
     ecf_dir = HERE / "ecf" / visit / f"s5_{tag}"
     values = dict(
@@ -193,6 +201,7 @@ def render_s5(visit: str, grid: str, order: int, tag: str, skip: list, fit: dict
 
 
 def launch(cmds: list, logdir: Path, name: str, first_cpu: int = 0) -> None:
+    """Run each command pinned to one CPU of CPUS, write its log, and raise if any command fails."""
     logdir.mkdir(parents=True, exist_ok=True)
     procs = []
     for k, cmd in enumerate(cmds):
@@ -212,6 +221,7 @@ def launch(cmds: list, logdir: Path, name: str, first_cpu: int = 0) -> None:
 
 
 def white(visit: str, order: int) -> None:
+    """Fit the white light curve of one order with the orbit free and write its orbit_o<order>.json."""
     import h5py
 
     v, topdir = VISITS[visit], DATA / visit
@@ -275,6 +285,7 @@ def white(visit: str, order: int) -> None:
 
 
 def s5(visit: str, grid: str, order: int, nsteps: int, nburn: int, variant: str = "") -> None:
+    """Fit every channel of a grid with the orbit fixed to the white fit, split over CPUS processes."""
     topdir = DATA / visit
     o = json.loads((topdir / f"orbit_o{order}.json").read_text())
     fit = dict(
@@ -308,6 +319,7 @@ def s5(visit: str, grid: str, order: int, nsteps: int, nburn: int, variant: str 
 
 
 def s5chunk(ecf_dir: str, label: str, seed: str) -> None:
+    """Run one Stage 5 process with a fixed random seed."""
     np.random.seed(int(seed))  # Eureka! draws its walker start positions from numpy's global generator
     from eureka.S5_lightcurve_fitting.s5_fit import fitlc
 
@@ -315,6 +327,7 @@ def s5chunk(ecf_dir: str, label: str, seed: str) -> None:
 
 
 def main() -> None:
+    """Dispatch the command line to the step named by its arguments."""
     a = sys.argv[1:]
     if a[0] == "s5chunk":
         s5chunk(*a[1:4])

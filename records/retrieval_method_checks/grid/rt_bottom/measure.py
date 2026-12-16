@@ -51,6 +51,7 @@ PROFILE = {
 
 
 def git_state(path: Path) -> str:
+    """Return the HEAD commit and the modified tracked files of the git repository at `path`."""
     git = ["git", "--no-optional-locks", "-C", str(path)]
     head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True)
     st = subprocess.run([*git, "status", "--porcelain", "-uno"], capture_output=True, text=True)
@@ -75,7 +76,8 @@ def load_bins() -> dict[str, np.ndarray]:
     keep &= ~fine
     print(
         f"[bins] {n_window} centres in {WL_LO_UM}-{WL_HI_UM} um ({whole} wholly inside); "
-        f"dropped {int(fine.sum())} finer than R {MAX_BIN_R:g} at {np.round(wl[fine], 4).tolist()}; kept {int(keep.sum())}"
+        f"dropped {int(fine.sum())} finer than R {MAX_BIN_R:g} at {np.round(wl[fine], 4).tolist()}; "
+        f"kept {int(keep.sum())}"
     )
     edge = keep & ~((lo >= WL_LO_UM) & (hi <= WL_HI_UM))
     print(f"[bins] kept bins not wholly inside the window: {np.round(wl[edge], 4).tolist()}")
@@ -115,6 +117,7 @@ def deepest_bottom(p_chem: np.ndarray) -> float:
 
 
 def main() -> None:
+    """Compute the binned transit depth with the 7 bar and the deepest admissible RT bottom and write rt_bottom.npz."""
     t0 = time.time()
     print(f"[git] vulcan-forward {git_state(REPO.parent / 'vulcan-forward')}")
     print(f"[git] vulcan-retrieval {git_state(REPO)}")

@@ -1,6 +1,7 @@
-"""run_case2.py with the 1000-bar configs of WASP-39b and TrES-4b added (run_case2.py was in use when they were made).
+"""Run run_case2.py with the 1000-bar configs of WASP-39b and TrES-4b added to its planet table.
 
-Usage (from the vulcan-retrieval root): python scratch/deep_bottom/round2/run_extra1000.py {w39b,tres4b} 1000 --cases ...
+Usage (from the vulcan-retrieval root):
+    python scratch/deep_bottom/round2/run_extra1000.py {w39b,tres4b} 1000 --cases ...
 """
 
 import sys

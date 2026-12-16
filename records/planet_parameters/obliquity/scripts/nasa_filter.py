@@ -1,3 +1,5 @@
+"""Print the obliquity columns of the Archive PS table for the sample planets. Usage: nasa_filter.py <ps_table.csv>."""
+
 import csv, re, sys
 
 names = [

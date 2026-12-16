@@ -27,6 +27,7 @@ import _artifact
 
 
 def binned_depth(chem, rt, constants, interp_map):
+    """Solve the baseline column and return the RT wavelengths (um, ascending) and transit depths."""
     import jax.numpy as jnp
 
     to_art = interp_map.make_to_art(chem.p_bar, rt.p_art_bar)
@@ -47,6 +48,7 @@ def binned_depth(chem, rt, constants, interp_map):
 
 
 def main() -> int:
+    """Solve the case with the model top one decade lower and compare the binned depth with the case's."""
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True, help="the run specification whose case to test")

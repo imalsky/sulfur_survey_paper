@@ -1,4 +1,4 @@
-"""Print every setting that differs between the baseline.s Eureka! control files and the survey.s templates.
+"""Print every setting that differs between the baseline's Eureka! control files and the survey's templates.
 
 usage: template_differences.py THEIR_DIR OUR_TEMPLATE_DIR LABEL    (LABEL as in S3_LABEL_nrs1.ecf)
 Each line is one rung of the baseline ladder. "<absent>" means the file does not set the key, so the default of
@@ -46,6 +46,7 @@ SKIP = {
 
 
 def read(path):
+    """Return the key-value settings of a control file as a dict of strings."""
     out = {}
     for line in pathlib.Path(path).read_text(errors="ignore").splitlines():
         line = line.split("#")[0].strip()

@@ -52,6 +52,7 @@ def load_settings(target: str, detector: str) -> dict:
 
 
 def dir_bytes(path: Path) -> int:
+    """Return the total size in bytes of the files under a folder."""
     total = 0
     for root, _, files in os.walk(path):
         for name in files:
@@ -97,6 +98,7 @@ def write_bins(s: dict, topdir: Path) -> tuple[str, float, float]:
 
 
 def newest_dir(topdir: Path, detector: str, stage: int) -> str:
+    """Return the newest output folder of a stage, relative to topdir, with a trailing slash."""
     runs = sorted(glob.glob(str(topdir / detector / f"Stage{stage}" / f"S{stage}_*")), key=os.path.getmtime)
     if not runs:
         raise FileNotFoundError(f"no Stage {stage} output under {topdir / detector}; run stage {stage} first")
@@ -104,6 +106,7 @@ def newest_dir(topdir: Path, detector: str, stage: int) -> str:
 
 
 def render(s: dict, stage: int, topdir: Path, ecf_dir: Path) -> None:
+    """Fill the Eureka! control file (and the Stage 5 fit-parameter file) of one stage from the settings."""
     det = s["detector"]
     values = dict(s, topdir=str(topdir) + "/", ncpu=s["ncpu"], outputdir=f"{det}/Stage{stage}/")
     values["inputdir"] = s["uncal_dir"] + "/" if stage == 1 else newest_dir(topdir, det, stage - 1)
@@ -131,6 +134,7 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path) -> None:
 
 
 def run_stage(s: dict, stage: int, topdir: Path, ecf_dir: Path, log_path: Path) -> None:
+    """Run one Eureka! stage and append its wall time and peak disk use to the stage log."""
     import importlib
 
     if stage == 4:
@@ -178,6 +182,7 @@ def run_stage(s: dict, stage: int, topdir: Path, ecf_dir: Path, log_path: Path) 
 
 
 def main() -> None:
+    """Render and run the stages given on the command line for one target and detector."""
     ap = argparse.ArgumentParser()
     ap.add_argument("target")
     ap.add_argument("detector")

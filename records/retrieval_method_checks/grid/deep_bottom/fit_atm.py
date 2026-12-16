@@ -2,7 +2,8 @@
 
 Usage (from the vulcan-retrieval root): python scratch/deep_bottom/fit_atm.py
 The file's 110 rows are kept as they are; 11 rows are added below 10 bar at the file's own spacing, with T from the
-Guillot profile that best reproduces the file (shifted to meet its deepest row) and Kzz 1e9 cm^2/s, the file's constant value.
+Guillot profile that best reproduces the file (shifted to meet its deepest row) and Kzz 1e9 cm^2/s, the file's
+constant value.
 """
 
 import itertools
@@ -19,6 +20,7 @@ N_EXTRA = 11
 
 
 def main():
+    """Fit a Guillot profile to each case's atmosphere file and write the file extended to 100 bar."""
     for case, spec_name in CASES.items():
         cfg = load_spec(f"runs/survey/{spec_name}.yaml").cfg
         if case == "w107b":
@@ -60,7 +62,8 @@ def main():
         rows = [f"{p * 1e6:.4E}\t{t:.1f}\t 1.000E+09" for p, t in zip(p_new, T_new)]
         out.write_text("\n".join(lines[:2] + rows + lines[2:]) + "\n")
         print(
-            f"{case}: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: max|dT| {err:.1f} K; "
+            f"{case}: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: "
+            f"max|dT| {err:.1f} K; "
             f"added {p_new[-1]:.3g}-{p_new[0]:.3g} bar, T {T_new[-1]:.0f}-{T_new[0]:.0f} K -> {out}"
         )
 

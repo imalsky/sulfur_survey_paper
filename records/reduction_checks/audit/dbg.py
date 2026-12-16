@@ -1,6 +1,11 @@
+"""Debug a failure of the least-squares fit of `a4.py` on one channel, printing where NaN values appear.
+
+Reuses the functions of `a4.py` by executing its source.
+"""
+
 import numpy as np, glob, pandas as pd
 
-exec(open("a4.py").read().split("rows=[]")[0])
+exec(open("a4.py").read().split("rows = []")[0])
 d = R + "nrs1"
 ld = np.load(A + "ld_nrs1.npy")
 w = pd.read_csv(glob.glob(d + "/Stage5/*/*/S5_emcee_fitparams_white.csv")[0]).set_index("Parameter")["50th"]
@@ -30,6 +35,8 @@ print(np.isnan(x[1] + x[2] * tt).sum(), x[1] + x[2] * tt[:2], tt[:2])
 
 
 def fit2(t, y, e, rp0, t0, a, inc, u):
+    """Return the residual function of the fit in `a4.py`, printing the NaN counts at each call."""
+
     def res(x):
         r = (y - bm(t, x[0], t0, a, inc, u) * (x[1] + x[2] * t)) / e
         print(np.isnan(r).sum(), x, np.isnan(bm(t, x[0], t0, a, inc, u)).sum())

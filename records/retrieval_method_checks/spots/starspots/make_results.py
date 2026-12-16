@@ -19,6 +19,7 @@ with (HERE / "tls_residual.csv").open() as fh:
 
 
 def chi2_cell(planet: str, extra: str = "") -> str:
+    """Return the table cell of chi2 for the mean and the doubled spot case of a planet, with `extra` appended."""
     a, b = res[planet][MEAN], res[planet][TWICE]
     return (
         f"{float(a['chi2_after_group_constants']):.3g} / {float(b['chi2_after_group_constants']):.3g} of {a['n_bins']}"
@@ -27,6 +28,7 @@ def chi2_cell(planet: str, extra: str = "") -> str:
 
 
 def so2_cell(planet: str) -> str:
+    """Return the table cell of the SO2-band residual for the mean and the doubled spot case of a planet."""
     a, b = res[planet][MEAN], res[planet][TWICE]
     return (
         f"{float(a['so2_4p0_4p1_residual_ppm']):+.1f} / {float(b['so2_4p0_4p1_residual_ppm']):+.1f}"
@@ -36,6 +38,7 @@ def so2_cell(planet: str) -> str:
 
 
 def case_chi2(planet: str, start: str) -> str:
+    """Return chi2 of the one case of a planet whose name starts with `start`."""
     (r,) = [v for k, v in res[planet].items() if k.startswith(start)]
     return f"{float(r['chi2_after_group_constants']):.3g}"
 
@@ -74,8 +77,8 @@ ROWS = [
         "WASP-94Ab",
         "F8",
         "2505.11224 (G395H); 2505.10910 (NIRISS); 2612.07155; 2612.07154",
-        "estimate only, in 2505.10910: TESS variability 0.05% gives <= 6 ppm, no occulted spot [passage read]; the other"
-        " three [term sweep, no hit]",
+        "estimate only, in 2505.10910: TESS variability 0.05% gives <= 6 ppm, no occulted spot [passage read];"
+        " the other three [term sweep, no hit]",
         "none",
         "keep",
         "",
@@ -94,7 +97,8 @@ ROWS = [
         "Kepler-12b",
         "G0 (by Teff 5947 K)",
         "2611.41912",
-        "yes, on the mean of the two visits (the spectrum the survey fits) and on the two visits jointly [passage read]",
+        "yes, on the mean of the two visits (the spectrum the survey fits) and on the two visits jointly "
+        "[passage read]",
         "mean spectrum: ln B = -1.6 (disfavoured); limb-resolved: -3.2; spots varying between visits: ln B = 2.2"
         " against a static atmosphere (2.6 sigma, converted) and 3.3 against static spots (3.1 sigma, converted); the"
         " paper gives no sigma and prefers varying clouds (ln B 5.7-6.5)",

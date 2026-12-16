@@ -64,6 +64,7 @@ def event(t_min: float, t_max: float, period: float, t0: float) -> str:
 
 
 def main() -> None:
+    """Query MAST for each sample planet and write all_jwst_visits.csv."""
     Observations.TIMEOUT = MAST_TIMEOUT_S
     params = {r["pl_name"]: r for r in csv.DictReader(open(PARAMS))}
     coords = {r["pl_name"]: (float(r["ra"]), float(r["dec"])) for r in csv.DictReader(open(CANDIDATES))}

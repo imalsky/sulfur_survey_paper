@@ -20,16 +20,19 @@ HERE = Path(__file__).resolve().parent
 
 
 def p2p(lc: np.ndarray) -> float:
+    """Return the robust point-to-point scatter of a light curve, relative to its median."""
     d = np.diff(lc / np.nanmedian(lc))
     return float(1.4826 * np.nanmedian(np.abs(d - np.nanmedian(d))) / np.sqrt(2))
 
 
 def binned(flux: np.ndarray, wave: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    """Sum the flux of each integration over the wavelengths in [lo, hi)."""
     sel = (wave >= lo) & (wave < hi)
     return np.nansum(flux[:, sel], axis=1)
 
 
 def main() -> None:
+    """Compute and print our scatter against the published one per bin, and write the table."""
     order = int(sys.argv[1])
     spec = glob.glob("/scratch/imalsky/soss_pilot/w39b/Stage3/*/*/S3_*_SpecData.h5")[0]
     with h5py.File(spec, "r") as f:

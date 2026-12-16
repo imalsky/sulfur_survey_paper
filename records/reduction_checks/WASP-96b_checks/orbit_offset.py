@@ -18,6 +18,7 @@ time_d = np.linspace(-2.45, 2.45, 152) / 24  # 152 integrations over the 4.9 h v
 
 
 def model(rp, orbit, u):
+    """Return the quadratic limb-darkened transit light curve on the visit's time grid for a radius ratio and orbit."""
     p = batman.TransitParams()
     p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w, p.limb_dark, p.u = (
         0.0,
@@ -43,6 +44,7 @@ for det, u in LIMB_DARKENING.items():
         ftol=1e-14,
     )
     print(
-        f"{det}: depth with our orbit minus depth with the published orbit {1e6 * (fit.x[0] ** 2 - TRUE_DEPTH):+.0f} ppm "
+        f"{det}: depth with our orbit minus depth with the published orbit "
+        f"{1e6 * (fit.x[0] ** 2 - TRUE_DEPTH):+.0f} ppm "
         f"(fit residual rms {1e6 * np.std(fit.fun):.0f} ppm)"
     )

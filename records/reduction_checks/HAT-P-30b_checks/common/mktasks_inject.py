@@ -20,6 +20,7 @@ APERTURE_DIR = {"nrs1": "ap4_bg8", "nrs2": "ap4_bg10"}
 
 
 def main() -> None:
+    """Write the chunk task files for one injected realisation named on the command line."""
     testdir, det, rea, prio = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     nchunk = int(sys.argv[5]) if len(sys.argv) > 5 else 6
     epf = testdir / "epf" / f"{det}_spec.epf"

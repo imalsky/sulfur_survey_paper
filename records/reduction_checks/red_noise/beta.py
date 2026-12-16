@@ -18,6 +18,7 @@ N_SHUFFLE = 1000
 
 
 def betas(resid: np.ndarray, per_bin: list[int]) -> np.ndarray:
+    """Return beta of the residuals for each bin length, given as a number of points per bin."""
     out = []
     for n in per_bin:
         m = resid.size // n

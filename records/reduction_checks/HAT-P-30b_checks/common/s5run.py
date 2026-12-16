@@ -20,6 +20,7 @@ NCH = {"nrs1": 30, "nrs2": 31}
 
 
 def main() -> None:
+    """Write the Stage 5 control files named on the command line and run the Eureka! fit."""
     topdir, det, inputdir, outputdir, epf, skip, seed = sys.argv[1:8]
     nsteps = sys.argv[8] if len(sys.argv) > 8 else None
     topdir = Path(topdir)

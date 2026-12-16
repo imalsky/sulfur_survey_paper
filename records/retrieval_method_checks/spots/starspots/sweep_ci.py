@@ -3,7 +3,10 @@
 import re
 import sys
 
-TERMS = r"spot|facul|heterogen|stellar contam|contamination (from|by|of) (the )?(star|stellar|host)|activ|variab|light source|magnetic|rackham"
+TERMS = (
+    r"spot|facul|heterogen|stellar contam|contamination (from|by|of) (the )?(star|stellar|host)"
+    r"|activ|variab|light source|magnetic|rackham"
+)
 NOISE = r"hot ?spot|sweet spot|red spot|spots a |interactiv|radiativ|activation|retroactiv|proactiv"
 for path in sys.argv[1:]:
     text = re.sub(r"\s+", " ", open(path, errors="replace").read())

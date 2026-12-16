@@ -33,6 +33,7 @@ BIN_MINUTES = (2, 5, 10, 15, 20, 30)
 
 
 def chain_over_tau(samples_file: str, nkept: int) -> float:
+    """Return the kept chain length divided by the longest integrated autocorrelation time over the parameters."""
     import emcee
     import h5py
 
@@ -43,6 +44,7 @@ def chain_over_tau(samples_file: str, nkept: int) -> float:
 
 
 def ours(visit: str, tag: str, nkept: int | None) -> pd.DataFrame:
+    """Read our fitted depth and its lower and upper errors per channel, sorted by channel."""
     files = glob.glob(str(DATA / visit / f"Stage5_{tag}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
     rows = []
     for f in files:
@@ -62,6 +64,7 @@ def ours(visit: str, tag: str, nkept: int | None) -> pd.DataFrame:
 
 
 def white_health(visit: str, order: int) -> dict:
+    """Summarise the white-light fit: residual rms against the Stage 4 expectation, and binned correlated noise."""
     from astropy.table import Table
 
     found = glob.glob(str(DATA / visit / f"Stage5_white_o{order}" / "S5_*" / "*" / "S5_*_Table_Save_white.txt"))
@@ -107,6 +110,7 @@ def white_health(visit: str, order: int) -> dict:
 
 
 def main() -> None:
+    """Compare our spectrum with the published one, then write the result json, the spectrum csv and a summary."""
     visit, grid, order = sys.argv[1], sys.argv[2], int(sys.argv[3])
     variant = sys.argv[4] if len(sys.argv) > 4 else ""
     nkept = int(sys.argv[5]) if len(sys.argv) > 5 else 2000

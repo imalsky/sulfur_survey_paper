@@ -27,6 +27,7 @@ LD_RANGE_UM = {1: (0.83, 2.81), 2: (0.63, 1.26)}
 
 
 def write(name: str, lo, hi, d, e) -> None:
+    """Drop bins outside the limb-darkening throughput range and write the table and bin-edge files."""
     order = int(name[-1])
     keep = (hi > LD_RANGE_UM[order][0]) & (lo < LD_RANGE_UM[order][1])
     drop = np.logical_not(keep)
@@ -40,6 +41,7 @@ def write(name: str, lo, hi, d, e) -> None:
 
 
 def main() -> None:
+    """Convert the three published spectra to the common table format and check the survey WASP-96b file."""
     for o in (1, 2):
         t = pd.read_csv(PUB / f"cm24_fixedLD_order{o}_R100.csv")
         rp = t["rp/rs"].to_numpy()

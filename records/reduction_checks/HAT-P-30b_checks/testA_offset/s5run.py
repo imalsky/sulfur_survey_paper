@@ -1,4 +1,4 @@
-"""Run Eureka! Stage 5 once from the filled original-run ECF, with another input, output, EPF, channel subset and fitter.
+"""Run Eureka! Stage 5 once from the original-run ECF, with another input, output, EPF, channel subset and fitter.
 
 usage: s5run.py TOPDIR DET INPUTDIR OUTPUTDIR EPF SKIP SEED METHOD [NSTEPS]
 As common/s5run.py, plus METHOD (lsq or emcee) written to the ECF's fit_method key.
@@ -16,6 +16,7 @@ NCH = {"nrs1": 30, "nrs2": 31}
 
 
 def main() -> None:
+    """Write the Stage 5 control files named on the command line and run the Eureka! fit."""
     topdir, det, inputdir, outputdir, epf, skip, seed, method = sys.argv[1:9]
     if method not in ("lsq", "emcee"):
         raise ValueError(f"METHOD must be lsq or emcee, not {method!r}")

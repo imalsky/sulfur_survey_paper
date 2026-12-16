@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 def main() -> None:
+    """Write the Stage 4 control file with the extra masked columns and run Stage 4."""
     runtop, det, outtop, cols = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), sys.argv[4]
     label = f"hatp30b_{det}"
     s3 = Path(glob.glob(str(runtop / det / "Stage3" / "S3_*"))[0])

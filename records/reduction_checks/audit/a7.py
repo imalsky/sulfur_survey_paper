@@ -1,3 +1,9 @@
+"""Compare our transmission spectrum with the published Eureka! and Tiberius spectra of the same planet.
+
+Reads `a4_summary.csv` (run from this folder). Prints the weighted offset, the rms in units of the published error
+and the slope with wavelength of the difference, for each detector.
+"""
+
 import numpy as np, glob, pandas as pd
 
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/HAT-P-30b/"

@@ -17,6 +17,7 @@ PPM = 1e6
 
 
 def science(folder):
+    """Read each science-bin csv of a planet folder as wavelength edges, depth (ppm) and depth error (ppm)."""
     out = {}
     for f in sorted((folder / "spectrum").glob("*.csv")):
         t = pd.read_csv(f)
@@ -30,9 +31,12 @@ for label, folder in (("old", old_dir), ("new", new_dir)):
     c = json.loads((folder / "compare.json").read_text())
     for det, g in c["groups"].items():
         print(
-            f"{label} {det}: pass {all(g['checks'].values())}, median |resid| {g['median_abs_resid_sigma']:.3f} sigma, "
-            f"beyond 2 sigma {g['fraction_beyond_2sigma']:.3f}, error ratio {g['median_error_ratio_ours_over_published']:.3f}, "
-            f"offset {g['offset_ppm']:+.1f} ppm, median error multiplier of the bins {g.get('median_scatter_mult', float('nan')):.3f}"
+            f"{label} {det}: pass {all(g['checks'].values())}, "
+            f"median |resid| {g['median_abs_resid_sigma']:.3f} sigma, "
+            f"beyond 2 sigma {g['fraction_beyond_2sigma']:.3f}, "
+            f"error ratio {g['median_error_ratio_ours_over_published']:.3f}, "
+            f"offset {g['offset_ppm']:+.1f} ppm, "
+            f"median error multiplier of the bins {g.get('median_scatter_mult', float('nan')):.3f}"
         )
 old, new = science(old_dir), science(new_dir)
 for name in sorted(set(old) & set(new)):
@@ -43,7 +47,8 @@ for name in sorted(set(old) & set(new)):
         continue
     diff, sig = d1 - d0, (d1 - d0) / e1
     print(
-        f"{name} (science bins, new minus old): median |change| {np.median(np.abs(diff)):.1f} ppm, mean {diff.mean():+.1f} ppm, "
+        f"{name} (science bins, new minus old): median |change| {np.median(np.abs(diff)):.1f} ppm, "
+        f"mean {diff.mean():+.1f} ppm, "
         f"bins moved by more than 1 new error: {int(np.sum(np.abs(sig) > 1))} of {len(diff)}, "
         f"median error ratio new/old {np.median(e1 / e0):.3f}"
     )

@@ -1,3 +1,8 @@
+"""Print the structure of the Stage 4 light-curve products of each NIRSpec detector and save the limb-darkening table.
+
+Reads the Stage 4 `LCData` file of each detector; writes the quadratic limb-darkening coefficients to `ld_<det>.npy`.
+"""
+
 import numpy as np, glob, sys
 import astraeus.xarrayIO as xrio
 

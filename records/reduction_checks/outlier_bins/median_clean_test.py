@@ -31,7 +31,8 @@ print(
 )
 smooth_err = spn.median_filter(mederr, size=(1, 13))
 print(
-    f"smoothed error as Eureka computes it: type {type(smooth_err).__name__}, zeros {int(np.sum(np.asarray(smooth_err) == 0))}, "
+    f"smoothed error as Eureka computes it: type {type(smooth_err).__name__}, "
+    f"zeros {int(np.sum(np.asarray(smooth_err) == 0))}, "
     f"non-finite {int(np.sum(np.logical_not(np.isfinite(np.asarray(smooth_err)))))}"
 )
 eureka_clip = optspex.sigma_clip

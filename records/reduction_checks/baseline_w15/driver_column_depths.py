@@ -7,6 +7,7 @@ import pathlib, sys, h5py, numpy as np
 
 
 def spectra(folder, pattern):
+    """Return column index, optimal spectrum and time of the newest Stage 3 file under folder matching pattern."""
     files = sorted(folder.glob(pattern), key=lambda p: p.stat().st_mtime)
     with h5py.File(files[-1]) as f:
         return np.asarray(f["x"]), np.asarray(f["optspec"], float), np.asarray(f["time"], float)
@@ -23,6 +24,7 @@ out = white > np.percentile(white, 60)  # rough: deepest 30 % against the top 40
 
 
 def depth(s):
+    """Return the rough depth in ppm of each column: the deepest 30 % of the white light against the top 40 %."""
     return (1 - np.nanmean(s[inn], axis=0) / np.nanmean(s[out], axis=0)) * 1e6
 
 
@@ -31,6 +33,7 @@ for c in cols:
     i, j = int(np.flatnonzero(xd == c)[0]), int(np.flatnonzero(xb == c)[0])
     nb = np.r_[dd[i - 12 : i - 2], dd[i + 3 : i + 13]]
     print(
-        f"{det} column {c}: depth driver {dd[i]:.0f}, base {db[j]:.0f} ppm; neighbours (driver) {np.median(nb):.0f} +- {nb.std():.0f}; "
+        f"{det} column {c}: depth driver {dd[i]:.0f}, base {db[j]:.0f} ppm; "
+        f"neighbours (driver) {np.median(nb):.0f} +- {nb.std():.0f}; "
         f"flux driver/base {np.nanmedian(sd[:, i] / sb[:, j]):.4f}"
     )

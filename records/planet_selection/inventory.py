@@ -9,10 +9,12 @@ NOW_MJD = (
 
 
 def d(x):
+    """Convert a Modified Julian Date to a YYYY-MM-DD string."""
     return (datetime.datetime(1858, 11, 17) + datetime.timedelta(days=float(x))).strftime("%Y-%m-%d")
 
 
 def key_from(s):
+    """Return (program, observation) from a JWST observation or file name, or None if it does not match."""
     m = re.match(r"jw(\d{5})(\d{3})(\d{3})", s)
     if m:
         return (str(int(m.group(1))), m.group(2))
@@ -21,6 +23,7 @@ def key_from(s):
 
 
 def inventory(name, outfn):
+    """Write the visit inventory of one planet from its cone-search tables and print the rows."""
     obs = list(csv.DictReader(open(f"cone_{name}_obs.csv")))
     prods = list(csv.DictReader(open(f"cone_{name}_products.csv")))
     g = collections.defaultdict(list)

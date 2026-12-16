@@ -36,6 +36,7 @@ PARTIAL = {"F322W2;GRISMR": "NIRCam F322W2 grism", "F356W;GRISMR": "NIRCam F356W
 
 
 def f(x):
+    """Return x as a float, or None if it is empty or not a number."""
     try:
         return float(x)
     except (ValueError, TypeError):
@@ -53,6 +54,7 @@ for m in matches:
 
 
 def phase_class(planet, tmin, tmax):
+    """Classify a visit (MJD start and end) as transit, eclipse, phase curve or unclear from the archive ephemeris."""
     e = eph.get(planet)
     tm = f(e["pl_tranmid"]) if e else None
     P = f(e["pl_orbper"]) if e else None
@@ -71,6 +73,7 @@ def phase_class(planet, tmin, tmax):
 
 
 def groups(planet):
+    """Group the MAST matches of a planet into visits (program, observation, instrument, filters)."""
     g = collections.defaultdict(list)
     for m in by_planet[planet]:
         g[(m["proposal_id"], m["obs_number"], m["instrument"], m["filters"])].append(m)
@@ -99,6 +102,7 @@ def groups(planet):
 
 
 def mjd2date(x):
+    """Convert a Modified Julian Date to a YYYY-MM-DD string."""
     return (datetime.datetime(1858, 11, 17) + datetime.timedelta(days=x)).strftime("%Y-%m-%d")
 
 
@@ -122,6 +126,7 @@ for c in cands + [
     gs = groups(n)
 
     def desc(g):
+        """Return a short label of one visit group: program, observation, status, event, phase and date."""
         return (
             f"{g['proposal_id']}-o{g['obs_number']}:{g['status'].split(' ')[0]}:{g.get('kind', '').split(' ')[0]}"
             + (f"(ph={g['phase']:+.2f},{mjd2date(g['date_start_mjd'])})" if g.get("phase") is not None else "")
@@ -147,7 +152,8 @@ for c in cands + [
         programs="; ".join(sorted({g["proposal_id"] for g in gs})),
         pass_cut5=("yes" if pub_full_tr else "unclear" if pub_full_un else "no"),
         cut5_note=(
-            "public full coverage, transit/eclipse not confirmed (phase does not match this planet's transit or eclipse)"
+            "public full coverage, transit/eclipse not confirmed "
+            "(phase does not match this planet's transit or eclipse)"
             if pub_full_un and not pub_full_tr
             else "public full coverage but eclipse/phase only"
             if pub_full and not pub_full_tr
@@ -193,6 +199,7 @@ fields = [
 
 
 def write(fn, rs):
+    """Write the rows to a CSV file with the columns in `fields`."""
     with open(fn, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()

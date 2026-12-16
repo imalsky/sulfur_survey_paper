@@ -32,10 +32,12 @@ for path in sys.argv[1:]:
         after_model.meta.cal_step.wavecorr,
     )
     print(
-        f"  wavelength shift, nm: median {np.median(shift_nm):+.4f}, min {shift_nm.min():+.4f}, max {shift_nm.max():+.4f}"
+        f"  wavelength shift, nm: median {np.median(shift_nm):+.4f}, "
+        f"min {shift_nm.min():+.4f}, max {shift_nm.max():+.4f}"
     )
     print(
-        f"  dispersion {dispersion_nm:.4f} nm per pixel, so the median shift is {np.median(shift_nm) / dispersion_nm:+.4f} pixel"
+        f"  dispersion {dispersion_nm:.4f} nm per pixel, "
+        f"so the median shift is {np.median(shift_nm) / dispersion_nm:+.4f} pixel"
     )
     wave = before[ok]
     for lo, hi in ((2.8, 3.0), (3.6, 3.8), (3.9, 4.1), (5.0, 5.2)):

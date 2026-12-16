@@ -18,6 +18,7 @@ for spec in sorted(glob.glob("/home/imalsky/VULCAN_Project/vulcan-retrieval/runs
     Tint = rng.uniform(*c["prior_Tint"], N)
 
     def T(p):
+        """Return the Guillot temperature (K) of every prior draw at the pressures p (bar)."""
         tau = p[None] * 1e6 * kap[:, None] / g
         fac = 2 / 3 + 3**-0.5 * (
             1 / gam[:, None] + (gam[:, None] - 1 / gam[:, None]) * np.exp(-gam[:, None] * tau * 3**0.5)
@@ -33,6 +34,7 @@ for spec in sorted(glob.glob("/home/imalsky/VULCAN_Project/vulcan-retrieval/runs
     hot = Tint[lost]
     print(
         f"{spec.split('/')[-1][:-9]:10s} g {g:7.0f}  in window now {now.mean():.2f}  one grid {one.mean():.2f}  "
-        f"lost {lost.sum() / max(1, now.sum()):.2f} of kept; their Tint median {np.median(hot) if hot.size else 0:.0f} K, "
+        f"lost {lost.sum() / max(1, now.sum()):.2f} of kept; "
+        f"their Tint median {np.median(hot) if hot.size else 0:.0f} K, "
         f"log10 kappa median {np.median(np.log10(kap[lost])) if hot.size else 0:.1f}"
     )

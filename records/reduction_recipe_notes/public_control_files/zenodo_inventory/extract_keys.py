@@ -9,7 +9,7 @@ import os
 import re
 import sys
 
-# exact names requested by the maintainer (reported as "absent" when missing)
+# exact names to report by stage (reported as "absent" when missing)
 EXACT = {
     "1": ["jump_rejection_threshold", "grouplevel_bg", "bias_correction", "remove_390hz"],
     "3": [
@@ -54,6 +54,7 @@ SUMMARISE = {"wave_low", "wave_hi"}  # long bin-edge lists: only their length is
 
 
 def parse(path):
+    """Yield (key, value) for each setting line of a control file; the value is the text before '#'."""
     for line in open(path, errors="replace"):
         s = line.split("#", 1)[0].strip()
         if not s:

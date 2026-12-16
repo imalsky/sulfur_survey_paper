@@ -3,7 +3,8 @@
     python scratch/paper_tests/so_recovery/so_contrast.py runs/survey/<name>.yaml <out.json> [rank]
 
 Run from the vulcan-retrieval root. The state is the prior midpoint (u = 0), or, when its T-P leaves the window, the
-in-window prior draw nearest it; with rank n > 0, the n-th nearest in-window prior draw instead. Only S/O changes between the three solves. The contrast between two spectra is
+in-window prior draw nearest it; with rank n > 0, the n-th nearest in-window prior draw instead. Only S/O changes
+between the three solves. The contrast between two spectra is
 chi2 = sum ((mu_a - mu_b) / sigma)^2 after removing each instrument group's weighted mean difference, since the radius
 and the group offsets are free in the fit and absorb a constant shift. It is a necessary condition, not a recovery:
 the other parameters are held at the state, so a trade (S/O against metallicity) is not allowed to absorb it. The
@@ -26,6 +27,7 @@ CLOUD_AMOUNTS = ("log10kappa_cloud", "log10X_mie")
 
 
 def contrast(da, db, sigma, group):
+    """Return chi2 of the spectra da and db after removing each group's weighted mean difference, and the worst bin."""
     d = (da - db) / sigma
     w = 1.0 / sigma**2
     out = 0.0
@@ -37,6 +39,7 @@ def contrast(da, db, sigma, group):
 
 
 def main():
+    """Solve three S/O values at one state, write the chi2 contrasts of each spectrum pair to a JSON file."""
     spec_path, out_path = sys.argv[1], Path(sys.argv[2])
     rank = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     t0 = time.time()

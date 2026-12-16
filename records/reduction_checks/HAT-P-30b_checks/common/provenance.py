@@ -1,4 +1,7 @@
-"""Write TESTDIR/provenance.json (software versions, CRDS context, python) and copy the queued task commands. usage: provenance.py TESTDIR TASKPREFIX ENV_PYTHON CRDS_CONTEXT_NOTE"""
+"""Write TESTDIR/provenance.json (software versions, CRDS context, python) and copy the queued task commands.
+
+usage: provenance.py TESTDIR TASKPREFIX ENV_PYTHON CRDS_CONTEXT_NOTE
+"""
 
 import glob
 import json
@@ -10,7 +13,8 @@ from pathlib import Path
 testdir, prefix, py, crds = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 code = (
     "import sys,json;import importlib.metadata as m;d={'python':sys.version.split()[0]};"
-    "[d.__setitem__(p,m.version(p)) for p in ['jwst','stcal','stdatamodels','emcee','batman-package','numpy','astropy','crds'] if True];"
+    "[d.__setitem__(p,m.version(p)) for p in "
+    "['jwst','stcal','stdatamodels','emcee','batman-package','numpy','astropy','crds'] if True];"
     "print(json.dumps(d))"
 )
 out = subprocess.run([py, "-I", "-c", code.replace("if True", "")], capture_output=True, text=True, check=False)

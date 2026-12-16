@@ -31,6 +31,7 @@ error = 0.5 * (err_lo + err_hi)
 
 
 def white(folder: pathlib.Path, det: str, arm: str) -> np.ndarray:
+    """Return the summed light curve of the newest Stage 4 file of an arm, each bin normalised by its median."""
     files = sorted((folder / det / f"Stage4_{arm}_R100").glob("S4_*/ap*/*LCData.h5"), key=lambda p: p.stat().st_mtime)
     with xr.open_dataset(files[-1], engine="h5netcdf") as ds:
         flux = np.where(ds["mask"].to_numpy().astype(bool), np.nan, ds["data"].to_numpy())
@@ -74,6 +75,7 @@ for arm in ("shipped", "shippedsig5"):
                 edges = sorted(set(np.cumsum(CUTS[cut])[:-1]) | set(np.cumsum(CUTS["A"])[:-1]))
 
                 def step_at(i: int) -> float:
+                    """Return the change of the ratio across integration i, EDGE integrations each side."""
                     return float(np.nanmean(ratio[i : i + EDGE]) - np.nanmean(ratio[i - EDGE : i]))
 
                 step, edge = max(((step_at(e), e) for e in edges), key=lambda pair: abs(pair[0]))

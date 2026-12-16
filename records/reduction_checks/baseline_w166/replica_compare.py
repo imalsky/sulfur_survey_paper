@@ -32,6 +32,7 @@ OUTLIER_BIN = 3.474  # um: centre of the bin that was 5.8 sigma high in the surv
 
 
 def depths(folder: pathlib.Path, sampler: str) -> np.ndarray:
+    """Return the depth rp**2 of every channel from the Stage 5 fit-parameter files of one sampler."""
     (run,) = [p for p in folder.glob("S5_*/ap*") if p.is_dir()]
     files = sorted(run.glob(f"S5_{sampler}_fitparams_ch*.csv"))
     column = "50th" if sampler == "dynesty" else "Mean"

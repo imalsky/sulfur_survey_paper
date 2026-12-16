@@ -16,6 +16,7 @@ BANDS = {"SOSS 1.0-2.8": (1.0, 2.8), "NIRSpec 2.8-5.2": (2.8, 5.2), "SO2 3.9-4.2
 
 
 def binned(wl, depth):
+    """Return the bin centres and the mean transit depth in each log-spaced wavelength bin of resolution R_BIN."""
     edges = np.exp(np.arange(np.log(1.0), np.log(12.0) + 1.0 / R_BIN, 1.0 / R_BIN))
     idx = np.digitize(wl, edges) - 1
     out = np.array([depth[idx == i].mean() if np.any(idx == i) else np.nan for i in range(len(edges) - 1)])
@@ -24,7 +25,8 @@ def binned(wl, depth):
 
 print(
     "ppm at R100: largest |difference| in the band / with the band's median removed (a free offset). deep: largest\n"
-    "abundance difference at 1 and 10 bar; bottom = a bottom error, states = two certified states, uncert = not certified"
+    "abundance difference at 1 and 10 bar; bottom = a bottom error, states = two certified states, "
+    "uncert = not certified"
 )
 for a_path in sorted(RES.glob("*_100_Tint*.npz")):
     b_path = RES / a_path.name.replace("_100_", "_1000_", 1)
@@ -58,7 +60,8 @@ for a_path in sorted(RES.glob("*_100_Tint*.npz")):
     if not (a["certified"] and b["certified"]):
         kind = "uncert"
     print(
-        f"{a_path.stem.replace('_lnZ+0.0', '')[:44]:44s} T(100 bar) {float(a['T'][0]):5.0f} K T(1000) {float(b['T'][0]):5.0f} "
+        f"{a_path.stem.replace('_lnZ+0.0', '')[:44]:44s} T(100 bar) {float(a['T'][0]):5.0f} K "
+        f"T(1000) {float(b['T'][0]):5.0f} "
         f"deep {deep:4.2f} dex {kind} | " + " | ".join(cells)
     )
 print("bands: " + ", ".join(BANDS))

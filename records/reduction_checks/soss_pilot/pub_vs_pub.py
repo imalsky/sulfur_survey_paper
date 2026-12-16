@@ -31,6 +31,7 @@ diff = d - c.depth_ppm.to_numpy()
 off = np.sum(diff / sig**2) / np.sum(1 / sig**2)
 z = (diff - off) / sig
 print(
-    f"order {o}: Feinstein (averaged) vs CM24 on {len(c)} bins: offset {off:+.0f} ppm, median |z| {np.median(np.abs(z)):.3f}, "
+    f"order {o}: Feinstein (averaged) vs CM24 on {len(c)} bins: offset {off:+.0f} ppm, "
+    f"median |z| {np.median(np.abs(z)):.3f}, "
     f"fraction |z|>2 {np.mean(np.abs(z) > 2):.3f}, median error ratio F/CM24 {np.median(e / c.err_ppm):.2f}"
 )

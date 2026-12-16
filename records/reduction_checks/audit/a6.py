@@ -1,3 +1,9 @@
+"""Measure the pixel-level noise in the Stage 3 spectra before ingress, per quarter of the detector.
+
+Compares the scatter of the residuals about a linear trend with the photon noise and the quoted error, and reports the
+residual correlation between neighbouring pixels.
+"""
+
 import numpy as np, glob
 import astraeus.xarrayIO as xrio
 

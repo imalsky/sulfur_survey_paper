@@ -16,6 +16,7 @@ PAPER_LINKS = ("IsSupplementTo", "IsCitedBy", "IsReferencedBy")
 
 
 def main() -> None:
+    """Print the DataCite record of each Zenodo number given on the command line."""
     n_chars = int(sys.argv[1])
     for number in sys.argv[2:]:
         request = urllib.request.Request(API + number, headers={"User-Agent": "datacite-search/1.0"})

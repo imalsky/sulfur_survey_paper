@@ -24,6 +24,8 @@ pub = depth_pub[: gap + 1]
 
 
 def fit(t, y, u, free):
+    """Return the depth of a least-squares batman fit of light curve y at times t, with u2 free or fixed."""
+
     def resid(p):
         q = batman.TransitParams()
         q.rp, q.a, q.inc, q.t0, q.per, q.ecc, q.w, q.limb_dark = (
@@ -53,6 +55,7 @@ def fit(t, y, u, free):
 
 
 def load(folder):
+    """Return flux, limb-darkening coefficients, bin edges and file name of the newest Stage 4 file under folder."""
     f = sorted(folder.glob("S4_*/ap*/*LCData.h5"), key=lambda p: p.stat().st_mtime)[-1]
     with xr.open_dataset(f, engine="h5netcdf") as ds:
         return (

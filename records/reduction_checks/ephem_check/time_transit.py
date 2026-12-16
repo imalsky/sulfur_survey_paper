@@ -1,7 +1,8 @@
 """Time a transit from pipeline x1dints: white flux per integration, then a box search of the dip.
 
 usage: time_transit.py T14_HOURS FILE [FILE ...]
-Prints the mid-time (BMJD_TDB, the INT_TIMES column) and depth of the deepest box of length T14 x 0.8 (a rough start value only).
+Prints the mid-time (BMJD_TDB, the INT_TIMES column) and depth of the deepest box of length T14 x 0.8
+(a rough start value only).
 """
 
 import sys
@@ -35,5 +36,6 @@ depth = np.asarray(depth)
 k = int(np.argmax(depth))
 print(f"n_int {t.size}, span {t.min():.5f}-{t.max():.5f} BMJD_TDB")
 print(
-    f"box-search mid-time {grid[k]:.5f} BMJD_TDB, depth {depth[k] * 1e6:.0f} ppm, point scatter {np.std(np.diff(f)) / np.sqrt(2) * 1e6:.0f} ppm"
+    f"box-search mid-time {grid[k]:.5f} BMJD_TDB, depth {depth[k] * 1e6:.0f} ppm, "
+    f"point scatter {np.std(np.diff(f)) / np.sqrt(2) * 1e6:.0f} ppm"
 )

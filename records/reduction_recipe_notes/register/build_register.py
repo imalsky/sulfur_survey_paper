@@ -3,9 +3,10 @@
 For each setting the row holds Eureka!'s own default, this survey's template value, the values in the published
 control files this survey follows for that mode (`recipe_files`), the values in other public control files
 (`other_files`: a transit-timing study that ran Eureka! on many of these visits), and a status. The status is
-worked out from those, unless `decisions.csv` (written by hand, one row per closed or open choice) gives one. Choices that no control-file key expresses are in
-`outside_choices.csv`, also by hand, and are copied through. Run with the reduction environment's Python:
-`python -E -s build_register.py`. It writes `choice_register.csv` beside this file and `docs/records/open_choices.md`.
+worked out from those, unless `decisions.csv` (written by hand, one row per closed or open choice) gives one.
+Choices that no control-file key expresses are in `outside_choices.csv`, also by hand, and are copied through.
+Run with the reduction environment's Python: `python -E -s build_register.py`. It writes `choice_register.csv`
+beside this file and `docs/records/open_choices.md`.
 """
 
 import ast
@@ -214,6 +215,7 @@ def status_of(
 
 
 def main() -> None:
+    """Build choice_register.csv and docs/records/open_choices.md from the control files and the hand-written rows."""
     cs = load_compare_settings()
     decisions = {}
     with open(HERE / "decisions.csv", newline="") as f:

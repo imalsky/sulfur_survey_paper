@@ -109,6 +109,7 @@ def band_mean(obs: dict, left: np.ndarray, band_um: tuple[float, float]) -> tupl
 
 
 def main() -> None:
+    """Measure the residual of each host's spot cases on the real bins and write tls_residual.csv."""
     grid = stellar.load_grid(stellar.grid_path())
     rows = []
     for planet, host in HOSTS.items():

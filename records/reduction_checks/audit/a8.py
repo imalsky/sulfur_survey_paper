@@ -1,3 +1,5 @@
+"""Check that the limb-darkening code returns coefficients for one wavelength bin with each interpolation mode."""
+
 import numpy as np
 from exotic_ld import StellarLimbDarkening
 

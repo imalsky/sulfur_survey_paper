@@ -31,6 +31,7 @@ flux = flux / np.nanmedian(flux, axis=1, keepdims=True)
 
 
 def depth(lc: np.ndarray, orbit: tuple[float, float, float]) -> float:
+    """Return the depth of a least-squares batman fit of light curve lc for a fixed orbit (a/R*, inclination, t0)."""
     a, inc, t0 = orbit
     good = np.isfinite(lc)
     params = batman.TransitParams()
@@ -49,10 +50,12 @@ def depth(lc: np.ndarray, orbit: tuple[float, float, float]) -> float:
 published, survey = (np.array([depth(lc, orbit) for lc in flux]) for orbit in (PUBLISHED, SURVEY))
 change = (survey - published) * PPM
 print(
-    f"published orbit a/R* {PUBLISHED[0]}, inc {PUBLISHED[1]} deg (b = {PUBLISHED[0] * np.cos(np.radians(PUBLISHED[1])):.3f}); "
+    f"published orbit a/R* {PUBLISHED[0]}, inc {PUBLISHED[1]} deg "
+    f"(b = {PUBLISHED[0] * np.cos(np.radians(PUBLISHED[1])):.3f}); "
     f"survey orbit a/R* {SURVEY[0]:.3f}, inc {SURVEY[1]:.3f} deg (b = {SURVEY[0] * np.cos(np.radians(SURVEY[1])):.3f})"
 )
 print(
-    f"{flux.shape[0]} channels: depth with the survey orbit minus depth with the published orbit: mean {change.mean():+.1f} ppm, "
+    f"{flux.shape[0]} channels: depth with the survey orbit minus depth with the published orbit: "
+    f"mean {change.mean():+.1f} ppm, "
     f"scatter {change.std():.1f} ppm, range {change.min():+.1f} to {change.max():+.1f} ppm"
 )

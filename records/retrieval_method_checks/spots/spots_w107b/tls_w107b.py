@@ -33,6 +33,7 @@ for name, f, th, tp in cases:
         Tg = grid.teff_k
 
         def ls(T):
+            """Return the interpolated log band flux at temperature T (K) on the PHOENIX grid."""
             x = (T - Tg[0]) / (Tg[1] - Tg[0])
             i = int(np.floor(x))
             w = x - i

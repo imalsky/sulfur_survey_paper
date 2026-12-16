@@ -19,6 +19,7 @@ ncpu = len(os.sched_getaffinity(0))
 
 
 def copy_with(stage: int, changes: dict[str, str]) -> str:
+    """Copy the shipped control files of a stage with the given keys changed; return the new folder."""
     source = run / "ecf" / "nrs2" / f"s{stage}_shipped_R100"
     target = run / "ecf" / "nrs2" / f"s{stage}_noclip_R100"
     target.mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,7 @@ SCATTER_LINE = "scatter_mult  1.0  'free'  0.01  10  U"  # multiplies the light-
 
 
 def main() -> None:
+    """Write the Stage 5 EPF named on the command line."""
     kind, orig, out, scatter = sys.argv[1:5]
     text = open(orig).read()
     if kind == "spec":

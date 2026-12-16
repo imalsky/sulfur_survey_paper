@@ -1,3 +1,8 @@
+"""Write obliquity.csv: the best published stellar obliquity of each sample planet, with its sources and notes.
+
+The measurements are typed in below, one `add` call per planet; the script checks that each row has every column.
+"""
+
 import csv
 
 O = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_decisions/obliquity/obliquity.csv"
@@ -21,6 +26,7 @@ R = []
 
 
 def add(*a):
+    """Append one planet row; the values follow the order of `cols`."""
     R.append(a)
 
 
@@ -49,12 +55,14 @@ add(
     "103.5 +1.7/-1.8 (Bourrier 2023); 109.81 +28.17/-13.64 (Rubenzahl 2021)",
     "RM Revolutions / Doppler-shadow (HARPS, CARMENES)",
     "Bourrier 2023, arXiv:2301.07727",
-    "Rubenzahl 2021 RM Keck |lambda|=118 +38/-19 arXiv:2101.09371; Dai & Winn 2017 starspot crossings, obliquity 40-140 deg arXiv:1702.04734",
+    "Rubenzahl 2021 RM Keck |lambda|=118 +38/-19 arXiv:2101.09371; Dai & Winn 2017 starspot crossings, obliquity "
+    "40-140 deg arXiv:1702.04734",
     "4425",
     "NASA pscomppars; Bourrier 2023",
     "no",
     "misaligned",
-    "Retrograde/polar. All three methods agree on high obliquity. Cool host; low-mass Neptune-size planet, so not a classic hot Jupiter.",
+    "Retrograde/polar. All three methods agree on high obliquity. Cool host; low-mass Neptune-size planet, so not a "
+    "classic hot Jupiter.",
 )
 add(
     "HAT-P-12b",
@@ -86,7 +94,10 @@ add(
     "NASA pscomppars (Albrecht 2022 table: 6550)",
     "yes",
     "misaligned",
-    "Retrograde in all three. Bayliss 2010 states its lambda differs from the earlier published value by 45 +/-13 deg; Triaud beta=+148.5 is lambda=-148.5 in the NASA/Albrecht convention, 44 deg from Bayliss +167.4 if signs are taken as printed. Errors on Triaud values are given for beta; they swap when written as lambda (Ahrer 2026 prints -148.5 +4.2/-5.4). Only the retrograde sense is firm.",
+    "Retrograde in all three. Bayliss 2010 states its lambda differs from the earlier published value by 45 +/-13 "
+    "deg; Triaud beta=+148.5 is lambda=-148.5 in the NASA/Albrecht convention, 44 deg from Bayliss +167.4 if signs "
+    "are taken as printed. Errors on Triaud values are given for beta; they swap when written as lambda (Ahrer 2026 "
+    "prints -148.5 +4.2/-5.4). Only the retrograde sense is firm.",
 )
 add(
     "HD 209458b",
@@ -97,7 +108,8 @@ add(
     "28.2 +9.7/-13.5 (Albrecht 2022 table; derived from stellar rotation; not checked in primary)",
     "RM, reloaded RM (ESPRESSO)",
     "Casasayas-Barris 2021, arXiv:2101.04094",
-    "Santos 2020 0.6+/-0.4 arXiv:2011.03746; Albrecht 2012 -5+/-7 (as quoted in Santos 2020); Winn 2005 -4.4+/-1.4 arXiv:astro-ph/0504555",
+    "Santos 2020 0.6+/-0.4 arXiv:2011.03746; Albrecht 2012 -5+/-7 (as quoted in Santos 2020); Winn 2005 -4.4+/-1.4 "
+    "arXiv:astro-ph/0504555",
     "6091",
     "NASA pscomppars (Albrecht 2022 table: 6117)",
     "borderline (6091-6117 K, within 1 sigma of 6100)",
@@ -118,7 +130,8 @@ add(
     "NASA pscomppars",
     "no",
     "none",
-    "No RM or tomography measurement found. A 2025 JWST reanalysis (arXiv:2511.16771) infers disc migration from composition, not from obliquity.",
+    "No RM or tomography measurement found. A 2025 JWST reanalysis (arXiv:2511.16771) infers disc migration from "
+    "composition, not from obliquity.",
 )
 add(
     "WASP-166b",
@@ -134,7 +147,8 @@ add(
     "NASA pscomppars; Hellier 2019",
     "no (6050 +/- 50 K, about 1 sigma below)",
     "aligned",
-    "Three values, all |lambda|<20 deg. Doyle differs from Bourrier by about 4.6 sigma (my arithmetic from the quoted errors) but is still aligned. Super-Neptune.",
+    "Three values, all |lambda|<20 deg. Doyle differs from Bourrier by about 4.6 sigma (my arithmetic from the quoted "
+    "errors) but is still aligned. Super-Neptune.",
 )
 add(
     "WASP-94Ab",
@@ -161,12 +175,14 @@ add(
     "none found",
     "none found",
     "none found",
-    "TOI-1130 b is the inner Neptune-size planet; the giant planet is TOI-1130 c (8.35 d). Obliquity exists only for c: lambda=4 +5/-6 (RM ESPRESSO), Knudstrup 2024, arXiv:2408.09793. Verified in the paper text.",
+    "TOI-1130 b is the inner Neptune-size planet; the giant planet is TOI-1130 c (8.35 d). Obliquity exists only for "
+    "c: lambda=4 +5/-6 (RM ESPRESSO), Knudstrup 2024, arXiv:2408.09793. Verified in the paper text.",
     "4360",
     "NASA pscomppars (Knudstrup 2024: 4250+/-67)",
     "no",
     "none (b); aligned (c)",
-    "Counted as aligned in the 19-planet tally on the assumption that the giant planet c is meant. Check the intended planet. If b is meant, count it as none.",
+    "Counted as aligned in the 19-planet tally on the assumption that the giant planet c is meant. Check the intended "
+    "planet. If b is meant, count it as none.",
 )
 add(
     "Kepler-12b",
@@ -177,7 +193,8 @@ add(
     "none found",
     "none found",
     "none found",
-    "NASA Exoplanet Archive pl_projobliq is empty. Do not confuse with KOI-12b = Kepler-448b (Bourrier 2015, lambda=12.6 +3.0/-2.9, arXiv:1504.04130); verified via NASA keplernames table that Kepler-12b = KOI-20.",
+    "NASA Exoplanet Archive pl_projobliq is empty. Do not confuse with KOI-12b = Kepler-448b (Bourrier 2015, "
+    "lambda=12.6 +3.0/-2.9, arXiv:1504.04130); verified via NASA keplernames table that Kepler-12b = KOI-20.",
     "5947",
     "NASA pscomppars",
     "no",
@@ -193,7 +210,8 @@ add(
     "7 +12/-4 (Cegla 2016); Albrecht 2022 table 2.3 +13.5/-1.6",
     "reloaded RM (HARPS)",
     "Cegla 2016, arXiv:1602.00322",
-    "Winn 2006 -1.4+/-1.1 arXiv:astro-ph/0609506; Triaud 2009 0.85 +0.32/-0.28 arXiv:0907.2956; Collier Cameron 2010 Doppler tomography about -0.4+/-0.24 arXiv:0911.5361",
+    "Winn 2006 -1.4+/-1.1 arXiv:astro-ph/0609506; Triaud 2009 0.85 +0.32/-0.28 arXiv:0907.2956; Collier Cameron 2010 "
+    "Doppler tomography about -0.4+/-0.24 arXiv:0911.5361",
     "5052",
     "NASA pscomppars (Albrecht 2022 table: 5050)",
     "no",
@@ -209,12 +227,14 @@ add(
     "none found",
     "RM (HARPS)",
     "Triaud 2015, arXiv:1503.08152",
-    "Triaud 2013 two solutions beta=+/-75+/-4 deg arXiv:1303.0254 (superseded by the same author in 2015 after a vsini prior was reconsidered)",
+    "Triaud 2013 two solutions beta=+/-75+/-4 deg arXiv:1303.0254 (superseded by the same author in 2015 after a "
+    "vsini prior was reconsidered)",
     "4143",
     "NASA pscomppars (Albrecht 2022 table: 4145)",
     "no",
     "aligned",
-    "Weak: |lambda|+1sigma = 29 deg. 2013 and 2015 results disagree; 2015 is adopted by NASA and Albrecht 2022. Class could be ambiguous under a stricter rule.",
+    "Weak: |lambda|+1sigma = 29 deg. 2013 and 2015 results disagree; 2015 is adopted by NASA and Albrecht 2022. Class "
+    "could be ambiguous under a stricter rule.",
 )
 add(
     "HAT-P-26b",
@@ -278,7 +298,8 @@ add(
     "NASA pscomppars (Raynard 2018: 6478 +94/-89)",
     "yes",
     "aligned",
-    "RM value -19+/-6 is on the edge of the 20 deg rule; tomography -11+/-5 is comfortably inside. Aligned around a hot host.",
+    "RM value -19+/-6 is on the edge of the 20 deg rule; tomography -11+/-5 is comfortably inside. Aligned around a "
+    "hot host.",
 )
 add(
     "HAT-P-30b",
@@ -288,7 +309,8 @@ add(
     2.77,
     "none found",
     "reloaded RM (ESPRESSO)",
-    "Cegla 2023, arXiv:2304.11022 (solid-body + white-noise model, the authors' preferred model; plain solid-body row gives 70.19 +2.54/-2.46)",
+    "Cegla 2023, arXiv:2304.11022 (solid-body + white-noise model, the authors' preferred model; plain solid-body row "
+    "gives 70.19 +2.54/-2.46)",
     "Johnson 2011 lambda=73.5+/-9.0 arXiv:1103.3825",
     "6304",
     "NASA pscomppars (Johnson 2011: 6304+/-88)",
@@ -310,7 +332,8 @@ add(
     "NASA pscomppars (Albrecht 2022 table: 6573)",
     "yes",
     "misaligned",
-    "Retrograde. Error pair is for beta; as lambda it swaps (Ahrer 2026 prints -139.6 +4.3/-5.2). Teff differs by 270 K between sources; above the Kraft break either way.",
+    "Retrograde. Error pair is for beta; as lambda it swaps (Ahrer 2026 prints -139.6 +4.3/-5.2). Teff differs by 270 "
+    "K between sources; above the Kraft break either way.",
 )
 add(
     "TrES-4b",
@@ -336,8 +359,10 @@ add(
     0.94,
     "20 +/-50 (Mancini 2017, starspot crossings; very uncertain)",
     "reloaded RM (ESPRESSO)",
-    "Cegla 2023, arXiv:2304.11022 (solid-body + white-noise model, the authors' preferred model; plain solid-body row gives 0.64+/-0.62)",
-    "Chen 2020 RM 1.1+/-1.1 arXiv:2002.08379; Mancini 2017 starspot crossing 3.8+/-8.4 arXiv:1608.02001; Hebrard 2013 RM 24 +17/-9 arXiv:1211.0810",
+    "Cegla 2023, arXiv:2304.11022 (solid-body + white-noise model, the authors' preferred model; plain solid-body row "
+    "gives 0.64+/-0.62)",
+    "Chen 2020 RM 1.1+/-1.1 arXiv:2002.08379; Mancini 2017 starspot crossing 3.8+/-8.4 arXiv:1608.02001; Hebrard 2013 "
+    "RM 24 +17/-9 arXiv:1211.0810",
     "5000",
     "NASA pscomppars (Hebrard 2013: 5000+/-100)",
     "no",

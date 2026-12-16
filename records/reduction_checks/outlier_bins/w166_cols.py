@@ -1,4 +1,7 @@
-"""Optimal and box depths per column around WASP-166b's suspect bin, from the old Stage 3. usage: w166_cols.py SPECDATA"""
+"""Optimal and box depths per column around WASP-166b's suspect bin, from the old Stage 3.
+
+usage: w166_cols.py SPECDATA
+"""
 
 import sys
 

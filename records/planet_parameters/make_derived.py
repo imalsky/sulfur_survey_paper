@@ -1,3 +1,9 @@
+"""Write derived.csv: the equilibrium temperature of each planet and the relative error of its mass.
+
+Reads `pscomppars.csv`. Teq assumes zero albedo and full heat redistribution, Teq = Teff * sqrt(1 / (2 a/R*)), and is
+compared with the Archive value.
+"""
+
 import csv, math
 
 rows = list(csv.DictReader(open("pscomppars.csv")))
@@ -43,5 +49,6 @@ for r in rows:
         ]
     )
     print(
-        f"{r['pl_name']:12s} T={T:6.0f} a/R={a:6.2f} Teq={teq:6.0f} arch={eq:>7s} m={m:.4f} rel={(e1 + e2) / 2 / m * 100:5.1f}% max={max(e1, e2) / m * 100:5.1f}%"
+        f"{r['pl_name']:12s} T={T:6.0f} a/R={a:6.2f} Teq={teq:6.0f} arch={eq:>7s} m={m:.4f} "
+        f"rel={(e1 + e2) / 2 / m * 100:5.1f}% max={max(e1, e2) / m * 100:5.1f}%"
     )

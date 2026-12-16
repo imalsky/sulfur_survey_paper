@@ -22,12 +22,14 @@ PPM = 1e6
 
 
 def load(run: str, det: str) -> dict:
+    """Return the optimal spectrum, mask, time, wavelength and column arrays of the Stage 3 file of one run."""
     f = glob.glob(f"{RUNS[run]}/{det}/Stage3/S3_*/ap4_bg*/S3_*SpecData.h5")[0]
     with h5py.File(f, "r") as h:
         return {k: h[k][:] for k in ("optspec", "optmask", "time", "wave_1d", "x")}
 
 
 def depth_proxy(flux: np.ndarray, t: np.ndarray, good: np.ndarray) -> float:
+    """Return 1 minus the mean full-transit flux over a linear out-of-transit baseline (dimensionless)."""
     dt = t - T0_BMJD
     out = good & (np.abs(dt) > OUT_HALF_D)
     full = good & (np.abs(dt) < FULL_HALF_D)
@@ -37,6 +39,7 @@ def depth_proxy(flux: np.ndarray, t: np.ndarray, good: np.ndarray) -> float:
 
 
 def main() -> None:
+    """Print the per-column depth proxies of the two runs around the bin holding the wavelength given."""
     det, wave = sys.argv[1], float(sys.argv[2])
     lo, hi = np.loadtxt(f"{RUNS['orig']}/{det}/bins.txt").T
     b = int(np.where((lo <= wave) & (hi > wave))[0][0])
@@ -56,7 +59,8 @@ def main() -> None:
             row.append((depth_proxy(f, t, good) if good.sum() > 100 else np.nan, 1 - good.mean(), np.nanmedian(f)))
         flag = "*" if i in cols else " "
         print(
-            f"{d['orig']['x'][i]:4d}{flag} {w[i]:.4f}  {row[0][0] * PPM:9.0f} {row[1][0] * PPM:9.0f} {(row[0][0] - row[1][0]) * PPM:9.0f}"
+            f"{d['orig']['x'][i]:4d}{flag} {w[i]:.4f}  {row[0][0] * PPM:9.0f} {row[1][0] * PPM:9.0f} "
+            f"{(row[0][0] - row[1][0]) * PPM:9.0f}"
             f"   {row[0][1]:.3f}      {row[1][1]:.3f}     {row[0][2]:10.1f} {row[1][2]:10.1f}"
         )
     for r in RUNS:

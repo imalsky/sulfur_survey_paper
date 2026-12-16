@@ -11,6 +11,7 @@ meta = list(csv.DictReader(open("meta_all.csv")))
 
 
 def key_of(obs_id):
+    """Return (program, observation) as integers from a JWST obs_id, or None if it does not match."""
     m = re.match(r"jw(\d{5})-?o?(\d{3})", obs_id)
     return (int(m.group(1)), int(m.group(2))) if m else None
 
@@ -23,10 +24,12 @@ for r in obs:
 
 
 def is_science(fn):  # exposure token 04xxx; 02101/02102 are target-acquisition images
+    """Return True if the file name is a science exposure, not a target-acquisition image."""
     return re.search(r"_04\d{3}_", fn) is not None
 
 
 def is_sw(fn):  # NIRCam short-wavelength detector (nrca1-4, nrcb1-4); long = grism
+    """Return True if the file name is from a NIRCam short-wavelength detector."""
     return re.search(r"_nrc[ab][1-4]_", fn) is not None
 
 
@@ -63,6 +66,7 @@ for (tgt, mode, prog, obsn), ps in groups.items():
     sw = "SW photometry" in mode
 
     def sel(suf):
+        """Return the files of this group whose name ends with the suffix."""
         return [p for p in ps if p["file"].endswith(suf)]
 
     u, ri, ci = sel("_uncal.fits"), sel("_rateints.fits"), sel("_calints.fits")
@@ -80,6 +84,7 @@ for (tgt, mode, prog, obsn), ps in groups.items():
     ]
 
     def uniq(f):
+        """Return the distinct non-empty values of keyword f over the group, joined by slashes."""
         return "/".join(sorted({m[f] for m in ms if m[f]}, key=lambda x: (len(x), x)))
 
     dates = [float(m["date_obs_mjd"]) for m in ms if m["date_obs_mjd"]]
@@ -88,7 +93,10 @@ for (tgt, mode, prog, obsn), ps in groups.items():
     rights = {p["rights"] for p in ps}
     public = "yes" if (rights == {"PUBLIC"} and r <= TODAY) else "NO"
     notes = (
-        "%d science segment-exposures per detector x %d detectors (from filenames); exsegtot=%s; TA files excluded (%s); subarray=%s; ngroups=%s; nints=%s (total over exposure, per-segment in intstart/intend); readpatt=%s; filter=%s; grating=%s; release MJD %.1f (%s); calints files %d (%.2f GB); rateints files (science): %d; MAST target name tag: %s"
+        "%d science segment-exposures per detector x %d detectors (from filenames); exsegtot=%s; "
+        "TA files excluded (%s); subarray=%s; ngroups=%s; "
+        "nints=%s (total over exposure, per-segment in intstart/intend); readpatt=%s; filter=%s; grating=%s; "
+        "release MJD %.1f (%s); calints files %d (%.2f GB); rateints files (science): %d; MAST target name tag: %s"
         % (
             len(segs),
             ndet,
@@ -150,6 +158,7 @@ with open("inventory.csv", "w", newline="") as f:
 
 
 def tot(rs, f):
+    """Return the sum of column f over the rows, in decimal GB."""
     return sum(r[f] for r in rs) / GB
 
 
@@ -159,8 +168,13 @@ lw = [r for r in main if "SW phot" not in r["mode"]]
 sw = [r for r in main if "SW photometry" in r["mode"]]
 L = [
     "# MAST inventory (metadata only, queried 2026-12-10)\n",
-    "Sizes are decimal GB from the MAST product list. Public = every product has dataRights PUBLIC and release date on or before 2026-12-10. ngroups/nints/subarray come from the MAST JWST keyword service (rateints/x1dints/calints rows of the same exposure; the service has no uncal rows) and are labelled inferred for uncal.\n",
-    "| target | mode | prog | obs | date (UTC) | seg | subarray | ngroups | nints | uncal files | uncal GB | rateints files | rateints GB | public |",
+    "Sizes are decimal GB from the MAST product list. "
+    "Public = every product has dataRights PUBLIC and release date on or before 2026-12-10. "
+    "ngroups/nints/subarray come from the MAST JWST keyword service "
+    "(rateints/x1dints/calints rows of the same exposure; the service has no uncal rows) "
+    "and are labelled inferred for uncal.\n",
+    "| target | mode | prog | obs | date (UTC) | seg | subarray | ngroups | nints | uncal files | uncal GB "
+    "| rateints files | rateints GB | public |",
     "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
 ]
 for r in rows:
@@ -198,7 +212,8 @@ L += [
     "",
     "## Known-answer candidates",
     "",
-    "BOWIE-ALIGN is program 3838 in MAST (program 3171 is the red-dwarf PRISM program). WASP-17b and WASP-94Ab are not in 3838 in MAST; they appear under other programs, listed for reference.",
+    "BOWIE-ALIGN is program 3838 in MAST (program 3171 is the red-dwarf PRISM program). "
+    "WASP-17b and WASP-94Ab are not in 3838 in MAST; they appear under other programs, listed for reference.",
     "",
     "| target | prog | obs | uncal files | uncal GB | rateints GB | public |",
     "|---|---|---|---|---|---|---|",

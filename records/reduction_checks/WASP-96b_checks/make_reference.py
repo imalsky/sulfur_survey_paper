@@ -38,5 +38,6 @@ for det, table_file in (("NRS1", sys.argv[2]), ("NRS2", sys.argv[3])):
     made = pd.DataFrame(rows, columns=["wave", "wave_low", "wave_hig", "rp/rs", "rp/rs_err_low", "rp/rs_err_hih"])
     made.to_csv(out / f"G395H_{det}_R300_eureka_from_figure.csv")
     print(
-        f"{det}: {len(made)} of {len(table)} table bins have a figure point; edges times {factor:.6f}; bins overlap: {bool(np.any(made['wave_low'].to_numpy()[1:] < made['wave_hig'].to_numpy()[:-1] - 1e-6))}"
+        f"{det}: {len(made)} of {len(table)} table bins have a figure point; edges times {factor:.6f}; "
+        f"bins overlap: {bool(np.any(made['wave_low'].to_numpy()[1:] < made['wave_hig'].to_numpy()[:-1] - 1e-6))}"
     )

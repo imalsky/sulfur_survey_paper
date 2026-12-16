@@ -32,6 +32,7 @@ error = 0.5 * (err_lo + err_hi)
 
 
 def depth(det: str, t: np.ndarray, y: np.ndarray, u1: float, u2: float) -> float:
+    """Return the depth of a least-squares batman fit of light curve y at times t, with fixed limb darkening u1, u2."""
     a, inc, t0 = ORBIT[det]
 
     def resid(p):
@@ -44,6 +45,7 @@ def depth(det: str, t: np.ndarray, y: np.ndarray, u1: float, u2: float) -> float
 
 
 def newest(folder: pathlib.Path) -> pathlib.Path:
+    """Return the newest Stage 4 light-curve file under folder."""
     return sorted(folder.glob("S4_*/ap*/*LCData.h5"), key=lambda p: p.stat().st_mtime)[-1]
 
 

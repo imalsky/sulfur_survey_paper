@@ -1,7 +1,13 @@
+"""Measure how the depth of each channel changes with the minimum-mu cutoff of the limb darkening.
+
+For a subset of channels it refits the transit depth with the limb darkening computed at each cutoff and prints the mean
+shift against the saved coefficients. Reuses the model and fit functions of `a4.py` by executing its source.
+"""
+
 import numpy as np, glob, pandas as pd, warnings
 
 warnings.filterwarnings("ignore")
-exec(open("a4.py").read().split("rows=[]")[0])
+exec(open("a4.py").read().split("rows = []")[0])
 from exotic_ld import StellarLimbDarkening
 
 dd = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/exotic_ld_data"

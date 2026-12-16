@@ -1,7 +1,8 @@
 """Refit a subset of WASP-96b order-1 channels with the published geometry fixed, to test whether our white-fit
 orbit causes the depth excess redward of 1.7 um against Radica et al. 2026.
 
-usage: geometry_test.py STEP ORDER     (fits every STEP-th channel, above 1.0 um in order 1; 1000 steps, 300 burn, 4 processes)
+usage: geometry_test.py STEP ORDER
+Fits every STEP-th channel, above 1.0 um in order 1; 1000 steps, 300 burn, 4 processes.
 Published geometry (Zenodo 17065171 R300 header): T0 59751.3247 BMJD, a/R* 8.989022994, i 85.34301656 deg.
 Prints, per channel, our main-fit depth, the refit depth and the published depth, and the windowed medians.
 """
@@ -22,6 +23,7 @@ T0_BMJD, A_RS, INC = 59751.3247, 8.989022994, 85.34301656
 
 
 def main() -> None:
+    """Refit the chosen channels with the published geometry fixed and print the depth differences by window."""
     step, ORDER = int(sys.argv[1]), int(sys.argv[2])
     TAG = f"r26_o{ORDER}_radgeom"
     pub = pd.read_csv(pilot.PUB / f"{VISIT}_{GRID}_o{ORDER}.csv")

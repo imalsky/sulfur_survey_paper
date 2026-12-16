@@ -47,6 +47,7 @@ ADDED = {4: {"mad_sigma": "None"}}
 
 
 def newest_run(folder: pathlib.Path) -> pathlib.Path:
+    """Return the newest stage run folder under folder."""
     runs = sorted(folder.glob("S[0-9]_*"), key=lambda p: p.stat().st_mtime)
     if not runs:
         raise FileNotFoundError(f"no stage run folder under {folder}")
@@ -54,6 +55,7 @@ def newest_run(folder: pathlib.Path) -> pathlib.Path:
 
 
 def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: bool) -> str:
+    """Write the published control file of a stage with the listed changes; return its folder."""
     tag = "" if stage == 2 else f"_{arm}"
     before = {2: "Stage1", 3: "Stage2", 4: f"Stage3_{arm}", 5: f"Stage4_{arm}"}[stage]
     if lsq:
@@ -90,6 +92,7 @@ def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: 
 
 
 def main() -> None:
+    """Run the stage named on the command line."""
     lsq = sys.argv[4:] == ["lsq"]
     if len(sys.argv) not in (4, 5) or sys.argv[3] not in ("shipped", "both") or (len(sys.argv) == 5 and not lsq):
         raise SystemExit(__doc__)

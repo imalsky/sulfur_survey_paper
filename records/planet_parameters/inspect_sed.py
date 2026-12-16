@@ -1,3 +1,8 @@
+"""Print the table layout and selected header keywords of each FITS spectrum in a folder.
+
+Usage: inspect_sed.py <folder>
+"""
+
 import glob, sys
 from astropy.io import fits
 

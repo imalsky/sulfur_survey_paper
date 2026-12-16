@@ -32,6 +32,7 @@ own = json.loads((driver / "orbit.json").read_text())["detectors"]
 
 
 def depth(orbit, t, y, u):
+    """Return the depth of a least-squares batman fit of light curve y at times t, for a fixed orbit and u."""
     a, inc, t0 = orbit
 
     def resid(p):

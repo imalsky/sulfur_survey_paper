@@ -29,6 +29,7 @@ LNZ_HIGH = 2.3
 
 
 def main():
+    """Solve the cases of one planet with the 10-bar or 100-bar bottom and save one npz per case and lnZ."""
     ap = argparse.ArgumentParser()
     ap.add_argument("planet", choices=sorted(PLANETS))
     ap.add_argument("bottom", choices=["10", "100"])

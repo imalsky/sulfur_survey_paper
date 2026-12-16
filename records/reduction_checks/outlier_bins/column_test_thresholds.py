@@ -28,5 +28,6 @@ for sigma in (15, 10, 7, 5, 4, 3):
     outliers = np.asarray(outliers, int)
     hit = [c for c in watch if c in outliers]
     print(
-        f"mad_sigma {sigma:2d} box {box}: {outliers.size:3d} columns masked of {spec.sizes['x']}; watched columns masked: {hit}"
+        f"mad_sigma {sigma:2d} box {box}: {outliers.size:3d} columns masked of {spec.sizes['x']}; "
+        f"watched columns masked: {hit}"
     )

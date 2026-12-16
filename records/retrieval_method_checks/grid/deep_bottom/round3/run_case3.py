@@ -47,6 +47,7 @@ T_CHEM_MAX_K = 6000.0  # top of the NASA-9 upper segment
 
 
 def main():
+    """Solve one planet's cold-corner column at the chosen bottom and save it as one npz."""
     ap = argparse.ArgumentParser()
     ap.add_argument("planet", choices=sorted(PLANETS))
     ap.add_argument("bottom", type=int, choices=[100, 1000])
@@ -109,7 +110,8 @@ def main():
         T = np.asarray(fwd.tp_model.eval(jnp.asarray(tp), jnp.asarray(p)))
         T_100_1000 = np.asarray(fwd.tp_model.eval(jnp.asarray(tp), jnp.asarray([100.0, 1000.0])))
         print(
-            f"corner: Tirr {tirr:.1f} K, log10 kappa {log10kappa:.2f}, log10 gamma {LOG10GAMMA:.4f}, Tint {tint:.0f} K; "
+            f"corner: Tirr {tirr:.1f} K, log10 kappa {log10kappa:.2f}, log10 gamma {LOG10GAMMA:.4f}, "
+            f"Tint {tint:.0f} K; "
             f"T(100 bar) {T_100_1000[0]:.0f} K, T(1000 bar) {T_100_1000[1]:.0f} K; ART-grid T "
             f"{T_art.min():.0f}-{T_art.max():.0f} K",
             flush=True,

@@ -35,5 +35,6 @@ for dy in (-1, 0, 1, 2):
         bad = np.abs(g / np.median(gain_map) - 1.0) > GAIN_OFF
         note = "  <- Eureka! 1.4" if (dy, dx) == (1, 1) else ""
         print(
-            f"offset dy={dy:+d} dx={dx:+d}: bad-gain pixels {bad.sum():4d}, on a flagged pixel {(bad & seen).sum():4d}{note}"
+            f"offset dy={dy:+d} dx={dx:+d}: bad-gain pixels {bad.sum():4d}, "
+            f"on a flagged pixel {(bad & seen).sum():4d}{note}"
         )

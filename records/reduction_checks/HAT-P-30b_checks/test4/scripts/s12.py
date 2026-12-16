@@ -2,9 +2,9 @@
 
 usage: s12.py DET 1 SEG        Stage 1 of one uncal segment
        s12.py DET 2            Stage 2 of all segments of DET (their Stage 1 outputs are linked into one folder)
-Settings are those of the original run (driver_original/templates/S1.ecf, S2.ecf) mapped to this Eureka! commit; bg_method
-(absent in this commit) and the ramp-fit/jump worker count ('none': the ramp-fit option accepts only none/quarter/half/all,
-and half or all would count all CPUs of the machine) are the departures.
+Settings are those of the original run (driver_original/templates/S1.ecf, S2.ecf) mapped to this Eureka! commit;
+bg_method (absent in this commit) and the ramp-fit/jump worker count ('none': the ramp-fit option accepts only
+none/quarter/half/all, and half or all would count all CPUs of the machine) are the departures.
 """
 
 import glob
@@ -105,6 +105,7 @@ outputdir {outputdir}
 
 
 def main() -> None:
+    """Write the Stage 1 or Stage 2 control file named on the command line and run that stage."""
     det, stage = sys.argv[1], int(sys.argv[2])
     ecfdir = TOP / "ecf" / det
     ecfdir.mkdir(parents=True, exist_ok=True)

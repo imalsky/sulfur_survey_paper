@@ -26,12 +26,14 @@ SINGLE_THREAD = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads
 
 
 def layer_ratio(y, n_o, cmask, omask):
+    """Return, per layer, the oxygen in species without carbon divided by the oxygen in carbon-bearing species."""
     oc = (y * (n_o * cmask)[None, :]).sum(axis=1)
     oo = (y * (n_o * omask)[None, :]).sum(axis=1)
     return oo / oc
 
 
 def main():
+    """Solve stage-1 columns for T-P draws of one spec and write the b_z bound of each to a JSON file."""
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("out")

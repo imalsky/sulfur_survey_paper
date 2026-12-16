@@ -1,3 +1,10 @@
+"""Audit the Stage 5 fits of each channel: refit the light curves, test the limb-darkening cutoff and measure the noise.
+
+For each channel it reproduces the transit model, refits the depth with the saved and the mu_min = 0.1 limb darkening,
+and computes the time-binned residual scatter against its white-noise expectation. Reads `ld_<det>.npy` and
+`ld_mu01_<det>.npy`; writes `a4_summary.csv` and prints per-detector statistics.
+"""
+
 import numpy as np, glob, pandas as pd, batman, warnings, json
 from astropy.io import ascii
 from scipy.optimize import least_squares
@@ -8,6 +15,7 @@ A = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/audit/"
 
 
 def bm(t, rp, t0, a, inc, u):
+    """Return the batman quadratic limb-darkened light curve at times t (period fixed, circular orbit)."""
     p = batman.TransitParams()
     p.t0 = t0
     p.per = 2.8106
@@ -22,6 +30,8 @@ def bm(t, rp, t0, a, inc, u):
 
 
 def fit(t, y, e, rp0, t0, a, inc, u):
+    """Fit the radius ratio and a linear baseline to a light curve; return [rp, offset, slope]."""
+
     def res(x):
         return (y - bm(t, x[0], t0, a, inc, u) * (x[1] + x[2] * t)) / e
 
@@ -30,6 +40,7 @@ def fit(t, y, e, rp0, t0, a, inc, u):
 
 
 def beta(r, e):
+    """Return the rms of time-binned residuals over its white-noise expectation, for bin sizes 5, 10, 20 and 40."""
     out = {}
     N = len(r)
     s1 = np.std(r)

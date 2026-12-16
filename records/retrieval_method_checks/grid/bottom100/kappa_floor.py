@@ -8,6 +8,7 @@ import yaml
 
 
 def guillot(p, g, kap, gam, Tint, Tirr):
+    """Return the Guillot temperature (K) at pressure p (bar) for the given gravity, opacity and temperatures."""
     tau = p * 1e6 * kap / g
     s3 = np.sqrt(3.0)
     fac = 2 / 3 + 1 / (gam * s3) + (gam / s3 - 1 / (gam * s3)) * np.exp(-gam * tau * s3)

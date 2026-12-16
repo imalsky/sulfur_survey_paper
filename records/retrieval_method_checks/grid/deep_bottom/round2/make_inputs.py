@@ -34,6 +34,7 @@ ROUND1_ATM = {
 
 
 def main():
+    """Write the extended atmosphere file and vulcan3 config of each case and bottom pressure."""
     first = True
     for case, (spec_name, bottoms) in CASES.items():
         cfg = load_spec(f"runs/survey/{spec_name}.yaml").cfg
@@ -83,7 +84,8 @@ def main():
                 r1 = np.loadtxt(ROUND1_ATM[case], skiprows=2)[:11]
                 mine = np.loadtxt(rows[-11:])
                 print(
-                    f"{case}: rows 10-100 bar against round 1: max|dP|/P {np.max(np.abs(mine[:, 0] / r1[:, 0] - 1)):.1e}, "
+                    f"{case}: rows 10-100 bar against round 1: "
+                    f"max|dP|/P {np.max(np.abs(mine[:, 0] / r1[:, 0] - 1)):.1e}, "
                     f"max|dT| {np.max(np.abs(mine[:, 1] - r1[:, 1])):.2f} K"
                 )
             out_atm = R2 / "configs" / f"{atm.stem}_{bottom}bar.txt"
@@ -99,7 +101,8 @@ def main():
             if not out_cfg.exists() or out_cfg.read_text() != vt:
                 out_cfg.write_text(vt)
             print(
-                f"{case} {bottom} bar: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: "
+                f"{case} {bottom} bar: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} "
+                f"Tint {tp[3]}: "
                 f"max|dT| {err:.1f} K; added {p_new[-1]:.3g}-{p_new[0]:.3g} bar, T {T_new[-1]:.0f}-{T_new[0]:.0f} K "
                 f"-> {out_atm}, {out_cfg}",
                 flush=True,
