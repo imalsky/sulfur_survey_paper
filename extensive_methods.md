@@ -641,12 +641,15 @@ measured; the HAT-P-30b file has 10).
     and NIRCam audit].
 - All orbits are circular.
   - The literature on each of the 13 planets was checked [M, `records/reduction_checks/eccentricity/ecc.csv`].
-    Ten are circular or have only an upper limit. Bonomo et al. 2017 give 2 sigma limits from 0.011 to 0.20 for
-    nine of them, and Hellier et al. 2019 and Raynard et al. 2018 adopt e = 0 for WASP-166b and NGTS-2b.
+    Eleven are circular or have only an upper limit. Bonomo et al. 2017 give upper limits for nine of them, and
+    Hellier et al. 2019 and Raynard et al. 2018 adopt e = 0 for WASP-166b and NGTS-2b.
   - TOI-1130b is eccentric: e = 0.052 (Borsato et al. 2024; Korth et al. 2023 give 0.0541 +- 0.0015). Its
     JWST paper fixes the eccentricity from Borsato et al.
   - HAT-P-26b has a hint that its authors do not claim: e = 0.124 +- 0.060, 95 % limit 0.22 (Hartman et al.
     2011). Its JWST paper fixes e = 0.
+  - HD 209458b: one JWST test fit gives e = 0.0112 +- 0.0028; its authors keep the circular orbit (Maguire et
+    al. 2026). A circular fit of that orbit changes the depth by 0.046 ppm, and by 0.082 ppm at 3 sigma above
+    it.
   - A circular fit of a noise-free eccentric transit, for every published non-zero value: the depth changes
     by at most 0.20 ppm in white light, and 0.30 ppm at HAT-P-26b's 95 % limit; a spectral bin moves against
     white light by under 0.1 ppm [M, `records/reduction_checks/eccentricity/ecc_bias.log`]. For TOI-1130b it
