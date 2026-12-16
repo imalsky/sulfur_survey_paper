@@ -43,6 +43,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
+- **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
+  put the temperature edge of SO2 near 600 K; the sample starts at 824 K. Not adopted (decided by the
+  maintainer): the limit is stated in the paper. Which planets a lower floor would add was not searched (the
+  candidate table starts at 700 K). On the warm side
+  the shoreline is a metallicity limit; by the paper's own mass-metallicity axis 3 planets are above it, 1 on
+  it and 9 below [I, `records/planet_selection/so2_shoreline/`: `trace_shoreline.py` and its log,
+  `placement.py`, `placement.csv`]. Record: `extensive_methods.md` "Literature across planets".
 - **A cut on mass precision.** Considered at 15 %. Not adopted: it would remove NGTS-2b. Record:
   `extensive_methods.md` "Cuts".
 - **Reducing unpublished 4 um visits ourselves.** The first sample counted any public NIRSpec or NIRCam transit,
@@ -1388,8 +1395,9 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 #### Comments of an external collaborator on the sample, the data and the model
 
 - Read the SO2 shoreline paper (Crossfield et al. 2025); does the sample bracket the expected changes in SO2 and
-  Kzz; a wider range in Teq would help (Komacek et al. 2019). OPEN: both papers are being read; whether the
-  700 K floor moves is with the maintainer (`todo.md`).
+  Kzz; a wider range in Teq would help (Komacek et al. 2019). REAL, not adopted: the sample does not bracket
+  the 600 K edge, the maintainer keeps the 700 K floor, and the limit is stated ("Sample selection";
+  `extensive_methods.md` "Literature across planets").
 - Going hotter needs H-. SETTLED: the 2000 K ceiling stays and the model gets no H- (`methods.md` "Cuts").
 - Cut the planets with strong limb asymmetry: WASP-94Ab and Kepler-12b. REAL: both removed; the sample is 13
   ("Sample selection"). The limit is 300 K on the measured temperature difference; the screen and what the
@@ -1403,8 +1411,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   eccentric, and a circular fit changes its depths by 0.013 ppm ("Reduction: light curves and fits").
 - Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. OPEN: a test from the finer
   published-bin fits against the direct R = 100 fits is owed (`todo.md`).
-- Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation (`methods.md`
-  "Limitations to state in the paper").
+- Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
+  sources (`methods.md` "Limitations to state in the paper").
 - Do not fix the mass, least of all where it is poorly known. OPEN: what published retrievals do is being
   read; the simplest established method will be adopted (`todo.md`).
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.

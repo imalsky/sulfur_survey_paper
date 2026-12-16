@@ -216,7 +216,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ### Stellar UV
 
 - Every planet's UV comes from a measured MUSCLES spectrum. There is one rule for all hosts:
-  1. a host with its own MUSCLES spectrum uses it (HAT-P-26 and HAT-P-12);
+  1. a host with its own MUSCLES spectrum uses it (HAT-P-26 and HAT-P-12; the HAT-P-26 file takes its X-ray
+     and far-UV part from HD 40307);
   2. any other host uses the MUSCLES star nearest in Teff;
   3. the spectrum is scaled so its total flux is sigma Teff^4 of the host, with a blackbody tail.
 - The composites in the planets' own papers are not used, because they are proxies too.
@@ -244,7 +245,12 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   the planets with a strong measured limb difference are left out ("Cuts"). Only four planets have that
   measurement, and a one-column bias does not follow it: on HD 209458b (about 40 K) Maguire et al. 2026 get
   C/O 0.12 from one column and 0.39 from two limbs.
-- Kzz is constant with height in every fit. A profile that varies with pressure is not tested.
+- Kzz is one constant, for every height and every species. Circulation models give a Kzz that rises with
+  height (as P^-0.5 for HD 209458b; Parmentier et al. 2013) and with temperature, and that differs by species
+  (Komacek et al. 2019). A profile is not tested.
+- The 700 K floor is above the cool edge of SO2, which models put near 600 K (Crossfield et al. 2025). The
+  sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
+  metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
 - The UV proxies are matched in Teff and ignore activity.
 - HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN
   lines and has no hot bands, so a CS2 abundance is less certain than the others.

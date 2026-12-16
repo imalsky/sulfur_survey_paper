@@ -23,6 +23,12 @@
   - The 0.05 MJ floor has no recorded derivation. It sits below HAT-P-26b (0.059 MJ, 18.6 Earth masses) and
     TOI-1130b (0.062 MJ, 19.8 Earth masses), just below Neptune (0.054 MJ), and above GJ 3470b (0.044 MJ).
 - The equilibrium temperature is between 700 and 2000 K.
+  - The 700 K floor stays (decided by the maintainer, after an outside review asked whether the sample
+    brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
+    all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
+    stated in the paper. The coolest planets that pass the mass and host cuts are WASP-107b (734 K, out for
+    spots) and HATS-72b (740 K, no paper yet) [M, `records/planet_selection/candidates.csv`]. Which planets
+    a lower floor would add was not searched: that table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
   - a/R* is the Archive composite value, or a / R* when that is missing.
 - The host is hotter than 4000 K, because M dwarfs have a different UV field and stronger spots.
@@ -1580,6 +1586,32 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `inventories/literat
 
 ### Literature across planets
 
+- **SO2 shoreline (Crossfield et al. 2025, arXiv:2509.14318).** A grid for one HAT-P-26b-like planet (gravity
+  4.58 m/s^2), one host spectrum, VULCAN with an SNCHO network, Kzz constant with height; the shoreline is
+  1 ppm of SO2 averaged over 1-100 microbar [M, `records/planet_papers/pdf/so2_shoreline.txt`].
+  - Below about 600 K SO2 is very low up to 300 x solar; above it the edge is a metallicity limit [M]. Traced
+    from their Fig. 1, the limit is 7.3-7.6 x solar from 800 to 1000 K, 8.7 x at 1150 K, 14 x at 1450 K and
+    21 x at 1650 K [I, `records/planet_selection/so2_shoreline/trace_shoreline.log`; the values below 950 K
+    were read by hand].
+  - The 13 planets against it, with each planet's metallicity taken from its mass by the figure's own
+    mass-metallicity axis (Welbanks et al. 2019) and the Archive composite mass: above the line HAT-P-26b,
+    TOI-1130b and WASP-166b; on it HAT-P-12b; below it the other nine [I, `so2_shoreline/placement.csv`]. This
+    is a figure read on an assumed relation, not a prediction of our fits: published metallicities differ from
+    it (WASP-39b about 10 x solar, WASP-15b at least 15 x, Kirk et al. 2025).
+  - The three planets above 1500 K need about 16-21 x solar to show SO2 on this grid, which supports the
+    limitation that S/O may be only a limit there [I].
+  - What the grid does not cover: 11 of the 13 planets have 1.2 to 4.8 times its gravity; the host spectrum is
+    never changed in shape, only in its flux below 230 nm (0.03, 1, 30 x), and that change moves the line most
+    near 850 K, where the three K-dwarf hosts' planets sit [I, their Fig. 4]; Kzz is tested from 1e5 to 1e9
+    cm^2/s only, and hardly moves the line above 600 K [M].
+  - Their network lacks H2CS and some C-S species [M]; the survey's 2025 network has the H2CS path.
+- **Vertical mixing.** Parmentier et al. 2013 (arXiv:1301.4522) fit Kzz = 5e8 / sqrt(P_bar) cm^2/s to a
+  circulation model of HD 209458b, from 1 bar to 1 microbar [M, `parmentier13_kzz.txt`]. Komacek et al. 2019
+  (arXiv:1904.09676) find that Kzz rises with lower pressure and higher Teq, by about one decade at 1 mbar
+  from 824 to 1650 K (about 10^8.6 to 10^9.6 cm^2/s) [I, their Fig. 11], and state that one Kzz profile for
+  every species is in general not correct [M, `komacek19_kzz.txt`]. Their model stops at 0.2 mbar, below
+  the 1-100 microbar layer where SO2 is counted. The survey's prior, 1e7-1e12 cm^2/s, holds these values; a
+  constant cannot follow the profile ("Limitations to state in the paper").
 - **Mie material.** No multi-planet MIRI study fixes one silicate. Calamari et al. 2024: bulk Mg/Si below about 0.9
   gives MgSiO3 + SiO2, above gives MgSiO3 + Mg2SiO4, so MgSiO3 is in both branches: the basis for the MgSiO3
   default [I]. Dubey et al. 2026 use SiO2 only for WASP-17b, radius fixed at 0.06 um [I].
