@@ -1,6 +1,8 @@
 # Based on scientific-python/cookie.
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
+# Data products, saved downloads and the logs and tables beside record scripts are kept byte for byte.
+exclude: ^data/|^records/planet_papers/|^records/planet_parameters/downloads/|^records/reduction_recipe_notes/public_control_files/(TTV_JWST_paper|ERS_NIRCam)/|^records/.*\.(log|csv|json|txt|dat|tbl|ecf|epf|svg|yaml|yml|html|xml)$
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
