@@ -45,9 +45,8 @@ def main() -> None:
     t = np.array(rows)
     print(f"{len(t)} channels")
     for i, name in enumerate(("c0", "c1", "c2"), 1):
-        print(
-            f"correlation of the depth difference with the {name} difference: {np.corrcoef(t[:, 0], t[:, i])[0, 1]:+.3f}"
-        )
+        r = np.corrcoef(t[:, 0], t[:, i])[0, 1]
+        print(f"correlation of the depth difference with the {name} difference: {r:+.3f}")
 
 
 if __name__ == "__main__":

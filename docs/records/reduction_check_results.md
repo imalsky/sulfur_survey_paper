@@ -429,7 +429,7 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     (median error 180 ppm) (`compare_fit_rung0_lsq.log`).
   - Cause of the 23 ppm scatter: where the Powell minimiser stops, not the inputs. The limb-darkening tables of
     the two Stage 4 files agree to 1.5e-4 (median 6e-7), and the depth difference follows the difference of the
-    baseline terms (correlation +0.93 with c0, +0.85 with c1, -0.80 with c2)
+    baseline terms (correlation +0.93 with c0, +0.86 with c1, -0.82 with c2)
     (`fit_difference_cause_rung0.log`) [M for the numbers, I for the cause].
   - Owed: the emcee comparison on 12 channels (running), then Stage 3 from the record's Stage 2 files, then raw
     data. The record covers only 2.2 to 5.3 um; the blue half of the band has no replica yet.
