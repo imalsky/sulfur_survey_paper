@@ -31,7 +31,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | bg_y1, bg_y2 | 16, 16 | B. Eureka! ignores both when the trace is masked |
 | window_len | 11 | D |
 | ignore_low | 600 (NRS1), none (NRS2) | B for NRS1; T for NRS2: 600 holds the trace mask at its column-600 position over columns that hold light there ("The four settings adopted from the published control files", arm `ignlow`) |
-| maximum_cores | 32 | machine limit |
+| maximum_cores | `ncpu` of `targets.toml` (18 in the current run, 32 before) | machine limit; it can change cosmic-ray flags, see `errors_found.md` "Not explained yet" |
 | everything else (saturation, refpix, linearity, dark, ramp fit OLS_C, gain scale) | | D |
 | jwst and CRDS | jwst 2.0.1, context pmap 1535 (current at run time) | installed environment; the paper used jwst 1.12.2, pmap 1253 |
 

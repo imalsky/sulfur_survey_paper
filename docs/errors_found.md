@@ -191,4 +191,11 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 - **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! 1.4 takes the band of each bin from its
   lower edge to the next bin's lower edge (read in `generate_LD.py`), so the bin before a gap gets coefficients
   for the bin and the gap. The driver refuses a science grid with a gap, so no science spectrum is touched. The
-  comparison pass on published bins can have gaps (WASP-96b: 75 of 86 bins); its size there is not measured.
+  comparison pass on published bins can have gaps (WASP-96b: 75 of 86 bins). An outside review measured it on
+  TOI-1130b: one NRS2 bin's band is 7.8 % too wide, and the depth moves by at most 0.02 ppm (NRS1) and 0.43 ppm
+  (NRS2) [`docs/reviews/fix_commits_review.md`]. It changes no result.
+- **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per
+  core, and two rules act within a slice only (read in stcal 1.22.0 by an outside review, which made a synthetic
+  ramp flag 0 or 384 pixels at 32 or 18 slices). On real data it has made no difference so far: all 14 arrays of
+  WASP-15b NRS1's Stage 3 spectra are identical at 32 and 18 cores [M]. The core count of each run is in its
+  saved control files. Until the count is fixed in the driver, each visit's count is stated with its result.

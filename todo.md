@@ -46,3 +46,7 @@ None open.
     code switched off (1,247 findings with every rule on). The driver has 116 lint findings and waits until the queue ends, since it must not change while it runs. Proof
     owed with it: the tests, and a Stage 4 rerun on kept Stage 3 output with identical light curves. Then install
     the pre-commit hooks. The shell scripts in `records/` are left as they ran.
+14. **Driver hardening from the review of the fix commits** (`docs/reviews/fix_commits_review.md`), after the
+    queue ends: a fixed core count for the cosmic-ray step; no raw-file delete after a failed detector lookup; a
+    `.done` marker that is checked against the revision; one queue at a time; a chain statistic that is not
+    finite fails; a test of the edge join that can fail. For this run, each product is checked by hand first.
