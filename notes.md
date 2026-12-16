@@ -1199,8 +1199,9 @@ Contents from each record's page or description only [I].
   into the optimal-extraction variance, and `rate2count` scales a variance by the integration time once, not
   squared [I, code read by the reviewer]. OPEN, no todo item.
 - `bg_method median` sets only the clip scale; with `bg_deg` 0 the background is a clipped mean (`np.polyfit`),
-  and the upper background region starts one row further out than `bg_hw` implies [I; the same in all three audits].
-  OPEN, no todo item (a description fix).
+  and the upper background region starts one row further out than `bg_hw` implies [M: Eureka! 1.4
+  `background.py` fits rows below s-h and from s+h+2, with the trace at row s and `bg_hw` h]. OPEN: see
+  "Outside reviews: public code and issue trackers".
 - LD bands on a gapped grid: SETTLED (`errors_found.md` "Not explained yet"; the driver refuses such a grid). The
   emcee move generator is not seeded: OPEN, `todo.md` "Driver hardening from the review of the fix commits".
 - WASP-127b (white multipliers 3.13 and 5.08 [I]): SETTLED, a reserve (`methods.md` "Planets that could still be
@@ -1520,3 +1521,38 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
 - The sampler settings in the draft are the record's (20 walkers, 5000 steps); the driver's are 50, 3000.
 - `nfiles 10` depends on machine memory; the driver should refuse a batch smaller than the number of segments.
 - The automatic column rule at 7 sigma misses 2 of the record's 5 hand-listed columns (noisier bins, no bias).
+
+### Outside reviews: public code and issue trackers
+
+A search of public repositories and of the Eureka! issue tracker, for choices that the saved records do not
+settle. Each find was opened; a line is [M] only where this project re-read the source.
+
+- **Background rows differ by Eureka! release.** Stage 3 sets the rows from `bg_hw` on every pass, whatever
+  `bg_y1` and `bg_y2` say. Release 0.9 fits rows from s+h+1 above the trace, 0.10 to 1.4 from s+h+2, and the
+  development branch from s+h+1 again [M for 1.4; the other releases as read by the search]. The PRISM, MIRI and
+  NIRCam F322W2 baselines ran 0.9, so a stage-by-stage match of those modes crosses this one-row change. OPEN:
+  measured as one step of each mode's replica; the G395 baseline (WASP-15b) passes with 1.4 as it is.
+- **Stage 3 row-by-row background is broken in 1.4** (it runs before NaN and flagged pixels are masked; Eureka!
+  issues 719 and 905, the first on HD 189733b 1633). The developers advise the group-level correction in Stage 1.
+  REAL for NIRCam: the 1/f correction is done at group level in Stage 1, never in Stage 3.
+- **Flux drops in the last segment of a MIRI visit** went away with a jump threshold of 8 and
+  `minimum_sigclip_groups` 10 (Eureka! issue 846, open). OPEN: evidence for the NIRCam and MIRI jump rows; the
+  same symptom as the missing cosmic-ray flags of `errors_found.md`.
+- **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open). OPEN for the PRISM
+  saturation rule.
+- **Fixes on the development branch after 1.4** that can move a spectrum: Stage 4 binning with temporarily masked
+  columns, the `wave_max` column of the Stage 4 outlier test, the first bin edge. OPEN: each is checked against
+  the driver before the other modes are built. The gain-map and median-frame issues are closed upstream.
+- **A public exoTEDRF-to-Eureka! converter** and exoTEDRF Stage 3 configurations exist for four survey SOSS
+  visits (HAT-P-12b 1281/3, WASP-39b 1366/1, WASP-96b 2734/2, WASP-166b 2062/4) in the repository of a timing
+  paper (bluecloud135/TTV_JWST_paper, MIT). Its jump and outlier thresholds are far below the exoTEDRF defaults
+  (jump 4 to 8 against 15; outliers 3 against 15 and 10). Three cautions: it averages two wavelength extensions,
+  which is wrong for exoTEDRF 2.2.0 and later; it labels the flux in electrons where the product is in DN/s; it
+  masks nothing. OPEN: a template for the converter, not a source of settings (the SOSS baseline is the
+  HAT-P-12b record).
+- **jwst 1.8.2 and 1.8.3 have no sigma-clip branch in the jump step** (stcal change log). SETTLED for the PRISM
+  and NIRCam F322W2 baselines: their Stage 1 used the two-point difference.
+- **CASCADe's MIRI LRS bin files** give the edges of the HAT-P-12b CASCADe spectrum, which is on disk with centres
+  only (gitlab.com/jbouwman/CASCADe, GPL-3.0). OPEN: copied when the HAT-P-12b MIRI comparison is built.
+- **Group trimming by group count** (ExoTiC-MIRI documentation) and **Tiberius's PRISM saturation override**
+  (a whole column is flagged at 0.9 of full well) are second statements for two not-clear-cut rows. OPEN.
