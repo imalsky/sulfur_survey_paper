@@ -17,9 +17,17 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
   record is. Search it before trying a method; correct an entry in place.
 - `todo.md`: open work and the decisions waiting for the maintainer, as a short numbered list (one to three lines
-  an item). Local, not in git.
+  an item).
+- `README.md`: the front page: what the folder is, its layout, and how to run the tests and the reductions.
+- `docs/architecture.md`, `docs/api.md`, `docs/settings.md`: how the code is built, its commands and functions,
+  and where each setting is assigned.
 - `code/reduction_pipeline/RECIPE_USED.md`: every reduction setting with its source. It must match the code beside
   it.
+
+Every Markdown file of this project is in git and pushed, `todo.md` included: here this replaces the workspace
+rule that `todo.md` is a local file. A new or changed `.md` file is committed and pushed in the same pass. The
+only ones left out are throwaway files in `scratch/` and files inside third-party downloads and clones
+(`data/published_spectra/raw/`, the Eureka! source copies under `records/reduction_checks/`).
 
 A result or decision is written for public reading: no personal names except cited authors, no machine paths
 outside this workspace, no chat quotes.

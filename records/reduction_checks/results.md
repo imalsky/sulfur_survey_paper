@@ -336,10 +336,14 @@ The numbers behind docs/methods.md "Results so far". Paths are from the paper fo
     0.6 ppm in scatter. NRS2 differs as its three settings predict (white light curve scatter 34 ppm).
   - The column rule masks 42 of 1440 columns (NRS1) and 47 of 2035 (NRS2).
   - The offset, by one least-squares recipe on our light curves: -55 (NRS1) and -66 ppm (NRS2) under the
-    published orbit, -63 and -65 ppm under our own. From raw data with the published settings it was -27 and
-    -76 ppm (the cosmic rays the published Stage 1 left in, `docs/errors_found.md` item 1); the 5 sigma clip and
-    our stellar parameters (a constant -7 ppm: 6300 K and log g 4.35 against the files' 6371 K and 4.18) add
-    the rest on NRS1 [I, a sum of steps measured one at a time].
+    published orbit, -63 and -65 ppm under our own.
+  - The NRS1 offset split, same least-squares recipe and published orbit [M, `baseline_w15/offset_close.log`]:
+    the setting-steps base is -27.0 ppm with u2 free (the baseline's NRS1 rule; the cosmic rays the published
+    Stage 1 left in, `docs/errors_found.md` item 1). The driver's light curves read -29.1 ppm by that rule, so
+    the column rule and the window start add 2.1 ppm. Holding u2 at the model, the survey's rule, moves the
+    driver's light curves to -54.8 ppm (-25.7 ppm; -20.4 ppm on the base's light curves). Our stellar
+    parameters are inside that: -7 ppm with u2 fixed (6300 K and log g 4.35 against the files' 6371 K and
+    4.18), 0.0 ppm with u2 free. Nothing is left unassigned.
   - An outside review of the change found two bugs, both fixed before any other visit ran
     (`records/reduction_recipe_notes/reviews/driver_baseline_review.md`): the trace filter repeated an edge
     column, so a flagged trace pixel there could be missed (the lists of this visit are the same with the fix),
