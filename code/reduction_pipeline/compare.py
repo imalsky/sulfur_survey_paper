@@ -24,8 +24,8 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_REVISION, chain_over_tau, detectors,  # noqa: E402
-                    load_settings, newest_dir, topdir_of)
+from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, STAGE3_REVISION, chain_over_tau,  # noqa: E402
+                    detectors, lc_file, load_settings, newest_dir, topdir_of)
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -116,9 +116,23 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dic
 
 
 def stage3_revision(topdir, dets: list[str]) -> int:
-    """The Stage 1-3 revision of the target's spectra; Stage 3 output of another revision raises."""
+    """The Stage 1-3 revision of the fitted spectra.
+
+    Raises when Stage 3 output is of another revision, or when a light curve or the orbit is older than the
+    step it comes from: the fits would then belong to an earlier Stage 3 run. `fitted_rp` ties the fits to the
+    orbit.
+    """
+    orbit_time = os.path.getmtime(topdir / "orbit.json")
     for det in dets:
-        newest_dir(topdir, det, "Stage3")
+        extracted = os.path.getmtime(topdir / newest_dir(topdir, det, "Stage3") / STAGE3_COMPLETE)
+        for variant in ("sci", "pub"):
+            binned = os.path.getmtime(lc_file(topdir, det, variant))
+            if binned < extracted:
+                raise ValueError(f"{det} {variant}: the Stage 4 light curves are older than the newest Stage 3 run, "
+                                 "so from an earlier one; move the Stage 4-5 products aside and rerun from Stage 4")
+            if orbit_time < binned:
+                raise ValueError(f"{det} {variant}: orbit.json is older than the Stage 4 light curves; rerun the "
+                                 "white-light fit and Stage 5")
     return STAGE3_REVISION
 
 

@@ -31,6 +31,7 @@ PRODUCTS = PAPER / "data" / "inhouse_reductions"  # one folder per planet
 LD_PREFETCH_TIMEOUT_S = 900
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
+BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka!
 # Kept steps per autocorrelation time below which a fit is refused as not sampled. emcee's estimate saturates:
 # a chain that does not mix at all (a random walk of 200 steps) still scores 9.5, so the floor is twice that.
 # The published chain length (targets.toml) gives 26-31 for the white-light fits and at least 36 for the channel
@@ -41,7 +42,7 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # Raise it with every change to Stages 1-3 (a setting or a repair): kept Stage 3 output of another revision is
 # refused, so no spectrum is built on it. 2 = the gain-map and median-frame repairs, window end at column 2040.
 # 3 = the WASP-15b baseline's Stage 1-3 settings, cosmic rays at threshold 6, the static-flag column list.
-STAGE3_REVISION = 3
+STAGE3_REVISION = 4
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
 # the column on each side (records/reduction_checks/results.md, the WASP-166b and HAT-P-12b outlier bins).
 STATIC_FLAG_HALF_ROWS = 1
@@ -115,7 +116,8 @@ def stage3_is_current(run: str) -> bool:
         rec = stage3_record(run)
     except (FileNotFoundError, json.JSONDecodeError):
         return False
-    return isinstance(rec, dict) and rec.get("stage3_revision") == STAGE3_REVISION
+    return (isinstance(rec, dict) and rec.get("stage3_revision") == STAGE3_REVISION
+            and isinstance(rec.get("masked_columns"), list))
 
 
 def stage3_record(run: str) -> dict:
@@ -127,19 +129,24 @@ def static_dq_columns(calints: list[str], xwindow: list[int]) -> list[int]:
 
     A column is masked when a pixel within STATIC_FLAG_HALF_ROWS rows of the trace is flagged DO_NOT_USE in every
     integration of the visit, and so is the column on each side of it. The trace row of a column is the brightest
-    row of the summed images, smoothed along the columns.
+    row of the summed images, smoothed along the columns. At a window edge the filter mirrors the columns inside,
+    so an edge column cannot outvote its neighbours.
     """
     from astropy.io import fits
     from scipy.ndimage import median_filter
 
-    always, total = None, 0.0
+    always, total, n_int = None, 0.0, 0
     for path in calints:
         with fits.open(path) as hdul:
             flagged = (hdul["DQ"].data & DO_NOT_USE) > 0
+            n_int += flagged.shape[0]
             always = flagged.all(axis=0) if always is None else always & flagged.all(axis=0)
             total = total + np.nansum(np.where(flagged, 0.0, hdul["SCI"].data), axis=0)
+    if n_int == 0:
+        raise ValueError(f"the static-flag rule has no integration to read in the Stage 2 files {calints}; "
+                         "run Stage 2 again")
     lo, hi = xwindow
-    trace = median_filter(np.argmax(total[:, lo:hi], axis=0), size=TRACE_SMOOTH_COLUMNS, mode="nearest")
+    trace = median_filter(np.argmax(total[:, lo:hi], axis=0), size=TRACE_SMOOTH_COLUMNS, mode="mirror")
     rows = np.arange(always.shape[0])[:, None]
     near = np.abs(rows - trace[None, :]) <= STATIC_FLAG_HALF_ROWS
     bad = lo + np.flatnonzero((always[:, lo:hi] & near).any(axis=0))
@@ -201,13 +208,14 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
         print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, {c:.0%} covered by data")
     if not keep.any():
         raise ValueError(f"{s['detector']} {variant}: no bin is covered by the extracted spectrum")
-    lo, hi = lo[keep], hi[keep]
+    # the guard below reads the edges as Eureka! will: rounded as in the file
+    lo, hi = np.round(lo[keep], BIN_EDGE_DECIMALS), np.round(hi[keep], BIN_EDGE_DECIMALS)
     empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (wave_x >= a) & (wave_x < b))]
     if empty:
         raise ValueError(f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
                          f"(um); widen those bins or review the rule")
     path = topdir / s["detector"] / f"bins_{variant}.txt"
-    np.savetxt(path, np.column_stack([lo, hi]), fmt="%.6f")
+    np.savetxt(path, np.column_stack([lo, hi]), fmt=f"%.{BIN_EDGE_DECIMALS}f")
     return str(path), float(lo.min()), float(hi.max())
 
 

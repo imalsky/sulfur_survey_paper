@@ -15,8 +15,9 @@ B = the control files of the baseline reduction (WASP-15b, Zenodo record 1477902
 differ, the NRS1 value, used for both detectors,
 T = our value, kept where a test shows the baseline's value defective; the test is named.
 The tests are in `records/reduction_checks/results.md` ("Setting steps on WASP-15b" unless another entry is named).
-`records/reduction_checks/baseline_w15/resolved_settings.log` lists every Stage 1-4 setting that still differs from
-the baseline after Eureka!'s defaults.
+`records/reduction_checks/baseline_w15/resolved_settings.log` lists the Stage 1-4 settings that still differ from
+the baseline after Eureka!'s defaults. It does not compare the stellar parameters, the wavelength limits or the
+column list (`stellar_step.log` beside it measures the first: a constant 7 ppm on WASP-15b).
 
 ## Stage 1 (per detector, start from uncal)
 
@@ -55,7 +56,7 @@ the baseline after Eureka!'s defaults.
 | bg_method | median | C (R says "5-sigma"; demo is mean; sibling papers say "x median") |
 | xwindow | [600, 2040] NRS1, [5, 2040] NRS2 | B for NRS2 and the end column. NRS1 starts at 600, as in the HAT-P-30b file: the baseline's [5, 2040] adds columns with no light |
 | ywindow | [1, 30] | B |
-| src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 20, 10, 60, False | B |
+| src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 20, 10, 60, False | B. Eureka! does not use `p5thresh` with `meddata` |
 | Gain map | cut at `SUBSTRT_science - SUBSTRT_gain`: `reduce.py` repairs Eureka! 1.4's cut when Stage 3 starts (`repair_gain_map_cut`) | U. Eureka! 1.4 adds 1 to both starts, so the map lands one row and one column off and a good pixel gets its neighbour's gain. Eureka! removed the `+ 1` after 1.4 (its issue 901), and jwst's `reffile_utils.get_subarray_model` uses the plain difference. Evidence: `records/reduction_checks/results.md` "Bad pixels in the extraction" |
 | Median-frame outlier test (`median_thresh` 5, `window_len` 20, five passes) | runs on every row: `reduce.py` repairs Eureka!'s clip call when Stage 3 starts (`repair_median_frame_clip`) | C. As shipped (Eureka! 0.10 to 1.4 and its main branch) the call clips each row with `np.ma.median` and `np.ma.std`; astropy hands them NaN at masked pixels, every NIRSpec row holds a masked pixel, so the test changes no pixel and an unflagged hot pixel stays in the extraction profile. Eureka!'s issue 903 reports the same and proposes this change; its developers keep the shipped statistics as their default. Crouzet et al. 2025 find bad pixels the same way (a running median along rows). Evidence: the same record |
 
@@ -63,12 +64,12 @@ the baseline after Eureka!'s defaults.
 
 | Setting | Value | Source |
 |---|---|---|
-| Bins | the 30 (NRS1) and 31 (NRS2) published R=100 bin edges, via `wave_input` | task; recipe.md gap 3 |
-| White-light band | 2.763-3.724 um (NRS1), 3.824-5.205 um (NRS2) = extreme published bin edges | C (recipe.md gap 9) |
+| Bins | the 30 (NRS1) and 31 (NRS2) published R=100 bin edges, via `wave_input`; the last NRS2 bin (5.154-5.205 um) is under half covered and is dropped, which leaves 30 | task; recipe.md gap 3 |
+| White-light band | 2.763-3.724 um (NRS1), 3.824-5.154 um (NRS2) = extreme edges of the kept bins | C (recipe.md gap 9) |
 | clip_binned, sigma, box_width | True, 5, 5 | sigma: T (the baseline's products show 3 sigma, which patches its missing cosmic-ray flags); box: B, as in its products |
 | maxiters, boundary, fill_value | 10, fill, mask | B |
 | mad_sigma, mad_box_width | 7, 21 | T, the column rule: Eureka! 1.4's defaults. The baseline's Eureka! has no column test ("Bad detector columns") |
-| mask_columns | each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; `reduce.py` lists them from the Stage 2 files when Stage 3 ends (`static_dq_columns`) and saves the list in the Stage 3 record | T, the column rule. No column is masked by hand |
+| mask_columns | each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; `reduce.py` lists them from the Stage 2 files when Stage 3 ends (`static_dq_columns`) and saves the list in the Stage 3 record. The trace row of a column is its brightest row, smoothed by a running median over 21 columns (mirrored at the window edges) | T, the column rule. No column is masked by hand |
 | Limb darkening | ExoTiC-LD, Stagger 3D grid, quadratic | R |
 | Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
 | minmu | 0.1 | B (its files leave the key out; the code default). With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one |
@@ -117,7 +118,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 
 | Setting | Value | Source |
 |---|---|---|
-| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-127b 2437/1, WASP-96b 4082/1 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only) | M; `manifest.csv` holds the phase check and the visits refused |
+| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-96b 4082/1, HAT-P-30b 3838/5, WASP-15b 3838/4 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only). WASP-127b 2437/1 is still a target but is not in the sample or the queue | M; `manifest.csv` holds the phase check and the visits refused |
 | System and stellar parameters | pscomppars (P, T0, a/R*, i, Rp/R*, Teff, log g, [Fe/H]); T14 from the archive pl_trandur | P |
 | CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
 | Error term | `scatter_mult` free per light curve, Normal N(1.1, 1), start 1.1 (F), in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |
@@ -128,7 +129,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
 | Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chain at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: about 30 for white-light fits, 37-45 for channels). `compare.py` applies the chain floor to every channel | C |
-| Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet | M |
+| Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
 | Pass-bar grid | Stage 4-5 run a second time on the published spectrum's own bin edges; bins less than half covered are dropped | C (exact bin match) |
 | Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the residual's slope against wavelength is reported. A failed group makes compare.py exit non-zero, so the target is marked failed, not done | M |

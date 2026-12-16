@@ -1,9 +1,9 @@
 #!/bin/bash
-# Reduce the phase-1 targets in two lanes (run as the systemd user unit "reductions").
+# Reduce the G395H and G395M targets in two lanes (run as the systemd user unit "reductions").
 # A download loop fetches the targets in order, at most DL_AHEAD targets ahead of the lanes, and only while home has
 # MIN_DL_FREE_GB free. Each lane takes the next downloaded target and runs Stages 1-3 per detector, deletes the uncal
 # and Stage 1-2 output, then Stage 4 on the science and published grids, each detector's white-light fit, Stage 5 on both
-# grids and the pass-bar comparison.
+# grids and the pass-bar comparison. Products of an earlier pass after Stage 3 are moved aside first.
 # Status lines: data/inhouse_reductions/queue/queue.log. Markers in its markers/ folder: TARGET.downloaded, TARGET.claimed
 # (a lane took it), TARGET.staged (uncal deleted), TARGET.done, TARGET.failed. A failed step stops that target only.
 set -u
@@ -11,7 +11,7 @@ P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 R=$P/data/inhouse_reductions
 D=$P/code/reduction_pipeline
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
-TARGETS=(WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WASP-96b)
+TARGETS=(WASP-15b WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WASP-96b)
 LANES=(8-37 38-67)           # one CPU set per lane: 60 CPUs, the cap on daw
 DL_CPUS=8-67
 DL_AHEAD=2                   # downloaded targets whose uncal is still on disk, at most
@@ -156,25 +156,33 @@ download_loop() {
     say "download loop end"
 }
 
+# set_aside TARGET DETS: move the Stage 4-5 and white-fit products of an earlier pass aside, so no step reads them
+set_aside() {
+    local t=$1 dets=$2 det p old
+    old=$R/$t/superseded_$(date +%Y%m%d_%H%M%S)
+    for det in ${dets//+/ }; do
+        for p in "$R/$t/$det"/Stage4_* "$R/$t/$det"/Stage5_* "$R/$t/$det"/bins_*.txt; do
+            [ -e "$p" ] || continue
+            mkdir -p "$old/$det" || { aside_failed "$t" "mkdir $old/$det"; return 1; }
+            mv "$p" "$old/$det/" || { aside_failed "$t" "mv $p"; return 1; }
+        done
+    done
+    for p in "$R/$t/orbit.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum"; do
+        [ -e "$p" ] || continue
+        mkdir -p "$old" || { aside_failed "$t" "mkdir $old"; return 1; }
+        mv "$p" "$old/" || { aside_failed "$t" "mv $p"; return 1; }
+    done
+    [ -d "$old" ] && say "$t earlier Stage 4-5 products moved to $old"
+    return 0
+}
+
 process() {
     local t=$1 prog obs dets det v st
     read -r prog obs dets < <(info "$t")
     wait_for_uv "$t"
+    set_aside "$t" "$dets" || return 1
     if [ -e "$M/$t.staged" ]; then
-        # Resume at Stage 4: earlier Stage 4-5 and white-fit products move aside, so no step reads them.
-        local old=$R/$t/superseded_$(date +%Y%m%d_%H%M%S) p
-        say "$t resuming at Stage 4; earlier Stage 4-5 products moved to $old"
-        for det in ${dets//+/ }; do
-            mkdir -p "$old/$det" || { aside_failed "$t" "mkdir $old/$det"; return 1; }
-            for p in "$R/$t/$det"/Stage4_* "$R/$t/$det"/Stage5_* "$R/$t/$det"/bins_*.txt; do
-                [ -e "$p" ] || continue
-                mv "$p" "$old/$det/" || { aside_failed "$t" "mv $p"; return 1; }
-            done
-        done
-        for p in "$R/$t/orbit.json" "$R/$t/compare.json" "$R/$t/compare.png" "$R/$t/spectrum"; do
-            [ -e "$p" ] || continue
-            mv "$p" "$old/" || { aside_failed "$t" "mv $p"; return 1; }
-        done
+        say "$t resuming at Stage 4"
     else
         for det in ${dets//+/ }; do
             for st in 1 2 3; do

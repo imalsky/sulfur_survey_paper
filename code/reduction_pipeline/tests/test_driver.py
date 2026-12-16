@@ -258,8 +258,28 @@ def test_the_gain_map_is_cut_where_the_science_subarray_starts(tmp_path, monkeyp
 def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
     stage3(tmp_path, "nrs1", np.ones(N_INT))
     run = tmp_path / "nrs1" / "Stage3" / "S3_test_run1"
+    for variant in ("sci", "pub"):
+        stage4(tmp_path, "nrs1", variant, np.arange(3.0), np.ones(3))
+    (tmp_path / "orbit.json").write_text("{}")
+    done = (run / reduce.STAGE3_COMPLETE).stat().st_mtime
+    lc = {v: tmp_path / "nrs1" / f"Stage4_{v}" / "S4_test_run1" / "ap4_bg8" / "S4_test_LCData.h5" for v in ("sci", "pub")}
+    for path, age in ((lc["sci"], 10.0), (lc["pub"], 10.0), (tmp_path / "orbit.json", 20.0)):
+        os.utime(path, (done + age, done + age))
     assert reduce.newest_dir(tmp_path, "nrs1", "Stage3") == "nrs1/Stage3/S3_test_run1/"
     assert compare.stage3_revision(tmp_path, ["nrs1"]) == reduce.STAGE3_REVISION
+
+    # Stage 3 run again alone: the light curves and fits on disk are of the earlier run
+    os.utime(lc["pub"], (done - 10.0, done - 10.0))
+    with pytest.raises(ValueError, match="older than the newest Stage 3 run"):
+        compare.stage3_revision(tmp_path, ["nrs1"])
+    os.utime(lc["pub"], (done + 30.0, done + 30.0))
+    with pytest.raises(ValueError, match="orbit.json is older"):
+        compare.stage3_revision(tmp_path, ["nrs1"])
+    os.utime(lc["pub"], (done + 10.0, done + 10.0))
+
+    # a record of this revision without the column list
+    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": reduce.STAGE3_REVISION}) + "\n")
+    assert not reduce.stage3_is_current(str(run))
 
     # the record as written before the Stage 3 repairs: no revision
     (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"target": "x", "detector": "nrs1", "stage": 3}) + "\n")
@@ -289,6 +309,22 @@ def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours
         tmp_path / "x_calints.fits")
 
     assert reduce.static_dq_columns([str(tmp_path / "x_calints.fits")], [100, 390]) == [119, 120, 121]
+
+    # A flagged trace pixel in the first or last window column, on a trace one row wide: the column's own brightest
+    # row is then noise, and the rows of its neighbours must place the trace.
+    sci = np.random.default_rng(3).normal(0.0, 1.0, (n_int, ny, nx))
+    sci[:, 15, :] += 1000.0
+    for column, expected in ((100, [100, 101]), (389, [388, 389])):
+        dq = np.zeros((n_int, ny, nx), dtype=np.uint32)
+        dq[:, 15, column] = reduce.DO_NOT_USE
+        path = tmp_path / f"edge{column}_calints.fits"
+        fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, name="SCI"), fits.ImageHDU(dq, name="DQ")]).writeto(path)
+        assert reduce.static_dq_columns([str(path)], [100, 390]) == expected
+
+    empty = tmp_path / "empty_calints.fits"
+    fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci[:0], name="SCI"), fits.ImageHDU(dq[:0], name="DQ")]).writeto(empty)
+    with pytest.raises(ValueError, match="no integration to read"):
+        reduce.static_dq_columns([str(empty)], [100, 390])
 
 
 def test_a_bin_with_every_column_masked_is_refused(tmp_path):
