@@ -257,6 +257,20 @@
 
 ### Where a setting comes from
 
+- **The other modes (decided by the maintainer).** NIRCam, PRISM, MIRI LRS and SOSS follow the same path as
+  NIRSpec: one published reduction per mode is reproduced first, and each setting of ours is a measured step away.
+  - Order of sources for a setting: (1) a rule set for every planet in `docs/methods.md`; (2) the baseline
+    record's control file, for what the instrument forces; (3) the paper on that visit, then the other published
+    control files of the mode, then the Eureka! 1.4 template.
+  - A paper's choice that a rule overrides is run once on the known-answer visit and its size is listed here.
+  - MIRI: the pass bar is read inside 5.0 to 10.0 um, since the only full Eureka! record of a survey visit is
+    the WASP-39b reduction with the unexplained drop.
+  - SOSS: exoTEDRF runs in its own Python environment beside the Eureka! one.
+  - NGTS-2b (G395H) is compared with the record's Tiberius spectrum, since the record holds no Eureka! spectrum.
+    A failed bar there can be a difference between pipelines and goes to the maintainer.
+  - The draft recipe of each mode, with its sources, is made from the records listed in
+    `docs/records/zenodo_inventory.md`. A mode's rows are closed in the register before its first run.
+
 - **The baseline rule (decided by the maintainer).** The NIRSpec recipe is one fully published reduction: the
   BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025, Zenodo 14779026), for G395H and G395M. That record
   holds the control files of Stages 1-5, the Stage 1 images, the light curves and the spectra.

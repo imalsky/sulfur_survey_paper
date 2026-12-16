@@ -109,6 +109,17 @@ be added later:
   then differs from it only where a test shows that its value is defective, or where the paper on a visit
   identifies an event in that visit. WASP-166b (Mayo et al. 2025) is the G395M known answer. The settings are
   listed in `docs/RECIPE_USED.md`.
+- **Every other mode is built the same way, from one published reduction of that mode.**
+  - The baseline supplies what the instrument forces: the detector steps, the windows, the background, the
+    correction of 1/f noise, the saturation handling and the integrations trimmed at the start.
+  - A rule set here for every planet wins over a paper's choice. Examples: Kepler-12b's paper fits limb
+    darkening, and the WASP-80b F444W files fit a spot. The paper's choice is run once and listed as a measured
+    difference.
+  - Integrations trimmed at the start: one number per mode, from the mode's baseline. The ramp is left to the
+    baseline rule under "Light curves".
+  - PRISM: saturated detector columns are dropped by one automatic rule, not recovered from the first groups.
+  - A published hand-made mask or column list is never copied. It is used as a test: the automatic rule must
+    catch what it holds, or the difference is measured.
 
 ### Light curves
 
@@ -117,7 +128,8 @@ be added later:
 - All orbits are circular.
 - The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
-- Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
+- Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS, the blue end of PRISM), the bins
+  are those of the mode's baseline paper. A bin less than half covered is dropped.
 - Limb darkening is fixed, both quadratic coefficients, from 3D stellar models.
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
@@ -126,7 +138,8 @@ be added later:
 - The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
   cuts it, and the outlier test on the median frame runs on every row.
 - An outlier bin is listed but never dropped, in the reduction and in the fit.
-- A spot crossing is masked in time: HD 189733b F322W2 and WASP-80b F444W.
+- A spot crossing is masked in time, never modelled: HD 189733b F322W2 and WASP-80b F444W. The window comes
+  from the paper on that visit and is listed with its source.
 - A mirror tilt gets a constant flux offset, and the affected integrations are removed, only where a paper
   identified the event.
 
@@ -138,6 +151,8 @@ be added later:
   2. under 5 % of bins lie beyond 2 sigma;
   3. the error ratio is between 0.7 and 1.4.
 - A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
+- MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit. Its stage-by-stage match uses the
+  WASP-39b record of Powell et al. 2024, the reduction with the drop past 10 um.
 - A visit with no published spectrum needs a known-answer test of the same mode on another planet, a recovered
   injection, and its light-curve checks listed.
 

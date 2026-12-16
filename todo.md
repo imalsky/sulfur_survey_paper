@@ -16,6 +16,8 @@ None open.
 2. **NIRCam (7 visits), PRISM (3), MIRI (4), SOSS (6).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
+   The choices for these modes are decided (`docs/methods.md` "Data"). A draft recipe per mode is being made
+   from the published records; the driver changes wait for the queue.
 3. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 4. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
