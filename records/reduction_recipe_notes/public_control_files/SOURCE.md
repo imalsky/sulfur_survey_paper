@@ -85,3 +85,21 @@ The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.
 
 `zenodo_search/records_found.md` lists every public reduction record found for each mode, on disk or not,
 with what each holds; `zenodo_search/search.py` and `describe.py` are the queries behind it.
+
+## The other downloaded records, and the baseline of each mode
+
+`zenodo_inventory/inventory.md` lists 18 more records: per record, the pipelines, the Eureka! stages with
+control files, the products a replica can be compared with, and the main Stage 1, 3, 4 and 5 settings as
+written (`extract_keys.py` prints them). No record states its Eureka! version. The most complete published
+Eureka! reduction of each mode [M, file lists; settings not yet compared with our templates]:
+
+| Mode | Record | What it holds | What it lacks |
+| --- | --- | --- | --- |
+| G395H | 14779026 (WASP-15b) | Stages 1-6, Stage 1 images, light curves, fit tables | - |
+| G395M | 14503925 (WASP-166b) | Stages 2-6, spectra | Stage 1 (the archive's rate files), light curves |
+| PRISM | 17295045 (WASP-39b, Schleich et al. 2025) | Stages 1-6 with the products of every stage, chains and logs | the code of three local keys |
+| NIRCam F322W2 | 10780449 (WASP-107b); 8264964 and 25105532 (WASP-80b, a survey planet) | Stages 1-6 and spectra | light curves |
+| NIRCam F444W | 10572758 (GJ 341b) | Stages 1-6 for visit 1, Stage 3 spectra, light curves | control files of visits 2 and 3 |
+| MIRI LRS | 10055845 (WASP-39b, Powell et al. 2024) | Stages 1-6, white and spectroscopic light curves, spectrum | Stage 3 spectra, chains |
+| NIRISS SOSS | none complete: 20419021 (KELT-7b) has Stages 1-5 and a spectrum; 14193061 (WASP-17b) has Stages 4-6 on another pipeline's extraction | | light curves; a survey planet |
+
