@@ -30,7 +30,7 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
    the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; the
    injection and seed-repeat tests at this recipe; a target for HAT-P-1b (it has no published table to compare
    with); the figure of ours against published.
-2. **NIRCam (7 visits), PRISM (1), MIRI (4), SOSS (5).** For each mode: reproduce its baseline record, close its
+2. **NIRCam (7 visits), MIRI (4), SOSS (5).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
    The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
@@ -39,7 +39,6 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
    - limb darkening from MPS-ATLAS set 1 in the driver: the template, the prefetch, a guard that refuses a bin
      with no grid row inside it, and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening
      grid");
-   - PRISM, if it stays: how the ramp is fitted per channel, with an outside review;
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
    - SOSS: the replica of the HAT-P-12b record on its own software; a trace-width series and trace check per

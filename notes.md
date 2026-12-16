@@ -7,11 +7,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- Sample: 13 planets and 27 visits: 18 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
+- Sample: 13 planets and 26 visits: 17 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run; all made before the two Eureka! repairs are stale. HAT-P-30b and
-  WASP-166b (offset +38 to +42 ppm, unexplained), rerun with both repairs, pass. PRISM, NIRCam, MIRI, SOSS: not run.
+  WASP-166b (offset +38 to +42 ppm, unexplained), rerun with both repairs, pass. NIRCam, MIRI, SOSS: not run.
+  PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
   removes a constant offset (NRS2; NRS1 is being redone). The cause is the jwst cosmic-ray step at threshold
@@ -35,7 +36,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   (650 K; Holmberg et al. 2026) left the sample, which is now 13 planets [I, the saved texts of both papers]. The
   rule is on the size of the difference, not its significance. The limit, and whether any other planet has a
   published limb measurement, wait for a screen of every planet's papers. WASP-94Ab's G395H visit stays as a
-  reduction check; Kepler-12b's PRISM visits are not reduced, which leaves PRISM with one visit. Record:
+  reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
 - **A cut on mass precision.** Considered at 15 %. Not adopted: it would remove NGTS-2b. Record:
   `extensive_methods.md` "Cuts".
@@ -881,10 +882,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - batman's scale-factor search cannot end below Rp/R* of about 0.0102 with this limb darkening
     (`batman_fac_check.log`); the first Powell line search of a white fit goes there. `run_steps.py` then takes
     batman's finest step and counts each use (once per white fit, never in a channel fit). This is a fallback,
-    against the workspace's error rule, and is open.
-  - Verdict: the rule's white-light test works; how the ramp is then fitted per channel is OPEN (emcee, a fresh
-    start per channel, or the ramp time scale held at its white-light value). It waits for the decision on
-    whether PRISM stays, now that it is one visit. No full 293-channel run was made.
+    against the workspace's error rule. It stays in the record script only: no survey reduction runs it.
+  - Verdict: the rule's white-light test works; how the ramp is then fitted per channel was left open (emcee, a
+    fresh start per channel, or the ramp time scale held at its white-light value). The maintainer then dropped
+    the mode: it was one visit, WASP-39b 1366/4, whose band SOSS, F322W2 and G395H cover (`methods.md`
+    "Data"). No full 293-channel run was made. Bringing PRISM back needs this rule first.
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
@@ -1436,7 +1438,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Three outside audits compared the survey's reduction choices with published JWST reductions, mode by mode. The
   full text and briefs: `git show 580ea58^:docs/reviews/field_audit_<g395|prism_nircam|soss_miri>.md`.
 - An audit's number is [I] unless a records/ log is named. Verdicts: REAL, SETTLED, WRONG, OPEN. "todo item 2" is
-  `todo.md` "NIRCam (7 visits), PRISM (1), MIRI (4), SOSS (5)"; "todo item 9" is "The review's should-fix list".
+  `todo.md` "NIRCam (7 visits), MIRI (4), SOSS (5)"; "todo item 9" is "The review's should-fix list".
 
 #### G395H and G395M audit
 
@@ -1823,8 +1825,8 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
 
 #### NIRSpec PRISM; baseline Zenodo 17295045 (Schleich et al. 2025, WASP-39b, 2.2-5.3 um)
 
-- Kepler-12b left the sample after this review. The lines on it below are kept as written; PRISM is now
-  WASP-39b 1366/4 alone.
+- Kepler-12b left the sample after this review, and PRISM was then dropped as a mode. The lines below are kept
+  as written, as the record for bringing the mode back.
 - The baseline is the only record with control files and products for every stage, and it is a survey visit.
   It says nothing below 2.24 um, and its fit differs from the survey's rules in almost every row.
 - Time baseline: the record fits a quadratic in time; the white-light curvature is 0.0108 per day squared

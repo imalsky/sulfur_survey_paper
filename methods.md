@@ -8,7 +8,8 @@
 
 - The sample is 13 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
   700 to 2000 K, around stars hotter than 4000 K.
-- It is centred on public JWST NIRSpec and NIRCam transit spectra that cover 3.9-4.6 um, where SO2 and CO2 absorb.
+- It is centred on public JWST NIRSpec (G395H, G395M) and NIRCam transit spectra that cover 3.9-4.6 um, where
+  SO2 and CO2 absorb.
 - Published NIRISS SOSS and MIRI LRS spectra are included where they exist.
 
 ### Cuts
@@ -32,7 +33,7 @@
 - **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
   between its detectors near 3.7-3.8 um.
-- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 18 in all.
+- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 17 in all.
 - **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
   published until our own reduction of that mode passes ("Data").
 - **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
@@ -40,7 +41,7 @@
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | Wavelengths (um) | In house | Published data used | Non-public data (bold: possible by email) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-11.88 | F322W2 1366/2; G395H 1366/3; PRISM 1366/4 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-11.88 | F322W2 1366/2; G395H 1366/3 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
 | HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.38-11.87 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
 | HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | 2.78-5.15 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
 | HD 189733b | 1.130 | 1.13 | 1202 | 5052 | 2.40-4.97 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
@@ -57,7 +58,8 @@
 ### Planets that could still be added
 
 Five planets pass every cut, but their 4 um visit has no paper yet. They join the sample when it is published,
-or sooner if the PI is emailed and agrees.
+or sooner if the PI is emailed and agrees. HATS-72b and WASP-6b have only PRISM, so they would also need that
+mode back ("Data").
 
 1. WASP-69b (0.260 MJ, 971 K): G395H 3712/1, PI Cubillos. SOSS 5924/2 and MIRI 3712/2 are also unpublished.
 2. WASP-131b (0.273 MJ, 1464 K): G395H 9709/10, PI Sing.
@@ -65,7 +67,8 @@ or sooner if the PI is emailed and agrees.
 4. HATS-72b (0.125 MJ, 740 K): PRISM 5924/10, PI Sing.
 5. WASP-6b (0.467 MJ, 1148 K): PRISM 5924/16, PI Sing. Fu et al. have a paper in preparation.
 
-Five reserves pass every cut and rank below the sample. None is added for now.
+Five reserves pass every cut and rank below the sample. None is added for now. The two PRISM reserves would
+need that mode back.
 
 1. WASP-127b (G395H): about 10 % of the star's flux is in the slit.
 2. HAT-P-11b (G395H): the star is active.
@@ -82,6 +85,8 @@ be added later:
 2. the nine NIRISS SOSS and MIRI LRS data sets in bold in the table;
 3. WASP-39b G140H 8017/1 and G235H 8017/2. (HAT-P-12b MIRI slit 6219/1 is also left out: its band is covered.)
 
+One published visit is not used either: WASP-39b PRISM 1366/4, because the mode is not used ("Data").
+
 ### Planets left out
 
 - WASP-107b, WASP-52b and HAT-P-18b fail the spot rule (5.2, 3.8 and 5.8 sigma).
@@ -95,8 +100,11 @@ be added later:
 
 ## Data
 
-- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
-  NIRISS SOSS and MIRI LRS, 27 visits in all.
+- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: NIRSpec G395H and
+  G395M, NIRCam, NIRISS SOSS and MIRI LRS, 26 visits in all.
+- **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
+  its band at higher resolution, and the mode needs rules that no other mode needs (saturated columns, a ramp
+  fitted in every channel).
 - A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
   SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
@@ -125,8 +133,6 @@ be added later:
   - Integrations trimmed at the start: one elapsed time per mode, from the mode's baseline (not a count of
     integrations: cadence differs by visit). The ramp is left to the
     baseline rule under "Light curves".
-  - PRISM: saturated detector columns are dropped by one automatic rule, not recovered from the first groups.
-    PRISM is now one visit, WASP-39b 1366/4; whether the mode stays is open (`todo.md`).
   - A published hand-made mask or column list is never copied. It is used as a test: the automatic rule must
     catch what it holds, or the difference is measured.
 
@@ -138,7 +144,7 @@ be added later:
   depth by under 0.1 ppm [M].
 - The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
-- Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS, the blue end of PRISM), the bins
+- Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS), the bins
   are those of the mode's baseline paper. A bin less than half covered is dropped.
 - Limb darkening is fixed, both quadratic coefficients, from the MPS-ATLAS set 1 stellar models, which have a
   node near every host. The Stagger grid, used by the reductions run so far, has none near WASP-80 or TOI-1130;

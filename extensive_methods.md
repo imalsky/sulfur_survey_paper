@@ -97,7 +97,7 @@
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house (compared with) | Published data used | Non-public data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); PRISM 1366/4 (Rustamkulov et al. 2023; Carter et al. 2024) | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024) | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
 | HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024) | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
 | HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
 | HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Fu et al. 2024; Zhang et al. 2025) |  | **MIRI 2001/1 (email Min)** |
@@ -280,14 +280,14 @@
 
 ## Reduction
 
-- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: 27 visits, 18 of
-  NIRSpec (G395H, G395M, PRISM) and NIRCam grism, 5 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 13
+- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: 26 visits, 17 of
+  NIRSpec (G395H, G395M) and NIRCam grism, 5 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 13
   planets"].
 - The NIRSpec recipe is the BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025) ("Where a setting comes
   from").
 - The known answers: for G395H the WASP-15b baseline, for G395M WASP-166b (Mayo et al. 2025). The known-answer
   visit of each other mode is not yet set.
-- The modes are done in this order: G395H and G395M, NIRCam, PRISM, MIRI LRS, NIRISS SOSS. The published SOSS and
+- The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. The published SOSS and
   MIRI spectra are used until our reduction of that mode passes.
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
   survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
@@ -308,7 +308,7 @@
 
 ### Where a setting comes from
 
-- **The other modes (decided by the maintainer).** NIRCam, PRISM, MIRI LRS and SOSS follow the same path as
+- **The other modes (decided by the maintainer).** NIRCam, MIRI LRS and SOSS follow the same path as
   NIRSpec: one published reduction per mode is reproduced first, and each setting of ours is a measured step away.
   - Order of sources for a setting: (1) a rule set for every planet in `methods.md`; (2) the baseline
     record's control file, for what the instrument forces; (3) the paper on that visit, then the other published
@@ -324,8 +324,7 @@
     29 min and 42 min and an end trim; cadence runs from 2 s to 81 s over the seven visits) [I]. MIRI: 145 s,
     the baseline's 9 integrations, which is 9, 114, 31 and 7 integrations on the four visits [I]. The 9 is the
     record's Stage 5 file (`manual_clip [[None,9]]`, Zenodo 10055845); the paper's text says it trimmed the
-    first 10 [M, `records/planet_papers/pdf/powell.txt`]. PRISM: none,
-    as its baseline. SOSS: as its baseline record.
+    first 10 [M, `records/planet_papers/pdf/powell.txt`]. SOSS: as its baseline record.
   - MIRI acceptance: the light curves must match the baseline record stage by stage. The pass bar is
     reported and does not decide alone: from 5 to 10 um the published WASP-39b reductions differ pairwise by a
     median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!, Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four
@@ -336,8 +335,7 @@
     the window is set from the residuals of our own white-light fit. The rule is written and reviewed
     before that visit is run (owed); no published reduction does this.
   - Open, to be measured before the visits they touch: fixed limb darkening for WASP-80b (the Stagger grid
-    has no model below 4500 K; an outside reviewer computes 87 to 217 ppm with a tilt [I]); the PRISM time
-    baseline (the record fits a quadratic in time).
+    has no model below 4500 K; an outside reviewer computes 87 to 217 ppm with a tilt [I]).
   - NGTS-2b (G395H) is compared with the record's Tiberius spectrum, since the record holds no Eureka! spectrum.
     A failed bar there can be a difference between pipelines and goes to the maintainer.
   - The draft recipe of each mode, with its sources, is made from the records listed in
@@ -393,7 +391,8 @@
     - The slope of the difference is 15.8 +- 10.8 ppm/um on the rerun and 19.3 +- 10.8 ppm/um in both column
       arms [M, same files].
 - **Baseline records of the other modes** [M, `notes.md` "Published records on disk"]:
-  - PRISM: Schleich et al. 2025, WASP-39b (Zenodo 17295045, Stages 1-6 with the fit priors);
+  - PRISM (mode dropped later; the record stays as a check): Schleich et al. 2025, WASP-39b (Zenodo 17295045,
+    Stages 1-6 with the fit priors);
   - NIRCam: Triantafillides et al. 2026, WASP-80b (Zenodo 25105532, control files and spectra). It holds no
     stage products, so the stage-by-stage match uses the Stage 3 and 4 files of WASP-39b F322W2 (Zenodo
     10161743) and of GJ 341b F444W (Zenodo 10572758);
@@ -686,7 +685,7 @@ measured; the HAT-P-30b file has 10).
   - The value 5 has not been tested against 60 yet.
 - The bins are at R = 100.
   - G395H uses the published R = 100 edges of the HAT-P-30b files.
-  - G395M, PRISM and NIRCam use constant R = 100, or native bins where the resolution is below 100.
+  - G395M and NIRCam use constant R = 100, or native bins where the resolution is below 100.
   - The G395M grid has edge ratio 201/199 from 2.88 um: 58 bins to 5.144 um. Its window is columns 766-2040,
     with `ignore_low` 766 and `bg_hw` 8 (the G395H NRS1 value; also Mayo et al. 2025's value on WASP-166b) [M,
     `extensive_methods.md` "Reduction settings and their sources" "G395M (NRS1 only)"].
@@ -714,12 +713,17 @@ measured; the HAT-P-30b file has 10).
     [M, vulcan-retrieval notes "Design records"].
 - A bin more than 5 sigma from the median of its six neighbours is listed but never dropped, because no
   published reduction drops a bin this way.
-- PRISM is reduced like the other NIRSpec modes, following the published PRISM reductions.
-  - PRISM is one visit since Kepler-12b left the sample: WASP-39b 1366/4, whose 3.9-4.6 um band G395H also
-    covers. Whether the mode stays is open (`todo.md`).
-  - A saturated ramp is not recovered.
-  - For WASP-39b we drop the bins that overlap the partly saturated 0.63-2.06 um range of Carter, May et al.
-    2024.
+- NIRSpec PRISM is not used (decided by the maintainer).
+  - It was one visit after Kepler-12b left the sample: WASP-39b 1366/4. SOSS (0.6-2.8 um), F322W2 (2.4-4.0 um)
+    and G395H (2.8-5.2 um) cover its band at higher resolution.
+  - It needed two rules that no other mode needs: the partly saturated 0.63-2.06 um range (Carter, May et al.
+    2024), and a ramp fitted in every channel, which least squares does not pin down (`notes.md` "PRISM
+    baseline form").
+  - The replica of the published PRISM reduction and the baseline-form test stay as records
+    (`records/reduction_checks/baseline_prism/`). The test script's counted fallback for a batman failure is
+    part of that record and runs in no survey reduction.
+  - HATS-72b, WASP-6b, TOI-4010c and HAT-P-65b have only PRISM. Adding one of them means bringing the mode
+    back, with those two rules written and reviewed first.
 - Where the planet crosses a spot, the affected times are masked.
   - This cleans the light curve. It is not a spot model, and no starspot correction is applied anywhere.
   - HD 189733b F322W2 is masked as in Fu et al. 2024 and Zhang et al. 2025.
