@@ -1,11 +1,15 @@
 """Build every survey case: product spectra, vulcan3 config, atmosphere and UV files, and the run spec.
 
 Run from this folder: python build_survey.py [case ...]. The planet table is planets.py; every rule applied here is in
-methods.md and extensive_methods.md "Building the fit input". A case with an in-house spectrum that is not reduced yet
-is refused by name and nothing is written for it; the summary lists them.
+methods.md and extensive_methods.md "Building the fit input". A case is refused by name, and nothing is written for
+it, when one of its in-house spectra is missing, failed its comparison or was reduced under an older Stage 1-3
+recipe, or when a file it would write is a reference of the reduction pipeline's pass bar.
 """
 import csv
+import importlib.util
+import json
 import re
+import tomllib
 import sys
 from pathlib import Path
 
@@ -20,12 +24,16 @@ PAPER = HERE.parents[1]
 REPO = PAPER.parent / "vulcan-retrieval"  # specs, spectra and configs are written into the retrieval repo
 TABLES = PAPER / "records/planet_parameters"
 REDUCED = PAPER / "data/inhouse_reductions"
+DRIVER = PAPER / "code/reduction_pipeline"
 RSUN, MJUP, AU = 6.957e10, 1.89813e30, 1.495978707e13
 HEADER = ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih\n"
 
 WL_LO, WL_HI = 1.02, 5.25  # um: the fit window of every group but MIRI
 WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0  # um: a MIRI LRS bin enters a fit only if it lies wholly inside (methods.md "Data")
-EDGE_TOL = 1e-6  # um: rounding allowed on a bin edge that sits on a window limit
+# um: slack on a bin edge. Published edges are rebuilt from printed centres and widths, so an edge that sits on a
+# limit, or two bins that only touch, can differ by the print rounding.
+EDGE_TOL = 1e-6
+MIN_BINS = 2  # the retrieval reads a product of two or more bins
 OUTLIER_SIGMA = 5.0  # a bin this many of its own errors from the median of its six neighbours is listed
 OUTLIER_HALF_WINDOW = 3  # neighbours on each side
 LN = np.log
@@ -73,18 +81,57 @@ def edges(wl, bw):
     return np.concatenate([[2 * wl[0] - mid[0]], mid]), np.concatenate([mid, [2 * wl[-1] - mid[-1]]])
 
 
+class NotAccepted(Exception):
+    """An in-house spectrum that may not enter a fit; the message says why."""
+
+
+def driver_revision():
+    """The reduction driver's current Stage 1-3 revision, read from the driver so that it is set in one place."""
+    spec = importlib.util.spec_from_file_location("reduction_driver", DRIVER / "reduce.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.STAGE3_REVISION
+
+
+def reference_files():
+    """Every published spectrum the pass bar compares with (the pub_file entries of the driver's targets.toml)."""
+    found = set()
+
+    def walk(node):
+        for key, value in node.items():
+            if isinstance(value, dict):
+                walk(value)
+            elif key == "pub_file":
+                found.add(Path(value).resolve())
+
+    walk(tomllib.loads((DRIVER / "targets.toml").read_text()))
+    return found
+
+
+def inhouse_path(planet, stem):
+    """The accepted in-house spectrum of one product. Raise NotAccepted when it is missing, failed or stale."""
+    name = f"{stem}_R100.csv"
+    path = REDUCED / planet / "spectrum" / name
+    record = REDUCED / planet / "compare.json"
+    if not path.exists() or not record.exists():
+        raise NotAccepted(f"{planet} {name}: not reduced")
+    rec = json.loads(record.read_text())
+    if name not in rec.get("science_files", []):
+        raise NotAccepted(f"{planet} {name}: not in the science files of {record.name}")
+    if rec.get("pass_all") is not True:
+        raise NotAccepted(f"{planet} {name}: its comparison with the published spectrum did not pass")
+    if rec.get("stage3_revision") != driver_revision():
+        raise NotAccepted(f"{planet} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
+                          f"is at {driver_revision()}: reduce it again")
+    return path
+
+
 def load(src):
-    """Return wl, lo, hi, depth, depth error of one source, sorted; None if an in-house spectrum is not reduced."""
+    """Return wl, lo, hi, depth, depth error of one source, sorted by wavelength."""
     kind = src[0]
     if kind in ("csv", "inhouse"):  # the product format: Rp/Rs with a lower and an upper error
-        if kind == "csv":
-            path = REPO / src[1]
-        else:
-            planet, stem = src[1].split("/")
-            path = REDUCED / planet / "spectrum" / f"{stem}_R100.csv"
-            if not path.exists():
-                return None
-        d = np.loadtxt(path, delimiter=",", skiprows=1)
+        path = REPO / src[1] if kind == "csv" else inhouse_path(*src[1].split("/"))
+        d = np.atleast_2d(np.loadtxt(path, delimiter=",", skiprows=1))
         d = d[np.argsort(d[:, 1])]
         r, e = d[:, 4], 0.5 * (d[:, 5] + d[:, 6])  # the two errors averaged, as the retrieval reads them
         out = d[:, 1], d[:, 2], d[:, 3], r**2, 2 * r * e
@@ -114,52 +161,53 @@ def mode_of(group):
     return re.sub(r"_v\d+$", "", group)
 
 
-def overlap_rule(data):
-    """Over a range two modes share, keep the mode with the smaller error per unit wavelength; cut the other there.
+def shared(products, others):
+    """For each product, the bins that share more than EDGE_TOL of wavelength with a bin of `others`."""
+    o_lo = np.concatenate([d[2][1] for d in others])
+    o_hi = np.concatenate([d[2][2] for d in others])
+    return [(np.minimum(d[2][2][:, None], o_hi) - np.maximum(d[2][1][:, None], o_lo) > EDGE_TOL).any(axis=1)
+            for d in products]
 
-    The error is sigma sqrt(bin width), so modes at different resolutions compare fairly; the median runs over the
-    bins inside the shared range, pooled over a mode's visits. Returns the cuts made, for the spec header.
+
+def overlap_rule(data):
+    """Where bins of two modes overlap, keep the mode with the smaller error per unit wavelength; cut the other's.
+
+    A pair of modes has one winner. Its error is the median of sigma sqrt(bin width) over the bins that share
+    wavelength with the other mode, pooled over the mode's visits, so modes at different resolutions compare
+    fairly. Every bin of the loser that shares wavelength with a bin of the winner is cut; a bin in a gap of the
+    winner's coverage stays. Returns the cuts made, for the spec header.
     """
     cuts = []
-    modes = sorted({mode_of(g) for g, *_ in data})
+    modes = sorted({mode_of(d[0]) for d in data})
     for i, a in enumerate(modes):
         for b in modes[i + 1:]:
-            A = [d for d in data if mode_of(d[0]) == a]
-            B = [d for d in data if mode_of(d[0]) == b]
-            a_lo, a_hi = min(d[2][1].min() for d in A), max(d[2][2].max() for d in A)
-            b_lo, b_hi = min(d[2][1].min() for d in B), max(d[2][2].max() for d in B)
-            lo, hi = max(a_lo, b_lo), min(a_hi, b_hi)
-            if lo >= hi:
+            A = [d for d in data if mode_of(d[0]) == a and d[2][0].size]
+            B = [d for d in data if mode_of(d[0]) == b and d[2][0].size]
+            if not A or not B:
+                continue
+            in_a, in_b = shared(A, B), shared(B, A)
+            if not any(m.any() for m in in_a):
                 continue
 
-            def metric(ds):
-                v = []
-                for d in ds:
-                    w, bl, bh, _, e = d[2]
-                    sel = (w >= lo) & (w <= hi)
-                    v += list(e[sel] * np.sqrt(bh[sel] - bl[sel]))
-                return np.median(v) if v else np.inf
+            def metric(ds, masks):
+                return np.median(np.concatenate([d[2][4][m] * np.sqrt(d[2][2][m] - d[2][1][m])
+                                                 for d, m in zip(ds, masks)]))
 
-            ma, mb = metric(A), metric(B)
-            win, lose, w_lo, w_hi = (a, B, a_lo, a_hi) if ma <= mb else (b, A, b_lo, b_hi)
-            n = 0
-            for d in lose:
-                w = d[2][0]
-                cut = (w >= w_lo) & (w <= w_hi)
-                n += int(cut.sum())
-                d[2] = tuple(x[np.logical_not(cut)] for x in d[2])
-            cuts.append(f"{mode_of(lose[0][0])} cut over {w_lo:.2f}-{w_hi:.2f} um ({n} bins), where {win} has the "
-                        f"smaller error")
+            win, lose, masks = (a, B, in_b) if metric(A, in_a) <= metric(B, in_b) else (b, A, in_a)
+            gone = np.concatenate([d[2][0][m] for d, m in zip(lose, masks)])
+            for d, m in zip(lose, masks):
+                d[2] = tuple(x[np.logical_not(m)] for x in d[2])
+            cuts.append(f"{mode_of(lose[0][0])} cut over {gone.min():.2f}-{gone.max():.2f} um ({gone.size} bins), "
+                        f"where {win} has the smaller error per unit wavelength")
     return cuts
 
 
-def write_csv(path, wl, lo, hi, dep, err):
+def csv_text(wl, lo, hi, dep, err):
     r = np.sqrt(dep)
     e = err / (2 * r)
-    with open(path, "w") as f:
-        f.write(HEADER)
-        for i, row in enumerate(zip(wl, lo, hi, r, e)):
-            f.write(f"{i},{row[0]:.10g},{row[1]:.10g},{row[2]:.10g},{row[3]:.10g},{row[4]:.10g},{row[4]:.10g}\n")
+    rows = [f"{i},{row[0]:.10g},{row[1]:.10g},{row[2]:.10g},{row[3]:.10g},{row[4]:.10g},{row[4]:.10g}\n"
+            for i, row in enumerate(zip(wl, lo, hi, r, e))]
+    return HEADER + "".join(rows)
 
 
 def table(name, key):
@@ -238,10 +286,10 @@ def spec_text(p, f):
     t = setkey(t, "c_o_prior_shape", "linear                 # uniform in C/O, as Ahrer et al. 2026")
     t = setkey(t, "stellar_contamination", "false                # no unocculted-spot term (Dubey et al. 2026; Ahrer et al. 2026)")
     t = setkey(t, "infer_cloud_fraction", "false          # one cloud over the whole limb")
-    t = setkey(t, "cloud_model", "powerlaw_mie" if p["mie"] else "powerlaw")
-    if p["mie"]:
+    t = setkey(t, "cloud_model", "powerlaw_mie" if f["mie"] else "powerlaw")
+    if f["mie"]:
         t = insert_after(t, "prior_cloud_alpha", [
-            f"mie_species: {p['mie'][0]}                # {p['mie'][1]}",
+            f"mie_species: {f['mie'][0]}                # {f['mie'][1]}",
             "mie_ln_sigma: 0.5                      # the log-normal width of Mullens et al. 2024",
             "prior_log10X_mie: [-11.0, 0.0]         # log10 mass fraction of the condensate, the range of Dubey et al. 2026",
             "prior_log10r_mie: [-3.0, 1.0]          # log10 median radius, um: the table's whole range",
@@ -258,33 +306,41 @@ def system(p, comp, mass, ars):
                 mp_mj=float(m["mass_mjup"]), mass_frac_err=float(m["frac_err"]), mass_ref=m["reference"])
 
 
-def write_case(p, s, rp_cm, uvt):
-    """Write the planet's atmosphere, UV and vulcan3 files by the survey's rules; return (case_dir, cfg_rel, g, teq)."""
+def case_files(p, s, rp_cm, uvt):
+    """The planet's atmosphere, UV and vulcan3 files by the survey's rules: ({repo path: text}, cfg_rel, g, teq)."""
     case_dir = f"data/survey/{p['case']}"
-    out = REPO / case_dir
-    out.mkdir(parents=True, exist_ok=True)
     rstar_cm, mp_g = s["rstar"] * RSUN, s["mp_mj"] * MJUP
     a_au = s["ars"] * rstar_cm / AU
     teq = s["teff"] / np.sqrt(2 * s["ars"])
     g = nominal.G * mp_g / rp_cm**2
-    (out / f"atm_{p['case']}_survey.txt").write_text(nominal.atm_text(g, teq))
     u = uvt[p["host"]]
     sflux_rel = f"{case_dir}/sflux_{p['case']}_survey.txt"
-    (REPO / sflux_rel).write_text(uv.muscles_text(u["file_path"], s["teff"]))
     own = "the host's own spectrum" if u["own_or_nearest"] == "own" else f"the MUSCLES star nearest the host's Teff ({u['muscles_teff_K']} K)"
     uv_note = f"MUSCLES {u['muscles_star']}, {own}, scaled to sigma Teff^4 of the host with a blackbody tail"
     cfg_rel = f"{case_dir}/{p['case']}_survey.yaml"
-    (REPO / cfg_rel).write_text(config_text(p, case_dir, nominal.radius_1bar(rp_cm, mp_g, teq), rp_cm, s, mp_g, a_au,
-                                            sflux_rel, uv_note, teq))
-    return case_dir, cfg_rel, g, teq
+    files = {
+        f"{case_dir}/atm_{p['case']}_survey.txt": nominal.atm_text(g, teq),
+        sflux_rel: uv.muscles_text(u["file_path"], s["teff"]),
+        cfg_rel: config_text(p, case_dir, nominal.radius_1bar(rp_cm, mp_g, teq), rp_cm, s, mp_g, a_au, sflux_rel,
+                             uv_note, teq),
+    }
+    return files, cfg_rel, g, teq
 
 
 def build(p, comp, mass, ars, uvt):
-    data, missing, outliers, empty = [], [], [], []
+    """Build one case. Return the reasons it is refused (nothing is written then), or an empty list."""
+    case_dir = f"data/survey/{p['case']}"
+    references = reference_files()
+    data, refused, empty = [], [], []
     for group, visit, name, src in p["products"]:
-        d = load(src)
-        if d is None:
-            missing.append(f"{p['label']} {group} ({src[1]})")
+        if (REPO / case_dir / name).resolve() in references:
+            refused.append(f"{p['label']} {name}: this file is the pass bar's published reference (targets.toml); move "
+                           f"the reference before building")
+            continue
+        try:
+            d = load(src)
+        except NotAccepted as reason:
+            refused.append(str(reason))
             continue
         wl, lo, hi = d[:3]
         if mode_of(group) == "MIRI":
@@ -294,36 +350,45 @@ def build(p, comp, mass, ars, uvt):
         if not sel.any():
             empty.append(f"{name} has no bin inside the fit window and is not used")
             continue
-        d = tuple(x[sel] for x in d)
-        outliers += list_outliers(group, d)
-        data.append([group, visit, d, name])
-    if missing:
-        return missing
-    cuts = empty + outliers + overlap_rule(data)
+        data.append([group, visit, tuple(x[sel] for x in d), name])
+    if refused:
+        return refused
+    cuts = empty + overlap_rule(data)
     data = [d for d in data if d[2][0].size]
+    if not data:
+        raise ValueError(f"{p['label']}: no bin is left to fit")
+    for group, _, d, name in data:
+        if d[0].size < MIN_BINS:
+            raise ValueError(f"{p['label']} {name}: {d[0].size} bin is left after the cuts, and the retrieval reads a "
+                             f"product of {MIN_BINS} or more")
+        cuts += list_outliers(group, d)
     s = system(p, comp, mass, ars)
-    case_dir = f"data/survey/{p['case']}"
-    out = REPO / case_dir
-    out.mkdir(parents=True, exist_ok=True)
-    products, visits = {}, {}
-    for group, visit, (wl, lo, hi, dep, err), name in data:
-        write_csv(out / name, wl, lo, hi, dep, err)
+    files, products = {}, {}
+    for group, _, d, name in data:
+        files[f"{case_dir}/{name}"] = csv_text(*d)
         products.setdefault(group, []).append(name)
-        visits.setdefault(visit, set()).add(group)
     ref = min(data, key=lambda d: d[2][0].min())[0]
     wl_all = np.concatenate([d[2][0] for d in data])
     dep_all = np.concatenate([d[2][3] for d in data])
     rstar_cm = s["rstar"] * RSUN
     rp_cm = float(np.sqrt(np.median(dep_all)) * rstar_cm)
-    case_dir, cfg_rel, g, teq = write_case(p, s, rp_cm, uvt)
+    more, cfg_rel, g, teq = case_files(p, s, rp_cm, uvt)
+    files.update(more)
     miri = "MIRI" in products
+    mie = p["mie"] if miri else None  # the Mie cloud is for the 10 um silicate band: no MIRI bin, no Mie cloud
+    if p["mie"] and not miri:
+        cuts.append("No MIRI bin is fitted, so the Mie cloud is off")
     header = [f"{p['label']}: groups {', '.join(products)}, {wl_all.min():.2f}-{wl_all.max():.2f} um, under the power-law cloud"
-              + (f" plus {p['mie'][0]} Mie." if p["mie"] else "."),
+              + (f" plus {mie[0]} Mie." if mie else "."),
               "NIRSpec and NIRCam from the in-house Eureka! R100 reduction; NIRISS SOSS and MIRI LRS as published.",
               *cuts, "Generated by the survey builder; the rules are in the survey's methods.md."]
-    f = dict(header=header, products=products, sys=s, cfg_rel=cfg_rel, rp_cm=rp_cm, rstar_cm=rstar_cm, g=g,
+    f = dict(header=header, products=products, sys=s, cfg_rel=cfg_rel, rp_cm=rp_cm, rstar_cm=rstar_cm, g=g, mie=mie,
              case_dir=case_dir, ref=ref, wl_hi=WL_HI_MIRI if miri else WL_HI, nu_min=826.0 if miri else 1900.0, teq=teq)
-    (REPO / f"runs/survey/{p['spec']}.yaml").write_text(spec_text(p, f))
+    files[f"runs/survey/{p['spec']}.yaml"] = spec_text(p, f)
+    # Every file is rendered before the first is written, so a failure above leaves the case as it was.
+    for rel, text in files.items():
+        (REPO / rel).parent.mkdir(parents=True, exist_ok=True)
+        (REPO / rel).write_text(text)
     print(f"{p['spec']}: {wl_all.size} bins {wl_all.min():.3f}-{wl_all.max():.3f} um, Teq {teq:.0f} K, ref {ref}, "
           f"cuts {len(cuts)}")
     return []
@@ -333,9 +398,9 @@ if __name__ == "__main__":
     want = sys.argv[1:]
     comp, mass, uvt = table("pscomppars.csv", "pl_name"), table("mass_most_precise.csv", "pl_name"), table("uv_assignment.csv", "host")
     ars = table("ars/ars_most_precise.csv", "pl_name")
-    missing = []
+    refused = []
     for p in PLANETS:
         if not want or p["case"] in want:
-            missing += build(p, comp, mass, ars, uvt)
-    if missing:
-        print("NOT BUILT, in-house spectra missing:\n  " + "\n  ".join(missing))
+            refused += build(p, comp, mass, ars, uvt)
+    if refused:
+        print("NOT BUILT:\n  " + "\n  ".join(refused))

@@ -662,6 +662,21 @@ templates keep them until each value that differs from the WASP-15b files is mea
   the bluest group as the reference.
 - Where two modes overlap, the one with smaller errors over the overlap is kept and the other is cut there. We
   do not keep both, because mode-to-mode offsets can depend on wavelength.
+  - Two bins overlap when they share wavelength, by their edges. Bins that only touch do not overlap.
+  - A pair of modes has one winner. Its error is the median of sigma times the square root of the bin width,
+    over its bins that overlap the other mode, pooled over the mode's visits. This is the error per unit
+    wavelength, so a mode is not favoured for having wider bins.
+  - Every bin of the loser that overlaps a bin of the winner is cut, also when the overlap is partial. A bin
+    in a gap of the winner's coverage stays.
+  - This choice of error changes a winner: on the published WASP-39b spectra NRS2 wins its overlap with MIRI
+    (27 against 53 in these units), while MIRI has the smaller error per bin (106 against 122 ppm) [I, from an
+    outside review, not re-measured].
+  - A product left with one bin is refused, because the retrieval reads two or more.
+- An in-house spectrum enters a case only when its `compare.json` lists it as a science file, records a passed
+  comparison, and records the reduction driver's current Stage 1-3 revision. If not, the case is refused by
+  name and none of its files is written.
+- A case is also refused when a file it would write is a published reference of the pass bar (`targets.toml`).
+- A case with a Mie cloud keeps it only when a MIRI bin is fitted.
 - The blue edge is 1.02 um for every fit. An edge at 1.6 um would lose the 1.15 and 1.4 um water bands and the
   haze slope.
 - Our modes are at R = 100, and published modes keep their published resolution, as in Dubey et al. 2026.

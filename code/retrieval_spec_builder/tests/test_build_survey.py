@@ -1,0 +1,130 @@
+"""Tests of the spec builder's own rules: the overlap cut, the accepted-reduction gate and what a refusal writes."""
+import json
+
+import numpy as np
+import pytest
+
+import build_survey as b
+
+
+def product(group, edges, err):
+    lo, hi = np.array(edges[:-1], float), np.array(edges[1:], float)
+    return [group, "visit", (0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, err)), group + ".csv"]
+
+
+def with_gap(group, edges, err, gap):
+    d = product(group, edges, err)
+    keep = np.array([i != gap for i in range(len(edges) - 1)])
+    d[2] = tuple(x[keep] for x in d[2])
+    return d
+
+
+def bins(data):
+    return [(b.mode_of(d[0]), lo, hi) for d in data for lo, hi in zip(d[2][1], d[2][2])]
+
+
+def touches_other_mode(one, every):
+    return any(m != one[0] and min(hi, one[2]) - max(lo, one[1]) > b.EDGE_TOL for m, lo, hi in every)
+
+
+OVERLAP_CASES = {
+    # the precise mode has a gap at 2.533-2.553 um: the other mode's bin inside the gap must stay
+    "gap": [with_gap("NIRISS", [2.40, 2.50, 2.533, 2.553, 2.60], 1e-4, gap=2),
+            product("PRISM", [2.45, 2.534, 2.552, 2.62], 3e-4)],
+    # the first cut empties F322W2 before it is compared with NRS2
+    "emptied": [product("F322W2", [2.95, 3.05, 3.15], 3e-4), product("NRS1", [2.9, 3.0, 3.1, 3.2], 1e-4),
+                product("NRS2", [3.95, 4.05, 4.15], 1e-4)],
+    # two bins overlap by 0.03 um and neither centre is inside the shared range
+    "partial": [product("NRS1", [3.05, 3.15, 3.25], 1e-4), product("F322W2", [3.22, 3.32, 3.42], 3e-4)],
+}
+
+
+@pytest.mark.parametrize("case", OVERLAP_CASES)
+def test_overlap_rule_cuts_every_shared_bin_and_nothing_else(case):
+    data = OVERLAP_CASES[case]
+    before = bins(data)
+    b.overlap_rule(data)
+    after = bins(data)
+    assert not any(touches_other_mode(one, after) for one in after)
+    assert all(one in after for one in before if not touches_other_mode(one, before))
+    assert len(after) < len(before)
+
+
+def write_product(path, edges):
+    lo, hi = np.array(edges[:-1]), np.array(edges[1:])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(b.csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, 1e-4)))
+
+
+@pytest.fixture
+def survey(tmp_path, monkeypatch):
+    """A one-planet survey in a temporary folder: an accepted in-house G395M spectrum and a published MIRI one."""
+    repo, reduced, driver = tmp_path / "repo", tmp_path / "reduced", tmp_path / "driver"
+    driver.mkdir()
+    (driver / "reduce.py").write_text("STAGE3_REVISION = 7\n")
+    (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
+    write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
+    record = reduced / "Planet/compare.json"
+    record.write_text(json.dumps({"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7}))
+    write_product(repo / "data/miri_source.csv", [9.0, 9.4, 9.8, 10.2, 10.6])
+    (repo / "runs/survey").mkdir(parents=True)
+    for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
+        monkeypatch.setattr(b, name, value)
+    monkeypatch.setattr(b.uv, "muscles_text", lambda path, teff: "uv\n")
+    planet = dict(case="planet", spec="planet_all", label="Planet", pl_name="Planet b", host="Planet",
+                  mie=("MgSiO3_amorph_sol-gel", "the default"),
+                  products=[("G395M", "v1", "G395M_NRS1_R100.csv", ("inhouse", "Planet/G395M_NRS1")),
+                            ("MIRI", "v2", "MIRI_LRS.csv", ("csv", "data/miri_source.csv"))])
+    tables = ({"Planet b": dict(st_rad="1.0", st_teff="5000", st_logg="4.5", st_tefferr1="50", st_tefferr2="-50")},
+              {"Planet b": dict(mass_mjup="0.3", frac_err="0.05", reference="a paper")},
+              {"Planet b": dict(ratdor="10.0", reference="a paper")},
+              {"Planet": dict(file_path="none", own_or_nearest="own", muscles_teff_K="5000", muscles_star="a star")})
+    return planet, tables, repo, record, driver
+
+
+def written(repo):
+    return sorted(str(p.relative_to(repo)) for p in repo.rglob("*") if p.is_file() and p.name != "miri_source.csv")
+
+
+def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey):
+    planet, tables, repo, _, _ = survey
+    assert b.build(planet, *tables) == []
+    spec = (repo / "runs/survey/planet_all.yaml").read_text()
+    assert "cloud_model: powerlaw_mie" in spec and "combo: [G395M, MIRI]" in spec
+    assert np.loadtxt(repo / "data/survey/planet/MIRI_LRS.csv", delimiter=",", skiprows=1).shape[0] == 2
+
+    write_product(repo / "data/miri_source.csv", [10.2, 10.6, 11.0])  # no bin wholly inside 5-10 um
+    assert b.build(planet, *tables) == []
+    spec = (repo / "runs/survey/planet_all.yaml").read_text()
+    assert "cloud_model: powerlaw\n" in spec and "mie_species" not in spec and "combo: [G395M]" in spec
+
+
+REFUSALS = {
+    "failed comparison": lambda rec, repo: rec | {"pass_all": False},
+    "older Stage 1-3 recipe": lambda rec, repo: rec | {"stage3_revision": 6},
+    "no revision recorded": lambda rec, repo: {k: v for k, v in rec.items() if k != "stage3_revision"},
+    "not a science file": lambda rec, repo: rec | {"science_files": []},
+}
+
+
+@pytest.mark.parametrize("why", REFUSALS)
+def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(survey, why):
+    planet, tables, repo, record, _ = survey
+    record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()), repo)))
+    assert len(b.build(planet, *tables)) == 1
+    assert written(repo) == []
+
+
+def test_a_case_that_would_overwrite_a_pass_bar_reference_is_refused(survey):
+    planet, tables, repo, _, driver = survey
+    (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/survey/planet/G395M_NRS1_R100.csv"\n')
+    assert len(b.build(planet, *tables)) == 1
+    assert written(repo) == []
+
+
+def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey):
+    planet, tables, repo, _, _ = survey
+    write_product(repo / "data/miri_source.csv", [9.0, 9.8, 10.6])  # one bin inside the window
+    with pytest.raises(ValueError, match="MIRI_LRS.csv"):
+        b.build(planet, *tables)
+    assert written(repo) == []
