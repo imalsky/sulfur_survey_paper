@@ -3,6 +3,7 @@
 Host [X/H] values are typed in from the primary papers read this session (see host_abundances.md).
 Shift = -(host offset): O/H -> -[O/H]; S/O -> -([S/H]-[O/H]); C/O -> -([C/H]-[O/H]).
 """
+
 import math
 
 # host, source, [Fe/H], [C/H], [O/H], [S/H]  (None = not measured)
@@ -46,7 +47,10 @@ for host, src, fe, c, o, s in ROWS:
     print(f"{host:10s} {src:22s} {fmt(d_oh):>6s} {fmt(d_so):>6s} {fmt(d_co):>6s}")
 
 # WASP-39b interim result (vulcan-retrieval notes "Survey: wasp39b_all"), 16/50/84 %
-for name, lo, med, hi in [("S/O x solar", 1.13, 1.95, 2.81), ("O/H x solar", 5.98, 7.23, 9.34),
-                          ("C/O", 0.251, 0.333, 0.430)]:
+for name, lo, med, hi in [
+    ("S/O x solar", 1.13, 1.95, 2.81),
+    ("O/H x solar", 5.98, 7.23, 9.34),
+    ("C/O", 0.251, 0.333, 0.430),
+]:
     a, b, c = (math.log10(v) for v in (lo, med, hi))
     print(f"WASP-39b {name}: -{b - a:.3f} / +{c - b:.3f} dex (mean half-width {(c - a) / 2:.3f})")

@@ -4,6 +4,7 @@ usage: repair_grid.py GRID_DIR TARGET DET [COLUMN ...]
 GRID_DIR holds one folder per variant (A = Eureka! 1.4 as shipped, B5 = clip repair with 5 passes on the shipped
 gain cut, C = gain cut repaired, D1 and D5 = both, with 1 or 5 clip passes), all from the same Stage 2 files.
 """
+
 import glob
 import sys
 
@@ -12,8 +13,8 @@ import numpy as np
 
 VARIANTS = ("A", "B5", "C", "D1", "D5")
 MAD_TO_SIGMA = 1.4826
-NOISY = 1.05     # a column is called noisier or quieter when its scatter changes by more than 5 %
-SHIFTED = 2.0    # a depth is called shifted when it moves by more than 2 of its own errors
+NOISY = 1.05  # a column is called noisier or quieter when its scatter changes by more than 5 %
+SHIFTED = 2.0  # a depth is called shifted when it moves by more than 2 of its own errors
 
 grid, target, det = sys.argv[1:4]
 watch = [int(c) for c in sys.argv[4:]]
@@ -43,7 +44,7 @@ def columns(d, in_tr, out_tr):
 runs = {name: load(name) for name in VARIANTS}
 base = runs["A"]
 white = np.nanmedian(base["stdspec"] / np.nanmedian(base["stdspec"], axis=0), axis=1)
-white = np.array([np.nanmedian(white[max(0, i - 25): i + 26]) for i in range(len(white))])
+white = np.array([np.nanmedian(white[max(0, i - 25) : i + 26]) for i in range(len(white))])
 in_tr = white < 1.0 - 0.8 * (1.0 - white.min())
 out_tr = white > 1.0 - 0.1 * (1.0 - white.min())
 print(f"{target} {det}: {base['optspec'].shape[1]} columns, {in_tr.sum()} integrations in transit, {out_tr.sum()} out")
@@ -61,16 +62,20 @@ for name in VARIANTS:
     wstep = np.diff(lc[out_tr])
     wscat = MAD_TO_SIGMA * np.median(np.abs(wstep - np.median(wstep))) / np.sqrt(2.0)
     shift = np.abs(d - d0) / e0
-    print(f"{name:7s}  {changed:19d}  {np.median(s[ok]) * 1e6:10.0f} ppm  {int(np.sum(s[ok] > NOISY * s0[ok])):7d}  "
-          f"{int(np.sum(s[ok] < s0[ok] / NOISY)):7d}  {int(np.sum(shift[ok] > SHIFTED)):13d}  {int(m.sum()):12d}  "
-          f"{wscat * 1e6:8.0f} ppm")
+    print(
+        f"{name:7s}  {changed:19d}  {np.median(s[ok]) * 1e6:10.0f} ppm  {int(np.sum(s[ok] > NOISY * s0[ok])):7d}  "
+        f"{int(np.sum(s[ok] < s0[ok] / NOISY)):7d}  {int(np.sum(shift[ok] > SHIFTED)):13d}  {int(m.sum()):12d}  "
+        f"{wscat * 1e6:8.0f} ppm"
+    )
 for name in VARIANTS[1:]:
     s, d, e, r, m = stats[name]
     ok = ok0 & np.isfinite(s) & np.isfinite(d)
     shift = np.where(ok, (d - d0) / e0, 0.0)
     noise = np.where(ok, s / s0, 1.0)
     worst = sorted(set(np.argsort(-np.abs(shift))[:5]) | set(np.argsort(-noise)[:5]))
-    print(f"{name}: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)")
+    print(
+        f"{name}: columns with the largest depth shift or noise rise (column: depth shift in its errors, scatter ratio)"
+    )
     print("   " + "  ".join(f"{c}: {shift[c]:+.1f}, {noise[c]:.2f}" for c in worst))
 if watch:
     print("column  wavelength  " + "  ".join(f"{name + ' depth/scatter/opt:box':>26s}" for name in VARIANTS))

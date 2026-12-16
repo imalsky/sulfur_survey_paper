@@ -3,6 +3,7 @@
 usage: apply.py DRIVER_DIR m7|m7dq [DQ_LIST XLO XHI]
 DQ_LIST is the output of static_dq_columns.py; its columns inside [XLO, XHI) are widened by one column each side.
 """
+
 import pathlib
 import re
 import sys

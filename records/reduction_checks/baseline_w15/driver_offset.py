@@ -5,6 +5,7 @@ Each bin of the driver's light curves on the published bins is fitted by least s
 lsq_depths.py) with the published orbit and with the driver's own orbit (orbit.json), limb darkening as the driver
 has it. Printed per detector: the mean of ours minus the published table under each orbit, and the scatter.
 """
+
 import json
 import pathlib
 import sys
@@ -22,7 +23,9 @@ PUBLISHED = {"nrs1": (7.5263, 86.1373, 60336.166398), "nrs2": (7.5453, 86.2172, 
 PPM = 1e6
 
 centre, _, depth_pub, _, _ = np.loadtxt(
-    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat", unpack=True)
+    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    unpack=True,
+)
 gap = int(np.argmax(np.diff(centre)))
 rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 own = json.loads((driver / "orbit.json").read_text())["detectors"]
@@ -33,7 +36,17 @@ def depth(orbit, t, y, u):
 
     def resid(p):
         q = batman.TransitParams()
-        q.rp, q.a, q.inc, q.t0, q.per, q.ecc, q.w, q.limb_dark, q.u = p[0], a, inc, t0, PERIOD, 0.0, 90.0, "quadratic", list(u)
+        q.rp, q.a, q.inc, q.t0, q.per, q.ecc, q.w, q.limb_dark, q.u = (
+            p[0],
+            a,
+            inc,
+            t0,
+            PERIOD,
+            0.0,
+            90.0,
+            "quadratic",
+            list(u),
+        )
         return batman.TransitModel(q, t).light_curve(q) * (p[1] + p[2] * (t - t.mean())) - y
 
     return least_squares(resid, [0.0935, 1.004, 0.0], x_scale=[1e-3, 1e-3, 1e-3]).x[0] ** 2

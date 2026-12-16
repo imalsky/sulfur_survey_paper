@@ -1,14 +1,18 @@
 """Share of window-kept prior draws whose deep column is cold (T(100 bar) < 1450 K) or hot (> 4000 K), per spec,
-for log10 kappa floors -4, -3, -2 (the rest of the prior as the spec states it). Guillot as the engine's, f = 1/4."""
+for log10 kappa floors -4, -3, -2 (the rest of the prior as the spec states it). Guillot as the engine's, f = 1/4.
+"""
+
 import sys
 import numpy as np
 import yaml
+
 
 def guillot(p, g, kap, gam, Tint, Tirr):
     tau = p * 1e6 * kap / g
     s3 = np.sqrt(3.0)
     fac = 2 / 3 + 1 / (gam * s3) + (gam / s3 - 1 / (gam * s3)) * np.exp(-gam * tau * s3)
     return (0.75 * Tint**4 * (2 / 3 + tau) + 0.75 * 0.25 * Tirr**4 * fac) ** 0.25
+
 
 rng = np.random.default_rng(2)
 N = 200_000

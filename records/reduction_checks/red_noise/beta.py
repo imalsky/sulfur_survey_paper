@@ -6,6 +6,7 @@ with N points per bin and bins that do not overlap. A length with fewer than 10 
 ratios, their median, and the 99th percentile of that median over 1000 shuffles of the residuals (the white-noise
 null). Seed fixed, so the output repeats.
 """
+
 import sys
 
 import numpy as np
@@ -41,5 +42,7 @@ for path in sys.argv[1:]:
     b = betas(resid, [n for _, n in lengths])
     null = np.array([np.median(betas(rng.permutation(resid), [n for _, n in lengths])) for _ in range(N_SHUFFLE)])
     cells = " ".join(f"{m}min={v:.2f}" for (m, _), v in zip(lengths, b))
-    print(f"{path.split('/')[-1]}: {resid.size} points, cadence {cadence_min * 60:.1f} s; {cells}; "
-          f"median {np.median(b):.2f}; null 99% {np.percentile(null, 99):.2f}")
+    print(
+        f"{path.split('/')[-1]}: {resid.size} points, cadence {cadence_min * 60:.1f} s; {cells}; "
+        f"median {np.median(b):.2f}; null 99% {np.percentile(null, 99):.2f}"
+    )

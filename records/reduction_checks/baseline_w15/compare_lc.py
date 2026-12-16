@@ -5,6 +5,7 @@ Both sets come from the same exposures, so they share the photon noise: a differ
 reductions. Each light curve is divided by its mean over the integrations that both keep. Per bin the table
 gives the scatter of (ours - published) in ppm and in units of the published error of one integration.
 """
+
 import pathlib
 import sys
 
@@ -13,8 +14,15 @@ import numpy as np
 import xarray as xr
 
 run, grid, arms = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
-PUBLISHED = (pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
-             / "light_curves_and_models" / "Eureka_r1")
+PUBLISHED = (
+    pathlib.Path(__file__).resolve().parents[3]
+    / "data"
+    / "published_spectra"
+    / "raw"
+    / "zenodo_14779026"
+    / "light_curves_and_models"
+    / "Eureka_r1"
+)
 PPM = 1e6
 TIME_TOL_D = 1e-6  # 0.09 s: the two time axes must name the same integrations
 
@@ -32,8 +40,10 @@ def scatter(a: np.ndarray, b: np.ndarray, err: np.ndarray) -> tuple[float, float
     return float(d.std() * PPM), float(d.std() / np.median(err[ok] / b[ok].mean())), int(ok.sum())
 
 
-print(f"{'arm':8s} {'det':5s} {'bins':>4s} {'ints':>5s}  rms(ours-published), ppm: median, max   in published errors: median, max"
-      "   sum of bins: ppm, in errors")
+print(
+    f"{'arm':8s} {'det':5s} {'bins':>4s} {'ints':>5s}  rms(ours-published), ppm: median, max   in published errors: median, max"
+    "   sum of bins: ppm, in errors"
+)
 with h5py.File(PUBLISHED / f"Eureka_WASP-15_{grid}_lightcurves.h5", "r") as pub:
     for spec in arms:  # ARM, or DET:ARM for an arm made on one detector only
         dets, arm = (("nrs1", "nrs2"), spec) if ":" not in spec else ((spec.split(":")[0],), spec.split(":")[1])
@@ -58,5 +68,7 @@ with h5py.File(PUBLISHED / f"Eureka_WASP-15_{grid}_lightcurves.h5", "r") as pub:
             sum_pub = np.where(gone, np.nan, np.sum(f_pub / np.median(f_pub, axis=1)[:, None] * weight, axis=0))
             err_sum = np.sqrt(np.sum((e_pub * weight) ** 2, axis=0)) / weight.sum() * np.nanmean(sum_pub)
             wp, ws, wn = scatter(sum_ours, sum_pub, err_sum)
-            print(f"{arm:8s} {det:5s} {w.size:4d} {int(np.median(n)):5d}  {np.median(ppm):8.1f} {ppm.max():8.1f}"
-                  f"              {np.median(sig):6.3f} {sig.max():6.3f}          {wp:7.1f} {ws:6.3f} (n {wn})")
+            print(
+                f"{arm:8s} {det:5s} {w.size:4d} {int(np.median(n)):5d}  {np.median(ppm):8.1f} {ppm.max():8.1f}"
+                f"              {np.median(sig):6.3f} {sig.max():6.3f}          {wp:7.1f} {ws:6.3f} (n {wn})"
+            )

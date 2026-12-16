@@ -3,6 +3,7 @@
 usage: one_bin.py PLANET_DIR DET GRID WAVE_UM [WAVE_UM ...]
 Reads DET/bins_GRID.txt and the emcee fitparams table of each channel under DET/Stage5_GRID.
 """
+
 import pathlib
 import sys
 

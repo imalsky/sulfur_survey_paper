@@ -4,6 +4,7 @@ usage: setting_steps_scatter.py STEPS_DIR TAG [TAG ...]
 For each step and detector: the point-to-point scatter of every binned light curve (1.4826 x the median absolute
 deviation of the first differences, over root 2), as a ratio to the base run's.
 """
+
 import pathlib
 import sys
 
@@ -31,5 +32,7 @@ for tag in tags:
             continue
         (base, wl), (step, _) = scatter("base", det), scatter(tag, det)
         ratio = step / base
-        print(f"{tag:7s} {det}  {np.median(base):6.0f} {np.median(step):6.0f}                 {np.median(ratio):.4f}  "
-              f"{ratio.min():.4f}  {ratio.max():.4f} ({wl[np.argmax(ratio)]:.3f})")
+        print(
+            f"{tag:7s} {det}  {np.median(base):6.0f} {np.median(step):6.0f}                 {np.median(ratio):.4f}  "
+            f"{ratio.min():.4f}  {ratio.max():.4f} ({wl[np.argmax(ratio)]:.3f})"
+        )

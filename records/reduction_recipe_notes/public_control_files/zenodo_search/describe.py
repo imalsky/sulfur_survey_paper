@@ -27,11 +27,16 @@ def main() -> None:
             continue
         text = " ".join(d.get("description", "") for d in attr.get("descriptions", []))
         text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
-        papers = [r["relatedIdentifier"] for r in attr.get("relatedIdentifiers", [])
-                  if "arxiv" in r["relatedIdentifier"].lower() or r.get("relationType") in PAPER_LINKS]
+        papers = [
+            r["relatedIdentifier"]
+            for r in attr.get("relatedIdentifiers", [])
+            if "arxiv" in r["relatedIdentifier"].lower() or r.get("relationType") in PAPER_LINKS
+        ]
         creators = ", ".join(c["name"] for c in attr["creators"][:3])
-        print(f"=== {number} ({attr.get('publicationYear')}) {attr['titles'][0]['title'][:150]}\n"
-              f"   by {creators}; papers {papers[:3]}; version {attr.get('version')}\n   {text[:n_chars]}\n")
+        print(
+            f"=== {number} ({attr.get('publicationYear')}) {attr['titles'][0]['title'][:150]}\n"
+            f"   by {creators}; papers {papers[:3]}; version {attr.get('version')}\n   {text[:n_chars]}\n"
+        )
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 usage: clip_arm.py RUN_DIR ARM DET SIGMA
 Writes RUN_DIR/DET/Stage4_ARMsigSIGMA_R100. The clip has a box of 5 and no unbinned clip.
 """
+
 import pathlib
 import re
 import sys
@@ -16,8 +17,13 @@ source = run / "ecf" / det / f"s4_{arm}_R100"
 target = run / "ecf" / det / f"s4_{name}_R100"
 target.mkdir(parents=True, exist_ok=True)
 text = (source / f"S4_{LABEL}.ecf").read_text()
-for key, value in {"clip_unbinned": "False", "clip_binned": "True", "sigma": sigma, "box_width": "5",
-                   "outputdir": f"{det}/Stage4_{name}_R100/"}.items():
+for key, value in {
+    "clip_unbinned": "False",
+    "clip_binned": "True",
+    "sigma": sigma,
+    "box_width": "5",
+    "outputdir": f"{det}/Stage4_{name}_R100/",
+}.items():
     text, n = re.subn(rf"(?m)^{key}\s.*$", f"{key}    {value}", text)
     if n != 1:
         raise SystemExit(f"key {key} found {n} times in {source}")

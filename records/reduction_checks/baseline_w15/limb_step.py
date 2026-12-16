@@ -7,6 +7,7 @@ change is fixed minus free, in the published bin errors. A second line per detec
 cannot absorb: the slope of the change, the change of the SO2 band (3.95-4.15 um) against the bins beside it
 (3.80-3.95 and 4.15-4.30 um), and the depth error of the free fit over that of the fixed fit.
 """
+
 import pathlib
 import sys
 
@@ -23,7 +24,9 @@ ORBIT = {"nrs1": (7.5263, 86.1373, 60336.166398), "nrs2": (7.5453, 86.2172, 6033
 PPM = 1e6
 
 centre, _, _, err_lo, err_hi = np.loadtxt(
-    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat", unpack=True)
+    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    unpack=True,
+)
 gap = int(np.argmax(np.diff(centre)))
 rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 error = 0.5 * (err_lo + err_hi)
@@ -48,8 +51,10 @@ def depth(det: str, t: np.ndarray, y: np.ndarray, u1: float, u2: float, free: bo
     return fit.x[0] ** 2, 2 * fit.x[0] * np.sqrt(cov[0, 0]), fit.x[3] if free else u2
 
 
-print("det   fixed minus free: mean (ppm, sigma of the mean)   rms (ppm)   largest bin (ppm, sigma, um)   "
-      "fitted u2 minus model u2: median, range")
+print(
+    "det   fixed minus free: mean (ppm, sigma of the mean)   rms (ppm)   largest bin (ppm, sigma, um)   "
+    "fitted u2 minus model u2: median, range"
+)
 with h5py.File(RECORD / "light_curves_and_models" / "Eureka_r1" / "Eureka_WASP-15_R100_lightcurves.h5") as h:
     times = {det: np.array(h[f"{det.upper()}_time"]) for det in ORBIT}
 for det in ORBIT:
@@ -73,9 +78,11 @@ for det in ORBIT:
     weight = 1 / err**2
     mean, mean_err = np.sum(weight * diff) / weight.sum(), 1 / np.sqrt(weight.sum())
     worst = int(np.argmax(np.abs(diff / err)))
-    print(f"{det}  {mean * PPM:+7.1f} {mean / mean_err:+6.2f}                              {diff.std() * PPM:6.1f}      "
-          f"{diff[worst] * PPM:+7.1f} {diff[worst] / err[worst]:+5.2f} {centre[rows[det]][worst]:.3f}             "
-          f"{np.median(shift):+.3f}, {shift.min():+.3f} to {shift.max():+.3f}")
+    print(
+        f"{det}  {mean * PPM:+7.1f} {mean / mean_err:+6.2f}                              {diff.std() * PPM:6.1f}      "
+        f"{diff[worst] * PPM:+7.1f} {diff[worst] / err[worst]:+5.2f} {centre[rows[det]][worst]:.3f}             "
+        f"{np.median(shift):+.3f}, {shift.min():+.3f} to {shift.max():+.3f}"
+    )
     wave = centre[rows[det]]
     slope, slope_cov = np.polyfit(wave - wave.mean(), diff, 1, w=1 / err, cov="unscaled")
     line = f"{det}  slope {slope[0] * PPM:+.1f} +- {np.sqrt(slope_cov[0, 0]) * PPM:.1f} ppm/um"
@@ -83,6 +90,8 @@ for det in ORBIT:
     if band.any():
         contrast = diff[band].mean() - diff[beside].mean()
         contrast_err = np.hypot(err[band].mean() / np.sqrt(band.sum()), err[beside].mean() / np.sqrt(beside.sum()))
-        line += (f"; SO2 band against the bins beside it {contrast * PPM:+.1f} ppm ({contrast / contrast_err:+.2f} sigma, "
-                 f"{band.sum()} and {beside.sum()} bins)")
+        line += (
+            f"; SO2 band against the bins beside it {contrast * PPM:+.1f} ppm ({contrast / contrast_err:+.2f} sigma, "
+            f"{band.sum()} and {beside.sum()} bins)"
+        )
     print(line + f"; free over fixed depth error: median {np.median(ratio):.2f}")

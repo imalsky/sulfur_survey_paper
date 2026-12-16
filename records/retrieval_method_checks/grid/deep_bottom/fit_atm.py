@@ -35,9 +35,16 @@ def main():
         p_bar, T = tab[:, 0] / 1e6, tab[:, 1]
         assert np.all(tab[:, 2] == 1e9)
         teq_s2 = cfg.prior_Tirr[0] / 0.4
-        grid = np.array(list(itertools.product(
-            np.arange(0.5, 1.51, 0.01) * teq_s2, np.arange(-3.5, 0.51, 0.25), np.arange(-3.0, 0.31, 0.25),
-            np.arange(100.0, 801.0, 50.0))))
+        grid = np.array(
+            list(
+                itertools.product(
+                    np.arange(0.5, 1.51, 0.01) * teq_s2,
+                    np.arange(-3.5, 0.51, 0.25),
+                    np.arange(-3.0, 0.31, 0.25),
+                    np.arange(100.0, 801.0, 50.0),
+                )
+            )
+        )
         ev = jax.jit(jax.vmap(lambda tp: tpm.eval(tp, jnp.asarray(p_bar))))
         Tm = np.concatenate([np.asarray(ev(jnp.asarray(grid[i : i + 20000]))) for i in range(0, len(grid), 20000)])
         errs = np.max(np.abs(Tm - T[None, :]), axis=1)
@@ -52,8 +59,10 @@ def main():
         out = HERE / "configs" / f"{atm.stem}_100bar.txt"
         rows = [f"{p * 1e6:.4E}\t{t:.1f}\t 1.000E+09" for p, t in zip(p_new, T_new)]
         out.write_text("\n".join(lines[:2] + rows + lines[2:]) + "\n")
-        print(f"{case}: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: max|dT| {err:.1f} K; "
-              f"added {p_new[-1]:.3g}-{p_new[0]:.3g} bar, T {T_new[-1]:.0f}-{T_new[0]:.0f} K -> {out}")
+        print(
+            f"{case}: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: max|dT| {err:.1f} K; "
+            f"added {p_new[-1]:.3g}-{p_new[0]:.3g} bar, T {T_new[-1]:.0f}-{T_new[0]:.0f} K -> {out}"
+        )
 
 
 if __name__ == "__main__":

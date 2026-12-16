@@ -5,6 +5,7 @@ Calls Eureka! 1.4's own generate_LD.exotic_ld with the Stage 4 settings of the o
 First checks that minmu = 0.2 reproduces the stored coefficients. Everything else is symlinked; LCData.h5 is copied
 and its exotic-ld_quad and exotic-ld_quad_white arrays replaced.
 """
+
 import glob
 import shutil
 import sys
@@ -19,7 +20,9 @@ R = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/HAT-P
 APERTURE_DIR = {"nrs1": "ap4_bg8", "nrs2": "ap4_bg10"}
 STAR = {"metallicity": 0.13, "teff": 6304, "logg": 4.36}  # targets.toml, as the original Stage 4
 LD_DIR = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/exotic_ld_data"
-REPRO_TOL = 1e-5  # the white band edges here come from the bin table, not the 6-decimal ECF values: 1e-6 level differences
+REPRO_TOL = (
+    1e-5  # the white band edges here come from the bin table, not the 6-decimal ECF values: 1e-6 level differences
+)
 
 
 class _Log:
@@ -29,9 +32,21 @@ class _Log:
 
 def quad(h: h5py.File, mu_min: float, white: bool) -> np.ndarray:
     lo, hi = h["wave_low"][:], h["wave_hi"][:]
-    meta = SimpleNamespace(exotic_ld_file=None, inst="nirspec", filter="G395H", wave_low=lo, wave_hi=hi,
-                           nspecchan=len(lo), wave_min=float(lo.min()), wave_max=float(hi.max()),
-                           exotic_ld_grid="stagger", exotic_ld_direc=LD_DIR, isplots_S4=1, minmu=mu_min, **STAR)
+    meta = SimpleNamespace(
+        exotic_ld_file=None,
+        inst="nirspec",
+        filter="G395H",
+        wave_low=lo,
+        wave_hi=hi,
+        nspecchan=len(lo),
+        wave_min=float(lo.min()),
+        wave_max=float(hi.max()),
+        exotic_ld_grid="stagger",
+        exotic_ld_direc=LD_DIR,
+        isplots_S4=1,
+        minmu=mu_min,
+        **STAR,
+    )
     spec = SimpleNamespace(wave_1d=SimpleNamespace(attrs={"wave_units": "microns"}))
     return generate_LD.exotic_ld(meta, spec, _Log(), white=white)[1]
 
@@ -61,7 +76,9 @@ def main() -> None:
     with h5py.File(dst, "r+") as h:
         for k, v in new.items():
             h[k][...] = v
-    print(det, "mu_min", mu_min, "white u1,u2 old", old["exotic-ld_quad_white"][0], "new", new["exotic-ld_quad_white"][0])
+    print(
+        det, "mu_min", mu_min, "white u1,u2 old", old["exotic-ld_quad_white"][0], "new", new["exotic-ld_quad_white"][0]
+    )
     print(det, "median change u1, u2 per bin", np.median(new["exotic-ld_quad"] - old["exotic-ld_quad"], axis=0))
 
 

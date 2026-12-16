@@ -5,6 +5,7 @@ Per seed and judged parameter: the shift of the mean from the change in log L al
 rows certified cold) and from the lost rows alone (certified rows against all drawn rows), in posterior sigma. Then
 the tails of L_cold - L_run on both sides, where the lost rows sit, and what rows drawn more than once returned.
 """
+
 import pathlib
 import sys
 
@@ -38,9 +39,11 @@ for s, d in saved.items():
     print("   shift from lost rows    :", fmt(from_lost))
     print("   both                    :", fmt(from_dl + from_lost))
     print("   lost rows' mean, sigma from the posterior mean:", fmt((th[np.logical_not(ok)].mean(0) - mean) / sd))
-    print(f"   L_cold - L_run: median {np.median(dl):+.4f}; cold higher by over 1: {(dl > 1).sum()}, over 3: "
-          f"{(dl > 3).sum()}, largest {dl.max():+.2f}; cold lower by over 1: {(dl < -1).sum()}, over 3: "
-          f"{(dl < -3).sum()}, largest {dl.min():+.2f}")
+    print(
+        f"   L_cold - L_run: median {np.median(dl):+.4f}; cold higher by over 1: {(dl > 1).sum()}, over 3: "
+        f"{(dl > 3).sum()}, largest {dl.max():+.2f}; cold lower by over 1: {(dl < -1).sum()}, over 3: "
+        f"{(dl < -3).sum()}, largest {dl.min():+.2f}"
+    )
     # a row drawn more than once in one batch was solved in separate lanes
     idx = d["posterior_index"]
     split = spread = n_rep = 0
@@ -52,8 +55,10 @@ for s, d in saved.items():
             split += np.isfinite(c).any() and not np.isfinite(c).all()
             if np.isfinite(c).all():
                 spread = max(spread, np.ptp(c))
-    print(f"   rows drawn more than once: {n_rep}; certified in one lane and lost in another: {split}; largest "
-          f"log L spread between lanes {spread:.2e}")
+    print(
+        f"   rows drawn more than once: {n_rep}; certified in one lane and lost in another: {split}; largest "
+        f"log L spread between lanes {spread:.2e}"
+    )
 
 a, b = (saved[s] for s in seeds[:2])
 ia, ib = a["posterior_index"], b["posterior_index"]
@@ -61,16 +66,23 @@ common = np.intersect1d(ia, ib)
 la = np.array([a["log_l_cold"][ia == i][0] for i in common])
 lb = np.array([b["log_l_cold"][ib == i][0] for i in common])
 fa, fb = np.isfinite(la), np.isfinite(lb)
-print(f"distinct rows: {len(np.unique(ia))} and {len(np.unique(ib))}; in both draws {len(common)}; posterior rows "
-      f"in the file {len(w)} (effective {1 / (w**2).sum():.0f})")
-print(f"   rows in both: certified in both {int((fa & fb).sum())}, lost in both {int((np.logical_not(fa) & np.logical_not(fb)).sum())}, "
-      f"certified in one only {int((fa ^ fb).sum())}; largest log L difference where both certified "
-      f"{np.max(np.abs(la[fa & fb] - lb[fa & fb])):.2e}")
+print(
+    f"distinct rows: {len(np.unique(ia))} and {len(np.unique(ib))}; in both draws {len(common)}; posterior rows "
+    f"in the file {len(w)} (effective {1 / (w**2).sum():.0f})"
+)
+print(
+    f"   rows in both: certified in both {int((fa & fb).sum())}, lost in both {int((np.logical_not(fa) & np.logical_not(fb)).sum())}, "
+    f"certified in one only {int((fa ^ fb).sum())}; largest log L difference where both certified "
+    f"{np.max(np.abs(la[fa & fb] - lb[fa & fb])):.2e}"
+)
 for s, d, other in ((seeds[0], a, ib), (seeds[1], b, ia)):
     own = np.logical_not(np.isin(d["posterior_index"], other))
     ok = np.isfinite(d["log_l_cold"]) & own
     dl = (d["log_l_cold"] - d["log_l_run"])[ok]
     th = theta[d["posterior_index"]][ok]
     rew = np.exp(dl - dl.max())
-    print(f"   seed {s}, rows not in the other draw ({int(own.sum())} drawn, {int(ok.sum())} certified): shift from "
-          f"log L alone", fmt((rew @ th / rew.sum() - th.mean(0)) / sd))
+    print(
+        f"   seed {s}, rows not in the other draw ({int(own.sum())} drawn, {int(ok.sum())} certified): shift from "
+        f"log L alone",
+        fmt((rew @ th / rew.sum() - th.mean(0)) / sd),
+    )

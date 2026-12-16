@@ -9,6 +9,7 @@ darkening fixed, each depth error scaled by its light curve's residual scatter.
 
 usage: native_then_bin.py REDUCTION_DIR PERIOD_D
 """
+
 import glob
 import json
 import sys
@@ -58,6 +59,8 @@ for det in ("nrs1", "nrs2"):
         w = 1 / native[:, 1] ** 2
         ratio.append(e_bin / w.sum() ** -0.5)
         shift.append((d_bin - np.sum(w * native[:, 0]) / w.sum()) / e_bin)
-    print(f"{det}: {len(ratio)} bins; error of the binned light curve over error of the binned native spectrum: "
-          f"median {np.median(ratio):.2f} (16-84 %: {np.percentile(ratio, 16):.2f}-{np.percentile(ratio, 84):.2f}); "
-          f"depth difference between the two ways: rms {np.std(shift):.2f} of the binned-light-curve error")
+    print(
+        f"{det}: {len(ratio)} bins; error of the binned light curve over error of the binned native spectrum: "
+        f"median {np.median(ratio):.2f} (16-84 %: {np.percentile(ratio, 16):.2f}-{np.percentile(ratio, 84):.2f}); "
+        f"depth difference between the two ways: rms {np.std(shift):.2f} of the binned-light-curve error"
+    )

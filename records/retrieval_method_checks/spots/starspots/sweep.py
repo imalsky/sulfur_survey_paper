@@ -1,4 +1,5 @@
 """Print the text around each stellar-activity term in one paper's text file (reading aid for the starspot check)."""
+
 import re
 import sys
 

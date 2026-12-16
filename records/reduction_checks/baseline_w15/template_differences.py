@@ -4,13 +4,45 @@ usage: template_differences.py THEIR_DIR OUR_TEMPLATE_DIR LABEL    (LABEL as in 
 Each line is one rung of the baseline ladder. "<absent>" means the file does not set the key, so the default of
 that Eureka! version applies. "(per target)" marks a value the driver fills in for each visit.
 """
+
 import pathlib
 import sys
 
-SKIP = {"topdir", "inputdir", "outputdir", "ncpu", "nfiles", "max_memory", "indep_vars", "verbose", "isplots_S1",
-        "isplots_S2", "isplots_S3", "isplots_S4", "isplots_S5", "hide_plots", "testing_S1", "testing_S2", "testing_S3",
-        "testing_S4", "testing_S5", "ftsoutput", "fit_par", "ld_file", "exotic_ld_direc", "save_output",
-        "save_fluxdata", "interp_nan", "force_reload", "nplots", "vmin", "vmax", "time_axis", "ld_from_S4", "ld_file"}
+SKIP = {
+    "topdir",
+    "inputdir",
+    "outputdir",
+    "ncpu",
+    "nfiles",
+    "max_memory",
+    "indep_vars",
+    "verbose",
+    "isplots_S1",
+    "isplots_S2",
+    "isplots_S3",
+    "isplots_S4",
+    "isplots_S5",
+    "hide_plots",
+    "testing_S1",
+    "testing_S2",
+    "testing_S3",
+    "testing_S4",
+    "testing_S5",
+    "ftsoutput",
+    "fit_par",
+    "ld_file",
+    "exotic_ld_direc",
+    "save_output",
+    "save_fluxdata",
+    "interp_nan",
+    "force_reload",
+    "nplots",
+    "vmin",
+    "vmax",
+    "time_axis",
+    "ld_from_S4",
+    "ld_file",
+}
 
 
 def read(path):

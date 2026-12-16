@@ -5,6 +5,7 @@ Both hold DET/Stage3*/S3_*/ap*/..._SpecData.h5. The base is the published recipe
 (setting_steps.sh). Per detector, on the columns both extract: the largest and median relative difference of the
 optimal spectra, the share of masked elements that differ, and the scatter of the ratio of the white light curves.
 """
+
 import pathlib
 import sys
 
@@ -32,8 +33,10 @@ for det in ("nrs1", "nrs2"):
     ratio = white_d / white_b
     column = np.nanmedian(rel, axis=0)
     worst = int(np.nanargmax(np.abs(column)))
-    print(f"{det}: columns {both[0]}-{both[-1]} ({both.size}); integrations {s_d.shape[0]} and {s_b.shape[0]}; "
-          f"relative difference: largest {np.nanmax(np.abs(rel)):.2e}, median abs {np.nanmedian(np.abs(rel)):.2e}; "
-          f"mask differs in {np.mean(m_d != m_b):.2e} of the elements; "
-          f"white light curve ratio: mean - 1 {(ratio.mean() - 1) * PPM:+.1f} ppm, scatter {ratio.std() * PPM:.1f} ppm; "
-          f"largest column median {column[worst]:+.2e} at column {both[worst]}")
+    print(
+        f"{det}: columns {both[0]}-{both[-1]} ({both.size}); integrations {s_d.shape[0]} and {s_b.shape[0]}; "
+        f"relative difference: largest {np.nanmax(np.abs(rel)):.2e}, median abs {np.nanmedian(np.abs(rel)):.2e}; "
+        f"mask differs in {np.mean(m_d != m_b):.2e} of the elements; "
+        f"white light curve ratio: mean - 1 {(ratio.mean() - 1) * PPM:+.1f} ppm, scatter {ratio.std() * PPM:.1f} ppm; "
+        f"largest column median {column[worst]:+.2e} at column {both[worst]}"
+    )

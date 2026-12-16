@@ -21,9 +21,11 @@ GRIDS = ((67, 7.0), (101, 7.0), (67, 10.0), (101, 10.0))
 def stats(label: str, d: np.ndarray, bins: dict[str, np.ndarray]) -> None:
     ppm, z = 1e6 * d, d / bins["sigma"]
     i, j = int(np.argmax(np.abs(ppm))), int(np.argmax(np.abs(z)))
-    print(f"[result] {label}: max |diff| {abs(ppm[i]):.4f} ppm (signed {ppm[i]:+.4f}) at {bins['wl'][i]:.4f} um; "
-          f"max |diff|/sigma {abs(z[j]):.5f} (signed {z[j]:+.5f}) at {bins['wl'][j]:.4f} um; "
-          f"median |diff| {np.median(np.abs(ppm)):.4f} ppm; mean {np.mean(ppm):+.4f} ppm")
+    print(
+        f"[result] {label}: max |diff| {abs(ppm[i]):.4f} ppm (signed {ppm[i]:+.4f}) at {bins['wl'][i]:.4f} um; "
+        f"max |diff|/sigma {abs(z[j]):.5f} (signed {z[j]:+.5f}) at {bins['wl'][j]:.4f} um; "
+        f"median |diff| {np.median(np.abs(ppm)):.4f} ppm; mean {np.mean(ppm):+.4f} ppm"
+    )
 
 
 def main() -> None:
@@ -62,29 +64,35 @@ def main() -> None:
             raise SystemExit("binning matrix differs between grids")
 
         def run(ym: np.ndarray, T: np.ndarray, mw: np.ndarray, rt=rt, to_art=to_art) -> np.ndarray:
-            dep = np.asarray(rt.transmission_depth_r(
-                {k: to_art(jnp.asarray(ym[:, chem.sidx[constants.MOLECULES[k]["vulcan"]]])) for k in rt.molecules},
-                to_art(jnp.asarray(ym[:, chem.sidx[constants.BULK_H2_VULCAN]])),
-                to_art(jnp.asarray(T)),
-                to_art(jnp.asarray(mw)),
-                0.0,
-                vmr_he=to_art(jnp.asarray(ym[:, chem.sidx["He"]])),
-                cloud=None,
-                lnM=0.0,
-            ))
+            dep = np.asarray(
+                rt.transmission_depth_r(
+                    {k: to_art(jnp.asarray(ym[:, chem.sidx[constants.MOLECULES[k]["vulcan"]]])) for k in rt.molecules},
+                    to_art(jnp.asarray(ym[:, chem.sidx[constants.BULK_H2_VULCAN]])),
+                    to_art(jnp.asarray(T)),
+                    to_art(jnp.asarray(mw)),
+                    0.0,
+                    vmr_he=to_art(jnp.asarray(ym[:, chem.sidx["He"]])),
+                    cloud=None,
+                    lnM=0.0,
+                )
+            )
             if not np.all(np.isfinite(dep)):
                 raise SystemExit(f"non-finite depth on {nlay} layers to {pbtm} bar")
             return B_ref @ dep
 
         real[(nlay, pbtm)] = run(ymix, T_chem, mmw)
         unif[(nlay, pbtm)] = run(np.ascontiguousarray(ymix_u), T_u, mmw_u)
-        print(f"[rt] {nlay} layers to {pbtm} bar: d log10 P {np.diff(np.log10(rt.p_art_bar)).mean():.5f}, "
-              f"mean depth {1e6 * real[(nlay, pbtm)].mean():.2f} ppm")
+        print(
+            f"[rt] {nlay} layers to {pbtm} bar: d log10 P {np.diff(np.log10(rt.p_art_bar)).mean():.5f}, "
+            f"mean depth {1e6 * real[(nlay, pbtm)].mean():.2f} ppm"
+        )
 
     ref = np.load(m.HERE / "rt_bottom.npz")
-    print(f"[check] 67 to 7 bar vs rt_bottom.npz depth_7bar: max |diff| "
-          f"{1e6 * np.max(np.abs(real[(67, 7.0)] - ref['depth_7bar'])):.3e} ppm; 67 to 10 bar vs depth_deep: "
-          f"{1e6 * np.max(np.abs(real[(67, 10.0)] - ref['depth_deep'])):.3e} ppm")
+    print(
+        f"[check] 67 to 7 bar vs rt_bottom.npz depth_7bar: max |diff| "
+        f"{1e6 * np.max(np.abs(real[(67, 7.0)] - ref['depth_7bar'])):.3e} ppm; 67 to 10 bar vs depth_deep: "
+        f"{1e6 * np.max(np.abs(real[(67, 10.0)] - ref['depth_deep'])):.3e} ppm"
+    )
 
     for name, spec in (("real column", real), ("uniform column", unif)):
         stats(f"(b) {name}, 101 minus 67 layers, to 7.0 bar", spec[(101, 7.0)] - spec[(67, 7.0)], bins)
@@ -94,7 +102,10 @@ def main() -> None:
 
     np.savez(
         m.HERE / "rt_bottom_layers.npz",
-        wl_um=bins["wl"], wl_lo_um=bins["lo"], wl_hi_um=bins["hi"], sigma=bins["sigma"],
+        wl_um=bins["wl"],
+        wl_lo_um=bins["lo"],
+        wl_hi_um=bins["hi"],
+        sigma=bins["sigma"],
         **{f"depth_{n}_{p:g}bar": real[(n, p)] for n, p in GRIDS},
         **{f"uniform_{n}_{p:g}bar": unif[(n, p)] for n, p in GRIDS},
     )

@@ -7,6 +7,7 @@ worked out from those, unless `decisions.csv` (written by hand, one row per clos
 `outside_choices.csv`, also by hand, and are copied through. Run with the reduction environment's Python:
 `python -E -s build_register.py`. It writes `choice_register.csv` beside this file and `docs/records/open_choices.md`.
 """
+
 import ast
 import collections
 import csv
@@ -21,31 +22,72 @@ PUBLIC = HERE.parent / "public_control_files"
 RAW = PAPER / "data" / "published_spectra" / "raw"
 MODES = ("G395H", "G395M", "PRISM", "NIRCam", "SOSS", "MIRI")
 STAGES = (1, 2, 3, 4, 5)
-META = {1: "S1_detector_processing/s1_meta.py", 2: "S2_calibrations/s2_meta.py", 3: "S3_data_reduction/s3_meta.py",
-        4: "S4_generate_lightcurves/s4_meta.py", 5: "S5_lightcurve_fitting/s5_meta.py"}
+META = {
+    1: "S1_detector_processing/s1_meta.py",
+    2: "S2_calibrations/s2_meta.py",
+    3: "S3_data_reduction/s3_meta.py",
+    4: "S4_generate_lightcurves/s4_meta.py",
+    5: "S5_lightcurve_fitting/s5_meta.py",
+}
 # The Eureka! function that holds each instrument's own defaults; the others apply to every instrument.
-INSTRUMENT_DEFAULTS = {"G395H": "set_NIRSpec_defaults", "G395M": "set_NIRSpec_defaults",
-                       "PRISM": "set_NIRSpec_defaults", "NIRCam": "set_NIRCam_defaults",
-                       "SOSS": "set_NIRISS_defaults", "MIRI": "set_MIRI_defaults"}
+INSTRUMENT_DEFAULTS = {
+    "G395H": "set_NIRSpec_defaults",
+    "G395M": "set_NIRSpec_defaults",
+    "PRISM": "set_NIRSpec_defaults",
+    "NIRCam": "set_NIRCam_defaults",
+    "SOSS": "set_NIRISS_defaults",
+    "MIRI": "set_MIRI_defaults",
+}
 OTHER_INSTRUMENTS = ("WFC3", "Photometry", "photometric", "MIRI", "NIRCam", "NIRSpec", "NIRISS")
 # Settings that only say where files are, how many CPUs to use, or what to plot or print.
-HOUSEKEEPING = ("topdir", "inputdir", "outputdir", "isplots", "nplots", "vmin", "vmax", "hide_plots", "verbose",
-                "ncpu", "nfiles", "max_memory", "time_axis", "testing", "save_output", "save_fluxdata",
-                "exotic_ld_direc", "exotic_ld_file", "maximum_cores", "suffix", "nbin_plot", "interp_method",
-                "force_reload", "pmap", "indep_batches", "eventlabel", "datetime", "filename", "folder")
+HOUSEKEEPING = (
+    "topdir",
+    "inputdir",
+    "outputdir",
+    "isplots",
+    "nplots",
+    "vmin",
+    "vmax",
+    "hide_plots",
+    "verbose",
+    "ncpu",
+    "nfiles",
+    "max_memory",
+    "time_axis",
+    "testing",
+    "save_output",
+    "save_fluxdata",
+    "exotic_ld_direc",
+    "exotic_ld_file",
+    "maximum_cores",
+    "suffix",
+    "nbin_plot",
+    "interp_method",
+    "force_reload",
+    "pmap",
+    "indep_batches",
+    "eventlabel",
+    "datetime",
+    "filename",
+    "folder",
+)
 # The published control files this survey follows, by mode: (label, path under PUBLIC or RAW with the stage as {s}).
 BOWIE = "zenodo_14779026/extraction_input_files"
 RECIPE_FILES = {
-    "G395H": [("H30 nrs1", RAW / "zenodo_18682265/unpacked/eureka/Eureka_extraction_files/{s}_nirspec_HAT-P-30_nrs1.ecf"),
-              ("H30 nrs2", RAW / "zenodo_18682265/unpacked/eureka/Eureka_extraction_files/{s}_nirspec_HAT-P-30_nrs2.ecf"),
-              ("W15 r1 nrs1", RAW / BOWIE / "Eureka_r1/Eureka_WASP-15b_control_files/{s}_nirspec_WASP-15_nrs1.ecf"),
-              ("W15 r1 nrs2", RAW / BOWIE / "Eureka_r1/Eureka_WASP-15b_control_files/{s}_nirspec_WASP-15_nrs2.ecf"),
-              ("W15 r2 nrs1", RAW / BOWIE / "Eureka_r2/{s}_wasp15b_nrs1.ecf"),
-              ("W15 r2 nrs2", RAW / BOWIE / "Eureka_r2/{s}_wasp15b_nrs2.ecf"),
-              ("T4 nrs1", RAW / "zenodo_15097695/extraction_input_files/eureka/{s}_nirspec_T4_nrs1.ecf"),
-              ("T4 nrs2", RAW / "zenodo_15097695/extraction_input_files/eureka/{s}_nirspec_T4_nrs2.ecf")],
-    "NIRCam": [("W39 F322W2", PUBLIC / "ERS_NIRCam/ecf/{s}_nircam_wasp39b.ecf"),
-               ("W80 F322W2", RAW / "zenodo_8264964/{s}_WASP80b_transit_F322W2.ecf")],
+    "G395H": [
+        ("H30 nrs1", RAW / "zenodo_18682265/unpacked/eureka/Eureka_extraction_files/{s}_nirspec_HAT-P-30_nrs1.ecf"),
+        ("H30 nrs2", RAW / "zenodo_18682265/unpacked/eureka/Eureka_extraction_files/{s}_nirspec_HAT-P-30_nrs2.ecf"),
+        ("W15 r1 nrs1", RAW / BOWIE / "Eureka_r1/Eureka_WASP-15b_control_files/{s}_nirspec_WASP-15_nrs1.ecf"),
+        ("W15 r1 nrs2", RAW / BOWIE / "Eureka_r1/Eureka_WASP-15b_control_files/{s}_nirspec_WASP-15_nrs2.ecf"),
+        ("W15 r2 nrs1", RAW / BOWIE / "Eureka_r2/{s}_wasp15b_nrs1.ecf"),
+        ("W15 r2 nrs2", RAW / BOWIE / "Eureka_r2/{s}_wasp15b_nrs2.ecf"),
+        ("T4 nrs1", RAW / "zenodo_15097695/extraction_input_files/eureka/{s}_nirspec_T4_nrs1.ecf"),
+        ("T4 nrs2", RAW / "zenodo_15097695/extraction_input_files/eureka/{s}_nirspec_T4_nrs2.ecf"),
+    ],
+    "NIRCam": [
+        ("W39 F322W2", PUBLIC / "ERS_NIRCam/ecf/{s}_nircam_wasp39b.ecf"),
+        ("W80 F322W2", RAW / "zenodo_8264964/{s}_WASP80b_transit_F322W2.ecf"),
+    ],
 }
 RECIPE_FILES["G395M"] = RECIPE_FILES["G395H"]  # G395M has no published Eureka! recipe: it follows the G395H one
 # The modes of the transit-timing study's visits that compare_settings.mode_of names.
@@ -64,14 +106,20 @@ def load_compare_settings():
 def eureka_defaults(stage: int) -> dict[str, dict[str, str]]:
     """Return {key: {function: default}} from every `self.key = getattr(self, 'key', default)` of one stage."""
     import eureka
+
     tree = ast.parse((pathlib.Path(eureka.__file__).parent / META[stage]).read_text())
     found: dict[str, dict[str, str]] = collections.defaultdict(dict)
     for func in ast.walk(tree):
         if not isinstance(func, ast.FunctionDef):
             continue
         for node in ast.walk(func):
-            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"
-                    and len(node.args) == 3 and isinstance(node.args[1], ast.Constant)):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id == "getattr"
+                and len(node.args) == 3
+                and isinstance(node.args[1], ast.Constant)
+            ):
                 found[node.args[1].value].setdefault(func.name, ast.unparse(node.args[2]))
     return found
 
@@ -141,8 +189,13 @@ def clean(value: str | None) -> str | None:
     return None if value is None else value.replace("'", "").replace('"', "").replace(", ", ",").strip()
 
 
-def status_of(ours: str | None, default: str | None, recipe: list[tuple[str, int]], other: list[tuple[str, int]],
-              has_template: bool) -> str:
+def status_of(
+    ours: str | None,
+    default: str | None,
+    recipe: list[tuple[str, int]],
+    other: list[tuple[str, int]],
+    has_template: bool,
+) -> str:
     """Work out a status from the template value, Eureka!'s default and the public values."""
     if not has_template:
         return "open: no template for this mode yet"
@@ -166,7 +219,7 @@ def main() -> None:
     with open(HERE / "decisions.csv", newline="") as f:
         for n, row in enumerate(csv.DictReader(f)):
             row["line"] = n
-            for mode in (MODES if row["mode"] == "all" else row["mode"].split("+")):
+            for mode in MODES if row["mode"] == "all" else row["mode"].split("+"):
                 decisions[(mode, row["stage"], row["key"])] = row
     rows = []
     used = set()  # decision lines that matched a setting in at least one of their modes
@@ -181,14 +234,27 @@ def main() -> None:
                 other[key].append((value, n))
             for key in sorted(set(defaults) | set(ours or {}) | set(recipe) | set(other)):
                 default = clean(default_for(mode, defaults[key])) if key in defaults else None
-                if key in defaults and default is None and key not in (ours or {}) and key not in recipe \
-                        and key not in other:
+                if (
+                    key in defaults
+                    and default is None
+                    and key not in (ours or {})
+                    and key not in recipe
+                    and key not in other
+                ):
                     continue  # a setting of another instrument only
                 mine = (ours or {}).get(key)
-                row = {"mode": mode, "stage": f"S{stage}", "key": key, "eureka_default": default or "",
-                       "ours": mine if mine is not None else "", "source": "", "closing_test": "", "note": "",
-                       "recipe_files": "; ".join(f"{v} x{n}" for v, n in recipe[key]),
-                       "other_files": "; ".join(f"{v} x{n}" for v, n in other[key])}
+                row = {
+                    "mode": mode,
+                    "stage": f"S{stage}",
+                    "key": key,
+                    "eureka_default": default or "",
+                    "ours": mine if mine is not None else "",
+                    "source": "",
+                    "closing_test": "",
+                    "note": "",
+                    "recipe_files": "; ".join(f"{v} x{n}" for v, n in recipe[key]),
+                    "other_files": "; ".join(f"{v} x{n}" for v, n in other[key]),
+                }
                 if key.startswith(HOUSEKEEPING):
                     row["status"] = "housekeeping"
                 else:
@@ -200,37 +266,72 @@ def main() -> None:
                 rows.append(row)
     with open(HERE / "outside_choices.csv", newline="") as f:
         for row in csv.DictReader(f):
-            for mode in (MODES if row["mode"] == "all" else row["mode"].split("+")):
-                rows.append({"mode": mode, "stage": row["group"], "key": row["choice"], "eureka_default": "",
-                             "ours": row["ours"], "recipe_files": row["field"], "other_files": "",
-                             "status": row["status"],
-                             "source": row["source"], "closing_test": row["closing_test"], "note": row["note"]})
+            for mode in MODES if row["mode"] == "all" else row["mode"].split("+"):
+                rows.append(
+                    {
+                        "mode": mode,
+                        "stage": row["group"],
+                        "key": row["choice"],
+                        "eureka_default": "",
+                        "ours": row["ours"],
+                        "recipe_files": row["field"],
+                        "other_files": "",
+                        "status": row["status"],
+                        "source": row["source"],
+                        "closing_test": row["closing_test"],
+                        "note": row["note"],
+                    }
+                )
     unused = sorted({(d["mode"], d["stage"], d["key"]) for d in decisions.values() if d["line"] not in used})
     if unused:
         raise SystemExit(f"decisions.csv has rows that match no setting: {unused[:10]}")
-    fields = ["mode", "stage", "key", "eureka_default", "ours", "recipe_files", "other_files", "status", "source",
-              "closing_test", "note"]
+    fields = [
+        "mode",
+        "stage",
+        "key",
+        "eureka_default",
+        "ours",
+        "recipe_files",
+        "other_files",
+        "status",
+        "source",
+        "closing_test",
+        "note",
+    ]
     with open(HERE / "choice_register.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    lines = ["# Open reduction choices", "",
-             "Written by `build_register.py` from `choice_register.csv`. A mode's runs start when it has no row here.", ""]
+    lines = [
+        "# Open reduction choices",
+        "",
+        "Written by `build_register.py` from `choice_register.csv`. A mode's runs start when it has no row here.",
+        "",
+    ]
     for mode in MODES:
         mine = [r for r in rows if r["mode"] == mode]
         open_rows = [r for r in mine if r["status"].startswith("open")]
         kinds = collections.Counter(r["status"].split(":")[0] for r in mine)
-        lines += [f"## {mode}", "", f"- {len(mine)} rows: " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())), ""]
+        lines += [
+            f"## {mode}",
+            "",
+            f"- {len(mine)} rows: " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())),
+            "",
+        ]
         untemplated = [r for r in open_rows if r["status"] == "open: no template for this mode yet"]
         if untemplated:
             lines.append(f"- {len(untemplated)} control-file settings wait for this mode's template.")
         for r in (r for r in open_rows if r not in untemplated):
-            lines.append(f"- {r['stage']} `{r['key']}`: ours `{r['ours']}`, default `{r['eureka_default']}`, recipe "
-                         f"`{r['recipe_files']}`, other `{r['other_files']}`. {r['status']}. {r['note']}".rstrip())
+            lines.append(
+                f"- {r['stage']} `{r['key']}`: ours `{r['ours']}`, default `{r['eureka_default']}`, recipe "
+                f"`{r['recipe_files']}`, other `{r['other_files']}`. {r['status']}. {r['note']}".rstrip()
+            )
         lines.append("")
     (HERE.parents[2] / "docs" / "records" / "open_choices.md").write_text("\n".join(lines))
-    print(f"{len(rows)} rows; open: " + ", ".join(
-        f"{m} {sum(r['status'].startswith('open') for r in rows if r['mode'] == m)}" for m in MODES))
+    print(
+        f"{len(rows)} rows; open: "
+        + ", ".join(f"{m} {sum(r['status'].startswith('open') for r in rows if r['mode'] == m)}" for m in MODES)
+    )
 
 
 if __name__ == "__main__":

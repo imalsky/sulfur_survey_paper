@@ -6,6 +6,7 @@ For every column of the bin holding WAVE_UM (and 3 columns either side): a depth
 (baseline = linear fit to out-of-transit points, depth = 1 - mean in-transit flux / baseline over the full-transit
 part), the masked fraction, and the median flux. Also the same proxy for the whole bin (sum of its columns).
 """
+
 import glob
 import sys
 
@@ -15,8 +16,8 @@ import numpy as np
 R = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions"
 RUNS = {"orig": f"{R}/HAT-P-30b", "v10": f"{R}/HAT-P-30b_checks/test4/v10/HAT-P-30b"}
 T0_BMJD = 60380.139377  # white-light mid-transit of the original NRS1 fit
-FULL_HALF_D = 0.035     # inside second-third contact (total duration about 0.094 d)
-OUT_HALF_D = 0.06       # outside first-fourth contact
+FULL_HALF_D = 0.035  # inside second-third contact (total duration about 0.094 d)
+OUT_HALF_D = 0.06  # outside first-fourth contact
 PPM = 1e6
 
 
@@ -54,13 +55,20 @@ def main() -> None:
             good = (m == 0) & np.isfinite(f)
             row.append((depth_proxy(f, t, good) if good.sum() > 100 else np.nan, 1 - good.mean(), np.nanmedian(f)))
         flag = "*" if i in cols else " "
-        print(f"{d['orig']['x'][i]:4d}{flag} {w[i]:.4f}  {row[0][0]*PPM:9.0f} {row[1][0]*PPM:9.0f} {(row[0][0]-row[1][0])*PPM:9.0f}"
-              f"   {row[0][1]:.3f}      {row[1][1]:.3f}     {row[0][2]:10.1f} {row[1][2]:10.1f}")
+        print(
+            f"{d['orig']['x'][i]:4d}{flag} {w[i]:.4f}  {row[0][0] * PPM:9.0f} {row[1][0] * PPM:9.0f} {(row[0][0] - row[1][0]) * PPM:9.0f}"
+            f"   {row[0][1]:.3f}      {row[1][1]:.3f}     {row[0][2]:10.1f} {row[1][2]:10.1f}"
+        )
     for r in RUNS:
         f = np.where(d[r]["optmask"][:, cols] == 0, d[r]["optspec"][:, cols], np.nan)
         s = np.nansum(f, axis=1)
-        print(r, "bin proxy depth (ppm)", round(depth_proxy(s, t, np.isfinite(s)) * PPM, 1),
-              "masked pixels in bin", int((d[r]["optmask"][:, cols] != 0).sum()))
+        print(
+            r,
+            "bin proxy depth (ppm)",
+            round(depth_proxy(s, t, np.isfinite(s)) * PPM, 1),
+            "masked pixels in bin",
+            int((d[r]["optmask"][:, cols] != 0).sum()),
+        )
 
 
 if __name__ == "__main__":

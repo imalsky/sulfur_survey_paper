@@ -4,6 +4,7 @@ usage: noclip.py RUN_DIR
 The published NRS2 light curves match our Stage 3 spectra only without the unbinned clip that the record's Stage 4
 file switches on. This arm measures what that one key does to the spectrum.
 """
+
 import os
 import pathlib
 import re
@@ -34,5 +35,9 @@ def copy_with(stage: int, changes: dict[str, str]) -> str:
 
 s4_genLC.genlc(LABEL, ecf_path=copy_with(4, {"clip_unbinned": "False", "outputdir": "nrs2/Stage4_noclip_R100/"}))
 newest = sorted((run / "nrs2" / "Stage4_noclip_R100").glob("S4_*"), key=lambda p: p.stat().st_mtime)[-1]
-s5_fit.fitlc(LABEL, ecf_path=copy_with(5, {"inputdir": str(newest.relative_to(run)) + "/",
-                                           "outputdir": "nrs2/Stage5_noclip_R100/", "ncpu": str(ncpu)}))
+s5_fit.fitlc(
+    LABEL,
+    ecf_path=copy_with(
+        5, {"inputdir": str(newest.relative_to(run)) + "/", "outputdir": "nrs2/Stage5_noclip_R100/", "ncpu": str(ncpu)}
+    ),
+)

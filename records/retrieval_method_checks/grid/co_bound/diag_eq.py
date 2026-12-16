@@ -65,4 +65,6 @@ for lab0, yy in cols:
         print("    carbon", [(names[i], f"{ctot[i] / ctot.sum():.3f}") for i in top])
         if s == 0.0:
             idx = np.linspace(0, len(p) - 1, 10).astype(int)
-            print("    profile p, T, bound:", [(f"{p[i]:.0e}", int(T[i]), round(float(np.log1p(r[i])), 3)) for i in idx])
+            print(
+                "    profile p, T, bound:", [(f"{p[i]:.0e}", int(T[i]), round(float(np.log1p(r[i])), 3)) for i in idx]
+            )

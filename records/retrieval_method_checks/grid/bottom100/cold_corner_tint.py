@@ -10,7 +10,6 @@ import numpy as np
 import yaml
 
 
-
 def guillot(p, g, kap, gam, Tint, Tirr):
     """kappa_floor.py's Guillot profile, f = 1/4 (copied: importing that script runs it)."""
     tau = p * 1e6 * kap / g
@@ -31,5 +30,7 @@ for path in sys.argv[1:]:
             if T.min() >= 220.0 and T.max() <= 2980.0:
                 break
             lk = round(lk + 0.1, 6)
-        row.append(f"Tint {tint:.0f}: log10 kappa {lk:+.1f}, T(100 bar) {guillot(100.0, g, 10**lk, 2.0, tint, tirr):.0f} K")
+        row.append(
+            f"Tint {tint:.0f}: log10 kappa {lk:+.1f}, T(100 bar) {guillot(100.0, g, 10**lk, 2.0, tint, tirr):.0f} K"
+        )
     print(f"{path.split('/')[-1][:-9]:10s} " + "; ".join(row))

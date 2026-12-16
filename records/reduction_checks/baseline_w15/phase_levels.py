@@ -1,4 +1,5 @@
 """Level of ours/published before, during and after the transit. usage: phase_levels.py RUN DET ARM [DET ARM ...]"""
+
 import pathlib
 import sys
 
@@ -20,15 +21,26 @@ for det, arm in zip(sys.argv[2::2], sys.argv[3::2]):
     idx = np.arange(fp.shape[1])
     intransit = np.flatnonzero(tm[0] < 1)
     first, last = intransit.min(), intransit.max()
-    parts = {"before the transit": idx < first, "in transit": (idx >= first) & (idx <= last),
-             "after, segment 2": (idx > last) & (idx < 520), "after, segment 3": (idx > last) & (idx >= 520)}
+    parts = {
+        "before the transit": idx < first,
+        "in transit": (idx >= first) & (idx <= last),
+        "after, segment 2": (idx > last) & (idx < 520),
+        "after, segment 3": (idx > last) & (idx >= 520),
+    }
     pre = parts["before the transit"]
-    print(f"{det} {arm}: transit covers integrations {first}-{last}; ours/published - 1, relative to the level before the transit (ppm, mean over bins +- error)")
+    print(
+        f"{det} {arm}: transit covers integrations {first}-{last}; ours/published - 1, relative to the level before the transit (ppm, mean over bins +- error)"
+    )
     for name, sel in parts.items():
         if sel.sum() == 0:
-            print(f"  {name:20s} no integrations"); continue
+            print(f"  {name:20s} no integrations")
+            continue
         r = fo / fp
         v = (np.nanmean(r[:, sel], axis=1) / np.nanmean(r[:, pre], axis=1) - 1) * PPM
-        print(f"  {name:20s} {sel.sum():4d} integrations: {v.mean():7.1f} +- {v.std() / np.sqrt(v.size):4.1f}   (by thirds of the detector: {[round(float(x.mean()), 1) for x in np.array_split(v, 3)]})")
+        print(
+            f"  {name:20s} {sel.sum():4d} integrations: {v.mean():7.1f} +- {v.std() / np.sqrt(v.size):4.1f}   (by thirds of the detector: {[round(float(x.mean()), 1) for x in np.array_split(v, 3)]})"
+        )
     n_ours, n_pub = np.isnan(fo[:, 520:]).sum(), np.isnan(fp[:, 520:]).sum()
-    print(f"  points masked in segment 3: ours {n_ours}, published {n_pub}; in segments 1-2: ours {np.isnan(fo[:, :520]).sum()}, published {np.isnan(fp[:, :520]).sum()}")
+    print(
+        f"  points masked in segment 3: ours {n_ours}, published {n_pub}; in segments 1-2: ours {np.isnan(fo[:, :520]).sum()}, published {np.isnan(fp[:, :520]).sum()}"
+    )

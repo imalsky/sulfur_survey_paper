@@ -46,27 +46,45 @@ def binned(wl, depth):
 def column_state(d):
     sp = list(d["species"])
     x, xe = mix(d, "y"), mix(d, "y_eq")
-    q = quench_p(d["p_bar"], x[:, sp.index("CH4")] / x[:, sp.index("CO")], xe[:, sp.index("CH4")] / xe[:, sp.index("CO")])
-    bot = {s: float(np.log10(max(x[0, sp.index(s)], TINY) / max(xe[0, sp.index(s)], TINY)))
-           for s in SPECIES if xe[0, sp.index(s)] > X_EQ_BOTTOM}
+    q = quench_p(
+        d["p_bar"], x[:, sp.index("CH4")] / x[:, sp.index("CO")], xe[:, sp.index("CH4")] / xe[:, sp.index("CO")]
+    )
+    bot = {
+        s: float(np.log10(max(x[0, sp.index(s)], TINY) / max(xe[0, sp.index(s)], TINY)))
+        for s in SPECIES
+        if xe[0, sp.index(s)] > X_EQ_BOTTOM
+    }
     worst = max(bot, key=lambda s: abs(bot[s]))
     qn = quench_p(d["p_bar"], x[:, sp.index("NH3")], xe[:, sp.index("NH3")])
     return {
-        "quench_NH3_bar": qn[0], "bottom_NH3_off": qn[1],
+        "quench_NH3_bar": qn[0],
+        "bottom_NH3_off": qn[1],
         "bottom_in_eq": (not q[1]) and (not qn[1]) and abs(bot[worst]) <= QUENCH_DEX,
-        "quench_CH4CO_bar": q[0], "bottom_CH4CO_off": q[1],
-        "bottom_max_dex_from_eq": abs(bot[worst]), "bottom_worst_species": worst,
-        "T_bottom_K": float(d["T"][0]), "p_bottom_bar": float(d["p_bar"][0]),
-        "certified": bool(d["certified"]), "conv_branch": int(d["conv_branch"]), "accept": int(d["accept_count"]),
-        "term": int(d["termination_reason"]), "longdy": float(d["longdy"]),
-        "stage1_certified": bool(d["stage1_certified"]), "stage1_accept": int(d["stage1_accept"]),
-        "stage1_term": int(d["stage1_term"]), "stage1_longdy": float(d["stage1_longdy"]),
-        "solve_s": float(d["stage1_s"] + d["stage2_s"]), "finite": bool(d["finite"]),
-        "n_negative": int(d["n_negative"]), "y_min": float(d["y_min"]),
+        "quench_CH4CO_bar": q[0],
+        "bottom_CH4CO_off": q[1],
+        "bottom_max_dex_from_eq": abs(bot[worst]),
+        "bottom_worst_species": worst,
+        "T_bottom_K": float(d["T"][0]),
+        "p_bottom_bar": float(d["p_bar"][0]),
+        "certified": bool(d["certified"]),
+        "conv_branch": int(d["conv_branch"]),
+        "accept": int(d["accept_count"]),
+        "term": int(d["termination_reason"]),
+        "longdy": float(d["longdy"]),
+        "stage1_certified": bool(d["stage1_certified"]),
+        "stage1_accept": int(d["stage1_accept"]),
+        "stage1_term": int(d["stage1_term"]),
+        "stage1_longdy": float(d["stage1_longdy"]),
+        "solve_s": float(d["stage1_s"] + d["stage2_s"]),
+        "finite": bool(d["finite"]),
+        "n_negative": int(d["n_negative"]),
+        "y_min": float(d["y_min"]),
         "atom_rel_max": float(np.nanmax(np.abs(d["atom_rel"]))),
-        "T_art_max_K": float(d["T_art"].max()), "in_window_art": bool(d["in_window_art"]),
+        "T_art_max_K": float(d["T_art"].max()),
+        "in_window_art": bool(d["in_window_art"]),
         "in_chem_range": bool(d["in_chem_range"]),
-        "log10kappa": float(d["log10kappa"]), "T_100bar_K": float(d["T_100_1000"][0]),
+        "log10kappa": float(d["log10kappa"]),
+        "T_100bar_K": float(d["T_100_1000"][0]),
         "T_1000bar_K": float(d["T_100_1000"][1]),
     }
 
@@ -90,7 +108,8 @@ def pair(a, b):
     ok = np.isfinite(dd)
     k = int(np.nanargmax(np.abs(dd))) if ok.any() else 0
     return {
-        "R100_max_abs_ddepth_ppm": float(np.abs(dd[k])) if ok.any() else None, "R100_max_at_um": float(wlb[k]),
+        "R100_max_abs_ddepth_ppm": float(np.abs(dd[k])) if ok.any() else None,
+        "R100_max_at_um": float(wlb[k]),
         "R100_rms_ddepth_ppm": float(np.sqrt(np.mean(dd[ok] ** 2))) if ok.any() else None,
         "max_dlog10X_photosphere": dlog,
     }
@@ -117,13 +136,22 @@ def main():
         if bottom == "100" and f1.exists():
             a, b = np.load(f1), np.load(files[k])
             d = pair(a, b)
-            repro.append({"column": k, "R100_max_abs_ddepth_ppm": d["R100_max_abs_ddepth_ppm"],
-                          "max_dlog10X": max(v for v in d["max_dlog10X_photosphere"].values() if v is not None)})
+            repro.append(
+                {
+                    "column": k,
+                    "R100_max_abs_ddepth_ppm": d["R100_max_abs_ddepth_ppm"],
+                    "max_dlog10X": max(v for v in d["max_dlog10X_photosphere"].values() if v is not None),
+                }
+            )
     json.dump({"pairs": rows, "columns": state, "repro_vs_round1": repro}, open(R2 / "summary3.json", "w"), indent=1)
 
     out = []
-    out.append("PAIRS (shallow vs deep). dlog = max|dlog10 X| over 1e-4..0.1 bar where X>1e-5 in either; '-' none above.")
-    out.append("q = CH4/CO quench p (bar), * = bottom layer itself >0.1 dex off; bot = bottom layer max dex from eq (species)")
+    out.append(
+        "PAIRS (shallow vs deep). dlog = max|dlog10 X| over 1e-4..0.1 bar where X>1e-5 in either; '-' none above."
+    )
+    out.append(
+        "q = CH4/CO quench p (bar), * = bottom layer itself >0.1 dex off; bot = bottom layer max dex from eq (species)"
+    )
     hdr = f"{'case':28s} {'pair':8s} {'R100max ppm (um)':17s} {'rms':>6s}  " + " ".join(f"{s:>5s}" for s in SPECIES)
     out.append(hdr + "   cert s/d  q shallow|deep        bot shallow|deep             Tbot s/d K")
     for r in rows:
@@ -131,7 +159,9 @@ def main():
         s, d = r["shallow"], r["deep"]
 
         def fq(c):
-            return ("none" if c["quench_CH4CO_bar"] is None else f"{c['quench_CH4CO_bar']:.3g}") + ("*" if c["bottom_CH4CO_off"] else "")
+            return ("none" if c["quench_CH4CO_bar"] is None else f"{c['quench_CH4CO_bar']:.3g}") + (
+                "*" if c["bottom_CH4CO_off"] else ""
+            )
 
         rm = r["R100_max_abs_ddepth_ppm"]
         out.append(
@@ -143,17 +173,25 @@ def main():
             f"  {s['T_bottom_K']:5.0f}/{d['T_bottom_K']:5.0f}"
         )
     out.append("")
-    out.append("BOTTOM: quench levels (bar; * = bottom layer >0.1 dex off) and the bottom-in-equilibrium verdict "
-               "(CH4/CO, NH3 and every one of the seven species with X_eq > 1e-6 within 0.1 dex)")
+    out.append(
+        "BOTTOM: quench levels (bar; * = bottom layer >0.1 dex off) and the bottom-in-equilibrium verdict "
+        "(CH4/CO, NH3 and every one of the seven species with X_eq > 1e-6 within 0.1 dex)"
+    )
     for k, c in state.items():
+
         def fq2(v, off):
             return ("none" if v is None else f"{v:.3g}") + ("*" if off else "")
-        out.append(f"{k:40s} CH4/CO {fq2(c['quench_CH4CO_bar'], c['bottom_CH4CO_off']):>8s}  NH3 "
-                   f"{fq2(c['quench_NH3_bar'], c['bottom_NH3_off']):>8s}  bottom in eq: {c['bottom_in_eq']}")
+
+        out.append(
+            f"{k:40s} CH4/CO {fq2(c['quench_CH4CO_bar'], c['bottom_CH4CO_off']):>8s}  NH3 "
+            f"{fq2(c['quench_NH3_bar'], c['bottom_NH3_off']):>8s}  bottom in eq: {c['bottom_in_eq']}"
+        )
     out.append("")
     out.append("COLUMNS: bottom T, certification and health. cap = accepted steps reached count_max or term 3.")
-    out.append(f"{'column':34s} {'Tbot K':>7s} {'TartMax':>7s} win cert br {'acc':>5s} term {'longdy':>9s}  "
-               f"s1:cert acc term  fin neg {'atom_rel':>8s} solve_s flags")
+    out.append(
+        f"{'column':34s} {'Tbot K':>7s} {'TartMax':>7s} win cert br {'acc':>5s} term {'longdy':>9s}  "
+        f"s1:cert acc term  fin neg {'atom_rel':>8s} solve_s flags"
+    )
     for k, c in state.items():
         flags = []
         if c["T_bottom_K"] > T_RT_MAX:
@@ -175,7 +213,9 @@ def main():
     out.append("")
     out.append("REPRODUCIBILITY: round 2 100-bar columns against round 1's same columns")
     for r in repro:
-        out.append(f"{r['column']:34s} R100 max {r['R100_max_abs_ddepth_ppm']:.3g} ppm, max dlog10X {r['max_dlog10X']:.3g}")
+        out.append(
+            f"{r['column']:34s} R100 max {r['R100_max_abs_ddepth_ppm']:.3g} ppm, max dlog10X {r['max_dlog10X']:.3g}"
+        )
     out.append("")
     out.append("FAILED: columns whose log ends in an exception (no npz written)")
     for log in sorted((R2 / "logs").glob("*_Z*.log")):

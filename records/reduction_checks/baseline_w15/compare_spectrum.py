@@ -4,6 +4,7 @@ usage: compare_spectrum.py RUN_DIR GRID ARM [ARM ...]      (an arm may be DET:AR
 No offset is removed. Per arm and detector: the mean difference, the median and largest |difference| in units of
 the published error, the fraction beyond 1 sigma, and our error over the published error.
 """
+
 import pathlib
 import sys
 
@@ -11,9 +12,19 @@ import numpy as np
 import pandas as pd
 
 run, grid, arms = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
-SPECTRA = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026" / "transmission_spectra" / "Eureka_r1"
-TABLE = {"R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
-         "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat"}
+SPECTRA = (
+    pathlib.Path(__file__).resolve().parents[3]
+    / "data"
+    / "published_spectra"
+    / "raw"
+    / "zenodo_14779026"
+    / "transmission_spectra"
+    / "Eureka_r1"
+)
+TABLE = {
+    "R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat",
+}
 PPM = 1e6
 centre, half, depth, err_lo, err_hi = np.loadtxt(SPECTRA / TABLE[grid], unpack=True)
 gap = int(np.argmax(np.diff(centre)))  # the detector gap is the largest step between bin centres
@@ -41,12 +52,16 @@ for spec in arms:
         if d.size != pd_.size:
             raise SystemExit(f"{arm} {det}: {d.size} fitted bins, {pd_.size} published")
         z = (d - pd_) / pe
-        print(f"{arm:9s} {det:5s} {d.size:4d}  {np.mean(d - pd_) * PPM:13.1f}   {np.median(np.abs(z)):18.3f} {np.abs(z).max():5.2f}"
-              f"   {np.mean(np.abs(z) > 1):14.2f}   {np.median(e / pe):19.3f}")
+        print(
+            f"{arm:9s} {det:5s} {d.size:4d}  {np.mean(d - pd_) * PPM:13.1f}   {np.median(np.abs(z)):18.3f} {np.abs(z).max():5.2f}"
+            f"   {np.mean(np.abs(z) > 1):14.2f}   {np.median(e / pe):19.3f}"
+        )
         # the survey's pass bar: one constant offset removed, both errors in quadrature
         sigma = np.hypot(e, pe)
         weight = 1 / sigma**2
         offset = np.sum(weight * (d - pd_)) / np.sum(weight)
         resid = np.abs(d - offset - pd_) / sigma
-        print(f"{'':15s} pass-bar form: offset {offset * PPM:+.1f} ppm, median |resid| {np.median(resid):.3f} (limit 0.5),"
-              f" beyond 2 sigma {np.mean(resid > 2):.2f} (limit 0.05), error ratio {np.median(e / pe):.3f} (0.7 to 1.4)")
+        print(
+            f"{'':15s} pass-bar form: offset {offset * PPM:+.1f} ppm, median |resid| {np.median(resid):.3f} (limit 0.5),"
+            f" beyond 2 sigma {np.mean(resid > 2):.2f} (limit 0.05), error ratio {np.median(e / pe):.3f} (0.7 to 1.4)"
+        )

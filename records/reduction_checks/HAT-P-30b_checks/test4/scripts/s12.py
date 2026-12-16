@@ -6,6 +6,7 @@ Settings are those of the original run (driver_original/templates/S1.ecf, S2.ecf
 (absent in this commit) and the ramp-fit/jump worker count ('none': the ramp-fit option accepts only none/quarter/half/all,
 and half or all would count all CPUs of the machine) are the departures.
 """
+
 import glob
 import os
 import sys
@@ -114,10 +115,16 @@ def main() -> None:
         indir.mkdir(exist_ok=True)
         for f in glob.glob(str(T4 / "uncal_dl" / f"*seg00{seg}_{det}_uncal.fits")):
             (indir / Path(f).name).symlink_to(f)
-        text = S1.format(det=det, top=TOP, ignore_low=IGNORE_LOW[det], inputdir=os.path.relpath(indir, TOP) + "/",
-                         outputdir=f"{det}/Stage1_seg{seg}/")
+        text = S1.format(
+            det=det,
+            top=TOP,
+            ignore_low=IGNORE_LOW[det],
+            inputdir=os.path.relpath(indir, TOP) + "/",
+            outputdir=f"{det}/Stage1_seg{seg}/",
+        )
         (ecfdir / f"S1_{label}.ecf").write_text(text)
         from eureka.S1_detector_processing.s1_process import rampfitJWST
+
         rampfitJWST(label, ecf_path=str(ecfdir) + "/")
     else:
         label = f"hatp30b_{det}"
@@ -131,6 +138,7 @@ def main() -> None:
         text = S2.format(det=det, top=TOP, inputdir=f"{det}/Stage1/S1_merged/", outputdir=f"{det}/Stage2/")
         (ecfdir / f"S2_{label}.ecf").write_text(text)
         from eureka.S2_calibrations.s2_calibrate import calibrateJWST
+
         calibrateJWST(label, ecf_path=str(ecfdir) + "/")
     print("S12_DONE", det, stage, flush=True)
 

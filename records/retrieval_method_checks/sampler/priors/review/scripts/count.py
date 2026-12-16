@@ -1,4 +1,5 @@
 """Count regex hits per file for several named patterns."""
+
 import glob
 import re
 import sys

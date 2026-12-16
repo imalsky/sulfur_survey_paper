@@ -14,15 +14,21 @@ import urllib.request
 
 API = "https://api.datacite.org/dois?client-id=cern.zenodo&page[size]=60&query="
 TIMEOUT_S = 60
-FLAGS = (("E", "ureka"), ("c", "control file"), ("c", ".ecf"), ("T", "exotedrf"),
-         ("J", "jedi"), ("F", "firefly"), ("t", "tiberius"))
+FLAGS = (
+    ("E", "ureka"),
+    ("c", "control file"),
+    ("c", ".ecf"),
+    ("T", "exotedrf"),
+    ("J", "jedi"),
+    ("F", "firefly"),
+    ("t", "tiberius"),
+)
 
 
 def main() -> None:
     seen = set()
     for query in sys.argv[1:]:
-        request = urllib.request.Request(API + urllib.parse.quote(query),
-                                         headers={"User-Agent": "datacite-search/1.0"})
+        request = urllib.request.Request(API + urllib.parse.quote(query), headers={"User-Agent": "datacite-search/1.0"})
         try:
             with urllib.request.urlopen(request, timeout=TIMEOUT_S) as reply:
                 found = json.load(reply)

@@ -5,6 +5,7 @@ Every bin gets a least-squares fit of a batman transit times a line in time, wit
 (recovered by published_fit_values.py) and u1 from ExoTiC-LD; u2 is free on NRS1 and fixed on NRS2, as published.
 The same recipe on both sets of light curves leaves only the light curves as the cause of a depth difference.
 """
+
 import pathlib
 import sys
 
@@ -16,8 +17,10 @@ from scipy.optimize import least_squares
 
 run, grid, arms = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
 RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
-SPECTRUM = {"R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
-            "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat"}
+SPECTRUM = {
+    "R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat",
+}
 PERIOD = 3.7520997  # days, as in the record's parameter files
 PPM = 1e6
 ORBIT = {"nrs1": (7.5263, 86.1373, 60336.166398), "nrs2": (7.5453, 86.2172, 60336.166484)}  # a/R*, deg, BMJD_TDB
@@ -46,7 +49,9 @@ def depths(det: str, time: np.ndarray, flux: np.ndarray, limb: np.ndarray) -> np
     return np.array(out)
 
 
-centre, _, depth, err_lo, err_hi = np.loadtxt(RECORD / "transmission_spectra" / "Eureka_r1" / SPECTRUM[grid], unpack=True)
+centre, _, depth, err_lo, err_hi = np.loadtxt(
+    RECORD / "transmission_spectra" / "Eureka_r1" / SPECTRUM[grid], unpack=True
+)
 gap = int(np.argmax(np.diff(centre)))
 rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 print(f"{'light curves':22s} det   minus the published table: mean ppm   rms ppm  median |diff|/err   max")
@@ -72,8 +77,10 @@ def report(label: str, det: str, d: np.ndarray) -> None:
     left = diff - np.sum(weight * diff) / np.sum(weight)
     bar = np.abs(left) / (np.sqrt(2) * error)
     slope = np.polyfit(centre[rows[det]], left, 1, w=1 / error)[0]
-    print(f"{'':22s}       after one constant offset: median |resid| {np.median(bar):.3f}, beyond 2: {np.mean(bar > 2):.2f},"
-          f" slope {slope * PPM:+.1f} ppm/um")
+    print(
+        f"{'':22s}       after one constant offset: median |resid| {np.median(bar):.3f}, beyond 2: {np.mean(bar > 2):.2f},"
+        f" slope {slope * PPM:+.1f} ppm/um"
+    )
 
 
 for det in fitted_published:

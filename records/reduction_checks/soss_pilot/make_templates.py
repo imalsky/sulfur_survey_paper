@@ -4,6 +4,7 @@ usage: make_templates.py
 Each change is one (stage, key, value, source) row. A key that is not in the demo file is appended. Values in
 $name form are filled per visit, order and grid by pilot.py; path keys are not listed as changes.
 """
+
 import csv
 from pathlib import Path
 
@@ -16,11 +17,19 @@ PATHS = {"topdir": "$topdir", "inputdir": "$inputdir", "outputdir": "$outputdir"
 
 CHANGES = {
     ("S1", "S1_nirx_template.ecf"): [
-        ("maximum_cores", "'4'", "machine rule: CPUs 60-63 only ('half' would start 64 workers); not a science setting"),
+        (
+            "maximum_cores",
+            "'4'",
+            "machine rule: CPUs 60-63 only ('half' would start 64 workers); not a science setting",
+        ),
         ("ncpu", "4", "machine rule; unused with grouplevel_bg False"),
-        ("grouplevel_bg", "False", f"{AUDIT} 7.1 and 8.1 (Mukherjee et al. 2025 omit it; the generic NIRx group "
-                                   "background is not the published SOSS scaled-template 1/f correction); survey "
-                                   "S1 template comment: not supported for NIRISS"),
+        (
+            "grouplevel_bg",
+            "False",
+            f"{AUDIT} 7.1 and 8.1 (Mukherjee et al. 2025 omit it; the generic NIRx group "
+            "background is not the published SOSS scaled-template 1/f correction); survey "
+            "S1 template comment: not supported for NIRISS",
+        ),
         ("masktrace", "False", f"{AUDIT} 8.1: inactive with grouplevel_bg False"),
     ],
     ("S2", "S2_niriss_soss_template.ecf"): [],
@@ -39,14 +48,21 @@ CHANGES = {
         ("recordDrift", "True", f"{AUDIT} 8.1; Carter et al. 2024 public R100 Stage 4 control file"),
         ("sigma", "5", f"{AUDIT} 8.1; Carter et al. 2024 public R100 Stage 4 control file"),
         ("box_width", "10", f"{AUDIT} 8.1; Carter et al. 2024 public R100 Stage 4 control file"),
-        ("compute_ld", "False", f"{AUDIT} 8.4: Eureka! 1.4 generate_LD builds each bin from wave_low[i] to "
-                                "wave_low[i+1], wrong for grids with gaps (CM24 order 1 has 10 gaps, order 2 one, "
-                                "Feinstein grid many); ld.py computes ExoTiC-LD on the exact edges instead"),
+        (
+            "compute_ld",
+            "False",
+            f"{AUDIT} 8.4: Eureka! 1.4 generate_LD builds each bin from wave_low[i] to "
+            "wave_low[i+1], wrong for grids with gaps (CM24 order 1 has 10 gaps, order 2 one, "
+            "Feinstein grid many); ld.py computes ExoTiC-LD on the exact edges instead",
+        ),
         ("metallicity", "$feh", "host [Fe/H], targets.toml (unused with compute_ld False; kept for the record)"),
         ("teff", "$teff", "host Teff, targets.toml"),
         ("logg", "$logg", "host logg, targets.toml"),
-        ("exotic_ld_direc", "/scratch/imalsky/soss_pilot/exotic_ld_data/", "copy of the survey Stagger grid plus "
-                                                                           "the SOSS throughputs"),
+        (
+            "exotic_ld_direc",
+            "/scratch/imalsky/soss_pilot/exotic_ld_data/",
+            "copy of the survey Stagger grid plus the SOSS throughputs",
+        ),
     ],
     ("S5", "S5_template.ecf"): [
         ("ncpu", "1", "one process per chunk of channels, 4 chunks on CPUs 60-63; not a science setting"),
@@ -69,13 +85,26 @@ CHANGES = {
 EPF_ROWS = [
     ("EPF", "rp", "free, N(catalogue Rp/R*, 0.01), start at the white value", "survey driver S5.epf"),
     ("EPF", "per", "fixed at the catalogue period", f"{AUDIT} 8.4; survey driver"),
-    ("EPF", "t0", "white: free, U(data span less T14/4 at each end); channels: fixed at the white value",
-     f"{AUDIT} 8.4; survey driver"),
+    (
+        "EPF",
+        "t0",
+        "white: free, U(data span less T14/4 at each end); channels: fixed at the white value",
+        f"{AUDIT} 8.4; survey driver",
+    ),
     ("EPF", "inc", "white: free, U(75, 90) deg; channels: fixed at the white value", f"{AUDIT} 8.4; survey driver"),
-    ("EPF", "a", "white: free, U(0.6, 1.4) x catalogue a/R*; channels: fixed at the white value",
-     f"{AUDIT} 8.4; survey driver"),
+    (
+        "EPF",
+        "a",
+        "white: free, U(0.6, 1.4) x catalogue a/R*; channels: fixed at the white value",
+        f"{AUDIT} 8.4; survey driver",
+    ),
     ("EPF", "limb_dark", "quadratic", f"{AUDIT} 8.4; survey driver"),
-    ("EPF", "u1 u2", "fixed (ExoTiC-LD Stagger, ld.py)", f"{AUDIT} 8.4; methods.md: limb darkening fixed from 3D models"),
+    (
+        "EPF",
+        "u1 u2",
+        "fixed (ExoTiC-LD Stagger, ld.py)",
+        f"{AUDIT} 8.4; methods.md: limb darkening fixed from 3D models",
+    ),
     ("EPF", "c0", "free, N(1, 0.05)", "demo value; survey driver"),
     ("EPF", "c1", "free, N(0, 0.01)", "demo value; survey driver"),
     ("EPF", "scatter_mult", "free, N(1.1, 1)", "survey driver S5.epf (demo: U(0.8, 10))"),

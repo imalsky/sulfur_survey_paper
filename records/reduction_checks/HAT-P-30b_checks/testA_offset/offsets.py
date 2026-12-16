@@ -6,6 +6,7 @@ percentile). Offset = weighted mean of (ours - published), weights 1/published e
 plain mean, the linear slope of the difference with wavelength, and the rms of the residual after the offset.
 The first VARIANT_DIR is the reference: the change of each bin against it is reported too.
 """
+
 import glob
 import json
 import re
@@ -43,18 +44,24 @@ def main() -> None:
             off = np.sum(w * diff) / np.sum(w)
             res = (diff - off) / pub_err
             out.setdefault(Path(v).name, {})[det] = {
-                "offset_weighted_ppm": float(off * PPM), "offset_mean_ppm": float(np.mean(diff) * PPM),
+                "offset_weighted_ppm": float(off * PPM),
+                "offset_mean_ppm": float(np.mean(diff) * PPM),
                 "slope_ppm_per_um": float(np.polyfit(mid, diff, 1, w=np.sqrt(w))[0] * PPM),
                 "resid_rms_sigma": float(np.sqrt(np.mean(res**2))),
                 "change_vs_ref_mean_ppm": float(np.mean(d - ref) * PPM),
                 "change_vs_ref_rms_ppm": float(np.std(d - ref) * PPM),
-                "depth_ppm": (d * PPM).tolist()}
+                "depth_ppm": (d * PPM).tolist(),
+            }
     Path(out_json).write_text(json.dumps(out, indent=1))
-    print(f"{'variant':28s} {'det':5s} {'offset_w':>9s} {'offset_m':>9s} {'slope':>8s} {'rms_sig':>8s} {'d_vs_ref':>9s} {'sd_vs_ref':>9s}")
+    print(
+        f"{'variant':28s} {'det':5s} {'offset_w':>9s} {'offset_m':>9s} {'slope':>8s} {'rms_sig':>8s} {'d_vs_ref':>9s} {'sd_vs_ref':>9s}"
+    )
     for v, dd in out.items():
         for det, x in dd.items():
-            print(f"{v:28s} {det:5s} {x['offset_weighted_ppm']:9.1f} {x['offset_mean_ppm']:9.1f} {x['slope_ppm_per_um']:8.1f}"
-                  f" {x['resid_rms_sigma']:8.3f} {x['change_vs_ref_mean_ppm']:9.1f} {x['change_vs_ref_rms_ppm']:9.1f}")
+            print(
+                f"{v:28s} {det:5s} {x['offset_weighted_ppm']:9.1f} {x['offset_mean_ppm']:9.1f} {x['slope_ppm_per_um']:8.1f}"
+                f" {x['resid_rms_sigma']:8.3f} {x['change_vs_ref_mean_ppm']:9.1f} {x['change_vs_ref_rms_ppm']:9.1f}"
+            )
 
 
 if __name__ == "__main__":

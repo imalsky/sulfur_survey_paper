@@ -1,4 +1,5 @@
 """Apply one setting change to a copy of the driver. usage: apply.py DRIVER_DIR NAME"""
+
 import pathlib
 import sys
 
@@ -9,7 +10,12 @@ CHANGES = {  # name: (file, old text, new text, expected count)
     "p3s1": ("templates/S1.ecf", "p3thresh            3", "p3thresh            4", 1),
     "skipsat": ("templates/S1.ecf", "skip_saturation     False", "skip_saturation     True", 1),
     "ignlow": ("targets.toml", "ignore_low = -1", "ignore_low = 600", 1),
-    "slity": ("templates/S2.ecf", "skip_extract_1d         True", "skip_extract_1d         True\nslit_y_low None\nslit_y_high None", 1),
+    "slity": (
+        "templates/S2.ecf",
+        "skip_extract_1d         True",
+        "skip_extract_1d         True\nslit_y_low None\nslit_y_high None",
+        1,
+    ),
     "bgstd": ("templates/S3.ecf", "bg_method           median", "bg_method           std", 1),
     "ywin": ("targets.toml", "ywindow = [0, 32]", "ywindow = [1, 30]", 3),
     "med3": ("templates/S3.ecf", "median_thresh   5 ", "median_thresh   3 ", 1),

@@ -10,6 +10,7 @@ Grids:
              column. The survey file (vulcan-retrieval data/survey/w96b/NIRISS_SOSS_R300.csv) is checked to be its
              order-1 rows above 1.02 um.
 """
+
 from pathlib import Path
 
 import numpy as np
@@ -42,22 +43,39 @@ def main() -> None:
     for o in (1, 2):
         t = pd.read_csv(PUB / f"cm24_fixedLD_order{o}_R100.csv")
         rp = t["rp/rs"].to_numpy()
-        write(f"w39b_cm24_o{o}", t["wave_low"].to_numpy(), t["wave_hig"].to_numpy(), rp**2 * 1e6,
-              2 * rp * 0.5 * (t["rp/rs_err_low"] + t["rp/rs_err_hih"]).to_numpy() * 1e6)
+        write(
+            f"w39b_cm24_o{o}",
+            t["wave_low"].to_numpy(),
+            t["wave_hig"].to_numpy(),
+            rp**2 * 1e6,
+            2 * rp * 0.5 * (t["rp/rs_err_low"] + t["rp/rs_err_hih"]).to_numpy() * 1e6,
+        )
 
     rows = [line.split() for line in open(RAW / "WASP-39b/WASP_39_b_3.11466_5078_1.tbl") if line[0] not in "\\|"]
     w, bw, d, ep, em = (np.array([float(r[i]) for r in rows]) for i in (0, 1, 2, 3, 4))
     for o, sel in ((1, w > F23_ORDER_SPLIT_UM), (2, w < F23_ORDER_SPLIT_UM)):
-        write(f"w39b_f23_o{o}", w[sel] - bw[sel], w[sel] + bw[sel], d[sel] * PPM_PER_PERCENT,
-              0.5 * (ep[sel] - em[sel]) * PPM_PER_PERCENT)
+        write(
+            f"w39b_f23_o{o}",
+            w[sel] - bw[sel],
+            w[sel] + bw[sel],
+            d[sel] * PPM_PER_PERCENT,
+            0.5 * (ep[sel] - em[sel]) * PPM_PER_PERCENT,
+        )
 
-    f = RAW / "zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/" \
-              "WASP-96b_NIRISS_SOSS_transmission_spectrum_PriorLD_Slope_R300.csv"
+    f = (
+        RAW / "zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/"
+        "WASP-96b_NIRISS_SOSS_transmission_spectrum_PriorLD_Slope_R300.csv"
+    )
     t = pd.read_csv(f, comment="#")
     for o in (1, 2):
         s = t[t["order"] == o].sort_values("wave")
-        write(f"w96b_r26_o{o}", (s.wave - s.wave_err).to_numpy(), (s.wave + s.wave_err).to_numpy(),
-              s.dppm.to_numpy(), s.dppm_err.to_numpy())
+        write(
+            f"w96b_r26_o{o}",
+            (s.wave - s.wave_err).to_numpy(),
+            (s.wave + s.wave_err).to_numpy(),
+            s.dppm.to_numpy(),
+            s.dppm_err.to_numpy(),
+        )
     s = t[(t["order"] == 1)].sort_values("wave")
     v = pd.read_csv(SURVEY_W96)
     m = s[np.isin(np.round(s.wave.to_numpy(), 6), np.round(v.wave.to_numpy(), 6))]

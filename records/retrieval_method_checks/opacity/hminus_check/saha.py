@@ -3,6 +3,7 @@
 Upper bound for cool planets: no alkali condensation (Na2S, KCl) and no photoionization. Solar Na/H, K/H from
 Asplund et al. 2009 (log eps 6.24, 5.03), scaled by the metallicity.
 """
+
 import numpy as np
 
 k, h, me, amu, eV = 1.380649e-16, 6.62607015e-27, 9.1093837e-28, 1.66053907e-24, 1.602176634e-12
@@ -20,10 +21,12 @@ def x_hminus(T, p_bar, Z):
     n = p_bar * 1e6 / (k * T)
     mH = 1.00784 * amu
     kd = (2 * nq(mH, T)) ** 2 / (nq(2 * mH, T) * (T / (2 * TH_ROT)) / (1 - np.exp(-TH_VIB / T))) * np.exp(-D0 / (k * T))
+
     # n_H2 + n_H + n_He = n, n_He = 0.0851 (2 n_H2 + n_H), n_H^2 = kd n_H2
     def resid(nH):
         nH2 = nH**2 / kd
         return nH2 + nH + 0.0851 * (2 * nH2 + nH) - n
+
     lo, hi = 0.0, n
     for _ in range(200):
         mid = 0.5 * (lo + hi)

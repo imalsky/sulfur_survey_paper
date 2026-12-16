@@ -1,4 +1,5 @@
 """Per detector column: a rough transit depth from the Stage 3 spectra, around one suspect bin."""
+
 import sys
 import numpy as np
 import xarray as xr
@@ -12,7 +13,7 @@ print("vars:", [v for v in ds.data_vars][:14], "shape", flux.shape)
 white = np.ma.median(flux[:, (wave > 3.0) & (wave < 4.0)], axis=1)
 white = white / np.ma.median(white)
 # A running median, so single bad integrations do not set the transit threshold.
-white = np.array([np.ma.median(white[max(0, i - 50): i + 51]) for i in range(len(white))])
+white = np.array([np.ma.median(white[max(0, i - 50) : i + 51]) for i in range(len(white))])
 in_tr = white < 1 - 0.8 * (1 - white.min())
 out_tr = white > 1 - 0.1 * (1 - white.min())
 print("integrations in transit", int(in_tr.sum()), "out", int(out_tr.sum()))
@@ -23,5 +24,7 @@ for c in cols:
     depth = 1 - np.ma.median(f[in_tr]) / np.ma.median(f[out_tr])
     resid = f[out_tr] / np.ma.median(f[out_tr]) - 1
     tag = "  <-- in bin" if lo <= wave[c] < hi else ""
-    print(f"col {c} {wave[c]:.4f} um  depth {depth*1e6:7.0f} ppm  scatter {np.ma.std(resid)*1e6:6.0f} ppm  "
-          f"masked {int(np.ma.getmaskarray(f).sum()):4d}  flux {np.ma.median(f):8.1f}{tag}")
+    print(
+        f"col {c} {wave[c]:.4f} um  depth {depth * 1e6:7.0f} ppm  scatter {np.ma.std(resid) * 1e6:6.0f} ppm  "
+        f"masked {int(np.ma.getmaskarray(f).sum()):4d}  flux {np.ma.median(f):8.1f}{tag}"
+    )

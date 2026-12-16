@@ -2,6 +2,7 @@
 
 usage: clean_changes.py GRID_DIR TARGET DET   (compares variants D1 and D5 with C; see repair_grid.py)
 """
+
 import glob
 import sys
 
@@ -9,7 +10,7 @@ import h5py
 import numpy as np
 
 grid, target, det = sys.argv[1:4]
-CORE_HALF_ROWS = 2    # rows around the trace peak counted as the core
+CORE_HALF_ROWS = 2  # rows around the trace peak counted as the core
 PROFILE_CHANGE = 0.01  # a column whose optimal-to-box flux ratio moves by more than this is listed
 
 
@@ -33,9 +34,13 @@ for name in ("D1", "D5"):
     big = changed & (np.abs(rel) > 0.05)
     ratio = np.nanmedian(d["optspec"] / d["stdspec"], axis=0)
     moved = np.flatnonzero(np.abs(ratio / ratio_ref - 1.0) > PROFILE_CHANGE)
-    print(f"  {name}: pixels changed {changed.sum()}, in the {2 * CORE_HALF_ROWS + 1} core rows {changed[core].sum()}, "
-          f"by more than 5 % {big.sum()} (core {big[core].sum()}); columns whose optimal/box flux moved > 1 %: "
-          f"{len(moved)} {[(int(c), round(float(ratio[c] / ratio_ref[c]), 3)) for c in moved[:8]]}")
+    print(
+        f"  {name}: pixels changed {changed.sum()}, in the {2 * CORE_HALF_ROWS + 1} core rows {changed[core].sum()}, "
+        f"by more than 5 % {big.sum()} (core {big[core].sum()}); columns whose optimal/box flux moved > 1 %: "
+        f"{len(moved)} {[(int(c), round(float(ratio[c] / ratio_ref[c]), 3)) for c in moved[:8]]}"
+    )
     rows, cols = np.nonzero(big & core[:, None])
-    print("     core pixels changed by more than 5 % (row, column, change): "
-          + ", ".join(f"({r}, {c}, {rel[r, c]:+.2f})" for r, c in list(zip(rows, cols))[:10]))
+    print(
+        "     core pixels changed by more than 5 % (row, column, change): "
+        + ", ".join(f"({r}, {c}, {rel[r, c]:+.2f})" for r, c in list(zip(rows, cols))[:10])
+    )

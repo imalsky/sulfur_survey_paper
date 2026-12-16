@@ -5,6 +5,7 @@ its dependencies have a marker in pool/done and enough CPUs are free. CPU 14 is 
 are allowed only while the unit nlive-calib is not active. Markers: pool/done/ID, pool/failed/ID.
 Stop it by stopping its systemd unit. Tasks are not restarted if this script is restarted.
 """
+
 import json
 import os
 import subprocess
@@ -15,8 +16,14 @@ POOL = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/reductions/HA
 ALWAYS_CPUS = [14]
 EXTRA_CPUS = list(range(48, 55))  # 7 + CPU 14 = 8 tasks, so tasks plus this supervisor stay within 9 processes
 POLL_S = 10
-ENV_DEFAULT = {"TMPDIR": "/home/imalsky/tmp", "MPLBACKEND": "Agg", "OMP_NUM_THREADS": "1",
-               "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
+ENV_DEFAULT = {
+    "TMPDIR": "/home/imalsky/tmp",
+    "MPLBACKEND": "Agg",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+}
 
 
 def nlive_active() -> bool:
@@ -50,8 +57,12 @@ def main() -> None:
             mine, free = free[:n], free[n:]
             env = {**os.environ, **ENV_DEFAULT, **t.get("env", {})}
             log = open(POOL / "logs" / f"{t['id']}.log", "a")
-            proc = subprocess.Popen(["taskset", "-c", ",".join(map(str, mine)), "/bin/bash", "-c", t["cmd"]],
-                                    stdout=log, stderr=subprocess.STDOUT, env=env)
+            proc = subprocess.Popen(
+                ["taskset", "-c", ",".join(map(str, mine)), "/bin/bash", "-c", t["cmd"]],
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                env=env,
+            )
             running[t["id"]] = (proc, mine)
             (POOL / "running" / t["id"]).write_text(f"pid {proc.pid} cpus {mine} start {time.strftime('%F %T')}\n")
         time.sleep(POLL_S)

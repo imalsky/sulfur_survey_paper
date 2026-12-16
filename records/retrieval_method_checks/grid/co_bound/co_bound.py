@@ -163,7 +163,10 @@ def main():
         "screen_n": len(eqb),
         "rows": [],
     }
-    print(f"build {t_build:.1f}s; valid T-P {frac_valid:.3f}; C/O engine {co_engine:.5f}; screen eq min {eqb.min():+.4f}", flush=True)
+    print(
+        f"build {t_build:.1f}s; valid T-P {frac_valid:.3f}; C/O engine {co_engine:.5f}; screen eq min {eqb.min():+.4f}",
+        flush=True,
+    )
     if args.list:
         for k, (lab, tp, lk) in enumerate(draws):
             print(k, lab, np.round(tp, 3), round(lk, 3))
@@ -202,8 +205,13 @@ def main():
             for so in (-EDGE, 0.0, EDGE):
                 ths = jnp.asarray(
                     np.column_stack(
-                        [np.full(len(CO_GRID), lz), CO_GRID, np.full(len(CO_GRID), lnkzz), np.full(len(CO_GRID), so),
-                         np.tile(tp, (len(CO_GRID), 1))]
+                        [
+                            np.full(len(CO_GRID), lz),
+                            CO_GRID,
+                            np.full(len(CO_GRID), lnkzz),
+                            np.full(len(CO_GRID), so),
+                            np.tile(tp, (len(CO_GRID), 1)),
+                        ]
                     )
                 )
                 okv = np.asarray(wok(ths, jnp.asarray(y), *refs))
@@ -231,9 +239,15 @@ def main():
             th, T, y_eq, y1, cd, dt = stage1(tp, lk)
             fin = bool(np.all(np.isfinite(y1)))
             row = {
-                "label": lab, "tp": np.asarray(tp).tolist(), "lnKzz": lk,
-                "T_1bar": T_at(T, 0.0), "T_1mbar": T_at(T, -3.0), "T_min": float(T.min()), "T_max": float(T.max()),
-                "solve_s": dt, "certified": bool(np.asarray(cd.conv_normal) > 0.5),
+                "label": lab,
+                "tp": np.asarray(tp).tolist(),
+                "lnKzz": lk,
+                "T_1bar": T_at(T, 0.0),
+                "T_1mbar": T_at(T, -3.0),
+                "T_min": float(T.min()),
+                "T_max": float(T.max()),
+                "solve_s": dt,
+                "certified": bool(np.asarray(cd.conv_normal) > 0.5),
                 "accept_count": int(np.asarray(cd.accept_count)),
                 "termination_reason": int(np.asarray(cd.termination_reason)),
                 "converged": describe(y1, T) if fin else None,
@@ -276,7 +290,10 @@ def main():
             y2, cd2 = solve_j(theta_of(tp, lk, c_o=c_o), jnp.asarray(y1), 0.0, 0.0, 0.0)
             y2 = np.asarray(y2)
             row["tests"][name] = {
-                "c_o": c_o, **cd_dict(cd2), "finite": bool(np.all(np.isfinite(y2))), "s": time.time() - t1,
+                "c_o": c_o,
+                **cd_dict(cd2),
+                "finite": bool(np.all(np.isfinite(y2))),
+                "s": time.time() - t1,
                 "bound_after": bound(y2) if np.all(np.isfinite(y2)) else None,
             }
             print(lab, name, row["tests"][name], flush=True)

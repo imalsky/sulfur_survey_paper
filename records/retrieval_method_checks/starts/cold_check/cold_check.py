@@ -69,9 +69,11 @@ def main():
         _, Uj, tp_in, _ = chunks.pad(pipe, Z, n_batch)
         th = np.asarray(jax.device_get(pipe.theta_batch(Uj)), np.float64)[: len(idx)]
         err = np.max(np.abs(th - theta[idx]) / np.maximum(np.abs(theta[idx]), 1.0))
-        print(f"seed {seed}: {len(idx)} posterior rows ({len(np.unique(idx))} distinct) and {len(capped)} capped rows "
-              f"of batch {n_batch}; theta mapping max rel err {err:.2e}; in window {int(tp_in[: len(idx)].sum())}",
-              flush=True)
+        print(
+            f"seed {seed}: {len(idx)} posterior rows ({len(np.unique(idx))} distinct) and {len(capped)} capped rows "
+            f"of batch {n_batch}; theta mapping max rel err {err:.2e}; in window {int(tp_in[: len(idx)].sum())}",
+            flush=True,
+        )
         assert err < 1e-9, err
         if args.no_solve:
             continue
@@ -80,12 +82,23 @@ def main():
         L, frozen = chunks.cold_log_l(pipe, cold, n_batch, Z)
         l_cold = L[: len(idx)]
         ok = np.isfinite(l_cold)
-        print(f"seed {seed}: cold batch {time.time() - t0:.0f} s; certified cold {int(ok.sum())} of {len(idx)}; "
-              f"frozen {int(frozen[: len(idx)].sum())}; median L_cold - L_run {np.median((l_cold - log_l[idx])[ok]):+.3f}",
-              flush=True)
-        np.savez(args.out_dir / f"rows_seed{seed}.npz", posterior_index=idx, log_l_run=log_l[idx], log_l_cold=l_cold,
-                 frozen=frozen[: len(idx)], rejected_z=capped, rejected_log_l_cold=L[len(idx):],
-                 theta=theta[idx], param_names=np.array(names), seed=seed)
+        print(
+            f"seed {seed}: cold batch {time.time() - t0:.0f} s; certified cold {int(ok.sum())} of {len(idx)}; "
+            f"frozen {int(frozen[: len(idx)].sum())}; median L_cold - L_run {np.median((l_cold - log_l[idx])[ok]):+.3f}",
+            flush=True,
+        )
+        np.savez(
+            args.out_dir / f"rows_seed{seed}.npz",
+            posterior_index=idx,
+            log_l_run=log_l[idx],
+            log_l_cold=l_cold,
+            frozen=frozen[: len(idx)],
+            rejected_z=capped,
+            rejected_log_l_cold=L[len(idx) :],
+            theta=theta[idx],
+            param_names=np.array(names),
+            seed=seed,
+        )
     return 0
 
 

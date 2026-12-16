@@ -56,5 +56,12 @@ print("X=1e-30 against no aerosol, max |diff|:", float(np.abs(thin - clear).max(
 U = pipe.sample_prior_u(jax.random.PRNGKey(0), 2)
 Y0, refs0 = P._blank_state(pipe, 2)
 L, _Y, _refs, st = jax.jit(pipe._make_batch_eval("cold"))(U, Y0, refs0, np.ones(2, bool))
-print("batched cold likelihood:", np.asarray(L), "certified", np.asarray(st.conv_ok), "kept", np.asarray(L) > constants.REJECT_BELOW)
+print(
+    "batched cold likelihood:",
+    np.asarray(L),
+    "certified",
+    np.asarray(st.conv_ok),
+    "kept",
+    np.asarray(L) > constants.REJECT_BELOW,
+)
 print(f"total {time.time() - t0:.0f} s")

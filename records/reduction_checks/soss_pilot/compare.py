@@ -7,6 +7,7 @@ Pass bar (methods.md "Accepting a spectrum", survey compare.py): after one weigh
 Depths are (Rp/R*)^2; our error is 2 Rp/R* x the mean of the 16th/84th distances (as the survey compare.py).
 Writes results/<visit>_<grid>_o<order>.json and spectra/<visit>_<grid>_o<order>.csv.
 """
+
 import glob
 import json
 import sys
@@ -47,8 +48,13 @@ def ours(visit: str, tag: str, nkept: int | None) -> pd.DataFrame:
     for f in files:
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
-        r = {"ch": ch, "rp": t.loc["rp", "50th"], "lo": t.loc["rp", "50th"] - t.loc["rp", "16th"],
-             "hi": t.loc["rp", "84th"] - t.loc["rp", "50th"], "scatter_mult": t.loc["scatter_mult", "50th"]}
+        r = {
+            "ch": ch,
+            "rp": t.loc["rp", "50th"],
+            "lo": t.loc["rp", "50th"] - t.loc["rp", "16th"],
+            "hi": t.loc["rp", "84th"] - t.loc["rp", "50th"],
+            "scatter_mult": t.loc["scatter_mult", "50th"],
+        }
         if nkept:
             r["chain_over_tau"] = chain_over_tau(f.replace("fitparams", "samples").replace(".csv", ".h5"), nkept)
         rows.append(r)
@@ -73,21 +79,31 @@ def white_health(visit: str, order: int) -> dict:
         nb = resid.size // n
         if nb < 5:
             continue
-        b = resid[:nb * n].reshape(nb, n).mean(axis=1)
+        b = resid[: nb * n].reshape(nb, n).mean(axis=1)
         expect = rms / np.sqrt(n) * np.sqrt(nb / (nb - 1.0))
         beta[f"{m}_min"] = float(np.std(b) / expect)
     # Table_Save lcerr already carries the fitted scatter_mult, so the expected noise is taken from Stage 4 err_white.
     import h5py
 
-    s4 = glob.glob(str(DATA / visit / f"Stage4_{json.loads((DATA / visit / f'orbit_o{order}.json').read_text())['grid']}"
-                                      f"_o{order}" / "S4_*" / "*" / "S4_*_LCData.h5"))
+    s4 = glob.glob(
+        str(
+            DATA / visit / f"Stage4_{json.loads((DATA / visit / f'orbit_o{order}.json').read_text())['grid']}"
+            f"_o{order}" / "S4_*" / "*" / "S4_*_LCData.h5"
+        )
+    )
     with h5py.File(sorted(s4)[-1], "r") as f:
         e4, f4 = np.asarray(f["err_white"][:], dtype=np.float64), np.asarray(f["flux_white"][:], dtype=np.float64)
     expected = float(np.nanmedian(e4 / np.nanmedian(f4)))
-    return {"n_points": int(resid.size), "cadence_min": dt_min, "rms_ppm": rms * PPM,
-            "stage4_expected_ppm": expected * PPM, "rms_over_stage4_expected": rms / expected,
-            "median_lcerr_ppm_includes_scatter_mult": float(np.median(err)) * PPM,
-            "binned_rms_over_white_expectation": beta, "table": found[0]}
+    return {
+        "n_points": int(resid.size),
+        "cadence_min": dt_min,
+        "rms_ppm": rms * PPM,
+        "stage4_expected_ppm": expected * PPM,
+        "rms_over_stage4_expected": rms / expected,
+        "median_lcerr_ppm_includes_scatter_mult": float(np.median(err)) * PPM,
+        "binned_rms_over_white_expectation": beta,
+        "table": found[0],
+    }
 
 
 def main() -> None:
@@ -110,27 +126,48 @@ def main() -> None:
     z = diff / sig
     wave = 0.5 * (pub.wave_low + pub.wave_hig).to_numpy()
     coef, cov = np.polyfit(wave[good] - wave[good].mean(), diff[good], 1, w=1 / sig[good], cov="unscaled")
-    med, frac2, ratio = (float(np.median(np.abs(z[good]))), float(np.mean(np.abs(z[good]) > 2)),
-                         float(np.median(e_o[good] / e_p[good])))
+    med, frac2, ratio = (
+        float(np.median(np.abs(z[good]))),
+        float(np.mean(np.abs(z[good]) > 2)),
+        float(np.median(e_o[good] / e_p[good])),
+    )
     windows = {}
     for name, (a, b) in WINDOWS.items():
         s = good & (wave >= a) & (wave < b)
         if s.sum():
-            windows[name] = {"n": int(s.sum()), "median_z": float(np.median(z[s])),
-                             "median_abs_z": float(np.median(np.abs(z[s]))),
-                             "weighted_mean_diff_ppm": float(np.sum(diff[s] / sig[s]**2) / np.sum(1 / sig[s]**2)),
-                             "weighted_mean_diff_err_ppm": float(1 / np.sqrt(np.sum(1 / sig[s]**2))),
-                             "frac_beyond_2": float(np.mean(np.abs(z[s]) > 2))}
-    res = {"visit": visit, "grid": grid, "order": order, "variant": variant, "n_bins": int(good.sum()),
-           "n_bins_not_finite": int(np.sum(np.logical_not(good))),
-           "offset_ppm": off, "median_abs_z": med, "fraction_beyond_2sigma": frac2,
-           "median_error_ratio_ours_over_published": ratio,
-           "checks": {"median_abs_z_below_0.5": med < 0.5, "fraction_beyond_2_below_0.05": frac2 < 0.05,
-                      "error_ratio_in_0.7_1.4": 0.7 <= ratio <= 1.4},
-           "slope_ppm_per_um": float(coef[0]), "slope_err_ppm_per_um": float(np.sqrt(cov[0, 0])),
-           "median_scatter_mult": float(np.median(o["scatter_mult"])), "windows": windows,
-           "bins_beyond_2sigma_um": [[float(a), float(b), float(zz)] for a, b, zz in
-                                     zip(pub.wave_low[np.abs(z) > 2], pub.wave_hig[np.abs(z) > 2], z[np.abs(z) > 2])]}
+            windows[name] = {
+                "n": int(s.sum()),
+                "median_z": float(np.median(z[s])),
+                "median_abs_z": float(np.median(np.abs(z[s]))),
+                "weighted_mean_diff_ppm": float(np.sum(diff[s] / sig[s] ** 2) / np.sum(1 / sig[s] ** 2)),
+                "weighted_mean_diff_err_ppm": float(1 / np.sqrt(np.sum(1 / sig[s] ** 2))),
+                "frac_beyond_2": float(np.mean(np.abs(z[s]) > 2)),
+            }
+    res = {
+        "visit": visit,
+        "grid": grid,
+        "order": order,
+        "variant": variant,
+        "n_bins": int(good.sum()),
+        "n_bins_not_finite": int(np.sum(np.logical_not(good))),
+        "offset_ppm": off,
+        "median_abs_z": med,
+        "fraction_beyond_2sigma": frac2,
+        "median_error_ratio_ours_over_published": ratio,
+        "checks": {
+            "median_abs_z_below_0.5": med < 0.5,
+            "fraction_beyond_2_below_0.05": frac2 < 0.05,
+            "error_ratio_in_0.7_1.4": 0.7 <= ratio <= 1.4,
+        },
+        "slope_ppm_per_um": float(coef[0]),
+        "slope_err_ppm_per_um": float(np.sqrt(cov[0, 0])),
+        "median_scatter_mult": float(np.median(o["scatter_mult"])),
+        "windows": windows,
+        "bins_beyond_2sigma_um": [
+            [float(a), float(b), float(zz)]
+            for a, b, zz in zip(pub.wave_low[np.abs(z) > 2], pub.wave_hig[np.abs(z) > 2], z[np.abs(z) > 2])
+        ],
+    }
     if "chain_over_tau" in o:
         res["shortest_chain_over_tau"] = float(o["chain_over_tau"].min())
     res["pass"] = bool(all(res["checks"].values()))
@@ -138,13 +175,36 @@ def main() -> None:
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "spectra").mkdir(exist_ok=True)
     (HERE / "results" / f"{visit}_{tag}.json").write_text(json.dumps(res, indent=1))
-    pd.DataFrame({"wave_low": pub.wave_low, "wave_hig": pub.wave_hig, "depth_ppm_ours": d_o, "err_ppm_ours": e_o,
-                  "depth_ppm_ours_minus_offset": d_o - off, "depth_ppm_published": d_p, "err_ppm_published": e_p,
-                  "z": z, "scatter_mult": o["scatter_mult"]}).to_csv(HERE / "spectra" / f"{visit}_{tag}.csv",
-                                                                      index=False)
-    print(json.dumps({k: res[k] for k in ("n_bins", "offset_ppm", "median_abs_z", "fraction_beyond_2sigma",
-                                          "median_error_ratio_ours_over_published", "slope_ppm_per_um",
-                                          "median_scatter_mult", "pass")}))
+    pd.DataFrame(
+        {
+            "wave_low": pub.wave_low,
+            "wave_hig": pub.wave_hig,
+            "depth_ppm_ours": d_o,
+            "err_ppm_ours": e_o,
+            "depth_ppm_ours_minus_offset": d_o - off,
+            "depth_ppm_published": d_p,
+            "err_ppm_published": e_p,
+            "z": z,
+            "scatter_mult": o["scatter_mult"],
+        }
+    ).to_csv(HERE / "spectra" / f"{visit}_{tag}.csv", index=False)
+    print(
+        json.dumps(
+            {
+                k: res[k]
+                for k in (
+                    "n_bins",
+                    "offset_ppm",
+                    "median_abs_z",
+                    "fraction_beyond_2sigma",
+                    "median_error_ratio_ours_over_published",
+                    "slope_ppm_per_um",
+                    "median_scatter_mult",
+                    "pass",
+                )
+            }
+        )
+    )
     print(json.dumps(res["windows"]))
     print(json.dumps({k: v for k, v in res["white_health"].items() if k != "table"}))
 

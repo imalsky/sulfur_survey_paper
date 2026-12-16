@@ -3,6 +3,7 @@
 usage: published_drop.py TABLE...   (NASA Exoplanet Archive spectra tables)
 Prints the weighted mean depth of 10-11 um minus that of 9-10 um, in ppm, with errors from the table's own.
 """
+
 import sys
 
 import numpy as np
@@ -28,5 +29,7 @@ for path in sys.argv[1:]:
     scale = 1e4 if np.nanmedian(depth) < 10 else 1.0  # percent to ppm
     a, ea = mean(depth * scale, err * scale, (wave >= 9) & (wave < 10))
     b, eb = mean(depth * scale, err * scale, (wave >= 10) & (wave < 11))
-    print(f"{path.split('/')[-1]}: {len(t)} bins to {wave.max():.2f} um; 9-10 um {a:.0f}, 10-11 um {b:.0f}, "
-          f"change {b - a:+.0f} +- {np.hypot(ea, eb):.0f} ppm")
+    print(
+        f"{path.split('/')[-1]}: {len(t)} bins to {wave.max():.2f} um; 9-10 um {a:.0f}, 10-11 um {b:.0f}, "
+        f"change {b - a:+.0f} +- {np.hypot(ea, eb):.0f} ppm"
+    )

@@ -41,8 +41,8 @@ def main():
         t[pipe.lnR0_idx] = lnR0
         return jnp.asarray(t)
 
-    depth_j = (lambda y, th: fwd.rt_depth(fwd.aux_from_y(y, th[:nct]), *pipe.rt_args(th)))
-    logl_j = (lambda y, th: pipe._rt_val((fwd.aux_from_y(y, th[:nct]), th))[0])
+    depth_j = lambda y, th: fwd.rt_depth(fwd.aux_from_y(y, th[:nct]), *pipe.rt_args(th))
+    logl_j = lambda y, th: pipe._rt_val((fwd.aux_from_y(y, th[:nct]), th))[0]
 
     wl = np.asarray(fwd.wl_um, np.float64)
     n_r100 = int(np.floor(np.log(5.0) / np.log(1.0 + 1.0 / 100.0)))
@@ -63,19 +63,26 @@ def main():
         t = json.loads(str(d0["task"]))
         fb = np.load(glob.glob(f"scratch/co_fix/fb/*_{col}.npz")[-1])
         if json.loads(str(fb["task"])) != t:
-            fb = [np.load(g) for g in glob.glob(f"scratch/co_fix/fb/*_{col}.npz")
-                  if json.loads(str(np.load(g)["task"])) == t][0]
+            fb = [
+                np.load(g)
+                for g in glob.glob(f"scratch/co_fix/fb/*_{col}.npz")
+                if json.loads(str(np.load(g)["task"])) == t
+            ][0]
         th = full_theta(d0["theta"], float(fb["lnR0"]))
         ref = r100(depth_j(jnp.asarray(fb["y2"]), th))
         l_ref = float(logl_j(jnp.asarray(fb["y2"]), th))
-        lines.append(f"{col} lnR0 {float(fb['lnR0']):+.4f}; reference = certified two-stage column: R100(3.0 um) "
-                     f"{ref[k3] * 1e6:.1f} ppm, ln L {l_ref:.2f}")
+        lines.append(
+            f"{col} lnR0 {float(fb['lnR0']):+.4f}; reference = certified two-stage column: R100(3.0 um) "
+            f"{ref[k3] * 1e6:.1f} ppm, ln L {l_ref:.2f}"
+        )
 
         def row(name, y):
             r = r100(depth_j(jnp.asarray(y), th))
             dl = float(logl_j(jnp.asarray(y), th)) - l_ref
-            lines.append(f"  {name:34s} d(3.0um) {(r[k3] - ref[k3]) * 1e6:+8.2f} ppm  max|d| 1-5um "
-                         f"{np.nanmax(np.abs(r - ref)) * 1e6:7.2f} ppm  d ln L {dl:+9.3f}")
+            lines.append(
+                f"  {name:34s} d(3.0um) {(r[k3] - ref[k3]) * 1e6:+8.2f} ppm  max|d| 1-5um "
+                f"{np.nanmax(np.abs(r - ref)) * 1e6:7.2f} ppm  d ln L {dl:+9.3f}"
+            )
 
         row("certified cold column", fb["ycold"])
         for f in fs:

@@ -8,6 +8,7 @@ table, and applies the pass-bar statistics of driver/compare.py bin for bin.
 
 usage: published_reductions.py FIGURE.svg ZENODO_SPECTRA_DIR REDUCTION_DIR OUT_DIR
 """
+
 import glob
 import re
 import sys
@@ -33,7 +34,8 @@ def read_figure(svg: str) -> dict:
     """Per reduction: wavelength (um), depth and error (ppm) of each error bar of the spectrum panel."""
     bars = {k: [] for k in RED}
     for red, xa, ya, xb, yb in re.findall(
-            r'<path style="[^"]*stroke:rgb\(([\d.]+)%[^"]*" d="M ([\d.]+) ([\d.]+) L ([\d.]+) ([\d.]+) "', open(svg).read()):
+        r'<path style="[^"]*stroke:rgb\(([\d.]+)%[^"]*" d="M ([\d.]+) ([\d.]+) L ([\d.]+) ([\d.]+) "', open(svg).read()
+    ):
         name = next((k for k, v in RED.items() if abs(float(red) - v) < 0.01), None)
         if name is None or xa != xb or ya == yb:
             continue
@@ -57,8 +59,10 @@ def bar(wave, d_a, e_a, d_b, e_b) -> str:
     sigma = np.hypot(e_a, e_b)
     offset = np.sum((d_a - d_b) / sigma**2) / np.sum(1 / sigma**2)
     resid = (d_a - offset - d_b) / sigma
-    return (f"n {len(wave)}, offset {offset:+.0f} ppm, median |resid| {np.median(np.abs(resid)):.2f} sigma, "
-            f"beyond 2 sigma {np.mean(np.abs(resid) > 2):.3f}, error ratio {np.median(e_a / e_b):.2f}")
+    return (
+        f"n {len(wave)}, offset {offset:+.0f} ppm, median |resid| {np.median(np.abs(resid)):.2f} sigma, "
+        f"beyond 2 sigma {np.mean(np.abs(resid) > 2):.3f}, error ratio {np.median(e_a / e_b):.2f}"
+    )
 
 
 def ours_on_published_bins(reduction: str, det: str) -> pd.DataFrame:
@@ -90,25 +94,34 @@ def main() -> None:
     for name, t in fig.items():
         t.to_csv(f"{out_dir}/published_{name}_R300_from_figure.csv", index=False, float_format="%.4f")
     for det in ("nrs1", "nrs2"):
-        table = pd.read_csv(f"{zenodo}/WASP-96b_NIRSpec_G395H_{det.upper()}_transmission_spectrum_PriorLD_Slope_R300.csv",
-                            comment="#").rename(columns={"dppm": "depth_ppm", "dppm_err": "err_ppm"})
+        table = pd.read_csv(
+            f"{zenodo}/WASP-96b_NIRSpec_G395H_{det.upper()}_transmission_spectrum_PriorLD_Slope_R300.csv", comment="#"
+        ).rename(columns={"dppm": "depth_ppm", "dppm_err": "err_ppm"})
         lo, hi = table["wave"].min() - 0.01, table["wave"].max() + 0.01
         print(f"\n{det.upper()}")
         t = fig["exotedrf"][(fig["exotedrf"]["wave"] > lo) & (fig["exotedrf"]["wave"] < hi)]
         a, b = matched(table, t)
         d = a["depth_ppm"] - b["depth_ppm"]
-        print(f"  exoTEDRF table against the figure's exoTEDRF: {len(a)} of {len(table)} table bins and "
-              f"{len(t)} figure points share a centre; depth difference mean {d.mean():+.1f}, "
-              f"rms about it {d.std():.1f} ppm; error ratio {np.median(a['err_ppm'] / b['err_ppm']):.3f}")
+        print(
+            f"  exoTEDRF table against the figure's exoTEDRF: {len(a)} of {len(table)} table bins and "
+            f"{len(t)} figure points share a centre; depth difference mean {d.mean():+.1f}, "
+            f"rms about it {d.std():.1f} ppm; error ratio {np.median(a['err_ppm'] / b['err_ppm']):.3f}"
+        )
         ours = ours_on_published_bins(reduction, det)
         a, b = matched(ours, table)
-        print(f"  ours against the exoTEDRF table:        {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}")
+        print(
+            f"  ours against the exoTEDRF table:        {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
+        )
         for name, t in fig.items():
             a, b = matched(ours, t, SHIFTED_BIN)
-            print(f"  ours against the figure's {name:8s}:    {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}")
+            print(
+                f"  ours against the figure's {name:8s}:    {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
+            )
         e, x = (t[(t["wave"] > lo) & (t["wave"] < hi)] for t in (fig["eureka"], fig["exotedrf"]))
         a, b = matched(e, x, SHIFTED_BIN)
-        print(f"  figure's Eureka! against its exoTEDRF:  {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}")
+        print(
+            f"  figure's Eureka! against its exoTEDRF:  {bar(a['wave'], a['depth_ppm'], a['err_ppm'], b['depth_ppm'], b['err_ppm'])}"
+        )
 
 
 if __name__ == "__main__":

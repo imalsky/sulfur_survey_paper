@@ -5,6 +5,7 @@ Integrations 535-684 (the baseline after the transit) are read from the last fil
 files cut the visit at 260 and 520, today's archive files at 230 and 460. The aperture is 4 rows each side of the
 brightest row of each column, on our median image.
 """
+
 import pathlib
 import sys
 
@@ -36,8 +37,12 @@ flagged = good & ((dq & JUMP_DET) > 0)
 clean = good & np.logical_not(flagged)
 total = ours[good].sum()
 diff = published - ours
-print(f"integrations {FIRST}-{LAST - 1}, aperture pixels {int(use.sum())}, flagged share of pixel-integrations {flagged.sum() / good.sum():.5f}")
+print(
+    f"integrations {FIRST}-{LAST - 1}, aperture pixels {int(use.sum())}, flagged share of pixel-integrations {flagged.sum() / good.sum():.5f}"
+)
 print(f"published minus ours, all pixels: {diff[good].sum() / total * PPM:8.1f} ppm of the aperture flux")
 print(f"  from pixels our jump step flagged:  {diff[flagged].sum() / total * PPM:8.1f} ppm")
 print(f"  from pixels it did not flag:        {diff[clean].sum() / total * PPM:8.1f} ppm")
-print(f"mean of (published - ours) / ours per pixel: flagged {np.mean(diff[flagged] / ours[flagged]) * PPM:9.1f} ppm, not flagged {np.mean(diff[clean] / ours[clean]) * PPM:9.1f} ppm")
+print(
+    f"mean of (published - ours) / ours per pixel: flagged {np.mean(diff[flagged] / ours[flagged]) * PPM:9.1f} ppm, not flagged {np.mean(diff[clean] / ours[clean]) * PPM:9.1f} ppm"
+)

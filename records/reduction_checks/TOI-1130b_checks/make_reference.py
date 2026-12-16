@@ -4,6 +4,7 @@ usage: make_reference.py PUBLISHED_NRS1_CSV PUBLISHED_NRS2_CSV OUT_DIR
 Barat et al. 2026 (arXiv 2605.02036) report a reduced chi-square of 1.9 for their retrieval on the tabulated
 errors and 1.01 once an error-inflation term is fitted, so that term is near sqrt(1.9) (jitter_bar.py).
 """
+
 import pathlib
 import sys
 

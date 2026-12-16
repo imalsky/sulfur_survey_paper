@@ -4,6 +4,7 @@ usage: s4mask.py RUNTOP DET OUTTOP COLUMN[,COLUMN...]
 RUNTOP is a run's target folder (holding ecf/DET/S4_*.ecf and DET/Stage3/); OUTTOP gets DET/Stage4/ and a link to the
 Stage 3 folder. The ECF is the run's own with topdir, inputdir, outputdir changed and mask_columns added.
 """
+
 import glob
 import re
 import sys

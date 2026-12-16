@@ -4,6 +4,7 @@ usage: sig3.py RUN_DIR {4|5} DET
 The record's Stage 4 files say 5 sigma (and an unbinned clip with a box of 20 on NRS2); the published light curves
 mask the points that a 3 sigma binned clip with a box of 5 masks, on both detectors.
 """
+
 import os
 import pathlib
 import re
@@ -30,10 +31,30 @@ def copy_with(changes: dict[str, str]) -> str:
 
 if stage == 4:
     from eureka.S4_generate_lightcurves import s4_genLC
-    s4_genLC.genlc(LABEL, ecf_path=copy_with({"clip_unbinned": "False", "clip_binned": "True", "sigma": "3", "box_width": "5",
-                                              "outputdir": f"{det}/Stage4_sig3_R100/"}))
+
+    s4_genLC.genlc(
+        LABEL,
+        ecf_path=copy_with(
+            {
+                "clip_unbinned": "False",
+                "clip_binned": "True",
+                "sigma": "3",
+                "box_width": "5",
+                "outputdir": f"{det}/Stage4_sig3_R100/",
+            }
+        ),
+    )
 else:
     from eureka.S5_lightcurve_fitting import s5_fit
+
     newest = sorted((run / det / "Stage4_sig3_R100").glob("S4_*"), key=lambda p: p.stat().st_mtime)[-1]
-    s5_fit.fitlc(LABEL, ecf_path=copy_with({"inputdir": str(newest.relative_to(run)) + "/", "outputdir": f"{det}/Stage5_sig3_R100/",
-                                            "ncpu": str(len(os.sched_getaffinity(0)))}))
+    s5_fit.fitlc(
+        LABEL,
+        ecf_path=copy_with(
+            {
+                "inputdir": str(newest.relative_to(run)) + "/",
+                "outputdir": f"{det}/Stage5_sig3_R100/",
+                "ncpu": str(len(os.sched_getaffinity(0))),
+            }
+        ),
+    )

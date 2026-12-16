@@ -2,6 +2,7 @@
 
 Usage (from the vulcan-retrieval root): python scratch/tint_floor/compare.py
 """
+
 from pathlib import Path
 
 import numpy as np
@@ -21,8 +22,10 @@ def binned(wl, depth):
     return 0.5 * (edges[1:] + edges[:-1]), out
 
 
-print("ppm at R100: largest |difference| in the band / with the band's median removed (a free offset). deep: largest\n"
-      "abundance difference at 1 and 10 bar; bottom = a bottom error, states = two certified states, uncert = not certified")
+print(
+    "ppm at R100: largest |difference| in the band / with the band's median removed (a free offset). deep: largest\n"
+    "abundance difference at 1 and 10 bar; bottom = a bottom error, states = two certified states, uncert = not certified"
+)
 for a_path in sorted(RES.glob("*_100_Tint*.npz")):
     b_path = RES / a_path.name.replace("_100_", "_1000_", 1)
     if not b_path.exists():
@@ -35,7 +38,11 @@ for a_path in sorted(RES.glob("*_100_Tint*.npz")):
     cells = []
     for lo, hi in BANDS.values():
         m = (wl >= lo) & (wl < hi) & np.isfinite(diff)
-        cells.append(f"{np.abs(diff[m]).max():6.1f}/{np.abs(diff[m] - np.median(diff[m])).max():6.1f}" if m.any() else "   nan/   nan")
+        cells.append(
+            f"{np.abs(diff[m]).max():6.1f}/{np.abs(diff[m] - np.median(diff[m])).max():6.1f}"
+            if m.any()
+            else "   nan/   nan"
+        )
     # A bottom error is a column-wide offset: it shows in the deep abundances. A difference only higher up is two
     # certified states of one column (notes "Warm starts").
     sp = list(a["species"])
@@ -50,6 +57,8 @@ for a_path in sorted(RES.glob("*_100_Tint*.npz")):
     kind = "bottom" if deep > DEEP_DEX else "states"
     if not (a["certified"] and b["certified"]):
         kind = "uncert"
-    print(f"{a_path.stem.replace('_lnZ+0.0', '')[:44]:44s} T(100 bar) {float(a['T'][0]):5.0f} K T(1000) {float(b['T'][0]):5.0f} "
-          f"deep {deep:4.2f} dex {kind} | " + " | ".join(cells))
+    print(
+        f"{a_path.stem.replace('_lnZ+0.0', '')[:44]:44s} T(100 bar) {float(a['T'][0]):5.0f} K T(1000) {float(b['T'][0]):5.0f} "
+        f"deep {deep:4.2f} dex {kind} | " + " | ".join(cells)
+    )
 print("bands: " + ", ".join(BANDS))

@@ -4,6 +4,7 @@ One line per stage file: key=value (value = text before '#', never cut), keys in
 duplicate keys kept. Requested exact keys that are absent are listed as 'absent: ...'.
 Usage: extract_keys.py file [file ...]; the stage comes from the S<n> file-name prefix.
 """
+
 import os
 import re
 import sys
@@ -11,21 +12,43 @@ import sys
 # exact names requested by the maintainer (reported as "absent" when missing)
 EXACT = {
     "1": ["jump_rejection_threshold", "grouplevel_bg", "bias_correction", "remove_390hz"],
-    "3": ["ywindow", "xwindow", "bg_hw", "spec_hw", "bg_deg", "bg_method", "p3thresh",
-          "p7thresh", "median_thresh", "window_len", "fittype", "dqmask", "expand"],
-    "4": ["nspecchan", "wave_min", "wave_max", "clip_unbinned", "clip_binned", "sigma",
-          "box_width", "maxiters", "mask_columns", "compute_ld"],
-    "5": ["fit_method", "run_myfuncs", "run_nsteps", "run_nwalkers", "run_nburn", "run_nlive",
-          "manual_clip"],
+    "3": [
+        "ywindow",
+        "xwindow",
+        "bg_hw",
+        "spec_hw",
+        "bg_deg",
+        "bg_method",
+        "p3thresh",
+        "p7thresh",
+        "median_thresh",
+        "window_len",
+        "fittype",
+        "dqmask",
+        "expand",
+    ],
+    "4": [
+        "nspecchan",
+        "wave_min",
+        "wave_max",
+        "clip_unbinned",
+        "clip_binned",
+        "sigma",
+        "box_width",
+        "maxiters",
+        "mask_columns",
+        "compute_ld",
+    ],
+    "5": ["fit_method", "run_myfuncs", "run_nsteps", "run_nwalkers", "run_nburn", "run_nlive", "manual_clip"],
 }
 # families and extras that are also printed when present
 FAMILY = {
     "1": r"bg_.*|.*bias.*|skip_(firstframe|lastframe|rscd|emicorr)|.*(first|last)frame.*|p3thresh|"
-         r"masktrace|expand_mask",
+    r"masktrace|expand_mask",
     "3": r"expand.*|p5thresh|bg_thresh|ff_outlier|orders|flag_bg|interp_method|bg_row_by_row",
     "4": r"sigma.*|box_width.*|maxiters.*|whitelc_mask|clip_white|mad_sigma.*|correctDrift",
     "5": r"lsq_first|run_sample|run_bound|run_tol|tune|draws|chains|target_accept|rescale_err|"
-         r"use_generate_ld|ld_file.*|fit_par|GP_package|kernel_.*",
+    r"use_generate_ld|ld_file.*|fit_par|GP_package|kernel_.*",
 }
 SUMMARISE = {"wave_low", "wave_hi"}  # long bin-edge lists: only their length is shown
 

@@ -144,7 +144,7 @@ def main() -> None:
                 f"  chi2 {chi2:7.2f} / {n}  max|z| {np.abs(z).max():4.2f}"
                 f"  H2S {h2s[0]:6.1f} (+-{h2s[1]:.0f}, bin {h2s[2]:.0f}, n {h2s[3]})"
                 f"  SO2 {so2[0]:6.1f} (+-{so2[1]:.0f}, bin {so2[2]:.0f}, n {so2[3]}) vs flanks {so2_contrast:5.2f}"
-                f"  by group {({g: round(c, 2) for g, c in per_group.items()})}"
+                f"  by group { ({g: round(c, 2) for g, c in per_group.items()}) }"
             )
             if planet == "HD 189733b":  # where in wavelength the chi-square sits
                 for lo in np.arange(2.4, 5.0, 0.4):

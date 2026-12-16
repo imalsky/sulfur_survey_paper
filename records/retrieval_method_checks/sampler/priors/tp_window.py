@@ -1,4 +1,5 @@
 """Fraction of the Guillot prior whose profile stays in the opacity window (120-3380 K, 1e-8 to 10 bar), per planet."""
+
 import re
 import sys
 from pathlib import Path
@@ -20,7 +21,9 @@ def guillot(p, g, kappa, gamma, tint, tirr):
 rng = np.random.default_rng(1)
 n = 200000
 tint_hi, k_lo, k_hi = (float(x) for x in sys.argv[1:4])
-print(f"Tint 100-{tint_hi:.0f} K, log10 kappa {k_lo}-{k_hi}: valid fraction; induced Tint median and 84%; T(1 bar) 16-84% of valid draws")
+print(
+    f"Tint 100-{tint_hi:.0f} K, log10 kappa {k_lo}-{k_hi}: valid fraction; induced Tint median and 84%; T(1 bar) 16-84% of valid draws"
+)
 for f in sorted(SPECS.glob("*_all.yaml")):
     t = f.read_text()
     g = float(re.search(r"^  tp_gravity_cgs: (\S+)", t, re.M).group(1))
@@ -30,5 +33,7 @@ for f in sorted(SPECS.glob("*_all.yaml")):
     T = guillot(P, g, 10**lk, 10 ** rng.uniform(-3, np.log10(2), n), tint, rng.uniform(lo, hi, n))
     ok = np.all((T >= TMIN) & (T <= TMAX), axis=1)
     t1 = T[ok][:, np.argmin(abs(P - 1.0))]
-    print(f"{f.stem:16s} valid {ok.mean():.2f}  Tint {np.median(tint[ok]):4.0f} {np.percentile(tint[ok], 84):4.0f}  "
-          f"T1bar {np.percentile(t1, 16):5.0f}-{np.percentile(t1, 84):5.0f}  kappa>0 valid {ok[lk > 0].mean() if (lk > 0).any() else 0:.2f}")
+    print(
+        f"{f.stem:16s} valid {ok.mean():.2f}  Tint {np.median(tint[ok]):4.0f} {np.percentile(tint[ok], 84):4.0f}  "
+        f"T1bar {np.percentile(t1, 16):5.0f}-{np.percentile(t1, 84):5.0f}  kappa>0 valid {ok[lk > 0].mean() if (lk > 0).any() else 0:.2f}"
+    )

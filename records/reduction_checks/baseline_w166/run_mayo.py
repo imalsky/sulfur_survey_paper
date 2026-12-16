@@ -11,21 +11,35 @@ usage: run_mayo.py RUN_DIR STAGE ARM [lsq]
 The files are those of the constant-width reduction (v81), used as they are. Only the keys in CHANGES below are
 changed, and each change is printed. Outputs: RUN_DIR/Stage2, Stage3_ARM, Stage4_ARM, Stage5_ARM.
 """
+
 import importlib
 import os
 import pathlib
 import sys
 
 PAPER = pathlib.Path(__file__).resolve().parents[3]
-CONTROL = (PAPER / "data" / "published_spectra" / "raw" / "zenodo_14503925" / "unpacked"
-           / "Zenodo_WASP-166b_(202504xx)" / "2._Data_Reduction" / "2.2._NIRSpec"
-           / "2.2.3._Constant_width_(0.01797_mic)_bins" / "2.2.3.1._Eureka_control_files" / "S2_thru_S6_v81")
+CONTROL = (
+    PAPER
+    / "data"
+    / "published_spectra"
+    / "raw"
+    / "zenodo_14503925"
+    / "unpacked"
+    / "Zenodo_WASP-166b_(202504xx)"
+    / "2._Data_Reduction"
+    / "2.2._NIRSpec"
+    / "2.2.3._Constant_width_(0.01797_mic)_bins"
+    / "2.2.3.1._Eureka_control_files"
+    / "S2_thru_S6_v81"
+)
 DRIVER = PAPER / "code" / "reduction_pipeline"
 LABEL = "wasp166b"
-STAGES = {2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
-          3: ("eureka.S3_data_reduction.s3_reduce", "reduce"),
-          4: ("eureka.S4_generate_lightcurves.s4_genLC", "genlc"),
-          5: ("eureka.S5_lightcurve_fitting.s5_fit", "fitlc")}
+STAGES = {
+    2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
+    3: ("eureka.S3_data_reduction.s3_reduce", "reduce"),
+    4: ("eureka.S4_generate_lightcurves.s4_genLC", "genlc"),
+    5: ("eureka.S5_lightcurve_fitting.s5_fit", "fitlc"),
+}
 # Keys that change no number: plot levels
 NO_EFFECT = {"hide_plots": "True", "isplots_S3": "1", "isplots_S4": "1", "isplots_S5": "1"}
 # The paper used Eureka! v0.10, whose Stage 4 has no column-outlier test; 1.4 runs one unless it is switched off.
@@ -44,8 +58,12 @@ def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: 
     before = {2: "Stage1", 3: "Stage2", 4: f"Stage3_{arm}", 5: f"Stage4_{arm}"}[stage]
     if lsq:
         tag += "_lsq"
-    changes = dict(NO_EFFECT, topdir=str(run) + "/", outputdir=f"Stage{stage}{tag}/",
-                   inputdir=before + "/" if stage == 2 else str(newest_run(run / before).relative_to(run)) + "/")
+    changes = dict(
+        NO_EFFECT,
+        topdir=str(run) + "/",
+        outputdir=f"Stage{stage}{tag}/",
+        inputdir=before + "/" if stage == 2 else str(newest_run(run / before).relative_to(run)) + "/",
+    )
     if stage in (3, 5):
         changes["ncpu"] = str(ncpu)
     if lsq:

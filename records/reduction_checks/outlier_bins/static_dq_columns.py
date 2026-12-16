@@ -4,6 +4,7 @@ usage: static_dq_columns.py HALF COLUMN_LO COLUMN_HI CALINTS...
 Reads the Stage 2 calints files of one detector. The trace row of a column is the row of the largest median flux.
 Prints each such column (detector x) with the flagged rows, and the total.
 """
+
 import sys
 
 import numpy as np
@@ -28,5 +29,7 @@ for i in range(always.shape[1]):
         count += 1
         if lo <= i + x0 - 1 <= hi:
             print(f"column {i + x0 - 1} (array {i}): trace row {trace[i]}, flagged rows {rows}")
-print(f"{count} of {always.shape[1]} columns have a static DO_NOT_USE pixel within {half} rows of the trace; "
-      f"{n} integrations; first array column is detector x = {x0 - 1} (0-based)")
+print(
+    f"{count} of {always.shape[1]} columns have a static DO_NOT_USE pixel within {half} rows of the trace; "
+    f"{n} integrations; first array column is detector x = {x0 - 1} (0-based)"
+)

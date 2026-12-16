@@ -1,4 +1,5 @@
 """One cold likelihood batch on a rebuilt survey spec (100 bar chemistry bottom), CPU, 2 lanes."""
+
 import dataclasses
 import sys
 import time
@@ -19,8 +20,16 @@ from retrieval_framework.run_setup import set_observations  # noqa: E402
 pipe = P.build_pipeline(cfg)
 set_observations(cfg, pipe, P)
 nd = len(C.active_parameters(cfg))
-print("n_dim", nd, "nz chem", len(pipe.fwd.p_chem_bar), "p_chem range",
-      float(np.max(pipe.fwd.p_chem_bar)), float(np.min(pipe.fwd.p_chem_bar)), flush=True)
+print(
+    "n_dim",
+    nd,
+    "nz chem",
+    len(pipe.fwd.p_chem_bar),
+    "p_chem range",
+    float(np.max(pipe.fwd.p_chem_bar)),
+    float(np.min(pipe.fwd.p_chem_bar)),
+    flush=True,
+)
 Z = np.full((2, nd), 0.5)
 if len(sys.argv) > 2:  # a kept draw: TrES-4b at Tint 300 K, Kzz 1e9, round 2's kappa, gamma and Tirr, lnZ 0, C/O 0.549
     Z[:] = [0.575, 0.776, 0.4, 0.5, 0.3, 0.4, 0.757, 0.001, 0.5, 0.5, 0.5]

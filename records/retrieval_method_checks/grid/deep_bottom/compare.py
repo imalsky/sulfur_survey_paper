@@ -62,8 +62,9 @@ def main():
         for tag, d in (("10", a), ("100", b)):
             x, xe = mix(d, "y"), mix(d, "y_eq")
             pp = d["p_bar"]
-            q[f"CH4/CO_{tag}"] = quench_p(pp, x[:, sp.index("CH4")] / x[:, sp.index("CO")],
-                                          xe[:, sp.index("CH4")] / xe[:, sp.index("CO")])
+            q[f"CH4/CO_{tag}"] = quench_p(
+                pp, x[:, sp.index("CH4")] / x[:, sp.index("CO")], xe[:, sp.index("CH4")] / xe[:, sp.index("CO")]
+            )
             q[f"NH3_{tag}"] = quench_p(pp, x[:, sp.index("NH3")], xe[:, sp.index("NH3")])
         dd = (b["depth"] - a["depth"]) * 1e6
         wlb, da = binned(a["wl_um"], a["depth"])
@@ -73,28 +74,39 @@ def main():
         kmax = int(np.nanargmax(np.abs(ddb)))
         # bottom-layer state of the 10-bar model against the 100-bar model at the same layer
         bot = {s: float(np.log10(xb[0, sp.index(s)] / xa[0, sp.index(s)])) for s in ("CH4", "CO", "NH3", "H2O")}
-        rows.append({
-            "case": name,
-            "certified_10": bool(a["certified"]), "certified_100": bool(b["certified"]),
-            "stage1_certified_10": bool(a["stage1_certified"]), "stage1_certified_100": bool(b["stage1_certified"]),
-            "accept_10": int(a["accept_count"]), "accept_100": int(b["accept_count"]),
-            "solve_s_10": float(a["stage1_s"] + a["stage2_s"]), "solve_s_100": float(b["stage1_s"] + b["stage2_s"]),
-            "T_10bar_K": float(a["T"][0]), "T_100bar_K": float(b["T"][0]),
-            "in_window_100bar_grid": bool(b["in_window_100"]),
-            "max_dlog10X_1e-4_0.1bar": dlog,
-            "max_X_either_1e-4_0.1bar": xmax,
-            "max_dlog10X_all": max(v for v in dlog.values() if v is not None),
-            "longdy_10": float(a["longdy"]), "longdy_100": float(b["longdy"]),
-            "dlog10X_10bar_layer_deep_minus_shallow": bot,
-            "quench_p_bar_and_bottom_departed": q,
-            "native_max_abs_ddepth_ppm": float(np.nanmax(np.abs(dd))),
-            "R100_max_abs_ddepth_ppm": float(np.abs(ddb[kmax])), "R100_max_at_um": float(wlb[kmax]),
-            "R100_rms_ddepth_ppm": float(np.sqrt(np.mean(ddb[ok] ** 2))),
-            "R100_mean_ddepth_ppm": float(np.mean(ddb[ok])),
-        })
+        rows.append(
+            {
+                "case": name,
+                "certified_10": bool(a["certified"]),
+                "certified_100": bool(b["certified"]),
+                "stage1_certified_10": bool(a["stage1_certified"]),
+                "stage1_certified_100": bool(b["stage1_certified"]),
+                "accept_10": int(a["accept_count"]),
+                "accept_100": int(b["accept_count"]),
+                "solve_s_10": float(a["stage1_s"] + a["stage2_s"]),
+                "solve_s_100": float(b["stage1_s"] + b["stage2_s"]),
+                "T_10bar_K": float(a["T"][0]),
+                "T_100bar_K": float(b["T"][0]),
+                "in_window_100bar_grid": bool(b["in_window_100"]),
+                "max_dlog10X_1e-4_0.1bar": dlog,
+                "max_X_either_1e-4_0.1bar": xmax,
+                "max_dlog10X_all": max(v for v in dlog.values() if v is not None),
+                "longdy_10": float(a["longdy"]),
+                "longdy_100": float(b["longdy"]),
+                "dlog10X_10bar_layer_deep_minus_shallow": bot,
+                "quench_p_bar_and_bottom_departed": q,
+                "native_max_abs_ddepth_ppm": float(np.nanmax(np.abs(dd))),
+                "R100_max_abs_ddepth_ppm": float(np.abs(ddb[kmax])),
+                "R100_max_at_um": float(wlb[kmax]),
+                "R100_rms_ddepth_ppm": float(np.sqrt(np.mean(ddb[ok] ** 2))),
+                "R100_mean_ddepth_ppm": float(np.mean(ddb[ok])),
+            }
+        )
     json.dump(rows, open(HERE / "summary.json", "w"), indent=1)
-    print(f"{'case':34s} cert10/100 maxdlogX(sp) [X>1e-5]     R100 max ppm (um)  rms   native  T10/T100 K  "
-          "q CH4/CO 10|100 bar   q NH3 10|100 bar")
+    print(
+        f"{'case':34s} cert10/100 maxdlogX(sp) [X>1e-5]     R100 max ppm (um)  rms   native  T10/T100 K  "
+        "q CH4/CO 10|100 bar   q NH3 10|100 bar"
+    )
     for r in rows:
         dl = r["max_dlog10X_1e-4_0.1bar"]
         worst = max((s for s in dl if dl[s] is not None), key=lambda s: dl[s])
@@ -105,11 +117,13 @@ def main():
         def fq(v):
             return ("none" if v[0] is None else f"{v[0]:.2g}") + ("*" if v[1] else "")
 
-        print(f"{r['case']:34s} {int(r['certified_10'])}/{int(r['certified_100'])}     "
-              f"{r['max_dlog10X_all']:.2f} ({worst:4s}) [{dl[worst_big]:.2f} {worst_big:4s}]  {r['R100_max_abs_ddepth_ppm']:7.2f} ({r['R100_max_at_um']:5.2f})"
-              f"  {r['R100_rms_ddepth_ppm']:6.2f} {r['native_max_abs_ddepth_ppm']:7.2f}  "
-              f"{r['T_10bar_K']:5.0f}/{r['T_100bar_K']:5.0f}  {fq(q['CH4/CO_10']):>7s}|{fq(q['CH4/CO_100']):<7s}"
-              f"      {fq(q['NH3_10']):>7s}|{fq(q['NH3_100']):<7s}")
+        print(
+            f"{r['case']:34s} {int(r['certified_10'])}/{int(r['certified_100'])}     "
+            f"{r['max_dlog10X_all']:.2f} ({worst:4s}) [{dl[worst_big]:.2f} {worst_big:4s}]  {r['R100_max_abs_ddepth_ppm']:7.2f} ({r['R100_max_at_um']:5.2f})"
+            f"  {r['R100_rms_ddepth_ppm']:6.2f} {r['native_max_abs_ddepth_ppm']:7.2f}  "
+            f"{r['T_10bar_K']:5.0f}/{r['T_100bar_K']:5.0f}  {fq(q['CH4/CO_10']):>7s}|{fq(q['CH4/CO_100']):<7s}"
+            f"      {fq(q['NH3_10']):>7s}|{fq(q['NH3_100']):<7s}"
+        )
     print("* the bottom layer itself is off equilibrium by more than", QUENCH_DEX, "dex")
 
 

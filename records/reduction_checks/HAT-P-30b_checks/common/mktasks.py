@@ -5,6 +5,7 @@ Makes TESTDIR/s4_DET -> STAGE4_DIR, then pool/queue/TASKPREFIX-DET-*.json. The w
 spectroscopic EPF (white-light values fixed). Chunks are fitted in separate processes because
 Eureka! fits channels one after another; each channel is an independent fit.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -32,9 +33,11 @@ def main() -> None:
     epf_w, epf_s = testdir / "epf" / f"{det}_white.epf", testdir / "epf" / f"{det}_spec.epf"
     run = f"{PY} {COMMON}/s5run.py {testdir} {det} s4_{det}/"
     white_csv = f"{testdir}/{det}/white/S5_*/ap4_bg*/S5_emcee_fitparams_white.csv"
-    wcmd = (f"{PY} {COMMON}/mkepf.py white {epf_orig} {epf_w} {scatter} && "
-            f"{run} {det}/white/ {epf_w} all {seed} && "
-            f"{PY} {COMMON}/mkepf.py spec {epf_orig} {epf_s} {scatter} $(ls {white_csv})")
+    wcmd = (
+        f"{PY} {COMMON}/mkepf.py white {epf_orig} {epf_w} {scatter} && "
+        f"{run} {det}/white/ {epf_w} all {seed} && "
+        f"{PY} {COMMON}/mkepf.py spec {epf_orig} {epf_s} {scatter} $(ls {white_csv})"
+    )
     tasks = [{"id": f"{prefix}-{det}-W", "cmd": wcmd, "deps": [], "priority": prio}]
     for j, chans in enumerate(np.array_split(np.arange(NCH[det]), nchunk)):
         keep = set(chans.tolist())

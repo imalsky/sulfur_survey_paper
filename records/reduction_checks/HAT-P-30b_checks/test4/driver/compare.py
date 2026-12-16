@@ -5,6 +5,7 @@ Writes TARGET/compare.json and TARGET/compare.png. Pass test (fixed in advance):
 detector's weighted-mean depth offset, rms of (ours - published)/published_error < 1.0 and fewer than
 10 % of bins beyond 2 sigma, in each detector.
 """
+
 import glob
 import json
 import os
@@ -31,7 +32,10 @@ def main() -> None:
     with open(DRIVER / "targets.toml", "rb") as f:
         table = tomllib.load(f)[target]
     topdir = DRIVER.parent / target
-    out = {"target": target, "criterion": f"rms<{RMS_LIMIT}, fraction beyond 2 sigma<{FRACTION_2SIGMA_LIMIT}, per detector"}
+    out = {
+        "target": target,
+        "criterion": f"rms<{RMS_LIMIT}, fraction beyond 2 sigma<{FRACTION_2SIGMA_LIMIT}, per detector",
+    }
     fig, axes = panels(2, 2)
     passed = True
     for col, det in enumerate(sorted(k for k, v in table.items() if isinstance(v, dict))):
@@ -57,23 +61,55 @@ def main() -> None:
         frac2 = float(np.mean(np.abs(resid) > 2))
         ok = rms < RMS_LIMIT and frac2 < FRACTION_2SIGMA_LIMIT
         passed &= ok
-        white = pd.read_csv(glob.glob(str(topdir / det / "Stage5" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))[-1]).set_index("Parameter")
-        ours_white = {"t0_bjd": float(white.loc["t0", "50th"]) + float(json.loads((topdir / det / "obs_window.json").read_text())["time_offset"]) + DAY_OFFSET,
-                      "rp_rs": float(white.loc["rp", "50th"]), "a_rs": float(white.loc["a", "50th"]),
-                      "inc": float(white.loc["inc", "50th"])}
-        out[det] = {"n_bins": len(mid), "mean_offset_ppm": offset * PPM, "rms_sigma": rms,
-                    "fraction_beyond_2sigma": frac2, "pass": bool(ok),
-                    "median_published_error_ppm": float(np.median(pub_err) * PPM),
-                    "median_our_error_ppm": float(np.median(depth_err) * PPM),
-                    "median_error_ratio_ours_over_published": float(np.median(depth_err / pub_err)),
-                    "white_light_ours": ours_white, "white_light_paper": d.get("paper_white"),
-                    "bins": [{"wave_um": float(m), "published": float(p), "published_err": float(e),
-                              "ours": float(o), "ours_err": float(oe), "resid_sigma": float(r)}
-                             for m, p, e, o, oe, r in zip(mid, pub, pub_err, depth, depth_err, resid)]}
+        white = pd.read_csv(
+            glob.glob(str(topdir / det / "Stage5" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))[-1]
+        ).set_index("Parameter")
+        ours_white = {
+            "t0_bjd": float(white.loc["t0", "50th"])
+            + float(json.loads((topdir / det / "obs_window.json").read_text())["time_offset"])
+            + DAY_OFFSET,
+            "rp_rs": float(white.loc["rp", "50th"]),
+            "a_rs": float(white.loc["a", "50th"]),
+            "inc": float(white.loc["inc", "50th"]),
+        }
+        out[det] = {
+            "n_bins": len(mid),
+            "mean_offset_ppm": offset * PPM,
+            "rms_sigma": rms,
+            "fraction_beyond_2sigma": frac2,
+            "pass": bool(ok),
+            "median_published_error_ppm": float(np.median(pub_err) * PPM),
+            "median_our_error_ppm": float(np.median(depth_err) * PPM),
+            "median_error_ratio_ours_over_published": float(np.median(depth_err / pub_err)),
+            "white_light_ours": ours_white,
+            "white_light_paper": d.get("paper_white"),
+            "bins": [
+                {
+                    "wave_um": float(m),
+                    "published": float(p),
+                    "published_err": float(e),
+                    "ours": float(o),
+                    "ours_err": float(oe),
+                    "resid_sigma": float(r),
+                }
+                for m, p, e, o, oe, r in zip(mid, pub, pub_err, depth, depth_err, resid)
+            ],
+        }
         ax = axes[0, col]
-        ax.errorbar(mid, pub * PPM, pub_err * PPM, fmt="o", color=INK, ms=MS, elinewidth=0.8, capsize=0, label="published")
-        ax.errorbar(mid, (depth - offset) * PPM, depth_err * PPM, fmt="s", color=CYC[0], ms=MS, elinewidth=0.8, capsize=0,
-                    label=f"this work (offset {offset * PPM:+.0f} ppm removed)")
+        ax.errorbar(
+            mid, pub * PPM, pub_err * PPM, fmt="o", color=INK, ms=MS, elinewidth=0.8, capsize=0, label="published"
+        )
+        ax.errorbar(
+            mid,
+            (depth - offset) * PPM,
+            depth_err * PPM,
+            fmt="s",
+            color=CYC[0],
+            ms=MS,
+            elinewidth=0.8,
+            capsize=0,
+            label=f"this work (offset {offset * PPM:+.0f} ppm removed)",
+        )
         ax.set_xlabel(r"wavelength ($\mu$m)")
         ax.set_ylabel("transit depth (ppm)")
         legend(ax)

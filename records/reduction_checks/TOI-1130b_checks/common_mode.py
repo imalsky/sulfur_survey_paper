@@ -9,6 +9,7 @@ fitted error multiplier gives. Prints the median error ratio, direct over common
 
 usage: common_mode.py REDUCTION_DIR PERIOD_D
 """
+
 import glob
 import json
 import sys
@@ -44,7 +45,11 @@ for det in ("nrs1", "nrs2"):
     with h5py.File(path) as f:
         # the file stores time big-endian, which batman reads as garbage: convert to native floats
         time, data, mask = np.array(f["time"], np.float64), np.array(f["data"], np.float64), np.array(f["mask"], bool)
-        white, ld, ld_white = np.array(f["flux_white"]), np.array(f["exotic-ld_quad"]), np.array(f["exotic-ld_quad_white"])[0]
+        white, ld, ld_white = (
+            np.array(f["flux_white"]),
+            np.array(f["exotic-ld_quad"]),
+            np.array(f["exotic-ld_quad_white"])[0],
+        )
     good = np.isfinite(white) & np.isfinite(data).all(0) & np.logical_not(mask.any(0))
     time, data, white = time[good], data[:, good], white[good]
     white = white / np.median(white)
@@ -55,7 +60,9 @@ for det in ("nrs1", "nrs2"):
         flux = flux / np.median(flux)
         rows.append(fit(time, flux, u)[:3] + fit(time, flux / common, u)[:3])
     r = np.array(rows)
-    print(f"{det}: {len(r)} bins, {good.sum()} integrations, white scatter {white_scatter:.0f} ppm; median depth error "
-          f"direct {np.median(r[:, 1]):.0f} ppm, common mode {np.median(r[:, 4]):.0f} ppm, ratio "
-          f"{np.median(r[:, 1] / r[:, 4]):.2f}; depth difference direct minus common mode: median "
-          f"{np.median(r[:, 0] - r[:, 3]):+.0f} ppm, rms {np.std(r[:, 0] - r[:, 3]):.0f} ppm")
+    print(
+        f"{det}: {len(r)} bins, {good.sum()} integrations, white scatter {white_scatter:.0f} ppm; median depth error "
+        f"direct {np.median(r[:, 1]):.0f} ppm, common mode {np.median(r[:, 4]):.0f} ppm, ratio "
+        f"{np.median(r[:, 1] / r[:, 4]):.2f}; depth difference direct minus common mode: median "
+        f"{np.median(r[:, 0] - r[:, 3]):+.0f} ppm, rms {np.std(r[:, 0] - r[:, 3]):.0f} ppm"
+    )

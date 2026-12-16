@@ -4,6 +4,7 @@ usage: setting_steps_compare.py STEPS_DIR      (after lsq_depths.py has run on e
 Each step is compared with the base run of the same detector, in the published bin errors: the weighted mean depth,
 the scatter of the per-bin change, and the largest change of one bin with its wavelength.
 """
+
 import pathlib
 import sys
 
@@ -14,7 +15,9 @@ RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spect
 PPM = 1e6
 
 centre, _, _, err_lo, err_hi = np.loadtxt(
-    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat", unpack=True)
+    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    unpack=True,
+)
 gap = int(np.argmax(np.diff(centre)))
 rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 error = 0.5 * (err_lo + err_hi)
@@ -30,5 +33,7 @@ for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in (
         weight = 1 / err**2
         mean, mean_err = np.sum(weight * diff) / weight.sum(), 1 / np.sqrt(weight.sum())
         worst = int(np.argmax(np.abs(diff / err)))
-        print(f"{folder.name:7s} {det}  {mean * PPM:+7.1f} {mean / mean_err:+6.2f}          {diff.std() * PPM:6.1f}          "
-              f"{diff[worst] * PPM:+7.1f} {diff[worst] / err[worst]:+5.2f} {wl[worst]:.3f}")
+        print(
+            f"{folder.name:7s} {det}  {mean * PPM:+7.1f} {mean / mean_err:+6.2f}          {diff.std() * PPM:6.1f}          "
+            f"{diff[worst] * PPM:+7.1f} {diff[worst] / err[worst]:+5.2f} {wl[worst]:.3f}"
+        )

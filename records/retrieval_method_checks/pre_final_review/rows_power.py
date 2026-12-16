@@ -3,6 +3,7 @@
 Same model as the tracked mean_shift_sim.py (dL drawn from the 152 certified rows, 8 % of distinct rows lost).
 Usage (from the vulcan-retrieval root): python -I <this file>
 """
+
 import numpy as np
 
 SCI = ("lnZ", "c_o", "lnKzz", "s_o")
@@ -12,7 +13,9 @@ post = np.load("scratch/w39_run_check/run_files/nautilus_posterior.npz")
 names = [str(n) for n in d["param_names"]]
 sci = [names.index(n) for n in SCI]
 js = names.index("s_o")
-lw = post["log_w"]; w = np.exp(lw - lw.max()); w /= w.sum()
+lw = post["log_w"]
+w = np.exp(lw - lw.max())
+w /= w.sum()
 th_all = post["theta"][:, sci]
 mu = w @ th_all
 sd = np.sqrt(w @ (th_all - mu) ** 2)
@@ -35,6 +38,8 @@ for n_rows in (1484, 2968, 4452, 5936):
             out[t] = np.abs((rew @ th / rew.sum() - th.mean(axis=0)) / sd).max()
         res[tilt] = out
     lim1 = np.percentile(res[0.0], 99)
-    line = "  ".join(f"limit {lim:.3f}: false {np.mean(res[0.0] > lim):.3f}, found -0.1/+0.1 {np.mean(res[-0.1] > lim):.2f}/{np.mean(res[0.1] > lim):.2f}"
-                     for lim in (0.125, 0.1, lim1))
+    line = "  ".join(
+        f"limit {lim:.3f}: false {np.mean(res[0.0] > lim):.3f}, found -0.1/+0.1 {np.mean(res[-0.1] > lim):.2f}/{np.mean(res[0.1] > lim):.2f}"
+        for lim in (0.125, 0.1, lim1)
+    )
     print(f"rows {n_rows} ({len(np.unique(rng.choice(len(w), size=n_rows, p=w)))} distinct): {line}", flush=True)

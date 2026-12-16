@@ -6,6 +6,7 @@ Each stage reads the newest output folder of the stage before it, so a stage can
 Templates are in templates/ ($name placeholders). Every setting comes from targets.toml; a missing
 key is an error.
 """
+
 import argparse
 import glob
 import json
@@ -116,8 +117,13 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path) -> None:
     if stage == 5:
         w = observation_window(s, topdir)
         t0 = w["t0_pred_bmjd"] - w["time_offset"]
-        values.update(time_offset=w["time_offset"], t0_offset=t0, t0_lo=t0 - s["t0_halfwidth_d"],
-                      t0_hi=t0 + s["t0_halfwidth_d"], fit_par="./S5_fit_par.epf")
+        values.update(
+            time_offset=w["time_offset"],
+            t0_offset=t0,
+            t0_lo=t0 - s["t0_halfwidth_d"],
+            t0_hi=t0 + s["t0_halfwidth_d"],
+            fit_par="./S5_fit_par.epf",
+        )
         epf = string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values)
         (ecf_dir / "S5_fit_par.epf").write_text(epf)
     text = string.Template((TEMPLATES / f"S{stage}.ecf").read_text()).substitute(values)
@@ -128,9 +134,21 @@ def run_stage(s: dict, stage: int, topdir: Path, ecf_dir: Path, log_path: Path) 
     import importlib
 
     if stage == 4:
-        subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], "stagger",
-                        str(s["feh"]), str(s["teff"]), str(s["logg"]), f"JWST_NIRSpec_{s['grating']}"],
-                       check=True, timeout=LD_PREFETCH_TIMEOUT_S)
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(DRIVER / "prefetch_ld.py"),
+                s["exotic_ld_direc"],
+                "stagger",
+                str(s["feh"]),
+                str(s["teff"]),
+                str(s["logg"]),
+                f"JWST_NIRSpec_{s['grating']}",
+            ],
+            check=True,
+            timeout=LD_PREFETCH_TIMEOUT_S,
+        )
     peak = [dir_bytes(topdir)]
     stop = threading.Event()
 
@@ -146,9 +164,14 @@ def run_stage(s: dict, stage: int, topdir: Path, ecf_dir: Path, log_path: Path) 
     stop.set()
     thread.join()
     peak[0] = max(peak[0], dir_bytes(topdir))
-    rec = {"target": s["target"], "detector": s["detector"], "stage": stage,
-           "wall_s": round(time.time() - t0, 1), "peak_topdir_bytes": peak[0],
-           "end_topdir_bytes": dir_bytes(topdir)}
+    rec = {
+        "target": s["target"],
+        "detector": s["detector"],
+        "stage": stage,
+        "wall_s": round(time.time() - t0, 1),
+        "peak_topdir_bytes": peak[0],
+        "end_topdir_bytes": dir_bytes(topdir),
+    }
     with open(log_path, "a") as f:
         f.write(json.dumps(rec) + "\n")
     print("STAGE_DONE", rec, flush=True)

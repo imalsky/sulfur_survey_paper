@@ -6,6 +6,7 @@ files give 6371 K, 4.1811, -0.17. Each bin of the driver's light curves on the p
 squares with the recipe of lsq_depths.py, once with each set of ExoTiC-LD coefficients; the change is ours minus
 the baseline's, in the published bin errors.
 """
+
 import pathlib
 import sys
 
@@ -22,7 +23,9 @@ ORBIT = {"nrs1": (7.5263, 86.1373, 60336.166398), "nrs2": (7.5453, 86.2172, 6033
 PPM = 1e6
 
 centre, _, _, err_lo, err_hi = np.loadtxt(
-    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat", unpack=True)
+    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    unpack=True,
+)
 gap = int(np.argmax(np.diff(centre)))
 rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 error = 0.5 * (err_lo + err_hi)
@@ -65,7 +68,9 @@ for det in ORBIT:
     diff, err = np.array(diff), error[rows[det]][:n]
     worst = int(np.argmax(np.abs(diff / err)))
     slope = np.polyfit(centre[rows[det]][:n], diff, 1)[0]
-    print(f"{det} ({n} bins): u1 ours - baseline median {np.median(ours[:n, 0] - theirs[:n, 0]):+.4f}, u2 "
-          f"{np.median(ours[:n, 1] - theirs[:n, 1]):+.4f}; depth ours - baseline: mean {diff.mean() * PPM:+.1f} ppm, "
-          f"scatter {diff.std() * PPM:.1f} ppm, largest {diff[worst] * PPM:+.1f} ppm ({diff[worst] / err[worst]:+.2f} "
-          f"errors, {centre[rows[det]][worst]:.3f} um), slope {slope * PPM:+.1f} ppm/um")
+    print(
+        f"{det} ({n} bins): u1 ours - baseline median {np.median(ours[:n, 0] - theirs[:n, 0]):+.4f}, u2 "
+        f"{np.median(ours[:n, 1] - theirs[:n, 1]):+.4f}; depth ours - baseline: mean {diff.mean() * PPM:+.1f} ppm, "
+        f"scatter {diff.std() * PPM:.1f} ppm, largest {diff[worst] * PPM:+.1f} ppm ({diff[worst] / err[worst]:+.2f} "
+        f"errors, {centre[rows[det]][worst]:.3f} um), slope {slope * PPM:+.1f} ppm/um"
+    )

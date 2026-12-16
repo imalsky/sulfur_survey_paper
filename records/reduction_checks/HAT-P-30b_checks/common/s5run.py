@@ -7,6 +7,7 @@ The ECF is the one used by the original run (HAT-P-30b/ecf/DET/) with only topdi
 fit_par and skip_channels changed. SEED seeds numpy's global generator (Eureka! draws its walker start
 positions from it); emcee's own generator is not seeded.
 """
+
 import re
 import shutil
 import sys

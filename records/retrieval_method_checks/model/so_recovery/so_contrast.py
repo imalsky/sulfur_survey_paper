@@ -76,9 +76,17 @@ def main():
             clear[:, names.index(c)] = float(pipe.theta_from_u(jnp.full(len(names), -30.0, pipe.dtype))[names.index(c)])
     sigma = np.asarray(pipe.obs["sigma"], np.float64)
     group = np.asarray(pipe.obs["group"]).astype(str)
-    res = {"spec": spec_path, "rank": rank, "names": names, "state": dict(zip(names, theta[1].tolist())), "so_factors": SO_FACTORS,
-           "certified": np.asarray(ok).tolist(), "accepted_steps": np.asarray(acc).tolist(), "n_bin": int(sigma.size),
-           "groups": sorted(set(group.tolist()))}
+    res = {
+        "spec": spec_path,
+        "rank": rank,
+        "names": names,
+        "state": dict(zip(names, theta[1].tolist())),
+        "so_factors": SO_FACTORS,
+        "certified": np.asarray(ok).tolist(),
+        "accepted_steps": np.asarray(acc).tolist(),
+        "n_bin": int(sigma.size),
+        "groups": sorted(set(group.tolist())),
+    }
     for label, th in (("state_cloud", theta), ("clear", clear)):
         mu = np.asarray(pipe.observed_depth_from_y_jit(Y, jnp.asarray(th, pipe.dtype)), np.float64)
         res[label] = {}

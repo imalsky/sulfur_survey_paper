@@ -3,6 +3,7 @@
 usage: get_uncal.py PROGRAM OBS OUTDIR {list,download}
 Each file is fetched up to four times; a file whose size differs from the MAST product size is refetched.
 """
+
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -17,8 +18,9 @@ N_TRIES = 4
 
 prog, obs, outdir, action = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
 tag = f"jw0{prog}{obs:03d}"
-t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog, instrument_name="NIRISS/SOSS",
-                                dataRights="PUBLIC")
+t = Observations.query_criteria(
+    obs_collection="JWST", proposal_id=prog, instrument_name="NIRISS/SOSS", dataRights="PUBLIC"
+)
 t = t[[str(i).startswith(f"jw0{prog}-o{obs:03d}") for i in t["obs_id"]]]
 print("observations:", list(zip(t["obs_id"], t["filters"])))
 prods = Observations.get_product_list(t)
@@ -50,7 +52,7 @@ if action == "download":
             client = ObservationsClass()
             client.TIMEOUT = Observations.TIMEOUT
             try:
-                client.download_products(sel[i:i + 1], download_dir=outdir, flat=True, cache=False)
+                client.download_products(sel[i : i + 1], download_dir=outdir, flat=True, cache=False)
             except Exception as exc:  # noqa: BLE001 - retried, and reported below
                 print(f"attempt {attempt} of {r['productFilename']} failed: {exc}", flush=True)
         return f"{r['productFilename']} ok" if ok(r) else f"{r['productFilename']} FAILED after {N_TRIES} tries"

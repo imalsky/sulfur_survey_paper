@@ -40,6 +40,7 @@ def main():
         if first:
             C.export_network(cfg)
             from vulcan_forward import vulcan_chem  # noqa: F401  (x64 before exojax)
+
             first = False
         import jax
         import jax.numpy as jnp
@@ -56,9 +57,16 @@ def main():
         assert abs(p_bar[0] - 10.0) < 1e-6, (atm, p_bar[0])
         assert vcfg["nz"] == 100 and float(vcfg["P_b"]) == 1.0e7, cfg.vulcan_cfg_name
         teq_s2 = cfg.prior_Tirr[0] / 0.4
-        grid = np.array(list(itertools.product(
-            np.arange(0.5, 1.51, 0.01) * teq_s2, np.arange(-3.5, 0.51, 0.25), np.arange(-3.0, 0.31, 0.25),
-            np.arange(100.0, 801.0, 50.0))))
+        grid = np.array(
+            list(
+                itertools.product(
+                    np.arange(0.5, 1.51, 0.01) * teq_s2,
+                    np.arange(-3.5, 0.51, 0.25),
+                    np.arange(-3.0, 0.31, 0.25),
+                    np.arange(100.0, 801.0, 50.0),
+                )
+            )
+        )
         ev = jax.jit(jax.vmap(lambda tp: tpm.eval(tp, jnp.asarray(p_bar))))
         Tm = np.concatenate([np.asarray(ev(jnp.asarray(grid[i : i + 20000]))) for i in range(0, len(grid), 20000)])
         errs = np.max(np.abs(Tm - T[None, :]), axis=1)
@@ -74,8 +82,10 @@ def main():
             if case in ROUND1_ATM:  # the 100-bar rows must be round 1's own
                 r1 = np.loadtxt(ROUND1_ATM[case], skiprows=2)[:11]
                 mine = np.loadtxt(rows[-11:])
-                print(f"{case}: rows 10-100 bar against round 1: max|dP|/P {np.max(np.abs(mine[:, 0] / r1[:, 0] - 1)):.1e}, "
-                      f"max|dT| {np.max(np.abs(mine[:, 1] - r1[:, 1])):.2f} K")
+                print(
+                    f"{case}: rows 10-100 bar against round 1: max|dP|/P {np.max(np.abs(mine[:, 0] / r1[:, 0] - 1)):.1e}, "
+                    f"max|dT| {np.max(np.abs(mine[:, 1] - r1[:, 1])):.2f} K"
+                )
             out_atm = R2 / "configs" / f"{atm.stem}_{bottom}bar.txt"
             atm_text = "\n".join(lines[:2] + rows + lines[2:]) + "\n"
             if not out_atm.exists() or out_atm.read_text() != atm_text:  # leave files in use untouched
@@ -88,9 +98,12 @@ def main():
             out_cfg = R2 / "configs" / f"{Path(cfg.vulcan_cfg_name).stem}_{bottom}bar.yaml"
             if not out_cfg.exists() or out_cfg.read_text() != vt:
                 out_cfg.write_text(vt)
-            print(f"{case} {bottom} bar: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: "
-                  f"max|dT| {err:.1f} K; added {p_new[-1]:.3g}-{p_new[0]:.3g} bar, T {T_new[-1]:.0f}-{T_new[0]:.0f} K "
-                  f"-> {out_atm}, {out_cfg}", flush=True)
+            print(
+                f"{case} {bottom} bar: file fit by Tirr {tp[0]:.1f} log10kappa {tp[1]} log10gamma {tp[2]} Tint {tp[3]}: "
+                f"max|dT| {err:.1f} K; added {p_new[-1]:.3g}-{p_new[0]:.3g} bar, T {T_new[-1]:.0f}-{T_new[0]:.0f} K "
+                f"-> {out_atm}, {out_cfg}",
+                flush=True,
+            )
 
 
 if __name__ == "__main__":

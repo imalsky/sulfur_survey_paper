@@ -11,6 +11,7 @@ usage:
 Eureka! 1.4 is run as shipped: none of the survey driver's two repairs is applied.
 Control files are rendered from templates/ (make_templates.py) into ecf/<visit>/.
 """
+
 import glob
 import json
 import os
@@ -37,10 +38,34 @@ WHITE_SEED = 1234
 # System and stellar values: survey targets.toml and records/planet_parameters/reduction_params.csv (NASA
 # Exoplanet Archive pscomppars). Orbit priors as the survey driver (targets.toml defaults).
 VISITS = {
-    "w39b": dict(program="1366", obs=1, period=4.0552941, t0_bjd=2455342.96913, t14_h=2.8032, a_rs=11.39,
-                 inc=87.32, rp_rs=0.1457, teff=5485, logg=4.453, feh=0.01, primary="cm24"),
-    "w96b": dict(program="2734", obs=2, period=3.4252602, t0_bjd=2456258.0621, t14_h=2.4264, a_rs=9.255,
-                 inc=85.6, rp_rs=0.11986, teff=5540, logg=4.42, feh=0.14, primary="r26"),
+    "w39b": dict(
+        program="1366",
+        obs=1,
+        period=4.0552941,
+        t0_bjd=2455342.96913,
+        t14_h=2.8032,
+        a_rs=11.39,
+        inc=87.32,
+        rp_rs=0.1457,
+        teff=5485,
+        logg=4.453,
+        feh=0.01,
+        primary="cm24",
+    ),
+    "w96b": dict(
+        program="2734",
+        obs=2,
+        period=3.4252602,
+        t0_bjd=2456258.0621,
+        t14_h=2.4264,
+        a_rs=9.255,
+        inc=85.6,
+        rp_rs=0.11986,
+        teff=5540,
+        logg=4.42,
+        feh=0.14,
+        primary="r26",
+    ),
 }
 A_LO_FRAC, A_HI_FRAC, INC_LO, INC_HI = 0.6, 1.4, 75.0, 90.0
 STAGE_FUNCS = {
@@ -80,8 +105,11 @@ def stage(visit: str, n: int) -> None:
     topdir = DATA / visit
     inputdir = "uncal/" if n == 1 else newest(topdir, f"Stage{n - 1}")
     ecf_dir = HERE / "ecf" / visit / f"s{n}"
-    render(f"S{n}.ecf", dict(topdir=str(topdir) + "/", inputdir=inputdir, outputdir=f"Stage{n}/"),
-           ecf_dir / f"S{n}_{visit}.ecf")
+    render(
+        f"S{n}.ecf",
+        dict(topdir=str(topdir) + "/", inputdir=inputdir, outputdir=f"Stage{n}/"),
+        ecf_dir / f"S{n}_{visit}.ecf",
+    )
     run_eureka(n, visit, ecf_dir)
 
 
@@ -89,10 +117,22 @@ def s4(visit: str, grid: str, order: int) -> None:
     v, topdir = VISITS[visit], DATA / visit
     edges = np.loadtxt(grid_file(visit, grid, order))
     ecf_dir = HERE / "ecf" / visit / f"s4_{grid}_o{order}"
-    render("S4.ecf", dict(topdir=str(topdir) + "/", inputdir=newest(topdir, "Stage3"),
-                          outputdir=f"Stage4_{grid}_o{order}/", order=order, wave_min=f"{edges[:, 0].min():.6f}",
-                          wave_max=f"{edges[:, 1].max():.6f}", wave_input=str(grid_file(visit, grid, order)),
-                          feh=v["feh"], teff=v["teff"], logg=v["logg"]), ecf_dir / f"S4_{visit}.ecf")
+    render(
+        "S4.ecf",
+        dict(
+            topdir=str(topdir) + "/",
+            inputdir=newest(topdir, "Stage3"),
+            outputdir=f"Stage4_{grid}_o{order}/",
+            order=order,
+            wave_min=f"{edges[:, 0].min():.6f}",
+            wave_max=f"{edges[:, 1].max():.6f}",
+            wave_input=str(grid_file(visit, grid, order)),
+            feh=v["feh"],
+            teff=v["teff"],
+            logg=v["logg"],
+        ),
+        ecf_dir / f"S4_{visit}.ecf",
+    )
     run_eureka(4, visit, ecf_dir)
 
 
@@ -102,13 +142,20 @@ def ld(visit: str, grid: str, order: int) -> None:
 
     v = VISITS[visit]
     edges = np.loadtxt(grid_file(visit, grid, order))
-    sld = StellarLimbDarkening(M_H=v["feh"], Teff=v["teff"], logg=v["logg"], ld_model="stagger",
-                               ld_data_path=str(DATA / "exotic_ld_data"), verbose=1)
+    sld = StellarLimbDarkening(
+        M_H=v["feh"],
+        Teff=v["teff"],
+        logg=v["logg"],
+        ld_model="stagger",
+        ld_data_path=str(DATA / "exotic_ld_data"),
+        verbose=1,
+    )
     mode = f"JWST_NIRISS_SOSSo{order}"
     um_to_aa = 1e4
     coeffs = np.array([sld.compute_quadratic_ld_coeffs(e * um_to_aa, mode, mu_min=LD_MU_MIN) for e in edges])
-    white = sld.compute_quadratic_ld_coeffs(np.array([edges[:, 0].min(), edges[:, 1].max()]) * um_to_aa, mode,
-                                            mu_min=LD_MU_MIN)
+    white = sld.compute_quadratic_ld_coeffs(
+        np.array([edges[:, 0].min(), edges[:, 1].max()]) * um_to_aa, mode, mu_min=LD_MU_MIN
+    )
     out = DATA / visit / "ld"
     out.mkdir(parents=True, exist_ok=True)
     np.savetxt(out / f"ld_{grid}_o{order}.txt", coeffs, fmt="%.6f")
@@ -123,15 +170,23 @@ def lc_file(topdir: Path, grid: str, order: int) -> str:
     return found[0]
 
 
-def render_s5(visit: str, grid: str, order: int, tag: str, skip: list, fit: dict, nsteps: int,
-              nburn: int) -> Path:
+def render_s5(visit: str, grid: str, order: int, tag: str, skip: list, fit: dict, nsteps: int, nburn: int) -> Path:
     v, topdir = VISITS[visit], DATA / visit
     ecf_dir = HERE / "ecf" / visit / f"s5_{tag}"
-    values = dict(v, **fit, topdir=str(topdir) + "/", inputdir=newest(topdir, f"Stage4_{grid}_o{order}"),
-                  outputdir=f"Stage5_{tag}/", fit_par="./S5_fit_par.epf", nsteps=nsteps, nwalkers=NWALKERS,
-                  nburn=nburn, skip_channels=str(skip),
-                  ld_file=str(topdir / "ld" / f"ld_{grid}_o{order}.txt"),
-                  ld_file_white=str(topdir / "ld" / f"ld_{grid}_o{order}_white.txt"))
+    values = dict(
+        v,
+        **fit,
+        topdir=str(topdir) + "/",
+        inputdir=newest(topdir, f"Stage4_{grid}_o{order}"),
+        outputdir=f"Stage5_{tag}/",
+        fit_par="./S5_fit_par.epf",
+        nsteps=nsteps,
+        nwalkers=NWALKERS,
+        nburn=nburn,
+        skip_channels=str(skip),
+        ld_file=str(topdir / "ld" / f"ld_{grid}_o{order}.txt"),
+        ld_file_white=str(topdir / "ld" / f"ld_{grid}_o{order}_white.txt"),
+    )
     render("S5.ecf", values, ecf_dir / f"S5_{visit}.ecf")
     render("S5.epf", values, ecf_dir / "S5_fit_par.epf")
     return ecf_dir
@@ -143,8 +198,14 @@ def launch(cmds: list, logdir: Path, name: str, first_cpu: int = 0) -> None:
     for k, cmd in enumerate(cmds):
         log = open(logdir / f"{name}_{k:02d}.log", "w")
         cpu = CPUS[(first_cpu + k) % len(CPUS)]
-        procs.append(subprocess.Popen(["taskset", "-c", str(cpu)] + cmd, stdout=log,
-                                      stderr=subprocess.STDOUT, env=dict(os.environ, **ONE_THREAD)))
+        procs.append(
+            subprocess.Popen(
+                ["taskset", "-c", str(cpu)] + cmd,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                env=dict(os.environ, **ONE_THREAD),
+            )
+        )
     failed = [k for k, p in enumerate(procs) if p.wait() != 0]
     if failed:
         raise RuntimeError(f"{name}: processes {failed} failed; see {logdir}")
@@ -164,24 +225,51 @@ def white(visit: str, order: int) -> None:
     t0 = t0_cat + round((0.5 * (tmin + tmax) - t0_cat) / v["period"]) * v["period"]
     if not tmin + 0.5 * t14 < t0 < tmax - 0.5 * t14:
         raise ValueError(f"start mid-transit {t0:.4f} not inside the data {tmin:.4f}-{tmax:.4f}")
-    fit = dict(orbit_ptype="'white_fixed'", time_offset=off, t0_rel=t0 - off, t0_lo=tmin - off + 0.25 * t14,
-               t0_hi=tmax - off - 0.25 * t14, inc_value=min(v["inc"], INC_HI - 1e-3), inc_lo=INC_LO, inc_hi=INC_HI,
-               a_value=v["a_rs"], a_lo=A_LO_FRAC * v["a_rs"], a_hi=A_HI_FRAC * v["a_rs"], rp_start=v["rp_rs"])
+    fit = dict(
+        orbit_ptype="'white_fixed'",
+        time_offset=off,
+        t0_rel=t0 - off,
+        t0_lo=tmin - off + 0.25 * t14,
+        t0_hi=tmax - off - 0.25 * t14,
+        inc_value=min(v["inc"], INC_HI - 1e-3),
+        inc_lo=INC_LO,
+        inc_hi=INC_HI,
+        a_value=v["a_rs"],
+        a_lo=A_LO_FRAC * v["a_rs"],
+        a_hi=A_HI_FRAC * v["a_rs"],
+        rp_start=v["rp_rs"],
+    )
     nch = len(np.loadtxt(grid_file(visit, grid, order)))
     ecf_dir = render_s5(visit, grid, order, f"white_o{order}", list(range(nch)), fit, 3000, 1000)
-    launch([[sys.executable, "-E", "-s", str(HERE / "pilot.py"), "s5chunk", str(ecf_dir), visit, str(WHITE_SEED)]],
-           topdir / "logs", f"white_o{order}", first_cpu=order - 1)
+    launch(
+        [[sys.executable, "-E", "-s", str(HERE / "pilot.py"), "s5chunk", str(ecf_dir), visit, str(WHITE_SEED)]],
+        topdir / "logs",
+        f"white_o{order}",
+        first_cpu=order - 1,
+    )
     import pandas as pd
 
     res = glob.glob(str(topdir / f"Stage5_white_o{order}" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
     if len(res) != 1:
         raise FileNotFoundError(f"expected one white result, found {res}")
     tab = pd.read_csv(res[0]).set_index("Parameter")
-    est = {k: {"median": float(r["50th"]), "lo": float(r["50th"] - r["16th"]), "hi": float(r["84th"] - r["50th"])}
-           for k, r in tab.iterrows()}
-    out = dict(order=order, grid=grid, time_offset=off, t0_bmjd=est["t0"]["median"] + off,
-               a_rs=est["a"]["median"], inc=est["inc"]["median"], rp=est["rp"]["median"],
-               scatter_mult=est["scatter_mult"]["median"], estimates=est, priors=fit, fitparams=res[0])
+    est = {
+        k: {"median": float(r["50th"]), "lo": float(r["50th"] - r["16th"]), "hi": float(r["84th"] - r["50th"])}
+        for k, r in tab.iterrows()
+    }
+    out = dict(
+        order=order,
+        grid=grid,
+        time_offset=off,
+        t0_bmjd=est["t0"]["median"] + off,
+        a_rs=est["a"]["median"],
+        inc=est["inc"]["median"],
+        rp=est["rp"]["median"],
+        scatter_mult=est["scatter_mult"]["median"],
+        estimates=est,
+        priors=fit,
+        fitparams=res[0],
+    )
     (topdir / f"orbit_o{order}.json").write_text(json.dumps(out, indent=1))
     print("WHITE_DONE", json.dumps({k: out[k] for k in ("t0_bmjd", "a_rs", "inc", "rp", "scatter_mult")}))
 
@@ -189,9 +277,20 @@ def white(visit: str, order: int) -> None:
 def s5(visit: str, grid: str, order: int, nsteps: int, nburn: int, variant: str = "") -> None:
     topdir = DATA / visit
     o = json.loads((topdir / f"orbit_o{order}.json").read_text())
-    fit = dict(orbit_ptype="'fixed'", time_offset=o["time_offset"], t0_rel=o["t0_bmjd"] - o["time_offset"],
-               t0_lo=0, t0_hi=10, inc_value=o["inc"], inc_lo=0, inc_hi=90, a_value=o["a_rs"], a_lo=1, a_hi=100,
-               rp_start=o["rp"])
+    fit = dict(
+        orbit_ptype="'fixed'",
+        time_offset=o["time_offset"],
+        t0_rel=o["t0_bmjd"] - o["time_offset"],
+        t0_lo=0,
+        t0_hi=10,
+        inc_value=o["inc"],
+        inc_lo=0,
+        inc_hi=90,
+        a_value=o["a_rs"],
+        a_lo=1,
+        a_hi=100,
+        rp_start=o["rp"],
+    )
     nch = len(np.loadtxt(grid_file(visit, grid, order)))
     chans = list(range(nch))
     tag = f"{grid}_o{order}{variant}"
@@ -199,11 +298,10 @@ def s5(visit: str, grid: str, order: int, nsteps: int, nburn: int, variant: str 
         raise FileExistsError(f"{topdir / f'Stage5_{tag}'} exists; move it aside first")
     cmds = []
     for k in range(min(len(CPUS), len(chans))):
-        mine = chans[k::len(CPUS)]
+        mine = chans[k :: len(CPUS)]
         skip = [c for c in range(nch) if c not in mine]
         ecf_dir = render_s5(visit, grid, order, f"{tag}/chunk{k:02d}", skip, fit, nsteps, nburn)
-        cmds.append([sys.executable, "-E", "-s", str(HERE / "pilot.py"), "s5chunk", str(ecf_dir), visit,
-                     str(1000 + k)])
+        cmds.append([sys.executable, "-E", "-s", str(HERE / "pilot.py"), "s5chunk", str(ecf_dir), visit, str(1000 + k)])
     t0 = time.time()
     launch(cmds, topdir / "logs", f"s5_{tag}")
     print(f"S5_DONE {tag} channels={len(chans)} wall_s={time.time() - t0:.0f}")

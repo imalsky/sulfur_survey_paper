@@ -44,16 +44,18 @@ def main() -> None:
     for pbtm, nlay in ((m.PBTM_BASE_BAR, n0), (pbtm_68, n0 + 1)):
         rt = exojax_rt.build_rt_model({**m.PROFILE, "art_pbtm_bar": pbtm, "art_nlayer": nlay})
         to_art = interp_map.make_to_art(p_chem, rt.p_art_bar)
-        depth = np.asarray(rt.transmission_depth_r(
-            {k: to_art(jnp.asarray(ymix[:, chem.sidx[constants.MOLECULES[k]["vulcan"]]])) for k in rt.molecules},
-            to_art(jnp.asarray(ymix[:, chem.sidx[constants.BULK_H2_VULCAN]])),
-            to_art(jnp.asarray(T_chem)),
-            to_art(jnp.asarray(mmw)),
-            0.0,
-            vmr_he=to_art(jnp.asarray(ymix[:, chem.sidx["He"]])),
-            cloud=None,
-            lnM=0.0,
-        ))
+        depth = np.asarray(
+            rt.transmission_depth_r(
+                {k: to_art(jnp.asarray(ymix[:, chem.sidx[constants.MOLECULES[k]["vulcan"]]])) for k in rt.molecules},
+                to_art(jnp.asarray(ymix[:, chem.sidx[constants.BULK_H2_VULCAN]])),
+                to_art(jnp.asarray(T_chem)),
+                to_art(jnp.asarray(mmw)),
+                0.0,
+                vmr_he=to_art(jnp.asarray(ymix[:, chem.sidx["He"]])),
+                cloud=None,
+                lnM=0.0,
+            )
+        )
         if not np.all(np.isfinite(depth)):
             raise SystemExit(f"non-finite depth at {pbtm!r} bar, {nlay} layers")
         spectra.append(m.bin_matrix(rt.nu_edges, bins["lo"], bins["hi"]) @ depth)
@@ -63,8 +65,10 @@ def main() -> None:
     shared = np.max(np.abs(np.log10(grids[1][:n0]) - np.log10(grids[0])))
     print(f"[grid] max |log10 P| difference over the 67 shared layers = {shared:.3e}")
     ref = np.load(m.HERE / "rt_bottom.npz")
-    print(f"[check] 67-layer 7 bar spectrum vs rt_bottom.npz: max |diff| = "
-          f"{1e6 * np.max(np.abs(spectra[0] - ref['depth_7bar'])):.3e} ppm")
+    print(
+        f"[check] 67-layer 7 bar spectrum vs rt_bottom.npz: max |diff| = "
+        f"{1e6 * np.max(np.abs(spectra[0] - ref['depth_7bar'])):.3e} ppm"
+    )
 
     d = spectra[1] - spectra[0]
     ppm, z = 1e6 * d, d / bins["sigma"]
@@ -77,8 +81,13 @@ def main() -> None:
         print(f"[bin] {bins['wl'][k]:.4f} um  diff {ppm[k]:+.4f} ppm  {z[k]:+.5f} sigma")
     np.savez(
         m.HERE / "rt_bottom_control.npz",
-        wl_um=bins["wl"], wl_lo_um=bins["lo"], wl_hi_um=bins["hi"], sigma=bins["sigma"],
-        depth_7bar_67=spectra[0], depth_68=spectra[1], pbtm_68_bar=pbtm_68,
+        wl_um=bins["wl"],
+        wl_lo_um=bins["lo"],
+        wl_hi_um=bins["hi"],
+        sigma=bins["sigma"],
+        depth_7bar_67=spectra[0],
+        depth_68=spectra[1],
+        pbtm_68_bar=pbtm_68,
     )
     print(f"[done] wall {time.time() - t0:.1f}s")
 

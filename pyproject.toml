@@ -1,0 +1,88 @@
+# Tool settings only: this folder holds scripts, not an installable package.
+# From the code-standards templates (Scientific Python Development Guide, scientific-python/cookie).
+
+[tool.ruff]
+line-length = 120
+show-fixes = true
+target-version = "py312"  # the Eureka! and workspace environments; some scripts nest quotes in f-strings
+extend-exclude = ["records/planet_papers/src"]  # copies of POSEIDON source files, kept as downloaded
+
+[tool.ruff.lint]
+select = [
+  "E",      # pycodestyle errors
+  "W",      # pycodestyle warnings
+  "F",      # pyflakes
+  "I",      # isort
+  "D",      # pydocstyle
+  "N",      # pep8-naming
+  "C90",    # mccabe complexity
+  "ARG",    # flake8-unused-arguments
+  "B",      # flake8-bugbear
+  "C4",     # flake8-comprehensions
+  "EXE",    # flake8-executable
+  "FURB",   # refurb
+  "G",      # flake8-logging-format
+  "ICN",    # flake8-import-conventions
+  "ISC",    # flake8-implicit-str-concat
+  "LOG",    # flake8-logging
+  "NPY",    # NumPy specific rules
+  "PERF",   # perflint
+  "PGH",    # pygrep-hooks
+  "PL",     # pylint
+  "PT",     # flake8-pytest-style
+  "PTH",    # flake8-use-pathlib
+  "PYI",    # flake8-pyi
+  "Q",      # flake8-quotes
+  "RET",    # flake8-return
+  "RSE",    # flake8-raise
+  "RUF",    # Ruff-specific
+  "SIM",    # flake8-simplify
+  "SLOT",   # flake8-slots
+  "T10",    # flake8-debugger
+  "T20",    # flake8-print
+  "TC",     # flake8-type-checking
+  "TRY",    # tryceratops
+  "UP",     # pyupgrade
+  # "PD",   # pandas-vet: add only where pandas is used
+]
+ignore = [
+  # too many <...>: tools/check_size_limits.py covers size. PLR0913 stays on: a long argument list is a helper's shape, not its size.
+  "PLR0904", "PLR0911", "PLR0912", "PLR0914", "PLR0915", "PLR0916", "PLR0917",
+  "PLR2004",  # magic value in comparison: noisy in numerical code
+  "TRY003",   # long message at the raise: the rules want messages that say what to fix
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-args = 12
+
+[tool.ruff.lint.pep8-naming]
+# Math symbols allowed by N. List only names that match a published equation and are in the project's glossary.
+extend-ignore-names = ["T", "P", "K", "J", "S", "M", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts and command-line tools may print. Edit: add the project's script folders.
+"**/tests/**" = ["T20", "PLR0913"]  # a test's arguments are its fixtures
+"**/tests/test_*.py" = ["D103"]  # a test's name says what it proves
+"tools/**" = ["T20"]
+"code/**" = ["T20"]     # command-line scripts: they print their status
+# One-off check scripts beside the table or log they wrote. They print, and most cannot be rerun (their inputs were
+# scratch files), so a cleanup may only make changes that leave the syntax tree equal: layout, comments and
+# docstrings. Rules whose fix changes code are off here; `ruff check --select ALL records` still shows them.
+"records/**" = [
+  "T20", "I", "N", "F401", "F541", "F841", "E401", "E712", "E721", "E731", "E741", "E402", "C90", "ARG", "B", "C4", "FURB", "ICN", "ISC", "NPY", "PERF",
+  "PGH", "PL", "PT", "PTH", "RET", "RSE", "RUF", "SIM", "TC", "TRY", "UP", "D205", "D400", "D401",
+]
+
+[tool.mypy]
+files = ["code"]
+strict = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+warn_unreachable = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false

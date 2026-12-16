@@ -35,8 +35,18 @@ for (b, q), c, mk in zip(sides.items(), (RED, CYC[0]), ("s", "^")):
     flip = np.flatnonzero(ok_p != ok_q)
     L = np.where(ok_p, p["logL"], q["logL"])[flip]
     acc = np.where(ok_p, p["acc"], q["acc"])[flip]
-    ax1.plot(best - L, acc, mk, ms=MS * 1.6, color=c, mfc="none", mew=1.2, lw=0, clip_on=False,
-             label=f"certified on one side only, vs {b}")
+    ax1.plot(
+        best - L,
+        acc,
+        mk,
+        ms=MS * 1.6,
+        color=c,
+        mfc="none",
+        mew=1.2,
+        lw=0,
+        clip_on=False,
+        label=f"certified on one side only, vs {b}",
+    )
 ax1.set_xscale("log")
 ax1.set_xlabel("log-likelihood below the best draw (nats)")
 ax1.set_ylabel("accepted steps on the certifying side")

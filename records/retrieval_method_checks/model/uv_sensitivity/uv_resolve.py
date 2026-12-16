@@ -43,8 +43,16 @@ def main():
     U = jnp.asarray(np.array(post["u"][idx], np.float64), pipe.dtype)
     L, Y, acc, ok = E._solve_rows(pipe, U, True)
     mu = np.asarray(pipe.observed_depth_from_y_jit(Y, pipe.theta_batch(U)), np.float64)
-    np.savez(out, post_row=idx, logL=np.asarray(L, np.float64), logL_run=post["log_l"][idx], ok=np.asarray(ok),
-             acc=np.asarray(acc), mu=mu, seconds=time.time() - t0)
+    np.savez(
+        out,
+        post_row=idx,
+        logL=np.asarray(L, np.float64),
+        logL_run=post["log_l"][idx],
+        ok=np.asarray(ok),
+        acc=np.asarray(acc),
+        mu=mu,
+        seconds=time.time() - t0,
+    )
     print(out, np.asarray(ok).tolist(), (np.asarray(L) - post["log_l"][idx]).round(3).tolist(), round(time.time() - t0))
 
 

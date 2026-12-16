@@ -73,9 +73,11 @@ def main():
     want = np.tile(theta[idx], (len(blocks), 1))
     want[:, j] = tint
     err = np.max(np.abs(th - want) / np.maximum(np.abs(want), 1.0))
-    print(f"rows {len(Z)} of batch {n_batch}; theta mapping max rel err {err:.2e}; in window "
-          f"{[int(tp_in[k * len(idx):(k + 1) * len(idx)].sum()) for k in range(len(blocks))]} of {len(idx)} per block",
-          flush=True)
+    print(
+        f"rows {len(Z)} of batch {n_batch}; theta mapping max rel err {err:.2e}; in window "
+        f"{[int(tp_in[k * len(idx) : (k + 1) * len(idx)].sum()) for k in range(len(blocks))]} of {len(idx)} per block",
+        flush=True,
+    )
     assert err < 1e-7, err  # the clip moves a row at the floor by 6e-9
     if args.no_solve:
         return 0
@@ -88,16 +90,32 @@ def main():
     reason = np.asarray(jax.device_get(st.reason))[: len(Z)]
     frozen = reason == constants.TERM_DT_MIN_FROZEN
     print(f"cold batch {time.time() - t0:.0f} s", flush=True)
-    np.savez(args.out, idx=np.tile(idx, len(blocks)), theta=th, tint=tint, block=np.repeat(np.arange(len(blocks)), len(idx)),
-             log_l_run=np.tile(log_l[idx], len(blocks)), log_l_cold=np.where(rej.dead | frozen, -np.inf, L), log_l_raw=L,
-             accept=acc, reject_code=np.where(rej.dead, rej.code(), -1), frozen=frozen, reason=reason, tp_in=tp_in[: len(Z)],
-             param_names=np.array(names), seed=seed)
+    np.savez(
+        args.out,
+        idx=np.tile(idx, len(blocks)),
+        theta=th,
+        tint=tint,
+        block=np.repeat(np.arange(len(blocks)), len(idx)),
+        log_l_run=np.tile(log_l[idx], len(blocks)),
+        log_l_cold=np.where(rej.dead | frozen, -np.inf, L),
+        log_l_raw=L,
+        accept=acc,
+        reject_code=np.where(rej.dead, rej.code(), -1),
+        frozen=frozen,
+        reason=reason,
+        tp_in=tp_in[: len(Z)],
+        param_names=np.array(names),
+        seed=seed,
+    )
     for k, t in enumerate((None, *TINT_COPIES_K)):
         s = slice(k * len(idx), (k + 1) * len(idx))
         ok = np.isfinite(np.where(rej.dead | frozen, -np.inf, L)[s])
         d = (L[s] - log_l[idx])[ok]
-        print(f"Tint {'run' if t is None else t}: certified cold {int(ok.sum())} of {len(idx)}; frozen {int(frozen[s].sum())}; "
-              f"median L_cold - L_run {np.median(d) if d.size else float('nan'):+.3f}", flush=True)
+        print(
+            f"Tint {'run' if t is None else t}: certified cold {int(ok.sum())} of {len(idx)}; frozen {int(frozen[s].sum())}; "
+            f"median L_cold - L_run {np.median(d) if d.size else float('nan'):+.3f}",
+            flush=True,
+        )
     return 0
 
 

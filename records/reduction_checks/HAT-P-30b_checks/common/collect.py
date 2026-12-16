@@ -7,6 +7,7 @@ detector, residuals in published sigma. Also reports the depth change against th
 in units of the original run's error, and any scatter_mult values. Extra TESTDIRs give the change against those runs too
 (for the sampler-noise comparison).
 """
+
 import glob
 import json
 import re
@@ -55,20 +56,30 @@ def main() -> None:
         resid = (depth - offset - pub) / pub_err
         o = read_channels(glob.glob(ORIG.format(det=det)), n)
         o_depth, o_err = o["rp"] ** 2, 2 * o["rp"] * o["rp_err"]
-        d = {"n_bins": n, "mean_offset_ppm": offset * PPM, "rms_sigma": float(np.sqrt(np.mean(resid**2))),
-             "fraction_beyond_2sigma": float(np.mean(np.abs(resid) > 2)),
-             "median_error_ratio_over_published": float(np.median(depth_err / pub_err)),
-             "median_error_ppm": float(np.median(depth_err) * PPM),
-             "change_vs_original_ppm_rms": float(np.sqrt(np.mean(((depth - o_depth) * PPM) ** 2))),
-             "change_vs_original_sigma_rms": float(np.sqrt(np.mean(((depth - o_depth) / o_err) ** 2))),
-             "change_vs_original_mean_ppm": float(np.mean((depth - o_depth) * PPM)),
-             "scatter_mult_median": None if np.isnan(new["scatter_mult"]).all() else float(np.nanmedian(new["scatter_mult"])),
-             "bins": {"wave_um": mid.tolist(), "depth": depth.tolist(), "depth_err": depth_err.tolist(),
-                      "resid_vs_published_sigma": resid.tolist(),
-                      "change_vs_original_ppm": ((depth - o_depth) * PPM).tolist(),
-                      "change_vs_original_sigma_orig_err": ((depth - o_depth) / o_err).tolist(),
-                      "change_vs_original_sigma_own_err": ((depth - o_depth) / depth_err).tolist(),
-                      "scatter_mult": new["scatter_mult"].tolist()}}
+        d = {
+            "n_bins": n,
+            "mean_offset_ppm": offset * PPM,
+            "rms_sigma": float(np.sqrt(np.mean(resid**2))),
+            "fraction_beyond_2sigma": float(np.mean(np.abs(resid) > 2)),
+            "median_error_ratio_over_published": float(np.median(depth_err / pub_err)),
+            "median_error_ppm": float(np.median(depth_err) * PPM),
+            "change_vs_original_ppm_rms": float(np.sqrt(np.mean(((depth - o_depth) * PPM) ** 2))),
+            "change_vs_original_sigma_rms": float(np.sqrt(np.mean(((depth - o_depth) / o_err) ** 2))),
+            "change_vs_original_mean_ppm": float(np.mean((depth - o_depth) * PPM)),
+            "scatter_mult_median": None
+            if np.isnan(new["scatter_mult"]).all()
+            else float(np.nanmedian(new["scatter_mult"])),
+            "bins": {
+                "wave_um": mid.tolist(),
+                "depth": depth.tolist(),
+                "depth_err": depth_err.tolist(),
+                "resid_vs_published_sigma": resid.tolist(),
+                "change_vs_original_ppm": ((depth - o_depth) * PPM).tolist(),
+                "change_vs_original_sigma_orig_err": ((depth - o_depth) / o_err).tolist(),
+                "change_vs_original_sigma_own_err": ((depth - o_depth) / depth_err).tolist(),
+                "scatter_mult": new["scatter_mult"].tolist(),
+            },
+        }
         for other in others:
             x = read_channels(run_dirs(other, det), n)
             if not np.isnan(x["rp"]).any():

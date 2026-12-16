@@ -11,6 +11,7 @@ white-light t0, a/Rs, inc of the original run, ExoTiC-LD quadratic coefficients 
 e = 0. Injected depth = published depth + 100 ppm sin(2 pi wavelength / 0.4 um). Everything else in the Stage 4
 folder (errors, masks, time, limb darkening) is linked or copied unchanged. Writes OUTDIR/inject_truth.json.
 """
+
 import glob
 import json
 import os
@@ -75,8 +76,15 @@ def main() -> None:
             f0 = np.nanmean(np.where(mask[c] == 1, np.nan, data[c]))
             data[c] = f0 * (np.asarray(tab["polynomial"], dtype=float) * transit + np.roll(resid, int(shifts[c])))
         h["data"][...] = data
-    truth = {"det": det, "shift": shift_arg, "shifts": [int(x) for x in shifts], "depth_injected": depth_inj.tolist(), "wave_um": mid.tolist(),
-             "white_params_used": white, "source_stage4": str(src)}
+    truth = {
+        "det": det,
+        "shift": shift_arg,
+        "shifts": [int(x) for x in shifts],
+        "depth_injected": depth_inj.tolist(),
+        "wave_um": mid.tolist(),
+        "white_params_used": white,
+        "source_stage4": str(src),
+    }
     (outdir / "inject_truth.json").write_text(json.dumps(truth))
     print("wrote", new)
 

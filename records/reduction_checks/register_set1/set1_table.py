@@ -5,6 +5,7 @@ SET_DIR holds one folder per variant, each with data/inhouse_reductions/PLANET. 
 table gives the largest relative change of the Stage 3 optimal spectra (0 means the setting never acted before
 Stage 4), the change of the science bins in ppm and in units of the bin error, and the pass bar.
 """
+
 import json
 import pathlib
 import sys
@@ -39,7 +40,9 @@ def science(variant):
 
 variants = sys.argv[3:] or sorted(p.name for p in set_dir.iterdir() if (p / "DONE").exists() and p.name != "base")
 base_sci = science("base")
-print(f"{'variant':10s} {'det':5s} {'S3 max rel':>11s} {'S3 mask diff':>12s}  science bins: median, max |d| ppm; max |d|/err; pass")
+print(
+    f"{'variant':10s} {'det':5s} {'S3 max rel':>11s} {'S3 mask diff':>12s}  science bins: median, max |d| ppm; max |d|/err; pass"
+)
 for v in variants:
     sci = science(v)
     bar = json.loads((planet_dir(v) / "compare.json").read_text())
@@ -55,5 +58,7 @@ for v in variants:
         key = [k for k in sci if det in k.lower()]
         d = np.concatenate([sci[k][0] - base_sci[k][0] for k in key])
         e = np.concatenate([base_sci[k][1] for k in key])
-        print(f"{v:10s} {det:5s} {s3}  {np.median(np.abs(d)):6.1f} {np.abs(d).max():6.1f} {np.abs(d / e).max():5.2f}  "
-              f"{bar['pass_all']}")
+        print(
+            f"{v:10s} {det:5s} {s3}  {np.median(np.abs(d)):6.1f} {np.abs(d).max():6.1f} {np.abs(d / e).max():5.2f}  "
+            f"{bar['pass_all']}"
+        )

@@ -8,6 +8,7 @@ or 1 when that is within SAME_BIN of 1. On NRS1 the centres are the same, and on
 lower. A figure point farther than SHIFTED_BIN from every table bin is left out. Output columns are those of the
 other reference files.
 """
+
 import pathlib
 import sys
 
@@ -36,4 +37,6 @@ for det, table_file in (("NRS1", sys.argv[2]), ("NRS2", sys.argv[3])):
         rows.append((wave, table["wave_low"][k] * factor, table["wave_hig"][k] * factor, rp, rp_err, rp_err))
     made = pd.DataFrame(rows, columns=["wave", "wave_low", "wave_hig", "rp/rs", "rp/rs_err_low", "rp/rs_err_hih"])
     made.to_csv(out / f"G395H_{det}_R300_eureka_from_figure.csv")
-    print(f"{det}: {len(made)} of {len(table)} table bins have a figure point; edges times {factor:.6f}; bins overlap: {bool(np.any(made['wave_low'].to_numpy()[1:] < made['wave_hig'].to_numpy()[:-1] - 1e-6))}")
+    print(
+        f"{det}: {len(made)} of {len(table)} table bins have a figure point; edges times {factor:.6f}; bins overlap: {bool(np.any(made['wave_low'].to_numpy()[1:] < made['wave_hig'].to_numpy()[:-1] - 1e-6))}"
+    )

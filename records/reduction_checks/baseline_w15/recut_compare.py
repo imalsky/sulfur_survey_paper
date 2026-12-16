@@ -7,6 +7,7 @@ the weighted mean depth of the detector (a stand-in for the white depth), the SO
 summed light curve at the file boundaries of either cut (20 integrations each side, cut over cut A): the largest
 one, and the 95th percentile of the same step taken away from every boundary.
 """
+
 import pathlib
 import sys
 
@@ -21,7 +22,9 @@ EDGE = 20  # integrations each side of a file boundary
 PPM = 1e6
 
 centre, _, _, err_lo, err_hi = np.loadtxt(
-    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat", unpack=True)
+    RECORD / "transmission_spectra" / "Eureka_r1" / "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    unpack=True,
+)
 gap = int(np.argmax(np.diff(centre)))
 rows = {"nrs1": slice(0, gap + 1), "nrs2": slice(gap + 1, None)}
 error = 0.5 * (err_lo + err_hi)
@@ -37,8 +40,10 @@ def white(folder: pathlib.Path, det: str, arm: str) -> np.ndarray:
 
 for arm in ("shipped", "shippedsig5"):
     print(f"\nbinned clip arm: {arm}")
-    print("rule   det  cut   mean-depth diff (ppm, sigma)   SO2 contrast diff (ppm, sigma)   largest bin (sigma)   "
-          "largest boundary step (ppm), 95 % away from boundaries")
+    print(
+        "rule   det  cut   mean-depth diff (ppm, sigma)   SO2 contrast diff (ppm, sigma)   largest bin (sigma)   "
+        "largest boundary step (ppm), 95 % away from boundaries"
+    )
     for rule in rules:
         for det in ("nrs1", "nrs2"):
             wl, err = centre[rows[det]], error[rows[det]]
@@ -69,8 +74,10 @@ for arm in ("shipped", "shippedsig5"):
                 edges = sorted(set(np.cumsum(CUTS[cut])[:-1]) | set(np.cumsum(CUTS["A"])[:-1]))
 
                 def step_at(i: int) -> float:
-                    return float(np.nanmean(ratio[i:i + EDGE]) - np.nanmean(ratio[i - EDGE:i]))
+                    return float(np.nanmean(ratio[i : i + EDGE]) - np.nanmean(ratio[i - EDGE : i]))
 
                 step, edge = max(((step_at(e), e) for e in edges), key=lambda pair: abs(pair[0]))
-                away = [abs(step_at(i)) for i in range(EDGE, ratio.size - EDGE) if min(abs(i - e) for e in edges) >= EDGE]
+                away = [
+                    abs(step_at(i)) for i in range(EDGE, ratio.size - EDGE) if min(abs(i - e) for e in edges) >= EDGE
+                ]
                 print(text + f"   {step * PPM:+14.1f} at {edge}, {np.percentile(away, 95) * PPM:5.1f}")

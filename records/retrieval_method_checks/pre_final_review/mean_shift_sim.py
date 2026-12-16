@@ -10,6 +10,7 @@ measured 24 % would fail the separate 15 % guard in every trial). A tilt of a si
 
 Usage (from the vulcan-retrieval root): python -I <this file>
 """
+
 import numpy as np
 
 Q = (0.16, 0.5, 0.84)
@@ -20,17 +21,23 @@ post = np.load("scratch/w39_run_check/run_files/nautilus_posterior.npz")
 names = [str(n) for n in d["param_names"]]
 sci = [names.index(n) for n in SCI]
 js = names.index("s_o")
-lw = post["log_w"]; w = np.exp(lw - lw.max()); w /= w.sum()
+lw = post["log_w"]
+w = np.exp(lw - lw.max())
+w /= w.sum()
 th_all = post["theta"]
 mu = w @ th_all
 sd = np.sqrt(w @ (th_all - mu) ** 2)
 m = (d["block"] == 0) & np.isfinite(d["log_l_cold"])
 pool = d["log_l_cold"][m] - d["log_l_run"][m]
-print(f"dL pool: {len(pool)} certified rows; median |dL| {np.median(np.abs(pool)):.3f}, max {pool.max():+.2f}, min {pool.min():+.2f}; lost share {LOST}")
+print(
+    f"dL pool: {len(pool)} certified rows; median |dL| {np.median(np.abs(pool)):.3f}, max {pool.max():+.2f}, min {pool.min():+.2f}; lost share {LOST}"
+)
 
 
 def wquant(x, wt):
-    o = np.argsort(x); c = np.cumsum(wt[o]); c = (c - 0.5 * wt[o]) / c[-1]
+    o = np.argsort(x)
+    c = np.cumsum(wt[o])
+    c = (c - 0.5 * wt[o]) / c[-1]
     return np.interp(Q, c, x[o])
 
 
@@ -54,9 +61,13 @@ for tilt in (0.0, -0.1, 0.1, -0.2, 0.2):
         dl_u[rng.random(len(uq)) < LOST] = np.nan
         out.append(stats(th_all[idx], dl_u[inv] + tilt * (th_all[idx, js] - mu[js]) / sd[js]))
     q, m4, so, ess = np.array(out).T
-    fails = "  ".join(f"{name} P(>{lim}) {np.mean(x > lim):.3f}" for name, x, lims in
-                      (("quantile", q, (0.1,)), ("mean4", m4, (0.1, 0.125)), ("so_end", so, (0.1, 0.125, 0.15)))
-                      for lim in lims)
+    fails = "  ".join(
+        f"{name} P(>{lim}) {np.mean(x > lim):.3f}"
+        for name, x, lims in (("quantile", q, (0.1,)), ("mean4", m4, (0.1, 0.125)), ("so_end", so, (0.1, 0.125, 0.15)))
+        for lim in lims
+    )
     both = np.mean((m4 > 0.125) | (so > 0.15))
-    print(f"tilt {tilt:+.1f}: {fails}  mean4>0.125 or so_end>0.15: {both:.3f} | so_end 99% {np.percentile(so, 99):.3f} | "
-          f"ess share 1%/50% {np.percentile(ess, 1):.2f}/{np.median(ess):.2f}")
+    print(
+        f"tilt {tilt:+.1f}: {fails}  mean4>0.125 or so_end>0.15: {both:.3f} | so_end 99% {np.percentile(so, 99):.3f} | "
+        f"ess share 1%/50% {np.percentile(ess, 1):.2f}/{np.median(ess):.2f}"
+    )

@@ -5,6 +5,7 @@ white: the original EPF, with a free scatter_mult line if SCATTER is 1.
 spec: as white, but t0, inc and a are 'fixed' at the 50th percentile of the white-light fit in WHITE_CSV
 (what Eureka! does itself for 'white_fixed' parameters).
 """
+
 import csv
 import re
 import sys
@@ -19,7 +20,9 @@ def main() -> None:
         with open(sys.argv[5]) as f:
             white = {r["Parameter"]: float(r["50th"]) for r in csv.DictReader(f)}
         for key in ("t0", "inc", "a"):
-            text, n = re.subn(rf"^({key}\s+)\S+(\s+)'white_fixed'", rf"\g<1>{white[key]!r}\g<2>'fixed'", text, flags=re.M)
+            text, n = re.subn(
+                rf"^({key}\s+)\S+(\s+)'white_fixed'", rf"\g<1>{white[key]!r}\g<2>'fixed'", text, flags=re.M
+            )
             if n != 1:
                 raise ValueError(f"{key} line matched {n} times")
     elif kind != "white":

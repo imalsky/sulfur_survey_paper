@@ -1,4 +1,5 @@
 """Which binned clip reproduces the points the published light curves mask? usage: mask_rule.py RUN DET ARM"""
+
 import pathlib
 import sys
 
@@ -34,8 +35,10 @@ with h5py.File(REC / "light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_ligh
     fp, time = h[f"{D}_light_curves"][:], h[f"{D}_time"][:]
 pub = np.logical_not(fp > 0)
 whole = pub.all(axis=0)
-print(f"{det}: published masks {pub.sum()} points; {whole.sum()} integrations are masked in every bin (time is NaN at {np.isnan(time).sum()});"
-      f" outside those: {pub[:, np.logical_not(whole)].sum()} points, {pub[:, :520][:, np.logical_not(whole[:520])].sum()} in segments 1-2 and {pub[:, 520:][:, np.logical_not(whole[520:])].sum()} in segment 3")
+print(
+    f"{det}: published masks {pub.sum()} points; {whole.sum()} integrations are masked in every bin (time is NaN at {np.isnan(time).sum()});"
+    f" outside those: {pub[:, np.logical_not(whole)].sum()} points, {pub[:, :520][:, np.logical_not(whole[:520])].sum()} in segments 1-2 and {pub[:, 520:][:, np.logical_not(whole[520:])].sum()} in segment 3"
+)
 print("  whole integrations masked:", np.flatnonzero(whole).tolist())
 f = sorted((run / det / f"Stage3_{arm}").glob("S3_*/ap*/*SpecData.h5"), key=lambda p: p.stat().st_mtime)[-1]
 with xr.open_dataset(f, engine="h5netcdf") as ds:
@@ -48,5 +51,7 @@ keep = np.logical_not(whole)
 for sigma, box in ((5, 5), (5, 20), (4, 5), (3.5, 5), (3, 5), (3, 20), (2.5, 5)):
     ours = np.array([clip_outliers(lc.data, np.ma.getmaskarray(lc), sigma, box) for lc in lcs])
     both = (ours & pub)[:, keep].sum()
-    print(f"  sigma {sigma:3.1f} box {box:2d}: we mask {ours[:, keep].sum():4d} ({ours[:, :520][:, keep[:520]].sum():3d} + {ours[:, 520:][:, keep[520:]].sum():3d});"
-          f" in common with published {both:4d}; only ours {(ours & np.logical_not(pub))[:, keep].sum():4d}; only published {(pub & np.logical_not(ours))[:, keep].sum():4d}")
+    print(
+        f"  sigma {sigma:3.1f} box {box:2d}: we mask {ours[:, keep].sum():4d} ({ours[:, :520][:, keep[:520]].sum():3d} + {ours[:, 520:][:, keep[520:]].sum():3d});"
+        f" in common with published {both:4d}; only ours {(ours & np.logical_not(pub))[:, keep].sum():4d}; only published {(pub & np.logical_not(ours))[:, keep].sum():4d}"
+    )

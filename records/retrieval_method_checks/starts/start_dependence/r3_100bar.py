@@ -44,14 +44,28 @@ def main():
 
     def diag(final):
         cd = m.conv_diag(final)
-        return {"cert": cd.conv_normal, "accept": final.accept_count, "t": final.t, "dt": final.dt,
-                "longdy": final.longdy, "reason": final.termination_reason}
+        return {
+            "cert": cd.conv_normal,
+            "accept": final.accept_count,
+            "t": final.t,
+            "dt": final.dt,
+            "longdy": final.longdy,
+            "reason": final.termination_reason,
+        }
 
     run_cold = jax.jit(lambda th: (lambda f: (f[0].y, diag(f[0])))(chem.run_diag(th)))
-    run_warm = jax.jit(lambda th, y: (lambda f: (f[0].y, diag(f[0])))(
-        chem.run_diag(th, warm_y=y, lnZ_ref=0.0, c_o_ref=0.0, s_o_ref=0.0)))
-    res = {"theta": th_np, "task": json.dumps(t), "p_bar": np.asarray(chem.p_bar), "T": T,
-           "species": json.dumps({k: int(v) for k, v in chem.sidx.items()})}
+    run_warm = jax.jit(
+        lambda th, y: (lambda f: (f[0].y, diag(f[0])))(
+            chem.run_diag(th, warm_y=y, lnZ_ref=0.0, c_o_ref=0.0, s_o_ref=0.0)
+        )
+    )
+    res = {
+        "theta": th_np,
+        "task": json.dumps(t),
+        "p_bar": np.asarray(chem.p_bar),
+        "T": T,
+        "species": json.dumps({k: int(v) for k, v in chem.sidx.items()}),
+    }
     t0 = time.time()
     if route == "s1s2":
         th1 = th.at[0].set(0.0).at[1].set(0.0).at[3].set(0.0)
@@ -78,8 +92,11 @@ def main():
     tf[pipe.lnR0_idx] = 0.0
     tf = jnp.asarray(tf)
     depth = np.asarray(fwd.rt_depth(fwd.aux_from_y(jnp.asarray(y), tf[:nct]), *pipe.rt_args(tf)), np.float64)
-    res.update(depth=depth, wl_um=np.asarray(fwd.wl_um, np.float64),
-               logl=float(pipe._rt_val((fwd.aux_from_y(jnp.asarray(y), tf[:nct]), tf))[0]))
+    res.update(
+        depth=depth,
+        wl_um=np.asarray(fwd.wl_um, np.float64),
+        logl=float(pipe._rt_val((fwd.aux_from_y(jnp.asarray(y), tf[:nct]), tf))[0]),
+    )
     np.savez(out, **res)
     return 0
 

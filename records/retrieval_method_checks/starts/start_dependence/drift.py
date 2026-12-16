@@ -33,12 +33,16 @@ def main():
             l_end = float(level(d["y_final"], k, s["NH3"]))
             lv.append(l_end)
             rt.append(rate)
-            lines.append(f"{name} {f.split('/')[-1]:24s} deep NH3 start {level(d['y_warm'], k, s['NH3']):.5f} "
-                         f"end {l_end:.5f} dex at t {float(d['t']):.3e} s; rate (2nd half) {rate:+.3e} dex/s")
+            lines.append(
+                f"{name} {f.split('/')[-1]:24s} deep NH3 start {level(d['y_warm'], k, s['NH3']):.5f} "
+                f"end {l_end:.5f} dex at t {float(d['t']):.3e} s; rate (2nd half) {rate:+.3e} dex/s"
+            )
         if len(lv) >= 2:
             a, b = np.polyfit(lv, rt, 1)
-            lines.append(f"{name} fit rate = {a:+.3e} * (level - {-b / a:.3f}) dex/s: zero-rate level {-b / a:.3f}, "
-                         f"e-folding time {1 / abs(a):.2e} s" + (" (rate rises with level: unstable)" if a > 0 else ""))
+            lines.append(
+                f"{name} fit rate = {a:+.3e} * (level - {-b / a:.3f}) dex/s: zero-rate level {-b / a:.3f}, "
+                f"e-folding time {1 / abs(a):.2e} s" + (" (rate rises with level: unstable)" if a > 0 else "")
+            )
     print("\n".join(lines))
     open(out, "w").write("\n".join(lines) + "\n")
 

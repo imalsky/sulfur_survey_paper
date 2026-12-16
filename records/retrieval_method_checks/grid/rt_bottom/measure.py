@@ -73,8 +73,10 @@ def load_bins() -> dict[str, np.ndarray]:
     r_width = wl / (hi - lo)
     fine = keep & (r_width > MAX_BIN_R)
     keep &= ~fine
-    print(f"[bins] {n_window} centres in {WL_LO_UM}-{WL_HI_UM} um ({whole} wholly inside); "
-          f"dropped {int(fine.sum())} finer than R {MAX_BIN_R:g} at {np.round(wl[fine], 4).tolist()}; kept {int(keep.sum())}")
+    print(
+        f"[bins] {n_window} centres in {WL_LO_UM}-{WL_HI_UM} um ({whole} wholly inside); "
+        f"dropped {int(fine.sum())} finer than R {MAX_BIN_R:g} at {np.round(wl[fine], 4).tolist()}; kept {int(keep.sum())}"
+    )
     edge = keep & ~((lo >= WL_LO_UM) & (hi <= WL_HI_UM))
     print(f"[bins] kept bins not wholly inside the window: {np.round(wl[edge], 4).tolist()}")
     bad = keep & ~(np.isfinite(sigma) & (sigma > 0) & (hi > lo) & np.isfinite(rprs))
@@ -136,9 +138,11 @@ def main() -> None:
         to_art = interp_map.make_to_art(p_chem, rt.p_art_bar)
         B = bin_matrix(rt.nu_edges, bins["lo"], bins["hi"])
         models.append((pbtm, rt, to_art, B))
-        print(f"[rt] art_pbtm_bar={pbtm!r}: {rt.nu_grid.size} bands, ART P {rt.p_art_bar.min():.3e}-"
-              f"{rt.p_art_bar.max()!r} bar (<= chem bottom: {bool(rt.p_art_bar.max() <= p_deep)}), "
-              f"d log10 P {np.diff(np.log10(rt.p_art_bar)).mean():.5f}, built {time.time() - t2:.1f}s")
+        print(
+            f"[rt] art_pbtm_bar={pbtm!r}: {rt.nu_grid.size} bands, ART P {rt.p_art_bar.min():.3e}-"
+            f"{rt.p_art_bar.max()!r} bar (<= chem bottom: {bool(rt.p_art_bar.max() <= p_deep)}), "
+            f"d log10 P {np.diff(np.log10(rt.p_art_bar)).mean():.5f}, built {time.time() - t2:.1f}s"
+        )
 
     theta = jnp.zeros(3 + 1 + 1)  # lnZ, c_o, lnKzz, s_o, uniform T offset (K)
     t1 = time.time()
@@ -181,8 +185,10 @@ def main() -> None:
         native.append(depth)
         binned.append(B @ depth)
         wl_native = np.asarray(rt.wl_um)
-        print(f"[rt] art_pbtm_bar={pbtm!r}: T_art {float(T_art[0]):.1f}-{float(T_art[-1]):.1f} K, "
-              f"mean binned depth {1e6 * binned[-1].mean():.1f} ppm (data {1e6 * bins['depth_obs'].mean():.1f})")
+        print(
+            f"[rt] art_pbtm_bar={pbtm!r}: T_art {float(T_art[0]):.1f}-{float(T_art[-1]):.1f} K, "
+            f"mean binned depth {1e6 * binned[-1].mean():.1f} ppm (data {1e6 * bins['depth_obs'].mean():.1f})"
+        )
 
     d = binned[1] - binned[0]
     ppm = 1e6 * d
@@ -192,19 +198,31 @@ def main() -> None:
     dn = 1e6 * (native[1] - native[0])[win]
     print(f"[result] {len(d)} bins; deep bottom minus 7 bar")
     print(f"[result] max |diff| = {abs(ppm[i]):.3f} ppm (signed {ppm[i]:+.3f}) at {bins['wl'][i]:.4f} um")
-    print(f"[result] max |diff|/sigma = {abs(z[j]):.4f} (signed {z[j]:+.4f}) at {bins['wl'][j]:.4f} um, "
-          f"sigma there {1e6 * bins['sigma'][j]:.1f} ppm")
+    print(
+        f"[result] max |diff|/sigma = {abs(z[j]):.4f} (signed {z[j]:+.4f}) at {bins['wl'][j]:.4f} um, "
+        f"sigma there {1e6 * bins['sigma'][j]:.1f} ppm"
+    )
     print(f"[result] median |diff| = {np.median(np.abs(ppm)):.3f} ppm; mean diff {np.mean(ppm):+.3f} ppm")
-    print(f"[result] native bands in window: {win.sum()}, max |diff| {np.abs(dn).max():.3f} ppm, "
-          f"min {dn.min():+.3f}, max {dn.max():+.3f}")
+    print(
+        f"[result] native bands in window: {win.sum()}, max |diff| {np.abs(dn).max():.3f} ppm, "
+        f"min {dn.min():+.3f}, max {dn.max():+.3f}"
+    )
     for k in range(len(d)):
-        print(f"[bin] {bins['wl'][k]:.4f} um  7bar {1e6 * binned[0][k]:.2f}  deep {1e6 * binned[1][k]:.2f}"
-              f"  diff {ppm[k]:+.3f} ppm  {z[k]:+.4f} sigma")
+        print(
+            f"[bin] {bins['wl'][k]:.4f} um  7bar {1e6 * binned[0][k]:.2f}  deep {1e6 * binned[1][k]:.2f}"
+            f"  diff {ppm[k]:+.3f} ppm  {z[k]:+.4f} sigma"
+        )
     np.savez(
         HERE / "rt_bottom.npz",
-        wl_um=bins["wl"], wl_lo_um=bins["lo"], wl_hi_um=bins["hi"], sigma=bins["sigma"],
-        depth_7bar=binned[0], depth_deep=binned[1], pbtm_bar=np.asarray([m[0] for m in models]),
-        p_chem_deep_bar=p_deep, conv_normal=bool(np.asarray(cd.conv_normal)),
+        wl_um=bins["wl"],
+        wl_lo_um=bins["lo"],
+        wl_hi_um=bins["hi"],
+        sigma=bins["sigma"],
+        depth_7bar=binned[0],
+        depth_deep=binned[1],
+        pbtm_bar=np.asarray([m[0] for m in models]),
+        p_chem_deep_bar=p_deep,
+        conv_normal=bool(np.asarray(cd.conv_normal)),
     )
     print(f"[done] wall {time.time() - t0:.1f}s")
 

@@ -2,6 +2,7 @@
 
 Usage (from the vulcan-retrieval root): python scratch/cold_rows/shift_noise.py
 """
+
 from pathlib import Path
 
 import numpy as np
@@ -27,9 +28,18 @@ def shifts(rows, dlog, j):
 
 
 top = np.sort(dl)[::-1][:6]
-print("largest L_cold - L_run:", np.round(top, 2), "| rows below -1:", int((dl < -1).sum()), "| within 0.1:", int((np.abs(dl) < 0.1).sum()))
+print(
+    "largest L_cold - L_run:",
+    np.round(top, 2),
+    "| rows below -1:",
+    int((dl < -1).sum()),
+    "| within 0.1:",
+    int((np.abs(dl) < 0.1).sum()),
+)
 w = np.exp(dl - dl.max())
-print(f"effective rows {w.sum() ** 2 / (w ** 2).sum():.0f} of {len(dl)}; weight share of the top row {w.max() / w.sum():.2f}, top 3 {np.sort(w)[-3:].sum() / w.sum():.2f}")
+print(
+    f"effective rows {w.sum() ** 2 / (w**2).sum():.0f} of {len(dl)}; weight share of the top row {w.max() / w.sum():.2f}, top 3 {np.sort(w)[-3:].sum() / w.sum():.2f}"
+)
 rng = np.random.default_rng(0)
 for name in ("s_o", "lnZ", "c_o", "lnKzz", "Tint"):
     if name not in names:
@@ -40,4 +50,6 @@ for name in ("s_o", "lnZ", "c_o", "lnKzz", "Tint"):
     notop = shifts(th[ok][keep], dl[keep], j)
     clip = shifts(th[ok], np.minimum(dl, 0.0), j)
     boot = np.array([shifts(th[ok][i], dl[i], j) for i in (rng.integers(0, len(dl), len(dl)) for _ in range(2000))])
-    print(f"{name:6s} q16/50/84 shift {np.round(full, 2)} | without the top row {np.round(notop, 2)} | gains capped at 0 {np.round(clip, 2)} | bootstrap sd {np.round(boot.std(axis=0), 2)}")
+    print(
+        f"{name:6s} q16/50/84 shift {np.round(full, 2)} | without the top row {np.round(notop, 2)} | gains capped at 0 {np.round(clip, 2)} | bootstrap sd {np.round(boot.std(axis=0), 2)}"
+    )

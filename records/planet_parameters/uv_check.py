@@ -1,4 +1,5 @@
 """Check that every survey planet's stellar UV file obeys the MUSCLES rule."""
+
 import csv
 import pathlib
 import sys
@@ -13,9 +14,23 @@ import uv  # noqa: E402
 P = PAPER / "records/planet_parameters"
 stars = list(csv.DictReader(open(P / "muscles_stars.csv")))
 assign = {r["host"]: r for r in csv.DictReader(open(P / "uv_assignment.csv"))}
-CASES = {"WASP-39": "w39b", "WASP-94 A": "wasp94ab", "HD 209458": "hd209b", "HAT-P-26": "hatp26b", "HD 189733": "hd189b",
-         "HAT-P-12": "hatp12b", "WASP-15": "wasp15b", "HAT-P-30": "hatp30b", "WASP-166": "w166b", "WASP-96": "w96b",
-         "Kepler-12": "kepler12b", "TOI-1130": "toi1130b", "NGTS-2": "ngts2b", "HAT-P-1": None, "WASP-80": None}
+CASES = {
+    "WASP-39": "w39b",
+    "WASP-94 A": "wasp94ab",
+    "HD 209458": "hd209b",
+    "HAT-P-26": "hatp26b",
+    "HD 189733": "hd189b",
+    "HAT-P-12": "hatp12b",
+    "WASP-15": "wasp15b",
+    "HAT-P-30": "hatp30b",
+    "WASP-166": "w166b",
+    "WASP-96": "w96b",
+    "Kepler-12": "kepler12b",
+    "TOI-1130": "toi1130b",
+    "NGTS-2": "ngts2b",
+    "HAT-P-1": None,
+    "WASP-80": None,
+}
 names = {s["star"] for s in stars}
 for host, case in CASES.items():
     a = assign[host]
@@ -23,8 +38,10 @@ for host, case in CASES.items():
     want = host if host in names else min(stars, key=lambda s: abs(float(s["teff_K"]) - teff))["star"]
     rule = "ok" if want == a["muscles_star"] else f"RULE BROKEN: want {want}"
     fits = P / "downloads/muscles" / pathlib.Path(a["file_path"]).name
-    msg = [f"{host:10s} Teff {teff:.0f} -> {a['muscles_star']:9s} ({a['own_or_nearest']}, {a['delta_K']} K) rule {rule}",
-           f"fits {'ok' if fits.exists() else 'MISSING'}"]
+    msg = [
+        f"{host:10s} Teff {teff:.0f} -> {a['muscles_star']:9s} ({a['own_or_nearest']}, {a['delta_K']} K) rule {rule}",
+        f"fits {'ok' if fits.exists() else 'MISSING'}",
+    ]
     if case:
         d = REPO / "data/survey" / case
         f = d / f"sflux_{case}_survey.txt"
@@ -38,10 +55,15 @@ for host, case in CASES.items():
             if new == old:
                 msg.append("file identical to the rule's output")
             else:
-                A = np.loadtxt(f, comments="#"); B = np.array([[float(x) for x in l.split()] for l in new.splitlines() if l and not l.startswith("#")])
+                A = np.loadtxt(f, comments="#")
+                B = np.array([[float(x) for x in l.split()] for l in new.splitlines() if l and not l.startswith("#")])
                 same = A.shape == B.shape and np.allclose(A[:, 0], B[:, 0])
                 r = (A[:, 1] / B[:, 1])[B[:, 1] > 0] if same else None
-                msg.append(f"FILE DIFFERS: ratio {np.nanmin(r):.4f}-{np.nanmax(r):.4f}" if same else f"FILE DIFFERS: shapes {A.shape} {B.shape}")
+                msg.append(
+                    f"FILE DIFFERS: ratio {np.nanmin(r):.4f}-{np.nanmax(r):.4f}"
+                    if same
+                    else f"FILE DIFFERS: shapes {A.shape} {B.shape}"
+                )
     else:
         msg.append("no case built yet")
     print(" | ".join(msg))

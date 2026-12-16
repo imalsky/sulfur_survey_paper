@@ -3,6 +3,7 @@
 usage: clip_versions.py RUN DET ARM SIGMA BOX_WIDTH MAXITERS
 Prints the number of clipped points per segment and how far the binned light curves are from the published ones.
 """
+
 import pathlib
 import sys
 
@@ -14,8 +15,15 @@ from astropy.stats import sigma_clip
 
 run, det, arm = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 sigma, box_width, maxiters = float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
-PUB = (pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
-       / "light_curves_and_models" / "Eureka_r1")
+PUB = (
+    pathlib.Path(__file__).resolve().parents[3]
+    / "data"
+    / "published_spectra"
+    / "raw"
+    / "zenodo_14779026"
+    / "light_curves_and_models"
+    / "Eureka_r1"
+)
 SEGMENTS = ((0, 260), (260, 520), (520, 685))
 
 
@@ -47,11 +55,17 @@ with h5py.File(f, "r") as ds:
 clipped = np.zeros_like(mask)
 for w in range(opt.shape[1]):
     clipped[:, w] = clip_outliers(opt[:, w], mask[:, w])
-print(f"astropy {astropy.__version__}, numpy {np.__version__}: clipped points per segment",
-      [int(clipped[a:b].sum()) for a, b in SEGMENTS], "of", [int((b - a) * opt.shape[1]) for a, b in SEGMENTS])
+print(
+    f"astropy {astropy.__version__}, numpy {np.__version__}: clipped points per segment",
+    [int(clipped[a:b].sum()) for a, b in SEGMENTS],
+    "of",
+    [int((b - a) * opt.shape[1]) for a, b in SEGMENTS],
+)
 SPECTRA = pathlib.Path(__file__).resolve().parents[1] / "published" / "transmission_spectra" / "Eureka_r1"
-TABLE = {"R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
-         "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat"}
+TABLE = {
+    "R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat",
+}
 for grid in ("R100", "R400"):
     with h5py.File(PUB / f"Eureka_WASP-15_{grid}_lightcurves.h5", "r") as pub:
         fp, centre = pub[f"{det.upper()}_light_curves"][:], pub[f"{det.upper()}_wavelengths(micron)"][:]
@@ -68,5 +82,7 @@ for grid in ("R100", "R400"):
             lc = np.ma.mean(kept[:, cols], axis=1).filled(np.nan)
             a, p = lc / np.nanmedian(lc), fp[i] / np.nanmedian(fp[i])
             rows.append([np.nanstd(a[s0:s1] - p[s0:s1]) * 1e6 for s0, s1 in SEGMENTS])
-        print(f"  {grid} {name}: median over {len(rows)} bins of rms(ours - published), ppm, per segment:",
-              np.round(np.median(np.array(rows), axis=0), 0))
+        print(
+            f"  {grid} {name}: median over {len(rows)} bins of rms(ours - published), ppm, per segment:",
+            np.round(np.median(np.array(rows), axis=0), 0),
+        )

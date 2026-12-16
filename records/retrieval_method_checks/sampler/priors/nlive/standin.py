@@ -58,7 +58,10 @@ def log_like(x):
     y[:, 4] = x[:, 4] - BANANA_B * ((x[:, 3] - 0.5) ** 2 - s3**2)  # inverse shear
     floor = np.log(2.0) - 0.5 * (x[:, 5] / SD_FLOOR) ** 2 - np.log(SD_FLOOR * np.sqrt(2 * np.pi))
     lp = logsumexp(
-        [np.log(1 - W_NARROW) + _gauss_logpdf(y, mu_main, cov_main), np.log(W_NARROW) + _gauss_logpdf(y, mu_nar, cov_nar)],
+        [
+            np.log(1 - W_NARROW) + _gauss_logpdf(y, mu_main, cov_main),
+            np.log(W_NARROW) + _gauss_logpdf(y, mu_nar, cov_nar),
+        ],
         axis=0,
     )
     out = lp + floor
@@ -104,17 +107,35 @@ if __name__ == "__main__":
     t0 = time.time()
     logz_true, w_nar_true, mean_true = truth()
     s = nautilus.Sampler(
-        lambda z: z, log_like, n_dim=D, n_live=N_LIVE, n_update=N_LIVE // 2, enlarge_per_dim=ENLARGE,
-        n_networks=4, n_batch=N_BATCH, vectorized=True, pass_dict=False, seed=SEED,
+        lambda z: z,
+        log_like,
+        n_dim=D,
+        n_live=N_LIVE,
+        n_update=N_LIVE // 2,
+        enlarge_per_dim=ENLARGE,
+        n_networks=4,
+        n_batch=N_BATCH,
+        vectorized=True,
+        pass_dict=False,
+        seed=SEED,
     )
     s.run(f_live=F_LIVE, n_eff=N_EFF, discard_exploration=True, verbose=False)
     pts, logw, logl = s.posterior()
     w = np.exp(logw - logsumexp(logw))
     nar = in_narrow(pts)
     res = dict(
-        sd_narrow=SD_NARROW, D=D, n_live=N_LIVE, seed=SEED, logz=float(s.log_z), logz_true=float(logz_true),
-        dlogz=float(s.log_z - logz_true), w_narrow=float(w[nar].sum()), w_narrow_true=float(w_nar_true),
-        n_like=int(s.n_like), n_eff=float(s.n_eff), mean_err_sd=float(np.max(np.abs(w @ pts - mean_true) / sd)),
+        sd_narrow=SD_NARROW,
+        D=D,
+        n_live=N_LIVE,
+        seed=SEED,
+        logz=float(s.log_z),
+        logz_true=float(logz_true),
+        dlogz=float(s.log_z - logz_true),
+        w_narrow=float(w[nar].sum()),
+        w_narrow_true=float(w_nar_true),
+        n_like=int(s.n_like),
+        n_eff=float(s.n_eff),
+        mean_err_sd=float(np.max(np.abs(w @ pts - mean_true) / sd)),
         seconds=time.time() - t0,
     )
     json.dump(res, open(OUT, "w"))

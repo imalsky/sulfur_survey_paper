@@ -11,6 +11,7 @@ usage: run_baseline.py RUN_DIR DET STAGE ARM [GRID]
 Each published control file is used as it is. Only the keys in the tables below are changed, and each change is
 printed. Outputs: RUN_DIR/DET/Stage1 (when Stage 1 is run), Stage2, Stage3_ARM, Stage4_ARM_GRID, Stage5_ARM_GRID.
 """
+
 import importlib
 import os
 import pathlib
@@ -23,19 +24,25 @@ PAPER = pathlib.Path(__file__).resolve().parents[3]
 RECORD = PAPER / "data" / "published_spectra" / "raw" / "zenodo_14779026"
 CONTROL = RECORD / "extraction_input_files" / "Eureka_r1" / "Eureka_WASP-15b_control_files"
 SPECTRA = RECORD / "transmission_spectra" / "Eureka_r1"
-SPECTRUM = {"R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
-            "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat"}
+SPECTRUM = {
+    "R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
+    "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat",
+}
 LD_DATA = PAPER / "data" / "reduction_reference_files" / "exotic_ld_data"
 DRIVER = PAPER / "code" / "reduction_pipeline"
-STAGES = {1: ("eureka.S1_detector_processing.s1_process", "rampfitJWST"),
-          2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
-          3: ("eureka.S3_data_reduction.s3_reduce", "reduce"),
-          4: ("eureka.S4_generate_lightcurves.s4_genLC", "genlc"),
-          5: ("eureka.S5_lightcurve_fitting.s5_fit", "fitlc")}
+STAGES = {
+    1: ("eureka.S1_detector_processing.s1_process", "rampfitJWST"),
+    2: ("eureka.S2_calibrations.s2_calibrate", "calibrateJWST"),
+    3: ("eureka.S3_data_reduction.s3_reduce", "reduce"),
+    4: ("eureka.S4_generate_lightcurves.s4_genLC", "genlc"),
+    5: ("eureka.S5_lightcurve_fitting.s5_fit", "fitlc"),
+}
 # Keys of an older Eureka! that 1.4 names differently: old key -> (new key, {old value: new value})
-RENAMED = {"custom_bin_file": ("wave_input", {}),
-           "compute_ld": ("compute_ld", {"True": "exotic-ld"}),
-           "exotic_ld_grid": ("exotic_ld_grid", {"3D": "stagger"})}
+RENAMED = {
+    "custom_bin_file": ("wave_input", {}),
+    "compute_ld": ("compute_ld", {"True": "exotic-ld"}),
+    "exotic_ld_grid": ("exotic_ld_grid", {"3D": "stagger"}),
+}
 # Keys that change no number: plots and CPU counts
 NO_EFFECT = {"hide_plots": "True", "isplots_S1": "1", "isplots_S3": "1", "isplots_S4": "1", "isplots_S5": "1"}
 # The paper's Eureka! (commit e8ea1d1c) has no column-outlier test at Stage 4; 1.4 runs one unless it is switched off.
@@ -81,7 +88,9 @@ def write_control_file(run: pathlib.Path, det: str, stage: int, arm: str, grid: 
     elif stage == 4:
         changes["inputdir"] = str(newest_run(run / det / f"Stage3_{arm}").relative_to(run)) + "/"
         path, lo, hi = bins_file(run, det, grid)
-        changes.update(custom_bin_file=str(path), wave_min=repr(lo), wave_max=repr(hi), exotic_ld_direc=str(LD_DATA) + "/")
+        changes.update(
+            custom_bin_file=str(path), wave_min=repr(lo), wave_max=repr(hi), exotic_ld_direc=str(LD_DATA) + "/"
+        )
     else:
         changes["inputdir"] = str(newest_run(run / det / f"Stage4_{arm}_{grid}").relative_to(run)) + "/"
         changes["fit_par"] = f"./S5_fit_par_{det}.epf"
@@ -138,8 +147,21 @@ def main() -> None:
     ncpu = len(os.sched_getaffinity(0))
     label, ecf_dir = write_control_file(run, det, stage, arm, grid, ncpu)
     if stage == 4:  # the limb-darkening grid point of the published stellar parameters, as the survey driver fetches it
-        subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), str(LD_DATA), "stagger", "-0.17", "6371",
-                        "4.1811", "JWST_NIRSpec_G395H"], check=True, timeout=1800)
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(DRIVER / "prefetch_ld.py"),
+                str(LD_DATA),
+                "stagger",
+                "-0.17",
+                "6371",
+                "4.1811",
+                "JWST_NIRSpec_G395H",
+            ],
+            check=True,
+            timeout=1800,
+        )
     if stage == 3:
         restore_whole_frame_background()
     if stage == 3 and arm != "shipped":

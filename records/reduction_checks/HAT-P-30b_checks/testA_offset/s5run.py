@@ -3,6 +3,7 @@
 usage: s5run.py TOPDIR DET INPUTDIR OUTPUTDIR EPF SKIP SEED METHOD [NSTEPS]
 As common/s5run.py, plus METHOD (lsq or emcee) written to the ECF's fit_method key.
 """
+
 import re
 import shutil
 import sys
@@ -22,8 +23,13 @@ def main() -> None:
     topdir = Path(topdir)
     label = f"hatp30b_{det}"
     text = (ORIG / det / f"S5_{label}.ecf").read_text()
-    sets = {"topdir": str(topdir) + "/", "inputdir": inputdir, "outputdir": outputdir, "fit_par": "./S5_fit_par.epf",
-            "fit_method": f"[{method}]"}
+    sets = {
+        "topdir": str(topdir) + "/",
+        "inputdir": inputdir,
+        "outputdir": outputdir,
+        "fit_par": "./S5_fit_par.epf",
+        "fit_method": f"[{method}]",
+    }
     if nsteps:
         sets.update(run_nsteps=nsteps, run_nburn=str(int(nsteps) // 3))
     for key, val in sets.items():

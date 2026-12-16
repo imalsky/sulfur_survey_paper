@@ -5,6 +5,7 @@ The ECFs are the original run's (HAT-P-30b/ecf/DET/S1_*.ecf, S2_*.ecf) with only
 maximum_cores ('none': the ramp-fit option takes only none/quarter/half/all, and half or all would count all CPUs of the
 machine) and ncpu (1) changed. Keys that v1.0 does not read are ignored by Eureka!.
 """
+
 import glob
 import os
 import re
@@ -35,10 +36,17 @@ def main() -> None:
         indir.mkdir(exist_ok=True)
         for f in glob.glob(str(T4 / "uncal_dl" / f"*seg00{seg}_{det}_uncal.fits")):
             (indir / Path(f).name).symlink_to(f)
-        text = fill((ORIG / det / f"S1_hatp30b_{det}.ecf").read_text(), topdir=f"{TOP}/", inputdir=os.path.relpath(indir, TOP) + "/",
-                    outputdir=f"{det}/Stage1_seg{seg}/", maximum_cores="'none'", ncpu="1")
+        text = fill(
+            (ORIG / det / f"S1_hatp30b_{det}.ecf").read_text(),
+            topdir=f"{TOP}/",
+            inputdir=os.path.relpath(indir, TOP) + "/",
+            outputdir=f"{det}/Stage1_seg{seg}/",
+            maximum_cores="'none'",
+            ncpu="1",
+        )
         (ecfdir / f"S1_{label}.ecf").write_text(text)
         from eureka.S1_detector_processing.s1_process import rampfitJWST
+
         rampfitJWST(label, ecf_path=str(ecfdir) + "/")
     else:
         label = f"hatp30b_{det}"
@@ -49,10 +57,15 @@ def main() -> None:
             raise FileNotFoundError(f"expected 3 rateints files for {det}, found {files}")
         for f in files:
             (merged / Path(f).name).symlink_to(f)
-        text = fill((ORIG / det / f"S2_hatp30b_{det}.ecf").read_text(), topdir=f"{TOP}/", inputdir=f"{det}/Stage1/S1_merged/",
-                    outputdir=f"{det}/Stage2/")
+        text = fill(
+            (ORIG / det / f"S2_hatp30b_{det}.ecf").read_text(),
+            topdir=f"{TOP}/",
+            inputdir=f"{det}/Stage1/S1_merged/",
+            outputdir=f"{det}/Stage2/",
+        )
         (ecfdir / f"S2_{label}.ecf").write_text(text)
         from eureka.S2_calibrations.s2_calibrate import calibrateJWST
+
         calibrateJWST(label, ecf_path=str(ecfdir) + "/")
     print("S12_DONE", det, stage, flush=True)
 

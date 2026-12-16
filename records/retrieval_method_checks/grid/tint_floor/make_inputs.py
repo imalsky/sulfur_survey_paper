@@ -26,8 +26,11 @@ for planet in ("w39b", "hatp12b"):
     assert float(rows[0].split()[0]) >= 1e9
     out_atm = OUT / f"atm_{planet}_1000bar.txt"
     out_atm.write_text("\n".join(lines[:2] + rows + lines[2:]) + "\n")
-    for old, new in ((f"atm_file: {atm}", f"atm_file: {out_atm}"), ("\nnz: 100 ", f"\nnz: {NZ_1000} "),
-                     ("\nP_b: 1.0e+08", "\nP_b: 1.0e+09")):
+    for old, new in (
+        (f"atm_file: {atm}", f"atm_file: {out_atm}"),
+        ("\nnz: 100 ", f"\nnz: {NZ_1000} "),
+        ("\nP_b: 1.0e+08", "\nP_b: 1.0e+09"),
+    ):
         assert text.count(old) == 1, (src, old)
         text = text.replace(old, new)
     (OUT / f"{planet}_survey_1000bar.yaml").write_text(text)

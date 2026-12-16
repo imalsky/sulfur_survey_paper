@@ -54,9 +54,12 @@ def main():
     fwd = RF.build_retrieval_forward(cfg)
     chem = fwd.chem
     p = np.asarray(chem.p_bar)
-    print(f"build {time.time() - t0:.1f}s; nz {chem.nz}; p {p[0]:.4g}..{p[-1]:.4g} bar; "
-          f"RT {fwd.p_art_bar.max():.3g}..{fwd.p_art_bar.min():.3g} bar, {fwd.wl_um.size} bands "
-          f"{fwd.wl_um.min():.3f}-{fwd.wl_um.max():.3f} um", flush=True)
+    print(
+        f"build {time.time() - t0:.1f}s; nz {chem.nz}; p {p[0]:.4g}..{p[-1]:.4g} bar; "
+        f"RT {fwd.p_art_bar.max():.3g}..{fwd.p_art_bar.min():.3g} bar, {fwd.wl_um.size} bands "
+        f"{fwd.wl_um.min():.3f}-{fwd.wl_um.max():.3f} um",
+        flush=True,
+    )
 
     tirr = TIRR_FRAC * cfg.prior_Tirr[0] / 0.4
     kz_top = float(cfg.prior_lnKzz[1])
@@ -78,16 +81,23 @@ def main():
         T_chk = np.asarray(fwd.tp_model.eval(jnp.asarray(tp), jnp.asarray(p_chk)))
         in_window_100 = bool(np.all((T_chk >= fwd.tp_model.T_min) & (T_chk <= fwd.tp_model.T_max)))
         in_window_10 = bool(np.all(((T_chk >= fwd.tp_model.T_min) & (T_chk <= fwd.tp_model.T_max))[p_chk <= 10.0]))
-        todo = [lz for lz in (0.0, LNZ_HIGH) if not (HERE / "res" / f"{args.planet}_{args.bottom}_{label}_lnZ{lz:+.1f}.npz").exists()]
+        todo = [
+            lz
+            for lz in (0.0, LNZ_HIGH)
+            if not (HERE / "res" / f"{args.planet}_{args.bottom}_{label}_lnZ{lz:+.1f}.npz").exists()
+        ]
         if not todo:
             continue
         th0 = jnp.asarray(np.concatenate([[0.0, 0.0, lnkzz, 0.0], tp]))
         t1 = time.time()
         y1, cd1 = chem.converged_y(th0, return_conv_diag=True, allow_uncertified=True)
         s1 = time.time() - t1
-        print(f"{label} stage1 {s1:.0f}s cert {bool(np.asarray(cd1.conv_normal) > 0.5)} acc {int(cd1.accept_count)} "
-              f"term {int(cd1.termination_reason)}; T {T.min():.0f}-{T.max():.0f} K, window 10/100 bar "
-              f"{in_window_10}/{in_window_100}", flush=True)
+        print(
+            f"{label} stage1 {s1:.0f}s cert {bool(np.asarray(cd1.conv_normal) > 0.5)} acc {int(cd1.accept_count)} "
+            f"term {int(cd1.termination_reason)}; T {T.min():.0f}-{T.max():.0f} K, window 10/100 bar "
+            f"{in_window_10}/{in_window_100}",
+            flush=True,
+        )
         for lz in todo:
             th = th0.at[0].set(lz)
             t2 = time.time()
@@ -103,16 +113,33 @@ def main():
             cert = bool(np.asarray(cd2.conv_normal) > 0.5)
             np.savez(
                 HERE / "res" / f"{args.planet}_{args.bottom}_{label}_lnZ{lz:+.1f}.npz",
-                p_bar=p, T=T, y=y2, y_eq=y_eq, y_stage1=np.asarray(y1), theta=np.asarray(th),
-                species=np.array(sorted(chem.sidx, key=chem.sidx.get)), gas_mask=np.asarray(fwd.gas_mask),
-                wl_um=fwd.wl_um, nu_edges=fwd.nu_edges, depth=depth,
-                certified=cert, accept_count=int(cd2.accept_count), termination_reason=int(cd2.termination_reason),
-                longdy=float(np.asarray(cd2.longdy)), stage1_certified=bool(np.asarray(cd1.conv_normal) > 0.5),
-                stage1_s=s1, stage2_s=s2, in_window_10=in_window_10, in_window_100=in_window_100,
+                p_bar=p,
+                T=T,
+                y=y2,
+                y_eq=y_eq,
+                y_stage1=np.asarray(y1),
+                theta=np.asarray(th),
+                species=np.array(sorted(chem.sidx, key=chem.sidx.get)),
+                gas_mask=np.asarray(fwd.gas_mask),
+                wl_um=fwd.wl_um,
+                nu_edges=fwd.nu_edges,
+                depth=depth,
+                certified=cert,
+                accept_count=int(cd2.accept_count),
+                termination_reason=int(cd2.termination_reason),
+                longdy=float(np.asarray(cd2.longdy)),
+                stage1_certified=bool(np.asarray(cd1.conv_normal) > 0.5),
+                stage1_s=s1,
+                stage2_s=s2,
+                in_window_10=in_window_10,
+                in_window_100=in_window_100,
                 vulcan_cfg=vcfg,
             )
-            print(f"{label} lnZ {lz:+.1f} stage2 {s2:.0f}s cert {cert} acc {int(cd2.accept_count)} "
-                  f"term {int(cd2.termination_reason)} longdy {float(np.asarray(cd2.longdy)):.3g} finite {fin}", flush=True)
+            print(
+                f"{label} lnZ {lz:+.1f} stage2 {s2:.0f}s cert {cert} acc {int(cd2.accept_count)} "
+                f"term {int(cd2.termination_reason)} longdy {float(np.asarray(cd2.longdy)):.3g} finite {fin}",
+                flush=True,
+            )
     return 0
 
 

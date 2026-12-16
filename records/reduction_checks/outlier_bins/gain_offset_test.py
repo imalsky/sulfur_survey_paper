@@ -4,6 +4,7 @@ Gain-map pixels with an extreme value are bad pixels, and the jwst pipeline flag
 data quality array. The right offset is the one where the two sets coincide.
 Usage: gain_offset_test.py CALINTS_FITS GAIN_FITS
 """
+
 import sys
 
 import numpy as np
@@ -27,10 +28,12 @@ for dy in (-1, 0, 1, 2):
         ys, xs = y0 - gy + dy, x0 - gx + dx
         if ys < 0 or xs < 0:
             continue
-        g = gain_map[ys:ys + ny, xs:xs + nx]
+        g = gain_map[ys : ys + ny, xs : xs + nx]
         if g.shape[0] != ny:
             continue
-        seen = flagged[:, :g.shape[1]]  # an offset in x leaves the map one column short, as in Eureka!
+        seen = flagged[:, : g.shape[1]]  # an offset in x leaves the map one column short, as in Eureka!
         bad = np.abs(g / np.median(gain_map) - 1.0) > GAIN_OFF
         note = "  <- Eureka! 1.4" if (dy, dx) == (1, 1) else ""
-        print(f"offset dy={dy:+d} dx={dx:+d}: bad-gain pixels {bad.sum():4d}, on a flagged pixel {(bad & seen).sum():4d}{note}")
+        print(
+            f"offset dy={dy:+d} dx={dx:+d}: bad-gain pixels {bad.sum():4d}, on a flagged pixel {(bad & seen).sum():4d}{note}"
+        )

@@ -49,12 +49,17 @@ def main():
         a, b = np.load(fa), np.load(fb)
         sidx, p = json.loads(str(a["species"])), a["p_bar"]
         th = a["theta"]
-        head = (f"{name:12s} lnZ {th[0]:+.2f} c_o {th[1]:+.2f} lnKzz {th[2]:+.2f} s_o {th[3]:+.2f} T {a['T'].min():.0f}-"
-                f"{a['T'].max():.0f} K | s1 cert {bool(a['s1_cert'])} | s1s2 cert {bool(a['cert'])} acc {int(a['accept'])}"
-                f" t {float(a['t']):.1e} | cold cert {bool(b['cert'])} acc {int(b['accept'])} t {float(b['t']):.1e}")
+        head = (
+            f"{name:12s} lnZ {th[0]:+.2f} c_o {th[1]:+.2f} lnKzz {th[2]:+.2f} s_o {th[3]:+.2f} T {a['T'].min():.0f}-"
+            f"{a['T'].max():.0f} K | s1 cert {bool(a['s1_cert'])} | s1s2 cert {bool(a['cert'])} acc {int(a['accept'])}"
+            f" t {float(a['t']):.1e} | cold cert {bool(b['cert'])} acc {int(b['accept'])} t {float(b['t']):.1e}"
+        )
         lines.append(head)
         g = gaps(a["y"], b["y"], sidx, p)
-        lines.append("   gap dex (<1e-4 / 1e-4..1e-2 / >=1 bar, x>=1e-10): " + " ".join(f"{s} {"/".join(f"{v:.3f}" for v in x)}" for s, x in g.items()))
+        lines.append(
+            "   gap dex (<1e-4 / 1e-4..1e-2 / >=1 bar, x>=1e-10): "
+            + " ".join(f"{s} {'/'.join(f'{v:.3f}' for v in x)}" for s, x in g.items())
+        )
         frt = f"{stem}_rt.npz"
         if os.path.exists(frt):
             r = np.load(frt)
@@ -64,22 +69,36 @@ def main():
             fc = f"{stem}_rtc.npz"
             if os.path.exists(fc):
                 q = np.load(fc)
-                lines.append("   misfit-free 0.5 chi2: " + " ".join(f"{k[4:]} {float(q[k]):.3f}" for k in q.files
-                                                                   if k.startswith("chi_"))
-                             + "".join(f" | lnL {k[5:]} {float(q[k]):.2f}" for k in q.files if k.startswith("logl_")))
-            lines.append(f"   R100 cold-s1s2: 3.0 um {dd[k3]:+.2f} ppm, max |d| {np.nanmax(np.abs(dd)):.2f} ppm; d ln L "
-                         f"{float(r['logl_cold'] - r['logl_s1s2']):+.3f} (lnR0 {float(r['lnR0']):+.3f})")
+                lines.append(
+                    "   misfit-free 0.5 chi2: "
+                    + " ".join(f"{k[4:]} {float(q[k]):.3f}" for k in q.files if k.startswith("chi_"))
+                    + "".join(f" | lnL {k[5:]} {float(q[k]):.2f}" for k in q.files if k.startswith("logl_"))
+                )
+            lines.append(
+                f"   R100 cold-s1s2: 3.0 um {dd[k3]:+.2f} ppm, max |d| {np.nanmax(np.abs(dd)):.2f} ppm; d ln L "
+                f"{float(r['logl_cold'] - r['logl_s1s2']):+.3f} (lnR0 {float(r['lnR0']):+.3f})"
+            )
         for route, ref in (("s1s2", a), ("cold", b)):
             fc = f"{stem}_{route}_cont.npz"
             if os.path.exists(fc):
                 c = np.load(fc)
                 mv = gaps(c["y"], ref["y"], sidx, p)
-                lines.append(f"   {route} continued to t {float(c['t']):.1e} s (accept {int(c['accept'])}, cert at exit "
-                             f"{bool(c['cert'])}): moved " + " ".join(f"{s} {"/".join(f"{v:.3f}" for v in x)}" for s, x in mv.items() if s in ("NH3", "HCN", "CH4", "CO")))
+                lines.append(
+                    f"   {route} continued to t {float(c['t']):.1e} s (accept {int(c['accept'])}, cert at exit "
+                    f"{bool(c['cert'])}): moved "
+                    + " ".join(
+                        f"{s} {'/'.join(f'{v:.3f}' for v in x)}"
+                        for s, x in mv.items()
+                        if s in ("NH3", "HCN", "CH4", "CO")
+                    )
+                )
         fa2, fb2 = f"{stem}_s1s2_cont.npz", f"{stem}_cold_cont.npz"
         if os.path.exists(fa2) and os.path.exists(fb2):
             g2 = gaps(np.load(fa2)["y"], np.load(fb2)["y"], sidx, p)
-            lines.append("   gap after both continued: " + " ".join(f"{s} {"/".join(f"{v:.3f}" for v in x)}" for s, x in g2.items()))
+            lines.append(
+                "   gap after both continued: "
+                + " ".join(f"{s} {'/'.join(f'{v:.3f}' for v in x)}" for s, x in g2.items())
+            )
     print("\n".join(lines))
     open(sys.argv[1], "w").write("\n".join(lines) + "\n")
 

@@ -5,6 +5,7 @@ Queries every PS row (limit flag column is pl_bmassjlim in PS) for the survey pl
 the row with the smallest mean fractional error. Ties go to the newer publication.
 Run with the system python3 from any directory. Standard library only.
 """
+
 import csv
 import html
 import re
@@ -18,14 +19,37 @@ HERE = Path(__file__).resolve().parent
 TAP_URL = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 TIMEOUT_S = 60
 PLANETS = [
-    "WASP-39 b", "WASP-107 b", "HAT-P-12 b", "WASP-17 b", "HD 209458 b",
-    "WASP-96 b", "WASP-166 b", "WASP-94 A b", "TOI-1130 b", "Kepler-12 b",
-    "HD 189733 b", "HAT-P-26 b", "WASP-127 b", "NGTS-2 b", "HAT-P-30 b",
-    "WASP-15 b", "TrES-4 b", "HAT-P-1 b", "WASP-80 b",
+    "WASP-39 b",
+    "WASP-107 b",
+    "HAT-P-12 b",
+    "WASP-17 b",
+    "HD 209458 b",
+    "WASP-96 b",
+    "WASP-166 b",
+    "WASP-94 A b",
+    "TOI-1130 b",
+    "Kepler-12 b",
+    "HD 189733 b",
+    "HAT-P-26 b",
+    "WASP-127 b",
+    "NGTS-2 b",
+    "HAT-P-30 b",
+    "WASP-15 b",
+    "TrES-4 b",
+    "HAT-P-1 b",
+    "WASP-80 b",
 ]
 COLUMNS = [
-    "pl_name", "pl_refname", "disc_pubdate", "pl_pubdate", "default_flag",
-    "pl_bmassj", "pl_bmassjerr1", "pl_bmassjerr2", "pl_bmassprov", "pl_bmassjlim",
+    "pl_name",
+    "pl_refname",
+    "disc_pubdate",
+    "pl_pubdate",
+    "default_flag",
+    "pl_bmassj",
+    "pl_bmassjerr1",
+    "pl_bmassjerr2",
+    "pl_bmassprov",
+    "pl_bmassjlim",
 ]
 
 
@@ -75,9 +99,19 @@ def main() -> None:
     comp = {r["pl_name"]: r for r in csv.DictReader(open(HERE / "pscomppars.csv"))}
 
     out_cols = [
-        "pl_name", "mass_mjup", "err1_mjup", "err2_mjup", "frac_err", "reference",
-        "pub_date", "default_flag", "n_rows_considered", "n_ps_rows_total",
-        "comp_mass_mjup", "comp_frac_err", "diff_over_chosen_sigma",
+        "pl_name",
+        "mass_mjup",
+        "err1_mjup",
+        "err2_mjup",
+        "frac_err",
+        "reference",
+        "pub_date",
+        "default_flag",
+        "n_rows_considered",
+        "n_ps_rows_total",
+        "comp_mass_mjup",
+        "comp_frac_err",
+        "diff_over_chosen_sigma",
     ]
     results = []
     for name in PLANETS:
@@ -88,30 +122,58 @@ def main() -> None:
         cfe = frac_err(c) if passes({**c, "pl_bmassjlim": "0"}) else None
         if not ok:
             print(f"NO PASSING ROW: {name} ({len(ps)} PS rows)")
-            results.append({"pl_name": name, "n_rows_considered": 0, "n_ps_rows_total": len(ps),
-                            "comp_mass_mjup": cm, "comp_frac_err": cfe})
+            results.append(
+                {
+                    "pl_name": name,
+                    "n_rows_considered": 0,
+                    "n_ps_rows_total": len(ps),
+                    "comp_mass_mjup": cm,
+                    "comp_frac_err": cfe,
+                }
+            )
             continue
         # smallest fractional error first; for equal errors the newer date, then default row
-        best = min(ok, key=lambda r: (frac_err(r), [-ord(ch) for ch in pub_date(r)],
-                                      -int(r["default_flag"] or 0)))
+        best = min(ok, key=lambda r: (frac_err(r), [-ord(ch) for ch in pub_date(r)], -int(r["default_flag"] or 0)))
         m = float(best["pl_bmassj"])
         sigma = (float(best["pl_bmassjerr1"]) - float(best["pl_bmassjerr2"])) / 2
-        results.append({
-            "pl_name": name, "mass_mjup": m, "err1_mjup": best["pl_bmassjerr1"],
-            "err2_mjup": best["pl_bmassjerr2"], "frac_err": frac_err(best),
-            "reference": ref_text(best["pl_refname"]), "pub_date": pub_date(best),
-            "default_flag": best["default_flag"], "n_rows_considered": len(ok),
-            "n_ps_rows_total": len(ps), "comp_mass_mjup": cm, "comp_frac_err": cfe,
-            "diff_over_chosen_sigma": (cm - m) / sigma if cm is not None else None,
-        })
+        results.append(
+            {
+                "pl_name": name,
+                "mass_mjup": m,
+                "err1_mjup": best["pl_bmassjerr1"],
+                "err2_mjup": best["pl_bmassjerr2"],
+                "frac_err": frac_err(best),
+                "reference": ref_text(best["pl_refname"]),
+                "pub_date": pub_date(best),
+                "default_flag": best["default_flag"],
+                "n_rows_considered": len(ok),
+                "n_ps_rows_total": len(ps),
+                "comp_mass_mjup": cm,
+                "comp_frac_err": cfe,
+                "diff_over_chosen_sigma": (cm - m) / sigma if cm is not None else None,
+            }
+        )
     with open(HERE / "mass_most_precise.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=out_cols)
         w.writeheader()
         w.writerows(results)
     for r in results:
-        print({k: r.get(k) for k in ("pl_name", "mass_mjup", "frac_err", "reference", "pub_date",
-                                     "n_rows_considered", "comp_mass_mjup", "comp_frac_err",
-                                     "diff_over_chosen_sigma")})
+        print(
+            {
+                k: r.get(k)
+                for k in (
+                    "pl_name",
+                    "mass_mjup",
+                    "frac_err",
+                    "reference",
+                    "pub_date",
+                    "n_rows_considered",
+                    "comp_mass_mjup",
+                    "comp_frac_err",
+                    "diff_over_chosen_sigma",
+                )
+            }
+        )
 
 
 if __name__ == "__main__":
