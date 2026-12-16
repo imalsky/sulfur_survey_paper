@@ -16,8 +16,14 @@ None open.
 2. **NIRCam (7 visits), PRISM (3), MIRI (4), SOSS (6).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
-   The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is being made
-   from the published records; the driver changes wait for the queue.
+   The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
+   reviewed; the driver changes wait for the queue. Owed before the visits they touch:
+   - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it);
+   - WASP-80b limb darkening: measure fixed Stagger coefficients against a grid that covers 4140 K;
+   - the PRISM time baseline (line, ramp, quadratic) on the record's light curves, with an outside review;
+   - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
+   - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
+   - SOSS: the replica of the HAT-P-12b record on its own software.
 3. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 4. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).

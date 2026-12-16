@@ -97,7 +97,8 @@ be added later:
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
   for one planet.
 - NIRISS SOSS: exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits. Eureka! alone
-  did not pass the bar on the WASP-39b and WASP-96b pilot.
+  did not pass the bar on the WASP-39b and WASP-96b pilot. The version is the one of the SOSS baseline record
+  (exoTEDRF 2.0.0 with jwst 1.12.5), for every visit.
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
   abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
   fits it, ours included.
@@ -115,7 +116,8 @@ be added later:
   - A rule set here for every planet wins over a paper's choice. Examples: Kepler-12b's paper fits limb
     darkening, and the WASP-80b F444W files fit a spot. The paper's choice is run once and listed as a measured
     difference.
-  - Integrations trimmed at the start: one number per mode, from the mode's baseline. The ramp is left to the
+  - Integrations trimmed at the start: one elapsed time per mode, from the mode's baseline (not a count of
+    integrations: cadence differs by visit). The ramp is left to the
     baseline rule under "Light curves".
   - PRISM: saturated detector columns are dropped by one automatic rule, not recovered from the first groups.
   - A published hand-made mask or column list is never copied. It is used as a test: the automatic rule must
@@ -138,8 +140,10 @@ be added later:
 - The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
   cuts it, and the outlier test on the median frame runs on every row.
 - An outlier bin is listed but never dropped, in the reduction and in the fit.
-- A spot crossing is masked in time, never modelled: HD 189733b F322W2 and WASP-80b F444W. The window comes
-  from the paper on that visit and is listed with its source.
+- A spot crossing is masked in time, never modelled: HD 189733b F322W2, WASP-80b F444W and WASP-80b MIRI. The
+  window comes from the paper on that visit and is listed with its source. Where the paper gives no window
+  (WASP-80b MIRI), it is set from the residuals of our own white-light fit, by one rule written before that
+  visit is run.
 - A mirror tilt gets a constant flux offset, and the affected integrations are removed, only where a paper
   identified the event.
 
@@ -152,7 +156,9 @@ be added later:
   3. the error ratio is between 0.7 and 1.4.
 - A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit. Its stage-by-stage match uses the
-  WASP-39b record of Powell et al. 2024, the reduction with the drop past 10 um.
+  WASP-39b record of Powell et al. 2024, the reduction with the drop past 10 um. MIRI is accepted on that
+  match of the light curves; the three numbers above are reported beside it, since the published reductions
+  of one MIRI visit differ from each other by about 0.5 sigma.
 - A visit with no published spectrum needs a known-answer test of the same mode on another planet, a recovered
   injection, and its light-curve checks listed.
 

@@ -265,7 +265,26 @@
   - A paper's choice that a rule overrides is run once on the known-answer visit and its size is listed here.
   - MIRI: the pass bar is read inside 5.0 to 10.0 um, since the only full Eureka! record of a survey visit is
     the WASP-39b reduction with the unexplained drop.
-  - SOSS: exoTEDRF runs in its own Python environment beside the Eureka! one.
+  - SOSS: exoTEDRF runs in its own Python environment beside the Eureka! one. The version is the baseline
+    record's (exoTEDRF 2.0.0, jwst 1.12.5; Heinke et al. 2026, Zenodo 19356398) for every SOSS visit, so that
+    no step between that version and a newer one is unmeasured. Build:
+    `records/reduction_checks/baseline_soss/env_baseline/build.sh`.
+  - The start trim is an elapsed time. NIRCam: 30 min for both filters and no end trim (the baseline gives
+    29 min and 42 min and an end trim; cadence runs from 2 s to 81 s over the seven visits) [I]. MIRI: 145 s,
+    the baseline's 9 integrations, which is 9, 114, 31 and 7 integrations on the four visits [I]. PRISM: none,
+    as its baseline. SOSS: as its baseline record.
+  - MIRI acceptance: the light curves must match the baseline record stage by stage. The pass bar is
+    reported and does not decide alone: from 5 to 10 um the published WASP-39b reductions differ pairwise by a
+    median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!, Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four
+    published HD 209458b spectra by 0.26 to 0.57 [I, an outside review of the draft recipe].
+  - MIRI decorrelation against trace position and width: the baseline and 15 of 16 public MIRI files use it;
+    the NIRSpec recipe has none. One measured run on WASP-39b decides it for every MIRI visit (owed).
+  - A spot crossing with no published window (WASP-80b MIRI: its paper fits three spots and gives no times):
+    the window is set from the residuals of our own white-light fit. The rule is written and reviewed
+    before that visit is run (owed); no published reduction does this.
+  - Open, to be measured before the visits they touch: fixed limb darkening for WASP-80b (the Stagger grid
+    has no model below 4500 K; an outside reviewer computes 87 to 217 ppm with a tilt [I]); the PRISM time
+    baseline (the record fits a quadratic in time).
   - NGTS-2b (G395H) is compared with the record's Tiberius spectrum, since the record holds no Eureka! spectrum.
     A failed bar there can be a difference between pipelines and goes to the maintainer.
   - The draft recipe of each mode, with its sources, is made from the records listed in
