@@ -1,6 +1,7 @@
 # Reduction results
 
-The numbers behind docs/methods.md "Results so far". Paths are from the paper folder's top.
+The numbers behind docs/methods.md "Results so far". Paths are from the paper folder's top. A short path in brackets, such as
+`baseline_w15/steps.log`, is under `records/reduction_checks/`.
 
 - Six visits were reduced with one orbit shared by the two detectors. All six are rerun with the detectors
   fitted alone before any is final.
@@ -345,7 +346,7 @@ The numbers behind docs/methods.md "Results so far". Paths are from the paper fo
     parameters are inside that: -7 ppm with u2 fixed (6300 K and log g 4.35 against the files' 6371 K and
     4.18), 0.0 ppm with u2 free. Nothing is left unassigned.
   - An outside review of the change found two bugs, both fixed before any other visit ran
-    (`records/reduction_recipe_notes/reviews/driver_baseline_review.md`): the trace filter repeated an edge
+    (`docs/reviews/driver_baseline_review.md`): the trace filter repeated an edge
     column, so a flagged trace pixel there could be missed (the lists of this visit are the same with the fix),
     and `compare.json` could record the new revision for fits of an older Stage 3 run. The revision is now 4.
 - **Limb darkening, second coefficient free or fixed (WASP-15b)**
@@ -365,7 +366,7 @@ The numbers behind docs/methods.md "Results so far". Paths are from the paper fo
   - An outside review found both rules in published work (fixed both: HAT-P-30b, HAT-P-12b, Carter & May et al.
     2024 across four modes; u1 fixed and u2 free: WASP-15b in Eureka!, HD 189733b; both fitted: WASP-166b) and
     recommended u1 fixed and u2 free, with moderate confidence, because the baseline does it
-    [`records/reduction_recipe_notes/reviews/limb_darkening_review.md`]. The rule in force is unchanged (both
+    [`docs/reviews/limb_darkening_review.md`]. The rule in force is unchanged (both
     fixed) until the maintainer decides.
 - **SOSS pilot with Eureka! 1.4 as shipped (WASP-39b 1366/1, WASP-96b 2734/2)**
   [M, `records/reduction_checks/soss_pilot/result.json`, scripts and settings beside it]. Both visits were reduced
@@ -401,5 +402,5 @@ The numbers behind docs/methods.md "Results so far". Paths are from the paper fo
     our own light-curve fits.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
-  [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,
+  [I, `docs/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,
   WASP-131b and WASP-63b. HAT-P-1b's exists only as a figure [I].

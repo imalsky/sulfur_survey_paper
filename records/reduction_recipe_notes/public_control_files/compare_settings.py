@@ -1,7 +1,7 @@
 """Tabulate the Stage 1 and Stage 3 settings of the public Eureka! control files by observing mode.
 
 For each setting, print the values the public files use (with the number of visits) beside this survey's
-template value. Run from anywhere: paths are relative to this file. See SOURCE.md for where the files come from.
+template value. Run from anywhere: paths are relative to this file. See docs/records/public_control_files_source.md for where the files come from.
 """
 import collections
 import pathlib

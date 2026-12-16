@@ -51,7 +51,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   followed the HAT-P-30b paper (Claringbold et al. 2026). The four shared settings (wavelength correction on, window
   end 2040, least-squares tolerance 1e-6, Normal priors) moved bins by 1.6 ppm median, 0.13 errors at most, the size
   of chain noise [M]. Worked as measured; superseded by the baseline rule (`docs/extensive_methods.md` "Where a setting
-  comes from"). Commit `bbabd0e`. Record: `records/reduction_checks/results.md` "The four settings adopted".
+  comes from"). Commit `bbabd0e`. Record: `docs/records/reduction_check_results.md` "The four settings adopted".
 - **One-setting runs on HAT-P-30b from raw data** (register test set 1). Ten single changes (background method,
   trace mask 8, gain repair alone, `ignore_low`, `minmu`, Stage 1 `p3thresh`, saturation step, slit rows, y window,
   `median_thresh` 3; meanings from the arm labels [I]). Largest bin change 51.5 ppm (y window, NRS2, 0.47 errors);
@@ -59,18 +59,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   `records/reduction_checks/register_set1/set1_table.log`.
 - **The WASP-15b baseline, rung 0.** The record's Stage 1 images through its Stage 2-5 files reproduce the published
   spectrum to +3.7 +- 10.4 ppm (NRS1) and +0.3 +- 9.6 ppm (NRS2) [M]. It needs a 3 sigma binned clip (box 5) and no
-  NRS2 unbinned clip, which the record's files do not hold. Worked. Record: `records/reduction_checks/results.md`
+  NRS2 unbinned clip, which the record's files do not hold. Worked. Record: `docs/records/reduction_check_results.md`
   "WASP-15b baseline, first rung"; `records/reduction_checks/baseline_w15/`.
 - **The WASP-15b baseline, rung 1 (raw data), NRS2.** Our jump step flags 0.39 % of pixels across the whole visit;
   the published Stage 1 flags none after integration 519. Our depths are 72-76 ppm below the published table [M].
   With the jump step skipped on the last file, -11.5 ppm [M]. Verdict: the difference is found; the published NRS2
   spectrum is about 70 ppm too deep [I]. In the pass bar's form (one offset removed, both errors) ours passes: offset
   -60.9 ppm, median 0.31 against the 0.5 limit [M]. Commit `77c40e0`. Record:
-  `records/reduction_checks/results.md` "WASP-15b baseline, second rung".
+  `docs/records/reduction_check_results.md` "WASP-15b baseline, second rung".
 - **Pinned versions against the papers' versions.** A HAT-P-30b rerun under jwst 1.12.2 moved two bins (3.1 and 1.0
   sigma) from a hot pixel per detector that the older reference files leave unflagged [M]. Verdict: keep jwst 2.0.1
   and `jwst_1535.pmap` pinned. Record: VR notes "Design records" (the in-house HAT-P-30b check);
-  `records/reduction_checks/results.md` "HAT-P-30b also has an earlier known-answer reduction" (which says "a
+  `docs/records/reduction_check_results.md` "HAT-P-30b also has an earlier known-answer reduction" (which says "a
   newer pipeline").
 - **Stage 2 wavelength correction.** It moves wavelengths by 0.012 nm at most against bins 28-52 nm wide, bit for bit
   the same HAT-P-30b spectrum [M]. Adopted to match the files; changes nothing. Record:
@@ -88,7 +88,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **One clip pass instead of five.** Missed the HAT-P-12b hot pixel [M]. Failed. Same record.
 - **`bg_deg` -1 (the WASP-15b NRS2 file).** Eureka! 1.4 returns a NaN background for any `bg_deg` below 0 [M]. The
   baseline driver restores the intended call; the survey driver uses 0. Record:
-  `records/reduction_checks/results.md` "WASP-15b baseline, first rung".
+  `docs/records/reduction_check_results.md` "WASP-15b baseline, first rung".
 - **Bad columns: Eureka!'s column test at 15 sigma, box 20.** Meant to stand for the HAT-P-30b paper's count test.
   On WASP-166b it masks 3 of 1274 columns and none in the outlier bin [M]. Failed.
 - **Bad columns: 10 columns by hand (Mayo et al. 2025).** Fixes the WASP-166b bin (2874 +- 52 ppm against 2857 +- 56)
@@ -98,26 +98,26 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   column_rule.log`.
 - **A trace-position and width baseline on WASP-166b** (as Mayo et al. 2025 fit). Changed one channel by 0.46 sigma,
   most much less [M, outside review]. Not adopted: a line in time is the baseline's model. Record:
-  `records/reduction_recipe_notes/reviews/g395_open_choices.md` Q7.
+  `docs/reviews/g395_open_choices.md` Q7.
 
 ## Reduction: light curves and fits
 
 - **One orbit shared by the two detectors.** The first six reductions used it. Recommended by one outside audit.
   Not adopted: each detector is fitted alone, as BOWIE-ALIGN does. The change moved WASP-39b by 0.36 sigma median on
-  NRS1, 0.72 at most [M]. Record: `records/reduction_checks/results.md` (WASP-39b); `reviews/field_audit_g395.md`.
+  NRS1, 0.72 at most [M]. Record: `docs/records/reduction_check_results.md` (WASP-39b); `reviews/field_audit_g395.md`.
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
   searchable window was 6 integrations [M, outside review]. Failed: replaced by steps only where a paper names the event, with two screens
-  that only stop a visit. Record: `records/reduction_recipe_notes/reviews/step_rule_review.md`.
+  that only stop a visit. Record: `docs/reviews/step_rule_review.md`.
 - **Steps at TOI-1130b's exposure boundaries.** Fitted as a test in the review of the superseded step search, on
   the old reductions: median depths moved by -104 ppm (NRS1) and -3 ppm (NRS2) [M, outside review]. Not adopted: no
   paper names an event there. Inconclusive whether a jump is real; not yet checked on the current reductions.
   Record: same review, section 4; `records/reduction_checks/ephem_check/`.
 - **Removing one integration of the WASP-39b tilt event.** The first six reductions removed only 270. Changed to
   three (270-272), as Alderson et al. 2023; the bin scatter against the shared-orbit run rose from 0.10 to 0.19
-  sigma [M]. Commit `7ed5379`. Record: `records/reduction_checks/results.md` (WASP-39b).
+  sigma [M]. Commit `7ed5379`. Record: `docs/records/reduction_check_results.md` (WASP-39b).
 - **Clipping the unbinned light curves.** On HAT-P-30b: NRS2 -12 ppm, bins up to 31.5 ppm, white-light error
-  multipliers 1.59 and 1.45 to 1.69 and 1.72 [M]. Not adopted. Record: `records/reduction_checks/results.md` "The
+  multipliers 1.59 and 1.45 to 1.69 and 1.72 [M]. Not adopted. Record: `docs/records/reduction_check_results.md` "The
   four settings adopted".
 - **A 3 sigma binned clip for every visit.** It reproduces the published WASP-15b light curves, but the published
   HAT-P-30b ones mask 1 point of 56,425, as 5 sigma does [M]. Not adopted: 5 sigma for every visit. Record:
@@ -137,7 +137,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   the bar, five sit within chain noise of it or fail, and WASP-96b order 1 is 163 +- 32 ppm too deep past 1.7 um
   for a reason not found [M]. Eureka! 1.4 has no group-level 1/f correction for SOSS, no scaled background model
   and no order decontamination [I]. Failed as the SOSS pipeline: Stages 1-3 go to exoTEDRF. Record:
-  `records/reduction_checks/soss_pilot/`, `results.md` "SOSS pilot".
+  `records/reduction_checks/soss_pilot/`, `docs/records/reduction_check_results.md` "SOSS pilot".
 - **TOI-1130b against the tabulated errors.** Failed the error ratio (1.40 and 1.49). The tabulated errors carry no
   inflation; with the paper's own factor (about 1.38) it passes, 0.46 and 0.44 sigma [M]. The common-mode method and
   native-then-bin fitting are ruled out as causes [M]. Record: `records/reduction_checks/TOI-1130b_checks/`.
@@ -230,7 +230,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   for HAT-P-1b and WASP-80b. Record: `records/retrieval_method_checks/spots/starspots/`.
 - **A starspot term for every planet.** An outside review recommends no term in the main fit and a sensitivity
   analysis for every planet; one parameter would not bring back the three dropped planets [I]. Adopted as reviewed:
-  no term in the main fit, a sensitivity test for every planet. The test is not designed or run yet. Record: `records/retrieval_method_checks/spots/starspot_term_review.md`.
+  no term in the main fit, a sensitivity test for every planet. The test is not designed or run yet. Record: `docs/reviews/starspot_term_review.md`.
 - **A HAT-P-26 companion correction.** Not adopted: the candidate is unconfirmed and no paper corrects for it. Stated
   as a limitation. Record: `docs/extensive_methods.md` "Notes on single visits".
 

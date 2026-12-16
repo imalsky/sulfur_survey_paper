@@ -2,7 +2,7 @@
 
 Errors met while building the survey's reductions: in published reductions, in Eureka!, and in our own work.
 Each entry says what is wrong, how big it is, and whether it changes a result. Numbers are tagged [M] measured,
-[E] estimated or [I] inferred. The evidence is in `records/reduction_checks/results.md` under the heading named.
+[E] estimated or [I] inferred. The evidence is in `docs/records/reduction_check_results.md` under the heading named.
 
 | # | Where | Error | Size | Changes a result? |
 | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   - **The rule taken:** the jwst step as it is released (sigma clipping across integrations for a file of 100
     integrations or more, the two-point method below that), at threshold 6 for NIRSpec. At 6 the smallest hit
     flagged is 6.0 to 7.5 times the noise for every file length; at 10 it is 19 at 137 integrations and 100
-    at 100. The outside review recommended the same rule (`records/reduction_recipe_notes/reviews/jump_rule_review.md`).
+    at 100. The outside review recommended the same rule (`docs/reviews/jump_rule_review.md`).
   - The other modes take their threshold with their own baseline.
 
 ## 9. Our first six reductions: two outlier bins

@@ -108,7 +108,7 @@ be added later:
   2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
   then differs from it only where a test shows that its value is defective, or where the paper on a visit
   identifies an event in that visit. WASP-166b (Mayo et al. 2025) is the G395M known answer. The settings are
-  listed in `code/reduction_pipeline/RECIPE_USED.md`.
+  listed in `docs/RECIPE_USED.md`.
 
 ### Light curves
 

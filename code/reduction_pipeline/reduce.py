@@ -44,7 +44,7 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # 3 = the WASP-15b baseline's Stage 1-3 settings, cosmic rays at threshold 6, the static-flag column list.
 STAGE3_REVISION = 4
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
-# the column on each side (records/reduction_checks/results.md, the WASP-166b and HAT-P-12b outlier bins).
+# the column on each side (docs/records/reduction_check_results.md, the WASP-166b and HAT-P-12b outlier bins).
 STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit

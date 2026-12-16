@@ -83,12 +83,12 @@ is 28 to 52 nm wide. So skipping it, as the survey does, changes nothing that ca
 
 The white-light set (`TTV_JWST_paper/`) covers 16 of the survey's 26 visits.
 
-`zenodo_search/records_found.md` lists every public reduction record found for each mode, on disk or not,
+`docs/records/zenodo_records_found.md` lists every public reduction record found for each mode, on disk or not,
 with what each holds; `zenodo_search/search.py` and `describe.py` are the queries behind it.
 
 ## The other downloaded records, and the baseline of each mode
 
-`zenodo_inventory/inventory.md` lists 18 more records: per record, the pipelines, the Eureka! stages with
+`docs/records/zenodo_inventory.md` lists 18 more records: per record, the pipelines, the Eureka! stages with
 control files, the products a replica can be compared with, and the main Stage 1, 3, 4 and 5 settings as
 written (`extract_keys.py` prints them). No record states its Eureka! version. The most complete published
 Eureka! reduction of each mode [M, file lists; settings not yet compared with our templates]:

@@ -1,7 +1,7 @@
 # todo
 
 Open work for the sulfur survey, in order. Rules are in `docs/methods.md`, errors in `docs/errors_found.md`, methods tried
-in `notes.md`, results in `records/reduction_checks/results.md`.
+in `notes.md`, results in `docs/records/reduction_check_results.md`.
 
 ## Decisions for you
 
@@ -36,7 +36,7 @@ None open.
 9. **The review's should-fix list:** orbit and limb-darkening errors, a pass bar that knows the two reductions
     share photons, the S/H corner, UV and mass sensitivity, repeats at 3000 samples; and the report line for S/O
     without the Mie cloud.
-    Detail: `records/reduction_recipe_notes/reviews/methods_pass_review.md`.
+    Detail: `docs/reviews/methods_pass_review.md`.
 10. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b go through the whole final path
     first (own spectra, rebuilt spec, NAS run, cold check, report). Then the other 12. Hard planets need a
     chained resume job.

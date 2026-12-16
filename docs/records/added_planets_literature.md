@@ -23,7 +23,7 @@ number in the text. Page numbers are PDF pages.
 - arXiv API searches, newest first: title or abstract for each planet name; all fields for each name with and
   without a space before "b", and "Grand Tour"; authors Fu, Cubillos, Gascon, S. P. Schmidt, McCreery.
 - Limit: the arXiv search splits hyphenated names and loses hits (the "WASP-80" query did not return Bell et al.
-  2023). So each "no paper" result also rests on `records/planet_selection/literature_status.md`, and on later papers
+  2023). So each "no paper" result also rests on `docs/records/literature_status.md`, and on later papers
   that call the data "in prep".
 
 ## WASP-80b

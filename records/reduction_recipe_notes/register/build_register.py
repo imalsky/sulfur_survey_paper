@@ -5,7 +5,7 @@ control files this survey follows for that mode (`recipe_files`), the values in 
 (`other_files`: a transit-timing study that ran Eureka! on many of these visits), and a status. The status is
 worked out from those, unless `decisions.csv` (written by hand, one row per closed or open choice) gives one. Choices that no control-file key expresses are in
 `outside_choices.csv`, also by hand, and are copied through. Run with the reduction environment's Python:
-`python -E -s build_register.py`. It writes `choice_register.csv` and `open_choices.md` beside this file.
+`python -E -s build_register.py`. It writes `choice_register.csv` beside this file and `docs/records/open_choices.md`.
 """
 import ast
 import collections
@@ -228,7 +228,7 @@ def main() -> None:
             lines.append(f"- {r['stage']} `{r['key']}`: ours `{r['ours']}`, default `{r['eureka_default']}`, recipe "
                          f"`{r['recipe_files']}`, other `{r['other_files']}`. {r['status']}. {r['note']}".rstrip())
         lines.append("")
-    (HERE / "open_choices.md").write_text("\n".join(lines))
+    (HERE.parents[2] / "docs" / "records" / "open_choices.md").write_text("\n".join(lines))
     print(f"{len(rows)} rows; open: " + ", ".join(
         f"{m} {sum(r['status'].startswith('open') for r in rows if r['mode'] == m)}" for m in MODES))
 

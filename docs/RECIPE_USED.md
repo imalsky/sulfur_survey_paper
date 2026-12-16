@@ -5,16 +5,16 @@ settings for G395H with the changes in "Survey reductions" at the end, which als
 
 Paths in this file: a bare file name is in this folder; other paths start at the paper folder's root.
 
-Source key: R = `records/reduction_recipe_notes/recipe.md` (BOWIE-ALIGN HAT-P-30b paper, section 3.1),
+Source key: R = `docs/records/recipe_notes.md` (BOWIE-ALIGN HAT-P-30b paper, section 3.1),
 D = Eureka! demo template default
 (the template in `templates/` is the Eureka! demo file with only the listed keys changed),
-C = my choice where recipe.md and the demo give no value, P = per-target table (`targets.toml`).
+C = my choice where docs/records/recipe_notes.md and the demo give no value, P = per-target table (`targets.toml`).
 U = a fix that Eureka! made after release 1.4, applied here to 1.4 by `reduce.py`,
 F = a value on which every published BOWIE-ALIGN control file agrees (HAT-P-30b, WASP-15b, TrES-4b),
 B = the control files of the baseline reduction (WASP-15b, Zenodo record 14779026); where its NRS1 and NRS2 files
 differ, the NRS1 value, used for both detectors,
 T = our value, kept where a test shows the baseline's value defective; the test is named.
-The tests are in `records/reduction_checks/results.md` ("Setting steps on WASP-15b" unless another entry is named).
+The tests are in `docs/records/reduction_check_results.md` ("Setting steps on WASP-15b" unless another entry is named).
 `records/reduction_checks/baseline_w15/resolved_settings.log` lists the Stage 1-4 settings that still differ from
 the baseline after Eureka!'s defaults. It does not compare the stellar parameters, the wavelength limits or the
 column list (`stellar_step.log` beside it measures the first: a constant 7 ppm on WASP-15b).
@@ -40,7 +40,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Setting | Value | Source |
 |---|---|---|
 | skip_photom | True | R "we skip the photom_step" |
-| skip_flat_field, skip_extract_1d | True | D (recipe.md: flat field unstated) |
+| skip_flat_field, skip_extract_1d | True | D (docs/records/recipe_notes.md: flat field unstated) |
 | skip_wavecorr | False | F. It changes no bit of the HAT-P-30b spectrum |
 | slit_y_low, slit_y_high | None, None | B. The cut-out is the whole 32-row subarray |
 
@@ -57,15 +57,15 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | xwindow | [600, 2040] NRS1, [5, 2040] NRS2 | B for NRS2 and the end column. NRS1 starts at 600, as in the HAT-P-30b file: the baseline's [5, 2040] adds columns with no light |
 | ywindow | [1, 30] | B |
 | src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 20, 10, 60, False | B. Eureka! does not use `p5thresh` with `meddata` |
-| Gain map | cut at `SUBSTRT_science - SUBSTRT_gain`: `reduce.py` repairs Eureka! 1.4's cut when Stage 3 starts (`repair_gain_map_cut`) | U. Eureka! 1.4 adds 1 to both starts, so the map lands one row and one column off and a good pixel gets its neighbour's gain. Eureka! removed the `+ 1` after 1.4 (its issue 901), and jwst's `reffile_utils.get_subarray_model` uses the plain difference. Evidence: `records/reduction_checks/results.md` "Bad pixels in the extraction" |
+| Gain map | cut at `SUBSTRT_science - SUBSTRT_gain`: `reduce.py` repairs Eureka! 1.4's cut when Stage 3 starts (`repair_gain_map_cut`) | U. Eureka! 1.4 adds 1 to both starts, so the map lands one row and one column off and a good pixel gets its neighbour's gain. Eureka! removed the `+ 1` after 1.4 (its issue 901), and jwst's `reffile_utils.get_subarray_model` uses the plain difference. Evidence: `docs/records/reduction_check_results.md` "Bad pixels in the extraction" |
 | Median-frame outlier test (`median_thresh` 5, `window_len` 20, five passes) | runs on every row: `reduce.py` repairs Eureka!'s clip call when Stage 3 starts (`repair_median_frame_clip`) | C. As shipped (Eureka! 0.10 to 1.4 and its main branch) the call clips each row with `np.ma.median` and `np.ma.std`; astropy hands them NaN at masked pixels, every NIRSpec row holds a masked pixel, so the test changes no pixel and an unflagged hot pixel stays in the extraction profile. Eureka!'s issue 903 reports the same and proposes this change; its developers keep the shipped statistics as their default. Crouzet et al. 2025 find bad pixels the same way (a running median along rows). Evidence: the same record |
 
 ## Stage 4
 
 | Setting | Value | Source |
 |---|---|---|
-| Bins | the 30 (NRS1) and 31 (NRS2) published R=100 bin edges, via `wave_input`; the last NRS2 bin (5.154-5.205 um) is under half covered and is dropped, which leaves 30 | task; recipe.md gap 3 |
-| White-light band | 2.763-3.724 um (NRS1), 3.824-5.154 um (NRS2) = extreme edges of the kept bins | C (recipe.md gap 9) |
+| Bins | the 30 (NRS1) and 31 (NRS2) published R=100 bin edges, via `wave_input`; the last NRS2 bin (5.154-5.205 um) is under half covered and is dropped, which leaves 30 | task; docs/records/recipe_notes.md gap 3 |
+| White-light band | 2.763-3.724 um (NRS1), 3.824-5.154 um (NRS2) = extreme edges of the kept bins | C (docs/records/recipe_notes.md gap 9) |
 | clip_binned, sigma, box_width | True, 5, 5 | sigma: T (the baseline's products show 3 sigma, which patches its missing cosmic-ray flags); box: B, as in its products |
 | maxiters, boundary, fill_value | 10, fill, mask | B |
 | mad_sigma, mad_box_width | 7, 21 | T, the column rule: Eureka! 1.4's defaults. The baseline's Eureka! has no column test ("Bad detector columns") |
@@ -90,7 +90,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Prior on Rp/R*, white and spectroscopic fits | Normal, N(catalogue Rp/R*, 0.01) | F for the form and width; C for the centre (the files hold a rounded catalogue value) |
 | Priors on the orbit in the white-light fit | uniform; bounds in "Survey reductions" | C |
 | Starting values | pscomppars: P, T0, a/R*, inc, Rp/Rs | P |
-| Walkers, steps, burn-in | 50, 3000, 1000, for white and spectroscopic fits | R for white; C for spectroscopic (recipe.md gap 7) |
+| Walkers, steps, burn-in | 50, 3000, 1000, for white and spectroscopic fits | R for white; C for spectroscopic (docs/records/recipe_notes.md gap 7) |
 | ncpu (emcee) | 1 | C (a 32-process pool ran at the same speed, about 30 steps/s) |
 
 ## Wall time and disk
@@ -123,7 +123,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
 | Error term | `scatter_mult` free per light curve, Normal N(1.1, 1), start 1.1 (F), in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |
 | Orbit | each detector fitted alone, as BOWIE-ALIGN: Eureka!'s own white-light fit (`white_fixed` on t0, a/R*, i) on the Stage 4 science light curve, run by `white_fit.py` with every channel skipped; Rp/R*, c0, c1, scatter_mult free; LD fixed to the Stage 4 white values; `lsq_first`, then emcee 50 walkers, 3000 steps, 1000 burn-in | M (per detector, per visit); R (fit and chain) |
-| Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 12.1; largest on the seven visits with no reported event: 6.2). The width does not see every event: the listed WASP-39b event scores 3.3 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 10 stops the target (WASP-39b with its step fitted: 3.4 and 3.9; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`records/reduction_recipe_notes/reviews/driver_review.md`). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
+| Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 12.1; largest on the seven visits with no reported event: 6.2). The width does not see every event: the listed WASP-39b event scores 3.3 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 10 stops the target (WASP-39b with its step fitted: 3.4 and 3.9; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`docs/reviews/driver_review.md`). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
 | Tilt events in spectroscopic fits | `run_myfuncs [batman_tr,polynomial,step]`, `steptimeN` fixed at the first listed integration, `stepN` free per channel, uniform +-0.1, the same integrations removed | M |
 | Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |

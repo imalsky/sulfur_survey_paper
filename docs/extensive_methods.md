@@ -79,7 +79,7 @@
   - For the bold entries the raw data are public and only the spectrum is not. The named person could send it.
   - The other entries are still proprietary.
 - Every visit, with its date and status, is in `records/planet_selection/all_jwst_visits.csv` [M, MAST]. The
-  literature behind each entry is in `records/planet_selection/literature_status.md` [I, checked 14 Dec 2026].
+  literature behind each entry is in `docs/records/literature_status.md` [I, checked 14 Dec 2026].
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house (compared with) | Published data used | Non-public data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -158,7 +158,7 @@
 ### Public data that are not used
 
 - Data with no paper by their own team are not used, and no author is emailed. They are listed so that they can
-  be added later [I, `records/planet_selection/literature_status.md`]:
+  be added later [I, `docs/records/literature_status.md`]:
   - the 4 um visits of the five planets that could still be added;
   - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 15 planets";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
@@ -201,7 +201,7 @@
   2027-07-29), and HATS-72b 7849/1 (until 2027-06-03).
 - **Other archive rows** are not used: 16 eclipse visits, the short-wave images taken beside a NIRCam grism
   exposure, three MIRI IFU visits of HD 189733b, and Kepler-12b 7849/2 (flagged `neither`). They are listed in
-  `records/planet_selection/literature_status.md` under "Archive rows not used".
+  `docs/records/literature_status.md` under "Archive rows not used".
 - **Three papers carry date or program errors** [I].
   - Triantafillides et al. give the MIRI date as 2023 in one place (MAST: 2022).
   - Dyrek et al. write program 6215 once (MAST: 6219).
@@ -222,7 +222,7 @@
     of HAT-P-14, Liu et al. 2025 (arXiv:2504.08903, section 4.6) bound the worst case and omit it.
   - The survey applies no correction. Stated as a limitation.
   - Size, if the star is real and wholly in the extraction: a flux ratio of 0.36-0.39 over 3-5 um, so depths
-    26-28 % lower [E, outside review, `records/reduction_recipe_notes/reviews/g395_open_choices.md` Q3]. It
+    26-28 % lower [E, outside review, `docs/reviews/g395_open_choices.md` Q3]. It
     assumes blackbodies, a 4000 K, 0.60 R_sun companion and a 5142 K, 0.816 R_sun primary. The review calls it
     illustrative, not a measured dilution or a correction to apply.
 
@@ -240,20 +240,20 @@
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
   survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
   Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the bar against the published spectra; the
-  pilot did not pass (`records/reduction_checks/results.md` "SOSS pilot with Eureka! 1.4 as shipped").
+  pilot did not pass (`docs/records/reduction_check_results.md` "SOSS pilot with Eureka! 1.4 as shipped").
   - The outside audit preferred exoTEDRF. The installed Eureka! lacks corrections that changed published SOSS
     spectra, and the timing of the 1/f correction can change a spectrum's shape [I,
-    `records/reduction_recipe_notes/reviews/field_audit_soss_miri.md` "Executive conclusions"].
+    `docs/reviews/field_audit_soss_miri.md` "Executive conclusions"].
   - No survey SOSS visit has a public Eureka! recipe. The nearest is KELT-7b (Zenodo 20419021), not a survey
-    planet [M, `records/reduction_recipe_notes/public_control_files/zenodo_search/records_found.md`].
+    planet [M, `docs/records/zenodo_records_found.md`].
 - **Cosmic rays (NIRSpec).** The jwst jump step runs as released, at threshold 6: sigma clipping across the
   integrations of a file of 100 integrations or more, the two-point method below that. The WASP-15b recipe's
   own thresholds (15 and 10) are defective on short files (`docs/errors_found.md` item 8). A test with the visit cut
   into files four ways found no dependence on the cut once the two Eureka! repairs are on, and the same depths
   for clipping at 6, clipping at 10 and two-point at 10 within 1 ppm in the mean [M,
-  `records/reduction_checks/results.md`]. The driver's template still holds 10: it changes with the other
+  `docs/records/reduction_check_results.md`]. The driver's template still holds 10: it changes with the other
   baseline settings, in one reviewed commit.
-- Every setting, with its source, is in `code/reduction_pipeline/RECIPE_USED.md`.
+- Every setting, with its source, is in `docs/RECIPE_USED.md`.
 
 ### Where a setting comes from
 
@@ -261,7 +261,7 @@
   BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025, Zenodo 14779026), for G395H and G395M. That record
   holds the control files of Stages 1-5, the Stage 1 images, the light curves and the spectra.
   - Our pipeline first reproduces its published spectrum from its own files
-    (`records/reduction_checks/results.md` "WASP-15b baseline, first rung").
+    (`docs/records/reduction_check_results.md` "WASP-15b baseline, first rung").
     - First rung: the published Stage 1 images through the record's Stage 2-5 files give the published spectrum
       to +3.7 +- 10.4 ppm (NRS1) and +0.3 +- 9.6 ppm (NRS2), mean and scatter [M,
       `records/reduction_checks/baseline_w15/lsq_depths_rung0_R100.log`].
@@ -273,13 +273,13 @@
     - Second rung, our Stage 1 from the raw files: our NRS2 depths are 72 to 76 ppm below the published table [M,
       `rung1_nrs2.log`]. The cause is cosmic rays that the published Stage 1 left unflagged after the transit
       (`docs/errors_found.md` items 1 and 8). Ours still passes on NRS2: the full fit gives an offset of -60.9 ppm, a
-      median of 0.31 sigma and an error ratio of 0.96 [M, `records/reduction_checks/results.md` "WASP-15b
+      median of 0.31 sigma and an error ratio of 0.96 [M, `docs/records/reduction_check_results.md` "WASP-15b
       baseline, second rung"]. With the cosmic-ray rule since chosen (threshold 6) and both repairs, NRS1 is
       -27.0 ppm with a median of 0.18 sigma and NRS2 is -71.1 ppm with 0.27 sigma, no bin beyond 2 sigma [M,
-      least squares, `setting_steps_compare.log` and the base lines of `results.md` "Setting steps on WASP-15b"].
+      least squares, `setting_steps_compare.log` and the base lines of `docs/records/reduction_check_results.md` "Setting steps on WASP-15b"].
   - Each setting where ours differs is then measured as one step away from it. Ours stays only where a test shows
     that the baseline's value is defective.
-    - Measured [M, `records/reduction_checks/results.md` "Setting steps on WASP-15b"]: five settings change
+    - Measured [M, `docs/records/reduction_check_results.md` "Setting steps on WASP-15b"]: five settings change
       nothing or under 0.02 sigma (`bg_y1`, `bg_y2`, Stage 3 `p3thresh`, `box_width`, `maxiters`,
       `window_len`). Our `expand_mask` 10 is a little noisier than the baseline's 8.
     - Taken from the baseline: `expand_mask` 8, `window_len` 20, `box_width` 5, `maxiters` 10, `bg_y` 16, 16.
@@ -296,10 +296,10 @@
       group-level background); `window_len 1`, so no median-frame test; `p7thresh 10`; 10 columns masked by hand;
       a 3 sigma clip in a 5-point box; dynesty with 2000 live points; the orbit fixed; both limb-darkening
       coefficients free; trace position and width terms; Eureka! v0.10 [M,
-      `records/reduction_recipe_notes/public_control_files/SOURCE.md`].
+      `docs/records/public_control_files_source.md`].
     - Ours passes against it, with a constant offset of +38 to +42 ppm, of which about 26 ppm is explained
       (the orbit held in the channel fits +18.5 ppm, our Stage 1 +4.8 ppm, the published recipe run here
-      +2.4 ppm; `records/reduction_checks/results.md`, "WASP-166b replicas"). By arm: +42.1 ppm on the
+      +2.4 ppm; `docs/records/reduction_check_results.md`, "WASP-166b replicas"). By arm: +42.1 ppm on the
       rerun at `4d06b6b` (median 0.25 sigma, error ratio 0.93) [M,
       `records/reduction_checks/rerun_4d06b6b/WASP-166b_compare.json`]; +38.5 ppm with the 7 sigma column test
       and +37.6 ppm with the full column rule [M, `records/reduction_checks/outlier_bins/column_rule.log`, arms
@@ -307,14 +307,14 @@
     - The slope of the difference is 15.8 +- 10.8 ppm/um on the rerun and 19.3 +- 10.8 ppm/um in both column
       arms [M, same files].
 - **Baseline records of the other modes**, on disk and not yet run [M,
-  `records/reduction_recipe_notes/public_control_files/zenodo_search/records_found.md` "What each mode has"]:
+  `docs/records/zenodo_records_found.md` "What each mode has"]:
   - PRISM: Schleich et al. 2025, WASP-39b (Zenodo 17295045, Stages 1-6 with the fit priors);
   - NIRCam: Triantafillides et al. 2026, WASP-80b (Zenodo 25105532, control files and spectra);
   - MIRI LRS: Powell et al. 2024, WASP-39b (Zenodo 10055845, control files and the light curves of three
     pipelines);
   - NIRISS SOSS: none for a survey visit.
 - **Pinned versions.** Every visit is reduced with Eureka! 1.4, jwst 2.0.1 and CRDS context `jwst_1535.pmap`
-  [M, `code/reduction_pipeline/RECIPE_USED.md`]. The papers used the versions of their date: jwst 1.12.2 with
+  [M, `docs/RECIPE_USED.md`]. The papers used the versions of their date: jwst 1.12.2 with
   pmap 1253 for HAT-P-30b, and jwst 1.12.2 with pmap 1242 for the WASP-15b Stage 1 images [M,
   `records/reduction_checks/baseline_w15/jump_flags.log`].
   - The version matters. Under a jwst 1.12.2 rerun two HAT-P-30b bins moved, 3.596 um by 3.1 sigma and 4.736 um
@@ -374,7 +374,7 @@
   `records/reduction_checks/miri_red_end/published_drop.log`]. So it does not come from one pipeline, and an
   in-house Eureka! reduction is expected to show it too. The chi-square difference above comes from the error
   bars and the coverage, not from the drop being absent in Tiberius.
-- **Red limits in the literature** (the outside audit, `records/reduction_recipe_notes/reviews/field_audit_soss_miri.md`
+- **Red limits in the literature** (the outside audit, `docs/reviews/field_audit_soss_miri.md`
   sections 6.3 and 6.4): 12 um (Powell et al. 2024; WASP-17b; HD 209458b), about 10.5 um (WASP-43b) and 10 um
   (GJ 1214b, Gao et al. 2023, arXiv:2305.05697; a WASP-39b retrieval, arXiv:2607.19579). There is no common
   limit. Both 10 um papers exist [checked on arXiv]; their sentences on the cut were not re-read here.
@@ -391,7 +391,7 @@
 - Published control files are in hand for WASP-39b F322W2, WASP-80b F322W2, WASP-39b Stage 4 (PRISM, F322W2,
   G395H), and the BOWIE-ALIGN reductions of WASP-15b and TrES-4b.
 - Later searches found G395M (WASP-166b, Zenodo 14503925), PRISM Stages 1-6 (WASP-39b, 17295045) and NIRCam
-  F322W2 and F444W (WASP-80b, 25105532) [M, `public_control_files/zenodo_search/records_found.md`].
+  F322W2 and F444W (WASP-80b, 25105532) [M, `docs/records/zenodo_records_found.md`].
 - The BOWIE-ALIGN records of HAT-P-30b, WASP-94Ab, NGTS-2b and KELT-7b are in hand. Only the HAT-P-30b record
   holds Eureka! control files.
 - The BOWIE-ALIGN files are not one recipe, and every Stage 3 value of ours lies inside their range.
@@ -399,7 +399,7 @@
   settings. A control file is the last saved state of one detector's run.
 
 Decisions on the G395H recipe, made before the baseline rule (the maintainer accepted the recommendations). The
-driver has since been brought to the baseline (`code/reduction_pipeline/RECIPE_USED.md`): each value below that
+driver has since been brought to the baseline (`docs/RECIPE_USED.md`): each value below that
 differed from the WASP-15b files was measured as a step, and the baseline's value was taken unless a test
 showed it defective. What still differs after Eureka!'s defaults is listed in
 `records/reduction_checks/baseline_w15/resolved_settings.log`:
@@ -432,11 +432,11 @@ measured; the HAT-P-30b file has 10).
    clipping of the unbinned light curves (the paper's text names the binned ones only), least-squares start on.
    - The WASP-15b files differ in these, among others: `expand_mask` 8, a jump threshold of 15 in the NRS1 file
      only, Stage 1 `p3thresh` 5 on NRS2, and the unbinned clip on in the NRS2 file [M, `template_differences.log`].
-     Each was measured as a step (`records/reduction_checks/results.md` "Setting steps on WASP-15b"), except the
+     Each was measured as a step (`docs/records/reduction_check_results.md` "Setting steps on WASP-15b"), except the
      threshold of 15, which a test shows defective (`docs/errors_found.md` item 8): the driver uses 6.
    - The cost of the unbinned clip, on HAT-P-30b: it shifts NRS2 by -12 ppm on average, moves bins by up to
      31.5 ppm (0.39 errors) and raises the white-light error multipliers from 1.59 and 1.45 to 1.69 and 1.72 [M,
-     `records/reduction_checks/results.md` "The four settings adopted from the published control files"].
+     `docs/records/reduction_check_results.md` "The four settings adopted from the published control files"].
 5. `ignore_low` stays unset on NRS2. All six published Stage 1 files have 600 there, which holds the trace mask
    at its column-600 position over the first 600 columns, where NRS2 has light [I, from Eureka!'s
    `group_level.py`]. Setting it to 600 on NRS2 of HAT-P-30b 3838/5 moves the bins by 3.2 ppm (median) and
@@ -444,7 +444,7 @@ measured; the HAT-P-30b file has 10).
 6. Each adopted setting was measured on HAT-P-30b 3838/5 before the templates changed: the base run, then one
    change at a time, each compared with the base and with the published Eureka! spectrum. The four together move
    the bins by 1.6 ppm (median) and 0.13 bin errors at most, which is the size of the chain noise (1.7 ppm) [M,
-   `records/reduction_checks/results.md` "The four settings adopted from the published control files"].
+   `docs/records/reduction_check_results.md` "The four settings adopted from the published control files"].
 7. The G395M window ends at column 2040 too. No G395M control file was in hand then (the WASP-166b files have
    `xwindow [668,2047]`); 5.17 um falls on column 2040 and the bins end at 5.144 um, so no bin changes [I, from
    the wavelength map].
@@ -476,12 +476,12 @@ measured; the HAT-P-30b file has 10).
   the median of masked pixels, so the background is NaN. The WASP-15b record's NRS2 Stage 3 file has `bg_deg -1`;
   the baseline driver restores the intended call. The survey driver uses `bg_deg 0` [M, `docs/errors_found.md` item 7].
   Under the baseline rule `bg_deg -1` is one of the steps to measure (`template_differences.log`).
-- Numbers: `records/reduction_checks/results.md` "Bad pixels in the extraction".
+- Numbers: `docs/records/reduction_check_results.md` "Bad pixels in the extraction".
 - Every public Eureka! NIRSpec spectrum made with release 1.4 or earlier carries the gain cut, and none ran the
   outlier test. HAT-P-30b's spectrum moves by 3 to 5 ppm per bin under the repairs, so the known-answer
   comparison with the BOWIE-ALIGN Eureka! spectra still holds.
 
-- The full list, with each value, is in `records/reduction_recipe_notes/public_control_files/SOURCE.md`.
+- The full list, with each value, is in `docs/records/public_control_files_source.md`.
 
 ### Orbit
 
@@ -494,7 +494,7 @@ measured; the HAT-P-30b file has 10).
     papers, the WASP-96b paper), and the outside review recommended that.
   - The HAT-P-30b paper tested a joint fit. Its spectra moved by 32 ppm on NRS1 and 26 ppm on NRS2 with no
     change of shape, and the free offset per group absorbs such a shift
-    [I, `records/reduction_recipe_notes/recipe.md`, `reviews/field_audit_g395.md`].
+    [I, `docs/records/recipe_notes.md`, `reviews/field_audit_g395.md`].
 - Each visit is fitted alone, including those of the planets with several visits (WASP-39b, Kepler-12b,
   HD 189733b, HD 209458b, WASP-80b).
   - The public control files do this.
@@ -559,22 +559,22 @@ measured; the HAT-P-30b file has 10).
   - G395M, PRISM and NIRCam use constant R = 100, or native bins where the resolution is below 100.
   - The G395M grid has edge ratio 201/199 from 2.88 um: 58 bins to 5.144 um. Its window is columns 766-2040,
     with `ignore_low` 766 and `bg_hw` 8 (the G395H NRS1 value; our choice) [M,
-    `code/reduction_pipeline/RECIPE_USED.md` "G395M (NRS1 only)"].
+    `docs/RECIPE_USED.md` "G395M (NRS1 only)"].
   - A bin that is less than half covered is dropped.
 - Limb darkening is fixed, from 3D stellar models.
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
-    SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `records/reduction_checks/results.md` "Limb
+    SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `docs/records/reduction_check_results.md` "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
     that both coefficients stay fixed; an outside review preferred a free u2, with moderate confidence
-    (`records/reduction_recipe_notes/reviews/limb_darkening_review.md`).
+    (`docs/reviews/limb_darkening_review.md`).
   - The law is quadratic, with both coefficients fixed, from ExoTiC-LD on the Stagger 3D grid, at the nearest grid
     point with no interpolation. The stellar numbers are from the Archive composite table [M,
-    `code/reduction_pipeline/RECIPE_USED.md`; `register/outside_choices.csv`].
+    `docs/RECIPE_USED.md`; `register/outside_choices.csv`].
   - `minmu` is 0.1: the baseline's files leave the key out, so the code default applies. The driver had 0.2,
     the Eureka! template value, before it was brought to the baseline.
   - Its size: on HAT-P-30b, with the geometry fixed, `minmu` 0.1 against 0.2 moves the bins by a median 0.46
     sigma (NRS1) and 0.30 sigma (NRS2), in units of the Rp/R* error [M, `records/reduction_checks/audit/
-    a4_summary.csv`; the same in `records/reduction_recipe_notes/reviews/g395_open_choices.md` Q5].
+    a4_summary.csv`; the same in `docs/reviews/g395_open_choices.md` Q5].
   - With the paper's orbit and `minmu` 0.10, our HAT-P-30b spectrum sits +1 and +6 ppm from the published one
     [M, vulcan-retrieval notes "Design records"].
 - A bin more than 5 sigma from the median of its six neighbours is listed but never dropped, because no
@@ -645,13 +645,13 @@ measured; the HAT-P-30b file has 10).
     is 3.5 and 3.9.
   - The screens do not see the first and last 30 integrations, a step under about 800 ppm, or a listed
     integration that is a few integrations off
-    [M, `records/reduction_recipe_notes/reviews/driver_review.md`].
+    [M, `docs/reviews/driver_review.md`].
   - **TOI-1130b exposure boundaries.** Its white flux jumps in level at the two exposure boundaries (BMJD
     60542.515 and 60542.600), near ingress and egress, on a -9000 ppm trend over 6 h [M,
     `records/reduction_checks/ephem_check/TOI-1130b_3385_o002/result.txt`].
     - An outside review of an earlier, superseded step search found that search blind there. On the old
       reductions, a step fitted at both gaps moved the median R = 100 depths by -104 ppm (NRS1) and -3 ppm (NRS2)
-      [M, outside review, `records/reduction_recipe_notes/reviews/step_rule_review.md` section 4]. The review calls
+      [M, outside review, `docs/reviews/step_rule_review.md` section 4]. The review calls
       it a sensitivity, not evidence of real jumps.
     - Whether the current screens see these boundaries is not checked. No paper names an event there, so by the
       rule no step is fitted.
@@ -665,7 +665,7 @@ measured; the HAT-P-30b file has 10).
   1. the median absolute difference is under 0.5 sigma;
   2. under 5 % of bins lie beyond 2 sigma;
   3. the error ratio is between 0.7 and 1.4.
-- How it is computed [M, `code/reduction_pipeline/RECIPE_USED.md` "Survey reductions"; `compare.py`]:
+- How it is computed [M, `docs/RECIPE_USED.md` "Survey reductions"; `compare.py`]:
   - sigma is the quadrature sum of both errors, and the error ratio is the median of ours over published;
   - the offset is one weighted constant per detector;
   - the slope of the difference against wavelength is reported, with no limit;
@@ -738,7 +738,7 @@ measured; the HAT-P-30b file has 10).
     depths are 48 ppm (NRS1) and 124 ppm (NRS2) above that table, unexplained; the free offset absorbs it.
 - The driver handles G395H and G395M so far.
 - HAT-P-1b's published G395H reduction exists only as a figure [I].
-- The numbers behind each line are in `records/reduction_checks/results.md`.
+- The numbers behind each line are in `docs/records/reduction_check_results.md`.
 
 ## Atmospheric model and retrieval
 
@@ -927,7 +927,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
 - Every planet gets a spot sensitivity test beside its main fit (the maintainer decided, on an outside review:
-  `records/retrieval_method_checks/spots/starspot_term_review.md`).
+  `docs/reviews/starspot_term_review.md`).
   - The review advised against one spot parameter in every main fit: the G395-only planets cannot constrain
     it, the 1.02 um blue cut removes most of the leverage, and the prior would set the answer.
   - The form the review proposes, not yet adopted or built: one covering fraction per visit; the photosphere
@@ -1078,7 +1078,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
     None normalises sulfur to a measured host sulfur [I].
   - Host sulfur is measured for about 9 of the 15 stars. Sources differ by up to 0.55 dex in [S/H] - [O/H],
     against a 0.20 dex error on WASP-39b's S/O [M]. One homogeneous source for all 15 hosts would be needed.
-  - Record: `records/planet_parameters/host_abundances/host_abundances.md`.
+  - Record: `docs/records/host_abundances.md`.
 - The likelihood is diagonal, also for Kepler-12b.
 - The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
 - S/O may be only a limit for the four planets above 1500 K: HAT-P-30b, NGTS-2b, WASP-15b and WASP-94Ab.
@@ -1113,6 +1113,6 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - the host UV and cloud rules;
   - one 83 deg column.
 - The proposals that were not adopted and the runs that were decided against are listed in
-  `records/retrieval_method_checks/not_adopted.md`.
+  `docs/records/retrieval_not_adopted.md`.
 - The earlier drafts, the decisions log, the referee review (17 points) and the outside reviews are in git
   history (`git show 3d73562:methods/drafts/<file>`). The long version of this file is at commit `67deb8c`.

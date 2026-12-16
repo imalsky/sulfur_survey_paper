@@ -21,13 +21,19 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 - `README.md`: the front page: what the folder is, its layout, and how to run the tests and the reductions.
 - `docs/architecture.md`, `docs/api.md`, `docs/settings.md`: how the code is built, its commands and functions,
   and where each setting is assigned.
-- `code/reduction_pipeline/RECIPE_USED.md`: every reduction setting with its source. It must match the code beside
-  it.
+- `docs/RECIPE_USED.md`: every reduction setting with its source. It must match the code in
+  `code/reduction_pipeline/`.
+- `docs/records/`: the result tables and source notes behind the rules (`reduction_check_results.md` first).
+  `docs/reviews/`: each outside review with its brief, left as written.
 
 Every Markdown file of this project is in git and pushed, `todo.md` included: here this replaces the workspace
-rule that `todo.md` is a local file. A new or changed `.md` file is committed and pushed in the same pass. The
-only ones left out are throwaway files in `scratch/` and files inside third-party downloads and clones
-(`data/published_spectra/raw/`, the Eureka! source copies under `records/reduction_checks/`).
+rule that `todo.md` is a local file. A new or changed `.md` file is committed and pushed in the same pass.
+
+Every Markdown file lives in `docs/`, except the five at the top (`CLAUDE.md`, `oracle.md`, `notes.md`,
+`todo.md`, `README.md`). None goes into `code/`, `data/` or `records/`: a script there writes a table or a log,
+and its notes go to a page under `docs/`. The only others are readme files that came inside a third-party
+download or clone (under `records/reduction_recipe_notes/public_control_files/`, `records/planet_parameters/
+downloads/`, `data/published_spectra/raw/`) and throwaway files in `scratch/`.
 
 A result or decision is written for public reading: no personal names except cited authors, no machine paths
 outside this workspace, no chat quotes.
@@ -39,7 +45,7 @@ was made (a script beside the table or log it wrote).
 
 | Path | What it is |
 | --- | --- |
-| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `RECIPE_USED.md`, `tests/` (pytest) |
+| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
@@ -47,7 +53,7 @@ was made (a script beside the table or log it wrote).
 | `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here, after its numbers are in vulcan-retrieval notes "Runs" |
 | `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
 | `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the saved papers |
-| `records/reduction_recipe_notes/` | Sources behind the recipe: paper notes, outside reviews, public control files, the driver check |
+| `records/reduction_recipe_notes/` | Sources behind the recipe: the choice register, public control files, the driver check |
 | `records/reduction_checks/` | Checks of single reductions (`<Planet>_checks/`, `audit/`, `ephem_check/`) |
 | `records/retrieval_method_checks/` | Checks of the retrieval method (grid, model, opacity, sampler, spots, starts) |
 | `scratch/` | Throwaway work, not in git. Nothing tracked imports from it |
@@ -79,7 +85,7 @@ Logs, saved control files and JSON results written before this layout name the o
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Diagnose it and bring the evidence to the
   maintainer; never loosen the bar or swap the reference unasked.
-- A change to a reduction setting is a numerics change: its source goes in `RECIPE_USED.md`, it gets one
+- A change to a reduction setting is a numerics change: its source goes in `docs/RECIPE_USED.md`, it gets one
   independent review, and the affected visits are rerun.
 - Untrusted downloads (archives, papers) are unpacked in their own folder and read with `python -I`.
 

@@ -1,6 +1,6 @@
 # Inventory of downloaded Zenodo records of JWST transit reductions
 
-Scope: the 18 records under `data/published_spectra/raw/` that `../SOURCE.md` does not describe one by one.
+Scope: the 18 records under `data/published_spectra/raw/` that `docs/records/public_control_files_source.md` does not describe one by one.
 Everything below was read from the files on disk.
 
 ## How this was read

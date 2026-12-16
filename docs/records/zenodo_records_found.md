@@ -35,7 +35,7 @@ G395H records 14720056, 13136894, 18747984, 15742733, 14841601, 19957166 and 106
 
 - Each record is in `data/published_spectra/raw/zenodo_<record>_<name>/`, with its archives tested and unpacked
   in `unpacked/` (contents read on 2026-12-15). The first group came earlier: 8264964, 10161743, 14503925,
-  14779026, 15097695, 15430203, 17065171, 17092001, 18682265, 18864528, 23244472 (`SOURCE.md` says what each
+  14779026, 15097695, 15430203, 17065171, 17092001, 18682265, 18864528, 23244472 (`docs/records/public_control_files_source.md` says what each
   holds).
 
 | Record | Paper, planet | Mode | What it holds |
