@@ -838,7 +838,13 @@ Every planet is fitted with the same model. Its parameters and priors are:
     no new rejection rule.
 - Each run ends with a cold check: one full batch of weighted posterior rows (about 1484 on a production run,
   never fewer than 200) is solved again from a cold start. The run ends with an error, after its files are
-  written, when a parameter shifts by more than 0.1 sigma.
+  written, when the reweighted mean of the metallicity, C/O, Kzz or S/O shifts by more than 0.125 sigma.
+  - The statistic was the largest shift of a 16th, 50th or 84th percentile of any parameter, at 0.1 sigma. It
+    was replaced (decided by the maintainer, on an outside review) because it is mostly noise: on the WASP-39b
+    posterior with its measured cold-warm differences, it fails 78 % of trials that have no bias. The mean
+    shift at 0.125 sigma fails 1.4 % of them and finds 93 % of a 0.2 sigma tilt in S/O [M,
+    `records/retrieval_method_checks/pre_final_review/mean_shift_sim.out`; the review's own simulation gave
+    0.9 % and 94 %]. The percentile shift is still recorded. No run has been through the new check.
   - It also fails when more than 15 % of the posterior weight does not certify cold. The shift is taken over the
     rows that do certify, with the same weights on both sides (the maintainer decided) [vulcan-retrieval notes
     "Warm starts"].

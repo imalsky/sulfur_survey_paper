@@ -171,7 +171,8 @@ be added later:
 - The model is one column at 83 deg at the terminator. It has no H-.
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
-  from a cold start, and the run fails above a shift of 0.1 sigma.
+  from a cold start, and the run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
+  0.125 sigma.
 
 ### Stellar UV
 
