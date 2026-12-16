@@ -2,10 +2,16 @@
  "target": "WASP-166b",
  "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
  "orbit": {
-  "t0_bjd_tdb": 2460326.2213230594,
-  "a_rs": 11.3655286375392,
-  "inc": 88.10482624316043
+  "nrs1": {
+   "t0_bjd_tdb": 2460326.221323974,
+   "a_rs": 11.42891016414991,
+   "inc": 88.18393474004229,
+   "rp": 0.053912049077758,
+   "scatter_mult": 1.7402952677182733,
+   "steps": []
+  }
  },
+ "stage3_revision": 4,
  "groups": {
   "nrs1": {
    "n_bins": 128,
@@ -27,13 +33,14 @@
      2.872307
     ]
    ],
-   "offset_ppm": 42.65676583815456,
-   "median_abs_resid_sigma": 0.21986095924069765,
-   "fraction_beyond_2sigma": 0.0078125,
-   "median_error_ratio_ours_over_published": 0.9310033270360287,
-   "slope_ppm_per_um": 15.460856518334516,
-   "slope_err_ppm_per_um": 10.750746718923278,
-   "median_scatter_mult": 1.5080581217089084,
+   "offset_ppm": 35.81685117891213,
+   "median_abs_resid_sigma": 0.25086997972453035,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 0.9383303826454721,
+   "slope_ppm_per_um": 21.92919649669254,
+   "slope_err_ppm_per_um": 10.847123061456308,
+   "median_scatter_mult": 1.5072791408590942,
+   "shortest_chain_over_tau": 42.83259808265881,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
@@ -41,7 +48,7 @@
    },
    "pass": true,
    "published": "Mayo et al. 2025, G395M 0.018 um bins",
-   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w166b/G395M_0p018um.csv"
+   "published_file": "data/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv"
   }
  },
  "science_files": [
