@@ -1,4 +1,4 @@
-"""Combine obs_all.csv, products_all/extra.csv and meta_all.csv into inventory.csv and docs/records/jwst_inventory.md."""
+"""Combine obs_all.csv, products_all/extra.csv and meta_all.csv into inventory.csv and the docs/records page."""
 
 import csv, re, collections
 from astropy.time import Time
