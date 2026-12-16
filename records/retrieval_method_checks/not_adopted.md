@@ -1,6 +1,6 @@
 # Proposals not adopted and runs decided against
 
-For the retrieval method. The settled choices are in `records/methods_detail.md` "Decided, not reopened".
+For the retrieval method. The settled choices are in `extensive_methods.md` "Decided, not reopened".
 
 - Five proposals were not adopted:
   - an S/O contrast requirement per planet before the runs;

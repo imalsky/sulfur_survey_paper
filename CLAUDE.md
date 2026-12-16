@@ -9,7 +9,7 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
 - `methods.md`: the main rules, in about 2000 words. Keep it that short: a changed rule is edited in place, in the
   same commit as the change. It holds no status list: open work is in `todo.md`.
-- `records/methods_detail.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
+- `extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
   rule, under the same headings. A new measurement or note goes there, or in the records file its heading names, never into
   `methods.md`.
 - `todo.md`: open work and the decisions waiting for the maintainer. Local, not in git.
@@ -80,4 +80,4 @@ Logs, saved control files and JSON results written before this layout name the o
   `runs/survey/` and `data/survey/`. Never point a spec at this folder.
 - No file over 50 MB is committed.
 - MIRI LRS past 10 um: the published WASP-39b spectrum drops there and nobody can explain it. Before any MIRI
-  reduction work, read `methods.md` "Data" and `records/methods_detail.md` "MIRI LRS past 10 um".
+  reduction work, read `methods.md` "Data" and `extensive_methods.md` "MIRI LRS past 10 um".

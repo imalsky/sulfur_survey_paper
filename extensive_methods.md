@@ -1,4 +1,4 @@
-# Detail behind methods.md
+# Extensive methods: the detail behind methods.md
 
 - This is the long form of `methods.md` as it stood at commit `a686d85`: the measured numbers, the sources and
   the notes on single visits behind each rule.

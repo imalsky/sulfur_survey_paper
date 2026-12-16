@@ -1,7 +1,7 @@
 # JWST sulfur survey: methods
 
 - This file holds the main rules. The smaller rules, the numbers, the sources and the single-visit notes are in
-  `records/methods_detail.md`, under the same headings.
+  `extensive_methods.md`, under the same headings.
 - [M] is measured, [E] estimated. A visit is written program/observation.
 
 ## Sample
@@ -102,7 +102,7 @@ be added later:
   abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
   fits it, ours included.
   - The 5-12 um spectrum is still extracted and shown.
-  - The range is extended only for every planet at once, after the checks in `records/methods_detail.md`
+  - The range is extended only for every planet at once, after the checks in `extensive_methods.md`
     "MIRI LRS past 10 um".
 - **The NIRSpec recipe is one published reduction: the BOWIE-ALIGN Eureka! reduction of WASP-15b** (Kirk et al.
   2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
