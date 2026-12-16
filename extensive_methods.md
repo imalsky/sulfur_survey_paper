@@ -732,7 +732,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - Between 47 % and 73 % of prior draws survive [M], and each run reports its fraction.
 - The chemistry bottom is 100 bar and Tint is at least 100 K.
   - A 10 bar bottom moved the WASP-39b spectrum by up to 583 ppm.
-  - At Tint of 300 K and above, a 1000 bar bottom changes it by at most 10 ppm.
+  - At Tint of 300 K and above, a 1000 bar bottom changes it by at most 10 ppm, except in the coldest corner of
+    the prior (log10 kappa -4 with Kzz 1e12), where it is 398-628 ppm wrong at 300 K (listed below).
   - Some error is accepted for a cold deep column with strong mixing, because the upper atmosphere matters more
     here.
 - **The Tint floor.** It is 100 K, decided on two tests.
