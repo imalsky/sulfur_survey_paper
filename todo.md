@@ -9,11 +9,10 @@ None open.
 
 ## Work
 
-1. **G395H and G395M reruns.** The driver is at the baseline and the outside review's fixes are in
-   (`RECIPE_USED.md`). WASP-15b from raw data passes the bar (0.28 sigma on both detectors). Next: the queue on
-   the 8 visits; targets for NGTS-2b and WASP-94Ab (HAT-P-1b has no published table to compare with); the ramp
-   rule and the crossing masks in the white-light fit; the WASP-166b and HAT-P-12b outlier bins; the figure of
-   ours against published.
+1. **G395H and G395M reruns.** The queue is reducing 10 visits at Stage 1-3 revision 4 (WASP-15b first, then
+   the 7 older visits, WASP-94Ab and NGTS-2b). Then: check the WASP-166b and HAT-P-12b outlier bins; the ramp
+   rule and the crossing masks in the white-light fit; the injection and seed-repeat tests at this recipe; a
+   target for HAT-P-1b (it has no published table to compare with); the figure of ours against published.
 2. **NIRCam (7 visits), PRISM (3), MIRI (4), SOSS (6).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
@@ -23,8 +22,8 @@ None open.
 5. **Absorber screen** on every planet over its full band, with C2H4, on the final spectra. CS2 is now in every
    fit; the change in S/O without it is owed for WASP-80b.
 6. **Before the first final run:** the NAS pins are 51 and 16 commits old; the final code path runs once end to
-   end (about 1 h); the new cold check on a full batch is running on the saved WASP-39b posterior (NAS job
-   141996, two draws). The spec builder is fixed and reviewed.
+   end (about 1 h). The spec builder is fixed and reviewed. The cold check on two full batches of the saved
+   WASP-39b posterior passes its shift limit and fails its lost-rows limit (item 7).
    Detail: `records/retrieval_method_checks/pre_final_review/findings.txt`.
 7. **Cold check: a second solve of the lost rows** (decided). A row counts as lost only after a second cold
     solve at a higher step cap; the 15 % limit stays. Owed: the code in vulcan-retrieval, a review, and one test
@@ -42,3 +41,7 @@ None open.
     chained resume job.
 11. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 12. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
+13. **Code cleanup: the reduction driver.** The spec builder and the record scripts meet the code standard. The
+    driver has 116 lint findings and waits until the queue ends, since it must not change while it runs. Proof
+    owed with it: the tests, and a Stage 4 rerun on kept Stage 3 output with identical light curves. Then install
+    the pre-commit hooks. The shell scripts in `records/` are left as they ran.
