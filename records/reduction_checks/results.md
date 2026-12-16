@@ -1,6 +1,6 @@
 # Reduction results
 
-The numbers behind methods.md "Results so far". Paths are from the paper folder's top.
+The numbers behind docs/methods.md "Results so far". Paths are from the paper folder's top.
 
 - Six visits were reduced with one orbit shared by the two detectors. All six are rerun with the detectors
   fitted alone before any is final.
@@ -281,7 +281,7 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - With both repairs on, those two bins move by -2.2 and -1.5 ppm, and the largest bin change is 0.06 sigma
     [M, `baseline_w15/recut_repair_arm.log`; NRS1, the two cases only].
   - Against the published table the three rules agree: NRS1 -31.1, -30.9, -30.5 ppm; NRS2 -71.4, -72.4, -71.6.
-  - File boundaries leave steps of 6 to 27 ppm in the summed light curve, under every rule (`errors_found.md`).
+  - File boundaries leave steps of 6 to 27 ppm in the summed light curve, under every rule (`docs/errors_found.md`).
   - Taken: the released step at threshold 6.
   - The two-point run of cut D, finished later: 0.0057 and 0.0059 of pixels flagged, mean depth within 1.5 ppm
     of cut A, largest bin 1.19 sigma on NRS1 and 0.05 sigma on NRS2 (Eureka! as shipped, 5 sigma clip). It
@@ -292,7 +292,7 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   threshold 6, both Eureka! repairs, a 5 sigma binned clip), from raw data. Depths by one least-squares recipe;
   changes in the published bin errors; scatter is point to point, per binned light curve.
   - The base against the published table: NRS1 -27.0 ppm, median 0.18 sigma after the offset, no bin beyond
-    2 sigma; NRS2 -71.1 ppm, 0.27 sigma, none beyond 2 (`errors_found.md` item 1 for the offset).
+    2 sigma; NRS2 -71.1 ppm, 0.27 sigma, none beyond 2 (`docs/errors_found.md` item 1 for the offset).
   - No change at all (identical light curves): Stage 1 `bg_y1`, `bg_y2` 6, 26 against 16, 16 (Eureka! ignores
     both when the trace is masked, as its log says); Stage 3 `p3thresh` 5 against 3 on NRS2 (unused with
     `bg_deg -1`); Stage 4 `box_width` 25 against 5 and `maxiters` 5 against 10 (the 5 sigma clip masks the same
@@ -325,6 +325,25 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - So of the +38 ppm between our reduction and the published table, about 26 ppm is explained (orbit 18.5,
     Stage 1 4.8, replica 2.4). The other 12 ppm is not broken down: we hold limb darkening to the model
     where they fit both coefficients, and they decorrelate against trace position and width.
+- **WASP-15b through the driver from raw data (Stage 1-3 revision 3)** [M, `data/inhouse_reductions/WASP-15b/
+  compare.json`; `baseline_w15/driver_vs_base.log`, `stellar_step.log`, `driver_offset.log`].
+  - Pass on both detectors: median 0.28 and 0.28 sigma, no bin beyond 2 sigma of 30 and 30, error ratio 0.93 and
+    0.94, offset -59 and -56 ppm, slope +5 +- 48 and -53 +- 46 ppm/um. Error multipliers 1.26 and 1.32 (white
+    light 1.68 and 1.60); the shortest chain is 44 autocorrelation times. The run took 41 minutes on 32 CPUs.
+  - Against the setting-steps base, Stage 3: NRS1 is the same spectrum on columns 600-2039 (median difference
+    0); 218 columns differ by a constant flux factor (4 % at most, column 1007) with depths equal to 3 ppm, so
+    the window start at column 600 changes no depth. The white light curves differ by 7 ppm in the mean and
+    0.6 ppm in scatter. NRS2 differs as its three settings predict (white light curve scatter 34 ppm).
+  - The column rule masks 42 of 1440 columns (NRS1) and 47 of 2035 (NRS2).
+  - The offset, by one least-squares recipe on our light curves: -55 (NRS1) and -66 ppm (NRS2) under the
+    published orbit, -63 and -65 ppm under our own. From raw data with the published settings it was -27 and
+    -76 ppm (the cosmic rays the published Stage 1 left in, `docs/errors_found.md` item 1); the 5 sigma clip and
+    our stellar parameters (a constant -7 ppm: 6300 K and log g 4.35 against the files' 6371 K and 4.18) add
+    the rest on NRS1 [I, a sum of steps measured one at a time].
+  - An outside review of the change found two bugs, both fixed before any other visit ran
+    (`records/reduction_recipe_notes/reviews/driver_baseline_review.md`): the trace filter repeated an edge
+    column, so a flagged trace pixel there could be missed (the lists of this visit are the same with the fix),
+    and `compare.json` could record the new revision for fits of an older Stage 3 run. The revision is now 4.
 - **Limb darkening, second coefficient free or fixed (WASP-15b)**
   [M, `records/reduction_checks/baseline_w15/limb_step.py`, `limb_step.log`; least squares on the R = 100 light
   curves of the setting-steps base, fixed minus free, in the published bin errors].
@@ -373,8 +392,8 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - What the published SOSS reductions do and Eureka! 1.4 cannot [I, from its source]: a group-level 1/f
     correction with a scaled trace, scaling of the SOSS background model, masking of zeroth-order contaminants,
     and the decontamination of the two orders.
-  - The gain-map defect (`errors_found.md` item 5) acts on this subarray too; its effect on depth was not measured.
-  - Verdict: not a pass. By the rule in `methods.md`, the SOSS visits go through exoTEDRF for Stages 1-3, with
+  - The gain-map defect (`docs/errors_found.md` item 5) acts on this subarray too; its effect on depth was not measured.
+  - Verdict: not a pass. By the rule in `docs/methods.md`, the SOSS visits go through exoTEDRF for Stages 1-3, with
     our own light-curve fits.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b

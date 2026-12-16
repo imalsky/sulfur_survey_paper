@@ -1,7 +1,7 @@
 # JWST sulfur survey: methods
 
 - This file holds the main rules. The smaller rules, the numbers, the sources and the single-visit notes are in
-  `extensive_methods.md`, under the same headings.
+  `docs/extensive_methods.md`, under the same headings.
 - [M] is measured, [E] estimated. A visit is written program/observation.
 
 ## Sample
@@ -96,13 +96,13 @@ be added later:
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
   for one planet.
-- NIRISS SOSS is reduced with Eureka! if its pilot on WASP-39b and WASP-96b passes the bar against the published
-  spectra. If not, exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits.
+- NIRISS SOSS: exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits. Eureka! alone
+  did not pass the bar on the WASP-39b and WASP-96b pilot.
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
   abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
   fits it, ours included.
   - The 5-12 um spectrum is still extracted and shown.
-  - The range is extended only for every planet at once, after the checks in `extensive_methods.md`
+  - The range is extended only for every planet at once, after the checks in `docs/extensive_methods.md`
     "MIRI LRS past 10 um".
 - **The NIRSpec recipe is one published reduction: the BOWIE-ALIGN Eureka! reduction of WASP-15b** (Kirk et al.
   2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
@@ -118,7 +118,7 @@ be added later:
 - The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
 - Bins are at R = 100, or native where the resolution is lower. A bin less than half covered is dropped.
-- Limb darkening is fixed, from 3D stellar models.
+- Limb darkening is fixed, both quadratic coefficients, from 3D stellar models.
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and
@@ -144,7 +144,8 @@ be added later:
 ### Building the fit input
 
 - Each visit and detector is its own offset group, with a free shift of +-600 ppm.
-- Where two modes overlap, the one with smaller errors is kept.
+- Where two modes overlap, the one with the smaller error per unit wavelength is kept. Every bin of the other
+  mode that overlaps it is cut, also a bin that overlaps only in part.
 
 ## Atmospheric model and retrieval
 
@@ -172,7 +173,8 @@ be added later:
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
   from a cold start, and the run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
-  0.125 sigma.
+  0.125 sigma. It also fails when more than 15 % of the rows do not solve cold. A row counts as lost only after
+  a second cold solve at a higher step cap.
 
 ### Stellar UV
 

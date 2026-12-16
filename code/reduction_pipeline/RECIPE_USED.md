@@ -23,7 +23,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 
 | Setting | Value | Source |
 |---|---|---|
-| jump_rejection_threshold | 6.0 | T. The baseline's NRS1 file has 15 and its NRS2 file 10; its images lack cosmic-ray flags in the last 165 integrations ("WASP-15b baseline", `errors_found.md`) |
+| jump_rejection_threshold | 6.0 | T. The baseline's NRS1 file has 15 and its NRS2 file 10; its images lack cosmic-ray flags in the last 165 integrations ("WASP-15b baseline", `docs/errors_found.md`) |
 | bias_correction / bias_group / bias_smooth_length | smooth / 1 / 30 | R "group 1, smooth, window length of 30 pixels" (Eureka! applies it across integrations) |
 | grouplevel_bg, bg_deg | True, 0 | R "group-level column-by-column background subtraction"; zero-order from sibling BOWIE-ALIGN papers |
 | p3thresh, bg_method | 3, median | B (the NRS2 file has 5: 21 ppm rms on NRS2 bins) |

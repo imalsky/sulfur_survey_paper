@@ -1,21 +1,21 @@
 # Notes: methods tried
 
 The methods tried in the survey, so that none is tried twice. One entry per method, grouped by topic. Each entry
-says what was tried, the result, the verdict and why, and where the record is. The rules are in `methods.md`; their
-detail is in `extensive_methods.md`, named here by heading. Numbers are tagged [M] measured, [E] estimated or [I]
+says what was tried, the result, the verdict and why, and where the record is. The rules are in `docs/methods.md`; their
+detail is in `docs/extensive_methods.md`, named here by heading. Numbers are tagged [M] measured, [E] estimated or [I]
 inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` heading ("VR notes").
 
 ## Current state
 
 - Sample: 15 planets and 30 visits: 21 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
-  visits used as published until their mode passes (`methods.md` "The 15 planets").
+  visits used as published until their mode passes (`docs/methods.md` "The 15 planets").
 - Reductions: only G395H and G395M have run; all made before the two Eureka! repairs are stale. HAT-P-30b and
   WASP-166b (offset +38 to +42 ppm, unexplained), rerun with both repairs, pass. PRISM, NIRCam, MIRI, SOSS: not run.
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
   removes a constant offset (NRS2; NRS1 is being redone). The cause is the jwst cosmic-ray step at threshold
-  15: what it flags depends on the length of each file (`errors_found.md` item 8). One rule for the survey is open.
-- Errors found in published reductions, in Eureka! and in our work are listed in `errors_found.md`.
+  15: what it flags depends on the length of each file (`docs/errors_found.md` item 8). One rule for the survey is open.
+- Errors found in published reductions, in Eureka! and in our work are listed in `docs/errors_found.md`.
 - Retrieval: interim specs on published spectra. The HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
   fails its lost-rows limit (19-21 % against 15 %), so a final WASP-39b run would stop on it; open in `todo.md`.
@@ -26,12 +26,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Ranking by expected sulfur information.** The planets that pass the cuts were ranked by one scale height against
   the bin error near 4 um, mass precision, coverage and population spread. It gave a sample of 20.
   Superseded, not failed: the later rule "no unpublished data" moved five of the 20 to "Planets that could still be
-  added" and left 15. Record: `extensive_methods.md` "Ranking"; `records/planet_selection/`.
+  added" and left 15. Record: `docs/extensive_methods.md` "Ranking"; `records/planet_selection/`.
 - **A cut on mass precision.** Considered at 15 %. Not adopted: it would remove NGTS-2b. Record:
-  `extensive_methods.md` "Cuts".
+  `docs/extensive_methods.md` "Cuts".
 - **Reducing unpublished 4 um visits ourselves.** The first sample counted any public NIRSpec or NIRCam transit,
   published or not. Not adopted: data with no paper by their own team are not used, and no author is emailed.
-  Record: `methods.md` "Public data that are not used".
+  Record: `docs/methods.md` "Public data that are not used".
 - **A sample of planets with both NIRISS SOSS and G395.** An earlier design (seven planets) required water bands
   below 2.8 um. Replaced by the 4 um rule, with every published spectrum of each planet in the fit (SOSS and MIRI
   where they exist). Record: VR notes "Design records" (the sulfur census).
@@ -50,7 +50,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **The HAT-P-30b paper's recipe, then the four settings all published files share.** The first templates
   followed the HAT-P-30b paper (Claringbold et al. 2026). The four shared settings (wavelength correction on, window
   end 2040, least-squares tolerance 1e-6, Normal priors) moved bins by 1.6 ppm median, 0.13 errors at most, the size
-  of chain noise [M]. Worked as measured; superseded by the baseline rule (`extensive_methods.md` "Where a setting
+  of chain noise [M]. Worked as measured; superseded by the baseline rule (`docs/extensive_methods.md` "Where a setting
   comes from"). Commit `bbabd0e`. Record: `records/reduction_checks/results.md` "The four settings adopted".
 - **One-setting runs on HAT-P-30b from raw data** (register test set 1). Ten single changes (background method,
   trace mask 8, gain repair alone, `ignore_low`, `minmu`, Stage 1 `p3thresh`, saturation step, slit rows, y window,
@@ -84,7 +84,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **The median-frame outlier test, repaired.** As shipped it changes no pixel (row statistics are NaN). Repaired, it
   removes the HAT-P-12b hot pixel (bin from -3.8 sigma to within the bar) and two WASP-15b hot-pixel columns [M].
   Alone, on the misplaced gain map, it made columns 23-39 % noisier [M]. Verdict: both repairs together; worked.
-  Record: `extensive_methods.md` "Two repairs of Eureka! 1.4"; `records/reduction_checks/outlier_bins/repair_grid.log`.
+  Record: `docs/extensive_methods.md` "Two repairs of Eureka! 1.4"; `records/reduction_checks/outlier_bins/repair_grid.log`.
 - **One clip pass instead of five.** Missed the HAT-P-12b hot pixel [M]. Failed. Same record.
 - **`bg_deg` -1 (the WASP-15b NRS2 file).** Eureka! 1.4 returns a NaN background for any `bg_deg` below 0 [M]. The
   baseline driver restores the intended call; the survey driver uses 0. Record:
@@ -128,7 +128,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **No error multiplier.** The HAT-P-30b run without one; adding a free multiplier gave 0.25 and 0.32 sigma from the
   published bins [M]. Worked: a multiplier on every light curve. Record: `records/reduction_checks/HAT-P-30b_checks/`.
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
-  [M]. Worked, but to be measured again against the WASP-15b files (50 x 1000). Record: `extensive_methods.md`
+  [M]. Worked, but to be measured again against the WASP-15b files (50 x 1000). Record: `docs/extensive_methods.md`
   "Light curves".
 
 ## Reduction: comparison with published spectra
@@ -162,7 +162,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   `records/retrieval_method_checks/grid/deep_bottom/`.
 - **Tint floor 200 K, then 100 K.** At 200 K the WASP-39b fit sat on the floor; its likelihood is flat to 100 K [M].
   The 200 K floor did not protect the NIRSpec band from the bottom error [M]. Adopted: 100 K. Commit `92cc521`.
-  Record: `extensive_methods.md` "The Tint floor".
+  Record: `docs/extensive_methods.md` "The Tint floor".
 - **T at 1 bar in place of Tint.** Kept 13-27 % of the T-P box against 62-77 % with Tint [M]. Not adopted. Record:
   VR notes "Design records" (second campaign).
 - **A floor at log10 kappa_IR -3.** Would cut the cold share to 1.6-9.4 % but has no published reason [E]. Not
@@ -179,7 +179,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **A split fit (1.0-5.3 um and MIRI apart), and a common 2.8-5.2 um window.** Not adopted: one fit on every
   published spectrum with one offset per group. Record: same.
 - **Dropping outlier bins in the spec builder.** `build_survey.py` drops a bin 5 of its errors from the median of
-  its six neighbours [M, code]. methods.md says outlier bins are never dropped. Open: a contradiction for the
+  its six neighbours [M, code]. docs/methods.md says outlier bins are never dropped. Open: a contradiction for the
   maintainer. Record: `code/retrieval_spec_builder/build_survey.py`.
 - **Absorber screen.** Leave-one-out on six planets: H2CO and CS passed the gate on one planet each [M]. Adopted:
   both in every spec. A full-band screen of the 15 is owed. Record: VR notes "Design records" (absorber screen).
@@ -196,7 +196,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **A forked nautilus with spreading.** the stock package needs 62 % more calls, but the fork biases lnZ about 0.02 low and overstates n_eff [M]. Not
   adopted: the stock package. Record: same.
 - **Live points 1000, 2000, 3000.** A narrow peak under about 1 % of a prior width was missed at all three [M]. 1000
-  adopted. Record: `extensive_methods.md` "Sampler and warm starts".
+  adopted. Record: `docs/extensive_methods.md` "Sampler and warm starts".
 - **n_eff 5000.** Interim specs. Final runs stop at 3000, the low edge of 142 published posteriors [M]. Commit
   `d39eba8`. Record: VR notes "Sampler".
 - **Cold runs.** 4-5 times the wall time of warm runs [M]. Not adopted: warm starts. Record: VR notes "Warm starts".
@@ -215,7 +215,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   edge; lnZ, C/O and S/O by 0.07 or less [M]. Not adopted per run: the rejected draws are a stated limit. Record: VR
   notes "Warm starts".
 - **A restart from equilibrium after an unphysical start.** Rescued 2 of 11 cases and made the likelihood depend on
-  the route [M]. Dropped. Record: `extensive_methods.md` "Chemistry, radiative transfer, temperature".
+  the route [M]. Dropped. Record: `docs/extensive_methods.md` "Chemistry, radiative transfer, temperature".
 
 ## Starspots and stellar UV
 
@@ -232,7 +232,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   analysis for every planet; one parameter would not bring back the three dropped planets [I]. Adopted as reviewed:
   no term in the main fit, a sensitivity test for every planet. The test is not designed or run yet. Record: `records/retrieval_method_checks/spots/starspot_term_review.md`.
 - **A HAT-P-26 companion correction.** Not adopted: the candidate is unconfirmed and no paper corrects for it. Stated
-  as a limitation. Record: `extensive_methods.md` "Notes on single visits".
+  as a limitation. Record: `docs/extensive_methods.md` "Notes on single visits".
 
 ## Reference abundances
 

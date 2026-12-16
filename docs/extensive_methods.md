@@ -1,8 +1,8 @@
-# Extensive methods: the detail behind methods.md
+# Extensive methods: the detail behind docs/methods.md
 
-- This is the long form of `methods.md`: the measured numbers, the sources and the notes on single visits behind
+- This is the long form of `docs/methods.md`: the measured numbers, the sources and the notes on single visits behind
   each rule.
-- `methods.md` holds the rules. Where the two differ, `methods.md` wins.
+- `docs/methods.md` holds the rules. Where the two differ, `docs/methods.md` wins.
 - A new measurement or note goes here, under the heading of its rule, or in the records file that heading names.
 
 - Numbers are tagged [M] measured, [E] estimated or [I] inferred.
@@ -102,7 +102,7 @@
 ### Planets that could still be added
 
 - Five planets pass every cut, but their 4 um visit has no paper yet, so they are not in the sample. They join
-  when it is published, or sooner if the PI agrees (`methods.md` names each PI):
+  when it is published, or sooner if the PI agrees (`docs/methods.md` names each PI):
   1. **WASP-69b** (0.260 MJ, Teq 971 K, host 4792 K; G395H 3712/1). SOSS 5924/2 (a figure only, Wang et al.
      2026) and MIRI 3712/2 are also unpublished.
   2. **WASP-131b** (0.273 MJ, 1464 K, host 5990 K; G395H 9709/10).
@@ -237,9 +237,10 @@
   visit of each other mode is not yet set.
 - The modes are done in this order: G395H and G395M, NIRCam, PRISM, MIRI LRS, NIRISS SOSS. The published SOSS and
   MIRI spectra are used until our reduction of that mode passes.
-- **NIRISS SOSS (decided by the maintainer).** Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the
-  bar against the published spectra. If not, exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
-  survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`).
+- **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
+  survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
+  Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the bar against the published spectra; the
+  pilot did not pass (`records/reduction_checks/results.md` "SOSS pilot with Eureka! 1.4 as shipped").
   - The outside audit preferred exoTEDRF. The installed Eureka! lacks corrections that changed published SOSS
     spectra, and the timing of the 1/f correction can change a spectrum's shape [I,
     `records/reduction_recipe_notes/reviews/field_audit_soss_miri.md` "Executive conclusions"].
@@ -247,7 +248,7 @@
     planet [M, `records/reduction_recipe_notes/public_control_files/zenodo_search/records_found.md`].
 - **Cosmic rays (NIRSpec).** The jwst jump step runs as released, at threshold 6: sigma clipping across the
   integrations of a file of 100 integrations or more, the two-point method below that. The WASP-15b recipe's
-  own thresholds (15 and 10) are defective on short files (`errors_found.md` item 8). A test with the visit cut
+  own thresholds (15 and 10) are defective on short files (`docs/errors_found.md` item 8). A test with the visit cut
   into files four ways found no dependence on the cut once the two Eureka! repairs are on, and the same depths
   for clipping at 6, clipping at 10 and two-point at 10 within 1 ppm in the mean [M,
   `records/reduction_checks/results.md`]. The driver's template still holds 10: it changes with the other
@@ -271,7 +272,7 @@
       [M, `published_fit_values.log`].
     - Second rung, our Stage 1 from the raw files: our NRS2 depths are 72 to 76 ppm below the published table [M,
       `rung1_nrs2.log`]. The cause is cosmic rays that the published Stage 1 left unflagged after the transit
-      (`errors_found.md` items 1 and 8). Ours still passes on NRS2: the full fit gives an offset of -60.9 ppm, a
+      (`docs/errors_found.md` items 1 and 8). Ours still passes on NRS2: the full fit gives an offset of -60.9 ppm, a
       median of 0.31 sigma and an error ratio of 0.96 [M, `records/reduction_checks/results.md` "WASP-15b
       baseline, second rung"]. With the cosmic-ray rule since chosen (threshold 6) and both repairs, NRS1 is
       -27.0 ppm with a median of 0.18 sigma and NRS2 is -71.1 ppm with 0.27 sigma, no bin beyond 2 sigma [M,
@@ -432,7 +433,7 @@ measured; the HAT-P-30b file has 10).
    - The WASP-15b files differ in these, among others: `expand_mask` 8, a jump threshold of 15 in the NRS1 file
      only, Stage 1 `p3thresh` 5 on NRS2, and the unbinned clip on in the NRS2 file [M, `template_differences.log`].
      Each was measured as a step (`records/reduction_checks/results.md` "Setting steps on WASP-15b"), except the
-     threshold of 15, which a test shows defective (`errors_found.md` item 8): the driver uses 6.
+     threshold of 15, which a test shows defective (`docs/errors_found.md` item 8): the driver uses 6.
    - The cost of the unbinned clip, on HAT-P-30b: it shifts NRS2 by -12 ppm on average, moves bins by up to
      31.5 ppm (0.39 errors) and raises the white-light error multipliers from 1.59 and 1.45 to 1.69 and 1.72 [M,
      `records/reduction_checks/results.md` "The four settings adopted from the published control files"].
@@ -473,7 +474,7 @@ measured; the HAT-P-30b file has 10).
 - `median_thresh` stays 5. The published files have 3 and 5; with the test shipped as it is, neither value acted.
 - A third defect, not repaired because the survey does not meet it: `background.fitbg` with `bg_deg` below 0 takes
   the median of masked pixels, so the background is NaN. The WASP-15b record's NRS2 Stage 3 file has `bg_deg -1`;
-  the baseline driver restores the intended call. The survey driver uses `bg_deg 0` [M, `errors_found.md` item 7].
+  the baseline driver restores the intended call. The survey driver uses `bg_deg 0` [M, `docs/errors_found.md` item 7].
   Under the baseline rule `bg_deg -1` is one of the steps to measure (`template_differences.log`).
 - Numbers: `records/reduction_checks/results.md` "Bad pixels in the extraction".
 - Every public Eureka! NIRSpec spectrum made with release 1.4 or earlier carries the gain cut, and none ran the
@@ -563,8 +564,9 @@ measured; the HAT-P-30b file has 10).
 - Limb darkening is fixed, from 3D stellar models.
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `records/reduction_checks/results.md` "Limb
-    darkening, second coefficient free or fixed"]. Published reductions use both rules. Whether u2 is freed is
-    an open decision (`todo.md`).
+    darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
+    that both coefficients stay fixed; an outside review preferred a free u2, with moderate confidence
+    (`records/reduction_recipe_notes/reviews/limb_darkening_review.md`).
   - The law is quadratic, with both coefficients fixed, from ExoTiC-LD on the Stagger 3D grid, at the nearest grid
     point with no interpolation. The stellar numbers are from the Archive composite table [M,
     `code/reduction_pipeline/RECIPE_USED.md`; `register/outside_choices.csv`].
@@ -688,7 +690,8 @@ measured; the HAT-P-30b file has 10).
 - Each visit and detector is its own offset group. The fit integrates over a shift of +-600 ppm per group, with
   the bluest group as the reference.
 - Where two modes overlap, the one with smaller errors over the overlap is kept and the other is cut there. We
-  do not keep both, because mode-to-mode offsets can depend on wavelength.
+  do not keep both, because mode-to-mode offsets can depend on wavelength. The maintainer decided the two rules
+  below: the error per unit wavelength picks the winner, and a partly overlapping bin of the loser is cut whole.
   - Two bins overlap when they share wavelength, by their edges. Bins that only touch do not overlap.
   - A pair of modes has one winner. Its error is the median of sigma times the square root of the bin width,
     over its bins that overlap the other mode, pooled over the mode's visits. This is the error per unit
@@ -829,7 +832,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
     - The same weighting at the four lower values gives -0.21, -0.14, -0.02 and -0.02. This mixes the Tint change
       with the warm-cold difference, so it is a hint and not a prediction for a run with a 100 K floor.
     - The 100 K floor does not change this. The check now solves a full batch ("Sampler and warm starts"). Whether
-      that is quiet enough on WASP-39b is open (`errors_found.md` item 10).
+      that is quiet enough on WASP-39b is open (`docs/errors_found.md` item 10).
   - An earlier WASP-39b fit with a 100 K floor had Tint 180 [127, 243] K.
 - The network has the H2CS (CH2S) path that makes CS2 [M, network file]. This covers sulfur chemistry on cool
   planets with methane.
@@ -907,7 +910,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - On the saved WASP-39b posterior (200 K Tint floor), two full cold batches give a worst mean shift of +0.077
     and +0.091 sigma (Kzz), under the limit, and lose 21.3 % and 19.2 % of the rows, over the 15 % limit [M,
     `records/retrieval_method_checks/starts/cold_check/`]. The lost rows sit low in Kzz, and the same row is
-    lost in both batches. What the survey does about the lost-rows limit is open (`todo.md`).
+    lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
+    second cold solve of the lost rows at a higher step cap. This second solve is not in the code yet (`todo.md`).
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.

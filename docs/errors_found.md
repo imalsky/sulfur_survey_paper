@@ -188,5 +188,7 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray
   rule (WASP-15b, Eureka! as shipped) [M, `recut_compare.log`]. The mean depth moves by under 2 ppm. The stage
   that makes them is not found.
-- **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! takes each band from successive lower bin
-  edges. Found by an outside review; its size is not measured.
+- **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! 1.4 takes the band of each bin from its
+  lower edge to the next bin's lower edge (read in `generate_LD.py`), so the bin before a gap gets coefficients
+  for the bin and the gap. The driver refuses a science grid with a gap, so no science spectrum is touched. The
+  comparison pass on published bins can have gaps (WASP-96b: 75 of 86 bins); its size there is not measured.

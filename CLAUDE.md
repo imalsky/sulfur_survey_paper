@@ -7,12 +7,12 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 ## Docs
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
-- `methods.md`: the main rules, in about 2000 words. Keep it that short: a changed rule is edited in place, in the
+- `docs/methods.md`: the main rules, in at most 5000 words: a changed rule is edited in place, in the
   same commit as the change. It holds no status list: open work is in `todo.md`.
-- `extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
+- `docs/extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
   rule, under the same headings. A new measurement or note goes there, or in the records file its heading names, never into
-  `methods.md`.
-- `errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
+  `docs/methods.md`.
+- `docs/errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
   size, and whether it changes a result. A new one is added when it is measured.
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
   record is. Search it before trying a method; correct an entry in place.
@@ -85,4 +85,4 @@ Logs, saved control files and JSON results written before this layout name the o
   `runs/survey/` and `data/survey/`. Never point a spec at this folder.
 - No file over 50 MB is committed.
 - MIRI LRS past 10 um: the published WASP-39b spectrum drops there and nobody can explain it. Before any MIRI
-  reduction work, read `methods.md` "Data" and `extensive_methods.md` "MIRI LRS past 10 um".
+  reduction work, read `docs/methods.md` "Data" and `docs/extensive_methods.md` "MIRI LRS past 10 um".
