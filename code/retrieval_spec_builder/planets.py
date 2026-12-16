@@ -1,6 +1,6 @@
 """The survey's planet table: each case's archive name, data products and condensate.
 
-A product is (group, visit, file written in the case folder, source). The visits are those of methods.md "The 15
+A product is (group, visit, file written in the case folder, source). The visits are those of methods.md "The 13
 planets". Sources:
   ("inhouse", "<Planet>/<stem>")      our reduction: data/inhouse_reductions/<Planet>/spectrum/<stem>_R100.csv. The
                                       stems of modes the reduction driver does not write yet are set here, and the
@@ -66,9 +66,6 @@ PLANETS: list[dict[str, Any]] = [
              ("PRISM", "PRISM_1366_4", "PRISM_NRS1")),
         ("MIRI", "MIRI_2783_1", "MIRI_LRS_Powell2024.csv", ("csv", "data/cm24_wasp39b/MIRI_LRS_Powell2024.csv"))],
        mie=(MGSIO3, "no condensate detected (Powell et al. 2024): MgSiO3, the default")),
-    _p("wasp94ab", "wasp94ab_all", "WASP-94Ab", "WASP-94 A b", "WASP-94 A",
-       [("NIRISS", "SOSS_5924_4", "NIRISS_SOSS.csv", ("tbl", "WASP-94Ab/WASP_94_A_b_3.11708_6047_1.tbl", 0, 99, None)),
-        *_ih("WASP-94Ab", *_g395h("G395H_3154_1"))]),
     _p("hd209b", "hd209458b_all", "HD209458b", "HD 209458 b", "HD 209458",
        [*_ih("HD209458b", ("F322W2", "F322W2_1274_2", "F322W2"), ("F444W", "F444W_1274_3", "F444W")),
         ("MIRI", "MIRI_2667_51", "MIRI_LRS_Chubb2026.csv",
@@ -96,8 +93,6 @@ PLANETS: list[dict[str, Any]] = [
          ("radica", ("zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/"
                      "WASP-96b_NIRISS_SOSS_transmission_spectrum_PriorLD_Slope_R300.csv"), 0, 99, None)),
         *_ih("WASP-96b", *_g395h("G395H_4082_1"))]),
-    _p("kepler12b", "kepler12b_all", "Kepler-12b", "Kepler-12 b", "Kepler-12",
-       _ih("Kepler-12b", ("PRISM_v1", "PRISM_3969_1", "PRISM_NRS1_v1"), ("PRISM_v2", "PRISM_3969_5", "PRISM_NRS1_v2"))),
     _p("toi1130b", "toi1130b_all", "TOI-1130b", "TOI-1130 b", "TOI-1130",
        [("NIRISS", "SOSS_3385_4", "NIRISS_SOSS_O1.csv",
          ("tbl", "TOI-1130b/TOI_1130_b_3.12513_6013_1.tbl", 0, 99, None)),

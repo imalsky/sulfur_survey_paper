@@ -7,8 +7,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- Sample: 15 planets and 30 visits: 21 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
-  visits used as published until their mode passes (`methods.md` "The 15 planets").
+- Sample: 13 planets and 27 visits: 18 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
+  visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
+  left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run; all made before the two Eureka! repairs are stale. HAT-P-30b and
   WASP-166b (offset +38 to +42 ppm, unexplained), rerun with both repairs, pass. PRISM, NIRCam, MIRI, SOSS: not run.
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
@@ -27,6 +28,14 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   the bin error near 4 um, mass precision, coverage and population spread. It gave a sample of 20.
   Superseded, not failed: the later rule "no unpublished data" moved five of the 20 to "Planets that could still be
   added" and left 15. Record: `extensive_methods.md` "Ranking"; `records/planet_selection/`.
+- **A cut on limb asymmetry.** Added after the sample of 15 was fixed, on an outside reviewer's advice: a planet
+  is left out when its own JWST paper measures a strong temperature difference between the limbs, since the model
+  is one column. WASP-94Ab (449 +- 83 K, two limbs preferred at 6 sigma; Mukherjee et al. 2026) and Kepler-12b
+  (650 K; Holmberg et al. 2026) left the sample, which is now 13 planets [I, the saved texts of both papers]. The
+  rule is on the size of the difference, not its significance. The limit, and whether any other planet has a
+  published limb measurement, wait for a screen of every planet's papers. WASP-94Ab's G395H visit stays as a
+  reduction check; Kepler-12b's PRISM visits are not reduced, which leaves PRISM with one visit. Record:
+  `methods.md` "Cuts", `extensive_methods.md` "Cuts".
 - **A cut on mass precision.** Considered at 15 %. Not adopted: it would remove NGTS-2b. Record:
   `extensive_methods.md` "Cuts".
 - **Reducing unpublished 4 um visits ourselves.** The first sample counted any public NIRSpec or NIRCam transit,
@@ -207,7 +216,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   median of its six neighbours and keeps it, as `methods.md` says [M, code]. Record:
   `code/retrieval_spec_builder/build_survey.py` (`_list_outliers`).
 - **Absorber screen.** Leave-one-out on six planets: H2CO and CS passed the gate on one planet each [M]. Adopted:
-  both in every spec. A full-band screen of the 15 is owed. Record: VR notes "Design records" (absorber screen).
+  both in every spec. A full-band screen of the sample is owed. Record: VR notes "Design records" (absorber screen).
 - **RT layers and model top.** 100 against 150 layers: 8.94 ppm at most; top one decade higher: 19.44 ppm at most;
   all 14 pass the 25 ppm gate [M]. Adopted: 100 layers. Record: VR notes "Design records".
 - **Network row `N + CS -> S + CN` against upstream's reverse.** A tail of draws moves, up to 10.3 sigma in one bin on
@@ -264,7 +273,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Host-star abundances in place of solar.** Every ratio is quoted against Lodders 2020 solar values; the fit
   itself is in absolute abundances, so a host-relative number is post-processing [M, code]. Of 46 saved papers, 23
   quote solar only and 11 use a measured host C/O or C and O; none normalises sulfur to a measured host sulfur [I].
-  Host sulfur exists for about 9 of the 15 hosts, and sources differ by up to 0.55 dex in [S/H] - [O/H], more than
+  Host sulfur exists for about 9 of the 15 hosts checked (the 13 of the sample and the two removed), and
+  sources differ by up to 0.55 dex in [S/H] - [O/H], more than
   the 0.20 dex error on WASP-39b's S/O [M]. Not decided. Record: `records/planet_parameters/host_abundances/`.
 
 ## Retrieval: proposals not adopted and runs decided against
@@ -756,6 +766,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     [M for the numbers, I for the cause]. Not rerun: the 7 channels answer the question.
   - Owed: Stage 3 from the record's Stage 2 files, then raw data. The record covers only 2.2 to 5.3 um; the blue
     half of the band has no replica yet.
+- **PRISM baseline form: line, ramp or quadratic on the record's light curves** (Zenodo 17295045, WASP-39b
+  1366/4; least squares only) [M, `records/reduction_checks/baseline_prism/steps/`].
+  - White light curve, 20,594 points (`bic_white.log`): BIC(line) - BIC(line + ramp) is 546 with the record's
+    errors and 193 with errors scaled to each fit's scatter, so the survey's rule adds the ramp. The line with a
+    ramp beats the record's quadratic by 41 in chi-square with one more parameter. The quadratic with a ramp has
+    at least three minima, depending on the start.
+  - 25 channels, every 12th from 2.24 to 5.27 um, each setup's orbit held at its own white-light fit
+    (`steps.log`). A line alone, against our fit of the record's quadratic: +138 +- 49 ppm at 2.2-3.0 um and
+    -39 +- 35 ppm past 4.5 um, a slope of -68 +- 22 ppm/um. The orbit accounts for +2.6 ppm and -1.8 +- 1.4
+    ppm/um of it; the rest is the channel baseline.
+  - A ramp free in every channel is not pinned down by least squares. The chi-square drop from line to line with
+    ramp has median 1.95 for two parameters. Two runs that differ only in the ramp's start and the chunk layout
+    disagree per channel by 155 ppm rms and up to 634 ppm, and their slopes are -13 and +40 ppm/um
+    (`ramp_start_check.log`, `steps_template_start.log`). Eureka! 1.4 starts each channel from the previous
+    channel's solution, so a result depends on the order of the channels.
+  - batman's scale-factor search cannot end below Rp/R* of about 0.0102 with this limb darkening
+    (`batman_fac_check.log`); the first Powell line search of a white fit goes there. `run_steps.py` then takes
+    batman's finest step and counts each use (once per white fit, never in a channel fit). This is a fallback,
+    against the workspace's error rule, and is open.
+  - Verdict: the rule's white-light test works; how the ramp is then fitted per channel is OPEN (emcee, a fresh
+    start per channel, or the ramp time scale held at its white-light value). It waits for the decision on
+    whether PRISM stays, now that it is one visit. No full 293-channel run was made.
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
@@ -1246,6 +1278,36 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   (extensive_methods.md "Reporting"); its report line: todo.md item 9.
 - HSO bands at 4.30, 9.27, 9.91 um (NIST): repeat without them [I]. REAL and open, no todo item.
 
+### Outside reviews: survey design
+
+#### Comments of an external collaborator on the sample, the data and the model
+
+- Read the SO2 shoreline paper (Crossfield et al. 2025); does the sample bracket the expected changes in SO2 and
+  Kzz; a wider range in Teq would help (Komacek et al. 2019). OPEN: both papers are being read; whether the
+  700 K floor moves is with the maintainer (`todo.md`).
+- Going hotter needs H-. SETTLED: the 2000 K ceiling stays and the model gets no H- (`methods.md` "Cuts").
+- Cut the planets with strong limb asymmetry: WASP-94Ab and Kepler-12b. REAL: both removed; the sample is 13
+  ("Sample selection"). The rule's limit waits for the screen.
+- Use published data only. SETTLED: already the rule (`methods.md` "Cuts").
+- Do a uniform re-reduction, with Eureka! or FIREFLy. SETTLED: already the rule (`methods.md` "Data").
+- Ignore MIRI past 10 um, or 9 um to be safe. SETTLED: 5.0-10.0 um stays; the MIRI pilot reports how 9-10 um
+  behaves.
+- The wider the wavelength range, the better. SETTLED: every published mode of a planet is in its fit.
+- Check whether the literature prefers an eccentric orbit for any planet. OPEN: the check is running
+  (`todo.md`).
+- Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. OPEN: a test from the finer
+  published-bin fits against the direct R = 100 fits is owed (`todo.md`).
+- Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation (`methods.md`
+  "Limitations to state in the paper").
+- Do not fix the mass, least of all where it is poorly known. OPEN: what published retrievals do is being
+  read; the simplest established method will be adopted (`todo.md`).
+- 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
+- Test the effect of spots in the retrievals. SETTLED: already a sensitivity test for every planet
+  (`methods.md` "Starspots").
+- Doubt about the stellar UV rule as a whole. OPEN: with the maintainer.
+- A hierarchical model if a trend is searched for. Not adopted for now.
+- One line of the comments was cut off. OPEN: to be asked.
+
 ### Outside reviews: findings of our own work that are still open
 
 - Durable Stage 3 and fit provenance: todo.md item 15. `.downloaded` touched before `.staged`: no todo item.
@@ -1349,7 +1411,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   visits) and a proposed Eureka! 1.4 recipe per mode. Written before the baseline records were chosen (PRISM:
   Schleich et al. 2025, Zenodo 17295045, which it does not discuss; NIRCam: Triantafillides et al. 2026, Zenodo
   25105532; `extensive_methods.md` "Where a setting comes from").
-- HATS-72b 5924/10 and WASP-6b 5924/16 are planets that could still be added (`methods.md`), not in the 15. Planned:
+- HATS-72b 5924/10 and WASP-6b 5924/16 are planets that could still be added (`methods.md`), not in the sample. Planned:
   SUB512, NRSRAPID, 3 groups x 23,585 and 4 groups x 19,400 integrations; no published spectrum; WASP-6b's
   visit-long slope -143 ppm/h (Alam et al. 2026) [I].
 - WRONG, out of date: it found LD throughputs for G395 only; `data/reduction_reference_files/exotic_ld_data/
@@ -1664,6 +1726,8 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
 
 #### NIRSpec PRISM; baseline Zenodo 17295045 (Schleich et al. 2025, WASP-39b, 2.2-5.3 um)
 
+- Kepler-12b left the sample after this review. The lines on it below are kept as written; PRISM is now
+  WASP-39b 1366/4 alone.
 - The baseline is the only record with control files and products for every stage, and it is a survey visit.
   It says nothing below 2.24 um, and its fit differs from the survey's rules in almost every row.
 - Time baseline: the record fits a quadratic in time; the white-light curvature is 0.0108 per day squared

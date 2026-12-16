@@ -5,26 +5,30 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **Limb-asymmetry cut.** An external collaborator advises dropping planets with strong limb asymmetry. Their
-   papers give 449 +- 83 K between the limbs for WASP-94Ab and 650 K for Kepler-12b. Drop both (13 planets),
-   and by which one rule? A rule on detection significance may also remove WASP-39b.
-2. **Mass:** a Gaussian prior at the measured mass, in place of a fixed mass (same collaborator; our own test
-   moved CO2 by 3.9 sigma for +1 sigma in mass on WASP-39b).
-3. **MIRI red cut:** 10 um (now) or 9 um (the collaborator's advice).
-4. **Limb darkening:** MPS-ATLAS set 1 is decided. Open: nearest node, or interpolation to the star with our own
-   step feeding Eureka! a coefficient file. The nearest node costs WASP-80b up to 40 ppm (0.85 bin errors).
-5. **Sensitivity runs on the pilots:** Kzz that varies with pressure, and a scaled stellar UV.
-6. **A hierarchical model for a population trend,** and a collaborator for it.
-   Also from the same comments, as tests with no decision needed: bin the finer published-bin fits down to
-   R = 100 and compare; check the literature for an eccentric orbit of each of the 15 planets.
+1. **PRISM: keep or drop the mode.** With Kepler-12b gone it is one visit, WASP-39b 1366/4, and G395H covers
+   its 3.9-4.6 um band. If it stays, its ramp needs a rule: fitted per channel by least squares it is not
+   pinned down (`notes.md` "PRISM baseline form"). No new PRISM work starts until this is answered.
+2. **Limb darkening:** MPS-ATLAS set 1 is decided. Open: the nearest node, or interpolation to the star with our
+   own step feeding Eureka! a coefficient file. The nearest node costs WASP-80b up to 40 ppm (0.85 bin errors).
+3. **The 700 K floor.** The SO2 shoreline (Crossfield et al. 2025) sits near 600 K, so the sample does not
+   bracket it. Keep the floor and state the limit, or lower it.
+4. **The retrieval files of the two removed planets** (`runs/survey/wasp94ab_all.yaml`,
+   `kepler12b_all.yaml` and their `data/survey/` folders in vulcan-retrieval, with the leftover `wasp127b`
+   ones): delete, or keep.
+5. **Stellar UV rule:** an external collaborator doubts it; the maintainer is asking for the alternative.
+   One line of the comments was cut off and is also to be asked.
+
+Decided, and written into `methods.md`: WASP-94Ab and Kepler-12b are out (13 planets); MIRI stays 5-10 um; Kzz
+stays constant with height, as a limitation; no H-; no hierarchical model for now.
 
 ## Work
 
 1. **G395H and G395M reruns.** The queue is reducing 10 visits at Stage 1-3 revision 4 (WASP-15b first, then
-   the 7 older visits, WASP-94Ab and NGTS-2b). Then: check the WASP-166b and HAT-P-12b outlier bins; the ramp
-   rule and the crossing masks in the white-light fit; the injection and seed-repeat tests at this recipe; a
-   target for HAT-P-1b (it has no published table to compare with); the figure of ours against published.
-2. **NIRCam (7 visits), PRISM (3), MIRI (4), SOSS (6).** For each mode: reproduce its baseline record, close its
+   the 7 older visits, WASP-94Ab and NGTS-2b). WASP-94Ab is reduced only as a known-answer check. Then: check
+   the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; the
+   injection and seed-repeat tests at this recipe; a target for HAT-P-1b (it has no published table to compare
+   with); the figure of ours against published.
+2. **NIRCam (7 visits), PRISM (1), MIRI (4), SOSS (5).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
    The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
@@ -33,12 +37,12 @@ results and review findings in `notes.md`.
    - limb darkening from MPS-ATLAS set 1 in the driver: the template, the prefetch, a guard that refuses a bin
      with no grid row inside it, and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening
      grid");
-   - the PRISM time baseline (line, ramp, quadratic) on the record's light curves, with an outside review;
+   - PRISM, if it stays: how the ramp is fitted per channel, with an outside review;
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
    - SOSS: the replica of the HAT-P-12b record on its own software; a trace-width series and trace check per
      visit, since exoTEDRF Stages 1-3 give the width screen nothing to read;
-   - an explicit review before accepting Kepler-12b, HD 189733b F322W2 and WASP-80b F444W.
+   - an explicit review before accepting HD 189733b F322W2 and WASP-80b F444W.
 3. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 4. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
@@ -60,7 +64,7 @@ results and review findings in `notes.md`.
     audits' absolute, shape, band (SO2, CO2), science-grid and column, group and amplifier checks.
     Detail: `notes.md` "Outside reviews".
 10. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b go through the whole final path
-    first (own spectra, rebuilt spec, NAS run, cold check, report). Then the other 12. Hard planets need a
+    first (own spectra, rebuilt spec, NAS run, cold check, report). Then the other 10. Hard planets need a
     chained resume job.
 11. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 12. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
@@ -80,3 +84,9 @@ results and review findings in `notes.md`.
     18: the read-noise variance scaling, the background-row asymmetry and the stcal 1.22.1 fix; `.downloaded`
     set before `.staged`; the missing check of the point-to-point scatter; the phase guard's time scales.
     Sort each into a fix or a note.
+16. **Checks from the outside comments** (`notes.md` "Outside reviews: survey design"):
+    - the limb-asymmetry screen of every planet, then the rule's limit in `methods.md` "Cuts";
+    - the literature check for an eccentric orbit of each of the 13 planets;
+    - how published retrievals treat the mass, then the simplest established method, as a reviewed change;
+    - the finer published-bin fits binned down to R = 100, against the direct R = 100 fits;
+    - the SO2 shoreline and vertical-mixing papers, read and placed.

@@ -6,7 +6,7 @@
 
 ## Sample
 
-- The sample is 15 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
+- The sample is 13 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
   700 to 2000 K, around stars hotter than 4000 K.
 - It is centred on public JWST NIRSpec and NIRCam transit spectra that cover 3.9-4.6 um, where SO2 and CO2 absorb.
 - Published NIRISS SOSS and MIRI LRS spectra are included where they exist.
@@ -17,18 +17,23 @@
   at about 3 sigma or more (WASP-107b, WASP-52b, HAT-P-18b).
 - No planet needs H- opacity, which the model does not have. WASP-17b is left out because its paper detects H-,
   and the 2000 K ceiling removes the planets where thermal dissociation matters.
+- No planet has a strong measured difference between its two limbs, because the model is one column. One is
+  left out when its own JWST paper measures a morning-evening temperature difference of several hundred kelvin:
+  WASP-94Ab (449 +- 83 K) and Kepler-12b (650 K). The rule is on the size of the difference, not on how firmly
+  it is detected. Its exact limit is being set from a screen of every planet's papers (`todo.md`).
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
-- The sample was fixed before any sulfur result was seen. A planet with only an S/O limit stays in.
+- The sample was fixed before any sulfur result was seen. A planet with only an S/O limit stays in. The
+  two planets with limb asymmetry were removed later, by a rule that uses no sulfur result.
 
-### The 15 planets
+### The 13 planets
 
 - **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
   between its detectors near 3.7-3.8 um.
-- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 21 in all.
-- **Published data used** is the NIRISS SOSS and MIRI LRS spectra, ten visits. They go into the fit as
+- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 18 in all.
+- **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
   published until our own reduction of that mode passes ("Data").
 - **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
   named person has not published the spectrum.
@@ -36,7 +41,6 @@
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | Wavelengths (um) | In house | Published data used | Non-public data (bold: possible by email) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-11.88 | F322W2 1366/2; G395H 1366/3; PRISM 1366/4 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
-| WASP-94Ab | 0.500 | 1.58 | 1502 | 6170 | 1.03-5.18 | G395H 3154/1 | SOSS 5924/4 (Mukherjee et al. 2026) |  |
 | HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.38-11.87 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
 | HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | 2.78-5.15 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
 | HD 189733b | 1.130 | 1.13 | 1202 | 5052 | 2.40-4.97 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
@@ -45,7 +49,6 @@
 | HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | 2.78-5.18 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
 | WASP-166b | 0.101 | 0.63 | 1273 | 6050 | 1.04-5.16 | G395M 2062/3 | SOSS 2062/4 (Mayo et al. 2025) |  |
 | WASP-96b | 0.480 | 1.20 | 1288 | 5540 | 1.02-5.17 | G395H 4082/1 | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
-| Kepler-12b | 0.432 | 1.75 | 1485 | 5947 | 1.03-5.24 | PRISM 3969/1 and 3969/5 |  | MIRI 7849/4, 7849/7 (proprietary until 2027) |
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | 1.05-5.13 | G395H 3385/2 | SOSS 3385/4 (Barat et al. 2026) |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.18 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | about 2.8-5.2 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
@@ -76,7 +79,7 @@ Data with no paper by their own team are not used, and no author is emailed. The
 be added later:
 
 1. the 4 um visits of the five planets above;
-2. the ten NIRISS SOSS and MIRI LRS data sets in bold in the table;
+2. the nine NIRISS SOSS and MIRI LRS data sets in bold in the table;
 3. WASP-39b G140H 8017/1 and G235H 8017/2. (HAT-P-12b MIRI slit 6219/1 is also left out: its band is covered.)
 
 ### Planets left out
@@ -85,11 +88,15 @@ be added later:
 - TrES-4b's published masses differ by a factor of 1.85, and the fit fixes the mass.
 - WASP-17b needs H-, which the model does not have.
 - DS Tuc Ab has only a mass upper limit.
+- WASP-94Ab and Kepler-12b have a strong limb asymmetry in their own JWST papers (449 +- 83 K and 650 K
+  between the limbs). They were in the sample of 15 and were removed on an outside reviewer's advice,
+  before any final fit. WASP-94Ab's G395H visit is still reduced, as a known-answer check of the pipeline.
+  Kepler-12b's two PRISM visits are not reduced.
 
 ## Data
 
-- We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
-  NIRISS SOSS and MIRI LRS, 31 visits in all.
+- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
+  NIRISS SOSS and MIRI LRS, 27 visits in all.
 - A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
   SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
@@ -113,13 +120,13 @@ be added later:
 - **Every other mode is built the same way, from one published reduction of that mode.**
   - The baseline supplies what the instrument forces: the detector steps, the windows, the background, the
     correction of 1/f noise, the saturation handling and the integrations trimmed at the start.
-  - A rule set here for every planet wins over a paper's choice. Examples: Kepler-12b's paper fits limb
-    darkening, and the WASP-80b F444W files fit a spot. The paper's choice is run once and listed as a measured
-    difference.
+  - A rule set here for every planet wins over a paper's choice. Example: the WASP-80b F444W files fit a
+    spot. The paper's choice is run once and listed as a measured difference.
   - Integrations trimmed at the start: one elapsed time per mode, from the mode's baseline (not a count of
     integrations: cadence differs by visit). The ramp is left to the
     baseline rule under "Light curves".
   - PRISM: saturated detector columns are dropped by one automatic rule, not recovered from the first groups.
+    PRISM is now one visit, WASP-39b 1366/4; whether the mode stays is open (`todo.md`).
   - A published hand-made mask or column list is never copied. It is used as a test: the automatic rule must
     catch what it holds, or the difference is measured.
 
@@ -132,7 +139,8 @@ be added later:
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
 - Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS, the blue end of PRISM), the bins
   are those of the mode's baseline paper. A bin less than half covered is dropped.
-- Limb darkening is fixed, both quadratic coefficients, from 3D stellar models.
+- Limb darkening is fixed, both quadratic coefficients, from the MPS-ATLAS set 1 stellar models: the one grid
+  with a node near every host. The reductions run so far used the Stagger grid and are refitted (`todo.md`).
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and
@@ -211,7 +219,7 @@ be added later:
 - Every planet also gets a sensitivity test: its fit is repeated with a spot term, and the change in each
   result is reported. The main result stays the fit with no spot term.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
-- No paper on the 15 planets shows such a preference, but 8 of them never tested for it.
+- No paper on the 13 planets shows such a preference, but 8 of them never tested for it.
 
 ## Reporting
 
@@ -224,14 +232,16 @@ be added later:
 
 ## Limitations to state in the paper
 
-- The model is one 1D limb column. On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M].
+- The model is one 1D limb column. On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M]. Only
+  the planets with a strong measured limb difference are left out ("Cuts").
+- Kzz is constant with height in every fit. A profile that varies with pressure is not tested.
 - The UV proxies are matched in Teff and ignore activity.
 - HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN
   lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for
-  9 of the 15 stars, and the sources disagree by more than our S/O error.
+  about 9 of the 15 hosts checked, and the sources disagree by more than our S/O error.
 - The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
-- S/O may be only a limit for the four planets above 1500 K.
+- S/O may be only a limit for the three planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
