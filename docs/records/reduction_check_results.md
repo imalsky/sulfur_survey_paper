@@ -414,6 +414,30 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - The gain-map defect (`docs/errors_found.md` item 5) acts on this subarray too; its effect on depth was not measured.
   - Verdict: not a pass. By the rule in `methods.md`, the SOSS visits go through exoTEDRF for Stages 1-3, with
     our own light-curve fits.
+- **SOSS: the one-choice tests published with the HAT-P-12b reduction** (Zenodo 19356398, Heinke et al. 2026,
+  1281/3, exoTEDRF 2.0.0, jwst 1.12.5, 195 bins at R = 125) [M, `records/reduction_checks/baseline_soss/
+  record_19356398/`: `tweaks.py` reads the record's own spectra; nothing of the record was rerun]. Each test
+  changes one choice of the record's standard reduction; the numbers are test minus standard over all 195 bins:
+  mean (ppm), rms (ppm), median and largest |difference| in units of the standard's error.
+  - Limb darkening fitted in every bin: +214, 230, 2.44, 4.65. Limb darkening fixed in the white light curve as
+    well (the survey's rule; the standard fits it there and fixes it per bin): -127, 132, 1.56, 2.66. Both are
+    mostly a constant offset.
+  - 1/f correction at group level skipped: -115, 152, 1.24, 2.98 (order 2 alone: -208 ppm). At integration
+    level skipped: -6, 46, 0.22, 1.32.
+  - Two occulted spots in the fit: -182, 188, 2.03, 3.54. One spot: +30, 39, 0.27, 1.10.
+  - Baseline: parabola -8, 106, 0.62, 3.04; slope +6, 26, 0.17, 0.91; PCA terms -9, 27, 0.20, 0.79.
+  - 1/f method (three variants): rms 63 to 74, median 0.26 to 0.29, largest 2.7 to 2.9 (at 1.91 um).
+  - Background (three variants): rms 10 to 33, median 0.06 to 0.07. Aperture width optimised (36 against 35
+    pixels): rms 12, median 0.07.
+  - ATOCA extraction and the contaminant interpolation are on a slightly different wavelength grid, so they
+    have no exact-bin comparison; matched by index, ATOCA differs by up to 8.5 errors in a few order-1 bins
+    from 2.4 to 2.8 um and by a median of 0.16 elsewhere.
+  - What this settles [I]: the group-level 1/f step and the limb-darkening treatment move a SOSS spectrum by more
+    than its errors; the 1/f variant, the background method, the aperture width and a linear baseline do not.
+  - Not on disk: the fit posteriors and the notebooks' outputs, so no fitted value can be read; no repeat of a
+    fit, so sampling noise is not separated from the smallest differences (7 to 12 ppm rms).
+  - The record's settings are tabled in `settings_standard.csv` (147 rows) and `bins_standard.csv`; the draft
+    exoTEDRF configuration is compared with the record's key by key in `draft_vs_record.csv`.
 - **PRISM replica, first rung: the record's own Stage 4 and Stage 5 files on its own Stage 3 spectra**
   (Zenodo 17295045, Schleich et al. 2025, WASP-39b 1366/4; 293 detector columns from 2.2 to 5.3 um, 21,500
   integrations) [M, `records/reduction_checks/baseline_prism/`].

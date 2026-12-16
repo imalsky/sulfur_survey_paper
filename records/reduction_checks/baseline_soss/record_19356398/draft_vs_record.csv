@@ -1,0 +1,87 @@
+key,status,record_value,draft_value,record_line,draft_line,note
+crds_cache_path,different,SET_THIS_TO_YOUR_CRDS_CACHE_PATH,$crds_cache_path,7,16,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+input_dir,different,DMS_uncal/,$input_dir,9,17,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+input_filetag,same,uncal,uncal,11,18,
+observing_mode,same,NIRISS/SOSS,NIRISS/SOSS,14,19,
+filter_detector,same,CLEAR,CLEAR,16,20,
+DQInitStep,same,run,run,20,23,
+SaturationStep,only in record,run,,21,,draft has saturation_threshold (draft comment line 34: 2.0.0 ran the STScI SaturationStep)
+SuperBiasStep,same,run,run,22,25,
+RefPixStep,same,run,run,23,26,
+DarkCurrentStep,same,skip,skip,24,27,
+OneOverFStep_grp,same,run,run,25,28,
+LinearityStep,same,run,run,26,29,
+JumpStep,same,run,run,27,30,
+RampFitStep,same,run,run,28,31,
+GainScaleStep,same,run,run,29,32,
+soss_background_file,different,model_background256.npy,$soss_background_file,32,36,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+oof_method,same,scale-achromatic,scale-achromatic,35,37,
+soss_timeseries,different,first_run/white_lcurve_order1.npy,$soss_timeseries,37,39,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+soss_timeseries_o2,same,None,None,40,40,
+outlier_maps,different,"[""first_run/jw01281003001_04101_00001-seg001_nis_pixelflags.fits"", ""first_run/jw01281003001_04101_00001-seg002_nis_pixelflags.fits"", ""first_run/jw01281003001_04101_00001-seg003_nis_pixelflags.fits""]",None,42,41,
+soss_inner_mask_width,same,40,40,48,42,
+soss_outer_mask_width,same,70,70,50,43,
+nirspec_mask_width,same,16,16,52,44,
+flag_up_ramp,same,false,false,54,46,
+jump_threshold,same,15,15,56,47,
+flag_in_time,same,true,true,58,48,
+time_jump_threshold,same,10,10,60,49,
+stage1_kwargs,different,{},"{""BackgroundStep"": {""differential"": false, ""background_coords1"": null, ""background_coords2"": null}, ""OneOverFStep"": {""even_odd_rows"": true}, ""JumpStep"": {""time_window"": 5}}",62,50,record is {} = exoTEDRF 2.0.0 defaults (not on disk); draft values below are explicit (2.5.0 step options)
+stage1_kwargs.BackgroundStep.differential,only in draft,,false,,50,"sub-key; record side = 2.0.0 default, not on disk"
+stage1_kwargs.BackgroundStep.background_coords1,only in draft,,null,,50,"sub-key; record side = 2.0.0 default, not on disk"
+stage1_kwargs.BackgroundStep.background_coords2,only in draft,,null,,50,"sub-key; record side = 2.0.0 default, not on disk"
+stage1_kwargs.JumpStep.time_window,only in draft,,5,,50,"sub-key; record side = 2.0.0 default, not on disk"
+stage1_kwargs.OneOverFStep.even_odd_rows,only in draft,,true,,50,"sub-key; record side = 2.0.0 default, not on disk"
+AssignWCSStep,same,run,run,66,55,
+Extract2DStep,only in record,skip,,67,,NIRSpec only
+SourceTypeStep,only in record,run,,68,,not a key in the draft
+WaveCorrStep,only in record,skip,,69,,NIRSpec only
+FlatFieldStep,same,run,run,70,56,
+BackgroundStep,same,run,run,71,57,
+OneOverFStep_int,same,run,run,72,58,
+BadPixStep,same,run,run,73,59,
+TracingStep,only in record,run,,74,,not a key in the draft
+space_outlier_threshold,same,15,15,76,64,
+time_outlier_threshold,same,10,10,78,65,
+calculate_stability,only in record,true,,80,,"draft has PCAReconstructStep (draft line 60); record runs the PCA stability with 10 components, generate_lc True"
+pca_components,same,10,10,82,66,
+generate_lc,same,true,true,84,68,
+smoothing_scale,only in record,None,,86,,not a key in the draft
+generate_order0_mask,only in record,false,,88,,not a key in the draft (f277w exists in both)
+f277w,different,None,$f277w,91,38,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+stage2_kwargs,different,{},"{""BackgroundStep"": {""differential"": false, ""background_coords1"": null, ""background_coords2"": null}, ""BadPixStep"": {""box_size"": 5, ""window_size"": 5}}",93,69,record is {} = exoTEDRF 2.0.0 defaults (not on disk); draft values below are explicit (2.5.0 step options)
+stage2_kwargs.BackgroundStep.differential,only in draft,,false,,69,"sub-key; record side = 2.0.0 default, not on disk"
+stage2_kwargs.BackgroundStep.background_coords1,only in draft,,null,,69,"sub-key; record side = 2.0.0 default, not on disk"
+stage2_kwargs.BackgroundStep.background_coords2,only in draft,,null,,69,"sub-key; record side = 2.0.0 default, not on disk"
+stage2_kwargs.BadPixStep.box_size,only in draft,,5,,69,"sub-key; record side = 2.0.0 default, not on disk"
+stage2_kwargs.BadPixStep.window_size,only in draft,,5,,69,"sub-key; record side = 2.0.0 default, not on disk"
+extract_method,same,box,box,97,73,
+extract_width,same,35,35,100,74,
+soss_specprofile,same,None,None,102,76,
+st_teff,different,4665,$teff,104,79,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+st_logg,different,4.614,$logg,106,80,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+st_met,different,-0.2,$feh,108,81,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+planet_letter,same,b,b,110,82,
+stage3_kwargs,different,{},"{""Extract1dStep"": {""use_pastasoss"": false}}",112,83,record is {} = exoTEDRF 2.0.0 defaults (not on disk); draft values below are explicit (2.5.0 step options)
+stage3_kwargs.Extract1dStep.use_pastasoss,only in draft,,false,,83,"sub-key; record side = 2.0.0 default, not on disk"
+output_tag,different,,$output_tag,116,86,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+run_stages,same,"[1, 2, 3]","[1, 2, 3]",118,87,
+save_results,same,true,true,120,88,
+force_redo,same,false,false,122,89,
+baseline_ints,different,"[95, -52]",$baseline_ints,124,90,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+centroids,different,first_run/jw01281003001_04101_00001_nis_centroids.csv,$centroids,126,77,draft value is a $placeholder filled per visit by the driver; record has a fixed value
+do_plots,same,true,true,128,91,
+EmiCorrStep,only in draft,,skip,,24,
+hot_pixel_map,only in draft,,None,,33,
+saturation_threshold,only in draft,,80,,34,
+superbias_method,only in draft,,crds,,35,
+miri_drop_groups,only in draft,,12,,45,
+PCAReconstructStep,only in draft,,run,,60,
+miri_trace_width,only in draft,,20,,61,
+miri_background_width,only in draft,,14,,62,
+miri_background_method,only in draft,,median,,63,
+remove_components,only in draft,,None,,67,
+extract_width_soss2,only in draft,,None,,75,
+deepframe,only in draft,,None,,78,
+code:CRDS_CONTEXT,different,jwst_1293.pmap (run_DMS.py line 23),(not a key; draft header comment says CRDS context 1290),23,7,record forces the context in code
+code:versions,different,"exotedrf 2.0.0, jwst 1.12.5 (environments/exotedrf.yml lines 76, 122)",exotedrf 2.5.0 (draft line 1),,1,keys marked only in draft are step options of the newer yaml; whether 2.0.0 accepts them is not checked

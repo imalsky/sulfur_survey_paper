@@ -1,0 +1,148 @@
+stage,key,value,file,line,note
+yaml:key,crds_cache_path,SET_THIS_TO_YOUR_CRDS_CACHE_PATH,Reduction/run_DMS.yaml,7,
+yaml:key,input_dir,DMS_uncal/,Reduction/run_DMS.yaml,9,
+yaml:key,input_filetag,uncal,Reduction/run_DMS.yaml,11,
+yaml:key,observing_mode,NIRISS/SOSS,Reduction/run_DMS.yaml,14,
+yaml:key,filter_detector,CLEAR,Reduction/run_DMS.yaml,16,
+yaml:stage1,DQInitStep,run,Reduction/run_DMS.yaml,20,
+yaml:stage1,SaturationStep,run,Reduction/run_DMS.yaml,21,
+yaml:stage1,SuperBiasStep,run,Reduction/run_DMS.yaml,22,
+yaml:stage1,RefPixStep,run,Reduction/run_DMS.yaml,23,
+yaml:stage1,DarkCurrentStep,skip,Reduction/run_DMS.yaml,24,
+yaml:stage1,OneOverFStep_grp,run,Reduction/run_DMS.yaml,25,
+yaml:stage1,LinearityStep,run,Reduction/run_DMS.yaml,26,
+yaml:stage1,JumpStep,run,Reduction/run_DMS.yaml,27,
+yaml:stage1,RampFitStep,run,Reduction/run_DMS.yaml,28,
+yaml:stage1,GainScaleStep,run,Reduction/run_DMS.yaml,29,
+yaml:stage1,soss_background_file,model_background256.npy,Reduction/run_DMS.yaml,32,
+yaml:stage1,oof_method,scale-achromatic,Reduction/run_DMS.yaml,35,
+yaml:stage1,soss_timeseries,first_run/white_lcurve_order1.npy,Reduction/run_DMS.yaml,37,
+yaml:stage1,soss_timeseries_o2,None,Reduction/run_DMS.yaml,40,string 'None' is converted to None by exoTEDRF parse_config
+yaml:stage1,outlier_maps,"[""first_run/jw01281003001_04101_00001-seg001_nis_pixelflags.fits"", ""first_run/jw01281003001_04101_00001-seg002_nis_pixelflags.fits"", ""first_run/jw01281003001_04101_00001-seg003_nis_pixelflags.fits""]",Reduction/run_DMS.yaml,42,
+yaml:stage1,soss_inner_mask_width,40,Reduction/run_DMS.yaml,48,
+yaml:stage1,soss_outer_mask_width,70,Reduction/run_DMS.yaml,50,
+yaml:stage1,nirspec_mask_width,16,Reduction/run_DMS.yaml,52,
+yaml:stage1,flag_up_ramp,false,Reduction/run_DMS.yaml,54,
+yaml:stage1,jump_threshold,15,Reduction/run_DMS.yaml,56,
+yaml:stage1,flag_in_time,true,Reduction/run_DMS.yaml,58,
+yaml:stage1,time_jump_threshold,10,Reduction/run_DMS.yaml,60,
+yaml:stage1,stage1_kwargs,{},Reduction/run_DMS.yaml,62,
+yaml:stage2,AssignWCSStep,run,Reduction/run_DMS.yaml,66,
+yaml:stage2,Extract2DStep,skip,Reduction/run_DMS.yaml,67,
+yaml:stage2,SourceTypeStep,run,Reduction/run_DMS.yaml,68,
+yaml:stage2,WaveCorrStep,skip,Reduction/run_DMS.yaml,69,
+yaml:stage2,FlatFieldStep,run,Reduction/run_DMS.yaml,70,
+yaml:stage2,BackgroundStep,run,Reduction/run_DMS.yaml,71,
+yaml:stage2,OneOverFStep_int,run,Reduction/run_DMS.yaml,72,
+yaml:stage2,BadPixStep,run,Reduction/run_DMS.yaml,73,
+yaml:stage2,TracingStep,run,Reduction/run_DMS.yaml,74,
+yaml:stage2,space_outlier_threshold,15,Reduction/run_DMS.yaml,76,
+yaml:stage2,time_outlier_threshold,10,Reduction/run_DMS.yaml,78,
+yaml:stage2,calculate_stability,true,Reduction/run_DMS.yaml,80,
+yaml:stage2,pca_components,10,Reduction/run_DMS.yaml,82,
+yaml:stage2,generate_lc,true,Reduction/run_DMS.yaml,84,
+yaml:stage2,smoothing_scale,None,Reduction/run_DMS.yaml,86,string 'None' is converted to None by exoTEDRF parse_config
+yaml:stage2,generate_order0_mask,false,Reduction/run_DMS.yaml,88,
+yaml:stage2,f277w,None,Reduction/run_DMS.yaml,91,string 'None' is converted to None by exoTEDRF parse_config
+yaml:stage2,stage2_kwargs,{},Reduction/run_DMS.yaml,93,
+yaml:stage3,extract_method,box,Reduction/run_DMS.yaml,97,
+yaml:stage3,extract_width,35,Reduction/run_DMS.yaml,100,
+yaml:stage3,soss_specprofile,None,Reduction/run_DMS.yaml,102,string 'None' is converted to None by exoTEDRF parse_config
+yaml:stage3,st_teff,4665,Reduction/run_DMS.yaml,104,
+yaml:stage3,st_logg,4.614,Reduction/run_DMS.yaml,106,
+yaml:stage3,st_met,-0.2,Reduction/run_DMS.yaml,108,
+yaml:stage3,planet_letter,b,Reduction/run_DMS.yaml,110,
+yaml:stage3,stage3_kwargs,{},Reduction/run_DMS.yaml,112,
+yaml:general,output_tag,,Reduction/run_DMS.yaml,116,
+yaml:general,run_stages,"[1, 2, 3]",Reduction/run_DMS.yaml,118,
+yaml:general,save_results,true,Reduction/run_DMS.yaml,120,
+yaml:general,force_redo,false,Reduction/run_DMS.yaml,122,
+yaml:general,baseline_ints,"[95, -52]",Reduction/run_DMS.yaml,124,
+yaml:general,centroids,first_run/jw01281003001_04101_00001_nis_centroids.csv,Reduction/run_DMS.yaml,126,
+yaml:general,do_plots,true,Reduction/run_DMS.yaml,128,
+code:run_DMS,CRDS_CONTEXT,jwst_1293.pmap,Reduction/run_DMS.py,23,'CUSTOM HOTFIX' forced in code; not a yaml key
+code:run_DMS,CRDS_PATH,from yaml crds_cache_path (placeholder in the shipped file),Reduction/run_DMS.py,35,
+code:run_DMS,CRDS_SERVER_URL,https://jwst-crds.stsci.edu,Reduction/run_DMS.py,36,
+code:run_DMS,stage1 skip list,steps whose yaml value is 'skip' are skipped; OneOverFStep_grp maps to step OneOverFStep,Reduction/run_DMS.py,75,Stage 1 lines 75-84; only DarkCurrentStep is skip in the standard yaml
+code:run_DMS,stage1 argument mapping,jump_threshold -> rejection_threshold; time_jump_threshold -> time_rejection_threshold; outlier_maps -> pixel_masks; soss_background_file -> soss_background_model; other yaml keys under their own name; **stage1_kwargs,Reduction/run_DMS.py,86,lines 86-106; exoTEDRF 2.0.0 defaults for everything not passed are not on disk
+code:run_DMS,stage2 skip list,yaml 'skip' steps skipped; OneOverFStep_int maps to step OneOverFStep,Reduction/run_DMS.py,113,"lines 113-123; nothing is skip among the SOSS steps in the standard yaml (Extract2DStep, WaveCorrStep are NIRSpec only and read as skip)"
+code:run_DMS,stage2 argument mapping,space_outlier_threshold -> space_thresh; time_outlier_threshold -> time_thresh; outlier_maps -> pixel_masks; **stage2_kwargs,Reduction/run_DMS.py,124,lines 124-148
+code:run_DMS,stage3 argument mapping,"extract_method, soss_specprofile, centroids, extract_width, st_teff, st_logg, st_met, planet_letter passed unchanged; **stage3_kwargs",Reduction/run_DMS.py,154,lines 154-167
+code:create_lcurves,n_ints,254,Reduction/create_lcurves.py,10,
+code:create_lcurves,BASELINE: integration 0 excluded,BASELINE[0] = False,Reduction/create_lcurves.py,12,"comment in code: ""Outlier"""
+code:create_lcurves,BASELINE: transit excluded,BASELINE[95:-52] = False (integrations 95..201 out; baseline = 1..94 and 202..253),Reduction/create_lcurves.py,13,"same numbers as yaml baseline_ints [95, -52]"
+code:create_lcurves,spectra file,"Stage3/GSC 03033-00706_<method>_spectra_fullres.fits, method default 'box'",Reduction/create_lcurves.py,365,"method read from argv[2], default at line 360"
+code:create_lcurves,resolution of binning R,125,Reduction/create_lcurves.py,362,
+code:create_lcurves,order 1 pixel range kept,columns 5 to -5 (drops 5 columns at each end); no wavelength cut,Reduction/create_lcurves.py,367,
+code:create_lcurves,order 2 wavelength range kept,"0.6 to 0.85 um (select_waverange keeps indices j:k, last index excluded)",Reduction/create_lcurves.py,368,select_waverange defined at lines 141-165; order-2 wave array is decreasing
+code:create_lcurves,bin grid,ideal edges w_(i+1) = w_i (2R+1)/(2R-1) from the first pixel wavelength; each ideal edge snapped to the nearest pixel edge,Reduction/create_lcurves.py,178,specres_binner lines 167-230; snapping lines 207-214
+code:create_lcurves,bin flux and error,flux = nansum of pixel fluxes; error = sqrt(nansum(err^2)) per bin,Reduction/create_lcurves.py,220,error at line 221
+code:create_lcurves,bin wavelength,centre = (low + high)/2; wave_err = (high - low)/2,Reduction/create_lcurves.py,223,
+code:create_lcurves,flux normalisation,each bin divided by its nanmean over the BASELINE integrations; errors divided by the same scale,Reduction/create_lcurves.py,272,lines 272-278
+code:create_lcurves,white light curve,"per order: nansum over the selected pixels (same ranges as above), then baseline-normalised",Reduction/create_lcurves.py,392,"make_white_lcurves lines 285-298; white curves are summed from the pixel-range-selected full-res spectra, not from the bins"
+code:create_lcurves,outlier clipping in this script,none: no sigma-clipping or masking beyond BASELINE and the NaNs handled by nansum,Reduction/create_lcurves.py,351,whole main block lines 351-396; outlier handling happens only in exoTEDRF (yaml jump/outlier thresholds)
+code:fit_lcurves,MASK (integrations fitted),"all integrations except integration 0 (253 points, including in-transit and both baselines)",Reduction/fit_lcurves.py,17,"lines 16-19; used at lines 295-306, 331, 342, 580"
+code:fit_lcurves,stellar radius Rs [R_sun],0.679 +/- 0.013,Reduction/fit_lcurves.py,33,"comments: lines 22-23 cite the NASA Exoplanet Archive, line 31 Mancini+2018"
+code:fit_lcurves,Teff [K] (limb darkening),4665 +/- 45,Reduction/fit_lcurves.py,34,
+code:fit_lcurves,logg (limb darkening),4.614 +/- 0.012,Reduction/fit_lcurves.py,35,
+code:fit_lcurves,[M/H] (limb darkening),-0.20 +/- 0.09,Reduction/fit_lcurves.py,36,
+code:fit_lcurves,"eccentricity (orbit, fixed)",fixed 0.0,Reduction/fit_lcurves.py,39,"prior ecc_p1 = ['fixed', e] at line 58"
+code:fit_lcurves,"omega (orbit, fixed)",fixed 90.0 deg,Reduction/fit_lcurves.py,40,prior omega_p1 fixed at line 59
+code:fit_lcurves,semi-major axis a [au],0.03767 +/- 0.00063,Reduction/fit_lcurves.py,41,
+code:fit_lcurves,inclination i [deg],89.10 +/- 0.24,Reduction/fit_lcurves.py,42,
+code:fit_lcurves,b formula,"(a * cos(i) / Rs) * (1 au / 1 R_sun), propagated with the uncertainties package",Reduction/fit_lcurves.py,44,
+code:fit_lcurves,a/Rs formula,"(a / Rs) * (1 au / 1 R_sun), propagated with the uncertainties package",Reduction/fit_lcurves.py,46,"the code comment says ""[R_sun]"" and ""TODO: Check unit!!!"" (lines 45-46)"
+code:fit_lcurves,orbital period P [d] (fixed),fixed 3.21305751 (sigma 1.7e-7 not used),Reduction/fit_lcurves.py,49,prior P_p1 fixed at line 57; comment: Kokori+2022
+code:fit_lcurves,t0 literature [BJD],"2456716.53270 +/- 0.00006 (defined, not used in any prior)",Reduction/fit_lcurves.py,50,
+code:fit_lcurves,white fit: t0_p1 prior [BMJD],"uniform [60115.3, 60115.6]",Reduction/fit_lcurves.py,63,comment: wide agnostic prior; shared by both orders
+code:fit_lcurves,white fit: a_p1 prior [a/Rs],"normal [ar, dar] (value computed from lines 41,33,46)",Reduction/fit_lcurves.py,64,numbers in the computed rows below
+code:fit_lcurves,white fit: b_p1 prior,"normal [b, db] (value computed from lines 41,42,33,44)",Reduction/fit_lcurves.py,65,
+code:fit_lcurves,"white fit: p_p1 (Rp/Rs) prior, per order","uniform [0.01, 0.9]",Reduction/fit_lcurves.py,70,"one parameter per order: p_p1_order1, p_p1_order2"
+code:fit_lcurves,"white fit: mdilution, per order",fixed 1.0,Reduction/fit_lcurves.py,71,
+code:fit_lcurves,"white fit: mflux (flux offset), per order","normal [0.0, 0.1]; model scaled by 1/(1+mflux)",Reduction/fit_lcurves.py,72,"this is the only baseline term: a constant, no slope, no regressor, no GP"
+code:fit_lcurves,"white fit: sigma_w (white jitter), per order","loguniform [0.1, 10000.]",Reduction/fit_lcurves.py,73,"unit ppm: stated only by a comment in plots.ipynb cell 21 (""[ppm] --> decimal""), not in the fit script"
+code:fit_lcurves,white fit: limb darkening law,"quadratic (batman), parametrised by Kipping q1,q2",Reduction/fit_lcurves.py,255,"used in create_lcurve (plot model); the juliet fit is parametrised by q1,q2 and the file does not name the law juliet applies"
+code:fit_lcurves,"white fit: q1, q2 per order","FITTED: uniform [0, 1] each (free Kipping+2013)",Reduction/fit_lcurves.py,74,q2 at line 75
+code:fit_lcurves,white fit: orders fitted together,"both orders in one juliet fit; t0, a, b shared, p, mflux, sigma_w, q1, q2 per order",Reduction/fit_lcurves.py,521,lines 515-523
+code:fit_lcurves,white fit: sampler,"juliet with sampler=""dynesty"", n_live_points 5000, dlogz 0.001, nthreads 64",Reduction/fit_lcurves.py,92,sampler at line 122; dlogz default at line 109; nthreads at line 523; versions from environments/juliet-spotrod.yml
+code:fit_lcurves,"spectral fit: t0_p1, a_p1, b_p1","fixed at the median of the white-fit posterior (summary_white.loc[..., 'median'])",Reduction/fit_lcurves.py,546,lines 546-548; the fitted white-light medians are not on disk
+code:fit_lcurves,"spectral fit: P, ecc, omega",fixed to the same values as the white fit,Reduction/fit_lcurves.py,77,
+code:fit_lcurves,spectral fit: p_p1 prior,"uniform [0.01, 0.9]",Reduction/fit_lcurves.py,83,
+code:fit_lcurves,spectral fit: mdilution,fixed 1.0,Reduction/fit_lcurves.py,84,
+code:fit_lcurves,spectral fit: mflux prior,"normal [0.0, 0.1]",Reduction/fit_lcurves.py,85,only baseline term: constant
+code:fit_lcurves,spectral fit: sigma_w prior,"loguniform [0.1, 10000.]",Reduction/fit_lcurves.py,86,
+code:fit_lcurves,"spectral fit: limb darkening q1, q2","FIXED per bin from ExoTiC-LD (quadratic u1,u2 converted to q1,q2)",Reduction/fit_lcurves.py,88,assigned at lines 576-578; per-bin values are not on disk
+code:fit_lcurves,spectral fit: sampler,"juliet/dynesty, n_live_points 500, dlogz 0.001, nthreads 1 per bin, ray.init(num_cpus=16)",Reduction/fit_lcurves.py,93,ray at line 570; nthreads at line 588
+code:fit_lcurves,limb darkening: stellar model,"ExoTiC-LD (exotic-ld 3.2.0) StellarLimbDarkening(m_h, Teff, logg, 'stagger')",Reduction/fit_lcurves.py,385,
+code:fit_lcurves,limb darkening: throughput,'custom': NIRISS spectrace reference jwst_niriss_spectrace_0023.fits order 1 / order 2 THROUGHPUT,Reduction/fit_lcurves.py,361,"lines 359-362, 390-396, 406-407"
+code:fit_lcurves,limb darkening: wavelength range per spectral bin,"bin [wave_low, wave_high] of each R=125 bin",Reduction/fit_lcurves.py,419,lines 411-428
+code:fit_lcurves,transit depth and error,depth = mean of posterior p_p1^2; error = std of posterior p_p1^2,Reduction/fit_lcurves.py,463,"lines 463-465 (order 2), 470-475 (order 1)"
+code:fit_lcurves,outlier clipping in the fit,"none in the script (no sigma-clip, no trimming beyond MASK[0])",Reduction/fit_lcurves.py,17,"commented-out trims MASK[:10], MASK[-10:] at lines 18-19"
+code:fit_lcurves,transspec.csv format,"columns: wave centre [um], wave half-width [um], depth (Rp/Rs)^2, depth error, order; order 2 rows first",Reduction/fit_lcurves.py,606,assembled lines 478-504
+computed,"a/Rs prior: normal(ar, dar) -- COMPUTED here, not read",11.92969 +/- 0.30327,Reduction/fit_lcurves.py,46,"evaluated here with the file expression, astropy au/Rsun = 215.032156, first-order error propagation (uncertainties package); the result is dimensionless as a/Rs should be"
+computed,"b prior: normal(b, db) -- COMPUTED here, not read",0.18738 +/- 0.05019,Reduction/fit_lcurves.py,44,evaluated with the same expression
+environment,exotedrf: applesoss,2.1.0,Reduction/environments/exotedrf.yml,32,
+environment,exotedrf: batman-package,2.4.9,Reduction/environments/exotedrf.yml,51,
+environment,exotedrf: crds,11.18.4,Reduction/environments/exotedrf.yml,64,
+environment,exotedrf: dynesty,2.1.4,Reduction/environments/exotedrf.yml,72,
+environment,exotedrf: exotedrf,2.0.0,Reduction/environments/exotedrf.yml,76,
+environment,exotedrf: exotic-ld,3.2.0,Reduction/environments/exotedrf.yml,77,
+environment,exotedrf: jwst,1.12.5,Reduction/environments/exotedrf.yml,122,
+environment,exotedrf: numpy,1.24.3,Reduction/environments/exotedrf.yml,137,
+environment,exotedrf: pastasoss,1.1.0,Reduction/environments/exotedrf.yml,145,
+environment,exotedrf: scipy,1.9.3,Reduction/environments/exotedrf.yml,176,
+environment,exotedrf: stcal,1.4.4,Reduction/environments/exotedrf.yml,192,
+environment,exotedrf: stdatamodels,1.8.4,Reduction/environments/exotedrf.yml,193,
+environment,juliet-spotrod: batman-package,2.5.2,Reduction/environments/juliet-spotrod.yml,42,
+environment,juliet-spotrod: dynesty,2.1.5,Reduction/environments/juliet-spotrod.yml,62,
+environment,juliet-spotrod: exotic-ld,3.2.0,Reduction/environments/juliet-spotrod.yml,65,
+environment,juliet-spotrod: juliet,2.2.8,Reduction/environments/juliet-spotrod.yml,84,
+environment,juliet-spotrod: numpy,1.24.3,Reduction/environments/juliet-spotrod.yml,100,
+environment,juliet-spotrod: ray,2.10.0,Reduction/environments/juliet-spotrod.yml,123,
+environment,juliet-spotrod: scipy,1.10.1,Reduction/environments/juliet-spotrod.yml,127,
+environment,juliet-spotrod: spotrod,1.0,Reduction/environments/juliet-spotrod.yml,138,
+environment,juliet-spotrod: uncertainties,3.2.2,Reduction/environments/juliet-spotrod.yml,147,
+data,Stage3 fits header: PIPELINE / METHOD / WIDTH / DATE,exoTEDRF / box / 35 / 2025-06-23T16:46:21,Reduction/pipeline_outputs_directory/Stage3/GSC 03033-00706_box_spectra_fullres.fits,primary header,WIDTH 35 matches yaml extract_width
+data,Stage3 fits: integrations x pixels,"(254, 2048) order 1 flux; time array (254,)",same file,HDU 3 and 9,
+data,"standard bins, order 2","44 bins; edges 0.60043 to 0.85023 um; lambda/dlambda median 125.3 (min 117.8, max 244.9)",Reduction/fit_lcurves/transspec.csv,all rows,edges = centre -/+ half-width; every bin edge is in bins_standard.csv (computed from this file)
+data,"standard bins, order 1","151 bins; edges 0.85069 to 2.82925 um; lambda/dlambda median 124.9 (min 115.0, max 241.1)",Reduction/fit_lcurves/transspec.csv,all rows,edges = centre -/+ half-width; every bin edge is in bins_standard.csv (computed from this file)

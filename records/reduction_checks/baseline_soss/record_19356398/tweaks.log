@@ -1,0 +1,470 @@
+coverage: 21 transspec.csv files under tweaks/, all listed
+notebook first_run/make_lcurves.ipynb: 13 cells, 0 saved outputs
+notebook plots.ipynb: 45 cells, 0 saved outputs
+notebook tweaks/background/create_backgrounds.ipynb: 38 cells, 0 saved outputs
+notebook tweaks/baseline/fit_lcurves.ipynb: 53 cells, 0 saved outputs
+notebook tweaks/comparison.ipynb: 41 cells, 0 saved outputs
+notebook tweaks/contaminants/interpolate_contaminants.ipynb: 29 cells, 0 saved outputs
+notebook tweaks/limb_darkening/fit_lcurves.ipynb: 61 cells, 0 saved outputs
+notebook tweaks/spot_model/fit_lcurves.ipynb: 53 cells, 0 saved outputs
+(no notebook carries a saved output, so no fitted value, lnZ or scale factor can be read from them)
+pickles/npy products that the notebooks load but the archive does not contain: fit_lcurves/white/results.pkl, fit_lcurves/spectral/results.pkl, fit_lcurves/spectral/lcurves_spectral.pkl, tweaks/limb_darkening/ldc_dict.pkl, tweaks/background/custom_scale/background_custom.npy, tweaks/background/sigma_clip/background_sigma.npy, pipeline_outputs_directory/Stage2/jw01281003001_04101_00001_nis_stability.csv
+contaminated columns, order 1: 1394-1414 -> wavelength 1.43903 to 1.45945 um (standard full-res arrays, column index assumed = detector column)
+contaminated columns, order 2: 1195-1215 -> wavelength 0.83626 to 0.84603 um (standard full-res arrays, column index assumed = detector column)
+standard spectrum: fit_lcurves/transspec.csv  rows 195 (order 2: 44, order 1: 151)  sha256 075f188ab8bf9dc5e5bd73b3170014b878da593e89bf87ef25258208e441ed14
+difference = tweak - reference in ppm; z = difference / reference error; medz = median |z|; maxz = max |z|
+
+====================================================================================================
+TWEAK 1_f_method/scale-achromatic-window
+spectrum: tweaks/1_f_method/scale-achromatic-window/fit_lcurves/transspec.csv  sha256 9f30614fd527dfd5994a994447ad9060b8cec6ba10d7a71a5053ede795f8089e  identical to standard file: False
+yaml: tweaks/1_f_method/scale-achromatic-window/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   oof_method: standard 'scale-achromatic' -> tweak 'scale-achromatic-window'
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-06-24T13:18:31
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=-4.19 ppm rms=72.97 ppm medz=0.256 maxz=2.83 at 1.90966 um
+
+====================================================================================================
+TWEAK 1_f_method/scale-chromatic
+spectrum: tweaks/1_f_method/scale-chromatic/fit_lcurves/transspec.csv  sha256 665f944941dbdafffce52ea3139bdcc1f5bd4c3a038cad0fdf17f8366461da9e  identical to standard file: False
+yaml: tweaks/1_f_method/scale-chromatic/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   oof_method: standard 'scale-achromatic' -> tweak 'scale-chromatic'
+   soss_timeseries: standard 'first_run/white_lcurve_order1.npy' -> tweak '../../../first_run/spectral_lightcurve_order1.npy'
+   soss_timeseries_o2: standard 'None' -> tweak '../../../first_run/spectral_lightcurve_order2.npy'
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file)
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-06-24T14:48:23
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=5.07 ppm rms=74.32 ppm medz=0.269 maxz=2.91 at 1.90966 um
+
+====================================================================================================
+TWEAK 1_f_method/solve
+spectrum: tweaks/1_f_method/solve/fit_lcurves/transspec.csv  sha256 3a114767a3b8cc9e3b43e9beda962db1e8cfdd99f97eb2c7f9a1d6312ebbc465  identical to standard file: False
+yaml: tweaks/1_f_method/solve/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   oof_method: standard 'scale-achromatic' -> tweak 'solve'
+   soss_timeseries: standard 'first_run/white_lcurve_order1.npy' -> tweak 'None'
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file)
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-06-23T18:55:04
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=5.12 ppm rms=63.08 ppm medz=0.291 maxz=2.69 at 1.90966 um
+
+====================================================================================================
+TWEAK 1_f_stage/stage1
+spectrum: tweaks/1_f_stage/stage1/fit_lcurves/transspec.csv  sha256 9a7f68330612d6fcfe3f45a91d839fb9c2c153bbc039531034df0613f99d8cd2  identical to standard file: False
+yaml: tweaks/1_f_stage/stage1/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   OneOverFStep_int: standard 'run' -> tweak 'skip'
+   run_stages: standard [1, 2, 3] -> tweak [2, 3]  (bookkeeping: the standard Stage 1/2 outputs are reused through link.sh symlinks; not a science setting)
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-06-24T15:28:18
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=-5.90 ppm rms=45.78 ppm medz=0.221 maxz=1.32 at 1.90966 um
+
+====================================================================================================
+TWEAK 1_f_stage/stage2
+spectrum: tweaks/1_f_stage/stage2/fit_lcurves/transspec.csv  sha256 8bb77a246b6c2cefb7bb5a6cbd83bd13c21db49ef5a904ee80876cffe8653b14  identical to standard file: False
+yaml: tweaks/1_f_stage/stage2/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   OneOverFStep_grp: standard 'run' -> tweak 'skip'
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-06-24T15:23:36
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=-114.76 ppm rms=151.60 ppm medz=1.243 maxz=2.98 at 2.18748 um
+
+====================================================================================================
+TWEAK 1_f_stage/stage1/atoca
+spectrum: tweaks/1_f_stage/stage1/atoca/fit_lcurves/transspec.csv  sha256 df2fa0cf9f060eb50e3747e5d44c7b74dbbb6883ab74e07ea37cc8e6b288089f  identical to standard file: False
+yaml: tweaks/1_f_stage/stage1/atoca/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   OneOverFStep_int: standard 'run' -> tweak 'skip'
+   extract_method: standard 'box' -> tweak 'atoca'
+   run_stages: standard [1, 2, 3] -> tweak [2, 3]  (bookkeeping: the standard Stage 1/2 outputs are reused through link.sh symlinks; not a science setting)
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+stage-3 fits header: METHOD atoca WIDTH 35 DATE 2025-06-24T13:05:44
+grid: DIFFERENT wavelength grid: 0 of 195 bin centres bit-identical to the standard; same-index centre shift max 4.108e-06 um, median 8.173e-07 um
+full-resolution wavelength arrays vs standard: max |shift| order 1 7.099e-06 um, order 2 4.574e-06 um
+stats vs standard [exact] order all: n=0 (no bin matches under this rule)
+pixel-equiv rule: tolerance 2 x full-res shift = 1.42e-05 um (order 1), 9.15e-06 um (order 2); 0 of 195 bins excluded
+bins with |z| > 3 (up to 5 largest) vs standard [pixel-equiv]: 2.7151 um (order 1) z=-17.01 diff=-3441 ppm ref_err=202 ppm tweak_err=369 ppm; 2.8035 um (order 1) z=-16.19 diff=-3630 ppm ref_err=224 ppm tweak_err=413 ppm; 2.7367 um (order 1) z=-12.71 diff=-2538 ppm ref_err=200 ppm tweak_err=310 ppm
+stats vs standard [pixel-equiv] order all: n=195 mean=-39.96 ppm rms=406.13 ppm medz=0.243 maxz=17.01 at 2.71514 um
+
+====================================================================================================
+TWEAK 1_f_stage/stage2/atoca
+spectrum: tweaks/1_f_stage/stage2/atoca/fit_lcurves/transspec.csv  sha256 2c94865b7987132cc48b7968302d662720137cfe731c839304a77fcf6ae8d701  identical to standard file: False
+yaml: tweaks/1_f_stage/stage2/atoca/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   OneOverFStep_grp: standard 'run' -> tweak 'skip'
+   extract_method: standard 'box' -> tweak 'atoca'
+   run_stages: standard [1, 2, 3] -> tweak [2, 3]  (bookkeeping: the standard Stage 1/2 outputs are reused through link.sh symlinks; not a science setting)
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+stage-3 fits header: METHOD atoca WIDTH 35 DATE 2025-06-24T17:34:47
+grid: DIFFERENT wavelength grid: 0 of 195 bin centres bit-identical to the standard; same-index centre shift max 4.108e-06 um, median 8.173e-07 um
+full-resolution wavelength arrays vs standard: max |shift| order 1 7.099e-06 um, order 2 4.574e-06 um
+stats vs standard [exact] order all: n=0 (no bin matches under this rule)
+pixel-equiv rule: tolerance 2 x full-res shift = 1.42e-05 um (order 1), 9.15e-06 um (order 2); 0 of 195 bins excluded
+bins with |z| > 3 (up to 5 largest) vs standard [pixel-equiv]: 2.7151 um (order 1) z=+26.14 diff=+5286 ppm ref_err=202 ppm tweak_err=329 ppm; 2.8035 um (order 1) z=+14.56 diff=+3263 ppm ref_err=224 ppm tweak_err=295 ppm; 2.4663 um (order 1) z=-13.98 diff=-1946 ppm ref_err=139 ppm tweak_err=217 ppm; 2.4861 um (order 1) z=-10.07 diff=-1506 ppm ref_err=149 ppm tweak_err=223 ppm; 2.6722 um (order 1) z=+8.50 diff=+1449 ppm ref_err=170 ppm tweak_err=260 ppm
+stats vs standard [pixel-equiv] order all: n=195 mean=-47.10 ppm rms=550.00 ppm medz=1.379 maxz=26.14 at 2.71514 um
+
+====================================================================================================
+TWEAK background/differential
+spectrum: tweaks/background/differential/fit_lcurves/transspec.csv  sha256 09393240cc87d593c132352c64a6048f286027e18e56c7b79d4cb89f053a222b  identical to standard file: False
+yaml: tweaks/background/differential/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   stage1_kwargs: standard {} -> tweak {'BackgroundStep': {'differential': True}}
+   stage2_kwargs: standard {} -> tweak {'BackgroundStep': {'differential': True}}
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+notebook: tweaks/background/create_backgrounds.ipynb -- matched source lines (cell: line):
+   [9] xl_1, xu_1 = 230, 250
+   [9] yl_1, yu_1 = 350, 550
+   [9] bkg_ratio_1 = deepstack[xl_1:xu_1, yl_1:yu_1] / background_model[xl_1:xu_1, yl_1:yu_1]
+   [9] scale_factor1 = np.nanmedian(bkg_ratio_1[ii_1])
+   [9] print(f"Scale factor 1: {scale_factor1:.3f} {'✅' if scale_factor1 > 0 else '❌'}")
+   [9] if scale_factor1 < 0:
+   [9] shift -= (scale_factor1 * np.median(background_model[xl_1:xu_1, yl_1:yu_1]))
+   [10] background_standard = background_model * scale_factor1
+   [12] xl_2, xu_2 = 235, 250
+   [12] yl_2, yu_2 = 715, 750
+   [12] bkg_ratio_2 = deepstack[xl_2:xu_2, yl_2:yu_2] / background_model[xl_2:xu_2, yl_2:yu_2]
+   [12] scale_factor2 = np.nanmedian(bkg_ratio_2[ii_2])
+   [12] print(f"Scale factor 2: {scale_factor2:.3f} {'✅' if scale_factor2 > 0 else '❌'}")
+   [13] step_pos = np.argmax(grad_bkg[:, 10:-10], axis=1) + 10 - 4
+   [14] def plot_step(step_pos, ax, color='red', **kwargs):
+   [14] step_pos : array_like
+   [14] n = len(step_pos) - 4 # Skip empty edge rows or smth...
+   [14] x_path = [step_pos[0]]
+   [14] prev_x = step_pos[0]
+   [14] curr_x = step_pos[y]
+   [15] plot_step(step_pos, ax, color='red')
+   [16] height_1 = xu_1 - xl_1
+   [16] width_1  = yu_1 - yl_1
+   [16] rect_1 = Rectangle((yl_1, xl_1),
+   [16] height_2 = xu_2 - xl_2
+   [16] width_2  = yu_2 - yl_2
+   [16] rect_2 = Rectangle((yl_2, xl_2),
+   [17] plot_step(step_pos, ax, color='red')
+   [18] background_differential[j, :step_pos[j]] = (background_model[j, :step_pos[j]] *
+   [18] scale_factor1 - shift)
+   [18] background_differential[j, step_pos[j]:] = (background_model[j, step_pos[j]:] *
+   [18] scale_factor2 - shift)
+   [24] plot_step(step_pos, ax, color='red')
+   [26] plot_step(step_pos, ax, color='red')
+   [28] ax.hlines(scale_factor1, xmin=yl_1, xmax=yu_1, color="r")
+   [28] ax.hlines(scale_factor2, xmin=yl_2, xmax=yu_2, color="r")
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-07-11T04:40:28
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=-3.93 ppm rms=9.70 ppm medz=0.067 maxz=0.35 at 2.00357 um
+
+====================================================================================================
+TWEAK background/custom_scale
+spectrum: tweaks/background/custom_scale/fit_lcurves/transspec.csv  sha256 ff6e297bf8a6065070aa4f5a1f47ded5f1eaf829cfa7c89fae0af5ddc8d54c80  identical to standard file: False
+yaml: tweaks/background/custom_scale/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   soss_background_file: standard 'model_background256.npy' -> tweak 'background_custom.npy'
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_timeseries)
+notebook: tweaks/background/create_backgrounds.ipynb -- matched source lines (cell: line):
+   [18] for j in range(256):
+   [23] for j in range(90, 1100):
+   [23] c = centroids[j, 3]
+   [23] i_low  = int(round(c + 40))
+   [23] i_high = int(round(c + 55))
+   [23] for j in range(0, 120):
+   [23] for j in range(1700, 2048):
+   [23] c1 = centroids[j, 1]
+   [23] c2 = centroids[j, 2]
+   [27] scale_cols_fit[:230] = np.nan
+   [27] scale_cols_fit[660:730] = np.nan # Remove jump feature
+   [27] scale_cols_fit[988:] = np.nan
+   [27] from scipy.optimize import curve_fit
+   [27] y = scale_cols_fit[mask]
+   [27] popt, pcov = curve_fit(model_linear,  x,  y)
+   [27] def model_quad(x, a, b):
+   [27] popt, pcov = curve_fit(model_quad,  x,  y)
+   [27] y_quad = model_quad(x_all, *popt)
+   [29] background_custom = np.copy(background_model) * y_quad
+   [29] np.save("custom_scale/background_custom.npy", background_custom)
+   [37] background_custom,
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-07-11T04:07:05
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=4.12 ppm rms=12.58 ppm medz=0.055 maxz=0.36 at 0.65069 um
+
+====================================================================================================
+TWEAK background/sigma_clip
+spectrum: tweaks/background/sigma_clip/fit_lcurves/transspec.csv  sha256 c5805eb6ab33807fa592cbd1f9f26c22ae21b6af3f94900bf28364b8015a79ec  identical to standard file: False
+yaml: tweaks/background/sigma_clip/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   soss_background_file: standard 'model_background256.npy' -> tweak 'background_sigma.npy'
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_timeseries)
+notebook: tweaks/background/create_backgrounds.ipynb -- matched source lines (cell: line):
+   [32] from astropy.stats import mad_std
+   [32] #def create_source_mask(data, sigma=4.0):
+   [32] def create_source_mask(data, sigma=4.0):
+   [32] while (additional_masked > 0) | (pass_number == 1):
+   [32] while flag_new != 0:
+   [32] idx = (masked_data - np.ma.median(masked_data)) > sigma*mad_std(masked_data)
+   [33] masked_median_rate, median_background = create_source_mask(cleaned_data, sigma=4.0)
+   [35] background_sigma = median_background.data
+   [35] np.save("sigma_clip/background_sigma.npy", background_sigma)
+   [37] background_sigma
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-07-11T04:39:44
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=6.67 ppm rms=33.30 ppm medz=0.072 maxz=0.87 at 0.60535 um
+
+====================================================================================================
+TWEAK contaminants
+spectrum: tweaks/contaminants/fit_lcurves/transspec.csv  sha256 79e29d72ca3dd441d8d035cf89b8069f452320bd94443e9e1edd70ef201b8ce3  identical to standard file: False
+yaml: tweaks/contaminants/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   run_stages: standard [1, 2, 3] -> tweak [2, 3]  (bookkeeping: the standard Stage 1/2 outputs are reused through link.sh symlinks; not a science setting)
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+notebook: tweaks/contaminants/interpolate_contaminants.ipynb -- matched source lines (cell: line):
+   [5] contams = {
+   [5] #[1012, 1032], # Spurious
+   [5] [1394, 1414]  # Strongest
+   [5] [1195, 1215]
+   [7] ry_corr = 20 # Correction radius | 2*ry_corr > 35px
+   [7] rx = 5
+   [7] ry = 5
+   [7] σx = 1 # Might want to increase
+   [7] σy = 0.5
+   [18] rect_deep_contams = np.zeros_like(rect_deep)
+   [18] rect_deep_contams += rect_contam
+   [18] rect_deep_contams += rect_contam
+   [19] ax.imshow(rect_deep_contams, origin='lower', vmin=0, vmax=5)
+   [20] rect = rect_deep_contams
+   [22] for cxrange in contams[order]:
+   [23] for cxrange in contams[order]:
+   [24] for cxrange in contams[order]:
+   [28] files = [ f"jw01281003001_04101_00001-seg00{i+1}_nis_badpixstep.fits" for i in range(3) ]
+   [28] for cxrange in contams[order]:
+   [28] new_path = "./pipeline_outputs_directory/Stage2"
+   [28] hdul.writeto(f"{new_path}/{file}", overwrite=True)
+stage-3 fits header: METHOD box WIDTH 35 DATE 2025-07-12T05:57:35
+grid: DIFFERENT wavelength grid: 0 of 195 bin centres bit-identical to the standard; same-index centre shift max 5.140e-04 um, median 2.003e-05 um
+full-resolution wavelength arrays vs standard: max |shift| order 1 2.003e-05 um, order 2 2.003e-05 um
+stats vs standard [exact] order all: n=0 (no bin matches under this rule)
+standard bins of order 1 overlapping the contaminated span 1.43903-1.45945 um: ['1.44292', '1.45459']
+standard bins of order 2 overlapping the contaminated span 0.83626-0.84603 um: ['0.83394', '0.84045', '0.84696']
+pixel-equiv rule: tolerance 2 x full-res shift = 4.01e-05 um (order 1), 4.01e-05 um (order 2); 7 of 195 bins excluded: order 2 0.84696 um (index-aligned centre shift -2.13e-04), order 1 1.42011 um (index-aligned centre shift +5.04e-04), order 1 1.43127 um (index-aligned centre shift +5.04e-04), order 1 1.97112 um (index-aligned centre shift +5.14e-04), order 1 1.98734 um (index-aligned centre shift +5.14e-04), order 1 2.42729 um (index-aligned centre shift +5.14e-04), order 1 2.44654 um (index-aligned centre shift +5.14e-04)
+bins with |z| > 3 (up to 5 largest) vs standard [pixel-equiv]: 1.4429 um (order 1) z=+3.65 diff=+231 ppm ref_err=63 ppm tweak_err=93 ppm
+stats vs standard [pixel-equiv] order all: n=188 mean=5.33 ppm rms=22.00 ppm medz=0.050 maxz=3.65 at 1.44292 um
+
+====================================================================================================
+TWEAK aperture
+spectrum: tweaks/aperture/fit_lcurves/transspec.csv  sha256 209c18d5c74df15ab855e129cc2cc959cd5330fb6c4a7976a7b6cd0d90a91094  identical to standard file: False
+yaml: tweaks/aperture/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   extract_width: standard 35 -> tweak 'optimize'
+   run_stages: standard [1, 2, 3] -> tweak [2, 3]  (bookkeeping: the standard Stage 1/2 outputs are reused through link.sh symlinks; not a science setting)
+   (path-only differences ignored, same file name: centroids, input_dir, outlier_maps, soss_background_file, soss_timeseries)
+stage-3 fits header: METHOD box WIDTH 36 DATE 2025-06-24T12:03:38
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+full-resolution wavelength arrays vs standard: max |shift| order 1 0.000e+00 um, order 2 0.000e+00 um
+stats vs standard [exact] order all: n=195 mean=-0.64 ppm rms=11.51 ppm medz=0.067 maxz=0.43 at 0.92211 um
+
+====================================================================================================
+TWEAK atoca
+spectrum: tweaks/atoca/fit_lcurves/transspec.csv  sha256 a61dbd184451bae6405e4c9b5ca0473853583ecafb369ba6dd60a2485da4c2f8  identical to standard file: False
+yaml: tweaks/atoca/run_DMS.yaml; keys differing from the standard run_DMS.yaml after path normalisation:
+   extract_method: standard 'box' -> tweak 'atoca'
+   run_stages: standard [1, 2, 3] -> tweak [2, 3]  (bookkeeping: the standard Stage 1/2 outputs are reused through link.sh symlinks; not a science setting)
+   (path-only differences ignored, same file name: none)
+stage-3 fits header: METHOD atoca WIDTH 35 DATE 2025-06-23T18:10:54
+grid: DIFFERENT wavelength grid: 0 of 195 bin centres bit-identical to the standard; same-index centre shift max 4.108e-06 um, median 8.173e-07 um
+full-resolution wavelength arrays vs standard: max |shift| order 1 7.099e-06 um, order 2 4.574e-06 um
+stats vs standard [exact] order all: n=0 (no bin matches under this rule)
+pixel-equiv rule: tolerance 2 x full-res shift = 1.42e-05 um (order 1), 9.15e-06 um (order 2); 0 of 195 bins excluded
+bins with |z| > 3 (up to 5 largest) vs standard [pixel-equiv]: 2.7151 um (order 1) z=-8.49 diff=-1718 ppm ref_err=202 ppm tweak_err=330 ppm; 2.8035 um (order 1) z=-4.19 diff=-938 ppm ref_err=224 ppm tweak_err=276 ppm
+stats vs standard [pixel-equiv] order all: n=195 mean=-3.45 ppm rms=154.88 ppm medz=0.163 maxz=8.49 at 2.71514 um
+
+====================================================================================================
+TWEAK baseline/slope
+spectrum: tweaks/baseline/slope/transspec.csv  sha256 933aaee1525bed844cb2025f667110985bf3b4cdfecb9c5d23d9ae280562fa6d  identical to standard file: False
+notebook: tweaks/baseline/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [11] regressor_slope = np.column_stack([
+   [11] lcurves_white['time'][MASK] - lcurves_white['time'][MASK][0] # Change time such that it starts at 0
+   [13] priors_white_slope[f'theta0_{order_key}'] = ['normal', [0.0, 0.1]]
+   [13] regressor_white_slope = {f'order{i+1}': regressor_slope for i in range(2)}
+   [17] priors_spectral_slope[f'theta0_spectral'] = ['normal', [0.0, 0.1]]
+   [17] regressor_spectral_slope = {'spectral': regressor_slope}
+   [18] time_spectral     = {'spectral': lcurves_spectral['time'][MASK]}
+   [23] x = lcurves_white['time'][MASK] - lcurves_white['time'][MASK][0]
+   [25] priors_white_parabola[f'theta0_{order_key}'] = ['normal', [0.0, 0.1]]
+   [29] priors_spectral_parabola[f'theta0_spectral'] = ['normal', [0.0, 0.1]]
+   [30] time_spectral     = {'spectral': lcurves_spectral['time'][MASK]}
+   [38] priors_white_pca[f'theta0_{order_key}'] = ['normal', [0.0, 0.1]]
+   [42] priors_spectral_pca[f'theta0_spectral'] = ['normal', [0.0, 0.1]]
+   [43] time_spectral     = {'spectral': lcurves_spectral['time'][MASK]}
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+stats vs standard [exact] order all: n=195 mean=6.12 ppm rms=25.60 ppm medz=0.170 maxz=0.91 at 1.26969 um
+
+====================================================================================================
+TWEAK baseline/parabola
+spectrum: tweaks/baseline/parabola/transspec.csv  sha256 d71b21a32a111c744181882baaf0024d8cd52d313dc48534fdff5589d869ece2  identical to standard file: False
+notebook: tweaks/baseline/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [13] priors_white_slope[f'theta0_{order_key}'] = ['normal', [0.0, 0.1]]
+   [17] priors_spectral_slope[f'theta0_spectral'] = ['normal', [0.0, 0.1]]
+   [23] regressor_parabola = np.column_stack([x, x**2])
+   [25] priors_white_parabola[f'theta0_{order_key}'] = ['normal', [0.0, 0.1]]
+   [25] priors_white_parabola[f'theta1_{order_key}'] = ['normal', [0.0, 0.1]]
+   [25] regressor_white_parabola = {f'order{i+1}': regressor_parabola for i in range(2)}
+   [29] priors_spectral_parabola[f'theta0_spectral'] = ['normal', [0.0, 0.1]]
+   [29] priors_spectral_parabola[f'theta1_spectral'] = ['normal', [0.0, 0.1]]
+   [29] regressor_spectral_parabola = {'spectral': regressor_parabola}
+   [38] priors_white_pca[f'theta0_{order_key}'] = ['normal', [0.0, 0.1]]
+   [42] priors_spectral_pca[f'theta0_spectral'] = ['normal', [0.0, 0.1]]
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+bins with |z| > 3 (up to 5 largest) vs standard [exact]: 0.8339 um (order 2) z=-3.04 diff=-400 ppm ref_err=132 ppm tweak_err=181 ppm
+stats vs standard [exact] order all: n=195 mean=-8.21 ppm rms=105.89 ppm medz=0.621 maxz=3.04 at 0.83394 um
+
+====================================================================================================
+TWEAK baseline/pca
+spectrum: tweaks/baseline/pca/transspec.csv  sha256 be715549d5d4fa9b10d98080963c4d4a71efba5b0c423178122706e37ec0cb7f  identical to standard file: False
+notebook: tweaks/baseline/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [35] stability = pd.read_csv("../../pipeline_outputs_directory/Stage2/jw01281003001_04101_00001_nis_stability.csv")
+   [35] stability
+   [36] regressor_pca = np.column_stack([stability.iloc[MASK,1]])
+   [36] plt.plot(regressor_pca);
+   [38] regressor_white_pca = {f'order{i+1}': regressor_pca for i in range(2)}
+   [42] regressor_spectral_pca = {'spectral': regressor_pca}
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+stats vs standard [exact] order all: n=195 mean=-9.45 ppm rms=27.32 ppm medz=0.199 maxz=0.79 at 1.34273 um
+
+====================================================================================================
+TWEAK spot_model/0spot
+spectrum: tweaks/spot_model/0spot/transspec.csv  sha256 058bc6a87925ba5573e52c3f26d1ff8d34dbc92c70ea687a8490e46542852c70  identical to standard file: False
+notebook: tweaks/spot_model/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [2] spectra = select_waverange(spectra, order2=[0.65, 0.85], order1=[0.85, 1.5])
+   [2] time     = {'combined': lcurve_white['time'][MASK]}
+   [2] flux     = {'combined': lcurve_white['flux'][MASK]}
+   [2] flux_err = {'combined': lcurve_white['flux_err'][MASK]}
+   [3] plt.plot(time['combined'], flux['combined'], color='black')
+   [4] priors_white = {}
+   [4] for param, prior in PRIORS_WHITE.items():
+   [4] param = param.replace('order1', 'combined')
+   [4] priors_white[param] = prior
+   [4] priors_white
+   [7] with open(f'../../fit_lcurves/spectral/lcurves_spectral.pkl', 'rb') as file:
+   [10] results_white_0spot = juliet_fit(priors_white, time, flux, flux_err,
+   [11] plot_juliet_model(results_white_0spot, 'combined')
+   [15] with open("0spot/spectral/results.pkl", 'wb') as file:
+   [16] with open("0spot/spectral/results.pkl", 'rb') as file:
+   [18] with open("0spot/spectral/lcurves_preds_spectral.pkl", 'wb') as file:
+   [23] priors_white_1spot = copy(priors_white)
+   [24] plot_juliet_model(results_white_1spot, 'combined')
+   [28] with open("1spot/spectral/results.pkl", 'wb') as file:
+   [29] with open("1spot/spectral/results.pkl", 'rb') as file:
+   [31] with open("1spot/spectral/lcurves_preds_spectral.pkl", 'wb') as file:
+   [36] priors_white_2spot = copy(priors_white)
+   [37] plot_juliet_model(results_white_2spot, 'combined')
+   [41] with open("2spot/spectral/results.pkl", 'wb') as file:
+   [42] with open("2spot/spectral/results.pkl", 'rb') as file:
+   [44] with open("2spot/spectral/lcurves_preds_spectral.pkl", 'wb') as file:
+   [51] t = (results_white_0spot.data.times_lc['combined'] - t0) * 24
+   [51] Φ =  results_white_0spot.data.data_lc['combined']
+   [51] Φ_white_0spot = results_white_0spot.lc.evaluate('combined')
+   [51] Φ_white_1spot = results_white_1spot.lc.evaluate('combined')
+   [51] Φ_white_2spot = results_white_2spot.lc.evaluate('combined')
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+stats vs standard [exact] order all: n=195 mean=-2.55 ppm rms=7.49 ppm medz=0.048 maxz=0.22 at 0.79475 um
+
+====================================================================================================
+TWEAK spot_model/1spot
+spectrum: tweaks/spot_model/1spot/transspec.csv  sha256 0673b72c59f6ad9d7274a30039fd151d33b88bec486e514afa849f8d7c3cb662  identical to standard file: False
+notebook: tweaks/spot_model/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [2] spectra = select_waverange(spectra, order2=[0.65, 0.85], order1=[0.85, 1.5])
+   [21] priors_1spot = {}
+   [21] priors_1spot['spotx_p1']    = ['uniform', [+0.3, +0.8]]
+   [21] priors_1spot['spoty_p1']    = ['uniform', [-0.4, +0.9]]
+   [21] priors_1spot['spotrad_p1']  = ['uniform', [0, 1]]
+   [21] priors_1spot['spotcont_p1'] = ['uniform', [0, 1]]
+   [23] priors_white_1spot.update(priors_1spot)
+   [27] for key in priors_1spot.keys():
+   [27] priors_spectral_1spot['spotcont_p1'] = ['uniform', [0, 1]] # Only spot parameter to be varied!
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+stats vs standard [exact] order all: n=195 mean=29.52 ppm rms=39.38 ppm medz=0.268 maxz=1.10 at 2.52662 um
+stats vs spot_model/0spot [exact] order all: n=195 mean=32.07 ppm rms=41.27 ppm medz=0.298 maxz=1.10 at 2.52662 um
+
+====================================================================================================
+TWEAK spot_model/2spot
+spectrum: tweaks/spot_model/2spot/transspec.csv  sha256 5587c76915bbb5227da3cf0857bc18d88ac5a1a97111e5543fb962eb79f76ac5  identical to standard file: False
+notebook: tweaks/spot_model/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [2] spectra = select_waverange(spectra, order2=[0.65, 0.85], order1=[0.85, 1.5])
+   [34] priors_2spot = {}
+   [34] priors_2spot['spotx1_p1']    = ['uniform', [+0.3, +0.8]]
+   [34] priors_2spot['spoty1_p1']    = ['uniform', [-0.4, +0.9]]
+   [34] priors_2spot['spotrad1_p1']  = ['uniform', [0, 1]]
+   [34] priors_2spot['spotcont1_p1'] = ['uniform', [0, 1]]
+   [34] priors_2spot['spotx2_p1']    = ['uniform', [-0.9, +0.9]]
+   [34] priors_2spot['spoty2_p1']    = ['uniform', [-0.9, +0.9]]
+   [34] priors_2spot['spotrad2_p1']  = ['uniform', [0, 1]]
+   [34] priors_2spot['spotcont2_p1'] = ['uniform', [0, 1]]
+   [36] priors_white_2spot.update(priors_2spot)
+   [40] for key in priors_2spot.keys():
+   [40] priors_spectral_2spot['spotcont1_p1'] = ['uniform', [0, 1]]
+   [40] priors_spectral_2spot['spotcont2_p1'] = ['uniform', [0, 1]]
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+bins with |z| > 3 (up to 5 largest) vs standard [exact]: 1.2200 um (order 1) z=-3.54 diff=-192 ppm ref_err=54 ppm tweak_err=72 ppm; 1.1721 um (order 1) z=-3.33 diff=-178 ppm ref_err=53 ppm tweak_err=74 ppm; 0.7047 um (order 2) z=-3.33 diff=-299 ppm ref_err=90 ppm tweak_err=107 ppm; 1.2300 um (order 1) z=-3.32 diff=-187 ppm ref_err=56 ppm tweak_err=77 ppm; 1.3533 um (order 1) z=-3.32 diff=-197 ppm ref_err=59 ppm tweak_err=74 ppm
+stats vs standard [exact] order all: n=195 mean=-181.74 ppm rms=187.54 ppm medz=2.029 maxz=3.54 at 1.22003 um
+bins with |z| > 3 (up to 5 largest) vs spot_model/0spot [exact]: 1.2200 um (order 1) z=-3.46 diff=-194 ppm ref_err=56 ppm tweak_err=72 ppm; 1.1721 um (order 1) z=-3.40 diff=-176 ppm ref_err=52 ppm tweak_err=74 ppm; 1.2300 um (order 1) z=-3.34 diff=-178 ppm ref_err=53 ppm tweak_err=77 ppm; 1.0646 um (order 1) z=-3.33 diff=-198 ppm ref_err=60 ppm tweak_err=77 ppm; 0.7047 um (order 2) z=-3.31 diff=-294 ppm ref_err=89 ppm tweak_err=107 ppm
+stats vs spot_model/0spot [exact] order all: n=195 mean=-179.19 ppm rms=184.98 ppm medz=2.022 maxz=3.46 at 1.22003 um
+
+====================================================================================================
+TWEAK limb_darkening/fixed+fixed
+spectrum: tweaks/limb_darkening/fixed+fixed/transspec.csv  sha256 3d8cefb1369f1d5a262c2c94b8d92b758056c6dc524b6b5a9120c735753b9aa6  identical to standard file: False
+notebook: tweaks/limb_darkening/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [12] priors_spectral_free_fixed = copy(PRIORS_SPECTRAL)
+   [20] u_order1_white = compute_ld_coeffs([0.85, 2.83], 1)
+   [20] u_order2_white = compute_ld_coeffs([0.60, 0.85], 2)
+   [21] priors_white_fixed = copy(PRIORS_WHITE)
+   [21] priors_white_fixed['q1_order1'] = ['fixed', q_order1_white[0]]
+   [21] priors_white_fixed['q2_order1'] = ['fixed', q_order1_white[1]]
+   [21] priors_white_fixed['q1_order2'] = ['fixed', q_order2_white[0]]
+   [21] priors_white_fixed['q2_order2'] = ['fixed', q_order2_white[1]]
+   [21] priors_white_fixed
+   [22] results_white_fixed = juliet_fit(priors_white_fixed, time, flux, flux_err,
+   [26] priors_spectral_fixed_fixed = copy(PRIORS_SPECTRAL)
+   [35] priors_spectral_free_free = copy(PRIORS_SPECTRAL)
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+stats vs standard [exact] order all: n=195 mean=-126.95 ppm rms=132.08 ppm medz=1.555 maxz=2.66 at 1.15318 um
+
+====================================================================================================
+TWEAK limb_darkening/free+free
+spectrum: tweaks/limb_darkening/free+free/transspec.csv  sha256 e9a989656587e50535aa70b02da55408df89e3eb6662d2e858775cef554e896d  identical to standard file: False
+notebook: tweaks/limb_darkening/fit_lcurves.ipynb -- matched source lines (cell: line):
+   [8] results_white_free = juliet_fit(PRIORS_WHITE, time, flux, flux_err,
+   [12] summary_white_free = create_summary(idata_white_free)
+   [12] priors_spectral_free_fixed['t0_p1'] = ['fixed', summary_white_free.loc['t0_p1', 'median']]
+   [12] priors_spectral_free_fixed['a_p1']  = ['fixed', summary_white_free.loc['a_p1',  'median']]
+   [12] priors_spectral_free_fixed['b_p1']  = ['fixed', summary_white_free.loc['b_p1',  'median']]
+   [35] priors_spectral_free_free['t0_p1'] = ['fixed', summary_white_free.loc['t0_p1', 'median']]
+   [35] priors_spectral_free_free['a_p1']  = ['fixed', summary_white_free.loc['a_p1',  'median']]
+   [35] priors_spectral_free_free['b_p1']  = ['fixed', summary_white_free.loc['b_p1',  'median']]
+   [35] priors_spectral_free_free['q1_spectral'] = ['uniform', [0,1]]
+   [35] priors_spectral_free_free['q2_spectral'] = ['uniform', [0,1]]
+grid: same wavelength grid as the standard (all 195 centres bit-identical)
+bins with |z| > 3 (up to 5 largest) vs standard [exact]: 1.3427 um (order 1) z=+4.65 diff=+304 ppm ref_err=65 ppm tweak_err=70 ppm; 1.0735 um (order 1) z=+4.61 diff=+329 ppm ref_err=71 ppm tweak_err=79 ppm; 1.4663 um (order 1) z=+4.59 diff=+261 ppm ref_err=57 ppm tweak_err=66 ppm; 1.1721 um (order 1) z=+4.52 diff=+242 ppm ref_err=53 ppm tweak_err=66 ppm; 1.6803 um (order 1) z=+4.45 diff=+302 ppm ref_err=68 ppm tweak_err=72 ppm
+stats vs standard [exact] order all: n=195 mean=213.55 ppm rms=229.72 ppm medz=2.438 maxz=4.65 at 1.34273 um
+
+====================================================================================================
+tweak spectra with identical file content to another tweak: none
+====================================================================================================
+RANKING by median |difference|/standard error over all matched bins (descending); rule shown; pixel-equiv rows are informational for the four tweaks whose grid differs
+limb_darkening/free+free               exact        n=195 medz= 2.438 maxz=  4.65 at 1.3427 um  mean=   213.6 ppm rms=   229.7 ppm
+spot_model/2spot                       exact        n=195 medz= 2.029 maxz=  3.54 at 1.2200 um  mean=  -181.7 ppm rms=   187.5 ppm
+limb_darkening/fixed+fixed             exact        n=195 medz= 1.555 maxz=  2.66 at 1.1532 um  mean=  -127.0 ppm rms=   132.1 ppm
+1_f_stage/stage2/atoca                 pixel-equiv  n=195 medz= 1.379 maxz= 26.14 at 2.7151 um  mean=   -47.1 ppm rms=   550.0 ppm
+1_f_stage/stage2                       exact        n=195 medz= 1.243 maxz=  2.98 at 2.1875 um  mean=  -114.8 ppm rms=   151.6 ppm
+baseline/parabola                      exact        n=195 medz= 0.621 maxz=  3.04 at 0.8339 um  mean=    -8.2 ppm rms=   105.9 ppm
+1_f_method/solve                       exact        n=195 medz= 0.291 maxz=  2.69 at 1.9097 um  mean=     5.1 ppm rms=    63.1 ppm
+1_f_method/scale-chromatic             exact        n=195 medz= 0.269 maxz=  2.91 at 1.9097 um  mean=     5.1 ppm rms=    74.3 ppm
+spot_model/1spot                       exact        n=195 medz= 0.268 maxz=  1.10 at 2.5266 um  mean=    29.5 ppm rms=    39.4 ppm
+1_f_method/scale-achromatic-window     exact        n=195 medz= 0.256 maxz=  2.83 at 1.9097 um  mean=    -4.2 ppm rms=    73.0 ppm
+1_f_stage/stage1/atoca                 pixel-equiv  n=195 medz= 0.243 maxz= 17.01 at 2.7151 um  mean=   -40.0 ppm rms=   406.1 ppm
+1_f_stage/stage1                       exact        n=195 medz= 0.221 maxz=  1.32 at 1.9097 um  mean=    -5.9 ppm rms=    45.8 ppm
+baseline/pca                           exact        n=195 medz= 0.199 maxz=  0.79 at 1.3427 um  mean=    -9.4 ppm rms=    27.3 ppm
+baseline/slope                         exact        n=195 medz= 0.170 maxz=  0.91 at 1.2697 um  mean=     6.1 ppm rms=    25.6 ppm
+atoca                                  pixel-equiv  n=195 medz= 0.163 maxz=  8.49 at 2.7151 um  mean=    -3.4 ppm rms=   154.9 ppm
+background/sigma_clip                  exact        n=195 medz= 0.072 maxz=  0.87 at 0.6053 um  mean=     6.7 ppm rms=    33.3 ppm
+background/differential                exact        n=195 medz= 0.067 maxz=  0.35 at 2.0036 um  mean=    -3.9 ppm rms=     9.7 ppm
+aperture                               exact        n=195 medz= 0.067 maxz=  0.43 at 0.9221 um  mean=    -0.6 ppm rms=    11.5 ppm
+background/custom_scale                exact        n=195 medz= 0.055 maxz=  0.36 at 0.6507 um  mean=     4.1 ppm rms=    12.6 ppm
+contaminants                           pixel-equiv  n=188 medz= 0.050 maxz=  3.65 at 1.4429 um  mean=     5.3 ppm rms=    22.0 ppm
+spot_model/0spot                       exact        n=195 medz= 0.048 maxz=  0.22 at 0.7948 um  mean=    -2.5 ppm rms=     7.5 ppm
