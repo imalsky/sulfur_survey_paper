@@ -88,6 +88,8 @@
 
 ### Search
 
+- The `in_survey` column of `records/planet_selection/candidates.csv` is the sample when the search ran: it
+  still marks WASP-127b, WASP-94Ab and Kepler-12b, which left later.
 - The search used the Exoplanet Archive composite table and MAST, queried on 10 Dec 2026
   [M, `records/planet_selection/`].
 - It went through these stages:
@@ -1264,7 +1266,24 @@ Every planet is fitted with the same model. Its parameters and priors are:
     against a 0.20 dex error on WASP-39b's S/O [M]. One homogeneous source for every host would be needed.
   - Record: `extensive_methods.md` "What the papers on each planet did".
 - The likelihood is diagonal.
-- The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
+- The mass is fixed. A mass 1 sigma higher in the radiative transfer, with the chemistry held, moves the
+  model's CO2 band by 131 ppm (3.9 sigma) and SO2 by 15 ppm (0.5 sigma) on WASP-39b [M, vulcan-retrieval
+  notes]. The shift of a fitted posterior is not measured.
+  - What published retrievals do: of 43 JWST papers with a free retrieval, 22 fix the mass in every code (10
+    say so; for 12 it is implied by a prior table with no mass or gravity), 14 sample the mass or gravity in
+    at least one code, and 7 do not say [M, `records/retrieval_method_checks/mass_treatment/`:
+    `mass_treatment.csv`, `make_mass_treatment.log`]. Of the 14: a Gaussian prior on log g in 6, a Gaussian
+    prior on the mass in 3 (among them Tada et al. 2025, with the same radiative-transfer code), a uniform
+    prior of +-5 % on the mass in 2, a wide uniform prior on log g in 4 (one paper is in two groups).
+  - Papers on the sample's own planets that sample it: Kirk et al. 2025 (WASP-15b), Claringbold et al. 2026
+    (HAT-P-30b), Mayo et al. 2025 (WASP-166b), Fairman et al. 2026 (NGTS-2b), Tada et al. 2025 (WASP-39b).
+    Kirk et al. report that a Gaussian mass prior "made no difference" to their posteriors.
+  - The retrieval code can sample the mass with a Gaussian prior (`infer_lnM`), but only in the radiative
+    transfer: the chemistry, the temperature profile and the 1-bar radius keep the fixed mass [M,
+    vulcan-retrieval `docs/code.md`]. No paper on disk samples gravity inside a kinetics retrieval [I].
+  - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
+    for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
+    `mass_sources.csv`].
 - S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b.
 - Kzz is constant with height. A profile that varies with pressure is not tested.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose

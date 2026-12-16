@@ -243,6 +243,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Network row `N + CS -> S + CN` against upstream's reverse.** A tail of draws moves, up to 10.3 sigma in one bin on
   WASP-107b [M]. Kept, with an HCN caveat. Record: VR notes "Design records" (second campaign, two choices).
 
+- **Sampling the planet mass** (asked by an outside review). What 43 published JWST free retrievals do: 22 fix
+  it (10 stated, 12 implied), 14 sample the mass or gravity in at least one code, 7 do not say; where sampled,
+  the common form is a Gaussian prior at the published value and error, on log g (6 papers) or on the mass (3)
+  [M, `records/retrieval_method_checks/mass_treatment/`]. The code's `infer_lnM` does this in the radiative
+  transfer only; the chemistry keeps the fixed mass. Verdict: INCONCLUSIVE as a count (fixed leads 22 to 14
+  overall, sampling leads 14 to 10 among papers that state it). The mass stays fixed, the simplest
+  established method, until the maintainer decides (`todo.md`). Not measured: the posterior shift with a
+  sampled mass. One finding on a published prior: Fairman et al. 2026's N(2.858, 0.026) on log g for NGTS-2b
+  matches the radius error alone; with the 17 % mass error it would be about 0.078 dex [I].
+
 ## Retrieval: sampler and warm starts
 
 - **Sampler choice.** On stand-ins, nautilus had lnZ error at most 0.03 and posterior bias at most 0.01 sd [M]. SMC
@@ -1409,18 +1419,20 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - The wider the wavelength range, the better. SETTLED: every published mode of a planet is in its fit.
 - Check whether the literature prefers an eccentric orbit for any planet. SETTLED: only TOI-1130b is
   eccentric, and a circular fit changes its depths by 0.013 ppm ("Reduction: light curves and fits").
-- Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. OPEN: a test from the finer
-  published-bin fits against the direct R = 100 fits is owed (`todo.md`).
+- Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. OPEN: fits at about R = 200,
+  binned down, match the direct R = 100 fits (mean +0.3 ppm, slope +1.2 +- 3.1 ppm/um; "Bin width"). A test
+  at the detector's own resolution is owed after the queue (`todo.md` item 16).
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
   sources (`methods.md` "Limitations to state in the paper").
-- Do not fix the mass, least of all where it is poorly known. OPEN: what published retrievals do is being
-  read; the simplest established method will be adopted (`todo.md`).
+- Do not fix the mass, least of all where it is poorly known. OPEN: published retrievals are split (22 fix,
+  14 sample, of 43); the mass stays fixed until the maintainer decides ("Retrieval: model and priors",
+  `todo.md`).
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
 - Test the effect of spots in the retrievals. SETTLED: already a sensitivity test for every planet
   (`methods.md` "Starspots").
-- Doubt about the stellar UV rule as a whole. OPEN: with the maintainer.
+- Doubt about the stellar UV rule as a whole. OPEN: the maintainer has asked for the alternative.
 - A hierarchical model if a trend is searched for. Not adopted for now.
-- One line of the comments was cut off. OPEN: to be asked.
+- One line of the comments was cut off. OPEN: asked.
 
 ### Outside reviews: findings of our own work that are still open
 

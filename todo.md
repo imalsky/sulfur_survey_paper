@@ -5,23 +5,20 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **PRISM: keep or drop the mode.** With Kepler-12b gone it is one visit, WASP-39b 1366/4, and G395H covers
-   its 3.9-4.6 um band. If it stays, its ramp needs a rule: fitted per channel by least squares it is not
-   pinned down (`notes.md` "PRISM baseline form"). No new PRISM work starts until this is answered.
-   The test script also holds a fallback for a batman failure, which the error rule forbids: remove it and
-   let the fit stop, or keep it counted.
-2. **Limb darkening:** MPS-ATLAS set 1 is decided. Open: the nearest node, or interpolation to the star with our
-   own step feeding Eureka! a coefficient file. The nearest node costs WASP-80b up to 40 ppm (0.85 bin errors).
-3. **The 700 K floor.** The SO2 shoreline (Crossfield et al. 2025) sits near 600 K, so the sample does not
-   bracket it. Keep the floor and state the limit, or lower it.
-4. **The retrieval files of the two removed planets** (`runs/survey/wasp94ab_all.yaml`,
-   `kepler12b_all.yaml` and their `data/survey/` folders in vulcan-retrieval, with the leftover `wasp127b`
-   ones): delete, or keep.
-5. **Stellar UV rule:** an external collaborator doubts it; the maintainer is asking for the alternative.
-   One line of the comments was cut off and is also to be asked.
+1. **Planet mass: keep it fixed, or sample it with a Gaussian prior.** Published retrievals are split: of 43
+   JWST papers, 22 fix it and 14 sample it, among them papers on WASP-15b, HAT-P-30b, WASP-166b, NGTS-2b and
+   WASP-39b. It is fixed now. The ready switch samples it in the spectrum only; the chemistry keeps the fixed
+   mass (`extensive_methods.md` "Limitations to state in the paper").
+2. **The limb-asymmetry limit, 300 K, is not clear cut.** It removes exactly WASP-94Ab and Kepler-12b. But only
+   4 planets have a measured difference, published one-column biases do not follow it, and a rule on detection
+   significance would also remove WASP-39b (`extensive_methods.md` "Cuts"). Confirm, or choose another rule.
+3. **Stellar UV rule:** an external collaborator doubts it; the maintainer has asked for the alternative and
+   for the line of the comments that was cut off.
 
-Decided, and written into `methods.md`: WASP-94Ab and Kepler-12b are out (13 planets); MIRI stays 5-10 um; Kzz
-stays constant with height, as a limitation; no H-; no hierarchical model for now.
+Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
+limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;
+Kzz stays constant, as a limitation; no H-; no hierarchical model for now. The retrieval files of the removed
+planets are deleted.
 
 ## Work
 
@@ -85,7 +82,6 @@ stays constant with height, as a limitation; no H-; no hierarchical model for no
     `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`; the missing check of the point-to-point
     scatter; the phase guard's time scales. Sort each into a fix or a note.
-16. **Checks from the outside comments** (`notes.md` "Outside reviews: survey design"):
-    - how published retrievals treat the mass, then the simplest established method, as a reviewed change;
-    - bin width: no offset at twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit
-      refitted at the detector's own resolution and binned down;
+16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
+    twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
+    resolution and binned down.

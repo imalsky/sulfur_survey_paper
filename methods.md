@@ -33,6 +33,8 @@
 - **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
   between its detectors near 3.7-3.8 um.
+- **Mass** is the Archive composite value, which the sample cut uses. The fit uses the most precise published
+  mass, which differs for seven planets (`extensive_methods.md` "The two masses").
 - **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 17 in all.
 - **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
   published until our own reduction of that mode passes ("Data").
@@ -256,7 +258,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for
   about 9 of the 15 hosts checked, and the sources disagree by more than our S/O error.
-- The mass is fixed. Raising it by 1 sigma moved CO2 by 3.9 sigma on WASP-39b.
+- The mass is fixed, as in most published retrievals. A mass 1 sigma higher, with the chemistry held, moves
+  the model's CO2 band by 131 ppm (3.9 sigma) on WASP-39b; the shift of a fitted posterior is not measured.
 - S/O may be only a limit for the three planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.
