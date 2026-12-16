@@ -273,10 +273,20 @@
       `rung1_nrs2.log`]. The cause is cosmic rays that the published Stage 1 left unflagged after the transit
       (`errors_found.md` items 1 and 8). Ours still passes on NRS2: the full fit gives an offset of -60.9 ppm, a
       median of 0.31 sigma and an error ratio of 0.96 [M, `records/reduction_checks/results.md` "WASP-15b
-      baseline, second rung"]. NRS1 gives 0.20 in the bar's form [M, least squares, `rung1_depths.log`], but our
-      NRS1 run carries the same flagging defect and is being redone (`errors_found.md` item 8).
+      baseline, second rung"]. With the cosmic-ray rule since chosen (threshold 6) and both repairs, NRS1 is
+      -27.0 ppm with a median of 0.18 sigma and NRS2 is -71.1 ppm with 0.27 sigma, no bin beyond 2 sigma [M,
+      least squares, `setting_steps_compare.log` and the base lines of `results.md` "Setting steps on WASP-15b"].
   - Each setting where ours differs is then measured as one step away from it. Ours stays only where a test shows
     that the baseline's value is defective.
+    - Measured [M, `records/reduction_checks/results.md` "Setting steps on WASP-15b"]: five settings change
+      nothing or under 0.02 sigma (`bg_y1`, `bg_y2`, Stage 3 `p3thresh`, `box_width`, `maxiters`,
+      `window_len`). Our `expand_mask` 10 is a little noisier than the baseline's 8.
+    - Taken from the baseline: `expand_mask` 8, `window_len` 20, `box_width` 5, `maxiters` 10, `bg_y` 16, 16.
+    - Where the record's NRS1 and NRS2 files differ, both detectors take the NRS1 value, which gives the lower
+      scatter: Stage 1 `p3thresh` 3, Stage 3 `bg_deg` 0 and `p3thresh` 5.
+    - Kept as ours, away from the baseline: cosmic rays at threshold 6, the two Eureka! repairs, the binned
+      clip at 5 sigma and the column rule, each with its test, and longer chains (50 walkers, 3000 steps,
+      1000 burned, against 1000 and 500).
   - The record's files are not always the ones behind its published products. Where they differ, the published
     product is what a test is compared with, and the difference is recorded.
   - WASP-166b (Mayo et al. 2025, Zenodo 14503925) is the G395M known answer. Its own recipe is not copied: it

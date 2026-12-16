@@ -282,7 +282,31 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     [M, `baseline_w15/recut_repair_arm.log`; NRS1, the two cases only].
   - Against the published table the three rules agree: NRS1 -31.1, -30.9, -30.5 ppm; NRS2 -71.4, -72.4, -71.6.
   - File boundaries leave steps of 6 to 27 ppm in the summed light curve, under every rule (`errors_found.md`).
-  - Taken: the released step at threshold 6. The two-point run of cut D is not finished.
+  - Taken: the released step at threshold 6.
+  - The two-point run of cut D, finished later: 0.0057 and 0.0059 of pixels flagged, mean depth within 1.5 ppm
+    of cut A, largest bin 1.19 sigma on NRS1 and 0.05 sigma on NRS2 (Eureka! as shipped, 5 sigma clip). It
+    changes nothing above.
+- **Setting steps on WASP-15b: each template setting that differs from the baseline, one at a time** [M,
+  `baseline_w15/setting_steps_compare.log`, `setting_steps_scatter.log`; scripts `setting_steps.sh`,
+  `run_setting_step.py`]. Base: the published control files with the three decided departures (cosmic rays at
+  threshold 6, both Eureka! repairs, a 5 sigma binned clip), from raw data. Depths by one least-squares recipe;
+  changes in the published bin errors; scatter is point to point, per binned light curve.
+  - The base against the published table: NRS1 -27.0 ppm, median 0.18 sigma after the offset, no bin beyond
+    2 sigma; NRS2 -71.1 ppm, 0.27 sigma, none beyond 2 (`errors_found.md` item 1 for the offset).
+  - No change at all (identical light curves): Stage 1 `bg_y1`, `bg_y2` 6, 26 against 16, 16 (Eureka! ignores
+    both when the trace is masked, as its log says); Stage 3 `p3thresh` 5 against 3 on NRS2 (unused with
+    `bg_deg -1`); Stage 4 `box_width` 25 against 5 and `maxiters` 5 against 10 (the 5 sigma clip masks the same
+    3 and 8 points).
+  - Stage 3 `window_len` 13 against 20: at most 0.02 sigma in a bin, scatter unchanged.
+  - Stage 1 `expand_mask` 10 against 8: NRS1 4 ppm rms (0.20 sigma at most), NRS2 26 ppm rms (0.76 sigma at
+    most, 4.551 um); scatter 0.4 % and 1.2 % higher with 10.
+  - Stage 1 `p3thresh` 3 against 5 (NRS2; the NRS1 file has 3): 21 ppm rms (0.67 sigma at most); scatter 1.3 %
+    lower with 3.
+  - Stage 3 `bg_deg` 0 against -1 (NRS2; the NRS1 file has 0): 19 ppm rms (0.50 sigma at most); scatter 2.9 %
+    lower with 0, and lower in 22 of 31 bins.
+  - Taken: the baseline's `expand_mask` 8, `window_len` 20, `box_width` 5, `maxiters` 10 and `bg_y` 16, 16;
+    and one value for both detectors where the record's two files differ, the NRS1 file's, which is also the
+    less noisy: Stage 1 `p3thresh` 3, Stage 3 `bg_deg` 0 and `p3thresh` 5.
 - **WASP-166b replicas: the recipe of Mayo et al. 2025 run here** (their Stage 2-5 control files of the
   constant-width reduction, with a least-squares fit; 132 bins) [M, `baseline_w166/replica_compare.log`,
   `orbit_step.log`].
