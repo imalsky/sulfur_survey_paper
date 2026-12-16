@@ -414,6 +414,24 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - The gain-map defect (`docs/errors_found.md` item 5) acts on this subarray too; its effect on depth was not measured.
   - Verdict: not a pass. By the rule in `methods.md`, the SOSS visits go through exoTEDRF for Stages 1-3, with
     our own light-curve fits.
+- **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
+  control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
+  - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
+    kept points; errors agree to 4e-16; the same 22 points are masked; the limb-darkening tables agree to 3e-6
+    (`compare_lc_f322w2.log`, `compare_extra_f322w2.log`). The bin edges were written from the published file, so
+    their agreement is not a test. The record has no white light curve.
+  - F444W, GJ 341b visit 1 (Zenodo 10572758, 55 channels, 4352 integrations): the published normalised light
+    curves equal ours divided by their mean, to 3e-16 in flux and in error (`compare_f444w_lc.log`).
+  - Control-file changes, all printed by `run_baseline.py`: renamed keys, the paths, `mad_sigma None` (a column
+    test the records' Eureka! did not have), and `inst` set on the meta object because a control-file `inst`
+    line crashes the 1.4 reader.
+  - What no record allows [I, from the files on disk]: no NIRCam record holds Stage 2 products, so Stage 3 cannot
+    be rerun from a published input; the F322W2 record has no Stage 3 or Stage 5 control file that made its
+    files (the ERS control file has `xwindow [4, 1704]`, the file spans columns 4 to 1723); the WASP-80b record
+    (Zenodo 25105532) holds control files and spectra only. So the NIRCam recipe is tested from raw data against
+    published spectra, not stage by stage.
+  - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
+    published) although the 49 per-channel values agree exactly.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `docs/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

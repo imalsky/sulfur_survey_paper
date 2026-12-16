@@ -42,6 +42,9 @@ def main() -> None:
         for key in ("wave_low", "wave_hi", "time"):
             print(f"  {key}: largest difference {np.max(np.abs(a[key][()] - b[key][()])):.3e}")
         for flux, err, mask in (("data", "err", "mask"), ("flux_white", "err_white", "mask_white")):
+            if flux not in a or flux not in b:
+                print(f"{flux}: not in both files, not compared")
+                continue
             ours_kept, pub_kept = kept(a[mask][()]), kept(b[mask][()])
             finite = np.isfinite(a[flux][()]) & np.isfinite(b[flux][()])
             both = ours_kept & pub_kept & finite
