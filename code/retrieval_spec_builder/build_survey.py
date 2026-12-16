@@ -13,10 +13,12 @@ import re
 import sys
 import tomllib
 from pathlib import Path
+from typing import Any
 
 import nominal
 import numpy as np
 import uv
+from numpy.typing import NDArray
 from planets import PLANETS, RAW
 
 HERE = Path(__file__).resolve().parent
@@ -44,11 +46,18 @@ NU_MIN = 1900.0  # cm^-1: lowest wavenumber of the model grid; 1e4 / NU_MIN = 5.
 NU_MIN_MIRI = 826.0  # cm^-1: the same with MIRI bins; 1e4 / NU_MIN_MIRI = 12.1 um lies past WL_HI_MIRI
 TIRR_RANGE = (0.4, 1.4)  # the prior on Tirr, in units of sqrt(2) Teq
 
-Columns = tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]
+FloatArray = NDArray[np.float64]
+BoolArray = NDArray[np.bool_]
+Columns = tuple[FloatArray, FloatArray, FloatArray, FloatArray]  # centre, width, depth, error
+Bins = tuple[FloatArray, FloatArray, FloatArray, FloatArray, FloatArray]  # centre, lower edge, upper edge, depth, error
+Product = list[Any]  # [group, visit, Bins, file name]: a list so that a cut can replace the bins in place
+Planet = dict[str, Any]  # an entry of planets.PLANETS
+System = dict[str, Any]  # the numbers of `_system`: floats and reference strings
+Table = dict[str, dict[str, str]]  # a table of records/planet_parameters, by key
 
 
 # ---- readers: each returns centre, full width (NaN if not given), depth (Rp/Rs)^2 and its error -------------------
-def read_tbl(path: Path) -> Columns:
+def _read_tbl(path: Path) -> Columns:
     """Read an Exoplanet Archive transmission table: wavelength in um, then depth and its two errors in percent."""
     with path.open() as fh:
         rows = [ln.split() for ln in fh if ln.strip() and ln[0] not in "\\|"]
@@ -59,19 +68,19 @@ def read_tbl(path: Path) -> Columns:
     return wl, bw, dep, err
 
 
-def read_bell(path: Path) -> Columns:
+def _read_bell(path: Path) -> Columns:
     """Read a table of wavelength, full bin width, depth and error, with one header line."""
     d = np.loadtxt(path, skiprows=1)
     return d[:, 0], d[:, 1], d[:, 2], d[:, 3]
 
 
-def read_chubb(path: Path) -> Columns:
+def _read_chubb(path: Path) -> Columns:
     """Read a table with the depth and its error in columns 5 and 6 and no bin width, with one header line."""
     d = np.loadtxt(path, skiprows=1)
     return d[:, 0], np.full(len(d), np.nan), d[:, 5], d[:, 6]
 
 
-def read_radica(path: Path) -> Columns:
+def _read_radica(path: Path) -> Columns:
     """Read a comma-separated table of wavelength, half bin width, and depth and error in ppm."""
     with path.open() as fh:
         rows = [ln.split(",") for ln in fh if ln.strip() and ln[0] != "#" and not ln.startswith("wave")]
@@ -79,25 +88,11 @@ def read_radica(path: Path) -> Columns:
     return d[:, 0], 2 * d[:, 1], d[:, 2] * 1e-6, d[:, 3] * 1e-6
 
 
-READERS = {"tbl": read_tbl, "bell": read_bell, "chubb": read_chubb, "radica": read_radica}
+READERS = {"tbl": _read_tbl, "bell": _read_bell, "chubb": _read_chubb, "radica": _read_radica}
 
 
-def edges(wl: np.ndarray, bw: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Return the lower and upper bin edges.
-
-    Parameters
-    ----------
-    wl : ndarray [nbin]
-        Bin centres, um, increasing.
-    bw : ndarray [nbin]
-        Published full or half bin width, um; NaN where none is given.
-
-    Returns
-    -------
-    lo, hi : ndarray [nbin]
-        Edges, um: the centre -/+ half the full width. Without a width, each edge is halfway to the neighbouring
-        centre, mirrored at the two ends.
-    """
+def _edges(wl: FloatArray, bw: FloatArray) -> tuple[FloatArray, FloatArray]:
+    """Return the lower and upper bin edges (um) from centres and a full or half width, else from the neighbours."""
     if np.all(np.isfinite(bw)):
         ratio = float(np.median(bw[1:] / np.diff(wl)))
         if abs(ratio - 0.5) < WIDTH_RATIO_TOL:  # the column holds the half width (bins touch)
@@ -115,19 +110,22 @@ class NotAcceptedError(Exception):
     """An in-house spectrum that may not enter a fit; the message says why."""
 
 
-def driver_revision() -> int:
+def _driver_revision() -> int:
     """Return the reduction driver's current Stage 1-3 revision, read from the driver so that it is set in one place."""
     spec = importlib.util.spec_from_file_location("reduction_driver", DRIVER / "reduce.py")
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load the reduction driver {DRIVER / 'reduce.py'}: check that the file exists")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.STAGE3_REVISION
+    revision: int = module.STAGE3_REVISION
+    return revision
 
 
-def reference_files() -> set[Path]:
+def _reference_files() -> set[Path]:
     """Return every published spectrum the pass bar compares with (`pub_file` in the driver's targets.toml)."""
-    found = set()
+    found: set[Path] = set()
 
-    def walk(node):
+    def walk(node: dict[str, Any]) -> None:
         for key, value in node.items():
             if isinstance(value, dict):
                 walk(value)
@@ -138,22 +136,8 @@ def reference_files() -> set[Path]:
     return found
 
 
-def inhouse_path(planet: str, stem: str) -> Path:
-    """Return the accepted in-house spectrum of one product.
-
-    Parameters
-    ----------
-    planet : str
-        Folder of the planet under `data/inhouse_reductions`.
-    stem : str
-        File stem; the file is `<stem>_R100.csv` in the planet's `spectrum` folder.
-
-    Raises
-    ------
-    NotAcceptedError
-        The spectrum is missing, is not a science file of the planet's comparison record, failed the comparison,
-        or was reduced under another Stage 1-3 revision than the driver's.
-    """
+def _inhouse_path(planet: str, stem: str) -> Path:
+    """Return the accepted in-house spectrum of one product; raise NotAcceptedError if missing, failed or stale."""
     name = f"{stem}_R100.csv"
     path = REDUCED / planet / "spectrum" / name
     record = REDUCED / planet / "compare.json"
@@ -164,15 +148,15 @@ def inhouse_path(planet: str, stem: str) -> Path:
         raise NotAcceptedError(f"{planet} {name}: not in the science files of {record.name}")
     if rec.get("pass_all") is not True:
         raise NotAcceptedError(f"{planet} {name}: its comparison with the published spectrum did not pass")
-    if rec.get("stage3_revision") != driver_revision():
+    if rec.get("stage3_revision") != _driver_revision():
         raise NotAcceptedError(
             f"{planet} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
-            f"is at {driver_revision()}: reduce it again"
+            f"is at {_driver_revision()}: reduce it again"
         )
     return path
 
 
-def load(src: tuple) -> tuple[np.ndarray, ...]:
+def load(src: tuple[Any, ...]) -> Bins:
     """Read one source of a product, sorted by wavelength.
 
     Parameters
@@ -188,14 +172,13 @@ def load(src: tuple) -> tuple[np.ndarray, ...]:
 
     Raises
     ------
-    NotAcceptedError
-        An in-house spectrum is not accepted (see `inhouse_path`).
     ValueError
-        A depth or an error is not positive.
+        A depth or an error is not positive. An in-house spectrum that is not accepted raises `NotAcceptedError`
+        (see `_inhouse_path`).
     """
     kind = src[0]
     if kind in ("csv", "inhouse"):  # the product format: Rp/Rs with a lower and an upper error
-        path = REPO / src[1] if kind == "csv" else inhouse_path(*src[1].split("/"))
+        path = REPO / src[1] if kind == "csv" else _inhouse_path(*src[1].split("/"))
         d = np.atleast_2d(np.loadtxt(path, delimiter=",", skiprows=1))
         d = d[np.argsort(d[:, 1])]
         r, e = d[:, 4], 0.5 * (d[:, 5] + d[:, 6])  # the two errors averaged, as the retrieval reads them
@@ -205,13 +188,13 @@ def load(src: tuple) -> tuple[np.ndarray, ...]:
         sel = (wl >= src[2]) & (wl <= src[3])
         o = np.argsort(wl[sel])
         wl, bw, dep, err = (x[sel][o][: src[4]] for x in (wl, bw, dep, err))
-        out = wl, *edges(wl, bw), dep, err
+        out = wl, *_edges(wl, bw), dep, err
     if not np.all((out[3] > 0) & (out[4] > 0)):
         raise ValueError(f"{src}: non-positive depth or error; check the source file")
     return out
 
 
-def list_outliers(group: str, d: tuple[np.ndarray, ...]) -> list[str]:
+def _list_outliers(group: str, d: Bins) -> list[str]:
     """Name the single bins far from their neighbours. They stay in the fit: an outlier bin is never dropped."""
     wl, _, _, dep, err = d
     notes = []
@@ -224,12 +207,12 @@ def list_outliers(group: str, d: tuple[np.ndarray, ...]) -> list[str]:
     return notes
 
 
-def mode_of(group: str) -> str:
+def _mode_of(group: str) -> str:
     """Return the instrument mode of a group name: the group without its visit suffix `_v<n>`."""
     return re.sub(r"_v\d+$", "", group)
 
 
-def shared(products: list, others: list) -> list[np.ndarray]:
+def _shared(products: list[Product], others: list[Product]) -> list[BoolArray]:
     """For each product, mark the bins that share more than EDGE_TOL of wavelength with a bin of `others`."""
     o_lo = np.concatenate([d[2][1] for d in others])
     o_hi = np.concatenate([d[2][2] for d in others])
@@ -239,14 +222,18 @@ def shared(products: list, others: list) -> list[np.ndarray]:
     ]
 
 
-def _noise_per_width(products: list, masks: list[np.ndarray]) -> float:
+def _noise_per_width(products: list[Product], masks: list[BoolArray]) -> float:
     """Median of sigma sqrt(bin width) over the marked bins of all `products`."""
-    return np.median(
-        np.concatenate([d[2][4][m] * np.sqrt(d[2][2][m] - d[2][1][m]) for d, m in zip(products, masks, strict=True)])
+    return float(
+        np.median(
+            np.concatenate(
+                [d[2][4][m] * np.sqrt(d[2][2][m] - d[2][1][m]) for d, m in zip(products, masks, strict=True)]
+            )
+        )
     )
 
 
-def overlap_rule(data: list) -> list[str]:
+def overlap_rule(data: list[Product]) -> list[str]:
     """Where bins of two modes overlap, keep the mode with the smaller error per unit wavelength; cut the other's.
 
     A pair of modes has one winner. Its error is the median of sigma sqrt(bin width) over the bins that share
@@ -265,14 +252,14 @@ def overlap_rule(data: list) -> list[str]:
         One line per pair of modes that was cut, for the spec header.
     """
     cuts = []
-    modes = sorted({mode_of(d[0]) for d in data})
+    modes = sorted({_mode_of(d[0]) for d in data})
     for i, a in enumerate(modes):
         for b in modes[i + 1 :]:
-            prods_a = [d for d in data if mode_of(d[0]) == a and d[2][0].size]
-            prods_b = [d for d in data if mode_of(d[0]) == b and d[2][0].size]
+            prods_a = [d for d in data if _mode_of(d[0]) == a and d[2][0].size]
+            prods_b = [d for d in data if _mode_of(d[0]) == b and d[2][0].size]
             if not prods_a or not prods_b:
                 continue
-            in_a, in_b = shared(prods_a, prods_b), shared(prods_b, prods_a)
+            in_a, in_b = _shared(prods_a, prods_b), _shared(prods_b, prods_a)
             if not any(m.any() for m in in_a):
                 continue
             if _noise_per_width(prods_a, in_a) <= _noise_per_width(prods_b, in_b):
@@ -283,22 +270,14 @@ def overlap_rule(data: list) -> list[str]:
             for d, m in zip(lose, masks, strict=True):
                 d[2] = tuple(x[np.logical_not(m)] for x in d[2])
             cuts.append(
-                f"{mode_of(lose[0][0])} cut over {gone.min():.2f}-{gone.max():.2f} um ({gone.size} bins), "
+                f"{_mode_of(lose[0][0])} cut over {gone.min():.2f}-{gone.max():.2f} um ({gone.size} bins), "
                 f"where {win} has the smaller error per unit wavelength"
             )
     return cuts
 
 
-def csv_text(wl: np.ndarray, lo: np.ndarray, hi: np.ndarray, dep: np.ndarray, err: np.ndarray) -> str:
-    """Return the text of a product file: bins in um, with Rp/Rs and its error (both errors equal) from the depth.
-
-    Parameters
-    ----------
-    wl, lo, hi : ndarray [nbin]
-        Bin centre, lower and upper edge, um.
-    dep, err : ndarray [nbin]
-        Transit depth (Rp/Rs)^2 and its error.
-    """
+def _csv_text(wl: FloatArray, lo: FloatArray, hi: FloatArray, dep: FloatArray, err: FloatArray) -> str:
+    """Return the text of a product file (bins in um, Rp/Rs and its error) from the depth and its error."""
     r = np.sqrt(dep)
     e = err / (2 * r)
     rows = [
@@ -308,36 +287,25 @@ def csv_text(wl: np.ndarray, lo: np.ndarray, hi: np.ndarray, dep: np.ndarray, er
     return HEADER + "".join(rows)
 
 
-def table(name: str, key: str) -> dict[str, dict[str, str]]:
+def _table(name: str, key: str) -> Table:
     """Read a table of records/planet_parameters as rows keyed by the column `key`."""
     with (TABLES / name).open() as fh:
         return {r[key]: r for r in csv.DictReader(fh)}
 
 
-def config_text(p, case_dir, rp_1bar, r_mbar, s, mp_g, a_au, sflux_rel, uv_note, teq) -> str:
-    """Return the vulcan3 configuration: the template with this planet's numbers and a header on where they come from.
-
-    Parameters
-    ----------
-    p : dict
-        The planet's entry of `planets.PLANETS`.
-    case_dir : str
-        Case folder in the retrieval repo.
-    rp_1bar, r_mbar : float
-        Planet radius at 1 bar and at 1 mbar (the transit radius), cm.
-    s : dict
-        The planet's system numbers (`system`).
-    mp_g : float
-        Planet mass, g.
-    a_au : float
-        Orbital distance, AU.
-    sflux_rel : str
-        Repo path of the stellar UV file.
-    uv_note : str
-        Comment line describing the UV file.
-    teq : float
-        Equilibrium temperature, K.
-    """
+def _config_text(
+    p: Planet,
+    case_dir: str,
+    rp_1bar: float,
+    r_mbar: float,
+    s: System,
+    mp_g: float,
+    a_au: float,
+    sflux_rel: str,
+    uv_note: str,
+    teq: float,
+) -> str:
+    """Return the vulcan3 configuration: the template with this planet's numbers and a header on their sources."""
     t = (HERE / "vulcan_template.yaml").read_text()
     head = (
         f"# VULCAN3 configuration ({p['label']}), the sulfur survey's chemistry baseline: the WASP-107b case's\n"
@@ -375,7 +343,7 @@ def config_text(p, case_dir, rp_1bar, r_mbar, s, mp_g, a_au, sflux_rel, uv_note,
     return t
 
 
-def setkey(t: str, key: str, text: str) -> str:
+def _setkey(t: str, key: str, text: str) -> str:
     """Replace the value of a two-space-indented key of the spec template."""
     t, n = re.subn(rf"^  {key}: .*$", f"  {key}: {text}", t, count=1, flags=re.MULTILINE)
     if n != 1:
@@ -383,24 +351,16 @@ def setkey(t: str, key: str, text: str) -> str:
     return t
 
 
-def insert_after(t: str, key: str, lines: list[str]) -> str:
+def _insert_after(t: str, key: str, lines: list[str]) -> str:
     """Insert two-space-indented lines after the line of a key of the spec template."""
     m = re.search(rf"^  {key}: .*\n", t, flags=re.MULTILINE)
+    if m is None:
+        raise ValueError(f"spec_template.yaml has no key {key}: restore the key or fix the name")
     return t[: m.end()] + "".join(f"  {ln}\n" for ln in lines) + t[m.end() :]
 
 
-def spec_text(p: dict, f: dict) -> str:
-    """Return the run spec: the template with this case's products, radii, priors and header.
-
-    Parameters
-    ----------
-    p : dict
-        The planet's entry of `planets.PLANETS`.
-    f : dict
-        What `build` collected: header lines, products by group, system numbers `sys`, config path `cfg_rel`,
-        radii `rp_cm` and `rstar_cm` (cm), gravity `g` (cm/s^2), Mie condensate `mie`, case folder `case_dir`,
-        reference group `ref`, red limit `wl_hi` (um), `nu_min` (cm^-1) and `teq` (K).
-    """
+def _spec_text(p: Planet, f: dict[str, Any]) -> str:
+    """Return the run spec: the template with this case's products, radii, priors and header (`f` from `build`)."""
     t = (HERE / "spec_template.yaml").read_text()
     head = (
         "\n".join(f"# {ln}" for ln in f["header"])
@@ -410,73 +370,73 @@ def spec_text(p: dict, f: dict) -> str:
     prod = "{" + ", ".join(f"{g}: [{', '.join(v)}]" for g, v in f["products"].items()) + "}"
     s = f["sys"]
     tirr_lo, tirr_hi = TIRR_RANGE
-    t = setkey(t, "run_label", p["label"])
-    t = setkey(t, "vulcan_cfg_name", f["cfg_rel"])
-    t = setkey(
+    t = _setkey(t, "run_label", p["label"])
+    t = _setkey(t, "vulcan_cfg_name", f["cfg_rel"])
+    t = _setkey(
         t,
         "rp_cm",
         f"{f['rp_cm']:.6e}                # Rp/Rs {f['rp_cm'] / f['rstar_cm']:.5f} (median depth of the fitted bins)",
     )
-    t = setkey(t, "rstar_cm", f"{f['rstar_cm']:.6e}")
-    t = setkey(
+    t = _setkey(t, "rstar_cm", f"{f['rstar_cm']:.6e}")
+    t = _setkey(
         t,
         "tp_gravity_cgs",
         f"{f['g']:.2f}                # G Mp / rp_cm^2, Mp {s['mp_mj']:.4g} M_J ({s['mass_ref']})",
     )
-    t = setkey(t, "obs_dir", f["case_dir"])
-    t = setkey(t, "obs_products", prod)
-    t = setkey(t, "combo", f"[{', '.join(f['products'])}]")
-    t = setkey(t, "offset_reference", f"{f['ref']}                 # the bluest group")
-    t = setkey(t, "obs_wl_lo", f"{WL_LO:.2f}                        # um: the blue edge of every survey fit")
-    t = setkey(t, "obs_wl_hi", f"{f['wl_hi']:.2f}")
-    t = setkey(t, "nu_min", f"{f['nu_min']:.1f}                        # cm^-1 ({1e4 / f['nu_min']:.2f} um)")
-    t = setkey(
+    t = _setkey(t, "obs_dir", f["case_dir"])
+    t = _setkey(t, "obs_products", prod)
+    t = _setkey(t, "combo", f"[{', '.join(f['products'])}]")
+    t = _setkey(t, "offset_reference", f"{f['ref']}                 # the bluest group")
+    t = _setkey(t, "obs_wl_lo", f"{WL_LO:.2f}                        # um: the blue edge of every survey fit")
+    t = _setkey(t, "obs_wl_hi", f"{f['wl_hi']:.2f}")
+    t = _setkey(t, "nu_min", f"{f['nu_min']:.1f}                        # cm^-1 ({1e4 / f['nu_min']:.2f} um)")
+    t = _setkey(
         t,
         "prior_Tirr",
         f"[{tirr_lo * np.sqrt(2) * f['teq']:.1f}, {tirr_hi * np.sqrt(2) * f['teq']:.1f}]            "
         f"# [{tirr_lo}, {tirr_hi}] x sqrt(2) Teq (Teq {f['teq']:.0f} K), as the earlier survey files; "
         "inside the ranges of Fu, Mukherjee and Lothringer",
     )
-    t = setkey(
+    t = _setkey(
         t,
         "prior_lnM_sigma",
         f"{s['mass_frac_err']:.4f}             "
         "# the mass's fractional error (the mass is fixed: read by the mass check only)",
     )
-    t = setkey(
+    t = _setkey(
         t,
         "prior_Tint",
         "[100.0, 700.0]           # K: the WASP-39b fit is flat in likelihood from 250 K down to 100 K, and its "
         "cold solves certify there; the top is the hottest interiors Thorngren et al. 2019 predict (maintainer)",
     )
-    t = setkey(
+    t = _setkey(
         t,
         "prior_log10kappa",
         "[-4.0, 1.0]          # IR opacity, cm^2/g: the top a decade above the ~1 cm^2/g the WASP-39b data prefer",
     )
-    t = setkey(
+    t = _setkey(
         t,
         "prior_log10gamma",
         "[-3.0, 0.3010299956639812]  # gamma 0.001-2, as the earlier survey files and the WASP-39b case; "
         "above 1 a mild upper inversion",
     )
-    t = setkey(t, "prior_lnKzz", f"[{np.log(1e-2)!r}, {np.log(1e3)!r}]  # constant Kzz 1e7-1e12 about 1e9 cm^2/s")
-    t = setkey(t, "prior_lnR0", f"[{np.log(0.8)!r}, {np.log(1.2)!r}]  # +-20% in radius")
-    t = setkey(
+    t = _setkey(t, "prior_lnKzz", f"[{np.log(1e-2)!r}, {np.log(1e3)!r}]  # constant Kzz 1e7-1e12 about 1e9 cm^2/s")
+    t = _setkey(t, "prior_lnR0", f"[{np.log(0.8)!r}, {np.log(1.2)!r}]  # +-20% in radius")
+    t = _setkey(
         t,
         "prior_offset_ppm",
         "[-600.0, 600.0]    # ppm, per group but the reference: measured JWST offsets reach 282-482 ppm",
     )
-    t = setkey(t, "c_o_prior_shape", "linear                 # uniform in C/O, as Ahrer et al. 2026")
-    t = setkey(
+    t = _setkey(t, "c_o_prior_shape", "linear                 # uniform in C/O, as Ahrer et al. 2026")
+    t = _setkey(
         t,
         "stellar_contamination",
         "false                # no unocculted-spot term (Dubey et al. 2026; Ahrer et al. 2026)",
     )
-    t = setkey(t, "infer_cloud_fraction", "false          # one cloud over the whole limb")
-    t = setkey(t, "cloud_model", "powerlaw_mie" if f["mie"] else "powerlaw")
+    t = _setkey(t, "infer_cloud_fraction", "false          # one cloud over the whole limb")
+    t = _setkey(t, "cloud_model", "powerlaw_mie" if f["mie"] else "powerlaw")
     if f["mie"]:
-        t = insert_after(
+        t = _insert_after(
             t,
             "prior_cloud_alpha",
             [
@@ -492,7 +452,7 @@ def spec_text(p: dict, f: dict) -> str:
     return t
 
 
-def system(p: dict, comp: dict, mass: dict, ars: dict) -> dict:
+def _system(p: Planet, comp: Table, mass: Table, ars: Table) -> System:
     """Return the host star from the composite table; the mass and a/R* each from the most precise archive row."""
     c, m, a = comp[p["pl_name"]], mass[p["pl_name"]], ars[p["pl_name"]]
     return {
@@ -508,31 +468,8 @@ def system(p: dict, comp: dict, mass: dict, ars: dict) -> dict:
     }
 
 
-def case_files(p: dict, s: dict, rp_cm: float, uvt: dict) -> tuple[dict[str, str], str, float, float]:
-    """Return the planet's atmosphere, UV and vulcan3 files by the survey's rules.
-
-    Parameters
-    ----------
-    p : dict
-        The planet's entry of `planets.PLANETS`.
-    s : dict
-        The planet's system numbers (`system`).
-    rp_cm : float
-        Transit radius at 1 mbar, cm.
-    uvt : dict
-        The UV assignment table, by host.
-
-    Returns
-    -------
-    files : dict
-        File text by path in the retrieval repo.
-    cfg_rel : str
-        Repo path of the vulcan3 configuration.
-    g : float
-        Surface gravity at `rp_cm`, cm/s^2.
-    teq : float
-        Equilibrium temperature, K.
-    """
+def _case_files(p: Planet, s: System, rp_cm: float, uvt: Table) -> tuple[dict[str, str], str, float, float]:
+    """Return the atmosphere, UV and vulcan3 files ({repo path: text}), the config path, gravity (cgs) and Teq (K)."""
     case_dir = f"data/survey/{p['case']}"
     rstar_cm, mp_g = s["rstar"] * RSUN, s["mp_mj"] * MJUP
     a_au = s["ars"] * rstar_cm / AU
@@ -550,22 +487,28 @@ def case_files(p: dict, s: dict, rp_cm: float, uvt: dict) -> tuple[dict[str, str
     files = {
         f"{case_dir}/atm_{p['case']}_survey.txt": nominal.atm_text(g, teq),
         sflux_rel: uv.muscles_text(u["file_path"], s["teff"]),
-        cfg_rel: config_text(
+        cfg_rel: _config_text(
             p, case_dir, nominal.radius_1bar(rp_cm, mp_g, teq), rp_cm, s, mp_g, a_au, sflux_rel, uv_note, teq
         ),
     }
     return files, cfg_rel, g, teq
 
 
-def build(p: dict, comp: dict, mass: dict, ars: dict, uvt: dict) -> list[str]:
+def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[str]:
     """Build one case into the retrieval repo.
 
     Parameters
     ----------
     p : dict
         The planet's entry of `planets.PLANETS`.
-    comp, mass, ars, uvt : dict
-        The composite, mass, a/R* and UV tables (`table`).
+    comp : dict
+        The composite table, by planet name.
+    mass : dict
+        The most precise mass of each planet.
+    ars : dict
+        The most precise a/R* of each planet.
+    uvt : dict
+        The UV assignment, by host.
 
     Returns
     -------
@@ -578,8 +521,10 @@ def build(p: dict, comp: dict, mass: dict, ars: dict, uvt: dict) -> list[str]:
         No bin is left to fit, or a product keeps fewer than `MIN_BINS` bins after the cuts.
     """
     case_dir = f"data/survey/{p['case']}"
-    references = reference_files()
-    data, refused, empty = [], [], []
+    references = _reference_files()
+    data: list[Product] = []
+    refused: list[str] = []
+    empty: list[str] = []
     for group, visit, name, src in p["products"]:
         if (REPO / case_dir / name).resolve() in references:
             refused.append(
@@ -593,7 +538,7 @@ def build(p: dict, comp: dict, mass: dict, ars: dict, uvt: dict) -> list[str]:
             refused.append(str(reason))
             continue
         wl, lo, hi = d[:3]
-        if mode_of(group) == "MIRI":
+        if _mode_of(group) == "MIRI":
             sel = (lo >= WL_LO_MIRI - EDGE_TOL) & (hi <= WL_HI_MIRI + EDGE_TOL)
         else:
             sel = (wl >= WL_LO) & (wl <= WL_HI)
@@ -613,18 +558,19 @@ def build(p: dict, comp: dict, mass: dict, ars: dict, uvt: dict) -> list[str]:
                 f"{p['label']} {name}: {d[0].size} bin is left after the cuts, and the retrieval reads a "
                 f"product of {MIN_BINS} or more"
             )
-        cuts += list_outliers(group, d)
-    s = system(p, comp, mass, ars)
-    files, products = {}, {}
+        cuts += _list_outliers(group, d)
+    s = _system(p, comp, mass, ars)
+    files: dict[str, str] = {}
+    products: dict[str, list[str]] = {}
     for group, _, d, name in data:
-        files[f"{case_dir}/{name}"] = csv_text(*d)
+        files[f"{case_dir}/{name}"] = _csv_text(*d)
         products.setdefault(group, []).append(name)
     ref = min(data, key=lambda d: d[2][0].min())[0]
     wl_all = np.concatenate([d[2][0] for d in data])
     dep_all = np.concatenate([d[2][3] for d in data])
     rstar_cm = s["rstar"] * RSUN
     rp_cm = float(np.sqrt(np.median(dep_all)) * rstar_cm)
-    more, cfg_rel, g, teq = case_files(p, s, rp_cm, uvt)
+    more, cfg_rel, g, teq = _case_files(p, s, rp_cm, uvt)
     files.update(more)
     miri = "MIRI" in products
     mie = p["mie"] if miri else None  # the Mie cloud is for the 10 um silicate band: no MIRI bin, no Mie cloud
@@ -652,7 +598,7 @@ def build(p: dict, comp: dict, mass: dict, ars: dict, uvt: dict) -> list[str]:
         "nu_min": NU_MIN_MIRI if miri else NU_MIN,
         "teq": teq,
     }
-    files[f"runs/survey/{p['spec']}.yaml"] = spec_text(p, f)
+    files[f"runs/survey/{p['spec']}.yaml"] = _spec_text(p, f)
     # Every file is rendered before the first is written, so a failure above leaves the case as it was.
     for rel, text in files.items():
         (REPO / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -665,11 +611,17 @@ def build(p: dict, comp: dict, mass: dict, ars: dict, uvt: dict) -> list[str]:
 
 
 def main(want: list[str]) -> None:
-    """Build the cases named in `want`, or every case when it is empty, and print the reasons any was refused."""
-    comp = table("pscomppars.csv", "pl_name")
-    mass = table("mass_most_precise.csv", "pl_name")
-    uvt = table("uv_assignment.csv", "host")
-    ars = table("ars/ars_most_precise.csv", "pl_name")
+    """Build the cases named in `want`, or every case when it is empty, and print the reasons any was refused.
+
+    Parameters
+    ----------
+    want : list of str
+        Case names (the `case` of a `planets.PLANETS` entry).
+    """
+    comp = _table("pscomppars.csv", "pl_name")
+    mass = _table("mass_most_precise.csv", "pl_name")
+    uvt = _table("uv_assignment.csv", "host")
+    ars = _table("ars/ars_most_precise.csv", "pl_name")
     refused = []
     for p in PLANETS:
         if not want or p["case"] in want:

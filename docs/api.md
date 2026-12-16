@@ -58,7 +58,7 @@ Run with the workspace Python, from this folder.
 | --- | --- |
 | `planets.py` | The planet table: each case with its host, its products and whether it has a Mie cloud |
 | `nominal.py` | `guillot(p_bar, g, teq)`: the starting temperature profile (K). `radius_1bar(r_mbar, mp_g, teq)`: the 1 bar radius (cm) from the transit radius at 1 mbar. `atm_text(g, teq)`: the atmosphere file |
-| `uv.py` | `muscles_text(fits_path, teff)`: a MUSCLES spectrum as a stellar flux file, with a blackbody tail (`planck_tail`) |
+| `uv.py` | `muscles_text(fits_path, teff)`: a MUSCLES spectrum as a stellar flux file, with a blackbody tail |
 | `spec_template.yaml` | The run spec that every case starts from |
 
 ## Records

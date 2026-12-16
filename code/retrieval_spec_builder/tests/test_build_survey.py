@@ -1,33 +1,39 @@
 """Tests of the spec builder's own rules: the overlap cut, the accepted-reduction gate and what a refusal writes."""
 
 import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
 
 import build_survey as b
 import numpy as np
 import pytest
+import uv
+
+Survey = tuple[b.Planet, tuple[b.Table, b.Table, b.Table, b.Table], Path, Path, Path]  # + repo, record, driver
 
 
-def product(group, edges, err):
+def product(group: str, edges: list[float], err: float) -> b.Product:
     lo, hi = np.array(edges[:-1], float), np.array(edges[1:], float)
     return [group, "visit", (0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, err)), group + ".csv"]
 
 
-def with_gap(group, edges, err, gap):
+def with_gap(group: str, edges: list[float], err: float, gap: int) -> b.Product:
     d = product(group, edges, err)
     keep = np.array([i != gap for i in range(len(edges) - 1)])
     d[2] = tuple(x[keep] for x in d[2])
     return d
 
 
-def bins(data):
-    return [(b.mode_of(d[0]), lo, hi) for d in data for lo, hi in zip(d[2][1], d[2][2], strict=True)]
+def bins(data: list[b.Product]) -> list[tuple[str, float, float]]:
+    return [(b._mode_of(d[0]), lo, hi) for d in data for lo, hi in zip(d[2][1], d[2][2], strict=True)]
 
 
-def touches_other_mode(one, every):
+def touches_other_mode(one: tuple[str, float, float], every: list[tuple[str, float, float]]) -> bool:
     return any(m != one[0] and min(hi, one[2]) - max(lo, one[1]) > b.EDGE_TOL for m, lo, hi in every)
 
 
-OVERLAP_CASES = {
+OVERLAP_CASES: dict[str, list[b.Product]] = {
     # the precise mode has a gap at 2.533-2.553 um: the other mode's bin inside the gap must stay
     "gap": [
         with_gap("NIRISS", [2.40, 2.50, 2.533, 2.553, 2.60], 1e-4, gap=2),
@@ -45,7 +51,7 @@ OVERLAP_CASES = {
 
 
 @pytest.mark.parametrize("case", OVERLAP_CASES)
-def test_overlap_rule_cuts_every_shared_bin_and_nothing_else(case):
+def test_overlap_rule_cuts_every_shared_bin_and_nothing_else(case: str) -> None:
     data = OVERLAP_CASES[case]
     before = bins(data)
     b.overlap_rule(data)
@@ -55,14 +61,14 @@ def test_overlap_rule_cuts_every_shared_bin_and_nothing_else(case):
     assert len(after) < len(before)
 
 
-def write_product(path, edges):
+def write_product(path: Path, edges: list[float]) -> None:
     lo, hi = np.array(edges[:-1]), np.array(edges[1:])
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(b.csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, 1e-4)))
+    path.write_text(b._csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, 1e-4)))
 
 
 @pytest.fixture
-def survey(tmp_path, monkeypatch):
+def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     """Build a one-planet survey in a temporary folder: an accepted in-house G395M spectrum and a published MIRI one."""
     repo, reduced, driver = tmp_path / "repo", tmp_path / "reduced", tmp_path / "driver"
     driver.mkdir()
@@ -75,7 +81,7 @@ def survey(tmp_path, monkeypatch):
     (repo / "runs/survey").mkdir(parents=True)
     for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
         monkeypatch.setattr(b, name, value)
-    monkeypatch.setattr(b.uv, "muscles_text", lambda _path, _teff: "uv\n")
+    monkeypatch.setattr(uv, "muscles_text", lambda _path, _teff: "uv\n")
     planet = {
         "case": "planet",
         "spec": "planet_all",
@@ -112,11 +118,11 @@ def survey(tmp_path, monkeypatch):
     return planet, tables, repo, record, driver
 
 
-def written(repo):
+def written(repo: Path) -> list[str]:
     return sorted(str(p.relative_to(repo)) for p in repo.rglob("*") if p.is_file() and p.name != "miri_source.csv")
 
 
-def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey):
+def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey: Survey) -> None:
     planet, tables, repo, _, _ = survey
     assert b.build(planet, *tables) == []
     spec = (repo / "runs/survey/planet_all.yaml").read_text()
@@ -132,7 +138,7 @@ def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey):
     assert "combo: [G395M]" in spec
 
 
-REFUSALS = {
+REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "failed comparison": lambda rec: rec | {"pass_all": False},
     "older Stage 1-3 recipe": lambda rec: rec | {"stage3_revision": 6},
     "no revision recorded": lambda rec: {k: v for k, v in rec.items() if k != "stage3_revision"},
@@ -141,21 +147,21 @@ REFUSALS = {
 
 
 @pytest.mark.parametrize("why", REFUSALS)
-def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(survey, why):
+def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(survey: Survey, why: str) -> None:
     planet, tables, repo, record, _ = survey
     record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()))))
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
 
 
-def test_a_case_that_would_overwrite_a_pass_bar_reference_is_refused(survey):
+def test_a_case_that_would_overwrite_a_pass_bar_reference_is_refused(survey: Survey) -> None:
     planet, tables, repo, _, driver = survey
     (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/survey/planet/G395M_NRS1_R100.csv"\n')
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
 
 
-def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey):
+def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey: Survey) -> None:
     planet, tables, repo, _, _ = survey
     write_product(repo / "data/miri_source.csv", [9.0, 9.8, 10.6])  # one bin inside the window
     with pytest.raises(ValueError, match=r"MIRI_LRS\.csv"):
