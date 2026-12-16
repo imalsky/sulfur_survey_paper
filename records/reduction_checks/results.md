@@ -283,6 +283,24 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - Against the published table the three rules agree: NRS1 -31.1, -30.9, -30.5 ppm; NRS2 -71.4, -72.4, -71.6.
   - File boundaries leave steps of 6 to 27 ppm in the summed light curve, under every rule (`errors_found.md`).
   - Taken: the released step at threshold 6. The two-point run of cut D is not finished.
+- **WASP-166b replicas: the recipe of Mayo et al. 2025 run here** (their Stage 2-5 control files of the
+  constant-width reduction, with a least-squares fit; 132 bins) [M, `baseline_w166/replica_compare.log`,
+  `orbit_step.log`].
+  - From the archive's rate files, Eureka! 1.4 as released: +6.9 ppm against the published table, scatter
+    16.7 ppm after the offset, median 0.14 of the published error, no bin beyond 2 sigma.
+  - Least squares reads 2 to 9 ppm above the published nested sampling on the six channels fitted both ways
+    (mean +4.5 ppm), so the recipe is reproduced to about +2.4 ppm.
+  - From the survey's Stage 1 the offset is +11.7 ppm (scatter 17.3 ppm): our Stage 1 adds 4.8 ppm.
+  - With both Eureka! repairs the offsets are the same (+7.1 and +11.7 ppm) and the scatter is 19.2 and
+    21.3 ppm.
+  - The outlier bin (3.474 um; published 2857 +- 56 ppm) reads 2866 to 2883 ppm in the four replicas: with
+    the published column mask it is not an outlier in any of them.
+  - The orbit held in the channel fits moves every depth: with the survey's white-light orbit (a/R* 11.366,
+    88.105 deg, b 0.376) in place of the published one (11.57, 88.40 deg, b 0.323), the same light curves
+    read +18.5 ppm higher (scatter 3.9 ppm over the channels).
+  - So of the +38 ppm between our reduction and the published table, about 26 ppm is explained (orbit 18.5,
+    Stage 1 4.8, replica 2.4). The other 12 ppm is not broken down: we hold limb darkening to the model
+    where they fit both coefficients, and they decorrelate against trace position and width.
 - The driver handles G395H and G395M so far.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `records/reduction_recipe_notes/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,

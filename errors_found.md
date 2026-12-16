@@ -180,7 +180,10 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   MIRI from 5.0 to 10.0 um only.
 - **WASP-96b:** our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the published exoTEDRF table. The paper's
   own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
-- **WASP-166b:** +38 ppm against Mayo et al. 2025. Two replica runs are in hand.
+- **WASP-166b:** +38 ppm against Mayo et al. 2025, a constant. About 26 ppm is explained: we hold the orbit of
+  our own white-light fit, and they hold a literature orbit (+18.5 ppm); our Stage 1 (+4.8 ppm); their recipe
+  run here (+2.4 ppm). About 12 ppm is left, in the limb-darkening and decorrelation choices. It changes no
+  result: each fit has a free offset per group.
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
   steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray
   rule (WASP-15b, Eureka! as shipped) [M, `recut_compare.log`]. The mean depth moves by under 2 ppm. The stage
