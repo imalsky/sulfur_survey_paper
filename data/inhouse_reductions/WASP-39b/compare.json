@@ -2,10 +2,28 @@
  "target": "WASP-39b",
  "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
  "orbit": {
-  "t0_bjd_tdb": 2459791.612082168,
-  "a_rs": 11.434423645083326,
-  "inc": 87.79606606306433
+  "nrs1": {
+   "t0_bjd_tdb": 2459791.6120303515,
+   "a_rs": 11.459254273370751,
+   "inc": 87.82064617963272,
+   "rp": 0.1459909946797113,
+   "scatter_mult": 1.7370179829965458,
+   "steps": [
+    -0.0028807255868145
+   ]
+  },
+  "nrs2": {
+   "t0_bjd_tdb": 2459791.6121275444,
+   "a_rs": 11.416476683881552,
+   "inc": 87.79300802030026,
+   "rp": 0.1465083089429588,
+   "scatter_mult": 1.6094284354023618,
+   "steps": [
+    -0.0025587010666942
+   ]
+  }
  },
+ "stage3_revision": 4,
  "groups": {
   "nrs1": {
    "n_bins": 29,
@@ -15,13 +33,14 @@
      2.752743384389258
     ]
    ],
-   "offset_ppm": -19.383645280508006,
-   "median_abs_resid_sigma": 0.2374395065757308,
+   "offset_ppm": -37.438220515857246,
+   "median_abs_resid_sigma": 0.31895001419935914,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 0.963111429080058,
-   "slope_ppm_per_um": -8.04759548620723,
-   "slope_err_ppm_per_um": 65.34009776588755,
-   "median_scatter_mult": 1.2997373318202368,
+   "median_error_ratio_ours_over_published": 0.9825102138392977,
+   "slope_ppm_per_um": -16.322740716810493,
+   "slope_err_ppm_per_um": 65.84621065840331,
+   "median_scatter_mult": 1.276505134184811,
+   "shortest_chain_over_tau": 35.46410008105642,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
@@ -29,18 +48,19 @@
    },
    "pass": true,
    "published": "Carter et al. 2024 (CM24), G395H R100",
-   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/cm24_wasp39b/G395H_NRS1_R100.csv"
+   "published_file": "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS1_R100.csv"
   },
   "nrs2": {
    "n_bins": 29,
    "published_bins_not_compared_um": [],
-   "offset_ppm": -14.712333929184854,
-   "median_abs_resid_sigma": 0.20198068164430122,
+   "offset_ppm": -37.67754109818489,
+   "median_abs_resid_sigma": 0.2273204428121722,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 1.0000432795793446,
-   "slope_ppm_per_um": -13.462041642768312,
-   "slope_err_ppm_per_um": 62.69675862706666,
-   "median_scatter_mult": 1.3785872692637793,
+   "median_error_ratio_ours_over_published": 0.992309618574788,
+   "slope_ppm_per_um": -20.117000134310615,
+   "slope_err_ppm_per_um": 62.04929137750436,
+   "median_scatter_mult": 1.332190678695484,
+   "shortest_chain_over_tau": 36.76077753322618,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
@@ -48,7 +68,7 @@
    },
    "pass": true,
    "published": "Carter et al. 2024 (CM24), G395H R100",
-   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/cm24_wasp39b/G395H_NRS2_R100.csv"
+   "published_file": "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS2_R100.csv"
   }
  },
  "science_files": [
