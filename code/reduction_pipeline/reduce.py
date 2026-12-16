@@ -39,7 +39,13 @@ S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which
 STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
 # Raise it with every change to Stages 1-3 (a setting or a repair): kept Stage 3 output of another revision is
 # refused, so no spectrum is built on it. 2 = the gain-map and median-frame repairs, window end at column 2040.
-STAGE3_REVISION = 2
+# 3 = the WASP-15b baseline's Stage 1-3 settings, cosmic rays at threshold 6, the static-flag column list.
+STAGE3_REVISION = 3
+# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
+# the column on each side (records/reduction_checks/results.md, the WASP-166b and HAT-P-12b outlier bins).
+STATIC_FLAG_HALF_ROWS = 1
+TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
+DO_NOT_USE = 1  # the jwst data-quality bit
 TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
 EUREKA_VERSION_REPAIRED = "1.4"  # the release the two Stage 3 repairs were checked against
@@ -104,10 +110,38 @@ def dir_bytes(path: Path) -> int:
 def stage3_is_current(run: str) -> bool:
     """True when a Stage 3 run folder finished under this driver's Stage 1-3 recipe (`STAGE3_REVISION`)."""
     try:
-        rec = json.loads((Path(run) / STAGE3_COMPLETE).read_text())
+        rec = stage3_record(run)
     except (FileNotFoundError, json.JSONDecodeError):
         return False
     return isinstance(rec, dict) and rec.get("stage3_revision") == STAGE3_REVISION
+
+
+def stage3_record(run: str) -> dict:
+    return json.loads((Path(run) / STAGE3_COMPLETE).read_text())
+
+
+def static_dq_columns(calints: list[str], xwindow: list[int]) -> list[int]:
+    """Columns of the Stage 3 window that the static-flag rule masks, as Stage 2 array indices (Eureka!'s x).
+
+    A column is masked when a pixel within STATIC_FLAG_HALF_ROWS rows of the trace is flagged DO_NOT_USE in every
+    integration of the visit, and so is the column on each side of it. The trace row of a column is the brightest
+    row of the summed images, smoothed along the columns.
+    """
+    from astropy.io import fits
+    from scipy.ndimage import median_filter
+
+    always, total = None, 0.0
+    for path in calints:
+        with fits.open(path) as hdul:
+            flagged = (hdul["DQ"].data & DO_NOT_USE) > 0
+            always = flagged.all(axis=0) if always is None else always & flagged.all(axis=0)
+            total = total + np.nansum(np.where(flagged, 0.0, hdul["SCI"].data), axis=0)
+    lo, hi = xwindow
+    trace = median_filter(np.argmax(total[:, lo:hi], axis=0), size=TRACE_SMOOTH_COLUMNS, mode="nearest")
+    rows = np.arange(always.shape[0])[:, None]
+    near = np.abs(rows - trace[None, :]) <= STATIC_FLAG_HALF_ROWS
+    bad = lo + np.flatnonzero((always[:, lo:hi] & near).any(axis=0))
+    return sorted({int(c + d) for c in bad for d in (-1, 0, 1) if lo <= c + d < hi})
 
 
 def newest_dir(topdir: Path, detector: str, folder: str) -> str:
@@ -139,11 +173,11 @@ def bin_edges(spec: str) -> tuple[np.ndarray, np.ndarray]:
     return mid - 0.5 * width, mid + 0.5 * width
 
 
-def write_bins(s: dict, topdir: Path, variant: str) -> tuple[str, float, float]:
+def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[str, float, float]:
     """Write the Eureka! `wave_input` file for one grid; drop bins the extracted spectrum barely covers.
 
     A bin covered for less than MIN_BIN_COVERAGE of its width is dropped (printed): its depth would be labelled
-    at a wavelength it does not sample. Overlapping bins are allowed only on the published grid, whose edges
+    at a wavelength it does not sample. A kept bin whose columns are all in `masked` is an error. Overlapping bins are allowed only on the published grid, whose edges
     for some papers come from rounded archive bandwidths.
     """
     import h5py
@@ -155,7 +189,9 @@ def write_bins(s: dict, topdir: Path, variant: str) -> tuple[str, float, float]:
     if len(spec) != 1:
         raise FileNotFoundError(f"expected one Stage 3 SpecData file for {s['detector']}, found {spec}")
     with h5py.File(spec[0], "r") as f:
-        wave = np.sort(np.asarray(f["wave_1d"][:], dtype=np.float64))
+        wave_x = np.asarray(f["wave_1d"][:], dtype=np.float64)
+        used = np.logical_not(np.isin(np.asarray(f["x"][:]), masked))
+    wave = np.sort(wave_x)
     half_pix = 0.5 * np.median(np.diff(wave))
     covered = np.clip(np.minimum(hi, wave[-1] + half_pix) - np.maximum(lo, wave[0] - half_pix), 0.0, None) / (hi - lo)
     keep = covered >= MIN_BIN_COVERAGE
@@ -164,6 +200,10 @@ def write_bins(s: dict, topdir: Path, variant: str) -> tuple[str, float, float]:
     if not keep.any():
         raise ValueError(f"{s['detector']} {variant}: no bin is covered by the extracted spectrum")
     lo, hi = lo[keep], hi[keep]
+    empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (wave_x >= a) & (wave_x < b))]
+    if empty:
+        raise ValueError(f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
+                         f"(um); widen those bins or review the rule")
     path = topdir / s["detector"] / f"bins_{variant}.txt"
     np.savetxt(path, np.column_stack([lo, hi]), fmt="%.6f")
     return str(path), float(lo.min()), float(hi.max())
@@ -178,8 +218,11 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
     elif stage in (2, 3):
         values.update(inputdir=newest_dir(topdir, det, f"Stage{stage - 1}"), outputdir=f"{det}/Stage{stage}/")
     else:
-        values.update(inputdir=newest_dir(topdir, det, "Stage3"), outputdir=f"{det}/Stage4_{variant}/")
-        values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant)
+        stage3 = newest_dir(topdir, det, "Stage3")
+        masked = stage3_record(str(topdir / stage3))["masked_columns"]
+        values.update(inputdir=stage3, outputdir=f"{det}/Stage4_{variant}/", mask_columns=str(masked))
+        values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant,
+                                                                                             masked)
     ecf_dir.mkdir(parents=True, exist_ok=True)
     text = string.Template((TEMPLATES / f"S{stage}.ecf").read_text()).substitute(values)
     (ecf_dir / f"S{stage}_{s['label']}.ecf").write_text(text)
@@ -306,6 +349,10 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         if len(new) != 1:
             raise RuntimeError(f"Stage 3 of {target} {det} made {len(new)} new run folders ({sorted(new)}), expected 1")
         rec["stage3_revision"] = STAGE3_REVISION
+        calints = sorted(glob.glob(str(topdir / newest_dir(topdir, det, "Stage2") / "*calints.fits")))
+        rec["masked_columns"] = static_dq_columns(calints, s["xwindow"])
+        width = s["xwindow"][1] - s["xwindow"][0]
+        print(f"{target} {det}: the static-flag rule masks {len(rec['masked_columns'])} of {width} columns")
         (Path(new.pop()) / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
 
 

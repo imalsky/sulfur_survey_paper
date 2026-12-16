@@ -4,20 +4,14 @@ Written by `build_register.py` from `choice_register.csv`. A mode's runs start w
 
 ## G395H
 
-- 333 rows: 61 housekeeping, 19 inactive, 4 open, 20 ours, 229 settled
+- 333 rows: 61 housekeeping, 19 inactive, 1 open, 21 ours, 231 settled
 
-- S2 `slit_y_high`: ours ``, default `50`, recipe `None x6`, other `50 x24`. open: needs a test. Sets the rows of the 2D cut-out.
-- S2 `slit_y_low`: ours ``, default `-1`, recipe `None x6`, other `-1 x24`. open: needs a test. Sets the rows of the 2D cut-out.
-- S4 `minmu`: ours `0.2`, default `0.1`, recipe ``, other ``. open: needs a test.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 
 ## G395M
 
-- 333 rows: 61 housekeeping, 19 inactive, 4 open, 22 ours, 227 settled
+- 333 rows: 61 housekeeping, 19 inactive, 1 open, 22 ours, 230 settled
 
-- S2 `slit_y_high`: ours ``, default `50`, recipe `None x6`, other `50 x2`. open: needs a test. Sets the rows of the 2D cut-out.
-- S2 `slit_y_low`: ours ``, default `-1`, recipe `None x6`, other `-1 x2`. open: needs a test. Sets the rows of the 2D cut-out.
-- S4 `minmu`: ours `0.2`, default `0.1`, recipe ``, other ``. open: needs a test.
 - Light curves `Limb-darkening passband of a bin beside a gap`: ours `bins of one fit are contiguous`, default ``, recipe ``, other ``. open: needs a test. Raised by the SOSS and MIRI audit, section 8.4.
 
 ## PRISM

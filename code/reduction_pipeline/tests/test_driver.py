@@ -6,6 +6,7 @@ import h5py
 import numpy as np
 import pandas as pd
 import pytest
+from astropy.io import fits
 from astropy.table import Table
 
 import compare
@@ -23,7 +24,8 @@ def stage3(topdir, det: str, width: np.ndarray) -> None:
     (run / "ap4_bg8").mkdir(parents=True)
     with h5py.File(run / "ap4_bg8" / "S3_test_SpecData.h5", "w") as f:
         f["centroid_sy"] = width
-    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": reduce.STAGE3_REVISION}) + "\n")
+    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": reduce.STAGE3_REVISION,
+                                                          "masked_columns": []}) + "\n")
 
 
 def stage4(topdir, det: str, variant: str, time: np.ndarray, flux: np.ndarray) -> None:
@@ -267,3 +269,37 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
         reduce.newest_dir(tmp_path, "nrs1", "Stage3")
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
         compare.stage3_revision(tmp_path, ["nrs1"])
+
+
+def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours(tmp_path):
+    """Only a pixel flagged in every integration, within one row of the trace, masks its column and the two beside."""
+    n_int, ny, nx = 4, 32, 400
+    trace = np.round(10 + 6 * np.arange(nx) / nx).astype(int)  # tilted, as on the detector
+    sci = np.ones((n_int, ny, nx))
+    sci[:, trace, np.arange(nx)] = 1000.0
+    dq = np.zeros((n_int, ny, nx), dtype=np.uint32)
+    dq[:, trace[120] + 1, 120] = reduce.DO_NOT_USE      # beside the trace, every integration: masked with 119 and 121
+    dq[:, trace[200] + 5, 200] = reduce.DO_NOT_USE      # far from the trace: kept
+    dq[:2, trace[250], 250] = reduce.DO_NOT_USE         # on the trace, half of the integrations: kept
+    dq[:, trace[300] - 1, 300] = 4                      # another data-quality bit: kept
+    sci[:, trace[160] + 9, 160] = 5000.0                # an unflagged hot pixel far from the trace ...
+    dq[:, trace[160] + 9 - 1, 160] = reduce.DO_NOT_USE  # ... with a flagged pixel beside it: kept
+    dq[:, trace[60], 60] = reduce.DO_NOT_USE            # outside the window: not listed
+    fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, name="SCI"), fits.ImageHDU(dq, name="DQ")]).writeto(
+        tmp_path / "x_calints.fits")
+
+    assert reduce.static_dq_columns([str(tmp_path / "x_calints.fits")], [100, 390]) == [119, 120, 121]
+
+
+def test_a_bin_with_every_column_masked_is_refused(tmp_path):
+    stage3(tmp_path, "nrs1", np.ones(N_INT))
+    spec = tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5"
+    with h5py.File(spec, "a") as f:
+        f["x"], f["wave_1d"] = np.arange(600, 700), np.linspace(3.0, 3.99, 100)
+    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6"}
+    path, lo, hi = reduce.write_bins(s, tmp_path, "sci", [640, 641])
+    assert (lo, hi) == pytest.approx((3.2, 3.2 * reduce.CONSTANT_R_RATIO**11))
+    inside_first_bin = [int(x) for x in 600 + np.flatnonzero((np.linspace(3.0, 3.99, 100) >= 3.2)
+                                                             & (np.linspace(3.0, 3.99, 100) < 3.2 * reduce.CONSTANT_R_RATIO))]
+    with pytest.raises(ValueError, match="masks every column"):
+        reduce.write_bins(s, tmp_path, "sci", inside_first_bin)

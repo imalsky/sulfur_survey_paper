@@ -398,8 +398,19 @@
   settings. A control file is the last saved state of one detector's run.
 
 Decisions on the G395H recipe, made before the baseline rule (the maintainer accepted the recommendations). The
-templates keep them until each value that differs from the WASP-15b files is measured as one step away from them
-(`records/reduction_checks/baseline_w15/template_differences.log`).
+driver has since been brought to the baseline (`code/reduction_pipeline/RECIPE_USED.md`): each value below that
+differed from the WASP-15b files was measured as a step, and the baseline's value was taken unless a test
+showed it defective. What still differs after Eureka!'s defaults is listed in
+`records/reduction_checks/baseline_w15/resolved_settings.log`:
+- ours, each with its test: cosmic rays at threshold 6, `ignore_low` unset on NRS2, the NRS1 window from
+  column 600, the column rule (`mad_sigma` 7 and the static-flag list), the 5 sigma clip, longer chains;
+- the NRS1 file's value on both detectors, where the two files differ: Stage 1 `p3thresh` 3, Stage 3 `bg_deg` 0
+  and `p3thresh` 5;
+- keys that Eureka! 1.4 does not read with these settings.
+Taken from the baseline in the same change, each measured earlier on HAT-P-30b
+[M, `records/reduction_checks/register_set1/set1_table.log`]: the Stage 2 slit limits (`None`; no bit changes),
+`ywindow` [1, 30] (0.47 errors at most), `minmu` 0.1 (8.7 and 11.4 ppm at most), and `bg_hw` 8 on NRS2 (not
+measured; the HAT-P-30b file has 10).
 
 1. The four settings on which every published file agrees are adopted from the files of the HAT-P-30b era, so
    none of them is a choice of ours. Under the baseline rule each is measured again as a step:
@@ -416,12 +427,12 @@ templates keep them until each value that differs from the WASP-15b files is mea
    HAT-P-30b paper's text gives these; its files have 5000 steps and 100 or 50 walkers. The WASP-15b files have
    50 walkers, 1000 steps and 500 burn-in [M, `template_differences.log`]. This is a step still to measure.
 4. Where the detector files of a reduction disagree, the templates keep the NRS1 value or the Eureka! default:
-   trace mask 10 pixels (also the paper's text), saturation step on, median background, `median_thresh` 5, no
+   trace mask 10 pixels then (now 8, the baseline's), saturation step on, median background, `median_thresh` 5, no
    clipping of the unbinned light curves (the paper's text names the binned ones only), least-squares start on.
    - The WASP-15b files differ in these, among others: `expand_mask` 8, a jump threshold of 15 in the NRS1 file
      only, Stage 1 `p3thresh` 5 on NRS2, and the unbinned clip on in the NRS2 file [M, `template_differences.log`].
-     Each is a step still to measure, except the threshold of 15, which a test shows defective (`errors_found.md`
-     item 8); the rule that replaces it is open.
+     Each was measured as a step (`records/reduction_checks/results.md` "Setting steps on WASP-15b"), except the
+     threshold of 15, which a test shows defective (`errors_found.md` item 8): the driver uses 6.
    - The cost of the unbinned clip, on HAT-P-30b: it shifts NRS2 by -12 ppm on average, moves bins by up to
      31.5 ppm (0.39 errors) and raises the white-light error multipliers from 1.59 and 1.45 to 1.69 and 1.72 [M,
      `records/reduction_checks/results.md` "The four settings adopted from the published control files"].
@@ -557,8 +568,8 @@ templates keep them until each value that differs from the WASP-15b files is mea
   - The law is quadratic, with both coefficients fixed, from ExoTiC-LD on the Stagger 3D grid, at the nearest grid
     point with no interpolation. The stellar numbers are from the Archive composite table [M,
     `code/reduction_pipeline/RECIPE_USED.md`; `register/outside_choices.csv`].
-  - `minmu` is 0.2, the Eureka! template value; the code default is 0.1. This choice is open: it needs a test
-    [M, `records/reduction_recipe_notes/register/open_choices.md`].
+  - `minmu` is 0.1: the baseline's files leave the key out, so the code default applies. The driver had 0.2,
+    the Eureka! template value, before it was brought to the baseline.
   - Its size: on HAT-P-30b, with the geometry fixed, `minmu` 0.1 against 0.2 moves the bins by a median 0.46
     sigma (NRS1) and 0.30 sigma (NRS2), in units of the Rp/R* error [M, `records/reduction_checks/audit/
     a4_summary.csv`; the same in `records/reduction_recipe_notes/reviews/g395_open_choices.md` Q5].

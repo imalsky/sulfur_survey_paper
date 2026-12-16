@@ -10,19 +10,26 @@ D = Eureka! demo template default
 (the template in `templates/` is the Eureka! demo file with only the listed keys changed),
 C = my choice where recipe.md and the demo give no value, P = per-target table (`targets.toml`).
 U = a fix that Eureka! made after release 1.4, applied here to 1.4 by `reduce.py`,
-F = a value on which every published BOWIE-ALIGN control file agrees (HAT-P-30b, WASP-15b, TrES-4b).
+F = a value on which every published BOWIE-ALIGN control file agrees (HAT-P-30b, WASP-15b, TrES-4b),
+B = the control files of the baseline reduction (WASP-15b, Zenodo record 14779026); where its NRS1 and NRS2 files
+differ, the NRS1 value, used for both detectors,
+T = our value, kept where a test shows the baseline's value defective; the test is named.
+The tests are in `records/reduction_checks/results.md` ("Setting steps on WASP-15b" unless another entry is named).
+`records/reduction_checks/baseline_w15/resolved_settings.log` lists every Stage 1-4 setting that still differs from
+the baseline after Eureka!'s defaults.
 
 ## Stage 1 (per detector, start from uncal)
 
 | Setting | Value | Source |
 |---|---|---|
-| jump_rejection_threshold | 10.0 | R "increase the jump_rejection_threshold to 10.0 sigma" |
+| jump_rejection_threshold | 6.0 | T. The baseline's NRS1 file has 15 and its NRS2 file 10; its images lack cosmic-ray flags in the last 165 integrations ("WASP-15b baseline", `errors_found.md`) |
 | bias_correction / bias_group / bias_smooth_length | smooth / 1 / 30 | R "group 1, smooth, window length of 30 pixels" (Eureka! applies it across integrations) |
 | grouplevel_bg, bg_deg | True, 0 | R "group-level column-by-column background subtraction"; zero-order from sibling BOWIE-ALIGN papers |
-| p3thresh, bg_method | 3, median | R "outlier rejection threshold of 3x median" |
-| masktrace, expand_mask | True, 10 | R "mask the trace using 10 pixels around the central trace" |
+| p3thresh, bg_method | 3, median | B (the NRS2 file has 5: 21 ppm rms on NRS2 bins) |
+| masktrace, expand_mask | True, 8 | B. 10 moves NRS2 bins by 26 ppm rms and raises the scatter by 1 % |
+| bg_y1, bg_y2 | 16, 16 | B. Eureka! ignores both when the trace is masked |
 | window_len | 11 | D |
-| ignore_low | 600 (NRS1), none (NRS2) | D for NRS1; C for NRS2 (trace starts at column 0) |
+| ignore_low | 600 (NRS1), none (NRS2) | B for NRS1; T for NRS2: 600 holds the trace mask at its column-600 position over columns that hold light there ("The four settings adopted from the published control files", arm `ignlow`) |
 | maximum_cores | 32 | machine limit |
 | everything else (saturation, refpix, linearity, dark, ramp fit OLS_C, gain scale) | | D |
 | jwst and CRDS | jwst 2.0.1, context pmap 1535 (current at run time) | installed environment; the paper used jwst 1.12.2, pmap 1253 |
@@ -34,6 +41,7 @@ F = a value on which every published BOWIE-ALIGN control file agrees (HAT-P-30b,
 | skip_photom | True | R "we skip the photom_step" |
 | skip_flat_field, skip_extract_1d | True | D (recipe.md: flat field unstated) |
 | skip_wavecorr | False | F. It changes no bit of the HAT-P-30b spectrum |
+| slit_y_low, slit_y_high | None, None | B. The cut-out is the whole 32-row subarray |
 
 ## Stage 3
 
@@ -41,15 +49,15 @@ F = a value on which every published BOWIE-ALIGN control file agrees (HAT-P-30b,
 |---|---|---|
 | Extraction | optimal (Horne), curvature correct | R, D |
 | spec_hw | 4 | R "aperture half-width of 4 pixels" |
-| bg_hw | 8 (NRS1), 10 (NRS2) | R "excluding the 8/10 pixel area ... NRS1/NRS2" |
-| bg_deg | 0 | R "constant column-by-column" |
+| bg_hw | 8 | B (the HAT-P-30b NRS2 file has 10) |
+| bg_deg | 0 | B (the NRS2 file has -1, which returns NaN in Eureka! 1.4; 0 lowers the NRS2 scatter by 3 %) |
 | bg_thresh, p3thresh | [5,5], 5 | R "5-sigma threshold ... along both the time and spatial axes" |
 | bg_method | median | C (R says "5-sigma"; demo is mean; sibling papers say "x median") |
-| xwindow | [600, 2040] NRS1, [5, 2040] NRS2 | F (also the TrES-4b paper's text) |
-| ywindow | [0, 32] both | C (full subarray; the trace crosses 10 rows on NRS1 and 17 on NRS2, so a narrower window leaves no background after straightening) |
-| src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 13, 10, 60, False | D |
+| xwindow | [600, 2040] NRS1, [5, 2040] NRS2 | B for NRS2 and the end column. NRS1 starts at 600, as in the HAT-P-30b file: the baseline's [5, 2040] adds columns with no light |
+| ywindow | [1, 30] | B |
+| src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh, ff_outlier | gaussian, meddata, 5, 20, 10, 60, False | B |
 | Gain map | cut at `SUBSTRT_science - SUBSTRT_gain`: `reduce.py` repairs Eureka! 1.4's cut when Stage 3 starts (`repair_gain_map_cut`) | U. Eureka! 1.4 adds 1 to both starts, so the map lands one row and one column off and a good pixel gets its neighbour's gain. Eureka! removed the `+ 1` after 1.4 (its issue 901), and jwst's `reffile_utils.get_subarray_model` uses the plain difference. Evidence: `records/reduction_checks/results.md` "Bad pixels in the extraction" |
-| Median-frame outlier test (`median_thresh` 5, `window_len` 13, five passes) | runs on every row: `reduce.py` repairs Eureka!'s clip call when Stage 3 starts (`repair_median_frame_clip`) | C. As shipped (Eureka! 0.10 to 1.4 and its main branch) the call clips each row with `np.ma.median` and `np.ma.std`; astropy hands them NaN at masked pixels, every NIRSpec row holds a masked pixel, so the test changes no pixel and an unflagged hot pixel stays in the extraction profile. Eureka!'s issue 903 reports the same and proposes this change; its developers keep the shipped statistics as their default. Crouzet et al. 2025 find bad pixels the same way (a running median along rows). Evidence: the same record |
+| Median-frame outlier test (`median_thresh` 5, `window_len` 20, five passes) | runs on every row: `reduce.py` repairs Eureka!'s clip call when Stage 3 starts (`repair_median_frame_clip`) | C. As shipped (Eureka! 0.10 to 1.4 and its main branch) the call clips each row with `np.ma.median` and `np.ma.std`; astropy hands them NaN at masked pixels, every NIRSpec row holds a masked pixel, so the test changes no pixel and an unflagged hot pixel stays in the extraction profile. Eureka!'s issue 903 reports the same and proposes this change; its developers keep the shipped statistics as their default. Crouzet et al. 2025 find bad pixels the same way (a running median along rows). Evidence: the same record |
 
 ## Stage 4
 
@@ -57,12 +65,13 @@ F = a value on which every published BOWIE-ALIGN control file agrees (HAT-P-30b,
 |---|---|---|
 | Bins | the 30 (NRS1) and 31 (NRS2) published R=100 bin edges, via `wave_input` | task; recipe.md gap 3 |
 | White-light band | 2.763-3.724 um (NRS1), 3.824-5.205 um (NRS2) = extreme published bin edges | C (recipe.md gap 9) |
-| clip_binned, sigma, box_width | True, 5, 25 | R "outliers >5 sigma on the rolling median (25 pixels)" |
-| maxiters, boundary, fill_value | 5, fill, mask | D |
-| mad_sigma, mad_box_width | 15, 20 | R "mask columns where the count is >15 sigma from a rolling mean of 20 pixels"; Eureka! 1.4 does this with a MAD test on a rolling median (nearest setting, not identical) |
+| clip_binned, sigma, box_width | True, 5, 5 | sigma: T (the baseline's products show 3 sigma, which patches its missing cosmic-ray flags); box: B, as in its products |
+| maxiters, boundary, fill_value | 10, fill, mask | B |
+| mad_sigma, mad_box_width | 7, 21 | T, the column rule: Eureka! 1.4's defaults. The baseline's Eureka! has no column test ("Bad detector columns") |
+| mask_columns | each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; `reduce.py` lists them from the Stage 2 files when Stage 3 ends (`static_dq_columns`) and saves the list in the Stage 3 record | T, the column rule. No column is masked by hand |
 | Limb darkening | ExoTiC-LD, Stagger 3D grid, quadratic | R |
 | Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
-| minmu | 0.2 | D (template value; Eureka! code default is 0.1) |
+| minmu | 0.1 | B (its files leave the key out; the code default). With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one |
 | ExoTiC-LD grid point | nearest grid point (Teff 6500, logg 4.5, [M/H] 0.0) | ExoTiC-LD default `nearest` |
 
 ## Stage 5
@@ -134,7 +143,7 @@ Detector columns from the jwst 2.0.1 WCS of 1281 obs 2: the S1600A1 box starts a
 
 | Setting | Value | Source |
 |---|---|---|
-| Stage 1: jump threshold, bias (smooth, group 1, 30), group-level background (deg 0, median, 3 sigma), trace mask 10 px | as G395H | R |
+| Stage 1: jump threshold, bias (smooth, group 1, 30), group-level background (deg 0, median, 3 sigma), trace mask 8 px | as G395H | B, T |
 | Stage 1: ignore_low | 766 (first column with light) | C |
 | Stage 1: window_len, ramp fit and other steps | as G395H | D |
 | Stage 2: skip_photom | True | R |
@@ -142,13 +151,13 @@ Detector columns from the jwst 2.0.1 WCS of 1281 obs 2: the S1600A1 box starts a
 | Stage 3: optimal extraction, curvature correct, spec_hw 4, bg_deg 0, bg_thresh [5,5], p3thresh 5 | as G395H | R |
 | Stage 3: bg_hw | 8 (the G395H NRS1 value) | C |
 | Stage 3: xwindow | [766, 2040] | C (start); the G395H end column |
-| Stage 3: ywindow | [0, 32] | C (as G395H) |
+| Stage 3: ywindow | [1, 30] | B (as G395H) |
 | Stage 3: bg_method median; src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh | as G395H | C; D |
 | Stage 4: bins | constant R = 100, 2.88-5.144 um, 58 bins | M, C (range) |
 | Stage 4: white-light band | 2.88-5.144 um (the grid's outer edges) | C |
-| Stage 4: clip_binned 5 sigma, box 25; mad_sigma 15, box 20 | as G395H | R |
-| Stage 4: LD | ExoTiC-LD Stagger quadratic, minmu 0.2, mode JWST_NIRSpec_G395M | R; D (minmu) |
+| Stage 4: clip_binned 5 sigma, box 5; mad_sigma 7, box 21; mask_columns | as G395H | B, T |
+| Stage 4: LD | ExoTiC-LD Stagger quadratic, minmu 0.1, mode JWST_NIRSpec_G395M | R; B (minmu) |
 | Stage 5 | as G395H (above) | R, M, C |
 
-C choices for G395M: ignore_low 766, bg_hw 8, the window start at column 766, ywindow [0, 32], bg_method median, the
+C choices for G395M: ignore_low 766, bg_hw 8, the window start at column 766, bg_method median, the
 2.88-5.144 um range of the R = 100 grid, the white-light band.
