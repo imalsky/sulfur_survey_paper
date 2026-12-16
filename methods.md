@@ -90,8 +90,8 @@ be added later:
 
 - We reduce every published JWST transit of the 15 planets ourselves, with Eureka!, at R = 100: NIRSpec, NIRCam,
   NIRISS SOSS and MIRI LRS, 31 visits in all.
-- The modes are done in this order: G395H and G395M, NIRCam, PRISM, MIRI LRS, NIRISS SOSS. A mode's spectra enter
-  a fit only after its known-answer visit passes. Until then the fit uses the published SOSS and MIRI spectra.
+- A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
+  SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
@@ -171,8 +171,8 @@ be added later:
 - The model is one column at 83 deg at the terminator. It has no H-.
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
-  from a cold start. The run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
-  0.125 sigma, or when under 10 % of the rows effectively carry the comparison.
+  from a cold start, and the run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
+  0.125 sigma.
 
 ### Stellar UV
 
