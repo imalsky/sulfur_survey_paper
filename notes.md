@@ -1350,7 +1350,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Three outside audits compared the survey's reduction choices with published JWST reductions, mode by mode. The
   full text and briefs: `git show 580ea58^:docs/reviews/field_audit_<g395|prism_nircam|soss_miri>.md`.
 - An audit's number is [I] unless a records/ log is named. Verdicts: REAL, SETTLED, WRONG, OPEN. "todo item 2" is
-  `todo.md` "NIRCam (7 visits), PRISM (3), MIRI (4), SOSS (6)"; "todo item 9" is "The review's should-fix list".
+  `todo.md` "NIRCam (7 visits), PRISM (1), MIRI (4), SOSS (5)"; "todo item 9" is "The review's should-fix list".
 
 #### G395H and G395M audit
 

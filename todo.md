@@ -8,6 +8,8 @@ results and review findings in `notes.md`.
 1. **PRISM: keep or drop the mode.** With Kepler-12b gone it is one visit, WASP-39b 1366/4, and G395H covers
    its 3.9-4.6 um band. If it stays, its ramp needs a rule: fitted per channel by least squares it is not
    pinned down (`notes.md` "PRISM baseline form"). No new PRISM work starts until this is answered.
+   The test script also holds a fallback for a batman failure, which the error rule forbids: remove it and
+   let the fit stop, or keep it counted.
 2. **Limb darkening:** MPS-ATLAS set 1 is decided. Open: the nearest node, or interpolation to the star with our
    own step feeding Eureka! a coefficient file. The nearest node costs WASP-80b up to 40 ppm (0.85 bin errors).
 3. **The 700 K floor.** The SO2 shoreline (Crossfield et al. 2025) sits near 600 K, so the sample does not

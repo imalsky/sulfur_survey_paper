@@ -676,14 +676,18 @@ measured; the HAT-P-30b file has 10).
     with `ignore_low` 766 and `bg_hw` 8 (the G395H NRS1 value; also Mayo et al. 2025's value on WASP-166b) [M,
     `extensive_methods.md` "Reduction settings and their sources" "G395M (NRS1 only)"].
   - A bin that is less than half covered is dropped.
-- Limb darkening is fixed, from 3D stellar models.
+- Limb darkening is fixed, from the MPS-ATLAS set 1 stellar models (decided; the driver still runs the Stagger
+  3D grid until the queue ends, and every finished visit is then refitted).
+  - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
+    and 2 have a node near every host [M, `notes.md` "Limb-darkening grid"].
+  - Open: the nearest node, as Eureka! 1.4 does, or interpolation to the star (`todo.md`).
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `notes.md` "Reduction checks: results" "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
     that both coefficients stay fixed; an outside review preferred a free u2, with moderate confidence
     (`notes.md` "Outside reviews").
-  - The law is quadratic, with both coefficients fixed, from ExoTiC-LD on the Stagger 3D grid, at the nearest grid
-    point with no interpolation. The stellar numbers are from the Archive composite table [M,
+  - In the reductions run so far the law is quadratic, with both coefficients fixed, from ExoTiC-LD on the
+    Stagger 3D grid, at the nearest grid point with no interpolation. The stellar numbers are from the Archive composite table [M,
     `extensive_methods.md` "Reduction settings and their sources"; `register/outside_choices.csv`].
   - `minmu` is 0.1: the baseline's files leave the key out, so the code default applies. The driver had 0.2,
     the Eureka! template value, before it was brought to the baseline.
