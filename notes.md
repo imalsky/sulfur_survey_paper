@@ -152,6 +152,14 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   mostly from the white-light orbit, inside 1 sigma [M]. Worked. Commit `4d06b6b`. Record:
   `records/reduction_checks/rerun_4d06b6b/`.
 
+- **Reductions on the NAS Arm nodes: prepared, not adopted.** The Eureka! 1.4 environment installs on the
+  aarch64 front end with the same 222 pinned versions as the workstation; batman 2.5.3 has no Arm wheel and no
+  source release on PyPI, so it is built from its `v2.5.3` git tag, and Eureka! needs its version passed by hand
+  when its source has no git history. A test transit agrees with the workstation to 8 digits. One node-hour costs
+  18.3 SBU of a GPU allocation [M, one job], and only GPU queues exist there. Verdict: stay on the workstation.
+  CPU time is not what limits the work, a second architecture would need its own known-answer pass, and the
+  driver holds nine machine paths. No reduction was run there.
+
 ## Retrieval: model and priors
 
 - **A grey cloud deck.** Eight fits ran under it. On WASP-39b the deck gave S/O 0.17 x solar against 2.70 under the
@@ -718,8 +726,19 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the two Stage 4 files agree to 1.5e-4 (median 6e-7), and the depth difference follows the difference of the
     baseline terms (correlation +0.93 with c0, +0.86 with c1, -0.82 with c2)
     (`fit_difference_cause_rung0.log`) [M for the numbers, I for the cause].
-  - Owed: the emcee comparison on 12 channels (running), then Stage 3 from the record's Stage 2 files, then raw
-    data. The record covers only 2.2 to 5.3 um; the blue half of the band has no replica yet.
+  - Stage 5, emcee (the record's file with 1500 steps, 500 of them burn-in), every 25th channel: 7 channels
+    finished. Our median depth minus the record's has mean +3.9 ppm, rms 11 ppm, median 0.03 and largest 0.10 of
+    the record's error (median 144 ppm); our error over the record's is 0.98 (0.96 to 1.04)
+    (`compare_fit_rung0_short.log`). So the posteriors agree, and the 23 ppm of the least-squares run is the
+    minimiser's stopping point.
+  - The other 5 of the 12 channels stopped in the least-squares step that Eureka! runs before emcee: batman's
+    non-linear limb-darkening model raised "convergence failure in calculation of scale factor" during a Powell
+    line search. Each failed channel started from the control file's values (ln probability 59,828 for channel
+    75); in the every-channel run the same channel started at 70,952 and converged. Eureka! hands one channel's
+    parameter object to the next (`s5_fit.py`), so a channel's start depends on the channel fitted before it
+    [M for the numbers, I for the cause]. Not rerun: the 7 channels answer the question.
+  - Owed: Stage 3 from the record's Stage 2 files, then raw data. The record covers only 2.2 to 5.3 um; the blue
+    half of the band has no replica yet.
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
