@@ -1,0 +1,72 @@
+# Eureka! 1.4 Control File for Stage 4: Generate Lightcurves, MIRI LRS slitless (draft)
+# Baseline: Zenodo 10055845, Eureka!_ECF_files/S4_wasp39b_transit_lrs.ecf (28 bins of 0.25 um, 5-12 um).
+
+data_format         eureka
+nspecchan           None            # bins come from wave_input
+npixelbins          None
+npixelshift         0
+compute_white       True
+s4_order            None
+wave_min            $white_wave_min # decided: edges of the science bins inside 5.0-10.0 um (baseline 5.0)
+wave_max            $white_wave_max # (baseline 12.0)
+wave_input          $wave_input     # MIRI LRS: the baseline paper's 28 x 0.25 um bins, 5.0-12.0 um (docs/methods.md Data)
+wave_low            None
+wave_hi             None
+allapers            False
+expand              1
+
+# Bad columns: the one automatic rule
+mask_columns        $mask_columns
+mad_sigma           7
+mad_box_width       21
+
+# Drift (recorded, not corrected; baseline values)
+recordDrift         True
+correctDrift        False
+drift_preclip       0
+drift_postclip      100
+drift_range         11
+drift_hw            5
+drift_iref          -1
+sub_mean            True
+sub_continuum       True
+highpassWidth       10
+
+# Sigma clipping of binned light curves: decided 5 sigma (baseline 4)
+clip_unbinned       False
+clip_binned         True
+sigma               5
+box_width           20
+maxiters            20
+boundary            fill
+fill_value          mask
+
+# Limb darkening: decided, ExoTiC-LD Stagger 3D (baseline: external Kipping table, free with prior)
+compute_ld          exotic-ld
+metallicity         $feh
+teff                $teff
+logg                $logg
+minmu               0.1
+exotic_ld_direc     $exotic_ld_direc
+exotic_ld_grid      stagger
+custom_si_grid      None
+exotic_ld_file      None            # None: ExoTiC-LD's own JWST_MIRI_LRS throughput (not yet on disk)
+
+# Not read for this set-up (WFC3 only)
+sum_reads           True
+
+# Diagnostics
+isplots_S4          1
+nplots              None
+vmin                0.97
+vmax                1.03
+time_axis           'y'
+hide_plots          True
+verbose             True
+
+# Project directory
+topdir              $topdir
+
+# Directories relative to topdir
+inputdir            $inputdir
+outputdir           $outputdir

@@ -1,0 +1,88 @@
+# Eureka! 1.4 Control File for Stage 5: Lightcurve Fitting, MIRI LRS slitless (draft)
+# Baseline: Zenodo 10055845, Eureka!_ECF_files/S5_wasp39b_transit_lrs.ecf (NUTS with starry: both removed
+# from Eureka! 1.4, s5_fit.py raises NotImplementedError). Fit set-up follows the decided rules (emcee, batman).
+
+ncpu                $ncpu_fit
+multwhite           False
+allapers            False
+expand              1
+num_planets         1
+skip_channels       []
+wl_groups           None
+
+# Start-of-visit trim: baseline first 9 integrations (file [[None,9]]; paper says 10)
+manual_clip         $manual_clip
+
+fit_par             $fit_par
+fit_method          [emcee]
+run_myfuncs         $run_myfuncs    # batman_tr, polynomial, plus expramp where the white-light BIC rule picks it
+compute_ltt         False
+force_positivity    False
+mutualOccultations  True
+common_mode_file    None
+
+# Limb darkening: fixed at the Stage 4 ExoTiC-LD values
+use_generate_ld     exotic-ld
+ld_file             None
+ld_file_white       None
+recenter_ld_prior   True
+
+spotcon_file              None
+spotcon_file_white        None
+recenter_spotcon_prior    True
+catwoman_fac        None
+catwoman_max_err    1.0
+
+# General fitter
+old_fitparams   None
+
+# lsq (initialisation for emcee, as the G395 recipe)
+lsq_method      Powell
+lsq_tol         1e-6
+lsq_maxiter     None
+
+# emcee
+old_chain       None
+lsq_first       True
+run_nsteps      $nsteps
+run_nwalkers    $nwalkers
+run_nburn       $nburn
+
+# dynesty (not used)
+run_nlive               'min'
+run_bound               'multi'
+run_sample              'auto'
+run_tol                  0.1
+dynesty_checkpoint       False
+dynesty_resume           False
+dynesty_checkpoint_every 600
+old_dynesty_checkpoint   None
+dynesty_maxiter          None
+dynesty_maxcall          None
+run_dynamic              False
+run_nlive_batch          'auto'
+run_pfrac                0.5
+
+# GP (not used)
+kernel_inputs   ['time']
+kernel_class    ['Matern32']
+GP_package      'celerite'
+useHODLR        False
+
+# Plotting
+interp          False
+
+# Diagnostics
+isplots_S5      1
+nbin_plot       None
+testing_S5      False
+testing_model   False
+hide_plots      True
+verbose         True
+
+# Project directory
+topdir              $topdir
+
+# Directories relative to topdir
+inputdir            $inputdir
+outputdir           $outputdir

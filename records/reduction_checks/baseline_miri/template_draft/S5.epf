@@ -1,0 +1,31 @@
+# Stage 5 Fit Parameters, MIRI LRS slitless (draft). Same form as the G395 template.
+# Baseline epf (Zenodo 10055845, S5_wasp39b_transit_lrs_fitpar.epf) fixes t0, inc and a to literature values,
+# fits Kipping LD with N(+-0.1) priors and always fits an exponential ramp, ypos and ywidth: see rows.csv.
+
+time_offset  $time_offset   'independent'
+
+rp           $rp_start      'free'          $rp_rs       0.01         N
+per          $period        'fixed'         $period      1e-5         N
+t0           $t0_rel        $orbit_ptype    $t0_lo       $t0_hi       U
+inc          $inc_value     $orbit_ptype    $inc_lo      $inc_hi      U
+a            $a_value       $orbit_ptype    $a_lo        $a_hi        U
+ecc          0.0            'fixed'         0            1            U
+w            90.            'fixed'         0            180          U
+
+limb_dark   'quadratic'     'independent'
+u1          0.2             'fixed'         0           1           U
+u2          0.2             'fixed'         0           1           U
+
+c0          1.0             'free'          1           0.05        N
+c1          0               'free'          0           0.01        N
+
+# Exponential ramp, added by the driver only where the white-light BIC rule picks expramp
+# (priors of the baseline epf: r0 N(0, 0.1), r1 U(5, 100) per day):
+# r0        0               'free'          0           0.1         N
+# r1        25              'free'          5           100         U
+
+# Trace position and width (NOT CLEAR CUT; baseline epf priors ypos N(0, 0.1), ywidth N(0, 10)):
+# ypos      0.005           'free'          0           0.1         N
+# ywidth    0.005           'free'          0           10          N
+
+scatter_mult 1.1            'free'          1.1         1           N

@@ -475,7 +475,33 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     published spectra, not stage by stage.
   - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
     published) although the 49 per-channel values agree exactly.
-- The driver handles G395H and G395M so far.
+- **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
+  [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
+  `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as
+  figure products (28 channels of 0.25 um, 1770 integrations) and no Stage 3 or Stage 4 output, so only the fit
+  can be matched. Depths are ours minus the record's published Eureka! spectrum.
+  - What the inputs already carry: the first 9 integrations removed, a 4 sigma clip applied (masked points are
+    NaN), and errors already scaled to the scatter (the fitted error multiplier is 0.997 to 1.008).
+  - What could not be reproduced: the record's sampler (NUTS with starry; replaced by batman), and its
+    decorrelation against trace position and width (no such series is published).
+  - `record` (the record's control files as far as Eureka! 1.4 runs them), 20 bins of 5-10 um: mean -24.6 ppm,
+    rms 168 ppm, median 0.42 and largest 2.12 of the published error. The 8 bins past 10 um: mean +565 ppm.
+  - One change at a time from `record`, mean shift over 5-10 um: limb darkening fixed (quadratic, Stagger)
+    -52 ppm; orbit from our own white-light fit +47 ppm; white band of 5-10 um +8 ppm; **no ramp +466 ppm**.
+  - The survey's rule adds the ramp on this visit: BIC(line) - BIC(line + ramp) = 1423 for the white light
+    curve (limit 10; n = 1754).
+  - The survey's settings with the ramp (`ours_ramp`), 5-10 um, against the three published reductions: Eureka!
+    mean -78 ppm, median 0.40, largest 3.07 (the 8.875 um bin); SPARTA -29 ppm, 0.61, 2.06; Tiberius -13 ppm,
+    0.47, 1.81. With one constant removed against Eureka!: offset -60.5 ppm, median 0.57, 1 bin of 20 beyond
+    2 sigma. Without the ramp (`ours`) the spectrum is +377 ppm high, median 2.32.
+  - The single steps do not add up to `ours_ramp`: 56 ppm is left over. Not separated: the period, the priors
+    and start values, and one clipped white-light point.
+  - Past 10 um every setup with a ramp is 520 to 650 ppm above the published Eureka! spectrum on its own light
+    curves (0.6 to 0.9 of its error per bin), and `ours_ramp` is +332 ppm above SPARTA and +767 ppm above
+    Tiberius. The cause is not known. These bins enter no fit.
+  - The 5 sigma clip masks no channel point beyond the record's own 4 sigma masks.
+  - Not done: sampling (the errors of our fit are untested), and every stage before the light curves.
+- The driver handles G395H and G395M so far. It has no ramp term yet: the rule in `methods.md` is not coded.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `docs/reviews/field_audit_prism_nircam.md`], or for the G395H visits of WASP-69b,
   WASP-131b and WASP-63b. HAT-P-1b's exists only as a figure [I].

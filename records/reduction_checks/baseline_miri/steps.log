@@ -1,0 +1,35 @@
+BIC white-light ours: -20090.97  (k 7, n 1754, chi2 with fitted errors 1754.7)
+BIC white-light ours_ramp: -21514.45  (k 9, n 1754, chi2 with fitted errors 1754.0)
+BIC(line) - BIC(line + ramp) = 1423.47; threshold 10: the rule adds the ramp
+
+Table, lsq, ours minus published Eureka!, raw
+setup        change                         white Rp/R* | 20 bins 5-10 um: mean   rms m|z|  M|z| n>2 | 8 bins past 10 um: mean   rms m|z|  M|z| n>2
+record       none                               0.14497 |    -24.6   168.1  0.42  2.12  1 |   +565.2   474.7  0.77  1.43  0
+step_ld      LD fixed, quadratic, Stagger       0.14481 |    -77.0   163.5  0.60  1.55  0 |   +522.2   479.8  0.61  1.54  0
+step_orbit   t0, inc, a from own white fit      0.14525 |    +22.1   175.0  0.40  2.01  1 |   +602.9   469.7  0.80  1.56  0
+step_noramp  no ramp                            0.14652 |   +441.4   228.5  2.64  4.16 14 |   +334.8   654.6  0.71  2.57  1
+step_band    step_orbit + 5-10 um white         0.14571 |    +30.0   161.0  0.32  1.88  0 |   +595.5   469.5  0.79  1.52  0
+ours         survey template, line only         0.14672 |   +376.6   212.1  2.32  3.85 12 |   +352.1   593.4  0.55  2.48  1
+ours_ramp    survey template + ramp             0.14554 |    -78.0   211.2  0.40  3.07  1 |   +650.0   467.2  0.82  1.66  0
+
+Table, lsq, ours minus published Eureka!, one constant offset removed (weighted mean over the 5-10 um bins)
+setup        change                         white Rp/R* | 20 bins 5-10 um: mean   rms m|z|  M|z| n>2 | 8 bins past 10 um: mean   rms m|z|  M|z| n>2
+record       none                               0.14497 |    +11.6   168.1  0.23  1.98  0 |   +601.4   474.7  0.82  1.50  0  (offset -36.2 ppm)
+step_ld      LD fixed, quadratic, Stagger       0.14481 |     +5.5   163.5  0.54  1.51  0 |   +604.7   479.8  0.73  1.67  0  (offset -82.6 ppm)
+step_orbit   t0, inc, a from own white fit      0.14525 |     +8.2   175.0  0.30  2.06  1 |   +589.0   469.7  0.78  1.53  0  (offset +13.9 ppm)
+step_noramp  no ramp                            0.14652 |    +33.4   228.5  0.99  2.39  1 |    -73.2   654.6  0.63  1.68  0  (offset +408.0 ppm)
+step_band    step_orbit + 5-10 um white         0.14571 |    +12.8   161.0  0.34  1.95  0 |   +578.3   469.5  0.76  1.49  0  (offset +17.2 ppm)
+ours         survey template, line only         0.14672 |    +30.7   212.1  0.95  1.75  0 |     +6.3   593.4  0.44  1.72  0  (offset +345.8 ppm)
+ours_ramp    survey template + ramp             0.14554 |    -17.5   211.2  0.57  2.82  1 |   +710.5   467.2  0.91  1.80  0  (offset -60.5 ppm)
+
+Adding up, mean over the 5-10 um bins, ppm: shift = setup mean minus record mean (-24.6)
+  single steps: step_ld -52.4, step_orbit +46.7, step_noramp +466.0
+  step_band minus step_orbit (the band alone): +7.9
+  ld + orbit + band = +2.2  against ours_ramp minus record -53.4; left over -55.6
+  ld + orbit + band + noramp = +468.2  against ours minus record +401.2; left over -67.1
+
+Adding up, mean over the past 10 um bins, ppm: shift = setup mean minus record mean (+565.2)
+  single steps: step_ld -43.0, step_orbit +37.8, step_noramp -230.4
+  step_band minus step_orbit (the band alone): -7.4
+  ld + orbit + band = -12.7  against ours_ramp minus record +84.8; left over +97.5
+  ld + orbit + band + noramp = -243.0  against ours minus record -213.0; left over +30.0
