@@ -171,8 +171,8 @@ be added later:
 - The model is one column at 83 deg at the terminator. It has no H-.
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
-  from a cold start, and the run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
-  0.125 sigma.
+  from a cold start. The run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
+  0.125 sigma, or when under 10 % of the rows effectively carry the comparison.
 
 ### Stellar UV
 
@@ -195,6 +195,8 @@ be added later:
 - Each planet's report gives its abundances, the cold-check numbers and chi-square by instrument.
 - S/O is classed as measured, a limit or unconstrained, from how much the posterior narrows against the prior.
   The thresholds are fixed from the injection tests, before any final run.
+- A fit with MIRI also gives S/O from the part of its own posterior where the Mie cloud is negligible. No
+  second fit without the Mie cloud is run.
 - Three pilots run the whole final path before the other planets: WASP-39b, WASP-80b and WASP-15b.
 
 ## Limitations to state in the paper

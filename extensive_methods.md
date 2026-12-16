@@ -845,6 +845,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
     shift at 0.125 sigma fails 1.4 % of them and finds 93 % of a 0.2 sigma tilt in S/O [M,
     `records/retrieval_method_checks/pre_final_review/mean_shift_sim.out`; the review's own simulation gave
     0.9 % and 94 %]. The percentile shift is still recorded. No run has been through the new check.
+  - It also fails when the reweighting's effective sample size is under 10 % of the certified rows, so that a
+    few rows cannot carry the comparison (the maintainer approved it). On the WASP-39b posterior the share is
+    0.45 at the median and 0.31 at the 1 % point [M, same file].
+  - What it finds: a 0.2 sigma bias in S/O in 95 to 100 % of trials, a 0.1 sigma bias in 15 to 33 % [M, same
+    file]. A 0.1 sigma bias moves the lower S/O bound by about 9 % (the outside review's number).
   - It also fails when more than 15 % of the posterior weight does not certify cold. The shift is taken over the
     rows that do certify, with the same weights on both sides (the maintainer decided) [vulcan-retrieval notes
     "Warm starts"].
@@ -978,6 +983,13 @@ Every planet is fitted with the same model. Its parameters and priors are:
   cold-check numbers, and chi-square by instrument.
 - Chi-square is descriptive, and offsets count as fitted freedom.
 - Each MIRI fit also shows `s_o` against `log10X_mie`, the log of the Mie mass fraction.
+- Each MIRI fit also gives S/O from the posterior rows where the Mie cloud is negligible, with the posterior
+  weight of those rows. The power-law-only model is the Mie model with the Mie mass fraction at its floor, so
+  this replaces the power-law-only fit that the outside review asked for, at no run cost (decided by the
+  maintainer).
+  - The mass fraction below which the Mie cloud is negligible is set per planet by a forward-model check: the
+    largest value at which the cloud changes no bin by more than a small part of its error.
+  - When few rows lie there, the number is noisy, and the report says so with the weight.
 - S/O is classed as measured, a limit, or unconstrained.
   - The class comes from how much the posterior narrows against the prior (variance contraction), read together
     with the posterior weight near each prior edge.
