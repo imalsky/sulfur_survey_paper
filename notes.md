@@ -10,9 +10,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Sample: 13 planets and 26 visits: 17 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
-- Reductions: only G395H and G395M have run. At Stage 3 revision 4, five visits pass their bars: WASP-15b,
-  HAT-P-12b, WASP-166b (offset +38 to +42 ppm, unexplained), HAT-P-30b and WASP-39b. The products of the other
-  visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS
+- Reductions: only G395H and G395M have run. At Stage 3 revision 4, six visits pass their bars: WASP-15b,
+  HAT-P-12b, WASP-166b (offset +38 to +42 ppm, unexplained), HAT-P-30b, WASP-39b and HAT-P-26b. The products
+  of the other visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS
   baseline record is reproduced ("SOSS replica"). PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1022,6 +1022,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   listed from Alderson et al. 2023 is fitted as a step of -0.288 % (NRS1) and -0.256 % (NRS2); it shows at
   11.6 and 3.5 sigma in the trace screen, and no unlisted event passes 3.6 sigma. The static-flag rule masks
   42 of 1440 columns on NRS1 and 54 of 2035 on NRS2.
+- **HAT-P-26b (G395H, 1312/3) from raw data at Stage 3 revision 4: pass** against Gressier et al. 2025
+  (transitspectroscopy, R about 400; 112 and 115 bins) [M, `data/inhouse_reductions/HAT-P-26b/compare.json`,
+  `orbit.json`]: offsets -13.2 and +25.2 ppm, median 0.332 and 0.360 sigma, no bin beyond 2 sigma, error ratios
+  0.873 and 0.896, slopes -47.0 +- 54.0 and -9.3 +- 51.8 ppm/um, shortest chains 40 and 43 autocorrelation
+  times. No tilt event is listed for the visit and none is fitted; the largest unlisted step in the trace
+  screen is 3.5 (NRS1) and 3.6 sigma (NRS2). One published bin a detector, next to the detector gap, is not compared.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
