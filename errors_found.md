@@ -6,14 +6,14 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 
 | # | Where | Error | Size | Changes a result? |
 | --- | --- | --- | --- | --- |
-| 1 | Published WASP-15b spectrum (Eureka!) | Cosmic rays not flagged in the last third of the visit | NRS2 about 70 ppm too deep, with a false slope; NRS1 about 27 ppm | Theirs: details, not the headline. Ours: no |
+| 1 | Published WASP-15b spectrum (Eureka!) | Cosmic rays not flagged in the last third of the visit | NRS2 about 70 ppm too deep, with a false slope; NRS1 at least 27 ppm | Theirs: details, not the headline. Ours: no |
 | 2 | Published WASP-15b spectrum (Eureka!) | Two hot pixels not removed | Two bins about 70 ppm low | Theirs: two bins. Ours: no |
 | 3 | Published WASP-15b files | The control files are not the ones that made the products | 21 to 27 ppm, only through error 1 | No |
 | 4 | Published TOI-1130b table | Errors carry no inflation | Errors 1.38 times too small | Theirs: no (their fit inflates them). A reader of the table: yes |
 | 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Ours: yes, before the repair |
 | 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair |
 | 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
-| 8 | The jwst cosmic-ray step, as most Eureka! files set it | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; in ours being measured | Theirs: yes (error 1). Ours: fixed before any final reduction |
+| 8 | The jwst cosmic-ray step at a high threshold | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; in ours being measured | Theirs: yes (error 1). Ours: open, one rule to choose |
 | 9 | Our first six reductions | Two outlier bins, from errors 5 and 6 | 3.8 and 5.8 sigma | Yes: all six are reduced again |
 | 10 | Our retrieval check | The cold spot-check used too few rows | Its noise was 0.22 sigma against a 0.1 limit | It failed one run for no reason. Larger now, but a review finds it still too noisy on WASP-39b: open |
 
@@ -38,8 +38,9 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   - Their NRS2 depths are 72 ppm too deep in the mean, about 1 of their error bars per bin and 0.8 % of the
     depth [M, full Eureka! fit]. The excess grows to the red: a false slope of about 70 ppm per um across NRS2
     [M, least-squares fit].
-  - Their NRS1 depths are about 27 ppm too deep [M, least-squares fit; the full fit is running].
-  - So NRS2 sits about 45 ppm too high against NRS1.
+  - Their NRS1 depths are at least 27 ppm too deep [M, least-squares fit]. This is a lower bound: our NRS1
+    reference carried part of the same defect (error 8) and is being redone.
+  - So NRS2 sits up to about 45 ppm too high against NRS1.
 - **Does it change their results?** The paper already saw the symptom and could not explain it: a 38 ppm offset
   and a slope on NRS2 between its Eureka! and Tiberius spectra, and a detector offset of 52 +22/-21 ppm preferred
   at more than 3 sigma in its retrieval on the Eureka! spectrum. With that offset fitted, its C/O on the Eureka!
@@ -107,22 +108,27 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 
 ## 8. The cosmic-ray step depends on how the archive cuts the visit into files
 
-- **What:** the cause of error 1, and it is in our runs too. With the threshold of 15 that the WASP-15b files
-  set for NRS1, a hit is flagged only if it is over 93 times the noise in a file of 230 integrations, and over
-  225 times in a file of 225 [M, `sigclip_limit.log`]. Today's archive files are 230, 230 and 225 integrations
-  long. So our NRS1 had 0.0023 of pixels flagged in the first two files and 0.0014 in the last, with the step
-  exactly at the file boundary [M]. At threshold 10 (NRS2) the limit is 13 times the noise and the files agree
-  (0.0039) [M].
-- **Proof:** with the step's other method (each ramp tested alone, no clipping across integrations) NRS1 has
-  0.0051 of pixels flagged in the first file and 0.0051 in the last [M, `scratch/baseline_w15/jump_method`].
-  That is more than twice as many hits as before.
-- **How big:** being measured: a reduction of WASP-15b with the other method on every file is running.
-- **Who else:** any reduction that uses this step at a threshold of 10 or more on files of a few hundred
-  integrations misses cosmic rays, by an amount set by the file length [I]. The same code is in jwst 1.12.2 and
-  2.0.1 [M]. It applies to files of 100 integrations or more; shorter files use the other method.
-- **Changes a result?** Theirs: it is the cause of error 1. Ours: not yet, because no survey reduction is final.
-  The survey needs one cosmic-ray rule that does not depend on the file length. That is a decision
-  (`todo.md`).
+- **What:** the cause of error 1. For a file of 100 integrations or more, the jwst cosmic-ray step clips each
+  pixel across the integrations of that file, with a scatter that holds the hit itself. The smallest hit it can
+  flag is then set by the threshold and by the file length [M, `sigclip_limit.log`, checked against the
+  library call]:
+  - threshold 15: 40 times the noise at 260 integrations, 93 at 230, 225 at 225, and nothing at 223 or fewer;
+  - threshold 10: 13 to 16 times the noise at 165 to 260 integrations, 24 at 120, 100 at 100;
+  - threshold 6 or lower: close to the threshold.
+- **Seen in our own run:** rung 1 used the WASP-15b record's threshold of 15 on NRS1, on today's archive files
+  of 230, 230 and 225 integrations. It flags 0.0023, 0.0023 and 0.0014 of pixels, with the step at the file
+  boundary. With the step's other method (each ramp tested alone; 44 groups a ramp) it flags 0.0051 in the first
+  file and 0.0051 in the last, as often on the trace as off it [M, `jump_method.log`]. At threshold 10 (NRS2)
+  the three files agree at 0.0039 [M].
+- **How big:** being measured: WASP-15b with the other method on every file is running. Until it ends, our
+  NRS1 numbers from raw data carry this defect.
+- **Who else:** of the 60 published Stage 1 control files on disk, three set 15 (WASP-15b NRS1, and two for
+  WASP-17b MIRI); the rest set 4 to 10 or skip the step [M]. TrES-4b and HAT-P-30b, from the same team, set 10
+  and are flagged evenly, as the limit predicts [M]. The same call is in jwst 1.12.2 and 2.0.1 [M, code read].
+- **Changes a result?** Theirs: it is the cause of error 1. Ours: no survey reduction is final. Our template
+  sets 10, where the defect is small for files of 165 integrations or more and grows below that. The survey
+  needs one rule that does not depend on the file length: a decision (`todo.md`), with an outside review
+  running.
 
 ## 9. Our first six reductions: two outlier bins
 

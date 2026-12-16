@@ -13,7 +13,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   WASP-166b (offset +38 to +42 ppm, unexplained), rerun with both repairs, pass. PRISM, NIRCam, MIRI, SOSS: not run.
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
-  removes a constant offset. Open: our own NRS1 cosmic-ray flags drop in the last file.
+  removes a constant offset (NRS2; NRS1 is being redone). The cause is the jwst cosmic-ray step at threshold
+  15: what it flags depends on the length of each file (`errors_found.md` item 8). One rule for the survey is open.
 - Errors found in published reductions, in Eureka! and in our work are listed in `errors_found.md`.
 - Retrieval: interim specs on published spectra. The HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. No run has been through the full-batch cold check, and a review finds that check still

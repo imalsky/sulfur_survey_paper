@@ -249,10 +249,21 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
   - NRS1 from raw data, least-squares depths: -26.6 ppm in the mean (scatter 26.4 ppm, median 0.60 of the
     published error, largest 1.21); in the bar's form 0.20, with a slope of +10.6 ppm/um. Its level after the
     transit is -52.7 +- 4.4 ppm against published. Its full fit is not in yet.
-  - **Open, in our own Stage 1:** our NRS1 flags drop at the last file's first integration (460): 0.0023 of
-    pixels in the first two files, 0.0014 in the third, even across rows. NRS2 is even (0.0037 to 0.0042). The
-    published images show no drop before their own last file. A test with the jump step's other method is
-    running (`scratch/baseline_w15/jump_method`).
+  - **Our NRS1 flags drop at the last file's first integration (460):** 0.0023 of pixels in the first two
+    files, 0.0014 in the third, even across rows. NRS2 is even (0.0037 to 0.0042). The published images show no
+    drop before their own last file.
+  - **Cause** (`sigclip_limit.py`, `sigclip_limit.log`, `jump_method.log`): for a file of 100 integrations or
+    more the jump step clips each pixel across that file's integrations, about the median, with the standard
+    deviation of the same values. A hit of size A on noise s is flagged only if A/s exceeds
+    T / sqrt(1 - T^2 (N - 1) / N^2), for threshold T and N integrations. At T = 15 that is 40 (N = 260), 93
+    (230), 225 (225) and never (N of 223 or fewer). At T = 10 it is 13 to 16 for N of 165 to 260. This gives the
+    step at our file boundary (230 to 225 integrations) and the empty last published file (165 integrations).
+  - With the two-point-difference method (`minimum_sigclip_groups` above N; 44 groups a ramp) NRS1 has 0.0051
+    of pixels flagged in the first file and 0.0051 in the last, 0.0044 on the seven brightest rows and 0.0052
+    away from the trace. The rung with that method on every file is `rung1_twopoint.sh` (running).
+  - The published NRS2 file sets T = 10, which would flag hits above 16 times the noise in a file of 165
+    integrations; its images have none, and its first two files have the same flag rate as NRS1 (0.0029 against
+    0.0030). So NRS2 was probably run at 15 [I].
   - The first rung is now confirmed by the full Eureka! fit, not only least squares: from the published
     images with the 3 sigma clip, NRS1 is +0.1 ppm in the mean (median 0.10 of the published error, largest
     0.51, error ratio 0.99) and NRS2 is -2.7 ppm (0.12, 0.25, 1.00).
