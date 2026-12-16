@@ -39,9 +39,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   (`records/planet_selection/limb_asymmetry/limb.csv`, 51 rows read by hand) found a temperature difference for
   four: HD 209458b about 40 K, WASP-39b 177 +65/-57 K, WASP-94Ab, Kepler-12b. The limit is set at 300 K; any
   value from 200 to 400 K removes the same two. Verdict: WORKED as a rule that removes no third planet, and
-  the maintainer confirmed the 300 K limit. Its weaknesses stay stated: six planets are untested, the published one-column biases do not follow the
-  temperature difference, and a rule on significance or on Fu et al. 2025's index would remove WASP-39b
-  (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
+  the maintainer confirmed the 300 K limit. Its weaknesses stay stated: six planets are untested, the
+  published one-column biases do not follow the temperature difference, and a rule on significance or on Fu
+  et al. 2025's index would remove WASP-39b (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
