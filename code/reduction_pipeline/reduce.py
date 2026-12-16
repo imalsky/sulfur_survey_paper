@@ -26,7 +26,8 @@ import numpy as np
 
 DRIVER = Path(__file__).resolve().parent
 TEMPLATES = DRIVER / "templates"
-PRODUCTS = DRIVER.parents[1] / "data" / "inhouse_reductions"  # one folder per planet
+PAPER = DRIVER.parents[1]
+PRODUCTS = PAPER / "data" / "inhouse_reductions"  # one folder per planet
 LD_PREFETCH_TIMEOUT_S = 900
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
@@ -84,6 +85,7 @@ def load_settings(target: str, detector: str) -> dict:
     s.update(t)
     s.update(dets[detector])
     s["target"], s["detector"] = target, detector
+    s["pub_file"] = str(PAPER / s["pub_file"])
     s["label"] = f"{target.lower().replace('-', '')}_{detector}"
     for e in s["tilt_events"]:
         if set(e) != TILT_EVENT_KEYS or min(e["first_integration"], e["n_removed"]) < 1 or not e["source"].strip():

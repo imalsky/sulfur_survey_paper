@@ -24,8 +24,8 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import (MIN_CHAIN_OVER_TAU, STAGE3_REVISION, chain_over_tau, detectors, load_settings,  # noqa: E402
-                    newest_dir, topdir_of)
+from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_REVISION, chain_over_tau, detectors,  # noqa: E402
+                    load_settings, newest_dir, topdir_of)
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -139,7 +139,7 @@ def main() -> None:
         out["science_files"].append(write_science(target, topdir, det, s["grating"], s["nwalkers"], nkept))
         g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], nkept)
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
-        out["groups"][det] = dict(g, published=s["pub_label"], published_file=s["pub_file"])
+        out["groups"][det] = dict(g, published=s["pub_label"], published_file=os.path.relpath(s["pub_file"], PAPER))
         ax = axes[0, col]
         ax.errorbar(wave, d_pub * PPM, e_pub * PPM, fmt="o", color=INK, ms=MS, elinewidth=0.8, capsize=0,
                     label=f"{s['pub_label']} ({det.upper()})")

@@ -6,7 +6,8 @@
 # tilt_events: mirror tilt events of a visit. Each is the first integration it affects (0-based), the number of
 # integrations removed from there on, and its source. The flux steps at the first one. white_fit.py stops on a
 # step in the trace width or in the white-light residuals that is not listed here.
-# sci_bins: the science grid. pub_file: the published spectrum the pass bar compares with; Stage 4-5 are
+# sci_bins: the science grid. pub_file: the published spectrum the pass bar compares with, as a path from the
+# paper folder (a copy under data/published_spectra/pass_bar_references/, never a retrieval input); Stage 4-5 are
 # run a second time on its bin edges.
 
 [defaults]
@@ -63,9 +64,9 @@ feh = 0.01
 tilt_events = [{first_integration = 270, n_removed = 3, source = "Alderson et al. 2023 (arXiv:2211.10488): a tilt event mid-transit over about 3 integrations; their Eureka! fit removes the three"}]
 pub_label = "Carter et al. 2024 (CM24), G395H R100"
 [WASP-39b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/cm24_wasp39b/G395H_NRS1_R100.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS1_R100.csv"
 [WASP-39b.nrs2]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/cm24_wasp39b/G395H_NRS2_R100.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS2_R100.csv"
 
 [HAT-P-26b]
 program = "1312"
@@ -83,9 +84,9 @@ feh = -0.04
 transit_evidence = "Gressier et al. 2025 PL_TRANMID 2460110.810782 lies inside the visit"
 pub_label = "Gressier et al. 2025, transitspectroscopy, R~400"
 [HAT-P-26b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp26b/G395H_NRS1.csv"
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS1.csv"
 [HAT-P-26b.nrs2]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp26b/G395H_NRS2.csv"
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS2.csv"
 
 [TOI-1130b]
 program = "3385"
@@ -106,9 +107,9 @@ t0_start_bjd = 2460543.0656
 transit_evidence = "x1dints white flux: 2600-3300 ppm dip (b, not c) centred at 2460543.0656 BJD_TDB; Barat et al. 2026 G395H transit of b dated 2460542.5 and SOSS transit of b (obs 4) 2460546.5, one b period later"
 pub_label = "Barat et al. 2026, G395H"
 [TOI-1130b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/G395H_NRS1.csv"
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS1.csv"
 [TOI-1130b.nrs2]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/toi1130b/G395H_NRS2.csv"
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS2.csv"
 
 [WASP-127b]
 program = "2437"
@@ -125,9 +126,9 @@ logg = 4.18
 feh = -0.193
 pub_label = "Fu et al. 2025, G395H"
 [WASP-127b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/wasp127b/G395H_NRS1.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-127b/G395H_NRS1.csv"
 [WASP-127b.nrs2]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/wasp127b/G395H_NRS2.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-127b/G395H_NRS2.csv"
 
 [WASP-96b]
 program = "4082"
@@ -144,9 +145,9 @@ logg = 4.42
 feh = 0.14
 pub_label = "survey file G395H R300"
 [WASP-96b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w96b/G395H_NRS1_R300.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS1_R300.csv"
 [WASP-96b.nrs2]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w96b/G395H_NRS2_R300.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS2_R300.csv"
 
 [HAT-P-12b]
 program = "1281"
@@ -164,7 +165,7 @@ feh = -0.29
 transit_evidence = "Crouzet et al. 2025 PL_TRANMID 2459987.425609 lies inside the visit"
 pub_label = "Crouzet et al. 2025, CASCADe"
 [HAT-P-12b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp12b/G395M_CASCADe.csv"
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/G395M_CASCADe.csv"
 
 [WASP-166b]
 program = "2062"
@@ -182,7 +183,7 @@ feh = 0.19
 transit_evidence = "Mayo et al. 2025 PL_TRANMID 2460326.2213 lies inside the visit"
 pub_label = "Mayo et al. 2025, G395M 0.018 um bins"
 [WASP-166b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w166b/G395M_0p018um.csv"
+pub_file = "data/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv"
 
 [HAT-P-30b]
 program = "3838"
@@ -199,9 +200,9 @@ logg = 4.36
 feh = 0.13
 pub_label = "Claringbold et al. 2026 (arXiv:2601.13104), Eureka! R100"
 [HAT-P-30b.nrs1]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp30b/G395H_NRS1_R100.csv"
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS1_R100.csv"
 [HAT-P-30b.nrs2]
-pub_file = "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/hatp30b/G395H_NRS2_R100.csv"
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS2_R100.csv"
 
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 [[excluded]]

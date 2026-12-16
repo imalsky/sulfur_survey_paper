@@ -102,7 +102,7 @@ def reference_files():
             if isinstance(value, dict):
                 walk(value)
             elif key == "pub_file":
-                found.add(Path(value).resolve())
+                found.add((PAPER / value).resolve())
 
     walk(tomllib.loads((DRIVER / "targets.toml").read_text()))
     return found
