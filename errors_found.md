@@ -1,0 +1,137 @@
+# Errors found
+
+Errors met while building the survey's reductions: in published reductions, in Eureka!, and in our own work.
+Each entry says what is wrong, how big it is, and whether it changes a result. Numbers are tagged [M] measured,
+[E] estimated or [I] inferred. The evidence is in `records/reduction_checks/results.md` under the heading named.
+
+| # | Where | Error | Size | Changes a result? |
+| --- | --- | --- | --- | --- |
+| 1 | Published WASP-15b spectrum (Eureka!) | Cosmic rays not flagged in the last third of the visit | NRS2 about 70 ppm too deep, with a false slope; NRS1 about 27 ppm | Theirs: details, not the headline. Ours: no |
+| 2 | Published WASP-15b spectrum (Eureka!) | Two hot pixels not removed | Two bins about 70 ppm low | Theirs: two bins. Ours: no |
+| 3 | Published WASP-15b files | The control files are not the ones that made the products | 21 to 27 ppm, only through error 1 | No |
+| 4 | Published TOI-1130b table | Errors carry no inflation | Errors 1.38 times too small | Theirs: no (their fit inflates them). A reader of the table: yes |
+| 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Ours: yes, before the repair |
+| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair |
+| 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
+| 8 | Our Stage 1, WASP-15b NRS1 | The last file gets 40 % fewer cosmic-ray flags | Not measured yet | Open |
+| 9 | Our first six reductions | Two outlier bins, from errors 5 and 6 | 3.8 and 5.8 sigma | Yes: all six are reduced again |
+| 10 | Our retrieval check | The cold spot-check used too few rows | Its noise was 0.22 sigma against a 0.1 limit | It failed one run for no reason; fixed |
+
+## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
+
+- **Who:** Kirk et al. 2025 (arXiv:2410.08116), the Eureka! reduction, Zenodo 14779026.
+- **What:** their detector images have no cosmic-ray flags in the last 165 of 685 integrations, on both
+  detectors. Earlier integrations have 0.3 % of pixels flagged [M]. Those 165 integrations are the whole baseline
+  after the transit.
+- **Proof:** over those integrations their images hold 1574 ppm more flux in the aperture than ours, and
+  1565 ppm of it sits in the 0.39 % of pixels that our cosmic-ray step flags [M]. With our cosmic-ray step
+  switched off for the same data, our light curves match theirs after the transit to 8 +- 8 ppm [M].
+- **How big:**
+  - The extraction removes most of the extra flux. What is left makes their baseline after the transit too
+    bright by 148 +- 15 ppm on NRS2 and 53 +- 4 ppm on NRS1 [M].
+  - Their NRS2 depths are 72 ppm too deep in the mean, about 1 of their error bars per bin and 0.8 % of the
+    depth [M, full Eureka! fit]. The excess grows to the red: a false slope of about 70 ppm per um across NRS2
+    [M, least-squares fit].
+  - Their NRS1 depths are about 27 ppm too deep [M, least-squares fit; the full fit is running].
+  - So NRS2 sits about 45 ppm too high against NRS1.
+- **Does it change their results?** The paper already saw the symptom and could not explain it: a 38 ppm offset
+  and a slope on NRS2 between its Eureka! and Tiberius spectra, and a detector offset of 52 +22/-21 ppm preferred
+  at more than 3 sigma in its retrieval on the Eureka! spectrum. With that offset fitted, its C/O on the Eureka!
+  spectrum moves from 0.57 to 0.38 and its metallicity from 41 to 32 times solar; the paper calls neither change
+  significant, and states that its conclusion (metallicity above solar, C/O solar or below) holds on both
+  reductions. So the headline stands; the offset, the slope and the C/O shift on the Eureka! spectrum are what
+  the error explains [I].
+- **Does it change ours?** No. We reduce from the raw data with one processing for the whole visit. Against
+  their spectrum ours then has an offset of -61 ppm on NRS2, and passes the pass bar (median 0.31 sigma after
+  the offset, limit 0.5) [M].
+- **Is it in other published spectra?** Not in the two we could test. TrES-4b's published images, from the same
+  team, are flagged evenly in all files [M]. HAT-P-30b's published light curves mask 1 point of 56,425, and our
+  reduction from raw data matches that spectrum to 13 and 11 ppm [M].
+- Evidence: "WASP-15b baseline, first rung" and "second rung"; `records/reduction_checks/baseline_w15/`.
+
+## 2. Published WASP-15b spectrum: two hot pixels left in
+
+- **What:** two detector columns on NRS1 hold a hot pixel that no flag marks. Their own depths are 6398 and
+  6659 ppm, against 8754 +- 413 ppm for the columns around them [M].
+- **How big:** the bins 3.578-3.614 um and 2.846-2.875 um are about 70 ppm low, 1.6 and 1.0 of the published
+  error [M].
+- **Changes a result?** Two bins of their spectrum. Ours: no; our repair of error 6 removes both.
+
+## 3. Published WASP-15b files: the control files did not make the products
+
+- **What:** the record's files and the paper say a 5 sigma clip of the light curves. The published light
+  curves were clipped at 3 sigma with a box of 5: this reproduces 289 of their 304 masked points on NRS1 and 378
+  of 409 on NRS2 [M]. The NRS2 file also switches on a second clip that the products do not show. The paper says
+  the second limb-darkening coefficient is free in all fits; on NRS2 it is fixed [M].
+- **How big:** the 3 sigma clip against 5 sigma moves the mean depth by 21 to 27 ppm, but only because of
+  error 1. With cosmic rays flagged, the two clips agree to 3 ppm [M].
+- **Changes a result?** No. It cost us time: the spectrum could not be reproduced from the files as written.
+
+## 4. Published TOI-1130b table: errors with no inflation
+
+- **Who:** Barat et al. 2026 (arXiv:2605.02036).
+- **What:** the tabulated errors are the fitted ones. Their own retrieval has a reduced chi-square of 1.9 on
+  them and 1.01 once it fits an inflation, so the errors are about 1.38 times too small [M].
+- **Changes a result?** Theirs: no. Anyone who fits the table as it stands: yes, the fit is over-confident. Our
+  own errors carry the multiplier (1.38 and 1.45) [M].
+
+## 5. Eureka! 1.4: the gain map is cut one pixel off
+
+- **What:** Eureka! cuts the gain map one row and one column away from the science frame. A good pixel then
+  gets its neighbour's gain. The same code is in v0.10 and in the version the WASP-15b and KELT-7b papers used
+  [M]. The developers removed it after release 1.4 (their issue 901).
+- **How big:** it matters where the neighbour is a bad pixel. On WASP-166b two pixels on the trace peak read
+  563 and 591 electrons against about 37,000 around them, in a bin that was 447 ppm too deep (5.8 sigma) [M].
+- **Changes a result?** Ours: yes, in the first reductions. The driver now hands Eureka! the map cut correctly.
+
+## 6. Eureka! 1.4: the outlier test on the median frame does nothing
+
+- **What:** the test that should remove hot pixels from the extraction profile changes no pixel, because a
+  masked pixel turns its row's statistics into NaN [M]. The developers know it (their issue 903).
+- **How big:** an unflagged hot pixel stays in the extraction. On HAT-P-12b one column read 14,729 ppm against
+  about 19,500 ppm around it, and its bin was 628 ppm too shallow (3.8 sigma) [M]. Error 2 is the same effect.
+- **Changes a result?** Ours: yes, in the first reductions. The driver repairs it. The repair is only safe with
+  error 5 repaired too: alone, it made three columns 23 to 39 % noisier [M].
+
+## 7. Eureka! 1.4: the whole-frame background option returns NaN
+
+- **What:** with `bg_deg` below 0 the background is the median of the masked pixels, which is NaN [M]. The
+  WASP-15b record's NRS2 file uses this option, so it cannot run in 1.4 as written.
+- **Changes a result?** No. The survey uses `bg_deg 0`.
+
+## 8. Our Stage 1: the last NRS1 file of WASP-15b gets fewer cosmic-ray flags (open)
+
+- **What:** in our own detector processing, NRS1 has 0.0023 of pixels flagged in the first two files and
+  0.0014 in the last one. The step is exactly at the file boundary [M]. NRS2 is even (0.0039 in all three). The
+  published images are flagged evenly up to their own last file, so the cosmic-ray rate did not fall [M].
+- **How big:** not measured. After the transit our NRS1 light curves lose 2.2 % of their points to the 3 sigma
+  clip, against 0.6 % in the rest of the visit, so some cosmic rays are getting through [M].
+- **Status:** open. A test of the pipeline's other detection method is running. This may be the same fault that
+  left error 1 in the published reduction [I].
+
+## 9. Our first six reductions: two outlier bins
+
+- **What:** HAT-P-12b at 4.160-4.180 um (-3.8 sigma against Crouzet et al. 2025) and WASP-166b at
+  3.465-3.483 um (+5.8 sigma against Mayo et al. 2025), from errors 5 and 6 and from bad columns that Mayo et
+  al. masked by hand [M].
+- **Changes a result?** Yes. All six reductions made before the repairs are stale and are reduced again. With
+  the repairs and the automatic column rule the two bins read 18,684 +- 104 ppm (published 18,811 +- 133) and
+  2861 +- 49 ppm (published 2857 +- 56) [M].
+
+## 10. Our retrieval: the cold spot-check used too few rows
+
+- **What:** the end-of-run check solved 200 posterior rows from a cold start. On WASP-39b one row with two
+  valid chemistry states moved the S/O bound by 0.5 sigma and failed the run; without it the shift was 0.00.
+  The check's own noise was 0.22 sigma against its 0.1 limit [M, vulcan-retrieval notes "Survey: wasp39b_all"].
+- **Changes a result?** No reported number. The check now solves a full batch, about 1484 rows.
+
+## Not explained yet (not known to be errors)
+
+- **WASP-39b MIRI past 10 um** (Powell et al. 2024): the published Eureka! spectrum drops there. The paper's own
+  model fits its Tiberius spectrum at chi-square 14.7 for 28 bins and the Eureka! one at 45.4. The survey fits
+  MIRI from 5.0 to 10.0 um only.
+- **WASP-96b:** our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the published exoTEDRF table. The paper's
+  own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
+- **WASP-166b:** +38 ppm against Mayo et al. 2025. Two replica runs are in hand.
+- **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! takes each band from successive lower bin
+  edges. Found by an outside review; its size is not measured.

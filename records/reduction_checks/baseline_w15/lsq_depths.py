@@ -66,6 +66,14 @@ def report(label: str, det: str, d: np.ndarray) -> None:
     diff = d - depth[rows[det]]
     z = np.abs(diff / error)
     print(f"{label:22s} {det}  {diff.mean() * PPM:35.1f} {diff.std() * PPM:9.1f} {np.median(z):18.3f} {z.max():5.2f}")
+    # The survey's pass bar removes one constant offset per detector and divides by both errors in quadrature;
+    # no error of ours exists here, so the published error stands in for it.
+    weight = 1 / error**2
+    left = diff - np.sum(weight * diff) / np.sum(weight)
+    bar = np.abs(left) / (np.sqrt(2) * error)
+    slope = np.polyfit(centre[rows[det]], left, 1, w=1 / error)[0]
+    print(f"{'':22s}       after one constant offset: median |resid| {np.median(bar):.3f}, beyond 2: {np.mean(bar > 2):.2f},"
+          f" slope {slope * PPM:+.1f} ppm/um")
 
 
 for det in fitted_published:

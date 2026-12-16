@@ -1,0 +1,22 @@
+# Rung 1, both detectors: our Stage 1 from the raw files, the published Stage 2-5 files, one least-squares recipe.
+light curves           det   minus the published table: mean ppm   rms ppm  median |diff|/err   max
+published              nrs1                                  2.3       4.3              0.019  0.26
+                             after one constant offset: median |resid| 0.014, beyond 2: 0.00, slope +0.1 ppm/um
+published              nrs2                                  1.1       1.9              0.017  0.05
+                             after one constant offset: median |resid| 0.012, beyond 2: 0.00, slope +0.4 ppm/um
+ours, shipped          nrs1                                -26.6      26.4              0.604  1.21
+                             after one constant offset: median |resid| 0.200, beyond 2: 0.00, slope +10.6 ppm/um
+ours, shipped          nrs2                                -75.8      46.2              1.022  2.25
+                             after one constant offset: median |resid| 0.302, beyond 2: 0.00, slope -67.5 ppm/um
+ours, shippedsig5      nrs2                                -72.4      44.2              0.906  2.02
+                             after one constant offset: median |resid| 0.291, beyond 2: 0.00, slope -71.1 ppm/um
+nrs1 shipped: transit covers integrations 206-534; ours/published - 1, relative to the level before the transit (ppm, mean over bins +- error)
+  before the transit    206 integrations:     0.0 +-  0.0   (by thirds of the detector: [0.0, 0.0, 0.0])
+  in transit            329 integrations:    -0.9 +-  3.4   (by thirds of the detector: [4.3, 3.0, -9.8])
+  after, segment 2     no integrations
+  after, segment 3      150 integrations:   -52.7 +-  4.4   (by thirds of the detector: [-51.6, -48.6, -57.8])
+  points masked in segment 3: ours 98, published 250; in segments 1-2: ours 100, published 54
+jw03838004001_04102_00001-seg001_nrs1_rateints.fits: 230 integrations, S_JUMP COMPLETE, jwst 2.0.1, jwst_1535.pmap; pixels flagged JUMP_DET 0.00228; integrations with any flag 230
+jw03838004001_04102_00001-seg002_nrs1_rateints.fits: 230 integrations, S_JUMP COMPLETE, jwst 2.0.1, jwst_1535.pmap; pixels flagged JUMP_DET 0.00228; integrations with any flag 230
+jw03838004001_04102_00001-seg003_nrs1_rateints.fits: 225 integrations, S_JUMP COMPLETE, jwst 2.0.1, jwst_1535.pmap; pixels flagged JUMP_DET 0.00135; integrations with any flag 225
+rung1/nrs1/Stage1/S1_2026-12-15_nirspec_WASP-15_nrs1_run1: 685 integrations; 0-519: 0.00217; 520-684: 0.00136
