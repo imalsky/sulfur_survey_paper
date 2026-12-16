@@ -1,7 +1,7 @@
 # todo
 
-Open work for the sulfur survey, in order. Rules are in `methods.md`, errors in `docs/errors_found.md`, methods tried
-in `notes.md`, results in `docs/records/reduction_check_results.md`.
+Open work for the sulfur survey, in order. Rules are in `methods.md`, errors in `errors_found.md`, methods tried,
+results and review findings in `notes.md`.
 
 ## Decisions for you
 
@@ -41,9 +41,9 @@ None open.
     after the in-house spectra pass. One NAS job of about 46 h each.
     They also fix the thresholds of the S/O classes, before any final run.
 9. **The review's should-fix list:** orbit and limb-darkening errors, a pass bar that knows the two reductions
-    share photons, the S/H corner, UV and mass sensitivity, repeats at 3000 samples; and the report line for S/O
+    share photons, the S/H corner, UV and mass sensitivity; and the report line for S/O
     without the Mie cloud.
-    Detail: `docs/reviews/retrieval_reviews.md`.
+    Detail: `notes.md` "Outside reviews".
 10. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b go through the whole final path
     first (own spectra, rebuilt spec, NAS run, cold check, report). Then the other 12. Hard planets need a
     chained resume job.
@@ -54,8 +54,11 @@ None open.
     code switched off (1,247 findings with every rule on). The driver has 116 lint findings and waits until the queue ends, since it must not change while it runs. Proof
     owed with it: the tests, and a Stage 4 rerun on kept Stage 3 output with identical light curves. Then install
     the pre-commit hooks. The shell scripts in `records/` are left as they ran.
-14. **Driver hardening from the review of the fix commits** (`docs/reviews/reduction_reviews.md`), after the
+14. **Driver hardening from the review of the fix commits** (`notes.md` "Outside reviews"), after the
     queue ends: a fixed core count for the cosmic-ray step; no raw-file delete after a failed detector lookup; a
     `.done` marker that is checked against the revision; one queue at a time; a chain statistic that is not
-    finite fails; a test of the edge join that can fail; a seed that also covers emcee's moves, so a fit repeats; the comment in
-    `targets.toml` that names `docs/RECIPE_USED.md` (now `code/docs/RECIPE_USED.md`). For this run, each product is checked by hand first.
+    finite fails; a test of the edge join that can fail; a seed that also covers emcee's moves, so a fit repeats; the comments in
+    `targets.toml` and `reduce.py` that name removed pages. For this run, each product is checked by hand first.
+15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
+    open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen
+    limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Sort each into a fix or a note.

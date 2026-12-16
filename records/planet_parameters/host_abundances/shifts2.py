@@ -1,6 +1,6 @@
 """Host-relative shifts with propagated host errors (dex).
 
-Values typed from primary papers (docs/records/literature.md).
+Values typed from primary papers (extensive_methods.md (What the papers on each planet did)).
 """
 
 import math

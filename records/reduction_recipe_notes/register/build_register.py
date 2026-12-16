@@ -6,7 +6,7 @@ control files this survey follows for that mode (`recipe_files`), the values in 
 worked out from those, unless `decisions.csv` (written by hand, one row per closed or open choice) gives one.
 Choices that no control-file key expresses are in `outside_choices.csv`, also by hand, and are copied through.
 Run with the reduction environment's Python: `python -E -s build_register.py`. It writes `choice_register.csv`
-beside this file and `docs/records/open_choices.md`.
+beside this file; the open choices of a mode are its rows whose status starts with "open".
 """
 
 import ast
@@ -215,7 +215,7 @@ def status_of(
 
 
 def main() -> None:
-    """Build choice_register.csv and docs/records/open_choices.md from the control files and the hand-written rows."""
+    """Build choice_register.csv from the control files and the hand-written rows."""
     cs = load_compare_settings()
     decisions = {}
     with open(HERE / "decisions.csv", newline="") as f:
@@ -304,32 +304,6 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    lines = [
-        "# Open reduction choices",
-        "",
-        "Written by `build_register.py` from `choice_register.csv`. A mode's runs start when it has no row here.",
-        "",
-    ]
-    for mode in MODES:
-        mine = [r for r in rows if r["mode"] == mode]
-        open_rows = [r for r in mine if r["status"].startswith("open")]
-        kinds = collections.Counter(r["status"].split(":")[0] for r in mine)
-        lines += [
-            f"## {mode}",
-            "",
-            f"- {len(mine)} rows: " + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())),
-            "",
-        ]
-        untemplated = [r for r in open_rows if r["status"] == "open: no template for this mode yet"]
-        if untemplated:
-            lines.append(f"- {len(untemplated)} control-file settings wait for this mode's template.")
-        for r in (r for r in open_rows if r not in untemplated):
-            lines.append(
-                f"- {r['stage']} `{r['key']}`: ours `{r['ours']}`, default `{r['eureka_default']}`, recipe "
-                f"`{r['recipe_files']}`, other `{r['other_files']}`. {r['status']}. {r['note']}".rstrip()
-            )
-        lines.append("")
-    (HERE.parents[2] / "docs" / "records" / "open_choices.md").write_text("\n".join(lines))
     print(
         f"{len(rows)} rows; open: "
         + ", ".join(f"{m} {sum(r['status'].startswith('open') for r in rows if r['mode'] == m)}" for m in MODES)

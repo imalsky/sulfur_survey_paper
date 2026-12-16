@@ -1,7 +1,7 @@
 """Tabulate the Stage 1 and Stage 3 settings of the public Eureka! control files by observing mode.
 
 For each setting, print the values the public files use (with the number of visits) beside this survey's
-template value. Run from anywhere: paths are relative to this file. See docs/records/published_records.md
+template value. Run from anywhere: paths are relative to this file. See notes.md (Published records on disk)
 for where the files come from.
 """
 

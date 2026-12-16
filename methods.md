@@ -109,7 +109,7 @@ be added later:
   2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
   then differs from it only where a test shows that its value is defective, or where the paper on a visit
   identifies an event in that visit. WASP-166b (Mayo et al. 2025) is the G395M known answer. The settings are
-  listed in `code/docs/RECIPE_USED.md`.
+  listed in `extensive_methods.md` "Reduction settings and their sources".
 - **Every other mode is built the same way, from one published reduction of that mode.**
   - The baseline supplies what the instrument forces: the detector steps, the windows, the background, the
     correction of 1/f noise, the saturation handling and the integrations trimmed at the start.

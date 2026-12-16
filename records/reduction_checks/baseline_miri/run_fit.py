@@ -11,7 +11,7 @@ usage: run_fit.py RUN_DIR FIT [K N] [--setups=NAME,NAME]
 `record` is the record's Stage 5 control and parameter files as far as Eureka! 1.4 allows. `ours` is the survey's
 rules without a ramp (the draft MIRI control files in template_draft/); `ours_ramp` adds the ramp. The
 `step_*` setups are `record` with one change each. Every difference from the control files is printed as one named
-line. Inputs and gaps: docs/records/reduction_check_results.md, "MIRI: fits of the published light curves".
+line. Inputs and gaps: notes.md (Reduction checks: results), "MIRI: fits of the published light curves".
 """
 
 import ast

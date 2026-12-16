@@ -6,41 +6,43 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 
 ## Docs
 
+This is a paper project. It keeps seven Markdown files, all at the top of the folder, and no others (the
+maintainer's rule):
+
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
-- `methods.md`: the main rules, in at most 5000 words: a changed rule is edited in place, in the
-  same commit as the change. It holds no status list: open work is in `todo.md`.
-- `extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each
-  rule, under the same headings. A new measurement or note goes there, or in the records file its heading names, never into
-  `methods.md`.
-- `docs/errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
+- `methods.md`: the main rules, in at most 5000 words: a changed rule is edited in place, in the same commit as
+  the change. It holds no status list: open work is in `todo.md`.
+- `extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each rule,
+  under the same headings. Its section "Reduction settings and their sources" lists every reduction setting with
+  its source and must match the code in `code/reduction_pipeline/`. "What the papers on each planet did" holds
+  the literature facts a choice rests on. A new measurement or note goes here, never into `methods.md`.
+- `errors_found.md`: every error found in a published reduction, in Eureka! or in our own work: what it is, its
   size, and whether it changes a result. A new one is added when it is measured.
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
-  record is. Search it before trying a method; correct an entry in place.
+  record is. Search it before trying a method; correct an entry in place. It also holds "Reduction checks:
+  results" (each measured check, the first place to look for a number), "Published records on disk" and
+  "Outside reviews".
 - `todo.md`: open work and the decisions waiting for the maintainer, as a short numbered list (one to three lines
   an item).
-- `README.md`: the front page: what the folder is, its layout, and how to run the tests and the reductions.
-- `code/docs/code.md`: how the code is built, its commands and functions, and where each setting is assigned.
-- `code/docs/RECIPE_USED.md`: every reduction setting with its source. It must match the code in
-  `code/reduction_pipeline/`.
-- `docs/records/`: the result tables and source notes behind the rules: `reduction_check_results.md` (first),
-  `recipe_notes.md`, `literature.md`, `published_records.md`, and two pages that scripts write
-  (`open_choices.md`, `jwst_inventory.md`).
-- `docs/reviews/`: each outside review with its brief, left as written: one page per field audit,
-  `reduction_reviews.md` and `retrieval_reviews.md`.
+- `CLAUDE.md`: this file.
 
-Every Markdown file of this project is in git and pushed, `todo.md` included: here this replaces the workspace
-rule that `todo.md` is a local file. A new or changed `.md` file is committed and pushed in the same pass.
+Rules:
 
-Keep the number of Markdown files small: add to an existing page before making a new one. Seven are at the top
-(`CLAUDE.md`, `oracle.md`, `notes.md`, `todo.md`, `README.md`, `methods.md`, `extensive_methods.md`), by the
-maintainer's choice for this project. Pages about the code are in `code/docs/`; every other page is in `docs/`.
-None goes into `data/` or `records/`: a script there writes a table or a log, and its notes go to a page under
-`docs/`. A new outside review is added to the reviews page of its subject, with its brief after it. The only others are readme files that came inside a third-party
-download or clone (under `records/reduction_recipe_notes/public_control_files/`, `records/planet_parameters/
-downloads/`, `data/published_spectra/raw/`) and throwaway files in `scratch/`.
-
-A result or decision is written for public reading: no personal names except cited authors, no machine paths
-outside this workspace, no chat quotes.
+- Create no other Markdown file: no `README.md`, no `docs/` folder, no page in `code/`, `data/` or `records/`.
+  New content goes into one of the seven. This replaces the workspace and global rules on README and `docs/`
+  for this folder. The session-start check flags the layout; the maintainer decided to leave the check as it is.
+- A script writes a table (CSV) or a log, never Markdown.
+- An outside review is not saved as a page. Its findings go into `notes.md` "Outside reviews", each with a verdict
+  (real, settled, wrong or open) and what was done.
+- The pages removed under this rule are in git history: `git show c101fec:<old path>` (`docs/records/`,
+  `docs/reviews/`, `code/docs/`, `README.md`).
+- Every Markdown file is in git and pushed, `todo.md` included: here this replaces the workspace rule that
+  `todo.md` is a local file. A changed `.md` file is committed and pushed in the same pass.
+- The only other Markdown files are readme files that came inside a third-party download or clone (under
+  `records/reduction_recipe_notes/public_control_files/`, `records/planet_parameters/downloads/`,
+  `data/published_spectra/raw/`) and throwaway files in `scratch/`. They are data.
+- A result or decision is written for public reading: no personal names except cited authors, no machine paths
+  outside this workspace, no chat quotes.
 
 ## Where things are
 
@@ -89,9 +91,37 @@ Logs, saved control files and JSON results written before this layout name the o
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Diagnose it and bring the evidence to the
   maintainer; never loosen the bar or swap the reference unasked.
-- A change to a reduction setting is a numerics change: its source goes in `code/docs/RECIPE_USED.md`, it gets one
+- A change to a reduction setting is a numerics change: its source goes in `extensive_methods.md` "Reduction settings and their sources", it gets one
   independent review, and the affected visits are rerun.
 - Untrusted downloads (archives, papers) are unpacked in their own folder and read with `python -I`.
+
+## Code
+
+- Driver steps, run by hand from `code/reduction_pipeline/` with the Eureka! Python `-E -s`: `reduce.py T DET stage
+  {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `compare.py T`;
+  `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]`; `manifest.py MAST_TIMESERIES_CSV`.
+- `reduce.py` refuses any Eureka! release other than `EUREKA_VERSION_REPAIRED`. Stage 5 splits bins over the fixed
+  `S5_NCHUNK` processes with fixed seeds, so results do not depend on the lane's CPUs.
+- `targets.toml` tables merge `[defaults]`, `[defaults.<grating>.<det>]`, `[<Planet>]`, `[<Planet>.<det>]`, later
+  winning; `[[excluded]]` lists visits not reduced, with the reason. Templates hold `$name` placeholders; one with no
+  value is an error. Filled control files are saved in `<Planet>/ecf/`.
+- Constants at the top: `reduce.py` (`STAGE3_REVISION`, bin coverage, chain floor, static-flag rows, tilt step
+  prior); `white_fit.py` (seed, screen limits and window, prior-edge check); `compare.py` (pass bar);
+  `query_mast.py` (parallel downloads, stall limit, smallest science file).
+- `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
+  `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.
+- A rerun after Stage 3 moves the earlier Stage 4-5 products to `<Planet>/superseded_<time>/` first.
+- `manifest.py` and the driver handle G395H and G395M only.
+- Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`; tests
+  `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
+  this folder; a refused case is named and nothing is written for it.
+- Builder settings: `planets.py` (cases, products, source files, Mie material), `spec_template.yaml` (run spec),
+  `vulcan_template.yaml` (chemistry configuration), constants in `build_survey.py` (outlier listing, opacity-grid
+  wavenumber floor with and without MIRI, Tirr prior), `nominal.py` (starting profile), `uv.py` (blackbody tail);
+  system numbers from `records/planet_parameters/`. Nothing in `code/` imports `records/` or `scratch/`.
+- `records/reduction_recipe_notes/register/build_register.py`: run with the Eureka! Python and the CRDS variables;
+  it rebuilds `choice_register.csv`. Lint: Ruff and mypy in `pyproject.toml`, hooks in `.pre-commit-config.yaml`,
+  `tools/check_size_limits.py`.
 
 ## Science rules that are easy to break
 

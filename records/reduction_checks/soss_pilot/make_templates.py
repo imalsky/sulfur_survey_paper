@@ -12,7 +12,7 @@ DEMO = Path("/home/imalsky/tmp/eureka_src/Eureka-1.4/demos/JWST")
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "templates"
 
-AUDIT = "field_audit_soss_miri.md"
+AUDIT = "notes.md (Outside reviews)"
 PATHS = {"topdir": "$topdir", "inputdir": "$inputdir", "outputdir": "$outputdir"}
 
 CHANGES = {
