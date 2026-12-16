@@ -99,6 +99,8 @@ be added later:
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
   for one planet.
+- NIRISS SOSS is reduced with Eureka! if its pilot on WASP-39b and WASP-96b passes the bar against the published
+  spectra. If not, exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits.
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
   abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
   fits it, ours included.

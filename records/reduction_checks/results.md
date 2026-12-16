@@ -208,6 +208,13 @@ The numbers behind methods.md "Results so far". Paths are from the paper folder'
     u2 is free on NRS1 and fixed to the ExoTiC-LD value on NRS2, although the paper says it is free in all fits.
   - Eureka! as shipped is the closest arm. With the gain-map repair the scatter of the depth differences is 13.2
     and 15.6 ppm; with both repairs 17.3 and 17.5 ppm.
+  - **The largest step under the median-frame repair is a real hot pixel in the published reduction**
+    (`repair_bins_nrs1.log`). Two NRS1 bins move by more than 0.6 of the published error: 3.578-3.614 um by
+    +1.6 and 2.846-2.875 um by +1.0.
+    - Subarray column 1861 has a depth of 6398 ppm without the repair, against 8754 +- 413 ppm for the columns
+      around it, in the box spectrum too. The repair removes one third of its flux and the depth becomes 8587 ppm.
+    - Column 770 goes from 6659 to 8416 ppm in the same way.
+    - So the published spectrum is about 70 ppm low in those two bins, and the repair is right there.
   - Eureka! 1.4 has a third defect, met here: `background.fitbg` with `bg_deg` below 0 takes the median of the
     masked pixels, so the background is NaN. The record's NRS2 file uses `bg_deg -1`. The baseline driver restores
     the intended call. The survey driver uses `bg_deg 0` and is not affected.

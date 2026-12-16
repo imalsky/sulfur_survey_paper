@@ -363,6 +363,11 @@ Decisions on the G395H recipe (the maintainer accepted the recommendations):
     mask bad columns by hand instead, and Crouzet et al. 2025 find bad pixels with a running median along rows.
   - The reason to adopt it: a hot pixel that no data-quality flag marks sat on the HAT-P-12b trace and lowered one
     published-grid bin by 3.8 sigma. The repair removes it; the gain repair alone does not.
+  - The baseline visit shows the same: on WASP-15b two unflagged hot-pixel columns (subarray columns 770 and 1861
+    of NRS1) have depths 2000 ppm below their neighbours as shipped, and the repair restores them. The published
+    spectrum is about 70 ppm low in those two bins [M, `records/reduction_checks/baseline_w15/repair_bins_nrs1.log`].
+  - **Decided by the maintainer: both repairs are on.** Against the baseline they add 8 to 14 ppm of scatter per
+    bin on WASP-15b, and the two largest steps are traced to those hot pixels.
   - The reason they go together: on the misplaced gain map, the clip alone made several columns 23 to 39 % noisier.
   - What the safety rests on: `p7thresh` 60. At 10 to 20, a profile that the clip changed can make a column flip
     between two flux levels (issue 903).
