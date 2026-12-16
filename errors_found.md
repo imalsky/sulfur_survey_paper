@@ -13,7 +13,7 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 | 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Ours: yes, before the repair |
 | 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair |
 | 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
-| 8 | Our Stage 1, WASP-15b NRS1 | The last file gets 40 % fewer cosmic-ray flags | Not measured yet | Open |
+| 8 | The jwst cosmic-ray step, as most Eureka! files set it | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; in ours being measured | Theirs: yes (error 1). Ours: fixed before any final reduction |
 | 9 | Our first six reductions | Two outlier bins, from errors 5 and 6 | 3.8 and 5.8 sigma | Yes: all six are reduced again |
 | 10 | Our retrieval check | The cold spot-check used too few rows | Its noise was 0.22 sigma against a 0.1 limit | It failed one run for no reason. Larger now, but a review finds it still too noisy on WASP-39b: open |
 
@@ -26,6 +26,12 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
 - **Proof:** over those integrations their images hold 1574 ppm more flux in the aperture than ours, and
   1565 ppm of it sits in the 0.39 % of pixels that our cosmic-ray step flags [M]. With our cosmic-ray step
   switched off for the same data, our light curves match theirs after the transit to 8 +- 8 ppm [M].
+- **Cause (found):** the pipeline's cosmic-ray step clips each pixel across the integrations of one file, using
+  a scatter that holds the hit itself. So a hit can never stand more than about the square root of the number of
+  integrations above it. With their threshold of 15 and a last file of 165 integrations, no hit can be flagged
+  at all [M, `sigclip_limit.log`: the limit is 40 times the noise at 260 integrations, and infinite at 165].
+  Their files say threshold 10 for NRS2, which would still flag hits; its images have none, so NRS2 was
+  probably run at 15 too [I].
 - **How big:**
   - The extraction removes most of the extra flux. What is left makes their baseline after the transit too
     bright by 148 +- 15 ppm on NRS2 and 53 +- 4 ppm on NRS1 [M].
@@ -99,15 +105,24 @@ Each entry says what is wrong, how big it is, and whether it changes a result. N
   WASP-15b record's NRS2 file uses this option, so it cannot run in 1.4 as written.
 - **Changes a result?** No. The survey uses `bg_deg 0`.
 
-## 8. Our Stage 1: the last NRS1 file of WASP-15b gets fewer cosmic-ray flags (open)
+## 8. The cosmic-ray step depends on how the archive cuts the visit into files
 
-- **What:** in our own detector processing, NRS1 has 0.0023 of pixels flagged in the first two files and
-  0.0014 in the last one. The step is exactly at the file boundary [M]. NRS2 is even (0.0039 in all three). The
-  published images are flagged evenly up to their own last file, so the cosmic-ray rate did not fall [M].
-- **How big:** not measured. After the transit our NRS1 light curves lose 2.2 % of their points to the 3 sigma
-  clip, against 0.6 % in the rest of the visit, so some cosmic rays are getting through [M].
-- **Status:** open. A test of the pipeline's other detection method is running. This may be the same fault that
-  left error 1 in the published reduction [I].
+- **What:** the cause of error 1, and it is in our runs too. With the threshold of 15 that the WASP-15b files
+  set for NRS1, a hit is flagged only if it is over 93 times the noise in a file of 230 integrations, and over
+  225 times in a file of 225 [M, `sigclip_limit.log`]. Today's archive files are 230, 230 and 225 integrations
+  long. So our NRS1 had 0.0023 of pixels flagged in the first two files and 0.0014 in the last, with the step
+  exactly at the file boundary [M]. At threshold 10 (NRS2) the limit is 13 times the noise and the files agree
+  (0.0039) [M].
+- **Proof:** with the step's other method (each ramp tested alone, no clipping across integrations) NRS1 has
+  0.0051 of pixels flagged in the first file and 0.0051 in the last [M, `scratch/baseline_w15/jump_method`].
+  That is more than twice as many hits as before.
+- **How big:** being measured: a reduction of WASP-15b with the other method on every file is running.
+- **Who else:** any reduction that uses this step at a threshold of 10 or more on files of a few hundred
+  integrations misses cosmic rays, by an amount set by the file length [I]. The same code is in jwst 1.12.2 and
+  2.0.1 [M]. It applies to files of 100 integrations or more; shorter files use the other method.
+- **Changes a result?** Theirs: it is the cause of error 1. Ours: not yet, because no survey reduction is final.
+  The survey needs one cosmic-ray rule that does not depend on the file length. That is a decision
+  (`todo.md`).
 
 ## 9. Our first six reductions: two outlier bins
 
