@@ -687,8 +687,9 @@ measured; the HAT-P-30b file has 10).
     that both coefficients stay fixed; an outside review preferred a free u2, with moderate confidence
     (`notes.md` "Outside reviews").
   - In the reductions run so far the law is quadratic, with both coefficients fixed, from ExoTiC-LD on the
-    Stagger 3D grid, at the nearest grid point with no interpolation. The stellar numbers are from the Archive composite table [M,
-    `extensive_methods.md` "Reduction settings and their sources"; `register/outside_choices.csv`].
+    Stagger 3D grid, at the nearest grid point with no interpolation. The stellar numbers are from the Archive
+    composite table [M, `extensive_methods.md` "Reduction settings and their sources";
+    `register/outside_choices.csv`].
   - `minmu` is 0.1: the baseline's files leave the key out, so the code default applies. The driver had 0.2,
     the Eureka! template value, before it was brought to the baseline.
   - Its size: on HAT-P-30b, with the geometry fixed, `minmu` 0.1 against 0.2 moves the bins by a median 0.46
