@@ -395,8 +395,9 @@
     - `poly_wavelength True` on F322W2: the Eureka! template's value and that of every public NIRCam control
       file on disk, within 2.9 nm of the pipeline solution. F444W: checked against the pipeline array and one
       stellar line before its first visit.
-    - The median-frame repair is off on NIRCam, which is Eureka! as released: there it changes the mean by
-      -1.9 ppm and harms one bin by 1.0 sigma. The gain-map repair stays on and changes nothing.
+    - Both Eureka! repairs are off on NIRCam, which is Eureka! as released (`eureka_repairs = false`): the
+      median-frame repair changes the mean by -1.9 ppm and harms one bin by 1.0 sigma, and the gain-map repair
+      changes nothing there (the current gain file is uniform on this detector).
     - Half-widths as the baseline record: 9 (F322W2) and 5 (F444W). The ERS record used 5 on F322W2
       (`errors_found.md` item 11); 5 against 9 is 15 ppm rms.
     - `nfiles` covers every file of the visit (the baseline's 4 and 100): with 1 the median frame comes from
@@ -1467,7 +1468,10 @@ section must match the code in `code/reduction_pipeline/`: a changed setting is 
 commit.
 
 The tables below are the HAT-P-30b known-answer reduction; the survey targets (`queue.sh`) use the same
-settings for G395H with the changes in "Survey reductions" at the end, which also holds the G395M table.
+settings for G395H with the changes in "Survey reductions" at the end, which also holds the G395M table. Each
+other mode (NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS) gets its own table of every setting below "Survey
+reductions", written when its templates are committed. The settings shared by every mode (orbit, error term,
+ramp, start trim, spot windows, limb darkening, bins, pass bar) are in "Survey reductions".
 
 Paths in this section: a bare file name is in `code/reduction_pipeline/`; other paths start at the folder's
 top.
