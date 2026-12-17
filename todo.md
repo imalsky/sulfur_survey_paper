@@ -95,6 +95,7 @@ planets are deleted.
     finite fails; a test of the edge join that can fail; a seed that also covers emcee's moves, so a fit repeats; the comments in
     `targets.toml` and `reduce.py` that name removed pages; a test of the Stage 4 limb-darkening step end to
     end, and the model file's origin saved with each reduction.
+    Until then each product is checked by hand first.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
     open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen
     limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
