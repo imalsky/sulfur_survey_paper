@@ -1033,19 +1033,24 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     and the mean of the columns by itself, so the two arms drop different integrations. On one shared mask per
     bin the rms is 0.004 to 0.012 of a bin error, the largest bin 0.029, and the means are -0.01, +0.10, +0.22
     and +0.40 ppm. The largest single differences fall from -59.5 to -1.1 ppm (HAT-P-12b, 4.99 um), +14.7 to
-    +0.4 (WASP-15b NRS1, 2.85 um) and -34.0 to +2.5 (WASP-15b NRS2, 5.05 um).
+    +0.4 (WASP-15b NRS1, 2.85 um) and -34.0 to +2.5 (WASP-15b NRS2, 5.05 um). In each of these three bins the
+    clip of the mean drops one integration that no column's own clip drops (0 to 2 column points clipped in
+    the whole bin): one integration below 5 sigma in every column, not one bad column.
   - The direct least-squares depths equal the production emcee spectrum to 0.022 to 0.038 of a bin error (rms),
     with errors 1.005 to 1.011 of the production ones.
   - Limits. With a shared orbit, limb darkening and baseline form the model is close to linear in depth, so
     the flux-weighted arm agrees with the direct one to first order by construction: the test checks the order
     of binning and fitting, and the clip. It does not test limb darkening that varies inside a bin (that is
-    the known-answer test of the band integration, "Limb darkening in the driver"), the production sampler on
+    the known-answer test of the band integration, "Limb darkening: model rows per band"), the production sampler on
     single columns, or anything both arms share. The errors assume independent integrations and columns; a
     robust slope error for HAT-P-12b is about 2.8 ppm/um, not 1.65 (an outside review's number). WASP-39b is
     refused: its fit holds a step for a tilt event, which this recipe does not model.
-  - Verdict: WORKED. On these three planets and four detector spectra, fitting the R = 100 light curve gives
-    the depths of fitting columns and binning down: means within 1.5 ppm, no slope, every bin within 0.51 of a
-    bin error, and within 0.03 once the masks are shared. The survey keeps fits at R = 100.
+  - Verdict: WORKED, for G395H and G395M with the survey's fixed limb darkening. On these three planets and
+    four detector spectra, fitting the R = 100 light curve gives the depths of fitting columns and binning
+    down: means within 1.5 ppm, no slope, every bin within 0.51 of a bin error, and within 0.03 once the masks
+    are shared. The survey keeps fits at R = 100. Not shown: the other modes, and free limb darkening, where
+    Carter, May et al. 2024 find 110 +- 29 ppm between the two orders on G395H and 37 +- 27 ppm with fixed
+    coefficients (`extensive_methods.md` "What the papers on each planet did").
 - **PRISM baseline form: line, ramp or quadratic on the record's light curves** (Zenodo 17295045, WASP-39b
   1366/4; least squares only) [M, `records/reduction_checks/baseline_prism/steps/`].
   - White light curve, 20,594 points (`bic_white.log`): BIC(line) - BIC(line + ramp) is 546 with the record's
@@ -2242,7 +2247,8 @@ transfer, sampled everywhere, or other.
   eccentric, and a circular fit changes its depths by 0.013 ppm ("Reduction: light curves and fits").
 - Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. SETTLED by measurement: fits
   of every detector column, binned down, give the depths of the R = 100 fits on four detector spectra (means
-  within 1.5 ppm, no slope, every bin within 0.51 of a bin error; "Bin width"). The survey keeps R = 100.
+  within 1.5 ppm, no slope, every bin within 0.51 of a bin error; "Bin width"). This holds for G395H and G395M
+  with fixed limb darkening; the other modes are not tested. The survey keeps R = 100.
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
   sources (`methods.md` "Limitations to state in the paper").
 - Do not fix the mass, least of all where it is poorly known. Published retrievals are split (22 fix, 14

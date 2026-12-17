@@ -773,6 +773,9 @@ measured; the HAT-P-30b file has 10).
     the official template.
   - The value 5 has not been tested against 60 yet.
 - The bins are at R = 100.
+  - Fitting every detector column and binning the depths down gives the same depths as fitting the R = 100
+    light curve, on four G395 detector spectra with fixed limb darkening: means within 1.5 ppm, no slope
+    (`notes.md` "Bin width").
   - G395H uses the published R = 100 edges of the HAT-P-30b files.
   - G395M and NIRCam use constant R = 100, or native bins where the resolution is below 100.
   - The G395M grid has edge ratio 201/199 from 2.88 um: 58 bins to 5.144 um. Its window is columns 766-2040,
