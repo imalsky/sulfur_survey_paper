@@ -230,8 +230,8 @@ the authors; the replicas follow the files.
 
 - **What:** Eureka! 1.4 builds ExoTiC-LD's model with no `interpolate_type`
   (`eureka/S4_generate_lightcurves/generate_LD.py:102-103`), so ExoTiC-LD 3.2.1 takes its default, the single
-  nearest node (`exotic_ld/ld_computation.py:77`) [M, code read]. The survey sets the Stagger grid
-  (`code/reduction_pipeline/templates/S4.ecf:40`). Stagger has dwarfs only at 4500-7000 K and no node above solar
+  nearest node (`exotic_ld/ld_computation.py:77`) [M, code read]. The survey first used the Stagger grid,
+  as the BOWIE-ALIGN reductions do. Stagger has dwarfs only at 4500-7000 K and no node above solar
   M/H: WASP-80 (4143 K) and TOI-1130 (4360 K) get the 4500 K node, and nine hosts sit 0.01 to 0.26 dex above the
   grid [M, `records/reduction_checks/ld_grids/coverage.log`]. Interpolation would not help: no Stagger cuboid brackets 14 of the 15
   hosts.
@@ -244,8 +244,9 @@ the authors; the replicas follow the files.
   - HAT-P-12b SOSS order 2: largest bin -166 ppm (1.75 errors), mostly the node offset.
   - G395H and G395M visits: HAT-P-30b mean -46 ppm (largest 0.95 error); every other one 29 ppm or less in mean.
     TOI-1130b: under 6 ppm (shallow transit).
-- **Changes a result?** Ours: the G395 spectra, no more than about one bin error. WASP-80b and HAT-P-12b SOSS,
-  yes if Stagger is kept: those visits are not yet reduced. Open: `todo.md` item 2 owns WASP-80b only.
+- **Changes a result?** Ours: the G395 spectra made with Stagger, no more than about one bin error. The
+  survey now uses MPS-ATLAS set 1 interpolated to each host, and those spectra are refitted. WASP-80b and
+  HAT-P-12b SOSS are reduced with the new rule only.
 
 ## 13. Old CRDS NIRSpec bad-pixel masks leave one hot pixel per detector unflagged
 
@@ -380,6 +381,29 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
 - **Changes a result?** Theirs: a tilt of about -13 ppm/um over 2.9-5.2 um, against bin errors near 54 ppm.
   Ours: no; the survey holds the coefficients at the model. It is two fifths of the slope between the two
   spectra (`notes.md` "WASP-166b offset ladder").
+
+## 18. ExoTiC-LD treats the coarse rows of its MPS-ATLAS grids as points, and takes one row for a narrow bin
+
+- **Who:** ExoTiC-LD 3.2.1 (`exotic_ld/ld_computation.py`, `_integrate_I_mu`), the limb-darkening code that
+  Eureka! 1.4 calls, with the MPS-ATLAS grids it ships.
+- **What:** an MPS-ATLAS file has 1221 wavelength rows, and each is the mean intensity of one opacity interval
+  (0.02 um wide from 3.2 to 6.4 um; Kostogryz et al. 2022, 2023). ExoTiC-LD keeps the rows strictly inside a
+  bin and integrates between them as points, so the bin outside its first and last row is left out. With
+  fewer than two rows it takes the row nearest the bin's centre, with no warning. A bin at R = 100 near 3 to
+  5 um holds 1 to 4 rows; a row on a stellar hydrogen line then stands for the whole bin.
+- **Proof:** a known answer made from a finely sampled model (a Stagger node, about 200 rows a bin) averaged
+  over the MPS-ATLAS intervals, on the science bins of ten G395 visits. The depth error is 0.04 to 4.4 ppm
+  rms per detector; the largest bin is 19.6 ppm (HAT-P-30b at 3.29 um, one row on Pfund delta, impact
+  parameter 0.86). Of 564 science bins, 42 hold one row; of 961 bins on the published grids, 481 hold one and
+  143 hold none [M, `records/reduction_checks/ld_grids/band_rows/`; `notes.md` "Limb darkening: model rows per
+  band"]. An outside review recomputed the test by its own route and found the same sizes.
+- **Limits:** the truth is a model, not a star, and the orbit is held fixed. Two other integrations lower the
+  largest bin to 8 ppm, but one is worse in the SO2 band, so this is a limit of a coarse grid more than a
+  wrong formula.
+- **Changes a result?** Ours: not in the SO2 band (3.1 ppm at most). One bin of HAT-P-30b carries up to 20 ppm,
+  0.4 of its error. The survey keeps ExoTiC-LD's integration and refuses a bin far from every row. Any
+  published spectrum fitted with fixed ExoTiC-LD coefficients from MPS-ATLAS at R = 100 or finer has the
+  same term; it is not measured on any.
 
 ## Not explained yet (not known to be errors)
 

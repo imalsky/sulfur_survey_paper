@@ -1,0 +1,1350 @@
+                                              Astronomy & Astrophysics manuscript no. kostogryz                                                                                     ©ESO 2022
+                                              July 4, 2022
+
+
+
+
+                                                                                               Stellar limb darkening.
+                                                A new MPS-ATLAS library for Kepler, TESS, CHEOPS, and PLATO⋆ passbands
+                                               N. M. Kostogryz1 ,⋆⋆ , V. Witzke1 , A. I. Shapiro1 , S. K. Solanki1, 2 , P. F. L. Maxted3 , R. L. Kurucz4 , and L. Gizon1, 5, 6
+
+                                                    1
+                                                        Max-Planck-Institut für Sonnensystemforschung, Justus-von-Liebig-Weg 3, 37077 Göttingen, Germany
+                                                    2
+                                                        School of Space Research, Kyung Hee University, Yongin, Gyeonggi, 446-701, Republic of Korea
+                                                    3
+                                                        Astrophysics group, Keele University, Keele, Staffordshire ST5 5BG, UK
+arXiv:2206.06641v2 [astro-ph.SR] 1 Jul 2022
+
+
+
+
+                                                    4
+                                                        Center for Astrophysics | Harvard & Smithsonian , 60 Garden Street, Cambridge, MA 02138, USA
+                                                    5
+                                                        Institut für Astrophysik, Georg-August-Universität Göttingen, Friedrich-Hund-Platz 1, 37077 Göttingen, Germany
+                                                    6
+                                                        Center for Space Science, NYUAD Institute, New York University Abu Dhabi, PO Box 129188, Abu Dhabi, UAE
+
+
+
+                                                                                                                 ABSTRACT
+
+                                                    Context. The detection of the first exoplanet paved the way into the era of transit photometry space missions with a revolutionary
+                                                    photometric precision that aim at discovering new exoplanetary systems around different types of stars. With this high precision, it
+                                                    is possible to derive very accurately the radii of exoplanets which is crucial for constraining their type and composition. However, it
+                                                    requires an accurate description of host stars, especially their center-to-limb variation of intensities (so called limb darkening) as it
+                                                    affects the planet-to-star radius ratio determination.
+                                                    Aims. We aim at improving the accuracy of limb darkening calculations for stars with a wide range of fundamental parameters.
+                                                    Methods. We used the recently developed 1D Merged Parallelised Simplified ATLAS (MPS-ATLAS) code to compute model atmo-
+                                                    sphere structures and to synthesize stellar limb darkening on a very fine grid of stellar parameters. For the computations we utilised
+                                                    the most accurate information on chemical element abundances and mixing length parameters including convective overshoot. The
+                                                    stellar limb darkening was fitted using the two most accurate limb darkening laws: the power-2 and 4-parameters non-linear laws.
+                                                    Results. We present a new extensive library of stellar model atmospheric structures, the synthesized stellar limb darkening curves,
+                                                    and the coefficients of parameterized limb-darkening laws on a very fine grid of stellar parameters in the Kepler, TESS, CHEOPS,
+                                                    and PLATO passbands. The fine grid allows overcoming the sizable errors introduced by the need to interpolate. Our computations
+                                                    of solar limb darkening are in a good agreement with available solar measurements at different view angles and wavelengths. Our
+                                                    computations of stellar limb darkening agree well with available measurements of Kepler stars. A new grid of stellar model structures,
+                                                    limb darkening and their fitted coefficients in different broad passbands is provided in online tables (CDS).
+                                                    Key words. Stars: atmospheres – Methods: numerical
+
+
+
+                                              1. Introduction                                                             planet. The amplitude of the flux drop can be used to determine
+                                                                                                                          planet-to-star radius ratio, which is one of the most important
+                                              The discovery of the first exoplanet orbiting a solar-type star             parameters for characterizing an exoplanet. The transit method
+                                              (Mayor & Queloz 1995) has led to a rapid development of                     is also used to study atmospheres of exoplanets using transit
+                                              various new methods for planet detection and characteriza-                  spectroscopy, i.e., by simultaneously observing transits at several
+                                              tion. By now more than 3000 exoplanets have been discov-                    wavelengths. If the exoplanet has an atmosphere, the apparent
+                                              ered and confirmed (see Exoplanet Orbit Database1 (EOD)).                   size of the planet appears larger at wavelengths where stellar ra-
+                                              One of the most efficient ways of detecting exoplanets is of-               diation is effectively absorbed or scattered by the planetary atmo-
+                                              fered by the transit method (Charbonneau et al. 2000), which                sphere (see, e.g., Seager & Sasselov 2000; Brown 2001). Conse-
+                                              became particularly useful together with the high-precision pho-            quently, studying the dependence of the apparent planetary ra-
+                                              tometry made possible by space telescopes such as CoRoT                     dius on wavelength allows constraining the chemical composi-
+                                              (Baglin & Fridlund 2006), Kepler (Borucki et al. 2010), TESS                tion of the planet’s atmosphere. The determination of planetary
+                                              (Ricker et al. 2015), and CHEOPS (Cessa et al. 2017). The tran-             radius from transit measurements is one of the most important
+                                              sit photometry method aims at detecting periodic drops in the               tasks in transit photometry and spectroscopy. Such a determina-
+                                              stellar flux due to the partial occultation of the stellar disk by the      tion requires accurate knowledge of center-to-limb variation of
+                                                                                                                          stellar intensity (hereafter, limb darkening) since it defines the
+                                               ⋆
+                                                 This work is not an official PLATO mission deliverable                   shape of the transit light curve and affects its depth.
+                                              ⋆⋆
+                                                 e-mail: kostogryz@mps.mpg.de
+                                              1
+                                                http://exoplanets.org
+
+                                                                                                                                                                     Article number, page 1 of 18
+                                                 A&A proofs: manuscript no. kostogryz
+
+     High-precision photometric measurements have shown that          Table 1: Grid of stellar parameters for which we compute 1D
+the present treatment of limb darkening is not sufficiently           models and limb darkening.
+accurate and leads to systematic errors in the derived pa-
+rameters of the exoplanets (e.g., Espinoza & Jordán 2016;                            Parameter       Range        Sampling
+Morello et al. 2017a; Maxted 2018). Typically, limb darken-                          [M/H]        −5.0 to −2.5      0.5
+ing is represented by rather simple laws, such as a linear                                        −2.5 to −1.0       0.1
+law (Schwarzschild 1906), a quadratic law (Kopal 1950), a                                          −1.0 to 0.5      0.05
+square-root law (Diaz-Cordoves & Gimenez 1992), a power-2                                           0.5 to 1.5      0.1
+law (Hestroffer 1997), and a four-coefficients law (Claret 2000)                     T eff [K]    3500 to 9000      100
+so that when modeling the transit light curves limb darkening                        log g          3.0 to 4.0      0.5
+is parameterized by some set of coefficients. Ideally, these co-                                    4.2 to 4.7      0.1
+efficients should be constrained by the stellar modelling. Con-                                        5.0
+sequently, many libraries of limb darkening coefficients cover-
+ing a wide range of effective temperatures (T eff ), surface grav-
+ity (log g), and metallicities (M/H) have been produced (e.g.,        2. Model atmospheres
+Claret 2000; Sing 2010; Claret & Bloemen 2011; Magic et al.           To compute the limb darkening in different broad-band pass-
+2015) using various radiative transfer codes, e.g., ATLAS             bands, we first compute 1D plane-parallel model atmospheres
+(Kurucz 1993), NextGen (Hauschildt et al. 1999), PHOENIX              on a grid of fundamental stellar parameters, namely effective
+(Husser et al. 2013), MARCS (Gustafsson et al. 2008), and             temperature (T eff ), metallicity (M/H), and surface gravity (log g)
+STAGGER (Magic et al. 2013). However, the limb-darkening              that is a lot finer than previous model atmosphere grids. In Ta-
+parameters diverge between different libraries and often lead         ble 1 we summarize the properties of our grid of stellar mod-
+to an inadequate quality of fits to the observed transit profiles     els. It covers the stellar parameters of most of the known ex-
+(Csizmadia et al. 2013). First, this can be due to errors in limb-    oplanet host stars (see EOD 2 ) which are mainly dwarfs and
+darkening coefficients introduced by interpolation from the grid      sub giants of spectral types M–F. In Figure 1 we compare our
+of stellar parameters used in these libraries to the actual stellar   grid of stellar models on metallicity and effective temperature
+fundamental parameters. Second, available stellar calculations        to other two grids which are widely used by the community:
+may not treat mechanisms affecting limb darkening sufficiently        PHOENIX (Husser et al. 2013) and MARCS (Gustafsson et al.
+accurately, e.g., convection (Pereira et al. 2013; Chiavassa et al.   2008). Clearly, our grid covers the largest range of metallic-
+2017) or magnetic activity (Csizmadia et al. 2013). Therefore,        ities with a finer sampling than the other grids. In particular,
+limb-darkening coefficients are often left as free parameters in      in the range of metallicities of all known stars with exoplanets
+a least-squares fit to observed light curves (e.g., Southworth        (M/H = [−1.0 : 0.5], see EOD) it has a particularly fine sam-
+2008; Claret 2009; Cabrera et al. 2010; Gillon et al. 2010;           pling of 0.05. In effective temperatures our grid covers a simi-
+Csizmadia et al. 2013; Maxted 2018). While this method usually        lar range and has the same temperature step as the PHOENIX
+leads to a good quality fit to observed transit profiles, it intro-   models but with 100 K has only half the temperature step of the
+duces additional free parameters, resulting in possible biases and    MARCS models which have a larger stepping (200 K) for mod-
+degeneracies in the returned planetary radii (Espinoza & Jordán       els with T eff > 4000 K. In surface gravity, we have also a better
+2015; Morello et al. 2017b). The way to reduce these biases and       sampling than the other grids, especially in the range of log g of
+reliably determine planetary radii is to improve theoretical com-     most known stars (log g = [4.0 − 5.0]). Despite the surface grav-
+putations of stellar limb darkening.                                  ity has a small effect on stellar limb darkening, such a fine grid
+     With this work, we start our effort in producing a new li-       of model atmospheres might be useful for other purposes, e.g.
+brary of stellar limb darkening. Namely, we employ the recently       for calculations of center-to-limb variation of polarization (see,
+developed 1-D Merged Parallelised Simplified ATLAS (MPS-              e.g Kostogryz & Berdyugina 2015).
+ATLAS, Witzke et al. 2021) code to create a grid of model atmo-            For the grid of stellar parameters, we compute stellar models
+spheres and the corresponding limb darkening for a wide range         using the MPS-ATLAS code. This code is based on the ATLAS9
+of stellar fundamental parameters, utilizing most accurate infor-     (Kurucz 1993) and DFSYNTHE (Castelli 2005; Kurucz 2005)
+mation on stellar abundances and mixing lengths. The code has         codes, which were merged into MPS-ATLAS. MPS-ATLAS is
+been intensively tested against solar and stellar observations and    also an extension of these codes, e.g., in its ability to treat op-
+incorporates improved molecular and atomic data. It is substan-       timum ODFs (Cernetic et al. 2019). The parallelization of the
+tially faster in compare to other available codes, allowing us to     code allows performing computation much faster. Moreover,
+calculate limb darkening on a very fine grid of stellar parameters    it was made more flexible and user-friendly. MPS-ATLAS in-
+and reduce potential errors in interpolation.                         cludes treatment of the convection described by the mixing-
+     This work is organized as follows. In Section 2 we describe      length theory of turbulent transport (Böhm-Vitense 1958), and
+the computations of stellar model atmospheres on a grid of fun-       parameterized by the mixing-length parameter α. This parame-
+damental stellar parameters. We note that while the main goal         ter characterizes the efficiency of energy transport in the atmo-
+of this paper is accurate calculations of the limb darkening, we      sphere. It also allows the convective material to overshoot when
+also provide the grids of stellar atmospheric models which can        computing the model atmosphere.
+be used for a large range of applications. The synthesis of stel-          The line blanketing, which is very important in the construc-
+lar spectra and their convolution with different passbands is pre-    tion of model atmospheres, is taken into account by using the
+sented in Section 3. Section 4 describes the derivation of coeffi-    opacity distribution function (ODF) approach (Carbon 1984).
+cients for several limb-darkening laws. We compare our calcula-       We computed ODFs using more than 100 million of atomic and
+tions to solar (Neckel & Labs 1994) and stellar (Maxted 2018)         molecular transitions from Kurucz (2005). The line shape was
+observations as well as to various available libraries of limb        approximated by the Voigt profile using a micro-turbulent veloc-
+darkening in Section 5. Finally, in Section 6 we summarize our
+                                                                      2
+results and briefly describe the outlook.                                 http://exoplanets.org
+
+Article number, page 2 of 18
+                                                    N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+                                                                                 Table 2: Chemical abundances and mixing-length parameters
+                                                                                 used in our sets of stellar models
+           12000                                                     a)
+                                                                                                 sets      chemical         mixing-length
+           10000                                                                                          abundances        parameter (α)
+                                                                                                 set 1        1                 1.25
+             8000
+                                                                                                 set 2        2             0.93 to 2.23†
+ Teff, K
+
+
+
+
+             6000
+                                                                                 Notes. (†) The α values are taken from Viani et al. (2018) for various
+             4000                                                                fundamental stellar parameters and normalized to the solar value of
+             2000
+                                                                                 α⊙ = 1.25 .
+                    −4    −3        −2        −1        0       1
+                                                                                 References. (1) Grevesse & Sauval (1998); (2) Asplund et al. (2009).
+             9000                                                     b)
+
+             8000
+             7000                                                                Table 2 we summarize the description of different sets of stellar
+             6000                                                                model grid computations.
+   Teff, K
+
+
+
+
+             5000
+             4000
+             3000
+                                                                                                                  logg = 4.5               MH=0.0
+                    −5   −4    −3        −2        −1       0    1
+                                          [M/H]                                                                                            MH=-0.5
+                                                                                        1.6                                                MH=0.5
+
+
+Fig. 1: Representation of metallicity and effective temperature                         1.4
+grids. Black dots show the grid from this paper. Blue dots de-
+pict the MARCS grid from Gustafsson et al. (2008) and red dots
+                                                                                    α
+
+
+
+
+represents the PHOENIX grid from Husser et al. (2013).                                  1.2
+
+
+                                                                                        1.0
+ity of 2 km/s (see Kurucz 2005; Witzke et al. 2021). The contin-
+uum opacity is calculated taking into account contributions from
+both absorption and scattering processes. For the continuum ab-
+sorption we consider free-free and bound-free transitions in H− ,                             4000       5000   6000           7000     8000     9000
+                                                                                                                  Teff, K
+H , He, He− , C, N, O, Ne, Mg, Al, Si, Ca, Fe, the molecules
+CH, OH and NH, and their ions. For the scattering contribution
+                                                                                 Fig. 2: Mixing-length parameter dependence on stellar effec-
+we include electron scattering and Rayleigh scattering on HI,
+                                                                                 tive temperature for three values of metallicities (M/H =
+HeI, and H2 . A more detailed description of all physical pro-
+                                                                                 [−0.5, 0.0, 0.5]) and a surface gravity of log g = 4.5. The so-
+cesses and numerical schemes applied in MPS-ATLAS is given
+                                                                                 lar mixing-length parameter (α⊙ = 1.25) is taken from Kurucz
+in Witzke et al. (2021).
+                                                                                 (1993). Different colors correspond to different metallicities, as
+    In addition to the grid of fundamental parameters there are                  described in the legend. Dashed horizontal lines show the α val-
+two further important inputs to our simulations, namely chemical                 ues that are used in computations outside the region of effective
+composition and mixing-length parameters. The previous grid of                   temperatures for which the mixing-length behavior was derived
+ATLAS9 model atmospheres by Castelli & Kurucz (2003) was                         by Viani et al. (2018).
+computed utilising Grevesse & Sauval (1998) abundances and
+prescribing a mixing-length parameter of α = 1.25 for all com-
+puted atmospheres. As MPS-ATLAS is based on the ATLAS9                               To compute a model atmosphere, the MPS-ATLAS code
+code we first present the set of models with the same abun-                      takes an initial starting model and iterates it until radiative equi-
+dances and mixing-length parameter. Hereafter, we call this set                  librium (RE) is satisfied. We note that in the upper convection re-
+of models as “set 1”. Our second set of models (“set 2”) is based                gion, MPS-ATLAS allows the model to deviate from RE due to
+on more recent chemical abundances (Asplund et al. 2009). For                    convection and overshooting (see details in Witzke et al. 2021).
+set 2 we also accounted for the dependence of the mixing-length                  The model is converged if the maximum relative temperature
+parameter on stellar fundamental parameters (T eff , M/H, and                    deviation at each point in the atmosphere is less than 10−5 or
+log g) using an approximation on α/α⊙ derived by Viani et al.                    until it reaches the maximum number of iterations, which is
+(2018) from asteroseismic measurements of about 450 stars in                     set to 1000. The latter case happens rarely and mostly for hot
+the range of stellar parameters of 4500 K ≤ T eff ≤ 7000 K,                      metal-rich stars. For comparison, we note that ATLAS9 models
+−0.7 ≤ M/H ≤ 0.5, and 3.3 ≤ log g ≤ 4.5. We scaled these                         by Kurucz (1993) and Castelli (2005) are computed considering
+dependencies to α⊙ = 1.25 (as proposed by Kurucz 1993). In                       only 15 iterations. For the set 1 of models, we take starting mod-
+Figure 2 we present an example of α dependence on stellar ef-                    els with the closest fundamental parameters from the ATLAS9
+fective temperature for three different values of metallicity and                grid. For the set 2 of models grid, the starting model is taken
+the same surface gravity (log g = 4.5). We do not extrapolate α                  from the set 1 with the corresponding fundamental parameters.
+outside the ranges of stellar parameters for which the relation-                 We note, however, that change of the starting model does not
+ship was derived, but take the boundary value as a constant α for                affect the final model atmosphere structure (but might strongly
+all models outside the range (the dashed lines in Figure 2). In                  affect the number of iterations needed to reach the convergence).
+                                                                                                                               Article number, page 3 of 18
+                                                  A&A proofs: manuscript no. kostogryz
+
+     In Figure 3 we present an example of the temperature struc-       h is the Planck constant and c is the speed of light. This transfor-
+tures computed for the set 1 of model atmospheres. To illustrate       mation strongly affects the spectral profile of emergent intensity
+how the temperature stratification depends on different stellar pa-    in broad-band passbands.
+rameters, i.e., effective temperature, surface gravity, and metal-         In Figure 4 we present the transmission curves of the (broad)
+licity, we fix two of them and vary the third. Figure 3 shows          passbands considered in this paper together with the example
+that increasing the T eff shifts the entire structure to higher tem-   of limb darkening curves in these filters for a solar analog with
+peratures, but also produces some changes in the details of the        M/H = 0.0, T eff = 5800 K, log g = 4.5. We note that for the
+stratification. The effect of metallicity on temperature structures    PLATO passband we used the preliminary transmission curve
+is different. For a fixed effective temperature, metal-poor stars      published by (Marchiori et al. 2019), which may change in fu-
+have smaller opacities and therefore require a smaller tempera-        ture. Figure 4 shows that the limb darkening in Kepler, CHEOPS,
+ture gradient in order to transport the same energy through the at-    and PLATO are very close to each other, with some small devi-
+mosphere (middle panel in Figure 3). Vice versa, metal-rich stars      ation at the limb in the PLATO passband, while limb darkening
+have larger opacities and thus steeper temperature gradients. The      in the TESS passband deviates substantially for the same target.
+surface gravity does not affect the model structure computation,       The deviations in the TESS passband are because it is shifted
+except for small effects in the region where convection and over-      to longer wavelengths and transmits stellar radiation in the near-
+shooting play a role. We note that we allow the convective ma-         infrared region cutting all the radiation below 600 nm (see left
+terial to overshoot up to one pressure scale height for almost all     panel in Fig. 4).
+models except of some models with low effective temperatures               We utilise the ODFs to calculate the specific inten-
+and low metallicities, where we suppress overshoot to avoid di-        sity, I(λ, µ), in Eq. 1. While the ODFs approach has
+vergence in iterations of model atmosphere structures. The en-         been routinely used in calculating grids of limb darkening
+ergy influx brought by the overshoot causes a decrease of the          (e.g., Claret & Bloemen 2011), there have been concerns that
+temperature gradient. It is visible as a bump at τRoss ≈ 1 (where      its performance might deteriorate for cool metal-rich stars
+τRoss is the Rosseland optical depth) in the atmospheric temper-       (Ekberg et al. 1986). In Appendix A we introduce a modifica-
+ature structures of stars with T eff & 6000 K. For the same stars at   tion of the ODFs setup for cool metal-rich stars which leads
+τRoss ≈ 10 another decrease of temperature gradient caused by          to a more accurate spectral synthesis. We tested limb darkening
+hydrogen ionization happens and becomes prominent as a sec-            profiles calculated with the ODFs approach against those calcu-
+ond bump in the temperature structure.                                 lated utilising spectral calculations with high-spectral resolution
+     The two sets of stellar model atmospheres are uploaded as         (R=500’000) and show that our setup allows a very accurate cal-
+online material of this paper (in CDS). In addition to model           culations of limb darkening.
+structures, the uploaded files also contain information about              In the online tables (CDS) we provide the absolute value of
+chemical composition, convection, and overshoot parameters as          intensity at the disk center and the center-to-limb intensity nor-
+well as maximum temperature alteration at the last iteration           malized to the disk-center intensity for 24 disk positions in dif-
+(which is 10−5 in most cases but can be larger for a couple of         ferent passbands for two sets of our grid. We present an example
+models if 1000 iterations were not enough for convergence). In         of the table in Appendix E.
+the Appendix D, we describe an example of a model structure
+with all additional parameters we provide.
+                                                                       4. Parameterization of stellar limb darkening
+                                                                       Intensities, normalized to the disk center, I pb (µ)/I pb (1.0)
+3. Spectral synthesis                                                  are often approximated by different limb-darkening laws
+The spectral synthesis computations for the two sets of model          that are linear or non-linear polynomial expansions in µ.
+atmospheres are performed using the same radiative transfer            Different authors presented a variety of limb darkening-
+solver, turbulent velocity, and continuum opacities as used for        laws, e.g., linear (Milne 1921), quadratic (Kopal 1950),
+computing atmospheric models in Sect. 2.                               square-root (Diaz-Cordoves & Gimenez 1992), logarithmic
+    We computed the limb darkening profiles for the pass-              (Klinglesmith & Sobieski 1970), power-2 (Hestroffer 1997;
+bands of instruments that are widely used to detect and char-          Maxted 2018), four-parameter non-linear (Claret 2000). The
+acterize transiting exoplanets, i.e., Kepler (Borucki et al. 2010),    four-parameters law describes the detailed shape of the limb-
+CHEOPS (Cessa et al. 2017), and TESS (Ricker et al. 2015). We          darkening profile for a given filter in the most accurate way (e.g.,
+also provide preliminary (not official) limb darkening profiles for    Morello et al. 2020). It is written as follows,
+the upcoming PLATO mission (Rauer et al. 2014). The detec-
+                                                                        I pb (µ)      X4
+tors of the telescopes are charged-coupled devices (CCDs) which                   =1−     a j (1 − µ j/2 ),                            (2)
+count photons and do not measure energy directly. Thus, to com-        I pb (1.0)     j=1
+pute the specific intensity, I(λ, µ), emitted from the stellar atmo-
+sphere at different wavelengths (λ) and view angles (µ = cos(θ),       where a j are four coefficients of the limb-darkening law.
+where θ is the angle between the normal to the stellar surface and     Among limb-darkening laws with two coefficients, Morello et al.
+the direction to the observer) we need to convert units from the       (2017a) found that a power-2 law outperforms other laws, in par-
+energy flux to photon number flux:                                     ticular, for cool stars. This law is presented as
+
+             Z ∞                                                        I pb (µ)
+                                                                                  = 1 − c(1 − µα ),                                    (3)
+I pb (µ) =         R pb (λ)I(λ, µ)/(hc/λ) dλ,                   (1)    I pb (1.0)
+              0
+                                                                       where c and α are the two coefficients that are a function of stel-
+where R pb is the response function of the instrument with a CCD       lar parameters. This law matches accurately the limb-darkening
+detector, “pb“ denotes the passband of different space missions,       profile due to the exponent of µ.
+Article number, page 4 of 18
+                                                           N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+                              MH = 0.0, logg = 4.5                                  Teff = 5800.0, logg = 4.5                                         MH = 0.0, Teff = 5800.0
+                                                                      10000                                                         10000
+                            Teff=3500         Teff=6500                             MH=-4.0            MH=-0.4
+          20000             Teff=4000         Teff=7000                             MH=-2.3            MH=-0.15
+                            Teff=4500         Teff=7500                   9000      MH=-1.8            MH=0.1
+                            Teff=5000         Teff=8000                             MH=-1.3            MH=0.35                       8000
+          17500             Teff=5500         Teff=8500                             MH=-0.9            MH=0.7
+                            Teff=6000         Teff=9000                   8000      MH=-0.65           MH=1.2
+          15000
+                                                                                                                                     6000
+          12500                                                           7000
+    T, K
+
+
+
+
+                                                                   T, K
+
+
+
+
+                                                                                                                              T, K
+          10000                                                                                                                      4000
+                                                                          6000
+
+              7500                                                                                                                                    logg=5.0            logg=4.3
+                                                                          5000                                                       2000
+                                                                                                                                                      logg=4.7            logg=4.2
+              5000                                                                                                                                    logg=4.6            logg=4.0
+                                                                          4000                                                                        logg=4.5            logg=3.5
+              2500                                                                                                                      0             logg=4.4            logg=3.0
+                 10−6       10−4         10−2     100        102             10−6   10−4     10−2            100        102             10−6          10−4        10−2      100      102
+                                         τRoss                                               τRoss                                                                τRoss
+
+
+Fig. 3: Temperature structure of several models from set 1 plotted as a function of Rosseland optical depth. Three panels show
+models when one of the three stellar parameters is varied and the other two are fixed. Fixed parameters are presented in the title to
+each panel and the varying parameter in the legend. We plot every 5th model from the effective temperature and metallicity grids.
+
+
+
+                     1.0                                                                                    1.0    MH=0.0, Teff=5800K, logg=4.5
+
+                                                                                                            0.9
+                     0.8
+                                                                                                            0.8
+      transmission
+
+
+
+
+                     0.6
+                                                                                                            0.7
+                                                                                                     /0
+                                                                                                     Iμ I
+
+
+
+
+                     0.4                                                                                    0.6
+
+                                                    Kepler                                                  0.5
+                     0.2                            TESS                                                                                                                   Kepler
+                                                    CHEOPS                                                  0.4                                                            TESS
+                                                                                                                                                                           CHEOPS
+                     0.0                            PLATO                                                                                                                  PLATO
+                                                                                                            0.3
+                           400     500      600   700      800      900     1000 1100                             0.0         0.2        0.4            0.6         0.8       1.0
+                                                    λ, Å                                                                                          μ
+
+
+
+
+Fig. 4: Normalized broad-band transmission curves of the exoplanetary space missions, Kepler, TESS, CHEOPS, and PLATO
+considered in this study (left panel) and the corresponding limb darkening for a star with M/H = 0.0, T eff = 5800 K, and log g = 4.5
+(right panel). Different colors indicate different filters described in the legend.
+
+
+    In this paper, the center-to-limb variations of intensity con-                           in metallicity, see Fig. 1). This allows minimizing the error asso-
+volved with the transmission profiles of different space mission                             ciated with the interpolation of limb darkening coefficients from
+instruments are fitted by both limb-darkening laws: given by                                 the grid points to specific stellar parameters (see Sect. 1). As
+Eq. 2 and by Eq. 3. We use a non-linear least squares fitting pro-                           an example in Figure 5, we show how the power-2 law coeffi-
+cedure from the python scipy library3 to fit the limb darkening                              cients, namely α and c from set 1 in Kepler passband, vary with
+curves of our grids by these two laws. The derived coefficients of                           stellar metallicity and effective temperature. Note that the vari-
+the power-2 (Eq. 3) and the four-coefficients (Eq. 2) laws are pro-                          ation of the coefficients on stellar surface gravity is tiny, so we
+vided in online tables for the two grid sets in all passbands. An                            do not present it in Figure 5. One can see that the dependence
+example of the table is given in Appendix F. We note, however,                               of the coefficients on stellar parameters is not linear. This non-
+that since limb darkening curve can not be exactly represented                               linearity causes the errors when using linear interpolation, espe-
+by parameterization, the fitting procedure might introduce biases                            cially when the step between the grid points is not fine enough.
+(see Appendix C for an example). We provide a list of all online
+                                                                                                 To give an example of possible values of the interpolation
+tables with titles in Table 3.
+                                                                                             errors, we selected our limb-darkening coefficients from “set 1“
+    An important feature of our calculations is that they are avail-                         on the metallicity grids of MARCS and PHOENIX models and
+able on a very fine grid of fundamental parameters (in particular                            linearly interpolated them to our metallicity grid (see top pan-
+                                                                                             els of Figure 6). In the bottom panels of Figure 6 we present
+3
+    scipy.optimized.curve_fit                                                                the ratio of the limb darkening curves directly derived from our
+                                                                                                                                                              Article number, page 5 of 18
+                                                                                                A&A proofs: manuscript no. kostogryz
+
+Table 3: List of the provided tables which are available in CDS.                                                   5.1. Solar computation-to-measurements comparison
+                                                                                                                   Here we compare our calculations for a star with solar funda-
+                    List of tables Description                                                         grid        mental parameters to available solar measurements. Various au-
+                    in CDS                                                                             sets        thors (e.g., Pierce et al. 1977; Neckel & Labs 1994) measured
+                                                                                                                   the solar continuum spectrum in a broad wavelength range at
+                    Table 1                               Stellar model atmosphere struc-              set 1       different view angles. In this work, we make use of the obser-
+                                                          tures                                                    vations by Neckel & Labs (1994) as they cover the entire wave-
+                    Table 2                               Stellar model atmosphere struc-              set 2       length range of passbands considered in our study. The limb-
+                                                          tures                                                    darkening computations are done for the solar parameters of
+                    Table 3                               Stellar CLVs in the Kepler,                  set 1       M/H = 0.0, T eff = 5777 K, log g = 4.4377 and solar abun-
+                                                          TESS, CHEOPS, PLATO pass-                                dances from Asplund et al. (2009), i.e., they correspond to set
+                                                          bands                                                    2.
+                    Table 4                               Stellar CLVs in the Kepler,                  set 2            In upper panel of Figure 7 we show the solar spectrum
+                                                          TESS, CHEOPS, PLATO pass-                                computed with the MPS-ATLAS code, marking wavelengths at
+                                                          bands                                                    which Neckel & Labs (1994) measurements were performed. In
+                    Table 5                               Stellar limb darkening coeffi-               set 1       the lower panel of Figure 7 we show computed and measured
+                                                          cients in the Kepler, TESS,                              values of intensity at several view angles normalized to the disk-
+                                                          CHEOPS, PLATO passbands                                  center intensity. In addition to our final product (i.e., computa-
+                    Table 6                               Stellar limb darkening coeffi-               set 2       tions with convection and overshoot) we also plot limb dark-
+                                                          cients in the Kepler, TESS,                              ening computed assuming RE (i.e., no convection and no over-
+                                                          CHEOPS, PLATO passbands                                  shoot) and limb darkening computed taking convection into ac-
+                                                                                                                   count but neglecting overshoot. One can see that MPS-ATLAS
+                                                                                                                   solar limb-darkening computations with overshoot accurately
+                                                                                                                   agree with the observations at all wavelengths and view angles.
+  coefficients of power-2 law
+
+
+
+
+                                0.75               c              Teff = 5800, K, logg = 4.5                       The convection without overshoot heats the atmosphere in very
+                                                   α
+                                0.70                                                                               deep layers, which give only marginal contribution to the emer-
+                                0.65
+                                                                                                                   gent radiation. Short-ward of ∼ 400 nm the continuum opac-
+                                                                                                                   ity increases due to multiple photoionization processes and line
+                                0.60
+                                                                                                                   haze, so that the contribution from the layers affected by convec-
+                                              −4          −3            −2             −1       0             1    tion can be neglected. Long-ward of ∼ 550 nm, the temperature
+                                                                              M/H                                  sensitivity of the Planck function decreases so that the temper-
+                                                                                                                   ature change due to convection does not noticeably affect limb
+          coefficients of power-2 law
+
+
+
+
+                                                                      MH = 0.0, K, logg = 4.5                  c   darkening. Therefore, we only see the deviations between pure
+                                        0.8                                                                    α
+                                                                                                                   RE and convection models between ∼ 400 nm to ∼ 550 nm. In
+                                        0.7
+                                                                                                                   comparison to the convection, the overshoot affects the temper-
+                                        0.6                                                                        ature structure of higher layers so that the agreement with mea-
+                                        0.5                                                                        surements significantly deteriorates if overshoot is neglected.
+                                                   4000        5000        6000         7000    8000      9000     This result is in line with Pereira et al. (2013) who showed that
+                                                                             Teff, K                               limb darkening computed assuming RE does not agree well with
+                                                                                                                   observations.
+Fig. 5: Limb-darkening coefficients of power-2 law on the stellar
+metallicity (top panel) and effective temperature (bottom panel)                                                   5.2. Computation-to-computation comparison for
+grids in Kepler passband. Different colors depict the coefficients                                                      solar–analog star
+(α and c). Fixed parameters are labeled on each panel.
+                                                                                                                   After testing our computations against the solar measurements,
+                                                                                                                   we perform a validation test for a solar-analog star (M/H = 0.0,
+“set 1“ coefficients to the limb darkening derived from the in-                                                    T eff = 5800 K, log g = 4.5) against other computations in the
+terpolated coefficients for metallicity in the range from -2.0 to                                                  Kepler and TESS passbands. First, we take the coefficients for
+0.5 for the MARCS models and -2.0 to 1.0 for the PHOENIX                                                           the four-parameters limb-darkening law (Eq. 2) from the most
+models. Interestingly, Fig. 6 shows that for stars with solar ef-                                                  widely used libraries in the Kepler (Claret & Bloemen 2011) and
+fective temperature the errors associated with the interpolation                                                   in TESS (Claret 2017) passbands for the closest stellar parame-
+from MARCS and PHOENIX grids can reach 0.4% and 0.6%,                                                              ters to our solar analog, namely for M/H = 0.0, T eff = 5750 K,
+respectively. The interpolation errors increase towards later spec-                                                log g = 4.5. While Claret & Bloemen (2011) give also coef-
+tral types and decrease towards earlier spectral types (compare                                                    ficients based on PHOENIX library, we select the coefficients
+Fig B.1 to Figs. B.2 and B.3).                                                                                     computed based on ATLAS9 library. Using these coefficients,
+                                                                                                                   we compute limb darkening curves and refer to them as “CB11”
+5. Validation of limb darkening computations                                                                       (available for Kepler passband) and “C17” (available for TESS
+                                                                                                                   passband). Second, we take the limb darkening coefficients de-
+In this section, we present the validation of our computed limb                                                    rived by fitting the same four-parameters law in each passband
+darkening for the Sun and other stars by comparing the computa-                                                    from our sets and compute limb darkening using these coeffi-
+tions with solar (Neckel & Labs 1994) and stellar (Maxted 2018)                                                    cients. We refer to these computations as “LD1” and “LD2” for
+measurements, respectively, as well as with other computations                                                     the limb darkening computed from set 1 and set 2 libraries, re-
+(e.g., Sing 2010; Claret & Bloemen 2011; Claret 2017).                                                             spectively.
+Article number, page 6 of 18
+                                                                          N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+
+                                       c                                                                                              c
+                         0.75          α         MARCS, Teff = 5800 K, ogg = 4.5                                        0.75          α         PHOENIX, Teff = 5800 K, lo   = 4.5
+       LD coefficients
+
+
+
+
+                                                                                                      LD coefficients
+                         0.70                                                                                           0.70
+
+                         0.65                                                                                           0.65
+
+                         0.60                                                                                           0.60
+
+                                  −4         −3               −2            −1         0         1                               −4         −3               −2               −1            0         1
+                                                                    M/H                                                                                              M/H
+
+                          0.4                                                                                            0.6
+                          0.3
+   LD ratio - 1, %
+
+
+
+
+                                                                                                        LD ratio - 1, %
+                          0.2                                                                                            0.4
+                          0.1
+                                                                                                                         0.2
+                          0.0
+                     −0.1                                                                                                0.0
+                     −0.2
+                                0.0        0.2              0.4            0.6        0.8       1.0                            0.0        0.2               0.4              0.6           0.8       1.0
+                                                                      μ                                                                                               μ
+
+
+Fig. 6: Top panels: Limb darkening coefficients of the power-2 law as a function of stellar metallicity in Kepler passband. Vertical
+dashed lines show the metallicity grid points of MARCS and PHOENIX models (left and right panels, respectively). Bottom panels:
+Ratios between the limb darkening curves produced from coefficients directly calculated on our fine metallicity grid and those
+produced from the same coefficients but selected on the MARCS and PHOENIX metallicity grid points and linearly interpolated
+to our fine metallicity grid (left and right panels, respectively). Ratios corresponding to different metallicity values are indicated by
+different colors. Coefficients and the limb darkening ratios are presented for the fixed T eff = 5800 K and log g = 4.5.
+
+
+    In Figure 8 we compare LD1 and LD2 computed with and                                                 using ATLAS9 models. We show that the deviations between our
+without overshoot to CB11 and C17 limb darkening in Kepler                                               limb darkening and NL_Kepler reach up to 0.5%, while for other
+and TESS passbands, respectively. Left panels of Fig. 8 show                                             previous calculations larger deviations occur especially closer to
+that in the Kepler passband the CB11 limb darkening is closer                                            the limb.
+to LD1 and LD2 computed with overshoot. The maximum dif-
+ference between CB11 and our calculations with overshoot is
+                                                                                                         5.3. Stellar computation-to-measurements comparison
+slightly above, 1% close to the stellar limb. At the same time,
+our computation without overshoot deviates up to ∼ 3% from                                               Recently, Maxted (2018) presented limb darkening coefficients
+CB11. Right panels of Fig. 8 shows that in the TESS passband
+the maximum difference between our computations and C17 is                                                                     I pb (0.5)
+                                                                                                         h1 =                             = 1 − c(1 − 2−α )                                                (4)
+about 2%. Interestingly, the difference between LD1 and LD2,                                                                   I pb (1.0)
+arising mainly due to the difference between Grevesse & Sauval                                           and
+(1998) and Asplund et al. (2009) abundances, is significantly
+more prominent for the models with overshoot.                                                                                  I pb (0.5) I pb (0.0)
+                                                                                                         h2 =                            −           = c2−α                                                (5)
+                                                                                                                               I pb (1.0) I pb (1.0)
+    The discrepancy of limb darkening in both passbands be-
+tween different computations are quite significant and can lead                                          of the power-2 law derived from light curves for transiting ex-
+to bias in exoplanet radius determination. In order to under-                                            oplanet systems observed with Kepler. He selected the Kepler
+stand how accurate our limb darkening (LD1 and LD2) are, we                                              targets for which the stellar parameters, such as M/H, T eff , and
+compare them to the data that mimic solar observations in Ke-                                            log g were determined using high-precision spectroscopy. He
+pler passband. Since the Sun was never observed in the Kepler                                            compared the obtained coefficients to STAGGER calculations
+passband, we emulate the observations by applying the follow-                                            by Magic et al. (2015) interpolated to the fundamental param-
+ing trick. We compute the difference between the solar obser-                                            eters of the Kepler targets (see, Fig. 4 in Maxted 2018).
+vations (Neckel & Labs 1994) and our computations with over-                                                 In order to compare our models to observations, we chose to
+shoot (from section 5.1) at each wavelength between 400 nm and                                           calculate the h1 and h2 coefficients for the same set of stars as in
+900 nm where observations are available and for each view an-                                            Maxted (2018). Since 1D MPS-ATLAS computations are very
+gle. The difference monotonously changes with wavelength at                                              fast, we perform model atmospheres and limb darkening com-
+each µ. This monotonicity prompts us to interpolate the differ-                                          putations directly for the considered Kepler targets, avoiding any
+ence to the MPS-ATLAS wavelength grid in the Kepler pass-                                                interpolation. We directly infer the h1 and h2 coefficients using
+band obtaining corrections to our computations as a function of                                          Eqs. 4–5 from our calculations. In Figure 10 we present the dif-
+wavelength and view angle. After that we apply these corrections                                         ference between observations and the two computations (STAG-
+to our calculations, convolve them with the Kepler transmission                                          GER and MPS-ATLAS) for h1 and h2 . For most cases, our com-
+passband and apply the fitting procedure for the four-parameters                                         putations are closer to observations. However, for several Ke-
+limb-darkening law. We refer to the derived limb darkening as                                            pler targets, the 3D STAGGER limb-darkening coefficients show
+“NL_Kepler”. In Figure 9 we present the ratio of LD2 and CB11                                            better agreement with observations. We note that, in contrast to
+to the NL_Kepler. In addition, we present the limb darkening of                                          the MPS-ATLAS computations, the difference between STAG-
+a solar–analog star in the Kepler filter computed by Sing (2010)                                         GER computations and observations also contains uncertainties
+                                                                                                                                                                                   Article number, page 7 of 18
+                                                   A&A proofs: manuscript no. kostogryz
+
+
+
+                    1e14
+              4.5
+              4.0
+              3.5
+              3.0
+I(μ = 1.0)
+
+
+
+
+              2.5
+              2.0
+              1.5
+              1.0
+                    300         400     500            600            700            800            900           1000            1100
+                                                                      λ, nm
+              1.0
+
+
+              0.9
+                      μ = 0.8
+
+              0.8
+
+
+              0.7     μ = 0.6
+I(μ)/I(1.0)
+
+
+
+
+              0.6
+                      μ = 0.4
+              0.5
+
+
+              0.4
+                      μ = 0.2
+                                                                                                   α = 1.25, Overshoot=1μp
+              0.3                                                                                  α = 1.25, No overshoot
+                                                                                                   Radiative Equilibrium
+                                                                                                   Solar Measurements (N&L94)
+              0.2
+                    300         400     500            600            700            800            900           1000            1100
+                                                                      λ, nm
+  Fig. 7: Solar spectrum (top panel) and comparison of solar limb-darkening computation with solar measurements by Neckel & Labs
+  (1994) (bottom panel). Stars in both panels depict the solar measurements, and lines represent computations. Measurements and
+  computations of solar spectrum in the top panel are shown at the disk center. Spectra at selected view angles, namely the µ = 0.8, 0.6,
+  0.4, 0.2, normalized to the solar spectrum at the disk center are shown in the bottom panel. Different line types marked in the legend
+  to the figure correspond to the computation with different approximations: RE, with convection (α = 1.25) and with convection and
+  overshoots. Intensity is measured in [erg cm−3 s−1 sr−1 ].
+
+
+  brought about by the interpolation. Thus, our result does not im-        Interestingly, Fig. 10 shows that there are systematic differ-
+  ply that 1D MPS-ATLAS computations are more accurate than            ences between the h1 and h2 parameters deduced from obser-
+  3D computations, but rather indicates that the combined error        vations and from modelling. Namely, h1 values from observa-
+  of 3D computations and interpolation (which is unavoidable for       tions are systematically larger than those from modelling, while
+  grids of computationally expensive 3D models) might be even          h2 values from observations are systematically lower than that
+  larger than the error of 1D computations.                            from modelling. Note that neither the error bars of measurements
+                                                                       (see Table A.1. in Maxted 2018) nor the computation uncertain-
+
+  Article number, page 8 of 18
+                                                                   N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+
+                                                              Kepler                                                                            TESS
+                           1.0                                                                                          1.0
+                           0.9                                                                                          0.9
+                           0.8                                                                                          0.8
+              ( )/I(1.0)
+
+
+
+
+                                                                                                           ( )/I(1.0)
+                           0.7
+                                                                                                                        0.7
+                           0.6                                                  CB11                                                                         C17
+                  I μ
+
+
+
+
+                                                                                                               I μ
+                                                                                LD1, oversh=1.0                         0.6                                  LD1, oversh=1.0
+                           0.5                                                  LD1, oversh=0.0                                                              LD1, oversh=0.0
+                                                                                                                        0.5
+                           0.4                                                  LD2, oversh=1.0                                                              LD2, oversh=1.0
+                                                                                LD2, oversh=0.0                         0.4                                  LD2, oversh=0.0
+                           0.3
+                                 0.0         0.2         0.4              0.6       0.8            1.0                        0.0   0.2   0.4          0.6       0.8      1.0
+
+
+                       1.02                                                                                         1.02
+
+                       1.00                                                                                         1.00
+            LD ratio
+
+
+
+
+                       0.98                                            CB11/LD2, oversh=1.0              LD ratio   0.98                             C17/LD2, ovsersh=1.0
+                                                                       CB11/LD2, oversh=0.0                                                          C17/LD2, ovsersh=0.0
+                                                                       CB11/LD1, oversh=1.0                                                          C17/LD1, ovsersh=1.0
+                       0.96                                            CB11/LD1, oversh=0.0                         0.96                             C17/LD1, ovsersh=0.0
+                                 0.0         0.2         0.4              0.6       0.8            1.0                        0.0   0.2   0.4          0.6       0.8      1.0
+                                                                   μ                                                                             μ
+
+
+
+
+Fig. 8: Comparison of the MPS-ATLAS limb-darkening computations to that by CB11 (for the Kepler passband, left panels) and
+by C17 (for the TESS passband, right panels) for a star with solar fundamental parameters. Top panels describe the limb darkening
+curves, and bottom panels present their ratios. Calculations with MPS-ATLAS (LD1 and LD2) are given, taking the overshoot into
+account (blue) as well as ignoring it (red). See text for the explanation of the abbreviations.
+
+
+                                                                                                            nor in STAGGER computations). The interpretation of the devi-
+                                                                                                            ation in the h2 values is not so clear because the value obtained
+            1.005                                                                                           by fitting the transit light curve of a hot Jupiter may be biased
+                                                                                                            by the extraction procedure (see, Appendix C). This conclusion
+            1.000                                                                                           is based on using a power-2 transit model to fit simulated tran-
+                                                                                                            sit light curves based on a realistic solar limb-darkening pro-
+            0.995                                                                                           file. The bias in the h1 values obtain from transit fitting is much
+                                                                                                            lower (< 0.001) provided that the impact parameter for the tran-
+ LD ratio
+
+
+
+
+            0.990                                                                                           sit is b <
+                                                                                                                     ≈ 0.8. More work is needed to better understand the best
+                                                                                                            choice of parameters for testing limb-darkening profiles from
+            0.985                                                                                           stellar models against observations of transit light curves for real
+                                                                                                            stars.
+            0.980                                                           CB11/NL_Kepler
+                                                                            Sing/NL_Kepler
+                                                                            LD2/NL_Kepler
+            0.975
+                 0.1             0.2   0.3   0.4   0.5       0.6    0.7     0.8    0.9       1.0            6. Summary and outlook
+                                                         μ
+
+                                                                                                            In this paper we have employed our recently developed MPS-
+Fig. 9: Ratios between limb darkening from LD2, CB11, and                                                   ATLAS code to compute a new library of stellar model struc-
+Sing (2010) (Sing) to the NL_Kepler limb darkening. Different                                               tures and to synthesize stellar limb darkening in different broad
+colors correspond to different ratios (see legends).                                                        passbands (Kepler, TESS, CHEOPS, PLATO) for an extensive
+                                                                                                            and fine grid of stellar parameters. We fit the “power-2” and “4-
+                                                                                                            coefficients” laws to the computed limb darkening and derived
+ties coming from non-ideal stellar parameter determination (pri-                                            the limb-darkening coefficients. We created two grids of stellar
+vate communication with H.-G. Ludwig) can explain the sys-                                                  atmospheres and limb darkening parameters with different so-
+tematic bias of the coefficients. In a follow-up paper, we will                                             lar abundances (Grevesse & Sauval 1998; Asplund et al. 2009)
+show that deviations in h1 can be explained by stellar surface                                              and different mixing length parameter considerations (constant
+magnetic fields (which are neither accounted in MPS-ATLAS                                                   or varying for different stellar parameters). We have made the
+                                                                                                                                                        Article number, page 9 of 18
+                                                                      A&A proofs: manuscript no. kostogryz
+
+                                                                                         Carbon, D. F. 1984, in Methods in Radiative Transfer, ed. W. Kalkofen (Cam-
+                                                                                            bridge University Press), 395–426
+                                                                      Stagger            Castelli, F. 2005, Memorie della Societa Astronomica Italiana Supplementi, 8,
+                     0.04                                             MPS-ATLAS             34
+      h1, obs-comp
+
+
+
+
+                                                                                         Castelli, F. & Kurucz, R. L. 2003, in Modelling of Stellar Atmospheres, ed.
+                     0.02                                                                   N. Piskunov, W. W. Weiss, & D. F. Gray, Vol. 210, A20
+                                                                                         Cernetic, M., Shapiro, A. I., Witzke, V., et al. 2019, A&A, 627, A157
+                                                                                         Cessa, V., Beck, T., Benz, W., et al. 2017, in Society of Photo-Optical Instrumen-
+                     0.00
+                                                                                            tation Engineers (SPIE) Conference Series, Vol. 10563, International Confer-
+                            5200    5400   5600       5800     6000    6200                 ence on Space Optics – ICSO 2014, 105631L
+                                                                                         Charbonneau, D., Brown, T. M., Latham, D. W., & Mayor, M. 2000, ApJ, 529,
+                     0.00                                                                   L45
+                −0.05                                                                    Chiavassa, A., Caldas, A., Selsis, F., et al. 2017, A&A, 597, A94
+ h2, obs-comp
+
+
+
+
+                −0.10                                                                    Claret, A. 2000, A&A, 363, 1081
+                                                                                         Claret, A. 2009, A&A, 506, 1335
+                −0.15
+                               Stagger
+                                                                                         Claret, A. 2017, A&A, 600, A30
+                −0.20          MPS-ATLAS                                                 Claret, A. & Bloemen, S. 2011, A&A, 529, A75
+                                                                                         Csizmadia, S., Pasternacki, T., Dreyer, C., et al. 2013, A&A, 549, A9
+                            5200    5400   5600         5800   6000    6200              Diaz-Cordoves, J. & Gimenez, A. 1992, A&A, 259, 227
+                                                  Teff, K
+                                                                                         Ekberg, U., Eriksson, K., & Gustafsson, B. 1986, A&A, 167, 304
+                                                                                         Espinoza, N. & Jordán, A. 2015, MNRAS, 450, 1879
+Fig. 10: Comparison of the limb darkening coefficients. Star                             Espinoza, N. & Jordán, A. 2016, MNRAS, 457, 3573
+signs show the difference between observations (Maxted 2018)                             Gillon, M., Hatzes, A., Csizmadia, S., et al. 2010, A&A, 520, A97
+                                                                                         Grevesse, N. & Sauval, A. J. 1998, Space Sci. Rev., 85, 161
+and computations done with STAGGER (blue) and MPS-                                       Gustafsson, B., Edvardsson, B., Eriksson, K., et al. 2008, A&A, 486, 951
+ATLAS (red) codes in Kepler passbands. Horizontal dashed line                            Hauschildt, P. H., Allard, F., & Baron, E. 1999, ApJ, 512, 377
+represents on the zero level.                                                            Hestroffer, D. 1997, A&A, 327, 199
+                                                                                         Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013, A&A, 553, A6
+                                                                                         Klinglesmith, D. A. & Sobieski, S. 1970, AJ, 75, 175
+                                                                                         Kopal, Z. 1950, Harvard College Observatory Circular, 454, 1
+full set of computations (model atmosphere structure, limb dark-                         Kostogryz, N. M. & Berdyugina, S. V. 2015, A&A, 575, A89
+ening, and their coefficients) for our two sets available in CDS.                        Kurucz, R. 1993, ATLAS9 Stellar Atmosphere Programs and 2 km/s grid. Ku-
+     Our computations successfully passed different validation                              rucz CD-ROM No. 13. Cambridge, 13
+tests, such as comparisons with solar measurements, with other                           Kurucz, R. L. 2005, Memorie della Societa Astronomica Italiana Supplementi,
+                                                                                            8, 86
+computations of stellar limb darkening, and with stellar limb                            Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015, A&A, 573, A90
+darkening coefficients derived from Kepler observations. We                              Magic, Z., Collet, R., Asplund, M., et al. 2013, A&A, 557, A26
+found a very good agreement between our computed solar limb                              Marchiori, V., Samadi, R., Fialho, F., et al. 2019, A&A, 627, A71
+darkening and measurements at different wavelengths and view-                            Maxted, P. F. L. 2018, A&A, 616, A39
+ing angles. Our computations agree with Kepler measurements                              Mayor, M. & Queloz, D. 1995, Nature, 378, 355
+                                                                                         Milne, E. A. 1921, MNRAS, 81, 361
+at the same level as 3D STAGGER calculations, and for many of                            Morello, G., Claret, A., Martin-Lagarde, M., et al. 2020, AJ, 159, 75
+the stars even slightly better than STAGGER. However, the sets                           Morello, G., Tsiaras, A., Howarth, I. D., & Homeier, D. 2017a, in European
+of coefficients derived from STAGGER and our computations                                   Planetary Science Congress, EPSC2017–120
+show a systematic offset relative to the observational data. This                        Morello, G., Tsiaras, A., Howarth, I. D., & Homeier, D. 2017b, AJ, 154, 111
+                                                                                         Neckel, H. & Labs, D. 1994, Sol. Phys., 153, 91
+offset can come from ignoring the effect of magnetic activity in                         Pereira, T. M. D., Asplund, M., Collet, R., et al. 2013, A&A, 554, A118
+limb darkening computations. In the forthcoming paper, we will                           Pierce, A. K., Slaughter, C. D., & Weinberger, D. 1977, Sol. Phys., 52, 179
+quantify the effects of magnetic activity on stellar limb darken-                        Rauer, H., Catala, C., Aerts, C., et al. 2014, Experimental Astronomy, 38, 249
+ing using 3D radiative-magnetohydrodynamics (MHD) simula-                                Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015, Journal of Astronomical
+tion with the MURaM code (Vögler et al. 2005). Subsequently,                                Telescopes, Instruments, and Systems, 1, 014003
+                                                                                         Schwarzschild, K. 1906, Nachrichten von der Königlichen Gesellschaft der Wis-
+we will extend the library presented here to the case of magne-                             senschaften zu Göttingen. Math.-phys. Klasse, 195, 41
+tized stars.                                                                             Seager, S. & Sasselov, D. D. 2000, ApJ, 537, 916
+                                                                                         Sing, D. K. 2010, A&A, 510, A21
+Acknowledgements. We thank the referee, Giuseppe Morello, for construc-
+                                                                                         Southworth, J. 2008, MNRAS, 386, 1644
+tive and useful comments on the manuscript. We are also thankful to H.-
+                                                                                         Viani, L. S., Basu, S., Ong J., M. J., Bonaca, A., & Chaplin, W. J. 2018, ApJ,
+G. Ludwig for our fruitful discussion and to Jesper Schou for useful com-
+                                                                                            858, 28
+ments on our manuscript. The preliminary PLATO passband transmission curve
+                                                                                         Vögler, A., Shelyag, S., Schüssler, M., et al. 2005, A&A, 429, 335
+(Marchiori et al. 2019) was kindly made available to us by Martin Pertenais.
+                                                                                         Witzke, V., Shapiro, A. I., Cernetic, M., et al. 2021, A&A, 653, A65
+N.M.K. and L.G. acknowledge support from the German Aerospace Center
+(DLR FKZ 50OP1902). V.W. and A.I.S. were funded by the European Research
+Council (ERC) under the European Union’s Horizon 2020 research and innova-
+tion program (grant no. 715947). L.G. acknowledges funding from ERC Synergy
+Grant WHOLE SUN 810218 and from NYUAD Institute Grant G1502.
+
+
+
+
+References
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009, ARA&A, 47, 481
+Baglin, A. & Fridlund, M. 2006, in ESA Special Publication, Vol. 1306, The
+   CoRoT Mission Pre-Launch Status – Stellar Seismology and Planet Finding,
+   ed. M. Fridlund, A. Baglin, J. Lochard, & L. Conroy, 11
+Böhm-Vitense, E. 1958, ZAp, 46, 108
+Borucki, W. J., Koch, D., Basri, G., et al. 2010, Science, 327, 977
+Brown, T. M. 2001, ApJ, 553, 1006
+Cabrera, J., Bruntt, H., Ollivier, M., et al. 2010, A&A, 522, A110
+
+Article number, page 10 of 18
+                                       N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+Appendix A: High-resolution calculations versus                       the sub-bin widths leads to the decrease of the first component of
+  the ODF approach                                                    the error (since smaller sub-bins correspond to averaging of the
+                                                                      closer values of opacity) but to the increase of the second compo-
+In this section we test the ODF approach, used to produce limb-       nent (since allocation of frequencies into sub-bins gets more sus-
+darkening dependencies presented in our study, against direct         ceptible to the failure of the ODF approximation). For the cold
+(i.e., without utilizing ODF) calculations on a fine spectral grid    and metal-rich stars, the opacity is brought about by the mix-
+(hereafter, high-resolution calculations).                            ture of lines from different species. These species (in particular,
+     For the high-resolution calculations we computed I(λ, µ) in      molecules which are the most important opacity source in the at-
+Eq. 1 with a spectral resolution of R=500000. For the ODF cal-        mospheres of cold stars) have different temperature sensitivities
+culations presented in this study, we used the standard ‘little’      and, thus, form in different parts of the stellar atmosphere. This
+wavelength binning grid (Castelli 2005). In each bin, we first        leads to a significant change of the opacity profile within the at-
+sorted the opacities in ascending order, and then we split the        mosphere, violating the ODF approximation. Consequently, the
+bin further into sub-bins. In each of the sub-bins we then cal-       second component of the ODF error dominates over the first one.
+culated the mean value of the opacity and instead of solving the      Cernetic et al. (2019) showed that the best strategy in such a case
+radiative transfer equation on the high-resolution spectral grid      is to split the bin into sub-bins of equal width. Here we follow
+we solved it for each of the sub-bins. Summing up the weighted        up on this result and in addition to the sub-binning proposed by
+values of intensity from each of the sub-bins within the bin (with    Castelli & Kurucz (2003) also utilize an alternative sub-binning,
+weights given by the ratios of sub-bin and bin sizes) we then ob-     splitting the bins into four sub-bins of equal width (hereafter,
+tained approximate values of the intensity in the bins (see the       optimized sub-binning).
+detailed description of the ODF procedure and its performance             Figure A.2 shows a comparison of the performance of the
+in Cernetic et al. 2019). For most of the calculations (see below     Castelli & Kurucz (2003) and the optimized sub-binning for
+for the explanation of the exceptions) we utilized the ODF setup      stars with T eff = 3500 K. One can see that the optimized sub-
+proposed by Castelli & Kurucz (2003) splitting each bin into 12       binning performs better for the disk-center calculations (top pan-
+sub-bins (with 1/10 bin width for the first nine sub-bins with        els of Fig. A.2) but the Castelli & Kurucz (2003) sub-binning
+the lowest opacity values, and then with 1/20, 1/30, and 1/60         performs better for the near-limb calculations (bottom panels of
+bin width for the remaining three sub-bins). Such a non-uniform       Fig. A.2). This is because photons emitted close to the limb come
+splitting of bins into sub-bins allows an accurate accounting for     from a relatively narrow region of stellar atmospheres (in other
+the cores of strong spectral lines (see Cernetic et al. 2019).        words, the contribution function for the µ = 0.2 intensity is nar-
+                                                                      rower than that for the µ = 1 intensity). As a result, the ODF
+               1.000
+                                                                      approximation is more precise for the near-limb calculations and
+                                                                      smaller sub-bin widths lead to better results by reducing the first
+                                                                      component of the ODF error.
+               0.998
+                                                                          Figure A.3 shows how the RMS error of ODF calculations
+                                                                      (averaged over the 400 − −550 nm spectral domain) depends on
+               0.996                                                  the view angles. In line with the discussion above, while the er-
+ CLV, ODF/HR
+
+
+
+
+                                                                      ror of the ODF calculations with the optimized sub-binning only
+               0.994                                                  barely depends on the disk position, the error of the calculations
+                                                 MH=-2.0, Teff=3500
+                                                 MH=-2.0, Teff=5800   with the Castelli & Kurucz (2003) sub-binning substantially de-
+                                                 MH=-2.0, Teff=9000   creases from the disk center to the limb.
+               0.992                             MH=0.0, Teff=3500
+                                                 MH=0.0, Teff=5800        All in all, we opted to replace calculations based on
+                                                 MH=0.0, Teff=9000    Castelli & Kurucz (2003) sub-binning with calculations based
+               0.990                             MH=1.0, Teff=3500
+                                                 MH=1.0, Teff=5800
+                                                                      on the optimal sub-binning for µ ≥ 0.5 for the following val-
+                                                 MH=1.0, Teff=9000    ues of M/H and T eff (independently of log g values):
+                       0.2   0.4       0.6       0.8           1.0
+                                   μ
+                                                                      0.3 ≤M/H ≤ 0.45 : Teff ≤ 4200 K;
+Fig. A.1: Ratios of intensity values in Kepler passband com-          0.5 ≤M/H ≤ 0.9 : Teff ≤ 4500 K;
+puted using ODF to that using high resolution opacity (resolving      1.0 ≤M/H ≤ 1.5 : Teff ≤ 5000 K.                              (A.1)
+power R=500000). Calculations are performed for several pairs
+of metallicities and effective temperatures, but the same value of
+the surface gravity (log g = 4.5).
+
+     Figure A.1 shows that the ODF approach using the setup by
+Castelli & Kurucz (2003) gives very accurate values of intensity
+(with errors below 0.2%) except for cold and/or metal-rich stars.
+The deterioration of the ODF performance for cold stars is not
+surprising. The error of the ODF approach has two main compo-
+nents. The first component is due to the replacement of the inten-
+sity averaged over the sub-bin by intensity calculated using opac-
+ity averaged over the sub-bin. The second component is brought
+about by the failure of the ODF approximation. According to
+this approximation, the sorting of opacities is the same over the
+entire atmospheric region contributing to the emerging intensity
+(see detailed discussion in Ekberg et al. 1986). The decrease of
+                                                                                                            Article number, page 11 of 18
+                                                                                                     A&A proofs: manuscript no. kostogryz
+
+                                                                      MH = 0.5, Teff = 3500K                                                                 MH =1.0, Teff = 3500 K
+                                                                                                                                                1.10
+                                        1.04                                                                μ = 1.0                                                                   OptimisedODF/HR
+
+
+
+
+                                                                                                                              Intensity ratio
+                      Intensity ratio
+
+
+                                        1.02                                                                                                                                          ODF/HR
+                                                                                                                                                1.05                                       μ = 1.0
+                                        1.00
+                                        0.98                                                         OptimisedODF/HR                            1.00
+                                                                                                     ODF/HR
+                                        0.96
+                                               400              500            600             700         800          900                            500      600           700        800        900
+                                                                                                                                                1.04
+                                        1.02                                                                μ = 0.5
+                                                                                                                                                                                          μ = 0.5
+                      Intensity ratio
+
+
+
+
+                                                                                                                              Intensity ratio
+                                                                                                                                                1.02
+                                        1.00
+                                                                                                                                                1.00
+                                        0.98                                                                                                    0.98
+                                               400              500            600             700         800          900                            500      600           700        800        900
+                                                                                                            μ = 0.2                                                                       μ = 0.2
+                      Intensity ratio
+
+
+
+
+                                                                                                                              Intensity ratio
+                                        1.00                                                                                                    1.00
+
+                                        0.98                                                                                                    0.98
+
+                                        0.96                                                                                                    0.96
+                                               400              500            600             700         800          900                            500      600           700        800        900
+                                                                                     λ, nm                                                                            λ, nm
+
+
+Fig. A.2: Ratio of emergent intensities at µ = 1.0 (top panels), µ = 0.5 (middle panels), and µ = 0.2 (bottom panels) calculated using
+the ODF approach to intensities calculated on a fine spectral grid and then averaged over bins used in the ODF calculations. Shown
+are the ratios for the model with M/H = 0.5 (left column) and M/H = 1.0 (right column), T eff = 3500 K, and log g = 4.5. ODF
+calculations between 400 and 550 nm are performed with two different setups: using sub-binning proposed by Castelli & Kurucz
+(2003) (red) and using sub-binning optimized for cold stars (i.e., four sub-bins of equal size, blue). ODF calculations longward
+550 nm are performed only with Castelli & Kurucz (2003) sub-binning.
+
+
+                                                                 MH=0.5, Teff = 3500K, logg=4.5
+                      0.025
+                                                     ODF, Castelli & Kurucz (2003)
+                                                     Optimised ODF
+
+                      0.020
+Mean relative error
+
+
+
+
+                      0.015
+
+
+                      0.010
+
+
+                      0.005
+
+                                                          0.2            0.4             0.6         0.8              1.0
+                                                                                     μ
+
+
+Fig. A.3: RMS error of the ODF calculations in the 400 −
+−550 nm spectral domain. Shown are errors of calculations with
+Castelli & Kurucz (2003) sub-binning (blue) and optimized sub-
+binning (orange) computed relative to the high-resolution calcu-
+lations.
+
+
+
+
+Article number, page 12 of 18
+                                                                                   N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+Appendix B: Interpolation errors of stellar limb                                                                                                                                                                  c
+  darkening                                                                                                                           1.0                                                                         α
+
+
+
+
+                                                                                                                    LD coefficie ts
+In Sect. 4 we discussed the errors in limb darkening curves as-                                                                       0.8                    MARCS, Teff = 3500 K, logg = 4.5
+sociated with the interpolation of the power-2 law coefficients                                                                       0.6
+from the MARCS and PHOENIX metallicity grids at solar ef-
+fective temperature (see Fig. 6). In Figs.B.1 and B.2 we show                                                                         0.4
+corresponding errors for hotter (9000 K) and cooler (3500 K)
+stars, respectively. In addition, we present interpolation errors                                                                             −4         −3               −2              −1        0         1
+                                                                                                                                                                                  M/H
+for several selected metallicity values in Fig. B.3.
+    We note that the α and c are not independent (Maxted 2018).
+                                                                                                                                       2
+As a result, the dependence of the limb darkening coefficients
+
+
+
+
+                                                                                                                  LD ratio - 1, %
+on metallicity contains wiggles (see Fig. 6 in the main text and                                                                       1
+Fig. B.2) arising from the fitting procedure. This, however, does
+not imply any abrupt changes in the limb darkening curves since                                                                        0
+the wiggles in one of the parameters are compensated by the
+                                                                                                                                      −1
+wiggles in another.
+                                                                                                                                            0.0        0.2               0.4             0.6       0.8        1.0
+                                                                                                                                                                                   μ
+                           0.70              c
+                                                        MARCS, Teff = 9000 K, logg = 4.5
+                                             α
+                                                                                                                                                   c
+                           0.65                                                                                                                    α
+                                                                                                                                      1.0
+         LD coeff c ents
+
+
+
+
+                                                                                                                   LD coeff c ents
+                           0.60                                                                                                       0.8                    PHOENIX, Teff = 3500 K, logg = 4.5
+                           0.55                                                                                                       0.6
+
+                           0.50                                                                                                       0.4
+                                    −4                 −3            −2             −1       0         1
+                                                                            M/H
+                                                                                                                                              −4         −3               −2              −1        0         1
+                           0.06                                                                                                                                                   M/H
+
+                           0.04
+ LD rat o - 1, %
+
+
+
+
+                                                                                                                                       4
+                           0.02
+                                                                                                                  LD rat o - 1, %
+
+
+
+
+                           0.00                                                                                                        2
+
+                    −0.02                                                                                                              0
+
+                                  0.0             0.2              0.4             0.6      0.8        1.0                            −2
+                                                                             μ
+                                                                                                                                            0.0        0.2               0.4             0.6       0.8        1.0
+                                                                                                                                                                                   μ
+                    0.70                 c
+                                         α
+                                                       PHOENIX, Te = 9000 K, logg = 4.5
+                    0.65                                                                                        Fig. B.2: Same as Fig. 6 but for a star with effective temperature
+   LD coe icients
+
+
+
+
+                                                                                                                of 3500 K.
+                    0.60
+
+                    0.55
+
+                    0.50
+                                   −4              −3               −2             −1        0         1
+                                                                           M/H
+
+                    0.20
+                    0.15
+ LD ratio - 1, %
+
+
+
+
+                    0.10
+                    0.05
+                    0.00
+
+                              0.0                0.2              0.4             0.6       0.8        1.0
+                                                                            μ
+
+
+Fig. B.1: Same as Fig. 6 but for a star with effective temperature
+of 9000 K.
+
+
+
+
+                                                                                                                                                                                        Article number, page 13 of 18
+                                                               A&A proofs: manuscript no. kostogryz
+
+
+                            MARCS, Teff = 3500 K, logg = 4.5          mh=-0.25                                                                       mh=-0.25
+               2.5                                                    mh=-0.2                                                                        mh=-0.2
+                                                                      mh=-0.15                 5                                                     mh=-0.15
+               2.0                                                    mh=-0.1                             PHOENIX, Teff = 3500 K, logg = 4.5         mh=-0.1
+                                                                      mh=-0.05                                                                       mh=-0.05
+                                                                      mh=0.0                   4                                                     mh=0.0
+               1.5                                                    mh=0.05                                                                        mh=0.05
+                                                                      mh=0.1                                                                         mh=0.1
+ LD atio, %
+
+
+
+
+                                                                                 LD ratio, %
+                                                                      mh=0.15                  3                                                     mh=0.15
+               1.0                                                    mh=0.2                                                                         mh=0.2
+
+               0.5                                                                             2
+
+               0.0                                                                             1
+
+              −0.5
+                                                                                               0
+              −1.0
+                     0.0   0.2          0.4           0.6       0.8        1.0                     0.0   0.2           0.4           0.6       0.8        1.0
+                                                 μ                                                                              μ
+
+
+                                      Fig. B.3: Same as lower panels in Fig. B.2 for selected values of metallicity.
+
+
+
+
+Article number, page 14 of 18
+                                                               N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+
+Appendix C: Biases of limb darkening coefficients
+The fitting of the limb darkening curve by any parameterized
+limb darkening law is bound to introduce biases. Fig. C.1 gives
+an example of the biases arising from the representation of the
+limb darkening curve by the power-2 law (see Eq. 3). The biases
+are given in terms of the h1 and h∗2 coefficients (see Sect. 5.3).
+The h1 coefficient is defined by Eq. 4. Since our limb darkening
+curves stop at µ = 0.01 instead of using the h2 coefficient given
+by Eq. 5 we introduce the h∗2 coefficient:
+        I pb (0.5) I pb (0.01)
+h∗2 =              −            = c(2−α − 100−α ).                                          (C.1)
+        I pb (1.0)   I pb (1.0)
+We compare the coefficients derived directly from the actual in-
+tensity profiles with the coefficients derived from c and α coeffi-
+cients extracted from power-2 law fit. Figure C.1 shows that h1
+coefficient is stable and can be obtained from the fitting proce-
+dure (see left panels of Fig. C.1), however, the fitting procedure
+can not return accurate values of h∗2 (see right panels of Fig. C.1).
+
+        0.78                                           0.450
+        0.76 Teff=5800K                                0.425
+             logg=4.5
+                                                       0.400
+        0.74
+                                                 h2*
+   h1
+
+
+
+
+                                                       0.375 Teff=5800K
+        0.72           from ld cur e
+                       from fit                        0.350 logg=4.5
+               −4          −2            0                     −4       −2            0
+                             M/H                                          M/H
+        0.80                                            0.50
+                                                        0.45
+        0.75
+                                                        0.40
+                                                 h2*
+   h1
+
+
+
+
+        0.70                                            0.35
+                                      M/H=0.0                                      M/H=0.0
+                                      logg=4.5          0.30                       logg=4.5
+        0.65
+                4000       6000         8000                     4000   6000         8000
+                            Teff, K                                      Teff, K
+
+
+
+Fig. C.1: Dependence of h1 (left panels) and h∗2 (right panels,
+see text for the definition) coefficients on metallicity top panels)
+and effective temperature (bottom panels). Dashed lines indicate
+solar value of the metallicity (M/H = 0, top panels) and effective
+temperature of 5800 K (bottom panels). Shown are h1 and h∗2
+values obtained from the actual intensity profiles (red curves)
+and power-2 law fit (blue curves).
+
+
+
+
+                                                                                                                          Article number, page 15 of 18
+                                                  A&A proofs: manuscript no. kostogryz
+
+Appendix D: Model atmosphere structure
+
+  Column Mass         T gas [K]   Pgas [g/cm3]    ne , [cm−1 ]   mean κRoss   Prad [g/cm3 ]   vturb [cm/s]
+ 8.2897116E-04        3832.3      2.621E+01      4.536E+09       3.815E-04    4.945E-02       2.000E+05
+ 1.0291720E-03        3846.3      3.255E+01      5.557E+09       4.365E-04    5.404E-02       2.000E+05
+ 1.2507761E-03        3861.5      3.955E+01      6.675E+09       4.935E-04    5.708E-02       2.000E+05
+ 1.4981936E-03        3876.7      4.738E+01      7.909E+09       5.553E-04    5.990E-02       2.000E+05
+ 1.7754502E-03        3892.0      5.614E+01      9.278E+09       6.230E-04    6.256E-02       2.000E+05
+ 2.0869355E-03        3907.5      6.599E+01      1.080E+10       6.974E-04    6.506E-02       2.000E+05
+ 2.4374832E-03        3923.3      7.708E+01      1.251E+10       7.796E-04    6.741E-02       2.000E+05
+ 2.8324288E-03        3939.5      8.957E+01      1.441E+10       8.708E-04    6.961E-02       2.000E+05
+ 3.2778695E-03        3956.4      1.037E+02      1.655E+10       9.713E-04    7.151E-02       2.000E+05
+ 3.7811817E-03        3974.2      1.196E+02      1.895E+10       1.081E-03    7.288E-02       2.000E+05
+ 4.3511980E-03        3992.6      1.376E+02      2.166E+10       1.200E-03    7.394E-02       2.000E+05
+ 4.9978036E-03        4011.4      1.580E+02      2.472E+10       1.332E-03    7.476E-02       2.000E+05
+ 5.7312986E-03        4030.5      1.812E+02      2.817E+10       1.478E-03    7.554E-02       2.000E+05
+ 6.5628019E-03        4049.9      2.075E+02      3.206E+10       1.642E-03    7.630E-02       2.000E+05
+ 7.5049880E-03        4069.6      2.373E+02      3.645E+10       1.825E-03    7.706E-02       2.000E+05
+ 8.5720521E-03        4089.6      2.711E+02      4.139E+10       2.029E-03    7.782E-02       2.000E+05
+ 9.7798796E-03        4109.9      3.093E+02      4.696E+10       2.258E-03    7.861E-02       2.000E+05
+ 1.1147618E-02        4130.6      3.525E+02      5.324E+10       2.508E-03    7.901E-02       2.000E+05
+ 1.2697192E-02        4151.6      4.015E+02      6.032E+10       2.788E-03    7.951E-02       2.000E+05
+ 1.4451969E-02        4172.9      4.570E+02      6.830E+10       3.099E-03    8.013E-02       2.000E+05
+ 1.6440889E-02        4194.4      5.199E+02      7.731E+10       3.439E-03    8.051E-02       2.000E+05
+ 1.8696647E-02        4216.1      5.912E+02      8.747E+10       3.820E-03    8.100E-02       2.000E+05
+ 2.1252873E-02        4237.8      6.721E+02      9.893E+10       4.244E-03    8.161E-02       2.000E+05
+ 2.4148314E-02        4259.7      7.636E+02      1.118E+11       4.719E-03    8.237E-02       2.000E+05
+ 2.7426245E-02        4281.6      8.673E+02      1.264E+11       5.248E-03    8.329E-02       2.000E+05
+ 3.1135900E-02        4303.6      9.846E+02      1.427E+11       5.839E-03    8.441E-02       2.000E+05
+ 3.5335958E-02        4325.8      1.117E+03      1.612E+11       6.489E-03    8.536E-02       2.000E+05
+ 4.0092969E-02        4348.1      1.268E+03      1.819E+11       7.214E-03    8.660E-02       2.000E+05
+ 4.5478774E-02        4370.4      1.438E+03      2.053E+11       8.022E-03    8.812E-02       2.000E+05
+ 5.1579831E-02        4392.7      1.631E+03      2.317E+11       8.911E-03    8.963E-02       2.000E+05
+ 5.8492898E-02        4415.1      1.850E+03      2.613E+11       9.903E-03    9.141E-02       2.000E+05
+ 6.6323034E-02        4437.5      2.097E+03      2.948E+11       1.101E-02    9.350E-02       2.000E+05
+ 7.5189164E-02        4459.9      2.378E+03      3.324E+11       1.224E-02    9.590E-02       2.000E+05
+ 8.5226074E-02        4482.3      2.695E+03      3.747E+11       1.361E-02    9.863E-02       2.000E+05
+ 9.6585480E-02        4504.8      3.054E+03      4.223E+11       1.514E-02    1.017E-01       2.000E+05
+ 1.0944850E-01        4527.5      3.461E+03      4.760E+11       1.683E-02    1.050E-01       2.000E+05
+ 1.2402293E-01        4550.2      3.922E+03      5.364E+11       1.870E-02    1.087E-01       2.000E+05
+ 1.4053256E-01        4572.9      4.444E+03      6.044E+11       2.078E-02    1.130E-01       2.000E+05
+ 1.5923698E-01        4595.7      5.036E+03      6.810E+11       2.309E-02    1.176E-01       2.000E+05
+ 1.8043159E-01        4618.5      5.706E+03      7.672E+11       2.565E-02    1.227E-01       2.000E+05
+ 2.0444196E-01        4641.3      6.465E+03      8.643E+11       2.851E-02    1.285E-01       2.000E+05
+       ...                ...           ...             ...          ...            ...             ...
+ 6.9362748E+00        9506.7      2.193E+05      4.563E+15       5.393E+01    5.901E+00       2.000E+05
+ 7.1592382E+00        9644.3      2.264E+05      5.218E+15       6.247E+01    5.634E+00       2.000E+05
+ 7.4026376E+00        9776.4      2.341E+05      5.925E+15       7.177E+01    5.138E+00       2.000E+05
+
+                                  Table D.1: An example of the model atmosphere structure CDS file
+
+    An example of the model atmosphere structure from set 2 for a star with M/H = 0.0, T eff = 5800 K, and log g = 4.5 is presented
+in the Table D.1. All model structures from both set 1 and set 2 are available in CDS. For each model we also provide the stellar
+parameters for which the model was computed, value of mixing-length parameter and overshoot, abundances, and convergence
+criteria (maximum temperature deviation).
+
+
+
+
+Article number, page 16 of 18
+                                Appendix E: Stellar limb darkening
+
+
+                                 M/H     T eff [K]   log g    Filter         I0                                                          Iµ /I0
+                                                                                           µ = 0.9        µ = 0.8        µ = 0.7        µ = 0.6        µ = 0.5        µ = 0.4       µ = 0.35
+                                  0.0     5800       3.0      Kepler    2.299429e+22      0.954169      0.90637711     0.85627962     0.80334817     0.74674548     0.68510651     0.65174239
+                                  0.0     5800       3.0       TESS     3.112463e+22     0.96412621     0.92624144     0.8859303      0.84258516     0.79528715     0.74259793     0.71356034
+                                  0.0     5800       3.0     CHEOPS     3.545205e+22     0.95291103     0.90391565     0.85269494     0.79875431     0.74130115     0.6790307      0.64545813
+                                  0.0     5800       3.0      PLATO     3.130497e+22     0.95469595     0.90760392     0.85841208     0.8066422      0.75153502     0.69184899     0.65968978
+                                  0.0     5800       3.5      Kepler    2.289401e+22     0.95424847     0.90635922     0.85594453     0.8024339      0.74496612     0.68222192     0.64827821
+                                  0.0     5800       3.5       TESS     3.103043e+22     0.96382873     0.92551012     0.88460208     0.84047679     0.79221866     0.73847001     0.70893979
+                                  0.0     5800       3.5     CHEOPS     3.528353e+22     0.95308098     0.90407529     0.85261873     0.7981719      0.73991464     0.67658253     0.64244276
+                                  0.0     5800       3.5      PLATO     3.127982e+22     0.95456711     0.90719646     0.85754018     0.80508501     0.74905415     0.68825172     0.65551985
+
+
+
+
+                                                                                                                                                                                                N. M. Kostogryz et al.: MPS-ATLAS stellar limb darkening
+                                Continuation of the table for other µ
+
+                                 M/H     T eff [K]   log g     Filter      µ = 0.3       µ = 0.25       µ = 0.22       µ = 0.2        µ = 0.17       µ = 0.15       µ = 0.12       µ = 0.1
+                                 0.0      5800        3.0     Kepler    0.61618003     0.57792628     0.55344507     0.53640692     0.50968056     0.49103299     0.46172275     0.44119012
+                                 0.0      5800        3.0      TESS     0.68222389     0.64809847     0.62604762     0.61060798     0.58623611     0.56911445     0.54197103     0.52273501
+                                 0.0      5800        3.0    CHEOPS     0.60977649     0.5715094      0.54707913     0.53010233     0.5035126      0.48498787     0.45591319     0.43557476
+                                 0.0      5800        3.0     PLATO      0.6255252     0.58889661     0.56551179     0.54925656     0.52377818     0.50600397     0.47803951     0.45840362
+                                 0.0      5800        3.5     Kepler    0.61219941     0.57360478     0.54907004     0.53208474     0.50559934     0.48722974     0.45849677     0.43841199
+                                 0.0      5800        3.5      TESS     0.67721969     0.64292727     0.62093974     0.60563144     0.58161047     0.56482857     0.53832829     0.51956651
+                                 0.0      5800        3.5    CHEOPS     0.60624819     0.5676317      0.54313532     0.52619924     0.49982598     0.48155844     0.45302328     0.4331036
+                                 0.0      5800        3.5     PLATO     0.62084566     0.58387002     0.56041369     0.54419016     0.51890371     0.5013622      0.47389123     0.45464392
+                                Continuation of the table for other µ
+
+                                 M/H     T eff [K]   log g     Filter     µ = 0.09       µ = 0.08       µ = 0.07       µ = 0.06       µ = 0.05       µ = 0.03       µ = 0.02       µ = 0.01
+                                 0.0      5800        3.0     Kepler    0.43056741     0.41964925     0.40835594     0.39655563     0.38402882     0.35498364     0.33629603     0.30979966
+                                 0.0      5800        3.0      TESS     0.51268769     0.50227727      0.4914053     0.47991661     0.46756168     0.43822948     0.41879704     0.39029907
+                                 0.0      5800        3.0    CHEOPS     0.42506164     0.41426255     0.40309925     0.39144218     0.3790755      0.35043099     0.33202249     0.30596518
+                                 0.0      5800        3.0     PLATO      0.4482219     0.43773728     0.42686981     0.41549016     0.40338606     0.3752644      0.35716206     0.33152686
+                                 0.0      5800        3.5     Kepler     0.4280108      0.4172993     0.40618727     0.39453405     0.38211566     0.35317981     0.3344814      0.30779138
+                                 0.0      5800        3.5      TESS     0.50975197     0.49956206     0.48889256     0.47758607     0.46539707     0.43640485     0.41719137     0.38898781
+                                 0.0      5800        3.5    CHEOPS     0.42279639     0.41218763     0.40118839     0.38965983     0.37738074     0.34878915     0.33032474     0.30399372
+                                 0.0      5800        3.5     PLATO     0.44465646     0.43435494     0.42365052     0.41240625     0.40040552     0.37239446     0.35428029     0.32845515
+
+                                                                          Table E.1: Example of CDS table for stellar limb darkening from set 2 at 24 view angles.
+Article number, page 17 of 18
+                                                 A&A proofs: manuscript no. kostogryz
+
+Appendix F: Parameterized stellar limb darkening
+
+ M/H     T eff [K]   log g        Filter        α            c             a1               a2            a3            a4
+ 0.0      5800        3.0        Kepler    0.73117934   0.62140873     0.39036346       0.61010164   -0.34607454    0.07746202
+ 0.0      5800        3.0         TESS     0.66372177   0.54465094     0.49676392       0.29724876   -0.12308084   -0.01209308
+ 0.0      5800        3.0       CHEOPS     0.73149898   0.63597503     0.38652769       0.58555249   -0.29821916    0.06131728
+ 0.0      5800        3.0        PLATO     0.70441783   0.63208348     0.40624144       0.48465071   -0.21847478    0.03848722
+ 0.0      5800        3.5        Kepler    0.73088466   0.62965908     0.43258289       0.40764303   -0.03294042   -0.07099229
+ 0.0      5800        3.5         TESS     0.66039557   0.55885557     0.52725347       0.12328191    0.15113149   -0.13983767
+ 0.0      5800        3.5       CHEOPS     0.73160528   0.64279276     0.42982258       0.38472421    0.01052298   -0.08538399
+ 0.0      5800        3.5        PLATO     0.70519720   0.64126459     0.44370735       0.30389336    0.06255640   -0.09404369
+
+                         Table F.1: Example of CDS table for stellar limb darkening coefficients from set 2.
+
+
+
+
+Article number, page 18 of 18
+

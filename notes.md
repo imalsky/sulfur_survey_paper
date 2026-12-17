@@ -1450,8 +1450,40 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The WASP-80b baseline record's tables are MPS-ATLAS set 2 with an empirical shift. Every fixed grid gives
     depths 36-235 ppm below them (F322W2: Stagger -65 to -221, set 1 -145 to -235) [`reviewer_tilt.log`,
     `baseline_inputs.log`], so no fixed grid reproduces that spectrum.
-  - Verdict: MPS-ATLAS set 1 replaces Stagger for every planet (decided). Open: nearest node or interpolation
-    (`todo.md`). Not yet in the driver.
+  - Verdict: MPS-ATLAS set 1 replaces Stagger for every planet, interpolated to the host (both decided). It
+    is in the driver ("Limb darkening: model rows per band").
+- **Limb darkening: model rows per band** [M, `records/reduction_checks/ld_grids/band_rows/`: `band_rows.py`,
+  `stagger_truth.py`, `depth_response.py`, `run.sh`, `hosts.txt`, `logs/`].
+  - MPS-ATLAS set 1, as ExoTiC-LD ships it, has 1221 wavelength rows. Each is the mean intensity of one opacity
+    interval (Kostogryz et al. 2023, arXiv 2303.02685; Kostogryz et al. 2022, arXiv 2206.06641, Appendix A;
+    both read, texts in `records/planet_papers/pdf/kostogryz2*`). Row spacing: 0.01 um below 3.2 um, 0.02 um
+    to 6.4 um, 0.04 um to 10.02 um, then no row to 20 um.
+  - ExoTiC-LD 3.2.1 (`_integrate_I_mu`) keeps the rows strictly inside a band. With two or more it integrates
+    linearly between them and leaves out the band outside the first and last row. With fewer it takes the row
+    nearest the band's centre.
+  - The ten G395 visits: of 564 science bins, 42 hold one row and none holds zero. Of 961 publication bins,
+    481 hold one and 143 hold zero (bands below the shipped throughput are not counted). ExoTiC-LD as written
+    minus rows resampled linearly: largest |du1| 0.0046 (science) and 0.0061 (publication), largest |du2|
+    0.0058.
+  - Depth response at a fixed orbit to a shift of (0.004, 0.002) in (u1, u2): -1.5 ppm (WASP-166b), -9.0 ppm
+    (WASP-39b), -0.4 ppm (HAT-P-26b), +19.8 ppm (HAT-P-30b, impact parameter 0.86). HAT-P-30b's 3.27-3.30 um
+    bin moves by -24.7 ppm (0.5 of its error) between the two integrations.
+  - Known-answer test. Truth: one Stagger node per host (rows every 1.6 to 2.2 A). It is averaged over the
+    MPS-ATLAS intervals, three integrations are run on the science bins of 18 detector spectra, and the depth
+    error is read on each visit's orbit. As rms per detector / largest bin / largest SO2 bin (3.95-4.15 um):
+    - A, ExoTiC-LD unchanged: 0.04 to 4.36 / 19.6 (HAT-P-30b NRS1 at 3.29 um, one row, on Pfund delta) /
+      3.13 ppm (HAT-P-12b; 1.7 or less elsewhere);
+    - B, rows interpolated linearly in wavelength: 0.03 to 1.93 / 7.6 / 6.03 ppm. Worse than A in the SO2
+      bins on 8 of the 10 detectors that hold them: it spreads Brackett alpha (4.05 um) into its neighbours;
+    - C, each row held over its own interval: 0.02 to 1.87 / 8.0 / 2.06 ppm.
+    The large errors of A sit on hydrogen lines of F stars with grazing orbits.
+  - The driver: `prefetch_ld.py` writes the host's interpolated model and Eureka! reads it as a custom grid.
+    The written model equals ExoTiC-LD's public trilinear interpolation (a driver test); its coefficients
+    equal the grid study's to 1e-8; all 13 hosts are written and a star off the grid is refused. A band with
+    no row within 0.025 um of its centre is refused; the largest distance in the current bins is 0.01 um.
+  - Verdict: WORKED. A is kept for G395: it is what every reduction with ExoTiC-LD does, and B and C have no
+    published use. Known cost: up to 20 ppm in HAT-P-30b's 3.29 um bin. Owed: the same test on the narrow
+    NIRCam bins before NIRCam runs (`todo.md`).
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
   `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
   **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
@@ -1687,7 +1719,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 
 - The MPS-ATLAS files have no row between 10.02 and 20 um, so MIRI bins past 10 um get the 10.02 um
   coefficients, and the study's range guard does not see it [M]. REAL: recorded in "Reduction checks: results";
-  the fit range ends at 10 um. A guard on rows inside each bin is owed with the driver change (`todo.md`).
+  the fit range ends at 10 um. The driver now refuses a bin with no model row within 0.025 um of its centre.
 - The nearest node is a knife-edge for WASP-80 and costs up to 40 ppm (0.85 bin errors) there; interpolation
   removes it, and Eureka! 1.4 has no setting for it [M]. REAL: the maintainer decided to interpolate, with
   ExoTiC-LD's own `trilinear` setting; the driver change is owed (`todo.md` item 2).
@@ -1749,6 +1781,28 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Not clear cut, by the review: the first group, threshold 6 against 7, no trace terms for every visit, the
   neighbour rows, the blue slope.
 
+#### Limb darkening in the driver (independent review of the change; no review file saved)
+
+- The interpolation, the file's layout, the refusal of a host the grid does not bracket, the fixed
+  coefficients in Stage 5, the throughput extension on the custom route, and no raise of the Stage 3
+  revision: all correct (high confidence). SETTLED.
+- ExoTiC-LD's integration on the model's coarse rows is a numerical issue, and the review's sizes match ours
+  [M]. It first recommended interpolating the rows in wavelength before any refit. REAL as an issue; that fix
+  was tested against a known answer and NOT ADOPTED: it is worse in the SO2 band ("Limb darkening: model rows
+  per band"). After the test the review recommended ExoTiC-LD's integration unchanged for G395, with a
+  coverage guard (medium-high confidence). Done: the guard is `check_ld_rows` in `reduce.py`.
+- The review reran the test with wavelength-weighted averages, corrected interval edges, the throughput
+  extension and a fitted baseline, over 596 channels: rms 1.63 (A), 1.02 (B), 0.88 ppm (C); largest 19.0,
+  8.4, 8.7; largest in the SO2 band 3.48, 5.81, 2.45 [I, the review's numbers]. SETTLED: same ranking.
+- A restart of the queue skips every finished visit. REAL: the `.done` markers are deleted for the refit.
+- Tests asked for: the comparison with ExoTiC-LD's public trilinear route (added); a test of the Stage 4
+  model step end to end and one on sparse rows (not added: the step ran once on a copied tree); the model
+  file's origin saved with each reduction (not done). OPEN, small (`todo.md`, driver hardening).
+- Narrow NIRCam bins: A and B differ by up to 32.8 ppm on WASP-80b, 10.5 on NGTS-2b and 12.9 ppm on WASP-94Ab
+  [I, the review's numbers, not rerun]. OPEN: tested before NIRCam runs.
+- If held intervals (C) were ever used: widths 100 A below 3.2 um, 200 A to 6.4 um, 400 A to 10.02 um, and
+  no interpolation across 10.02 to 20 um [I]. Not used.
+
 #### Raw-ramp injection tool and test design (no review file saved)
 
 - The injection is right in implementation (high confidence): one pixel followed by hand from the table to
@@ -1758,13 +1812,16 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - The test measures a response, not an absolute spectrum: an additive bias cancels, and a 1 % dilution passes
   at +200 ppm. REAL: stated in the entry, and a flat +1000 ppm variant is added to the plan.
 - The launchers stop at Stage 5 and write no spectrum and no comparison. REAL: the spectrum is exported with
-  the driver's `write_science` and compared by `compare_injection.py`; folding both into the launcher is owed.
-- Refit the injected run with the unchanged run's orbit as well, to separate the orbit's part. REAL, owed.
+  the driver's `write_science` and compared by `compare_injection.py`, both from the launcher (`run_full.sh`).
+- Refit the injected run with the unchanged run's orbit as well, to separate the orbit's part. REAL: the
+  launcher has the mode (`origorbit`); its run is owed.
 - The statistic: bin means of the table ignore masked columns and flux weights (up to 2.9 ppm); the two
   feature bands overlap, so the features should be fitted jointly with a line; the printed "rms" is a
-  standard deviation [I, the review's numbers]. REAL, owed before the sloped table is judged.
+  standard deviation [I, the review's numbers]. REAL, done: the expected change is weighted by the extracted
+  flux without the masked columns, and offset, slope and features are fitted together (`compare_injection.py`;
+  `known_answer.py` shows the fit can fail).
 - The resume launcher checks little (one detector, no check of the variant or of the segments), and neither
-  launcher clears old markers. REAL, small: owed with the launcher change.
+  launcher clears old markers. REAL, small, done: one launcher, which clears its markers at the start.
 
 #### Four open points of the reductions (asked after the six passed visits; no review file saved)
 

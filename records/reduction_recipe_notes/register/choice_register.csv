@@ -175,7 +175,7 @@ G395H,S4,compute_ld,False,exotic-ld,True x8,False x24,settled: equivalent,True a
 G395H,S4,compute_white,True,True,True x7; False x1,False x24,settled: control files,HAT-P-30b control files (Zenodo 18682265),,
 G395H,S4,correctDrift,False,False,False x8,False x24,settled: equals every recipe file,,,
 G395H,S4,custom_bin_file,,,NRS2_R400.txt x2; NRS1_R400.txt x1; ../NRS1_R400.txt x1; ../NRS2_R400.txt x1; None x1,,inactive: Eureka! 1.4 does not read this key,bins come through wave_input,,
-G395H,S4,custom_si_grid,None,,,,settled: Eureka! default,,,
+G395H,S4,custom_si_grid,None,$custom_si_grid,,,settled: maintainer,"the host's model file, written by prefetch_ld.py beside the Stage 4 control file (notes.md Limb darkening: model rows per band)",,
 G395H,S4,data_format,eureka,,,,settled: Eureka! default,,,
 G395H,S4,drift_hw,5,,5 x8,5 x24,settled: equals every recipe file,,,
 G395H,S4,drift_iref,-1,,-1 x8,-1 x24,settled: equals every recipe file,,,
@@ -184,7 +184,7 @@ G395H,S4,drift_preclip,0,,None x5; 0 x3,0 x24,inactive: used only when recordDri
 G395H,S4,drift_range,11,,11 x8,11 x24,settled: equals every recipe file,,,
 G395H,S4,exotic_ld_direc,,$exotic_ld_direc,/data/beegfs/astro-storage/groups/kreidberg/ahrer/Data/python_package_data/exotic-ld_data/ x4; /Users/vatsalpanwar/source/work/astro/projects/Warwick/jwst/exotic-ld_data/ x2; /file_path/exotic-ld_data/ x2,,housekeeping,,,
 G395H,S4,exotic_ld_file,None,,None x6; /Users/vatsalpanwar/source/work/astro/projects/Warwick/jwst/exotic-ld_data/Sensitivity_files/JWST_NIRSpec_G395H_throughput.csv x2,,housekeeping,,,
-G395H,S4,exotic_ld_grid,,stagger,3D x8,,settled: equivalent,stagger is ExoTiC-LD 3's name for the 3D grid the files call 3D,,
+G395H,S4,exotic_ld_grid,,custom,3D x8,,settled: maintainer,"custom: MPS-ATLAS set 1 interpolated to the host by ExoTiC-LD (trilinear), given to Eureka! as a file (methods.md Data; notes.md Limb-darkening grid)",,The published files use the Stagger 3D grid at its nearest node
 G395H,S4,expand,1,,,,settled: Eureka! default,,,
 G395H,S4,fill_value,mask,mask,mask x8,mask x24,settled: equals every recipe file,,,
 G395H,S4,filter,None,,,,settled: Eureka! default,,,
@@ -194,12 +194,12 @@ G395H,S4,inputdir,Stage3,$inputdir,Stage3 x2; Stage3/S3_2024-10-21_nirspec_HAT-P
 G395H,S4,inst,None,,,,settled: Eureka! default,,,
 G395H,S4,inst_filter,,,G395H x6; JWST_NIRSpec_G395H x2,,settled: read from the file header,eureka lib/util.py,,
 G395H,S4,isplots_S4,3,1,3 x6; 5 x2,5 x24,housekeeping,,,
-G395H,S4,logg,,$logg,4.1811 x4; 4.36 x2; 4.154 x2,,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395H,S4,logg,,,4.1811 x4; 4.36 x2; 4.154 x2,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395H,S4,mad_box_width,21,21,,,settled: maintainer,"Eureka! default 21, taken with mad_sigma 7 (the column rule)",,The template value changes to 21 with the Stage 4 change of the driver.
 G395H,S4,mad_sigma,7,7,,,settled: maintainer,"Claringbold et al. 2026, section 3.1.1: ""We further manually mask columns where the count is >15 sigma from a rolling mean of 20 pixels across the frame"". That is a test on counts, done by hand; Eureka!'s key tests the time-series scatter of each column, so 15 does not implement it.",Stage 4-5 of WASP-166b and HAT-P-30b at 15/20 and at Eureka!'s default 7/21 (outlier_bins/column_test_thresholds.py lists the masked columns),"On WASP-166b 15/20 masks 3 of 1274 columns and none in the outlier bin; Eureka!'s default 7/21 masks 18, with two of that bin's three bad columns. The outside review (notes.md (Outside reviews: reductions, G395H and G395M recipe)) proposes 7/21 plus a mask of every column with a permanently flagged pixel within one row of the trace, widened by one column: no paper states that rule. Decided: Eureka!'s column test at its default (7 sigma, box of 21), plus each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side. The template value changes to 7 with the Stage 4 change of the driver."
 G395H,S4,mask_columns,[],$mask_columns,,,settled: maintainer,"the column rule: each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; listed by reduce.py",records/reduction_checks/outlier_bins/column_rule.log,No column is masked by hand.
 G395H,S4,maxiters,20,10,5 x6; 10 x2,20 x24,settled: baseline,WASP-15b baseline control files (Zenodo 14779026): 10,"notes.md (Reduction checks: results) ""Setting steps on WASP-15b""",5 masks the same points.
-G395H,S4,metallicity,,$feh,-0.17 x4; 0.130 x2; -0.1 x2,,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395H,S4,metallicity,,,-0.17 x4; 0.130 x2; -0.1 x2,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395H,S4,minmu,0.1,0.1,,,settled: baseline,"the baseline's files leave the key out: the code default, 0.1","records/reduction_checks/register_set1/set1_table.log, arm minmu",With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one.
 G395H,S4,npixelbins,None,,,,settled: Eureka! default,,,
 G395H,S4,npixelshift,0,,,,settled: Eureka! default,,,
@@ -217,7 +217,7 @@ G395H,S4,spec_hw_range,[self.spec_hw],,,,settled: Eureka! default,,,
 G395H,S4,sub_continuum,True,,False x4; True x4,True x24,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395H,S4,sub_mean,True,,False x4; True x4,True x24,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395H,S4,sum_reads,True,,,,settled: Eureka! default,,,
-G395H,S4,teff,,$teff,6371 x4; 6304 x2; 6169 x2,,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395H,S4,teff,,,6371 x4; 6304 x2; 6169 x2,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395H,S4,time_axis,y,y,y x8,y x24,housekeeping,,,
 G395H,S4,topdir,,$topdir,./ x2; /path/ x2; /Users/vatsalpanwar/source/work/astro/projects/Warwick/jwst/ x2; /file_path/ x2,./ x24,housekeeping,,,
 G395H,S4,verbose,True,True,True x8,True x24,housekeeping,,,
@@ -472,7 +472,7 @@ G395M,S4,compute_ld,False,exotic-ld,True x8,False x2,settled: equivalent,True an
 G395M,S4,compute_white,True,True,True x7; False x1,False x2,settled: control files,HAT-P-30b control files (Zenodo 18682265),,
 G395M,S4,correctDrift,False,False,False x8,False x2,settled: equals every recipe file,,,
 G395M,S4,custom_bin_file,,,NRS2_R400.txt x2; NRS1_R400.txt x1; ../NRS1_R400.txt x1; ../NRS2_R400.txt x1; None x1,,inactive: Eureka! 1.4 does not read this key,bins come through wave_input,,
-G395M,S4,custom_si_grid,None,,,,settled: Eureka! default,,,
+G395M,S4,custom_si_grid,None,$custom_si_grid,,,settled: maintainer,"the host's model file, written by prefetch_ld.py beside the Stage 4 control file (notes.md Limb darkening: model rows per band)",,
 G395M,S4,data_format,eureka,,,,settled: Eureka! default,,,
 G395M,S4,drift_hw,5,,5 x8,5 x2,settled: equals every recipe file,,,
 G395M,S4,drift_iref,-1,,-1 x8,-1 x2,settled: equals every recipe file,,,
@@ -481,7 +481,7 @@ G395M,S4,drift_preclip,0,,None x5; 0 x3,0 x2,inactive: used only when recordDrif
 G395M,S4,drift_range,11,,11 x8,11 x2,settled: equals every recipe file,,,
 G395M,S4,exotic_ld_direc,,$exotic_ld_direc,/data/beegfs/astro-storage/groups/kreidberg/ahrer/Data/python_package_data/exotic-ld_data/ x4; /Users/vatsalpanwar/source/work/astro/projects/Warwick/jwst/exotic-ld_data/ x2; /file_path/exotic-ld_data/ x2,,housekeeping,,,
 G395M,S4,exotic_ld_file,None,,None x6; /Users/vatsalpanwar/source/work/astro/projects/Warwick/jwst/exotic-ld_data/Sensitivity_files/JWST_NIRSpec_G395H_throughput.csv x2,,housekeeping,,,
-G395M,S4,exotic_ld_grid,,stagger,3D x8,,settled: equivalent,stagger is ExoTiC-LD 3's name for the 3D grid the files call 3D,,
+G395M,S4,exotic_ld_grid,,custom,3D x8,,settled: maintainer,"custom: MPS-ATLAS set 1 interpolated to the host by ExoTiC-LD (trilinear), given to Eureka! as a file (methods.md Data; notes.md Limb-darkening grid)",,The published files use the Stagger 3D grid at its nearest node
 G395M,S4,expand,1,,,,settled: Eureka! default,,,
 G395M,S4,fill_value,mask,mask,mask x8,mask x2,settled: equals every recipe file,,,
 G395M,S4,filter,None,,,,settled: Eureka! default,,,
@@ -491,12 +491,12 @@ G395M,S4,inputdir,Stage3,$inputdir,Stage3 x2; Stage3/S3_2024-10-21_nirspec_HAT-P
 G395M,S4,inst,None,,,,settled: Eureka! default,,,
 G395M,S4,inst_filter,,,G395H x6; JWST_NIRSpec_G395H x2,,settled: read from the file header,eureka lib/util.py,,
 G395M,S4,isplots_S4,3,1,3 x6; 5 x2,5 x2,housekeeping,,,
-G395M,S4,logg,,$logg,4.1811 x4; 4.36 x2; 4.154 x2,,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395M,S4,logg,,,4.1811 x4; 4.36 x2; 4.154 x2,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395M,S4,mad_box_width,21,21,,,settled: maintainer,"Eureka! default 21, taken with mad_sigma 7 (the column rule)",,The template value changes to 21 with the Stage 4 change of the driver.
 G395M,S4,mad_sigma,7,7,,,settled: maintainer,"Claringbold et al. 2026, section 3.1.1: ""We further manually mask columns where the count is >15 sigma from a rolling mean of 20 pixels across the frame"". That is a test on counts, done by hand; Eureka!'s key tests the time-series scatter of each column, so 15 does not implement it.",Stage 4-5 of WASP-166b and HAT-P-30b at 15/20 and at Eureka!'s default 7/21 (outlier_bins/column_test_thresholds.py lists the masked columns),"On WASP-166b 15/20 masks 3 of 1274 columns and none in the outlier bin; Eureka!'s default 7/21 masks 18, with two of that bin's three bad columns. The outside review (notes.md (Outside reviews: reductions, G395H and G395M recipe)) proposes 7/21 plus a mask of every column with a permanently flagged pixel within one row of the trace, widened by one column: no paper states that rule. Decided: Eureka!'s column test at its default (7 sigma, box of 21), plus each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side. The template value changes to 7 with the Stage 4 change of the driver."
 G395M,S4,mask_columns,[],$mask_columns,,,settled: maintainer,"the column rule: each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; listed by reduce.py",records/reduction_checks/outlier_bins/column_rule.log,No column is masked by hand.
 G395M,S4,maxiters,20,10,5 x6; 10 x2,20 x2,settled: baseline,WASP-15b baseline control files (Zenodo 14779026): 10,"notes.md (Reduction checks: results) ""Setting steps on WASP-15b""",5 masks the same points.
-G395M,S4,metallicity,,$feh,-0.17 x4; 0.130 x2; -0.1 x2,,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395M,S4,metallicity,,,-0.17 x4; 0.130 x2; -0.1 x2,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395M,S4,minmu,0.1,0.1,,,settled: baseline,"the baseline's files leave the key out: the code default, 0.1","records/reduction_checks/register_set1/set1_table.log, arm minmu",With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one.
 G395M,S4,npixelbins,None,,,,settled: Eureka! default,,,
 G395M,S4,npixelshift,0,,,,settled: Eureka! default,,,
@@ -514,7 +514,7 @@ G395M,S4,spec_hw_range,[self.spec_hw],,,,settled: Eureka! default,,,
 G395M,S4,sub_continuum,True,,False x4; True x4,True x2,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395M,S4,sub_mean,True,,False x4; True x4,True x2,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395M,S4,sum_reads,True,,,,settled: Eureka! default,,,
-G395M,S4,teff,,$teff,6371 x4; 6304 x2; 6169 x2,,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395M,S4,teff,,,6371 x4; 6304 x2; 6169 x2,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395M,S4,time_axis,y,y,y x8,y x2,housekeeping,,,
 G395M,S4,topdir,,$topdir,./ x2; /path/ x2; /Users/vatsalpanwar/source/work/astro/projects/Warwick/jwst/ x2; /file_path/ x2,./ x2,housekeeping,,,
 G395M,S4,verbose,True,True,True x8,True x2,housekeeping,,,
@@ -1766,18 +1766,24 @@ PRISM,Light curves,White-light band,,the outer edges of the science bins,papers 
 NIRCam,Light curves,White-light band,,the outer edges of the science bins,papers use round limits near the detector edges,,ours,extensive_methods.md (Reduction settings and their sources),,
 SOSS,Light curves,White-light band,,the outer edges of the science bins,papers use round limits near the detector edges,,ours,extensive_methods.md (Reduction settings and their sources),,
 MIRI,Light curves,White-light band,,the outer edges of the science bins,papers use round limits near the detector edges,,ours,extensive_methods.md (Reduction settings and their sources),,
-G395H,Light curves,Limb-darkening law and source,,"quadratic, fixed, ExoTiC-LD with the Stagger 3D grid",BOWIE-ALIGN: the same,,settled: paper,"Claringbold et al. 2026, section 3.1",,
-G395M,Light curves,Limb-darkening law and source,,"quadratic, fixed, ExoTiC-LD with the Stagger 3D grid",BOWIE-ALIGN: the same,,settled: paper,"Claringbold et al. 2026, section 3.1",,
-PRISM,Light curves,Limb-darkening law and source,,"quadratic, fixed, ExoTiC-LD with the Stagger 3D grid",BOWIE-ALIGN: the same,,settled: paper,"Claringbold et al. 2026, section 3.1",,
-NIRCam,Light curves,Limb-darkening law and source,,"quadratic, fixed, ExoTiC-LD with the Stagger 3D grid",BOWIE-ALIGN: the same,,settled: paper,"Claringbold et al. 2026, section 3.1",,
-SOSS,Light curves,Limb-darkening law and source,,"quadratic, fixed, ExoTiC-LD with the Stagger 3D grid",BOWIE-ALIGN: the same,,settled: paper,"Claringbold et al. 2026, section 3.1",,
-MIRI,Light curves,Limb-darkening law and source,,"quadratic, fixed, ExoTiC-LD with the Stagger 3D grid",BOWIE-ALIGN: the same,,settled: paper,"Claringbold et al. 2026, section 3.1",,
-G395H,Light curves,Limb-darkening grid point,,"the nearest grid point, no interpolation",,,ours,ExoTiC-LD default,coefficients for the coolest and hottest hosts against the interpolated value,
-G395M,Light curves,Limb-darkening grid point,,"the nearest grid point, no interpolation",,,ours,ExoTiC-LD default,coefficients for the coolest and hottest hosts against the interpolated value,
-PRISM,Light curves,Limb-darkening grid point,,"the nearest grid point, no interpolation",,,ours,ExoTiC-LD default,coefficients for the coolest and hottest hosts against the interpolated value,
-NIRCam,Light curves,Limb-darkening grid point,,"the nearest grid point, no interpolation",,,ours,ExoTiC-LD default,coefficients for the coolest and hottest hosts against the interpolated value,
-SOSS,Light curves,Limb-darkening grid point,,"the nearest grid point, no interpolation",,,ours,ExoTiC-LD default,coefficients for the coolest and hottest hosts against the interpolated value,
-MIRI,Light curves,Limb-darkening grid point,,"the nearest grid point, no interpolation",,,ours,ExoTiC-LD default,coefficients for the coolest and hottest hosts against the interpolated value,
+G395H,Light curves,Limb-darkening law and source,,"quadratic, both coefficients fixed, ExoTiC-LD with the MPS-ATLAS set 1 models","BOWIE-ALIGN: quadratic, fixed, the Stagger 3D grid",,settled: maintainer,methods.md Data; notes.md Limb-darkening grid (Stagger has no node near WASP-80 or TOI-1130),,
+G395M,Light curves,Limb-darkening law and source,,"quadratic, both coefficients fixed, ExoTiC-LD with the MPS-ATLAS set 1 models","BOWIE-ALIGN: quadratic, fixed, the Stagger 3D grid",,settled: maintainer,methods.md Data; notes.md Limb-darkening grid (Stagger has no node near WASP-80 or TOI-1130),,
+PRISM,Light curves,Limb-darkening law and source,,"quadratic, both coefficients fixed, ExoTiC-LD with the MPS-ATLAS set 1 models","BOWIE-ALIGN: quadratic, fixed, the Stagger 3D grid",,settled: maintainer,methods.md Data; notes.md Limb-darkening grid (Stagger has no node near WASP-80 or TOI-1130),,
+NIRCam,Light curves,Limb-darkening law and source,,"quadratic, both coefficients fixed, ExoTiC-LD with the MPS-ATLAS set 1 models","BOWIE-ALIGN: quadratic, fixed, the Stagger 3D grid",,settled: maintainer,methods.md Data; notes.md Limb-darkening grid (Stagger has no node near WASP-80 or TOI-1130),,
+SOSS,Light curves,Limb-darkening law and source,,"quadratic, both coefficients fixed, ExoTiC-LD with the MPS-ATLAS set 1 models","BOWIE-ALIGN: quadratic, fixed, the Stagger 3D grid",,settled: maintainer,methods.md Data; notes.md Limb-darkening grid (Stagger has no node near WASP-80 or TOI-1130),,
+MIRI,Light curves,Limb-darkening law and source,,"quadratic, both coefficients fixed, ExoTiC-LD with the MPS-ATLAS set 1 models","BOWIE-ALIGN: quadratic, fixed, the Stagger 3D grid",,settled: maintainer,methods.md Data; notes.md Limb-darkening grid (Stagger has no node near WASP-80 or TOI-1130),,
+G395H,Light curves,Limb-darkening grid point,,"interpolated to the host's Teff, log g and [M/H] (ExoTiC-LD trilinear)",Eureka! 1.4 takes the nearest node,,settled: maintainer,notes.md Limb-darkening grid,,The nearest node costs WASP-80b up to 40 ppm
+G395M,Light curves,Limb-darkening grid point,,"interpolated to the host's Teff, log g and [M/H] (ExoTiC-LD trilinear)",Eureka! 1.4 takes the nearest node,,settled: maintainer,notes.md Limb-darkening grid,,The nearest node costs WASP-80b up to 40 ppm
+PRISM,Light curves,Limb-darkening grid point,,"interpolated to the host's Teff, log g and [M/H] (ExoTiC-LD trilinear)",Eureka! 1.4 takes the nearest node,,settled: maintainer,notes.md Limb-darkening grid,,The nearest node costs WASP-80b up to 40 ppm
+NIRCam,Light curves,Limb-darkening grid point,,"interpolated to the host's Teff, log g and [M/H] (ExoTiC-LD trilinear)",Eureka! 1.4 takes the nearest node,,settled: maintainer,notes.md Limb-darkening grid,,The nearest node costs WASP-80b up to 40 ppm
+SOSS,Light curves,Limb-darkening grid point,,"interpolated to the host's Teff, log g and [M/H] (ExoTiC-LD trilinear)",Eureka! 1.4 takes the nearest node,,settled: maintainer,notes.md Limb-darkening grid,,The nearest node costs WASP-80b up to 40 ppm
+MIRI,Light curves,Limb-darkening grid point,,"interpolated to the host's Teff, log g and [M/H] (ExoTiC-LD trilinear)",Eureka! 1.4 takes the nearest node,,settled: maintainer,notes.md Limb-darkening grid,,The nearest node costs WASP-80b up to 40 ppm
+G395H,Light curves,Limb-darkening band integration on the model's coarse rows,,"ExoTiC-LD's own, unchanged; a band with no model row within 0.025 um of its centre is refused",the same integration (ExoTiC-LD default),,settled: test,notes.md Limb darkening: model rows per band,,Largest bin 19.6 ppm against a known answer; two alternatives tested and not adopted
+G395M,Light curves,Limb-darkening band integration on the model's coarse rows,,"ExoTiC-LD's own, unchanged; a band with no model row within 0.025 um of its centre is refused",the same integration (ExoTiC-LD default),,settled: test,notes.md Limb darkening: model rows per band,,Largest bin 19.6 ppm against a known answer; two alternatives tested and not adopted
+PRISM,Light curves,Limb-darkening band integration on the model's coarse rows,,,,,open: needs a test,notes.md Limb darkening: model rows per band,the known-answer test on the mode's bins before its runs,Narrow NIRCam bins hold fewer rows
+NIRCam,Light curves,Limb-darkening band integration on the model's coarse rows,,,,,open: needs a test,notes.md Limb darkening: model rows per band,the known-answer test on the mode's bins before its runs,Narrow NIRCam bins hold fewer rows
+SOSS,Light curves,Limb-darkening band integration on the model's coarse rows,,,,,open: needs a test,notes.md Limb darkening: model rows per band,the known-answer test on the mode's bins before its runs,Narrow NIRCam bins hold fewer rows
+MIRI,Light curves,Limb-darkening band integration on the model's coarse rows,,,,,open: needs a test,notes.md Limb darkening: model rows per band,the known-answer test on the mode's bins before its runs,Narrow NIRCam bins hold fewer rows
 PRISM,Light curves,Fixed limb darkening in this mode,,"fixed, both coefficients, as in every mode",Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them,,settled: maintainer,methods.md Data,the mode's known-answer visit with fixed and with free coefficients,A paper's fitted coefficients are run once on the known-answer visit and listed as a difference.
 NIRCam,Light curves,Fixed limb darkening in this mode,,"fixed, both coefficients, as in every mode",Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them,,settled: maintainer,methods.md Data,the mode's known-answer visit with fixed and with free coefficients,A paper's fitted coefficients are run once on the known-answer visit and listed as a difference.
 SOSS,Light curves,Fixed limb darkening in this mode,,"fixed, both coefficients, as in every mode",Kepler-12b's paper fits empirical coefficients; SOSS papers often fit them,,settled: maintainer,methods.md Data,the mode's known-answer visit with fixed and with free coefficients,A paper's fitted coefficients are run once on the known-answer visit and listed as a difference.

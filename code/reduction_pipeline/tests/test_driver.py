@@ -1,6 +1,8 @@
 """Tests of the reduction driver's own arithmetic: the tilt screen, the control files, the chain check, the bar."""
 import json
 import os
+from pathlib import Path
+from types import SimpleNamespace
 
 import h5py
 import numpy as np
@@ -8,8 +10,12 @@ import pandas as pd
 import pytest
 from astropy.io import fits
 from astropy.table import Table
+from eureka.lib.readECF import MetaClass
+from eureka.S4_generate_lightcurves import generate_LD
+from exotic_ld import StellarLimbDarkening
 
 import compare
+import prefetch_ld
 import reduce
 import white_fit
 
@@ -351,3 +357,77 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     path, _, _ = reduce.write_bins({"detector": "nrs1", "sci_bins": str(touching)}, tmp_path, "sci", [])
     written = np.loadtxt(path)
     assert np.array_equal(written[1:, 0], written[:-1, 1])
+
+
+def test_stage4_limb_darkening_comes_from_the_driver_model(tmp_path):
+    """The rendered Stage 4 file points Eureka! at the driver's model, and Eureka! reads it back as written.
+
+    The model star follows the quadratic law exactly, with u1 stepping at 4 um, so Eureka!'s fit must return the
+    coefficients of each bin's side: a flipped mu axis or a wrong wavelength unit would not.
+    """
+    u1_blue, u1_red, u2, step_um = 0.08, 0.12, 0.18, 4.0
+    wave_aa = np.arange(27000.0, 53000.0, 100.0)
+    mus = np.array([1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.05, 0.01])  # ExoTiC-LD's order
+    u1 = np.where(wave_aa < 40000.0, u1_blue, u1_red)[:, None]  # the step in angstroms, written out
+    intensity = (1.0 + wave_aa / 1e5)[:, None] * (1.0 - u1 * (1.0 - mus) - u2 * (1.0 - mus) ** 2)
+    stage3(tmp_path, "nrs1", np.ones(N_INT))
+    with h5py.File(tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5", "a") as f:
+        f["x"], f["wave_1d"] = np.arange(700, 1900), np.linspace(2.9, 5.1, 1200)
+    s = dict(reduce.load_settings("WASP-166b", "nrs1"), sci_bins="R100:3.6:4.4", exotic_ld_direc=str(tmp_path))
+    ecf_dir = tmp_path / "ecf"
+    reduce.render(s, 4, tmp_path, ecf_dir, "sci")
+    prefetch_ld.write_intensity_file(ecf_dir / reduce.LD_MODEL_FILE, wave_aa, mus, intensity, "test")
+    (tmp_path / "Sensitivity_files").mkdir()
+    np.savetxt(tmp_path / "Sensitivity_files" / "JWST_NIRSpec_G395M_throughput.csv",
+               np.column_stack([wave_aa, np.ones_like(wave_aa)]), delimiter=",", header="wave,tp", comments="")
+
+    meta = MetaClass(str(ecf_dir), f"S4_{s['label']}.ecf")
+    assert (meta.exotic_ld_grid, meta.custom_si_grid) == ("custom", str(ecf_dir / reduce.LD_MODEL_FILE))
+    lo, hi = np.loadtxt(meta.wave_input, unpack=True)
+    meta.__dict__.update(inst="nirspec", filter="G395M", isplots_S4=0, verbose=False, exotic_ld_file=None,
+                         wave_low=lo, wave_hi=hi, nspecchan=lo.size)
+    spec = SimpleNamespace(wave_1d=SimpleNamespace(attrs={"wave_units": "microns"}))
+    quad = generate_LD.exotic_ld(meta, spec, SimpleNamespace(writelog=lambda *_a, **_k: None))[1]
+    blue, red = np.append(lo[1:], hi[-1]) <= step_um, lo >= step_um  # Eureka!'s band ends at the next lower edge
+    assert min(blue.sum(), red.sum()) > 5
+    assert np.allclose(quad[blue], [u1_blue, u2], rtol=0, atol=1e-8)
+    assert np.allclose(quad[red], [u1_red, u2], rtol=0, atol=1e-8)
+
+
+def test_a_bin_far_from_every_model_row_is_refused(tmp_path):
+    """MPS-ATLAS has no row between 10.02 and 20 um: a bin there would take the 10.02 um limb darkening."""
+    rows_um = np.concatenate([np.arange(2.8, 10.03, 0.02), [20.0]])
+    model = tmp_path / "model.txt"
+    prefetch_ld.write_intensity_file(model, rows_um * prefetch_ld.AA_PER_UM, np.array([1.0, 0.5]),
+                                     np.ones((rows_um.size, 2)), "test")
+    np.savetxt(tmp_path / "ok.txt", [[3.995, 4.005], [4.005, 4.015], [9.9, 10.0]])
+    reduce.check_ld_rows(model, tmp_path / "ok.txt")  # a narrow bin with no row inside is allowed
+    np.savetxt(tmp_path / "far.txt", [[9.9, 10.0], [10.0, 10.2], [10.2, 10.4]])
+    with pytest.raises(ValueError, match=r"centred at \[10\.1, 10\.3\] um"):
+        reduce.check_ld_rows(model, tmp_path / "far.txt")
+
+
+LD_DIREC = reduce.load_settings("WASP-166b", "nrs1")["exotic_ld_direc"]
+
+
+@pytest.mark.skipif(
+    not (Path(LD_DIREC) / reduce.LD_GRID).is_dir(),
+    reason="the limb-darkening grid files are not on this machine, and the test must not download them",
+)
+@pytest.mark.parametrize("target", ["WASP-166b", "WASP-15b"])  # WASP-15 lies on a grid plane (6300 K)
+def test_the_model_is_exotic_lds_own_trilinear_interpolation(target):
+    """The driver's model equals the public constructor's trilinear model, and is not the nearest node."""
+    s = reduce.load_settings(target, "nrs1")
+    star = (s["feh"], s["teff"], s["logg"])
+    wave, mus, intensity = prefetch_ld.interpolated_model(LD_DIREC, reduce.LD_GRID, *star)
+    public = StellarLimbDarkening(*star, reduce.LD_GRID, LD_DIREC, interpolate_type="trilinear", verbose=0)
+    nearest = StellarLimbDarkening(*star, reduce.LD_GRID, LD_DIREC, interpolate_type="nearest", verbose=0)
+    assert np.array_equal(wave, public.stellar_wavelengths)
+    assert np.array_equal(mus, public.mus)
+    assert np.array_equal(intensity, public.stellar_intensities)
+    assert not np.allclose(intensity, nearest.stellar_intensities, rtol=1e-4)
+
+
+def test_a_host_the_grid_cannot_interpolate_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="does not bracket"):
+        prefetch_ld.interpolated_model(str(tmp_path), reduce.LD_GRID, 0.0, 20000, 4.5)  # the grid ends at 9000 K

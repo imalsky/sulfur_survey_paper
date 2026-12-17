@@ -29,6 +29,14 @@ TEMPLATES = DRIVER / "templates"
 PAPER = DRIVER.parents[1]
 PRODUCTS = PAPER / "data" / "inhouse_reductions"  # one folder per planet
 LD_PREFETCH_TIMEOUT_S = 900
+# Limb darkening of every target: this ExoTiC-LD grid, interpolated to the host star by prefetch_ld.py and read by
+# Eureka! as its custom model (templates/S4.ecf). MPS-ATLAS set 1 (notes.md "Limb-darkening grid").
+LD_GRID = "mps1"
+LD_MODEL_FILE = f"S4_{LD_GRID}_interpolated_intensity.txt"  # written beside the Stage 4 control file
+# A limb-darkening band must have a model row this close to its centre, in um. ExoTiC-LD takes the row nearest the
+# centre of a band that holds fewer than two rows, however far away it is; the grid's intervals are 0.01 to 0.04 um
+# wide up to 10.02 um, and it has no row from there to 20 um (notes.md "Limb darkening: model rows per band").
+LD_MAX_ROW_DISTANCE_UM = 0.025
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
 BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka!
@@ -238,12 +246,26 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
     else:
         stage3 = newest_dir(topdir, det, "Stage3")
         masked = stage3_record(str(topdir / stage3))["masked_columns"]
-        values.update(inputdir=stage3, outputdir=f"{det}/Stage4_{variant}/", mask_columns=str(masked))
+        values.update(inputdir=stage3, outputdir=f"{det}/Stage4_{variant}/", mask_columns=str(masked),
+                      custom_si_grid=str(ecf_dir / LD_MODEL_FILE))
         values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant,
                                                                                              masked)
     ecf_dir.mkdir(parents=True, exist_ok=True)
     text = string.Template((TEMPLATES / f"S{stage}.ecf").read_text()).substitute(values)
     (ecf_dir / f"S{stage}_{s['label']}.ecf").write_text(text)
+
+
+def check_ld_rows(model: Path, bins: Path) -> None:
+    """Refuse a limb-darkening band whose centre has no row of the stellar model within LD_MAX_ROW_DISTANCE_UM."""
+    rows = np.loadtxt(model, skiprows=2, usecols=0)
+    lo, hi = np.loadtxt(bins, unpack=True, ndmin=2)
+    mid = 0.5 * (lo + np.append(lo[1:], hi[-1]))  # Eureka! 1.4: a band runs to the next bin's lower edge
+    distance = np.abs(rows[:, None] - mid).min(axis=0)
+    far = distance > LD_MAX_ROW_DISTANCE_UM
+    if far.any():
+        raise ValueError(f"{bins}: the stellar model {model.name} has no row within {LD_MAX_ROW_DISTANCE_UM} um of the "
+                         f"bins centred at {mid[far].round(4).tolist()} um (nearest rows {distance[far].round(3).tolist()} "
+                         "um away), so their limb darkening would come from another wavelength; cut those bins")
 
 
 def log_stage(topdir: Path, rec: dict, t_start: float, peak: int) -> None:
@@ -350,10 +372,13 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     topdir = topdir_of(target)
     ecf_dir = topdir / "ecf" / det / (f"s{stage}_{variant}" if variant else f"s{stage}")
     if stage == 4:
-        subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], "stagger",
-                        str(s["feh"]), str(s["teff"]), str(s["logg"]), f"JWST_NIRSpec_{s['grating']}"],
-                       check=True, timeout=LD_PREFETCH_TIMEOUT_S)
+        ecf_dir.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], LD_GRID,
+                        str(s["feh"]), str(s["teff"]), str(s["logg"]), f"JWST_NIRSpec_{s['grating']}",
+                        str(ecf_dir / LD_MODEL_FILE)], check=True, timeout=LD_PREFETCH_TIMEOUT_S)
     render(s, stage, topdir, ecf_dir, variant)
+    if stage == 4:
+        check_ld_rows(ecf_dir / LD_MODEL_FILE, topdir / det / f"bins_{variant}.txt")
     modname, func = STAGE_FUNCS[stage]
     fn = getattr(importlib.import_module(modname), func)
     if stage == 3:

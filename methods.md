@@ -148,8 +148,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS), the bins
   are those of the mode's baseline paper. A bin less than half covered is dropped.
 - Limb darkening is fixed, both quadratic coefficients, from the MPS-ATLAS set 1 stellar models, interpolated
-  to each host's Teff, log g and [M/H] by ExoTiC-LD. The reductions run so far used the nearest node of the
-  Stagger grid, which has none near WASP-80 or TOI-1130; they are refitted (`todo.md`).
+  to each host's Teff, log g and [M/H] by ExoTiC-LD. ExoTiC-LD's own integration over each bin is used as it
+  is, and a bin with no model row within 0.025 um of its centre is refused. The reductions run so far used
+  the nearest node of the Stagger grid, which has none near WASP-80 or TOI-1130; they are refitted (`todo.md`).
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and

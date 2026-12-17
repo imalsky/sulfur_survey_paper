@@ -1,0 +1,144 @@
+                                              Draft version March 7, 2023
+                                              Typeset using LATEX RNAAS style in AASTeX631
+
+
+
+
+                                                                       MPS-ATLAS library of stellar model atmospheres and spectra
+                                               N. Kostogryz,1 A. I Shapiro,1 V. Witzke,1 D. Grant,2 H. R. Wakeford,2 K. B. Stevenson,3 S. K. Solanki,1 and L. Gizon1, 4
+                                                              1 Max-Planck-Institut für Sonnensystemforschung, Justus-von-Liebig-Weg 3, 37077 Göttingen, Germany
+
+                                                          2 School of Physics, University of Bristol, HH Wils Physics Laboratory, Tyndall Avenue, Bristol BS8 1TL, UK
+                                                                            3 Johns Hopkins APL, 11100 Johns Hopkins Road, Laurel, MD 20723, USA
+arXiv:2303.02685v1 [astro-ph.SR] 5 Mar 2023
+
+
+
+
+                                                        4 Institut für Astrophysik, Georg-August-Universität Göttingen, Friedrich-Hund-Platz 1, 37077 Göttingen, Germany
+
+
+
+                                                                                                           ABSTRACT
+                                                        Stellar spectra contain a large amount of information about the conditions in stellar atmo-
+                                                      spheres. However, extracting this information is challenging and demands comprehensive numer-
+                                                      ical modelling. Here, we present stellar spectra synthesized using the recently developed state-
+                                                      of-the-art MPS-ATLAS code on a fine grid of stellar fundamental parameters. These calcu-
+                                                      lations have been extensively validated against solar and stellar observations and can be used
+                                                      for various astrophysical applications. The spectra are available at the Max Planck Digital
+                                                      Library (MPDL, https://edmond.mpdl.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.NJ56TR)
+                                                      and have been also incorporated into the ExoTiC-LD python package (https://github.com/Exo-
+                                                      TiC/ExoTiC-LD/ which returns stellar limb darkening coefficients used for the software package Ex-
+                                                      oplanet Timeseries Characterisation (ExoTic).
+
+
+                                                      Keywords: stars: atmospheres — methods: numerical
+
+
+
+                                                                                                       INTRODUCTION
+                                                Libraries of stellar synthetic spectra and their center-to-limb variations are often needed in the analysis of observed
+                                              spectroscopic and photometric data for various applications, e.g. for determining stellar fundamental parameters and
+                                              characterizing their orbiting planets. A number of spectral libraries have been developed, e.g. ATLAS9 (Kurucz
+                                              1993), NextGen (Hauschildt et al. 1999), MARCS (Gustafsson et al. 2008), Phoenix: Göttingen Spectral Library
+                                              (Husser et al. 2013), and STAGGER (Magic et al. 2015). In this paper, we present a new library of stellar specific
+                                              intensity spectra at different disk positions as well as disk-integrated flux spectra computed with the MPS-ATLAS code
+                                              (Witzke et al. 2021). We use the same grid of effective temperatures (Teff ), metallicities (M/H), and surface gravities
+                                              (log g) as Kostogryz et al. (2022) who recently used MPS-ATLAS to calculate stellar limb darkening coefficients. This
+                                              grid is substantially finer than other published grids especially in metallicity values.
+
+                                                                                 ATMOSPHERIC MODELS AND STELLAR SPECTRA
+                                                We have recently developed the one-dimensional (1D) Merged Parallelized Simplified ATLAS code (MPS-ATLAS
+                                              Witzke et al. 2021). It is based on the two codes ATLAS9 (Kurucz 1993) and DFSYNTHE (Castelli 2005; Kurucz
+                                              2005) which we have greatly updated. MPS-ATLAS has been intensively tested against solar and stellar observations
+                                              and incorporates improved molecular and atomic data (Witzke et al. 2021; Kostogryz et al. 2022). It incorporates the
+                                              implementation of the optimized opacity distribution functions (ODF, Cernetic et al. 2019; Anusha et al. 2021) as well
+                                              as MPI parallelization, which allowed us to perform calculations on a fine grid of stellar fundamental parameters.
+                                                Kostogryz et al. (2022) presented a new stellar limb darkening library which demonstrates excellent agreement
+                                              with available solar (Neckel & Labs 1994) and stellar data Maxted (2018, 2023). In Kostogryz et al. (2022) we only
+                                              provide limb darkening coefficients computed for passbands of broadband photometric missions, such as Kepler, TESS,
+                                              CHEOPS, and PLATO1 . In this paper, we provide the stellar spectra at 24 positions from the disk center to the limb and
+
+                                                1 This work is not an official PLATO mission deliverable
+2
+
+disk-integrated spectra (obtained from spectra calculated at different disk positions) together with the corresponding
+atmospheric models. The spectra are calculated on 1221 spectral intervals taken from Kurucz (1993). The calculations
+are performed on an extensive and fine grid of fundamental stellar parameters. Namely, the temperature grid covers
+the range from 3500 K to 9000 K with a step of 100 K. We further consider the range of gravity values 3.0 ≤ log g ≤ 5.0,
+which corresponds to stars from dwarfs to sub-giants. The most extensive grid is on stellar metallicity and covers a
+range from −5.0 to 1.5 with a step of 0.05 for −1 ≤ M/H ≤ 0.5, a step of 0.5 for M/H ≤ −2.5, and a step of 0.1 for
+the remaining metallicity values. A detailed description of the grid is given in Kostogryz et al. (2022).
+  We present two sets of model atmospheres and spectra, ‘set 1’ is based on the chemical element composition by
+Grevesse & Sauval (1998) and ‘set 2’ on the composition by Asplund et al. (2009). We used mixing-length parameter
+of 1.25 for ‘set 1’ and implemented values from Viani et al. (2018) for ‘set 2’. We allowed a convective overshoot of one
+pressure scale height for most of the models. Line blanketing was taken into account by using the Opacity Distribution
+Function(ODF) approach (Carbon 1984; Cernetic et al. 2019). For the ODF computations we considered more than
+100 million atomic and molecular transitions from Kurucz (2005). The shape of spectral lines is approximated by the
+Voigt profile and broadened using a micro-turbulent velocity of 2 km/s (see Kurucz 2005; Witzke et al. 2021). We
+include the continuum opacity contributions from both absorption and scattering processes (see details in Witzke et al.
+2021; Kostogryz et al. 2022).
+  Both sets of stellar model atmospheres and spectra are publicly available on the MPDL
+(https://edmond.mpdl.mpg.de/dataset.xhtml?persistentId=doi:10.17617/3.NJ56TR). In addition to the atmosphere
+structure (i.e. column mass, pressure and temperature) the models contain important input parameters, such as
+stellar parameters, overshoot, mixing-length parameter, and abundances of all chemical elements. We also include
+the convergence criteria, which are given by the maximum temperature change over all depth points between the two
+last iterations of the atmospheric structure calculations. For the subsequently computed spectra, we use the same
+settings, namely the same ODF, continuum opacity, equation-of-state and abundances, as were used for computing
+the atmospheric models.
+
+                                            INTEGRATION INTO EXOTIC-LD
+  ExoTiC-LD (Grant & Wakeford 2022) is a package developed from ExoTiC-ISM (Laginja & Wakeford 2020a,b). It
+produces stellar limb-darkening coefficients for specific instruments, stars, and wavelength ranges based on ATLAS9
+(Claret 2000) and STAGGER (Magic et al. 2015) libraries. We have incorporated our library (both ‘set 1’ and ‘set 2’)
+into ExoTiC-LD allowing users to obtain limb darkening coefficients with reduced errors for many stars (due to the fine
+grid of fundamental parameters we used and high accuracy of our calculations, see Witzke et al. 2021; Kostogryz et al.
+2022; Maxted 2023). Recently, Maxted (2023) obtained stellar limb darkening coefficients from Kepler and TESS
+observations and compared them to the coefficients computed with different existing spectra libraries. He found
+that MPS-ATLAS ‘set 1’ leads to a better agreement with the observed stellar limb darkening curves. Therefore, in
+ExoTiC-LD v3.0.0 (Grant & Wakeford 2022) we set the MPS-ATLAS ‘set 1’ to be the default limb darkening library.
+
+N.K. and L.G. acknowledge support from the German Aerospace Center (DLR FKZ 50OP1902). V.W. and A.I.S.
+were funded by the European Research Council (ERC) under the European Union’s Horizon 2020 research and in-
+novation program (grant no. 715947). L.G. acknowledges funding from ERC Synergy Grant WHOLE SUN 810218
+and from NYUAD Institute Grant G1502. D.G. acknowledges funding from the UKRI STFC Consolidated Grant
+ST/V000454/1.
+
+
+                                                       REFERENCES
+Anusha, L. S., Shapiro, A. I., Witzke, V., et al. 2021, ApJS,   Castelli, F. 2005, Memorie della Societa Astronomica
+ 255, 3, doi: 10.3847/1538-4365/abfb72                            Italiana Supplementi, 8, 34
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+  ARA&A, 47, 481,                                               Cernetic, M., Shapiro, A. I., Witzke, V., et al. 2019, A&A,
+  doi: 10.1146/annurev.astro.46.060407.145222                     627, A157, doi: 10.1051/0004-6361/201935723
+Carbon, D. F. 1984, in Methods in Radiative Transfer, ed.
+  W. Kalkofen (Cambridge University Press), 395–426             Claret, A. 2000, A&A, 363, 1081
+                                                                                                                           3
+
+Grant, D., & Wakeford, H. R. 2022, Exo-TiC/ExoTiC-LD:           Kurucz, R. L. 2005, Memorie della Societa Astronomica
+  ExoTiC-LD v3.0.0, v3.0.0, Zenodo,                               Italiana Supplementi, 8, 86
+  doi: 10.5281/zenodo.7437681                                   Laginja, I., & Wakeford, H. R. 2020a, Journal of Open
+                                                                  Source Software, 5, 2281, doi: 10.21105/joss.02281
+Grevesse, N., & Sauval, A. J. 1998, Space Sci. Rev., 85,
+                                                                —. 2020b, ExoTiC-ISM v2.0.0, v2.0.0, Zenodo,
+  161, doi: 10.1023/A:1005161325181
+                                                                  doi: 10.5281/zenodo.3923986
+Gustafsson, B., Edvardsson, B., Eriksson, K., et al. 2008,      Magic, Z., Chiavassa, A., Collet, R., & Asplund, M. 2015,
+  A&A, 486, 951, doi: 10.1051/0004-6361:200809724                 A&A, 573, A90, doi: 10.1051/0004-6361/201423804
+Hauschildt, P. H., Allard, F., & Baron, E. 1999, ApJ, 512,      Maxted, P. F. L. 2018, A&A, 616, A39,
+  377, doi: 10.1086/306745                                        doi: 10.1051/0004-6361/201832944
+                                                                Maxted, P. F. L. 2023, MNRAS, 519, 3723,
+Husser, T. O., Wende-von Berg, S., Dreizler, S., et al. 2013,
+                                                                  doi: 10.1093/mnras/stac3741
+  A&A, 553, A6, doi: 10.1051/0004-6361/201219058                Neckel, H., & Labs, D. 1994, SoPh, 153, 91,
+Kostogryz, N. M., Witzke, V., Shapiro, A. I., et al. 2022,        doi: 10.1007/BF00712494
+  A&A, 666, A60, doi: 10.1051/0004-6361/202243722               Viani, L. S., Basu, S., Ong J., M. J., Bonaca, A., & Chaplin,
+Kurucz, R. 1993, ATLAS9 Stellar Atmosphere Programs               W. J. 2018, ApJ, 858, 28, doi: 10.3847/1538-4357/aab7eb
+                                                                Witzke, V., Shapiro, A. I., Cernetic, M., et al. 2021, A&A,
+  and 2 km/s grid. Kurucz CD-ROM No. 13. Cambridge,
+                                                                  653, A65, doi: 10.1051/0004-6361/202140275
+  13
+This figure "orcid-ID.png" is available in "png" format from:
+
+        http://arxiv.org/ps/2303.02685v1
+

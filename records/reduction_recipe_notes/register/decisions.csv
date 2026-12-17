@@ -35,14 +35,15 @@ G395H+G395M,S4,compute_white,settled: control files,HAT-P-30b control files (Zen
 G395H+G395M,S4,custom_bin_file,inactive: Eureka! 1.4 does not read this key,bins come through wave_input,,
 G395H+G395M,S4,drift_postclip,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395H+G395M,S4,drift_preclip,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
-G395H+G395M,S4,exotic_ld_grid,settled: equivalent,stagger is ExoTiC-LD 3's name for the 3D grid the files call 3D,,
+G395H+G395M,S4,custom_si_grid,settled: maintainer,"the host's model file, written by prefetch_ld.py beside the Stage 4 control file (notes.md Limb darkening: model rows per band)",,
+G395H+G395M,S4,exotic_ld_grid,settled: maintainer,"custom: MPS-ATLAS set 1 interpolated to the host by ExoTiC-LD (trilinear), given to Eureka! as a file (methods.md Data; notes.md Limb-darkening grid)",,The published files use the Stagger 3D grid at its nearest node
 G395H+G395M,S4,inst_filter,settled: read from the file header,eureka lib/util.py,,
-G395H+G395M,S4,logg,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395H+G395M,S4,logg,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395H+G395M,S4,mad_box_width,settled: maintainer,"Eureka! default 21, taken with mad_sigma 7 (the column rule)",,The template value changes to 21 with the Stage 4 change of the driver.
 G395H+G395M,S4,mad_sigma,settled: maintainer,"Claringbold et al. 2026, section 3.1.1: ""We further manually mask columns where the count is >15 sigma from a rolling mean of 20 pixels across the frame"". That is a test on counts, done by hand; Eureka!'s key tests the time-series scatter of each column, so 15 does not implement it.",Stage 4-5 of WASP-166b and HAT-P-30b at 15/20 and at Eureka!'s default 7/21 (outlier_bins/column_test_thresholds.py lists the masked columns),"On WASP-166b 15/20 masks 3 of 1274 columns and none in the outlier bin; Eureka!'s default 7/21 masks 18, with two of that bin's three bad columns. The outside review (notes.md (Outside reviews: reductions, G395H and G395M recipe)) proposes 7/21 plus a mask of every column with a permanently flagged pixel within one row of the trace, widened by one column: no paper states that rule. Decided: Eureka!'s column test at its default (7 sigma, box of 21), plus each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side. The template value changes to 7 with the Stage 4 change of the driver."
 G395H+G395M,S4,mask_columns,settled: maintainer,"the column rule: each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; listed by reduce.py",records/reduction_checks/outlier_bins/column_rule.log,No column is masked by hand.
 G395H+G395M,S4,maxiters,settled: baseline,WASP-15b baseline control files (Zenodo 14779026): 10,"notes.md (Reduction checks: results) ""Setting steps on WASP-15b""",5 masks the same points.
-G395H+G395M,S4,metallicity,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395H+G395M,S4,metallicity,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395H+G395M,S4,minmu,settled: baseline,"the baseline's files leave the key out: the code default, 0.1","records/reduction_checks/register_set1/set1_table.log, arm minmu",With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one.
 G395H+G395M,S4,nspecchan,settled: bins come through wave_input,methods.md Data: R = 100,,
 G395H+G395M,S4,recordDrift,settled: control files,HAT-P-30b control files (Zenodo 18682265): False,,
@@ -50,7 +51,7 @@ G395H+G395M,S4,sigma,settled: maintainer,"Claringbold et al. 2026 (HAT-P-30b), s
 G395H+G395M,S4,spam_file,inactive: compute_ld is exotic-ld,template,,
 G395H+G395M,S4,sub_continuum,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
 G395H+G395M,S4,sub_mean,inactive: used only when recordDrift or correctDrift is on,eureka S4 drift.py,,
-G395H+G395M,S4,teff,settled: per visit,NASA Exoplanet Archive composite table (targets.toml),,
+G395H+G395M,S4,teff,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 G395H+G395M,S4,wave_input,settled: the survey's R = 100 grid,methods.md Data,,
 G395H+G395M,S4,wave_max,ours: the white band is the outer edges of the bins,,,
 G395H+G395M,S4,wave_min,ours: the white band is the outer edges of the bins,,,

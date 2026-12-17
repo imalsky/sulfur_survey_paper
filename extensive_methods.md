@@ -776,19 +776,38 @@ measured; the HAT-P-30b file has 10).
     with `ignore_low` 766 and `bg_hw` 8 (the G395H NRS1 value; also Mayo et al. 2025's value on WASP-166b) [M,
     `extensive_methods.md` "Reduction settings and their sources" "G395M (NRS1 only)"].
   - A bin that is less than half covered is dropped.
-- Limb darkening is fixed, from the MPS-ATLAS set 1 stellar models (decided; the driver still runs the Stagger
-  3D grid until the queue ends, and every finished visit is then refitted).
+- Limb darkening is fixed, from the MPS-ATLAS set 1 stellar models (decided). The driver runs this rule; the
+  visits reduced before it are refitted from Stage 4 (`todo.md`).
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `notes.md` "Limb-darkening grid"].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
     `interpolate_type`, so it takes the nearest node; ExoTiC-LD's own `trilinear` setting does the
-    interpolation [M, `exotic_ld/ld_computation.py` of the reduction environment]. Our step calls ExoTiC-LD
-    with that setting and gives Eureka! the coefficients as a file. The nearest node costs WASP-80b up to
-    40 ppm (0.85 bin errors) and changes the other hosts by a median of 1.2 ppm [M, `notes.md`
-    "Limb-darkening grid"].
-  - The step refuses a bin with no grid row inside it: the grid has none between 10.02 and 20 um. It also
-    refuses a host for which ExoTiC-LD cannot interpolate: without the 8 surrounding nodes ExoTiC-LD falls
-    back to the nearest node [M, `records/reduction_checks/ld_grids/coverage.py`].
+    interpolation [M, `exotic_ld/ld_computation.py` of the reduction environment]. `prefetch_ld.py` builds
+    the host's model with that setting and writes its intensities (1221 wavelength rows, 24 angles) as a
+    file beside the Stage 4 control file. Eureka! reads it through its own route for a user model
+    (`exotic_ld_grid custom`, `custom_si_grid`), and ExoTiC-LD computes each bin's coefficients from it as
+    from any grid. The written model equals ExoTiC-LD's public trilinear interpolation (a driver test). The
+    nearest node costs WASP-80b up to 40 ppm (0.85 bin errors) and changes the other hosts by a median of
+    1.2 ppm [M, `notes.md` "Limb-darkening grid"].
+  - The step refuses a bin whose centre has no model row within 0.025 um (`LD_MAX_ROW_DISTANCE_UM` in
+    `reduce.py`): the grid has no row between 10.02 and 20 um, and its rows are at most 0.04 um apart below
+    that. It also refuses a host that the grid does not bracket: ExoTiC-LD would fall back to the nearest
+    node [M, `records/reduction_checks/ld_grids/coverage.py`; driver tests].
+  - The model has few wavelength rows per bin. Each row is the mean intensity of one opacity interval, 0.02 um
+    wide from 3.2 to 6.4 um (Kostogryz et al. 2022, 2023). ExoTiC-LD treats the rows as
+    points: with two or more inside a bin it integrates between them, and with fewer it takes the row nearest
+    the bin's centre. Of the 564 science bins of the ten G395 visits, 42 hold one row and none holds zero.
+    - Tested against a known answer (a Stagger node, about 200 rows a bin, averaged over the MPS-ATLAS
+      intervals): the depth error is 0.04 to 4.4 ppm rms per detector and at most 3.1 ppm in the SO2 band.
+      The largest bin is 19.6 ppm: HAT-P-30b at 3.29 um, one row on a hydrogen line, a grazing orbit; 0.4
+      of that bin's error.
+    - Two other integrations were tested: rows interpolated in wavelength, and each row held over its own
+      interval. They lower the largest bin to 8 ppm, but no published reduction uses them, and the first is
+      worse in the SO2 band (6.0 ppm).
+    - ExoTiC-LD's integration is kept as it is, as in every published reduction that uses it. An outside
+      review first preferred the interpolated rows and agreed with this choice after the test. The test is
+      repeated on the narrow NIRCam bins before NIRCam runs [M, `notes.md` "Limb darkening: model rows per
+      band"].
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `notes.md` "Reduction checks: results" "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
@@ -800,10 +819,9 @@ measured; the HAT-P-30b file has 10).
     0.10 removes the constant and keeps the same 9 ppm rise to the red, at 7 % more scatter. Coefficients free
     in 0-1 with a posterior median read 3 to 28 ppm low. Both stay fixed [M, `notes.md` "Limb-darkening rule
     test"].
-  - In the reductions run so far the law is quadratic, with both coefficients fixed, from ExoTiC-LD on the
-    Stagger 3D grid, at the nearest grid point with no interpolation. The stellar numbers are from the Archive
-    composite table [M, `extensive_methods.md` "Reduction settings and their sources";
-    `register/outside_choices.csv`].
+  - The spectra made before this rule used the Stagger 3D grid at the nearest grid point, with the same
+    quadratic law and both coefficients fixed. The stellar numbers are from the Archive composite table [M,
+    `extensive_methods.md` "Reduction settings and their sources"; `register/outside_choices.csv`].
   - `minmu` is 0.1: the baseline's files leave the key out, so the code default applies. The driver had 0.2,
     the Eureka! template value, before it was brought to the baseline.
   - Its size: on HAT-P-30b, with the geometry fixed, `minmu` 0.1 against 0.2 moves the bins by a median 0.46
@@ -1465,10 +1483,11 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | maxiters, boundary, fill_value | 10, fill, mask | B |
 | mad_sigma, mad_box_width | 7, 21 | T, the column rule: Eureka! 1.4's defaults. The baseline's Eureka! has no column test ("Bad detector columns") |
 | mask_columns | each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; `reduce.py` lists them from the Stage 2 files when Stage 3 ends (`static_dq_columns`) and saves the list in the Stage 3 record. The trace row of a column is its brightest row, smoothed by a running median over 21 columns (mirrored at the window edges) | T, the column rule. No column is masked by hand |
-| Limb darkening | ExoTiC-LD, Stagger 3D grid, quadratic | R |
+| Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic (`exotic_ld_grid custom`, `custom_si_grid` the host's model file from `prefetch_ld.py`) | T, decided: `notes.md` "Limb-darkening grid". The paper uses the Stagger 3D grid |
 | Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
 | minmu | 0.1 | B (its files leave the key out; the code default). With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one |
-| ExoTiC-LD grid point | nearest grid point (Teff 6500, logg 4.5, [M/H] 0.0) | ExoTiC-LD default `nearest` |
+| ExoTiC-LD grid point | interpolated to the host's Teff, logg and [M/H] (ExoTiC-LD `trilinear`) | T, decided: `notes.md` "Limb-darkening grid". Eureka! 1.4 alone takes the nearest node |
+| Band integration | ExoTiC-LD's own; a bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`) | T: `notes.md` "Limb darkening: model rows per band" |
 
 ### Stage 5
 
@@ -1552,7 +1571,7 @@ Detector columns from the jwst 2.0.1 WCS of 1281 obs 2: the S1600A1 box starts a
 | Stage 4: bins | constant R = 100, 2.88-5.144 um, 58 bins | M, C (range) |
 | Stage 4: white-light band | 2.88-5.144 um (the grid's outer edges) | C |
 | Stage 4: clip_binned 5 sigma, box 5; mad_sigma 7, box 21; mask_columns | as G395H | B, T |
-| Stage 4: LD | ExoTiC-LD Stagger quadratic, minmu 0.1, mode JWST_NIRSpec_G395M | R; B (minmu) |
+| Stage 4: LD | ExoTiC-LD, MPS-ATLAS set 1 interpolated to the host, quadratic, minmu 0.1, mode JWST_NIRSpec_G395M | as G395H; B (minmu) |
 | Stage 5 | as G395H (above) | R, M, C |
 
 C choices for G395M: ignore_low 766, bg_hw 8, the window start at column 766, bg_method median, the

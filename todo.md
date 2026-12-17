@@ -34,7 +34,7 @@ planets are deleted.
 ## Work
 
 1. **G395H and G395M.** All 10 visits pass at Stage 1-3 revision 4 (WASP-94Ab only as a known-answer check).
-   Left: limb darkening from MPS-ATLAS, interpolated and fixed, in the driver, with refits; check
+   Left: the refit of Stages 4-5 of all ten with the new limb darkening (in the driver, reviewed); check
    the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; the
    injection and seed-repeat tests at this recipe; a target for HAT-P-1b (it has no published table to compare
    with); the figure of ours against published.
@@ -46,9 +46,8 @@ planets are deleted.
    - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it), and
      how the ramp is fitted per channel: left free in every channel, least squares does not pin it down
      (`notes.md` "PRISM baseline form"). It needs a rule and an outside review;
-   - limb darkening from MPS-ATLAS set 1, interpolated to each host by ExoTiC-LD (`trilinear`), in the driver:
-     a coefficient file per visit for Eureka!, a guard that refuses a bin with no grid row inside it, a review,
-     and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening grid");
+   - limb darkening: the known-answer test of the model's coarse rows on the narrow NIRCam bins, before
+     NIRCam runs (`notes.md` "Limb darkening: model rows per band");
    - MIRI: the WASP-39b pilot matches its baseline record (`notes.md` "MIRI pilot"). Owed: one arm with
      clipping and the first group dropped (it needs the raw data again); the bad-row rule in the driver,
      with its neighbour rows tested apart; the guard on files under 100 integrations; the templates;
@@ -94,7 +93,8 @@ planets are deleted.
     queue ends: a fixed core count for the cosmic-ray step; no raw-file delete after a failed detector lookup; a
     `.done` marker that is checked against the revision; one queue at a time; a chain statistic that is not
     finite fails; a test of the edge join that can fail; a seed that also covers emcee's moves, so a fit repeats; the comments in
-    `targets.toml` and `reduce.py` that name removed pages. For this run, each product is checked by hand first.
+    `targets.toml` and `reduce.py` that name removed pages; a test of the Stage 4 limb-darkening step end to
+    end, and the model file's origin saved with each reduction.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
     open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen
     limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
@@ -107,6 +107,6 @@ planets are deleted.
 17. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
 18. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
-    WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). Owed, after the limb-darkening
-    change: +1000 ppm, the sloped table with two features, the unchanged-orbit fit, WASP-15b; then the
-    comparison folded into the launcher.
+    WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). The launcher now exports and
+    compares each run. Owed, after the refit: +1000 ppm, the sloped table with two features, the
+    unchanged-orbit fit, WASP-15b.
