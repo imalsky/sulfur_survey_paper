@@ -155,7 +155,9 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=(-0.0005947, 0.0068871),
         spot_note="spot crossing of about 30 min, masked in the white-light fit (analysis A; analysis B quotes the "
-        "phase range); analysis C uses -0.000519 to +0.00695, analysis D integrations 6500-7200",
+        "phase range); analysis C uses -0.000519 to +0.00695, analysis D integrations 6500-7200. The phases are "
+        "anchored here on the catalogue-predicted tc: the paper gives no fitted mid-time for this visit (its "
+        "analysis B phases with the Baluev et al. 2019 ephemeris), so the offset from their anchor is not measured",
         src="scratch download of arXiv:2407.06163, saved as records/planet_papers/pdf/fu24_hd189.txt (Methods, "
         "analyses A-D)",
     ),
@@ -337,8 +339,10 @@ PAPER = {
         trim_int=0,
         trim="none stated",
         tilt=(200, 1),
-        tilt_note="tilt event about 1.4 h after mid-transit, 'integration ~200' (Radica et al. 2023, Sec. 3.1); no "
-        "flux step in their 25-pixel box, a jump term was disfavoured; Radica et al. 2026 remove it by PCA",
+        tilt_note="provisional integration: Radica et al. 2023 (Sec. 3.1) write 'approximately 1.4 hr after "
+        "mid-transit (integration ~200)' and elsewhere '~1 hr after the transit midpoint'; integration 200 is about "
+        "0.9 h after the predicted tc. The papers fit no step: no discontinuity in their 25-pixel box, a jump term "
+        "was disfavoured; Radica et al. 2026 remove it by PCA",
         spot_phase=None,
         spot_note="none mentioned",
         src="records/planet_papers/pdf/radica23.txt (Sec. 3.1, App. C); radica26.txt (Sec. 2.2)",
@@ -462,8 +466,10 @@ PAPER = {
         kind="table in the paper only",
         files={},
         split="",
-        columns="Tables 3 (F322W2) and 4 (F444W) of the paper: bin range (um), depth (ppm); the "
-        "saved text shows only the first and last rows; no file on disk, none in the Archive",
+        columns="Tables 3 (F322W2) and 4 (F444W): bin range (um), depth (ppm). The paper and its arXiv source "
+        "(ms.tex) print only the first and last 10 rows; the full machine-readable table is at the journal, not "
+        "retrieved; no file on disk, none in the Archive. Table 3's note says its depths are offset by -163 ppm, "
+        "the text says they are not",
         ref_source="the only GJ 3470 b F322W2 transit; the paper's Zenodo 10779291 holds control files only; the "
         "F322W2 depths are offset by -163 ppm in the paper's figure",
         trim_int=None,
@@ -645,7 +651,7 @@ def run_visit(
     if not event.startswith("transit"):
         reasons.append(f"not a transit of {planet} ({event})")
     if d["kind"] == N:
-        reasons.append("no published transmission spectrum")
+        reasons.append(f"no published transmission spectrum: {d['ref_source']}")
     row = dict(
         planet=planet,
         mode=mode,
