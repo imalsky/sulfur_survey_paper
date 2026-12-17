@@ -1050,7 +1050,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     down: means within 1.5 ppm, no slope, every bin within 0.51 of a bin error, and within 0.03 once the masks
     are shared. The survey keeps fits at R = 100. Not shown: the other modes, and free limb darkening, where
     Carter, May et al. 2024 find 110 +- 29 ppm between the two orders on G395H and 37 +- 27 ppm with fixed
-    coefficients (`extensive_methods.md` "What the papers on each planet did").
+    coefficients (`extensive_methods.md` "Notes from the published recipes").
 - **PRISM baseline form: line, ramp or quadratic on the record's light curves** (Zenodo 17295045, WASP-39b
   1366/4; least squares only) [M, `records/reduction_checks/baseline_prism/steps/`].
   - White light curve, 20,594 points (`bic_white.log`): BIC(line) - BIC(line + ramp) is 546 with the record's
