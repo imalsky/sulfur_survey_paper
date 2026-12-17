@@ -254,9 +254,35 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   [M, `records/retrieval_method_checks/mass_treatment/`]. The code's `infer_lnM` does this in the radiative
   transfer only; the chemistry keeps the fixed mass. Verdict: INCONCLUSIVE as a count (fixed leads 22 to 14
   overall, sampling leads 14 to 10 among papers that state it). The mass stays fixed, the simplest
-  established method (decided by the maintainer). Not measured: the posterior shift with a
-  sampled mass. One finding on a published prior: Fairman et al. 2026's N(2.858, 0.026) on log g for NGTS-2b
+  established method (decided by the maintainer). What a mass error does to a fit is measured in
+  "Mass sensitivity test". One finding on a published prior: Fairman et al. 2026's N(2.858, 0.026) on log g for NGTS-2b
   matches the radius error alone; with the 17 % mass error it would be about 0.078 dex [I].
+- **Mass sensitivity test: what a 1 sigma mass error does to a fit** (asked by an outside review) [M,
+  `records/retrieval_method_checks/mass_treatment/fisher_test/`: `report.txt`, `scripts/`, `logs/`, `results/`; the
+  saved columns stay in vulcan-retrieval `scratch/mass_fisher/`]. Forward models (a cold chemistry solve, then
+  the radiative transfer) at one posterior row of the WASP-39b and HD 189733b interim fits, with finite
+  differences in every parameter and a Fisher matrix.
+  - **WASP-39b (mass error 10.7 %), mass in the radiative transfer only:** at fixed parameters a 1 sigma mass
+    error changes chi-square by 29 to 37 for 180 bins and moves the CO2 band by 107 to 131 ppm (3.2 to 3.9
+    times the band's error); the SO2 band moves under 5 ppm. Two rows agree (cosine 0.97).
+  - **The other parameters absorb most of it:** 95 % in the linear refit; 79 % with the full model at the
+    predicted point, for a lighter true mass (chi-square 32.4 to 6.8).
+  - **Where the parameters go is an order of magnitude only.** Linear estimate for a 1 sigma heavier true
+    mass: S/O x1.24 to x1.44 (0.4 to 0.6 posterior sd), C/O x0.78 to x0.84 (0.6 to 0.9 sd), Tirr -31 to -71 K;
+    metallicity under 0.6 sd with no stable sign. With the mass sampled under its published error the S/O
+    error grows by 11 to 19 %. The test's own validity check fails here: the SO2 band is one-sided in S/O
+    (+319 ppm at +0.25 sd, -15 ppm at -0.25 sd), and the predicted point for a heavier mass does not converge.
+  - **Mass in the chemistry too:** at that row the chemistry's gravity moves the SO2 band by -142 ppm per +1
+    sigma (linear, within 0.375 sigma), and by +222 ppm at -1 sigma (exact). The code's `infer_lnM` samples
+    the mass in the radiative transfer only and cannot show this. The T-P part is the same as a change of
+    kappa, so a fit absorbs it.
+  - **HD 189733b (3.4 %):** chi-square 2.6 at fixed parameters, CO2 band 7 ppm; S/O moves by 0.13 to 0.16
+    posterior sd; errors grow by at most 1 % (S/O) and 8 % (Kzz). Linear, and the chemistry part is negligible.
+  - Not covered: the 48 % of the WASP-39b posterior in the hot, low-Kzz zone (the best row could not be
+    differentiated there); HAT-P-26b (11.9 %) and NGTS-2b (16.9 %), not run.
+  - Verdict: WORKED as a measure of size. By the reviewer's criterion the fixed mass fails on WASP-39b and
+    passes on HD 189733b. The decision is open (`todo.md` "Decisions for you"; the review of the test is in
+    "Outside reviews: retrieval").
 
 ## Retrieval: sampler and warm starts
 
@@ -1719,11 +1745,11 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Injection through the full pipeline. Inject into the raw ramps, differentially (keep the real transit and
   add a known depth change), on WASP-166b and WASP-15b: a flat +200 ppm, and a slope of 50 ppm/um with features
   of 75 ppm at 4.05 um and 150 ppm at 4.3 um; pass when the mean and the feature contrasts return within 10 ppm
-  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 20.
+  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 19.
 - Slope test. The review reproduced the ten slopes (WASP-166b +21.9 with errors 10.8 independent, 3.9 scaled
   and 3.8 by a heteroscedastic estimate; WASP-15b NRS2 -53.1 with 46.0, 15.5 and 18.4 ppm/um) and recommends
   keeping the bar and adding a 3 sigma scaled-slope trigger that starts an investigation and rejects nothing
-  (high confidence). REAL and open: `todo.md` item 19.
+  (high confidence). REAL and open: `todo.md` item 18.
 
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 
@@ -1788,6 +1814,33 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - The 1.02 um cut needs a reason. Partly recorded: extensive_methods.md "Building the fit input" argues only
   against 1.6 um.
 - Two generations of run files. REAL and open: todo.md item 10 (specs rebuilt for the pilots).
+
+#### The fixed mass after the sensitivity test (no review file saved)
+
+Asked with the test's report, logs and scripts, and the four choices: fixed, sampled in the radiative
+transfer, sampled everywhere, or other.
+
+- The test is sound as a local sensitivity test; four headline numbers were checked against the logs (high
+  confidence). REAL, and three corrections: the "everything refit" chi-square with the box prior includes the
+  prior's own penalty (1.57 without it, against 1.76) [I, the review's number]; two HD 189733b cloud-slope
+  steps lie outside the prior's ceiling, which changes the S/O shift by under 0.001 posterior sd [I, the
+  review's claim]; the 1 % solver-noise figure is not established, since a small step also has a real
+  response. None changes a conclusion.
+- By the criterion the fixed mass fails on WASP-39b (high confidence) and passes on HD 189733b (medium). The
+  review measured it as a noise-weighted spectral change: a 1 sigma mass error gives 2.3 to 6.7 against 2.3
+  for a typical chemical and thermal excursion on WASP-39b, and 1.2 to 1.3 against 2.2 to 2.3 on HD 189733b
+  [I, the review's numbers, from the saved Jacobians]. HAT-P-26b and NGTS-2b are "at risk" (low confidence).
+- The chemistry's gravity moving SO2 is credible: gravity sets the layer thickness, the UV attenuation and the
+  mixing time. Peak SO2 at -0.25, 0 and +0.25 sigma of mass is 59, 43 and 31 ppm [I, the review's reading of
+  the saved columns]. One row shows the mechanism, not its typical size (medium confidence).
+- It recommends sampling the mass everywhere (chemistry, T-P and radiative transfer) for all 13 planets, with
+  a normal prior in physical mass (medium confidence), and says the case for leaving the fixed mass is
+  stronger than the case for everywhere over radiative transfer only. It would accept radiative transfer only
+  if paired fits on the three planets with the largest mass errors moved the S/O median by under 0.1
+  posterior sd and its width by under 5 %.
+- It advises against the mass-marginalised reweight before deciding (high confidence): it tests only fixed
+  against radiative transfer only, and the WASP-39b posterior already fails its cold check.
+- OPEN: the maintainer's decision (`todo.md` "Decisions for you").
 
 #### A starspot term for every planet? (review saved `27bde0c`)
 
@@ -1885,8 +1938,10 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   sample, of 43); the mass stays fixed, decided by the maintainer ("Retrieval: model and priors"). The
   reviewer later gave a test: sample the mass, with a Gaussian prior, if its error moves the spectrum as
   much as the retrieved chemical and thermal uncertainties do, judged with forward models and Fisher
-  information. OPEN: the test (`todo.md` item 17). Mass errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %,
-  NGTS-2b 16.9 %, the other ten 1.3 to 6.6 % [M, `records/planet_parameters/mass_most_precise.csv`].
+  information. The test is run ("Mass sensitivity test"): by that criterion the fixed mass fails on WASP-39b
+  and passes on HD 189733b. OPEN: the choice is the maintainer's (`todo.md` "Decisions for you"). Mass
+  errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %, NGTS-2b 16.9 %, the other ten 1.3 to 6.6 % [M,
+  `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
 - Test the effect of spots in the retrievals. SETTLED: already a sensitivity test for every planet
   (`methods.md` "Starspots").

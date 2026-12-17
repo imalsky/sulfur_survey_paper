@@ -1,0 +1,259 @@
+Fixed planet mass: a Fisher test of the bias it puts on the retrieved quantities
+=================================================================================
+
+Question: the survey fits hold the planet mass fixed. If the true mass is 1 sigma off, how far does that move the
+fitted parameters (S/O first), and how much wider would the errors get with the mass sampled under a Gaussian
+prior of the published sigma? This report gives numbers only; it makes no decision.
+
+Everything below was made in this folder (scripts listed at the end). Logs are under logs/, results under out_*/.
+"[log: X]" names the file each number comes from.
+
+0. Main results
+---------------
+- WASP-39b (mass error 10.7 %), RT-only mass (what infer_lnM samples): a 1 sigma mass error changes the model
+  by chi-square 29-37 at fixed parameters (CO2 band 107-131 ppm, 3.2-3.9 band sd; SO2 under 5 ppm). Most of it
+  can be absorbed by the other parameters: 95 % in the linear refit, 79 % measured with the full model at the
+  linear fit point (lighter-truth side; the heavier-truth point does not certify cold).
+- The linear estimate of where the parameters go is NOT reliable on WASP-39b: at this row the SO2 band responds
+  one-sidedly to S/O, metallicity and Tirr (s_o +0.25 sd: SO2 +319 ppm; -0.25 sd: -15 ppm). Taken as an order of
+  magnitude only: a +1 sigma heavier truth moves S/O by +0.21 to +0.37 in ln (x1.24 to x1.44; 0.37 to 0.63
+  posterior sd), C/O by x0.78 to x0.84, Tirr by -31 to -71 K; metallicity under 0.6 posterior sd with no stable
+  sign. Sampling the mass under N(0, 0.107) widens the S/O error by 11-19 % (same caveat).
+- WASP-39b, mass everywhere (chemistry, T-P and RT): at this one row the chemistry's gravity moves the SO2 band
+  by -142 ppm per +1 sigma (linear, consistent within +-0.375 sigma) and +222 ppm at -1 sigma (exact; at +0.5 and
+  +1 sigma the band goes -39 and +14 ppm, and -0.5 sigma hit the step cap). The RT-only switch cannot model this.
+- HD 189733b (mass error 3.4 %): S/O moves by 0.13-0.16 posterior sd, metallicity by 0.2; error inflation is
+  at most 1 % for S/O, 7 % for metallicity and 8 % for Kzz. Small, and linear (checked).
+- Validity on WASP-39b fails beyond the marginal widths: the S/O Fisher sd is within a factor 2.3 of the
+  posterior sd, but the solved Jacobian columns are not linear over 0.25-0.5 sd (section 2, linearity), the
+  posterior is 10-18 times wider than the local curvature in its stiffest directions, and the predicted fit point
+  for a heavier truth does not certify cold. HAT-P-26b and NGTS-2b were not run.
+
+1. Method
+---------
+- Reference point: one posterior row of the stopped WASP-39b run (wasp39b_all), with that run's own data
+  (observations.npz), error model (diagonal, no inflation), the three integrated offsets (NRS1, NRS2, MIRI, flat
+  priors) and the run's case files (the run's vulcan3 config, atmosphere and UV files, copied from
+  w39_run_check/work). The code is the current checkout, not the run's commit: the reference row's cold log L
+  reproduces the run's within 0.07 (below).
+- Jacobian: central finite differences of the full forward model (cold chemistry solve, then the RT), at +-0.25
+  and +-0.5 posterior sd for the 8 chemistry and T-P parameters; at +-0.1, 0.25 and 0.5 sd for the RT-only
+  parameters (lnR0, the four cloud parameters) on the reference's frozen column. Offsets enter as exact columns.
+  Uncertified points (step cap reached) are never used; a parameter that lost its 0.5 sd pair got a 0.35 sd pair.
+- Mass, two variants:
+  (a) RT only: lnM moves the RT gravity, chemistry and T-P keep M0. This is exactly what infer_lnM does.
+  (b) Everywhere: a copy of the case's vulcan3 config with Mp x e^dlnM (chemistry), and tp_gravity_cgs x e^dlnM
+      (the Guillot T-P profile and the RT gravity at rp_cm). No code change was needed. The chemistry's 1-bar
+      radius Rp stays at the case value, so the chemistry gravity at 1 bar scales with Mp only.
+  Steps: (a) +-0.1, 0.25, 0.5, 1 sigma on the frozen column; (b) +-0.25, 0.375, 0.5, 1 sigma, each a cold solve.
+- Fisher matrix F = J^T C^-1 J over 13 sampled parameters + 3 offsets. Uniform priors add no curvature. Two
+  versions are reported: "none" (data only) and "box" (adds 12/width^2 per sampled parameter, the variance of the
+  uniform prior; a stated regularisation of the directions the data leave flat: Tint, log10gamma, the Mie size,
+  lnKzz). The mass prior is N(0, sigma_M) in ln M, sigma_M = 0.1071 (0.28 +-0.03 MJ).
+- Sign convention: the true mass is M0 e^(+1 sigma) (heavier); the fit holds M0. The fit then moves theta by
+  dtheta = F^-1 J^T C^-1 J_m sigma_M. A lighter truth flips every sign (to linear order).
+- Two step sets: A = 0.25 sd for the solved parameters, 0.25 sd for the RT ones, 0.25 sigma for the mass;
+  B = the largest certified pair (0.35 or 0.5 sd), 0.5 sd, 0.5 sigma (RT mass) or 0.375 sigma (mass everywhere).
+- Checks: a 1e-3 step in lnZ and s_o (the solver's noise floor); exact +-1 sigma responses against the linear
+  ones; a full-model solve at theta_ref + dtheta compared with mock data made at the shifted mass; the posterior
+  covariance against F.
+
+2. WASP-39b
+-----------
+Reference choice [logs: w39_ref.log, pick_ref_w39.log, screen_w39.log]
+- The run's maximum-likelihood row 159251 (log L 1380.429) certifies cold at 1380.395, but it sits in the hot,
+  low-Kzz zone (T(100 bar) 3952 K, lnKzz 1.10) and 3 of its first 5 finite-difference neighbours hit the
+  10001-step cap cold (lnZ +0.25 sd, lnZ -0.5 sd, c_o +0.5 sd; log L 1368.3, 1368.0, 1378.0, not certified)
+  [w39-g01.log, w39-g02.log, w39-g03.log].
+  The chemistry block cannot be differentiated there.
+- Used instead: row 101815, log L 1378.320 in the run, 1378.254 cold (2.1 below the maximum), T(100 bar) 3340 K,
+  lnKzz -0.72. All 41 planned points stay outside the zone (T(100 bar) 3155-3527 K) [screen_w39.log].
+- 0.48 of the posterior weight sits in the zone (vulcan-retrieval notes "Runs"), so this local test speaks for
+  the other half; the RT-only mass response at row 159251 is shown for comparison.
+- Cold points besides the reference: 46 solved, 43 certified. Capped: lnZ +0.5 sd, log10gamma -0.5 sd, lnM everywhere -0.5 sigma
+  [logs: w39r-b02.log, w39r-b11.log, w39r-b10.log]; replaced by 0.35 sd and 0.375 sigma pairs.
+- Noise floor [fisher_w39_r101815.log]: a 1e-3 step moves the binned depth by 0.004 sigma rms (2.1 ppm max); the
+  0.25 sd steps move it by about 0.5 sigma rms [I: the same log's linear prediction for the 1e-3 step, 0.008 sigma,
+  scaled to the 0.068 step], so solver noise is about 1 % of the differences used.
+
+Mass response at fixed parameters, +-1 sigma [logs: compare_rt_w39.log, mass_scan_w39.log]
+                                  dchi2 all fixed   dchi2 offsets refit   CO2 band (4.20-4.45 um)     SO2 band (3.95-4.15 um)
+  (a) RT only, row 101815, +1     28.68             25.49                 -106.7 ppm (-3.16 band sd)   +2.3 ppm (+0.07)
+  (a) RT only, row 101815, -1     36.91             32.42                 +121.7 ppm (+3.60)           -0.5 ppm (-0.02)
+  (a) RT only, row 159251, +1     34.07             28.70                 -114.5 ppm (-3.39)           -2.5 ppm (-0.08)
+  (a) RT only, row 159251, -1     44.89             37.36                 +130.7 ppm (+3.87)           +4.9 ppm (+0.15)
+  (b) everywhere, row 101815, +1  33.25             29.37                 -113.8 ppm (-3.37)           +13.7 ppm (+0.43)
+  (b) everywhere, row 101815, -1  104.01            62.09                 +130.1 ppm (+3.85)           +222.4 ppm (+6.94)
+- The RT-only response has the same shape at both rows: cosine 0.971 between the offset-projected whitened
+  responses, norm ratio 1.06 [compare_rt_w39.log]. The notes' 131 ppm / 3.9 sigma CO2 number (v5 run, 14 draws)
+  is reproduced in kind: 107-131 ppm, 3.2-3.9 band sd here.
+- (a) is close to linear at 1 sigma: exact against linear differs by 6.5 % (+1) and 7.2 % (-1) in the whitened norm.
+- (b) is not linear at 1 sigma: 75 % (+1) and 21 % (-1). The SO2 band moves -37, -44, -39, +14 ppm at +0.25,
+  +0.375, +0.5, +1 sigma and +49, +83, +199 (not certified), +222 ppm at -0.25, -0.375, -0.5, -1 sigma
+  [mass_scan_w39.log].
+- Split of (b) at the 0.25 sigma step, linear, per +1 sigma [decompose_b_w39.log]: RT part dchi2 32.5 (CO2
+  -114 ppm, SO2 +1.5); T-P part dchi2 2.1 (SO2 -32 ppm); chemistry part dchi2 25.4 (SO2 -142 ppm, CO2 +0.2). The
+  T-P part is exactly a log10kappa change of -dlnM/ln 10 (the Guillot profile depends on kappa/g), so a fit
+  absorbs it fully. The chemistry's gravity sets the SO2 band; the RT-only switch (infer_lnM) does not see it.
+
+Table: WASP-39b, row 101815, variant (a) RT only, +1 sigma mass (sigma_M = 0.1071)
+[fisher_w39_r101815.log, out_w39_r101815/fisher_w39_r101815.json]. Each cell gives the range over the four
+versions (step sets A and B, prior curvature none and box) unless one number is given; "box" values in brackets
+where the "none" values run along a flat direction. These are linear estimates; the solved columns are not linear
+at this row (see "Linearity of the solved columns" and "Validity check"), so read the shifts as orders of
+magnitude.
+
+  quantity          shift (ln or K)        shift / post sd    shift / Fisher sd   physical shift        Fisher sd, mass fixed   inflation, mass free   post sd / Fisher sd
+  S/O (s_o)         +0.21 to +0.37         +0.37 to +0.63     +0.71 to +1.04      x1.24 to x1.44        0.26 to 0.40            1.11 to 1.19           1.43 to 2.26
+  metallicity lnZ   -0.16 to +0.09         -0.60 to +0.32     -0.49 to +0.35      O/H x0.85 to x1.09    0.23 to 0.33            1.01 to 1.05           0.82 to 1.18
+  C/O (c_o)         -0.17 to -0.25         -0.61 to -0.90     -0.61 to -1.03      x0.78 to x0.84        0.22 to 0.34            1.08 to 1.18           0.83 to 1.26
+  Tirr              -31 to -71 K           -0.78 to -1.81     -0.58 to -1.13      -31 to -71 K          41 to 96 K              1.07 to 1.21           0.41 to 0.96
+  T(1 bar)          [box +4, -47 K]        -                  -                   [+4 to -47 K]         [box 950 K]             -                      -
+  log10kappa        +0.09 to +0.19         +0.43 to +0.91     +0.29 to +0.80      -                     0.23 to 0.33            1.02 to 1.11           0.63 to 0.91
+  Tint              [box +1 to +10 K]      [+0.04 to +0.39]   [+0.01 to +0.07]    -                     [box 141-143 K]         1.00                   [0.19]
+  lnKzz             [box +0.27, -0.83]     [+0.15, -0.44]     [+0.11, -0.30]      log10 Kzz [+0.12, -0.36]  [box 2.4-2.8]       1.00 to 1.07           [0.67 to 0.77]
+  log10kappa_cloud  [box +0.10, +0.08]     [+0.35, +0.29]     [+0.23, +0.20]      -                     [box 0.41-0.43]         1.01                   [0.65 to 0.67]
+  cloud slope       [box -0.08, -0.10]     [-0.18, -0.21]     [-0.12, -0.15]      -                     [box 0.64-0.68]         1.00 to 1.01           [0.66 to 0.70]
+  log10X_mie        +0.64 to +1.66         +0.43 to +1.11     +0.34 to +0.52      -                     1.3 to 4.9              1.03 to 1.06           0.31 to 1.18
+  lnR0              -0.0003 to -0.0013     -0.19 to -0.84     -0.19 to -1.39      -                     0.0009 to 0.0015        1.01 to 1.30           1.05 to 1.66
+  offset NRS1       +9 to +14 ppm          -                  +0.34 to +0.53      -                     24 to 34 ppm            1.03 to 1.05           -
+  offset NRS2       +15 to +27 ppm         -                  +0.38 to +0.56      -                     39 to 57 ppm            1.03 to 1.06           -
+  offset MIRI       +32 to +37 ppm         -                  +0.70 to +0.74      -                     43 to 50 ppm            1.09 to 1.12           -
+
+  chi-square of a +1 sigma mass, linear: all fixed 32.5; offsets refit 28.7; everything refit 1.11 to 1.76.
+  So the other parameters absorb about 95 % of the mass signal; what is left is about 1-1.8 in chi-square.
+- Without prior curvature, Tint, log10gamma, lnKzz, the cloud parameters and the Mie size run along flat
+  directions: Tint +695 K (set A) and -84 K (set B), lnKzz -0.56 and -3.2, T(1 bar) +1616 K and -6 K. These are
+  not results; the box version is the regularised estimate.
+- Variant (b), the same linear algebra [same log]: S/O +0.23 to +0.34 (0.40 to 0.58 post sd), C/O -0.14 to
+  -0.23, lnZ -0.18 to +0.05, Tirr -26 to -60 K; everything refit leaves 1.1 to 1.7. Because (b) is not linear at
+  1 sigma (above), these numbers hold for small mass errors only.
+
+Step-size agreement (sets A against B) [fisher_w39_r101815.log]
+- F_mm and dchi2 all fixed: 32.47 against 32.50 (a); 76.7 against 76.4 (b).
+- dchi2 everything refit: 1.11 / 1.19 (none), 1.76 / 1.57 (box).
+- S/O shift: +0.29 / +0.37 (none), +0.21 / +0.32 (box); its Fisher sd 0.40 / 0.39 (none), 0.26 / 0.30 (box).
+- The S/O, C/O and Tirr shifts agree in sign and to within about 50 %. lnZ changes sign between the sets
+  (+0.05 to +0.09 in A, -0.07 to -0.16 in B): its shift is not determined beyond "under 0.6 posterior sd".
+- Verdict per quantity: F_mm and the fixed-parameter chi-square pass; S/O marginal (the shift moves 30-50 %);
+  lnZ and Tirr fail (sign change; column norm ratio 0.74); lnKzz and log10gamma fail outright (next item).
+
+Linearity of the solved columns [linearity_w39.log]
+- Whitened norm of the even part (mu+ + mu- - 2 mu0) over the odd part (mu+ - mu-), at 0.25 sd and the larger
+  step: s_o 0.90 and 0.32; lnZ 0.35 and 0.25; Tirr 0.33 and 0.17; lnKzz 0.20 and 0.49; Tint 0.60 and 0.18;
+  log10gamma 1.34 and 0.47; c_o 0.06 and 0.09; log10kappa 0.21 and 0.06. For a linear model it is near 0.
+- The SO2 band is one-sided in S/O, metallicity and Tirr: s_o +0.25 sd +319 ppm, -0.25 sd -15 ppm (log L -43.5
+  and +0.3); lnZ +286 and -128 ppm; Tirr +212 and -100 ppm. The reference sits where SO2 production switches on
+  steeply; the heavier-truth fit direction (S/O and metallicity up) runs into it, which is where the
+  linear-step points failed to certify.
+- Columns at the two step sizes: cosine 0.996 (s_o), 0.999 (lnZ, c_o), 0.996 (Tirr, log10kappa), 0.998 (Tint)
+  with norm ratios 0.93, 0.85, 1.02, 0.74, 1.11, 1.54; lnKzz cosine -0.97 (the column flips sign) and log10gamma
+  -0.07 (noise on a flat direction).
+- HD 189733b, for contrast [linearity_hd189.log]: cosines 0.991-1.000 and even/odd 0.01-0.03 for lnZ, s_o, Tirr
+  and the mass; norm ratios 0.76 (lnKzz) to 1.19 (Tint).
+
+Validity check
+- Marginal widths: the posterior sd of s_o over its Fisher sd is 1.43 (A, none), 2.26 (A, box), 1.47 (B, none),
+  1.90 (B, box). lnZ 0.82-1.18, c_o 0.83-1.26. By the factor-2 rule S/O passes in three versions and fails
+  narrowly in one.
+- Joint widths fail: the eigenvalues of Sigma_post^1/2 F Sigma_post^1/2 run from 0.00 to 310 (set A) and to 103
+  (set B) [fisher_w39_r101815.log]. In the stiffest combinations the posterior is 10-18 times wider than the local
+  curvature allows. The posterior is curved (a bent degeneracy), or its Jacobian changes across it, so one local
+  linearisation does not describe it. Using the posterior covariance in place of F^-1 gives shifts of 4.6 to 54
+  posterior sd for S/O [same log]: a symptom of the same mismatch, not a result.
+- Full-model check of the linear shift [lincheck_w39.log]: the predicted fit point theta_ref + dtheta for a +1
+  sigma heavier truth does not certify cold in any of the three versions tried (step cap, log L 1280, 1364, 1257
+  against the reference's 1378). For a lighter truth (-1 sigma, theta_ref - dtheta) it certifies: in (a) the
+  chi-square against the mock falls from 32.4 (offsets refit) to 6.8, against 1.8 predicted; in (b) from 62.1 to
+  25.1, against 1.5 predicted. So the linear shift captures most of the RT-only effect for a lighter truth, the
+  mass-everywhere effect only partly, and on the heavier side the predicted point is outside the region where
+  the chemistry certifies (there a fit would go elsewhere).
+- Conclusion of the check: for WASP-39b the linear test is not reliable for the parameter shifts. What it does
+  show with the full model: a 1 sigma mass error is a chi-square 29-37 change at fixed parameters, and most of it
+  (79 % on the lighter side, measured) can be absorbed by moving S/O, C/O, Tirr, kappa, lnR0 and the offsets
+  together. The size of the S/O shift (about 0.4-0.6 posterior sd) is an order of magnitude, not a measurement.
+- What would be reliable: a mass-marginalised reweight of the posterior, RT only. For each posterior row,
+  integrate L(theta, lnM) over the N(0, sigma_M) prior on a few lnM nodes (e.g. 5 to 7), and reweight the rows by
+  that integral over L(theta, 0). This compares the fixed-mass posterior with the sampled-mass one directly. A
+  fixed-shift reweight (all rows at +1 sigma) would collapse, since log L moves by 15-20 at fixed parameters.
+  The run saved no columns (nautilus_posterior.npz and cold_rows.npz hold theta and log L only), so it needs
+  about 200 cold re-solves (about 20 core-h at about 6 min each; about 23 % of posterior rows run to the cap at
+  about 18 min, notes "Runs", so nearer 30 core-h), then 72 s of single-core RT per row per node (about 4 core-h
+  per node) [E, from the timings below]. For (b) every node needs its own 200 cold solves. Not run.
+
+3. HD 189733b
+-------------
+Reference and points [logs: post_hd189.log, pick_hd189.log, hd189-*.log, fisher_hd189_r50924.log]
+- Run hd189733b_all (finished, NIRCam F322W2 + F444W, power-law cloud, 11 parameters, the F444W offset
+  integrated out). sigma_M = 0.0339 in ln M (1.15 +-0.039 MJ).
+- Reference: row 50924, log L 1242.939 in the run and 1242.9388 cold (0.32 below the maximum, 1243.256), the
+  best row whose +-0.5 sd points all stay inside the prior box and outside the hot low-Kzz zone (T(100 bar)
+  2605 K at the reference, 2306-2977 K over the points; the maximum row has lnKzz 6.07, so +0.5 sd would leave the
+  prior box).
+- Cold points besides the reference: 42 solved, 41 certified; Tirr -0.25 sd hit the cap and a 0.35 sd pair replaced it. Noise floor: a 1e-3
+  step moves the depth by 0.003 sigma rms, 0.18 ppm max.
+
+Mass response at fixed parameters [compare_rt_hd189.log, mass_scan_hd189.log, decompose_b_hd189.log]
+- (a) RT only: dchi2 all fixed 2.62 (+1 sigma) and 2.85 (-1); offsets refit 2.30 and 2.49; CO2 band -7.0 and
+  +7.4 ppm (-0.90 and +0.94 band sd, 13 bins); SO2 band +2.3 and -2.4 ppm. Linear to 2 %.
+- (b) everywhere: dchi2 2.45 and 2.72; CO2 -7.0 and +7.4 ppm; SO2 +2.0 and -2.0 ppm. Linear to 3 %. The chemistry
+  and T-P parts are negligible here (dchi2 0.00 each; SO2 -0.2 and -0.1 ppm per +1 sigma).
+
+Table: HD 189733b, row 50924, variant (a), +1 sigma mass (sigma_M = 0.0339). Same layout as the WASP-39b table.
+  quantity          shift (ln or K)        shift / post sd    shift / Fisher sd   physical shift        Fisher sd, mass fixed   inflation, mass free   post sd / Fisher sd
+  S/O (s_o)         +0.05 to +0.07         +0.13 to +0.16     +0.11 to +0.17      x1.06 to x1.07        0.40 to 0.55            1.005 to 1.012         0.78 to 1.07
+  metallicity lnZ   -0.07                  -0.20 to -0.22     -0.32 to -0.40      O/H x0.93             0.18 to 0.23            1.05 to 1.07           1.45 to 1.81
+  C/O (c_o)         -0.03 to +0.03         -0.09 to +0.11     -0.10 to +0.07      x0.97 to x1.03        0.28 to 0.49            1.00                   0.59 to 1.02
+  Tirr              [box -20, -21 K]       [-0.18, -0.19]     [-0.16, -0.17]      [-20 to -21 K]        [box 123 K]             1.01                   [0.90 to 0.91]
+  T(1 bar)          [box -33, -46 K]       -                  -                   [-33 to -46 K]        [box 551-558 K]         -                      -
+  lnKzz             [box -0.88, -0.90]     [-0.28, -0.29]     [-0.38, -0.44]      log10 Kzz [-0.38, -0.39]  [box 2.0-2.4]       1.00 to 1.08           [1.34 to 1.60]
+  log10kappa_cloud  [box +0.01, +0.03]     [+0.01, +0.02]     [+0.02, +0.06]      -                     [box 0.53-0.56]         1.00                   [2.2 to 2.3]
+  cloud slope       [box -0.13, -0.16]     [-0.07, -0.10]     [-0.08, -0.10]      -                     [box 1.7]               1.00                   [1.04 to 1.05]
+  lnR0              +0.00007 to +0.00017   +0.09 to +0.21     +0.05 to +0.20      -                     0.0008 to 0.0014        1.00 to 1.02           0.58 to 0.95
+  offset F444W      +0.2 to +1.1 ppm       -                  +0.02 to +0.10      -                     9.0 to 11.5 ppm         1.00                   -
+  chi-square of a +1 sigma mass, linear: all fixed 2.73; offsets refit 2.39; everything refit 0.03 (none) to
+  0.18-0.23 (box).
+- Without prior curvature Tirr, log10kappa, log10gamma, Tint and the cloud slope run along flat directions
+  (Tint -1360 to -1517 K); the box version holds them.
+- Variant (b) gives the same numbers to within 0.02 in s_o and lnZ [same log].
+- Step sets A and B agree: S/O +0.06 / +0.06 (none), +0.06 / +0.07 (box); lnZ -0.07 in all four.
+- Validity: the posterior sd of s_o over its Fisher sd is 0.78-1.07, of lnZ 1.45-1.81: within the factor 2. The
+  largest eigenvalue of Sigma_post^1/2 F Sigma_post^1/2 is 31 (A) and 36 (B), so the posterior is about 6 times
+  wider than the local curvature in its stiffest combination, less than on WASP-39b (10-18); the
+  posterior-covariance shift is again not usable (S/O +4.2 to +4.8 post sd). The effect is small enough here that
+  the linear estimate is adequate: the mass signal is 2.6 in chi-square before any refit.
+
+4. HAT-P-26b and NGTS-2b
+------------------------
+- Not run. Their specs exist (runs/survey/hatp26b_all.yaml, ngts2b_all.yaml). Cost [E, from the timings
+  below]: the fixed-parameter number (one reference solve and the RT mass steps) is about 20 core-minutes per
+  planet; a full Fisher set like the two above about 5 core-hours each (about 1 h on 5 cores). With no posterior
+  the point and the steps are hand-chosen, so it is weaker evidence.
+
+5. Wall times [logs as named]
+------------------------------
+- One cold chemistry solve on one core (single-threaded XLA and BLAS): 137-893 s when it certifies (about
+  0.17-0.27 s per accepted step after compilation); 857-1305 s when it runs to the 10001-step cap [all job lines in
+  logs/w39r-*.log, hd189-*.log, w39lc-*.log].
+- One RT evaluation on one core: 72 s for WASP-39b (180 bins, 14 molecules; 38 in 2754-2756 s,
+  w39_rt.log, w39r-rt0.log); 48 s for HD 189733b (26 in 1247 s, hd189-hrt.log).
+- The first process of a pipeline spends about 2-8 min compiling (the reference job at row 159251: 828 s for
+  1715 steps, including compilation).
+- WASP-39b: 3.3 h of wall time on 5 cores, including the abandoned row 159251 (one reference solve, 5 cold
+  neighbours, 38 RT steps) and the 5 full-model checks. HD 189733b: 1.6 h, partly overlapping. The whole task:
+  about 4.2 h from the first solve to the last.
+
+6. Files
+--------
+Scripts (all take paths as arguments):
+- post_summary.py: weighted posterior summary of a run.
+- pick_ref.py, pick_inside.py, screen_jobs.py: choose the reference row and screen every planned point against
+  the hot low-Kzz zone and the prior box.
+- make_jobs.py, add_jobs.py: the finite-difference job list.
+- fd_solve.py (+ drive.sh, launch.sh, dispatch.sh, poll.sh): cold solves, one single-threaded process per core
+  (CPUs 39-43), as systemd user units.
+- fd_rt.py (+ drive_rt.sh): RT-only steps on a saved column.
+- fisher.py: the Fisher analysis. compare_rt.py, mass_scan.py, decompose_b.py, lincheck.py, linearity.py: the
+  checks above.
+Results: out_w39_r101815/ (WASP-39b jobs, rt_000.npz, fisher_w39_r101815.json), out_w39/ (row 159251),
+out_w39_lc/ (the full-model check), out_hd189_r50924/ (HD 189733b).

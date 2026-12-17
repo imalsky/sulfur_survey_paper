@@ -1,0 +1,20 @@
+start 1797470612 cpu 43 ids 37
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/mass_fisher/fd_solve.py", line 138, in <module>
+    main()
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/mass_fisher/fd_solve.py", line 49, in main
+    cfg = config_from_json(Path(a.config))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/src/retrieval_framework/nautilus_report.py", line 663, in config_from_json
+    provenance.check_case_file(path.parent, cfg.vulcan_cfg_name)
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/src/retrieval_framework/provenance.py", line 428, in check_case_file
+    ran = json.loads((out_dir / MANIFEST_FILE).read_text())["case_inputs"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/mass_fisher/work_hd189/rundir/target_manifest.json'
+rc=1 end 1797470612

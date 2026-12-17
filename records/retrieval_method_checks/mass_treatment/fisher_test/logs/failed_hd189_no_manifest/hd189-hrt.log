@@ -1,0 +1,12 @@
+start 1797470846 cpu 39 rt ref 0
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/mass_fisher/fd_rt.py", line 84, in <module>
+    main()
+  File "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/mass_fisher/fd_rt.py", line 28, in main
+    saved = np.load(out / f"job_{a.ref:03d}.npz")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/mass_fisher/out_hd189_r50924/job_000.npz'
+rc=1 end 1797470846

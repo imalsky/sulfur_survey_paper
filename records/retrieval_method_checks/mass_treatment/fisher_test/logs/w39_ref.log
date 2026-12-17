@@ -1,0 +1,16 @@
+start 1797462026 cpu 39 ids 0
+solver: fast (not a CUDA device)
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+built in 16 s; device TFRT_CPU_0; params ['lnZ', 'c_o', 'lnKzz', 's_o', 'Tirr', 'log10kappa', 'log10gamma', 'Tint', 'lnR0', 'log10kappa_cloud', 'cloud_alpha', 'log10X_mie', 'log10r_mie']
+job   0 ref                          ok True conv True tp True acc   1715 term 1 longdy 0.0997 logL  1380.3950 solve    828 s
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/jax/_src/interpreters/mlir.py:1135: UserWarning: A large amount of constants were captured during lowering (2.68GB total). If this is intentional, disable this warning by setting JAX_CAPTURED_CONSTANTS_WARN_BYTES=-1. To obtain a report of where these constants were encountered, set JAX_CAPTURED_CONSTANTS_REPORT_FRAMES=-1.
+  warnings.warn(message)
+[libprotobuf ERROR external/com_google_protobuf/src/google/protobuf/message_lite.cc:449] xla.cpu.CompilationResultProto exceeded maximum protobuf size of 2GB: 2682468349
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/jax/_src/compiler.py:856: UserWarning: Error writing persistent compilation cache entry for 'jit_rt_mu': XlaRuntimeError: INTERNAL: PjRtCpuClient::SerializeExecutable proto serialization failed
+  warnings.warn(
+RT path at zero step against the solve's depth: max |d| 0.0000 ppm

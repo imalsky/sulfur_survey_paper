@@ -1,0 +1,13 @@
+start 1797466035 cpu 42 ids 3,5,6
+solver: fast (not a CUDA device)
+/home/imalsky/VULCAN_Project/.venv/lib/python3.12/site-packages/exojax/rt/common.py:43: UserWarning: nu_grid is not given. specify nu_grid when using 'run' 
+  warnings.warn(
+integration:  simpson
+Simpson integration, uses the chord optical depth at the lower boundary and midppoint of the layers.
+Load CIA:  H2-H2
+Load CIA:  H2-He
+built in 16 s; device TFRT_CPU_0; params ['lnZ', 'c_o', 'lnKzz', 's_o', 'Tirr', 'log10kappa', 'log10gamma', 'Tint', 'lnR0', 'log10kappa_cloud', 'cloud_alpha', 'log10X_mie', 'log10r_mie']
+job   3 lnZ +0.50sd                  ok False conv False tp True acc  10001 term 3 longdy 0.839 logL  1304.2261 solve    857 s
+job   5 c_o +0.25sd                  ok True conv True tp True acc   2347 term 1 longdy 0.0549 logL  1377.6631 solve    352 s
+job   6 c_o -0.25sd                  ok True conv True tp True acc   1946 term 1 longdy 0.0998 logL  1375.4952 solve    319 s
+rc=0 end 1797467804

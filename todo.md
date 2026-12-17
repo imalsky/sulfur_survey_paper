@@ -18,10 +18,16 @@ results and review findings in `notes.md`.
    paper on that visit and 66 of 73 public control files use all files. All files (my recommendation, unless
    the WASP-15b pair now running shows nothing) means the 10 G395 visits are reduced again from raw data,
    about 2 days of queue time (`notes.md` "WASP-166b red excess: four arms").
+4. **Planet mass: fixed (in use), or sampled?** The test an outside reviewer asked for is run. On WASP-39b
+   (mass error 10.7 %) a 1 sigma mass error moves the CO2 band by 3 to 4 times its error, and S/O by roughly
+   half its error bar; on HD 189733b (3.4 %) it does almost nothing. The chemistry's gravity also moves SO2,
+   which the existing switch (radiative transfer only) cannot follow. An outside review recommends sampling
+   the mass everywhere, with the published error as prior, for all 13 planets (medium confidence); I agree.
+   It is one more parameter a fit and a code change in the retrieval (`notes.md` "Mass sensitivity test").
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
 limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;
-Kzz stays constant, as a limitation; no H-; no hierarchical model for now; the planet mass stays fixed; the
+Kzz stays constant, as a limitation; no H-; no hierarchical model for now; the
 limb-asymmetry limit is 300 K; the stellar UV rule stays as it is. The retrieval files of the removed
 planets are deleted.
 
@@ -98,14 +104,11 @@ planets are deleted.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
-17. **Mass test (asked by an outside review):** a Fisher test with forward models of what a 1 sigma mass
-    error does to S/O and the other results, WASP-39b first, then HD 189733b, HAT-P-26b and NGTS-2b. If the
-    shift is not small against the posterior width, the fixed mass comes back to the maintainer.
-18. **`nfiles 1` in the NIRSpec driver:** on WASP-166b (G395M) it moves production depths by 0 to 4 ppm, but
+17. **`nfiles 1` in the NIRSpec driver:** on WASP-166b (G395M) it moves production depths by 0 to 4 ppm, but
     by 32 ppm at 4.0-4.6 um on the archive's Stage 1 (`notes.md` "WASP-166b red excess: four arms"). The
     same pair on WASP-15b (G395H) is running. The setting is a decision above.
-19. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
+18. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
-20. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
+19. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
     features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool passes its
     Stage 1 proof; a first full run is going.
