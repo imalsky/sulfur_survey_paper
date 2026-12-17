@@ -7,8 +7,10 @@ usage:
   reduce.py s5chunk ECF_DIR LABEL SEED         one Stage 5 process (called by the s5 step)
 
 Each step reads the newest output folder of the step before it. Every setting comes from targets.toml; a
-missing key is an error. Stage 5 fixes each detector's orbit (a/R*, inclination, mid-transit time) to that
-detector's white-light fit, which white_fit.py writes to orbit.json.
+missing key is an error. A target is one visit; its `mode` (G395H, G395M, F322W2, F444W, MIRI_LRS, SOSS) picks
+the mode's settings in [defaults.<mode>], its detectors and its templates (templates/<template_set>/).
+Stage 5 fixes each detector's orbit (a/R*, inclination, mid-transit time) to that detector's white-light fit,
+which white_fit.py writes to orbit.json.
 """
 import glob
 import importlib
@@ -47,10 +49,10 @@ BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka
 MIN_CHAIN_OVER_TAU = 20.0
 S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
 STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
-# Raise it with every change to Stages 1-3 (a setting or a repair): kept Stage 3 output of another revision is
-# refused, so no spectrum is built on it. 2 = the gain-map and median-frame repairs, window end at column 2040.
-# 3 = the WASP-15b baseline's Stage 1-3 settings, cosmic rays at threshold 6, the static-flag column list.
-STAGE3_REVISION = 4
+# Each mode's Stage 1-3 revision is `stage3_revision` in targets.toml [defaults.<mode>]: raise it with every change
+# to that mode's Stages 1-3 (a setting or a repair). Kept Stage 3 output of another revision is refused, so no
+# spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
+PATH_KEYS = ("exotic_ld_direc", "sci_bins", "pub_file")
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
 # the column on each side (notes.md "Our first six reductions: two outlier bins").
 STATIC_FLAG_HALF_ROWS = 1
@@ -80,7 +82,7 @@ def detectors(target: str) -> list[str]:
 
 
 def load_settings(target: str, detector: str) -> dict:
-    """Merge defaults, the grating's detector defaults, the target table and its detector sub-table."""
+    """Merge defaults, the mode's defaults and detector defaults, the target table and its detector sub-table."""
     table = load_targets()
     if target not in table or target in ("defaults", "excluded"):
         raise KeyError(f"target {target!r} not in targets.toml")
@@ -89,12 +91,18 @@ def load_settings(target: str, detector: str) -> dict:
     if detector not in dets:
         raise KeyError(f"detector {detector!r} not in targets.toml for {target}; known: {sorted(dets)}")
     d = table["defaults"]
+    if t["mode"] not in d:
+        raise KeyError(f"{target}: mode {t['mode']!r} has no [defaults.{t['mode']}] table in targets.toml")
+    mode = d[t["mode"]]
     s = {k: v for k, v in d.items() if not isinstance(v, dict)}
-    s.update(d[t["grating"]][detector])
+    s.update({k: v for k, v in mode.items() if not isinstance(v, dict)})
+    s.update(mode[detector])
     s.update(t)
     s.update(dets[detector])
     s["target"], s["detector"] = target, detector
-    s["pub_file"] = str(PAPER / s["pub_file"])
+    for key in PATH_KEYS:  # an empty pub_file means the visit has no published table to compare with
+        if s[key] and not s[key].startswith("R100:"):
+            s[key] = str(PAPER / s[key])
     s["label"] = f"{target.lower().replace('-', '')}_{detector}"
     for e in s["tilt_events"]:
         if set(e) != TILT_EVENT_KEYS or min(e["first_integration"], e["n_removed"]) < 1 or not e["source"].strip():
@@ -105,6 +113,11 @@ def load_settings(target: str, detector: str) -> dict:
 
 def topdir_of(target: str) -> Path:
     return PRODUCTS / target
+
+
+def revision_of(target: str) -> int:
+    """The Stage 1-3 revision of a target's mode."""
+    return load_settings(target, detectors(target)[0])["stage3_revision"]
 
 
 def dir_bytes(path: Path) -> int:
@@ -118,13 +131,13 @@ def dir_bytes(path: Path) -> int:
     return total
 
 
-def stage3_is_current(run: str) -> bool:
-    """True when a Stage 3 run folder finished under this driver's Stage 1-3 recipe (`STAGE3_REVISION`)."""
+def stage3_is_current(run: str, revision: int) -> bool:
+    """True when a Stage 3 run folder finished under the mode's Stage 1-3 recipe of this revision."""
     try:
         rec = stage3_record(run)
     except (FileNotFoundError, json.JSONDecodeError):
         return False
-    return (isinstance(rec, dict) and rec.get("stage3_revision") == STAGE3_REVISION
+    return (isinstance(rec, dict) and rec.get("stage3_revision") == revision
             and isinstance(rec.get("masked_columns"), list))
 
 
@@ -161,16 +174,19 @@ def static_dq_columns(calints: list[str], xwindow: list[int]) -> list[int]:
     return sorted({int(c + d) for c in bad for d in (-1, 0, 1) if lo <= c + d < hi})
 
 
-def newest_dir(topdir: Path, detector: str, folder: str) -> str:
+def newest_dir(topdir: Path, detector: str, folder: str, revision: int | None = None) -> str:
+    """The newest run folder of one step, relative to topdir. A Stage 3 folder needs the mode's revision."""
     runs = sorted(glob.glob(str(topdir / detector / folder / "S*_*")), key=os.path.getmtime)
     if not runs:
         raise FileNotFoundError(f"no output under {topdir / detector / folder}; run that step first")
+    if folder == "Stage3" and revision is None:
+        raise ValueError("a Stage 3 folder is read only against its mode's stage3_revision; pass it")
     if folder == "Stage3" and not os.path.exists(os.path.join(runs[-1], STAGE3_COMPLETE)):
         raise FileNotFoundError(f"newest Stage 3 run {runs[-1]} has no {STAGE3_COMPLETE} file: it did not finish. "
                                 f"Move it aside or rerun Stage 3")
-    if folder == "Stage3" and not stage3_is_current(runs[-1]):
-        raise RuntimeError(f"newest Stage 3 run {runs[-1]} was made under an older Stage 1-3 recipe (this driver is "
-                           f"at revision {STAGE3_REVISION}): reduce the target again from raw data")
+    if folder == "Stage3" and not stage3_is_current(runs[-1], revision):
+        raise RuntimeError(f"newest Stage 3 run {runs[-1]} was made under an older Stage 1-3 recipe (the mode is "
+                           f"at revision {revision}): reduce the target again from raw data")
     return os.path.relpath(runs[-1], topdir) + "/"
 
 
@@ -202,7 +218,8 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
     lo, hi = bin_edges(s["sci_bins"] if variant == "sci" else s["pub_file"])
     if variant == "sci" and np.any(lo[1:] < hi[:-1] - 1e-6):
         raise ValueError(f"science bins {s['sci_bins']} overlap")
-    spec = glob.glob(str(topdir / newest_dir(topdir, s["detector"], "Stage3") / "*" / "S3_*_SpecData.h5"))
+    stage3 = newest_dir(topdir, s["detector"], "Stage3", s["stage3_revision"])
+    spec = glob.glob(str(topdir / stage3 / "*" / "S3_*_SpecData.h5"))
     if len(spec) != 1:
         raise FileNotFoundError(f"expected one Stage 3 SpecData file for {s['detector']}, found {spec}")
     with h5py.File(spec[0], "r") as f:
@@ -244,14 +261,14 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
     elif stage in (2, 3):
         values.update(inputdir=newest_dir(topdir, det, f"Stage{stage - 1}"), outputdir=f"{det}/Stage{stage}/")
     else:
-        stage3 = newest_dir(topdir, det, "Stage3")
+        stage3 = newest_dir(topdir, det, "Stage3", s["stage3_revision"])
         masked = stage3_record(str(topdir / stage3))["masked_columns"]
         values.update(inputdir=stage3, outputdir=f"{det}/Stage4_{variant}/", mask_columns=str(masked),
                       custom_si_grid=str(ecf_dir / LD_MODEL_FILE))
         values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant,
                                                                                              masked)
     ecf_dir.mkdir(parents=True, exist_ok=True)
-    text = string.Template((TEMPLATES / f"S{stage}.ecf").read_text()).substitute(values)
+    text = string.Template((TEMPLATES / s["template_set"] / f"S{stage}.ecf").read_text()).substitute(values)
     (ecf_dir / f"S{stage}_{s['label']}.ecf").write_text(text)
 
 
@@ -374,14 +391,14 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     if stage == 4:
         ecf_dir.mkdir(parents=True, exist_ok=True)
         subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], LD_GRID,
-                        str(s["feh"]), str(s["teff"]), str(s["logg"]), f"JWST_NIRSpec_{s['grating']}",
+                        str(s["feh"]), str(s["teff"]), str(s["logg"]), s["ld_mode"],
                         str(ecf_dir / LD_MODEL_FILE)], check=True, timeout=LD_PREFETCH_TIMEOUT_S)
     render(s, stage, topdir, ecf_dir, variant)
     if stage == 4:
         check_ld_rows(ecf_dir / LD_MODEL_FILE, topdir / det / f"bins_{variant}.txt")
     modname, func = STAGE_FUNCS[stage]
     fn = getattr(importlib.import_module(modname), func)
-    if stage == 3:
+    if stage == 3 and s["eureka_repairs"]:  # the two repairs are proven on NIRSpec only (extensive_methods.md)
         repair_gain_map_cut()
         repair_median_frame_clip()
     rec = {"target": target, "detector": det, "stage": stage, "variant": variant}
@@ -391,7 +408,7 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         new = set(glob.glob(str(topdir / det / "Stage3" / "S*_*"))) - before
         if len(new) != 1:
             raise RuntimeError(f"Stage 3 of {target} {det} made {len(new)} new run folders ({sorted(new)}), expected 1")
-        rec["stage3_revision"] = STAGE3_REVISION
+        rec["stage3_revision"] = s["stage3_revision"]
         calints = sorted(glob.glob(str(topdir / newest_dir(topdir, det, "Stage2") / "*calints.fits")))
         rec["masked_columns"] = static_dq_columns(calints, s["xwindow"])
         width = s["xwindow"][1] - s["xwindow"][0]
@@ -427,9 +444,10 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
                   run_myfuncs="[batman_tr,polynomial,step]" if events else "[batman_tr,polynomial]",
                   manual_clip=str([[e["first_integration"], e["first_integration"] + e["n_removed"]]
                                    for e in events]) if events else "None")
-    text = string.Template((TEMPLATES / "S5.ecf").read_text()).substitute(values) + f"\nskip_channels {skip}\n"
+    text = string.Template((TEMPLATES / s["template_set"] / "S5.ecf").read_text()).substitute(values)
+    text += f"\nskip_channels {skip}\n"
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
-    epf = string.Template((TEMPLATES / "S5.epf").read_text()).substitute(values)
+    epf = string.Template((TEMPLATES / s["template_set"] / "S5.epf").read_text()).substitute(values)
     if events:
         with h5py.File(lc_file(topdir, det, variant), "r") as f:
             t = np.asarray(f["time"][:], dtype=np.float64)

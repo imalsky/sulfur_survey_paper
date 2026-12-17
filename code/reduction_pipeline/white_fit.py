@@ -66,9 +66,9 @@ def step_sigma(series: np.ndarray) -> np.ndarray:
     return out
 
 
-def tilt_screen(topdir, det: str, events: list) -> dict:
+def tilt_screen(topdir, det: str, events: list, revision: int) -> dict:
     """Largest trace-width step of one detector away from the listed tilt events; raise if it is a new one."""
-    spec = glob.glob(str(topdir / newest_dir(topdir, det, "Stage3") / "*" / "S3_*_SpecData.h5"))
+    spec = glob.glob(str(topdir / newest_dir(topdir, det, "Stage3", revision) / "*" / "S3_*_SpecData.h5"))
     if len(spec) != 1:
         raise FileNotFoundError(f"expected one Stage 3 SpecData file for {det}, found {spec}")
     with h5py.File(spec[0], "r") as f:
@@ -177,7 +177,7 @@ def main() -> None:
     old = [str(topdir / d / "Stage5_white") for d in dets if (topdir / d / "Stage5_white").exists()]
     if old:
         raise FileExistsError(f"earlier white-light output {old} would mix with this run's; move it aside first")
-    screen = {d: tilt_screen(topdir, d, settings[d]["tilt_events"]) for d in dets}
+    screen = {d: tilt_screen(topdir, d, settings[d]["tilt_events"], settings[d]["stage3_revision"]) for d in dets}
     (topdir / "logs").mkdir(exist_ok=True)
     cpus = sorted(os.sched_getaffinity(0))
     fits, procs = {}, {}

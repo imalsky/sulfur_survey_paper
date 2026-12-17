@@ -39,7 +39,7 @@ def main() -> None:
         tc = t.get("t0_start_bjd") or tc_cat
         inside = start + BJD_MINUS_MJD < tc < end + BJD_MINUS_MJD
         dets = sorted(k for k, v in t.items() if isinstance(v, dict))
-        out.append({"planet": name, "program": t["program"], "obs": t["obs"], "mode": MODES[t["grating"]],
+        out.append({"planet": name, "program": t["program"], "obs": t["obs"], "mode": MODES[t["mode"]],
                      "mast_filters": filters, "detectors": "+".join(dets),
                      "visit_start_mjd_utc": f"{start:.5f}", "visit_end_mjd_utc": f"{end:.5f}",
                      "catalogue_t0_bjd": t["t0_bjd"], "period_d": t["period"], "epoch": epoch,

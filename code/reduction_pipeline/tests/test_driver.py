@@ -22,6 +22,7 @@ import white_fit
 N_INT = 465
 EVENT = 270
 N_REMOVED = 3
+REVISION = reduce.revision_of("WASP-15b")  # a G395H visit
 LISTED = [{"first_integration": EVENT, "n_removed": N_REMOVED, "source": "test"}]
 
 
@@ -30,7 +31,7 @@ def stage3(topdir, det: str, width: np.ndarray) -> None:
     (run / "ap4_bg8").mkdir(parents=True)
     with h5py.File(run / "ap4_bg8" / "S3_test_SpecData.h5", "w") as f:
         f["centroid_sy"] = width
-    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": reduce.STAGE3_REVISION,
+    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": REVISION,
                                                           "masked_columns": []}) + "\n")
 
 
@@ -45,7 +46,7 @@ def settings(events: list) -> dict:
     return {"detector": "nrs1", "label": "test_nrs1", "target": "Test-1b", "tilt_events": events, "period": 4.0,
             "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
             "t0_bjd": 2460000.6, "t14_h": 2.4, "a_rs": 11.0, "inc": 87.0, "rp_rs": 0.1, "a_lo_frac": 0.6,
-            "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0}
+            "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0, "template_set": "nirspec", "stage3_revision": REVISION}
 
 
 def test_step_sigma_scores_a_jump_and_not_a_trend():
@@ -69,8 +70,8 @@ def test_tilt_screen_stops_on_an_unlisted_step_only(tmp_path):
     rng = np.random.default_rng(2)
     stage3(tmp_path, "nrs1", rng.standard_normal(N_INT) + 10.0 * (np.arange(N_INT) >= EVENT))
     with pytest.raises(ValueError, match="lists no tilt event"):
-        white_fit.tilt_screen(tmp_path, "nrs1", [])
-    found = white_fit.tilt_screen(tmp_path, "nrs1", LISTED)
+        white_fit.tilt_screen(tmp_path, "nrs1", [], REVISION)
+    found = white_fit.tilt_screen(tmp_path, "nrs1", LISTED, REVISION)
     assert found["listed_event_sigma"][0] > white_fit.WIDTH_SIGMA
     assert found["largest_unlisted_sigma"] < white_fit.WIDTH_SIGMA
 
@@ -320,30 +321,30 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
     lc = {v: tmp_path / "nrs1" / f"Stage4_{v}" / "S4_test_run1" / "ap4_bg8" / "S4_test_LCData.h5" for v in ("sci", "pub")}
     for path, age in ((lc["sci"], 10.0), (lc["pub"], 10.0), (tmp_path / "orbit.json", 20.0)):
         os.utime(path, (done + age, done + age))
-    assert reduce.newest_dir(tmp_path, "nrs1", "Stage3") == "nrs1/Stage3/S3_test_run1/"
-    assert compare.stage3_revision(tmp_path, ["nrs1"]) == reduce.STAGE3_REVISION
+    assert reduce.newest_dir(tmp_path, "nrs1", "Stage3", REVISION) == "nrs1/Stage3/S3_test_run1/"
+    assert compare.stage3_revision(tmp_path, ["nrs1"], REVISION) == REVISION
 
     # Stage 3 run again alone: the light curves and fits on disk are of the earlier run
     os.utime(lc["pub"], (done - 10.0, done - 10.0))
     with pytest.raises(ValueError, match="older than the newest Stage 3 run"):
-        compare.stage3_revision(tmp_path, ["nrs1"])
+        compare.stage3_revision(tmp_path, ["nrs1"], REVISION)
     os.utime(lc["pub"], (done + 30.0, done + 30.0))
     with pytest.raises(ValueError, match="orbit.json is older"):
-        compare.stage3_revision(tmp_path, ["nrs1"])
+        compare.stage3_revision(tmp_path, ["nrs1"], REVISION)
     os.utime(lc["pub"], (done + 10.0, done + 10.0))
 
     # a record of this revision without the column list
-    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": reduce.STAGE3_REVISION}) + "\n")
-    assert not reduce.stage3_is_current(str(run))
+    (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"stage3_revision": REVISION}) + "\n")
+    assert not reduce.stage3_is_current(str(run), REVISION)
 
     # the record as written before the Stage 3 repairs: no revision
     (run / reduce.STAGE3_COMPLETE).write_text(json.dumps({"target": "x", "detector": "nrs1", "stage": 3}) + "\n")
 
-    assert not reduce.stage3_is_current(str(run))
+    assert not reduce.stage3_is_current(str(run), REVISION)
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
-        reduce.newest_dir(tmp_path, "nrs1", "Stage3")
+        reduce.newest_dir(tmp_path, "nrs1", "Stage3", REVISION)
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
-        compare.stage3_revision(tmp_path, ["nrs1"])
+        compare.stage3_revision(tmp_path, ["nrs1"], REVISION)
 
 
 def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours(tmp_path):
@@ -387,7 +388,7 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     spec = tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5"
     with h5py.File(spec, "a") as f:
         f["x"], f["wave_1d"] = np.arange(600, 700), np.linspace(3.0, 3.99, 100)
-    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6"}
+    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6", "stage3_revision": REVISION}
     path, lo, hi = reduce.write_bins(s, tmp_path, "sci", [640, 641])
     assert (lo, hi) == pytest.approx((3.2, 3.2 * reduce.CONSTANT_R_RATIO**11))
     inside_first_bin = [int(x) for x in 600 + np.flatnonzero((np.linspace(3.0, 3.99, 100) >= 3.2)
@@ -399,12 +400,12 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     gapped = tmp_path / "gapped.txt"
     np.savetxt(gapped, [[3.25, 0.1], [3.35, 0.1], [3.55, 0.1]])
     with pytest.raises(ValueError, match="leave a gap"):
-        reduce.write_bins({"detector": "nrs1", "sci_bins": str(gapped)}, tmp_path, "sci", [])
+        reduce.write_bins(dict(s, sci_bins=str(gapped)), tmp_path, "sci", [])
     # centres and widths that miss a shared edge by one rounding step are one contiguous grid: the first bin ends at
     # 3.2999996 um (written 3.300000) and the second starts at 3.3000006 um (written 3.300001)
     touching = tmp_path / "touching.txt"
     np.savetxt(touching, [[3.2499996, 0.1], [3.3500003, 0.0999994], [3.45, 0.1]], fmt="%.7f")
-    path, _, _ = reduce.write_bins({"detector": "nrs1", "sci_bins": str(touching)}, tmp_path, "sci", [])
+    path, _, _ = reduce.write_bins(dict(s, sci_bins=str(touching)), tmp_path, "sci", [])
     written = np.loadtxt(path)
     assert np.array_equal(written[1:, 0], written[:-1, 1])
 

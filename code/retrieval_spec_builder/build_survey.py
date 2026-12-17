@@ -120,14 +120,14 @@ class NotAcceptedError(Exception):
     """An in-house spectrum that may not enter a fit; the message says why."""
 
 
-def _driver_revision() -> int:
-    """Return the reduction driver's current Stage 1-3 revision, read from the driver so that it is set in one place."""
+def _driver_revision(target: str) -> int:
+    """Return the Stage 1-3 revision of a target's mode, read from the driver so that it is set in one place."""
     spec = importlib.util.spec_from_file_location("reduction_driver", DRIVER / "reduce.py")
     if spec is None or spec.loader is None:
         raise ImportError(f"cannot load the reduction driver {DRIVER / 'reduce.py'}: check that the file exists")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    revision: int = module.STAGE3_REVISION
+    revision: int = module.revision_of(target)
     return revision
 
 
@@ -165,10 +165,10 @@ def _inhouse_path(planet: str, stem: str) -> Path:
             f"{planet} {name}: {record.name} was not judged on {unjudged or sorted(PASS_BAR_CHECKS)} of the pass "
             "bar: run the driver's compare.py for the planet again"
         )
-    if rec.get("stage3_revision") != _driver_revision():
+    if rec.get("stage3_revision") != _driver_revision(planet):
         raise NotAcceptedError(
             f"{planet} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
-            f"is at {_driver_revision()}: reduce it again"
+            f"is at {_driver_revision(planet)}: reduce it again"
         )
     return path
 

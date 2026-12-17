@@ -89,7 +89,7 @@ ok = [r for r in csv.DictReader(open('$R/manifest.csv')) if (r['planet'], r['pro
 sys.exit(0 if len(ok) == 1 else 1)"
 }
 
-# kept_stage3 TARGET DETS: true when every detector's newest Stage 3 run finished under this driver's Stage 1-3
+# kept_stage3 TARGET DETS: true when every detector's newest Stage 3 run finished under its mode's Stage 1-3
 # recipe (reduce.py's STAGE3_COMPLETE record) and the uncal is already deleted
 kept_stage3() {
     local det newest
@@ -98,8 +98,8 @@ kept_stage3() {
         [ -n "$newest" ] || return 1
         "$PY" -E -s -c "
 import sys; sys.path.insert(0, '$D')
-from reduce import stage3_is_current
-sys.exit(0 if stage3_is_current('$newest') else 1)" || return 1
+from reduce import revision_of, stage3_is_current
+sys.exit(0 if stage3_is_current('$newest', revision_of('$1')) else 1)" || return 1
     done
     [ ! -d "$R/$1/uncal" ]
 }

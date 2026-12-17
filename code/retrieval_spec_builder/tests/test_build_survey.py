@@ -77,7 +77,7 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     """Build a one-planet survey in a temporary folder: an accepted in-house G395M spectrum and a published MIRI one."""
     repo, reduced, driver = tmp_path / "repo", tmp_path / "reduced", tmp_path / "driver"
     driver.mkdir()
-    (driver / "reduce.py").write_text("STAGE3_REVISION = 7\n")
+    (driver / "reduce.py").write_text("def revision_of(target):\n    return 7\n")
     (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
     write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
     record = reduced / "Planet/compare.json"

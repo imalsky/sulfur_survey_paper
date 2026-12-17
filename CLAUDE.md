@@ -82,9 +82,9 @@ Logs, saved control files and JSON results written before this layout name the o
   lines are in `data/inhouse_reductions/queue/queue.log`.
 - Markers in `data/inhouse_reductions/queue/markers/`: `.downloaded`, `.claimed` (a lane took it), `.staged` (raw files
   deleted), `.done`, `.failed`. The queue clears every marker except `.done` at startup. To redo a target, delete
-  its markers. A target whose Stage 3 output is kept, and was made at the driver's `STAGE3_REVISION`, resumes at
-  Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise `STAGE3_REVISION` with
-  every change to Stages 1-3.
+  its markers. A target whose Stage 3 output is kept, and was made at its mode's `stage3_revision`, resumes at
+  Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise a mode's `stage3_revision`
+  (targets.toml `[defaults.<mode>]`) with every change to that mode's Stages 1-3.
 - Never edit a file in `code/reduction_pipeline/` while the unit runs: stop the unit first.
 - The queue uses three lanes. Before a start, check what else runs and set the lanes inside the free CPUs:
   `LANES`, `DL_CPUS` and the thread counts in `queue.sh`, and `ncpu` in `targets.toml` (the CPUs of one lane).
@@ -105,21 +105,21 @@ Logs, saved control files and JSON results written before this layout name the o
   `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE OUT` (writes the host's interpolated limb-darkening model, the file
   Stage 4 gives Eureka!; `reduce.py` runs it); pass-bar references of a BOWIE-ALIGN
   spectrum: `records/reduction_checks/bowie_align_references/make_reference.py OUT_DIR WIDTH DEPTH_UNIT TABLE...`.
-- Machine-dependent paths: the paper folder, Eureka! Python and CRDS cache in `queue.sh`; the ExoTiC-LD folder in
-  `targets.toml`.
+- Machine-dependent paths: the paper folder, Eureka! Python and CRDS cache in `queue.sh`.
 - `reduce.py` refuses any Eureka! release other than `EUREKA_VERSION_REPAIRED`. Stage 5 splits bins over the fixed
   `S5_NCHUNK` processes with fixed seeds, so results do not depend on the lane's CPUs.
-- `targets.toml` tables merge `[defaults]`, `[defaults.<grating>.<det>]`, `[<Planet>]`, `[<Planet>.<det>]`, later
-  winning; `[[excluded]]` lists visits not reduced, with the reason. Templates hold `$name` placeholders; one with no
-  value is an error. Filled control files are saved in `<Planet>/ecf/`.
-- Constants at the top: `reduce.py` (`STAGE3_REVISION`, bin coverage, chain floor, static-flag rows, tilt step
-  prior, limb-darkening grid and row distance); `white_fit.py` (seed, screen limits and window, prior-edge check);
+- `targets.toml` tables merge `[defaults]`, `[defaults.<mode>]`, `[defaults.<mode>.<det>]`, `[<target>]`,
+  `[<target>.<det>]`, later winning. A target is one visit of one mode; its paths are relative to this folder.
+  `[[excluded]]` lists visits not reduced, with the reason. Templates (`templates/<template_set>/`) hold `$name`
+  placeholders; one with no value is an error. Filled control files are saved in `<target>/ecf/`.
+- Constants at the top: `reduce.py` (bin coverage, chain floor, static-flag rows, tilt step prior,
+  limb-darkening grid and row distance); `white_fit.py` (seed, screen limits and window, prior-edge check);
   `compare.py` (pass bar);
   `query_mast.py` (parallel downloads, stall limit, smallest science file).
 - `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
   `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.
 - A rerun after Stage 3 moves the earlier Stage 4-5 products to `<Planet>/superseded_<time>/` first.
-- `manifest.py` and the driver handle G395H and G395M only.
+- `manifest.py` and the driver handle the modes that have a `[defaults.<mode>]` table in `targets.toml`.
 - Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`; tests
   `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
   this folder; a refused case is named and nothing is written for it.

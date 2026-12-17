@@ -2,7 +2,7 @@
 
 usage: compare.py TARGET
 
-Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<grating>_<DET>_R100.csv in the
+Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<mode>_<DET>_R100.csv in the
 vulcan-retrieval survey format. The pass bar uses the second Stage 4-5 pass on the published bin edges, so
 every compared bin is the same wavelength range in both spectra. Per group (detector of the visit), after
 removing one constant depth offset (weighted mean of ours - published, weights 1/sigma^2):
@@ -28,7 +28,7 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, STAGE3_REVISION, chain_over_tau,  # noqa: E402
+from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau, revision_of,  # noqa: E402
                     detectors, lc_file, load_settings, newest_dir, topdir_of)
 
 PPM = 1e6
@@ -69,13 +69,13 @@ def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.D
     return out
 
 
-def write_science(target: str, topdir, det: str, grating: str, nwalkers: int, nkept: int) -> str:
+def write_science(target: str, topdir, det: str, mode: str, nwalkers: int, nkept: int) -> str:
     f = fitted_rp(topdir, det, "sci", nwalkers, nkept)
     t = pd.DataFrame({"wave": 0.5 * (f["wave_low"] + f["wave_hig"]), "wave_low": f["wave_low"],
                       "wave_hig": f["wave_hig"], "rp/rs": f["rp"], "rp/rs_err_low": f["err_lo"],
                       "rp/rs_err_hih": f["err_hi"]})
     (topdir / "spectrum").mkdir(exist_ok=True)
-    name = f"{grating}_{det.upper()}_R100.csv"
+    name = f"{mode}_{det.upper()}_R100.csv"
     t.to_csv(topdir / "spectrum" / name)
     return name
 
@@ -140,7 +140,7 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dic
             "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid)}
 
 
-def stage3_revision(topdir, dets: list[str]) -> int:
+def stage3_revision(topdir, dets: list[str], revision: int) -> int:
     """The Stage 1-3 revision of the fitted spectra.
 
     Raises when Stage 3 output is of another revision, or when a light curve or the orbit is older than the
@@ -149,7 +149,7 @@ def stage3_revision(topdir, dets: list[str]) -> int:
     """
     orbit_time = os.path.getmtime(topdir / "orbit.json")
     for det in dets:
-        extracted = os.path.getmtime(topdir / newest_dir(topdir, det, "Stage3") / STAGE3_COMPLETE)
+        extracted = os.path.getmtime(topdir / newest_dir(topdir, det, "Stage3", revision) / STAGE3_COMPLETE)
         for variant in ("sci", "pub"):
             binned = os.path.getmtime(lc_file(topdir, det, variant))
             if binned < extracted:
@@ -158,7 +158,7 @@ def stage3_revision(topdir, dets: list[str]) -> int:
             if orbit_time < binned:
                 raise ValueError(f"{det} {variant}: orbit.json is older than the Stage 4 light curves; rerun the "
                                  "white-light fit and Stage 5")
-    return STAGE3_REVISION
+    return revision
 
 
 def main() -> None:
@@ -171,13 +171,13 @@ def main() -> None:
            "error scaled by the scatter about the line; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
                      for d, v in json.loads((topdir / "orbit.json").read_text())["detectors"].items()},
-           "stage3_revision": stage3_revision(topdir, dets), "groups": {}, "science_files": []}
+           "stage3_revision": stage3_revision(topdir, dets, revision_of(target)), "groups": {}, "science_files": []}
     fig, axes = panels(2, len(dets))
     axes = np.asarray(axes).reshape(2, len(dets))
     for col, det in enumerate(dets):
         s = load_settings(target, det)
         nkept = s["nsteps"] - s["nburn"]
-        out["science_files"].append(write_science(target, topdir, det, s["grating"], s["nwalkers"], nkept))
+        out["science_files"].append(write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept))
         g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], nkept)
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
         out["groups"][det] = dict(g, published=s["pub_label"], published_file=os.path.relpath(s["pub_file"], PAPER))
