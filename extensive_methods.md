@@ -915,6 +915,9 @@ measured; the HAT-P-30b file has 10).
   - The screens do not see the first and last 30 integrations, a step under about 800 ppm, or a listed
     integration that is a few integrations off
     [M, `notes.md` "Outside reviews"].
+  - Injected steps on the 16 white light curves of the nine reduced visits: the residual screen stops no visit
+    for 400 ppm or less and nearly every one at 1200 ppm; a step that passes moves the white depth by about
+    0.3 of its size (median position) and at most 0.59 [M, `records/reduction_checks/screens/`].
   - **TOI-1130b exposure boundaries.** Its white flux jumps in level at the two exposure boundaries (BMJD
     60542.515 and 60542.600), near ingress and egress, on a -9000 ppm trend over 6 h [M,
     `records/reduction_checks/ephem_check/TOI-1130b_3385_o002/result.txt`].

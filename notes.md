@@ -1853,7 +1853,16 @@ Contents from each record's page or description only [I].
     screen reads 2.6 to 5.7 sigma away from listed events (limit 8; largest WASP-166b), and the residual
     screen 3.2 to 5.3 sigma (limit 10; largest TOI-1130b NRS1). No healthy visit is within a factor 1.4 of a
     limit. The one listed event (WASP-39b) reads 11.6 sigma in the NRS1 width and 3.5 in the NRS2 width: on
-    NRS2 alone the width screen would not find it. A test that injects steps is still owed.
+    NRS2 alone the width screen would not find it.
+  - Steps injected into the 16 white light curves [M, `records/reduction_checks/screens/step_injection.py`,
+    a log per detector; 60 positions and 7 sizes each, depth and line refitted by linear least squares]. The
+    residual screen (limit 10) stops no visit for a step of 400 ppm or less, 0 to 28 % of positions at 600
+    ppm, 0 to 88 % at 800 ppm and 52 to 100 % at 1200 ppm. A step that passes moves the white depth by 0.26
+    to 0.31 of its size at the median position and by up to 0.59 of it just inside the transit: about 110
+    ppm (up to 235) for 400 ppm. At a limit of 7 the screen would stop 0 to 32 % at 400 ppm, 3 to 92 % at 600
+    ppm, 50 to 100 % at 800 ppm and 98 to 100 % at 1200 ppm. Verdict: the screen guards against events of
+    about 1000 ppm and more (the WASP-39b event is 2900 ppm), not against small ones; a smaller event is
+    found only by a paper or by the trace width. The limit is a decision for the maintainer (`todo.md`).
 - `t_bmjd` lacked `time_offset`; the walker guard could never fire (2000 x k is a multiple of 50); masked points
   read as 0.0; `source` unchecked; a silent default. REAL and fixed: `7ed5379` (white_fit.py:93-113 [M, code]).
 - Tests that cannot fail (trend too small, steptime assert repeats the formula, channel pass with an event, guards
@@ -2346,7 +2355,8 @@ readings [I].
 - WASP-166b columns 1095-1096 under the new static-flag code; ramp rule and crossing masks: todo.md item 1.
 - Correlated-noise ratio not computed by the driver: closed. It is listed by the record script for every
   fitted bin of the nine reduced visits, and the docs say where it comes from.
-- `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion: no todo item.
+- Screen limits: measured by injection ("Outside reviews: reductions"); the limit is a decision in todo.md.
+  `listed_event_sigma` is recorded and not tested; no contact exclusion: no todo item.
 - TOI-1130b exposure boundaries: closed, measured ("Steps at TOI-1130b's exposure boundaries").
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
 - Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)

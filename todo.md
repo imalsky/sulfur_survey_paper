@@ -34,6 +34,11 @@ results and review findings in `notes.md`.
 6. **WASP-94Ab (check only, not in the sample) stopped in the refit.** Its white-light chain is 15
    autocorrelation times long; the floor is 20. Choose: a longer chain for every visit, with all ten fitted
    again (my recommendation, at the next refit); a longer chain for this visit only; or leave it out.
+7. **White-light residual screen: keep its limit at 10, or lower it to 7?** Injected steps show that it stops
+   a visit only for an unlisted step of about 1000 ppm or more; a 400 ppm step passes and moves the white
+   depth by about 110 ppm (up to 235). At 7 it would stop most 800 ppm steps; the nine visits read 3.2 to
+   5.3. Neither limit sees a step under 400 ppm. My recommendation: 7, from the next refit; no spectrum
+   changes unless a visit stops. Record: `notes.md` "Outside reviews: reductions".
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
@@ -109,7 +114,7 @@ pass bar. The retrieval files of the removed planets are deleted.
     With the next Stage 1-3 change, since they need raw data again: the `p7thresh` 60 test against smaller
     values; whether the jump-step fix of stcal 1.22.1 touches our runs; the one-row background asymmetry, on
     each mode's replica (`errors_found.md` item 14). With item 14, since they change no number: durable
-    Stage 3 and fit provenance; a test of the screen limits; `.downloaded` set before `.staged`.
+    Stage 3 and fit provenance; `.downloaded` set before `.staged`.
 16. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
     both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with
     the unchanged orbit (`notes.md` "Injection into the raw ramps"). Owed: the same test for each new mode.
