@@ -281,8 +281,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Not covered: the 48 % of the WASP-39b posterior in the hot, low-Kzz zone (the best row could not be
     differentiated there); HAT-P-26b (11.9 %) and NGTS-2b (16.9 %), not run.
   - Verdict: WORKED as a measure of size. By the reviewer's criterion the fixed mass fails on WASP-39b and
-    passes on HD 189733b. The decision is open (`todo.md` "Decisions for you"; the review of the test is in
-    "Outside reviews: retrieval").
+    passes on HD 189733b. Decided: the mass is sampled for all 13 planets, with a normal prior at the
+    published value and error; the code change is open (`todo.md`). The review of the test is in "Outside
+    reviews: retrieval".
 
 ## Retrieval: sampler and warm starts
 
@@ -1304,8 +1305,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     setting: on the driver's own Stage 1 the first-file frame moves depths by under 5 ppm in every bin
     tested (G395M and both G395H detectors, two visits), so no spectrum needs a rerun for it. It is
     still the less stable choice (32 ppm in the SO2 and CO2 band on the archive's Stage 1, cause not
-    known), and the paper on WASP-166b and 66 of 73 public control files use all files. Which value the
-    driver holds from now on is the maintainer's choice (`todo.md` "Decisions for you").
+    known), and the paper on WASP-166b and 66 of 73 public control files use all files. Decided: the driver
+    switches to all files at the next change to Stages 1-3, when every visit is reduced again anyway.
 - **Slopes of ours minus published with the scaled error, all six passed visits** [M, from each visit's
   `compare.json` inputs; the pass bar's own slope error takes the two reductions as independent and is 2 to 7
   times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
@@ -1947,7 +1948,7 @@ transfer, sampled everywhere, or other.
   posterior sd and its width by under 5 %.
 - It advises against the mass-marginalised reweight before deciding (high confidence): it tests only fixed
   against radiative transfer only, and the WASP-39b posterior already fails its cold check.
-- OPEN: the maintainer's decision (`todo.md` "Decisions for you").
+- DECIDED: the mass is sampled everywhere, with the published error as a normal prior (`todo.md`).
 
 #### A starspot term for every planet? (review saved `27bde0c`)
 
@@ -2046,7 +2047,7 @@ transfer, sampled everywhere, or other.
   reviewer later gave a test: sample the mass, with a Gaussian prior, if its error moves the spectrum as
   much as the retrieved chemical and thermal uncertainties do, judged with forward models and Fisher
   information. The test is run ("Mass sensitivity test"): by that criterion the fixed mass fails on WASP-39b
-  and passes on HD 189733b. OPEN: the choice is the maintainer's (`todo.md` "Decisions for you"). Mass
+  and passes on HD 189733b. DECIDED: sampled for all 13 planets, one rule (`todo.md`). Mass
   errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %, NGTS-2b 16.9 %, the other ten 1.3 to 6.6 % [M,
   `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.

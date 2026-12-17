@@ -84,7 +84,8 @@
 ### The two masses
 
 - The search cut uses the Archive composite mass.
-- The fit fixes the mass at the most precise published value (`records/planet_parameters/mass_most_precise.csv`):
+- The fit's mass prior is centred on the most precise published value
+  (`records/planet_parameters/mass_most_precise.csv`):
   0.746 MJ for HAT-P-30b and 0.059 for HAT-P-26b.
 - The 13 planets, each with a row in that file, pass the cut on both values (0.059-1.15 against 0.062-1.13 MJ) [M].
 - WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b have no row yet.
@@ -165,8 +166,7 @@
      the blue. The ranked table gives 5894/1 to planet b and the search table to planet c; this is unverified.
   4. **HAT-P-65b** (0.554 MJ, 1824 K, host 5872 K; PRISM 3969/4 and 3969/6). It is near the hot edge, and its
      mass is known to 16.5 %.
-  5. **TOI-2031 Ab** (0.800 MJ, 1357 K, host 6490 K; G395H 9025/4). Its mass is known to 28.8 %, and the fit
-     fixes the mass.
+  5. **TOI-2031 Ab** (0.800 MJ, 1357 K, host 6490 K; G395H 9025/4). Its mass is known to 28.8 %.
 - Three more planets pass the Teq and host cuts, but none of their public visits is confirmed as a transit of
   the planet. Their light curves would settle it.
   - HIP 67522c (0.069 MJ, an upper limit; 917 K, host 5675 K): G395H 2498/1 at catalogue phase -0.32.
@@ -179,8 +179,7 @@
   - WASP-107b (0.104 MJ, 734 K, host 4425 K; G395H 1224/3, F444W 1185/9): its paper prefers spots at 5.2 sigma.
   - WASP-52b (0.460 MJ, 1301 K, host 5000 K; G395H 3969/3): its paper prefers spots at 3.8 sigma on G395H.
   - HAT-P-18b (0.175 MJ, 847 K, host 4870 K; G395M 5844/1): its paper prefers spots at 5.8 sigma on NIRISS.
-  - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85, and
-    the fit fixes the mass.
+  - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85.
   - WASP-17b (0.780 MJ, 1546 K, host 6550 K; G395H 1353/3): it needs H-, which the model does not have.
 - Two planets of the first sample of 15 were removed for limb asymmetry ("Cuts").
   - WASP-94Ab (0.500 MJ, 1502 K, host 6170 K; G395H 3154/1, Ahrer et al. 2025; SOSS 5924/4, Mukherjee et al.
@@ -340,8 +339,8 @@
     A second first pass (centroids in every stage) comes closer to the record's first-pass files. It was
     not fed to a standard pass; the 0.5 and 0.9 ppm by which our run differs from the one fed the record's
     products is taken as the most it could gain [M for the 0.13 sigma, I for the bound; `notes.md`
-    "Reduction checks: results" "SOSS, both passes from raw data"]. The choice has no published precedent
-    and is listed for the maintainer in `todo.md`.
+    "Reduction checks: results" "SOSS, both passes from raw data"]. The choice has no published precedent;
+    the maintainer decided on one first pass.
   - Every SOSS run opens the raw files as ramp models. This departs from the record's own path, which
     stops on the files MAST serves now (`errors_found.md` item 15).
   - exoTEDRF runs as released, with its unmasked reset artefact in the last integration of each file, as
@@ -410,7 +409,8 @@
     group and the blue bins"].
   - MIRI groups: the first group is kept and the last dropped, as in the baseline. Dropping the first as
     well moves the 5-10 um depths by +42 ppm in the mean and 63 ppm rms under two-point; under clipping it
-    is not measured. Not clear cut: two papers on sample visits drop both [I, same review].
+    is not measured. Two papers on sample visits drop both [I, same review]; the maintainer decided to keep
+    the first group.
   - A spot crossing with no published window (WASP-80b MIRI: its paper fits three spots and gives no times):
     the window is set from the residuals of our own white-light fit. The rule is written and reviewed
     before that visit is run (owed); no published reduction does this.
@@ -1351,8 +1351,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
     against a 0.20 dex error on WASP-39b's S/O [M]. One homogeneous source for every host would be needed.
   - Record: `extensive_methods.md` "What the papers on each planet did".
 - The likelihood is diagonal.
-- The mass is fixed. A mass 1 sigma higher in the radiative transfer, with the chemistry held, moves the
-  model's CO2 band by 131 ppm (3.9 sigma) and SO2 by 15 ppm (0.5 sigma) on WASP-39b [M, vulcan-retrieval
+- The mass is sampled, with a normal prior at the most precise published value and its error (decided; the
+  fits run so far fixed it, and the code change is open in `todo.md`). A mass 1 sigma higher in the
+  radiative transfer, with the chemistry held, moves the model's CO2 band by 131 ppm (3.9 sigma) and SO2 by
+  15 ppm (0.5 sigma) on WASP-39b [M, vulcan-retrieval
   notes]. The shift of a fitted posterior is not measured.
   - What published retrievals do: of 43 JWST papers with a free retrieval, 22 fix the mass in every code (10
     say so; for 12 it is implied by a prior table with no mass or gravity), 14 sample the mass or gravity in
@@ -1386,7 +1388,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 ## Decided, not reopened
 
 - These choices are settled:
-  - the fixed mass;
+  - the sampled mass, with the published error as its prior;
   - no error inflation in the retrieval;
   - no spot term or cloud fraction in the main fit, and a spot sensitivity test for every planet;
   - solar reference abundances;

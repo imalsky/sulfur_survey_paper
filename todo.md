@@ -5,31 +5,23 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **SOSS: one first pass per visit, or two?** No source gives the published first-pass settings. One first
-   pass is in use (my recommendation): on HAT-P-12b it moves no depth by more than 0.13 sigma. A second one
-   comes closer to the published first-pass files and costs 50 minutes and 21 GB a visit
-   (`notes.md` "SOSS, both passes from raw data").
-2. **MIRI: keep the first group of each ramp?** In use: kept, as in the published WASP-39b reduction (my
-   recommendation, and an outside review's at medium confidence). Two papers on sample visits drop it.
-   Dropping it moved depths by 42 ppm in the mean and up to 1 sigma in a bin (`notes.md` "MIRI pilot").
-3. **NIRSpec: spatial profile from the first file of a visit (in use), or from all files?** In use: the
-   first file (`nfiles 1`, from the BOWIE-ALIGN control files). On our own Stage 1 it moves depths by under
-   5 ppm in every bin (WASP-166b and both WASP-15b detectors), so nothing needs a rerun. On the archive's
-   Stage 1 of WASP-166b it added 32 ppm at 4.0-4.6 um, cause not known, and most public control files use all
-   files. My recommendation: keep the 10 spectra, and switch to all files at the next change to Stages 1-3,
-   when the visits are reduced again anyway (`notes.md` "WASP-166b red excess: four arms").
-4. **Planet mass: fixed (in use), or sampled?** The test an outside reviewer asked for is run. On WASP-39b
-   (mass error 10.7 %) a 1 sigma mass error moves the CO2 band by 3 to 4 times its error, and S/O by roughly
-   half its error bar; on HD 189733b (3.4 %) it does almost nothing. The chemistry's gravity also moves SO2,
-   which the existing switch (radiative transfer only) cannot follow. An outside review recommends sampling
-   the mass everywhere, with the published error as prior, for all 13 planets (medium confidence); I agree.
-   It is one more parameter a fit and a code change in the retrieval (`notes.md` "Mass sensitivity test").
+1. **Add every planet with a published JWST sulfur detection, even where it breaks a cut?** Today that adds
+   WASP-107b (fails the spot rule at 5.2 sigma) and GJ 3470b (M dwarf host, 0.044 MJ, 594 K). The rule would
+   be written in advance, and each broken cut stated as a limitation. My recommendation: keep the 13 as the
+   main sample and fit these two as a labelled second set, with results given with and without them.
+2. **Kzz prior: keep 1e7-1e12 cm^2/s, or raise the floor to 1e8?** Plan: code the cold check's second solve
+   first (item 7). If the weak-mixing rows then solve, keep the range; if they stay lost, raise the floor and
+   say it is for convergence. The check of what published fits use is running.
+3. **Emails for unpublished MIRI visits of sample planets** (HD 189733b 2001/1, HAT-P-26b 1177/6, HAT-P-1b
+   2950/1): yours to send. Whether each is still unpublished is being checked.
 
-Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
-limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;
-Kzz stays constant, as a limitation; no H-; no hierarchical model for now; the
-limb-asymmetry limit is 300 K; the stellar UV rule stays as it is. The retrieval files of the removed
-planets are deleted.
+Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
+again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
+with its limit stated; MIRI stays 5-10 um; Kzz stays constant, as a limitation; no H-; no hierarchical model
+for now; the limb-asymmetry limit is 300 K; the stellar UV rule stays as it is; SOSS has one first pass per
+visit; MIRI keeps the first group of each ramp; the NIRSpec spatial profile uses every file from the next
+change to Stages 1-3 on; the planet mass is sampled with a normal prior (item 19); the slope counts in the
+pass bar (item 17). The retrieval files of the removed planets are deleted.
 
 ## Work
 
@@ -49,7 +41,7 @@ planets are deleted.
    - limb darkening: the known-answer test of the model's coarse rows on the narrow NIRCam bins, before
      NIRCam runs (`notes.md` "Limb darkening: model rows per band");
    - MIRI: the WASP-39b pilot matches its baseline record (`notes.md` "MIRI pilot"). Owed: one arm with
-     clipping and the first group dropped (it needs the raw data again); the bad-row rule in the driver,
+     clipping (it needs the raw data again; the first group stays, decided); the bad-row rule in the driver,
      with its neighbour rows tested apart; the guard on files under 100 integrations; the templates;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
    - SOSS: the baseline record is reproduced with both passes from raw data (`notes.md` "SOSS, both passes
@@ -69,9 +61,10 @@ planets are deleted.
    WASP-39b posterior passes its shift limit and fails its lost-rows limit (item 7).
    Detail: `records/retrieval_method_checks/pre_final_review/findings.txt`.
 7. **Cold check: a second solve of the lost rows** (decided). A row counts as lost only after a second cold
-    solve at a higher step cap; the 15 % limit stays. Owed: the code in vulcan-retrieval, a review, and one test
-    batch on the saved WASP-39b posterior (NAS). With it: the outside review's benchmark of cold, higher-cap
-    solves of posterior rows and rejected draws.
+    solve at a higher step cap; the 15 % limit stays and is not raised after a failure. Owed: the code in
+    vulcan-retrieval, a review, and one test batch on the saved WASP-39b posterior (NAS), to see how many rows
+    are still lost before any rule changes. The Kzz floor waits for that count (decision 2). With it: the
+    outside review's benchmark of cold, higher-cap solves of posterior rows and rejected draws.
 8. **Injection tests of S/O** (three truths on WASP-39b, then a hot G395H-only and a cool methane-rich case),
     after the in-house spectra pass. One NAS job of about 46 h each.
     They also fix the thresholds of the S/O classes, before any final run.
@@ -105,9 +98,16 @@ planets are deleted.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
-17. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
-    the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
+17. **The slope counts in the pass bar** (decided): a slope of ours minus published over 3 sigma, with the
+    error scaled by the scatter, stops the visit like any failed bar; the 0.5 sigma median limit is not
+    tightened. Owed: the code in `compare.py`, its review, and the ten visits judged again.
 18. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
     WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). The launcher now exports and
     compares each run. Owed, after the refit: +1000 ppm, the sloped table with two features, the
     unchanged-orbit fit, WASP-15b.
+19. **The planet mass as a sampled parameter** (decided): a normal prior at the most precise published mass
+    with its error, for all 13 planets. Owed: the gravity of the chemistry and of the radiative transfer must
+    both follow the sampled mass (today's switch moves the radiative transfer only), the spec builder, a
+    review, and paired fits that show the cost.
+20. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
+    follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.

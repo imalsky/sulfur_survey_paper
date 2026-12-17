@@ -33,8 +33,8 @@
 - **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
   between its detectors near 3.7-3.8 um.
-- **Mass** is the Archive composite value, which the sample cut uses. The fit uses the most precise published
-  mass, which differs for seven planets (`extensive_methods.md` "The two masses").
+- **Mass** is the Archive composite value, which the sample cut uses. The fit's prior is centred on the most
+  precise published mass, which differs for seven planets (`extensive_methods.md` "The two masses").
 - **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 17 in all.
 - **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
   published until our own reduction of that mode passes ("Data").
@@ -92,7 +92,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ### Planets left out
 
 - WASP-107b, WASP-52b and HAT-P-18b fail the spot rule (5.2, 3.8 and 5.8 sigma).
-- TrES-4b's published masses differ by a factor of 1.85, and the fit fixes the mass.
+- TrES-4b's published masses differ by a factor of 1.85.
 - WASP-17b needs H-, which the model does not have.
 - DS Tuc Ab has only a mass upper limit.
 - WASP-94Ab and Kepler-12b have a strong limb asymmetry in their own JWST papers (449 +- 83 K and 650 K
@@ -204,7 +204,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 | Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet |
 | Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
 | Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
-| Mass | Fixed | |
+| Mass | Normal, the most precise published mass and its error | The fit code still fixes it (`todo.md`) |
 
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
@@ -258,8 +258,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for
   about 9 of the 15 hosts checked, and the sources disagree by more than our S/O error.
-- The mass is fixed, as in most published retrievals. A mass 1 sigma higher, with the chemistry held, moves
-  the model's CO2 band by 131 ppm (3.9 sigma) on WASP-39b; the shift of a fitted posterior is not measured.
+- The mass is sampled, with a normal prior at the published value and error (decided). Most published
+  retrievals fix it. A mass 1 sigma higher, with the chemistry held, moves the model's CO2 band by 131 ppm
+  (3.9 sigma) on WASP-39b. The fits run so far fixed the mass, and the code change is open (`todo.md`).
 - S/O may be only a limit for the three planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.
