@@ -9,7 +9,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 - Sample: 15 planets. The 13 that pass the cuts have 26 visits: 17 NIRSpec and NIRCam visits reduced in house,
   9 NIRISS SOSS and MIRI LRS visits used as published until their mode passes (`methods.md` "The 13 planets that
-  pass the cuts"). WASP-107b and GJ 3470b are in by the sulfur rule; their visits are not yet proved or reduced.
+  pass the cuts"). WASP-107b and GJ 3470b are in by the sulfur rule; their visits are proved in
+  `records/planet_selection/visit_plan/visits.csv` and not yet reduced.
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run. At Stage 3 revision 4, with the MPS-ATLAS limb darkening and the
   four-check bar ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
@@ -318,7 +319,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Not covered: the 48 % of the WASP-39b posterior in the hot, low-Kzz zone (the best row could not be
     differentiated there); HAT-P-26b (11.9 %) and NGTS-2b (16.9 %), not run.
   - Verdict: WORKED as a measure of size. By the reviewer's criterion the fixed mass fails on WASP-39b and
-    passes on HD 189733b. Decided: the mass is sampled for all 13 planets, with a normal prior at the
+    passes on HD 189733b. Decided: the mass is sampled for every planet in the sample, with a normal prior at the
     published value and error. The code now does this in the chemistry and the radiative transfer
     (vulcan-retrieval `9f0cad4`, reviewed; its notes "Design records"), and six specs are rebuilt with it.
     The review of the test is in "Outside reviews: retrieval".
@@ -2339,7 +2340,7 @@ transfer, sampled everywhere, or other.
   reviewer later gave a test: sample the mass, with a Gaussian prior, if its error moves the spectrum as
   much as the retrieved chemical and thermal uncertainties do, judged with forward models and Fisher
   information. The test is run ("Mass sensitivity test"): by that criterion the fixed mass fails on WASP-39b
-  and passes on HD 189733b. DECIDED: sampled for all 13 planets, one rule (`todo.md`). Mass
+  and passes on HD 189733b. DECIDED: sampled for every planet, one rule (`todo.md`). Mass
   errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %, NGTS-2b 16.9 %, the other ten 1.3 to 6.6 % [M,
   `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.

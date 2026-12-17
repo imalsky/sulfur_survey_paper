@@ -10,8 +10,9 @@
 
 ## Sample
 
-- The sample is 13 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
-  700 to 2000 K, around stars hotter than 4000 K.
+- The sample is 15 transiting planets: 13 that pass every cut below (measured masses from 0.05 to 2 MJ,
+  equilibrium temperatures from 700 to 2000 K, stars hotter than 4000 K), and WASP-107b and GJ 3470b, added by
+  the sulfur rule (`methods.md` "Sample"). Each cut the two break is stated as a limitation.
 - It is centred on public JWST NIRSpec and NIRCam transit spectra that cover 3.9-4.6 um, where SO2 and CO2 absorb.
 - Published NIRISS SOSS and MIRI LRS spectra are included where they exist.
 
@@ -40,7 +41,8 @@
 - The planet's own paper does not find strong starspot contamination ("Starspots").
 - The planet's own JWST paper does not measure a strong difference between its two limbs, because the model is
   one column.
-  - Two planets of the first sample of 15 are out by this rule. WASP-94Ab: Mukherjee et al. 2026 measure a
+  - Two planets of the earlier 15-planet selection (before the limb cut and the sulfur rule) are out by this
+    rule. WASP-94Ab: Mukherjee et al. 2026 measure a
     morning-evening temperature difference of 449 +- 83 K, with two limbs preferred at 6 sigma
     [I, `records/planet_papers/pdf/mukherjee.txt`]. Kepler-12b: Holmberg et al. 2026 report a 650 K contrast
     between the limbs [I, `records/planet_papers/pdf/kepler12.txt`, abstract].
@@ -117,7 +119,7 @@
   none yet.
 - Mass, radius, Teq and host Teff are from the Archive composite table
   [M, `records/planet_selection/candidates.csv`].
-- **In house** is the NIRSpec and NIRCam visits, which hold the 4 um sulfur band, 18 in all. The paper in
+- **In house** is the NIRSpec and NIRCam visits, which hold the 4 um sulfur band, 17 in all. The paper in
   brackets has the published spectrum that ours is compared with.
 - **Published data used** is the NIRISS SOSS and MIRI LRS spectra that their authors released, nine visits. They
   go into the fit as published until our own reduction of that mode passes ("Reduction").
@@ -195,7 +197,7 @@
   - HAT-P-18b (0.175 MJ, 847 K, host 4870 K; G395M 5844/1): its paper prefers spots at 5.8 sigma on NIRISS.
   - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85.
   - WASP-17b (0.780 MJ, 1546 K, host 6550 K; G395H 1353/3): it needs H-, which the model does not have.
-- Two planets of the first sample of 15 were removed for limb asymmetry ("Cuts").
+- Two planets of the earlier 15-planet selection were removed for limb asymmetry ("Cuts").
   - WASP-94Ab (0.500 MJ, 1502 K, host 6170 K; G395H 3154/1, Ahrer et al. 2025; SOSS 5924/4, Mukherjee et al.
     2026). Its G395H visit is still reduced, as a known-answer check against the BOWIE-ALIGN file; its
     spectrum enters no fit.
@@ -217,7 +219,10 @@
 - The table in "The 13 planets that pass the cuts" gives the data of each planet, by instrument.
 - Six planets have no published NIRISS or MIRI spectrum in the fit: HAT-P-26b, HD 189733b, WASP-15b,
   HAT-P-30b, NGTS-2b and HAT-P-1b.
-- The two added planets, HAT-P-1b and WASP-80b, do not yet have system numbers, UV files, fit inputs or specs.
+- The two added planets, HAT-P-1b and WASP-80b, do not yet have system numbers, UV files, fit inputs or specs;
+  nor do the two sulfur-rule planets, WASP-107b and GJ 3470b.
+- The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
+  file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
 
 ### Public data that are not used
 
@@ -324,14 +329,16 @@
 
 ## Reduction
 
-- We reduce every published JWST transit of the 13 planets ourselves (and of the two sulfur-rule planets, once
-  proved), with Eureka!, at R = 100: 26 visits, 17 of
+- We reduce every published JWST transit of the 15 planets ourselves, with Eureka! (exoTEDRF for SOSS
+  Stages 1-3), at R = 100. For the 13 that pass the cuts: 26 visits, 17 of
   NIRSpec (G395H, G395M) and NIRCam grism, 5 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 13
   planets that pass the cuts"].
 - The NIRSpec recipe is the BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025) ("Where a setting comes
   from").
-- The known answers: for G395H the WASP-15b baseline, for G395M WASP-166b (Mayo et al. 2025). The known-answer
-  visit of each other mode is not yet set.
+- The known answers: for G395H the WASP-15b baseline, for G395M WASP-166b (Mayo et al. 2025), for NIRCam
+  WASP-39b F322W2 1366/2 (Ahrer et al. 2023, ERS control files) and HD 189733b F444W 1633/5, for MIRI LRS
+  WASP-39b 2783/1 (Powell et al. 2024) and HAT-P-12b 1281/1, for NIRISS SOSS HAT-P-12b 1281/3, WASP-39b
+  1366/1 and WASP-96b 2734/2.
 - The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. The published SOSS and
   MIRI spectra are used until our reduction of that mode passes.
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the

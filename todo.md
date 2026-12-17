@@ -7,7 +7,8 @@ results and review findings in `notes.md`.
 
 None open.
 
-Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
+Decided, and written into `methods.md`: 15 planets, 13 that pass the cuts and 2 by the sulfur rule (WASP-94Ab
+and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
 with its limit stated; MIRI stays 5-10 um; Kzz stays constant, as a limitation; no H-; no hierarchical model
 for now; the limb-asymmetry limit is 300 K; the stellar UV rule stays as it is; SOSS has one first pass per
