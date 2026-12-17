@@ -4,7 +4,8 @@ usage: compare.py TARGET
 
 Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<mode>_<DET>_R100.csv in the
 vulcan-retrieval survey format. The pass bar uses the second Stage 4-5 pass on the published bin edges, so
-every compared bin is the same wavelength range in both spectra. Per group (detector of the visit), after
+every compared bin is the same wavelength range in both spectra; only bins inside the mode's `fit_band_um`
+(targets.toml) are compared. Per group (detector of the visit), after
 removing one constant depth offset (weighted mean of ours - published, weights 1/sigma^2):
   sigma = sqrt(our error^2 + published error^2), resid = (ours - offset - published) / sigma,
   pass = median |resid| < 0.5 and fraction |resid| > 2 below 5 % and median(our error / published error)
@@ -29,7 +30,7 @@ sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
 from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau, revision_of,  # noqa: E402
-                    detectors, lc_file, load_settings, newest_dir, topdir_of)
+                    detectors, in_fit_band, lc_file, load_settings, newest_dir, topdir_of)
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -80,8 +81,10 @@ def write_science(target: str, topdir, det: str, mode: str, nwalkers: int, nkept
     return name
 
 
-def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dict:
+def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: list[float]) -> dict:
+    """The pass bar of one detector, read only on the bins inside the mode's fit band (`fit_band_um`)."""
     ours = fitted_rp(topdir, det, "pub", nwalkers, nkept)
+    ours = ours[in_fit_band(band, ours["wave_low"].to_numpy(), ours["wave_hig"].to_numpy())].reset_index(drop=True)
     pub = pd.read_csv(pub_file)
     idx = []
     for lo, hi in zip(ours["wave_low"], ours["wave_hig"]):
@@ -127,8 +130,9 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dic
               "fraction_beyond_2sigma_below_0.05": frac2 < FRACTION_2SIGMA_LIMIT,
               "error_ratio_in_0.7_1.4": ERROR_RATIO_RANGE[0] <= ratio <= ERROR_RATIO_RANGE[1],
               "slope_within_3_scaled_errors": slope_over_err <= SLOPE_SIGMA_LIMIT}
-    return {"n_bins": len(wave), "published_bins_not_compared_um": [[float(a), float(b)] for a, b in
-                                                                    zip(dropped["wave_low"], dropped["wave_hig"])],
+    return {"n_bins": len(wave), "fit_band_um": band,
+            "published_bins_not_compared_um": [[float(a), float(b)] for a, b in
+                                               zip(dropped["wave_low"], dropped["wave_hig"])],
             "offset_ppm": offset * PPM, "median_abs_resid_sigma": med_abs, "fraction_beyond_2sigma": frac2,
             "median_error_ratio_ours_over_published": ratio,
             "slope_ppm_per_um": float(coef[0] * PPM), "slope_err_ppm_per_um": float(np.sqrt(cov[0, 0]) * PPM),
@@ -178,7 +182,7 @@ def main() -> None:
         s = load_settings(target, det)
         nkept = s["nsteps"] - s["nburn"]
         out["science_files"].append(write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept))
-        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], nkept)
+        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], nkept, s["fit_band_um"])
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
         out["groups"][det] = dict(g, published=s["pub_label"], published_file=os.path.relpath(s["pub_file"], PAPER))
         ax = axes[0, col]

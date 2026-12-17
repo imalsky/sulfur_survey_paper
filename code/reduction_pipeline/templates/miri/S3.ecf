@@ -1,0 +1,61 @@
+# Eureka! Control File for Stage 3: Data Reduction, MIRI LRS slitless
+# Baseline: Zenodo 10055845 (Powell et al. 2024), Eureka!_ECF_files/S3_wasp39b_transit_lrs.ecf. Changed: the gain
+# (the baseline's scalar 3.1 cannot run in Eureka! 1.4) is the gain file jwst used in Stage 1, which reduce.py
+# reads from the Stage 2 header (extensive_methods.md "Where a setting comes from").
+
+# Stage 3 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-3
+
+ncpu                $ncpu       # Number of CPUs
+nfiles              100         # The number of data files to analyze simultaneously: every segment of a visit (baseline)
+max_memory          0.5         # The maximum fraction of memory you want utilized by read-in frames
+indep_batches       False
+suffix              ${detector}_calints     # Data file suffix
+
+calibrated_spectra  False       # Set False to convert to electrons
+gainfile            $gainfile   # the gain file named in the Stage 2 header (R_GAIN)
+
+# Subarray region of interest (MIRI: ywindow is detector rows, the dispersion axis; xwindow detector columns)
+ywindow             $ywindow
+xwindow             $xwindow
+src_pos_type        gaussian    # Determine source position when not given in header
+record_ypos         True        # Option to record the y position and width for each integration
+dqmask              True        # Mask pixels with an odd entry in the DQ array
+expand              1
+
+# Outlier rejection along time axis
+ff_outlier          False
+bg_thresh           [5,5]       # Double-iteration X-sigma threshold for outlier rejection along time axis
+
+# Background parameters
+bg_hw               $bg_hw      # Half-width of exclusion region for BG subtraction (relative to source position)
+bg_deg              0           # Polynomial order for column-by-column background subtraction
+bg_method           mean        # Eureka! 1.4's default for spectra, as run on the baseline pilot
+p3thresh            5           # X-sigma threshold for outlier rejection during background subtraction
+
+# Spectral extraction parameters
+spec_hw             5           # Half-width of aperture region for spectral extraction (relative to source position)
+fittype             meddata     # Method for constructing spatial profile
+median_thresh       5           # Sigma threshold when flagging outliers in median frame
+window_len          7           # Smoothing window length when computing the median frame
+prof_deg            3           # Polynomial degree, when fittype = poly
+p5thresh            10          # X-sigma threshold for outlier rejection while constructing spatial profile
+p7thresh            10          # X-sigma threshold for outlier rejection during optimal spectral extraction
+
+# Diagnostics
+isplots_S3          1
+nplots              5
+vmin                0.98
+vmax                1.01
+time_axis           'y'
+testing_S3          False
+hide_plots          True
+save_output         True
+save_fluxdata       False
+verbose             True
+
+# Project directory
+topdir              $topdir
+
+# Directories relative to topdir
+inputdir            $inputdir
+outputdir           $outputdir

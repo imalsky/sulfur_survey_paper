@@ -25,6 +25,9 @@ a_hi_frac = 1.4
 inc_lo = 75.0
 inc_hi = 90.0
 rp_check_frac = 0.3          # white-light Rp/R* must be within this fraction of the catalogue value
+fit_band_um = []             # [lowest, highest] um: bins outside are cut from both grids and the pass bar; [] cuts none
+min_file_integrations = 0    # a Stage 1 file with fewer integrations is refused (reduce.py); 0 refuses none
+gain_from_stage1 = false     # Stage 3 names the gain file jwst used in Stage 1 (R_GAIN); false leaves it to Eureka!
 
 # Mode settings: the limb-darkening throughput (ExoTiC-LD mode name), the template folder, the mode's Stage 1-3
 # revision (raise it with every change to the mode's Stages 1-3) and whether the two Eureka! 1.4 repairs run
@@ -65,6 +68,26 @@ ywindow = [1, 30]
 bg_hw = 8
 ignore_low = 766
 sci_bins = "R100:2.88:5.17"
+
+# MIRI LRS slitless. Baseline: Powell et al. 2024, WASP-39b (Zenodo 10055845); every setting and its source is in
+# extensive_methods.md "Where a setting comes from". Bins of 0.25 um, the baseline paper's (methods.md "Light
+# curves"), kept only inside 5.0-10.0 um for every planet (methods.md "Data"); Stage 3 still extracts 5-12 um.
+[defaults.MIRI_LRS]
+ld_mode = "JWST_MIRI_LRS"
+template_set = "miri"
+stage3_revision = 1
+eureka_repairs = false
+start_trim_s = 145           # the baseline's 9 integrations (its Stage 5 file), as elapsed time
+fit_band_um = [5.0, 10.0]
+min_file_integrations = 100  # jwst's minimum_sigclip_groups: below it the jump step falls back to the two-point difference
+gain_from_stage1 = true      # the baseline's scalar gain cannot run in Eureka! 1.4, and its own lookup finds another file
+
+[defaults.MIRI_LRS.mirimage]
+xwindow = [11, 60]           # detector columns (cross-dispersion), as the baseline
+ywindow = [140, 393]         # detector rows (dispersion), as the baseline
+bg_hw = 11
+ignore_low = -1              # not read: MIRI Stage 1 masks no trace
+sci_bins = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka.csv"
 
 # NIRCam grism, long-wave channel. Baseline: the WASP-80b Eureka! files of Triantafillides et al. 2026 (Zenodo
 # 25105532); choices closed on the WASP-39b F322W2 pilot (extensive_methods.md "Where a setting comes from").
@@ -340,6 +363,26 @@ ncpu = 16
 pub_label = "Carter et al. 2024 (CM24), F322W2 R100"
 [WASP-39b_F322W2.nrcalong]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/F322W2_R100.csv"
+
+# The MIRI LRS known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 12 CPUs.
+[WASP-39b_MIRI_LRS]
+planet = "WASP-39b"
+program = "2783"
+obs = 1
+mode = "MIRI_LRS"
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+ncpu = 12
+pub_label = "Powell et al. 2024 (Zenodo 10055845), Eureka! 0.25 um"
+[WASP-39b_MIRI_LRS.mirimage]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka.csv"
 
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 [[excluded]]

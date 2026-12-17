@@ -152,28 +152,40 @@ def stage3_record(run: str) -> dict:
     return json.loads((Path(run) / STAGE3_COMPLETE).read_text())
 
 
-def static_dq_columns(calints: list[str], xwindow: list[int]) -> list[int]:
+def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]) -> list[int]:
     """Columns of the Stage 3 window that the static-flag rule masks, as Stage 2 array indices (Eureka!'s x).
 
     A column is masked when a pixel within STATIC_FLAG_HALF_ROWS rows of the trace is flagged DO_NOT_USE in every
     integration of the visit, and so is the column on each side of it. The trace row of a column is the brightest
     row of the summed images, smoothed along the columns. At a window edge the filter mirrors the columns inside,
-    so an edge column cannot outvote its neighbours.
+    so an edge column cannot outvote its neighbours. "Column" is the dispersion axis, from the SCI header's
+    DISPAXIS: 1 (NIRSpec) along array columns, in xwindow; 2 (MIRI LRS) along array rows, in ywindow, the rule
+    then runs on the transposed images and returns detector rows, which is how Eureka! labels MIRI's x.
     """
     from astropy.io import fits
     from scipy.ndimage import median_filter
 
-    always, total, n_int = None, 0.0, 0
+    always, total, n_int, axes = None, 0.0, 0, set()
     for path in calints:
         with fits.open(path) as hdul:
+            dispaxis = hdul["SCI"].header.get("DISPAXIS")
+            if dispaxis not in (1, 2):
+                raise ValueError(f"{path}: DISPAXIS {dispaxis!r} in the SCI header, not 1 or 2; the static-flag rule "
+                                 "needs the dispersion axis: check that the file is a jwst Stage 2 spectrum")
+            axes.add(dispaxis)
             flagged = (hdul["DQ"].data & DO_NOT_USE) > 0
+            sci = hdul["SCI"].data
+            if dispaxis == 2:
+                flagged, sci = np.swapaxes(flagged, 1, 2), np.swapaxes(sci, 1, 2)
             n_int += flagged.shape[0]
             always = flagged.all(axis=0) if always is None else always & flagged.all(axis=0)
-            total = total + np.nansum(np.where(flagged, 0.0, hdul["SCI"].data), axis=0)
+            total = total + np.nansum(np.where(flagged, 0.0, sci), axis=0)
     if n_int == 0:
         raise ValueError(f"the static-flag rule has no integration to read in the Stage 2 files {calints}; "
                          "run Stage 2 again")
-    lo, hi = xwindow
+    if len(axes) != 1:
+        raise ValueError(f"the Stage 2 files {calints} disagree on DISPAXIS ({sorted(axes)}); run Stage 2 again")
+    lo, hi = xwindow if axes == {1} else ywindow
     trace = median_filter(np.argmax(total[:, lo:hi], axis=0), size=TRACE_SMOOTH_COLUMNS, mode="mirror")
     rows = np.arange(always.shape[0])[:, None]
     near = np.abs(rows - trace[None, :]) <= STATIC_FLAG_HALF_ROWS
@@ -213,11 +225,22 @@ def bin_edges(spec: str) -> tuple[np.ndarray, np.ndarray]:
     return mid - 0.5 * width, mid + 0.5 * width
 
 
+def in_fit_band(band: list[float], lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
+    """Which bins (edges in um) lie wholly inside a mode's `fit_band_um` ([lo, hi] um; [] keeps every bin)."""
+    if not band:
+        return np.ones(lo.shape, dtype=bool)
+    if len(band) != 2 or not band[0] < band[1]:
+        raise ValueError(f"fit_band_um {band} in targets.toml must be [] or [lowest, highest] in um")
+    tol = 10.0**-BIN_EDGE_DECIMALS  # edges are written to this precision
+    return (lo >= band[0] - tol) & (hi <= band[1] + tol)
+
+
 def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[str, float, float]:
     """Write the Eureka! `wave_input` file for one grid; drop bins the extracted spectrum barely covers.
 
     A bin covered for less than MIN_BIN_COVERAGE of its width is dropped (printed): its depth would be labelled
-    at a wavelength it does not sample. A kept bin whose columns are all in `masked` is an error. Overlapping bins are allowed only on the published grid, whose edges
+    at a wavelength it does not sample. So is a bin outside the mode's `fit_band_um` (MIRI LRS: methods.md "Data").
+    A kept bin whose columns are all in `masked` is an error. Overlapping bins are allowed only on the published grid, whose edges
     for some papers come from rounded archive bandwidths.
     """
     import h5py
@@ -238,6 +261,10 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
     keep = covered >= MIN_BIN_COVERAGE
     for a, b, c in zip(lo[~keep], hi[~keep], covered[~keep]):
         print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, {c:.0%} covered by data")
+    outside = keep & np.logical_not(in_fit_band(s["fit_band_um"], lo, hi))
+    for a, b in zip(lo[outside], hi[outside], strict=True):
+        print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, outside the fit band {s['fit_band_um']}")
+    keep &= np.logical_not(outside)
     if not keep.any():
         raise ValueError(f"{s['detector']} {variant}: no bin is covered by the extracted spectrum")
     # the guard below reads the edges as Eureka! will: rounded as in the file
@@ -259,6 +286,41 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
     return str(path), float(lo.min()), float(hi.max())
 
 
+def stage1_gain_file(stage2_dir: Path) -> str:
+    """Return the gain file jwst used in Stage 1 (R_GAIN of the Stage 2 files), as a path in the CRDS cache."""
+    from astropy.io import fits
+    from crds import locate_file
+
+    files = sorted(glob.glob(str(stage2_dir / "*calints.fits")))
+    if not files:
+        raise FileNotFoundError(f"no Stage 2 file in {stage2_dir} to read the gain file from; run Stage 2 first")
+    names = {fits.getval(path, "R_GAIN") for path in files}
+    if len(names) != 1:
+        raise ValueError(f"the Stage 2 files in {stage2_dir} name the gain files {sorted(names)}, not one; "
+                         "run Stages 1-2 again under one CRDS context")
+    path = locate_file(names.pop().removeprefix("crds://"), "jwst")
+    if not Path(path).is_file():
+        raise FileNotFoundError(f"the gain file {path} that Stage 1 used is not in the CRDS cache; set CRDS_PATH "
+                                "as queue.sh does")
+    return path
+
+
+def check_segment_lengths(uncal: list[str], minimum: int) -> None:
+    """Refuse a Stage 1 file of fewer integrations than `min_file_integrations` (targets.toml)."""
+    from astropy.io import fits
+
+    if not uncal:
+        raise FileNotFoundError("no uncal file for Stage 1; download the visit first")
+    for path in uncal:
+        head = fits.getheader(path)
+        n = head["INTEND"] - head["INTSTART"] + 1
+        if n < minimum:
+            raise ValueError(f"{path} holds {n} integrations, fewer than min_file_integrations = {minimum}: jwst's "
+                             "jump step would use the two-point difference on it, not clipping across integrations "
+                             '(extensive_methods.md "Where a setting comes from"). No rule covers a short file '
+                             "yet: list the visit under [[excluded]] in targets.toml until the maintainer sets one")
+
+
 def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") -> None:
     det = s["detector"]
     values = dict(s, topdir=str(topdir) + "/", xwindow=str(s["xwindow"]), ywindow=str(s["ywindow"]),
@@ -267,6 +329,8 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
         values.update(inputdir=s["uncal_dir"] + "/", outputdir=f"{det}/Stage1/")
     elif stage in (2, 3):
         values.update(inputdir=newest_dir(topdir, det, f"Stage{stage - 1}"), outputdir=f"{det}/Stage{stage}/")
+        if stage == 3 and s["gain_from_stage1"]:
+            values["gainfile"] = stage1_gain_file(topdir / values["inputdir"])
     else:
         stage3 = newest_dir(topdir, det, "Stage3", s["stage3_revision"])
         masked = stage3_record(str(topdir / stage3))["masked_columns"]
@@ -400,6 +464,9 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], LD_GRID,
                         str(s["feh"]), str(s["teff"]), str(s["logg"]), s["ld_mode"],
                         str(ecf_dir / LD_MODEL_FILE)], check=True, timeout=LD_PREFETCH_TIMEOUT_S)
+    if stage == 1:
+        check_segment_lengths(sorted(glob.glob(str(topdir / s["uncal_dir"] / f"*_{det}_uncal.fits"))),
+                              s["min_file_integrations"])
     render(s, stage, topdir, ecf_dir, variant)
     if stage == 4:
         check_ld_rows(ecf_dir / LD_MODEL_FILE, topdir / det / f"bins_{variant}.txt")
@@ -417,9 +484,9 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
             raise RuntimeError(f"Stage 3 of {target} {det} made {len(new)} new run folders ({sorted(new)}), expected 1")
         rec["stage3_revision"] = s["stage3_revision"]
         calints = sorted(glob.glob(str(topdir / newest_dir(topdir, det, "Stage2") / "*calints.fits")))
-        rec["masked_columns"] = static_dq_columns(calints, s["xwindow"])
-        width = s["xwindow"][1] - s["xwindow"][0]
-        print(f"{target} {det}: the static-flag rule masks {len(rec['masked_columns'])} of {width} columns")
+        rec["masked_columns"] = static_dq_columns(calints, s["xwindow"], s["ywindow"])
+        print(f"{target} {det}: the static-flag rule masks {len(rec['masked_columns'])} columns (detector rows on "
+              f"MIRI): {rec['masked_columns']}")
         (Path(new.pop()) / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
 
 

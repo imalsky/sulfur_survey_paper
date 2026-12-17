@@ -230,7 +230,7 @@ def test_pass_bar(tmp_path, offset_ppm, scatter_sigma, error_scale, passes):
     (tmp_path / "nrs1").mkdir()
     (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
     fake_stage5(tmp_path, "pub", np.sqrt(depth), error_scale * err_pub, lo, hi, rng)
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT)
+    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
     assert g["pass"] is passes
     assert g["offset_ppm"] == pytest.approx(offset_ppm, abs=10.0)
     assert g["median_error_ratio_ours_over_published"] == pytest.approx(error_scale, rel=0.03)  # our Rp/R* holds the offset
@@ -257,7 +257,7 @@ def slope_case(tmp_path, n: int, slope_ppm_per_um: float, scatter_sigma: float, 
 def test_pass_bar_slope(tmp_path, slope_ppm_per_um, passes):
     """A slope of the difference of either sign fails the bar when the other three checks see nothing."""
     wave, diff = slope_case(tmp_path, 60, slope_ppm_per_um, 0.3)
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT)
+    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
     assert g["pass"] is passes
     assert g["checks"]["slope_within_3_scaled_errors"] is passes
     assert all(ok for name, ok in g["checks"].items() if name != "slope_within_3_scaled_errors")
@@ -276,7 +276,7 @@ def test_pass_bar_refuses_what_it_cannot_judge(tmp_path, n, scatter_sigma, err_p
     """Too few bins, a difference with no scatter and an error that is zero or infinite are refused."""
     slope_case(tmp_path, n, 0.0, scatter_sigma, err_pub)
     with pytest.raises(ValueError, match=message):
-        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT)
+        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
 
 
 def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
@@ -399,10 +399,17 @@ def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours
     sci[:, trace[160] + 9, 160] = 5000.0                # an unflagged hot pixel far from the trace ...
     dq[:, trace[160] + 9 - 1, 160] = reduce.DO_NOT_USE  # ... with a flagged pixel beside it: kept
     dq[:, trace[60], 60] = reduce.DO_NOT_USE            # outside the window: not listed
-    fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, name="SCI"), fits.ImageHDU(dq, name="DQ")]).writeto(
-        tmp_path / "x_calints.fits")
+    write_calints(tmp_path / "x_calints.fits", sci, dq, 1)
 
-    assert reduce.static_dq_columns([str(tmp_path / "x_calints.fits")], [100, 390]) == [119, 120, 121]
+    assert reduce.static_dq_columns([str(tmp_path / "x_calints.fits")], [100, 390], [1, 30]) == [119, 120, 121]
+    # MIRI LRS disperses along array rows (DISPAXIS 2): the same images transposed give the same detector indices,
+    # read in ywindow (Eureka! labels MIRI's x with detector rows)
+    write_calints(tmp_path / "miri_calints.fits", np.swapaxes(sci, 1, 2), np.swapaxes(dq, 1, 2), 2)
+    assert reduce.static_dq_columns([str(tmp_path / "miri_calints.fits")], [1, 30], [100, 390]) == [119, 120, 121]
+    fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, name="SCI"), fits.ImageHDU(dq, name="DQ")]).writeto(
+        tmp_path / "noaxis_calints.fits")
+    with pytest.raises(ValueError, match="DISPAXIS None"):
+        reduce.static_dq_columns([str(tmp_path / "noaxis_calints.fits")], [100, 390], [1, 30])
 
     # A flagged trace pixel in the first or last window column, on a trace one row wide: the column's own brightest
     # row is then noise, and the rows of its neighbours must place the trace.
@@ -412,13 +419,18 @@ def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours
         dq = np.zeros((n_int, ny, nx), dtype=np.uint32)
         dq[:, 15, column] = reduce.DO_NOT_USE
         path = tmp_path / f"edge{column}_calints.fits"
-        fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, name="SCI"), fits.ImageHDU(dq, name="DQ")]).writeto(path)
-        assert reduce.static_dq_columns([str(path)], [100, 390]) == expected
+        write_calints(path, sci, dq, 1)
+        assert reduce.static_dq_columns([str(path)], [100, 390], [1, 30]) == expected
 
     empty = tmp_path / "empty_calints.fits"
-    fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci[:0], name="SCI"), fits.ImageHDU(dq[:0], name="DQ")]).writeto(empty)
+    write_calints(empty, sci[:0], dq[:0], 1)
     with pytest.raises(ValueError, match="no integration to read"):
-        reduce.static_dq_columns([str(empty)], [100, 390])
+        reduce.static_dq_columns([str(empty)], [100, 390], [1, 30])
+
+
+def write_calints(path, sci: np.ndarray, dq: np.ndarray, dispaxis: int) -> None:
+    fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, fits.Header({"DISPAXIS": dispaxis}), name="SCI"),
+                  fits.ImageHDU(dq, name="DQ")]).writeto(path)
 
 
 def test_a_bin_with_every_column_masked_is_refused(tmp_path):
@@ -426,7 +438,7 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     spec = tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5"
     with h5py.File(spec, "a") as f:
         f["x"], f["wave_1d"] = np.arange(600, 700), np.linspace(3.0, 3.99, 100)
-    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6", "stage3_revision": REVISION}
+    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6", "stage3_revision": REVISION, "fit_band_um": []}
     path, lo, hi = reduce.write_bins(s, tmp_path, "sci", [640, 641])
     assert (lo, hi) == pytest.approx((3.2, 3.2 * reduce.CONSTANT_R_RATIO**11))
     inside_first_bin = [int(x) for x in 600 + np.flatnonzero((np.linspace(3.0, 3.99, 100) >= 3.2)
@@ -561,3 +573,93 @@ def test_nircam_science_bins_lie_inside_the_limb_darkening_throughput(mode):
     lo, hi = reduce.bin_edges(s["sci_bins"])
     assert wave_um.min() <= lo.min()
     assert hi.max() <= wave_um.max()
+
+
+def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):
+    """Eureka! reads the MIRI LRS files as the recipe has them, with the gain file named in the Stage 2 header."""
+    s = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")
+    assert (s["template_set"], s["eureka_repairs"], s["start_trim_s"], s["fit_band_um"]) == ("miri", False, 145,
+                                                                                              [5.0, 10.0])
+    gain = tmp_path / "crds" / "references" / "jwst" / "miri" / "jwst_miri_gain_0042.fits"
+    gain.parent.mkdir(parents=True)
+    fits.PrimaryHDU().writeto(gain)
+    monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
+    stage2 = tmp_path / "mirimage" / "Stage2" / "S2_test_run1"
+    stage2.mkdir(parents=True)
+    for k in (1, 2):
+        fits.PrimaryHDU(header=fits.Header({"R_GAIN": "crds://jwst_miri_gain_0042.fits"})).writeto(
+            stage2 / f"seg{k}_mirimage_calints.fits")
+    monkeypatch.setattr(reduce, "stage3_record", lambda _run: {"masked_columns": []})
+    monkeypatch.setattr(reduce, "write_bins", lambda *_a: ("bins.txt", 5.0, 10.0))
+    monkeypatch.setattr(reduce, "newest_dir", lambda _topdir, det, folder, *_a: (
+        "mirimage/Stage2/S2_test_run1/" if folder == "Stage2" else f"{det}/{folder}/run/"))
+    meta = {}
+    for stage in (1, 2, 3, 4):
+        reduce.render(s, stage, tmp_path, tmp_path / f"s{stage}", "sci" if stage == 4 else "")
+        meta[stage] = MetaClass(str(tmp_path / f"s{stage}"), f"S{stage}_{s['label']}.ecf")
+    m1 = meta[1]
+    assert (m1.skip_firstframe, m1.skip_lastframe, m1.grouplevel_bg, m1.suffix) == (True, False, False,
+                                                                                     "mirimage_uncal")
+    assert (m1.jump_rejection_threshold, m1.minimum_sigclip_groups) == (7.0, s["min_file_integrations"])
+    assert (meta[2].skip_flat_field, meta[2].skip_photom, meta[2].skip_srctype) == (False, True, False)
+    m3 = meta[3]
+    assert (m3.gainfile, m3.spec_hw, m3.bg_hw, m3.window_len, m3.p7thresh) == (str(gain), 5, 11, 7, 10)
+    assert (m3.xwindow, m3.ywindow, m3.nfiles) == ([11, 60], [140, 393], 100)
+    assert not hasattr(m3, "gain")  # the baseline's scalar gain is gone
+    m4 = meta[4]
+    assert (m4.exotic_ld_grid, m4.sigma, m4.mad_sigma, m4.wave_min, m4.wave_max) == ("custom", 5, 7, 5.0, 10.0)
+
+    # two Stage 2 files that name different gain files are refused
+    fits.PrimaryHDU(header=fits.Header({"R_GAIN": "crds://jwst_miri_gain_0008.fits"})).writeto(
+        stage2 / "seg3_mirimage_calints.fits")
+    with pytest.raises(ValueError, match="name the gain files"):
+        reduce.render(s, 3, tmp_path, tmp_path / "s3")
+
+
+def test_a_stage1_file_too_short_to_clip_across_integrations_is_refused(tmp_path):
+    """Below min_file_integrations jwst's jump step falls back to the two-point difference: the file is refused."""
+    paths = []
+    for k, (start, end) in enumerate(((1, 200), (201, 300), (301, 399))):
+        paths.append(str(tmp_path / f"seg{k}_mirimage_uncal.fits"))
+        fits.PrimaryHDU(header=fits.Header({"INTSTART": start, "INTEND": end})).writeto(paths[-1])
+    minimum = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")["min_file_integrations"]
+    reduce.check_segment_lengths(paths[:2], minimum)  # 200 and 100 integrations
+    with pytest.raises(ValueError, match=f"holds 99 integrations, fewer than min_file_integrations = {minimum}"):
+        reduce.check_segment_lengths(paths, minimum)
+    reduce.check_segment_lengths(paths, reduce.load_settings("WASP-15b", "nrs1")["min_file_integrations"])
+    with pytest.raises(FileNotFoundError, match="no uncal file"):
+        reduce.check_segment_lengths([], minimum)
+
+
+def test_the_fit_band_cuts_both_grids_and_the_pass_bar(tmp_path):
+    """MIRI LRS bins past 10 um are cut from both grids, and the pass bar reads only 5.0-10.0 um."""
+    band = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")["fit_band_um"]
+    lo = 5.0 + 0.25 * np.arange(28)  # the baseline paper's bins, 5-12 um
+    hi = lo + 0.25
+    stage3(tmp_path, "nrs1", np.ones(N_INT))
+    with h5py.File(tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5", "a") as f:
+        f["x"], f["wave_1d"] = np.arange(140, 394), np.linspace(4.9, 12.1, 254)
+    grid = tmp_path / "grid.csv"
+    pd.DataFrame({"wave_low": lo, "wave_hig": hi}).to_csv(grid)
+    s = {"detector": "nrs1", "sci_bins": str(grid), "pub_file": str(grid), "stage3_revision": REVISION,
+         "fit_band_um": band}
+    for variant in ("sci", "pub"):
+        path, wave_min, wave_max = reduce.write_bins(s, tmp_path, variant, [])
+        assert (len(np.loadtxt(path)), wave_min, wave_max) == (20, 5.0, 10.0)
+    assert len(np.loadtxt(reduce.write_bins(dict(s, fit_band_um=[]), tmp_path, "sci", [])[0])) == 28
+    with pytest.raises(ValueError, match="must be"):
+        reduce.write_bins(dict(s, fit_band_um=[10.0, 5.0]), tmp_path, "sci", [])
+
+    # the published spectrum drops by 1100 ppm past 10 um with small errors, as the WASP-39b one does; ours does not
+    rng = np.random.default_rng(7)
+    rp_pub, err = np.full(28, 0.146), np.full(28, 4e-4)
+    rp_pub[lo >= 10.0] = np.sqrt(0.146**2 - 1100e-6)
+    pd.DataFrame({"wave_low": lo, "wave_hig": hi, "rp/rs": rp_pub, "rp/rs_err_low": err,
+                  "rp/rs_err_hih": err}).to_csv(tmp_path / "pub.csv")
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    depth = 0.146**2 + 0.3 * 2 * 0.146 * err * rng.standard_normal(28)
+    fake_stage5(tmp_path, "pub", np.sqrt(depth), err, lo, hi, rng)
+    assert compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])["pass"] is False
+    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, band)
+    assert g["pass"] is True and g["n_bins"] == 20
+    assert g["published_bins_not_compared_um"] == [[float(a), float(b)] for a, b in zip(lo[20:], hi[20:])]
