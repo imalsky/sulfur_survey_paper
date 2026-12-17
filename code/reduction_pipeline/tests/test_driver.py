@@ -520,3 +520,44 @@ def test_the_model_is_exotic_lds_own_trilinear_interpolation(target):
 def test_a_host_the_grid_cannot_interpolate_is_refused(tmp_path):
     with pytest.raises(ValueError, match="does not bracket"):
         prefetch_ld.interpolated_model(str(tmp_path), reduce.LD_GRID, 0.0, 20000, 4.5)  # the grid ends at 9000 K
+
+
+def nircam_settings(mode: str) -> dict:
+    """Return the settings of a visit of one NIRCam mode: the F322W2 target with that mode's tables."""
+    table = reduce.load_targets()["defaults"]
+    mode_keys = {k: v for k, v in table[mode].items() if not isinstance(v, dict)}
+    return dict(reduce.load_settings("WASP-39b_F322W2", "nrcalong"), mode=mode, **mode_keys, **table[mode]["nrcalong"])
+
+
+@pytest.mark.parametrize(("mode", "spec_hw", "bg_hw"), [("F322W2", 9, 14), ("F444W", 5, 15)])
+def test_nircam_control_files_carry_the_decided_recipe(tmp_path, monkeypatch, mode, spec_hw, bg_hw):
+    """Eureka! reads the NIRCam files as the recipe has them (extensive_methods.md "Where a setting comes from")."""
+    monkeypatch.setattr(reduce, "newest_dir", lambda _topdir, det, folder, *_a: f"{det}/{folder}/run/")
+    monkeypatch.setattr(reduce, "stage3_record", lambda _run: {"masked_columns": []})
+    monkeypatch.setattr(reduce, "write_bins", lambda *_a: ("bins.txt", 3.0, 4.0))
+    s = nircam_settings(mode)
+    assert (s["template_set"], s["eureka_repairs"], s["start_trim_s"]) == ("nircam", False, 1800)
+    meta = {}
+    for stage in (1, 2, 3, 4):
+        reduce.render(s, stage, tmp_path, tmp_path / f"s{stage}", "sci" if stage == 4 else "")
+        meta[stage] = MetaClass(str(tmp_path / f"s{stage}"), f"S{stage}_{s['label']}.ecf")
+    assert (meta[1].grouplevel_bg, meta[1].suffix) == (False, "nrcalong_uncal")
+    assert (meta[2].skip_flat_field, meta[2].skip_photom) == (False, True)
+    m3 = meta[3]
+    assert (m3.poly_wavelength, m3.bg_row_by_row, m3.record_ypos) == (True, False, True)
+    assert (m3.spec_hw, m3.bg_hw, m3.xwindow, m3.ywindow) == (spec_hw, bg_hw, s["xwindow"], s["ywindow"])
+    assert m3.nfiles >= 1000  # the median frame is made from every file of a visit
+    assert meta[4].exotic_ld_grid == "custom"
+
+
+@pytest.mark.parametrize("mode", ["F322W2", "F444W"])
+def test_nircam_science_bins_lie_inside_the_limb_darkening_throughput(mode):
+    """A bin outside the ExoTiC-LD throughput file would take its limb darkening from a band it does not cover."""
+    s = nircam_settings(mode)
+    path = Path(s["exotic_ld_direc"]) / "Sensitivity_files" / f"{s['ld_mode']}_throughput.csv"
+    if not path.exists():
+        pytest.skip(f"{path} is not on this machine, and the test must not download it")
+    wave_um = np.loadtxt(path, delimiter=",", usecols=0) / prefetch_ld.AA_PER_UM
+    lo, hi = reduce.bin_edges(s["sci_bins"])
+    assert wave_um.min() <= lo.min()
+    assert hi.max() <= wave_um.max()

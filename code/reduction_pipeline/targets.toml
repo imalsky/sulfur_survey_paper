@@ -66,6 +66,44 @@ bg_hw = 8
 ignore_low = 766
 sci_bins = "R100:2.88:5.17"
 
+# NIRCam grism, long-wave channel. Baseline: the WASP-80b Eureka! files of Triantafillides et al. 2026 (Zenodo
+# 25105532); choices closed on the WASP-39b F322W2 pilot (extensive_methods.md "Where a setting comes from").
+# The two Eureka! repairs are off: the gain-map repair changes nothing here, the median-frame repair harms one bin.
+# Start trim 30 min, no end trim, for both filters.
+[defaults.F322W2]
+ld_mode = "JWST_NIRCam_F322W2"
+template_set = "nircam"
+stage3_revision = 1
+eureka_repairs = false
+start_trim_s = 1800
+
+[defaults.F444W]
+ld_mode = "JWST_NIRCam_F444"     # the ExoTiC-LD throughput file name
+template_set = "nircam"
+stage3_revision = 1
+eureka_repairs = false
+start_trim_s = 1800
+
+# Windows, bg_hw and spec_hw: the baseline's files of each filter. ignore_low is not read (no group-level
+# background). Bins: constant R = 100 over the baseline paper's wavelength ranges (Triantafillides et al. 2026
+# section 3.2.1, their Pegasus reduction: 2.45-3.95 um, 47 bins to 3.920 um; 3.89-5.06 um), F444W cut at 4.998 um,
+# the last row of the ExoTiC-LD F444 throughput file (25 bins to 4.995 um).
+[defaults.F322W2.nrcalong]
+xwindow = [15, 1709]
+ywindow = [5, 64]
+bg_hw = 14
+spec_hw = 9
+ignore_low = -1
+sci_bins = "R100:2.45:3.95"
+
+[defaults.F444W.nrcalong]
+xwindow = [738, 2000]
+ywindow = [5, 64]
+bg_hw = 15
+spec_hw = 5
+ignore_low = -1
+sci_bins = "R100:3.89:4.998"
+
 [WASP-39b]
 program = "1366"
 obs = 3
@@ -283,6 +321,26 @@ pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS1_R100.c
 [NGTS-2b.nrs2]
 pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS2_R100.csv"
 
+# The NIRCam known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 16 CPUs.
+[WASP-39b_F322W2]
+planet = "WASP-39b"
+program = "1366"
+obs = 2
+mode = "F322W2"
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+ncpu = 16
+pub_label = "Carter et al. 2024 (CM24), F322W2 R100"
+[WASP-39b_F322W2.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/F322W2_R100.csv"
+
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 [[excluded]]
 planet = "WASP-39b"
@@ -304,8 +362,3 @@ planet = "WASP-39b"
 program = "1366"
 obs = 4
 reason = "NIRSpec PRISM transit; waits for that mode's recipe in the driver"
-[[excluded]]
-planet = "WASP-39b"
-program = "1366"
-obs = 2
-reason = "NIRCam F322W2 transit; waits for that mode's recipe in the driver"
