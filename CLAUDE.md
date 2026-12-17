@@ -77,7 +77,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - The run is the user unit `reductions`:
   `systemd-run --user --collect --unit=reductions --working-directory=<paper>/code/reduction_pipeline
   -E TMPDIR=/home/imalsky/tmp -p StandardOutput=append:<paper>/data/inhouse_reductions/queue/unit.log
-  -p StandardError=append:<paper>/data/inhouse_reductions/queue/unit.log /bin/bash <paper>/code/reduction_pipeline/queue.sh`,
+  -p StandardError=append:<paper>/data/inhouse_reductions/queue/unit.log /bin/bash
+  <paper>/code/reduction_pipeline/queue.sh`,
   with `<paper>` this folder's absolute path. Check it with `systemctl --user is-active reductions`; status
   lines are in `data/inhouse_reductions/queue/queue.log`.
 - Markers in `data/inhouse_reductions/queue/markers/`: `.downloaded`, `.claimed` (a lane took it), `.staged` (raw files
@@ -89,14 +90,14 @@ Logs, saved control files and JSON results written before this layout name the o
 - The queue uses three lanes. Before a start, check what else runs and set the lanes inside the free CPUs:
   `LANES`, `DL_CPUS` and the thread counts in `queue.sh`, and `ncpu` in `targets.toml` (the CPUs of one lane).
 - The queue downloads nothing below 40 GB of free home quota, and one G395M visit of a bright star peaks at 27 GB.
-- MAST downloads fail now and then; the queue retries four times. Zenodo refuses this machine: the maintainer
+- MAST downloads fail now and then; the queue tries four times. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
   trace the difference step by step, first to an explainable error in the published reduction (its code, control
   files or record) or to a stated difference of choice, with the size of each part. Bring the traced cause, or
   what is still unexplained. Never loosen the bar or swap the reference unasked.
-- A change to a reduction setting is a numerics change: its source goes in `extensive_methods.md` "Reduction settings and their sources", it gets one
-  independent review, and the affected visits are rerun.
+- A change to a reduction setting is a numerics change: its source goes in `extensive_methods.md` "Reduction settings
+  and their sources", it gets one independent review, and the affected visits are rerun.
 - Untrusted downloads (archives, papers) are unpacked in their own folder and read with `python -I`.
 
 ## Code
@@ -121,7 +122,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
   `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.
 - A rerun after Stage 3 moves the earlier Stage 4-5 products to `<Planet>/superseded_<time>/` first.
-- `manifest.py` and the driver handle the modes that have a `[defaults.<mode>]` table in `targets.toml`.
+- The driver handles the modes that have a `[defaults.<mode>]` table in `targets.toml`; `manifest.py` handles
+  G395H and G395M only (its `MODES`).
 - Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`; tests
   `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
   this folder; a refused case is named and nothing is written for it.

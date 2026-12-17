@@ -105,7 +105,7 @@ numbers have gaps, since `notes.md` cites items by number.
 - **What:** the tabulated errors are the fitted ones. Their own retrieval has a reduced chi-square of 1.9 on
   them and 1.01 once it fits an inflation, so the errors are about 1.38 times too small [M].
 - **Changes a result?** Theirs: no. Anyone who fits the table as it stands: yes, the fit is over-confident. Our
-  own errors carry the multiplier (1.38 and 1.45) [M].
+  own errors carry the multiplier (1.38 and 1.44) [M].
 
 ## 5. Eureka! 1.4: the gain map is cut one pixel off
 
@@ -163,7 +163,7 @@ numbers have gaps, since `notes.md` cites items by number.
   Carter et al. 2025 (arXiv:2505.05571: SOSS jump and ramp methods differ by tens to hundreds of ppm). No
   published account of the dependence on the file length was found.
 - **Changes a result?** Theirs: it is the cause of error 1. Ours: no. The survey's Stage 1 template sets
-  threshold 6 (`code/reduction_pipeline/templates/S1.ecf`), where the smallest hit flagged does not depend on
+  threshold 6 (`code/reduction_pipeline/templates/nirspec/S1.ecf`), where the smallest hit flagged does not depend on
   the file length ("The rule taken" below).
 - **The survey's files:** they hold from 76 to 5827 integrations each [M, the archive's keywords,
   `records/reduction_checks/nints_per_file/nints_per_file.csv`]. Four visits have files under 100, where the
@@ -445,7 +445,8 @@ issue trackers"; not re-read].
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the published Eureka! spectrum drops there. The paper's own
   model fits its Tiberius spectrum (26 bins) at chi-square 14.7 and the Eureka! one (28 bins) at 45.4. The survey fits
   MIRI from 5.0 to 10.0 um only.
-- **WASP-96b:** our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the published exoTEDRF table. The paper's
+- **WASP-96b:** with the earlier limb darkening, our depths were 48 ppm (NRS1) and 124 ppm (NRS2) above the
+  published exoTEDRF table; not measured again since the MPS-ATLAS refit. The paper's
   own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
   steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray

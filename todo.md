@@ -7,8 +7,8 @@ results and review findings in `notes.md`.
 
 None open.
 
-Decided, and written into `methods.md`: 15 planets, 13 that pass the cuts and 2 by the sulfur rule (WASP-94Ab
-and Kepler-12b out; the limb cut may be looked at
+Decided, and written into `methods.md` or `extensive_methods.md`: 15 planets, 13 that pass the cuts and 2 by the
+sulfur rule (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
 with its limit stated; MIRI stays 5-10 um; Kzz stays constant, as a limitation; no H-; no hierarchical model
 for now; the limb-asymmetry limit is 300 K; the stellar UV rule stays as it is; SOSS has one first pass per
@@ -23,32 +23,20 @@ removed planets are deleted.
 ## Work
 
 1. **G395H and G395M.** Refitted with the new limb darkening at Stage 1-3 revision 4: nine visits are accepted
-   (two on assigned slopes). Left: a longer white-light chain for all ten at the next refit (WASP-94Ab stopped at
-   its floor); the ramp rule and the crossing masks in the white-light fit; a target for HAT-P-1b. The spec
-   builder refuses WASP-166b and HAT-P-30b while their `compare.json` reads fail: their accepted slopes need a
-   sourced, machine-readable entry it reads, with a test, before their specs are rebuilt.
-2. **WASP-107b and GJ 3470b (sulfur rule).** Prove each visit in the manifest (public, a transit, published;
-   GJ 3470b G395H 4536/1 only with a paper), the screens the 13 went through (eccentricity, limb asymmetry,
-   ephemeris, own team), a UV source for GJ 3470, then system numbers, reductions and specs.
-3. **NIRCam (7 visits), MIRI (4), SOSS (5).** For each mode: reproduce its baseline record, close its
-   choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
-   visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.
-   The choices for these modes are decided (`methods.md` "Data"). A draft recipe per mode is written and
-   reviewed; the driver changes wait for the queue. Owed before the visits they touch:
-   - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it), and
-     how the ramp is fitted per channel: left free in every channel, least squares does not pin it down
-     (`notes.md` "PRISM baseline form"). It needs a rule and an outside review;
-   - MIRI: the WASP-39b pilot matches its baseline record (`notes.md` "MIRI pilot"). Owed: one arm with
-     clipping (it needs the raw data again; the first group stays, decided); the bad-row rule in the driver,
-     with its neighbour rows tested apart; the guard on files under 100 integrations; the templates;
-   - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
-   - SOSS: the baseline record is reproduced with both passes from raw data (`notes.md` "SOSS, both passes
-     from raw data"); one first pass per visit is the rule. Owed: the SOSS path in the driver; a
-     trace-width series and trace check per visit, since exoTEDRF Stages 1-3 give the width screen nothing
-     to read;
-   - an explicit review before accepting HD 189733b F322W2 and WASP-80b F444W;
-   - NIRCam: the F322W2 pilot is done and its four choices are decided (`notes.md` "NIRCam pilot"). Owed: the
-     F444W pilot, then the templates in the driver.
+   (two on assigned slopes, recorded in `data/inhouse_reductions/accepted_comparisons.csv`, which the spec builder
+   reads). Left: every white fit reruns once for the ramp choice (old `orbit.json` files have no baseline
+   record); a longer chain at that refit; a target for HAT-P-1b.
+2. **WASP-107b and GJ 3470b (sulfur rule).** Their visits are proved in
+   `records/planet_selection/visit_plan/visits.csv`, and GJ 3470 takes GJ 15A as its UV proxy by the
+   nearest-Teff rule. Left: the screens the 13 went through (eccentricity, limb asymmetry, ephemeris, own team),
+   system numbers, reductions and specs.
+3. **NIRCam (7 visits), MIRI (4), SOSS (6 with WASP-107b).** The driver has the NIRCam and MIRI modes (templates,
+   ramp by white-light BIC, start trim, spot windows, MIRI's static flags along rows and its guard on short
+   files); SOSS (exoTEDRF Stages 1-3) is being wired in. Left per mode: its known-answer visit through the
+   driver, an injection test, and one outside review of its recipe; the settings table in `extensive_methods.md`.
+   Also: MIRI's arm with clipping; a spot-window rule where a paper gives none (WASP-80b MIRI), written before
+   that visit runs; a trace check for SOSS, whose exoTEDRF stages give the width screen nothing to read; an
+   explicit review before accepting HD 189733b F322W2 and WASP-80b F444W.
 4. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 5. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
@@ -96,8 +84,9 @@ removed planets are deleted.
     both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with
     the unchanged orbit (`notes.md` "Injection into the raw ramps"). Owed: the same test for each new mode.
 18. **The planet mass as a sampled parameter** (decided): the code and the spec builder are done and reviewed,
-    and six specs are rebuilt with it. Owed: the specs of WASP-39b, HD 209458b, HD 189733b, WASP-80b, HAT-P-30b,
-    WASP-166b and HAT-P-1b still fix the mass (they also keep the old 200 K floor and sample target) and are
-    rebuilt when their spectra are accepted, before any run; paired fits that show the cost.
+    and six specs are rebuilt with it. Owed: the specs of WASP-39b, HD 209458b, HD 189733b, HAT-P-30b and
+    WASP-166b still fix the mass (they also keep the old 200 K floor and sample target) and are rebuilt when their
+    spectra are accepted, before any run; WASP-80b and HAT-P-1b are built new (item 4); paired fits that show the
+    cost.
 19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.

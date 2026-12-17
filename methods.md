@@ -10,7 +10,8 @@
   equilibrium temperatures from 700 to 2000 K around stars hotter than 4000 K, and 2 added by the sulfur rule.
 - Sulfur rule: a planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks, and
   each broken cut is stated as a limitation. It adds WASP-107b (fails the spot rule at 5.2 sigma) and GJ 3470b
-  (host 3650 K, 0.035 MJ, 600 K). The four clear SO2 detections (Crossfield et al. 2025: WASP-39b, WASP-107b,
+  (host 3600 K, 0.044 MJ, 681 K, Archive composite). The four clear SO2 detections (Crossfield et al. 2025: WASP-39b,
+  WASP-107b,
   HAT-P-26b, GJ 3470b) and TOI-1130b (3.6 sigma) are then all in. A claim of H2S alone does not count
   (TOI-5205b, Kepler-12b). Every result is given with and without these two planets.
 - It is centred on public JWST NIRSpec (G395H, G395M) and NIRCam transit spectra that cover 3.9-4.6 um, where
@@ -39,7 +40,7 @@
 
 - **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
-  between its detectors near 3.7-3.8 um.
+  between its detectors near 3.7-3.8 um. MIRI ends at 10.0 um, where every MIRI spectrum is cut ("Data").
 - **Mass** is the Archive composite value, which the sample cut uses. The fit's prior is centred on the most
   precise published mass, which differs for seven planets (`extensive_methods.md` "The two masses").
 - **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 17 in all.
@@ -50,11 +51,11 @@
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | Wavelengths (um) | In house | Published data used | Non-public data (bold: possible by email) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-11.88 | F322W2 1366/2; G395H 1366/3 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.38-11.87 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-10.0 | F322W2 1366/2; G395H 1366/3 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.38-10.0 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
 | HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | 2.78-5.15 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
 | HD 189733b | 1.130 | 1.13 | 1202 | 5052 | 2.40-4.97 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
-| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | 1.02-11.90 | G395M 1281/2 | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | 1.02-10.0 | G395M 1281/2 | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
 | WASP-15b | 0.540 | 1.41 | 1650 | 6300 | 2.78-5.18 | G395H 3838/4 |  |  |
 | HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | 2.78-5.18 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
 | WASP-166b | 0.101 | 0.63 | 1273 | 6050 | 1.04-5.16 | G395M 2062/3 | SOSS 2062/4 (Mayo et al. 2025) |  |
@@ -66,11 +67,11 @@
 
 ### Added by the sulfur rule
 
-- WASP-107b (0.104 MJ, 734 K, host 4425 K). Public visits: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and
-  F444W 1185/9, NIRSpec G395M 1201/502, and MIRI LRS (Dyrek et al. 2024). Which of them are published, and are
-  transits, is proved in `data/inhouse_reductions/manifest.csv` before any download.
-- GJ 3470b (0.035 MJ, 600 K, host 3650 K; Beatty et al. 2024, NIRCam). Its NIRSpec G395H visit 4536/1 is used
-  only if a paper on it is found.
+- WASP-107b (0.104 MJ, 734 K, host 4425 K). Its transits: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W
+  1185/9, MIRI LRS 1280/1 (Dyrek et al. 2024) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not
+  used [M, `records/planet_selection/visit_plan/visits.csv`].
+- GJ 3470b (0.044 MJ, 681 K, host 3600 K, Archive composite; Beatty et al. 2024). Its transits: NIRCam F322W2
+  1185/16 and F444W 1185/17. G395H 1201/10 is an eclipse; G395H 4536/1 has no paper and is not used.
 
 ### Planets that could still be added
 
@@ -123,7 +124,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
   its band at higher resolution, and its saturated columns need a rule that no other mode needs.
 - A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
-  SOSS and MIRI spectra.
+  NIRCam, SOSS and MIRI spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
@@ -277,8 +278,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The 700 K floor is above the cool edge of SO2, which models put near 600 K (Crossfield et al. 2025). The
   sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
-- The UV proxies are matched in Teff and ignore activity. GJ 3470 is an M dwarf, whose UV source is still to be
-  found, and WASP-107 is active.
+- The UV proxies are matched in Teff and ignore activity. GJ 3470 is an M dwarf, which takes GJ 15A by the
+  nearest-Teff rule, and WASP-107 is active.
 - WASP-107b fails the spot rule and GJ 3470b breaks the host, mass and temperature cuts; both are in by the
   sulfur rule, and every result is given with and without them.
 - TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between
@@ -294,7 +295,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   far fixed the mass.
 - S/O may be only a limit for the three planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
-- Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.
+- Until each mode's reduction passes, only the NIRSpec G395 spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
 - HAT-P-26 has an unconfirmed candidate companion star (Piskorz et al. 2015). No correction is applied, as in
   every paper on the planet. If it is real, the depths near 4 um are diluted.
