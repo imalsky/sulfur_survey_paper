@@ -26,6 +26,8 @@ numbers have gaps, since `notes.md` cites items by number.
 | 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
+| 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: not in the SO2 band |
+| 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -404,6 +406,23 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
   0.4 of its error. The survey keeps ExoTiC-LD's integration and refuses a bin far from every row. Any
   published spectrum fitted with fixed ExoTiC-LD coefficients from MPS-ATLAS at R = 100 or finer has the
   same term; it is not measured on any.
+- **NIRCam:** the same test on the 7 NIRCam visits gives at most 13.9 ppm on a science bin (WASP-80b F444W,
+  0.28 of its error) and 28.3 ppm on a 0.015 um published bin [M,
+  `records/reduction_checks/ld_grids/band_rows_nircam/`].
+
+## 19. Eureka! 1.4: the throughput extension for limb darkening is always on
+
+- **Who:** Eureka! 1.4, `S4_generate_lightcurves/generate_LD.py`.
+- **What:** before computing limb-darkening coefficients, Eureka! extends ExoTiC-LD's throughput curve with a
+  polynomial "if needed": to the red for NIRCam F444W (to 5.045 um; the shipped curve ends at 4.998 um) and to
+  the blue for NIRSpec G395H (to 2.733 um; the shipped curve starts at 2.870 um). The test compares the band
+  edges, already converted to angstroms, with the throughput edge divided by 1e4 (um), so it is always true.
+  Every G395H and F444W reduction therefore uses the extended curve as a custom throughput.
+- **Proof:** read in the installed source. Coefficients computed both ways for four G395H bands and three F444W
+  bands inside the shipped range are identical (difference 0) [M,
+  `records/reduction_checks/ld_grids/band_rows_nircam/throughput_extension.py`, `logs/throughput_extension.log`].
+- **Changes a result?** No. Inside the shipped range the curve is unchanged, and a band past the shipped edge
+  gets the polynomial, which is what the extension is for.
 
 ## Not explained yet (not known to be errors)
 

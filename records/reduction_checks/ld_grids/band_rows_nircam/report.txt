@@ -1,0 +1,207 @@
+NIRCam limb-darkening known-answer test: ExoTiC-LD 3.2.1 band integration on the MPS-ATLAS set 1 rows
+Run 2026-12-17 on CPUs 66-67. [M] = measured in this run, [F] = read from a file, [E] = estimated, [I] = inferred.
+
+ANSWER
+- The as-written integration (A, what the driver uses) is safe on the NIRCam bins. It is small against the bin
+  errors on every grid and every host, and no band breaks the driver's 0.025 um row-distance guard [M].
+- Science grid (R = 100, the draft recipe's ranges): the largest A error is 13.9 ppm, 0.28 of the estimated bin
+  error (WASP-80b F444W, the 3.890-3.929 um band). Every other host stays at 2.8 ppm or less, 0.09 of the bin
+  error or less [M; bin errors E, see BIN ERRORS].
+- Published grids: the largest A error is 28.3 ppm (WASP-80b F444W 0.015 um bins, 4.213 um, 1 row; 0.35 of the
+  published error). The largest in bin-error units is 0.43 (HD 189733b, Fu et al. 2024 F444W bins, -13.5 ppm at
+  4.641 um) [M, errors F].
+- Scope: measured for three hosts against a truth star within 91 K. For WASP-80b it is measured only against a
+  truth star 357 K hotter than the real one (see the caveat below).
+- Worst cases are WASP-80b (the coolest star, the most line structure) and the narrowest bins (0.015-0.020 um,
+  0 or 1 row per band).
+- Ranking, as on G395: A is modestly the worst of the three [M, logs/summary.log].
+  - Over the 23 main cases A has the highest rms in 17 and the largest single error in 15. C (stepped) has the
+    lowest rms in 21.
+  - The gap is small in absolute terms: A's rms exceeds C's by at most 1.2 ppm on the R = 100 science bins.
+  - On WASP-80b's science bins A's largest error is 1.0-2.2 times B's and C's (F444W 13.9 against 7.3 and 6.3
+    ppm).
+  - On the narrow WASP-80b F444W bins B is the worst (rms 9.5 against A 8.8 and C 8.3 ppm).
+- SO2 band (centres 3.95-4.15 um) [M]:
+  - For HD 189733b and HD 209458b, A is the best of the three there, or tied, as on G395: at most 1.1 ppm,
+    against up to 3.7 ppm for B.
+  - For WASP-80b, A is the worst there against the 4500 K truth: science bins 4.8 against 1.9-2.0 ppm;
+    0.015 um bins 13.6 against 9.0 and 10.6 ppm.
+  - With the 5000 K truth the WASP-80b order changes: A is best on the science bins (4.5 against 6.3 ppm) and
+    in the middle on the 0.015 um bins (15.5 against B 17.4 and C 10.6).
+  - Every SO2-band error is 0.22 of a bin error or less. The G395 finding that B is the worst in the SO2 band
+    holds for HD 189733b and HD 209458b, and is undecided for WASP-80b.
+- Guard: the largest distance from a band centre to its nearest model row is 0.0100 um, in any band of any
+  bins file. No band is over 0.025 um [M].
+- The review's 32.8 ppm (A minus B on WASP-80b): not reproduced exactly, but the same size.
+  - Largest A minus B: +29.2 ppm, on WASP-80b's own interpolated MPS-ATLAS model, published F322W2 0.015 um
+    band 2.930-2.945 um (1 row). On the R = 100 science bins it is at most 7.1 ppm [M].
+  - In the Stagger test, A minus B is at most 15.6 ppm on the same grid. Against the truth, A's largest error is
+    20.6 ppm and B's 15.0 (rms 5.8 and 4.5) [M].
+  - So A minus B is about as large as the error of either method, and B is only modestly closer to the truth.
+- WASP-80b caveat: its truth star is the 4500 K Stagger node, 357 K too hot (TRUTH STARS).
+  - The errors grow toward cooler truth stars: 5000 K to 4500 K raises the A rms by 3-29 % and the largest A
+    error by 15-29 % [M].
+  - On the host's own 4143 K model, A minus B in rms is 0.5-1.3 times the Stagger test's value on the same bins
+    (F322W2 sci 2.35 against 2.59; F444W sci 2.0 against 4.1; F322W2 pub 5.3 against 4.2 ppm) [M]. So the real
+    star's row-to-row structure is not clearly larger.
+  - Extrapolating linearly in Teff from the two nodes (4500 and 5000 K) to 4143 K, about +20 %: about 35 ppm at
+    most on the 0.015 um bins (about 0.4-0.5 of a bin error) and about 17 ppm on the science bins (about 0.35)
+    [E, two points only].
+
+INPUTS AND CHOICES (minor choices taken, as stated)
+- Hosts and orbits: records/planet_parameters/reduction_params.csv (the source survey_setup.py uses) [F].
+  WASP-39b [M/H] 0.01, Teff 5485, log g 4.453, P 4.0552941 d, Rp/R* 0.1457, a/R* 11.39, i 87.32 (these star
+  values equal targets.toml).
+  HD 189733b -0.02, 5052, 4.49, P 2.21857567, 0.15534, 8.84, 85.71.
+  HD 209458b 0.01, 6091, 4.45, P 3.52474859, 0.12086, 8.81, 86.71.
+  WASP-80b -0.13, 4143, 4.663, P 3.06785234, 0.17137, 12.63, 89.02.
+- Visits (7): WASP-39b F322W2 1366/2; HD 189733b F322W2 1633/4 and F444W 1633/5; HD 209458b F322W2 1274/2 and
+  F444W 1274/3; WASP-80b F322W2 1185/2 and F444W 1185/103. Confirmed in methods.md "The 13 planets" and
+  records/planet_selection/new_mode_visits/visits.csv [F].
+- ExoTiC-LD modes: JWST_NIRCam_F322W2 (throughput 2.4000-4.2199 um) and JWST_NIRCam_F444 (3.7254-4.9984 um),
+  the exact names in exotic_ld_data/Sensitivity_files [F]. Eureka! 1.4 maps F444W to JWST_NIRCam_F444
+  (generate_LD.py:49-51).
+- Science grid ("sci"): the draft recipe gives only the ranges (F322W2 2.45-3.95 um, F444W 3.89-5.045 um) and
+  R = 100, so the driver's own R = 100 construction was used (reduce.py `bin_edges`, "R100:lo:hi", edge ratio
+  201/199, count floored).
+  - It gives 47 bands for F322W2, ending at 3.920 um, and 25 for F444W, ending at 4.995 um, short of 5.045.
+  - A second science grid ("geo", survey_setup.py `segments`, geomspace with exact ends: 48 and 26 bands,
+    reaching 3.95 and 5.045 um) was run too, so the band up to 5.045 um is tested.
+- Published grids ("pub"; one file per filter, because a band runs to the next bin's lower edge):
+  - WASP-39b F322W2: the ERS record's R100.csv (Carter et al. 2024, Zenodo 10161743, the pilot's 49 bins, copy
+    in scratch/pilots/nircam/record/), wave_low/wave_hig.
+  - HD 189733b: Zhang et al. 2025, archive table HD_189733_b_3.11185_5532_1.tbl, full widths 0.05 um, split at
+    the repeated 3.925 um row (31 + 22 bins). This is the reference the recipe notes name.
+  - HD 189733b, extra narrow grid ("fu"): Fu et al. 2024, Zenodo 11459715 spectrum, half widths, 0.019 um bins
+    (83 + 56), split where the centres restart.
+  - HD 209458b: Xue et al. 2024 Eureka!, archive table HD_209458_b_3.11218_5413_50.tbl, full widths 0.04 um,
+    with 0.02 um bins in 3.88-4.00 um. The table merges the two filters, so F322W2 takes the bins ending at or
+    below 4.00 um (44) and F444W those starting at or above 3.88 um (31). The overlap bins are in both, an
+    assumption.
+  - WASP-80b: Zenodo 25105532 EurekaSpectra Bell_WASP80b_{F322W2,F444W}_dl015_Bell_v2.dat (the NIRCam
+    baseline record), half widths, 0.015 um bins (100 + 77). The archive table (Bell et al. 2023) has no widths
+    and was not used.
+  - A published grid exists on disk for every visit; nothing was downloaded.
+- Bands outside the throughput, and so not tested: 1 in HD 209458b F322W2 pub (2.36-2.40 um) and 1 in
+  HD 189733b F322W2 fu (2.395-2.414 um). Both start below 2.40 um, which the recipe forbids for science bins
+  [M].
+
+BIN ERRORS
+- Published grids: each band's own published depth error [F].
+  - WASP-39b: 2 Rp/R* times the mean Rp/R* error.
+  - Zhang and Xue: the mean of the two percent errors.
+  - Fu and WASP-80b: the tabulated depth error.
+- Science grids: the visit's reference error, times sqrt(published width / science width), interpolated at the
+  band centre [E]. The references are ERS for WASP-39b, Zhang for HD 189733b, Xue for HD 209458b and the
+  dl015 files for WASP-80b.
+- "A/sig" below is the largest |error| / sigma over the bands, not the largest error over the median sigma.
+
+TRUTH STARS (nearest Stagger node, chosen by ExoTiC-LD in scaled [M/H], Teff/607 K, log g/1.54) [M, logs/nodes.log]
+- WASP-39b: node 5500/4.5/0.0; star -15 K, -0.047 dex, +0.01 dex away (scaled distance 0.041).
+- HD 189733b: 5000/4.5/0.0; +52 K, -0.010, -0.02 (0.088).
+- HD 209458b: 6000/4.5/0.0; +91 K, -0.050, +0.01 (0.154).
+- WASP-80b: 4500/4.5/0.0; the node is 357 K hotter, 0.163 dex lower in log g and 0.13 dex higher in [M/H]
+  (0.612).
+  - Stagger has no node below 4500 K with log g above 2.5, so no Stagger dwarf is cooler.
+  - The ExoTiC-LD folder holds only the Stagger and MPS-ATLAS set 1 grids. No other finely sampled grid is on
+    disk (PHOENIX would need a download), so Stagger 4500 K stays the WASP-80b truth.
+  - A second WASP-80b run with the 5000 K node as truth (rows "_t5000") shows the trend toward cooler stars.
+- MPS-ATLAS set 1 brackets every host (WASP-80: [M/H] -0.15..-0.10, Teff 4100..4200, log g 4.6..4.7). Every
+  corner file is on disk, and prefetch_ld.py wrote all four models [M].
+- The MPS-ATLAS row wavelengths are the same for every host (1221 rows); the host model is used for the rows
+  and for the A minus B comparison on the host's own model.
+
+RESULTS (all [M]; ppm of depth). Columns:
+  nbd = bands; rows = rows strictly inside a band, min-max (bands with 0/1/2+);
+  dist = largest band-centre to nearest-row distance (um);
+  sig = median bin error (ppm; sci and geo are E);
+  A/B/C = as written / resampled / stepped, each as rms / mean / largest@um;
+  A/sig = largest |A error| / bin error;
+  A-B Stagger = largest A minus B in the Stagger test; A-B MPS host = largest A minus B on the host's own model.
+
+case                        nbd rows(0/1/2+)     dist   sig | A written rms/mean/max@um  | B resampled                | C stepped                  | A/sig | A-B Stagger   | A-B MPS host
+WASP-39b_f322w2_sci          47 1-4(0/4/43)    0.0095    86 |  0.7/-0.06/ +2.2@2.487     |  0.7/-0.01/ +2.3@2.487     |  0.6/-0.00/ +2.2@2.487     |  0.02 |  -1.5@3.710 |  +1.7@3.291
+WASP-39b_f322w2_geo          48 1-3(0/5/43)    0.0097    86 |  0.8/-0.02/ +2.2@2.487     |  0.7/-0.01/ +2.3@2.487     |  0.6/-0.00/ +2.1@2.487     |  0.03 |  +1.5@3.853 |  +1.0@3.034
+WASP-39b_f322w2_pub          49 1-4(0/3/46)    0.0097    85 |  0.8/-0.01/ +2.8@2.458     |  0.7/-0.10/ -2.2@2.433     |  0.7/-0.08/ -2.1@2.433     |  0.03 |  +2.3@2.458 |  -1.3@3.273
+HD189733b_f322w2_sci         47 1-4(0/4/43)    0.0095    30 |  0.6/-0.00/ +2.1@2.615     |  0.5/+0.03/ +1.5@3.748     |  0.5/+0.05/ +1.4@3.748     |  0.06 |  -1.7@2.512 |  -2.4@3.291
+HD189733b_f322w2_geo         48 1-3(0/5/43)    0.0097    30 |  0.6/+0.11/ +1.9@2.614     |  0.5/+0.06/ -1.3@2.487     |  0.4/+0.09/ -1.1@2.487     |  0.05 |  -1.7@2.512 |  +1.5@2.640
+HD189733b_f322w2_pub         31 2-5(0/0/31)    0.0050    24 |  0.5/+0.01/ +1.5@2.475     |  0.3/+0.01/ +1.2@2.475     |  0.3/-0.00/ +1.3@2.475     |  0.05 |  -1.1@2.625 |  -1.6@2.625
+HD189733b_f322w2_fu          82 0-2(1/43/38)   0.0099    31 |  1.6/-0.04/ -6.4@2.635     |  1.4/-0.04/ -6.0@2.615     |  1.3/-0.05/ -5.6@2.615     |  0.20 |  +5.0@2.615 |  +5.5@2.615
+HD189733b_f444w_sci          25 2-3(0/0/25)    0.0094    31 |  1.2/-0.33/ -2.7@4.634     |  1.1/-0.12/ +2.3@4.452     |  1.1/-0.11/ +2.3@4.452     |  0.08 |  -3.1@4.634 |  -2.0@4.069
+HD189733b_f444w_geo          26 2-3(0/0/26)    0.0099    31 |  1.3/-0.18/ -2.8@4.634     |  1.3/+0.06/ +3.3@5.020     |  1.3/+0.06/ +3.0@5.020     |  0.09 |  -3.2@4.634 |  -2.0@4.069
+HD189733b_f444w_pub          22 2-3(0/0/22)    0.0050    30 |  1.0/+0.18/ +2.1@4.625     |  0.9/-0.05/ -2.2@4.975     |  0.8/-0.05/ -2.0@4.975     |  0.07 |  +3.3@4.625 |  +2.0@4.025
+HD189733b_f444w_fu           56 0-1(1/55/0)    0.0098    30 |  3.4/-0.08/-13.5@4.641     |  2.7/-0.06/ +8.4@4.562     |  2.7/-0.06/ +8.4@4.562     |  0.43 |  -7.0@4.699 |  -2.7@4.053
+HD209458b_f322w2_sci         47 1-4(0/4/43)    0.0095    32 |  0.6/-0.05/ -2.4@2.615     |  0.6/-0.04/ -2.2@3.748     |  0.5/-0.05/ -2.1@3.748     |  0.07 |  +2.4@3.291 |  +3.7@3.291
+HD209458b_f322w2_geo         48 1-3(0/5/43)    0.0097    32 |  0.6/-0.08/ -2.5@2.614     |  0.5/-0.01/ -1.8@2.614     |  0.4/-0.03/ -1.5@2.614     |  0.07 |  +1.6@3.034 |  +1.6@3.034
+HD209458b_f322w2_pub         43 1-4(0/6/37)    0.0100    29 |  0.4/-0.02/ +1.9@2.620     |  0.3/-0.02/ -1.1@3.740     |  0.2/-0.01/ +0.6@3.020     |  0.07 |  +1.8@2.620 |  +1.9@2.620
+HD209458b_f444w_sci          25 2-3(0/0/25)    0.0094    38 |  0.5/+0.04/ +1.7@3.910     |  0.6/-0.01/ -2.0@4.069     |  0.6/-0.01/ -2.1@4.069     |  0.07 |  +2.2@4.069 |  +2.1@4.069
+HD209458b_f444w_geo          26 2-3(0/0/26)    0.0099    38 |  0.6/+0.09/ +1.7@3.910     |  0.6/+0.03/ -2.0@4.069     |  0.6/+0.03/ -2.1@4.069     |  0.07 |  +2.2@4.069 |  +2.1@4.069
+HD209458b_f444w_pub          31 1-2(0/6/25)    0.0100    39 |  0.3/+0.03/ +0.8@4.940     |  0.5/+0.01/ -1.0@4.060     |  0.3/+0.02/ +0.8@4.940     |  0.02 |  +1.0@3.890 |  +0.7@4.660
+WASP-80b_f322w2_sci          47 1-4(0/4/43)    0.0095    48 |  2.8/-0.10/ +9.1@2.512     |  2.3/-0.27/ -8.9@3.324     |  2.1/-0.21/ -9.1@3.324     |  0.16 | +12.3@2.512 |  +7.1@2.512
+WASP-80b_f322w2_geo          48 1-3(0/5/43)    0.0097    47 |  3.5/+0.04/-11.1@3.666     |  2.7/-0.23/ -7.9@3.666     |  2.4/-0.17/ -7.9@3.666     |  0.24 | +12.4@2.512 |  +7.1@2.512
+WASP-80b_f322w2_pub         100 0-2(13/62/25)  0.0075    69 |  5.8/+0.13/+20.6@2.788     |  4.5/+0.08/-15.0@2.473     |  4.5/+0.24/-15.0@2.473     |  0.31 | +15.6@3.882 | +29.2@2.938
+WASP-80b_f444w_sci           25 2-3(0/0/25)    0.0094    54 |  3.8/+1.37/+13.9@3.910     |  3.0/+0.13/ +7.3@4.497     |  2.6/+0.08/ -6.3@4.193     |  0.28 | +13.1@3.910 |  +4.7@4.452
+WASP-80b_f444w_geo           26 2-3(0/0/26)    0.0099    55 |  4.2/+0.86/+13.9@3.910     |  3.6/-0.37/-10.0@5.020     |  3.2/-0.40/ -9.7@5.020     |  0.28 | +13.1@3.910 |  +4.9@4.452
+WASP-80b_f444w_pub           77 0-1(19/58/0)   0.0075    97 |  8.8/-1.40/+28.3@4.213     |  9.5/-0.73/-26.6@4.468     |  8.3/-0.80/+28.3@4.213     |  0.35 | +15.3@3.897 |  -9.3@4.122
+WASP-80b_f322w2_sci_t5000    47 1-4(0/4/43)    0.0095    48 |  2.3/-0.22/ -7.8@2.615     |  2.2/-0.16/ -6.7@3.324     |  1.9/-0.14/ -7.1@3.324     |  0.13 |  +6.8@2.512 |  +7.1@2.512
+WASP-80b_f322w2_geo_t5000    48 1-3(0/5/43)    0.0097    47 |  3.0/-0.14/ -8.8@3.666     |  2.4/-0.16/ -6.0@3.666     |  2.1/-0.17/ -6.0@3.666     |  0.19 |  +6.9@2.512 |  +7.1@2.512
+WASP-80b_f322w2_pub_t5000   100 0-2(13/62/25)  0.0075    69 |  4.5/-0.31/-16.8@3.297     |  3.4/-0.12/-16.0@2.473     |  3.4/+0.12/-16.2@2.473     |  0.25 | +13.8@3.882 | +29.2@2.938
+WASP-80b_f444w_sci_t5000     25 2-3(0/0/25)    0.0094    54 |  3.7/+1.23/+12.1@3.910     |  3.2/+0.22/ +7.2@4.497     |  2.9/+0.15/ -6.5@4.069     |  0.24 | +11.0@3.910 |  +4.7@4.452
+WASP-80b_f444w_geo_t5000     26 2-3(0/0/26)    0.0099    55 |  3.8/+0.85/+12.1@3.910     |  3.6/-0.21/ -8.0@5.020     |  3.3/-0.26/ -7.5@5.020     |  0.24 | +11.0@3.910 |  +4.9@4.452
+WASP-80b_f444w_pub_t5000     77 0-1(19/58/0)   0.0075    97 |  8.2/-1.35/+22.0@4.213     |  9.2/-0.68/-25.6@4.468     |  8.0/-0.78/+22.0@4.213     |  0.28 | -14.3@4.662 |  -9.3@4.122
+(The "A-B MPS host" column of the _t5000 rows repeats the main rows: it does not depend on the truth star.)
+
+READING
+- Science bins at R = 100 hold 1-4 rows in F322W2 (4 or 5 bands with one row, 3.2-3.9 um) and 2-3 in F444W.
+  No science band is empty [M].
+- Narrow published bins (0.015-0.020 um) hold 0 or 1 row in most bands. In such a band no integration on the
+  coarse rows can recover sub-interval structure: A and C coincide in a one-row band (the same row held
+  constant), and B is no better.
+  - The error there is the model's wavelength resolution, not the integration method.
+- Mean offsets are 1.4 ppm or less in every case, so there is no tilt or offset of note. The largest is
+  WASP-80b F444W science, +1.37 ppm, from its first band (3.890-3.929 um, +13.9 ppm) [M].
+- Against G395 (largest 19.6 ppm, HAT-P-30b), the NIRCam science bins are smaller (13.9 ppm at most). The
+  narrow published WASP-80b bins reach 28 ppm, but at 0.3-0.35 of their errors [M; G395 numbers F, notes.md].
+
+WHAT CHANGED IN THE SCRIPT COPY (stagger_truth_nircam.py; the tracked stagger_truth.py is untouched)
+1. F444W throughput: Eureka! 1.4 generate_LD.py:111-131 is replicated. It fits a degree-7 polynomial to the
+   F444 throughput above 4.2 um, appends it out to 5.045 um and passes mode "custom" with that curve, for all
+   four coefficient sets. The `inside` test uses the extended range.
+   - Read from the Eureka! source, not run: the switch (line 112) compares the band edges, already in
+     angstroms (line 78), with the throughput edge divided by 1e4 (um). So the extension is on for every F444W
+     visit whose wave_1d units are microns, whatever its bins.
+   - Inside 3.7254-4.9984 um the curve is unchanged by construction, so only bands past 4.998 um are affected.
+   - The G395H branch (line 133) has the same unit mix, which fits the comment in band_rows.py that Eureka!
+     extends the G395H throughput itself.
+2. Prints the rows-per-band counts (0/1/2+), the bands outside the throughput, and the driver guard. The guard
+   is computed as reduce.py `check_ld_rows` does it, on every band of the file, against the 0.025 um limit.
+3. Adds A against B on the host's own interpolated MPS-ATLAS model (band_rows.py's comparison), as depth on the
+   same orbit, for the review's claim.
+4. Writes one CSV row per band (12th argument).
+5. Lint only, behaviour unchanged: print to sys.stdout.write, open to Path, zip of successive pairs to
+   itertools.pairwise. The tracked folder is exempt from these ruff rules; scratch is not.
+- No change was needed for the detector label (the orbit JSON key is the filter) or the mode (an argument).
+- The script's first output line still prints the star's parameters as "Stagger node nearest ..."; the node
+  actually used is in logs/nodes.log.
+
+NOT TESTED
+- The 4143 K truth: no finely sampled grid on disk has a node near WASP-80 (TRUTH STARS). The WASP-80b numbers
+  are against a 4500 K truth, with the trend and an extrapolation stated above [E].
+- Bins the driver's coverage cut would drop (unknown without Stage 3 data) are kept here; bands below 2.40 um
+  (2 bands, see INPUTS) are outside the throughput.
+- Light-curve shape: noiseless batman curves, +-0.15 d window, 2000 points, Rp/R* alone fitted, circular orbit
+  (as in the tracked test).
+
+FILES (all under /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/ld_nircam/)
+- Scripts: make_bins.py (bins, errors, orbits); nodes.py (truth nodes and on-disk check);
+  stagger_truth_nircam.py (the test); summarize.py (table); run.sh (launcher: CPUs 66-67, dead proxy so
+  nothing can download).
+- Inputs written: bins/*.txt and bins/*_sigma.txt; orbits/*.json; models/*.txt (prefetch_ld.py output);
+  cases.txt, cases_extra.txt, jobs.txt.
+- Logs: logs/truth_<case>.log (one per case); logs/nodes.log; logs/prefetch_<host>.log; logs/summary.csv;
+  logs/summary.log (the results table above, the SO2 table and the ranking counts); logs/run.log;
+  bands/<case>.csv (per band).
+- Reproducibility:
+  - The four models were written by prefetch_ld.py before run.sh ran (logs/prefetch_*.log), so run.sh's prefetch
+    step skipped them.
+  - summarize.py was extended after the run (SO2 table, ranking) and rerun on the same band CSVs.

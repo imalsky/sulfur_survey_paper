@@ -1488,8 +1488,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     equal the grid study's to 1e-8; all 13 hosts are written and a star off the grid is refused. A band with
     no row within 0.025 um of its centre is refused; the largest distance in the current bins is 0.01 um.
   - Verdict: WORKED. A is kept for G395: it is what every reduction with ExoTiC-LD does, and B and C have no
-    published use. Known cost: up to 20 ppm in HAT-P-30b's 3.29 um bin. Owed: the same test on the narrow
-    NIRCam bins before NIRCam runs (`todo.md`).
+    published use. Known cost: up to 20 ppm in HAT-P-30b's 3.29 um bin.
+- **Limb darkening: model rows per band on the NIRCam bins** [M,
+  `records/reduction_checks/ld_grids/band_rows_nircam/`: `stagger_truth_nircam.py` (a copy of the G395 test with
+  Eureka!'s F444W throughput extension, the driver's row-distance guard and a per-band table), `make_bins.py`,
+  `nodes.py`, `summarize.py`, `run.sh`, `bins/`, `orbits/`, `bands/`, `logs/summary.log`, `report.txt`]. The same
+  known-answer test for the 7 NIRCam visits (WASP-39b F322W2; HD 189733b, HD 209458b and WASP-80b in both
+  filters), on the science grid (R = 100 over 2.45-3.95 and 3.89-5.045 um) and on each published grid on disk.
+  - Science grid, ExoTiC-LD as written (A): rms 0.5 to 3.8 ppm a visit. The largest bin is +13.9 ppm, 0.28 of
+    its estimated error (WASP-80b F444W, 3.89-3.93 um); the three hotter hosts stay at 2.8 ppm or less.
+  - Published grids: largest +28.3 ppm, 0.35 of the bin's error (WASP-80b F444W, 0.015 um bins, 4.213 um, one
+    row); in bin errors the largest is 0.43 (HD 189733b on the 0.019 um bins of Fu et al. 2024, -13.5 ppm at
+    4.641 um). These grids are used for the pass bar only.
+  - SO2 band (3.95-4.15 um): every error is 0.22 of a bin error or less.
+  - No band breaks the driver's guard: the largest distance from a band centre to a model row is 0.010 um
+    (limit 0.025).
+  - A has the highest rms of the three integrations in 17 of 23 cases, by at most 1.2 ppm on the science bins.
+  - Limit: the truth is the nearest Stagger node. It is within 91 K for three hosts and 357 K too hot for
+    WASP-80b (Stagger has no dwarf node below 4500 K). Against the 5000 K node WASP-80b's errors are 15 to 29 %
+    smaller, so its real errors are likely larger than measured: about 17 ppm on the science bins [E, two
+    nodes].
+  - Verdict: WORKED. A is kept for NIRCam, as for G395: one method for every planet. Known cost: WASP-80b
+    F444W, about 0.3 of a bin error in its worst science bin.
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
   `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
   **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
@@ -1805,7 +1825,10 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   model step end to end and one on sparse rows (not added: the step ran once on a copied tree); the model
   file's origin saved with each reduction (not done). OPEN, small (`todo.md`, driver hardening).
 - Narrow NIRCam bins: A and B differ by up to 32.8 ppm on WASP-80b, 10.5 on NGTS-2b and 12.9 ppm on WASP-94Ab
-  [I, the review's numbers, not rerun]. OPEN: tested before NIRCam runs.
+  [I, the review's numbers, not rerun]. REAL in size, measured for the NIRCam visits: on WASP-80b's own model A
+  minus B is at most 29.2 ppm on its published F322W2 bins and 7.1 ppm on the science bins; against a known
+  answer A's largest error there is 20.6 ppm and B's 15.0 ("Limb darkening: model rows per band on the NIRCam
+  bins"). A is kept.
 - If held intervals (C) were ever used: widths 100 A below 3.2 um, 200 A to 6.4 um, 400 A to 10.02 um, and
   no interpolation across 10.02 to 20 um [I]. Not used.
 

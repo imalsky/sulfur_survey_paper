@@ -41,8 +41,6 @@ pass bar (item 17). The retrieval files of the removed planets are deleted.
    - the ramp rule in the driver (it is in `methods.md` and not coded; MIRI is 377 ppm high without it), and
      how the ramp is fitted per channel: left free in every channel, least squares does not pin it down
      (`notes.md` "PRISM baseline form"). It needs a rule and an outside review;
-   - limb darkening: the known-answer test of the model's coarse rows on the narrow NIRCam bins, before
-     NIRCam runs (`notes.md` "Limb darkening: model rows per band");
    - MIRI: the WASP-39b pilot matches its baseline record (`notes.md` "MIRI pilot"). Owed: one arm with
      clipping (it needs the raw data again; the first group stays, decided); the bad-row rule in the driver,
      with its neighbour rows tested apart; the guard on files under 100 integrations; the templates;
