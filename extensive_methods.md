@@ -151,14 +151,14 @@
 
 - The rule and its threshold: `methods.md` "Cuts"; why SO2 and not H2S: `notes.md` "Sample selection".
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
-  It fails the spot rule at 5.2 sigma. MAST lists NIRSpec G395H 1224/3, G395M 1201/502, NIRCam F322W2 1185/8
-  and F444W 1185/9, and the MIRI LRS visit of Dyrek et al. (program 1280, to be confirmed). Sing et al. 2024 infer
-  Kzz = 10^11.6 +- 0.1, inside the prior.
+  It fails the spot rule at 5.2 sigma. Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
+  MIRI LRS 1280/1 (Dyrek et al.) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not used. Sing et al.
+  2024 infer Kzz = 10^11.6 +- 0.1, inside the prior.
 - GJ 3470b: SO2 near 4.1 um from NIRCam (Beatty et al. 2024). 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650
-  K, Teq 600 K: it breaks the host, mass and temperature cuts. MAST also lists NIRSpec G395H 4536/1, with no
-  paper found yet.
-- Neither has been through the screens of the other cuts (own team, limb asymmetry). Both are checked when
-  their visits are proved in the manifest.
+  K, Teq 600 K: it breaks the host, mass and temperature cuts. Visits used: NIRCam F322W2 1185/16 and F444W
+  1185/17. Not used: G395H 1201/10 (an eclipse) and G395H 4536/1 (no published spectrum).
+- Neither has been through the screens of the other cuts (own team, limb asymmetry) yet. The visit list is
+  `records/planet_selection/visit_plan/visits.csv`.
 
 ### Planets that could still be added
 
@@ -1618,7 +1618,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 
 | Setting | Value | Source |
 |---|---|---|
-| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-96b 4082/1, HAT-P-30b 3838/5, WASP-15b 3838/4, WASP-94Ab 3154/1, NGTS-2b 3838/3 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only). WASP-127b 2437/1 is still a target but is not in the sample or the queue | M; `manifest.csv` holds the phase check and the visits refused |
+| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-96b 4082/1, HAT-P-30b 3838/5, WASP-15b 3838/4, WASP-94Ab 3154/1, NGTS-2b 3838/3 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only). WASP-107b 1224/3 (G395H). WASP-127b 2437/1 is still a target but is not in the sample or the queue | M; `manifest.csv` holds the phase check and the visits refused |
 | System and stellar parameters | pscomppars (P, T0, a/R*, i, Rp/R*, Teff, log g, [Fe/H]); T14 from the archive pl_trandur | P |
 | CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
 | Error term | `scatter_mult` free per light curve, Normal N(1.1, 1), start 1.1 (F), in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |
