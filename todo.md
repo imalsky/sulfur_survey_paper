@@ -102,10 +102,9 @@ pass bar. The retrieval files of the removed planets are deleted.
     the pre-commit hooks. The shell scripts in `records/` are left as they ran.
 14. **Driver hardening from the review of the fix commits** (`notes.md` "Outside reviews"), after the
     queue ends: a fixed core count for the cosmic-ray step; no raw-file delete after a failed detector lookup; a
-    `.done` marker that is checked against the revision; one queue at a time; a chain statistic that is not
-    finite fails; a test of the edge join that can fail; a seed that also covers emcee's moves, so a fit repeats; the comments in
-    `targets.toml` and `reduce.py` that name removed pages; a test of the Stage 4 limb-darkening step end to
-    end, and the model file's origin saved with each reduction.
+    `.done` marker that is checked against the revision; one queue at a time; a test of the edge join that can
+    fail; a seed that also covers emcee's moves, so a fit repeats; a test of the Stage 4 limb-darkening step
+    end to end, and the model file's origin saved with each reduction.
     Until then each product is checked by hand first.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
     open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen

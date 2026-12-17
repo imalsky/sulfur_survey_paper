@@ -52,7 +52,7 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # 3 = the WASP-15b baseline's Stage 1-3 settings, cosmic rays at threshold 6, the static-flag column list.
 STAGE3_REVISION = 4
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
-# the column on each side (docs/records/reduction_check_results.md, the WASP-166b and HAT-P-12b outlier bins).
+# the column on each side (notes.md "Our first six reductions: two outlier bins").
 STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit
@@ -465,7 +465,10 @@ def chain_over_tau(samples_file: str, nwalkers: int, nkept: int) -> float:
         raise ValueError(f"{samples_file}: {flat.shape[0]} samples, not {nwalkers} walkers x {nkept} kept steps; "
                          f"Eureka! dropped walkers or the chain settings changed after the fit")
     chain = flat.reshape(-1, nwalkers, flat.shape[1])  # emcee's flat chain: step by step, walkers within a step
-    return chain.shape[0] / float(np.max(emcee.autocorr.integrated_time(chain, tol=0)))
+    ratio = chain.shape[0] / float(np.max(emcee.autocorr.integrated_time(chain, tol=0)))
+    if not np.isfinite(ratio):  # a NaN would pass every "ratio < floor" test
+        raise ValueError(f"{samples_file}: the chain's autocorrelation time is not finite; a parameter never moved")
+    return ratio
 
 
 def run_s5(target: str, variant: str) -> None:

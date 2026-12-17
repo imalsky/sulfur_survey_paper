@@ -2244,7 +2244,8 @@ readings [I].
 
 - Durable Stage 3 and fit provenance: todo.md item 15. `.downloaded` touched before `.staged`: no todo item.
 - Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 14.
-- NaN chain statistic passes; edge-join test cannot fail; emcee moves unseeded: todo.md item 14.
+- Edge-join test cannot fail; emcee moves unseeded: todo.md item 14. (A chain statistic that is not finite is
+  an error now; all 1,609 kept chains of the ten visits are finite.)
 - WASP-166b columns 1095-1096 under the new static-flag code; ramp rule and crossing masks: todo.md item 1.
 - Correlated-noise ratio not computed by the driver, while the docs say it is listed: todo.md item 15.
 - `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion; no sigma_pt > 0

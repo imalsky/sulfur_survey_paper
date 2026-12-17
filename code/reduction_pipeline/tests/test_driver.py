@@ -146,6 +146,10 @@ def test_chain_over_tau_of_a_known_chain(tmp_path):
     assert reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers, nsteps) == pytest.approx(nsteps / 19.0, rel=0.15)
     with pytest.raises(ValueError, match="kept steps"):  # the file holds 50 walkers x 4000 steps
         reduce.chain_over_tau(str(tmp_path / "c.h5"), 40, nsteps)
+    x[:, :, 0] = 1.0  # a parameter that never moved has no autocorrelation time
+    write_chain(tmp_path / "stuck.h5", x.reshape(-1, 2), ["stuck", "fast"])
+    with pytest.raises(ValueError, match="not finite"):
+        reduce.chain_over_tau(str(tmp_path / "stuck.h5"), nwalkers, nsteps)
 
 
 def test_constant_r_bins():
