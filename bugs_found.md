@@ -156,6 +156,10 @@ The driver is not edited while the queue runs; each product is checked by hand f
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
   builder is told.
+- **Only WASP-39b's MIRI pass-bar reference is pinned to the detector-row map** [M, file read]: the HD 209458b,
+  HAT-P-12b, WASP-80b and WASP-107b MIRI references keep their published wavelengths, so their pass bars would
+  compare shifted rows, as WASP-39b's did before `5decc9f`. Fix: pin each with
+  `records/reduction_checks/baseline_miri/pin_reference_edges.py` before its run.
 - **The MIRI driver fits with emcee after least squares at tolerance 1e-6**; the pilot passed on least squares at
   1e-8, and 1e-6 stopped up to 110 ppm short there [M, `notes.md` "MIRI pilot"].
 - **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations
