@@ -1,0 +1,229 @@
+Literature check: Kzz claims and MIRI LRS publication status (checked 2026-12-16)
+==================================================================================
+Provenance. Sources were fetched in this session: the arXiv abstract, HTML or PDF text, or the local text copy
+under records/planet_papers/pdf/ (named where used). Text in quote marks taken from a local file or a PDF converted
+with pdftotext is read directly. Text from arXiv HTML pages came through a fetch tool that summarises. Its quotes are
+short, and numbers it gave outside quote marks are marked [tool]. [I] marks something inferred or computed, not read.
+
+KZZ RANGES AND VALUES
+---------------------
+
+1. Crossfield et al. 2025, "Mapping the SO2 shoreline in gas giant exoplanets", arXiv:2509.14318 (v2, 23 Sep 2025;
+   no journal ref on arXiv; local so2_shoreline.txt is v2).
+   a. Grid Kzz 1e5 to 1e9, nominal 1e7: CONFIRMED, but only three values. Sect. 2: "constant-with-altitude Kzz of 10^5
+      or 10^9 (nominal value 10^7)". Appendix: "We explore just three values of Kzz: 10^5, 10^7, and 10^9 cm2 s-1".
+   b. SO2 barely depends on Kzz: CONFIRMED WITH A CONDITION: only for Teq >~ 600 K. Abstract: "also weakly on Kzz
+      (for Teq >~ 600 K)". Sect. 3: "varying Kzz by four orders of magnitude results in negligible changes to the SO2
+      shoreline for Teq >~ 600 K. However ... below 600 K, a lower Kzz dramatically decreases the SO2 abundance".
+   c. Shoreline at Teq of about 600 K or above: CONFIRMED, with a metallicity condition. Sect. 5.1: "SO2 should be
+      detectable for Teq >~600 K and metallicities >~10x Solar."
+   d. Four confident JWST SO2 detections: CONFIRMED. "To date SO2 has been detected in only four exoplanets";
+      Sect. 5.2: "Of the four planets with clear SO2 detections, three - HAT-P-26b, WASP-107b, and WASP-39b"; the fourth
+      is GJ 3470b (Beatty et al. 2024).
+   e. HAT-P-26b SO2 at 7-9 um citing "Alderson et al. in prep.": CONFIRMED, but the citation is shared. Intro: "SO2 is
+      seen in hot Jupiters WASP-39b and WASP-107b, and in the smaller HATP-26b, at both 4.1 um and 7-9 um (Powell et
+      al. 2024; ... Gressier et al. 2025, Alderson et al. in prep.)". The arXiv comment says v2 "adds a reference to
+      HAT-P-26b".
+   f. 7.4 and 8.7 um bands track metallicity better than 4.1 um, which saturates: CONFIRMED. "The SO2 absorption in the
+      7.4 um and 8.7 um bands are much more sensitive metallicity tracers than those at 4.1 um, which saturate at lower
+      metallicity".
+
+2. Tsai et al. 2023, Nature, WASP-39b, arXiv:2211.10490 (PDF text). CONFIRMED. Methods Eq. (2):
+   "Kzz (cm2 s-1) = 5 x 10^7 (5 bar / P)^0.5 ... and held constant below the 5-bar level". Sensitivity Tests: "the
+   eddy diffusion coefficients are multiplied/divided by 10".
+
+3. Sing et al. 2024, Nature, WASP-107b, arXiv:2405.11027 (PDF text, arXiv version; the Nature page redirected to a
+   login). CONFIRMED. Abstract: "vigorous vertical mixing which depletes CH4 with a diffusion coefficient of
+   Kzz = 10^11.6+-0.1 cm2/s". Methods: "ten log10[Kzz (cm2/s)] values ranging from 11 to 13". Also in Methods: Kzz
+   "less than 10^13.5 cm2/s" (sound-speed limit) and "a lower limit on Kzz of ~10^9 cm2/s" from clouds near a millibar.
+   This Kzz is a chi^2 grid fit to the five retrieved abundances (H2O, CO, CO2, CH4, SO2), not a fit to the spectrum.
+
+4. Welbanks et al. 2024, Nature, WASP-107b, arXiv:2405.11018 (PDF text). CONFIRMED. Coarse grid "vertically constant
+   eddy mixing (7<=log10 Kzz<=9 in steps of 1)", fine grid "(7<=log10 Kzz<=10 in steps of 0.5)"; Extended Data table
+   "log10(Kzz) 8.62 +0.42 -0.22", prior "(7, 10)"; abstract "log10 Kzz =8.4-9.0 cm2 s-1".
+
+5. Kawashima & Min 2021, A&A 656, A90, arXiv:2110.13443 (ar5iv HTML; the A&A page returned 403). CONFIRMED.
+   Table 2: chemistry Kzz ("Diffusion coefficient for chemistry") range 10^0-10^15 cm2 s-1, "flat log" prior [tool,
+   from the LaTeX row]. The separate cloud Kzz range is 10^5-10^12 [tool]. Sect. 2.1: Kzz is one "which we assume to be
+   constant throughout the atmosphere for simplicity".
+   Which paper has the WASP-39b fit: this same paper, from pre-JWST HST/Spitzer data. Sect. 3.1: "8.61 -4.22 +3.68 for
+   WASP-39b" (chemistry Kzz). The 1-sigma range is about 10^4.4-10^12.3 [I]. In the same sentence, HD 209458b is 13.12
+   +1.39 -4.61 [tool]. Table 6 standard-disequilibrium chemistry Kzz [tool, the table was restructured by the fetch
+   tool, not copied]: HD 189733b 5.43 +5.90 -3.44, HD 97658b 6.92 +4.93 -4.61, GJ 436b 7.77, GJ 1214b 8.83.
+   HAT-P-11b chemistry Kzz 3.74 +2.67 -2.29 (Sect. 3.1, paraphrased by the tool).
+   Correction to my first draft: HAT-P-12b has no Kzz row in Table 6, so its value is unverified and dropped.
+   In the "same-Kzz" variant (one Kzz for both cloud and chemistry) the values reach 13.04 (HD 189733b), 12.53
+   (HD 97658b) and 14.07 (GJ 1214b) [tool].
+
+6. "A 2025 A&A WASP-107b retrieval study": IDENTIFIED as Konings, Heinke, Baeyens, Hakim, Christiaens & Decin 2025,
+   arXiv:2508.00177, A&A (URL aa54885-25). It uses VULCAN with constant Kzz.
+   - Kzz 1e6 to 1e10, constant with height: PARTLY WRONG. The forward GRID is 1e6-1e10: "We explored eddy diffusion
+     coefficients of 10^6, 10^7, 10^8, 10^9, and 10^10 cm2/s" and "We used a constant Kzz profile". The RETRIEVAL prior is
+     1e7-1e10: "with the exception of Kzz (10^7 to 10^10 cm2/s)" and "with the exception of log Kzz=6 (cgs) as we only
+     want to include quenched atmospheres".
+   - Convergence trouble at low Kzz: CONFIRMED IN A WEAKER FORM. "To fix individual convergence issues, we lowered
+     parameters atol and/or rtol" and "The above adjustments were especially necessary for models with low Kzz". The 1e6
+     models were dropped because "these atmospheres are not always quenched in our grid", not because the code failed.
+   - Results [tool]: Case 1 log Kzz 8.68 +0.56 -0.51; Case 3 7.18 +0.22 -0.13; Case 10 8.25 +0.64 -0.68; Case 2 near the
+     lower prior edge (below 10^7.5).
+
+7. "A 2026 20-planet VULCAN-grid population study": IDENTIFIED as Dubey et al., "Demographic inference in exoplanet
+   chemistry is shaped by retrieval assumptions", arXiv:2611.26548 (19 Nov 2026; local dubey.txt and dubey.pdf).
+   CONFIRMED: "Kzz (6 <= log10 Kzz <= 10 in steps of 1)". The text I read does not say whether Kzz is constant with
+   height.
+   Grid-retrieval Kzz posteriors, from the corner-plot labels in the Supplementary grid-retrieval figures (WASP-107b
+   Supp. Fig. 4, the others "Similar to Figure 6"). Each value was matched to its planet by PDF page; the minus signs on
+   the lower errors were lost in extraction:
+     at or near the 1e6 floor (below 1e7): WASP-39b 6.15 +0.20/0.10; WASP-15b 6.43 +0.39/0.30; WASP-127b 6.65 +0.49/0.39.
+     near the 1e10 ceiling: TOI-270d 9.91 +0.06/0.09; WASP-107b 9.72 +0.20/0.45; GJ 3470b 9.65 +0.25/0.62;
+       HD 189733b 9.53 +0.35/0.88.
+     others: HIP 67522b 9.10; TrES-4b 8.30; TOI-836c 8.14; GJ 1214b 8.12; WASP-121b 8.10; TOI-776c 8.03; WASP-17b 8.00;
+       WASP-80b 7.98; WASP-94Ab 7.98 +0.23/0.19; HAT-P-18b 7.69; HD 209458b 7.51; TOI-421b 7.35; K2-18b 7.29.
+   Several posteriors pile against both grid edges, so this paper constrains neither a 1e7 floor nor a 1e12 ceiling [I].
+
+8. "A 2025 re-analysis of 10 hot Jupiters": IDENTIFIED as Bardet, Changeat, Venot & Panek 2025, A&A 699, A342,
+   arXiv:2506.12806 (TauREx 3.1 + FRECKLL; HST WFC3 G141 only, not JWST). CONFIRMED for the prior. Table 1 [tool]:
+   Kzz, log mode, prior 10^6 : 10^14 cm2 s-1. Sect. 2.2: Kzz "given as a constant value in the present study". Reading
+   this as constant with height is [I]. I found no per-planet Kzz results in the result tables.
+
+9. Parmentier, Showman & Lian 2013, A&A, arXiv:1301.4522 (local parmentier13_kzz.txt). CONFIRMED (SI units).
+   Abstract: "Kzz = 5x10^4 / sqrt(Pbar) m2 s-1, valid from ~1 bar to a few ubar, can be used in 1D models of
+   HD 209458b". 5x10^4 m2/s = 5x10^8 cm2/s [I].
+
+10. Floors at 1e8 or higher, and fits outside 1e7-1e12 (not an exhaustive survey).
+   Chemistry Kzz grid or prior with floor >= 1e8, other than Sing et al. 2024: NONE FOUND. Checked:
+     - Tsai 2023: fixed profile.
+     - Welbanks 2024: 1e7-1e10.
+     - Beatty 2024: 1e7-1e10.
+     - Kawashima & Min 2021: 1e0-1e15.
+     - Konings 2025: grid 1e6, prior 1e7.
+     - Dubey 2026: 1e6-1e10.
+     - Bardet 2025: 1e6-1e14.
+     - Crossfield 2025: 1e5-1e9.
+     - Crouzet 2025 (HAT-P-12b): optimisation range 10^3-10^15, best fit 1.6x10^8, then passed to VULCAN.
+     - Barat 2026 (TOI-1130b, arXiv:2605.02036): grid "10^6, 10^10, and 10^13", best "Kzz =10^10".
+     - Canas et al. (TOI-5205b, arXiv:2502.06966): VULCAN at "Kzz = 10^6 and 10^9"; Kzz "remained unconstrained".
+     - HATS-6b GEMS paper (arXiv:2608.16990, local hats6.txt): VULCAN at "Kzz = 10^7 and 10^9", best 10^7, "the
+       difference in goodness of fit ... minimal".
+     - Dyrek 2024: chemistry models at "log10(Kzz, cgs) = 10", with a Kzz sensitivity panel; this is not a fit.
+     - Taylor et al. 2026 (HD 189733b, arXiv:2607.06491): synthetic tests at Kzz = 1e6, 1e8, 1e10, 1e12; it retrieves
+       quench pressures, not Kzz.
+     - Mukherjee et al. 2024: grid "eight values ... from 10^6 to 10^13", nominal 1e9. This is SECOND-HAND, from
+       Crossfield 2025's appendix; the paper was not opened.
+   Fits outside 1e7-1e12:
+     - Below 1e7 (JWST, VULCAN grid): Dubey 2026 WASP-39b 10^6.15, WASP-15b 10^6.43, WASP-127b 10^6.65. These sit at or
+       near that grid's 1e6 floor.
+     - At a 1e7 floor: Konings 2025 Case 2; HATS-6b best grid point 1e7; Beatty 2024 GJ 3470b "weak vertical mixing"
+       (reading it as at the floor is [I]).
+     - Pre-JWST (Kawashima & Min 2021, HST/Spitzer, errors of several dex): HD 209458b 10^13.12 above; HAT-P-11b 10^3.74,
+       HD 189733b 10^5.43 and HD 97658b 10^6.92 below [tool for the last three].
+     - Above 1e12, JWST era: none found for chemistry Kzz. Sing 2024's 10^11.6 is the highest.
+   Cloud Kzz (a different quantity, context only):
+     - Mukherjee et al. 2025, WASP-94Ab (arXiv:2505.10910): "log10(Kzz/cm2 s-1) = 11.73+-0.87".
+     - Radica et al. 2023, WASP-96b: Virga cloud grid "log10 Kzz ... (7, 9, 11)", which drops log Kzz = 5 as
+       "unphysically small".
+     - Dyrek 2024 cloud prior 10^5-10^13.
+
+MIRI LRS PUBLICATION STATUS
+---------------------------
+Search method:
+  - arXiv metadata searches, sorted newest first, for "HD 189733 b" JWST, "HAT-P-26", "HAT-P-1b", "HAT-P-1 b" and
+    "WASP-69". These match titles and abstracts only.
+  - The arXiv author listing for L. Alderson, through 4 Dec 2026.
+  - Web searches limited to ui.adsabs.harvard.edu. This is not a query of the ADS engine itself; that needs an API
+    token.
+  - Two general web searches.
+Supporting evidence: Binet et al. 2026, arXiv:2609.05264 (accepted ApJL). Its Table 1 is "Planets with published MIRI
+transmission spectra" (10 planets). Its Fig. 5 lists HD 189733 b, HAT-P-1 b and WASP-69 b among planets that "will be
+observed with MIRI in transit". The list is INCOMPLETE: Fig. 5 also shows HD 209458 b as unpublished, but Chubb et
+al., arXiv:2606.00177 (May 2026, local chubb.txt), presents "JWST MIRI/LRS transmission observations of HD 209458b".
+Program identities were checked against the STScI program PDFs.
+
+11. HD 189733b, program 2001 obs 1. The program is CONFIRMED: "Mineral clouds in the atmosphere of the hot Jupiter HD189733b",
+    Cycle 1 GO, PI Michiel Min, Obs 1 "MIRI Low Resolution Spectroscopy (1) HD-189733B". The observation date (Sept 2022)
+    was NOT checked. Published transmission spectrum: NOT FOUND.
+    arXiv:2407.15937 (Deming et al., MIRI MRS, accepted PASP) does use "one transit of HD 189733b", but from "program
+    1633, D. Deming is P.I.", observed 4/24/2023 (Table 1), with MRS and not LRS. Its main target is an R CMa eclipse,
+    and it defers "the transit spectrum of HD 189733b to a future paper". The notes are WRONG if they link it to
+    program 2001 or to LRS.
+
+12. HAT-P-26b, program 1177 obs 6. The program is CONFIRMED: "MIRI observations of transiting exoplanets", Cycle 1 GTO, PI Thomas
+    P. Greene, Obs 6 "HAT-P-26 b TRANS MIRI Low Resolution Spectroscopy". Published: NOT FOUND. Gressier et al. 2025
+    (arXiv:2509.16082; AJ 170, 292 per ADS) says the "full transmission spectrum including NIRISS SOSS, NIRSpec G395H,
+    and MIRI LRS (Alderson et al., in prep.) will be presented in forthcoming papers". There is no Alderson MIRI paper
+    on arXiv through Dec 2026.
+
+13. HAT-P-1b, program 2950 obs 1. The program is CONFIRMED: "Exploring sulfur dioxide in H/He-rich hot gas giant atmospheres", Cycle 2
+    GO, PI Rens Waters, Obs 1 "HAT-P-1b transit LRS" (the program also has HD 106315c and HAT-P-11b). Published: NOT FOUND.
+    The only JWST HAT-P-1 b paper found is Ashtari et al. 2026, arXiv:2608.28538 (NIRSpec G395H): "tentative evidence for
+    H2S (log10 B_H2S = 1.4)".
+
+14. WASP-69b, program 3712 obs 2. The program is CONFIRMED: "Warm Jupiters Dis-equilibrium and Thermo-chemistry in Transmission
+    Spectroscopy", Cycle 2 GO, PI Patricio E Cubillos, Obs 2 "MIRI Low Resolution Spectroscopy (1) WASP-69" (Obs 1 is
+    NIRSpec G395H). Published: NOT FOUND. The 2026 papers found are Wang et al., arXiv:2608.19756 (NIRISS SOSS only) and
+    Bangera et al., arXiv:2608.11881 (modelling).
+
+15. WASP-107b: Dyrek et al. 2024, Nature, arXiv:2311.12515 (local). "we report the 9sigma-detection of two fundamental
+    vibration bands of SO2, at 7.35 um and 8.69 um, in the transmission spectrum of WASP-107b using the Mid-Infrared
+    Instrument (MIRI)". Data: "PID 1280; P.I. P.O. Lagage", observed 19-20 Jan 2023, LRS SLITLESSPRISM. Welbanks et al.
+    2024 re-analysed the MIRI LRS together with NIRCam and HST: "SO2 (9sigma)". Sing 2024 (NIRSpec) detects SO2 near 4 um.
+    GJ 3470b: Beatty et al. 2024, arXiv:2406.04450 (accepted ApJL; local). CONFIRMED: SO2 near 4.1 um from NIRCam
+    F322W2+F444W, with archival HST and Spitzer.
+      Host Teff 3650+-50 K. This is the spectroscopic prior from Biddle et al. 2014, used in their SED fit; the paper
+      prints no fitted Teff.
+      Planet mass 11.2 Mearth (abstract), or "Mp = 11.1 +- 0.9 Mearth" from their fit, = 0.035 MJ [I]. The paper gives
+      Earth masses only.
+      "Teq =600 K" (citing Bonfils et al. 2012); the grid uses "the planetary equilibrium temperature - 653 K".
+    Other transiting planets with a published JWST sulfur-species claim (strength as the authors state it):
+      Stated as a detection or evidence:
+      - TOI-1130b: "SO2 (3.6sigma)". Barat et al. 2026, arXiv:2605.02036 (local).
+      - TOI-5205b: "robust detection of CH4 and H2S". Canas et al., arXiv:2502.06966 (local; accepted Jan 2026).
+      - WASP-15b: "evidence for absorption by SO2 and absorption at 4.9um, for which the current leading candidate is
+        OCS, albeit with several caveats". Kirk et al. 2025, MNRAS, arXiv:2410.08116.
+      - HAT-P-12b: H2S among species "significantly detected", but "only detected in multi-instrument retrievals"
+        (Heinke et al. 2026, A&A, local heinke.txt). Crouzet 2025 calls it "marginally detected using one data analysis
+        method".
+      - Kepler-12b: "evidence for H2S (ln B = 4.1)". Holmberg et al., draft dated 1 Dec 2026 (local kepler12.txt; arXiv id
+        not checked).
+      Tentative or weak:
+      - TOI-270d: Benneke et al. 2024, arXiv:2403.03325, "potential signatures of SO2 at 4.0um and CS2 at 4.6um";
+        Felix et al. 2025, arXiv:2504.13039, CS2/CS/H2CS models "statistically favored" but not separable from CH3Cl or
+        CH3F.
+      - HIP 67522b: "weak detections of H2S and SO2 (~2sigma)". Thao et al. 2024, arXiv:2409.16355.
+      - L 98-59 d: "possible presence of the sulfur-bearing species H2S and SO2". Banerjee et al. 2024, arXiv:2408.15707.
+      - TOI-421b: "Hints of SO2 and CO". Davenport et al. 2025, arXiv:2501.01498.
+      - WASP-96b: SO2 "moderate preference (ln B=2.69)". Radica et al. 2026 (local).
+      - WASP-94Ab: H2S "~2.5sigma". Ahrer et al. 2025, arXiv:2505.11224 (local).
+      - HAT-P-1b: H2S log10 B = 1.4 (Ashtari 2026).
+      - WASP-166b: SO2 "inconclusive support". Mayo et al., arXiv:2501.00609 (local).
+      - L 98-59 b: SO2. Named only (Bello-Arufe et al. 2025, cited as "Tentative indications" in trappist1c4.txt);
+        not opened.
+      Checked, with no sulfur species in the abstract: GJ 3090b (Ahrer et al. 2025a, arXiv:2504.20428) and TrES-4b (Meech
+      et al. 2025, arXiv:2503.24280), although Crossfield lists both among "tentative hints".
+      WASP-80b CS2 (Triantafillides et al. 2026, arXiv:2604.13168) is already on the list.
+
+WHAT THIS MEANS FOR A 1E7-1E12 PRIOR (only what the sources support)
+-------------------------------------------------------------------
+- JWST-era chemistry Kzz results INSIDE 1e7-1e12:
+  * WASP-107b: Welbanks 10^8.6; Sing 10^11.6 (0.4 dex below the top); Konings 10^7.2-10^8.7 by case; Dubey 10^9.7.
+  * HAT-P-12b: Crouzet 1.6e8.
+  * TOI-1130b: Barat 1e10.
+  * Dubey 2026: 17 of its 20 planets fall between 10^7.3 and 10^9.9.
+- OUTSIDE (below 1e7): Dubey 2026 WASP-39b 10^6.15, WASP-15b 10^6.43 and WASP-127b 10^6.65, each at or near that
+  grid's 1e6 floor. These are the only JWST-era chemistry fits found below 1e7.
+- At a 1e7 floor of their own prior: Konings Case 2, HATS-6b, and (my reading) GJ 3470b in Beatty. Dubey's GJ 3470b
+  instead sits near 1e10.
+- Pre-JWST: Kawashima & Min HD 209458b 10^13.1 lies above; HAT-P-11b, HD 189733b and HD 97658b lie below. The WASP-39b
+  1-sigma range crosses both edges. All carry errors of several dex.
+- No JWST-era chemistry fit found lies above 1e12. Several ceilings (1e10 in Welbanks, Beatty, Konings and Dubey) are
+  close to their posteriors: Dubey's TOI-270d 10^9.91 and WASP-107b 10^9.72 sit against a 1e10 ceiling, so those papers
+  cannot rule out higher values [I].
+- Fixed profiles (not constant with height, so the comparison is approximate) [I, arithmetic]:
+  * Tsai 2023: 5e7 at 5 bar, about 3.5e9 at 1 mbar, about 1.1e11 at 1 microbar.
+  * Parmentier 2013: 5e8 at 1 bar, 1.6e10 at 1 mbar, 5e11 at 1 microbar.
+- Grids and priors extending past the range:
+  * Below 1e7: Crossfield (1e5), Dubey (1e6), Konings grid (1e6), Bardet (1e6), Kawashima & Min (1e0), Barat (1e6),
+    Crouzet (1e3), TOI-5205b (1e6).
+  * Above 1e12: Sing (1e13), Bardet (1e14), Kawashima & Min (1e15), Barat (1e13), Crouzet (1e15), Mukherjee 2024 (1e13,
+    second-hand).
+- Sing 2024 is the only grid found whose floor (1e11) is above 1e8.

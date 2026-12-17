@@ -8,12 +8,15 @@ results and review findings in `notes.md`.
 1. **Add every planet with a published JWST sulfur detection, even where it breaks a cut?** Today that adds
    WASP-107b (fails the spot rule at 5.2 sigma) and GJ 3470b (M dwarf host, 0.044 MJ, 594 K). The rule would
    be written in advance, and each broken cut stated as a limitation. My recommendation: keep the 13 as the
-   main sample and fit these two as a labelled second set, with results given with and without them.
+   main sample and fit these two as a labelled second set, with results given with and without them. The
+   rule needs a threshold: published H2S claims would also bring in TOI-5205b and Kepler-12b (`notes.md`
+   "Kzz prior range, sulfur detections and unpublished MIRI visits").
 2. **Kzz prior: keep 1e7-1e12 cm^2/s, or raise the floor to 1e8?** Plan: code the cold check's second solve
    first (item 7). If the weak-mixing rows then solve, keep the range; if they stay lost, raise the floor and
-   say it is for convergence. The check of what published fits use is running.
+   say it is for convergence. Checked in the papers: no published fit has a floor at 1e8, none lies above
+   1e12, and one grid study puts WASP-39b and WASP-15b near 1e6. My recommendation: keep 1e7-1e12.
 3. **Emails for unpublished MIRI visits of sample planets** (HD 189733b 2001/1, HAT-P-26b 1177/6, HAT-P-1b
-   2950/1): yours to send. Whether each is still unpublished is being checked.
+   2950/1): yours to send. No published spectrum of any of the three was found on arXiv.
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,

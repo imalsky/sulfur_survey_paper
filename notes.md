@@ -2060,6 +2060,36 @@ transfer, sampled everywhere, or other.
 - A hierarchical model if a trend is searched for. Not adopted for now.
 - One line of the comments was cut off. Not pursued.
 
+#### Kzz prior range, sulfur detections and unpublished MIRI visits (a review's claims, checked in the papers)
+
+Record: `records/planet_selection/kzz_miri_check/report.txt` (each claim with the passage read). Two values
+were read again here in the papers' text (Sing et al. 2024; Welbanks et al. 2024) [M]; the rest are the check's
+readings [I].
+
+- Published Kzz grids and priors are as the review listed, with one correction: the WASP-107b study of Konings
+  et al. 2025 has a grid of 1e6-1e10 but a retrieval prior of 1e7-1e10. REAL.
+  - Sing et al. 2024 (WASP-107b): 10^11.6 +- 0.1, grid 1e11-1e13. Welbanks et al. 2024 (same planet): 10^8.62,
+    prior 1e7-1e10. Tsai et al. 2023: 5e7 (5 bar / P)^0.5, times and divided by 10. Parmentier et al. 2013:
+    5e8 / sqrt(P in bar) cm^2/s. Crossfield et al. 2025: three values, 1e5, 1e7, 1e9. Kawashima and Min 2021:
+    prior 1e0-1e15. Bardet et al. 2025: 1e6-1e14. Dubey et al. 2026 (20 planets): grid 1e6-1e10.
+- No chemistry fit found has a floor at 1e8 or above, other than Sing et al. (1e11). REAL: a 1e8 floor would
+  have no precedent and would have to be stated as a convergence choice.
+- JWST-era fits against our 1e7-1e12 prior: none above it. Below it, only three planets of Dubey et al. (WASP-39b
+  10^6.15, WASP-15b 10^6.43, WASP-127b 10^6.65), each at that grid's own floor. Two of them are in our sample.
+  REAL, and it argues against raising the floor: OPEN with the maintainer (`todo.md`).
+- Crossfield et al. 2025: SO2 depends weakly on Kzz only above about 600 K; the shoreline needs a metallicity
+  of 10 x solar or more as well; four planets have clear SO2 (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b). REAL.
+- Kzz convergence trouble at low Kzz in Konings et al. 2025: they lowered tolerances for single models. REAL.
+- The MIRI LRS visits of HD 189733b (2001/1), HAT-P-26b (1177/6), HAT-P-1b (2950/1) and WASP-69b (3712/2): no
+  published transmission spectrum found on arXiv through December 2026. The HD 189733b transit of Deming et
+  al. 2024 is an MRS visit of program 1633, not this one. SETTLED as unpublished; the search is not exhaustive.
+- Other published JWST sulfur claims found beyond the review's list: TOI-1130b (SO2, 3.6 sigma; in the sample),
+  WASP-15b (SO2 evidence; in the sample), HAT-P-12b (H2S in Heinke et al. 2026; in the sample), TOI-5205b
+  (H2S), Kepler-12b (H2S evidence). REAL: a rule "every planet with a published JWST sulfur detection" needs a
+  stated threshold, or it also brings in TOI-5205b and Kepler-12b. OPEN with the maintainer (`todo.md`).
+- GJ 3470b (Beatty et al. 2024): 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650 K, Teq 600 K. REAL: the review
+  had 0.044 MJ and 594 K (the Archive composite values were not checked here).
+
 ### Outside reviews: findings of our own work that are still open
 
 - Durable Stage 3 and fit provenance: todo.md item 15. `.downloaded` touched before `.staged`: no todo item.
