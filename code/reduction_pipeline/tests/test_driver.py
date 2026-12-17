@@ -61,6 +61,8 @@ def test_step_sigma_scores_a_jump_and_not_a_trend():
     assert abs(int(np.nanargmax(sigma)) - EVENT) <= 2
     # At the jump itself a jump of J sigma_pt scores J / sqrt(5 / W), within the noise of the medians.
     assert sigma[EVENT] == pytest.approx(jump / np.sqrt(5.0 / white_fit.SCREEN_WINDOW), rel=0.2)
+    with pytest.raises(ValueError, match="no point-to-point scatter"):  # a flat series has no significance
+        white_fit.step_sigma(trend)
 
 
 def test_tilt_screen_stops_on_an_unlisted_step_only(tmp_path):

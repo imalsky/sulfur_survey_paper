@@ -418,8 +418,8 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
     `todo.md` item 14. (The edge-join test that passed with the join removed is fixed.)
   - **`.downloaded` is touched before `.staged`** where Stage 3 is kept (`queue.sh:135`, one `touch` of both), so
     in that short window a lane could start Stage 1 without raw files [M, code read]. No `todo.md` item.
-  - **`step_sigma` has no check that the point-to-point scatter is above 0**, so a flat series gives NaN or inf
-    (`white_fit.py:57`) [M, code read]. No `todo.md` item.
+  - **`step_sigma` had no check that the point-to-point scatter is above 0**, so a flat series gave NaN or inf.
+    Fixed: it refuses such a series, with a test.
   - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
     (`code/reduction_pipeline/manifest.py:36-40`) [M, code read]: the scales differ by up to about 10 min [E: the
     barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
@@ -1802,8 +1802,8 @@ Contents from each record's page or description only [I].
 - Integration 270 partly affected (+1189/+978 ppm); masking it moved depths +13.3/+10.5 ppm [I]. REAL and fixed:
   three integrations removed (`7ed5379`).
 - WASP-39b spectra without the tilt step are 379/347 ppm shallower [I]: evidence that the step matters.
-- Zero point-to-point MAD gives NaN or inf. REAL and open, no todo item: `step_sigma` still has no check that
-  sigma_pt > 0 (white_fit.py:57-60 [M, code]).
+- Zero point-to-point MAD gives NaN or inf. REAL and fixed: `step_sigma` refuses a series with no
+  point-to-point scatter, with a test.
 - The seed sets only emcee's start positions, not its moves [I]. REAL and open: todo.md item 14; a repeat of
   WASP-15b Stage 5 differs by up to 4.2/5.6 ppm, 0.08 bin errors [M, commit `89779f5`].
 
@@ -2249,8 +2249,7 @@ readings [I].
   kept chains of the ten visits are finite; the edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code; ramp rule and crossing masks: todo.md item 1.
 - Correlated-noise ratio not computed by the driver, while the docs say it is listed: todo.md item 15.
-- `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion; no sigma_pt > 0
-  check in `step_sigma`: no todo item.
+- `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion: no todo item.
 - TOI-1130b exposure boundaries unchecked by the current screens: todo.md item 15.
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
 - Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)

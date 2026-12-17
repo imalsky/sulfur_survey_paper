@@ -55,6 +55,8 @@ def step_sigma(series: np.ndarray) -> np.ndarray:
                          f"finite; check Stage 3 and the white-light fit")
     out = np.full(series.size, np.nan)
     sigma_pt = 1.4826 * np.median(np.abs(np.diff(series) - np.median(np.diff(series)))) / np.sqrt(2.0)
+    if not sigma_pt > 0:  # a flat series would give nan or inf, and a nan passes every limit
+        raise ValueError("the screened series has no point-to-point scatter; check Stage 3 and the white-light fit")
     for i in range(2 * w, series.size - 2 * w + 1):
         mm2, mm1, m0, m1 = (np.median(series[i + k * w:i + (k + 1) * w]) for k in (-2, -1, 0, 1))
         out[i] = abs(1.5 * (m0 - mm1) - 0.5 * (m1 - mm2)) / (sigma_pt * np.sqrt(5.0 / w))
