@@ -81,6 +81,9 @@ show the named fixes].
   now taken from the rows of the visit's mode only, with a test. The manifest is unchanged.
 - **The white-light BIC took an error of 0** [M, CONFIRMED in memory]: a zero `lcerr` gave a NaN BIC, and the NaN
   comparison kept the linear baseline silently. It now refuses such a table, with a test.
+- **`methods.md` said the MIRI 5-12 um spectrum is shown**, while the driver bins only 5-10 um. The maintainer
+  chose 5-10 um; `methods.md` and `extensive_methods.md` now say Stage 3 extracts the full range and only 5-10 um
+  is fitted and reported.
 
 ## Driver and spec builder: open
 
@@ -146,8 +149,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
   builder is told.
-- **The MIRI driver writes no spectrum past 10 um** (`fit_band_um` [5, 10]), while `methods.md` "Data" asks for the
-  5-12 um spectrum to be shown. A reporting arm, or a methods correction, is owed.
 - **The MIRI driver fits with emcee after least squares at tolerance 1e-6**; the pilot passed on least squares at
   1e-8, and 1e-6 stopped up to 110 ppm short there [M, `notes.md` "MIRI pilot"].
 - **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations

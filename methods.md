@@ -135,7 +135,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
   abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
   fits it, ours included.
-  - The 5-12 um spectrum is still extracted and shown.
+  - Stage 3 extracts the full range; only bins inside 5-10 um are fitted and reported.
   - The range is extended only for every planet at once, after the checks in `extensive_methods.md`
     "MIRI LRS past 10 um".
 - **The NIRSpec recipe is one published reduction: the BOWIE-ALIGN Eureka! reduction of WASP-15b** (Kirk et al.

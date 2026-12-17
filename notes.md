@@ -1684,8 +1684,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   log].
 - **17295045**, Schleich et al. 2025 (folder name), WASP-39b PRISM: Eureka! S1-S6 with fit priors and products of
   every stage (293 channels, chains, logs), a Stage 1 pixel mask (`nirspec_SUB512_mask.dat`) and the Stage 4
-  flagged-column list. Only control files, logs and Stage 6 are unpacked (stage archives 17 GB). The PRISM
-  baseline; rung 0 in `records/reduction_checks/baseline_prism/` [M].
+  flagged-column list. Only control files, logs and Stage 6 are unpacked; the 17 GB of stage archives were
+  deleted once PRISM was dropped (the scripts in `records/reduction_checks/baseline_prism/` need them again from
+  Zenodo). The PRISM baseline; rung 0 there [M].
 - **10055845**, Powell et al. 2024 (folder name), WASP-39b MIRI LRS: Eureka! S1-S6 with fit priors; white and
   28-channel light curves of Eureka!, Tiberius and SPARTA; spectra; background models. No Stage 3 spectra, no
   chains. The MIRI baseline; work in `records/reduction_checks/baseline_miri/` [M].

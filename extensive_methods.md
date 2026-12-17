@@ -601,8 +601,9 @@
   It lists ten tests (background, aperture, ramp, groups, EMI, odd and even rows, bin origin, shadowed region,
   injection, band contrasts) to pass on all three visits before the range is extended.
 - **Rule (decided by the maintainer).** MIRI LRS bins enter a fit only if they lie wholly inside 5.0-10.0 um, for
-  every planet. The 5-12 um spectrum is still extracted and reported. The range is extended only for every planet
-  at once, after the audit's ten tests pass on every MIRI visit.
+  every planet. Stage 3 still extracts the full range, but only 5-10 um is binned, fitted and reported (decided
+  by the maintainer). The range is extended only for every planet at once, after the audit's ten tests pass on
+  every MIRI visit.
   - Passing means, by the audit: injected smooth and stepped spectra come back with no step made by the
     reduction; the spectrum agrees with the published ones after one overall offset; the bins past 10 um stay
     stable under the changes the tests make; their residual noise matches the quoted errors. A poor fit of an
