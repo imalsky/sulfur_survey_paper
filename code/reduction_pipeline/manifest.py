@@ -64,7 +64,8 @@ def main() -> None:
             bad.append(name)
     for x in table.get("excluded", []):
         start, end, filters = visit_window(rows, x["program"], x["obs"])
-        t = table[x["planet"]]
+        # the ephemeris of the planet's first table (a G395 table is named by the planet, a NIRCam or MIRI one by visit)
+        t = next(v for k, v in table.items() if k not in ("defaults", "excluded") and v.get("planet", k) == x["planet"])
         mid_bjd = 0.5 * (start + end) + BJD_MINUS_MJD
         epoch = round((mid_bjd - t["t0_bjd"]) / t["period"])
         out.append({"planet": x["planet"], "program": x["program"], "obs": x["obs"], "mast_filters": filters,
