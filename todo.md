@@ -116,10 +116,9 @@ pass bar. The retrieval files of the removed planets are deleted.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
-17. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
-    WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). The launcher now exports and
-    compares each run. Running on the refitted WASP-166b: +1000 ppm, the sloped table with two features, the
-    unchanged-orbit fit, WASP-15b.
+17. **Injection into the raw ramps** (an outside review): on WASP-166b a flat +200 ppm, a flat +1000 ppm and a
+    sloped table with two features all return within 2 ppm and 1 ppm/um, also with the unchanged orbit
+    (`notes.md` "Injection into the raw ramps"). Owed: WASP-15b (running).
 18. **The planet mass as a sampled parameter** (decided): a normal prior at the most precise published mass
     with its error, for all 13 planets. Owed: the gravity of the chemistry and of the radiative transfer must
     both follow the sampled mass (today's switch moves the radiative transfer only), the spec builder, a

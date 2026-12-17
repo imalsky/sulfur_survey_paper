@@ -1486,9 +1486,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - What it tests: the response of the recovered depth to a change of the true depth (background dilution,
     non-linearity, flux-dependent extraction losses, clipping, detrending that eats a transit). What it cannot
     see: any bias common to both runs, which cancels. A 1 % dilution would lose only 2 ppm of 200.
-  - Owed (`todo.md`): a flat +1000 ppm, the sloped table with two features, the fit with the unchanged
-    orbit, and WASP-15b; all after the limb-darkening change, since the injected law must be the fitted one.
-  - Verdict: WORKED so far (one visit, one table).
+  - Second set (WASP-166b after the limb-darkening refit, driver at `fb124ad`, three runs from one new
+    download; `results/w166_flat1000_*`, `results/w166_structured_*`). Limits: 10 ppm in the offset and in
+    each feature, 5 ppm/um in the slope.
+    - The unchanged visit again returns the production spectrum and orbit exactly (the spectrum files are
+      identical).
+    - A flat +1000 ppm returns +1001.0 ppm: offset +1.0 +- 0.2 ppm, slope -0.5 +- 0.3 ppm/um, scatter of the
+      bins 1.7 ppm, largest 5.4 ppm. The white-light depth rises by 1002.2 ppm.
+    - The sloped table (9.7 to 225.3 ppm, a slope of 50 ppm/um with features of 75 ppm at 4.05 um and 150 ppm
+      at 4.30 um): offset +0.3 +- 0.2 ppm, slope -0.1 +- 0.3 ppm/um, feature amplitudes 1.010 +- 0.015 and
+      0.992 +- 0.006 of the injected ones.
+    - Channel fits repeated with the orbit of the unchanged run: flat +1000 ppm gives offset -0.8 +- 0.2 ppm
+      and slope -0.4 +- 0.3 ppm/um; the sloped table gives offset -0.1 +- 0.2 ppm, slope +0.3 +- 0.3 ppm/um
+      and amplitudes 1.000 +- 0.015 and 0.995 +- 0.006. So the refitted orbit moves a recovered depth by under
+      2 ppm.
+  - Owed (`todo.md`): WASP-15b (G395H, both detectors), running.
+  - Verdict: WORKED on WASP-166b (G395M): every injected change returns within 2 ppm and 1 ppm/um.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
