@@ -680,12 +680,16 @@ def main(want: list[str]) -> None:
     mass = _table("mass_most_precise.csv", "pl_name")
     uvt = _table("uv_assignment.csv", "host")
     ars = _table("ars/ars_most_precise.csv", "pl_name")
+    unknown = sorted(set(want) - {p["case"] for p in PLANETS})
+    if unknown:
+        raise SystemExit(f"unknown case(s) {unknown}; the cases are the `case` names in planets.py")
     refused = []
     for p in PLANETS:
         if not want or p["case"] in want:
             refused += build(p, comp, mass, ars, uvt)
     if refused:
         print("NOT BUILT:\n  " + "\n  ".join(refused))
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

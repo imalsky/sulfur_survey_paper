@@ -265,3 +265,12 @@ def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey: Surv
     with pytest.raises(ValueError, match=r"MIRI_LRS\.csv"):
         b.build(planet, *tables)
     assert written(repo) == []
+
+
+def test_the_chemistry_template_has_every_key_vulcan3_requires() -> None:
+    """vulcan3 refuses a configuration that omits any key of its default.yaml."""
+    yaml = pytest.importorskip("yaml")
+    vulcan3 = pytest.importorskip("vulcan3")
+    default = yaml.safe_load((Path(vulcan3.__file__).parent / "configs/default.yaml").read_text())
+    template = yaml.safe_load((Path(b.__file__).parent / "vulcan_template.yaml").read_text())
+    assert sorted(set(default) - set(template)) == []

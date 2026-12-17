@@ -1029,8 +1029,9 @@ measured; the HAT-P-30b file has 10).
     outside review, not re-measured].
   - A product left with one bin is refused, because the retrieval reads two or more.
 - An in-house spectrum enters a case only when its `compare.json` lists it as a science file, records a passed
-  comparison, and records the reduction driver's current Stage 1-3 revision. If not, the case is refused by
-  name and none of its files is written.
+  comparison (or each failed check has a row of `data/inhouse_reductions/accepted_comparisons.csv` naming
+  the commit of that same `compare.json`), and records the reduction driver's current Stage 1-3 revision. If not, the case is refused by
+  name, none of its files is written, and the builder exits non-zero.
 - A case is also refused when a file it would write is a published reference of the pass bar (`targets.toml`).
 - A case with a Mie cloud keeps it only when a MIRI bin is fitted.
 - The blue edge is 1.02 um for every fit. An edge at 1.6 um would lose the 1.15 and 1.4 um water bands and the
@@ -1080,7 +1081,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 10. **Power-law cloud** (every planet): log10 kappa from -7 to 1 at 3.5 um, slope 0-6.
 11. **Mie cloud** (fits with MIRI): log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5.
 12. **Offsets:** +-600 ppm per group, integrated out. Measured JWST offsets reach 282-482 ppm.
-13. **Mass:** fixed.
+13. **Mass:** sampled, with a normal prior at the published value and error (`methods.md`).
 
 ### Chemistry, radiative transfer, temperature
 
