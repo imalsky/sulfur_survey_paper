@@ -3,7 +3,9 @@
 usage: white_fit.py TARGET
 
 Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-transit time, a/R*, inclination,
-Rp/R*, a linear baseline and an error multiplier. Fixed: the period, a circular orbit and the quadratic limb
+Rp/R*, a linear baseline and an error multiplier. Each detector is fitted twice, with and without an exponential
+ramp; the ramp is kept where it lowers the BIC by more than RAMP_BIC_MARGIN, with its orbit and its rate, which
+the channels hold fixed. Fixed: the period, a circular orbit and the quadratic limb
 darkening of the Stage 4 white-light ExoTiC-LD values. The fit is Eureka!'s own white-light fit (its
 'white_fixed' parameters), run on the Stage 4 science light curves with every spectroscopic channel skipped.
 
@@ -24,8 +26,8 @@ import numpy as np
 import pandas as pd
 from astropy.table import Table
 
-from reduce import (DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, chain_over_tau, detectors, lc_file, load_settings,
-                    newest_dir, render_s5, topdir_of)
+from reduce import (DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, RAMP_RATE_START, chain_over_tau, detectors, lc_file,
+                    load_settings, newest_dir, render_s5, topdir_of)
 
 DAY_PER_HOUR = 1.0 / 24.0
 BJD_MINUS_BMJD = 2400000.5
@@ -42,6 +44,21 @@ WIDTH_SIGMA = 8.0
 # read above 7 (records/reduction_checks/screens/). The papers find events by looking at these same series and fit
 # a step only where they name one, so a stop here is a look, never an automatic step (extensive_methods.md).
 RESIDUAL_SIGMA = 7.0
+RAMP_BIC_MARGIN = 10.0  # BIC drop that adds the ramp, the same for every visit (ours; extensive_methods.md)
+FITS = {"white": None, "white_ramp": {"r1": RAMP_RATE_START, "free": True}}  # Stage 5 tag: the ramp of that fit
+
+
+def white_bic(run_dir: str, scatter_mult: float, nfree: int) -> float:
+    """BIC of one white-light fit from its saved table: Gaussian errors of lcerr x scatter_mult, masked points out."""
+    found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
+    if len(found) != 1:
+        raise FileNotFoundError(f"expected one white-light table in {run_dir}, found {found}")
+    table = Table.read(found[0], format="ascii.ecsv")
+    resid = np.ma.filled(np.ma.asarray(table["lcdata"] - table["model"], dtype=np.float64), np.nan)
+    err = np.ma.filled(np.ma.asarray(table["lcerr"], dtype=np.float64), np.nan) * scatter_mult
+    kept = np.isfinite(resid) & np.isfinite(err)
+    chi2 = np.sum((resid[kept] / err[kept]) ** 2 + np.log(2.0 * np.pi * err[kept] ** 2))
+    return float(chi2 + nfree * np.log(np.count_nonzero(kept)))
 
 
 def step_sigma(series: np.ndarray) -> np.ndarray:
@@ -137,10 +154,11 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
     return fit, sizes
 
 
-def read_white(s: dict, topdir, fit: dict) -> dict:
-    """One detector's white-light result, checked against the catalogue radius, the prior bounds and the chain."""
+def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
+    """One detector's white-light result and its folder, checked against the catalogue radius, the prior bounds
+    and the chain."""
     det = s["detector"]
-    run = glob.glob(str(topdir / det / "Stage5_white" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
+    run = glob.glob(str(topdir / det / f"Stage5_{tag}" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
     if len(run) != 1:
         raise FileNotFoundError(f"expected one white-light result for {det}, found {run}")
     table = pd.read_csv(run[0]).set_index("Parameter")
@@ -159,14 +177,26 @@ def read_white(s: dict, topdir, fit: dict) -> dict:
     if ratio < MIN_CHAIN_OVER_TAU:
         raise ValueError(f"{s['target']} {det}: the white-light chain is {ratio:.0f} autocorrelation times long, "
                          f"below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
-    residual = residual_screen(os.path.dirname(run[0]), det, fit["time_offset"])
+    bic = white_bic(os.path.dirname(run[0]), est["scatter_mult"]["median"], len(est))
     return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
             "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": est["inc"]["median"], "rp": rp,
             "scatter_mult": est["scatter_mult"]["median"],
             "steps": [est[f"step{i}"]["median"] for i in range(len(s["tilt_events"]))],
-            "chain_over_tau": ratio, "residual_step": residual, "estimates": est,
+            "chain_over_tau": ratio, "bic": bic, "estimates": est,
             "priors": {"t0_bmjd": [fit["t0_lo"] + fit["time_offset"], fit["t0_hi"] + fit["time_offset"]],
-                       "a_rs": [fit["a_lo"], fit["a_hi"]], "inc": [fit["inc_lo"], fit["inc_hi"]]}}
+                       "a_rs": [fit["a_lo"], fit["a_hi"]], "inc": [fit["inc_lo"], fit["inc_hi"]]},
+            }, os.path.dirname(run[0])
+
+
+def choose_baseline(s: dict, topdir, fit: dict) -> dict:
+    """The white-light result of the fit with the lower BIC, screened for steps, with the baseline choice."""
+    (lin, lin_dir), (ramp, ramp_dir) = (read_white(s, topdir, fit, tag) for tag in FITS)
+    use_ramp = ramp["bic"] < lin["bic"] - RAMP_BIC_MARGIN
+    out, run_dir = (ramp, ramp_dir) if use_ramp else (lin, lin_dir)
+    out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"])
+    out["baseline"] = {"ramp": use_ramp, "bic_linear": lin["bic"], "bic_ramp": ramp["bic"],
+                       "r0": ramp["estimates"]["r0"]["median"], "r1": ramp["estimates"]["r1"]["median"]}
+    return out
 
 
 def main() -> None:
@@ -174,7 +204,7 @@ def main() -> None:
     topdir = topdir_of(target)
     dets = detectors(target)
     settings = {d: load_settings(target, d) for d in dets}
-    old = [str(topdir / d / "Stage5_white") for d in dets if (topdir / d / "Stage5_white").exists()]
+    old = [str(topdir / d / f"Stage5_{tag}") for d in dets for tag in FITS if (topdir / d / f"Stage5_{tag}").exists()]
     if old:
         raise FileExistsError(f"earlier white-light output {old} would mix with this run's; move it aside first")
     screen = {d: tilt_screen(topdir, d, settings[d]["tilt_events"], settings[d]["stage3_revision"]) for d in dets}
@@ -185,16 +215,19 @@ def main() -> None:
         s = settings[d]
         fits[d], sizes = white_start(s, topdir)
         nch = len(np.atleast_2d(np.loadtxt(topdir / d / "bins_sci.txt")))
-        ecf_dir = render_s5(s, topdir, "sci", "white", list(range(nch)), fits[d], sizes)
-        with open(topdir / "logs" / f"white_{d}.log", "w") as log:
-            procs[d] = subprocess.Popen(["taskset", "-c", str(cpus[k % len(cpus)]), sys.executable, "-I",
-                                         str(DRIVER / "reduce.py"), "s5chunk", str(ecf_dir), s["label"], str(SEED)],
-                                        stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, **ONE_THREAD))
+        for j, (tag, ramp) in enumerate(FITS.items()):
+            ecf_dir = render_s5(s, topdir, "sci", tag, list(range(nch)), dict(fits[d], ramp=ramp), sizes)
+            with open(topdir / "logs" / f"{tag}_{d}.log", "w") as log:
+                cpu = str(cpus[(len(FITS) * k + j) % len(cpus)])
+                cmd = ["taskset", "-c", cpu, sys.executable, "-I", str(DRIVER / "reduce.py"), "s5chunk", str(ecf_dir),
+                       s["label"], str(SEED)]
+                procs[d, tag] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
+                                                 env=dict(os.environ, **ONE_THREAD))
     failed = [d for d, p in procs.items() if p.wait() != 0]
     if failed:
         raise RuntimeError(f"white-light fit of {failed} failed; see {topdir / 'logs'}")
     s0 = settings[dets[0]]
-    out = {"target": target, "detectors": {d: read_white(settings[d], topdir, fits[d]) for d in dets},
+    out = {"target": target, "detectors": {d: choose_baseline(settings[d], topdir, fits[d]) for d in dets},
            "tilt_events": s0["tilt_events"], "tilt_screen": screen,
            "sampler": {"nwalkers": s0["nwalkers"], "nsteps": s0["nsteps"], "nburn": s0["nburn"], "seed": SEED}}
     (topdir / "orbit.json").write_text(json.dumps(out, indent=1))

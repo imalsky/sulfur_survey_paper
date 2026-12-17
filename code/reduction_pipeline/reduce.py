@@ -60,6 +60,13 @@ TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, s
 DO_NOT_USE = 1  # the jwst data-quality bit
 TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
+SECONDS_PER_DAY = 86400.0
+# Exponential ramp 1 + r0 exp(-r1 t) (Eureka! expramp, t in days from the first kept integration). r0 is a fraction
+# of the flux; r1 a rate in 1/day: 1 to 500/day is a time scale of 1 day down to 3 minutes, which brackets the
+# settling ramps of MIRI LRS (tens of minutes) and the slow NIRSpec settling of hours. The start values are inside.
+RAMP_AMP_BOUND = 0.05
+RAMP_RATE_MIN, RAMP_RATE_MAX = 1.0, 500.0
+RAMP_AMP_START, RAMP_RATE_START = 1e-4, 30.0
 EUREKA_VERSION_REPAIRED = "1.4"  # the release the two Stage 3 repairs were checked against
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
@@ -428,8 +435,11 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
 
     fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
-    time_offset, rp_start and the chain length. step_sizes are the start values of the flux step of each tilt
-    event in targets.toml: each event is one step at its first integration, and its integrations are removed.
+    time_offset, rp_start, and `ramp`: None, or the exponential ramp's rate r1 and whether it is free (the
+    white-light pass) or fixed (the channels, at the white-light value; its amplitude r0 is always free).
+    step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
+    at its first integration, and its integrations are removed. The start trim (`start_trim_s`, elapsed time from
+    the first integration) and the spot-crossing windows (`spot_windows`, BMJD_TDB) are removed too.
     """
     import h5py
 
@@ -439,18 +449,34 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     events = s["tilt_events"]
     if len(step_sizes) != len(events):
         raise ValueError(f"{det}: {len(step_sizes)} step sizes for {len(events)} tilt events in targets.toml")
+    if events and s["start_trim_s"] > 0:  # Eureka!'s step time counts from the first kept integration
+        raise ValueError(f"{det}: a start trim with tilt events would move every step time; set one of them to none")
+    with h5py.File(lc_file(topdir, det, variant), "r") as f:
+        t = np.asarray(f["time"][:], dtype=np.float64)
+    clips = [[e["first_integration"], e["first_integration"] + e["n_removed"]] for e in events]
+    n_trim = int(np.count_nonzero(t - t[0] < s["start_trim_s"] / SECONDS_PER_DAY))
+    if s["start_trim_s"] > 0:
+        clips.append([0, n_trim])
+    for w in s["spot_windows"]:
+        inside = np.flatnonzero((t >= w["start_bmjd"]) & (t <= w["end_bmjd"]))
+        if inside.size == 0:
+            raise ValueError(f"{det}: spot window {w} holds no integration of the light curve; check its BMJD_TDB")
+        clips.append([int(inside[0]), int(inside[-1]) + 1])
+    ramp = fit["ramp"]
+    funcs = ["batman_tr", "polynomial"] + (["expramp"] if ramp else []) + (["step"] if events else [])
     values = dict(s, **fit, topdir=str(topdir) + "/", ncpu_fit=1, fit_par="./S5_fit_par.epf",
                   inputdir=newest_dir(topdir, det, f"Stage4_{variant}"), outputdir=f"{det}/Stage5_{tag}/",
-                  run_myfuncs="[batman_tr,polynomial,step]" if events else "[batman_tr,polynomial]",
-                  manual_clip=str([[e["first_integration"], e["first_integration"] + e["n_removed"]]
-                                   for e in events]) if events else "None")
+                  run_myfuncs="[" + ",".join(funcs) + "]", manual_clip=str(clips) if clips else "None")
     text = string.Template((TEMPLATES / s["template_set"] / "S5.ecf").read_text()).substitute(values)
     text += f"\nskip_channels {skip}\n"
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
     epf = string.Template((TEMPLATES / s["template_set"] / "S5.epf").read_text()).substitute(values)
+    if ramp:
+        ptype = "'free'" if ramp["free"] else "'fixed'"
+        epf += ("\n# Exponential ramp, chosen by the white-light BIC (white_fit.py); rate fixed in the channels.\n"
+                f"r0           {RAMP_AMP_START}   'free'   {-RAMP_AMP_BOUND}   {RAMP_AMP_BOUND}   U\n"
+                f"r1           {ramp['r1']:.6e}   {ptype}   {RAMP_RATE_MIN}   {RAMP_RATE_MAX}   U\n")
     if events:
-        with h5py.File(lc_file(topdir, det, variant), "r") as f:
-            t = np.asarray(f["time"][:], dtype=np.float64)
         epf += "\n# Tilt events (targets.toml): a flux step from the first listed integration on, its size free.\n"
         for i, (e, size) in enumerate(zip(events, step_sizes)):
             # Eureka!'s step time counts from the light curve's first integration. The event's integrations are
@@ -464,7 +490,12 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
 def channel_fit(s: dict, orbit: dict) -> dict:
     """The parameter-file values of a channel fit: the orbit fixed at this detector's white-light fit."""
     o = orbit["detectors"][s["detector"]]
-    return {"orbit_ptype": "'fixed'", "time_offset": o["time_offset"], "t0_rel": o["t0_bmjd"] - o["time_offset"],
+    if "baseline" not in o:
+        raise KeyError(f"{s['target']} {s['detector']}: orbit.json has no baseline choice (made before the ramp "
+                       "test); rerun white_fit.py")
+    ramp = {"r1": o["baseline"]["r1"], "free": False} if o["baseline"]["ramp"] else None
+    return {"ramp": ramp,
+            "orbit_ptype": "'fixed'", "time_offset": o["time_offset"], "t0_rel": o["t0_bmjd"] - o["time_offset"],
             "t0_lo": 0, "t0_hi": 10, "inc_value": o["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": o["a_rs"],
             "a_lo": 1, "a_hi": 100, "rp_start": o["rp"]}
 

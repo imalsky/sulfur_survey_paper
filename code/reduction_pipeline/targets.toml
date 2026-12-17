@@ -19,6 +19,7 @@ nwalkers = 50
 nsteps = 3000                # walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's
 nburn = 1000
 tilt_events = []
+spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
 a_lo_frac = 0.6
 a_hi_frac = 1.4
 inc_lo = 75.0
@@ -33,12 +34,14 @@ ld_mode = "JWST_NIRSpec_G395H"
 template_set = "nirspec"
 stage3_revision = 4
 eureka_repairs = true
+start_trim_s = 0             # elapsed time removed from the start of the light curve; none on G395 (as published)
 
 [defaults.G395M]
 ld_mode = "JWST_NIRSpec_G395M"
 template_set = "nirspec"
 stage3_revision = 4
 eureka_repairs = true
+start_trim_s = 0
 
 [defaults.G395H.nrs1]
 xwindow = [600, 2040]

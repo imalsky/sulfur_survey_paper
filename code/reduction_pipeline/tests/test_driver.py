@@ -46,7 +46,8 @@ def settings(events: list) -> dict:
     return {"detector": "nrs1", "label": "test_nrs1", "target": "Test-1b", "tilt_events": events, "period": 4.0,
             "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
             "t0_bjd": 2460000.6, "t14_h": 2.4, "a_rs": 11.0, "inc": 87.0, "rp_rs": 0.1, "a_lo_frac": 0.6,
-            "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0, "template_set": "nirspec", "stage3_revision": REVISION}
+            "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0, "template_set": "nirspec", "stage3_revision": REVISION,
+            "start_trim_s": 0, "spot_windows": []}
 
 
 def test_step_sigma_scores_a_jump_and_not_a_trend():
@@ -99,7 +100,7 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     fit, sizes = white_fit.white_start(s, tmp_path)
     assert sizes == pytest.approx([step], rel=1e-6)
     assert fit["t0_lo"] < fit["t0_rel"] < fit["t0_hi"]
-    ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0, 1], fit, sizes)
+    ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0, 1], dict(fit, ramp=None), sizes)
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
     assert ptypes(epf) == {"t0": "'white_fixed'", "inc": "'white_fixed'", "a": "'white_fixed'", "rp": "'free'"}
@@ -111,7 +112,7 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     assert "run_nsteps          3000" in ecf and "[batman_tr,polynomial,step]" in ecf
 
     orbit = {"detectors": {"nrs1": {"time_offset": 60000.0, "t0_bmjd": 60000.17, "a_rs": 11.4, "inc": 87.8,
-                                    "rp": 0.146, "steps": [step]}}}
+                                    "rp": 0.146, "steps": [step], "baseline": {"ramp": False, "r1": 30.0}}}}
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "sci/chunk00", [1], reduce.channel_fit(s, orbit), [step])
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
@@ -124,6 +125,43 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
                                reduce.channel_fit(s, orbit), [])
     assert "step0" not in (ecf_dir / "S5_fit_par.epf").read_text()
     assert "manual_clip     None" in (ecf_dir / "S5_test_nrs1.ecf").read_text()
+
+    # a ramp chosen in white light: its rate is fixed in the channels, its amplitude free; with a start trim of
+    # 10 integrations' worth of time and one spot window, both are removed
+    orbit["detectors"]["nrs1"]["baseline"] = {"ramp": True, "r1": 42.0}
+    window = {"start_bmjd": time[100], "end_bmjd": time[119], "source": "test"}
+    plain = dict(s, tilt_events=[], start_trim_s=10 * 0.00074 * reduce.SECONDS_PER_DAY, spot_windows=[window])
+    ecf_dir = reduce.render_s5(plain, tmp_path, "sci", "sci/chunk02", [1], reduce.channel_fit(s, orbit), [])
+    epf = (ecf_dir / "S5_fit_par.epf").read_text()
+    ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
+    assert "r1           4.200000e+01   'fixed'" in epf and "r0           0.0001   'free'" in epf
+    assert "[batman_tr,polynomial,expramp]" in ecf and "manual_clip     [[0, 10], [100, 120]]" in ecf
+    with pytest.raises(ValueError, match="start trim with tilt events"):
+        reduce.render_s5(dict(s, start_trim_s=60.0), tmp_path, "sci", "sci/chunk03", [1], reduce.channel_fit(s, orbit),
+                         [step])
+    del orbit["detectors"]["nrs1"]["baseline"]
+    with pytest.raises(KeyError, match="no baseline choice"):
+        reduce.channel_fit(s, orbit)
+
+
+def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
+    rng = np.random.default_rng(3)
+    t = np.arange(N_INT) * 0.00074
+    err = np.full(N_INT, 2e-4)
+    ramp = 2e-3 * np.exp(-60.0 * t)
+    for name, data, model in (("flat", rng.normal(1.0, 2e-4, N_INT), np.ones(N_INT)),
+                              ("ramped", 1.0 + ramp + rng.normal(0.0, 2e-4, N_INT), 1.0 + ramp)):
+        (tmp_path / name).mkdir()
+        Table({"lcdata": data, "lcerr": err, "model": model}).write(
+            tmp_path / name / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
+    flat_lin = white_fit.white_bic(str(tmp_path / "flat"), 1.0, 7)
+    assert white_fit.white_bic(str(tmp_path / "flat"), 1.0, 9) > flat_lin  # two more parameters, same residuals
+    (tmp_path / "ramped_lin").mkdir()
+    table = Table.read(tmp_path / "ramped" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
+    table["model"] = np.ones(N_INT)
+    table.write(tmp_path / "ramped_lin" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
+    drop = white_fit.white_bic(str(tmp_path / "ramped_lin"), 1.0, 7) - white_fit.white_bic(str(tmp_path / "ramped"), 1.0, 9)
+    assert drop > white_fit.RAMP_BIC_MARGIN
 
 
 def ptypes(epf: str) -> dict:
