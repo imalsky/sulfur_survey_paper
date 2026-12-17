@@ -266,13 +266,23 @@ the authors; the replicas follow the files.
 
 ## 14. Eureka! 1.4 and stcal 1.22.0: defects the driver does not repair
 
-None is measured on our spectra. Most are fixed on the Eureka! development branch since 1.4 [I, as the search read
+Only the read-noise scaling is sized on our spectra. Most are fixed on the Eureka! development branch since 1.4 [I, as the search read
 the commits, `notes.md` "Outside reviews: public code and issue trackers"; not re-read].
 
 - **Read-noise variance scaled once:** `rate2count` multiplies the read-noise variance `v0` by the integration
   time once, where a variance needs its square (`eureka/S3_data_reduction/bright2flux.py:34-36`) [M, code read].
   The variance enters the optimal extraction. Upstream issue 902 is closed and the developers say `rate2count` now
-  scales `v0` by t² [I, as the search read it]. What it does to our errors is not measured. Open, no `todo.md` item.
+  scales `v0` by t² [I, as the search read it].
+  - Size on our spectra [E, `records/reduction_checks/error_budget/read_noise_scaling.py` and its log; from the
+    Stage 4 spectra, with the cadence for t, so an upper limit]: the read-noise term Eureka! carries is 1/t of
+    the true one. With it corrected, a column's error rises by 0.2 to 1.7 % on WASP-15b and HAT-P-12b
+    (integrations of 41 and 28 s), 5 to 13 % on TOI-1130b (8 s) and 5 to 17 % on WASP-166b (3.6 s), most at
+    the red end.
+  - The pipeline errors are too small for another reason as well: a column's point-to-point scatter is 1.19 to
+    1.53 times its pipeline error, and this defect gives at most 28 % of the missing variance (WASP-166b, red
+    end) and 1 to 6 % on the long integrations.
+  - It changes no result: each fit scales its errors to the scatter of its light curve. Not measured: the
+    change of the optimal-extraction weights, which use this variance.
 - **Background rows one row further out above the trace:** Stage 3 sets `bg_y2` = trace + `bg_hw` + 1 and
   `bg_y1` = trace - `bg_hw` (`s3_reduce.py:390-391`), and the fit takes rows below `bg_y1` and above `bg_y2`
   (`background.py:226`): from h + 1 rows below the trace but h + 2 above it [M, code read]. Release 0.9 and the

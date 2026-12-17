@@ -107,7 +107,7 @@ pass bar. The retrieval files of the removed planets are deleted.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
     open"): durable Stage 3 and fit provenance; the untested screen
     limits; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
-    `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
+    `notes.md` "Defects found in our own work": the background-row asymmetry
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`. Sort each into a fix or a note.
 16. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
     both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with

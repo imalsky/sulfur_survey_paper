@@ -645,6 +645,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     1.34 (TOI-1130b NRS2). 5 of 536 bins are above the 99th percentile of their own shuffled residuals, and
     5.4 are expected by chance. The correlated noise of the white light curves does not show at R = 100.
     WASP-94Ab has no science fit (it stopped at its chain floor).
+  - **Pipeline errors against the scatter, and the read-noise scaling of Eureka! 1.4** [E,
+    `records/reduction_checks/error_budget/read_noise_scaling.log`, six detector spectra]: a column's
+    point-to-point scatter is 1.19 to 1.29 times its pipeline error on WASP-15b, HAT-P-12b and WASP-39b, 1.38
+    to 1.45 on TOI-1130b NRS2 and 1.46 to 1.53 on WASP-166b; the pipeline error is the photon noise to within
+    1 % on the long integrations. The read-noise variance that Eureka! scales by t in place of t squared gives
+    at most 1 to 6 % of the missing variance there, and up to 24 and 28 % at the red end of TOI-1130b and
+    WASP-166b (`errors_found.md` item 14). The estimate's floor is about 10 e^2 (WASP-39b comes out at -5).
+    The rest of the missing variance is not assigned. The fits scale their errors to the scatter, so no
+    error bar depends on it.
 - **HAT-P-30b** also has an earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
   - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
   - An injected spectrum was recovered without bias.
