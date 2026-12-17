@@ -63,6 +63,10 @@ show the named fixes].
 - **Spec builder: the chemistry template lacked vulcan3's live-plot keys** (`use_live_plot`,
   `live_plot_frq`), so a built configuration failed vulcan3's key check; and an unknown case name was ignored,
   and a refused case still exited 0. Fixed in `666991d`, with a test against vulcan3's default configuration.
+- **`manifest.py` stopped on the new modes** [M, CONFIRMED by a run]: its `MODES` held G395H and G395M only, so
+  the NIRCam and MIRI targets raised `KeyError`, and `manifest.csv` still marked WASP-39b 1366/2 as waiting.
+  Fixed in this commit: every mode with its MAST filter token, a refusal when the filters disagree, a test that
+  every mode in `targets.toml` is known, and the manifest rerun (two transits added, 17 rows).
 
 ## Driver and spec builder: open
 
@@ -99,10 +103,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **NIRCam and MIRI keep Eureka!'s off-by-one gain-map cut** (`errors_found.md`, the gain item): the gain repair
   is on for NIRSpec only. Its size there is not measured [E: small, the NIRCam pilot saw no change].
 - **An empty bin reports that its mask covers every column**, which misleads. Message only.
-- **`manifest.py` stops on the new modes** [M, CONFIRMED by a run]: its `MODES` holds G395H and G395M only, so
-  the NIRCam and MIRI targets in `targets.toml` raise `KeyError`, and `data/inhouse_reductions/manifest.csv`
-  still marks WASP-39b 1366/2 as waiting for its mode. The queue would refuse both targets; neither is queued
-  yet. Fix: add the modes, rerun it, and test that every target's mode is in `MODES`.
 - **`query_mast.py` selects files by detector and size, not by exposure** [M, code read; PLAUSIBLE in effect]:
   a short exposure of another filter in the same observation, above 100 MB, would join the science files. The
   SOSS downloads so far held only their science exposure (WASP-96b 2734/2: three segments of exposure 04101).

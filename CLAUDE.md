@@ -124,8 +124,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
   `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.
 - A rerun after Stage 3 moves the earlier Stage 4-5 products to `<Planet>/superseded_<time>/` first.
-- The driver handles the modes that have a `[defaults.<mode>]` table in `targets.toml`; `manifest.py` handles
-  G395H and G395M only (its `MODES`).
+- The driver handles the modes that have a `[defaults.<mode>]` table in `targets.toml`; `manifest.py` knows each
+  mode's MAST filter token (its `MODES`) and refuses a visit whose filters do not hold it.
 - Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`; tests
   `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
   this folder; a refused case is named and nothing is written for it.

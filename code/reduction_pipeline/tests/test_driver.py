@@ -179,6 +179,14 @@ def test_only_the_kept_white_fit_is_checked(monkeypatch):
     with pytest.raises(ValueError, match="autocorrelation times"):
         white_fit.choose_baseline(s, None, fit)
 
+
+def test_every_target_and_default_mode_is_known_to_the_manifest():
+    import manifest
+    table = reduce.load_targets()
+    modes = {t["mode"] for name, t in table.items() if name not in ("defaults", "excluded")}
+    modes |= {k for k, v in table["defaults"].items() if isinstance(v, dict)}
+    assert modes <= set(manifest.MODES), sorted(modes - set(manifest.MODES))
+
 def ptypes(epf: str) -> dict:
     rows = [line.split() for line in epf.splitlines() if line and not line.startswith("#")]
     return {r[0]: r[2] for r in rows if r[0] in ("t0", "inc", "a", "rp")}

@@ -14,7 +14,10 @@ from reduce import PRODUCTS, load_targets
 
 BJD_MINUS_MJD = 2400000.5
 HOURS_PER_DAY = 24.0
-MODES = {"G395H": "NIRSpec G395H", "G395M": "NIRSpec G395M"}
+# Each mode's name in the manifest and the MAST "filters" token that shows the visit is in that mode.
+MODES = {"G395H": ("NIRSpec G395H", "G395H"), "G395M": ("NIRSpec G395M", "G395M"),
+         "F322W2": ("NIRCam F322W2", "F322W2"), "F444W": ("NIRCam F444W", "F444W"),
+         "MIRI_LRS": ("MIRI LRS", "P750L"), "SOSS": ("NIRISS SOSS", "GR700XD")}
 
 
 def visit_window(rows: list[dict], program: str, obs: int) -> tuple[float, float, str]:
@@ -32,14 +35,20 @@ def main() -> None:
     for name, t in table.items():
         if name in ("defaults", "excluded"):
             continue
+        if t["mode"] not in MODES:
+            raise KeyError(f"{name}: mode {t['mode']} has no entry in manifest.py MODES {sorted(MODES)}")
+        mode, token = MODES[t["mode"]]
         start, end, filters = visit_window(rows, t["program"], t["obs"])
+        if token not in filters.split(";"):
+            raise ValueError(f"{name}: MAST filters {filters!r} of {t['program']}/{t['obs']} do not hold {token}, "
+                             f"so the visit is not in mode {t['mode']}")
         mid_bjd = 0.5 * (start + end) + BJD_MINUS_MJD
         epoch = round((mid_bjd - t["t0_bjd"]) / t["period"])
         tc_cat = t["t0_bjd"] + epoch * t["period"]
         tc = t.get("t0_start_bjd") or tc_cat
         inside = start + BJD_MINUS_MJD < tc < end + BJD_MINUS_MJD
         dets = sorted(k for k, v in t.items() if isinstance(v, dict))
-        out.append({"planet": name, "program": t["program"], "obs": t["obs"], "mode": MODES[t["mode"]],
+        out.append({"planet": name, "program": t["program"], "obs": t["obs"], "mode": mode,
                      "mast_filters": filters, "detectors": "+".join(dets),
                      "visit_start_mjd_utc": f"{start:.5f}", "visit_end_mjd_utc": f"{end:.5f}",
                      "catalogue_t0_bjd": t["t0_bjd"], "period_d": t["period"], "epoch": epoch,
