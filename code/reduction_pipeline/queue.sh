@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reduce the G395H and G395M targets in two lanes (run as the systemd user unit "reductions").
+# Reduce the G395H and G395M targets in parallel lanes (run as the systemd user unit "reductions").
 # A download loop fetches the targets in order, at most DL_AHEAD targets ahead of the lanes, and only while home has
 # MIN_DL_FREE_GB free. Each lane takes the next downloaded target and runs Stages 1-3 per detector, deletes the uncal
 # and Stage 1-2 output, then Stage 4 on the science and published grids, each detector's white-light fit, Stage 5 on both
@@ -12,8 +12,8 @@ R=$P/data/inhouse_reductions
 D=$P/code/reduction_pipeline
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
 TARGETS=(WASP-15b WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WASP-96b WASP-94Ab NGTS-2b)
-LANES=(8-19,44-49 50-67)     # one CPU set per lane, 18 CPUs each: set them inside the free CPUs before a start
-DL_CPUS=8-19,44-67
+LANES=(8-25 26-43 44-61)     # one CPU set per lane, 18 CPUs each: set them inside the free CPUs before a start
+DL_CPUS=8-61
 DL_AHEAD=2                   # downloaded targets whose uncal is still on disk, at most
 MIN_FREE_GB=25               # a lane takes no new target below this much free home quota (GiB)
 MIN_DL_FREE_GB=40            # the download loop waits below this much free home quota (GiB); uncal is 3-9 GB a target

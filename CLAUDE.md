@@ -86,7 +86,7 @@ Logs, saved control files and JSON results written before this layout name the o
   Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise `STAGE3_REVISION` with
   every change to Stages 1-3.
 - Never edit a file in `code/reduction_pipeline/` while the unit runs: stop the unit first.
-- The queue uses two lanes. Before a start, check what else runs and set the lanes inside the free CPUs:
+- The queue uses three lanes. Before a start, check what else runs and set the lanes inside the free CPUs:
   `LANES`, `DL_CPUS` and the thread counts in `queue.sh`, and `ncpu` in `targets.toml` (the CPUs of one lane).
 - The queue downloads nothing below 40 GB of free home quota, and one G395M visit of a bright star peaks at 27 GB.
 - MAST downloads fail now and then; the queue retries four times. Zenodo refuses this machine: the maintainer
@@ -102,7 +102,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - Driver steps, run by hand from `code/reduction_pipeline/` with the Eureka! Python `-E -s`: `reduce.py T DET stage
   {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `compare.py T`;
   `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]` (exit 3: stalled); `manifest.py MAST_TIMESERIES_CSV`;
-  `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE` (ExoTiC-LD grid and throughput); pass-bar references of a BOWIE-ALIGN
+  `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE OUT` (writes the host's interpolated limb-darkening model, the file
+  Stage 4 gives Eureka!; `reduce.py` runs it); pass-bar references of a BOWIE-ALIGN
   spectrum: `records/reduction_checks/bowie_align_references/make_reference.py OUT_DIR WIDTH DEPTH_UNIT TABLE...`.
 - Machine-dependent paths: the paper folder, Eureka! Python and CRDS cache in `queue.sh`; the ExoTiC-LD folder in
   `targets.toml`.
@@ -112,7 +113,8 @@ Logs, saved control files and JSON results written before this layout name the o
   winning; `[[excluded]]` lists visits not reduced, with the reason. Templates hold `$name` placeholders; one with no
   value is an error. Filled control files are saved in `<Planet>/ecf/`.
 - Constants at the top: `reduce.py` (`STAGE3_REVISION`, bin coverage, chain floor, static-flag rows, tilt step
-  prior); `white_fit.py` (seed, screen limits and window, prior-edge check); `compare.py` (pass bar);
+  prior, limb-darkening grid and row distance); `white_fit.py` (seed, screen limits and window, prior-edge check);
+  `compare.py` (pass bar);
   `query_mast.py` (parallel downloads, stall limit, smallest science file).
 - `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
   `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.
