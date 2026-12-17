@@ -144,7 +144,7 @@
 | WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049) | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (a figure only, Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
 | WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Added by the sulfur rule
@@ -1067,7 +1067,7 @@ measured; the HAT-P-30b file has 10).
   exoTEDRF table; the weighted offsets against that reduction are +64 ppm (NRS1) and +120 ppm (NRS2), absorbed
   by the free offset [M, `compare.json`].
 - The driver handles G395H, G395M, F322W2, F444W and MIRI_LRS; SOSS (exoTEDRF Stages 1-3) is being wired in.
-- HAT-P-1b's published G395H reduction exists only as a figure [I].
+- HAT-P-1b's published G395H reduction is the Eureka! table of the journal's data behind Figure 2, AJ 172, 275 (106 bins, 2.88-5.14 um) [M].
 - The numbers behind each line are in `notes.md` "Reduction checks: results".
 
 ## Atmospheric model and retrieval
@@ -1913,7 +1913,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
 - **TOI-1130b**: nothing beyond extensive_methods.md and errors_found.md item 4.
 - **NGTS-2b**: Fairman et al. 2026 use ExoTiC-JEDI and Tiberius only. Ahrer et al. 2026 label an NGTS-2b spectrum
   "Eureka!"; which reduction that is, is unresolved [I].
-- **HAT-P-1b**: Ashtari et al. 2026 fit G395H jointly with STIS and WFC3; spectrum a figure only; host one of a
+- **HAT-P-1b**: Ashtari et al. 2026 fit G395H jointly with STIS and WFC3; spectrum: the journal's data behind Figure 2, AJ 172, 275; host one of a
   binary pair of G stars, Teff 5980 K [I].
 - **WASP-80b**
   - The record's files fit spots with `fleck_tr` (F444W, LRS), sample with dynesty and mask columns by hand (39 on

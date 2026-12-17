@@ -1679,7 +1679,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   The ramp is chosen by the white-light BIC (margin 10) and its rate held fixed in the channels.
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `notes.md` "Outside reviews"], or for the G395H visits of WASP-69b,
-  WASP-131b and WASP-63b. HAT-P-1b's exists only as a figure [I].
+  WASP-131b and WASP-63b. HAT-P-1b's is a journal table (the journal's data behind Figure 2, AJ 172, 275;
+  `records/reduction_checks/hatp1b_reference/`) [M].
 
 ## Published records on disk
 
