@@ -1064,7 +1064,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
     published) although the 49 per-channel values agree exactly.
 - **MIRI pilot: WASP-39b LRS (2783/1) from raw data against the record of Powell et al. 2024 (Zenodo
-  10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`, `results/`].
+  10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`; the fit tables
+  stay in the work folder].
   Verdict: Eureka! 1.4 with the record's settings reproduces the record's light curves; five blue bins stay
   low and are not explained.
   - Software: Eureka! 1.4, jwst 2.0.1, CRDS context 1535, against the record's Eureka! 0.9, jwst 1.8.3. Every
