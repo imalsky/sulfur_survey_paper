@@ -6,7 +6,7 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 
 ## Docs
 
-This is a paper project. It keeps seven Markdown files, all at the top of the folder, and no others (the
+This is a paper project. It keeps eight Markdown files, all at the top of the folder, and no others (the
 maintainer's rule):
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
@@ -18,8 +18,10 @@ maintainer's rule):
   the literature facts a choice rests on. A new measurement or note goes here, never into `methods.md`.
 - `errors_found.md`: every error found in published or public work (a published reduction or record, Eureka!
   and other public software, an archive): what it is, its size, and whether it changes a result. A new one is
-  added when it is measured. A defect of our own work never goes here: it goes to `notes.md` "Defects found in
-  our own work".
+  added when it is measured. A defect of our own work never goes here: it goes to `bugs_found.md`.
+- `bugs_found.md`: every bug found in our own work (reductions, driver, spec builder, retrieval checks, records):
+  what it is, whether it changes a result, and its status (fixed with the commit, or open). A bug found by a
+  review or a run is added when it is confirmed in the code; a fix updates its entry in the same commit.
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
   record is. Search it before trying a method; correct an entry in place. It also holds "Reduction checks:
   results" (each measured check, the first place to look for a number), "Published records on disk" and
@@ -31,7 +33,7 @@ maintainer's rule):
 Rules:
 
 - Create no other Markdown file: no `README.md`, no `docs/` folder, no page in `code/`, `data/` or `records/`.
-  New content goes into one of the seven. This replaces the workspace and global rules on README and `docs/`
+  New content goes into one of the eight. This replaces the workspace and global rules on README and `docs/`
   for this folder. The session-start check flags the layout; the maintainer decided to leave the check as it is.
 - A script writes a table (CSV) or a log, never Markdown.
 - An outside review is not saved as a page. Its findings go into `notes.md` "Outside reviews", each with a verdict

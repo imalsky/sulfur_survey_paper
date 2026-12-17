@@ -35,8 +35,8 @@ SEED = 1234
 PRIOR_EDGE_FRAC = 0.01  # a fitted value within this fraction of the prior width from a bound is refused
 SCREEN_WINDOW = 15  # integrations in each running median of the two screens
 # Trace-width step above which a visit stops, in the units of step_sigma. The WASP-39b 1366/3 tilt event gives
-# 12.1 on NRS1 but only 3.3 on NRS2; the largest value on the seven visits with no reported event is 6.2
-# (TOI-1130b NRS2). The width alone therefore does not show that a visit has no event.
+# 11.6 on NRS1 but only 3.5 on NRS2; the largest value on the eight G395 visits with no reported event is 5.7
+# (WASP-166b NRS1; each visit's orbit.json "tilt_screen"). The width alone therefore does not show that a visit has no event.
 WIDTH_SIGMA = 8.0
 # White-light residual step above which a visit stops for inspection. The WASP-39b event gives 36.8 (NRS1) and 22.7
 # (NRS2) when its step is left out of the model, and 4.2 and 5.1 once it is fitted; the healthy G395 visits read 3.2

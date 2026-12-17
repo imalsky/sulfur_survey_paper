@@ -6,7 +6,7 @@ wrong, how big it is, whether it changes a result, and its state. Numbers are ta
 or [I] inferred. The evidence is in `notes.md` "Reduction checks: results" under the heading named, or in the
 file each entry names.
 
-Defects of our own work are not listed here: they are in `notes.md` "Defects found in our own work". The item
+Defects of our own work are not listed here: they are in `bugs_found.md`. The item
 numbers have gaps, since `notes.md` cites items by number.
 
 | # | Where | Error | Size | Changes a result? |

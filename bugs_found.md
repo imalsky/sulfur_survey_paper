@@ -1,0 +1,160 @@
+# Bugs found in our own work
+
+- Defects of our own reductions, code, checks and records. Errors in published and public work are in
+  `errors_found.md`.
+- Each entry: what it is, whether it changes a result, and its status (fixed with the commit, or open). An open
+  entry that waits on a run or a decision names its `todo.md` item.
+- Tags: [M] measured or read in the code, [E] estimated, [I] inferred. CONFIRMED means shown by a run or an
+  unambiguous code read; PLAUSIBLE means read in the code and not yet shown.
+
+## Reductions
+
+- **Our first six reductions: two outlier bins**
+  - **What:** HAT-P-12b at 4.160-4.180 um (-3.8 sigma against Crouzet et al. 2025) and WASP-166b at
+    3.465-3.483 um (+5.8 sigma against Mayo et al. 2025), from `errors_found.md` items 5 and 6 and from bad columns that
+    Mayo et al. masked by hand [M].
+  - **Changes a result?** Yes. All six reductions made before the repairs are stale and are reduced again. With
+    the repairs and the automatic column rule the two bins read 18,684 +- 104 ppm (published 18,811 +- 133) and
+    2861 +- 49 ppm (published 2857 +- 56) [M].
+  - **At Stage 1-3 revision 4** (the queue's reruns): the HAT-P-12b bin reads 18,640 +- 108 ppm, -1.3 sigma
+    after the offset [M, `data/inhouse_reductions/HAT-P-12b/nrs1/Stage5_pub/`, channel 64; `notes.md` "HAT-P-12b
+    (G395M, 1281/2) at the current driver"], and WASP-166b has no bin beyond 2 sigma of 128 [M,
+    `data/inhouse_reductions/WASP-166b/compare.json`]. Both visits pass.
+  - **After the refit with the MPS-ATLAS limb darkening:** the HAT-P-12b bin reads 18,651 +- 108 ppm (-1.0
+    sigma after the +16 ppm offset) and the WASP-166b bin 2854 +- 48 ppm (-0.4 sigma after the +29 ppm
+    offset); neither visit has a bin beyond 2 sigma [M, each visit's `compare.json` and `Stage5_pub`, channels
+    64 and 33]. Closed.
+- **The visit table's predicted mid-transit is not good enough for contacts**
+  - **What:** `records/planet_selection/new_mode_visits/visits.csv` propagates the archive ephemeris; for
+    WASP-39b F322W2 its mid-transit is 21 min after the T0 of Carter et al. 2024 [M]. The first comparisons of
+    the NIRCam pilot took their in-transit phases from it.
+  - **Changes a result?** No. The table is used for coverage only; the pilot's comparisons were rerun with the
+    paper's orbit, and the old column list is kept as `column_depths_record_oldT0.log`.
+
+## Driver and spec builder: fixed
+
+Each was fixed before a final result used it [I, as `notes.md` "Outside reviews" records it, the subsection
+named; the commit subjects were checked, and the diffs of `7ed5379`, `bb85740` and vulcan-retrieval `cfd1509`
+show the named fixes].
+
+- **Fit inputs:** the spec builder accepted stale or failed reductions (5 planets), could overwrite a published
+  reference, and read the wrong spectra files. Fixed in `7aa4ad5`, `4854991`, `bc71006` ("Retrieval spec builder
+  and the cold check's guard").
+- **The cold check passed NaN likelihoods.** Fixed in vulcan-retrieval `cfd1509` (same subsection).
+- **White-light fit:** `t_bmjd` lacked `time_offset`; the walker guard could never fire (2000 x k is a multiple of
+  50); masked points read as 0.0. Fixed in `7ed5379`.
+- **Driver at the WASP-15b baseline change:** the trace filter's `nearest` edge let an edge pixel vote for
+  itself; a raw rerun left old Stage 5 output; the revision check could certify fits of an older Stage 3; the
+  empty-bin guard rounded edges differently from Eureka!; a Stage 3 record without `masked_columns` passed. Fixed
+  in `bb85740`. Revision 2 had spanned two recipes (`52e4f29`, `bbabd0e`); overtaken by revisions 3 and 4.
+- **The white-light BIC scaled the errors twice** [M, CONFIRMED]: `white_bic` multiplied the saved `lcerr` by
+  `scatter_mult`, but Eureka! saves `lcerr` as `unc_fit`, already scaled (`fitters.py`, the `savetable_S5`
+  call). With NIRCam's scatter_mult of 3.39 the chi-square was about 11 times too small, so the BIC choice of
+  the ramp was wrong. No product used it: no `orbit.json` had a baseline choice yet. Fixed in `27667c7`.
+- **The ramp fit that loses the BIC could still stop a visit** [M, CONFIRMED on WASP-39b F322W2]: the chain,
+  radius and prior-edge checks ran on both white-light fits before the comparison, so a rejected ramp with a
+  chain of 10 autocorrelation times stopped the visit. They now run on the kept fit only. Fixed in `27667c7`.
+- **The trace-width comment in `white_fit.py` quoted old screen values** (12.1, 3.3, 6.2); now 11.6, 3.5 and
+  5.7 from each visit's `orbit.json`. Fixed with this file.
+- **A NaN chain statistic passed the floor:** `ratio < MIN_CHAIN_OVER_TAU` is false for NaN. Fixed:
+  `reduce.py` `chain_over_tau` refuses a ratio that is not finite [M, code read].
+- **`step_sigma` had no check that the point-to-point scatter is above 0**, so a flat series gave NaN or inf.
+  Fixed: it refuses such a series, with a test.
+- **Spec builder: the chemistry template lacked vulcan3's live-plot keys** (`use_live_plot`,
+  `live_plot_frq`), so a built configuration failed vulcan3's key check; and an unknown case name was ignored,
+  and a refused case still exited 0. Fixed in `666991d`, with a test against vulcan3's default configuration.
+
+## Driver and spec builder: open
+
+The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
+
+- **Stage 5 does not repeat with the same seed:** the seed sets the walkers' start positions, not emcee's moves.
+  A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
+  "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 15.
+- **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
+  `todo.md` item 15. (The edge-join test that passed with the join removed is fixed.)
+- **`.downloaded` is touched before `.staged`** where Stage 3 is kept (`queue.sh:135`, one `touch` of both), so
+  in that short window a lane could start Stage 1 without raw files [M, code read]. No `todo.md` item.
+- **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
+  (`code/reduction_pipeline/manifest.py:36-40`) [M, code read]: the scales differ by up to about 10 min [E: the
+  barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
+  visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is 1.37 h from an
+  edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
+- **`compare.log` grows across runs** [M, CONFIRMED]: the queue greps the whole log for the verdict, so an old
+  verdict of the same target can be read; the grep also misses the `mirimage` and `nrcalong` detectors. Fix: read
+  only the last run's block, and match any detector name.
+- **A tilt step at integration 0 of a spot window shifts the step's time** [M, CONFIRMED with a synthetic
+  run]: the step time is taken from the first integration of the trimmed series. Fix: refuse a spot window that
+  starts the visit, or take the step time from the first kept integration.
+- **The Eureka! version guard runs only where the repairs are on** (`reduce.py`) [M]: the NIRCam and MIRI
+  paths, with the repairs off, would run any Eureka! release. Fix: call it in `run_stage` and `run_s5_chunk`.
+- **An empty `pub_file` is not supported** [M]: `write_bins` and `compare.py` assume a reference, so a visit with
+  no published spectrum fails late. Fix: refuse it in `load_settings`, or give such a visit a no-comparison
+  path.
+- **A tilt event in the first 15 integrations gives an empty slice** in `white_start` [PLAUSIBLE]. Fix: refuse
+  it with the integration named.
+- **White-light fits are left running after the other detector fails or times out** [PLAUSIBLE]. Fix: render
+  both before starting either, and stop both in a `finally`.
+- **A resumed target keeps old Stage 1 and Stage 2 folders** beside the new ones [PLAUSIBLE].
+- **NIRCam and MIRI keep Eureka!'s off-by-one gain-map cut** (`errors_found.md`, the gain item): the gain repair
+  is on for NIRSpec only. Its size there is not measured [E: small, the NIRCam pilot saw no change].
+- **An empty bin reports that its mask covers every column**, which misleads. Message only.
+- **`manifest.py` stops on the new modes** [M, CONFIRMED by a run]: its `MODES` holds G395H and G395M only, so
+  the NIRCam and MIRI targets in `targets.toml` raise `KeyError`, and `data/inhouse_reductions/manifest.csv`
+  still marks WASP-39b 1366/2 as waiting for its mode. The queue would refuse both targets; neither is queued
+  yet. Fix: add the modes, rerun it, and test that every target's mode is in `MODES`.
+- **`query_mast.py` selects files by detector and size, not by exposure** [M, code read; PLAUSIBLE in effect]:
+  a short exposure of another filter in the same observation, above 100 MB, would join the science files. The
+  SOSS downloads so far held only their science exposure (WASP-96b 2734/2: three segments of exposure 04101).
+  Fix: select by the visit plan's file set, or check the count against its `uncal_n`.
+- **A mistyped `query_mast.py` action runs as `list` and exits 0** [M, code read]. The queue passes `download`,
+  so nothing is affected. Fix: refuse any other action.
+- **The MIRI start trim removes 10 integrations on WASP-39b, not the 9 the docs give** [E: 145 s over a
+  16.063 s cadence is 9.03, and `reduce.py` counts integrations with elapsed time under 145 s]. The pilot
+  measured 10 against 9 as -1, 7 and -18 ppm. Fix: state the rule as the count of integrations that start in
+  the first 145 s, or set 144 s to match the baseline's 9.
+- **WASP-96b G395H (76 integrations a file) runs jwst's two-point jump method** below the default
+  `minimum_sigclip_groups` of 100, and no record measures it there; the NIRCam F322W2 case is measured
+  (`notes.md`). Fix: measure it, or set `minimum_sigclip_groups` with a source.
+- **The `targets.toml` header names the wrong source for the system numbers**
+  (vulcan-retrieval scratch); the values match `records/planet_parameters/reduction_params.csv`.
+- **Test gaps** [M]: no test covers `manifest.py` or `query_mast.py`, none loops over every target, none renders
+  the NIRSpec Stage 1-3 templates, and two limb-darkening tests skip silently where
+  `data/reduction_reference_files/` is absent.
+- **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than
+  the 5-decimal widths of some published tables; the fit window is chosen by bin centre, while the model band
+  needs the whole bin [M].
+
+## Retrieval
+
+- **Our retrieval: the cold spot-check used too few rows**
+  - **What:** the end-of-run check solved 200 posterior rows from a cold start. On WASP-39b one row with two
+    valid chemistry states moved the S/O bound by 0.5 sigma and failed the run; without it the shift was 0.00.
+    The check's own noise was 0.22 sigma against its 0.1 limit [M, vulcan-retrieval notes "Survey: wasp39b_all"].
+  - **Changes a result?** No reported number. The check now solves a full batch, about 1484 rows.
+  - **Not closed:** a simulation on the WASP-39b posterior with no real bias gives a worst shift of 0.13 sigma
+    (median) and a pass chance of 0.22 at the 0.1 limit [E,
+    `records/retrieval_method_checks/pre_final_review/spot_sim_dups.out`]. It rests on one row in 152 that fits
+    much better cold. So a final run of a hard planet may stop on the check's own noise.
+  - **Full-batch check of the saved WASP-39b posterior, two seeds:** the shift from the log-likelihood change
+    passes (worst 0.077 and 0.091 sigma, lnKzz, against 0.1), but 316 and 285 of 1484 rows are lost (21.3 % and
+    19.2 %, against the 15 % limit). The lost rows alone would shift lnKzz by 0.120 and 0.100 sigma [M,
+    `records/retrieval_method_checks/starts/cold_check/decompose.log`]. Open: a
+    row is to count as lost only after a second cold solve at a higher step cap (`todo.md` items 7 and 8).
+
+## Records
+
+  - **`notes.md` "Outside reviews: field audits" "NIRISS SOSS and MIRI LRS audit"** says the public timing
+    controls on WASP-39b and HAT-P-12b MIRI skip dark and flat. Their files run both: `skip_dark_current False`
+    and `skip_flat_field False` (in `records/reduction_recipe_notes/public_control_files/TTV_JWST_paper/LC/data/`:
+    `wasp-39b/2783o1-MIRI/S1_wasp-39b.ecf:21`, `S2_wasp-39b.ecf:25`; the same in `hat-p-12b/1281o1-MIRI/`) [M].
+    Corrected in `notes.md`.
+  - **The outside review's 87-217 ppm for WASP-80b limb darkening** is filed under the Stagger node being 357 K too
+    hot (`notes.md` "Outside reviews: draft recipes of the other modes", NIRCam grism). Every grid gives the same
+    size against the baseline's tables, so the number measures the record's shifted tables, not the Stagger gap [M,
+    `records/reduction_checks/ld_grids/reviewer_tilt.log`]. Corrected in `notes.md`.
+  - **`extensive_methods.md` "Light curves" said pipeline errors are photon noise only;** Eureka! 1.4 adds
+    `VAR_RNOISE` to the optimal-extraction variance. Corrected (`extensive_methods.md`, the `VAR_RNOISE` sentence).
+  - **`extensive_methods.md` claimed at most 10 ppm of error from the model bottom above 300 K;** a review found
+    398-628 ppm at the coldest corner of the prior [I, the review's numbers]. Corrected in `24eec2b`, which limits
+    the claim (`notes.md` "Referee pass through the methods and the open decisions").
