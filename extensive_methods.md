@@ -1667,22 +1667,22 @@ C choices for G395M: ignore_low 766, bg_hw 8, the window start at column 766, bg
 #### NIRCam F322W2 and F444W (NRCALONG)
 
 Templates `templates/nircam/`; mode tables `[defaults.F322W2]`, `[defaults.F444W]` and their `.nrcalong` tables in
-`targets.toml` (`eureka_repairs = false`, `gain_from_stage1 = false`, `start_trim_s = 1800`). Where the two
-filters differ, the value gives F322W2 first. The Stage 4 and 5 templates are the NIRSpec ones, unchanged. A
-pilot step is the pilot's arm minus its replica of the record, as mean, rms and largest bin in ppm
-(`records/reduction_checks/baseline_nircam/pilot_f322w2/logs/steps_*.log`); every arm passed the bar's statistics. The
-WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset -79.0 ppm,
-median 0.24 sigma, no bin beyond 2 sigma, error ratio 1.07, slope 1.9 scaled errors [M,
-`data/inhouse_reductions/WASP-39b_F322W2/compare.json`; its control files in `ecf/` match the templates]. Its
-fits ran 3000 steps with 1000 burned, before the chains were doubled. F444W has no known-answer pass yet.
+`targets.toml` (`template_set nircam`, `stage3_revision` 1, `eureka_repairs = false`, `gain_from_stage1 = false`,
+`start_trim_s = 1800`). Where the two filters differ, the value gives F322W2 first. The Stage 4 and 5 templates are the
+NIRSpec ones, unchanged. A pilot step is the pilot's arm minus its replica of the record, as mean, rms and largest bin
+in ppm (`records/reduction_checks/baseline_nircam/pilot_f322w2/logs/steps_*.log`); every arm passed the bar's
+statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset
+-79.0 ppm, median 0.24 sigma, no bin beyond 2 sigma, error ratio 1.07, slope 1.9 scaled errors [M,
+`data/inhouse_reductions/WASP-39b_F322W2/compare.json`; its control files in `ecf/` match the templates]. Its fits ran
+3000 steps with 1000 burned, before the chains were doubled. F444W has no known-answer pass yet.
 
 | Stage | Setting | Value | Source; where it differs from W, E or G395H |
 |---|---|---|---|
 | 1 | jump_rejection_threshold | 6.0 | W, E (both filters); as G395H |
 | 1 | minimum_sigclip_groups (left out) | 100 | 1.4 default; W F322W2 leaves it out too, W F444W has 10: no recorded reason for not taking it. On F322W2, 10 against 100 (clipping against the two-point method on files of 91-92 integrations): 0.0, 2.5, +9.6. Unmeasured on F444W |
 | 1 | grouplevel_bg | False: no group-level background or 1/f step | W, E; G395H has True (R). Pilot: column by column -9.2, 15.4, -39.1; with row by row -28.1, 19.5, -70.6 (0.87 sigma) |
-| 1 | bg_y1, bg_y2, bg_deg, bg_method, p3thresh, bg_row_by_row, bg_x1, bg_x2, masktrace, window_len, expand_mask, ignore_low, ignore_hi, ncpu | 6, 26, 0, median, 5, False, None, None, False, 11, 8, None, None, `ncpu` | not read by Eureka! 1.4 with `grouplevel_bg` and `masktrace` False (`s1_meta.py`); copied from the W F444W file, which lacks `bg_method` and `bg_row_by_row`. Stage 3 sets its own `bg_row_by_row` |
-| 1 | bias_correction, custom_bias, custom_linearity, custom_mask, update_sat_flags, refpix_corr | None, False, False, False, False, False | W F444W (it lacks `custom_mask`); also the 1.4 defaults. G395H uses the smooth bias (R) |
+| 1 | bg_y1, bg_y2, bg_deg, bg_method, p3thresh, bg_row_by_row, bg_x1, bg_x2, masktrace, window_len, expand_mask, ignore_low, ignore_hi, ncpu | 6, 26, 0, median, 5, False, None, None, False, 11, 8, None, None, `ncpu` | not read by Eureka! 1.4 with `grouplevel_bg` and `masktrace` False (`s1_meta.py`); copied from the W F444W file, except `ignore_low` (W 600) and `bg_method`, `bg_row_by_row`, `bg_x1`, `bg_x2` (not in W). Stage 3 sets its own `bg_row_by_row` |
+| 1 | bias_correction, custom_bias, custom_linearity, custom_mask, update_sat_flags, refpix_corr | None, False, False, False, False, False | W F444W (it lacks `custom_mask`); also the 1.4 defaults. So `bias_group` 1, `bias_smooth_length` 201, `expand_prev_group`, `dq_sat_mode`, `dq_sat_percentile`, `dq_sat_columns`, `npix_top` and `npix_bot` (W F444W's values) are not read. G395H uses the smooth bias (R) |
 | 1 | skip_saturation, skip_superbias, skip_refpix, skip_linearity, skip_dark_current, skip_jump, skip_ramp_fitting, skip_gain_scale | all False | W, E; as G395H (D) |
 | 1 | skip_group_scale, skip_dq_init, skip_ipc, skip_persistence, skip_clean_flicker_noise, ramp_fit_algorithm, default_ramp_fit_weighting (left out) | False, False, True, True, True, OLS_C, default | 1.4 default; W and E set the same (their `default` algorithm is OLS_C in 1.4); neither file has the flicker-noise key |
 | 1 | maximum_cores | `ncpu` of `targets.toml` (18 a lane; 16 in the WASP-39b run) | machine limit, as G395H; W F444W `'all'`, W F322W2 leaves it out (1.4: `'half'`) |
@@ -1697,31 +1697,33 @@ fits ran 3000 steps with 1000 burned, before the chains were doubled. F444W has 
 | 3 | bg_deg, p3thresh | 1, 7 | W, E. G395H 0, 5 (B, R) |
 | 3 | bg_thresh | [5,5] | W; as G395H (R). E [7,7]; unmeasured |
 | 3 | bg_method | median | M, decided by the maintainer: the NIRSpec value, and the most common one in the public control files (37 of the 55 .ecf files under `records/reduction_recipe_notes/public_control_files/` that set the key have median, 18 mean). W and E leave the key out, so Eureka! 1.4 would run mean for W (`set_spectral_defaults`); the pilot ran std, as its record's Eureka! did [I]. Pilot, mean against std: +0.3, 0.7, +2.4. Median passed the WASP-39b F322W2 visit |
-| 3 | Extraction: optimal; fittype, src_pos_type, curvature, median_thresh, p7thresh | meddata, gaussian, correct, 5, 10 | W, E. G395H `p7thresh` 60, whose safety rests on the median-frame repair ("Two repairs of Eureka! 1.4"), off here |
+| 3 | Extraction: optimal; fittype, src_pos_type, curvature, median_thresh, p7thresh | meddata, gaussian, correct, 5, 10 | W, E. G395H has `p7thresh` 60, which the median-frame repair needs ("Two repairs of Eureka! 1.4"); the repair is off here |
 | 3 | window_len | 13 | W; E 7, G395H 20 (B); unmeasured |
 | 3 | p5thresh, prof_deg | 10, 3 | not read with `meddata` (`s3_meta.py`); W. E has `p5thresh` 7 |
 | 3 | poly_wavelength | True | decided ("Where a setting comes from"): W, the Eureka! template; E's file lacks it and the pilot set it. 1.4 NIRCam default False. Pilot, pipeline wavelengths: -1.9, 32.9, -63.1. The F444W check is owed |
 | 3 | nfiles | 1000: every file of a visit in one batch | decided ("Where a setting comes from"); the 1.4 default. W 4 and 100, E 4. Pilot, 1 against 4: -24.7, 5.7, -31.4 |
 | 3 | bg_row_by_row, bg_x1, bg_x2 | False, None, None | decided ("Where a setting comes from"); the 1.4 defaults, which W and E leave in place |
 | 3 | dqmask | True | the 1.4 default (W leaves it out); E False. Pilot: 0.0 (jwst 2.0.1 already sets DO_NOT_USE pixels to NaN) |
-| 3 | record_ypos | True | W, the 1.4 default; E False. It only records the trace position; no fit here uses it |
-| 3 | ff_outlier, expand, max_memory, indep_batches, calibrated_spectra, save_fluxdata; use_estsig (left out) | False, 1, 0.5, False, False, False; False | W F322W2, or the 1.4 defaults (W F444W saves the flux data); E sets `use_estsig` False |
+| 3 | record_ypos | True | W, the 1.4 default; E False. It records the trace position and width (`centroid_sy`), which the tilt screen of `white_fit.py` reads; no fit uses them |
+| 3 | ncpu, ff_outlier, expand, max_memory, indep_batches, calibrated_spectra, save_output, save_fluxdata; use_estsig (left out) | `ncpu`, False, 1, 0.5, False, False, True, False; False | W F322W2, or the 1.4 defaults (W F444W saves the flux data); E sets `use_estsig` False |
 | 3 | Gain map | Eureka! 1.4's own CRDS lookup and cut, one row and one column off (no repair) | decided ("Where a setting comes from"): the gain-map repair changes nothing on the pilot (0.0; the gain file is uniform on this detector). G395H repairs it (U). `bugs_found.md`: its size elsewhere is not measured |
 | 3 | Median-frame outlier test | as Eureka! 1.4 ships it (no pixel changed in a row that holds a masked pixel) | decided ("Where a setting comes from"): both repairs together give -1.9, 11.6, -81.1 (-1.03 sigma at 3.206 um, one unflagged pixel). G395H repairs it (C) |
 | 4 | Bins | constant R = 100 (`sci_bins`): 2.45-3.920 um, 47 bins; 3.89-4.995 um, 25 bins; no fit band (`fit_band_um []`) | L (R = 100); ranges of the W paper (section 3.2.1, its Pegasus reduction: 2.45-3.95 and 3.89-5.06 um), F444W cut at 4.998 um, the last row of the ExoTiC-LD F444 throughput file. W's own files: 100 bins over 2.45-3.95 um and 77 over 3.89-5.045 um |
 | 4 | White-light band | the outer edges of the kept bins: 2.45-3.920 um; 3.89-4.995 um | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |
 | 4 | clip_binned, sigma | True, 5 | L ("Light curves": 5 sigma for every visit); W 4, E 5 |
+| 4 | nspecchan, compute_white, s4_order, allapers | None (the bins come from `wave_input`), True, None, False | as G395H. W: 100 and 77 channels (its bins), True, -, False; E: 3, False, -, True |
 | 4 | box_width, maxiters | 5, 10 | B, as G395H (the Stage 4 template is the NIRSpec one); no recorded reason for not taking W's 20 and 20. E 10 and 5 |
 | 4 | clip_unbinned, boundary, fill_value | False, fill, mask | W, E; as G395H |
 | 4 | mad_sigma, mad_box_width, mask_columns | 7, 21, the static-flag columns (`static_dq_columns`) | T, the column rule (L); W masks columns by hand, which `methods.md` "Data" never copies; E `mad_sigma None` |
-| 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: no recorded reason (W True, E False); it only records the drift and changes no flux (`s4_genLC.py`) |
-| 4 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1 interpolated to the host, quadratic, `exotic_ld_grid custom`, minmu 0.1; throughput `ld_mode` JWST_NIRCam_F322W2; JWST_NIRCam_F444 | L, as G395H; minmu B. W takes Kipping (2013) coefficients from its own tables (`ld_file`, `compute_ld False`). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9, 3.4, -39.0 |
+| 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: no recorded reason (W and E True); it only records the drift and changes no flux (`s4_genLC.py`) |
+| 4 | Limb darkening | `compute_ld exotic-ld`: ExoTiC-LD, MPS-ATLAS set 1 interpolated to the host, quadratic, `exotic_ld_grid custom`, minmu 0.1; throughput `ld_mode` JWST_NIRCam_F322W2; JWST_NIRCam_F444 | L, as G395H; minmu B. W takes Kipping (2013) coefficients from its own tables (`ld_file`, `compute_ld False`). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9, 3.4, -39.0 |
 | 4 | Teff, logg, [Fe/H] | per target | P |
-| 5 | Fitter and chain | least squares (Powell, `lsq_tol` 1e-6), then emcee: 50 walkers, 6000 steps, 2000 burned; one process per fit | as G395H (R, F, M; "Stage 5", "Survey reductions"). W: dynamic dynesty, 121 live points |
-| 5 | Systematics | `batman_tr` + `polynomial` (c0 N(1, 0.05), c1 N(0, 0.01)); `expramp` where the white-light BIC drops by more than 10; a step per listed tilt event (no NIRCam visit lists one); no trace-position or width terms | L ("Light curves"), as G395H. W adds `ypos` and `ywidth` in both filters, with c0 N(1.01, 0.01); leaving them out is unmeasured on NIRCam. WASP-39b F322W2 keeps no ramp (BIC drop 3.2) |
+| 5 | Fitter and chain | `fit_method [emcee]` with `lsq_first True` (`lsq_method` Powell, `lsq_tol` 1e-6, `lsq_maxiter None`); `run_nwalkers`, `run_nsteps`, `run_nburn` from `nwalkers`, `nsteps`, `nburn` of `[defaults]`: 50, 6000, 2000; one process per fit | as G395H (R, F, M; "Stage 5", "Survey reductions"). W: dynamic dynesty, 121 live points |
+| 5 | Systematics | `run_myfuncs`: `batman_tr` + `polynomial` (c0 N(1, 0.05), c1 N(0, 0.01)); `expramp` where the white-light BIC drops by more than 10; a step per listed `tilt_events` entry (no NIRCam visit lists one), its integrations removed by `manual_clip`; no trace-position or width terms | L ("Light curves"), as G395H. W adds `ypos` and `ywidth` in both filters, with c0 N(1.01, 0.01); leaving them out is unmeasured on NIRCam. WASP-39b F322W2 keeps no ramp (BIC drop 3.2) |
 | 5 | Error term | `scatter_mult` free, N(1.1, 1), start 1.1 | M, as G395H. W: uniform 0.5-10 (F322W2) and 0.8-10 (F444W) |
-| 5 | Orbit and radius | t0, a/R*, i fitted per detector in white light (uniform priors), then fixed per bin; period fixed, e 0, w 90 deg; rp N(catalogue, 0.01); prior bounds and guards from `[defaults]` | as G395H (R, C, F, P; "Survey reductions"). W fixes the orbit at its own values; same rp prior width |
-| 5 | Limb darkening in the fit | quadratic, u1 and u2 fixed at the Stage 4 values | L, as G395H. W: Kipping parameters, fixed |
+| 5 | Orbit and radius | `t0`, `a` (a/R*), `inc` (`time_offset` subtracted) fitted per detector in white light (uniform priors), then fixed per bin; period fixed, `ecc` 0, `w` 90 deg; rp N(catalogue, 0.01); prior bounds and guards from `[defaults]` (`a_lo_frac`, `a_hi_frac`, `inc_lo`, `inc_hi`, `rp_check_frac`) | as G395H (R, C, F, P; "Survey reductions"). W fixes the orbit at its own values; same rp prior width |
+| 5 | Limb darkening in the fit | `limb_dark` quadratic, u1 and u2 fixed at the Stage 4 values (`use_generate_ld exotic-ld`) | L, as G395H. W: Kipping parameters, fixed |
+| 5 | Other Stage 5 keys | `multwhite`, `allapers`, `compute_ltt`, `force_positivity` False; `ld_file`, `ld_file_white`, `spotcon_file`, `spotcon_file_white`, `old_fitparams`, `old_chain`, `nbin_plot` None; `recenter_ld_prior`, `recenter_spotcon_prior` True; `interp` False; the dynesty (`run_nlive` to `run_pfrac`, `dynesty_*`), NUTS (`exoplanet_first`, `tune`, `draws`, `chains`, `target_accept`) and GP (`kernel_inputs`, `kernel_class`, `GP_package`) keys | the Eureka! demo values, as G395H: off, or not read by an emcee fit with fixed limb darkening and no spot model |
 | 5 | Start trim | 1800 s from the first integration (23 integrations on WASP-39b F322W2), no end trim | decided ("Where a setting comes from"). W removes the first 100 integrations (F322W2) and 75 at each end (F444W). Pilot, a 30 min trim: +6.3, 10.0, +36.5 |
 | 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2, from Fu et al. 2024) | L ("Light curves"), which also names WASP-80b F444W, whose window is not yet in `targets.toml`; W F444W fits three spots (`fleck_tr`) |
 

@@ -29,10 +29,9 @@ removed planets are deleted.
 2. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
    GJ 3470 takes GJ 15A as UV proxy. Left: the screens the 13 went through, system numbers, reductions, specs.
 3. **NIRCam (7 visits), MIRI (4), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
-   mode: known-answer visit through the driver (NIRCam F322W2 passed, F444W owed), raw-ramp injection test, one
-   outside review, its settings table (NIRCam written); MIRI's clipping arm; a WASP-80b MIRI spot-window rule; a
-   SOSS trace check (`notes.md` "Current state"); for each MIRI planet, one retrieval with the cut at 9 um to show
-   the result holds.
+   mode: known-answer visit through the driver (NIRCam F322W2 passed), raw-ramp injection test, one outside review,
+   its settings table (NIRCam written); MIRI's clipping arm; a WASP-80b MIRI spot-window rule; a SOSS trace check
+   (`notes.md` "Current state"); for each MIRI planet, one retrieval with the cut at 9 um to show the result holds.
 4. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 5. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
