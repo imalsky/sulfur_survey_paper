@@ -414,8 +414,8 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
     "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 14.
   - **A NaN chain statistic passes the floor:** `ratio < MIN_CHAIN_OVER_TAU` is false for NaN
     (`code/reduction_pipeline/white_fit.py:154`, `compare.py:57`) [M, code read]. `todo.md` item 14.
-  - **The edge-join test passes with the join removed; a failed detector lookup reaches the raw-file delete; a
-    `.done` marker skips the revision check.** `todo.md` item 14.
+  - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
+    `todo.md` item 14. (The edge-join test that passed with the join removed is fixed.)
   - **`.downloaded` is touched before `.staged`** where Stage 3 is kept (`queue.sh:135`, one `touch` of both), so
     in that short window a lane could start Stage 1 without raw files [M, code read]. No `todo.md` item.
   - **`step_sigma` has no check that the point-to-point scatter is above 0**, so a flat series gives NaN or inf
@@ -2041,7 +2041,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   result: errors_found.md "Not explained yet"; no todo item.
 - Edge join moves an edge by at most 1e-6 um (about 0.0015 pixel) and can hide a gap near 2e-6 um [I]; no column
   moved on WASP-15b at revision 4 [M]. Checking the other wavelength solutions: not recorded.
-- The edge-join test passes with the join removed. REAL and open: todo.md item 14.
+- The edge-join test passes with the join removed. REAL and fixed: its grid now misses the shared edge by one
+  rounding step, and the test fails with the join removed.
 - A NaN chain statistic passes the floor (reduce.py:443). REAL and open: todo.md item 14.
 - WASP-94Ab: predicted midpoint 9.7 min early, since the Archive pairs an older period with a newer epoch (that
   epoch's own period is 3.9502001 d); its stellar inputs select log g 4.5 against 4.0 [I]. Not recorded.
@@ -2244,8 +2245,8 @@ readings [I].
 
 - Durable Stage 3 and fit provenance: todo.md item 15. `.downloaded` touched before `.staged`: no todo item.
 - Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 14.
-- Edge-join test cannot fail; emcee moves unseeded: todo.md item 14. (A chain statistic that is not finite is
-  an error now; all 1,609 kept chains of the ten visits are finite.)
+- emcee moves unseeded: todo.md item 14. (A chain statistic that is not finite is an error now, and all 1,609
+  kept chains of the ten visits are finite; the edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code; ramp rule and crossing masks: todo.md item 1.
 - Correlated-noise ratio not computed by the driver, while the docs say it is listed: todo.md item 15.
 - `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion; no sigma_pt > 0
