@@ -91,8 +91,10 @@ Logs, saved control files and JSON results written before this layout name the o
 - The queue downloads nothing below 40 GB of free home quota, and one G395M visit of a bright star peaks at 27 GB.
 - MAST downloads fail now and then; the queue retries four times. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
-- A failed pass bar stops that target with a `.failed` marker. Diagnose it and bring the evidence to the
-  maintainer; never loosen the bar or swap the reference unasked.
+- A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
+  trace the difference step by step, first to an explainable error in the published reduction (its code, control
+  files or record) or to a stated difference of choice, with the size of each part. Bring the traced cause, or
+  what is still unexplained. Never loosen the bar or swap the reference unasked.
 - A change to a reduction setting is a numerics change: its source goes in `extensive_methods.md` "Reduction settings and their sources", it gets one
   independent review, and the affected visits are rerun.
 - Untrusted downloads (archives, papers) are unpacked in their own folder and read with `python -I`.
